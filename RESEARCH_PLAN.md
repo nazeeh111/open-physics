@@ -10,7 +10,7 @@ The listed result folders are defaults for new work. Existing folders containing
 
 ## Physics — nazeeh111/open-physics
 
-**Research IDs:** P1–P5. The equations and quantifiers below are binding. A numerical observation, a restricted theorem and a full resolution have different statuses. Sources are inherited from the supplied plan; this revision is not a fresh status audit.
+**Research IDs:** P1–P6. The equations and quantifiers below are binding. A numerical observation, a restricted theorem and a full resolution have different statuses. Sources are inherited from the supplied plan; this revision is not a fresh status audit.
 
 | ID | Research target | Default result folder |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ The listed result folders are defaults for new work. Existing folders containing
 | [P3](#p3) | Sharp locality dependence of quantum charging power | `problems/battery-locality` |
 | [P4](#p4) | Universal saddle-center birth of cycler families | `problems/cycler-family-birth` |
 | [P5](#p5) | Subcriticality in reduced rotating convection | `problems/rotating-convection-subcriticality` |
+| [P6](#p6) | Sharp bandwidth bound for inverse wave imaging | `problems/inverse-source-bandwidth` |
 
 <a id="p1"></a>
 
@@ -153,3 +154,19 @@ Retain $E$ and the horizontal periods $E^{-1/3}L_x,E^{-1/3}L_y$. The conduction 
 **Baseline and certification.** The supplied plan identifies a sufficient nonlinear bound near $R_r=5.82$ and a numerical stationary-onset minimum near $71.75$. The latter is not already a certified first temporal instability threshold: oscillatory modes must also be excluded for a subcriticality claim. A box-specific threshold can exceed the all-wavenumber minimum and cannot replace it. The mean-temperature time scale is binding. Failure of an energy inequality, transient growth or a finite-mode numerical branch is not a PDE proof. Numerical certificates must control omitted modes, discretization and rounding; an exact invariant reduction needs proof. Conclusions concern this reduced model unless separately transferred to the full fluid equations.
 
 **Sources:** [Journal article](https://doi.org/10.1017/jfm.2026.12186); [full model, specified version](https://arxiv.org/html/2604.01380v2).
+
+<a id="p6"></a>
+
+### P6. Sharp bandwidth bound for inverse wave imaging
+
+**Source links:** <https://doi.org/10.1088/2399-6528/aad16b> · <https://arxiv.org/abs/1803.05008>
+
+```text
+/goal Prove or refute Conjecture 1 of Karamehmedovic, "Explicit tight bounds on the stably recoverable information for the inverse source problem": https://doi.org/10.1088/2399-6528/aad16b (preprint https://arxiv.org/abs/1803.05008).
+
+For all real 0<x<=z, let S_m(x,z)=(J_m(z)^2+Y_m(z)^2)*(J_m(x)^2-J_(m-1)(x)*J_(m+1)(x)), with m a nonnegative integer and J,Y the ordinary Bessel functions. Let y_(m,1) denote the first positive zero of Y_m. Determine whether S_m(x,z)>S_(m+1)(x,z) whenever x<=y_(m,1). This is the source's angular-mode singular-value bandwidth upper bound, since x=kR0, z=kR and the first positive Y zeros increase with order. Verify the equivalence and normalization against the original paper. Do not replace the near-field operator by the far-field model or restrict to equal radii.
+
+Recheck the literature, LeftToSolve and public proof records before starting. Reproduce the source's spectrum and use Bessel recurrence identities, integral representations, order/argument inequalities and certified numerics as appropriate. A universal strict inequality or a rigorously certified admissible violation resolves the claim; numerical sampling and restricted bounds alone do not. For a counterexample, certify both the zero condition and the inequality using rigorous error bounds, including equality if claimed.
+
+Work in nazeeh111/open-physics under problems/inverse-source-bandwidth. Independently verify the result, pursue Lean 4/mathlib with compatible Physlib definitions where useful, and report the exact formalization scope. For a resolution, write a referenced LaTeX research paper and compile its PDF. Preserve reproducible evidence, actual human/AI contributions, and any remaining gaps; update the source plan and index, commit and push, and link verified results from nazeeh111.github.io. Stop at resolution, prior resolution, budget limit or exhaustion of credible approaches; label partial work accurately.
+```
