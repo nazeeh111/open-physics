@@ -27,16 +27,20 @@ The listed result folders are defaults for new work. Existing folders containing
 **Result folder:** `problems/mub-entropy-d5`.
 
 **Question.** For every density matrix $\rho$ on $\mathbb C^5$, is the sum of Shannon entropies over the following six mutually unbiased bases at least
-$$
+
+```math
 V_5=6+5h_2\!\left(\frac{5+\sqrt5}{10}\right)?
-$$
+```
+
 
 **Exact bases.** Let $\omega=e^{2\pi i/5}$, $F_{xy}=\omega^{xy}/\sqrt5$, and $D_{xx}=\omega^{x^2}$, with $x,y\in\{0,1,2,3,4\}$. The bases are the computational basis and the columns of $D^aF$ for $a=0,\ldots,4$. For a basis $B=(b_j)$,
-$$
+
+```math
 p_B(j)=\langle b_j|\rho|b_j\rangle,\quad
 H(B|\rho)=-\sum_jp_B(j)\log_2p_B(j),\quad
 h_2(p)=-p\log_2p-(1-p)\log_2(1-p),
-$$
+```
+
 with $0\log0=0$.
 
 **Resolution.** A universal bound or an explicit legal density matrix with rigorously certified strict violation settles the target. The state $(|0\rangle-|1\rangle)/\sqrt2$ attains the candidate value identified in the supplied plan and is the baseline. A two-component theorem, local minimum or numerical search does not establish the global bound. The linked dimension-four work is related evidence, not a solution of the dimension-five question.
@@ -50,10 +54,12 @@ with $0\log0=0$.
 **Result folder:** `problems/cqc-2x3`.
 
 **Question.** For every density matrix $\rho_{AB}$ on $\mathbb C^2\otimes\mathbb C^3$, and every pair of local mutually unbiased orthonormal projective bases $Q_A,R_A$ and $Q_B,R_B$, is
-$$
+
+```math
 I(Q_A:Q_B)+I(R_A:R_B)
 \le S(\rho_A)+S(\rho_B)-S(\rho_{AB})?
-$$
+```
+
 
 **Definitions.** The left-hand quantities are classical mutual informations of the respective joint measurement outcomes. The right-hand terms are von Neumann entropies. All logarithms use base 2. Mutual unbiasedness is required within each subsystem's pair; the quantifier includes all mixed and entangled states and all legal basis pairs.
 
@@ -68,17 +74,21 @@ $$
 **Result folder:** `problems/battery-locality`.
 
 **Question.** Determine the asymptotically sharp growth of
-$$
+
+```math
 F(k)=\sup\frac{\|[H_B,H_C]\|}
 {k_C^{\mathrm{eff}}\,g_B\,\|H_C\|}
-$$
+```
+
 in the cited finite-qubit battery model.
 
 **Exact instance class.** For any finite number of battery qubits,
-$$
+
+```math
 H_B=\sum_Xh_X,\quad |X|\le k,\quad
 g_B=\max_i\sum_{X\ni i}\|h_X\|.
-$$
+```
+
 The battery terms are Hermitian. Extend $H_B$ by the identity on arbitrary finite-dimensional auxiliaries. Write $H_C=\sum_Yc_Y$ with Hermitian charging terms, where a term may involve both battery and auxiliary degrees of freedom; $k_C^{\mathrm{eff}}$ is the maximum number of battery sites touched by one charging term. Both interaction decompositions belong to the instance. The supremum ranges over all admissible finite sizes and nonzero denominators. Every norm is the operator norm.
 
 **Resolution.** The supplied plan carries forward an $\Omega(\sqrt{k})$ construction and an $O(k)$ universal upper bound. Closing the gap requires a universal upper bound and a matching family establishing the sharp asymptotic order; it need not be a pure power. Replacing $\|H_C\|$ by $\sum_Y\|c_Y\|$ changes the problem. Improving only one bound is partial. The commutator-norm question is distinct from attainability under a ground-state or other initial-state restriction.
@@ -94,12 +104,14 @@ The battery terms are Hermitian. Extend $H_B$ by the identity on arbitrary finit
 **Question.** Does every existing symmetric $(k_1,k_2)$ ballistic prograde cycler family in the planar circular restricted three-body problem arise at its maximal Jacobi constant through a saddle-center bifurcation of the return map, as conjectured by Ross–Roberts-Tsoukkas?
 
 **Exact dynamical model.** The primary masses are $1-\mu$ and $\mu$ at $(-\mu,0)$ and $(1-\mu,0)$, with $0<\mu\le1/2$. With $r_i$ the distance to primary $i$,
-$$
+
+```math
 \Omega=\frac{x^2+y^2}{2}+\frac{1-\mu}{r_1}+\frac{\mu}{r_2},\qquad
 \ddot x-2\dot y=\Omega_x,\quad
 \ddot y+2\dot x=\Omega_y,\qquad
 C=2\Omega-\dot x^2-\dot y^2.
-$$
+```
+
 The reversible symmetry is $(x,y,\dot x,\dot y,t)\mapsto(x,-y,-\dot x,\dot y,-t)$. The source's temporary-capture definition, section crossings and counts $k_1,k_2\ge1$ define the family class. Family identity and maximal continuation must be stated consistently with that source; endpoint existence and nondegeneracy are conclusions to establish, not extra assumptions.
 
 **Resolution.** A universal theorem or a rigorously certified exceptional family settles the conjecture. A generic fold theorem alone does not show that every family satisfies its hypotheses. Exceptional mass ratios, collisions, escape and other endpoint behavior must be covered where relevant to the claimed scope. A finite parameter scan or fold in a projection does not prove a global maximum or universal birth.
@@ -117,17 +129,21 @@ The reversible symmetry is $(x,y,\dot x,\dot y,t)\mapsto(x,-y,-\dot x,\dot y,-t)
 **Question.** Can global attraction to conduction fail below the first linear instability in the exact infinite-Prandtl reduced model of rapidly rotating internally heated convection studied by Zhang, Arslan, Maffei and Jackson?
 
 **Exact model.** Use the source's admissible parameter regime, uniform heating and horizontally periodic layer. The reduced Rayleigh number is $R_r=R E^{4/3}$. The equations are
-$$
+
+```math
 \begin{aligned}
 \psi_Z&=R_r\theta+\Delta_h w, &-w_Z&=\Delta_h\zeta, &\zeta&=\Delta_h\psi,\\
 \theta_t+J(\psi,\theta)+w\Theta_Z&=\Delta_h\theta,\\
 E^{-2/3}\Theta_t+\partial_Z\overline{w\theta}&=\Theta_{ZZ}+1.
 \end{aligned}
-$$
+```
+
 Here $\Delta_h$ is the horizontal Laplacian, $J(f,g)=f_xg_y-f_yg_x$, and the overbar is horizontal averaging. The fields $w,\zeta,\psi,\theta$ have zero horizontal mean. At $Z=0,1$, impose
-$$
+
+```math
 w=\zeta_Z=\psi_Z=\theta=\Theta=0.
-$$
+```
+
 Retain $E$ and the horizontal periods $E^{-1/3}L_x,E^{-1/3}L_y$. The conduction solution is $\Theta_c=Z(1-Z)/2$, with $w=\psi=\zeta=\theta=0$.
 
 **Exact quantifiers.** Let $R_{\mathrm{lin}}(E)$ be the first stationary or oscillatory linear-instability threshold, minimized over all nonzero horizontal wavenumbers. Does there exist an admissible $E$, a periodic domain and $0<R_r<R_{\mathrm{lin}}(E)$ for which some admissible global regular finite-energy solution fails to satisfy both $\theta\to0$ and $\Theta-\Theta_c\to0$ in $L^2$? The theorem must specify its regularity and parameter class.
