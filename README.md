@@ -2,6 +2,8 @@
 
 Public repository for open research in physics.
 
+[Research plan and target index](RESEARCH_PLAN.md)
+
 ## Repository layout
 
 - `proofs/` for written proofs.
