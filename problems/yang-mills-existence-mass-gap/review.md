@@ -1,0 +1,9 @@
+# Review and reproducibility
+
+The target was P12 in the plan at repository revision `76de494fdf5622326115d3d73e2dd20f0793d2cb`. Clay listed it as unsolved on December 2, 2026. The paper makes a lattice comparison. It does not claim a solution or priority over all prior literature.
+
+A fresh Codex agent reviewed the manuscript independently of the derivation. The reader reconstructed the partial gauge action at one corner, the compact-group Hessian estimate near an orbit minimizer, the conditional product law at separated corners, the Haar pivots across the torus seams and the sign in the partition-function comparison. The reader separately exercised noncommuting pivot inversion on torus sides 3 through 6. The review found no consequential defect. A contributing agent also checked the isotropic estimate, the contour comparison and volume dependence. This was agent review. No external peer review or arXiv submission took place.
+
+During review the uniformity claim was specified for a fixed coupling envelope. The same-contour estimate uses a simple, nonwrapping rectangle with a specified filling. The isotropic comparison uses periodic translation and coordinate symmetries. Free-box factorization for the separate sheet example uses a different boundary condition. The final manuscript includes the torus proof inline so only one TeX file is required.
+
+Run `python3 check_cells.py` for the combinatorial checks, and follow [the Lean instructions](lean/README.md) for the formal components. To check the bounded covariance argument in the research record, compare its observable class and time variable with [Shen, Theorem 1.2](https://arxiv.org/pdf/2611.39042). To audit the construction endpoint, use the [pinned assessment package](https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6). The manuscript's measure estimates and the continuum spectral criterion were reviewed as mathematical arguments.

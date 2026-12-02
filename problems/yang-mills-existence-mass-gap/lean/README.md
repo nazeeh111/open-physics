@@ -1,0 +1,18 @@
+# Formal scope
+
+The project pins Lean 4.19.0 and mathlib v4.19.0. From this directory use:
+
+```sh
+lake exe cache get
+lake build
+lake env lean EventDistance.lean
+lake env lean RectangularWeights.lean
+```
+
+The direct invocations print the axiom audit. The four declarations depend on `propext`, `Classical.choice` and `Quot.sound`.
+
+* `RectangularWeights.complementary_product` proves the product of complementary tree-level inverse couplings equals the square of the common inverse coupling for four arbitrary positive lengths. `capped_pair` proves two bounded complementary weights bound the common inverse coupling. The inputs are real numbers.
+* `EventDistance.tendsTo_one` treats functions assigning numbers in [0,1] to events. Under a fixed domination constant and concentration on events of arbitrarily small reference mass, the supremum of absolute probability differences tends to one. Taking all measurable events recovers the total variation convention in the note. This proves the last abstract implication in the bounded-coupling case. Its hypotheses about events are explicit inputs.
+* `EventDistance.tendsTo_one_of_events` allows a different event at each cutoff. If its probabilities approach one and zero in the two families, event distance approaches one. This is the final implication used with growing mixed couplings. The proofs that the Wilson probabilities satisfy these limits are in the manuscript.
+
+The Wilson action, compact Lie group orbit bounds, torus partition estimates, diverging-coupling extension, Hilbert-space reconstruction and Clay statement have no Lean proofs here. The upstream assessment was inspected at a pinned source revision. Its full proof stack was not rebuilt in this project.

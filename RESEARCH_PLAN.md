@@ -305,3 +305,5 @@ The supremum ranges over all finite ensembles of positive semidefinite trace-one
 **Resolution.** Establish existence and the spectral gap together for every group in the stated class. A construction through lattice or finite-volume approximations must establish the axioms in the limiting theory and retain a positive gap for its full physical spectrum in fixed physical units.
 
 **Source:** [Jaffe–Witten, Clay Mathematics Institute problem statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
+
+**Research record (December 2, 2026).** [Bare holonomy separation theorem, periodic-sheet example, and physical-time test](problems/yang-mills-existence-mass-gap/README.md). Partial lattice results. The continuum existence and mass-gap target remains open.
