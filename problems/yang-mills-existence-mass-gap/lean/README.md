@@ -8,6 +8,7 @@ lake build
 lake env lean EventDistance.lean
 lake env lean RectangularWeights.lean
 lake env lean FisherBound.lean
+lake env lean WallContraction.lean
 ```
 
 On December 2, 2026, both modules compiled into a new empty output directory. An ordinary `lake build` also exited successfully in an isolated dependency tree with empty project outputs and a populated pinned mathlib cache (1,374 jobs accepted, no warnings). The published source modules match those build inputs. The direct invocations print the axiom audit. The four original declarations depend on `propext`, `Classical.choice` and `Quot.sound`.
@@ -19,3 +20,7 @@ On December 2, 2026, both modules compiled into a new empty output directory. An
 The Wilson action, compact Lie group orbit bounds, torus partition estimates, diverging-coupling extension, Hilbert-space reconstruction and Clay statement have no Lean proofs here. The upstream assessment was inspected at a pinned source revision. Its full proof stack was not rebuilt in this project.
 
 The follow-up module `FisherBound` proves the quadratic-root estimate, a rational contraction deficit and a uniform strict contraction from the scalar Fisher–Casimir inequality. Its three declarations depend on the same three standard axioms. The three-target package passed an isolated ordinary build (1,422 jobs accepted). The analytic integration-by-parts inequality, group Fourier inversion, graph geometry, Wilson estimates, physical wall criterion and Gaussian calibration are mathematical proofs outside this Lean verification.
+
+The `WallContraction` module proves mean preservation and the weighted L² contraction for arbitrary finite source and target probability spaces given the stated one-step minorization. This includes a minorization constant of one and zero-mass states. The stationary-kernel corollary iterates the norm bound to (1−c)ⁿ after n steps. These four additional declarations have only the same standard axioms. Its domain is a finite Markov kernel with real observables. Passing to continuous link variables and proving the Wilson minorization for their conditional kernel are analytic steps in the paper.
+
+The final isolated build on December 2 started with empty project artifacts and a cached pinned dependency tree. Ordinary `lake build` rebuilt all four project libraries, exited successfully without warnings, and printed all eleven axiom audits. The four source files in that build were compared byte for byte with this release.
