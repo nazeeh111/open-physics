@@ -10,7 +10,7 @@ The listed result folders are defaults for new work. Existing folders containing
 
 ## Physics — nazeeh111/open-physics
 
-**Research IDs:** P1–P6. The equations and quantifiers below are binding. A numerical observation, a restricted theorem and a full resolution have different statuses. Sources are inherited from the supplied plan; this revision is not a fresh status audit.
+**Research IDs:** P1–P12. The equations and quantifiers below are binding. A numerical observation, a restricted theorem and a full resolution have different statuses. Sources are inherited from the supplied plan; this revision is not a fresh status audit.
 
 | ID | Research target | Default result folder |
 | --- | --- | --- |
@@ -20,6 +20,12 @@ The listed result folders are defaults for new work. Existing folders containing
 | [P4](#p4) | Universal saddle-center birth of cycler families | `problems/cycler-family-birth` |
 | [P5](#p5) | Subcriticality in reduced rotating convection | `problems/rotating-convection-subcriticality` |
 | [P6](#p6) | Sharp bandwidth bound for inverse wave imaging | `problems/inverse-source-bandwidth` |
+| [P7](#p7) | Full rank of quantum-walk average mixing | `problems/quantum-walk-average-mixing` |
+| [P8](#p8) | Universal qubit frustration-freeness cutoff | `problems/qubit-frustration-free-cutoff` |
+| [P9](#p9) | Existence of an eleven-qubit code of dimension 33 and distance at least three | `problems/eleven-qubit-distance-three-code` |
+| [P10](#p10) | Quantum capacity of the symmetric platypus channel | `problems/symmetric-platypus-capacity` |
+| [P11](#p11) | Strong Holevo additivity for qutrit-to-qubit channels | `problems/qutrit-qubit-holevo-additivity` |
+| [P12](#p12) | Yang–Mills existence and mass gap | `problems/yang-mills-existence-mass-gap` |
 
 <a id="p1"></a>
 
@@ -170,3 +176,132 @@ Recheck the literature, LeftToSolve and public proof records before starting. Re
 
 Work in nazeeh111/open-physics under problems/inverse-source-bandwidth. Independently verify the result, pursue Lean 4/mathlib with compatible Physlib definitions where useful, and report the exact formalization scope. For a resolution, write a referenced LaTeX research paper and compile its PDF. Preserve reproducible evidence, actual human/AI contributions, and any remaining gaps; update the source plan and index, commit and push, and link verified results from nazeeh111.github.io. Stop at resolution, prior resolution, budget limit or exhaustion of credible approaches; label partial work accurately.
 ```
+
+<a id="p7"></a>
+
+### P7. Full rank of quantum-walk average mixing
+
+**Result folder:** `problems/quantum-walk-average-mixing`.
+
+**Question.** For every finite simple primitive distance-regular graph on $n\ge3$ vertices, does the infinite-time average mixing matrix of its adjacency-driven continuous-time quantum walk have ordinary rank $n$?
+
+**Definitions.** For adjacency matrix $A$, let $E_r$ be the orthogonal projector onto the eigenspace for its $r$-th distinct eigenvalue. With $\circ$ denoting entrywise multiplication, the Cesàro average is
+
+```math
+\overline M=\lim_{T\to\infty}\frac1T\int_0^T
+e^{itA}\circ e^{-itA}\,dt=\sum_r E_r\circ E_r.
+```
+
+Primitivity requires connectivity of every distance-$i$ graph for $1\le i\le\operatorname{diam}(G)$. The size condition excludes $K_2$.
+
+**Resolution.** A universal nonsingularity theorem or an actual graph satisfying the hypotheses with a certified nonzero kernel vector settles the question. A parameter array alone requires a proof of graph realizability.
+
+**Sources:** [Coutinho–Guo, preprint Problem 4.1](https://arxiv.org/html/2404.02236v1) · [published Problem 4.2](https://doi.org/10.1515/spma-2024-0025).
+
+<a id="p8"></a>
+
+### P8. Universal qubit frustration-freeness cutoff
+
+**Result folder:** `problems/qubit-frustration-free-cutoff`.
+
+**Question.** Find an explicit integer $L_0\ge2$ such that, for every admissible pair of interactions, $\ker H_{L_0}\ne\{0\}$ implies $\ker H_L\ne\{0\}$ for every integer $L\ge2$.
+
+**Exact model.** Each site of an open $L\times L$ square lattice carries a qubit. Fix two positive semidefinite Hermitian matrices $h_h,h_v\in M_4(\mathbb C)$, each with minimum eigenvalue zero. The Hamiltonian is
+
+```math
+H_L=\sum_{(u,v)\text{ horizontal}} h_h^{(u,v)}
+   +\sum_{(u,v)\text{ vertical}} h_v^{(u,v)}.
+```
+
+Each edge of the indicated type carries the same translated two-site operator, with a consistent ordering of the sites. Complex entries, degeneracies and zero interactions are allowed.
+
+**Resolution.** Give a numerical cutoff or an explicit integer expression independent of both interactions, with a proof of the implication for the entire model. A nonconstructive existence proof or an algorithm for each fixed lattice size leaves the explicit uniform bound open.
+
+**Source:** [Shiraishi, Supplement I.3](https://arxiv.org/html/2611.07337v1).
+
+<a id="p9"></a>
+
+### P9. Existence of an eleven-qubit code of dimension 33 and distance at least three
+
+**Result folder:** `problems/eleven-qubit-distance-three-code`.
+
+**Question.** Does an unassisted complex quantum code $((11,33,3))_2$ exist?
+
+**Exact conditions.** On $(\mathbb C^2)^{\otimes11}$ seek an orthogonal projector $P=P^\dagger=P^2$ with $\operatorname{Tr}P=33$ satisfying
+
+```math
+PEP=\frac{\operatorname{Tr}(PE)}{33}\,P
+```
+
+for every Pauli string $E\in\{I,X,Y,Z\}^{\otimes11}$ of weight one or two. These 528 conditions express exact correction of an arbitrary error on one unknown qubit. Degenerate codes and arbitrary complex subspaces are admissible.
+
+**Resolution.** An exact construction must certify the rank and all the compression identities. Nonexistence requires excluding the entire class of projectors. Exclusions limited to stabilizer or codeword-stabilized constructions give restricted results.
+
+**Sources:** [Quantum information and quantum computing problem record](https://qiqc-op.com/problem/op_0ace432292929e70/) · [eleven-qubit bounds, Table 1](https://arxiv.org/abs/2603.19901) · [Rigby–Olivier–Jarvis](https://arxiv.org/abs/1907.04537).
+
+<a id="p10"></a>
+
+### P10. Quantum capacity of the symmetric platypus channel
+
+**Result folder:** `problems/symmetric-platypus-capacity`.
+
+**Question.** Determine the exact unassisted quantum capacity of the channel $\mathcal N$ with input and output $A=B=\mathbb C^3$ and environment $E=\mathbb C^2$.
+
+**Exact channel.** In $B\otimes E$ order the defining isometry is
+
+```math
+V|0\rangle=(|00\rangle+|11\rangle)/\sqrt2,\qquad
+V|1\rangle=|20\rangle,\qquad V|2\rangle=|21\rangle.
+```
+
+Write $\mathcal N(\rho)=\operatorname{Tr}_E(V\rho V^\dagger)$ and $\mathcal N^c(\rho)=\operatorname{Tr}_B(V\rho V^\dagger)$. For each $m$, maximize over all density operators on $A^{\otimes m}$, using von Neumann entropy in bits with $0\log 0=0$:
+
+```math
+q_m=\max_\rho\left[S(\mathcal N^{\otimes m}(\rho))-
+ S((\mathcal N^c)^{\otimes m}(\rho))\right],\qquad
+Q(\mathcal N)=\sup_{m\ge1}q_m/m.
+```
+
+**Resolution.** The supplied target gives $q_1=\log_2((1+\sqrt5)/2)$ and $q_2=2q_1$. Showing $q_m\le m q_1$ for every $m$ establishes $Q(\mathcal N)=q_1$. A certified input exceeding $m q_1$ for any $m\ge3$ refutes that equality. Determining the capacity in that case requires matching achievable and converse bounds for the same channel.
+
+**Sources:** [Quantum information and quantum computing problem record](https://qiqc-op.com/problem/op_dfb4aa012543d43a/) · [platypus channels, §§3–7](https://arxiv.org/abs/2202.08380v2).
+
+<a id="p11"></a>
+
+### P11. Strong Holevo additivity for qutrit-to-qubit channels
+
+**Result folder:** `problems/qutrit-qubit-holevo-additivity`.
+
+**Question.** For every complex-linear completely positive trace-preserving map $\Phi:M_3(\mathbb C)\to M_2(\mathbb C)$ and every such map $\Omega:M_d(\mathbb C)\to M_e(\mathbb C)$ with finite $d,e\ge1$, does $\chi(\Phi\otimes\Omega)=\chi(\Phi)+\chi(\Omega)$ hold?
+
+**Definition.** For von Neumann entropy $S$ in bits, define
+
+```math
+\chi(\Lambda)=\sup_{\{p_i,\rho_i\}}
+\left[S\!\left(\sum_i p_i\Lambda(\rho_i)\right)
+-\sum_i p_i S(\Lambda(\rho_i))\right].
+```
+
+The supremum ranges over all finite ensembles of positive semidefinite trace-one inputs, with $p_i\ge0$ and $\sum_i p_i=1$. Joint inputs for the product channel may be entangled. The output dimension of $\Phi$ imposes no requirement of a two-dimensional environment.
+
+**Resolution.** A proof must cover arbitrary Kraus ranks and all finite-dimensional partners. A counterexample can be certified by giving explicit channels and a joint ensemble whose Holevo information strictly exceeds the sum of rigorous global upper bounds for the individual Holevo quantities.
+
+**Sources:** [Wu, Lemma 5.1, Theorem 5.2 and §6](https://arxiv.org/abs/2610.40585) · [accompanying repository](https://github.com/pxwu24/additivity-of-classical-communication) · [related environment-dimension result](https://arxiv.org/abs/2611.40180).
+
+<a id="p12"></a>
+
+### P12. Yang–Mills existence and mass gap
+
+**Result folder:** `problems/yang-mills-existence-mass-gap`.
+
+**Question.** For every compact simple gauge group $G$, establish a nontrivial pure quantum Yang–Mills theory on $\mathbb R^4$ satisfying the axioms in the Clay problem statement and exhibiting a finite positive mass threshold.
+
+**Exact scope.** The same continuum theory must realize the Yang–Mills local observables and their specified short-distance behavior. Normalize the vacuum energy to zero. For the physical Hamiltonian $H$ in the vacuum sector, the gap condition requires a $\Delta>0$ such that
+
+```math
+\operatorname{spec}(H)\cap(0,\Delta)=\varnothing.
+```
+
+**Resolution.** Establish existence and the spectral gap together for every group in the stated class. A construction through lattice or finite-volume approximations must establish the axioms in the limiting theory and retain a positive gap for its full physical spectrum in fixed physical units.
+
+**Source:** [Jaffe–Witten, Clay Mathematics Institute problem statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
