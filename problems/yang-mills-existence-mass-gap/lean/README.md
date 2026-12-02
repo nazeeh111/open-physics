@@ -9,7 +9,7 @@ lake env lean EventDistance.lean
 lake env lean RectangularWeights.lean
 ```
 
-The direct invocations print the axiom audit. The four declarations depend on `propext`, `Classical.choice` and `Quot.sound`.
+On December 2, 2026, both modules compiled into a new empty output directory. An ordinary `lake build` also exited successfully in an isolated dependency tree with empty project outputs and a populated pinned mathlib cache (1,374 jobs accepted, no warnings). The published source modules match those build inputs. The direct invocations print the axiom audit. The four declarations depend on `propext`, `Classical.choice` and `Quot.sound`.
 
 * `RectangularWeights.complementary_product` proves the product of complementary tree-level inverse couplings equals the square of the common inverse coupling for four arbitrary positive lengths. `capped_pair` proves two bounded complementary weights bound the common inverse coupling. The inputs are real numbers.
 * `EventDistance.tendsTo_one` treats functions assigning numbers in [0,1] to events. Under a fixed domination constant and concentration on events of arbitrarily small reference mass, the supremum of absolute probability differences tends to one. Taking all measurable events recovers the total variation convention in the note. This proves the last abstract implication in the bounded-coupling case. Its hypotheses about events are explicit inputs.
