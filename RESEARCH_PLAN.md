@@ -307,3 +307,5 @@ The supremum ranges over all finite ensembles of positive semidefinite trace-one
 **Source:** [Jaffe–Witten, Clay Mathematics Institute problem statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
 
 **Research record (December 2, 2026).** [Bare holonomy separation theorem, periodic-sheet example, and physical-time test](problems/yang-mills-existence-mass-gap/README.md). Partial lattice results. The continuum existence and mass-gap target remains open.
+
+**Follow-up.** [Conditional graph laws, physical-time blocks and the rank-one bare graph reconstruction](problems/yang-mills-existence-mass-gap/paper/thin-graph-laws.pdf). The [variance criterion](problems/yang-mills-existence-mass-gap/wall-variance.md) identifies the missing uniform estimate for the Wilson continuum trajectory.

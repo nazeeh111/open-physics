@@ -7,12 +7,15 @@ lake exe cache get
 lake build
 lake env lean EventDistance.lean
 lake env lean RectangularWeights.lean
+lake env lean FisherBound.lean
 ```
 
-On December 2, 2026, both modules compiled into a new empty output directory. An ordinary `lake build` also exited successfully in an isolated dependency tree with empty project outputs and a populated pinned mathlib cache (1,374 jobs accepted, no warnings). The published source modules match those build inputs. The direct invocations print the axiom audit. The four declarations depend on `propext`, `Classical.choice` and `Quot.sound`.
+On December 2, 2026, both modules compiled into a new empty output directory. An ordinary `lake build` also exited successfully in an isolated dependency tree with empty project outputs and a populated pinned mathlib cache (1,374 jobs accepted, no warnings). The published source modules match those build inputs. The direct invocations print the axiom audit. The four original declarations depend on `propext`, `Classical.choice` and `Quot.sound`.
 
 * `RectangularWeights.complementary_product` proves the product of complementary tree-level inverse couplings equals the square of the common inverse coupling for four arbitrary positive lengths. `capped_pair` proves two bounded complementary weights bound the common inverse coupling. The inputs are real numbers.
 * `EventDistance.tendsTo_one` treats functions assigning numbers in [0,1] to events. Under a fixed domination constant and concentration on events of arbitrarily small reference mass, the supremum of absolute probability differences tends to one. Taking all measurable events recovers the total variation convention in the note. This proves the last abstract implication in the bounded-coupling case. Its hypotheses about events are explicit inputs.
 * `EventDistance.tendsTo_one_of_events` allows a different event at each cutoff. If its probabilities approach one and zero in the two families, event distance approaches one. This is the final implication used with growing mixed couplings. The proofs that the Wilson probabilities satisfy these limits are in the manuscript.
 
 The Wilson action, compact Lie group orbit bounds, torus partition estimates, diverging-coupling extension, Hilbert-space reconstruction and Clay statement have no Lean proofs here. The upstream assessment was inspected at a pinned source revision. Its full proof stack was not rebuilt in this project.
+
+The follow-up module `FisherBound` proves the quadratic-root estimate, a rational contraction deficit and a uniform strict contraction from the scalar Fisher–Casimir inequality. Its three declarations depend on the same three standard axioms. The three-target package passed an isolated ordinary build (1,422 jobs accepted). The analytic integration-by-parts inequality, group Fourier inversion, graph geometry, Wilson estimates, physical wall criterion and Gaussian calibration are mathematical proofs outside this Lean verification.
