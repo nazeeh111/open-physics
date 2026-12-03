@@ -34,3 +34,7 @@ The final isolated build on December 2 started with empty project artifacts and 
 `LayerBound.symmetric_convex_bound` proves the finite-sequence implication behind the positive-time estimate. Its inputs are nonnegativity, a total sum bound, periodic reflection symmetry, the initial-step inequality and discrete convexity away from contact. The Wilson reflection-positivity proof that supplies those inputs is analytic. Run `lake env lean LayerBound.lean` to print all three module audits.
 
 The clean six-module build passed without warnings on December 3 (1,526 jobs). All eighteen audited declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
+
+## Action variance
+
+`WardVariance` proves the variance identity for finite weighted observables and the half-coefficient near-equality argument. In particular, convergence of Var Y, Var J and Cov(Y,J) to d/2, 2d and d implies Var(Y−J/2) tends to zero. The Wilson integration by parts, local flat comparison and Gaussian field limit are analytic inputs outside Lean. All seven project modules passed a clean build with pinned dependencies. All 23 audited declarations use only the three standard axioms. Run `lake env lean WardVariance.lean` for this module's five audits.

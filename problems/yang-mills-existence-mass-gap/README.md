@@ -2,6 +2,14 @@
 
 **Open, checked December 2, 2026.** Clay asks for a nontrivial four-dimensional continuum theory and a finite positive physical mass threshold for every compact simple gauge group. The results here test specific routes from lattice models. [Clay status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) · [Jaffe and Witten, §§3–4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
 
+## Weak-coupling action variance and the full white-noise limit
+
+The total Wilson defect S on a periodic SU(2) four-torus has normalized variance h = β² Var(S)/V with joint weak-coupling, large-volume limit inferior at least **9/2**. For fixed p>1 and V≥p log B, h tends to 9/2 in normalized logarithmic probability on [B,Bᵖ] as B increases. Polynomial functions of the covariant Wilson Hessian define the local currents proving the lower bound. An integrated partition-function estimate supplies the upper comparison. [Ward paper](paper/ward-action.pdf) · [Standalone LaTeX](paper/ward-action.tex)
+
+On dyadic unit-torus sequences with h→9/2 and log β≤V, the **full** centered width-two block action with normalization β/L² converges in law to white noise of intensity 9/2. The complementary scalar obtained by the earlier noise subtraction therefore also tends to white noise, of intensity 69/16. In this limiting scalar algebra the reflection Hilbert space consists of the vacuum alone. These particular observables, units and coupling sequences do not furnish a finite-energy Yang–Mills excitation. The outcome along a prescribed physical trajectory, at a different normalization and for other observables remains open.
+
+Run `python3 ward_trace_check.py` to reproduce the flat-Hessian Fourier check and `tectonic ward-action.tex` in the paper directory to build the manuscript. The numerical trace test evaluates the finite-volume flat symbol; the interacting estimates use the analytic proof.
+
 ## Positive-time correlation test · December 3
 
 On the same finite-volume coupling sets as the block-variance theorem, the normalized connected correlation between linear action measurements on two layers is at most C/(n+1) at cyclic separation n≥1. This estimate is uniform over both spatial weight profiles. It follows from site reflection positivity, discrete convexity in time and the uniform susceptibility bound. The separated covariance is identical after the conditional noise removal at block width two. A periodic Gaussian example attains this algebraic order under the same covariance constraints. The paper also gives positive spectral measures with the same susceptibility and any prescribed finite order of matching Taylor data but different lower spectral edges. This shows why these inputs alone cannot establish a physical mass threshold. [Positive-time argument and spectral diagnostic](paper/sweep-spectrum.pdf) · [Exact rational control](spectral_control.py)
