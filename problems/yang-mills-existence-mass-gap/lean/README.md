@@ -42,3 +42,7 @@ The clean six-module build passed without warnings on December 3 (1,526 jobs). A
 ## Continuum trace counting
 
 `UVTail` proves the eventual positive-window mass and its relative limit for a locally finite Borel measure with the specified regularly varying cumulative law. Its three declarations are part of a successful eight-module clean build (1,629 jobs). All 26 audits depend only on the standard three axioms. The Tauberian deduction of the cumulative law, the stress tensor spectral representation and the infrared constraints are analytic. The upstream continuum construction uses a different pinned verification package. Run `lake env lean UVTail.lean` to inspect the three new audits.
+
+## Cubic averaging and phase selection
+
+`CubicDetection` verifies the vector-valued Vandermonde cancellation for distinct complex nodes. `PhaseSupport` proves that a continuous nonnegative function of a phase vanishes everywhere if it has zero expectation under a full-support probability measure. It also bounds the pointwise error in terms of a neighborhood mass and modulus of continuity. The clean ten-module build exited successfully (2,198 jobs) and all 31 declaration audits use only the three standard axioms. The relativistic representation, spectrum reduction, Wilson sweep and application to the upstream phase hierarchy remain analytic. Run `lake env lean CubicDetection.lean` and `lake env lean PhaseSupport.lean` for their audits.
