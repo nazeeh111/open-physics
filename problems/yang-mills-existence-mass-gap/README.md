@@ -1,6 +1,12 @@
 # P12 · Yang–Mills existence and mass gap
 
-**Open, checked December 2, 2026.** Clay asks for a nontrivial four-dimensional continuum theory and a finite positive physical mass threshold for every compact simple gauge group. The results here test specific routes from lattice models. [Clay status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) · [Jaffe and Witten, §§3–4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
+**Open, checked December 3, 2026.** Clay asks for a nontrivial four-dimensional continuum theory and a finite positive physical mass threshold for every compact simple gauge group. The results here test specific routes from lattice models. [Clay status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) · [Jaffe and Witten, §§3–4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
+
+## Invariant mass in the continuum stress trace
+
+Taking the assessed October construction’s positive-metric Wightman realization and its separated stress-trace asymptotic as inputs, the trace spectral measure has cumulative weight asymptotic to dim(𝔤) S³/(48π² log² S), with S denoting squared invariant mass in the stated convention. Thus this same selected phase has actual timelike spectral weight in every sufficiently high fixed-ratio window. At low mass, stress conservation and positivity exclude a massless trace pole and force integrability of s⁻² against the trace measure near zero. After removing a possible zero-four-momentum constant, the separated trace correlation is o(r⁻⁶) at infinity. A positive continuous spectrum can still accumulate at zero. [Paper](paper/trace-spectrum.pdf) · [LaTeX](paper/trace-spectrum.tex)
+
+The paper constructs gapped and gapless conserved-tensor comparisons with matching ultraviolet coefficient and static response. They test the scalar deduction and do not furnish Wilson gauge theories. Run `python3 trace_spectrum_check.py` to check the normalization and tower formulas. The all-order radial moment criterion isolates an infrared estimate that is still missing even in this channel. [Finite-energy and spectral checks](lean/README.md) · [Conditional full-space criterion using reflected boxes](reflected-boxes.md)
 
 ## Weak-coupling action variance and the full white-noise limit
 

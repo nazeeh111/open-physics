@@ -38,3 +38,7 @@ The clean six-module build passed without warnings on December 3 (1,526 jobs). A
 ## Action variance
 
 `WardVariance` proves the variance identity for finite weighted observables and the half-coefficient near-equality argument. In particular, convergence of Var Y, Var J and Cov(Y,J) to d/2, 2d and d implies Var(Y−J/2) tends to zero. The Wilson integration by parts, local flat comparison and Gaussian field limit are analytic inputs outside Lean. All seven project modules passed a clean build with pinned dependencies. All 23 audited declarations use only the three standard axioms. Run `lake env lean WardVariance.lean` for this module's five audits.
+
+## Continuum trace counting
+
+`UVTail` proves the eventual positive-window mass and its relative limit for a locally finite Borel measure with the specified regularly varying cumulative law. Its three declarations are part of a successful eight-module clean build (1,629 jobs). All 26 audits depend only on the standard three axioms. The Tauberian deduction of the cumulative law, the stress tensor spectral representation and the infrared constraints are analytic. The upstream continuum construction uses a different pinned verification package. Run `lake env lean UVTail.lean` to inspect the three new audits.

@@ -315,3 +315,5 @@ The supremum ranges over all finite ensembles of positive semidefinite trace-one
 **December 3 follow-up.** [Positive-time layer estimate](problems/yang-mills-existence-mass-gap/paper/sweep-spectrum.pdf) and [exact spectral controls](problems/yang-mills-existence-mass-gap/spectral_control.py). The uniform decay obtained from susceptibility and reflection positivity is algebraic. The physical gap remains open.
 
 **Wilson action variance.** [Sharp lower coefficient and white-noise limit](problems/yang-mills-existence-mass-gap/paper/ward-action.pdf). The scalar action loses propagation at the stated normalization along heat-capacity saturation sequences. The full physical spectrum is open.
+
+**Continuum trace.** [Invariant-mass bounds](problems/yang-mills-existence-mass-gap/paper/trace-spectrum.pdf) from the pinned construction and positive tensor spectral representation. The absence of a massless trace pole leaves open continuous weight near zero and the gap of the full vacuum sector.
