@@ -311,3 +311,5 @@ The supremum ranges over all finite ensembles of positive semidefinite trace-one
 **Follow-up.** [Conditional graph laws, physical-time blocks and the rank-one bare graph reconstruction](problems/yang-mills-existence-mass-gap/paper/thin-graph-laws.pdf). The [variance criterion](problems/yang-mills-existence-mass-gap/wall-variance.md) identifies the missing uniform estimate for the Wilson continuum trajectory.
 
 **Further partial result.** [SU(2) action fluctuations and Wilson update filters](problems/yang-mills-existence-mass-gap/paper/sweep-spectrum.pdf). A conditional white-noise component separates from the scalar field on the refining unit torus. The physical spectrum of the remaining field and the full four-dimensional mass gap remain open.
+
+**December 3 follow-up.** [Positive-time layer estimate](problems/yang-mills-existence-mass-gap/paper/sweep-spectrum.pdf) and [exact spectral controls](problems/yang-mills-existence-mass-gap/spectral_control.py). The uniform decay obtained from susceptibility and reflection positivity is algebraic. The physical gap remains open.
