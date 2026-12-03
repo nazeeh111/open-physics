@@ -1,6 +1,6 @@
 # Formal scope
 
-The project pins Lean 4.19.0 and mathlib v4.19.0. The December 3 clean build compiled all thirteen project modules from empty project outputs against the pinned dependency cache. It completed 2,204 jobs without warnings. All 45 audited declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
+The project pins Lean 4.19.0 and mathlib v4.19.0. The December 3 clean build compiled all fourteen project modules from empty project outputs against the pinned dependency cache. It completed 2,206 jobs without warnings. All 51 audited declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
 From this directory, run the build and print the declaration audits as needed.
 
@@ -66,3 +66,9 @@ Dividing by the variance 2/3 gives the conditional bridge error 43/72 and the im
 ## Periodic transfer trace
 
 `PeriodicTrace` proves discrete log-convexity for a finite double spectral sum with two nonnegative transfer spectra and arbitrary nonnegative weights. With fixed free time m and gap lengths m−s and s, its adjacent values satisfy C(s)² ≤ C(s−1)C(s+1) for 0 < s < m. The weights may contain squared matrix elements of a fixed slab insertion and its common trace normalization. The identification of a Wilson correlation with this finite sum, or extension to a trace-class operator with infinitely many eigenvalues, requires a separate argument. The commutator identity proves that a lag-ℓ second difference equals the same trace sum with each weight multiplied by the square of the difference of the two ℓth eigenvalue powers. Nonnegative weights and spectra therefore give a nonnegative second difference, including when an exterior gap is zero. Run `lake env lean PeriodicTrace.lean` for the four declaration audits.
+
+## Replica switching
+
+`ReplicaSwitch` proves that twice the covariance of two real observables under a finite probability law equals the expectation of the product of their differences on two independent draws. A normalized conditional distribution may attach a decoration to the pair. Summing over decorations recovers the original product law. If an involution preserves the decorated weight and the connection event, negates the source difference on disconnected states and preserves the sink difference there, the disconnected contribution vanishes. The covariance is bounded in absolute value by twice the product of the observable bounds times the probability of connection. A fair-bit example attains the factor two.
+
+The scalar count gives (1+2ρ)/(1−2ρ) ≤ 27/23 when ρ ≤ 1/25. For 0 ≤ q ≤ 1/256 the resulting factor 56·q·2·(3/2)·(1+2ρ)/(1−2ρ) is at most 567/736 < 1. Constructing the switch, proving the Wilson activity and connectivity estimates, and extending finite sums to compact-group integrations are separate analytic steps. Run `lake env lean ReplicaSwitch.lean` for the six audits.

@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Temporal blocking and the physical transfer gap in anisotropic Wilson theory}
+\author{Nazeeh Abdul-Hadi}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\paragraph{Contributions.} Nazeeh Abdul-Hadi specified the requirement to preserve a finite positive physical threshold in a single limiting theory, and identified the anisotropic Wilson problem as a starting point. OpenAI Codex agents derived the slab and tube estimates, checked the arguments, wrote the numerical and Lean controls and drafted the manuscript.
+\begin{abstract}
+For Wilson gauge theory with three spatial lattice directions, we bound the physical transfer spectrum uniformly in spatial volume by integrating stretches of temporal links between active spatial plaquettes in a two-replica expansion. For any fixed compact connected simple gauge group with a faithful unitary action, the estimate allows arbitrarily large temporal inverse coupling $b$ when $bu$ is sufficiently small, where $u$ is the spatial inverse coupling. With $b=b_0/a_t$ and $u=ha_t$, the estimate survives continuous time. A plaquette trial bounds the first positive energy from above. For $SU(2)$ in the defining representation one sufficient range is $b_0h\le1/8192$, with physical threshold between $1/(6b_0)$ and $16/b_0$. A free-boundary square tube shows why small temporal couplings alone cannot control arbitrary spatial couplings. All positive-gap conclusions retain the spatial lattice spacing.
+\end{abstract}
+
+The four-dimensional Yang--Mills problem requires the full spatial continuum limit as well as a gap in physical units \cite{clay}. Strong-coupling lattice expansions and transfer positivity are classical \cite{os,luscher,munster}. The qualitative stability of a gapped product Hamiltonian under a weak bounded local interaction also follows from general perturbation theory \cite{yarotsky}. The contribution here is a direct bound on the physical Wilson transfer at finite temporal spacing, its constants and continuous-time limit, and a complementary obstruction for the opposite anisotropy. The finite-volume transfer is the Euclidean-time evolution of gauge observables. Its gap is distinct from the convergence rate of a Markov algorithm used to sample configurations. Shen's replica expansion treats strong plaquettes in disjoint orientation pairs \cite{shen}. Here the potentially large couplings on all three temporal planes share an axis.
+\section{A slab criterion for the physical Wilson transfer}
+Work in three spatial dimensions on a periodic cube of side $L\ge3$ sites with an open time interval of $Mk$ fine steps. Put $W(g)=1-\frac12\operatorname{Re}\operatorname{Tr}(g)$ in the defining representation of $\mathrm{SU}(2)$. Give temporal plaquettes coefficient $b$ and purely spatial plaquettes coefficient $u$, both nonnegative. Count the spatial faces on times $0,\ldots,Mk-1$; including a different bounded end weight is unnecessary for taking the stationary limit. At fixed spatial volume the infinite-time stationary transfer is independent of this end convention.
+
+Use products of temporal links as vertex frames, fixing temporal links to identity successively on each open temporal chain. Conditional on those frames, translating the two ends of each spatial link preserves product Haar. The transformed variables $U_{e,t}$ are spatial links. The free law in the time direction is a product over spatial edges $e$ of stationary chains with Haar initial marginal and central transition density
+\[
+ J_b(g)=e^{b\operatorname{Re}\operatorname{Tr}(g)/2}\Big/\int e^{b\operatorname{Re}\operatorname{Tr}(h)/2}\,dh .
+\]
+The exact interacting density multiplies this reference by $\prod_{p,t} e^{-u W(U_{p,t})}$. Gauge-invariant slice observables are unchanged by the frame transformation. Denote the $k$-step group convolution density by $J_b^{*k}$, its minimum and maximum by $l_k,h_k$, and put
+\[
+ \rho=1-(l_k/h_k)^2,\qquad q=1-e^{-4ku},\qquad
+ K_m=\frac{1+\rho e^m}{1-\rho e^m}.
+\]
+For $m>0$ satisfying $\rho e^m<1$ and $56q e^m K_m<1$, the normalized physical transfer at fixed spatial volume has vacuum-complement norm at most $e^{-m/k}$ per fine step. The bound is uniform in spatial volume. The coefficient $b$ is the temporal inverse coupling, and $u$ the spatial inverse coupling. In particular its energy gap for temporal spacing $a_t$ is at least $m/(ka_t)$.
+
+\paragraph{Replica expansion and blocking.}
+Use two independent copies of the interacting law. In their joint integral expand each doubled spatial plaquette factor $w_1w_2$ as $e^{-4u}+(w_1w_2-e^{-4u})$, where $w_i=e^{-uW(U^{(i)}_{p,t})}$. Mark a face when the second term is used. Conditionally on the copies these fine marks are independent, with probability $1-e^{-4u}/(w_1w_2)\le1-e^{-4u}$. Thus they can be sampled using independent uniforms and dominated mark by mark by independent Bernoulli variables. For each spatial plaquette $p$ and each half-open time block $[jk,(j+1)k)$, a mark at any of its $k$ times is dominated by an independent block flag of probability $q$. The independence here concerns the dominating flags, with disjoint sets of uniforms.
+
+Retain all links at knot times $jk$. A column $(e,j)$ is dirty if a spatial fine mark in its block touches $e$. Retain the interior links of dirty columns. In clean columns all spatial factors involving the interior have used their constant term, so integrate out the interior exactly in both replicas. The only resulting endpoint factor is $J_b^{*k}((U_{e,jk}^{(1)})^{-1}U_{e,(j+1)k}^{(1)})$ times its analogue in copy two. For each clean column split this product into the constant $l_k^2$ and the nonnegative remainder. Conditioned on the first marks and retained variables, these further choices are independent, and each remainder probability is at most $\rho$. Fresh independent uniforms therefore dominate these choices by independent Bernoulli($\rho$) flags on all vertical coarse bonds, independently of the previously used dominating uniforms. This construction is valid by first sampling the fine configuration and spatial marks, marginalizing the clean interiors, and then drawing the new marks with fresh randomness.
+
+Construct a hypergraph on knot variables $(e,j)$. Each spatial block with an actual marked face joins all eight knots $(e,j),(e,j+1)$ with $e\in\partial p$. Each actual clean vertical remainder joins its two knots. Assign the entire retained interior of every dirty column to the component of its two knots, which have already been joined. Conditional on both mark patterns, exchanging the two replicas throughout any union of components preserves the joint weight. Every nonconstant factor involving retained variables has all its arguments in a single component, and each doubled factor and each remainder is invariant under simultaneous interchange. This includes marks at a block's lower endpoint; a mark in the following block at its own lower endpoint contributes only on a knot already retained. Haar measures are invariant under these component exchanges. This argument needs no random orientations or scalar signs for the group transports.
+
+Let $F,G$ be bounded functions carried by finite sets of knots on two slices $r$ coarse steps apart. In the doubled identity for covariance, swap all components touching the support of $F$. The product $(F_1-F_2)\overline{(G_1-G_2)}$ has zero integral unless a component meets both supports. The absolute covariance is at most $2\|F\|_\infty\|G\|_\infty$ times this connection probability. In the independent dominating hypergraph, any connection admits a path with no repeated vertices or hyperedges (use the bipartite incidence graph). Its ordinary vertical stretches are monotone on a single column, with sum of length-weighted probabilities at most $K_m=1+2\sum_{h\ge1}(\rho e^m)^h$. Between stretches a path uses a spatial hyperedge. From one knot there are at most eight incident spatial block flags (four faces at each of the two adjacent blocks) and seven other endpoints per flag. Its vertical displacement is at most one. A path with $j$ spatial flags is bounded, after summation with exponential length weights, by $K_m(56q e^mK_m)^j$ per starting knot. Independence supplies the product bound for simple paths before dropping simplicity in their enumeration. Their total absolute vertical displacement bounds $r$. Hence
+\[
+ |\operatorname{Cov}(F,G)|\le
+ 2\|F\|_\infty\|G\|_\infty\,|\operatorname{supp}F|\,
+ \frac{K_m}{1-56q e^mK_m}e^{-mr}.
+\]
+
+\paragraph{Physical transfer.}
+At fixed spatial size let $D$ be multiplication by the spatial weight $e^{-u\sum_p W_p}$ on a slice, and $C$ the product of the link convolutions $J_b$. The symmetrically split operator $T=D^{1/2}CD^{1/2}$ has a continuous strictly positive kernel, a simple positive top eigenfunction, and is positive semidefinite by its positive character coefficients (computed below). End factors in the open cylinder have nonzero overlap with the top vector. Exhausting open time at both ends for each fixed pair yields its stationary ground-state-transformed Markov chain. For any centered bounded slice function the autocorrelation at coarse steps is a positive spectral moment of $(T/\|T\|)^{k}$. The exponential estimate excludes spectral values above $e^{-m}$ on that vector. Bounded slice functions are dense in the ground-state weighted $L^2$, and this applies in particular on the gauge-invariant subspace. This argument compares the physical transfer itself and uses no auxiliary sweep estimate.
+
+\paragraph{Explicit interacting range.}
+The irreducible representations of $\mathrm{SU}(2)$ have dimensions $n+1$, $n=0,1,\ldots$. At angle $\theta$ their characters are $\sin((n+1)\theta)/\sin\theta$ and the class Haar density is $2\sin^2\theta/\pi$. Integration using the Fourier integral and recurrence of the modified Bessel functions gives the normalized convolution eigenvalue $c_n=I_{n+1}(b)/I_1(b)$ for $b>0$. For each integer $j\ge1$, the ratio $r_j=I_{j+1}(b)/I_j(b)$ is the expectation of $\cos\theta$ under the probability proportional to $e^{b\cos\theta}\sin^{2j}\theta\,d\theta$. This follows by differentiating the integral formula for $b^{-j}I_j(b)$. Integration of the derivative of $e^{b\cos\theta}\sin^{2j+1}\theta$ gives
+\[
+ (2j+1)r_j=b\,\mathbb E_j(1-\cos^2\theta)\le b(1-r_j^2).
+\]
+Consequently $r_j\le\exp[-\operatorname{arsinh}(3/(2b))]\le\exp[-3/(2b+3)]$, using $\operatorname{arsinh}x\ge x/(1+x)$ for $x\ge0$. Multiplication for $j=1,\ldots,n$ bounds $c_n$. With
+\[
+ k=\left\lceil(1+2b/3)\log512\right\rceil
+\]
+we get $c_n^k\le512^{-n}$. Character inversion and $|\chi_n|\le n+1$ now give
+\[
+ \|J_b^{*k}-1\|_\infty\le\sum_{n\ge1}(n+1)^2 512^{-n}<1/100 .
+\]
+At $b=0$ one link is already Haar in one step. For $b\ge1$ we have $k\le12b$; hence $bu\le1/12288$ ensures $ku\le1/1024$. Then $q\le1/256$, $\rho\le1-(99/101)^2<1/25$. With $m=\log2$, $K_m\le27/23$ and $56q e^mK_m<1$. The criterion includes positive spatial couplings for arbitrarily large temporal coupling.
+
+\paragraph{Spatial decay and the cutoff.}
+A vertical stretch leaves the spatial link unchanged. A spatial block flag moves between link midpoints of the same face, at distance at most one in the spatial supremum norm, with the periodic distance on a torus. If the spatial separation of the supports is $d_s$ fine spatial units, a connecting path uses at least $d_s$ such flags. Weighting each flag by the extra factor $e^\nu$ gives joint decay $e^{-mr-\nu d_s}$ whenever $56q e^{m+\nu}K_m<1$, with this latter expression in the denominator of the path-sum bound. Under the above constants $\nu=\log(3/2)$ suffices. This gives a separate obstruction to spatial refinement in this range: for bounded knot-slice observables in fixed separated spatial regions, if the support prefactor times their sup norms grows as $e^{o(1/a_s)}$ while $a_s\downarrow0$, these connected correlations vanish. This statement concerns those normalized probes and this stationary cylinder construction.
+\paragraph{Continuous time at fixed spatial cutoff.}
+Let $b=b_0/a_t$, $u=h a_t$, with $b_0,h>0$ and $b_0h\le1/8192$. On a fixed spatial torus the Hamiltonian limit is
+\[
+ H=\frac1{2b_0}\sum_e(-\Delta_{S^3,e})+h\sum_p W_p .
+\]
+For completeness, $b(1-c_n)\to n(n+2)/2$ for fixed $n$: the law of $y=b(1-\cos\theta)$ tends with moments to Gamma$(3/2,1)$, and $1-\chi_n(\theta)/(n+1)=n(n+2)\theta^2/6+O_n(\theta^4)$ near identity. Since $\theta^2\le(\pi^2/2)(1-\cos\theta)$, the moments also justify this limit under integration. On the Peter--Weyl polynomial core the one-step difference quotient of $D C$ therefore tends to $-H$; the magnetic potential is bounded at this fixed volume. These contractions converge in powers at fixed physical times to $e^{-tH}$ by the contraction product formula. In particular, with $k a_t\to\tau_0=6(\log2)b_0$ and $ku\to6(\log2)b_0h<1/1024$, an open cylinder of any fixed number of coarse intervals converges in its matrix elements between constant end vectors with finitely many bounded slice insertions. All normalizers are positive. Pass to this limit in the covariance estimate first and then exhaust the number of coarse intervals at both ends. The finite-volume elliptic Hamiltonian has a unique strictly positive ground state on the compact connected slice manifold by heat-kernel positivity. The previous positive spectral-moment argument at times $r\tau_0$ now gives an energy gap at least $1/(6b_0)$, uniformly in spatial size.
+
+There are nonzero finite-energy gauge-invariant excitations uniformly in that size. Write $V_s=L^3$. The constant Haar trial vector gives ground energy at most $3hV_s$ since a normalized fundamental plaquette trace has Haar mean zero. By cubic symmetry and translations each of the $3V_s$ links has ground expectation of $-\Delta_{S^3,e}$ at most $2b_0h$. Projection of the normalized ground vector $\psi$ onto functions constant in all four links of a fixed plaquette loses squared norm at most $8b_0h/3$, by the sphere's first eigenvalue three and the commuting one-link projections. Put $\epsilon=\sqrt{8b_0h/3}$. Against any multiplication observable of norm one the difference between ground expectation and that in the normalized projected vector is at most $2\epsilon$, by the pure-state trace distance. For the plaquette trace $f=\operatorname{Tr}(U_p)/2$ the latter law gives mean zero and second moment $1/4$. Hence $\operatorname{Var}_{\psi}(f)\ge1/4-2\epsilon-4\epsilon^2>1/8$ in the stated range. The ground-state Dirichlet identity gives
+\[
+ \langle f\psi,(H-E_0)f\psi\rangle
+ =\frac1{2b_0}\sum_{e\in p}\mathbb E_\psi |\nabla_e f|^2\le 2/b_0 .
+\]
+Jensen's inequality for the centered transfer spectral measure consequently bounds the positive-time plaquette autocorrelation below by $(1/8)e^{-16t/b_0}$. This witness survives any thermodynamic subsequence on which these local correlations converge. In fact $|\nabla_e f|^2=1-f^2$ for each of the four links by the unit-sphere metric and bi-invariance. The same trial gives an upper edge $(2/b_0)(1-\mathbb E_\psi f^2)/\operatorname{Var}_\psi f$, approaching $6/b_0$ as $b_0 h\to0$ uniformly in the resulting upper bound. Both the physical construction and the estimates here retain the spatial cutoff. Taking the four-dimensional isotropic weak-coupling limit would require bounds outside this coupling range.
+\section{Compact connected gauge groups}
+Let $G$ be a fixed nontrivial compact connected Lie group, with a faithful finite-dimensional unitary representation $\pi$ of dimension $D$. Write
+\[
+ f(g)=D^{-1}\operatorname{Re}\operatorname{Tr}\pi(g),\qquad W(g)=1-f(g),\qquad
+ J_b(g)=e^{-b W(g)}\Big/\int_G e^{-b W(h)}\,dh .
+\]
+Use normalized Haar measure and give $G$ the bi-invariant metric whose Lie algebra norm is $|X|^2=D^{-1}\|d\pi(X)\|_{\rm HS}^2$. Faithfulness makes this norm positive definite. There exist constants $C_G\ge1$ and $\delta_G>0$ (depending also on $\pi$) such that for $b\ge1$, $u\ge0$, $bu\le\delta_G$, the previous replica criterion applies with $k=\lceil C_G b\rceil$ and $m=\log2$. Thus the physical transfer gap at spacing $a_t$ is at least $(\log2)/(k a_t)$ on every spatial torus in the stated range. In continuous time with $b=b_0/a_t$, $u=h a_t$, this gives the spatial-volume-uniform energy lower bound $(\log2)/(C_G b_0)$ for the Hamiltonian with link Laplacians of the indicated metric. A nonzero gauge-invariant finite-energy witness survives thermodynamic limits when $b_0h$ obeys the (possibly smaller) bound below.
+
+\paragraph{Uniform smoothing of one Wilson link.}
+Set $d=\dim G$ and denote geodesic distance to identity by $r(g)$. Near identity,
+$W(\exp X)=|X|^2/2+O(|X|^4)$ by the real trace expansion. Globally its only zero is the identity, since equality in $\operatorname{Re}\operatorname{Tr}\pi(g)\le D$ forces $\pi(g)=I$. Compactness therefore gives $c r(g)^2\le W(g)\le C r(g)^2$. Smooth exponential coordinates show Haar volume of a small ball is comparable to its radius to the $d$th power. It follows by local Gaussian integration and an exponentially small exterior contribution that $\int e^{-bW}\,dg$ is bounded above and below by positive constants times $b^{-d/2}$, $b\ge1$. In particular
+\[
+ J_b(g)\ge c' b^{d/2}e^{-C b r(g)^2},\qquad \|J_b\|_\infty\le C' b^{d/2}.
+\]
+
+Let $h_t$ be the heat kernel of the bi-invariant Laplacian relative to Haar. On a compact smooth manifold the small-time Gaussian upper bound takes the form $h_t(g)\le C_1 t^{-d/2}\exp[-r(g)^2/(C_2 t)]$ for $0<t\le1$. For example, the on-diagonal heat kernel bound on compact manifolds and \href{https://doi.org/10.4310/jdg/1214459753}{Grigor'yan's Gaussian upper-bound theorem} give this estimate; the constant change from Riemannian volume to Haar is absorbed into $C_1$. Fix $0<\tau\le1$ sufficiently small that $(C_2\tau)^{-1}\ge C$. Then $J_b\ge\theta h_{\tau/b}$ for some $0<\theta<1$ independent of $b$. Decompose $J_b=\theta h_{\tau/b}+(1-\theta)R_b$, with $R_b$ a probability density bounded by $C_3 b^{d/2}$.
+
+Since the heat kernel is central, the $k$-fold convolution is the binomial mixture of $h_{N\tau/b}*R_b^{*(k-N)}$, $N\sim\mathrm{Bin}(k,\theta)$, with a zero convolution power interpreted as the identity measure. On $N\ge\theta k/2$ the sup-norm distance to one is bounded by $\sup_{t\ge\theta k\tau/(2b)}\|h_t-1\|_\infty$. This tends to zero if $k/b\to\infty$: the connected compact manifold has a strictly positive first Laplacian eigenvalue, and applying the heat semigroup between two fixed smoothing times bounds the kernel sup error by a constant times the centered $L^2$ contraction. On $N<\theta k/2$, at least one residual factor is present, so the sup-norm error is at most $1+C_3 b^{d/2}$. The probability of this event is at most $e^{-\theta k/8}$. Choosing $C_G$ large in $k=\lceil C_G b\rceil$ makes both contributions sum to at most $1/100$ simultaneously for every $b\ge1$. Now $k\le(C_G+1)b$ and taking $\delta_G\le[1024(C_G+1)]^{-1}$ gives the same $q,\rho$ bounds as before. Transfer positivity on the full spatial slice also holds for this group: expansion of $\exp[b(\chi_\pi+\chi_{\pi^*})/(2D)]$ into its uniformly convergent power series uses characters of tensor powers of $\pi\oplus\pi^*$ with nonnegative multiplicities. Convolution is therefore a positive semidefinite operator on every Peter--Weyl block. The temporal-gauge expansion, covariance argument and physical transfer proof otherwise use only compact Haar integration.
+
+\paragraph{Time-continuum generator and upper edge.}
+On a fixed spatial slice the convolution difference quotient satisfies $b(C_b-I)F\to\tfrac12\sum_e\Delta_eF$ uniformly for every smooth $F$, where $C_b$ is the product of the $J_b$ convolution operators. In normal coordinates the law of $\sqrt b X$ converges with all fixed moments to the centered Gaussian of identity covariance by the above quadratic estimates and Laplace rescaling; the region beyond an injectivity ball is exponentially small. Inversion symmetry makes each first moment inside that ball zero. A second-order Taylor expansion along geodesics and independence across links yield the claimed quotient, the Laplacian being the trace of the Hessian. The bounded magnetic multiplication and contraction product formula thus give the previously described Hamiltonian
+\[
+ H=(2b_0)^{-1}\sum_e(-\Delta_e)+h\sum_p W_p.
+\]
+The open-cylinder limit at fixed volume, followed by infinite time, transfers the physical lower bound without interchanging ground-state limits and strong convergence.
+
+For a direct witness write $v_G=\operatorname{Var}_{\rm Haar} f>0$ and $D_G=\sup_G|\nabla f|$. These constants are for a single Haar group element; the product around a plaquette of four independent Haar links has that law. Let $\lambda_G>0$ be the first Laplacian eigenvalue. There are $3V_s$ spatial faces and links on a torus with $V_s$ sites. The constant trial vector gives $E_0\le6hV_s$ since $W\le2$. Translation and cubic invariance of the unique positive ground state then give $\langle-\Delta_e\rangle\le4b_0h$ per link. The loss in squared norm upon projecting the ground vector onto the subspace of functions constant on a chosen plaquette's four links is at most $16b_0h/\lambda_G$. Set $\epsilon=\sqrt{16b_0h/\lambda_G}$. When $\epsilon\le v_G/12$, the pure-state trace distance estimate bounds the errors in the first and second moments of $f(U_p)$ by $2\epsilon$ each; both means have modulus at most one. Thus $\operatorname{Var}_{\psi}f(U_p)\ge v_G-6\epsilon\ge v_G/2$. Decrease $\delta_G$ further to $\min\{\delta_G,\lambda_Gv_G^2/2304\}$ to ensure this condition. The four-link Dirichlet numerator is at most $2D_G^2/b_0$ by bi-invariance. Jensen gives, at every volume and $t\ge0$, the centered autocorrelation lower bound
+\[
+ \frac{v_G}{2}\exp[-4D_G^2t/(b_0 v_G)] .
+\]
+In particular the first positive physical energy is bounded above by $4D_G^2/(b_0v_G)$ as well as bounded below by the transfer estimate. Both conclusions persist in any thermodynamic ground-state reconstruction from convergent local Schwinger functions: positivity gives the two-time gap inequality for each centered finite-slab vector before taking its limit, and the displayed plaquette witness stays positive. This applies to every compact simple group with a fixed faithful representation, retaining the spatial mesh. The small product of inverse couplings leaves the isotropic weak-coupling spatial continuum trajectory outside its range.
+
+\paragraph{A volume-uniform response to the spatial interaction.}
+At $h>0$ the ground state's plaquette expectation differs from the free Haar value even after spatial exhaustion. Here is a quantitative check independent of the gap estimate. On even spatial tori of side at least four take one disjoint $xy$ square in each $2\times2$ cell of each $z$ layer. There are $V_s/4$ chosen faces among $3V_s$ faces. Every other elementary face has at least one edge outside their union. Write $f_c=f-\int f$, $v=\int f_c^2>0$, and $D_f=\sup|\nabla f|>0$. Use a normalized product trial wave function with a factor $1+\eta f_c(U_p)$ at each chosen face. The faces have independent Haar links before applying the factors. Unchosen plaquettes have unchanged trace mean, since one unused Haar link can be integrated. For a chosen face the increase in its trace mean is
+\[
+ \frac{2\eta v+\eta^2\int f_c^3}{1+\eta^2v}\ge \frac{\eta v}{1+\eta^2v}
+ \qquad(0<\eta\le1/4).
+\]
+Its electric energy cost is at most $2\eta^2 D_f^2/[b_0(1+\eta^2v)]$. Set $\eta=\min\{1/4,b_0h v/(4D_f^2)\}$. The net energy improvement per chosen face relative to the constant trial is at least $h\eta v/[2(1+\eta^2v)]$. Using positivity of ground kinetic energy and symmetry of all faces, the ground expectation of the normalized trace therefore exceeds its Haar value by at least $\eta v/[24(1+\eta^2v)]$, uniformly in these volumes. Each individual link remains Haar by gauge invariance. The joint law on a face thus retains a detectable interaction in the limiting state.
+
+\section{Removing the spatial volume cutoff}
+Keep the spatial lattice spacing fixed. An infinite-volume reconstruction with these bounds can be obtained along a sequence of periodic spatial cubes. At each finite volume take the continuum-time ground-state process of the preceding section. Its state space is a product of compact group links. A diagonal subsequence converges on every finite collection of links at rational times, by compactness of finite-dimensional probability measures and consistency of marginals. Use the limiting Euclidean probabilities on the gauge-invariant observables. Site time reflection positivity, spatial translations and lattice symmetries pass to these cylinder limits.
+
+There is also continuity in physical time. For a fixed smooth bounded real cylinder $F$ of finitely many spatial links, the ground-state Dirichlet identity implies uniformly in the enclosing volume
+\[
+ \mathbb E|F(U_t)-F(U_s)|^2
+ \le \frac{|t-s|}{b_0}\sum_e\|\nabla_eF\|_\infty^2 .
+\]
+Apply $1-e^{-z}\le z$ in its transfer spectral measure. Products at finitely many times inherit continuity by telescoping and boundedness. This extends the limiting expectations to real times; smooth local functions determine the continuous cylinder laws on compact sets. Positivity and time reflection give the usual OS Hilbert space by completion of positive-time cylinder sums. Its right-shift contractions are strongly continuous, by the finite-volume contractions, continuity just proved and density. Write $H_\infty$ for their nonnegative self-adjoint generator.
+
+For any bounded continuous local positive-time cylinder sum with finite-volume vector $v_L$, the finite-volume gap gives, at all $t\ge0$,
+\[
+ 0\le \langle v_L,e^{-t(H_L-E_{0,L})}v_L\rangle
+       -|\langle\Omega_L,v_L\rangle|^2
+ \le e^{-m_{\rm low}t}
+ (\|v_L\|^2-|\langle\Omega_L,v_L\rangle|^2).
+\]
+These continuous cylinder functions are OS-dense: continuous functions are dense in the ordinary $L^2$ of each compact finite marginal, and the reflected norm is bounded by the ordinary norm by Cauchy--Schwarz. Gauge averaging preserves this approximation. All terms are bounded local Schwinger correlations, including the norm at the reflection plane. Taking the cylinder limits and using density gives a unique vacuum and the same lower bound on its orthogonal complement in this reconstruction. The plaquette autocorrelation lower bound survives and excludes a spectral threshold above the specified finite upper bound. This establishes existence of a subsequential interacting lattice-space, continuous-time theory with a nonzero finite-energy gauge-invariant state. The spatial lattice and the coupling restriction remain part of its definition. No equality to a mesh-first continuum phase is used.
+\section{A tube obstruction for small temporal couplings}
+Use Haar probability on $SU(2)$ and put $\chi(g)=\operatorname{Tr}g$. The bond weight $w_b$ is $e^{b\chi/2}$ divided by its Haar integral.
+An open spatial box has two sites in each of directions $x,y$ and $N$
+sites in direction $z$. Each transverse square is an elementary $xy$
+face with four distinct vertices. Give the $xz,yz$ faces coupling $B$,
+the $xy$ faces coupling zero, and the $tx,ty$ faces coupling $\epsilon>0$.
+
+\begin{theorem}
+For $b_{tz}=0$ and each fixed $\epsilon>0$, there are $B_N=K_\epsilon N^2$, with fixed $K_\epsilon>0$,
+such that the centered normalized physical transfer has norm at least
+$1-Cq^N$ with $q<1$ depending on $\epsilon$. A gauge-invariant
+variational witness is the sign of the trace of one elementary
+$xy$ face. The same conclusion holds with $b_{tz}=\epsilon$ for
+every fixed $\epsilon>0$.
+\end{theorem}
+Here the time limit can be taken at each finite spatial box and
+finite couplings. We vary the spatial aspect ratio and allow unequal
+spatial couplings.
+
+\paragraph{Spatial preparation.}
+Orient the four links of each transverse ring clockwise, inverting
+coordinate links as necessary. Fix the $z$ edges in each spatial
+slice to identity by independent gauges propagated from the four
+first-row sites. Haar translation along each of these four disjoint
+trees leaves four independent Haar links in the first ring. For each
+one, the subsequent ring links along $z$ form a Markov chain with
+transition $w_B(u'u^{-1})\,du'$, independently across the four chains.
+Every $xz,yz$ weight gives precisely one transition; $xy$ weights
+are constant. Denote this normalized law by $\pi_{B,N}$. At fixed
+$N$ it converges weakly as $B\to\infty$ to the law of the four first
+row links repeated in all rows: $w_B\,dg$ concentrates at the unique
+maximizer of $\chi$ by an identity-neighborhood comparison.
+The common clockwise ring holonomy $a$ in this limit is Haar.
+
+\paragraph{Transfer.}
+Between slices $u,v$, integrate the temporal link variables with
+the temporal face weights to obtain $K_N(u,v)$. Independent spatial
+gauge changes of $u,v$ are absorbed by Haar translations of the temporal
+links. Thus the previous gauge fixing can be performed slice by slice.
+The transfer is $Tf(u)=\int K_N(u,v)f(v)\,d\pi_{B,N}(v)$; iterating
+it gives precisely the Wilson integrals with a spatial weight at each
+time. This is unitarily equivalent, up to an overall normalization,
+to putting half the spatial action on either side of the temporal kernel. Normalizing the spatial slice law multiplies every transfer eigenvalue by the same constant, which cancels from the quotient before comparing different $N$.
+The latter is real, continuous, symmetric and strictly positive
+pointwise. The simple top eigenvalue $\lambda_0$ has positive normalized
+eigenfunction $\psi$, invariant under the remaining spatial gauges.
+The stationary transition is $K_N(u,v)\psi(v)d\pi(v)/(\lambda_0\psi(u))$
+with marginal $\psi^2d\pi$. Our test uses the associated centered
+subspace. Wilson transfer positivity also follows from the nonnegative
+character coefficients of the temporal convolutions and Haar gauge
+projection; the lower Rayleigh estimate only uses self-adjointness.
+
+\paragraph{Uncoupled temporal rows.}
+When $b_{tz}=0$, integration at the four temporal vertices of one
+ring with input/output holonomies $a,b$ gives
+\[
+ k(a,b)=\sum_{j=0,1/2,\ldots}\alpha_j^4\chi_j(a)\chi_j(b),
+ \qquad
+ \alpha_j=(2j+1)^{-1}\int w_\epsilon(g)\chi_j(g)\,dg.
+\]
+Indeed the four central increments give four convolutions and
+integration over the relative base frame projects onto class
+functions by character orthogonality. Equivalently expand each weight
+and integrate the four vertex variables successively. Characters are
+real; $\alpha_0=1$, $0<\alpha_j\le1$. Positivity follows by expanding
+the exponential of $\epsilon\chi/2$ in tensor powers of the defining
+representation, which contain every spin with nonnegative multiplicities.
+By Plancherel $\sum(2j+1)^2\alpha_j^2=\int w_\epsilon^2<\infty$,
+so the series converges absolutely and uniformly. The kernel is
+strictly positive by its original integral. Between two whole slices
+$K_N$ is the product over rings of their $k$. In the diagonal limit
+it equals $k(a,b)^N$.
+
+The global maximum $M=k(I,I)=k(-I,-I)$ is reached only at these two
+points: $\chi_j(a)\chi_j(b)\le(2j+1)^2$ and the defining term can
+attain four only there. Consequently
+\[m_1=\max_{\chi(a)\ge0,\,\chi(b)\le0} k(a,b)<M.\]
+Choose an identity ball $U$ of Haar-null boundary with
+$m_0=\inf_{U\times U}k>m_1$.
+
+\paragraph{Finite-$B$ variational estimate.}
+Partition the slices into $+,-$ according to the trace of the first
+ring $a_1$. Ties are $\pi_{B,N}$-null. The squared Hilbert--Schmidt
+norm of $T_{+-}=\mathbf1_+T\mathbf1_-$ is the integral of
+$\mathbf1_{+,-}K_N^2$ against $\pi_{B,N}^{\otimes2}$. At fixed $N$,
+weak convergence and null limiting boundaries give
+$\limsup_{B\to\infty}\|T_{+-}\|_{\rm HS}\le m_1^N$.
+The Rayleigh quotient of $\mathbf1_{\{a_1\in U\}}$ likewise tends
+to a value at least $|U|m_0^N$, where $|U|$ is Haar mass. Thus there
+is a finite $B_N$ with $\lambda_0\ge |U|m_0^N/2$ and
+$\|T_{+-}\|\le 2m_1^N$.
+
+Negate the same one edge of every ring in all rows of a slice.
+This preserves $\pi_{B,N}$ (each affected longitudinal face has two
+negations). Negating it in both input and output preserves the
+temporal kernel. This symmetry interchanges the signs and preserves
+$\psi$ by uniqueness. Therefore $f=\operatorname{sign}(\chi(a_1))\psi$
+is centered, of unit norm, and
+\[
+ \lambda_0-\langle f,Tf\rangle
+ =4\langle \mathbf1_+\psi,T_{+-}\mathbf1_-\psi\rangle
+ \le 2\|T_{+-}\|.
+\]
+Dividing by $\lambda_0$ gives the first assertion.
+
+\paragraph{Positive temporal couplings.}
+First take $b_{tz}=\epsilon$; the comparison below also permits three unequal fixed positive coefficients. At fixed $N$ the kernel still has all the
+properties needed for the weak-convergence comparison. We derive
+strict bounds on its growth in $N$ in the diagonal limit. There the
+four spatial row links are constant down $z$. Gauges constant
+along individual $z$ lines reduce each ring to three identities and
+a closing edge $a$ (respectively $b$). Write $h=(h_1,\ldots,h_4)$ for
+the time links in a row and put, with cyclic indices,
+\[
+ V_\epsilon(h)=\prod_{i=1}^4 w_\epsilon(u_i h_{i+1}v_i^{-1}h_i^{-1}),
+ \qquad J_\epsilon(h,h')=\prod_{i=1}^4 w_\epsilon(h_i'h_i^{-1}),
+\]
+where $u_4=a,v_4=b$. The temporal integral $Z_N(a,b;\epsilon)$ consists
+of $N$ row weights $V_\epsilon$ and $N-1$ vertical bonds $J_\epsilon$.
+In operator notation
+\[
+ Z_N=\langle\sqrt{V_\epsilon},D_\epsilon^{N-1}\sqrt{V_\epsilon}\rangle,
+ \qquad D_\epsilon=M_{\sqrt{V_\epsilon}}J_\epsilon M_{\sqrt{V_\epsilon}} .
+\]
+\paragraph{Strict twist cost at every positive temporal coupling.}
+For the diagonal spatial-row limit of the tube, the following argument gives
+\[
+ \Lambda(a,b)<\Lambda(I,I)\quad\text{if the orthogonal map }
+ \Omega:h\longmapsto a h b^{-1}\text{ on unit quaternions is nonidentity}.
+\]
+Here $\Lambda$ is the largest row transfer eigenvalue, and all three temporal couplings are fixed and strictly positive. They may be unequal by orientation. The scalar normalization factors of the Wilson weights depend on the couplings and the number of bonds only. We keep these factors implicit in the kernel comparisons below, using the same ones for all twists.
+
+Regard a unit quaternion as a vector of $S^3\subset\mathbb R^4$, so
+$\operatorname{Tr}(u v^{-1})/2=u\cdot v$. After the two background gauges on the transverse ring, three horizontal factors are proportional to $\exp(c_i h_i\cdot h_{i+1})$ and the closing one is proportional to $\exp(c_4 h_4\cdot\Omega h_1)$, with $c_i>0$. Their product is $V_\Omega(h)$. The untwisted vertical transfer $J$ joins each row vertex to its copy in the next row with factor proportional to $\exp(c_z h_i\cdot h_i')$, $c_z>0$. It is compact, positive semidefinite (by the positive Wilson convolution coefficients), and has strictly positive continuous integral kernel in spin coordinates. The row operator $D_\Omega=M_{\sqrt{V_\Omega}}J M_{\sqrt{V_\Omega}}$ is positive semidefinite, has strictly positive continuous kernel, and by the compact positive-kernel Perron theorem has a simple largest eigenvalue $\Lambda_\Omega>0$ with strictly positive eigenfunction. The operator $K_\Omega=J M_{V_\Omega}$ is similar to $D_\Omega$ by the bounded invertible multiplier $M_{\sqrt{V_\Omega}}$. In particular it has the same simple leading eigenvalue with positive right and left eigenfunctions in spin coordinates.
+
+The left and right unit-quaternion actions preserve orientation on $\mathbb R^4$, so an orthogonal choice of coordinates puts $\Omega$ into rotations by $\theta_1,\theta_2$ on two orthogonal planes. Use these coordinates at every vertex and identify the planes with $\mathbb C^2$. Write
+\[
+ h_i=(\sqrt{r_i} e^{i\varphi_{i1}},\sqrt{1-r_i} e^{i\varphi_{i2}}).
+\]
+The uniform probability on $S^3$ is $dr_i\,d\varphi_{i1}d\varphi_{i2}/(2\pi)^2$, $0<r_i<1$, as follows for example by normalizing two independent complex standard Gaussians. A simultaneous phase rotation of each species at every vertex fixes $J$ and $V_\Omega$. It preserves the unique positive normalized eigenfunction of $D_\Omega$ and hence the Perron eigenvector of $K_\Omega$. We need only the subspace of total charge zero in both species. In the Fourier transform of the eight phase variables this is
+\[
+ L^2((0,1)^4,dr)\otimes\ell^2(\mathcal Q),\qquad
+ \mathcal Q=\{k\in\mathbb Z^{4\times2}:\textstyle\sum_i k_{i\alpha}=0\quad
+      (\alpha=1,2)\}.
+\]
+
+Put $s_{i1}=\sqrt{r_i}$ and $s_{i2}=\sqrt{1-r_i}$. The vertical operator is diagonal in the Fourier charges and has a strictly positive radial kernel $J_k(r,r')$ at each $k$: up to the common positive normalization it is
+$\prod_{i,\alpha} I_{k_{i\alpha}}(c_z s_{i\alpha}s'_{i\alpha})$.
+For positive argument all these modified Bessel coefficients are positive, including negative integral orders by $I_{-n}=I_n$. Expand the horizontal bond factors using $e^{x\cos t}=\sum_{n\in\mathbb Z}I_n(x)e^{int}$. The Fourier coefficient $\widehat V_\Omega(l;r)$ for $l\in\mathcal Q$ is the sum over integer flows $m_{i\alpha}$ on the four oriented ring edges, constrained by their divergences $l_{i\alpha}$. Each contribution has the untwisted positive weight
+\[
+ \mathrm{const.}\prod_{i,\alpha} I_{m_{i\alpha}}(c_i s_{i\alpha}s_{i+1,\alpha})
+\]
+times the phase $\exp[i(m_{41}\theta_1+m_{42}\theta_2)]$, up to the uniform choice of Fourier signs. Here $i+1$ is cyclic. These expansions are absolutely convergent, since the sum of unrestricted absolute bond coefficients is finite. The divergence equations have a solution for every $l\in\mathcal Q$. In each species, adding one to the flow around the entire oriented ring leaves $l$ unchanged. Thus whenever any $\theta_\alpha$ is nonzero modulo $2\pi$, there are two strictly positive terms with different phases for every $l$ and every interior $r$. Strictness in the triangle inequality gives
+\[
+ |\widehat V_\Omega(l;r)|<\widehat V_I(l;r).
+\]
+This handles a closing rotation by $\pi$ as well.
+
+The Fourier-radial matrix kernel of $K_\Omega$ at $(k,r),(k',r')$ is
+$J_k(r,r')\widehat V_\Omega(k-k';r')$. It follows first on finite-charge functions from the Fourier expansion, and then on $L^2$ by bounded extension (the kernel is Hilbert--Schmidt by unitary Fourier transformation of the continuous spin-space kernel). Its absolute value is strictly dominated by the strictly positive kernel of $K_I$ throughout the charge-zero sector up to radial null sets. For clarity, the adjoint of this latter operator has a Perron vector $w$ strictly positive in the Fourier-radial cone as well. Indeed the spin-space constant has nonnegative Fourier coefficients supported at $k=0$. Apply $\Lambda_I^{-n}(K_I^*)^n$ to that constant. These vectors have nonnegative Fourier coefficients and converge in norm to a nonzero multiple of the adjoint Perron vector, since $K_I$ is similar to a compact positive semidefinite operator with simple leading eigenvalue, and the spin-space right Perron vector pairs positively with the constant. The limit is nonnegative, and applying $K_I^*$ once gives strictly positive values almost everywhere by its positive matrix kernel. This is the positive-kernel Perron comparison in the Fourier-radial representation.
+
+Let $v$ be a leading eigenvector of $K_\Omega$ in the charge-zero sector. Componentwise domination yields $\Lambda_\Omega |v|\le |K_\Omega|\,|v|< K_I |v|$ almost everywhere, with $|K_\Omega|$ here denoting pointwise kernel modulus. Strictness follows by integration over the positive-measure set where $|v|>0$. Pairing with $w$ gives $\Lambda_\Omega<\Lambda_I$. The operator $D_\Omega$ depends norm-continuously on the spin-space twists, so $\Lambda$ is continuous. The kernel of $(a,b)\mapsto(h\mapsto ahb^{-1})$ consists of $(I,I),(-I,-I)$, both outside the compact opposite-sign sector $\chi(a)\ge0,\ \chi(b)\le0$. Therefore the maximum $m_1$ on this sector is strictly below $\Lambda(I,I)$. Choose a fixed neighborhood $U$ of $I$ with $m_0=\inf_{U\times U}\Lambda>m_1$.
+
+Finally, $Z_N=\langle\sqrt{V_\Omega},D_\Omega^{N-1}\sqrt{V_\Omega}\rangle$ is at most $\|\sqrt{V_\Omega}\|^2\Lambda_\Omega^{N-1}$ uniformly with bounded prefactor. It is bounded below near $(I,I)$ by $\Lambda_\Omega^{N-1}$ times the squared overlap of $\sqrt{V_\Omega}$ with the positive ground eigenfunction. This overlap stays bounded away from zero on $\overline U\times\overline U$ after shrinking $U$, by continuity of the simple top spectral projection. Hence the finite-$B$ comparison and sign variational argument apply for every fixed positive choice of the temporal orientation couplings.
+
+\paragraph{A quadratic spatial coupling suffices.}
+The weak-convergence argument for each fixed $N$ can be made quantitative. Each of the four spatial link chains along $z$ starts from Haar; its successive increments are independent with density $w_B$. Write $r$ for the group distance of an increment to identity. The compact quadratic estimates derived above for the Wilson weight imply $\mathbb E_B e^{c B r^2}\le C$ for some $c>0$, $C<\infty$ and every $B\ge1$: use half the Gaussian upper exponent in the integral. If any row link is at distance greater than $\delta$ from its first-row value, the triangle inequality and Cauchy--Schwarz imply $\sum r_i^2>\delta^2/N$ for that column. The probability of this bad set in one spatial slice is at most
+\[
+ 4 C^N e^{-cB\delta^2/N}.
+\]
+At $B=K_\epsilon N^2$ the exponential rate of this upper bound can be made arbitrarily negative after $\delta>0$ is chosen. For two independent spatial slices use the union bound.
+
+On the complementary good set, replace every spatial row link by its first-row value in the temporal integral. All $z$ links are identities in spatial axial gauge. Smoothness of the normalized trace and bi-invariance bound the total change in the logarithm of the horizontal temporal weights by $C_\epsilon N\delta$, uniformly in the temporal spins. The vertical temporal weights are identical. The same multiplicative comparison holds after integration. On the bad set the full kernel is bounded by $C_\epsilon'{}^N$, from bounded per-bond weights. The frozen cross-sector kernel is at most a constant times $m_1^{N-1}$ and the identity-neighborhood kernel at least a positive constant times $m_0^{N-1}$ (in the uncoupled-row case use the exact powers). The good-set cross Hilbert--Schmidt norm is therefore at most $C e^{C_\epsilon N\delta}m_1^{N-1}$. Its bad-set contribution is at most $C_\epsilon'{}^N$ times the square root of the bad probability. On the good part of $U\times U$ the Rayleigh numerator for the indicator test has lower bound $c' e^{-C_\epsilon N\delta}m_0^{N-1}$ for large $N$, since the first-row holonomies are independently Haar and the bad probability tends to zero. Choose $\delta$ small compared to $\log(m_0/m_1)$, then choose $K_\epsilon$ large enough to suppress the bad-set contribution. This proves the exponential comparison with the stated quadratic coupling. The constant depends on the temporal couplings; the argument supplies no nonzero lower bound on the own-face coupling $b_{xy}$.
+
+\paragraph{Visibility in the untransformed plaquette trace.}
+The same argument bounds the Hilbert--Schmidt norm of $\mathbf1_{\{|\chi(a_1)|\le1\}}T$ using that sector against \emph{all} $b$. The limiting maximum there is strictly below the untwisted maximum: an $a$ with $|\chi(a)|\le1$ cannot give the identity twist with any $b$. For $b_{tz}=0$ use the strict kernel maximum, and otherwise use the strict row eigenvalue comparison above. By shrinking $U$ and increasing $K_\epsilon$ in the quadratic comparison if necessary, the ground probability of $|\chi(a_1)|\le1$ is exponentially small, since $\|\mathbf1_{\{|\chi|\le1\}}\psi\|\le\|\mathbf1_{\{|\chi|\le1\}}T\|/\lambda_0$. Thus the centered vector $\chi(a_1)\psi$ has inner product at least $1-o(1)$ with the sign trial. If the latter has Rayleigh quotient at least $1-\delta_N$ for the normalized transfer, its squared projection below $1-\sqrt{\delta_N}$ is at most $\sqrt{\delta_N}$. By Cauchy--Schwarz the ordinary trace retains nonvanishing spectral weight above this threshold. Center symmetry at $b_{xy}=0$ is used here.
+
+\paragraph{Scope.}
+The two large orientations $xz,yz$ share an axis, outside the
+disjoint-pair regime of Shen (arXiv:2611.39042, Theorem 1.2).
+The witness is an elementary contractible loop; its own face
+weight is constant. At any fixed finite box small positive
+$xy$ couplings perturb the isolated spectral values continuously
+(conjugate the transfer to fixed product Haar space). This can give
+positive $xy$ couplings tending to zero with the chosen sequence;
+no fixed positive lower bound on them is claimed.
+If face-dependent coefficients may vanish, this tube can also be
+embedded in a larger periodic spatial cube by setting off-tube
+face weights constant and decoupling the additional links. This
+does not preserve orientation homogeneity on that larger cube.
+No conclusion is drawn for three equal, large spatial couplings
+in periodic cubic volumes.
+
+\section{A reproducible transfer-spectrum check}
+On a single open spatial square the gauge-invariant coordinate is its conjugacy class. The character basis $\chi_n$, indexed by dimension $n+1$, gives an independent check on time and energy normalizations. The pure electric transfer eigenvalues on the loop are $c_n^4$. Splitting the electric factors on both sides instead of the magnetic ones preserves nonzero eigenvalues. The resulting matrix at spacing $a_t$ is
+\[
+ (c_n c_j)^2 e^{-u}\{I_{|n-j|}(u)-I_{n+j+2}(u)\}.
+\]
+Character orthogonality and the sine product formula give the braces. At $b_0=1$ the Hamiltonian has diagonal $2n(n+2)+h$ and nearest off-diagonals $-h/2$. At $h=1/16384$ the Hamiltonian gap is in $[6.000000000217,6.000000000218]$. The corresponding finite-step intervals are $[6.695656245712,6.695656245713]$ at $a_t=1/4$ and $[6.047049071542,6.047049071543]$ at $a_t=1/64$. The \href{https://github.com/nazeeh111/open-physics/tree/main/problems/yang-mills-existence-mass-gap/slab_test}{reproduction script} uses rational series bounds and spectral residuals including the infinite tail. Disjoint residual intervals and a min--max bound on the third level identify the two eigenvalues. These enclosures test the normalization on one square; the volume-uniform theorem uses the analytic switching proof.
+
+\section{What the slab bound would require after spatial coarse graining}
+The counting proof has a version useful for testing an effective action. Suppose the reference evolution on temporal link columns is as above, with a real bounded extra interaction $V_X$ for each finite set of variables $X$. Split each doubled factor using the constant $e^{-2\sup V_X}$. Its conditional mark probability is at most $p_X=1-e^{-2\operatorname{osc}V_X}$. Attach to $X$ a coarse hyperedge $H_X$ containing both knots of every column block in which it has an argument (including any assigned boundary argument). Assign an upper flag separately to each interaction via its own independent uniform random variable, i.e. open it when that uniform is below $p_X$. With independent flags, the spatial-step counting factor in the proof is replaced by
+\[
+ B=\sup_v\sum_{X:\,v\in H_X} (|H_X|-1)p_X
+          e^{m\operatorname{diam}_t H_X+\nu\operatorname{diam}_s H_X}.
+\]
+The diameters are in coarse temporal steps and spatial lattice units. As before, $\rho e^m<1$ and $B K_m<1$ suffice for exponential covariance decay on the retained knots. This statement applies directly to a finite positive Gibbs law with the specified factorization; for infinite families a finite approximation with a justified limiting law is needed. To use a coarse action for the original four-dimensional question one would also need reflection positivity or a separate physical transfer reconstruction, and matching to a determining family of physical observables at a fixed macroscopic scale. For example, the usual bare $SU(2)$ anisotropic parametrization sets $b=4a_s/(g_0^2a_t)$, $u=4a_t/(g_0^2a_s)$, with $bu=16/g_0^4$. This is a bare parameter identity; a physical anisotropy at finite coupling needs calibration \cite{klassen}. Holding the spatial spacing while taking the time-generator limit does not remove it. The counting condition itself requires $56(1-e^{-4u})<1$ since $k\ge1$ and $e^mK_m>1$. Increasing the temporal block length cannot reach isotropic weak coupling with these bare spatial flags. The pinned October construction provides estimates at many scales. Its \href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM/RG/History.lean}{history and coupling band} keep the named inverse coefficient above $1/2$. At the bare isotropic level this gives $bu>1/4$, outside our explicit $SU(2)$ range. The \href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM/RG/PathActions.lean}{coarse path action} also contains nonplaquette terms and a polymer factor. One cannot substitute its quadratic coefficient for two independent Wilson couplings. A comparison of that effective law to the oscillation and one-link smoothing requirements above, with the probes in its selected physical phase, remains open.
+
+\begin{thebibliography}{9}
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}.
+\bibitem{os} K. Osterwalder and E. Seiler, Gauge field theories on a lattice, Ann. Phys. 110 (1978), 440--471.
+\bibitem{luscher} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977), 283--292.
+\bibitem{munster} G. M\"unster, \href{https://www.sciencedirect.com/science/article/pii/0550321381905708}{Strong coupling expansions for the mass gap in lattice gauge theories}, Nucl. Phys. B 190 (1981), 439--453.
+\bibitem{yarotsky} D. Yarotsky, \href{https://arxiv.org/abs/math-ph/0412040}{Ground states in relatively bounded quantum perturbations of classical lattice systems}, Commun. Math. Phys. 261 (2006), 799--819.
+\bibitem{klassen} T. R. Klassen, \href{https://arxiv.org/abs/hep-lat/9803010}{The anisotropic Wilson gauge action}, Nucl. Phys. B 533 (1998), 557--575.
+\bibitem{shen} H. Shen, \href{https://arxiv.org/abs/2611.39042}{Anisotropic lattice Yang--Mills: mass gap at semi-strong couplings} (2026).
+\end{thebibliography}
+\end{document}

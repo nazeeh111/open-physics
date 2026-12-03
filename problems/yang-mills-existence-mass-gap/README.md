@@ -2,6 +2,12 @@
 
 **Open, checked December 3, 2026.** Clay asks for a nontrivial four-dimensional continuum theory and a finite positive physical mass threshold for every compact simple gauge group. The results here test specific routes from lattice models. [Clay status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) · [Jaffe and Witten, §§3–4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
 
+## An interacting continuous-time gap at fixed spatial spacing
+
+For Wilson theory on three spatial lattice directions, a block of temporal steps mixes a single group link. A two-copy expansion bounds the probability that spatial plaquette interactions transmit dependence across those blocks. The resulting lower bound concerns the physical transfer operator and is uniform in spatial volume. It applies to every fixed compact connected simple gauge group with a faithful unitary action, for sufficiently small product of the spatial and temporal inverse couplings. Strong-coupling gaps and weak-interaction stability are established results. This paper gives a direct finite-step bound, constants, and its continuous-time limit. [Paper](paper/slab-transfer.pdf) · [LaTeX](paper/slab-transfer.tex)
+
+For SU(2), write the temporal coupling as b₀/aₜ and the spatial coupling as haₜ. If 0 < b₀h ≤ 1/8192, the continuous-time, infinite-spatial-volume construction has a physical spectral threshold between 1/(6b₀) and 16/b₀. A plaquette has nonzero finite-energy spectral weight, and its mean differs from its independent-Haar value for h > 0. The spatial mesh is retained. A separate square-tube example makes the temporal gap tend to zero with two increasing spatial couplings, even at fixed positive temporal couplings. The isotropic four-dimensional continuum problem remains open. [One-plaquette spectral certificates](slab_test/) · [Lean scope](lean/README.md)
+
 ## The selected phase from periodic Wilson correlations
 
 The reflected correlation of a local word minus its translate by a fixed physical time τ is the second difference C(t) − 2C(t+τ) + C(t+2τ). It is nonnegative on a periodic Wilson lattice. In the continuum its energy measure is the original measure times (1−exp(−τE))². This cancels the vacuum and retains the support at every positive energy.
