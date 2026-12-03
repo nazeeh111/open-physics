@@ -327,3 +327,5 @@ The supremum ranges over all finite ensembles of positive semidefinite trace-one
 **Anisotropic transfer gap.** [Temporal blocking, continuum-time gap and square-tube obstruction](problems/yang-mills-existence-mass-gap/paper/slab-transfer.pdf). The positive gap and finite-energy witness hold in an interacting model after temporal refinement and spatial volume exhaustion. Spatial continuum removal and a bound in the designated four-dimensional phase remain open.
 
 **Weak-coupling replica test.** The [raw-swap and tree-gauge estimates](problems/yang-mills-existence-mass-gap/paper/slab-transfer.pdf) quantify why direct link exchanges cease to separate local faces as β grows. A small action cost for gauge-aligned switches at physical distances is open.
+
+**Repeated aligned exchanges.** A [finite-volume winding observable](problems/yang-mills-existence-mass-gap/paper/slab-transfer.pdf) has subexponential relaxation for updates consisting solely of aligned residual exchanges, even though their acceptance tends to one at weak coupling. The physical Hamiltonian gap on the continuum trajectory remains open.
