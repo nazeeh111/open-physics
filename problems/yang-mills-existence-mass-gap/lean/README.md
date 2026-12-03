@@ -28,3 +28,9 @@ The final isolated build on December 2 started with empty project artifacts and 
 ## Conditional update moments
 
 `SweepMoment` proves conditional-product cancellation for finite fibers and the corresponding endomorphism polynomial identities, including telescoping one-update residuals. The physical spectral conversion, the link support bound, the SU(2) plaquette and slab estimates, and the SO(3) heat-kernel example use analytic proofs. The final five-target `lake build` rebuilt all five local modules against pinned dependencies and exited successfully without warnings (1,524 jobs). All fifteen audited declarations depend only on the three standard axioms above. To print the four additional audits, run `lake env lean SweepMoment.lean`.
+
+## Layer bound
+
+`LayerBound.symmetric_convex_bound` proves the finite-sequence implication behind the positive-time estimate. Its inputs are nonnegativity, a total sum bound, periodic reflection symmetry, the initial-step inequality and discrete convexity away from contact. The Wilson reflection-positivity proof that supplies those inputs is analytic. Run `lake env lean LayerBound.lean` to print all three module audits.
+
+The clean six-module build passed without warnings on December 3 (1,526 jobs). All eighteen audited declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
