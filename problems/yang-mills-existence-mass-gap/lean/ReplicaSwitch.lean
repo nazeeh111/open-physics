@@ -152,10 +152,60 @@ theorem coarse_count (rho q : ℝ) (hr : rho ≤ 1 / 25) (hq0 : 0 ≤ q) (hq : q
     _ ≤ 56 * q * 2 * (3 / 2) * (27 / 23) := mul_le_mul_of_nonneg_left hk (by positivity)
     _ ≤ _ := by linarith
 
+/-- Mass of an event in a finite probability space. -/
+def eventMass {W : Type*} [Fintype W] (P : Law W) (e : W → Bool) : ℝ :=
+  ∑ z, if e z then P.weight z else 0
+
+/-- Composing any event with a probability-weight-preserving involution
+preserves its mass, including events depending only on one switched marginal. -/
+theorem switched_mass {W : Type*} [Fintype W] (P : Law W) (swap : W → W)
+    (inv : Function.Involutive swap) (weights : ∀ z, P.weight (swap z) = P.weight z)
+    (e : W → Bool) : eventMass P (fun z => e (swap z)) = eventMass P e := by
+  have h := inv.bijective.sum_comp (fun z => if e z then P.weight z else 0)
+  simpa only [eventMass, weights] using h
+
+/-- A split face is covered by a bad switched event and seven fixed mixed
+patterns. The cover may overlap and the switch may depend on the full state. -/
+theorem split_face_bound {W : Type*} [Fintype W] (P : Law W) (swap : W → W)
+    (inv : Function.Involutive swap) (weights : ∀ z, P.weight (swap z) = P.weight z)
+    (split bad : W → Bool) (mixed : Fin 7 → W → Bool) (d h : ℝ)
+    (cover : ∀ z, split z = true → bad (swap z) = true ∨ ∃ i, mixed i z = true)
+    (hb : eventMass P bad ≤ d) (hm : ∀ i, eventMass P (mixed i) ≤ h) :
+    eventMass P split ≤ d + 7 * h := by
+  let term (e : W → Bool) (z : W) := if e z then P.weight z else 0
+  let switched := fun z => bad (swap z)
+  have pos (e : W → Bool) (z : W) : 0 ≤ term e z := by
+    cases he : e z <;> simp [term, he, P.nonneg]
+  have localBound (z : W) : term split z ≤ term switched z + ∑ i, term (mixed i) z := by
+    have hsum : 0 ≤ ∑ i, term (mixed i) z := Finset.sum_nonneg (fun (i : Fin 7) _ => pos (mixed i) z)
+    cases hs : split z with
+    | false => simpa only [term, hs, Bool.false_eq_true, if_false] using
+        add_nonneg (pos switched z) hsum
+    | true =>
+      rcases cover z hs with ha | ⟨i, hi⟩
+      · have eqv : term split z = term switched z := by simp [term, hs, switched, ha]
+        exact eqv.le.trans (le_add_of_nonneg_right hsum)
+      · have eqv : term split z = term (mixed i) z := by simp [term, hs, hi]
+        have single := Finset.single_le_sum (f := fun j => term (mixed j) z)
+          (fun j _ => pos (mixed j) z) (Finset.mem_univ i)
+        exact eqv.le.trans (single.trans (le_add_of_nonneg_left (pos switched z)))
+  calc
+    _ ≤ ∑ z, (term switched z + ∑ i, term (mixed i) z) :=
+      Finset.sum_le_sum (fun z _ => localBound z)
+    _ = eventMass P switched + ∑ i, eventMass P (mixed i) := by
+      rw [Finset.sum_add_distrib, Finset.sum_comm (s := (Finset.univ : Finset W)) (t := (Finset.univ : Finset (Fin 7)))]
+      rfl
+    _ ≤ d + ∑ _i : Fin 7, h :=
+      add_le_add ((switched_mass P swap inv weights bad).le.trans hb)
+        (Finset.sum_le_sum (fun i _ => hm i))
+    _ = _ := by simp
+
 #print axioms replica_identity
 #print axioms marginalize
 #print axioms disconnected_cancels
 #print axioms covariance_bound
 #print axioms factor_attained
 #print axioms coarse_count
+#print axioms switched_mass
+#print axioms split_face_bound
 end ReplicaSwitch

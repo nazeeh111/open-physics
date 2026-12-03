@@ -325,3 +325,5 @@ The supremum ranges over all finite ensembles of positive semidefinite trace-one
 **Local periodic test.** [Selected-phase correlation formula](problems/yang-mills-existence-mass-gap/paper/phase-threshold.pdf) reduces the full threshold to one growing-separation statistic on a matching diagonal of periodic lattices. [Physical-time measurements](problems/yang-mills-existence-mass-gap/sweep_test/physical/) check its finite-box ingredients. The required exponential Wilson estimate stays open.
 
 **Anisotropic transfer gap.** [Temporal blocking, continuum-time gap and square-tube obstruction](problems/yang-mills-existence-mass-gap/paper/slab-transfer.pdf). The positive gap and finite-energy witness hold in an interacting model after temporal refinement and spatial volume exhaustion. Spatial continuum removal and a bound in the designated four-dimensional phase remain open.
+
+**Weak-coupling replica test.** The [raw-swap and tree-gauge estimates](problems/yang-mills-existence-mass-gap/paper/slab-transfer.pdf) quantify why direct link exchanges cease to separate local faces as β grows. A small action cost for gauge-aligned switches at physical distances is open.

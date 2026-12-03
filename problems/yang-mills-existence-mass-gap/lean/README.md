@@ -1,6 +1,6 @@
 # Formal scope
 
-The project pins Lean 4.19.0 and mathlib v4.19.0. The December 3 clean build compiled all fourteen project modules from empty project outputs against the pinned dependency cache. It completed 2,206 jobs without warnings. All 51 audited declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
+The project pins Lean 4.19.0 and mathlib v4.19.0. The December 3 clean build compiled all fourteen project modules from empty project outputs against the pinned dependency cache. It completed 2,206 jobs without warnings. All 53 audited declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
 From this directory, run the build and print the declaration audits as needed.
 
@@ -71,4 +71,4 @@ Dividing by the variance 2/3 gives the conditional bridge error 43/72 and the im
 
 `ReplicaSwitch` proves that twice the covariance of two real observables under a finite probability law equals the expectation of the product of their differences on two independent draws. A normalized conditional distribution may attach a decoration to the pair. Summing over decorations recovers the original product law. If an involution preserves the decorated weight and the connection event, negates the source difference on disconnected states and preserves the sink difference there, the disconnected contribution vanishes. The covariance is bounded in absolute value by twice the product of the observable bounds times the probability of connection. A fair-bit example attains the factor two.
 
-The scalar count gives (1+2ρ)/(1−2ρ) ≤ 27/23 when ρ ≤ 1/25. For 0 ≤ q ≤ 1/256 the resulting factor 56·q·2·(3/2)·(1+2ρ)/(1−2ρ) is at most 567/736 < 1. Constructing the switch, proving the Wilson activity and connectivity estimates, and extending finite sums to compact-group integrations are separate analytic steps. Run `lake env lean ReplicaSwitch.lean` for the six audits.
+The scalar count gives (1+2ρ)/(1−2ρ) ≤ 27/23 when ρ ≤ 1/25. For 0 ≤ q ≤ 1/256 the resulting factor 56·q·2·(3/2)·(1+2ρ)/(1−2ρ) is at most 567/736 < 1. Constructing the switch, proving the Wilson activity and connectivity estimates, and extending finite sums to compact-group integrations are separate analytic steps. The module also proves invariance of any event mass under a weight-preserving involution. If a split face implies either a bad event after switching or one of seven fixed mixed events, the mass of the split is at most d+7h given the original bad-event bound d and a bound h for each mixed event. The events may overlap. Run `lake env lean ReplicaSwitch.lean` for the eight audits.
