@@ -1,6 +1,8 @@
 # Formal scope
 
-The project pins Lean 4.19.0 and mathlib v4.19.0. From this directory use:
+The project pins Lean 4.19.0 and mathlib v4.19.0. The December 3 clean build compiled all twelve project modules from empty project outputs against the pinned dependency cache. It completed 2,202 jobs without warnings. All 41 audited declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
+
+From this directory, run the build and print the declaration audits as needed.
 
 ```sh
 lake exe cache get
@@ -11,7 +13,7 @@ lake env lean FisherBound.lean
 lake env lean WallContraction.lean
 ```
 
-On December 2, 2026, both modules compiled into a new empty output directory. An ordinary `lake build` also exited successfully in an isolated dependency tree with empty project outputs and a populated pinned mathlib cache (1,374 jobs accepted, no warnings). The published source modules match those build inputs. The direct invocations print the axiom audit. The four original declarations depend on `propext`, `Classical.choice` and `Quot.sound`.
+On December 2, 2026, the two original modules compiled into a new empty output directory. An ordinary `lake build` also exited successfully in an isolated dependency tree with empty project outputs and a populated pinned mathlib cache (1,374 jobs accepted, no warnings). The published source modules match those build inputs. The direct invocations print the axiom audit. The four original declarations depend on `propext`, `Classical.choice` and `Quot.sound`.
 
 * `RectangularWeights.complementary_product` proves the product of complementary tree-level inverse couplings equals the square of the common inverse coupling for four arbitrary positive lengths. `capped_pair` proves two bounded complementary weights bound the common inverse coupling. The inputs are real numbers.
 * `EventDistance.tendsTo_one` treats functions assigning numbers in [0,1] to events. Under a fixed domination constant and concentration on events of arbitrarily small reference mass, the supremum of absolute probability differences tends to one. Taking all measurable events recovers the total variation convention in the note. This proves the last abstract implication in the bounded-coupling case. Its hypotheses about events are explicit inputs.
@@ -46,3 +48,17 @@ The clean six-module build passed without warnings on December 3 (1,526 jobs). A
 ## Cubic averaging and phase selection
 
 `CubicDetection` verifies the vector-valued Vandermonde cancellation for distinct complex nodes. `PhaseSupport` proves that a continuous nonnegative function of a phase vanishes everywhere if it has zero expectation under a full-support probability measure. It also bounds the pointwise error in terms of a neighborhood mass and modulus of continuity. The clean ten-module build exited successfully (2,198 jobs) and all 31 declaration audits use only the three standard axioms. The relativistic representation, spectrum reduction, Wilson sweep and application to the upstream phase hierarchy remain analytic. Run `lake env lean CubicDetection.lean` and `lake env lean PhaseSupport.lean` for their audits.
+
+
+## Time propagation in an ordered sweep
+
+`TimeVariation` bounds the displacement of a finite path by its total height variation when each edge satisfies the time-versus-height inequality. Removing stages preserves this bound. Repeating a height adds zero variation. Each forward–reverse sequence of heights 0, ½, 1, 1, ½, 0 contributes two, giving a bound of 2n for a path in n sweeps and 2n+1 with a terminal neighbor one step away.
+
+The Lean theorem takes lifted time coordinates, the edge inequality and the ordering of path heights as inputs. The [finite geometry checker](../sweep_test/propagation_check.py) tests Wilson co-plaquette adjacency and the fixed temporal-parity convention on periodic tori of sides 8 and 10. Run `lake env lean TimeVariation.lean` for the six declaration audits.
+
+
+## Three-state bridge arithmetic
+
+`ThreeStateBridge` enumerates the 27 state triples of a stationary two-step path for the transition matrix with diagonal 2/3 and off-diagonal 1/6 under the uniform law. Lean checks row sums, reversibility, stationarity, positive mass for each endpoint pair, and the centered eigenfunction with values −1, 0, 1 and eigenvalue 1/2.
+
+Dividing by the variance 2/3 gives the conditional bridge error 43/72 and the improvement over the linear predictor 1/360. Dividing the raw bridge and linear errors by the even-slice integrated variance 10/9 gives 43/120 and 9/25, respectively. Lean evaluates the integrated variance from its stated eigenfunction formula. The derivation of that formula and the interpretation as a sweep bound are analytic steps. The four finite-arithmetic declarations use kernel reduction over rational numbers. Run `lake env lean ThreeStateBridge.lean` to print their axiom audits. The [Python check](../sweep_test/bridge_check.py) computes the same quantities independently.

@@ -319,3 +319,5 @@ The supremum ranges over all finite ensembles of positive semidefinite trace-one
 **Continuum trace.** [Invariant-mass bounds](problems/yang-mills-existence-mass-gap/paper/trace-spectrum.pdf) from the pinned construction and positive tensor spectral representation. The absence of a massless trace pole leaves open continuous weight near zero and the gap of the full vacuum sector.
 
 **Full-spectrum reduction.** [Cubic averages on an open momentum band](problems/yang-mills-existence-mass-gap/paper/cubic-gap.pdf) and transfer of an exact mixed spectral exclusion to the selected phase. The required strict energy margin remains unproved.
+
+**Physical time and Wilson updates.** The [fixed-parity propagation and bridge estimates](problems/yang-mills-existence-mass-gap/paper/cubic-gap.pdf) sharpen the sufficient decay rate and identify a conditional-variance obstruction. [SU(2) trials and reproducible data](problems/yang-mills-existence-mass-gap/sweep_test/) test individual probes on small tori. A strict bound for the physical generating probes after cutoff removal remains open.
