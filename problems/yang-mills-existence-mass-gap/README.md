@@ -2,6 +2,14 @@
 
 **Open, checked December 3, 2026.** Clay asks for a nontrivial four-dimensional continuum theory and a finite positive physical mass threshold for every compact simple gauge group. The results here test specific routes from lattice models. [Clay status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) · [Jaffe and Witten, §§3–4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
 
+## The selected phase from periodic Wilson correlations
+
+The reflected correlation of a local word minus its translate by a fixed physical time τ is the second difference C(t) − 2C(t+τ) + C(t+2τ). It is nonnegative on a periodic Wilson lattice. In the continuum its energy measure is the original measure times (1−exp(−τE))². This cancels the vacuum and retains the support at every positive energy.
+
+For a countable determining family, take the first j difference correlators and sum them with geometric weights, normalizing each by one plus its value at a fixed separated anchor. Exponential decay of this single sum at one growing **physical** separation per regulator would supply a full Hamiltonian gap. Log-convexity interpolates back to fixed separations before taking the continuum large-time limit. An adaptive converse holds for a diagonal of regulators approximating the same gapped hierarchy. Polynomials in the specified phase observables can be realized by inserting local words with long Euclidean time buffers. This gives an exact, non-effective rate formula for the designated phase, even when that phase has zero probability in the periodic mixture. The rate may be zero. The exponential Wilson bound remains unproved. [Manuscript](paper/phase-threshold.pdf) · [LaTeX](paper/phase-threshold.tex) · [Lean scope](lean/README.md)
+
+Twelve new Wilson chains measured physical time-slice correlations. At β=2.4 on the periodic 6⁴ lattice the measured normalized second difference using lags 1, 2 and 3 was 0.10037 ± 0.00668. This finite-box check uses a one-step displacement and one smeared spatial plaquette probe. [Data and analysis](sweep_test/physical/)
+
 ## A full-spectrum test in one momentum band
 
 For a bosonic relativistic vacuum theory of the stated kind, let m be the full positive-energy threshold. In any open spatial momentum annulus with inner radius p₋>0, the energy infimum among states invariant under the 24 proper cubic rotations equals √(p₋²+m²). A common lower bound c>p₋ in one such sector would therefore prove a full gap of at least √(c²−p₋²). Cubic averages of **all local field words** enter this test. The 24 translated averages of any one word retain its energy support in the continuum, with no uniform lower bound on their spectral weights. A periodic finite-volume rest state can evade these detectors. [Paper PDF](paper/cubic-gap.pdf) · [LaTeX source](paper/cubic-gap.tex)

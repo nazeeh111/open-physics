@@ -1,6 +1,6 @@
 # Formal scope
 
-The project pins Lean 4.19.0 and mathlib v4.19.0. The December 3 clean build compiled all twelve project modules from empty project outputs against the pinned dependency cache. It completed 2,202 jobs without warnings. All 41 audited declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
+The project pins Lean 4.19.0 and mathlib v4.19.0. The December 3 clean build compiled all thirteen project modules from empty project outputs against the pinned dependency cache. It completed 2,204 jobs without warnings. All 45 audited declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
 From this directory, run the build and print the declaration audits as needed.
 
@@ -62,3 +62,7 @@ The Lean theorem takes lifted time coordinates, the edge inequality and the orde
 `ThreeStateBridge` enumerates the 27 state triples of a stationary two-step path for the transition matrix with diagonal 2/3 and off-diagonal 1/6 under the uniform law. Lean checks row sums, reversibility, stationarity, positive mass for each endpoint pair, and the centered eigenfunction with values −1, 0, 1 and eigenvalue 1/2.
 
 Dividing by the variance 2/3 gives the conditional bridge error 43/72 and the improvement over the linear predictor 1/360. Dividing the raw bridge and linear errors by the even-slice integrated variance 10/9 gives 43/120 and 9/25, respectively. Lean evaluates the integrated variance from its stated eigenfunction formula. The derivation of that formula and the interpretation as a sweep bound are analytic steps. The four finite-arithmetic declarations use kernel reduction over rational numbers. Run `lake env lean ThreeStateBridge.lean` to print their axiom audits. The [Python check](../sweep_test/bridge_check.py) computes the same quantities independently.
+
+## Periodic transfer trace
+
+`PeriodicTrace` proves discrete log-convexity for a finite double spectral sum with two nonnegative transfer spectra and arbitrary nonnegative weights. With fixed free time m and gap lengths m−s and s, its adjacent values satisfy C(s)² ≤ C(s−1)C(s+1) for 0 < s < m. The weights may contain squared matrix elements of a fixed slab insertion and its common trace normalization. The identification of a Wilson correlation with this finite sum, or extension to a trace-class operator with infinitely many eigenvalues, requires a separate argument. The commutator identity proves that a lag-ℓ second difference equals the same trace sum with each weight multiplied by the square of the difference of the two ℓth eigenvalue powers. Nonnegative weights and spectra therefore give a nonnegative second difference, including when an exterior gap is zero. Run `lake env lean PeriodicTrace.lean` for the four declaration audits.

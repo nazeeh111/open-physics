@@ -34,3 +34,9 @@ The twin sweeps use independent conditional noise and share their input and scan
 At inverse coupling 2.4 the bare plaquette estimates exceed the conservative ceilings for the direction/parity scan. For the time-ordered scan, spatial smearing gives estimates of 0.208 and 0.406 on sides 4 and 6. The corresponding trial ceilings are 0.316 and 0.570, using an inner momentum radius of three quarters of the first lattice momentum separately on each box. The limiting criterion requires a single fixed physical annulus, a positive margin, control of the relevant probes and their identification in the reconstructed theory.
 
 The [raw archive](chains.zip) contains all 40 compressed per-chain CSV files. Its SHA-256 is `17312d63cd23dc0b12d8c5d7b0e1e6a9a894ddbb4d5e345d4a74c1d2bdb400b9`.
+
+## Physical transfer on the periodic lattice
+
+The [physical-time experiment](physical/) measures correlations between different time slices within one Wilson configuration. Its 12 additional chains test periodic log-convexity and the reflected temporal difference on actual four-dimensional SU(2) lattices. The [exact transfer check](periodic_check.py) verifies the difference identity and illustrates the two-boundary conditional norm in a five-state model. Run it with `python3 periodic_check.py`.
+
+The [phase-marker control](phase_marker_check.py) computes the effect of changing how fast a marked phase concentrates as the physical time separation grows. Run `python3 phase_marker_check.py` to compare exact finite-phase difference identities and the continuous-phase quadrature with the analytic rate in the [selected-phase paper](../paper/phase-threshold.pdf).

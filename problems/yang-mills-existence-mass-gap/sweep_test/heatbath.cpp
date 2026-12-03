@@ -382,6 +382,7 @@ void self_test() {
                 "vMF means, and beta=0 moments passed.\n";
 }
 
+#ifndef WILSON_HEATBATH_NO_MAIN
 int main(int argc,char **argv) try {
     if(argc==2 && std::string(argv[1])=="--self-test") { self_test(); return 0; }
     int l=4,sweeps=100,burn=0,stride=1,fork_stride=0,ape_steps=0;
@@ -467,3 +468,4 @@ int main(int argc,char **argv) try {
     }
     return 0;
 } catch(const std::exception &e) { std::cerr<<"heatbath: "<<e.what()<<'\n'; return 1; }
+#endif
