@@ -4,28 +4,39 @@ Prepared 29 November 2026. Companion to `Research_Goals_Complete.md`.
 
 This file supplies the descriptions, exact targets, binding definitions, resolution criteria and primary references. It is reference material for the goals, not another research task. Goal 00 stores the relevant section in each repository as `RESEARCH_PLAN.md`.
 
-**Provenance:** These targets and source links are carried forward from the supplied research goals. This is a statement-and-scope plan, not a new verification that every problem remains open. Each executable goal requires a current status check. The extra primary-source checks in this revision concern only the conventions for mathematics 12 and 13. A lack of a found solution would not establish that nobody else is working on a problem.
+**Provenance:** These targets and source links are carried forward from the supplied research goals. This is a statement-and-scope plan, not a new verification that every problem remains open. Each executable goal requires a current status check. The reviews dated 11 December 2026 cover P1, P7 and P13–P16. A lack of a found solution would not establish that nobody else is working on a problem.
 
 The listed result folders are defaults for new work. Existing folders containing the same investigation should be preserved and linked instead. Setup only stores the plans/goals and indexes; it need not create empty research folders.
 
 ## Physics — nazeeh111/open-physics
 
-**Research IDs:** P1–P12. The equations and quantifiers below are binding. A numerical observation, a restricted theorem and a full resolution have different statuses. Sources are inherited from the supplied plan; this revision is not a fresh status audit.
+P12 is the current Yang–Mills investigation. The other twelve entries in this table are queued. [External proof review](#external-proof-review) covers two earlier questions and a new full-path claim. The original statements retain their IDs.
 
 | ID | Research target | Default result folder |
 | --- | --- | --- |
-| [P1](#p1) | Sharp six-basis entropy bound in dimension five | `problems/mub-entropy-d5` |
 | [P2](#p2) | Complementary correlations for a qubit and qutrit | `problems/cqc-2x3` |
 | [P3](#p3) | Sharp locality dependence of quantum charging power | `problems/battery-locality` |
 | [P4](#p4) | Universal saddle-center birth of cycler families | `problems/cycler-family-birth` |
 | [P5](#p5) | Subcriticality in reduced rotating convection | `problems/rotating-convection-subcriticality` |
 | [P6](#p6) | Sharp bandwidth bound for inverse wave imaging | `problems/inverse-source-bandwidth` |
-| [P7](#p7) | Full rank of quantum-walk average mixing | `problems/quantum-walk-average-mixing` |
 | [P8](#p8) | Universal qubit frustration-freeness cutoff | `problems/qubit-frustration-free-cutoff` |
 | [P9](#p9) | Existence of an eleven-qubit code of dimension 33 and distance at least three | `problems/eleven-qubit-distance-three-code` |
 | [P10](#p10) | Quantum capacity of the symmetric platypus channel | `problems/symmetric-platypus-capacity` |
 | [P11](#p11) | Strong Holevo additivity for qutrit-to-qubit channels | `problems/qutrit-qubit-holevo-additivity` |
 | [P12](#p12) | Yang–Mills existence and mass gap | `problems/yang-mills-existence-mass-gap` |
+| [P13](#p13) | Two-qutrit isoentangled mutually unbiased bases | — |
+| [P14](#p14) | Seven-qubit code for one logical qutrit | — |
+| [P15](#p15) | Bell Threshold — two-qubit Werner locality at 69.2% | — |
+
+## External proof review
+
+| ID | Research target | Scope of the external claim |
+| --- | --- | --- |
+| [P1](#p1) | Sharp six-basis entropy bound in dimension five | All states, including mixtures |
+| [P7](#p7) | Full rank of quantum-walk average mixing | Primitive distance-regular graphs on at least three vertices |
+| [P16](#p16) | Rung to Rail — uniform gap of the two-leg spin-½ Heisenberg ladder | Revised theorem for the full interval |
+
+## Problem statements
 
 <a id="p1"></a>
 
@@ -53,6 +64,10 @@ with $0\log0=0$.
 **Resolution.** A universal bound or an explicit legal density matrix with rigorously certified strict violation settles the target. The state $(|0\rangle-|1\rangle)/\sqrt2$ attains the candidate value identified in the supplied plan and is the baseline. A two-component theorem, local minimum or numerical search does not establish the global bound. The linked dimension-four work is related evidence, not a solution of the dimension-five question.
 
 **Sources:** [Open Quantum Problems PN4](https://openquantumproblems.com/np/PN4); [original entropy paper](https://arxiv.org/abs/1701.04304); [related dimension-four research record](https://github.com/jpbruneton/open_quantum_problems/tree/main/research/entries/complete-mub-entropy-ququart).
+
+**External proof review · 11 December 2026.** [Theorem 1 of the 7 December note](https://openquantumproblems.com/research/six-mub-entropy-ququint.pdf?v=2026-12-07), by Astra and Opus 5.5 under Jean-Philippe Bruneton’s direction, claims exactly $V_5$ for all density matrices and every complete set of six bases in dimension five. Its standard set is the computational basis and the five $D^aF$ bases above. The equality family includes the stated two-coordinate vector.
+
+The argument uses a local analytic estimate and an integer interval certificate on the rest of a symmetry-reduced pure-state domain. Concavity extends the lower bound to mixtures. The [source and checks](https://github.com/jpbruneton/open_quantum_problems/tree/03e55ede9994d3e502ec5e6ffd0287cd8e22dae6/research/entries/six-mub-entropy-ququint) supersede the earlier restricted dimension-five calculations. The [catalogue](https://openquantumproblems.com/new-research) reports a replay and awaits independent assessment. The statement matches P1 in full. This repository has not audited the domain coverage or replayed the certificate.
 
 <a id="p2"></a>
 
@@ -198,6 +213,10 @@ Primitivity requires connectivity of every distance-$i$ graph for $1\le i\le\ope
 
 **Sources:** [Coutinho–Guo, preprint Problem 4.1](https://arxiv.org/html/2404.02236v1) · [published Problem 4.2](https://doi.org/10.1515/spma-2024-0025).
 
+**External proof review · 11 December 2026.** [Jaime Nistal’s 9 December note, §§1–4](https://github.com/n1stal/conjecture-lab/blob/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/distance-regular-average-mixing-rank/PROOF.md) treats the same adjacency walk and ordinary Cesàro matrix. For a connected distance-regular graph of diameter $D\ge1$ it claims $\ker\overline M=\ker(A_D+k_DI)$, where $A_D$ is the distance-$D$ adjacency matrix and $k_D$ its valency.
+
+The note uses radial eigenvectors and their differences to identify the kernel. Its final step excludes a bipartite component of the last distance graph under the stated primitivity and $n\ge3$ assumptions. The exceptional $K_2$ lies outside P7. This covers the full target. The infinite family of rank-two examples for published Problem 4.1 concerns another question. [Catalogue A57](https://openquantumproblems.com/p/A57) reports a hand check and tests on 29 graphs. The note records Lean verification as pending. This is an external proof claim with a matching statement, pending independent proof review here.
+
 <a id="p8"></a>
 
 ### P8. Universal qubit frustration-freeness cutoff
@@ -329,3 +348,79 @@ The supremum ranges over all finite ensembles of positive semidefinite trace-one
 **Weak-coupling replica test.** The [raw-swap and tree-gauge estimates](problems/yang-mills-existence-mass-gap/paper/slab-transfer.pdf) quantify why direct link exchanges cease to separate local faces as β grows. A small action cost for gauge-aligned switches at physical distances is open.
 
 **Repeated aligned exchanges.** A [finite-volume winding observable](problems/yang-mills-existence-mass-gap/paper/slab-transfer.pdf) has subexponential relaxation for updates consisting solely of aligned residual exchanges, even though their acceptance tends to one at weak coupling. The physical Hamiltonian gap on the continuum trajectory remains open.
+
+<a id="p13"></a>
+
+### P13. Two-qutrit isoentangled mutually unbiased bases
+
+**Question.** Can a complete set of measurements on two qutrits be mutually unbiased while every measurement vector has the same entanglement spectrum? Seek ten orthonormal bases of $\mathbb C^3\otimes\mathbb C^3$. Vectors $u,v$ from different bases must satisfy $\lvert\langle u,v\rangle\rvert^2=1/9$. The three eigenvalues of $\operatorname{Tr}_B(|u\rangle\langle u|)$, as an unordered list with multiplicity, must be identical across all 90 vectors.
+
+**Scope checked 11 December 2026.** [QIQCOP, record 01b6d53b3c2b1ef9](https://qiqc-op.com/problem/op_01b6d53b3c2b1ef9/) specializes the [equal-prime question of Damski and Życzkowski, §I](https://arxiv.org/abs/2611.18232). [Czartowski et al.](https://arxiv.org/abs/1906.12291) obtain five such bases for two qubits. For two qutrits [Damski et al., §IV.2 and Theorem 2](https://arxiv.org/abs/2603.15550v2) give nine bases from local Weyl–Heisenberg operations. Completing them with the computational product basis leaves the common-spectrum requirement unmet.
+
+**Resolution.** A construction must verify orthonormality, all cross-basis overlaps and one common spectrum exactly. Equal average entanglement or equal purity alone is insufficient. A negative answer must exclude all complete sets, including those without covariance.
+
+<a id="p14"></a>
+
+### P14. Seven-qubit code for one logical qutrit
+
+**Question.** Can seven qubits store a three-level system while correcting an arbitrary error on one unknown qubit, with no assistance? An $((7,3,3))_2$ code is a three-dimensional complex subspace of $(\mathbb C^2)^{\otimes 7}$ with distance at least three. Equivalently, its encoding matrix $V\in\mathbb C^{128\times3}$ must satisfy
+
+```math
+V^\dagger V=I_3,\qquad V^\dagger E V=c_E I_3
+\quad\text{for every }E\in\{I,X,Y,Z\}^{\otimes7}
+\text{ of weight }1\text{ or }2.
+```
+
+Weight counts nonidentity factors. There are $7\cdot3+\binom{7}{2}3^2=210$ phase-free tests. Together with the identity condition, these tests cover all products of single-qubit errors up to phase. The scalar may depend on $E$ and need not vanish.
+
+**Bounds checked 11 December 2026.** [Steane’s code](https://arxiv.org/abs/quant-ph/9601029) encodes two dimensions. [Anglès Munné and Huber, Table 1](https://arxiv.org/abs/2603.19901) give $2\le K_{\max}(7,3)\le3$, where $K_{\max}$ is the largest possible dimension. [Chuang et al., Corollary 3](https://arxiv.org/abs/0803.3232) exclude dimension three for codeword-stabilized codes. [Cao et al., §5.1](https://arxiv.org/abs/2204.03560v3) report an unsuccessful variational search. The [QIQCOP entry and references](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) leave the unrestricted case undecided.
+
+**Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
+
+<a id="p15"></a>
+
+### P15. Bell Threshold — two-qubit Werner locality at 69.2%
+
+**Question.** For the singlet $|\psi^-\rangle=(|01\rangle-|10\rangle)/\sqrt2$, fix
+
+```math
+\rho=v|\psi^-\rangle\langle\psi^-|+(1-v)I_4/4,\qquad v=173/250.
+```
+
+Is every finite family of binary projective measurements on one copy Bell local without filtering or postselection? This tests whether noise at one specified visibility removes every Bell violation. The exact critical visibility is a separate question.
+
+**Equivalent bound.** For spin directions $x_i,y_j\in S^2$ and outcomes $a,b\in\{-1,1\}$ the joint law is $(1-ab\,v\,x_i\cdot y_j)/4$. Each marginal is uniform. For a finite nonzero real matrix $M$ define the local limit and the real Grothendieck constant of order three by
+
+```math
+C(M)=\max_{\epsilon_i,\eta_j\in\{-1,1\}}
+\left|\sum_{ij}M_{ij}\epsilon_i\eta_j\right|,\qquad
+K_G(3)=\sup_{M,x_i,y_j}
+\frac{\left|\sum_{ij}M_{ij}x_i\cdot y_j\right|}{C(M)}.
+```
+
+[Acín, Gisin and Toner](https://arxiv.org/abs/quant-ph/0606138) identify locality with $vK_G(3)\le1$. Indeed the finite local correlation polytope is the convex hull of the deterministic sign products. Its support inequalities give exactly this test, since flipping one party absorbs the minus sign. A shared fair flip of both outputs preserves each correlation and restores uniform marginals, hence the whole binary joint law. Trivial projectors can be handled by constant outputs.
+
+**Bounds checked 11 December 2026.** The target is $K_G(3)\le250/173\approx1.4450867052$, including equality. [Márton et al.](https://arxiv.org/abs/2611.22893) give a lower bound of 1.438746. [Lemmata](https://lemmata.iol.berlin/grothendieck-lower-bounds/) reports $1.44063580573550098488089437<K_G(3)<1.450259749626$. [Bešević’s public archive](https://github.com/ivan-fr/grothendieck-kg3-lean4/tree/b330204549b7e8a74288e99be85c143eb8c40701) reports an upper bound of 1.447581355. Márton et al. cite 1.44705 from Porto et al. as an unpublished communication. No public proof of that figure was located. Even that upper bound exceeds the threshold.
+
+**Resolution.** Nonlocality needs finite settings and a certified strict violation, for example a matrix and unit directions with $173|\sum M_{ij}x_i\cdot y_j|>250C(M)$, with a rigorous bound against every deterministic assignment. Locality requires a proof for all directions and finite family sizes that also recovers the marginals. The reported bounds leave both outcomes possible.
+
+<a id="p16"></a>
+
+### P16. Rung to Rail — uniform gap of the two-leg spin-½ Heisenberg ladder
+
+**Question.** Can the decoupled rung singlets be connected to the isotropic ladder along the following path while keeping a size-independent energy gap? For even $L$ rungs, $j$ modulo $L$, legs $a=1,2$ and spin operators $\mathbf S=\boldsymbol\sigma/2$, set
+
+```math
+H_L(t)=\sum_{j=1}^L\mathbf S_{1,j}\cdot\mathbf S_{2,j}
++t\sum_{j=1}^L\sum_{a=1}^2\mathbf S_{a,j}\cdot\mathbf S_{a,j+1}.
+```
+
+Counting eigenvalues with multiplicity, do there exist $\Delta>0$ and $L_0$ such that $E_1(L,t)-E_0(L,t)\ge\Delta$ for every even $L\ge L_0$ and every $t\in[0,1]$? Ground-state degeneracy gives zero under this convention.
+
+**Isolated couplings.** The [CertifiedGaps leaderboard](https://sirui-lu.com/CertifiedGaps/leaderboard.html) uses unit leg strength and rung strength $J_\perp$. [PR 125](https://github.com/LionSR/CertifiedGaps/pull/125) reports six strong-rung points, down to $17/8$, and notes a platform-dependent failure of the full check. [PR 134](https://github.com/LionSR/CertifiedGaps/pull/134) reports a gap above 0.1435 at $J_\perp=1$ for even $L\ge32$. Both submissions were open at review. These points alone leave intervals uncovered.
+
+**Full-path claim checked 11 December 2026.** Tim Kmecl’s [revised paper, Theorem 1.2](https://github.com/timkmecl/heisenberg-ladder-gap/blob/3962af6c65f00b32efe3f49eca3cb3af2994c77e/paper/ladder_gap.pdf) goes beyond [the isotropic version](https://doi.org/10.5281/zenodo.24870933). It claims a unique ground state and gap $\gamma_L(J_\perp)>\max(0.1134,0.054J_\perp)$ for every $J_\perp\ge1$ and even $L\ge32$. For $t>0$ our Hamiltonian is $t$ times that unit-leg Hamiltonian at $J_\perp=1/t$. The gap therefore exceeds 0.054 in the requested units. At $t=0$ the independent rungs have gap 1.
+
+**Evidence and remaining review.** The [interval argument](https://github.com/timkmecl/heisenberg-ladder-gap/blob/3962af6c65f00b32efe3f49eca3cb3af2994c77e/paper/ray_section.tex) uses log-convexity to cover 49 intervals. The [revision](https://github.com/timkmecl/heisenberg-ladder-gap/commit/3962af6c65f00b32efe3f49eca3cb3af2994c77e) clarifies that the $0.054J_\perp$ estimate on $[1,3]$ uses individual interval bounds. The [Lean statement](https://github.com/timkmecl/heisenberg-ladder-gap/blob/3962af6c65f00b32efe3f49eca3cb3af2994c77e/LEAN_STATEMENT.md) gives 0.1134 throughout and the linear estimate for $J_\perp\ge3$, conditional on 531 grid enclosures and 49 trial bounds. The author reports [agreement of a second implementation](https://github.com/timkmecl/heisenberg-ladder-gap/blob/3962af6c65f00b32efe3f49eca3cb3af2994c77e/ray/second/compare.txt).
+
+**Resolution.** The external argument addresses the full statement with common constants. Its inputs and proof have not been independently verified here. A refutation would require even $L_k\to\infty$ and $t_k\in[0,1]$ with gaps tending to zero. The coupling may vary with size.
