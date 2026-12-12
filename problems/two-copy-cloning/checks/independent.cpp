@@ -1,0 +1,183 @@
+// Independent check of the Gram contractions. Direct expansion, no use of
+// relative-axis correlations, moment-table reduction or solver utilities.
+#include <array>
+#include <vector>
+#include <map>
+#include <cassert>
+#include <iostream>
+#include <unordered_map>
+#include <string>
+#include <algorithm>
+using namespace std;
+using I=__int128;
+using L=long long;
+using U=uint64_t;
+struct Word {
+  int n=0,p[8]={};
+  int take(bool reverse,int pos) const {return p[reverse?n-1-pos:pos];}
+};
+struct Row {
+  int x;
+  Word a,b;
+};
+struct Key {
+  int x,y;
+  Word a,b;
+};
+int phase[16][16];
+int phase1(int p,int q){
+  // P = i^b X^c Z^d, b=1 on Y; X^c and Z^d sorted directly
+  return (p==2)+(q==2)-((p^q)==2)+2*(p>=2)*(q==1||q==2);
+}
+int transpose(int x){return ((x&1)<<1)|((x&2)>>1);}
+U pack(int i,int j,const Word &a,const Word &b) {
+  U z=i*4+j;
+  for(int k=0;k<a.n;k++)z=z*64+a.p[k];
+  z*=64;
+  for(int k=0;k<b.n;k++)z=z*64+b.p[k];
+  return z<<(6*(5-a.n-b.n));
+}
+unordered_map<U,int> pos;
+int classify(int x,int y,const Word &a,const Word &b,int ph) {
+  // ph is the phase of a single raw referee Pauli and undressed player words.
+  // Test all eight label orders, recomputing the raw phase for each.
+  U best=~U(0);
+  int sig=0;
+  for (bool party:{false,true})for(bool cp:{false,true})for(bool adj:{false,true}){
+    int i=x,j=y;
+    if(adj)swap(i,j);
+    if(party){i=3-i;j=3-j;}
+    if(cp){i=transpose(i);j=transpose(j);}
+    if((unsigned)(4*i+j)>(best>>36)) continue;
+    int h=adj?-ph:ph;
+    int ref=0, labels[2][4]={{0}},count[2]={0};
+    Word out[2];
+    for(int k=0;k<2;k++){
+      auto &w=(k!=party)?b:a;
+      for(int z=0;z<w.n;z++){
+        int l=w.take(adj,z),t=l/16,p=l%16;
+        if(party)t=3-t;
+        if(cp){t=transpose(t);p=(p/4)+4*(p%4);}
+        h+=phase[ref][p];
+        ref^=p;
+        int r=t;
+        for(int m:{0,1}){
+          int g=m?p%4:p/4;
+          if(g&&!labels[m][g])labels[m][g]=++count[m];
+          r=4*r+labels[m][g];
+        }
+        out[k].p[out[k].n++]=r;
+      }
+    }
+    assert(h%2==0);
+    int s=h%4==0?1:-1;
+    U key=pack(i,j,out[0],out[1]);
+    if(key<best){sig=s;best=key;}
+    else if(key==best&&s!=sig)sig=0;
+  }
+  if(!sig)return 0;
+  auto it=pos.find(best);assert(it!=pos.end());
+  return sig*it->second;
+}
+struct Product{
+  int r=0,h=0;
+  Word A,B;
+  void add(bool b,int k){
+    Word&w=b?B:A;
+    int p=k%16;
+    h-=phase[r][p];r^=p;
+    if(w.n&&w.p[w.n-1]/16==k/16){
+      int t=w.p[--w.n]%16;
+      h+=phase[t][p];
+      if(t!=p)w.p[w.n++]=k-p+(t^p);
+    }else w.p[w.n++]=k;
+  }
+  void feed(bool b,const Word&w,bool adj){
+    for(int i=0;i<w.n;i++)add(b,w.take(adj,i));
+  }
+  void left(Word&w,int x){
+    if(w.n&&w.p[0]/16==x){
+      int p=w.p[0]%16;
+      h-=phase[p][r];r^=p;
+      w.n--;
+      for(int i=0;i<w.n;i++)w.p[i]=w.p[i+1];
+    }
+  }
+  void right(Word&w,int y){
+    if(w.n&&w.p[w.n-1]/16==y){
+      int p=w.p[--w.n]%16;
+      h-=phase[r][p];r^=p;
+    }
+  }
+  int value(int x,int y){
+    // Multiply by the stabilizers rather than commuting through the other party.
+    left(B,x);left(A,x);right(A,y);right(B,y);
+    if(x==y){
+      for(int j=0;j<2;j++){
+        bool testedByB=(x>>(1-j))&1;
+        if(!(testedByB?B:A).n && (r&(j?3:12)))return 0;
+      }
+    }
+    return classify(x,y,A,B,h);
+  }
+};
+vector<I> coeff;
+void record(int k,I value){
+  if(k>0)coeff[k]+=value;
+  if(k<0)coeff[-k]-=value;
+}
+void readword(Word &w,int n){
+  assert(n<=4);
+  for(int i=0; i<n; i++)cin>>w.p[w.n++];
+}
+string dec(I x){
+  if(x==0)return "0";
+  if(x<0)return "-"+dec(-x);
+  string s="";
+  while(x){s+=char('0'+int(x%10));x/=10;}
+  reverse(s.begin(),s.end());
+  return s;
+}
+int main(){
+  ios::sync_with_stdio(false);cin.tie(nullptr);
+  for(int i=0;i<16;i++)for(int j=0;j<16;j++)phase[i][j]=phase1(i/4,j/4)+phase1(i%4,j%4);
+  int n;L D;
+  cin>>n>>D;coeff.resize(n+1);
+  for(int i=1;i<=n;i++){
+    int x,y,l,r;Word a,b;
+    cin>>x>>y>>l>>r;
+    readword(a,l);readword(b,r);pos[pack(x,y,a,b)]=i;
+  }
+  assert(pos.size()==(size_t)n);
+  for(int i=0;i<4;i++)for(int j=0;j<4;j++){
+    Product P;
+    record(P.value(i,j),(I)D*D);
+  }
+  int nb;cin>>nb;
+  for(int block=0;block<nb;block++){
+    int height,width;cin>>height>>width;
+    cerr<<"direct "<<block+1<<" "<<height<<" "<<width<<endl;
+    vector<Row> rows(height);
+    vector<vector<L>> col(height,vector<L>(width));
+    for(int i=0;i<height;i++){
+      int a,b;
+      cin>>rows[i].x>>a>>b;
+      readword(rows[i].a,a);readword(rows[i].b,b);
+      for(L&t:col[i])cin>>t;
+      assert(cin.good());
+    }
+    for(int i=0;i<height;i++){
+      for(int j=0;j<=i;j++){
+        I y=0;
+        for(int k=0;k<width;k++)y+=(I)col[i][k]*col[j][k];
+        if(!y)continue;
+        Product P;
+        P.feed(true,rows[i].b,true);P.feed(false,rows[i].a,true);
+        P.feed(false,rows[j].a,false);P.feed(true,rows[j].b,false);
+        int k=P.value(rows[i].x,rows[j].x);
+        record(k,(i==j?4:8)*y);
+      }
+    }
+  }
+  for(int i=1;i<=n;i++)cout<<dec(coeff[i])<<'\n';
+}

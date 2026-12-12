@@ -10,7 +10,7 @@ The listed result folders are defaults for new work. Existing folders containing
 
 ## Physics — nazeeh111/open-physics
 
-P12 is the current Yang–Mills investigation. The other twelve entries in this table are queued. [External proof review](#external-proof-review) covers two earlier questions and a new full-path claim. The original statements retain their IDs.
+P12 covers Yang–Mills and P17 covers the two-copy quantum cloning game. Both investigations have partial results. The other twelve entries in this table are queued. [External proof review](#external-proof-review) covers two earlier questions and a new full-path claim. The original statements retain their IDs.
 
 | ID | Research target | Default result folder |
 | --- | --- | --- |
@@ -27,6 +27,7 @@ P12 is the current Yang–Mills investigation. The other twelve entries in this 
 | [P13](#p13) | Two-qutrit isoentangled mutually unbiased bases | — |
 | [P14](#p14) | Seven-qubit code for one logical qutrit | — |
 | [P15](#p15) | Bell Threshold — two-qubit Werner locality at 69.2% | — |
+| [P17](#p17) | Exact two-copy value of the quantum cloning game | [`problems/two-copy-cloning`](problems/two-copy-cloning/README.md) |
 
 ## External proof review
 
@@ -426,3 +427,13 @@ Counting eigenvalues with multiplicity, do there exist $\Delta>0$ and $L_0$ such
 **Evidence and remaining review.** The [interval argument](https://github.com/timkmecl/heisenberg-ladder-gap/blob/3962af6c65f00b32efe3f49eca3cb3af2994c77e/paper/ray_section.tex) uses log-convexity to cover 49 intervals. The [revision](https://github.com/timkmecl/heisenberg-ladder-gap/commit/3962af6c65f00b32efe3f49eca3cb3af2994c77e) clarifies that the $0.054J_\perp$ estimate on $[1,3]$ uses individual interval bounds. The [Lean statement](https://github.com/timkmecl/heisenberg-ladder-gap/blob/3962af6c65f00b32efe3f49eca3cb3af2994c77e/LEAN_STATEMENT.md) gives 0.1134 throughout and the linear estimate for $J_\perp\ge3$, conditional on 531 grid enclosures and 49 trial bounds. The author reports [agreement of a second implementation](https://github.com/timkmecl/heisenberg-ladder-gap/blob/3962af6c65f00b32efe3f49eca3cb3af2994c77e/ray/second/compare.txt).
 
 **Resolution.** The external argument addresses the full statement with common constants. Its inputs and proof have not been independently verified here. A refutation would require even $L_k\to\infty$ and $t_k\in[0,1]$ with gaps tending to zero. The coupling may vary with size.
+
+<a id="p17"></a>
+
+### P17. Exact two-copy value of the quantum cloning game
+
+**Question.** The referee holds two qubits of an arbitrary state shared with Alice and Bob, who have finite local systems. An independent uniform pair of bits is disclosed to both players. Each applies a local channel depending on the pair and returns two qubits without communicating. For each coordinate $j$ the referee tests $R_j$ with Alice's output if $x_j=0$ and Bob's if $x_j=1$. The test projects onto $(|00\rangle+|11\rangle)/\sqrt{2}$. What is the supremum of the probability that both tests pass?
+
+**Partial result on 12 December 2026.** Let $\tau$ be the largest root of $t^3-14t^2+47t-26$. [Naig and Fenner](https://arxiv.org/abs/2608.00930v1) proved the original interval. [Xiang](https://doi.org/10.5281/zenodo.25004547) and [Patel](https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21) achieved $\tau/16$. The [new certificate](problems/two-copy-cloning/paper/accepted.pdf) gives $\tau/16\le\omega_2<0.575307117$. The [compatibility theorem](problems/two-copy-cloning/paper/compatibility.pdf) proves equality on the left if the two single Bell tests for each player and each coordinate commute in a common unitary realization.
+
+**Resolution criterion.** Give a dimension-independent upper bound and a matching strategy or rigorously convergent sequence, allowing coupled responses and every referee marginal. The four commutations are additional assumptions. [Evidence and remaining gap](problems/two-copy-cloning/README.md) · [Problem record](https://qiqc-op.com/problem/op_f92f25883c32f923/)

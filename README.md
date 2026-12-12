@@ -2,6 +2,10 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+The [two-copy quantum cloning game](problems/two-copy-cloning/README.md) has a certified winning probability between 0.5748151562 and 0.575307117. The lower value is optimal when the two single Bell tests for each player and coordinate commute. The unrestricted optimum remains open.
+
+[P17 · Statement](RESEARCH_PLAN.md#p17) · [Unrestricted bound](problems/two-copy-cloning/paper/accepted.pdf) · [Compatible strategies](problems/two-copy-cloning/paper/compatibility.pdf) · [Exact checks](problems/two-copy-cloning/certificate/README.md)
+
 The Yang–Mills investigation relates the full physical threshold to the energy density. Under the stated field-theory hypotheses the two thresholds differ by at most a factor of two. [Read the proof](problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf). A strictly positive lower bound for four-dimensional Yang–Mills remains open.
 
 [P12 · Statement](RESEARCH_PLAN.md#p12) · [Read the investigation](problems/yang-mills-existence-mass-gap/README.md) · [Research plan and target index](RESEARCH_PLAN.md) · [Browse the papers](https://nazeeh111.github.io/)
@@ -34,6 +38,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
+- `problems/two-copy-cloning/` holds the upper certificate, the compatibility theorem, the strategies and the formal checks.
 - `problems/yang-mills-existence-mass-gap/` holds the manuscripts, numerical checks and Lean scope for the Yang–Mills investigation.
 - `RESEARCH_PLAN.md` records the target index and the status of each investigation.
 

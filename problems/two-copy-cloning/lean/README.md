@@ -1,0 +1,25 @@
+# Lean scope
+
+The development uses Lean 4.19.0 with the mathlib revision recorded in `lake-manifest.json`. Run these commands in this directory. The cache step is optional when the dependencies have already been built.
+
+```sh
+lake exe cache get
+lake build Cloning
+lake env lean -DwarningAsError=true Acceptance.lean
+```
+
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 19 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+| Module | What the kernel checks |
+| --- | --- |
+| [Cubic](Cloning/Cubic.lean) | A root in the stated interval, maximality, the shift, the quotient, the resolvent polynomial, and the scalar inequalities |
+| [Permutation](Cloning/Permutation.lean) | The two finite pullback permutations, the normalized partial trace pattern and the three class sums on every one of 64 rows |
+| [Private](Cloning/Private.lean) | The 16 rows for trivial private registers, the reduced quotient, the two scalar majorants and the one-sided numerical comparison |
+| [Estimates](Cloning/Estimates.lean) | Inner-product inequalities, transfer of projection loss and addition of the trace estimates |
+| [Pauli](Cloning/Pauli.lean) | Lemma 4.1 from norm preservation of the four signed sums, self-adjointness and anticommutation of terms on different axes |
+| [Resolvent](Cloning/Resolvent.lean) | The finite-dimensional resolvent argument from symmetry, the norm cap and the moment and trace bounds, including the final quadratic form |
+| [Bounds](Cloning/Bounds.lean) | The residual estimate from an abstract integer expansion, and strict comparisons with the prior upper bound |
+
+The norms and quadratic forms are over real inner product spaces. The paper passes from a complex space by taking the real part of its inner product.
+
+**Boundary of the formalization.** The reduction of arbitrary quantum channels to unitaries, the tensor contractions, the origin of the Pauli identities and moment estimates, the rank argument and the perturbation theorem have written proofs. The executable permutation checks certify integer tables. Their interpretation as Bell insertions is in the paper. The [Python verifier](../certificate/verify.py) checks the group-algebra expansion with exact arithmetic. Lean takes that expansion as a hypothesis and verifies its numerical consequence. The library contains no theorem asserting the exact unrestricted optimum.

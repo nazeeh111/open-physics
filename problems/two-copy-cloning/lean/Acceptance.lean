@@ -1,0 +1,75 @@
+import Cloning
+
+/-! External use of the declarations with all operative hypotheses visible.
+Run with lake env lean -DwarningAsError=true Acceptance.lean. -/
+
+open scoped RealInnerProductSpace
+open Cloning
+
+noncomputable section
+
+/-- The three-class quotient really has the claimed eigenvalue. -/
+theorem cubicWitness : ∃ (t a b c : ℝ),
+    t^3 - 14*t^2 + 47*t - 26 = 0 ∧ 9 < t ∧
+    0 < a ∧ 0 < b ∧ 0 < c ∧
+    4*a + 2*c = t*a ∧ 5*b + 4*c = t*b ∧ a + 4*b + 5*c = t*c := by
+  obtain ⟨s,hs⟩ := root_exists
+  obtain ⟨ha,hb,hc,ex,ey,ez⟩ := hs.quotient
+  refine ⟨s+4,2*(s-1),4*s,s*(s-1),hs.unshift,?_,ha,hb,hc,?_,?_,?_⟩
+  · linarith [hs.lo]
+  · linarith only [ex]
+  · linarith only [ey]
+  · linarith only [ez]
+
+/-- A change to the inverse response convention changes the gate. -/
+example : Cloning.Permutation.pull (Cloning.Permutation.pull 0) ≠ 0 := by decide +kernel
+
+/-- This is the mixed quadratic form, assuming the cap and two moment
+estimates. The three final trace inputs are those of Corollary 4.2. -/
+theorem compatibleForm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] (M : E →ₗ[ℝ] E) (s : ℝ) (root : Root s)
+    (sym : ∀ x y : E, ⟪M x,y⟫ = ⟪x,M y⟫) (cap : ∀ x, ‖M x‖ ≤ 2*‖x‖)
+    (A B w : E) (n g T δ loss mass : ℝ)
+    (hg : 0 ≤ g) (hn : ‖A‖^2 + ‖B‖^2 ≤ 2*n)
+    (h1 : ⟪A,M A⟫ + ⟪B,M B⟫ ≤ ‖A‖^2 + ‖B‖^2)
+    (h2 : ‖M A‖^2 + ‖M B‖^2 ≤ 5*(‖A‖^2 + ‖B‖^2) - 2*T)
+    (cover : δ ≤ 2*n - (‖A‖^2+‖B‖^2) + ‖A-B‖^2 - g)
+    (pauli : loss + mass/10 ≤ 4*δ + 11*g)
+    (transfer : 2*n - loss - 12*(2*n - (‖A‖^2+‖B‖^2)) - mass/10 ≤ T) :
+    n - g + 8*⟪(2:ℝ)⁻¹ • (A+B),w⟫ + ⟪w,M w⟫ ≤ s*(n+‖w‖^2) :=
+  mixedUpper M s root sym cap A B w n g T hg hn h1 h2
+    (totalTrace _ _ _ _ _ _ _ _ cover pauli transfer)
+
+/-- The published rational coefficient totals suffice. Their computation
+from the external integer file is outside Lean. -/
+theorem certificateImplication {ι κ E : Type*} [Fintype ι] [Fintype κ]
+    [SeminormedAddCommGroup E] (v : κ → E) (r m : ι → ℝ) (a b p : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (ht : 2*a+2*b=1)
+    (hm : ∀ i, |m i| ≤ 1/2)
+    (hr : ∑ i, |r i| = 53646195035204206613216)
+    (identity : 4*(10^14)^2*p + 4*∑ j, ‖v j‖^2 =
+       46024515712934785225154888576*a + 46024515665220009248408885440*b + ∑ i, r i*m i) :
+    p ≤ 1438267792472806888417546931 / 2500000000000000000000000000 :=
+  Certificate.integerBound v r m a b p ha hb ht hm hr.le identity
+
+end
+
+#print axioms cubicWitness
+#print axioms Cloning.Root.largest
+#print axioms Cloning.Root.resolvent
+#print axioms Cloning.Permutation.orthogonal
+#print axioms Cloning.Permutation.coincidence
+#print axioms Cloning.Permutation.rowCertificate
+#print axioms Cloning.Private.gates
+#print axioms Cloning.Private.overlap
+#print axioms Cloning.Private.classSums
+#print axioms Cloning.Private.eigen
+#print axioms Cloning.Private.majorants
+#print axioms Cloning.Private.noMemoryScalar
+#print axioms Cloning.Private.oneSided
+#print axioms Cloning.Reflection.qubitEstimate
+#print axioms Cloning.transferLoss
+#print axioms compatibleForm
+#print axioms Cloning.Certificate.halfBound
+#print axioms Cloning.Certificate.comparison
+#print axioms certificateImplication
