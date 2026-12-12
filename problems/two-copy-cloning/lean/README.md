@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 19 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 24 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 | Module | What the kernel checks |
 | --- | --- |
@@ -18,8 +18,9 @@ lake env lean -DwarningAsError=true Acceptance.lean
 | [Estimates](Cloning/Estimates.lean) | Inner-product inequalities, transfer of projection loss and addition of the trace estimates |
 | [Pauli](Cloning/Pauli.lean) | Lemma 4.1 from norm preservation of the four signed sums, self-adjointness and anticommutation of terms on different axes |
 | [Resolvent](Cloning/Resolvent.lean) | The finite-dimensional resolvent argument from symmetry, the norm cap and the moment and trace bounds, including the final quadratic form |
-| [Bounds](Cloning/Bounds.lean) | The residual estimate from an abstract integer expansion, and strict comparisons with the prior upper bound |
+| [Joint](Cloning/Joint.lean) | The $9/16$ estimate from the single Bell contractions under commutation, the overlap interval from the angle constraint, and both commutator thresholds, including the bound on the two unit vectors |
+| [Bounds](Cloning/Bounds.lean) | The residual estimate from an abstract integer expansion, and strict comparisons with Patel’s upper bound |
 
 The norms and quadratic forms are over real inner product spaces. The paper passes from a complex space by taking the real part of its inner product.
 
-**Boundary of the formalization.** The reduction of arbitrary quantum channels to unitaries, the tensor contractions, the origin of the Pauli identities and moment estimates, the rank argument and the perturbation theorem have written proofs. The executable permutation checks certify integer tables. Their interpretation as Bell insertions is in the paper. The [Python verifier](../certificate/verify.py) checks the group-algebra expansion with exact arithmetic. Lean takes that expansion as a hypothesis and verifies its numerical consequence. The library contains no theorem asserting the exact unrestricted optimum.
+**Boundary of the formalization.** The reduction of arbitrary quantum channels to unitaries, the tensor contractions, the origin of the Pauli identities and moment estimates, the rank argument and the perturbation theorem have written proofs. The angle inequality and identification of projected unit vectors in [Fixing one player](../paper/fixed.pdf) are also supplied by the paper. The Lean proof of the vector threshold uses two nonnegative squared norms with rational coefficient $3/16$. The fixed-channel SDP, trace-norm characterization and two-way array reduction have written proofs. The executable permutation checks certify integer tables. Their interpretation as Bell insertions is in the paper. The [Python verifier](../certificate/verify.py) checks the group-algebra expansion with exact arithmetic. Lean takes that expansion as a hypothesis and verifies its numerical consequence. The library contains no theorem asserting the exact unrestricted optimum.

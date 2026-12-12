@@ -73,3 +73,8 @@ end
 #print axioms Cloning.Certificate.halfBound
 #print axioms Cloning.Certificate.comparison
 #print axioms certificateImplication
+#print axioms Cloning.Joint.commutingOverlap
+#print axioms Cloning.Joint.jointCap
+#print axioms Cloning.Joint.angleInterval
+#print axioms Cloning.Joint.normThreshold
+#print axioms Cloning.Joint.occupiedBoth
