@@ -2,7 +2,7 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
-The current investigation is the Yang–Mills existence and mass gap problem. It tests specific routes from lattice models: a continuous-time gap at fixed spatial spacing, the selected phase from periodic Wilson correlations, and a full-spectrum test in one momentum band. The isotropic four-dimensional continuum problem remains open.
+The Yang–Mills investigation relates the full physical threshold to the energy density. Under the stated field-theory hypotheses the two thresholds differ by at most a factor of two. [Read the proof](problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf). A strictly positive lower bound for four-dimensional Yang–Mills remains open.
 
 [P12 · Statement](RESEARCH_PLAN.md#p12) · [Read the investigation](problems/yang-mills-existence-mass-gap/README.md) · [Research plan and target index](RESEARCH_PLAN.md) · [Browse the papers](https://nazeeh111.github.io/)
 

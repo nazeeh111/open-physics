@@ -1,6 +1,20 @@
 # P12 · Yang–Mills existence and mass gap
 
-**Open, checked December 3, 2026.** Clay asks for a nontrivial four-dimensional continuum theory and a finite positive physical mass threshold for every compact simple gauge group. The results here test specific routes from lattice models. [Clay status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) · [Jaffe and Witten, §§3–4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
+**Open, checked December 12, 2026 UTC.** Clay asks for a nontrivial four-dimensional continuum theory and a finite positive physical mass threshold for every compact simple gauge group. The results here test specific routes from lattice models. [Clay status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) · [Jaffe and Witten, §§3–4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
+
+## From the energy density to the full vacuum gap
+
+Let $m$ denote the full positive-energy threshold and $M$ the edge seen by the centered energy density. In a single nontrivial continuum phase with the stated Euclidean slab bounds, spectrum condition and translation Ward law, the [comparison theorem](paper/ward-gap.pdf) gives
+
+$$
+0 \le m \le M \le 2m < \infty .
+$$
+
+The local translation identity applies to **every field word**. Its integral over a surface halfway between two words can be bounded by continuing the stress insertion in a perpendicular direction. This transfers the energy-density estimate to a dense physical family. A free massive scalar attains the factor two.
+
+For the assessed October construction the leading trace law supplies a finite-energy excitation in the designated phase. The remaining dynamical question is whether $M>0$. Two equivalent formulations are a strict energy improvement above the light cone for the energy density on an open momentum annulus and the vanishing absolute matrix defect in (4.2) on a fixed physical time interval. The second requires unbounded matrix size. For each finite size, a gapless example with a genuine translation generator passes all tests through that size. The theorem does not let a finite fit or an arbitrary single correlator certify a gap.
+
+[LaTeX](paper/ward-gap.tex) · [Standalone arXiv source](paper/arxiv/ward-gap.tar.gz) · [Exact checks](ward_gap_check.py) · [Lean scope](lean/README.md) · [Independent checks](review.md)
 
 ## An interacting continuous-time gap at fixed spatial spacing
 

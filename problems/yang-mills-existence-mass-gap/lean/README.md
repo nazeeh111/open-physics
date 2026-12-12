@@ -1,5 +1,22 @@
 # Formal scope
 
+## Ward comparison
+
+The December 12 additions use the existing Lean 4.19.0 and mathlib v4.19.0 pin. For the [paper](../paper/ward-gap.pdf), run the following from this directory after obtaining the pinned dependencies.
+
+```sh
+lake build WardStrip WardSpectrum
+lake env lean -DwarningAsError=true WardAcceptance.lean
+```
+
+* [WardStrip.estimate](WardStrip.lean) proves the analytic estimate of Lemma 2.1 for a complex function holomorphic on the union of the strip and the two half-planes, continuous on its closure and satisfying the stated decay there. This includes the annulus map, the two kinds of boundary and the maximum modulus argument.
+* [WardSpectrum.full](WardSpectrum.lean) proves that the spectral integral estimates corresponding to (2.3) imply vanishing of the bounded projection on the full space. The hypothesis gives a finite measure for each word and identifies the projection norm squared with its measure on the open interval. The proof allows the constants and onset times to vary with the word and subthreshold rate. `witness` extracts a finite window of positive measure bounded away from zero from any positive-energy mass.
+* [WardAcceptance](WardAcceptance.lean) imports and applies both at separately stated types. A Dirac measure at energy one satisfies the decay hypothesis with parameter two and gives nonzero mass to the interval with the right endpoint included. The upper endpoint must remain open.
+
+All nine new proof declarations and three acceptance checks compiled. Their axiom reports contain only `propext`, `Classical.choice` and `Quot.sound`. No admissions, custom axioms or native computation enter these proofs. The field construction, Ward identity, derivation of the analytic and spectral hypotheses, fixed-interval test, small-weight estimate and examples are outside these Lean declarations. In particular the positive Yang–Mills rate is still missing.
+
+## Earlier verification
+
 The project pins Lean 4.19.0 and mathlib v4.19.0. The December 3 clean build compiled all fifteen project modules from empty project outputs against the pinned dependency cache. It completed 2,208 jobs without warnings. All 56 audited declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
 From this directory, run the build and print the declaration audits as needed.

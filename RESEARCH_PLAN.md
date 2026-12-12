@@ -325,6 +325,8 @@ The supremum ranges over all finite ensembles of positive semidefinite trace-one
 
 **Source:** [Jaffe–Witten, Clay Mathematics Institute problem statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
 
+**December 12, 2026 UTC.** [From the energy density to the full vacuum gap](problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf) proves $m\le M\le 2m$ for the full threshold $m$ and energy-density edge $M$ under the specified translation Ward, slab and spectrum assumptions. The physical gap is equivalent to a sign test on an unbounded family of matrices in a fixed time interval. The assessed construction supplies a finite upper threshold. Positivity on its selected four-dimensional Wilson trajectory remains open. [Checks and remaining estimates](problems/yang-mills-existence-mass-gap/README.md).
+
 **Research record (December 2, 2026).** [Bare holonomy separation theorem, periodic-sheet example, and physical-time test](problems/yang-mills-existence-mass-gap/README.md). Partial lattice results. The continuum existence and mass-gap target remains open.
 
 **Follow-up.** [Conditional graph laws, physical-time blocks and the rank-one bare graph reconstruction](problems/yang-mills-existence-mass-gap/paper/thin-graph-laws.pdf). The [variance criterion](problems/yang-mills-existence-mass-gap/wall-variance.md) identifies the missing uniform estimate for the Wilson continuum trajectory.
