@@ -84,3 +84,15 @@ end
 #print axioms Cloning.Blocks.hingeBound
 #print axioms Cloning.Blocks.sumGap
 #print axioms Cloning.Blocks.stability
+#print axioms Cloning.Variational.limitingSign
+#print axioms Cloning.Variational.bootstrap
+#print axioms Cloning.Variational.residual
+#print axioms Cloning.Variational.concrete
+#print axioms Cloning.Variational.improves
+#print axioms Cloning.Clifford.parityRows
+#print axioms Cloning.Clifford.exceptionalRows
+#print axioms Cloning.Clifford.topRoot
+#print axioms Cloning.Clifford.parityVector
+#print axioms Cloning.Clifford.exceptionalVector
+#print axioms Cloning.Translations.perron
+#print axioms Cloning.Translations.threshold

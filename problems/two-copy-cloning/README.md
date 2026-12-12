@@ -1,18 +1,20 @@
 # Two copies of the quantum cloning game
 
-**Status on 12 December 2026. Partial progress.** The exact unrestricted value remains open. Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The first certificate in this directory gives
+**Status on 12 December 2026. Partial progress.** The exact unrestricted value remains open. Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. Our strongest verified upper bound gives
 
 ```math
 \frac{\tau}{16}\;\le\;\omega_2\;\le\;
-\frac{1438267792472806888417546931}{2500000000000000000000000000}.
+\frac{5751932928084236058707582703}{10^{28}}.
 ```
 
-The lower endpoint is $0.57481515620563046789\ldots$. The upper endpoint here is $0.5753071169891227553670187724$. **[Magicalliuning reports a stronger unrestricted upper bound](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73) of $0.57524568562765334$.** This would leave a gap of about $0.000430529422023$. See [the verification record](PRIOR.md) for details of the checks.
+The endpoints are $0.57481515620563046789\ldots$ and $0.5751932928084236058707582703$. The gap is about $0.00037813660279314$. The upper bound improves on [Magicalliuning’s reported bound of $0.57524568562765334$](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73). Its certificate can be checked independently of that calculation. See [earlier results and replay details](PRIOR.md).
 
 ## Papers and results
 
+- **[Variational bounds for two-copy quantum cloning](paper/variational.pdf)** proves the displayed unrestricted upper bound. It combines simultaneous variations of the local gates and accepted vectors with projections inside Pauli word products. Two integer expansions agree on all 20,792 coefficients before rational elimination. [LaTeX](paper/variational.tex) · [Source archive](paper/arxiv/variational.tar.gz) · [Certificate](certificate/README.md)
+- **[Clifford responses in the two-copy quantum cloning game](paper/clifford.pdf)** proves the exact value $\theta/16=0.5722251821\ldots$ for Clifford responses with any initial state, where $\theta$ is the largest real root of $t^4-17t^3+88t^2-156t+72$. A three-bit parity encoding attains it. The upper bound applies whenever the local tested Pauli observables commute or anticommute in pairs. The paper bounds the score when these relations hold approximately. [LaTeX](paper/clifford.tex) · [Source archive](paper/arxiv/clifford.tar.gz) · [Exact check](checks/clifford.py)
 - **[Block permutations in the two-copy quantum cloning game](paper/blocks.pdf)** proves the sharp score $\tau/16$ for mixed responses permuting physical address subspaces, with arbitrary unitaries inside them. This includes all permutations with phases in a common product basis after the endpoint responses have been made identities. For general mixed unitaries within operator norm $\varepsilon$ of such gates the score is at most $\tau/16+50190\,\varepsilon^2$. [LaTeX](paper/blocks.tex) · [Source archive](paper/arxiv/blocks.tar.gz) · [Exact check](checks/blocks.py)
-- **[Gram matrices of accepted vectors in the two-copy quantum cloning game](paper/accepted.pdf)** proves the displayed bound using Gram positivity and exact identities. Starting a word at a vector accepted by a specified Bell test gives exact reductions at both ends of a matrix element. The final proof uses an integer sum of squares and a rational bound on all remaining coefficients. [LaTeX](paper/accepted.tex) · [Source archive](paper/arxiv/accepted.tar.gz) · [Certificate](certificate/README.md)
+- **[Gram matrices of accepted vectors in the two-copy quantum cloning game](paper/accepted.pdf)** proves the earlier upper bound $0.5753071169891227553670187724$ using Gram positivity and exact identities. Starting a word at a vector accepted by a specified Bell test gives exact reductions at both ends of a matrix element. The final proof uses an integer sum of squares and a rational bound on all remaining coefficients. [LaTeX](paper/accepted.tex) · [Source archive](paper/arxiv/accepted.tar.gz) · [Certificate](certificate/README.md)
 - **[Bell-test compatibility in the two-copy quantum cloning game](paper/compatibility.pdf)** gives an alternative proof of [Magicalliuning’s result](https://gist.github.com/Magicalliuning/aea098e66946a274e83fe2e06cb9a87a/5e35bb21874f85697d043c28662714644106d32d) that the optimum is exactly $\tau/16$ if, for each player and each coordinate, that player's two pulled-back single Bell projections for that coordinate commute. Coupling between the outputs is allowed. One private qubit per player suffices. With trivial private registers the compatible optimum is exactly $(5+\sqrt{17})/16$. A quantitative estimate applies to arbitrary responses. [LaTeX](paper/compatibility.tex) · [Source archive](paper/arxiv/compatibility.tar.gz) · [Lean coverage](lean/README.md)
 - **[Fixing one player in the two-copy quantum cloning game](paper/fixed.pdf)** proves the sharp value $9/16$ if one player’s two tested channels on the mixed challenges $01,10$ are marginals of a common channel. The other player remains unrestricted, as do both endpoint responses. To reach the cubic score, each player’s two mixed Bell projections must have a commutator of norm greater than $0.1787$. Applied to either normalized mixed accepted vector, the commutator must give a vector of norm greater than $0.1616$. The paper also gives an equivalent formulation by three projective measurements and a semidefinite program for each fixed triple. [LaTeX](paper/fixed.tex) · [Source archive](paper/arxiv/fixed.tar.gz)
 
@@ -24,19 +26,22 @@ The missing step is to match the upper bound and an achievable score for arbitra
 
 ## Reproduction
 
-Run in this directory with Python 3.10 or later. The first four commands use the standard library. The last one is an optional second implementation using Clang++.
+Run in this directory with Python 3.10 or later. The first five commands require only the standard library. The final three also use Clang++ with C++17 support.
 
 ```sh
 python3 -IB checks/strategies.py
+python3 -IB certificate/variational.py
 python3 -IB certificate/verify.py certificate/accepted.json.gz
 python3 -IB checks/hermite.py
 python3 -IB checks/blocks.py
+python3 -IB checks/clifford.py
+python3 -IB checks/variational_direct.py
 python3 -IB checks/direct.py
 ```
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. It uses both rational arithmetic and an intentionally inverted gate as a negative control. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 

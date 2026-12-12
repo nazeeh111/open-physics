@@ -7,3 +7,6 @@ import Cloning.Resolvent
 import Cloning.Pauli
 import Cloning.Joint
 import Cloning.Blocks
+import Cloning.Variational
+import Cloning.Clifford
+import Cloning.Translations
