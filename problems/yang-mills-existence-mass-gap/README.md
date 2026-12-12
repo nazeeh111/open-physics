@@ -16,6 +16,16 @@ For the assessed October construction the leading trace law supplies a finite-en
 
 [LaTeX](paper/ward-gap.tex) · [Standalone arXiv source](paper/arxiv/ward-gap.tar.gz) · [Exact checks](ward_gap_check.py) · [Lean scope](lean/README.md) · [Independent checks](review.md)
 
+## Selecting a phase and testing the thermal trace
+
+A marker confined to an arbitrarily small fixed positive-time box can approximate a prescribed character phase on any finite list of separated tests. At a character of probability zero, normalized preparations approximating all its correlations converge weakly to zero. One cannot keep their entire complexity bounded. In a solvable comparison the optimal ratio of polynomial degree to observation time is $1/4$, compared with $1/2$ for a single power. [Article](paper/marker-cost.pdf) · [TeX](paper/marker-cost.tex) · [Source package](paper/arxiv/marker-cost.tar.gz)
+
+For a rectangular torus write $Z(L)$ for the heat trace at temporal length $L$, holding spatial volume, mesh and couplings fixed. If $Z(L-h)Z(L+h)/Z(L)^2-1$ decays at rate $m>0$ along the common extraction for a fixed physical shift $h$, an upward-transition bound excludes $(0,m)$ for a dense matched family with subexponential fourth moments. A shifted temporal seam gives a second test. Those exponential estimates are open. [Article](paper/thermal-curvature.pdf) · [TeX](paper/thermal-curvature.tex) · [Source package](paper/arxiv/thermal-curvature.tar.gz)
+
+## A Wilson model with area bounds and no neutral gap
+
+In a spatially inhomogeneous SU(2) Wilson model at fixed spacing, every temporal rectangle has two-sided exponential area bounds. In the same vacuum the ground is simple and positive neutral energies accumulate at zero. The temporal coupling is fixed, and the spatial couplings are strictly positive with a finite upper bound and infimum zero. The construction uses open tubes and a summable perturbation. It separates a static-source test from the neutral mass question and leaves the homogeneous trajectory open. [Article](paper/neutral-spectrum.pdf) · [TeX](paper/neutral-spectrum.tex) · [Source package](paper/arxiv/neutral-spectrum.tar.gz)
+
 ## An interacting continuous-time gap at fixed spatial spacing
 
 For Wilson theory on three spatial lattice directions, a block of temporal steps mixes a single group link. A two-copy expansion bounds the probability that spatial plaquette interactions transmit dependence across those blocks. The resulting lower bound concerns the physical transfer operator and is uniform in spatial volume. It applies to every fixed compact connected simple gauge group with a faithful unitary action, for sufficiently small product of the spatial and temporal inverse couplings. Strong-coupling gaps and weak-interaction stability are established results. This paper gives a direct finite-step bound, constants, and its continuous-time limit. [Paper](paper/slab-transfer.pdf) · [LaTeX](paper/slab-transfer.tex)

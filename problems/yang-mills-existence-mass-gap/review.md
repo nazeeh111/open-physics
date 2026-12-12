@@ -83,3 +83,18 @@ Independent Codex reviewers examined the exact and small-weight arguments separa
 The review required explicit creation and adjoint laws for the slabs, freezing compatible translations before taking the ordered limits, and justification of transfer positivity at the final coupling. The paper now permits the square of the self-adjoint Wilson step. Only boundary times and lags are paired. Native smearing cells retain their original volume. The sign of a one-step spectral eigenvalue is immaterial in this version. Independent review also checked the nonvanishing compact smear, fixed-window Laplace uniqueness and the free-field counterexamples. It did not rebuild the external Lean construction or verify the unresolved estimate.
 
 Run `python3 ward_gap_check.py` for exact controls at 3,564 annular points, 32 finite-rank spectral tests and 64 positive kernel coefficients. These calculations test identities and a discrete comparison, without supplying a physical gap or replacing the analytic free-field example. For the new standalone manuscripts, `python3 paper/build.py` rebuilds each source archive from a clean directory. See the build instructions in the paper directory.
+
+## Phase preparation, thermal traces and Wilson tubes
+
+Independent Codex readers examined frozen drafts, the limit order and the accompanying checks. The [marker argument](paper/marker-cost.pdf) now fixes translations on a grid before the two limits and uses permutation symmetry explicitly. The [thermal proof](paper/thermal-curvature.pdf) specifies the intertwining to the physical representation. Its midpoint estimate concerns only the upward part of a second difference. The [Wilson construction](paper/neutral-spectrum.pdf) distinguishes the finite prefix gap from the untouched infinite tail and fixes the spatial upper bound after the temporal coupling is chosen.
+
+Run from this directory with Python 3.
+
+| Command | Check |
+| --- | --- |
+| `python3 marker_cost_check.py` | Polynomial and power markers in the conserved-coordinate comparison |
+| `python3 marker_interval.py` | Independent rational enclosure of the extremum using Laguerre coefficients |
+| `python3 thermal_curvature_check.py` | 5,128 rational transfer cases and 2,952 failures of an invalid whole-midpoint bound, with degeneracy, spectator and higher-difference controls |
+| `python3 tube_order_check.py` | 96 coefficient comparisons on the four-link kernel and 65,536 plus 256 chessboard inequalities on a finite Ising torus |
+
+A second tube calculation compared 160 other coefficient choices by character convolution. These checks test finite identities. The infinite-volume statements use the proofs. See the [archive and PDF build](paper/README.md) for reproduction.
