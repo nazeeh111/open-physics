@@ -39,6 +39,6 @@ Use `python3 paper/build.py compatibility accepted` to extract the archived sour
 
 [Colisson Palais, Escolà-Farràs and Speelman](https://doi.org/10.4230/LIPIcs.TQC.2025.2) introduced the game. [Naig and Fenner](https://arxiv.org/abs/2608.00930v1) proved the original two-copy interval. [Chucheng Xiang](https://doi.org/10.5281/zenodo.25004547) identified the cubic strategy and its commuting tests. [Ronak Patel](https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21) obtained the same score with permutations, the three-class quotient and a stronger upper certificate. The modification here changes two unused addresses in Patel's gate. [Prior results and replay details](PRIOR.md) distinguish these contributions.
 
-Nazeeh Abdul-Hadi selected the unrestricted problem and specified the scope and proof checks. OpenAI Codex developed the new arguments, carried out the computations, wrote the manuscripts and implemented the checks. Separate Codex reviews examined the operator estimates, the witness and the certificate algebra. These are research preprints.
+These are research preprints.
 
 [Research plan and target statement](../../RESEARCH_PLAN.md#p17) · [QIQCOP record](https://qiqc-op.com/problem/op_f92f25883c32f923/)

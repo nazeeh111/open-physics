@@ -98,7 +98,7 @@ Run `python3 check_paths.py`, `python3 wall_check.py`, and `python3 tube_check.p
 
 A partial gauge transformation at one corner of a loop gives a uniform bound on its holonomy law in terms of Haar measure when mixed plaquette couplings are bounded. The two paired couplings may grow arbitrarily. On an isotropic periodic Wilson lattice the elementary plaquette law instead concentrates at the identity at weak bare coupling. The total variation distance between these laws tends to one. This comparison even allows the anisotropic loop to be a growing simple mixed rectangle. It concerns bare loop variables. Renormalized observables could have different limiting behavior. For a fixed compact connected Lie group and faithful finite-dimensional unitary representation, separation holds even for mixed couplings bounded by b=o(β) when the isotropic reference volume is at least c log β sites. On every periodic side length at least three, b=o(β/(1+log β)) suffices. For k mixed corners separated by graph distance at least three, the distance of the loop law to Haar is bounded above by (1−exp(−32b))^k. The paper uses normalized Wilson defects. [Paper PDF](paper/mixed-loop-laws.pdf) · [LaTeX source](paper/mixed-loop-laws.tex).
 
-Nazeeh Abdul-Hadi selected the Clay target, specified the same-theory physical-scale requirement and identified Shen's model for comparison. Codex agents developed, tested and wrote the arguments. This record makes no claim of a first proof in the literature.
+This record makes no claim of a first proof in the literature.
 
 ## A cell construction that passes the classical test
 
