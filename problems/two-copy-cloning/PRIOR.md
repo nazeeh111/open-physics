@@ -17,7 +17,7 @@ The largest eigenvalue is $5+\sqrt{17}$. The $64\times64$ product adds 48 zeros.
 
 ## Public advances
 
-[Chucheng Xiang's archive at 3541eb8](https://github.com/xccElephant/two-copy-cloning-game-bounds/tree/3541eb8b5284453a513f0458ed928123c3b41729) gives the same cubic used here and the four commutations for that circuit. The from-scratch replay reconstructed the state, verified all four commuting pairs and computed its exact success probability. The smaller upper certificate passed with zero residual words and bound $14402843421928886609/25000000000000000000$. Xiang's larger certificate reports $719528587/1250000000$.
+[Chucheng Xiang's archive at 3541eb8](https://github.com/xccElephant/two-copy-cloning-game-bounds/tree/3541eb8b5284453a513f0458ed928123c3b41729) gives the same cubic used here and the four commutations for that circuit. The from-scratch replay reconstructed the state, verified all four commuting pairs and computed its exact success probability. The smaller upper certificate passed with zero residual words and bound $14402843421928886609/25000000000000000000$. For Xiang's larger certificate we checked positivity and independently recomputed the word expansion by grouping signed permutation orbits. The constant was $5755757881/10^{10}$. The absolute residual was $94163/(2\cdot 10^9)$ over 14,237 nonzero orbits, giving exactly $719528587/1250000000$.
 
 ```sh
 python3 -IB scripts/verify_lower_bound.py --solve-from-scratch
@@ -33,7 +33,17 @@ absolute residual   47848990226679566976
 upper               143839842311026678166819/250000000000000000000000
 ```
 
-Run `python3 -B verify.py` in that directory. The replay included the Bell expansion, 256 Pauli products and the rotation quadrature. The local strategy check independently implements the ten active rows in Patel's construction. Neither external upper certificate is an input to the new upper proof.
+Run `python3 -B verify.py` in that directory. The replay included the Bell expansion, 256 Pauli products and the rotation quadrature. The local strategy check independently implements the ten active rows in Patel's construction. Neither external upper certificate is an input to the Gram proof here.
+
+## Additional public proofs and attribution
+
+A second search turned up earlier notes on the same problem. We corrected the comparison and attribution after the first release. Three pinned notes by Magicalliuning are particularly relevant.
+
+- [Exact values under Bell commutation and one-sided partial swaps](https://gist.github.com/Magicalliuning/aea098e66946a274e83fe2e06cb9a87a/5e35bb21874f85697d043c28662714644106d32d) proves the same sharp value under the four commutations by decomposing the two mixed accepted vectors according to the standard Bell tests. It also gives a state-dependent estimate and an optimum for a partial-swap family. The three supplied TypeScript checks passed. Our proof uses a resolvent and a different decomposition. It also treats low ranks and gives the sharp value for trivial private registers in this class.
+- [Unrestricted upper bound](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73) reports $920393097004245344/1600000000000000000=0.57524568562765334$. It uses joint variations of gates and accepted vectors along a maximizing sequence. We checked the analytic variational conditions and verified the pinned hashes of the base and focus matrices. Fraction-free elimination gave positive leading principal minors in all 38 blocks (738 and 1,016 minors). The public API truncated the checker for the remaining coefficient expansion. Positivity alone does not certify the reported number.
+- [Binary readout on one occupied player space](https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf) gives another sufficient condition for the cubic value. It credits skippyssk, [board entry 1805927](https://lefttosolve.com/api/desk/board?problem=exact-two-copy-quantum-cloning-game&since=1805926), for the earlier three-cycle construction. The other two notes credit npnelson for the one-sided dual (2392416) and signed word and stationarity methods (2393365, 2395153, 2397566). These board attributions are taken from the linked notes.
+
+For the first note run `node --experimental-strip-types bell-check.ts`, then the same command with `bell-identity.ts` and `verify.ts`. The second note calls for `node --experimental-strip-types verify.ts base` followed by `node --experimental-strip-types verify.ts focus` and the separate `bareiss.ts` check. The intermediate split certificate is optional for the strongest bound. We used the two corresponding inputs for the last check.
 
 ## Search for a resolution
 

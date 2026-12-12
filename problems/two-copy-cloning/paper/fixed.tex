@@ -1,0 +1,595 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Fixing one player in the two-copy quantum cloning game}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rA}{\mathcal A}
+\newcommand{\rB}{\mathcal B}
+\newcommand{\set}{\{0,1,2,3\}}
+\title[Fixing one player in the cloning game]{Fixing one player in the two-copy\\ quantum cloning game}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Quantum cloning game, parallel repetition, quantum channels,
+Bell measurements, semidefinite programming}
+\begin{document}
+
+\begin{abstract}
+We show that winning two parallel quantum cloning tests with probability
+greater than $9/16$ requires incompatibility on each side. For either
+player the two single-qubit channels used on the mixed challenges
+must fail to be marginals of one channel. There is no constraint on
+that player's response when both outputs are tested. We prove a
+quantitative form by computing the maximum overlap of the two mixed
+acceptance spaces when one player's unitaries are fixed. Reaching
+the known cubic strategy requires a commutator norm greater than
+$0.1424$ on each side. We also reduce the unrestricted game to three
+projective measurements on one finite space and a semidefinite program
+for each such triple. The dimension of this space remains unbounded.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+The referee and two players share an arbitrary state on two referee
+qubits $R_1,R_2$ and finite player systems $A,B$. The referee sends
+both players the same independent uniform pair of bits $x_1,x_2$.
+Each player responds by a local channel returning two qubits. There
+is no communication. For $x_j=0$ the referee tests $R_j$ with output
+$j$ of Alice, and for $x_j=1$ with output $j$ of Bob. The test is the
+projection $\Phi=\ket\phi\bra\phi$ with
+$\ket\phi=(\ket{00}+\ket{11})/\sqrt2$. Both tests have to pass.
+Write $\omega_2$ for the supremum of the success probability.
+
+Colisson Palais, Escol\`a-Farr\`as and Speelman~\cite{CES} introduced
+the game and obtained $3/4$ for one copy. Naig and Fenner~\cite{NF}
+proved that challenge-independent responses give at most $9/16$
+on two copies, and exhibited a strategy reaching $(5+\sqrt{17})/16$.
+Xiang~\cite{Xiang} and Patel~\cite{Patel} attained the higher score
+\begin{equation}\label{eq:cubic}
+ L=\tau/16,\qquad
+ \tau=\max\{t\in\mathbb R:t^3-14t^2+47t-26=0\}.
+\end{equation}
+Magicalliuning \cite{MR} also credits skippyssk (Left to Solve,
+entry 1805927) with the three-cycle construction.
+The known lower bound $L=0.5748151562\ldots$ and the reported
+upper bound $0.57524568562765334$ of \cite{MU} leave the exact
+value open.
+
+We call $01,10$ the mixed challenges. For Alice write $\rA_1$ for
+the channel returning her first qubit at $01$, with her second
+output discarded. Write $\rA_2$ for the channel returning her second
+qubit at $10$. Define $\rB_1,\rB_2$ by interchanging the players
+and complementing the challenges.
+
+\begin{definition}
+Two single-output channels on the same input admit a joint channel
+if some channel with two outputs has the given channels as its
+marginals.
+\end{definition}
+
+\begin{theorem}\label{thm:joint}
+The exact optimum is $9/16$ under the sole additional hypothesis
+that $\rA_1,\rA_2$ admit a joint channel. The same is true with
+Bob in place of Alice.
+\end{theorem}
+
+Here Alice's channel at $00$ can be completely different from the
+joint channel. The two channels compared in Theorem~\ref{thm:joint}
+return \emph{different} coordinates in \emph{different} challenges.
+Commutation of the two tests on the \emph{same} coordinate, as
+observed in a strategy of Xiang, is a different condition.
+Under that condition for all four player-coordinate pairs,
+Magicalliuning \cite{MB} proves the sharp value $L$.
+
+We give two exact reductions. First we eliminate Bob for fixed
+Alice channels. Then we compute the mixed overlap for fixed Alice
+unitaries and deduce Theorem~\ref{thm:joint}. Finally we reformulate
+the whole game using three unrestricted projective measurements.
+The last reduction separates all dimension dependence into a
+single finite space.
+
+\section{A semidefinite program with Alice fixed}
+
+The method of fixing one player and using the dual for the other
+is due to npnelson (Left to Solve, entry 2392416), as described
+in \cite{MB}. We include the derivation for channels, together
+with a bound on the size of a purifying system.
+
+Let $R=R_1R_2$ and fix Alice's input system and channels, without
+dilating them. For a challenge $x$, write $S_x=\{j:x_j=1\}$ and
+$B_x$ for Bob's tested output qubits. Let $F_x$ be the effect of
+Alice's tests pulled back by the adjoint of her channel. It acts
+on $R_{\overline{S_x}}A$, with $F_{11}=I_A$. Put
+\[
+ D_x=F_x\otimes\bigotimes_{j\in S_x}\Phi_{R_j B_j}
+\]
+in the order $RAB_x$. In particular $D_{00}=F_{00}$. All tensor
+permutations below are by register labels.
+
+\begin{proposition}\label{prop:fixed}
+For fixed Alice channels the maximum over all initial states and Bob
+channels is one fourth of the common optimum
+\begin{align}
+ \max\quad &\Tr(F_{00}\rho)+\sum_{x\ne00}\Tr(D_x\sigma_x)
+       \label{eq:primal}\\[-2pt]
+ \text{subject to}\quad&
+ \rho\succeq0,\quad \Tr\rho=1,\quad
+ \sigma_x\succeq0,\quad \Tr_{B_x}\sigma_x=\rho,\notag\\[3pt]
+ \min\quad &t\label{eq:dual}\\[-2pt]
+ \text{subject to}\quad&
+ F_{00}+\sum_{x\ne00}Y_x\preceq tI_{RA},\qquad
+ Y_x\otimes I_{B_x}\succeq D_x.\notag
+\end{align}
+The variables $Y_x$ are Hermitian on $RA$. Bob's initial dimension
+can be taken at most $4\dim A$.
+\end{proposition}
+
+\begin{proof}
+For a strategy, the states just after Bob's channels give feasible
+extensions of the same $\rho$ on $RA$. Conversely, purify $\rho$
+on a system of dimension $\operatorname{rank}\rho$ belonging to Bob.
+For each $x$, purify $\sigma_x$ by adding an environment. The two
+purifications of $\rho$ have the same Schmidt coefficients and
+Schmidt vectors on $RA$. The corresponding isometry on Bob's
+system, followed by discarding the environment, gives exactly
+$\sigma_x$. Bob can choose these isometries separately since he sees
+$x$. Any unused outputs can be filled with fixed states.
+
+The multipliers for $\rho-\Tr_{B_x}\sigma_x=0$ give
+\eqref{eq:dual}. Strict feasibility follows from the normalized
+identities for $\rho$ and its extensions. The objective is bounded
+since all tests are effects. Finite-dimensional semidefinite
+duality~\cite[Theorem~1.18]{Watrous} gives equality and dual attainment.
+\end{proof}
+
+One can write the constraints on $Y_x$ without an output space.
+For $Y_x\succ0$, set $d_x=2^{|S_x|}$. Then the constraint is
+equivalent to
+\begin{equation}\label{eq:harmonic}
+ F_x^{1/2}\big(\Tr_{R_{S_x}}Y_x^{-1}\big)F_x^{1/2}
+       \preceq d_x I.
+\end{equation}
+Indeed, insert the normalized Bell vector on the tested slots of
+Bob by an isometry $J$. The effect is $J F_x J^*$. Conjugate the
+dual inequality by $Y_x^{-1/2}\otimes I$, and use that a matrix
+and its adjoint have the same norm. The contraction by $J^*,J$
+is exactly the partial trace divided by $d_x$. Allowing strictly
+positive $Y_x$ leaves the infimum unchanged by adding $\epsilon I$
+to each multiplier and $3\epsilon$ to $t$.
+
+\section{The two mixed acceptance spaces}
+
+We may adjoin private registers and use a unitary response on
+$A=A_1A_2E_A$ for each challenge, and similarly on Bob's side.
+Embed the input in a common enlarged space and extend each
+Stinespring isometry to a unitary, padding the environment if
+necessary. An upper bound after allowing arbitrary inputs on the
+enlarged spaces applies in particular to the embedded inputs.
+For joint channels the two mixed responses of the player in
+question may use one and the same unitary, since the untested output
+is discarded.
+
+Fix Alice's two mixed unitaries. Write $P,Q$ for the two single
+Bell projections on $RA$ pulled back by these unitaries, testing
+$R_1$ at $01$ and $R_2$ at $10$, respectively. Put $n=\dim A/2$.
+Let $K_1,K_2$ be the $n$-dimensional residual spaces on Alice's
+side after inserting the tested qubit. For $i,j=0,1$ let
+$W_i:K_1\to A$ insert $i$ on the first output at $01$ and apply
+the inverse unitary. Define $Y_j:K_2\to A$ using the second
+output at $10$. In particular
+\[
+ W_i^* W_k=\delta_{ik} I,\qquad
+ \sum_i W_i W_i^*=I,
+\]
+and similarly for $Y$. Two isometries with range projections $P,Q$
+are
+\begin{align*}
+ U(\ket j\otimes r)&=\tfrac1{\sqrt2}\sum_i\ket{ij}\otimes W_i r,\\
+ V(\ket i\otimes t)&=\tfrac1{\sqrt2}\sum_j\ket{ij}\otimes Y_j t.
+\end{align*}
+The first factors of their domains are the untested referee qubits.
+Let $T=U^*V$. Its $(j,i)$ block is $W_i^*Y_j/2$. Consequently
+\begin{equation}\label{eq:trace}
+ \Tr_{\C^2}TT^*=\tfrac12 I_{K_1},\qquad
+ \Tr_{\C^2}T^*T=\tfrac12 I_{K_2}.
+\end{equation}
+For example, summing $\tfrac14 W_i^*Y_jY_j^* W_i$ over $j$
+first gives $\tfrac14 I$ for each $i$.
+
+For Bob's mixed responses let $J_1,J_2$ denote the full Bell
+insertion isometries for $01,10$. They insert both Bell vectors
+and apply both players' inverse unitaries. Define
+\[
+ d_A=\sup_{\text{Bob}}\;4\norm{J_1^* J_2}_{\op}.
+\]
+The supremum includes arbitrary finite private registers on Bob's
+side. The trace norm $\norm{X}_1$ below is the sum of the singular
+values.
+
+\begin{theorem}\label{thm:overlap}
+For the fixed unitaries of Alice,
+\begin{equation}\label{eq:formula}
+ d_A=2\max_{\rho,\sigma}
+ \norm{(I_2\otimes\sqrt\rho)\,T\,(I_2\otimes\sqrt\sigma)}_1 ,
+\end{equation}
+where $\rho,\sigma$ are density matrices on $K_1,K_2$. Here $I_2$
+inside the norm denotes the two-dimensional identity. The maximum is
+realized with $\dim B=\dim A$. Moreover, writing
+$\eta_A=\norm{PQ-QP}_{\op}$, we have
+\begin{equation}\label{eq:eta}
+ 1\le d_A\le \min\left\{2,\frac{1+4\eta_A}{\sqrt{1+2\eta_A}}\right\},
+ \qquad d_A=1\quad\Longleftrightarrow\quad PQ=QP.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+A unit vector in the range of the full $01$ insertion has
+$RA$ marginal $U(I_2/2\otimes\rho)U^*$ for a density matrix
+$\rho$. The tested Bob qubit purifies the maximally mixed second
+referee qubit. Tracing out the rest of Bob gives $\rho$. The
+corresponding statement at $10$ uses $V,\sigma$.
+
+Conversely, taking $\dim B=2n$ gives room for a purification of
+either marginal in this form. Any purification in that space can
+be obtained by adjusting Bob's inverse unitary. The two choices are
+independent. For matrices $X,Y$ with the same number of columns,
+the largest absolute overlap of the corresponding purifications
+of $XX^*,YY^*$ is $\max_Z|\Tr(X^*YZ)|=\norm{X^*Y}_1$, where
+$Z$ ranges over unitaries on the column space. The last equality
+follows from a singular value decomposition. Extra zero columns
+leave this norm unchanged. Apply this to $U(I_2\otimes\sqrt\rho)/
+\sqrt2$ and $V(I_2\otimes\sqrt\sigma)/\sqrt2$. Since the overlap
+of the two ranges is $\norm{J_1^*J_2}_{\op}$, this gives
+\eqref{eq:formula}.
+
+Let $S=TT^*$, $S'=T^*T$. Both are positive contractions. The
+block of $Q$ from $\ran P$ to its orthogonal complement has
+squared norm $\norm{S-S^2}_{\op}$, since $U^*QU=S$ and
+$Q^2=Q$. Its norm equals that of the commutator. Hence every
+eigenvalue $\lambda$ of either $S$ or $S'$ satisfies
+$\lambda(1-\lambda)\le\eta_A^2$. This gives the two scalar bounds
+\begin{equation}\label{eq:scalar}
+ \sqrt\lambda\le \lambda+\tfrac14,\qquad
+ \sqrt\lambda\le\frac{\lambda+\eta_A}{\sqrt{1+2\eta_A}} .
+\end{equation}
+The first follows by squaring $\sqrt\lambda-1/2$. For the
+second, the difference after squaring and clearing the denominator
+is $\eta_A^2-\lambda(1-\lambda)$.
+
+Write $T=S^{1/4} Z (S')^{1/4}$ with $Z$ unitary, extending the
+polar factor on the kernel. Apply the Hilbert--Schmidt
+Cauchy--Schwarz inequality in the trace norm variational formula.
+The squared trace norm in \eqref{eq:formula} is at most
+\[
+ \Tr((I_2\otimes\rho)\sqrt S)\,
+ \Tr((I_2\otimes\sigma)\sqrt{S'}).
+\]
+Equations \eqref{eq:trace} and \eqref{eq:scalar} bound each factor by
+\[
+  \min\left\{1,\frac{1/2+2\eta_A}{\sqrt{1+2\eta_A}}\right\}.
+\]
+This proves the upper bounds. The maximally mixed choices give
+\[
+ d_A\ge \tfrac2n\Tr\sqrt S\ge \tfrac2n\Tr S=1.
+\]
+Equality here requires $S=S^2$, equivalent to $\eta_A=0$. The
+converse follows from the upper bound.
+\end{proof}
+
+\section{A necessary condition for a high score}
+
+Define $d_B,\eta_B$ by exchanging the players. Write $d=\min\{d_A,d_B\}$
+for a particular unitary realization.
+
+\begin{theorem}\label{thm:score}
+Every strategy in this realization has score at most
+\begin{equation}\label{eq:score}
+ \frac{9+d+\sqrt{(d-1)^2+64}}{32}.
+\end{equation}
+Every realization scoring at least $L$ in \eqref{eq:cubic} satisfies
+\begin{equation}\label{eq:necessary}
+ \min\{\eta_A,\eta_B\}\ \ge\
+ \frac{b^2-4+b\sqrt{b^2+8}}{16}>0.1424,\qquad
+ b=1+\frac{2}{\tau-4}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Stack the four full Bell insertion isometries as a block row $C$
+in order $00,11,01,10$. The average test is $CC^*/4$. Thus the
+score is bounded by $\norm{4C^* C}_{\op}/16$. A competing pair
+of single Bell tests costs a factor $1/2$ in the norm of an
+overlap. Indeed on opposite players the two response unitaries can
+be absorbed separately and contracting the common referee wire
+transfers the qubit with amplitude $1/2$. Dropping the other test
+only enlarges each range. Between $00$ and $11$ both contractions
+can be made together and give $1/4$. This is the comparison
+argument of Naig and Fenner~\cite{NF}.
+
+For the two remaining mixed responses use Theorem~\ref{thm:overlap}.
+Bounding each bilinear form by its norm times the two vector norms
+leaves the scalar comparison matrix
+\[
+ \begin{pmatrix}
+ 4&1&2&2\\1&4&2&2\\2&2&4&d\\2&2&d&4
+ \end{pmatrix}.
+\]
+On the pairwise constant subspace its matrix is
+$\left(\begin{smallmatrix}5&4\\4&4+d\end{smallmatrix}\right)$.
+The other two eigenvalues are $3,4-d$. This proves
+\eqref{eq:score}.
+
+Put $s=\tau-4$. Reaching $\tau/16$ requires
+$d\ge s-16/(s-1)=1+2/s$ by the shifted cubic
+$s^3-2s^2-17s+2=0$. Apply \eqref{eq:eta} separately to both
+players and solve the quadratic inequality for $\eta_A,\eta_B$.
+For the strict decimal comparison, the shifted cubic is increasing
+above $5$ and changes sign between $5.19704$ and $5.19705$.
+At $\eta=0.1424$ direct squaring gives
+$(1+4\eta)^2<(1+2\eta)(1+2/5.19705)^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+Use the joint channel for Alice's two mixed responses in a common
+unitary dilation. Her two tests then commute since they act on
+disjoint wires after the same unitary. Substituting $d=1$ in
+\eqref{eq:score} gives $9/16$. To attain this value use two
+independent copies of the normalized three-qubit state proportional
+to $\ket{\phi}_{RA}\ket0_B+\ket{\phi}_{RB}\ket0_A$. For either
+choice of player the single test succeeds with probability $3/4$,
+as the two displayed unit vectors have overlap $1/2$.
+\end{proof}
+
+\section{A formulation with three measurements}
+
+We next give an exact optimization over one finite-dimensional
+space. The measurements in it need satisfy no Pauli relations.
+Let $\mathcal I=\set$, label the Pauli matrices by
+$P_0=I,P_1=X,P_2=Y,P_3=Z$, and put
+$\ket{\phi_i}=(I\otimes P_i)\ket\phi$. In this section the letters
+$A_{ij}$ refer to measurement outcomes, not output qubits.
+
+\begin{theorem}\label{thm:array}
+Take finite spaces $H,K$ and sixteen vectors $v_{ij}\in H\otimes K$
+with $\sum_{i,j}\norm{v_{ij}}^2=1$, indexed by $i,j\in\mathcal I$.
+Choose three projective measurements
+\[
+ (A_{ij})_{i,j\in\mathcal I},\qquad (M_i)_{i\in\mathcal I},\qquad
+ (N_j)_{j\in\mathcal I}
+\]
+on $H$. Within each measurement the projections are pairwise
+orthogonal and sum to the identity. Choose arbitrary unitaries
+$U_{ij},V_{ij},W_{ij}$ on $K$, independently in every cell.
+Suppress identity factors in products. Then $4\omega_2$ is the
+supremum of
+\begin{align}
+ &\sum_{i,j}\norm{A_{ij}v_{ij}}^2+
+     \tfrac1{16}\bigg\|\sum_{i,j}U_{ij}v_{ij}\bigg\|^2
+     \label{eq:array}\\
+ &\qquad+\tfrac14\sum_i\bigg\|\sum_j M_i V_{ij}v_{ij}\bigg\|^2+
+     \tfrac14\sum_j\bigg\|\sum_i N_j W_{ij}v_{ij}\bigg\|^2 .
+     \notag
+\end{align}
+One may take $U_{ij}=I$ throughout.
+\end{theorem}
+
+\begin{proof}
+First pass from a game to the array. Use a pure state $\psi$, placing
+a purifying register with a player if necessary, and the common
+unitary model of Section~3. Take $H=RA$, $K=B$ and
+\[
+ S_{ij}=P_i^{R_1}P_j^{R_2},\qquad v_{ij}=S_{ij}\psi/4.
+\]
+For $A_{ij}$ conjugate the $00$ test by $S_{ij}$. For $M_i$
+conjugate the single Alice test at $01$ by $P_i^{R_1}$, and for
+$N_j$ conjugate that at $10$ by $P_j^{R_2}$. Each family is a
+projective measurement because Pauli shifts on a referee wire
+give a Bell basis.
+
+For $U_{ij}$ take the pullback through Bob's $11$ response of
+$\overline{P_i}\otimes\overline{P_j}$ on his outputs. Here the
+bar denotes entrywise conjugation. Take $V_{ij}$ and $W_{ij}$ to be
+the pullbacks of $\overline{P_j}$ on his second output at $01$
+and $\overline{P_i}$ on his first at $10$, respectively. Write
+$Q_x$ for the joint success projector at $x$. The identity
+$\Phi=\tfrac14\sum_i P_i\otimes\overline{P_i}$ gives
+\begin{align*}
+ A_{ij} v_{ij}&=S_{ij}Q_{00}\psi/4,&
+ \sum_{i,j}U_{ij}v_{ij}&=4Q_{11}\psi,\\
+ \sum_j M_iV_{ij}v_{ij}&=P_i^{R_1}Q_{01}\psi,&
+ \sum_i N_jW_{ij}v_{ij}&=P_j^{R_2}Q_{10}\psi.
+\end{align*}
+Thus the four terms reproduce the four conditional scores.
+
+Conversely, start with an arbitrary array and prepare
+\begin{equation}\label{eq:state}
+ \sum_{i,j}
+ \ket{\phi_i}_{R_1 A_1}\ket{\phi_j}_{R_2 A_2}
+ \otimes v_{ij}\otimes\ket{ij}_{B'}.
+\end{equation}
+Alice holds $A_1,A_2,H$, and Bob holds $K$ and the label register
+$B'$. At $00$ Alice applies the unitary
+$\sum_{i,j}P_i\otimes P_j\otimes A_{ij}$ and sends the two qubits.
+Bell contraction selects the matching outcome by
+$\Tr(P_iP_k)/2=\delta_{ik}$. The labels remaining with Bob are
+orthogonal. This gives the first term.
+
+For one label $i$, Bob can replace it isometrically by
+$\ket{\beta_i}=(I\otimes\overline{P_i})\ket\phi$ on an output and
+a private qubit. Indeed the four $\beta_i$ are orthonormal.
+The Bell contraction on the referee and that output leaves
+\[
+ \tfrac12(P_i\otimes\overline{P_i})\ket\phi
+      =\tfrac12\ket\phi
+\]
+on the other two qubits. At $11$ Bob applies $U_{ij}$ to $K$
+controlled by the labels and uses this isometry twice. The
+surviving amplitude is $\sum U_{ij}v_{ij}/4$ times fixed Bell
+vectors. At $01$ Alice corrects her first qubit controlled by
+$(M_i)_i$. Bob applies $V_{ij}$, keeps $i$ and uses the isometry
+for $j$. This leaves $\sum_j M_iV_{ij}v_{ij}/2$ in sector $i$.
+The $10$ term follows by keeping $j$ instead and using $N_j,W_{ij}$.
+Untested outputs may be filled locally. All four responses use
+the same state \eqref{eq:state}, which in fact has maximally mixed
+referee marginal. Finally absorb $U_{ij}$ into $v_{ij}$ and
+multiply $V_{ij},W_{ij}$ on the right by $U_{ij}^*$.
+\end{proof}
+
+\begin{corollary}\label{cor:matrix}
+Let $J_k$ be the $k$-by-$k$ all-ones matrix. For fixed $H$ and
+fixed measurements the optimum in \eqref{eq:array} equals the
+smallest $t$ for which there are Hermitian $D_{ij},E_{ij},F_{ij}$
+on $H$ satisfying
+\begin{align}
+ A_{ij}+D_{ij}+E_{ij}+F_{ij}&=tI,\label{eq:allocation}\\
+ \diag_{i,j}(D_{ij})&\succeq J_{16}\otimes I/16,\notag\\
+ \diag_j(E_{ij})&\succeq J_4\otimes M_i/4\qquad(i\in\mathcal I),\notag\\
+ \diag_i(F_{ij})&\succeq J_4\otimes N_j/4\qquad(j\in\mathcal I).\notag
+\end{align}
+For this fixed triple one can take $\dim K\le 16\dim H$.
+\end{corollary}
+
+\begin{proof}
+For a family of vectors $u_a$ on $H\otimes K$, the blocks
+$\Tr_K\ket{u_a}\bra{u_b}$ form a positive matrix with diagonal
+blocks the marginals of $u_a$. Apply this to the globally rotated
+vectors $U_{ij}v_{ij}$, to each row of $V_{ij}v_{ij}$ and to each
+column of $W_{ij}v_{ij}$. Denote the resulting positive matrices by
+$G$, $R^i$ and $C^j$. Their matching diagonal blocks agree at each
+cell and are denoted by $\rho_{ij}$. We have
+$\sum\Tr\rho_{ij}=1$. These are all the constraints. Indeed, factor
+each positive block matrix as $(L_a L_b^*)_{a,b}$ with at most
+$16\dim H$ columns in each $L_a$, padding by zeros to the same
+size. Vectorizing $L_a$ gives the required vectors. At a fixed
+cell, two factors with identical $L_aL_a^*$ differ by a right
+unitary by a singular value decomposition. On vectorizing this
+acts by the transpose unitary on $K$. This proves sufficiency
+including singular diagonal blocks.
+
+The objective in these variables is
+\[
+ \sum_{i,j}\Tr(A_{ij}\rho_{ij})
+ +\tfrac1{16}\sum_{a,b}\Tr G_{ab}
+ +\tfrac14\sum_{i,j,k}\Tr(M_i R^i_{jk})
+ +\tfrac14\sum_{j,i,k}\Tr(N_j C^j_{ik}).
+\]
+The first block indices $a,b$ range over all sixteen cells.
+Treat $\rho_{ij}$ as unrestricted Hermitian variables since
+positivity follows from the block constraints. Pair their differences
+from the three diagonal blocks with multipliers $D,E,F$, respectively.
+The coefficient of each $\rho_{ij}$ must vanish after adding
+$t(1-\sum\Tr\rho_{ij})$. This gives the first line of
+\eqref{eq:allocation}. The remaining lines require nonpositive
+coefficients on the positive block variables. Taking each positive
+matrix to be the identity of its size divided by $16\dim H$ is
+strictly feasible. As the objective is bounded, strong duality
+and attainment follow.
+\end{proof}
+
+\section{A remaining matrix inequality}
+
+There is also an equivalent form without the variables $v_{ij}$.
+It retains the interactions between the three measurements. Fix
+$t>1$. Choose $m_i,n_j,b$ in $H\otimes K$ with
+$M_i m_i=m_i$, $N_j n_j=n_j$. Write $b_{ij},m_{ij},n_{ij}$ for
+arbitrary, independent unitary images on $K$ of $b,m_i,n_j$,
+respectively. Put $z_{ij}=b_{ij}+m_{ij}+n_{ij}$.
+
+\begin{proposition}\label{prop:last}
+We have $4\omega_2\le t$ if and only if, for every finite choice
+of the spaces, measurements and vectors above,
+\begin{equation}\label{eq:schur}
+ \sum_{i,j}\left(\norm{z_{ij}}^2+
+       \frac{\norm{A_{ij}z_{ij}}^2}{t-1}\right)
+ \le t\left(16\norm b^2+4\sum_i\norm{m_i}^2+
+                          4\sum_j\norm{n_j}^2\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take the adjoint of the map whose squared output norm is
+\eqref{eq:array}. The input to this adjoint may be restricted
+to the ranges of the displayed projections in the corresponding
+components. With the inputs scaled as $(a_{ij})$, $4b$, $(2m_i)$,
+$(2n_j)$ its output is $(a_{ij}+z_{ij})_{ij}$, where
+$A_{ij}a_{ij}=a_{ij}$. For any projection $A$ one has
+\[
+ \sup_{Aa=a}\{\norm{a+z}^2-t\norm a^2\}
+       =\norm z^2+\frac{\norm{Az}^2}{t-1}.
+\]
+The maximizer is $Az/(t-1)$. Apply this at each cell and use the
+equality of the two operator norms.
+\end{proof}
+
+Thus proving \eqref{eq:schur} at $t=\tau/4$ would match
+\eqref{eq:cubic}. Equivalently one must find multipliers in
+\eqref{eq:allocation} at this value for \emph{each} finite $H$
+and measurement triple. The multipliers may depend on that triple.
+The bound on $\dim K$ does not bound $\dim H$.
+Neither reduction proves the required universal estimate.
+
+\begin{thebibliography}{9}
+\bibitem{CES}
+L.~Colisson Palais, L.~Escol\`a-Farr\`as and F.~Speelman,
+\emph{A quantum cloning game with applications to quantum position
+verification}, 20th Conference on the Theory of Quantum Computation,
+Communication and Cryptography, LIPIcs \textbf{350} (2025),
+2:1--2:17. \href{https://doi.org/10.4230/LIPIcs.TQC.2025.2}{doi:10.4230/LIPIcs.TQC.2025.2}.
+
+\bibitem{MB}
+Magicalliuning, \emph{Two-copy quantum cloning --- exact values under
+Bell commutation and one-sided partial swaps}, 12 December 2026.
+\href{https://gist.github.com/Magicalliuning/aea098e66946a274e83fe2e06cb9a87a/5e35bb21874f85697d043c28662714644106d32d}{Proofs and checks, revision 5e35bb2}.
+
+\bibitem{MR}
+Magicalliuning, \emph{Two-copy quantum cloning --- exact cubic value
+with one occupied binary readout and a state-weighted error bound},
+12 December 2026. \href{https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf}{Note and checks, revision b6681c4}.
+
+\bibitem{MU}
+Magicalliuning, \emph{Unrestricted two-copy quantum cloning --- an
+upper bound of 0.57524568562765334}, 12 December 2026.
+\href{https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73}{Proof and certificates, revision 481af58}.
+
+\bibitem{NF}
+E.~C.~Naig and S.~A.~Fenner,
+\emph{Parallel repetition in the two-player quantum cloning game},
+2026. \href{https://arxiv.org/abs/2608.00930v1}{arXiv:2608.00930v1}.
+
+\bibitem{Patel}
+R.~Patel, \emph{Sharp certified bounds for the unrestricted two-copy
+quantum cloning game}, December 2026.
+\href{https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21}{Manuscript and verification archive, revision 36b65a8}.
+
+\bibitem{Watrous}
+J.~Watrous, \emph{The Theory of Quantum Information}, Cambridge
+University Press, 2018.
+\href{https://johnwatrous.com/wp-content/uploads/TQI.pdf}{Author's text}, Theorem~1.18.
+
+\bibitem{Xiang}
+C.~Xiang, \emph{Tight zero-float rational bounds and emergent Bell
+commutation for the unrestricted two-copy quantum cloning game},
+December 2026.
+\href{https://doi.org/10.5281/zenodo.25004547}{doi:10.5281/zenodo.25004547}.
+\href{https://github.com/xccElephant/two-copy-cloning-game-bounds/tree/3541eb8b5284453a513f0458ed928123c3b41729}{Verification archive, revision 3541eb8}.
+
+\end{thebibliography}
+\end{document}
