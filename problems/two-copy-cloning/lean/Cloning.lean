@@ -6,3 +6,4 @@ import Cloning.Resolvent
 
 import Cloning.Pauli
 import Cloning.Joint
+import Cloning.Blocks

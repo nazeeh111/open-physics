@@ -78,3 +78,9 @@ end
 #print axioms Cloning.Joint.angleInterval
 #print axioms Cloning.Joint.normThreshold
 #print axioms Cloning.Joint.occupiedBoth
+#print axioms Cloning.Blocks.inverse
+#print axioms Cloning.Blocks.endpoints
+#print axioms Cloning.Blocks.paired
+#print axioms Cloning.Blocks.hingeBound
+#print axioms Cloning.Blocks.sumGap
+#print axioms Cloning.Blocks.stability

@@ -2,9 +2,9 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
-The [two-copy quantum cloning game](problems/two-copy-cloning/README.md) remains open. The cubic strategy scores $0.5748151562\ldots$. [Magicalliuning](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73) reports an unrestricted bound of $0.57524568562765334$. The papers here give a separate certificate, a second proof of optimality under Bell commutation and the exact value $9/16$ for jointly implementable mixed outputs on one side.
+The [two-copy quantum cloning game](problems/two-copy-cloning/README.md) remains open. The cubic strategy scores $0.5748151562\ldots$. [Magicalliuning](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73) reports an unrestricted bound of $0.57524568562765334$. The papers here give a separate certificate, the exact cubic value for block permutations, a second proof of optimality under Bell commutation and the exact value $9/16$ for jointly implementable mixed outputs on one side.
 
-[P17 · Statement](RESEARCH_PLAN.md#p17) · [One player fixed](problems/two-copy-cloning/paper/fixed.pdf) · [Unrestricted bound](problems/two-copy-cloning/paper/accepted.pdf) · [Compatible strategies](problems/two-copy-cloning/paper/compatibility.pdf) · [Exact checks](problems/two-copy-cloning/certificate/README.md)
+[P17 · Statement](RESEARCH_PLAN.md#p17) · [Block permutations](problems/two-copy-cloning/paper/blocks.pdf) · [One player fixed](problems/two-copy-cloning/paper/fixed.pdf) · [Unrestricted bound](problems/two-copy-cloning/paper/accepted.pdf) · [Compatible strategies](problems/two-copy-cloning/paper/compatibility.pdf) · [Exact checks](problems/two-copy-cloning/certificate/README.md)
 
 The Yang–Mills investigation relates the full physical threshold to the energy density. Under the stated field-theory hypotheses the two thresholds differ by at most a factor of two. [Read the proof](problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf). A strictly positive lower bound for four-dimensional Yang–Mills remains open.
 

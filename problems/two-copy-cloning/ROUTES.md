@@ -41,3 +41,11 @@ Run `python3 -IB checks/hermite.py`. Each gate is $(20I+K)^{-1}(20I-K)\operatorn
 - Local searches starting from the permutation gates, including perturbations on unused columns and extensions with another private qubit, found no improving direction. Such tests do not certify global optimality.
 - Gram relaxations using just the Bell projections or only short words were weaker than the final integer certificate. Positive numerical eigenvalues or nearly feasible numerical optimizers are insufficient to justify an upper bound. Only the rational calculation in [the verifier](certificate/verify.py) is used for the unrestricted result.
 - The compatible proof controls the action of four single-test products. The vanishing of these commutators for an explicit strategy says nothing about commutation for an arbitrary maximizing sequence. Encouraging numerical behaviour is insufficient to remove this hypothesis.
+
+## What address pairing buys
+
+The [block-permutation argument](paper/blocks.pdf) uses the fact that changing one logical bit transports an entire column of four vector entries by the same unitary. This cancels the positive part of a difference of squared norms, even across different private labels. Applied to the local inequality, the cancellation yields the cubic score with a spectral gap off the specified patterns. This proof is independent of the four Bell commutations.
+
+- A purely quadratic version with the same coefficients fails. Section 3.3 gives an eight-entry vector with value $1734+248s-112s^2<-2$ before the positive parts add $8$. This tests the local inequality, without requiring the vector to be a legal strategy. The [checker](checks/blocks.py) proves the corrected bound, including the gap, on all $65{,}536$ pairs of tables.
+- Keeping a single player's address table while relaxing the other player's unitary to scalar marginal constraints left a numerical gap. Experiments with several positive parts of conditional masses did not close it. This does not give a better strategy or an impossibility theorem for other corrections.
+- Arbitrary unitaries can distribute one logical address over several physical addresses. Equality of column norms in aggregate does not imply cancellation of the sum of positive parts. The quadratic estimate near block permutations does not show that near-optimal responses are close to that class.

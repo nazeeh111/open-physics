@@ -11,6 +11,7 @@ The lower endpoint is $0.57481515620563046789\ldots$. The upper endpoint here is
 
 ## Papers and results
 
+- **[Block permutations in the two-copy quantum cloning game](paper/blocks.pdf)** proves the sharp score $\tau/16$ for mixed responses permuting physical address subspaces, with arbitrary unitaries inside them. This includes all permutations with phases in a common product basis after the endpoint responses have been made identities. For general mixed unitaries within operator norm $\varepsilon$ of such gates the score is at most $\tau/16+50190\,\varepsilon^2$. [LaTeX](paper/blocks.tex) · [Source archive](paper/arxiv/blocks.tar.gz) · [Exact check](checks/blocks.py)
 - **[Gram matrices of accepted vectors in the two-copy quantum cloning game](paper/accepted.pdf)** proves the displayed bound using Gram positivity and exact identities. Starting a word at a vector accepted by a specified Bell test gives exact reductions at both ends of a matrix element. The final proof uses an integer sum of squares and a rational bound on all remaining coefficients. [LaTeX](paper/accepted.tex) · [Source archive](paper/arxiv/accepted.tar.gz) · [Certificate](certificate/README.md)
 - **[Bell-test compatibility in the two-copy quantum cloning game](paper/compatibility.pdf)** gives an alternative proof of [Magicalliuning’s result](https://gist.github.com/Magicalliuning/aea098e66946a274e83fe2e06cb9a87a/5e35bb21874f85697d043c28662714644106d32d) that the optimum is exactly $\tau/16$ if, for each player and each coordinate, that player's two pulled-back single Bell projections for that coordinate commute. Coupling between the outputs is allowed. One private qubit per player suffices. With trivial private registers the compatible optimum is exactly $(5+\sqrt{17})/16$. A quantitative estimate applies to arbitrary responses. [LaTeX](paper/compatibility.tex) · [Source archive](paper/arxiv/compatibility.tar.gz) · [Lean coverage](lean/README.md)
 - **[Fixing one player in the two-copy quantum cloning game](paper/fixed.pdf)** proves the sharp value $9/16$ if one player’s two tested channels on the mixed challenges $01,10$ are marginals of a common channel. The other player remains unrestricted, as do both endpoint responses. To reach the cubic score, each player’s two mixed Bell projections must have a commutator of norm greater than $0.1787$. Applied to either normalized mixed accepted vector, the commutator must give a vector of norm greater than $0.1616$. The paper also gives an equivalent formulation by three projective measurements and a semidefinite program for each fixed triple. [LaTeX](paper/fixed.tex) · [Source archive](paper/arxiv/fixed.tar.gz)
@@ -19,22 +20,23 @@ The lower endpoint is $0.57481515620563046789\ldots$. The upper endpoint here is
 
 The referee and the two players share any state on two referee qubits and two finite player systems. The referee draws a uniform pair of bits independently of this state. Each player sees the whole pair and uses a local channel to return two qubits, with no communication. On coordinate $j$ the referee tests $R_j$ with Alice's output for a zero and Bob's for a one. Both projections onto $(|00\rangle+|11\rangle)/\sqrt{2}$ must pass. There is no restriction on the initial referee marginal.
 
-The missing step is to match the upper bound and an achievable score without the four commutations. In the array formulation in [Fixing one player](paper/fixed.pdf), equation (16), a proof that the cubic value is optimal requires an estimate uniform over all finite measurement triples. The dimension bound on Bob depends on the dimension on Alice’s side. Equation (14) of the compatibility paper is an equivalent operator inequality for proving the cubic value. Section 8 bounds a possible improvement by a defect measured on four vectors. There is no argument here forcing that defect to vanish. The [route log](ROUTES.md) gives a checkable obstruction to extending one part of the proof.
+The missing step is to match the upper bound and an achievable score for arbitrary coupled channels. Neither the four commutations nor the address pairing is known to hold for an optimizing sequence. In the array formulation in [Fixing one player](paper/fixed.pdf), equation (16), a proof that the cubic value is optimal requires an estimate uniform over all finite measurement triples. The dimension bound on Bob depends on the dimension on Alice’s side. Equation (14) of the compatibility paper is an equivalent operator inequality for proving the cubic value. Section 8 bounds a possible improvement by a defect measured on four vectors. There is no argument here forcing that defect to vanish. The [route log](ROUTES.md) gives a checkable obstruction to extending one part of the proof.
 
 ## Reproduction
 
-Run in this directory with Python 3.10 or later. The first three commands use the standard library. The last one is an optional second implementation using Clang++.
+Run in this directory with Python 3.10 or later. The first four commands use the standard library. The last one is an optional second implementation using Clang++.
 
 ```sh
 python3 -IB checks/strategies.py
 python3 -IB certificate/verify.py certificate/accepted.json.gz
 python3 -IB checks/hermite.py
+python3 -IB checks/blocks.py
 python3 -IB checks/direct.py
 ```
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. It uses both rational arithmetic and an intentionally inverted gate as a negative control. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 
