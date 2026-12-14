@@ -8,10 +8,51 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 53 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 78 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+## Formal interval in the finite matrix game
+
+The theorem `certifiedGameInterval` in [Acceptance.lean](Acceptance.lean) gives a real number $\tau$, proves it is the largest root of $t^3-14t^2+47t-26$ and proves
+
+```math
+\frac{5+\sqrt{17}}{16}<\frac{\tau}{16}
+\le \sup\{\text{attainable scores}\}\le\frac{11+\sqrt{65}}{32}.
+```
+
+It also proves membership at $\tau/16$ and the least-upper-bound property. The game quantifies over all positive finite private dimensions and all complex density matrices, with separate local unitary families indexed by the **full** challenge. The proof constructs an eight-qubit strategy for the score obtained by Xiang and Patel. It uses Patel’s permutations with the unused columns completed as in the compatibility paper. See [the comparison of sources](../PRIOR.md) for the earlier three-cycle construction attributed to skippyssk. The completed gate is a four-cycle. Its square permutes only the untested output and private bit, so using its inverse instead preserves the mixed test. The [fixed-state check](../checks/score.py) verifies this for all four projectors. As a separate control, assigning the same gate family to both players drops the fixed-state score below $1/2$. The upper comparison is due to [Naig and Fenner](https://arxiv.org/abs/2608.00930v1). The tighter variational bound uses an external certificate, as detailed below.
+
+The lemma `compression_bound` bounds a cross term between two accepting projectors. For a position at which the recipients differ, the corresponding single tests share one referee qubit. Their triple product contracts by $1/4$. The two endpoint challenges allow both positions to be used together, giving $1/16$. The proof combines all six pairs of challenges using a trace inequality that applies to mixed states.
+
+### Matching the public statement
+
+The matrix convention follows [@paramshah10's public statement](https://github.com/lefttosolve2/open-math-agents/pull/279130). An optional [comparison program](../checks/compare_statement.py) checks the digest of the exact [statement revision](https://github.com/paramshah10/open-math-agents/blob/7f3e43b505c61b965373fd7f618570b1bc3ba221/physics/statements/exact-two-copy-quantum-cloning-game.lean), includes lines 27–113 and proves equality of the two sets of scores by reflexivity. It omits the unfinished declarations in the statement. The comparison imports mathlib's positive-semidefinite matrix definition.
+
+From this directory, after building the library, run the following with GitHub CLI installed.
+
+```sh
+lake build Mathlib.LinearAlgebra.Matrix.PosDef
+gh api -H 'Accept: application/vnd.github.raw+json' \
+  'repos/paramshah10/open-math-agents/contents/physics/statements/exact-two-copy-quantum-cloning-game.lean?ref=7f3e43b505c61b965373fd7f618570b1bc3ba221' \
+  > .lake/upstream-statement.lean
+python3 -IB ../checks/compare_statement.py .lake/upstream-statement.lean > .lake/Compare.lean
+lake env lean -DwarningAsError=true .lake/Compare.lean
+```
+
+Both comparison theorems depend only on the standard axioms listed above. The ordinary library build is independent of this optional source download.
+
+## Module coverage
 
 | Module | What the kernel checks |
 | --- | --- |
+| [Game](Cloning/Game.lean) | All density matrices, local unitaries, both Bell tests and the average trace, including a proof for normalized pure states |
+| [Circuit](Cloning/Circuit.lean) | Inverse permutations on qubit tuples, three classes on the 64 Bell contraction rows, a nonzero input amplitude vector and the row eigenvalue identity |
+| [Attainment](Cloning/Attainment.lean) | Trace-one normalization and exact attainment at the cubic score under the matrix definitions |
+| [Probability](Cloning/Probability.lean) | Orthogonality of the test projections, joint isometry, the interval $[0,1]$ for every score, and the lower bound on the supremum |
+| [Wires](Cloning/Wires.lean) | The single-coordinate and endpoint triple products |
+| [Recipient](Cloning/Recipient.lean) | The test on a chosen coordinate commutes with operations on the other player, allowing the use of a common pair of gates |
+| [Four](Cloning/Four.lean) | A comparison from the six pairs of projectors to the expectation bound, using positivity and the variance |
+| [Original](Cloning/Original.lean) | The complete Naig–Fenner upper bound for all mixed input states, combined with the cubic lower bound on the supremum |
+| [Numerics](Cloning/Numerics.lean) | Reality of the complex traces, decimal enclosures of the cubic score and original upper bound, and the width between the two current bounds |
 | [Cubic](Cloning/Cubic.lean) | A root in the stated interval, maximality, the shift, the quotient, the resolvent polynomial, and the scalar inequalities |
 | [Permutation](Cloning/Permutation.lean) | The two finite pullback permutations, the normalized partial trace pattern and the three class sums on every one of 64 rows |
 | [Private](Cloning/Private.lean) | The 16 rows for trivial private registers, the reduced quotient, the two scalar majorants and the one-sided numerical comparison |
@@ -26,6 +67,14 @@ lake env lean -DwarningAsError=true Acceptance.lean
 | [Schmidt](Cloning/Schmidt.lean) | The weighted norm and Gram entry bounds, reshuffling of two factorizations, the two slice tests, the transposed quadratic form, the pairwise ratio inequality and the strict numerical margins |
 | [Bounds](Cloning/Bounds.lean) | The residual estimate from an abstract integer expansion, and strict comparisons with Patel’s upper bound |
 
-The norms and quadratic forms are over real inner product spaces. The paper passes from a complex space by taking the real part of its inner product.
+The matrix game uses complex amplitudes. Some auxiliary estimates are over real inner product spaces, obtained from complex spaces by taking the real part of the inner product.
 
-**Boundary of the formalization.** The reduction of arbitrary quantum channels to unitaries, the tensor contractions, the origin of the Pauli identities and moment estimates, the rank argument and the perturbation theorem have written proofs. The angle inequality and identification of projected unit vectors in [Fixing one player](../paper/fixed.pdf) are also supplied by the paper. The Lean proof of the vector threshold uses two nonnegative squared norms with rational coefficient $3/16$. The fixed-channel SDP, trace-norm characterization and two-way array reduction have written proofs. The executable permutation checks certify integer tables. Their interpretation as Bell insertions is in the paper. The [Python verifier](../certificate/verify.py) checks the group-algebra expansion with exact arithmetic. Lean takes that expansion as a hypothesis and verifies its numerical consequence. For [block permutations](../paper/blocks.pdf), the construction of the pairings, the local spectral bound and the stationarity calculation are external. The [finite checker](../checks/blocks.py) works over the cubic field. For [Clifford responses](../paper/clifford.pdf), the rank and compression arguments, derivation of the translation matrices and perturbation construction are in the paper. The [table enumeration](../checks/translations.cpp) is separate. For [the variational improvement](../paper/variational.pdf), Lean assumes the limiting inequality, input norm bound and numerical coefficient identity. The two executable expansions check the latter with exact arithmetic. For [Schmidt spectra](../paper/schmidt.pdf), Lean proves the coordinate inequalities for arbitrary finite index sets and checks the consequence of both exact residual records. The reductions to the arrays, symmetrization, derivation of the positive matrices, the two finite coefficient expansions and semidefinite duality are outside the formalization. The library contains no theorem asserting the exact unrestricted optimum.
+**Boundary of the formalization.** The reduction of arbitrary quantum channels to local unitaries by padding the private spaces has a written proof. The formal interval starts at the unitary model. The origin of the Pauli identities and moment estimates, the rank argument and the perturbation theorem are in the papers. The angle inequality and identification of projected unit vectors in [Fixing one player](../paper/fixed.pdf) are also supplied by the paper. The Lean proof of the vector threshold uses two nonnegative squared norms with rational coefficient $3/16$. The fixed-channel SDP, trace-norm characterization and two-way array reduction have written proofs. The cubic score theorem recomputes the Bell insertions directly on qubit tuples. The other permutation tables have separate operator interpretations in the papers.
+
+The [Python verifier](../certificate/verify.py) checks the group-algebra expansion with exact arithmetic. Lean takes that expansion as a hypothesis and verifies its numerical consequence.
+
+For [block permutations](../paper/blocks.pdf), the construction of the pairings, the local spectral bound and the stationarity calculation are external. The [finite checker](../checks/blocks.py) works over the cubic field. For [Clifford responses](../paper/clifford.pdf), the rank and compression arguments, derivation of the translation matrices and perturbation construction are in the paper. The [table enumeration](../checks/translations.cpp) is separate.
+
+For [the variational improvement](../paper/variational.pdf), Lean assumes the limiting inequality, input norm bound and numerical coefficient identity. The two executable expansions check the latter with exact arithmetic.
+
+For [Schmidt spectra](../paper/schmidt.pdf), Lean proves the coordinate inequalities for arbitrary finite index sets and checks the consequence of both exact residual records. The reductions to the arrays, symmetrization, derivation of the positive matrices, the two finite coefficient expansions and semidefinite duality are outside the formalization. The library contains no theorem asserting the exact unrestricted optimum.

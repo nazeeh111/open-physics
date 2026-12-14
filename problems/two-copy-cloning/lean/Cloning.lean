@@ -11,3 +11,5 @@ import Cloning.Variational
 import Cloning.Clifford
 import Cloning.Translations
 import Cloning.Schmidt
+import Cloning.Original
+import Cloning.Numerics

@@ -125,3 +125,49 @@ theorem schmidtRecords {ι κ : Type*} [Fintype ι] [Fintype κ]
 #print axioms Cloning.Schmidt.margins
 #print axioms Cloning.Schmidt.comparison
 #print axioms schmidtRecords
+
+/-- A complete lower-bound witness and the original upper comparison.
+The game here has unrestricted positive finite private dimensions. -/
+theorem certifiedGameInterval :
+    ∃ t : ℝ, t^3 - 14*t^2 + 47*t - 26 = 0 ∧
+      (∀ z : ℝ, z^3 - 14*z^2 + 47*z - 26 = 0 → z ≤ t) ∧
+      t/16 ∈ Game.attainable ∧ IsLUB Game.attainable (sSup Game.attainable) ∧
+      (5 + Real.sqrt 17)/16 < t/16 ∧ t/16 ≤ sSup Game.attainable ∧
+      sSup Game.attainable ≤ (11 + Real.sqrt 65)/32 := by
+  obtain ⟨s,h⟩ := root_exists
+  have win := Circuit.achievable h
+  have lub := isLUB_csSup (show Game.attainable.Nonempty from ⟨_, win⟩)
+    (show BddAbove Game.attainable from ⟨1, fun _ hx => (Game.score_bounds hx).2⟩)
+  refine ⟨s+4,h.unshift,?_,win,lub,?_,Game.unrestricted_interval h⟩
+  · intro z hz
+    have hz' : poly (z - 4) = 0 := by unfold poly; linarith
+    linarith [h.largest hz']
+  · have hs : Real.sqrt 17 < 419/100 := by
+      nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 17)]
+    linarith [h.lo]
+
+#print axioms Cloning.Game.reversible_matrix
+#print axioms Cloning.Game.pure_density
+#print axioms Cloning.Circuit.counts
+#print axioms Cloning.Circuit.contraction
+#print axioms Cloning.Circuit.question
+#print axioms Cloning.Circuit.wins
+#print axioms Cloning.Circuit.achievable
+#print axioms Cloning.Game.check_projection
+#print axioms Cloning.Game.joint_isometry
+#print axioms Cloning.Game.score_bounds
+#print axioms Cloning.Game.lower_bound
+#print axioms Cloning.Game.wire_product
+#print axioms Cloning.Game.endpoints_product
+#print axioms Cloning.Game.disregard_a
+#print axioms Cloning.Game.disregard_b
+#print axioms Cloning.Game.compression_bound
+#print axioms Cloning.Game.four_comparison
+#print axioms Cloning.Game.event_pair
+#print axioms Cloning.Game.original_bound
+#print axioms Cloning.Game.unrestricted_interval
+#print axioms certifiedGameInterval
+#print axioms Cloning.Game.scoreTraceReal
+#print axioms Cloning.Game.oneTrace
+#print axioms Cloning.Game.decimalEndpoints
+#print axioms Cloning.Game.residualWidth
