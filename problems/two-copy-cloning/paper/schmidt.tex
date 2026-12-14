@@ -18,20 +18,22 @@ pdftitle={Schmidt spectra in the two-copy quantum cloning game}]{hyperref}
 semidefinite programming, parallel repetition}
 \begin{document}
 \begin{abstract}
-We prove a necessary spectral condition for reaching the known
-three-cycle score in the two-copy quantum cloning game. For the two
-mixed challenges, apply the two local response isometries and contract the
-tested pairs against normalized Bell vectors. If the
-combined list of positive Schmidt coefficients of the unnormalized
-free vectors has largest-to-smallest ratio at most $28/25$, then the
-score is strictly below $0.5748$. For equal positive coefficients it is
-below $0.574625$. The bounds allow arbitrarily many coefficients and
-arbitrary kernels. Starting from Peng's single-gate reduction, we give
-an equivalent problem on arrays with four settings and eight output
-labels on each side. Fixing one side gives a semidefinite program
-with four matrix variables and eight inequalities. Two finite
-rational certificates prove the spectral bounds. The unrestricted
-optimum remains open.
+We give necessary conditions on the Schmidt coefficients of the
+two mixed branches in the two-copy quantum cloning game. The
+unrestricted optimization admits a four-setting formulation with
+eight output labels on each side. This follows from Peng's
+single-gate reduction and a converse construction. For each fixed
+opponent four matrix variables give an exact semidefinite program.
+Using centered moments of the positive Schmidt coefficients, we
+prove that the score is below $0.574815$ when the two lists,
+normalized separately and taken together, have largest-to-smallest
+ratio at most $13/10$. This includes two rank-one mixed branches
+of arbitrary relative weight. Without a ratio assumption we bound
+the score in terms of the squared deviation from equal coefficients
+and give a necessary condition on every initial segment of the
+sorted list along any optimizing sequence. The numerical
+inequalities have finite rational certificates. The exact
+unrestricted value remains open.
 \end{abstract}
 \maketitle
 
@@ -63,12 +65,23 @@ credits skippyssk, Left to Solve entry 1805927, with the earlier
 construction. The cubic is increasing on $[5,6]$ and negative at
 $3248/625$, so $w_*>1437/2500=0.5748$.
 
-Our main application, Theorem~\ref{thm:band}, concerns the
-Schmidt coefficients left after both tests succeed on $01$ and $10$,
-prior to normalizing either surviving vector. The test is on the
-\emph{combined} list. For example, two rank-one free vectors of very
-different norms need not satisfy the hypothesis. A common maximally entangled ancillary factor does not
-change the ratio.
+We study the two vectors left after applying the mixed responses
+and contracting the two tested pairs with the normalized Bell
+vectors. The registers in a local dilation stay with their player.
+For mixed input states, assign a purifying register to one player.
+The positive Schmidt coefficients of each remaining vector
+encode both its shape and its norm. A common maximally entangled
+ancillary factor repeats and rescales both lists.
+
+Theorem~\ref{thm:centered} uses the combined list with a single
+normalization. Its two tests concern the ratio of extreme positive
+values and the squared deviation from equal values. By optimizing
+two scalar weights, Theorem~\ref{thm:balanced} gives a test in
+which the two lists can instead be normalized separately. For any
+sequence approaching the unrestricted value, Theorem~\ref{thm:profile}
+requires a definite amount of dispersion even if we may discard a
+tail and pay thirteen times its squared mass. No dimension bound
+is used in these results.
 
 Peng~\cite{PengI,PengII} obtained the single-gate inequality underlying
 Section~\ref{sec:single} and a rank-one estimate in those coordinates.
@@ -76,9 +89,9 @@ A separate result~\cite{One} proves the cubic bound under a compatibility
 hypothesis on the occupied columns at one position. Here the
 restrictions are spectral. Our equivalence in Theorem~\ref{thm:array}
 and the fixed-player criterion in Proposition~\ref{prop:price} hold
-without a spectral assumption. The final coefficient estimate uses
-the extra hypothesis explicitly, leaving open the case of more widely
-separated positive coefficients.
+without a spectral assumption. The spectral conclusions restrict potential optimizers. The
+known strategy itself has unequal positive coefficients, and the
+bounds allow the spectrum to be more dispersed.
 
 \section{A symmetric form of the game}\label{sec:single}
 For completeness we give the reduction of Peng~\cite{PengI,PengII},
@@ -643,18 +656,395 @@ $(\mathcal N,\mathcal M)=(795/32,121/32)$, so
 $(\mathcal N-7\mathcal M)/2=-13/16=\mathcal B_3-3$.
 The program \texttt{array\_example.py} verifies both evaluations.
 
+\section{Centering the positive spectrum}\label{sec:cent}
+
+Write $\lambda_1\ge\cdots\ge\lambda_n>0$ for the positive singular
+values of the normalized array input $Y$, so that
+$\sum_i\lambda_i^2=1$. Put
+\[
+ \bar\lambda=\frac1n\sum_i\lambda_i,\qquad
+ \Delta(\lambda)=\sum_i(\lambda_i-\bar\lambda)^2
+ =1-\frac1n\bigg(\sum_i\lambda_i\bigg)^2.
+\]
+Use the constants
+\[
+ s_0=\frac{5197}{1000},\qquad s_1=\frac{64963}{12500},\qquad
+ b=5.193158,\qquad \eta=\frac35 .
+\]
+Both $s_0$ and $s_1$ are below $s_*$ by substitution in the cubic.
+
+\begin{theorem}\label{thm:centered}
+For arbitrary finite real array data one has
+\begin{align}
+ \mathcal B_{s_0}&\le b+\eta\Delta(\lambda),\label{eq:dispersion}\\
+ \mathcal B_{s_1}&<5.197017\qquad
+    \text{if }\lambda_1/\lambda_n\le 17/12 . \label{eq:window}
+\end{align}
+In particular $\Delta(\lambda)\le4/625$ implies
+$\mathcal B_{s_0}<s_0$. In the cloning game these tests apply
+to the combined positive singular values of $X_0,Y_0$ divided by
+their common total Euclidean norm. The resulting strict bounds on
+the score are $0.5748125$ for the dispersion test with
+$\Delta\le4/625$ and $0.574815$ for the ratio test.
+\end{theorem}
+
+The first inequality is uniform over all positive spectra.
+A list consisting of $n-1$ equal coefficients and one much smaller
+coefficient, normalized together, has $\Delta\le1/n$ even if the
+ratio is arbitrarily large. Both tests are unchanged under any
+common repetition followed by normalization. Thus the passage
+from the array to the game works as in Theorem~\ref{thm:band}.
+For the quantitative conclusions in Section~\ref{sec:lim} we will
+also use the size of the deficit.
+
+\subsection{Two weights on one support}
+
+Use the input bases of Section~\ref{sec:tracial} and compress every
+$A_x$ there to the positive support. In particular the sum over labels
+in a diagonal setting is now the identity in dimension $n$. In the
+two cases set
+\[
+\begin{array}{c|cc}
+ &c&h\\ \hline
+ \text{dispersion}&\bar\lambda&1/6\\
+ \text{ratio}&(\lambda_1+\lambda_n)/2&5/29 .
+\end{array}
+\qquad
+ z_i=\frac{\lambda_i-c}{hc}.
+\]
+In the ratio case $|z_i|\le1$. In the dispersion case
+$\sum_i z_i=0$ and the $z_i$ need not be bounded independently of $n$.
+
+For nonnegative integers $d,e$ with $d+e\le2$ define
+\begin{equation}\label{eq:center}
+ W^{de}_{xy}=c^2\sum_{i,j=1}^n z_i^d z_j^e (A_x)_{ij}(A_y)_{ij}.
+\end{equation}
+Use $z_i^0=1$. Each matrix is symmetric and
+$W^{ed}_{xy}=W^{de}_{x^*y^*}$. Extend the two indices by
+linearity, denoting any diagonal sum by $I$.
+Set $N_d=W^{0d}_{I,I}$. For all choices of the diagonal sums we have
+\[
+ W^{de}_{I,y}=W^{0,d+e}_{I,y},\qquad
+ N_0+2hN_1+h^2 N_2=1.
+\]
+For dispersion we also have $N_1=0$ and $h^2N_2=\Delta$.
+In the expression for $\mathcal B_s$ the original matrix
+$\mathsf G$ is $W^{00}+h(W^{10}+W^{01})+h^2W^{11}$.
+
+In the ratio case all entries in~\eqref{eq:center} have absolute value
+at most $n c^2\le(29/24)^2$, since
+$\lambda_i\ge(1-h)c$ and the $A_x$ are contractions.
+For dispersion we use the bound $36$. Indeed $n c^2\le1$ and
+$c^2\sum_i z_i^2=36\Delta\le36$. For $d,e\le1$, apply
+Cauchy--Schwarz to $c z_i^d(A_x)_{ij}$ and $c z_j^e(A_y)_{ij}$,
+using the row and column bounds of the contractions. For $(2,0)$
+use Cauchy--Schwarz within each row, then sum with weight
+$c^2 z_i^2$. The column proof covers $(0,2)$.
+
+\subsection{The positive matrices}
+The following list specifies the numerical certificate completely,
+together with its integer factors. Use the row orders for
+$x$, the slices and the reshufflings from Section~\ref{sec:tracial}.
+In a block matrix take the block index first.
+\begin{enumerate}
+\item Use the $768$ by $768$ matrix with blocks $W^{d+d',e+e'}$
+for $(d,e),(d',e')$ in the ordered list $((0,0),(0,1),(1,0))$.
+It is a Gram matrix with rows $c z_i^d z_j^e(A_x)_{ij}$, viewed as
+vectors indexed by $(i,j)$.
+\item For a polynomial $f(u,v)=\sum f_{de}u^dv^e$ use
+$\sum f_{de} W^{de}$ whenever $f$ is on the following list. For
+dispersion take $1+hu$ and $(1+hu)(1+hv)$. For the ratio take
+$1-u^2$ and $(1+au)(1+b'v)$ for
+$(a,b')=(1,1),(-1,-1),(-1,1)$. These are Gram matrices with
+nonnegative weights $f(z_i,z_j)$.
+\item For each of the five choices of sides and labels in
+Section~\ref{sec:tracial} use a $32$ by $32$ matrix with blocks
+\[
+  \left(W^{de}_{[p,a,ii'],[r,b',jj']}\right)_{ij,i'j'},
+          \qquad d,e=0,1 .
+\]
+To see positivity, write $A_{[p,a,ii']}=L_i^\top L_{i'}$ and
+$A_{[r,b',jj']}=R_j^\top R_{j'}$ on the support. The vectors
+are the matrices $c L_i\operatorname{diag}(z^d)R_j^\top$.
+\item Form $32$ by $32$ matrices
+\[
+  D^{(d)}_{aj,b'l}
+  =\mathbf1_{a=b'} W^{0d}_{I,[0,a,jl]}
+    -W^{0d}_{[0,a,0j],[0,b',0l]}.
+\]
+Use the $64$ by $64$ matrix with blocks $D^{(d+e)}$ for
+$d,e=0,1$. In the ratio case use also $D^{(0)}-D^{(2)}$.
+Indeed for each input column $i$ the difference is the Gram
+matrix of the columns $P_a U_j e_i$ minus their Gram matrix
+after applying the contraction $P U_0^\top$, where $P$ projects
+onto the positive support. This difference is positive semidefinite.
+For the block matrix tensor it with
+$(1,z_i)^\top(1,z_i)$ and sum with weight $c^2$. For the other
+matrix the scalar weight is $c^2(1-z_i^2)$.
+\end{enumerate}
+
+\subsection{Rational verification}
+Average as in Section~\ref{sec:tracial}. Use the four independent
+blocks $W^{00},W^{01},W^{02},W^{11}$, in that order. Simultaneous
+reversal of setting pairs is used only at equal degrees. This gives
+$90+128+128+90=436$ variables. Form the homogeneous equations
+by comparing the sum in the first index at each setting of each
+side with $W^{0,d+e}_{I,y}$ using Alice's setting zero for the
+reference sum. Allow all $d,e$ with $d+e\le2$ and every $y$.
+The rank is $32$, increasing to $33$ with $N_1=0$ for dispersion.
+
+Write $\eta'=0$ in the ratio case and $\eta'=\eta$ for dispersion.
+For the given $s,h$ and number $\beta$ in the table, expand
+\[
+ \mathcal B_s-\beta(N_0+2hN_1+h^2N_2)-\eta'h^2N_2+
+       10^{-28}\sum_M\operatorname{Tr}(F_M M F_M^\top).
+\]
+The integer rows of $F_M$ are in the two files in~\cite{Centered}.
+In order, the matrix names are \texttt{g}, the polynomial weights
+(\texttt{left}, \texttt{prod} or \texttt{g2}, \texttt{gp} followed by
+the two signs), \texttt{v} followed by the second side and its label,
+and the slices \texttt{sl} and, when present, \texttt{sg}.
+Reduce by the homogeneous equations, taking the smallest available index. Within each block, number the orbits
+at their first encounter in a row-by-row lower triangular scan of
+the $256$ indices. The equations are processed by increasing total
+degree, then by $d$, side, setting, and $y$, ending with $N_1=0$
+where applicable. The absolute sum of the
+remaining coefficients has the following strict bounds.
+\[
+\begin{array}{c|r|r|r}
+ &\beta &\text{absolute sum}&\text{bound on each variable}\\\hline
+ \text{dispersion} &5.19315689 & 4.5\cdot10^{-9} &36\\
+ \text{ratio}      &5.19701641 & 1.1\cdot10^{-7} &(29/24)^2
+\end{array}
+\]
+The contribution to the score beyond
+$\beta+\eta'h^2N_2$ is at most the product of the last
+two columns, since all the added squares are nonnegative. This
+proves Theorem~\ref{thm:centered}. The two tables of factors were found
+by semidefinite optimization followed by a correction of the
+factor entries and integer rounding. The check is over the rationals.
+
+Run \texttt{python3 -IB centered.py} and
+\texttt{python3 -IB centered\_cross.py} in the directory of
+\cite{Centered}. The first reuses the label symmetries of
+\texttt{schmidt.py} and expands the score over all label pairs.
+The second constructs the orbits from generators, uses the two
+label representatives in the score, and projects orthogonally off
+the equation rows with exact arithmetic. It also tests two altered
+expressions, changing the selected column and changing the order of
+the slice labels. Both alterations violate the residual test.
+
+\section{Removing a scale assumption}
+
+For two nonzero free matrices form a list by taking their singular
+values after dividing \emph{each} matrix by its own norm. This
+test concerns the shapes of the two lists, with the relative
+weights of the two branches free.
+
+\begin{theorem}\label{thm:balanced}
+If the largest positive entry in the resulting list is at most
+$13/10$ times its smallest positive entry, the score is strictly
+below $0.574815$. In particular this holds for two rank-one mixed
+branches with arbitrary nonzero coefficients.
+\end{theorem}
+\begin{proof}
+Use the isometries $I_f$ of Section~\ref{sec:single}, with $f=0,3$
+for the endpoints and $f=1,2$ for the mixed challenges in binary
+order. In the Gram matrix with blocks $4I_f^*I_g$, the diagonal
+blocks are $4I$. The endpoint off-diagonal block is a unitary.
+Each other off-diagonal block has norm at most $2$. Indeed each
+pair of distinct challenges sends at least one tested qubit to
+opposite players. Dropping the other tests bounds the product norm
+by $1/2$, the overlap of two single-qubit Bell tests. For the two
+endpoints the overlap map is a relabeling times $1/4$.
+
+Fix the two normalized mixed vectors as directions. At $s=s_1$
+subtract $(4+s)I$ and maximize the quadratic form over the endpoints.
+The remaining two by two form is
+\[
+  \begin{pmatrix} d & a\\ \bar a & e\end{pmatrix}-sI,\qquad
+  0\le d,e\le\frac8{s-1}<1.907,\quad
+  |a|\le 2+\sqrt{de}.
+\]
+Indeed the positive correction is $L^*(sI-E)^{-1}L$, where $E$
+is the off-diagonal endpoint pair of norm one and each column of
+$L$ is a pair of vectors of norms at most two. Its cross entry
+is bounded by the geometric mean of its two diagonal entries.
+This also proves a strict bound at $s_1$ if only one branch is used.
+
+Suppose the displayed matrix before subtraction has largest
+eigenvalue $\ell\ge s$, ordering $d\ge e$. Then $e>1.3$, since
+otherwise
+\[
+ (\ell-d)(\ell-e)\ge(s-1.907)(s-1.3)>3.575^2
+       >(2+\sqrt{1.907\cdot1.3})^2.
+\]
+This would contradict $(\ell-d)(\ell-e)=|a|^2$.
+Both components of a top eigenvector are nonzero, and the larger
+modulus divided by the smaller is
+\[
+ \sqrt{\frac{\ell-e}{\ell-d}}\le
+ \sqrt{\frac{s-1.3}{s-1.907}}<\frac{85}{78}.
+\]
+Rescale the two directions by these components, including their
+phases. The combined positive spectrum now has ratio at most
+$(13/10)(85/78)=17/12$. The positive correction was obtained by
+maximization over unrestricted endpoints, so these mixed vectors
+with the maximizing endpoints give a nonnegative excess. This
+contradicts Theorem~\ref{thm:centered}. The argument applies to
+the quotient and hence to the actual score. If neither mixed vector survives, the endpoint
+bound of $5/16$ applies.
+\end{proof}
+
+
+\section{A necessary condition on every initial segment}\label{sec:lim}
+
+For a nonincreasing nonnegative unit list $\lambda$ define
+\[
+ d_r(\lambda)=
+ \sum_{i\le r}\left(\lambda_i-\frac1r\sum_{j\le r}\lambda_j\right)^2
+            +13\sum_{i>r}\lambda_i^2
+ \qquad(1\le r\le n).
+\]
+The last term accounts for the full omitted mass. For fixed $r$, adding many tiny coefficients of small total squared
+mass and renormalizing changes this quantity only slightly.
+
+\begin{theorem}\label{thm:profile}
+Take any strategy of score $p\ge4/7$ and purify and dilate it as
+in Section~\ref{sec:single}. Let $p^\circ\ge 0.574815$ be any upper bound on the score over
+states with those same padded unitary responses. Form the two
+mixed free vectors by contracting the strategy state against the
+two Bell pairs after the respective responses. Let $\lambda$ be
+their combined list of positive Schmidt coefficients in decreasing
+order, divided by its Euclidean norm. Then for every $r$
+\begin{equation}\label{eq:profile}
+ \sqrt{d_r(\lambda)} + 8\sqrt{p^\circ-p} > \sqrt{7/1000}.
+\end{equation}
+In particular one can use $\omega_2$ in place of $p^\circ$.
+For every sequence tending to $\omega_2$ we have
+$\liminf \min_r d_r(\lambda)\ge 7/1000$.
+\end{theorem}
+
+\begin{proof}
+Put $z=16p^\circ-4\ge s_1$. Write $P_f=I_f I_f^*$ and use the
+four free vectors $I_f^*\psi$ for the given unit state $\psi$.
+Their total mass is $4p$. The endpoint mass is at most $5/4$ by
+the endpoint overlap in Theorem~\ref{thm:balanced}. Thus the
+mixed fraction $m$ of the total mass satisfies
+\[
+ m\ge1-\frac{5}{16p}\ge\frac{29}{64}.
+\]
+The quotient $\mathcal N/\mathcal M$ for these vectors is at
+least $16p$, since $\|\sum_f P_f\psi\|\ge4p$.
+Choose complex singular vector bases for $X_0,Y_0$ and vary the
+coefficients along the occupied matching pairs of basis vectors.
+Keep their order fixed, with the coordinate for each pair in
+the position assigned by the combined sorted list. This gives a
+real Euclidean space of dimension $n$. Negative coefficients are
+allowed.
+
+On this space write $A_s$ for the symmetric matrix such that the
+maximum excess $\mathcal N-(4+s)\mathcal M$ over endpoints is
+$\langle v,(A_s-sI)v\rangle$ when the mixed coefficient vector is
+$v$. In particular $A_z\preceq zI$, since all four response gates
+have stayed fixed. For unit $v$, the reductions in
+Sections~\ref{sec:single} and~\ref{sec:array} give
+$\langle v,A_s v\rangle\le\mathcal B_s$ for an array whose
+positive singular values are the nonzero $|v_i|$, each repeated
+eight times and divided by $\sqrt8$. The three successive factors
+of two come from realification, the private copies of the two
+mixed matrices and the tensor identity in $M=I_2\otimes X$. To see the direction, copy the original maximizing
+endpoints with the mixed vectors. The operations preserve the
+excess divided by the mixed squared norm. Maximizing over the
+new endpoint in the single-gate formulation can only increase this
+quotient. The common repetitions do not affect dispersion.
+
+We have $A_s\succeq-2I$ by the off-diagonal bound of
+Theorem~\ref{thm:balanced} and positivity of the endpoint correction.
+Also $A_z\preceq A_{s_0}$ since increasing $s$ decreases that
+correction. The excess for the original four vectors is at least
+$-16(p^\circ-p)\mathcal M$, while the optimized excess for their
+fixed mixed part is $m\mathcal M\langle\lambda,(A_z-zI)\lambda\rangle$.
+Consequently
+\[
+ m(z-\langle\lambda,A_z\lambda\rangle)\le16(p^\circ-p).
+\]
+Put $T=(A_z+2I)/(z+2)$, so $0\preceq T\preceq I$, and write
+$\epsilon^2=\langle\lambda,(I-T)\lambda\rangle$.
+
+Fix $r$ and write $\xi$ for the unit vector with its first
+$r$ entries equal and positive and the others zero. For $v$
+supported on these $r$ coordinates, the dispersion of its
+normalized positive singular values is at most
+$1-\langle v,\xi\rangle^2/\|v\|^2$ when $v\ne0$.
+Indeed replacing the entries by their moduli and discarding zeros
+can only increase the squared normalized sum. By
+\eqref{eq:dispersion} and homogeneity,
+\begin{equation}\label{eq:direction}
+ (z+2)\langle v,Tv\rangle
+ \le (2+b+\eta)\|v\|^2-\eta\langle v,\xi\rangle^2 .
+\end{equation}
+
+Write $P$ for projection onto these $r$ coordinates,
+$\mu=(2+b)/\eta<12$, $f=\langle\lambda,\xi\rangle^2$,
+$t=\|P\lambda\|^2$ and $a=\mu t+f>0$. Choose
+\[
+ v=\mu P\lambda+\langle\lambda,\xi\rangle\xi,\qquad
+ w=\frac{v}{\sqrt{(\mu+1)a}} .
+\]
+Then $\|v\|^2=\mu^2 t+(2\mu+1)f\le(\mu+1)a$ and
+$\langle v,\xi\rangle^2=(\mu+1)^2 f$. Substitution gives
+\[
+ \|w\|\le1,\quad
+ \langle w,Tw\rangle\le\frac{2+b}{z+2},\quad
+ h=\langle w,\lambda\rangle=\sqrt{\frac{a}{\mu+1}}.
+\]
+In particular $(\mu+1)(1-h^2)=\mu(1-t)+1-f\le d_r(\lambda)$.
+
+The two vectors
+\[
+ u=(\sqrt T w,\sqrt{I-T}\,w,\sqrt{1-\|w\|^2}),\qquad
+ y=(\sqrt T\lambda,\sqrt{I-T}\,\lambda,0)
+\]
+are unit vectors of inner product $h$. In their last two
+components the norm of $u$ is at least $\sqrt{(z-b)/(z+2)}$,
+and that of $y$ is $\epsilon$. Project $u=(u-hy)+hy$ onto these
+components and apply the triangle inequality. This gives
+\[
+ \sqrt{(\mu+1)\frac{z-b}{z+2}}
+    \le \sqrt{d_r(\lambda)} +\sqrt{\mu+1}\,\epsilon .
+\]
+At $z\ge s_1$ the squared left side is at least
+$2521086613/359852000000>7/1000$. The other error satisfies
+\[
+ (\mu+1)\epsilon^2\le\frac{16(\mu+1)}{m(z+2)}(p^\circ-p)
+                <64(p^\circ-p)
+\]
+when $p^\circ>p$, with both sides zero at equality.
+This proves~\eqref{eq:profile}. Since $\omega_2\ge w_*>0.574815$
+and the padded responses are legal, $p^\circ=\omega_2$ always
+works. The limiting assertion follows uniformly over $r$.
+\end{proof}
+
+
 \section{What remains}
 The exact criterion at $s_*$ asks for the four matrices of
 Proposition~\ref{prop:price} with sum $s_* I$ for every finite choice
 of Bob's data. A violation at one finite choice would yield an
-improved strategy by the two reverse constructions. The results here
-exclude all such violations with the stated constraint on the two
-mixed vectors. They do not justify imposing a bound on the dimension
-or on the ratios of positive Schmidt coefficients in a maximizing
-sequence.
+improved strategy by Gram factorization and the reverse
+constructions. The inequalities above exclude certain spectra
+and force a separation from constant lists along any optimizing
+sequence. They leave the matrix criterion for general spectra
+undecided.
 
 \begin{thebibliography}{99}
 \raggedright
+\bibitem{Centered}
+N.~Abdul-Hadi, \emph{Centered Schmidt moment certificates for
+two-copy cloning}, 2026.
+\href{https://github.com/nazeeh111/open-physics/tree/2164ed732b66e1b2a817ab64fe328e35bc4cdea6/problems/two-copy-cloning/checks}{Integer data and verifiers, revision 2164ed7}.
+Files \texttt{window.json.gz} and \texttt{dispersion.json.gz}.
+
 \bibitem{Data}
 N.~Abdul-Hadi, \emph{Schmidt spectrum certificates for two-copy
 cloning}, 2026. \href{https://github.com/nazeeh111/open-physics/tree/470a8d2eff75096115568d71a7966e8531095df0/problems/two-copy-cloning/checks}{Integer data and verifiers, revision 470a8d2}.

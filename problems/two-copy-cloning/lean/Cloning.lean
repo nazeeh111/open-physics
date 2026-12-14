@@ -15,3 +15,5 @@ import Cloning.Original
 import Cloning.Numerics
 import Cloning.Prices
 import Cloning.BellLift
+import Cloning.Centered
+import Cloning.Profile

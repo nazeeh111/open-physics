@@ -2,7 +2,7 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
-The [two-copy quantum cloning game](problems/two-copy-cloning/README.md) remains open. The best strategy found scores $0.5748151562\ldots$. A variational certificate proves $\omega_2<0.575083005$ for arbitrary coupled responses. The cubic strategy is optimal for block permutations. Clifford responses have a smaller exact value, $0.5722251821\ldots$, even with arbitrary shared states.
+The [two-copy quantum cloning game](problems/two-copy-cloning/README.md) remains open. The best strategy found scores $0.5748151562\ldots$. A variational certificate proves $\omega_2<0.575083005$ for arbitrary coupled responses. The cubic strategy is optimal for block permutations. Clifford responses have a smaller exact value, $0.5722251821\ldots$, even with arbitrary shared states. The [Schmidt spectrum test](problems/two-copy-cloning/paper/schmidt.pdf) rules out two rank-one mixed branches at the cubic score, regardless of their relative weights.
 
 [P17 · Statement](RESEARCH_PLAN.md#p17) · [Lean interval](problems/two-copy-cloning/lean/README.md) · [Polynomial matrix bounds](problems/two-copy-cloning/paper/prices.pdf) · [Schmidt spectra](problems/two-copy-cloning/paper/schmidt.pdf) · [Block permutations](problems/two-copy-cloning/paper/blocks.pdf) · [One player fixed](problems/two-copy-cloning/paper/fixed.pdf) · [Unrestricted bound](problems/two-copy-cloning/paper/variational.pdf) · [Clifford responses](problems/two-copy-cloning/paper/clifford.pdf) · [Compatible strategies](problems/two-copy-cloning/paper/compatibility.pdf) · [Exact checks](problems/two-copy-cloning/certificate/README.md)
 
