@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Recheck the unrestricted two-copy interval and compare exact thresholds."""
+
+import argparse
+from contextlib import redirect_stdout
+from fractions import Fraction
+import json
+from pathlib import Path
+import re
+from runpy import run_path
+import sys
+
+HERE = Path(__file__).resolve().parent
+CERT = HERE.parent / "certificate"
+
+
+def threshold(text):
+    # Avoid implicit binary64 conversion and ambiguous units such as percentages.
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+|/[0-9]+)?", text):
+        raise argparse.ArgumentTypeError("use a decimal or fraction in [0,1]")
+    try:
+        x = Fraction(text)
+    except (ValueError, ZeroDivisionError) as exc:
+        raise argparse.ArgumentTypeError("invalid fraction") from exc
+    if not 0 <= x <= 1:
+        raise argparse.ArgumentTypeError("the probability must be between 0 and 1")
+    return x
+
+
+def decimal(x, upward=False, places=20):
+    scale = 10**places
+    a, remainder = divmod(x.numerator * scale, x.denominator)
+    i, f = divmod(a + int(upward and remainder != 0), scale)
+    return f"{i}.{f:0{places}d}"
+
+
+def compare(x, upper, cubic):
+    """Describe the unrestricted VALUE relative to x. It may exceed the strategy."""
+    # The cubic is strictly increasing on [9,10] and brackets zero there.
+    # Direct substitution remains exact inside the printed lower enclosure.
+    if 16*x < 9 or (16*x < 10 and cubic(16*x) < 0):
+        return "strictly above"
+    if upper == x:
+        return "at most"
+    if upper < x:
+        return "strictly below"
+    return "unresolved"
+
+
+def receipt(lo, hi, upper, cubic, targets):
+    if not (9 <= 16*lo < 16*hi <= 10 and cubic(16*lo) < 0 < cubic(16*hi)):
+        raise ValueError("invalid cubic bracket")
+    if not hi <= upper <= 1:
+        raise ValueError("upper bound overlaps or contradicts the strategy bracket")
+    return {
+        "status": "recomputed bounds",
+        "strategy_open_interval": [str(lo), str(hi)],
+        "upper": str(upper),
+        "upper_rounded_up": decimal(upper, True),
+        "gap_open_interval": [str(upper-hi), str(upper-lo)],
+        "gap_outward_decimal": [decimal(upper-hi), decimal(upper-lo, True)],
+        "comparisons": [
+            {"threshold": str(x), "value": compare(x, upper, cubic)} for x in targets
+        ],
+    }
+
+
+def calculate(inputs_only, targets):
+    if not __debug__:
+        raise ValueError("the strategy checks require assertions. Run without -O")
+    s = run_path(str(HERE / "strategies.py"))
+    v = run_path(str(CERT / "variational.py"))
+    # Keep the machine-readable stream separate from the two existing traces.
+    with redirect_stdout(sys.stderr):
+        s["permutation_checks"]()
+        lo, hi = s["bracket"]()
+        if inputs_only:
+            data, ref = v["preflight"](CERT)
+            out = {"status": "inputs checked, upper not replayed", "labels": len(data["labels"]),
+                   "strategy_open_interval": [str(lo), str(hi)]}
+        else:
+            upper, ref = v["verified_upper"](CERT)
+            out = receipt(lo, hi, upper, s["cubic"], targets)
+            out["ledger_sha256"] = ref["ledger"]
+    out.update(game="unrestricted two-copy quantum cloning", certificate_sha256=ref["certificate"],
+               input_cost=ref["input_cost"])
+    return out
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--inputs-only", action="store_true",
+                   help="quick strategy, file digest and input cost check. No upper claim")
+    p.add_argument("--threshold", type=threshold, action="append", default=[], metavar="X",
+                   help="compare the value to X, e.g. 0.575 or 23/40. Repeat to share a replay")
+    p.add_argument("--json", action="store_true", help="one JSON receipt on stdout, trace on stderr")
+    args = p.parse_args()
+    if args.inputs_only and args.threshold:
+        p.error("comparison requires the full upper replay. Remove --inputs-only")
+    try:
+        result = calculate(args.inputs_only, args.threshold)
+    except (AssertionError, ValueError, KeyError, OSError, EOFError, TypeError, ArithmeticError) as exc:
+        p.exit(2, f"Interval check failed ({type(exc).__name__}) {exc}\n")
+    if args.json:
+        print(json.dumps(result, sort_keys=True, indent=2))
+        return
+    print(result["game"].capitalize(), "·", result["status"])
+    print("Certificate SHA-256", result["certificate_sha256"])
+    print("Input cost", result["input_cost"])
+    if args.inputs_only:
+        print(result["labels"], "labels. Omit --inputs-only to compute the upper bound.")
+        return
+    print("Achievable score τ/16 lies strictly between", *result["strategy_open_interval"])
+    print("Unrestricted value at most", result["upper"], "(rounded up", result["upper_rounded_up"] + ")")
+    print("Upper minus achievable score lies strictly between", *result["gap_outward_decimal"])
+    for row in result["comparisons"]:
+        print(row["threshold"], "·", row["value"])
+
+
+if __name__ == "__main__":
+    main()

@@ -187,6 +187,7 @@ def bracket():
     assert Fraction(5748151562056304678896, 10**22) < lo
     assert hi < Fraction(5748151562056304678897, 10**22)
     print("Cubic score strictly between", lo, "and", hi)
+    return lo, hi
 
 
 if __name__ == "__main__":

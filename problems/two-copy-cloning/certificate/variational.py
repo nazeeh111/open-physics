@@ -351,23 +351,35 @@ def verify(data):
     return upper, digest
 
 
+def preflight(directory):
+    """Check the published bytes and cost before expanding the square blocks."""
+    reference = json.loads((directory / "reference.json").read_text(encoding="ascii"))
+    blob = (directory / "variational.json.gz").read_bytes()
+    check(sha256(blob).hexdigest() == reference["certificate"], "certificate digest")
+    data = json.loads(gzip.decompress(blob))
+    cost = input_cost(data)
+    check(cost == integer(reference["input_cost"]), "input cost mismatch")
+    check(4 * cost <= integer(data["scale"]) ** 2, "input cost too large")
+    return data, reference
+
+
+def verified_upper(directory):
+    data, reference = preflight(directory)
+    upper, digest = verify(data)
+    check(digest == reference["ledger"], "ledger mismatch")
+    check(str(upper) == reference["upper"], "bound mismatch")
+    print("Primary certificate, input cost, ledger and bound match.")
+    return upper, reference
+
+
 def main():
-    here = Path(__file__).resolve().parent
     if len(sys.argv) > 2:
         raise SystemExit("Usage: variational.py [certificate.json.gz]")
-    pinned = len(sys.argv) == 1
-    fn = here / "variational.json.gz" if pinned else Path(sys.argv[1])
-    blob = fn.read_bytes()
-    if pinned:
-        reference = json.loads((here / "reference.json").read_text(encoding="ascii"))
-        check(
-            sha256(blob).hexdigest() == reference["certificate"], "certificate digest"
-        )
-    upper, digest = verify(json.loads(gzip.decompress(blob)))
-    if pinned:
-        check(digest == reference["ledger"], "ledger mismatch")
-        check(str(upper) == reference["upper"], "bound mismatch")
-        print("All pinned values match.")
+    if len(sys.argv) == 1:
+        upper, _ = verified_upper(Path(__file__).resolve().parent)
+    else:
+        blob = Path(sys.argv[1]).read_bytes()
+        upper, _ = verify(json.loads(gzip.decompress(blob)))
     # Outward rounding after the exact calculation, with no float conversion.
     u = -(-upper.numerator * 10**20 // upper.denominator)
     i, f = divmod(u, 10**20)
