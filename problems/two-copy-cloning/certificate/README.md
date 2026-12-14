@@ -7,31 +7,31 @@ From this directory run `python3 -IB variational.py` with Python 3.10 or later. 
 | Quantity | Exact value |
 | --- | ---: |
 | Integer scale $D$ | 100000000000000 |
-| Input cost $T$ | 1333026838409477586480640000 |
-| Endpoint coefficient | 46015463397273386039610253840 |
-| Mixed coefficient | 46015463397283193057784955360 |
-| Absolute residual | 27390695411875706264 |
-| Upper bound | 5751932928084236058707582703 / 10000000000000000000000000000 |
+| Input cost $T$ | 1622727719762898463308800000 |
+| Endpoint coefficient | 46006640000066283232787037312 |
+| Mixed coefficient | 46006640000083616421614997472 |
+| Absolute residual | 321844902521292196628 |
+| Upper bound | 460066403219285189429071941 / 800000000000000000000000000 |
 
 The proof uses $B=23013/10000$ to evaluate the quadratic variation. The checker verifies $4T\le D^2$ and the strict bound $4U<B$ for the rational number $U$ in the last row. To see why this suffices, put $\Lambda=4\omega_2$. For a maximizing sequence, the sum of variations at $B$ is at least $(B-\Lambda)A$ where $0\le A\le T$. The exact expansion bounds $D^2\Lambda+4(B-\Lambda)A$ above by $4D^2U$. If $\Lambda\ge B$, the same expression is at least $BD^2$, a contradiction. Thus $\Lambda<B$ and the variations at $B$ have nonnegative sum. The expansion gives $\omega_2\le U$.
 
-The data contain 6 ordinary square blocks, 38 projected square blocks, 3 one-sided gate blocks and 3 joint blocks. The first 14,816 labels arise in the expansion. Rotation equations use a list of 20,792 labels. The checker uses 6,003 pivots and charges the absolute value of every residual coefficient. All these operations use integers or fractions.
+The data contain 6 ordinary square blocks, 38 projected square blocks, 3 one-sided gate blocks and 3 joint blocks. There are 50,700 nonzero signed coefficients before elimination. Rotation equations use a list of 98,329 labels. The checker uses 37,202 pivots and charges the absolute value of every residual coefficient. All these operations use integers or fractions.
 
 ### Independent expansion
 
 Run `python3 -IB ../checks/variational_direct.py` with Clang++ and C++17 support. The [independent implementation](../checks/variational_direct.py) expands individual physical vectors and computes the joint variation by polarization. [Its C++ component](../checks/physical.cpp) multiplies binary Pauli phases and uses signed 128-bit arithmetic with overflow traps. The program needs temporary space under the checks directory.
 
-Before the pivot substitutions, the two implementations compute the same SHA-256 digest of all 20,792 signed decimal coefficients, one per line in the file's label order, with LF line endings. The second implementation uses a separate set of finite rotations through π/4, giving 6,413 pivots and residual 27484158223682302232. Its bound is
+Before the pivot substitutions, the two implementations compute the same SHA-256 digest of all 98,329 signed decimal coefficients, one per line in the file's label order, with LF line endings. The second implementation uses a separate set of finite rotations through π/4, giving 39,591 pivots and residual 326460667761807806996. Its bound is
 
 ```text
-5751932928095918910183407199 / 10000000000000000000000000000
+11501660081636071045855701117 / 20000000000000000000000000000
 ```
 
 The difference comes from the coordinates used to bound the residual. Applying the main elimination to the second integer expansion reproduces the table exactly. The [reference values](reference.json) pin both bounds and the digests.
 
 ```text
-fdd323e090a4bb0e4f3f5f4254ddbaf11cd603e75c8023d711d926cbb2d26a46  variational.json.gz
-755c5401109d5fa1edefcfa0b3123ac59c7b378fc5ff351e3fa4f06c9ecea9e9  signed coefficients
+623af19ce023143e6f7049ce4fefb4123a389c19fc29fcdf78da4224417e605e  variational.json.gz
+5caa6c5e221bfdf067ea7d8160006f130f3772fc2839ecf9adde68d2470bdb59  signed coefficients
 ```
 
 ## Earlier certificate for every accepted tuple
