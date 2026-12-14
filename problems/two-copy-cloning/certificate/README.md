@@ -49,7 +49,7 @@ python3 -IB checks/interval.py --json \
 diff -u checks/interval-example.json replay.json
 ```
 
-A single primary run on an Apple silicon Mac with CPython 3.14 used about 148 CPU seconds and 490 MiB peak resident memory before the additional fixed-vector check. Wall time depends on load. Run without `-O` because the lower-bound checks use assertions.
+A single primary run on an Apple silicon Mac with CPython 3.14 used 144 CPU seconds and 544 MiB peak resident memory for the six questions above, including the fixed-vector check. Wall time depends on load. Run without `-O` because the lower-bound checks use assertions.
 
 For a rational threshold $x$ with $9\le16x\le10$, substitution into $p(t)=t^3-14t^2+47t-26$ is exact. The derivative is positive at 9 and increasing thereafter. Thus $p(16x)<0$ certifies $x<\tau/16$. The upper comparisons use the rational certificate directly. Subtracting the **upper** end of the open cubic enclosure gives the lower endpoint for the gap. The decimal display rounds the two ends outwards.
 
