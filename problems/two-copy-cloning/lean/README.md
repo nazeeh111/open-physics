@@ -8,9 +8,17 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 122 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 140 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
+
+The strongest unconditional interval in the kernel is given by `certifiedAnalyticInterval` in [Acceptance.lean](Acceptance.lean). The left endpoint is attained. For the upper bound the proof combines two operator inequalities from [Three questions](../paper/faces.pdf) and the endpoint overlap. It does not use a certificate file.
+
+```math
+\tau/16\le\sup\{\text{attainable scores}\}<577956458392242/10^{15}.
+```
+
+Here $\tau$ is the largest real root of $t^3-14t^2+47t-26$.
 
 The theorem `certifiedCPTPInterval` in [Acceptance.lean](Acceptance.lean) gives a real number $\tau$, proves it is the largest root of $t^3-14t^2+47t-26$ and proves
 
@@ -28,6 +36,12 @@ The theorem `Game.cptpScores` identifies this set of scores with the reversible 
 The theorem `certifiedGameInterval` is the corresponding result in the reversible model. The proof constructs an eight-qubit strategy for the score obtained by Xiang and Patel. It uses Patel’s permutations with the unused columns completed as in the compatibility paper. See [the comparison of sources](../PRIOR.md) for the earlier three-cycle construction attributed to skippyssk. The completed gate is a four-cycle. Its square permutes only the untested output and private bit, so using its inverse instead preserves the mixed test. The [fixed-state check](../checks/score.py) verifies this for all four projectors. As a separate control, assigning the same gate family to both players drops the fixed-state score below $1/2$. The upper comparison is due to [Naig and Fenner](https://arxiv.org/abs/2608.00930v1). The tighter variational bound uses an external certificate, as detailed below.
 
 The lemma `compression_bound` bounds a cross term between two accepting projectors. For a position at which the recipients differ, the corresponding single tests share one referee qubit. Their triple product contracts by $1/4$. The two endpoint challenges allow both positions to be used together, giving $1/16$. The proof combines all six pairs of challenges using a trace inequality that applies to mixed states.
+
+### Weighted questions
+
+[Weighted](Cloning/Weighted.lean) proves equality of the two sets of **vectors of four conditional scores**, keeping one strategy across all questions. The theorem `Triangle.weightedFace` in [FaceRoot](Cloning/FaceRoot.lean) shows that for any $u,v,w>0$ the largest real root of equation (6) of [Three questions](../paper/faces.pdf) at $D=2$ exists and is the maximum of $u p_{01}+v p_{10}+w p_{11}$ over these vectors. The weights need not be normalized. The theorem `Triangle.uniformFace` in [FaceOptimal](Cloning/FaceOptimal.lean) gives $(1+\cos(\pi/9))/3$ for equal probabilities. The two statements require no spectral or numerical hypotheses.
+
+The written proof addresses the other triples, vanishing weights, the identification with a largest eigenvalue, general $D$, the angle trade-off and the sharpness of the four-by-four relaxation. Lean derives the upper bound on the actual game directly using an operator comparison evaluated in the same state.
 
 ### Matching the public statement
 
@@ -61,6 +75,11 @@ Both comparison theorems depend only on the standard axioms listed above. The or
 | [Recipient](Cloning/Recipient.lean) | The test on a chosen coordinate commutes with operations on the other player, allowing the use of a common pair of gates |
 | [Four](Cloning/Four.lean) | A comparison from the six pairs of projectors to the expectation bound, using positivity and the variance |
 | [Original](Cloning/Original.lean) | The complete Naig–Fenner upper bound for all mixed input states, combined with the cubic lower bound on the supremum |
+| [Triangle](Cloning/Triangle.lean), [TriangleEvents](Cloning/TriangleEvents.lean) | Operator sum of squares in a common density matrix and the single-test identities for the two triples with both mixed questions |
+| [TriangleBound](Cloning/TriangleBound.lean) | Combining the two comparisons, the scalar variance step, and the upper bound for all finite channels |
+| [Weighted](Cloning/Weighted.lean) | Equality of attainable four-component score vectors and a weighted upper bound |
+| [ThreePairs](Cloning/ThreePairs.lean), [RouteColumns](Cloning/RouteColumns.lean), [FaceVectors](Cloning/FaceVectors.lean) | The five Bell pairings, the decoding columns, extension to unitaries and physical Bell tests |
+| [FaceEstimate](Cloning/FaceEstimate.lean), [FaceOptimal](Cloning/FaceOptimal.lean), [FaceRoot](Cloning/FaceRoot.lean) | Normalization, the matching strategy, trigonometric value and largest-root formula for any positive weights on $01,10,11$ |
 | [Numerics](Cloning/Numerics.lean) | Reality of the complex traces, decimal enclosures of the cubic score and original upper bound, and the width between the two current bounds to twenty decimal places |
 | [Cubic](Cloning/Cubic.lean) | A root in the stated interval, maximality, the shift, the quotient, the resolvent polynomial, and the scalar inequalities |
 | [Permutation](Cloning/Permutation.lean) | The two finite pullback permutations, the normalized partial trace pattern and the three class sums on every one of 64 rows |

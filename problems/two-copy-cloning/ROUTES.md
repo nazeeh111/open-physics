@@ -116,3 +116,15 @@ At the cubic parameter $s$, the relaxed expression is above $5.201$ and the orig
 - Replacing the individual eigenvector equations by equations evaluated at a trial value gave only a small change in the numerical search. Those multipliers would require control of the slope in the unknown optimal value. The deposited certificate uses exact eigenvalue cancellation and the separate estimate on the slope of the variations.
 - A relaxation using a common extra entangled qubit in both players' infinitesimal rotations led to tests at unequal ratios of the two amplitudes. For the sampled ratios on one candidate, the most negative direction for the two-slot mask occurred at a one-player test. This gives no general comparison of the two families.
 - Introducing local traces of products of the two single tests at the same position supplied extra identities for short words. Physical evaluations on the cubic strategy and on unequal local dimensions agreed. The resulting numerical upper estimates stayed above the cubic score.
+
+## The limit of separate triples
+
+Imposing positive semidefiniteness on the four accepted vectors and requiring each principal triple to have a separately realizable Gram matrix gives **exactly** $(4+r)/16$ with $r>2$ and $r^3-r^2-20r-12=0$. [Theorem 5.1](paper/faces.pdf#page=6) gives the matrix and realizes its four triples. This is greater than $0.57795$. No argument using only membership in this relaxation can reach the current bound. There is still room to use the operator identities in its proof because in the game the vectors and response maps are shared.
+
+A related loss occurs if both mixed vectors are compared with just one endpoint and the resulting endpoint contribution is doubled. To see it, take unit accepted vectors $x,y,z$ at $01,10,11$, put $s=\tau-4$ and $\gamma=4/(s-1)$. If the two mixed-to-endpoint overlaps were both $\cos\alpha/2$ and the remaining overlap were $\cos(\pi/3-2\alpha)/2$, the sum of the mixed contribution and twice the single endpoint bonus at the cubic trial value would be
+$$
+ 4\operatorname{Re}\langle x,y\rangle+
+ 4\gamma\,|\langle x+y,z\rangle|^2
+ =2\cos(\pi/3-2\alpha)+4\gamma\cos^2\alpha.
+$$
+Here the endpoint bonus uses the upper eigenvalue of the inverse two-endpoint slack matrix. Maximizing over $0\le 2\alpha\le\pi/3$ gives $2\gamma+\sqrt{(1+2\gamma)^2+3}>5.289>s$. [Proposition 4.1](paper/faces.pdf#page=5) realizes all three overlaps simultaneously. The other endpoint can have a different projection of $x+y$. Replacing both projections by the larger one loses too much.

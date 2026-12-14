@@ -20,3 +20,4 @@ import Cloning.Centered
 import Cloning.Profile
 
 import Cloning.Channels
+import Cloning.FaceRoot

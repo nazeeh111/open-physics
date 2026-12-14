@@ -227,3 +227,34 @@ theorem certifiedCPTPInterval :
 #print axioms Cloning.Game.transposeAction
 #print axioms Cloning.Game.transposeRejected
 #print axioms certifiedCPTPInterval
+
+/-- The sharper four-question upper bound from two simultaneous
+three-question inequalities. No certificate expansion is assumed. -/
+theorem certifiedAnalyticInterval :
+    ∃ t : ℝ, t^3 - 14*t^2 + 47*t - 26 = 0 ∧
+      (∀ z : ℝ, z^3 - 14*z^2 + 47*z - 26 = 0 → z ≤ t) ∧
+      t/16 ∈ Game.cptpAttainable ∧ IsLUB Game.cptpAttainable (sSup Game.cptpAttainable) ∧
+      (5 + Real.sqrt 17)/16 < t/16 ∧ t/16 ≤ sSup Game.cptpAttainable ∧
+      sSup Game.cptpAttainable < 577956458392242 / 10^15 := by
+  obtain ⟨t,ht,lt,win,hg,lo,le,_⟩ := certifiedCPTPInterval
+  obtain ⟨s,hs⟩ := Cloning.root_exists
+  exact ⟨t,ht,lt,win,hg,lo,le,(Game.Triangle.interval s hs).2.2⟩
+
+#print axioms Cloning.Game.Triangle.compareScaled
+#print axioms Cloning.Game.Triangle.endpoint
+#print axioms Cloning.Game.Triangle.joint
+#print axioms Cloning.Game.Triangle.channel_bound
+#print axioms Cloning.Game.Triangle.interval
+#print axioms Cloning.Game.Triangle.vectorScores
+#print axioms Cloning.Game.Triangle.threeUpper
+#print axioms Cloning.Game.Triangle.matchings
+#print axioms Cloning.Game.Triangle.decode
+#print axioms Cloning.Game.Triangle.accepts
+#print axioms Cloning.Game.Triangle.reaches
+#print axioms Cloning.Game.Triangle.faceValue
+#print axioms Cloning.Game.Triangle.determinantValue
+#print axioms Cloning.Game.Triangle.faceRoot
+#print axioms Cloning.Game.Triangle.rootValue
+#print axioms Cloning.Game.Triangle.weightedFace
+#print axioms Cloning.Game.Triangle.uniformFace
+#print axioms certifiedAnalyticInterval
