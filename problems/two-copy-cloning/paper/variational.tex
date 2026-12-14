@@ -24,9 +24,9 @@ pdftitle={Variational bounds for two-copy quantum cloning}]{hyperref}
 \newcommand{\sgn}{\operatorname{sgn}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\ran}{\operatorname{ran}}
-\newcommand{\up}{5751932928084236058707582703}
-\newcommand{\den}{10^{28}}
-\newcommand{\shortup}{0.575193293}
+\newcommand{\up}{460066403219285189429071941}
+\newcommand{\den}{8\cdot 10^{26}}
+\newcommand{\shortup}{0.575083005}
 \raggedbottom
 \title{Variational bounds for two-copy quantum cloning}
 \author{Nazeeh Abdul-Hadi}
@@ -448,7 +448,7 @@ inequality thus gives $0\le A\le T$ in \eqref{eq:slope}.
 
 \subsection{From the data to an identity}
 Our scale is $D=10^{14}$. The input file
-\texttt{variational.json.gz} contains $20\,792$ moment labels.
+\texttt{variational.json.gz} contains $98\,329$ moment labels.
 The six ordinary and 38 projected blocks contribute
 \eqref{eq:sq}. Three Bob-only blocks and three joint blocks
 contribute the sums of \eqref{eq:var}. The joint specifications
@@ -466,13 +466,13 @@ can be computed as $FF^{\mathsf T}$. All denominators from
 projections and $B$ divide the scaled coefficients exactly,
 as checked during expansion.
 \item Each record of \texttt{equations} adds four times its
-signed integer multiplier times a zero relation. For the 183
+signed integer multiplier times a zero relation. For the 459
 records of type \texttt{eig}, use 16 times the difference in
 \eqref{eq:eig} with $W=D(a,b)$. Use \eqref{eq:test} and take
 the adjoint in the second term, including its exchange sign.
-For 950 records of type \texttt{skew} use \eqref{eq:skew} with
+For 961 records of type \texttt{skew} use \eqref{eq:skew} with
 a one-player word of mask sum zero. Its referee factor is
-scalar, as required. For the remaining 80 records generate
+scalar, as required. For the remaining 1411 records generate
 the differentiated identity for the given plane, slot and
 position.
 \item Collect equal moments with their signs. Use first-occurrence
@@ -487,19 +487,22 @@ the local factors in order. Skip identities requiring an unlisted
 label. In each equation use the last nonzero position as pivot,
 substituting already solved pivots until the row vanishes or a
 new pivot is obtained. Solve it in terms of earlier positions.
-Substitute these $6003$ pivots in descending order in the
+Substitute these $37202$ pivots in descending order in the
 collected expression. All arithmetic in this step is rational.
 \end{enumerate}
 
 The choice of labels came from a semidefinite relaxation.
 We started with $2\,218$ rows of length at most two as in
-\cite{Gram} and included 16 orbits of longer words. Four were
+\cite{Gram} and included 57 orbits of longer words. Four were
 suggested by the lists in \cite{MU}. We tested further rows
 against numerical Gram matrices, selecting additional orbits
 using negative directions in enlarged matrices. The extended row
-set has $3\,058$ elements. We alternated projections onto the
+set has $5\,614$ elements. We alternated projections onto the
 positive semidefinite and affine constraints to find dual
-factors and equality coefficients, then scaled and rounded them.
+factors and equality coefficients. We refined an affine feasible point
+by minimizing the squared norm of the negative parts of the matrix
+blocks, projected each block to its positive part, then scaled and
+rounded the factors and multipliers.
 Only the data that occur in the verification are needed.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -524,10 +527,14 @@ $NN^*$ as
  4&0&2\\0&5&4\\1&4&5
  \end{pmatrix}.
 \]
-Putting $s=\tau-4$, the entries $2/s,4/(s-1),1$ on these
-classes, extended by zero, give Rayleigh quotient $\tau$.
-This follows from $s^3-2s^2-17s+2=0$. The calculation is also
-reproduced by \texttt{checks/strategies.py} in \cite{Data}.
+Every row outside the three classes has zero sum into each
+class. For $s=\tau-4$, let $y$ equal $2/s,4/(s-1),1$ on
+the respective classes and zero elsewhere. Then $NN^*y=\tau y$
+by $s^3-2s^2-17s+2=0$. Thus $\norm{N^*y}^2=\tau\norm y^2>0$
+and the input $N^*y/\norm{N^*y}$ scores $\tau/16$.
+Replacing the permutation by $(7,1,2,4,0,5,6,3)$ preserves
+the ten indicated rows and the quotient. Both computations
+are reproduced in \texttt{checks/strategies.py} in \cite{Data}.
 
 For the upper bound, the calculation above gives the identity
 \begin{equation}\label{eq:resid}
@@ -537,10 +544,10 @@ For the upper bound, the calculation above gives the identity
 where the last sum omits the two diagonal empty-word labels.
 The coefficient totals and \eqref{eq:cost} are
 \begin{align*}
- d_0&=46015463397273386039610253840,\\
- d_1&=46015463397283193057784955360,\\
- R=\sum_i |r_i|&=27390695411875706264,\\
- T&=1333026838409477586480640000 .
+ d_0&=46006640000066283232787037312,\\
+ d_1&=46006640000083616421614997472,\\
+ R=\sum_i |r_i|&=321844902521292196628,\\
+ T&=1622727719762898463308800000 .
 \end{align*}
 In particular $4T\le D^2$ and
 $\max(d_0,d_1)+R<2BD^2$. By \eqref{eq:cap} the right side of
@@ -588,15 +595,22 @@ odd numbers of switches give zero by Pauli sign symmetry, since
 the referee label then differs from the sum of the local masks.
 The number of affected factors is even by the original mask
 sum, so clearing powers of $\sqrt{2}$ gives integer relations.
-This alternative elimination uses $6413$ pivots and has
-absolute residual $27484158223682302232$. The different pivots can change
+This alternative elimination uses $39591$ pivots and has
+absolute residual $326460667761807806996$. The different pivots can change
 the sum of absolute values. Both calculations are specified in
 the verification files.
+
+In \cite{Data}, the Lean library checks attainment at $\tau/16$
+with the second permutation and the upper bound of \cite{NF}
+in the finite matrix model. For \eqref{eq:resid}, Lean checks the
+numerical implication given the expansion, the input estimate and
+the limiting inequalities. The expansion is checked separately
+and the variational argument is supplied above.
 
 The inequalities here are necessary conditions on limiting
 moments. We do not know that a solution to the finite relaxation
 can be realized by any sequence of players. The upper bound
-exceeds the exhibited lower bound by about $0.0003781366$. Matching the
+exceeds the exhibited lower bound by about $0.0002678478$. Matching the
 two endpoints for arbitrary local channels remains open.
 
 \begin{thebibliography}{9}
@@ -608,7 +622,7 @@ two-copy quantum cloning game}, December 2026.
 \bibitem{Data}
 N.~Abdul-Hadi, \emph{Variational bounds for two-copy quantum
 cloning}, verification files, December 2026.
-\href{https://github.com/nazeeh111/open-physics/tree/64f240160e90f0d44f2731814e14a9dbe13e8d11/problems/two-copy-cloning}{Integer data and checkers, revision 64f2401}.
+\href{https://github.com/nazeeh111/open-physics/tree/a765331e86d28f0ef65bf6c18a0868a9e1f7ca7a/problems/two-copy-cloning}{Integer data and checkers, revision a765331}.
 
 \bibitem{CES}
 L.~Colisson Palais, L.~Escol\`a-Farr\`as and F.~Speelman,
