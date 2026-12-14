@@ -4,10 +4,10 @@
 
 ```math
 \frac{\tau}{16}\;\le\;\omega_2\;\le\;
-\frac{460066403219285189429071941}{8\cdot10^{26}}.
+\frac{5749500014697400826842006797}{10^{28}}\;<\;\frac{23}{40}.
 ```
 
-The endpoints are $0.57481515620563046788\ldots$ and $0.57508300402410648678633992625$. The gap is about $0.00026784781847602$. The upper bound improves on [Magicalliuning’s reported bound of $0.57524568562765334$](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73). Its certificate can be checked independently of that calculation. See [earlier results and replay details](PRIOR.md).
+The endpoints are $0.57481515620563046788\ldots$ and $0.5749500014697400826842006797$. The gap is about $0.00013484526410961$. The upper bound improves on [Magicalliuning’s reported bound of $0.57524568562765334$](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73). Its certificate can be checked independently of that calculation. See [earlier results and replay details](PRIOR.md).
 
 [Lean 4](lean/README.md) proves that finite local channels attain the cubic score and that the unrestricted supremum is at most $(11+\sqrt{65})/32$. The [channel model](lean/Cloning/Channels.lean), reversible model and [public statement](checks/compare_statement.py) have the same sets of scores. The variational proof is a written argument. Lean checks the numerical implication of the new certificate under explicit hypotheses.
 
@@ -15,7 +15,7 @@ The endpoints are $0.57481515620563046788\ldots$ and $0.575083004024106486786339
 
 - **[Polynomial matrix bounds for two-copy quantum cloning](paper/prices.pdf)** proves that, at each fixed degree, one finite semidefinite program tests all choices of the opponent’s dimension and operators. Its limit is a commuting-operator value. We transfer the upper certificate to this model. At the threshold $0.575125$, some finite degree works uniformly. Yet on one opponent in dimension 4000 every feasible tuple contains a matrix at operator-norm distance greater than $1/69$ from the quadratic span. [LaTeX](paper/prices.tex) · [Source archive](paper/arxiv/prices.tar.gz) · [Witness](checks/quadratic.json.gz) · [Primary verification](checks/quadratic.py) · [Second verification](checks/quadratic_cross.py)
 - **[Schmidt spectra in the two-copy quantum cloning game](paper/schmidt.pdf)** gives an exact four-setting formulation with eight output labels on each side. Pool the positive Schmidt coefficients of the two mixed branches after contracting the tested Bell pairs. The score is below $0.574815$ for a ratio of largest to smallest at most $17/12$, or below $0.574625$ for equal positive entries. If each nonzero list is normalized separately before pooling, a ratio at most $13/10$ gives the first bound. This rules out two rank-one mixed branches at the cubic score. [LaTeX](paper/schmidt.tex) · [Source archive](paper/arxiv/schmidt.tar.gz) · [Rational check](checks/centered.py) · [Independent check](checks/centered_cross.py)
-- **[Variational bounds for two-copy quantum cloning](paper/variational.pdf)** proves the displayed unrestricted upper bound. It combines simultaneous variations of the local gates and accepted vectors with projections inside Pauli word products. Two integer expansions agree on all 98,329 coefficients before rational elimination. Of these, 50,700 are nonzero. [LaTeX](paper/variational.tex) · [Source archive](paper/arxiv/variational.tar.gz) · [Certificate](certificate/README.md)
+- **[Variational bounds for two-copy quantum cloning](paper/variational.pdf)** proves the displayed unrestricted upper bound. It combines simultaneous variations of the local gates and accepted vectors with projections inside Pauli word products. Two integer expansions agree on all 223,956 coefficients before rational elimination. Of these, 143,182 are nonzero. [LaTeX](paper/variational.tex) · [Source archive](paper/arxiv/variational.tar.gz) · [Certificate](certificate/README.md)
 - **[Clifford responses in the two-copy quantum cloning game](paper/clifford.pdf)** proves the exact value $\theta/16=0.5722251821\ldots$ for Clifford responses with any initial state, where $\theta$ is the largest real root of $t^4-17t^3+88t^2-156t+72$. A three-bit parity encoding attains it. The upper bound applies whenever the local tested Pauli observables commute or anticommute in pairs. The paper bounds the score when these relations hold approximately. [LaTeX](paper/clifford.tex) · [Source archive](paper/arxiv/clifford.tar.gz) · [Exact check](checks/clifford.py)
 - **[Block permutations in the two-copy quantum cloning game](paper/blocks.pdf)** proves the sharp score $\tau/16$ for mixed responses permuting physical address subspaces, with arbitrary unitaries inside them. This includes all permutations with phases in a common product basis after the endpoint responses have been made identities. For general mixed unitaries within operator norm $\varepsilon$ of such gates the score is at most $\tau/16+50190\,\varepsilon^2$. [LaTeX](paper/blocks.tex) · [Source archive](paper/arxiv/blocks.tar.gz) · [Exact check](checks/blocks.py)
 - **[Gram matrices of accepted vectors in the two-copy quantum cloning game](paper/accepted.pdf)** proves the earlier upper bound $0.5753071169891227553670187724$ using Gram positivity and exact identities. Starting a word at a vector accepted by a specified Bell test gives exact reductions at both ends of a matrix element. The final proof uses an integer sum of squares and a rational bound on all remaining coefficients. [LaTeX](paper/accepted.tex) · [Source archive](paper/arxiv/accepted.tar.gz) · [Certificate](certificate/README.md)
@@ -50,17 +50,17 @@ python3 -IB checks/interval.py --inputs-only
 This stops before the expensive expansion. For a decision, run the full standard-library replay. Pass several thresholds together to expand the certificate only once.
 
 ```sh
-python3 -IB checks/interval.py --threshold 0.5748 --threshold 23/40 --threshold 0.5751
+python3 -IB checks/interval.py --threshold 0.5748 --threshold 0.5749 --threshold 23/40
 ```
 
 | Threshold | Conclusion about the unrestricted value |
 | --- | --- |
 | 0.5748 | Strictly above, by the achievable strategy |
-| 23/40 = 0.575 | Unresolved |
-| 0.57508300402410648678633992625 | At most this value. Equality is possible on these bounds alone. |
-| 0.5751 | Strictly below, by the variational certificate |
+| 0.5749 | Unresolved |
+| 0.5749500014697400826842006797 | At most this value. Equality is possible on these bounds alone. |
+| 23/40 = 0.575 | Strictly below, by the variational certificate |
 
-The remaining gap between the upper bound and the achievable score lies strictly between **0.00026784781847601889** and **0.00026784781847601890**. This measures the separation of the two proofs. It does not measure how far the strategy is from optimal.
+The remaining gap between the upper bound and the achievable score lies strictly between **0.00013484526410961479** and **0.00013484526410961480**. This measures the separation of the two proofs. It does not measure how far the strategy is from optimal.
 
 Use `--json` for a single receipt on standard output. Progress goes to standard error. The [worked receipt](checks/interval-example.json) includes the certificate and ledger digests, exact fractions, the upper endpoint itself and two rational queries closer than the displayed precision. [How to reproduce it](certificate/README.md#replay-the-interval-receipt)
 
@@ -80,6 +80,7 @@ python3 -IB certificate/verify.py certificate/accepted.json.gz
 python3 -IB checks/hermite.py
 python3 -IB checks/blocks.py
 python3 -IB checks/array_example.py
+python3 -IB checks/endpoints.py
 python3 -IB checks/schmidt.py
 python3 -IB checks/schmidt_cross.py
 python3 -IB checks/centered.py
@@ -105,6 +106,6 @@ Use `python3 paper/build.py compatibility accepted fixed blocks variational clif
 
 [Liuning Peng](https://gist.github.com/Magicalliuning/29210fab6a9801e6073ca78e8009239e/fe6cbe8d42b3f664302b8d4e69003bb85fac1c15) reduced the game to one real gate and one symmetric matrix. The spectral argument here starts with this reduction and gives a converse construction for the new array inequality.
 
-These are research preprints.
+These are research preprints by Nazeeh Abdul-Hadi. OpenAI Codex assisted with proof development, numerical searches, software, Lean formalization and writing. Independent Codex reviews included a separate integer elimination of the signed coefficients, a direct comparison of all 526 projected input rows and a mixed-state test of the channel model. These were AI-assisted checks. Human peer review is still needed.
 
 [Research plan and target statement](../../RESEARCH_PLAN.md#p17) · [QIQCOP record](https://qiqc-op.com/problem/op_f92f25883c32f923/)

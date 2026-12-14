@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 120 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 122 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -61,7 +61,7 @@ Both comparison theorems depend only on the standard axioms listed above. The or
 | [Recipient](Cloning/Recipient.lean) | The test on a chosen coordinate commutes with operations on the other player, allowing the use of a common pair of gates |
 | [Four](Cloning/Four.lean) | A comparison from the six pairs of projectors to the expectation bound, using positivity and the variance |
 | [Original](Cloning/Original.lean) | The complete Naig–Fenner upper bound for all mixed input states, combined with the cubic lower bound on the supremum |
-| [Numerics](Cloning/Numerics.lean) | Reality of the complex traces, decimal enclosures of the cubic score and original upper bound, and the width between the two current bounds |
+| [Numerics](Cloning/Numerics.lean) | Reality of the complex traces, decimal enclosures of the cubic score and original upper bound, and the width between the two current bounds to twenty decimal places |
 | [Cubic](Cloning/Cubic.lean) | A root in the stated interval, maximality, the shift, the quotient, the resolvent polynomial, and the scalar inequalities |
 | [Permutation](Cloning/Permutation.lean) | The two finite pullback permutations, the normalized partial trace pattern and the three class sums on every one of 64 rows |
 | [Private](Cloning/Private.lean) | The 16 rows for trivial private registers, the reduced quotient, the two scalar majorants and the one-sided numerical comparison |
@@ -75,6 +75,7 @@ Both comparison theorems depend only on the standard axioms listed above. The or
 | [Prices](Cloning/Prices.lean) | The exact witness margins, monotonicity comparison, $1/69$ distance bound from the trace estimates and the scalar transfer to the array score |
 | [BellLift](Cloning/BellLift.lean) | Transpose, contraction, squared coefficient and sign identities for the four real Pauli labels and the two endpoints |
 | [Variational](Cloning/Variational.lean) | A scalar limiting sign lemma, the self-contained bound using the input cost, the residual inequality at the printed integers and strict comparisons |
+| [Grouped](Cloning/Grouped.lean) | The norm estimate for projected inputs grouped by source, assuming the row norms are bounded by the corresponding source norms |
 | [Schmidt](Cloning/Schmidt.lean) | The weighted norm and Gram entry bounds, reshuffling of two factorizations, the two slice tests, the transposed quadratic form, the pairwise ratio inequality and the strict numerical margins |
 | [Centered](Cloning/Centered.lean) | Centering, moment entry bounds, reshuffling with distinct weights, weighted positivity, slice estimates and the two new rational margins |
 | [Profile](Cloning/Profile.lean) | Rescaling bounds for a two by two eigenvalue problem, the chosen direction, projection estimate for unit vectors and the constants for every prefix |
@@ -88,7 +89,7 @@ The [Python verifier](../certificate/verify.py) checks the group-algebra expansi
 
 For [block permutations](../paper/blocks.pdf), the construction of the pairings, the local spectral bound and the stationarity calculation are external. The [finite checker](../checks/blocks.py) works over the cubic field. For [Clifford responses](../paper/clifford.pdf), the rank and compression arguments, derivation of the translation matrices and perturbation construction are in the paper. The [table enumeration](../checks/translations.cpp) is separate.
 
-For [the variational improvement](../paper/variational.pdf), Lean assumes the limiting inequality, input norm bound and numerical coefficient identity. The two executable expansions check the latter with exact arithmetic.
+For [the variational improvement](../paper/variational.pdf), Lean checks the grouped norm estimate at each finite stage from row contraction and normalization. The limiting inequality, the application of that estimate to the limiting data and the coefficient identity are hypotheses of the numerical implication. The two executable expansions check the identity with exact arithmetic. The theorem `gapReceipt` checks both strict rational bounds on the gap between the two numbers in the receipt.
 
 For [Schmidt spectra](../paper/schmidt.pdf), Lean proves the coordinate inequalities for arbitrary finite index sets and checks the consequences of four residual records. In Sections 7–8 it verifies the scalar comparisons and the real inner product space inequality in the profile argument. The reductions to the arrays, symmetrization, construction of the positive matrices, the finite coefficient expansions, semidefinite duality, and the deduction of the two game theorems from these ingredients remain outside Lean.
 

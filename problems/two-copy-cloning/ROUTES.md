@@ -52,14 +52,14 @@ The [block-permutation argument](paper/blocks.pdf) uses the fact that changing o
 
 ## Variational and algebraic approaches
 
-For the unrestricted upper bound we used joint variations suggested by [Magicalliuning](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73). The longer word set starts with four families from that proof and adds 53 more. We tested candidate rows against a numerical moment matrix, ranking them by negative directions in Schur complements on the entries already determined. This is a search heuristic. The whole enlarged matrix, the projected squares and the variations must still give a valid coefficient identity. Two exact expansions did so. A sum-of-absolute-values estimate for the remaining coefficients cannot justify rounding the upper bound down to the cubic lower bound.
+For the unrestricted upper bound we used joint variations suggested by [Magicalliuning](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73). The longer word set starts with four families from that proof and adds 169 more. We tested candidate rows against a numerical moment matrix, ranking them by negative directions in Schur complements on the entries already determined. This is a search heuristic. The whole enlarged matrix, the projected squares and the variations must still give a valid coefficient identity. Two exact expansions did so. A sum-of-absolute-values estimate for the remaining coefficients cannot justify rounding the upper bound down to the cubic lower bound.
 
 - Substituting the unknown optimum into a variation would make the certificate depend on its conclusion. Section 5 of the [variational paper](paper/variational.pdf) bounds the sum of squared input increments and compares slopes at a fixed rational parameter. The argument works along a maximizing sequence without finite attainment.
 - The [one-player formulation](paper/fixed.pdf) also admits a relaxation by Gram matrices of short products of the cell unitaries. We retained mutual orthogonality of different row labels and of different column labels after summing over the sixteen outcomes. Short paths, even with additional stationarity constraints, left a positive numerical excess at the cubic threshold. These moment candidates need not be physical.
 - A cubic refinement of the quadratic resolvent majorant subtracts $(2-x)(x+1)^2/[D_s(s+2)]$. It was still too loose in a numerical search. The certified obstruction above concerns only the original quadratic majorant.
 - The [Clifford calculation](paper/clifford.pdf) gives a smaller optimum even with an arbitrary state. Its binary commutation matrices encode exact signs. General local rotations need not preserve any such signs, so the finite table calculation does not cover all decoders.
 
-The [earlier 16-family calculation](https://github.com/nazeeh111/open-physics/tree/316a7e581678211a32a0aeb9cd65d15c51608e38/problems/two-copy-cloning/certificate) gave $0.5751932928084236058707582703$. Enlarging the family of projected directions and varying the relative weights of different increments gave only small changes in exploratory runs. The current certificate instead uses 57 longer word families, including the original four. The two expansions also check the full list of 2,831 equality multipliers before pivot elimination.
+The [earlier 16-family calculation](https://github.com/nazeeh111/open-physics/tree/316a7e581678211a32a0aeb9cd65d15c51608e38/problems/two-copy-cloning/certificate) gave $0.5751932928084236058707582703$. Enlarging the family of projected directions and varying the relative weights of different increments gave only small changes in exploratory runs. The [previous 57-family calculation](https://github.com/nazeeh111/open-physics/tree/53dcb9b995eac94a48759bdf13fda14748d82fff/problems/two-copy-cloning) stayed above $23/40$. The new certificate uses 173 longer word families, including the original four. The two expansions check 9,422 equality multipliers before pivot elimination.
 
 ## Schmidt spectra and four settings
 
@@ -84,3 +84,35 @@ Polynomial prices are the four multipliers in the fixed-opponent test. Count one
 - A ratio test can discard useful information when a single coefficient is tiny. For each possible cutoff, [Theorem 8.1](paper/schmidt.pdf#page=15) measures the spread of the retained coefficients and charges the omitted squared mass. Removing this charge entirely would make the test false already at a prefix of length one.
 - Enforcing positive moments for two individual Schmidt directions gave numerical matrices above the cubic threshold that need not come from gates. Requiring selected scalar marginals to belong to the convex hull of the classical label assignments did not separate the point on a grid of input angles. The rescaling argument for two original rank-one branches uses the endpoint Gram matrix in the game. It does not impose a rank bound on a general four-setting array.
 - A relaxation retaining only the six observed qubits of the two mixed branches and their linear marginal identities had positive numerical excess at the cubic threshold. Those identities do not give a construction of the local response isometries.
+
+## A loss from omitting the label condition
+
+Use the [four-setting formulation](paper/schmidt.pdf) with the conventions of Section 3. One possible relaxation keeps the averages on the selected row and column and sums them over *all* label pairs, dropping the condition $q_{ab}=1$. With the difference penalty removed, this replaces the endpoint terms by
+
+$$
+ 2\gamma(\|K Y\|^2+\|Y L^\top\|^2),\qquad
+ K=\tfrac14\sum_i U_i,\quad L=\tfrac14\sum_j V_j.
+$$
+
+This cannot give the conjectured upper bound, even when the two averages are equal in every sector. Here is a real two-dimensional example. Let $Y=I_2/\sqrt2$, choose the two coordinate projections with Alice labels $(1,-),(1,+)$ and Bob labels $(3,-),(3,+)$, and set all other projections to zero. Put
+
+$$
+ z=e^{i\theta}=(3+i\sqrt7)/4,\quad
+ D=3-6z^2-z^4=(103-75i\sqrt7)/32,\quad e^{i\phi}=D/|D|.
+$$
+
+Write $\operatorname{Rot}(u)$ for multiplication by $e^{iu}$ on the real plane. Let $U_i=\operatorname{Rot}(-u_i)$ and $V_j=\operatorname{Rot}(-v_j)$ in setting order $0,1,2,3$, where
+
+$$
+ u=(0,0,0,\theta),\qquad v=(\phi/2,\phi/2-\theta,\phi/2,\phi/2).
+$$
+
+The payoff from the reflections is $R=\operatorname{Re}(e^{-i\phi}D)/4=\sqrt{781}/16$. Indeed, multiplying the rows and columns of the character table by $(-1,1,1,1)$ gives $2I-\mathbf1\mathbf1^\top$. The remaining signs in the two reflections are $(1,-1,1,1)$ and $(1,1,1,-1)$, up to simultaneous reversal. Their normalized inner products use the angles $2(u_i-v_j)$. The two selected means before dividing by $\sqrt2$ are both multiplication by $w=e^{i\phi/2}(3\bar z+\bar z^2)/4$. The penalty is zero. The unrestricted sum of squared entries of either normalized mean is $|w|^2=29/32$. Only the off-diagonal entries satisfy the label condition. Their squared sum is $(\operatorname{Im}w)^2=29/64+3137/(256\sqrt{781})$.
+
+At the cubic parameter $s$, the relaxed expression is above $5.201$ and the original expression is below $5.146$. The comparison is checked by [endpoints.py](checks/endpoints.py) with integer and rational operations.
+
+## Tests beyond the coefficient bound
+
+- Replacing the individual eigenvector equations by equations evaluated at a trial value gave only a small change in the numerical search. Those multipliers would require control of the slope in the unknown optimal value. The deposited certificate uses exact eigenvalue cancellation and the separate estimate on the slope of the variations.
+- A relaxation using a common extra entangled qubit in both players' infinitesimal rotations led to tests at unequal ratios of the two amplitudes. For the sampled ratios on one candidate, the most negative direction for the two-slot mask occurred at a one-player test. This gives no general comparison of the two families.
+- Introducing local traces of products of the two single tests at the same position supplied extra identities for short words. Physical evaluations on the cubic strategy and on unequal local dimensions agreed. The resulting numerical upper estimates stayed above the cubic score.

@@ -24,9 +24,9 @@ pdftitle={Variational bounds for two-copy quantum cloning}]{hyperref}
 \newcommand{\sgn}{\operatorname{sgn}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\ran}{\operatorname{ran}}
-\newcommand{\up}{460066403219285189429071941}
-\newcommand{\den}{8\cdot 10^{26}}
-\newcommand{\shortup}{0.575083005}
+\newcommand{\up}{5749500014697400826842006797}
+\newcommand{\den}{10^{28}}
+\newcommand{\shortup}{0.574950002}
 \raggedbottom
 \title{Variational bounds for two-copy quantum cloning}
 \author{Nazeeh Abdul-Hadi}
@@ -37,7 +37,8 @@ squares, variational inequalities, Bell tests}
 \begin{abstract}
 We bound the winning probability for two parallel copies of the
 two-player quantum cloning game by $\shortup$. Both players see
-the full challenge. The bound allows coupled responses, arbitrary
+the full challenge. In particular the value is strictly below
+$23/40$. The bound allows coupled responses, arbitrary
 finite private systems and every referee marginal. We vary the
 response unitaries and the four vectors in their acceptance spaces
 along a maximizing sequence. Projecting Pauli words into these
@@ -75,6 +76,8 @@ introduced the game. Naig and Fenner \cite{NF} proved
 \[
  (5+\sqrt{17})/16\le\omega_2\le(11+\sqrt{65})/32.
 \]
+A previous version of this paper with 57 orbits of longer words
+gave the upper bound $0.5750830040241\ldots$~\cite{Earlier}.
 For the lower bound in \eqref{eq:main} see Xiang \cite{Xiang} and
 Patel \cite{Patel}. The three-cycle construction is also attributed
 to skippyssk in \cite{MR}, citing Left to Solve entry 1805927.
@@ -94,17 +97,31 @@ use further three-letter orbits. The proof below includes the
 variational and algebraic reductions. Its numerical input consists
 solely of integer data \cite{Data}.
 
+Let $U$ denote the rational upper bound in \eqref{eq:main}.
+The two proofs leave the gap
+\[
+  0.00013484526410961479 < U-\tau/16 < 0.00013484526410961480 .
+\]
+Indeed, for $x$ equal to the left and right endpoints, the
+cubic evaluated at $16(U-x)$ is positive and negative,
+respectively. It is strictly increasing on $[9,\infty)$.
+Whether the players can score $0.5749$ remains undecided.
+
 \section{Acceptance ranges and a limiting problem}
 We use $(u,v)=\re\ip u v$ and write adjoints with a star.
 The systems may be taken to have the form $A_1A_2E_A$ and
 $B_1B_2E_B$ with output qubits $A_j,B_j$ and private registers
-$E_A,E_B$. Indeed, add local pure ancillas, pad all environments
-on each side to a common size, and extend the four local channel
-isometries to unitaries on the enlarged space. Optimizing the
-state over the whole enlarged space can only increase the score,
-and all such states and responses are admissible. Write $P_x$
-for the joint acceptance projection pulled back through the
-unitaries for $x$.
+$E_A,E_B$. To see this directly, on each side let $V_x$ stack
+the Kraus operators of response $x$, padding with zeros to a common
+count. Each $V_x$ is an isometry. Embed the input by $V_{00}$ and
+extend the map $V_{00}u\mapsto V_xu$ to a unitary on the output
+and private registers by completing orthonormal bases. The two
+embeddings give one shared state independent of the realized
+challenge. Conversely any such unitary response followed by
+discarding its private register is a channel. Thus the two
+sets of scores coincide, with no condition on the referee
+marginal. Write $P_x$ for the joint acceptance projection pulled
+back through the unitaries for $x$.
 
 \begin{lemma}\label{lem:range}
 For fixed unitaries, the best score over all states on these systems
@@ -438,17 +455,29 @@ otherwise, with denominator $16^2$ from the two projectors.
 All operators in a column have norm bounded by a fixed sum
 of absolute values, as required in the limiting argument.
 
-For block $l$ let $I_{l,x}$ be its input rows for branch $x$.
-Define the integer
+For block $l$ partition the input rows in branch $x$ by the
+source $j$, writing $I_{l,x,j}$ for the rows $(x,j,a,b)$.
+For column $k$ define
 \begin{equation}\label{eq:cost}
- T=\sum_{l,k,x}\left(\sum_{r\in I_{l,x}}|F^{(l)}_{rk}|\right)^2.
+ c_{lkxj}=\sum_{r\in I_{l,x,j}} |F^{(l)}_{rk}|,\qquad
+ T=\sum_{l,k,x,j}c_{lkxj}^2 .
 \end{equation}
-Each input row has norm at most $\norm{g_j}\le1$. The triangle
-inequality thus gives $0\le A\le T$ in \eqref{eq:slope}.
+Each factor $R_qD(a,b)$ is unitary and $P_x$ is a contraction.
+For the increment in one branch, the triangle inequality followed
+by Cauchy--Schwarz gives
+\[
+ \norm{z_{lkx}}^2\le
+ \bigg(\sum_j c_{lkxj}\norm{g_j}\bigg)^2
+ \le \bigg(\sum_j c_{lkxj}^2\bigg)\sum_j\norm{g_j}^2
+ =\sum_j c_{lkxj}^2 .
+\]
+Sum over $l,k,x$, then average and pass to the limit. We obtain
+$0\le A\le T$ in \eqref{eq:slope} even if the directions use
+arbitrary overlapping sets of source vectors.
 
 \subsection{From the data to an identity}
 Our scale is $D=10^{14}$. The input file
-\texttt{variational.json.gz} contains $98\,329$ moment labels.
+\texttt{variational.json.gz} contains $223\,956$ moment labels.
 The six ordinary and 38 projected blocks contribute
 \eqref{eq:sq}. Three Bob-only blocks and three joint blocks
 contribute the sums of \eqref{eq:var}. The joint specifications
@@ -466,13 +495,13 @@ can be computed as $FF^{\mathsf T}$. All denominators from
 projections and $B$ divide the scaled coefficients exactly,
 as checked during expansion.
 \item Each record of \texttt{equations} adds four times its
-signed integer multiplier times a zero relation. For the 459
+signed integer multiplier times a zero relation. For the 1154
 records of type \texttt{eig}, use 16 times the difference in
 \eqref{eq:eig} with $W=D(a,b)$. Use \eqref{eq:test} and take
 the adjoint in the second term, including its exchange sign.
-For 961 records of type \texttt{skew} use \eqref{eq:skew} with
+For 1016 records of type \texttt{skew} use \eqref{eq:skew} with
 a one-player word of mask sum zero. Its referee factor is
-scalar, as required. For the remaining 1411 records generate
+scalar, as required. For the remaining 7252 records generate
 the differentiated identity for the given plane, slot and
 position.
 \item Collect equal moments with their signs. Use first-occurrence
@@ -487,23 +516,26 @@ the local factors in order. Skip identities requiring an unlisted
 label. In each equation use the last nonzero position as pivot,
 substituting already solved pivots until the row vanishes or a
 new pivot is obtained. Solve it in terms of earlier positions.
-Substitute these $37202$ pivots in descending order in the
+Substitute these $85900$ pivots in descending order in the
 collected expression. All arithmetic in this step is rational.
 \end{enumerate}
 
 The choice of labels came from a semidefinite relaxation.
 We started with $2\,218$ rows of length at most two as in
-\cite{Gram} and included 57 orbits of longer words. Four were
+\cite{Gram} and included 173 orbits of longer words. Four were
 suggested by the lists in \cite{MU}. We tested further rows
 against numerical Gram matrices, selecting additional orbits
 using negative directions in enlarged matrices. The extended row
-set has $5\,614$ elements. We alternated projections onto the
-positive semidefinite and affine constraints to find dual
-factors and equality coefficients. We refined an affine feasible point
-by minimizing the squared norm of the negative parts of the matrix
-blocks, projected each block to its positive part, then scaled and
-rounded the factors and multipliers.
-Only the data that occur in the verification are needed.
+set has $10\,534$ elements. A splitting iteration for the
+positive semidefinite and affine constraints gave candidate dual
+matrices and equality coefficients. On the affine space we then
+reduced the sum of squared norms of the negative parts of the
+matrix blocks. For each block we tried both projection to its
+positive part and a scalar diagonal shift covering its most
+negative eigenvalue. We kept candidates with small coefficient
+residuals, scaled the factors and multipliers, and rounded them to
+integers. Neither the floating point eigenvalues nor convergence
+of these iterations is used in the proof.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 The strategy in \cite{Patel} gives the lower bound. For
@@ -544,10 +576,10 @@ For the upper bound, the calculation above gives the identity
 where the last sum omits the two diagonal empty-word labels.
 The coefficient totals and \eqref{eq:cost} are
 \begin{align*}
- d_0&=46006640000066283232787037312,\\
- d_1&=46006640000083616421614997472,\\
- R=\sum_i |r_i|&=321844902521292196628,\\
- T&=1622727719762898463308800000 .
+ d_0&=45996000015125451567768219712,\\
+ d_1&=45996000018563910360210090336,\\
+ R=\sum_i |r_i|&=99015296254525964040,\\
+ T&=644292479693992347517440000 .
 \end{align*}
 In particular $4T\le D^2$ and
 $\max(d_0,d_1)+R<2BD^2$. By \eqref{eq:cap} the right side of
@@ -586,8 +618,8 @@ identity
  &\quad=\norm{K_x(S+g_x)+2z_x}^2
        -\norm{K_x(S-g_x)-2z_x}^2 .
 \end{align*}
-The two calculations agree on the list of integer coefficients
-before elimination. Applying the main elimination to the second
+The two calculations agree on the list of $223\,956$ integer
+coefficients before elimination, of which $143\,182$ are nonzero. Applying the main elimination to the second
 list reproduces \eqref{eq:resid}. A further comparison uses
 finite rotations through $\pi/4$ in all three coordinate planes
 instead of the pivot equations above. In the product expansion,
@@ -595,25 +627,38 @@ odd numbers of switches give zero by Pauli sign symmetry, since
 the referee label then differs from the sum of the local masks.
 The number of affected factors is even by the original mask
 sum, so clearing powers of $\sqrt{2}$ gives integer relations.
-This alternative elimination uses $39591$ pivots and has
-absolute residual $326460667761807806996$. The different pivots can change
+This alternative elimination uses $94924$ pivots and has
+absolute residual $101201959221601618312$. The different pivots can change
 the sum of absolute values. Both calculations are specified in
 the verification files.
 
-In \cite{Data}, the Lean library checks attainment at $\tau/16$
-with the second permutation and the upper bound of \cite{NF}
-in the finite matrix model. For \eqref{eq:resid}, Lean checks the
-numerical implication given the expansion, the input estimate and
-the limiting inequalities. The expansion is checked separately
-and the variational argument is supplied above.
+The Lean~4 development in \cite{Data} proves equality of the
+attainable score sets for finite channels and the unitary model.
+It proves attainment at $\tau/16$ with the second permutation
+and the upper bound of \cite{NF}. For \eqref{eq:resid}, Lean
+checks the input estimate for rows bounded by their source norms
+and the numerical implication given the expansion and the
+limiting inequalities. The expansion is checked separately and
+the variational argument is supplied above.
 
 The inequalities here are necessary conditions on limiting
 moments. We do not know that a solution to the finite relaxation
 can be realized by any sequence of players. The upper bound
-exceeds the exhibited lower bound by about $0.0002678478$. Matching the
+exceeds the exhibited lower bound by about $0.0001348453$. Matching the
 two endpoints for arbitrary local channels remains open.
 
-\begin{thebibliography}{9}
+\section*{Acknowledgments}
+This work used AI assistance in the derivations, the preparation
+of integer data, the software, the Lean proofs and the manuscript.
+Separate calculations and independent AI-assisted reviews served
+as checks.
+
+\begin{thebibliography}{99}
+\bibitem{Earlier}
+N.~Abdul-Hadi, \emph{Variational bounds for two-copy quantum
+cloning}, earlier version, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/53dcb9b995eac94a48759bdf13fda14748d82fff/problems/two-copy-cloning/paper/variational.pdf}{Paper and 57-orbit calculation, revision 53dcb9b}.
+
 \bibitem{Gram}
 N.~Abdul-Hadi, \emph{Gram matrices of accepted vectors in the
 two-copy quantum cloning game}, December 2026.
@@ -622,7 +667,7 @@ two-copy quantum cloning game}, December 2026.
 \bibitem{Data}
 N.~Abdul-Hadi, \emph{Variational bounds for two-copy quantum
 cloning}, verification files, December 2026.
-\href{https://github.com/nazeeh111/open-physics/tree/a765331e86d28f0ef65bf6c18a0868a9e1f7ca7a/problems/two-copy-cloning}{Integer data and checkers, revision a765331}.
+\href{https://github.com/nazeeh111/open-physics/tree/f13965721566f73b5500af8190bf374056e1b980/problems/two-copy-cloning}{Integer data and checkers, revision f139657}.
 
 \bibitem{CES}
 L.~Colisson Palais, L.~Escol\`a-Farr\`as and F.~Speelman,
