@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 78 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 88 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval in the finite matrix game
 
@@ -63,6 +63,8 @@ Both comparison theorems depend only on the standard axioms listed above. The or
 | [Blocks](Cloning/Blocks.lean) | The cubic inverse entries and endpoint square, cancellation under an isometry, the finite positive-part test, summation of the local gap and the final estimate $50190\,\varepsilon^2$ |
 | [Clifford](Cloning/Clifford.lean) | The parity encoding and all 64 physical rows, the 16 entries of the exceptional component, the largest quartic root and positive eigenvectors for both quotients |
 | [Translations](Cloning/Translations.lean) | The quadratic-form estimate from a positive row certificate and the lower threshold on commutation errors |
+| [Prices](Cloning/Prices.lean) | The exact witness margins, monotonicity comparison, $1/69$ distance bound from the trace estimates and the scalar transfer to the array score |
+| [BellLift](Cloning/BellLift.lean) | Transpose, contraction, squared coefficient and sign identities for the four real Pauli labels and the two endpoints |
 | [Variational](Cloning/Variational.lean) | A scalar limiting sign lemma, the self-contained bound using the input cost, the residual inequality at the printed integers and strict comparisons |
 | [Schmidt](Cloning/Schmidt.lean) | The weighted norm and Gram entry bounds, reshuffling of two factorizations, the two slice tests, the transposed quadratic form, the pairwise ratio inequality and the strict numerical margins |
 | [Bounds](Cloning/Bounds.lean) | The residual estimate from an abstract integer expansion, and strict comparisons with Patel’s upper bound |
@@ -77,4 +79,8 @@ For [block permutations](../paper/blocks.pdf), the construction of the pairings,
 
 For [the variational improvement](../paper/variational.pdf), Lean assumes the limiting inequality, input norm bound and numerical coefficient identity. The two executable expansions check the latter with exact arithmetic.
 
-For [Schmidt spectra](../paper/schmidt.pdf), Lean proves the coordinate inequalities for arbitrary finite index sets and checks the consequence of both exact residual records. The reductions to the arrays, symmetrization, derivation of the positive matrices, the two finite coefficient expansions and semidefinite duality are outside the formalization. The library contains no theorem asserting the exact unrestricted optimum.
+For [Schmidt spectra](../paper/schmidt.pdf), Lean proves the coordinate inequalities for arbitrary finite index sets and checks the consequence of both exact residual records. The reductions to the arrays, symmetrization, derivation of the positive matrices, the two finite coefficient expansions and semidefinite duality are outside the formalization.
+
+For [polynomial matrix bounds](../paper/prices.pdf), the $500$-row Gram matrix is checked by two external programs. The Gram realization, moment hierarchy, commuting limit, operator lift and derivation of the trace norm are written proofs. Lean takes the marginal functionals, their agreement on the prescribed span and the price inequality as hypotheses. It checks the quantitative obstruction and the finite sign tables separately.
+
+The library contains no theorem asserting the exact unrestricted optimum.
