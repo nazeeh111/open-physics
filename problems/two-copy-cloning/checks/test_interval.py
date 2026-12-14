@@ -47,6 +47,15 @@ class IntervalTests(unittest.TestCase):
         self.assertTrue(0 <= left <= a < b <= right)
         self.assertLessEqual(right-left, Fraction(2, 10**20))
 
+    def test_printed_lower_prefix_is_truncated(self):
+        # An ellipsis asserts that the next digits continue this prefix.
+        prefix = values["decimal"](self.lo)
+        self.assertEqual(prefix, values["decimal"](self.hi))
+        self.assertIn(prefix + r"\ldots", (HERE.parent / "README.md").read_text(encoding="utf-8"))
+        self.assertEqual(values["compare"](Fraction(prefix), self.upper, cubic), "strictly above")
+        rounded = Fraction("0.57481515620563046789")
+        self.assertEqual(values["compare"](rounded, self.upper, cubic), "unresolved")
+
     def test_decimal_grid_and_cubic(self):
         for k in range(10001):
             x = Fraction(k, 10000)

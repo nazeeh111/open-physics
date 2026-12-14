@@ -7,7 +7,7 @@
 \frac{460066403219285189429071941}{8\cdot10^{26}}.
 ```
 
-The endpoints are $0.57481515620563046789\ldots$ and $0.57508300402410648678633992625$. The gap is about $0.00026784781847602$. The upper bound improves on [Magicalliuning’s reported bound of $0.57524568562765334$](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73). Its certificate can be checked independently of that calculation. See [earlier results and replay details](PRIOR.md).
+The endpoints are $0.57481515620563046788\ldots$ and $0.57508300402410648678633992625$. The gap is about $0.00026784781847602$. The upper bound improves on [Magicalliuning’s reported bound of $0.57524568562765334$](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73). Its certificate can be checked independently of that calculation. See [earlier results and replay details](PRIOR.md).
 
 [Lean 4](lean/README.md) proves that the cubic score is attained in the finite matrix game and that the unrestricted supremum in that model is at most $(11+\sqrt{65})/32$. A [comparison with the public statement](checks/compare_statement.py) proves equality of the two sets of scores. The channel dilation and the variational proof are written arguments. Lean checks the numerical implication of the new certificate under explicit hypotheses.
 
