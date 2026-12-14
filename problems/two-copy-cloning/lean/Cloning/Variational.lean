@@ -70,11 +70,11 @@ theorem residual {ι : Type*} [Fintype ι] (c m : ι → ℝ)
   exact hz
 
 def D2 : ℝ := (10^14)^2
-def T0 : ℝ := 1622727719762898463308800000
-def d0 : ℝ := 46006640000066283232787037312
-def d1 : ℝ := 46006640000083616421614997472
-def errorSum : ℝ := 321844902521292196628
-def result : ℝ := 460066403219285189429071941 / 800000000000000000000000000
+def T0 : ℝ := 644292479693992347517440000
+def d0 : ℝ := 45996000015125451567768219712
+def d1 : ℝ := 45996000018563910360210090336
+def errorSum : ℝ := 99015296254525964040
+def result : ℝ := 5749500014697400826842006797 / 10000000000000000000000000000
 
 /-- The exact implication for the published factors. The proof requires
 the coefficient identity but no prior upper certificate. -/
@@ -97,8 +97,8 @@ theorem concrete {ι : Type*} [Fintype ι] (c m : ι → ℝ)
 /-- Strict comparisons with the earlier unconditional calculation in this
 directory and the reported comparison value in the literature. -/
 theorem improves :
-    result < 575083005/10^9 ∧ result < 57524568562765334/10^17 ∧
-    result < Certificate.bound := by
+    result < 574950002/10^9 ∧ result < 57524568562765334/10^17 ∧
+    result < Certificate.bound ∧ result < 23/40 := by
   norm_num [result,Certificate.bound]
 
 

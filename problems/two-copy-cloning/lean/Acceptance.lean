@@ -85,6 +85,7 @@ end
 #print axioms Cloning.Blocks.sumGap
 #print axioms Cloning.Blocks.stability
 #print axioms Cloning.Variational.limitingSign
+#print axioms Cloning.Variational.groupedInput
 #print axioms Cloning.Variational.bootstrap
 #print axioms Cloning.Variational.residual
 #print axioms Cloning.Variational.concrete
@@ -170,6 +171,7 @@ theorem certifiedGameInterval :
 #print axioms Cloning.Game.scoreTraceReal
 #print axioms Cloning.Game.oneTrace
 #print axioms Cloning.Game.decimalEndpoints
+#print axioms Cloning.Game.gapReceipt
 #print axioms Cloning.Game.residualWidth
 #print axioms Cloning.Prices.margins
 #print axioms Cloning.Prices.obstruction

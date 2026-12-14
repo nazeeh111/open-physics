@@ -293,17 +293,18 @@ def joint(out, block):
 
 
 def input_cost(data):
-    """Sum squared column l1 norms for the input rows in each branch."""
+    """Use Cauchy--Schwarz in the index of the source vector."""
     value = 0
     for _, _, gates, inputs, factor in data.get("joint", []):
+        check(len(gates) + len(inputs) == len(factor) > 0, "variation factor height")
+        for x, j, a, b in inputs:
+            check(0 <= integer(x) < 4, "input branch")
+            core["checked_row"]((j, a, b))
         for column in zip(*factor[len(gates) :], strict=True):
-            for i in range(4):
-                value += (
-                    sum(
-                        abs(t) for t, v in zip(column, inputs, strict=True) if v[0] == i
-                    )
-                    ** 2
-                )
+            totals = Counter()
+            for t, (x, j, *_) in zip(column, inputs, strict=True):
+                totals[x, j] += abs(integer(t))
+            value += sum(v * v for v in totals.values())
     return value
 
 

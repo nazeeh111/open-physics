@@ -163,7 +163,7 @@ def sign(x, y):
     def z(x, y):
         return e1(x % 4, y % 4) + e1(x // 4, y // 4)
 
-    return (-1) ** ((z(x, y) - z(y, x)) // 2)
+    return -1 if ((z(x, y) - z(y, x)) // 2) % 2 else 1
 
 
 def mask(ts):
@@ -402,14 +402,21 @@ CERT = HERE.parent / "certificate"
 def main():
     if not __debug__:
         raise SystemExit("Please run without -O")
+    for x, y in product(range(16), repeat=2):
+        flips = sum(bool(a and b and a != b) for a, b in
+                    zip(divmod(x, 4), divmod(y, 4), strict=True))
+        assert type(sign(x, y)) is int and sign(x, y) == (-1)**flips
     blob = (CERT / "variational.json.gz").read_bytes()
     ref = json.loads((CERT / "reference.json").read_text(encoding="ascii"))
     assert sha256(blob).hexdigest() == ref["certificate"]
     c = json.loads(gzip.decompress(blob))
     T = 0
     for q, mode, K, Z, F in c["joint"]:
-        for x in range(4):
-            used = [f for f, (k, *_) in zip(F[len(K) :], Z, strict=True) if k == x]
+        assert len(F) == len(K) + len(Z)
+        assert all(type(i) is int and 0 <= i < 4 for x, j, a, b in Z for i in (x, j))
+        for x, source in product(range(4), repeat=2):
+            used = [f for f, (k, j, *_) in zip(F[len(K) :], Z, strict=True)
+                    if k == x and j == source]
             T += sum(sum(map(abs, col)) ** 2 for col in zip(*used, strict=True))
     print("input cost", T)
     assert T == ref["input_cost"] and 4 * T <= c["scale"] ** 2

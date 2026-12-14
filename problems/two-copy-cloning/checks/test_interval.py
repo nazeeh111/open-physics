@@ -35,12 +35,13 @@ class IntervalTests(unittest.TestCase):
         y = (self.lo + self.hi * 17) / 18
         self.assertLess(cubic(16*x), 0)
         self.assertGreater(cubic(16*y), 0)
-        probes = [Fraction(0), x, y, Fraction(23, 40), self.upper,
+        probes = [Fraction(0), x, y, (self.hi + self.upper)/2, self.upper,
+                  Fraction(23, 40),
                   self.upper + Fraction(1, 10**80), Fraction(1)]
         decision = values["receipt"](self.lo, self.hi, self.upper, cubic, probes)
         self.assertEqual([row["value"] for row in decision["comparisons"]],
                          ["strictly above", "strictly above", "unresolved", "unresolved",
-                          "at most", "strictly below", "strictly below"])
+                          "at most", "strictly below", "strictly below", "strictly below"])
         a, b = map(Fraction, decision["gap_open_interval"])
         left, right = map(Fraction, decision["gap_outward_decimal"])
         self.assertEqual((a,b), (self.upper-self.hi, self.upper-self.lo))

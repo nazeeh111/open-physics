@@ -8,6 +8,7 @@ import Cloning.Pauli
 import Cloning.Joint
 import Cloning.Blocks
 import Cloning.Variational
+import Cloning.Grouped
 import Cloning.Clifford
 import Cloning.Translations
 import Cloning.Schmidt
