@@ -7,7 +7,7 @@
 \frac{460066403219285189429071941}{8\cdot10^{26}}.
 ```
 
-The endpoints are $0.57481515620563046789\ldots$ and $0.57508300402410648678633992625$. The gap is about $0.00026784781847602$. The upper bound improves on [Magicalliuning’s reported bound of $0.57524568562765334$](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73). Its certificate can be checked independently of that calculation. See [earlier results and replay details](PRIOR.md).
+The endpoints are $0.57481515620563046788\ldots$ and $0.57508300402410648678633992625$. The gap is about $0.00026784781847602$. The upper bound improves on [Magicalliuning’s reported bound of $0.57524568562765334$](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73). Its certificate can be checked independently of that calculation. See [earlier results and replay details](PRIOR.md).
 
 [Lean 4](lean/README.md) proves that the cubic score is attained in the finite matrix game and that the unrestricted supremum in that model is at most $(11+\sqrt{65})/32$. A [comparison with the public statement](checks/compare_statement.py) proves equality of the two sets of scores. The channel dilation and the variational proof are written arguments. Lean checks the numerical implication of the new certificate under explicit hypotheses.
 
@@ -27,6 +27,31 @@ The endpoints are $0.57481515620563046789\ldots$ and $0.575083004024106486786339
 The referee and the two players share any state on two referee qubits and two finite player systems. The referee draws a uniform pair of bits independently of this state. Each player sees the whole pair and uses a local channel to return two qubits, with no communication. On coordinate $j$ the referee tests $R_j$ with Alice's output for a zero and Bob's for a one. Both projections onto $(|00\rangle+|11\rangle)/\sqrt{2}$ must pass. There is no restriction on the initial referee marginal.
 
 The missing step is to match the upper bound and an achievable score for arbitrary coupled channels. Neither the four commutations nor the address pairing is known to hold for an optimizing sequence. In the array formulation in [Fixing one player](paper/fixed.pdf), equation (16), a proof that the cubic value is optimal requires an estimate uniform over all finite measurement triples. The dimension bound on Bob depends on the dimension on Alice’s side. Equation (14) of the compatibility paper is an equivalent operator inequality for proving the cubic value. Section 8 bounds a possible improvement by a defect measured on four vectors. There is no argument here forcing that defect to vanish. The [route log](ROUTES.md) gives a checkable obstruction to extending one part of the proof.
+
+## What can the interval decide?
+
+Run from this directory with Python 3.10 or later. A fast first check reconstructs the explicit eight-qubit strategy, verifies the two cubic quotients, brackets the root, hashes the current certificate and checks its input cost.
+
+```sh
+python3 -IB checks/interval.py --inputs-only
+```
+
+This stops before the expensive expansion. For a decision, run the full standard-library replay. Pass several thresholds together to expand the certificate only once.
+
+```sh
+python3 -IB checks/interval.py --threshold 0.5748 --threshold 23/40 --threshold 0.5751
+```
+
+| Threshold | Conclusion about the unrestricted value |
+| --- | --- |
+| 0.5748 | Strictly above, by the achievable strategy |
+| 23/40 = 0.575 | Unresolved |
+| 0.57508300402410648678633992625 | At most this value. Equality is possible on these bounds alone. |
+| 0.5751 | Strictly below, by the variational certificate |
+
+The remaining gap between the upper bound and the achievable score lies strictly between **0.00026784781847601889** and **0.00026784781847601890**. This measures the separation of the two proofs. It does not measure how far the strategy is from optimal.
+
+Use `--json` for a single receipt on standard output. Progress goes to standard error. The [worked receipt](checks/interval-example.json) includes the certificate and ledger digests, exact fractions, the upper endpoint itself and two rational queries closer than the displayed precision. [How to reproduce it](certificate/README.md#replay-the-interval-receipt)
 
 ## Reproduction
 
