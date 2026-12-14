@@ -258,3 +258,10 @@ theorem certifiedAnalyticInterval :
 #print axioms Cloning.Game.Triangle.weightedFace
 #print axioms Cloning.Game.Triangle.uniformFace
 #print axioms certifiedAnalyticInterval
+#print axioms Cloning.Game.Triangle.chord
+#print axioms Cloning.Game.Triangle.signedExclusion
+#print axioms Cloning.Game.Triangle.region
+#print axioms Cloning.Game.Triangle.gameRegion
+#print axioms Cloning.Game.Triangle.twoRegion
+#print axioms Cloning.Game.Triangle.gameTwoRegion
+#print axioms Cloning.Game.Triangle.commonExclusion

@@ -119,7 +119,13 @@ At the cubic parameter $s$, the relaxed expression is above $5.201$ and the orig
 
 ## The limit of separate triples
 
-Imposing positive semidefiniteness on the four accepted vectors and requiring each principal triple to have a separately realizable Gram matrix gives **exactly** $(4+r)/16$ with $r>2$ and $r^3-r^2-20r-12=0$. [Theorem 5.1](paper/faces.pdf#page=6) gives the matrix and realizes its four triples. This is greater than $0.57795$. No argument using only membership in this relaxation can reach the current bound. There is still room to use the operator identities in its proof because in the game the vectors and response maps are shared.
+The [one-player overlap region](https://gist.github.com/Magicalliuning/07934432379ae86d8ad68889e83bc37a/d2d8e202d38cfe2b7b247395af8b6a5ff2d32aa6) of Liuning Peng gives the same qubit scalar optimum. Requiring full triple realizability excludes additional Gram matrices. To see this, take three unit vectors with overlaps $1/2,\sqrt{3}/4,-\sqrt{3}/4$ between the mixed pair and from each to the endpoint, and a fourth orthogonal unit vector. The determinant is $3/16$ and the scalar test permits the two Bell probabilities $3/4$. The [disk criterion](paper/faces.pdf#page=6) rules out those signs, whereas equal positive signs are attainable.
+
+[Theorem 4.2](paper/faces.pdf#page=7) extends the criterion to finite lists of accepted vectors with the same responses on three questions. [Corollary 4.3](paper/faces.pdf#page=8) needs only two endpoint combinations at a time. Restricting to a single endpoint combination fails. Indeed let $z_1,z_2$ be orthonormal and $G_{xz}=q(1,0)$, $G_{yz}=q(0,1)$, $\langle x,y\rangle=q^2$ for unit $x,y$ and $q=1/D$. Each individual combination passes but the common test would require $\langle x,y\rangle=0$. The [exact check](checks/faces.py) pairs a positive matrix against the specified entries to get $-q^2/2$.
+
+The list test cannot by itself put the fourth vector into the required range using those responses. A compression argument would also have to preserve the data needed by the fourth decoder.
+
+Imposing positive semidefiniteness on the four accepted vectors and requiring each principal triple to have a separately realizable Gram matrix gives **exactly** $(4+r)/16$ with $r>2$ and $r^3-r^2-20r-12=0$. [Theorem 5.1](paper/faces.pdf#page=10) gives the matrix and realizes its four triples. This is greater than $0.57795$. No argument using only membership in this relaxation can reach the current bound. There is still room to use the operator identities in its proof because in the game the vectors and response maps are shared.
 
 A related loss occurs if both mixed vectors are compared with just one endpoint and the resulting endpoint contribution is doubled. To see it, take unit accepted vectors $x,y,z$ at $01,10,11$, put $s=\tau-4$ and $\gamma=4/(s-1)$. If the two mixed-to-endpoint overlaps were both $\cos\alpha/2$ and the remaining overlap were $\cos(\pi/3-2\alpha)/2$, the sum of the mixed contribution and twice the single endpoint bonus at the cubic trial value would be
 $$
@@ -127,4 +133,4 @@ $$
  4\gamma\,|\langle x+y,z\rangle|^2
  =2\cos(\pi/3-2\alpha)+4\gamma\cos^2\alpha.
 $$
-Here the endpoint bonus uses the upper eigenvalue of the inverse two-endpoint slack matrix. Maximizing over $0\le 2\alpha\le\pi/3$ gives $2\gamma+\sqrt{(1+2\gamma)^2+3}>5.289>s$. [Proposition 4.1](paper/faces.pdf#page=5) realizes all three overlaps simultaneously. The other endpoint can have a different projection of $x+y$. Replacing both projections by the larger one loses too much.
+Here the endpoint bonus uses the upper eigenvalue of the inverse two-endpoint slack matrix. Maximizing over $0\le 2\alpha\le\pi/3$ gives $2\gamma+\sqrt{(1+2\gamma)^2+3}>5.289>s$. [Proposition 4.5](paper/faces.pdf#page=9) realizes all three overlaps simultaneously. The other endpoint can have a different projection of $x+y$. Replacing both projections by the larger one loses too much.

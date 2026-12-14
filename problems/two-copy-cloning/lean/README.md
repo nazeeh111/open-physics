@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 140 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 147 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -41,7 +41,9 @@ The lemma `compression_bound` bounds a cross term between two accepting projecto
 
 [Weighted](Cloning/Weighted.lean) proves equality of the two sets of **vectors of four conditional scores**, keeping one strategy across all questions. The theorem `Triangle.weightedFace` in [FaceRoot](Cloning/FaceRoot.lean) shows that for any $u,v,w>0$ the largest real root of equation (6) of [Three questions](../paper/faces.pdf) at $D=2$ exists and is the maximum of $u p_{01}+v p_{10}+w p_{11}$ over these vectors. The weights need not be normalized. The theorem `Triangle.uniformFace` in [FaceOptimal](Cloning/FaceOptimal.lean) gives $(1+\cos(\pi/9))/3$ for equal probabilities. The two statements require no spectral or numerical hypotheses.
 
-The written proof addresses the other triples, vanishing weights, the identification with a largest eigenvalue, general $D$, the angle trade-off and the sharpness of the four-by-four relaxation. Lean derives the upper bound on the actual game directly using an operator comparison evaluated in the same state.
+[Disk](Cloning/Disk.lean) verifies equation (8) as a necessary condition on arbitrary unit vectors in the three reversible acceptance ranges. The theorem `Triangle.gameRegion` uses complex inner products with the first slot conjugated. Theorem `Triangle.signedExclusion` rules out the opposite signs in Section 5.1. Theorem `Triangle.gameTwoRegion` permits different unit vectors in the endpoint range. In particular `Triangle.commonExclusion` proves that the two saturated endpoint overlaps of Corollary 4.3 force zero mixed overlap.
+
+The written proof addresses the other triples, vanishing weights, the identification with a largest eigenvalue, general $D$, sufficiency in Theorem 4.1, simultaneous lists, the reduction to two endpoint directions in Corollary 4.3, phase optimization and the sharpness of the four-by-four relaxation. Lean derives the upper bound on the actual game directly using an operator comparison evaluated in the same state.
 
 ### Matching the public statement
 
@@ -77,6 +79,7 @@ Both comparison theorems depend only on the standard axioms listed above. The or
 | [Original](Cloning/Original.lean) | The complete Naig–Fenner upper bound for all mixed input states, combined with the cubic lower bound on the supremum |
 | [Triangle](Cloning/Triangle.lean), [TriangleEvents](Cloning/TriangleEvents.lean) | Operator sum of squares in a common density matrix and the single-test identities for the two triples with both mixed questions |
 | [TriangleBound](Cloning/TriangleBound.lean) | Combining the two comparisons, the scalar variance step, and the upper bound for all finite channels |
+| [Disk](Cloning/Disk.lean) | The complex disk inequality for three accepted vectors and the signed exclusion |
 | [Weighted](Cloning/Weighted.lean) | Equality of attainable four-component score vectors and a weighted upper bound |
 | [ThreePairs](Cloning/ThreePairs.lean), [RouteColumns](Cloning/RouteColumns.lean), [FaceVectors](Cloning/FaceVectors.lean) | The five Bell pairings, the decoding columns, extension to unitaries and physical Bell tests |
 | [FaceEstimate](Cloning/FaceEstimate.lean), [FaceOptimal](Cloning/FaceOptimal.lean), [FaceRoot](Cloning/FaceRoot.lean) | Normalization, the matching strategy, trigonometric value and largest-root formula for any positive weights on $01,10,11$ |

@@ -120,6 +120,168 @@ def gram_check(d, a, b):
     return 1 / sum(weights)
 
 
+def complex_region(d):
+    """Gaussian integer coordinates as pairs of integers, with all roots cleared."""
+    def plus(u, v):
+        return (u[0]+v[0], u[1]+v[1])
+
+    def times(u, v):
+        return (u[0]*v[0]-u[1]*v[1], u[0]*v[1]+u[1]*v[0])
+
+    def scale(a, u):
+        return (a*u[0], a*u[1])
+
+    def abs2(x):
+        return x[0]**2+x[1]**2
+
+    def inner(u, v):
+        s = (0, 0)
+        for i, (a, b) in u.items():
+            s = plus(s, times((a, -b), v.get(i, (0, 0))))
+        return s
+
+    def squared(u):
+        return sum(map(abs2, u.values()))
+
+    def transfer(x, i, j):
+        # D times a Bell projection, in the input coordinates.
+        out = defaultdict(lambda: (0, 0))
+        for k, c in x.items():
+            if k[i] == k[j]:
+                for l in range(d):
+                    u = list(k)
+                    u[i] = u[j] = l
+                    out[tuple(u)] = plus(out[tuple(u)], c)
+        return dict(out)
+
+    def make(coeffs):
+        # The third direction has 1/D the squared norm of u and v in this scale.
+        h = defaultdict(lambda: (0, 0))
+        a, b, c = coeffs
+        for i, j in product(range(d), repeat=2):
+            for f in range(d):
+                p = (i, j, i, f, j, f)
+                r = (i, j, i, j, f, f)
+                h[p] = plus(h[p], a)
+                h[r] = plus(h[r], b)
+            p = (i, j, i, (j+1) % d, (j+1) % d, j)
+            h[p] = plus(h[p], c)
+        return {k: v for k, v in h.items() if abs2(v)}
+
+    def columns(x, slot):
+        parts = [{} for j in range(d)]
+        for (i, j, a, *u), value in x.items():
+            if slot == 1:
+                assert i == a
+                if i == 0:
+                    parts[j][tuple(u)] = value
+            else:
+                assert j == a
+                if j == 0:
+                    parts[i][tuple(u)] = value
+        assert squared(parts[0]) > 0
+        for i, j in product(range(d), repeat=2):
+            assert inner(parts[i], parts[j]) == (squared(parts[0]) * (i == j), 0)
+        return parts
+
+    z = {(i, j, f, i, j, f): (1, 0) for i, j, f in product(range(d), repeat=3)}
+    u = transfer(z, 0, 2)
+    v = transfer(transfer(z, 1, 2), 0, 2)
+    assert inner(u, v) == (d**2, 0)
+    x = make([(2, 1), (-1, 2), (3, 0)])
+    y0 = make([(1, -3), (2, 2), (0, 1)])
+    y = transfer(y0, 1, 2)
+    assert columns(y, 0) == columns(y0, 1)
+    columns(x, 1)
+    assert squared(y) == squared(y0)
+    assert inner(x, u) == scale(d, inner(x, z))
+    assert inner(y0, v) == scale(d, inner(y, z))
+    assert inner(x, y0) == scale(d, inner(x, y))
+
+    # Check the *joint* column isometry needed for several vectors.
+    # Use two flag levels, all six independent column directions,
+    # a dependent complex linear combination and a zero vector.
+    one, zero = (1, 0), (0, 0)
+
+    def flag(h, k):
+        return {i+(k,): t for i, t in h.items()}
+
+    def combine(*terms):
+        out = defaultdict(lambda: zero)
+        for c, h in terms:
+            for k, t in h.items():
+                out[k] = plus(out[k], times(c, t))
+        return {i: v for i, v in out.items() if v != zero}
+
+    family = [flag(h, k) for k in range(2) for h in
+              (u, v, make((zero, zero, one)))]
+    family.append(combine(((2, 1), family[0]), ((-2, 3), family[4]),
+                          ((1, -1), family[5])))
+    cols = [columns(h, 1) for h in family]
+    for l, h in enumerate(family):
+        assert columns(transfer(h, 1, 2), 0) == cols[l]
+        for r, g in enumerate(family):
+            for i, j in product(range(d), repeat=2):
+                overlap = inner(cols[l][i], cols[r][j])
+                assert scale(d*d, overlap) == (inner(h, g) if i == j else zero)
+    xs, ys = family[::2] + [{}], family[1::2] + [family[6]]
+    zs = [flag(z, 0), flag(z, 1),
+          combine(((2, -3), flag(z, 0)), ((0, 1), flag(z, 1))), {}]
+    us = [transfer(t, 0, 2) for t in zs]
+    vs = [transfer(transfer(t, 1, 2), 0, 2) for t in zs]
+    decoded = [transfer(t, 1, 2) for t in ys]
+    for source, target in [(us, zs), (vs, zs), (decoded, ys)]:
+        for i, j in product(range(len(source)), repeat=2):
+            assert inner(source[i], source[j]) == inner(target[i], target[j])
+    for i, j in product(range(len(zs)), repeat=2):
+        assert scale(d, inner(us[i], vs[j])) == inner(zs[i], zs[j])
+    for f in xs:
+        for i, t in enumerate(zs):
+            assert inner(f, us[i]) == scale(d, inner(f, t))
+        for j, g in enumerate(ys):
+            assert inner(f, g) == scale(d, inner(f, decoded[j]))
+    for i, g in enumerate(ys):
+        for j, t in enumerate(zs):
+            assert inner(g, vs[j]) == scale(d, inner(decoded[i], t))
+
+    # Check the disk test from the actual complex overlaps, after
+    # multiplying the distance by ||x|| ||y||^2 ||z||.
+    a, b, c = map(squared, [x, y, z])
+    xz, xy, yz = inner(x, z), inner(x, y), inner(y, z)
+    distance = abs2(plus(scale(b, xz), scale(-d**2, times(xy, yz))))
+    r2 = (1-F(1, d**2)) * (a*c-d**2*abs2(xz))*b**2
+    s2 = (a*b-d**2*abs2(xy)) * (b*c-d**2*abs2(yz))
+    assert min(r2, s2) >= 0
+    assert max(0, distance-r2-s2)**2 <= 4*r2*s2
+
+
+def common_obstruction(d):
+    """Each endpoint direction works alone. These two cannot work together."""
+    q = F(1, d)
+    assert 1-2*q*q > 0          # smaller Schur eigenvalue
+    assert q*q <= 1-q*q         # disk test for every unit combination
+    m = [[1, 1, 0, 0], [1, 1, q, 0], [0, q, 1, 1], [0, 0, 1, 1]]
+    # The two unspecified pairs vanish from the dual pairing regardless
+    # of their actual values. Columns are in order u1, X, Y, v2.
+    t = [[1, -1, 0, q/2], [0, q/2, -1, 1]]
+    w = [[sum(row[i]*row[j] for row in t) for j in range(4)] for i in range(4)]
+    assert w[0][2] == w[1][3] == 0
+    assert sum(w[i][j]*m[j][i] for i, j in product(range(4), repeat=2)) == -q*q/2
+
+
+def signed_example():
+    # Qubit example in Section 5. The two endpoints are z and a spectator.
+    # The mixed-to-z overlaps have opposite signs and modulus sqrt(3)/4.
+    m, u2 = F(1, 2), F(3, 16)
+    assert 1-m*m-2*u2-2*m*u2 == F(3, 16)
+    assert 4*u2 == F(3, 4)
+    # a^2 = b^2 = 3/4 and c = 1. The second disk is a point.
+    p = 4*u2
+    assert (1+m)**2*p > (1-m*m)*(1-p)
+    # With the same magnitudes and matching signs, the disks touch.
+    assert (1-m)**2*p == (1-m*m)*(1-p)
+
+
 def scalar_checks():
     # Bracket the uniform face value and the four-question comparison.
     def face(x):
@@ -135,12 +297,17 @@ def scalar_checks():
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("Run without -O.")
     scalar_checks()
+    signed_example()
     for d in [2, 3, 4, 7]:
+        complex_region(d)
+        common_obstruction(d)
         for a, b in [(F(2), F(1, 3)), (F(3, 4), F(3, 4)),
                      (F(1, d), F(1, d) + F(1, 1000)), (F(7, 12), F(17, 19))]:
             print("dimension", d, "a", a, "b", b, "value", gram_check(d, a, b))
-    print("All projection, encoding, score and bracket checks passed.")
+    print("All projection, encoding, score, disk, joint column, obstruction and bracket checks passed.")
 
 
 if __name__ == "__main__":

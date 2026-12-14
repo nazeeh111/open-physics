@@ -34,14 +34,17 @@ qudits of any common dimension $D$, arbitrary shared states and
 coupled local channels. When both mixed questions occur with one
 endpoint, the value is the largest eigenvalue of a weighted
 three-by-three matrix with a phase $\arccos(1/D)$ on one edge.
-In particular, uniform sampling from $01,10,11$ for qubits gives
-$(1+\cos(\pi/9))/3$. A sum of squares proves the bound, and a
-single routed qudit together with a coherent choice between two
-Bell pairings attains it. We also determine the sharp bound obtained
-by requiring each triple of accepted vectors to have a realizable
-Gram matrix. For the uniform four-question qubit game this gives
-$0.5779564584$ to ten decimal places, strictly above a
-known upper bound. The exact four-question value remains open.
+Uniform sampling from $01,10,11$ for qubits gives
+$(1+\cos(\pi/9))/3$. We characterize the complex Gram matrices
+of unit accepted vectors for these questions by intersection of
+two disks and give a semidefinite test for finite lists of such
+vectors with common responses. One linear combination from
+each mixed list and two from the endpoint list suffice to
+witness any failure. In the uniform four-question game we allow each triple
+to be realized separately. For qubits this excludes some Gram
+matrices allowed by Peng's scalar relaxation but has the same
+optimum, $0.5779564584$ to ten decimal places. The exact
+four-question value remains open.
 \end{abstract}
 \maketitle
 
@@ -75,8 +78,18 @@ Patel~\cite{Patel} attained $\tau/16=0.5748151562\ldots$, where
 $\tau$ is the largest root of $t^3-14t^2+47t-26$.
 Peng~\cite{Peng} credits skippyssk with the earlier three-cycle
 strategy. An integer certificate~\cite{V} gives the strict upper
-bound $0.574950002$. Here we investigate how much information
-is available from three questions at a time.
+bound $0.574950002$.
+
+Peng~\cite{Region} determined the qubit region for the mixed
+overlap and one player's two standard Bell probabilities. His
+argument uses ray angles and a plane of Bell pairings, with a
+third direction for interior data. It gives the cubic in
+Theorem~\ref{th:relax} below for a relaxation using these
+probabilities separately on each side. We use the same qubit
+pairings with the players exchanged. We determine the weighted
+values in arbitrary common dimension and keep the complex phases
+of the accepted vectors. Section~\ref{sec:angles} identifies the
+extra constraint on their Gram matrix.
 
 \begin{theorem}\label{th:faces}
 Suppose $p$ has support of size at most three. Complete the support
@@ -191,7 +204,7 @@ We have
  \norm{Q x}^2&=q^2\norm x^2,\notag\\
  \norm{P z}^2=\norm{Q z}^2&=q^2\norm z^2,&
  \norm{P Q z}^2=\norm{Q P z}^2&=q^4\norm z^2,\label{eq:norms}\\
- (P z,Q z)&=q^4\norm z^2.&&\notag
+ \ip{P z}{Q z}&=q^4\norm z^2.&&\notag
 \end{align}
 \end{lemma}
 \begin{proof}
@@ -199,7 +212,8 @@ The first line and the two single compressions of $z$ follow
 from~\eqref{eq:bell}. If $H$ is Bob's first test at $11$, then
 $Hz=z$ and $HQ=QH$. Thus $Qz$ also passes $H$. Applying
 \eqref{eq:bell} to $Qz$ gives the squared norm of $PQz$, and
-$(z,PQz)=(z,HPHQz)=q^2(z,Qz)$. Interchange the two positions
+$\ip{Pz}{Qz}=\ip z{HPHQz}=q^2\ip z{Qz}$ as a complex
+identity. Interchange the two positions
 for $QPz$.
 \end{proof}
 
@@ -309,48 +323,282 @@ For the two mixed questions alone take $Pz/q$ and $QPz/q^2$,
 which have overlap $q$ and pass with Bob decoding one pairing in
 each question. A single question can be won with certainty. This finishes Theorem~\ref{th:faces}.
 
-\section{The sharp trade-off for three overlaps}\label{sec:angles}
+\section{The complex overlap region}\label{sec:angles}
 
-For unit vectors define $\ang uv=\arccos\re\ip uv$. This is the
-spherical distance in the real Hilbert space obtained by forgetting
-the complex scalars.
-
-\begin{proposition}\label{prop:angles}
-Take $x,y,z$ as in Lemma~\ref{lem:two}, all of norm one. Define
+Take the endpoint $11$, and use the projections in
+Lemma~\ref{lem:two}. For unit accepted vectors $x,y,z$ at
+$01,10,11$ put
 \[
- \alpha=\arccos\frac{|\ip xz|}{q},\qquad
- \beta=\arccos\frac{|\ip yz|}{q},\qquad
- \eta=\arccos\frac{|\ip xy|}{q}.
+ a=\ip{x}{z}/q,\qquad b=\ip{y}{z}/q,\qquad c=\ip{x}{y}/q ,
 \]
-Then $\alpha+\beta+\eta\ge\theta=\arccos q$. Every nonnegative
-triple with sum $\theta$ occurs, with all three overlaps real and
-nonnegative.
-\end{proposition}
+with the inner product linear in its second slot. Here $a,b,c$
+denote scaled overlaps, independent of the real parameters of
+Section~\ref{sec:sharp}.
+
+\begin{theorem}\label{th:disks}
+The triple $(a,b,c)$ is attainable precisely when its components
+have modulus at most one and
+\begin{equation}\label{eq:disks}
+ |qa-cb|\le
+ \sqrt{(1-q^2)(1-|a|^2)}+\sqrt{(1-|c|^2)(1-|b|^2)} .
+\end{equation}
+Equivalently there are four unit vectors $u,X,Y,v$ with
+\begin{equation}\label{eq:path}
+ \ip u v=q,\qquad
+ \ip X u=a,\qquad \ip X Y=c,\qquad \ip Y v=b .
+\end{equation}
+The four vectors can be taken in complex dimension three.
+The physical realization needs one qudit for Alice and three
+for Bob, besides the referee's registers and any unused outputs.
+\end{theorem}
 
 \begin{proof}
-One may use the distance $\arccos|\ip uv|$ between complex rays.
-It satisfies the triangle inequality by choosing phases of the
-first and third vectors so that their overlaps with the middle
-one are nonnegative and then applying the spherical triangle
-inequality. In this metric the distance from $Pz/q$ to
-$PQz/q^2$ is $\theta$ by~\eqref{eq:norms}. Insert $x$ between
-these two rays. The first distance is $\alpha$. The second
-equals the distance from $Qx/q$ to $Qz/q$ because
-$\ip{x}{PQz}=\ip{Qx}{Qz}$. Inserting $y$ between these last
-rays bounds it above by $\eta+\beta$.
+First let $x,y,z$ be given. Define
+\[
+ u=Pz/q,\qquad v=PQz/q^2,\qquad w=Qx/q,\qquad r=Qz/q .
+\]
+Lemma~\ref{lem:two} gives unit norms and $\ip u v=q$. Moreover
+\[
+ \ip x u=a,\qquad \ip w y=c,\qquad \ip y r=b,\qquad
+ \ip x v=\ip w r .
+\]
+Thus the two triples $(x,u,v)$ and $(w,y,r)$ can be placed
+in a common space identifying $w$ with $x$ and $r$ with $v$.
+Indeed the map on the two spans is isometric since their Gram
+matrices coincide. Adjoin orthogonal dimensions for the remaining
+components. With $X=x$ and $Y$ the image of $y$ this gives
+\eqref{eq:path}.
 
-Use the system of Section~\ref{sec:sharp} for the converse.
-The map $Q/q$ from $\ran P$ to $\ran Q$ is isometric with
-inverse $P/q$. On the real great-circle segment of length
-$\theta$ from $Pz/q$ to $PQz/q^2$ choose $x$ at distance
-$\alpha$ from the first endpoint. Choose $y$ at distance
-$\beta$ from $Qz/q$ along the segment to $QPz/q^2$.
-Both are nonnegative combinations of the respective endpoint
-vectors. The decoder construction above works with any such
-coefficients, including a zero coefficient. The isometry $Q/q$
-carries the first segment onto the second with endpoints reversed.
-Hence $Qx/q$ and $y$ are separated by $\theta-\alpha-\beta$,
-and their real inner product is $\ip xy/q$. This proves attainment.
+For three unit vectors the possible inner product of the
+first and last, given the two consecutive inner products $e,f$,
+fills the closed disk of center $ef$ and radius
+$\sqrt{(1-|e|^2)(1-|f|^2)}$. Projecting off the middle vector
+gives necessity by Cauchy--Schwarz. Two vectors of prescribed
+lengths in its orthogonal complement can realize every inner
+product of modulus at most the product of those lengths.
+Thus the possible values of $\ip X v$ from the paths through $u$
+and through $Y$ are two disks with centers $qa$ and $cb$.
+Their intersection is nonempty precisely under~\eqref{eq:disks}.
+The same isometric identification proves sufficiency for
+\eqref{eq:path}. Choose an intersection point on the boundary
+of at least one disk, for example one with maximal real part.
+Then one triple has Gram rank at most two. It and the other
+triple fit in dimension three, by extending the isometry between
+their common pairs to a unitary of $\C^3$.
+
+For physical sufficiency, use $z,P,Q$ from
+Section~\ref{sec:sharp}. Identify $u,v$ with $Pz/q,PQz/q^2$.
+Both are in $\ran P$. The map $Q/q$ from $\ran P$ onto
+$\ran Q$ is an isometry with inverse $P/q$. In particular
+$Qv/q=Qz/q$. Extend the identification to the third dimension
+using the unit vector
+\[
+ n=\phi_{R_1 A}\otimes
+     \frac{1}{\sqrt D}\sum_j
+       \ket j_{R_2}\ket{j+1,j+1,j}_{B_1 B_2 B_3},
+\]
+where addition is modulo $D$. This extends the third direction
+of~\cite{Region} to arbitrary $D$. Indeed after factoring out
+$\phi_{R_1 A}$ the three vectors $u,v,n$ have the form
+$D^{-1/2}\sum_j\ket j_{R_2}\ket{d_j}$ with respective columns
+\[
+ D^{-1/2}\sum_f\ket{f,j,f},\qquad
+ D^{-1/2}\sum_f\ket{j,f,f},\qquad
+ \ket{j+1,j+1,j}.
+\]
+For each $j$ their Gram matrix has diagonal one and only one
+nonzero off-diagonal pair, equal to $q$ between the first two
+columns. Columns belonging to distinct $j$ are mutually
+orthogonal. Consequently every unit vector in this span has
+orthonormal columns. Applying $Q/q$ replaces the Bell pair by
+$\phi_{R_2 A}$ and transfers the column index to $R_1$, leaving
+Bob's columns unchanged.
+
+Take $x=X$ and $y=QY/q$ in these coordinates. Bob can decode
+the columns of $X$ and $Y$ by independent unitaries just as in
+Section~\ref{sec:sharp}. Thus both mixed vectors pass. Finally
+$\ip x y=q\ip X Y$ by $PQP=q^2 P$ and
+$\ip y z=q\ip Y v$ by the isometry, while $\ip x z=q\ip X u$.
+\end{proof}
+
+\subsection{Several vectors with fixed responses}
+The geometry also gives a finite semidefinite test when the same
+decoders must accept a list at each question. The vectors may be
+chosen independently within the ranges. We do not require that
+they result from projecting a single initial state.
+
+\begin{theorem}\label{th:lists}
+Prescribe a Gram matrix in blocks indexed by three finite lists
+$x,y,z$ for $01,10,11$. Write $G_{xy}$ for the block with entries
+$\ip{x_i}{y_j}$, and similarly for the other blocks. There is a
+realization by accepted vectors with a single set of responses
+if and only if one can complete the following partial matrix
+to a positive semidefinite matrix, with block order $u,X,Y,v$,
+\[
+\begin{pmatrix}
+ G_{zz} & G_{zx}/q & * & qG_{zz}\\
+ G_{xz}/q & G_{xx} & G_{xy}/q & *\\
+ * & G_{yx}/q & G_{yy} & G_{yz}/q\\
+ qG_{zz} & * & G_{zy}/q & G_{zz}
+\end{pmatrix}.
+\]
+Stars denote unspecified blocks subject to Hermitian symmetry.
+For a completion of rank $r$, it suffices to add to Bob's three
+qudits an auxiliary register of dimension
+$m=\max(1,\operatorname{rank}G_{zz},\lceil r/3\rceil)$.
+\end{theorem}
+
+\begin{proof}
+Apply the first construction of Theorem~\ref{th:disks} to all
+vectors at once. On the endpoint range $P/q$ and $PQ/q^2$
+preserve inner products, as follows by polarization of the
+norm identities. Their cross Gram matrix is $q G_{zz}$
+by the last identity of Lemma~\ref{lem:two}, applied on the
+whole endpoint range. Likewise $Q/q$ preserves inner products
+on the first mixed range and on the endpoint range separately.
+The lists $(x,v)$ and $(w,r)$ therefore have identical Gram
+matrices, including every cross entry by
+$\ip{x_i}{PQz_j}=\ip{Qx_i}{Qz_j}$. Identifying the two spans
+gives the completion.
+
+Conversely, take a Gram representation of a completion in
+dimension $r$. Append a register
+of dimension $m$ to Bob. For a single endpoint and its two
+partners in the preceding proof write $z_0,u_0,v_0$. Choose
+vectors $f_j\in\C^m$ with Gram matrix $G_{zz}$ and use endpoints
+$z_0\otimes f_j$. Identify the prescribed lists $u,v$ with
+$u_0\otimes f_j,v_0\otimes f_j$. Their joint Gram matrices agree.
+Since $3m\ge r$, extend this isometry to place all the completion vectors in
+\[
+   \operatorname{span}\{u_0,v_0,n\}\otimes\C^m.
+\]
+The column maps $J_j$ on this space, obtained by factoring out
+the first Bell pair and taking $\sqrt D$ times the coefficient
+at $R_2=j$, satisfy $J_i^*J_j=\mathbf1_{i=j} I$ by the column
+calculation above. Thus a single Bob unitary can send
+$J_j h$ to $\ket j\otimes Lh$ for all $h$ and all $j$,
+with $L$ a fixed isometry to the untested output and environment.
+Indeed $D^2m\ge3m$, and an isometry on the sum of the column
+spaces extends to a unitary. Use the second output for this
+decoder at $01$ and the first at $10$. Taking $x_i=X_i$ and
+$y_j=QY_j/q$ as before gives every prescribed entry.
+\end{proof}
+
+\begin{corollary}\label{cor:four}
+It suffices in Theorem~\ref{th:lists} to test all choices of
+one linear combination from each of $x,y$ and two linear
+combinations from $z$. The number two cannot be reduced.
+\end{corollary}
+
+\begin{proof}
+Compression to any such choice preserves realizability.
+For the converse, let $M$ be the displayed partial matrix
+in Theorem~\ref{th:lists}, with zeros in the unspecified blocks.
+If a completion is impossible, there is a positive semidefinite
+matrix $W$ with zeros in those same blocks and
+$\operatorname{Tr}(WM)<0$. Indeed, the cone obtained by
+zeroing these blocks in all positive semidefinite matrices
+is closed. A converging sequence of such partial matrices has
+bounded diagonal, so the corresponding completions are bounded
+and have a convergent subsequence. Separate in the real space
+of Hermitian matrices with this zero pattern. The separator
+is positive semidefinite by testing on the images of all
+rank-one positive matrices.
+
+Factor $W=T^*T$ with four column blocks $T_u,T_X,T_Y,T_v$.
+The images of $T_u,T_Y$ are orthogonal, as are those of
+$T_X,T_v$. Let $P_0,P_1$ project onto the images of $T_u,T_X$
+respectively. By Jordan's lemma for two projections
+\cite[Section~2.1]{Jordan} there is an orthogonal decomposition
+into common reducing spaces of dimensions one or two. On
+each two-dimensional space both projections have rank one.
+For completeness, take a unit eigenvector $h$ of $P_0P_1P_0$
+on $\ran P_0$. The span of $h,P_1h$ reduces both projections
+and has the asserted ranks when it has dimension two.
+Repeat on its orthogonal complement, diagonalizing $P_1$
+when $P_0$ vanishes.
+
+Write $F$ for a projection onto one summand. Since
+$W=\sum_F T^*FT$, some $T^*FT$ pairs negatively with $M$.
+Each $F T_i$ has rank at most one, by the range and kernel
+conditions just proved. Write $FT_i=h_i e_i^*$, allowing
+zero vectors. Thus $T^*FT=E K E^*$ where $E$ places each
+column $e_i$ in its own block and $K$ is the Gram matrix of
+the $h_i$. Take $h_i=0$ for a zero map, so $K$ has the same two
+missing pairs equal to zero. Then
+$\operatorname{Tr}(K E^*M E)<0$ rules out a completion after
+this scalar compression. Yet the hypothesis gives responses
+for the combinations specified by $e_X,e_Y$ and the two
+endpoint coefficients $e_u,e_v$. Their completion restricts
+to $E^*ME$ on the specified entries. This is a contradiction.
+
+For sharpness, take unit vectors $x,y$ and an orthonormal
+endpoint pair $z_1,z_2$. Prescribe
+\[
+ G_{xz}=q(1,0),\qquad G_{yz}=q(0,1),\qquad
+ \ip x y=q^2 .
+\]
+This Gram matrix is positive definite since the Schur complement
+of $G_{zz}$ has eigenvalues $1,1-2q^2$. For any unit endpoint
+combination $\alpha z_1+\beta z_2$ the scaled overlaps are
+$(\alpha,\beta,q)$. The disk inequality follows from
+\[
+ q|\alpha-\beta|\le q(|\alpha|+|\beta|)
+ \le\sqrt{1-q^2}(|\alpha|+|\beta|).
+\]
+Rescaling the three vectors does not affect realizability.
+With both endpoints, a completion would force $X=u_1$ and
+$Y=v_2$, hence $\ip X Y=0$ in place of the required $q$.
+Equivalently, in order $u_1,X,Y,v_2$ the matrix $T^*T$ with
+\[
+ T=\begin{pmatrix}1&-1&0&q/2\\0&q/2&-1&1\end{pmatrix}
+\]
+vanishes on both unspecified pairs and has trace pairing
+$-q^2/2$ with the specified data.
+\end{proof}
+
+\subsection{Optimization with phases}
+The next statement gives every linear optimization over these
+overlaps, including objectives that depend on phases.
+
+\begin{corollary}\label{cor:phase}
+Choose nonnegative weights $w_j$ and unit complex numbers $\zeta_j$ for $1\le j\le 3$. Put
+$\rho=\arccos(q\re(\zeta_1\zeta_2\zeta_3))$. Then
+\begin{equation}\label{eq:phase}
+ \max\re\big(w_1\zeta_1\bar a+w_2\zeta_2 c+w_3\zeta_3 b\big)
+ =
+ \max_{\substack{d_1,d_2,d_3\ge0\\d_1+d_2+d_3=\rho}}
+ \sum_{j=1}^3 w_j\cos d_j .
+\end{equation}
+For $w_1=w_2=w_3=1$ the maximum is $3\cos(\rho/3)$.
+\end{corollary}
+\begin{proof}
+Multiply the successive vectors $u,X,Y,v$ in~\eqref{eq:path}
+by $1,\zeta_1,\zeta_1\zeta_2,\zeta_1\zeta_2\zeta_3$.
+On the unit sphere with real inner product $\re\ip{\cdot}{\cdot}$
+the endpoints are a distance $\rho$ apart. The sum of the three
+successive spherical distances is at least $\rho$. Decreasing
+them to sum to $\rho$ cannot lower the weighted sum of cosines.
+Conversely choose the two intermediate vectors on a shortest arc
+at the required distances, then undo the phases. For equal
+weights, replacing any two unequal distances by their average
+strictly increases the sum of cosines, since their sum is at most
+$\rho<\pi$. This proves the formula.
+\end{proof}
+
+\begin{proposition}\label{prop:angles}
+Let $\alpha=\arccos|a|$, $\beta=\arccos|b|$ and
+$\eta=\arccos|c|$. Then $\alpha+\beta+\eta\ge\theta=\arccos q$.
+Every nonnegative triple of angles with sum $\theta$ occurs
+with all three overlaps real and nonnegative.
+\end{proposition}
+\begin{proof}
+Choose phases in the proof of Corollary~\ref{cor:phase} making
+all three successive inner products nonnegative. Then the sum
+of their angles is at least $\rho\ge\theta$. For the converse
+use the real great-circle segment from $u$ to $v$ and divide it
+into three consecutive arcs of lengths $\alpha,\eta,\beta$.
+Theorem~\ref{th:disks} supplies the physical realization.
 \end{proof}
 
 \section{What triple data imply for four uniform questions}
@@ -423,6 +671,39 @@ multiply its rows and columns by those entries. The resulting
 matrix has trace one and sum of entries $1+u$.
 \end{proof}
 
+\subsection{Comparison with Peng's scalar relaxation}
+For qubits the value is the same as in~\cite[Section~4]{Region}.
+The feasible sets differ even for real entries. To compare them,
+normalize all four directions to unit length, retaining their
+lengths separately. If some lengths vanish, the nonzero
+directions belong to a single realizable triple. Use its
+responses and assign missing directions orthogonal private
+labels. Peng uses a positive semidefinite Gram matrix and bounds its
+endpoint overlaps with the mixed vectors by half the square roots
+of matching standard Bell probabilities. The probabilities for
+each player and the mixed overlap must belong to his exact
+one-player region. Any separately realizable triple with one
+endpoint supplies those probabilities for that player. Indeed,
+gauge the endpoint to identity and project each mixed vector
+onto the endpoint. The contraction on the position with opposite
+recipients costs $1/2$ after the standard test on the other
+position. The endpoint inner product is bounded by that projection
+norm. The other endpoint supplies the other player's data.
+
+For strict inclusion take unit directions with
+\[
+ \ip x y=1/2,\qquad \ip x z=\sqrt3/4,\qquad
+ \ip y z=-\sqrt3/4
+\]
+and a fourth unit direction orthogonal to these three. The
+displayed triple has positive Gram determinant $3/16$ and positive
+two-by-two principal minors. The scalar test allows both standard
+probabilities $3/4$ on each side at mixed overlap $1/2$, by
+\cite[Section~1]{Region}. But in~\eqref{eq:path} we would have
+$X=Y$ and $|\ip X{u-v}|=\sqrt3$, whereas $\norm{u-v}=1$.
+Thus realization of each triple imposes more than the scalar
+test, even though the uniform objectives coincide.
+
 For $D=2$ the value of this relaxation exceeds $0.57795$, whereas
 the upper bound of~\cite{V} is below $0.575$. Thus even imposing
 the full realizability of every three-vector Gram matrix separately
@@ -433,8 +714,11 @@ value is still unresolved.
 For qubits, Lean~4 verifies an operator form of the three-way
 inequality evaluated in a common state, the uniform four-question
 upper bound and the attained largest-root formula~\eqref{eq:det}
-for all positive weights on $01,10,11$. The spectral interpretation,
-general dimensions and sharpness of the relaxation are proved
+for all positive weights on $01,10,11$. Lean also checks necessity
+of~\eqref{eq:disks} for arbitrary unit vectors in the three
+qubit acceptance ranges and excludes the signed example.
+The spectral interpretation, general dimensions, converse disk
+construction, lists and sharpness of the relaxation are proved
 on paper. OpenAI Codex assisted with derivations, formalization,
 writing and independent checks of the construction.
 
@@ -449,10 +733,18 @@ L.~Colisson Palais, L.~Escol\`a-Farr\`as and F.~Speelman,
 verification}, 20th Conference on the Theory of Quantum Computation,
 Communication and Cryptography, LIPIcs \textbf{350} (2025),
 2:1--2:17. \href{https://doi.org/10.4230/LIPIcs.TQC.2025.2}{doi:10.4230/LIPIcs.TQC.2025.2}.
+\bibitem{Region}
+L.~Peng, \emph{The exact one-player overlap region in two-copy
+quantum cloning}, 12 December 2026.
+\href{https://gist.github.com/Magicalliuning/07934432379ae86d8ad68889e83bc37a/d2d8e202d38cfe2b7b247395af8b6a5ff2d32aa6}{Note and exact checks, revision d2d8e20}.
 \bibitem{Peng}
 L.~Peng, \emph{Two-copy quantum cloning with a binary readout
 on just one occupied player space}, December 2026.
 \href{https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf}{Note and attribution, revision b6681c4}.
+\bibitem{Jordan}
+D.~Nagaj, P.~Wocjan and Y.~Zhang, \emph{Fast amplification of
+QMA}, Quantum Information and Computation \textbf{9} (2009),
+1053--1068. \href{https://arxiv.org/abs/0904.1549}{arXiv:0904.1549}.
 \bibitem{NF}
 E.~C.~Naig and S.~A.~Fenner,
 \emph{Parallel repetition in the two-player quantum cloning game},
