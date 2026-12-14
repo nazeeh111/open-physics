@@ -96,3 +96,32 @@ end
 #print axioms Cloning.Clifford.exceptionalVector
 #print axioms Cloning.Translations.perron
 #print axioms Cloning.Translations.threshold
+
+/-- Consume the two external residual records at their exact values.
+The positive masses and linear identities are the inputs supplied by
+the paper and the two arithmetic checks. -/
+theorem schmidtRecords {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (x e : ι → ℝ) (y f : κ → ℝ) (p q a b : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hx : ∀ i, |x i| ≤ 1) (hy : ∀ j, |y j| ≤ 1)
+    (he : ∑ i, |e i| ≤
+      1708604341313002801839273629/2164803000000000000000000000000)
+    (hf : ∑ j, |f j| ≤
+      6217880756204884856874954461/846573250000000000000000000000000000)
+    (hp : p - 259641231/50000000 + a = ∑ i, e i*x i)
+    (hq : q - 519662853/100000000 + b = ∑ j, f j*y j) :
+    p < 2597/500 ∧ q < 3248/625 :=
+  ⟨Schmidt.verified x e _ _ _ _ _ ha hx he hp Schmidt.margins.1,
+   Schmidt.verified y f _ _ _ _ _ hb hy hf hq Schmidt.margins.2⟩
+
+#print axioms Cloning.Schmidt.weightedNorm
+#print axioms Cloning.Schmidt.gramEntry
+#print axioms Cloning.Schmidt.slice
+#print axioms Cloning.Schmidt.reshuffle
+#print axioms Cloning.Schmidt.transposeGram
+#print axioms Cloning.Schmidt.transport
+#print axioms Cloning.Schmidt.supportSlice
+#print axioms Cloning.Schmidt.verified
+#print axioms Cloning.Schmidt.margins
+#print axioms Cloning.Schmidt.comparison
+#print axioms schmidtRecords

@@ -10,3 +10,4 @@ import Cloning.Blocks
 import Cloning.Variational
 import Cloning.Clifford
 import Cloning.Translations
+import Cloning.Schmidt

@@ -1,6 +1,6 @@
 # Two copies of the quantum cloning game
 
-**Status on 12 December 2026. Partial progress.** The exact unrestricted value remains open. Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. Our strongest verified upper bound gives
+**Status on 14 December 2026. Partial progress.** The exact unrestricted value remains open. Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. Our strongest verified upper bound gives
 
 ```math
 \frac{\tau}{16}\;\le\;\omega_2\;\le\;
@@ -11,6 +11,7 @@ The endpoints are $0.57481515620563046789\ldots$ and $0.575193292808423605870758
 
 ## Papers and results
 
+- **[Schmidt spectra in the two-copy quantum cloning game](paper/schmidt.pdf)** gives an exact reformulation with four settings and eight output labels on each side. It also proves a necessary condition for reaching the cubic score. Combine the positive Schmidt coefficients of the two unnormalized mixed branches after contracting the tested Bell pairs. If their ratio of largest to smallest is at most $28/25$, the score is below $0.5748$. If they are all equal it is below $0.574625$.
 - **[Variational bounds for two-copy quantum cloning](paper/variational.pdf)** proves the displayed unrestricted upper bound. It combines simultaneous variations of the local gates and accepted vectors with projections inside Pauli word products. Two integer expansions agree on all 20,792 coefficients before rational elimination. [LaTeX](paper/variational.tex) · [Source archive](paper/arxiv/variational.tar.gz) · [Certificate](certificate/README.md)
 - **[Clifford responses in the two-copy quantum cloning game](paper/clifford.pdf)** proves the exact value $\theta/16=0.5722251821\ldots$ for Clifford responses with any initial state, where $\theta$ is the largest real root of $t^4-17t^3+88t^2-156t+72$. A three-bit parity encoding attains it. The upper bound applies whenever the local tested Pauli observables commute or anticommute in pairs. The paper bounds the score when these relations hold approximately. [LaTeX](paper/clifford.tex) · [Source archive](paper/arxiv/clifford.tar.gz) · [Exact check](checks/clifford.py)
 - **[Block permutations in the two-copy quantum cloning game](paper/blocks.pdf)** proves the sharp score $\tau/16$ for mixed responses permuting physical address subspaces, with arbitrary unitaries inside them. This includes all permutations with phases in a common product basis after the endpoint responses have been made identities. For general mixed unitaries within operator norm $\varepsilon$ of such gates the score is at most $\tau/16+50190\,\varepsilon^2$. [LaTeX](paper/blocks.tex) · [Source archive](paper/arxiv/blocks.tar.gz) · [Exact check](checks/blocks.py)
@@ -26,7 +27,7 @@ The missing step is to match the upper bound and an achievable score for arbitra
 
 ## Reproduction
 
-Run in this directory with Python 3.10 or later. The first five commands require only the standard library. The final three also use Clang++ with C++17 support.
+Run in this directory with Python 3.10 or later. The first eight commands require only the standard library. The final three also use Clang++ with C++17 support.
 
 ```sh
 python3 -IB checks/strategies.py
@@ -34,18 +35,25 @@ python3 -IB certificate/variational.py
 python3 -IB certificate/verify.py certificate/accepted.json.gz
 python3 -IB checks/hermite.py
 python3 -IB checks/blocks.py
+python3 -IB checks/array_example.py
+python3 -IB checks/schmidt.py
+python3 -IB checks/schmidt_cross.py
 python3 -IB checks/clifford.py
 python3 -IB checks/variational_direct.py
 python3 -IB checks/direct.py
 ```
 
+The [array example](checks/array_example.py) goes from real matrices of unequal dimensions back to the original four responses, checking the endpoint penalty. The two Schmidt verifiers reduce the coefficients by [rational elimination](checks/schmidt.py) and [orthogonal projection](checks/schmidt_cross.py). The second rejects a deliberately changed ordering of the rows. The exact data are [equal.json.gz](checks/equal.json.gz) and [spread.json.gz](checks/spread.json.gz).
+
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. It uses both rational arithmetic and an intentionally inverted gate as a negative control. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 
 [Colisson Palais, Escolà-Farràs and Speelman](https://doi.org/10.4230/LIPIcs.TQC.2025.2) introduced the game. [Naig and Fenner](https://arxiv.org/abs/2608.00930v1) proved the original two-copy interval. [Chucheng Xiang](https://doi.org/10.5281/zenodo.25004547) identified the cubic strategy and its commuting tests. [Ronak Patel](https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21) obtained the same score with permutations, the three-class quotient and a stronger upper certificate. [Magicalliuning](https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf) credits skippyssk with the three-cycle construction on the Left to Solve board. [The accompanying proofs](https://gist.github.com/Magicalliuning/aea098e66946a274e83fe2e06cb9a87a/5e35bb21874f85697d043c28662714644106d32d) credit npnelson for a one-player dual, and [the unrestricted certificate](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73) credits npnelson for signed Pauli words and stationarity. The modification here changes two unused addresses in Patel's gate. [Prior results and replay details](PRIOR.md) distinguish these contributions.
+
+[Liuning Peng](https://gist.github.com/Magicalliuning/29210fab6a9801e6073ca78e8009239e/fe6cbe8d42b3f664302b8d4e69003bb85fac1c15) reduced the game to one real gate and one symmetric matrix. The spectral argument here starts with this reduction and gives a converse construction for the new array inequality.
 
 These are research preprints.
 
