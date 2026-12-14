@@ -171,3 +171,13 @@ theorem certifiedGameInterval :
 #print axioms Cloning.Game.oneTrace
 #print axioms Cloning.Game.decimalEndpoints
 #print axioms Cloning.Game.residualWidth
+#print axioms Cloning.Prices.margins
+#print axioms Cloning.Prices.obstruction
+#print axioms Cloning.Prices.traceBound
+#print axioms Cloning.Prices.noPrices
+#print axioms Cloning.Prices.distance
+#print axioms Cloning.Prices.transfer
+#print axioms Cloning.BellLift.transpose
+#print axioms Cloning.BellLift.contractions
+#print axioms Cloning.BellLift.mixedWeight
+#print axioms Cloning.BellLift.endpointSigns

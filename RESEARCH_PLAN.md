@@ -438,6 +438,8 @@ Counting eigenvalues with multiplicity, do there exist $\Delta>0$ and $L_0$ such
 
 [Schmidt spectra](problems/two-copy-cloning/paper/schmidt.pdf) gives an equivalent four-setting problem and excludes the cubic score if the combined positive Schmidt coefficients of the two unnormalized mixed branches have largest-to-smallest ratio at most $28/25$. The two conditional bounds have independent integer checks.
 
+[Polynomial matrix bounds](problems/two-copy-cloning/paper/prices.pdf) gives a finite test for each polynomial degree in the four-setting formulation. Some finite degree suffices at any threshold strictly above the variational bound. Degree two can fail even at $0.57625$. This concerns the proof method and leaves the unrestricted value open.
+
 [Lean 4](problems/two-copy-cloning/lean/README.md) verifies attainment of $\tau/16$ and the Naig–Fenner upper bound on the supremum over all finite unitary strategies. Both decoders see the entire challenge. The channel dilation and the stronger variational estimate have written proofs. Two independent computations agree on all 98,329 coefficients of the stronger certificate before elimination.
 
 **Resolution criterion.** Give a dimension-independent upper bound and a matching strategy or rigorously convergent sequence, allowing coupled responses and every referee marginal. The restricted optima require extra hypotheses. [Evidence and remaining gap](problems/two-copy-cloning/README.md) · [Problem record](https://qiqc-op.com/problem/op_f92f25883c32f923/)

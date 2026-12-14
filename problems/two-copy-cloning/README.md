@@ -13,6 +13,7 @@ The endpoints are $0.57481515620563046789\ldots$ and $0.575083004024106486786339
 
 ## Papers and results
 
+- **[Polynomial matrix bounds for two-copy quantum cloning](paper/prices.pdf)** proves that, at each fixed degree, one finite semidefinite program tests all choices of the opponent’s dimension and operators. Its limit is a commuting-operator value. We transfer the upper certificate to this model. At the threshold $0.575125$, some finite degree works uniformly. Yet on one opponent in dimension 4000 every feasible tuple contains a matrix at operator-norm distance greater than $1/69$ from the quadratic span. [LaTeX](paper/prices.tex) · [Source archive](paper/arxiv/prices.tar.gz) · [Witness](checks/quadratic.json.gz) · [Primary verification](checks/quadratic.py) · [Second verification](checks/quadratic_cross.py)
 - **[Schmidt spectra in the two-copy quantum cloning game](paper/schmidt.pdf)** gives an exact reformulation with four settings and eight output labels on each side. It also proves a necessary condition for reaching the cubic score. Combine the positive Schmidt coefficients of the two unnormalized mixed branches after contracting the tested Bell pairs. If their ratio of largest to smallest is at most $28/25$, the score is below $0.5748$. If they are all equal it is below $0.574625$.
 - **[Variational bounds for two-copy quantum cloning](paper/variational.pdf)** proves the displayed unrestricted upper bound. It combines simultaneous variations of the local gates and accepted vectors with projections inside Pauli word products. Two integer expansions agree on all 98,329 coefficients before rational elimination. Of these, 50,700 are nonzero. [LaTeX](paper/variational.tex) · [Source archive](paper/arxiv/variational.tar.gz) · [Certificate](certificate/README.md)
 - **[Clifford responses in the two-copy quantum cloning game](paper/clifford.pdf)** proves the exact value $\theta/16=0.5722251821\ldots$ for Clifford responses with any initial state, where $\theta$ is the largest real root of $t^4-17t^3+88t^2-156t+72$. A three-bit parity encoding attains it. The upper bound applies whenever the local tested Pauli observables commute or anticommute in pairs. The paper bounds the score when these relations hold approximately. [LaTeX](paper/clifford.tex) · [Source archive](paper/arxiv/clifford.tar.gz) · [Exact check](checks/clifford.py)
@@ -54,11 +55,14 @@ Use `--json` for a single receipt on standard output. Progress goes to standard 
 
 ## Reproduction
 
-Run in this directory with Python 3.10 or later. The first nine commands require only the standard library. The final three also use Clang++ with C++17 support.
+Run in this directory with Python 3.10 or later. The first twelve commands require only the standard library. The final three also use Clang++ with C++17 support.
 
 ```sh
 python3 -IB checks/strategies.py
 python3 -IB checks/score.py
+python3 -IB checks/quadratic.py
+python3 -IB checks/quadratic_cross.py
+python3 -IB checks/bell_lift.py
 python3 -IB certificate/variational.py
 python3 -IB certificate/verify.py certificate/accepted.json.gz
 python3 -IB checks/hermite.py
@@ -71,11 +75,13 @@ python3 -IB checks/variational_direct.py
 python3 -IB checks/direct.py
 ```
 
+The quadratic example uses a $500\times500$ integer Gram matrix. The two verifiers check positivity by a triangular factor and by exact leading minors in four character spaces, then test the moment equations and the objective in different coordinates. The [Bell lift check](checks/bell_lift.py) expands the inverse gates on both output bits for all 64 output sectors.
+
 The [array example](checks/array_example.py) goes from real matrices of unequal dimensions back to the original four responses, checking the endpoint penalty. The two Schmidt verifiers reduce the coefficients by [rational elimination](checks/schmidt.py) and [orthogonal projection](checks/schmidt_cross.py). The second rejects a deliberately changed ordering of the rows. The exact data are [equal.json.gz](checks/equal.json.gz) and [spread.json.gz](checks/spread.json.gz).
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 
