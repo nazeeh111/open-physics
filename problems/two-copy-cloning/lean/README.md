@@ -8,18 +8,24 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 105 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 120 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
-## Formal interval in the finite matrix game
+## Formal interval for arbitrary finite channels
 
-The theorem `certifiedGameInterval` in [Acceptance.lean](Acceptance.lean) gives a real number $\tau$, proves it is the largest root of $t^3-14t^2+47t-26$ and proves
+The theorem `certifiedCPTPInterval` in [Acceptance.lean](Acceptance.lean) gives a real number $\tau$, proves it is the largest root of $t^3-14t^2+47t-26$ and proves
 
 ```math
 \frac{5+\sqrt{17}}{16}<\frac{\tau}{16}
 \le \sup\{\text{attainable scores}\}\le\frac{11+\sqrt{65}}{32}.
 ```
 
-It also proves membership at $\tau/16$ and the least-upper-bound property. The game quantifies over all positive finite private dimensions and all complex density matrices, with separate local unitary families indexed by the **full** challenge. The proof constructs an eight-qubit strategy for the score obtained by Xiang and Patel. It uses Patel’s permutations with the unused columns completed as in the compatibility paper. See [the comparison of sources](../PRIOR.md) for the earlier three-cycle construction attributed to skippyssk. The completed gate is a four-cycle. Its square permutes only the untested output and private bit, so using its inverse instead preserves the mixed test. The [fixed-state check](../checks/score.py) verifies this for all four projectors. As a separate control, assigning the same gate family to both players drops the fixed-state score below $1/2$. The upper comparison is due to [Naig and Fenner](https://arxiv.org/abs/2608.00930v1). The tighter variational bound uses an external certificate, as detailed below.
+It also proves membership at $\tau/16$ and the least-upper-bound property. The set $\mathrm{cptpAttainable}$ in [Channels](Cloning/Channels.lean) quantifies over all finite nonempty input spaces and all complex density matrices, with a separate local channel for every **full** challenge. Each player can process the two outputs together. The state is chosen once. The two maps act separately and preserve the referee indices.
+
+A channel is specified by the images of the matrix units. [Choi](Cloning/Choi.lean) requires positivity after extension by an identity of every finite dimension and trace preservation on every matrix. The library proves the Choi criterion and constructs a common number of Kraus operators for all four settings. A negative control proves that transposition fails the channel test.
+
+The theorem `Game.cptpScores` identifies this set of scores with the reversible model by equality of sets. The embedding uses the two responses at challenge $00$ and stays fixed for all challenges. For each player and each challenge a unitary takes the embedded basis to that channel's stacked Kraus columns. Tracing both environments gives the output state in matrix-unit coordinates. In the other direction, the private indices of the unitaries supply the Kraus labels.
+
+The theorem `certifiedGameInterval` is the corresponding result in the reversible model. The proof constructs an eight-qubit strategy for the score obtained by Xiang and Patel. It uses Patel’s permutations with the unused columns completed as in the compatibility paper. See [the comparison of sources](../PRIOR.md) for the earlier three-cycle construction attributed to skippyssk. The completed gate is a four-cycle. Its square permutes only the untested output and private bit, so using its inverse instead preserves the mixed test. The [fixed-state check](../checks/score.py) verifies this for all four projectors. As a separate control, assigning the same gate family to both players drops the fixed-state score below $1/2$. The upper comparison is due to [Naig and Fenner](https://arxiv.org/abs/2608.00930v1). The tighter variational bound uses an external certificate, as detailed below.
 
 The lemma `compression_bound` bounds a cross term between two accepting projectors. For a position at which the recipients differ, the corresponding single tests share one referee qubit. Their triple product contracts by $1/4$. The two endpoint challenges allow both positions to be used together, giving $1/16$. The proof combines all six pairs of challenges using a trace inequality that applies to mixed states.
 
@@ -45,6 +51,9 @@ Both comparison theorems depend only on the standard axioms listed above. The or
 | Module | What the kernel checks |
 | --- | --- |
 | [Game](Cloning/Game.lean) | All density matrices, local unitaries, both Bell tests and the average trace, including a proof for normalized pure states |
+| [Dilation](Cloning/Dilation.lean) | Completion of rectangular isometries, preservation of densities by embedding, and equality of attainable scores for stacked Kraus families and unitaries |
+| [Choi](Cloning/Choi.lean) | Complete positivity on finite extensions, the Choi test, trace preservation, and conversions between channels and isometric Kraus stacks |
+| [Channels](Cloning/Channels.lean) | Two local maps on arbitrary input bases, the partial trace, both Bell tests, equality of channel and reversible scores, and rejection of transposition |
 | [Circuit](Cloning/Circuit.lean) | Inverse permutations on qubit tuples, three classes on the 64 Bell contraction rows, a nonzero input amplitude vector and the row eigenvalue identity |
 | [Attainment](Cloning/Attainment.lean) | Trace-one normalization and exact attainment at the cubic score under the matrix definitions |
 | [Probability](Cloning/Probability.lean) | Orthogonality of the test projections, joint isometry, the interval $[0,1]$ for every score, and the lower bound on the supremum |
@@ -73,7 +82,7 @@ Both comparison theorems depend only on the standard axioms listed above. The or
 
 The matrix game uses complex amplitudes. Some auxiliary estimates are over real inner product spaces, obtained from complex spaces by taking the real part of the inner product.
 
-**Boundary of the formalization.** The reduction of arbitrary quantum channels to local unitaries by padding the private spaces has a written proof. The formal interval starts at the unitary model. The origin of the Pauli identities and moment estimates, the rank argument and the perturbation theorem are in the papers. The angle inequality and identification of projected unit vectors in [Fixing one player](../paper/fixed.pdf) are also supplied by the paper. The Lean proof of the vector threshold uses two nonnegative squared norms with rational coefficient $3/16$. The fixed-channel SDP, trace-norm characterization and two-way array reduction have written proofs. The cubic score theorem recomputes the Bell insertions directly on qubit tuples. The other permutation tables have separate operator interpretations in the papers.
+**Boundary of the formalization.** The origin of the Pauli identities and moment estimates, the rank argument and the perturbation theorem are in the papers. The angle inequality and identification of projected unit vectors in [Fixing one player](../paper/fixed.pdf) are also supplied by the paper. The Lean proof of the vector threshold uses two nonnegative squared norms with rational coefficient $3/16$. The fixed-channel SDP, trace-norm characterization and two-way array reduction have written proofs. The cubic score theorem recomputes the Bell insertions directly on qubit tuples. The other permutation tables have separate operator interpretations in the papers.
 
 The [Python verifier](../certificate/verify.py) checks the group-algebra expansion with exact arithmetic. Lean takes that expansion as a hypothesis and verifies its numerical consequence.
 

@@ -17,3 +17,5 @@ import Cloning.Prices
 import Cloning.BellLift
 import Cloning.Centered
 import Cloning.Profile
+
+import Cloning.Channels

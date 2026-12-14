@@ -9,7 +9,7 @@
 
 The endpoints are $0.57481515620563046788\ldots$ and $0.57508300402410648678633992625$. The gap is about $0.00026784781847602$. The upper bound improves on [Magicalliuning’s reported bound of $0.57524568562765334$](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73). Its certificate can be checked independently of that calculation. See [earlier results and replay details](PRIOR.md).
 
-[Lean 4](lean/README.md) proves that the cubic score is attained in the finite matrix game and that the unrestricted supremum in that model is at most $(11+\sqrt{65})/32$. A [comparison with the public statement](checks/compare_statement.py) proves equality of the two sets of scores. The channel dilation and the variational proof are written arguments. Lean checks the numerical implication of the new certificate under explicit hypotheses.
+[Lean 4](lean/README.md) proves that finite local channels attain the cubic score and that the unrestricted supremum is at most $(11+\sqrt{65})/32$. The [channel model](lean/Cloning/Channels.lean), reversible model and [public statement](checks/compare_statement.py) have the same sets of scores. The variational proof is a written argument. Lean checks the numerical implication of the new certificate under explicit hypotheses.
 
 ## Papers and results
 
@@ -66,11 +66,12 @@ Use `--json` for a single receipt on standard output. Progress goes to standard 
 
 ## Reproduction
 
-Run in this directory with Python 3.10 or later. The first twelve commands require only the standard library. The final three also use Clang++ with C++17 support.
+Run in this directory with Python 3.10 or later. Only the Clifford and two direct expansion checks additionally require Clang++ with C++17 support. The remaining commands use the standard library.
 
 ```sh
 python3 -IB checks/strategies.py
 python3 -IB checks/score.py
+python3 -IB checks/channels.py
 python3 -IB checks/quadratic.py
 python3 -IB checks/quadratic_cross.py
 python3 -IB checks/bell_lift.py
@@ -91,6 +92,8 @@ python3 -IB checks/direct.py
 The quadratic example uses a $500\times500$ integer Gram matrix. The two verifiers check positivity by a triangular factor and by exact leading minors in four character spaces, then test the moment equations and the objective in different coordinates. The [Bell lift check](checks/bell_lift.py) expands the inverse gates on both output bits for all 64 output sectors.
 
 The [array example](checks/array_example.py) goes from real matrices of unequal dimensions back to the original four responses, checking the endpoint penalty. The first two Schmidt verifiers reduce the coefficients by [rational elimination](checks/schmidt.py) and [orthogonal projection](checks/schmidt_cross.py). The second rejects a deliberately changed ordering of the rows. The exact data are [equal.json.gz](checks/equal.json.gz) and [spread.json.gz](checks/spread.json.gz). The centered tests add [window.json.gz](checks/window.json.gz) for the wider ratio and [dispersion.json.gz](checks/dispersion.json.gz) for the variance bound. The [second calculation](checks/centered_cross.py) rejects a shifted column and an incorrect slice order.
+
+The [channel test](checks/channels.py) compares every output entry on a mixed state with input dimensions three and two. It detects both a transposed channel index and an incorrect sum over the environments.
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 

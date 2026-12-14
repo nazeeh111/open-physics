@@ -198,3 +198,30 @@ theorem certifiedGameInterval :
 #print axioms Cloning.Profile.direction
 #print axioms Cloning.Profile.distance
 #print axioms Cloning.Profile.margins
+
+/-- Channels attain one sixteenth of the largest real cubic root in
+this game. The original upper bound applies to all channel strategies. -/
+theorem certifiedCPTPInterval :
+    ∃ t : ℝ, t^3 - 14*t^2 + 47*t - 26 = 0 ∧
+      (∀ z : ℝ, z^3 - 14*z^2 + 47*z - 26 = 0 → z ≤ t) ∧
+      t/16 ∈ Game.cptpAttainable ∧ IsLUB Game.cptpAttainable (sSup Game.cptpAttainable) ∧
+      (5 + Real.sqrt 17)/16 < t/16 ∧ t/16 ≤ sSup Game.cptpAttainable ∧
+      sSup Game.cptpAttainable ≤ (11 + Real.sqrt 65)/32 := by
+  rw [Game.cptpScores]
+  exact certifiedGameInterval
+
+#print axioms Cloning.Game.extendColumns
+#print axioms Cloning.Game.embeddedDensity
+#print axioms Cloning.Game.dilateScore
+#print axioms Cloning.Game.channelScores
+#print axioms Cloning.Game.choiCriterion
+#print axioms Cloning.Game.krausTrace
+#print axioms Cloning.Game.isometryChannel
+#print axioms Cloning.Game.stackChannel
+#print axioms Cloning.Game.testDiscard
+#print axioms Cloning.Game.receiveStack
+#print axioms Cloning.Game.cptpViaKraus
+#print axioms Cloning.Game.cptpScores
+#print axioms Cloning.Game.transposeAction
+#print axioms Cloning.Game.transposeRejected
+#print axioms certifiedCPTPInterval
