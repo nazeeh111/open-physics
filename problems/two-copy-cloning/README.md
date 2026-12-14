@@ -27,6 +27,31 @@ The referee and the two players share any state on two referee qubits and two fi
 
 The missing step is to match the upper bound and an achievable score for arbitrary coupled channels. Neither the four commutations nor the address pairing is known to hold for an optimizing sequence. In the array formulation in [Fixing one player](paper/fixed.pdf), equation (16), a proof that the cubic value is optimal requires an estimate uniform over all finite measurement triples. The dimension bound on Bob depends on the dimension on Alice’s side. Equation (14) of the compatibility paper is an equivalent operator inequality for proving the cubic value. Section 8 bounds a possible improvement by a defect measured on four vectors. There is no argument here forcing that defect to vanish. The [route log](ROUTES.md) gives a checkable obstruction to extending one part of the proof.
 
+## What can the interval decide?
+
+Run from this directory with Python 3.10 or later. A fast first check reconstructs the explicit eight-qubit strategy, verifies the two cubic quotients, brackets the root, hashes the current certificate and checks its input cost.
+
+```sh
+python3 -IB checks/interval.py --inputs-only
+```
+
+This stops before the expensive expansion. For a decision, run the full standard-library replay. Pass several thresholds together to expand the certificate only once.
+
+```sh
+python3 -IB checks/interval.py --threshold 0.5748 --threshold 23/40 --threshold 0.5751
+```
+
+| Threshold | Conclusion about the unrestricted value |
+| --- | --- |
+| 0.5748 | Strictly above, by the achievable strategy |
+| 23/40 = 0.575 | Unresolved |
+| 0.57508300402410648678633992625 | At most this value. Equality is possible on these bounds alone. |
+| 0.5751 | Strictly below, by the variational certificate |
+
+The remaining gap between the upper bound and the achievable score lies strictly between **0.00026784781847601889** and **0.00026784781847601890**. This measures the separation of the two proofs. It does not measure how far the strategy is from optimal.
+
+Use `--json` for a single receipt on standard output. Progress goes to standard error. The [worked receipt](checks/interval-example.json) includes the certificate and ledger digests, exact fractions, the upper endpoint itself and two rational queries closer than the displayed precision. [How to reproduce it](certificate/README.md#replay-the-interval-receipt)
+
 ## Reproduction
 
 Run in this directory with Python 3.10 or later. The first nine commands require only the standard library. The final three also use Clang++ with C++17 support.

@@ -34,6 +34,27 @@ The difference comes from the coordinates used to bound the residual. Applying t
 5caa6c5e221bfdf067ea7d8160006f130f3772fc2839ecf9adde68d2470bdb59  signed coefficients
 ```
 
+## Replay the interval receipt
+
+Run the following from the parent problem directory. The comparison script uses exactly the current primary proof and the explicit strategy. It exits 2 on a failed check or malformed request. A successfully checked interval can still leave a target unresolved. The test suite covers the arithmetic, receipt and failure paths. It omits the expensive expansions.
+
+```sh
+python3 -IB checks/test_interval.py
+python3 -IB checks/interval.py --json \
+  --threshold 0.5748 --threshold 23/40 \
+  --threshold 0.57508300402410648678633992625 --threshold 0.5751 \
+  --threshold 0.574815156205630467889643452329762920101257 \
+  --threshold 0.574815156205630467889643452329762920101262 \
+  > replay.json
+diff -u checks/interval-example.json replay.json
+```
+
+A single primary run on an Apple silicon Mac with CPython 3.14 used about 148 CPU seconds and 490 MiB peak resident memory before the additional fixed-vector check. Wall time depends on load. Run without `-O` because the lower-bound checks use assertions.
+
+For a rational threshold $x$ with $9\le16x\le10$, substitution into $p(t)=t^3-14t^2+47t-26$ is exact. The derivative is positive at 9 and increasing thereafter. Thus $p(16x)<0$ certifies $x<\tau/16$. The upper comparisons use the rational certificate directly. Subtracting the **upper** end of the open cubic enclosure gives the lower endpoint for the gap. The decimal display rounds the two ends outwards.
+
+The primary check compares the input cost before expanding the Gram factors. The secondary finite-rotation value in [reference.json](reference.json) is checked separately by [variational_direct.py](../checks/variational_direct.py). Run that script as described above for a second expansion. The receipt checks numerical evidence under the paper’s argument. The Lean coverage is described [separately](../lean/README.md).
+
 ## Earlier certificate for every accepted tuple
 
 Run the following here with Python 3.10 or later. The main verifier needs only the standard library.

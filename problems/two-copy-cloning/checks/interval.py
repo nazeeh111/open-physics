@@ -72,6 +72,9 @@ def calculate(inputs_only, targets):
     v = run_path(str(CERT / "variational.py"))
     # Keep the machine-readable stream separate from the two existing traces.
     with redirect_stdout(sys.stderr):
+        # Direct computational-basis replay of the 22-amplitude state, followed
+        # by the separate characteristic polynomial and root isolation.
+        run_path(str(HERE / "score.py"))["main"]()
         s["permutation_checks"]()
         lo, hi = s["bracket"]()
         if inputs_only:

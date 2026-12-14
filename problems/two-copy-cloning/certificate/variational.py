@@ -387,4 +387,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (KeyError, TypeError, ValueError, OSError, EOFError, ArithmeticError) as exc:
+        raise SystemExit(f"Certificate check failed ({type(exc).__name__}) {exc}") from exc

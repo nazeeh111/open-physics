@@ -62,6 +62,16 @@ class IntervalTests(unittest.TestCase):
             elif self.hi <= x < self.upper:
                 self.assertEqual(answer, "unresolved")
 
+    def test_published_example_is_consistent(self):
+        example = json.loads((HERE / "interval-example.json").read_text(encoding="ascii"))
+        self.assertEqual(example["certificate_sha256"], self.ref["certificate"])
+        self.assertEqual(example["ledger_sha256"], self.ref["ledger"])
+        self.assertEqual(example["input_cost"], self.ref["input_cost"])
+        targets = [Fraction(r["threshold"]) for r in example["comparisons"]]
+        expected = values["receipt"](self.lo, self.hi, self.upper, cubic, targets)
+        for key, value in expected.items():
+            self.assertEqual(example[key], value, key)
+
     def test_bad_enclosures(self):
         for a, b, u in [(self.hi,self.lo,self.upper), (self.lo,self.hi,self.lo),
                         (Fraction(1,2),self.hi,self.upper)]:
