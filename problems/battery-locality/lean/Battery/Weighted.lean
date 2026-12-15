@@ -39,8 +39,9 @@ theorem weighted (U : J → Finset ι) {k : ℝ} (hk : 1 ≤ k) (hu : ∀ j, ((U
         exact zero_le_one
     · intro a
       have he : load U S a x = (∑ j ∈ S with a ∈ U j, w j) / g := by
-        rw [load, sum_div]
-        exact sum_congr rfl fun _ h => if_pos (mem_filter.mp h).1
+        rw [load, div_eq_mul_inv, sum_mul]
+        exact sum_congr rfl fun j h => by rw [← div_eq_mul_inv, show x j = w j / g from
+          if_pos (mem_filter.mp h).1]
       rw [he, div_le_iff₀ hg, one_mul]
       exact hs a
   obtain ⟨L, hL, hnorm⟩ := exists_dual_vector'' ℝ (∑ j ∈ S, w j • X j)
@@ -57,7 +58,6 @@ theorem weighted (U : J → Finset ι) {k : ℝ} (hk : 1 ≤ k) (hu : ∀ j, ((U
     refine sum_congr rfl fun j hj => ?_
     rw [map_smul, smul_eq_mul, show x j = w j / g from if_pos hj,
       ← mul_assoc, mul_div_cancel₀ _ hg.ne']
-    rfl
   rw [heq]
   exact (mul_le_mul_of_nonneg_left
     (hr.trans (mul_le_mul_of_nonneg_left hm (factor_nonneg hk))) hg.le).trans_eq (by ring)
