@@ -41,12 +41,14 @@ theorem flag_resolution :
     rw [Flags.weight, Flags.amp, ← Finset.prod_pow, ← h.factor hs]
     exact congrArg (d M * ·) (prod_congr rfl fun j hj =>
       Real.sq_sqrt (h.label_pos j (hs hj)).le)
-  rw [he, RCLike.real_smul_eq_coe_smul (K := ℂ)]
+  rw [he]
+  exact (RCLike.real_smul_eq_coe_smul (K := ℂ) (c M) (opProd P M)).symm
 
+omit [DecidableEq J] in
 theorem absorb {M N : Finset J} (hm : M ∈ packings T U Ω) (hn : N ⊆ M) :
     opProd P M * opProd P N = opProd P M :=
   opProd_absorb (h.commutes.on_packing hm)
-    (fun j hj => h.idempotent _ ((mem_packings.mp hm).1 hj)) hn
+    (fun j hj => h.idempotent j ((mem_packings.mp hm).1 hj)) hn
 
 theorem frame (hk : 1 ≤ k) {D : E →L[ℂ] E} (hd : IsSelfAdjoint D) (hu : D * R * D = 1) :
     Flags.Frame (packings T U Ω) T U (fun j => Real.sqrt (p j)) d
@@ -68,8 +70,6 @@ theorem frame (hk : 1 ≤ k) {D : E →L[ℂ] E} (hd : IsSelfAdjoint D) (hu : D 
     rw [he]
     refine le_trans (le_of_eq ?_) (h.site i)
     exact sum_congr rfl fun j hj => Real.sq_sqrt (h.label_pos j (mem_filter.mp hj).1).le
-
-variable [Fintype ι]
 
 /-- With the selected exponential split as D R = X, evaluation is exact. -/
 theorem endpoint (S : Finset β) (Y : β → Finset ι) (V : β → Op)
@@ -114,9 +114,11 @@ theorem split_exp (H : Op) (hH : IsSelfAdjoint H) (g k : ℝ) :
       ← NormedSpace.exp_add_of_commute (Commute.refl (u • G))]
     unfold u G
     rw [← add_smul, smul_smul]
-    congr 2
-    push_cast
-    ring
+    have hscl : (↑(1 / (128 * k * g) : ℝ) : ℂ) =
+        ((↑((1 / (128 * k)) / 2 : ℝ) : ℂ) + ↑((1 / (128 * k)) / 2 : ℝ)) * ↑(g⁻¹) := by
+      push_cast
+      ring
+    exact congrArg (fun t : ℂ => NormedSpace.exp ℂ (t • H)) hscl
   have he' : D * X = 1 := by
     unfold D X
     rw [smul_neg, ← NormedSpace.exp_add_of_commute (Commute.refl (u • G)).neg_left,
@@ -171,7 +173,7 @@ theorem exact_support_bound (U : J → Finset ι) (H : J → Op)
   have hq' : 1 ≤ (q : ℝ) := by exact_mod_cast hq
   refine battery_ratio_bound hb hc' hn' hg hq' hk (hf.bound_disk S Y W hy hw') ?_ ?_
   · intro x _
-    exact Flags.real_selfAdjoint _ _ _ _ _ _ _ _ x hf.labels hf.nonnegative
+    exact Flags.real_selfAdjoint _ _ _ _ _ _ _ x hf.labels hf.nonnegative
       hf.hermitian hf.adjoint _ S Y W hw
   · have hl' : ∀ i ∈ S, ∀ j ∈ T, Disjoint (Y i) j.1 → Commute (W i) (P j) := by
       intro i hi j hj hdis

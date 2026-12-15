@@ -23,6 +23,7 @@ local notation "Mat" => Matrix α α ℂ
 
 def mean (P A : Mat) := (2 : ℂ)⁻¹ • (A + P * A * P)
 
+omit [DecidableEq α] in
 theorem mean_sa {P A : Mat} (hp : star P = P) (ha : IsSelfAdjoint A) :
     IsSelfAdjoint (mean P A) := by
   simp only [mean, isSelfAdjoint_iff, star_smul, star_inv₀, star_ofNat, star_add,

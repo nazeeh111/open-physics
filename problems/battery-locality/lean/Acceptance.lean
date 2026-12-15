@@ -17,3 +17,4 @@ import Battery
 #print axioms Battery.Qubit.restrict_total
 #print axioms Battery.Qubit.restrict_supported
 #print axioms Battery.Qubit.active_characterization
+#print axioms Battery.Qubit.extend_norm_le
