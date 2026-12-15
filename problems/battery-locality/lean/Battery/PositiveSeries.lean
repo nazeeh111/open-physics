@@ -348,21 +348,26 @@ def spectralPoint (B : R) (L : Finset ℝ) (t : ℝ) : R :=
 def threshold (B : R) (L : Finset ℝ) (s : ℝ) : R :=
   ∑ t ∈ L with s ≤ t, spectralPoint B L t
 
+theorem commute_spectralPoint {X B : R} (h : Commute X B) (L : Finset ℝ) (t : ℝ) :
+    Commute X (spectralPoint B L t) :=
+  commute_opProd (commute_factors _ _ _) fun u _ => comm_factor h t u
+
 theorem commute_threshold {X B : R} (h : Commute X B) (L : Finset ℝ) (s : ℝ) :
     Commute X (threshold B L s) :=
-  Commute.sum_right _ _ _ fun t _ =>
-    commute_opProd (commute_factors _ _ _) fun u _ => comm_factor h t u
+  Commute.sum_right _ _ _ fun t _ => commute_spectralPoint h L t
 
-theorem threshold_selfAdjoint [StarRing R] [StarModule ℝ R] {B : R}
-    (h : IsSelfAdjoint B) (L : Finset ℝ) (s : ℝ) : IsSelfAdjoint (threshold B L s) := by
-  rw [isSelfAdjoint_iff, threshold, star_sum]
-  refine sum_congr rfl fun t _ => ?_
-  change IsSelfAdjoint (spectralPoint B L t)
+theorem spectralPoint_selfAdjoint [StarRing R] [StarModule ℝ R] {B : R}
+    (h : IsSelfAdjoint B) (L : Finset ℝ) (t : ℝ) : IsSelfAdjoint (spectralPoint B L t) := by
   refine opProd_selfAdjoint (commute_factors _ _ _) fun u _ => ?_
   simp only [isSelfAdjoint_iff, lagrangeFactor, star_smul, star_trivial, star_sub, h.star_eq,
     star_one]
 
-private theorem spectralPoint_on {B Z : R} {L : Finset ℝ} {s : ℝ} (hs : s ∈ L)
+theorem threshold_selfAdjoint [StarRing R] [StarModule ℝ R] {B : R}
+    (h : IsSelfAdjoint B) (L : Finset ℝ) (s : ℝ) : IsSelfAdjoint (threshold B L s) := by
+  rw [isSelfAdjoint_iff, threshold, star_sum]
+  exact sum_congr rfl fun t _ => (spectralPoint_selfAdjoint h L t).star_eq
+
+theorem spectralPoint_on {B Z : R} {L : Finset ℝ} {s : ℝ} (hs : s ∈ L)
     (hz : B * Z = s • Z) (t : ℝ) :
     spectralPoint B L t * Z = if t = s then Z else 0 := by
   have hc := commute_factors B t (L.erase t)

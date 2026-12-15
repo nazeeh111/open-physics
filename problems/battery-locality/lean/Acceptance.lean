@@ -61,3 +61,11 @@ end Degenerate
 #print axioms Battery.Qubit.realizable
 #print axioms Battery.Qubit.pointwise
 #print axioms Battery.Qubit.order
+#print axioms Battery.Band.Levels.norm_bound
+#print axioms Battery.Greedy.weighted
+#print axioms Battery.commuting_bound
+#print axioms Battery.linear_bound
+#print axioms Battery.Qubit.comparison
+#print axioms Battery.Qubit.linear_upper
+#print axioms Battery.Qubit.one
+#print axioms Battery.Qubit.bounds
