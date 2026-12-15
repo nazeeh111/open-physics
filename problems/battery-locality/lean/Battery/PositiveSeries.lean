@@ -1042,7 +1042,8 @@ theorem cancelling_representation :
   have hh : ∀ j, IsSelfAdjoint (cancelling j) := by
     intro j
     cases j
-    · exact (IsSelfAdjoint.one (ℂ →L[ℂ] ℂ)).neg
+    · change IsSelfAdjoint (-(1 : ℂ →L[ℂ] ℂ))
+      rw [isSelfAdjoint_iff, star_neg, star_one]
     · exact IsSelfAdjoint.one (ℂ →L[ℂ] ℂ)
   have hc : LocalCommute univ overlap cancelling := by
     intro j _ l _ hd

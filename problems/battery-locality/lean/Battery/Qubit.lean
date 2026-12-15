@@ -66,7 +66,8 @@ theorem flip_twice (i : ι) : Function.Involutive (flip i (D := D)) := by
 
 theorem flip_pair (i j : ι) (x : Basis ι D) : flip i (flip j x) = flip j (flip i x) := by
   refine Prod.ext (funext fun l => ?_) rfl
-  by_cases hi : l = i <;> by_cases hj : l = j <;> simp [hi, hj]
+  simp only [flip_bit]
+  split_ifs <;> rfl
 
 theorem cut_flip {S : Finset ι} {i : ι} (hi : i ∉ S) (x : Basis ι D) :
     cut S (flip i x).1 = cut S x.1 := by
@@ -90,8 +91,7 @@ theorem ChargerOn.supported {S : Finset ι} {A : Op ι D} (h : ChargerOn S A) :
   · intro x y hxy
     rw [hm, if_neg (fun hh => hxy (hh i hi))]
   · intro x y
-    rw [hm, hm, cut_flip hi, cut_flip hi, agree_flip]
-    rfl
+    simp only [hm, cut_flip hi, agree_flip, flip_aux]
 
 theorem BatteryOn.charger [DecidableEq D] {S : Finset ι} {A : Op ι D}
     (h : BatteryOn S A) : ChargerOn S A := by

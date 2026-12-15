@@ -14,3 +14,5 @@ import Battery
 #print axioms Battery.Restriction.restrict
 #print axioms Battery.bound_from_cuts
 #print axioms Battery.Qubit.BatteryOn.commute
+#print axioms Battery.Qubit.restrict_total
+#print axioms Battery.Qubit.restrict_supported
