@@ -69,7 +69,7 @@ theorem commuting_bound (U : J → Finset ι) (S : Finset J) (H : J → Op)
 /-- Transfer a disjoint-family estimate to the whole battery with any certified
 factor for the underlying weighted packing problem. -/
 theorem transfer [Fintype J] (U : J → Finset ι) (H : J → Op)
-    (Y : β → Finset ι) (C : β → Op) {k q g : ℝ} (hq : 0 < q) (hg : 0 < g)
+    (Y : β → Finset ι) (C : β → Op) {k q g : ℝ} (hq : 0 < q)
     (hy : ∀ i, ((Y i).card : ℝ) ≤ q)
     (hh : ∀ j, IsSelfAdjoint (H j)) (hc : Positive.LocalCommute univ U H)
     (hl : ∀ i j, Disjoint (Y i) (U j) → Commute (H j) (C i))
@@ -150,7 +150,7 @@ theorem linear_bound [Fintype J] (U : J → Finset ι) (H : J → Op)
     let B := ∑ j, H j
     let X := ∑ i, C i
     ‖B * X - X * B‖ ≤ 2 * k * (q * g * ‖X‖) := by
-  refine transfer U H Y C hq hg hy hh hc hl hs ?_
+  refine transfer U H Y C hq hy hh hc hl hs ?_
   intro T b hpos hmatch S hne w hw hload
   have ho : ∀ j ∈ S, (∑ l ∈ S with ¬ Disjoint (U j) (U l), w l) ≤ k * g :=
     fun j _ => (Greedy.incidence U S w hw hload (U j)).trans
@@ -168,7 +168,7 @@ theorem fractional_bound [Fintype ι] [Fintype J] (U : J → Finset ι) (H : J �
     let X := ∑ i, C i
     ‖B * X - X * B‖ ≤ 2 * Fractional.factor k * (q * g * ‖X‖) := by
   classical
-  refine transfer U H Y C hq hg hy hh hc hl hs ?_
+  refine transfer U H Y C hq hy hh hc hl hs ?_
   intro T _ _ hmatch S hne w hw hload
   exact Fractional.weighted U hk hu T hmatch S hne w hw hg hload
 

@@ -1,2 +1,1 @@
-import Battery.Result
-import Battery.Comparison
+import Battery.CycleResult
