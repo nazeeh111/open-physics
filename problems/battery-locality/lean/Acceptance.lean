@@ -20,3 +20,7 @@ import Battery
 #print axioms Battery.Qubit.extend_norm_le
 #print axioms Battery.Qubit.uniform_bound
 #print axioms Battery.Witness.attains
+#print axioms Battery.Qubit.Attains.upper
+#print axioms Battery.Qubit.realizable
+#print axioms Battery.Qubit.pointwise
+#print axioms Battery.Qubit.order

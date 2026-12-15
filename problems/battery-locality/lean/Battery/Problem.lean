@@ -40,6 +40,7 @@ theorem load_le (U : J → Finset ι) (H : J → Native ι) (a : ι) :
   rw [sum_filter]
   exact le_csSup (Set.finite_range (load U H)).bddAbove (Set.mem_range_self a)
 
+omit [Fintype D] [DecidableEq D] in
 theorem active_size (C : β → Op ι D) (i : β) : (active (C i)).card ≤ effective C :=
   Finset.le_sup (f := fun i => (active (C i)).card) (mem_univ i)
 

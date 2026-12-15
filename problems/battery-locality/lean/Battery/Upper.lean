@@ -11,6 +11,10 @@ open scoped Matrix.L2OpNorm
 
 namespace Battery.Qubit
 
+private theorem scalar_cast {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (s : ℝ) (X : E →L[ℂ] E) : (↑s : ℂ) • X = s • X :=
+  (RCLike.real_smul_eq_coe_smul (K := ℂ) s X).symm
+
 variable {ι D J β : Type} [DecidableEq ι] [Fintype ι] [DecidableEq D] [Fintype D]
   [Nonempty D] [Fintype J] [DecidableEq J] [Fintype β]
 
@@ -50,7 +54,7 @@ theorem uniform_bound (U : J → Finset ι) (H : J → Native ι) (C : β → Op
     refine ⟨s, ?_⟩
     unfold B
     rw [hs, map_smul, map_one]
-    exact (RCLike.real_smul_eq_coe_smul (K := ℂ) s _).symm
+    exact scalar_cast s (1 : L →L[ℂ] L)
   have hc : Positive.LocalCommute univ U B := by
     intro j _ l _ hd
     exact ((hb j).charger.supported.commute (hb l) hd).map e
