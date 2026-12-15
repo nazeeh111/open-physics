@@ -43,7 +43,7 @@ theorem change_pair (p q : Edge ι) (x : Aux ι) :
 theorem change_toggle (p : Edge ι) (i : ι) (x : Aux ι) :
     change p (toggle i x) = toggle i (change p x) := by
   funext a
-  unfold change toggle
+  simp only [change, toggle]
   split_ifs <;> rfl
 
 variable [Fintype ι]
