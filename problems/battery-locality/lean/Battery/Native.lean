@@ -45,8 +45,8 @@ theorem extend_norm_le (A : Native ι) : ‖extend D A‖ ≤ ‖A‖ := by
   rw [e.symm_apply_apply] at hb
   exact hb
 
-/-- A Hermitian interaction supported on the empty set is a real scalar. -/
 omit [Fintype D] in
+/-- A Hermitian interaction supported on the empty set is a real scalar. -/
 theorem scalar_of_empty [Nonempty D] {A : Op ι D} (hA : BatteryOn ∅ A)
     (ha : IsSelfAdjoint A) : ∃ s : ℝ, A = (↑s : ℂ) • (1 : Op ι D) := by
   obtain ⟨m, hm⟩ := hA
@@ -58,12 +58,13 @@ theorem scalar_of_empty [Nonempty D] {A : Op ι D} (hA : BatteryOn ∅ A)
   have he (x y : Basis ι D) : (agreeOff ∅ x.1 y.1 ∧ x.2 = y.2) ↔ x = y := by
     constructor
     · rintro ⟨h, hu⟩
-      exact Prod.ext (funext fun i => h i (notMem_empty _)) hu
+      exact Prod.ext (funext fun i => h i (by simp)) hu
     · rintro rfl
       exact ⟨fun _ _ => rfl, rfl⟩
   have hk (x : Basis ι D) : cut ∅ x.1 = cut ∅ a.1 := by
     funext i
-    exact (notMem_empty _ i.property).elim
+    have h := i.property
+    simp at h
   refine ⟨s, ?_⟩
   ext x y
   rw [Matrix.smul_apply, smul_eq_mul, Matrix.one_apply, ← hs]

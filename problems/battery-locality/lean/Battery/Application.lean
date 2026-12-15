@@ -32,6 +32,7 @@ variable [DecidableEq J] {Ω : Finset ι} {k : ℝ} {T : Finset J} {U : J → Fi
 
 include h
 
+omit [DecidableEq J] in
 theorem flag_resolution :
     Flags.resolution (packings T U Ω) (fun j => Real.sqrt (p j)) d (opProd P) = R := by
   rw [h.expansion]
