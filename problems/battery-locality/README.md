@@ -42,7 +42,7 @@ The research question, normalization, checks and publication scope were specifie
 
 ## Formal verification
 
-[Lean 4](lean/README.md) proves the asymptotic statement for the [supremum over the specified finite instances](lean/Battery/Problem.lean). It constructs a qubit family and proves $\max\{2,\sqrt{k}\}\le F(k)\le\min\{2k,30720\sqrt{k}\}$ for every positive integer $k$. It also [checks $F(1)=2$](lean/Battery/Comparison.lean). The proof uses a dedicated site at each vertex for the lower bound and a strip argument for the small-parameter estimate. The paper gives the stronger cycle example and an alternative analytic argument. [The final Lean theorems](lean/Battery/Result.lean) use only the standard logical dependencies checked by [the audit](lean/Acceptance.lean).
+[Lean 4](lean/README.md) proves [all of Theorem 1.1](lean/Battery/CycleResult.lean) for the [supremum over the specified finite systems](lean/Battery/Problem.lean). This includes the exact one-site value, the cycle construction for both parities, Wang's weighted matching estimate and the unrestricted square-root converse. The analytic argument uses a strip estimate where the manuscript uses a logarithm integral. All 44 [audited declarations](lean/Acceptance.lean) depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Reproduce the checks
 
@@ -60,4 +60,4 @@ python3 checks/paper.py
 - The dense replay checks Mathew's $M=2,4$ matrices, the connected expansion recovered from subsystem exponentials, the compression at real and imaginary arguments, the numerator degree, and the logarithm integral in an eigenbasis. Inputs include exact cancellation, noncommuting overlaps and a three-dimensional auxiliary. Negative controls omit the nested-vector overlap or charge a shared label twice. The replay must detect each error.
 - The paper check validates the archive, compiles only the bundled source in a fresh directory with pdfLaTeX, and rejects unresolved references or box warnings. Use `--match` to compare PDF bytes on the same TeX Live 2026 setup or `--write` to rebuild. The source archive contains one top-level file with its bibliography.
 
-The finite tests exercise identities in the proof. The uniform bound follows from the derivation in the paper.
+The finite tests exercise identities in the proof. The mathematical and formal proofs establish uniformity over all finite sizes.

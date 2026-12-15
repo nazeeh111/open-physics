@@ -17,7 +17,12 @@ example : (fun k : ℕ => sSup {r | Attains k r}) =Θ[atTop] (fun k : ℕ => Rea
 example (k : ℕ) (hk : 2 ≤ k) :
     Battery.Witness.Certificate (Fin k) k 2 (Real.sqrt k) := Battery.Witness.family k hk
 
-example : F 1 = 2 := Battery.Qubit.one
+example :
+    F 1 = 2 ∧
+    (∀ k : ℕ, 2 ≤ k → max 2 (Real.sqrt ((k : ℝ) + 1)) ≤ F k ∧
+      F k ≤ min (2 * ((k : ℝ) - 1 + 1 / k)) (30720 * Real.sqrt k)) ∧
+    F =Θ[atTop] (fun k : ℕ => Real.sqrt k) :=
+  Battery.Qubit.theorem_1_1
 
 section Degenerate
 
@@ -71,3 +76,15 @@ end Degenerate
 #print axioms Battery.Qubit.linear_upper
 #print axioms Battery.Qubit.one
 #print axioms Battery.Qubit.bounds
+#print axioms Battery.Fractional.large
+#print axioms Battery.Fractional.round
+#print axioms Battery.Fractional.weighted
+#print axioms Battery.fractional_bound
+#print axioms Battery.Qubit.refined_upper
+#print axioms Battery.Cycle.bell_fixed
+#print axioms Battery.Cycle.positive_sector
+#print axioms Battery.Cycle.comm_norm
+#print axioms Battery.Cycle.active_eq
+#print axioms Battery.Cycle.family
+#print axioms Battery.Qubit.sharp_order_bounds
+#print axioms Battery.Qubit.theorem_1_1
