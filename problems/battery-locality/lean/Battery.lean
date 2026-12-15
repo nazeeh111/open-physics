@@ -1,7 +1,5 @@
-import Battery.Flags
-import Battery.PositiveExpansion
-import Battery.PositiveConnected
-import Battery.AnalyticDisk
-import Battery.AnalyticStrip
-import Battery.MomentCover
-import Battery.WitnessPauli
+import Battery.Analytic
+import Battery.PositiveSeries
+import Battery.MomentComposition
+import Battery.Disk
+import Battery.Witness

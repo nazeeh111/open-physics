@@ -1,11 +1,11 @@
 import Battery
 
 #print axioms Battery.Flags.normalized_plus
-#print axioms Battery.Flags.occupied_le
-#print axioms Battery.Positive.Small.d_antitone
-#print axioms Battery.Positive.LocalLoad.connected_bound
-#print axioms Battery.Positive.opSum_eq_positiveSum
-#print axioms Battery.Moment.contract_cover
-#print axioms Battery.OrbitBounds.paired_deriv
-#print axioms Battery.OrbitBounds.large_deriv
-#print axioms Battery.Witness.bcFlip_comm
+#print axioms Battery.Flags.Frame.bound_disk
+#print axioms Battery.Positive.positive_representation
+#print axioms Battery.Positive.positive_representation_at_time
+#print axioms Battery.Moment.compose_disk
+#print axioms Battery.battery_ratio_bound
+#print axioms Battery.Witness.family
+#print axioms Battery.Witness.singleton_family
+#print axioms Battery.Witness.lower_bound
