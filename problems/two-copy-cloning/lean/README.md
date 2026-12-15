@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 159 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 172 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -122,3 +122,7 @@ The library contains no theorem asserting the exact unrestricted optimum.
 ## Signed incidence matrices
 
 [Incidence](Cloning/Incidence.lean) checks the two-bit shifts and Walsh cancellation, selection of one table from a distribution with the specified mean and squared-norm control, and the homogeneous cubic test for a strict improvement. [Alphabet](Cloning/Alphabet.lean) proves the neighborhood growth and divisibility lemmas, the local residual estimate, the comparison of powers, the integer trit inequality and the final one-percent comparison. The Gaussian embedding, decoding as a quantum strategy, and the assembly of the estimates including the limit, rounding and spectral arguments are proved in [the paper](../paper/permutations.pdf). The finite tests in [permutations.py](../checks/permutations.py) are separate.
+
+## Single Bell failures
+
+[Localization](Cloning/Localization.lean) gives a finite Gram representation of the kernel in equation (8) of [A linear bound](../paper/failures.pdf), including repeated and zero Schmidt coordinates. It proves the bounds on the kernel, the signed comparison of two blocks, the scalar inequality paying for localization, the spectral comparisons for the cutoff, and the last numerical argument. The theorem `finalBound` assumes the transfer inequality and two analytic estimates. The theorem `quotient` verifies the conversion to the coefficient $7/4$ at the stated normalization. The matrix arguments and their connection to the game, the all-dimension construction and the result on Schmidt lists have written proofs. [The exact tests](../checks/failures.py) cover finite examples.

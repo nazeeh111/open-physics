@@ -24,3 +24,4 @@ import Cloning.FaceRoot
 import Cloning.Disk
 import Cloning.Incidence
 import Cloning.Alphabet
+import Cloning.Localization

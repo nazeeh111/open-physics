@@ -277,3 +277,16 @@ theorem certifiedAnalyticInterval :
 #print axioms Cloning.Incidence.neighborhoodWeight
 #print axioms Cloning.Incidence.trit
 #print axioms Cloning.Incidence.onePercent
+#print axioms Cloning.Localization.gram
+#print axioms Cloning.Localization.unit
+#print axioms Cloning.Localization.interval
+#print axioms Cloning.Localization.parity
+#print axioms Cloning.Localization.remainder
+#print axioms Cloning.Localization.high
+#print axioms Cloning.Localization.opposite
+#print axioms Cloning.Localization.active
+#print axioms Cloning.Localization.constants
+#print axioms Cloning.Localization.quotient
+#print axioms Cloning.Localization.twoBlocks
+#print axioms Cloning.Localization.weighted
+#print axioms Cloning.Localization.finalBound
