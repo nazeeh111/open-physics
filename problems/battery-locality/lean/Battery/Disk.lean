@@ -93,6 +93,7 @@ variable {L : Finset (Finset J)} {T₀ : Finset J} {U : J → Finset ι}
 
 include h
 
+omit [DecidableEq J] [Fintype ι] in
 theorem no_poles {z : ℂ} (hz : ‖z‖ ≤ 1) (j : J) (hj : j ∈ T₀) :
     denominator s y z j ≠ 0 := by
   obtain ⟨i, hi⟩ := h.sites j hj
@@ -126,7 +127,7 @@ theorem bound_disk (S : Finset T) (Y : T → Finset ι) (V : T → Op)
     exact Finset.not_disjoint_iff.mp (mem_filter.mp hj).2
   refine ⟨?_, ?_, ?_⟩
   · intro z hz
-    have hb := Metric.mem_closedBall_zero_iff.mp hz
+    have hb : ‖z‖ ≤ 1 := by simpa only [Metric.mem_closedBall, dist_zero_right] using hz
     apply DifferentiableAt.differentiableWithinAt
     refine DifferentiableAt.sum fun i _ => ?_
     exact part_diff L s d P D y A V i (fun j hj => h.no_poles hb j (mem_filter.mp hj).1)

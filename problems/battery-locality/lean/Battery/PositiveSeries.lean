@@ -934,10 +934,17 @@ theorem positive_representation_at_time (hk : 1 ≤ k) (hg : 0 < g)
   have hnorm : LocalLoad U' (fun j => ‖H' j‖) k := by
     refine ⟨hk, fun j => hcard j.val, fun _ => norm_nonneg _, ?_⟩
     intro i
-    unfold H' U'
-    simp_rw [norm_smul, Real.norm_eq_abs]
-    rw [← mul_sum, remove_empty_site U H i]
-    exact (mul_le_mul_of_nonneg_left (hsite i) (abs_nonneg _)).trans hq
+    have hb : ∀ j : D, ‖H' j‖ ≤ |q| * ‖H j.val‖ := by
+      intro j
+      refine (H' j).opNorm_le_bound (mul_nonneg (abs_nonneg _) (norm_nonneg _)) fun x => ?_
+      change ‖q • H j.val x‖ ≤ |q| * ‖H j.val‖ * ‖x‖
+      rw [norm_smul, Real.norm_eq_abs, mul_assoc]
+      exact mul_le_mul_of_nonneg_left ((H j.val).le_opNorm x) (abs_nonneg _)
+    calc
+      _ ≤ ∑ j : D with i ∈ U j.val, |q| * ‖H j.val‖ := sum_le_sum fun j _ => hb j
+      _ ≤ 1 := by
+        rw [← mul_sum, remove_empty_site U H i]
+        exact (mul_le_mul_of_nonneg_left (hsite i) (abs_nonneg _)).trans hq
   have hne : ∀ j : D, (U' j).Nonempty := fun j => (mem_filter.mp j.property).2
   have hh' : ∀ j : D, IsSelfAdjoint (H' j) := by
     intro j
@@ -1005,7 +1012,7 @@ theorem Z_two_disjoint :
     simp [through, separate, eq_comm]
   have h₁ : through univ separate {true} true = {true} := by
     ext j
-    simp [through, separate, eq_comm]
+    cases j <;> simp [through, separate]
   have he : (univ : Finset Bool).erase false = {true} := by ext j; cases j <;> simp
   have hd₀ : (univ : Finset Bool) \ separate false = {true} := by
     rw [separate, sdiff_singleton_eq_erase, he]
@@ -1015,29 +1022,34 @@ theorem Z_two_disjoint :
   norm_num
 
 noncomputable def cancelling (j : Bool) : ℂ →L[ℂ] ℂ :=
-  if j then (1 / 2 : ℝ) • (1 : ℂ →L[ℂ] ℂ) else -((1 / 2 : ℝ) • (1 : ℂ →L[ℂ] ℂ))
+  if j then 1 else -1
 
-/-- Opposite nonzero interactions on the same site have normalized local load
-one while their exponential is exactly the identity. -/
+/-- Opposite unit interactions on the same site have total local load two,
+while their exponential at the allowed endpoint is exactly the identity. -/
 theorem cancelling_representation :
     ∃ (T : Finset (Finset Unit × ℝ)) (P : Finset Unit × ℝ → ℂ →L[ℂ] ℂ)
       (p : Finset Unit × ℝ → ℝ) (c d : Finset (Finset Unit × ℝ) → ℝ),
       Represents {()} 1 (1 : ℂ →L[ℂ] ℂ) T Prod.fst P p c d := by
-  have hload : LocalLoad overlap (fun j => ‖cancelling j‖) 1 := by
-    refine ⟨le_rfl, fun j => ?_, fun j => norm_nonneg _, ?_⟩
-    · simp [overlap]
-    · intro i
-      cases i
-      norm_num [overlap, Fintype.sum_bool, cancelling, norm_smul]
-  have hne : ∀ j, (overlap j).Nonempty := fun j => singleton_nonempty _
+  have hcard : ∀ j, ((overlap j).card : ℝ) ≤ 1 := fun j => by simp [overlap]
+  have hsite : ∀ i, (∑ j with i ∈ overlap j, ‖cancelling j‖) ≤ 2 := by
+    intro i
+    cases i
+    norm_num [overlap, Fintype.sum_bool, cancelling]
+  have h0 : ∀ j, overlap j = ∅ → ∃ s : ℝ, cancelling j = s • (1 : ℂ →L[ℂ] ℂ) := by
+    intro j hj
+    exact ((singleton_nonempty ()).ne_empty hj).elim
   have hv : ∀ j, overlap j ⊆ {()} := fun j => Subset.refl _
   have hh : ∀ j, IsSelfAdjoint (cancelling j) := by
     intro j
-    cases j <;> simp [cancelling, isSelfAdjoint_iff]
+    cases j
+    · exact (IsSelfAdjoint.one : IsSelfAdjoint (1 : ℂ →L[ℂ] ℂ)).neg
+    · exact IsSelfAdjoint.one
   have hc : LocalCommute univ overlap cancelling := by
     intro j _ l _ hd
     exact (disjoint_left.mp hd (mem_singleton_self ()) (mem_singleton_self ())).elim
-  obtain ⟨T, P, p, c, d, hr, -⟩ := positive_representation hload hne hv hh hc
+  obtain ⟨T, P, p, c, d, hr, -⟩ :=
+    positive_representation_at_time (k := 1) (g := 2) (r := 1 / 256)
+      le_rfl (by norm_num) (by norm_num) hcard hsite h0 hv hh hc
   have hz : ∑ j, cancelling j = 0 := by simp [Fintype.sum_bool, cancelling]
   rw [hz, smul_zero, NormedSpace.exp_zero] at hr
   exact ⟨T, P, p, c, d, hr⟩

@@ -11,3 +11,4 @@ import Battery
 #print axioms Battery.Witness.lower_bound
 #print axioms Battery.Moment.growth_le_exp
 #print axioms Battery.exact_support_bound
+#print axioms Battery.Restriction.restrict
