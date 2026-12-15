@@ -1042,14 +1042,14 @@ theorem cancelling_representation :
   have hh : ∀ j, IsSelfAdjoint (cancelling j) := by
     intro j
     cases j
-    · exact (IsSelfAdjoint.one : IsSelfAdjoint (1 : ℂ →L[ℂ] ℂ)).neg
-    · exact IsSelfAdjoint.one
+    · exact (IsSelfAdjoint.one (ℂ →L[ℂ] ℂ)).neg
+    · exact IsSelfAdjoint.one (ℂ →L[ℂ] ℂ)
   have hc : LocalCommute univ overlap cancelling := by
     intro j _ l _ hd
     exact (disjoint_left.mp hd (mem_singleton_self ()) (mem_singleton_self ())).elim
   obtain ⟨T, P, p, c, d, hr, -⟩ :=
     positive_representation_at_time (k := 1) (g := 2) (r := 1 / 256)
-      le_rfl (by norm_num) (by norm_num) hcard hsite h0 hv hh hc
+      le_rfl (by norm_num) (by rw [abs_of_pos (by norm_num)]; norm_num) hcard hsite h0 hv hh hc
   have hz : ∑ j, cancelling j = 0 := by simp [Fintype.sum_bool, cancelling]
   rw [hz, smul_zero, NormedSpace.exp_zero] at hr
   exact ⟨T, P, p, c, d, hr⟩

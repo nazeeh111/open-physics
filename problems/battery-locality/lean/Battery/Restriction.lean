@@ -34,9 +34,9 @@ theorem recover (f : Finset ι → A) (S : Finset ι) :
 
 end Inversion
 
-variable [Ring A] [StarRing A]
+variable [Ring A]
 
-theorem component_sa (f : Finset ι → A) (h : ∀ S, IsSelfAdjoint (f S)) (S : Finset ι) :
+theorem component_sa [StarRing A] (f : Finset ι → A) (h : ∀ S, IsSelfAdjoint (f S)) (S : Finset ι) :
     IsSelfAdjoint (component f S) := by
   induction S using Finset.strongInductionOn with
   | _ S ih =>
@@ -65,6 +65,7 @@ def supports (Y : β → Finset ι) : Finset (Index β ι) :=
 def pieces (cut : Finset ι → β → A) (b : Index β ι) : A :=
   component (fun S => cut S b.1) b.2
 
+omit [DecidableEq ι] in
 theorem supports_card {q : ℕ} {Y : β → Finset ι} (hy : ∀ i, (Y i).card ≤ q) :
     ∀ b ∈ supports Y, b.2.card ≤ q :=
   fun b hb => (card_le_card (mem_powerset.mp (mem_sigma.mp hb).2)).trans (hy b.1)
@@ -73,8 +74,6 @@ theorem total (Y : β → Finset ι) (cut : Finset ι → β → A) :
     (∑ b ∈ supports Y, pieces cut b) = ∑ i, cut (Y i) i := by
   rw [supports, sum_sigma]
   exact sum_congr rfl fun i _ => recover (fun S => cut S i) (Y i)
-
-variable [Algebra ℂ A] [StarModule ℂ A]
 
 theorem restrict (Y : β → Finset ι) (cut : Finset ι → β → A)
     (he : ∀ S i, cut (Y i ∩ S) i = cut S i) (S : Finset ι) :

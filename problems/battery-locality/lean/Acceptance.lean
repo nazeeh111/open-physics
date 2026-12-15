@@ -12,3 +12,5 @@ import Battery
 #print axioms Battery.Moment.growth_le_exp
 #print axioms Battery.exact_support_bound
 #print axioms Battery.Restriction.restrict
+#print axioms Battery.bound_from_cuts
+#print axioms Battery.Qubit.BatteryOn.commute
