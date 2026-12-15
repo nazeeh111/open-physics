@@ -265,3 +265,15 @@ theorem certifiedAnalyticInterval :
 #print axioms Cloning.Game.Triangle.twoRegion
 #print axioms Cloning.Game.Triangle.gameTwoRegion
 #print axioms Cloning.Game.Triangle.commonExclusion
+#print axioms Cloning.Incidence.shifts
+#print axioms Cloning.Incidence.walsh
+#print axioms Cloning.Incidence.decode
+#print axioms Cloning.Incidence.meanSq
+#print axioms Cloning.Incidence.oneTable
+#print axioms Cloning.Incidence.witness
+#print axioms Cloning.Incidence.growth
+#print axioms Cloning.Incidence.propagate
+#print axioms Cloning.Incidence.marked
+#print axioms Cloning.Incidence.neighborhoodWeight
+#print axioms Cloning.Incidence.trit
+#print axioms Cloning.Incidence.onePercent

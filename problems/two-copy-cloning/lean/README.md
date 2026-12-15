@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 147 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 159 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -118,3 +118,7 @@ For [Schmidt spectra](../paper/schmidt.pdf), Lean proves the coordinate inequali
 For [polynomial matrix bounds](../paper/prices.pdf), the $500$-row Gram matrix is checked by two external programs. The Gram realization, moment hierarchy, commuting limit, operator lift and derivation of the trace norm are written proofs. Lean takes the marginal functionals, their agreement on the prescribed span and the price inequality as hypotheses. It checks the quantitative obstruction and the finite sign tables separately.
 
 The library contains no theorem asserting the exact unrestricted optimum.
+
+## Signed incidence matrices
+
+[Incidence](Cloning/Incidence.lean) checks the two-bit shifts and Walsh cancellation, selection of one table from a distribution with the specified mean and squared-norm control, and the homogeneous cubic test for a strict improvement. [Alphabet](Cloning/Alphabet.lean) proves the neighborhood growth and divisibility lemmas, the local residual estimate, the comparison of powers, the integer trit inequality and the final one-percent comparison. The Gaussian embedding, decoding as a quantum strategy, and the assembly of the estimates including the limit, rounding and spectral arguments are proved in [the paper](../paper/permutations.pdf). The finite tests in [permutations.py](../checks/permutations.py) are separate.

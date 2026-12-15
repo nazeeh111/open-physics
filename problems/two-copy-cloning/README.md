@@ -13,6 +13,8 @@ The endpoints are $0.57481515620563046788\ldots$ and $0.574950001469740082684200
 
 ## Papers and results
 
+- **[A signed incidence matrix for two-copy quantum cloning](paper/permutations.pdf)** replaces the players’ channels by four permutations followed by a fixed decoder. The score optimized over inputs is $\|M\|^2/64$ for a rectangular matrix with four signs per row and sixteen per column. Taking the supremum over sizes recovers the unrestricted value. Section 6 proves a strict loss for any fixed bound on the integer amplitudes of the input before normalization. [LaTeX](paper/permutations.tex) · [Source archive](paper/arxiv/permutations.tar.gz) · [Exact checks](checks/permutations.py) · [Lean steps](lean/Cloning/Incidence.lean) · [Integer lemmas](lean/Cloning/Alphabet.lean)
+
 - **[Three questions in the two-copy quantum cloning game](paper/faces.pdf)** determines the optimum for all distributions on at most three questions, in every common dimension $D\ge2$. For qubits and uniform sampling from $01,10,11$ the value is $(1+\cos(\pi/9))/3$. A finite strategy attains it. [Section 4](paper/faces.pdf#page=6) characterizes complex overlaps and gives a semidefinite test for lists of accepted vectors with common responses on $01,10,11$. A failure always shows up on one linear combination from each mixed list and two from the endpoint list. For all four uniform questions, a positive Gram matrix with each triple separately realizable can reach $0.577956458392241\ldots$. This equals the optimum of [Liuning Peng’s earlier scalar relaxation](https://gist.github.com/Magicalliuning/07934432379ae86d8ad68889e83bc37a/d2d8e202d38cfe2b7b247395af8b6a5ff2d32aa6), even though his test allows some signs excluded by the new criterion. Both optima exceed the upper bound on the game. [LaTeX](paper/faces.tex) · [Source archive](paper/arxiv/faces.tar.gz) · [Exact checks](checks/faces.py) · [Weighted theorem](lean/Cloning/FaceRoot.lean) · [Necessary disk inequality](lean/Cloning/Disk.lean)
 - **[Polynomial matrix bounds for two-copy quantum cloning](paper/prices.pdf)** proves that, at each fixed degree, one finite semidefinite program tests all choices of the opponent’s dimension and operators. Its limit is a commuting-operator value. We transfer the upper certificate to this model. At the threshold $0.575125$, some finite degree works uniformly. Yet on one opponent in dimension 4000 every feasible tuple contains a matrix at operator-norm distance greater than $1/69$ from the quadratic span. [LaTeX](paper/prices.tex) · [Source archive](paper/arxiv/prices.tar.gz) · [Witness](checks/quadratic.json.gz) · [Primary verification](checks/quadratic.py) · [Second verification](checks/quadratic_cross.py)
 - **[Schmidt spectra in the two-copy quantum cloning game](paper/schmidt.pdf)** gives an exact four-setting formulation with eight output labels on each side. Pool the positive Schmidt coefficients of the two mixed branches after contracting the tested Bell pairs. The score is below $0.574815$ for a ratio of largest to smallest at most $17/12$, or below $0.574625$ for equal positive entries. If each nonzero list is normalized separately before pooling, a ratio at most $13/10$ gives the first bound. This rules out two rank-one mixed branches at the cubic score. [LaTeX](paper/schmidt.tex) · [Source archive](paper/arxiv/schmidt.tar.gz) · [Rational check](checks/centered.py) · [Independent check](checks/centered_cross.py)
@@ -28,6 +30,19 @@ The endpoints are $0.57481515620563046788\ldots$ and $0.574950001469740082684200
 The referee and the two players share any state on two referee qubits and two finite player systems. The referee draws a uniform pair of bits independently of this state. Each player sees the whole pair and uses a local channel to return two qubits, with no communication. On coordinate $j$ the referee tests $R_j$ with Alice's output for a zero and Bob's for a one. Both projections onto $(|00\rangle+|11\rangle)/\sqrt{2}$ must pass. There is no restriction on the initial referee marginal.
 
 The missing step is to match the upper bound and an achievable score for arbitrary coupled channels. Neither the four commutations nor the address pairing is known to hold for an optimizing sequence. In the array formulation in [Fixing one player](paper/fixed.pdf), equation (16), a proof that the cubic value is optimal requires an estimate uniform over all finite measurement triples. The dimension bound on Bob depends on the dimension on Alice’s side. Equation (14) of the compatibility paper is an equivalent operator inequality for proving the cubic value. Section 8 bounds a possible improvement by a defect measured on four vectors. There is no argument here forcing that defect to vanish. The [route log](ROUTES.md) gives a checkable obstruction to extending one part of the proof.
+
+### An equivalent integer inequality
+
+Theorem 1.1 of [the signed matrix paper](paper/permutations.pdf) gives a specific target. For all dyadic sizes and all four choices of permutations together, prove $M^\top M\preceq 4\tau I$. A failure would give a finite strategy above the cubic score. Corollary 4.1 detects such a failure using only integer arithmetic. The matrices grow with the dimension of the strategy being approximated. Convergence by itself gives no upper bound on the size needed for a desired score.
+
+Write $\omega[K]$ for the supremum over the same permutations with input amplitudes proportional to integers of magnitude at most $K$. [Theorem 6.1](paper/permutations.pdf#page=7) gives, for $K\ge2$,
+
+```math
+\frac{1}{606208K^4}\le\omega_2-\omega[K]
+\le\frac{\omega_2}{K^2}\left(\frac{\log K}{3}+\frac{1}{\log K}\right).
+```
+
+The left inequality also holds at $K=1$. Each $\omega[K]$ still involves arbitrarily large finite permutations.
 
 ## Which spectra could approach the optimum?
 
@@ -74,6 +89,7 @@ python3 -IB checks/strategies.py
 python3 -IB checks/score.py
 python3 -IB checks/channels.py
 python3 -IB checks/faces.py
+python3 -IB checks/permutations.py
 python3 -IB checks/quadratic.py
 python3 -IB checks/quadratic_cross.py
 python3 -IB checks/bell_lift.py
@@ -96,13 +112,15 @@ The quadratic example uses a $500\times500$ integer Gram matrix. The two verifie
 
 The [array example](checks/array_example.py) goes from real matrices of unequal dimensions back to the original four responses, checking the endpoint penalty. The first two Schmidt verifiers reduce the coefficients by [rational elimination](checks/schmidt.py) and [orthogonal projection](checks/schmidt_cross.py). The second rejects a deliberately changed ordering of the rows. The exact data are [equal.json.gz](checks/equal.json.gz) and [spread.json.gz](checks/spread.json.gz). The centered tests add [window.json.gz](checks/window.json.gz) for the wider ratio and [dispersion.json.gz](checks/dispersion.json.gz) for the variance bound. The [second calculation](checks/centered_cross.py) rejects a shifted column and an incorrect slice order.
 
+The [signed matrix check](checks/permutations.py) compares twelve full Bell projections with the sparse rule, including unequal local dimensions. It checks the decoder on two explicit orthogonal maps, the obstruction to block permutations, scalar estimates in Section 6 and every one of the 4,096 cubic eigenvector equations. Giving both players the same gates breaks 480 of these equations.
+
 The [three-question check](checks/faces.py) tests sixteen choices of dimension and weights. It constructs the five Bell pairings, checks the two decoding isometries, applies encoded Bell projections, computes the score with fractions and checks rational brackets on both cubics of the paper. Gaussian integer tests in dimensions 2, 3, 4 and 7 check the phases, joint column isometry and all specified Gram blocks, including dependent lists. A signed example separates the two relaxations. A second example rules out testing a single endpoint direction at a time.
 
 The [channel test](checks/channels.py) compares every output entry on a mixed state with input dimensions three and two. It detects both a transposed channel index and an incorrect sum over the environments.
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 
@@ -110,6 +128,6 @@ Use `python3 paper/build.py compatibility accepted fixed blocks variational clif
 
 [Liuning Peng](https://gist.github.com/Magicalliuning/29210fab6a9801e6073ca78e8009239e/fe6cbe8d42b3f664302b8d4e69003bb85fac1c15) reduced the game to one real gate and one symmetric matrix. The spectral argument here starts with this reduction and gives a converse construction for the new array inequality.
 
-These are research preprints by Nazeeh Abdul-Hadi. OpenAI Codex assisted with proof development, numerical searches, software, Lean formalization and writing. Independent Codex reviews included a separate integer elimination of the signed coefficients, a direct comparison of all 526 projected input rows, a mixed-state test of the channel model and a separate construction of the three-question decoders with Householder reflections. These were AI-assisted checks. Human peer review is still needed.
+These are research preprints by Nazeeh Abdul-Hadi. OpenAI Codex assisted with proof development, numerical searches, software, Lean formalization and writing. Independent Codex reviews included a separate integer elimination of the signed coefficients, a direct comparison of all 526 projected input rows, a mixed-state test of the channel model and a separate construction of the three-question decoders with Householder reflections. Further reviews of the signed matrix argument supplied a two-address transposition, independently reconstructed the cubic input and checked the rounding argument. These were AI-assisted checks. Human peer review is still needed.
 
 [Research plan and target statement](../../RESEARCH_PLAN.md#p17) · [QIQCOP record](https://qiqc-op.com/problem/op_f92f25883c32f923/)

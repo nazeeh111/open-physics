@@ -134,3 +134,12 @@ $$
  =2\cos(\pi/3-2\alpha)+4\gamma\cos^2\alpha.
 $$
 Here the endpoint bonus uses the upper eigenvalue of the inverse two-endpoint slack matrix. Maximizing over $0\le 2\alpha\le\pi/3$ gives $2\gamma+\sqrt{(1+2\gamma)^2+3}>5.289>s$. [Proposition 4.5](paper/faces.pdf#page=9) realizes all three overlaps simultaneously. The other endpoint can have a different projection of $x+y$. Replacing both projections by the larger one loses too much.
+
+## From permutations to the unrestricted problem
+
+The [signed matrix reduction](paper/permutations.pdf) leaves two distinct obstacles.
+
+* An ordinary permutation before the fixed decoder need not preserve the address blocks used in the cubic upper bound. Conjugating the transposition $(0\ 5)$ by the decoder at size one suffices. The mixed readout projectors have a commutator with entry $1/4$. Changing the two readout bases cannot make the projectors commute. This rules out a direct use of the block theorem on those gates. It says nothing about other realizations of their scores.
+* The reduction permits rational witnesses to a strict improvement. A fixed finite rational alphabet for input amplitudes before normalization is too restrictive to give the supremum. Clear denominators and apply Theorem 6.1. For ternary inputs the parity argument also forces more than one percent zeros at any score at least $\tau/16$. The rounding bound controls the loss from the alphabet restriction as $K$ grows. We lack a corresponding dimension bound or an estimate of $\omega[K]$ sharp enough to take a limit.
+
+One earlier test lifted the endpoint identity by a permutation that fixed every encoded vector. The [current check](checks/permutations.py) uses and asserts literal identities, in agreement with the matrix definition. An independent calculation checked all 4,096 coordinates with both conventions. Changing the orientation of the mixed permutation failed 208 equations in that calculation.
