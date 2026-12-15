@@ -75,12 +75,9 @@ theorem battery_commutator_bound {H C : A} {q k : ℝ} {F : ℂ → A}
       (by linarith [Real.one_le_sqrt.mpr hk])
   refine (commutator_bound_of_disk hH hC hn hF hs (by linarith)
     (by positivity) hy1 (by positivity) hp).trans_eq ?_
-  calc
-    _ = 30720 * q * (k / Real.sqrt k) := by field_simp; ring
-    _ = _ := by
-      have hs : k / Real.sqrt k = Real.sqrt k :=
-        (div_eq_iff hsqrt.ne').mpr (by rw [← sq, Real.sq_sqrt hk0.le])
-      rw [hs]
+  field_simp
+  ring_nf
+  rw [Real.sq_sqrt hk0.le]
 
 /-- Undo the two normalizations of the generator and charger. This uses the norm
 of the whole charger and the supplied positive load `g`. -/
@@ -118,3 +115,8 @@ theorem battery_ratio_bound {H C : A} {q k g : ℝ} {F : ℂ → A}
     _ ≤ _ := (div_le_iff₀ hq0).mpr (h.trans_eq (by ring))
 
 end Battery
+
+#print axioms Battery.analytic_derivative_bound
+#print axioms Battery.commutator_bound_of_disk
+#print axioms Battery.battery_commutator_bound
+#print axioms Battery.battery_ratio_bound

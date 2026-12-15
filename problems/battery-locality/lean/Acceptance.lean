@@ -9,3 +9,4 @@ import Battery
 #print axioms Battery.Witness.family
 #print axioms Battery.Witness.singleton_family
 #print axioms Battery.Witness.lower_bound
+#print axioms Battery.Moment.growth_le_exp

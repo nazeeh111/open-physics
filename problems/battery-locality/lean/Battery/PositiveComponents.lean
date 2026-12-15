@@ -221,6 +221,7 @@ variable [Fintype J] [DecidableEq ι] {U : J → Finset ι} {B : Finset J → R}
 def allowed (U : J → Finset ι) (V : Finset ι) : Finset J :=
   univ.filter fun j => U j ⊆ V
 
+omit [DecidableEq J] in
 theorem subset_allowed :
     D ⊆ allowed U V ↔ D.biUnion U ⊆ V := by
   rw [biUnion_subset]
@@ -228,7 +229,7 @@ theorem subset_allowed :
   · exact fun h j hj => (mem_filter.mp (h hj)).2
   · exact fun h j hj => mem_filter.mpr ⟨mem_univ _, h j hj⟩
 
-omit [Fintype J] in
+omit [Fintype J] [DecidableEq J] in
 theorem label_disjoint (hne : ∀ j, (U j).Nonempty)
     (hd : Disjoint (C.biUnion U) (D.biUnion U)) : Disjoint C D := by
   refine disjoint_left.mpr fun j hj h' => ?_
@@ -300,6 +301,7 @@ def grouped (U : J → Finset ι) (B : Finset J → R) (W : Finset ι) : R :=
 /-- All nonempty subsets of a finite ambient volume. -/
 def supports (Ω : Finset ι) := Ω.powerset.filter Finset.Nonempty
 
+omit [DecidableEq ι] in
 theorem mem_supports {Ω W : Finset ι} : W ∈ supports Ω ↔ W ⊆ Ω ∧ W.Nonempty := by
   simp only [supports, mem_filter, mem_powerset]
 

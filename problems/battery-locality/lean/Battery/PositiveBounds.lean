@@ -70,8 +70,6 @@ private theorem erase_sdiff_erase_same {i : ι} {T : Finset ι} (V : Finset ι) 
   rw [← erase_sdiff_distrib, erase_eq_of_not_mem]
   exact fun h => (mem_sdiff.mp h).2 hi
 
-variable [DecidableEq J]
-
 /-- The loss in the recurrence at a single site is at most the weighted load times the
 partition function with that site deleted. -/
 private theorem Small.loss (h : Small S U a k) (V : Finset ι) (i : ι)
@@ -85,6 +83,8 @@ private theorem Small.loss (h : Small S U a k) (V : Finset ι) (i : ι)
   obtain ⟨hjs, hij, -⟩ := mem_through.mp hj
   rw [mul_assoc, ← erase_sdiff_same V hij]
   exact mul_le_mul_of_nonneg_left (hb _) (h.nonneg j hjs)
+
+variable [DecidableEq J]
 
 /-- Simultaneous induction.  Positivity at the smaller volumes permits multiplication by
 the site estimate.  Deletion of a full support follows by iterating single-site deletion. -/

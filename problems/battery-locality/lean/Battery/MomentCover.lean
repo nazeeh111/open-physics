@@ -26,7 +26,7 @@ theorem diff_prod (A : Finset α) (g : α → ℂ → ℂ)
     Differentiable ℂ (fun z => ∏ i ∈ A, g i z) := by
   classical
   induction A using Finset.induction_on with
-  | empty => simpa using (differentiable_const (𝕜 := ℂ) (E := ℂ) (1 : ℂ))
+  | empty => simp
   | @insert i A hi ih =>
     simp only [Finset.prod_insert hi]
     exact (hg i (Finset.mem_insert_self _ _)).mul (ih fun a ha =>

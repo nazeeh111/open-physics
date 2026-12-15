@@ -193,7 +193,9 @@ theorem LocalLoad.summable_norm (h : LocalLoad U (fun j => ‖H j‖) k)
   refine Summable.of_nonneg_of_le (fun n => norm_nonneg _) ?_ (geom_hasSum k).summable
   intro n
   refine le_trans (le_mul_of_one_le_right (norm_nonneg _) (one_le_weight h.kpos.le W)) ?_
-  simpa [hi] using h.norm_level_site {W} i n
+  have hsingle := h.norm_level_site {W} i n
+  simp only [sum_filter, sum_singleton, if_pos hi] at hsingle
+  exact hsingle
 
 theorem LocalLoad.hasSum_activity [CompleteSpace R]
     (h : LocalLoad U (fun j => ‖H j‖) k) {W : Finset ι} (hW : W.Nonempty) :
@@ -253,7 +255,7 @@ theorem star_wordProduct [StarRing R] (hh : ∀ j, IsSelfAdjoint (H j))
 theorem commute_wordProduct {Y : R} {n : ℕ} {w : Fin n → J}
     (hc : ∀ x, Commute Y (H (w x))) : Commute Y (wordProduct H w) := by
   induction n with
-  | zero => simpa [wordProduct] using Commute.one_right Y
+  | zero => simp [wordProduct]
   | succ n ih =>
     rw [wordProduct_succ]
     exact (hc 0).mul_right (ih (w := fun x : Fin n => w x.succ) fun x => hc _)
@@ -281,6 +283,7 @@ theorem LocalCommute.activity (hc : LocalCommute univ U H) (S : Finset (Finset �
 
 variable [DecidableEq J]
 
+omit [NormedAlgebra ℝ R] [DecidableEq J] in
 /-- Ordered expansion of a power, with no assumption of commutativity. -/
 theorem sum_wordProduct (H : J → R) (n : ℕ) :
     (∑ w : Fin n → J, wordProduct H w) = (∑ j, H j) ^ n := by
@@ -294,6 +297,7 @@ theorem sum_wordProduct (H : J → R) (n : ℕ) :
     refine sum_congr rfl fun w _ => ?_
     simp only [Fin.consEquiv_apply, wordProduct_succ, Fin.cons_zero, Fin.cons_succ]
 
+omit [Fintype J] [NormedAlgebra ℝ R] in
 private theorem masked_wordProduct (H : J → R) (S : Finset J) {n : ℕ} (w : Fin n → J) :
     wordProduct (fun j => if j ∈ S then H j else 0) w =
       if univ.image w ⊆ S then wordProduct H w else 0 := by

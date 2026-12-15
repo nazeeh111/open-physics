@@ -545,7 +545,3 @@ theorem compose_disk (S : Finset β) (Y : β → Finset α) (J : Finset ι)
 
 end
 end Battery.Moment
-
--- These two statements cover the complete disk estimate and its absolute constant.
-#print axioms Battery.Moment.compose_disk
-#print axioms Battery.Moment.growth_le_exp

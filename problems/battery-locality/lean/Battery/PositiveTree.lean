@@ -36,6 +36,7 @@ private def Reached (U : J → Finset ι) (w : L → J) (r : L) (M : Finset L) :
 
 variable [DecidableEq L] {U : J → Finset ι} {w : L → J} {r : L}
 
+omit [Fintype L] in
 private theorem reached_insert {M : Finset L} (hm : Reached U w r M)
     {x y : L} (hx : x ∈ M) (hy : y ∉ M) (hd : ¬Disjoint (U (w x)) (U (w y))) :
     Reached U w r (insert y M) := by

@@ -180,7 +180,8 @@ theorem cLocalFlip_cut (i : ι) (x : Basis ι) :
       (cut (cSupport i) (cFlip i x).1, (cFlip i x).2) := by
   apply Prod.ext
   · funext q
-    have h : q.val = .inl i := by simpa [cSupport] using q.property
+    have h : q.val = .inl i :=
+      Finset.mem_singleton.mp (show q.val ∈ ({Sum.inl i} : Finset (Site ι)) from q.property)
     simp [cLocalFlip, cut, cFlip, h]
   · rfl
 

@@ -479,6 +479,7 @@ variable {B : Type*} [Ring B] [Algebra ℂ B] [StarRing B] [StarModule ℂ B]
 def kraus (L : Finset (Finset J)) (P : Finset J → B) (D : B)
     (w : Finset J → ℂ) : B := ∑ M ∈ L, w M • (P M * D)
 
+omit [DecidableEq J] in
 theorem expand_kraus (L : Finset (Finset J)) (P : Finset J → B) (D X : B)
     (hP : ∀ M ∈ L, IsSelfAdjoint (P M)) (hD : IsSelfAdjoint D) (w : Finset J → ℂ) :
     star (kraus L P D w) * X * kraus L P D w =
