@@ -28,7 +28,7 @@ example : active (0 : Op ι D) = ∅ := by
 
 /- A term acting only on the auxiliary contributes zero sites. -/
 example (A : Op ι D) (ha : ChargerOn ∅ A) : active A = ∅ :=
-  Finset.eq_empty_of_subset_empty (active_le ha)
+  Finset.Subset.antisymm (active_le ha) (Finset.empty_subset _)
 
 /- Exact cancellation in the supplied charger forces the denominator to zero. -/
 example {J : Type} [Fintype J] (U : J → Finset ι) (H : J → Native ι) (A : Op ι D) :
