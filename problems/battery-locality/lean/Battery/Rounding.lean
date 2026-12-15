@@ -66,7 +66,7 @@ theorem neighborhood (U : J → Finset ι) (S : Finset J) {x : J → ℝ}
   have hb := Greedy.incidence V (S.erase i) x (fun j _ => hp j) hc (U i)
   simp only [he] at hb
   have hkp : 0 < k := zero_lt_one.trans_le hk
-  have hiw : 1 / k ≤ x i := (div_le_iff₀ hkp).mpr ((mul_comm _ _).symm ▸ heavy)
+  have hiw : 1 / k ≤ x i := (div_le_iff₀ hkp).mpr (by rw [mul_comm]; exact heavy)
   rw [← sum_erase_add _ x (mem_filter.mpr ⟨hi, hi'⟩), ← filter_erase]
   calc
     _ ≤ k * (1 - x i) + x i :=
