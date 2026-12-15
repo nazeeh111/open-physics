@@ -1,5 +1,5 @@
 import Battery.BandCutoff
-import Battery.Greedy
+import Battery.Weighted
 
 /-!
 # The commuting and elementary linear comparisons
@@ -66,14 +66,20 @@ theorem commuting_bound (U : J → Finset ι) (S : Finset J) (H : J → Op)
   simpa only [R, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one,
     add_sub_add_right_eq_sub] using h
 
-/-- The comparison for a general battery uses a different maximal disjoint
-family at each step, with a real weight charged to every surviving support. -/
-theorem linear_bound [Fintype J] (U : J → Finset ι) (H : J → Op)
-    (Y : β → Finset ι) (C : β → Op) {k q g : ℝ} (hk : 0 < k) (hq : 0 < q) (hg : 0 < g)
-    (hu : ∀ j, ((U j).card : ℝ) ≤ k) (hy : ∀ i, ((Y i).card : ℝ) ≤ q)
+/-- Transfer a disjoint-family estimate to the whole battery with any certified
+factor for the underlying weighted packing problem. -/
+theorem transfer [Fintype J] (U : J → Finset ι) (H : J → Op)
+    (Y : β → Finset ι) (C : β → Op) {k q g : ℝ} (hq : 0 < q) (hg : 0 < g)
+    (hy : ∀ i, ((Y i).card : ℝ) ≤ q)
     (hh : ∀ j, IsSelfAdjoint (H j)) (hc : Positive.LocalCommute univ U H)
     (hl : ∀ i j, Disjoint (Y i) (U j) → Commute (H j) (C i))
-    (hs : ∀ a, (∑ j with a ∈ U j, ‖H j‖) ≤ g) :
+    (hs : ∀ a, (∑ j with a ∈ U j, ‖H j‖) ≤ g)
+    (htransfer : ∀ (T : J → Op) (c : ℝ), 0 ≤ c →
+      (∀ M : Finset J, (M : Set J).PairwiseDisjoint U → ‖∑ j ∈ M, T j‖ ≤ c) →
+      ∀ S : Finset J, (∀ j ∈ S, (U j).Nonempty) →
+      ∀ w : J → ℝ, (∀ j ∈ S, 0 ≤ w j) →
+      (∀ a, (∑ j ∈ S with a ∈ U j, w j) ≤ g) →
+      ‖∑ j ∈ S, w j • T j‖ ≤ k * g * c) :
     let B := ∑ j, H j
     let X := ∑ i, C i
     ‖B * X - X * B‖ ≤ 2 * k * (q * g * ‖X‖) := by
@@ -111,11 +117,8 @@ theorem linear_bound [Fintype J] (U : J → Finset ι) (H : J → Op)
     intro a
     refine (sum_le_sum_of_subset_of_nonneg ?_ (fun _ _ _ => norm_nonneg _)).trans (hs a)
     exact filter_subset_filter _ (subset_univ S)
-  have ho : ∀ j ∈ S, (∑ l ∈ S with ¬ Disjoint (U j) (U l), w l) ≤ k * g :=
-    fun j _ => (Greedy.incidence U S w (fun _ _ => norm_nonneg _) hload (U j)).trans
-      (mul_le_mul_of_nonneg_right (hu j) hg.le)
-  have hest := Greedy.weighted U T (by positivity : 0 ≤ 2 * q * ‖X‖) hmatch S
-    (fun _ h => (mem_filter.mp h).2) w (fun _ _ => norm_nonneg _) (mul_pos hk hg).le ho
+  have hest := htransfer T (2 * q * ‖X‖) (by positivity) hmatch S
+    (fun _ h => (mem_filter.mp h).2) w (fun _ _ => norm_nonneg _) hload
   have he : (∑ j ∈ S, w j • T j) = B * X - X * B := by
     unfold B
     rw [sum_mul, mul_sum, ← sum_sub_distrib]
@@ -135,5 +138,38 @@ theorem linear_bound [Fintype J] (U : J → Finset ι) (H : J → Op)
       exact sub_eq_zero.mpr hcomm.eq
   rw [he] at hest
   exact hest.trans_eq (by ring)
+
+/-- The comparison for a general battery uses a different maximal disjoint
+family at each step, with a real weight charged to every surviving support. -/
+theorem linear_bound [Fintype J] (U : J → Finset ι) (H : J → Op)
+    (Y : β → Finset ι) (C : β → Op) {k q g : ℝ} (hk : 0 < k) (hq : 0 < q) (hg : 0 < g)
+    (hu : ∀ j, ((U j).card : ℝ) ≤ k) (hy : ∀ i, ((Y i).card : ℝ) ≤ q)
+    (hh : ∀ j, IsSelfAdjoint (H j)) (hc : Positive.LocalCommute univ U H)
+    (hl : ∀ i j, Disjoint (Y i) (U j) → Commute (H j) (C i))
+    (hs : ∀ a, (∑ j with a ∈ U j, ‖H j‖) ≤ g) :
+    let B := ∑ j, H j
+    let X := ∑ i, C i
+    ‖B * X - X * B‖ ≤ 2 * k * (q * g * ‖X‖) := by
+  refine transfer U H Y C hq hg hy hh hc hl hs ?_
+  intro T b hpos hmatch S hne w hw hload
+  have ho : ∀ j ∈ S, (∑ l ∈ S with ¬ Disjoint (U j) (U l), w l) ≤ k * g :=
+    fun j _ => (Greedy.incidence U S w hw hload (U j)).trans
+      (mul_le_mul_of_nonneg_right (hu j) hg.le)
+  exact Greedy.weighted U T hpos hmatch S hne w hw (mul_pos hk hg).le ho
+
+/-- Wang's refinement using the weighted fractional matching theorem. -/
+theorem fractional_bound [Fintype ι] [Fintype J] (U : J → Finset ι) (H : J → Op)
+    (Y : β → Finset ι) (C : β → Op) {k q g : ℝ} (hk : 1 ≤ k) (hq : 0 < q) (hg : 0 < g)
+    (hu : ∀ j, ((U j).card : ℝ) ≤ k) (hy : ∀ i, ((Y i).card : ℝ) ≤ q)
+    (hh : ∀ j, IsSelfAdjoint (H j)) (hc : Positive.LocalCommute univ U H)
+    (hl : ∀ i j, Disjoint (Y i) (U j) → Commute (H j) (C i))
+    (hs : ∀ a, (∑ j with a ∈ U j, ‖H j‖) ≤ g) :
+    let B := ∑ j, H j
+    let X := ∑ i, C i
+    ‖B * X - X * B‖ ≤ 2 * Fractional.factor k * (q * g * ‖X‖) := by
+  classical
+  refine transfer U H Y C hq hg hy hh hc hl hs ?_
+  intro T _ _ hmatch S hne w hw hload
+  exact Fractional.weighted U hk hu T hmatch S hne w hw hg hload
 
 end Battery

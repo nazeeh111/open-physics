@@ -23,7 +23,8 @@ theorem comparison (U : J → Finset ι) (H : J → Native ι) (C : β → Op ι
     (hk : 1 ≤ k) (hsize : ∀ j, (U j).card ≤ k)
     (hb : ∀ j, BatteryOn (U j) (extend D (H j)))
     (hh : ∀ j, IsSelfAdjoint (H j)) (hp : 0 < denominator U H C) :
-    ratio U H C ≤ 2 * k ∧ ((∀ j l, Commute (H j) (H l)) → ratio U H C ≤ 2) := by
+    ratio U H C ≤ 2 * k ∧ ratio U H C ≤ 2 * Fractional.factor k ∧
+    ((∀ j l, Commute (H j) (H l)) → ratio U H C ≤ 2) := by
   let e := Matrix.toEuclideanCLM (n := Basis ι D) (𝕜 := ℂ)
   let B := fun j => e (extend D (H j))
   let V := fun i => e (C i)
@@ -52,6 +53,11 @@ theorem comparison (U : J → Finset ι) (H : J → Native ι) (C : β → Op ι
     dsimp only [B, V] at h
     simp only [← map_sum, ← map_mul, ← map_sub, hn] at h
     exact (div_le_iff₀ hp).mpr h
+  constructor
+  · have h := fractional_bound U B Y V (Nat.one_le_cast.mpr hk) hq hg hu hy hh' hc hl hs
+    dsimp only [B, V] at h
+    simp only [← map_sum, ← map_mul, ← map_sub, hn] at h
+    exact (div_le_iff₀ hp).mpr h
   · intro hw
     have hcomm : ∀ j ∈ univ, ∀ l ∈ univ, Commute (B j) (B l) :=
       fun j _ l _ => ((hw j l).map (extend D)).map e
@@ -69,6 +75,17 @@ theorem Attains.linear {k : ℕ} {r : ℝ} (h : Attains k r) (hk : 1 ≤ k) : r 
 theorem linear_upper {k : ℕ} (hk : 1 ≤ k) : F k ≤ 2 * k := by
   obtain ⟨r, hr, _⟩ := realizable hk
   exact csSup_le (s := {x | Attains k x}) ⟨r, hr⟩ fun _ h => Attains.linear h hk
+
+theorem Attains.refined {k : ℕ} {r : ℝ} (h : Attains k r) (hk : 1 ≤ k) :
+    r ≤ 2 * Fractional.factor k := by
+  cases h with
+  | instance_of U H C hsize hb hh _ hp =>
+    exact (comparison U H C hk hsize hb hh hp).2.1
+
+theorem refined_upper {k : ℕ} (hk : 1 ≤ k) :
+    F k ≤ 2 * ((k : ℝ) - 1 + 1 / k) := by
+  obtain ⟨r, hr, _⟩ := realizable hk
+  exact csSup_le (s := {x | Attains k x}) ⟨r, hr⟩ fun _ h => Attains.refined h hk
 
 theorem one : F 1 = 2 := by
   have h : 1 ≤ (1 : ℕ) := le_rfl

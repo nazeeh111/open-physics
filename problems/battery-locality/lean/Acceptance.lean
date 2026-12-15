@@ -71,3 +71,8 @@ end Degenerate
 #print axioms Battery.Qubit.linear_upper
 #print axioms Battery.Qubit.one
 #print axioms Battery.Qubit.bounds
+#print axioms Battery.Fractional.large
+#print axioms Battery.Fractional.round
+#print axioms Battery.Fractional.weighted
+#print axioms Battery.fractional_bound
+#print axioms Battery.Qubit.refined_upper
