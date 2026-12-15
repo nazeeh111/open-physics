@@ -75,7 +75,7 @@ theorem one : F 1 = 2 := by
   exact le_antisymm (by simpa using linear_upper h) ((le_max_left _ _).trans (pointwise h).1)
 
 theorem bounds {k : ℕ} (hk : 1 ≤ k) :
-    max 2 (Real.sqrt k) ≤ F k ∧ F k ≤ min (2 * k) (30720 * Real.sqrt k) :=
+    max 2 (Real.sqrt k) ≤ F k ∧ F k ≤ min (2 * (k : ℝ)) (30720 * Real.sqrt k) :=
   ⟨(pointwise hk).1, le_min (linear_upper hk) (pointwise hk).2⟩
 
 end Battery.Qubit

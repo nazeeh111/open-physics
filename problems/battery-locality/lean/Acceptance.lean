@@ -17,6 +17,8 @@ example : (fun k : ℕ => sSup {r | Attains k r}) =Θ[atTop] (fun k : ℕ => Rea
 example (k : ℕ) (hk : 2 ≤ k) :
     Battery.Witness.Certificate (Fin k) k 2 (Real.sqrt k) := Battery.Witness.family k hk
 
+example : F 1 = 2 := Battery.Qubit.one
+
 section Degenerate
 
 variable {ι D : Type} [Fintype ι] [DecidableEq ι] [Fintype D] [DecidableEq D]
