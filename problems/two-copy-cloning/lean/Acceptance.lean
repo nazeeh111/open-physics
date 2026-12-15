@@ -290,3 +290,12 @@ theorem certifiedAnalyticInterval :
 #print axioms Cloning.Localization.twoBlocks
 #print axioms Cloning.Localization.weighted
 #print axioms Cloning.Localization.finalBound
+#print axioms Cloning.Records.charge
+#print axioms Cloning.Records.telescope
+#print axioms Cloning.Records.gentle
+#print axioms Cloning.Records.transfer
+#print axioms Cloning.Records.transferWeights
+#print axioms Cloning.Records.distant
+#print axioms Cloning.Records.flagError
+#print axioms Cloning.Records.flagGap
+#print axioms Cloning.Records.flagCost

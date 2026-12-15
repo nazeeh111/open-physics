@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 172 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 181 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -126,3 +126,7 @@ The library contains no theorem asserting the exact unrestricted optimum.
 ## Single Bell failures
 
 [Localization](Cloning/Localization.lean) gives a finite Gram representation of the kernel in equation (8) of [A linear bound](../paper/failures.pdf), including repeated and zero Schmidt coordinates. It proves the bounds on the kernel, the signed comparison of two blocks, the scalar inequality paying for localization, the spectral comparisons for the cutoff, and the last numerical argument. The theorem `finalBound` assumes the transfer inequality and two analytic estimates. The theorem `quotient` verifies the conversion to the coefficient $7/4$ at the stated normalization. The matrix arguments and their connection to the game, the all-dimension construction and the result on Schmidt lists have written proofs. [The exact tests](../checks/failures.py) cover finite examples.
+
+## Private records
+
+[Records](Cloning/Records.lean) proves the sequential disturbance inequality for a list of self-adjoint positive contractions on a real inner product space. The steps need not commute. It also checks the weighted comparisons from the two transfer equations and the least-squares obstruction for a two-entry row on a private flag. The transfer equations themselves, the derivation of the projections, both theorems and the interpretation for complex states have written proofs in [Private records near equality](../paper/records.pdf). [The tests](../checks/records.py) use finite examples.
