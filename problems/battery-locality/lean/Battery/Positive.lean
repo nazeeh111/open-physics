@@ -128,6 +128,7 @@ theorem packing_sum {A : Type*} [AddCommMonoid A] (S : Finset J) (U : J → Fins
 def Z (S : Finset J) (U : J → Finset ι) (a : J → ℝ) (V : Finset ι) : ℝ :=
   ∑ M ∈ packings S U V, ∏ j ∈ M, -a j
 
+omit [DecidableEq J] in
 theorem Z_empty (a : J → ℝ) (hne : ∀ j ∈ S, (U j).Nonempty) : Z S U a ∅ = 1 := by
   simp [Z, packings_empty hne]
 

@@ -67,6 +67,7 @@ theorem c_recurrence (S : Finset I) (A : I → Finset ι) (a : I → ℝ)
   refine sum_congr rfl fun t _ => ?_
   rw [mul_assoc, Finset.sdiff_sdiff_left', inter_comm, ← Finset.sdiff_sdiff_left']
 
+omit [DecidableEq I] in
 theorem c_insert [DecidableEq J] (S : Finset I) (A : I → Finset ι) (a : I → ℝ)
     (V : Finset ι) (U : J → Finset ι) (b : J → ℝ) {M : Finset J} {j : J} (hj : j ∉ M) :
     c S A a V U b (insert j M) = b j * c S A a (V \ U j) U b M := by
@@ -81,6 +82,7 @@ def positiveSum (S : Finset I) (A : I → Finset ι) (a : I → ℝ)
     (T : Finset J) (U : J → Finset ι) (b : J → ℝ) (X : J → R) (V : Finset ι) : R :=
   ∑ M ∈ packings T U V, c S A a V U b M • opProd X M
 
+omit [DecidableEq ι] in
 theorem LocalCommute.resolved (h : LocalCommute T U X)
     (hs : ∀ j ∈ T, U j = A (π j)) (S : Finset I) (a : I → ℝ) (b : J → ℝ) :
     LocalCommute S A (Positive.resolved T π a b X) := by

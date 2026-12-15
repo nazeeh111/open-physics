@@ -1,6 +1,6 @@
 # Square-root battery locality in quantum charging bounds
 
-[Paper (PDF)](paper/locality.pdf) · [LaTeX](paper/locality.tex) · [Source bundle](paper/arxiv/locality.tar.gz) · [Reproduction](#reproduce-the-checks) · [Prior work](PRIOR.md)
+[Paper (PDF)](paper/locality.pdf) · [LaTeX](paper/locality.tex) · [Source bundle](paper/arxiv/locality.tar.gz) · [Lean proof](lean/README.md) · [Reproduction](#reproduce-the-checks) · [Prior work](PRIOR.md)
 
 **The preprint proves $F(k)=\Theta(\sqrt{k})$.** The lower bound is realized by finite qubit systems. The converse is uniform in both system sizes, the number of interaction terms, and the effective charging locality $q$.
 
@@ -39,6 +39,10 @@ A triangle inequality on individual charging terms can replace $\|C\|$ by the mu
 [Tomotaka Kuwahara](https://arxiv.org/abs/1509.00521) proved the $6k$ estimate. [Ximing Wang](https://github.com/vexpaer/justsomepaper/blob/96660ab7ce6bb0fe7b3a596ee1e30bcb54357fb9/papers/po4-battery-locality-partial-bounds/PO4_Battery_Locality_Manuscript.md) obtained $2(k-1+1/k)$ and matching orders for restricted classes. The preprint supplies the unrestricted converse. The initial connected expansion has precedents in quantum statistical mechanics, detailed in [the source review](PRIOR.md).
 
 The research question, normalization, checks and publication scope were specified by Nazeeh Abdul-Hadi. OpenAI Codex developed the unrestricted argument, prepared the manuscript and verification material, and ran separate fresh-context mathematical checks. One fresh reader also suggested the cycle assignment for the odd case. These checks do not constitute outside peer review.
+
+## Formal verification
+
+[Lean 4](lean/README.md) proves the asymptotic statement for the [supremum over the specified finite instances](lean/Battery/Problem.lean). It constructs a qubit family and proves $\max\{2,\sqrt{k}\}\le F(k)\le30720\sqrt{k}$ for every positive integer $k$. The proof uses a dedicated site at each vertex for the lower bound and a strip argument for the small-parameter estimate. The paper gives the stronger cycle example and an alternative analytic argument. [The final Lean theorems](lean/Battery/Result.lean) use only the standard logical dependencies checked by [the audit](lean/Acceptance.lean).
 
 ## Reproduce the checks
 

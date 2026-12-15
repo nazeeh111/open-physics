@@ -35,9 +35,17 @@ jobs:
           mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' Battery/*.lean | sort -u)
           lake exe cache get "${modules[@]}"
       - name: Build the proof modules
-        run: lake build Battery
+        run: |
+          set -euo pipefail
+          result=0
+          lake build Battery 2>&1 | tee "$RUNNER_TEMP/build.txt" || result=$?
+          python3 report.py "$RUNNER_TEMP/build.txt"
+          exit "$result"
       - name: Check the downstream statements and axiom report
         run: |
           set -euo pipefail
-          lake env lean -DwarningAsError=true Acceptance.lean | tee "$RUNNER_TEMP/axioms.txt"
+          result=0
+          lake env lean -DwarningAsError=true Acceptance.lean 2>&1 | tee "$RUNNER_TEMP/axioms.txt" || result=$?
+          python3 report.py "$RUNNER_TEMP/axioms.txt"
+          if [ "$result" -ne 0 ]; then exit "$result"; fi
           if grep -E 'sorryAx|ofReduceBool|ofReduceNat' "$RUNNER_TEMP/axioms.txt"; then exit 1; fi
