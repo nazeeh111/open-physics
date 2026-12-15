@@ -3,3 +3,4 @@ import Battery.PositiveSeries
 import Battery.MomentComposition
 import Battery.Disk
 import Battery.Witness
+import Battery.Application

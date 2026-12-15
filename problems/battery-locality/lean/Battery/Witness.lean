@@ -189,11 +189,17 @@ theorem family (n : ℕ) (hn : 2 ≤ n) : Certificate (Fin n) n 2 (Real.sqrt n) 
   apply assemble (Fintype.card_fin n) strength_two denominator_pos
   rw [ratio_sqrt, Fintype.card_fin]
 
+private theorem singleton_cert [Unique ι] : Certificate ι 1 1 2 := by
+  have hd : denominator ι = 1 := by
+    rw [denominator, effective_one, strength_one, HC_norm, Fintype.card_unique]
+    simp only [Nat.cast_one, Real.sqrt_one, one_mul]
+  apply assemble Fintype.card_unique strength_one
+  · rw [hd]
+    exact zero_lt_one
+  · rw [ratio, comm_norm, hd, Fintype.card_unique, Nat.cast_one, mul_one, div_one]
+
 /-- With one qubit there are no pair sites and the local strength is one. -/
-theorem singleton_family : Certificate (Fin 1) 1 1 2 := by
-  apply assemble (Fintype.card_fin 1) strength_one
-  · norm_num [denominator, effective_one, strength_one, HC_norm]
-  · norm_num [ratio, comm_norm, denominator, effective_one, strength_one, HC_norm]
+theorem singleton_family : Certificate (Fin 1) 1 1 2 := singleton_cert
 
 /-- The normalized ratio of the explicit family dominates `√n` at every
 positive locality, including the exceptional single-qubit case. -/
@@ -201,7 +207,9 @@ theorem lower_bound (n : ℕ) (hn : 0 < n) :
     0 < denominator (Fin n) ∧ Real.sqrt n ≤ ratio (Fin n) := by
   rcases eq_or_lt_of_le (Nat.succ_le_of_lt hn) with h | h
   · subst n
-    exact ⟨singleton_family.positive, by norm_num [singleton_family.power_ratio]⟩
+    refine ⟨singleton_family.positive, ?_⟩
+    rw [singleton_family.power_ratio, Nat.cast_one, Real.sqrt_one]
+    exact one_le_two
   · have cert := family n (Nat.succ_le_of_lt h)
     exact ⟨cert.positive, cert.power_ratio.ge⟩
 

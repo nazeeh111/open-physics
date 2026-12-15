@@ -76,14 +76,16 @@ theorem subsetSum_eq_opSum (hne : ∀ j, (U j).Nonempty) (h0 : B ∅ = 1)
         intro j hj
         obtain ⟨u, hu⟩ := hne j
         exact not_mem_empty u ((mem_filter.mp hj).2 hu)
-      rw [opSum_empty _ (fun W hW => (mem_supports.mp hW).2)]
+      rw [opSum_empty (S := supports Ω) (U := id) Y (fun W hW => (mem_supports.mp hW).2)]
       simp [F, subsetSum, he, h0]
     · rw [recF V hv i, hc.opSum_recurrence V i, ih _ (erase_ssubset hi)
         ((erase_subset _ _).trans hv)]
       congr 1
       refine sum_congr rfl fun W hW => ?_
       obtain ⟨hΩ, -, hwv⟩ := mem_through.mp hW
-      rw [hy W hΩ, ih _ (sdiff_ssubset hwv (mem_supports.mp hΩ).2) (sdiff_subset.trans hv)]
+      rw [hy W hΩ]
+      exact congrArg (fun X : R => Y W * X)
+        (ih (V \ W) (sdiff_ssubset hwv (mem_supports.mp hΩ).2) (sdiff_subset.trans hv))
 
 end Battery.Positive
 
@@ -98,10 +100,12 @@ namespace Battery.Positive
 variable {ι J R : Type*} [NormedRing R] {H : J → R} [Fintype J] [DecidableEq ι]
   {U : J → Finset ι} [NormedAlgebra ℝ R] [DecidableEq J]
 
+omit [Fintype J] in
 theorem labels_biUnion {L : Type*} [Fintype L] (U : J → Finset ι) (w : L → J) :
     (labels w).biUnion U = wordSupport U w := by
   exact Finset.image_biUnion
 
+omit [Fintype J] in
 private theorem labels_reverse {n : ℕ} (w : Fin n → J) :
     labels (w ∘ Fin.rev) = labels w := by
   ext j
@@ -174,6 +178,7 @@ theorem exactValue_mul (hne : ∀ j, (U j).Nonempty) (hc : LocalCommute univ U H
   · exact fun _ h => mem_biUnion.mpr ⟨j, he hj, h⟩
   · exact fun _ h => mem_biUnion.mpr ⟨l, hf hl, h⟩
 
+omit [CompleteSpace R] in
 private theorem grouped_term (h : ∀ j, (U j).Nonempty) (H : J → R) (k : ℝ)
     (W : Finset ι) (n : ℕ) :
     (∑ C ∈ (univ : Finset J).powerset with Joined U C ∧ C.biUnion U = W,
@@ -373,7 +378,7 @@ private theorem spectralPoint_on {B Z : R} {L : Finset ℝ} {s : ℝ} (hs : s �
       have hne : s - u ≠ 0 := sub_ne_zero.mpr (mem_erase.mp hu).1.symm
       rw [lagrangeFactor, smul_mul_assoc, sub_mul, hz, smul_mul_assoc, one_mul,
         ← sub_smul, smul_smul, inv_mul_cancel₀ hne, one_smul]
-  · have hm : s ∈ L.erase t := mem_erase.mpr ⟨ht.symm, hs⟩
+  · have hm : s ∈ L.erase t := mem_erase.mpr ⟨Ne.symm ht, hs⟩
     rw [if_neg ht, ← noncommProd_erase_mul _ hm _ hc, mul_assoc, lagrangeFactor,
       smul_mul_assoc, sub_mul, hz, smul_mul_assoc, one_mul, sub_self, smul_zero, mul_zero]
 
@@ -669,10 +674,15 @@ def intervalVector (L : Finset ℝ) (t : ℝ) : EuclideanSpace ℂ L :=
 theorem interval_inner {L : Finset ℝ} {t s : ℝ} (hL : ∀ x ∈ L, 0 < x)
     (ht : t ∈ L) (hle : t ≤ s) :
     ⟪intervalVector L t, intervalVector L s⟫_ℂ = (Real.sqrt (t / s) : ℂ) := by
-  rw [PiLp.inner_apply, ← interval_dot hL ht hle, Complex.ofReal_sum, ← sum_coe_sort]
-  refine sum_congr rfl fun x _ => ?_
-  change ⟪(intervalEntry L t x : ℂ), (intervalEntry L s x : ℂ)⟫_ℂ = _
-  rw [RCLike.inner_apply', Complex.conj_ofReal, Complex.ofReal_mul]
+  rw [PiLp.inner_apply]
+  calc
+    _ = ∑ x : ↥L, ((intervalEntry L t x.val * intervalEntry L s x.val : ℝ) : ℂ) := by
+      refine Finset.sum_congr (M := ℂ) rfl fun x _ => ?_
+      change ⟪(intervalEntry L t x.val : ℂ), (intervalEntry L s x.val : ℂ)⟫_ℂ = _
+      rw [RCLike.inner_apply', Complex.conj_ofReal, Complex.ofReal_mul]
+    _ = ∑ x ∈ L, ((intervalEntry L t x * intervalEntry L s x : ℝ) : ℂ) :=
+      Finset.sum_coe_sort L (fun x => ((intervalEntry L t x * intervalEntry L s x : ℝ) : ℂ))
+    _ = _ := by rw [← Complex.ofReal_sum, interval_dot hL ht hle]
 
 theorem norm_intervalVector {L : Finset ℝ} {t : ℝ} (hL : ∀ x ∈ L, 0 < x)
     (ht : t ∈ L) : ‖intervalVector L t‖ = 1 := by
@@ -878,6 +888,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
   [FiniteDimensional ℂ E] [CompleteSpace E]
   [Fintype J] [DecidableEq J] {H : J → E →L[ℂ] E}
 
+omit [DecidableEq ι] [FiniteDimensional ℂ E] [CompleteSpace E] [DecidableEq J] in
 private theorem empty_sum_scalar
     (h0 : ∀ j, U j = ∅ → ∃ s : ℝ, H j = s • (1 : E →L[ℂ] E)) :
     ∃ s : ℝ, (∑ j with ¬(U j).Nonempty, H j) = s • (1 : E →L[ℂ] E) := by
@@ -887,6 +898,7 @@ private theorem empty_sum_scalar
   · exact ⟨0, (zero_smul _ _).symm⟩
   · exact fun j hj => h0 j (not_nonempty_iff_eq_empty.mp (mem_filter.mp hj).2)
 
+omit [FiniteDimensional ℂ E] [CompleteSpace E] [DecidableEq J] in
 private theorem remove_empty_site (U : J → Finset ι) (H : J → E →L[ℂ] E) (i : ι) :
     (∑ j : ↥(univ.filter fun j => (U j).Nonempty) with i ∈ U j.val, ‖H j.val‖) =
       ∑ j with i ∈ U j, ‖H j‖ := by

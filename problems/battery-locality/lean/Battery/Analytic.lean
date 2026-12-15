@@ -115,8 +115,3 @@ theorem battery_ratio_bound {H C : A} {q k g : ℝ} {F : ℂ → A}
     _ ≤ _ := (div_le_iff₀ hq0).mpr (h.trans_eq (by ring))
 
 end Battery
-
-#print axioms Battery.analytic_derivative_bound
-#print axioms Battery.commutator_bound_of_disk
-#print axioms Battery.battery_commutator_bound
-#print axioms Battery.battery_ratio_bound

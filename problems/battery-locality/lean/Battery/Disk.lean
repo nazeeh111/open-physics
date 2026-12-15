@@ -1,6 +1,7 @@
 import Battery.Degree
 import Battery.MomentComposition
 import Battery.Analytic
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-! The operator compression supplies the analytic input to the two-regime estimate. -/
 noncomputable section
@@ -8,7 +9,7 @@ open Finset
 namespace Battery.Flags
 
 variable {J T ι E : Type*} [DecidableEq J] [DecidableEq ι] [Fintype ι]
-    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 local notation "Op" => (E →L[ℂ] E)
 
 lemma analytic_entry (s : J → ℝ) (y : ℝ) (M N A : Finset J)
@@ -68,6 +69,8 @@ lemma part_diff (L : Finset (Finset J)) (s : J → ℝ) (d : Finset J → ℝ)
   refine DifferentiableAt.sum fun N hN => ?_
   exact ((analytic_entry s y M N (A i) hn).const_mul _).smul (differentiableAt_const _)
 
+variable [CompleteSpace E]
+
 structure Frame (L : Finset (Finset J)) (T₀ : Finset J)
     (U : J → Finset ι) (s : J → ℝ) (d : Finset J → ℝ)
     (P : Finset J → Op) (D : Op) (y : ℝ) : Prop where
@@ -85,7 +88,7 @@ structure Frame (L : Finset (Finset J)) (T₀ : Finset J)
 
 namespace Frame
 variable {L : Finset (Finset J)} {T₀ : Finset J} {U : J → Finset ι}
-    {s : J → ℝ} {d : Finset J → ℝ} {P : Finset J → Op} {D : Op} {y : ℝ}
+    {s : J → ℝ} {d : Finset J → ℝ} {P : Finset J → E →L[ℂ] E} {D : E →L[ℂ] E} {y : ℝ}
     (h : Frame L T₀ U s d P D y)
 
 include h

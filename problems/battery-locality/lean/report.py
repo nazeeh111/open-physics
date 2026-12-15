@@ -8,7 +8,6 @@ def show(kind, name, line, msg):
     data = msg.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
     print(f"::{kind} file=problems/battery-locality/lean/{name},line={line}::{data}")
 
-root = Path("Battery")
 groups = collections.defaultdict(list)
 where = {}
 accept = []
@@ -29,6 +28,14 @@ for raw in output.splitlines():
 for name, lines in groups.items():
     msg = "\n".join(lines)
     kind = "error" if "error:" in msg else "warning"
-    show(kind, name, where[name], msg[:24000])
+    # A single annotation displays only the first 4 KiB on GitHub.
+    chunk = []
+    for line in lines:
+        if chunk and len(("\n".join(chunk + [line])).encode()) > 3650:
+            show(kind, name, where[name], "\n".join(chunk))
+            chunk = []
+        chunk.append(line)
+    if chunk:
+        show(kind, name, where[name], "\n".join(chunk))
 if accept:
     show("notice", "Acceptance.lean", 1, "\n".join(accept))
