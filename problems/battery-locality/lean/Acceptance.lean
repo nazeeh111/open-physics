@@ -19,3 +19,4 @@ import Battery
 #print axioms Battery.Qubit.active_characterization
 #print axioms Battery.Qubit.extend_norm_le
 #print axioms Battery.Qubit.uniform_bound
+#print axioms Battery.Witness.attains

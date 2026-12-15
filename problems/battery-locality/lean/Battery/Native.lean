@@ -63,8 +63,8 @@ theorem scalar_of_empty [Nonempty D] {A : Op ι D} (hA : BatteryOn ∅ A)
       exact ⟨fun _ _ => rfl, rfl⟩
   have hk (x : Basis ι D) : cut ∅ x.1 = cut ∅ a.1 := by
     funext i
-    have h := i.property
-    simp at h
+    have hempty (j : ι) : j ∉ (∅ : Finset ι) := by simp
+    exact (hempty i.val i.property).elim
   refine ⟨s, ?_⟩
   ext x y
   rw [Matrix.smul_apply, smul_eq_mul, Matrix.one_apply, ← hs]

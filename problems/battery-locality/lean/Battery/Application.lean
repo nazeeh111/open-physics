@@ -51,6 +51,7 @@ theorem absorb {M N : Finset J} (hm : M ∈ packings T U Ω) (hn : N ⊆ M) :
   opProd_absorb (h.commutes.on_packing hm)
     (fun j hj => h.idempotent j ((mem_packings.mp hm).1 hj)) hn
 
+omit [DecidableEq J] in
 theorem frame (hk : 1 ≤ k) {D : E →L[ℂ] E} (hd : IsSelfAdjoint D) (hu : D * R * D = 1) :
     Flags.Frame (packings T U Ω) T U (fun j => Real.sqrt (p j)) d
       (opProd P) D (1 / (2 * Real.sqrt k)) := by
