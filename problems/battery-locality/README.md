@@ -46,16 +46,18 @@ The research question, normalization, checks and publication scope were specifie
 
 ## Reproduce the checks
 
-Run from this folder with Python 3.11 or later. The exact Pauli check uses only the standard library. The dense replay requires NumPy.
+Run from this folder with Python 3.11 or later. The two exact checks use only the standard library. The dense replay requires NumPy.
 
 ```sh
+python3 -O checks/reference.py
 python3 -O checks/stars.py
 python3 -O checks/replay.py
 python3 checks/paper.py
 ```
 
-- The exact replay checks the pairwise Pauli relations and support counts through $M=65$ and every perfect matching of the stated form at even sizes in that range.
-- The dense replay checks Mathew's $M=2,4$ matrices, the connected expansion recovered from subsystem exponentials, the compression at real and imaginary arguments, the numerator degree, and the logarithm integral in an eigenbasis. Inputs include exact cancellation, noncommuting overlaps and a three-dimensional auxiliary. Omitting the nested-vector overlap must change the answer on nondegenerate test cases.
+- The reference check tests the spectral sign average and the weighted matching decomposition with rational arithmetic, including repeated labels and exact endpoints.
+- The exact Pauli replay checks the pairwise Pauli relations and support counts through $M=65$ and every perfect matching of the stated form at even sizes in that range.
+- The dense replay checks Mathew's $M=2,4$ matrices, the connected expansion recovered from subsystem exponentials, the compression at real and imaginary arguments, the numerator degree, and the logarithm integral in an eigenbasis. Inputs include exact cancellation, noncommuting overlaps and a three-dimensional auxiliary. Negative controls omit the nested-vector overlap or charge a shared label twice. The replay must detect each error.
 - The paper check validates the archive, compiles only the bundled source in a fresh directory with pdfLaTeX, and rejects unresolved references or box warnings. Use `--match` to compare PDF bytes on the same TeX Live 2026 setup or `--write` to rebuild. The source archive contains one top-level file with its bibliography.
 
 The finite tests exercise identities in the proof. The uniform bound follows from the derivation in the paper.

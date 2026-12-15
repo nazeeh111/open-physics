@@ -173,7 +173,7 @@ def flags(n, supports, q, adim, *, cancel=False):
     close(sum(w.conj().T@w for w in blocks), np.eye(len(C)), 'isometry')
     hit = {s: [j for j, (u, *_rest) in enumerate(labels) if u & s] for s in components}
     # Compute the full compression by pairs, without the triangular selection shortcut.
-    def evaluate(z, normalized=True, omit_gram=False):
+    def evaluate(z, normalized=True, omit_gram=False, weights=None):
         matrices = []
         for _, _, p, _ in labels:
             ratio = sqrt(p)/(2*y)
@@ -182,6 +182,8 @@ def flags(n, supports, q, adim, *, cancel=False):
             matrices.append(mat/(1+v*u) if normalized else mat)
         result = np.zeros_like(C)
         for s, c in components.items():
+            if weights is not None:
+                c = weights[s]*c
             touched = sum(1<<j for j in hit[s])
             for l, (left, *_) in enumerate(masks):
                 for r, (right, *_) in enumerate(masks):
@@ -201,6 +203,23 @@ def flags(n, supports, q, adim, *, cancel=False):
         f = evaluate(x)
         check(norm(f) <= 1+EPS, 'real contraction')
         close(f.conj().T, f, 'real Hermitian')
+    # A label touching several sites of one exact component contributes once.
+    # Check the cleared compression in both directions away from the diameter.
+    for z in [.3+.6j, -.8+.1j, 1j]:
+        m = [1+p*(y*y+z*z)/(4*y*y) for _, _, p, _ in labels]
+        for i in range(n):
+            local_ids = [j for j, (u, *_) in enumerate(labels) if (u >> i) & 1]
+            check(sum(abs(m[j]-1) for j in local_ids) <= 5/16+EPS, 'load')
+            check(sum(abs(1/m[j]-1) for j in local_ids) <= 5/11+EPS, 'inverse load')
+        once = {s: prod(m[j] for j in hit[s]) for s in components}
+        inverse = {s: 1/mult for s, mult in once.items()}
+        close(evaluate(z, False), evaluate(z, weights=once), 'clearing')
+        close(evaluate(z), evaluate(z, False, weights=inverse), 'restoring')
+        if any((u & s).bit_count() > 1 for u, *_ in labels for s in components):
+            repeated = {s: prod(m[j]**((labels[j][0] & s).bit_count()) for j in hit[s])
+                        for s in components}
+            check(norm(evaluate(z, weights=repeated)-evaluate(z, False)) > 1e-8,
+                  'repeated-hit negative control')
     # DFT over enough roots to detect all higher-degree coefficients.
     m = max(2*q+3, 2*len(labels)+1)
     coeff = np.fft.fft([evaluate(np.exp(2j*np.pi*l/m), False)
@@ -219,7 +238,8 @@ def flags(n, supports, q, adim, *, cancel=False):
 
 
 def moments():
-    # Quadrature checks the orientation and repeated-hit rule of the density.
+    # Independent circle representation of f -> m*f(1)+(1-m)*f(0).
+    # The manuscript proves its norm estimate by Schwarz's lemma.
     z = np.exp(2j*np.pi*np.arange(8192)/8192)
     for m in [1, .97+.05j, 1-.02j, .55, 1.25+.1j]:
         if m == 1:
