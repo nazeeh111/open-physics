@@ -100,7 +100,6 @@ theorem linear_bound [Fintype J] (U : J → Finset ι) (H : J → Op)
       intro j hj l hL
       by_cases h : j = l
       · rw [h]
-        exact Commute.refl _
       · exact ((hc j (mem_univ _) l (mem_univ _) (hm hj hL h)).smul_left _).smul_right _
     have hb := commuting_bound U M A Y C hq zero_lt_one hy ha hp
       (fun i j hi => (hl i j hi).smul_left _) (Greedy.unit_load U (fun j => ‖A j‖) hn hm)
@@ -132,7 +131,7 @@ theorem linear_bound [Fintype J] (U : J → Finset ι) (H : J → Op)
       have hem : U j = ∅ := not_nonempty_iff_eq_empty.mp fun hn' =>
         hj (mem_filter.mpr ⟨mem_univ _, hn'⟩)
       have hcomm : Commute (H j) X :=
-        Commute.sum_right _ _ _ fun i _ => hl i j (by rw [hem]; exact disjoint_empty_right)
+        Commute.sum_right _ _ _ fun i _ => hl i j (by rw [hem]; exact disjoint_empty_right _)
       exact sub_eq_zero.mpr hcomm.eq
   rw [he] at hest
   exact hest.trans_eq (by ring)
