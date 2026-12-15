@@ -96,7 +96,7 @@ I(Q_A:Q_B)+I(R_A:R_B)
 
 **Result folder:** [`problems/battery-locality`](problems/battery-locality/README.md).
 
-**Status, 14 December 2026.** [Theorem 1.1](problems/battery-locality/paper/locality.pdf#page=2) proves $F(k)=\Theta(\sqrt{k})$. The preprint gives $F(1)=2$ and $\max\{2,\sqrt{k+1}\}\le F(k)\le\min\{2(k-1+1/k),30720\sqrt k\}$ for $k\ge2$. Mathew gave the matching order from below. Wang proved restricted square-root results and the sharper linear estimate. The unrestricted upper bound here uses an expansion of the battery exponential and an analytic compression. The best coefficient is open. [Prior work](problems/battery-locality/PRIOR.md) · [Checks](problems/battery-locality/README.md#reproduce-the-checks).
+**Status, 15 December 2026.** [Theorem 1.1](problems/battery-locality/paper/locality.pdf#page=2) proves $F(k)=\Theta(\sqrt{k})$. The preprint gives $F(1)=2$ and $\max\{2,\sqrt{k+1}\}\le F(k)\le\min\{2(k-1+1/k),30720\sqrt k\}$ for $k\ge2$. Mathew gave the matching order from below. Wang proved restricted square-root results and the sharper linear estimate. The unrestricted upper bound here uses an expansion of the battery exponential and an analytic compression. [Lean 4](problems/battery-locality/lean/README.md) verifies the asymptotic theorem for the supremum and the exact one-site value. The best coefficient is open. [Prior work](problems/battery-locality/PRIOR.md) · [Checks](problems/battery-locality/README.md#reproduce-the-checks).
 
 **Question.** Determine the asymptotically sharp growth of
 
