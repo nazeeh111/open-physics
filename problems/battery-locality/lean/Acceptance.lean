@@ -16,3 +16,4 @@ import Battery
 #print axioms Battery.Qubit.BatteryOn.commute
 #print axioms Battery.Qubit.restrict_total
 #print axioms Battery.Qubit.restrict_supported
+#print axioms Battery.Qubit.active_characterization

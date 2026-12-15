@@ -26,7 +26,7 @@ def mean (P A : Mat) := (2 : ℂ)⁻¹ • (A + P * A * P)
 theorem mean_sa {P A : Mat} (hp : star P = P) (ha : IsSelfAdjoint A) :
     IsSelfAdjoint (mean P A) := by
   simp only [mean, isSelfAdjoint_iff, star_smul, star_inv₀, star_ofNat, star_add,
-    star_mul, hp, ha.star_eq, mul_assoc]
+    Matrix.star_mul, hp, ha.star_eq, mul_assoc]
 
 theorem mean_norm {P : Mat} (hp : ‖P‖ = 1) (A : Mat) : ‖mean P A‖ ≤ ‖A‖ := by
   have he : ‖P * A * P‖ ≤ ‖A‖ := by
@@ -38,6 +38,7 @@ theorem mean_norm {P : Mat} (hp : ‖P‖ = 1) (A : Mat) : ‖mean P A‖ ≤ �
   rw [mean, norm_smul, norm_inv, Complex.norm_ofNat]
   linarith [norm_add_le A (P * A * P)]
 
+omit [DecidableEq α] in
 theorem mean_sum {β : Type} [Fintype β] (P : Mat) (A : β → Mat) :
     mean P (∑ b, A b) = ∑ b, mean P (A b) := by
   simp only [mean, mul_sum, sum_mul, sum_add_distrib, smul_sum, smul_add]
@@ -60,9 +61,11 @@ variable {ι D β : Type} [DecidableEq ι] [Fintype ι] [DecidableEq D] [Fintype
 def bitX (i : ι) : Op ι D := Witness.signed (flip i) (fun _ => 1)
 def bitZ (i : ι) : Op ι D := Witness.signed id (fun x => Witness.zBit (x.1 i))
 
+omit [Fintype D] in
 theorem bitX_star (i : ι) : star (bitX i (D := D)) = bitX i :=
   Witness.signed_star _ _ (flip_twice i) (fun _ => rfl) (fun _ => star_one _)
 
+omit [DecidableEq ι] [Fintype D] in
 theorem bitZ_star (i : ι) : star (bitZ i (D := D)) = bitZ i :=
   Witness.signed_star _ _ (fun _ => rfl) (fun _ => rfl) (fun _ => Witness.zBit_star _)
 
