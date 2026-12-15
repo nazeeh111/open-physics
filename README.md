@@ -2,6 +2,10 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+The [quantum charging preprint](problems/battery-locality/paper/locality.pdf) proves $F(k)=\Theta(\sqrt{k})$ for battery terms on at most $k$ sites. The upper bound allows arbitrary finite auxiliaries and uses the operator norm of the whole charger. A variation on Mathew’s complete graph attains $\sqrt{k+1}$ for every $k\ge2$. The optimal constant remains open.
+
+[P3 · Statement](RESEARCH_PLAN.md#p3) · [Proof and checks](problems/battery-locality/README.md) · [LaTeX source](problems/battery-locality/paper/arxiv/locality.tar.gz) · [Prior work](problems/battery-locality/PRIOR.md)
+
 The [two-copy quantum cloning game](problems/two-copy-cloning/README.md) remains open. The best strategy found scores $0.5748151562\ldots$. A variational certificate proves $\omega_2<0.574950002$ for arbitrary coupled responses. For distributions on at most three questions, the [exact values](problems/two-copy-cloning/paper/faces.pdf) are known. A [Gram matrix test](problems/two-copy-cloning/paper/faces.pdf#page=7) decides which lists of vectors can share decoders at 01, 10 and 11. The cubic strategy is optimal for block permutations. Clifford responses have a smaller exact value, $0.5722251821\ldots$, even with arbitrary shared states. The [Schmidt spectrum test](problems/two-copy-cloning/paper/schmidt.pdf) rules out two rank-one mixed branches at the cubic score, regardless of their relative weights.
 
 [P17 · Statement](RESEARCH_PLAN.md#p17) · [Lean interval](problems/two-copy-cloning/lean/README.md) · [Three questions](problems/two-copy-cloning/paper/faces.pdf) · [Polynomial matrix bounds](problems/two-copy-cloning/paper/prices.pdf) · [Schmidt spectra](problems/two-copy-cloning/paper/schmidt.pdf) · [Block permutations](problems/two-copy-cloning/paper/blocks.pdf) · [One player fixed](problems/two-copy-cloning/paper/fixed.pdf) · [Unrestricted bound](problems/two-copy-cloning/paper/variational.pdf) · [Clifford responses](problems/two-copy-cloning/paper/clifford.pdf) · [Compatible strategies](problems/two-copy-cloning/paper/compatibility.pdf) · [Exact checks](problems/two-copy-cloning/certificate/README.md)
@@ -13,7 +17,6 @@ The Yang–Mills investigation relates the full physical threshold to the energy
 ## Research queue
 
 - [P2 · Complementary correlations for a qubit and qutrit](RESEARCH_PLAN.md#p2)
-- [P3 · Sharp locality dependence of quantum charging power](RESEARCH_PLAN.md#p3)
 - [P4 · Universal saddle-center birth of cycler families](RESEARCH_PLAN.md#p4)
 - [P5 · Subcriticality in reduced rotating convection](RESEARCH_PLAN.md#p5)
 - [P6 · Sharp bandwidth bound for inverse wave imaging](RESEARCH_PLAN.md#p6)
@@ -38,6 +41,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
+- `problems/battery-locality/` holds the square-root commutator theorem and its verification material.
 - `problems/two-copy-cloning/` holds the unrestricted bounds, restricted optima, strategies and formal checks.
 - `problems/yang-mills-existence-mass-gap/` holds the manuscripts, numerical checks and Lean scope for the Yang–Mills investigation.
 - `RESEARCH_PLAN.md` records the target index and the status of each investigation.

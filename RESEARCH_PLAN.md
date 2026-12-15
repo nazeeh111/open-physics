@@ -10,12 +10,12 @@ The listed result folders are defaults for new work. Existing folders containing
 
 ## Physics — nazeeh111/open-physics
 
-P12 covers Yang–Mills and P17 covers the two-copy quantum cloning game. Both investigations have partial results. The other twelve entries in this table are queued. [External proof review](#external-proof-review) covers two earlier questions and a new full-path claim. The original statements retain their IDs.
+[P3](problems/battery-locality/README.md) has a preprint proving the requested asymptotic order. P12 covers Yang–Mills and P17 covers the two-copy quantum cloning game. Both investigations have partial results. The other eleven entries in this table are queued. [External proof review](#external-proof-review) covers two earlier questions and a new full-path claim. The original statements retain their IDs.
 
 | ID | Research target | Default result folder |
 | --- | --- | --- |
 | [P2](#p2) | Complementary correlations for a qubit and qutrit | `problems/cqc-2x3` |
-| [P3](#p3) | Sharp locality dependence of quantum charging power | `problems/battery-locality` |
+| [P3](#p3) | Sharp locality dependence of quantum charging power | [`problems/battery-locality`](problems/battery-locality/README.md) |
 | [P4](#p4) | Universal saddle-center birth of cycler families | `problems/cycler-family-birth` |
 | [P5](#p5) | Subcriticality in reduced rotating convection | `problems/rotating-convection-subcriticality` |
 | [P6](#p6) | Sharp bandwidth bound for inverse wave imaging | `problems/inverse-source-bandwidth` |
@@ -94,7 +94,9 @@ I(Q_A:Q_B)+I(R_A:R_B)
 
 ### P3. Sharp locality dependence of quantum charging power
 
-**Result folder:** `problems/battery-locality`.
+**Result folder:** [`problems/battery-locality`](problems/battery-locality/README.md).
+
+**Status, 14 December 2026.** [Theorem 1.1](problems/battery-locality/paper/locality.pdf#page=2) proves $F(k)=\Theta(\sqrt{k})$. The preprint gives $F(1)=2$ and $\max\{2,\sqrt{k+1}\}\le F(k)\le\min\{2(k-1+1/k),30720\sqrt k\}$ for $k\ge2$. Mathew gave the matching order from below. Wang proved restricted square-root results and the sharper linear estimate. The unrestricted upper bound here uses an expansion of the battery exponential and an analytic compression. The best coefficient is open. [Prior work](problems/battery-locality/PRIOR.md) · [Checks](problems/battery-locality/README.md#reproduce-the-checks).
 
 **Question.** Determine the asymptotically sharp growth of
 
@@ -114,7 +116,7 @@ g_B=\max_i\sum_{X\ni i}\|h_X\|.
 
 The battery terms are Hermitian. Extend $H_B$ by the identity on arbitrary finite-dimensional auxiliaries. Write $H_C=\sum_Yc_Y$ with Hermitian charging terms, where a term may involve both battery and auxiliary degrees of freedom; $k_C^{\mathrm{eff}}$ is the maximum number of battery sites touched by one charging term. Both interaction decompositions belong to the instance. The supremum ranges over all admissible finite sizes and nonzero denominators. Every norm is the operator norm.
 
-**Resolution.** The supplied plan carries forward an $\Omega(\sqrt{k})$ construction and an $O(k)$ universal upper bound. Closing the gap requires a universal upper bound and a matching family establishing the sharp asymptotic order; it need not be a pure power. Replacing $\|H_C\|$ by $\sum_Y\|c_Y\|$ changes the problem. Improving only one bound is partial. The commutator-norm question is distinct from attainability under a ground-state or other initial-state restriction.
+**Original criterion.** The supplied plan carries forward an $\Omega(\sqrt{k})$ construction and an $O(k)$ universal upper bound. Closing the gap requires a universal upper bound and a matching family establishing the sharp asymptotic order; it need not be a pure power. Replacing $\|H_C\|$ by $\sum_Y\|c_Y\|$ changes the problem. Improving only one bound is partial. The commutator-norm question is distinct from attainability under a ground-state or other initial-state restriction.
 
 **Sources:** [Mathew, specified model](https://arxiv.org/html/2609.06104v1); [Open Quantum Problems PO4](https://openquantumproblems.com/np/PO4); [related later work](https://arxiv.org/abs/2610.28614).
 
