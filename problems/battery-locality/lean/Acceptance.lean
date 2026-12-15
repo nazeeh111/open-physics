@@ -1,5 +1,44 @@
 import Battery
 
+/-! Downstream checks in the unmodified consumer environment. -/
+
+open Finset Filter Asymptotics Battery Battery.Qubit
+open scoped Matrix.L2OpNorm
+
+/- No antecedent other than the positivity of the integer locality. -/
+example (k : ℕ) (hk : 1 ≤ k) :
+    max 2 (Real.sqrt k) ≤ sSup {r | Attains k r} ∧
+    sSup {r | Attains k r} ≤ 30720 * Real.sqrt k :=
+  pointwise hk
+
+example : (fun k : ℕ => sSup {r | Attains k r}) =Θ[atTop] (fun k : ℕ => Real.sqrt k) :=
+  Battery.Qubit.order
+
+example (k : ℕ) (hk : 2 ≤ k) :
+    Battery.Witness.Certificate (Fin k) k 2 (Real.sqrt k) := Battery.Witness.family k hk
+
+example : F 1 = 2 := Battery.Qubit.one
+
+section Degenerate
+
+variable {ι D : Type} [Fintype ι] [DecidableEq ι] [Fintype D] [DecidableEq D]
+
+/- The zero charging term has no effective support. -/
+example : active (0 : Op ι D) = ∅ := by
+  ext i
+  simp [active_iff, Inactive]
+
+/- A term acting only on the auxiliary contributes zero sites. -/
+example (A : Op ι D) (ha : ChargerOn ∅ A) : active A = ∅ :=
+  Finset.Subset.antisymm (active_le ha) (Finset.empty_subset _)
+
+/- Exact cancellation in the supplied charger forces the denominator to zero. -/
+example {J : Type} [Fintype J] (U : J → Finset ι) (H : J → Native ι) (A : Op ι D) :
+    denominator U H (fun b : Bool => if b then A else -A) = 0 := by
+  simp [denominator, Fintype.sum_bool]
+
+end Degenerate
+
 #print axioms Battery.Flags.normalized_plus
 #print axioms Battery.Flags.Frame.bound_disk
 #print axioms Battery.Positive.positive_representation
@@ -24,3 +63,11 @@ import Battery
 #print axioms Battery.Qubit.realizable
 #print axioms Battery.Qubit.pointwise
 #print axioms Battery.Qubit.order
+#print axioms Battery.Band.Levels.norm_bound
+#print axioms Battery.Greedy.weighted
+#print axioms Battery.commuting_bound
+#print axioms Battery.linear_bound
+#print axioms Battery.Qubit.comparison
+#print axioms Battery.Qubit.linear_upper
+#print axioms Battery.Qubit.one
+#print axioms Battery.Qubit.bounds

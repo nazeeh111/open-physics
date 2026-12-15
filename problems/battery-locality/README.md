@@ -42,7 +42,7 @@ The research question, normalization, checks and publication scope were specifie
 
 ## Formal verification
 
-[Lean 4](lean/README.md) proves the asymptotic statement for the [supremum over the specified finite instances](lean/Battery/Problem.lean). It constructs a qubit family and proves $\max\{2,\sqrt{k}\}\le F(k)\le30720\sqrt{k}$ for every positive integer $k$. The proof uses a dedicated site at each vertex for the lower bound and a strip argument for the small-parameter estimate. The paper gives the stronger cycle example and an alternative analytic argument. [The final Lean theorems](lean/Battery/Result.lean) use only the standard logical dependencies checked by [the audit](lean/Acceptance.lean).
+[Lean 4](lean/README.md) proves the asymptotic statement for the [supremum over the specified finite instances](lean/Battery/Problem.lean). It constructs a qubit family and proves $\max\{2,\sqrt{k}\}\le F(k)\le\min\{2k,30720\sqrt{k}\}$ for every positive integer $k$. It also [checks $F(1)=2$](lean/Battery/Comparison.lean). The proof uses a dedicated site at each vertex for the lower bound and a strip argument for the small-parameter estimate. The paper gives the stronger cycle example and an alternative analytic argument. [The final Lean theorems](lean/Battery/Result.lean) use only the standard logical dependencies checked by [the audit](lean/Acceptance.lean).
 
 ## Reproduce the checks
 

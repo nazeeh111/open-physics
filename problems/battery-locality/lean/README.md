@@ -1,12 +1,12 @@
 # Battery locality in Lean 4
 
-[The formal statement](Battery/Result.lean) proves, for every integer $k\ge 1$,
+[The asymptotic theorem](Battery/Result.lean) and [the finite comparison](Battery/Comparison.lean) prove, for every integer $k\ge 1$,
 
 $$
-\max\{2,\sqrt{k}\}\le F(k)\le30720\sqrt{k},\qquad F(k)=\Theta(\sqrt{k}).
+\max\{2,\sqrt{k}\}\le F(k)\le\min\{2k,30720\sqrt{k}\},\qquad F(k)=\Theta(\sqrt{k}).
 $$
 
-The theorem `Battery.Qubit.order` uses mathlib's `Asymptotics.IsTheta` at infinity. [The definition of $F$](Battery/Problem.lean) takes a real supremum over actual finite systems, with the positive denominator required in `Attains.instance_of`. The two terms in the maximum come from realizable systems.
+In particular, `Battery.Qubit.one` proves $F(1)=2$. The theorem `Battery.Qubit.order` uses mathlib's `Asymptotics.IsTheta` at infinity. [The definition of $F$](Battery/Problem.lean) takes a real supremum over actual finite systems, with the positive denominator required in `Attains.instance_of`. The two terms in the maximum come from realizable systems.
 
 ## What is quantified
 
@@ -24,6 +24,7 @@ The theorem `Battery.Qubit.order` uses mathlib's `Asymptotics.IsTheta` at infini
 | Compression | [Flags](Battery/Flags.lean), [Degree](Battery/Degree.lean), [Disk](Battery/Disk.lean) | Exact imaginary endpoint, contraction on the diameter, numerator degree and a holomorphic disk bound. |
 | Multipliers | [Moment](Battery/Moment.lean), [MomentCover](Battery/MomentCover.lean), [MomentComposition](Battery/MomentComposition.lean) | Repeated hits of one label incur one multiplier. The growth estimate is independent of the number of labels. |
 | Derivative | [Analytic](Battery/Analytic.lean), [AnalyticStrip](Battery/AnalyticStrip.lean) | Both ranges of the charging locality, using reflection and strip estimates. |
+| Reference constants | [SignAverage](Battery/SignAverage.lean), [BandCutoff](Battery/BandCutoff.lean), [Greedy](Battery/Greedy.lean), [Linear](Battery/Linear.lean) | A finite sign average proves the commuting coefficient $2$. A weighted disjoint-family decomposition gives $2k$ in general. |
 | Assembly | [Application](Battery/Application.lean), [FromCuts](Battery/FromCuts.lean), [Upper](Battery/Upper.lean), [Result](Battery/Result.lean) | The universal estimate on qubit matrices, the supremum inequalities and the asymptotic theorem. |
 
 The [paper](../paper/locality.pdf) uses a cycle for the slightly larger lower bound $\sqrt{k+1}$ and a logarithm integral in the small-parameter case. The formal proof takes the alternative routes above. The comparison with earlier work, including Wang's fractional matching bound, is in the paper. No theorem about an imposed initial state is asserted.
@@ -36,7 +37,8 @@ The toolchain file pins Lean 4.19.0. The Lake manifest pins mathlib and its depe
 set -eo pipefail
 lake exe cache get
 lake build Battery
-lake env lean -DwarningAsError=true Acceptance.lean
+lake env lean -DwarningAsError=true Acceptance.lean | tee .lake/build/axioms.txt
+python3 report.py --audit .lake/build/axioms.txt
 ```
 
-[Acceptance.lean](Acceptance.lean) prints the transitive dependencies of 24 selected theorems. The [clean Linux check](https://github.com/nazeeh111/open-physics/actions/runs/49466116084) at [revision 9a01dea](https://github.com/nazeeh111/open-physics/tree/9a01dea5f928d14ad0e7b19c4cbc9d570071624a/problems/battery-locality/lean) used exactly these Lean sources and reported only `propext`, `Classical.choice` and `Quot.sound` for each theorem. The [manual workflow](https://github.com/nazeeh111/open-physics/actions/workflows/battery-lean.yml) checks the selected revision using a clean runner.
+[Acceptance.lean](Acceptance.lean) restates the main conclusions downstream, checks degenerate charging terms and asks the kernel for the dependencies of each selected theorem. The audit rejects absent reports and dependencies outside `propext`, `Classical.choice` and `Quot.sound`. The [clean verification of this proof](https://github.com/nazeeh111/open-physics/actions/runs/49475998005) checked the [same code and dependencies](https://github.com/nazeeh111/open-physics/tree/07e76612c145c0f64f424c1016a38ab9a6329328/problems/battery-locality/lean) and reported only those three dependencies for all 32 selected theorems. The [manual Linux workflow](https://github.com/nazeeh111/open-physics/actions/workflows/battery-lean.yml) performs a clean build on the selected revision. It fetches only the required mathlib imports.
