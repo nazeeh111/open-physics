@@ -1,5 +1,9 @@
 # Square-root battery locality in quantum charging bounds
 
+> **Status for citation (2026-12-16).** For the extremal function F(k) of Open Quantum Problems PO4, the supremum of ‖[H_B⊗I, C]‖/(q g ‖C‖) over qubit batteries with interaction size at most k and supplied decompositions, with an arbitrary finite auxiliary, this unrefereed preprint proves F(1) = 2 and, for every integer k ≥ 2, max{2, √(k+1)} ≤ F(k) ≤ min{2(k−1+1/k), 30720√k}, hence F(k) = Θ(√k). The new ingredient is the unrestricted upper bound 30720√k, which settles PO4's growth question (order √k, not k). The lower bound builds on Mathew's construction (arXiv:2609.06104), which posed the question, and the linear bound 2(k−1+1/k) is Wang's; Kuwahara gave the earlier bound 6k. The result is asymptotic: the constant is loose, and 30720√k is smaller than the linear bound only for k above about 2.36×10^8. The theorem is Lean-verified for qubit batteries (Battery.Qubit.theorem_1_1, standard axioms), and we have high confidence in it. The paper's remark that the upper bound extends to arbitrary finite local dimensions is not formalized or checked. The optimal leading constant and the effect of initial-state constraints remain open.
+>
+> Pinned commit: [`7b1196e`](https://github.com/nazeeh111/open-physics/tree/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/battery-locality) · Paper: [locality.pdf](paper/locality.pdf) (blob `39dda83`) · [Lean theorem (qubit batteries)](lean/Battery/Qubit.lean) · [Lean README](lean/README.md) · [How to cite](#cite)
+
 [Paper (PDF)](paper/locality.pdf) · [LaTeX](paper/locality.tex) · [Source bundle](paper/arxiv/locality.tar.gz) · [Lean proof](lean/README.md) · [Reproduction](#reproduce-the-checks) · [Prior work](PRIOR.md)
 
 **The preprint proves $F(k)=\Theta(\sqrt{k})$.** The lower bound is realized by finite qubit systems. The converse is uniform in both system sizes, the number of interaction terms, and the effective charging locality $q$.
@@ -61,3 +65,16 @@ python3 checks/paper.py
 - The paper check validates the archive, compiles only the bundled source in a fresh directory with pdfLaTeX, and rejects unresolved references or box warnings. Use `--match` to compare PDF bytes on the same TeX Live 2026 setup or `--write` to rebuild. The source archive contains one top-level file with its bibliography.
 
 The finite tests exercise identities in the proof. The mathematical and formal proofs establish uniformity over all finite sizes.
+
+## Cite
+
+```bibtex
+@misc{AbdulHadi2026Locality,
+  author       = {Nazeeh Abdul-Hadi},
+  title        = {Square-root battery locality in quantum charging bounds},
+  year         = {2026},
+  howpublished = {Unrefereed preprint, GitHub repository nazeeh111/open-physics, commit 7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27},
+  url          = {https://github.com/nazeeh111/open-physics/tree/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/battery-locality},
+  note         = {Software Heritage: swh:1:dir:202761e3ffb94ba350d482052c32e5d5737ef8b1;origin=https://github.com/nazeeh111/open-physics;anchor=swh:1:rev:7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27;path=/problems/battery-locality/}
+}
+```
