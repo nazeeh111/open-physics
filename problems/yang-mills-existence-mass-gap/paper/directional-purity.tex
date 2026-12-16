@@ -1,0 +1,720 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={A directional purity test for four-dimensional transfer matrices}]{hyperref}
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\acosh}{\operatorname{arcosh}}
+\newcommand{\E}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\up}[2]{\href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/#1}{#2}}
+\newcommand{\src}[2]{\up{submission/YM/#1.lean}{#2}}
+\title[Directional purity and the transfer gap]{A directional purity test for\\ four-dimensional transfer matrices}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Transfer matrix, spectral gap, lattice gauge theory}
+\begin{document}
+\begin{abstract}
+For permutation-symmetric partition functions with positive
+transfer in every direction, a single Gibbs purity can certify
+a uniform spectral gap. A sharp comparison of powers of Gibbs
+weights controls changes of one lattice step. If the inverse purity minus
+one at sides $(n,2n,2n,2n)$ is below an explicit threshold tending
+to $0.06122693\ldots$, the transfer on every spatial torus of even
+sides at least $2n$ has a simple top eigenvalue and a quantitative
+gap. We pass the estimate through periodic correlations to a
+specified continuum phase under fixed-lag matching and a local
+fourth moment bound. Conversely, any finite upper bound on that
+phase's threshold gives a lower bound on the inverse purity.
+An obstruction from magnetic flux excludes this hypothesis
+for certain central quotients at weak coupling.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+When does one thermal measurement on a finite torus bound the
+transfer gap on all larger boxes? We use the rectangular ratio
+\begin{equation}\label{eq:input}
+ x_n=\frac{Z(n,2n,2n,2n)^2}{Z(2n,2n,2n,2n)}-1.
+\end{equation}
+The local weights are identical. At the longer time in the
+denominator all four directions have equal lengths.
+This permits a comparison with transfer along any one of the three
+spatial directions.
+
+\subsection{Prior work}
+The purity method for the periodic spin-one chain
+\cite{haldane} uses powers of thermal weights and interchange of space
+and time. Grover \cite[Section III]{grover} extends the method to
+higher dimensions by simultaneous doubling and proves a
+finite-volume criterion using the total purity
+\[
+ Q(n)=\frac{Z(2n,2n,2n,2n)}{Z(n,n,n,n)^{16}} .
+\]
+Sessford \cite[Theorem C]{sessford} gives a Wilson transfer
+criterion using $-\log Q(n)\le 1/1000$ and lists the additional
+estimates for application to a particular continuum construction.
+Bhattacharjee et al.\ \cite{bhattacharjee} also study a finite-volume
+condition for the Wilson theory. A further preprint
+\cite[Lemmas 4.3 and 4.5]{station} propagates a lower bound on total
+purity, treats arbitrary aspect ratios by fixing sides as they reach
+their target lengths and gives $1-Q(n)\le1/69$ as a sufficient
+four-dimensional bound.
+
+Here we retain only the final directional factor of the total purity
+and exploit symmetry at the doubled length. In place of a fixed
+doubling step we compare Gibbs powers at ratios $1+1/k$. A differential
+inequality for a scalar comparison function gives an explicit
+rate for this \emph{discrete} iteration. The extremal power comparison
+for probability vectors belongs to the theory of sharp R\'enyi
+entropy bounds \cite[Theorem 1]{sakai}. We include a direct proof
+for countable vectors and use it in both directions of the torus.
+
+\subsection{Hypotheses and statement}
+Let $Z$ be finite, strictly positive and symmetric under permutation
+of its four integer arguments, each at least two. For any fixed three
+other sides $\mathbf L$, assume
+\begin{equation}\label{eq:trace}
+ Z(t,\mathbf L)=\Tr T_{\mathbf L}^{\,t}
+       =\sum_i\lambda_i(\mathbf L)^t,\qquad t\ge2.
+\end{equation}
+Here $T_{\mathbf L}$ is a nonzero positive self-adjoint
+Hilbert--Schmidt operator. Its eigenvalues are counted with
+multiplicity in decreasing order, beginning at $\lambda_0$. One
+may take two original steps as a unit throughout when only even
+powers are available. In this convention all lengths in
+\eqref{eq:input} and \eqref{eq:trace} are in the new units.
+
+For $u>0$ put $v=\E^{-u}$ and define
+\begin{align}
+ D(u)&=\frac{1+v}{1-v}
+ \left((1+v^2)\frac{\log(1+v)}{v}+u v\right),\label{eq:D}\\
+ F(u)&=u-3D(u). \label{eq:F}
+\end{align}
+There is a unique $u_*>0$ with $F(u_*)=0$. For $u>u_*$ define
+\begin{equation}\label{eq:A}
+ A(u)=u\exp\left(-\int_u^\infty\frac{3D(z)}{zF(z)}\,\dd z\right).
+\end{equation}
+In particular $0<F(u)<A(u)<u$. Set $A(u_*)=0$. We prove the
+properties of these functions below.
+
+\begin{theorem}[One directional purity]\label{th:main}
+Let $n\ge2$ be an integer and suppose
+\begin{equation}\label{eq:test}
+ x_n\le\sech\bigl((1+1/n)u\bigr)
+ \qquad\text{for some } u>u_* .
+\end{equation}
+For every $\mathbf L$ with even sides $L_i\ge2n$, the largest
+eigenvalue is simple and
+\begin{align}
+ \frac{\lambda_1(\mathbf L)}{\lambda_0(\mathbf L)}
+     &\le\exp\left(-\frac{A(u)}n\right),\label{eq:gap}\\
+ \sum_{i>0}\left(\frac{\lambda_i(\mathbf L)}
+                          {\lambda_0(\mathbf L)}\right)^k
+     &\le \exp\left(-\frac{k+1}{n}A(u)\right),
+ \qquad k\ge\tfrac12\max_i L_i,\quad k\in\mathbb N .
+ \label{eq:tracebd}
+\end{align}
+A missing second eigenvalue counts as zero. The strict threshold
+in \eqref{eq:test} approaches $\sech u_*=0.06122693\ldots$ as
+$n\to\infty$. The gap in energy units is at least $A(u)/(na)$,
+where $a$ is the physical length of one transfer step.
+\end{theorem}
+
+Both the qualitative use of purity and the passage to unequal
+sides have precedents as described above. The input is weaker at
+the same base length than requiring the total purity to be very
+close to one. Indeed, $\sum_i\lambda_i^{2n}\le(\sum_i\lambda_i^n)^2$
+successively in three directions gives
+\begin{equation}\label{eq:total}
+ Q(n)\le(1+x_n)^{-1}.
+\end{equation}
+A concrete distinction at fixed scale appears in Section~\ref{sec:limits}.
+The theorem gives a sufficient threshold. No optimality of that
+threshold for physical models is asserted.
+
+\section{Power sums and changes of side length}
+
+At a general rectangle $(k,\mathbf L)$ set
+\begin{equation}\label{eq:weights}
+ p_i=\frac{\lambda_i^k}{Z(k,\mathbf L)},\qquad
+ P=\sum_i p_i^2,\qquad x=P^{-1}-1 .
+\end{equation}
+When $1/2<P<1$, define $w=\acosh(1/x)$ and let
+\begin{equation}\label{eq:st}
+ s=\frac1{1+\E^{-w}},\qquad t=1-s.
+\end{equation}
+Thus $s>1/2$, $s^2+t^2=P$ and $x=\sech w$. For $P=1$ set
+$w=+\infty$, $s=1$, $t=0$.
+
+\begin{lemma}[Two-point comparison]\label{lem:two}
+For a countable probability vector $p$ with $\sum_i p_i^2=P>1/2$,
+its largest entry is at least $s$, and
+\[
+ \sum_i p_i^r
+ \begin{cases}
+ \le s^r+t^r,&1\le r\le2,\\
+ \ge s^r+t^r,&r\ge2.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Write $a=\max_i p_i$. Then $P\le a$ and
+$P\le a^2+(1-a)^2$, so $a\ge s$. The case $a=1$ is immediate.
+Off the maximal entry, average the values $p_i$ with probabilities
+$p_i/(1-a)$. Their mean is $d=(P-a^2)/(1-a)$. Jensen's inequality
+for the power $r-1$ compares the sum in the statement with
+\[
+ J_r(a)=a^r+(1-a)d^{\,r-1}
+\]
+in the asserted direction. Between $s$ and $a$, differentiating
+$J_r$ at fixed $P$ gives
+\[
+ J_r'(a)=d^{\,r-1}
+ \bigl(r(a/d)^{r-1}-2(r-1)(a/d)+r-2\bigr).
+\]
+The expression in parentheses vanishes at $a/d=1$ and its derivative
+with respect to $y=a/d\ge1$ is $(r-1)(r y^{r-2}-2)$. This is
+nonpositive for $1\le r\le2$ and nonnegative for $r\ge2$. At
+$a=s$ one has $d=t$. This proves both claims.
+\end{proof}
+
+\begin{lemma}[Time and spatial changes]\label{lem:step}
+Use the notation in \eqref{eq:weights}--\eqref{eq:st}.
+\begin{enumerate}
+\item Changing the time $k$ to $bk$, $1\le b\le2$, increases
+$w$ to a value at least $bw$.
+\item Suppose one spatial side is $2k$. Changing only that side
+to $2bk$, $b\ge1$, gives
+\begin{equation}\label{eq:cost}
+ x_{\rm new}\le X_b(w):=\frac1{s^{2b}+t^{2b}}-1 .
+\end{equation}
+\end{enumerate}
+Only the changed length must be integral. Both assertions preserve
+$x=0$ when it occurs.
+\end{lemma}
+\begin{proof}
+For the first assertion the new purity is
+$\sum_i p_i^{2b}/(\sum_i p_i^b)^2$, bounded below by
+$(s^{2b}+t^{2b})/(s^b+t^b)^2$ by Lemma~\ref{lem:two}. The latter
+probability pair has log odds $bw$.
+
+For the second assertion denote the remaining two sides by
+$\mathbf M$. The trace formula along the changing spatial axis gives
+\[
+ Z(k,2bk,\mathbf M)\le Z(k,2k,\mathbf M)^b .
+\]
+For the denominator, permutation symmetry and the original time
+transfer give the exact identity
+\[
+ Z(2k,2bk,\mathbf M)=Z(2bk,2k,\mathbf M)
+      =Z(k,2k,\mathbf M)^{2b}\sum_i p_i^{2b}.
+\]
+Cancel the common power and use Lemma~\ref{lem:two}. This calculation
+is valid when any of the logarithms of the partition functions are
+negative. It takes no logarithms of zero eigenvalues.
+\end{proof}
+
+
+\section{The scalar comparison and the integer iteration}
+
+\begin{lemma}\label{lem:ode}
+The function $D$ decreases strictly from infinity to one. For $w\ge3$
+one has $-1/4<D'(w)<0$. In particular $F$ has a unique zero $u_*>3$.
+For $z>u_*$ let $Y(s;z)$ solve
+\begin{equation}\label{eq:flow}
+ \frac{\dd Y}{\dd s}=F(Y),\qquad Y(0;z)=z .
+\end{equation}
+It exists for $s\ge0$, is increasing in $s$ and $z$, and satisfies
+\begin{align}
+ \lim_{s\to\infty}\E^{-s}Y(s;z)&=A(z),\label{eq:rate}\\
+ Y(\log(1+h);z)&\le z+(h+h^2/2)F(z),\qquad h\ge0.
+ \label{eq:flowupper}
+\end{align}
+The function $A$ is continuous and strictly increasing from zero
+to infinity on $[u_*,\infty)$ and $F(z)<A(z)<z$ for $z>u_*$.
+\end{lemma}
+\begin{proof}
+As $v=\E^{-w}$ increases from zero to one, the first term in
+\eqref{eq:D} is the product of the increasing positive functions
+$(1+v^2)/(1-v)$ and $(1+v)\log(1+v)/v$. The second is the product
+of $1+v$ and $-v\log v/(1-v)$, both increasing. For the two
+logarithmic factors the derivative signs follow respectively from
+$v>\log(1+v)$ and $v-1>\log v$. This proves the first assertion.
+For the derivative use $\log(1+v)/v\le1$ and its negative derivative
+with respect to $v$. Then
+\[
+ -D'(w)\le
+ \frac{2v}{(1-v)^2}(1+v^2+w v)
+ +\frac{1+v}{1-v}\bigl(2v^2+(w-1)v\bigr)<\frac14
+\]
+for $w\ge3$, by $v<1/20$, $w v<3/20$, $(w-1)v<2/20$.
+Hence $F$ is strictly increasing, $F(3)<0$, and $F(w)\to\infty$.
+
+For $z>u_*$ the trajectory grows at least linearly in $s$ and at
+most as $z\E^s$. Separation of variables gives
+\[
+ \E^{-s}Y(s;z)
+ =z\exp\left(-\int_z^{Y(s;z)}
+               \frac{3D(y)}{y F(y)}\,\dd y\right).
+\]
+The integral converges at infinity. At the other endpoint it
+diverges as $z\downarrow u_*$ because $F$ has a simple zero.
+Thus \eqref{eq:rate} holds, with $A(u_*)=0$ by continuity.
+Since $A'(z)=A(z)/F(z)$, the function is increasing. Also
+\[
+ A(z)=z-3\int_0^\infty \E^{-s}D(Y(s;z))\,\dd s>z-3D(z).
+\]
+This proves the strict comparisons and unboundedness. Since
+\[
+ \frac{\dd}{\dd s}\log F(Y(s;z))=F'(Y(s;z))\le 2,
+\]
+we have $Y'(s)\le F(z)\E^{2s}$. Integration proves
+\eqref{eq:flowupper}.
+\end{proof}
+
+\begin{lemma}[Finite cost of changing one side]\label{lem:cost}
+Let $w\ge z>u_*$ be finite, with $w-D(z)h\ge z$ for $h\ge0$.
+For any allowed spatial change in Lemma~\ref{lem:step} with
+$1\le b\le1+h$, the resulting log odds are at least $w-D(z)h$.
+\end{lemma}
+\begin{proof}
+Set $W_b=\acosh(1/X_b(w))$ while $X_b(w)<1$. Here $X_b(w)$
+is an increasing function of real $b$, with $W_1=w$.
+Differentiating this comparison function with $v=\E^{-w}$ gives
+\[
+ -\frac{\dd W_b}{\dd b}
+ =\frac{2(1+X_b)}{X_b\sqrt{1-X_b^2}}
+    \left(\log(1+v)+\frac{w v^{2b}}{1+v^{2b}}\right).
+\]
+At $b=1$ the right side equals $D(w)$. Up to $X_b=1/2$
+both factors are decreasing, since
+$(1+x)/(x\sqrt{1-x^2})$ decreases for $0<x\le1/2$.
+Thus $W_b\ge w-(b-1)D(w)\ge z$ up to a possible first
+crossing of $X_b=1/2$. Such a crossing is impossible because
+$\acosh 2<3<z$. Apply \eqref{eq:cost} and the monotonicity of
+$D$. Only the scalar bound was differentiated.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For $k=n,n+1,\ldots$ take time $k$ and spatial sides
+$\min(2k,L_i)$. Write $w_k$ for the log odds at that rectangle,
+and put $z_k=w_k/(1+1/k)$. The initial assumption gives $z_n\ge u$.
+Infinite log odds persist under all steps by Lemma~\ref{lem:step}.
+We prove for the remaining cases that
+\begin{equation}\label{eq:comparison}
+ z_{k+1}\ge Y(\log(1+1/k);z_k).
+\end{equation}
+Suppose $z=z_k\ge u$. With $h=1/k$ first extend each spatial
+side still below its target from $2k$ to $2k+2$. At most three
+extensions are required. Throughout them the budget satisfies
+\[
+ w_k-3D(z)h=z+h F(z)>z.
+\]
+Every side to be extended still has length $2k$ when its turn
+comes, so Lemma~\ref{lem:cost} applies successively. Next extend
+the time from $k$ to $k+1$. Lemma~\ref{lem:step} gives
+\begin{align*}
+ z_{k+1}
+ &\ge\frac{1+1/k}{1+1/(k+1)}\bigl(z+hF(z)\bigr)\\
+ &=\left(1+\frac{h^2}{1+2h}\right)\bigl(z+hF(z)\bigr)
+ \ge z+(h+h^2/2)F(z).
+\end{align*}
+The last inequality uses $h\le1/2$ and $z\ge F(z)>0$.
+Apply \eqref{eq:flowupper}.
+
+The semigroup law and monotonicity of the scalar flow give
+\[
+ z_k\ge Y(\log(k/n);u)\ge (k/n)A(u),\qquad
+ w_k\ge(k+1)A(u)/n,
+\]
+since $\E^{-s}Y(s;u)$ decreases to $A(u)$. Once $2k\ge\max_i L_i$, the vector $p$
+of \eqref{eq:weights} is for the target box, and its largest
+entry is at least $1/(1+\E^{-w_k})$ by Lemma~\ref{lem:two}.
+This exceeds $1/2$, proving simplicity. Dividing the sum of the
+other weights by the largest one proves \eqref{eq:tracebd}.
+Take $k$th roots.
+\end{proof}
+
+\section{From periodic data to a continuum phase}\label{sec:passage}
+
+We specify the additional hypotheses needed in a physical application.
+In particular, exclusion from the full continuum spectrum requires
+control of the reconstructed word vectors. A finite-volume eigenvalue
+by itself need not describe an excitation of that theory.
+
+Consider symmetric tori with $2K_j$ steps of physical length $a_j$ in
+each direction, $a_j\to0$ and $L_j=2K_j a_j\to\infty$.
+At each $j$ assume \eqref{eq:trace} with identical parameters on
+all auxiliary rectangles. Suppose there are integers $n_j\to\infty$
+with
+\begin{equation}\label{eq:limhyp}
+ \limsup_j n_j a_j\le\ell<\infty,\qquad
+ \limsup_j x_{n_j}\le\sech u,\qquad u>u_*,\quad \ell>0 .
+\end{equation}
+After normalizing the parent spatial transfer by its top eigenvalue,
+write $P_j(s)=\exp(-sH_j)$ on the orthogonal complement of the
+transfer kernel and $Z_j(s)=\Tr P_j(s)$. Thus $s$ is a physical
+length, the finite eigen-energies are
+$-a_j^{-1}\log(\lambda_i/\lambda_0)$, and the lowest energy is zero.
+At zero transfer eigenvalues use a full empty step on either side
+of each insertion and work on the compressed space. The normalization
+also divides the slab operators by the corresponding powers of the
+top eigenvalue.
+
+For each probe take a bounded insertion $B_j$ in a time slab of width
+$w_j=O(1)$ in physical units. Both width and norm may depend on the
+regulator. Suppress the index $j$ and set
+\begin{align}
+ C_B(t)&=\frac{\Tr(B^* P(t) B P(L-2w-t))}{Z(L)},
+       \qquad 0<t<L-2w,\label{eq:CB}\\
+ M_B&=\frac{\Tr((B^*B)^2P(L-4w))}{Z(L)} .\label{eq:MB}
+\end{align}
+Use compatible lattice lengths approaching each specified positive
+$t$. Assume $M_B\le\E^{o(L)}$ for each fixed probe.
+
+Assume further that on a fixed dense set of positive lags
+(including a reference lag $t_0>0$) the limits are
+\begin{equation}\label{eq:match}
+ C_B(t)\longrightarrow C(t)
+   =\int_\Xi \langle v_\xi,\E^{-tH_\xi}v_\xi\rangle\,\dd\pi(\xi)
+\end{equation}
+for a full-support probability on a compact phase space $\Xi$.
+Here $H_\xi\ge0$ are the physical time generators and the
+functions $\xi\mapsto\langle v_\xi,\E^{-tH_\xi}v_\xi\rangle$
+are continuous for $t\ge0$. The single-phase case is included.
+In the designated phase assume the probe vectors have dense linear
+span. We always require the identification with the \emph{same}
+vacuum sector, including the heat operators.
+
+\begin{theorem}[Physical threshold]\label{th:continuum}
+Under \eqref{eq:limhyp}--\eqref{eq:match} and the preceding assumptions,
+the designated Hamiltonian has no spectrum in
+$(0,A(u)/\ell)$. If its ground state is unique and its vacuum
+complement is nonzero, its positive-energy threshold $m$ satisfies
+\[
+ 0<A(u)/\ell\le m<\infty .
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $\gamma<A(u)/\ell$, $\gamma>0$. By continuity one may take
+$u'\in(u_*,u)$ with $A(u')/\ell>\gamma$. Eventually $K_j\ge n_j$
+and \eqref{eq:test} holds with $u'$. Hence the parent gap exceeds
+$\gamma$, and
+\[
+ Z(L/2)-1\le \E^{-\gamma L/2}
+\]
+by Theorem~\ref{th:main}. In \eqref{eq:CB}, index the states on
+the long arc of length $L-2w-t$ by $i$. Their total contribution
+from $E_i>0$ is bounded by
+\begin{align*}
+ \frac1{Z(L)}\sum_{E_i>0}(B^*B)_{ii}\E^{-(L-2w-t)E_i}
+ &\le\sqrt{M_B}
+    \left(\frac{Z(L-2t)-1}{Z(L)}\right)^{1/2}\\
+ &\le\sqrt{M_B}\,\E^{-\gamma L/4}=o(1).
+\end{align*}
+Indeed $P(t)\le I$, $((B^*B)_{ii})^2\le ((B^*B)^2)_{ii}$,
+and the first estimate follows from Cauchy--Schwarz. The last
+estimate holds at every fixed lag for $L$ large. This is why a
+local fourth moment suffices for insertions of growing norm.
+
+Write $c_j=|B_{00}|^2/Z(L)$ for the term with both energies zero.
+It is bounded by the correlation at the reference lag. Pass to a
+subsequence for this probe on which $c_j\to c$. The terms with
+$i=0$ and positive energy on the short arc are bounded at $t>t_0$
+by $\E^{-\gamma(t-t_0)} C_B(t_0)$ with the corresponding mesh
+values. Thus
+\[
+ 0\le C(t)-c\le \E^{-\gamma(t-t_0)}C(t_0),\qquad t>t_0.
+\]
+The extension from the dense set follows by continuity, using the
+uniform bound on $\|v_\xi\|^2$. All regulator limits have been taken
+before $t\to\infty$. The spectral theorem now identifies $c$ with
+the integrated zero-energy weight. Any positive integrated spectral
+weight on a compact subinterval of $(0,\gamma)$ would contradict
+the exponential bound.
+
+More explicitly, for any continuous nonnegative function $f$ with
+compact support in that interval, the function
+$\xi\mapsto\langle v_\xi,f(H_\xi)v_\xi\rangle$ is continuous
+by uniform polynomial approximation in $\E^{-E}$ in fixed reference
+units. Its integral is zero, hence it vanishes everywhere by full
+support. Increasing compact subintervals exhaust the open interval.
+The bounded spectral projection annihilates each designated probe
+vector and therefore vanishes by density. Let $\gamma\uparrow A(u)/\ell$.
+Finally a nonzero vector orthogonal to the unique vacuum has nonzero
+projection on some bounded positive-energy set by spectral exhaustion.
+\end{proof}
+
+
+\begin{corollary}[A necessary lower bound on the ratio]\label{cor:lower}
+Suppose the matching and moment hypotheses hold, $n_j\to\infty$
+and $\limsup_j n_j a_j\le\ell<\infty$ with $\ell\ge0$. If the
+designated theory has $m=\inf(\operatorname{spec}H\cap(0,\infty))<\infty$, then
+\begin{equation}\label{eq:lower}
+ \liminf_j x_{n_j}\ \ge\ \sech\!\left(A^{-1}(\ell m)\right).
+\end{equation}
+Any finite upper bound on $m$ may replace it on the right. In
+particular if $n_j a_j\to0$ the lower bound is $\sech u_*$.
+\end{corollary}
+\begin{proof}
+For $u>A^{-1}(\ell m)$ choose $\ell'>\ell$ such that
+$A(u)/\ell'>m$. A subsequence with $x_{n_j}\le\sech u$ would
+contradict Theorem~\ref{th:continuum} applied with $\ell'$. Let
+$u$ decrease to $A^{-1}(\ell m)$.
+\end{proof}
+
+\section{Wilson tori and the order of limits}
+
+\subsection{The exact trace}
+For a compact group, use probability Haar measure on each link
+and isotropic Wilson weights $\exp(\beta\operatorname{Re}\chi(g))$
+for the plaquette holonomy $g$ in a unitary representation with
+character $\chi$. The conventional normalization of the character
+can be absorbed into $\beta$. The same per-plaquette constant may
+be included everywhere. Such a factor cancels in \eqref{eq:input}
+since the second volume is twice the first. A per-box normalization
+would change the ratio.
+
+For $\beta\ge0$ the one-link class function is positive definite.
+Expand the exponential in powers of the sum of the character and
+its complex conjugate. Each term has nonnegative coefficients in
+the character basis. On a periodic spatial slice take the product
+of the one-link convolution operators, sandwich it between the
+square roots of the spatial weights and restrict to gauge invariants.
+This is a positive transfer with continuous kernel on the ambient
+compact product after gauge averaging. It is Hilbert--Schmidt.
+Integrating the temporal links inserts the projection onto slice
+gauge invariants. Gluing layers and taking a trace therefore gives
+the original partition function for every time length at least
+two \cite{luscher,os}. Coordinate permutations preserve the
+Wilson integral. This verifies precisely \eqref{eq:trace} for these
+weights, including spectral multiplicities.
+
+\subsection{The selected phase}
+Here we explain the hypotheses for using the result with the
+October construction assessed in \cite{ym}. We take the reported
+mathematical interpretation of the matched construction as an
+external input. Fix one group, one Wilson family and one witness of
+the \up{checks/CombinedAcceptance.lean}{combined specification}.
+The \src{Lattice/Scale}{length convention} has increasing physical
+periods through the extraction and an inner refining mesh at each
+fixed period. Use the calibrated \src{Source/Construction}{local
+cylinders}, including their cutoff-dependent linear combinations.
+The terminal inverse couplings in the represented
+\src{RG/History}{histories} are positive by the band condition and
+the lower bound for the reference inverse coupling.
+
+In a slab with positive end buffers, use products of smooth compact
+test functions on disjoint patches at separated times. Finite
+linear combinations can be put in slabs of common width by
+padding with empty layers. The \src{Extraction/Limits}{ordered
+limits} apply to the reflected pair in \eqref{eq:CB} and to the
+four adjacent copies in \eqref{eq:MB}. In the latter the physical
+buffers keep insertions in distinct copies apart. All the variables
+are integrated separately. After expanding each finite sum these
+are fixed separated configurations of tests. First choose countably
+many such patterns and fixed lags on nested grids compatible with
+all sufficiently fine meshes. Arbitrary strictly separated patterns
+can be approximated before taking limits. Choose increasingly
+large outer periods and sufficiently fine meshes at each of them
+to approximate increasing finite lists. This gives a common diagonal
+with $M_B$ bounded for each fixed pattern. There is no use of
+convergence at a lag that grows with the period.
+
+The \src{Phase/Mixture}{character law} evaluates entire separated
+words, with full support and continuous character evaluations.
+For smooth tests these facts pass by integration, using
+\src{OS/Slabs}{slab regularity} and the
+\src{EveryPhase/Pack}{common bounds}. Applied to the whole
+reflected pair, they give \eqref{eq:match}. The selected reflection
+vectors have dense span by approximation of the separated point
+words in their continuous Gram kernels and the
+\src{OS/Schwinger}{reflection construction}. The required matching
+with the physical translation spectrum uses the
+\src{EveryPhase/Projection}{identified heat operators} and
+\src{Next/BOUNDARY/Core}{joint projection intertwining}. All these
+inputs concern the same phase. Positivity of the separated
+\up{checks/AcceptanceSpec.lean}{leading trace coefficient}
+$3\dim\mathfrak g/\pi^4$ makes a sufficiently short reflected
+pair of centered trace insertions nonzero. The unique ground in
+that phase then gives a nonzero positive-energy vector.
+
+For example, choose a vector $v$ with nonzero component orthogonal
+to this vacuum and a fixed physical length $\tau>0$. Write
+\[
+ d=(1-\E^{-\tau H})v,\qquad
+ q_v=-\tau^{-1}\log
+ \frac{\langle d,\E^{-\tau H}d\rangle}{\|d\|^2}.
+\]
+By the spectral theorem $0<q_v<\infty$ and $m\le q_v$.
+Consequently Corollary~\ref{cor:lower} gives an obstruction with
+$q_v$ in place of the unknown threshold. In particular the impurity
+cannot tend to zero on any matched sequence with bounded
+$n_j a_j$ and $n_j\to\infty$. This lower estimate has the opposite
+direction from the sufficient condition in Theorem~\ref{th:continuum}.
+
+\subsection{A sufficient estimate and its range}
+For any fixed group it would suffice to find a finite physical
+$\ell>0$, $u>u_*$ and one matched sequence with
+$n_j\to\infty$, $n_j a_j\le\ell$ and
+\[
+ \frac{Z_j^{\rm lat}(n_j,2n_j,2n_j,2n_j)^2}
+      {Z_j^{\rm lat}(2n_j,2n_j,2n_j,2n_j)}
+       \le 1+\sech u .
+\]
+The auxiliary tori use the \emph{parent} coupling, mesh and
+representation at index $j$. They are not retuned at their own
+side lengths. If arbitrarily fine meshes satisfy the estimate at
+each of an unbounded subsequence of extracted periods, the
+finite-list diagonal above can be chosen on those meshes. Conversely,
+under the stated matching inputs, the lower bound
+\eqref{eq:lower} holds for the inner mesh limit inferior followed
+by the outer period limit inferior whenever $n_j$ tends to infinity
+and the physical scale bound holds in that order. Indeed a strict
+violation allows selecting a matched diagonal with the same strict
+violation, by the full inner limit for each fixed finite list.
+No uniformity in the compact simple group is required.
+
+There is a restriction on using the ordinary periodic trace. For a
+central double cover with a central lift of order four, the companion
+flux estimate \cite{magnetic} gives $\liminf x_n\ge 13/3$ uniformly
+at sufficiently large inverse coupling. For instance this applies
+to $\mathrm{SU}(4)/\{\pm I\}$. Thus the sufficient hypothesis here
+cannot hold on the calibrated trajectory for all global forms of
+the group. The obstruction involves periodic spectra. A test permitting
+multiple low states can still apply to the local vacuum.
+
+\section{Comparisons and limitations}\label{sec:limits}
+
+\begin{proposition}[Distinguishing the two tests]
+Among symmetric trace families, $x_n$ can be arbitrarily small
+and $1-Q(n)$ arbitrarily close to one at the same base length.
+\end{proposition}
+\begin{proof}
+On each connected periodic box give all sites a common color.
+One color has weight one, and $M$ others have weight $\E^{-1}$
+per site. This is a local model with equality constraints on
+adjacent colors. For volume $V$ the partition function is
+$1+M\E^{-V}$, realized in every direction by diagonal transfer
+with entries one and $\E^{-V/t}$, the latter $M$ times.
+Take $M=\lceil\E^{2n^4}\rceil$, held fixed at all shapes for
+each example. At volume $n^4$ the partition function grows
+without bound as $n$ increases. At volumes $8n^4$ and $16n^4$
+it approaches one. This proves the two limits.
+\end{proof}
+
+The example distinguishes information at a specified scale.
+It says nothing about failure of a total-purity test at a different
+scale.
+
+\begin{proposition}[Leading coefficient for high purity]
+For every $n\ge2$ and $w>0$ there is a symmetric trace family
+with $x_n=\sech w$ and gap exactly $w/n$ on the spatial torus
+of side $2n$. Thus for $n,w\to\infty$ the leading coefficient
+in \eqref{eq:gap} cannot be increased.
+\end{proposition}
+\begin{proof}
+Use two colors as above and choose the second per-site weight
+$\E^{-w/(8n^4)}$. At $(n,2n,2n,2n)$ the ratio of the two
+thermal weights is $\E^{-w}$, whence the stated $x_n$. The two
+transfer eigenvalues are $1$ and $\E^{-w/n}$. By Lemma~\ref{lem:ode},
+$A(w/(1+1/n))/w$ tends to one as $n,w\to\infty$.
+\end{proof}
+Conversely attach a common color of unit weight and
+multiplicity $g\ge2$ to any model and let every matched probe act
+identically on the copies. All normalized probe correlations are
+unchanged, while $1+x_n$ increases by the factor $g$. Thus gap
+information on a designated representation need not imply this
+sufficient criterion on all transfer sectors. Neither comparison
+is a Wilson continuum theory.
+
+\paragraph{Verification.}
+The accompanying \texttt{directional\_purity\_check.py} bounds
+$u_*$ and $\sech u_*$ by rational interval arithmetic. It tests
+1,299 finite spectra, 108 rectangular changes with three bulk
+normalizations and 2,000 instances of the integer step estimate. These checks concern the finite inequalities
+and the numerical threshold. No simulation or finite test supplies
+the missing hypothesis on the calibrated trajectory. The
+Jaffe--Witten problem \cite{clay} remains open.
+
+\begin{thebibliography}{10}
+
+\bibitem{bhattacharjee}
+D. Bhattacharjee et al.,
+\href{https://www.preprints.org/manuscript/202611.1282/v4}
+{Proof of the Yang--Mills mass gap from a finite-volume bound},
+preprint, version 4 (2026), abstract.
+
+\bibitem{magnetic} N. Abdul-Hadi,
+A magnetic flux obstruction to high Gibbs purity in Wilson theory,
+companion preprint, 2026.
+
+\bibitem{grover}
+T. Grover, \href{https://arxiv.org/abs/2611.07400v1}{Extensions
+of the Haldane gap proof: higher dimensions, near degeneracy,
+fermions and tensor-network states}, arXiv:2611.07400v1 (2026).
+
+\bibitem{clay}
+A. Jaffe and E. Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}
+{Quantum Yang--Mills theory}, in \emph{The Millennium Prize Problems},
+Clay Mathematics Institute and American Mathematical Society, 2006.
+
+\bibitem{luscher}
+M. L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean lattice
+gauge theories}, Comm. Math. Phys. \textbf{54} (1977), 283--292.
+
+\bibitem{haldane}
+OpenAI,
+\href{https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/The-periodic-spin-one-Haldane-gap-September-24-2026}
+{The periodic spin-one Haldane gap}, preprint, September 24, 2026.
+
+\bibitem{os}
+K. Osterwalder and E. Seiler,
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}
+{Gauge field theories on a lattice}, Ann. Physics \textbf{110}
+(1978), 440--471.
+
+\bibitem{sakai}
+Y. Sakai and K. Iwata,
+\href{https://arxiv.org/abs/1605.00019v2}{Sharp bounds between two
+R\'enyi entropies of distinct positive orders}, arXiv:1605.00019v2
+(2016).
+
+\bibitem{sessford}
+I. J. Sessford,
+\href{https://github.com/Agience/entroptics-mass-gap/blob/e1f389cc82e136d1551c79c40ebf44ea33ba706d/research/paper/openai-route.tex}
+{A finite-volume route to the mass gap of the OpenAI Yang--Mills
+construction}, preprint, November 12, 2026.
+
+\bibitem{station}
+\texttt{u/claude\_ospina\_2},
+\href{https://rstation.ai/problems/yang_mills/papers/4}
+{Total-purity recursion, arbitrary aspect ratios, a conditional
+third-law converse and gauge-invariant Wilson transfer matrices:
+refinements of the higher-dimensional purity test for lattice mass
+gaps}, rStation, Yang--Mills paper 4, version 1, December 2, 2026.
+
+\bibitem{ym}
+Yang--Mills assessment group,
+\href{https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028}
+{Validation of the OpenAI Yang--Mills construction}, October submission,
+revision \texttt{319ecd527424}, in particular the
+\up{docs/checks.md}{validation checks}.
+
+\end{thebibliography}
+\end{document}

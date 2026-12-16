@@ -1,0 +1,863 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Local loop data and electric flux sectors in Wilson theory}]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\law}{\mathbb P}
+\newcommand{\cen}{\mathcal Z}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\src}[2]{\href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM/#1.lean}{#2}}
+\title[Local loop data and electric flux sectors]{Local loop data and electric flux sectors\\ in Wilson theory}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Lattice gauge theory, thermal spectrum, holonomy, electric
+flux, eigenvalue comparison}
+\begin{document}
+\begin{abstract}
+We recover the thermal eigenvalues of a periodic Wilson lattice
+to arbitrary absolute accuracy from joint probabilities of
+finite local measurements. We use simultaneous conjugacy classes
+of tuples of contractible loops of bounded lattice diameter.
+On two opposite slices their information leaves a relative
+center ambiguity. Local measurements along three joining sheets
+resolve it. For error $\epsilon$ in the sum of absolute eigenvalue
+errors, $O(\log(n(1+\beta)/\epsilon))$ bits per local measurement
+suffice on a torus of side $n$ and inverse coupling $\beta$.
+We also give a comparison of low-level counts in charged and
+neutral sectors, with sharp energy factor two for general
+positive transfer kernels. This yields a sufficient test using
+only the neutral ensemble at a slightly shorter period. Neither
+the number of joint outcomes nor the thermal rank required at a
+positive physical rate is bounded by the local precision estimate.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+The positive kernel between opposite slices of a Wilson torus
+is the square root of their joint probability density up to a
+constant. Its singular values determine the thermal spectrum.
+Measuring a whole gauge orbit on each slice would suffice, but
+a measurement restricted to contractible loops has a symmetry
+under center transformations at spatial seams. This symmetry
+acts independently on the two records, whereas the joint law of
+the full slices has the corresponding simultaneous symmetry.
+We give two ways of dealing with the difference.
+
+Throughout let $G$ be a compact connected simple Lie group,
+$\cen$ its finite center, and $\pi$ a fixed faithful unitary
+representation. On a spatial three-torus with $n$ sites in
+each direction take the Wilson action with inverse coupling
+$\beta>0$ and single-face defect
+\[
+           W(g)=1-\frac{\operatorname{Re}\operatorname{tr}\pi(g)}
+                            {\dim\pi}.
+\]
+Use product Haar probability for the reference measure. Let $T$
+be the one-step Wilson transfer divided by its largest eigenvalue.
+At temporal period $2m$ steps, set
+\[
+         \rho=\frac{T^{2m}}{\Tr T^{2m}}.
+\]
+Let $\Gamma=\cen^3$ act on spatial slices by multiplying all
+positive links crossing the seam in direction $i$ by the $i$th
+component. Let $P_0$ be the projection onto its invariants,
+and put $\rho_0=P_0T^{2m}/\Tr(P_0T^{2m})$. We refer to this
+sector as neutral. Gauge invariance is already imposed by the
+nonzero part of $T$.
+
+A local record consists of a simultaneous conjugacy class of a
+tuple of based loop holonomies, or a finite quantization of such
+data. The loops we use are contractible. The number of loops per
+record and their diameters in lattice units are bounded solely
+in terms of the group. In particular the record is gauge invariant.
+It can contain more information than the individual traces of
+the loops.
+
+\begin{theorem}[Two slices and three sheets]\label{main}
+Take $2m=n$ even and sufficiently large. For $0<\epsilon<1/2$
+there are finite local records, each using at most
+\begin{equation}\label{budget}
+               C\log(n(1+\beta)/\epsilon)\quad\text{bits},
+\end{equation}
+with the following properties.
+\begin{enumerate}
+\item On the two opposite slices use $O(n^3)$ records. On the
+neutral ensemble of Section~\ref{sector}, let $q$ be their joint
+probability table. The squared singular values of the
+\emph{entrywise} square root of $q$ approximate the eigenvalues
+of $\rho_0$ with sum of absolute errors at most $\epsilon$.
+This part also holds for even periods $2m\ge4$ different from
+$n$.
+\item For the ordinary periodic law add $O(n^2)$ local records
+along three sheets, each swept out by a fixed spatial coordinate
+circle from time $0$ to time $m$. From the joint law one obtains
+a probability table as in~\eqref{lift} below whose entrywise
+square root gives the same accuracy for $\rho$.
+No joining sheets are needed if the center is trivial.
+\end{enumerate}
+The two spectra being compared are in decreasing order with
+multiplicities, padded by zeros. Constants can depend on $G,\pi$.
+\end{theorem}
+
+Here and below the number of records counts their locations and
+types, not the number of possible joint outcomes. The theorem
+uses exact probabilities of finite outcomes. It gives no efficient
+sampling guarantee. The individual measurements in part 2 have
+bounded support even though the support of the full collection
+contains noncontractible cycles.
+
+For the second approach, let $a>0$ be the mesh. A positive
+transfer eigenvalue $\lambda$ has energy $-a^{-1}\log\lambda$.
+Write $N_\chi(b)$ for the number of levels with energy at most
+$b$ in character $\chi$ of $\Gamma$, and $N_0$ for the invariant
+count. The comparison proved in Section~\ref{comparison} gives,
+for $0\le 2b<B$,
+\begin{equation}\label{compare}
+         N_\chi(b)\le
+           \frac{1-\e^{-aB}}{\e^{-2ab}-\e^{-aB}}\,N_0(B).
+\end{equation}
+In particular the factor stays bounded as $a\downarrow0$ with
+$b,B$ fixed. Ordinary domination of heat traces at long inverse
+temperature $s$ would give the factor $\exp(sb)$ times the neutral
+trace, which can be much larger. Using both estimates, one obtains
+a sufficient condition for a gap based on part 1 alone at a
+slightly shortened period. This application uses a separate
+theorem on counting transitions~\cite{rank}.
+
+\subsection{Prior work}
+
+We use the positive transfer construction of
+L\"uscher~\cite{luscher}. For the relation between center twists
+and electric flux sectors see, for example, de Forcrand and von
+Smekal~\cite{twist}. The relation of a gauge stabilizer to
+the holonomy centralizer is classical, including in the setting
+of generalized connections~\cite{fleischhack}. Our reconstruction
+uses a finite common set of local shapes, uniform quantitative
+control of their ill-conditioned configurations, and the three
+relative center labels. The square root of the joint density of
+opposite slices appears in the thermal rank test of~\cite{rank}.
+
+The comparison of eigenvalues by pointwise norms and rank has
+a long history, including work of Gallot and Meyer~\cite{gm}
+and Bordoni~\cite{bordoni,bordoni2}. Those comparison principles
+use inequalities of Kato type. We work directly with a positive
+integral kernel. The matrix absolute value avoids the compression
+of an entire system of eigenfunctions into one scalar length.
+The underlying matrix estimate is related to the Hilbert--Schmidt
+inequality of Araki and Yamagami~\cite{ay}. We give a direct
+proof, including a quadratic estimate for averages of transfer
+eigenvalues. No claim of priority for the underlying methods
+is intended.
+
+\section{The two ensembles}\label{sector}
+
+Write $X$ for the space of spatial link assignments and $\lambda$
+for product Haar probability on $X$. A vertex gauge transformation
+$g$ acts on a link from $v$ to $w$ by $x_e\mapsto g_v x_e g_w^{-1}$.
+The spatial center transformations preserve all spatial plaquettes
+and commute with the gauge transformations. They act on functions
+by pullback with the inverse transformation.
+
+The Wilson kernel has half the spatial action at either end
+and integrates the temporal links. Its kinetic part is the
+product of one-link central convolutions projected onto gauge
+invariants. Expanding the exponential of the character and its
+conjugate in the Wilson factor gives positive convolutions.
+The projection commutes with them, so the full transfer is
+positive self-adjoint. It has a continuous, strictly positive
+kernel, possibly with an operator nullspace on the full slice.
+It commutes with $\Gamma$, since the two copies of each center
+factor cancel on a temporal plaquette. The top eigenvalue is
+attained in the invariant sector. Indeed taking the absolute
+value of a top eigenfunction can only increase its quadratic
+form, so the resulting nonnegative function is still a top
+eigenfunction. Its average over the finite group is nonzero.
+All traces from two steps onwards are finite by the
+Hilbert--Schmidt property.
+
+Let $K$ be the kernel of $T^m$ and $K_0$ that of $P_0 T^m$.
+For $x,y\in X$,
+\[
+ K_0(x,y)=\frac1{|\Gamma|}\sum_{\gamma\in\Gamma}K(x,\gamma y).
+\]
+Both kernels are real, symmetric, positive pointwise and gauge
+invariant separately at both ends. The first is invariant under
+simultaneous center transformations, the second under independent
+ones. The opposite slice densities with respect to
+$\lambda\otimes\lambda$ are
+\begin{equation}\label{dens}
+           Q(x,y)=\frac{K(x,y)^2}{\Tr T^{2m}},\qquad
+       Q_0(x,y)=\frac{K_0(x,y)^2}{\Tr(P_0T^{2m})}.
+\end{equation}
+The first formula follows by gluing the two halves of the periodic
+torus. The second defines the neutral ensemble. For invariant
+records its probabilities can also be obtained by summing
+positive Wilson weights with a single center twist at the closing
+seam. Indeed, for separately invariant $f(x,y)$,
+\begin{align*}
+ &\iint f(x,y)K_0(x,y)^2\dd\lambda(x)\dd\lambda(y)\\
+ &\qquad=\frac1{|\Gamma|}\sum_{\gamma\in\Gamma}
+       \iint f(x,y)K(x,y)K(y,\gamma x)\dd\lambda(x)\dd\lambda(y)
+\end{align*}
+by a change of variables in $y$. The weights are added before
+normalization. An equal average of separately normalized twisted
+laws need not give these probabilities.
+
+For any positive integer $j$ with $j\ge2$, the integral formula
+for a twisted trace gives
+\begin{equation}\label{dom}
+  \Tr T^j\le|\Gamma|\Tr(P_0 T^j),\qquad
+   0\le\Tr(P_\chi T^j)\le\Tr(P_0 T^j),
+\end{equation}
+where $P_\chi$ projects onto character $\chi$. In fact each
+$\Tr(U_\gamma T^j)$ is the integral of a positive kernel evaluated
+at mutually transformed arguments, with $U_\gamma$ the action on
+functions. The trivial character adds these terms with equal
+positive coefficients and the other characters insert phases.
+Moreover the single-slice marginal of $Q_0$ is bounded by
+$|\Gamma|$ times that of $Q$. This follows from~\eqref{dom}
+and the diagonal comparison
+\[
+         \int K_0(x,y)^2\dd\lambda(y)
+                    \le \int K(x,y)^2\dd\lambda(y).
+\]
+
+Use a fixed bi-invariant Riemannian distance $d_G$ on $G$ and maximum edge
+distance on $X$. The Wilson defect is Lipschitz. Changing one
+endpoint of $K$ by at most $\delta$ on each edge changes only
+the spatial half action and the adjacent temporal plaquettes at
+that end, before integration. Thus
+\begin{equation}\label{osc}
+  |\log K(x,y)-\log K(x',y)|\le C\beta n^3\delta
+              \quad\text{if}\quad \max_e d_G(x_e,x'_e)\le\delta .
+\end{equation}
+The estimate also holds for $K_0$ and at either end. One can first
+make any transformation at that end which leaves the corresponding
+kernel unchanged.
+
+
+\section{Local frames and a center ambiguity}\label{frames}
+
+Give the Lie algebra of $G$ a fixed invariant inner product.
+Let $\mathcal A$ be the real linear span of the matrices $\Ad(g)$,
+with its Hilbert--Schmidt metric. Write $p=\dim_{\R}\mathcal A$.
+For a tuple $H=(H_1,\ldots,H_p)\in G^p$, define
+\[
+            s(H)=\min_{\|t\|_2=1}\left\|\sum_{i=1}^p
+                              t_i\Ad(H_i)\right\|_{\HS}.
+\]
+This number is unchanged under simultaneous conjugation. When
+$s(H)>0$ we use the tuple as a frame.
+
+\begin{lemma}[Stability of a frame]\label{stable}
+For $0<\tau\le1$, $s(H)\ge\tau$, and $g\in G$ one has
+\begin{equation}\label{framecontrol}
+     d_G(g,\cen)\le \frac C\tau
+                    \max_i d_G(g H_i g^{-1},H_i).
+\end{equation}
+For independent Haar elements $H_i$ and some $\alpha>0$,
+\begin{equation}\label{small}
+               \law\{s(H)<\tau\}\le C\tau^\alpha.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Writing any $\Ad(h)$ in the indicated basis costs at most $C/\tau$
+in the sum of absolute coefficients. Since $\Ad$ is Lipschitz,
+\[
+ \sup_{h\in G}\|[\Ad(g),\Ad(h)]\|_{\HS}
+                \le \frac C\tau\max_i d_G(gH_i g^{-1},H_i),
+\]
+with the matrix commutator on the left. The left side vanishes
+exactly on the center. Indeed the kernel of $\Ad$ on a connected
+group is its center, as is seen by conjugating exponentials. If
+the adjoint matrices commute, the group commutator of $g$ and $h$
+is central for every $h$. Connectedness in $h$ and discreteness
+of $\cen$ make that commutator the identity. Near $1$, the
+differential $Y\mapsto([\operatorname{ad}(Y),\Ad(h)])_{h\in G}$
+is injective. Vanishing would give
+$\operatorname{ad}(\Ad(h)Y)=\operatorname{ad}(Y)$ for every $h$,
+so $Y=0$ by simplicity. A uniform Taylor bound on the compact
+set of $h$ and the positive minimum of the differential norm on
+the unit sphere now give a lower bound by $c\,d_G(g,1)$ near
+$1$. Translate to the other central points and use compactness
+elsewhere. This proves~\eqref{framecontrol}.
+
+For~\eqref{small}, take the determinant of the columns $\Ad(H_i)$
+in a fixed orthonormal basis of $\mathcal A$. This is a nonzero
+real analytic function on the connected compact manifold $G^p$,
+since a basis can be selected from the spanning set. If
+$s(H)<\tau$, its absolute value is at most $C\tau$ by boundedness
+of the other singular values. We recall the elementary power
+bound for such an analytic function. At each zero some derivative
+in one coordinate direction, after a linear change of coordinates,
+is nonzero, by analyticity and polarization. On a small box this
+derivative of order $k$ has absolute value bounded below.
+On each parallel line the set where the function has absolute
+value at most $t$ has length at most $C_k t^{1/k}$. Indeed from
+a set of length $b>0$ choose $k+1$ points with mutual distances
+at least $b/(3(k+1))$ by successively discarding intervals about
+the chosen points. Their divided difference has absolute value
+at most $C_k t b^{-k}$ and equals a $k$th derivative divided by
+$k!$. Integrate over lines using the bounded coordinate density
+of Haar measure. A finite cover of the zero set and a positive
+minimum off this cover prove the claim.
+\end{proof}
+
+\subsection{Choice of loops}
+
+At each needed space-time vertex $v$, take $p$ spatial loops
+based at $v$. The $i$th follows direction 1 for $i$ steps, goes
+around the elementary square in directions 2 and 3 at that
+point, then retraces the stem. Write $H(v)$ for the tuple of
+holonomies. We assume $n>2p+4$. The chosen squares are mutually
+edge-disjoint and avoid the stem edges. For every vertex use
+the conjugacy class of the tuple and the flag $s(H(v))\ge\tau$.
+For every measured positive edge $e=(v,w)$ use the joint
+simultaneous conjugacy class of
+\begin{equation}\label{edge}
+            \big(H(v),\,U_e H(w) U_e^{-1}\big).
+\end{equation}
+For each measured square $f$ based at $v$ also use the class of
+\begin{equation}\label{face}
+                              \big(H(v),\,U_f\big).
+\end{equation}
+Conjugations on tuples are componentwise. On a whole spatial
+slice we measure every vertex, edge and square. On a joining
+sheet use these records on the vertices, edges and squares of
+the sheet. The frames use their prescribed spatial loops even
+at the boundary of that sheet.
+
+\begin{lemma}[Probability of poor conditioning]\label{bad}
+Under the Wilson law, at any vertex of the torus,
+\[
+        \law_\beta\{s(H(v))<\tau\}
+               \le C(1+\beta)^{p\dim G/2}\tau^\alpha.
+\]
+The bound is uniform over the temporal periods considered here.
+For a slice of the neutral ensemble the same estimate holds with
+a factor $|\Gamma|$.
+\end{lemma}
+
+\begin{proof}
+Given all other links, one positive link has density proportional
+to $\exp(-\beta f(g))$, with $f$ a sum of at most six translates
+of the defect or its inverse-argument version. The second
+derivatives are bounded uniformly. In a ball of radius
+$c/\sqrt{1+\beta}$ about a minimizer the exponent is within a
+constant of its maximum. The Haar volume of the ball is at least
+$c'(1+\beta)^{-\dim G/2}$, so the conditional density is at most
+$C(1+\beta)^{\dim G/2}$. Conditioning on fewer variables also
+gives this bound. Choose one edge from each of the $p$ squares
+and condition on the complement. The joint density of the chosen
+edges is bounded by the product of the bounds, by successive
+conditioning. For fixed complement each holonomy is a translate
+of its chosen edge, possibly inverted, on the left and right.
+Apply~\eqref{small}. Use the marginal comparison following
+\eqref{dom} for the neutral case.
+\end{proof}
+
+\subsection{Recovering the orbits}
+
+The distance between two conjugacy classes of tuples is the
+minimum, over common conjugation of one tuple, of their maximum
+component distance. This defines a metric by compactness and
+bi-invariance. Write $U\sim_\eta U'$ on a measured complex if
+corresponding records have distances at most $\eta$, ignoring
+the flags. A center cochain assigns $c_e\in\cen$ to each positive
+edge with inverse on a reversed edge. Call it flat if the product
+around every measured square equals $1$.
+
+\begin{lemma}[Gluing]\label{glue}
+Suppose $U\sim_\eta U'$ and $s(H(v))\ge\tau$ for $U$ at all
+measured vertices. Assume $\eta\le c\tau$. Then on the measured
+edges there are vertex values $g_v\in G$ and a flat center cochain
+such that
+\begin{equation}\label{align}
+          d_G(U'_e,c_e g_v U_e g_w^{-1})\le C\eta/\tau
+             \qquad (e=(v,w)).
+\end{equation}
+On one full spatial slice the cochain can be replaced, after
+changing the $g_v$, by one seam transformation $\gamma\in\Gamma$.
+For two slices joined by the three sheets, the same $\gamma$
+works on both slices.
+\end{lemma}
+
+\begin{proof}
+Choose $g_v$ aligning the frame at $v$ with error at most $\eta$.
+Any second such aligner is within $C\eta/\tau$ of $g_v$ times a
+central element by~\eqref{framecontrol}. In~\eqref{edge} choose
+an aligner $a_e$ at $v$. Then $(U'_e)^{-1}a_e U_e$ also aligns
+the frame at $w$ with error at most $\eta$. Comparing to $g_v,g_w$
+at the two ends gives~\eqref{align}. Similarly~\eqref{face} gives
+\[
+                  d_G(U'_f,g_v U_f g_v^{-1})\le C\eta/\tau .
+\]
+Multiplying~\eqref{align} around the face shows that the product
+of the $c_e$ is within $C'\eta/\tau$ of $1$. A small choice of $c$
+makes this product $1$ by finiteness of the center.
+
+On a torus take the three products along the positive coordinate
+circles through the origin. Flatness identifies these products on
+all parallel circles. Divide the cochain by the corresponding
+seam transformation. The result has trivial periods and is a
+vertex coboundary. Indeed, on the lifted lattice define vertex
+values by path products, which are independent of path since
+interchanging adjacent coordinate steps uses a square relation and
+a step followed by its reverse cancels. Trivial periods make the
+values periodic. Absorb them into the $g_v$. On each joining
+sheet the products of the cochain along the two circles agree by
+multiplying the square relations across it. Thus the three seam
+values coincide at both ends.
+\end{proof}
+
+We also need separation of the possible lifts. On a slice let
+$d_{\rm orb}(U,U')$ be the minimum maximum edge distance after
+a vertex gauge transformation. There is $c_2>0$ such that for
+a slice with all frames satisfying $s(H(v))\ge\tau$,
+\begin{equation}\label{separate}
+             d_{\rm orb}(U,\gamma U)\ge c_2\tau
+                         \quad(\gamma\ne1).
+\end{equation}
+To see this, suppose a gauge transformation $g$ aligns the two
+slices within $\delta$. Each frame loop has bounded length and
+is unchanged by the center seams. Telescoping along it shows
+that $g_v$ commutes with the tuple up to error $C\delta$.
+By~\eqref{framecontrol} choose $z_v\in\cen$ within
+$C\delta/\tau$ of $g_v$. The seam cochain therefore agrees on
+each edge with $z_v z_w^{-1}$ up to error $C'\delta/\tau$.
+For small enough $\delta/\tau$ this is equality, contrary to a
+nontrivial period.
+
+In particular the exact, unquantized records on a slice determine
+the orbit modulo center seams outside a null set. Conversely
+every one of those seam transformations preserves the slice
+records. With a nontrivial center, two separate slice records
+alone cannot determine a relative lift exactly under the periodic
+law. Indeed the joint density~\eqref{dens} is strictly positive,
+so transforming one endpoint separately preserves null sets while
+changing its lift on the full-measure set with free seam action.
+This last observation concerns identification of the configurations.
+It does not give a lower bound on the importance of any charged
+sector in a limit.
+
+\section{Finite precision and the thermal spectrum}
+
+Partition each tuple orbit space into finitely many Borel sets
+of diameter at most $\eta$. One can use at most $C\eta^{-C}$
+sets for $0<\eta<1$. Indeed a cover of the compact product group
+by that many balls of radius $\eta/2$ is obtained from finitely
+many coordinate charts. Project the balls to the orbit space,
+using closed balls for measurability, and break ties in order.
+Keep the frame flags exactly. Let $I(x)$ be the resulting list
+of all spatial records on a slice. Call its value $i$ good if all
+flags pass. In each nonempty good class choose a representative
+$x_i$. By Lemma~\ref{glue} every $x$ of that class has a label
+$h(x)\in\Gamma$ satisfying
+\begin{equation}\label{height}
+               d_{\rm orb}(x,h(x)x_i)\le C_3\eta/\tau .
+\end{equation}
+If $\eta\le c_3\tau^2$ this label is unique by~\eqref{separate},
+and $h(\gamma x)=\gamma h(x)$. It is measurable by the continuity
+of the orbit distances. For a bad class set $h(x)=1$ merely to
+define a label everywhere.
+
+For two full space-time assignments with identical finite records
+on the two slices and sheets, and all flags passing, Lemma~\ref{glue}
+aligns the two pairs of slices up to the same seam $\gamma$, with
+error $C_3\eta/\tau$ on either slice. By~\eqref{height} and the
+triangle inequality each of the two labels must therefore change
+by the same factor $\gamma$, using~\eqref{separate} and decreasing
+$c_3$ to accommodate three errors. It follows that
+$h(x)^{-1}h(y)$ is a function of the finite records when all flags
+pass. Define $w$ by this function, and take $w=1$ if a flag fails.
+Equivalently one can use any compatible full assignment for each
+realizable good list. Only its recorded data enter the answer.
+
+\begin{lemma}[From a table to a kernel]\label{table}
+Let $K_*$ be either kernel in~\eqref{dens} and
+$F=K_*/\|K_*\|_{\HS}$, so $F^2$ pointwise is the corresponding
+joint density. Take a finite measurable partition of $X$ into
+labels, and let $q_{ij}$ be the probabilities of the pairs of
+labels. Suppose the probability of at least one bad label is
+at most $\delta$. On every rectangle of two good labels assume
+that $\log F$ has oscillation at most $v\le1$. If
+$\widetilde q$ is any probability table on the same labels then
+the sum of absolute errors between the eigenvalues of $FF^*$
+and the squared singular values of the matrix
+$[\sqrt{\widetilde q_{ij}}]$ is bounded by
+\[
+           C\left(v+\sqrt\delta+
+              \sqrt{\sum_{i,j}|q_{ij}-\widetilde q_{ij}|}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+For the table $q$ use normalized indicators of label sets of
+positive Haar measure as an orthonormal family. In these bases
+the matrix of square roots corresponds to the step kernel with
+value $\sqrt{q_{ij}/(\lambda_i\lambda_j)}$ on each rectangle,
+where $\lambda_i$ is its label's Haar mass. This is the root mean
+square of $F$ there. Its squared error integrated over a good
+rectangle is at most $(\e^v-1)^2 q_{ij}$. The integrated squared
+error elsewhere is at most $4\delta$. Null labels have zero rows
+and columns for $q$ and can be included by padding the spaces.
+Passing to $\widetilde q$ costs at most
+$(\sum|q_{ij}-\widetilde q_{ij}|)^{1/2}$ in Hilbert--Schmidt
+norm by the scalar square root inequality.
+
+For completeness the decreasing singular value lists $s,t$ of
+two Hilbert--Schmidt operators satisfy
+$\|s-t\|_{\ell^2}\le\|F_1-F_2\|_{\HS}$. Indeed the real part of
+the Hilbert--Schmidt pairing in two singular decompositions is
+at most $\sum_{i,j}s_i t_j c_{ij}$, where $c_{ij}$ is the product
+of the absolute left and right singular-vector overlaps.
+Row and column sums of $c$ are at most one by Cauchy--Schwarz.
+Thus the sum of its first $k$ rows and $l$ columns on the
+intersection is at most $\min(k,l)$. Decomposing each decreasing
+list into positive sums of initial interval indicators bounds
+the pairing by $\sum_i s_i t_i$, which gives the claim by
+expanding the square. Both operators under consideration have
+Hilbert--Schmidt norm one. Hence $\sum_i|s_i^2-t_i^2|$ is at
+most twice the Hilbert--Schmidt error.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For part 1 take the partition by $I(x)$ and $K_*=K_0$. On a good
+label the kernel is invariant under the separate transformations
+in~\eqref{height}, so~\eqref{osc} gives oscillation at most
+$C\beta n^3\eta/\tau$ on good rectangles. Take $\widetilde q=q$.
+
+For part 2 use the ideal partition by $D(x)=(I(x),h(x))$, with
+$K_*=K$. On any good label of this partition the seam is fixed,
+so the same oscillation bound holds by gauge invariance. The
+probability table we use in place of the ideal table is
+\begin{equation}\label{lift}
+ \widetilde q_{(i,u),(j,v)}
+     =\frac1{|\Gamma|}\law_\beta\{I(x)=i,\ I(y)=j,\ w=u^{-1}v\},
+               \qquad u,v\in\Gamma .
+\end{equation}
+All records and flags are invariant under simultaneously changing
+the spatial seams at every time. This is a symmetry of the
+periodic Wilson law, including on the joining sheets. On the
+event that all flags pass, the labels change by simultaneous
+multiplication and their relative value is $w$. The two
+subprobability tables restricted to this event therefore coincide
+by averaging over $\Gamma$. The sum of absolute differences of
+the whole tables is at most twice the failure probability. This
+argument uses an ideal partition of \emph{one} slice in
+Lemma~\ref{table}. The extra data from the sheets serve to
+identify joint probabilities. They are not used as a label of
+one endpoint. If $\Gamma$ is trivial the tables agree without
+using the sheets.
+
+In either part, the probability of any failed flag is bounded by
+$C n^3(1+\beta)^{p\dim G/2}\tau^\alpha$ by Lemma~\ref{bad} and
+a union bound over the vertices used. In part 2 the sheets
+require only $O(n^2)$ more vertices, edges and squares. Choose
+\[
+       \tau=c_4(\epsilon/(n(1+\beta)))^{C_4},\qquad
+       \eta=c_5\frac{\epsilon\tau^2}{n^3(1+\beta)}
+\]
+with $C_4$ sufficiently large and positive $c_4,c_5$ sufficiently
+small. Then the failure probability and oscillation are small
+enough in Lemma~\ref{table} to give error at most $\epsilon$,
+and the gluing and uniqueness conditions hold. Since
+$\log(1/\eta)=O(\log(n(1+\beta)/\epsilon))$, the size of each
+local alphabet obeys the bit bound~\eqref{budget}. Finally the
+operators $FF^*$ in the two applications are $\rho_0$ and $\rho$
+respectively, by~\eqref{dens} and self-adjointness.
+\end{proof}
+
+\section{Comparing sectors}\label{comparison}
+
+Let $T$ more generally be a compact, positive self-adjoint
+contraction on $L^2(X,\lambda)$ given by a nonnegative real
+symmetric kernel. Suppose a group acts by measure-preserving
+transformations commuting with $T$. For a unitary representation
+$\sigma$ on $\C^d$, let $\mathcal H_\sigma$ be the subspace of
+$\C^d$-valued functions satisfying $f(\gamma x)=\sigma(\gamma)f(x)$
+in $L^2$ for each $\gamma$. The operator $T$ acts componentwise.
+Write $\lambda_i$ for the decreasing eigenvalues on
+$\mathcal H_\sigma$, and $\mu_i$ for the decreasing eigenvalues
+on the scalar invariant subspace. Pad finite lists by zeros.
+
+\begin{theorem}[Partial sums]\label{partial}
+For every integer $N\ge1$,
+\begin{equation}\label{partialsum}
+       \left(\frac1N\sum_{i=1}^N\lambda_i\right)^2
+              \le \frac1N\sum_{i=1}^N\mu_{\lceil i/d\rceil}.
+\end{equation}
+Consequently for the one-dimensional characters of the Wilson
+center action~\eqref{compare} holds.
+\end{theorem}
+
+\begin{proof}
+It suffices to treat $N$ with $N$ positive eigenvalues, since
+padding with zeros decreases the left side at least as fast as
+the right. Take orthonormal eigenfunctions $v_i$ for these
+levels and form the $d$ by $N$ matrix $V(x)$ with these columns.
+Put
+\[
+ F(x)=|V(x)|=(V(x)^*V(x))^{1/2},\qquad r(x)=\|V(x)\|_{\HS}.
+\]
+Every entry of $F$ is invariant. We have
+$\int F^2\dd\lambda=I_N$, $\int r^2\dd\lambda=N$ and
+$\operatorname{rank}F(x)\le d$ almost everywhere. For a constant
+$N$ by $N$ matrix $M$, the rank bound gives
+\[
+ \int|\Tr M^*F|^2\dd\lambda
+      \le d\int\|M^*F\|_{\HS}^2\dd\lambda=d\|M\|_{\HS}^2.
+\]
+In particular the frame operator of the entries $F_{ij}$ has
+norm at most $d$ and trace $N$. Indeed the preceding inequality
+bounds the norm squared of their synthesis map. Using the
+diagonal of the frame operator in an eigenbasis of the invariant
+operator gives
+\begin{equation}\label{upper}
+    \sum_{i,j}\langle F_{ij},T F_{ij}\rangle
+       \le \sum_{i=1}^N \mu_{\lceil i/d\rceil},
+\end{equation}
+by putting as much mass as possible on the largest eigenvalues.
+
+For rectangular matrices $V,W$ of the same size one has
+\begin{equation}\label{polar}
+ |\Tr V^*W|^2\le
+       \Tr(|V||W|)\,\|V\|_{\HS}\|W\|_{\HS}.
+\end{equation}
+Indeed write $V=U|V|$, $W=J|W|$ with partial isometries
+$U,J$. Split the trace of $|V|U^*J|W|$ cyclically into the
+two factors $|V|^{1/2}U^*J|W|^{1/2}$ and
+$|W|^{1/2}|V|^{1/2}$. The squared Hilbert--Schmidt norm of the
+second is $\Tr(|V||W|)$, and that of the first is at most
+$\|V\|_{\HS}\|W\|_{\HS}$ by Cauchy--Schwarz and contractivity
+of the partial isometries. This proves~\eqref{polar}.
+
+Integrate the square root of~\eqref{polar} for $V(x),V(y)$
+against the nonnegative kernel of $T$, using the triangle
+inequality on the left and Cauchy--Schwarz on the right.
+This gives
+\[
+       \left(\sum_{i=1}^N\lambda_i\right)^2
+           \le\left(\sum_{i,j}\langle F_{ij},TF_{ij}\rangle\right)
+                   \langle r,Tr\rangle .
+\]
+The last factor is at most $N$ by contractivity. Apply~\eqref{upper}.
+For $d=1$ use $\sigma=\overline\chi$ with the pullback
+convention of Section~\ref{sector}. Take $N=N_\chi(b)>0$ and bound the first $N$
+invariant eigenvalues by one for the first $N_0(B)$ and by
+$\e^{-aB}$ thereafter. This gives
+$N\e^{-2ab}\le N\e^{-aB}+(1-\e^{-aB})N_0(B)$, as desired.
+\end{proof}
+
+\begin{proposition}[Sharp energy scale]\label{sharp}
+No constant below two in the condition $B>2b$ suffices for a
+dimension-independent comparison of $N_\chi(b)$ by a constant
+times $N_0(B)$, even for a two-element group and a strictly
+positive Markov kernel with positive Markov roots of every order.
+\end{proposition}
+
+\begin{proof}
+On $\{-1,1\}^M$ with uniform probability take the tensor power
+of the two-point Markov operator with eigenvalue one on constants
+and $\e^{-ab}$ on the sign, where $b>0$. Use simultaneous sign
+reversal as the group action. Products of distinct signs are
+an orthonormal basis with energy $b$ times their degree and
+character given by its parity. There are $M$ odd vectors of
+energy $b$, whereas the only even vector up to scalar below
+$2b$ is the constant. The roots are obtained by replacing $a$
+by $a/k$ for positive integers $k$. This also shows asymptotic
+equality in~\eqref{partialsum} at $N=M$ in the odd sector for
+$M\to\infty$. The first $M$ invariant levels then consist of
+one constant and $M-1$ degree-two vectors.
+\end{proof}
+
+This is an example for the abstract comparison. It is not a model
+of the Wilson gauge action.
+
+\section{Two tests on a refining family}\label{tests}
+
+Let $L=na$ tend to infinity as $a\to0$ on a family of original
+cubes. For $s$ an even multiple of $a$ write
+\[
+ Z(s)=\Tr T^{s/a},\qquad Z_0(s)=\Tr(P_0 T^{s/a}).
+\]
+Here $T$ is always the ground-normalized transfer of the parent
+cube, with its mesh, spatial volume and couplings unchanged.
+Given a finite probability table $q$ write $\mathcal S_r(q)$
+for the sum after the first $r$ squared singular values of
+$[\sqrt{q_{ij}}]$ in decreasing order.
+
+For the following application we assume the matching and transfer
+hypotheses in the thermal rank theorem of~\cite{rank}. In particular
+the original periodic expectations of separated local patterns
+have a full-support continuous resolution into vacuum phases with
+the stated clustering properties, dense local word vectors and
+relativistic spectral support. The specific input from~\cite{rank}
+is its theorem on the number of low-energy transitions. Write
+$N(b)$ for the unrestricted count and $E_i$ for all energies.
+If the energy interval $(0,q_*)$ is seen in a matched phase and
+\begin{equation}\label{tight}
+            \sum_{E_i>\delta}\e^{-L E_i}/Z(L)\longrightarrow0,
+\end{equation}
+then for any positive integer $k$ and any $b>kq_*+\delta$,
+\begin{equation}\label{packing}
+                   N(\delta)N(b)\ge c L^{3k}
+\end{equation}
+eventually for some $c>0$. The condition~\eqref{tight} concerns
+the original cube.
+
+\begin{corollary}\label{physical}
+Take $B>0$, and use precision $\epsilon=\e^{-2BL}$ in
+Theorem~\ref{main}. Suppose for $r\le L^{K+o(1)}$ with $K$
+finite and nonnegative that
+\begin{equation}\label{goal}
+               \mathcal S_r(q)\le \exp(-(B-o(1))L).
+\end{equation}
+For every integer $k\ge1$ with $3k>2K$ the following conclusions
+hold.
+\begin{enumerate}
+\item If $q$ is the table~\eqref{lift} on the original cube,
+every matched phase excludes energies in $(0,B/k)$.
+\item Alternatively use the neutral table of part 1 at an even
+number of steps of total length $s$ with
+\[
+       L-s=o(L),\qquad (L-s)/\log L\longrightarrow\infty .
+\]
+Then every matched phase excludes energies in $(0,B/(2k))$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In either case Theorem~\ref{main} gives the same bound as
+\eqref{goal} for the probability mass after the first $r$
+thermal eigenvalues in the corresponding ensemble. Call this
+tail $S$. The top probability is at least $(1-S)/r$, and energy
+zero is present in both ensembles. Thus the corresponding
+ground-normalized partition function is at most $r/(1-S)$.
+For any fixed $A<B$, each level at energy at most $A$ has
+probability at least $(1-S)\e^{-LA}/r>S$ eventually. Hence
+there are at most $r$ such levels in the tested sector.
+
+In part 1 this gives $N(A)\le r$ for every $A<B$ eventually.
+Also the left side of~\eqref{tight} is bounded by
+$S+r\e^{-L\delta}$ for each $\delta>0$. If the conclusion
+failed, one could choose $q_*<B/k$ with nonzero spectral
+projection on $(0,q_*)$, followed by $\delta>0$ and $b$
+with $kq_*+\delta<b<B$. This contradicts~\eqref{packing}.
+
+In part 2,~\eqref{dom} and the bound on $Z_0(s)$ give
+\[
+       \sum_{E_i>\delta}\frac{\e^{-L E_i}}{Z(L)}
+        \le \e^{-(L-s)\delta}Z(s)
+        \le \e^{-(L-s)\delta}|\Gamma|\,r/(1-S)=o(1)
+\]
+for each fixed $\delta>0$. Moreover $N_0(A)\le r$ for $A<B$.
+For any $b<B/2$ choose $2b<A<B$ and use~\eqref{compare} summed
+over the finitely many characters to obtain $N(b)\le C_b r$
+eventually. Repeating the contradiction with
+$kq_*+\delta<b<B/2$ proves part 2.
+\end{proof}
+
+For instance one can shorten by $\sqrt L$ up to mesh rounding.
+No matching to a new phase at that temporal period is required.
+Heat-trace domination alone at $s=L$ does not supply the
+small factor $\e^{-(L-s)\delta}$ in this argument. The sharpness
+in Proposition~\ref{sharp} is for the count comparison and makes
+no assertion of sharpness for the continuum conclusions.
+
+In the family assessed in~\cite{assessment}, use the
+\src{Source/Construction}{same Wilson family} and terminal
+couplings of the \src{RG/History}{selected history}. They are
+positive and of order $\log(1/a)$ by the running condition and
+\src{Gauge/Casimir}{positive slope}. The \src{Lattice/Scale}{side}
+is divisible by four and the \src{Extraction/Limits}{mesh and
+period limits} have the order used in~\cite{rank}. Thus the
+precision cost per local record is $O_B(L+\log n)$ on this
+trajectory. This statement about the local measurement follows
+from the finite theorem. The continuum implication uses the
+separate matching hypotheses above and the stated mathematical
+interpretation of the assessment. We have not rebuilt the
+external formal proof.
+
+The data in this paper consist of joint laws of increasing
+collections of cutoff-dependent observables. A limit of an
+individual loop of bounded lattice diameter would convey much
+less information. In particular the size of a table can still
+be exponential in the number of records. The small thermal tail
+in~\eqref{goal} is an additional dynamical estimate which we
+have not proved for the Wilson trajectory. Establishing a
+positive physical lower threshold for the Jaffe--Witten
+problem~\cite{clay} remains open.
+
+\paragraph{Exact finite checks}
+The accompanying \texttt{center\_records\_check.py} verifies
+full rank for an explicit nine-element $\mathrm{SU}(2)$ adjoint
+frame and checks 793 pairs of center period triples on two
+spatial tori with joining sheets. The tests also compare
+261 entries of lifted tables and the corresponding neutral
+gluing formulas, 1,530 hypercube prefixes and 1,728 polar trace
+inequalities. These are algebra checks, with no numerical
+extrapolation to the continuum.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{rank} N. Abdul-Hadi, Thermal rank and separated
+measurements in a vacuum theory, companion preprint (2026).
+\bibitem{ay} H. Araki and S. Yamagami,
+An inequality for Hilbert--Schmidt norm,
+Comm. Math. Phys. \textbf{81} (1981), 89--96.
+\bibitem{bordoni} M. Bordoni,
+\href{https://doi.org/10.1007/BF01459757}{Spectral estimates for
+Schr\"odinger and Dirac-type operators on Riemannian manifolds},
+Math. Ann. \textbf{298} (1994), 693--718.
+\bibitem{bordoni2} M. Bordoni,
+\href{https://www.numdam.org/item/TSG_1995-1996__14__69_0.pdf}{Comparaison
+de spectres d'op\'erateurs de type Schr\"odinger et Dirac},
+S\'em. Th\'eor. Spectr. G\'eom. \textbf{14} (1995--1996), 69--81.
+\bibitem{fleischhack} C. Fleischhack,
+\href{https://arxiv.org/abs/math-ph/0001006}{Gauge orbit types for
+generalized connections}, Comm. Math. Phys. \textbf{214} (2000),
+607--649.
+\bibitem{twist} P. de Forcrand and L. von Smekal,
+\href{https://arxiv.org/abs/hep-lat/0107018}{'t Hooft loops,
+electric flux sectors, and confinement in $\mathrm{SU}(2)$
+Yang--Mills theory}, Phys. Rev. D \textbf{66} (2002), 011504.
+\bibitem{gm} S. Gallot and D. Meyer,
+\href{https://doi.org/10.24033/asens.1568}{D'un r\'esultat hilbertien
+\`a un principe de comparaison entre spectres. Applications},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{21} (1988), 561--591.
+\bibitem{clay} A. Jaffe and E. Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, in \emph{The Millennium Prize Problems},
+Clay Mathematics Institute and American Mathematical Society (2006),
+Sections 3--4.
+\bibitem{luscher} M. L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean lattice
+gauge theories}, Comm. Math. Phys. \textbf{54} (1977), 283--292.
+\bibitem{assessment} Yang--Mills assessment group,
+\href{https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028}{Validation
+of the OpenAI Yang--Mills construction}, October submission,
+revision \texttt{319ecd527424} (2026).
+\end{thebibliography}
+\end{document}

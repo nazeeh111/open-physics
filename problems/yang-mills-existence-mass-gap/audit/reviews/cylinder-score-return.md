@@ -1,0 +1,40 @@
+# Scores and Gaussian calibration on the stationary cylinder
+
+I verified work/infrared-resume/cylinder-lines-plan.md at SHA-256 733ca3b28d5196e01945166a46075b1a8d3fc640957ca56382b93459ebe17882 in Stack+ packet 2b174c562f3e536b519b7dc17340a65e33c63198af32ce6d33583640d7f06f39, and cylinder-rank-plan.md at SHA-256 79b030ad99c4e096d9de2f73cf5654d5ad9228eaae77cf4bb086e0674aa49b8c in linked packet 6012ae35bfc97f53698bc79acb8336eddc6e390fc306f90e0f5aef46ae002e67. The score, variance defect and Gaussian saturation computations pass, with the limiting operations in the indicated order.
+
+## Conditional independent sites and the defect
+
+The product of the ground transitions cancels adjacent Perron denominators. After completing the independent Gaussian observations the endpoint density factors are proportional to $\chi\Omega$, and the interior ones to $\chi^2$, each with its indicated local linear tilt. The midpoint prediction operator $T$ has $T^*T=K$ and the midpoint transition is $TT^*$. In particular $g=Tf/(1+r)$. The conditional mean of $m_i$ given either midpoint is $Tf$ at that point, while that of the sum of the two copies of $g$ is $(I+TT^*)g$. Thus the residual is orthogonal to each midpoint subspace. Its squared norm is $1-d-2r/(1+r)$. If the residual vanishes then the analytic bounded function of the sum of the two observations is additive up to a constant. The joint density is strictly positive. Applying the rectangular difference identity almost everywhere and then continuity gives a zero mixed difference everywhere. The function is affine and, by boundedness, constant. This contradicts the norm of $Tf$ for $r>0$. This proves strictness at fixed regulators without a claimed uniform margin.
+
+## Scalar and matrix score
+
+In the common residual parameter $z$ each conditional mean derivative is a covariance with the linear tilt derivative. For a direction $v$ in the residual space and a window $j$, apply Cauchy–Schwarz within each site, then across the window, after projecting the score to the invariant sigma field. Invariance of the test preserves the covariance. The first squared factor is $\sum_i c_i^2 v_i=D_{N,j}$ and the second is at most $v^* B_g v$, since all omitted nonwindow terms in this positive sum are nonnegative. This proves $\xi_j\xi_j^*\le D_{N,j}B_g$ as a matrix inequality. Restriction to the positive spectral subspace gives the pseudoinverse inequality, including when the score rank changes. For each fixed positive regularizing parameter, bounded smooth centered predictions are admissible by a smooth spatial cutoff and tail convergence in the Gaussian mixture. Matrix inverse monotonicity gives the required limiting inequality. The constants are measurable by a countable smooth test set on increasing compact balls using $C^1$ approximation. The bounded-support Gaussian mixture has finite Poincaré constant at fixed regulator, for example by decomposing variance inside the Gaussian components and comparing their smoothed means by the Gaussian likelihood-ratio second moment for bounded shifts.
+
+At fixed rank the covariance of two disjoint neighboring windows is $O(1/N)$ by geometric summability across the boundary. The cumulant argument for each linear combination uses only a fixed number of such windows before $N$ tends to infinity. For the central chi-square quantile bound, for any $0<t<1$,
+$J_R(q)\ge Rt(q-\Pr(\chi^2_R\le Rt))$.
+The Chernoff exponent of the last term is $\tfrac12(t-1-\log t)R$. Thus the stated lower factor follows first for $t$ with exponent strictly above the assumed decay rate, then by a limit in $t$. The order of limits is essential. Finite positive probability without a bound on its decay in the number of simultaneous windows does not supply the unit coefficient.
+
+## Gaussian equality
+
+Write $\Gamma$ for the full covariance, $\Phi$ for the scaled incidence matrix, $P$ for the interior projection and $\Sigma=I+\Phi\Gamma\Phi^*$. The posterior precision is $\Gamma^{-1}+\Phi^*\Phi$. Its diagonal inverse has endpoint values $1-r$ and interior value $d=(1-r)/(1+r)$. Consequently the conditional interior mean is $dP\Phi^*Y$, so
+\[
+      G_N-dI=d^2 P\Phi^*\Sigma\Phi P^*,
+       \qquad l=d\Sigma\Phi P^*c .
+\]
+In one dimension the projected line has conditional variance $(u^*\Sigma^{-1}u)^{-1}$, and the interior score metric is $d\|P\Phi^*u\|^2$. Their product gives exactly the quoted ratio. The endpoint terms in the total score do not belong to this numerator.
+
+For several windows let $U$ now have orthonormal columns spanning the vectors $l_j$. The residual covariance is $(U^*\Sigma^{-1}U)^{-1}$ and the score matrix is $dU^*\Phi P^*P\Phi^*U$. The Gaussian weighted Poincaré constant is the largest generalized eigenvalue of this score matrix relative to $U^*\Sigma^{-1}U$. For any vector $c$ in the span of the padded cosine coefficients its Rayleigh quotient in these coordinates is
+\[
+ \frac{\|(G_N-dI)c\|^2}{d\langle c,(G_N-dI)c\rangle}.
+\]
+Here $G_N$ denotes the entire interior covariance, including all the windows. This follows by using $l=d\Sigma\Phi P^*c$ and the preceding identities. The span has fixed dimension in the first limit. The convolution error at a window end is bounded by a geometric tail times $O(N^{-1/2})$. Thus $\|(G_N-S_\theta I)c\|=O_R(N^{-1/2})\|c\|$ uniformly on that span. At fixed $\theta<\pi$ the limiting denominator is strictly positive, and the constant converges to $S_\theta/d-1$ for every fixed rank. The proof of saturation belongs to this larger Gaussian class, independently of any conditional comparison with physical Wilson states.
+
+Run python3 -IB work/trace-resume/cylinder_score_check.py at SHA-256 e8034e0a2930939b1be5dce7bcd4dfb39cb9843b2528b9b7d9060e0e0042f880. The rational matrix script checks 748 entries and detects 20 examples with nonzero endpoint contributions omitted from the interior score formula by design.
+
+## Manuscript confirmation
+
+Linked packet 12f98f5ff1493a501a63d44b62684b0628f5bbb80ea5fb6abc7d67720f247f93 verifies cylinder-lines.tex SHA-256 0e6fbedaa901421cc7e37252878f45d279685ae8968afca7d34c18b3811523dc. Sections 3, 5 and 7 pass. In Section 3 the conditional covariance of the shift equals that of the independent Gaussian part given their sum. The trace second-moment estimate follows by Jensen from the fourth moment of the Gaussian norm. Integration by parts against each centered linear coordinate gives the matrix lower bound by inverse covariance for the Fisher matrix, and hence the integrated score bound using the ordinary Poincaré inequality. The two separate estimates on the posterior means apply on the respective subsets of the same event.
+
+For the joint growth theorem, deleting the first and last $N^{1/4}$ terms costs $O(N^{-1/4})$ in the normalized prediction. At fixed $t$ both exponential weights change uniformly by $o(1)$. The two outside powers of the midpoint Markov transition then yield operator norm convergence of the weighted blocks by the spectral gap at fixed spatial regulators. The estimates $\|\cdot\|^R$ can be logged per window before sending the joint sizes to infinity. The conditional Jensen bounds use this operation, so they require no relation between $R$ and $N$. The error term from large $D_j$ in the ordinary Poincaré branch is controlled by the stated uniform derivative estimate at fixed spatial regulators. The entropy-rate optimization produces exactly $t_a$.
+
+For the Gaussian sharpness supplement, the residual tails in the truncated Toeplitz convolution have absolute row and column sums $O(N^{-1/2})$, uniformly in $R$, since the nearest endpoints in each direction have bounded multiplicity. Thus the operator estimate is uniform in the number of windows. The two Gram identities follow from Gaussian regression and the precision calculation. Their positive limiting scalars are separated from zero at each fixed angle below $\pi$. Compression of the inverse covariance onto the columns of $T$ therefore tends to $d/\mathcal S$ in operator norm uniformly in $R$, justifying the stated result for the ordinary Poincaré constant.

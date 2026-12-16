@@ -1,0 +1,11 @@
+# Endpoint comparison in the projected bridge
+
+I verified Stack+ packets 2d62db04a29edd83b5ab23655033670c2e367606a6c12b6984a8e83ea7ff64e3 and 6cf2b6a2c5cb7f3b81f112c4f153dbb22970521256de35509a5a55ca27ec4f47 in work/wilson-resume. Both pin the identical bridge-block-plan.md, SHA-256 7ce791ee95c31a02ef3b5ccd2d4b577daab713a0720b7796abd307ab563940f1. I read the plan, checked the bounds against the earlier bridge-hitting-return.md, and confirm that the earlier report applies. In particular the induction uses the outermost hits within the short end intervals, so the normalized middle bridge has its ordinary conditional law. Its length depends on both hits and is at least half the parent length. The uniform lower bound from the comparison of good endpoints applies to that length. The remaining powers are integer powers.
+
+The endpoint rotation comparison admits a constant independent of the matrix degree in the normalized trace metric. For one link the relevant function of a real parameter is
+\[
+  f(t)=\langle x,\exp(tA)y\exp(-tB)\rangle
+\]
+with unitary \(x,y\) and skew-Hermitian \(A,B\). Its second derivative is obtained by replacing \(y\) by \(A^2 y-2AyB+yB^2\) in the same expression. Cyclicity, invariance under multiplication by unitaries and trace Cauchy–Schwarz bound the three terms in absolute value by \(|A|^2, 2|A||B|, |B|^2\). Hence \(f''\ge-2(|A|^2+|B|^2)\). With step generators \(X/m\) and degree six this bounds the curvature loss on all \(m\) steps by \(12\beta\|X\|^2/m\). The log integral has the additional nonnegative variance term. At a maximizing final gauge the first derivative is zero. Consequently the max/min ratio is at most \(\exp(6\beta\|X\|^2/m)\), proving the required comparison for arbitrary reachable frames of the connected group.
+
+The exact quaternion calculation work/trace-resume/bridge_rotation_check.py, SHA-256 bab651312b30a198a10ff41ca8ccb44f1c08a8624d6452e243e21d9d000ff4e2, checks 1,296 normalized SU(2) endpoint second derivatives, finds seven nonzero sharp lower equalities and rejects a purported lower bound by minus the squared difference of endpoint generators in 154 cases. Run python3 -IB bridge_rotation_check.py from its directory. This finite calculation concerns the local Hessian, with no assertion on a physical spectral threshold.

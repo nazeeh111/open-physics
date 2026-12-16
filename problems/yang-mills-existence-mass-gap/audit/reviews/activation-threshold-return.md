@@ -1,0 +1,21 @@
+# Endpoint packets and thermal matching
+
+The source work/dynamics-resume/exact-activation.tex had SHA-256 9daf4e3283442ead69f60aa37b621f89ca9150a2345cc002aa28a2bacfae28e5 in verified Stack+ packet 1bb757d1768d3dc3aa45e247d16924d07f46899d2ccb7b998e1530ef734b2180. I checked §§1–3, including the interface with the vacuum approximation in §4. These statements pass under the explicit hypotheses. I do not verify here that any intended gauge theory has the postulated mass shell or positive initial gap.
+
+## Domains, quantities and limits
+
+The energy m is a common positive lower bound on the whole vacuum complement in almost every fiber. The point field need not span that complement. The thresholds are statements about a spatially normalized logarithm, and an additional 1/t enters the usual pressure. The bound for an isolated shell absorbs the invariant density factor near rest. The Gaussian formula uses E−m=|p|²/(E+m) and gives the displayed coefficient.
+
+The differentiated translation rule for the finite thermal vector is consistent with L=H_left−H_right since the kernel translates by f(v−u), giving i f′ after division by i. The graph and adjoint assumptions are sufficient for products on the thermal input and for spectral truncation in §4. The limits allow each t its own subsequence but retain matching along all admitted choices at large P. The finite word lists are fixed at each packet radius before increasing P, including any vector approximations used after projection to zero energy. Smeared matching through arbitrary fixed orders is required for the phase weighting argument of §4. It cannot be replaced there by only the two-point law.
+
+## Shell and general threshold
+
+The energy band commutator estimate for Schwartz tests follows by repeated inversion between unit bands with separation at least two. Absolute summability holds after choosing the inverse order large relative to the required energy norm. A compact Fourier support restricts energy transfer even on a non-discrete spectral subspace by finite-valued spectral approximation with a first Fourier moment cost. Thus the adjoint of the positive-frequency packet annihilates the vacuum, and the product with the packet has energy in I−I, strictly inside (−m,m). The simple vacuum in each fiber is needed to obtain the scalar action.
+
+The isolated-shell Fourier packet has a single central alias because of the chosen condition |p|<π. For a nonzero reciprocal vector the sum is bounded by C_k R^{3/2−k} times a convergent sum of kth inverse powers of reciprocal lengths, for arbitrary k>3. The central term, integrated against bounded density on the shell, yields the jth moment bound CR^{-2j} for j=0,1,2. On the specified positive-measure subset the ball c/R around zero contributes a fixed mass. Spatial coefficient cost O(R^{3/2}) under the compact time truncation is harmless against rapid Schwartz decay. The resulting Gevrey-2 support lies in the required coordinate box and time interval. These estimates give γ=2 including the stronger second moment bound.
+
+For a doubling marginal the number of doublings is ceil(log₂(R h₀)). At its last application the input is at most h₀, even when the upper endpoint exceeds h₀. Thus the lower mass is at least a constant times R^{-log₂ D} on a subset of fixed positive measure. A larger A absorbs the constant. The moment bound sums a geometric series with ratio 2^j D/2^q, strictly below one for 2^q>4D. An atom at zero is killed to rapidly decreasing order by the fixed positive separation m. Division by w_R on w_R≥d_R/4 retains rapid errors, yielding γ=1. The positive threshold is used separately for this step and for the scalar vacuum product. Neither construction assumes a detector radius varying simultaneously with the cutoff.
+
+## Controls
+
+Run python3 work/trace-resume/endpoint_threshold_audit.py, SHA-256 de3879b501c236f38d4e1ac16f4b1ed823039e22acf2635a5a390e548f64ff14. The script checks 300 exact doubling-series bounds, 2,808 mass-shell identities and 245 indistinguishable spatial aliases. A cumulative weight W(2^{-j})=2^{-2^j} exhibits the failure of the polynomial mass conclusion for mere visibility. The alias cases illustrate why a frequency restriction is required before using the spatial packet.

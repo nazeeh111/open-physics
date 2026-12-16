@@ -1,0 +1,44 @@
+# Skeleton, conditional variances, and gauge columns
+
+I verified Stack+ packets 2d62db04a29edd83b5ab23655033670c2e367606a6c12b6984a8e83ea7ff64e3 and 1b29ac3300c1595c5cbc9ae4b9813b5c9b57ddef76cf40bc422e9120f7cbb7ae in work/wilson-resume. The checked inputs were bridge-block-plan.md SHA-256 7ce791ee95c31a02ef3b5ccd2d4b577daab713a0720b7796abd307ab563940f1 and bridge-frame-upgrade.md SHA-256 7cb7c0aacc6d882deeb6832142be36aafc82dd50e7ee74dce3a3a9743a7ebf26. The proposed transfer-to-gradient argument passes under the stated upper and lower comparisons for the powers. The column argument indeed removes the larger raw-gauge time length from the spatial energy estimate. The physical scale remains separate.
+
+## Blocking the torus
+
+For $T\ge3L$ one can take $\lfloor T/L\rfloor$ gap lengths and distribute the remainder among them. The retained slices have cyclic joint density proportional to the product of the projected transfer powers, since each advancing gauge integral supplies the projection and adjoining half-spatial weights multiply to the full one. Writing these powers as $\psi(x)\psi(y)$ times their ratios produces product ground reference on the cyclic skeleton. If one row is removed, the ratio between the two normalized densities has oscillation bounded by $\exp(CM)$ for the prescribed $M$. All variances compare by taking infima over constants. Each expected one-site conditional variance compares by taking an infimum over functions of all the other retained sites. Thus removal and reintroduction of the one row cost at most $\exp(CM)$, independent of the number of sites. No simultaneous removal of all rows is required.
+
+The cut skeleton has the ordinary path factorization. The conditional transition to the next slice has a common reference given by the later message and the product ground factor. The changed ratio of one edge changes the normalizer by at most the same ratio bound. Hence row ratios and inverse overlaps cost at most $\exp(CM)$. The path variance bound in Section 5 of the spatial comparison applies. In particular this part costs no factor of the number of blocks.
+
+For a full observable $F$ put $\mathscr S$ for all skeleton slices and $G=\E[F\mid\mathscr S]$. Given those slices, the interiors of distinct gaps, including their advancing links, are independent. Tensorization bounds $\E\Var(F\mid\mathscr S)$ by the sum of expected conditional variances of $F$ when each gap interior alone is resampled. For the $i$th site variance of $G$, take $\mathscr A$ to be the remaining skeleton. Given $\mathscr A$, the $i$th slice and the two incident gap interiors together, denoted by $U$, are independent of all remaining variables $V$. Hence
+\[
+ \E\Var(G\mid\mathscr A)
+ \le\E\Var(\E[F\mid\mathscr A,U]\mid\mathscr A)
+ \le\E\Var(F\mid\mathscr A,V).
+\]
+The first inequality is contraction since the $i$th slice belongs to $U$. For the second average over $V$ first and apply Jensen in the product law at fixed $\mathscr A$. The right side uses the full union of adjacent gaps. Omitting their interiors can invalidate the comparison even for binary paths. The unions have lengths at most $4L$ and overlap a bounded number of times.
+
+Given all links outside any such union, the conditional law is a local Gibbs density on a slab. Prefix swaps between two independent copies in an ordering by the first spatial coordinate preserve the product Haar measure. All interactions wholly on one side of a split cancel in the two-copy density ratio, including boundary interactions with the same fixed exterior in both copies. An interaction crossed by the split meets one of a bounded number of spatial planes near the cut or periodic wrap. The total oscillation from these interactions is at most $C\beta H^2L$. At the active site conditional one-link densities have oscillation at most $\exp(C\beta)$ by bounded incidence, so the conditional Haar Poincaré inequality supplies the local comparison. Cauchy over the number $O(H^3L)$ of variables costs only a polynomial. The case $T<3L$ uses the same spatial cut directly, keeping all temporal interactions, and incurs the same upper cost.
+
+The initial paired-strip argument with a longer scale $L'$ also works: after fixing advancing gauges on the open strips, the endpoint factors are projected powers, with the spatial halves at the retained ends already accounted for by the adjacent raw powers. Replacing a complementary length $d>L$ by $L$ has normalized density ratio bounded uniformly by the pointwise comparisons with the same $\psi\otimes\psi$. Auxiliary slabs of actual length at most $L$ reintroduce the remaining endpoint messages during the local conditional comparison. The test ignores their variables. The upgraded argument below dispenses with the need to replace these messages.
+
+## Projection over arbitrary gauge-invariant strip functions
+
+Fix the advancing links to the identity independently on the disjoint open strips. At fixed advancing links this rotates spatial variables by isometries. The test is a function $F$ of the arrays $V_i$ alone and its spatial gradient norm is unchanged. Integrating the untouched gaps leaves a factor $a$ invariant under separate node gauges because the closing arcs have positive length. In the representation $V_i=Y_i\cdot Z_i$, the common frames at the start of each strip and the relative rotations on every bond are conditionally independent arrays given $Z$. The change from the original to these frame arrays is a bijection preserving product Haar, even vertex by vertex. Conditioning on all columns except one spatial vertex thus yields the indicated independent-coordinate representation in the surviving column.
+
+For a single independent array $i$, each site heat-bath projection $P_{v,i}$ preserves constants and their orthogonal complement. The two-copy spatial comparison on the three-dimensional gauge interactions gives the heat-bath lower bound
+\[
+       \sum_v (I-P_{v,i})\ \ge\ \exp(-C\beta H^2) I
+\]
+on the centered factor. Here the first comparison uses just one-site variances instead of one-site gradients. The same bound holds for the initial Haar array. In the tensor product, decompose into orthogonal summands indexed by the centered factors. On any nonempty such index set choose a single factor $i$ in that set. Every column projection preserves the summand and
+\[
+       I-\bigotimes_j P_{v,j} \ \ge\
+           I-P_{v,i}\otimes I_{\rm others}.
+\]
+Summation followed by orthogonal decomposition yields a column resampling gap with no dependence on the number of arrays. An attempt to sum the individual one-factor dominations would in general lose a factor equal to the number of active factors.
+
+At fixed values of all other vertices each strip column in $Y$ coordinates has independent increments with conditional one-vertex oscillation bounded by $\exp(C\beta)$. Its transition ratios have this bound, and its overlap is at least $\exp(-C\beta)$. The path comparison followed by conditional Haar inequalities and tensorization over the strips costs $\exp(C\beta)$, independent of lengths. Each infinitesimal vertex rotation changes just the incident spatial links at that time. For an arbitrary list $(w_v)$ of generators the norm squared of the velocity field is bounded by the sum of $2(\|w_v\|^2+\|w_{v'}\|^2)$ over links $vv'$, which is at most $12\sum_v\|w_v\|^2$. This proves the asserted bound on $\E\Var(F\mid Z)$ by the spatial energy.
+
+For the horizontal derivative, holding $Y$ fixed gives the pullback of the original differential by a spatial isometry. The remaining scores against the normalized conditional law of $Y$ are sums of centered one-increment terms. For each unit coordinate of a spatial array at an endpoint of a bond the score is bounded by $C\beta$, and only two bonds per coordinate occur. Given $Z$, the projections of $F-\E[F\mid Z]$ onto individual relative rotation arrays are orthogonal because these arrays are independent. Thus the squared sum over all endpoint coordinates and bonds is bounded by $C H^3\beta^2\Var(F\mid Z)$. This uses the number of spatial coordinates on one pair, with no factor from the number of times. Finally $\bar F$ is invariant separately at each node by changing $Y_i$ in its defining integral, so it is indeed evaluable as a function of the original spatial fields alone. The full-torus inequality for $\bar F$ uses just its spatial energy. Taking $\kappa\le1$ absorbs the additive vertical term into the stated lower bound.
+
+## Checks
+
+The exact script bridge_frame_check.py, SHA-256 d3d4b73d2a9f1aece08efa452ab3a1a479c55d7853724da5ec763fff71ba2b31, checked 1,008 frame-coordinate recoveries and nine column spectral inequalities in small binary models, with conditional projection energies compared in the two coordinate systems. A separate cyclic test checked twelve skeleton sites. At eleven sites the false shortcut omitting the two incident gap interiors violated the needed upper comparison.

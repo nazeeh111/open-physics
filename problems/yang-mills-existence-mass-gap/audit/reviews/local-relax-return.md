@@ -1,0 +1,23 @@
+# Independent check of local energy, sections 3 and 4
+
+Stack+ packet `4a8303bf34fed4d9139498d69cd2678fdcdff2e1b9364ecd4d06b17eb7813d05` verified current at the workspace root. The reviewed source SHA-256 is `d319ebdccef044dbcc6d06ed17fe4912b4e686e29e7c0f7c15fc6ab1659b7b4d`.
+
+**Verdict.** Pass in $d\ge3$. State this condition explicitly in the weighted theorem in section 3. The preceding lemma and the statement in section 1 already include it. The omission in the weighted theorem matters if read independently, since for one center in $d=2$ it would give decay in $ER$ ruled out by the paper's own example.
+
+## Several centers
+
+With the stated unitary Fourier convention the conjugate of the translated kernel multiplier is $(2\pi)^{-d/2}e^{ipx}(-ip)|p|^{-2}\chi(p/E)$. Pairing it against $ip\widehat f$ gives the inverse transform with positive sign. Only the gradient needs to be in $L^2$. The shifted correlation of absolute values scales as $E^{d-2}$ by Cauchy–Schwarz. Its second bound follows by integrating the homogeneous kernel, whose singularities have radial exponent zero and whose far tail has exponent $1-d$. The compact spatial cutoffs can therefore be removed in the derivative pairings only. No convergence of the undifferentiated smeared operator is required.
+
+For $D\le8R$ the displaced Newton kernel integrated on $|u|\le4R$ costs at most $C_d R^2\le C'_d R^d D^{2-d}$ for $D>0$. At zero use the first bound alone. For $D>8R$ there is true separation and the cost is $C_d R^d D^{2-d}$. The double commutator estimate applies to the full weighted smooth sum for each component before taking the quadratic discriminant. Its cost is $E R^d/r\le C E R^{d-1}(1+ER)$. Real and imaginary parts and the $d$ component sum cost fixed factors. With the same spacetime smoothing on every label, the entire unsmoothed compressed sum differs by at most $2Er$ times its own norm, by translation covariance and the cone bound. Estimating this error one label at a time would lose the spatial gain. The invariant weak-star limit argument takes the common spacing to infinity at fixed $n$ before increasing $n$.
+
+## All escape directions
+
+After rotating the spatial part to $x e_1$ with $x\ge0$, the two boosts of rapidities $\pm\log2$ yield $D=(5x+3|t|)/4$. This avoids boosts escaping any compact family, including on the light cone. The enlarged angular patch, fixed compact boost family and orbit smoothness bound any finite order of angular derivatives in Hilbert norm uniformly in the original direction. Their values remain in a common closed bounded-energy subspace by the spectrum condition. The Fourier coefficients of the cutoff extension lie in that same subspace, and integration by parts of order greater than $d-1$ gives a uniformly summable series. The smooth section can also be lifted on the contractible angular patch if using the covering group. No operator norm regularity of the angularly varying observable is required.
+
+For $m=d-1$ parameters the number of neighbors of a fixed grid point at sup distance $j/N$ is at most $2m(3j)^{m-1}$. The kernel contributes at most $(N/j)^{m-1}$, so division by $N^m$ makes the sum bounded independently of $N$. The paired Fourier phases are allowable complex weights in the orbit estimate, and the double series is absolutely summable uniformly in the grid. The left side is exactly independent of grid size. This yields the claimed rate for each fixed smooth Lorentz vector of bounded energy, uniformly over operators in the local unit ball and varying spacetime direction. Norm density of such vectors follows from a spectral cutoff followed by compact Lorentz smoothing. For trace-class states the rate need not survive approximation, and the claimed convergence does. Neither step uses nuclearity, finite multiplicity, a bound on the number of localized degrees of freedom or compactness of a local energy map.
+
+## Discriminating controls
+
+Run `python3 work/infrared-resume/local_relax_check.py`, SHA-256 `e1805538a57bbddf52ce998f79bfa22c78513d29a0feb393dd8e1d27d1cf56c3`. Passed 5,151 exact boost controls, 448 exact sup-metric grid bounds and ten lower-dimensional failures. In $d=3$ replacing the two-dimensional angular grid by one dimension gives exactly $2H_{N-1}-2(N-1)/N$, an unbounded logarithm. For the phase control take $A_j=(-1)^j\sigma_x$, $\psi_j=(1,(-1)^j)/\sqrt2$ on an even grid. The unweighted operator sum cancels while every expectation equals one. It is essential to retain weights until the paired orbit expansions have been estimated.
+
+These are local-net results. Constructing the Yang–Mills theory, identifying the stress tensor and controlling its infrared vacuum fluctuations require separate input.

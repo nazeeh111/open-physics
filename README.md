@@ -10,9 +10,9 @@ The [two-copy quantum cloning game](problems/two-copy-cloning/README.md) remains
 
 [P17 · Statement](RESEARCH_PLAN.md#p17) · [Lean interval](problems/two-copy-cloning/lean/README.md) · [Single failures](problems/two-copy-cloning/paper/failures.pdf) · [Signed matrices](problems/two-copy-cloning/paper/permutations.pdf) · [Three questions](problems/two-copy-cloning/paper/faces.pdf) · [Polynomial matrix bounds](problems/two-copy-cloning/paper/prices.pdf) · [Schmidt spectra](problems/two-copy-cloning/paper/schmidt.pdf) · [Block permutations](problems/two-copy-cloning/paper/blocks.pdf) · [One player fixed](problems/two-copy-cloning/paper/fixed.pdf) · [Unrestricted bound](problems/two-copy-cloning/paper/variational.pdf) · [Clifford responses](problems/two-copy-cloning/paper/clifford.pdf) · [Compatible strategies](problems/two-copy-cloning/paper/compatibility.pdf) · [Exact checks](problems/two-copy-cloning/certificate/README.md)
 
-The Yang–Mills investigation relates the full physical threshold to the energy density. Under the stated field-theory hypotheses the two thresholds differ by at most a factor of two. [Read the proof](problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf). A strictly positive lower bound for four-dimensional Yang–Mills remains open.
+The [Yang–Mills investigation](problems/yang-mills-existence-mass-gap/research-index.md) compares the full vacuum threshold to the spin-two stress spectrum under explicit charge and reconstruction hypotheses. A separate calculation gives [the low levels of a Wilson transfer with one short circle](problems/yang-mills-existence-mass-gap/paper/cyclic-interface.pdf). The finite, strictly positive physical threshold on four-dimensional space remains open.
 
-[P12 · Statement](RESEARCH_PLAN.md#p12) · [Read the investigation](problems/yang-mills-existence-mass-gap/README.md) · [Research plan and target index](RESEARCH_PLAN.md) · [Browse the papers](https://nazeeh111.github.io/)
+[P12 · Statement](RESEARCH_PLAN.md#p12) · [Open estimates](problems/yang-mills-existence-mass-gap/README.md) · [Papers and proofs](problems/yang-mills-existence-mass-gap/research-index.md) · [Reproducibility](problems/yang-mills-existence-mass-gap/audit/README.md) · [Research plan and target index](RESEARCH_PLAN.md) · [Browse the papers](https://nazeeh111.github.io/)
 
 ## Research queue
 

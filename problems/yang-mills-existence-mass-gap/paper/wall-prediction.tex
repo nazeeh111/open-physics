@@ -1,0 +1,1398 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Spatial regularity and conditional variance on Wilson time slices}]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\vp}{\mathbf p}
+\newcommand{\Hb}{H_{\rm b}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\src}[2]{\href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM/#1.lean}{#2}}
+\title[Conditional variance on Wilson time slices]
+{Spatial regularity and conditional variance\\ on Wilson time slices}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Wilson lattice gauge theory, reflection positivity, conditional variance,
+stress tensor, spectral measure}
+\begin{document}
+\begin{abstract}
+We study prediction across a Euclidean time interval for a nested
+family of Wilson fields. Bounds on physical finite differences
+identify the full bounded-energy measures of conditional marks
+with those of the reconstructed theory in each selected phase.
+We use one local spatial derivative of order four of the stress
+to isolate the timelike spin-two measure. For this mark the
+conditional norm on two separating Wilson slices, with a spatial
+multiplier compensating the light-cone energy, has an exponential
+rate determined by the spin-two threshold up to a prescribed
+energy cutoff. The ordinary future prediction on one fixed block
+lattice gives the same threshold. Both norms are $o(1/n)$ at lag
+$2n$ in block steps. Polynomially weighted sums of squares of
+the first norm characterize inverse moments of the spin-two
+measure. We also prove a collective lower bound on the variance
+lost between Wilson slices, by parallel transport of a tangent
+field through a strip. A strict exponential bound for the
+Yang--Mills hierarchy remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $a$ denote a fixed block spacing and $E$ the energy in
+physical units. Near a nonzero momentum $\vp$ the sign of
+$E-|\vp|$ tests more than positivity of the transfer operator.
+We consider predictions over a time $2na$ with a spatial factor
+$\exp(2na|\vp|)$ on a bounded momentum band. A strictly positive
+lower bound on $E-|\vp|$ gives exponential decay after this
+compensation. A sequence of positive timelike masses tending to
+zero can prevent such decay even when the light cone itself has
+zero spectral projection.
+
+There are two problems in using this observation on a stochastic
+block lattice. First, convergence of bare correlations away from
+coordinate ties leaves entire planes of spatial Fourier coefficients
+undetermined. Second, the conditional observable at a fixed block
+scale need not be supported in one time half. We use uniform bounds
+on the physical finite differences to resolve the first problem.
+For the second, we compare the future prediction of the entire
+observable with that of its energy cutoff. A test with slowly
+increasing support gives the matching lower exponential rate.
+
+In the stress application we use the polynomial
+\[
+ R(\vp)=|\vp|^2 ww^{\mathsf t}
+       -\tfrac12 |w|^2\big(|\vp|^2 I-\vp\vp^{\mathsf t}\big),
+ \qquad w=e_1\times\vp .
+\]
+It realizes the transverse traceless polarization by a single
+local field. Its squared norm on each timelike orbit is independent
+of the invariant mass at fixed spatial momentum. This removes
+the inverse powers of mass that can occur in individual components
+of a boosted stress tensor.
+
+Our results are conditional on the reconstruction, localization
+and phase-selection inputs specified below. The conditional
+variance estimate in Section~\ref{sec:action} is a separate
+finite-volume theorem on the Wilson law. The estimate needed to
+deduce a physical gap from it is stated in Section~\ref{sec:walls}.
+No interchange between large time and removal of the regulator
+is made.
+
+\subsection{Prior work}
+
+Osterwalder and Seiler \cite{os} proved reflection positivity
+and transfer results for lattice gauge fields. L\"uscher and
+Weisz \cite{lw} used the conditional independence of sublattices
+with fixed boundary data to reduce errors in Monte Carlo
+calculations. The stochastic analysis of Shen, Zhu and Zhu
+\cite{szz} includes functional inequalities for lattice
+Yang--Mills theory at strong coupling. Our variance loss is
+defined using successive physical time slices of the original
+periodic measure. The integration by parts argument is related
+to information inequalities such as the van Trees bound
+\cite{gl}. It allows the differentiating vector field to vary
+in the interior with a prescribed value on one slice.
+
+The assessed construction \cite{ym} supplies the finite-difference
+statements used in Section~\ref{sec:ties}. We specify their
+quantifiers since the fixed-period and increasing-period
+assertions play different roles. The conditional localization and
+selection arguments in \cite{local,phase} concern one common
+hierarchy. The transfer spaces of \cite{blocks} and the continuous
+subspace comparison of \cite{continuous} are inputs here. We
+strengthen the latter comparison on the trajectory satisfying the
+additional bounds. Our use of the stress as a test of the full
+vacuum sector relies on the comparison in \cite{spin}. These
+results do not settle the existence and mass gap problem of
+Jaffe and Witten \cite{clay}.
+
+\section{Spatial regularity through coordinate ties}\label{sec:ties}
+
+A configuration of $m$ points in $\R^4$ is \emph{separated}
+if all points are distinct. It is \emph{generic} if in each
+of the four coordinates the $m$ entries are pairwise distinct.
+At cutoff $N$ let $a_N$ be the spacing, tending to zero, and
+let $P_p$ be the physical period, tending to infinity with $p$.
+On the periodic cover let
+\[
+  F_{N,p}(x)=\E_{\rm W}\prod_{j=1}^{m}
+      X^{v_j}_{N,p}(x_j),\qquad x_j\in a_N\Z^4 .
+\]
+These are the original calibrated marks with a fixed list of
+labels $v_j$, which can have different degrees. Define the
+forward difference in one point coordinate $i$ by
+\[
+          \Delta_i F(x)=\frac{F(x+a_N e_i)-F(x)}{a_N}.
+\]
+Here $i$ ranges over all $4m$ scalar coordinates. Use a list
+$\alpha$ to denote an iterated difference or partial derivative,
+including the empty list. The convention for separations in
+this section is the periodic maximum distance. The following are
+the inputs.
+
+\begin{enumerate}
+\item For every fixed list of labels, $\alpha$ and $\delta>0$,
+there are $B_\alpha(\delta)<\infty$ and $N_0$ such that
+\begin{equation}\label{uniform}
+   |\Delta^\alpha F_{N,p}(x)|\le B_\alpha(\delta)
+\end{equation}
+for $N\ge N_0$, every $p$ and every grid configuration with
+pairwise periodic separations at least $\delta$.
+\item At each fixed $p$ the mesh limit is a smooth $F_p$ away
+from periodic coincidences. The differences converge to
+$\partial^\alpha F_p$ whenever grid configurations approach a
+point of this open set as $N\to\infty$. We allow fixed
+forward, backward or centered stencils with normalization by
+the full length of each step.
+\item There is a smooth separated hierarchy $F$. Along one
+fixed increasing sequence of periods the functions $F_p$
+converge to $F$ on generic configurations. Pointwise convergence
+there suffices.
+\end{enumerate}
+
+\begin{theorem}\label{ties}
+For every fixed list of labels and every fixed $\alpha$,
+$\partial^\alpha F_p\to\partial^\alpha F$ locally uniformly
+on the separated configurations along the same periods.
+The convergence of the indicated finite differences on grid
+points of any compact separated set holds uniformly in the
+ordered limit, first the mesh and then the period. Moreover
+\begin{equation}\label{global}
+ \sup_{\min_{j\ne k}|x_j-x_k|_\infty\ge\delta}
+            |\partial^\alpha F(x)|\le B_\alpha(\delta/2).
+\end{equation}
+In particular the estimate is uniform in arbitrarily large
+displacements preserving the indicated separations.
+\end{theorem}
+
+\begin{proof}
+Take a compact separated set and a compact neighborhood
+of it in the same open set. For all sufficiently large periods
+all configurations of this neighborhood have periodic
+separations bounded below by the same positive number. At
+each such period approximate a point by grid configurations
+and pass \eqref{uniform} to the mesh limit, using a slightly
+smaller separation in that bound. This gives uniform bounds on
+the neighborhood for all fixed orders of derivatives of $F_p$.
+In particular the derivatives through any one order are
+equicontinuous on a smaller neighborhood by the bounds one
+order higher.
+
+Arzel\`a--Ascoli on finitely many closed balls in the
+neighborhood gives subsequential uniform convergence of the
+functions and derivatives on the original compact set and
+on a neighborhood of it. Integration on line segments identifies
+the derivative limits with those of the function limit.
+The generic points are dense, so the only possible function limit
+is $F$. This proves convergence without further extraction.
+At fixed $p$ the stated mesh convergence is uniform on compact
+sets of grid points by contradiction and compactness.
+Combining the two uniform limits proves the ordered assertion.
+For \eqref{global} fix each $x$ first, take the period large
+enough to avoid wrapping, and use \eqref{uniform} with
+$\delta/2$. The bound has no dependence on the diameter of $x$.
+For one mark the separation requirement is void.
+\end{proof}
+
+The theorem gives a bound on the infinite-volume hierarchy
+uniform in the displacement. It gives no rate for taking the
+period to infinity uniformly on a growing set of configurations.
+Multilinearity and a finite basis in each degree permit
+convergent label sequences in the same ordered limit.
+
+\subsection{Identification of the inputs}
+
+For precision we use the files in \cite{ym} at the single
+revision specified in the bibliography. The statements below
+refer to their source types. We have not rebuilt that formal
+development. Take the group and positive parameter in
+\src{Independent/ConstructionRun}{\texttt{fundedRun}} and the
+family of that very run in
+\src{Nonperturbative/Continuum}{\texttt{continuum}}.
+The \src{FullVolume/Cross}{run} has been fixed before the
+extraction order. We use the table and the refined order in
+that theorem. No choice of a new trajectory for a different
+derivative is required.
+
+The \src{Extraction/Integrate}{periodic lift} is the function
+\src{Extraction/LatticeFamily}{\texttt{Family.numeric}}, the
+Wilson integral of the product of the
+\src{Source/Construction}{calibrated cylinders}.
+The assertion \src{FullVolume/Literal}{\texttt{FullVolume.genuine}}
+applies to this run under the same simplicity hypothesis.
+Its conclusion
+\src{FullVolume/Discrete}{\texttt{FixedBounds}} is
+\eqref{uniform}. In particular
+\src{FullVolume/Cohort}{\texttt{spaceout}} requires a lower
+bound on the separation of each pair of sites.
+The \src{Lattice/Site}{lattice distance} and
+\src{Extraction/Gaps}{\texttt{gridSeparation}} allow that
+lower bound when only one coordinate separates each pair.
+The derivative normalization in
+\src{FullVolume/Skein}{the forward difference} is the
+physical mesh length.
+
+Next \src{FullVolume/Profiles}{\texttt{PositionsUV}} on the
+full mesh sequence includes
+\src{FullVolume/Strings}{\texttt{Cluster}} for every fixed
+list of stencils, including the empty list. Its domain at
+fixed period excludes only periodic coincidences. For the
+third input the
+\src{Spec/Closed}{final witness} contains the generic
+\src{Extraction/Limits}{point limits}. At every fixed period
+the generic mesh limits in that assertion must agree with the
+full mesh limits on their common domain, by uniqueness along
+the prescribed mesh subsequence. A fixed generic point belongs
+to this domain for all sufficiently large periods. This identifies
+the same $F$ and the same sequence of periods in
+Theorem~\ref{ties}. Equivalently one can identify the function
+limit by the ordered integrals against separated tests.
+
+
+\section{The full bounded-energy measures}\label{sec:phase}
+
+We state the precise comparison inputs from
+\cite[Sections~2--4]{continuous}. Write $\nu$ for the joint
+unweighted law of block fields $V_r$, of spacings $a_r$ with
+nested grids. The choice of a phase uses a character random
+variable $\mathsf X$ of law $\pi$. A tilt has density
+$Z(\mathsf X)/\E_\nu Z$ with $0\le Z\le1$ and $\E_\nu Z>0$.
+Each selected law $\nu^\chi$ is obtained as a local limit of
+these tilts. An individual character is allowed to have
+probability zero. Write $\mu$ for any of these laws, including
+$\nu$. We use the following assumptions.
+
+\begin{enumerate}
+\item For each sufficiently fine level $r$ and a positive-time
+word $T$ of fixed marks on the union of the grids, use the
+conditional observable $A_{T,r}$ on $V_r$. The word is generic
+internally. We include adjoints and the translations needed in
+the argument. For $P_l$ the ordinary conditional projection
+onto links within $l$ steps of the centers, $P_{-1}=0$, assume
+\begin{equation}\label{local}
+  \|A_{T,r}\|_2\le C_r,\qquad
+  \|(1-P_l)A_{T,r}\|_2\le C_r\ee^{-c_r l},
+             \qquad c_r/a_r\longrightarrow\infty .
+\end{equation}
+Constants can depend on the fixed words and are uniform in
+the indicated laws. Let $\Theta$ denote reflection in time
+through zero followed by conjugation, and $\tau_{t,y}$ a
+translation by physical time $t$ and spatial displacement $y$.
+We write $\tau_t=\tau_{t,0}$. On the unweighted extraction
+assume that for every sufficiently large fixed grid time $t$
+\begin{equation}\label{bare}
+ \limsup_{\rm reg}\left|
+ \E_{\rm W}[(\Theta X_T)\tau_t X_T]-
+ \E_\nu[(\Theta A_{T,r})\tau_t A_{T,r}]\right|
+               \le C_r\ee^{-c_r t/a_r}.
+\end{equation}
+Here $X_T$ is the original product. The regulators follow the
+common extraction, matching ordered limits for each countable
+list in use. This bound follows from the unweighted
+two-copy factorization and convergence of local projections
+in \cite{local,phase}, including copies at identical spatial
+coordinates. Decrease $c_r$ as necessary to use the same
+exponent in \eqref{local} and \eqref{bare}.
+
+\item We use the compatible reflection spaces of \cite{blocks}.
+At level $r$ the map $J_r$ from ordinary $L^2$ of the
+buffered future, starting at time $a_r h(r)$, into the reflection
+space is a contraction with
+\[
+              \ip{J_r F}{J_r G}=\E_\mu[(\Theta F)G].
+\]
+Inner products are linear in the second variable. The one-step
+transfer $T_r$ is a positive self-adjoint contraction.
+After removing its kernel these spaces embed isometrically
+in a common $\cK^\mu$ with $T_r=\ee^{-a_r\Hb}$ on the
+corresponding subspace. The spatial translations $B(y)$ for
+$y\in D=\bigcup_r a_r\Z^3$ are unitary there and commute
+with the nonnegative $\Hb$. We identify vectors and their
+isometric images on the positive-transfer subspaces. Energy
+cutoffs of finite height annihilate the transfer kernel.
+The ordinary and reflected spatial translations intertwine
+under $J_r$.
+
+\item Put $b_l=a_r(l+h(r)+1)$, $f_l=(P_l-P_{l-1})A_{T,r}$.
+For a continuous filter $\varphi$ supported in $[0,L]$ let
+\begin{equation}\label{filtered}
+ v^\mu_{T,r}(\varphi)
+   =\sum_{l\ge0}\ee^{b_l\Hb}\varphi(\Hb)J_r\tau_{b_l} f_l .
+\end{equation}
+This converges absolutely if $a_rL<c_r$. We assume the
+stabilization and projected comparison in \cite{continuous},
+using the same extraction as in \eqref{bare}. Thus
+\eqref{filtered} is independent of all sufficiently fine $r$
+for fixed words and energy bounds. Suppress $r$ then.
+Let $P_{\rm c}$ project onto the subspace on which $B(y)$ is
+strongly continuous at $y=0$ in the physical topology.
+For the projected vectors the joint Gram kernels of energy and
+spatial translations equal the physical ones. In a phase these
+are the kernels of $\varphi(H)u_T$ in its reconstructed
+space, where $u_T$ is the physical word vector and $H$ is
+its energy. For the other laws use the averages over $\pi$ or
+its tilt. The physical spectrum obeys $E\ge|\vp|$. These
+statements apply to mixed words and their chosen common-depth
+representatives.
+
+\item The bounded map from the unweighted reflection limit to
+each positive-mean tilt intertwines the translations and sends
+$v^\nu_T(\varphi)$ to the tilted vector. Along the selection
+the Gram entries of any fixed finite list of continuously
+filtered vectors and their fixed translations converge. These
+are the tilt and limiting assertions of
+\cite[Section~3]{continuous}. They do not assert a uniform
+bound on the norm of the tilt map as the selecting mean
+tends to zero.
+\end{enumerate}
+
+The hypotheses involving block estimates are used for the
+compact connected simply connected matrix groups with simple
+Lie algebra and the particular representation, tuning and
+local kernels of \cite{local,phase}. The abstract comparison
+uses only the stated properties. The phase used for the
+translation generators and the conditional observables must
+be the same.
+
+\begin{theorem}\label{exact}
+Assume these comparison inputs and the bare point limits of
+Theorem~\ref{ties}. Then
+\[
+                    v_T^\mu(\varphi)=P_{\rm c}v_T^\mu(\varphi)
+\]
+for every indicated law. In particular the joint matrix
+measures of these vectors for energy and any common grid of
+spatial translations equal the corresponding physical measures.
+The same assertions hold for sharp cutoffs $[0,\Lambda]$
+at levels sufficiently fine for a slightly larger energy
+bound. In the angular coordinates $\theta\in[-\pi,\pi)^3$ at
+level $r$ the physical momentum is read as $a_r\vp$ modulo
+$2\pi$, with a common choice of Fourier sign.
+\end{theorem}
+
+\begin{proof}
+For $\lambda<c_r/a_r$ write $v_{T,r}^\mu[\lambda]$ for
+\eqref{filtered} with the sharp cutoff. At $t\ge0$ on
+this grid we have
+\begin{align}
+ \E_\mu[(\Theta A_{T,r})\tau_{t,y}A_{T,r}]
+   &=\ip{v_{T,r}^\mu[\lambda]}
+       {B(y)\ee^{-t\Hb}v_{T,r}^\mu[\lambda]}
+          +O(\ee^{-\lambda t}).                 \label{heat}
+\end{align}
+Indeed expand both factors in the increments $f_l$.
+Between the two buffered increments $l,k$ the remaining
+time is $s=t-b_l-b_k$. When $s\ge0$, discard energies above
+$\lambda$ at cost $C\ee^{-c_r(l+k)-\lambda s}$, including
+the transfer kernel at $s=0$. When $s<0$ bound the original
+term in ordinary $L^2$ and the truncated one using
+$\|\ee^{-s\Hb}\one_{[0,\lambda]}(\Hb)\|\le\ee^{-\lambda s}$.
+Summation gives \eqref{heat}, uniformly in $y$.
+
+Now take $\mu=\nu$ and $y=0$. At every fixed positive lag
+under consideration the two lists in the bare reflected
+correlation are separated even though their spatial positions
+agree. Theorem~\ref{ties} identifies that correlation in
+the limit with the unweighted physical one. By \eqref{bare}
+and \eqref{heat}, the heat transforms of the sharp block measure
+and the full physical measure differ by
+$O(\ee^{-\lambda t})$ at all sufficiently large integer
+multiples of $a_r$. They therefore agree on $[0,\lambda)$.
+For completeness push the finite signed difference to
+$x=\ee^{-a_r E}$. Its Cauchy transform at infinity has a
+Laurent series converging on $|z|>\ee^{-a_r\lambda}$ by the
+moment bound. In both open half-planes it agrees there with
+the original transform by analytic continuation. The jump
+across the real interval $(\ee^{-a_r\lambda},\infty)$
+is zero. Integrating the difference of the boundary values
+against a compact smooth test on this interval and using
+the Poisson approximate identity proves the claim, including
+a possible atom at $1$.
+
+Choose $\lambda>L$ with $a_r\lambda<c_r$ at a stabilized
+level. The equality just proved gives the squared norm of
+$v_T^\nu(\varphi)$ as the full physical value. Its orthogonal
+projection $P_{\rm c}v_T^\nu(\varphi)$ already has this norm.
+This proves continuity of the unweighted vector. The bounded
+intertwining map at each fixed tilt preserves continuous
+vectors, so the same conclusion holds there.
+
+In every such tilt the projected comparison now yields
+\begin{equation}\label{mod}
+ \|(B(y)-1)v_T^\mu(\varphi)\|
+       \le L|y|\|v_T^\mu(\varphi)\|.
+\end{equation}
+For each fixed $y$ pass both sides to the selected limit
+by Gram convergence. This proves continuity in that limit
+without carrying the norm of the tilt map through selection.
+The projected comparison gives the full matrix equality.
+A continuous filter equal to one on $[0,\Lambda]$ followed
+by the corresponding spectral projection proves the sharp
+assertion, since the continuous subspace reduces the energy.
+\end{proof}
+
+Two consequences will be useful. First, on the sharp
+vectors the $k$th power of the translation difference in
+\eqref{mod} has bound $(\Lambda|y|)^k$ times the norm, by
+the physical cone. This controls derivatives of translations
+of a whole filtered word. Second, at a stabilized level the
+right hand side of \eqref{heat} can be replaced by the
+\emph{full} physical heat correlation, with the same order of
+error, by bounding the physical tail. This holds at every
+grid displacement. The theorem identifies the indicated mark
+vectors. It gives no assertion that arbitrary vectors of the
+block space have physical spectrum.
+
+
+\section{A future prediction at one spacing}\label{sec:predict}
+
+Work in a selected law. Choose one fixed positive-time word
+and an energy cap $\Lambda>0$. Take a sufficiently fine but
+then fixed level for Theorem~\ref{exact} with
+$2a_r\Lambda<c_r$ and $a_r\Lambda<\pi$. Write
+\[
+  a=a_r,\quad h=h(r),\quad c=c_r,\quad A=A_{T,r},\quad
+  v=v_{T,r}[\Lambda].
+\]
+In this section $J=J_r$ and $Q=\one_{[0,\Lambda]}(\Hb)$.
+Take a continuous real function $0\le\chi_0\le1$ on the
+angular torus with nonempty support strictly inside the
+fundamental cube and
+\[
+      \rho=\max_{\supp\chi_0}|\theta|<a\Lambda,\qquad
+      \kappa=a\Lambda-\rho.
+\]
+On either the ordinary or the reflected space use the spatial
+multiplier
+\[
+          M_n(\theta)=\chi_0(\theta)\ee^{2n|\theta|}.
+\]
+Both interpretations agree under $J$ on the buffered future
+by the spectral theorem. Let $P_n^+$ be ordinary conditional
+expectation onto all links with both endpoints at time at
+least $(2n+h)a$. This projection commutes with spatial
+translations. Define
+\begin{align}
+ D_n&=\|M_n P_n^+\overline{\Theta A}\|_2,        \label{D}\\
+ W_n&=\|M_n J\tau_{2na} P_n A\|,                \label{W}\\
+ u_n&=M_n\ee^{-2na\Hb}v,\qquad L_n=\|u_n\|.   \label{L}
+\end{align}
+Here $P_n$ in \eqref{W} is the local projection of
+\eqref{local}. We take $n$ large enough for its translate
+to be buffered. Let $\omega$ be the joint measure of $v$ in
+$(E,\theta)$ and set
+\[
+     \gamma=\essinf_{\chi_0>0,\ \omega}
+                         (aE-|\theta|).
+\]
+The infimum for a zero restriction is $+\infty$. By
+Theorem~\ref{exact} and $a\Lambda<\pi$, $\gamma\ge0$.
+
+\begin{theorem}\label{rate}
+One has
+\begin{align}
+ |W_n-L_n|&\le C\ee^{-2n\kappa},\qquad
+ D_n\le L_n+C\ee^{-2n\kappa},                      \label{close}\\
+ \lim_{n\to\infty}(D_n+\ee^{-2n\kappa})^{1/n}
+ &=\lim_{n\to\infty}(W_n+\ee^{-2n\kappa})^{1/n}
+              =\ee^{-2\min(\gamma,\kappa)}.        \label{root}
+\end{align}
+If $\gamma<\kappa$, both limits in \eqref{root} hold without
+the added term. In particular strict exponential decay
+of either sequence is equivalent to $\gamma>0$.
+\end{theorem}
+
+\begin{proof}
+Write $b_l=a(l+h+1)$ as before. On the spectral subspace
+below the cap the vector $J\tau_{2na}P_n A$ gives the
+sum in \eqref{filtered} through $l=n$, multiplied by
+$\ee^{-2na\Hb}$. The omitted terms have norm bounded by
+\[
+ C\sum_{l>n}\ee^{-cl+a\Lambda(l-n)}=O(\ee^{-cn}),
+\]
+since $n\ge h+1$. On the complementary subspace the retained
+terms cost at most
+\[
+ C\sum_{l=0}^n\ee^{-cl-\Lambda(2na-b_l)}
+                      \le C'\ee^{-2na\Lambda}.
+\]
+Multiplication by $M_n$ gives the first bound.
+
+For the prediction in \eqref{D}, test against an arbitrary
+ordinary buffered future function $G$. For $b_l\le2na$,
+\[
+  \E[(\Theta f_l)\tau_{2na}G]
+      =\ip{J\tau_{b_l}f_l}{T_r^{\,2n-b_l/a}JG}.
+\]
+For the remaining increments the ordinary norm bound costs
+$O(\ee^{-2cn})$ in total, times $\|G\|_2$. The discarded
+high energies and the missing terms of the truncated-energy
+sum are bounded as above with the splitting index
+$2n-h-1$ in place of $n$. This gives
+\begin{equation}\label{adjoint}
+ \|\tau_{-2na}M_nP_n^+\overline{\Theta A}-J^*u_n\|_2
+                              \le C\ee^{-2n\kappa}.
+\end{equation}
+Indeed $\tau_{2na}G$ ranges over the ordinary future in
+\eqref{D} and spatial multipliers intertwine under the
+translation and $J$. Contractivity proves the second bound.
+This step does not require $A$ itself to be buffered.
+
+Now $L_n^2=\int\chi_0^2\ee^{-4n(aE-|\theta|)}\dd\omega$
+and $L_n^{1/n}\to\ee^{-2\gamma}$, by restriction to each
+neighborhood of the essential infimum. This proves
+\eqref{root} for $W_n$, as well as for $D_n$ when
+$\gamma\ge\kappa$. For the remaining lower bound take
+$\gamma<\kappa$. For any integer $l\ge0$ set
+$G_l=\tau_{b_l}P_l A$. Its ordinary norm is bounded by
+$\|A\|_2$, and
+\begin{equation}\label{delayed}
+ \|QJG_l-\ee^{-b_l\Hb}v\|
+  \le C\sum_{j>l}\ee^{-cj+\Lambda(b_j-b_l)}
+  \le C'\ee^{-cl}.
+\end{equation}
+The difference $b_j-b_l$ is important here. By
+\eqref{adjoint} and \eqref{delayed}, testing against $G_l$
+gives for each $\delta>0$
+\begin{align}
+ \|A\|_2 D_n
+ &\ge c_\delta\ee^{-b_l\Lambda-2n(\gamma+\delta)}
+      -C\ee^{-cl-2n\gamma}-C'\ee^{-2n\kappa},        \label{lower}\\
+ c_\delta
+ &=\int_{\{aE-|\theta|<\gamma+\delta\}}
+                                      \chi_0\,\dd\omega>0 . \notag
+\end{align}
+Here the main term is a lower bound on the nonnegative
+pairing of $\ee^{-b_l\Hb}v$ with $u_n$. Take $l=\lfloor
+\eta n\rfloor$ with $\eta>0$ small. Then choose $\delta>0$
+so that
+\[
+  2\delta<\eta(c-a\Lambda),\qquad
+             2\gamma+2\delta+a\Lambda\eta<2\kappa .
+\]
+Both errors in \eqref{lower} are negligible relative to the
+main term. Taking the lower root limit and then letting
+$\eta,\delta$ tend to zero proves the result.
+\end{proof}
+
+The added term in \eqref{root} fixes the maximum detectable
+rate. It avoids attributing a physical energy to contributions
+from above the cap. The rate for $D_n$ uses one prediction
+of the entire conditional observable at each lag. It requires
+no common rate hypothesis for the separate increments $f_l$.
+
+\begin{proposition}\label{pointlower}
+Let $\alpha=a\Lambda/(c-a\Lambda)$. For all sufficiently large
+$n$ one has
+\begin{equation}\label{power}
+                L_n^{2+\alpha}\le C(D_n+\ee^{-2n\kappa}).
+\end{equation}
+In particular the polynomially weighted sums of $D_n^2$ are
+finite at every order if and only if the same holds for $W_n^2$.
+\end{proposition}
+\begin{proof}
+In the proof of \eqref{lower}, the main pairing
+is at least $\ee^{-b_l\Lambda} L_n^2$ since $0\le\chi_0\le1$
+and $aE-|\theta|\ge0$. The delayed error in \eqref{delayed}
+costs at most $C\ee^{-cl}L_n$. When $L_n>0$ take $l\ge0$
+the least integer with
+\[
+        2C\ee^{a\Lambda(h+1)}\ee^{-(c-a\Lambda)l}\le L_n .
+\]
+Then $\ee^{-b_l\Lambda}\ge C' L_n^\alpha$ with $C'>0$,
+using $L_n\le\|v\|$ if $l=0$. This proves \eqref{power},
+also trivial when $L_n=0$. All polynomially weighted square
+sums are finite precisely for sequences decaying faster than
+every inverse power, a property preserved under each fixed
+positive power. Use \eqref{close} and \eqref{power}.
+\end{proof}
+
+\section{A transverse stress observable}\label{sec:stress}
+
+We now impose the stress and spectrum hypotheses of
+\cite[Sections~1--2]{spin} in the same selected theory. In
+particular we use a relativistic spectrum, a unique vacuum
+$\Omega$, a nonzero vacuum complement, a dense family of
+positive-time words, bounded padded slab insertions and the
+translation Ward identity on the full family. For the
+symmetric conserved stress use its covariant positive
+two-point measure. With $m=\inf\operatorname{spec}(H|_{\Omega^\perp})$,
+the physical comparison we need is
+\begin{equation}\label{ward}
+ m\le M_2=\inf\{\sqrt{s}:s>0,\ s\in\supp\rho_2\}
+                                  \le 2m<\infty .
+\end{equation}
+Here $\rho_2$ multiplies the orthogonal projection onto
+traceless symmetric spatial matrices at rest on timelike
+shells of squared mass $s$. Their measure is
+$\dd^3\vp/((2\pi)^3 2E)$, $E=\sqrt{|\vp|^2+s}$. The scalar
+part has the same convention with coefficient $\rho_0$ and
+the complementary trace projection. The null polarization of
+a conserved stress is proportional to $p_\mu p_\nu$, as in
+\cite[Lemma on polarizations]{spin}. We use units with
+$\hbar=c_{\rm light}=1$.
+
+Fix a positive grid time $d$ before choosing the block level.
+Take the mark at that time and spatial origin to be the single
+local field, with $w=e_1\times\vp$ as in the introduction,
+\begin{equation}\label{Y}
+    Y=\sum_{i,j=1}^3 R_{ij}(\nabla_{\rm sp})T_{ij},
+   \qquad R(\vp)=|\vp|^2 ww^{\mathsf t}
+        -\tfrac12|w|^2(|\vp|^2 I-\vp\vp^{\mathsf t}).
+\end{equation}
+This uses four spatial derivatives. The common sign under
+continuation of the spatial stress components has no effect
+on its spectral measure. At the source level use the
+\src{Euclid/Differential}{derivative and inclusion maps}
+on the degree-four tensor to give one label of degree eight.
+The \src{Phase/Mixture}{phase certificate} preserves these
+derivative identities in each slot of separated correlations.
+Thus one uses the calibrated mark of a fixed representative
+of this label. We do not differentiate a cutoff conditional
+expectation. The time $d$ and the level $r$ have the order of
+choice required in Theorem~\ref{exact}.
+
+\begin{lemma}\label{polar}
+The mark has no vacuum, null or scalar contribution. Its
+physical joint measure is
+\begin{equation}\label{spin}
+      \ee^{-2dE}\frac{|\vp|^4 |e_1\times\vp|^4}{2}
+             \frac{\dd^3\vp}{(2\pi)^3 2E}\dd\rho_2(s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The real symmetric matrix $R$ has zero trace, kills $\vp$
+and has squared Frobenius norm $|\vp|^4|w|^4/2$. Indeed
+on the plane perpendicular to nonzero $\vp$ its eigenvalues
+are $\pm|\vp|^2|w|^2/2$. Degree four gives the Fourier
+factor $R(\vp)$ with no residual phase. Differentiation
+kills the vacuum, and transversality kills the null
+polarization. On a timelike shell the spatial block of the
+canonical boost from rest is
+\[
+     I+\frac{\vp\vp^{\mathsf t}}{\sqrt s(E+\sqrt s)}.
+\]
+Multiplication on either side by this block leaves $R$
+unchanged. Hence the contraction selects only the traceless
+part at rest and its squared contraction weight is exactly
+$\|R\|_{\mathrm F}^2$. Positive-time padding gives the heat
+factor in \eqref{spin}.
+\end{proof}
+
+Choose $0<p_0<p_1<\Lambda$. In Section~\ref{sec:predict}
+take a continuous $\chi_0$ positive throughout
+$a p_0<|\theta|<a p_1$ and zero off its closure. In particular
+$\rho=a p_1$ and $\kappa=a(\Lambda-p_1)$.
+
+\begin{theorem}\label{physical}
+For $Y$ of \eqref{Y} the common limit in \eqref{root} is
+\begin{equation}\label{answer}
+      \exp\!\left(-2a\big(\min\{\sqrt{p_1^2+M_2^2},\Lambda\}
+                                               -p_1\big)\right).
+\end{equation}
+Consequently $m>0$ if and only if
+$\liminf_n D_n^{1/n}<1$, and equivalently if and only if
+$\liminf_n W_n^{1/n}<1$. In the same phase, for every real
+$q\ge0$ one has
+\begin{equation}\label{moments}
+  \sum_{n\ {\rm large}} n^q W_n^2<\infty
+   \quad\Longleftrightarrow\quad
+                \int_{(0,1]}s^{-q-1}\dd\rho_2(s)<\infty .
+\end{equation}
+Finiteness implies $\sum_{n\ {\rm large}}n^q D_n^2<\infty$.
+In particular
+\begin{equation}\label{actual}
+       \sum_{n\ {\rm large}}n(W_n^2+D_n^2)<\infty,\qquad
+                         W_n+D_n=o(n^{-1}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{exact} the measure below $\Lambda$ is
+\eqref{spin} without angular aliasing. For each fixed $s>0$
+the function $\sqrt{|\vp|^2+s}-|\vp|$ decreases with
+$|\vp|$. If $\sqrt{p_1^2+M_2^2}<\Lambda$, open subannuli
+arbitrarily near $p_1$ and masses arbitrarily close to the
+infimum from the support have positive measure below the cap.
+The exceptional line $\R e_1$ has zero spatial measure.
+This proves $\gamma=a(\sqrt{p_1^2+M_2^2}-p_1)$ in this
+case, including $M_2=0$. Otherwise $\gamma\ge\kappa$,
+also if the restricted measure is empty. Apply
+Theorem~\ref{rate} and \eqref{ward}.
+
+By \eqref{close} it suffices to establish \eqref{moments}
+with $L_n$ instead of $W_n$. On the band below the cap the
+exponential in $L_n^2$ is
+\[
+     \exp\!\left(-4na\,\frac{s}{E+|\vp|}\right).
+\]
+The denominator is between $2p_0$ and $2\Lambda$. For
+sufficiently small $s>0$ the whole annulus lies under the cap.
+On any compact ball in its interior away from $\R e_1$ the
+remaining density multiplying $\dd^3\vp\,\dd\rho_2(s)$,
+including $\chi_0^2$, is bounded below by a positive constant.
+It is bounded above on the full band. For any fixed $b>0$
+and $n_0\ge1$,
+\[
+   \sum_{n\ge n_0} n^q\ee^{-bns}\asymp s^{-q-1}
+                \qquad(s\downarrow0),
+\]
+by summing between $1/s$ and $2/s$ for the lower bound
+and in intervals of length $1/s$ for the upper bound.
+Away from zero use exponential decay and local finiteness
+of $\rho_2$. Tonelli's theorem proves \eqref{moments}.
+The inequality for $D_n$ follows from \eqref{close}.
+
+Finally local finiteness of the positive stress measure on
+$1\le|\vp|\le2$, $0<s\le1$ implies
+$\int_{(0,1]}s^{-2}\dd\rho_2(s)<\infty$. Indeed its $00$
+component has spin-two weight $2|\vp|^4/(3s^2)$ by boosting
+the squared traceless projection of a rank-one spatial
+matrix. Thus $\sum n L_n^2<\infty$. Since $L_n$ is
+nonincreasing, summing from $\lfloor n/2\rfloor$ through
+$n$ gives $n^2L_n^2\to0$. The bounds \eqref{close} complete
+the proof.
+\end{proof}
+
+A measurement of the limit in \eqref{answer} below its cap
+determines $M_2$ and thus places $m$ between $M_2/2$ and
+$M_2$. For example, if either unmodified lower root limit
+is at most $\ee^{-2a\delta}$ with $\delta>0$, then
+\[
+       m\ge \tfrac12\sqrt{\delta_*^2+2p_1\delta_*},
+                \qquad \delta_*=\min\{\delta,\Lambda-p_1\}.
+\]
+No value of $\delta$ for the Yang--Mills hierarchy is
+obtained here. Even all the polynomial summability statements
+alone could hold with $M_2=0$. At the level of positive
+measures $\one_{(0,1)}(s)\ee^{-1/s}\dd s$ illustrates this
+possibility. This example asserts no field realization.
+
+\subsection{A density limit as a variance asymptotic}
+
+There is a sharper conclusion if, near zero,
+\begin{equation}\label{asymhyp}
+ \dd\rho_2(s)=s^2 f(s)\dd s,\qquad
+ f(s)=f_0+o(\sqrt s),\qquad f_0\ge0 .
+\end{equation}
+For example, \cite{infrared} obtains this form under its
+additional assumptions, including a positive vacuum threshold
+for the trace, no null component in the stress itself, the
+local Poincar\'e charge laws and the real wedge condition.
+We do not infer \eqref{asymhyp} from \eqref{ward}.
+
+\begin{corollary}\label{asym}
+Under \eqref{asymhyp} one has
+\begin{align*}
+ W_n^2&=C_* f_0 n^{-3}+o(n^{-7/2}),\\
+ C_*&=\int\chi_0(a\vp)^2\ee^{-2d|\vp|}\|R(\vp)\|_{\rm F}^2
+            \frac{|\vp|^2}{8a^3}\frac{\dd^3\vp}{(2\pi)^3}>0 .
+\end{align*}
+The integration is over $p_0<|\vp|<p_1$.
+If $f_0>0$ then $D_n\ge c' n^{-3-3\alpha/2}$ for some
+$c'>0$ at all large $n$. If $f(s)=O(s)$ then both
+$D_n$ and $W_n$ are $O(n^{-2})$.
+\end{corollary}
+\begin{proof}
+It suffices by \eqref{close} to evaluate $L_n^2$.
+At fixed $\vp$ set $u=E-|\vp|$, so
+$s=2|\vp|u+u^2$ and $\dd s=2E\dd u$. A fixed
+neighborhood of $u=0$ is below the cap throughout the
+annulus. Its complement contributes an exponentially small
+term. On this neighborhood the mass-dependent factor after
+cancelling the shell denominator is
+\[
+     \ee^{-2du}s^2 f(s)=4|\vp|^2u^2 f_0+o(u^{5/2})
+\]
+uniformly. Integration with $\ee^{-4na u}$ gives the formula
+since the second moment on the half-line is $2/(4na)^3$.
+Use \eqref{power} for the lower estimate. If $f(s)=O(s)$
+the factor is $O(u^3)$, proving the last assertion.
+\end{proof}
+
+
+\section{A conditional norm on two Wilson slices}\label{sec:walls}
+
+Here we relate $W_n$ to finite conditional variances.
+We use the finite realization of the selected law in
+\cite[Section~6]{phase}. In particular $P_n A$ has a bounded
+continuous local representative at each fixed $n$. It can
+equivalently be approximated in ordinary $L^2$ by projections
+onto finite sets of continuous cylinders as in
+\cite[Section~7]{continuous}. The final independent draws
+give strict positivity of the local density, so a Gram
+system for linearly independent test functions has an
+invertible matrix. Only fixed systems are required before
+taking the regulator limits.
+
+For each fixed $n$, let $M_{n,j}$ be trigonometric polynomials
+converging uniformly to $M_n$ as $j\to\infty$, for example
+product Fej\'er means. Put
+\[
+                   Z_{n,j}=M_{n,j}\tau_{2na}P_n A .
+\]
+At a finite regulator with finest spacing $\varepsilon=a_N$
+and physical period $P$ let $U$ be the finest Wilson field.
+The observable
+\[
+                  X=\E[Z_{n,j}(V_r)\mid U]
+\]
+uses the original forward block kernels. The dependence halo
+in time of a level-$r$ link on the finest lattice is at most
+$ah$, taking the buffer large enough. Use a positive selecting
+cylinder in the positive half and its reflected copy in the
+negative half, arbitrarily far in time from the packet, the
+origin and the opposite seam. On the finest field the two
+conditional weights are $g$ and $\Theta g$, $0\le g\le1$.
+Write $\mu_*$ for the normalized law proportional to
+$g(\Theta g)\,\dd\mu_{\rm W}$. Its normalizing mean is
+positive. At each fixed $n,j$ we use the approximation of
+the selected law by such finite laws. First choose the
+tilt and the cylinder with errors relative to its positive
+mean, then a period sufficiently large for the outer limit
+and all regions, then a sufficiently fine mesh there.
+We denote passage through this approximation by
+$\lim_{\rm sel}$. We only require convergence of fixed
+cylinder moments at this step.
+
+For nonnegative integers $s$ let $\cW_s$ be the two sets
+of spatial links on the slices at times
+\[
+                       s\varepsilon,\qquad P/2-s\varepsilon ,
+\]
+also denoting the sigma field they generate. Write
+\[
+                 B_s=\E_{\mu_*}[X\mid\cW_s],\qquad
+                 b_s^*=\|B_s\|_{L^2(\mu_*)}.
+\]
+The two slices at $s=0$ are fixed pointwise by time reflection
+on the torus. In the formulas below $s$ counts finest steps
+and is unrelated to squared mass.
+
+\begin{proposition}\label{wall}
+For each fixed sufficiently large $n$,
+\begin{equation}\label{wallvalue}
+                       W_n=\lim_{j\to\infty}
+                                   \lim_{\rm sel} b_0^* .
+\end{equation}
+For each sufficiently late regulator put
+$m_n=(n-h-2)a/\varepsilon$, an integer. For $0\le s<t\le m_n$
+one has the exact identities
+\begin{equation}\label{tower}
+      B_s=\E_{\mu_*}[B_t\mid\cW_s],\qquad
+      (b_t^*)^2-(b_s^*)^2
+                        =\E_{\mu_*}|B_t-B_s|^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+All plaquette factors split between the two halves given
+$\cW_0$, with plaquettes in a bounding slice already known.
+The selecting factors are on opposite sides. The conditional
+laws of the halves are therefore independent and reflected
+copies. Thus
+\begin{equation}\label{double}
+        (b_0^*)^2=\E_{\mu_*}[(\Theta X)X].
+\end{equation}
+Given $U$, the two packets and the two selecting cylinders
+use disjoint auxiliary randomness for the four different
+regions. The right side is the normalized reflected packet
+correlation in the finite selected approximation. Its limit
+is $\|JZ_{n,j}\|^2$. Uniform polynomial approximation at fixed
+$n$ proves \eqref{wallvalue}. This argument makes no claim
+of spatial translation invariance of a finite tilted torus.
+
+For \eqref{tower}, the gap to the nearer wall is sufficient
+because the packet starts no earlier than $na-ah$ up to
+one link of endpoint slack. The far wall is beyond the packet
+and the positive selecting region at sufficiently large
+period. For fixed $n,j$ the selecting regions may avoid
+both entire swept strips. Given $\cW_t$, the inside region
+containing $X$ and the outside containing $\cW_s$ are
+conditionally independent by the same plaquette splitting.
+Conditioning again gives the first identity, and the second
+follows by orthogonal projection. The sigma fields of the two
+pairs of slices need not be nested.
+\end{proof}
+
+\subsection{The required variance gain}
+
+Choose any partition $0=s_0<s_1<\cdots<s_k=m_n$ in finest
+steps, possibly depending on the regulator. Put
+\[
+   r_i=\frac{\E_{\mu_*}|B_{s_{i+1}}-B_{s_i}|^2}
+                          {(b_{s_{i+1}}^*)^2},
+       \qquad
+   \mathcal A_{n,j}=\sum_{i=0}^{k-1}-\log(1-r_i).
+\]
+Set $\mathcal A_{n,j}=+\infty$ if $b_0^*=0$, in which
+case no ratio need be formed. Otherwise all denominators
+are positive. Equation \eqref{tower} yields
+\begin{equation}\label{budget}
+              (b_0^*)^2=(b_{m_n}^*)^2
+                                   \ee^{-\mathcal A_{n,j}} .
+\end{equation}
+Moreover
+\[
+ \limsup_{j\to\infty}\limsup_{\rm sel}(b_{m_n}^*)^2
+                 \le\ee^{4n\rho}\|A\|_2^2.
+\]
+To see this, bound $(b_{m_n}^*)^2$ by the ordinary second
+moment of $X$ and use conditional Jensen. The packet and
+the selectors use disjoint randomness given the finest field,
+so the bound passes to the ordinary selected second moment
+of $Z_{n,j}$. Only in the limiting translation-invariant
+law do we apply the multiplier norm.
+
+\begin{corollary}\label{cost}
+Under the assumptions of Theorem~\ref{physical}, a sufficient
+condition for $m>0$ is
+\begin{equation}\label{missing}
+  \liminf_{n\to\infty}\frac1n
+       \liminf_{j\to\infty}\liminf_{\rm sel}
+                        \mathcal A_{n,j}>4\rho .
+\end{equation}
+The same conclusion holds using any lower bounds for the
+$r_i$ in $[0,1]$ in the sum defining $\mathcal A_{n,j}$.
+\end{corollary}
+\begin{proof}
+If the left side exceeds $4\rho+\eta$ with $\eta>0$,
+\eqref{wallvalue} and \eqref{budget} give
+$W_n^2\le \|A\|_2^2\ee^{-\eta n}$ for all large $n$.
+Apply Theorem~\ref{physical}. The logarithmic cost is
+nondecreasing in each ratio.
+\end{proof}
+
+The condition \eqref{missing} is only sufficient because
+the incoming norm $b_{m_n}^*$ was bounded above. The exact
+criterion without this loss uses \eqref{wallvalue} and
+\eqref{answer}. We have kept the Markov property at the
+finest regulator. No finite-range property is assumed for
+the marginal action of the block links.
+
+\section{A collective variance estimate for the Wilson action}
+\label{sec:action}
+
+We give a finite estimate for a numerator in \eqref{missing}.
+It uses spatial vector fields on a full slice and variations
+through multiple time layers. No weak-coupling approximation
+is made.
+
+\subsection{The integration by parts identity}
+
+Write $\mathbf E$ for expectation under the finite law $\mu_*$.
+Let $s<t$ be as in \eqref{tower} and let $K=t-s$.
+The spatial links at the two walls $\cW_s$ form a product
+of compact Lie groups with bi-invariant metric. Denote their
+marginal by $\mu_s$. It has a smooth strictly positive
+density with respect to Haar probability. In fact the
+selecting weights avoid the varied links, the remaining
+density is smooth and positive on a compact group, and
+the selecting product has positive integral. The conditional
+mean $B_s$ is smooth in those coordinates by the same argument,
+since $X$ does not read them.
+
+Consider a smooth real vector field $v$ on the two walls and
+an extension $V$ to the finite lattice with wall component
+$v$. The extension has zero components on $\cW_t$ and
+on the links read by the selecting factors. The components
+elsewhere may depend on the configuration. Denote the
+negative logarithm of the unweighted density up to a
+constant by $\beta\cS$. Use divergence with respect to the
+product Haar measure, and define
+\[
+       D_V=\Div V-\beta\,\dd\cS[V],\qquad
+       \Div_{\mu_s}v=(\Div v)+\dd\log(\dd\mu_s/\dd U_s)[v].
+\]
+Here $\dd U_s$ is the Haar probability on the two walls.
+
+\begin{lemma}\label{ibp}
+For a smooth extension supported in coordinates avoided by
+the selecting factors, one has
+\begin{align}
+ \mathbf E[D_V\mid\cW_s]&=\Div_{\mu_s}v,        \label{marginal}\\
+ |\mathbf E\,\dd B_s[v]|^2
+   &\le\mathbf E|B_t-B_s|^2
+        \left(\mathbf E D_V^2-
+                       \mathbf E|\Div_{\mu_s}v|^2\right), \label{information}\\
+ \mathbf E D_V^2
+   &=\mathbf E\big[\tr((\nabla V)^2)+\Ric(V,V)
+                       +\beta\Hess\cS(V,V)\big].\label{divid}
+\end{align}
+The derivative of a complex-valued conditional mean is
+taken in the real direction $v$.
+\end{lemma}
+\begin{proof}
+Integration by parts gives
+$\mathbf E[fD_V]=-\mathbf E\,\dd f[V]$. It suffices to
+integrate in the varied coordinates, so no derivative of a
+selector is taken. Test first with a smooth function of
+$\cW_s$ and integrate by parts on the marginal to get
+\eqref{marginal}. A function of $\cW_t$ is constant in the
+varied coordinates, giving $\mathbf E[B_tD_V]=0$. Hence
+$\mathbf E\,\dd B_s[v]=\mathbf E[(B_t-B_s)D_V]$.
+By \eqref{tower} the conditional mean of $D_V$ on $\cW_s$
+can be subtracted from the right side. Cauchy--Schwarz
+gives \eqref{information}.
+
+Finally $\mathbf E D_V^2=-\mathbf E\,V(D_V)$. The identity
+\[
+    \Div(\nabla_V V)-V(\Div V)
+                       =\tr((\nabla V)^2)+\Ric(V,V)
+\]
+follows by commuting the two covariant derivatives in a
+normal frame. In $V(\dd\cS[V])$ the acceleration term is
+$\dd\cS[\nabla_V V]$. It cancels the integrated divergence of
+$\nabla_V V$ by a second integration by parts. This proves
+\eqref{divid}. The trace in that identity contracts the two
+derivatives in opposite order.
+\end{proof}
+
+\subsection{Transport through a strip}
+
+Use the plaquette action
+\[
+       \cS(U)=\sum_{\square}\left(1-
+                          d_G^{-1}\Re\tr U_\square\right)
+\]
+in a faithful unitary representation of dimension $d_G$,
+with Lie algebra norm $|X|^2=d_G^{-1}\tr X^*X$.
+These are the
+\src{Gauge/MatrixGroup}{matrix price} and
+\src{Wilson/Law}{Wilson energy} in the normalization used here.
+For each wall use increasing layer index $j$ toward the
+inner region, so the inner wall has index $K$. Choose an
+integer $L\ge1$ for the outer margin, with the two strips
+from $-L$ through $K$ disjoint and avoiding the selecting
+links in their interiors. At $s=0$ the outer margin extends
+across the original reflecting slice. At fixed $n$ all
+required margins can be provided by the choice of selecting
+regions and period. Choose real $c_j$ with
+\[
+             c_{-L}=c_K=0,\qquad c_0=1 .
+\]
+
+Write the components of $v$ at the links of each wall
+as $v_e U_e$, $v_e$ in the Lie algebra. At layer $j$ let
+$P_j(x)$ transport from the root vertex $x$ at layer zero
+to the corresponding vertex at layer $j$ along the temporal
+line, using inverses for negative orientation.
+For each oriented spatial edge $e$ starting at $x$ let
+\[
+    v^{(j)}_e=\Ad_{P_j(x)^{-1}}v_e,\qquad
+                  V_{j,e}=c_j v_e^{(j)}U_{j,e}.
+\]
+All temporal components vanish and all other spatial
+components outside the two strips vanish. Define $H_j(v)$
+to be the sum over the two layers indexed by $j$ of the
+second derivatives of the spatial plaquette action along
+$U_{j,e}(z)=\exp(zv_e^{(j)})U_{j,e}$ with the directions
+held fixed at the sampled configuration. Write $|v|^2$
+for the summed squared length on both walls.
+
+\begin{theorem}\label{strip}
+Define
+\begin{align}
+  \mathcal I(v,c)
+   &=\mathbf E\big[\tr((\nabla v)^2)+\Ric(v,v)\big]
+                     -\mathbf E|\Div_{\mu_s}v|^2 \notag\\
+   &\quad+\beta\left\{
+    \sum_{j=-L}^{K-1}(c_{j+1}-c_j)^2\mathbf E|v|^2
+      +\sum_{j=-L+1}^{K-1}c_j^2\mathbf E H_j(v)\right\}.
+                                                        \label{denom}
+\end{align}
+The covariant derivatives in the first line use just the
+two original walls. Then $\mathcal I(v,c)\ge0$ and
+\begin{equation}\label{loss}
+          |\mathbf E\,\dd B_s[v]|^2
+                  \le \mathbf E|B_t-B_s|^2\,\mathcal I(v,c).
+\end{equation}
+For every $j$ one has $|H_j(v)|\le16 |v|^2$. In particular
+\begin{equation}\label{one}
+ |\mathbf E\,\dd B_s[v]|^2\le
+ \mathbf E|B_t-B_s|^2\,
+ \mathbf E\big[|\nabla v|^2+(18\beta+C_G)|v|^2\big]
+\end{equation}
+with $C_G$ independent of the volume, spacing and number
+of layers.
+\end{theorem}
+\begin{proof}
+In the decomposition into the central walls, the other
+spatial links and the temporal links, the only nonzero
+off-diagonal blocks of $\nabla V$ are derivatives of
+transported components with respect to central or temporal
+coordinates. Their transposed blocks vanish. Hence they
+do not appear in $\tr((\nabla V)^2)$. On each noncentral
+spatial link, with the other coordinates fixed, the diagonal
+block is the covariant derivative of a Killing field of
+constant length. For this field
+$\tr((\nabla V)^2)+\Ric(V,V)=0$ pointwise, by the divergence
+identity of Lemma~\ref{ibp} with zero divergence and zero
+acceleration. Ricci curvature splits on the product. This
+proves that the first two terms in \eqref{divid} reduce to
+those on the central walls.
+
+To evaluate the Hessian in \eqref{divid}, freeze all
+directions and follow the product geodesic. A temporal
+plaquette between layers $j,j+1$ has two varied links.
+Start its boundary at the initial vertex of the layer-$j$
+spatial link, reversing orientation if needed. Parallel
+transport identifies the two Lie algebra directions there.
+Writing $Y=v_e^{(j)}$ and $P$ for its unvaried holonomy,
+the varied trace is
+\[
+    \tr\!\left(\ee^{zc_jY}P\ee^{-zc_{j+1}Y}\right)
+                      =\tr\!\left(\ee^{z(c_j-c_{j+1})Y}P\right).
+\]
+Its contribution to the second derivative of the price
+is bounded above by $(c_j-c_{j+1})^2|v_e|^2$ since $P$
+is unitary. Summation and the spatial Hessians give
+\eqref{denom} as an upper bound for the conditional variance
+factor in \eqref{information}. This proves nonnegativity
+and \eqref{loss}.
+
+For a spatial plaquette each differentiated factor contributes
+its Lie algebra norm. By Hilbert--Schmidt Cauchy--Schwarz,
+the absolute normalized second derivative is bounded by
+$(\sum_{e\in\square}|v_e^{(j)}|)^2$ even with inverse links.
+Each spatial link belongs to four spatial plaquettes. Applying
+the four-term square bound and summing proves the factor
+$16$. Taking $c_j=0$ for $j\ne0$ costs two further units
+in the temporal sum. Use $\tr((\nabla v)^2)\le|\nabla v|^2$
+and the fixed Ricci upper bound on each group factor to
+obtain \eqref{one}.
+\end{proof}
+
+
+\subsection{Optimization and a normalization check}
+
+For a chosen $v$ suppose $\mathbf E H_j(v)\le b^2\mathbf E|v|^2$
+at every interior layer, $b\ge0$. The universal choice
+$b=4$ is available. With the replacement of each Hessian by
+this upper bound the optimal coefficient of
+$\beta\mathbf E|v|^2$ in \eqref{denom} is
+\begin{equation}\label{opt}
+ \begin{cases}
+  \sinh z\,\big(\coth(Lz)+\coth(Kz)\big),&
+         b^2=2(\cosh z-1),\quad z>0,\\
+  1/L+1/K,& b=0 .
+ \end{cases}
+\end{equation}
+Indeed the strictly convex quadratic form on the free
+coordinates has stationary equation
+$(2+b^2)c_j=c_{j-1}+c_{j+1}$ away from the center.
+On the right the solution is
+$\sinh((K-j)z)/\sinh(Kz)$ and on the left one replaces
+$K,j$ by $L,-j$. For $b=0$ use linear interpolation.
+Discrete summation by parts gives the minimum
+$2+b^2-c_1-c_{-1}$, proving \eqref{opt}.
+
+The subtraction in \eqref{denom} can be tested on a
+real Gaussian chain. Fix $u_{-L}=0$, integrate the other
+coordinates through $u_K$ and take the action
+\[
+   \frac12\sum_{j=-L}^{K-1}(u_{j+1}-u_j)^2
+              +\frac{b^2}{2}\sum_{j=-L+1}^{K-1}u_j^2 .
+\]
+The density is proportional to the exponential of minus
+$\beta$ times this action, $\beta>0$. Predict $X=u_K$
+from $u_0$, take $v=1$ and extend it by the optimizing
+profile in \eqref{opt}. The logarithmic derivative is
+\[
+   D_V=-\beta\big((2+b^2-c_1-c_{-1})u_0-c_{K-1}u_K\big),
+\]
+by the stationary equations. After conditioning on $u_0$
+and subtracting, it is precisely $\beta c_{K-1}$ times
+the prediction error. Both Cauchy--Schwarz and the quadratic
+Hessian bound in the real chain are equalities. Integration
+by parts here is justified directly by Gaussian tails.
+This checks the orientation and normalization of the variance
+calculation. It supplies no estimate on the magnetic
+curvature of a nonabelian lattice field.
+
+\subsection{A pointwise bound using the inner partition function}
+
+There is an alternative to the integrated derivative cost
+in \eqref{denom}. Write $x$ for the two spatial walls
+$\cW_s$ and $\mathbf E_x$ for conditional expectation in
+their interior, including the inner selecting factor.
+Let $H_{\rm in}(x)$ be the integral of the unnormalized
+inner weight. Omit the spatial plaquette action on the two
+walls themselves, since it cancels in the conditional law.
+Use the same transport for $0\le j\le K$ only, with
+$c_0=1$ and $c_K=0$. Define the real quadratic form
+\begin{align}
+   \mathcal J_x(v,v)
+    &=\Hess\log H_{\rm in}(x)[v,v]\notag\\
+    &\quad+\beta\left\{|v|^2\sum_{j=0}^{K-1}(c_{j+1}-c_j)^2
+                   +\sum_{j=1}^{K-1}c_j^2\mathbf E_x H_j(v)\right\}.
+                                                       \label{J}
+\end{align}
+
+\begin{proposition}\label{inside}
+The form $\mathcal J_x$ is nonnegative. Denote its
+Moore--Penrose inverse in the wall metric by $\mathcal J_x^\dagger$.
+With $F_1=\Re B_s$, $F_2=\Im B_s$,
+\[
+   \mathbf E|B_t-B_s|^2\ge
+       \mathbf E\sum_{i=1}^2
+       \ip{\nabla F_i}{\mathcal J_x^\dagger\nabla F_i}.
+\]
+\end{proposition}
+\begin{proof}
+At fixed $x,v$ move the wall along its geodesic with
+velocity $v$. Keep the temporal links fixed and change the
+inner spatial links by the transported rotations of
+Section~\ref{sec:action} at $1\le j<K$. Conditional on the
+temporal links these are Haar-preserving left translations.
+They leave the selecting factor and $B_t$ unchanged. For
+the resulting action $\cS_{\rm in}(z)$ set
+$D=-\beta\cS_{\rm in}'(0)$. Differentiation of the normalized
+integral for $B_s$ and of the logarithm of its denominator
+gives
+\begin{align*}
+  \dd B_s[v]&=\mathbf E_x[(B_t-B_s)D],\\
+  \mathbf E_x(D-\mathbf E_xD)^2
+    &=\Hess\log H_{\rm in}(x)[v,v]
+                        +\beta\mathbf E_x\cS_{\rm in}''(0).
+\end{align*}
+Compactness permits both derivatives under the integral.
+The temporal plaquette calculation of Theorem~\ref{strip}
+bounds the last line by \eqref{J}. For each real component
+Cauchy--Schwarz now bounds $|\dd F_i[v]|^2$ by the conditional
+variance of the corresponding component of $B_t$ times
+$\mathcal J_x(v,v)$. The gradient is orthogonal to the kernel
+of the form. Taking $v=\mathcal J_x^\dagger\nabla F_i$ gives
+the assertion after summing and integrating. The inverse
+is measurable by finite-dimensional spectral calculus.
+\end{proof}
+
+The last bound has no derivatives of the direction field
+and uses no outer strip. It requires control of the Hessian of
+the logarithm of the inner partition function, whose sign
+separately is unrestricted.
+
+\section{Scope and remaining estimate}
+
+For the particular Wilson packet, \eqref{loss} gives a
+lower bound on each $r_i$ of Section~\ref{sec:walls} by
+dividing its left side by
+$\mathcal I(v,c)(b_{s_{i+1}}^*)^2$ whenever this is positive.
+The field and transport profile may be chosen separately
+on each strip. All derivatives in this test are on a
+finite product of spatial link groups. Even the simple
+bound \eqref{one} has no factor proportional to the area
+of the slice. The step still missing is to show sufficient
+normalized variance loss through the growing physical
+interval, for example \eqref{missing}, or to prove strict
+decay of the norm in \eqref{wallvalue} directly.
+An upper bound on the magnetic cost alone gives no lower
+bound on the pairing $\mathbf E\,\dd B_s[v]$.
+In particular positivity of a finite-volume conditional
+variance would not give the required uniform estimate.
+
+The polynomial bound \eqref{actual} is for the compensated
+physical predictions in the selected phase after the ordered
+limits. It allows spin-two spectral support accumulating
+at zero. The identification of the full mass threshold
+uses \eqref{ward} on the dense physical family and the
+nonzero vacuum complement in that same phase. The arguments
+give neither a general construction for all global forms
+of the gauge group nor an unconditional Yang--Mills mass gap.
+
+The accompanying script \path{wall_prediction_check.py}
+tests finite differences through ties, polarization,
+the prediction rates, the Wilson conditional variance
+identity and transported variations. The file
+\path{WallPrediction.lean} checks the polarization identities,
+a summability comparison, a finite centered score inequality
+and the minimizing property of the quadratic profile.
+These checks are separate from
+the analytic and spectral arguments.
+
+\begin{thebibliography}{10}
+\bibitem{local} N. Abdul-Hadi,
+\emph{Conditional localization of gauge observables at a fixed
+block scale}, companion preprint, 2026.
+
+\bibitem{phase} N. Abdul-Hadi,
+\emph{Phase selection and conditional localization on Wilson
+block lattices}, companion preprint, 2026.
+
+\bibitem{blocks} N. Abdul-Hadi,
+\emph{Adaptive Wilson loops and compatible transfer operators
+on selected block lattices}, companion preprint, 2026.
+
+\bibitem{continuous} N. Abdul-Hadi,
+\emph{Spatial continuity and spectral measures of conditional
+Wilson observables}, companion preprint, 2026.
+
+\bibitem{spin} N. Abdul-Hadi,
+\emph{The spin-two threshold of a stress tensor and the vacuum
+mass gap}, companion preprint, 2026.
+
+\bibitem{infrared} N. Abdul-Hadi,
+\emph{An infrared limit for the spin-two spectral density
+of the stress tensor}, companion preprint, 2026.
+
+\bibitem{gl} R. D. Gill and B. Y. Levit,
+\href{https://doi.org/10.2307/3318681}
+{Applications of the van Trees inequality: a Bayesian
+Cram\'er--Rao bound}, Bernoulli \textbf{1} (1995), 59--79.
+
+\bibitem{clay} A. Jaffe and E. Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}
+{Quantum Yang--Mills theory}, in \emph{The Millennium Prize
+Problems}, Clay Mathematics Institute, 2006.
+
+\bibitem{lw} M. L\"uscher and P. Weisz,
+\href{https://arxiv.org/abs/hep-lat/0108014}
+{Locality and exponential error reduction in numerical lattice
+gauge theory}, J. High Energy Phys. \textbf{09} (2001), 010.
+
+\bibitem{ym} OpenAI,
+\href{https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028}
+{Yang--Mills construction}, October 2026 submission,
+assessment repository revision \texttt{319ecd527424}.
+
+\bibitem{os} K. Osterwalder and E. Seiler,
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}
+{Gauge field theories on a lattice},
+Ann. Physics \textbf{110} (1978), 440--471.
+
+\bibitem{szz} H. Shen, R. Zhu and X. Zhu,
+\href{https://doi.org/10.1007/s00220-022-04609-1}
+{A stochastic analysis approach to lattice Yang--Mills at
+strong coupling}, Comm. Math. Phys. \textbf{400} (2023),
+805--851.
+\end{thebibliography}
+\end{document}

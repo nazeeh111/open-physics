@@ -1,0 +1,21 @@
+# Endpoint separation under a longer feedback range
+
+I verified Stack+ 9552ababe0abb8a55b6a464ade5c37cd8d590cfd322710473cd6f90553edbbe1 against work/trace-resume/score-transfer.md SHA-256 fcfaeee996eab98d0d2401440e0b6ff5af4a8d539598a3756bf7493f645b8030. Section 3 passes conditional on the improved endpoint data (5) and the preceding harmonic solver. I did not use a score assumption in deriving (6).
+
+With \(d=\partial\) on zero-endpoint arrays and \(Y_0y=y_t\) in the earlier-time row, put \(J^0=d+(1-r)Y_0\). Then \((J^0)^*J^0=r d^*d+(1-r)^2I\) and
+\[
+ G=U(1+\kappa^2)((J^0)^*J^0)^{-1}U^*
+          +\operatorname{diag}(0,I/(1+\kappa^2)),
+ \qquad U=\binom{I}{c_kY_0-\kappa J^0/(1+\kappa^2)} .
+\]
+This follows by the unit triangular change from v to \(\zeta\) with y fixed. The additive white covariance cannot be omitted from the identity. Neither projection onto the curl rows D nor W inverse spreads this covariance across well separated times. On those times \(D U=J^0/(1+\kappa^2)\). Also \(W^{-1}U\) uses only neighboring times, with weights in ratio at most two, and with bounded coefficients. Thus both row operations replace one minimum in (7) by \(C\rho\). This includes \(t=0,n-1\) on temporal variables. The analogous transverse operations are one time difference, a spatial frequency of size \(O(\rho)\), or \(W^{-1}\).
+
+When \(\kappa\lesssim 1/n\) the hyperbolic formula has \(n\omega=O(1)\), including for feedback scale T with \(T>n\). Its bound before the replacements is \(Ct(n-j)/n\), and each difference drops the corresponding linear factor. This proves the comparison including the affine zero limit. For \(\kappa\gtrsim1/n\), \(\kappa^2(\kappa^2+T^{-2})^{-1/2}\asymp\kappa\), so the two-end estimate holds for either inverse. The constants in the exponential absorb the fixed neighbor shifts. Since \(P_i^*P_j\) applies the named row operations on the two sides of G, its separated time entries cost \(C/n\). Schur in the two blocks gives \(CA_*/n\). A physical unit column of K or K' needs one replacement. The normalized spatial sum of its squared entries at a fixed output time is at most
+\(C H^{-3}\sum_{k\in(\mathbb Z/H)^3}e^{-c n |k|/H}\le C n^{-3}\)
+with least coordinate representatives and \(H\ge n\). Time summation proves the norm \(C/n\). No low-frequency angular differentiability is required. For operator row and column bounds the piece split down to \(1/T\) and the earlier triangular substitution cover the enlarged lowest range with logarithmic losses.
+
+For the harmonic extensions the right spatial value on the first half gains \(C(1+t)/n\), by subtraction from the zero left value and the opposite-side derivative. The temporal value includes a term proportional to \(\kappa J_t\), which also has this gain by the explicit geometric sequence for J. At frequencies \(\kappa\le1/n\) the latter sequence has bound \(C/n\) throughout. All pieces of spatial size \(s<s_0\) reaching the opposite half have an exponentially small factor \(e^{-c n/s_0}\), while the other endpoint pieces have normalized bound \(CbL^C/\sqrt N\). This proves (9) and the mixed quadratic bound using the two-sided mixed symbol.
+
+The derivative-weighted second-norm sum in (8) uses \(\sum_t f(t)^2\lesssim\log n+n/N\). Its tail after \(A_*\) costs \(O(n/N)\) as \(A_*/s_0\gtrsim\beta^{.03}\). For the cubic, the left derivative and one right value on the first half cancel \(1+t\), leaving \(\sum f/(n\sqrt N)\) with a left third value, or \(O(\log n/N)\) with two right values. On the second half, take the left derivative in second norm using \(1/(n\sqrt N)\) and one right value in second norm, leaving the same first sum in reverse order. The inequality \(\sqrt{s_0}\le Cn/\sqrt N\) holds by \(0.210<0.246\). This gives the stated powers without requiring reflection of a temporal component as a spatial component.
+
+Run python3 -B work/wilson-resume/score_to_inverse_check.py SHA-256 124955e68b5b063b1a6d2f848de8c4c0b2b7bf698ce56256e23adbe4bc04cac7. Independent exact linear solves check 16 longitudinal inverses, 504 separated weighted mixed entries, and 16 failures when the white term is dropped, as well as the power identities for the schedules. It imports the short rational helpers of harmonic_final_inverse_check.py and cubic_action_check.py in the same folder.

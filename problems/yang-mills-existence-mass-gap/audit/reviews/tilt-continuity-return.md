@@ -1,0 +1,34 @@
+# Selected-phase operation and stress test
+
+I verified Stack+ packet 5eca8bc8d73b095056c40c649b397a926e6f9064f9ed01f3933532d4e6cb82a9 at the workspace root and checked Sections 5 and 6 of spatial-tilt.tex, SHA-256 09c3acae8ddd0667f1923cdfd729ca5a479f2402a3c46b705c9edcae038933e5. Section 5 passes with its hypotheses. In Section 6 the transfer of bounded expressions works. One extra operator assertion in the earlier matching hypothesis should be removed or independently assumed.
+
+## The matching formula
+
+Matching vectors of ordinary words from the vacuum, including adjoints and all translates, need not give commutation of translated scores on a larger orthogonal complement in every phase. The local net hypothesis in Section 5 concerns the chosen vacuum. No operator commutation in the other vacua is needed. Use $\omega_\xi(\exp(\lambda\sum_z X_z))$ on the vacuum side of the matching formula. The thermal product on its left equals this exponential of the sum on the thermal system, by the spatial lifts. Uniform polynomial approximation on the fixed bounded interval transfers the exponential to the mixed vacuum by the ordinary word argument. The scalar Jensen estimate in the repetition lemma then holds directly, without vacuum commutation. An alternative is to require locality of the participating generators in all phases.
+
+## Stress argument
+
+The sign $\delta L=\mathrm i[H,L]$ gives $-\mathrm i[L,\delta L/s]=[L,[H,L]]/s$ and the claimed vacuum expectation. With $u^2=a/(4C)$ the difference between $g(v)-g(-v)$ and $2av$ is at most $8Cv^3/3\le2av/3$. The success probability difference divided by two enters each relative entropy. The resulting lower bound $a^3/(18C^3)$ and cost $sa^2/(6C)$ give the threshold of Proposition 5.1. The estimates cited from curl-weight and sector-cap indeed use geometric rotation charges on a total family. Rotations identify the three curl components. Integrating the shell density after $E=rE'$ gives the factor $r^6$ in the squared norm. The sector-cap lower bound with the cube root logarithmic loss implies $V(s)\ge s^6$ eventually. These implications require the stated charge and domain conditions.
+
+The regularity argument has no hidden uniformity in $n$. The majorant has slope in $[-n,-3]$, and slope $-n$ on the irregular open set. Its endpoint bounds can be made independent of the integer $n>\max(6,p+1)$. The time convolution gains $32(n+2)/(j-1)$ on blocks $j\ge2$. After $n+2$ gains the remaining $j$ sum converges independently of $n$. The truncation uses symmetry on the closed domain to move $Y$ onto a test vector in $Q$, and uses no symmetry of $YR$. The two possible self-adjoint parts and the final time average give $a\ge (8K)^{-2}$. The cell length can be held fixed throughout the approximation at each fixed $s$. Taking $n=\lceil(\log t)^{2/5}\rceil$ balances the terms $n^{3/2}$ and $(\log t)/n$ only after both regulator limits.
+
+## Transfer
+
+The translated thermal fields and their finite sums are closed from the specified domain. Their column is interpreted on its maximal square-integrable domain, with the dense common domain included. This permits the pairing with the averaged formal adjoint on words, and the adjoint of $D_g$ has $R$ on the left. The direct integral needs a measurable field of the stated operators, as in phase-words. The closed span of ordinary vacuum words reduces time translations. Cutting the generator smoothly and approximating a cutoff word by a finite sum of its common translates works in each smooth seminorm. The uniform band bounds on the smears and their adjoints give a continuous adjoint pair on this restricted smooth domain. The positive average proposition in Section 3 of strong-locality therefore gives the required dense range. The estimates on $R$ and $D_g$ transfer each word by approximation against this one range. The same argument at any fixed phase with jointly continuous Gram entries gives continuity without any claim that the phase is an atom.
+
+Compact integration, the bounded clipping function and the exponential series respect this comparison. The first two signed derivative kernels suffice both for uniform bounds and for convergence of energy differences. Under the stated slab conditions all time translates used in the construction fit at fixed $s$ and sufficiently large $P$. Only the individual coordinate slab lifts are used. The model with a random half-slab has the asserted partition function and violates the reflection inequality when applied to antipodal occupancy indicators. It tests the logical need for a spatial repetition estimate.
+
+## A direct stress construction
+
+There is an optional simplification if Hermitian stress components are among the point forms in the selected representation with their translation-covariant polynomial energy bounds. Choose the original bump in Section 5 of compact Gevrey order two. The convolutions preserve this regularity. Move spatial derivatives onto the tests and approximate $Y$ on $P_s$ by a finite grid sum $Y'$ in operator norm. On a bounded output band, spatial translation of each point form is norm continuous by the spectrum condition. The high output bands are summably small uniformly in spatial position by time integration by parts, since the polynomial energy exponents are fixed and the test has bounded time derivatives uniformly on its spatial support. Thus arrange
+\[
+     \|Y'P_s\|\le 2K_n,\qquad \|QY'\Omega\|\ge3/8 .
+\]
+Set $K=32K_n^2$, $B=Y'/K$ and take $g$ in Section 6 supported at times shorter than $1/(16s)$. Spectral calculus on $C^*C$ gives $\|(1-R)\Omega\|\le\|C\Omega\|\le2K_n/K$. Pairing on $Q$ by symmetry yields
+\[
+ \left\|QD_g\Omega-\int g(v)QB_v\Omega\,dv\right\|
+ \le (2K_n/K)^2=1/(8K).
+\]
+The integral has norm at least $(15/16)(3/8)/K$, since the $Q$ frequencies are less than $s$. Hence $\|QD_g\Omega\|\ge1/(5K)$. Either its real or imaginary operator part gives a simultaneous self-adjoint contraction with band norm at least $1/(10K)$. The remainder of the time-smoothing argument then has unchanged exponents. This avoids identifying the closure of an integrated spacetime field or approximating its polar algebra. The polynomial point-field and Gram hypotheses, the polar lifts for the point smears, and the stress inequalities are still needed.
+
+Run python3 -IB work/trace-resume/tilt_continuity_check.py, SHA-256 772914d1246340e56d906af38f8107a93969cca3834a15d1cd7bb10dc219b02d. The independent controls passed 128 exact rational regularized columns with noncommuting adjoints and high-energy entries up to $10^{48}$, 396 binary energy and information tests detecting the reversed sign, 240 piecewise-linear envelopes and 200 finite slab counterexamples. The binary and information tests use floating point. These controls do not establish any Wilson matching or pressure estimate.

@@ -1,0 +1,1403 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Shorter periods at fixed bare coupling for a Wilson trajectory}]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\lift}{^{\uparrow}}
+\newcommand{\src}[2]{\href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM/#1.lean}{#2}}
+\title[Shorter periods at fixed bare coupling]
+{Shorter periods at fixed bare coupling\\ for a Wilson trajectory}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Wilson lattice gauge theory, finite volume, thermal trace,
+reflection positivity, block transformation}
+\begin{document}
+\begin{abstract}
+We compare Wilson partition functions on four-dimensional
+periodic boxes at one bare coupling. The assumptions are
+local estimates on a sequence of block transformations
+and pushed densities on the original large torus. We
+require no density representation after blocking on
+the smaller tori. We prove that the pressure difference
+per unit physical volume at a fixed shorter period is
+bounded uniformly in the ultraviolet cutoff and the
+original period. This yields a bound on the normalized
+transfer trace at every positive physical inverse
+temperature. The proof uses reflection of rare events,
+a comparison on the diagonal of repeated configurations,
+and a recursion in the short period. It applies to
+compact connected simple groups including central
+quotients. The estimates are upper bounds on state counts
+and do not establish a mass gap.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Fix a four-dimensional Wilson measure on a large
+periodic cube. When a local insertion is reflected into
+many copies, one can sometimes compare the resulting
+unnormalized integral with that on a much smaller cube.
+The unmarked pressures can differ. Controlling this
+correction requires comparing the two cubes at the
+\emph{same} bare coupling. A separate choice of coupling
+for each size of box may be useful for constructing the
+theory, but even a small difference in bare parameters
+can have a large effect on the partition function.
+
+We give such a comparison under local assumptions on
+the trajectory of a block transformation. We use
+estimates on the intermediate densities on the large
+torus alone. The smaller systems in the proof are ordinary
+Wilson systems at the original coupling. They have
+their own probability laws. An auxiliary observation of
+them uses the block kernels from the large torus. The
+relation between the systems will be through the values
+of densities on repeated fields.
+
+
+\subsection{Statement of the result}
+
+Let $G$ be a compact connected simple Lie group in a fixed
+faithful unitary representation of dimension $d$. Write
+\[
+    w(g)=1-d^{-1}\Re\Tr g=\tfrac12|g-1|^2,\qquad
+    |A|^2=d^{-1}\Tr A^*A .
+\]
+All Haar measures are probabilities. Use one variable
+per positive link, the inverse for its reversal, and
+ordered transport $U_p$ on each elementary plaquette
+$p$. Our scales in physical units are
+\begin{equation}\label{scales}
+ a_0=1,\qquad a_{i+1}=a_i/L_i,\qquad
+ b_i=b_*+s_0\log(1/a_i).
+\end{equation}
+Here $b_*>1$, $s_0>0$, the $L_i\ge3$ are odd integers
+and $L_i\le\log b_i$ for all sufficiently large $i$.
+The prescribed original periods $P$ are positive
+multiples of four. Fix one $P$ and one cutoff $N$.
+Take the bare inverse coupling $\beta$ of this trajectory,
+$b_N/2\le\beta\le2 b_N$. All partition functions in the
+comparison use this $\beta$, including at shapes and
+periods absent from the prescribed list.
+
+For a rectangular torus of physical sides $\mathbf r=(r_1,\ldots,r_4)$
+with even side lengths in lattice steps of size $a_N$ put
+\begin{equation}\label{press}
+ Z(\mathbf r)=
+   \int\exp\Big(-\beta\sum_p w(U_p)\Big)\dd U,\qquad
+ p(\mathbf r)=\frac{\log Z(\mathbf r)}{\prod_j r_j}.
+\end{equation}
+The sum counts each plaquette once. A single argument
+in $p$ or $Z$ means that all four sides have that length.
+Use
+\[
+             s_k=4a_k,\quad D_k=p(s_k)-p(P),\quad
+                        R_k=s_k^4D_k\qquad (0\le k\le N).
+\]
+The normalization is such that $D_k$ has units of inverse
+four-volume and $R_k$ is dimensionless.
+
+\begin{theorem}\label{main}
+Suppose the hypotheses of Section~\ref{inputs} hold.
+There is a constant $C$ independent of $P,N,k$ such that
+\begin{equation}\label{mainbound}
+                        0\le R_k\le C b_k^{128}.
+\end{equation}
+In particular, uniformly in $P,N$, with $r/a_N$ even,
+\begin{equation}\label{physical}
+  0\le p(r)-p(P)\le
+   \begin{cases}
+    C r^{-4}(1+\log(4/r))^{129},&4a_N\le r\le4,\\
+    C/r,&4\le r\le P .
+   \end{cases}
+\end{equation}
+\end{theorem}
+
+All unspecified constants can depend on the group,
+representation and trajectory bounds. The powers of
+the logarithms are convenient for the proof and are
+unlikely to be optimal. In particular the theorem
+bounds the short-period pressure difference in physical
+units for each fixed $r>0$ as $a_N\downarrow0$, without
+any restriction tying $P$ to $a_N$.
+
+Let $T$ be the unnormalized Wilson transfer on the original
+spatial torus of side $P$, with one step of length $a_N$.
+Its positive eigenvalues $\lambda_j$ give excitation
+energies
+$E_j=a_N^{-1}\log(\|T\|/\lambda_j)$ in physical units.
+Multiplicities are included.
+
+\begin{corollary}\label{thermal}
+Under the same hypotheses, for $\tau/a_N$ an even integer
+at least four,
+\begin{equation}\label{heat}
+  \log\sum_j \ee^{-\tau E_j}
+       \le \begin{cases}
+        C(P/\tau)^3(1+\log(4/\tau))^{129},&\tau\le4,\\
+        C P^3,&\tau\ge4 .
+       \end{cases}
+\end{equation}
+\end{corollary}
+
+
+For a fixed inverse temperature one may round down to
+an even number of time steps for sufficiently fine mesh
+and use monotonicity. A count below a physical energy $E$
+is bounded by the exponential of the right side plus
+$\tau E$ in the exponent. Neither nontriviality in a
+continuum limit nor exclusion of low positive spectrum
+follows just from this upper estimate.
+
+\subsection{Previous work and proof}
+
+For the Wilson action and positive transfer see
+\cite{wilson,luscher,mp}. The use of repeated reflections
+is related to the chessboard estimates of \cite{fil}.
+The finite-cell pressure comparison of \cite{cell}
+explains the role of the same bare coupling in a test on
+the stress tensor. The estimate of \cite{post} bounds
+the normalized transfer trace at inverse temperature
+$P$ itself by using the information of opposite slices.
+A uniform estimate at time $P$ alone does not control a
+shorter trace. Even finite diagonal transfers can have
+a bounded sum of their normalized eigenvalues at a
+given power while their sum at half that power diverges
+along the family. For example, take eigenvalues $1$ and
+$n^{-1}$ with multiplicities $1,n^2$, and use powers
+two and one.
+
+We use the estimates for the conditional density of the
+finer field given the coarser field in \cite{post},
+including the geometry of \cite{central,collar}.
+A comparison in expectation under the large-torus law
+would be insufficient. The periodic repetitions of a
+shorter field can constitute a set of measure zero for
+that law. Instead we use a pointwise exchange after
+integrating a set of regular variables. An inequality
+for densities on a diagonal then avoids any need for a
+lower bound on the probability of regularity conditional
+on a given observation.
+
+The proof has two directions. First we bound failures
+of local regularity in the \emph{actual short Wilson
+law} by a pressure discrepancy at a still shorter period.
+For this we interpolate fully reflected marked pressures
+in all four directions. Second we compare the weight of
+the short law on regular histories with the normalization
+on the original large torus. At a stopping scale $m$ the
+remaining cost is proportional to a three-dimensional
+area in lattice units of that scale. The first direction
+requires a sufficiently large four-volume in the same
+units. This difference of powers allows a recursion
+in $k$.
+
+\section{Local inputs on the original torus}\label{inputs}
+
+We state precisely the trajectory assumptions and the
+results from \cite{post} used in the proof. They are
+conditional inputs concerning a particular history.
+The conclusion is uniform whenever the constants and
+initial levels in the assumptions are uniform.
+
+\subsection{Kernel and density hypotheses}
+
+Assume the hypotheses of \cite[Section~2]{post} on the
+original torus. We recall their content for clarity.
+Write $V_i$ for the field of spacing $a_i$ and $W_i$
+for its normalized density on that torus. At the
+finest level $V_N$ is the given Wilson field. For all
+sufficiently large $i\le N$, write $X=V_i$, $Y=V_{i-1}$
+and $K_i^P$ for the observation density from $X$ to $Y$.
+The density identities and the stated covariance of
+the kernels hold pointwise. We write
+\begin{equation}\label{posterior}
+ \begin{aligned}
+       W_{i-1}(Y)&=\int W_i(X)K_i^P(X,Y)\dd X,\\
+       \mu_i(X\mid Y)&=\frac{W_i(X)K_i^P(X,Y)}{W_{i-1}(Y)}.
+ \end{aligned}
+\end{equation}
+Here and throughout, $\mu_i$ denotes a probability
+density in $X$. The $W_i$ and $K_i^P$ are strictly
+positive. The first identity specifies the version of
+each density. The second is our definition.
+
+
+Use the abbreviations
+\[
+ b=b_i,\quad H=\exp((\log\log b)^2),\quad
+ B=\lceil(\log b)^2\rceil,\quad t_*=\frac{H}{\sqrt b}.
+\]
+Distance at this step is periodic maximum distance in
+units of $a_i$, measuring a link at its initial vertex.
+The block size is $L=L_{i-1}$. Coarse vertices are
+embedded by multiplication by $L$.
+
+The observation is the patch construction of
+\cite[Section~2.1]{post}. In a patch of radius $(J+3)L$
+about each embedded site, $4\le J\le\log b$, one
+chooses a frame. In a regular patch this minimizes
+the mean cost $w$ of transport between pairs of patch
+sites in all coordinate orders, with root frame fixed.
+On a regular bond a prediction $Q_e$ minimizes the
+weighted mean cost against the connectors between
+the two frames. The choice rules allow independent
+randomness at each site and each bond on the other
+branches. Given the predictions there are independent
+draws on the bonds with probability densities
+\begin{equation}\label{noise}
+                  z_i^{-1}\exp(-\kappa\beta_i w(Y_eQ_e^{-1})),
+       \qquad \kappa>0,\qquad b/2\le\beta_i\le 2 b .
+\end{equation}
+The positive constant $\kappa$ is fixed. The
+observation law is gauge covariant with output
+gauges restricted to the embedded vertices. It is
+covariant under translations on the output grid
+and under signed coordinate permutations. Successive
+steps use independent randomness. A plaquette at level
+$i$ depends on finest links and random variables within
+physical radius $h_i a_i$, where $h_i/L_{i-1}\to0$.
+Disjoint dependence regions use conditionally independent
+randomness given the finest field.
+
+We require that the local choice rules on a fixed
+trajectory are the same at translated patches and can
+be evaluated on any shorter periodic grid on which their
+neighborhoods fit. All parameters, including the $\beta_i$,
+are kept fixed from the original trajectory. The
+dependence regions just specified are taken for these
+local evaluations. This allows the definition of an
+auxiliary kernel $K_i^s$ on the short torus. No covariance
+of a joint draw of its randomness with a draw on the
+original torus is required. The choices on the two tori
+will be related only by their density formulas.
+
+For $i<N$ assume the exact pointwise density form of
+\cite[Section~2.2]{post},
+\begin{equation}\label{density}
+              W_i(X)=Z_{*,i}^{-1}\exp(-S_i(X))g_i(X).
+\end{equation}
+Here the additive action includes the positive clipped
+plaquette cost, selected nonnegative row squares, masked
+quadratic, cubic and quartic curvature terms with the
+path budgets there, and the regular remainder with
+its two derivative bounds. The signed factor is a sum
+over disjoint supports with exact coverage of all
+vertices flagged by incident plaquettes of chord
+$>t_*$. Each contribution uses the internal links
+and flags of its support. The regular and forced
+budgets with exponential weight $\exp(100l)$ are at
+most $b^{-11/10}$ per anchor and $\exp(-H^{1/10})$
+per incident site, respectively. Here $l$ is the least
+number of radius-$B$ balls with connected union covering
+the support. The detailed masks, widths and coefficient
+bounds of \cite[Section~2]{post} are part of these
+hypotheses. At $i=N$ take the ordinary Wilson action
+and $g_i=1$.
+
+These hypotheses are motivated by \cite{ym}.
+The correspondence with the selected history and its
+additional numerical bounds is described in
+\cite[Section~8]{post}. In particular,
+\src{RG/Patch}{the patch rules} and
+\src{RG/Block}{the block likelihood} use the same
+local formulas at each site or bond, as required here.
+The \src{RG/History}{history} is used on the original
+period only. Positivity and the canonical version in
+\eqref{posterior} are important since we will evaluate
+densities at repeated configurations.
+
+
+\subsection{Local estimates used below}\label{recall}
+
+We record the precise estimates that enter our proof.
+Changing $k$ links changes $\log W_i$ by at most $C b k$,
+by \eqref{noise} at the preceding draw or by the bare
+action. The range parameters for the remainder of the
+paper are
+\begin{equation}\label{ranges}
+           r_0=b^{18},\qquad \rho=b^{24},\qquad D=b^{30}.
+\end{equation}
+Integer radii can be rounded down. The additive action
+can be truncated to range $C r_0$ by keeping entire
+squares of truncated rows, cutting off long products
+and omitting regular terms of large radius. For $k$
+changed links the \emph{change} in the error costs at most
+\begin{equation}\label{tails}
+                 k b^{1+o(1)}\exp(-c r_0/B)
+\end{equation}
+by \cite[Section~5.1]{post}.
+
+Fix the tree coordinates of \cite[Section~3]{post}.
+Partition the fine grid into disjoint cubes of $L^4$
+sites centered at the embedded vertices. Use coordinate
+trees rooted at these centers and put their links at
+identity by the unique gauge fixing all the centers.
+Write $Z_e$ for the remaining transformed links, setting
+$Z_e=1$ on the trees. The original tree links and the
+non-tree $Z_e$ have product Haar measure under the
+change of variables. For fixed $Y$, $\mu_i$ uses just
+the non-tree variables by gauge covariance. Set $g_e=1$
+inside a cube and $g_e=Y_{cc'}$ across an interface of
+neighboring cubes with centers $c,c'$. Write
+\begin{equation}\label{chart}
+  Z_e=\exp(A_e)g_e,\qquad
+   u=H^{4/5}/\sqrt b,\qquad u_0=H^{3/5}/\sqrt b.
+\end{equation}
+Use the local exponential chart at the identity and
+a fixed orthonormal Lie basis. Mark a site if some
+non-tree link starting there is outside the \emph{open}
+coordinate cube $|A_e^\alpha|<u$, including outside
+the chart. Also mark the embedded base of each coarse
+plaquette of chord at least $u$. Denote the union by
+$S_i^{\rm exc}(X,Y)$. We use open regularity tests so
+that the set of marked sites can only decrease locally
+under small perturbations of the fields.
+
+By \cite[Lemma~3.1]{post}, with the slack
+$u/u_0=H^{1/5}$, a mark implies a fine plaquette of
+chord $>u_0$ or a final draw error $|Y_eQ_e^{-1}-1|>u_0$
+within distance polynomial in $\log b$. Conversely, off
+a neighborhood of the marks of radius polynomial in
+$\log b$, all fine plaquettes have chord at most $Cu$,
+and the regular frame and prediction branches apply.
+This last statement holds also in the original gauge
+by covariance of the regular minimizations.
+
+Two deterministic comparisons from \cite{post} are used
+in Section~\ref{exchange}. First, for sparse configurations
+of large plaquettes, the signed sum allows comparison of
+one change and a two-field exchange. We give the required
+walk criterion and dependence on the number of starting
+sites below. Second, for the part of $\mu_i$ left after
+removing the signed factor and truncating the additive
+action, one can integrate free variables in regular cubes
+away from the marks. If each such link is at least
+$\rho/2$ from all marks, its smooth potential $\Phi$
+including the Haar Jacobian satisfies
+\begin{equation}\label{convexity}
+  \nabla^2\Phi\ge b^{1/2}\mathbf I,\qquad
+  \sup_j\left(|\partial_j\Phi|+
+              \sum_l|\partial_j\partial_l\Phi|\right)\le b^2
+\end{equation}
+with interaction range $C r_0$. This is
+\cite[Lemma~5.1]{post}. Its proof bounds a variation
+on the trees' complement by the plaquette derivative
+and the derivative of the observation at the two
+corresponding centers. In particular the conclusion
+holds with arbitrary fixed links among the free links,
+provided the regularity condition holds. The estimate
+is local and independent of the number of free links.
+
+For $F$ free links and two sets of frozen data with two
+choices each, separated from each other by $3\rho$,
+put
+\[
+          \mathcal Z_{jl}=\int\exp(-\Phi_{jl}(A)+\Phi_{jl}(0))
+                              \dd A,\qquad j,l=0,1.
+\]
+If the four corners satisfy the preceding hypotheses
+on the same product of cubes with the same $Y$, then
+\begin{equation}\label{cov}
+          \left|\log\frac{\mathcal Z_{00}\mathcal Z_{11}}
+                              {\mathcal Z_{01}\mathcal Z_{10}}\right|
+                         \le C b^4 F\exp(-c b^4).
+\end{equation}
+Indeed the two normalized potential changes add because
+of the range bound. Integrate their covariance over the
+two interpolation parameters. Their derivative supports
+are at distance at least $2\rho$ and each gradient norm
+is at most $C b^2\sqrt F$. The weighted Neumann estimate
+of \cite[Lemma~5.2]{post} supplies the exponential
+$\exp(-2 b^{-20}\rho)$. This is the argument of
+\cite[Corollary~5.3]{post} retaining the number $F$.
+The boundary of each regular cube is null for integration.
+
+
+\section{Short-torus probabilities from a pressure difference}
+\label{short}
+
+Fix $0\le k<N$ and use the physical sides
+\[
+                       s=s_k,\qquad v=s_{k+1}=s/L_k .
+\]
+We can suppose $s<P$, since $R_k=0$ when $s=P$.
+Let $m$ satisfy
+\begin{equation}\label{stop}
+ k+3\le m\le N,\qquad b_m\ge b_{\min},\qquad
+       s/a_m\ge b_m^{32},\qquad D_{k+1}\le a_m^{-4}.
+\end{equation}
+Here $b_{\min}$ is a sufficiently large fixed constant.
+The lower bound $s/a_i\ge b_i^{32}$ persists for
+$i\ge m$, since $L_i\ge3$ and $b_{i+1}/b_i\to1$.
+All coarsenings through level $m$ fit on the short
+torus. Its side in level-$i$ steps is $s/a_i$,
+and the number of sites is
+\begin{equation}\label{V}
+                 v_i=(s/a_i)^4\le C\exp(C b_i).
+\end{equation}
+Use the probability of the Wilson field at $s$ with
+bare parameter $\beta$ and form its auxiliary history
+by $K_i^s$ from $i=N$ through $i=m+1$.
+
+\subsection{Full reflections}
+
+Fix $i\in[m,N]$ and let $\ell=a_{i-1}$, the physical
+side of a cell with $L=L_{i-1}$ steps on grid $i$.
+All three lengths $P,s,v$ are even multiples of $\ell$.
+On a cell take a bounded nonnegative function $F\le1$
+of the finest links strictly in its interior. Reflect
+it across each face to fill a periodic box with this
+pattern. Write $p(r_1,\ldots,r_4;F)$ for the normalized
+logarithm as in \eqref{press} with the full product of
+these reflections inserted. We use $p(r;F)$ on a cube.
+
+\begin{lemma}\label{compare}
+Use the same $F$ in the three patterns and set
+$\theta=(1-v/s)/(1-v/P)\ge1/2$. Then
+\begin{equation}\label{convexmarked}
+     p(s;F)-p(s)\le
+       \theta^4\big(p(P;F)-p(P)\big)+(1-\theta^4)D_{k+1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Hold the other three sides and their reflected patterns
+fixed. Integrating one marked slab of thickness $\ell$
+gives a bounded kernel between the boundary spatial
+link configurations. Split each tangential boundary
+action equally between the adjoining slabs. The reflected
+slab gives the adjoint kernel, by reflection and Haar
+invariance. Thus a box of length $r$ has integral
+$\Tr B^{r/(2\ell)}$, with the \emph{same} positive
+trace-class $B$ for all three lengths, the product of
+a Hilbert--Schmidt kernel and its adjoint. If this product
+vanishes all three integrals vanish in this comparison.
+Equivalently, one may first replace $F$ by
+$\delta+(1-\delta)F$ and take $\delta\downarrow0$.
+
+By H\"older's inequality on the eigenvalue sequence the
+logarithm of the integral is convex in the number of
+slab pairs. After division by physical volume the
+interpolation at $s$ therefore has coefficient
+$P(s-v)/(s(P-v))=\theta$ on the value at $P$, and
+$1-\theta$ on the value at $v$. Repeat on the term
+with another side replaced by $P$, in turn through all
+four directions. Every other term is at most the
+\emph{unmarked} $p(v)$ since $F\le1$ and the other sides
+are at least $v$. Indeed unmarked pressure decreases
+in each even side by monotonicity of sequence norms
+on the transfer eigenvalues. This argument for unmarked
+pressure also works with a slab of one lattice step.
+Hence
+\[
+                  p(s;F)\le\theta^4 p(P;F)+(1-\theta^4)p(v).
+\]
+Subtract $p(s)\ge p(P)$ to conclude.
+\end{proof}
+
+The use of fully reflected products in this interpolation
+is important. In four directions the retained coefficient
+on the large-volume \emph{pressure} is at least $1/16$,
+even for arbitrarily large $P/s$.
+
+
+\subsection{Scarcity of the exceptional locations}
+
+At levels $i>m$ use the marks in \eqref{chart}. At level
+$m$, where no further observation is made, mark only
+the basepoints of plaquettes with chord $\ge t_*/C_0$.
+Here $C_0$ is the fixed repair constant of
+\cite[Theorem~2.1]{central}, used again below.
+
+\begin{lemma}\label{rare}
+For the auxiliary history on the short torus, the
+probability of marks at any $h$ prescribed distinct
+level-$i$ sites is at most $\exp(-c H^{1/2}h)$.
+\end{lemma}
+\begin{proof}
+For a specified level-$i$ plaquette with its entire
+dependence region strictly inside a cell let $F$ be
+the conditional probability, given the finest links,
+of chord $>u_0$. At $i=N$ use the indicator. It is a
+function of the finest links strictly inside the cell.
+The same function works for any translated copy of
+the cell on the original torus. To see this, lift
+the interior neighborhood with its embedded grids to
+the original torus and use the local rules. All coordinate
+translations used here preserve the level-$i$ grid.
+Reflections at seams through level-$i$ sites also
+preserve each finer grid. Thus covariance of the
+observation laws gives the corresponding reflected
+conditional probabilities. Independent draws in the
+disjoint dependence regions identify the expectation
+of the full product on the original torus with
+the probability of simultaneous plaquette failures.
+
+The energy estimate on this original history is
+\begin{equation}\label{large}
+                        \ell^4\big(p(P;F)-p(P)\big)\le -H.
+\end{equation}
+We recall \cite[Lemma~3.2]{post} to make its scale
+explicit. Each failure pays at least
+$c H^{6/5}/\log b$ in the clipped plaquette term.
+The other squares are nonnegative, the masked terms
+and regular remainder cost $o(1)$ in absolute value
+per site, and $|g_i|\le1$ by the forced budget.
+The normalizing integral in \eqref{density} is at least
+$\exp(-H^{o(1)}(P/a_i)^4)$ by restricting all links
+to a ball of radius $b^{-1/2}$ about identity.
+The same estimates apply directly at the bare level.
+There are $L^4$ sites per cell, with $L\le\log b$.
+Thus the log probability per cell is at most $-H$
+for sufficiently large $b$.
+
+Now \eqref{convexmarked}, \eqref{large} and \eqref{stop}
+give
+\begin{equation}\label{small}
+                 \ell^4\big(p(s;F)-p(s)\big)
+                     \le -H/16 + \ell^4 a_i^{-4}
+                     \le -H/32 ,
+\end{equation}
+since $\ell/a_i=L$. For any list of such events in
+distinct cells on the short torus, the probability
+of their intersection is bounded by the product of
+their individual fully reflected expectations to
+the reciprocal number of cells. This is the chessboard
+estimate, also for different events in different cells.
+In one direction, represent the integral as a trace
+of slab kernels and apply Schatten H\"older with exponent
+the even number of slabs. The norm powers are traces
+of repeated products with the adjoint, realizing reflection.
+Iteration in the four directions gives the assertion,
+including empty cells with function one. The same
+unmarked normalization divides both sides. Each event
+therefore costs at most $\exp(-H/32)$ by \eqref{small}.
+
+For well separated prescribed plaquettes choose a common
+cell offset by averaging over the $L$ residues per axis
+in level-$i$ steps. The dependence margin is $o(L)$,
+so at least half the plaquettes fit strictly inside
+distinct cells for some offset. The same argument works
+at the finest level. For noise failures in \eqref{noise}
+condition on all predictions. The draws are independent
+and each failure costs at most $\exp(-c H^{6/5})$
+after a polynomial normalization loss in $b$.
+Finally retain a fraction at least $(1+\log b)^{-C}$
+of the prescribed sites so that the local neighborhoods
+of their possible causes are disjoint and well separated.
+There are only polynomially many choices in $\log b$
+per retained site. Use the larger of the two types of
+causes in a mixed list. This proves the lemma by a union
+bound, since every power of $\log b$ is $H^{o(1)}$.
+At the terminal level use $t_*/C_0>u_0$ directly.
+\end{proof}
+
+
+A walk is measured by the sum of the periodic maximum
+distances between successive vertices. We may use unit
+steps by adjoining shortest paths. Fix $K_*=2^{40}$.
+At a given level call the configuration good if every
+walk of length at most $b^{29}$ visits fewer than
+\begin{equation}\label{threshold}
+                                t_0=b^4/K_*
+\end{equation}
+distinct marked sites. Denote this event by $\cG_i$,
+viewed as a function of the pair $(X,Y)$ for $i>m$ and
+of $X$ alone for $i=m$. It is open since membership
+in the set of marked sites is closed for each fixed
+site and the torus is finite.
+
+\begin{corollary}\label{good}
+On the short torus with its auxiliary history,
+\begin{equation}\label{prob}
+                   \PP\left(\bigcap_{i=m}^N\cG_i\right)
+                                                     \ge\tfrac12.
+\end{equation}
+\end{corollary}
+\begin{proof}
+With $h=\lceil t_0\rceil$, count possible first visits
+to $h$ distinct sites by at most
+$v_i(C b^{29})^{4h}$ choices. By Lemma~\ref{rare}
+and \eqref{V} the failure probability is at most
+$\exp(-c b_i^4)$ for large $b_i$. Sum over $i\ge m$
+using $b_{i+1}-b_i\ge s_0\log 3$ and increase $b_{\min}$
+if necessary.
+\end{proof}
+
+\section{An inequality on repeated arguments}\label{diagonal}
+
+In this section $M$ is an arbitrary positive integer
+and $(E,\lambda)$ a probability space. Consider
+nonnegative finite measurable functions $q_j$ of $M-j$
+arguments in $E$, for $0\le j\le M$. Thus $q_M$ is
+a scalar. For each $1\le j\le M$ let $p_j(a\mid u)$
+be a probability density in $a$ for every remaining
+tuple $u\in E^{M-j}$, jointly measurable in $(a,u)$.
+The functions must have specified values, including
+on diagonals.
+
+\begin{lemma}\label{diag}
+Suppose that for every $a,a',u,u'$,
+\begin{align}
+ q_{j-1}(a,u) q_{j-1}(a',u') \le{}
+   &\ee^\epsilon q_j(u)q_j(u')\notag\\
+   &\quad{}\cdot p_j(a'\mid u)p_j(a\mid u') ,
+                                                 \label{cross}
+\end{align}
+for each $j$, where $\epsilon\ge0$. Then
+\begin{equation}\label{diagbound}
+     \int q_0(a,\ldots,a)^{1/M}\dd\lambda(a)
+                               \le\ee^{\epsilon/2}q_M^{1/M}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed $j$ let $u(a)$ consist of $M-j$ copies of $a$.
+Set
+\[
+                R_j(a)=\frac{q_{j-1}(a,u(a))}{q_j(u(a))}
+\]
+when the denominator is positive, and zero otherwise.
+A zero denominator forces a zero numerator by
+\eqref{cross} with identical arguments. Thus
+$q_0(a,\ldots,a)=q_M\prod_{j=1}^M R_j(a)$, and
+\[
+     R_j(a)R_j(a')\le\ee^\epsilon
+                      p_j(a'\mid u(a))p_j(a\mid u(a')) .
+\]
+On the set $B_n=\{a:R_j(a)\le n\}$ let
+$z_n=\int_{B_n} R_j\dd\lambda$. Multiply the preceding
+inequality by $R_j(a)R_j(a')$ and take a square root.
+Cauchy--Schwarz gives
+\begin{align*}
+ z_n^2 &\le \ee^{\epsilon/2}
+  \int_{B_n^2}\sqrt{R_j(a)p_j(a'\mid u(a))
+                       R_j(a')p_j(a\mid u(a'))}
+                           \dd\lambda(a)\dd\lambda(a')\\
+       &\le \ee^{\epsilon/2} z_n .
+\end{align*}
+Hence $\int R_j\dd\lambda\le\ee^{\epsilon/2}$.
+Apply H\"older with all exponents $M$ to the product
+of their $M$th roots.
+\end{proof}
+
+In particular, the logarithmic error after taking the
+root is independent of $M$. It is permissible to use
+different restrictions in successive $q_j$. We exploit
+this freedom to avoid conditioning on a rare event of
+unspecified probability.
+
+
+\section{Pointwise exchanges on the original torus}\label{exchange}
+
+Return to the original period $P$. In this section the
+walk condition is deterministic, and can use any threshold
+up to $2^{17}t_0$. No probability estimate on this torus
+is invoked for the fields that we exchange.
+
+\subsection{Walks and the signed sum}
+
+Take two fields satisfying the loosened walk conditions.
+For $i>m$ use the rooted gauge and a common observation
+$Y$. For $i=m$ use the original links. As in
+\cite[Section~4]{post}, make a grid of closed boxes of
+side lengths in $[q,2q]$, where
+$q=\lceil A_0 t_*^{-1/2}\rceil$ and $A_0$ is the fixed
+repair constant from \cite{central}. Call a box bad
+if it contains a plaquette of chord $>t_*/C_0$ in either
+field. The boxes need not respect any shorter period.
+
+\begin{lemma}\label{sparse}
+Every connected component of the bad boxes, using
+vertex adjacency, has at most $b^4$ boxes. Use the
+common enlargements of \cite[Theorem~2.1]{central} and
+take any union $U$ of the resulting repair regions,
+possibly augmented by up to two whole original components.
+If a walk of length $d_0$ visits the lower corners of
+all $n(U)$ boxes in this union, then
+\begin{equation}\label{sparsebound}
+                       n(U)\le C b^8(1+d_0/b^{16}).
+\end{equation}
+In particular for $d_0\ge\rho/2$ and any sufficiently
+large fixed $K$,
+\begin{equation}\label{sparsewalk}
+                       d_0>K b^3 B n(U)
+\end{equation}
+for all sufficiently large $b$.
+\end{lemma}
+\begin{proof}
+A walk of length at most $b^{16}$ cannot visit the
+lower corners of $\lceil b^4\rceil$ distinct bad boxes.
+Each such box has a marked site within a polynomial
+distance in $\log b$ of the box, by Section~\ref{recall}
+or the terminal mark definition. A marked site can
+serve at most $16$ boxes, since $q$ exceeds every fixed
+power of $\log b$. Detours of length $O(q)$ per box
+therefore give a walk of length less than $b^{29}$
+visiting at least $b^4/16$ distinct marks of the union,
+contradicting the two walk conditions. Here we used
+$2\cdot2^{17}/K_*<1/16$.
+
+A connected set of $\lceil b^4\rceil$ boxes would admit
+such a short walk by a doubled tree traversal. This
+also excludes the size exception in \cite{central} since
+the number of intervals on each original circle is
+at least $c(s/a_i)/q\ge c b^{32}/q$.
+Divide a general walk into at most $C(1+d_0/b^{16})$
+pieces of length at most $b^{16}$. Thus it visits at most
+$C b^4(1+d_0/b^{16})$ bad box corners. Each enlargement
+of an original component of $h$ boxes has at most
+$C h^2\le C b^4 h$ boxes. All original components used
+in the union are themselves visited. This proves
+\eqref{sparsebound}. In \eqref{sparsewalk} use
+$B=O((\log b)^2)$ and $\rho=b^{24}$.
+\end{proof}
+
+
+A field is compatible with these boxes when all its bad
+boxes are among the chosen ones. We use two consequences
+for such fields. Let $A$ be a set of links of size at
+most $C v_i$ and let $C'$ be at least $\rho/2$ away.
+Then
+\begin{enumerate}
+\item Changing $A$ with all flags fixed and contained
+in $C'$ changes $\log g_i$ by at most $\exp(-b^4)$.
+\item If four compatible fields agree off $A\cup C'$,
+with values on $A$ chosen by $j\in\{0,1\}$ and values
+on $C'$ by $l\in\{0,1\}$, then
+\[
+          |\log g_{00}+\log g_{11}-\log g_{01}-\log g_{10}|
+                                           \le\exp(-b^4),
+\]
+where $g_{jl}$ denotes $g_i$ at that corner.
+\end{enumerate}
+These follow from the proof of \cite[Lemma~4.2]{post}.
+We specify the dependence on geometry and on $|A|$.
+Repairing $n$ boxes costs at most $\exp(b^3 n)$ in the
+ratio of the signed sums by the one-link log bound,
+the additive cost and the fact that $q^4=O(b)$. The
+connected partition expansion for a difference, or the
+joined partition expansion for the product in (2), has
+a surviving contribution only when it can read both
+sides. In (1) the second read can be taken at a flag
+of a nonempty inventory. The total length in covering
+balls of such a contribution is at least $c d(U)/B$,
+where $d(U)$ is the least length of a walk between the
+two sides visiting the box corners of its indices.
+Indeed the route estimate of \cite[Section~4.2]{post}
+uses \eqref{sparsewalk} for this walk with up to two
+extra original components for remote reads. All such
+walks have length at least $\rho/2$. This is the only
+sparsity estimate used in that argument.
+
+After payment of the removal ratios, the bound on the
+sum of absolute differences there is
+\[
+          \sum_{U\ne\varnothing}
+                   \exp(-b^3 n(U)-c d(U)/B)
+                        \le C |A| \exp(-c'\rho/B).
+\]
+One counts the ordered box corners via first visits,
+paying $O(B^4)$ per increment and one choice of start
+in $A$. Both logarithmic comparisons use just this
+sum, by the two convolution identities in that proof.
+The bound is less than $\exp(-b^4)$ by \eqref{V}.
+In particular the restriction of starts to one local
+ball in the probabilistic application of \cite{post}
+is unnecessary here. For $g_i=1$ these comparisons
+are immediate.
+
+
+\subsection{Exchange inside a window}
+
+For $i>m$ fix $Y$ and use non-tree coordinates.
+Consider $M$ disjoint sets $A_1,\ldots,A_M$ of these
+links, identified by translations with copies of
+a common coordinate space $E$. Give $E$ product Haar
+probability. Let $\cW_j$ be the $D/2$ neighborhood
+of the sites of $A_j$. Suppose the windows have
+pairwise distance greater than $2b^{29}$ and at most
+$C v_i$ sites each. Other coordinates may be fixed
+at arbitrary common values, with the rest integrated.
+In what follows, fixing a coordinate means evaluating
+the density at its specified value, without dividing
+by a marginal.
+
+For $t_0\le t\le2^{16}t_0$ introduce restrictions
+$\cR_0,\ldots,\cR_M$. In $\cR_j$ every walk of length
+at most $b^{29}$ must visit fewer than $t$ marked
+sites, except that a walk meeting
+$\cW_1\cup\cdots\cup\cW_j$ may visit fewer than $2t$.
+The restrictions are nested and open. We may further
+relax $\cR_M$ by allowing $2t$ for all walks.
+
+For each $j$ integrate $\mu_i$ with restriction $\cR_j$
+over all the coordinates to be integrated and the
+sets $A_1,\ldots,A_j$, leaving the remaining $M-j$
+arguments free. Denote this function by $q_j$. Define
+$\widetilde q_j(a,u)$ in the same way, except with
+$A_j$ left at $a$ and $u$ the remaining arguments.
+Thus
+\[
+                     q_j(u)=\int\widetilde q_j(a,u)\dd\lambda(a).
+\]
+The distinction between $q_{j-1}$ and $\widetilde q_j$
+is the relaxation from $\cR_{j-1}$ to $\cR_j$.
+
+\begin{lemma}\label{swap}
+For every $1\le j\le M$ and all choices of the free
+arguments,
+\begin{equation}\label{swapbd}
+       q_{j-1}(a,u) q_{j-1}(a',u')\le
+       \exp(\epsilon_i)\widetilde q_j(a',u)
+                            \widetilde q_j(a,u'),
+              \qquad \epsilon_i=\exp(-b_i^3).
+\end{equation}
+Consequently Lemma~\ref{diag} applies.
+\end{lemma}
+\begin{proof}
+Use a pair of fields in the integral on the left. The
+two sets of fixed values differ only on $A_j$ and on
+later sets outside $\cW_j$. We explain how the
+exchange of \cite[Section~6]{post} works under the
+walk restrictions, since an estimate only on the
+probability of successful exchanges would not suffice.
+
+\subsubsection*{Geometry}
+Form the union of exceptional locations in the two
+fields. Add all sites of $A_j$ and the whole exterior
+of $\cW_j$ as distinguished sites. Join the resulting
+sites at distances at most $5\rho$. Freeze the non-tree
+links based within $\rho$ of each component, retaining
+also all previously fixed links. Distinct enlarged
+components are separated by more than $3\rho$.
+Call the union of the enlarged components meeting the
+sites of $A_j$ the root set.
+
+No component of the root reaches a distinguished
+exterior site. Otherwise take the part of a simple
+chain from its last site of $A_j$ to its first exterior
+site. Its intermediate sites are exceptional, and at
+least $\lceil b^4\rceil$ of them are needed since
+$D/\rho=b^6$. The first $\lceil b^4\rceil$ would be
+visited in length at most $C b^4\rho<b^{29}$ in
+contradiction to $\cR_{j-1}$ in the two fields.
+The same argument bounds the distance of every
+root site from $A_j$ by $C b^4\rho+\rho$. Thus the
+root set is strictly inside $\cW_j$.
+
+
+Stratify the pair by the union of exceptional sites
+and the union of bad boxes. The unfrozen, nonfixed
+links of each field, called free links, are integrated
+over their full product of regular coordinate cubes.
+In fact all their individual chart tests must pass and
+the coarse tests depend only on $Y$. The marks are
+constant as these variables range through the cubes.
+Every bad plaquette lies within distance polynomial
+in $\log b$ of a mark, so it and its incident boxes
+are deep inside a frozen component. No new bad
+plaquettes can appear in a regular neighborhood as
+the free coordinates vary. The same statements hold
+after the two root sets of data are exchanged. The
+union of exceptional locations is unchanged by this
+exchange since each fine chart test uses just that
+link and the common $Y$. The union of bad boxes is
+unchanged since they lie deep inside components before
+and after. The original fields and both exchanged
+fields with all these free variations are therefore
+compatible with a common geometry of bad boxes.
+
+Every pair initially satisfying $\cR_{j-1}$ gives
+exchanged fields satisfying $\cR_j$. A walk missing
+$\cW_j$ sees no change of marks. A walk meeting
+$\cW_j$ cannot touch any earlier window. Its two
+original counts were each less than $t$, so its new
+count in either field is less than $2t$. This is the
+reason for imposing a local walk condition.
+
+\subsubsection*{Comparison after integration}
+Write $V_{hl}(A)$ for the density $\mu_i$ times the
+free-coordinate Haar Jacobian, with root data from
+copy $h$, other frozen data from copy $l$ and free
+coordinates $A$. Here $h,l\in\{0,1\}$. Write
+$R_{hl}=\int V_{hl}(A)\dd A$. These integrations
+use the same product of cubes for all four choices.
+There are at most $C v_i$ free links and at most
+$C v_i$ root links.
+
+At the common free origin, comparison (2) bounds the
+mixed log difference for the signed factors. The
+truncated additive action has zero mixed difference
+since its range is less than the separation. Its
+truncation error costs at most twice \eqref{tails}
+on a root change. The likelihood factors on regular
+neighborhoods have zero mixed log difference as well.
+All remaining predictions and random choices are
+inside the separate frozen components, allowing their
+integrated likelihood to factor across those components
+by independence of the primitive choices. Thus their
+mixed log difference also vanishes.
+
+As $A$ varies, comparison (1) bounds the log change
+of the signed factors, since the flags stay fixed at
+distance at least $\rho/2$ from the free links. Use
+\eqref{tails} also for this change. For the remaining
+part of $\log(R_{hl}/V_{hl}(0))$ apply \eqref{cov} to
+the four regular free integrals, with root and other
+components as the two frozen sets. This gives
+\begin{equation}\label{integrated}
+  \left|\log\frac{R_{00}R_{11}}{R_{01}R_{10}}\right|
+    \le C\ee^{-b^4}+ C v_i b^4
+              \big(\ee^{-c b^4}+\ee^{-c r_0/B}\big)
+    \le\epsilon_i
+\end{equation}
+after increasing $b_{\min}$. The same proof with
+no free integrals covers an empty free set.
+
+\subsubsection*{Integration over the frozen coordinates}
+For each stratum the root exchange is a coordinate
+permutation of the two sets of frozen integration
+variables. The values on $A_j$ are interchanged
+as external arguments. Other fixed values are either
+common or outside the root. The image lies in the same
+geometric stratum and the exchange there has a unique
+inverse. Hence the images do not overcount the right
+side of \eqref{swapbd}. Integrate \eqref{integrated}
+over the initial frozen data and sum the strata,
+using the image restriction $\cR_j$. This proves
+\eqref{swapbd}.
+
+Finally, if $\widetilde q_j(a,u)>0$ then $q_j(u)>0$.
+Indeed the restriction is open, the fixed section with
+positive integral is nonempty, and the density is
+positive everywhere. A permitted point gives a product
+of open neighborhoods of positive Haar measure,
+including an open set of $a$ values. Thus one may
+take $p_j(a\mid u)=\widetilde q_j(a,u)/q_j(u)$
+when the denominator is positive and the density one
+otherwise. This gives the pointwise form \eqref{cross},
+including at diagonal arguments.
+\end{proof}
+
+
+\section{Passing between periods}\label{period}
+
+There are $M=(P/s)^4$ sheets in the periodic cover of
+the short torus by the original one. This is an integer
+by the choice of $s=4a_k$. For a short field $X$, write
+$X\lift$ for its periodic repetition. The short period
+is compatible with the centered trees and the embedded
+grids at every step used here. The same notation applies
+to the repetition of fixed link data on a subset.
+A good field or pair on the short torus lifts to one
+satisfying the same walk test on the original torus.
+Indeed a walk of length $b^{29}$ projects without
+identifying any two distinct visited vertices since
+$s/a_i\ge b_i^{32}$.
+
+\begin{proposition}\label{posteriorbound}
+At every $i>m$ and for every $Y$ on the short torus,
+\begin{equation}\label{posteriorint}
+ \int \one_{\cG_i}(X,Y)
+       \mu_i(X\lift\mid Y\lift)^{1/M}\dd X
+                            \le \exp(8\epsilon_i).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the tree coordinates of Section~\ref{recall}. On
+the original torus their transformation commutes with
+periodic repetition. The density and the test on the
+left depend only on the non-tree variables of $X$ and
+on $Y$. The original tree links integrate to one.
+Bound the left side by the integral on the short
+non-tree variables of the $M$th root of the original
+density restricted to the walk test on the original
+torus and evaluated at repetitions.
+
+Divide every short coordinate circle on the fine grid
+into an even number of intervals of integer lengths in
+$[100D,200D]$, possible since $s/a_i\ge b^{32}$ for
+large $b$. Use half-open intervals and color the tiles
+given by products of intervals according to the parity
+of the four interval indices. There are sixteen colors.
+Assign a non-tree link to its initial site. Distinct
+lifts of tiles of the same color have mutual distance
+at least $100D$ measured between sites, including across
+the periodic seams.
+
+Process one color at a time. The short link data on all
+tiles of the current color form one argument $a\in E$.
+The corresponding links on the original torus comprise
+$M$ copies $A_1,\ldots,A_M$ of this argument, one in
+each period box. The spacing of equal colors gives
+the required separation of the windows in
+Lemma~\ref{swap}. The size bound $C v_i$ per window
+follows by enlarging each tile of one period box by
+$D/2$ on each side. The unprocessed other colors are
+fixed at their repeated values. The processed colors
+are already integrated as independent coordinates of
+the original torus, with the current walk restriction.
+
+Lemma~\ref{swap} followed by \eqref{diagbound} replaces
+the integral in $a$ on the diagonal by the $M$th root
+of the integral over all $M$ copies. This costs a
+factor at most $\exp(\epsilon_i/2)$, and the walk
+threshold doubles on passing to the next color.
+Starting with $t_0$, all thresholds are within the
+stated allowances. After the sixteen colors the full
+integral of the restricted original conditional density
+is at most one. This proves \eqref{posteriorint}.
+\end{proof}
+
+
+\begin{proposition}\label{terminal}
+The remaining shorter-period integral at level $m$
+satisfies
+\begin{equation}\label{terminalint}
+        \log\int\one_{\cG_m}(X)W_m(X\lift)^{1/M}\dd X
+                          \le C b_m^{31}(s/a_m)^3.
+\end{equation}
+\end{proposition}
+\begin{proof}
+At this level use all original link coordinates and
+the terminal marks of Section~\ref{short}. In the short
+torus fix a strip $J$ of width $4D$ on both sides of
+each of the four cuts delimiting a period box, using
+initial sites of links. Then
+$|J|\le C D(s/a_m)^3$. First hold the strip variables
+fixed and repeat them on the original torus. The
+interiors of the $M$ period boxes form $M$ copies
+$A_1,\ldots,A_M$ at distances at least $7D$ from each
+other for large $b=b_m$.
+
+We verify \eqref{swapbd} directly for these $M$ sets
+with density $W_m$. Use the same successive restrictions
+on walks, now for terminal marks with $t=t_0$. Exchange
+the entire interior $A_j$ of the pair. Every plaquette
+meeting this interior uses only it and the common strip
+data. The union of terminal marks and the union of bad
+boxes are therefore preserved. The change of marks is
+confined to the one-step neighborhood, inside $\cW_j$.
+The same walk argument gives the new restriction.
+Comparison (2) and \eqref{tails} apply with $A=A_j$
+and other differences in interiors at least $7D$ away.
+The truncated additive action has zero mixed difference.
+This proves the pointwise log bound $\epsilon_m$,
+using $|A_j|\le C v_m$. No regular-coordinate integration
+is needed. Integration of the previously processed
+interiors and openness as in Lemma~\ref{swap} prove
+\eqref{cross}.
+
+Thus the integral over the short interior is bounded
+by $\exp(\epsilon_m/2)$ times the $M$th root of the
+unrestricted marginal density on the repeated strip.
+That marginal is at most $\exp(C b_m M |J|)$ everywhere.
+Indeed two strip assignments have density ratio at most
+this quantity by the one-link bound and integration over
+the same remaining variables, and the marginal integrates
+to one. Integrating the short strip variables proves
+\eqref{terminalint}.
+\end{proof}
+
+\begin{lemma}\label{coverkernel}
+On $\cG_i$ for $i>m$, the short observation density
+satisfies
+\begin{equation}\label{kernel}
+             K_i^P(X\lift,Y\lift)=K_i^s(X,Y)^M .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix the fields. In the expectation over the primitive
+site and bond choices, all likelihood factors whose
+prediction is deterministically regular can be taken
+outside. In particular this applies away from the
+marked sites by Section~\ref{recall}. It suffices to
+retain inside the expectation all bonds within a
+polynomial distance in $\log b$ of the marks. The
+choices used by those bonds and the required patches
+are themselves in such neighborhoods, enlarging that
+polynomial if necessary. This description is also valid
+in the original gauge since the regular minimizations
+there are the gauge transforms of the regular ones
+in the rooted gauge.
+
+Join two marks at distance at most four times a common
+such neighborhood radius. No component can contain
+$\lceil b^4\rceil$ marks, since a connected subset of
+that size admits a doubled tree walk of length less
+than $b^{29}$. Each component with all its required
+neighborhoods therefore lies in a ball of radius at
+most $C b^4(1+\log b)^C$, much smaller than $s/a_i$.
+Different components use disjoint sets of primitive
+random variables. Each component with its incident
+data on the short torus lifts to $M$ disjoint identical
+copies on the original torus. This follows by lifting
+the containing ball, including all the neighborhoods
+used to decide adjacency. There is no identification
+around a whole short period. Independence of the
+choices yields the $M$th power for each component.
+The remaining deterministic likelihoods repeat
+individually. Multiplying proves \eqref{kernel}.
+\end{proof}
+
+
+\begin{proposition}\label{finite}
+Under \eqref{stop},
+\begin{equation}\label{rough}
+                          R_k\le C b_m^{31}(s_k/a_m)^3 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+On repeated fields the bare Wilson weight repeats
+exactly to the power $M$. Therefore the original
+normalized $W_N$ satisfies
+\[
+          \exp\Big(-\beta\sum_{p\ {\rm short}}w(X_p)\Big)
+                           =Z(P)^{1/M} W_N(X\lift)^{1/M}.
+\]
+Use \eqref{kernel} for each short observation on the
+intersection of good events. By \eqref{posterior}
+the unnormalized short density including all the
+auxiliary observations on this event becomes
+\[
+      Z(P)^{1/M} W_m(X_m\lift)^{1/M}
+                    \prod_{i=m+1}^N
+                          \mu_i(X_i\lift\mid X_{i-1}\lift)^{1/M}.
+\]
+Here $X_i$ are the successive short fields, with product
+Haar reference measure across all levels. This identity
+is required only on the good intersection.
+
+The integral over that intersection is at least $Z(s)/2$
+by \eqref{prob}. Integrate successively from $N$ down
+to $m+1$, using \eqref{posteriorint} with the particular
+next field held fixed. No other remaining restriction
+involves the field being integrated. Finally apply
+\eqref{terminalint}. Since
+\[
+               R_k=\log Z(s)-M^{-1}\log Z(P),
+\]
+we obtain
+\[
+     R_k\le \log 2+8\sum_{i=m+1}^N\epsilon_i
+                               + C b_m^{31}(s/a_m)^3 .
+\]
+The series is uniformly summable by \eqref{scales}.
+This proves the proposition.
+\end{proof}
+
+\section{Closing the recursion}\label{close}
+
+\begin{lemma}\label{bare}
+For every $0\le k\le N$ we have the elementary bound
+\begin{equation}\label{barebd}
+                      0\le R_k\le C b_N(s_k/a_N)^3.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The lower bound follows from pressure monotonicity.
+Compare the original action with $M$ independent short
+periodic actions, assigning link variables by their
+initial sites in the $M$ period boxes. The two sums
+differ only at plaquettes crossing cuts. There are
+at most $C M(s_k/a_N)^3$ such plaquettes, each costing
+at most $2\beta$. Integrate against the same Haar
+measure, take logs and divide by $M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $k<N$ use the infinite schedule to choose the
+\emph{first} $m\ge k+3$ satisfying
+\begin{equation}\label{choose}
+ b_m\ge b_{\min},\qquad A:=s_k/a_m\ge b_m^{32},\qquad
+                            A\ge L_k R_{k+1}^{1/4}.
+\end{equation}
+The last condition is exactly $D_{k+1}\le a_m^{-4}$.
+Such an index exists since the reciprocal spacing
+grows exponentially in $b_m$. If $m\le N$, apply
+Proposition~\ref{finite}. If $m>N$, use
+Lemma~\ref{bare} and $b_N\le b_m$, $s_k/a_N\le A$.
+In both cases
+\[
+                         R_k\le C b_m^{31}A^3.
+\]
+The latter use of $m$ refers only to the numerical
+schedule and needs no fields beyond $N$.
+
+
+By minimality and $L_i\le C(1+\log b_m)$ for $i<m$,
+\begin{equation}\label{minimal}
+            A\le C(1+\log b_m)^3
+                             \big(b_m^{32}+R_{k+1}^{1/4}\big).
+\end{equation}
+Indeed when $m=k+3$ there are just three ratios and
+a factor four. If $b_{m-1}<b_{\min}$ then $m$ is in
+a fixed finite range. Otherwise $A/L_{m-1}$ fails
+one of the two size conditions of \eqref{choose} at
+the preceding level. This proves \eqref{minimal}.
+Consequently
+\begin{align}
+       b_m&\le C\big(b_k+\log(\ee+R_{k+1})\big),\label{brec}\\
+       R_k&\le C\big(b_m^{128}+b_m^{32}R_{k+1}^{3/4}\big).
+                                                        \label{Rrec}
+\end{align}
+For the first line insert \eqref{minimal} into
+$b_m=b_k+s_0\log(A/4)$ and absorb $O(1+\log b_m)$.
+For the second, use $(1+\log b_m)^9\le C b_m$ after
+cubing.
+
+We prove $R_k\le K b_k^{128}$ by downward induction
+with a fixed $K\ge1$. At $k=N$ use \eqref{barebd}.
+Under the assertion at $k+1$, the bound
+$b_{k+1}\le C b_k$ and \eqref{brec} imply
+$b_m\le C(1+\log K)b_k$. By \eqref{Rrec},
+\[
+              R_k\le C(1+\log K)^{128}
+                              (1+K^{3/4})b_k^{128}.
+\]
+The coefficient is at most $K$ for sufficiently large
+fixed $K$. This proves \eqref{mainbound}.
+
+For $4a_N\le r\le4$ take the first $k$ with $s_k\le r$.
+Then $p(r)\le p(s_k)$. If $k>0$, $r/s_k\le L_{k-1}$
+and
+\[
+        b_k\le C b_{k-1}\le C(1+\log(4/r)),\qquad
+        L_{k-1}^4\le C b_{k-1}.
+\]
+This gives the first bound in \eqref{physical}, including
+$r=4$ by $k=0$. For $4\le r\le P$ and $P>4$ use
+the unmarked interpolation of Lemma~\ref{compare}
+with inner side four. It gives
+\[
+  p(r)-p(P)\le
+      \left(1-\left(\frac{1-4/r}{1-4/P}\right)^4\right)
+                        (p(4)-p(P))\le C/r.
+\]
+Here $P\ge8$ if $P>4$. The case $P=4$ is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{thermal}]
+For the Wilson transfer on the original spatial torus,
+write $W(\tau)=\Tr(T/\|T\|)^{\tau/a_N}$ in physical
+time units. For $4a_N\le\tau\le P/2$ in the statement
+we have
+\begin{align*}
+   \log W(\tau)
+      &=\tau P^3\big(p(\tau,P,P,P)-p(P)\big)
+                                    +(\tau/P)\log W(P)\\
+      &\le\tau P^3\big(p(\tau)-p(P)\big)+(\tau/P)\log W(P).
+\end{align*}
+Since $W(P)\le W(\tau)$, the last term can be absorbed,
+giving $\log W(\tau)\le2\tau P^3(p(\tau)-p(P))$. Apply
+\eqref{physical} in both ranges. For $\tau>P/2$ use
+monotonicity of the normalized trace in time and the
+bound at $P/2\ge2$. The number of lattice steps in
+$P/2$ is even and at least four, except if $P=4$ and
+$N=0$. In that case $\|T\|\ge\exp(-C b_0 4^3)$ by
+testing the constant unit vector, while $Z(4)\le1$,
+which suffices.
+\end{proof}
+
+
+\section{The pressure correction and limitations}
+
+For a cell calculation with $s=2h$ in physical units,
+the factor arising from replacement of the short
+unmarked normalization by the original one per cell
+of side $h$ is
+\[
+                 \exp\big(h^4(p(2h)-p(P))\big).
+\]
+It is bounded independently of the mesh and original
+volume for $h$ in any compact subinterval of
+$(0,\infty)$, subject to the lattice size conditions.
+In lattice units the pressure per site is $a_N^4p$,
+so the same expression uses $(h/a_N)^4$ times the
+difference of those lattice pressures. This is the
+unmarked correction in the reflected comparison of
+\cite{cell}. The bound does not give a prescribed small
+constant, and its large-$h$ growth need not be useful
+in a threshold test. The marked integral requires its
+own estimate.
+
+No interchange of mesh removal with an infinite-volume
+limit is needed for the finite-torus comparisons. In
+particular the auxiliary histories are used only at
+their individual cutoffs in \eqref{prob}. We have
+neither identified their continuum phases with that
+of the original trajectory nor used a common calibration
+at the smaller periods. Even uniform boundedness of
+the fixed-volume normalized trace for every positive
+time permits a sequence of first excited levels with
+energy tending to zero as $P\to\infty$. The construction,
+phase identification and strict positive spectral edge
+required in the problem of Jaffe and Witten \cite{clay}
+are beyond the pressure estimates here.
+
+\begin{thebibliography}{10}
+\bibitem{central} N. Abdul-Hadi,
+\emph{Central defects and conditional localization of Wilson
+observables}, manuscript, 2026.
+\bibitem{post} N. Abdul-Hadi,
+\emph{Conditional information across a gauge blocking step and
+the Wilson thermal trace}, manuscript, 2026.
+\bibitem{collar} N. Abdul-Hadi,
+\emph{Conditional mutual information for Wilson block fields},
+manuscript, 2026.
+\bibitem{cell} N. Abdul-Hadi,
+\emph{A sixteen-insertion criterion for Wilson scaling limits},
+manuscript, 2026.
+\bibitem{fil} J. Fr\"ohlich, R. Israel, E.~H. Lieb and B. Simon,
+\href{https://www.math.caltech.edu/SimonPapers/93.pdf}
+{Phase transitions and reflection positivity. I.
+General theory and long range lattice models},
+Comm. Math. Phys. \textbf{62} (1978), 1--34.
+\bibitem{clay} A. Jaffe and E. Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}
+{Quantum Yang--Mills theory}, in \emph{The Millennium Prize Problems},
+Clay Mathematics Institute and American Mathematical Society,
+2006, 129--152.
+\bibitem{luscher} M. L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}
+{Construction of a selfadjoint, strictly positive transfer matrix
+for Euclidean lattice gauge theories},
+Comm. Math. Phys. \textbf{54} (1977), 283--292.
+\bibitem{mp} P. Menotti and A. Pelissetto,
+\href{https://doi.org/10.1007/BF01221251}
+{General proof of Osterwalder--Schrader positivity for the Wilson
+action}, Comm. Math. Phys. \textbf{113} (1987), 369--373.
+\bibitem{ym} OpenAI,
+\href{https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028}
+{Yang--Mills construction}, submission of October 28, 2026,
+assessment repository revision \texttt{319ecd527424}.
+\bibitem{wilson} K.~G. Wilson,
+\href{https://doi.org/10.1103/PhysRevD.10.2445}
+{Confinement of quarks}, Phys. Rev. D \textbf{10} (1974), 2445--2459.
+\end{thebibliography}
+\end{document}
