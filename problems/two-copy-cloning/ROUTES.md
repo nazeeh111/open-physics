@@ -158,3 +158,34 @@ Any strict improvement over the cubic strategy would still be compatible with th
 * The first formulation suggested that arbitrary smooth functions of the log Schmidt scale could be applied on one private register with $O(\sqrt\eta)$ error. A review supplied the counterexample $p(t)=\sin(\pi4^{-t})$. The two-by-two example in Section 5 shows why a uniform Lipschitz condition is needed on the negative tail. For even $m$, take squared singular values $2/(2m+1)$ and $2/(2m+3)$ with $\lfloor m/2\rfloor$ flags. The squared error is at least $m/(m+1)$ even as the score defect vanishes.
 * In an initial test the transpose of a realified matrix was confused with the realification of its complex transpose. The two operations differ for complex inputs. The corrected test checks this distinction and both transfer orders on the full matrix with four private labels.
 * Direct sums can still put arbitrary data on small parts of both private spaces. Recovering the records with a vanishing vector error is insufficient to sign a possible excess linear in the mass of such a summand.
+
+## Endpoint losses and the order of the projections
+
+The [reflection argument](paper/retest.pdf#page=7) keeps two squares and a signed quantity $\mathcal S$. Its sufficient test in Section 6 allows a deduction for the two endpoints having different free vectors. At zero second-step loss the proof gives $\mathcal S\ge3m/4$, with $m$ now the disagreement between the endpoint transfers. A positive second-step loss leaves two terms in (13) controlled only by its square root. In an early expansion we reversed the cross term of the projected difference. The corrected identity is $d\langle X(p-l),r-t\rangle=2(\nu-\eta)$. The [direct check](checks/retest.py) evaluates this independently. The first version of the example interchanged the two digits along with the players at 10 and failed the test for membership in the accepting space. The current example interchanges the players only.
+
+[Proposition 6.1](paper/retest.pdf#page=10) rules out bounding either of the two cross terms separately by a constant times $m+n$. It uses one private qubit on each side before averaging. For a rotation by $\theta$ the [rational check](checks/endpoint_slope.py) obtains the slope $1/32$ in both terms while the two masses are quadratic with coefficients $3/16$ and $5/32$. The remaining positive squares matter.
+
+Decomposing Gram matrices of short products of projections gave a numerical excess over this sufficient test. These matrices need not come from physical responses. Also, the two-way stability comparison applies to sequences tending to the benchmark. It does not imply that every optimizing sequence has vanishing losses.
+
+## Mixing before a fidelity bound
+
+Here is a counterexample to a relaxation of the [single-gate test](paper/schmidt.pdf#page=4). Take the real symmetric involution $W$ of that test, $Y=I_2\otimes X$ with $X=X^\top$ of Frobenius norm one, and a density matrix $H$ commuting with $W$. Write $\Gamma$ for transposition of the first qubit only. For signs $\sigma$ define
+
+$$
+ A_\sigma=Y(I+\sigma W)Y/4,\qquad
+ B_\sigma=(I_2\otimes\operatorname{Tr}_1 H+\sigma\Gamma(HW))/4 .
+$$
+
+Consider the sum of root fidelities $F=\sum_\sigma \|\sqrt{A_\sigma}\sqrt{B_\sigma}\|_1$, where the subscript is the trace norm. Replacing $A$ by its average over several $X$ before computing $F$ can increase the trial expression $2\sum_\sigma\sigma\operatorname{Tr}(A_\sigma\Gamma W)+16 F^2/(s-1)$ past $s$, even if both original terms lie below $s$ for that $H$. Here $s=\tau-4$.
+
+Take residual coordinates $0,1,L,Z$. On first-qubit block $i$, $W$ interchanges $1-i$ and $L$, fixing $i,Z$. Put $k=77/200$, $x=1/(2+k^2)$, $z=x k^2$, $v=kx-1/1000$. Use $X=\sqrt{x}\operatorname{diag}(1,1,\pm k,0)$ with sign mean $v/(kx)$. For $a=3/1000$, let block $i$ of $H$ be diagonal with weight $(1-a)/2$ on $i$, $a/4$ on each exchanged direction, and zero on $Z$.
+
+The scalar trace term is $2x+4v$. On the exchanged pair the two matrices are
+
+$$
+ \frac14\begin{pmatrix}x&\sigma v\\ \sigma v&z\end{pmatrix},
+ \qquad
+ \frac14\begin{pmatrix}1/2-a/4&\sigma a/4\\ \sigma a/4&a/2\end{pmatrix}.
+$$
+
+The square of the root fidelity on a two-dimensional block is the trace of the product plus twice the square root of its determinant. On the fixed direction $i$ only the positive sign contributes. [Rational square-root bounds](checks/fidelity.py) certify an excess greater than $0.0000487$ after averaging. This is an obstruction to this particular relaxation. It gives no improved strategy.

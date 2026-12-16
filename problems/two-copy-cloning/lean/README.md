@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 181 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 192 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -130,3 +130,7 @@ The library contains no theorem asserting the exact unrestricted optimum.
 ## Private records
 
 [Records](Cloning/Records.lean) proves the sequential disturbance inequality for a list of self-adjoint positive contractions on a real inner product space. The steps need not commute. It also checks the weighted comparisons from the two transfer equations and the least-squares obstruction for a two-entry row on a private flag. The transfer equations themselves, the derivation of the projections, both theorems and the interpretation for complex states have written proofs in [Private records near equality](../paper/records.pdf). [The tests](../checks/records.py) use finite examples.
+
+## Endpoint rechecks
+
+[Retest](Cloning/Retest.lean) proves the six-factor identity in [Rechecking the endpoints](../paper/retest.pdf) for matrix units with commuting opposite entries in any semiring. The matrices in that lemma are the Bell projections multiplied by the test dimension. It also checks the projection loss, the reflection estimate by completed squares, the inner-product identity for the two orders, the scalar error and zero-miss bounds, and the norm estimate used to recover the standard test. The hypotheses for the scalar comparison include the estimates on the projected difference and the two cross terms. The construction of the Bell data, normalization by the endpoint mass, and the full stability argument are written proofs. The [regression tests](../checks/retest.py) use finite examples.

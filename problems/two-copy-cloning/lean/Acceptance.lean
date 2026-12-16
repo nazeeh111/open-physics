@@ -299,3 +299,14 @@ theorem certifiedAnalyticInterval :
 #print axioms Cloning.Records.flagError
 #print axioms Cloning.Records.flagGap
 #print axioms Cloning.Records.flagCost
+#print axioms Cloning.Retest.across_of_commute
+#print axioms Cloning.Retest.exchange
+#print axioms Cloning.Retest.projectionLoss
+#print axioms Cloning.Retest.split
+#print axioms Cloning.Retest.second
+#print axioms Cloning.Retest.repair
+#print axioms Cloning.Retest.threshold
+#print axioms Cloning.Retest.crossLower
+#print axioms Cloning.Retest.collect
+#print axioms Cloning.Retest.robust
+#print axioms Cloning.Retest.zeroMiss
