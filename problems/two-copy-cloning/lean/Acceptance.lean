@@ -310,3 +310,17 @@ theorem certifiedAnalyticInterval :
 #print axioms Cloning.Retest.collect
 #print axioms Cloning.Retest.robust
 #print axioms Cloning.Retest.zeroMiss
+#print axioms Cloning.Neighborhood.transfer
+#print axioms Cloning.Neighborhood.transfer_bound
+#print axioms Cloning.Neighborhood.linearTerm
+#print axioms Cloning.Neighborhood.expansion
+#print axioms Cloning.Neighborhood.weak
+#print axioms Cloning.Neighborhood.pivot
+#print axioms Cloning.Neighborhood.bernstein
+#print axioms Cloning.Neighborhood.interpolate
+#print axioms Cloning.Neighborhood.interval
+#print axioms Cloning.Neighborhood.stability
+#print axioms Cloning.Neighborhood.contact
+#print axioms Cloning.Neighborhood.columnLoss
+#print axioms Cloning.Neighborhood.gramLoss
+#print axioms Cloning.Neighborhood.recovered

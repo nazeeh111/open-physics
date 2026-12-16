@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 192 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 206 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -134,3 +134,7 @@ The library contains no theorem asserting the exact unrestricted optimum.
 ## Endpoint rechecks
 
 [Retest](Cloning/Retest.lean) proves the six-factor identity in [Rechecking the endpoints](../paper/retest.pdf) for matrix units with commuting opposite entries in any semiring. The matrices in that lemma are the Bell projections multiplied by the test dimension. It also checks the projection loss, the reflection estimate by completed squares, the inner-product identity for the two orders, the scalar error and zero-miss bounds, and the norm estimate used to recover the standard test. The hypotheses for the scalar comparison include the estimates on the projected difference and the two cross terms. The construction of the Bell data, normalization by the endpoint mass, and the full stability argument are written proofs. The [regression tests](../checks/retest.py) use finite examples.
+
+## Orthogonal records and a neighborhood of measurements
+
+[Neighborhood](Cloning/Neighborhood.lean) proves the skew-block correction, the inner-product expansion with the two indicated remainder bounds, the weak-component estimate, a pivot step and the Bernstein comparison. It also checks the interpolation weights of the second arithmetic proof, the constants in the stability bound and steps from the mixed-column loss to the fixed-player score. The [paper](../paper/neighborhood.pdf) supplies the model reduction, operator estimates, finite matrix construction and rank bound. The two independent integer checks of the five matrices are [direct elimination](../checks/neighborhood.py) and [two auxiliary copies](../checks/neighborhood_cross.py).

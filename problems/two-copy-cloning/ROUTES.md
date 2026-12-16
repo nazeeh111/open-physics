@@ -189,3 +189,9 @@ $$
 $$
 
 The square of the root fidelity on a two-dimensional block is the trace of the product plus twice the square root of its determinant. On the fixed direction $i$ only the positive sign contributes. [Rational square-root bounds](checks/fidelity.py) certify an excess greater than $0.0000487$ after averaging. This is an obstruction to this particular relaxation. It gives no improved strategy.
+
+## Perturbing the measurements on one side
+
+In [Peng’s formulation](https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1#file-note07-md), equation (7) of the [neighborhood paper](paper/neighborhood.pdf#page=3) is the exact remaining comparison. The stronger cost (4) discards two nonnegative differences between contractions. Even here a direct Taylor proof has to control each ordered pair of weighted generator blocks separately. After weighting by a rectangular matrix they need not be opposite adjoints. The correction (17) pays for the two orders together by using orthogonality of the actual rows. Applying the inverse of an auxiliary amplitude instead would be singular on many attaining examples.
+
+The proof controls the exponential remainder, the inactive cross terms and the cost of the corrections by $32\varepsilon$ times the total quadratic error. The finite test has margin $1/1000$. Without control of the generators these inequalities give no positive lower bound. The one-sided threshold test in Proposition 5.1 allows arbitrary fixed measurements. Bounding the order of the program uniformly in Alice’s dimension, or proving the comparison for all such programs at the cubic threshold, remains open.
