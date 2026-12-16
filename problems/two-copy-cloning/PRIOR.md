@@ -56,7 +56,7 @@ On 12 December 2026 we checked the [QIQCOP statement](https://qiqc-op.com/proble
 
 ## Later estimates and the present certificates
 
-The [variational proof](paper/variational.pdf) rederives the gate and input variations, uses four three-letter families from the upper-bound note and checks its own integer factors. It adds projected squares, more directions and 169 further word families. Its input-cost argument removes the need to take any earlier upper certificate as a premise. [Verification data](certificate/README.md) include the main calculation and the finite-rotation cross-check.
+The [variational proof](paper/variational.pdf) rederives the gate and input variations, uses four three-letter families from the upper-bound note and checks its own integer factors. It adds projected squares, more directions and 250 further word families. Its input-cost argument removes the need to take any earlier upper certificate as a premise. [Verification data](certificate/README.md) include the main calculation and the finite-rotation cross-check.
 
 Magicalliuning also studied [second-order perturbations](https://gist.github.com/Magicalliuning/5e56bf9c4bf4b1dd5e160c8f0f5b702e/b778a0fa2a27c2890afec2c9076d01904e58e1a9), [local optimality for one private qubit](https://gist.github.com/Magicalliuning/8c446dc66b8d796b4d200704fd1c5ef2/a264c9a57298a4bf369b379a4344c38981fbc967) and [a fourth-order error estimate](https://gist.github.com/Magicalliuning/347ca45c9397d6623a8f9017a664da04/d03fcacd83c6175a1944488fc156e2a9a0ad6b78) near particular gate pairs. The estimate in the block-permutation paper is quadratic around any pair in its specified two-player class. The newer local results are comparisons only.
 
@@ -86,7 +86,7 @@ In a separate check, the formula for each reshuffled block agreed exactly with a
 
 We checked the [QIQCOP problem](https://qiqc-op.com/problem/op_f92f25883c32f923/), the public [Left to Solve description](https://lefttosolve.com/physics/p/exact-two-copy-quantum-cloning-game), recent gists and public proof repositories again on December 14. The [NLQC parallel theorem](https://github.com/fspeelman/NLQC-Lean/blob/95d94261b410e87e6691b2bf0b7f5463bd2f0bdb/NLQC/Papers/EscolaFarrasQuantumCloning/Parallel.lean) gives $(3/4)^m$ and $(1/2+1/(2\sqrt2))^m$ as bounds for the Bell game. The two-round improvement for a preparation test in [the accompanying notes](https://github.com/fspeelman/NLQC-Lean/blob/95d94261b410e87e6691b2bf0b7f5463bd2f0bdb/docs/sources/EscolaFarrasQuantumCloning.md) uses a different test.
 
-The [57-orbit bound](https://github.com/nazeeh111/open-physics/tree/53dcb9b995eac94a48759bdf13fda14748d82fff/problems/two-copy-cloning) was $0.57508300402410648678633992625$. The new calculation uses 173 orbits and groups input increments by source before applying Cauchy–Schwarz. The [data and verifiers](https://github.com/nazeeh111/open-physics/tree/f13965721566f73b5500af8190bf374056e1b980/problems/two-copy-cloning) give $0.5749500014697400826842006797$. The executable [comparison tool](checks/interval.py) keeps the interface from the earlier interval update and now resolves $23/40$ strictly.
+The [57-orbit bound](https://github.com/nazeeh111/open-physics/tree/53dcb9b995eac94a48759bdf13fda14748d82fff/problems/two-copy-cloning) was $0.57508300402410648678633992625$. The next calculation used 173 orbits and grouped input increments by source before applying Cauchy–Schwarz. The [data and verifiers](https://github.com/nazeeh111/open-physics/tree/f13965721566f73b5500af8190bf374056e1b980/problems/two-copy-cloning) give $0.5749500014697400826842006797$. The executable [comparison tool](checks/interval.py) keeps the interface from the earlier interval update and resolved $23/40$ strictly with these data.
 
 The [formal channel argument](https://github.com/nazeeh111/open-physics/tree/ceeedaa49a1eb8732459bff580c143b7bb85a5ec/problems/two-copy-cloning/lean) treats complete positivity on every finite extension. It proves that the reversible model and the general channel game have the same set of scores. The upper bound at $23/40$ uses the written variational argument and the external arithmetic checks.
 
@@ -144,3 +144,11 @@ python3 -IB checks/neighborhood_cross.py
 ~~~
 
 [Neighborhood.lean](lean/Cloning/Neighborhood.lean) verifies specific analytic and scalar steps. The finite matrices and the entire neighborhood proof are outside this formal coverage.
+
+## The comparison with 0.5749
+
+The [173-orbit paper](https://github.com/nazeeh111/open-physics/blob/b4bcba3a18113888abb1ed5f4261f9fa11dcac9d/problems/two-copy-cloning/paper/variational.pdf) left $0.5749$ unresolved. The [254-orbit revision](paper/variational.pdf) uses the same joint variation method of Liuning Peng, who credits npnelson, and adds a bound on branch norms from the [three-question inequality](paper/faces.pdf). Both expansions of the [pinned data](https://github.com/nazeeh111/open-physics/tree/da56802ac3aaacacf7d3c172c458b8792e2cb4fc/problems/two-copy-cloning) gave the same 345,296 signed coefficients. Independent eliminations gave
+$91983948513304816060781332261/(16\cdot10^{28})$
+and
+$91983948518116458539118338701/(16\cdot10^{28})$.
+Both are strictly below $0.5749$. [Replay details](certificate/replay.txt) include the hashes, input cost, residuals and the pivot counts. The [seven comparisons](checks/interval-example.json) include two rational queries less than $10^{-41}$ from the cubic score. The better upper bound still exceeds the attainable score by more than $0.00008452200252463249$.

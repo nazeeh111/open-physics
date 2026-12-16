@@ -1,39 +1,64 @@
-Unrestricted two-copy cloning. Exact certificate replay.
-Data revision f13965721566f73b5500af8190bf374056e1b980.
-Both commands ran from the problem directory in a separate copy.
-The two source trees below have identical files at every listed path.
+Unrestricted two-copy quantum cloning. Exact certificate replay.
+Data revision da56802ac3aaacacf7d3c172c458b8792e2cb4fc.
+All three commands ran from a separate copy of the problem directory.
+Every file listed below matched the data revision byte for byte.
 
-SHA-256 of inputs and sources
-12ac2a13dca4a2fd955d3ce3f6202213d874ec3557475d2ecd7f798de72b3674  certificate/reference.json
-db1a8d6e6ccd2212372bc28cce32b1e11c4cc5ddf2a32b5a1508d6fc5568cb1a  certificate/variational.json.gz
-2cabe8a1628188facdfe7aec28ecae3fbee3eee8eb2f7bdc7b88dafb6821144a  certificate/verify.py
-7b975b0c473fc38939ef89531129e16e151c50373faeceb00903312b4d597c22  certificate/variational.py
+SHA-256 of inputs, sources and interval receipt
+5b8a4149490fcc605ee9aec3379d631f19860b406bc596ec6e5b9b11129fc530  certificate/reference.json
+a3732160d3f8fa6017499caba5b90ab5c046cc9108e8339e4396de67d8b83343  certificate/variational.json.gz
+c599d498832e873c85c0ea7a07efc7ec46905b8e44f081aadcf1bf71607cb52a  certificate/verify.py
+d192bc96507e8909957b1c3d95e766d8f6c75cd99b30a19a3dd4e44a58a1c719  certificate/variational.py
 2c9103560683de9cc1a7a51a5864fbbc29ed3f0d7b982f9d99101f10d150d270  checks/physical.cpp
-56d8e38d00adc66e953cdea4006810ed842630e30e54a0e37fa067b66578f952  checks/variational_direct.py
+a9fba86aef7cc2b7392b46951b167015de1d205b9581619e10efcb1ab8e663cc  checks/rotations.cpp
+3316d6edc476d21945b6ac674267859569f602b26cc20689e74ab71e5064bf08  checks/variational_direct.py
+b741d7009caa12ca2d68fe49995abbfd8ac33264737b0e99a5986d75e7011ce5  checks/interval.py
+56603ae88c6654eca188a2a79a2f0dd712bd61921b7eb3179efd50b4216b8ee6  checks/strategies.py
+ce17e9f92ed1a06c1522440e014ffac251ad06714ad2656ed146a6968864f460  checks/score.py
+69b8a72abf12b64e6649fc1fffdfa73aa77fa2a13cf82aca879e1621a8d5e63a  checks/test_interval.py
+5733693583299941aaa2598e3c30b78393d10bbb51816e92253ea44e76313722  checks/interval-example.json
 
-First command and final output
-python3 -IBu certificate/variational.py
-joint [5, 'bob'] 142917
-equations Counter({'rotation': 7252, 'eig': 1154, 'skew': 1016}) 143182
-input cost T 644292479693992347517440000
-ledger before rotation elimination 69bb3da3e2dc04fb0ddbb882c4bb97f4b64940ee5852f5493998a32567c5a808
-rotation pivots 85900
-diagonals 45996000015125451567768219712 45996000018563910360210090336
-absolute residual 99015296254525964040
-upper 5749500014697400826842006797/10000000000000000000000000000
+Primary command and final trace
+python3 -IBu checks/interval.py --json \
+  --threshold 0.5748 \
+  --threshold 23/40 \
+  --threshold 0.57485 \
+  --threshold 0.57489967820815510037988332663125 \
+  --threshold 0.5749 \
+  --threshold 0.574815156205630467889643452329762920101257 \
+  --threshold 0.574815156205630467889643452329762920101262 \
+  > checks/interval-example.json
+joint [1, 'sym'] 237604
+joint [5, 'bob'] 237604
+equations Counter({'rotation': 12926, 'eig': 2094, 'skew': 1348}) 238134
+input cost T 486333484233480411054080000
+ledger before rotation elimination 1167e3d40194d99f5d402150f0912b209c678d85ae2c61a5911eb2c09923e2f0
+rotation pivots 138481
+diagonals 45991962854065677338009322608 45991980198540876169100125104
+absolute residual 2926790100177587141544
+upper 91983948513304816060781332261/160000000000000000000000000000
 Primary certificate, input cost, ledger and bound match.
-upper rounded up 0.57495000146974008269
 
-Second command, first line and final output
+Tests
+python3 -IB checks/test_interval.py
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 10.210s
+
+OK
+Cubic score strictly between 91970424992900874862342952372762067216201/160000000000000000000000000000000000000000 and 45985212496450437431171476186381033608101/80000000000000000000000000000000000000000
+
+Second expansion
 python3 -IBu checks/variational_direct.py
-input cost 644292479693992347517440000
-physical ledger 69bb3da3e2dc04fb0ddbb882c4bb97f4b64940ee5852f5493998a32567c5a808
-pi/4 rank 94924
-direct certificate 45996000015125451567768219712 45996000018563910360210090336 101201959221601618312
-finite-rotation upper 5749500014970733697726463581/10000000000000000000000000000
-paper order 85900 45996000015125451567768219712 45996000018563910360210090336 99015296254525964040 5749500014697400826842006797/10000000000000000000000000000
+input cost 486333484233480411054080000
+physical ledger 1167e3d40194d99f5d402150f0912b209c678d85ae2c61a5911eb2c09923e2f0
+ledger size 345296 nonzero 238130
+finite rotations checked against Python at 512 labels
+pi/4 rank 154496
+direct certificate 45991962854065677338009322608 45991980198540876169100125104 2931067115713886702824
+finite-rotation upper 91983948518116458539118338701/160000000000000000000000000000
+paper order 138481 45991962854065677338009322608 45991980198540876169100125104 2926790100177587141544 91983948513304816060781332261/160000000000000000000000000000
 Independent expansion and both rational eliminations verified.
 
-Both commands exited with status zero. Both calculations use exact arithmetic.
-The finite-rotation elimination uses a different list of pivots.
-The final comparison uses the main elimination on the independent expansion.
+All three processes exited with status zero. The finite rotations
+give a separate rational elimination on the independent expansion.
+The final line of arithmetic uses the main pivot order on that expansion.
