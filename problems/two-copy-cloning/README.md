@@ -13,6 +13,7 @@ The endpoints are $0.57481515620563046788\ldots$ and $0.574899678208155100379883
 
 ## Papers and results
 
+- **[Matching and compression in the two-copy quantum cloning game](paper/matching.pdf)** determines three sharp thresholds for the [equivalent four-setting test](paper/schmidt.pdf) when one player fixes the position part of the label. With the sign condition the threshold in probability units is $0.5741272645\ldots$. Without it the threshold is $0.5749677418\ldots$, strictly above the unrestricted upper bound. The paper proves Bell pair extraction in this class, necessary variation for both players in general and a sharp operator inequality under two compression hypotheses. [LaTeX](paper/matching.tex) · [Source archive](paper/arxiv/matching.tar.gz) · [One fixed position](checks/one_position.py) · [Independent table check](checks/one_position_cross.py) · [Lean steps](lean/Cloning/OnePosition.lean)
 - **[A uniform neighborhood for orthogonal records in two-copy quantum cloning](paper/neighborhood.pdf)** proves a sharp local bound in [Liuning Peng’s equivalent measurement problem](https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1#file-note07-md). The cubic score is an upper bound within $10^{-6}$ of six reference projections on one side and is attained at the center. The opposite player and both auxiliary dimensions are unrestricted. [Section 5](paper/neighborhood.pdf#page=11) gives an exact semidefinite test for any fixed measurement pair and bounds the loss on both sides near the center. [LaTeX](paper/neighborhood.tex) · [Source archive](paper/arxiv/neighborhood.tar.gz) · [Integer check](checks/neighborhood.py) · [Independent calculation](checks/neighborhood_cross.py) · [Lean steps](lean/Cloning/Neighborhood.lean)
 - **[Rechecking the endpoints in two-copy quantum cloning](paper/retest.pdf)** proves a sharp bound when the accepted endpoint vectors incur no loss on the second steps of four additional tests. It gives a quantitative comparison in both directions with single failures near equality. [LaTeX](paper/retest.tex) · [Source archive](paper/arxiv/retest.tar.gz) · [Complex checks](checks/retest.py) · [Exact derivative](checks/endpoint_slope.py) · [Lean steps](lean/Cloning/Retest.lean)
 - **[Private records near equality in two-copy quantum cloning](paper/records.pdf)** deduces common records on the two private registers from the single-failure mass and the distance to the cubic quotient. It gives an exact criterion for applying functions of the log Schmidt coefficients privately. [LaTeX](paper/records.tex) · [Source archive](paper/arxiv/records.tar.gz) · [Checks](checks/records.py) · [Lean steps](lean/Cloning/Records.lean)
@@ -121,7 +122,7 @@ Use `--json` for a single receipt on standard output. Progress goes to standard 
 
 ## Reproduction
 
-Run in this directory with Python 3.10 or later. Only the Clifford and two direct expansion checks additionally require Clang++ with C++17 support. The private-record check uses NumPy. The remaining commands use the standard library.
+Run in this directory with Python 3.10 or later. Only the Clifford and two direct expansion checks additionally require Clang++ with C++17 support. The private-record and endpoint recheck examples use NumPy. The remaining commands use the standard library.
 
 ```sh
 python3 -IB checks/strategies.py
@@ -131,6 +132,14 @@ python3 -IB checks/faces.py
 python3 -IB checks/permutations.py
 python3 -IB checks/failures.py
 python3 -IB checks/records.py
+python3 -IB checks/retest.py
+python3 -IB checks/neighborhood.py
+python3 -IB checks/neighborhood_cross.py
+python3 -IB checks/matching.py
+python3 -IB checks/matching_cross.py
+python3 -IB checks/matching_arrays.py
+python3 -IB checks/one_position.py
+python3 -IB checks/one_position_cross.py
 python3 -IB checks/quadratic.py
 python3 -IB checks/quadratic_cross.py
 python3 -IB checks/bell_lift.py
@@ -149,6 +158,8 @@ python3 -IB checks/variational_direct.py
 python3 -IB checks/direct.py
 ```
 
+The position checks first treat both players with fixed positions by [interval elimination](checks/matching.py) and [complementary minors](checks/matching_cross.py). The [one-sided proof](paper/matching.pdf#page=9) uses four matrices of orders 20, 20, 16 and 16 at each of three contacts. The [primary code](checks/one_position.py) uses integer intervals. The [independent code](checks/one_position_cross.py) reads the table from the TeX source, bounds the error in solving the equations and tests all 216 trailing principal minors after subtracting error bounds. [Array tests](checks/matching_arrays.py) include unequal dimensions, setting shifts and attaining examples. See [scope in Lean](lean/README.md#fixed-positions-in-the-four-setting-problem).
+
 The quadratic example uses a $500\times500$ integer Gram matrix. The two verifiers check positivity by a triangular factor and by exact leading minors in four character spaces, then test the moment equations and the objective in different coordinates. The [Bell lift check](checks/bell_lift.py) expands the inverse gates on both output bits for all 64 output sectors.
 
 The [array example](checks/array_example.py) goes from real matrices of unequal dimensions back to the original four responses, checking the endpoint penalty. The first two Schmidt verifiers reduce the coefficients by [rational elimination](checks/schmidt.py) and [orthogonal projection](checks/schmidt_cross.py). The second rejects a deliberately changed ordering of the rows. The exact data are [equal.json.gz](checks/equal.json.gz) and [spread.json.gz](checks/spread.json.gz). The centered tests add [window.json.gz](checks/window.json.gz) for the wider ratio and [dispersion.json.gz](checks/dispersion.json.gz) for the variance bound. The [second calculation](checks/centered_cross.py) rejects a shifted column and an incorrect slice order.
@@ -165,7 +176,7 @@ The [channel test](checks/channels.py) compares every output entry on a mixed st
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 

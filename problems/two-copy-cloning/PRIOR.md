@@ -152,3 +152,11 @@ $91983948513304816060781332261/(16\cdot10^{28})$
 and
 $91983948518116458539118338701/(16\cdot10^{28})$.
 Both are strictly below $0.5749$. [Replay details](certificate/replay.txt) include the hashes, input cost, residuals and the pivot counts. The [seven comparisons](checks/interval-example.json) include two rational queries less than $10^{-41}$ from the cubic score. The better upper bound still exceeds the attainable score by more than $0.00008452200252463249$.
+
+## Positions, signs and compression
+
+In the [four-setting criterion](paper/schmidt.pdf) based on [Peng’s reduction](https://gist.github.com/Magicalliuning/29210fab6a9801e6073ca78e8009239e/fe6cbe8d42b3f664302b8d4e69003bb85fac1c15), a label is a position in a four-element group together with a sign. Fixing a position still allows both signs. A position is distinct from a qubit index in the original game. [Peng’s result on a binary readout](https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf) concerns the occupied support in the gate formulation. The [prior planar example](ROUTES.md#a-loss-from-omitting-the-label-condition) showed the cost of ignoring the matching relation in the array.
+
+[Theorems 1.1 and 5.1](paper/matching.pdf) determine the exact threshold with either player’s position fixed for three choices of the mismatch weight. At the cubic comparison the smallest sufficient weight in this class is $0.09067088922997\ldots$. The proof uses the simultaneous transpose identity and joint vectors with a shifted setting. Both matrix calculations were rechecked by independent assemblies. Altering the character on the shift in either assembly caused rejection, as did changing the first printed coefficient from 2319501 to 6319501.
+
+[Peng’s Notes 09, 14, 16 and 33](https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1) give examples, a support criterion and the comparison with a resolvent. [Theorem 7.1](paper/matching.pdf#page=18) uses two local norm inequalities with no sign condition. The example proves sharpness of the leading coefficient and vanishes on the extra term. [Theorem 6.1](paper/matching.pdf#page=16) concerns position projections applied to the state. Equal frequencies alone can occur at equality.

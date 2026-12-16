@@ -29,3 +29,5 @@ import Cloning.Records
 import Cloning.Retest
 import Cloning.Neighborhood
 import Cloning.BranchMass
+import Cloning.Matching
+import Cloning.OnePosition

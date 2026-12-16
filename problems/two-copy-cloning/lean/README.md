@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 210 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 240 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -141,3 +141,11 @@ The library contains no theorem asserting the exact unrestricted optimum.
 ## Orthogonal records and a neighborhood of measurements
 
 [Neighborhood](Cloning/Neighborhood.lean) proves the skew-block correction, the inner-product expansion with the two indicated remainder bounds, the weak-component estimate, a pivot step and the Bernstein comparison. It also checks the interpolation weights of the second arithmetic proof, the constants in the stability bound and steps from the mixed-column loss to the fixed-player score. The [paper](../paper/neighborhood.pdf) supplies the model reduction, operator estimates, finite matrix construction and rank bound. The two independent integer checks of the five matrices are [direct elimination](../checks/neighborhood.py) and [two auxiliary copies](../checks/neighborhood_cross.py).
+
+## Fixed positions in the four-setting problem
+
+[Matching](Cloning/Matching.lean) proves the scalar-to-vector implication for the two matrices in [Section 3](../paper/matching.pdf). The theorem `Matching.score` takes the row coefficients and two scalar positivity tests as inputs. It works in every finite-dimensional real inner product space for unit lists satisfying the stated row Gram and simultaneous transpose identities. `Matching.fromUpdate` derives scalar positivity from an exact kernel and a positive rank-one update. The file proves the cancellation of the three remaining kernel coordinates from the value and derivative equations. It also checks the harmonic identities, algebra in the position variation estimate, and individual extraction and compression steps.
+
+The two [integer interval](../checks/matching.py) and [rational complement](../checks/matching_cross.py) calculations are external. Lean does not construct the array from gates, prove the three isolating intervals or discharge the finite matrix hypotheses. The full extraction and compression theorems are written proofs.
+
+[OnePosition](Cloning/OnePosition.lean) checks Fourier pooling, the simultaneous transpose and the character on the shifted row, given the indicated hypotheses on the characters and input lists. It also verifies the six residual cancellations and the final comparison assuming the two Gram contributions. The larger certificate in Section 5 uses [a 60-place interval check](../checks/one_position.py) and [a separate test reading the table from the manuscript](../checks/one_position_cross.py). These programs, the construction of the two Gram matrices and the rigidity arguments remain outside the formal proof.
