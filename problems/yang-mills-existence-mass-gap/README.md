@@ -6,7 +6,7 @@
 
 ## Citing the energy-density comparison
 
-The [review and citation record](ward-gap-review.md) concerns the pinned version of [From the energy density to the full vacuum gap](https://github.com/nazeeh111/open-physics/blob/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf). Under its hypotheses the energy-density edge lies between the full vacuum threshold and twice that threshold. Its [BibTeX entry](ward-gap-review.md#cite) identifies the reviewed version. The scope of later computational and agent checks is recorded separately in the [verification record](audit/README.md). The articles are unrefereed.
+The [review and citation record](ward-gap-review.md) concerns the pinned version of [From the energy density to the full vacuum gap](https://github.com/nazeeh111/open-physics/blob/bc8674e06329415e7b04e124ef47a57aa0d20e52/problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf). Under its hypotheses the energy-density edge lies between the full vacuum threshold and twice that threshold. A closely related comparison was posted by Liuning Peng on 12 December 2026 by a different, real-time route ([note](https://gist.github.com/Magicalliuning/f82c6c8e697f44584fb7d79e40320b01)); no priority is claimed. Its [BibTeX entry](ward-gap-review.md#cite) identifies the reviewed version. The scope of later computational and agent checks is recorded separately in the [verification record](audit/README.md). The articles are unrefereed.
 
 ## Which theory and which spectrum?
 
@@ -18,7 +18,7 @@ For the stress tensor generating translations let $M_2$ be the infimum of the po
 
 $$0\le m\le M_2\le 2m<\infty.$$
 
-It uses the charge on a total family of word vectors. A measurement of one arbitrary correlator does not supply this comparison.
+It uses the charge on a total family of word vectors. A measurement of one arbitrary correlator does not supply this comparison. A closely related bound appears in Liuning Peng's public note of 12 December 2026 (https://gist.github.com/Magicalliuning/ca0892771c57d149035c48c5167474ea). Not independently reviewed.
 
 ## A two-point infrared test
 
