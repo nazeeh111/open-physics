@@ -487,11 +487,12 @@ def local_checks(B):
                 s=0 if (u^v)&a else M[u&~a][v&~a]+M[u|a][v|a]
                 check(s==(0 if j in t else 2*M[u][v]),'local support')
 
-def weight_checks(X):
+def weight_checks(X,values=None):
     """Evaluate the entire 8 by 8 matrix of enumerator second moments."""
     # For a local letter B, the polynomial is tr(B (I-u B01)(I-v B23))/16.
     # In this basis each nonzero polynomial is one monomial.
-    values=[3000,45,600,540,14346,54367,46278,8824]
+    if values is None:
+        values=[3000,45,600,540,14346,54367,46278,8824]
     target=[[a*b for b in values] for a in values]
     W=[[0]*8 for _ in range(8)]
     B=local_basis()
@@ -508,7 +509,7 @@ def weight_checks(X):
             p,q,c=zip(*(monomial[i] for i in w))
             W[sum(p)][sum(q)]+=prod(c)*mult(w)*t
     den=X[bytes(7)]
-    check(add((3000**2,W))==add((den,target)),'joint weights')
+    check(add((values[0]**2,W))==add((den,target)),'joint weights')
     print('All 64 weight products verified.',flush=True)
 
 
@@ -522,14 +523,25 @@ def raw_symmetry(y):
         check(x==y[bytes(sorted(w.translate(transpose)))],'raw transpose',w)
 
 
-def run(path):
+def run(path,pure=False):
     nums=json.loads(Path(path).read_text())
     check(type(nums)==list and all(type(t)==int for t in nums) and nums[0]>0,
           'integer normalization')
     B=local_basis()
     local_checks(B)
     X=expand(nums,B)
-    weight_checks(X)
+    if pure:
+        values=[3,0,0,1,15,54,46,9]
+        for w,x in X.items():
+            if x:
+                for j in range(4):
+                    check(sum(j in LETTERS[t] for t in w) not in (1,2),'pure slot')
+        for k in (0,1):
+            check(sum((-1)**j*v*(1 if k==0 else 21-4*j)
+                      for j,v in enumerate(values))==0,'shadow',k)
+        weight_checks(X,values)
+    else:
+        weight_checks(X)
     alt(B,X)
     equations=kl(B,X)
     print('Raw words',len(X),'parameters',len(nums),'KL identities',equations,
@@ -540,8 +552,21 @@ def run(path):
         raw_symmetry(Y[-1])
         print('Exact transform',p,g,'nonzero',sum(bool(x) for x in Y[-1].values()),
               flush=True)
-    check(verify_blocks(Y)==[2586,2288,1197,2128,1739,1469],'unexpected ranks')
+    ranks=verify_blocks(Y)
+    if pure:
+        check(ranks==[2224,1953,969,1874,1633,1377],'unexpected pure ranks')
+    else:
+        check(ranks==[2586,2288,1197,2128,1739,1469],'unexpected ranks')
 
 
 if __name__=='__main__':
-    run(Path(__file__).with_name('moments8.json'))
+    import sys
+    if len(sys.argv)==1:
+        run(Path(__file__).with_name('moments8.json'))
+        run(Path(__file__).with_name('pure8.json'),pure=True)
+    elif sys.argv[1:]==['--pure']:
+        run(Path(__file__).with_name('pure8.json'),pure=True)
+    elif sys.argv[1:]==['--unrestricted']:
+        run(Path(__file__).with_name('moments8.json'))
+    else:
+        raise SystemExit('expected --pure, --unrestricted or no options')

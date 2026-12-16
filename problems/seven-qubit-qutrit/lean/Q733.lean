@@ -7,3 +7,5 @@ import Q733.Bound
 import Q733.Deletion
 import Q733.Lower
 import Q733.Triple
+import Q733.Cubic
+import Q733.Incident

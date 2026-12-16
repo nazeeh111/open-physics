@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 32 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 39 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -17,6 +17,8 @@ The first command obtains compiled dependencies and may be skipped with a matchi
 [Harmonic](Q733/Harmonic.lean) proves the ordered two-site eigenvalue sum, the parity rule for spin reversal, and the three cases of `eigen_eval`. In [Transfer](Q733/Transfer.lean), `spectrum` applies the calculation to arbitrary operators. Summing over both orders of a pair gives twice the channel in the paper. The eigenvalues of the spin-summed map are 768 at the identity, 256 at weight two and zero elsewhere.
 
 [Code](Q733/Code.lean) takes three orthonormal complex columns and scalar compressions of the weight-two Paulis. From these hypotheses alone, `spin_pairing` proves the vanishing weighted pairing with the spin-reversed code. If the weight-two scalar values are zero, `pure_orthogonal` proves that every column is orthogonal to every spin-reversed column. The choice of phase for spin reversal leaves these zero pairings unchanged. Neither result requires weight-one assumptions.
+
+[Incident](Q733/Incident.lean) derives a lower bound of $3/2$ on the weight-two spin-reversed mass meeting each given site from the complex columns and all 210 scalar compressions. It proves the split channel identity on all Pauli labels and applies it to the physical projector. The strict improvement to $1.50064$ uses the separate rational certificate in [stars.py](../checks/stars.py).
 
 ## Full dimension bounds and every one-test deletion
 
@@ -32,6 +34,7 @@ The following results use rectangular complex matrices on the seven-qubit space.
 
 | File | Formal conclusion | Inputs left to the paper and the exact checkers |
 | --- | --- | --- |
+| [Cubic](Q733/Cubic.lean) | The additive formula, total squared norm $9/5$, orthogonality propagation and upper bound $27/80$ | Symmetry with zero diagonal, vanishing sum, total ordered squared norm 18, total row squared norm 45, the projection inequality and the initial orthogonality |
 | [Split](Q733/Split.lean) | The split enumerator identity and the incident bound | Identification of the physical masses with the transform rows, nonnegativity and detection |
 | [Exterior](Q733/Exterior.lean) | A nonzero alternating matrix from two orthonormal columns and a contradiction given an exterior-square certificate | Graph reduction, coefficient identities and the superposition cases |
 | [Spectral](Q733/Spectral.lean) | The projection estimate and finite-sum spectral contradiction from the listed moment and eigenvector bounds | Physical spectral decomposition, real-direction construction and the rational three-copy tests |

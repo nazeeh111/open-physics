@@ -64,3 +64,17 @@ import Q733
 #print axioms Q733.Binary.two_or_three
 #check Q733.Binary.three_exactly_one
 #print axioms Q733.Binary.three_exactly_one
+#check Q733.Cubic.centered
+#print axioms Q733.Cubic.centered
+#check Q733.Cubic.vertex_energy
+#print axioms Q733.Cubic.vertex_energy
+#check Q733.Cubic.additive
+#print axioms Q733.Cubic.additive
+#check Q733.Cubic.vertex_bound
+#print axioms Q733.Cubic.vertex_bound
+#check Q733.Cubic.pointwise_orthogonal
+#print axioms Q733.Cubic.pointwise_orthogonal
+#check Q733.Binary.incident_expansion
+#print axioms Q733.Binary.incident_expansion
+#check Q733.Binary.spin_incident
+#print axioms Q733.Binary.spin_incident

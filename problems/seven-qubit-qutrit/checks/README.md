@@ -7,7 +7,7 @@ python3 -I -B run.py
 python3 -I -B negative.py
 ```
 
-The first command calls each proof checker in an isolated subprocess. The four-copy check is the longest. It prints progress after each transform and after every 180 matrices. Run it alone with `python3 -I -B -u degree8.py`. The graph enumeration, integer matrix calculations and gate enumeration can take time. It requires the two incomplete examples to be rejected when tested as full solutions. The second command deliberately damages in-memory copies of coefficients, orbit data, test vectors, symmetry generators and columns. It requires each indicated failure.
+The first command calls each proof checker in an isolated subprocess. The four-copy check is the longest. It prints progress after each transform and after every 180 matrices. Select one witness with `--pure` or `--unrestricted`, or check both with `python3 -I -B -u degree8.py`. The graph enumeration, integer matrix calculations and gate enumeration can take time. It requires the two incomplete examples to be rejected when tested as full solutions. The second command deliberately damages in-memory copies of coefficients, orbit data, test vectors, symmetry generators and columns. It requires each indicated failure.
 
 ## Checking a proposed encoder
 
@@ -42,7 +42,10 @@ python3 -I -B one_short.py --require-full two
 | [gates.py](gates.py) | Generated spectra | Error-image counts, signed moment minima and repeated-eigenvalue rank restrictions |
 | [pure.py](pure.py) | Three embedded probes | Pure weights, strict lower bound and channel action rows |
 | [degree6.py](degree6.py) | Four parameters and the pure equations | Rational degree-six functional, all 60 positivity matrices and the spin weights |
-| [degree8.py](degree8.py) | moments8.json | All 7,890 low-support identities on the sorted words, alternating trace, 64 weight products, raw transpose symmetry and 918 positivity matrices |
+| [degree8.py](degree8.py) | moments8.json, pure8.json | For each witness, all 7,890 low-support identities on the sorted words, alternating trace, 64 weight products, raw transpose symmetry and 918 positivity matrices. Also the extra pure zeros and two shadow sums |
+| [cubic.py](cubic.py) | Three-copy equations | The three Gram entries for the pair contractions and the two zero norms |
+| [stars.py](stars.py) | spinall.json, spinfour.json, spinthree.json | The incidence identity and the three strict bounds on the sum of the spin-reversed pair masses |
+| [planes.py](planes.py) | plane.json, planepure.json | Positive lower bounds at a given site on all logical two-planes with and without the purity hypothesis |
 | [relaxed.py](relaxed.py) | Generated rows | Dimension identity at sizes 3, 4 and 5 |
 | [one_short.py](one_short.py) | one.txt, two.txt | Direct compression of both sign tables and their four-column extensions |
 | [candidate.py](candidate.py) | Optional JSON | Independent Gaussian-integer matrix checker and controls |

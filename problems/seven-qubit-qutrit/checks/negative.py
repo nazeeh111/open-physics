@@ -10,6 +10,9 @@ import check
 import candidate
 import degree6
 import degree8
+import cubic
+import planes
+import stars
 import supports
 import one_short
 import pair
@@ -77,6 +80,20 @@ def main():
     den,constant,terms=supports.identities[5]
     reject('wrong support bound','split identity',supports.identity,5,
            (den,constant+1,terms))
+    reject('nonconstant cubic row','nonconstant overlap',
+           cubic.reduce_to_value,[1]*len(three.indices),{})
+    reject('forbidden spin equation','equation support',stars.add_equation,
+           Counter(),(1,6),'s0000000',1,False)
+    reject('negative incident test','nonpositive test weight',
+           stars.add_test,Counter(),(1,6),['S',1,1],[1],-1)
+    reject('alternation at mixed rank','alternating rank',planes.equation,
+           Counter(),('t','010','0000000',1),1,False)
+    reject('unjustified projector equality','invalid Fourier row',planes.equation,
+           Counter(),('e','000','0000111',1),1,False)
+    reject('incomplete stacked probe','stacked vector length',planes.positive,
+           Counter(),['cup','1',0,0,0,0],[1],1)
+    reject('mixed scalar variance','scalar test',planes.scalar,
+           Counter(),('D','01',1,1),1)
     print('All mutation tests passed.')
 
 
