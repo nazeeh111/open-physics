@@ -1,0 +1,153 @@
+\section{Independence for every Pauli family of diameter two}
+\label{sec:triangle}
+
+The Hamming distance between two Pauli labels is the weight of their
+product modulo phase. A set of labels of diameter at most two is
+correctable by the given tests. We can prove independence for every
+such set, including one that fits neither of the two cases treated in
+Sections~\ref{sec:gram} and~\ref{sec:local}.
+
+\begin{theorem}\label{thm:diameter}
+Let $\mathcal F$ consist of distinct phase-free Paulis of pairwise
+Hamming distance at most two. The $3|\mathcal F|$ vectors
+$E v_a$, $E\in\mathcal F$, $1\le a\le3$, of a putative code are
+linearly independent.
+\end{theorem}
+
+We need a further constraint on three qubits.
+\begin{lemma}\label{lem:opposite}
+Choose three sites and an orthonormal basis at each of them.
+The sum of the probabilities of $000$ and $111$ on those sites in
+$\rho$ is strictly positive.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diameter} assuming the lemma]
+For a nonempty family, translate by a member, that is, left multiply
+every error by it and discard phases. This preserves independence
+and the distances. The family now contains the identity. All
+two-element supports intersect pairwise. With at most one such
+support, the family is contained in a single-error ball or supported
+on a fixed pair. Either Theorem~\ref{thm:gram} or the conclusion of
+Section~\ref{sec:local} applies.
+
+With at least two distinct two-element supports, they are edges of a
+star or of a triangle. Indeed, given $ij$ and $ik$, an edge missing
+$i$ must be $jk$, after which no further edge is possible.
+Where two different edges meet, their Paulis must agree at the common
+site, as otherwise their distance would be three. A one-site member
+would have to lie on every edge. In a star all edge errors therefore
+carry the same central Pauli. Translating by it gives a subset of the
+single-error ball. In a triangle, local Clifford changes give exactly
+\[
+                I,\quad Z_1Z_2,\quad Z_1Z_3,\quad Z_2Z_3 .
+\]
+These four commuting operators form a group. Its error Gram matrix
+has eigenvalues $4\operatorname{tr}(\rho\Pi)$ for the four joint
+spectral projectors $\Pi$. This follows by using the four group
+characters as eigenvectors. Each $\Pi$ selects a complementary pair
+of bit strings. By local bit flips and Lemma~\ref{lem:opposite} all four
+eigenvalues are positive. The Gram matrix on the code columns again
+tensors this matrix with $I_3$.
+\end{proof}
+
+\subsection{The six-dimensional register}
+We give the integer certificate for Lemma~\ref{lem:opposite}.
+Permute sites and undo the local bases. If both probabilities are zero,
+positivity confines the code to $A\otimes B$, where
+\[
+ A=\operatorname{span}\{|i\rangle:1\le i\le6\},\qquad
+ B=(\mathbb C^2)^{\otimes4}.
+\]
+Here $i$ is a three-bit integer. On $A$ allow permutations of the
+three sites, the simultaneous bit flip and arbitrary independent
+one-site phase rotations. On $B$ allow site permutations and independent
+Clifford changes. Also allow global spin reversal. All these operations
+preserve the specified support and the detection conditions. We average
+over them as in Section~\ref{sec:cert}. No invariance of a code is assumed.
+
+For a four-site Pauli label $p$ write
+$\rho_p=\operatorname{tr}_B[(I\otimes\sigma_p)\rho]$, a matrix on $A$.
+For triples of integers $x,y$ in $\{1,\ldots,6\}^3$ define
+\[
+ m_{x,y}(p,q)=\phi(p,q)\,\mathbb E\!
+ \left[(\rho_p)_{x_0y_0}(\rho_q)_{x_1y_1}
+                   (\rho_{p+q})_{x_2y_2}\right].
+\]
+Every moment has modulus at most one by the operator-norm bound on
+each matrix-unit Pauli test. The \emph{charge} of $x$ is the vector
+of three column sums of the bits of $x_0,x_1,x_2$, in order from the
+least significant bit. Phase averaging sets the moment to zero unless
+$x,y$ have the same charge. Use the four-letter pattern word of
+Section~\ref{sec:cert} on $B$, and let $e$ be its number of type 4
+sites. Here odd $e$ must be retained.
+
+The following rules suffice to combine like terms.
+Simultaneously permute the three bit positions of all integers or
+complement all their bits. Permute the four sites on $B$ freely.
+Permuting the three copies by $\pi$ on both registers gives the factor
+$\operatorname{sgn}(\pi)^e$ from $\phi$. Transposing $x,y$ gives
+$(-1)^e$ by spin reversal followed by the simultaneous bit flip on
+$A$. The remaining single-bit signs on $A$ cancel by equal charge.
+Hermiticity now makes the moments real. If two rules identify a term
+with its own negative it vanishes. The normalization is
+\[
+        \sum_{x\in\{1,\ldots,6\}^3}m_{x,x}(0,0)=1 .
+\]
+
+\subsection{Equations and tests on the two registers}
+Let $U$ exchange copies zero and one and put
+$\mathcal M=\mathbb E[\rho^{\otimes3}]$. The operator
+$3\mathcal M U-\mathcal M$ has zero trace against a product whose
+first slot has support at most two, with the other slots unrestricted.
+Indeed, contraction against the swap gives the identity
+$3\rho E\rho=\operatorname{tr}(\rho E)\rho$ for the first factor $E$.
+For a set $D$ of the first three bits and $|D|+\operatorname{wt}(p)\le2$,
+use on these bits a matrix unit on $D$ and the identity elsewhere.
+The resulting equations are
+\begin{equation}\label{eq:triangle}
+ \sum_{x_0,y_0}\left[
+  3\sum_u\chi(p,q)\chi(u,q)
+      m_{x,(y_1,y_0,y_2)}(u,u+p+q)
+       -16 m_{x,y}(p,q)\right]=0.
+\end{equation}
+Keep the specified bits of $x_0,y_0$ on $D$, and sum over identical
+bits on the complement, always within $1,\ldots,6$. The other four
+indices are fixed. To check the sign, the swap on the right exchanges
+the two column indices. With $v=u+p+q$ the remaining trace is
+\[
+ \frac{\phi(p,q)}{16}
+ \operatorname{tr}(\sigma_p\sigma_u\sigma_q\sigma_v)
+       =\chi(p,q)\chi(u,q)\phi(u,v).
+\]
+The operator order in this calculation matters for odd $e$.
+
+Use the three positive operators in~\eqref{eq:pos}, with transpose on
+copy zero followed by conjugation there by
+$X^{\otimes3}\otimes Y^{\otimes4}$. The first three flips preserve $A$.
+For each fixed charge, use the computational basis of triples of that
+charge on the three copies of $A$, ordered lexicographically.
+On $B$ use the vectors of Section~\ref{sec:cert} with four sites
+and with parameters $r=a+b,k=b$. Take arbitrary integer combinations
+of their products, with the last index varying fastest.
+Multiply the resulting quadratic form by $16^3$, clearing the three
+Pauli expansions on $B$. Equivalently, expand the $B$ factors
+using the $L_d$ of Section~\ref{sec:cert} and attach the corresponding
+matrix unit $|x\rangle\langle y|$ on the three copies of $A$ before
+performing the swaps and transpose.
+
+\begin{proof}[Proof of Lemma~\ref{lem:opposite}]
+In \texttt{triangle.json} an equation word lists the three-bit mask of
+$D$ as one digit, the six digits of $x,y$, then the four pattern
+digits. Each test record lists the operator type, charge string,
+$a,b$ and a list of vectors. Start with $10^{24}$ times the
+normalization sum. Add the 665 indicated integer multiples of
+\eqref{eq:triangle} and the 163 nonnegative forms in 31 blocks.
+The result is at least $10^{24}$. Collecting its coefficients by the
+rules above gives the sum of absolute values
+\[
+                     50884967725399594288 < 10^{24}.
+\]
+This contradicts the bound of one on the modulus of every moment.
+The support of each equation, the local phases and the final integer
+sum are checked by \texttt{triangle.py}.
+\end{proof}

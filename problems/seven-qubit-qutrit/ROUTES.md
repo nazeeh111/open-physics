@@ -1,0 +1,37 @@
+# How the search narrowed the problem
+
+For a normalized code projector $\rho=VV^\dagger/3$, write $r_E=\operatorname{tr}(\rho E)$ and
+
+$$
+ d(E)=\tfrac13\|V^\dagger E V-r_E I_3\|_{\mathrm F}^2 .
+$$
+
+The question is whether all 210 nonnegative defects can vanish at one isometry. Each exclusion below identifies a necessary property of such a simultaneous zero. See the [paper](paper/qutrit.pdf) for proofs and the [verification guide](checks/README.md) for exact checks.
+
+## Which reductions are valid?
+
+1. **Arbitrary encoders.** Low-weight Paulis span the operators on each pair of sites. A local unitary carries this span onto itself. Site permutations permute the spans. Changing logical basis just conjugates each compression. All three operations preserve the problem, including arbitrary complex phases and nonzero scalar expectations.
+2. **Averaging.** A hypothetical encoder supplies positive forms on several copies. Averaging the forms over sites, axes or logical bases preserves positivity and the indicated linear identities. When a particular support is distinguished, only its stabilizer in the site permutation group is used. These averages do not force the encoder to be an invariant subspace. For the proof about polynomial refutations, the direction is reversed. An explicit truncated functional suffices to test any claimed identity at the stated degrees, including one without symmetry.
+3. **Intersection with a stabilizer subspace.** Here an intersection is a hypothesis of the exclusion. Transform a stabilizer vector to a graph state, or a two-dimensional stabilizer subspace to a graph state and one translate. The other code vectors are arbitrary. In the second calculation the common vector is an arbitrary complex superposition on that line. After an arbitrary local change of basis the same exclusions hold. Neither reduction says that every code meets a stabilizer subspace.
+4. **Symmetries of a proposed code.** When testing a particular product unitary one can diagonalize its factors independently. The affine support condition follows from independence of error images. A test of possible orders or simultaneous checks applies only to the stated symmetry. A subspace with trivial symmetry survives these arguments.
+
+## What was eliminated?
+
+- The three-copy inequalities exclude a singular single-error Gram matrix. In particular a code with nonzero scalar expectations could still have full error rank. The same method gives quantitative restrictions on each pair and each triple, and on every four-site support in the pure case.
+- The graph calculation starts with 1,044 isomorphism classes on seven vertices. For the stabilizer-state test, 180 eligible classes reduce to four representatives. For the two-dimensional case the four graphs give 508 nonzero translate labels. The verifier checks the reduction to 52 lines and the coefficient identities used on them. The older codeword-stabilized exclusion alone would require a common description of the whole code.
+- The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
+- The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. No contradiction follows from the displayed range for the weight-three sum.
+
+## What failed to decide the question?
+
+**Removing an equation.** Deleting any test admits four columns. A three-column subframe can be chosen to give exactly the prescribed failure. The two [sign](checks/one.txt) [tables](checks/two.txt) are useful as controls or initial points. The full checker rejects both.
+
+**Searching numerically.** The [saved search](search/README.md) uses complex columns with 24 starts and four penalty stages. It checks loaded stages before resuming. In particular, running the same command on completed checkpoints contributes no new starts. The independent score for the recorded best columns remains positive. The score supplies neither a certified feasible point nor a lower bound over all encoders.
+
+**Using a few copies.** The three-copy construction even allows purity with the extra spin conditions in Section 16. In the unrestricted problem the four-copy construction matches all eight specified weight sums and all 64 pairwise products. It therefore survives fixing the weight sums in the stated polynomial proof system. Testing only averages over logical contraction patterns is insufficient. During development several tentative points were discarded after checking off-diagonal terms between logical contraction patterns. The published construction uses the full matrix tests of Section 17. Integer checks cover the actual congruences, including kernel reconstruction, without deciding positivity by a floating-point threshold.
+
+## What would settle it?
+
+A positive result needs three orthonormal columns with all 210 exact scalar compressions. A negative result still has to treat general subspaces that avoid the excluded intersections. Even the pure case remains open. For nonzero low-weight expectations the Gram matrix must be nonsingular. A proof by polynomial identities in the original real and imaginary amplitudes would need to go beyond the stated degree bounds or introduce additional justified ingredients.
+
+The [Lean development](lean/README.md) formalizes the full dimension alternative, the deletion problem and several operator arguments. The finite exclusions and the moment functionals also use the derivations in the paper and the standalone integer checkers. The [verification record](VERIFICATION.md) separates these kinds of evidence.

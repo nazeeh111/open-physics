@@ -1,0 +1,356 @@
+\section{Four copies for the unrestricted equations}\label{sec:degree8}
+
+We next allow nonzero low-weight expectations and raise the degree.
+Eliminate the scalar variables by writing
+\[
+ H_E=V^*EV-\tfrac13\operatorname{tr}(V^*EV)I_3.
+\]
+Let $\mathcal J$ list the real and imaginary parts of the entries of
+$V^*V-I_3$ and the 210 matrices $H_E$.
+
+\begin{theorem}\label{thm:eight}
+There is no real polynomial identity
+\[
+ -1=\sum_j f_j^2+\sum_{g\in\mathcal J} g h_g,\qquad
+ \deg f_j\le4,\qquad \deg h_g\le6.
+\]
+\end{theorem}
+
+We give a rational moment functional proving the assertion.
+In fact even specifying all eight scalar weights is insufficient
+for one choice of their values. Regard $A_j$ as quartics by using
+$r_E=\operatorname{tr}(V^*EV)/3$ also off the constraint set.
+Write
+\begin{equation}\label{eq:fixed8}
+ \alpha=\frac{1}{3000}(3000,45,600,540,14346,54367,46278,8824).
+\end{equation}
+The conclusion holds even after adding $A_j=\alpha_j$ for
+$0\le j\le7$, with multipliers of degree at most four for these
+additional equations. The associated shadow weights at zero and
+one are $7/2000$ and $171/4000$. The construction leaves open
+the degree-eight question for the pure equations.
+
+\subsection{The four-copy operator}
+Number copies from 0 to 3. As in Section~\ref{sec:degree6}, $P_g$
+permutes copies, on the physical or logical space as appropriate.
+Use $S_{ij}=P_{(ij)}$, reserving two subscripts to distinguish swaps
+from the shadow weights. The following 14 real matrices act on the
+four copies of a single qubit.
+\begin{align*}
+ B_\varnothing&=I,\qquad B_{ij}=I-2S_{ij}\quad(i<j),\\
+ B_{ijk}&=B_{ij}B_{ik}+B_{jk}\quad(i<j<k),\\
+ B_{ij|kl}&=B_{ij}B_{kl}\quad
+  (\{i,j\}\sqcup\{k,l\}=\{0,1,2,3\}).
+\end{align*}
+The pair matrices are negative sums of equal-axis Pauli pairs.
+The ordered triple is alternating and skew-symmetric, by multiplying
+the pair matrices and cancelling the equal-axis terms. The double
+pairs are indexed by the three unordered matchings. Each matrix is
+supported exactly on its indicated indices. In every Pauli term
+the omitted slots carry identities and the indicated slots carry
+nonidentity factors. Independence follows from the invertible
+Gram matrix used in \texttt{degree8.py}.
+
+Write $\mathcal B$ for these letters in the displayed order,
+lexicographically within a type, with matchings ordered by the
+partner of 0. For a word $w\in\mathcal B^7$ put
+$B_w=\bigotimes_{i=1}^7 B_{w_i}$, grouping factors by site.
+We specify the operator
+\[
+             M=128^{-4}\sum_w x_w B_w .
+\]
+Here the sum includes all ordered words. Sort the letters to find
+the value of $x_w$. Conjugating all letters by a common permutation
+of the four copies preserves the coefficient up to the product of
+the triple signs. If a word has an odd number of triples, or if
+a permutation returns it after sorting with negative sign, set
+its coefficient to zero. List the remaining orbits in order of
+their least sorted words. The file \texttt{moments8.json} gives
+the 2,339 numerators in this order, with the first entry also
+serving as the common denominator. In particular
+$x_{\varnothing^7}=1$. These prescriptions make $M$ real
+symmetric of trace one and invariant under permutation of copies.
+
+The following tests are exact. Write
+$A=\sum_{g\in S_4}\operatorname{sgn}(g)P_g/24$.
+We have $\operatorname{tr}(MA)=0$, checked by multiplying the seven
+local traces and summing over words with their multiplicities.
+Also,
+\begin{equation}\label{eq:kl4}
+ \operatorname{tr}_0\big((E\otimes I^{\otimes3})(3MS_{01}-M)\big)=0
+ \qquad(\operatorname{wt}(E)\le2).
+\end{equation}
+Indeed the checker expands each $B_t S_{01}$ using the local Gram
+inverse and checks that the coefficients of $3MS_{01}-M$ vanish
+at all 7,890 sorted words with at most two letters containing 0.
+Every other word gives zero in the indicated trace by its support.
+
+\subsection{The logical lift}
+As before let $\mathcal A$ be the span of the logical permutations
+and $\mathcal P$ the orthogonal projection onto it. Now there is
+one relation among the 24 permutations. The alternating sum
+vanishes on $(\mathbb C^3)^{\otimes4}$. Conversely, apply any
+relation to words with just two equal letters at specified
+positions. The two coefficients in each coset of the stabilizing
+transposition must sum to zero. Varying the transposition shows
+that the relation has alternating coefficients.
+
+We shall check $M\succeq0$, so that the trace test implies
+$MA=0$. Indeed $\operatorname{tr}(AMA)=0$ implies $M^{1/2}A=0$.
+The physical permutation representation on $\ker A$ therefore
+gives a well-defined $*$-homomorphism $\pi$ of $\mathcal A$,
+extended by zero on $\operatorname{im}A$. Define $\Psi$ and $D$
+as in Section~\ref{sec:degree6}, with four index pairs. The same
+argument gives complete positivity of $\Psi$, marginal $M$, and
+separate symmetry on the two sides of $D$.
+
+For $r=1,2$, let $\gamma_r$ denote transpose of the first $r$
+logical slots, $\tau_r$ spin transpose of the first $r$ physical
+slots. It suffices to show complete positivity of
+$\tau_r\Psi\gamma_r$ on
+$\mathcal A_r=\gamma_r(\mathcal A)$, once this is shown to be a
+$*$-algebra. Indeed $\gamma_r\mathcal P\gamma_r$ is then a
+completely positive projection.
+The algebra of partially transposed permutations is studied
+in~\cite{MHS,SMMHG}. We give the needed low-dimensional argument.
+
+Let $H_r=S_r\times S_{4-r}$. Physical and logical $H_r$ act
+compatibly on the left and right of the map on $\mathcal A_r$.
+Indeed the transposes reverse multiplication on the first $r$
+slots twice, and the spin matrices commute with their permutations.
+Write $B^{[r]}_{ij}=\gamma_r(S_{ij})$ for $i<r\le j$.
+This is the outer product of $\Omega=\sum_{a=1}^3|a,a\rangle$
+on slots $i,j$, times the identity on the other slots.
+The required physical forms will be
+\begin{equation}\label{eq:six8}
+ \begin{gathered}
+ M,\qquad U=\tau_1(MS_{01}),\qquad W=\tau_2(MS_{02}S_{13}),\\
+ Z=\tau_2(MS_{02})-W/3,\qquad C_1,\qquad C_2 .
+ \end{gathered}
+\end{equation}
+We describe $C_r$ and the reason that these six tests suffice.
+In particular $U,W,Z$ are tested on their whole spaces, including
+matrix elements between different symmetry types for $H_r$.
+
+\subsection{Ideals from contractions}
+We use the following observation. Suppose that $L_i$ are maps
+from the same nonzero space into the logical tensor product
+with $L_i^*L_j=G_{ij}I$ for a positive definite matrix $G$.
+Then $L_iL_j^*$ span a matrix algebra with identity
+\begin{equation}\label{eq:idealunit}
+                  Q=\sum_{i,j}(G^{-1})_{ij}L_iL_j^*.
+\end{equation}
+A block coefficient matrix describes a positive element at any
+amplification exactly when that coefficient matrix is positive.
+This follows by congruence using the block row of all $L_i$,
+which has a left inverse. If $L_i=P_{g_i}L_0$ with $g_i\in H_r$,
+the images of these generators have the form
+$P_{g_i} Y P_{g_j}^*$ where $Y$ is the image of $L_0 L_0^*$.
+Consequently $Y\succeq0$ suffices for complete positivity on this
+algebra by the factorization argument of Section~\ref{sec:degree6}.
+
+For $r=1$ use two such families, one for each
+$\epsilon\in\{1,-1\}$. Take as source the $\epsilon$-eigenspace of
+the swap on two logical factors. Place $\Omega$ on $0,1$ and
+the input on $2,3$, giving $L_0$. Apply the cyclic rotations of
+$1,2,3$ to obtain the three $L_i$. Contraction gives
+\[
+                 G_\epsilon=(3-\epsilon)I_3+\epsilon\mathbf J_3 ,
+\]
+where $\mathbf J_3$ is the all-ones matrix. The diagonal contraction is 3, and
+in the other entries the two residual strands are interchanged.
+The two families have mutually orthogonal ranges.
+Here $L_0L_0^*=B^{[1]}_{01}(I+\epsilon S_{23})/2$ maps to
+$U(I+\epsilon S_{23})/2$, positive if $U\succeq0$ since the factors
+commute. The two Gram matrices are positive definite.
+
+For $r=2$ first take the maps from $\mathbb C$ specified by the
+two possible products of crossing $\Omega$'s. They are related
+by $S_{01}$ and have Gram matrix
+$\left(\begin{smallmatrix}9&3\\3&9\end{smallmatrix}\right)$.
+The first outer product $B^{[2]}_{02}B^{[2]}_{13}$ maps to $W$.
+For the second family place $\Omega$ on $0,2$ and a vector in
+$\Omega^\perp$ on $1,3$. Act on this map by $H_2$, giving four maps.
+The diagonal Gram entries are 3. If just one of the two endpoints
+of the contraction changes the entry is 1, by direct index
+contraction. If both change, a contraction against the input
+$\Omega^\perp$ gives zero. The same fact makes this family orthogonal
+to the first. Thus the Gram matrix is $3I_4+X\otimes I_2+I_2\otimes X$,
+with eigenvalues $5,3,3,1$. For the initial map,
+\[
+ L_0 L_0^*=B^{[2]}_{02}-B^{[2]}_{02}B^{[2]}_{13}/3 ,
+\]
+whose image is $Z$.
+
+For either $r$, these algebras and the permutations from $H_r$
+span $\mathcal A_r$. To see this, classify a permutation by the
+number of slots sent across the cut in each direction. Permuting
+separately on each side before and after reduces it to the
+identity, one crossing swap or, for $r=2$, two crossing swaps.
+Partial transpose transforms the outer permutations into left
+and right $H_r$ factors. For one crossing the middle operator is
+the sum of the two initial outer products for $r=1$, or the
+second initial outer product plus one third of the first for
+$r=2$. Conversely the initial outer products are in this span,
+and multiplying by $H_r$ produces all the $L_iL_j^*$.
+Each family is preserved by $H_r$ up to signs and permutation,
+so the families span orthogonal ideals. This proves the algebra
+assertion.
+
+Subtract from $I$ the two ideal identities in~\eqref{eq:idealunit}
+and call the resulting projection $Q_r^\perp$. Let $C_r$ denote
+its image. The checker constructs it by subtracting the same
+two sums of physical sandwiches from $\tau_r(M)$. If $C_r\succeq0$,
+the remaining ideal, spanned by $Q_r^\perp P_g$ for $g\in H_r$,
+also has completely positive image. In fact $C_r$ commutes with
+these physical permutations. Any positive matrix over this
+ideal is $T^*T$ with $T$ in the amplified ideal. Write $T$ as
+$Q_r^\perp$ times a matrix over the group algebra. The image of
+$T^*T$ is a sandwich of the amplification of $C_r$ by the
+corresponding physical matrix. This proves the claim for both
+partial transposes.
+
+\subsection{Exact positivity check}
+We describe how to avoid forming the full physical matrices.
+The same decomposition works for all six tests. For one site
+use orthogonal vectors in the four-qubit computational basis,
+writing $e_j$ for the vector with binary label $j$. Start with
+three lists
+\begin{align*}
+ F_0&=(e_0),\\
+ F_1&=(e_1-e_2,\ e_4-e_8,\ e_1+e_2-e_4-e_8),\\
+ F_2&=(e_5+e_{10}-e_6-e_9,\
+        e_5+e_{10}+e_6+e_9-2e_3-2e_{12}).
+\end{align*}
+For $F_h$ also take the lists obtained by applying the sum of
+one-bit maps $|1\rangle\langle0|$ exactly $j=1,\ldots,4-2h$
+times. The 16 vectors are orthogonal. Each $B_t$ has no matrix
+elements between lists, and gives the same form on every copy
+of $F_h$ up to the common factor
+$j!(4-2h)!/(4-2h-j)!$. These are direct integer tests in
+\texttt{degree8.py}. The result applies also to right products
+by permutations by the local expansions already described.
+Spin transpose on a letter multiplies it by the parity sign of
+its support in the transposed slots. Thus it suffices at each
+site to retain one block of each size $1,3,2$.
+
+For a right permutation and a spin transpose define the local
+$14\times14$ transformation by taking the $1+9+4$ retained form
+entries on each transformed letter. Apply its seventh tensor power
+to the sorted coefficients. Explicitly, for a row operation
+$R_i\leftarrow(a R_i+b R_j)/d$ on the transformation matrix, an
+entry indexed by a word with $m$ occurrences of $i$ becomes
+\[
+ d^{-m}\sum_{s=0}^m \binom msa^{m-s}b^s
+                y_{w(i\to j;s)},
+\]
+where $s$ occurrences are replaced. Reducing to a scaled permutation
+by integer row operations and reversing the steps implements this
+calculation. All divisions are checked for exactness.
+
+Fix the numbers of sites of each block size. On the size-three
+factors we test the subspaces with $a$ symmetric singletons,
+$b$ alternating pairs symmetric among themselves, and $c$
+alternating triples. On the size-two factors use $d$ symmetric
+singletons and $e$ alternating pairs. The remaining $f$ factors
+are scalar. Thus
+\[
+              a+2b+3c+d+2e+f=7.
+\]
+These tests suffice even though some representations repeat.
+Indeed a negative eigenspace would be invariant under all
+permutations within each size. Choose a nonzero vector alternating
+on as many disjoint triples of size-three factors as possible,
+then on as many further disjoint pairs as possible. The remaining
+singletons must be symmetric, by subtracting a transposition.
+The pairs must be symmetric under their exchanges. Otherwise
+subtracting an exchange produces a nonzero component in
+$\bigwedge^2(\bigwedge^2\mathbb C^3)$ on four factors. Alternating
+the first three is injective there. On the wedges of two distinct
+coordinate pairs the outputs are nonzero multiples of the volume
+tensor times the shared coordinate. This would give another triple.
+The same argument at size two needs only pairs and symmetric
+singletons, since the alternating pair is one-dimensional.
+The two selections commute. Permutations let us put all these
+groups in the indicated order.
+
+The form on an alternating group of size $h$ is computed by $h!$
+times a minor of order $h$ in the local indeterminates.
+Products and sums over distinct arrangements of the symmetric
+groups give the block entries by linear substitution of the sorted
+coefficients for monomials. For the physical sandwiches the
+matrices of permutations in this orthogonal basis of test vectors
+are obtained using the same minors and dividing by the appropriate
+squared norms. The subspaces used for the tests are preserved
+by simultaneous copy permutations, since their defining operations
+only permute sites of the same size.
+
+There are 153 choices of the six counts, giving 918 matrices of
+size at most 90. We verify symmetry and positive semidefiniteness
+using exact integers. Modular elimination proposes indices $I$
+of independent columns. For every other column the checker
+reconstructs rational coefficients and verifies the proposed
+linear relation in the full integer matrix. It remains to show
+that the principal block on $I$ is positive definite, which
+suffices by congruence. Scale this block by a positive rational
+number, round down entrywise and subtract its size times the
+identity. This gives a lower bound in the positive semidefinite
+order since the rounding error has absolute row sums at most the
+size. Use successive Schur complements with strictly positive
+pivots, applying the same downward rounding and diagonal subtraction
+at each step. This proves positivity of the original block with
+no reliance on rounding to nearest or a numerical tolerance.
+The checker tests transpose symmetry on the raw transformed
+coefficients before assembling the triangular blocks. In the order
+of~\eqref{eq:six8} the sums of the block ranks are
+\[
+        2586,\quad 2288,\quad 1197,\quad 2128,\quad 1739,\quad 1469.
+\]
+
+\subsection{The polynomial constraints}
+Define the functional using $D$ as in
+Section~\ref{sec:degree6}, now with four $z$'s and four conjugates.
+The two partial transpose checks and the full transpose give
+positivity on squares of homogeneous quartics. Homogenize the
+even part of any polynomial of degree at most four to degree four
+by powers of $\|z\|^2$. Homogenize its odd part to degree three,
+then use the sum over $|z_{ia}|^2$ once more. This proves
+positivity on all the required squares.
+
+To verify the equations, contract the first physical slot against
+$E$. The desired identity on the logical slots is that replacing
+the first logical pair by its partial trace times $I_3/3$ does
+not change the contraction. For $E=I$ this gives normalization
+by the marginal convention. For nonidentity $E$ this is exactly
+the condition for $H_E$. Test against all logical permutations
+as before. The test with a permutation fixing 0 is unchanged.
+For a swap of 0 with another slot, the logical partial trace
+deletes that slot from the permutation and contributes the
+factor $1/3$ from the replacement. This is precisely
+\eqref{eq:kl4} by copy symmetry. Factoring off a permutation
+fixing 0 proves all tests. Further paired traces and vanishing
+unequal bidegrees now cover every multiplier through degree six.
+
+To verify the stronger assertion about~\eqref{eq:fixed8}, use the
+polynomial in $u,v$ obtained by tracing $M$ against
+\[
+     \bigotimes_{i=1}^7 (I-u B_{01})(I-v B_{23}).
+\]
+In each local factor $-B_{01}$ selects equal nonidentity Paulis
+on slots 0 and 1, and $-B_{23}$ does the same on slots 2 and 3.
+Consequently the coefficient of $u^i v^j$ is
+$\mathcal L(A_i A_j)$ by the physical marginal identity.
+The nonzero local normalized traces are
+\[
+ \begin{array}{c|rrrrrr}
+  t&\varnothing&01&23&01|23&02|13&03|12\\ \hline
+  \text{trace}&1&-3u&-3v&9uv&3uv&3uv .
+ \end{array}
+\]
+The integer calculation gives all 64 coefficients as
+$\alpha_i\alpha_j$. Since $A_0=\|z\|^4$ acts as 1 in the indicated
+degrees, $\mathcal L((A_i-\alpha_i)^2)=0$. Cauchy--Schwarz
+proves vanishing against every multiplier of degree at most four.
+Thus the functional takes value $-1$ on the proposed left side
+and a nonnegative value on the right, proving
+Theorem~\ref{thm:eight} and its strengthening.

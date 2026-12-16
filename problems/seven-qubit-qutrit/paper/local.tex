@@ -1,0 +1,99 @@
+\section{Rank of small reductions}\label{sec:local}
+
+For a set of sites $T$, let $\rho_T$ be the reduced density operator
+of $\rho=P/3$ and let
+\[
+ q_T=\sum_{\varnothing\ne\operatorname{supp}(E)\subseteq T} r_E^2
+     =2^{|T|}\operatorname{tr}(\rho_T^2)-1 .
+\]
+The identity follows by orthogonality on just the sites of $T$.
+
+\begin{theorem}\label{thm:local}
+For any putative code and every pair $T$,
+\[
+        q_T<0.298655,\qquad \rho_T\succ0.013 I_4.
+\]
+This is the common reduction of every normalized vector in the code.
+In the pure case, for every triple $T$,
+\[
+        q_T<0.221120,\qquad \rho_T\succ0.007 I_8.
+\]
+The second statement concerns the normalized projector.
+\end{theorem}
+
+\begin{proof}
+We first describe the certificates for $q_T$. They use only
+\eqref{eq:fourier}, squares $r_x^2$, the three positive tests
+\eqref{eq:pos} and, for the second bound, the pure-state conditions
+$r_x=0$ at weights one and two. Here purity refers to the code.
+
+Put $n=|T|$ and take $T$ to be the first $n$ sites by relabelling.
+Use all symmetries of Section~\ref{sec:cert} except that the site
+permutations now preserve $T$ setwise. The quantity $q_T$ is invariant
+under this group. For the patterns of a moment, record the counts
+of type 4 on each side of the partition. Record also the unordered
+list of the three \emph{pairs} of counts of types $1,2,3$, with the
+first entry of each pair belonging to $T$. The two sides must use
+the same permutation of the three types. With even total count of
+type 4 there are 246 variables for $n=2$ and 310 for $n=3$.
+
+The files \texttt{pair.json} and \texttt{triple.json} record integer
+linear combinations as follows.
+\begin{itemize}
+\item Each entry of \texttt{tests} specifies a label, an integer vector
+and a positive multiplier. A label $(\texttt{sq},i,j)$ with vector
+$(1)$ denotes the moment $m(x,x)$ with $i$ sites of support in $T$
+and $j$ outside.
+\item A label $(d,r,k,s,l)$ uses test $d$ of~\eqref{eq:pos}. Build the
+test vectors from Section~\ref{sec:cert} separately on the two sides,
+using parameters $(r,k)$ and $(s,l)$, with $n-r$ and $7-n-s$ copies
+of $|000\rangle$. A product with $i$ ones and $j$ ones on the two
+unpaired groups receives coefficient $z_{ij}$. The array $z$ is
+recorded in row-major order, starting at zero. Use the positive scale
+$8^7/2^{k+l}$ on the quadratic form. In particular this scale omits
+the factor $6^7$ used for the unsplit tests.
+\item Each entry of \texttt{eq} adds a signed multiplier times
+the right side minus the left side of~\eqref{eq:fourier}. Its word
+specifies the seven site patterns. For the pure case a prefix
+\texttt{Z} instead specifies the vanishing of that moment because
+at least one of its three Pauli factors has weight one or two.
+\end{itemize}
+
+Start with $q_T$ multiplied by the positive integer \texttt{den}.
+For a support using $i,j$ sites the coefficient of its square moment
+in $q_T$ is $\binom ni\binom{7-n}j3^{i+j}$ when $j=0$ and $i>0$.
+For the pure case only $i=3$ is needed.
+Add the indicated tests and equations. Divide by \texttt{den} and
+write the result as $u+\sum_{\alpha\ne0}v_\alpha m_\alpha$ with
+the constant moment separated. Since $|m_\alpha|\le1$, we have
+$q_T\le u+\sum_{\alpha\ne0}|v_\alpha|$. Direct integer expansion
+in \texttt{pair.py} gives the following strict upper bounds.
+\begin{center}
+\begin{tabular}{r r r l l}
+\hline
+$n$ & Tests & Equations & $u$ & $\sum_{\alpha\ne0}|v_\alpha|$\\
+\hline
+2 & 94 & 151 & $0.298653877$ & $5\cdot10^{-15}$\\
+3 & 48 & 260 & $0.221119602$ & $4\cdot10^{-8}$\\
+\hline
+\end{tabular}
+\end{center}
+Keeping the remainder makes rounding of the multipliers harmless.
+
+For two sites put $W=4\rho_T-I$. Its eigenvalues sum to zero and
+their squares sum to $4q_T$. By Cauchy--Schwarz, a least eigenvalue
+$-s$ satisfies $s^2+s^2/3\le4q_T$, giving the claimed strict lower
+bound on $\rho_T$. Detection fixes every Pauli expectation on these
+two sites for every codeword. This proves the common reduction claim.
+
+For three sites in a pure code, $W=8\rho_T-I$ contains only weight-three
+terms. Spin reversal on $T$ sends $W$ to $-W$, pairing its eigenvalues
+with their negatives. Hence $2\|W\|_{\rm op}^2\le8q_T$, which gives
+the second lower bound.
+\end{proof}
+
+As a consequence, the 48 vectors $E V|a\rangle$, with $E$ ranging
+over all 16 Paulis on one fixed pair and $a$ over three logical basis
+vectors, are independent. Indeed the Gram matrix is three copies of
+the form $F\mapsto\operatorname{tr}(\rho_T F^*F)$ on two-site
+operators. This form is positive definite by Theorem~\ref{thm:local}.

@@ -1,0 +1,66 @@
+import Q733
+
+#check Q733.Split.incident
+#print axioms Q733.Split.incident
+#check Q733.obstruction
+#print axioms Q733.obstruction
+#check Q733.bloch_forces
+#print axioms Q733.bloch_forces
+#check Q733.Spectral.projection
+#print axioms Q733.Spectral.projection
+#check Q733.Spectral.endgame
+#print axioms Q733.Spectral.endgame
+#check Q733.Relaxed.no_five
+#print axioms Q733.Relaxed.no_five
+#check Q733.Relaxed.tight_four
+#print axioms Q733.Relaxed.tight_four
+#check Q733.Binary.inverse
+#print axioms Q733.Binary.inverse
+#check Q733.Binary.eigen_eval
+#print axioms Q733.Binary.eigen_eval
+#check Q733.Binary.spectrum
+#print axioms Q733.Binary.spectrum
+#check Q733.Binary.spin_pairing
+#print axioms Q733.Binary.spin_pairing
+#check Q733.Binary.pure_orthogonal
+#print axioms Q733.Binary.pure_orthogonal
+#check Q733.Binary.balance_expansion
+#print axioms Q733.Binary.balance_expansion
+#check Q733.Binary.mass_lower
+#print axioms Q733.Binary.mass_lower
+#check Q733.Binary.mass_upper
+#print axioms Q733.Binary.mass_upper
+#check Q733.Binary.compression_bound
+#print axioms Q733.Binary.compression_bound
+#check Q733.Binary.all_tests
+#print axioms Q733.Binary.all_tests
+#check Q733.Binary.all_but_one
+#print axioms Q733.Binary.all_but_one
+#check Q733.Binary.weight_two_tight
+#print axioms Q733.Binary.weight_two_tight
+#check Q733.Binary.Graph.compress
+#print axioms Q733.Binary.Graph.compress
+#check Q733.Binary.Graph.example_isometry
+#print axioms Q733.Binary.Graph.example_isometry
+#check Q733.Binary.Graph.all_other
+#print axioms Q733.Binary.Graph.all_other
+#check Q733.Binary.Graph.fails_exception
+#print axioms Q733.Binary.Graph.fails_exception
+#check Q733.Binary.Graph.exceptions_wt
+#print axioms Q733.Binary.Graph.exceptions_wt
+#check Q733.Binary.permutation_attain
+#print axioms Q733.Binary.permutation_attain
+#check Q733.Binary.turn_attain
+#print axioms Q733.Binary.turn_attain
+#check Q733.Binary.deletion_witness
+#print axioms Q733.Binary.deletion_witness
+#check Q733.Binary.maximum_after_deletion
+#print axioms Q733.Binary.maximum_after_deletion
+#check Q733.Binary.three_after_deletion
+#print axioms Q733.Binary.three_after_deletion
+#check Q733.Binary.two_columns
+#print axioms Q733.Binary.two_columns
+#check Q733.Binary.two_or_three
+#print axioms Q733.Binary.two_or_three
+#check Q733.Binary.three_exactly_one
+#print axioms Q733.Binary.three_exactly_one

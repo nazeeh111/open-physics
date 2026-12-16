@@ -1,0 +1,225 @@
+\section{Three-copy certificates}\label{sec:cert}
+We prove Lemma~\ref{lem:cert}. The strategy is to average moments of a
+hypothetical solution, then combine positive quadratic forms with rational
+coefficients. For background on semidefinite bounds for quantum codes
+and rational certification see~\cite{AMNH,AMH}.
+
+\subsection{The moment variables}
+Use binary Pauli labels, with addition denoting multiplication modulo
+phase. Write $\sigma_x\sigma_y=\phi(x,y)\sigma_{x+y}$, where
+$\phi\in\{1,-1,\mathrm i,-\mathrm i\}$, and put
+$\chi(x,y)=\phi(x,y)^2$. Thus $\chi$ is the commutation sign.
+We abbreviate $r_{\sigma_x}$ to $r_x$.
+Average over qubit permutations, independent local Clifford operations
+and the choice of applying spin reversal or not. Every image of a code
+is a code: these operations permute the tests up to signs, with possible
+complex conjugation. They preserve $v,w,a,h,t$ because on the error
+indices they act by orthogonal basis changes and possibly conjugation.
+We average products of coefficients of a single image. We never require
+the averaged density operator to be a code.
+
+Define
+\[
+ m(x,y)=\mathbb E\,[\phi(x,y)r_x r_y r_{x+y}].
+\]
+At one site the three factors labelled by $x,y,x+y$ have five possible
+patterns, shown below. Letters $a,b,c$ here denote distinct nonidentity
+axes.
+\[
+\begin{array}{c|ccccc}
+ \text{pattern}&0&1&2&3&4\\ \hline
+ (x,y,x+y)&(I,I,I)&(a,a,I)&(a,I,a)&(I,a,a)&(a,b,c)
+\end{array}
+\]
+The phase cancels the signs from a Clifford change of axes, as is seen
+by conjugating $\sigma_x\sigma_y=\phi(x,y)\sigma_{x+y}$. Spin reversal
+multiplies the product of the three $r$'s by $-1$ at each site of
+pattern 4 and by $+1$ otherwise. Hence the moment vanishes if the number
+of such sites is odd. In the other cases the three Paulis commute, and
+the phase is invariant under permutation of the factors. Thus a moment is
+specified by the unordered three counts of patterns $1,2,3$ and the
+even count of pattern 4. There are 56 variables, including $m(0,0)=1$.
+Denote them by $m_{ijk;l}$ in nondecreasing order of $i,j,k$.
+
+For $\operatorname{wt}(x)\le2$ we have $\rho\sigma_x\rho=(r_x/3)\rho$.
+Expanding both copies of $\rho$ in the Pauli basis, multiplying by
+$\phi(x,y)r_{x+y}$ and tracing against $\sigma_y$ gives
+\begin{equation}\label{eq:fourier}
+  128m(x,y)=3\sum_p \chi(p,x)m(p,p+x+y).
+\end{equation}
+Indeed, with $q=p+x+y$,
+$\phi(x,y)\operatorname{tr}(\sigma_p\sigma_x\sigma_q\sigma_y)
+=128\chi(p,x)\phi(p,q)$.
+This gives 37 independent homogeneous equations. The checker generates
+all multisets of the five site patterns with at most two sites of types
+$1,2,4$ combined, including those with odd count of pattern 4.
+
+The objectives are the following linear forms:
+\begin{align}
+ A_j&=\binom7j3^j m_{00j;0},&
+ S_i&=\frac3{128}\sum_j K_7(i,j)(-1)^j A_j,\label{eq:mweights}\\
+ v&=4A_1+2A_2,&
+ w&=6\left(21\cdot9\,m_{011;0}
+            +35\cdot27\,m_{111;0}\right).\label{eq:mw}
+\end{align}
+For $w$, expand the trace over triangles of distinct error indices.
+A triangle containing two different axes at the same site has imaginary
+product and cancels against its reverse. The real contributions are the
+triangles with the identity and two distinct sites, or three distinct
+sites. Each unordered triple occurs six times.
+
+\subsection{Positive tests on three copies}
+Let $F_{ij}$ exchange copies $i$ and $j$ of the seven qubits, now
+indexed by $0,1,2$. Set $U=F_{01}$ and $W=F_{02}$. Let $\tau$ transpose
+copy zero and then conjugate that copy by $Y^{\otimes7}$.
+The following three operators are positive semidefinite, with
+$M=\mathbb E[\rho^{\otimes3}]$:
+\begin{equation}\label{eq:pos}
+ M,\qquad \tau(MU),\qquad
+ \tau\!\left(M(8I-3U-3W+UW+WU)\right).
+\end{equation}
+To see this, work before averaging. Write
+$\rho^{\otimes3}=V^{\otimes3}(V^{\otimes3})^*/27$ and pass each swap
+through the isometry. Partial transpose replaces the first isometry
+by its conjugate. The two transposed logical swaps are positive
+operators $B,D$, each an unnormalized maximally entangled projector
+tensored with one identity. Explicitly, in a basis of dimension three,
+\[
+ B|i,j,k\rangle=\delta_{ij}\sum_r |r,r,k\rangle,\qquad
+ D|i,j,k\rangle=\delta_{ik}\sum_r |r,j,r\rangle .
+\]
+They satisfy $B^2=3B$, $D^2=3D$, $BDB=B$ and $DBD=D$.
+The two products of logical swaps transpose to $DB$ and $BD$ because
+only copy zero is shared. Thus the last logical test is
+$8I-3B-3D+BD+DB=(B+D-2I)(B+D-4I)$.
+The displayed identities give
+$(B+D)(B+D-2I)(B+D-4I)=0$, which proves positivity.
+
+Here are full instructions for converting each recorded vector
+into a linear form. Order the tensor factors by site. At a single
+site put
+\[
+ L_d=\sum_{\substack{p,q\text{ at one site}\\
+                  \text{pattern}(p,q,p+q)=d}}
+       \overline{\phi(p,q)}\,
+       \sigma_p\otimes\sigma_q\otimes\sigma_{p+q}.
+\]
+The Pauli expansion of $128^3 M$ is the sum over seven-letter strings
+$d_1\ldots d_7$ of $\bigotimes_j L_{d_j}$ times the corresponding
+moment. Terms with nonzero sum of the three binary labels drop out
+by averaging Pauli conjugations. Right multiplication by a copy
+permutation and the operation $\tau$ both act site by site.
+
+In each of the three families of~\eqref{eq:pos}, denoted by
+\texttt{a}, \texttt{b}, \texttt{c}, respectively, an entry $(r,k,z)$
+specifies a test vector. At $7-r$ sites use $|000\rangle$. At the
+others use the two vectors
+\[
+ f_0=|001\rangle-|010\rangle,\qquad
+ f_1=|001\rangle+|010\rangle-2|100\rangle.
+\]
+Use $k$ pairs of sites in the tensor $f_0\otimes f_1-f_1\otimes f_0$.
+On the remaining $r-2k$ sites take the sum of all binary products of
+$f_0,f_1$, giving a product with $i$ ones coefficient $z_i$. Evaluate
+the quadratic form of the chosen operator on this vector and multiply
+by $48^7/2^k$. These are just selected vectors, so no completeness
+of the family is needed for a negative result.
+
+\subsection{Tests with a bound on the top eigenvalue}
+For $h\le H$, set $T=(1+H)I-G\succeq0$ on the 22 error indices.
+For a Pauli label $d$ let $x_i=d+e_i$, where $e_i$ is the label of
+$E_i$. Rephase the coordinate $i$ by
+$\alpha_i=\phi(e_i,x_i)$. For the current, unaveraged code,
+the following kernels on Pauli labels are positive semidefinite:
+\[
+  (r_x r_y)_{x,y},\qquad
+  (128\operatorname{tr}(\rho\sigma_x\widetilde\rho\sigma_y))_{x,y}.
+\]
+The second is the Hilbert--Schmidt Gram matrix of
+$\sqrt{\widetilde\rho}\,\sigma_y\sqrt{\rho}$, up to scale.
+Restrict either kernel to the $x_i$, multiply entrywise by $T$ or
+$\overline T$, and conjugate by $\operatorname{diag}(\alpha_i)$.
+Positivity follows from the Schur product theorem. This is legitimate
+before taking expectations because the upper bound on $h$ is preserved
+by every symmetry we use.
+
+Put $b_{ij}=H$ for $i=j$ and $b_{ij}=-1$ otherwise. Three
+resulting averaged matrices, indexed by $i,j$, have entries
+\begin{align}
+ \texttt{gM}:\quad &b_{ij}m(x_i,x_j),\label{eq:gM}\\
+ \texttt{gS}:\quad &b_{ij}\sum_p
+   (-1)^{\operatorname{wt}(p+x_i+x_j)}\chi(p,x_i)
+   m(p,p+x_i+x_j),\label{eq:gS}\\
+ \texttt{gB}:\quad &\chi(e_i,e_j)\ \text{times the entry in~\eqref{eq:gS}}.
+ \label{eq:gB}
+\end{align}
+Indeed $\alpha_i\overline{\alpha_j}\phi(e_i,e_j)=\phi(x_i,x_j)$
+by cancellation of the two copies of $\sigma_d$. This proves
+\eqref{eq:gM}. The trace expansion from~\eqref{eq:fourier}, with
+spin reversal on the second state, gives~\eqref{eq:gS}. Using
+$\overline T$ instead of $T$ gives~\eqref{eq:gB}.
+A test of one of these types records the weight $r$ of $d$ and a
+22-component integer vector. Take $X$ at the first $r$ sites of $d$
+and identity elsewhere. Order the coordinates by the identity, then
+$X,Y,Z$ at each site in turn. Evaluate the indicated quadratic form.
+
+Finally, with $c=1/50$, one additional scalar test called
+\texttt{boot} is used when $t\ge0.9999$ and $h\le H\le0.64$:
+\begin{equation}\label{eq:boot}
+ (H+2c)v-w-(H+1)(1+2c)+(21H-1)c^2+\frac1{2000}\ \ge\ 0.
+\end{equation}
+For the 21 remaining eigenvalues,
+$\sum_i(H-y_i)(y_i-c)^2\ge0$. Its value at the actual $t$ differs
+from the expression with $t$ set to one by
+\[
+ (H+2c)(1-t^2)+(1-t^3)+(2Hc+c^2)(1-t)
+ \le (1.36+3+0.026)10^{-4}<1/2000 .
+\]
+This proves~\eqref{eq:boot}.
+
+\subsection{Exact replay}
+\begin{proof}[Proof of Lemma~\ref{lem:cert}]
+For each row of Table~\ref{tab:three}, add to the objective the
+18 nonnegative tests in \texttt{three.json} multiplied by their
+positive rational weights. The key in the first column specifies the
+list. For the final three objectives use $H=0.64,0.56,0.53$,
+respectively, in the marked tests. A record consists of a triple
+(type, $r$, $k$), a vector and a weight. For marked tests $k=0$.
+The scalar test has placeholder vector $(1)$.
+Reduce the resulting linear form by~\eqref{eq:fourier}. All coefficients
+other than that of $m(0,0)$ vanish. The remaining coefficients, rounded
+upwards in the table, give the claimed inequalities since $m(0,0)=1$.
+The file \texttt{three.py} performs these operations over the integers
+and rationals. In particular no numerical solver decision is used.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Certified bounds. The third column gives the ceiling of
+$10^9$ times the constant remainder, divided by $10^9$. The first six
+are unconditional.}\label{tab:three}
+\begin{tabular}{c l r}
+\hline
+Key & Objective & Upper bound\\
+\hline
+\texttt{a} & $A_1$ & $0.135404941$\\
+\texttt{b} & $A_2$ & $0.700711676$\\
+\texttt{s} & $S_0$ & $0.058857889$\\
+\texttt{t} & $S_1$ & $0.245395049$\\
+\texttt{v} & $v$ & $1.410659075$\\
+\texttt{w} & $-w$ & $0.890364436$\\
+\texttt{p} & $v+0.525a$ & $1.339910890$\\
+\texttt{q} & $v+0.525a$ & $1.320852146$\\
+\texttt{r} & $0.73v+0.30325a-w$ & $1.810264389$\\
+\hline
+\end{tabular}
+\end{table}
+
+For discovery we used the same space in a different basis of local
+swap operators. The positivity tests were generated by multiplying
+polynomials in that basis, using two-by-two determinants for alternating
+pairs. From a numerical semidefinite dual we extracted candidate
+directions, rounded them to integer vectors and solved a linear
+program for nonnegative multipliers. Solving on the resulting support
+over the rationals produced the lists above. The verifier instead
+expands Pauli operators and tensor products of the specified vectors.

@@ -1,0 +1,183 @@
+\section{Loss of three qubits and exact Pauli supports}\label{sec:cuts}
+
+For a set $T$ write
+\[
+        \delta_T=\sum_{\operatorname{supp}(E)=T}d(E)
+          =\frac13\sum_{\operatorname{supp}(E)=T}
+                     \|V^*EV-r_E I_3\|_{\rm F}^2 .
+\]
+Here $d(E)$ is the individual defect from Section~\ref{sec:word}.
+The support in this definition must be all of $T$.
+
+\begin{theorem}\label{thm:access}
+For any solution of~\eqref{eq:target}, the following bounds hold for
+every set of the indicated size.
+\[
+\begin{array}{c|ccccc}
+ |T|&3&4\text{ (pure only)}&5&6&7\\ \hline
+ \delta_T&>0.185&>0.0125&\ge37/24&\ge40/3&\ge688/15
+\end{array}
+\]
+In particular, losing any three qubits prevents perfect recovery.
+Conversely every five-qubit set suffices to recover by the original
+tests.
+\end{theorem}
+
+On each triple a nonscalar compression supplies two logical states
+with different expectations. Specifically the eigenvectors at
+its largest and smallest eigenvalues have this property. It follows that among
+nonempty sets, exactly the singletons and pairs are independent
+of the input state, and exactly the sets of size at least five
+can reconstruct it. These statements allow arbitrary joint
+measurements and recovery operations on the retained sites.
+
+\subsection{Split identities}
+For a partition of the seven sites into sets of sizes $m,n$ use
+$A_{ij},B_{ij},S_{ij},D_{ij}$ for the sums restricted to the indicated
+weights in the two parts. Put $D_{ij}=B_{ij}-A_{ij}$ as usual.
+The two-index transform is
+\[
+    B_{ij}=\frac3{128}\sum_{u,v}K_m(i,u)K_n(j,v)A_{uv}.
+\]
+For $S_{ij}$ insert the sign $(-1)^{u+v}$. This follows by
+factoring the commutation sum over the two parts, as in
+Section~\ref{sec:word}.
+
+First let $(m,n)=(3,4)$. Substitution and use of $D_{ij}=0$ for
+$i+j\le2$ gives
+\begin{align}
+ 1-2D_{30}&=2\sum_{i=1}^3 A_{i0}-3\sum_{j=1}^4 A_{0j},
+ \label{eq:delta3}\\
+ 6-2D_{04}&=2A_{04}-A_{01}-2A_{02}
+                  +3(A_{11}+A_{21}+A_{31}).
+ \label{eq:delta4}
+\end{align}
+To see the coefficients explicitly, summing over all output
+weights on a group of $s$ sites replaces the corresponding factor
+$K_s(i,u)$ by $4^s\mathbf1_{u=0}$, by setting $z=1$ in the
+generating function. Thus the sum of the four $B_{i0}$ is
+$\tfrac32\sum_j A_{0j}$. The analogous sum over the second part
+is $6\sum_i A_{i0}$. Summing over its four triples instead counts
+a support of size $j$ there $4-j$ times and gives
+$\tfrac32\sum_i(4A_{i0}+A_{i1})$. Subtracting gives
+\eqref{eq:delta4}.
+
+Use the moment coordinates and positive forms of
+Section~\ref{sec:local} on this split. For an objective
+$\sum c_{ij}A_{ij}$ the coefficient of the corresponding square
+moment is $c_{ij}\binom3i\binom4j3^{i+j}$. The following are
+strict upper bounds, including the sum of the absolute values
+of the remaining nonconstant coefficients. The signed integer
+multipliers are in the indicated ancillary files.
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Quantity & Certificate & Upper bound\\
+\hline
+$\sum_{i=1}^3 A_{i0}$ & \texttt{threebody.json} & $0.4715$\\
+Right side of~\eqref{eq:delta3} & \texttt{defect3.json} & $0.630$\\
+Right side of~\eqref{eq:delta4}, pure & \texttt{defect4.json} & $5.975$\\
+\hline
+\end{tabular}
+\end{center}
+Only the last row uses the pure equations. These checks give
+the first two entries of the theorem and also $q_T<0.4715$
+for every triple without purity.
+
+For the larger sizes take $n=|T|$, $m=7-n$, with $T$ second.
+For each row below,
+\[
+ bD_{0n}-aA_{00}
+       =\sum_{ij} l_{ij} A_{ij}
+        +\sum_{ij} s_{ij} S_{ij}
+        +\sum_{ij} h_{ij} D_{ij}.
+\]
+We give the nonzero coefficients as $\text{index}\mathbin{:}\text{value}$,
+where the two digits of the index are the two weights.
+\begin{center}
+\begin{tabular}{crrl}
+\hline
+$n$&$b$&$a$& Coefficients\\ \hline
+5&48&74&$l:\ 02:45,\ 03:102,\ 10:422,\ 12:117,$\\
+&&&$\phantom{l:\ }20:350,\ 21:36,\ 22:63$\\
+&&&$s:\ 00:148,\ 01:72,\ 10:124,\ 20:76$\\
+&&&$h:\ 00:-484,\ 01:-192,\ 02:-72,$\\
+&&&$\phantom{h:\ }10:-136,\ 11:-36,\ 20:-100$\\
+6&3&40&$l:\ 01:8,\ 02:8,\ 03:12,\ 10:88,\ 12:24$\\
+&&&$s:\ 01:20,\ 10:24$\\
+&&&$h:\ 00:-62,\ 01:-22,\ 02:-13,\ 10:-20,\ 11:-6$\\
+7&15&688&$l:\ 02:112,\ 03:96$\\
+&&&$s:\ 00:368,\ 01:168$\\
+&&&$h:\ 00:-455,\ 01:-123,\ 02:-89$\\ \hline
+\end{tabular}
+\end{center}
+One checks these identities by comparing the coefficients of
+each $A_{uv}$ after the split transform. Every $h$ term vanishes
+and the other two sums are nonnegative. Since $A_{00}=1$ this
+proves the remaining bounds. The script \texttt{supports.py}
+checks all the identities and the three moment certificates.
+For clarity, erasure of $T$ is correctable exactly when
+$V^*(X_T\otimes I)V$ is scalar for every $X_T$. Indeed, the Kraus
+operators for this channel on the input are
+$(\langle t|\otimes I)V$ as $t$ ranges over a basis of the lost
+sites. Their pairwise adjoint products are the compressions of
+matrix units, so the claim follows from~\cite{KL}. The Pauli
+basis on $T$ gives the same criterion. All pairs satisfy it and
+no triple does. Every larger set contains such a triple.
+This completes the proof of Theorem~\ref{thm:access}.
+
+\subsection{How well could the four remaining qubits do?}
+Take the normalized maximally entangled state
+$|\Omega_3\rangle=\sum_{a=1}^3 |a,a\rangle/\sqrt3$ of a reference
+$R$ and the logical qutrit. Encode the second factor, lose a triple
+$T$ and apply any trace-preserving recovery channel to the other
+four qubits $B$. Write $F_T$ for the probability of passing the
+projection back onto $|\Omega_3\rangle$, maximized over recovery
+channels.
+
+\begin{corollary}\label{cor:recovery}
+For every triple,
+\[
+          F_T\le\frac23+\frac{\sqrt{7q_T}}6 <0.969455 .
+\]
+In the pure case $F_T\le\tfrac23+\sqrt{11q_T/72}<0.850467$.
+\end{corollary}
+
+\begin{proof}
+Let $\omega_{RB}$ be the state before recovery. It has the nonzero
+spectrum of $\rho_T$, since the joint state on $RBT$ is pure.
+For any completely positive trace-preserving recovery $\mathcal R$ the acceptance effect is
+\[
+    M=(\mathrm{id}_R\otimes\mathcal R^*)
+                 (|\Omega_3\rangle\langle\Omega_3|).
+\]
+We have $0\preceq M\preceq I$ and
+$\operatorname{tr}M=\operatorname{tr}\mathcal R^*(I_3/3)=16/3$.
+Let $\lambda$ list the eight eigenvalues of $\rho_T$ in decreasing
+order. In the eigenbasis of $\omega_{RB}$, the diagonal entries
+of $M$ belong to $[0,1]$ with sum $16/3$. Assigning this sum to
+the largest eigenvalues first gives
+\[
+ \operatorname{tr}(M\omega_{RB})\le z\cdot\lambda,\qquad
+        z=(1,1,1,1,1,1/3,0,0).
+\]
+The mean of $z$ is $2/3$ and its centered squared norm is $14/9$.
+Since $\sum_i(\lambda_i-1/8)^2=q_T/8$, Cauchy--Schwarz yields
+the first bound. The same purity estimate gives
+\[
+ \operatorname{rank}\rho_T
+ \ge \frac1{\operatorname{tr}\rho_T^2}=\frac8{1+q_T}>5.
+\]
+The six or more nonzero eigenvalues cannot all receive unit weight
+in the acceptance effect.
+
+In the pure case $\rho_T$ and its spin reversal
+sum to $I_8/4$. Hence $\lambda_i+\lambda_{9-i}=1/4$.
+Only the part of $z$ antisymmetric under reversal contributes to
+the centered inner product. This part is
+\[
+  (\tfrac12,\tfrac12,\tfrac13,0,0,-\tfrac13,-\tfrac12,-\tfrac12).
+\]
+Its squared norm is $11/9$, giving the second bound by
+Theorem~\ref{thm:local}.
+\end{proof}

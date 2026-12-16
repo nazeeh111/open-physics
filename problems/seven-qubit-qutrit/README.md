@@ -1,0 +1,50 @@
+# Can seven qubits protect one logical qutrit?
+
+**Open.** The maximum protected dimension is two or three. The results here rule out rank degeneracy and several families of encoders. They do not give a three-column encoder or prove that all such encoders are impossible.
+
+[Paper](paper/qutrit.pdf) · [LaTeX](paper/qutrit.tex) · [Source archive with certificates](paper/arxiv/qutrit.tar.gz) · [Lean 4](lean/README.md) · [Exact checks](checks/README.md) · [Search](search/README.md) · [Prior work](PRIOR.md)
+
+## The problem
+
+[QIQCOP op_4765bc6f2ac91d46](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) is [P14](../../RESEARCH_PLAN.md#p14) here. It asks whether an arbitrary error on one unknown qubit can be corrected without assistance on a three-dimensional subspace. The target over the complex numbers is
+
+$$
+ V\in\mathbb C^{128\times 3},\qquad V^\dagger V=I_3,\qquad
+ V^\dagger E V=\frac{\operatorname{tr}(V^\dagger E V)}3 I_3 .
+$$
+
+The last equality is required for all 21 weight-one and 189 weight-two Paulis. The scalar may depend on the Pauli. No assumption about reality, purity, stabilizers or permutation symmetry is part of the problem.
+
+## What the paper proves
+
+| Question | Conclusion |
+| --- | --- |
+| Can the 66 error images be dependent? | No. For the identity and all single-qubit Paulis the error Gram matrix is strictly greater than $10^{-4}I_{22}$. The image vectors are independent even for any other distinct Pauli family whose pairwise products have weight at most two. |
+| Could a single codeword come from a stabilizer construction? | No codeword can lie in any two-dimensional stabilizer subspace, even after an arbitrary local change of basis. The stabilizer subspace can have any distance. The other two vectors in the proposed code are unrestricted. |
+| How many sites are needed for recovery? | Any five suffice. No four suffice. For every triple erased, optimal entanglement fidelity is below $0.969455$, or below $0.850467$ in the pure case. Every two-site marginal of every codeword has least eigenvalue greater than $0.013$. |
+| How much transversal symmetry could survive? | Modulo global phase, at most one nonidentity product of local unitaries acts as a scalar on the code. It must be an involution on at least five sites. Every product unitary preserving the subspace has projective order in $\{1,2,3,4,6\}$. |
+| What would purity force? | The code would be orthogonal to its spin reversal. The weight-three mass $A_3$ of the normalized projector would satisfy $0.049839<A_3\le1/3$. |
+| Can one test be removed? | For **each** of the 210 possible omissions the largest dimension becomes exactly **four**. A three-column example also passes exactly the remaining 209 tests. |
+| Can a short sum-of-squares certificate decide nonexistence? | There is no refutation through degree eight in the real and imaginary amplitudes for the scalar-compression equations. This remains true with the eight weight equations fixed to the specific rational values in the paper. The analogous obstruction through degree six holds even with purity and the specified spin equations. |
+
+The implications for a full encoder are conditional on its existence. The one-test deletion theorem and the limitations of the indicated polynomial proof systems hold unconditionally.
+
+## Exact tests
+
+Python 3.11 or newer suffices for the proof calculations. The checks use integers and rational arithmetic, with no optimizer or network access. From this directory run
+
+```sh
+python3 -I -B checks/run.py
+python3 -I -B checks/negative.py
+python3 -I -B checks/paper.py --replay
+```
+
+The last command also needs pdfLaTeX. It unpacks the source bundle in a temporary directory, checks every member, compiles the paper and runs the proofs from the extracted files. See the [verification instructions](checks/README.md) for individual checks and the [Lean instructions](lean/README.md) for formal coverage.
+
+[One missing single-site test](checks/one.txt) and [one missing pair test](checks/two.txt) are explicit $128\times 3$ sign tables. Divide by $\sqrt{128}$. They are negative controls for the full problem. The required failures are `IIIIIIX` and `IXXIIII` respectively. The leftmost letter acts on bit zero of a row number. The [direct checker](checks/candidate.py) also accepts a new matrix in the documented Gaussian-integer format.
+
+## Remaining gap
+
+A subspace could avoid every excluded intersection and have no useful product symmetry. Rank degeneracy is impossible, but a nonsingular error Gram matrix can still have nonzero off-diagonal entries. The pure case and the case of nonzero low-weight expectations both remain open. A positive truncated moment functional need not arise from any matrix $V$. Only a verified solution of all the equations or an argument excluding every remaining complex subspace would distinguish the two possible dimensions.
+
+[Methods and failed approaches](ROUTES.md) describe the scope of the searches and where the argument stops. The manuscript credits the prior authors and the use of OpenAI Codex in derivation, computation, independent verification, formalization and writing. The paper and scripts are research materials. No peer review or external acceptance is claimed.

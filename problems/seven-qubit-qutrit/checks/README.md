@@ -1,0 +1,59 @@
+# Exact checks
+
+Python 3.11 or newer suffices for the mathematical checks. They use the standard library and require no optimizer, internet connection or local package installation. From this directory run
+
+```sh
+python3 -I -B run.py
+python3 -I -B negative.py
+```
+
+The first command calls each proof checker in an isolated subprocess. The four-copy check is the longest. It prints progress after each transform and after every 180 matrices. Run it alone with `python3 -I -B -u degree8.py`. The graph enumeration, integer matrix calculations and gate enumeration can take time. It requires the two incomplete examples to be rejected when tested as full solutions. The second command deliberately damages in-memory copies of coefficients, orbit data, test vectors, symmetry generators and columns. It requires each indicated failure.
+
+## Checking a proposed encoder
+
+```sh
+python3 -I -B candidate.py matrix.json
+```
+
+The input is a JSON array of 128 rows. Each row contains three pairs of integers `[real,imaginary]`. Normalize each nonzero column by its own positive Euclidean norm. This format covers Gaussian-integer numerators, including rational real and imaginary parts after clearing denominators separately per column. It imposes no restriction on candidates in the theorems. A different algebraic number field would need corresponding exact arithmetic.
+
+The leftmost printed Pauli acts on bit zero of a row index. The checker rejects zero or nonorthogonal columns, applies each local operator to pairs of rows and tests the 210 compressed matrices by integer cross multiplication. It exits unsuccessfully if any compression fails. Failure matrices are unnormalized numerators. Without an input it tests a complex rephasing and rescaling of a two-column Steane encoder and the two incomplete three-column sign tables.
+
+[one.txt](one.txt) and [two.txt](two.txt) each contain 128 rows of three signs, with normalization by √128 understood. Each fails one test. [one_short.py](one_short.py) uses a second implementation based on the bit masks and phase of the Pauli action. Both commands below are **expected to fail**.
+
+```sh
+python3 -I -B one_short.py --require-full one
+python3 -I -B one_short.py --require-full two
+```
+
+## What each calculation covers
+
+| Check | Inputs | Exact calculation |
+| --- | --- | --- |
+| [check.py](check.py) | graph.json | Split and total enumerator rows, coverage of 1,044 graph classes and four exterior-square identities |
+| [subspace.py](subspace.py) | subspace.json, graph.json | Graph label loops, coverage of all 508 lines, 5,404 records eliminating the possible minors |
+| [three.py](three.py) | three.json | Nine rational inequalities from 162 positive forms and the three-copy equations |
+| [pair.py](pair.py) | pair.json, triple.json | Bounds on a fixed pair and a fixed triple in the pure case |
+| [supports.py](supports.py) | threebody.json, defect3.json, defect4.json | All triples, pure exact four-site supports, higher-weight split identities and the two recovery probability estimates |
+| [triangle.py](triangle.py) | triangle.json | Contradiction for simultaneous absence of opposite outcomes on three sites |
+| [parity.py](parity.py) | parity.json | Exclusion of a common weight-four Pauli eigenvalue |
+| [stabilizers.py](stabilizers.py) | fixed0.json, fixed1.json, fixed2.json, fixed4.json | Six possible pairs of checks, with integer three-copy certificates for four cases. The other two have a rank argument in the paper |
+| [product.py](product.py) | Generated supports | Exact affine ranks and deletion of degree-two indicators in the pointwise symmetry calculation |
+| [gates.py](gates.py) | Generated spectra | Error-image counts, signed moment minima and repeated-eigenvalue rank restrictions |
+| [pure.py](pure.py) | Three embedded probes | Pure weights, strict lower bound and channel action rows |
+| [degree6.py](degree6.py) | Four parameters and the pure equations | Rational degree-six functional, all 60 positivity matrices and the spin weights |
+| [degree8.py](degree8.py) | moments8.json | All 7,890 low-support identities on the sorted words, alternating trace, 64 weight products, raw transpose symmetry and 918 positivity matrices |
+| [relaxed.py](relaxed.py) | Generated rows | Dimension identity at sizes 3, 4 and 5 |
+| [one_short.py](one_short.py) | one.txt, two.txt | Direct compression of both sign tables and their four-column extensions |
+| [candidate.py](candidate.py) | Optional JSON | Independent Gaussian-integer matrix checker and controls |
+
+In the paper, the derivations establish which equations and positive forms may be used. The checkers reconstruct them, verify cancellations exactly or retain explicit bounds on the remaining coefficients. A numerical infeasibility report never serves as a certificate. The calculation for a restricted family assumes a common vector or a symmetry only in that family.
+
+## Source archive and PDF
+
+```sh
+python3 -I -B paper.py --replay
+python3 -I -B paper.py --match
+```
+
+These commands additionally need pdfLaTeX, AMS packages, Latin Modern, microtype and hyperref. The first checks archive membership and contents, builds the extracted sources with shell escape disabled and runs the bundled mathematical checks. The second also requires identical PDF bytes and thus a matching TeX environment. To deliberately regenerate both files use `paper.py --write --replay`. The archive includes the manuscript and the mathematical verification suite in `anc/`. The packaging script, development mutation tests, Lean sources and numerical search stay in the repository.

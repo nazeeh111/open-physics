@@ -25,7 +25,7 @@ The listed result folders are defaults for new work. Existing folders containing
 | [P11](#p11) | Strong Holevo additivity for qutrit-to-qubit channels | `problems/qutrit-qubit-holevo-additivity` |
 | [P12](#p12) | Yang–Mills existence and mass gap | `problems/yang-mills-existence-mass-gap` |
 | [P13](#p13) | Two-qutrit isoentangled mutually unbiased bases | — |
-| [P14](#p14) | Seven-qubit code for one logical qutrit | — |
+| [P14](#p14) | Seven-qubit code for one logical qutrit | [`problems/seven-qubit-qutrit`](problems/seven-qubit-qutrit/README.md) |
 | [P15](#p15) | Bell Threshold — two-qubit Werner locality at 69.2% | — |
 | [P17](#p17) | Exact two-copy value of the quantum cloning game | [`problems/two-copy-cloning`](problems/two-copy-cloning/README.md) |
 
@@ -379,6 +379,8 @@ V^\dagger V=I_3,\qquad V^\dagger E V=c_E I_3
 Weight counts nonidentity factors. There are $7\cdot3+\binom{7}{2}3^2=210$ phase-free tests. Together with the identity condition, these tests cover all products of single-qubit errors up to phase. The scalar may depend on $E$ and need not vanish.
 
 **Bounds checked 11 December 2026.** [Steane’s code](https://arxiv.org/abs/quant-ph/9601029) encodes two dimensions. [Anglès Munné and Huber, Table 1](https://arxiv.org/abs/2603.19901) give $2\le K_{\max}(7,3)\le3$, where $K_{\max}$ is the largest possible dimension. [Chuang et al., Corollary 3](https://arxiv.org/abs/0803.3232) exclude dimension three for codeword-stabilized codes. [Cao et al., §5.1](https://arxiv.org/abs/2204.03560v3) report an unsuccessful variational search. The [QIQCOP entry and references](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) leave the unrestricted case undecided.
+
+**Open with partial results, 16 December 2026.** The [paper](problems/seven-qubit-qutrit/paper/qutrit.pdf) excludes a singular error Gram matrix and even a single codeword in a locally rotated two-dimensional stabilizer subspace. Losing any three qubits would prevent perfect recovery. Removing any one Pauli test gives a sharp maximum dimension of four. A rational moment construction rules out sum-of-squares refutations through degree eight in the original amplitudes. The pure case and the case of nonzero low-weight expectations both remain unresolved. See [proofs and certificates](problems/seven-qubit-qutrit/README.md), [formal coverage](problems/seven-qubit-qutrit/lean/README.md) and [prior work](problems/seven-qubit-qutrit/PRIOR.md).
 
 **Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
 

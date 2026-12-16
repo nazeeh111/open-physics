@@ -1,0 +1,22 @@
+# Matching this question to the literature
+
+The target is [QIQCOP op_4765bc6f2ac91d46](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/), “Existence of a ((7,3,3)) qubit code”. Here 3 is the complex dimension of the protected space. The question allows arbitrary amplitudes and requires unassisted correction of every single-qubit error. Searches used the statement and the external identifier as well as the title, since the numbering differs between lists.
+
+## What was already known
+
+| Evidence | What it establishes |
+| --- | --- |
+| [Steane](https://arxiv.org/abs/quant-ph/9601029) | Two dimensions are attainable. The exact two-column control in [candidate.py](checks/candidate.py) independently checks this lower bound. |
+| [Chuang, Cross, Smith, Smolin and Zeng](https://arxiv.org/pdf/0803.3232), Theorem 7 and Corollary 3 | The codeword-stabilized family cannot realize these parameters. Their extension theorem concerns codes with a full CWS description. |
+| [Cao, Zhang, Wu, Grassl and Zeng](https://arxiv.org/pdf/2204.03560v3), Section 5.1 | A variational search, including 20,000 initializations, found no code. Nonconvergence does not imply infeasibility. |
+| [Anglès Munné, Nemec and Huber](https://arxiv.org/abs/2408.10323) and [Anglès Munné and Huber](https://arxiv.org/pdf/2603.19901), Table 1 | The published semidefinite bounds still leave the maximum at two or three for seven qubits and distance three. |
+| [Du, Zhang, Poon and Zeng](https://arxiv.org/abs/2410.07983) | Knill–Laflamme coefficients and rank degeneracy, including seven-qubit codes of dimension two. |
+| [Zhang, Wu, Huang and Zeng](https://arxiv.org/abs/2504.20847) and [He, Zhang, Huang and Zeng](https://arxiv.org/abs/2610.29955) | Subset sums and finite search for transversal symmetries. The six-qubit classification has different parameters. See also the [lattice and angle bounds of Ehara and Haruna](https://arxiv.org/abs/2612.16341). |
+
+The argument in [the paper](paper/qutrit.pdf) uses the [Knill–Laflamme criterion](https://arxiv.org/abs/quant-ph/9604034), [quantum MacWilliams identities](https://arxiv.org/abs/quant-ph/9610040), [shadow enumerators](https://arxiv.org/abs/quant-ph/9611001) and the [graph-state description of local Clifford operations](https://arxiv.org/abs/quant-ph/0308151). Closely related uses of several copies include [Lewis on pure-state marginal bounds](https://arxiv.org/abs/2611.05757) and [Xiang on odd-length distance-two codes](https://doi.org/10.5281/zenodo.25102013). The different distances, logical dimensions and hypotheses matter here.
+
+## Status check
+
+The December 2026 check covered the QIQCOP entry, arXiv and indexed public proof discussions, GitHub results and the public branches of [open-physics](https://github.com/nazeeh111/open-physics/branches). The matching repository target is [P14, Seven-qubit code for one logical qutrit](../../RESEARCH_PLAN.md). The [public Shoal problem](https://shoal.club/shoal/qubit-code-7-3-3) described the same mathematical target and had no passing solution listed at inspection. No independent construction or unrestricted nonexistence proof was located. A literature search cannot rule out an unindexed or unpublished result.
+
+This work leaves the two-versus-three alternative open. The new restrictions in the accompanying manuscript address degeneracy, intersections with stabilizer subspaces, local measurements and transversal symmetries. The one-test deletion theorem solves a precisely stated relaxation.

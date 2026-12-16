@@ -14,6 +14,10 @@ The Yang–Mills investigation relates the full physical threshold to the energy
 
 [P12 · Statement](RESEARCH_PLAN.md#p12) · [Read the investigation](problems/yang-mills-existence-mass-gap/README.md) · [Research plan and target index](RESEARCH_PLAN.md) · [Browse the papers](https://nazeeh111.github.io/)
 
+The [seven-qubit qutrit problem](problems/seven-qubit-qutrit/README.md) remains open. With all 210 Pauli tests the maximum protected dimension is two or three. Omit any one test and the maximum is four. A three-dimensional solution of the full problem would have 66 linearly independent error images and could share no nonzero vector with a locally rotated two-dimensional stabilizer subspace.
+
+[P14 · Statement](RESEARCH_PLAN.md#p14) · [Paper](problems/seven-qubit-qutrit/paper/qutrit.pdf) · [Exact checks](problems/seven-qubit-qutrit/checks/README.md) · [Lean 4 coverage](problems/seven-qubit-qutrit/lean/README.md) · [LaTeX and certificates](problems/seven-qubit-qutrit/paper/arxiv/qutrit.tar.gz)
+
 ## Research queue
 
 - [P2 · Complementary correlations for a qubit and qutrit](RESEARCH_PLAN.md#p2)
@@ -25,7 +29,6 @@ The Yang–Mills investigation relates the full physical threshold to the energy
 - [P10 · Quantum capacity of the symmetric platypus channel](RESEARCH_PLAN.md#p10)
 - [P11 · Strong Holevo additivity for qutrit-to-qubit channels](RESEARCH_PLAN.md#p11)
 - [P13 · Two-qutrit isoentangled mutually unbiased bases](RESEARCH_PLAN.md#p13)
-- [P14 · Seven-qubit code for one logical qutrit](RESEARCH_PLAN.md#p14)
 - [P15 · Bell Threshold — two-qubit Werner locality at 69.2%](RESEARCH_PLAN.md#p15)
 
 ## External proof review
@@ -42,6 +45,7 @@ The public arguments below cover the stated questions. The links distinguish the
 ## What is here
 
 - `problems/battery-locality/` holds the square-root commutator theorem and its verification material.
+- `problems/seven-qubit-qutrit/` holds the necessary conditions, sharp deletion theorem, exact certificates and formal proofs.
 - `problems/two-copy-cloning/` holds the unrestricted bounds, restricted optima, strategies and formal checks.
 - `problems/yang-mills-existence-mass-gap/` holds the manuscripts, numerical checks and Lean scope for the Yang–Mills investigation.
 - `RESEARCH_PLAN.md` records the target index and the status of each investigation.

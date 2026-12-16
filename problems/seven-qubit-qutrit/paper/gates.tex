@@ -1,0 +1,153 @@
+\section{Orders of transversal gates}\label{sec:gates}
+
+A transversal gate here is a product of seven single-qubit
+unitaries preserving the code as a set. We consider its order on
+the full physical system modulo a common phase. Finiteness results
+for transversal logical actions go back to Eastin and Knill~\cite{EK}.
+For diagonal gates we use the subset-sum viewpoint of
+Zhang, Wu, Huang and Zeng~\cite{ZWHZ}. Related results include
+finite-order representatives and bounds for general code dimension
+in He, Zhang, Huang and Zeng~\cite[Theorem III.9]{HZHZ} and the
+lattice and angle bounds of Ehara and Haruna~\cite{EH}.
+Here the Gram and enumerator restrictions apply to the physical
+gate itself in any product basis.
+
+\begin{theorem}\label{thm:gates}
+Every transversal gate of a complex $((7,3,3))_2$ code has
+projective order in $\{1,2,3,4,6\}$. The same list bounds the
+orders of the induced projective logical actions.
+\end{theorem}
+
+\begin{proof}
+The order is at most 32 by Theorem~\ref{thm:symmetry}. Any order
+outside the displayed list has a divisor $p$ which is a prime at
+least five or one of $8,9,12$. Taking a power, we can assume the
+order is $p$. Its logical action cannot be scalar, by the same
+theorem. Write $\omega=\exp(2\pi\mathrm i/p)$. In local eigenbases
+the gate is, up to phase,
+\[
+ |x\rangle\longmapsto \omega^{a\cdot x}|x\rangle,
+ \qquad 0\le a_1\le\cdots\le a_7\le\lfloor p/2\rfloor,\quad
+ \gcd(p,a_1,\ldots,a_7)=1 .
+\]
+Let $b$ list the three exponents of the eigenvalues on the code in
+increasing order, with repetitions, and write $k_c$ for the multiplicity
+of $c$ in $b$. The corresponding eigenspace of the code is supported on
+$B_c=\{x:a\cdot x=c\bmod p\}$. When $k_c>0$ this set must span
+$\mathbb R^7$ affinely.
+
+\smallskip\noindent
+\emph{Counting the error images.}
+Write $h_j$ for the number of occurrences of $j$ in the multiset
+consisting of eight zeros and the fourteen residues $\pm a_i$.
+Then for every $j$ we require
+\begin{equation}\label{eq:bands}
+             |B_j|\ge\sum_c k_c h_{j-c}.
+\end{equation}
+Indeed take the identity, the seven $Z$'s and the fourteen
+single-site raising and lowering matrices. This invertible change
+of basis on errors preserves independence of all 66 images by
+Theorem~\ref{thm:gram}. Each image has a definite exponent, giving
+\eqref{eq:bands}.
+
+\smallskip\noindent
+\emph{A reduction for primes $p\ge7$.}
+We may exclude three distinct exponents for these primes.
+For each invertible power take the least nonnegative magnitudes of
+its seven coefficients, after complementing bits. The average of
+their sum over all powers is at most $7(p+1)/4$, since each nonzero
+coefficient contributes $(p+1)/4$ on average. Some sum is less than
+$2p$. This is immediate for $p>7$. For $p=7$, equality for every
+power would require all seven coefficients to be nonzero and
+the counts of magnitudes $1,2,3$ to have equal scalar product
+with $(1,2,3)$ and its two cyclic shifts (use the powers $1,2,3$).
+The three counts would be equal, which is impossible.
+
+Use such a power and set $W=a\cdot x$ as an ordinary integer.
+The distributions of $W$ for the three eigenvectors have common
+mean $\mu$ and second moment $\nu$ by detection. In exponent $c$
+the only possible values are $c,c+p$. Thus
+\[
+              \nu-(2c+p)\mu+c(c+p)=0 .
+\]
+This quadratic equation has at most two roots. Invertible powering
+and complementing bits preserve the number of distinct exponents,
+which proves the reduction.
+
+\smallskip\noindent
+\emph{A signed moment test.}
+For each $c$ with $k_c>0$, let $p_c$ be the mean of the
+measurement distributions of an orthonormal basis of the corresponding
+code eigenspace. Let $\chi_S(x)=(-1)^{\sum_{i\in S}x_i}$ for subsets
+$S$ of the seven sites. Impose
+\begin{equation}\label{eq:signed}
+ \sum_{x\in B_c}p_c(x)=1,\qquad
+ \sum_{x\in B_c}p_c(x)\chi_S(x)
+ \quad\text{independent of }c\quad (|S|\le2).
+\end{equation}
+The quantities
+\[
+ u_S=\frac13\sum_c k_c\sum_{x\in B_c}p_c(x)\chi_S(x)
+\]
+are expectations of diagonal Paulis for $\rho$. The simplex
+identity~\eqref{eq:simplex} therefore implies
+\begin{equation}\label{eq:gatebound}
+              5\sum_{|S|=1}u_S^2+\sum_{|S|=2}u_S^2
+                +3\sum_{|S|=3}u_S^2\le1.
+\end{equation}
+We even allow signed real entries for $p_c$. Inconsistent linear
+equations or a minimum exceeding one exclude the proposed spectrum.
+
+For a repeated exponent, we have one further test. Delete points
+whose singleton indicators on $B_c$ are in the degree-two row span,
+as in the proof of Theorem~\ref{thm:symmetry}, using only the
+$k_c$-dimensional eigenspace. Each remaining $B_c$ must still have
+affine rank eight in augmented coordinates, and contain at least
+$k_c h_0$ points because the zero-shift errors preserve the support
+restriction. Indeed the unused bits can be flipped freely, a symmetry
+of the singleton deletion. Also every pair of sites must take each
+of its four values on at least $k_c$ points, since the corresponding
+compression is positive definite by Theorem~\ref{thm:local}.
+
+\smallskip\noindent
+\emph{Enumeration.}
+The verifier \texttt{gates.py} uses the lexicographically least
+$(a,b)$ under invertible powers, bit complements and permutations.
+For each unit $z$ modulo $p$ it computes $w_i=za_i\bmod p$ in
+$[0,p-1]$, replaces $w_i>p/2$ by $p-w_i$ and sorts the coefficients.
+Subtract $\sum_{w_i>p/2}w_i$ from every entry of $zb$ modulo $p$
+and sort. If $p/2$ occurs, allow a further common shift by $p/2$
+from an optional complement. These are exactly the choices needed
+to reach the prescribed range after powering. For $p\ne12$ some
+coefficient is a unit, since $p$ is a prime power, so the least
+positive coefficient in the representative can be taken to be one.
+
+After the affine, counting and distinct-exponent tests the following
+cases remain. The third column counts inconsistent systems
+\eqref{eq:signed}, the fourth counts exclusions by
+\eqref{eq:gatebound}, and the fifth counts failures of the additional
+rank test. The last column gives the smallest minimum in the fourth
+column, over all cases counted there.
+\begin{center}
+\begin{tabular}{r r r r r r}
+\hline
+$p$ & Cases & Inconsistent & Moment & Rank & Minimum\\
+\hline
+5  & 57  & 23  & 28 & 6 & $271/225$\\
+7  & 43  & 13  & 27 & 3 & $2459/2394$\\
+8  & 151 & 133 & 18 & 0 & $119/96$\\
+9  & 94  & 94  & 0 & 0 & ---\\
+12 & 64  & 64  & 0 & 0 & ---\\
+\hline
+\end{tabular}
+\end{center}
+The primes from 11 to 31 leave no cases. For each consistent system
+one may take any rational particular solution and a rational basis
+of the homogeneous solutions. Apply the map to the $u_S$ to all
+these vectors. Subtract the squared length of the projection of
+the particular image onto the span of the homogeneous images from
+its squared length, in the weighted inner product of
+\eqref{eq:gatebound}. The verifier uses integer elimination and
+orthogonalization with rational squared lengths. This proves the
+exclusion in all cases. The logical order divides the physical order.
+\end{proof}

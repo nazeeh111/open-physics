@@ -1,0 +1,89 @@
+\section{Products of single-qubit unitaries}\label{sec:symmetry}
+We now remove the assumption that the symmetries are Pauli operators.
+Take product unitaries modulo overall phase. The pointwise stabilizer
+consists of those acting as a common scalar on the whole code.
+A unitary preserving the code as a set may act nontrivially on the
+logical space.
+
+\begin{theorem}\label{thm:symmetry}
+The pointwise stabilizer among product unitaries has order at most
+two. Its only possible nonidentity element is locally conjugate to
+a Pauli of weight at least five. More generally, each product unitary
+preserving the code as a set has projective order at most 32.
+\end{theorem}
+
+\begin{proof}
+Diagonalize each factor separately and discard scalar phases. The
+resulting product has eigenvalue
+$\exp(2\pi\mathrm i\sum_{j=1}^7 x_j\theta_j)$ on a binary string $x$.
+If it preserves the code, take a normalized eigenvector $v$ within
+the code. Its support spans $\mathbb R^7$ affinely. Otherwise a
+nonzero affine function vanishing there would give a nontrivial
+combination of $I,Z_1,\ldots,Z_7$ annihilating $v$, contrary to
+Theorem~\ref{thm:gram}.
+
+Take differences of eight affinely independent support points from
+one of them to form an invertible seven-by-seven integer matrix $M$.
+Then $M\theta$ is integral, hence the projective order divides
+$|\det M|$. Complementing coordinates makes the chosen origin the
+zero word, changing only column signs in $M$. The resulting entries
+are zero or one. Bordering the matrix with a first column and first
+row of ones, with the lower right block replaced by $1-2M_{ij}$
+entrywise, gives a sign matrix of absolute determinant $2^7|\det M|$.
+Hadamard's inequality gives $|\det M|\le 8^4/2^7=32$.
+
+Now suppose the product acts by a common phase. If its projective
+order exceeds two, a power has order $p$ where $p=4$ or $p$ is
+an odd prime at most 31. After complementing bits and permuting
+sites, the support of the entire code lies in
+\[
+ B=\left\{x\in\{0,1\}^7:\ \sum_{i=1}^r a_i x_i\equiv c\pmod p\right\},
+ \quad 1=a_1\le\cdots\le a_r\le \lfloor p/2\rfloor .
+\]
+For prime $p$, raising to an invertible power first makes some
+nonzero coefficient one. For order four there must be an odd
+coefficient and all odd coefficients can be made one. Their count
+is at least five since squaring gives a Pauli check.
+
+We give the complete finite support test.
+\begin{enumerate}
+\item Put $u=7-r$. The identity, the seven $Z$'s and both other
+axes on each unused site preserve $B$. Their images of the three
+columns are independent, so $|B|\ge 3(8+2u)$. If $u\ge2$, using
+all 16 Paulis on two unused sites also gives $|B|\ge48$ by
+Theorem~\ref{thm:local}. Reject a set failing these bounds or the
+affine span condition.
+\item Evaluate all square-free monomials of degree at most two on
+$B$. The diagonal operator for any linear combination of them is
+detected. If the indicator of one or two points of $B$ belongs to
+the row span of the evaluation matrix over $\mathbb Q$, the diagonal
+projection onto those points therefore has scalar compression to
+the code. Its rank is below three, forcing zero compression.
+Positivity makes every selected row of $V$ zero. Delete all such
+points at once. Repeat the first size bound, the affine span test
+and the deletion step on the remaining set until no more deletions
+are possible. The first size bound still applies: membership in the
+initial set is independent of all unused bits, and simultaneous
+deletion preserves this property since bit flips preserve degree.
+\end{enumerate}
+For the second step, reduce each coordinate vector modulo the row
+span. A zero remainder identifies a singleton and opposite remainders
+identify a pair. Thus the check uses rational row operations only.
+The file \texttt{product.py} checks every coefficient list described
+above and every residue. The counts after the initial size bounds
+are 12 for $p=3$, 19 for $p=4$, 41 for $p=5$, and 27 for each of
+the eight remaining primes. All fail a size or affine span test,
+possibly after deletion.
+
+Consequently every nonidentity element of the pointwise stabilizer
+has projective order two. Such a group is abelian, since
+$(gh)^{-1}=h^{-1}g^{-1}$. Locally a projective involution is the
+identity or a Pauli along some real unit axis. If two product
+unitaries commute up to phase, their factors at each site commute
+up to phase, by uniqueness of nonzero simple tensors up to
+rescaling. Two Pauli axes with this property are parallel or
+orthogonal, by the Pauli multiplication rule. A single choice of
+local bases would therefore turn any two distinct nonidentity elements
+into two distinct Pauli checks. Theorem~\ref{thm:fixed} excludes this,
+and Theorem~\ref{thm:parity} gives the weight assertion.
+\end{proof}

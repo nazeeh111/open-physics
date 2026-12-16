@@ -1,0 +1,89 @@
+\section{A common Pauli of weight four}\label{sec:parity}
+
+A Pauli can preserve a subspace without acting as a scalar on it.
+The following theorem concerns a common eigenspace.
+
+\begin{theorem}\label{thm:parity}
+If a nonidentity Pauli fixes the entire code up to a common phase,
+it has weight at least five. The same holds after any local unitary
+change of basis.
+\end{theorem}
+\begin{proof}
+Local basis changes preserve detection by linearity on each support.
+Lemma~\ref{lem:incident} treats weights one and two, and
+\eqref{eq:simplex} gives $A_3\le1/3$, ruling out weight three.
+Assume a weight-four Pauli acts as a scalar. Choose coordinates in which
+it is $T=Z_1Z_2Z_3Z_4$ on the first four sites. Its eigenvalue on the
+code is some $\theta\in\{1,-1\}$. We give a three-copy contradiction
+which permits a different sign in each image of the code.
+
+On these four sites restrict the local Clifford average to operations
+preserving the $Z$ axis up to sign. Permute the first four and last
+three sites separately. Use all local Cliffords on the last three
+sites and the same global spin reversal as before. Every image still
+has definite $T$ parity, so the following reductions are valid for
+products taken within a single image.
+\begin{enumerate}
+\item At a marked site record $(p,q,p+q)$ with $I$ encoded by 0,
+$X,Y$ by 1 and $Z$ by 2. The ten possible triples, in lexicographic
+order, are indexed by $0,\ldots,9$. At the remaining sites use 0 for
+$I$ and 1 for all other axes, giving five triples in lexicographic
+order. This particular file uses lexicographic indices on both sides.
+The phase in $m(p,q)$ cancels all axis signs, so the stated group
+is sufficient to identify all patterns with the same labels.
+\item A moment vanishes for an odd total number of sites on which all
+three components are nonidentity. It also vanishes if any of the three
+factors has an odd count of marked entries 1, since that factor
+anticommutes with $T$.
+\item On surviving terms, multiply any two of the three factors by
+$T$, interchanging 0 and 2 in the corresponding two positions at
+every marked site. The moment is unchanged. Indeed each of the two
+commuting factors acquires $\theta$ in its expectation, and the
+product of the three operators is unchanged. The product phase is
+already included in the moment. Combine also by site and copy
+permutations as above.
+\end{enumerate}
+There are 302 remaining formal variables before imposing
+\eqref{eq:fourier}. We specify the integer test vectors used in
+\texttt{parity.json} to permit direct reproduction.
+
+For the first four sites use the ordered local list
+$(|001\rangle,|010\rangle,|100\rangle)$, and for the last three
+use $(f_0,f_1)$ from Section~\ref{sec:cert}. For either list
+$(e_0,\ldots,e_{d-1})$ of length $d$ on $n$ sites, a nonincreasing
+tuple $\lambda=(\lambda_1,\ldots,\lambda_d)$ of nonnegative integers
+with $\sum_i\lambda_i\le n$ specifies the following list of test
+vectors, allowing redundant entries.
+\begin{itemize}
+\item Put $a=\lambda_1-\lambda_2$, $c=\lambda_d$ and set
+$b=\lambda_2-\lambda_3$ for $d=3$, $b=0$ for $d=2$.
+Take an ordered pair of weakly increasing words of lengths $a,b$
+over $0,\ldots,d-1$. For the first word take the sum of tensor
+products of $e_j$ over all distinct arrangements of that word.
+\item For the second word use the same sum of products but replace
+each letter $j$ by
+$e_{j+1}\otimes e_{j+2}-e_{j+2}\otimes e_{j+1}$, with indices
+modulo three.
+\item Tensor the two sums with $c$ copies of
+$\sum_{\pi}\operatorname{sgn}(\pi)
+ e_{\pi(0)}\otimes\cdots\otimes e_{\pi(d-1)}$, the sum over
+permutations of $d$ letters. Fill unused sites with $|000\rangle$.
+An empty product contributes one.
+\end{itemize}
+Order the word pairs lexicographically, take products of the two
+groups of vectors, and let the last group vary fastest.
+Each test label gives a type in \eqref{eq:pos} and the two tuples
+of lengths three and two. Use the integer vector of coefficients
+in the indicated list. Evaluate the quadratic form multiplied by
+$128^3$ to clear Pauli denominators. A label \texttt{sq} instead
+specifies a square moment by its word.
+
+The file gives 112 such tests with positive integer weights and
+190 signed multiples of the right side minus the left side of
+\eqref{eq:fourier}. The integer expansion in \texttt{parity.py}
+combines the terms by the three reductions above. The coefficient
+of the unit moment is $-99999999766313275006$ and the sum of the
+absolute values of all other coefficients is $3569947667919641$.
+Since $|m(p,q)|\le1$, the resulting linear form is strictly negative,
+whereas its construction makes it nonnegative.
+\end{proof}

@@ -1,0 +1,40 @@
+# Lean 4 coverage
+
+Use Lean and mathlib 4.19.0 with the checked-in manifest. From this directory run
+
+```sh
+lake exe cache get
+lake build Q733
+lake env lean -DwarningAsError=true Acceptance.lean
+```
+
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 32 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+
+## From complex columns to spin reversal
+
+[Pauli](Q733/Pauli.lean) uses seven binary digits for a basis vector, and two such strings for a Pauli label. The operator `W (a,b)` acts by a sign followed by a binary translation. It is the real representative \(X^a Z^b\). Multiplication by \(i^{|a\cap b|}\) gives the Hermitian representative, which has the same scalar-compression test up to the corresponding phase. The file proves the multiplication, conjugation and Fourier inversion formulas on the full matrix space.
+
+[Harmonic](Q733/Harmonic.lean) proves the ordered two-site eigenvalue sum, the parity rule for spin reversal, and the three cases of `eigen_eval`. In [Transfer](Q733/Transfer.lean), `spectrum` applies the calculation to arbitrary operators. Summing over both orders of a pair gives twice the channel in the paper. The eigenvalues of the spin-summed map are 768 at the identity, 256 at weight two and zero elsewhere.
+
+[Code](Q733/Code.lean) takes three orthonormal complex columns and scalar compressions of the weight-two Paulis. From these hypotheses alone, `spin_pairing` proves the vanishing weighted pairing with the spin-reversed code. If the weight-two scalar values are zero, `pure_orthogonal` proves that every column is orthogonal to every spin-reversed column. The choice of phase for spin reversal leaves these zero pairings unchanged. Neither result requires weight-one assumptions.
+
+## Full dimension bounds and every one-test deletion
+
+The following results use rectangular complex matrices on the seven-qubit space. They have no enumerator or spectral assumptions.
+
+- [Labels](Q733/Labels.lean) and [Support](Q733/Support.lean) enumerate the one-site and two-site operators and recover their representations from their weights.
+- [Weights](Q733/Weights.lean) computes the eigenvalues of the weighted conjugation map. [Physical](Q733/Physical.lean) proves the trace, compression and positivity identities. [Bound](Q733/Bound.lean) proves `all_tests` and `all_but_one`, bounding the dimension by three and four respectively. `weight_two_tight` forces zero trace and squared Frobenius norm four for a two-site exception at dimension four.
+- [Graph](Q733/Graph.lean) evaluates the compression of any Pauli on a graph basis. [Examples](Q733/Examples.lean) uses this formula and a binary syndrome to prove the isometry and every retained test for two explicit four-column examples. The scale is \((1+\mathrm i)/16\), the same normalization as \(1/\sqrt{128}\) up to phase.
+- [Rename](Q733/Rename.lean) and [Rotate](Q733/Rotate.lean) prove covariance under site permutations and changes of Pauli axis. [Deletion](Q733/Deletion.lean) proves `maximum_after_deletion` for every label of weight one or two, including existence of four columns that fail exactly that test.
+- [Lower](Q733/Lower.lean) provides three columns for each reduced list, an explicit two-column code for the full list and `two_or_three` for the full maximum. The stronger result in [Triple](Q733/Triple.lean) proves that a three-column subframe can be chosen to fail exactly the deleted test. If every three-column section through the first column passed it, the entire four-column matrix would too.
+
+## Conditional parts of the proof
+
+| File | Formal conclusion | Inputs left to the paper and the exact checkers |
+| --- | --- | --- |
+| [Split](Q733/Split.lean) | The split enumerator identity and the incident bound | Identification of the physical masses with the transform rows, nonnegativity and detection |
+| [Exterior](Q733/Exterior.lean) | A nonzero alternating matrix from two orthonormal columns and a contradiction given an exterior-square certificate | Graph reduction, coefficient identities and the superposition cases |
+| [Spectral](Q733/Spectral.lean) | The projection estimate and finite-sum spectral contradiction from the listed moment and eigenvector bounds | Physical spectral decomposition, real-direction construction and the rational three-copy tests |
+| [Relaxed](Q733/Relaxed.lean) | The enumerator balance for general dimension, exclusion at dimension at least five and equality conditions at four | Enumerator hypotheses for this alternative calculation. The direct physical proof above discharges the bound independently |
+
+The auxiliary `bloch_forces` lemma proves a scalar fact about the three Bloch coordinates. The two-dimensional stabilizer calculation uses the separate integer verifier [subspace.py](../checks/subspace.py). The graph enumerations, moment certificates and example matrices are verified by [the Python suite](../checks/run.py). This is a partial formalization. It gives no decision on the existence question.

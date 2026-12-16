@@ -1,0 +1,80 @@
+\section{What changes when one test is removed}\label{sec:relaxed}
+
+A solution of a reduced list need not detect the missing Pauli. In
+fact the optimal dimension for each such reduced problem is the same.
+
+\begin{theorem}\label{thm:delete}
+For each of the 210 Pauli strings $E$, the largest dimension of a
+subspace detecting the other 209 strings is four. Each reduced list
+also has a three-dimensional solution with nonscalar compression of
+$E$.
+\end{theorem}
+
+\begin{proof}
+For the upper bound, use the definitions of Section~\ref{sec:word}
+with dimension $K$ in place of three throughout, so $\rho=P/K$.
+The coefficient of the input weight $j$ in $128 B_i$ is now
+$K K_7(i,j)$. Substitution through output weight two gives
+\begin{align}
+ 2(5D_0+2D_1+D_2)
+ &= (3K-10)A_0+(3K-4)A_1+(K-2)A_2\notag\\
+ &\quad+K A_3+4(S_0+S_1).\label{eq:omit}
+\end{align}
+For example the coefficient identity follows by expanding
+$(1+3z)^{7-j}(1-z)^j$ through $z^2$ for $0\le j\le7$.
+A compression of a Hermitian Pauli is a contraction, so
+$0\le d(E)\le b(E)\le1$. Since $D_0=0$ and only one test can fail,
+the left side of~\eqref{eq:omit} is at most four. The right side is at
+least five if $K\ge5$. In particular this proof places no restriction
+on degeneracy or the form of a candidate.
+
+For the lower bound use the graph basis of Section~\ref{sec:word}.
+We index sites by $0,\ldots,6$ from left to right. In both cases take
+the ordered columns
+\[
+     |G_0\rangle,\quad |G_b\rangle,\quad
+     |G_c\rangle,\quad |G_{b+c}\rangle ,
+\]
+where addition of labels is bitwise exclusive or. The following lists
+specify all edges, with $ij$ denoting the unordered pair $\{i,j\}$.
+\begin{center}
+\begin{tabular}{c l r r}
+\hline
+Omitted test & Edges & $b$ & $c$\\
+\hline
+$X_6$     & $12,03,23,04,14,05$    & 71 & 88\\
+$X_1 X_2$ & $05,25,23,34,14,16,06$ & 55 & 79\\
+\hline
+\end{tabular}
+\end{center}
+For $X_6$ the only nonzero compressions among the 210 are
+$Z_0 X_5\mapsto I_4$ and $X_6\mapsto\operatorname{diag}(1,-1,-1,1)$.
+For $X_1 X_2$ the only nonzero compression is that of $X_1 X_2$ itself,
+the permutation matrix reversing the column order.
+These statements can be verified by the shift and sign rule above,
+or directly using the following integer sum. Write $W$ for the sign
+matrix before normalization and express the Hermitian Pauli as
+$\mathrm i^{|t\cap z|}X^t Z^z$, identifying bit strings with their
+supports. Its compression has entries
+\[
+ \frac{\mathrm i^{|t\cap z|}}{128}
+ \sum_{x=0}^{127}(-1)^{z\cdot x} W_{x+t,i}W_{x,j}.
+\]
+The supplied \texttt{one\_short.py} evaluates this formula for the
+identity and all 210 tests on the four columns and on the first three.
+The two three-column matrices are recorded in \texttt{one.txt} and
+\texttt{two.txt}, respectively, with the factor $1/\sqrt{128}$
+understood. Both fail exactly the specified test.
+
+Qubit permutations and single-qubit Clifford operations take either
+exception to any desired Pauli of its weight, up to sign. They permute
+the entire list up to sign, which proves the result for all omissions.
+\end{proof}
+
+There is also a rigidity statement for a missing two-site test.
+When $K=4$ and only that test is omitted, equality must hold in
+\eqref{eq:omit}. Consequently $A_1=A_2=A_3=S_0=S_1=0$ and $d(E)=1$.
+Thus $E$ preserves the subspace and restricts to a traceless involution
+there. Its two eigenspaces both have dimension two. Every
+three-dimensional subspace meets both, so no choice of three columns
+inside such a four-dimensional example restores the last test.
