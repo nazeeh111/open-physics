@@ -4,6 +4,10 @@
 
 [Research index](research-index.md) · [Source audit](audit/sources.md) · [Verification record](audit/README.md) · [Lean coverage](lean/README.md) · [Contributions](audit/credits.md) · [Earlier investigation](earlier-investigation.md)
 
+## Citing the energy-density comparison
+
+The [review and citation record](ward-gap-review.md) concerns the pinned version of [From the energy density to the full vacuum gap](https://github.com/nazeeh111/open-physics/blob/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf). Under its hypotheses the energy-density edge lies between the full vacuum threshold and twice that threshold. Its [BibTeX entry](ward-gap-review.md#cite) identifies the reviewed version. The scope of later computational and agent checks is recorded separately in the [verification record](audit/README.md). The articles are unrefereed.
+
 ## Which theory and which spectrum?
 
 Use [one construction witness](audit/sources.md) throughout. The assessed October construction is an external input. Its formal target retains an extraction and a designated character of a vacuum decomposition. A periodic correlation can converge to the average of many phases. Statements about the selected character require a separate argument. None of the local Lean results verifies the upstream construction or the complete application of these estimates to it.
