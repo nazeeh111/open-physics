@@ -1,0 +1,91 @@
+# Earlier bounds and replay scope
+
+This record concerns the order-three **real** Grothendieck constant, with no restriction on the size of a finite rectangular matrix. The [question](https://qiqc-op.com/problem/op_f481af11654b3f28/) and [Acín, Gisin and Toner, Theorem 1](https://arxiv.org/abs/quant-ph/0606138) fix the physical scope. The PDF derives the equivalence, including the zero marginals, and gives the new comparisons. The calculations below explain the use of prior work.
+
+## What was compared
+
+| Source | Relevant statement | Check or use here |
+|---|---|---|
+| [Marseille Team Maths, version 2](https://hexagonmath.org/2612.01243v2) | Section 11.1 gives the tangent-field inequality and the bound $K_{\mathrm G}(3)\le1.4452157418528$. Propositions 12.1 and 13.1–13.2 address restricted kernels and settings. | Rebuilt all 220 odd-degree layers for the 92 profile pairs using the latitude archive. Compared the model, scalar test and moments separately. Used the second variation and absolute-value tests in two of the new proofs. |
+| [Pokutta, finite-order bounds](https://lemmata.iol.berlin/grothendieck-lower-bounds/) | $1.44434386422<K_{\mathrm G}(3)<1.445215237167$ at the [pinned revision](https://github.com/ZIB-IOL/lemmata/tree/b44b8f3a5aba458a114655fc99d8528e7c15720c/docs/grothendieck-lower-bounds). | The upper estimate uses the Marseille responses with a joint latitude law. The lower estimate uses 16 rotations. The same entry gives $1.44433356346$ with a finite matrix of order 810,000. Details of the two replays follow. |
+| [Singh, version 3](https://hexagonmath.org/2612.01714v3) | Theorem 1.7 gives the visibility bound $0.692388556$. | Compared the theorem, its direction and its normalization. The dyadic estimate is stronger. The new arguments do not depend on Singh's numerical constants. |
+| [Márton, Bene, Diviánszky and Vértesi](https://arxiv.org/abs/2611.22893) | Table 4 lists two trials in dimension three. | Checked the actual matrices, attained signs and two-sided vector bounds. See below. |
+
+These comparisons give the baseline for the improvements. The results are bounded by the sources and versions examined. They make no priority claim against unpublished work.
+
+## Reproducing the earlier estimates
+
+Download the [latitude archive](https://raw.githubusercontent.com/ZIB-IOL/lemmata/b44b8f3a5aba458a114655fc99d8528e7c15720c/docs/grothendieck-lower-bounds/certificate-k3-latitudes/verification.zip) and [dyadic archive](https://raw.githubusercontent.com/ZIB-IOL/lemmata/b44b8f3a5aba458a114655fc99d8528e7c15720c/docs/grothendieck-lower-bounds/certificate-k3-dyadic/verification.zip) from the pinned revision. The expected SHA-256 digests are
+
+```text
+a4ceb8d96c96c253c7b3a50cf4e604451a5624910d2ccd1751d2c7f530108974  latitudes.zip
+fefcddee164a2cbc33b49fa2b649d53f0a2943a6caf0543445da9a1749c8b292  dyadic.zip
+```
+
+Run `python3 checks/previous.py latitudes.zip dyadic.zip`. It validates both digests before reading the data and executes none of the upstream programs. The original authors' checks are separate. For those, extract each archive in its own directory and follow its README or REPLAY instructions. The full commands are `bash replay.sh full` under `KG3-Marseille` and `bash replay.sh 4 full` in the dyadic directory. The latter includes an expensive exhaustive search.
+
+### Latitude laws
+
+The complete upstream order-three recomputation passed, with `individual.json` matching `f564b9f1b9420641b70b27fe7484a0e1a917a2024f13f3d77d9b834a2bd0e886`. We also reproduced the two comparisons in the archive for the older fixed kernel and the coordinate score through degree 13. The latter bound, $1.44513429$, exceeds $250/173$.
+
+Our separate scalar calculation uses the archived interval table. It computes the squared character filter by integer convolution, then bounds the latitude averages with the Legendre recurrence. At $|x|\le1$ the recurrence contracts the seminorm $(u^2+v^2-2xuv)^{1/2}$ on consecutive values. A perturbation of one unit inserted in the second coordinate can therefore affect the value after $k$ further steps by at most $k+1$ units. Indeed, $|v-xu|$ is bounded by the seminorm, so the absolute value can grow by at most one per step. Summing the rounding errors gives the triangular bound in `previous.py`. For each profile the maximum unused multiplier is charged against its remaining energy. For the original and joint laws, respectively, the resulting lower visibility bounds rounded down to 20 places are
+
+$$
+0.69193821451045936445,\qquad 0.69193845614357965490.
+$$
+
+Separately, `previous.py` reconstructs the 184 response functions and compares the 20,240 cross-product centers obtained with the new integer evaluator to the earlier enclosures. All lay inside. This center comparison checks consistency. The full upstream recomputation and the scalar comparison use the enclosure endpoints.
+
+### Dyadic rotations
+
+Two conclusions from [Pokutta's dyadic proof](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/) enter the angular argument in the paper. They are the small first moment bound $0.691273$ and the cap bound $0.692350000006$, including the meridian error. The unrestricted **local** model, the restrictions on possible violating measurements, and the exclusions for restricted kernels and response families are independent of these searches.
+
+**Small first moment.** The code reads the 13 lag arrays as literals. `words.cpp` enumerates the first antipodal string up to simultaneous negation and, for paired polygons, every second string in Gray order. There is no pruning by rotation. For single strings $r\le22$, for paired strings $r\le13$, and each weight is bounded by $10^8$. Even summing $4r^2$ signed terms stays below $2^{38}$. The total polygon price, including the offset, is $441748986381/800800000000$.
+
+For a separate spectral calculation `circles.py` uses the generating function of the Legendre polynomials, expanded in the two factors with phases $\pm\theta$. With $d_j=\binom{2j}{j}/4^j$ this yields
+
+$$
+P_n(\cos\theta)=\sum_{j=0}^n d_jd_{n-j}\cos((n-2j)\theta).
+$$
+
+For odd $n\le3601$ we pair conjugates. The scale is $D=2^{120}$. The floor of $D\pi$ is bracketed by the alternating series for $16\arctan(1/5)-4\arctan(1/239)$ with 70 terms each. On the first quadrant the angle error costs at most one unit in the cosine. The first Taylor recurrence step uses the full scale. Thereafter the multiplier is at most $(\pi/2)^2/12<1/4$, so each floored term errs by less than two units at the approximated argument. The omitted series costs less than one unit after degree 100. Each $d_j$ is floored to one unit. The charge of 512 units per product thus covers all errors before addition with the absolute lag weights.
+
+For the infinite tail let $n=2m+1$ and $u=\sqrt{\sin\theta}\,P_n(\cos\theta)$. The Legendre equation gives
+
+$$
+u''+V u=0,\qquad V=(n+1/2)^2+1/(4\sin^2\theta).
+$$
+
+The derivative of $u^2+(u')^2/V$ is $-V'(u')^2/V^2\ge0$ up to $\pi/2$. At $\pi/2$ the energy is $n^2 d_m^2/V(\pi/2)\le d_m^2\le1/(3m+1)$. The last inequality follows by induction using $d_{m+1}/d_m=(2m+1)/(2m+2)$. Consequently at $\theta=j\pi/q$ with $0<2j<q$, using $\sin\theta\ge2j/q$,
+
+$$
+|P_n(\cos\theta)|^2\le\frac{q}{(3n-1)j}.
+$$
+
+The code uses this bound from $n=3603$ on and keeps the value at zero angle exact. The two spectral weights are nonnegative at every odd degree from 15 on. The remaining scalar subtraction in the dyadic proof gives an upper bound $0.691272088520184$ at the first moment cutoff $0.584$.
+
+**Meridian rows.** `meridian_rows.py` checks the header constants and all 142 rational phases. It uses the differentiated Legendre recurrence and the bracketed positive roots of $P_{70}$. Rotating the paired real coefficients with exact rational phases and enclosing the row residuals in equation (4) gives an absolute error sum at most $3.805308\times10^{-12}$. The sum of the 142 Euclidean row lengths is at most $3.081613994487504$.
+
+**Search coverage.** We retain the published cap theorem as a cited input. The following additional checks were run outside `previous.py` with the dyadic verification package.
+
+* The analytic checks passed and both regenerated grids matched the archived digests.
+* All 142 ordered lists reconstructed from the archive matched their recorded hashes. They contain 139,798,241 leaves with 2,711,727 distinct signings. In a fresh cycle-zero search the 56,306,183 internal nodes and 975,601 leaves gave the signing digest `e8bfe86e0d499446a7621b343d6c854913185dc0a19b7b2f7a0945d4aac300d6`.
+* Rescoring all 2,711,727 signings on the 173,056-column grid reproduced all 241,610 survivors. The file digest is `af8e144704d34868cb0012e768ee466bd2b82bbb0c905363183948b66ac9c57a`.
+* Checking the 24 archived last-stage inputs excluded every extension, with largest upper bound $11075114291147913<11077599088000000$.
+
+The local port used single-threaded Clang, a wall-clock replacement for OpenMP timing, and explicit integer types for compiler compatibility. List hashes verify the supplied outputs. They cannot establish that an omitted branch was infeasible. We have not regenerated all 13,503,880,119 internal nodes or all intermediate extension trees. The angular improvement and the finite witnesses therefore have a different replay scope from the self-contained local model.
+
+## Integer examples and other claims
+
+We compared [the two IBB files](https://github.com/istvanmarton/IBB/tree/2da2732ac90cfa9eb52eeaff92b349fedb9d3daa/Examples) to Table 4 of [arXiv:2611.22893](https://arxiv.org/abs/2611.22893). The 81-by-321 example is credited there to Sébastien Designolle. The sign values below are attained. The vector lower bounds use rational directions, and the upper bounds use positive semidefinite dual matrices. See `python3 checks/verify.py --only matrices`.
+
+| File | Attained sign score | Strict interval for the vector maximum |
+|---|---:|---:|
+| `M97.txt` | 1,392,129 | $(2000019.04670521,2000019.04670537)$ |
+| 81 by 321 | 320,975,385 | $(461802238.550103,461802238.550134)$ |
+
+In the order of the table the dual sums $\sum p_i+\sum q_j$ are $40000380934107260$ and $9236044771002664376$. Dividing by $2\cdot10^{10}$ gives the vector upper bounds before rounding. Dividing again by the respective attained sign values gives upper bounds strictly below $1.4366621532239$ and $1.4387465834807$, by more than $5.14\times10^{-14}$ and $5.95\times10^{-14}$ respectively.
+
+Thus neither integer file can witness the target, even if the supplied signs were suboptimal. The first interval excludes the score 2,000,072 reported in Table 4 for the 97-by-97 example. This is a discrepancy for that integer file. The distinct high-precision result of [Designolle, Vértesi and Pokutta](https://doi.org/10.1103/m5mn-c5dx) is unaffected.
+
+Theorem 4 of [Franchi Viceré](https://zenodo.org/records/19482800) claims a $\sqrt2$ plateau through square order 18. The [accompanying code](https://github.com/ChristianFranchi/Brahman/tree/4830cf58dd5c7e57ade9513c9bb9c3f0f9973bc1/Mathematics/Grothendieck-Defect) in `verify_plateau.py` and `cutting_plane.py` uses a fixed objective $UV^{\mathsf T}$ from an embedded two-by-two Hadamard example. Solving the sign-constrained linear program for one such objective leaves the supremum over vector assignments unbounded by that argument. We could not verify the claimed universal conclusion from those certificates. Square order is also a different restriction from allowing arbitrarily many rows at a fixed number of columns.

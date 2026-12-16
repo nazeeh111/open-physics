@@ -6,13 +6,17 @@ The [quantum charging preprint](problems/battery-locality/paper/locality.pdf) pr
 
 [P3 · Statement](RESEARCH_PLAN.md#p3) · [Proof and checks](problems/battery-locality/README.md) · [Lean 4 proof](problems/battery-locality/lean/README.md) · [LaTeX source](problems/battery-locality/paper/arxiv/locality.tar.gz) · [Prior work](problems/battery-locality/PRIOR.md)
 
+The [Werner-state preprint](problems/werner-projective/paper/werner.pdf) bounds the critical visibility for single-copy projective measurements by $0.691985193865<v_c<0.692319635$. The case $v=0.692$ remains open. A violation needs at least seven distinct measurement axes per party and at least six distinct nonzero magnitudes of cross inner products. The upper endpoint uses two estimates from Pokutta’s dyadic rotation proof.
+
+[P15 · Statement](RESEARCH_PLAN.md#p15) · [Proof and checks](problems/werner-projective/README.md) · [Source and data](problems/werner-projective/paper/arxiv/werner.tar.gz) · [Earlier bounds and replay scope](problems/werner-projective/PRIOR.md)
+
 The [two-copy quantum cloning game](problems/two-copy-cloning/README.md) remains open. The best strategy found scores $0.5748151562\ldots$. A variational certificate proves $\omega_2<0.574950002$ for arbitrary coupled responses. For distributions on at most three questions, the [exact values](problems/two-copy-cloning/paper/faces.pdf) are known. A [Gram matrix test](problems/two-copy-cloning/paper/faces.pdf#page=7) decides which lists of vectors can share decoders at 01, 10 and 11. On accepted mixed branches, the [mass of a single Bell failure](problems/two-copy-cloning/paper/failures.pdf) bounds any excess over the cubic score linearly. At zero such mass and equality, [both private registers record the two free qubits](problems/two-copy-cloning/paper/records.pdf). [Rechecking the endpoints](problems/two-copy-cloning/paper/retest.pdf) gives a second sharp case by starting with the accepted vectors at 00 and 11. The cubic strategy is optimal for block permutations. For unrestricted strategies, [four permutations and a fixed decoder](problems/two-copy-cloning/paper/permutations.pdf) suffice to approximate the supremum. Clifford responses have a smaller exact value, $0.5722251821\ldots$, even with arbitrary shared states. The [Schmidt spectrum test](problems/two-copy-cloning/paper/schmidt.pdf) rules out two rank-one mixed branches at the cubic score, regardless of their relative weights.
 
 [P17 · Statement](RESEARCH_PLAN.md#p17) · [Lean interval](problems/two-copy-cloning/lean/README.md) · [Single failures](problems/two-copy-cloning/paper/failures.pdf) · [Signed matrices](problems/two-copy-cloning/paper/permutations.pdf) · [Three questions](problems/two-copy-cloning/paper/faces.pdf) · [Polynomial matrix bounds](problems/two-copy-cloning/paper/prices.pdf) · [Schmidt spectra](problems/two-copy-cloning/paper/schmidt.pdf) · [Block permutations](problems/two-copy-cloning/paper/blocks.pdf) · [One player fixed](problems/two-copy-cloning/paper/fixed.pdf) · [Unrestricted bound](problems/two-copy-cloning/paper/variational.pdf) · [Clifford responses](problems/two-copy-cloning/paper/clifford.pdf) · [Compatible strategies](problems/two-copy-cloning/paper/compatibility.pdf) · [Exact checks](problems/two-copy-cloning/certificate/README.md)
 
-The Yang–Mills investigation relates the full physical threshold to the energy density. Under the stated field-theory hypotheses the two thresholds differ by at most a factor of two. [Read the proof](problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf). A strictly positive lower bound for four-dimensional Yang–Mills remains open.
+The [Yang–Mills investigation](problems/yang-mills-existence-mass-gap/research-index.md) compares the full vacuum threshold to the spin-two stress spectrum under explicit charge and reconstruction hypotheses. A separate calculation gives [the low levels of a Wilson transfer with one short circle](problems/yang-mills-existence-mass-gap/paper/cyclic-interface.pdf). The finite, strictly positive physical threshold on four-dimensional space remains open.
 
-[P12 · Statement](RESEARCH_PLAN.md#p12) · [Read the investigation](problems/yang-mills-existence-mass-gap/README.md) · [Research plan and target index](RESEARCH_PLAN.md) · [Browse the papers](https://nazeeh111.github.io/)
+[P12 · Statement](RESEARCH_PLAN.md#p12) · [Open estimates](problems/yang-mills-existence-mass-gap/README.md) · [Papers and proofs](problems/yang-mills-existence-mass-gap/research-index.md) · [Reproducibility](problems/yang-mills-existence-mass-gap/audit/README.md) · [Research plan and target index](RESEARCH_PLAN.md) · [Browse the papers](https://nazeeh111.github.io/)
 
 The [seven-qubit qutrit problem](problems/seven-qubit-qutrit/README.md) remains open. With all 210 Pauli tests the maximum protected dimension is two or three. Omit any one test and the maximum is four. A three-dimensional solution of the full problem would have 66 linearly independent error images and could share no nonzero vector with a locally rotated two-dimensional stabilizer subspace.
 
@@ -29,7 +33,6 @@ The [seven-qubit qutrit problem](problems/seven-qubit-qutrit/README.md) remains 
 - [P10 · Quantum capacity of the symmetric platypus channel](RESEARCH_PLAN.md#p10)
 - [P11 · Strong Holevo additivity for qutrit-to-qubit channels](RESEARCH_PLAN.md#p11)
 - [P13 · Two-qutrit isoentangled mutually unbiased bases](RESEARCH_PLAN.md#p13)
-- [P15 · Bell Threshold — two-qubit Werner locality at 69.2%](RESEARCH_PLAN.md#p15)
 
 ## External proof review
 
@@ -45,6 +48,7 @@ The public arguments below cover the stated questions. The links distinguish the
 ## What is here
 
 - `problems/battery-locality/` holds the square-root commutator theorem and its verification material.
+- `problems/werner-projective/` holds the spherical model, finite witnesses and exact checks for the Werner visibility bounds.
 - `problems/seven-qubit-qutrit/` holds the necessary conditions, sharp deletion theorem, exact certificates and formal proofs.
 - `problems/two-copy-cloning/` holds the unrestricted bounds, restricted optima, strategies and formal checks.
 - `problems/yang-mills-existence-mass-gap/` holds the manuscripts, numerical checks and Lean scope for the Yang–Mills investigation.

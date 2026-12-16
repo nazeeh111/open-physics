@@ -1,0 +1,1045 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Sparse spatial walls in weakly coupled Wilson theory}]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\law}{\mathbb P}
+\newcommand{\wall}{\mathcal W}
+\newcommand{\V}{\mathcal V}
+\newcommand{\hZ}{\widehat Z}
+\newcommand{\hr}{\widehat\rho}
+\newcommand{\src}[2]{\href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM/#1.lean}{#2}}
+\newcommand{\prior}[2]{\href{https://github.com/nazeeh111/open-physics/blob/80fbc6bab6f64e48cd9d8d1ccd4af1197eecae2f/problems/yang-mills-existence-mass-gap/paper/#1.pdf}{#2}}
+\title[Sparse spatial walls in Wilson theory]{Sparse spatial walls in weakly coupled Wilson theory}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Lattice gauge theory, transfer matrix, conditional correlation,
+Wilson action, thermal spectrum}
+\begin{document}
+\begin{abstract}
+On a periodic four-dimensional Wilson lattice, we condition on the
+link histories in a grid of spatial walls. For mesh $a$ and inverse
+coupling $\beta\asymp\log(1/a)$ we can keep a fraction
+$O(\beta^{-1/5})$ of the links. With high probability over these
+histories, the remaining fields have exponentially small conditional
+maximal correlation at any fixed positive physical time separation.
+The estimate is uniform in the two endpoint functions. We also give
+a positive finite-range action on the retained links. Its partition
+functions on time covers recover the spectrum of a density operator
+within $\exp(-c a^{-1/4})$ in trace norm of the Wilson thermal state.
+We compute the leading relative entropy of both wall laws with
+respect to product Haar measure. The walls are sparse in lattice
+units but become dense in physical space. A Gaussian example shows
+how a gapless field can survive in the conditional means. The
+infrared spectrum of the Wilson wall law remains to be controlled.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Fix the spatial edges on the boundary of each box in a grid, at all
+times, together with the temporal edges on those boundaries. Wilson
+theory then separates into independent cylinders. Two questions
+arise. How much of a signal can travel through a cylinder when its
+walls are known? How much can travel through the walls themselves?
+This paper gives an estimate for the first question on a logarithmic
+weak-coupling trajectory. It also constructs a local action for
+studying the second question.
+
+The scale dependence matters. A lower bound on the one-step kernel
+obtained by taking the worst values of all plaquettes gives a
+mixing time bound exponential in $\beta$ times the spatial volume
+of a cell. This is ineffective on growing cells when a fixed
+physical time gives only $\exp(O(\beta))$ steps. We instead compare
+two bridges with the same walls. Small spatial curvature in the
+bridges allows an exchange between them at cost $\exp(CR^5)$ for
+cell width $R$. We control the frequency of such exchanges under
+the actual measure, including the effect of prescribing arbitrary
+bridge endpoints. The dependence on $\beta$ in the exponent of
+the previous estimate disappears.
+
+\subsection{Setting and results}
+
+Let $G$ be a nontrivial compact connected Lie group of dimension
+$d$, with fixed faithful unitary representation $\pi$ of dimension
+$D$. Put
+\[
+ W(g)=1-D^{-1}\operatorname{Re}\operatorname{tr}\pi(g).
+\]
+Use the four-torus of $n$ sites in each direction, $V=n^4$, with
+product Haar probability on positive edges and inverse transports
+on negative edges. Count each unoriented elementary plaquette once.
+Write $U_p$ for its holonomy, and $S(U)=\sum_p W(U_p)$.
+Our probability law and partition function are
+\[
+ \law_\beta(\dd U)= Z^{-1}\e^{-\beta S(U)}\dd U,\qquad
+ Z=\int\e^{-\beta S(U)}\dd U.
+\]
+The positive self-adjoint Wilson transfer $T$ includes half the
+spatial weight at each end and integrates the intervening temporal
+links. We use its unscaled kernel on the full spatial slice, allowing
+zero eigenvalues. In particular
+\[
+               Z=\Tr T^n,\qquad \rho=T^n/Z.
+\]
+For positivity, the one-edge convolution is positive by expanding
+the exponential of a positive multiple of the character plus its
+conjugate. Tensor these convolutions and project onto gauge invariants
+by Haar integration over the temporal links. The projection commutes
+with the convolution. Multiplication by the positive spatial half
+weights on the two sides preserves positivity. All kernels used for
+positive integral numbers of steps are continuous on compact spaces.
+
+Take $a\downarrow0$, $n=L/a$ even, $L\ge 1$, and assume
+\begin{equation}\label{limits}
+    \beta\asymp\log(1/a),\qquad \log n=o(a^{-1/4}).
+\end{equation}
+The latter condition permits the mesh limit at each fixed physical
+period $L$, followed by increasing $L$. Section~\ref{application}
+gives the application to a calibrated family. Constants in the
+asymptotic assertions can depend on the group, representation and
+the two constants in the comparison for $\beta$.
+
+Choose a sufficiently small constant $\kappa>0$ and put
+\begin{equation}\label{scales}
+ R=\left\lfloor\kappa(\log(1/a))^{1/5}\right\rfloor,\qquad
+ h=\left\lceil a^{-1/2}\right\rceil .
+\end{equation}
+Partition each spatial circle into intervals of integer lengths
+between $R$ and $2R$. The planes through their endpoints, extended
+in time, are the walls. The wall data $\wall$ consist of the links
+\emph{contained} in at least one such plane. In particular a link
+meeting a wall only at one endpoint need not be retained. The
+spatial boxes will be called cells. Each plaquette either lies in
+a wall or belongs to exactly one closed cell extended in time.
+Each unretained edge has the same uniqueness property. Thus given
+$\wall$ the cell interiors are independent. There are $O(V/R)$
+retained edges.
+
+\begin{theorem}[Conditional propagation]\label{mainmix}
+Let $X_s,X_t$ denote the spatial slices at two fixed times whose
+shorter circular distance in lattice steps is at least $h$.
+Except for wall data of probability at most $\exp(-c a^{-1/2})$,
+simultaneously for all square-integrable functions of these slices
+under the conditional law, one has
+\begin{align}
+ \big|\cov(F(X_s),G(X_t)\mid\wall)\big|
+ &\le \exp(-c a^{-1/4})\notag\\
+ &\quad{}\cdot\sqrt{\var(F(X_s)\mid\wall)\var(G(X_t)\mid\wall)} .
+ \label{mix}
+\end{align}
+One exceptional set can be used for all such pairs of times.
+In particular this applies at fixed positive physical separations
+bounded away from the period.
+\end{theorem}
+
+\begin{theorem}[A finite-range wall action]\label{mainwall}
+Under \eqref{limits}--\eqref{scales} there is a strictly positive,
+gauge-invariant weight on $\wall$. Each term of its logarithm is
+supported on one cell boundary over at most $4h$ time steps.
+Write $\hZ_j$ for its integral on the $j$-fold time cover, using
+the same repeated terms. For some $c>0$ and all sufficiently small
+$a$ the following hold.
+\begin{enumerate}
+\item The total variation distance of the normalized law at $j=1$
+from the Wilson wall marginal, and $1-\hZ_1/Z$, are between zero
+and $\exp(-c a^{-1/4})$.
+\item There is a positive trace-one operator $\hr$ on the original
+slice Hilbert space with
+\begin{equation}\label{traceclose}
+    \|\hr-\rho\|_1\le \exp(-c a^{-1/4}),\qquad
+    \Tr\hr^{\,j}=\hZ_j/\hZ_1^{\,j}\quad(j=1,2,\ldots).
+\end{equation}
+Here $\|\cdot\|_1$ is the trace norm. The cover ratios determine
+all nonzero eigenvalues with multiplicities.
+\item Write $M$ and $E$ for the numbers of wall vertices and
+retained edges in space-time. Both the original and reduced wall
+laws $\nu$ obey
+\begin{equation}\label{entropy}
+ D_{\rm KL}(\nu\Vert\lambda_{\wall})
+       =\frac d2(E-M+1)\log\beta+O(M)
+\end{equation}
+relative to product Haar probability $\lambda_{\wall}$.
+\end{enumerate}
+\end{theorem}
+
+The construction uses integrations within individual cell strips.
+It does not assert a low cost for those integrations. The range in
+physical units tends to zero in both space and time. The interaction
+strengths are not small. Equation~\eqref{entropy} quantifies one
+obstruction to treating the retained links as independent Haar
+variables.
+
+\subsection{Prior work}
+
+Positive transfer for lattice gauge theory goes back to
+L\"uscher~\cite{luscher}. The multilevel method of L\"uscher and
+Weisz~\cite{lw} uses conditional integration in sublattices.
+A previous conditional-variance criterion~\cite{thin} separated
+contraction inside cells from the variance left after observing
+their walls. Its general Wilson bound at cell width $R$ allowed a
+one-step contraction factor of $1-\exp(-C\beta(R+1)^3)$.
+The two-copy argument in~\cite{slab} addresses small products of
+spatial and temporal couplings. Here the two couplings are equal
+and diverge. The one-dimensional sign calculation below is related
+to the classical contraction of positive kernels in projective
+distance~\cite{bushell}.
+
+The plaquette estimates combine a partition function comparison
+from~\cite{mixed} with a chessboard argument. For a recent treatment
+of simultaneous large-plaquette events on even tori, see Eriksson,
+Theorem~4 in~\cite{eriksson}. We give the moment argument we need,
+including the cancellation of the extensive $\log\beta$ cost.
+The results on conditional propagation and wall actions do not
+presuppose a continuum limit. For the Jaffe--Witten
+problem~\cite{clay} a strictly positive lower threshold is still
+needed for the full physical spectrum in the same theory.
+
+\section{Plaquettes on an arbitrary subset}\label{moments}
+
+Use the bi-invariant chordal distance
+\[
+  d_G(u,v)=(2D)^{-1/2}\|\pi(u)-\pi(v)\|_{\rm HS}.
+\]
+Then $d_G(1,u)^2=W(u)$. Compactness, faithfulness and exponential
+coordinates give
+\begin{equation}\label{haar}
+  \int_G \e^{-b W(g)}\dd g\le C b^{-d/2},\qquad
+  \law_{\rm Haar}\{d_G(1,g)\le b^{-1/2}\}\ge c b^{-d/2}
+        \quad (b\ge1).
+\end{equation}
+Indeed the infinitesimal representation is injective, so the
+distance near the identity is comparable with the Euclidean length
+in such coordinates. Off a fixed neighborhood the defect has a
+strictly positive minimum.
+
+\begin{lemma}\label{exp}
+For $\beta\ge2$ and $V\ge\log\beta$, every subset $\mathcal A$
+of plaquettes satisfies
+\begin{equation}\label{subset}
+ \E_\beta\exp\left(\frac{\beta}{12}
+              \sum_{p\in\mathcal A}W(U_p)\right)
+ \le \exp(C|\mathcal A|).
+\end{equation}
+The estimate holds for any four periodic sides at least three, with
+$V$ the number of sites. In particular $\beta\E_\beta W(U_p)\le C$.
+\end{lemma}
+
+\begin{proof}
+First,
+\begin{equation}\label{pivot}
+                 \log\frac{Z(\beta/2)}{Z(\beta)}
+                        \le CV+2d\log\beta .
+\end{equation}
+We recall the argument of~\cite{mixed}. In coordinates starting at
+zero take the tree of nonwrapping $i$-edges for which all earlier
+coordinates vanish. To find a parent decrement the first nonzero
+coordinate. Setting tree edges to the identity leaves $3V+1$ Haar
+variables, by successive Haar translations along the rooted tree
+and at both ends of every other edge. Restricting these variables
+to the balls in~\eqref{haar} gives a lower bound
+$\e^{-CV}\beta^{-d(3V+1)/2}$ for $Z(\beta)$.
+
+For the upper bound, assign the ordinary remaining edges in increasing
+basepoint coordinate sum. For an $i$-edge from $x$ use the square
+with opposite $i$-edge from $x-e_j$, where $j<i$ is the first
+index with $x_j>0$. Both $j$-edges are tree edges and the opposite
+edge is assigned. For each direction reserve one wrapping edge with
+all transverse coordinates zero. Assign other wrapping edges by
+increasing transverse coordinate sum. Now $j$ may be any positive
+transverse coordinate, and both $j$-edges are ordinary. In this
+way $3V-3$ distinct plaquette holonomies in tree gauge replace the
+new edges by triangular Haar translations, allowing inversions.
+Keeping just their terms in $Z(\beta/2)$ gives at most
+$\e^{CV}\beta^{-d(3V-3)/2}$. This proves~\eqref{pivot}.
+
+Fix one plaquette orientation and reduce the coupling on the chosen
+faces of that orientation to $\beta/2$. We claim that the resulting
+partition function logarithm is at most the weighted average of
+the two logarithms for the unchanged torus and the torus with
+that whole orientation reduced. The weight of the latter is the
+fraction of chosen faces in that orientation.
+
+To see this, use one coordinate of length $m$ as time. If all
+modifications cross time intervals, the partition function is
+$\Tr(A_1\cdots A_m)$ with positive self-adjoint $A_i$. Each has
+the same spatial half weights at the ends. The changed convolutions
+are still positive, central on each edge and compatible with the
+gauge projection. If instead the modifications are spatial, write
+$K$ for the unchanged kinetic operator and $M_i$ for the spatial
+multiplication operator at site time $i$. Take
+$A_i=K^{1/2}M_iK^{1/2}$. These have the same trace product
+by cyclicity and are again positive. The kinetic operators are
+trace class, for example by the absolutely summable traces of
+the positive finite-rank terms of the character expansion. For
+one such term the trace of its convolution is its value at the
+identity, and these values sum to the finite kernel value there.
+Projection and bounded multiplication preserve trace class.
+
+Schatten H\"older now gives
+\[
+       \Tr(A_1\cdots A_m)\le\prod_{i=1}^m(\Tr A_i^m)^{1/m}.
+\]
+Each trace on the right repeats one layer in this coordinate.
+Repeat in the other coordinates. The final patterns are constant
+and the fraction reduced is preserved in the average. This proves
+the claim without a restriction on the side parities. Reducing
+all six orientations can only increase the partition function.
+Use~\eqref{pivot} and $V\ge\log\beta$ to get the exponential
+moment at parameter $\beta/2$ for a single orientation. Ordinary
+H\"older over the six orientations yields~\eqref{subset}, and
+Jensen gives the last assertion.
+\end{proof}
+
+\section{Matching two spatial configurations on a box}\label{align}
+
+Let $C_0$ be a rectangular spatial cell with integer side lengths
+between $R$ and $2R$, $R\ge2$. Its boundary edges are those lying
+in its faces. For an assignment $x$ on the cell including its
+boundary, let $S(x)$ be the sum of $W$ over \emph{all} its spatial
+squares. Gauge transformations act by
+$x_{uv}\mapsto g_u x_{uv}g_v^{-1}$.
+
+\begin{lemma}[Relative gauge]\label{gauge}
+Suppose $x,x'$ agree on the boundary edges. Put
+$S=S(x)+S(x')$. If $R^2 S\le c_0$ then there is a gauge
+transformation $g$, equal to one on boundary vertices, such that
+\begin{equation}\label{poincare}
+       \sum_e d_G\big(x_e,(g x')_e\big)^2\le C R^2 S .
+\end{equation}
+The sum is over positive spatial edges of the cell.
+\end{lemma}
+
+\begin{proof}
+Write vertices as $(i,u)$, $0\le i\le m$, with $u$ in the transverse
+rectangle. Let $P_i(u)$ transport from $(0,u)$ to $(i,u)$ along a
+column of $x$, and put $P_0(u)=1$. Use primes for $x'$. For a
+positive transverse edge $e=(u,v)$ write
+\[
+ A_i(e)=P_i(u)\,x_{(i,u),(i,v)}\,P_i(v)^{-1},\qquad
+ b_e=A_0(e)=A'_0(e).
+\]
+The distance between consecutive $A_i(e)$ equals the square root
+of the defect of the intervening square. Define $s_e$ to be the sum
+of these defects on the full strip for both configurations. By
+Cauchy--Schwarz
+\begin{equation}\label{strip}
+ d_G(A_i(e),b_e)^2+d_G(A_i'(e),b_e)^2\le m s_e,\qquad
+                         \sum_e s_e\le S .
+\end{equation}
+The top transverse links agree, so $B(u)=P_m(u)P_m'(u)^{-1}$
+satisfies $A_m(e)=B(u)A_m'(e)B(v)^{-1}$. Thus
+\begin{equation}\label{B}
+    d_G(B(u),b_e B(v)b_e^{-1})^2\le 2m s_e.
+\end{equation}
+At transverse boundary points $B=1$, since the whole column is
+on the boundary. Follow parallel transverse lines to one side of
+the rectangle. Conjugation preserves distance to the identity,
+so telescoping~\eqref{B} and applying Cauchy--Schwarz on each
+line give
+\begin{equation}\label{Btotal}
+ \max_u d_G(B(u),1)^2\le CR^2 S,\qquad
+ \sum_u d_G(B(u),1)^2\le CR^3 S .
+\end{equation}
+For the second bound each transverse edge on the chosen lines
+occurs in at most $2R+1$ paths.
+
+Choose $c_0$ small. Then
+$B_i(u)=\exp((i/m)\log B(u))$ is defined in a conjugation-invariant
+identity neighborhood with a smooth logarithm. The power maps
+for exponents in $[0,1]$ are uniformly Lipschitz there, by bounded
+coordinate derivatives on a smaller closed ball. They commute
+with conjugation. Set
+\[
+                  g_{i,u}=P_i(u)^{-1} B_i(u)P'_i(u).
+\]
+This equals one on all six faces. In the frames of $P_i$ the two
+longitudinal links are $1$ and $B_i(u)B_{i+1}(u)^{-1}$, at distance
+at most $C d_G(B(u),1)/m$. The sum of their squared distances
+is $O(R^2 S)$ by~\eqref{Btotal}. For a transverse link the two
+values in these frames are $A_i(e)$ and
+$B_i(u)A_i'(e)B_i(v)^{-1}$. Insert $b_e$ in both, and
+use~\eqref{strip},~\eqref{B} and the uniform Lipschitz bound.
+Their squared distance is at most $Cm s_e$. Summing over $i,e$
+proves~\eqref{poincare}.
+\end{proof}
+
+\section{A uniform comparison of bridges}\label{comparison}
+
+Fix a cell and a wall history $z$ on a time interval. A spatial
+variable $x$ specifies all free spatial links of the cell at one
+time. We include the given boundary values when writing $S(x)$.
+For consecutive times $i,i+1$, let $D_i(x,y,u)$ be the sum of the
+temporal plaquette defects assigned to this cell between $x$ and
+$y$. Here $u$ denotes the $b$ temporal links at interior vertices.
+The temporal links at boundary vertices are fixed by $z$. Set
+\[
+ \begin{split}
+  M_i(x,y)&=\min_u D_i(x,y,u),\\
+  J_i(x,y)&=\int\exp(-\beta D_i(x,y,u))\dd u .
+ \end{split}
+\]
+With $S_i^\circ$ the spatial sum excluding wall squares, the
+actual cell kernel is
+\begin{equation}\label{kernel}
+ K_i(x,y)=\e^{-\beta S_i^\circ(x)/2}\,
+          J_i(x,y)\,\e^{-\beta S_{i+1}^\circ(y)/2}.
+\end{equation}
+All integrals use product Haar probability. Gauge transformations
+fixing the boundary at one end leave $M_i$ and $J_i$ invariant,
+by transformation of the temporal links.
+
+\begin{lemma}\label{temporal}
+Uniformly in $x,y,z$ and $\beta\ge2$ one has
+\[
+ c^b\beta^{-db/2}\exp(-C\beta M_i(x,y))
+        \le J_i(x,y)\le C^b\beta^{-db/2}.
+\]
+For a fixed sufficiently large constant $A$, call a bond light if
+\begin{equation}\label{light}
+             \beta\big(S(x)+M_i(x,y)\big)\le A R^3 .
+\end{equation}
+If $(x,y)$ and $(x',y')$ are light for the same wall data, then
+for $R^5\le c_1\beta$,
+\begin{equation}\label{single}
+ \left|\log\frac{K_i(x,y)K_i(x',y')}{K_i(x,y')K_i(x',y)}\right|
+           \le C_1 R^5 .
+\end{equation}
+The constants $c_1,C_1$ may depend on $A$.
+\end{lemma}
+
+\begin{proof}
+Retain for each interior vertex the temporal plaquette based on
+the spatial edge from its predecessor in the first direction.
+These edges form chains rooted at fixed boundary vertices.
+Integrating successively from the far ends gives one translated
+one-group integral per free temporal link. Apply~\eqref{haar}.
+For the lower bound, restrict every free temporal link to a
+ball of radius $\beta^{-1/2}$ about a minimizing assignment.
+Each altered plaquette has square root defect increasing by
+at most $2\beta^{-1/2}$. There are at most $6b$ altered plaquettes.
+Squaring and summing bounds the action by $2M_i(x,y)+Cb/\beta$.
+Equation~\eqref{haar} gives the volume factor.
+
+On two light bonds, $R^2(S(x)+S(x'))\le 2AR^5/\beta$, so
+Lemma~\ref{gauge} applies. Align $x'$ with $x$ by that lemma.
+In a minimizing assignment for $(x,y)$ replace $x$ by the aligned
+$x'$. By bi-invariance the square root defect in each temporal
+face increases by at most the distance of its lower edge values.
+Consequently
+\[
+ M_i(x',y)\le 2M_i(x,y)+CR^2(S(x)+S(x'))\le C R^5/\beta .
+\]
+The other crossed minimum has the same bound, by exchanging
+the copies. After multiplication by $\beta^{db/2}$ all four kinetic
+weights lie between $\exp(-CR^5)$ and $\exp(CR^5)$.
+The spatial weights cancel, proving~\eqref{single}.
+\end{proof}
+
+For an interval $I$ of $k$ steps, let $K_I$ be the composition
+of its kernels in increasing time order. It depends only on the
+wall history in the closed strip. Define
+\[
+ \Delta(K)=\sup_{x,x',y,y'}
+   \left|\log\frac{K(x,y)K(x',y')}{K(x,y')K(x',y)}\right|
+\]
+for a continuous strictly positive kernel on the compact cell slices.
+The next result takes this supremum before estimating the probability.
+
+\begin{proposition}[Cell strip]\label{bridge}
+Suppose $\beta\ge2$, $V\ge\log\beta$, $R^5\le c_1\beta$ and
+$C_2\beta\le k<n$. For a fixed cell and interval the Wilson
+probability is at least $1-\exp(-c k R^3)$ that
+\begin{equation}\label{delta}
+       \tanh\big(\Delta(K_I)/2\big)
+            \le \exp(-c k\,\e^{-C_1R^5})+2\exp(-c k R^3).
+\end{equation}
+Here $A$ in~\eqref{light} is chosen sufficiently large, followed
+by the constants in this assertion.
+\end{proposition}
+
+\begin{proof}
+Number the bonds $0,\ldots,k-1$. Mark a path bad if more than
+$k/8$ of the bonds $1,\ldots,k-2$ fail~\eqref{light}.
+The endpoint bonds are omitted. In the original Wilson measure the
+probability of a bad path is at most $\exp(-c' kR^3)$. Indeed
+replace each minimum by the actual temporal action. All spatial
+and temporal faces counted in the resulting sum are distinct and
+there are at most $C kR^3$ of them, including the spatial squares
+in the walls. A bad path requires their total action times $\beta$
+to exceed $A kR^3/8$. Apply~\eqref{subset} and the exponential
+Markov inequality, taking $A$ large.
+
+For fixed $z$, a bridge with endpoints $x_0,x_k$ has density on
+intermediate spatial variables proportional to the product of
+the kernels~\eqref{kernel}. This is also the conditional law
+given the endpoints, the walls and the exterior of this cell
+interval, by factorization of the Wilson weight. Each endpoint
+kernel is between $\exp(-C\beta R^3)$ and $1$. Changing both
+endpoints therefore multiplies the normalized density by at
+most $\exp(C\beta R^3)$, with an increased constant. The bad event
+depends on the intermediate variables only. Thus the expectation
+over the Wilson wall law of the supremum over endpoints of its
+bridge probability is at most
+\[
+                     \exp(C\beta R^3-c' kR^3).
+\]
+Here one can first compare to each prescribed endpoint pair and
+then average that pair in the actual law. The supremum is measurable
+by continuity in the two endpoints and compactness. For
+$k\ge C_2\beta$ another Markov inequality shows that, except with
+probability $\exp(-c kR^3)$, \emph{every} bridge has bad probability
+at most $\exp(-c kR^3)$.
+
+Fix such wall data and two initial values $x,x'$ and two final
+values $y,y'$. Put
+\[
+ Z_+=K_I(x,y)K_I(x',y'),\qquad Z_-=K_I(x,y')K_I(x',y).
+\]
+Use the mixture of the two pairs of independent bridges with
+weights $Z_\pm/(Z_++Z_-)$. We compute the mean of the final
+pairing sign. Give two lists of intermediate variables product
+Haar measure. Allow signs $\sigma_i=\pm1$ to exchange the two
+entries of the lists at time $i$. Take $\sigma_0=1$, with
+$\sigma_k$ also free, acting on the prescribed ordered pair
+$(y,y')$. For the lists before the exchanges let $a_i$ be the
+product of the two direct bond weights, $b_i$ their crossed
+product. Use weight
+\[
+   \prod_{i=0}^{k-1}
+   \left(a_i\mathbf 1_{\sigma_i=\sigma_{i+1}}
+                 + b_i\mathbf 1_{\sigma_i\ne\sigma_{i+1}}\right).
+\]
+For each sign sequence the intermediate exchanges preserve Haar,
+so the exchanged paths and final sign have exactly the indicated
+mixture law. Given the lists, the sign increments
+$\sigma_i\sigma_{i+1}$ are independent. Hence
+\begin{equation}\label{sign}
+     \frac{Z_+-Z_-}{Z_++Z_-}
+         =\E\prod_{i=0}^{k-1}\frac{a_i-b_i}{a_i+b_i}.
+\end{equation}
+The expectation on the right uses the list marginal with weight
+proportional to $\prod_i(a_i+b_i)$.
+
+The absolute value of each factor in~\eqref{sign} is invariant
+under the exchanges. We can therefore bound the absolute product
+on the \emph{exchanged} paths. If both paths are good, at least
+$k/2$ bonds are light on both, for $k$ large enough.
+Equation~\eqref{single} bounds their factors by
+$1-\exp(-C_1R^5)$ in absolute value. The other factors have
+absolute value at most one. The probability of either bad path
+is at most $2\exp(-c kR^3)$ for either pairing. This proves
+\eqref{delta} since
+$|(Z_+-Z_-)/(Z_++Z_-)|=\tanh(|\log(Z_+/Z_-)|/2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mainmix}]
+Choose $\kappa$ in~\eqref{scales} so that
+$R^5\le c_1\beta$ and $C_1 R^5\le \frac14\log(1/a)$.
+For all intervals of length between $h$ and $n-1$,
+\eqref{delta} gives $\Delta(K_I)\le\exp(-c a^{-1/4})$
+when it holds. The number of cells times the number of intervals
+is at most $n^5$. A union bound and~\eqref{limits} give the
+stated exceptional probability.
+
+At fixed walls the joint endpoint law in one cell has density
+proportional to $K_I(x,y)K_{I'}(y,x)$, where $I,I'$ are the
+two oriented arcs. Its log cross ratio is bounded by the sum
+of the two bounds. For any probability density $p(x,y)$ with
+$\Delta(p)\le u$, integrating the cross ratio inequality against
+the other two variables gives
+\begin{equation}\label{product}
+       \e^{-u}p_1(x)p_2(y)\le p(x,y)\le\e^u p_1(x)p_2(y),
+\end{equation}
+where $p_1,p_2$ are the marginals. Thus the covariance of centered
+functions of unit variance has absolute value at most $\e^u-1$,
+by subtracting product measure and applying Cauchy--Schwarz.
+The endpoint pairs are independent over cells given the walls.
+Their conditional expectation operator is a tensor product.
+Each factor preserves constants and maps the centered subspace
+to the centered subspace. On every tensor summand with at least
+one centered factor the norm is bounded by the largest centered
+norm of a factor. This proves~\eqref{mix}, including for functions
+also using the given wall values.
+\end{proof}
+
+The exceptional set in this theorem cannot simply be dropped
+in an unconditional norm estimate. A normalized random variable
+can put most of its second moment on a rare set. For bounded
+$F,G$ an immediate unconditional consequence is
+\begin{equation}\label{means}
+ \left|\cov(F,G)-\cov\big(\E(F\mid\wall),\E(G\mid\wall)\big)\right|
+    \le \e^{-c a^{-1/4}}\|F\|_\infty\|G\|_\infty,
+\end{equation}
+with a decrease in $c$. We next derive a consequence for the
+whole thermal spectrum without any test-function bound.
+
+\section{The reduced action}\label{reduced}
+
+For each strip kernel $K=K_I$ in a cell, suppressing the wall
+data in the notation, put
+\begin{align*}
+ z_K&=\iint K(x,y)\dd x\dd y,&
+ r_K(x)&=z_K^{-1}\int K(x,y)\dd y,\\
+ l_K(y)&=z_K^{-1}\int K(x,y)\dd x,&
+ b_K&=\min_{x,y}\frac{K(x,y)}{z_K r_K(x)l_K(y)} .
+\end{align*}
+Our replacement is
+\begin{equation}\label{replacement}
+             \widehat K(x,y)=b_K z_K r_K(x) l_K(y).
+\end{equation}
+All factors are strictly positive, continuous in the wall data
+and obtained by operations on one strip. We have
+\[
+                    \e^{-2\Delta(K)}K\le \widehat K\le K
+\]
+by~\eqref{product}, since $\e^{-\Delta(K)}\le b_K\le1$.
+In particular even atypical wall histories receive a positive
+weight no larger than the original one at fixed endpoints.
+
+Partition the first half-period into strips of lengths $k_i$
+between $h$ and $2h$, and use their lengths in reverse order for
+the second half. Take $a$ small enough that such a partition
+exists. For a given cell write $K_i$ here for the \emph{whole}
+kernel of strip $i$, with the strip index cyclic. Denote by
+$S_\wall$ the sum of plaquette defects contained in the walls,
+counting each face only once. The original wall marginal before
+normalization has density
+\begin{equation}\label{wtrue}
+ \e^{-\beta S_\wall}\prod_{\rm cells}\Tr\left(\prod_i K_i\right).
+\end{equation}
+Indeed this is just integration over the independent interiors at
+fixed walls. Inserting~\eqref{replacement} gives the reduced
+density
+\begin{equation}\label{wnew}
+ \e^{-\beta S_\wall}
+ \prod_{\rm cells}\prod_i
+ \left(b_{K_i}z_{K_i}\int l_{K_i}(x)r_{K_{i+1}}(x)\dd x\right).
+\end{equation}
+The formula uses only the wall links and the preassigned cell
+geometry. Temporal reversal transposes a strip kernel and exchanges
+$r_K,l_K$. This uses the half spatial weights in~\eqref{kernel}
+and inversion of the temporal links. The replacement commutes
+with this transposition. Under gauge changes on wall vertices,
+extend the gauge change to the cell, for example by identity
+at its interior vertices. Changes of integration variables show
+that the two endpoint arguments are simply transformed by their
+respective edge transformations. Hence $b_K,z_K$ and each
+junction integral in~\eqref{wnew} are gauge invariant, using
+the same transformation at the common endpoint. All factors
+are local as claimed in Theorem~\ref{mainwall}.
+
+\begin{proposition}[Strength of the local terms]\label{strength}
+For a cell and strip of length $k$ in the indicated partition,
+\begin{align*}
+ \osc\log z_K&\le C\beta kR^2,&
+ |\log b_K|&\le C\beta R^3,\\
+ \left|\log\int l_K(x)r_{K'}(x)\dd x\right|
+          &\le C\beta R^3
+\end{align*}
+for any consecutive $K,K'$. The oscillation in the first line is
+over all wall histories. After dropping additive constants from
+the log weight, the sum of the sup norms of the local terms can
+be bounded by $C\beta V(1/R+1/h)$.
+\end{proposition}
+
+\begin{proof}
+Only $O(kR^2)$ cell plaquettes involve a wall link. Changing the
+wall data changes their total exponent by at most $C\beta kR^2$
+before any integration. Changing both spatial endpoints instead
+costs at most $C\beta R^3$ since only the two terminal steps
+can change. Thus the maximum to minimum ratio of $K$ for fixed
+wall data is at most $\exp(C\beta R^3)$. The same bound holds for
+$r_K,l_K$, whose integrals are one. The claims for $b_K$ and the
+junction follow, increasing the constant. There are $O(V/(hR^3))$
+cell strips and $O(V/R)$ wall plaquettes. Subtract a constant from
+each $\log z_K$ and sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mainwall}, parts 1 and 2]
+The density~\eqref{wnew} is bounded above by~\eqref{wtrue}.
+On the event that all strips satisfy
+the bound of Proposition~\ref{bridge}, it is at least
+\[
+       \exp\left(-C\frac{V}{hR^3}\exp(-c a^{-1/4})\right)
+\]
+times the original density. The probability of the complementary
+event in the original wall law is at most $\exp(-c a^{-1/2})$.
+This proves the partition estimate by~\eqref{limits}. For two
+positive densities with the second dominated by the first, the
+total variation distance after normalization is bounded by one
+minus the ratio of integrals. This follows by writing the original
+law as a mixture of the new law and the normalized difference.
+
+For a strip of length $k$ let $\widehat T_k$ act on full spatial
+slices. To form its kernel, hold both full endpoint slices fixed
+and integrate the product of the replacements over all remaining
+wall variables, including the intervening temporal wall links.
+Use the wall action on this strip, with half weights for spatial
+wall plaquettes at the ends. This operator has a continuous
+nonnegative kernel bounded pointwise by that of $T^k$. It is
+self-adjoint by reversal of the temporal order. No positivity
+of its quadratic form is needed. On the first half set
+\[
+         B=\prod_i\widehat T_{k_i},\qquad A=T^{n/2},
+\]
+where only first-half indices occur. Then $0\le B(x,y)\le A(x,y)$
+pointwise. The second half is $B^*$, so composition and integration
+at the seams give
+\[
+              \hZ_j=\Tr\big((BB^*)^j\big),\qquad
+              \hr=BB^*/\hZ_1 .
+\]
+This identity uses exactly the same strips on every cover. In
+particular, multiplication of the kernels on full slices reproduces
+the junction integrals of~\eqref{wnew}. In Hilbert--Schmidt norm,
+\[
+  \|A-B\|_2^2\le\|A\|_2^2-\|B\|_2^2=Z-\hZ_1
+\]
+by the pointwise comparison. The trace norm of $AA^*-BB^*$
+is at most $(\|A\|_2+\|B\|_2)\|A-B\|_2$. Normalizing gives
+\[
+ \|\rho-\hr\|_1
+       \le 2\sqrt{1-\hZ_1/Z}+(1-\hZ_1/Z).
+\]
+This proves~\eqref{traceclose} after changing $c$. Finally if
+$p_i$ are the eigenvalues of $\hr$, the moments of the probability
+measure $\sum_i p_i\delta_{p_i}$ on $[0,1]$ are the given traces
+starting at $j=1$. Polynomial approximation determines that measure.
+At $p>0$ the multiplicity is its mass there divided by $p$.
+\end{proof}
+
+\section{The entropy of the retained links}\label{ent}
+
+\begin{proof}[Proof of Theorem~\ref{mainwall}, part 3]
+The graph of wall vertices and retained edges is connected, since
+the planes in distinct spatial directions meet and every plane is
+connected. Set $r=E-M+1$. Fix a spanning tree of this graph and
+set its links to the identity by gauge transformations rooted
+within the walls. This leaves $r$ free wall links. The change of
+variables from the original link system to the tree transporters
+and all remaining transformed links preserves product Haar. In
+these variables the Wilson weight is independent of the
+transporters, so the density bound for the $r$ free wall variables
+also bounds the original wall density relative to product Haar.
+
+Each free link given all the other free variables in this gauge
+has density proportional to $\exp(-\beta f(g))$ where $f$ is a
+sum of at most six translates of $W$ or of $W$ composed with
+inversion. All such functions have uniformly bounded second
+derivatives in translated local coordinates. At a minimizer
+the first derivative vanishes, so integrating over a ball of
+radius $\beta^{-1/2}$ there shows that the conditional density
+is at most $C\beta^{d/2}$. The same bound holds on conditioning
+on fewer of the other variables. Multiplying successive conditional
+densities gives
+\[
+        \frac{\dd\nu_{\rm orig}}{\dd\lambda_\wall}
+                       \le (C\beta^{d/2})^r .
+\]
+The reduced density is dominated by the original times $Z/\hZ_1$.
+These facts prove the upper bound in~\eqref{entropy} for both laws.
+
+To get a lower bound, omit vertices where at least two wall planes
+meet. There are $O(M/R)$ such vertices. The remaining planes
+split into disjoint boxes of two transverse open intervals of
+lengths comparable with $R$ and the full time circle. Cut the
+time circle once in each box. The deleted edges number $O(M/R)$,
+since $n\ge R$. Inside each free box the tree and ordinary
+plaquette construction in Lemma~\ref{exp}, now in three dimensions
+and without wrapping edges, gives as many Haar plaquette variables
+in tree gauge as there are edges minus vertices plus one. The
+corresponding \emph{defects} have that independent law also
+before gauge fixing. Thus we may take a collection $\mathcal P$
+of wall squares with $|\mathcal P|\ge r-CM/R$ whose defects are
+independent under product Haar and distributed as $W$ of a Haar
+element.
+
+Under the original wall law each of these defects has expectation
+at most $C/\beta$ by Lemma~\ref{exp}, and this still holds with a
+changed constant under the reduced law by domination. Comparing
+$\nu$ with the probability proportional to
+$\exp(-\beta\sum_{p\in\mathcal P}W(U_p))\dd\lambda_\wall$ and
+using nonnegativity of relative entropy gives
+\begin{align*}
+ D_{\rm KL}(\nu\Vert\lambda_\wall)
+ &\ge -\beta\sum_{p\in\mathcal P}\E_\nu W(U_p)
+          -|\mathcal P|\log\int_G \e^{-\beta W(g)}\dd g\\
+ &\ge |\mathcal P|\left(\tfrac d2\log\beta-C\right).
+\end{align*}
+Use~\eqref{haar} in the last step. Here $M\asymp V/R$,
+$E\le4M$, and $\log\beta/R$ stays bounded by~\eqref{limits}
+and~\eqref{scales}. This proves~\eqref{entropy}.
+\end{proof}
+
+Large relative entropy alone gives no lower bound on a physical
+energy. It measures concentration relative to the reference law.
+In the present calculation the leading cost is already visible in
+a choice of independent reference squares within the walls.
+
+\section{Application to the thermal spectrum}\label{application}
+
+For any positive trace-one compact operator $\sigma$ with eigenvalues
+in decreasing order let $S_r(\sigma)$ denote the sum after the
+first $r$ eigenvalues, counted with multiplicity. The variational
+formula for the sum of the first $r$ gives
+\begin{equation}\label{tail}
+       |S_r(\rho)-S_r(\hr)|\le\|\rho-\hr\|_1
+\end{equation}
+simultaneously for every $r$. Indeed a rank-$r$ orthogonal
+projection has diagonal entries in $[0,1]$ summing to $r$ in
+an eigenbasis, and selecting the top $r$ attains the maximum.
+
+\begin{corollary}\label{rank}
+In addition to~\eqref{limits}, let $L\to\infty$ with
+$L=o(a^{-1/4})$. For every $B>0$ and every integer sequence
+$r\ge1$ one has the equivalence
+\begin{equation}\label{test}
+ S_r(\rho)\le \exp(-(B-o(1))L)\quad\Longleftrightarrow\quad
+ S_r(\hr)\le \exp(-(B-o(1))L).
+\end{equation}
+The right-hand side uses the action~\eqref{wnew}. Under the
+matching and transfer assumptions of the thermal rank
+criterion~\cite{rank}, if this estimate holds for
+$r\le L^{K+o(1)}$ with $K$ finite, then the physical Hamiltonian
+of every matched phase excludes the interval $(0,B/k)$ for
+every positive integer $k$ with $3k>2K$.
+\end{corollary}
+
+\begin{proof}
+The error in~\eqref{tail} is smaller than $\exp(-bL)$ for every
+fixed $b>0$ eventually. This proves the equivalence. For clarity,
+the probability of obtaining $m$ distinct labels in independent
+sampling from the eigenvalues of $\rho$ is at most
+$\binom mr S_r(\rho)^{m-r}$ for $m>r$, since at least $m-r$
+samples must be from outside the first $r$. With
+$m=r\lceil\log L\rceil$ this is at most
+$\exp(-(B-o(1))Lm)$. The conclusion now follows from the thermal
+rank theorem in~\cite{rank} applied to the original tori.
+\end{proof}
+
+Here the matching invoked in the corollary concerns a common
+extraction of separated local tests from the original system.
+It includes the full-support continuous phase mixture, positive
+transfer in every coordinate, separated slab bounds, clustering
+and the relativistic spectral and density assumptions specified
+in~\cite{rank}. There is no assertion that the new wall action
+has these properties. The trace norm comparison transfers a
+spectral estimate back to the original system, so no insertion
+norm or identification of fields on the walls is required.
+
+For the October family assessed in~\cite{assessment}, the
+\src{Source/Construction}{Wilson lattice} of the common witness
+has bare coupling given by the terminal value of its
+\src{RG/History}{represented history}. Specifically,
+\src{Source/Construction}{\texttt{Family.beta} and \texttt{Makes.wilson}}
+use the value at $m=N$ of a selected history. By
+\src{RG/History}{\texttt{Selected.running}} the error from
+$\widehat\beta(m)=\bar\beta+s\,\mathrm{scale}(m)$ is bounded by
+$\varepsilon\,\mathrm{scale}(m)$ for every $\varepsilon>0$ and all
+sufficiently large $m$, simultaneously for $N\ge m$ and every
+period index. Set $m=N$ and use the
+\src{Lattice/Scale}{definition} $\mathrm{scale}(N)=\log(1/a_N)$.
+This gives, uniformly in the period parameter,
+\[
+            \beta=s\log(1/a)+o(\log(1/a)),\qquad s>0,
+\]
+using the \src{Gauge/Casimir}{positivity of the slope} for a
+simple group. A fixed normalization of the Wilson defect only
+changes the constant. The \src{Lattice/Scale}{side length}
+is divisible by four, and the \src{Extraction/Limits}{order of
+limits} takes the mesh to zero at each fixed extracted period.
+One may therefore choose a diagonal satisfying
+$L=o(a^{-1/4})$ while matching the increasing finite lists of
+tests for that extraction. Neither the coupling nor the mesh
+is changed on any time cover. This uses the stated mathematical
+interpretation of the assessment. We have not independently
+rebuilt its formal proof.
+
+The cell comparison, reduction of the action and trace norm
+estimate apply in this regime without assuming a mass gap.
+The missing step in this route to a gap is the polynomial-rank
+bound in~\eqref{test} at some positive rate $B$. Part~3 of
+Theorem~\ref{mainwall} concerns a different entropy, on the
+classical wall configurations. It does not bound $S_r(\hr)$.
+
+\section{A gapless signal on sparse walls}\label{gaussian}
+
+Here is a control for the inference from conditional propagation
+to a physical mass. Use a real scalar field on the same periodic
+lattice, with density proportional to the exponential of the
+negative of
+\[
+ \frac12\sum_{v,\mu}(\phi_{v+e_\mu}-\phi_v)^2+
+                 \frac12(am)^2\sum_v\phi_v^2,\qquad m=1/L.
+\]
+Retain its values on the same wall vertices at every time.
+The wall fraction goes to zero. For a fixed nonnegative, nonzero
+$f\in C_c^\infty(\R^3)$ put
+\[
+            F_t=a^2\sum_x f(ax)\phi_{(x,t)}
+\]
+in a fundamental cube centered about the support of $f$.
+In this section $t$ counts time steps, and $L$ is sufficiently
+large for the support to fit in that cube.
+
+\begin{proposition}\label{free}
+Uniformly in the wall history, conditional maximal correlation
+at circular distance $j\le n/2$ is at most $2\exp(-c j/R)$,
+whereas
+\begin{equation}\label{var}
+            c_f aR\le \var(F_t\mid\wall)\le C_f aR .
+\end{equation}
+For $aj\to\tau\ge0$, on taking the mesh limit and then
+$L\to\infty$, both $\cov(F_0,F_j)$ and the covariance of the
+two wall-conditional means tend to
+\begin{equation}\label{free-limit}
+     \int_{\R^3} |\widehat f(p)|^2\,\e^{-\tau |p|}
+                           \frac{\dd^3p}{2(2\pi)^3 |p|}.
+\end{equation}
+The positive energy measure in this expression meets every
+interval $(0,\epsilon)$, $\epsilon>0$.
+\end{proposition}
+
+\begin{proof}
+Conditioning a Gaussian fixes the linear term and retains the
+interior principal submatrix of its precision as conditional
+precision. Thus cell fluctuations have Dirichlet spatial boundaries
+and periodic time. A mode of spatial precision $\lambda>0$,
+including the mass, has time covariance at distance $j$
+\[
+  g_\alpha(j)=\frac{\e^{-\alpha j}+\e^{-\alpha(n-j)}}
+                 {2\sinh\alpha\,(1-\e^{-n\alpha})},
+  \qquad \alpha=2\operatorname{arsinh}(\sqrt{\lambda}/2).
+\]
+This follows by periodizing the decaying solution to the
+one-dimensional Green equation with diagonal $2+\lambda$
+and off-diagonals $-1$. Spatial sine modes have eigenvalues
+$(am)^2+\sum_i4\sin^2(\pi k_i/(2m_i))$ for side lengths $m_i$
+and $1\le k_i<m_i$. Thus $\alpha\ge c/R$, and the first mode
+in each cell has $\alpha\le C/R$. For each mode
+$g_\alpha(j)/g_\alpha(0)\le2\e^{-\alpha j}$. Products of Hermite
+polynomials diagonalize conditional expectation for independent
+Gaussian pairs, with eigenvalues the corresponding products of
+powers of these ratios. This follows by taking expectations of
+the generating functions $\exp(tX-t^2/2)$ for standardized
+Gaussians. Completeness of the Hermite polynomials gives the
+maximal correlation assertion.
+
+The largest conditional covariance eigenvalue at a single
+time is $O(R)$ since $n/R\to\infty$. The squared norm of the
+smearing vector is at most $C_f a^4 a^{-3}=C_f a$, proving
+the upper bound in~\eqref{var}. On a fixed cube where $f$ is
+bounded below by a positive constant, at least $c_f(aR)^{-3}$
+whole cells fit for small $a$. The positive normalized first sine
+mode in each such cell has sum at least $c R^{3/2}$, as is seen
+on its middle half in each coordinate. The squared overlap is
+at least $c_f a^4R^3$, and its variance is at least $cR$.
+Summing gives the lower bound.
+
+For the unconditioned law put
+$\widehat f_a(p)=a^3\sum_x f(ax)\e^{-ip\cdot ax}$. With momenta
+$p\in(2\pi/L)\Z^3$ in a Brillouin zone the covariance is
+\[
+ \frac1{L^3}\sum_p |\widehat f_a(p)|^2 a\,g_{\alpha(p)}(j),
+ \qquad \lambda(p)=(am)^2+\sum_i4\sin^2(ap_i/2).
+\]
+For fixed $L$ the multiplier tends to
+\[
+ \frac{\e^{-\tau\omega(p)}+\e^{-(L-\tau)\omega(p)}}
+      {2\omega(p)(1-\e^{-L\omega(p)})},
+ \qquad \omega(p)=\sqrt{m^2+|p|^2}.
+\]
+Discrete summation by parts gives uniform rapid decay of
+$\widehat f_a$ on the zone. Indeed finite differences of each
+fixed order of the samples are bounded by that power of $a$
+times a uniform derivative bound, and
+$|\sin(ap_i/2)|\ge a|p_i|/\pi$ there. Also
+$a g_{\alpha(p)}(j)\le C/\omega(p)$, since $L m=1$ and
+$\alpha(p)\ge c a\omega(p)$. This justifies the first limit.
+As $L\to\infty$ the zero mode contributes $O(L^{-2})$. For
+$0<|p|<\eta$ the remaining sum is $O_f(\eta^2)$ by counting
+lattice shells and using $1/|p|$ as a bound up to a constant.
+Away from zero the Riemann sums converge to~\eqref{free-limit}.
+The difference from the covariance of conditional means is
+bounded by $C_f aR$ by~\eqref{var} and Cauchy--Schwarz. Finally
+$\widehat f(0)>0$, proving the spectral assertion.
+\end{proof}
+
+The example tests precisely the sparsity and conditional correlation
+claims. It has a scalar field and does not address the dynamics
+of a nonabelian wall action. For Wilson theory
+Theorem~\ref{mainmix} bounds the signal left in the interiors.
+As~\eqref{means} and Proposition~\ref{free} illustrate, the part
+visible through the walls still requires an infrared estimate.
+
+\paragraph{Exact finite checks}
+The accompanying \texttt{sparse\_walls\_check.py} evaluates
+\eqref{sign} on 1,920 pairs of binary bridges. It detects the
+error from replacing the weighted list marginal by the uniform
+one. It checks 256 rank-one comparisons, 272 cyclic wall
+contractions, 498 edge identities for noncommuting rational
+$\mathrm{SU}(2)$ configurations on boxes of sides two through
+four, and 351 instances of the cyclic H\"older estimate.
+The finite checks concern identities used in the proofs.
+They give no estimate on the remaining infrared spectrum.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{mixed} N. Abdul-Hadi,
+\prior{mixed-loop-laws}{Separation of mixed-loop laws in anisotropic
+Wilson lattice gauge theory}, Open Physics (2026).
+\bibitem{slab} N. Abdul-Hadi,
+\prior{slab-transfer}{Temporal blocking and the physical transfer gap
+in anisotropic Wilson theory}, Open Physics (2026).
+\bibitem{rank} N. Abdul-Hadi,
+Thermal rank and separated measurements in a vacuum theory,
+companion preprint (2026).
+\bibitem{thin} N. Abdul-Hadi,
+\prior{thin-graph-laws}{Thin graph transport and a physical-time
+block criterion in Wilson lattice gauge theory}, Open Physics (2026).
+\bibitem{bushell} P. J. Bushell,
+\href{https://doi.org/10.1112/jlms/s2-6.2.256}{On the projective
+contraction ratio for positive linear mappings},
+J. London Math. Soc. (2) \textbf{6} (1973), 256--258.
+\bibitem{eriksson} L. Eriksson,
+\href{https://airr.science/papers/ARR-2026-1KD8YWD6KE8SKTHQ/versions/v2/}{Large-field
+suppression and conditioning obstructions in finite-volume Wilson
+lattice gauge theories}, AIRR preprint ARR-2026-1KD8YWD6KE8SKTHQ,
+version 2 (2026), Section 3.
+\bibitem{clay} A. Jaffe and E. Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, in \emph{The Millennium Prize Problems},
+Clay Mathematics Institute and American Mathematical Society (2006),
+Sections 3--4.
+\bibitem{luscher} M. L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean lattice
+gauge theories}, Comm. Math. Phys. \textbf{54} (1977), 283--292.
+\bibitem{lw} M. L\"uscher and P. Weisz,
+\href{https://arxiv.org/abs/hep-lat/0108014}{Locality and exponential
+error reduction in numerical lattice gauge theory},
+J. High Energy Phys. \textbf{09} (2001), 010.
+\bibitem{assessment} Yang--Mills assessment group,
+\href{https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028}{Validation
+of the OpenAI Yang--Mills construction}, October submission,
+revision \texttt{319ecd527424} (2026).
+\end{thebibliography}
+\end{document}

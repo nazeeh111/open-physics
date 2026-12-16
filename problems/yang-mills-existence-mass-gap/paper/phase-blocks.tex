@@ -1,0 +1,1704 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Phase selection and conditional localization on Wilson block lattices}]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sen}{\mathsf X}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\up}[2]{\href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/#1}{#2}}
+\newcommand{\src}[2]{\up{submission/YM/#1.lean}{#2}}
+\title[Phase selection on Wilson block lattices]
+{Phase selection and conditional localization\\ on Wilson block lattices}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Wilson measure, reflection positivity, vacuum phases,
+conditional expectation, spectral threshold}
+\begin{document}
+\begin{abstract}
+Consider a Wilson trajectory with conditional localization estimates
+and a mixed continuum limit described by characters of the vacuum
+compression algebra. We construct a joint law of block fields for
+each character, including characters of zero phase probability.
+Conditional observables at different resolutions satisfy the tower
+identity and have exponential localization bounds uniform in the
+character. We realize these laws by limits with nonnegative
+reflected weights supported arbitrarily far from the tests.
+The proof identifies the continuum character as an invariant random
+variable on the original trajectory. It uses a finer resolution for
+each finite product of empirical averages, and reflection positivity
+to compare different label depths. We apply the result to a
+momentum band of the stress tensor in the designated phase. A
+nonzero massless subspace forces a logarithmic lower bound on a sum
+of compensated prediction norms for one exponentially localized
+observable. Excluding positive timelike spectrum down to zero still
+requires an infrared estimate.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Periodic cutoff correlations may converge to a mixture of
+vacuum phases. For a mass threshold, a spectral exclusion in
+the mixture is useful when it passes to a designated character.
+A quantitative lower bound on spectral weight usually does not
+pass in this direction. The character can even be a point of
+zero probability. Selecting it with increasingly concentrated
+weights raises a second difficulty. A good conditional
+localization estimate in the mixture may be divided by a
+probability tending to zero.
+
+Our starting points are a family of conditional estimates for
+gauge observables \cite{locality} and a vacuum compression
+algebra with character decomposition as in \cite{phase,ym}.
+Both are inputs. Our main result, Theorem~\ref{main}, gives
+a law on the sequence of block lattices for every character.
+It makes the conditional estimates uniform across these laws.
+It also gives a realization using positive weights in the
+original cutoff measures. We work with a fixed nested mesh
+schedule throughout.
+
+Three features matter in the proof. First, boundedness of the
+number of calibrated insertions at a given resolution would
+seem to prevent using all the moments of an empirical average.
+Instead we move any fixed finite product to a sufficiently
+fine level. The cost is controlled by two-copy estimates at
+the original level. Second, different insertions can be
+calibrated at different reference depths. A reflected norm
+comparison permits the requisite changes of depth using only
+same-depth conditional estimates. Third, to control a phase
+of zero probability we prove the exceptional-set estimates
+again under bounded invariant weights, keeping a factor of
+the mean weight before normalization.
+
+The analytic tools include site reflection positivity
+\cite{os}, the chessboard inequality \cite{biskup} and elementary
+Hilbert space averaging. The use of the character algebra for
+selection by finite slab insertions is developed in \cite{phase}.
+Here the selecting factors can be taken to be ordinary
+nonnegative functions of the links supported in distant regions.
+We require no upper bound on the reciprocal of their mean.
+The argument gives no rate of convergence at a preassigned
+period or mesh.
+
+Sections~\ref{empirical}--\ref{joint} identify the character
+random variable. Sections~\ref{weights}--\ref{prepare} prove
+uniform localization and construct the selected laws. In
+Section~\ref{spectral} we combine the result with the crossed
+stress estimate \cite{cross} and a lower bound on timelike
+spin-two weight forced by a null projection \cite{null}. Our
+conclusions about the physical Hamiltonian use the same
+reconstruction as the designated character. We do not prove
+the strictly positive mass threshold in the question of
+Jaffe and Witten \cite{clay}.
+
+\section{Inputs and statement}\label{inputs}
+
+\subsection{Conditional moments of the trajectory}
+
+We use the finite hypotheses of \cite[Section~2]{locality}
+and its estimates in Sections~4--8. We specify the relevant
+notation and quantifiers. Fix a compact connected simply
+connected matrix Lie group with simple Lie algebra, in the
+representation of that hypothesis. Use a length unit in which
+$a_0=1$ and let
+\[
+        a_{j+1}=a_j/L_j,\qquad L_j\ge3\text{ an odd integer}.
+\]
+The physical period $P$ tends to infinity through multiples
+of four. Write $\Lambda_j$ for the torus with mesh $a_j$,
+and identify its fixed bounded patches with the corresponding
+parts of $a_j\Z^4$ at large $P$. Denote by $V_N$ the finest
+Wilson field at mesh $a_N$. The block fields are drawn by
+the Markov chain
+\[
+                  V_N\longrightarrow V_{N-1}\longrightarrow
+                             \cdots\longrightarrow V_0 .
+\]
+We can discard any fixed initial segment of coarse levels.
+Use compatible translations, reflections and gauge actions.
+All finite regulator statements below are on a common
+sequence of these trajectories.
+
+A pattern $T$ comprises a finite number of calibrated labels
+at specified centers. Within each pattern on which conditional
+estimates are invoked use a common reference depth $d$.
+Write $X_T$ for the product of the cutoff observables,
+$\bar T$ for conjugation and $\Theta T$ for reflected adjoint.
+For functions $\Theta F=\overline{F\circ\vartheta}$, where
+$\vartheta$ is time reflection through the origin, reversing
+links as appropriate. Write $\tau_z$ for physical translation
+by $z$, and $T+z$ for the translated pattern. We assume these
+actions are respected by the cutoff observables. Distances
+$\dist_j$ are max distances in level-$j$ steps. Put
+\begin{align*}
+ b_j&=b_*+s_0\log(1/a_j),& H_j&=\exp((\log\log b_j)^2),\\
+ B_j&=\lceil(\log b_j)^2\rceil,& M_j&=b_j H_j ,
+\end{align*}
+with $b_*>1$ and $s_0>0$. Use the slow variation and dependence
+halo assumptions there, in particular $L_j\le H_j^{o(1)}$.
+A center at level $r$ is embedded as the same physical point
+at all finer levels. At each $j\ge r$ require distinct centers
+at distance at least $B_j^2$ in level-$j$ steps.
+
+At finite cutoff write
+\[
+              F_{T,r}=\E[X_T\mid V_r].
+\]
+We call $T$ \emph{admissible at $r$} when the finite
+hypotheses and estimates hold there and at all finer levels
+for $T$, its subsets, transforms and two copies with the
+indicated separations. When using estimates for a union as
+a pattern in its own right we require this admissibility
+for the union. We work with fixed finite label lists or
+bounded sets at fixed depth and bounded numbers of marks in
+each invocation. The starting level can depend on those
+bounds. No uniform starting level for all words is assumed.
+
+For a fixed finite $p\ge1$, the estimates include
+\begin{align}
+ \|F_{T,r}\|_p&\le C_{p,r},\label{Lp}\\
+ \|F_{T,r}-\E[F_{T,r}\mid\cB_l(T,r)]\|_p
+             &\le C_{p,r}\e^{-c_{p,r}l},\label{loc}\\
+ \|F_{T\cup U,r}-F_{T,r}F_{U,r}\|_p
+             &\le C_{p,r}\e^{-c_{p,r}\dist_r(T,U)} .
+                                                        \label{fact}
+\end{align}
+Here $\cB_l(T,r)$ reads the links in the union of radius-$l$
+neighborhoods of the centers, and \eqref{fact} requires the
+finite estimates for the joint set. The constants are independent
+of cutoff and period and uniform for the indicated positions.
+The proof uses more of the finite hypotheses than these
+inequalities. In particular we use the last independent
+link draws, the local repair comparisons and the replicated
+plaquette bounds of \cite{locality}. We detail these uses in
+Section~\ref{weights}.
+
+\subsection{Continuum and phase inputs}
+
+Take a countable collection of words with centers on the
+union of the grids, \emph{generic} within each word in the
+sense that no two entries share any one coordinate. Include
+the required transforms, translates and depth representatives.
+Every fixed word is admissible at all sufficiently fine
+fixed levels. Include enough labels to span the finite
+multiplets used at each depth. We assume that every finite
+list of these words can be represented at a single larger
+depth preserving its continuum values in every phase.
+The cutoff representatives themselves may differ.
+
+Assume convergence of the unweighted cutoff expectations on
+generic fixed grid configurations to a continuum hierarchy.
+This includes mixed-depth point limits, in distinction to
+the common-depth restriction on the conditional estimates.
+Use the following analytic inputs on the mixed hierarchy.
+\begin{enumerate}
+\item A separated word inside an open time slab has a bounded
+insertion. Translations and concatenation give its usual
+matrix elements, empty gaps act by $\e^{-tH}$ with $H\ge0$,
+and reflection gives the adjoint. Spatial translations are
+commuting unitaries fixing the range of $P_0=\ind_{\{0\}}(H)$
+pointwise and commuting with the heat operators.
+\item The compressions of the whole slab insertions to $P_0\cH$
+generate a commutative unital $C^*$-algebra. Its compact
+metrizable character space $X$ has a full-support probability
+$\pi$ representing the mixed vacuum functional. Denote by
+$C_T(\chi)$ the value at $\chi\in X$ of the compression of
+the whole word $T$ in a slab, independent of its placement
+and padding. The functions $C_T$ are continuous and
+$C_{\Theta T}=\overline{C_T}$. The phase correlations are
+continuous on separated configurations. They obey Euclidean
+covariance under proper rotations, with the stated action on
+the labels.
+\end{enumerate}
+Take the countable list large enough to separate the characters.
+For example, use bases at every depth, generic grid points
+dense among separated positions, and their needed depth
+representatives. Equality on these words implies equality
+on all the generating compressions by multilinearity and
+position continuity.
+
+First take the mesh limit on each extracted period and
+then the increasing-period limit for continuum matching.
+For countably many fixed configurations choose a diagonal
+by approximating successively larger finite lists, choosing
+the period large enough for the outer approximations before
+choosing the mesh. All additional subsequences below preserve
+these limits. The application to the assessed construction is
+spelled out in Section~\ref{source}.
+
+\subsection{Result}
+
+The limiting lattices below have infinite extent and
+\emph{fixed} spacings $a_r$. Their links range over compact
+groups. A sequence of joint laws will always be tested first
+on finitely many levels and finitely many links.
+
+\begin{theorem}\label{main}
+Under the preceding hypotheses, for every $\chi\in X$ there
+are a joint law $\nu^\chi$ of the block fields and gauge-invariant
+functions $A^\chi_{T,r}(V_r)$ for the admissible patterns on
+the countable list, with the following properties.
+\begin{enumerate}
+\item The law on levels $j\ge r$ is invariant under translations
+by $a_r\Z^4$ and time reflection. Each level has smooth,
+strictly positive densities on finite sets of links and has
+reflection positivity for functions at times at least $h(r)$
+steps from the plane, with $h(r)$ the buffer of
+\cite[Section~8]{locality}. The observables respect translations
+and reflected adjoints.
+\item For every admissible $T$ and $r'\ge r$,
+\begin{align}
+            \E_{\nu^\chi} A^\chi_{T,r}&=C_T(\chi),\label{selected}\\
+     \E_{\nu^\chi}[A^\chi_{T,r'}\mid V_r]&=A^\chi_{T,r}.
+                                                     \label{tower}
+\end{align}
+The estimates \eqref{Lp}--\eqref{fact} hold with $A^\chi$ in
+place of $F$, with conditional expectations in $\nu^\chi$.
+Their constants can be taken independent of $\chi$. For
+fixed $p$, arity and label bounds they can be chosen with
+\begin{equation}\label{rate}
+       \log C_{p,r}\le b_r^{1+o(1)},\qquad
+       c_{p,r}=c_*\frac{H_r^{2/3}}{b_r B_r},
+\end{equation}
+where $c_*>0$ can depend on these fixed bounds.
+\item There is a diagonal of cutoff trajectories weighted by
+$G\,\Theta G$ and normalized by its mean, where $0\le G\le1$
+is a gauge-invariant continuous cylinder function of one
+block level $J$. Its support and all dependence regions
+can be taken arbitrarily far inside the positive time half
+of the torus. The counterpart on the finest Wilson field is
+a product $g\,\Theta g$ with $0\le g\le1$ supported away from
+the tests, preserving site reflection positivity through the
+chosen plane. The weighted trajectory laws converge to
+$\nu^\chi$. Denote their finite expectations by $\E_*$.
+For each continuous cylinder $B$ on the retained levels
+through $r$, the expectations $\E_*[B X_T]$ converge
+to $\E_{\nu^\chi}[B A^\chi_{T,r}]$. Moreover for every fixed
+finite $p\ge1$, the actual conditional moments satisfy
+\begin{equation}\label{strong}
+  \big\|\E_*[X_T\mid V_r]-F_{T,r}\big\|_{L^p(*)}\to0 .
+\end{equation}
+Their joint moments against continuous cylinders converge
+to those of $A^\chi_{T,r}$.
+\end{enumerate}
+\end{theorem}
+
+The theorem supplies moment and localization bounds in the
+limit. It does not assert a uniform positive probability of
+the selecting events or a finite-period mixing estimate.
+It constructs a law at every $\chi$ by limits of positive
+weights. It requires no choice of a value for an almost
+everywhere defined conditional probability at a null character.
+
+\section{A common trajectory and invariant averages}\label{empirical}
+
+\subsection{The joint unweighted limit}
+
+Apply compactness to all finite sets of links on all fixed
+levels simultaneously. Unused coarse levels can be omitted.
+Fixed links on the embedded grids are read before taking the
+infinite-volume limit. Write $\nu$ for a common subsequential
+law. Its restriction to levels $j\ge r$ has the stated
+symmetries by finite covariance. Each level separately has
+the buffered reflection positivity of \cite[Section~8]{locality}.
+In fact one may include the finest field in the same finite
+reflected form as a local test on $V_r$, provided the two
+halves have disjoint dependence regions. Conditional on
+$V_N$, the auxiliary variables for the two halves are then
+independent. Their integrals give reflected functions of the
+finest links, to which Wilson site reflection positivity
+applies.
+
+For later use we recall why marked quantities converge jointly.
+For a fixed set of level-$r$ links the ordinary marginal
+density is smooth with all derivatives bounded uniformly at
+fixed $r$ and fixed set, and bounded away from zero. The
+independent final draws at these links give this directly.
+For the density with insertion $X_T$ condition first on
+$V_{r+1}$. Its additional factor is $F_{T,r+1}$, uniformly
+bounded in $L^1$ by \eqref{Lp}. Thus a further common
+subsequence gives smooth convergence of every required local
+projection of $F_{T,r}$, by division by the unmarked
+densities. The limits on increasing balls form a martingale
+and converge in each finite $L^p$ to a function $A_{T,r}(V_r)$.
+Here one can use a higher moment in \eqref{Lp}.
+By \eqref{loc}, any fixed mixed product of the $F_{T,r}$
+at any finite list of levels, integrated against a bounded
+continuous cylinder, converges to the product of the $A_{T,r}$
+integrated against that cylinder. Indeed first use the local
+projections at a large fixed radius, with error bounded by
+H\"older and \eqref{loc}. Then pass to the joint limit and
+increase the radius. The same argument applies to fixed
+absolute moments of sums and products. This transfers
+\eqref{Lp}--\eqref{fact} and equivariance. Countably many
+such projections and tests suffice.
+
+\subsection{A residual with summable conditional covariances}
+
+For the moment work on the unweighted joint law. Invariance
+without a specified mesh means invariance under the common
+group of physical integer translations $\Z^4$.
+
+\begin{lemma}\label{residual}
+Suppose $T$ is admissible at $r$ and $r'>r$. Set
+$D=A_{T,r'}-A_{T,r}$. Then $\E_\nu[D\mid V_r]=0$ and for
+$z\in\Z^4$,
+\begin{equation}\label{cond}
+   \big\|\E_\nu[D\,\overline{\tau_z D}\mid V_r]\big\|_1
+                   \le C\e^{-c |z|_\infty}
+\end{equation}
+with constants for the fixed levels and pattern.
+Consequently, for any bounded function $B(V_r)$ and any
+bounded invariant random variable $Z$ on the whole trajectory,
+\begin{equation}\label{tilttower}
+                          \E_\nu[Z B(V_r)D]=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At finite cutoff the Markov chain gives
+$\E[F_{T,r'}\mid V_r]=F_{T,r}$. The first assertion follows
+by passage to the limit against continuous cylinders.
+Write $D_{\reg}=F_{T,r'}-F_{T,r}$ and
+$U=\bar T+z$. For $z$ large enough to separate the two
+patterns, the same identity gives
+\begin{align*}
+ \E[D_{\reg}\,\overline{\tau_zD_{\reg}}\mid V_r]
+       &=\E[F_{T,r'} F_{U,r'}-F_{T\cup U,r'}\mid V_r]\\
+       &\quad + F_{T\cup U,r}-F_{T,r}F_{U,r}.
+\end{align*}
+Use \eqref{fact} at both levels. This only uses the finite
+two-copy hypothesis. For each fixed $z$ take the limit of
+the left side tested against a continuous cylinder on $V_r$
+of sup norm at most one. The bound holds for all such tests,
+so it bounds the total variation of the resulting measure
+on $V_r$ by density and regularity. This proves \eqref{cond}.
+The bounded range of $z$ uses \eqref{Lp}.
+
+For $Q_L=\{0,\ldots,L-1\}^4$ the covariance sum now gives
+\begin{equation}\label{mean}
+      \left\|\frac1{L^4}\sum_{z\in Q_L}\tau_z(BD)\right\|_2
+                         \le C\|B\|_\infty L^{-2}.
+\end{equation}
+In fact group the $L^8$ terms of the squared norm by their
+difference and condition on $V_r$. Each difference occurs
+at most $L^4$ times and \eqref{cond} is summable.
+Invariance of $Z$ gives \eqref{tilttower} by averaging.
+\end{proof}
+
+The identity \eqref{tilttower} permits $Z$ to depend on much
+finer fields. The ordinary unweighted tower property alone
+does not justify this extension.
+
+\subsection{Averages and reflections}
+
+Let $Y_T$ be the invariant projection of $A_{T,r}$ in
+$L^2(\nu)$. It is the limit of its averages over $Q_L$,
+also over $z_L+Q_L$ for arbitrary integer shifts $z_L$.
+Indeed on a difference $f-\tau_z f$ the norm of the average
+tends to zero by the boundary fraction. Such differences
+span a dense subspace of the orthogonal complement of the
+invariants, and averaging is contractive. Translation of
+the whole box preserves the error norm. By interpolation
+using the bounded higher moments the convergence holds in
+every finite $L^p$. In particular $Y_T$ is a function of the
+single field $V_r$. By \eqref{mean} with $B=1$ it is the
+same random variable at every finer level.
+
+On any one level and for any full lattice subgroup of its
+translations preserved by time reflection, the pullback
+$\vartheta$ fixes all invariant $L^2$ functions. To prove
+this, first approximate an invariant $Y$ by a cylinder.
+Translate this cylinder arbitrarily far into the positive
+half space along a time translation of the subgroup, retaining
+the same error. Buffered reflection positivity and passage to
+the limit give
+\[
+                       \E_\nu[\overline{Y\circ\vartheta}\,Y]\ge0 .
+\]
+The reflection is a unitary involution preserving the
+invariant subspace. Its restriction is therefore the identity.
+In particular
+\begin{equation}\label{conj}
+                       Y_{\Theta T}=\overline{Y_T}.
+\end{equation}
+We only need subgroups of the form $a\Z^4$ with $a$ an
+integer multiple of the mesh.
+
+\section{Identification of the character}\label{joint}
+
+\subsection{Separated trains of words}
+
+Let fixed words be moved by independent translations into
+regions increasingly separated in Euclidean time, in a fixed
+order. The mixed continuum expectation tends to
+\begin{equation}\label{train}
+                        \int_X\prod_i C_{T_i}(\chi)\dd\pi(\chi)
+\end{equation}
+uniformly in their spatial displacements. Indeed place each
+word in its own fixed slab. Between the insertions are heat
+operators with gap lengths tending to infinity and spatial
+translations. Replace these operators successively by $P_0$,
+starting at the right. After the preceding replacements the
+vector at the current gap is fixed, because translations
+act trivially on $P_0\cH$. For every fixed $v$ and spatial
+translation $U$,
+\[
+       \|(\e^{-tH}U-P_0)v\|=\|(\e^{-tH}-P_0)v\|\to0 .
+\]
+The remaining factors have bounded norm, uniformly in
+translations. The product of compressions gives
+\eqref{train} by the character formula. No mixing rate is used.
+
+\begin{lemma}\label{same}
+For every finite list of patterns at one common depth,
+\begin{equation}\label{mom}
+              \E_\nu\prod_i Y_{T_i}
+                    =\int_X\prod_i C_{T_i}(\chi)\dd\pi(\chi).
+\end{equation}
+Moreover $Y_T$ as a function of $V_r$ is invariant under
+all $a_r\Z^4$ translations whenever $T$ is admissible at $r$.
+\end{lemma}
+\begin{proof}
+Use a fixed finer level $r'$ at which all the marks together
+are covered by the finite localization estimates when the
+patterns are far apart. This is allowed separately for
+each finite list. At that level approximate $Y_{T_i}$ by
+the average of $A_{T_i,r'}$ over
+\[
+                 4iL(1,1,1,1)+Q_L,\qquad i=1,\ldots,m.
+\]
+H\"older gives convergence of the product in $L^1$.
+Every choice of translates in different boxes separates the
+patterns in each coordinate by a distance tending to infinity.
+For each large fixed $L$ use the joint convergence of the
+conditional moments to evaluate the product by first taking
+the regulator limit. At finite cutoff replace the product
+of the $F_{T_i,r'}$ at those translates by the conditional
+moment of the union. The error in expectation is
+$O(\e^{-cL})$ by iterating \eqref{fact}, using H\"older and
+\eqref{Lp} on the other factors. All constants here may
+depend on the fixed list and $r'$. The expectation of the
+joint conditional moment is the bare cutoff expectation.
+The generic point limit and then \eqref{train} prove
+\eqref{mom}.
+
+For the invariance claim compare the projections on $V_r$
+for translations by $\Z^4$ and $a_r\Z^4$. Their squared
+norms are both $\int_X|C_T|^2\dd\pi$. Indeed apply the same
+two-box proof to $\Theta T,T$ with the respective shift
+meshes, using \eqref{conj} for each subgroup. The finer
+shift average can be calculated directly at level $r$ using
+the two-copy bound. The subspaces of invariants are nested,
+so equality of norms implies equality of the projections.
+\end{proof}
+
+\subsection{Comparing distinct reference depths}
+
+The conditional input at the cutoff was for a common depth.
+We will use reflection positivity to compare the empirical
+means of patterns at two possibly different depths.
+
+\begin{lemma}\label{mixed}
+For any two patterns in the list,
+\begin{equation}\label{Gram}
+       \E_\nu\overline{Y_T}Y_U
+             =\int_X\overline{C_T(\chi)}C_U(\chi)\dd\pi(\chi).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a level $r$ high enough for each separate pattern with
+its two copies. Work first at fixed large $L$, with each
+pattern translated well inside the positive half of the
+torus. For example, use translations in
+$4L(1,1,1,1)+Q_L$ for $T$ and $8L(1,1,1,1)+Q_L$ for $U$.
+The first pattern will be reflected. Take the period much
+larger than these placements. In the next computation $T$
+denotes the translated pattern. Put $F=F_{T,r}$ and let
+$F^l$ be its projection on $\cB_l(T,r)$ for
+$l=\lfloor L/a_r\rfloor$. All supports of $X_T,F^l$
+and the dependence region of $F^l$ fit in the positive
+half with room to spare. Use the joint reflected seminorm
+of the finest and block fields. Expanding and conditioning
+on $V_r$ gives the exact identity
+\begin{align}
+ \|X_T-F^l\|_{\rm refl}^2
+     &=\E[(\Theta X_T)X_T]-\E[(\Theta F)F]\notag\\
+     &\quad+\E[(\Theta(F-F^l))(F-F^l)] .\label{jointnorm}
+\end{align}
+Only the left side is used as a seminorm of a difference.
+In particular $F$ itself need not have positive-time support.
+The first difference is $O(\e^{-cL})$ by the two-copy
+estimate for $T$ and $\Theta T$. The last term has the same
+bound by \eqref{loc}. The reflected norms of $F^l$ and
+$X_T$ are bounded using \eqref{Lp} and \eqref{jointnorm}.
+The same bounds hold separately for $U$.
+
+Apply reflected Cauchy--Schwarz, replacing the two bare
+insertions by the two local projections in the mixed
+correlation. The error is exponentially small. Ordinary
+Cauchy--Schwarz now permits replacing these projections by
+the two full conditional moments with exponentially small
+error. Consequently the averaged joint block correlation
+and the averaged bare correlation have the same iterated
+limit. The former tends to the left side of \eqref{Gram}
+by \eqref{conj}. On the bare side every configuration with
+the first pattern reflected is generic for large $L$.
+Use the mixed-depth point limit and \eqref{train}.
+\end{proof}
+
+\begin{proposition}\label{character}
+There is a random variable $\sen$ with values in $X$ on
+the unweighted trajectory, of law $\pi$, for which
+\begin{equation}\label{char}
+                   Y_T=C_T(\sen)
+\end{equation}
+simultaneously almost surely. For each $r$ it is measurable
+in the completed sigma field of levels $j\ge r$ and is
+invariant there under $a_r\Z^4$ translations, reflection and
+compatible gauge transformations.
+\end{proposition}
+\begin{proof}
+By \eqref{Gram}, patterns representing the same continuum
+values after raising their depths have the same $Y$ in
+$L^2$. Thus \eqref{mom} holds at arbitrary depths by raising
+each finite list to a common depth. Use \eqref{conj} to
+include complex conjugates. Equality of all even absolute
+moments implies $|Y_T|\le\sup_X|C_T|$ almost surely.
+Polynomial approximation on finite products of these closed
+disks identifies the joint law of the countable sequence with
+the image of $\pi$. The map $\chi\mapsto(C_T(\chi))_T$ is a
+continuous injection of a compact space into a Hausdorff
+space. Invert it on its image to obtain $\sen$. Each $Y_T$
+can be read at an arbitrarily fine single level and is
+invariant there by Lemma~\ref{same}, the reflection argument
+and gauge invariance. This gives the stated properties,
+understood up to null sets for each transformation.
+\end{proof}
+
+\subsection{How much information one grid retains}
+
+Here is a useful uniqueness fact at any fixed depth and
+arity. It concerns continuum data, without a stability
+estimate for their recovery.
+
+\begin{proposition}\label{interp}
+Suppose two characters give equal values on all generic
+positions on one fixed grid of mesh $a$ at a given arity,
+for all labels at the depth under consideration, whenever
+the points are mutually at least $D$ apart. Include the
+label spans after proper signed rotations of the axes.
+Then the values agree on all separated configurations at
+that arity and depth.
+\end{proposition}
+\begin{proof}
+Fix generic spatial coordinates on the grid and order the
+time coordinates arbitrarily. Start with all consecutive
+time gaps in $a\N$ sufficiently large. Vary one gap holding
+the others fixed. With a small fixed amount of padding $d>0$
+in that gap, the compressed word for gap length $u>d$ has
+the form
+\[
+                P_0 B\,\e^{-(u-d)H} B'P_0
+\]
+on the vacuum space, for two fixed bounded insertions.
+The padding can be chosen arbitrarily small. The difference
+of the characters vanishes on these operators for all
+sufficiently large integer multiples $u$ of $a$. For
+$x=\e^{-aH}$ this says it vanishes when the middle factor
+is $x^{n-d/a}$ for all sufficiently large integers $n$.
+Their linear span is uniformly dense in the continuous
+functions of $x\in[0,1]$ vanishing at zero. Indeed multiply
+polynomials by a fixed positive power of $x$, first cutting
+off a target near zero. The compressed algebra is norm closed
+and the characters are bounded there. Hence the equality
+holds for every $u>d$ by functional calculus. Let $d$
+decrease to zero. Repeat one gap at a time, starting from
+the product of all sufficiently large discrete gaps.
+Translation invariance permits any common time origin.
+
+Use each spatial coordinate in turn as time, by a proper
+signed rotation. At each step, the coordinates already
+treated may be arbitrary with no coincidences, so the
+previous conclusion supplies all initial discrete gaps in
+the next direction. This gives equality on all generic
+configurations. Extend to separated configurations by
+continuity. The argument uses only one heat variable at a
+time.
+\end{proof}
+
+\section{Uniform bounds under invariant weights}\label{weights}
+
+Fix a sufficiently high level $r$. For this section take
+$0\le W\le1$ to be any invariant function of $V_r$ with
+$w=\E_\nu W>0$. We will apply the result with
+$W=\E_\nu[Z\mid V_r]$ for $Z$ a function of $\sen$. The
+constants must remain bounded when $w$ decreases to zero.
+
+Choose continuous cylinder functions $0\le G_k(V_r)\le1$
+approximating $W$ in $L^1(\nu)$ with errors $\epsilon_k\to0$.
+They may be translated to avoid any prescribed finite set of
+links, since $W$ is invariant. Write
+\[
+      \mathcal L_W(H)=\limsup_{k\to\infty}
+                   \limsup_{\reg}\E[G_k(V_r)H]
+\]
+for a nonnegative quantity $H$ on the finite trajectory.
+Here $\limsup_{\reg}$ uses the chosen diagonal with its
+subsequences. This notation is used only for inequalities
+valid for all such approximants. In particular
+$\mathcal L_W(1)=w$, and for each fixed $k$ and each fixed
+$z\in\Z^4$,
+\begin{equation}\label{move}
+      \lim_{\reg}\E|G_k-\tau_z G_k|
+                =\E_\nu|G_k-\tau_zG_k|\le2\epsilon_k .
+\end{equation}
+
+\subsection{Transfer of rare events}
+
+\begin{lemma}\label{replicate}
+Consider an event $E$ involving fixed levels, with its
+translations defined covariantly. Suppose that for every
+$q$ and arbitrarily large $m$ we can choose $m$ distinct
+physical integer translations so that the intersection
+probability of any $q$ different translates has regulator
+upper limit at most $b^q$, with $0\le b\le1$. Then
+\[
+                     \mathcal L_W(\ind_E)\le wb .
+\]
+\end{lemma}
+\begin{proof}
+Let $J_m$ be the mean of the $m$ translated indicators.
+By stationarity and \eqref{move}, replacing $\ind_E$ by
+$J_m$ in the weighted expectation costs at most $2\epsilon_k$
+in the regulator upper limit. The $q$th moment of $J_m$ has
+upper limit at most $b^q+O_q(1/m)$ by expanding and bounding
+the terms with repeated translations by one. For fixed
+$q>1$, H\"older gives
+\[
+      \mathcal L_W(\ind_E)
+                \le w^{1-1/q}(b^q+O_q(1/m))^{1/q}.
+\]
+Send $m$ and then $q$ to infinity. The argument uses finite
+sets of translations before any regulator limit.
+\end{proof}
+
+We restate the exceptional-set bounds needed from
+\cite[Sections~4--6]{locality}. This also specifies why they
+continue to hold with the factor $w$. At level $j$ put
+$t_j=H_j/\sqrt{b_j}$, $q_j=\lceil A_0/\sqrt{t_j}\rceil$,
+with the constants of the local repair construction.
+Subdivide into boxes with sides between $q_j$ and $2q_j$
+steps. A box is bad if it contains a plaquette whose normalized
+chord exceeds $t_j/C_0$. For a set of boxes $A$, let $d(A)$
+be the minimum total length in lattice steps of walks from
+the marks visiting all their representatives. Use the
+representatives and component convention there. For $k$
+boxes the count with $d(A)\le n$ is at most
+$[C(1+n/k)]^{4k}$. In the estimates below the number of
+marks is fixed.
+
+\begin{lemma}\label{badsets}
+The following bounds hold for fixed levels $j\ge r$, with
+uniform constants for all sufficiently large levels.
+\begin{enumerate}
+\item The event that some set of $k\ge K$ bad boxes has
+$d(A)\le\epsilon^{-1}M_j B_j k$ has weighted upper bound
+\begin{equation}\label{dense}
+              \mathcal L_W(\ind_{\rm event})
+                           \le w\exp(-c H_j^{5/3}K).
+\end{equation}
+Here $\epsilon>0$ is the fixed small constant of the
+pointwise estimates in \cite{locality}.
+\item Fix a common grid site $x$ and a finite list of levels
+with successive differences at least $C\log b_i$, where
+$i$ denotes the larger index. At each listed $j$ ask for a
+bad plaquette with basepoint at physical distance between
+$q_j a_j$ and $b_j^{10}a_j$ from $x$. The event that all
+these annuli contain such a plaquette has weighted upper bound
+\begin{equation}\label{nested}
+                    w\exp\left(-c\sum_j H_j^{5/3}\right).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a prescribed finite set of $k$ boxes use the one-grid
+chessboard estimate of \cite[Section~5]{locality} on many
+widely separated copies. It gives $\exp(-c H_j^{5/3} k q)$
+for $q$ copies. Indeed the greedy separated subcollection
+argument works for the union, since the different copies are
+farther apart than the box widths. It uses only bounded
+packing of the boxes and the union bound on the possible
+plaquette positions. The tiling for reflection can be chosen
+after that selection. Thus Lemma~\ref{replicate} gives a
+factor $w$ times the single-set bound. Sum over sets of each
+fixed size using the stated count and
+$\log(M_j B_j)=O(\log b_j)=o(H_j^{5/3})$. One can first
+truncate the sizes. The omitted large sizes have a uniformly
+summable unweighted tail by the same bound and $G_k\le1$.
+Send the truncation to infinity after taking the limits
+at fixed $w$. This proves \eqref{dense}.
+
+For \eqref{nested}, first prescribe one plaquette at each
+listed level, and translate this entire list. For clarity
+we describe the replication at the first chessboard step.
+As in the nested-grid proof of \cite[Section~5]{locality},
+the dependence regions within the list are disjoint. So are
+the regions of widely separated lists. Given the finest
+field the probabilities multiply. At the first listed
+level $j$, the reflecting tiling has side $a_{j-1}$ in
+physical units. All physical integer translates have the
+same residues modulo this side. A single choice of seam
+offset therefore puts each current basepoint and each
+translated center in cell interiors with the required
+margins. For one list the current factor and the group
+of all remaining factors occupy different cells, and
+distinct lists use disjoint cells. This uses the inner
+radius of the annulus, the level spacing and the small
+dependence halo relative to $a_{j-1}$.
+
+Apply the chessboard inequality. Each current factor costs
+at most $\exp(-H_j^{5/3})$. For each remaining group
+separately one obtains the expectation of its reflected
+copies raised to the reciprocal cell count. This is precisely
+the residual expression in the single-list nested-grid
+proof. Its subsequent bounds are uniform in the admissible
+first seam offset. In that proof the preceding seams are
+multiples of the new cell side, so only the two signs of
+each original coordinate have to be avoided at a later
+tiling. The residual bound applies independently to each
+factor in the inequality. Thus the cost for $q$ prescribed
+translated lists is at most
+$\exp(-q\sum_j H_j^{5/3})$. Apply Lemma~\ref{replicate}
+and sum over at most $C b_j^{40}$ choices of basepoint
+and orientation at each level. This gives \eqref{nested}.
+The torus can accommodate any fixed number of translates
+once the period is large enough.
+\end{proof}
+
+\subsection{Repair ratios}
+
+The ratio test of \cite[Section~4]{locality} at distance
+parameter $D\ge0$ requires
+\[
+       \frac{g(\cI\setminus A)}{g(\cI)}
+             \le\exp\{M_j k(A)+\epsilon(d(A)+D)/B_j\}
+\]
+for every nonempty union $A$ of bad components. Here $\cI$
+is the full set of components, $k(A)$ counts its selected
+boxes, and $g(\cI\setminus A)/g(\cI)$ is the unmarked
+cover-sum ratio for the corresponding partial repair.
+We include the independent auxiliary repair randomness in
+the probability space. Let $R_j(D)$ be failure of this test.
+
+\begin{lemma}\label{repair}
+At the level of the weight,
+\begin{equation}\label{rat}
+     \mathcal L_W(\ind_{R_r(D)})
+                  \le w\exp(-M_r/3-\epsilon D/B_r).
+\end{equation}
+For $j-r\ge C\log b_j$ the same estimate with index $j$
+holds even before taking limits, with $w$ replaced by
+$\E G_k$, including the successive conditioning on earlier
+separated levels used in the stopping argument.
+\end{lemma}
+\begin{proof}
+The latter assertion is the conditional partial-repair
+estimate of \cite[Section~5]{locality}, since the coarser
+data include $V_r$.
+
+For the first assertion truncate the number of selected boxes
+and their walk length. This leaves a bounded region around
+the marks. For fixed $k$ translate the support of $G_k$
+outside this region enlarged by the maximum box diameter.
+The change costs at most $2\epsilon_k$ in the upper limit by
+\eqref{move}. For each prescribed set of $k'$ boxes the
+change from the original field $V$ to the partial repair $V'$
+affects only the links specified by the boxes. In the
+partial-repair proof the original density cancels in the
+integral of the ratio of repaired to original densities.
+The translated $G_k$ is unchanged, hence the integral in
+the new and unchanged links against the repaired density
+now gives $\E G_k$ in place of one. More explicitly, the
+cover-sum ratio is bounded by the density ratio times
+$\exp(b_r H_r^{1/4}k')$ on the prescribed event. The
+density bound on the new links costs
+$\exp(C q_r^4 k'\log b_r)$. The old internal links have
+Haar mass one, and dropping the event in the upper bound
+leaves the unconditioned integral with the translated
+weight. Both costs together are $\exp(o(M_r)k')$.
+
+Markov's inequality and the summation with
+$\e^{-\epsilon d(A)/B_r}$ give \eqref{rat} for the
+truncation. Indeed the summation at each size costs at most
+$(C_\epsilon B_r^4)^{k'}$ by summing the weights of walk
+increments, as in the unweighted argument. The tails in
+size and walk length are uniformly summable also without
+the weight, using half the walk exponent for the latter
+tail. Remove the truncation after the regulator and weight
+limits. This proves \eqref{rat}.
+\end{proof}
+
+\subsection{Uniform moments and conditional estimates}
+
+\begin{lemma}\label{weightedmoment}
+For an admissible pattern with centers on the level-$r$
+grid and any fixed $p\ge1$, at $i=r,r+1$,
+\begin{equation}\label{wm}
+   \mathcal L_W(|F_{T,i}|^p)
+             \le w\exp\big(b_r^{1+o(1)}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At each $j<N$ let $E_j$ be failure of either the ratio test
+at $D=0$ or the density test of Lemma~\ref{badsets} at
+a sufficiently large fixed $K_0$. Stop the martingale of
+conditional moments at the first success at or after $i$,
+or at $N$. The filtration reveals the fields in increasing
+order of level together with the auxiliary repair factors
+through the current level. The Markov property gives the
+conditional moment $F_{T,j}$ in this filtration. The
+pointwise bound on success and the terminal bare bound
+are $\exp(C M_j)$ with an adjusted constant. Since $G_k(V_r)$
+is already known, conditional Jensen gives
+\begin{equation}\label{stopping}
+  \E[G_k |F_{T,i}|^p]\le
+   \sum_{j=i}^N \e^{p C M_j}
+       \E\left[G_k\ind_{\bigcap_{v=i}^{j-1} E_v}\right].
+\end{equation}
+
+Write $S_j=\exp((\log\log j)^2)$. The schedule satisfies
+$b_j=j S_j^{o(1)}$ and $H_j=S_j^{1+o(1)}$, uniformly for
+levels in $[j/2,j]$ with the large index on the right.
+For $j\ge4(r+1)$ sufficiently large, the upper limit of the
+weighted probability on the right of \eqref{stopping} is at
+most $w\exp(-j S_j^{4/3})$. We include the details of this
+step because a loss of a power of $w$ would affect selection.
+
+Take $l\ge c j/\log j$ indices from $[j/2,j-1]$ spaced
+by $\lceil C\log j\rceil$ with $C$ sufficiently large.
+If at least a third have a failed ratio, sum over sublists
+and apply the conditional part of Lemma~\ref{repair}
+successively, retaining $\E G_k$ at the end. The resulting
+upper limit is at most
+$w\,2^l\exp(-c l\min_v M_v)$ over the chosen indices.
+If any chosen density violation has size at least $b_v^5$,
+\eqref{dense} gives an upper bound
+$w l\exp(-c\min_v b_v^5)$. In the remaining case at least
+a third of the indices have a violating set with size
+between $K_0$ and $b_v^5$. Each gives a bad plaquette in
+the stated annulus around a mark. Indeed only a bounded
+number of boxes meet the radius-$2q_v$ balls about all
+marks. Take $K_0$ larger than this bound. A box outside
+the balls is reached from some mark at cost at most
+$\epsilon^{-1} M_v B_v b_v^5$, which together with its
+diameter is below $b_v^{10}$ for large $v$.
+At least a fixed fraction of these indices have a common
+mark. Sum over its choices and sublists, applying
+\eqref{nested}. This costs at most
+$w C_T 2^l\exp(-c_T l\min_v H_v^{5/3})$. The three bounds
+give the asserted persistence estimate.
+
+For $j<4(r+1)$ use just the mean of $G_k$. These terms cost
+at most $w\exp(b_r^{1+o(1)})$ in the upper limit.
+The persistence estimate controls the remaining series since
+$M_j=j S_j^{1+o(1)}$. To justify the infinite sum first
+fix a truncation. The omitted tail is uniformly bounded
+by the unweighted persistence sum of
+\cite[Section~6]{locality}, since $G_k\le1$. It tends to
+zero independently of the regulator and $k$. Then remove
+the truncation at fixed $w>0$. This proves \eqref{wm}.
+\end{proof}
+
+Let $\nu_W=W\nu/w$. All projections on $V_r$ in the next
+proposition are taken with this law.
+
+\begin{proposition}\label{uniform}
+The moments and estimates \eqref{Lp}--\eqref{fact} for
+$A_{T,r}$ hold in $\nu_W$ with \eqref{rate} independently
+of $W$. For each finite set of links at level $r$, the
+density and the density with insertion $A_{T,r}$ have
+bounds on all derivatives independent of $W$ at fixed
+level, pattern and set. The ordinary density has a strictly
+positive lower bound independent of $W$.
+\end{proposition}
+\begin{proof}
+We first give the weighted estimates at finite cutoff in
+the successive upper limits above. For $D\ge C M_r B_r$
+the pointwise estimates of \cite[Section~4]{locality} use
+the ratio test at $D$ and the density test with
+$K=\lfloor\epsilon D/(M_r B_r)\rfloor$. Their failure has
+weighted upper bound
+\[
+               Cw\exp\big(-c H_r^{5/3}D/(M_r B_r)\big)
+\]
+by Lemmas~\ref{badsets} and~\ref{repair}. On success the
+factorization error for patterns separated by at least $D$
+steps is at most $C\e^{-cD/B_r}$. For two configurations
+agreeing on the radius-$D$ neighborhoods and good with the
+same repair randomness, the corresponding conditional
+moments differ by at most this last bound. These are
+pointwise statements about the unweighted $F_{T,r}$.
+
+Under the probability tilted by $G_k(V_r)$ take two
+conditionally independent copies of $V_r$ given the
+restriction to the indicated neighborhoods, with common
+independent repair factors. Both marginals have the tilted
+law. Thus the union bound on the exceptional events uses
+the preceding weighted probabilities divided by $\E G_k$.
+H\"older with \eqref{wm} at fixed higher orders controls
+the exceptional contributions uniformly after normalization.
+Conditional Jensen bounds the error of projection under the
+tilted law by the norm of the difference between the two
+copies. The same H\"older argument gives the product
+estimate. Taking the indicated limits costs a fixed power
+in the exponential rate, so $c_{p,r}$ in \eqref{rate} is
+allowed. Shorter distances are covered by \eqref{wm} and
+an extra factor $\exp(C c_{p,r}M_r B_r)$, of logarithm
+$O(H_r^{5/3})$. No factor depending inversely on $w$ remains.
+
+We verify passage to the projected functions. Fix a finite
+set $L$ of links. Choose the approximating cylinders $G_k$
+off $L$ by translation. For large regulators the last
+independent draws at $r$, with predictions $Q_e$ and densities
+$k_{r,e}$, give the unnormalized marked density at $v$ as
+\begin{equation}\label{density}
+   \E\left[G_k(V_r) F_{T,r+1}(V_{r+1})
+                     \prod_{e\in L}k_{r,e}(v_e,Q_e)\right].
+\end{equation}
+Here the expectation uses the outside draws. To see the
+formula, conditioning on $V_r$ first identifies the insertion
+as $F_{T,r}$, while conditioning on $V_{r+1}$ before the
+draws gives the displayed factor $F_{T,r+1}$. For the
+ordinary density omit that factor. The kernels are uniformly
+positive and bounded and have bounded derivatives of all
+orders in $v_e$ at fixed $r$. Equation \eqref{wm} at $r+1$
+bounds the upper limits of all these derivative norms by
+a constant times $w$. The ordinary density is bounded below
+by $c_{r,L}\E G_k$.
+
+For a fixed $k$, convergence against continuous functions of
+the links follows from the joint convergence with the
+cylinder $G_k$. Uniform derivative bounds at fixed $k$
+and compactness upgrade this to smooth convergence. As
+$k\to\infty$, boundedness and $L^1$ convergence of $G_k$
+give convergence of all fixed moments against the weight,
+using H\"older for the insertions. The same smooth
+compactness applies by \eqref{density}. After division by
+the ordinary density, local projections therefore converge
+uniformly to the projections under $\nu_W$. This justifies
+passing to the limit also in the errors of projection, by
+the joint moment convergence and local approximation. The
+derivative and positivity assertions follow after dividing
+the densities by their mean weight.
+\end{proof}
+
+\section{Selection at every character}\label{prepare}
+
+Let $Z$ be a bounded nonnegative function of $\sen$,
+with $0\le Z\le1$ and $\E_\nu Z>0$. Write $\nu_Z$ for
+the normalized tilted law. By Proposition~\ref{character}
+it has the translation symmetries on every finer
+subtrajectory, and the reflection and gauge symmetries.
+On $V_r$ it is exactly the tilt by the invariant function
+$W_r=\E_\nu[Z\mid V_r]$. Proposition~\ref{uniform} applies.
+For reflection positivity, approximate $\sqrt{W_r}$ by
+bounded local functions and shift them arbitrarily far into
+the positive half space. Invariance preserves the error.
+Reflection fixes $\sqrt{W_r}$ by the argument in
+Section~\ref{empirical}. Multiply each fixed bounded local
+test by the approximants and use the unweighted reflection
+inequality. The limit gives the desired weighted inequality.
+Finally \eqref{tilttower} gives the conditional identity
+between any two levels, and invariance gives
+\begin{equation}\label{read}
+                \E_{\nu_Z} A_{T,r}
+                       =\E_{\nu_Z}Y_T
+                       =\E_{\nu_Z} C_T(\sen).
+\end{equation}
+
+\subsection{The common conditional kernels}
+
+We record a compatibility of the block laws under selection.
+Denote by $\cF_r$ the sigma field generated by levels $i\le r$
+that were retained and by $\cF^j$ that of all $i\ge j$.
+
+\begin{lemma}\label{kernels}
+For $j>r$ and each continuous cylinder $B$ on levels $i\le r$
+there is a bounded measurable function $K_B$ of a fixed finite
+set of links of $V_j$ such that
+\begin{equation}\label{forward}
+                    \E_{\nu_Z}[B\mid\cF^j]=K_B(V_j)
+\end{equation}
+for every such $Z$, with the same function. Also
+\eqref{tilttower} holds for bounded $\cF_r$-measurable $B$.
+\end{lemma}
+\begin{proof}
+At finite cutoff the conditional expectation of $B$ given
+the fields at $j$ and finer levels is a function of $V_j$
+alone. By locality of the transitions only a fixed finite
+set of input links is needed. Even if the transition rules
+vary with the cutoff, these functions are bounded by
+$\|B\|_\infty$. Pass to a weak star subsequence in $L^\infty$
+of product Haar measure on this finite set, with limit $K_B$.
+
+Test against a product of a continuous cylinder on $V_j$ and
+a continuous cylinder on strictly finer levels. The density
+on the finite links of $V_j$ with the latter insertion is
+uniformly smooth by the last independent draws, with the
+sup norm of that insertion as an extra factor. It converges
+uniformly by compactness and joint weak convergence. Thus
+the weak star limit gives \eqref{forward} under $\nu$,
+first for product tests and then by density. Only the
+existence of a version is at issue, so the subsequence can
+be taken for each $B$ separately. Since $Z$ is
+$\cF^j$-measurable, the same equation holds after the tilt.
+The residual argument of Lemma~\ref{residual} works with
+conditioning on $\cF_r$ throughout, by the finite Markov
+property and passage against continuous cylinders. This
+gives its last assertion for the enlarged class of $B$.
+\end{proof}
+
+\subsection{A possible null character}
+
+Fix $\chi\in X$ and enumerate the patterns as $T_1,T_2,\ldots$.
+Use the weights
+\[
+    Z_k=\ind_{\{\max_{i\le k}|Y_{T_i}-C_{T_i}(\chi)|<1/k\}},
+                      \qquad w_k=\E_\nu Z_k .
+\]
+Equation \eqref{char}, continuity and full support imply
+$w_k>0$. No positive lower bound as $k\to\infty$ is assumed.
+Pass to a weakly convergent subsequence of the laws
+$\nu_{Z_k}$ on the compact product of all block variables.
+Call its limit $\nu^\chi$.
+
+For every fixed set of links on one level the densities
+converge smoothly by Proposition~\ref{uniform}. Extract
+simultaneously for the countably many marked densities.
+The ordinary lower bounds give smooth convergence of all
+local projections of $A_{T,r}$ under these varying laws.
+The limiting projections are consistent on nested sets.
+Indeed pass their defining integral identity against
+continuous tests on the smaller set. On increasing balls
+they converge in every finite $L^p$ to functions
+$A^\chi_{T,r}$ by the moment bounds and the martingale
+convergence theorem. The projection error bound also passes
+to the limit. One can first compare a fixed projection with
+a larger one by Jensen under $\nu_{Z_k}$, then increase the
+larger set after passing to the limit.
+
+It follows that all fixed mixed moments of the $A_{T,r}$
+against continuous cylinders converge to the corresponding
+moments of $A^\chi_{T,r}$. For this statement with changing
+laws the uniformity of Proposition~\ref{uniform} is essential.
+First approximate every term by its local projection at a
+large fixed radius, with error uniformly small by H\"older.
+Pass to the limit for the local terms and then let the
+radius tend to infinity. Equation \eqref{read} now gives
+\eqref{selected}. The conditional identities tested against
+continuous functions give \eqref{tower}, even with
+conditioning on $\cF_r$. The same approximation proves
+\eqref{fact}. Symmetry, equivariance and the reflection
+inequality pass on local tests and hence by closure. In
+particular all the assertions on the selected law in the
+first two parts of Theorem~\ref{main} hold.
+
+The forward law \eqref{forward} is retained too. Approximate
+$K_B$ in $L^1$ of its finite Haar product by continuous
+functions. For a fixed bounded cylinder on $\cF^j$, the
+error is uniformly small by the marginal upper bounds at
+level $j$, both along the sequence and at its limit. Thus
+\eqref{forward} passes to $\nu^\chi$. This assertion about
+the limiting conditional kernels does not require pointwise
+convergence of the cutoff transition probabilities.
+
+\subsection{Realization by nonnegative weights at finite cutoff}
+
+We finish the proof of Theorem~\ref{main}. For fixed $k$
+and a finite list of tests take $J$ large enough that all
+$Y_{T_i}$ for $i\le k$ are measurable on $V_J$. Also take it
+above all the tested block levels and high enough for the
+conditional estimates of the tested patterns. Under $\nu$,
+approximate $\sqrt{Z_k}$ in $L^2$ by a continuous cylinder
+$G(V_J)$ between zero and one. Gauge averaging on its
+finite set of sites preserves these requirements and does
+not increase the error. Translate the cylinder by a large
+positive integer time, retaining the error by invariance.
+Time reflection fixes the target. Thus
+\begin{equation}\label{weight}
+         \|G\,\Theta G-Z_k\|_{L^2(\nu)}
+                         \le 2\|G-\sqrt{Z_k}\|_{L^2(\nu)}.
+\end{equation}
+The cylinder can be placed arbitrarily far from the finite
+tests, with both halves and their dependence regions away
+from the reflecting plane and, eventually, the opposite
+seam of the torus.
+
+At finite cutoff, for a bounded continuous cylinder $B$ on
+the retained levels through $r\le J$, the Markov property
+gives
+\begin{equation}\label{finite}
+   \E[(G\,\Theta G) B X_T]
+                     =\E[(G\,\Theta G) B F_{T,J}].
+\end{equation}
+For the tests involving $X_T$ we use $r$ at which $T$ is
+admissible. For fixed $J$ and the fixed placed cylinder, the
+right side converges to the analogous expression with
+$A_{T,J}$ in the joint limit. By \eqref{weight} its difference
+from $\E_\nu[Z_k B A_{T,J}]$ is at most the right side of
+\eqref{weight} times $\|B\|_\infty\|A_{T,J}\|_2$. The latter
+moment can depend on $J$ but is finite. By Lemma~\ref{kernels}
+this last expectation with $Z_k$ equals
+$\E_\nu[Z_k B A_{T,r}]$. The unmarked tests follow directly
+from \eqref{weight}. First make all these errors as small
+as desired compared to $w_k$ and the required accuracy
+for the finite list, then take a sufficiently late regulator.
+In particular the normalizing mean can be made arbitrarily
+close to $w_k$ in relative error.
+
+Conditional on $V_N$, the two distant halves of the weight
+have disjoint auxiliary randomness. Their conditional
+expectations are a pair $g,\Theta g$ by covariance, with
+$g$ gauge invariant and $0\le g\le1$. Thus the marginal
+on the finest links has positive weight $g\,\Theta g$ in
+the sense of a nonnegative density of positive integral.
+For any positive-half test $f$ the unnormalized reflected
+form is the unweighted one for $gf$, hence nonnegative.
+The argument needs only this particular plane of reflection
+at finite period. It does not assume invariance of a
+weighted finite torus under time translations.
+
+\subsection{Actual conditional moments in the weighted measures}
+
+We prove \eqref{strong}, since the unweighted conditional
+moment need not be a conditional moment under a change of
+probability. Keep $k,J,G$ fixed for the moment, with $J>r$.
+Set $W'=G\,\Theta G$ and
+$D_{\reg}=F_{T,J}-F_{T,r}$. For any
+$\cF_r$-measurable $B_{\reg}$ with $|B_{\reg}|\le1$, even
+if it depends on the entire finite box, the bound
+\eqref{mean} holds at finite cutoff for each fixed $L$
+and all sufficiently large regulators. Indeed the finite
+conditional covariance calculation is uniform on differences
+of shifts in $Q_L$ when the period exceeds the diameter of
+the tests plus $4L$ by a sufficient margin. No locality of
+$B_{\reg}$ occurs in that estimate.
+
+Write $M_L$ for averaging over the physical integer shifts
+in $Q_L$. By stationarity of the unweighted finite trajectory,
+\begin{align*}
+ |\E[W' B_{\reg}D_{\reg}]|
+     &\le\big|\E[W'M_L(B_{\reg}D_{\reg})]\big|\\
+     &\quad+\|D_{\reg}\|_2
+                       \max_{z\in Q_L}\|W'-\tau_{-z}W'\|_2 .
+\end{align*}
+The first term is at most $C_{T,r,J}L^{-2}$. For each
+fixed $L$, the upper limit of the maximum is at most
+$2\|W'-Z_k\|_{L^2(\nu)}$ by invariance of $Z_k$ and
+convergence of the cylinder integrals. Send $L$ to infinity
+after taking the regulator upper limit. Taking the supremum
+over the bounded $B_{\reg}$ before these limits and using
+\eqref{finite} gives
+\begin{equation}\label{strongone}
+ \limsup_{\reg}
+ \big\|\E_*[X_T\mid\cF_r]-F_{T,r}\big\|_{L^1(*)}
+      \le \frac{C_{T,r,J}}{w_k}\|W'-Z_k\|_{L^2(\nu)}
+\end{equation}
+when the limiting weight is at least $w_k/2$. Here the star
+refers to the current weight $W'$. By Jensen and
+\eqref{finite}, the $L^{2p}(*)$ norm of the same difference
+is bounded, for sufficiently late regulators, by
+\[
+   (4/w_k)^{1/(2p)}
+       \big(\|F_{T,J}\|_{2p}+\|F_{T,r}\|_{2p}\big).
+\]
+This is finite uniformly in the regulator for fixed $k,J$.
+Thus the placement and accuracy in \eqref{weight} can achieve
+an arbitrarily small $L^p(*)$ error for any finite list,
+by interpolation. Projecting onto $V_r$ only decreases the
+error.
+
+Finally, the mixed products of the original $F_{T,r}$
+against continuous cylinders converge under the successive
+choices to the moments of the $A^\chi_{T,r}$. For fixed $k$
+and $G$ this follows by joint convergence with the bounded
+cylinder $W'$. Replacing it by $Z_k$ has error bounded by
+\eqref{weight} and H\"older using unweighted moments, to
+arbitrary relative precision at this stage. Then use the
+convergence under $\nu_{Z_k}$ already proved. Take a diagonal
+with increasing finite lists of such products, all positive
+integer moment bounds, tests in countable uniformly dense
+families of continuous cylinders and the errors in
+\eqref{strongone} after interpolation. Choose the radii of
+the empty regions about the tests to tend to infinity in
+physical units. Uniform approximation on each compact link
+set now gives convergence for every fixed continuous cylinder,
+since the indicated moments are bounded along the diagonal.
+The same conclusion for the actual weighted conditional
+moments follows by \eqref{strong} and H\"older. For the
+expectations of $B X_T$ use the stronger conclusion with
+$\cF_r$ in \eqref{strongone}. This completes the proof of
+Theorem~\ref{main}.
+
+The diagonal depends on the character. The uniformity in
+the theorem is in the limiting estimates. There is no
+claim of a regulator error uniform over characters. In
+particular the required accuracy of the cylinder in
+\eqref{weight} may deteriorate both with $w_k$ and with
+the chosen finer level $J$.
+
+\section{A momentum band in the selected law}\label{spectral}
+
+We describe the remaining dynamical estimate on the selected
+law and a consequence of nonzero spectral projection on the
+light cone. The latter is stronger than the statement that
+there is no strict exponential improvement.
+
+\subsection{Selected stress and the physical threshold}
+
+Use the designated phase, with the additional hypotheses of
+the vacuum threshold comparison of \cite[Section~1]{spin}.
+In particular the centered Lorentz stress has a positive
+covariant spectral disintegration in the forward cone, and
+its translation Ward identity holds for the full generating
+field family with the indicated slab bounds. Let
+$H_{\rm phys}$ be the Hamiltonian of this phase and suppose
+$\ker H_{\rm phys}=\C\Omega$, $\Omega^\perp\ne0$. Write
+\[
+                   m=\inf\operatorname{spec}
+                               (H_{\rm phys}|_{\Omega^\perp}).
+\]
+For positive squared mass $s=E^2-|\mathbf p|^2$ use
+$\dd^3\mathbf p/((2\pi)^3 2E)$ on the mass shell and
+the rest-frame orthogonal projectors on scalar and traceless
+symmetric spatial tensors with the Frobenius inner product.
+Let $\rho_0,\rho_2$ be their measures and set
+\begin{equation}\label{sigma}
+       \dd\sigma(s)=\frac{\dd\rho_0(s)+2\dd\rho_2(s)}{3s^2},
+        \qquad M=\inf\{\sqrt s:s\in\supp\sigma,\ s>0\}.
+\end{equation}
+Now all these measures are in the designated phase.
+The spin-two comparison implies
+\begin{equation}\label{mass}
+                    m\le M\le M_2\le2m<\infty ,
+\end{equation}
+where $M_2$ is the timelike spin-two mass threshold. For
+the first bound use positivity and the presence of each
+mass in the corresponding stress representation at momenta
+arbitrarily close to rest. For the last finiteness, the
+nonzero vacuum complement contains a nonzero projection on
+some bounded positive energy interval by spectral exhaustion.
+This argument allows $m=0$.
+
+Fix a sufficiently high level $r$ with $a=a_r$. Use
+Theorem~\ref{main} for the Minkowski-normalized stress
+components with indices $01$ and $23$, labeled $1,2$, at
+time $a$ and spatial location zero, and their reflected
+translated pairs. Fix the overall sign of the crossed pair
+so that its timelike density relative to
+$\dd^3\mathbf p/((2\pi)^3 2E)$ is
+$E p_1 p_2 p_3\dd\sigma(s)$ with the spatial Fourier convention
+below. This follows by boosting the rest projectors, as in
+\cite[Section~2]{cross}. Write $A_i$ for the selected
+one-mark observables. For integer $y$ with $y_1y_2y_3\ne0$
+and all sufficiently large $n$,
+\begin{equation}\label{lag}
+ \left|C_{\Theta i\cup(j+(2na,ay))}(\chi)-
+       \E_{\nu^\chi}[(\Theta A_i)\tau_{(2na,ay)}A_j]\right|
+                              \le C_r\e^{-2c n}.
+\end{equation}
+Here $i,j$ in the word stand for the marks including their
+positions. Indeed the union is generic with the required
+separation, so apply \eqref{selected} and \eqref{fact}.
+Use a common $c>0$ for \eqref{lag} and \eqref{loc} at
+$p=2$.
+
+We recall the reconstruction of \cite[Sections~2--5]{cross}.
+On the reflection Hilbert space of $\nu^\chi$ for times at
+least $h=h(r)$ steps write $[F]$ for the class of a positive
+half-space function. Let $T$ now denote the self-adjoint
+one-step contraction, and $\Pi$ the joint resolution of
+$T^2$ and spatial translations with multipliers $x$ and
+$\exp(\mathrm i y\cdot\theta)$, $\theta\in[-\pi,\pi)^3$.
+In the remainder of this section $\tau_j$ abbreviates
+translation by $j$ time steps. Set $d_l=l+h+1$ and
+\begin{align}
+    f_l^i&=(P_l-P_{l-1})A_i,\qquad
+    F_l^i=\tau_{d_l}(1-\tau_2)f_l^i,\qquad v_l^i=[F_l^i],\notag\\
+    w_i&=\sum_{l\ge0} T^{-d_l}\ind_{\{|T|>\e^{-q}\}}v_l^i ,
+                \qquad 0<q<\min(c,\pi),\label{vectors}
+\end{align}
+where $P_l$ is projection onto the radius-$l$ neighborhood
+in $L^2(\nu^\chi)$ and $P_{-1}=0$. By \eqref{loc},
+$\|F_l^i\|_2\le C_r\e^{-cl}$, so the inverse powers restricted
+as indicated give a convergent series.
+
+Use a nonempty open patch $D$ with closure in
+$\{z_i>0,\ 1<|z|<2\}\subset\R^3$. Write $\Gamma$ for the
+union of all sign images of $pD$, where $p>0$ is a fixed
+physical momentum with $3ap<q$. On $x\in(\e^{-2q},1)$ use
+$E=-(2a)^{-1}\log x$, $\mathbf p=\theta/a$. Put
+\[
+  \cS=\{(x,\theta):\e^{-2q}<x<1,\quad
+      \mathbf p\in\Gamma,\quad 0<E^2-|\mathbf p|^2\le p^2\}.
+\]
+There is no assumption on additional block spectrum outside
+this region. Define
+\begin{equation}\label{An}
+ A_n^{\rm cr}=\int_{\cS}\sgn(\theta_1\theta_2\theta_3)
+                   (x\e^{2|\theta|})^n
+                                 \dd\ip{w_1}{\Pi w_2}.
+\end{equation}
+The odd projection in all three angles uses exactly the
+coefficients in \eqref{lag}. The crossed identity of
+\cite[Theorem~2.1]{cross}, applied to these selected data,
+gives, with $k_a(E)=\e^{-2aE}(1-\e^{-2aE})^2$,
+\begin{equation}\label{formula}
+ A_n^{\rm cr}=\frac4{(2\pi)^3}\int_{(0,p^2]}\int_{pD}
+          p_1p_2p_3\, k_a(E)
+          \e^{-2na(E-|\mathbf p|)}\dd^3\mathbf p\,\dd\sigma(s),
+\end{equation}
+where $E=\sqrt{s+|\mathbf p|^2}$. Thus the measure giving
+these moments is positive. Only strictly timelike mass
+enters the formula.
+
+\begin{corollary}\label{threshold}
+If $A_0^{\rm cr}=0$, then $m\ge p/2$. Otherwise, with
+$R_D=\sup_{z\in D}|z|$,
+\[
+    \lim_{n\to\infty}-\frac1{2na}\log A_n^{\rm cr}
+                  =\sqrt{(R_Dp)^2+M^2}-R_Dp .
+\]
+In this case strictly positive decay rate is equivalent to
+$m>0$ in the designated phase.
+\end{corollary}
+\begin{proof}
+Use \eqref{formula} and \eqref{mass}. The lower support point
+of $E-|\mathbf p|$ in the positive integral is the displayed
+value, by monotonicity in $s$ and in $|\mathbf p|$. Each open
+neighborhood of that point has positive measure, which gives
+the exponential rate. If the measure is zero then
+$\sigma((0,p^2])=0$, so $M\ge p$.
+\end{proof}
+
+\subsection{A lower bound on repeated prediction}
+
+Let $\widehat B_n$ be the multiplier
+$\e^{2n|\theta|}\ind_{a\Gamma}(\theta)$ on spatial translations
+in the ordinary $L^2(\nu^\chi)$. Take any contractions $R_n$
+there whose adjoints fix all functions of the future from
+step $2n+h$ onwards. Products of conditional expectations
+onto sigma fields containing this future qualify. Put
+\[
+   \mathcal D_n(F)=\|\widehat B_n R_n\overline{\Theta F}\|_2,
+   \qquad W_n=\ind_{\cS}(\Pi) T^n \e^{n|\theta|}.
+\]
+The latter operator is on the reflection space, with the
+indicator denoting spectral projection. It has norm at most
+one. As in \cite[Theorem~6.1]{cross}, for $F$ supported
+at times at least $h$,
+\begin{equation}\label{test}
+         \mathcal D_n(F)\|F\|_2
+                 \ge\|W_n[F]\|^2 .
+\end{equation}
+Indeed test the vector in $\mathcal D_n$ against $\tau_{2n}F$.
+The spatial multiplier preserves the future subspace, so
+$R_n^*$ drops out. The result is the integral of
+$x^n\e^{2n|\theta|}$ over the whole angular band against the
+positive measure of $[F]$. Restriction to $\cS$ proves
+\eqref{test}.
+
+\begin{theorem}\label{null}
+In addition assume the real-time hypotheses of
+\cite[Section~1]{null} in the designated phase. If the
+physical joint projection on $E>0$, $E^2-|\mathbf p|^2=0$
+is nonzero, then for sufficiently large $n,N$,
+\begin{equation}\label{log}
+     A_n^{\rm cr}\ge\frac{c_1}{n\log^6 n},\qquad
+                 \sum_{n=1}^N A_n^{\rm cr}\ge c_2\log N .
+\end{equation}
+There is one positive-half-space $F$, exponentially
+approximable in $L^2(\nu^\chi)$ by local functions, such
+that for \emph{every} sequence of the allowed predictions,
+\begin{equation}\label{sum}
+     \limsup_{N\to\infty}
+        \frac1{\log N}\sum_{n=1}^N\mathcal D_n(F)>0 .
+\end{equation}
+All constants in these conclusions may depend on the
+phase, level and band.
+\end{theorem}
+\begin{proof}
+The real-time input uses a translation-generating stress on
+the common domain of compact field words, with the local
+charge identity, covariance, locality and temperedness
+specified in \cite{null}. Its null-projection theorem gives
+for all sufficiently small $S,\delta>0$,
+\begin{equation}\label{forced}
+    \rho_2((0,S])\ge c\frac{S^3}{\log^6(1/S)},\qquad
+       \int_{[\delta,1]}s^{-3}\dd\rho_2(s)
+                                \ge c\log(1/\delta)
+\end{equation}
+in fixed reference units. On the patch,
+$E-|\mathbf p|\le s/(2p)$, and the inner integral in
+\eqref{formula} is bounded below by
+$c_D a^2p^8\e^{-nas/p}$. For the first inequality in
+\eqref{log}, keep $s\le p/(an)$ and use \eqref{sigma} and
+\eqref{forced}. For the sum keep
+$p/(aN)\le s\le s_0'$ with fixed sufficiently small
+$s_0'<\min(1,p^2)$. The sum of the exponentials is bounded
+below by a positive constant times $1/s$ on this interval,
+and the integral in \eqref{forced} above $s_0'$ is finite.
+This proves \eqref{log}.
+
+Choose $q<q'<c$ and independent uniform signs $\eta_{i,l}$.
+Use the family
+\[
+    F(\eta)=\sum_{i=1}^2\sum_{l\ge0}
+                  \eta_{i,l}\e^{q'd_l}F_l^i .
+\]
+These are uniformly bounded in $L^2$ and the tail after
+radius index $l$ is exponentially small in $l$. The terms
+through that index are supported in a region of radius
+$O(l+h+1)$. By \eqref{An}, Cauchy--Schwarz and commutation
+of the joint multipliers,
+\begin{align*}
+ A_n^{\rm cr}
+  &\le\tfrac12\sum_i\|W_n w_i\|^2\\
+  &\le C\sum_{i,l}\e^{2q'd_l}\|W_n v_l^i\|^2
+   = C\E_\eta\|W_n[F(\eta)]\|^2.
+\end{align*}
+Indeed the second line uses the square summability of
+$\e^{-(q'-q)d_l}$. For
+$X_N=\sum_{n=1}^N\|W_n[F(\eta)]\|^2$ this gives
+$\E_\eta X_N\ge c\log N$. Moreover
+$\E_\eta X_N^2\le3(\E_\eta X_N)^2$. To see this, regard
+$X_N$ as the squared norm of one sign series in the direct
+sum of $N$ Hilbert spaces. For a finite series with vectors
+$u_j$, the variance of its squared norm is
+$4\sum_{j<k}(\operatorname{Re}\ip{u_j}{u_k})^2
+\le2(\sum_j\|u_j\|^2)^2$. Pass to the limit using absolute
+norm convergence.
+
+By Cauchy--Schwarz the event
+$X_N\ge\frac12\E_\eta X_N$ has probability at least $1/12$.
+The limsup of these events has probability at least $1/12$
+as well. Fix one choice of signs in that limsup, independently
+of all $R_n$. Then \eqref{test} proves \eqref{sum}.
+\end{proof}
+
+In particular an $o(1/n)$ bound for all the indicated
+observables would exclude the null projection. The argument
+does not exclude timelike spectral weight approaching zero
+without a null projection.
+
+\begin{proposition}\label{localcost}
+With the assumptions of Corollary~\ref{threshold}, a
+sufficient bound for a positive physical threshold on this
+one selected level is
+\begin{equation}\label{needed}
+ \mathcal D_n(F_l^i)\le C\e^{K l-\delta n}\|F_l^i\|_2
+          \qquad(i=1,2,\ l\ge0,\ n\ge1)
+\end{equation}
+for some finite $C,K\ge0$, $\delta>0$ and allowed $R_n$.
+The cost exponent $K$ need not be small relative to $c$.
+\end{proposition}
+\begin{proof}
+In the bound for $A_n^{\rm cr}$ in the proof of
+Theorem~\ref{null}, use \eqref{test} and \eqref{needed}
+for $l\le\alpha n$, with $K\alpha<\delta/2$ and $\alpha>0$.
+The sum there is $O(\e^{-\delta n/2})$ by the decay of
+$\e^{q'd_l}\|F_l^i\|_2$. For $l>\alpha n$ use only
+$\|W_n\|\le1$, giving $O(\e^{-2(c-q')\alpha n})$.
+Apply Corollary~\ref{threshold}.
+\end{proof}
+
+The inequality \eqref{needed} acts on actual local
+projections of the selected conditional moments. It
+includes the angular factor restoring light-cone decay.
+An ordinary exponential bound without that factor need
+not give a strict improvement. Additional block spectrum
+may contribute to \eqref{needed}, so necessity of this
+particular sufficient condition is not claimed.
+
+\section{The assessed family and limitations}\label{source}
+
+We identify the inputs for the Wilson application. Links
+in this section refer to the fixed version of the October
+submission in \cite{ym}. We use its results externally
+under the analytic interpretation in \cite{locality,phase}.
+We have not rebuilt that formal development, and the new
+proofs above are not part of it.
+
+\subsection{Trajectory, marks and inclusions}
+
+Use the single
+\src{Independent/ConstructionRun}{\texttt{fundedRun}} of
+\cite[Section~10]{locality}, for a compact connected simply
+connected simple matrix group and a fixed positive penalty.
+That section verifies the finite conditional inputs under
+the cited source estimates. In particular the
+\src{Lattice/Scale}{schedule} uses nested spacings independent
+of the physical period. The
+\src{Source/Construction}{calibrated cylinders} have the
+translation, reality, signed rotation and gauge laws there.
+These give the transforms in Section~\ref{inputs}. The
+localization argument uses the bounds on the actual
+multi-insertion push for a fixed common reference depth
+in \src{MergeProof/Badlands}{\texttt{Geyser.at}}, as in
+\cite{locality}. It uses no simultaneous bound over
+unbounded depths or arities. The estimates involving
+annuli, repair factors and conditional final draws all
+refer to this same trajectory.
+
+The \src{Spec/Closed}{final witness} includes the generic
+point limits of \src{Extraction/Limits}{the extraction}.
+For any fixed generic pattern on the union of the nested
+grids all centers lie on one grid. The lemma
+\src{Cells/Transforms}{\texttt{eventual\_grid}} applies
+with separate label tokens in the different slots. The
+\src{Space/Configurations}{generic condition} is imposed
+within every word and across the separated words used
+before taking the limit in \eqref{train}. The incompatible
+coincidences in the self-comparison \eqref{jointnorm} are
+harmless because that estimate uses the finite conditional
+bounds only. In particular it needs no continuum value at a
+nongeneric grid pattern.
+
+Use the field quotient for the reference labels. The
+\src{Euclid/Differential}{slot inclusions} hold on every
+phase by the \src{Phase/Mixture}{selection certificate}.
+Raise the labels in a fixed finite list to any common
+higher depth and choose reference representatives at that
+depth. Substitution one slot at a time preserves every
+continuum value. For a countable list we can include all
+these representatives and their required transforms by
+countably many enlargements. Lemma~\ref{mixed} is why this
+choice does not require an exact relation between different
+depths at finite cutoff.
+
+\subsection{Phase readings and physical words}
+
+Use the \src{OS/Slabs}{bounded slab insertions} and
+\src{Phase/Mixture}{phase resolution} on the unselected
+space. The latter specifies the pointwise action of spatial
+translations on the ground space, the full-support measure
+on the compact character space and the values of whole
+words in the phases. It includes covariance under proper
+rotations. This is the algebra and phase system used in
+\cite{phase}. By the same assumptions, positive-time
+point words span a dense space in the designated
+reconstruction. Generic positions in the nested grids
+suffice by approximation of the positions and continuity
+of the separated Gram kernel, including the reflected
+partners. Depth inclusions, multilinearity and finite
+label bases then give a countable determining family on
+the continuum side. Theorem~\ref{main} reads the generic
+correlations of this family using one selection, at
+possibly different fixed resolutions. It gives no
+uniform starting resolution over this dense family.
+
+For Section~\ref{spectral} take representatives of the
+depth-four \src{Euclid/Stress}{stress} with the Wick factors
+of the \src{EveryPhase/Tensor}{Minkowski normalization}.
+Assume the continuum hypotheses in \cite{spin,cross} in
+the designated reconstruction. Its centered trace law with
+nonzero leading coefficient, under that interpretation,
+gives a nonzero vacuum complement. Theorem~\ref{null}
+additionally uses the common-domain real-time translation
+charge of \cite{null}. The counting argument by itself
+does not produce such a charge.
+
+\subsection{Limits of the argument}
+
+The selection holds even for a character of zero phase
+weight. The resulting densities are positive and smooth
+on each finite set of links at a fixed level. Their
+bounds need not be uniform in the size of the set.
+The selected block law is a limit of a trajectory with
+distant weights, and its whole spectrum has not been
+identified with the relativistic spectrum.
+
+The unresolved estimate is the strict improvement above
+$|\mathbf p|$ in the selected response
+\eqref{An}--\eqref{formula}, or a sufficient bound such as
+\eqref{needed}. Suppression of conditional errors alone does
+not give this improvement. The lower bound
+\eqref{sum} detects a possible massless subspace, leaving a
+separate possibility of positive spectrum accumulating at
+zero. The input for nonsimply connected global forms also
+remains missing, as explained in \cite{locality}. These
+issues preclude a conclusion of the full Yang--Mills mass
+gap here.
+
+\begin{thebibliography}{10}
+\bibitem{locality} N. Abdul-Hadi,
+\emph{Conditional localization of gauge observables at a fixed
+block scale}, companion preprint, 2026.
+
+\bibitem{null} N. Abdul-Hadi,
+\emph{Massless spectral weight and a spin-two infrared moment},
+companion preprint, 2026.
+
+\bibitem{phase} N. Abdul-Hadi,
+\emph{Spectral thresholds of selected Yang--Mills phases from
+periodic Wilson correlations}, companion preprint, 2026.
+
+\bibitem{spin} N. Abdul-Hadi,
+\emph{The spin-two threshold of a stress tensor and the vacuum
+mass gap}, companion preprint, 2026.
+
+\bibitem{cross} N. Abdul-Hadi,
+\emph{Timelike spectral weight from crossed stress components on
+a block lattice}, companion preprint, 2026.
+
+\bibitem{biskup} M. Biskup,
+\href{https://arxiv.org/abs/math-ph/0610025}
+{Reflection positivity and phase transitions in lattice spin
+models}, arXiv:math-ph/0610025 (2006).
+
+\bibitem{clay} A. Jaffe and E. Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}
+{Quantum Yang--Mills theory}, in \emph{The Millennium Prize Problems},
+Clay Mathematics Institute and American Mathematical Society, 2006.
+
+\bibitem{ym} OpenAI,
+\href{https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028}
+{Yang--Mills construction}, October 28, 2026 submission,
+assessment repository revision \texttt{319ecd527424}.
+
+\bibitem{os} K. Osterwalder and E. Seiler,
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}
+{Gauge field theories on a lattice},
+Ann. Physics \textbf{110} (1978), 440--471.
+\end{thebibliography}
+\end{document}

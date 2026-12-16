@@ -1,0 +1,27 @@
+# Repeated bridges with one common pair of slices
+
+Stack+ packet 0b82b9c1fd07477a8020d5a24619f6351bb1eb37922fbacae85dd34d41b8a27a verified at repeated-bridges.tex SHA-256 0a7416e427384feecbef02c4dca5d9cc6f37c7864a4c0b2cf147d1e9f02c0a34. Sections 2–4 pass, as does the comparison with the working version plateau-walls.md at SHA-256 3a051d2d08e52c90576f4e6a4bbe3093eb5d1261a5f9f5abc9dcd36cb91e46df. This uses ordinary transfer positivity and unchanged lattice parameters. The common residual-density condition is additional in the limit statement.
+
+## Arc and product estimates
+
+The internal measure of an arc carries half tangential action at each boundary, with its own norm power removed. Thus conditioning on the two boundary slices leaves independent bridge measures on the open regions. The two-slice density is $K_v(a,b)K_{S-v}(a,b)/W^\circ(S)$, with no extra endpoint densities. The affinity against the product of the marginals is bounded by $(W^\circ(S))^{-1/2}$ by Cauchy–Schwarz with the two powers and the single unit vector $\sqrt\pi$. The lower information estimate has no factor of two left. Bounding each gap pointwise by the geometric mean of its diagonal values gives a product reference across all arc interiors. Its logarithmic cost is the sum of the log gap traces minus the log trace on the circle. Subtracting the two pair informations against the third arc gives the displayed three-arc conditional bound.
+
+The single half-arc at width M/2 has a measure factor $K_{M/2}$ which cancels the kernel in the denominator of the squared likelihood ratio. This gives exactly $W^\circ(M)W^\circ(2T-M)/W^\circ(T)^2$. Passage to narrower widths requires data processing on this common arc. Pointwise log convexity of a nondiagonal kernel is unnecessary. The factor two on the changed-law divergence in the comparison follows by bounding the log likelihood ratio once by the entropy inequality, in addition to the divergence already present. In the shorter cylinder each outcome kernel padded by $K_u$ on both sides is an integral of rank-one kernels against a nonnegative measure. Their summed trace norms cost at most $W_x(2u\mid M)$. The cyclic trace of the product is bounded by the product of trace norms, including when an unused gap has zero length. Omitting the final denominator makes the resulting bound weaker but valid.
+
+## Common latent variable
+
+Given G the two conditional densities of the original endpoints agree by the equal quarter-length bridge kernels. In the larger cylinder G is a latent draw only. Sampling the new endpoints independently given G yields the exact original two-slice law on every neighboring pair, including the closing pair. Filling conditionally on just the two endpoints of each arc preserves the original law on the arc. The conditional filling part of the divergence is zero. In the endpoint reference each kernel appears once. At the original endpoints,
+\[
+  2\E\log K_h(A,A')=I_1+L(S)+2\E\log\pi(A).
+\]
+This gives the minus sign and m/2 in the cost identity. The three-slice estimate gives $I_0\le L(S)+3\delta$. Conditional independence implies $\operatorname{TC}(\mathbf A)=mI_0-I(\mathbf A;G)$. Since $I(\mathbf A;G)\ge I_0$, $I_1\ge L(S)$ and $L(kS)\le L(S)$, all leading terms cancel, leaving $3(m-1)\delta$. Conversely $\operatorname{TC}(\mathbf A)\ge(m-1)I_1$ by keeping the first member among the predictors for each later one. This proves the claimed upper bound on common information with coefficient one on $L(S)$, essential for the amplification by k.
+
+## Exterior comparison
+
+The inequality for $I_Q(X_j;A_j\mid G)$ uses conditional independence of endpoints at the first step and independence of the filled arc from G given both endpoints at the last. The right side is the information of an ordinary arc observation conditional on the opposite endpoint. The gaps $d,d,h$ give $2\Delta(d)+\Delta(h)$. Summing the unconditional information comparisons uses nonnegative conditional total correlation, and the common G information is charged only once. The k odd arcs have gaps at least h even with all extra temporal data, and all k observations are on the same temporal interval. Thus a single Rényi term pays for the change to M. This proves the summed inequality with $3m\delta+6(m-1)\delta$. The original exterior requires the actual endpoint at l, even when l is less than h. The second three-arc comparison uses $d,d,S-l$ and adds $2\Delta(d)+\Delta(S-l)$. For $m=2k$, the total coefficient of $\delta$ is at most $18-6/k+2\le20$ and that of $\Delta(d)$ is four, as in the theorem.
+
+The regulator order in the square application is valid because the normalized log of the Rényi term uses the full three-term affine cancellation in the two lengths. For a limiting temporal ratio above 1/2 the extra finite chain $b\mapsto2b-1$ keeps all three ratios at most one in every step until the last comparison with M. No entropy bound growing with k is taken through either regulator limit with k varying. These estimates therefore suffice for the fixed-k geometric comparisons.
+
+## Exact controls
+
+Run python3 -IB work/wilson-resume/crossing_square_check.py, SHA-256 65bcbaee5d514e6862eb0f28558f7930c07f403b3171449d20268b8d0c2b6207. Of the 2,520 endpoint and product checks half use the ordinary law with identical conditional probabilities given G. The other half test the independent changed-law generalization. The same run checks 770 shorter-arc comparisons and 560 two-length cancellations.

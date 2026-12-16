@@ -1,0 +1,41 @@
+# Independent review of the crossed-density improvement
+
+Stack+ packet **c237dfe0606cad9b9f5171d9cdf22492c33b8b0f10008d8f5e42defb2482c5e1** verified in the block dynamics project with one ancestor and no stale items. The source SHA-256 is **82786a044d3c886638645c16231c1fbb92962c16b5de0d41f4712cc0e2d27c91**.
+
+**Decision.** The strengthened estimates in Sections 6–8 pass under the stated local assumptions, using the earlier joined-partition identity, sparse comparison, dense witness bounds and the common randomized repair construction. The fractional moment retains \(M_2\) in the rate for forward information and hence for total variation. The reverse entropy comparison in the proof is confined to the separated regime. The result conditions on the entire complement between the two sets and supplies no ordinary large-distance contraction by itself.
+
+## The shared variables in the Hellinger calculation
+
+With \(J=j\), the two originals have independent conditional densities \(W(a,j,c)\Gamma(c)/D(j)\). The common \(j\) is drawn with density \(D(j)/w\), so the joint denominator is \(wD(j)\). The local oscillation bound on a finite torus gives a bounded positive density \(W\), and the weight of positive mean is nonzero on a set of positive Haar measure. Thus \(D(j)>0\). A tilt that vanishes on some values is harmless because its positive support in \(c\) is unchanged by exchanging the two replicas.
+
+For a fixed prescribed nonempty collection of boxes the ratio in the paper satisfies
+\[
+   R_U=
+   \frac{W'_{01}W'_{10}}{W_{00}W_{11}}\,
+   \exp\{S'_{01}-S_{01}+S'_{10}-S_{10}\}.
+\]
+The exponent costs at most \(2M_2n\) on the prescribed event. Cauchy–Schwarz in the common perturbations is necessary. Each marginal repaired density costs \(e^{Cq^4n\log b}\) to replace the internal variables with ordinary Haar variables, so the geometric mean costs the same bound. The geometry event is dropped only after this estimate, at which point the Haar-averaged density is a fixed function \(\bar W\), even if some of the averaged links belong to \(J\).
+
+Next apply Cauchy–Schwarz at fixed \(j\) with factors \((W_{00}W_{11}\Gamma_0\Gamma_1)^{1/2}\) and \((\bar W_{01}\bar W_{10}\Gamma_0\Gamma_1)^{1/2}\). Exchange just the two \(C\) variables in the second square. The resulting integral is bounded by \(D(j)\bar D(j)\). Division by \(wD(j)\) is legitimate before averaging over \(j\). Integration then gives one when the weight ignores the averaged links, and at most \(1/w\) otherwise. There is no claim that \(D(j)=\bar D(j)\) pointwise. Since \(q^4\log b=o(M_2)\), the square-root action cost and the perturbation cost together are bounded by \(e^{2M_2n}\). The empty family needs no perturbation and has upper bound one on the whole space.
+
+## Getting the logarithm at the shorter scale
+
+Convolution gives \(e^{S_\times}\le\sum_{\mathcal F}\prod_{D\in\mathcal F}|\Delta(D)|R_U\). Raise the removal estimate only to \(\lambda=M_2/M_1\). This supplies the prefactor \(e^{-\lambda\mathcal L}\) on the right and costs \(C M_2 n(U)\). Disjointness makes the exponent additive. The sparse inequality with \(d(D)>K M_2 B n(D)\) absorbs this cost and the prescribed \(C_4M_2n(D)\) after the order of choices \(\epsilon,C_4,K\). For the dense cases the extra exponent in lines 774–778 covers the unweighted tree bound and the cost of inserting the decaying weight. On the winding event the choice \(\Xi=\mathcal L_+\) gives \(\lambda\mathcal L-\Xi\le-(1-\lambda)\mathcal L\), so the empty summand suffices.
+
+The exponent \(\gamma=1/(2(1-\lambda))\) lies between \(1/2\) and one. Subadditivity for nonnegative terms yields the required power \(R_U^{1/2}\) with no family-size factor. The finite maximum defining \(\Xi\) only uses disjoint families. When assignments share one starting link, those sets contain distinct corners inside a ball of radius \(K M_2 B N_x\). The extra factor \(O(M_2 N_x)\) per set is polynomial in \(N_x\) and \(b\), so the witness tail remains summable at the same exponent with a smaller positive constant. This also accounts for witnesses whose augmentation includes components outside a selected region.
+
+A prescribed family requires its constituents to be unions of whole regions, implying the event in the crossed-integral lemma for its union. Thus after expectation each nonempty summand is bounded by a product of \(e^{-4M_2 n(D)-\epsilon d(D)/(2B)}\). Summing over unordered disjoint families gives the exponential series including constant term one. Taking a logarithm after Jensen costs no additive constant. The factor \(\lambda^{-1}=b/H^{9/4}\) is polynomial in \(b\), and \(H^{5/3} B^{1-\alpha}=o(M_2^\alpha)\) absorbs the faster additive-action decay. At each \(J\), the two original log-density terms average against \(p\) and the two crossed terms against \(p^\times\). The marginals coincide, giving the exact factor two times the sum of both relative entropies. The short-distance decomposition uses the chain rule only for forward information and costs \(O(b|A_0|)\) by conditional oscillation on \(A_0\). Averaged Pinsker and a reduction of the distance constant give the indicated variation bound.
+
+## Phase limit and prediction
+
+The finite weighted calculation must have its cylinder supported in \(C\). First fix finite \(A,J,C'\). For each truncation of family sizes and walk budgets the possible internal links are in a bounded region. A physical integer translate of the approximating cylinder avoids this region as well as the finite observed list. Stationarity of the limiting weight keeps the \(L^1\) approximation unchanged. In the truncated dense estimates use the replicated marginal bounds before the two-copy Cauchy–Schwarz. For the omitted terms the factor \(O(1/w)\) is allowed only at fixed \(w>0\), before removing the truncation. The summability needed here follows from the dyadic exclusion, the extra polynomial in \(N_x\), and the exponential series of the crossed-family bound. The winding term tends to zero at fixed level and \(w\). This order retains an upper bound independent of the selecting mass after the limits.
+
+The cylinder and the finite observed links have separate last draws. Integrating out the cylinder first leaves a positive mixture of observed-link densities whose fixed-set lower and derivative bounds persist under normalization. Thus the finite list limits pass under the tilts and at a possibly null character. For growing finite \(J_k\), the full complementary sets \(C_k\) decrease and their distances increase to those of \(C\), since each finite ball has finitely many links. Conditional weak convergence on a countable determining class suffices for lower semicontinuity and Fatou. Exhausting \(C\) last recovers both full divergences by uniform cylinder approximation of continuous tests.
+
+The prediction bound follows by taking the signed density against \(P+Q\), whose absolute value is at most one and whose absolute integral is \(2v\). The two Hölder steps give the printed factor two and exponent \(1/2-1/p\). The strictly positive Bernoulli noisy-copy example has error ratio \((1-\delta)^{3/2}\delta^{1/2-1/p}\), so any larger exponent fails at fixed \(p>2\).
+
+## Decisive controls
+
+On binary coordinates with uniform reference measure, let \(J\) have law \(\pi=(1-\delta,\delta)\), \(W=2\pi_j\), and average the shared variable over uniform measure to get \(\bar W=1\). The Hellinger moment of the repaired ratio is exactly one, while its full first moment is \(1/(4\delta(1-\delta))\). This rules out replacing the square root by the first power in the marginal cancellation argument. Instead let \(W=2\pi_c\) and use \(\Gamma=\mathbf1_{\{c=1\}}\). Averaging over \(C\) now gives Hellinger moment \(1/(2\delta)=1/(2w)\), demonstrating the cost of hitting the tilt. These are controls on the integral comparison, without any assertion that the binary model satisfies the full gauge assumptions.
+
+The independent script **collar_hellinger_check.py**, SHA-256 **897db1aeee508524fb7c739a603b9b65b3bd38a310cb69446be69c63d32b49af**, tested 64 exact tilted conditional tables and 64 rare-event families. It also compared the formal coefficients of all conditional logarithms against the Jeffreys identity, checked the sign of the winding charge and the interpolation powers, and checked sharpness of the prediction exponent at \(p=4\).

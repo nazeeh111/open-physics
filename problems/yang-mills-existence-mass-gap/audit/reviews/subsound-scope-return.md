@@ -1,0 +1,27 @@
+# Fourier pressure examples and the continuous cone test
+
+I verified Stack+ packet c906901cf75911e86a8ba090bbc0ade7dfb648acbefdec501fce3fa4d9f35616 in work/infrared-resume. Steps 4–6 of subsound-corrected.md at SHA-256 584c24cd2bd27667a8480ee80ad9f296bcba355006e203bfcaabe07c26ed39cf pass conditional on the polynomial approximations in the first three steps. The two different shift classes are essential.
+
+Choose odd $P$ increasing and odd $k$ asymptotic to $V^{3/4}$. At each coefficient, the sum of absolute values used at zero dominates every nonzero-location contribution to the discrete Fourier transform, and inversion symmetry makes those transforms real. Rounding the normalized transforms down and adding $|G|$ trivial characters gives an ordinary inverse-transform error between zero and $2|G|$ on every grid shift. The coefficient envelope on a time compact loses only factors polynomial in $|G|$ and the degree, with logarithms $o(V)$ in the diagonal choice. The extra zero-shift absolute coefficients do not remove the lower bound at the center. Centered momentum representatives have norm at most $\sqrt3\pi k$, so the common shift $2\pi k$ of the excited spectrum is sufficient for the forward cone and costs $o(V)$ on each fixed time compact. The separate excitation at the prescribed gap must have zero momentum. At imaginary spatial arguments of bounded norm the squeeze by the two factors $\exp(\pm C k)$ recovers the unshifted limiting pressure. The radial law on real displacements therefore does not extend to the imaginary tilts.
+
+In the continuous alternative use the unnormalized sum of translates of the product of even cosine powers weighted by the prescribed polynomials. Its Fourier coefficients are nonnegative products of the ordinary cosine-power coefficients and the discrete transformed array. Every coordinate has frequencies between $-M$ and $M$ in integer units. The correction by the number of frequencies after flooring works at all real shifts by conjugation symmetry and the triangle inequality. For distance $r$ from a grid site, the nearest representative in the period cell gives a kernel upper estimate $\exp(-c M r^2/P^2)$ by the elementary cosine bound. The contribution beyond $r=V^{-1/3}$ is negligible even after the exponential coefficient envelope. A nearest grid site loses at most $\exp(-C V^2/k^2)=\exp(-o(V))$ as a lower factor. On a compact in time and space, the uniform continuity of the target and the fixed approximating grid of radii complete the estimate after increasing the accuracy. No cone condition follows for this continuous construction. The number of frequencies is polynomial, and the center and compensation arguments retain positivity for all positive times. The unshifted trace at time $P$ is controlled by monotonicity at every fixed earlier time.
+
+These examples realize the limiting scalar envelopes and angular homogeneity. The cyclic shift identifications are genuine at the indicated finite symmetry group or continuous torus. They do not supply one finite Wilson transfer admitting all period-basis changes, or the tensor on paired half strips used in the sixth-moment proof.
+
+## Necessary pressure inequalities
+
+A complementary obstruction already uses only real-shift pressure convergence and a continuous cone. For $z=x+\mathrm i y$ set $U=V^{-1}\log|Z(1,z)|$ along one axis. In the strip $0<y<1/2$ the top bound is $2^a$ in the limit, and the lower boundary law is $(1+x^2)^{-d}$ with $d=(1+a)/2$. Normalize the contact to one. Reflect the Poisson comparison in the lower half and use the submean inequality at zero. The inward derivative must be nonnegative. The lower-side kernel is $\sin(\pi y/h)/(2h(\cosh(\pi x/h)-\cos(\pi y/h)))$ with $h=1/2$, giving
+\[
+  2(2^a-1)\ge\pi\int_{\mathbb R}
+       \frac{1-(1+x^2)^{-d}}{\sinh^2(\pi x)}\,dx.
+\]
+The Taylor lower bound for the deficit is $d x^2-d(d+1)x^4/2$. Expanding the hyperbolic denominator gives the two even moments, after multiplying by $\pi$, as $1/3$ and $1/15$. Thus $2^a-1\ge(1+a)(17-a)/240$, impossible for $0\le a\le1/10$ by convexity and the endpoints.
+
+The momentum specialist's stronger nonlinear test also passes. For upper half-plane variable $w$ set $t=1/4+(3/4)\sqrt{1-w^2}$ and $x=3w/4$. The branch with positive real part satisfies $\operatorname{Re}\sqrt{1-w^2}>|\operatorname{Im}w|$ by squaring, so the cone gives upper cap $4^a$. On $-1<w<1$ put $s=3(1-\sqrt{1-w^2})/8$. The real target is $(1-2s)(1-s)^{-d}$. For $d\le1$ all the positive-degree coefficients in that product are nonpositive, starting with $d-2$, so the deficit is at least $(2-d)s$. The inward derivative test now requires
+\[
+ 4^a-1\ge \int_0^1 \frac{1-(1-2s)(1-s)^{-d}}{w^2}\,dw
+      \ge\frac{3(2-d)}8(\pi/2-1).
+\]
+This contradicts every $0\le a\le3/16$, since $d\le19/32$ makes the last expression greater than $0.300$, whereas $2^{3/8}-1<0.297$. One may use $\pi>3.14$ and integer powers for these two strict comparisons. In both arguments the real radial pressure law is needed on continuous displacements. The high-band discrete model does not have such convergence between its grid shifts.
+
+Run python3 -IB work/wilson-resume/subsound_scope_check.py, SHA-256 74c4d7189319ca56667c19dd0a9deba496b0c0b7fd590816ebb7e9c6fa56481d. Exact checks cover 351 discrete inverse transforms and rounding inequalities, 244 negative coefficients before dominance, 36 continuous kernels, 828 compensated Fourier outputs and three strip bounds.

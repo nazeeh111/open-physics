@@ -15,4 +15,4 @@ The first command verifies each archived source against the working tree, compil
 
 Use `python3 build.py --write NAME` to regenerate an archive and PDF after a source change. For visual review, render the new PDF and inspect each page. The source package should contain only the TeX file. The separate checks, Lean package and older manuscripts remain in this repository.
 
-The earlier December 2–3 papers use their original independent build instructions in the [investigation](../README.md). The archive builder selects only the new `amsart` sources.
+The earlier December 2–3 papers use their original independent build instructions in the [investigation](../earlier-investigation.md). The archive builder selects only the new `amsart` sources.

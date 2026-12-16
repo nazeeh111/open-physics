@@ -1,0 +1,1910 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Adaptive Wilson loops and compatible transfer operators on selected block lattices}]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Gg}{\mathfrak g}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cS}{\mathcal S}
+
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\src}[2]{\href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM/#1.lean}{#2}}
+\title[Adaptive Wilson loops and block transfers]
+{Adaptive Wilson loops and\\
+compatible transfer operators\\
+on selected block lattices}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Lattice gauge theory, Wilson loops, conditional expectation,
+Dirichlet form, reflection positivity}
+\begin{document}
+\begin{abstract}
+We study averages of Wilson loops in representations without invariant
+vectors. The path probabilities may depend on the gauge field.
+If every word uses at least $m$ links exactly
+once, then the $L^2$ norm of the average conditioned off those links
+is at most $C\exp(-cm/\beta)+C\sqrt{J/m}$. Here $\beta\ge1$ is
+the inverse coupling and $J$ is the sum of the squared first
+derivatives of the square roots of the probabilities, integrated
+against the Wilson law. The bound holds on finite tori for compact
+connected Lie groups. Two adaptive loops can reproduce, in
+conditional expectation, any bounded observable off their contours
+with amplitude $\varepsilon$ at cost $O(\varepsilon^2m)$, up to an
+exponentially small error. Under explicit hypotheses on a selected
+trajectory of locally blocked fields, we construct isometric
+embeddings of the reflection spaces. On the orthogonal complements
+of the transfer null spaces the levels carry a common nonnegative
+Hamiltonian in physical time units. The last independent
+link noise can be removed by a unitary equivalence.
+We give a criterion for decay on a momentum band. Its
+required rate for the physical insertions remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A simple Wilson loop in a representation without invariant
+vectors has small expectation at large perimeter for fixed coupling.
+Choosing the contour after observing the gauge field may change
+this conclusion. A useful estimate should permit many possible
+contours and quantify how strongly their probabilities must
+depend on the field to carry a signal. We prove such an estimate
+for the conditional expectation given all data outside a set of
+links. The number of possible contours does not enter the bound.
+
+Applying a conditional estimate to a sequence of block laws
+requires identifying the law and the Hilbert space after
+selection of a phase. In Sections~\ref{sec:compatible}
+and \ref{sec:prediction} we establish compatibility between
+these spaces under the trajectory hypotheses of
+\cite{local,phase}. In particular the final independent
+smoothing at a fixed level leaves the reflection spectrum
+unchanged. Sections~\ref{sec:weighted} and \ref{sec:rate}
+then compare the cost of adaptive representations with
+prediction from two separating slices. The common Hamiltonian constructed here
+acts on the block spaces. Its identification with a
+continuum field Hamiltonian is a separate question.
+
+\subsection{Setting}
+Let $G$ be a compact connected Lie group of positive dimension
+with Haar probability $\lambda$ and a bi-invariant metric.
+Use a faithful orthogonal representation $\sigma$ of degree $d$
+in the action and an orthogonal representation $\rho$ of degree
+$d_\rho$ without invariant vectors in the observable. Write
+\[
+   W(g)=1-d^{-1}\tr\sigma(g),\qquad
+   \chi(g)=d_\rho^{-1}\tr\rho(g).
+\]
+Consider a periodic hypercubic lattice of dimension $D\ge2$
+with integer periods at least two. Assign a variable $U_e\in G$
+to each positive link $e$, distinguishing parallel links.
+Reverse steps use inverses. Let $U(\gamma)$ be the ordered
+product on a path $\gamma$, and let $U_f$ be the holonomy
+of a unit plaquette $f$. For $\beta\ge1$ take the Wilson law
+\begin{equation}\label{eq:law}
+     \dd\mu=Z^{-1}\exp\Big(-\beta\sum_f W(U_f)\Big)
+                    \prod_e\dd\lambda(U_e).
+\end{equation}
+There is one plaquette per site and increasing pair of axes.
+All constants may depend on $G$, the metric, the representations
+and $D$. They are uniform in the periods and $\beta$.
+
+For a set $R$ of links write $P_R$ for conditional expectation
+given the links outside $R$. Let a finite list of closed walks
+$\gamma$ be given, with nonnegative probabilities $p_\gamma(U)$
+summing to one at almost every configuration. A walk may have
+several labels. Set
+\[
+          V=\sum_\gamma p_\gamma(U)\chi(U(\gamma)).
+\]
+We allow gauge-invariant choices of the probabilities, although
+the main estimate does not require invariance. For each walk
+choose a deterministic set $S_\gamma\subset R$ of at least $m$
+links traversed exactly once, counting both orientations.
+In particular these sets may differ from walk to walk. Write
+$\nabla_e$ for the group gradient in link $e$, and define
+\begin{align}
+ \cJ&=\sum_\gamma\sum_{e\in S_\gamma}
+                  \E|\nabla_e\sqrt{p_\gamma}|^2,\label{eq:J}\\
+ \cI&=\sum_\gamma\sum_{e\in S_\gamma}
+        \E\Var(\sqrt{p_\gamma}\mid U_{e'}\ (e'\ne e)).
+                                                    \label{eq:I}
+\end{align}
+Here $\E$ denotes expectation for \eqref{eq:law}.
+The gradient energy is infinite if the indicated weak
+derivatives are unavailable in $L^2$. On the set of positive
+probabilities it integrates one quarter of the directional
+Fisher information, restricted to the specified links.
+
+\begin{theorem}\label{thm:main}
+There exist constants $C,c>0$ independent of the walks and
+their probabilities such that for every $m\ge1$
+\begin{equation}\label{eq:proj}
+ \|P_R V\|_2\le C e^{-cm/\beta}+
+         C\min\big\{\sqrt{\cJ/m},\sqrt{\beta\cI/m}\big\}.
+\end{equation}
+\end{theorem}
+Only links used once are charged. A path may retrace itself
+elsewhere and the weights may use every link. In particular,
+if $R$ is a spatial time slice, \eqref{eq:proj} controls the
+pairing with every unit vector in the ordinary $L^2$ space of
+the remaining links. Section~\ref{sec:sharp} proves sharpness
+of the scale of both energies. In Section~\ref{sec:blocks} we
+apply the estimate to repeated field-dependent choices.
+
+\subsection{Prior work}
+Wilson introduced the lattice action in \cite{wilson}.
+Perimeter bounds for fixed contours include the results of
+Simon and Yaffe \cite{sy} and Chatterjee \cite{chat}.
+Conditional averaging of gauge variables is also central to
+the multilevel simulation method of L\"uscher and Weisz
+\cite{lw}. The companion study \cite{thin} controls the joint
+law of thin transports with enough separately integrable
+links. Arbitrary adaptive weights can use those very links.
+We control their effect by applying a reversible averaging
+operator on both sides of multiplication by the transport,
+then bounding the high spectral part of $\sqrt{p_\gamma}$.
+The separate Gaussian argument in Section~\ref{sec:gauss}
+uses the cut factorization developed in \cite{strip,thermal}.
+All estimates used here are proved below.
+
+\section{Reversible averaging and matrix multiplication}
+\subsection{One-link estimates}
+Fix all links except $e$. Its conditional law is
+$\nu(\dd g)=w(g)\dd\lambda(g)$ with $w$ proportional to
+$\exp(-S)$. Since only boundedly many plaquettes use $e$,
+\begin{equation}\label{eq:hess}
+  \left|\frac{\dd^2}{\dd s^2}S(g\exp(sX))\right|
+           \le C\beta\qquad (|X|=1).
+\end{equation}
+Let $M$ denote multiplication by $\rho(g)$ or $\rho(g)^{-1}$
+on $L^2(\nu;\R^{d_\rho})$. It is orthogonal.
+
+\begin{lemma}\label{lem:shift}
+There are two positive self-adjoint contractions $A$ on
+$L^2(\nu)$, each with $\tfrac12 I\le A\le I$, acting
+componentwise on vectors. Each satisfies
+\begin{equation}\label{eq:sandwich}
+            \|A M A\|_{\op}\le e^{-c/\beta}.
+\end{equation}
+For the first choice
+$\langle h,(I-A)h\rangle\le C\beta^{-1}\int|\nabla h|^2\dd\nu$.
+For the second it is at most $\Var_\nu h$.
+\end{lemma}
+
+\begin{proof}
+Take an orthonormal basis $X_1,\ldots,X_b$ of $\Gg$ and
+$t=t_0/\sqrt\beta$ with $t_0$ small and fixed. Propose
+$g'=g\exp(\pm tX_j)$ with the $2b$ choices equally likely.
+Accept with probability $\min(1,w(g')/w(g))$ and otherwise
+keep $g$. The transition $K$ is reversible since the moving
+part of the edge measure is proportional to
+$\min(w(g),w(g'))\dd\lambda(g)$ and the reverse proposal
+has the same probability. Write
+$Q(h)=\langle h,(I-K)h\rangle$. It is one half of the mean
+squared change under one step at equilibrium.
+
+For each proposal, every point $g_u=g\exp(\pm utX_j)$,
+$0\le u\le1$, satisfies
+\[
+       \min(w(g),w(g'))\le C w(g_u)
+\]
+by linear interpolation and \eqref{eq:hess}. Integrating the
+derivative along the segment and using Cauchy--Schwarz and Haar
+invariance proves
+\begin{equation}\label{eq:qgrad}
+             Q(h)\le Ct^2\int|\nabla h|^2\dd\nu .
+\end{equation}
+The argument for smooth functions extends by approximation on
+the compact group, since for fixed exterior and $\beta$ the
+density is smooth and strictly positive.
+
+Write $R(g)$ for the multiplying matrix in $M$. For each $g$
+and $j$, at least one sign has acceptance probability at least
+a fixed positive constant. Indeed choose the sign for which
+the first variation of $S$ is nonpositive, then use
+\eqref{eq:hess}. For arbitrary choices of signs,
+\[
+   \sum_{j=1}^b
+   |(\rho(\exp(\pm tX_j))-I)v|^2\ge ct^2|v|^2 .
+\]
+To see this, the common kernel of $\mathrm d\rho(X_j)$ is
+zero by connectedness and absence of invariant vectors. Use
+Taylor expansion uniformly on the unit sphere. This lower
+bound also applies to the sum with
+$R(g')-R(g)$ acting on $v$, using $R(g)v$ as input for the
+inverse orientation. Since
+\[
+   |(R(g')-R(g))h(g)|
+     \le |h(g')-h(g)|+|(Mh)(g')-(Mh)(g)|,
+\]
+squaring and integrating over accepted moves gives
+\begin{equation}\label{eq:uncert}
+        Q(h)+Q(Mh)\ge c\beta^{-1}\|h\|_2^2 .
+\end{equation}
+
+Take either $A=(3I+K)/4$ or $A=(I+P)/2$ where $P$ is
+averaging under $\nu$. In both cases, writing
+$D_A(h)=\langle h,(I-A)h\rangle$, one has
+$D_A(h)\ge Q(h)/4$. For the second choice this follows
+from $Q(h)\le2\|(I-P)h\|_2^2$. The stated upper bounds
+follow from \eqref{eq:qgrad} and the formula for $P$.
+Since $0\le A\le I$,
+\begin{align*}
+ \|h\|_2^2-\|AMA h\|_2^2
+ &\ge D_A(h)+D_A(MAh)\\
+ &\ge D_A(Ah)+D_A(MAh)\ge c\beta^{-1}\|Ah\|_2^2.
+\end{align*}
+Now $A\ge I/2$ yields \eqref{eq:sandwich}.
+\end{proof}
+
+\subsection{Products and low spectral values}
+Fix one walk $\gamma$ and choose a subset $S$ of $S_\gamma$
+such that no plaquette contains two links of $S$. One can
+take $s=|S|\ge c_D m$, by greedily deleting each chosen link
+and all links sharing a plaquette with it. Given the links
+outside $S$ the variables in $S$ are independent. On the
+conditional product space let $M_\gamma$ be multiplication
+by the orthogonal matrix $\rho(U(\gamma))$. Choose the same
+alternative of Lemma~\ref{lem:shift} for each link and put
+\[
+           A=\prod_{e\in S} A_e,\qquad
+           H=\sum_{e\in S}(I-A_e).
+\]
+Each $A_e$ acts only on its own variable. It commutes with
+the other averaging operators, with every fixed matrix and
+with all the matrix multiplications for other links. Moving
+one copy on each side next to its unique matrix factor gives
+\begin{equation}\label{eq:many}
+                 \|A M_\gamma A\|_{\op}\le e^{-cs/\beta}.
+\end{equation}
+This operation preserves the order of all matrix factors.
+
+Let $P$ be the spectral projection of $H$ on $[0,u]$. Since
+$-\log x\le2(1-x)$ on $[1/2,1]$, the commuting functional
+calculus gives $\|A^{-1}P\|_{\op}\le e^{2u}$. Hence for
+$u=cs/(8\beta)$, with $c$ as in \eqref{eq:many},
+\[
+      \|P M_\gamma P\|_{\op}\le e^{-cs/(2\beta)},\qquad
+      \|(I-P)h\|_2^2\le u^{-1}\langle h,Hh\rangle .
+\]
+Expanding a diagonal matrix element with this projection
+and using $\|M_\gamma\|_{\op}=1$ proves
+\begin{equation}\label{eq:matrix}
+ |\langle h,M_\gamma h\rangle|
+ \le e^{-cs/(2\beta)}\|h\|_2^2+
+           2\|h\|_2\sqrt{\langle h,Hh\rangle/u}.
+\end{equation}
+All these inequalities are for each fixed exterior.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $h=\sqrt{p_\gamma}\,v$ in \eqref{eq:matrix} and
+average over the coordinate vectors $v$. For the gradient
+version of Lemma~\ref{lem:shift}, write
+$J_\gamma=\sum_{e\in S_\gamma}|\nabla_e\sqrt{p_\gamma}|^2$.
+Then
+\[
+ |P_S(p_\gamma\chi(U(\gamma)))|
+    \le e^{-c'm/\beta}P_Sp_\gamma+
+        C\sqrt{(P_Sp_\gamma)(P_S J_\gamma)/m}.
+\]
+The weak derivatives restrict to the conditional product
+spaces for almost every exterior by Fubini and approximation.
+Apply $P_R$, using $P_RP_S=P_R$ and conditional
+Cauchy--Schwarz. Sum over the labels, applying
+Cauchy--Schwarz again and using $\sum_\gamma P_Rp_\gamma=1$.
+This yields
+\[
+      |P_R V|\le e^{-c'm/\beta}
+         +C\sqrt{m^{-1}P_R\sum_\gamma J_\gamma}.
+\]
+Taking the norm gives the first bound. For the second, use
+the conditional variance version with $J_\gamma$ replaced by
+$\beta$ times the sum of the conditional variances in
+\eqref{eq:I} for that label. Under the product conditioning
+each one-link average uses the actual conditional Wilson
+law for that link. The tower property therefore gives
+the asserted bound also for measurable probabilities.
+\end{proof}
+
+\begin{corollary}\label{cor:two}
+Let $V_i$, $i=1,2$, have the preceding form with all factors
+and probabilities supported on $R_i$. Suppose $R_1,R_2$ are
+disjoint and no plaquette meets both. Write $b_i$ for the
+right side of \eqref{eq:proj} for $V_i$. Then
+\begin{equation}\label{eq:pair}
+          |\E V_1 V_2|\le b_1 b_2,\qquad
+          |\Cov(V_1,V_2)|\le b_1 b_2 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Given the complement of $R_1\cup R_2$ the two fields are
+independent, and each conditional mean is $P_{R_i}V_i$.
+Apply Cauchy--Schwarz to the means or their centered versions.
+\end{proof}
+
+\section{Sharpness and a conditional representation}\label{sec:sharp}
+Consider two closed walks on disjoint link sets $R_1,R_2$,
+each having at least $m$ singly traversed links. Put
+$R=R_1\cup R_2$, $\chi_i=\chi(U(\gamma_i))$ and
+\[
+                   h_\rho=\int_G \chi(g)^2\dd\lambda(g)>0 .
+\]
+There is no separation hypothesis between these walks.
+
+\begin{theorem}\label{thm:code}
+For any real $B$ measurable off $R$, $|B|\le1$, and
+$0\le\varepsilon\le1/2$, take
+\[
+      p_1=\frac12+\frac{\varepsilon}4 B(\chi_1-\chi_2),
+             \qquad p_2=1-p_1,\qquad V=p_1\chi_1+p_2\chi_2 .
+\]
+With exactly $m$ singly traversed links selected in each
+walk one has
+\begin{align}
+ \|P_R V-\tfrac12 h_\rho\varepsilon B\|_\infty
+                                      &\le C e^{-cm/\beta},
+                                                    \label{eq:copy}\\
+                 \cJ+\beta\cI &\le C\varepsilon^2 m .
+                                                    \label{eq:copycost}
+\end{align}
+The probabilities are gauge invariant whenever $B$ is.
+\end{theorem}
+
+\begin{proof}
+Taking constant weights in the pointwise bound from
+Theorem~\ref{thm:main} yields
+$\|P_R\chi_i\|_\infty\le Ce^{-cm/\beta}$. The same estimate
+holds for $P_R(\chi_1\chi_2)$ by first integrating on a
+separated subset of the first walk, leaving the second
+walk fixed. The function $\chi^2$ is the normalized trace
+of $\rho\otimes\rho$. Its invariant summand contributes
+exactly $h_\rho$, by Haar averaging. Applying the same bound
+to the remaining representation, when present, gives
+\[
+           \|P_R(\chi_i^2)-h_\rho\|_\infty\le Ce^{-cm/\beta}.
+\]
+Now expand
+$V=(\chi_1+\chi_2)/2+\varepsilon B(\chi_1-\chi_2)^2/4$
+to obtain \eqref{eq:copy}.
+
+Each probability lies in $[1/4,3/4]$. On a selected link
+the square root has Lipschitz constant at most
+$C\varepsilon$ in the group metric, since that link occurs
+once and is absent from $B$ and the other walk. This gives
+the first energy bound. For the second, complete a single
+plaquette using the other three links, and denote by $g_0$
+the value of the remaining link that makes its holonomy
+identity. The mean squared distance between $U_e$ and $g_0$
+is at most $C/\beta$ by Lemma~\ref{lem:plaq} below. Conditional
+variance is minimized by the conditional mean. Testing instead
+the value at $g_0$ bounds each integrated conditional variance
+by $C\varepsilon^2/\beta$. This proves \eqref{eq:copycost}.
+\end{proof}
+
+If $\|B\|_2$ stays bounded below and
+$e^{-c'm/\beta}=o(\varepsilon)$ for a sufficiently small
+constant $c'>0$, Theorem~\ref{thm:main} forces
+$\min(\cJ,\beta\cI)\ge c''\varepsilon^2 m$ for this example.
+The estimate is sharp even with two positive probabilities.
+In particular a lower bound on influence alone cannot
+certify a new excitation. Equation~\eqref{eq:copy} uses
+an observable $B$ already present in the system.
+
+\section{Field-dependent choices at successive scales}\label{sec:blocks}
+
+A tree of finite depth describes a path algorithm. At each
+internal node $v$ a probability vector $(q_{v,i}(U))_i$
+selects a child. Use the leaves as labels, and let $r_v$
+be the probability to reach $v$, with $r_{\rm root}=1$.
+The leaf probabilities are the products of the successive
+choices. Independent choices in several subtrees can also
+be made in a fixed order, by including the past in the node.
+Assume for now that all transition probabilities are positive
+and smooth.
+
+\begin{lemma}\label{lem:chain}
+If $\Gamma$ is the set of leaves, then for any fixed link
+\[
+     \sum_{\gamma\in\Gamma}|\nabla_e\sqrt{p_\gamma}|^2
+       =\sum_{v\ {\rm internal}} r_v
+                          \sum_i|\nabla_e\sqrt{q_{v,i}}|^2 .
+\]
+\end{lemma}
+\begin{proof}
+For each $v$ expand
+$\sum_i|\nabla_e(\sqrt{r_v}\sqrt{q_{v,i}})|^2$.
+The cross term vanishes since $\sum_i\nabla_e q_{v,i}=0$.
+The term $|\nabla_e\sqrt{r_v}|^2$ cancels between consecutive
+levels. The root contributes zero.
+\end{proof}
+
+For a spatial example in four dimensions take integers
+$L=2^j s$, $s\ge1$, on spatial periods greater than $4L$.
+Start with a square of side $L$ in directions $1,2$.
+Partition each side dyadically down to intervals of length $s$.
+At every interval choose a sign. The product of the signs
+on a leaf interval and its ancestors determines whether
+to traverse the leaf at height zero or one in direction $3$.
+Connect the end of each leaf to the next by a vertical
+step if their heights differ, also at the corners and at
+closure. Keep the full sign history as the path label.
+Projecting away the height gives the original simple square.
+Each horizontal link is used just once, since its projection
+occurs once and vertical joins project to vertices, including
+at the corners. Use these $m=4L$ links as $S_\gamma$.
+For instance, the $L$ links above the first side already
+form a separated subset as required in Section~2.
+Two parallel links in one plaquette have the same starting
+coordinate along their axis in positive orientation, whereas
+these $L$ coordinates are distinct for any choice of heights.
+The union $S_*$ of the possible horizontal links consists of
+the two copies of the original square.
+
+For each interval of length $u$ take $F_u$ to be the mean
+of the normalized traces of $u^3$ unit plaquettes in a
+spatial cube. More precisely, let $x$ be the interval's
+initial vertex at height zero, $d_1$ its signed unit
+direction, $d_2$ the inward horizontal unit normal and
+$d_3$ the positive vertical direction. Use plaquettes in
+directions $d_1,d_3$ based at
+$x+i d_1+j d_2+k d_3$ with $0\le i,j,k<u$. In particular
+the mean uses both horizontal choices at every step of this
+interval. Give the two signs probabilities
+$(1\pm\varphi(F_u)/2)/2$ where $\varphi$ is any smooth
+function on $[-1,1]$ bounded by one with bounded derivative.
+The probabilities are gauge invariant. Only $O(u)$ links of
+$S_*$ occur in this mean, since it meets each of the eight
+horizontal runs in at most $u$ links. The derivative in each link is
+$O(u^{-3})$, since it occurs in boundedly many plaquettes.
+Thus the cost summed over $S_*$ is $O(u^{-5})$ per choice.
+There are $4L/u$ choices at that scale in every realization.
+Apply Lemma~\ref{lem:chain} on $S_*$, which contains every
+$S_\gamma$ chosen above, to obtain
+\begin{equation}\label{eq:tree}
+        \cJ\le C\sum_{u=s,2s,\ldots,L}\frac{L}{u^6}
+                      \le CL/s^6,\qquad
+        \|P_R V\|_2\le C(e^{-cL/\beta}+s^{-3}),
+\end{equation}
+where $R$ is the entire spatial slice. The scales in the sum
+double at each step. The constants may depend on
+$\|\varphi'\|_\infty$. These field-dependent averages lose
+their separated correlations when $L/\beta,s\to\infty$.
+The criterion does not estimate a general nonlinear
+projection of a path average.
+
+\section{A different test using a Gaussian cut}\label{sec:gauss}
+
+We give a criterion for scalar functions of an entire spatial
+slice, without a chosen family of paths. In this section the
+Gaussian smoothing belongs to the observable. A counterexample
+below explains the role of that hypothesis for general transfer
+kernels.
+
+\subsection{The cut and its prediction error}
+Take a coordinate as time, with period $N\ge2$. On a slice,
+write $X=(\sigma(U_e))_e$. Use the scalar product
+$(A,B)=d^{-1}\tr(A^tB)$ on one matrix and sum it over links
+on an array. A standard Gaussian in this Euclidean space has
+identity covariance in an orthonormal basis. Write $\dd X$
+for product Haar probability on group-valued arrays in the
+representation. Consider
+\[
+              T^\circ(X,Y)=M(X)M(Y)e^{\beta(X,Y)}
+\]
+where $M$ is bounded, strictly positive and invariant under
+the slice vertex gauges. For \eqref{eq:law}, $M$ is the
+exponential of minus half the spatial action. Let $\Pi$ be
+the orthogonal projection averaging the slice gauge action.
+Simultaneous gauge invariance implies that $T^\circ$ commutes
+with $\Pi$. Put $T=T^\circ\Pi$. Integrating the temporal
+links gives the cycle integral $\Tr T^N$, up to constants.
+Indeed the temporal plaquettes contribute the scalar products
+between successive arrays after transforming one array by
+the crossing gauges. Those gauges are Haar variables.
+
+For a single marked step absorb its crossing gauges into
+the second array. Since the complementary kernel
+$K=T^{N-1}$ is separately gauge invariant, the resulting
+pair law has density proportional to $T^\circ(X,Y)K(Y,X)$.
+Gauge-invariant slice observables are unchanged. For
+noninvariant functions this pair includes the temporal
+transport. Denote expectation under it by $\E_*$.
+In particular its two marginals are the ordinary slice law.
+
+Let $\Gamma$ denote standard Gaussian measure and set
+$q_X(z)=\exp(\sqrt\beta(X,z)-\beta|X|^2/2)$. The identity
+\[
+       \int q_X(z)q_Y(z)\dd\Gamma(z)=e^{\beta(X,Y)}
+\]
+shows that $T^\circ$ and $T$ are positive trace-class
+operators by Hilbert--Schmidt factorization. Extend the pair
+law by a variable $Z$ with conditional density proportional
+to $q_Xq_Y$ relative to $\Gamma$. Then
+$Z=\sqrt\beta(X+Y)+\xi$ with $\xi$ standard Gaussian
+independent of the arrays. Positivity of $K$ implies
+\begin{equation}\label{eq:cutpos}
+           \E_* B(X,Z)B(Y,Z)\ge0
+\end{equation}
+for real square-integrable $B$. For bounded $B$, integrate
+first in $X,Y$ to get the quadratic form of $K$ on
+$M(\cdot)q_{\cdot}(z)B(\cdot,z)$. Truncation proves the
+general case by Cauchy--Schwarz and symmetry.
+
+\begin{proposition}\label{prop:predict}
+Let $f(X)=\E_\xi F(X+\xi/\sqrt\beta)$ with $F$ square
+integrable for the noisy slice law. Put
+\[
+             h=\E\Var_\xi F(X+\xi/\sqrt\beta).
+\]
+Then $\E_*|f(X)-f(Y)|^2\le h$. If $f$ is gauge invariant
+and $X_j$ denotes slice $j$ in the periodic law, then
+\begin{equation}\label{eq:noise}
+      \E|f(X_0)-f(X_w)|^2\le w h\qquad(1\le w<N).
+\end{equation}
+For a Lipschitz $F$ one can take
+\begin{equation}\label{eq:fisher}
+      h\le \frac C\beta \E_{X,\xi}
+                             |\nabla F(X+\xi/\sqrt\beta)|^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use $B(X,Z)=f(X)-F(Z/\sqrt\beta-X)$ in \eqref{eq:cutpos}.
+Conditionally on $X,Y$ the two factors have opposite means,
+$f(X)-f(Y)$ and its negative. The covariance of their
+centered errors is at most half the sum of their variances.
+This proves the single-step assertion.
+
+For bounded invariant $f$ the correlation at distance $j$
+is
+\[
+ \frac{\Tr(M_f T^j M_f T^{N-j})}{\Tr T^N}
+\]
+where $M_f$ multiplies by $f$. It is convex in the integer
+index $0\le j\le N$, since a spectral expansion gives a
+nonnegative sum of terms proportional to
+$\lambda_i^j\lambda_k^{N-j}$ for nonnegative eigenvalues.
+Use $0^0=1$ at endpoints. Subtracting the correlation from
+its initial value gives half the mean squared difference,
+hence \eqref{eq:noise} by discrete concavity and truncation.
+
+For \eqref{eq:fisher}, take an independent copy $\xi'$ and
+rotate from $\xi$ to $\xi'$ along
+$\xi\cos t+\xi'\sin t$, $0\le t\le\pi/2$. The velocity is a
+standard Gaussian independent of the position at each $t$.
+Integrate the derivative along the path and apply
+Cauchy--Schwarz. The expected squared endpoint difference
+is twice the averaged conditional variance. The argument
+applies first to smooth functions and then by ordinary
+mollification and dominated convergence to Lipschitz
+functions.
+\end{proof}
+
+\begin{lemma}\label{lem:plaq}
+In \eqref{eq:law} every plaquette satisfies
+$\E\dist(U_f,1)^2\le C/\beta$.
+\end{lemma}
+\begin{proof}
+Choose one axis of the plaquette as time. Use the
+single-step assertion of Proposition~\ref{prop:predict} for
+each orthonormal coordinate of the other edge matrix,
+taking $F$ linear. Each error variance is $\beta^{-1}$.
+Summing over the $d^2$ coordinates gives the squared chord
+between the two transported edge matrices. This is the
+squared chord from the plaquette to identity. It controls
+the squared distance by faithfulness and compactness.
+\end{proof}
+
+\subsection{Iterated spatial averages in four dimensions}
+On a spatial three-torus use the following operation at all
+translated sites. First project each ambient input matrix
+onto the operator norm unit ball in the Hilbert--Schmidt
+metric. This metric projection is nonexpansive and commutes
+with left and right orthogonal actions. At stage $j$ let
+$q_j\ge2$ be an integer and let
+$L_j=\prod_{i\le j}q_i$, with $L_0=1$. For each axis form
+a new link from $x$ to $x+L_j e_i$ by averaging products of
+previous links, in units of $L_{j-1}$, with the following
+rules.
+\begin{itemize}
+\item Use a fixed finite probability distribution on paths
+of displacement $q_j e_i$ on the cover and mean length at
+most $q_j(1+\delta_j)$. Reverse links by transposition.
+\item Multiply the average by $1+\eta_j$ and project onto
+the operator norm unit ball as above.
+\end{itemize}
+Here $\delta_j,\eta_j\ge0$. The distributions are translation
+covariant. At the last stage $k$ write
+\[
+          L=L_k,\qquad
+          b=\prod_{j=1}^k(1+\delta_j)(1+\eta_j).
+\]
+Let $F$ be the spatial sum, with real weights $\omega_x$,
+of the normalized trace around a plaquette of final links
+based at $x$, in a fixed orientation. All maps are
+gauge covariant until the invariant trace. The Gaussian
+smoothing $f$ of Proposition~\ref{prop:predict} is invariant
+as well, since the array action is orthogonal.
+
+\begin{proposition}\label{prop:block}
+If $\sum_x|\omega_x|^2\le C_0^2 L^{-3}$, then
+\[
+      \Lip(F)\le 4 C_0 b/\sqrt L,\qquad
+      \|f(X_0)-f(X_w)\|_2\le C C_0 b\sqrt{w/(\beta L)} .
+\]
+\end{proposition}
+\begin{proof}
+Assign to each intermediate link a nonnegative vector of
+coordinatewise Lipschitz bounds in the original links.
+For a product of contractions these vectors add by
+telescoping. Reversal and metric projection preserve a bound,
+and averaging takes the corresponding weighted average.
+Thus the sum of entries at stage $j$ is bounded by the product
+through $j$ of $q_i(1+\delta_i)(1+\eta_i)$. For the final
+plaquette trace the sum is at most $4Lb$. The profiles at
+different sites are translates. Taking the weighted sum
+therefore gives a vector with $\ell^2$ norm at most
+$4Lb\|\omega\|_2$ by the triangle inequality applied to
+translated weights, including the three link orientations.
+Cauchy--Schwarz gives the Lipschitz bound in the Euclidean
+array metric. Apply \eqref{eq:noise} and \eqref{eq:fisher}.
+\end{proof}
+There is no need to use the worst-case factor $b$ in
+\eqref{eq:fisher} when the actual mean squared gradient is
+known. The law at the gradient evaluation in that formula
+includes the independent Gaussian perturbation.
+
+\section{A counterexample for general slice factors}\label{sec:counter}
+
+For arbitrary $M$ in the cut argument, replacing the smoothed
+observable by a Lipschitz function itself can fail even at
+one step. The example uses a different spatial graph with
+one vertex and $n$ self-loops, group $\mathrm U(1)$ and
+the usual real two-dimensional rotation representation.
+The vertex action is trivial.
+
+\begin{proposition}\label{prop:counter}
+For every fixed $\beta\ge1$ there are smooth positive slice
+factors $M_n$ and smooth scalar functions $F_n$, bounded by
+one, with each coordinate Lipschitz constant bounded by
+$C_\beta/n$, such that at period two
+\[
+       \liminf_{n\to\infty}\E|F_n(X_0)-F_n(X_1)|^2>0 .
+\]
+The functions may be taken on the ambient matrix arrays.
+\end{proposition}
+\begin{proof}
+Identify binary strings with arrays of signs times the identity
+matrix. Set $q=e^{-4\beta}$, and choose $0<\delta<1/2$
+with
+\[
+      -\delta\log\delta-(1-\delta)\log(1-\delta)
+                   =h(\delta)<\log(1+q).
+\]
+There is a code $C_n$ of mutual Hamming distance at least
+$\delta n$ and size at least
+$2^n e^{-nh(\delta)}$. Indeed greedily choose a word and
+delete the ball of radius $\lfloor\delta n\rfloor$.
+Each such ball has at most $e^{nh(\delta)}$ points by
+the binomial formula with parameter $\delta$.
+
+For the moment use uniform measure on the code in place
+of the slice measure $M_n^2\dd X$. At period two the pair
+weight apart from a constant is $q^{d_H(x,y)}$, with $d_H$
+the Hamming distance. The kernel on all strings is a tensor
+power of the matrix with diagonal $1$ and off-diagonal $q$.
+It is positive semidefinite and has constant eigenvector
+of eigenvalue $(1+q)^n$. Retaining that eigenvector gives
+\[
+   \sum_{x,y\in C_n} q^{d_H(x,y)}
+               \ge |C_n|^2 ((1+q)/2)^n.
+\]
+The diagonal probability is therefore at most
+$\exp(n(h(\delta)-\log(1+q)))$. Assigning independent
+random signs to the words gives expected squared label
+difference twice the off-diagonal probability. Fix one
+assignment achieving at least this much.
+
+The signs extend to the ambient space with Lipschitz
+constant $1/(\delta n)$ for the sum of the matrix distances,
+since distinct codewords have distance at least $2\delta n$.
+Take the infimum of the cones of this slope with the
+prescribed values at the words, then clip to $[-1,1]$.
+Smooth by convolution so the change at each codeword is
+less than $1/16$. This preserves all coordinate bounds.
+For each fixed $n$ approximate the discrete slice measure by
+smooth strictly positive probability densities against Haar,
+for example by normalized bumps at the codewords plus a
+vanishing uniform component. Take $M_n$ to be the square
+root of such a density. The numerator and denominator of the
+pair expectation converge for this fixed $n$ by continuity,
+with positive limiting denominator. Taking the approximation
+sufficiently close for each $n$ proves the assertion.
+\end{proof}
+
+The squared global Lipschitz constant here is $O_\beta(1/n)$.
+The same holds for the sum of squared coordinate bounds and
+bounds the squared gradient everywhere. One can let $\beta$
+grow along a diagonal sequence by choosing $n$ large enough
+at each fixed $\beta$. This construction does not represent
+the spatial factor of the local Wilson action. It excludes
+an argument for the unsmoothed estimate using only general
+positive slice factors.
+
+\section{Reflected observables and physical scales}\label{sec:limits}
+
+Return to \eqref{eq:law} with four dimensions and mesh $a$.
+Use a sequence of finite periodic systems with $a\downarrow0$
+and time circumference $aN\to\infty$. The estimates are
+uniform in the spatial periods. Spatial volume may first
+tend to infinity at fixed mesh if the corresponding moments
+converge and the bounds on their right sides are retained.
+No interchange of the limits is needed.
+
+Let $A_a$ be a real scalar observable on one spatial slice,
+with centering, if any, fixed consistently throughout the
+sequence. For positive physical times $u,v$ use integer
+indices $u_a,v_a$ with $au_a\to u$, $av_a\to v$.
+Assume convergence of the reflected products to the same
+reconstruction,
+\begin{equation}\label{eq:reconstruction}
+   \lim_{a\downarrow0}\E[A_a(X_{-u_a}) A_a(X_{v_a})]
+      =\int \langle e^{-uH_\alpha}\psi_\alpha,
+                    e^{-vH_\alpha}\psi_\alpha\rangle
+                              \dd\pi(\alpha).
+\end{equation}
+Here $\pi$ is a probability measure, $H_\alpha$ is
+self-adjoint and nonnegative in physical energy units and
+$\psi_\alpha$ denotes the vector represented by the chosen label.
+Require finite diagonal integrals. We only use a
+fixed pair of distinct positive times and their diagonals.
+A single specified phase is allowed by taking a point mass.
+
+\begin{theorem}\label{thm:zero}
+Under \eqref{eq:reconstruction} the following implications
+hold.
+\begin{enumerate}
+\item Suppose $A_a=Z_a V_a$ or its mean-centered version
+for adaptive loops on one slice, with the hypotheses of
+Theorem~\ref{thm:main} for that slice. Let $b_a$ denote the
+right side of \eqref{eq:proj}. If $|Z_a|b_a\to0$, then
+$\psi_\alpha=0$ for $\pi$-almost every phase.
+\item Suppose $A_a=Z_a f_a$ or its mean-centered version
+with $f_a$ as in \eqref{eq:noise}. If $Z_a^2 h_a/a\to0$,
+then $\psi_\alpha\in\ker H_\alpha$ for $\pi$-almost every
+phase. Here $h_a$ is the prediction variance of
+Proposition~\ref{prop:predict}.
+\end{enumerate}
+Each conclusion holds at a specified phase in the support of
+$\pi$ if the corresponding nonnegative squared norm in the
+proof is lower semicontinuous there in the phase topology.
+\end{theorem}
+
+\begin{proof}
+In the first case the reflected slices have cyclic separation
+at least two in lattice steps for all sufficiently small $a$.
+Corollary~\ref{cor:two} bounds each absolute diagonal product
+expectation by $Z_a^2 b_a^2$. Thus
+$\int\|e^{-uH_\alpha}\psi_\alpha\|^2\dd\pi(\alpha)=0$.
+The exponential has trivial kernel by the spectral theorem.
+
+In the second case, take $0<u<v$. The ordinary mean squared
+difference of the two positive-time labels is at most
+$Z_a^2 |v_a-u_a|h_a=o(1)$, and the same bound holds at the
+reflected indices. By Cauchy--Schwarz the expectation of
+the product of these differences tends to zero. Expanding
+and using \eqref{eq:reconstruction} gives
+\[
+     \int\|(e^{-uH_\alpha}-e^{-vH_\alpha})\psi_\alpha\|^2
+                                      \dd\pi(\alpha)=0 .
+\]
+For energies $E>0$ the scalar multiplier is strictly positive.
+This proves the second assertion. A positive value of either
+squared norm at a support point of lower semicontinuity
+would give a positive integral.
+\end{proof}
+
+For example, if $L a$ stays bounded above and below by
+positive constants, $L/\beta\to\infty$ and $s\to\infty$,
+the adaptive construction \eqref{eq:tree} is null under
+\eqref{eq:reconstruction} when
+$|Z_a|(e^{-cL/\beta}+s^{-3})\to0$.
+For the Gaussian-smoothed iterates of
+Proposition~\ref{prop:block}, the sufficient condition for
+the second conclusion becomes
+$|Z_a|b=o(\sqrt\beta)$ at this physical scale. If the phase
+has a unique vacuum and its represented vector is centered
+in that phase, membership in the kernel also entails
+vanishing. Centering in a mixture alone need not imply
+centering in its individual phases.
+
+Conversely, the construction of Theorem~\ref{thm:code} can
+be made on each spatial slice with $B$ supported off the
+two loops. Set $D_a=2V/(h_\rho\varepsilon)-B$ for
+$\varepsilon>0$. Then
+$\|P_R D_a\|_\infty\le C e^{-cm/\beta}/\varepsilon$.
+At separated times the product expectation for two such
+differences is bounded by the square of this quantity by
+conditional independence, and the pairing with the other
+slice's bounded $B$ costs at most the same quantity to the
+first power. Thus if $e^{-cm/\beta}=o(\varepsilon)$, the
+rescaled adaptive labels reproduce the reflected products
+of $B$ up to $o(1)$. This transfers any existing limit for
+these products. It assumes the availability of $B$.
+
+
+\section{Compatible reflection spaces on selected lattices}\label{sec:compatible}
+
+We next study the law \emph{at} a fixed block level. Two
+different operations occur. We pass between levels using a
+local conditional expectation. At one level we can also remove
+the last independent noise, retaining the prediction field.
+We prove the statements under explicit assumptions on the
+trajectory and on the selection. Analytic and formal input
+for a particular trajectory is discussed below.
+
+\subsection{Hypotheses}
+Use the setting of \cite[Section~2]{local} and
+\cite[Sections~2--6]{phase}. We list the inputs needed here.
+Let $a_0=1$, $a_r=L_r a_{r+1}$ with $L_r\ge3$ odd, and write
+$L_{r:j}=a_r/a_j$ for $j>r$. Use finite periodic trajectories
+$V_N\to V_{N-1}\to\cdots$, with a Wilson law at level $N$,
+physical periods tending to infinity through multiples of
+four, and $N\to\infty$. The local transitions are covariant
+in law under output-grid translations and signed coordinate
+reflections. They use independent auxiliary variables on
+sites and links and at different transitions. The dependence
+of any one level-$r$ link on all finer inputs and auxiliary
+variables is within $h_r a_r$ of its starting point, with
+$h_r\ge5$ and $h_j/L_{j-1}\to0$. We may use endpoints in
+support conventions at the cost of one further step.
+
+Use a common limiting trajectory along the extraction in
+\cite{phase}, which preserves the mixed correlations obtained
+by taking the mesh limit before the increasing-period limit.
+Require the following properties.
+\begin{enumerate}
+\item There is an unweighted joint local weak limit $\nu$.
+Marginal densities on each fixed finite link set at one
+fixed level converge uniformly relative to product Haar.
+\item The intermediate laws $\nu_Z$ are normalized tilts of
+$\nu$ by bounded nonnegative weights $Z$ of positive mean
+measurable at all finer tails. At every retained level $r$
+the marginal weight $W_r=\E_\nu[Z\mid V_r]$ is invariant
+under level-$r$ translations and reflection through time
+zero. The selected law $\nu^\alpha$ at a character $\alpha$
+is a joint local weak limit of such laws. On every fixed
+finite link set of a fixed level the tilted densities
+converge in $L^1$ along that selection.
+\item Under each of these laws the subtrajectory from level
+$r$ to finer levels is invariant under level-$r$ translations
+and time reflection. The forward conditional expectations
+given all levels from $j$ to finer levels, for $j>r$, are
+common local functions $K_{rj}F(V_j)$ for continuous
+cylinders $F(V_r)$. They can be obtained by weak star limits
+of the finite transition functions on their finite input
+sets against product Haar.
+\end{enumerate}
+These are the local convergence, invariant weights and common
+conditional kernels of \cite{phase}, including the approximation
+of a possibly null character. In particular the second item is
+about invariant weights in a limit. A distant selecting cylinder
+on a finite torus need not itself be invariant.
+
+Use the same notation for an observable and its measurable
+representative on any of these spaces. Fix one law at a time.
+Let $\tau_s$ translate a function's support forward by $s$
+steps in time at its level. Put $\Theta F=\overline{F\circ
+\vartheta}$ where $\vartheta$ is time reflection through
+zero, with inversion on reversed links. Use the buffer
+\[
+                     h(r)=\lceil h_r\rceil+4 .
+\]
+A positive-half observable uses links with both endpoints at
+times at least $h(r)$ in level-$r$ steps. The reflection form is
+$\langle[F],[G]\rangle=\E[(\Theta F)G]$ on these functions.
+
+\begin{theorem}\label{thm:embedding}
+For all sufficiently fine retained levels, each of the
+preceding laws has nonnegative reflection forms at both the
+site plane and the bond plane at time $-a_r/2$. The latter
+uses $\tau_{-1}\Theta$. Denote the completed site reflection
+space after quotienting by zero norm by $\mathcal H_r$.
+The one-step time operator $T_r$ is a positive self-adjoint
+contraction. Write $B_r(y)$ for spatial translations by
+$a_r y$, $y\in\Z^3$. For $j>r$ the maps
+\[
+       U_{rj}:\mathcal H_r\longrightarrow\mathcal H_j,
+          \qquad U_{rj}[F]=[K_{rj}F]
+\]
+are isometries satisfying, for $k>j$,
+\begin{align}
+ U_{jk}U_{rj}&=U_{rk},\qquad
+ T_j^{L_{r:j}} U_{rj}=U_{rj}T_r,\label{eq:embed}\\
+ B_j(L_{r:j}y)U_{rj}&=U_{rj}B_r(y).\label{eq:grid}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+\emph{The two planes.}
+On the finest unweighted Wilson torus the site reflection
+inequality follows by conditioning on the spatial links on
+the two fixed slices. The two halves then have independent
+reflected laws. For a bond plane, together with its opposite
+plane, integrate the temporal links crossing each plane.
+The plaquettes crossing a plane give the kernel between the
+two adjacent spatial slices obtained by projecting
+$\exp(\beta_N(X,Y))$ by vertex gauge averaging, up to a
+positive constant. This kernel is positive by the
+factorization of Section~\ref{sec:gauss} with $M=1$ and
+commutation with the projection. The other plane gives a
+second such kernel. Their tensor product is positive, and
+the remaining weights factor between the two reflected
+halves. Integrating within each half gives the nonnegative
+quadratic form of this tensor product. This argument does
+not require gauge invariance of the test, which does not
+read crossing links.
+
+The level-$r$ reflection through $-a_r/2$ acts at the
+finest level by $t\mapsto-L_{r:N}-t$ in fine steps. Since
+$L_{r:N}$ is odd this is a bond reflection. The physical
+period assumption puts the opposite plane on the same kind
+of cut. The reflection is a composition of a signed
+reflection and a translation by one level-$r$ step. Thus
+the conditional lift to the finest field respects both
+planes by covariance in law. For any fixed cylinder in the
+buffered half, its dependence region lies strictly in the
+corresponding fine half and away from the opposite plane
+for large periods. It and its reflected partner use disjoint
+auxiliary variables. Given the finest field the product
+therefore integrates to the reflected product of the two
+lifts. Both inequalities pass to the unweighted limit on
+continuous cylinders.
+
+For an invariant tilt approximate $\sqrt{W_r}$ in ordinary
+$L^2(\nu)$ by bounded nonnegative cylinders with the same
+upper bound. Translate each approximant arbitrarily far into
+the positive half. This preserves its error. Since
+$\sqrt{W_r}$ is fixed by both reflections, the products
+of the shifted approximants and their reflections tend to
+$W_r$ in $L^1$. Apply the unweighted inequalities to each
+approximant times the test and pass to the limit. The
+selected law inherits the two inequalities by local weak
+convergence. Ordinary $L^2$ approximation extends the
+reflection forms to both half-space $L^2$ spaces since their
+absolute values are bounded by the product of ordinary norms.
+
+Time translation induces a symmetric operator on the site
+form before completion. Indeed reflection reverses the
+translation. Its quadratic form is
+$\E[(\Theta F)\tau_1F]=\E[(\tau_{-1}\Theta F)F]\ge0$.
+For $b_s=\|[\tau_s F]\|^2$ one has
+$b_s^2\le b_{s-1}b_{s+1}$ for $s\ge1$ by Cauchy--Schwarz
+and translation invariance. Since $b_s\le\|F\|_2^2$, this
+implies $b_1\le b_0$, including the zero case. Hence the
+operator descends and extends to the stated contraction.
+Spatial translations act unitarily and commute with it.
+
+\emph{Separation and conditioning.}
+Since $h_j\ge5$ and $h_j/L_{j-1}\to0$, we may discard
+finitely many levels so that $h(j)\le L_{j-1}$ for all
+later $j$.
+In particular
+\[
+            h(r)a_r\ \ge\ (h_r+1)a_r+h(j)a_j
+                                  \qquad(j>r).
+\]
+Thus $K_{rj}F$ belongs to the finer buffered half whenever
+$F$ belongs to the given one. The two lifts of $\Theta F$
+and $G$ have disjoint input sets as well as disjoint
+auxiliary variables. For bounded continuous cylinders we
+claim that under each of the indicated laws
+\begin{equation}\label{eq:factor}
+       \E[(\Theta F)G\mid V_j]
+                  =(\Theta K_{rj}F)(K_{rj}G).
+\end{equation}
+This requires more than convergence of individual conditional
+means. At finite cutoff the product factors by the disjoint
+auxiliary variables. The two factors are uniformly bounded
+functions on disjoint sets of level-$j$ links. Along a weak
+star subsequence for both functions, their product converges
+weak star on the union to the product of the limits. Test
+first against tensor products, then use density in $L^1$.
+For continuous tests on any further finite set of level-$j$
+links, use uniform convergence of the joint level-$j$
+density to pass the corresponding integrals to the limit.
+The individual limits are versions of the common conditional
+means. Reflection covariance follows from the joint
+symmetry. The same argument identifies the product with the
+forward conditional kernel for $(\Theta F)G$ in the
+unweighted law. Since the forward kernels are common, the
+identity passes to each tilt. It then passes to the
+selected law by the $L^1$ convergence of the finite marginal
+densities and local weak convergence on the other side.
+Equivalently one can use the same versions directly when
+the one-level limiting densities are strictly positive.
+
+Taking expectations in \eqref{eq:factor} proves the
+isometry. It extends to all half-space $L^2$ representatives
+by conditional Jensen and ordinary approximation.
+Conditioning on the finer tails gives the composition law
+by the tower property. Covariance of conditional expectation
+under the common translations gives the time and spatial
+identities. This proves \eqref{eq:embed}--\eqref{eq:grid}.
+\end{proof}
+
+\begin{corollary}\label{cor:generator}
+Let $\mathcal H_r^\circ=(\ker T_r)^\perp$. On the completed
+increasing union of these spaces under $U_{rj}$ there is a
+nonnegative self-adjoint operator $H_{\rm b}$ satisfying
+\[
+      e^{-a_r H_{\rm b}}\big|_{\mathcal H_r^\circ}
+                       =T_r\big|_{\mathcal H_r^\circ}.
+\]
+The spatial translation group $\bigcup_r a_r\Z^3$ acts
+unitarily and commutes with the spectral projections of
+$H_{\rm b}$. No spatial continuity is asserted here.
+\end{corollary}
+\begin{proof}
+The isometric image of $\mathcal H_r$ reduces $T_j^{L_{r:j}}$
+by self-adjointness and \eqref{eq:embed}. It reduces $T_j$
+as well, by the unique positive root. Kernels and their
+orthogonal complements are thus compatible. On
+$\mathcal H_r^\circ$ form the spectral measure of
+$-a_r^{-1}\log T_r$, using $(0,1]$ for the transfer spectrum
+in the functional calculus. These spectral projections agree
+on the nested subspaces because $a_r=L_{r:j}a_j$.
+Define them there and extend by continuity. They give a
+projection-valued measure $P$ on $[0,\infty)$, countably
+additive in the strong topology by approximation from the
+union and the uniform bound one on orthogonal sums.
+The operator $H_{\rm b}=\int E\dd P(E)$ has domain
+\[
+        \left\{u:\int E^2\dd\langle u,P(E)u\rangle<\infty\right\}.
+\]
+Its semigroup is strongly continuous. Transfer zero has
+been removed, while the fixed vectors remain at energy zero.
+For each spatial translation use any sufficiently fine
+common level, with independence of level given by
+\eqref{eq:grid}. The resulting isometries have inverses and
+commute with $P$ by the same approximation.
+\end{proof}
+
+
+\section{The prediction space and the last independent noise}\label{sec:prediction}
+
+At one retained level let $\nu_r$ be the selected marginal.
+For a fixed $t>0$ define
+\[
+ k_t(g)=Z_t^{-1}e^{-tW(g)},\qquad
+ Z_t=\int_G e^{-tW(g)}\dd\lambda(g).
+\]
+Suppose that $Q=(Q_e)$ has law $\zeta_r$ and
+\begin{equation}\label{eq:last}
+    V_e=\xi_e Q_e,\qquad
+    \xi_e\text{ independent with density } k_t,\qquad
+    (\xi_e)_e \text{ independent of } Q ,
+\end{equation}
+with $V$ of law $\nu_r$. Write $C_t F(Q)=\E[F(V)\mid Q]$.
+On cylinders it is a product of one-link convolutions.
+This is not an assumption of independence for the predictions.
+
+\begin{theorem}\label{thm:last}
+Under \eqref{eq:last}, the prediction law inherits the
+translation and reflection symmetries and both reflection
+inequalities of Theorem~\ref{thm:embedding}, with the same
+buffer. The map
+\[
+                 [F]_{\nu_r}\longmapsto[C_t F]_{\zeta_r}
+\]
+is unitary on the completed reflection spaces and intertwines
+time and spatial translations. In particular it preserves
+the whole joint spectrum, including transfer zero.
+\end{theorem}
+
+\begin{proof}
+Write $\pi$ for an irreducible complex unitary representation
+and $d_\pi$ for its dimension. If $m_{\pi,k}$ is its
+multiplicity in the complexification of $\sigma^{\otimes k}$,
+the one-link convolution multiplier is
+\begin{equation}\label{eq:mult}
+    \frac{e^{-t}}{Z_t d_\pi}\sum_{k=0}^\infty
+                       \frac{(t/d)^k}{k!}m_{\pi,k}.
+\end{equation}
+Indeed expand the exponential absolutely in characters
+and use character orthogonality. Inversion makes no change,
+since the representation in the action is real. At least
+one multiplicity is positive. The matrix polynomials in
+$\sigma$ form a self-adjoint algebra containing constants
+and separating points by faithfulness. They are uniformly
+dense by Stone--Weierstrass. A missing irreducible would
+have nonzero matrix coefficients orthogonal to this algebra.
+Thus every multiplier is strictly positive. This is the
+polynomial inversion mechanism of \cite{meso}.
+
+On each finite set, every matrix polynomial is consequently
+$C_t F$ for another such polynomial on the same set.
+The output law determines the prediction law by these
+moments. The convolution commutes with translations and
+with reversal of a link, by centrality and inversion
+invariance. Hence symmetry follows by uniqueness. In
+particular the two reflections, including complex
+conjugation on observables, commute with $C_t$.
+
+For two tests on the buffered half and either reflection
+$\Theta'$ the reflected and unreflected supports are
+disjoint. Conditioning on $Q$ gives
+\[
+       \E_{\nu_r}[(\Theta' F)G]
+           =\E_{\zeta_r}[(\Theta' C_tF)(C_tG)] .
+\]
+Use polynomial inversion to get both reflection inequalities
+on prediction polynomials and then density in ordinary
+$L^2$ to extend them. The displayed identity at the site
+plane is the isometry. Its range contains the polynomial
+classes and is therefore dense. Completion gives surjectivity,
+and the translation identities follow from convolution
+covariance.
+\end{proof}
+
+\subsection{An obstruction to a direct estimate from the last draw}
+For an adaptive local loop average on $V$, define $\cJ_r$
+and $\cI_r$ by \eqref{eq:J}--\eqref{eq:I} using $\nu_r$
+and the indicated selected links. Here we take smooth
+square roots or use the variance alternative alone.
+
+\begin{proposition}\label{prop:lastbound}
+Let $b_r(V)$ denote the right side of \eqref{eq:proj}
+with $\beta$ replaced by $1+t$ and the energies by
+$\cJ_r,\cI_r$. In this notation the argument of $b_r$
+is an observable with its chosen path representation.
+For any such adaptive average $V^{\rm av}$ of the field $V$,
+\begin{equation}\label{eq:lastbound}
+           \|C_t V^{\rm av}\|_{L^2(\zeta_r)}
+                       \le b_r(V^{\rm av}) .
+\end{equation}
+Consequently if $F$ is a buffered half-space test and
+$F=R+\sum_i z_i V^{\rm av}_i$ in $L^2(\nu_r)$, then
+\begin{equation}\label{eq:floor}
+     \|[F]\|\le \|R\|_{L^2(\nu_r)}+\sum_i |z_i|b_r(V^{\rm av}_i).
+\end{equation}
+No half-space condition is needed on the separate summands.
+\end{proposition}
+\begin{proof}
+Given $Q$, the observed links are independent with the
+one-link Hessian bound \eqref{eq:hess} at $1+t$, uniformly
+in $Q_e$. Use the proof of Theorem~\ref{thm:main} in this
+product space. There is no need to thin the selected links.
+The integrated variance of a function given $Q$ and all
+other observed links is at most its integrated variance
+given those other links alone. Thus the variance alternative
+is bounded by $\cI_r$ after integration over $Q$, and the
+gradient alternative uses $\cJ_r$ directly. This proves
+\eqref{eq:lastbound}. By Theorem~\ref{thm:last},
+$\|[F]\|=\|[C_tF]\|\le\|C_tF\|_{L^2(\zeta_r)}$. Use
+conditional Jensen on $R$ and \eqref{eq:lastbound} on the
+remaining terms.
+\end{proof}
+
+In particular a sequence of such decompositions at one
+selected level with the entire right side of \eqref{eq:floor}
+tending to zero forces the reflection class itself to vanish.
+The last independent noise alone cannot give a decaying
+estimate of this form for a fixed nonzero class. The
+inter-level embeddings in Theorem~\ref{thm:embedding} need
+not be onto. Neither theorem inverts the nonlinear map
+from finer links to predictions.
+
+\subsection{Checking the particular noise kernel}\label{sec:pin}
+For clarity we identify the exact assumptions behind
+\eqref{eq:last} in the trajectory used by \cite{phase}.
+We use the pinned submission \cite{pin} as an external input
+with the interpretation of \cite{local,phase}. The following
+line references are to its \texttt{submission/YM} directory.
+By \src{Gauge/MatrixGroup}{Gauge/MatrixGroup}, lines
+22--26, 99 and 112, the group is a faithful matrix image
+and the price is one minus its normalized real trace.
+Realification gives exactly $W$. In
+\src{RG/Block}{RG/Block}, lines 36--79, the prediction is
+formed using both site tags and bond tags. Given those tags
+and the finer field, the density is the product of
+\[
+     \frac{\exp(-b\beta_{r+1} W(V_e Q_e^{-1}))}
+          {\int\exp(-b\beta_{r+1}W(g))\dd\lambda(g)} .
+\]
+The tag masses are nonnegative and sum to one and the noise
+has mass one, by lines 114--155. In particular the random
+frame choices can be shared between neighboring links
+without altering the independence of the last factors.
+The frame minimizations have not been replaced by straight
+path decimation.
+
+The chosen \texttt{fundedRun} in
+\src{Independent/ConstructionRun}{Independent/ConstructionRun},
+lines 14--31, takes a fixed $b>0$. In
+\src{RG/History}{RG/History}, lines 64--91, 107--128 and
+211--249, the step uses the incoming coupling and the same
+penalty. The band gives
+\[
+      b\widehat\beta_{r+1}/2\le t=b\beta_{r+1}
+                    \le 2b\widehat\beta_{r+1},
+                    \qquad \widehat\beta_{r+1}>1 .
+\]
+This interval is compact in $(0,\infty)$ at fixed $r$.
+The same source supplies the signed and translated kernel
+symmetries. The odd block ratios and period divisibility
+are in \src{Lattice/Scale}{Lattice/Scale}, lines 28--34
+and 92--103. The dependence radii and regularity used above
+are the additional inputs detailed in \cite{local,phase}.
+
+In the selecting diagonal of \cite[Section~6]{phase} the
+weight is a function of a level strictly finer than $r$
+for sufficiently late regulators. Conditioning through that
+level and on the predictions leaves the last factors
+unchanged. For each fixed retained $r$ extract a convergent
+subsequence of $t$ and of the finite-dimensional prediction
+laws on the countable lattice, by compactness and a diagonal
+argument. Products of $k_t$ on each fixed link set are
+continuous in $t$, the predictions and the output variables.
+Thus the limiting selected marginal satisfies \eqref{eq:last}
+with a strictly positive parameter, even for a character
+of zero probability. The extraction can be made simultaneously
+at countably many fixed levels. The estimates do not require
+upper or inverse multiplier bounds uniform in the level or
+the polynomial degree.
+
+
+\section{Change of measure on the finest lattice}\label{sec:weighted}
+
+We return to a finite Wilson law $\mu$ as in \eqref{eq:law}.
+Let $D_0\ge0$ with $0<w=\E_\mu D_0^2<\infty$, and put
+$\dd\mu_* = D_0^2\dd\mu/w$. Define
+$\cJ_*,\cI_*$ by the right sides of \eqref{eq:J} and
+\eqref{eq:I}, replacing $\sqrt{p_\gamma}$ there by
+$D_0\sqrt{p_\gamma}$ and dividing the results by $w$.
+The reference variances and integrals in these definitions
+are still under $\mu$. Write $P_R^*$ for conditional
+expectation given the exterior of $R$ under $\mu_*$.
+
+\begin{proposition}\label{prop:tilt}
+The estimate \eqref{eq:proj} holds with $P_R^*$, the
+$L^2(\mu_*)$ norm and the energies $\cJ_*,\cI_*$.
+It holds also for a subfamily of the labels with its
+original probabilities, whose sum is merely bounded by one.
+If $D_0$ does not use the selected links, the two energies
+are precisely \eqref{eq:J}--\eqref{eq:I} evaluated under
+$\mu_*$. In particular uniform pointwise bounds on the
+sum of squared derivatives in \eqref{eq:J} then give a
+bound independent of $w$.
+\end{proposition}
+\begin{proof}
+Set $d_R=P_R(D_0^2)$, using the original law for $P_R$.
+Use \eqref{eq:matrix} with $D_0\sqrt{p_\gamma}$ in place
+of $\sqrt{p_\gamma}$. Project onto the exterior of $R$
+and apply Cauchy--Schwarz over the labels as before.
+If $J_0$ is the pointwise sum of squared derivatives of
+the new amplitudes, this gives
+\[
+ |P_R(D_0^2 V)|\le C e^{-cm/\beta}d_R+
+                         C\sqrt{d_R P_R J_0/m}.
+\]
+Since $P_R^*V=P_R(D_0^2 V)/d_R$ on $\{d_R>0\}$, and
+the exterior law has density $d_R/w$, the second term
+after division has norm at most
+$C\sqrt{\E_\mu J_0/(wm)}$. The set $\{d_R=0\}$ has no
+weight. The same argument works with $\beta$ times the
+conditional variance sum. If $D_0$ is measurable off each
+selected link, the derivatives on that link only act on
+the square roots of the probabilities and its one-link
+conditional law is unchanged. This proves the last claim.
+\end{proof}
+
+For example, in the finite realization of a selected phase
+the finest marginal has $D_0^2=g\,\Theta g$ with the two
+factors supported arbitrarily far from fixed tests
+\cite[Section~6]{phase}. The estimate for \eqref{eq:tree}
+then holds unchanged for any placement in the empty
+region, by the deterministic derivative bounds.
+The time-correlation convexity in Proposition~\ref{prop:predict}
+used stationarity of the periodic law. We do not assume
+such stationarity for this finite reweighting. For
+$0\le D_0\le1$ its unweighted mean squared increment
+estimate still gives an upper bound after division by $w$.
+If the increment tends to zero at fixed selection stage
+and $w$ tends to a positive value at that stage, one can
+include any finite list of such errors in a diagonal choice
+before refining the selection. This observation gives no
+rate uniform in the selection stage.
+
+
+\subsection{One random set for all paths}\label{sec:random}
+There is a useful strengthening when the observable as a
+whole is local but its individual summands may depend on the
+entire field. Join two links when they occur in a common
+plaquette. The degree of this graph is bounded by a constant
+$\Delta$ depending only on dimension. Mark its vertices
+independently with probability $1/2$, independently of the
+Wilson field. Keep a marked vertex only if all its neighbors
+are unmarked. The resulting set $S$ is independent in the
+graph. For $A\in L^2(\mu_*)$ define the seminorm
+\[
+       \mathcal N_*(A)=
+               \big(\E_S\|P_S^* A\|_{L^2(\mu_*)}^2\big)^{1/2}.
+\]
+Consider any finite representation
+\begin{equation}\label{eq:decompose}
+        A=R+\sum_i z_i\sum_\gamma p_{i,\gamma}(U)
+                                          \chi(U(\gamma))
+\end{equation}
+with $z_i$ complex constants and nonnegative probabilities
+summing to at most one in each family. For each label in
+family $i$ choose $m_i\ge1$ links used exactly once.
+The weighted energies for that family are denoted by
+$\cJ_{*,i},\cI_{*,i}$. For constants $C,c>0$ to be fixed,
+let $\mathcal L_*(A)$ be the infimum over these
+representations and choices of
+\begin{equation}\label{eq:cost}
+  \|R\|_{L^2(\mu_*)}
+       +C\sum_i|z_i|\left(e^{-cm_i/\beta}
+            +\sqrt{\min\{\cJ_{*,i},\beta\cI_{*,i}\}/m_i}\right).
+\end{equation}
+Allow the empty sum. There is no locality requirement on the
+terms of the representation.
+
+\begin{theorem}\label{thm:random}
+With fixed constants depending only on the model,
+\begin{equation}\label{eq:random}
+       \mathcal N_*(A)\le\mathcal L_*(A)
+                               \le\|A\|_{L^2(\mu_*)}.
+\end{equation}
+If $A,B$ are supported on disjoint link sets and $D_0$
+does not depend on the links supporting $A$, then
+\begin{equation}\label{eq:decouple}
+       |\E_{\mu_*}[\overline A B]|
+                    \le \mathcal N_*(A)\mathcal N_*(B).
+\end{equation}
+In particular if $K$ is the support set of $A$, then
+$\|P_K^* A\|_{L^2(\mu_*)}\le\mathcal L_*(A)$ under
+the same condition on $D_0$.
+\end{theorem}
+
+\begin{proof}
+For any deterministic set $J$ of $m$ links there are
+constants $\kappa,c_0>0$ with
+\begin{equation}\label{eq:randomset}
+                \Prb_S(|S\cap J|<\kappa m)\le e^{-c_0 m}.
+\end{equation}
+Greedy selection gives at least $m/(1+\Delta^2)$ vertices
+of $J$ at mutual graph distance at least three. Their
+closed neighborhoods are disjoint. Hence their retention
+indicators are independent, each with success probability
+at least $p_0=2^{-1-\Delta}$. The expectation of the
+exponential of minus their sum is at most
+$\exp(-p_0(1-e^{-1})m/(1+\Delta^2))$. Apply Markov's
+inequality with $\kappa$ equal to half the coefficient in
+this exponent.
+
+Fix one family in \eqref{eq:decompose} and a realization
+of $S$. For labels retaining at least $\kappa m_i$ of
+their chosen links, apply Proposition~\ref{prop:tilt}
+with $R$ there equal to $S$, using just the retained links.
+The energies are no larger than the original ones and
+the resulting norm is bounded by the corresponding
+parenthesis of \eqref{eq:cost} times a constant.
+The sum over the other labels is bounded in absolute
+value by their total probability $p_{\rm miss}(U,S)$.
+Its projected squared norm is at most
+$\E_{\mu_*} p_{\rm miss}$, since $p_{\rm miss}\le1$.
+Averaging over $S$ costs at most $e^{-c_0m_i}$ by
+\eqref{eq:randomset}, independently of the number of labels.
+Taking the square root, using $\beta\ge1$ and summing by
+the triangle inequality proves the first inequality of
+\eqref{eq:random}. The empty sum proves the second.
+
+Given the links off $S$, the unweighted Wilson law on $S$
+is a product, since no face meets it twice. A weight avoiding
+$K$ can change the conditional law on $S\setminus K$, but
+preserves its independence of $S\cap K$. Thus
+\[
+        \E_{\mu_*}[\overline A B]=
+                    \E_{\mu_*}[\overline{P_S^*A}\,P_S^*B]
+\]
+for every $S$. Average and apply Cauchy--Schwarz to obtain
+\eqref{eq:decouple}. Taking the supremum over exterior
+tests of norm one gives the last assertion.
+\end{proof}
+
+\section{Prediction through two separating slices}\label{sec:rate}
+
+We give a quantitative obstruction to deriving a decay rate
+from adaptive loop estimates alone. At each finite regulator
+the infimum \eqref{eq:cost} for a suitable conditional
+expectation lies between two prediction norms at consecutive
+distances. Thus it gives exactly the same exponential rates.
+
+Fix one selected block level $r$ and use the diagonal of
+\cite[Section~6]{phase}. Write $\nu_r$ for its limiting
+marginal and let $F$ be a bounded continuous local function
+of the buffered positive half. Let $U$ be the finest Wilson
+field and denote by $A_N(U)$ the unweighted conditional mean
+of $\overline{\Theta F(V_r)}$ given $U$. Here $N$ abbreviates
+the regulator, including the period $P$. Use the selected
+finest marginal $\mu_{*,N}$ as in Section~\ref{sec:weighted}.
+Choose the two distant selecting cylinders with their
+dependence regions receding from both the origin and the
+opposite seam in physical units. This is possible by placing
+the positive cylinder at a fixed sufficiently large location
+at each selection stage, then enlarging the period before
+taking the fine mesh. The two weight factors on the finest
+lattice are $g_N$ and $\Theta g_N$, of product $D_0^2$.
+All ordinary norms with subscript $*,N$ below refer to
+this finest marginal. Use $\mathcal L_{*,N}$ with the
+finest Wilson coupling $\beta_N\ge1$.
+
+First consider the same local test before advancing into
+the time gap. One has
+\begin{equation}\label{eq:zerolag}
+        \|[F]\|_{\mathcal H_r}
+                    \le \liminf_N\mathcal L_{*,N}(A_N).
+\end{equation}
+Indeed the supports of the conditional lifts of the two
+reflected tests are disjoint by the buffer, and both
+are disjoint from the polarizing factors. Given the finest
+field, the four lifted functions use separate auxiliary
+variables. Thus the finite reflected product is the pairing
+of the two lifts under $\mu_{*,N}$. These lifts differ by
+time reflection without conjugation by our convention for
+$A_N$. The physical origin is a site reflection plane.
+Both the weighted law and the distribution of the random
+set $S$ are invariant under that reflection, so the lifts
+have equal $\mathcal N_*$ seminorm. Apply
+Theorem~\ref{thm:random} and pass to the limit. In particular
+a vanishing cost for the actual original lift would force
+the class itself to be zero, even allowing arbitrarily
+distant links in its representation.
+
+\subsection{The cost after conditioning}
+For a fixed positive integer $n$ use two sets of spatial
+links on the finest lattice, namely all spatial links in
+the two slices at physical times
+\[
+                 2na_r,\qquad P/2-2na_r .
+\]
+Both times are grid times. For sufficiently late regulators
+the two slices are distinct, ordered as displayed, and bound
+an interval containing the positive selecting factor.
+The reflected selecting factor and $A_N$ lie in the other
+interval. Write $\mathcal W_{n,N}$ for the sigma field of
+the two sets of links and put
+\begin{align*}
+ B_{n,N}&=\E_{\mu_{*,N}}[A_N\mid\mathcal W_{n,N}],\\
+ b_{n,N}&=\|B_{n,N}\|_{*,N},\qquad
+ l_{n,N}=\mathcal L_{*,N}(B_{n,N}),\qquad
+ d_n=\liminf_{N\to\infty} l_{n,N}.
+\end{align*}
+In the selected block law let $P_n^+$ denote ordinary
+conditional expectation given the future from step
+$2n+h(r)$ onwards.
+
+\begin{theorem}\label{thm:walls}
+For each fixed $n$ and all sufficiently late regulators,
+\begin{equation}\label{eq:costwall}
+               b_{n+1,N}\le l_{n,N}\le b_{n,N}.
+\end{equation}
+On the selected block lattice,
+\begin{equation}\label{eq:apply}
+       \|P_n^+\overline{\Theta F}\|_{L^2(\nu_r)}\le d_n .
+\end{equation}
+Replacing $l_{n,N}$ by $b_{n,N}$ in the definition of $d_n$
+leaves both $\liminf_n d_n^{1/n}$ and
+$\limsup_n d_n^{1/n}$ unchanged. The same rate identities
+hold using the upper regulator limit throughout.
+\end{theorem}
+
+\begin{proof}
+Conditioning on $\mathcal W_{n,N}$ makes the fields in the
+two complementary intervals independent. Each plaquette uses
+only one interval and possibly its bounding spatial links,
+and the two weight factors belong to separate intervals.
+The inside interval contains both sets of spatial links at
+the next pair of slices. Therefore
+\[
+        B_{n+1,N}=\E_{\mu_{*,N}}[B_{n,N}\mid\mathcal W_{n+1,N}].
+\]
+The two pairs of slices use disjoint links. Since $D_0$
+does not read the first pair, the last assertion of
+Theorem~\ref{thm:random} and conditional Jensen give the
+lower bound in \eqref{eq:costwall}. The upper bound follows
+from \eqref{eq:random}.
+
+Test $\overline{\Theta F}$ against a fixed bounded continuous
+cylinder $G$ in the indicated future. Its conditional lift
+$C_N$ given $U$ uses only the inside interval, by the
+buffer and, at the far end, the growing period. For late
+regulators it uses auxiliary variables disjoint from those
+of $A_N$ and of both selecting factors. Hence
+\[
+ \E_{\nu_r}[(\Theta F)G]
+   =\lim_N \E_{\mu_{*,N}}[\overline{A_N} C_N]
+   =\lim_N \E_{\mu_{*,N}}[\overline{B_{n,N}} C_N].
+\]
+Moreover $\limsup_N\|C_N\|_{*,N}\le\|G\|_{L^2(\nu_r)}$
+by conditional Jensen and convergence of the weighted
+cylinder moments. Theorem~\ref{thm:random} on the first
+pair of slices gives
+\[
+       |\E_{\mu_{*,N}}[\overline{B_{n,N}} C_N]|
+                  \le l_{n,N}\|C_N\|_{*,N}.
+\]
+Take the lower limit and then use density in the future
+$L^2$ space to prove \eqref{eq:apply}. This passage tests
+each cylinder before taking a supremum. It does not assume
+convergence of the finite conditional expectations in an
+operator norm.
+
+Finally, for either choice of lower or upper regulator
+limit, \eqref{eq:costwall} bounds the limiting cost between
+the corresponding sequence of norms and its one-step
+shift. These sequences are bounded by $\|F\|_\infty$.
+Their lower and upper root limits are unchanged by a shift
+since $(n+1)/n\to1$, including at zero. This proves the
+rate identities.
+\end{proof}
+
+\subsection{A common rate without common prefactors}
+Here is a useful formulation for the angular test in
+\cite[Section~7]{phase}. Write $\Pi_r$ for the joint
+resolution of $T_r^2$ and spatial translations in the
+reflection space, with coordinates $(x,\theta)$, the
+latter in $[-\pi,\pi)^3$. On a fixed angular band
+$\mathcal B$ put $\rho_*=\sup_{\theta\in\mathcal B}|\theta|$.
+Let $D_n(F)$ be the ordinary $L^2(\nu_r)$ norm of
+$\overline{\Theta F}$ after first applying a contraction
+whose adjoint fixes the future from step $2n+h(r)$,
+then the spatial multiplier
+$\one_{\mathcal B}(\theta)e^{2n|\theta|}$. The contraction
+may depend on $n$ and $F$.
+
+
+\begin{proposition}\label{prop:optimal}
+The smallest value of $D_n(F)$ over the allowed contractions
+is attained by $P_n^+$. Denote it by $D_n^{\min}(F)$ and let
+$\mu_F$ be the joint spectral measure of $[F]$ for $\Pi_r$.
+Then
+\begin{equation}\label{eq:optimal}
+   \lim_{n\to\infty} D_n^{\min}(F)^{1/n}
+       =\operatorname*{ess\,sup}_{\theta\in\mathcal B,\ \mu_F}
+                    x e^{2|\theta|} ,
+\end{equation}
+with value zero for a band of zero measure.
+\end{proposition}
+\begin{proof}
+Write $M_n=\one_{\mathcal B}e^{2n|\theta|}$ for the
+multiplier on either space. For an allowed contraction
+$R_n$, $P_n^+R_n=P_n^+$ by the adjoint condition.
+The projection commutes with $M_n$, since the future
+reduces spatial translations. Projecting the vector
+defining $D_n(F)$ therefore gives the value for $P_n^+$,
+which itself is allowed.
+
+Let $J$ be the contractive map from ordinary $L^2$ of
+the buffered positive half to $\mathcal H_r$, $JF=[F]$.
+Testing against each member of this ordinary space gives
+\begin{equation}\label{eq:adjoint}
+      \tau_{-2n} M_n P_n^+\overline{\Theta F}
+                         =J^* M_n T_r^{2n} JF .
+\end{equation}
+Indeed translating a test forward $2n$ steps places it in
+the future. The definition of the reflection form and
+intertwining of spatial multipliers give the right side.
+Writing $s_n=\int_{\theta\in\mathcal B}(xe^{2|\theta|})^n
+\dd\mu_F$, pairing with $F$ and using contractivity of
+$J^*$ give, respectively,
+\[
+           s_n\le\|F\|_2 D_n^{\min}(F),\qquad
+           D_n^{\min}(F)\le\sqrt{s_{2n}} .
+\]
+The root limits of the two bounding moments agree by
+restricting the measure to each neighborhood below the
+essential supremum. This proves \eqref{eq:optimal},
+including the zero case.
+\end{proof}
+
+\begin{proposition}\label{prop:rate}
+Suppose for a collection of buffered tests $F$ the same
+$\delta>0$ works in one of the two bounds
+\begin{equation}\label{eq:roots}
+   \liminf_n D_n(F)^{1/n}\le e^{-\delta}
+   \quad\text{or}\quad
+   \liminf_n d_n^{1/n}\le e^{-2\rho_*-\delta},
+\end{equation}
+using the second alternative only for local tests as above.
+Then on $\theta\in\mathcal B$ each $[F]$ has joint spectral
+support in $x e^{2|\theta|}\le e^{-\delta}$, in the sense
+of zero spectral projection onto the violating set.
+The same is true for sums converging in the reflection space
+after applying any bounded functions of the joint spectrum
+to the individual terms. The bounds need no common prefactor
+or common subsequence.
+\end{proposition}
+\begin{proof}
+For the first alternative, pair the vector defining $D_n(F)$
+with $\tau_{2n}F$. The spatial multiplier preserves the
+future subspace, so the adjoint contraction drops out.
+Since the reflection map intertwines spatial spectral
+projections, this yields
+\[
+ \int_{\theta\in\mathcal B}(xe^{2|\theta|})^n
+             \dd\langle [F],\Pi_r(x,\theta)[F]\rangle
+                       \le D_n(F)\|F\|_2 .
+\]
+Positive mass $m_0$ where $xe^{2|\theta|}\ge b$
+would give the lower bound $m_0 b^n$ for all $n$.
+Thus the first alternative implies the support assertion.
+For the second take the contraction to be $P_n^+$.
+Then $D_n(F)\le e^{2n\rho_*} d_n$ by
+Theorem~\ref{thm:walls}. Finally the kernel of the
+violating spectral projection is closed and invariant under
+bounded joint multipliers.
+\end{proof}
+
+For example, use the two stress components and their local
+shells $F_l^i$ in \cite[Section~7]{phase}, using the same
+buffer $h(r)$ in both constructions. The local
+projections there admit bounded continuous representatives
+at each fixed radius by smoothness and strict positivity
+of the finite-set densities with the corresponding smooth
+inserted densities. The truncated inverse transfer powers
+used there are bounded multipliers individually. Hence either
+criterion in \eqref{eq:roots} for each fixed $i,l$ implies
+an $O(e^{-\delta n})$ bound on the crossed moment there by
+Cauchy--Schwarz on the band. Under the separate continuum,
+stress and comparison hypotheses of \cite{phase,cross}
+this would imply a positive physical threshold. The
+lattice time in that moment is $2na_r$, so $\delta$ is a
+dimensionless rate and the improvement in energy units
+is $\delta/(2a_r)$. No such common rate for these actual
+tests has been established here.
+
+
+\subsection{An absolute bound for thin timelike shells}\label{sec:shell}
+
+We record a second consequence with a single observable.
+It uses an additional comparison for a selected phase.
+We state that input explicitly. The derivation in
+\cite[Sections~2--5]{continuous} uses the compatible
+reflection spaces of Section~\ref{sec:compatible} and
+further assumptions on the continuum marks. It does not
+use the prediction estimates in this section.
+
+Let $A$ be the selected conditional energy-density mark
+at a fixed positive grid time. Write $P_\ell$ for the ordinary
+conditional projection onto links within $\ell$ steps of
+the mark, $P_{-1}=0$, and abbreviate $a=a_r$. Suppose
+\[
+   \|(I-P_\ell)A\|_2\le C e^{-c\ell},\qquad
+   b_\ell=a(\ell+h(r)+1),\qquad
+   F_\ell=\tau_{b_\ell/a}(P_\ell-P_{\ell-1})A.
+\]
+Thus $\tau$ counts steps. Use a fixed bounded nonempty
+open momentum patch $D$ with
+$p_0=\inf_{\mathbf p\in D}|\mathbf p|>0$ and
+$p_1=\sup_{\mathbf p\in D}|\mathbf p|$. Fix $s_0>0$
+in squared mass units and an energy cutoff $\Lambda$ with
+\[
+        \sqrt{p_1^2+s_0}<\Lambda,\qquad a\Lambda<\min(c,\pi).
+\]
+On $x>0$ write $E=-(2a)^{-1}\log x$ and
+$\mathbf p=\theta/a$. Put $\mathcal B=aD$ and
+\[
+  \mathcal S_s=\{E\le\Lambda,\ \mathbf p\in D,\
+                         0<E^2-|\mathbf p|^2\le s\}.
+\]
+The block vector
+\[
+ v=\sum_{\ell\ge0}e^{b_\ell H_{\rm b}}
+            \one_{[0,\Lambda]}(H_{\rm b})[F_\ell]
+\]
+is defined in $\mathcal H_r^\circ$, annihilating $\ker T_r$
+in each term. The series converges absolutely by localization.
+Assume that its positive joint measure $\mu_v$ dominates
+on $\mathcal S_{s_0}$ the physical timelike measure of the
+energy-density mark in the same phase. In particular assume
+\begin{equation}\label{eq:shellinput}
+      \mu_v(\mathcal S_s)\ge c_0\sigma((0,s])
+                              \qquad(0<s\le s_0)
+\end{equation}
+with $c_0>0$. Here the positive measure in the stress
+comparison is
+$\dd\sigma(s)=(\dd\rho_0(s)+2\dd\rho_2(s))/(3s^2)$,
+using the scalar and spin-two rest projectors as in
+\cite{continuous}. The same lower bound, with its own
+positive constant, is required on every nonempty open
+subpatch with closure in $D$. For instance the density of
+the physical measure relative to
+$\dd\sigma(s)\dd^3\mathbf p$ for a mark at time $d>0$ is
+$e^{-2dE}|\mathbf p|^4/((2\pi)^3 2E)$ there. Domination
+gives precisely these bounds.
+
+\begin{corollary}\label{cor:shell}
+Under these hypotheses one has for $n\ge1$, $L\ge0$ and
+$0<s\le s_0$,
+\begin{align}
+ \sqrt{c_0\sigma((0,s])}\,e^{-ans/(2p_0)}
+   &\le \sum_{\ell=0}^{L} e^{\Lambda b_\ell}
+           \sqrt{\|F_\ell\|_2 D_n^{\min}(F_\ell)}
+                   + C' e^{-(c-a\Lambda)L}. \label{eq:shell}
+\end{align}
+Suppose in addition the physical vacuum threshold $m$ in
+this phase satisfies
+\[
+       \inf\{\sqrt{s}:s>0,\ s\in\operatorname{supp}\rho_2\}
+                                        \le 2m<\infty
+\]
+as in the stress comparison of \cite{continuous}.
+If
+\[
+        R=\sup_{\ell\ge0}\lim_{n\to\infty}
+                    D_n^{\min}(F_\ell)^{1/n}<1 ,
+\]
+then, with $\delta=-(2a)^{-1}\log R$,
+\begin{equation}\label{eq:shellgap}
+        m\ge \tfrac12\min\{\sqrt{s_0},
+                         \sqrt{\delta^2+2p_1\delta}\}>0 .
+\end{equation}
+For $R=0$ interpret $\delta=+\infty$.
+\end{corollary}
+\begin{proof}
+On $\mathcal S_s$ the multiplier
+$(xe^{2|\theta|})^{n/2}$ lies between
+$e^{-ans/(2p_0)}$ and one since
+$E-|\mathbf p|\le s/(2p_0)$. Apply it with this restriction
+to $v$. The lower norm bound is \eqref{eq:shellinput}.
+On terms through $L$ use the first moment inequality in
+the proof of Proposition~\ref{prop:optimal}. On the tail
+use the bound one and sum the localization estimate.
+This proves \eqref{eq:shell} without any additional
+power of the shell thickness.
+
+By \eqref{eq:optimal} the part of $\mu_v$ on the band is
+supported where $xe^{2|\theta|}\le R$. Indeed the violating
+projection kills each summand and therefore the sum.
+If $R=0$, no finite-energy timelike shell in the band has
+mass. Otherwise choose any
+$0<s<\min(s_0,\delta^2+2p_1\delta)$. On a sufficiently
+small open subpatch near the outer radius $p_1$,
+$\sqrt{s+|\mathbf p|^2}-|\mathbf p|<\delta$.
+The corresponding shell up to $s$ has zero block mass.
+Equation \eqref{eq:shellinput} for this subpatch forces
+$\sigma((0,s])=0$, and hence $\rho_2((0,s])=0$.
+The threshold comparison gives \eqref{eq:shellgap}.
+\end{proof}
+
+The bound $R<1$ is an additional dynamical requirement.
+The exact optimization \eqref{eq:optimal} concerns the
+whole block spectrum in the band, which can include
+components outside the physical timelike measure.
+
+\section{Scope and checks}
+The block Hamiltonian in Corollary~\ref{cor:generator}
+keeps the full positive-transfer sectors of the selected
+lattices, with no spectral gap assertion. The conditional
+inputs in Section~\ref{sec:compatible} and the identified
+source hypotheses in Section~\ref{sec:pin} are external.
+The companion result on polynomial correlations under
+noise \cite{meso} requires no uniformity in degree. The
+reflection-space equivalence here follows by completing
+the isometry on that dense class.
+
+The energies in \eqref{eq:J} and \eqref{eq:I} concern path
+probabilities for the stated Wilson law. The Gaussian
+variance in \eqref{eq:noise} concerns a different class of
+observables. No bound on these quantities for a proposed
+continuum construction follows without identifying the
+actual insertions and their normalizations. In particular,
+control of the last independent noise gives no estimate
+on the derivatives of the preceding group minimization. Neither the vanishing criteria nor the conditional
+representation prove that a family is dense, that a
+nonzero finite-energy vector exists, or that positive
+energies are bounded away from zero. They do not establish
+a continuum Yang--Mills mass threshold.
+
+The accompanying finite tests check the ordered matrix
+factorization, Fisher chain rule, two-height geometry,
+shifted reflection planes and conditioning at two separating slices.
+The negative bond control has a positive transition density
+and a negative eigenvalue. It illustrates why the site form
+alone would be insufficient. The Lean file
+\texttt{AdaptiveWilson.lean} checks algebraic steps, including
+the noncommuting factorization. The analytic theorems are
+not formalized.
+
+\begin{thebibliography}{10}
+\bibitem{local} N. Abdul-Hadi,
+\emph{Conditional localization of gauge observables at a fixed
+block scale}, companion preprint, 2026.
+
+\bibitem{strip} N. Abdul-Hadi,
+\emph{Gaussian concentration for Wilson strips},
+companion preprint, 2026.
+
+\bibitem{meso} N. Abdul-Hadi,
+\emph{Mesoscopic plaquette correlations in Wilson theory},
+companion preprint, 2026.
+
+\bibitem{phase} N. Abdul-Hadi,
+\emph{Phase selection and conditional localization on Wilson
+block lattices}, companion preprint, 2026.
+
+\bibitem{continuous} N. Abdul-Hadi,
+\emph{Spatial continuity and spectral measures of
+conditional Wilson observables}, companion preprint, 2026.
+
+\bibitem{thermal} N. Abdul-Hadi,
+\emph{Thermal correlations and replica winding on
+anisotropic Wilson tori}, companion preprint, 2026.
+
+\bibitem{thin} N. Abdul-Hadi,
+\emph{Thin graph transport and a physical-time block
+criterion in Wilson lattice gauge theory},
+companion preprint, 2026.
+
+\bibitem{cross} N. Abdul-Hadi,
+\emph{Timelike spectral weight from crossed stress components
+on a block lattice}, companion preprint, 2026.
+
+\bibitem{chat} S. Chatterjee,
+\href{https://arxiv.org/abs/2006.16229}
+{A probabilistic mechanism for quark confinement},
+arXiv:2006.16229.
+
+\bibitem{lw} M. L\"uscher and P. Weisz,
+\href{https://arxiv.org/abs/hep-lat/0108014}
+{Locality and exponential error reduction in numerical lattice
+gauge theory}, J. High Energy Phys. \textbf{09} (2001), 010.
+
+\bibitem{sy} B. Simon and L. G. Yaffe,
+\href{https://doi.org/10.1016/0370-2693(82)90815-2}
+{Rigorous perimeter law upper bound on Wilson loops},
+Phys. Lett. B \textbf{115} (1982), 145--147.
+
+\bibitem{wilson} K. G. Wilson,
+\href{https://doi.org/10.1103/PhysRevD.10.2445}
+{Confinement of quarks}, Phys. Rev. D \textbf{10} (1974),
+2445--2459.
+\bibitem{pin} Yang--Mills assessment group,
+\href{https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028}
+{October 2026 submission}, revision \texttt{319ecd5}.
+Source files and locations are identified in
+Section~\ref{sec:pin}.
+
+\end{thebibliography}
+\end{document}

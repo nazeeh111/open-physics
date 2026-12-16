@@ -1,0 +1,1061 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Common information of alternating links in lattice gauge theory}]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Lie}{\mathfrak g}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\Hc}{H_{\mathrm c}}
+\newcommand{\Jc}{J}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\ym}[2]{\href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM/#1.lean}{#2}}
+\title[Common information of alternating links]
+{Common information of alternating links\\ in lattice gauge theory}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Lattice gauge theory, Wyner common information, common entropy,
+nonnegative rank, compact Lie groups, reflection positivity}
+\begin{document}
+\begin{abstract}
+On each of $K$ vertex-disjoint plaquettes, put opposite links in one
+list and the other two links in a second list. For a compact connected
+semisimple group of dimension $d$, we prove that the Wyner common
+information of the lists in four-dimensional Wilson theory is
+$dK\log b+O(K\log\log b)$ at inverse coupling $b$. The common entropy
+and the logarithm of the number of product measures needed at fixed
+total variation accuracy have the same leading term. The mutual
+information has half this leading term. The estimates are uniform
+in $K$ and the volume. A rectangle estimate for almost commuting
+group elements gives the lower bounds. A positive decomposition of
+local densities gives the upper bounds. For the plaquette holonomies
+alone a common variable of entropy $O(K\log\log b)$ suffices.
+We also treat a family of stochastic Wilson block transformations
+under stated external estimates. Finally we give reflection-positive
+mixing link laws that agree on any prescribed finite window but
+have different long-time decay.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+In a weakly coupled lattice gauge field, the product of links around
+a small square is close to the identity. Any three of the links are
+nevertheless independent with Haar law. How much shared randomness
+is needed to generate one pair of opposite links independently of
+the other pair, given that randomness? A small neighborhood of the
+plaquette constraint costs approximately $(\dim G)\log b/2$ in
+negative log probability under independent links. For a compact
+semisimple group the required common information is asymptotically
+twice this cost.
+
+We prove the assertion uniformly over lists of disjoint squares.
+There is no assumption of independence between squares. The order
+of multiplication matters. For instance, with coordinates
+$(a,b',c,d')$ in cyclic order the constraint is
+$ab'cd'\simeq 1$. If the group is abelian, the two parties can
+work with the separate products $ac$ and $b'd'$. In the nonabelian
+case a large product set satisfying the constraint forces two sets
+of group elements to nearly commute. We estimate their joint
+volume by passing to the Lie algebra.
+
+The estimates test a possible use of product measures in studying
+the infrared behavior of a renormalized Wilson law. A related
+question is whether a fixed physical block spacing admits a
+common positive exponential rate for all local gauge-invariant
+polynomials \cite{block}. Our information bounds concern local
+variables. We give a separate pair of examples showing why even
+complete knowledge of a fixed window and strong regularity of
+local densities cannot by themselves decide that rate.
+
+\subsection{Prior work}
+
+Wyner introduced common information in \cite{wyner}. Kumar, Li
+and El Gamal \cite{kle} studied the entropy of a discrete common
+variable and exact distributed generation. Li and El Gamal
+\cite{le} developed a dyadic construction for continuous laws.
+We refine one side of a factorization locally, using a separate
+refinement depth at each factor. Braun, Jain, Lee and Pokutta
+\cite{bjlp} relate common information to the nonnegative rank
+of finite matrices and its behavior under tensor powers. Our
+approximation problem uses continuous variables and the joint
+law on all selected plaquettes, including possible correlations
+between them.
+
+Gowers and Viola \cite{gv} study interleaved products in finite
+special linear groups and their communication complexity.
+Ellis, Kindler, Lifshitz and Minzer \cite{eklm} prove product
+mixing estimates for compact Lie groups in a regime of increasing
+quasirandomness. Here the group is fixed and the allowed error in
+a four-factor product tends to zero. We need a bound for arbitrary
+product probabilities, including singular ones. A finite packing
+argument for sets of bounded combinatorial complexity, in the
+tradition of \cite{haussler}, reduces this question to a volume
+bound for Lie brackets.
+
+Our first application uses Wilson's plaquette action \cite{wilson}.
+The second uses the actual stochastic kernels of the construction
+cited in \cite{ym}. We specify the external inputs in
+Section~\ref{sec:application}. Our arguments about common
+information and finite windows are independent of the continuum
+reconstruction.
+
+\subsection{Definitions and results}
+
+Let $G$ be a compact connected matrix Lie group of positive
+dimension $d$, with a fixed faithful unitary representation
+$\rho$ of degree $D$. Use Haar probability $\lambda$ and set
+\[
+ |g|_*=\|\rho(g)-1\|_{\rm HS}/\sqrt D,\qquad
+ w(g)=\tfrac12 |g|_*^2=1-D^{-1}\operatorname{Re}\tr\rho(g).
+\]
+The chord $|gh^{-1}|_*$ is comparable to a bi-invariant Riemannian
+distance by compactness and injectivity of the differential.
+In particular a small ball of radius $t$ has Haar measure
+comparable to $t^d$. Use one variable per positive link of a
+periodic four-dimensional cubic lattice, with the inverse on
+reversal. Assume a common side of at least four lattice steps.
+The Wilson measure at inverse coupling $b$ is
+\begin{equation}\label{eq:wilson}
+  \dd\mu_b(U)=Z_b^{-1}\exp\left(-b\sum_p w(U_p)\right)
+                         \prod_e\dd\lambda(U_e),
+\end{equation}
+with one term per unoriented elementary square. In this paper $b$
+is dimensionless. Fix $K\ge1$ vertex-disjoint plaquettes. Write
+$(A_i,B_i,C_i,D_i)$ for their links in cyclic order with a
+chosen orientation and starting vertex. Set
+\begin{equation}\label{eq:coordinates}
+ X=(A_i,C_i)_{i=1}^K,\qquad Y=(B_i,D_i)_{i=1}^K,\qquad
+ H_i=A_iB_iC_iD_i.
+\end{equation}
+
+All logarithms are natural. Write $\KL(P\|Q)$ for relative entropy,
+with value $+\infty$ unless $P\ll Q$, and $I(X;Y)$ for mutual
+information. For a law $P$ of $(X,Y)$ let
+\[
+ \Jc(X;Y)=\inf_{X\perp Y\mid Z} I((X,Y);Z),\qquad
+ \Hc(X;Y)=\inf_{X\perp Y\mid Z} H(Z).
+\]
+In the first infimum $Z$ is standard Borel, in the second it is
+countable and $H(Z)$ is its Shannon entropy. We use these
+single-law definitions throughout. For $0<\varepsilon<1$,
+let $M_\varepsilon(X;Y)$ be the smallest number of product
+probabilities on the $X$ and $Y$ spaces whose convex mixture
+$Q$ satisfies $\|P-Q\|_{\TV}\le\varepsilon$, with total
+variation defined as $\sup_E|P(E)-Q(E)|$. Put
+$M_\varepsilon=+\infty$ if no such mixture exists.
+
+\begin{theorem}\label{thm:main}
+Let $G$ have semisimple Lie algebra. For \eqref{eq:wilson} and
+\eqref{eq:coordinates}, as $b\to\infty$,
+\begin{align}
+ I(X;Y)&=\tfrac d2 K\log b+O(K\log\log b),\label{eq:mut}\\
+ \Jc(X;Y)&=dK\log b+O(K\log\log b),\label{eq:wyner}\\
+ \Hc(X;Y)&=dK\log b+O(K\log\log b),\label{eq:hc}\\
+ \log M_\varepsilon(X;Y)&=dK\log b+
+                   O_\varepsilon(K\log\log b).\label{eq:m}
+\end{align}
+The estimates are uniform in the lattice size, $K$, and the
+locations and orientations of the plaquettes. They also hold for
+the blocked link laws specified in Theorem~\ref{thm:funded} and
+their local weak limits, with $b$ the indicated scale parameter.
+\end{theorem}
+
+The two lists consist of raw link variables. The next theorem
+concerns a different organization of the same data.
+
+\begin{theorem}\label{thm:hol}
+For the same laws there is a countable variable $Z$ of entropy
+$O(K\log\log b)$ conditional on which $H_1,\ldots,H_K$ are
+mutually independent. The joint law of the holonomies can be
+approximated to total variation error $\varepsilon$ by a mixture
+of at most $\exp(O_\varepsilon(K\log\log b))$ products of $K$
+probabilities. The conclusions persist after applying arbitrary
+measurable functions separately to the $H_i$, in particular
+for their conjugacy classes.
+\end{theorem}
+
+The normalization in Theorem~\ref{thm:main} concerns the full law
+of the links. Gauge fixing can remove the entire leading
+contribution on this collection of plaquettes. Theorem~\ref{thm:hol}
+bounds the information that remains, with no decay assertion
+in the separation.
+
+\section{Product probabilities near a plaquette constraint}
+\label{sec:rect}
+
+Throughout this section $\Lie$ is semisimple. Give it the inner
+product from the negative Killing form. We use $C$ for finite
+constants depending on the fixed group and representation, which
+may increase from line to line.
+
+\begin{lemma}\label{lem:lie}
+If $S,T$ are bounded measurable subsets of $\Lie$ and
+$\|[s,t]\|\le r$ for all $s\in S,t\in T$, then
+\[
+                    \vol(S)\vol(T)\le C r^d .
+\]
+\end{lemma}
+\begin{proof}
+If either set spans a proper subspace the claim holds. Otherwise
+choose $s_1,\ldots,s_d$ in $S$ with absolute determinant at least
+half the supremum over $S^d$. By Cramer's rule each $s\in S$ is
+a linear combination of these vectors with coefficients bounded
+by two. Make the same choice in $T$. The two matrices with
+these columns have singular values $\alpha_i,\gamma_j$ and
+orthonormal left singular vectors $u_i,v_j$, respectively.
+Each $\alpha_i u_i$ or $\gamma_j v_j$ is a linear combination
+of its columns with coefficient vector of Euclidean norm one.
+Consequently
+\[
+     \alpha_i\gamma_j\sqrt{m_{ij}}\le dr,\qquad
+                      m_{ij}=\|[u_i,v_j]\|^2 .
+\]
+The row and column sums of $m$ are one. Indeed
+$\ad(u)$ is skew-adjoint and
+$\tr(\ad(u)^*\ad(u))=\|u\|^2$. Raise the inequalities with
+$m_{ij}>0$ to the respective powers $m_{ij}$ and multiply.
+Since $\sum_j m_{ij}\log m_{ij}\ge-\log d$ on each row,
+\[
+                   \prod_i\alpha_i\prod_j\gamma_j
+                       \le d^{d/2}(dr)^d .
+\]
+The boxes in the two chosen bases have volumes bounded by
+$4^d\prod_i\alpha_i$ and $4^d\prod_j\gamma_j$, respectively.
+\end{proof}
+
+For $x=(a,c)$ and $y=(v,z)$ in $G^2$ write
+\[
+      F_t=\{(x,y): |avcz|_*\le t\},\qquad
+      S_x=\{y:(x,y)\in F_t\}.
+\]
+The next bound uses only the three coordinates $a,v,c$ in the
+conclusion. Their joint law in the gauge application will be
+exactly product Haar.
+
+\begin{lemma}\label{lem:rect}
+For $0<t<1$, $0<\eta<1/2$ and every product probability
+$\sigma\otimes\tau$ on the $x,y$ spaces there exists a Borel
+set $L\subset G^3$ such that
+\begin{equation}\label{eq:rect}
+  (\sigma\otimes\tau)\{F_t,\ (a,v,c)\notin L\}\le\eta,\qquad
+             \lambda^3(L)\le C\eta^{-C}t^{2d}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first record a packing fact. For any probability $\tau$ and
+$0<\zeta<1/2$, the sets $S_x$ can be covered in the pseudometric
+$\tau(S_x\mathbin{\triangle}S_{x'})$ by $C\zeta^{-C}$ balls
+of radius $\zeta$ centered in the family. Indeed membership of
+$y$ in $S_x$ is an affine threshold in finitely many real
+features of $x$, by expanding $\operatorname{Re}\tr\rho(avcz)$.
+The number of membership patterns on $n$ sample points is at
+most $C(n+1)^C$. To see this, allow an extra threshold coordinate
+so equality on finitely many points can be included by a small
+perturbation. The number of regions of $n$ hyperplanes in
+fixed dimension $m$ is at most $\sum_{j=0}^m\binom nj$, by
+induction on adding the last hyperplane and counting the
+regions it cuts. If $N$ sets have pairwise distance greater
+than $\zeta$, an independent $\tau$-sample of size
+$\lceil 3\log(2N)/\zeta\rceil$ distinguishes them with positive
+probability by the union bound. Hence
+$N\le C(\log(2N)/\zeta)^C$, which gives a polynomial bound
+in $1/\zeta$. Greedy selection gives the cover. Distances from
+each selected set are Borel functions of $x$ by integration.
+
+Split the $a$- and $v$-coordinates separately into finitely many
+Borel pieces of sufficiently small diameter. We can work under
+the corresponding conditional product probabilities, discarding
+null pieces. At the end take the union of all sets $L$ obtained,
+which costs a constant factor in Haar volume. For each such
+pair of pieces take $\zeta=\eta^2/(100(d+1))$. Apply the packing
+fact with centers restricted to the present $x$ space, and
+assign each $x$ to the first covering center $x_0$ within
+distance $\zeta$. Work on one resulting class with its conditional
+$\sigma$ law. The measure $\tau$ is unchanged.
+
+If $\tau(S_{x_0})\le\eta/4$, all successes in this class may
+be discarded. Otherwise there is a $y_0\in S_{x_0}$ for which
+the $\sigma$-mass of $x$ with $y_0\notin S_x$ is at most
+$4\zeta/\eta$, by integration over $S_{x_0}$. Keep the set $E$
+of $x$ successful with $y_0$. By a vertex gauge transformation
+at the four corners send the first three links of the reference
+pair $(x_0,y_0)$ to the identity. This preserves $\lambda^3$,
+the product structure and the constraint. The fourth reference
+link then has chord at most $t$. For the transformed pairs we
+therefore have
+\begin{equation}\label{eq:normal}
+   |ac|_*\le 2t\quad(x\in E),\qquad
+   |vz|_*\le t\quad(y\in S_{x_0}).
+\end{equation}
+The transformed $a,v$ lie in a fixed small logarithm chart by
+the initial diameter restriction. For a success with
+$x\in E$, $y\in S_{x_0}$ the triangle inequality gives
+$|ava^{-1}v^{-1}|_*\le 4t$. Consequently
+\begin{equation}\label{eq:bracket}
+                   \|[\Log a,\Log v]\|\le Ct .
+\end{equation}
+Indeed $\Log(ava^{-1})=\Ad(a)\Log v$ and the logarithm is
+Lipschitz on this chart. For $L_0=\ad(\Log a)$ small,
+$\exp L_0-1=(\int_0^1\exp(uL_0)\dd u)L_0$ with the factor
+in parentheses uniformly invertible.
+
+Choose at most $d$ points $x_j\in E$ whose logarithms of the
+first link form a basis of their span with determinant at least
+half the supremum in that span. The zero-dimensional case uses
+the empty basis. Restrict $y$ to
+$D_0=S_{x_0}\cap\bigcap_j S_{x_j}$. The loss among successes
+is bounded by
+\[
+                  4\zeta/\eta+\zeta+d\zeta<\eta .
+\]
+Here the middle term discards successes outside $S_{x_0}$.
+For all $x\in E$ and $y\in D_0$, whether or not this pair was
+successful, \eqref{eq:bracket} holds with a larger constant
+by the bounded basis coefficients. Apply Lemma~\ref{lem:lie}
+to the closures of the respective sets of logarithms. The
+product of their Haar volumes after exponentiation is at most
+$Ct^d$, using the bounded Jacobian. Take all triples with
+$a,v$ in these compact sets after exponentiation and with
+$|ac|_*\le 2t$. Their Haar volume is at most $Ct^{2d}$
+by \eqref{eq:normal}. Undo the coordinate changes and take the
+union over classes and pieces. The number of classes is at most
+$C\eta^{-C}$. The failure probabilities average, which proves
+\eqref{eq:rect}.
+\end{proof}
+
+\section{Lower bounds for the joint law}\label{sec:lower}
+
+Let $P$ be a probability law of the selected links, invariant under
+arbitrary vertex gauge transformations on their union. Any forest
+of these links has product Haar law. Indeed, gauge transformations
+act transitively on the link assignments of a forest, by recursion
+from the roots. Product Haar is invariant, and the invariant
+probability on a compact transitive space is unique. In particular
+$P_X=P_Y=\lambda^{2K}$ and
+\begin{equation}\label{eq:triple}
+             (A_i,B_i,C_i)_{i=1}^K\sim\lambda^{3K}.
+\end{equation}
+We use the following condition for a large parameter $b$:
+\begin{equation}\label{eq:concentration}
+       t=b^{-1/2}(\log b)^3,\qquad
+       P\{|H_i|_*>t\}\le C(\log b)^{-4}
+                  \quad(1\le i\le K).
+\end{equation}
+No simultaneous success bound is imposed.
+
+\begin{proposition}\label{prop:lower}
+For a gauge-invariant $P$ satisfying \eqref{eq:concentration},
+the lower bounds in \eqref{eq:mut}--\eqref{eq:m} hold, with
+constants depending only on the fixed group data, the constant
+in \eqref{eq:concentration} and, in \eqref{eq:m}, $\varepsilon$.
+\end{proposition}
+\begin{proof}
+For probability laws $P',Q'$ and an event $E$ the binary
+relative entropy inequality gives
+\begin{equation}\label{eq:binary}
+ \KL(P'\|Q')\ge P'(E)\log(1/Q'(E))-\log 2
+\end{equation}
+for $0<Q'(E)<1$, with the usual limiting interpretation otherwise.
+Relative entropy against a product reference is at least the
+sum of the relative entropies of the marginals, by the chain
+rule and convexity. Apply these facts to
+$I(X;Y)=\KL(P\|\lambda^{4K})$ using the plaquettes individually.
+The probability of $F_t$ on one plaquette under product Haar
+is at most $Ct^d$. This proves the lower bound in \eqref{eq:mut}.
+
+For the common information take any conditional product
+representation and write $Q_z$ for the law given $Z=z$.
+At almost every $z$ the marginal on each plaquette is a product
+across the two opposite pairs. Take $\eta=(\log b)^{-4}$ in
+Lemma~\ref{lem:rect} and put
+\[
+      p_b=C\eta^{-C}t^{2d},\qquad
+      \log(1/p_b)=d\log b-O(\log\log b).
+\]
+For $i\le K$ let $F_{t,i}$ be the corresponding success event.
+Projection to the triples \eqref{eq:triple}, followed by
+\eqref{eq:binary} on their individual sets $L$, gives
+\[
+ \KL(Q_z\|P)
+   \ge\sum_{i=1}^K
+       \left[(Q_z(F_{t,i})-\eta)\log(1/p_b)-\log 2\right].
+\]
+The right side contains no choices of sets depending on $z$.
+Integrating and using \eqref{eq:concentration} gives the desired
+bound for $I((X,Y);Z)$. Since $\Jc\le\Hc$, it also gives the
+common entropy lower bound.
+
+Finally let $Q=\sum_{j=1}^M u_j Q_j$ be a convex mixture of
+product probabilities with $\|P-Q\|_{\TV}\le\varepsilon$.
+Use Lemma~\ref{lem:rect} separately for every component $j$
+and plaquette $i$, producing sets $L_{ji}$. Put
+$\theta=1/\log b$. Let $F$ be the event of at least
+$(1-\theta)K$ successes and let $E_j$ require at least
+$(1-2\theta)K$ triples in their respective sets $L_{ji}$.
+By the first moment bound,
+\[
+  P(F^c)\le C(\log b)^{-3},\qquad
+  Q_j(F\setminus E_j)\le\eta/\theta .
+\]
+On the other hand $P(E_j)\le 2^K p_b^{(1-2\theta)K}$ by
+\eqref{eq:triple}. Test total variation on
+$F\setminus\bigcup_j E_j$. This gives
+\[
+ M\,2^K p_b^{(1-2\theta)K}
+                 \ge 1-\varepsilon-C(\log b)^{-3}.
+\]
+Taking logarithms proves the claim for every fixed
+$\varepsilon<1$. None of the estimates requires $K$ to stay
+bounded as $b$ increases.
+\end{proof}
+
+\section{A positive decomposition of conditional densities}
+\label{sec:code}
+
+We next give the upper bounds. A single common fine grid for a
+large product can introduce a cost depending on $\log K$ per
+variable. The following construction instead controls the sum
+of the refinement depths.
+
+\begin{lemma}\label{lem:code}
+Let $U=(U_1,\ldots,U_m)\in G^m$ and let $V$ be standard Borel.
+Suppose the conditional density of $U$ given $V=v$ relative to
+$\lambda^m$ is proportional to
+\begin{equation}\label{eq:positive}
+                  \prod_{r=1}^s f_r(u_{J_r},v),
+           \qquad \varnothing\ne J_r\subset\{1,\ldots,m\}.
+\end{equation}
+The positive factors are measurable and smooth in their group
+variables. Suppose each $J_r$ has size at most $L$, each
+coordinate occurs at most $L$ times, and
+\begin{equation}\label{eq:gradient}
+ \|\nabla^2\log f_r\|_\infty\le L b,\qquad
+       \E\|\nabla\log f_r(U_{J_r},V)\|\le L\sqrt{b\log b}
+\end{equation}
+with derivatives in the group variables. Let $b$ be sufficiently
+large. There exists a countable variable $Z$ conditional on which
+$V,U_1,\ldots,U_m$ are mutually independent, with
+\begin{equation}\label{eq:codebound}
+ H(Z)\le \tfrac d2 m\log(b\log b)+Cm .
+\end{equation}
+For each $0<\varepsilon<1$, a set of at most
+$\exp(\tfrac d2m\log(b\log b)+C_\varepsilon m)$ values of $Z$
+has probability at least $1-\varepsilon$. The constants may
+depend on $L$. If each $U_i$ additionally satisfies
+\eqref{eq:concentration} in place of $H_i$, then the entropy
+bound improves to $Cm\log\log b$.
+\end{lemma}
+\begin{proof}
+Use nested finite Borel partitions of $G$ into cells of diameter
+at most $C h_k$, where
+\[
+                  h_k=(b\log b)^{-1/2}2^{-k},\qquad k\ge0.
+\]
+There are at most $C h_k^{-d}$ cells, and at most
+$C(1+t/h_k)^d$ cells meeting the chord ball of radius $t$
+at the identity. For example, cover $G$ by finitely many compact
+coordinate neighborhoods where coordinates and inverses are
+Lipschitz, assign points to the first such piece and use nested
+dyadic subdivisions in the coordinates starting at a scale
+comparable to $h_0$. Null cells may be ignored.
+
+Let $f_{r,k}$ be the infimum of $f_r$ over the product cell of
+its arguments at level $k$, with $v$ fixed, and set $f_{r,-1}=0$.
+These functions are measurable by taking the infimum over fixed
+countable dense subsets of the cells. The differences
+$f_{r,k}-f_{r,k-1}$ are nonnegative and sum to $f_r$. Given
+$(U,V)$ choose integers $N_r$ independently with probabilities
+$(f_{r,k}-f_{r,k-1})/f_r$. The tail at $k\ge0$ is
+$1-f_{r,k}/f_r$. On a product cell Taylor's inequality along
+minimizing geodesics gives
+\[
+  1-\frac{f_{r,k}}{f_r}\le
+        C h_k\|\nabla\log f_r\|+C b h_k^2.
+\]
+In particular $\Prb(N_r>k)\le C2^{-k}$ by
+\eqref{eq:gradient}. Thus $\E\sum_r N_r\le Cm$ and
+$H((N_r)_r)\le Cm$, the latter by comparison with independent
+geometric variables with probabilities $2^{-k-1}$.
+
+For each $i$ put $l_i=\max(\{0\}\cup\{N_r:i\in J_r\})$.
+Use as $Z$ all the integers $N_r$ and the labels of the
+individual cells of $U_i$ at levels $l_i$. To check the claimed
+independence, multiply \eqref{eq:positive} by the conditional
+probabilities of the integers. Up to a function of $v$ this
+replaces every factor by its nonnegative difference, constant
+in the group arguments throughout the indicated product of
+cells. Thus given the code the coordinates are independent Haar
+draws on the specified cells and are independent of $V$.
+This construction only uses refinements with positive probability.
+
+The sum of the $l_i$ is at most $L\sum_r N_r$. The cell counts
+and the bound on $H((N_r)_r)$ now give \eqref{eq:codebound}.
+For the cardinality assertion keep $\sum_r N_r\le C_\varepsilon m$
+by Markov's inequality. Since $s\le Lm$, the number of such
+integer vectors is at most $\exp(C'_\varepsilon m)$ by counting
+weak compositions. The same cell counts prove the assertion.
+For the last part, include the indicators $|U_i|_*\le t$
+in an entropy upper bound. They cost at most $m\log 2$.
+For each success the logarithm of the cell count is at most
+$C(1+\log\log b+l_i)$ since $t/h_0=(\log b)^{7/2}$.
+For a failure it is at most $C(1+\log b+l_i)$. The expected
+number of failures is $O(m(\log b)^{-4})$, proving the improvement.
+\end{proof}
+
+For the applications, retaining a set of code values of mass
+at least $1-\varepsilon$ and normalizing gives total variation
+error at most $\varepsilon$. When only an entropy bound is
+needed, any countable variable of entropy $h$ has a set of at
+most $\exp(h/\varepsilon)$ values of mass at least
+$1-\varepsilon$, by Markov's inequality on minus the logarithm
+of its mass function.
+
+\section{Wilson weights and independent final link noise}
+\label{sec:upper}
+
+Besides \eqref{eq:wilson}, consider a gauge-invariant law of
+the links with the following property. Given auxiliary data,
+the links are independent with densities of the form
+\begin{equation}\label{eq:noise}
+ k_{\alpha,Q}(u)=
+ \frac{\exp(-\alpha w(uQ^{-1}))}
+      {\int_G\exp(-\alpha w(g))\dd\lambda(g)},\qquad
+                c b\le\alpha\le C b ,
+\end{equation}
+where both $\alpha$ and the predicted links $Q$ may be random.
+It suffices for the representation to hold on every finite set
+of links. We assume \eqref{eq:concentration} for the selected
+plaquettes in this case. The predictions can have arbitrarily
+long correlations.
+
+\begin{proposition}\label{prop:upper}
+For Wilson weights or for \eqref{eq:noise} with the preceding
+assumptions, the upper bounds in
+Theorems~\ref{thm:main} and~\ref{thm:hol} hold. The Wilson
+weights satisfy \eqref{eq:concentration}. This proposition
+does not require semisimplicity.
+\end{proposition}
+\begin{proof}
+First consider the Wilson law. If the torus has $V_0$ sites,
+restricting all $4V_0$ links to a ball of radius $b^{-1/2}$
+at the identity gives $Z_b\ge\exp(-CV_0\log b)$. The relative
+entropy of the law against product Haar is nonnegative, so
+$b\,\E\sum_p w(U_p)\le-\log Z_b$. By the lattice symmetries,
+\begin{equation}\label{eq:wmean}
+                         \E w(U_p)\le C b^{-1}\log b .
+\end{equation}
+This implies \eqref{eq:concentration} by Markov's inequality.
+
+For both models the conditional density of one link given any
+subset of the others is bounded by $Cb^{d/2}$. For Wilson weights
+first condition on all the others. The conditional log weight
+has Hessian bounded by $Cb$ since at most six faces meet the
+link. Integration in a ball of radius $b^{-1/2}$ about a
+maximizer gives the claimed bound. For \eqref{eq:noise} use
+the same argument given the auxiliary data. Mixing preserves
+the bound in both cases. By \eqref{eq:triple} and successive
+conditioning on the fourth links, the joint density on the
+selected plaquettes is at most $(Cb^{d/2})^K$ relative to
+$\lambda^{4K}$. This bounds $I(X;Y)$ from above.
+
+Apply Lemma~\ref{lem:code} to the $m=2K$ links in $X$,
+including every other link and any auxiliary data in the
+conditioning variable. For Wilson weights the factors are the
+incident plaquette weights. Each contains at most four variables,
+with bounded multiplicities. The Hessian bound is immediate and
+the gradient estimate follows from \eqref{eq:wmean} since
+$\|\nabla w(g)\|\le C\sqrt{w(g)}$. Link reversal and translations
+in the group have bounded derivatives of the required orders.
+In \eqref{eq:noise} take the single-link factors. Uniformly
+in the predictions,
+\[
+      \E[w(UQ^{-1})\mid\alpha,Q]\le C/b .
+\]
+Indeed the normalizer is at least $c b^{-d/2}$ by integrating
+near the identity, and comparison with a Gaussian in local
+coordinates bounds the unnormalized first moment by
+$C b^{-1-d/2}$. This proves \eqref{eq:gradient} here also.
+The code makes $X,Y$ independent, and yields all the remaining
+upper bounds in Theorem~\ref{thm:main} since $\Jc\le\Hc$.
+
+For Theorem~\ref{thm:hol} change variables on each selected
+plaquette from $D_i$ to $H_i$, keeping the other links fixed.
+This preserves product Haar. Take the $K$ holonomies as the
+variables to be coded, and condition on the remaining links and
+any auxiliary data. Each replacement uses only multiplication
+by fixed elements or inversion. The incidence bounds, gradient
+estimates and Hessian bounds therefore still hold. Use the
+last assertion of Lemma~\ref{lem:code} and entropy truncation.
+\end{proof}
+
+This proves Theorems~\ref{thm:main} and~\ref{thm:hol} for
+\eqref{eq:wilson}. The same proofs work under a local weak limit
+at fixed $b$. For \eqref{eq:noise} the auxiliary parameters on
+any fixed finite set range over a compact space. Pass to a weak
+limit of their laws on that set and use continuity of the
+mixture kernel. For Wilson weights the conditional density on
+a fixed finite set given all other links is a function of its
+finite neighborhood, normalized by a continuous positive integral.
+The conditional integral identity on cylinder tests passes to
+the limit and determines this conditional law. Concentration
+for the open event $|H_i|_*>t$ passes by weak convergence.
+
+\begin{corollary}\label{cor:torus}
+If $G$ is a compact connected abelian group of dimension $d>0$
+in the same matrix setting, the conclusions for the two models
+of Proposition~\ref{prop:upper} hold with leading coefficient
+$d/2$ in \emph{all four} formulas
+\eqref{eq:mut}--\eqref{eq:m}.
+\end{corollary}
+\begin{proof}
+The mutual information argument did not use semisimplicity.
+For the approximation lower bound use $F_t$ directly. For
+any product law on $(a,c),(v,z)$ let
+$p(a,c)=\tau\{(v,z):|avcz|_*\le t\}$. Its $\lambda^2$ average
+is at most $Ct^d$. Discarding successes with $p\le\eta$ costs
+at most $\eta$ in product probability, while the remaining
+$(a,c)$ lie in a set of Haar measure at most $Ct^d/\eta$.
+This replaces \eqref{eq:rect} in the proof of
+Proposition~\ref{prop:lower} and yields the desired exponent.
+The lower bounds for $\Jc,\Hc$ follow from data processing.
+
+For the upper bounds write $S_i=A_iC_i$. Given $(S_i)_i$ and
+$Y$, the $A_i$ are independent Haar draws. Indeed vertex
+transformations constant on each of the two opposite $Y$-links
+of each square rotate $A_i,C_i$ by inverse elements while
+fixing $S_i$ and $Y$. The vertex sets are disjoint.
+Change variables from $A_i$ to $S_i$ and apply
+Lemma~\ref{lem:code} to these $K$ variables as in
+Proposition~\ref{prop:upper}. Regenerate $A_i$ independently
+and set $C_i=A_i^{-1}S_i$. The same code works for the required
+law on $(X,Y)$.
+\end{proof}
+
+\section{An application to a calibrated Wilson family}
+\label{sec:application}
+
+We record the scale and provenance of the estimates needed for
+the blocked application. The proof uses only the unmarked law.
+Our interpretation of the cited construction is an external input.
+The information theorems have not been formalized in that work.
+
+\begin{theorem}\label{thm:funded}
+Assume the unmarked estimates of the calibrated family
+\ym{Independent/ConstructionRun}{\texttt{fundedRun}} of
+\cite{ym} for a simply connected compact simple matrix group,
+with a fixed positive kernel penalty, as specified below.
+Let $a_0=1$, $a_{j+1}=a_j/L_j$, and put
+\[
+           b=b_j=b_*+s_0\log(1/a_j),\qquad b_*>1,\quad s_0>0 .
+\]
+For a terminal mesh $a_N$ finer than $a_j$, use the actual
+successive stochastic pushes from $N$ down to $j$.
+Theorems~\ref{thm:main} and~\ref{thm:hol} apply uniformly
+for $N>j$ and the allowed physical periods as $j\to\infty$.
+They also apply to each local weak limit obtained first at
+fixed $j$ by removing the terminal cutoff and increasing the
+period, with the estimates then uniform as $j\to\infty$.
+\end{theorem}
+
+\begin{proof}
+All source links refer to the revision in \cite{ym}.
+The choice of the run occurs in
+\ym{Nonperturbative/Headlines}{\texttt{Nonperturbative.existence}}.
+The \ym{R2I/Campaign/Accepted}{\texttt{Funded}} hypotheses
+include \ym{OPE/Therm/Request}{\texttt{Poetry}} on the actual levels.
+We use \ym{RG/History}{\texttt{History.Selected}} on this
+family, with the conventions of \cite{block}. The terminal
+weight is Wilson and the $j$th law is gauge invariant and
+translation invariant, with signed lattice symmetries, by
+\ym{RG/History}{\texttt{BlockControl}}. The actual inverse
+coupling at stage $l$ is between $b_l/2$ and $2b_l$.
+Here $3\le L_j\le\log b_j$ eventually. In the transition
+from $j+1$ to $j$ the \ym{RG/Block}{noise density} is a product
+of \eqref{eq:noise} given the input and all frame and bond
+choices. The exponent uses the fixed penalty times the actual
+inverse coupling at $j+1$. Since
+$b_{j+1}=b_j+s_0\log L_j$, this parameter is comparable to
+$b_j$ as required. We use the
+\ym{Gauge/MatrixGroup}{normalized chord and price} throughout.
+
+We verify \eqref{eq:concentration} at a threshold smaller than
+the cutoff in the unmarked action. Put
+\[
+          H=\exp((\log\log b)^2),\qquad T=H/\sqrt b .
+\]
+Then $t$ in \eqref{eq:concentration} is smaller than $T$
+eventually. Let $V_0$ be the number of sites at stage $j$.
+After absorbing a configuration-independent scalar in the
+normalizer, write the density as $Z^{-1}e^{-S(U)}W(U)$ as
+in \ym{RG/History}{\texttt{Rep.eval}}. We claim
+\begin{align}
+  0<W(U)&\le \exp(CV_0),\qquad -\log Z\le C V_0\log b,
+                                                \label{eq:vacz}\\
+  S(U)&\ge\frac{c b}{\log b}
+           \sum_p\min\{|U_p|_*^2,T^2\}-C V_0 .\label{eq:vacclip}
+\end{align}
+Here and below constants are uniform in the terminal cutoff
+and volume.
+
+For clarity we give the details of these estimates. From
+\ym{RG/PathActions}{\texttt{PathData.Bounds}} and
+\ym{OPE/Therm/Request}{\texttt{Offstage}}, each base term
+before multiplication by the actual stage coupling is a
+nonnegative square or zero plus
+\[
+ \begin{cases}
+ c_2 u^2/2,& u\le T,\\
+ c_1 T u,& u>T,
+ \end{cases}\qquad u=|U_p|_*,
+ \qquad 16c_1<c_2\le 1,\quad c_1^{-1}\le C\log b .
+\]
+The upper bound on $c_2$ is the diagonal zero-frequency metric
+identity. The signed-coordinate average preserves the sum
+of clipped costs. Each transported curvature has norm at most
+its plaquette chord. In the masked terms those chords are at
+most $T$ whenever the mask is active. The coefficient sums
+in the cubic and quartic terms are at most $C\log b$,
+and in the unscaled quadratic loop terms at most $2H$ at
+large $j$. Consequently these terms in absolute value per
+site cost at most
+\[
+                 C b\log b\,(T^3+T^4)+2HT^2=o(1).
+\]
+The \ym{RG/Activities}{regular remainder} costs at most
+$b^{-11/10}$ per site by the zeroth
+\ym{RG/Masks}{masked bound}. This gives \eqref{eq:vacclip}.
+The sum of sup norms of forced entries at any incident site
+is at most $\exp(-H^{1/5})$. Drop all compatibility restrictions
+and bound the sum of absolute products by the exponential of
+the sum of these sup norms. This gives the upper bound on $W$.
+Positivity follows from the strictly positive final kernels.
+When every plaquette chord is at most $T$ the forced gas is
+one by \ym{RG/Activities}{\texttt{gas\_one}}.
+
+Finally restrict every link to a ball at the identity of radius
+$b^{-1/2}/\log b$. Then each curvature has norm at most
+$C b^{-1/2}/\log b$. The coefficient sum of each transported
+row is at most $C\log b$ and there are only six rows per
+site. The squared rows after multiplication by the coupling
+cost $O(1)$ per site, as do the other terms. The Haar volume
+of the restriction is at least $\exp(-CV_0\log b)$.
+This proves \eqref{eq:vacz}.
+
+By \eqref{eq:vacz}--\eqref{eq:vacclip}, the expectation of
+\[
+       \exp\left(\frac{c b}{\log b}
+                  \sum_p\min\{|U_p|_*^2,T^2\}\right)
+\]
+is at most $\exp(CV_0\log b)$, taking $c$ as in
+\eqref{eq:vacclip}. Jensen's inequality and lattice symmetry
+give
+\begin{equation}\label{eq:small}
+         \E\min\{|U_p|_*^2,T^2\}\le C b^{-1}(\log b)^2 .
+\end{equation}
+Markov's inequality at $t$ proves \eqref{eq:concentration}.
+The two preceding propositions and the weak-limit argument
+now apply.
+\end{proof}
+
+\subsection{An obstruction to a direct influence estimate}
+
+For a strictly positive continuous finite-volume density let
+$\mu_e(\cdot\mid u)$ be the continuous conditional law of link
+$e$ at the other links $u$. Define the Dobrushin coefficients
+\cite{dobrushin} by
+\[
+       c_{ef}=\sup_{u,u'}\|\mu_e(\cdot\mid u)-
+                 \mu_e(\cdot\mid u')\|_{\TV},\qquad f\ne e ,
+\]
+where $u,u'$ agree except possibly at $f$, and put $c_{ee}=0$.
+
+\begin{proposition}\label{prop:influence}
+For each finite-volume law in Theorem~\ref{thm:main},
+the sum of the coefficients over the other links incident to
+either specified endpoint of $e$ is at least
+$1-O((\log b)^{-4})$. Thus every row sum and the spectral
+radius of $(c_{ef})$ are at least $2-O((\log b)^{-4})$.
+\end{proposition}
+\begin{proof}
+In one plaquette containing $e$, the other three links specify
+a center $q(u)$ for which the plaquette is flat. By
+\eqref{eq:concentration}, for some $u$ the conditional mass
+in a ball of radius $t$ about $q(u)$ is at least
+$1-C(\log b)^{-4}$. A gauge transformation at one endpoint
+of $e$ moves this center a fixed positive distance, translating
+the conditional law on the left or the right by gauge invariance.
+For large $b$ the balls are disjoint, so the conditional laws
+differ in total variation by at least $1-2C(\log b)^{-4}$.
+Change the other incident links one at a time and use the
+triangle inequality. The two endpoint lists are disjoint,
+and a nonnegative matrix has spectral radius at least its
+minimum row sum by iteration on the vector of ones.
+\end{proof}
+
+This excludes contraction by these single-link coefficients
+even after positive diagonal reweighting. It makes no assertion
+about other variables or multi-link updates. The next section
+addresses the difference between local information and decay
+in time.
+
+\section{Identical finite windows with different decay}
+\label{sec:finite}
+
+We give a separate test on $\Z^4$ with compact connected
+semisimple $G$. Use site reflection $\Theta$ in the plane
+of time zero, including complex conjugation and inversion
+of reversed links. Write $\tau_n$ for translation by $n$ time
+steps. For a local test $f$ set
+\begin{equation}\label{eq:D}
+ D_f(n)=\E[(\Theta f)\,\tau_{2n}(1-\tau_2)^2 f].
+\end{equation}
+This is the second difference used in \cite{block}. For
+reflection-positive laws it is nonnegative for large $n$,
+by reflecting the translated difference $f-\tau_2 f$.
+
+\begin{theorem}\label{thm:windows}
+Fix any integer $R\ge1$. At every sufficiently large $b$
+there are two translation invariant, mixing, gauge-invariant
+link laws with signed coordinate symmetries, site reflection
+positivity and smooth strictly positive finite-dimensional
+densities, with the following properties.
+\begin{enumerate}
+\item Both laws have \eqref{eq:noise} and
+\eqref{eq:concentration}. Their marginals on every set of
+links whose vertices have max-norm diameter at most $R$ agree
+exactly.
+\item For the first law there exists $\sigma>0$ such that for
+each bounded local $f$ there is a finite $C_f$ with
+$D_f(n)\le C_f e^{-2\sigma n}$ for all sufficiently large $n$.
+\item For the second law a gauge-invariant polynomial $f$
+on a single plaquette satisfies $D_f(n)\sim c_b n^{-3}$
+with $c_b>0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For a probability $\omega$ on $(0,1)$ use a real centered
+stationary Gaussian field $Z_x$ with covariance
+\begin{equation}\label{eq:gauss}
+              C_\omega(x-y)=\int_0^1 r^{\|x-y\|_1}
+                                                  \dd\omega(r).
+\end{equation}
+The kernel for fixed $r$ is a product of four strictly positive
+definite kernels. In one dimension the Fourier density is the
+strictly positive Poisson kernel
+$(1-r^2)/(1-2r\cos\theta+r^2)$. All finite covariances are
+therefore positive definite. In particular the process exists
+and is mixing since the covariance tends to zero. For site
+reflection $\theta$ in a coordinate plane, the matrix of
+$C_\omega(\theta x-y)$ on the closed positive side is positive
+semidefinite. At fixed $r$ the normal factor is $r^{x_0}r^{y_0}$
+in time coordinates and the tangential factor is a covariance.
+Integration preserves positivity. This implies reflection
+positivity of the Gaussian law. Indeed for test exponentials
+$\exp(i\langle a,Z\rangle)$ the reflected Gram entries are
+positive diagonal factors times the entrywise exponential of
+the positive semidefinite matrix of reflected cross covariances.
+Use the power series and the Schur product theorem, then
+density of the test exponentials by Fourier uniqueness.
+
+Take $\omega$ for the second law to be uniform on $(0,1)$.
+Thus $C_\omega(x)=1/(1+\|x\|_1)$. For the first law take
+a positive Gauss quadrature rule on $(0,1)$ for the same
+measure, exact through degree $4R$ \cite{gauss}. Its largest
+node $r_*<1$ gives an exponential covariance bound. The two
+Gaussian laws agree on every indicated vertex window.
+
+Here is a common local rule from the Gaussian field to the links.
+Put $S_x=\mathbf1_{\{Z_x>0\}}$ and take independent Haar vertex
+frames $g_x$, independent of the field. For each positive link
+$e=(x,y)$ draw $N_e$ with density proportional to $e^{-b w}$
+and take a second independent draw $N'_e$ with the same law.
+The draws are independent over all edges and of all preceding
+variables. Set
+\[
+        U_e=g_x N_e R_e g_y^{-1},\qquad
+ R_e=\begin{cases}
+        N'_e,& S_x+S_y>0,\\
+        1,& S_x+S_y=0 .
+     \end{cases}
+\]
+The choice at each edge is symmetric in its endpoints. The
+noise is central in distribution and invariant under inversion,
+so reversing an edge has the prescribed law. The Haar frames
+give gauge invariance. Conditional on $Z$, the frames and
+the $R_e$, the law has \eqref{eq:noise} with $\alpha=b$ and
+$Q_e=g_x R_e g_y^{-1}$. This gives smoothness and positivity
+at fixed $b$. The chord triangle inequality around a plaquette,
+after canceling the frames, and the noise moment estimate give
+$\E|U_p|_*^2\le C/b$ and hence \eqref{eq:concentration}.
+The link laws inherit window agreement, mixing and lattice
+symmetries. They also inherit reflection positivity. Condition
+on the independent frames and noises in the reflection plane.
+On either open side integrate the remaining independent
+auxiliary variables. This gives a function of the Gaussian
+field on the closed half-space and its reflected conjugate
+on the other side. Here plane links use the Gaussian values on
+the plane. Gaussian reflection positivity and averaging the
+plane variables finish the argument.
+
+For fixed disjoint translates of local observables the
+expectations reduce to bounded functions of the two finite
+Gaussian vectors by integrating the independent auxiliaries.
+With the quadrature law the cross covariances for separation
+$n$ are bounded by $C_f r_*^n$. The joint density of the vectors
+then differs from the product in $L^1$ by at most $C'_f r_*^n$.
+Indeed the marginal covariance matrices are fixed and nonsingular,
+and the derivative of the Gaussian density in any cross entry
+is uniformly integrable in a neighborhood of the block diagonal.
+The constant product term vanishes from \eqref{eq:D}. This
+proves the second assertion with $\sigma=-\log r_*$.
+
+For the uniform measure take a nontrivial irreducible summand
+$\pi$ of $\rho$ and let
+$f=1-\operatorname{Re}\tr\pi(U_p)/\dim\pi$ on a spatial
+plaquette at time zero. This is a polynomial in the specified
+matrix entries and their conjugates. By conjugation and inversion
+symmetry $\E\pi(N_e)=q_b\Id$ for real $q_b$. For large $b$,
+$0<q_b<1$ by concentration at the identity, full support and
+nontriviality of $\pi$. Given the Gaussian vector on the four
+vertices, the conditional mean of $f$ is
+\[
+              m(Z)=1-q_b^{\,4+k(S)},
+\]
+where $k(S)$ counts the edges with at least one endpoint of
+positive sign. This function is nondecreasing in each Gaussian
+coordinate and has a strictly positive jump in each when the
+other three are negative.
+
+Write $A$ for the four-point covariance and
+$u=\E[A^{-1}Z\,m(Z)]$ with $Z$ now the four-vector.
+Each $u_i>0$. In fact $u_i$ is the derivative at zero of
+$\E m(Z+h e_i)$, found by differentiating the translated
+Gaussian density. Integration across $Z_i=0$ against its
+positive conditional density gives strict positivity by the
+jump just noted. For lag $l>0$ the cross matrix $B_l$ of the
+two four-vectors has entries
+$(1+l+\|x_i-x_j\|_1)^{-1}$, with $x_i$ the spatial vertices.
+The covariance of the two conditional means has expansion
+\[
+     \Cov(f,\tau_l f)
+        =u^{\mathsf T}B_l u+O(l^{-2})
+        =\frac{(\sum_i u_i)^2}{l}+O(l^{-2}).
+\]
+To justify taking differences, the expansion is smooth in
+$1/l$ at zero to every fixed order. In a neighborhood of zero
+cross covariance the joint Gaussian density and its derivatives
+are bounded by polynomials times a common integrable Gaussian.
+The linear term from differentiation at zero cross covariance
+is the product of the two scores $A^{-1}Z$, contracted with
+$B_l$. Taylor expansion through order three therefore has
+remainder $O(l^{-4})$. The second difference at
+$l=2n,2n+2,2n+4$ gives
+$D_f(n)\sim(\sum_i u_i)^2 n^{-3}$. This proves the theorem.
+\end{proof}
+
+\section{Scope}
+
+The local estimates in this paper quantify how much information
+a product representation of the link law must carry. They permit
+a smaller description after passing to separate plaquette
+holonomies. No estimate here controls correlations of arbitrary
+gauge-invariant functions of several loops at increasing
+separation. The two examples in Theorem~\ref{thm:windows}
+satisfy the regularity, noise and concentration conditions used
+in the information bounds. They are not asserted to arise from
+the calibrated renormalization group trajectory. In particular
+the examples neither establish nor refute an exponential rate
+for that trajectory. The positive physical mass threshold of
+four-dimensional Yang--Mills theory \cite{clay} remains open.
+
+\begin{thebibliography}{99}
+
+\bibitem{block} N. Abdul-Hadi,
+\emph{Conditional localization of gauge observables at a fixed block
+scale}, companion preprint, 2026.
+
+\bibitem{bjlp} G. Braun, R. Jain, T. Lee and S. Pokutta,
+\href{https://eccc.weizmann.ac.il/report/2013/158/revision/3/}
+{Information-theoretic approximations of the nonnegative rank},
+Electronic Colloquium on Computational Complexity, Report 158
+(2013), revision 3, 2016.
+
+\bibitem{dobrushin} R. L. Dobrushin,
+\href{https://doi.org/10.1007/BF01075682}
+{The problem of uniqueness of a Gibbsian random field and the
+problem of phase transitions}, Funct. Anal. Appl. \textbf{2}
+(1968), 302--312.
+
+\bibitem{eklm} D. Ellis, G. Kindler, N. Lifshitz and D. Minzer,
+\href{https://arxiv.org/abs/2401.15456}
+{Product mixing in compact Lie groups}, arXiv:2401.15456.
+
+\bibitem{gv} W. T. Gowers and E. Viola,
+\href{https://doi.org/10.1137/17M1126783}
+{Interleaved group products}, SIAM J. Comput. \textbf{48} (2019), no.~2.
+
+\bibitem{haussler} D. Haussler,
+\href{https://doi.org/10.1016/0097-3165(95)90052-7}
+{Sphere packing numbers for subsets of the Boolean $n$-cube with
+bounded Vapnik--Chervonenkis dimension},
+J. Combin. Theory Ser. A \textbf{69} (1995), 217--232.
+
+\bibitem{clay} A. Jaffe and E. Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}
+{Quantum Yang--Mills theory}, in \emph{The Millennium Prize
+Problems}, Clay Mathematics Institute and American Mathematical
+Society, 2006.
+
+\bibitem{kle} G. R. Kumar, C. T. Li and A. El Gamal,
+\href{https://arxiv.org/abs/1402.0062}
+{Exact common information}, preprint, 2014, arXiv:1402.0062.
+
+\bibitem{le} C. T. Li and A. El Gamal,
+\href{https://arxiv.org/abs/1601.05875}
+{Distributed simulation of continuous random variables},
+arXiv:1601.05875.
+
+\bibitem{gauss} National Institute of Standards and Technology,
+\href{https://dlmf.nist.gov/3.5\#v}
+{Gauss quadrature}, \emph{Digital Library of Mathematical
+Functions}, Section 3.5(v).
+
+\bibitem{wilson} K. G. Wilson,
+\href{https://doi.org/10.1103/PhysRevD.10.2445}
+{Confinement of quarks}, Phys. Rev. D \textbf{10} (1974), 2445--2459.
+
+\bibitem{wyner} A. D. Wyner,
+\href{https://doi.org/10.1109/TIT.1975.1055346}
+{The common information of two dependent random variables},
+IEEE Trans. Inform. Theory \textbf{21} (1975), 163--179.
+
+\bibitem{ym} Yang--Mills assessment group,
+\href{https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028}
+{Validation of the OpenAI Yang--Mills construction}, October
+submission, revision \texttt{319ecd527424}, 2026.
+\end{thebibliography}
+\end{document}
+

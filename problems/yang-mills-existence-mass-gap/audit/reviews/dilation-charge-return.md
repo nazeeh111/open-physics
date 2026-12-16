@@ -1,0 +1,63 @@
+# Independent return on the dilatation argument
+
+## Decision and scope
+
+I checked Stack+ packet **859b4259128acce95131665298ac795694d4b055f4c27cc0314378f6274f756a** with the current sources before and after the review. The manuscript has SHA-256 **abe5a21d54c58d33221ec536bbfc0f7d3f40add8901f1408302525b26632c8cc**. I read the frozen source, the acceptance requirements and the relevant analytic and charge estimates in the pinned ward-gap and half-space sources. The frozen proof ends at line 706. Later examples and any revised proof are outside this verdict. The proposed wedge extension is considered separately below.
+
+I found no blocker in the frozen derivation, conditional on the stated Wightman, Euclidean matching, compact charge, spectral disintegration and stress null-exclusion hypotheses. It proves absolute continuity in invariant mass on the stated open interval, including the absence of embedded atoms there. It does not rule out a nontrivial absolutely continuous spectrum reaching zero. A positive trace threshold and the absence of a null stress polarization would still be needed for such a conclusion on the selected Yang–Mills theory.
+
+## Detailed audit
+
+- **Slabs and the norm bound, lines 209–311.** The vacuum subtraction uses the empty slab of the original width. This makes the scalar in the rotated reading the same separated vacuum expectation. At a fixed transverse reading, the outside words fit in one fixed-width slab even as their transverse distance grows. The assumed uniform bounds at fixed internal separations are essential here. The positive gap in both rotated vacuum vectors controls the two half-planes. On the remaining strip boundary the square identity for the two annulus coordinates bounds the real part of the added exponent independently of the long heat separation. The initial constants may depend on the outside words. The quadrant argument is valid since the rotated power has strictly positive real part on both boundary rays and the whole arc for $1<\alpha<2$. The final half-plane bound using $1+\epsilon z$ removes the word-dependent constant. Spectral inversion on two bounded ranges gives the strict sum-of-energies cutoff, with no conclusion at equality.
+- **Real-time compression, lines 313–377.** Damping in all gaps gives a smooth function of the real shifts and positions with polynomial growth. Fourier integration in the two adjacent shifts is legitimate as a distribution test. The product of compact energy filters vanishes there by the slab norm argument. Holomorphic uniqueness in each of the other gaps recovers all real shifts before removal of the damping. The whole-word filters on the external states then act on precisely these two adjacent momenta, including conjugation on the left. A noncommuting product of several spectral functions would not automatically have a scalar joint measure. The distributional reasoning here avoids that assumption.
+- **Tensor statement, lines 379–427.** The Gram calculation uses the full concatenation $S_1^*S_2$, the sum of both widths, and increasing compact energy cutoffs exhausting the open half interval. It yields the proposed isometry and all the intertwiners. Adjoint closure must be read as closure under the reflected slab adjoint, or that closure should be specified. The last paragraph is clearest if it forbids a nontrivial tensor factor with the displayed heat intertwining. A subspace with one fixed extra vector in the second factor need not be an invariant copy of the original slab representation, since $e^{-wH}$ acts on that factor.
+- **Charge and derivative, lines 429–478.** A smooth cutoff depending on $|\mathbf x|^2/(1+t^2+\sum |y_i|^2)$, equal to one on a neighborhood of the causal union, replaces the unbounded spatial integral in the commutator by a Schwartz word. Derivatives of the large spatial cutoff tend to zero in those seminorms. This works as a vector identity after any further fixed word and uses the explicitly granted joint Schwartz polynomial domain. The commutator stays a derivation since both terms in the product identity converge on that domain. Time integration by parts gives the negative sign multiplying $i$ in the trace identity.
+- **Vacuum estimate, lines 480–605.** For a compact word, the time derivative of the vacuum commutator has bounded spatial Fourier density after the positive time-frequency smearing. The reversed term has the same positive sign. Integrating over a ball of radius $u$ and summing lower dyadic shells gives $O(u^2)$ for the low nonzero vector measure. The weight $(1+RH)^{-N}$ costs $O(R^{-1})$ in norm for $N>1$. On the stress side, the $00$ weights in a fixed nonzero momentum annulus control the inverse-square moments. The absence of both null and vacuum contributions improves the estimate to $o(u^6)$. Scaling the spatial moment contributes $R^4$ in the Fourier test and hence $o(R)$ in the indicated norm. The two estimates multiply to $o(1)$. The approximation of the compact long-time profile by its low-frequency cutoff is valid in every Schwartz seminorm, even when differentiating its rescaled transform. One uses compact support only before this approximation in the charge localization. The vacuum expectation is zero on products, yielding skew symmetry and well-definedness on the quotient by zero vectors. No claim about convergence of the unbounded charge on the vacuum is required.
+- **Translation rule, lines 607–647.** Conjugation by $U(-a)$ indeed shifts the coordinate weight to $x+a$, and the time profile to $f(t+a^0)$. A primitive of the difference of profiles has compact Fourier support inside the trace exclusion. The trace kills the vacuum on one side. On the other side real-time compression is needed and applies because both states are filtered below $\Delta$. Smooth compact joint multipliers preserve the polynomial domain by the Schwartz translation operation. All differentiations against plane waves carry the stated sign with the covariant momentum convention.
+- **Absolute continuity, lines 649–706.** For $\psi\in\mathcal D_\Delta$ the compact joint support $K$ has positive energy clearance below $\Delta$. The operator $X=bDb$ is skew-symmetric on the full word domain and maps into $\mathcal D_\Delta$. Its commutator on that domain preserves the support of every iterate because off-$K$ tests have derivatives zero on a neighborhood of $K$. The logarithmic test extends smoothly across the null boundary for every fixed compact support in $\log m$. Consequently every derivative of the pushforward is a finite measure. Fourier inversion gives a smooth density with integrable derivatives. This does not assert finite moments of all powers of $|\log m|$. Positivity and density suffice to pass vanishing of spectral projections to the low-energy space. Countably many boosts cover the entire indicated timelike region, since the inequality after boosting to rest is open. No self-adjoint extension of the skew derivation is used.
+
+## Discriminating examples and possible strengthening
+
+The missing null hypothesis cannot simply be dropped in the vacuum step. For one conformally improved free massless scalar add $a(\eta_{\mu\nu}\Box-\partial_\mu\partial_\nu)\phi$ to the stress. This changes none of the compact translation commutators and keeps the trace zero by the wave equation. In compact commutators its contribution to the spatial integral of $x^\nu T_{0\nu}$ equals $3a\int\dot\phi\,d^3x$. Indeed the $t\Delta\phi$ term integrates to zero and each of the three spatial factors contributes one by parts. The integral of the time derivative acts as a constant shift on the scalar by the causal commutator and the wave equation. Thus the vacuum expectation of the purported derivation on a scalar test $h$ is $3a\int h$ for a unit time profile. This tests the proof mechanism. It does not disprove absolute continuity for this model. A separate gapless possibility with a trace gap is the tensor product of a conformal scalar and an independent massive scalar with nonzero trace. Restricting the conformal part to even words removes a nonzero null projection in that sector while retaining timelike spectrum to zero.
+
+A local consequence of the argument is smoothness of the density of $s^{-2}d\rho_2(s)$ in $\log\sqrt{s}$ below $\Delta$. On a tail towards zero, filter $T_{00}$ to a fixed spatial annulus away from zero with energy cutoff below $\Delta$ and equal to one on that annulus for all small masses. Its mass law is the preceding measure times a smooth positive weight bounded above and below there, since the scalar term is absent below the trace threshold. The reciprocal weight has bounded log derivatives on the tail. This yields integrability of all log derivatives there. Moving the annulus and energy filter gives local smoothness at any prescribed positive mass below $\Delta$.
+
+## Additional review of the proposed wedge argument
+
+This argument is separate from the frozen proof. I used Proposition 2.2 in **work/scale-anomaly/wedge-angle.tex**, source SHA-256 **1af6ff17d64283b5e2c3d3c8073810c51273a64c1c6c8149b99ba5a3a73bf0d0**. Its conclusion on real spaces entails that every invariant mass projection preserves the closed real space of centered Hermitian vacuum vectors of each wedge. It commutes with the longitudinal boost group, with the corresponding real conjugation by its formula on translations, and with the rotations and translations of the wedge.
+
+For compact word support inside $|y^0|+|\mathbf y|<L_A$, any point satisfying $|\mathbf x|>|t|+L_A$ has a neighborhood in the wedge opposite all word variables. Use the normal $\mathbf x/|\mathbf x|$ and place a spatial plane at any $c$ strictly between $L_A$ and $|\mathbf x|-|t|$. A joint test can be approximated by sums of product tests within those same wedges. For Hermitian $A$ the pairing with the mass-projected real stress vector is real by the opposite-wedge property. Decompose any other word into Hermitian parts. The projected *vacuum* commutator distribution thus has support in $|\mathbf x|\le |t|+L_A$, uniformly in the mass cutoff. No operator commutator locality of a mass-filtered stress follows from this step.
+
+For the projection $\mathbf1_{\{s\ge\epsilon\}}$, replace a fixed time profile whose transform is supported compactly in $(-\mu,\mu)$ by one with the same integral and transform supported in $(-\min(\mu,\sqrt\epsilon),\min(\mu,\sqrt\epsilon))$. Their difference is a Schwartz derivative with an admissible primitive. The projected stress still obeys conservation in the vacuum pairings. The divergence of the dilatation or special conformal current is the trace or twice a coordinate times the trace, respectively. Coordinate factors do not enlarge Fourier support, so the difference contributes zero. The narrow profile contributes zero by the invariant-mass cutoff. Finally take $\epsilon$ to zero using **the original fixed profile**, multiplying by a common smooth spatial cutoff near the causal union. That product is Schwartz, so strong convergence on the tested stress vector follows from the null hypothesis and centering. There is no uniform estimate in the narrowing profile. Replacing mass projection by a bounded-energy projection would fail. For the free scalar the time derivative of its vacuum commutator at $t=0$ with spatial momentum restricted to a ball of radius $B$ has radial kernel proportional to $(\sin Br-Br\cos Br)/r^3$, which is nonzero at $Br=\pi$ despite spacelike separation.
+
+## Exact finite controls
+
+This independent Python calculation passed 1,470 cutoff commutator and skew pairings and 39 first-moment tests. Its Hilbert density is $x^k\,dx$ on $(0,1)$. Omitting the factor $b^2$ in the compressed commutator fails every positive exponent among the tested powers.
+
+~~~python
+from fractions import Fraction as F
+from itertools import product
+count = 0
+for k,m,n,l in product(range(6),range(7),range(7),range(5)):
+    # L2((0,1), x^k dx), b=1-x, v=x^l, X=b(x d/dx+(k+1)/2)b
+    def integ(j):
+        return F(1,k+j+1)
+    def Xpair(i,j):
+        a = j+F(k+1,2)
+        return (a*integ(i+j) - (2*a+1)*integ(i+j+1)
+                + (a+1)*integ(i+j+2))
+    a = m+n+l
+    val = l*(integ(a)-2*integ(a+1)+integ(a+2))
+    assert Xpair(m,n) == -Xpair(n,m)
+    assert Xpair(m,n+l)-Xpair(m+l,n) == val
+    if l:
+        assert val > 0 and val != l*integ(a)
+    count += 1
+print(count,"weighted skew and cutoff-commutator checks")
+for j in range(1,40):
+    # f(x)=x^j(1−x)^2. Integral of x f'(x) on (0,1).
+    result=F(j,j+1)-2*F(j+1,j+2)+F(j+2,j+3)
+    mass=F(1,j+1)-2*F(1,j+2)+F(1,j+3)
+    assert -3*result == 3*mass and mass > 0
+print(39,"null-improvement first moment checks")
+~~~

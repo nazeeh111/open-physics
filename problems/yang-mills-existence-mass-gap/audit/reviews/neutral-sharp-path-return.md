@@ -1,0 +1,48 @@
+# Compact paths and integration tubes
+
+I verified Stack+ packet f4d502a77086d5aa6630c2c1316f63ce5be97d1039a9f9833157cb7c338d1186 at work/wilson-resume/neutral-compact-sharp.md SHA-256 c800a46bba34e1d482ee1e9bdbb4c49c083b7cf8648bff9b793115242d0502ad. Sections 3–4 pass, conditional on the endpoint and moment bounds in Section 2. The Hamiltonian uses fixed short circumference R counting distinct positive edges, including a single self-loop at $R=1$. Constants below may depend on R.
+
+## Deterministic deformation
+
+The column gauges set all short edges except the final seam to identity by recursion along the column. Any chosen vertex gauge is connected to identity by bounded-speed geodesics at the separate vertices, giving uniform speed bounds on the incident links by bi-invariance. This does not change any plaquette action. For two neighboring long-direction columns, the mixed plaquettes before crossing the seam measure precisely the squared chord differences of corresponding transverse links at successive heights. Summing and using fixed R bounds the sum of squares of the distances to the transverse links T at height zero by $C_R V$. During interpolation the contribution to the new total plaquette energy is bounded by $C(V+\sum_e\mathrm{dist}(T_e,U_e)^2)$, by telescoping the ordered factors, bounded incidence and counting multiplicities of repeated links. Thus the old cost controls the new one, including the seam where the short links remain arbitrary. This gives the desired squared discrepancy between $P_x$ and $T_{xy}P_yT_{xy}^{-1}$.
+
+For $a_x=1-|\operatorname{Tr}P_x/q|^2\le\delta$, equality at zero is equivalent to every eigenvalue agreeing and the common eigenvalue being a qth root of unity. Compactness and small $\delta$ give membership in disjoint small balls about the center. The contraction
+\[
+       P\mapsto z\exp(t\log(z^{-1}P)),\qquad 0\le t\le1,
+\]
+is uniformly Lipschitz on each such ball and intertwines every conjugation. Thus the cost of equal-label good pairs is bounded by the preceding squared discrepancy. For different labels the group distance of the original good pair after transport is bounded below by a fixed positive constant. Equivalently their normalized traces differ by that order by continuity and choice of the balls. The other pairs number at most $2d$ times the count of bad vertices. This proves the required count of costly bonds, and it remains valid after assigning the identity label to all bad columns. The later simultaneous contraction of central labels must take one fixed path per label. Equal labels continue to agree after the transverse links have all reached identity. No extra cost proportional to the volume of the dominant label occurs.
+
+At $d=3$, the compact simply connected estimate of Gauge fixing by Gaussian frames on cubical lattices applies to T, whose ordinary transverse energy is at most the stated cost. At $d=2$, copying T in a third direction with identity additional links gives total lifted energy $H E$. The least-cost slice has fourth sum at most $C(E+H^{-2})$. These are exactly $C(E+M/H^4)$ in each dimension. Comparing chords with shortest logarithms, and using
+\[
+       |P_t-I-t(P_1-I)|\le C\sum_{\partial p}|X_e|^2
+\]
+by the second derivative of the face product of exponentials with signed logs, gives energy $C M/\sqrt J$ along this interpolation if $H\ge C J^{1/8}$. All short-layer gauges are identical, so conjugation of central labels is trivial during the gauge motion. During the transverse interpolation the mixed contribution is unchanged, since the same transverse links occur on the two sides of every mixed face and the remaining labels are central.
+
+## Tube probability
+
+Put $\sigma=J^{-1/4}$, $m=\lceil1/\sigma\rceil$ and $h=\sigma/m$. A path piece on one link with normalized speed bounded by C has reference displacement $\le C/m\le C\sqrt h$. Actual intermediate endpoints lie in balls of radius $\sqrt h$, hence adjacent endpoints are within $C'\sqrt h$. The lower density bound by log-Harnack at time $h/2$ follows from
+\[
+ \int p_{h/2}(z,y)\log p_{h/2}(z,y)\,dz
+       \ge-\tfrac12\dim G\,\log h-C
+\]
+using the Gaussian test density in the plan. In the first half interval the density of an exit before the midpoint and arrival at the specified endpoint is bounded by the exit probability times the supremum heat density at duration at least $h/2$, by the strong Markov property. The bounded diffusion coefficients in an embedding make that exit probability arbitrarily small uniformly on choosing the tube constant large. Reverse the endpoint roles for the second half, enlarging the radius by the bound on the endpoint separation. The lower bound on the remaining density is still $c h^{-\dim G/2}$. The intermediate balls have volume $\ge c h^{\dim G/2}$ each. All coordinates and steps can use this estimate simultaneously before insertion of the magnetic weight.
+
+On this product of tubes the chord perturbation at every link is $O(\sigma)$ at every time, hence $V\le C M\sigma^2$ by the reference bound and incidence. The action costs $C J M\sigma^3=C M/\sigma$ and the product-volume cost has the same order. For Euclidean endpoint data with squared norm at most $C M$, the free kernel gives the stated lower bound and the cost of the covariant potential averaged over that bridge is $\le C_R M\sigma$ by bounded vertex valence and the conditional Gaussian moments. The uniformity in compact trajectories permits Jensen before integration of those trajectories. No measurable choice of the reference paths over endpoints is required for this pointwise lower bound. The determinant identity uses half the squared integral on the restricted set, at least $(3/4)^2-(1/4)^2=1/2$ by orthogonality and Cauchy on the complement.
+
+## Removing the residual winding term
+
+For completeness I independently reached the following proof of the needed stronger comparison on $d=3$, also obtained separately in related form by the orbit and momentum specialists. Write $E$ for the transverse squared curvature sum. If $H E\ge c$ the earlier estimate already suffices. Otherwise put $\epsilon=\sqrt{H E}$. On a lifted box $[-3H,4H]^3$ use common independent matrix roots in $[0,H)^3$, with coefficients $H^{-3/2}$ independent of the starting point. Take digitally rounded straight paths with $8H$ stages. The argument for the local Gaussian discrepancy in the cited frame paper now has no coefficient variation term. A dyadic distance range $t$ costs at most
+\[
+    Ct\left(t^{-3}\sum_{B(x,Ct)} e\right)^{1/2}
+\]
+in pointwise Gaussian RMS discrepancy. The fourth sum of this term is bounded by $C t E^2$ by bounding one of the two local sums by $C E$ and summing the other by multiplicity. Summing fourth roots gives total fourth sum $C H E^2$. Polar normalization and selection give one coisometry field with this bound. The orbit field has oscillation $\le C H^{1/4}(H E^2)^{1/4}=C\epsilon$ by discrete Morrey, for instance by multilinear interpolation. It lies in a single section chart of the compact quotient. Lifting there gives a gauge h on this box with the same estimate.
+
+The deck transitions $h(x)^{-1}h(x+H e_i)$ have ordinary edge discrepancies with the same fourth-sum order by periodicity, and hence oscillation $C\epsilon$ on the inner box. Constants $A_i$ approximating them commute up to $C\epsilon$ by the exact two-shift identity. For $\mathrm{SU}(q)$ replace them by commuting $B_i$ at distance $C\sqrt\epsilon$ by grouping the eigenvalues of each successive unitary into clusters at tolerance $\sqrt\epsilon$. Off-block entries of the other matrices are $O(\sqrt\epsilon)$ and diagonal polar corrections cost $O(\epsilon)$, with all remaining commutator bounds preserved to that latter order. Iterate over the finite list, then correct the determinants by scalar phases. For general compact groups the proof by the Lie centralizer and linearization from flat-plan.md is applicable.
+
+Choose smooth nonnegative weights $\chi(x/H+k)$ summing to one over integer k, supported in the unit cube about zero. Define
+\[
+     m(x)=\sum_k\chi(x/H+k) h(x+H k) B^{-k}.
+\]
+Then $m(x+H e_i)=m(x)B_i$. The summands are uniformly within $C\sqrt\epsilon$ of $h(x)$ on the fundamental domain and one extra neighboring layer. The weight differences on an edge sum to zero, so they cost at most $C\sqrt\epsilon/H$, while the old discrepancy sum is counted with bounded multiplicity. The new fourth sum is at most $C(H E^2+\epsilon^2/H)\le C E$. Smooth nearest projection to the compact group preserves the bound and the exact left and right transformations. The resulting gauge on the fundamental domain compares to identity except for terminal seam matrices $B_i^{-1}$. These commute. The same Taylor estimate applies to interpolation against this flat field by writing $T_e=\exp X_e B_e$, since the constant face term is identity. Finally one can contract the commuting $\mathrm{SU}(q)$ matrices within a common torus. This removes the condition $H\ge C J^{1/8}$ in the deterministic step.
+
+The shared exact control work/dynamics-resume/toron_check.py SHA-256 52128305506dca4723e47aeec03e5b1498732aa5b61c1926ad680d1db14218d1 tests 2,664 deck identities in the nonabelian quaternion group with 934 unshifted failures, 7,254 normal-wedge identities with 3,636 conjugation omissions detected, 422,826 root paths with 170,760 wraps and 49,632 equality cases, 4,095 tube schedules detecting 3,913 failed unsubdivided fast steps and 450 periodic label-count inequalities. These are finite checks used across the three companion reviews. They do not establish the stochastic or geometric limits.

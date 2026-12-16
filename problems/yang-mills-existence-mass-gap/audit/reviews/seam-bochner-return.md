@@ -1,0 +1,16 @@
+# The observed Brownian section
+
+I verified Stack+ packet 49d3891d8976d4977acc29c1c389c32785e2b4593924eeb2b9e6497be17d73c9 under work/dynamics-resume with seam-curvature-plan.md SHA-256 08a72c93017eef4a576f945f6c99d3244beb753fdc31381ae40d8bd17f344131. The weighted identity, interpolation and pressure scaling pass.
+
+For the initial bound, Cauchy–Schwarz pairs the two different arcs in opposite orders. The two resulting integrals compose to the symmetric kernel on the full circumference. The rank-one vectors use the square root of the joint density with respect to Haar times Gaussian measure, so the fixed $\psi$ and the denominator $W(N)$ give exactly $\|B_0\|_{\rm HS}^2\le W(2N)/W(N)^2$. For the lower estimate on this norm, testing on the normalized square root of the first marginal gives the average squared affinity with the conditional measures. Jensen bounds it below by the square of the joint versus product affinity, which is at least the exponential of minus the mutual information.
+
+For the heat computation write $D=\partial_s+\Delta/2$ and $L=D+\nabla\log h\cdot\nabla$. Then $Dh=ha/2$ and $LU=-aU/2$ by dividing $D(hU)=0$ by $h$. Differentiating the drift contributes $-H\nabla U$ in the equation for $\nabla U$, and its contraction gives $-2\operatorname{tr}(HC)$. The normalized tilted derivative on $a$ is $\mathbb E_\tau La+\operatorname{Var}_\tau(a)/2$. The integrated Bochner identity for $L_\tau$ uses the Hessian $H-I/s$ of the full log density. Thus
+\[
+ \mathbb E_\tau\|\nabla^2U\|^2
+ =\mathbb E_\tau\|L_\tau U\|^2+\mathbb E_\tau\operatorname{tr}(HC)-c/s.
+\]
+Separating the normal part $\langle U,L_\tau U\rangle=-a$ cancels the $-a^2$ term and leaves precisely the stated derivative of $sc$. For one active coordinate block the same integrations apply at fixed values of the other coordinates, while normalization and variance use the whole tilted measure. Deterministic increasing schedules integrate the corresponding block derivatives and give a path-independent endpoint change. The local gauge argument only needs the vanishing nontrivial linear orbit average, and subtracting the fixed trivial matrix summand achieves this.
+
+At the final precision, the squared derivative of a normalized rank-one projector is twice the squared derivative of the real unit vector. That vector is the square root of the conditional density. The variance therefore contributes one half of the corresponding Fisher information, followed by the inverse factor $t(1-t)/\beta$ from rescaling the Brownian bridge. Integrating with the stated truncated density gives $2D/(\Lambda L)$ from $8\beta D$. The differential inequality $(sc)'\ge-\lambda sc$ gives the upper bound at earlier times by integrating backward. The proposed lower cutoff loses $O(h^{2\delta})$ after division by spatial volume. The cubic comparison uses rounding of the shorter period from above before either upper limit and requires a uniform strict margin in the contraction. This establishes the reduction under the indicated hypotheses, leaving the actual curvature estimate open.
+
+The exact script work/infrared-resume/seam_bochner_check.py verifies 7,776 scalar sign cancellations and 486 temperature and cutoff coefficients.

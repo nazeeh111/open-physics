@@ -1,0 +1,30 @@
+# Cone pressure models and their discretization
+
+I verified Stack+ packet 8dafe392ebe52b4ec8a3faea3250406969b746d9f03571464153d9790a4320db in work/dynamics-resume and examined cone-powers.md at SHA-256 5938ce1d9bcc7723bbef47e9d10d720bfea66cd56733d1de8cc55880b398e52e. The stated cone, discretization, positivity, velocity and limiting arguments pass. The following checks also cover the proposed simplification using $q^{-3}$ before the exponential and rectangular spatial lengths $(L,P,P)$ with $L\ge P$.
+
+## Positive density and signed tilts
+
+On the tube $\operatorname{Re}z>|\operatorname{Im}w|$ a real value of $q=z^2+w\cdot w$ forces $|\operatorname{Im}z|\le |\operatorname{Re}w|\,|\operatorname{Im}w|/\operatorname{Re}z$, and hence $q>0$. This validates the principal holomorphic power. A real boost and dilation on imaginary spatial arguments determine the undifferentiated cone integral, which then continues by dominated holomorphy. For $\beta=nd+3$ the density power $r=\beta-2=nd+1$ exceeds $n$ at every $n\ge0$ and $d\ge1$. Each summand of the order-$n$ Leibniz derivative of $(E-|p|)^r(E+|p|)^r$ has positive coefficient. The remaining power at the boundary is strictly positive even in the most singular term, so integration by parts has no boundary terms and the differentiated density is continuous. The same reasoning works for the plan's original truncated series under $n(d-1)>2$.
+
+At a real tilt $(t,v)$ with $|v|<t$, the multiplier is $\exp(-tE-v\cdot p)$, positive termwise. Along $v=r e_j$ the numerator of the derivative of $f(t,iv)$ in the direction $(1,e_j)$ is $(t-r)(r-\alpha t)$. The cone condition makes the derivative of the log trace nonpositive, so the proposed obstruction for $\alpha<1$ is valid. The derivative at $x=0$ of the untilted spatial argument tests a different property, the positivity of a joint transform for the pressure itself. A pressure can be the limit of scaled logarithms without being a positive transform.
+
+## Momentum quantization and entropy scale
+
+At fixed positive real $t$, the density of each summand damped by $\exp(-tE)$ is integrable and the spatial transform is integrable. Spatial Fourier inversion after periodizing is therefore valid, with momentum weights $(2\pi)^3/V$, $V=LP^2$. Positivity of the Fourier coefficients permits summing them at zero by Fejér approximation, then summing the nonnegative inverse measures over $n$. Cone support controls the whole tube by damping at $\operatorname{Re}z-|\operatorname{Im}w|$. This gives a measure finite on bounded energy intervals with no atom at zero and continuous cumulatives at each momentum. At fixed $p$ the floor of the cumulative has nonnegative jumps of integer size. Integration by parts against $\exp(-zE)$ bounds the error by
+\[
+          \frac{|z|}{\operatorname{Re} z}
+                     \exp(-\operatorname{Re}z\,|p|).
+\]
+The analogous real bound is signed at zero spatial shift and is at most $\exp(-t|p|)$ in absolute value. Summing at real shifts is thus compensated by one additional level at zero momentum for each nonzero grid momentum, with energy $|p|$, and the unique zero state accounts for $p=0$. Absolute convergence of the errors on a fixed tube compact is $O_K(V)$. This uses $L\ge P$ and follows by bounding the sum by a product of geometric series. No countable degeneracy is introduced at finite energy.
+
+For the revised summands $q^{-3}\exp(V f)$ the zero translate at fixed arguments with $\operatorname{Re}f>0$ dominates the remaining terms locally uniformly. For $k\ne0$ one has $|q_k|^{-3}\le C_K P^{-6}|k|^{-6}$ and $|f_k|\le C_K P^{-1-\alpha}|k|^{-1-\alpha}$. Thus the sum of the other translates is $\exp(o(V))$ in the sense of an upper bound, uniformly in $L\ge P$. Divide by the entire principal term including $q^{-3}$ before taking logarithms. Its prefactor changes the log divided by $V$ by $-3\log q/V$. Local uniform derivative convergence follows by Cauchy's formula. At $t=P$ the weight of all nonzero grid momentum compensators is $O(1+L/P)$, whose logarithm divided by $V$ vanishes even for very large $L$. The periodization itself is bounded above by $C P^{-6}\exp(V P^{-\alpha})$ there, by summing $(1+|k|^2)^{-3}$. These observations give $\log W(P)=o(V)$ in this rectangular version.
+
+## First positive energy
+
+Write $g=g_P$, $D=\log W(P)$, $T=P+(D+1)/g$, and $A=Pg+D+2$. There are at most $\exp(Pg+D)$ deleted states. At $t=T$ the contribution of the new levels is at least $\exp(2A-Tg)=\exp(Pg+D+3)$ and the same lower bound holds at smaller $t$. At larger $t$, the absolute contribution of every undeleted positive level together is at most $\exp(D-(t-P)g)\le\exp(-1)$. The ground state alone exceeds it. This controls all real shifts. Because $A=o(V)$ and $g\le1$, the edit terms on tube compacts are bounded by $\exp(o(V))$ even if $T$ is itself extremely large. The first positive energy is exactly $g$ and the ground is still simple.
+
+## Comparison with the two-frame proof
+
+The resulting real limiting excess pressure is $(t^2+|b|^2)^{-d}$. It obeys the radial frame change and all component exchanges exactly and the shift-dropping bound in every plane, including with other shift components held fixed. The same limiting values occur along $L/P\to\infty$. This is consistent with the real pressure inequalities and analytic caps used in staggered-traces and the proposed angular comparison. It does not produce a common finite Wilson action or a single set of grid partition functions satisfying all the exact basis changes and all the discrete replica transfer estimates. Matching of the limiting functions alone is the verified scope.
+
+Run python3 -IB work/wilson-resume/cone_rounding_check.py, SHA-256 2e363cf7fdf886aa7ec5c1b304c2063f5ad6a3011eae6b379aaae8525416a72e. Rational checks cover 364 Leibniz coefficients with 28 failures of the uncorrected order condition, 20 velocity obstructions, 2,916 cumulative floors with 1,756 failures of pointwise flooring, 1,638 gap prescriptions with 1,627 failures of a reduced compensation, and 10,206 real rotation and shift comparisons.
