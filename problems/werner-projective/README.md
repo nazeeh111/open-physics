@@ -11,6 +11,10 @@ The lower bound on $v_c$ comes with a model on the whole sphere. The upper bound
 
 [Paper](paper/werner.pdf) · [LaTeX](paper/werner.tex) · [Source and ancillary files](paper/arxiv/werner.tar.gz) · [Reproduction guide](checks/README.md) · [Earlier results](PRIOR.md) · [P15](../../RESEARCH_PLAN.md#p15)
 
+**Five measurement lines have a sharp answer.** The companion proves $K_{d,5}=\sqrt2$ for all $d\ge2$ and arbitrarily many rows, with a characterization of all equality cases. This strengthens the five-line part of the first paper. For the Werner state it gives exact locality up to and including $1/\sqrt2$ on these menus. The numerical conjecture and earlier bound for this width are in [Marseille Team Maths, Section 13](https://hexagonmath.org/2612.01243v2).
+
+[Five-column paper](paper/five.pdf) · [LaTeX](paper/five.tex) · [Source and data](paper/arxiv/five.tar.gz) · [Two exact verifiers](five/README.md)
+
 ## Why the exact threshold matters
 
 For a finite real matrix $M$, let $C(M)$ be the largest absolute sign score and $Q_3(M)$ the largest absolute score with signs replaced by inner products of unit vectors in $\mathbb R^3$. The real order-three Grothendieck constant is the supremum of $Q_3(M)/C(M)$ over all nonzero finite rectangular matrices.
@@ -32,7 +36,7 @@ The local construction still falls short by $0.000014806135$ in visibility. The 
 | All directions and menu sizes | A mixture of 72 pairs, a positive polynomial filter and a shared diffusion give the local bound. A Gaussian alternative attains $0.691985180778$. | Sections 2–3, Appendices A–B |
 | Kernels of degree at most nine | No odd zonal kernel in this family works at $0.692$ on the sphere or on the stated positive quadrature rules, even with arbitrary three-dimensional vector assignments. | Section 4 |
 | Cross inner products | At the target every violation needs at least six distinct nonzero magnitudes. It also needs positive grouped contributions in each of $(0,0.40)$, $(0.65,0.86)$, $(0.86,0.97)$, $(0.97,1]$ and $(0.70,0.89)$. | Sections 5–6 |
-| Number of measurement lines | Up to five lines on either side suffice for locality at $0.704$, and up to six at $0.692020$, with no bound on the opposite menu. Thus a violation at $0.692$ needs at least seven distinct lines on **each** side. | Section 7 |
+| Number of measurement lines | Up to five lines on either side suffice for locality at $1/\sqrt2$, and up to six at $0.692020$, with no bound on the opposite menu. Thus a violation at $0.692$ needs at least seven distinct lines on **each** side. | Section 7 and [companion, Theorem 1.1](paper/five.pdf) |
 | Restricted local models | A degree-eleven test excludes prescriptions based on the indicated 328 responses with arbitrary Bob. Two tests also impose rotational restrictions. The degree-eleven maximum over all signs is unknown. | Sections 8–9 |
 | Angular and finite comparisons | A modified angular average gives the upper bound on $v_c$. A finite integer example with 77,500 settings per side violates locality at $0.692329$. | Section 10 |
 | Earlier matrices | Neither order-three integer file in the [IBB examples](https://github.com/istvanmarton/IBB/tree/2da2732ac90cfa9eb52eeaff92b349fedb9d3daa/Examples) can work at $0.692$. The vector score reported for the 97-by-97 case in [Table 4](https://arxiv.org/abs/2611.22893) exceeds the certified upper bound for the pinned file. | Section 11 |
@@ -45,6 +49,12 @@ Q(J) \ge D\cdot0.999986486-N^2.
 $$
 
 The $N^2$ charges allow simultaneous worst-case errors in **all** entries. The construction covers every sign assignment at the claimed visibility. The certified lower bound on the ratio falls short of $250/173$. It leaves the actual ratio at the target undecided.
+
+## Why five columns are different
+
+Fix the column vectors $y_j$. A sign distribution on the columns works if its expected absolute product with **each** row $a$ is at least $\|\sum_j a_j y_j\|/\sqrt2$. For five columns the cone reduction gives 140 row directions up to reversal. We prescribe the pair moments by $D(x)=x/2+x|x|/8$ at each column inner product $x$. This leaves five four-point moments. Eliminating them reduces feasibility to 477 positive dependences on 26 normals. The two arithmetic paths check the resulting inequalities for all correlation matrices, including singular ones. For at least two rows, the ratio at fixed columns reaches $\sqrt2$ exactly when two column vectors are orthogonal.
+
+Section 5 of the companion gives two results for more than five columns. Sign laws can be joined on the stated tree of overlapping column sets. Independently, a candidate violation at $173/250$ needs a row and a column each with at least four nonzero coefficients and with no coefficient dominating all the others in absolute value. Proposition 5.2 gives a quantitative bound on the amount by which a matrix must leave that class.
 
 ## Reproduce
 
@@ -59,14 +69,20 @@ python3 checks/cells.py --size 77500 3 4000
 
 The first command is a short test. The second computes the two full moment tables and compares them. The third checks the angular refinement and finite transfer, using the cited cap and small-moment inequalities. The fourth inspects an individual integer entry. Use `python3 checks/verify.py` for all new checks, including the restricted cases and both IBB files. See the [guide](checks/README.md) for the section names, data and dependencies.
 
-With pdfLaTeX available, `python3 paper/build.py` checks the archived source and ancillary files against the working copies and compiles the archive in a fresh directory. Use `--match` to require byte equality with the supplied PDF on the same TeX distribution and fonts. The source is a single file with an embedded bibliography. No shell escape is used.
+Run `python3 five/verify.py` separately for the sharp five-column result. It uses just the Python standard library. The two evaluations share the data and reconstruct the row conditions and scalar bounds in different ways.
+
+With pdfLaTeX available, `python3 paper/build.py` checks the archived source and ancillary files against the working copies and compiles the archive in a fresh directory. Use `--match` to require byte equality with the supplied PDF on the same TeX distribution and fonts. Add `--paper five` to build the five-column paper. Each source is a single file with an embedded bibliography. No shell escape is used.
 
 ## Contributions
 
-Nazeeh Abdul-Hadi set the research question, scope and verification requirements. OpenAI Codex assisted with the derivations, profile and kernel searches, exact arithmetic, software, literature comparisons and manuscript. Separate Codex reviews examined the integer recurrences, continuum estimates, sign restrictions, finite transfers and Gram matrix proofs. These checks led to clarifications of the error accounting, improved independent evaluations and a corrected default entry query. Human review remains necessary.
+Nazeeh Abdul-Hadi set the research question, scope and verification requirements. OpenAI Codex assisted with the derivations, profile and kernel searches, exact arithmetic, software, literature comparisons and manuscript. Separate Codex reviews examined the integer recurrences, continuum estimates, sign restrictions, finite transfers and Gram matrix proofs. These checks led to clarifications of the error accounting, improved independent evaluations and a corrected default entry query. The companion review checked the orbit counts by Burnside’s lemma, 4,480 row and sign identities, subdivision coverage and both exceptional equality constructions. Human review remains necessary.
 
 The [Marseille Team Maths data](https://doi.org/10.5281/zenodo.25087810) are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their tangent-field bound, height pairs and setting reduction, Sebastian Pokutta's latitude and dyadic arguments, and the supplied integer examples and signs of Márton, Bene, Diviánszky and Vértesi are credited in the paper. The [audit record](PRIOR.md) describes the precise dependencies and the distinction between published bounds and checks made here.
 
 ## How to cite
 
-Nazeeh Abdul-Hadi, *Spherical sign tests and the two-qubit Werner threshold*, preprint, December 2026. For a specific version of the data or code, cite the commit of this directory with the [source bundle](paper/arxiv/werner.tar.gz). The paper and bundle are prepared for public review. No journal or arXiv acceptance is claimed.
+Nazeeh Abdul-Hadi, *Spherical sign tests and the two-qubit Werner threshold*, preprint, December 2026.
+
+Nazeeh Abdul-Hadi, *The sharp real Grothendieck inequality for five columns*, preprint, December 2026.
+
+For a specific version of the data or code, cite the commit of this directory with the corresponding source bundle. Both papers are prepared for public review. No journal or arXiv acceptance is claimed.

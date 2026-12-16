@@ -420,6 +420,8 @@ K_G(3)=\sup_{M,x_i,y_j}
 
 The lower visibility bound has a model on the whole sphere. The upper visibility bound uses the small first moment and cap estimates in [Pokutta’s dyadic argument](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). An integer matrix of order 77,500 witnesses nonlocality at $0.692329$. The target $K_G(3)\le250/173\approx1.4450867052$ remains undecided.
 
+**Sharp five-column result.** The [companion](problems/werner-projective/paper/five.pdf) proves $K_{d,5}=\sqrt2$ for every $d\ge2$ with arbitrary row counts. It classifies equality and gives a quantitative bound for sparse rows. The [two exact checks](problems/werner-projective/five/README.md) use 4,843 cases. For the Werner state this gives locality through $1/\sqrt2$ with five lines on one side. The six-line bound from the first paper is $0.692020$.
+
 At $173/250$ a violation requires at least seven distinct lines on each side and at least six distinct nonzero magnitudes of cross inner products. The degree-eleven kernel in Section 8 excludes two collections of fixed responses even when the other party is unrestricted. A bound on its maximum against **all** signs would be needed to use that kernel as a witness.
 
 **Comparison.** The [IOL bounds](https://lemmata.iol.berlin/grothendieck-lower-bounds/) give $1.44434386422<K_G(3)<1.445215237167$. The [replay record](problems/werner-projective/PRIOR.md) describes the complete latitude check, the parts of the dyadic searches independently reproduced and the comparison with [Márton et al.](https://arxiv.org/abs/2611.22893). For the pinned 97-by-97 integer matrix the certified vector upper bound is below the score in Table 4. Neither of the two order-three integer files violates at the target.
