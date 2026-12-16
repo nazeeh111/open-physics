@@ -1,0 +1,72 @@
+# Two-qubit Werner states under projective measurements
+
+**The case $v=173/250=0.692$ remains open.** For any finite number of settings on each side, one copy per trial and all outcomes retained, the critical visibility $v_c$ satisfies
+
+$$
+0.691985193865 < v_c < 0.692319635,\qquad
+1.444419527405 < K_{\mathrm G}(3) < 1.445117625155.
+$$
+
+The lower bound on $v_c$ comes with a model on the whole sphere. The upper bound on $v_c$ uses two estimates from [Pokutta's dyadic rotation proof](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). The [audit record](PRIOR.md) specifies the checks completed here and the exhaustive search coverage taken from that work. Both ends improve on the comparisons in the [pinned IOL entry](https://github.com/ZIB-IOL/lemmata/tree/b44b8f3a5aba458a114655fc99d8528e7c15720c/docs/grothendieck-lower-bounds).
+
+[Paper](paper/werner.pdf) · [LaTeX](paper/werner.tex) · [Source and ancillary files](paper/arxiv/werner.tar.gz) · [Reproduction guide](checks/README.md) · [Earlier results](PRIOR.md) · [P15](../../RESEARCH_PLAN.md#p15)
+
+## Why the exact threshold matters
+
+For a finite real matrix $M$, let $C(M)$ be the largest absolute sign score and $Q_3(M)$ the largest absolute score with signs replaced by inner products of unit vectors in $\mathbb R^3$. The real order-three Grothendieck constant is the supremum of $Q_3(M)/C(M)$ over all nonzero finite rectangular matrices.
+
+For measurements along $u_i,w_j$ the correlation is $-v u_i\cdot w_j$. The local correlation arrays are the convex hull of the products $a_i b_j$ with entries $\pm1$. Multiplying both output lists by a shared independent fair sign sets both means to zero while preserving each product. The resulting probability is $(1-ab\,v u_i\cdot w_j)/4$. Separation from this centrally symmetric polytope gives the [Acín–Gisin–Toner criterion](https://arxiv.org/abs/quant-ph/0606138), including equality,
+
+$$
+v_c=1/K_{\mathrm G}(3),\qquad
+\rho_{173/250}\ \text{is local for every finite menu}
+\iff K_{\mathrm G}(3)\le 250/173.
+$$
+
+The local construction still falls short by $0.000014806135$ in visibility. The bound in the other direction is $0.000319635$ above the target. A decision requires a local proof reaching $0.692$ or a finite witness with $173Q>250C$ against **every** signing.
+
+## Results and limits
+
+| Scope | Result | Paper |
+|---|---|---|
+| All directions and menu sizes | A mixture of 72 pairs, a positive polynomial filter and a shared diffusion give the local bound. A Gaussian alternative attains $0.691985180778$. | Sections 2–3, Appendices A–B |
+| Kernels of degree at most nine | No odd zonal kernel in this family works at $0.692$ on the sphere or on the stated positive quadrature rules, even with arbitrary three-dimensional vector assignments. | Section 4 |
+| Cross inner products | At the target every violation needs at least six distinct nonzero magnitudes. It also needs positive grouped contributions in each of $(0,0.40)$, $(0.65,0.86)$, $(0.86,0.97)$, $(0.97,1]$ and $(0.70,0.89)$. | Sections 5–6 |
+| Number of measurement lines | Up to five lines on either side suffice for locality at $0.704$, and up to six at $0.692020$, with no bound on the opposite menu. Thus a violation at $0.692$ needs at least seven distinct lines on **each** side. | Section 7 |
+| Restricted local models | A degree-eleven test excludes prescriptions based on the indicated 328 responses with arbitrary Bob. Two tests also impose rotational restrictions. The degree-eleven maximum over all signs is unknown. | Sections 8–9 |
+| Angular and finite comparisons | A modified angular average gives the upper bound on $v_c$. A finite integer example with 77,500 settings per side violates locality at $0.692329$. | Section 10 |
+| Earlier matrices | Neither order-three integer file in the [IBB examples](https://github.com/istvanmarton/IBB/tree/2da2732ac90cfa9eb52eeaff92b349fedb9d3daa/Examples) can work at $0.692$. The vector score reported for the 97-by-97 case in [Table 4](https://arxiv.org/abs/2611.22893) exceeds the certified upper bound for the pinned file. | Section 11 |
+
+The spherical calculation integrates every sector and the filter kills the entire tail above degree 4095 in the odd expansion. The finite example partitions the hemisphere into cells. For its real matrix, extending each sign assignment oddly and constantly on the cells proves the sign bound by integration. For its integer matrix $J$, choose entries within one unit of the cell integrals scaled by $D=10^{20}$. With $N=77500$, the certified bounds are
+
+$$
+C(J) \le D\cdot0.692319635+N^2,\qquad
+Q(J) \ge D\cdot0.999986486-N^2.
+$$
+
+The $N^2$ charges allow simultaneous worst-case errors in **all** entries. The construction covers every sign assignment at the claimed visibility. The certified lower bound on the ratio falls short of $250/173$. It leaves the actual ratio at the target undecided.
+
+## Reproduce
+
+From this directory, with Python 3.12, a C++20 compiler with 128-bit integers and a little-endian host, run
+
+```sh
+python3 checks/check.py --test-only
+python3 checks/verify.py --only sphere
+python3 checks/verify.py --only cells
+python3 checks/cells.py --size 77500 3 4000
+```
+
+The first command is a short test. The second computes the two full moment tables and compares them. The third checks the angular refinement and finite transfer, using the cited cap and small-moment inequalities. The fourth inspects an individual integer entry. Use `python3 checks/verify.py` for all new checks, including the restricted cases and both IBB files. See the [guide](checks/README.md) for the section names, data and dependencies.
+
+With pdfLaTeX available, `python3 paper/build.py` checks the archived source and ancillary files against the working copies and compiles the archive in a fresh directory. Use `--match` to require byte equality with the supplied PDF on the same TeX distribution and fonts. The source is a single file with an embedded bibliography. No shell escape is used.
+
+## Contributions
+
+Nazeeh Abdul-Hadi set the research question, scope and verification requirements. OpenAI Codex assisted with the derivations, profile and kernel searches, exact arithmetic, software, literature comparisons and manuscript. Separate Codex reviews examined the integer recurrences, continuum estimates, sign restrictions, finite transfers and Gram matrix proofs. These checks led to clarifications of the error accounting, improved independent evaluations and a corrected default entry query. Human review remains necessary.
+
+The [Marseille Team Maths data](https://doi.org/10.5281/zenodo.25087810) are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their tangent-field bound, height pairs and setting reduction, Sebastian Pokutta's latitude and dyadic arguments, and the supplied integer examples and signs of Márton, Bene, Diviánszky and Vértesi are credited in the paper. The [audit record](PRIOR.md) describes the precise dependencies and the distinction between published bounds and checks made here.
+
+## How to cite
+
+Nazeeh Abdul-Hadi, *Spherical sign tests and the two-qubit Werner threshold*, preprint, December 2026. For a specific version of the data or code, cite the commit of this directory with the [source bundle](paper/arxiv/werner.tar.gz). The paper and bundle are prepared for public review. No journal or arXiv acceptance is claimed.

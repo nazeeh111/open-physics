@@ -10,7 +10,7 @@ The listed result folders are defaults for new work. Existing folders containing
 
 ## Physics — nazeeh111/open-physics
 
-[P3](problems/battery-locality/README.md) has a preprint proving the requested asymptotic order. P12 covers Yang–Mills and P17 covers the two-copy quantum cloning game. Both investigations have partial results. The other eleven entries in this table are queued. [External proof review](#external-proof-review) covers two earlier questions and a new full-path claim. The original statements retain their IDs.
+[P3](problems/battery-locality/README.md) has a preprint proving the requested asymptotic order. P12 covers Yang–Mills, [P15](problems/werner-projective/README.md) covers Werner locality and P17 covers the two-copy quantum cloning game. All three investigations have partial results. The other ten entries in this table are queued. [External proof review](#external-proof-review) covers two earlier questions and a new full-path claim. The original statements retain their IDs.
 
 | ID | Research target | Default result folder |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ The listed result folders are defaults for new work. Existing folders containing
 | [P12](#p12) | Yang–Mills existence and mass gap | `problems/yang-mills-existence-mass-gap` |
 | [P13](#p13) | Two-qutrit isoentangled mutually unbiased bases | — |
 | [P14](#p14) | Seven-qubit code for one logical qutrit | — |
-| [P15](#p15) | Bell Threshold — two-qubit Werner locality at 69.2% | — |
+| [P15](#p15) | Bell Threshold — two-qubit Werner locality at 69.2% | [`problems/werner-projective`](problems/werner-projective/README.md) |
 | [P17](#p17) | Exact two-copy value of the quantum cloning game | [`problems/two-copy-cloning`](problems/two-copy-cloning/README.md) |
 
 ## External proof review
@@ -409,7 +409,18 @@ K_G(3)=\sup_{M,x_i,y_j}
 
 [Acín, Gisin and Toner](https://arxiv.org/abs/quant-ph/0606138) identify locality with $vK_G(3)\le1$. Indeed the finite local correlation polytope is the convex hull of the deterministic sign products. Its support inequalities give exactly this test, since flipping one party absorbs the minus sign. A shared fair flip of both outputs preserves each correlation and restores uniform marginals, hence the whole binary joint law. Trivial projectors can be handled by constant outputs.
 
-**Bounds checked 11 December 2026.** The target is $K_G(3)\le250/173\approx1.4450867052$, including equality. [Márton et al.](https://arxiv.org/abs/2611.22893) give a lower bound of 1.438746. [Lemmata](https://lemmata.iol.berlin/grothendieck-lower-bounds/) reports $1.44063580573550098488089437<K_G(3)<1.450259749626$. [Bešević’s public archive](https://github.com/ivan-fr/grothendieck-kg3-lean4/tree/b330204549b7e8a74288e99be85c143eb8c40701) reports an upper bound of 1.447581355. Márton et al. cite 1.44705 from Porto et al. as an unpublished communication. No public proof of that figure was located. Even that upper bound exceeds the threshold.
+**Partial result, 16 December 2026.** The [preprint](problems/werner-projective/paper/werner.pdf) and [checks](problems/werner-projective/checks/README.md) give
+
+```math
+0.691985193865<v_c<0.692319635,\qquad
+1.444419527405<K_G(3)<1.445117625155.
+```
+
+The lower visibility bound has a model on the whole sphere. The upper visibility bound uses the small first moment and cap estimates in [Pokutta’s dyadic argument](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). An integer matrix of order 77,500 witnesses nonlocality at $0.692329$. The target $K_G(3)\le250/173\approx1.4450867052$ remains undecided.
+
+At $173/250$ a violation requires at least seven distinct lines on each side and at least six distinct nonzero magnitudes of cross inner products. The degree-eleven kernel in Section 8 excludes two collections of fixed responses even when the other party is unrestricted. A bound on its maximum against **all** signs would be needed to use that kernel as a witness.
+
+**Comparison.** The [IOL bounds](https://lemmata.iol.berlin/grothendieck-lower-bounds/) give $1.44434386422<K_G(3)<1.445215237167$. The [replay record](problems/werner-projective/PRIOR.md) describes the complete latitude check, the parts of the dyadic searches independently reproduced and the comparison with [Márton et al.](https://arxiv.org/abs/2611.22893). For the pinned 97-by-97 integer matrix the certified vector upper bound is below the score in Table 4. Neither of the two order-three integer files violates at the target.
 
 **Resolution.** Nonlocality needs finite settings and a certified strict violation, for example a matrix and unit directions with $173|\sum M_{ij}x_i\cdot y_j|>250C(M)$, with a rigorous bound against every deterministic assignment. Locality requires a proof for all directions and finite family sizes that also recovers the marginals. The reported bounds leave both outcomes possible.
 
