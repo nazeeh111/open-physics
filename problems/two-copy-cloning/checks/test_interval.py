@@ -36,12 +36,13 @@ class IntervalTests(unittest.TestCase):
         self.assertLess(cubic(16*x), 0)
         self.assertGreater(cubic(16*y), 0)
         probes = [Fraction(0), x, y, (self.hi + self.upper)/2, self.upper,
-                  Fraction(23, 40),
+                  Fraction(5749, 10000), Fraction(23, 40),
                   self.upper + Fraction(1, 10**80), Fraction(1)]
         decision = values["receipt"](self.lo, self.hi, self.upper, cubic, probes)
         self.assertEqual([row["value"] for row in decision["comparisons"]],
                          ["strictly above", "strictly above", "unresolved", "unresolved",
-                          "at most", "strictly below", "strictly below", "strictly below"])
+                          "at most", "strictly below", "strictly below", "strictly below",
+                          "strictly below"])
         a, b = map(Fraction, decision["gap_open_interval"])
         left, right = map(Fraction, decision["gap_outward_decimal"])
         self.assertEqual((a,b), (self.upper-self.hi, self.upper-self.lo))
@@ -81,6 +82,20 @@ class IntervalTests(unittest.TestCase):
         expected = values["receipt"](self.lo, self.hi, self.upper, cubic, targets)
         for key, value in expected.items():
             self.assertEqual(example[key], value, key)
+
+    def test_mass_comparison(self):
+        bound = primary["mass_upper"]
+        d, m, r, scale = 101, 181, 5, 9
+        # Exact maximum at endpoint mass 7/32. Vary both
+        # the residual and the coefficient order as controls.
+        u = bound(d, m, r, scale)
+        candidates = [Fraction(d*j+(m+r)*(16-j), 128*scale**2)
+                      for j in range(7, 9)]
+        self.assertEqual(u, max(candidates))
+        self.assertLess(bound(d, m, r-1, scale), u)
+        for values in [(m, d, r, scale), (d, m, -1, scale), (d, m, r, 0)]:
+            with self.assertRaises(ValueError):
+                bound(*values)
 
     def test_bad_enclosures(self):
         for a, b, u in [(self.hi,self.lo,self.upper), (self.lo,self.hi,self.lo),

@@ -308,6 +308,14 @@ def input_cost(data):
     return value
 
 
+def mass_upper(endpoint, mixed, rest, scale):
+    # In the limit 7/32 <= a0 <= a1 <= 9/32, a0+a1=1/2.
+    # The paper proves this from the eigenvector equation and the
+    # three-question inequality with a=b=7/8, c=12/11, l=1.
+    check(0 < scale and 0 <= rest and endpoint <= mixed, "incorrect mass weights")
+    return Fraction(7*endpoint + 9*(mixed+rest), 128*scale**2)
+
+
 def verify(data):
     tags = list(map(checked_key, data["labels"]))
     D = integer(data["scale"])
@@ -341,7 +349,7 @@ def verify(data):
     pivots = core["eliminate"](out, tags)
     a, b = [out.pop((i, i, (), ()), 0) for i in range(2)]
     rest = sum(map(abs, out.values()))
-    upper = Fraction(max(a, b) + rest, 8 * D**2)
+    upper = mass_upper(a, b, rest, D)
     print("rotation pivots", pivots)
     print("diagonals", a, b)
     print("absolute residual", rest)

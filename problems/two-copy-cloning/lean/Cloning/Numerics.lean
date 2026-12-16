@@ -68,8 +68,8 @@ theorem decimalEndpoints {s : ℝ} (h : Root s) :
 /-- Distance between the cubic value and the rational certificate value.
 This arithmetic comparison does not assert optimality of either. -/
 theorem residualWidth {s : ℝ} (h : Root s) :
-    13484526410 / 10^14 < Variational.result - (s+4)/16 ∧
-    Variational.result - (s+4)/16 < 13484526411 / 10^14 := by
+    8452200252 / 10^14 < Variational.result - (s+4)/16 ∧
+    Variational.result - (s+4)/16 < 8452200253 / 10^14 := by
   have ⟨lo,hi,_⟩ := decimalEndpoints h
   unfold Variational.result
   constructor <;> linarith only [lo,hi]
@@ -77,10 +77,10 @@ theorem residualWidth {s : ℝ} (h : Root s) :
 /-- The two rounded gap endpoints in the decision receipt. This is the
 gap from the known strategy to the certificate. -/
 theorem gapReceipt {s : ℝ} (h : Root s) :
-    13484526410961479 / 10^20 < Variational.result - (s+4)/16 ∧
-    Variational.result - (s+4)/16 < 13484526410961480 / 10^20 := by
-  let l := 16 * (Variational.result - 13484526410961480 / 10^20) - 4
-  let r := 16 * (Variational.result - 13484526410961479 / 10^20) - 4
+    8452200252463249 / 10^20 < Variational.result - (s+4)/16 ∧
+    Variational.result - (s+4)/16 < 8452200252463250 / 10^20 := by
+  let l := 16 * (Variational.result - 8452200252463250 / 10^20) - 4
+  let r := 16 * (Variational.result - 8452200252463249 / 10^20) - 4
   have hl : poly l < 0 := by norm_num [l,poly,Variational.result]
   have hr : 0 < poly r := by norm_num [r,poly,Variational.result]
   have h₁ : l < s := by

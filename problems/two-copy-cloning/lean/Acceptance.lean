@@ -324,3 +324,7 @@ theorem certifiedAnalyticInterval :
 #print axioms Cloning.Neighborhood.columnLoss
 #print axioms Cloning.Neighborhood.gramLoss
 #print axioms Cloning.Neighborhood.recovered
+#print axioms Cloning.Game.Triangle.massScalar
+#print axioms Cloning.Game.Triangle.mass
+#print axioms Cloning.Game.Triangle.gameMass
+#print axioms Cloning.Variational.weighted

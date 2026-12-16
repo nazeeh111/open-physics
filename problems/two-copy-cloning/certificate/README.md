@@ -2,38 +2,52 @@
 
 ## Variational certificate
 
-From this directory run `python3 -IB variational.py` with Python 3.10 or later. The main verification needs only the standard library. It reads [the integer factors](variational.json.gz) and checks the file digest, word operations, generator symmetries, exact divisibility, projection character sums, rotation equations and the bound on the input increments. The earlier [word routines](verify.py) are used in this calculation. There is no dependence on the earlier numerical upper bound.
+From this directory run `python3 -IB variational.py` with Python 3.10 or later. The main verification needs only the standard library. It reads [the integer factors](variational.json.gz) and checks the file digest, word operations, generator symmetries, exact divisibility, projection character sums, rotation equations and the bound on the input increments. The earlier [word routines](verify.py) are used in this calculation. There is no dependence on the earlier numerical upper bound. The word routines bound their caches to limit peak memory. Eviction only recomputes the same integer operations.
 
 | Quantity | Exact value |
 | --- | ---: |
 | Integer scale $D$ | 100000000000000 |
-| Input cost $T$ | 644292479693992347517440000 |
-| Endpoint coefficient | 45996000015125451567768219712 |
-| Mixed coefficient | 45996000018563910360210090336 |
-| Absolute residual | 99015296254525964040 |
-| Upper bound | 5749500014697400826842006797 / 10000000000000000000000000000 |
+| Input cost $T$ | 486333484233480411054080000 |
+| Endpoint coefficient | 45991962854065677338009322608 |
+| Mixed coefficient | 45991980198540876169100125104 |
+| Absolute residual | 2926790100177587141544 |
+| Upper bound | 91983948513304816060781332261 / 160000000000000000000000000000 |
 
 For each block, factor column and target branch, group input rows by their source branch. Add the absolute coefficients inside each group, square each sum and add all the squares to obtain $T$. Since the four source vectors have total squared norm one, Cauchy–Schwarz gives the required bound on the sum of squared input increments. See [the proof](../paper/variational.pdf) and [the Lean inequality](../lean/Cloning/Grouped.lean).
 
-Both independent upper estimates are strictly below $23/40$. The proof uses $B=23013/10000$ to evaluate the quadratic variation. The checker verifies $4T\le D^2$ and the strict bound $4U<B$ for the rational number $U$ in the last row. To see why this suffices, put $\Lambda=4\omega_2$. For a maximizing sequence, the sum of variations at $B$ is at least $(B-\Lambda)A$ where $0\le A\le T$. The exact expansion bounds $D^2\Lambda+4(B-\Lambda)A$ above by $4D^2U$. If $\Lambda\ge B$, the same expression is at least $BD^2$, a contradiction. Thus $\Lambda<B$ and the variations at $B$ have nonnegative sum. The expansion gives $\omega_2\le U$.
+For a maximizing sequence, average over the player and bit symmetries. Write $a_0$ and $a_1$ for the limiting squared norms of one endpoint and one mixed branch. Section 4 of the [paper](../paper/variational.pdf) proves
 
-The data contain 6 ordinary square blocks, 38 projected square blocks, 3 one-sided gate blocks and 3 joint blocks. There are 143,182 nonzero signed coefficients before elimination. Rotation equations use a list of 223,956 labels. The checker uses 85,900 pivots and charges the absolute value of every residual coefficient. All these operations use integers or fractions.
+$$
+a_0+a_1=1/2,\qquad 7/32\le a_0\le a_1\le9/32.
+$$
+
+With $d_0,d_1$ the two diagonal coefficients and $R$ the sum of absolute values of the remaining coefficients, the program checks $d_0\le d_1$. The upper estimate is
+
+$$
+U=\frac{7d_0+9(d_1+R)}{128D^2}.
+$$
+
+The earlier bound using only the normalization and the same coefficients would be $0.5748997890666372043335908331$. The sharper weights use a three-question inequality applied twice to the four accepted vectors. [BranchMass.lean](../lean/Cloning/BranchMass.lean) proves the finite comparison at a high eigenvalue and [Variational.lean](../lean/Cloning/Variational.lean) proves the arithmetic implication under the stated hypotheses.
+
+Both independent upper estimates are strictly below $5749/10000$. The proof uses $B=23013/10000$ to evaluate the quadratic variation. The checker verifies $4T\le D^2$ and the strict bound $4U<B$ for the rational number $U$ in the last row. To see why this suffices, put $\Lambda=4\omega_2$. For a maximizing sequence, the sum of variations at $B$ is at least $(B-\Lambda)A$ where $0\le A\le T$. The exact expansion bounds $D^2\Lambda+4(B-\Lambda)A$ above by $4D^2U$. If $\Lambda\ge B$, the same expression is at least $BD^2$, a contradiction. Thus $\Lambda<B$ and the variations at $B$ have nonnegative sum. The expansion gives $\omega_2\le U$.
+
+The data contain 6 ordinary square blocks, 38 projected square blocks, 3 one-sided gate blocks and 3 joint blocks. There are 238,130 nonzero signed coefficients before elimination. Rotation equations use a list of 345,296 labels. The checker uses 138,481 pivots and charges the absolute value of every residual coefficient. All these operations use integers or fractions.
 
 ### Independent expansion
 
-Run `python3 -IB ../checks/variational_direct.py` with Clang++ and C++17 support. The [independent implementation](../checks/variational_direct.py) expands individual physical vectors and computes the joint variation by polarization. [Its C++ component](../checks/physical.cpp) multiplies binary Pauli phases and uses signed 128-bit arithmetic with overflow traps. The program needs temporary space under the checks directory.
+Run `python3 -IB ../checks/variational_direct.py` with Clang++ and C++17 support. The [independent implementation](../checks/variational_direct.py) expands individual physical vectors and computes the joint variation by polarization. [Its C++ component](../checks/physical.cpp) multiplies binary Pauli phases and uses signed 128-bit arithmetic with overflow traps. The program needs temporary space under the checks directory. It generates the finite rotation rows in [rotations.cpp](../checks/rotations.cpp) and compares 512 evenly spaced labels with the separate Python implementation. Use `--python-rotations` to generate all these rows in Python. Both modes use the same exact rational elimination.
 
-Before the pivot substitutions, the two implementations compute the same SHA-256 digest of all 223,956 signed decimal coefficients, one per line in the file's label order, with LF line endings. The second implementation uses a separate set of finite rotations through π/4, giving 94,924 pivots and residual 101201959221601618312. Its bound is
+Before the pivot substitutions, the two implementations compute the same SHA-256 digest of all 345,296 signed decimal coefficients, one per line in the file's label order, with LF line endings. The second implementation uses a separate set of finite rotations through π/4, giving 154,496 pivots and residual 2931067115713886702824. Its bound is
 
 ```text
-5749500014970733697726463581 / 10000000000000000000000000000
+91983948518116458539118338701 / 160000000000000000000000000000
 ```
 
 The difference comes from the coordinates used to bound the residual. Applying the main elimination to the second integer expansion reproduces the table exactly. The [reference values](reference.json) pin both bounds and the digests. The [replay record](replay.txt) gives the commands, source digests and final lines of the checks.
 
 ```text
-db1a8d6e6ccd2212372bc28cce32b1e11c4cc5ddf2a32b5a1508d6fc5568cb1a  variational.json.gz
-69bb3da3e2dc04fb0ddbb882c4bb97f4b64940ee5852f5493998a32567c5a808  signed coefficients
+a3732160d3f8fa6017499caba5b90ab5c046cc9108e8339e4396de67d8b83343  variational.json.gz
+1167e3d40194d99f5d402150f0912b209c678d85ae2c61a5911eb2c09923e2f0  signed coefficients
 ```
 
 ## Replay the interval receipt
@@ -43,15 +57,15 @@ Run the following from the parent problem directory. The comparison script uses 
 ```sh
 python3 -IB checks/test_interval.py
 python3 -IB checks/interval.py --json \
-  --threshold 0.5748 --threshold 23/40 \
-  --threshold 0.5749500014697400826842006797 --threshold 0.5749 \
+  --threshold 0.5748 --threshold 23/40 --threshold 0.57485 \
+  --threshold 0.57489967820815510037988332663125 --threshold 0.5749 \
   --threshold 0.574815156205630467889643452329762920101257 \
   --threshold 0.574815156205630467889643452329762920101262 \
   > replay.json
 diff -u checks/interval-example.json replay.json
 ```
 
-A single primary run on an Apple silicon Mac with CPython 3.14 used 438 CPU seconds and 1,771 MiB peak resident memory for the six questions above, including the fixed-vector check. Wall time depends on load. Run without `-O` because the lower-bound checks use assertions.
+The comparison script checks seven thresholds in one expansion. The full checks require several gigabytes of memory. Run without `-O` because the lower-bound checks use assertions.
 
 For a rational threshold $x$ with $9\le16x\le10$, substitution into $p(t)=t^3-14t^2+47t-26$ is exact. The derivative is positive at 9 and increasing thereafter. Thus $p(16x)<0$ certifies $x<\tau/16$. The upper comparisons use the rational certificate directly. Subtracting the **upper** end of the open cubic enclosure gives the lower endpoint for the gap. The decimal display rounds the two ends outwards.
 

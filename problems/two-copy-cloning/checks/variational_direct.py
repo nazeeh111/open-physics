@@ -7,6 +7,7 @@ comparison also uses the original elimination rule on the independent
 integer ledger. Run with Python 3.10+ and Clang++ on a 64-bit system.
 """
 
+import argparse
 import gzip
 import json
 from collections import Counter, defaultdict
@@ -124,25 +125,62 @@ def rotations(k):
             yield {l: v for l, v in row.items() if v}
 
 
-def finish(c, lines):
+def python_rows(tags, pos, indices):
+    for i in indices:
+        for rel in rotations(tags[i]):
+            if rel and all(l in pos for l in rel):
+                yield i, {pos[l]: v for l, v in rel.items()}
+
+
+def finite_rows(tags, pos, use_python):
+    if use_python:
+        yield from python_rows(tags, pos, range(len(tags)))
+        return
+    # The C++ program is a row generator only. Elimination is exact in Python.
+    with TemporaryDirectory(dir=HERE, ignore_cleanup_errors=True) as temp:
+        table, rows, program = [Path(temp) / x for x in ("tags", "relations", "rotate")]
+        run(["clang++", "-O3", "-std=c++17", "-ftrapv", str(HERE / "rotations.cpp"),
+             "-o", str(program)], check=True)
+        with table.open("w") as f:
+            print(len(tags), file=f)
+            for x, y, a, b in tags:
+                print(x, y, len(a), len(b), *a, *b, file=f)
+        with table.open("rb") as f, rows.open("wb") as g:
+            run([str(program)], stdin=f, stdout=g, check=True)
+        # Check a deterministic sample against the separate expansion.
+        sample = {i * (len(tags)-1) // 511 for i in range(512)}
+        observed = []
+        with rows.open() as f:
+            for line in f:
+                i, *v = map(int, line.split())
+                assert 0 <= i < len(tags) and v and len(v) % 2 == 0
+                row = dict(zip(v[::2], v[1::2], strict=True))
+                assert 2*len(row) == len(v) and all(0 <= j < len(tags) for j in row)
+                assert all(row.values())
+                if i in sample:
+                    observed.append((i, row.copy()))
+                yield i, row
+        assert observed == list(python_rows(tags, pos, sorted(sample)))
+        print("finite rotations checked against Python at", len(sample), "labels")
+
+
+def finish(c, lines, use_python=False):
     tags = list(map(unpack, c["labels"]))
     pos = {t: i for i, t in enumerate(tags)}
+    assert len(pos) == len(tags)
     el = {}
-    for k in tags:
-        for rel in rotations(k):
-            if any(l not in pos for l in rel):
-                continue
-            row = {pos[l]: Fraction(v) for l, v in rel.items()}
-            while row:
-                r = max(row)
-                v = row.pop(r)
-                if r not in el:
-                    el[r] = {i: -u / v for i, u in row.items()}
-                    break
-                for i, u in el[r].items():
-                    row[i] = row.get(i, 0) + v * u
-                    if not row[i]:
-                        del row[i]
+    for _, row in finite_rows(tags, pos, use_python):
+        while row:
+            r = max(row)
+            v = row.pop(r)
+            if r not in el:
+                el[r] = {i: (-u//v if type(u) is type(v) is int and u % v == 0
+                             else Fraction(-u, v)) for i, u in row.items()}
+                break
+            for i, u in el[r].items():
+                row[i] = row.get(i, 0) + v*u
+                if not row[i]:
+                    del row[i]
     print("pi/4 rank", len(el))
     z = [int(v) for v in lines]
     assert len(z) == len(pos)
@@ -153,7 +191,9 @@ def finish(c, lines):
     a, b = [z[pos[i, i, (), ()]] for i in [0, 1]]
     rem = sum(map(abs, z)) - abs(a) - abs(b)
     print("direct certificate", a, b, rem)
-    M = Fraction(max(a, b) + rem, 8 * c["scale"] ** 2)
+    assert a <= b and rem >= 0
+    mass = Fraction(9, 32)
+    M = (Fraction(a, 2) + mass*(b-a+rem)) / (4*c["scale"]**2)
     print("finite-rotation upper", M)
     return M
 
@@ -390,7 +430,8 @@ def count(c, lines):
     rank = primary["eliminate"](out, tags)
     a, b = (out.pop((i, i, (), ())) for i in range(2))
     remainder = sum(map(abs, out.values()))
-    bound = Fraction(max(a, b) + remainder, 8 * c["scale"] ** 2)
+    assert a <= b and remainder >= 0
+    bound = (Fraction(7, 32)*a + Fraction(9, 32)*(b+remainder)) / (4*c["scale"]**2)
     print("paper order", rank, a, b, remainder, bound)
     return bound
 
@@ -400,6 +441,10 @@ CERT = HERE.parent / "certificate"
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--python-rotations", action="store_true",
+                        help="generate every finite rotation in Python (slower)")
+    args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Please run without -O")
     for x, y in product(range(16), repeat=2):
@@ -440,10 +485,13 @@ def main():
             raw = run([str(program)], stdin=f, stdout=-1, check=True).stdout
     print("physical ledger", sha256(raw).hexdigest())
     assert sha256(raw).hexdigest() == ref["ledger"]
-    upper = finish(c, raw.splitlines())
+    entries = raw.splitlines()
+    assert len(entries) == len(c["labels"])
+    print("ledger size", len(entries), "nonzero", sum(bool(int(t)) for t in entries))
+    upper = finish(c, entries, args.python_rotations)
     assert 4 * upper < Fraction(23013, 10000)
     assert str(upper) == ref["finite_rotation_upper"]
-    exact = count(c, raw.splitlines())
+    exact = count(c, entries)
     assert str(exact) == ref["upper"]
     assert 4 * exact < Fraction(23013, 10000)
     print("Independent expansion and both rational eliminations verified.")

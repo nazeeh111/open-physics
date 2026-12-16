@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 206 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 210 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -96,6 +96,7 @@ Both comparison theorems depend only on the standard axioms listed above. The or
 | [Translations](Cloning/Translations.lean) | The quadratic-form estimate from a positive row certificate and the lower threshold on commutation errors |
 | [Prices](Cloning/Prices.lean) | The exact witness margins, monotonicity comparison, $1/69$ distance bound from the trace estimates and the scalar transfer to the array score |
 | [BellLift](Cloning/BellLift.lean) | Transpose, contraction, squared coefficient and sign identities for the four real Pauli labels and the two endpoints |
+| [BranchMass](Cloning/BranchMass.lean) | The two bounds on the relative endpoint and mixed masses in a high eigenspace of the sum of the four tests |
 | [Variational](Cloning/Variational.lean) | A scalar limiting sign lemma, the self-contained bound using the input cost, the residual inequality at the printed integers and strict comparisons |
 | [Grouped](Cloning/Grouped.lean) | The norm estimate for projected inputs grouped by source, assuming the row norms are bounded by the corresponding source norms |
 | [Schmidt](Cloning/Schmidt.lean) | The weighted norm and Gram entry bounds, reshuffling of two factorizations, the two slice tests, the transposed quadratic form, the pairwise ratio inequality and the strict numerical margins |
@@ -110,6 +111,8 @@ The matrix game uses complex amplitudes. Some auxiliary estimates are over real 
 The [Python verifier](../certificate/verify.py) checks the group-algebra expansion with exact arithmetic. Lean takes that expansion as a hypothesis and verifies its numerical consequence.
 
 For [block permutations](../paper/blocks.pdf), the construction of the pairings, the local spectral bound and the stationarity calculation are external. The [finite checker](../checks/blocks.py) works over the cubic field. For [Clifford responses](../paper/clifford.pdf), the rank and compression arguments, derivation of the translation matrices and perturbation construction are in the paper. The [table enumeration](../checks/translations.cpp) is separate.
+
+The theorem `Triangle.gameMass` works for actual qubit acceptance projections. If a density matrix is supported on the eigenspace with eigenvalue $k$ and $4(k-1)\ge5197/1000$, write $x$ for the sum of the endpoint acceptance probabilities and $y$ for the sum on mixed questions. It gives $7(x+y)\le16x$ and $x\le y$. In the paper, the adjoint map converts this to bounds on the squared branch norms, and averaging and passage to the limit give $a_0\ge7/32$ and $a_1\ge a_0$. The Lean theorem `Variational.weighted` uses those mass hypotheses and the moment cap to obtain the improved coefficient bound.
 
 For [the variational improvement](../paper/variational.pdf), Lean checks the grouped norm estimate at each finite stage from row contraction and normalization. The limiting inequality, the application of that estimate to the limiting data and the coefficient identity are hypotheses of the numerical implication. The two executable expansions check the identity with exact arithmetic. The theorem `gapReceipt` checks both strict rational bounds on the gap between the two numbers in the receipt.
 

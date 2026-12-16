@@ -10,7 +10,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import lru_cache, reduce
 from itertools import product, permutations
-from operator import xor
+from operator import mul, xor
 from pathlib import Path
 import gzip
 import json
@@ -22,7 +22,9 @@ SWAP = (0, 2, 1, 3)
 ALLOWED = ((15, 12, 3, 0), (0, 3, 12, 15))
 # Rows and columns indexed by I,X,Y,Z. Entry h gives P_i P_j = i^h P_(i xor j).
 PHASE = ((0, 0, 0, 0), (0, 0, 1, 3), (0, 3, 0, 1), (0, 1, 3, 0))
-CACHE = lru_cache(maxsize=None)
+# The extended certificate can generate millions of distinct word pairs.
+# Eviction only causes the same integer expression to be evaluated again.
+CACHE = lru_cache(maxsize=65536)
 
 
 def check(test, label):
@@ -98,7 +100,7 @@ def axes(a, b):
     return word(a), word(b)
 
 
-@CACHE
+@lru_cache(maxsize=262144)
 def orbit(x, y, a, b):
     flip = sign(charge(a), charge(b))
     opts = []
@@ -131,7 +133,7 @@ def moment(x, y, a, b):
     return tag, s*t
 
 
-@CACHE
+@lru_cache(maxsize=8192)
 def entry(left, right):
     x, a, b = left
     y, c, d = right
@@ -179,9 +181,11 @@ def squares(out, block):
     for a in matrix:
         check(len(a) == rank and all(type(n) is int for n in a), "Gram factor row")
     for i, (u, i1, i2) in enumerate(rows):
+        if len(rows) > 1000 and i % 128 == 0:
+            print("square rows", i, "of", len(rows), flush=True)
         for j in range(i+1):
             v, j1, j2 = rows[j]
-            d = sum(a*b for a, b in zip(matrix[i], matrix[j]))
+            d = sum(map(mul, matrix[i], matrix[j]))
             if d == 0:
                 continue
             d *= 4 if i == j else 8
