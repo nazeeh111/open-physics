@@ -1,6 +1,6 @@
 # Source and statement audit
 
-The target is [Jaffe and Witten, pp. 6–7](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6) for every compact simple gauge group. The [Clay status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) was rechecked on 14 December 2026. These notes record the scope of the sources inspected. They do not certify that every manuscript or revision worldwide has been located.
+The target is [Jaffe and Witten, pp. 6–7](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6) for every compact simple gauge group. The [Clay status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) was rechecked on 16 December 2026. These notes record the scope of the sources inspected. They do not certify that every manuscript or revision worldwide has been located.
 
 ## Construction used as an external input
 
@@ -46,3 +46,13 @@ The [Clay register](https://www.claymath.org/millennium/yang-mills-the-maths-gap
 * The [four-author cube criterion, version 7](https://hexagonmath.org/pdf/2610.00341v7#page=1), separates a strong-coupling result from the additional estimate needed on a physical cube. That estimate remains a condition in this version. The first page of [version 5](https://hexagonmath.org/pdf/2610.00341v5#page=1) also states the limitation. The separate six-author proposal is discussed in [the physics audit](physics-scope.md).
 
 Our new tests on paired Wilson slices retain the common extraction, projected physical comparison, convergence to the specified character, the dense family of words and the vacuum assumptions. The exact limits required are given in [Section 6 of the spatial gradient paper](../paper/spatial-dirichlet.pdf). The local Lean modules cover selected algebraic implications. No proof of a positive energy margin on the calibrated trajectory is reported.
+
+## Further checks on 16 December 2026
+
+The [official problem, p. 6](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6) requires a nontrivial theory in four dimensions, the specified strength of axioms and a finite positive lower threshold. The [problem register](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) continues to list it as unsolved. The [November assessment](https://www.kitp.ucsb.edu/sites/default/files/4th-Statement-About-Quantum-YangMills-Theory_Nov-25.pdf) and [review target](https://github.com/yang-mills-group/submissions/blob/923ac56b962c3981c9068f0b47ef47eb6ae3e9d7/reviews/openai-20261104/README.md) concern the construction and the specified checks of the formulation. They do not establish the desired mass threshold. The two source repositories were checked again at the revisions cited above.
+
+* [Kai Xu, The Chiral Ring and the Mass Gap in Four-Dimensional Super Yang–Mills Theory](https://arxiv.org/abs/2612.20720) treats a supersymmetric theory and assumes particular operator identities and short-distance bounds. Those fields and identities are absent from the pure bosonic claim. This is a scope check of the abstract.
+* [Hao Shen, Anisotropic lattice Yang–Mills](https://arxiv.org/abs/2611.39042) treats regimes in which specified plaquette couplings remain small. A lattice estimate uniform in other couplings does not establish the isotropic physical limit. The separate [tensor renormalization group paper](https://arxiv.org/abs/2612.06189) describes a research program.
+* [Modular Closure of Yang–Mills Dynamics, p. 1](https://www.qeios.com/read/8H7J9Y.3/pdf#page=1) explicitly limits its scales to a conditional framework. [Yamagishi, third edition, pp. 1 and 7](https://yamagishi.sakuraweb.com/yoi/5/v1/yamagishi_yoi5_v1_en.pdf#page=1) disclaims a mathematical proof. Neither is used as an existence or a gap theorem.
+
+The current review of the [energy-density comparison](../ward-gap-review.md) is tied to its named version. The corrected abstract removes an assertion about the Wilson application that was outside the independent review. A nonzero bounded positive-energy vector follows from a nonzero vacuum complement and simplicity at zero. Applying that reasoning to an external construction requires identification of the same nontrivial phase, its physical time generator and its vacuum.

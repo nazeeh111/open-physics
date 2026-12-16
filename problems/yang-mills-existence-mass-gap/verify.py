@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recheck the private Yang--Mills release. Standard library only.
+"""Recheck the Yang--Mills research package. Standard library only.
 
 Default checks use the local inventory and all top-level finite controls.
 --papers needs TeX Live; --lean needs the pinned project dependencies.

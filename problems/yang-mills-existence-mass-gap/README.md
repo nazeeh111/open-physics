@@ -42,6 +42,16 @@ $$
 
 Both sides are dimensionless. Every fixed separation is formed in the chosen limiting theory before the large-distance average. The earlier [flatness alternative](paper/sharp-boundary.pdf) and its [current estimates](paper/current-moments.pdf) are useful under their own hypotheses. With the geometric and operator assumptions of the curl theorem, a vanishing lower logarithmic average already excludes a gapless spectrum.
 
+## A test using spatial translations
+
+The [translation criterion](paper/nested-effects.pdf) dispenses with a separate geometric rotation law. It uses a local net, spatial uniqueness of the vacuum, bounded point forms with polynomial growth, local polar decompositions and the spatial translation law on a total family. It applies to the three spatial curls of the same momentum density. Put $\nu([0,s))=\sum_{i<j}\|\mathbf1_{[0,s)}(H)D_{ij}(0)\Omega\|^2$. For numerical $\delta,c>0$ in that paper, it suffices at a single physical energy $a>0$ to show
+
+$$
+a^{-10}\int \exp\!\big(-\delta(\log^+(E/a))^5\big)\,d\nu(E)<c .
+$$
+
+This would imply $m\ge a$. The finite upper edge still uses a nonzero vacuum complement. The last corollary gives a different test using only a window of long Euclidean times. Neither smallness estimate has been established on the calibrated trajectory. An [obstruction from free-field stress tensors](paper/stress-jets.pdf) shows why matching a fixed number of short-distance orders does not supply it.
+
 ## Thermal comparison without a phase probability
 
 On a spatial three-torus of physical side $P$ let $a_N$ be the spacing and $T$ the positive Wilson time transfer at the coupling calibrated on the original four-cube. Use the same transfer at both time lengths. Set
@@ -71,6 +81,17 @@ $$
 Lengths inside logarithms and the lower endpoint use a fixed length unit. Thus **$t^3\Psi(t)\to0$ on a set of positive upper logarithmic density would suffice**. The conclusion also follows from the stronger all-scale upper bound $o(t^{-3})$. Neither upper bound is proved for the calibrated trajectory. The [fixed-period comparison](paper/periodic-pressure.pdf) provides control at each fixed time under trajectory estimates. It does not give the needed decay.
 
 The hypotheses connect different Hilbert spaces. Check [spatial slab approximation](paper/axial-lifts.pdf), [thermal continuation](paper/thermal-continuation.pdf), [word matching](paper/phase-words.pdf), [phase continuity](paper/phase-continuity.pdf) and the common point fields and charges on the actual family used. The positive-column argument in Section 6 of the spatial reflection paper gives a direct bounded preparation under its stated assumptions. It needs convergence for fixed orders and the correct adjoints. The [nuclearity comparison](paper/thermal-nuclearity.pdf) gives a separate upper estimate on the local nuclear norm. A [residual entropy formula](paper/variational-entropy.pdf) involves a supremum over prepared laws, which need not equal the designated phase.
+
+## The coupling integral
+
+At fixed temporal lattice period $n$, let $p_n(b)$ be the thermodynamic log partition function per site with Wilson weight $\exp(-bS)$ and let $p_\infty$ be the bulk value. Put $A_n=-p_n'$ and $A_\infty=-p_\infty'$ almost everywhere. The [one-period test](paper/thermal-tuning.pdf) uses the exact identity
+
+$$
+U_n(\beta)=n^4(p_n(\beta)-p_\infty(\beta))
+          =n^4\int_0^\beta(A_\infty-A_n)(b)\,db .
+$$
+
+The integrand may have either sign. Under the one-scale pressure hypothesis, Proposition 2.5 gives a sufficient upper bound using a weighted integral with one $n$ for each mesh and time window. It preserves the actual extracted couplings, including sparse meshes. The comparison with the selected phase is still needed. The [rectangular examples](paper/thermal-rectangles.pdf) show that even a uniform error of order $h^4$ per lattice site, with $h$ the mesh, can lose a massless contribution at fixed physical volume. Their dynamics are those of free fermions.
 
 ## A quantitative upper bound on the thermal trace
 
@@ -175,11 +196,19 @@ $$
 
 Here $E_{\rm inv}$ is the first positive center-invariant energy. There are precisely $q$ levels, including the vacuum, below $\exp(-c S)$ for suitable fixed $c>0$. The integral $d_R$ is specified in the interface paper. As $R\to\infty$ it tends to $(2\pi^2/3)\sqrt{2/3}(q-1)/q$. [Ratios of splittings](paper/center-cycle.pdf) use additional crossing estimates. The [fixed-circle Hamiltonian result](paper/neutral-volume.pdf) uses continuous time and its own couplings.
 
+The [root formula](paper/center-root.pdf) extends the logarithmic comparison to every nontrivial compact connected semisimple group in a fixed faithful representation. The energy in character $\chi$ is governed by the least action of a central displacement detected by $\chi$. For trivial center the theorem gives a subexponential bound on this scale. There is no assertion of a strictly positive uniform edge in the center-invariant space.
+
 The distinction between a global center character and a local field is essential. A [winding observable](paper/center-levels.pdf) can detect charged levels. Center-invariant observables applied to the periodic ground state have zero component in those characters. A [compression to one disk](paper/center-pairing.pdf) compares many levels and resolves a contribution from the variance of phase means. Identifying the designated four-dimensional phase requires more.
 
 The [pressure upper bound](paper/holonomy-pressure.pdf) and [lower comparison](paper/cold-bridges.pdf) recover the leading free thermal coefficient in a growing short-period regime. On the logarithmically tuned trajectory with spacing $a$, the above range forces $aR\to0$. A fixed physical inverse temperature instead needs $R$ of order $1/a$, with large physical times taken after cutoff removal. In addition, physical energies require division by $a$. Neither the lower bound for $E_{\rm inv}$ nor the comparison of the small energies supplies the uniform physical interval required here.
 
 The [harmonic extension](paper/harmonic-transfer.pdf) reduces the logarithmic error in comparison to the ground projection to $C H^3\beta^{-1}\log^9\beta$ on the cube for $H\ge C\beta^{42}$ and time lengths at least $C\beta^{39}$. The error is still extensive. The [local Maxwell estimate](paper/coulomb-score.pdf) concerns smooth probes in boxes on scales that also shrink in physical units.
+
+## Local tests and charged states
+
+For large dyadic $L$, $\beta\ge L^{480}$, spatial periods at least $16L^{10}$ and $1\le r\le cL$, [the local projection estimate](paper/local-compression.pdf) gives the optimal order $(r/L)^4$ for the norm below energy $1/L$ of a centered unit-variance observable in a cube of side $r$ acting on the ground state. This holds for compact connected semisimple groups. It includes arbitrary square-integrable tests and is uniform in the larger spatial volume. Along logarithmic tuning $hL$ tends to zero, so these cubes cannot replace a dense family with support of fixed physical size.
+
+A [separate graph Hamiltonian](paper/charged-stars.pdf) with a compact link and a noncompact adjoint variable has an energy cost uniform in the strength of the magnetic potential per charged vertex incident to a non-loop edge. Even at unit velocity this cost is extensive. Physical singlets carry no local gauge charge. This estimate gives no increment above the scalar bottom for those states.
 
 ## Observation estimates for the pressure
 
