@@ -1,5 +1,11 @@
 # P12 · Yang–Mills existence and mass gap
 
+> **Status for citation (2026-12-16, conditional comparison theorem, paper/ward-gap.pdf).** Under explicit Euclidean slab, spectrum and translation Ward hypotheses, including a unique vacuum, this unrefereed preprint proves the conditional comparison 0 ≤ m ≤ M ≤ 2m < ∞. Here m is the full vacuum gap and M is the lower edge of the energy-density spectral measure, so a gap in the energy-density channel would give a full vacuum gap of at least half its size. The assumptions are satisfied by a free massive scalar, which attains M = 2m, so the factor 2 is sharp. We have moderate confidence in the theorem. Lean 4 checks supporting lemmas only: the two endpoints of the argument, while the field-theoretic middle is paper-only. The preprint does not prove that any interacting four-dimensional theory, including Yang–Mills, satisfies the hypotheses. Whether the lower edge is strictly positive remains open.
+>
+> Pinned commit: [`7b1196e`](https://github.com/nazeeh111/open-physics/tree/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/yang-mills-existence-mass-gap) · Paper: [ward-gap.pdf](paper/ward-gap.pdf) (blob `d9a48c5`) · [Lean scope](lean/README.md) · [Independent checks](review.md) · [How to cite](#cite)
+>
+> Scope: this statement covers only [paper/ward-gap.pdf](paper/ward-gap.pdf). The other manuscripts in this folder have not been independently reviewed.
+
 **Open, checked December 12, 2026 UTC.** Clay asks for a nontrivial four-dimensional continuum theory and a finite positive physical mass threshold for every compact simple gauge group. The results here test specific routes from lattice models. [Clay status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) · [Jaffe and Witten, §§3–4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
 
 ## From the energy density to the full vacuum gap
@@ -18,15 +24,21 @@ For the assessed October construction the leading trace law supplies a finite-en
 
 ## Selecting a phase and testing the thermal trace
 
+*Status: not independently reviewed.*
+
 A marker confined to an arbitrarily small fixed positive-time box can approximate a prescribed character phase on any finite list of separated tests. At a character of probability zero, normalized preparations approximating all its correlations converge weakly to zero. One cannot keep their entire complexity bounded. In a solvable comparison the optimal ratio of polynomial degree to observation time is $1/4$, compared with $1/2$ for a single power. [Article](paper/marker-cost.pdf) · [TeX](paper/marker-cost.tex) · [Source package](paper/arxiv/marker-cost.tar.gz)
 
 For a rectangular torus write $Z(L)$ for the heat trace at temporal length $L$, holding spatial volume, mesh and couplings fixed. If $Z(L-h)Z(L+h)/Z(L)^2-1$ decays at rate $m>0$ along the common extraction for a fixed physical shift $h$, an upward-transition bound excludes $(0,m)$ for a dense matched family with subexponential fourth moments. A shifted temporal seam gives a second test. Those exponential estimates are open. [Article](paper/thermal-curvature.pdf) · [TeX](paper/thermal-curvature.tex) · [Source package](paper/arxiv/thermal-curvature.tar.gz)
 
 ## A Wilson model with area bounds and no neutral gap
 
+*Status: not independently reviewed.*
+
 In a spatially inhomogeneous SU(2) Wilson model at fixed spacing, every temporal rectangle has two-sided exponential area bounds. In the same vacuum the ground is simple and positive neutral energies accumulate at zero. The temporal coupling is fixed, and the spatial couplings are strictly positive with a finite upper bound and infimum zero. The construction uses open tubes and a summable perturbation. It separates a static-source test from the neutral mass question and leaves the homogeneous trajectory open. [Article](paper/neutral-spectrum.pdf) · [TeX](paper/neutral-spectrum.tex) · [Source package](paper/arxiv/neutral-spectrum.tar.gz)
 
 ## An interacting continuous-time gap at fixed spatial spacing
+
+*Status: author claim, not independently reviewed.*
 
 For Wilson theory on three spatial lattice directions, a block of temporal steps mixes a single group link. A two-copy expansion bounds the probability that spatial plaquette interactions transmit dependence across those blocks. The resulting lower bound concerns the physical transfer operator and is uniform in spatial volume. It applies to every fixed compact connected simple gauge group with a faithful unitary action, for sufficiently small product of the spatial and temporal inverse couplings. Strong-coupling gaps and weak-interaction stability are established results. This paper gives a direct finite-step bound, constants, and its continuous-time limit. [Paper](paper/slab-transfer.pdf) · [LaTeX](paper/slab-transfer.tex)
 
@@ -36,6 +48,8 @@ On the weak-coupling side, an exact exchange of raw link values between two inde
 
 ## The selected phase from periodic Wilson correlations
 
+*Status: not independently reviewed.*
+
 The reflected correlation of a local word minus its translate by a fixed physical time τ is the second difference C(t) − 2C(t+τ) + C(t+2τ). It is nonnegative on a periodic Wilson lattice. In the continuum its energy measure is the original measure times (1−exp(−τE))². This cancels the vacuum and retains the support at every positive energy.
 
 For a countable determining family, take the first j difference correlators and sum them with geometric weights, normalizing each by one plus its value at a fixed separated anchor. Exponential decay of this single sum at one growing **physical** separation per regulator would supply a full Hamiltonian gap. Log-convexity interpolates back to fixed separations before taking the continuum large-time limit. An adaptive converse holds for a diagonal of regulators approximating the same gapped hierarchy. Polynomials in the specified phase observables can be realized by inserting local words with long Euclidean time buffers. This gives an exact, non-effective rate formula for the designated phase, even when that phase has zero probability in the periodic mixture. The rate may be zero. The exponential Wilson bound remains unproved. [Manuscript](paper/phase-threshold.pdf) · [LaTeX](paper/phase-threshold.tex) · [Lean scope](lean/README.md)
@@ -43,6 +57,8 @@ For a countable determining family, take the first j difference correlators and 
 Twelve new Wilson chains measured physical time-slice correlations. At β=2.4 on the periodic 6⁴ lattice the measured normalized second difference using lags 1, 2 and 3 was 0.10037 ± 0.00668. This finite-box check uses a one-step displacement and one smeared spatial plaquette probe. [Data and analysis](sweep_test/physical/)
 
 ## A full-spectrum test in one momentum band
+
+*Status: not independently reviewed.*
 
 For a bosonic relativistic vacuum theory of the stated kind, let m be the full positive-energy threshold. In any open spatial momentum annulus with inner radius p₋>0, the energy infimum among states invariant under the 24 proper cubic rotations equals √(p₋²+m²). A common lower bound c>p₋ in one such sector would therefore prove a full gap of at least √(c²−p₋²). Cubic averages of **all local field words** enter this test. The 24 translated averages of any one word retain its energy support in the continuum, with no uniform lower bound on their spectral weights. A periodic finite-volume rest state can evade these detectors. [Paper PDF](paper/cubic-gap.pdf) · [LaTeX source](paper/cubic-gap.tex)
 
@@ -58,11 +74,15 @@ A snapshot after the even-time updates gives a bound in the opposite direction. 
 
 ## Invariant mass in the continuum stress trace
 
+*Status: not independently reviewed.*
+
 Taking the assessed October construction’s positive-metric Wightman realization and its separated stress-trace asymptotic as inputs, the trace spectral measure has cumulative weight asymptotic to dim(𝔤) S³/(48π² log² S), with S denoting squared invariant mass in the stated convention. Thus this same selected phase has actual timelike spectral weight in every sufficiently high fixed-ratio window. At low mass, stress conservation and positivity exclude a massless trace pole and force integrability of s⁻² against the trace measure near zero. After removing a possible zero-four-momentum constant, the separated trace correlation is o(r⁻⁶) at infinity. A positive continuous spectrum can still accumulate at zero. [Paper](paper/trace-spectrum.pdf) · [LaTeX](paper/trace-spectrum.tex)
 
 The paper constructs gapped and gapless conserved-tensor comparisons with matching ultraviolet coefficient and static response. They test the scalar deduction and do not furnish Wilson gauge theories. Run `python3 trace_spectrum_check.py` to check the normalization and tower formulas. The all-order radial moment criterion isolates an infrared estimate that is still missing even in this channel. [Finite-energy and spectral checks](lean/README.md) · [Conditional full-space criterion using reflected boxes](reflected-boxes.md)
 
 ## Weak-coupling action variance and the full white-noise limit
+
+*Status: not independently reviewed.*
 
 The total Wilson defect S on a periodic SU(2) four-torus has normalized variance h = β² Var(S)/V with joint weak-coupling, large-volume limit inferior at least **9/2**. For fixed p>1 and V≥p log B, h tends to 9/2 in normalized logarithmic probability on [B,Bᵖ] as B increases. Polynomial functions of the covariant Wilson Hessian define the local currents proving the lower bound. An integrated partition-function estimate supplies the upper comparison. [Ward paper](paper/ward-action.pdf) · [Standalone LaTeX](paper/ward-action.tex)
 
@@ -71,6 +91,8 @@ On dyadic unit-torus sequences with h→9/2 and log β≤V, the **full** centere
 Run `python3 ward_trace_check.py` to reproduce the flat-Hessian Fourier check and `tectonic ward-action.tex` in the paper directory to build the manuscript. The numerical trace test evaluates the finite-volume flat symbol; the interacting estimates use the analytic proof.
 
 ## Positive-time correlation test · December 3
+
+*Status: not independently reviewed.*
 
 On the same finite-volume coupling sets as the block-variance theorem, the normalized connected correlation between linear action measurements on two layers is at most C/(n+1) at cyclic separation n≥1. This estimate is uniform over both spatial weight profiles. It follows from site reflection positivity, discrete convexity in time and the uniform susceptibility bound. The separated covariance is identical after the conditional noise removal at block width two. A periodic Gaussian example attains this algebraic order under the same covariance constraints. The paper also gives positive spectral measures with the same susceptibility and any prescribed finite order of matching Taylor data but different lower spectral edges. This shows why these inputs alone cannot establish a physical mass threshold. [Positive-time argument and spectral diagnostic](paper/sweep-spectrum.pdf) · [Exact rational control](spectral_control.py)
 
@@ -86,6 +108,8 @@ Run `python3 bin_check.py`, `python3 pivot_moments.py`, `python3 sweep_check.py`
 
 ## Physical-time blocks and isotropic thin graphs
 
+*Status: not independently reviewed.*
+
 The follow-up paper proves that the conditional joint density of transports on a coarse graph approaches product Haar measure. It gives an explicit consequence for reconstruction. On dyadic refinements with temporal and spatial spacing a and Wilson coupling b satisfying a(1+b)→0, bounded cylinder functions of fixed dyadic coordinate graphs strictly in positive time have a rank-one limiting reflection inner product. Their centered states have zero norm. Reconstructing the nontrivial theory requires additional observables such as renormalized local fields. [Paper PDF](paper/thin-graph-laws.pdf) · [Standalone LaTeX](paper/thin-graph-laws.tex)
 
 A positive mechanism would bound the physical-time transfer on a dense family. At a fixed time separation τ, suppose distinct cells become independent once their wall histories are fixed, conditional correlations within cells have norm at most q<1, and observing the walls leaves at least a fraction δ>0 of every physical slice observable’s variance. Then the transfer norm on centered states is at most 1−δ(1−q). The paper also reduces both inputs to a single weighted two-replica variance inequality, permitting the conditional contraction to depend on the observed walls. The Gaussian calculation gives upper and lower bounds of order μR on the optimal residual fraction for small mass μ times physical cell size R. The bulk low-energy mode can survive even when correlations inside each conditioned cell decay rapidly. For Wilson fields the general lower bound proved here deteriorates as exp(−36bL³). The open-time Wilson cell norm at j steps is bounded above by (1−exp(−12b(ℓ+1)³))^j for cells of ℓ fine steps on a side. Both estimates degenerate when the mesh shrinks at fixed physical cell size. If the estimates can be transferred to an already constructed nontrivial theory, existence of a finite-energy vector then follows from the spectral projections of its self-adjoint Hamiltonian: their union over bounded energy intervals is dense. Proving the uniform lower threshold for that same theory remains open. [Derivation and hypotheses](wall-variance.md)
@@ -95,6 +119,8 @@ An independent SU(2) calculation gives a weak-coupling transfer ratio of (3−�
 Run `python3 check_paths.py`, `python3 wall_check.py`, and `python3 tube_check.py` for the graph, Gaussian and SU(2) checks. All three use the Python standard library. The paper builds with `tectonic thin-graph-laws.tex` from the paper directory.
 
 ## What the lattice comparison establishes
+
+*Status: not independently reviewed.*
 
 A partial gauge transformation at one corner of a loop gives a uniform bound on its holonomy law in terms of Haar measure when mixed plaquette couplings are bounded. The two paired couplings may grow arbitrarily. On an isotropic periodic Wilson lattice the elementary plaquette law instead concentrates at the identity at weak bare coupling. The total variation distance between these laws tends to one. This comparison even allows the anisotropic loop to be a growing simple mixed rectangle. It concerns bare loop variables. Renormalized observables could have different limiting behavior. For a fixed compact connected Lie group and faithful finite-dimensional unitary representation, separation holds even for mixed couplings bounded by b=o(β) when the isotropic reference volume is at least c log β sites. On every periodic side length at least three, b=o(β/(1+log β)) suffices. For k mixed corners separated by graph distance at least three, the distance of the loop law to Haar is bounded above by (1−exp(−32b))^k. The paper uses normalized Wilson defects. [Paper PDF](paper/mixed-loop-laws.pdf) · [LaTeX source](paper/mixed-loop-laws.tex).
 
@@ -113,6 +139,8 @@ Two orientations with one shared direction have differing residues in the unique
 The cell computation uses periodic *abelian linearized* curvatures. The probability assertion uses free boundaries and a compact gauge group. Periodic quantum sheets have global constraints. The vanishing coefficients leave uncontrolled modes, so the cell minimum supplies neither continuum compactness nor interacting quantum correlations. In particular, increasing B does not create a connected correlation between distinct selected plaquette traces in a free box. A candidate extension would have to couple the sheets and prove what survives at finite physical separation.
 
 ## From lattice decay to physical time
+
+*Status: not independently reviewed.*
 
 Shen proves uniform exponential decay of the connected elementary plaquette correlations in lattice distance for SU(N), allowing arbitrary finite paired inverse couplings and requiring small mixed ones. The four-dimensional bound has a decay exponent independent of those couplings. [Shen, Theorem 1.2](https://arxiv.org/pdf/2611.39042).
 
@@ -143,3 +171,16 @@ Run `python3 check_cells.py` from this directory. It checks all 486 plaquette po
 The checker also builds the triangular plaquette coordinates used in the manuscript on tori of sides 3 through 6. For each new link it checks that all three other edges have already been assigned. The proof covers every integer side at least three. To rebuild the paper, run `tectonic mixed-loop-laws.tex` in [paper](paper/). The checked PDF and the standalone source are both included.
 
 A [directional time-slice bound](time-slice.md) extends the physical-time diagnostic to arbitrary bounded spatial cylinder observables in Shen's semi-strong window. Tracking time-oriented marked plaquettes bounds the transfer spectral support in that sector independently of the observable's normalization.
+
+## Cite
+
+```bibtex
+@misc{AbdulHadi2026MillsWardGap,
+  author       = {Nazeeh Abdul-Hadi},
+  title        = {From the energy density to the full vacuum gap},
+  year         = {2026},
+  howpublished = {Unrefereed preprint, GitHub repository nazeeh111/open-physics, commit 7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27},
+  url          = {https://github.com/nazeeh111/open-physics/tree/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/yang-mills-existence-mass-gap},
+  note         = {Software Heritage: swh:1:dir:581e2a6beac2d94f751b1d181400630d9cb8eca2;origin=https://github.com/nazeeh111/open-physics;anchor=swh:1:rev:7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27;path=/problems/yang-mills-existence-mass-gap/}
+}
+```
