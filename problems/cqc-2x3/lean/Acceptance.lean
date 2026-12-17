@@ -281,3 +281,34 @@ example (p : Fin 3 → ℝ) (hp : ∀ i, 0 ≤ p i) (N : Fin 3 → Fin 3 → ℂ
 #print axioms CQC.Fisher.large_outcome_gain
 #print axioms CQC.Fisher.variance_nonneg
 #print axioms CQC.Fisher.zero_variance_iff
+
+#print axioms CQC.Tradeoff.logMean_sq
+#print axioms CQC.Tradeoff.logMean_simpson
+#print axioms CQC.Tradeoff.simpson
+#print axioms CQC.Tradeoff.from_forms
+#print axioms CQC.Tradeoff.split_bound
+#print axioms CQC.Tradeoff.bound
+#print axioms CQC.Tradeoff.weight_gt
+#print axioms CQC.Tradeoff.weight_boundary
+#print axioms CQC.Tradeoff.metric
+#print axioms CQC.Tradeoff.weight_one
+#print axioms CQC.Tradeoff.edge
+#print axioms CQC.Tradeoff.relative
+#print axioms CQC.Tradeoff.ratio
+#print axioms CQC.Jordan.mixed
+#print axioms CQC.Jordan.pair
+#print axioms CQC.Jordan.product_estimate
+#print axioms CQC.Jordan.norm_budget
+#print axioms CQC.Jordan.results
+
+example (v : Fin 3 → ℝ) (hv : ∀ i, -1 ≤ v i ∧ v i ≤ 1)
+    (L : Fin 3 → Fin 3 → ℂ) :
+    (∑ i, ∑ j, ((v i+v j)/2)^2*‖L i j‖^2) ≤
+       ∑ i, ∑ j, ‖(Real.sqrt (1+v i):ℂ)*L i j-
+          (Real.sqrt (1-v j):ℂ)*star (L j i)‖^2 :=
+  CQC.Jordan.product_estimate v hv L
+
+example {r q h c g : ℝ} (hc : CQC.Tradeoff.Comparison r q h)
+    (h0 : 3/4 ≤ c) (h1 : c < 1) (hg : h-r-(1-c)*q ≤ g) (hne : g < 0) :
+    q * (Real.sqrt 3 - Real.sqrt (2*(1-c)))^2 < r :=
+  CQC.Tradeoff.ratio hc h0 h1 hg hne

@@ -1,6 +1,6 @@
 # Lean 4 proofs for complementary correlations
 
-This is a partial formalization. The files prove entropy results from spectral and Born data and prove several scalar estimates used in the accompanying paper. The unrestricted mixed-state inequality on a qubit and a qutrit remains open.
+This is a partial formalization. The files prove entropy results from spectral and Born data and prove several scalar estimates used in the [main paper](../paper/complementary.pdf) and the [second paper](../paper/exclusion.pdf). The unrestricted mixed-state inequality on a qubit and a qutrit remains open.
 
 For the two additional modules on squared Hellinger distance and the relative entropy remainder, see [formal scope and reproduction](Roots.md).
 
@@ -14,7 +14,7 @@ lake build CQC
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command retrieves precompiled mathlib dependencies and is optional for a build from source. The last file imports the public library, elaborates downstream examples including the dimensions two and three, and reports the axioms of the listed theorems. The [recorded audit](axioms.txt) covers 98 declarations. The expected dependencies are contained in `propext`, `Classical.choice` and `Quot.sound`. There are no project axioms or admissions. The numerical search and the integer certificates in the article are separate from this build.
+The first command retrieves precompiled mathlib dependencies and is optional for a build from source. The last file imports the public library, elaborates downstream examples including the dimensions two and three, and reports the axioms of the listed theorems. The [recorded audit](axioms.txt) covers 116 declarations. The expected dependencies are contained in `propext`, `Classical.choice` and `Quot.sound`. There are no project axioms or admissions. The numerical search and the integer certificates in the article are separate from this build.
 
 ## Conventions
 
@@ -33,6 +33,9 @@ For the joint-state applications one supplies the bases of the joint state, its 
 | `Aligned` | The unit-coefficient loss estimate under nonnegative root pairings, and a bound in bits by the squared sum of absolute row determinants for a binary ensemble and binary measurement. |
 | `Phase`, `Cap` | The entropy increase under phase separation from squared Bloch lengths, with endpoints included, and the two-ray and conditional probability estimates for the compressed measurements. The identification with the physical Bloch vectors and the full certificate remain in the paper. |
 | `Grouping`, `Flag` | Grouping by equal posterior preserves classical mutual information, including empty columns. Two conditional means per qutrit table reduce the claim to two binary questions. The flag variance, positive-part penalty and determinant reduction are proved as scalar identities and inequalities. The underlying quantum estimates and the determinant sign certificates are outside the build. |
+| `Tradeoff` | The logarithmic mean estimate with zero eigenvalues and the weighted qutrit metric implication for positive weights. The covariance splitting inequalities in spectral coordinates are an explicit hypothesis. The rational Gram identities and their interpretation are in the second paper and its ancillary verifier. |
+| `Profile` | The relative excess and the necessary ratio test for a strict violation. The information comparison and the crossed estimate are hypotheses. The argument avoids division by an observed information. |
+| `Jordan` | An entrywise two-angle estimate and its finite matrix sum, including endpoints. Scalar deductions of the corrected entropy bounds from the norm comparisons, entropy and moment hypotheses of the second paper. The rational certificates and entropy estimates are separate. |
 | `Fisher`, `Bias` | The logarithmic mean deficit with zero eigenvalues, the skew trial inequality in spectral coordinates and a duality argument using basis readouts. The qutrit metric and gap implications use the stated quadratic certificate and, for the gap, the earlier crossed estimate with the scalar curvature input. The proofs include both penalties, 23/5 and 467/100, and the zero-variance criterion at unused outcomes. The polynomial identities and their matrix signs are checked separately in Python. |
 | `Pure`, `Binary`, `Record` | The pure-state bound from Schmidt data, the binary channel estimates and the result for a state classical on the qubit in any record basis. |
 | `Blocks`, `Unbiased` | Entropy comparisons for pinched data, including the CQC bound with a measured-basis diagonal marginal under the stated overlap conditions. |

@@ -16,6 +16,9 @@ import CQC.Flag
 import CQC.Fisher
 import CQC.Bias
 import CQC.PlaneSplit
+import CQC.Jordan
+import CQC.Profile
+import CQC.Tradeoff
 
 /-! Spectral and scalar lemmas used in the complementary-correlation estimates.
 The formal scope and remaining paper arguments are listed in README.md. -/
