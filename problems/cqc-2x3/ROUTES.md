@@ -27,6 +27,18 @@ q<\frac{r}{(\sqrt3-\sqrt{2(1-c_*)})^2},
 
 This must also hold with $r=I(Z:Q)$ and $q=I(Z:R)$. The multiplier is about $0.849424$. The bounds allow both crossed informations to be small. In Section 6, a sharp Jordan product estimate with skew information gives an additional test. Its entropy bound contains an additive qubit correction. Already on product states with two nonzero biases and zero unmeasured Pauli mean, the correction can exceed the lower bound. A proof still has to account for the simultaneous constraints on both tables.
 
+## The commutator term
+
+With $r,q$ as above, use nats, $\tau=\rho_B$, $x=\operatorname{Tr}\rho_A X$ and $D_X=\operatorname{Tr}_A((X\otimes\mathbf 1)\rho_{AB})$. Put $J_Q=I(A:Q)-I(Z:Q)-I(X:Q)$. For $|x|<1$, [Section 5 of the third paper](paper/roots.pdf) gives
+
+```math
+G\ \ge\ J_Q+\sup_{a,b\ge0,\ L(a,b)=1}(ar+bq)-r+
+  \frac{7}{48}\frac{\lVert[D_X,\tau]\rVert_2^2}{1-x^2},
+\quad L(a,b)=\frac{a+b+\sqrt{(a-b)^2+4ab/3}}2 .
+```
+
+Here $G=(\ln 2)G_2$ for the information gap $G_2$ in bits, and $\lVert\cdot\rVert_2$ is the Hilbert–Schmidt norm. Section 6 and its [interval calculation](checks/roots/example.py) exhibit a full-rank state where the last term changes the sign of this lower bound. For $3q\le r$ the supremum is exactly $r$. The commutator term may be too small to cover a negative $J_Q$. The two settings need to be controlled jointly to conclude the general sign by this method.
+
 ## Checks on stronger candidate arguments
 
 1. **Omitting the crossed data processing loss.** Section 7 gives a state of rank four on the span of two measured qutrit rays. Both direct crossed lower bounds lie between $-0.00001429$ and $-0.00001428$, even though $0.0011856<G<0.0011857$. Another measurement direction gives a positive lower bound. The two exact zero eigenvalues of the state are outside its specified support. The [rational verifier](checks/anc/obstruction.py) handles the four remaining eigenvalues through power sums.

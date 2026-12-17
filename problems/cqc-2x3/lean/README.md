@@ -2,6 +2,8 @@
 
 This is a partial formalization. The files prove entropy results from spectral and Born data and prove several scalar estimates used in the accompanying paper. The unrestricted mixed-state inequality on a qubit and a qutrit remains open.
 
+For the two additional modules on squared Hellinger distance and the relative entropy remainder, see [formal scope and reproduction](Roots.md).
+
 ## Reproduction
 
 Use Lean 4.19.0 with the checked-in manifest. It pins mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b`. In this directory, with elan available, run

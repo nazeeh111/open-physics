@@ -12,6 +12,8 @@ Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectiv
 
 [Sharp information exclusion for two qutrit bases (PDF)](paper/exclusion.pdf) · [TeX](paper/exclusion.tex) · [Bundled source and certificates](paper/arxiv/exclusion.tar.gz) · [Exact checks](checks/exclusion/README.md)
 
+[Hellinger distance and an entropy remainder for two qutrit measurements (PDF)](paper/roots.pdf) · [TeX](paper/roots.tex) · [Bundled source and certificates](paper/arxiv/roots.tar.gz) · [Exact checks](checks/roots/README.md) · [Lean 4](lean/Roots.md)
+
 ## What a single qutrit label can reveal
 
 In the second paper let $J$ label an ensemble of qutrit states and let $\chi$ be its Holevo information. For every pair of nonnegative weights,
@@ -31,6 +33,18 @@ I(Z:Q)+I(X:R)-I(A:B)
 ```
 
 Section 6 also gives a test using only the two matched tables and the qubit state. Let $x,y,z$ be the three qubit Pauli means and $r$ their Euclidean norm. Put $a=\mathbb{E}[\mathbb{E}(X\mid R)^2]$ and $b=\mathbb{E}[\mathbb{E}(Z\mid Q)^2]$, omitting empty columns. If $y=0$ and $81x^2z^2\le 2ab(1-r^2)$, the proposed zero bound holds.
+
+## Two distance bounds and a test using variances
+
+The third paper proves that the factor in the weighted information bound is also optimal for squared Hellinger distance and for squared angular distance between square roots. For relative entropy it gives an additional correction for noncommuting states. In the full-rank example in Section 6 the correction certifies a positive gap even though the bound without it is negative. Both matched tables in that example have three distinct conditional means.
+
+Here is another sufficient condition. Let $U$ and $V$ be the diagonal operators of the conditional means of **the same qubit observable** $X$ in the $R$ and $Q$ bases, respectively, minus the mean of $X$. Write $\tau=\rho_B$, $r_0=\operatorname{Tr}\tau U^2$ and $q_0=\operatorname{Tr}\tau V^2$. Use zero on empty outcomes. For $W=U,V$ put $\mathcal I(W)=\tfrac12\lVert[\sqrt\tau,W]\rVert_2^2$ with the Hilbert–Schmidt norm. If
+
+```math
+r_0\le2q_0,\qquad \mathcal I(U)\le r_0/200,\qquad \mathcal I(V)\le q_0/200,
+```
+
+then $I(A:B)-I(Z:Q)-I(X:R)\ge q_0/(250\ln 2)$ bits, including singular states. One may also exchange the settings.
 
 ## Cases with a proof of the zero bound in the first paper
 
@@ -68,4 +82,6 @@ Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed the argumen
 
 For the first paper, independent Codex sessions checked the supporting planes, quantitative bounds, obstruction, plane analysis, two-product and two-event arguments, local stability, measurement remainder, trace and binary reductions, and uniform and biased qutrit readouts. Those checks contributed the equality argument for three outcomes, the tangent certificate method, the rotated sign estimate, the sharp weight calculation and the trine reduction for a missing outcome.
 
-The Jordan product question with skew information and an initial polynomial formulation arose during parallel work on the first paper. The second paper gives new reductions of the polynomial spaces. Independent Codex sessions checked the analytic arguments and the finite identities. The verification included a separate expansion using direct Weyl matrices, a second elimination order and tests on singular inputs. These were internal checks. Neither paper has been externally peer reviewed.
+The Jordan product question with skew information and an initial polynomial formulation arose during parallel work on the first paper. The second paper gives new reductions of the polynomial spaces. Independent Codex sessions checked the analytic arguments and the finite identities. The verification included a separate expansion using direct Weyl matrices, a second elimination order and tests on singular inputs.
+
+The third paper builds on the Weyl coordinate and polynomial methods in the earlier work. A separate Codex session reviewed the analytic implications and the example. A second exact calculation verified the 14 matrices and both polynomial identities using coordinate actions and characteristic polynomials. All reviews described here were internal. The papers have not been externally peer reviewed.

@@ -92,6 +92,8 @@ I(Q_A:Q_B)+I(R_A:R_B)
 
 **Further partial results, 17 December 2026.** [Sharp information exclusion for two qutrit bases](problems/cqc-2x3/paper/exclusion.pdf) gives the optimal weighted sum of the two measured informations about a common label, relative to its Holevo information. Applying it to each qubit setting bounds any excess by about $0.0810911$ times the smaller of the two matched mutual informations. It also gives two necessary comparisons with the crossed measurements. [Source archive](problems/cqc-2x3/paper/arxiv/exclusion.tar.gz) · [Integer checks](problems/cqc-2x3/checks/exclusion/README.md)
 
+[Hellinger distance and an entropy remainder for two qutrit measurements](problems/cqc-2x3/paper/roots.pdf) gives the sharp weighted contractions for squared Hellinger and angular distances and a commutator correction for relative entropy. It proves two additional tests for a nonnegative gap, including a variance test valid with zero eigenvalues. [Source archive](problems/cqc-2x3/paper/arxiv/roots.tar.gz) · [Integer checks](problems/cqc-2x3/checks/roots/README.md) · [Lean coverage](problems/cqc-2x3/lean/Roots.md)
+
 **Prior work.** [Zhang and Qian, version 4](https://arxiv.org/html/2608.14806v4) prove the bound for a uniform qubit readout and give a strict estimate for a particular two-record family. [mxym/math PR 48](https://github.com/mxym/math/pull/48) covers states classical on either subsystem in an arbitrary local basis. The [scope review](problems/cqc-2x3/PRIOR.md) distinguishes these results from the general mixed-state question.
 
 **Sources:** [Original CQC paper](https://arxiv.org/abs/1404.6496); [later discussion, Section 11](https://arxiv.org/html/2608.14806v2#S11); [Open Quantum Problems PN5](https://openquantumproblems.com/np/PN5).
