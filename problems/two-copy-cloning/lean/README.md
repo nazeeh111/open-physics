@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 252 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 267 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -155,3 +155,9 @@ The two [integer interval](../checks/matching.py) and [rational complement](../c
 [ResidualPrice](Cloning/ResidualPrice.lean) proves the inner product estimate on the two projection ranges, including the qubit comparison when all retained switches go in one direction. It also proves the estimate on the total mass of the two mixed questions for a finite top eigenstate above the threshold, a supporting-vector argument for input costs, the sum comparison for one class and the implication from the five estimates to the printed rational bound.
 
 [The manuscript](../paper/charges.pdf) supplies the absorption of the Pauli factors into the decoders, the averaging and the limiting argument. The two expansions, the twenty coefficient rows and the five residual sums are external inputs to the formal implications. The unconditional interval at the top of this page is unchanged.
+
+## Three rows and weighted questions
+
+[Cyclic](Cloning/Cyclic.lean) proves the four-vector dispersion identity, the projection comparison for an operator with given null directions, the Bernstein interpolation rules and the scalar argument for $0<t\le1/5$ from the displayed row estimates. It also checks the endpoint square completion in a real coordinate, the identities for the weights, the uniform cubic, the numerical equality for the strategy, the distance constant and the final readout error estimate.
+
+The [paper](../paper/cyclic.pdf) supplies the block folding, placement of the physical coordinates, polar correction and signed error calculation. The polynomial expansion and the 648 positivity tests use [integer arithmetic](../checks/cyclic.py) and [a second implementation](../checks/cyclic_cross.py) outside Lean. The weighted game theorem is not formalized end to end.

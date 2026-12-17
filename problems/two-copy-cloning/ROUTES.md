@@ -215,3 +215,9 @@ Counting all switched slots gives a false estimate for the two mixed questions. 
 A second trial omitted six one-letter terms per mixed question in the input variation at mask zero. Symmetry identifies their multipliers, but does not set them to zero. The proof retains their coefficient sum, concatenates both questions, and projects perpendicular to that one vector. [The exact check](checks/reprice.py) uses all twenty input rows in the calculation. Removing a term or changing a coefficient is detected in the [tests](checks/test_interval.py).
 
 These corrections improve the numerical comparison by about $5.96\cdot 10^{-9}$ with the same integer factors. They still bound many signed moments separately, without controlling their simultaneous signs at the cubic score. A larger search or a positive numerical margin in a relaxation cannot establish equality without both a valid upper argument and a matching construction.
+
+## Unequal weights and the two-readout hypothesis
+
+In the weighted norm test the four free vectors maximize a quotient with denominator $\sum_f\|v_f\|^2/\pi_f$. The block row with entries $\sqrt{\pi_f}I_f$ must act on $v_f/\sqrt{\pi_f}$ in each coordinate. Using the raw tuple changes the relative endpoint amplitudes. For $t=1/5$ this gives $0.5719121013\ldots$ in the permutation example, strictly below the correct $525/916$. The [direct score test](checks/cyclic_game.py) verifies the corrected score using fractions and rejects the raw tuple.
+
+The [three-row proof](paper/cyclic.pdf) uses equality of the column ranges for each inserted bit. In particular $R=\langle X,Y+LYJ^*\rangle$ relies on this equality. For unrelated gates, contributions with unequal bits can survive, and the relative changes of basis need not be block diagonal. Correcting both readouts gives a bound proportional to the two wrong-label masses. No result here implies those masses vanish along an arbitrary maximizing sequence.

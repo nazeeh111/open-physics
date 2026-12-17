@@ -32,3 +32,4 @@ import Cloning.BranchMass
 import Cloning.Matching
 import Cloning.OnePosition
 import Cloning.ResidualPrice
+import Cloning.Cyclic
