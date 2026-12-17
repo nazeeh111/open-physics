@@ -13,6 +13,12 @@ This record concerns the order-three **real** Grothendieck constant, with no res
 
 These comparisons give the baseline for the improvements. The results are bounded by the sources and versions examined. They make no priority claim against unpublished work.
 
+### Menus and support restrictions
+
+[Marseille Team Maths, Section 13](https://hexagonmath.org/2612.01243v2) gives the fixed-column sign tests and the comparison through five columns. The [first paper, Section 7](paper/werner.pdf) gives a bound for six columns by polynomial inequalities on correlation matrices. The [five-column paper](paper/five.pdf) obtains the sharp value in that width. The [seven-axis argument](paper/weight.pdf) uses a uniform spherical approximation in dimension three and an explicit majority correction. The new profiles derive from the archived Marseille Team Maths data via the first paper’s boundaries. The proof uses the integer error lemmas in Appendices A and B of that paper. This result is independent of the dyadic searches.
+
+The [two arithmetic calculations](weight/README.md) use the 9 pairs in `profiles.json`. The difference of their cross coefficients, summed in absolute value over 512 odd degrees, was at most $6.74\cdot10^{-14}$ on each pair. For $s=0.69433543443027$ the two uniform upper bounds on $|A(t)-st|$ were $0.001048439712796$ and $0.001048439712785$. Both include the cost between grid points. The printed bound $0.0010485$ gives $s/(1+16\cdot0.0010485/5)>0.6920135$. The rank argument uses [Lewis position](https://doi.org/10.4064/sm-63-2-207-212) with its finite-dimensional proof supplied. The parity calculation also constrains supports of size eight under the stated binary distance hypothesis.
+
 ## Reproducing the earlier estimates
 
 Download the [latitude archive](https://raw.githubusercontent.com/ZIB-IOL/lemmata/b44b8f3a5aba458a114655fc99d8528e7c15720c/docs/grothendieck-lower-bounds/certificate-k3-latitudes/verification.zip) and [dyadic archive](https://raw.githubusercontent.com/ZIB-IOL/lemmata/b44b8f3a5aba458a114655fc99d8528e7c15720c/docs/grothendieck-lower-bounds/certificate-k3-dyadic/verification.zip) from the pinned revision. The expected SHA-256 digests are
@@ -72,6 +78,7 @@ The code uses this bound from $n=3603$ on and keeps the value at zero angle exac
 * All 142 ordered lists reconstructed from the archive matched their recorded hashes. They contain 139,798,241 leaves with 2,711,727 distinct signings. In a fresh cycle-zero search the 56,306,183 internal nodes and 975,601 leaves gave the signing digest `e8bfe86e0d499446a7621b343d6c854913185dc0a19b7b2f7a0945d4aac300d6`.
 * Rescoring all 2,711,727 signings on the 173,056-column grid reproduced all 241,610 survivors. The file digest is `af8e144704d34868cb0012e768ee466bd2b82bbb0c905363183948b66ac9c57a`.
 * Rerunning the first 64 of 1,450 batches at the pair stage selected 10,969 inputs and reproduced the corresponding 58,842 output lines of `pairs.txt` byte for byte. The SHA-256 digest of those lines in archived order is `adc369623c48dc6ae75ecfdd50ca3bad5a1bd679575c13b304d1543822021086`.
+* The first four of 3,838 batches at the next stage extended 766 reduced pairs, reproducing seven quadruples (SHA-256 `11e83795c7151a82f08e006091c33c14d169173ef0816be290af39b15f67a7cb`). Extending 246 quadruples from the first three of 6,077 batches at the following stage reproduced the empty list for those inputs.
 * Checking the 24 archived last-stage inputs excluded every extension, with largest upper bound $11075114291147913<11077599088000000$.
 
 The local port used single-threaded Clang, a wall-clock replacement for OpenMP timing, and explicit integer types for compiler compatibility. List hashes verify the supplied outputs. They cannot establish that an omitted branch was infeasible. We have not regenerated all 13,503,880,119 internal nodes or all intermediate extension trees. The angular improvement and the finite witnesses therefore have a different replay scope from the self-contained local model.
