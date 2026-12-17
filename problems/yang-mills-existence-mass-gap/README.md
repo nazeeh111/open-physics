@@ -56,6 +56,12 @@ This measures high energies. In the outer half of this thin strip the invariant 
 
 The rank correction occurs even when $m=0$. To infer a positive gap from the joint law in Theorem 6.2 at fixed spatial size, a rate strictly greater than $2(6s)^{1/3}$ is needed. This strict estimate is still open. The level used in the test is a retained level after cutoff removal, infinite volume and phase selection.
 
+## What survives changes to thermal data?
+
+[Random Fourier probes and the ranks of thermal transition kernels](paper/transition-ranks.pdf) allows arbitrary changes to normalized columns of transition amplitudes within a fixed total squared-norm budget $\rho$ between zero and one. After the change it applies one independent unit complex phase per momentum. At fixed spatial size, if $k(\log t/t)^3\to s$, the optimized median error has exponential rate between the lower and upper $\rho$-quantiles of the limiting energy law plus $2(6s)^{1/3}$. These bounds agree unless the distribution function has a plateau at that height. A modification chosen after seeing the phases can defeat the test at vanishing cost.
+
+The Wilson comparison keeps signed thermal differences $\Delta$ and uses $\Delta-|\mathbf p|$ on a fixed physical band. Under the assumptions of Section 7, optimizing over local word sums and taking the preparation limit in the stated order gives the selected rate $\sqrt{b^2+m_\chi^2}-b+2(6s)^{1/3}$, where $b$ is the largest momentum radius in the support. Without selection one obtains the common threshold. The strict improvement above the rank correction is unproved.
+
 ## Independent tests of the physical threshold
 
 * The [temporal energy-density response](paper/one-column.pdf) at a single spatial point uses the translation law on a dense family. Under its hypotheses a strictly positive threshold is equivalent to a cubic expansion with remainder $o(\lambda^{7/2})$ in squared lattice frequency $\lambda$ at zero. In a gapless phase even continuous positive spectrum approaching zero forces a fourth derivative of order at least $\lambda^{-1/2}$. Comparisons away from zero leave that small-frequency upper estimate open.

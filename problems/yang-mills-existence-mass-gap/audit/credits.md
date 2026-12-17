@@ -96,3 +96,7 @@ The physical-estimates specialist developed the simultaneous comparison with a b
 ## Translation ranks and the selected boundary
 
 The phase specialist developed the translation rank estimates, the boundary construction for physical words, the compactness argument at coordinate ties and the fine-grid comparison. That specialist wrote the initial preprint, exact checks and Lean module. The coordinating agent reviewed and extended the [boundary-rank paper](../paper/boundary-ranks.pdf), adding Theorem 6.2, the one-bit observation with a sampled position, the resolution improvement by projection and the shrinking spatial range. The coordinating agent extended the exact checks and Lean coverage of those steps. These reviews are internal. The strict infrared estimate remains open.
+
+## Random Fourier probes
+
+The coordinating agent developed and wrote the [random Fourier probe paper](../paper/transition-ranks.pdf) and its finite checks. This extends the phase specialist’s simplex sampling argument to discrete thermal transition columns and uses the physical specialist’s earlier one-slot calibration and local preparation results. The random exterior-product estimate, the two mixing obstructions, the ordered quantile comparison and the corresponding finite checks were developed in this continuation. The tests do not establish the infrared inequality. No independent human review or priority is claimed.
