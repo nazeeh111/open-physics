@@ -55,8 +55,8 @@ All 15 calculations were run using Python 3.14.7, in separate batches. The [reco
 The extracted archive was compiled with pdfTeX 1.40.29 (TeX Live 2026). The resulting PDF matched the included PDF byte for byte. All 111 rendered pages were visually checked. The two SHA-256 digests are
 
 ```text
-1c985fada81ffc7f36c8c341f75b8d9192bc76ead49d36b93253bb41b3468ccf  paper/arxiv/complementary.tar.gz
-c6f295024a011758b5a52333c61c726a7c836dbc357a50528fda868c6c79041a  paper/complementary.pdf
+965a493866f3f6e8ae844eab4a2a05f7012cf13d783b36586b7f12fdf73a9789  paper/arxiv/complementary.tar.gz
+944161873f6f00ac425d3113e5430bada5884cb6f87a7daee349534a5572b150  paper/complementary.pdf
 ```
 
 ## Repacking the source

@@ -62,4 +62,10 @@ If a positive excess exists, some state attains its positive maximum. Sections 1
 
 A violation would require all four local readouts to be nonuniform. Every qutrit outcome would have probability strictly between $0$ and $7/10$. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
 
-The articles credit the earlier authors and the contributions of OpenAI Codex to the proofs, computations, formalization and writing. The checks include independent reconstructions of several arguments. This work has not been peer reviewed.
+## Contributions and review
+
+Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed the arguments, carried out the computations and partial Lean formalization, generated and checked the rational certificates and drafted the papers. The articles and [prior-work review](PRIOR.md) credit the earlier authors and identify the results used.
+
+For the first paper, independent Codex sessions checked the supporting planes, quantitative bounds, obstruction, plane analysis, two-product and two-event arguments, local stability, measurement remainder, trace and binary reductions, and uniform and biased qutrit readouts. Those checks contributed the equality argument for three outcomes, the tangent certificate method, the rotated sign estimate, the sharp weight calculation and the trine reduction for a missing outcome.
+
+The Jordan product question with skew information and an initial polynomial formulation arose during parallel work on the first paper. The second paper gives new reductions of the polynomial spaces. Independent Codex sessions checked the analytic arguments and the finite identities. The verification included a separate expansion using direct Weyl matrices, a second elimination order and tests on singular inputs. These were internal checks. Neither paper has been externally peer reviewed.

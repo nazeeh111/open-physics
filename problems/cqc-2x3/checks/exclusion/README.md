@@ -28,6 +28,6 @@ Each order is the size of one symmetric Gram matrix. [tradeoff.py](tradeoff.py) 
 The extracted archive was typeset with TeX Live 2026. All 16 PDF pages were inspected visually. The SHA-256 digests are
 
 ```text
-6330a12adccc7c8c6dae3b14ac6c54aeb2c5c5e843ec35f8a7bdd8f34df08ac0  paper/arxiv/exclusion.tar.gz
-b822277ad6a2720e109b718be538731521df9d6791364bb6b40cb5699da9e0d3  paper/exclusion.pdf
+c4b0d32fd3db4223bbda7dd54096e0269eba691741087d0defe8dd3f002a182f  paper/arxiv/exclusion.tar.gz
+6254effe870a58da4ed80bfa7d4da14b7bfe7b98e88d00c1d1e15b919448dd88  paper/exclusion.pdf
 ```
