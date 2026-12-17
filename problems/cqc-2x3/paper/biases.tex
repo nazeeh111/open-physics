@@ -30,14 +30,17 @@ bases, we bound the sum of the two classical mutual informations
 by $39999/40000$ times the quantum mutual information whenever the
 absolute biases of the two binary readouts sum to at least $6/5$.
 Bias means the difference of the two outcome probabilities.
-The bound holds at every rank, without restrictions on conditional
-states or on the unmeasured qubit coordinate. We pair the quadratic
-parts of two information losses and estimate their remaining
-curvatures at each threshold. This gives one function on the unit
-disk whose tangent planes support it throughout the required region.
-A finite integer calculation proves the supporting inequalities.
-The same condition on the qubit allows a strict violation when
-the other local dimension is four.
+For arbitrary states we prove that any excess of the measured sum
+over the quantum mutual information is strictly less than $1/300$
+bit. Both bounds hold at every rank without restrictions on
+conditional states or on the unmeasured qubit coordinate.
+We pair the quadratic parts of two information losses and estimate
+their remaining curvatures at each threshold. For the bias threshold
+we obtain a single function on the disk with supporting tangents.
+The uniform bound uses a finite family of affine lower bounds on
+pairs of functions. Both arguments use exact integer certificates.
+We give an obstruction to a zero bound by this method if
+the conditional ensembles are linked only through their mean.
 \end{abstract}
 \maketitle
 
@@ -89,6 +92,17 @@ The test for~\eqref{eq:main} uses only the two binary outcome laws
 on the qubit. Evaluating the right side of~\eqref{eq:strength} can
 require two additional measurement settings. We make no
 claim that the cutoff or the constants are optimal.
+
+\begin{theorem}\label{thm:uniform}
+For every qubit--qutrit state and every pair of settings as above,
+\[
+ I_2(Z:Q)+I_2(X:R)-I_2(A:B)<1/300.
+\]
+\end{theorem}
+
+Section~\ref{sec:uniform} proves the absolute estimate and
+Section~\ref{sec:obstruction} quantifies a limitation of its method.
+The general question is whether the same excess is at most zero.
 
 Schneeloch, Broadbent and Howell~\cite{SBH} proposed the bound
 $G_2\ge0$. Wang, Wang and Chen~\cite{WWC} proved it for two qubits.
@@ -704,7 +718,7 @@ impossible there. The two conditional ensembles of an actual
 bipartite state obey further constraints. Failure of this scalar
 test gives no violation of the information inequality.
 
-\subsection{Reproduction}
+\subsection{Reproduction of the bias threshold}
 
 Run \texttt{python3 verify\_cap.py} in the \texttt{anc/}
 directory of the source archive using Python 3.10 or later with
@@ -741,6 +755,327 @@ The resulting independent checks in nats give
  1442485&<10^{10}G<1442486 && (2\times3),\\
  8692646&<-10^{10}G<8692647 && (2\times4).
 \end{align*}
+
+\section{A uniform estimate for the excess}\label{sec:uniform}
+
+We now prove Theorem~\ref{thm:uniform}. We keep both crossed
+inequalities~\eqref{eq:cross}, allowing more than one choice of
+$d$ in Proposition~\ref{prop:paired}. We can also spend some of
+the constant curvature on the threshold estimate~\eqref{eq:diam}.
+The scalar optimization uses the paired affine bounds of
+\cite[Section 5]{comp} with a new mixed term.
+
+\subsection{Combining the estimates}
+
+Choose finitely many pairs $(d_i,t_i)$ satisfying the assumptions
+of Proposition~\ref{prop:paired}, with corresponding constants
+$\Lambda_i$. Choose weights $\gamma_i\ge0$ with
+$\mu=\sum_i\gamma_i\le1$. Put
+\begin{align}
+ K(u,v)&=\frac12\sum_i\gamma_i
+   \left(\frac{(v-d_i u)^2}{\Lambda_i}-v^2\right)
+   =\tfrac12(Au^2+2Buv+Cv^2).\label{eq:cost}
+\end{align}
+Here $A\ge0$, $B,C\le0$ and $A+C\le0$. These coefficients
+depend on the choices in~\eqref{eq:cost} and are local to this
+section.
+
+Put $h_0=1-\mu$, $h_1=1$. For $W=X,Z$ and $j=0,1$, choose
+threshold weights $b_{Wj},e_{Wj}$ depending on the threshold
+$s\in(-1,1)$. For each pair $b,e$, require pointwise
+\begin{equation}\label{eq:scaled}
+ 0\le e\le b\le h_j,\qquad
+ b^2+\tfrac23 b(h_j-e)+(h_j-e)^2\le h_j^2 .
+\end{equation}
+Use piecewise continuous weights supported in a compact subinterval.
+Define $P_W,L_W$ by zero values and slopes at zero and by
+\begin{align}
+ P_W''(s)&=b_{W0}(s)+(g''(s)-1)b_{W1}(s),\notag\\
+ L_W''(s)&=e_{W0}(s)+(g''(s)-1)e_{W1}(s).
+ \label{eq:choice}
+\end{align}
+These are double integrals, with continuous first derivatives.
+Both $P_W,L_W$ and also $P_W-L_W$ are convex. Write
+\begin{align*}
+ H_1(u,v)&=F(u,v)+K(u,v)+P_X(u)-L_Z(v),\\
+ H_2(u,v)&=F(u,v)+K(u,v)+P_Z(u)-L_X(v).
+\end{align*}
+
+\begin{lemma}\label{lem:upper}
+For every state and the above parameters,
+\begin{equation}\label{eq:both}
+ 2G\ge\mathcal J_Q H_1(u,v)+\mathcal J_R H_2(v,u).
+\end{equation}
+If $H_1(u,v)\ge pu+qv-w$ and
+$H_2(u,v)\ge ru+sv-w'$ throughout $\mathbb D$, then
+\begin{align}
+ -2G\le{}&2F(x,z)+\tfrac12(A+C)(x^2+z^2)+2Bxz\notag\\
+         &+(P_X-L_X)(x)+(P_Z-L_Z)(z)\notag\\
+         &-(p+s)x-(q+r)z+w+w' .
+ \label{eq:sumupper}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $W=X$, multiply~\eqref{eq:diam} by $h_j$, using the normalized
+weights when $h_j>0$ and the trivial zero inequality otherwise.
+This gives
+\[
+ h_j(C-C_R)\ge b_{Xj}C_Q-e_{Xj}C_R .
+\]
+Here $C$ is the threshold function of Section~\ref{sec:entropy}.
+Use the first inequality with weight $1$ and the second with weight
+$g''-1$. The unused part of the curvature is $\mu$. Thus
+\[
+ \ell_X\ge \tfrac\mu2(E_X-V_R(X))
+          +\mathcal J_Q P_X(u)-\mathcal J_R L_X(u).
+\]
+For $Z$ we obtain the analogous estimate with the bases exchanged.
+By~\eqref{eq:fisher} the sum of the two quadratic terms is at least
+$\mathcal J_Q K(u,v)+\mathcal J_R K(v,u)$.
+Adding~\eqref{eq:cross} proves~\eqref{eq:both}. The two affine
+bounds can now be averaged directly. Adding $K(x,z)+K(z,x)$
+gives the quadratic expression in~\eqref{eq:sumupper}.
+\end{proof}
+
+\subsection{The finite inequalities}
+
+The data in \texttt{anc/planes.txt} give $34$ choices of the lemma.
+Each row consists of $120$ integers in units of $10^{-8}$.
+The first six give $p,q,w,r,s,w'$. The next $25$ are
+$\gamma_i$ in order $i=0,\ldots,24$, followed by $1-\mu$.
+Take $d_i=i/100$ and $t_0=1$ in this list. For $i>0$ let
+\[
+ k_i=d_i+1/d_i,\qquad
+ t_i=\frac{\lfloor500(k_i+\sqrt{k_i^2+8})\rfloor}{1000}.
+\]
+The pairs are checked directly against the hypotheses of
+Proposition~\ref{prop:paired}. The remaining entries give
+$b_{W0},e_{W0},b_{W1},e_{W1}$ in this order, first for $X$
+and then for $Z$. Each block of eleven gives the constant weights
+on $[j/12,(j+1)/12)$ for $0\le j\le10$. The functions are
+zero elsewhere, including all negative arguments. The points
+of discontinuity have no effect on integration.
+The verifier checks~\eqref{eq:scaled} with integers.
+
+The contributions in~\eqref{eq:choice} have elementary primitives.
+For $s\ge0$ and cut $c$ put $a=\min(c,s)$ and
+\[
+ D_c(s)=a^2/2+(s-a)a,\qquad
+ E_c(s)=g(a)+(s-a)\atanh a-D_c(s).
+\]
+Set both to zero for $s<0$. The differences between consecutive
+cuts, larger minus smaller, are the primitives for curvature $1$
+and $g''-1$ on that interval. These formulas also extend the
+functions affinely beyond the last cut.
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+We describe the two integer tests in \texttt{anc/ceiling.py}.
+The first checks all $68$ affine lower bounds on the disk.
+For each choice of signs write $u=\pm a$, $v=\pm b$ with
+$a,b\ge0$. Begin with the unit square in $a,b$. On any smaller
+square the part inside the disk admits the following lower bounds.
+Replace $F(a,b)$ by its tangent at the lower left corner.
+In fact its series consists of nonnegative multiples of
+$a^{2i}b^{2j}$ for $i,j\ge1$. Along either increasing direction the
+first partials can only increase. The bound holds up to the circle
+by continuity. We discard a square whose lower left corner is on
+or outside the circle, using continuity from the open disk.
+Replace $Aa^2/2$ and $P_W(\pm a)$ by their tangents at the same
+corner. The remaining expression, after subtracting the proposed
+affine minorant, is separately concave on the entire square.
+Indeed the mixed term is separately affine, $C\le0$, and $L_W$
+is convex. Test all four vertices, including any outside the disk.
+Separate concavity gives the inequality throughout the square
+by two one-dimensional interpolations. Subdivide a failing square
+into four equal squares and repeat for its unresolved planes.
+The four initial squares give a total of $21520$ visited squares
+and $16141$ terminal squares at maximum depth $11$.
+
+For the second test we may arrange $0\le z\le x$ by relabeling
+outcomes and exchanging settings. Theorem~\ref{thm:main} covers
+$x+z\ge6/5$. Points on the circle force a product. Start with
+the unit square in $x,z$, discarding squares outside the remaining
+domain. On $[a,b]\times[c,d]$ we first use $-G\le F(x,z)$,
+by~\eqref{eq:cross}, $\ell_X\ge0$ and $F\ge0$. If that does
+not suffice, seek a row of~\eqref{eq:sumupper} whose upper bound
+is strictly below $2(\log 2)/300$ on the square.
+
+If $b^2+d^2\le1$ then $F$ is separately convex by its series,
+and nondecreasing in each variable. Otherwise on the portion
+inside the disk use the constant upper bound
+$\log 2-g(a)-g(c)$ for $F$. The term
+$(A+C)(x^2+z^2)/2$ is bounded above by its tangent at $(a,c)$.
+The resulting right side of~\eqref{eq:sumupper} is separately
+convex on the full square. Hence four strict vertex tests suffice.
+Subdivide the square into four if no row passes. This calculation
+visits $3681$ squares of which $2404$ pass and $357$ are excluded,
+with maximum depth $14$. All other squares have four children.
+
+Both calculations use arbitrary precision integer arithmetic,
+exact fractions for the coefficients of $K$ and directed rounding
+in units of $1/(12\cdot10^8\cdot2^{35})$ for the analytic
+quantities. Square roots are enclosed by integer square root
+and its upper counterpart. The logarithm calculation of
+Section~\ref{sec:cert} uses $28$ terms here, bounding the tail by
+$18/(8\cdot57\cdot3^{57})$. Use monotonicity of $g$ and
+$\atanh(t)/t$ on $[0,1)$ with the continuous values where finite.
+We conclude $-G_2<1/300$ at every rank.
+\end{proof}
+
+\section{A limitation of the two-ensemble estimate}\label{sec:obstruction}
+
+The right side of~\eqref{eq:both} uses two separate probability
+laws on the disk. We show that even optimizing the parameters of
+that estimate leaves a gap if the only link between the laws is
+their common mean.
+
+\begin{proposition}\label{prop:limit}
+There are two three-point laws with the same mean in the disk
+for which the right side of~\eqref{eq:both}, divided by $2\log 2$,
+is strictly less than $-2/625$ for every allowed parameter choice.
+The laws cannot come from the same qubit--qutrit state.
+\end{proposition}
+
+\begin{proof}
+Use the following law for $Q$, and its image under
+$(u,v)\mapsto(v,u)$ for $R$.
+\[
+\begin{array}{c|ccc}
+  &0&1&2\\ \hline
+  p&84569/145000&29273/72500&13/1000\\
+  u&64/100&9/100&0\\
+  v& 6/100&96/100&-1
+\end{array}
+\]
+The entries belong to the disk. The weights sum to one and
+$x=z=m=593933/1450000$. Write $\mathcal J$ and $\Var$ for the
+$Q$ law. The uncorrected contribution is
+\begin{equation}\label{eq:raw}
+ \mathcal J F<-398/10^5.
+\end{equation}
+The point $(0,-1)$ contributes $F=0$ exactly.
+For the other evaluations of $g(\sqrt{s})$ use the first
+$239$ terms of the series in Section~\ref{sec:cert} and bound
+the tail by $s^{240}/(480\cdot479(1-s))$.
+
+Write $a=\Var(u)$, $b=\operatorname{Cov}(u,v)$ and $c=\Var(v)$.
+Every pair in Proposition~\ref{prop:paired} satisfies
+\[
+ \Lambda\ge
+ \frac{2(1+d+d^2)+\sqrt{(1+d^2)^2+8d^2}}3
+ \ge\frac{217(1+d^2)+194d}{219}.
+\]
+For $d>0$ the first bound uses the largest permitted $t$,
+the positive root of $dt^2-(1+d^2)t-2d=0$. For $d=0$ it
+holds directly. For the second apply Cauchy--Schwarz to
+$(1+d^2,\sqrt8\,d)$ and $(71,48/\sqrt8)/73$.
+Set $k=c+302/10^5$. The exact rational tests
+\[
+ A_0=217k/219-a>0,\qquad
+ 4A_0(217k/219-c)>(194k/219+2b)^2
+\]
+give $c-2bd+ad^2<k\Lambda$ by completing the square. The same
+bound on $\Lambda$ needed here also follows from the identity
+\[
+ 219\Lambda-217(1+d^2)-194d
+ =2[1+d^2-d(t-2/t)]+2d(t-12)^2/t.
+\]
+Thus $\mathcal J K\le\mu\cdot151/10^5$.
+
+For a threshold $t$ let $q=\mathcal J (u-t)_+$ and
+$r=\mathcal J (v-t)_+$. For $a',b'\ge0$ with
+$(a')^2+2a'b'/3+(b')^2\le1$, set
+\[
+ \Phi(q,r)=\sup_{a',b'}\{b'q+a'r-r\}
+ =\begin{cases}
+ 0&3q\le r,\\
+ q-r&3r\le q,\\
+ \sqrt{(9q^2-6qr+9r^2)/8}-r&\text{otherwise}.
+ \end{cases}
+\]
+Indeed $a'+b'/3,b'+a'/3\le1$ handle the first two cases,
+with equality attained on an axis. In the third case
+Cauchy--Schwarz for the ellipse is sharp because the inverse
+of its defining matrix sends $(q,r)$ to the positive quadrant.
+Both label orientations have the same calls $q,r$ with their
+respective unmatched and matched variables. Thus after dividing
+the right side of~\eqref{eq:both} by two, the sum of contributions
+from~\eqref{eq:choice} is at most
+\[
+ (1-\mu)\int_{-1}^1\Phi(q,r)\,dt+
+   \int_{-1}^1\frac{t^2}{1-t^2}\Phi(q,r)\,dt .
+\]
+
+The two integrals are respectively below $151/10^5$ and
+$246/10^6$. Here is a rational verification. Outside $[0,64/100]$
+we have $q=0$. Inside, cut at $6/100$, $9/100$ and $m$.
+On each resulting interval both calls are affine, so $\Phi$
+is convex as a supremum of affine functions. Divide each interval
+into $128$ equal parts. On each part use the upper chord of
+$\Phi$, rounding its square root up in units of $10^{-15}$.
+For the second integral multiply by the upper chord of the
+nonnegative convex function $t^2/(1-t^2)$. With endpoint
+values $a_0,a_1$ and $b_0,b_1$ the integral of the product
+of these chords is the length times
+\[
+ ((2a_0+a_1)b_0+(a_0+2a_1)b_1)/6.
+\]
+The sums in \texttt{anc/limit.py}, rounding the latter integrals
+up in units of $10^{-18}$, verify both bounds, the quadratic
+comparison and~\eqref{eq:raw}.
+
+Consequently the right side of~\eqref{eq:both} divided by two
+is at most
+\[
+ -398/10^5+151/10^5+246/10^6
+   <-\tfrac{2}{625}\log 2 ,
+\]
+where $\log 2<694/1000$ suffices. This argument allows arbitrary
+threshold cuts and any finite mixture in~\eqref{eq:cost}.
+
+Finally condition on the qubit outcome $Z=-1$. In a realization
+by a single state, the two specified laws would give probabilities
+\begin{align*}
+ p&=\frac{(84569/145000)(94/100)}{1-m}>\frac9{10}
+ \quad\text{for }Q_0,\\
+ r&=\frac{13/1000}{1-m}<\frac1{40}
+ \quad\text{for }R_2 .
+\end{align*}
+These probabilities must come from the same conditional qutrit
+state $\sigma$. The operator $Q_0-R_2$ is traceless, has rank at
+most two and satisfies $\Tr(Q_0-R_2)^2=2-2/3=4/3$. Its largest
+eigenvalue is $\sqrt{2/3}$. Hence
+\[
+ 7/8<p-r=\Tr\sigma(Q_0-R_2)\le\sqrt{2/3},
+\]
+a contradiction.
+\end{proof}
+
+The obstruction reaches more than $96\%$ of the absolute
+allowance in Theorem~\ref{thm:uniform}. It concerns the estimate
+with independent conditional laws. A proof of the unrestricted
+sign would need additional information if it proceeds by this route.
+
+\subsection{Reproduction of the uniform estimate}
+
+Run \texttt{python3 ceiling.py} and \texttt{python3 limit.py}
+from the \texttt{anc/} directory. The file \texttt{planes.txt}
+must remain in that directory. A second check in
+\texttt{alternate.py} uses binary subdivisions, the series for
+$-\log(1-y)$ with $0\le y\le 1/2$, and tangents to the unexpanded
+positive squares in~\eqref{eq:cost}. For $u\ge a\ge0$ and
+$v\ge b\ge0$ it uses the termwise bound
+\[
+ F(u,v)\ge F(u,b)+F(a,v)-F(a,b)
+\]
+and separate tangents to the two sections. It visits $8016$ disk
+rectangles and $8109$ mean rectangles, including both orders
+of the means. The program \texttt{orientations.py} checks that
+reversing the mixed sign or interchanging the two weight profiles
+can invalidate a plane. The program \texttt{obstruction.py} checks
+Proposition~\ref{prop:limit} independently using pairwise differences
+for the variances and right endpoint bounds for the increasing
+weight in the second integral.
 
 \begin{thebibliography}{99}
 \bibitem{comp}

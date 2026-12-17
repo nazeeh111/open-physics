@@ -6,7 +6,7 @@ For *Hellinger distance and an entropy remainder for two qutrit measurements*, s
 
 For *Complementary correlations with small conditional signals*, see the [sharp matrix certificate, ordered expansion and rank checks](signals/README.md).
 
-For *A bias threshold for qubit–qutrit complementary correlations*, see the [independent disk certificates and entropy checks](biases/README.md).
+For *A bias threshold for qubit–qutrit complementary correlations*, see the [bias and uniform bounds, obstruction and entropy checks](biases/README.md).
 
 For *Complementary correlations near two fair qubit readouts*, see the [qutrit certificate, independent verification and entropy intervals](central/README.md).
 

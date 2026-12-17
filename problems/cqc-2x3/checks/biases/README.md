@@ -1,4 +1,4 @@
-# Checking the bias threshold
+# Checking the bias threshold and uniform excess bound
 
 [Paper](../../paper/biases.pdf) · [TeX](../../paper/biases.tex) · [Source archive](../../paper/arxiv/biases.tar.gz) · [Lean scope](../../lean/Biases.md)
 
@@ -10,7 +10,7 @@ python3 -I -B verify.py --replay
 python3 -I -B verify.py --compare
 ```
 
-The first command checks the [input hashes](inputs.sha256), archive paths, types and bytes. The second runs all four checks from the extracted source. Each uses only the standard library and requires assertions. The last compiles the extracted source three times with pdfLaTeX and compares it byte for byte with the included PDF. Use `--build` for a log check without a byte comparison on a different TeX installation. To reproduce the deterministic source bundle, pass `--pack` with a new output path. The TeX engine never needs shell escape.
+The first command checks the [input hashes](inputs.sha256), archive paths, types and bytes. The second runs all nine checks from the extracted source. Each uses only the standard library and requires assertions. The last compiles the extracted source three times with pdfLaTeX and compares it byte for byte with the included PDF. Use `--build` for a log check without a byte comparison on a different TeX installation. To reproduce the deterministic source bundle, pass `--pack` with a new output path. The TeX engine never needs shell escape.
 
 ## Two independent scalar certificates
 
@@ -37,3 +37,30 @@ The counts include the initial region and all subdivisions. The supporting plane
 ```
 
 The second calculation uses a four-dimensional record. The sign in dimension two by three outside the proved cases remains open.
+
+## A uniform bound below $1/300$ bit
+
+[Theorem 1.2](../../paper/biases.pdf) uses 34 pairs of planes. [planes.txt](planes.txt) gives 120 integers per row in the order of Section 6.2. Run the following from this directory for just the new estimates.
+
+```sh
+python3 -I -B ceiling.py
+python3 -I -B alternate.py
+python3 -I -B orientations.py
+python3 -I -B limit.py
+python3 -I -B obstruction.py
+```
+
+| Coverage | [ceiling.py](ceiling.py) | [alternate.py](alternate.py) |
+| --- | ---: | ---: |
+| Lower bounds for all 68 planes on the disk | 21,520 squares | 8,016 rectangles |
+| Upper tests at every possible mean outside the bias theorem | 3,681 squares | 8,109 rectangles |
+
+Both counts include internal nodes. The first program uses a series for the inverse hyperbolic tangent, expands the mixed term and subdivides squares in four. The independent check bounds logarithms by the one-sided power series, keeps the positive squares together, uses two separate tangents to sections of the disk function and bisects rectangles. It checks the whole first quadrant, counting area separately for each plane on the disk and once for the mean region. Both scripts verify eligibility of all coefficients with integer or rational arithmetic.
+
+[orientations.py](orientations.py) checks three deliberate errors. Reversing the mixed sign in the first plane of row 8 fails at $(5/16,-14/16)$. Exchanging just the positive or just the negative weight profile in the second plane of row 6 fails at $(1,0)$ or $(3/16,15/16)$ respectively.
+
+## What the auxiliary estimate cannot prove
+
+[limit.py](limit.py) verifies Proposition 7.1 with rational series and upper chords for both integrands. In units of $10^{-9}$ nats it gives upper bounds of $-3981056$ for the initial contribution, $1501623$ for the first integral and $243769$ for the second integral. It also verifies the quadratic discriminant and the two-ray bound for the conditional state.
+
+[obstruction.py](obstruction.py) uses pairwise differences for variances, a second mesh, the maximum of the weight on each interval and the spectrum of the difference of two projections. The conditional difference would have to be $3880493/4280335>\sqrt{2/3}$. Both checks rule out a common state for the two laws. The limitation concerns the lower bound from equation (18), even after optimizing its coefficients. It gives no counterexample to the conjecture.

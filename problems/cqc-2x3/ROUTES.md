@@ -60,6 +60,14 @@ At $m_X=m_Z=2/5$ the second derivative in one coordinate is strictly negative. T
 
 The [mixed moment estimate](paper/central.pdf) requires $\max(|m_X|,|m_Z|)>1/10$ for any violation, regardless of the conditional deviations. The proof uses the second moment of the information lost in measuring the qutrit. A quadratic polynomial in the parameter of the inverse logarithmic mean gives a mixed term coupling the two bases. The operator inequality in Lemma 5.1 is valid for arbitrary real spectra. The scalar bounds in Section 4 and the final allocation of the skew information in Section 6 only prove the desired sign on the stated square. Controlling these losses at general biases, or replacing that comparison, remains necessary for this route.
 
+## Why optimizing the separate laws falls short
+
+Theorem 1.2 of the [revised fifth paper](paper/biases.pdf) rules out excesses of $1/300$ bit or more. It allows mixtures of the paired quadratic estimates, splits the remaining curvature between two threshold comparisons, and checks 34 pairs of affine lower bounds. The estimates apply without conditions on the measured means.
+
+At $m_X=m_Z=593933/1450000$, Proposition 7.1 gives two three-point laws on the disk with those means. For every allowed choice of mixture and threshold weights the right side of equation (18), divided by $2\log 2$, is strictly below $-2/625$ bit. The calculation permits any finite number of quadratic terms and arbitrary threshold cuts. Merely refining the parameter grid will therefore leave a gap if these laws are admitted.
+
+The constraint missing from this relaxation can be tested directly. If the laws were physical, conditioning on $Z=-1$ would force $p(Q_0)-p(R_2)>7/8$ in the same qutrit state. The largest eigenvalue of $Q_0-R_2$ is $\sqrt{2/3}<7/8$. This rules out the pair, without giving the sign on all compatible pairs. [Exact checks and controls](checks/biases/README.md)
+
 ## Checks on stronger candidate arguments
 
 1. **Omitting the crossed data processing loss.** Section 7 gives a state of rank four on the span of two measured qutrit rays. Both direct crossed lower bounds lie between $-0.00001429$ and $-0.00001428$, even though $0.0011856<G<0.0011857$. Another measurement direction gives a positive lower bound. The two exact zero eigenvalues of the state are outside its specified support. The [rational verifier](checks/anc/obstruction.py) handles the four remaining eigenvalues through power sums.

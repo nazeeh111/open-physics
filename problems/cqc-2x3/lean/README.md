@@ -6,7 +6,7 @@ For the two additional modules on squared Hellinger distance and the relative en
 
 For the conditional mean tests and the small-signal estimates, see [the fourth paper’s formal coverage](Signals.md).
 
-For the paired variance estimate and the bias threshold, see [the fifth paper’s formal coverage](Biases.md).
+For the paired variance estimate, the bias threshold and parts of the uniform estimate, see [the fifth paper’s formal coverage](Biases.md).
 
 For the Jordan product estimate and scalar lemmas near two fair readouts, see [the formal coverage of that result](Central.md).
 

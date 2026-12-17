@@ -1,4 +1,4 @@
-import CQC.BiasSum
+import CQC.Ceiling
 
 /-! Smoke test at the qubit Bloch coordinates (3/5,3/5), for
 probability laws on three outcomes with arbitrary support. -/
@@ -43,3 +43,33 @@ example : 0 ≤ b (-1) ∧ 0 ≤ 1-e (-1) ∧
 #print axioms CQC.BiasSum.coordinates
 #print axioms CQC.BiasSum.information_le
 #print axioms CQC.BiasSum.relative
+
+open CQC.Ceiling
+
+example : lam 0 1 = 1 := by norm_num [lam]
+
+example : phi 0 0 = 0 := by norm_num [phi]
+
+example {x z : ℝ} (Q : Table (Fin 3) x z) (R : Table (Fin 3) z x)
+    {g : ℝ} (h : 0 ≤ g) : -g < (1:ℝ)/300 := by
+  apply upper (p := 0) (q := 0) (r := 0) (s := 0) (w := 0) (y := 0)
+    Q R (fun _ _ => 0) (fun _ _ => 0)
+  · simp
+  · simp
+  · have hp := Real.log_pos (by norm_num : (1:ℝ) < 2)
+    simpa [Table.gap] using mul_nonneg (show (0:ℝ) ≤ 2 by norm_num) (mul_nonneg hp.le h)
+  · have hp := Real.log_pos (by norm_num : (1:ℝ) < 2)
+    linarith only [hp]
+
+#print axioms CQC.Ceiling.lam_pos
+#print axioms CQC.Ceiling.cost_le
+#print axioms CQC.Ceiling.mix
+#print axioms CQC.Ceiling.scaled
+#print axioms CQC.Ceiling.affine
+#print axioms CQC.Ceiling.upper
+#print axioms CQC.Ceiling.lam_lower
+#print axioms CQC.Ceiling.data
+#print axioms CQC.Ceiling.profit
+#print axioms CQC.Ceiling.ellipse
+#print axioms CQC.Ceiling.obstruction
+#print axioms CQC.Ceiling.impossible

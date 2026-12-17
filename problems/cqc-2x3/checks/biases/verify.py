@@ -15,8 +15,10 @@ HERE = Path(__file__).resolve().parent
 PAPER = HERE.parents[1] / "paper"
 ARCHIVE = PAPER / "arxiv" / "biases.tar.gz"
 SOURCES = {"biases.tex": PAPER / "biases.tex"}
-SOURCES.update({"anc/"+name: HERE / name for name in
-                ("verify_cap.py", "independent.py", "control.py", "examples.py")})
+CHECKS = ("verify_cap.py", "independent.py", "control.py", "examples.py",
+          "ceiling.py", "limit.py", "alternate.py", "obstruction.py", "orientations.py")
+INPUTS = CHECKS + ("planes.txt",)
+SOURCES.update({"anc/"+name: HERE / name for name in INPUTS})
 EPOCH = 1796083200
 
 
@@ -80,7 +82,7 @@ def compile_pdf(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--replay", action="store_true", help="run all four checks")
+    parser.add_argument("--replay", action="store_true", help="run all nine checks")
     parser.add_argument("--build", action="store_true", help="compile the extracted paper")
     parser.add_argument("--compare", action="store_true", help="also require identical PDF bytes")
     parser.add_argument("--pack", type=Path, help="repack to an unused path and check the copy")
@@ -93,9 +95,9 @@ def main():
     with tempfile.TemporaryDirectory() as name:
         root = Path(name)
         extract(path, root, files)
-        print("TeX source and four proof inputs match.", flush=True)
+        print("TeX source and ten proof inputs match.", flush=True)
         if args.replay:
-            for script in ("verify_cap.py", "independent.py", "control.py", "examples.py"):
+            for script in CHECKS:
                 subprocess.run([sys.executable, "-I", "-B", script],
                                cwd=root / "anc", check=True)
         if args.build or args.compare:

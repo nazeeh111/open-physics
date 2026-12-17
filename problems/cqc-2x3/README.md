@@ -3,10 +3,12 @@
 **Partial result. The general inequality remains open.** For all states, including mixed and rank-deficient states on $\mathbb C^2\otimes\mathbb C^3$, we obtain the strict bound
 
 ```math
-I(Z:Q)+I(X:R)-I(A:B)<1/200\ \text{bit}.
+I(Z:Q)+I(X:R)-I(A:B)<1/300\ \text{bit}.
 ```
 
 Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectively. Each measured mutual information is classical. The quantum mutual information is $I(A:B)=S(\rho_A)+S(\rho_B)-S(\rho_{AB})$. The question asks whether the same excess is **at most zero**. Products give zero.
+
+[Theorem 1.2 of the revised fifth paper](paper/biases.pdf) improves the first paper's $1/200$ bit bound. Sections 6 and 7 give the [two exact calculations](checks/biases/README.md) and a limitation. If we keep just the two conditional laws and their common mean, even the optimized estimate can be worse than $-2/625$ bit for the gap. The exhibited laws cannot come from a single quantum state. They violate an overlap bound after conditioning on one qubit outcome.
 
 [Fixed qubit marginal (PDF)](paper/complementary.pdf) · [TeX](paper/complementary.tex) · [Bundled source and certificates](paper/arxiv/complementary.tar.gz) · [Exact checks](checks/README.md) · [Lean 4](lean/README.md) · [Search and controls](experiments/README.md) · [Prior results](PRIOR.md) · [Problem statement](../../RESEARCH_PLAN.md#p2)
 
@@ -132,7 +134,7 @@ The third paper builds on the Weyl coordinate and polynomial methods in the earl
 
 For the fourth paper, separate Codex sessions reconstructed the sharp polynomial with explicit Weyl matrices and two other reductions of the centering equations, checked positivity via characteristic polynomials, and reproduced the series through degree thirteen with explicit Pauli matrices. A further independent review covered the arbitrary-bias and measured-pole arguments. These reviews supplied the pure-state check of the two product orders, the orthogonal family covering ranks one through six and exact example checks.
 
-For the fifth paper, separate Codex sessions checked the analytic reduction and the supporting planes. One contributed the independent integer verification by second-derivative interpolation and the test with a shorter radial series. The other checked the covariance sign, normalization, singular supports and dimension-four comparison, including tests at all six ranks. The proof uses the angular estimate from the third paper and the threshold estimate from the first.
+For the fifth paper, separate Codex sessions checked the analytic reduction and the supporting planes. One contributed the independent integer verification by second-derivative interpolation and the test with a shorter radial series. The other checked the covariance sign, normalization, singular supports and dimension-four comparison, including tests at all six ranks. The proof uses the angular estimate from the third paper and the threshold estimate from the first. A further independent Codex review of the revised fifth paper contributed a second exact verification of the uniform bound, three sign and orientation checks, a separate calculation of the obstruction and the spectral argument excluding a common state.
 
 For the paper near two fair qubit readouts, one independent Codex session reconstructed the binary loss and both measurement orders, tested extreme conditional means and identified a derivative check that was strengthened in the final verifier. Another contributed the [independent matrix expansion and characteristic polynomial check](checks/central/direct.py). The certificate calculation uses explicit rational matrix data. A [Lean proof](lean/CQC/CentralMatrix.lean) covers the Jordan estimate for arbitrary finite complex matrices under the stated Hermitian hypotheses.
 
