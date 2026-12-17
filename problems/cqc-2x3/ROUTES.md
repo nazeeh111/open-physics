@@ -16,6 +16,17 @@ In particular $\operatorname{Tr}\exp(\log(\alpha\otimes\tau)+L_Q+L_R)=e^{-G}>1$.
 
 Theorem 20.1 rules out commutation of the qutrit marginal with either diagonal matrix of conditional means. Corollary 23.2 requires three distinct conditional means in at least one table. Theorems 24.1 and 24.2 exclude a uniform qutrit readout and any qutrit probability at least $7/10$. The unrestricted condition in Theorem 1.1 and the sign test in Proposition 5.1 give further restrictions. Section 21 gives a sufficient test using the two tables and the qubit marginal. To apply it with tables alone one would have to cover every compatible qubit marginal. We have no proof that the matrices it requires can always be chosen.
 
+## Additional restrictions from the second paper
+
+Fix the qubit setting $X$. Put $r=I(X:R)$ and $q=I(X:Q)$. The [weighted qutrit theorem](paper/exclusion.pdf) applies to the *same* conditional qutrit ensemble for both terms. Section 5 combines it with the qubit bound. A strict violation would require
+
+```math
+q<\frac{r}{(\sqrt3-\sqrt{2(1-c_*)})^2},
+\qquad c_*\simeq0.790676.
+```
+
+This must also hold with $r=I(Z:Q)$ and $q=I(Z:R)$. The multiplier is about $0.849424$. The bounds allow both crossed informations to be small. In Section 6, a sharp Jordan product estimate with skew information gives an additional test. Its entropy bound contains an additive qubit correction. Already on product states with two nonzero biases and zero unmeasured Pauli mean, the correction can exceed the lower bound. A proof still has to account for the simultaneous constraints on both tables.
+
 ## Checks on stronger candidate arguments
 
 1. **Omitting the crossed data processing loss.** Section 7 gives a state of rank four on the span of two measured qutrit rays. Both direct crossed lower bounds lie between $-0.00001429$ and $-0.00001428$, even though $0.0011856<G<0.0011857$. Another measurement direction gives a positive lower bound. The two exact zero eigenvalues of the state are outside its specified support. The [rational verifier](checks/anc/obstruction.py) handles the four remaining eigenvalues through power sums.

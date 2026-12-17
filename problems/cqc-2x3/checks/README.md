@@ -1,5 +1,7 @@
 # Replaying the proof calculations
 
+This page covers *Complementary correlations at a fixed qubit marginal*. For *Sharp information exclusion for two qutrit bases*, see the [separate archive, certificates and checks](exclusion/README.md).
+
 Run these commands in the directory containing [the main README](../README.md). The default check uses the Python standard library, version 3.10 or newer.
 
 ```sh

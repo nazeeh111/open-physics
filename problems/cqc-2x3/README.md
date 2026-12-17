@@ -8,9 +8,31 @@ I(Z:Q)+I(X:R)-I(A:B)<1/200\ \text{bit}.
 
 Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectively. Each measured mutual information is classical. The quantum mutual information is $I(A:B)=S(\rho_A)+S(\rho_B)-S(\rho_{AB})$. The question asks whether the same excess is **at most zero**. Products give zero.
 
-[Paper](paper/complementary.pdf) · [TeX](paper/complementary.tex) · [Bundled source and certificates](paper/arxiv/complementary.tar.gz) · [Exact checks](checks/README.md) · [Lean 4](lean/README.md) · [Search and controls](experiments/README.md) · [Prior results](PRIOR.md) · [Problem statement](../../RESEARCH_PLAN.md#p2)
+[Fixed qubit marginal (PDF)](paper/complementary.pdf) · [TeX](paper/complementary.tex) · [Bundled source and certificates](paper/arxiv/complementary.tar.gz) · [Exact checks](checks/README.md) · [Lean 4](lean/README.md) · [Search and controls](experiments/README.md) · [Prior results](PRIOR.md) · [Problem statement](../../RESEARCH_PLAN.md#p2)
 
-## Cases with a proof of the zero bound
+[Sharp information exclusion for two qutrit bases (PDF)](paper/exclusion.pdf) · [TeX](paper/exclusion.tex) · [Bundled source and certificates](paper/arxiv/exclusion.tar.gz) · [Exact checks](checks/exclusion/README.md)
+
+## What a single qutrit label can reveal
+
+In the second paper let $J$ label an ensemble of qutrit states and let $\chi$ be its Holevo information. For every pair of nonnegative weights,
+
+```math
+a I(J:Q)+b I(J:R)
+\le \frac{a+b+\sqrt{(a-b)^2+4ab/3}}2\,\chi .
+```
+
+The factor is optimal for every choice of weights. At $a=b=1$ it is $1+1/\sqrt3$. The same factor is sharp for relative entropy and its infinitesimal metric. Orthogonal signals with unequal priors approaching a point mass give sharpness in the limit. These two measurements concern **one label**. The original question uses two different qubit settings.
+
+Section 5 of the second paper gives a relative bound on any excess. Write $c_*$ for the qubit coefficient defined there, about $0.790676$. Then
+
+```math
+I(Z:Q)+I(X:R)-I(A:B)
+\le \frac{1-c_*}{1+2c_*}\min\{I(Z:Q),I(X:R)\}.
+```
+
+Section 6 also gives a test using only the two matched tables and the qubit state. Let $x,y,z$ be the three qubit Pauli means and $r$ their Euclidean norm. Put $a=\mathbb{E}[\mathbb{E}(X\mid R)^2]$ and $b=\mathbb{E}[\mathbb{E}(Z\mid Q)^2]$, omitting empty columns. If $y=0$ and $81x^2z^2\le 2ab(1-r^2)$, the proposed zero bound holds.
+
+## Cases with a proof of the zero bound in the first paper
 
 Each row gives a sufficient condition. No condition in this table imposes a positive lower bound on the eigenvalues.
 
@@ -40,4 +62,4 @@ If a positive excess exists, some state attains its positive maximum. Sections 1
 
 A violation would require all four local readouts to be nonuniform. Every qutrit outcome would have probability strictly between $0$ and $7/10$. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
 
-The article credits the earlier authors and the contributions of OpenAI Codex to the proofs, computations, formalization and writing. The checks include independent reconstructions of several arguments. This work has not been peer reviewed.
+The articles credit the earlier authors and the contributions of OpenAI Codex to the proofs, computations, formalization and writing. The checks include independent reconstructions of several arguments. This work has not been peer reviewed.
