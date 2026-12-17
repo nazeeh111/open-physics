@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 177 local Lean source files and 1576 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 179 local Lean source files and 1618 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -95,11 +95,13 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [NeutralLayers](NeutralLayers.lean) | 11 | Bond and mode estimates, symmetric sums, dense and sparse planes, weighted selection and orbit counts. |
 | [NeutralVolume](NeutralVolume.lean) | 22 | Seam and torus identities, dimension counts, heat and cost estimates and a two-vector determinant. |
 | [NuclearObservations](NuclearObservations.lean) | 5 | Rank coefficients, slice counts, recursion and the omitted part. |
+| [NullPrimitive](NullPrimitive.lean) | 17 | Scalar charge estimates, filter identities, three radii, shifted integrals and point and amplification lower bounds. |
 | [OneColumn](OneColumn.lean) | 11 | Spin-two normalization, resolvent and difference identities, heat convexity and the threshold margin. |
 | [OrbitHeat](OrbitHeat.lean) | 7 | Gauge products, variance floor, entropy bookkeeping, the final power and projection loss. |
 | [OverlappingStrips](OverlappingStrips.lean) | 5 | Complementary intervals, entropy remainders, occupancy and sweep bounds. |
 | [PairedMomenta](PairedMomenta.lean) | 17 | Allocation of transfer lengths, cutoff errors, reflection, signed averages, tuple volume and spectral margins. |
 | [PairedWalls](PairedWalls.lean) | 12 | Conditional square identities, the tridiagonal precision, the Perron ratio and the endpoint correction. |
+| [PerimeterLimit](PerimeterLimit.lean) | 25 | Finite variance estimate, overlap, current, score and projection inequalities, induction, two secants and inverse-radius clock. |
 | [PerimeterOffsets](PerimeterOffsets.lean) | 5 | Noncommuting boundary offsets, triangular change of variables and the scale estimate. |
 | [PeriodicPressure](PeriodicPressure.lean) | 4 | Finite diagonal mass bound, the secant weight, marked comparison and thermal absorption. |
 | [PeriodicRank](PeriodicRank.lean) | 9 | Periodic comparison, transfer of an error summed over momenta, the common momentum argument and threshold arithmetic. |

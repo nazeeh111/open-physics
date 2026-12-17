@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 208 standalone AMS articles, 3762 rendered pages, 658 finite control programs, and 1576 local axiom reports across 177 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 210 standalone AMS articles, 3822 rendered pages, 660 finite control programs, and 1618 local axiom reports across 179 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -134,3 +134,11 @@ The [finite control](../boundary_ranks_check.py) compares Fourier determinants w
 In [the transition-rank paper](../paper/transition-ranks.tex) the fixed budget applies to combined column norms before the growing delay. Changes precede the independent random Fourier phases. The rank approximation may depend on the phases. The cap concerns momentum weights, with no bound on the number of energy transitions per mode. The signed differences in the periodic trace converge in law after fixed positive heat padding. The proof never interchanges fixed-delay convergence with an exponentially growing multiplier. Phase preparation is held fixed through the regulator limits.
 
 The [exact finite checks](../transition_ranks_check.py) compare exterior-volume sums with direct enumeration over 256 sign assignments, calculate rational projections onto graph complements and check the two-sided thermal trace, interpolation matrices and dimension counts. Signs suffice for the quadratic mean calculation. The logarithmic estimate uses continuous circle phases. The [Lean module](../lean/TransitionRanks.lean) proves finite inequalities including the passage from the one-step extension bound to the determinant estimate. The analytic and physical implications are separate.
+
+## Perimeter coefficient and null generator
+
+The [Wilson paper](../paper/perimeter-limit.tex) uses the [joint strip bound](../paper/gaussian-strips.tex) at a fixed face location across distinct slices and the [short rectangle estimate](../paper/perimeter-tails.tex). No independence of slices or of adjacent square boundaries is assumed. The area result is an upper bound on a limsup after taking a periodic volume limit. The static force is for external charges. None of these estimates supplies the strict spectral inequality in a reconstructed vacuum.
+
+The [finite controls](../perimeter_limit_check.py) use rational Dirichlet and free graphs, with an additional floating-point check of the Fourier normalization. They verify 330 stopped paths in a finite Dirichlet example, signed currents under three translations, noncommuting bond derivatives, all 128 sign assignments for two adjacent squares, tensor Casimirs and 25 rational Fourier bounds for SU(2). The [Lean file](../lean/PerimeterLimit.lean) includes a scalar variance argument, the current identity, the quadratic comparison and the two successive secant bounds. It does not formalize integration on a Lie group, the conditional-law arguments or the asymptotics.
+
+The [null translation paper](../paper/null-primitive.tex) gives a conditional implication for the selected phase. The general equivalence uses stress, energy-cut and local charge hypotheses. The absolute cost lower bound concerns the particular Maxwell trial and approximation criterion in Section 7. It is distinct from the lower bound on growth of the optimized Euclidean quotient. See the [finite checks](../null_primitive_check.py) and [Lean inequalities](../lean/NullPrimitive.lean).

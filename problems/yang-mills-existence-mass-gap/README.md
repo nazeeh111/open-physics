@@ -20,6 +20,22 @@ $$0\le m\le M_2\le 2m<\infty.$$
 
 It uses the charge on a total family of word vectors. A measurement of one arbitrary correlator does not supply this comparison. A closely related bound appears in Liuning Peng's public note of 12 December 2026 ([spin-two comparison](https://gist.github.com/Magicalliuning/ca0892771c57d149035c48c5167474ea)). Its proof has not been independently reviewed here.
 
+## What the perimeter term measures
+
+For the four-dimensional isotropic periodic Wilson law, [The perimeter coefficient and heat kernels for four-dimensional Wilson loops](paper/perimeter-limit.pdf) uses a fixed faithful action and the metric induced by its normalized real trace. For each fixed irreducible representation with Casimir $\kappa$, let $g$ be the diagonal of the inverse graph Laplacian on $\mathbb Z^3$. For every fixed $0<\epsilon<1/4$ and lattice lengths $\beta\le l,h\le\beta^{5/4-\epsilon}$, the estimate is
+
+$$
+ \mathbb E\chi(H_{l,h})=\exp[-\kappa g(l+h)/\beta]\,(1+o(1)).
+$$
+
+The character is normalized. The log estimate also gives an upper bound $\beta^{-5/2+o(1)}$ for the area coefficient in lattice units in infinite-volume limits of the periodic cubes. The estimates for a static pair take the volume limit at fixed coupling before the long-time limit. On grids, the Brownian parameter measures a change of conditioning radius. All distances in the relative estimate shrink in physical units under logarithmic tuning. The upper bound divided by the spacing squared gives no finite physical bound.
+
+## Null translations and the vacuum threshold
+
+[Null translations of the energy density and a Euclidean criterion for a vacuum gap](paper/null-primitive.pdf) tests whether a specified energy-density vector is in the range of $H-P_1$. Under its local translation law, stress and energy bounds, the test is equivalent to a positive vacuum gap. The hypothesis concerns translations on a total family of states. It gives a reason that this particular measurement can detect the full spectrum.
+
+A finite Euclidean quotient $A_n$ uses $O(n)$ point locations in a fixed physical rectangle. If the theory is gapless, $\liminf A_n/\log n>0$. An upper estimate $A_n=o(\log n)$ on any unbounded sequence would suffice. It has to hold for the selected Wilson limit with the regulator and phase limits taken at each fixed test. This upper estimate remains open.
+
 ## What survives removal of the finer mesh?
 
 For the [Wilson ball calculation](paper/ball-information.pdf) take two four-dimensional balls of radii $r,s$ and separation $R$ in lattice steps. In its weak coupling window the classical mutual information of **all links**, in nats, is
