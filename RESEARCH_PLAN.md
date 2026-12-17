@@ -10,11 +10,11 @@ The listed result folders are defaults for new work. Existing folders containing
 
 ## Physics — nazeeh111/open-physics
 
-[P3](problems/battery-locality/README.md) has a preprint proving the requested asymptotic order. P12 covers Yang–Mills, [P15](problems/werner-projective/README.md) covers Werner locality and P17 covers the two-copy quantum cloning game. All three investigations have partial results. The other ten entries in this table are queued. [External proof review](#external-proof-review) covers two earlier questions and a new full-path claim. The original statements retain their IDs.
+[P3](problems/battery-locality/README.md) has a preprint proving the requested asymptotic order. Partial results are available for [P2](problems/cqc-2x3/README.md), P12, [P14](problems/seven-qubit-qutrit/README.md), [P15](problems/werner-projective/README.md) and P17. [External proof review](#external-proof-review) covers two earlier questions and a new full-path claim. The original statements retain their IDs.
 
 | ID | Research target | Default result folder |
 | --- | --- | --- |
-| [P2](#p2) | Complementary correlations for a qubit and qutrit | `problems/cqc-2x3` |
+| [P2](#p2) | Complementary correlations for a qubit and qutrit | [`problems/cqc-2x3`](problems/cqc-2x3/README.md) |
 | [P3](#p3) | Sharp locality dependence of quantum charging power | [`problems/battery-locality`](problems/battery-locality/README.md) |
 | [P4](#p4) | Universal saddle-center birth of cycler families | `problems/cycler-family-birth` |
 | [P5](#p5) | Subcriticality in reduced rotating convection | `problems/rotating-convection-subcriticality` |
@@ -74,7 +74,7 @@ The argument uses a local analytic estimate and an integer interval certificate 
 
 ### P2. Complementary correlations for a qubit and qutrit
 
-**Result folder:** `problems/cqc-2x3`.
+[Results and proof scope](problems/cqc-2x3/README.md) · [Bundled LaTeX](problems/cqc-2x3/paper/arxiv/complementary.tar.gz)
 
 **Question.** For every density matrix $\rho_{AB}$ on $\mathbb C^2\otimes\mathbb C^3$, and every pair of local mutually unbiased orthonormal projective bases $Q_A,R_A$ and $Q_B,R_B$, is
 
@@ -87,6 +87,10 @@ I(Q_A:Q_B)+I(R_A:R_B)
 **Definitions.** The left-hand quantities are classical mutual informations of the respective joint measurement outcomes. The right-hand terms are von Neumann entropies. All logarithms use base 2. Mutual unbiasedness is required within each subsystem's pair; the quantifier includes all mixed and entangled states and all legal basis pairs.
 
 **Resolution.** A universal proof or a rigorous strict violation settles the question. A computational counterexample must certify positivity, trace one, valid basis and MUB conditions, and error bounds for the entropy comparison. Product states or a selected state family do not exhaust the target.
+
+**Partial results, 16 December 2026.** The [preprint](problems/cqc-2x3/paper/complementary.pdf) proves that the excess is strictly below $1/200$ bit for every state, with zero eigenvalues allowed. The zero bound follows if either qutrit measurement has uniform probabilities, if any qutrit outcome has probability at least $7/10$, or if each table has at most two distinct conditional qubit means. These are sufficient conditions. If a violation exists, every state attaining the maximum excess has rank six and all twelve joint probabilities positive. The [remaining question](problems/cqc-2x3/ROUTES.md) is the sign at the remaining full-rank stationary states. The project includes [exact calculations](problems/cqc-2x3/checks/README.md) and a [partial Lean 4 formalization](problems/cqc-2x3/lean/README.md).
+
+**Prior work.** [Zhang and Qian, version 4](https://arxiv.org/html/2608.14806v4) prove the bound for a uniform qubit readout and give a strict estimate for a particular two-record family. [mxym/math PR 48](https://github.com/mxym/math/pull/48) covers states classical on either subsystem in an arbitrary local basis. The [scope review](problems/cqc-2x3/PRIOR.md) distinguishes these results from the general mixed-state question.
 
 **Sources:** [Original CQC paper](https://arxiv.org/abs/1404.6496); [later discussion, Section 11](https://arxiv.org/html/2608.14806v2#S11); [Open Quantum Problems PN5](https://openquantumproblems.com/np/PN5).
 

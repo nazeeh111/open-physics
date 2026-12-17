@@ -1,0 +1,45 @@
+# Lean 4 proofs for complementary correlations
+
+This is a partial formalization. The files prove entropy results from spectral and Born data and prove several scalar estimates used in the accompanying paper. The unrestricted mixed-state inequality on a qubit and a qutrit remains open.
+
+## Reproduction
+
+Use Lean 4.19.0 with the checked-in manifest. It pins mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b`. In this directory, with elan available, run
+
+```sh
+lake exe cache get
+lake build CQC
+lake env lean -DwarningAsError=true Acceptance.lean
+```
+
+The first command retrieves precompiled mathlib dependencies and is optional for a build from source. The last file imports the public library, elaborates downstream examples including the dimensions two and three, and reports the axioms of the listed theorems. The [recorded audit](axioms.txt) covers 98 declarations. The expected dependencies are contained in `propext`, `Classical.choice` and `Quot.sound`. There are no project axioms or admissions. The numerical search and the integer certificates in the article are separate from this build.
+
+## Conventions
+
+In `CQC.Entropy`, a spectral representation consists of an orthonormal family or basis and a finite list of nonnegative real weights. A block of a classical–quantum state uses the eigenvalues **including the probability of the label**. The function `born` gives diagonal weights in a measurement basis, `entry` gives matrix entries, and `table` collects rows. The functions `quantumD`, `classicalD`, `entropy` and `information` use natural logarithms. The functions `bits`, `conditionalBits` and `mutualBits` divide by the natural logarithm of two. In particular `mutualBits` uses the classical Born table.
+
+Zero eigenvalues are permitted. When a relative entropy needs a finite value, the hypothesis `Supported` excludes overlap from a positive eigenweight of the input into the zero eigenspace of its reference. The proofs transport this property to the measured distributions. Empty rows and columns of the square roots are dealt with separately. This prevents using the totalized real logarithm or division to assign a finite value to a forbidden relative entropy.
+
+For the joint-state applications one supplies the bases of the joint state, its pinched blocks and the marginal states. The hypotheses `Aligned` and the specified overlap identities relate these resolutions. For example, the two local block measurements must have the stated common product coordinates. These hypotheses are retained in the public statements. The library does not automatically diagonalize a density matrix or construct the tensor-product identifications.
+
+## Coverage
+
+| Files in `CQC/` | Results and inputs |
+| --- | --- |
+| `LogComparison`, `Measurement`, `Holevo` | Relative entropy data processing for a rank-one projective measurement, and the ensemble bound in bits. |
+| `RecoveryKernel`, `Recovery`, `RecoveryConstant`, `RecoveryMeasured`, `RecoveryEquality`, `RecoveryEnsemble` | The divided-difference proof of the measurement remainder, the constant \(2-\sqrt2\), the two-sided likelihood identity at equality and its ensemble consequences. The ensemble identities require the measured average to match the supplied marginal. |
+| `Aligned` | The unit-coefficient loss estimate under nonnegative root pairings, and a bound in bits by the squared sum of absolute row determinants for a binary ensemble and binary measurement. |
+| `Phase`, `Cap` | The entropy increase under phase separation from squared Bloch lengths, with endpoints included, and the two-ray and conditional probability estimates for the compressed measurements. The identification with the physical Bloch vectors and the full certificate remain in the paper. |
+| `Grouping`, `Flag` | Grouping by equal posterior preserves classical mutual information, including empty columns. Two conditional means per qutrit table reduce the claim to two binary questions. The flag variance, positive-part penalty and determinant reduction are proved as scalar identities and inequalities. The underlying quantum estimates and the determinant sign certificates are outside the build. |
+| `Fisher`, `Bias` | The logarithmic mean deficit with zero eigenvalues, the skew trial inequality in spectral coordinates and a duality argument using basis readouts. The qutrit metric and gap implications use the stated quadratic certificate and, for the gap, the earlier crossed estimate with the scalar curvature input. The proofs include both penalties, 23/5 and 467/100, and the zero-variance criterion at unused outcomes. The polynomial identities and their matrix signs are checked separately in Python. |
+| `Pure`, `Binary`, `Record` | The pure-state bound from Schmidt data, the binary channel estimates and the result for a state classical on the qubit in any record basis. |
+| `Blocks`, `Unbiased` | Entropy comparisons for pinched data, including the CQC bound with a measured-basis diagonal marginal under the stated overlap conditions. |
+| `Pinch`, `Cross` | The resolvent comparison, data processing for pinching and the crossed entropy inequality. |
+| `Balance`, `Equator`, `Fair` | The reduction to an ensemble with unbiased qubit statistics and the CQC bound with one fair qubit readout for projective measurements on Bob. The two Bob bases need no overlap assumption here. |
+| `Born`, `Threshold`, `PlaneSplit` | Qutrit ray and signed threshold estimates in mutually unbiased bases, and the final scalar comparison for the line case. Disjoint qutrit records in one basis have a probability dot product of 1/3 in the other. On the span of one ray from each basis the two other outcomes split the complementary mass equally. |
+| `Radial`, `Slope`, `Curvature` | Radial and secant estimates, including the implication from the secant test to a positive Hessian determinant for unequal positive means. |
+| `Simpson`, `Quartic`, `Stability` | The scalar covariance argument conditional on the qutrit moment inequality, the quartic bound with its sharp specialization and limiting quadratic estimates. |
+
+For the fair-readout result of Zhang and Qian, see `CQC.Entropy.fair_cqc`. The `Fin 2` and `Fin 3` instance in `Acceptance.lean` spells out the spectral inputs. For the measurement loss, start with `CQC.Entropy.Recovery.measured_gain` and `CQC.Entropy.Recovery.holevo_equality`. The latter yields commutation with each diagonal posterior, including the zero-weight convention.
+
+The paper credits the prior mathematical results used here. The optimization over qubit marginals, the full neighborhood and stationary-point arguments, the multivariate trace inequality and the polynomial verifications are outside this formalization.

@@ -1,0 +1,64 @@
+# Replaying the proof calculations
+
+Run these commands in the directory containing [the main README](../README.md). The default check uses the Python standard library, version 3.10 or newer.
+
+```sh
+python3 -I -B checks/paper.py
+python3 -E -s -B checks/test_package.py
+python3 -I -B checks/paper.py --compile
+python3 -I -B checks/paper.py --replay
+```
+
+The first command checks the listed SHA-256 hashes, inventory, archive paths, file types and exact bytes. It requires the top-level TeX source and the 33 inputs under `anc/` in the archive. The tests also reject a damaged member, a duplicate, an unexpected path, a symbolic link, a missing source and an edited proof file. The third command compiles the extracted source three times with pdfLaTeX and shell escape disabled. It checks for missing glyphs, unresolved references, LaTeX warnings and overfull boxes. It compares PDF bytes with the included PDF. Byte identity can depend on the fonts and TeX distribution.
+
+The fourth command runs **all 15 proof calculations** inside a temporary copy extracted from [the same archive](../paper/arxiv/complementary.tar.gz). It can take considerable time. The two plane calculations and the commuting-score test are the largest jobs. To use two worker processes where supported and speed up integer matrix elimination with a local C compiler supporting 128-bit integers, run
+
+```sh
+python3 -I -B checks/paper.py --replay --accelerate --jobs 2
+```
+
+The optional helper is built from the bundled `anc/schur.c`. The Python path is the default. The programs need no network access or external optimizer. To select individual calculations, repeat the `--only` option. For example, to check the new qutrit marginal tests and the example in Section 7, run
+
+```sh
+python3 -I -B checks/paper.py --only fair --only bias --only obstruction
+```
+
+## Proof inputs
+
+The [article](../paper/complementary.pdf) gives the algebraic reductions. The entries below are the task names. They name the verifier under [anc/](anc/) with the extension `.py` removed. The [evidence directory](evidence/) contains captured output. The proof rests on the checks of identities and inequalities, including the data files, together with the reductions in the article.
+
+| Task | Sections | What the code verifies |
+| --- | --- | --- |
+| `excess` | 2–5 | Tangents and the strict two-sided bracket for the unrestricted optimum |
+| `qutrit` | 5 | Paired affine bounds and the cover giving an excess below 1/200 bit |
+| `obstruction` | 7 | Failure of the two direct crossed estimates and positivity of the rotated estimate and true gap |
+| `product` | 9 | The Weyl coefficient identity and Hermitian matrix signs for the covariance bound |
+| `frame` | 10 | The qutrit compression inequality with a separate Gram certificate |
+| `plane` | 10–11 | The angular polynomial bounds on the uniform plane and the additional-outcome inequality |
+| `stability` | 12 | Polynomial signs for the three-weight estimate |
+| `event` | 15 | The two-event argument with a free qubit reference |
+| `pressure/littles`, `pressure/knots` | 19 | Matrix inequalities for the prescribed table |
+| `commuting` | 20 | The two determinant tests for a commuting score |
+| `planes` | 22 | The six interval certificates for arbitrary states on the exceptional plane |
+| `questions` | 23 | Penalized determinant tests after pinching into the plane and its complement |
+| `fair` | 24 | Dual metric estimates assuming one uniform qutrit law |
+| `bias` | 24 | Dual metric estimate assuming a qutrit outcome of probability at least 7/10 |
+
+The distinct names `plane` and `planes` refer to different results. The first concerns arbitrary two-dimensional supports with uniform eigenweights. The second concerns arbitrary weights on the span of two particular measured rays.
+
+## Verification record
+
+All 15 calculations were run using Python 3.14.7, in separate batches. The [recorded outputs](evidence/) are for comparison on replay. The rational and integer checks establish the finite steps listed above. The reductions to those steps require the proofs in the paper. In particular the calculations do not test a finite sample in place of the full state space.
+
+The extracted archive was compiled with pdfTeX 1.40.29 (TeX Live 2026). The resulting PDF matched the included PDF byte for byte. All 111 rendered pages were visually checked. The two SHA-256 digests are
+
+```text
+1c985fada81ffc7f36c8c341f75b8d9192bc76ead49d36b93253bb41b3468ccf  paper/arxiv/complementary.tar.gz
+c6f295024a011758b5a52333c61c726a7c836dbc357a50528fda868c6c79041a  paper/complementary.pdf
+```
+
+## Repacking the source
+
+Run `python3 -E -s -B checks/make_source.py new-source.tar.gz` with an unused output path. The command writes a gzip-compressed ustar archive with fixed metadata and rereads every member. All verification inputs are included. To compile manually, extract to a clean directory and run `pdflatex -no-shell-escape -halt-on-error complementary.tex` three times at the archive root. References are typeset directly in the source. No external figures or bibliography processors are needed.
+
+The [Lean library](../lean/README.md) and [exploratory search](../experiments/README.md) have separate coverage and dependencies.

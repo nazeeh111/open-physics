@@ -1,0 +1,42 @@
+# Where a general proof is missing
+
+Use $G=I(A:B)-I(Z:Q)-I(X:R)$ in nats on this page. The sign is unchanged in bits. Write $\alpha=\rho_A$ and $\tau=\rho_B$. The theorem numbers below refer to the [paper](paper/complementary.pdf).
+
+## A necessary equation
+
+Suppose that $G$ is negative somewhere. Continuity on the compact state space gives a negative minimum. Theorem 18.1 and Corollary 22.2 force every state attaining such a minimum to have full rank and all twelve joint probabilities strictly positive. The singular case analysis uses the coefficient of the entropy of a new small eigenvalue. It also keeps the terms from new small outcome probabilities. The plane left by this analysis is the span of one measured ray from each basis on the qutrit. A separate inequality applies on that entire plane.
+
+For a measurement table $p_{ij}$ let $L$ be the matrix diagonal in the corresponding product basis with entries $\log(p_{ij}/(p_i p_j))$, using the two marginals of that table. At a negative minimum the first variation gives
+
+```math
+\log\rho=\log(\alpha\otimes\tau)+L_Q+L_R+G\,\mathbf1.
+```
+
+In particular $\operatorname{Tr}\exp(\log(\alpha\otimes\tau)+L_Q+L_R)=e^{-G}>1$. Both likelihoods must be those of the same state. Bounding this trace by one for all remaining stationary states would prove the conjecture, including for states of lower rank. We have no such bound and no certified negative gap.
+
+Theorem 20.1 rules out commutation of the qutrit marginal with either diagonal matrix of conditional means. Corollary 23.2 requires three distinct conditional means in at least one table. Theorems 24.1 and 24.2 exclude a uniform qutrit readout and any qutrit probability at least $7/10$. The unrestricted condition in Theorem 1.1 and the sign test in Proposition 5.1 give further restrictions. Section 21 gives a sufficient test using the two tables and the qubit marginal. To apply it with tables alone one would have to cover every compatible qubit marginal. We have no proof that the matrices it requires can always be chosen.
+
+## Checks on stronger candidate arguments
+
+1. **Omitting the crossed data processing loss.** Section 7 gives a state of rank four on the span of two measured qutrit rays. Both direct crossed lower bounds lie between $-0.00001429$ and $-0.00001428$, even though $0.0011856<G<0.0011857$. Another measurement direction gives a positive lower bound. The two exact zero eigenvalues of the state are outside its specified support. The [rational verifier](checks/anc/obstruction.py) handles the four remaining eigenvalues through power sums.
+2. **Extrapolating the Hessian at a product.** A small positive quadratic form at a product with fixed marginals does not by itself give a sign far away. Even monotonicity on straight lines from products fails. Section 14 compares two points on such a line using the fourth-order term in the gap.
+3. **Adding inequalities for individual pairs of outcomes.** Theorem 15.1 charges one event from each basis. Adding the nine inequalities repeats the quantum cost nine times, and each classical term only three times.
+4. **Comparing a derivative at each integration parameter.** A full-rank example below rejects this strengthening even when the second party is classical.
+
+## A check with mixed conditional qubits
+
+In the $R$ basis take three orthogonal classical records of weight $1/3$. On them put the respective qubit states $(\mathbf1+xX+zZ)/2$ with coordinates
+
+```math
+(x,z)=(92,7)/100,\quad (88,13)/100,\quad (90,10)/100.
+```
+
+All three squared lengths are below one. The six eigenvalues are $(1\pm\sqrt{x^2+z^2})/6$, so the state is positive definite and has trace one. Use $Q$ Fourier relative to $R$ and Pauli $Z,X$ on the qubit. The $Q$ law is uniform independently of the record. Replace every pair $(x,z)$ by $(v x,v z)$ for $0\le v\le 1$. Let $r=\sqrt{x^2+z^2}$ and $g(w)=\log 2-h((1+w)/2)$ for binary entropy $h$ in nats.
+
+The gap on this path is the average of $g(vr)-g(vx)$ minus the same function evaluated at the **mean coordinates**. This follows by the direct sum entropy formula and independence in the first table. Its derivative at $v=1$ replaces $g(w)$ by $w\operatorname{arctanh}w$, whose integral representation has integrand $w^2/(1-t^2w^2)$ for $0\le t\le 1$. Hence the pointwise difference is the average of
+
+```math
+f_t(x,z)=\frac{x^2+z^2}{1-t^2(x^2+z^2)}-\frac{x^2}{1-t^2x^2}
+```
+
+minus $f_t(0.9,0.1)$. At $t=1$ it is exactly $-9034666975/2394410558688$, and it is negative also at $99/100$. Integration gives a positive derivative. The [exact calculation](experiments/derivative.py) bounds that derivative between $0.0007331119$ and $0.0007331120$, and the original gap between $0.0003744068$ and $0.0003744069$ nats. It sums 192 terms and bounds each tail by a geometric series. There is no violation here.

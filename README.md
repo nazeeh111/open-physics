@@ -24,9 +24,12 @@ The [seven-qubit qutrit problem](problems/seven-qubit-qutrit/README.md) remains 
 
 [P14 · Statement](RESEARCH_PLAN.md#p14) · [Paper](problems/seven-qubit-qutrit/paper/qutrit.pdf) · [Exact checks](problems/seven-qubit-qutrit/checks/README.md) · [Lean 4 coverage](problems/seven-qubit-qutrit/lean/README.md) · [LaTeX and certificates](problems/seven-qubit-qutrit/paper/arxiv/qutrit.tar.gz)
 
+The [complementary correlations preprint](problems/cqc-2x3/paper/complementary.pdf) bounds the excess of the two measured mutual informations over the quantum mutual information by strictly less than $1/200$ bit for every qubit–qutrit state. The proposed zero bound holds for a uniform qutrit readout, a qutrit outcome of probability at least $7/10$, and other classes. Any state maximizing a positive excess would have rank six. The general inequality remains open.
+
+[P2 · Statement](RESEARCH_PLAN.md#p2) · [Proofs and scope](problems/cqc-2x3/README.md) · [Exact checks](problems/cqc-2x3/checks/README.md) · [Lean 4 coverage](problems/cqc-2x3/lean/README.md) · [LaTeX and certificates](problems/cqc-2x3/paper/arxiv/complementary.tar.gz)
+
 ## Research queue
 
-- [P2 · Complementary correlations for a qubit and qutrit](RESEARCH_PLAN.md#p2)
 - [P4 · Universal saddle-center birth of cycler families](RESEARCH_PLAN.md#p4)
 - [P5 · Subcriticality in reduced rotating convection](RESEARCH_PLAN.md#p5)
 - [P6 · Sharp bandwidth bound for inverse wave imaging](RESEARCH_PLAN.md#p6)
