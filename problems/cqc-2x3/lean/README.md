@@ -4,6 +4,8 @@ This is a partial formalization. The files prove entropy results from spectral a
 
 For the two additional modules on squared Hellinger distance and the relative entropy remainder, see [formal scope and reproduction](Roots.md).
 
+For the conditional mean tests and the small-signal estimates, see [the fourth paper’s formal coverage](Signals.md).
+
 ## Reproduction
 
 Use Lean 4.19.0 with the checked-in manifest. It pins mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b`. In this directory, with elan available, run
