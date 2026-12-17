@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 54 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 68 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -48,6 +48,9 @@ The two general estimates take the indicated numerical bounds from the three-cop
 | File | Formal conclusion | Inputs left to the paper and the exact checkers |
 | --- | --- | --- |
 | [Cubic](Q733/Cubic.lean) | The additive formula, total squared norm $9/5$, orthogonality propagation and upper bound $27/80$ | Symmetry with zero diagonal, vanishing sum, total ordered squared norm 18, total row squared norm 45, the projection inequality and the initial orthogonality |
+| [PlaneGeometry](Q733/PlaneGeometry.lean) | Selected algebraic deductions in the square, path and two-path cases, including the final coefficient comparison | Reduction to the three cases, projection identities, polynomial eliminations and positive tests |
+| [CutRank](Q733/CutRank.lean) | The matrix rank inequality for three pairs of rectangular matrices and its rank-twelve consequence for the four-qubit cut | Identification of the spin-real coordinates with the even Pauli tests. The additional estimate using the largest word rank is proved in the paper |
+| [EvenMass](Q733/EvenMass.lean) | The rank interval, interpolation for the spectral variance and a counting implication from pair inequalities | Exact bounds for the second and third moments, the purity and rank inequality, and the pairwise lower bounds. The stronger counts use combinatorics in the paper and checker |
 | [Split](Q733/Split.lean) | The split enumerator identity and the incident bound | Identification of the physical masses with the transform rows, nonnegativity and detection |
 | [Exterior](Q733/Exterior.lean) | A nonzero alternating matrix from two orthonormal columns and a contradiction given an exterior-square certificate | Graph reduction, coefficient identities and the superposition cases |
 | [Spectral](Q733/Spectral.lean) | The projection estimate and finite-sum spectral contradiction from the listed moment and eigenvector bounds | Physical spectral decomposition, real-direction construction and the rational three-copy tests |

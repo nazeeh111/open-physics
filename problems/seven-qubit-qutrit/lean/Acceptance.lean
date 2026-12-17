@@ -108,3 +108,31 @@ import Q733
 #print axioms Q733.Binary.pure_word_cuts
 #check Q733.Binary.pure_encoder_cuts
 #print axioms Q733.Binary.pure_encoder_cuts
+#check Q733.CutRank.skew_join
+#print axioms Q733.CutRank.skew_join
+#check Q733.CutRank.diagonal
+#print axioms Q733.CutRank.diagonal
+#check Q733.CutRank.three_columns
+#print axioms Q733.CutRank.three_columns
+#check Q733.CutRank.four_qubits
+#print axioms Q733.CutRank.four_qubits
+#check Q733.PlaneGeometry.square_lengths
+#print axioms Q733.PlaneGeometry.square_lengths
+#check Q733.PlaneGeometry.three_parts
+#print axioms Q733.PlaneGeometry.three_parts
+#check Q733.PlaneGeometry.path_symmetric
+#print axioms Q733.PlaneGeometry.path_symmetric
+#check Q733.PlaneGeometry.path_unequal
+#print axioms Q733.PlaneGeometry.path_unequal
+#check Q733.PlaneGeometry.fork_equal
+#print axioms Q733.PlaneGeometry.fork_equal
+#check Q733.PlaneGeometry.fork_angle
+#print axioms Q733.PlaneGeometry.fork_angle
+#check Q733.PlaneGeometry.final_bound
+#print axioms Q733.PlaneGeometry.final_bound
+#check Q733.EvenMass.rank_range
+#print axioms Q733.EvenMass.rank_range
+#check Q733.EvenMass.spectral_variance
+#print axioms Q733.EvenMass.spectral_variance
+#check Q733.EvenMass.all_but_one
+#print axioms Q733.EvenMass.all_but_one

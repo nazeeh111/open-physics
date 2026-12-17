@@ -22,6 +22,20 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## Four sites and the cubic relations
+
+For four sites $T$, sum $d(E)$ only over Paulis of support exactly $T$ to obtain $\delta_T$. An unordered pair of such sets has intersection size one, two or three. The average of the two defects is invariant under their exchange, so three separate integer certificates give bounds for the **sum** in all cases. These restrictions hold without a purity assumption.
+
+| Defect threshold | Minimum number of four-site sets strictly above it |
+| --- | --- |
+| 0.0067 | 34 |
+| 0.236 | 33 |
+| 0.4019 | 30 |
+
+If one defect vanishes, every even-weight Pauli on those four sites is detected. In a basis fixed by spin reversal these operators span the real symmetric matrices. An inequality for the three matrices of codeword coefficients bounds the rank of the spin-averaged marginal by twelve. Three-copy inequalities then bound its rank from below and separate its spectrum from that of a normalized projection. These conclusions allow nontrivial logical action on triples within the four sites.
+
+In the pure case the 21 alternating pair contractions are sums of seven vectors. To rule out a two-dimensional span, the proof uses the lines through those sums and the graph of pairs whose sum vanishes. A square, a path with an edge and two paths are the only remaining cases. For the last one an extra rank-one state is determined by the seven vectors. Its relations to the code projector yield a separate integer certificate. Higher-dimensional spans remain possible under these arguments.
+
 ## Reading a logical measurement
 
 The measurement question concerns the probabilities on *every* logical input. If a triple could measure a nontrivial logical projection, the two outcome subspaces would have unique reduced states. These would be spin reversals of one another and would fill complementary four-dimensional subspaces. Positive partial transpose on two cuts would reduce the difference of the effects to a tensor with only weight-three terms. The same reduction follows directly for a pure code.

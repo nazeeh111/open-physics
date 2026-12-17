@@ -17,8 +17,10 @@ The argument in [the paper](paper/qutrit.pdf) uses the [Knill–Laflamme criteri
 
 The measurement argument uses the setting of [Bény, Kempf and Kribs](https://arxiv.org/abs/0705.1574), the [Peres partial transpose criterion](https://arxiv.org/abs/quant-ph/9604005) and the inclusion of local protocols in separable operations described by [Chitambar, Leung, Mančinska, Ozols and Winter](https://arxiv.org/abs/1210.4583). In this problem the requirement is exact realization of a logical projection on the entire code, with no prescribed state after measurement.
 
+The rank argument for a possible exceptional four-site set is related to [Wang and Xia, *Upper bounds of rates of complex orthogonal space–time block codes*](https://doi.org/10.1109/TIT.2003.817830). Their Theorem 1 gives the three-quarter bound for the common-norm case. The paper here gives the rank argument directly and also keeps track of the dimensions of the individual images.
+
 ## Status check
 
 The check through 17 December 2026 covered the QIQCOP entry, arXiv and indexed public proof discussions, GitHub results and the public branches of [open-physics](https://github.com/nazeeh111/open-physics/branches). The matching repository target is [P14, Seven-qubit code for one logical qutrit](../../RESEARCH_PLAN.md). The [public Shoal problem](https://shoal.club/shoal/qubit-code-7-3-3) described the same mathematical target and had no passing solution listed at inspection. No independent construction or unrestricted nonexistence proof was located. A literature search cannot rule out an unindexed or unpublished result.
 
-This work leaves the two-versus-three alternative open. The new restrictions in the accompanying manuscript address degeneracy, intersections with stabilizer subspaces, local measurements, spin reversal on every logical two-plane and transversal symmetries. The one-test deletion theorem solves a precisely stated relaxation.
+This work leaves the two-versus-three alternative open. The new restrictions in the accompanying manuscript address degeneracy, intersections with stabilizer subspaces, local measurements, exact four-site supports, the cubic span in pure codes, spin reversal on every logical two-plane and transversal symmetries. The one-test deletion theorem solves a precisely stated relaxation.

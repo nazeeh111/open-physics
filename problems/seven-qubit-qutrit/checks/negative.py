@@ -10,6 +10,9 @@ import check
 import candidate
 import degree6
 import degree8
+import forks
+import foursets
+import path
 import cubic
 import logical3
 import planes
@@ -78,6 +81,18 @@ def main():
            degree8.rank_psd,[[a,a],[a,a-1]])
     reject('asymmetric four-copy input','raw transpose',degree8.raw_symmetry,
            {bytes([0]*6+[2]):1,bytes([0]*6+[4]):0})
+    reject('cubic marker in the wrong slot','equation type or support',
+           forks.identity,(Counter(),Counter()),'u','1110000',1)
+    reject('reversed leaf inequality','positive multiplier',
+           forks.add_test,(Counter(),Counter()),['l'],[1],-1)
+    reject('division by a nonconstant leading coefficient','leading term',
+           path.remainder,path.z**2,path.t*path.z,1)
+    reject('unjustified four-site equation','uncertified support',
+           foursets.upper,{'tests':[],'eq':[['1111000',1]]},(1,3,3),[],{})
+    reject('exchange of unequal groups','group exchange',
+           foursets.upper,{'tests':[],'eq':[]},(1,2,4),[],{},True)
+    reject('empty overlap proof','two-set lower bound',
+           foursets.two,{'tests':[],'eq':[]},1)
     den,constant,terms=supports.identities[5]
     reject('wrong support bound','split identity',supports.identity,5,
            (den,constant+1,terms))

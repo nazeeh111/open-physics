@@ -11,3 +11,6 @@ import Q733.Cubic
 import Q733.Incident
 import Q733.CutWeights
 import Q733.CutMass
+import Q733.CutRank
+import Q733.PlaneGeometry
+import Q733.EvenMass
