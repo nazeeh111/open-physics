@@ -46,6 +46,8 @@ python3 -I -B one_short.py --require-full two
 | [cubic.py](cubic.py) | Three-copy equations | The three Gram entries for the pair contractions and the two zero norms |
 | [stars.py](stars.py) | spinall.json, spinfour.json, spinthree.json | The incidence identity and the three strict bounds on the sum of the spin-reversed pair masses |
 | [planes.py](planes.py) | plane.json, planepure.json | Positive lower bounds at a given site on all logical two-planes with and without the purity hypothesis |
+| [logical3.py](logical3.py) | logical3.json | Opposite parity on a logical plane and line. Rebuilds the local matrices, signed moments, 825 equations and 153 positive tests |
+| [schmidt.py](schmidt.py) | Generated rows | Weight-four identity and the arithmetic for the four rank thresholds |
 | [relaxed.py](relaxed.py) | Generated rows | Dimension identity at sizes 3, 4 and 5 |
 | [one_short.py](one_short.py) | one.txt, two.txt | Direct compression of both sign tables and their four-column extensions |
 | [candidate.py](candidate.py) | Optional JSON | Independent Gaussian-integer matrix checker and controls |

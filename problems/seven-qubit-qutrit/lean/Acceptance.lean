@@ -78,3 +78,33 @@ import Q733
 #print axioms Q733.Binary.incident_expansion
 #check Q733.Binary.spin_incident
 #print axioms Q733.Binary.spin_incident
+#check Q733.Binary.physical_simplex
+#print axioms Q733.Binary.physical_simplex
+#check Q733.Binary.word_triplet
+#print axioms Q733.Binary.word_triplet
+#check Q733.Binary.physical_fourth
+#print axioms Q733.Binary.physical_fourth
+#check Q733.Binary.four_estimate
+#print axioms Q733.Binary.four_estimate
+#check Q733.Binary.four_threshold
+#print axioms Q733.Binary.four_threshold
+#check Q733.Binary.four_pure
+#print axioms Q733.Binary.four_pure
+#check Q733.Binary.word_estimate
+#print axioms Q733.Binary.word_estimate
+#check Q733.Binary.word_threshold
+#print axioms Q733.Binary.word_threshold
+#check Q733.Binary.pure_word_estimate
+#print axioms Q733.Binary.pure_word_estimate
+#check Q733.Binary.three_count
+#print axioms Q733.Binary.three_count
+#check Q733.Binary.four_count
+#print axioms Q733.Binary.four_count
+#check Q733.Binary.word_good_cut
+#print axioms Q733.Binary.word_good_cut
+#check Q733.Binary.encoder_good_cuts
+#print axioms Q733.Binary.encoder_good_cuts
+#check Q733.Binary.pure_word_cuts
+#print axioms Q733.Binary.pure_word_cuts
+#check Q733.Binary.pure_encoder_cuts
+#print axioms Q733.Binary.pure_encoder_cuts

@@ -22,6 +22,12 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## Reading a logical measurement
+
+The measurement question concerns the probabilities on *every* logical input. If a triple could measure a nontrivial logical projection, the two outcome subspaces would have unique reduced states. These would be spin reversals of one another and would fill complementary four-dimensional subspaces. Positive partial transpose on two cuts would reduce the difference of the effects to a tensor with only weight-three terms. The same reduction follows directly for a pure code.
+
+The resulting involution is a real linear combination of three products of equal Pauli axes in appropriate local bases. A rotation to one axis can entangle the three sites. The proof checks its effect on each scalar compression, including the terms meeting the triple in one site. This justifies the reduction only under the stated hypothesis. Separate rank-two and rank-one logical projectors then give an integer contradiction for the two parity classes. A joint measurement with entangled effects on an impure code is still possible as far as this argument goes. The proof does not exclude perfect discrimination of two specified words alone.
+
 ## What failed to decide the question?
 
 **Removing an equation.** Deleting any test admits four columns. A three-column subframe can be chosen to give exactly the prescribed failure. The two [sign](checks/one.txt) [tables](checks/two.txt) are useful as controls or initial points. The full checker rejects both.

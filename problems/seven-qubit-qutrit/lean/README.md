@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 39 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 54 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -29,6 +29,19 @@ The following results use rectangular complex matrices on the seven-qubit space.
 - [Graph](Q733/Graph.lean) evaluates the compression of any Pauli on a graph basis. [Examples](Q733/Examples.lean) uses this formula and a binary syndrome to prove the isometry and every retained test for two explicit four-column examples. The scale is \((1+\mathrm i)/16\), the same normalization as \(1/\sqrt{128}\) up to phase.
 - [Rename](Q733/Rename.lean) and [Rotate](Q733/Rotate.lean) prove covariance under site permutations and changes of Pauli axis. [Deletion](Q733/Deletion.lean) proves `maximum_after_deletion` for every label of weight one or two, including existence of four columns that fail exactly that test.
 - [Lower](Q733/Lower.lean) provides three columns for each reduced list, an explicit two-column code for the full list and `two_or_three` for the full maximum. The stronger result in [Triple](Q733/Triple.lean) proves that a three-column subframe can be chosen to fail exactly the deleted test. If every three-column section through the first column passed it, the entire four-column matrix would too.
+
+## Balanced cuts
+
+[CutWeights](Q733/CutWeights.lean) derives the exact dimension-three weight identity and the weight-four identity directly from the complex columns and the low-weight tests. It treats an arbitrary unit logical input by composing the encoding with a one-column isometry. [CutMass](Q733/CutMass.lean) counts the supports contained in each cut and proves the following bounds on the Pauli sums $q$.
+
+| Reduction | Number of sets | Strict bound |
+| --- | --- | --- |
+| Individual word, triples | At least 1 | $q<1/3$ |
+| Pure code, individual word, triples | At least 7 | $q<1/4$ |
+| Normalized projector, four sites | At least 2 | $q<1/3$ |
+| Pure code, normalized projector, four sites | At least 8 | $q<3/13$ |
+
+The two general estimates take the indicated numerical bounds from the three-copy certificates as inputs. The pure estimates assume zero first and second Pauli masses, with the pure encoding estimate also taking the zero spin overlap as input. The identification of the sums with reduced purities, the eigenvalue argument for singular reductions and the resulting rank bounds remain paper proofs.
 
 ## Conditional parts of the proof
 

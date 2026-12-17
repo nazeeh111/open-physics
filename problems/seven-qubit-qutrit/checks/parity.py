@@ -130,9 +130,10 @@ def symmetric(M,n):
 
 
 @lru_cache(maxsize=None)
-def group(k,perm,flip,l):
+def group(k,perm,flip,l,n=None):
     h=3 if k else 2
-    n=4 if k else 3
+    if n is None:
+        n=4 if k else 3
     check(len(l)==h and list(l)==sorted(l,reverse=True)
           and l[-1]>=0 and sum(l)<=n,'invalid shape')
     H,M=site(k,perm,flip)

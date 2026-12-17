@@ -11,6 +11,7 @@ import candidate
 import degree6
 import degree8
 import cubic
+import logical3
 import planes
 import stars
 import supports
@@ -94,6 +95,14 @@ def main():
            Counter(),['cup','1',0,0,0,0],[1],1)
     reject('mixed scalar variance','scalar test',planes.scalar,
            Counter(),('D','01',1,1),1)
+    reject('logical gate swap at high weight','swap test',logical3.equation,
+           Counter(),('e','000','0000333',1),1)
+    reject('logical gate alternation on wrong slots','wedge rank',logical3.equation,
+           Counter(),('t','001','0000000',1),1)
+    reject('logical gate negative test','positive form',logical3.power,
+           Counter(),['sq','000','0000000'],[1],-1)
+    reject('logical gate cross term as square','square',logical3.power,
+           Counter(),['sq','010','0000000'],[1],1)
     print('All mutation tests passed.')
 
 
