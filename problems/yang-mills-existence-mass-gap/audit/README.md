@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 206 standalone AMS articles, 3721 rendered pages, 656 finite control programs, and 1543 local axiom reports across 175 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 207 standalone AMS articles, 3743 rendered pages, 657 finite control programs, and 1560 local axiom reports across 176 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -122,3 +122,9 @@ The review files are internal checks of specified steps and include objections t
 The [physical multiplet paper](../paper/physical-axes.tex) takes fixed registration, then finer cutoff removal and the volume limit for each fixed finite list, before taking the growing registration limit. Its passage to a supported phase of zero weight uses all fixed even arities before the positive tilt is removed. The hypotheses include localization and product comparison at positive separation with spatial coordinate ties. The [group statement review](group-recheck.md) is separate. These input estimates and their specialization to an externally constructed theory have not all been formally verified here.
 
 The [rational polynomial check](../physical_axes_check.py) differentiates the fourth power of the Minkowski quadratic before imposing any special kinematics. It checks all 441 entries against the rest formula and the exact energy marginal. It tests sample ranks, the one-sided boundary value and the strip coefficient by a separate radial integration. The [Lean module](../lean/PhysicalAxes.lean) includes the tilt limit, the rest kernel characterization and the Chebyshev coefficient bound. The two spectral measures in Section 10 of the article are examples at the level of translations. They do not realize the asserted gauge dynamics.
+
+## Translation ranks
+
+In [the translation-rank paper](../paper/boundary-ranks.tex), Theorem 1.1 uses Lorentz covariance in a given positive-energy representation. The boundary matching in Theorem 4.1 requires the history, reflection and mark inputs of Section 3. Theorem 6.2 uses physical projection in positive-semidefinite order before testing a small eigenvalue. A norm approximation with an unquantified error would fail as an additive comparison on that eigenvalue. The binary experiment records both sampled indices. The theorem gives a necessary lower bound on the error, with no matching upper bound for the Wilson law.
+
+The [finite control](../boundary_ranks_check.py) compares Fourier determinants with triangular products, reconstructs a two-mark boundary prediction and computes a separate family of signed binary laws by direct summation. The [Lean module](../lean/BoundaryRanks.lean) verifies the finite complex rank obstruction and its inheritance under a positive additional quadratic form, as well as counting, threshold and observation identities. It does not formalize the spectral asymptotics or the history.

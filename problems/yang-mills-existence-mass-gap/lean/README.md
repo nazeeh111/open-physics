@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 175 local Lean source files and 1543 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 176 local Lean source files and 1560 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -24,6 +24,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [AxialLifts](AxialLifts.lean) | 5 | Twisted transfer, correction, adjoint and quotient-kernel identities. |
 | [BallInformation](BallInformation.lean) | 15 | Curl and radial energy identities, entropy powers, gamma moments and uniform loss on shrinking spectral intervals. |
 | [BianchiWinding](BianchiWinding.lean) | 6 | Cube matrices and injectivity implications, propagation of the twist cost and degree counts. |
+| [BoundaryRanks](BoundaryRanks.lean) | 17 | Null coefficients, entry estimates, complex rank obstruction, polynomial dimensions, projected Gram bound, sign contrast and density loss. |
 | [BridgeBlock](BridgeBlock.lean) | 17 | Action and duration bounds, projected comparisons, first visits and block costs. |
 | [BridgeFisher](BridgeFisher.lean) | 7 | Phase cancellation, variational gradients, dispersion and the critical pressure coefficient. |
 | [CalibratedRank](CalibratedRank.lean) | 8 | Diagonal selection, two cuts, isolation, clipping, common initial state and threshold comparison. |

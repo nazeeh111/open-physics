@@ -50,6 +50,12 @@ The paper also estimates the physical joint measure in scaled variables $u=tE$, 
 
 This measures high energies. In the outer half of this thin strip the invariant masses have order $\sqrt{\epsilon}/t$, which diverges in the resolved regime. Section 10 gives an explicit spectral comparison in which deleting any fixed interval of small invariant masses preserves the precision of the high-energy estimate. The missing strict bound at fixed physical momentum therefore remains essential.
 
+## What can an approximation of two distant regions detect?
+
+[Translation ranks and boundary observables in a selected vacuum](paper/boundary-ranks.pdf) gives the exact correction to the exponential rate for a spatial translation kernel on a bounded cube. In fixed physical units, at rank $k(\log t/t)^3\to s$ the rate of the best uniform error is $m_u+2(6s)^{1/3}$, where $m_u$ is the lower energy edge of the vector used. The paper constructs a vector of full spectral support under explicit hypotheses on one selected history. It also gives a test using one sampled position and a random sign at each end, on one level with $O(t^4)$ links per region.
+
+The rank correction occurs even when $m=0$. To infer a positive gap from the joint law in Theorem 6.2 at fixed spatial size, a rate strictly greater than $2(6s)^{1/3}$ is needed. This strict estimate is still open. The level used in the test is a retained level after cutoff removal, infinite volume and phase selection.
+
 ## Independent tests of the physical threshold
 
 * The [temporal energy-density response](paper/one-column.pdf) at a single spatial point uses the translation law on a dense family. Under its hypotheses a strictly positive threshold is equivalent to a cubic expansion with remainder $o(\lambda^{7/2})$ in squared lattice frequency $\lambda$ at zero. In a gapless phase even continuous positive spectrum approaching zero forces a fourth derivative of order at least $\lambda^{-1/2}$. Comparisons away from zero leave that small-frequency upper estimate open.
