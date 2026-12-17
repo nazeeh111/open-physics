@@ -417,14 +417,14 @@ K_G(3)=\sup_{M,x_i,y_j}
 
 [Acín, Gisin and Toner](https://arxiv.org/abs/quant-ph/0606138) identify locality with $vK_G(3)\le1$. Indeed the finite local correlation polytope is the convex hull of the deterministic sign products. Its support inequalities give exactly this test, since flipping one party absorbs the minus sign. A shared fair flip of both outputs preserves each correlation and restores uniform marginals, hence the whole binary joint law. Trivial projectors can be handled by constant outputs.
 
-**Partial result, 16 December 2026.** The [preprint](problems/werner-projective/paper/werner.pdf) and [checks](problems/werner-projective/checks/README.md) give
+**Partial result, 17 December 2026.** The [spherical model](problems/werner-projective/paper/werner.pdf) and the [transport bound](problems/werner-projective/paper/transport.pdf) give
 
 ```math
-0.691985193865<v_c<0.692319635,\qquad
-1.444419527405<K_G(3)<1.445117625155.
+0.691985193865<v_c<0.692318152,\qquad
+1.44442262<K_G(3)<1.445117625155.
 ```
 
-The lower visibility bound has a model on the whole sphere. The upper visibility bound uses the small first moment and cap estimates in [Pokutta’s dyadic argument](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). An integer matrix of order 77,500 witnesses nonlocality at $0.692329$. The target $K_G(3)\le250/173\approx1.4450867052$ remains undecided.
+The [local model](problems/werner-projective/checks/README.md) covers the whole sphere. The new [upper bound](problems/werner-projective/transport/README.md) uses a positive transfer between spherical grids, together with the small first moment estimate and discrete searches of [Pokutta](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). Integer matrices of orders 77,500 and 600,000 certify nonlocality at $0.692329$ and $0.69232$, respectively. The target $K_G(3)\le250/173\approx1.4450867052$ remains undecided.
 
 **Sharp five-column result.** The [companion](problems/werner-projective/paper/five.pdf) proves $K_{d,5}=\sqrt2$ for every $d\ge2$ with arbitrary row counts. It classifies equality and gives a quantitative bound for sparse rows. The [two exact checks](problems/werner-projective/five/README.md) use 4,843 cases. For the Werner state this gives locality through $1/\sqrt2$ with five lines on one side. The six-line bound from the first paper is $0.692020$.
 

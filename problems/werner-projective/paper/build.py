@@ -117,7 +117,7 @@ def main():
     group.add_argument(
         "--match", action="store_true", help="require the same PDF bytes"
     )
-    ap.add_argument("--paper", choices=("werner", "five"), default="werner")
+    ap.add_argument("--paper", choices=("werner", "five", "transport"), default="werner")
     args = ap.parse_args()
     source = HERE / (args.paper + ".tex")
     output = source.with_suffix(".pdf")

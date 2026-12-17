@@ -71,9 +71,18 @@ The code uses this bound from $n=3603$ on and keeps the value at zero angle exac
 * The analytic checks passed and both regenerated grids matched the archived digests.
 * All 142 ordered lists reconstructed from the archive matched their recorded hashes. They contain 139,798,241 leaves with 2,711,727 distinct signings. In a fresh cycle-zero search the 56,306,183 internal nodes and 975,601 leaves gave the signing digest `e8bfe86e0d499446a7621b343d6c854913185dc0a19b7b2f7a0945d4aac300d6`.
 * Rescoring all 2,711,727 signings on the 173,056-column grid reproduced all 241,610 survivors. The file digest is `af8e144704d34868cb0012e768ee466bd2b82bbb0c905363183948b66ac9c57a`.
+* Rerunning the first 64 of 1,450 batches at the pair stage selected 10,969 inputs and reproduced the corresponding 58,842 output lines of `pairs.txt` byte for byte. The SHA-256 digest of those lines in archived order is `adc369623c48dc6ae75ecfdd50ca3bad5a1bd679575c13b304d1543822021086`.
 * Checking the 24 archived last-stage inputs excluded every extension, with largest upper bound $11075114291147913<11077599088000000$.
 
 The local port used single-threaded Clang, a wall-clock replacement for OpenMP timing, and explicit integer types for compiler compatibility. List hashes verify the supplied outputs. They cannot establish that an omitted branch was infeasible. We have not regenerated all 13,503,880,119 internal nodes or all intermediate extension trees. The angular improvement and the finite witnesses therefore have a different replay scope from the self-contained local model.
+
+### Transfer to a different spherical kernel
+
+The [transport paper](paper/transport.pdf) uses more of the proof than the cap number alone. In addition to the small first moment estimate, it uses the meridian identities, the comparison preceding the cutoff substitution, the exhaustive cyclic union and the absence of a nested sequence of high integer pairings against one common sample vector. These are specified in Section 2. The cited search dependency is the same one whose replay coverage is described above. The new checker matches the original row and weight tables to their archived digests.
+
+The change of filter uses 8,192 Fejér heights, continuous longitudes and a positive transfer to the 416-by-832 grid. Two calculations, using different harmonic recurrences, longitude integrals and positive definiteness tests, gave the same rounded Gram digest and a total ring discrepancy at most $198\cdot10^{-15}$. The coarse loss is below $0.000026001$, preserving the required signing in the cyclic union. The fine loss is below $0.000000641$ before the existing table rounding allowance. The modified cap bound is $0.692348517$.
+
+The two angular calculations round upward to $0.6923181499376219$ and $0.692318150956482$. The paper uses $v_c<0.692318152$ and $K_{\mathrm G}(3)>1.44442262$ to leave room for rounding in the printed estimates. For the new 600,000-setting matrix the certified ratio exceeds $1.44442$. The [data and checker](transport/README.md) include an entry evaluator. Neither this ratio bound nor the continuous comparison decides $173/250$.
 
 ## Integer examples and other claims
 

@@ -6,7 +6,7 @@ The [quantum charging preprint](problems/battery-locality/paper/locality.pdf) pr
 
 [P3 · Statement](RESEARCH_PLAN.md#p3) · [Proof and checks](problems/battery-locality/README.md) · [Lean 4 proof](problems/battery-locality/lean/README.md) · [LaTeX source](problems/battery-locality/paper/arxiv/locality.tar.gz) · [Prior work](problems/battery-locality/PRIOR.md)
 
-The [Werner-state preprint](problems/werner-projective/paper/werner.pdf) bounds the critical visibility for single-copy projective measurements by $0.691985193865<v_c<0.692319635$. The case $v=0.692$ remains open. A violation needs at least seven distinct measurement axes per party and at least six distinct nonzero magnitudes of cross inner products. The upper endpoint uses two estimates from Pokutta’s dyadic rotation proof.
+The [Werner-state preprint](problems/werner-projective/paper/werner.pdf) and [transport paper](problems/werner-projective/paper/transport.pdf) bound the single-copy projective threshold by $0.691985193865<v_c<0.692318152$. The case $v=0.692$ remains open. A violation needs at least seven distinct measurement axes per party and at least six distinct nonzero magnitudes of cross inner products. The upper endpoint uses Pokutta’s dyadic searches. [Transport source](problems/werner-projective/paper/arxiv/transport.tar.gz) · [Checks](problems/werner-projective/transport/README.md)
 
 The [five-column companion](problems/werner-projective/paper/five.pdf) proves the sharp ratio $\sqrt2$ for any number of rows, in every real dimension at least two. This gives Werner locality up to $1/\sqrt2$ with five lines on one side. [Source](problems/werner-projective/paper/arxiv/five.tar.gz) · [Exact checks](problems/werner-projective/five/README.md)
 

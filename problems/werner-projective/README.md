@@ -3,13 +3,17 @@
 **The case $v=173/250=0.692$ remains open.** For any finite number of settings on each side, one copy per trial and all outcomes retained, the critical visibility $v_c$ satisfies
 
 $$
-0.691985193865 < v_c < 0.692319635,\qquad
-1.444419527405 < K_{\mathrm G}(3) < 1.445117625155.
+0.691985193865 < v_c < 0.692318152,\qquad
+1.44442262 < K_{\mathrm G}(3) < 1.445117625155.
 $$
 
-The lower bound on $v_c$ comes with a model on the whole sphere. The upper bound on $v_c$ uses two estimates from [Pokutta's dyadic rotation proof](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). The [audit record](PRIOR.md) specifies the checks completed here and the exhaustive search coverage taken from that work. Both ends improve on the comparisons in the [pinned IOL entry](https://github.com/ZIB-IOL/lemmata/tree/b44b8f3a5aba458a114655fc99d8528e7c15720c/docs/grothendieck-lower-bounds).
+The lower bound on $v_c$ comes with a model on the whole sphere. The upper bound on $v_c$ uses the small first moment estimate and discrete search results from [Pokutta's dyadic rotation proof](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). The [audit record](PRIOR.md) specifies the checks completed here and the exhaustive search coverage taken from that work. Both ends improve on the comparisons in the [pinned IOL entry](https://github.com/ZIB-IOL/lemmata/tree/b44b8f3a5aba458a114655fc99d8528e7c15720c/docs/grothendieck-lower-bounds).
 
 [Paper](paper/werner.pdf) · [LaTeX](paper/werner.tex) · [Source and ancillary files](paper/arxiv/werner.tar.gz) · [Reproduction guide](checks/README.md) · [Earlier results](PRIOR.md) · [P15](../../RESEARCH_PLAN.md#p15)
+
+**Updated upper bound.** The transport paper changes the harmonic multipliers while retaining Pokutta’s search tables. One conditional expectation vector works for every rotation. Two integer calculations bound the errors uniformly, including all the unsampled frequencies. The new bound replaces the first paper’s $v_c<0.692319635$.
+
+[Transport paper](paper/transport.pdf) · [LaTeX](paper/transport.tex) · [Source and data](paper/arxiv/transport.tar.gz) · [Two arithmetic checks](transport/README.md)
 
 **Five measurement lines have a sharp answer.** The companion proves $K_{d,5}=\sqrt2$ for all $d\ge2$ and arbitrarily many rows, with a characterization of all equality cases. This strengthens the five-line part of the first paper. For the Werner state it gives exact locality up to and including $1/\sqrt2$ on these menus. The numerical conjecture and earlier bound for this width are in [Marseille Team Maths, Section 13](https://hexagonmath.org/2612.01243v2).
 
@@ -27,7 +31,7 @@ v_c=1/K_{\mathrm G}(3),\qquad
 \iff K_{\mathrm G}(3)\le 250/173.
 $$
 
-The local construction still falls short by $0.000014806135$ in visibility. The bound in the other direction is $0.000319635$ above the target. A decision requires a local proof reaching $0.692$ or a finite witness with $173Q>250C$ against **every** signing.
+The local construction still falls short by $0.000014806135$ in visibility. The bound in the other direction is $0.000318152$ above the target. A decision requires a local proof reaching $0.692$ or a finite witness with $173Q>250C$ against **every** signing.
 
 ## Results and limits
 
@@ -38,14 +42,14 @@ The local construction still falls short by $0.000014806135$ in visibility. The 
 | Cross inner products | At the target every violation needs at least six distinct nonzero magnitudes. It also needs positive grouped contributions in each of $(0,0.40)$, $(0.65,0.86)$, $(0.86,0.97)$, $(0.97,1]$ and $(0.70,0.89)$. | Sections 5–6 |
 | Number of measurement lines | Up to five lines on either side suffice for locality at $1/\sqrt2$, and up to six at $0.692020$, with no bound on the opposite menu. Thus a violation at $0.692$ needs at least seven distinct lines on **each** side. | Section 7 and [companion, Theorem 1.1](paper/five.pdf) |
 | Restricted local models | A degree-eleven test excludes prescriptions based on the indicated 328 responses with arbitrary Bob. Two tests also impose rotational restrictions. The degree-eleven maximum over all signs is unknown. | Sections 8–9 |
-| Angular and finite comparisons | A modified angular average gives the upper bound on $v_c$. A finite integer example with 77,500 settings per side violates locality at $0.692329$. | Section 10 |
+| Angular and finite comparisons | The first integer matrix with 77,500 settings per side works at $0.692329$. A symmetric integer matrix with 600,000 settings per side works at $0.69232$. | Section 10 and [transport paper, Theorem 1.1](paper/transport.pdf) |
 | Earlier matrices | Neither order-three integer file in the [IBB examples](https://github.com/istvanmarton/IBB/tree/2da2732ac90cfa9eb52eeaff92b349fedb9d3daa/Examples) can work at $0.692$. The vector score reported for the 97-by-97 case in [Table 4](https://arxiv.org/abs/2611.22893) exceeds the certified upper bound for the pinned file. | Section 11 |
 
-The spherical calculation integrates every sector and the filter kills the entire tail above degree 4095 in the odd expansion. The finite example partitions the hemisphere into cells. For its real matrix, extending each sign assignment oddly and constantly on the cells proves the sign bound by integration. For its integer matrix $J$, choose entries within one unit of the cell integrals scaled by $D=10^{20}$. With $N=77500$, the certified bounds are
+The spherical calculation integrates every sector and the filter kills the entire tail above degree 4095 in the odd expansion. The new finite example partitions the hemisphere into cells. For its real matrix, extending each sign assignment oddly and constantly on the cells proves the sign bound by integration. For its integer matrix $J$, choose entries within one unit of the cell integrals scaled by $D=10^{24}$. With $N=600000$, the certified bounds are
 
 $$
-C(J) \le D\cdot0.692319635+N^2,\qquad
-Q(J) \ge D\cdot0.999986486-N^2.
+C(J) \le D\cdot0.692318152+N^2,\qquad
+Q(J) \ge D\cdot0.99999825-N^2.
 $$
 
 The $N^2$ charges allow simultaneous worst-case errors in **all** entries. The construction covers every sign assignment at the claimed visibility. The certified lower bound on the ratio falls short of $250/173$. It leaves the actual ratio at the target undecided.
@@ -67,15 +71,17 @@ python3 checks/verify.py --only cells
 python3 checks/cells.py --size 77500 3 4000
 ```
 
-The first command is a short test. The second computes the two full moment tables and compares them. The third checks the angular refinement and finite transfer, using the cited cap and small-moment inequalities. The fourth inspects an individual integer entry. Use `python3 checks/verify.py` for all new checks, including the restricted cases and both IBB files. See the [guide](checks/README.md) for the section names, data and dependencies.
+The first command is a short test. The second computes the two full moment tables and compares them. The third checks the angular refinement and finite transfer, using the cited cap and small-moment inequalities. The fourth inspects an individual integer entry. Use `python3 checks/verify.py` for all checks from the first paper, including the restricted cases and both IBB files. See the [guide](checks/README.md) for the section names, data and dependencies.
+
+Run `python3 transport/verify.py` for the new upper endpoint and the 600,000-setting example. The [reproduction guide](transport/README.md) lists the inputs and the separate earlier search archive. The new checker uses the Python standard library and does not rerun those prior exhaustive searches. To query one integer entry and the associated directions, use `python3 transport/cells.py 0 599999`.
 
 Run `python3 five/verify.py` separately for the sharp five-column result. It uses just the Python standard library. The two evaluations share the data and reconstruct the row conditions and scalar bounds in different ways.
 
-With pdfLaTeX available, `python3 paper/build.py` checks the archived source and ancillary files against the working copies and compiles the archive in a fresh directory. Use `--match` to require byte equality with the supplied PDF on the same TeX distribution and fonts. Add `--paper five` to build the five-column paper. Each source is a single file with an embedded bibliography. No shell escape is used.
+With pdfLaTeX available, `python3 paper/build.py` checks the archived source and ancillary files against the working copies and compiles the archive in a fresh directory. Use `--match` to require byte equality with the supplied PDF on the same TeX distribution and fonts. Use `--paper five` or `--paper transport` for the two additional papers. Each source is a single file with an embedded bibliography. No shell escape is used.
 
 ## Contributions
 
-Nazeeh Abdul-Hadi set the research question, scope and verification requirements. OpenAI Codex assisted with the derivations, profile and kernel searches, exact arithmetic, software, literature comparisons and manuscript. Separate Codex reviews examined the integer recurrences, continuum estimates, sign restrictions, finite transfers and Gram matrix proofs. These checks led to clarifications of the error accounting, improved independent evaluations and a corrected default entry query. The companion review checked the orbit counts by Burnside’s lemma, 4,480 row and sign identities, subdivision coverage and both exceptional equality constructions. Human review remains necessary.
+Nazeeh Abdul-Hadi set the research question, scope and verification requirements. OpenAI Codex assisted with the derivations, profile and kernel searches, exact arithmetic, software, literature comparisons and manuscript. Separate Codex reviews examined the integer recurrences, continuum estimates, sign restrictions, finite transfers and Gram matrix proofs. These checks led to clarifications of the error accounting, improved independent evaluations and a corrected default entry query. The companion review checked the orbit counts by Burnside’s lemma, 4,480 row and sign identities, subdivision coverage and both exceptional equality constructions. Another independent review examined the coupling, the shared vector across rotations, the two matrix inequalities and the finite score. It prompted clarifications of the height ordering, measurability and the strict lower endpoint. Human review remains necessary.
 
 The [Marseille Team Maths data](https://doi.org/10.5281/zenodo.25087810) are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their tangent-field bound, height pairs and setting reduction, Sebastian Pokutta's latitude and dyadic arguments, and the supplied integer examples and signs of Márton, Bene, Diviánszky and Vértesi are credited in the paper. The [audit record](PRIOR.md) describes the precise dependencies and the distinction between published bounds and checks made here.
 
@@ -85,4 +91,6 @@ Nazeeh Abdul-Hadi, *Spherical sign tests and the two-qubit Werner threshold*, pr
 
 Nazeeh Abdul-Hadi, *The sharp real Grothendieck inequality for five columns*, preprint, December 2026.
 
-For a specific version of the data or code, cite the commit of this directory with the corresponding source bundle. Both papers are prepared for public review. No journal or arXiv acceptance is claimed.
+Nazeeh Abdul-Hadi, *Positive transport of spherical sign tests and the Grothendieck constant of order three*, preprint, December 2026.
+
+For a specific version of the data or code, cite the commit of this directory with the corresponding source bundle. The papers are prepared for public review. No journal or arXiv acceptance is claimed.
