@@ -6,6 +6,8 @@ For *Hellinger distance and an entropy remainder for two qutrit measurements*, s
 
 For *Complementary correlations with small conditional signals*, see the [sharp matrix certificate, ordered expansion and rank checks](signals/README.md).
 
+For *A bias threshold for qubit–qutrit complementary correlations*, see the [independent disk certificates and entropy checks](biases/README.md).
+
 Run these commands in the directory containing [the main README](../README.md). The default check uses the Python standard library, version 3.10 or newer.
 
 ```sh

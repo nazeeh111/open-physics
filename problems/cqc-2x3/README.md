@@ -16,6 +16,20 @@ Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectiv
 
 [Complementary correlations with small conditional signals (PDF)](paper/signals.pdf) · [TeX](paper/signals.tex) · [Bundled source and certificates](paper/arxiv/signals.tar.gz) · [Exact checks](checks/signals/README.md)
 
+[A bias threshold for qubit–qutrit complementary correlations (PDF)](paper/biases.pdf) · [TeX](paper/biases.tex) · [Bundled source and certificates](paper/arxiv/biases.tar.gz) · [Exact checks](checks/biases/README.md) · [Lean 4](lean/Biases.md)
+
+## A test using only the two qubit means
+
+Code the qubit outcomes as $+1,-1$. Let $x$ and $z$ be their means, each computed in its own table. If $|x|+|z|\ge 6/5$, [Theorem 1.1 of the fifth paper](paper/biases.pdf) gives
+
+```math
+I(Z:Q)+I(X:R)\le \frac{39999}{40000} I(A:B).
+```
+
+This holds at every rank, without any bound on the change in the qubit means upon conditioning on the qutrit. In this region the measured sum can equal the quantum mutual information only for products.
+
+For $x=z=3/5$, Section 5 gives a full-rank example where each setting has three distinct conditional means and both Jensen differences in the crossed estimates are negative. The measurement losses make the gap positive. The same qubit means allow a strict violation with a **four-dimensional** second party.
+
 ## Three tests using only the paired tables
 
 In either setting code the two qubit outcomes as $+1,-1$. Let $m$ be their mean and let $d$ be the largest absolute difference between the mean in an occupied qutrit column and $m$. Compute $(m,d)$ separately for each table. Each of these rows gives a sufficient condition for the zero bound.
@@ -90,7 +104,7 @@ The results use the actual Born tables. For example, the conditional mean at an 
 
 If a positive excess exists, some state attains its positive maximum. Sections 18 and 22 show that **every such maximizer** must have rank six, all twelve table entries positive and the stated logarithmic stationarity equation. This conclusion concerns maximizers. It does not independently rule out a smaller violation at a singular state.
 
-A violation would require all four local readouts to be nonuniform. Every qutrit outcome would have probability strictly between $0$ and $7/10$. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
+A violation would require all four local readouts to be nonuniform. Every qutrit outcome would have probability strictly between $0$ and $7/10$. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
 
 ## Contributions and review
 
@@ -103,5 +117,7 @@ The Jordan product question with skew information and an initial polynomial form
 The third paper builds on the Weyl coordinate and polynomial methods in the earlier work. A separate Codex session reviewed the analytic implications and the example. A second exact calculation verified the 14 matrices and both polynomial identities using coordinate actions and characteristic polynomials.
 
 For the fourth paper, separate Codex sessions reconstructed the sharp polynomial with explicit Weyl matrices and two other reductions of the centering equations, checked positivity via characteristic polynomials, and reproduced the series through degree thirteen with explicit Pauli matrices. A further independent review covered the arbitrary-bias and measured-pole arguments. These reviews supplied the pure-state check of the two product orders, the orthogonal family covering ranks one through six and exact example checks.
+
+For the fifth paper, separate Codex sessions checked the analytic reduction and the supporting planes. One contributed the independent integer verification by second-derivative interpolation and the test with a shorter radial series. The other checked the covariance sign, normalization, singular supports and dimension-four comparison, including tests at all six ranks. The proof uses the angular estimate from the third paper and the threshold estimate from the first.
 
 All reviews described here were internal. The papers have not been externally peer reviewed.

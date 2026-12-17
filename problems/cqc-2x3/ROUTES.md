@@ -50,6 +50,12 @@ Use $m_X=\operatorname{Tr}\alpha X$, $d_X=\max_i|\mathbb E[X\mid R=i]-m_X|$ over
 
 The sharp $1/9$ estimate in Theorem 2.1 holds without a cutoff. The fourth-order contribution to the trace bound is controlled by this inequality. The higher terms were bounded on the specified range. The majorant used there cannot simply be evaluated at unit signal strength, since its generating function has a pole at $1/2$. A new global estimate or a different argument is needed.
 
+## A restriction on the two qubit biases
+
+A violation must have $0<|m_X|, |m_Z|$ and $|m_X|+|m_Z|<6/5$. The [fifth paper](paper/biases.pdf) pairs the two quadratic contributions to the information losses and integrates a threshold bound against the remaining entropy curvature. The resulting function in equation (12) has a supporting plane at every interior point with coordinate sum at least $6/5$. Two independent integer calculations check the scalar assertion.
+
+At $m_X=m_Z=2/5$ the second derivative in one coordinate is strictly negative. Thus extending that same supporting-plane argument to every mean would be false. This failure concerns the auxiliary function. The two conditional ensembles of a physical state cannot be chosen independently.
+
 ## Checks on stronger candidate arguments
 
 1. **Omitting the crossed data processing loss.** Section 7 gives a state of rank four on the span of two measured qutrit rays. Both direct crossed lower bounds lie between $-0.00001429$ and $-0.00001428$, even though $0.0011856<G<0.0011857$. Another measurement direction gives a positive lower bound. The two exact zero eigenvalues of the state are outside its specified support. The [rational verifier](checks/anc/obstruction.py) handles the four remaining eigenvalues through power sums.
