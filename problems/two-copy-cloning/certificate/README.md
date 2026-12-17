@@ -4,11 +4,11 @@
 
 The [refinement](../paper/charges.pdf) yields the unrestricted upper bound
 $$
-U'=\frac{24433235845659522190276468280757901}{42499999609000000000000000000000000}<0.57489967225.
+U'=\frac{24433219335668852547707044310901901}{42499999609000000000000000000000000}<0.57489928378.
 $$
-The five classes of residual terms use the common-direction Bell overlaps. The calculation also uses a lower bound $23\cdot10^{18}$ on the input variation for scores above the threshold in the paper. The signed coefficient list is identical to that in the underlying proof. The width of the proved interval lies strictly between $0.00008451604014115654$ and $0.00008451604014115655$.
+The five classes of residual terms use the common-direction Bell overlaps. The calculation also uses a lower bound $23\cdot10^{18}$ on the input variation for scores above the threshold in the paper. Six signed diagonals extract a positive combination of the branch masses from the ordinary squares. The signed coefficient list is identical to that in the underlying proof. The width of the proved interval lies strictly between $0.00008412756976888514$ and $0.00008412756976888515$.
 
-From this directory use the following commands. The short command checks the projected input rows and both rational comparisons with the five absolute sums in each column as inputs. The full command also expands the factors and reproduces the main sums. The last two start from the [compressed coefficient list](ledger.txt.gz), whose decompressed digest is checked against both earlier expansions. They verify the main and finite-rotation columns separately. The last one also needs Clang++ with C++17 support.
+First check the residual sums and the input estimate from this directory. These commands give the [first version](https://github.com/nazeeh111/open-physics/blob/b62918851064409f2c54fc28200cfac92c61fa8d/problems/two-copy-cloning/paper/charges.pdf) of the refinement. The short command checks the projected input rows and both rational comparisons with the five absolute sums in each column as inputs. The full command also expands the factors and reproduces the main sums. The last two start from the [compressed coefficient list](ledger.txt.gz), whose decompressed digest is checked against both earlier expansions. They verify the main and finite-rotation columns separately. The last one also needs Clang++ with C++17 support.
 
 ```sh
 python3 -IB ../checks/reprice.py
@@ -25,7 +25,15 @@ python3 -IB ../checks/reprice.py --rotations
 | 1,2 | 218732676792789242524 | 219415992915744481884 |
 | 0,1 | 739827786642857440944 | 742260845192736010160 |
 
-Question indices count from zero in binary order. Diagonal empty words are excluded. The second comparison gives $2931988301560651267796659238956703/5099999953080000000000000000000000$. The [numerical pins](reference.json) refer to the underlying variational estimate below. The new verifier pins the two refined fractions separately.
+Question indices count from zero in binary order. Diagonal empty words are excluded. Before diagonal subtraction, the second comparison gives $2931988301560651267796659238956703/5099999953080000000000000000000000$. The [numerical pins](reference.json) refer to the underlying variational estimate below. The residual verifier checks the two intermediate fractions.
+
+Run the following for the six [diagonal matrices](../checks/diagonal.json.gz). The [driver](../checks/diagonal.py) checks the norm identity both by axis autocorrelation and, with `--direct`, by expanding all terms. It uses the residual sums above as inputs. The [integer pivot test](../checks/diagonal.cpp) needs C++17 with signed 128-bit integers. The default uses forward elimination and `--reverse` also runs the opposite order.
+
+```sh
+python3 -IB ../checks/diagonal.py --direct --reverse
+```
+
+The 4,760 pivots are positive in each order. In the notation of the paper the amounts subtracted from the two prices are $28307912605991398660608$ and $33235533033344051447808$. The second column then gives $2931986320361770910688328362573983/5099999953080000000000000000000000$.
 
 ## Variational certificate
 
@@ -79,7 +87,23 @@ a3732160d3f8fa6017499caba5b90ab5c046cc9108e8339e4396de67d8b83343  variational.js
 
 ## Replay the interval receipt
 
-Run the following from the parent problem directory. The comparison script uses exactly the current primary proof and the explicit strategy. It exits 2 on a failed check or malformed request. A successfully checked interval can still leave a target unresolved. The test suite covers the arithmetic, receipt and failure paths. It omits the expensive expansions.
+Run from the parent problem directory. The ten comparisons check the explicit strategy, the signed coefficients by digest, the full residual elimination, the input estimate and the six forward pivot runs. For a fresh expansion of all factors as well, omit `--from-ledger`. That changes the status field in the record.
+
+```sh
+python3 -IB checks/test_diagonal.py
+python3 -IB checks/interval.py --diagonal --from-ledger --json \
+  --threshold 0.5748 --threshold 23/40 --threshold 0.57485 \
+  --threshold 24433219335668852547707044310901901/42499999609000000000000000000000000 \
+  --threshold 0.5748993 \
+  --threshold 24433235845659522190276468280757901/42499999609000000000000000000000000 \
+  --threshold 0.57489967820815510037988332663125 --threshold 0.5749 \
+  --threshold 0.574815156205630467889643452329762920101257 \
+  --threshold 0.574815156205630467889643452329762920101262 \
+  > diagonal.json
+diff -u checks/interval-diagonal.json diagonal.json
+```
+
+The earlier record uses a fresh expansion and stops before diagonal subtraction. Both modes exit 2 on a failed check or malformed request. A successfully checked interval can still leave a target unresolved. The test suites cover arithmetic, output and failure paths and omit the expensive expansions.
 
 ```sh
 python3 -IB checks/test_interval.py
@@ -93,7 +117,7 @@ python3 -IB checks/interval.py --json \
 diff -u checks/interval-example.json replay.json
 ```
 
-The comparison script checks eight thresholds in one expansion and then groups the errors in that expansion by question pair. The full checks require several gigabytes of memory. Run without `-O` because the lower-bound checks use assertions.
+The earlier command checks eight thresholds in one expansion and then groups the errors in that expansion by question pair. The full checks require several gigabytes of memory. Run without `-O` because the lower-bound checks use assertions.
 
 For a rational threshold $x$ with $9\le16x\le10$, substitution into $p(t)=t^3-14t^2+47t-26$ is exact. The derivative is positive at 9 and increasing thereafter. Thus $p(16x)<0$ certifies $x<\tau/16$. The upper comparisons use the rational certificate directly. Subtracting the **upper** end of the open cubic enclosure gives the lower endpoint for the gap. The decimal display rounds the two ends outwards.
 

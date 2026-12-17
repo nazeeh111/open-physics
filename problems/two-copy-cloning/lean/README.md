@@ -152,9 +152,9 @@ The two [integer interval](../checks/matching.py) and [rational complement](../c
 
 ## Residual bounds
 
-[ResidualPrice](Cloning/ResidualPrice.lean) proves the inner product estimate on the two projection ranges, including the qubit comparison when all retained switches go in one direction. It also proves the estimate on the total mass of the two mixed questions for a finite top eigenstate above the threshold, a supporting-vector argument for input costs, the sum comparison for one class and the implication from the five estimates to the printed rational bound.
+[ResidualPrice](Cloning/ResidualPrice.lean) proves the inner product estimate on the two projection ranges, including the qubit comparison when all retained switches go in one direction. It also proves the estimate on the total mass of the two mixed questions for a finite top eigenstate above the threshold, a supporting-vector argument for input costs, the sum comparison for one class and the implication from the five estimates to the earlier rational bound. The diagonal subtraction and its sharper comparison are outside this release of the formal proof.
 
-[The manuscript](../paper/charges.pdf) supplies the absorption of the Pauli factors into the decoders, the averaging and the limiting argument. The two expansions, the twenty coefficient rows and the five residual sums are external inputs to the formal implications. The unconditional interval at the top of this page is unchanged.
+[The manuscript](../paper/charges.pdf) supplies the absorption of the Pauli factors into the decoders, the averaging and the limiting argument. The two expansions, the twenty coefficient rows, the five residual sums, the actual diagonal weights and the individual pivot computations are external inputs to the formal implications. The unconditional interval at the top of this page is unchanged.
 
 ## Three rows and weighted questions
 

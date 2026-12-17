@@ -4,16 +4,16 @@
 
 ```math
 \frac{\tau}{16}\;\le\;\omega_2\;\le\;
-\frac{24433235845659522190276468280757901}{42499999609000000000000000000000000}\;<\;0.57489967225.
+\frac{24433219335668852547707044310901901}{42499999609000000000000000000000000}\;<\;0.57489928378.
 ```
 
-The endpoints are $0.57481515620563046788\ldots$ and $0.57489967224577162443\ldots$. The gap is about $0.00008451604$. This settles the comparison with $0.5749$ strictly. The upper bound improves on the previously reported bound of Liuning Peng ([Magicalliuning’s reported bound of $0.57524568562765334$](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73)). Its certificate can be checked independently of that calculation. See [earlier results and replay details](PRIOR.md).
+The endpoints are $0.57481515620563046788\ldots$ and $0.57489928377539935303\ldots$. The gap is about $0.00008412757$. This settles the comparison with $0.5749$ strictly. The upper bound improves on the previously reported bound of Liuning Peng ([Magicalliuning’s reported bound of $0.57524568562765334$](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73)). Its certificate can be checked independently of that calculation. See [earlier results and replay details](PRIOR.md).
 
-[Lean 4](lean/README.md) proves that finite local channels attain the cubic score and that the unrestricted supremum is strictly below $0.577956458392242$. This improves on the original $(11+\sqrt{65})/32$ without a numerical certificate. The [channel model](lean/Cloning/Channels.lean), reversible model and [public statement](checks/compare_statement.py) have the same sets of scores. The variational proof is a written argument. Lean checks the [finite estimate on the branch norms](lean/Cloning/BranchMass.lean) and the [earlier numerical implication](lean/Cloning/Variational.lean). The [residual proofs](lean/Cloning/ResidualPrice.lean) include directed overlap, a stronger bound on the mass and the final implication under explicit hypotheses.
+[Lean 4](lean/README.md) proves that finite local channels attain the cubic score and that the unrestricted supremum is strictly below $0.577956458392242$. This improves on the original $(11+\sqrt{65})/32$ without a numerical certificate. The [channel model](lean/Cloning/Channels.lean), reversible model and [public statement](checks/compare_statement.py) have the same sets of scores. The variational proof is a written argument. Lean checks the [finite estimate on the branch norms](lean/Cloning/BranchMass.lean) and the [earlier numerical implication](lean/Cloning/Variational.lean). The [residual proofs](lean/Cloning/ResidualPrice.lean) include directed overlap, a stronger bound on the mass and an earlier arithmetic comparison. The new diagonal calculation uses [integer verification](checks/diagonal.py).
 
 ## Papers and results
 
-- **[Residual bounds for two-copy quantum cloning](paper/charges.pdf)** proves the displayed upper bound using the same 254 families of words as the variational paper. A change of recipient gives a factor of one half per slot that changes in a common direction. This gives a factor of one quarter between 00 and 11 and a factor of one half between 01 and 10. A lower bound on the input variation further reduces the error. [LaTeX](paper/charges.tex) · [Source archive](paper/arxiv/charges.tar.gz) · [Arithmetic and both eliminations](checks/reprice.py) · [Reproduction](certificate/README.md#residual-bounds) · [Lean scope](lean/README.md#residual-bounds)
+- **[Residual bounds for two-copy quantum cloning](paper/charges.pdf)** proves the displayed upper bound using the same 254 families of words as the variational paper. A change of recipient gives a factor of one half per slot that changes in a common direction. This gives a factor of one quarter between 00 and 11 and a factor of one half between 01 and 10. A lower bound on the input variation reduces the error. Subtracting six signed diagonal matrices from the ordinary Gram matrices gives a further gain of about $3.88\times 10^{-7}$. [LaTeX](paper/charges.tex) · [Source archive](paper/arxiv/charges.tar.gz) · [Residual sums](checks/reprice.py) · [Diagonal check](checks/diagonal.py) · [Integer elimination](checks/diagonal.cpp) · [Reproduction](certificate/README.md#residual-bounds) · [Lean scope](lean/README.md#residual-bounds)
 
 - **[A three-row inequality and weighted two-copy quantum cloning](paper/cyclic.pdf)** gives the exact score with a common binary readout on both players when $00,11$ each have probability $p$ and $01,10$ each have probability $1/2-p$. The interval starts at $p(39/100)=0.24793675\ldots$ and ends at $1/2$. The readout is a measurement that can recover the inserted bit in either mixed question on the occupied inputs. [Liuning Peng](https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf) already proved the uniform case with a readout on just one side. At uniform questions the new estimate uses both error masses, with coefficient $21\,000\,000$ on their sum. It gives no general sign when both errors are positive. [LaTeX](paper/cyclic.tex) · [Source archive](paper/arxiv/cyclic.tar.gz) · [Integer polynomials](checks/cyclic.json.gz) · [First check](checks/cyclic.py) · [Second check](checks/cyclic_cross.py) · [Perturbations](checks/test_cyclic.py) · [Physical scores](checks/cyclic_game.py) · [Lean steps](lean/Cloning/Cyclic.lean)
 
@@ -103,13 +103,13 @@ By [Theorem 8.1](paper/schmidt.pdf#page=15), a strategy scoring $p\ge4/7$ satisf
 Run from this directory with Python 3.10 or later. A fast first check reconstructs the explicit eight-qubit strategy, verifies the two cubic quotients, brackets the root, hashes the current certificate and checks its input cost.
 
 ```sh
-python3 -IB checks/interval.py --inputs-only
+python3 -IB checks/interval.py --inputs-only --diagonal
 ```
 
-This stops before the expensive expansion. For a decision, run the full standard-library replay. Pass several thresholds together to expand the certificate only once.
+For the displayed bound use `--diagonal` and a C++17 compiler with signed 128-bit integers. The first check stops before expansion. To compare several thresholds, share one expansion or add `--from-ledger` to start from the signed coefficients computed by both implementations. Without `--diagonal` the script replays the earlier bound using Python alone.
 
 ```sh
-python3 -IB checks/interval.py --threshold 0.5748 --threshold 0.57485 --threshold 0.5749 --threshold 23/40
+python3 -IB checks/interval.py --diagonal --threshold 0.5748 --threshold 0.57485 --threshold 0.5748993 --threshold 0.5749 --threshold 23/40
 ```
 
 | Threshold | Conclusion about the unrestricted value |
@@ -117,17 +117,18 @@ python3 -IB checks/interval.py --threshold 0.5748 --threshold 0.57485 --threshol
 | 0.5748 | Strictly above, by the achievable strategy |
 | 0.57485 | Unresolved |
 | [Exact upper endpoint](paper/charges.pdf) | At most this value. Equality is possible on these bounds alone. |
+| 0.5748993 | Strictly below, using the six matrices |
 | 0.57489967820815510037988332663125 | Strictly below, by either residual comparison |
 | 0.5749 | Strictly below, by either elimination |
 | 23/40 = 0.575 | Strictly below, by the variational certificate |
 
-The remaining gap between the upper bound and the achievable score lies strictly between **0.00008451604014115654** and **0.00008451604014115655**. This measures the separation of the two proofs. It does not measure how far the strategy is from optimal.
+The remaining gap between the upper bound and the achievable score lies strictly between **0.00008412756976888514** and **0.00008412756976888515**. This measures the separation of the two proofs. It does not measure how far the strategy is from optimal.
 
-Use `--json` for a single receipt on standard output. Progress goes to standard error. The [worked receipt](checks/interval-example.json) for eight thresholds includes the certificate and ledger digests, exact fractions, the upper endpoint itself and two rational queries closer than the displayed precision. [How to reproduce it](certificate/README.md#replay-the-interval-receipt)
+Use `--json` for one record on standard output. Progress goes to standard error. The [ten comparisons](checks/interval-diagonal.json) use the signed coefficient list and the diagonal check. The [earlier eight comparisons](checks/interval-example.json) include a fresh expansion of the factors. Both give exact fractions and test two points within the printed precision of the lower bound. [Reproduce both records](certificate/README.md#replay-the-interval-receipt)
 
 ## Reproduction
 
-Run in this directory with Python 3.10 or later. The Clifford and two direct expansion checks, as well as the optional finite-rotation replay, use Clang++ with C++17 support. The private-record and endpoint recheck examples use NumPy. The remaining commands use the standard library.
+Run in this directory with Python 3.10 or later. The Clifford and two direct expansion checks, as well as the optional finite-rotation replay, use Clang++ with C++17 support. The diagonal check requires a C++17 compiler with signed 128-bit integers. The private-record and endpoint recheck examples use NumPy. The remaining commands use the standard library.
 
 ```sh
 python3 -IB checks/strategies.py
@@ -151,6 +152,8 @@ python3 -IB checks/bell_lift.py
 python3 -IB certificate/variational.py
 python3 -IB checks/reprice.py --ledger
 python3 -IB checks/reprice.py --rotations
+python3 -IB checks/diagonal.py --direct --reverse
+python3 -IB checks/test_diagonal.py
 python3 -IB certificate/verify.py certificate/accepted.json.gz
 python3 -IB checks/hermite.py
 python3 -IB checks/blocks.py
@@ -183,7 +186,7 @@ The [channel test](checks/channels.py) compares every output entry on a mixed st
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 
@@ -191,6 +194,6 @@ Use `python3 paper/build.py compatibility accepted fixed blocks variational clif
 
 [Liuning Peng](https://gist.github.com/Magicalliuning/29210fab6a9801e6073ca78e8009239e/fe6cbe8d42b3f664302b8d4e69003bb85fac1c15) reduced the game to one real gate and one symmetric matrix. The spectral argument here starts with this reduction and gives a converse construction for the new array inequality.
 
-These are research preprints by Nazeeh Abdul-Hadi. OpenAI Codex assisted with proof development, numerical searches, software, Lean formalization and writing. Independent Codex reviews included a separate integer elimination of the signed coefficients, a direct comparison of all 526 projected input rows, a mixed-state test of the channel model and a separate construction of the three-question decoders with Householder reflections. Further reviews of the signed matrix argument supplied a two-address transposition, independently reconstructed the cubic input and checked the rounding argument. Separate readings of the single-failure argument checked both versions of the estimate, a zero-mass edge case, the permutation construction and the Schmidt comparison. The private-record reviews supplied the oscillatory example, the cutoff argument for the bounded multipliers and an operator-norm clarification. These were AI-assisted checks. Human peer review is still needed.
+These are research preprints by Nazeeh Abdul-Hadi. OpenAI Codex assisted with proof development, numerical searches, software, Lean formalization and writing. Independent Codex reviews included a separate integer elimination of the signed coefficients, a direct comparison of all 526 projected input rows, a mixed-state test of the channel model and a separate construction of the three-question decoders with Householder reflections. Further reviews of the signed matrix argument supplied a two-address transposition, independently reconstructed the cubic input and checked the rounding argument. Separate readings of the single-failure argument checked both versions of the estimate, a zero-mass edge case, the permutation construction and the Schmidt comparison. The private-record reviews supplied the oscillatory example, the cutoff argument for the bounded multipliers and an operator-norm clarification. A separate review checked the diagonal argument and tested the integer pivot rule on small matrices. The full runs then verified positivity in both orders. These were AI-assisted checks. Human peer review is still needed.
 
 [Research plan and target statement](../../RESEARCH_PLAN.md#p17) · [QIQCOP record](https://qiqc-op.com/problem/op_f92f25883c32f923/)

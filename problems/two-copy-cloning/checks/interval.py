@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from runpy import run_path
 import sys
+import subprocess
 
 HERE = Path(__file__).resolve().parent
 CERT = HERE.parent / "certificate"
@@ -65,12 +66,13 @@ def receipt(lo, hi, upper, cubic, targets):
     }
 
 
-def calculate(inputs_only, targets):
+def calculate(inputs_only, targets, *, diagonal=False, from_ledger=False):
     if not __debug__:
         raise ValueError("the strategy checks require assertions. Run without -O")
     s = run_path(str(HERE / "strategies.py"))
     v = run_path(str(CERT / "variational.py"))
-    # Keep the machine-readable stream separate from the two existing traces.
+    stronger = run_path(str(HERE / "diagonal.py")) if diagonal else None
+    # Keep the machine-readable stream separate from all replay traces.
     with redirect_stdout(sys.stderr):
         # Direct computational-basis replay of the 22-amplitude state, followed
         # by the separate characteristic polynomial and root isolation.
@@ -82,10 +84,24 @@ def calculate(inputs_only, targets):
             out = {"status": "inputs checked, upper not replayed", "labels": len(data["labels"]),
                    "strategy_open_interval": [str(lo), str(hi)]}
         else:
-            base, ref = v["verified_upper"](CERT)
+            if from_ledger:
+                # Reuse the signed pre-elimination list checked by both expansions.
+                data, ref = v["preflight"](CERT)
+                base = Fraction(ref["upper"])
+                del data
+            else:
+                base, ref = v["verified_upper"](CERT)
             upper = run_path(str(HERE / "reprice.py"))["refined_upper"](base, ref)
+            if stronger:
+                upper = stronger["revised"](upper)
             out = receipt(lo, hi, upper, s["cubic"], targets)
+            if from_ledger:
+                out["status"] = "recomputed from signed coefficient ledger"
             out["ledger_sha256"] = ref["ledger"]
+        if stronger:
+            if inputs_only:
+                stronger["read"](HERE / "diagonal.json.gz", stronger["PAYMENTS"])
+            out["diagonal_sha256"] = stronger["PAYMENTS"]
     out.update(game="unrestricted two-copy quantum cloning", certificate_sha256=ref["certificate"],
                input_cost=ref["input_cost"])
     return out
@@ -95,15 +111,23 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--inputs-only", action="store_true",
                    help="quick strategy, file digest and input cost check. No upper claim")
+    p.add_argument("--diagonal", action="store_true",
+                   help="also check the sharper diagonal bound (requires C++17)")
+    p.add_argument("--from-ledger", action="store_true",
+                   help="start with the pinned signed coefficients instead of regenerating them")
     p.add_argument("--threshold", type=threshold, action="append", default=[], metavar="X",
                    help="compare the value to X, e.g. 0.575 or 23/40. Repeat to share a replay")
     p.add_argument("--json", action="store_true", help="one JSON receipt on stdout, trace on stderr")
     args = p.parse_args()
+    if args.inputs_only and args.from_ledger:
+        p.error("--inputs-only does not run the ledger. Use at most one of these flags.")
     if args.inputs_only and args.threshold:
         p.error("comparison requires the full upper replay. Remove --inputs-only")
     try:
-        result = calculate(args.inputs_only, args.threshold)
-    except (AssertionError, ValueError, KeyError, OSError, EOFError, TypeError, ArithmeticError) as exc:
+        result = calculate(args.inputs_only, args.threshold, diagonal=args.diagonal,
+                           from_ledger=args.from_ledger)
+    except (AssertionError, ValueError, KeyError, OSError, EOFError, TypeError, ArithmeticError,
+            subprocess.CalledProcessError) as exc:
         p.exit(2, f"Interval check failed ({type(exc).__name__}) {exc}\n")
     if args.json:
         print(json.dumps(result, sort_keys=True, indent=2))
@@ -111,6 +135,8 @@ def main():
     print(result["game"].capitalize(), "·", result["status"])
     print("Certificate SHA-256", result["certificate_sha256"])
     print("Input cost", result["input_cost"])
+    if args.diagonal:
+        print("Diagonal SHA-256", result["diagonal_sha256"])
     if args.inputs_only:
         print(result["labels"], "labels. Omit --inputs-only to compute the upper bound.")
         return
