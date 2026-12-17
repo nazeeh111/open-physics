@@ -2,15 +2,15 @@
 
 **Open problem.** The [Clay statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6) asks for an admissible nontrivial theory for every compact simple gauge group and a finite, strictly positive lower energy edge above the vacuum. The [Clay register](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) still lists the problem as unsolved. This collection contains partial results. The unresolved part of each route below is an estimate in the physical infrared for the specified Yang–Mills system, together with any additional matching hypotheses of that route.
 
-[Research index](research-index.md) · [Source audit](audit/sources.md) · [Verification record](audit/README.md) · [Lean coverage](lean/README.md) · [Contributions](audit/credits.md) · [Earlier investigation](earlier-investigation.md)
+[Research index](research-index.md) · [Group statements](audit/group-recheck.md) · [Source audit](audit/sources.md) · [Verification record](audit/README.md) · [Lean coverage](lean/README.md) · [Contributions](audit/credits.md) · [Earlier investigation](earlier-investigation.md)
 
 ## Citing the energy-density comparison
 
-The [review and citation record](ward-gap-review.md) concerns the pinned version of [From the energy density to the full vacuum gap](https://github.com/nazeeh111/open-physics/blob/bc8674e06329415e7b04e124ef47a57aa0d20e52/problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf). Under its hypotheses the energy-density edge lies between the full vacuum threshold and twice that threshold. A closely related comparison was posted by Liuning Peng on 12 December 2026 by a different, real-time route ([note](https://gist.github.com/Magicalliuning/f82c6c8e697f44584fb7d79e40320b01)); no priority is claimed. Its [BibTeX entry](ward-gap-review.md#cite) identifies the reviewed version. The scope of later computational and agent checks is recorded separately in the [verification record](audit/README.md). The articles are unrefereed.
+The [review and citation record](ward-gap-review.md) concerns the pinned version of [From the energy density to the full vacuum gap](https://github.com/nazeeh111/open-physics/blob/bc8674e06329415e7b04e124ef47a57aa0d20e52/problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf). Under its hypotheses the energy-density edge lies between the full vacuum threshold and twice that threshold. A closely related comparison was posted by Liuning Peng on 12 December 2026 by a different, real-time route ([note](https://gist.github.com/Magicalliuning/f82c6c8e697f44584fb7d79e40320b01)); no priority is claimed. The [BibTeX entry](ward-gap-review.md#cite) records the historical review copy at 7b1196e. The linked correction at bc8674e removes the unchecked Wilson application from the abstract and qualifies its discussion in the text. The scope of later computational and agent checks is recorded separately in the [verification record](audit/README.md). The articles are unrefereed.
 
 ## Which theory and which spectrum?
 
-Use [one construction witness](audit/sources.md) throughout. The assessed October construction is an external input. Its formal target retains an extraction and a designated character of a vacuum decomposition. A periodic correlation can converge to the average of many phases. Statements about the selected character require a separate argument. None of the local Lean results verifies the upstream construction or the complete application of these estimates to it.
+Use [one construction witness](audit/sources.md) throughout. The assessed October construction is an external input. The [November acceptance and matching statements](audit/group-recheck.md) identify their respective witnesses. Its formal target retains an extraction and a designated character of a vacuum decomposition. A periodic correlation can converge to the average of many phases. Statements about the selected character require a separate argument. None of the local Lean results verifies the upstream construction or the complete application of these estimates to it.
 
 Fix the group and the chosen phase $\chi$. Use physical units with $\hbar=c=1$. Write $H=H_\chi$, $\Omega=\Omega_\chi$ and $m=\inf\operatorname{spec}(H|_{\Omega^\perp})$. The translation Hamiltonian must have a simple vacuum in the setting used here. A nonconstant centered trace correlation of this same phase gives a nonzero vector in the vacuum complement. The spectral projections for $[1/j,j]$ exhaust that complement, so some nonzero excitation has bounded positive energy. This proves finiteness given those inputs. There can still be positive spectrum arbitrarily close to zero.
 
@@ -18,7 +18,27 @@ For the stress tensor generating translations let $M_2$ be the infimum of the po
 
 $$0\le m\le M_2\le 2m<\infty.$$
 
-It uses the charge on a total family of word vectors. A measurement of one arbitrary correlator does not supply this comparison. A closely related bound appears in Liuning Peng's public note of 12 December 2026 (https://gist.github.com/Magicalliuning/ca0892771c57d149035c48c5167474ea). Not independently reviewed.
+It uses the charge on a total family of word vectors. A measurement of one arbitrary correlator does not supply this comparison. A closely related bound appears in Liuning Peng's public note of 12 December 2026 ([spin-two comparison](https://gist.github.com/Magicalliuning/ca0892771c57d149035c48c5167474ea)). Its proof has not been independently reviewed here.
+
+## A test at one prescribed momentum
+
+Assume the separated-correlation and phase hypotheses in [Local Euclidean words at a prescribed momentum](paper/local-fiber.pdf). Choose a nonzero physical momentum $p$ off the coordinate planes, a fixed physical time $t>0$ and any open test region in positive time. For a finite linear combination $F$ of the permitted words let $A_h$ be its Fourier sum over the spatial lattice, with factor $L^{3/2}/N^3$ at one exact momentum tending to $p$. Here $h$ is the mesh, $L$ the physical period and $N=L/h$. Write $R_h(F,u)$ for the reflected pairing at extra time separation $u$. Even at $u=0$ the two fields have positive time margins.
+
+A sufficient estimate in the unselected periodic law is that **one** $g>|p|$ works for **every** such $F$ in
+
+$$
+\limsup \left(R_h(F,t)-e^{-g t}R_h(F,0)\right)\le 0 .
+$$
+
+Use the same calibrated extraction for each fixed test. This condition gives $m_\chi\ge\sqrt{g^2-|p|^2}$ for every supported phase under those hypotheses. For a single phase use its corresponding ratios in [Theorem 1.3](paper/local-fiber.pdf), with the limits of the approximating words taken after the regulators. The variational supremum is $e^{-t\sqrt{|p|^2+m_\chi^2}}$. One arbitrarily chosen word or one finite matrix cannot replace the full family. The sign at $g>|p|$ remains unproved in Yang–Mills theory.
+
+An alternative uses [positive energy differences at fixed total momentum](paper/transition-threshold.pdf). It measures transitions in the periodic state. It removes static contributions, then resolves phases using distant measurements. The [stationary comparison](paper/stationary-band.pdf) uses a different hypothesis, namely convergence of separated measurements after infinite time at fixed spatial regulator. A [compact spin example](paper/compact-transfer.pdf) has a positive limiting first transfer energy and a massless periodic limit. It illustrates the importance of matching the measured sector.
+
+## Counts at zero spatial momentum
+
+For a distinct sufficient test, let $Z_L(u)$ be the heat trace above the ground energy on the spatial torus of side $L$. Assume the [periodic matching conditions](paper/periodic-rank.pdf) and $Z_L(L+t)/Z_L(L)\to1$ for one fixed $t>0$ at the same bare couplings. Under the detection hypotheses of [Pairs of Fourier modes](paper/paired-momenta.pdf), a count $o(L^3)$ at exactly zero momentum below a fixed physical energy $g>0$ gives $m\ge g/2$. No such count is proved for the calibrated Wilson cubes. [The invariant sector of a graph Hamiltonian](paper/neutral-layers.pdf) illustrates why a cost for all local charges alone does not control this count. That example has additional loop interactions.
+
+The [thermal population comparison](paper/calibrated-rank.pdf) and [multiplicity estimates](paper/center-frame.pdf) give other hypotheses linking absolute levels to the initial states carrying the measurements. Passing from finite time to a stationary state, removing the cutoff and taking infinite volume all require the specific limit order in the chosen theorem.
 
 ## A two-point infrared test
 

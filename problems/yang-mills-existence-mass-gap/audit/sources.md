@@ -1,6 +1,6 @@
 # Source and statement audit
 
-The target is [Jaffe and Witten, pp. 6–7](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6) for every compact simple gauge group. The [Clay status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) was rechecked on 16 December 2026. These notes record the scope of the sources inspected. They do not certify that every manuscript or revision worldwide has been located.
+The target is [Jaffe and Witten, pp. 6–7](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6) for every compact simple gauge group. The [Clay status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) was rechecked on 17 December 2026. See the [current organization inventory and same-witness check](group-recheck.md) for the November targets. These notes record the scope of the sources inspected. They do not certify that every manuscript or revision worldwide has been located.
 
 ## Construction used as an external input
 
