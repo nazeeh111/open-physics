@@ -8,6 +8,8 @@ For the conditional mean tests and the small-signal estimates, see [the fourth p
 
 For the paired variance estimate and the bias threshold, see [the fifth paper’s formal coverage](Biases.md).
 
+For the Jordan product estimate and scalar lemmas near two fair readouts, see [the formal coverage of that result](Central.md).
+
 ## Reproduction
 
 Use Lean 4.19.0 with the checked-in manifest. It pins mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b`. In this directory, with elan available, run

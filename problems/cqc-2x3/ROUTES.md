@@ -56,6 +56,10 @@ A violation must have $0<|m_X|, |m_Z|$ and $|m_X|+|m_Z|<6/5$. The [fifth paper](
 
 At $m_X=m_Z=2/5$ the second derivative in one coordinate is strictly negative. Thus extending that same supporting-plane argument to every mean would be false. This failure concerns the auxiliary function. The two conditional ensembles of a physical state cannot be chosen independently.
 
+## Both readouts close to uniform
+
+The [mixed moment estimate](paper/central.pdf) requires $\max(|m_X|,|m_Z|)>1/10$ for any violation, regardless of the conditional deviations. The proof uses the second moment of the information lost in measuring the qutrit. A quadratic polynomial in the parameter of the inverse logarithmic mean gives a mixed term coupling the two bases. The operator inequality in Lemma 5.1 is valid for arbitrary real spectra. The scalar bounds in Section 4 and the final allocation of the skew information in Section 6 only prove the desired sign on the stated square. Controlling these losses at general biases, or replacing that comparison, remains necessary for this route.
+
 ## Checks on stronger candidate arguments
 
 1. **Omitting the crossed data processing loss.** Section 7 gives a state of rank four on the span of two measured qutrit rays. Both direct crossed lower bounds lie between $-0.00001429$ and $-0.00001428$, even though $0.0011856<G<0.0011857$. Another measurement direction gives a positive lower bound. The two exact zero eigenvalues of the state are outside its specified support. The [rational verifier](checks/anc/obstruction.py) handles the four remaining eigenvalues through power sums.

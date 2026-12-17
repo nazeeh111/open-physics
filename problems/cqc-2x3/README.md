@@ -18,7 +18,21 @@ Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectiv
 
 [A bias threshold for qubit–qutrit complementary correlations (PDF)](paper/biases.pdf) · [TeX](paper/biases.tex) · [Bundled source and certificates](paper/arxiv/biases.tar.gz) · [Exact checks](checks/biases/README.md) · [Lean 4](lean/Biases.md)
 
-## A test using only the two qubit means
+[Complementary correlations near two fair qubit readouts (PDF)](paper/central.pdf) · [TeX](paper/central.tex) · [Bundled source and certificates](paper/arxiv/central.tar.gz) · [Exact checks](checks/central/README.md) · [Lean 4](lean/Central.md)
+
+## Near two fair qubit readouts
+
+Suppose each qubit setting gives the outcome $+1$ with probability between $45\%$ and $55\%$, including the endpoints. The sign holds for **every** compatible state. There is no cutoff on the conditional means. This removes the extra restrictions in the first row of the table below.
+
+With $x,z$ the qubit means and $a^2,b^2$ the variances of the conditional means of $X$ given $R$ and $Z$ given $Q$, respectively, [Theorem 1.1](paper/central.pdf) gives in bits
+
+```math
+I(A:B)-I(X:R)-I(Z:Q)\ge\frac{z^2a^2+x^2b^2}{2000\ln 2}.
+```
+
+For example, in Section 7 both qubit means are $1/10$. Within each table the three conditional means are $9/14,-6/11,0$. The [interval check](checks/central/examples.py) evaluates the positive gap at rank four and again after mixing with the maximally mixed state. It removes the two zero eigenvalues exactly in the first case.
+
+## When the two absolute means have large sum
 
 Code the qubit outcomes as $+1,-1$. Let $x$ and $z$ be their means, each computed in its own table. If $|x|+|z|\ge 6/5$, [Theorem 1.1 of the fifth paper](paper/biases.pdf) gives
 
@@ -104,7 +118,7 @@ The results use the actual Born tables. For example, the conditional mean at an 
 
 If a positive excess exists, some state attains its positive maximum. Sections 18 and 22 show that **every such maximizer** must have rank six, all twelve table entries positive and the stated logarithmic stationarity equation. This conclusion concerns maximizers. It does not independently rule out a smaller violation at a singular state.
 
-A violation would require all four local readouts to be nonuniform. Every qutrit outcome would have probability strictly between $0$ and $7/10$. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
+A violation would require all four local readouts to be nonuniform. Every qutrit outcome would have probability strictly between $0$ and $7/10$. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/10$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
 
 ## Contributions and review
 
@@ -119,5 +133,7 @@ The third paper builds on the Weyl coordinate and polynomial methods in the earl
 For the fourth paper, separate Codex sessions reconstructed the sharp polynomial with explicit Weyl matrices and two other reductions of the centering equations, checked positivity via characteristic polynomials, and reproduced the series through degree thirteen with explicit Pauli matrices. A further independent review covered the arbitrary-bias and measured-pole arguments. These reviews supplied the pure-state check of the two product orders, the orthogonal family covering ranks one through six and exact example checks.
 
 For the fifth paper, separate Codex sessions checked the analytic reduction and the supporting planes. One contributed the independent integer verification by second-derivative interpolation and the test with a shorter radial series. The other checked the covariance sign, normalization, singular supports and dimension-four comparison, including tests at all six ranks. The proof uses the angular estimate from the third paper and the threshold estimate from the first.
+
+For the paper near two fair qubit readouts, one independent Codex session reconstructed the binary loss and both measurement orders, tested extreme conditional means and identified a derivative check that was strengthened in the final verifier. Another contributed the [independent matrix expansion and characteristic polynomial check](checks/central/direct.py). The certificate calculation uses explicit rational matrix data. A [Lean proof](lean/CQC/CentralMatrix.lean) covers the Jordan estimate for arbitrary finite complex matrices under the stated Hermitian hypotheses.
 
 All reviews described here were internal. The papers have not been externally peer reviewed.

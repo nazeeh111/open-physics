@@ -98,6 +98,8 @@ I(Q_A:Q_B)+I(R_A:R_B)
 
 [A bias threshold for qubit–qutrit complementary correlations](problems/cqc-2x3/paper/biases.pdf) proves that the measured sum is at most $39999/40000$ times the quantum mutual information if the absolute qubit means sum to at least $6/5$. The statement covers all ranks and allows arbitrary conditional means. [Source archive](problems/cqc-2x3/paper/arxiv/biases.tar.gz) · [Exact checks](problems/cqc-2x3/checks/biases/README.md) · [Lean coverage](problems/cqc-2x3/lean/Biases.md)
 
+[Complementary correlations near two fair qubit readouts](problems/cqc-2x3/paper/central.pdf) proves the sign for $|x|,|z|\le1/10$, where $x,z$ are the two signed qubit means. The proof allows all conditional means and every rank. A violation would require at least one of the two binary probabilities of $+1$ to lie outside $[9/20,11/20]$. [Source archive](problems/cqc-2x3/paper/arxiv/central.tar.gz) · [Exact checks](problems/cqc-2x3/checks/central/README.md) · [Lean coverage](problems/cqc-2x3/lean/Central.md)
+
 **Prior work.** [Zhang and Qian, version 4](https://arxiv.org/html/2608.14806v4) prove the bound for a uniform qubit readout and give a strict estimate for a particular two-record family. [mxym/math PR 48](https://github.com/mxym/math/pull/48) covers states classical on either subsystem in an arbitrary local basis. The [scope review](problems/cqc-2x3/PRIOR.md) distinguishes these results from the general mixed-state question.
 
 **Sources:** [Original CQC paper](https://arxiv.org/abs/1404.6496); [later discussion, Section 11](https://arxiv.org/html/2608.14806v2#S11); [Open Quantum Problems PN5](https://openquantumproblems.com/np/PN5).
