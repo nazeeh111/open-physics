@@ -82,7 +82,8 @@ def calculate(inputs_only, targets):
             out = {"status": "inputs checked, upper not replayed", "labels": len(data["labels"]),
                    "strategy_open_interval": [str(lo), str(hi)]}
         else:
-            upper, ref = v["verified_upper"](CERT)
+            base, ref = v["verified_upper"](CERT)
+            upper = run_path(str(HERE / "reprice.py"))["refined_upper"](base, ref)
             out = receipt(lo, hi, upper, s["cubic"], targets)
             out["ledger_sha256"] = ref["ledger"]
     out.update(game="unrestricted two-copy quantum cloning", certificate_sha256=ref["certificate"],

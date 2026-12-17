@@ -15,6 +15,7 @@ values = run_path(str(HERE / "interval.py"))
 primary = run_path(str(CERT / "variational.py"))
 strategy = run_path(str(HERE / "strategies.py"))
 cubic = strategy["cubic"]
+prices = run_path(str(HERE / "reprice.py"))
 
 
 def run(*args, flags="-IB"):
@@ -27,7 +28,7 @@ class IntervalTests(unittest.TestCase):
     def setUpClass(cls):
         cls.lo, cls.hi = strategy["bracket"]()
         cls.ref = json.loads((CERT / "reference.json").read_bytes())
-        cls.upper = Fraction(cls.ref["upper"])
+        cls.upper = prices["EXPECTED"]
 
     def test_thresholds_on_both_sides_and_at_upper(self):
         # Narrower than the display. Exact substitution determines the side.
@@ -82,6 +83,37 @@ class IntervalTests(unittest.TestCase):
         expected = values["receipt"](self.lo, self.hi, self.upper, cubic, targets)
         for key, value in expected.items():
             self.assertEqual(example[key], value, key)
+
+    def test_directions(self):
+        self.assertEqual(prices["comparison"](prices["MAIN"]), self.upper)
+        self.assertEqual(prices["comparison"](prices["SECOND"]), prices["EXPECTED_SECOND"])
+        self.assertLess(self.upper, prices["EXPECTED_SECOND"])
+        self.assertLess(prices["EXPECTED_SECOND"], Fraction(self.ref["upper"]))
+        r = list(prices["MAIN"])
+        r[3] += 1
+        self.assertGreater(prices["comparison"](r), self.upper)
+        r[2] = -1
+        with self.assertRaisesRegex(ValueError, "residual masses"):
+            prices["comparison"](r)
+        with self.assertRaisesRegex(ValueError, "base upper"):
+            prices["refined_upper"](self.upper, self.ref)
+        with self.assertRaisesRegex(ValueError, "reference"):
+            prices["refined_upper"](Fraction(self.ref["upper"]), dict(self.ref, ledger=""))
+
+    def test_projection_and_digest(self):
+        blob = prices["load"](CERT / "variational.json.gz", prices["CERT"])
+        rows = prices["mixed_rows"](prices["joint_only"](blob))
+        prices["projection"](rows)
+        with self.assertRaisesRegex(ValueError, "mixed input count"):
+            prices["projection"](rows[:-1])
+        for row, vector in rows:
+            if row[2] or row[3]:
+                vector[0] += 1
+                break
+        with self.assertRaisesRegex(ValueError, "fourth vector"):
+            prices["projection"](rows)
+        with self.assertRaisesRegex(ValueError, "file digest"):
+            prices["load"](CERT / "ledger.txt.gz", prices["LEDGER"])
 
     def test_mass_comparison(self):
         bound = primary["mass_upper"]

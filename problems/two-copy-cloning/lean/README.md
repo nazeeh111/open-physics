@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 240 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 252 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -149,3 +149,9 @@ The library contains no theorem asserting the exact unrestricted optimum.
 The two [integer interval](../checks/matching.py) and [rational complement](../checks/matching_cross.py) calculations are external. Lean does not construct the array from gates, prove the three isolating intervals or discharge the finite matrix hypotheses. The full extraction and compression theorems are written proofs.
 
 [OnePosition](Cloning/OnePosition.lean) checks Fourier pooling, the simultaneous transpose and the character on the shifted row, given the indicated hypotheses on the characters and input lists. It also verifies the six residual cancellations and the final comparison assuming the two Gram contributions. The larger certificate in Section 5 uses [a 60-place interval check](../checks/one_position.py) and [a separate test reading the table from the manuscript](../checks/one_position_cross.py). These programs, the construction of the two Gram matrices and the rigidity arguments remain outside the formal proof.
+
+## Residual bounds
+
+[ResidualPrice](Cloning/ResidualPrice.lean) proves the inner product estimate on the two projection ranges, including the qubit comparison when all retained switches go in one direction. It also proves the estimate on the total mass of the two mixed questions for a finite top eigenstate above the threshold, a supporting-vector argument for input costs, the sum comparison for one class and the implication from the five estimates to the printed rational bound.
+
+[The manuscript](../paper/charges.pdf) supplies the absorption of the Pauli factors into the decoders, the averaging and the limiting argument. The two expansions, the twenty coefficient rows and the five residual sums are external inputs to the formal implications. The unconditional interval at the top of this page is unchanged.

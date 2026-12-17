@@ -151,7 +151,7 @@ The [173-orbit paper](https://github.com/nazeeh111/open-physics/blob/b4bcba3a181
 $91983948513304816060781332261/(16\cdot10^{28})$
 and
 $91983948518116458539118338701/(16\cdot10^{28})$.
-Both are strictly below $0.5749$. [Replay details](certificate/replay.txt) include the hashes, input cost, residuals and the pivot counts. The [seven comparisons](checks/interval-example.json) include two rational queries less than $10^{-41}$ from the cubic score. The better upper bound still exceeds the attainable score by more than $0.00008452200252463249$.
+Both are strictly below $0.5749$. [Replay details](certificate/replay.txt) include the hashes, input cost, residuals and the pivot counts. The [eight comparisons](checks/interval-example.json) include two rational queries less than $10^{-41}$ from the cubic score. The better of these two upper bounds exceeds the attainable score by more than $0.00008452200252463249$.
 
 ## Positions, signs and compression
 
@@ -160,3 +160,9 @@ In the [four-setting criterion](paper/schmidt.pdf) based on [Peng’s reduction]
 [Theorems 1.1 and 5.1](paper/matching.pdf) determine the exact threshold with either player’s position fixed for three choices of the mismatch weight. At the cubic comparison the smallest sufficient weight in this class is $0.09067088922997\ldots$. The proof uses the simultaneous transpose identity and joint vectors with a shifted setting. Both matrix calculations were rechecked by independent assemblies. Altering the character on the shift in either assembly caused rejection, as did changing the first printed coefficient from 2319501 to 6319501.
 
 [Peng’s Notes 09, 14, 16 and 33](https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1) give examples, a support criterion and the comparison with a resolvent. [Theorem 7.1](paper/matching.pdf#page=18) uses two local norm inequalities with no sign condition. The example proves sharpness of the leading coefficient and vanishes on the extra term. [Theorem 6.1](paper/matching.pdf#page=16) concerns position projections applied to the state. Equal frequencies alone can occur at equality.
+
+## Residual comparison and status on 17 December 2026
+
+[Residual bounds](paper/charges.pdf) uses the same signed coefficients, with a sharper comparison for mixed-to-endpoint terms, mixed-to-mixed terms, and the input increments. The earlier variational proof and the signed word method of Liuning Peng, who credits npnelson, supply the starting identity. The calculation changes neither the solution of Xiang and Patel for the lower bound nor the attribution to skippyssk for the earlier three-cycle construction. Both implementations in this project are internal checks.
+
+The [main and finite-rotation replays](certificate/README.md#residual-bounds) give upper bounds strictly below $0.57489967225$ and $0.57489967227$, respectively. [The comparison record](checks/interval-example.json) shows how much uncertainty remains. The exact value is open. A new [Physics Commons proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/1795) asks the same question. The follow-up there concerns the earlier certified interval. The [QIQCOP entry](https://qiqc-op.com/problem/op_f92f25883c32f923/) still lists the problem as unsolved. Searches by statement and title, including the public proof requests, the public notes and the branches of this repository, turned up no proof of the exact unrestricted value.

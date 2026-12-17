@@ -358,3 +358,15 @@ theorem certifiedAnalyticInterval :
 #print axioms Cloning.OnePosition.skew
 #print axioms Cloning.OnePosition.residuals
 #print axioms Cloning.OnePosition.comparison
+#print axioms Cloning.Game.Triangle.rangePrice
+#print axioms Cloning.Game.Triangle.directedOverlap
+#print axioms Cloning.Game.Triangle.mixedSquareCost
+#print axioms Cloning.Game.Triangle.mixedShareScalar
+#print axioms Cloning.Game.Triangle.mixedShare
+#print axioms Cloning.Game.Triangle.gameMixedShare
+#print axioms Cloning.Variational.neighborPrice
+#print axioms Cloning.Variational.overlapRatio
+#print axioms Cloning.Variational.inputMargin
+#print axioms Cloning.Variational.classResidual
+#print axioms Cloning.Variational.priceBound
+#print axioms Cloning.Variational.priceStrict

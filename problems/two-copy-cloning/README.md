@@ -1,17 +1,19 @@
 # Two copies of the quantum cloning game
 
-**Status on 16 December 2026. Partial progress.** The exact unrestricted value remains open. Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. An exact integer certificate gives
+**Status on 17 December 2026. Partial progress.** The exact unrestricted value remains open. Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. An exact integer certificate gives
 
 ```math
 \frac{\tau}{16}\;\le\;\omega_2\;\le\;
-\frac{91983948513304816060781332261}{16\cdot10^{28}}\;<\;0.574899679.
+\frac{24433235845659522190276468280757901}{42499999609000000000000000000000000}\;<\;0.57489967225.
 ```
 
-The endpoints are $0.57481515620563046788\ldots$ and $0.57489967820815510037988332663125$. The gap is about $0.0000845220$. This settles the comparison with $0.5749$ strictly. The upper bound improves on the previously reported bound of Liuning Peng ([Magicalliuning’s reported bound of $0.57524568562765334$](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73)). Its certificate can be checked independently of that calculation. See [earlier results and replay details](PRIOR.md).
+The endpoints are $0.57481515620563046788\ldots$ and $0.57489967224577162443\ldots$. The gap is about $0.00008451604$. This settles the comparison with $0.5749$ strictly. The upper bound improves on the previously reported bound of Liuning Peng ([Magicalliuning’s reported bound of $0.57524568562765334$](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73)). Its certificate can be checked independently of that calculation. See [earlier results and replay details](PRIOR.md).
 
-[Lean 4](lean/README.md) proves that finite local channels attain the cubic score and that the unrestricted supremum is strictly below $0.577956458392242$. This improves on the original $(11+\sqrt{65})/32$ without a numerical certificate. The [channel model](lean/Cloning/Channels.lean), reversible model and [public statement](checks/compare_statement.py) have the same sets of scores. The variational proof is a written argument. Lean checks the [finite estimate on the branch norms](lean/Cloning/BranchMass.lean) and the [numerical implication](lean/Cloning/Variational.lean) of the new certificate under explicit hypotheses.
+[Lean 4](lean/README.md) proves that finite local channels attain the cubic score and that the unrestricted supremum is strictly below $0.577956458392242$. This improves on the original $(11+\sqrt{65})/32$ without a numerical certificate. The [channel model](lean/Cloning/Channels.lean), reversible model and [public statement](checks/compare_statement.py) have the same sets of scores. The variational proof is a written argument. Lean checks the [finite estimate on the branch norms](lean/Cloning/BranchMass.lean) and the [earlier numerical implication](lean/Cloning/Variational.lean). The [residual proofs](lean/Cloning/ResidualPrice.lean) include directed overlap, a stronger bound on the mass and the final implication under explicit hypotheses.
 
 ## Papers and results
+
+- **[Residual bounds for two-copy quantum cloning](paper/charges.pdf)** proves the displayed upper bound using the same 254 families of words as the variational paper. A change of recipient gives a factor of one half per slot that changes in a common direction. This gives a factor of one quarter between 00 and 11 and a factor of one half between 01 and 10. A lower bound on the input variation further reduces the error. [LaTeX](paper/charges.tex) · [Source archive](paper/arxiv/charges.tar.gz) · [Arithmetic and both eliminations](checks/reprice.py) · [Reproduction](certificate/README.md#residual-bounds) · [Lean scope](lean/README.md#residual-bounds)
 
 - **[Matching and compression in the two-copy quantum cloning game](paper/matching.pdf)** determines three sharp thresholds for the [equivalent four-setting test](paper/schmidt.pdf) when one player fixes the position part of the label. With the sign condition the threshold in probability units is $0.5741272645\ldots$. Without it the threshold is $0.5749677418\ldots$, strictly above the unrestricted upper bound. The paper proves Bell pair extraction in this class, necessary variation for both players in general and a sharp operator inequality under two compression hypotheses. [LaTeX](paper/matching.tex) · [Source archive](paper/arxiv/matching.tar.gz) · [One fixed position](checks/one_position.py) · [Independent table check](checks/one_position_cross.py) · [Lean steps](lean/Cloning/OnePosition.lean)
 - **[A uniform neighborhood for orthogonal records in two-copy quantum cloning](paper/neighborhood.pdf)** proves a sharp local bound in [Liuning Peng’s equivalent measurement problem](https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1#file-note07-md). The cubic score is an upper bound within $10^{-6}$ of six reference projections on one side and is attained at the center. The opposite player and both auxiliary dimensions are unrestricted. [Section 5](paper/neighborhood.pdf#page=11) gives an exact semidefinite test for any fixed measurement pair and bounds the loss on both sides near the center. [LaTeX](paper/neighborhood.tex) · [Source archive](paper/arxiv/neighborhood.tar.gz) · [Integer check](checks/neighborhood.py) · [Independent calculation](checks/neighborhood_cross.py) · [Lean steps](lean/Cloning/Neighborhood.lean)
@@ -31,7 +33,7 @@ The following review applies to the [earlier 173-orbit version](https://github.c
 
 > **Status (INV-100, cleared with scope).** Nazeeh Abdul-Hadi's preprint 'Variational bounds for two-copy quantum cloning' proves that the unrestricted value of two parallel copies of the two-player quantum cloning game is at most 5749500014697400826842006797/10^28 < 0.574950002, and hence below 23/40, using joint variations of the response gates and accepted vectors together with an exact integer certificate. Together with the known cubic strategy of value τ/16 ≈ 0.574815156 (Xiang, Patel; three-cycle construction attributed to skippyssk), this leaves a gap of about 0.0001348, and the exact value remains open. The argument uses the joint second-variation method of Liuning Peng, who credits npnelson. Lean checks the numerical implication under explicit hypotheses; the certificate expansion is checked by separate exact programs.
 
-- **[Variational bounds for two-copy quantum cloning](paper/variational.pdf)** proves the displayed unrestricted upper bound. It combines simultaneous variations of the local gates and accepted vectors with projections inside Pauli word products. Two three-question inequalities show that each averaged branch carries between $7/32$ and $9/32$ of the mass in the limit. Two integer expansions [agree](certificate/replay.txt) on all 345,296 coefficients before rational elimination. Of these, 238,130 are nonzero. [LaTeX](paper/variational.tex) · [Source archive](paper/arxiv/variational.tar.gz) · [Certificate](certificate/README.md)
+- **[Variational bounds for two-copy quantum cloning](paper/variational.pdf)** proves the underlying bound $0.57489967820815510037988332663125$. It combines simultaneous variations of the local gates and accepted vectors with projections inside Pauli word products. Two three-question inequalities show that each averaged branch carries between $7/32$ and $9/32$ of the mass in the limit. Two integer expansions [agree](certificate/replay.txt) on all 345,296 coefficients before rational elimination. Of these, 238,130 are nonzero. [LaTeX](paper/variational.tex) · [Source archive](paper/arxiv/variational.tar.gz) · [Certificate](certificate/README.md)
 - **[Clifford responses in the two-copy quantum cloning game](paper/clifford.pdf)** proves the exact value $\theta/16=0.5722251821\ldots$ for Clifford responses with any initial state, where $\theta$ is the largest real root of $t^4-17t^3+88t^2-156t+72$. A three-bit parity encoding attains it. The upper bound applies whenever the local tested Pauli observables commute or anticommute in pairs. The paper bounds the score when these relations hold approximately. [LaTeX](paper/clifford.tex) · [Source archive](paper/arxiv/clifford.tar.gz) · [Exact check](checks/clifford.py)
 - **[Block permutations in the two-copy quantum cloning game](paper/blocks.pdf)** proves the sharp score $\tau/16$ for mixed responses permuting physical address subspaces, with arbitrary unitaries inside them. This includes all permutations with phases in a common product basis after the endpoint responses have been made identities. For general mixed unitaries within operator norm $\varepsilon$ of such gates the score is at most $\tau/16+50190\,\varepsilon^2$. [LaTeX](paper/blocks.tex) · [Source archive](paper/arxiv/blocks.tar.gz) · [Exact check](checks/blocks.py)
 > **Status (INV-089, cleared with scope; superseded by the variational bound).** Nazeeh Abdul-Hadi's preprint 'Gram matrices of accepted vectors in the two-copy quantum cloning game' gives an upper bound of 1438267792472806888417546931/2500000000000000000000000000 ≈ 0.575307117 on the unrestricted two-copy value of the quantum cloning game of Colisson Palais, Escolà-Farràs and Speelman, using Gram positivity and an exact integer certificate. The exact value remains open. The bound is weaker than the bound later proved in the same repository by a variational certificate (≈0.574950002) and than a reported bound of 0.57524568562765334 by Liuning Peng. Lean checks the numerical implication from the certificate totals, but not the certificate expansion itself.
@@ -112,17 +114,18 @@ python3 -IB checks/interval.py --threshold 0.5748 --threshold 0.57485 --threshol
 | --- | --- |
 | 0.5748 | Strictly above, by the achievable strategy |
 | 0.57485 | Unresolved |
-| 0.57489967820815510037988332663125 | At most this value. Equality is possible on these bounds alone. |
+| [Exact upper endpoint](paper/charges.pdf) | At most this value. Equality is possible on these bounds alone. |
+| 0.57489967820815510037988332663125 | Strictly below, by either residual comparison |
 | 0.5749 | Strictly below, by either elimination |
 | 23/40 = 0.575 | Strictly below, by the variational certificate |
 
-The remaining gap between the upper bound and the achievable score lies strictly between **0.00008452200252463249** and **0.00008452200252463250**. This measures the separation of the two proofs. It does not measure how far the strategy is from optimal.
+The remaining gap between the upper bound and the achievable score lies strictly between **0.00008451604014115654** and **0.00008451604014115655**. This measures the separation of the two proofs. It does not measure how far the strategy is from optimal.
 
-Use `--json` for a single receipt on standard output. Progress goes to standard error. The [worked receipt](checks/interval-example.json) for seven thresholds includes the certificate and ledger digests, exact fractions, the upper endpoint itself and two rational queries closer than the displayed precision. [How to reproduce it](certificate/README.md#replay-the-interval-receipt)
+Use `--json` for a single receipt on standard output. Progress goes to standard error. The [worked receipt](checks/interval-example.json) for eight thresholds includes the certificate and ledger digests, exact fractions, the upper endpoint itself and two rational queries closer than the displayed precision. [How to reproduce it](certificate/README.md#replay-the-interval-receipt)
 
 ## Reproduction
 
-Run in this directory with Python 3.10 or later. Only the Clifford and two direct expansion checks additionally require Clang++ with C++17 support. The private-record and endpoint recheck examples use NumPy. The remaining commands use the standard library.
+Run in this directory with Python 3.10 or later. The Clifford and two direct expansion checks, as well as the optional finite-rotation replay, use Clang++ with C++17 support. The private-record and endpoint recheck examples use NumPy. The remaining commands use the standard library.
 
 ```sh
 python3 -IB checks/strategies.py
@@ -144,6 +147,8 @@ python3 -IB checks/quadratic.py
 python3 -IB checks/quadratic_cross.py
 python3 -IB checks/bell_lift.py
 python3 -IB certificate/variational.py
+python3 -IB checks/reprice.py --ledger
+python3 -IB checks/reprice.py --rotations
 python3 -IB certificate/verify.py certificate/accepted.json.gz
 python3 -IB checks/hermite.py
 python3 -IB checks/blocks.py
@@ -176,7 +181,7 @@ The [channel test](checks/channels.py) compares every output entry on a mixed st
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 

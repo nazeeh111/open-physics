@@ -1,5 +1,32 @@
 # Replaying the unrestricted bounds
 
+## Residual bounds
+
+The [refinement](../paper/charges.pdf) yields the unrestricted upper bound
+$$
+U'=\frac{24433235845659522190276468280757901}{42499999609000000000000000000000000}<0.57489967225.
+$$
+The five classes of residual terms use the common-direction Bell overlaps. The calculation also uses a lower bound $23\cdot10^{18}$ on the input variation for scores above the threshold in the paper. The signed coefficient list is identical to that in the underlying proof. The width of the proved interval lies strictly between $0.00008451604014115654$ and $0.00008451604014115655$.
+
+From this directory use the following commands. The short command checks the projected input rows and both rational comparisons with the five absolute sums in each column as inputs. The full command also expands the factors and reproduces the main sums. The last two start from the [compressed coefficient list](ledger.txt.gz), whose decompressed digest is checked against both earlier expansions. They verify the main and finite-rotation columns separately. The last one also needs Clang++ with C++17 support.
+
+```sh
+python3 -IB ../checks/reprice.py
+python3 -IB ../checks/reprice.py --full
+python3 -IB ../checks/reprice.py --ledger
+python3 -IB ../checks/reprice.py --rotations
+```
+
+| Question indices | Main | Finite rotations |
+| --- | ---: | ---: |
+| 0,0 | 730698049737579207856 | 730965347262971815088 |
+| 0,3 | 184823248664556828620 | 185124212472092338380 |
+| 1,1 | 1052708338339804421600 | 1053300717870342057312 |
+| 1,2 | 218732676792789242524 | 219415992915744481884 |
+| 0,1 | 739827786642857440944 | 742260845192736010160 |
+
+Question indices count from zero in binary order. Diagonal empty words are excluded. The second comparison gives $2931988301560651267796659238956703/5099999953080000000000000000000000$. The [numerical pins](reference.json) refer to the underlying variational estimate below. The new verifier pins the two refined fractions separately.
+
 ## Variational certificate
 
 From this directory run `python3 -IB variational.py` with Python 3.10 or later. The main verification needs only the standard library. It reads [the integer factors](variational.json.gz) and checks the file digest, word operations, generator symmetries, exact divisibility, projection character sums, rotation equations and the bound on the input increments. The earlier [word routines](verify.py) are used in this calculation. There is no dependence on the earlier numerical upper bound. The word routines bound their caches to limit peak memory. Eviction only recomputes the same integer operations.
@@ -58,6 +85,7 @@ Run the following from the parent problem directory. The comparison script uses 
 python3 -IB checks/test_interval.py
 python3 -IB checks/interval.py --json \
   --threshold 0.5748 --threshold 23/40 --threshold 0.57485 \
+  --threshold 24433235845659522190276468280757901/42499999609000000000000000000000000 \
   --threshold 0.57489967820815510037988332663125 --threshold 0.5749 \
   --threshold 0.574815156205630467889643452329762920101257 \
   --threshold 0.574815156205630467889643452329762920101262 \
@@ -65,7 +93,7 @@ python3 -IB checks/interval.py --json \
 diff -u checks/interval-example.json replay.json
 ```
 
-The comparison script checks seven thresholds in one expansion. The full checks require several gigabytes of memory. Run without `-O` because the lower-bound checks use assertions.
+The comparison script checks eight thresholds in one expansion and then groups the errors in that expansion by question pair. The full checks require several gigabytes of memory. Run without `-O` because the lower-bound checks use assertions.
 
 For a rational threshold $x$ with $9\le16x\le10$, substitution into $p(t)=t^3-14t^2+47t-26$ is exact. The derivative is positive at 9 and increasing thereafter. Thus $p(16x)<0$ certifies $x<\tau/16$. The upper comparisons use the rational certificate directly. Subtracting the **upper** end of the open cubic enclosure gives the lower endpoint for the gap. The decimal display rounds the two ends outwards.
 
