@@ -4,6 +4,8 @@ This page covers *Complementary correlations at a fixed qubit marginal*. For *Sh
 
 For *Hellinger distance and an entropy remainder for two qutrit measurements*, see the [two independent integer checks and example](roots/README.md).
 
+For *Complementary correlations with small conditional signals*, see the [sharp matrix certificate, ordered expansion and rank checks](signals/README.md).
+
 Run these commands in the directory containing [the main README](../README.md). The default check uses the Python standard library, version 3.10 or newer.
 
 ```sh

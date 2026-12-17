@@ -39,6 +39,17 @@ G\ \ge\ J_Q+\sup_{a,b\ge0,\ L(a,b)=1}(ar+bq)-r+
 
 Here $G=(\ln 2)G_2$ for the information gap $G_2$ in bits, and $\lVert\cdot\rVert_2$ is the Hilbert–Schmidt norm. Section 6 and its [interval calculation](checks/roots/example.py) exhibit a full-rank state where the last term changes the sign of this lower bound. For $3q\le r$ the supremum is exactly $r$. The commutator term may be too small to cover a negative $J_Q$. The two settings need to be controlled jointly to conclude the general sign by this method.
 
+## The remaining range after the conditional mean tests
+
+Use $m_X=\operatorname{Tr}\alpha X$, $d_X=\max_i|\mathbb E[X\mid R=i]-m_X|$ over occupied columns, and define $m_Z,d_Z$ with $Q$. For any violation the [fourth paper](paper/signals.pdf) requires all of the following.
+
+* $\max(|m_X|,|m_Z|)<1-10^{-8}$.
+* $\max(|m_X|,|m_Z|,d_X,d_Z)>1/10$.
+* $\max(d_X,d_Z)>10^{-14}$.
+* At least one of $d_X>10^{-6}(1-m_X^2)$ or $d_Z>10^{-6}(1-m_Z^2)$ holds.
+
+The sharp $1/9$ estimate in Theorem 2.1 holds without a cutoff. The fourth-order contribution to the trace bound is controlled by this inequality. The higher terms were bounded on the specified range. The majorant used there cannot simply be evaluated at unit signal strength, since its generating function has a pole at $1/2$. A new global estimate or a different argument is needed.
+
 ## Checks on stronger candidate arguments
 
 1. **Omitting the crossed data processing loss.** Section 7 gives a state of rank four on the span of two measured qutrit rays. Both direct crossed lower bounds lie between $-0.00001429$ and $-0.00001428$, even though $0.0011856<G<0.0011857$. Another measurement direction gives a positive lower bound. The two exact zero eigenvalues of the state are outside its specified support. The [rational verifier](checks/anc/obstruction.py) handles the four remaining eigenvalues through power sums.

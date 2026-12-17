@@ -14,6 +14,22 @@ Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectiv
 
 [Hellinger distance and an entropy remainder for two qutrit measurements (PDF)](paper/roots.pdf) · [TeX](paper/roots.tex) · [Bundled source and certificates](paper/arxiv/roots.tar.gz) · [Exact checks](checks/roots/README.md) · [Lean 4](lean/Roots.md)
 
+[Complementary correlations with small conditional signals (PDF)](paper/signals.pdf) · [TeX](paper/signals.tex) · [Bundled source and certificates](paper/arxiv/signals.tar.gz) · [Exact checks](checks/signals/README.md)
+
+## Three tests using only the paired tables
+
+In either setting code the two qubit outcomes as $+1,-1$. Let $m$ be their mean and let $d$ be the largest absolute difference between the mean in an occupied qutrit column and $m$. Compute $(m,d)$ separately for each table. Each of these rows gives a sufficient condition for the zero bound.
+
+| Apply the same row to **both** tables | Result in [the fourth paper](paper/signals.pdf) |
+| --- | --- |
+| $-1/10\le m\le 1/10$ and $d\le1/10$ | Corollary 1.2 |
+| $d\le10^{-6}(1-m^2)$ | Theorem 6.1 |
+| $d\le10^{-14}$ | Theorem 6.1 |
+
+These tests allow any unmeasured qubit coordinate, arbitrarily rare outcomes and all ranks. They concern exact probability laws. A failed test is inconclusive. As another sufficient condition, Proposition 7.1 covers either measured mean within $10^{-8}$ of a pole. For the first row, if the unmeasured coordinate also has magnitude at most $1/10$, Theorem 1.1 gives an explicit positive gap whenever both measured informations are positive.
+
+Theorem 2.1 in that paper strengthens a centered Jordan product bound by retaining the two orders of multiplication. The coefficient $1/9$ is optimal for that algebraic inequality. Its proof uses three rational matrices of rank 63. The test cutoffs above are sufficient and need not be optimal.
+
 ## What a single qutrit label can reveal
 
 In the second paper let $J$ label an ensemble of qutrit states and let $\chi$ be its Holevo information. For every pair of nonnegative weights,
@@ -74,7 +90,7 @@ The results use the actual Born tables. For example, the conditional mean at an 
 
 If a positive excess exists, some state attains its positive maximum. Sections 18 and 22 show that **every such maximizer** must have rank six, all twelve table entries positive and the stated logarithmic stationarity equation. This conclusion concerns maximizers. It does not independently rule out a smaller violation at a singular state.
 
-A violation would require all four local readouts to be nonuniform. Every qutrit outcome would have probability strictly between $0$ and $7/10$. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
+A violation would require all four local readouts to be nonuniform. Every qutrit outcome would have probability strictly between $0$ and $7/10$. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
 
 ## Contributions and review
 
@@ -84,4 +100,8 @@ For the first paper, independent Codex sessions checked the supporting planes, q
 
 The Jordan product question with skew information and an initial polynomial formulation arose during parallel work on the first paper. The second paper gives new reductions of the polynomial spaces. Independent Codex sessions checked the analytic arguments and the finite identities. The verification included a separate expansion using direct Weyl matrices, a second elimination order and tests on singular inputs.
 
-The third paper builds on the Weyl coordinate and polynomial methods in the earlier work. A separate Codex session reviewed the analytic implications and the example. A second exact calculation verified the 14 matrices and both polynomial identities using coordinate actions and characteristic polynomials. All reviews described here were internal. The papers have not been externally peer reviewed.
+The third paper builds on the Weyl coordinate and polynomial methods in the earlier work. A separate Codex session reviewed the analytic implications and the example. A second exact calculation verified the 14 matrices and both polynomial identities using coordinate actions and characteristic polynomials.
+
+For the fourth paper, separate Codex sessions reconstructed the sharp polynomial with explicit Weyl matrices and two other reductions of the centering equations, checked positivity via characteristic polynomials, and reproduced the series through degree thirteen with explicit Pauli matrices. A further independent review covered the arbitrary-bias and measured-pole arguments. These reviews supplied the pure-state check of the two product orders, the orthogonal family covering ranks one through six and exact example checks.
+
+All reviews described here were internal. The papers have not been externally peer reviewed.
