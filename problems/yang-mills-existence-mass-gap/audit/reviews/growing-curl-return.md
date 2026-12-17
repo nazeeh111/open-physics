@@ -1,0 +1,31 @@
+# Harmonic extension on the sewn box and an improved central estimate
+
+I verified Stack+ 3472b3ad6cfeec77685a2af6c1940cf5c0883856a1a66512484e9f1bdc868c5f against growing-cubes.md and aba845f1aec1cb3f6356f9132647ca18dd89aed2e566915815d26e0637dcaada against sparse-strips.md. Part C of growing-cubes passes. I obtain a stronger deterministic estimate with the same cutoff cost and an additional improvement of both quantities used in D. The last paragraph records the correction to the thin-rectangle claim.
+
+## Verification of C
+
+The positive and negative middle weights add to one full action on free spatial plaquettes. Pure boundary terms do not affect the minimizer. Given any link variation zero on tangential boundary links, integrate it on each rooted interior tree to find a scalar potential zero on the boundary whose gradient agrees on every tree link. Their difference is a permissible variation with the same curl. Thus the full adjoint equation holds at every nontangential edge.
+
+On the torus of side 4R the two reflections across opposite faces perpendicular to one coordinate agree modulo the period. The four generators therefore give a group of order 16. Extend the central face by the alternating sum of pullbacks, keeping oriented cells including the lower-corner shifts on reversal. Only the original term is in the box. The orthogonal projection on exact forms commutes with every reflection since d intertwines the pullbacks. Antisymmetrizing any primitive of the exact part produces a primitive vanishing on all tangential boundary edges, where a generator fixes the oriented edge. Hence the exact part pairs to zero on the box. The remaining co-closed part g has a box adjoint supported on tangential boundary edges. All faces incident on any different edge are already inside.
+
+On the periodic Fourier grid the projection multiplier is exterior multiplication by z=(exp(i p_j)−1)_j composed with its adjoint, divided by |z|² off zero and set to zero there. On a smooth dyadic shell λ each derivative of order q costs C_q λ^−q. At a displacement of periodic maximum norm comparable to R choose the corresponding coordinate and sum by parts q times in that frequency index. The phase denominator stays bounded away from zero on this displacement. The qth difference costs C_q(Rλ)^−q on the shell enlarged by q mesh steps, with cardinality O_q((Rλ)^4). The innermost O_q(1) frequencies contribute O_q(R^−4) directly. Summation for q>4 gives the asserted O(R^−4) boundary bound. With one additional unit displacement difference insert the corresponding z factor. Its shell estimates gain λ and the first modes gain O(1/R). Taking q>5 gives the bound O(R^−5) for every first difference near the boundary. All reflected sources satisfy the required separation there.
+
+The zero-boundary circulation estimate follows by commuting the bounded number of straight segments of each tree loop. Its filling has O(R²) faces with bounded multiplicity, and the boundary part of the loop costs O(M R^(3/2)) for the mean. The comparison extension with zero free links costs at most C M² R⁴ in squared curl, since O(R³) plaquettes touch the boundary. Consequently the variance O(R²) and mean O(MR³) per coordinate suffice for the stated R⁵ cutoff, including the polynomial union over links and boxes. The cubic Taylor sum at that cutoff is O(R^19/√β).
+
+## Saving one power of R at the center
+
+Strengthen the good wall event of A slightly. Include all partial straight segments of each line of tangential boundary edges. In a time line crossing zero, split at zero into the appropriate two halves. Every such segment in the transformed links telescopes to one original straight segment between its two boundary tree paths. Closing that path and commuting the bounded number of segments costs only a bounded number of rectangle chords in the relevant half. The number of added conditions is polynomial in R, so their exclusion still costs poly(R) exp(−c M²) per box using the same single-rectangle norm estimate. This argument only uses the boundary gauges of one half at a time.
+
+On each retained segment I, |product_{e in I} V_e−1|≤C M√(R/β). Expand the product to first order by telescoping unitary factors, with remainder bounded by C times the square of the sum of link chords. Replacing each link difference by its logarithm has no larger cost. Hence the scaled logarithms satisfy
+
+    |Σ_{e in I} m_e| ≤ C(M√R + M² R³/√β) ≤ C' M√R
+
+in the proposed range. Group the boundary pairing in C along complete lines parallel to the edges. A line belongs to the boundary if one of its fixed transverse coordinates is extremal. Along a given line the missing-face pattern in the box adjoint stays constant, even for the first and last edges, since the incident plaquettes are selected by transverse steps. The weights are O(R^−4) with first differences O(R^−5) by the Fourier calculation. One summation by parts now costs at most C M√R (R^−4+R·R^−5) per line. There are O(R²) lines, giving
+
+    max_{central f} |F_f| ≤ C M R^(−3/2).
+
+All coordinates of F can be estimated this way. In particular the original proof of D immediately gives C r⁴ M R^(−3/2) without any further changes.
+
+## Arbitrary periods
+
+The thin-rectangle moment argument of sparse-strips passes for actual thin rectangles. One may not simply discard thick rectangles in the earlier envelopes: (3.7) of plaquette-screening.tex includes partial sums over rectangles of two unbounded sides. For a replacement sufficient for the positive exponent conclusion, expand each transformed face to first order in its link chords and sum by parts once. The linear absolute coefficient sum after differencing the annular weight is O(1/R). Each transformed link chord has size O(√(R/β)) in degree one and uses only thin rectangles. Thus the scaled linear part of H costs O(R^(−1/2)) and the remaining quadratic envelope costs O(R/√β). Repeat the bounded-test comparison of Section 5 with u'=R^(−1/2)+Rδ_R and b'=R^−1+R³/β. Every other occurrence of the old u_R can be increased, including in the summed single-bracket term Rδ_R u'. This gives a thin envelope of size Cb'. Since b'≤2 b_R^(1/3) for b_R≤1, the stated arbitrary-period consequence holds with a reduced positive exponent.

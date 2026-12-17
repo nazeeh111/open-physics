@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 195 standalone AMS articles, 3425 rendered pages, 642 finite control programs, and 1346 local axiom reports across 164 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 204 standalone AMS articles, 3656 rendered pages, 653 finite control programs, and 1501 local axiom reports across 173 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -102,3 +102,11 @@ The [reviewed Ward citation](../ward-gap-review.md#cite) identifies the historic
 * Other checks cover [scalar pairs](reviews/scalar-pair-return.md), [spectral growth](reviews/growth-boost-return.md), [diagonal response](reviews/diagonal-response-physical-return.md), [pressure coefficients](reviews/pressure-curl-return.md), [near-cone levels](reviews/windows-density-return.md), [gauge orbit averages](reviews/gauge-response-roots-return.md) and [conditional curvature](reviews/plaquette-quarter-physical-return.md).
 
 The response controls at short distances and the conditional comparisons of vacuum spectra do not prove the required strict inequality in a physical momentum band. A rank refers to an indicated operator or Gram matrix in its own Hilbert space. Counting a transition and counting an absolute transfer level are distinct operations.
+
+## Observations on several scales
+
+* Compare the [posterior estimate](reviews/history-cubes-posterior-return.md), [rank argument](reviews/history-gaussian-rank-return.md), [selection](reviews/history-selection-tv-return.md), [Gaussian calculation](reviews/ball-assembled-gaussian-return.md) and [spectral check](reviews/ball-spectrum-phase-return.md) against [the ball paper](../paper/ball-information.tex). The [second calculation](../ball_cross_independent.py) tests finite covariance formulas. The theorem on finer histories assumes comparison estimates and phase data. No passage from small variation to small entropy without tail control is used.
+* For the quantum observations, see the [extension check](reviews/quantum-cubes-root-return.md), [sharpness check](reviews/quantum-cubes-physical-return.md), [positive order](reviews/electric-lead-return.md), and [cutoff estimate](reviews/cutoff-chamber-return.md). Bounds for a fixed patch, a growing union of cubes, and link-space truncation answer different questions.
+* The [one-grid test](reviews/one-grid-exact-return.md), [five-frequency test](reviews/column-five-return.md), [column count](reviews/columns-calibrated-lead-return.md), [plaquette variation](reviews/fourth-variation-roots-return.md) and [heat products](reviews/heat-products-physical-return.md) each have separate hypotheses. The last three comparisons involve several limit orders. A periodic signal measures differences and may have support from more than one initial state.
+
+The review files are internal checks of specified steps and include objections to earlier versions. They do not certify every line of the assembled articles. The archive, finite controls and formal steps can be replayed separately. Read the [source comparison](group-recheck.md) before using an external construction. No manuscript here is evidence that the open infrared estimate follows from local convergence.

@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 164 local Lean source files and 1346 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 173 local Lean source files and 1501 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -22,11 +22,13 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [AngularDefect](AngularDefect.lean) | 7 | Tensor-index algebra, Abel summation and implications between scalar norm bounds. |
 | [AngularPressure](AngularPressure.lean) | 10 | Frame area, radial weight, change of kernels, arcsine sign, first mode, Bernstein sign test, integer power and final contradiction. Subdivision is checked separately. |
 | [AxialLifts](AxialLifts.lean) | 5 | Twisted transfer, correction, adjoint and quotient-kernel identities. |
+| [BallInformation](BallInformation.lean) | 15 | Curl and radial energy identities, entropy powers, gamma moments and uniform loss on shrinking spectral intervals. |
 | [BianchiWinding](BianchiWinding.lean) | 6 | Cube matrices and injectivity implications, propagation of the twist cost and degree counts. |
 | [BridgeBlock](BridgeBlock.lean) | 17 | Action and duration bounds, projected comparisons, first visits and block costs. |
 | [BridgeFisher](BridgeFisher.lean) | 7 | Phase cancellation, variational gradients, dispersion and the critical pressure coefficient. |
 | [CalibratedRank](CalibratedRank.lean) | 8 | Diagonal selection, two cuts, isolation, clipping, common initial state and threshold comparison. |
 | [CasimirBoundary](CasimirBoundary.lean) | 7 | Noncommutative quotient identities, radial bilinear cancellation, coefficients for tensor representations, Maxwell and chiral tests. |
+| [CenterCutoff](CenterCutoff.lean) | 17 | Magnetic and spectral tails, character weights, overlap and positive approximation. |
 | [CenterCycle](CenterCycle.lean) | 14 | Edge types, changes, entropy, neighbor weights and time blocks. |
 | [CenterFluctuation](CenterFluctuation.lean) | 11 | Opposite cuts, separation, truncation, transition clipping, signed comparisons and endpoint variation. |
 | [CenterFrame](CenterFrame.lean) | 14 | Weighted projections and overlap, diameter bounds, projection powers, rank and energy margins. |
@@ -34,6 +36,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [CenterMomentum](CenterMomentum.lean) | 14 | Orbit and spectral rank, multiplicities and window margins, differences and shell estimates. |
 | [CenterPairing](CenterPairing.lean) | 18 | Layer costs, spectral comparison, enlarged intervals, centering and the Wilson time scale. |
 | [CenterPressure](CenterPressure.lean) | 15 | Inverse and projection comparisons, response and Casimir contractions, chain estimates and the sign. |
+| [CenterQuantum](CenterQuantum.lean) | 25 | Channel order, seam estimates, Gaussian determinants, entropy bounds and mode ratios. |
 | [CenterRoot](CenterRoot.lean) | 15 | Root counts, detected displacement, spinor and quotient arithmetic, spectral separation and the matrix example. |
 | [ChargedStars](ChargedStars.lean) | 8 | Velocity interpolation, mixed squares, real projection, commutator defect, path losses and summation of the charge budget. |
 | [ColdBridges](ColdBridges.lean) | 10 | Bridge signs, signed comparison, cutoffs, pinned determinants and projected potential. |
@@ -54,6 +57,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [CylinderCooling](CylinderCooling.lean) | 6 | Finite transitions and sums, derivative and discrepancy identities, error bounds and conditional cooling monotonicity. |
 | [CylinderLines](CylinderLines.lean) | 8 | Residual, Fourier, quantile and Fisher bounds, including the physical momentum implication. |
 | [DetectorBounds](DetectorBounds.lean) | 7 | Scalar bounds in positive-energy amplification, signal comparison, tensor energy and entropy estimates. |
+| [DiagonalColumns](DiagonalColumns.lean) | 23 | Antipodal exchange, separated products, rank and low probability bounds, heat and interval margins. |
 | [DiagonalDensity](DiagonalDensity.lean) | 9 | Rates, band widths, identities for total correlation, cost of two references and strict comparison. |
 | [DiagonalResponse](DiagonalResponse.lean) | 11 | Residues, mixed differences, response, decay powers and slowly varying factors. |
 | [DilutePressure](DilutePressure.lean) | 5 | Signed-band response, binary relative entropy and cell gain. |
@@ -62,6 +66,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [FiniteQuotient](FiniteQuotient.lean) | 10 | Finite quotient cancellation, central discrepancy, likelihood terms, and the conditional risk inequality. |
 | [FlatComparison](FlatComparison.lean) | 16 | Skew and wedge identities, interpolation, barrier iteration and derivative estimates. |
 | [ForestSpectrum](ForestSpectrum.lean) | 6 | Two-sided low-weight bounds from two-sided inverse-square heat decay for finite measures, with the zero atom treated separately. |
+| [FourthWindow](FourthWindow.lean) | 13 | Action derivatives, annuli, Gaussian coefficients, spectral normalization and weak response. |
 | [GaugeHeat](GaugeHeat.lean) | 11 | Gauge Hessian contribution, affinity, contraction, winding and critical thermal inequalities. |
 | [GaugeResponse](GaugeResponse.lean) | 11 | Gauge box and entropy inequalities, derivative, precision and sparse exponents, and the signed test. |
 | [GaussianFrames](GaussianFrames.lean) | 7 | Ordered distinct tuples, weak fourth-power counting, angular and polar bounds. |
@@ -71,6 +76,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [HolonomyPressure](HolonomyPressure.lean) | 18 | Tilt parameters, transport, cubic terms, stencil and pressure comparisons. |
 | [InfraredDoubling](InfraredDoubling.lean) | 3 | Iterates a dyadic ratio bound and quantifies the obstruction from a sequence of lower spectral packets. |
 | [LangevinWaves](LangevinWaves.lean) | 15 | Spatial and temporal midpoint, cancellation and half-angle estimates for Langevin propagation. |
+| [LatticeAliases](LatticeAliases.lean) | 15 | Analytic interpolation margins, truncation rates, dispersion and a covariance pencil. |
 | [LevelResponse](LevelResponse.lean) | 9 | Signed interpolation over a cell, telescoping and an integral of the level response under a derivative hypothesis. |
 | [LocalComparison](LocalComparison.lean) | 9 | Row comparisons, telescoping pressure, entropy arrays and short heat bounds. |
 | [LocalCompression](LocalCompression.lean) | 15 | Projected norm conversion, moment comparisons, mixed rows, scales and sharp exponent arithmetic. |
@@ -87,6 +93,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [NeutralLayers](NeutralLayers.lean) | 11 | Bond and mode estimates, symmetric sums, dense and sparse planes, weighted selection and orbit counts. |
 | [NeutralVolume](NeutralVolume.lean) | 22 | Seam and torus identities, dimension counts, heat and cost estimates and a two-vector determinant. |
 | [NuclearObservations](NuclearObservations.lean) | 5 | Rank coefficients, slice counts, recursion and the omitted part. |
+| [OneColumn](OneColumn.lean) | 11 | Spin-two normalization, resolvent and difference identities, heat convexity and the threshold margin. |
 | [OrbitHeat](OrbitHeat.lean) | 7 | Gauge products, variance floor, entropy bookkeeping, the final power and projection loss. |
 | [OverlappingStrips](OverlappingStrips.lean) | 5 | Complementary intervals, entropy remainders, occupancy and sweep bounds. |
 | [PairedMomenta](PairedMomenta.lean) | 17 | Allocation of transfer lengths, cutoff errors, reflection, signed averages, tuple volume and spectral margins. |
@@ -96,6 +103,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [PeriodicRank](PeriodicRank.lean) | 9 | Periodic comparison, transfer of an error summed over momenta, the common momentum argument and threshold arithmetic. |
 | [PhaseContinuity](PhaseContinuity.lean) | 4 | Dyadic estimates, distance comparison and clipping in the phase parameter. |
 | [PhaseWords](PhaseWords.lean) | 5 | Gram null directions, graph approximation and spectral bounds. |
+| [PhysicalHeat](PhysicalHeat.lean) | 15 | Commutators, tapers, conditional heat, convex inequalities and spectral margins. |
 | [PinskerTower](PinskerTower.lean) | 4 | Projection commutation and the forward and residual estimates. |
 | [PlaquetteInverse](PlaquetteInverse.lean) | 10 | Transported cube identities, center recovery, stability and finite flux entropy. |
 | [PlaquetteScreening](PlaquetteScreening.lean) | 16 | Local bracket and conditional identities, rare events, nested estimates, transfer and precision powers. |
@@ -105,6 +113,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [PosteriorInformation](PosteriorInformation.lean) | 4 | Relative information inequality, multiscale summation, affinity and trace comparison. |
 | [PressureChords](PressureChords.lean) | 9 | Geometry and signs in the three radii inequality, entropy increments, powers and the ground factor. |
 | [PressurePhases](PressurePhases.lean) | 9 | Deficit, signed power, trace and cooling estimates for several states. |
+| [QuantumCubes](QuantumCubes.lean) | 21 | Slab rows, extension energies, gauge cancellation, tilt and spectral comparisons. |
 | [RankOneTransfer](RankOneTransfer.lean) | 8 | Rank reduction, completion of the observations, curvature and scalar transmission margins. |
 | [RankPressure](RankPressure.lean) | 4 | Cooling, polynomial comparison and the contribution of the top levels. |
 | [RectangleDensity](RectangleDensity.lean) | 12 | Exchange, derivatives, log mixtures, ball bounds and mixing costs. |

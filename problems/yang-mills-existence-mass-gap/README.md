@@ -20,6 +20,26 @@ $$0\le m\le M_2\le 2m<\infty.$$
 
 It uses the charge on a total family of word vectors. A measurement of one arbitrary correlator does not supply this comparison. A closely related bound appears in Liuning Peng's public note of 12 December 2026 ([spin-two comparison](https://gist.github.com/Magicalliuning/ca0892771c57d149035c48c5167474ea)). Its proof has not been independently reviewed here.
 
+## What survives removal of the finer mesh?
+
+For the [Wilson ball calculation](paper/ball-information.pdf) take two four-dimensional balls of radii $r,s$ and separation $R$ in lattice steps. In its weak coupling window the classical mutual information of **all links**, in nats, is
+
+$$
+  I=\left(\frac{21}{2}+o(1)\right)(rs/R^2)^8.
+$$
+
+For a ball and the exterior of a concentric larger ball the corresponding factor is $(r/R)^8$. The 21 quadratic coordinates left by gauge averaging are necessary to approximate the leading signed correlation. The proof for the Wilson measure is uniform in sufficiently large periods. The history and phase versions require the specified quantitative comparisons of the blocked laws. At a fixed retained spacing $a_i$ take the finer limit first, then the volume and phase limits as specified there. The bounds include all the indicated finer observations together and their local tails. The sharp asymptotics then take $i$ to infinity.
+
+In the associated reflection space write $Y=a_i R H_i$ and $\theta=r/R$. For bounded unit tests on a ball, the spectral projections of centered vectors on a fixed nondegenerate bounded $Y$ interval in $[0,\infty)$ have norms at most $C\theta^4$. They lie within $C\theta^{9/2}$ of a space of dimension 21, with a matching positive lower bound at order $\theta^4$ in 21 directions. On $[0,\delta_i]$ with $\delta_i\downarrow0$ the bound improves to $o(\theta^4)$. Since $a_iR\to0$, even a fixed bounded physical energy interval shrinks in this variable. These results allow a small positive weight arbitrarily close to zero. Matching the tests to the physical field domain also requires justification.
+
+The [growing spatial cubes](paper/quantum-cubes.pdf) estimate controls a different norm. It compares a low-energy reduced quantum state, including a reference system, with a product of vacuum marginals. The sharp positive energy interval there is of order $1/R$ **per lattice step**. See also the [fixed-patch channel and its entropies](paper/center-quantum.pdf), [optimal link truncations](paper/center-cutoff.pdf) and [two-plaquette limit at larger separations](paper/fourth-window.pdf).
+
+## Independent tests of the physical threshold
+
+* The [temporal energy-density response](paper/one-column.pdf) at a single spatial point uses the translation law on a dense family. Under its hypotheses a strictly positive threshold is equivalent to a cubic expansion with remainder $o(\lambda^{7/2})$ in squared lattice frequency $\lambda$ at zero. In a gapless phase even continuous positive spectrum approaching zero forces a fourth derivative of order at least $\lambda^{-1/2}$. Comparisons away from zero leave that small-frequency upper estimate open.
+* [Spatial heat](paper/physical-heat.pdf) tests products of bounded measurements at prescribed total momentum. A strict loss for arbitrarily many factors could exclude a vanishing threshold, subject to detection and the stated heat comparison. [Diagonal columns](paper/diagonal-columns.pdf) instead test how the response is distributed over initial states and what count it forces at zero spatial momentum.
+* [Momentum aliases](paper/lattice-aliases.pdf) gives recovery up to an explicit fraction of the energy cutoff from a folded cone and positive transfers in every coordinate. A Gaussian example limits this conclusion. Recovery of true momentum by itself gives no strict improvement above the cone.
+
 ## A test at one prescribed momentum
 
 Assume the separated-correlation and phase hypotheses in [Local Euclidean words at a prescribed momentum](paper/local-fiber.pdf). Choose a nonzero physical momentum $p$ off the coordinate planes, a fixed physical time $t>0$ and any open test region in positive time. For a finite linear combination $F$ of the permitted words let $A_h$ be its Fourier sum over the spatial lattice, with factor $L^{3/2}/N^3$ at one exact momentum tending to $p$. Here $h$ is the mesh, $L$ the physical period and $N=L/h$. Write $R_h(F,u)$ for the reflected pairing at extra time separation $u$. Even at $u=0$ the two fields have positive time margins.
