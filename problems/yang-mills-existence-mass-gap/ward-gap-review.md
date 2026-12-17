@@ -5,6 +5,7 @@
 > Pinned commit: [`7b1196e`](https://github.com/nazeeh111/open-physics/tree/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/yang-mills-existence-mass-gap) · Paper: [ward-gap.pdf](paper/ward-gap.pdf) (blob `d9a48c5`) · [Lean scope](lean/README.md) · [Independent checks](review.md) · [How to cite](#cite)
 >
 > Scope: this statement covers only [paper/ward-gap.pdf](paper/ward-gap.pdf). The other manuscripts in this folder have not been independently reviewed.
+
 Concurrent work: Liuning Peng's public research note of 12 December 2026 (https://gist.github.com/Magicalliuning/f82c6c8e697f44584fb7d79e40320b01) proves the closely related comparison Δ ≤ M₁₂ = M₀₁ ≤ 2Δ, with M₀₀ = M₀₁ = M₁₂ for a conserved stress tensor and the same free-scalar sharpness, in a real-time Wightman setting with local momentum charges; this preprint, posted publicly on 11 December 2026 (commit 6dcffbb), works from Euclidean slab and translation Ward hypotheses; neither of these two notes cites the other.
 
 **Open, checked December 12, 2026 UTC.** Clay asks for a nontrivial four-dimensional continuum theory and a finite positive physical mass threshold for every compact simple gauge group. The results here test specific routes from lattice models. [Clay status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) · [Jaffe and Witten, §§3–4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).

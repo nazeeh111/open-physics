@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 177 standalone AMS articles, 3103 rendered pages, 621 finite control programs, and 1135 local axiom reports across 146 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 195 standalone AMS articles, 3425 rendered pages, 642 finite control programs, and 1346 local axiom reports across 164 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -93,3 +93,12 @@ Separate checks assess the [fourth-dimensional gauge comparison](reviews/harmoni
 * The [short-support bound](../paper/local-compression.pdf) uses a [conditional Gaussian comparison](reviews/micro-gaussian-return.md), [transfer and tails](reviews/micro-transfer-return.md) and a two-scale refinement. See the checks of [geometry](reviews/micro-sharp-geometry-return.md), [repeated comparisons](reviews/micro-sharp-transfer-return.md) and [the lower test](reviews/micro-sharp-packet-return.md). The relevant upper cutoff is in lattice energy units.
 
 The [reviewed Ward citation](../ward-gap-review.md#cite) identifies the historical version. The current article carries the later [abstract correction](https://github.com/nazeeh111/open-physics/commit/bc8674e06329415e7b04e124ef47a57aa0d20e52). Its source and archive agree byte for byte with the correction. Its PDF was regenerated using the common TeX Live 2026 build and all seventeen pages checked.
+
+## Momentum and transition checks
+
+* The [interval comparison](reviews/periodic-rank-thermal-return.md), [rank test](reviews/periodic-rank-root-return.md), [nested grids](reviews/dense-phase-return.md) and [spatial estimates](reviews/periodic-main-root-return.md) concern the change of thermal boundary conditions. The [compact model](reviews/compact-transfer-physical-return.md) tests what can fail in that step.
+* The [spatial diameter estimate](reviews/raw-diameter-return.md), [population bound](reviews/calibrated-phase-return.md), [positive transition comparison](reviews/twins-volume-return.md), [rotation argument](reviews/twins-rotation-return.md), [extraction](reviews/twins-extraction-return.md), [trace comparison](reviews/periodic-trim-return.md) and [selection](reviews/periodic-selector-return.md) check distinct stages of the argument. The preliminary comparisons and the final separated-word theorem use different hypotheses. The [boost](reviews/local-fiber-boost-return.md) and [local test](reviews/local-fiber-periodic-return.md) reports concern detection at a prescribed momentum.
+* For the count of absolute energies see the [crossing estimate](reviews/momentum-spatial-return.md), [finite symmetry sectors](reviews/momentum-symmetry-return.md), [periodic moments](reviews/fluctuation-nested-return.md), [opposite modes](reviews/paired-reflection-return.md), [growing matrix size](reviews/volume-positive-return.md), [initial state](reviews/frame-halves-return.md), [multiplicities](reviews/frame-volume-return.md) and [stationary comparison](reviews/stationary-release-return.md). The [reflection argument](reviews/layers-form-return.md) and [lower count](reviews/layers-rank-return.md) apply to a separate graph model with additional loops.
+* Other checks cover [scalar pairs](reviews/scalar-pair-return.md), [spectral growth](reviews/growth-boost-return.md), [diagonal response](reviews/diagonal-response-physical-return.md), [pressure coefficients](reviews/pressure-curl-return.md), [near-cone levels](reviews/windows-density-return.md), [gauge orbit averages](reviews/gauge-response-roots-return.md) and [conditional curvature](reviews/plaquette-quarter-physical-return.md).
+
+The response controls at short distances and the conditional comparisons of vacuum spectra do not prove the required strict inequality in a physical momentum band. A rank refers to an indicated operator or Gram matrix in its own Hilbert space. Counting a transition and counting an absolute transfer level are distinct operations.
