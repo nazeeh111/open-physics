@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 204 standalone AMS articles, 3656 rendered pages, 653 finite control programs, and 1501 local axiom reports across 173 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 205 standalone AMS articles, 3696 rendered pages, 655 finite control programs, and 1523 local axiom reports across 174 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -110,3 +110,9 @@ The response controls at short distances and the conditional comparisons of vacu
 * The [one-grid test](reviews/one-grid-exact-return.md), [five-frequency test](reviews/column-five-return.md), [column count](reviews/columns-calibrated-lead-return.md), [plaquette variation](reviews/fourth-variation-roots-return.md) and [heat products](reviews/heat-products-physical-return.md) each have separate hypotheses. The last three comparisons involve several limit orders. A periodic signal measures differences and may have support from more than one initial state.
 
 The review files are internal checks of specified steps and include objections to earlier versions. They do not certify every line of the assembled articles. The archive, finite controls and formal steps can be replayed separately. Read the [source comparison](group-recheck.md) before using an external construction. No manuscript here is evidence that the open infrared estimate follows from local convergence.
+
+## Checks on the longer iteration
+
+* The [change of variables and recurrence control](../conditional_flux_check.py) computes the curl on all 7,776 oriented positive faces of a small four-dimensional grid, checks an adjoint identity on two-forms, inverts noncommuting tree shifts and tests an exact recursion with off-diagonal feedback. The [angular and moment control](../conditional_flux_angular.py) uses rational matrices and an independent finite color rotation calculation. It tests the coefficient 21/2, the Schur residual and the positivity of the first nine moment matrices by their pivots. These are checks of particular identities and examples.
+* [ConditionalFlux.lean](../lean/ConditionalFlux.lean) proves both iterations from scalar inequalities. In particular the faster estimate assumes the last coefficient vanishes. It does not establish the analytic estimates giving those recurrences.
+* The [article](../paper/conditional-flux.tex) uses the same input action, observation and selection estimates as the [ball calculation](../paper/ball-information.tex). The proof retains actual history marginals when reducing a pair of observations. The variation estimate alone would not justify the entropy asymptotic. Section 10 separately controls a density and the cost of the discarded mass. The result is conditional on the stated hierarchy and has no fixed positive physical separation in its final asymptotics.

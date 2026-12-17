@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 173 local Lean source files and 1501 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 174 local Lean source files and 1523 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -43,6 +43,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [CommonObservations](CommonObservations.lean) | 10 | Signed covariance, endpoint cancellation, thermal comparison and scale errors. |
 | [CompactTransfer](CompactTransfer.lean) | 10 | Compression, slice costs, overlap and normalization, variances and oscillator estimates. |
 | [CompressedPath](CompressedPath.lean) | 14 | Path precision and its dual, node and residual estimates, and Gaussian calibration. |
+| [ConditionalFlux](ConditionalFlux.lean) | 22 | Centered blocking, densities under exchange, forward and backward recurrences, the two-sided residual, moment and information bounds. |
 | [ConePowers](ConePowers.lean) | 10 | Cone rays, radial comparison, multiplicity compensation, entropy identity, power obstruction and infinitesimal boost identity. |
 | [ConeTail](ConeTail.lean) | 14 | Midpoint, chord, reciprocal and dyadic estimates in the covariance obstruction. |
 | [ConformalBand](ConformalBand.lean) | 6 | Norm estimates and iteration for a positive quadratic form, a symmetric operator and a skew operator satisfying the two indicated commutator hypotheses. |

@@ -34,6 +34,14 @@ In the associated reflection space write $Y=a_i R H_i$ and $\theta=r/R$. For bou
 
 The [growing spatial cubes](paper/quantum-cubes.pdf) estimate controls a different norm. It compares a low-energy reduced quantum state, including a reference system, with a product of vacuum marginals. The sharp positive energy interval there is of order $1/R$ **per lattice step**. See also the [fixed-patch channel and its entropies](paper/center-quantum.pdf), [optimal link truncations](paper/center-cutoff.pdf) and [two-plaquette limit at larger separations](paper/fourth-window.pdf).
 
+## How long can the 21 directions be followed?
+
+[Conditional curvature and separated Wilson observations](paper/conditional-flux.pdf) extends the two information formulas to many successive changes of grid, under the quantitative hypotheses of its Section 2. Put $H=\exp((\log\log b)^2)$, where $b$ is the retained inverse coupling scale. For equal radii $r$ between a sufficiently high power of $\log b$ and a sufficiently small power of $H$, take $b^\lambda\le R\le\exp(H^c)$ for fixed $\lambda>0$ and sufficiently small fixed $c>0$. The upper endpoint eventually exceeds every fixed power of $b$.
+
+For $\theta=r/R$ the two-ball connected law admits a rank-21 approximation in variation with error at most $\theta^{10-o(1)}$. In a selected reflection space project the centered bounded unit tests onto a fixed bounded interval of positive length in $Y=a_i R H_i$, where $H_i$ denotes the energy operator. For every fixed dimension from 21 through 41 the best uniform error has logarithmic exponent **five** in $\theta$. Translates of the probes prove the lower bound. The argument includes local resolution tails.
+
+The key estimates are on the actual random exterior, with a quantified exceptional probability. A fixed physical separation would require $\log R$ of order $b$. The argument reaches $\log R\le H^c=b^{o(1)}$. At the longer distance the discarded probability can exceed the whole signal. Proving an effective bound for repeated exceptional configurations and obtaining large-distance decay on the physical field family remain separate problems.
+
 ## Independent tests of the physical threshold
 
 * The [temporal energy-density response](paper/one-column.pdf) at a single spatial point uses the translation law on a dense family. Under its hypotheses a strictly positive threshold is equivalent to a cubic expansion with remainder $o(\lambda^{7/2})$ in squared lattice frequency $\lambda$ at zero. In a gapless phase even continuous positive spectrum approaching zero forces a fourth derivative of order at least $\lambda^{-1/2}$. Comparisons away from zero leave that small-frequency upper estimate open.
