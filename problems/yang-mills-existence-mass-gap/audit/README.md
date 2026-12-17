@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 210 standalone AMS articles, 3822 rendered pages, 660 finite control programs, and 1618 local axiom reports across 179 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 211 standalone AMS articles, 3848 rendered pages, 661 finite control programs, and 1634 local axiom reports across 180 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -142,3 +142,9 @@ The [Wilson paper](../paper/perimeter-limit.tex) uses the [joint strip bound](..
 The [finite controls](../perimeter_limit_check.py) use rational Dirichlet and free graphs, with an additional floating-point check of the Fourier normalization. They verify 330 stopped paths in a finite Dirichlet example, signed currents under three translations, noncommuting bond derivatives, all 128 sign assignments for two adjacent squares, tensor Casimirs and 25 rational Fourier bounds for SU(2). The [Lean file](../lean/PerimeterLimit.lean) includes a scalar variance argument, the current identity, the quadratic comparison and the two successive secant bounds. It does not formalize integration on a Lie group, the conditional-law arguments or the asymptotics.
 
 The [null translation paper](../paper/null-primitive.tex) gives a conditional implication for the selected phase. The general equivalence uses stress, energy-cut and local charge hypotheses. The absolute cost lower bound concerns the particular Maxwell trial and approximation criterion in Section 7. It is distinct from the lower bound on growth of the optimized Euclidean quotient. See the [finite checks](../null_primitive_check.py) and [Lean inequalities](../lean/NullPrimitive.lean).
+
+## Counts in a fixed interval of total energy
+
+The [energy window proof](../paper/sector-entropy.tex) fixes a physical density and an accuracy, then chooses a total energy width independent of spatial volume. The mesh is removed at each period before taking the spatial limit. The operation parameter varies in the same periodic system with the same bare coupling. The thermal matching hypotheses include a common sector decomposition by relative momentum, spatial lifts, derivative control and the selected local tests. The proof handles selection without dividing by a single-phase probability. The required low-density upper count remains unproved.
+
+The [finite checks](../sector_entropy_check.py) test three noncommuting matrix columns with a two-cell entangled input, all 450 listed polynomial identities of the resolvent calculation, 2368 conditional type classes and two sector comparisons. They also include 25 floating-point midpoint quadratures. The [Lean statements](../lean/SectorEntropy.lean) include the scalar complex kernel identity and finite bounds on concentration, summation and measurement. They do not verify the analytic continuation, spectral extraction or Wilson matching assumptions.

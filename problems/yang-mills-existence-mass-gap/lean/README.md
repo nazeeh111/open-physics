@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 179 local Lean source files and 1618 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 180 local Lean source files and 1634 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -133,6 +133,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [SeamPressure](SeamPressure.lean) | 11 | Gram and heat identities, the odd energy comparison, the optimized scalar bound and Gaussian equality. |
 | [SeamSlab](SeamSlab.lean) | 12 | Choice of layers, fan construction, cost, tilt and low-energy restriction. |
 | [SectorCap](SectorCap.lean) | 6 | Cubic weight optimization, absorption at a circular boundary and the projection error. |
+| [SectorEntropy](SectorEntropy.lean) | 16 | Resolvent identity, tilt, velocity and integrated estimates, empirical variance, rank bounds, paired projection, detection and density comparisons. |
 | [ShapeRigidity](ShapeRigidity.lean) | 7 | Analytic orders of vanishing and their propagation through the specified inequalities. |
 | [SharpInterface](SharpInterface.lean) | 13 | Root actions, segments, symmetric linearization, endpoint loss, time choice and deficits. |
 | [ShearCusp](ShearCusp.lean) | 8 | Differentiation of the slit bound, monotonicity, explicit loss, contact inequality and comparison excluding a positive density. |
