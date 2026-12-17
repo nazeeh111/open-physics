@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 205 standalone AMS articles, 3696 rendered pages, 655 finite control programs, and 1523 local axiom reports across 174 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 206 standalone AMS articles, 3721 rendered pages, 656 finite control programs, and 1543 local axiom reports across 175 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -116,3 +116,9 @@ The review files are internal checks of specified steps and include objections t
 * The [change of variables and recurrence control](../conditional_flux_check.py) computes the curl on all 7,776 oriented positive faces of a small four-dimensional grid, checks an adjoint identity on two-forms, inverts noncommuting tree shifts and tests an exact recursion with off-diagonal feedback. The [angular and moment control](../conditional_flux_angular.py) uses rational matrices and an independent finite color rotation calculation. It tests the coefficient 21/2, the Schur residual and the positivity of the first nine moment matrices by their pivots. These are checks of particular identities and examples.
 * [ConditionalFlux.lean](../lean/ConditionalFlux.lean) proves both iterations from scalar inequalities. In particular the faster estimate assumes the last coefficient vanishes. It does not establish the analytic estimates giving those recurrences.
 * The [article](../paper/conditional-flux.tex) uses the same input action, observation and selection estimates as the [ball calculation](../paper/ball-information.tex). The proof retains actual history marginals when reducing a pair of observations. The variation estimate alone would not justify the entropy asymptotic. Section 10 separately controls a density and the cost of the discarded mass. The result is conditional on the stated hierarchy and has no fixed positive physical separation in its final asymptotics.
+
+## Physical degree four
+
+The [physical multiplet paper](../paper/physical-axes.tex) takes fixed registration, then finer cutoff removal and the volume limit for each fixed finite list, before taking the growing registration limit. Its passage to a supported phase of zero weight uses all fixed even arities before the positive tilt is removed. The hypotheses include localization and product comparison at positive separation with spatial coordinate ties. The [group statement review](group-recheck.md) is separate. These input estimates and their specialization to an externally constructed theory have not all been formally verified here.
+
+The [rational polynomial check](../physical_axes_check.py) differentiates the fourth power of the Minkowski quadratic before imposing any special kinematics. It checks all 441 entries against the rest formula and the exact energy marginal. It tests sample ranks, the one-sided boundary value and the strip coefficient by a separate radial integration. The [Lean module](../lean/PhysicalAxes.lean) includes the tilt limit, the rest kernel characterization and the Chebyshev coefficient bound. The two spectral measures in Section 10 of the article are examples at the level of translations. They do not realize the asserted gauge dynamics.

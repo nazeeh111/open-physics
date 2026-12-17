@@ -42,6 +42,14 @@ For $\theta=r/R$ the two-ball connected law admits a rank-21 approximation in va
 
 The key estimates are on the actual random exterior, with a quantified exceptional probability. A fixed physical separation would require $\log R$ of order $b$. The argument reaches $\log R\le H^c=b^{o(1)}$. At the longer distance the discarded probability can exceed the whole signal. Proving an effective bound for repeated exceptional configurations and obtaining large-distance decay on the physical field family remain separate problems.
 
+## Which of these observations are physical?
+
+[Physical fields and Wilson observations in a selected phase](paper/physical-axes.pdf) uses an enlarged chamber estimate for one insertion, the common reconstruction at coincident spatial coordinates and the fixed-shape Maxwell comparison. Under its hypotheses, the 21-dimensional space of projected physical fields of degree four attains the sharp fifth-power error on the specified short-distance windows. It uses one set of observation functions for all selections, including supported characters of zero individual weight.
+
+The paper also estimates the physical joint measure in scaled variables $u=tE$, $y=t\mathbf p$ as $t$ tends to zero. In the common normalization, the limiting density has rank 17 at each timelike point and rank three at the boundary from inside. Integration over an open timelike region gives rank 21. For fixed $0<a<a'$ and $\epsilon$ tending to zero sufficiently slowly, the leading trace in $a\le u\le a'$ and $0\le u-|y|\le\epsilon$ is $((a')^7-a^7)\epsilon/560$.
+
+This measures high energies. In the outer half of this thin strip the invariant masses have order $\sqrt{\epsilon}/t$, which diverges in the resolved regime. Section 10 gives an explicit spectral comparison in which deleting any fixed interval of small invariant masses preserves the precision of the high-energy estimate. The missing strict bound at fixed physical momentum therefore remains essential.
+
 ## Independent tests of the physical threshold
 
 * The [temporal energy-density response](paper/one-column.pdf) at a single spatial point uses the translation law on a dense family. Under its hypotheses a strictly positive threshold is equivalent to a cubic expansion with remainder $o(\lambda^{7/2})$ in squared lattice frequency $\lambda$ at zero. In a gapless phase even continuous positive spectrum approaching zero forces a fourth derivative of order at least $\lambda^{-1/2}$. Comparisons away from zero leave that small-frequency upper estimate open.

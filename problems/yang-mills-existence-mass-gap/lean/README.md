@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 174 local Lean source files and 1523 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 175 local Lean source files and 1543 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -104,6 +104,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [PeriodicRank](PeriodicRank.lean) | 9 | Periodic comparison, transfer of an error summed over momenta, the common momentum argument and threshold arithmetic. |
 | [PhaseContinuity](PhaseContinuity.lean) | 4 | Dyadic estimates, distance comparison and clipping in the phase parameter. |
 | [PhaseWords](PhaseWords.lean) | 5 | Gram null directions, graph approximation and spectral bounds. |
+| [PhysicalAxes](PhysicalAxes.lean) | 20 | Fixed-tilt powers, common-frame bounds, the matrix kernel at rest, cone coefficients, Fourier growth and spectral margins. |
 | [PhysicalHeat](PhysicalHeat.lean) | 15 | Commutators, tapers, conditional heat, convex inequalities and spectral margins. |
 | [PinskerTower](PinskerTower.lean) | 4 | Projection commutation and the forward and residual estimates. |
 | [PlaquetteInverse](PlaquetteInverse.lean) | 10 | Transported cube identities, center recovery, stability and finite flux entropy. |
