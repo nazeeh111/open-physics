@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 176 local Lean source files and 1560 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 177 local Lean source files and 1576 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -160,6 +160,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [ThermalRectangles](ThermalRectangles.lean) | 9 | Flavor multiplicities, determinant factors, Clifford identity, positive-time and contact terms, shell counts. |
 | [ThermalSeparation](ThermalSeparation.lean) | 5 | Residual, paired, prediction and product-reference estimates. |
 | [ThermalTuning](ThermalTuning.lean) | 11 | Matched lists, pressure and rounding, volume errors, dyadic weights, radial transforms and endpoint powers. |
+| [TransitionRanks](TransitionRanks.lean) | 16 | Projection loss, energy surplus, determinant extension, factorial recursion, logarithmic cost, rank comparison, perturbation margin and physical threshold. |
 | [TransitionThreshold](TransitionThreshold.lean) | 11 | Interlacing, clipping and phase bins, product and support bounds, and ratios for a phase selector. |
 | [TranslatedStrip](TranslatedStrip.lean) | 15 | Conditional variance, operator comparisons, characteristic roots and block-length arithmetic. |
 | [TransverseEdge](TransverseEdge.lean) | 14 | Twisted momentum accounting, shell inequalities, mixed derivatives and calibration of the small parameter. |

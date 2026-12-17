@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 267 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 276 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -152,7 +152,9 @@ The two [integer interval](../checks/matching.py) and [rational complement](../c
 
 ## Residual bounds
 
-[ResidualPrice](Cloning/ResidualPrice.lean) proves the inner product estimate on the two projection ranges, including the qubit comparison when all retained switches go in one direction. It also proves the estimate on the total mass of the two mixed questions for a finite top eigenstate above the threshold, a supporting-vector argument for input costs, the sum comparison for one class and the implication from the five estimates to the earlier rational bound. The diagonal subtraction and its sharper comparison are outside this release of the formal proof.
+[ResidualPrice](Cloning/ResidualPrice.lean) proves the inner product estimate on the two projection ranges, including the qubit comparison when all retained switches go in one direction. It also proves the estimate on the total mass of the two mixed questions for a finite top eigenstate above the threshold, a supporting-vector argument for input costs, the sum comparison for one class and the implication from the five estimates to the earlier rational bound.
+
+[Diagonal](Cloning/Diagonal.lean) checks the one-slot autocorrelation formula, its two-slot use, the passage from scalar to vector quadratic forms, diagonal subtraction, a rounding estimate and a Schur complement step. The theorem `Variational.diagonalBound` gives the new fraction assuming the underlying bound and identity inequality, mass and cost estimates, five residual bounds and the stated lower bound on the ordinary squares. The theorem `Variational.diagonalStrict` proves the decimal comparison and the strict improvement.
 
 [The manuscript](../paper/charges.pdf) supplies the absorption of the Pauli factors into the decoders, the averaging and the limiting argument. The two expansions, the twenty coefficient rows, the five residual sums, the actual diagonal weights and the individual pivot computations are external inputs to the formal implications. The unconditional interval at the top of this page is unchanged.
 

@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 207 standalone AMS articles, 3743 rendered pages, 657 finite control programs, and 1560 local axiom reports across 176 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 208 standalone AMS articles, 3762 rendered pages, 658 finite control programs, and 1576 local axiom reports across 177 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -128,3 +128,9 @@ The [rational polynomial check](../physical_axes_check.py) differentiates the fo
 In [the translation-rank paper](../paper/boundary-ranks.tex), Theorem 1.1 uses Lorentz covariance in a given positive-energy representation. The boundary matching in Theorem 4.1 requires the history, reflection and mark inputs of Section 3. Theorem 6.2 uses physical projection in positive-semidefinite order before testing a small eigenvalue. A norm approximation with an unquantified error would fail as an additive comparison on that eigenvalue. The binary experiment records both sampled indices. The theorem gives a necessary lower bound on the error, with no matching upper bound for the Wilson law.
 
 The [finite control](../boundary_ranks_check.py) compares Fourier determinants with triangular products, reconstructs a two-mark boundary prediction and computes a separate family of signed binary laws by direct summation. The [Lean module](../lean/BoundaryRanks.lean) verifies the finite complex rank obstruction and its inheritance under a positive additional quadratic form, as well as counting, threshold and observation identities. It does not formalize the spectral asymptotics or the history.
+
+## Thermal transitions and Fourier phases
+
+In [the transition-rank paper](../paper/transition-ranks.tex) the fixed budget applies to combined column norms before the growing delay. Changes precede the independent random Fourier phases. The rank approximation may depend on the phases. The cap concerns momentum weights, with no bound on the number of energy transitions per mode. The signed differences in the periodic trace converge in law after fixed positive heat padding. The proof never interchanges fixed-delay convergence with an exponentially growing multiplier. Phase preparation is held fixed through the regulator limits.
+
+The [exact finite checks](../transition_ranks_check.py) compare exterior-volume sums with direct enumeration over 256 sign assignments, calculate rational projections onto graph complements and check the two-sided thermal trace, interpolation matrices and dimension counts. Signs suffice for the quadratic mean calculation. The logarithmic estimate uses continuous circle phases. The [Lean module](../lean/TransitionRanks.lean) proves finite inequalities including the passage from the one-step extension bound to the determinant estimate. The analytic and physical implications are separate.
