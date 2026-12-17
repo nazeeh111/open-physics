@@ -385,3 +385,12 @@ theorem certifiedAnalyticInterval :
 #print axioms Cloning.Cyclic.endpointSquares
 #print axioms Cloning.Cyclic.distanceConstant
 #print axioms Cloning.Cyclic.readoutErrors
+#print axioms Cloning.Diagonal.autocorrelation
+#print axioms Cloning.Diagonal.twoSlots
+#print axioms Cloning.Diagonal.vectorTest
+#print axioms Cloning.Diagonal.subtractDiagonal
+#print axioms Cloning.Diagonal.truncation
+#print axioms Cloning.Diagonal.rounding
+#print axioms Cloning.Diagonal.schurStep
+#print axioms Cloning.Variational.diagonalBound
+#print axioms Cloning.Variational.diagonalStrict

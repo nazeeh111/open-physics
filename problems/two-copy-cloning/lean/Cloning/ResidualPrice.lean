@@ -109,14 +109,14 @@ private lemma priceCross {d M : Mat I} {k : ℝ} (hd : density d)
   rw [cross, avg_add, ha, hb]
   ring
 
-theorem mixedShareScalar {s a b : ℝ} (hs : 519839/100000 ≤ s) (hb : 0 ≤ b)
+theorem mixedShareScalar {s a b : ℝ} (hs : 5198388/1000000 ≤ s) (hb : 0 ≤ b)
     (hi : s*b ≤ 4*(887/1000)*b + 2*(189500/178923)*a) :
     12500*b ≤ 7026*(a+b) := by
   linarith only [hi, hb, mul_le_mul_of_nonneg_right hs hb]
 
 theorem mixedShare {d E F R S P Q U V : Mat I} {k : ℝ}
     (hd : density d) (e : Data E R S P Q) (f : Data F R S U V)
-    (hk : 519839/100000 ≤ 4*(k-1)) (he : (E+R+S+F)*d = k • d) :
+    (hk : 5198388/1000000 ≤ 4*(k-1)) (he : (E+R+S+F)*d = k • d) :
     12500*(avg d R + avg d S) ≤
       7026*(avg d E + avg d F + (avg d R + avg d S)) := by
   have hh : (E+R+S+F)ᴴ = E+R+S+F := by
@@ -133,7 +133,7 @@ theorem mixedShare {d E F R S P Q U V : Mat I} {k : ℝ}
 theorem gameMixedShare {n m : ℕ} {A : X → Mat (Player n)} {B : X → Mat (Player m)}
     {d : Mat (World n m)} {k : ℝ} (hd : density d)
     (ha : ∀ i, reversible (A i)) (hb : ∀ i, reversible (B i))
-    (hk : 519839/100000 ≤ 4*(k-1))
+    (hk : 5198388/1000000 ≤ 4*(k-1))
     (he : (event A B (0,0)+event A B (0,1)+event A B (1,0)+event A B (1,1))*d = k • d) :
     let x := avg d (event A B (0,0)) + avg d (event A B (1,1))
     let y := avg d (event A B (0,1)) + avg d (event A B (1,0))
@@ -154,7 +154,7 @@ theorem neighborPrice (a b : ℝ) :
   linarith only [sq_nonneg (17*a-15*b)]
 
 theorem overlapRatio (a b c u s : ℝ)
-    (ht : a+b=1/2) (hm : b ≤ 3513/12500) (hs : 519839/100000 ≤ s)
+    (ht : a+b=1/2) (hm : b ≤ 3513/12500) (hs : 5198388/1000000 ≤ s)
     (hd : c ≤ a/4) (he : (s/4)*a=2*u+c) :
     51/125*b ≤ u := by
   have ha : 0 ≤ a := by linarith only [ht,hm]
