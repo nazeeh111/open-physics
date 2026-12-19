@@ -16,6 +16,8 @@ For the qutrit commutator identity and the deduction from two finite tables with
 
 For the finite-table variance comparison, positive qutrit perturbations and threshold inequalities, see [the one-readout modules](Uniform.md).
 
+For sharp comparisons of qubit information gains, weighted Pauli inequalities and the scope of the two-party deductions, see [the weighted information paper’s Lean proofs](Hidden.md).
+
 ## Reproduction
 
 Use Lean 4.19.0 with the checked-in manifest. It pins mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b`. In this directory, with elan available, run

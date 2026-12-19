@@ -16,6 +16,8 @@ For *Complementary correlations from the qutrit marginal*, see the [operator ide
 
 For *Complementary correlations near one uniform qutrit readout*, see the [variance thresholds, perturbations and examples](balance/README.md).
 
+For *Weighted information inequalities for qubit ensembles and complementary correlations*, see the [eight rational checks and package verifier](hidden/README.md).
+
 Run these commands in the directory containing [the main README](../README.md). The default check uses the Python standard library, version 3.10 or newer.
 
 ```sh

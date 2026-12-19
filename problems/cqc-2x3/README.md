@@ -28,6 +28,23 @@ Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectiv
 
 [Complementary correlations near one uniform qutrit readout (PDF)](paper/balance.pdf) · [TeX](paper/balance.tex) · [Source and checks](paper/arxiv/balance.tar.gz) · [Exact calculations](checks/balance/README.md) · [Lean 4](lean/Uniform.md)
 
+[Weighted information inequalities for qubit ensembles and complementary correlations (PDF)](paper/hidden.pdf) · [TeX](paper/hidden.tex) · [Bundled source and certificates](paper/arxiv/hidden.tar.gz) · [Exact checks](checks/hidden/README.md) · [Lean 4](lean/Hidden.md)
+
+## Comparing the matched settings with other measurements
+
+Let $M=I(X:R)+I(Z:Q)$ be the sum in the question. Exchanging the two qutrit settings gives $C=I(X:Q)+I(Z:R)$. Write $Y_0=I(Y:Q)+I(Y:R)$ for the sum obtained with the third perpendicular Pauli axis. [Theorem 1.1](paper/hidden.pdf) gives two bounds in bits for **every state**.
+
+```math
+\begin{aligned}
+I(A:B)&\ge \frac{10861}{11242}M+\frac{23}{54}Y_0,\\
+I(A:B)&\ge \frac{452}{525}M+\frac{4269}{22258}C+\frac{323}{718}Y_0 .
+\end{aligned}
+```
+
+Any excess is at most $381M/11242$. Either $C\ge29M/40$ or $Y_0\ge2M/25$ suffices for the zero bound, strictly if $M>0$. These tests apply at every rank. For the [rank-four example](checks/hidden/controls.py) the third axis gives no information, while $C/M>0.7926$. The last rank-six example has $C/M<0.725$ but $Y_0/M>0.0804$.
+
+The same paper finds the optimal constant when comparing the gains in qubit Holevo information from adding a coordinate to two nested lists of coordinates. [Theorem 5.1 and its sharpness proofs](lean/Hidden.md) cover the entire closed qubit ball.
+
 ## One nearly uniform readout
 
 The bound holds when each probability in **either** qutrit measurement differs from $1/3$ by at most $10^{-6}$. There is no restriction on the other distribution. A second test in [Theorem 1.1](paper/balance.pdf) uses the conditional mean of one qubit measurement.
@@ -162,7 +179,7 @@ The results use the actual Born tables. For example, the conditional mean at an 
 
 If a positive excess exists, some state attains its positive maximum. Sections 18 and 22 show that **every such maximizer** must have rank six, all twelve table entries positive and the stated logarithmic stationarity equation. This conclusion concerns maximizers. It does not independently rule out a smaller violation at a singular state.
 
-A violation would require all four local readouts to be nonuniform. Every qutrit outcome would have probability strictly between $0$ and $7/10$. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
+A violation would require all four local readouts to be nonuniform. Every qutrit outcome would have probability strictly between $0$ and $7/10$. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
 
 ## Contributions and review
 
@@ -185,5 +202,7 @@ The mixed moments paper starts from the binary information loss and Jordan produ
 For the qutrit marginal paper, two independent Codex sessions reviewed the entropy and qutrit arguments. Both identified the same correction to the two lowest coefficients in the curvature proof. The analytic review checked both regularizations and prompted the sign-independent formulation of Lemma 5.1. The matrix review verified the polynomial identities independently and checked the example ranks, measurement laws and paired covariances over $\mathbb Q(\omega)$. The [rational checks](checks/marginal/README.md) and [Lean modules](lean/Marginal.md) describe which steps were verified and how.
 
 For the one-readout paper, two fresh Codex sessions independently reviewed the proof. One checked the entropy losses, imaginary coordinate, Jordan estimate and singular limit. A separate calculation by that reviewer used principal minors, root isolation and a logarithm series to bound the gaps in the three examples. The other reviewer reconstructed the two variance comparisons and perturbations, checked both strict margins and tested the formulas on singular states and nearly unused outcomes. The earlier integer certificates for the Jordan moment, uniform metric and large outcome were replayed separately.
+
+The weighted information paper combines a new criterion for Pauli weights with the earlier sharp qutrit inequality. It proves the comparison of two gains at arbitrary qubit means, including the optimal constant. One independent Codex review checked the Hessian reduction, the entropy argument and its support conditions, and contributed the [finite difference check](checks/hidden/interpolate.py). A separate Codex review checked the comparison of gains and contributed an [independent determinant test](checks/hidden/detcheck.py). The [Lean proofs](lean/Hidden.md) use a third calculation with polynomial enclosures.
 
 All reviews described here were internal. The papers have not been externally peer reviewed.

@@ -110,3 +110,11 @@ f_t(x,z)=\frac{x^2+z^2}{1-t^2(x^2+z^2)}-\frac{x^2}{1-t^2x^2}
 ```
 
 minus $f_t(0.9,0.1)$. At $t=1$ it is exactly $-9034666975/2394410558688$, and it is negative also at $99/100$. Integration gives a positive derivative. The [exact calculation](experiments/derivative.py) bounds that derivative between $0.0007331119$ and $0.0007331120$, and the original gap between $0.0003744068$ and $0.0003744069$ nats. It sums 192 terms and bounds each tail by a geometric series. There is no violation here.
+
+## What separate weights can prove
+
+For each qubit label, apply [weighted qutrit information exclusion](paper/exclusion.pdf) to the qutrit ensemble with this common label. For each qutrit readout, the [new weighted qubit estimate](paper/hidden.pdf) bounds a weighted combination of its three Pauli informations. Theorem 2.1 characterizes the admissible nonnegative weights by a one-variable test on the largest two. Applying the two estimates to the same pinching inequality gives the bounds in Theorem 1.1. These apply without any bias restrictions.
+
+There is a limitation even after optimizing the weights. Set the matched sum $M=1$, the crossed sum $C=0.4104$ and the third sum $Y_0=0$, splitting both nonzero sums equally between the two settings. For these formal values the bound from Section 3 is always below $0.966119$. The proven coefficient $10861/11242$ is within $10^{-5}$ of this ceiling. The [rational checks](checks/hidden/limitations.py) also give an upper bound strictly below one at $C/M=0.7249$ and $Y_0=0$. No claim is made that the test values are attained by a quantum state. This argument limits what follows from these separate inequalities alone.
+
+Section 5 of the same paper proves a sharp bound for a discarded coordinate that retains another coordinate throughout. It strengthens the estimate for the third Pauli axis at unrestricted biases. The mixed term of either sign in the final conditional ensemble estimate still needs control.
