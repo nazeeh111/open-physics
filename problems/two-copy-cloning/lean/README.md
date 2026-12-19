@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 362 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 379 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -183,3 +183,9 @@ The [paper](../paper/cyclic.pdf) supplies the block folding, placement of the ph
 [Extended](Cloning/Extended.lean) derives a bound on the mixed mass from the physical projection data and the top eigenspace condition. It checks the lower estimate for the input cost given a supporting vector, the nonnegativity of the new Gram square and the treatment of the unselected terms. It also proves the first and final numerical implications. The last example in [Acceptance](Acceptance.lean) uses the first comparison in the second, with no need for the previous numerical bound.
 
 The analytic passage to a maximizing sequence, the word expansion, the rotation equations, the verification of the particular matrices and the evaluation of their coefficients remain outside Lean. The [integer verifiers](../certificate/extended/README.md) supply the finite data. No claim of a kernel proof of the full numerical upper bound is made.
+
+## Regularity of matrix bounds
+
+[Regularity](Cloning/Regularity.lean) proves scalar facts used to compare the three different thresholds. These include the reciprocal estimate, the discriminants that give strict positivity in dimension three, the cancellation for four probes, the degree estimate given bounds for the interpolation weights, and identities for the comparison on each phase. [Acceptance](Acceptance.lean) applies the threshold theorem to four inequalities and checks the contact at the original lower bound.
+
+The [paper](../paper/regularity.pdf) proves the passage from the game to matrices, the rigidity of the quadratic terms, the interpolation estimate and the operator inequalities. The [arithmetic checks](../checks/regularity.py) are independent of Lean. The obstructions concern a specified dependence of a matrix on its inputs. The unrestricted value remains open.

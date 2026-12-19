@@ -40,3 +40,4 @@ import Cloning.CubicMajorant
 import Cloning.TwoLabels
 import Cloning.TwoBlocks
 import Cloning.Extended
+import Cloning.Regularity

@@ -564,3 +564,42 @@ end
 #print axioms Cloning.Variational.cancellation
 #print axioms Cloning.Variational.extendedBound
 #print axioms Cloning.Variational.extendedStrict
+
+/- Price comparison on the space of records. These tests use the
+scalar implications with all sign and degree restrictions visible. -/
+section
+open Cloning.Regularity
+
+example (s : ℝ) (hs : 2 < s) (p q r t : ℝ) (hp : 0 < chi s)
+    (h₀ : 2*chi s*(chi s-1) ≤ p+r) (h₁ : 2*chi s*(chi s-1) ≤ -(p+t))
+    (h₂ : 2*chi s*(chi s-1) ≤ -(q+r)) (h₃ : 2*chi s*(chi s-1) ≤ q+t) :
+    0 ≤ s^3-s^2-20*s-12 :=
+  (threshold hs).mp (fourTests p q r t _ hp h₀ h₁ h₂ h₃)
+
+example (x : ℝ) : 0 < smallD x := (threeDimensions x).2.2.2
+
+example (s : ℝ) (hs : 2 < s) (x : ℝ) :
+    s / quad s x ≤ (quad s (-x) / s) / (s^2-4) := reciprocal hs x
+
+example : Cloning.Regularity.a (1+Real.sqrt 17) + Cloning.Regularity.b (1+Real.sqrt 17) / 2
+    = 1 := originalContact
+
+end
+
+#print axioms Cloning.Regularity.quadPositive
+#print axioms Cloning.Regularity.product
+#print axioms Cloning.Regularity.reciprocal
+#print axioms Cloning.Regularity.threshold
+#print axioms Cloning.Regularity.pointwise
+#print axioms Cloning.Regularity.originalContact
+#print axioms Cloning.Regularity.twoComponents
+#print axioms Cloning.Regularity.signedProbes
+#print axioms Cloning.Regularity.separate
+#print axioms Cloning.Regularity.fourTests
+#print axioms Cloning.Regularity.normalizedBound
+#print axioms Cloning.Regularity.pairedAngle
+#print axioms Cloning.Regularity.polyPos
+#print axioms Cloning.Regularity.threeDimensions
+#print axioms Cloning.Regularity.phaseDiscriminant
+#print axioms Cloning.Regularity.phaseMonotone
+#print axioms Cloning.Regularity.transferLoss
