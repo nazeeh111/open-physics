@@ -12,6 +12,8 @@ The [eight-axis model](problems/werner-projective/paper/weight.pdf) gives locali
 
 For every nonzero coefficient matrix of rank at most five the sign maximum exceeds $0.692004$ times the three-dimensional vector maximum. [Source](problems/werner-projective/paper/arxiv/rank.tar.gz) · [Independent calculations](problems/werner-projective/rank/README.md)
 
+The [symmetry paper](problems/werner-projective/paper/symmetry.pdf) shows that some hidden variables in any jointly measurable model at $173/250$ would need asymmetric low-degree responses on both sides. It also gives a finite analogue. [Source](problems/werner-projective/paper/arxiv/symmetry.tar.gz) · [Two exact checks](problems/werner-projective/symmetry/README.md)
+
 The [five-column companion](problems/werner-projective/paper/five.pdf) proves the sharp ratio $\sqrt2$ for any number of rows, in every real dimension at least two. This gives Werner locality up to $1/\sqrt2$ with five lines on one side. [Source](problems/werner-projective/paper/arxiv/five.tar.gz) · [Exact checks](problems/werner-projective/five/README.md)
 
 [P15 · Statement](RESEARCH_PLAN.md#p15) · [Proof and checks](problems/werner-projective/README.md) · [Source and data](problems/werner-projective/paper/arxiv/werner.tar.gz) · [Earlier bounds and replay scope](problems/werner-projective/PRIOR.md)
