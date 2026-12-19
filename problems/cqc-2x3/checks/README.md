@@ -14,6 +14,8 @@ For *Mixed moments for qubit–qutrit complementary correlations*, see the [two 
 
 For *Complementary correlations from the qutrit marginal*, see the [operator identities, rational comparisons and exact entropy intervals](marginal/README.md).
 
+For *Complementary correlations near one uniform qutrit readout*, see the [variance thresholds, perturbations and examples](balance/README.md).
+
 Run these commands in the directory containing [the main README](../README.md). The default check uses the Python standard library, version 3.10 or newer.
 
 ```sh

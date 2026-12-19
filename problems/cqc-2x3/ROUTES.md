@@ -76,6 +76,16 @@ A violation requires $\operatorname{Tr}\tau^2>27/80$ and at least one qutrit out
 
 Proposition 3.1 controls the ratios of crossed to matched standard deviations under the two tests. The [plane example in Section 7](paper/complementary.pdf) of the first paper shows the obstacle beyond them. Its qutrit probabilities are $1/2,1/4,1/4$ up to order in both bases. The loss of the matched label information is zero and both crossed Jensen differences are negative. Each ratio of standard deviations equals $1/3$, exceeding both cutoffs in Proposition 3.1. The actual gap is positive. The proof still needs another estimate for states where neither ratio can be made small. [Reproducible calculation](checks/anc/obstruction.py)
 
+## Two variances for one qubit observable
+
+For a violation, both qubit means are nonzero. Set $V(X:M)=\operatorname{Var}(\mathbb E[X\mid M])$ for $M=Q,R$. Each of the two qutrit laws must have $s_M>1/500000$ in the notation of [the one-readout paper](paper/balance.pdf). In particular one probability in each law must be more than $10^{-6}$ from $1/3$. A positive maximum must also satisfy
+
+```math
+\frac{\min_i\Pr(Q=i)}{360^2}<\frac{V(X:Q)}{V(X:R)}\le\frac{500}{393}
+```
+
+and the exchanged condition for $Z$. The upper bound follows from the metric loss and the qubit curvature estimate. The lower bound uses the two conditional tables at a common supporting plane. Neither excludes the rank-four obstruction in Section 7 of the original paper. Its variance ratios are both $1/9$, and both laws have probabilities $1/2,1/4,1/4$. The gap of that state is positive. The unresolved step is to control both measurement losses when the two conditional deviations are comparable.
+
 ## Checks on stronger candidate arguments
 
 1. **Omitting the crossed data processing loss.** Section 7 gives a state of rank four on the span of two measured qutrit rays. Both direct crossed lower bounds lie between $-0.00001429$ and $-0.00001428$, even though $0.0011856<G<0.0011857$. Another measurement direction gives a positive lower bound. The two exact zero eigenvalues of the state are outside its specified support. The [rational verifier](checks/anc/obstruction.py) handles the four remaining eigenvalues through power sums.

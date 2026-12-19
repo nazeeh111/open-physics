@@ -26,6 +26,20 @@ Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectiv
 
 [Complementary correlations from the qutrit marginal (PDF)](paper/marginal.pdf) · [TeX](paper/marginal.tex) · [Source and checks](paper/arxiv/marginal.tar.gz) · [Exact calculations](checks/marginal/README.md) · [Lean 4](lean/Marginal.md)
 
+[Complementary correlations near one uniform qutrit readout (PDF)](paper/balance.pdf) · [TeX](paper/balance.tex) · [Source and checks](paper/arxiv/balance.tar.gz) · [Exact calculations](checks/balance/README.md) · [Lean 4](lean/Uniform.md)
+
+## One nearly uniform readout
+
+The bound holds when each probability in **either** qutrit measurement differs from $1/3$ by at most $10^{-6}$. There is no restriction on the other distribution. A second test in [Theorem 1.1](paper/balance.pdf) uses the conditional mean of one qubit measurement.
+
+Write $Z,X$ for the two qubit observables with outcomes $\pm1$, paired with $Q,R$ on the qutrit. Let $\mu$ be the smallest positive probability in $Q$. The bound holds at every rank if
+
+```math
+360^2\,\operatorname{Var}(\mathbb E[X\mid Q])\le\mu\,\operatorname{Var}(\mathbb E[X\mid R]).
+```
+
+The left side uses a third measurement table, obtained by pairing $X$ with $Q$. Both tests apply with the settings exchanged. In the covered regions, if both qubit means are nonzero, equality holds exactly for products. Section 6 gives a rank-six example and two rank-four examples with exact entropy intervals. The ratio test applies in the last example even though both qutrit laws lie outside the simpler uniformity tests.
+
 ## Tests using the qutrit marginal
 
 [Theorem 1.1](paper/marginal.pdf) gives two simple ways to prove the proposed zero bound without restricting either qubit probability.
@@ -169,5 +183,7 @@ For the paper near two fair qubit readouts, one independent Codex session recons
 The mixed moments paper starts from the binary information loss and Jordan product estimate in the paper on two nearly fair readouts. The new proof retains a mixed third moment, translates the matrix test and uses separate coefficients for the two orders. One independent Codex session checked the scalar estimates, entropy reduction, singular limits and examples. A second contributed the [explicit matrix verification](checks/moments/operator_verify.py) with alternate centering pivots, an independent integer congruence for positivity and [negative controls](checks/moments/operator_controls.py).
 
 For the qutrit marginal paper, two independent Codex sessions reviewed the entropy and qutrit arguments. Both identified the same correction to the two lowest coefficients in the curvature proof. The analytic review checked both regularizations and prompted the sign-independent formulation of Lemma 5.1. The matrix review verified the polynomial identities independently and checked the example ranks, measurement laws and paired covariances over $\mathbb Q(\omega)$. The [rational checks](checks/marginal/README.md) and [Lean modules](lean/Marginal.md) describe which steps were verified and how.
+
+For the one-readout paper, two fresh Codex sessions independently reviewed the proof. One checked the entropy losses, imaginary coordinate, Jordan estimate and singular limit. A separate calculation by that reviewer used principal minors, root isolation and a logarithm series to bound the gaps in the three examples. The other reviewer reconstructed the two variance comparisons and perturbations, checked both strict margins and tested the formulas on singular states and nearly unused outcomes. The earlier integer certificates for the Jordan moment, uniform metric and large outcome were replayed separately.
 
 All reviews described here were internal. The papers have not been externally peer reviewed.
