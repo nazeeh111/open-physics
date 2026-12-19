@@ -36,6 +36,14 @@ If one defect vanishes, every even-weight Pauli on those four sites is detected.
 
 In the pure case the 21 alternating pair contractions are sums of seven vectors. To rule out a two-dimensional span, the proof uses the lines through those sums and the graph of pairs whose sum vanishes. A square, a path with an edge and two paths are the only remaining cases. For the last one an extra rank-one state is determined by the seven vectors. Its relations to the code projector yield a separate integer certificate. Higher-dimensional spans remain possible under these arguments.
 
+## A cyclic shift and the full symmetry group
+
+The logical action of a seven-cycle may have three distinct eigenvalues. Sorting and taking powers gives sixteen triples of exponents modulo seven. The columns in the proof are arbitrary complex vectors in the corresponding eigenspaces. The checks use the errors on the three columns individually and the differences between their diagonal entries.
+
+For thirteen triples a search for separating matrices led directly to certificates. For 013, 016 and 123 we chose a weight-three coordinate and removed it from the first column. A collective rotation guarantees such a zero by the winding argument in the paper. This step is specific to the chosen coordinate, and the list of exact sign tests covers every remaining amplitude. If a code has no transitive group action there is no reason for its columns to fall into these shift eigenspaces.
+
+A different calculation concerns nonsolvable permutation groups. It considers possible lifts to joint permutations and local unitaries and uses independence of the error images. Character tests and a finite-field calculation rule out all the lifts. These calculations permit a different local correction for every permutation.
+
 ## Reading a logical measurement
 
 The measurement question concerns the probabilities on *every* logical input. If a triple could measure a nontrivial logical projection, the two outcome subspaces would have unique reduced states. These would be spin reversals of one another and would fill complementary four-dimensional subspaces. Positive partial transpose on two cuts would reduce the difference of the effects to a tensor with only weight-three terms. The same reduction follows directly for a pure code.

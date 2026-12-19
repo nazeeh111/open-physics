@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 68 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 78 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -57,3 +57,7 @@ The two general estimates take the indicated numerical bounds from the three-cop
 | [Relaxed](Q733/Relaxed.lean) | The enumerator balance for general dimension, exclusion at dimension at least five and equality conditions at four | Enumerator hypotheses for this alternative calculation. The direct physical proof above discharges the bound independently |
 
 The auxiliary `bloch_forces` lemma proves a scalar fact about the three Bloch coordinates. The two-dimensional stabilizer calculation uses the separate integer verifier [subspace.py](../checks/subspace.py). The graph enumerations, moment certificates and example matrices are verified by [the Python suite](../checks/run.py). This is a partial formalization. It gives no decision on the existence question.
+
+## Physical symmetries
+
+[Orbit](Q733/Orbit.lean) gives the matrix compression identity for two translates, the contradiction when the projected matrices span the identity on the projected space, the six-bit distance formula for the antipodal indicator and the central commutator argument using the homomorphism property of a perfect group. [Quartic](Q733/Quartic.lean) proves the two rearrangements of complex quadratic forms on tensor products, and the scalar signs and contradiction used with the certificates. The classification of lifts, the winding argument and the positive definiteness and rank calculations are not formalized.

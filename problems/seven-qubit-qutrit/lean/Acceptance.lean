@@ -136,3 +136,23 @@ import Q733
 #print axioms Q733.EvenMass.spectral_variance
 #check Q733.EvenMass.all_but_one
 #print axioms Q733.EvenMass.all_but_one
+#check Q733.Orbit.between
+#print axioms Q733.Orbit.between
+#check Q733.Orbit.translate
+#print axioms Q733.Orbit.translate
+#check Q733.Orbit.no_span
+#print axioms Q733.Orbit.no_span
+#check Q733.Orbit.antipodes
+#print axioms Q733.Orbit.antipodes
+#check Q733.Orbit.central_lift
+#print axioms Q733.Orbit.central_lift
+#check Q733.Quartic.partial_transpose
+#print axioms Q733.Quartic.partial_transpose
+#check Q733.Quartic.realignment
+#print axioms Q733.Quartic.realignment
+#check Q733.Quartic.pair
+#print axioms Q733.Quartic.pair
+#check Q733.Quartic.diagonal
+#print axioms Q733.Quartic.diagonal
+#check Q733.Quartic.no_joint_form
+#print axioms Q733.Quartic.no_joint_form

@@ -14,3 +14,5 @@ import Q733.CutMass
 import Q733.CutRank
 import Q733.PlaneGeometry
 import Q733.EvenMass
+import Q733.Orbit
+import Q733.Quartic

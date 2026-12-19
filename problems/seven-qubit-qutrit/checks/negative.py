@@ -25,6 +25,9 @@ import stabilizers
 import subspace
 import three
 import triangle
+import permgroup
+import orbit_rank
+import cyclic
 
 
 def data(name):
@@ -118,6 +121,25 @@ def main():
            Counter(),['sq','000','0000000'],[1],-1)
     reject('logical gate cross term as square','square',logical3.power,
            Counter(),['sq','010','0000000'],[1],1)
+    reject('duplicated subgroup member in coset list','cosets',
+           permgroup.transport,permgroup.A5,permgroup.D5+(permgroup.D5[0],))
+    M=orbit_rank.six_matrices(1)
+    u,z=M[permgroup.A5[0]]
+    M[permgroup.A5[0]]=u,((z[0]+1,)+z[1:])
+    reject('corrupted monomial action','representation property',orbit_rank.check_action,M)
+    reject('rank-deficient change of frame','dependent frame',cyclic.full_rank,
+           [[(1,0),(1,0)],[(2,0),(2,0)]])
+    reject('nonpositive complex determinant','positive pivot',cyclic.positive,
+           [[(10,0)],[(3,10),(10,0)]],'two-dimensional control')
+    g=data('gauge013')
+    g['bases'][0][1].pop()
+    reject('wrong weight in the omission','omitted weight',cyclic.replay,
+           g['label'],g['proof'],None,g['bases'])
+    g=data('gauge013')
+    weights,kept,_=g['bases'][0]
+    kept.remove(next(j for j in kept if weights[j]==3))
+    reject('second omitted coordinate','one omitted coordinate',cyclic.replay,
+           g['label'],g['proof'],None,g['bases'])
     print('All mutation tests passed.')
 
 

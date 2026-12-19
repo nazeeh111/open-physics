@@ -1,0 +1,133 @@
+\subsection{The seven-site action}
+
+Here $H=B_7$. The point stabilizer $S_4$ has possible images
+$1,C_2,S_3,S_4$ by its normal subgroups. The faithful case is
+impossible. An involution of $B_7$ has three fixed sites, and
+would act on each by a half-turn, violating the sign test.
+The $S_3$ quotient is the action on the three lines of the
+Fano plane through the marked point. All its faithful rotation
+actions are conjugate since an involution inverting the
+rotation of order three must reverse its axis. With the lines
+numbered by $\mathbb F_3$, write the induced bijection at a
+site as $v\mapsto k+(-1)^b v$. For the sign and $S_3$ actions
+take the respective matrices
+\begin{equation}\label{eq:fano}
+          X^b,\qquad
+          \operatorname{diag}(\omega^k,\omega^{-k})X^b,\qquad
+          \omega=\exp(2\pi\mathrm i/3).
+\end{equation}
+Numbering the lines at each site gives a choice of frames,
+since the stabilizer acts as all of $S_3$.
+
+The following table uses cycle traces as before.
+\[
+\begin{array}{c|rrrrrr|rr}
+ &1&2&3&4&7a&7b&\dim M^H&\dim J^H\\ \hline
+ \text{trivial}&128&32&8&8&2&2&10&4\\
+ \text{sign}&128&0&8&0&2&2&4&2\\
+ S_3&128&0&-4&0&2&2&0&1
+\end{array}
+\]
+For example a transvection fixes a plane of three sites. At
+the site spanning the image of $g-I$ its action on the quotient
+is trivial, and at the other two it exchanges two lines.
+An element of order four has a fixed point where it acts by a
+transposition on the lines. The table excludes a trivial $L$
+in all cases, and the trivial local action has no degree-three
+constituent.
+
+\subsection{A finite rank calculation}
+
+We finish the faithful dihedral cases of~\eqref{eq:dihedral}
+and both cases of~\eqref{eq:fano}. Let $U$ be the given monomial
+representation on $n=6$ or 7 sites. For six sites the omitted
+spectator is a trivial factor. Let $c$ be an element of order
+three and let $\chi$ be the character of the putative irreducible
+logical space. Define
+\[
+ P_\chi=\frac{3}{|B|}\sum_{g\in B}\chi(g^{-1})U(g),\qquad
+ Y=P_\chi\frac{I+U(c)+U(c)^2}{3}.
+\]
+The first is the orthogonal projector onto the $\chi$-isotypic
+component, by character orthogonality. The second is its
+projection onto the $c$-fixed vectors. Its rank $m$ equals
+the multiplicity of $\chi$, since the $c$-fixed line in each copy
+has dimension one.
+
+Take a unit logical vector $v$ on the $c$-fixed line, viewed
+physically. It belongs to the range of $Y$ tensored with the
+spectator if present. We have
+\[
+   \langle v,L(g)^\ast L(h)v\rangle=\alpha_{gh},\qquad
+   \alpha_{gh}=\tfrac13\sum_{j=0}^2\chi(c^j g^{-1}h).
+\]
+This is the trace against the projection onto that line.
+For every Pauli $E$ on the $n$ sites of weight one or two,
+the expectation on $v$ of the following matrix, tensored with
+the spectator identity when necessary, vanishes.
+\begin{equation}\label{eq:rankblock}
+   Y\big(U(g^{-1}) E U(h)-\alpha_{gh}E\big)Y .
+\end{equation}
+Indeed both translated vectors are in the code, where $E$ has
+scalar compression. Thus the first expectation is $\alpha_{gh}$
+times the second before subtraction.
+
+We show that the matrices~\eqref{eq:rankblock} span the whole
+matrix algebra on $\operatorname{im}Y$ as a complex vector
+space. This contradicts the expectation of $Y$ being one.
+All that is needed is a lower bound on a rank, so we work modulo
+421. The matrices have entries in a cyclotomic ring with
+$|B|$ inverted. The required roots have orders $3,5,7$, each
+dividing the order 420 of the multiplicative group of the field.
+Here we use $X^u Z^v$ in place of the Hermitian Pauli, which only
+changes a row by a nonzero scalar. Send each required primitive
+root to the least positive residue of the same order.
+These reductions are compatible because the orders are coprime.
+A nonvanishing minor after reduction is nonvanishing in
+characteristic zero. Also $m=\operatorname{tr}Y$ is recovered
+exactly from its residue since $0\le m\le 2^n<421$.
+
+Here are the computations in \texttt{orbit\_rank.py}. Label
+each coset on six sites using the first even permutation in it
+in lexicographic order. The local matrices are those in
+\eqref{eq:dihedral} for the resulting changes of frames. On
+seven sites use the binary numbers $1,\ldots,7$ in order and
+sort each pencil of lines lexicographically by its triples.
+The action matrices are checked to multiply correctly.
+Use the first order-three element in the enumeration, and
+choose three elements starting with the identity for which
+the three-by-three array of $\alpha_{gh}$ has nonzero
+determinant in the field. Keep $m$ independent rows of $Y$
+and $m$ independent columns by scanning in order. Retain
+those positions in~\eqref{eq:rankblock} and take the rank of
+the list of flattened matrices. Positions within each list
+of Paulis run over all binary masks with union of size one or
+two.
+\[
+\begin{array}{c|c|rr|rr}
+ &&\multicolumn{2}{c|}{\text{first character}}&
+ \multicolumn{2}{c}{\text{second character}}\\
+ n&\text{action}&m&\text{rank}&m&\text{rank}\\ \hline
+ 6& j=1&4&16&2&4\\
+ 6& j=2&2&4&4&16\\
+ 7&\text{sign}&2&4&2&4\\
+ 7&S_3&2&4&2&4
+\end{array}
+\]
+For $A_5$ the first character has value $\varphi=1+w+w^{-1}$
+on $a$. For $B_7$ the first has value $\eta$ on the first
+7-cycle in the enumeration of nonzero independent binary
+columns. Thus the rank is $m^2$ in every case. This concludes
+the exclusion of a nonsolvable permutation image.
+
+Finally, a transitive solvable group on seven sites has a
+minimal nontrivial normal subgroup which is elementary abelian.
+Indeed its commutator subgroup, its primary components and the
+subgroup of elements killed by a prime are characteristic.
+Its orbits have equal size, hence it is transitive. An abelian
+transitive permutation group is regular since an element fixing
+one point then fixes all points. This normal subgroup is
+therefore cyclic of order seven. Labelling its action by
+translations puts its normalizer in the stated affine group.
+Since the kernel $\mathcal D_0$ is solvable as well, this
+proves Theorem~\ref{thm:solvable}.
