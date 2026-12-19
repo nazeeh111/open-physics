@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 349 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 362 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -177,3 +177,9 @@ The [paper](../paper/cyclic.pdf) supplies the block folding, placement of the ph
 [TwoBlocks](Cloning/TwoBlocks.lean) checks identities for matrices in arbitrary finite dimensions. These include the symmetric dilation of rectangular records, products within and across the two groups in the reverse construction, trace identities, the two row sums and the transpose exchange. The choice of sign involutions on the two lists, the full norm reduction and the connection to channels are in [Section 2](../paper/twolabels.pdf#page=5).
 
 [TwoLabels](Cloning/TwoLabels.lean) proves the interpolation from three scalar bounds, the threshold move from 5.192 to 5.191, the weighted gap under the stated norm estimates, the exact cross-term cancellation and two outside-mass comparisons. The hypothesis of `twoTests` supplies the two inequalities after compression. The two-projection argument is on paper. The 283 positive matrices are verified by [exact elimination](../checks/transverse.py) and an [independent check](../checks/transverse_cross.py). This part of the formalization is conditional on those estimates.
+
+## Signed residual correction
+
+[Extended](Cloning/Extended.lean) derives a bound on the mixed mass from the physical projection data and the top eigenspace condition. It checks the lower estimate for the input cost given a supporting vector, the nonnegativity of the new Gram square and the treatment of the unselected terms. It also proves the first and final numerical implications. The last example in [Acceptance](Acceptance.lean) uses the first comparison in the second, with no need for the previous numerical bound.
+
+The analytic passage to a maximizing sequence, the word expansion, the rotation equations, the verification of the particular matrices and the evaluation of their coefficients remain outside Lean. The [integer verifiers](../certificate/extended/README.md) supply the finite data. No claim of a kernel proof of the full numerical upper bound is made.

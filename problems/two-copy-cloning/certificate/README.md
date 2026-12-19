@@ -1,12 +1,20 @@
 # Replaying the unrestricted bounds
 
+## Signed correction
+
+The [current paper](../paper/correction.pdf) proves
+$$
+\omega_2\le\frac{23455574688169176559657078543720157483}{40799997503040000000000000000000000000}<0.574891572.
+$$
+The [reproduction guide](extended/README.md) gives commands for the main calculation and the second expansion with finite rotations. Both start from the [larger factors](extended/factors.json.gz). Neither uses the numerical bounds below. The [first calculation](extended/bound.py) verifies all 512,564 signed coefficients, the 445 selected terms after rotation elimination, the diagonal payment and the new Gram square. The [physical expansion](extended/direct.py) agrees before elimination. With [finite rotations](extended/finite.py) all residual coefficients enter the final calculation.
+
 ## Residual bounds
 
 The [refinement](../paper/charges.pdf) yields the unrestricted upper bound
 $$
 U'=\frac{24433219335668852547707044310901901}{42499999609000000000000000000000000}<0.57489928378.
 $$
-The five classes of residual terms use the common-direction Bell overlaps. The calculation also uses a lower bound $23\cdot10^{18}$ on the input variation for scores above the threshold in the paper. Six signed diagonals extract a positive combination of the branch masses from the ordinary squares. The signed coefficient list is identical to that in the underlying proof. The width of the proved interval lies strictly between $0.00008412756976888514$ and $0.00008412756976888515$.
+The five classes of residual terms use the common-direction Bell overlaps. The calculation also uses a lower bound $23\cdot10^{18}$ on the input variation for scores above the threshold in the paper. Six signed diagonals extract a positive combination of the branch masses from the ordinary squares. The signed coefficient list is identical to that in the underlying proof. The width of this earlier interval lies strictly between $0.00008412756976888514$ and $0.00008412756976888515$.
 
 First check the residual sums and the input estimate from this directory. These commands give the [first version](https://github.com/nazeeh111/open-physics/blob/b62918851064409f2c54fc28200cfac92c61fa8d/problems/two-copy-cloning/paper/charges.pdf) of the refinement. The short command checks the projected input rows and both rational comparisons with the five absolute sums in each column as inputs. The full command also expands the factors and reproduces the main sums. The last two start from the [compressed coefficient list](ledger.txt.gz), whose decompressed digest is checked against both earlier expansions. They verify the main and finite-rotation columns separately. The last one also needs Clang++ with C++17 support.
 

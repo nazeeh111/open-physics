@@ -507,3 +507,60 @@ end
 #print axioms Cloning.TwoBlocks.pairedRows
 #print axioms Cloning.TwoBlocks.fullRows
 #print axioms Cloning.TwoBlocks.forwardRows
+
+/- Independent uses of the additional Gram factor, empty-word identity,
+and both scalar comparisons for the extended variational bound. -/
+section
+open Cloning.Variational
+
+example {I J H : Type*} [Fintype I] [Fintype J] [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] (R : I → H) (V : I → J → ℝ) :
+    0 ≤ ∑ i, ∑ j, (∑ k, V i k * V j k) * ⟪R i,R j⟫ := correctionSquare R V
+
+example (a b u e m s k r : ℝ) (ht : a+b=1/2)
+    (h : s*a=2*u+e) (g : s*b=2*u+m) :
+    r = (r-k*(4*u+e+m))+k*s/2 := cancellation a b u e m s k r ht h g
+
+example (p a b A Q S Z u e m ee ef mm mn em : ℝ)
+    (hb : b ≤ 9/32) (lo : 0 ≤ A) (high : A ≤ 38601796675418331994250240000)
+    (nonneg : 0 ≤ S)
+    (basic : 4*10^30*p+4*S+4*Q ≤ 4599107868472580437987410245376*a
+        + 4599146738431355060094994150192*b + (9/32)*28566035146107159228752792)
+    (ht : a+b=1/2)
+    (mix : 519825/100000 ≤ 16*p-4 → b ≤ 5621/20000)
+    (cost : 519825/100000 ≤ 16*p-4 → 153*10^20 ≤ A)
+    (hr : (4*p-1)*a=2*u+e) (hj : (4*p-1)*b=2*u+m)
+    (hs : (23013/10000-4*p)*A ≤ Q)
+    (hd : -13153856250825160653662208*a + 15656107163305903263590400*b ≤ 4*S)
+    (hz : 0 ≤ Z)
+    (hi : 4*10^30*p+4*S+4*Q+Z ≤
+      (4599107868472580437987410245376+4308704924462141539342933)*a+
+      (4599146738431355060094994150192+4102531562350410729459172)*b+
+      (1253*10^21)*(4*u+e+m)+ee+ef+mm+mn+em)
+    (h₀ : ee ≤ 182817191578466836308*a)
+    (h₁ : ef ≤ 33501454219274506623378*(a/4))
+    (h₂ : mm ≤ 293232036645454278780*b)
+    (h₃ : mn ≤ 322069241675223973164*(b/2))
+    (h₄ : em ≤ 287055098881635452318456*(17/60*a+15/68*b)) :
+    p < 574891572/10^9 := by
+  have coarse := firstComparison p a b A Q S ht hb lo high nonneg hs basic
+  have prev := coarse.trans firstStrict.1.le
+  have h := extendedBound p a b A Q S Z u e m ee ef mm mn em prev ht mix cost hr hj hs
+    hd hz hi h₀ h₁ h₂ h₃ h₄
+  exact h.trans_lt extendedStrict.1
+
+end
+
+#print axioms Cloning.Game.Triangle.extendedShareScalar
+#print axioms Cloning.Game.Triangle.extendedShare
+#print axioms Cloning.Game.Triangle.gameExtendedShare
+#print axioms Cloning.Variational.extendedRatio
+#print axioms Cloning.Variational.projectedCost
+#print axioms Cloning.Variational.correctionSquare
+#print axioms Cloning.Variational.emptyWords
+#print axioms Cloning.Variational.firstComparison
+#print axioms Cloning.Variational.firstStrict
+#print axioms Cloning.Variational.splitResidual
+#print axioms Cloning.Variational.cancellation
+#print axioms Cloning.Variational.extendedBound
+#print axioms Cloning.Variational.extendedStrict

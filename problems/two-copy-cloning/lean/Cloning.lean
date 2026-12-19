@@ -39,3 +39,4 @@ import Cloning.Trines
 import Cloning.CubicMajorant
 import Cloning.TwoLabels
 import Cloning.TwoBlocks
+import Cloning.Extended
