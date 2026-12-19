@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 225 standalone AMS articles, 4142 rendered pages, 677 finite control programs, and 1899 local axiom reports across 194 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 227 standalone AMS articles, 4184 rendered pages, 680 finite control programs, and 1942 local axiom reports across 196 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -190,3 +190,9 @@ The 51 Lean reports cover parts of the three proofs, including the comparison of
 [The finite-matrix theorem](../lean/MeasuredHeat.lean) proves the continuous-time inequality in [Conjecture 6.1](https://arxiv.org/pdf/1808.06717#page=21) at a positive measurement for a real symmetric substochastic matrix, nonnegative profiles of norm at most one and positive time. The file uses the exponential of a continuous linear map and ordinary derivatives. It has 38 printed axiom reports. The support test at zero, general semigroups, optimality, the second proof, cyclic conditioning and the return to the actual mesh are on paper. The logarithm is undefined for an identically zero measurement.
 
 The independent control `measured_heat_check.py` uses rational Poisson and logarithm enclosures on 102 measurements with 12 additional disconnected cases. It verifies 96 exact moment identities and checks all 1,530 nonempty events in six cyclic laws numerically. The tilted Fourier quadrature is numerical evidence only. The concentration bound for a moving cut is uniform after normalization by a short heat trace. Mesh comparison errors are taken at fixed physical period.
+
+## Three intervals at a fixed physical separation
+
+[The three-slab paper](../paper/rotating-bridges.pdf) uses the average of a bounded conditional covariance excess in the unweighted periodic measure. The derivation retains the tangential twist on the diagonal torus. A wrong displacement of every translated input cancels the signal. Using only coordinate continuation can leave a variance of order the spatial volume after normalization. The independent script `no_rate_check.py` tests those issues, including 1,680 exact Fourier reproductions, 15,189 numerical estimates of the slit potential and 12 cyclic identities. The main control checks 2,304 conditional projection triples, 1,299 exact Gram entries, 111 exact filtered identities and 18 numerical antipodal estimates.
+
+The [retained-record argument](../paper/retained-bridges.pdf) needs finite-period estimates through both sides of a separating region. The proof controls the errors from replacing predictions in the original, unweighted law. It applies the auxiliary score bounds after cutoff removal at each fixed period. Its controls include 32 information calculations, 49 finite subgroup orbit weights, 64 displacement identities, 600 projection updates and 200 Green function and spectral identities. The 43 new Lean reports for the pair of papers concern individual inequalities and identities. They do not formalize the conditional information hypotheses, Wilson interpolation, full reconstruction or strict infrared estimate.

@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 194 local Lean source files and 1899 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 196 local Lean source files and 1942 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -137,6 +137,8 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [ReplicaBridges](ReplicaBridges.lean) | 17 | Replica rotations, shell, gauge and tail estimates and cross-ratio comparisons. |
 | [ResidualEntropy](ResidualEntropy.lean) | 13 | Transfer, heat, gap and limiting estimates for the residual entropy models. |
 | [ResidualInformation](ResidualInformation.lean) | 6 | Row moments, affinity, tiling and resolution estimates. |
+| [RetainedBridges](RetainedBridges.lean) | 20 | Information increments, projection bounds, volume and resolution powers, exponential propagation and Green kernel identities. |
+| [RotatingBridges](RotatingBridges.lean) | 23 | Projection inequalities, gradient iteration, a high spectral window, filter and moment identities, spatial differences, transfer to the strict band margin. |
 | [RotationGap](RotationGap.lean) | 11 | Split-row spacing, Euclidean iteration, compact and Gaussian energy-compression recurrences, contour estimates and convergence. |
 | [ScalarGrowth](ScalarGrowth.lean) | 7 | Concentration and slopes, monopole and tensor coefficients, mixed signs and the reflected bound. |
 | [ScalarWeights](ScalarWeights.lean) | 8 | Form factors, boosts, shear and pair inequalities, scaling and polynomial-weight tests. |

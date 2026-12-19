@@ -20,6 +20,33 @@ $$0\le m\le M_2\le 2m<\infty.$$
 
 It uses the charge on a total family of word vectors. A measurement of one arbitrary correlator does not supply this comparison. A closely related bound appears in Liuning Peng's public note of 12 December 2026 ([spin-two comparison](https://gist.github.com/Magicalliuning/ca0892771c57d149035c48c5167474ea)). Its proof has not been independently reviewed here.
 
+## A correlation test on three consecutive time intervals
+
+In the [three-slab criterion](paper/rotating-bridges.pdf) observe the full spatial slices at times $0,d,2d,3d$ in the ordinary periodic Wilson law. Condition on the two outer slices. For the two inner slices take the supremum, over real functions bounded by one, of the positive part of
+
+$$
+ |\operatorname{Cov}(f,g)|-c\,\sigma_f\sigma_g .
+$$
+
+The covariance and standard deviations are conditional. The functions can depend on both outer values. Write $\Delta_{P,h}(c,d)$ for the average of this supremum over those values at period $P$ and mesh $h$.
+
+**The missing Wilson estimate** at one fixed physical $d$ is
+
+$$
+ \liminf_{P\to\infty}\limsup_{h\downarrow0}\Delta_{P,h}(c,d)=0
+ \qquad\text{for some }0<c<1/2 .
+$$
+
+No rate in $P$ is needed. With the short pressure bound and the physical identification of Section 7 on that same extraction, the threshold would satisfy
+
+$$
+ \frac{\operatorname{arcosh}(1/(2c))}{d}\le m_\chi<\infty .
+$$
+
+The proof uses a spatial sum of temporal differences and moves just one of the copies. A polynomial in alternating conditional projections controls the derivative. Its weighted moments omit invariant components. The [second test in Section 6](paper/rotating-bridges.pdf#page=15) uses only a specified family of measurements. Section 8 shows why rare endpoints in many independent copies can defeat a test with unrestricted functions even when the transfer gap is positive.
+
+The [four retained slabs](paper/retained-bridges.pdf) version uses conditional information estimates at finite volume. Each observed outcome requires $O_\epsilon(P^3(\log P)^{9+\epsilon})$ bits, independently of the finest mesh at fixed period. This counts bits for one outcome. The full probability table can be exponentially larger. Neither test has yet been established on the calibrated four-dimensional trajectory.
+
 ## What the perimeter term measures
 
 For the four-dimensional isotropic periodic Wilson law, [The perimeter coefficient and heat kernels for four-dimensional Wilson loops](paper/perimeter-limit.pdf) uses a fixed faithful action and the metric induced by its normalized real trace. For each fixed irreducible representation with Casimir $\kappa$, let $g$ be the diagonal of the inverse graph Laplacian on $\mathbb Z^3$. For every fixed $0<\epsilon<1/4$ and lattice lengths $\beta\le l,h\le\beta^{5/4-\epsilon}$, the estimate is
