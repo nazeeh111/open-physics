@@ -21,6 +21,8 @@ The rank argument for a possible exceptional four-site set is related to [Wang a
 
 [Hao](https://arxiv.org/abs/2109.12735) describes the permutation symmetries of the Steane code. [Kubischta and Teixeira](https://arxiv.org/abs/2305.07023) and [Zhang, Wu, Huang and Zeng](https://arxiv.org/abs/2504.20847) give codes supporting the binary icosahedral group. The dimension here is three. A qubit code with a transitive permutation group does not settle the qutrit question.
 
+For the three-factor calculations, [Mäkinen, *Introduction to SU(2) recoupling theory and graphical methods for loop quantum gravity*](https://arxiv.org/abs/1910.06821v2), Sections 1 and 2, describes the underlying angular momentum theory. The manuscript derives its normalization and signs explicitly.
+
 ## Status check
 
 The check through 19 December 2026 covered the QIQCOP entry, arXiv and indexed public proof discussions, GitHub results and the public branches of [open-physics](https://github.com/nazeeh111/open-physics/branches). The matching repository target is [P14, Seven-qubit code for one logical qutrit](../../RESEARCH_PLAN.md). The [public Shoal problem](https://shoal.club/shoal/qubit-code-7-3-3) described the same mathematical target and had no passing solution listed at the earlier inspection. Direct access to that listing was unavailable at the 19 December recheck. No independent construction or unrestricted nonexistence proof was located. A literature search cannot rule out an unindexed or unpublished result.

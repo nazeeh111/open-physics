@@ -156,3 +156,25 @@ import Q733
 #print axioms Q733.Quartic.diagonal
 #check Q733.Quartic.no_joint_form
 #print axioms Q733.Quartic.no_joint_form
+#check Q733.Winding.propagate
+#print axioms Q733.Winding.propagate
+#check Q733.Winding.constant_lift
+#print axioms Q733.Winding.constant_lift
+#check Q733.Winding.zero
+#print axioms Q733.Winding.zero
+#check Q733.Winding.two_rows
+#print axioms Q733.Winding.two_rows
+#check Q733.Signs.error
+#print axioms Q733.Signs.error
+#check Q733.Signs.pivot
+#print axioms Q733.Signs.pivot
+#check Q733.Signs.row
+#print axioms Q733.Signs.row
+#check Q733.Signs.gram_eq
+#print axioms Q733.Signs.gram_eq
+#check Q733.Signs.mixed
+#print axioms Q733.Signs.mixed
+#check Q733.Signs.split_form
+#print axioms Q733.Signs.split_form
+#check Q733.Signs.complex_sign
+#print axioms Q733.Signs.complex_sign

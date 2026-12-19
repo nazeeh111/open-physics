@@ -1,0 +1,170 @@
+\section{A five-cycle and two fixed qubits}\label{sec:five}
+
+A lift of a five-cycle can include rotations at the two sites it
+fixes. Both rotations enter the calculation. We first reduce the
+problem to four spectra by tests on two copies.
+
+\begin{proposition}\label{prop:fivecases}
+If a solution has a symmetry projecting to a five-cycle, it has
+an order-five symmetry which, in suitable local frames, is
+\begin{equation}\label{eq:fivegen}
+    T\otimes L_a\otimes L_b,\qquad
+    L_a=\operatorname{diag}(\zeta^a,\zeta^{-a}),\qquad
+    \zeta=\exp(2\pi\mathrm i/5),
+\end{equation}
+where $T$ is a cyclic shift of five qubits. With the three logical
+eigenvalues written as $\zeta^{q_i}$, a choice of generator and
+labelling puts $abq_0q_1q_2$ in the list
+\[
+                     11023,\quad12012,\quad12014,\quad12123 .
+\]
+In particular an uncorrected five-cycle is impossible.
+\end{proposition}
+
+\subsection{Reduction and dimension test}
+Let $g$ be a lift. The fifth power is a product unitary whose
+projective order divides twelve by Theorem~\ref{thm:gates}.
+Hence $g^{12}$ has order five modulo phase and still acts by
+a five-cycle. As in Section~\ref{sec:shift}, transporting frames
+around the cycle makes the five moving factors trivial. Each
+remaining rotation has fifth power scalar. After removing a phase
+one can take its eigenvalues to be reciprocal fifth roots, since
+two is invertible modulo five. We take the representative in
+\eqref{eq:fivegen} before recording the logical exponents.
+An invertible power multiplies all five exponents by the same
+unit and relabels the cycle. The last two physical qubits may be
+exchanged and their eigenvectors reordered independently. Sort
+the logical exponents, replace each fixed-site exponent $x$ by
+$\min(x,-x)$ using residues in $[0,4]$, then sort the fixed-site
+exponents. The least resulting string over the four powers gives
+58 cases, as checked by \texttt{five.py}.
+
+Use the low five bits for the moving sites, shifted one position
+to the left with wraparound, and $u=u_0+2u_1$ for the other two.
+Expand a logical eigenbasis as $v_i=\sum_u v_{iu}\otimes|u\rangle$,
+placing the factors in the indicated bit convention. The
+moving-site eigenvalue for $v_{iu}$ is $\zeta^{k(i,u)}$ where
+\[
+ k(i,u)=q_i-(1-2u_0)a-(1-2u_1)b\pmod5 .
+\]
+All twelve vectors $v_{iu}$ are independent. Indeed, the Gram
+matrix has three identical diagonal blocks and zero off-diagonal
+blocks by detection of every operator on the fixed pair.
+The diagonal block is the transpose of the two-site reduction
+and is invertible by Theorem~\ref{thm:local}. There are six
+orbits of length five and two constant words. Thus $k=0$ has
+capacity eight and each other $k$ has capacity six. Counting the
+twelve exponents exceeds a capacity precisely for
+\[
+          00000,\quad00011,\quad00111,\quad00112,\quad
+          00113,\quad00114 .
+\]
+
+\subsection{Local frames and coordinates}
+For each binary orbit on five sites choose the unique representative
+fixed by the reflection $j\mapsto-j$ modulo five. The checker
+verifies this transversal. Use the sums in~\eqref{eq:necklace}
+with five in place of seven, omitting the constant words unless
+$k=0$. Write $D=10^{14}$. For each $k$ right multiply this
+ordered basis by a real integer matrix divided by $D$. The first
+line of \texttt{five.txt} gives these five matrices, with the
+representatives in increasing order. The checker verifies
+invertibility modulo 1009 and that each column uses only one
+binary weight $w$. Reflection followed by complex conjugation
+fixes all the resulting vectors.
+
+Each logical column is expanded in order of $u$ and then in
+the basis of its $k(i,u)$. We allow arbitrary complex coefficients.
+For six spectra we omit the coordinates in the table, with
+zero-based indices $(i,u,t)$ and $t$ the column of the basis
+change. The omitted coordinates all have moving weight two.
+\[
+\begin{array}{c|cc@{\qquad}c|cc}
+11002 & (0,1,6)&(0,2,6)&11012 &(0,1,6)&\\
+11014 & (0,0,4)&       &11123 &(1,0,6)&\\
+12112 & (0,1,6)&(0,2,4)&12113 &(0,1,6)&(0,2,4)
+\end{array}
+\]
+One omission is justified exactly as in Lemma~\ref{lem:shiftzero},
+using $U^{\otimes5}$ on the moving factors. For two omissions
+the first two logical exponents coincide. Take the determinant
+of the two coordinate rows on these two columns after the
+collective rotation. Its restriction to the diagonal circle
+is the initial determinant times $z^{10-2w_1-2w_2}$, of frequency
+two. If the initial determinant is nonzero, the disk argument
+forces a zero elsewhere. At any zero, a nonzero combination of
+the first two columns kills both coordinates. Normalize this
+combination, then complete it to an orthonormal basis of that
+logical eigenspace. This proves the claimed freedom of choice.
+
+\subsection{Integer sign tests on two copies}\label{sec:fivesigns}
+Use the four matrices and two rearrangements of Section~\ref{sec:shift}
+with the retained bases. The charge of a basis vector is
+$(w,u_0,u_1)$, ordered by $49w+7u_0+u_1$. This ordering
+separates the differences of charges and also their sums.
+Collective diagonal rotations of the movers and independent
+diagonal rotations at the fixed sites preserve the tested span.
+Consequently each difference component of a tested operator is
+detected. Use $X^xZ^z$ on the movers, taking the least pair of
+masks in each orbit, and all masks on the fixed pair consistent
+with total weight at most two. This gives 55 operators including
+the identity.
+
+In a fixed difference block consider the test vectors of
+\eqref{eq:shiftker}, using two differences from logical slot zero
+for the joint matrix. The componentwise complex conjugate of a
+test vector is available by reflecting the moving sites of the
+error. This follows from the reflection property of the bases
+and the reality of $X^xZ^z$. The reflected error is detected
+whether or not it is the orbit representative. Thus real and
+imaginary parts give separate annihilating rows, even on complex
+inputs.
+
+Write an entry of the test vector as
+$D^{-2}\sum_{\ell=0}^4 c_\ell\zeta^\ell$ with integer $c_\ell$.
+Put $\alpha=\zeta+\zeta^{-1}=(\sqrt5-1)/2$. Multiplying the entry
+by $2D^2$ gives $A+B\alpha+(\zeta-\zeta^{-1})(C+E\alpha)$ with
+\begin{align*}
+ A&=2c_0-c_2-c_3, & B&=c_1+c_4-c_2-c_3,\\
+ C&=c_1-c_4,       & E&=c_2-c_3 .
+\end{align*}
+For the two rows take the floors of $(A+B\alpha)/D$ and
+$(C+E\alpha)/D$. The floors use integer square roots, with
+$\lfloor b\sqrt5\rfloor=-1-\lfloor|b|\sqrt5\rfloor$ for
+negative integers $b$. Signs from the fixed-site $Z$ masks and
+from logical differences may be applied after rounding.
+
+Let $G'$ be the sum of the outer products of the integer rows.
+On any vector $z$ satisfying the exact annihilations in a block
+of size $n$, each row has squared action at most $n\|z\|^2$ by
+Cauchy--Schwarz. Even counting all 211 masks, the checker verifies
+$4\cdot211n<10^7$. For the corresponding integer block $H$ of
+$W$ or $F_{ij}$ the first sign test is
+\[
+                        G'-10^{12}H-10^7 I\succ0 .
+\]
+This makes $H$ strictly negative on every nonzero feasible vector.
+The other sign tests use $10^6$ times the matrices
+in~\eqref{eq:shiftpositive}, restricted to sum blocks and using
+the same symmetric-square basis as before. Together they give
+the contradiction in Section~\ref{sec:shift}.
+
+Each remaining line of \texttt{five.txt} contains a spectrum and a
+triple consisting of the omissions, an integer table and signed
+indices. A positive index selects the corresponding one-based
+entry, a negative index negates the corresponding entry, and zero
+gives zero. Read lower triangles in row order, first for the joint
+matrix, then for the three pairs in lexicographic order. Within a
+matrix use increasing differences, then logical slots, then
+lexicographic coordinate pairs. For real symmetric sign tests
+the integer elimination of Section~\ref{sec:shift} needs only $nI$
+as the subtraction after rounding in each Schur complement.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:fivecases}]
+The checker enumerates the 58 cases independently of the table.
+For the 48 cases other than the six dimension failures and the
+four listed in the proposition it verifies 35,034 nonempty blocks
+with 332,829 positive pivots. The changes of frame and the
+coordinate choices apply to all possible complex eigenbases as
+described above.
+\end{proof}

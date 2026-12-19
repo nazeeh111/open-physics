@@ -4,7 +4,7 @@ import subprocess
 import sys
 
 
-CHECKERS=('check','subspace','three','pair','supports','triangle','parity','stabilizers','product','gates','permgroup','orbit_rank','cyclic','pure','cubic','stars','planes','path','forks','foursets','degree6','degree8','logical3','schmidt','relaxed','one_short','candidate')
+CHECKERS=('check','subspace','three','pair','supports','triangle','parity','stabilizers','product','gates','permgroup','orbit_rank','cyclic','five','spin5','pure','cubic','stars','planes','path','forks','foursets','degree6','degree8','logical3','schmidt','relaxed','one_short','candidate')
 
 
 def replay(directory,script,*args):

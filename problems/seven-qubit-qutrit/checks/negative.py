@@ -28,6 +28,8 @@ import triangle
 import permgroup
 import orbit_rank
 import cyclic
+import five
+import spin5
 
 
 def data(name):
@@ -140,6 +142,28 @@ def main():
     kept.remove(next(j for j in kept if weights[j]==3))
     reject('second omitted coordinate','one omitted coordinate',cyclic.replay,
            g['label'],g['proof'],None,g['bases'])
+    reject('singular five-cycle frame','singular frame',five.full_rank,
+           [[2,5],[4,10]])
+    reject('two omissions without a logical plane','two rows require a plane',
+           five.columns,'11014',[[0,0,0],[0,0,1]])
+    cuts=[[0,0,next(t for t,(w,_) in enumerate(five.frame(3)) if w==k)] for k in (2,3)]
+    reject('cancelling determinant weights','zero determinant winding',
+           five.columns,'11002',cuts)
+    reject('five-cycle signed index out of range','witness index',
+           five.replay,'00001',[[],[1],[-2]])
+    reject('inadmissible coupling','spin',spin5.channel,3,3,5,0)
+    reject('wrong spectrum for three-factor data','case',spin5.verify,
+           root/'spin11023.txt','12012',10**9)
+    reject('oversized certificate entry','integer matrix',spin5.triangle,
+           '[10000000001]',1)
+    with (root/'spin12012.txt').open(encoding='ascii') as src:
+        next(src)
+        first=json.loads(next(src))
+    first[0]=10**10
+    reject('corrupted three-factor pivot','pivot',spin5.mixed,
+           spin5.modes('12012'),iter([json.dumps(first)]),10**9)
+    reject('nonpositive symmetric product','pivot',spin5.positive,
+           [[5],[5,5]],'symmetric product')
     print('All mutation tests passed.')
 
 

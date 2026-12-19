@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 78 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 89 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -60,4 +60,8 @@ The auxiliary `bloch_forces` lemma proves a scalar fact about the three Bloch co
 
 ## Physical symmetries
 
-[Orbit](Q733/Orbit.lean) gives the matrix compression identity for two translates, the contradiction when the projected matrices span the identity on the projected space, the six-bit distance formula for the antipodal indicator and the central commutator argument using the homomorphism property of a perfect group. [Quartic](Q733/Quartic.lean) proves the two rearrangements of complex quadratic forms on tensor products, and the scalar signs and contradiction used with the certificates. The classification of lifts, the winding argument and the positive definiteness and rank calculations are not formalized.
+[Orbit](Q733/Orbit.lean) gives the matrix compression identity for two translates, the contradiction when the projected matrices span the identity on the projected space, the six-bit distance formula for the antipodal indicator and the central commutator argument using the homomorphism property of a perfect group. [Quartic](Q733/Quartic.lean) proves the two rearrangements of complex quadratic forms on tensor products, and the scalar signs and contradiction used with the certificates.
+
+[Winding](Q733/Winding.lean) proves the obstruction to extending a nonzero-frequency boundary loop through a nonvanishing homotopy to a constant. Its proof propagates a continuous logarithm on a compact parameter space. It also proves the two-row kernel implication at a zero of the determinant. The identification of the coordinate functions and the special unitary rotations is in the manuscript.
+
+[Signs](Q733/Signs.lean) proves the quadratic form error bound for entrywise perturbations, one elimination step with a rounded Schur complement, the row error estimate on a kernel and the three-factor mixed test given its Gram and sign hypotheses. It also proves the extension of real sign tests to complex vectors with real constraint matrices. The finite tables, their spin decomposition and the classification of the lifts use the paper and integer checkers.

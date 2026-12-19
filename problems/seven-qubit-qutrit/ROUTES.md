@@ -44,6 +44,14 @@ For thirteen triples a search for separating matrices led directly to certificat
 
 A different calculation concerns nonsolvable permutation groups. It considers possible lifts to joint permutations and local unitaries and uses independence of the error images. Character tests and a finite-field calculation rule out all the lifts. These calculations permit a different local correction for every permutation.
 
+## Five-cycles with two fixed sites
+
+A permutation of order five can rotate either of its fixed sites. Taking a suitable power removes the moving rotations up to a change of local frames. The two fixed rotations and the logical spectrum give 58 cases. The twelve vectors obtained by taking all fixed-pair coordinates of the three codewords must be independent. Six cases exceed the dimensions of the shift eigenspaces. Two-copy inequalities exclude another 48. Six use a coordinate choice justified by winding. With a repeated logical eigenvalue this can be applied to the determinant of a two-by-two matrix of coordinates.
+
+For the remaining four cases the calculation uses all the coordinates. In a basis adapted to collective rotations of the moving sites, detection supplies linear constraints on products of two amplitudes and one conjugate amplitude. An integer witness gives a nonpositive form on those vectors. Exchanging the last indices in its matrix gives the same polynomial on products of three amplitudes. On the symmetric cube the rearranged form is strictly positive. The proof uses the spin decomposition to keep both calculations small enough for direct integer checks.
+
+Cauchy's theorem now rules out factors of five and seven in the symmetry group order. This argument does not create a symmetry for an arbitrary subspace. In particular a group of order one meets the restriction.
+
 ## Reading a logical measurement
 
 The measurement question concerns the probabilities on *every* logical input. If a triple could measure a nontrivial logical projection, the two outcome subspaces would have unique reduced states. These would be spin reversals of one another and would fill complementary four-dimensional subspaces. Positive partial transpose on two cuts would reduce the difference of the effects to a tensor with only weight-three terms. The same reduction follows directly for a pure code.
