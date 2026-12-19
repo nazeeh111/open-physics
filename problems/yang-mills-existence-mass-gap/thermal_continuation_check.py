@@ -4,7 +4,7 @@ Only the Python standard library is needed. These finite identities do
 not establish any uniform estimates on Wilson measures.
 """
 from fractions import Fraction as Q
-from math import comb, ceil, exp, acos, cosh
+from math import asin, ceil, comb, cosh, exp
 
 
 def spin_seam():
@@ -86,8 +86,9 @@ def angular():
             assert h[i-1] >= h[i]
             tests += 1
         h = [Q(1)] + [(h[i-1]+h[i])/2 for i in range(1, len(h))]
-    for kappa in (.25, .1, .001, 1.e-6):
-        assert acos(kappa) - acos(4*kappa) >= 3*kappa
+    # Avoid subtracting two angles near pi/2 when kappa is small.
+    for kappa in (.25, .1, .001, 1.e-6, 2.0**-80):
+        assert asin(4*kappa) - asin(kappa) >= 3*kappa
     for v in range(0, 80):
         for eta in (1.e-4, .01, .08):
             assert (2*exp(4))**eta * exp(4*eta*v) <= 1+20*eta*cosh(v)
