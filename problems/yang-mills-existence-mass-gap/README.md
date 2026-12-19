@@ -203,6 +203,23 @@ This improves the earlier fixed-temperature bound. It still allows the positive 
 * [A single-length rotation estimate](paper/rotation-gap.pdf) and [three Wilson integrals](paper/wilson-cell.pdf) give a second approach. With the prescribed cell, smearing, extraction, charges and reconstruction, a smallness bound involving sixteen reflected insertions and two unmarked partition functions would yield $m>2^{-25}/h$ at one physical length $h$. The pressure correction is essential. All three integrals use the same original bare coupling and the marked integral uses the original field normalization. The number of links diverges as the cutoff is removed.
 * [The phase-count comparison](paper/pressure-phases.pdf) treats an excess logarithmic partition function in physical four-volume. Under the stated observation and entropy assumptions for $g$ distinguishable states its lower limit is at least $\log g$. Its explicit upper test is a margin above $\log g$. The conclusion about a particular vacuum requires matching on the same further extraction. [Magnetic flux](paper/magnetic-plateau.pdf) explains why counting only the first eigenvalue can be inappropriate for certain central quotients. The case of an exponentially small tail beyond the first levels is conditional.
 
+## Finite circumference and the momentum bound
+
+[Local commutation at finite circumference](paper/circumference.pdf) gives speed at most one along each coordinate of the spatial torus after removal of the cutoff. It assumes a short-period pressure bound, separated moments and convergence on separated configurations. The argument repeats one local slab on a long cylinder at the same bare coupling. Independent displacements in a trace of alternating kernels give analyticity of the single kernel in a limiting Schatten norm.
+
+At fixed spatial side $L$, every detected transition has $|p_a|\le e_i+e_j$ for each component of the true folded momentum difference in the limit. The energies are measured above the ground state. A common origin of momenta in each central sector gives a componentwise cone. On the cyclic space of the invariant ground state that origin is fixed. There is no assertion about absolute cutoff momentum labels in invisible sectors.
+
+For the original thermal cube write $\Delta=e_j-e_i$ and $p$ for one component of the momentum difference. Under the additional volume-uniform hypotheses, for every fixed $\epsilon>0$ and momentum bound $K$ growing at most polynomially with $L$, the positive transition measure satisfies
+
+$$
+\limsup_{h\downarrow0}\mu_{h,L}\{|p|\le K,\ \Delta\le |p|-\epsilon\}
+\le \exp(-L\epsilon/2+o(L)).
+$$
+
+Here $h$ is the mesh. The constant $1/2$ comes from testing halfway around the thermal circle. [The two diagonal continuations and an elliptic example](paper/thermal-cone.pdf) explain the limitation of using only two-point data. The example is a planar system with discrete spectra, outside the common Wilson construction.
+
+The open estimate is [Corollary 8.2, equation (8.7)](paper/circumference.pdf#page=24). For $0<p_0<p_1$ one needs a **strictly negative** exponential rate of the integral with weight $\exp(-\tau_h(\Delta-p))$ on $p_0<p<p_1$ as $L$ grows. Here $\tau_h$ tends to $L/2-w$ for a fixed word of width $w$. The proved upper rate is zero. With the stated phase identification and one strict rate $-\eta<0$ common to a total family, the lower threshold would be at least $\sqrt{2p_1\eta+\eta^2}$ in every supported phase. This would also exclude continuous positive spectrum accumulating at zero.
+
 ## The momentum band and the original correlation test
 
 The [time-slice test](paper/wall-prediction.pdf) makes this missing step concrete. Use its spatial transverse traceless stress derivative and conditional mark on one sufficiently fine, fixed block lattice of physical spacing $a$. Fix $0<p_0<p_1<\Lambda$ below the allowed energy cutoff with $a\Lambda<\pi$. The angular multiplier is $\chi_0(\theta)\exp(2n|\theta|)$, with $\chi_0$ positive on $a p_0<|\theta|<a p_1$ and zero off the closed band. Let $W_n$ be the norm obtained by prediction on the two separating Wilson slices. Let $D_n$ be the norm of the prediction on the entire block future. With the precise buffers, conditional projections and order of limits in Sections 3–6 of that paper, either $X_n=W_n$ or $X_n=D_n$ gives

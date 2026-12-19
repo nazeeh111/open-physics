@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 180 local Lean source files and 1634 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 182 local Lean source files and 1663 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -40,6 +40,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [CenterQuantum](CenterQuantum.lean) | 25 | Channel order, seam estimates, Gaussian determinants, entropy bounds and mode ratios. |
 | [CenterRoot](CenterRoot.lean) | 15 | Root counts, detected displacement, spinor and quotient arithmetic, spectral separation and the matrix example. |
 | [ChargedStars](ChargedStars.lean) | 8 | Velocity interpolation, mixed squares, real projection, commutator defect, path losses and summation of the charge budget. |
+| [Circumference](Circumference.lean) | 16 | Relative momentum exclusion from uniform exponential control, a single origin for all intervals in a sector, rounding, two-sided gap geometry, halfway weights and a counterexample for signed differences. |
 | [ColdBridges](ColdBridges.lean) | 10 | Bridge signs, signed comparison, cutoffs, pinned determinants and projected potential. |
 | [CommonObservations](CommonObservations.lean) | 10 | Signed covariance, endpoint cancellation, thermal comparison and scale errors. |
 | [CompactTransfer](CompactTransfer.lean) | 10 | Compression, slice costs, overlap and normalization, variances and oscillator estimates. |
@@ -158,6 +159,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [SurfaceEntropy](SurfaceEntropy.lean) | 3 | Conditioning, exchange and boundary terms for the entropy comparison. |
 | [SurfaceStatic](SurfaceStatic.lean) | 12 | Crossing stencils, parity, circle and heat estimates for thin surfaces. |
 | [TemporalGradients](TemporalGradients.lean) | 13 | Angular duality and incidence, one-step contraction, Gaussian equality and temporal comparisons. |
+| [ThermalCone](ThermalCone.lean) | 13 | Algebra of the aperture and rate, elliptic polynomial identities, saddle and support inequalities. |
 | [ThermalCrossing](ThermalCrossing.lean) | 3 | Square, Taylor and boundary estimates in thermal continuation. |
 | [ThermalNuclearity](ThermalNuclearity.lean) | 7 | Cancellation of the ground pressure, compression and geometric summation of singular values. |
 | [ThermalRectangles](ThermalRectangles.lean) | 9 | Flavor multiplicities, determinant factors, Clifford identity, positive-time and contact terms, shell counts. |

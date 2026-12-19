@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 211 standalone AMS articles, 3848 rendered pages, 661 finite control programs, and 1634 local axiom reports across 180 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 213 standalone AMS articles, 3898 rendered pages, 663 finite control programs, and 1663 local axiom reports across 182 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -148,3 +148,11 @@ The [null translation paper](../paper/null-primitive.tex) gives a conditional im
 The [energy window proof](../paper/sector-entropy.tex) fixes a physical density and an accuracy, then chooses a total energy width independent of spatial volume. The mesh is removed at each period before taking the spatial limit. The operation parameter varies in the same periodic system with the same bare coupling. The thermal matching hypotheses include a common sector decomposition by relative momentum, spatial lifts, derivative control and the selected local tests. The proof handles selection without dividing by a single-phase probability. The required low-density upper count remains unproved.
 
 The [finite checks](../sector_entropy_check.py) test three noncommuting matrix columns with a two-cell entangled input, all 450 listed polynomial identities of the resolvent calculation, 2368 conditional type classes and two sector comparisons. They also include 25 floating-point midpoint quadratures. The [Lean statements](../lean/SectorEntropy.lean) include the scalar complex kernel identity and finite bounds on concentration, summation and measurement. They do not verify the analytic continuation, spectral extraction or Wilson matching assumptions.
+
+## Finite circumference
+
+The two 19 December additions use a common periodic Wilson measure for the lattice assertions. The planar sharpness example in the first paper has a different scope. The repetition argument in the second uses joint higher correlations and varying rectangles at fixed bare data. The estimate on a signed transition uses the positive weights of the two endpoints. Neither preprint proves a strict physical rate above the light cone.
+
+The thermal-cone check compares a double Fourier integral with a residue calculation at 25 sampled frequencies, checks 2,592 continuation inequalities and tests a polynomial identity in rational arithmetic. The circumference check includes independent Fourier arguments in an alternating trace, 700 matrix comparisons, 1,004 irregular configurations, 490 folded momentum pairs, 2,307 finite common origins and 1,296 signed-energy events. The three-run test refutes a proposed uniform gain in one reflection iteration. These are finite controls. The local Lean files add 29 axiom reports. They include the deduction of a relative bound from uniform exponential control and the common-origin result for an arbitrary nonempty system of real intervals. The analytic trace estimate itself is on paper.
+
+The corrected energy-density paper has a new bibliographic citation and regenerated source archive and PDF. Previous review links refer to their pinned versions. The proofs and physical assumptions of that paper are unchanged.
