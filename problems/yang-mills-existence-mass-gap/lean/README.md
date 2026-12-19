@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 193 local Lean source files and 1861 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 194 local Lean source files and 1899 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -92,6 +92,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [LongWide](LongWide.lean) | 4 | Capped length, uniform tail, covering and average for arbitrary short-direction periods. |
 | [MagneticFloor](MagneticFloor.lean) | 3 | Counting and inversion inequalities for a magnetic lower bound. |
 | [MagneticPlateau](MagneticPlateau.lean) | 10 | Finite moment cancellation, stability and bounds for the cluster of low transfer levels. |
+| [MeasuredHeat](MeasuredHeat.lean) | 38 | Full finite-matrix differential inequality in Sağlam’s Conjecture 6.1 at positive time and positive measurement. Includes the matrix exponential, entropy calculation, slope bound, nonnegative profiles and actual logarithmic derivatives. |
 | [MomentumWindows](MomentumWindows.lean) | 9 | Chord errors, polynomial signs, interval costs and the exponents for the spectral count. |
 | [MovingFront](MovingFront.lean) | 9 | Translation identities, temporal interpolation, clamped differences and growth estimates. |
 | [NestedEffects](NestedEffects.lean) | 6 | Energy blocks, shrinking cuts, nested thresholds, detector contradiction and the fifth power weight. |

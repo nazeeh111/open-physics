@@ -282,6 +282,17 @@ Here $h$ is the mesh. The constant $1/2$ comes from testing halfway around the t
 
 The open estimate is [Corollary 8.2, equation (8.7)](paper/circumference.pdf#page=24). For $0<p_0<p_1$ one needs a **strictly negative** exponential rate of the integral with weight $\exp(-\tau_h(\Delta-p))$ on $p_0<p<p_1$ as $L$ grows. Here $\tau_h$ tends to $L/2-w$ for a fixed word of width $w$. The proved upper rate is zero. With the stated phase identification and one strict rate $-\eta<0$ common to a total family, the lower threshold would be at least $\sqrt{2p_1\eta+\eta^2}$ in every supported phase. This would also exclude continuous positive spectrum accumulating at zero.
 
+## A sharp bound on measured heat
+
+For a self-adjoint positivity preserving contraction semigroup $T_t$ and nonnegative unit vectors let $m(t)=\langle v,T_tu\rangle$. Either $m$ vanishes on the open positive ray or it is everywhere positive there. In the latter case [A sharp differential inequality for measured heat](paper/measured-heat.pdf) proves
+
+$$
+ t^2(\log m)''(t)+t(\log m)'(t)\ge\log m(t),
+ \qquad t^2(\log m)''(t)\ge2\log m(t).
+$$
+
+The second bound answers [Sağlam’s Conjecture 6.1](https://arxiv.org/pdf/1808.06717#page=21) on its logarithmic domain. The factor two is optimal already on finite stochastic cycles. The finite-matrix statement [in Lean](lean/MeasuredHeat.lean) uses the matrix exponential and differentiates its measurement. The paper also proves a concentration estimate for moving a cut inside a cyclic product. Such a bound on time derivatives is compatible with arbitrarily low positive energies. A separate infrared estimate is needed for a Yang–Mills gap.
+
 ## The momentum band and the original correlation test
 
 The [time-slice test](paper/wall-prediction.pdf) makes this missing step concrete. Use its spatial transverse traceless stress derivative and conditional mark on one sufficiently fine, fixed block lattice of physical spacing $a$. Fix $0<p_0<p_1<\Lambda$ below the allowed energy cutoff with $a\Lambda<\pi$. The angular multiplier is $\chi_0(\theta)\exp(2n|\theta|)$, with $\chi_0$ positive on $a p_0<|\theta|<a p_1$ and zero off the closed band. Let $W_n$ be the norm obtained by prediction on the two separating Wilson slices. Let $D_n$ be the norm of the prediction on the entire block future. With the precise buffers, conditional projections and order of limits in Sections 3–6 of that paper, either $X_n=W_n$ or $X_n=D_n$ gives

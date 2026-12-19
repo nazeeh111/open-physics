@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 224 standalone AMS articles, 4130 rendered pages, 676 finite control programs, and 1861 local axiom reports across 193 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 225 standalone AMS articles, 4142 rendered pages, 677 finite control programs, and 1899 local axiom reports across 194 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -184,3 +184,9 @@ The revision to Section 5 of the [relative comparison](../paper/relative-thermal
 The physical identification requires the same mixed pairs, reflection space and phase. Replacing the whole tested space by an auxiliary space with unobserved slow vectors could invalidate the gapped direction. The prediction test needs a uniform localization estimate across the retained levels. The heat-bath obstruction is for a finite marginal of the selected retained grid, with both exteriors integrated out. The proof uses the physical assumptions to infer low update frequencies in the gapless alternative.
 
 The 51 Lean reports cover parts of the three proofs, including the comparison of two time delays, the treatment of positive weights and the cancellation in the resolvent estimate. Finite controls include 36,627 seam tests, 7,488 determinant increments, 256 critical observation masks, 480 mixed Haar terms and 192 resolvents. [Independent shell checks](reviews/physical-shells-return.md) and `shell_review_check.py` give a further polarization and subspace test. The critical example in the boundary paper is a separate model.
+
+## A logarithmic derivative estimate for measured heat
+
+[The finite-matrix theorem](../lean/MeasuredHeat.lean) proves the continuous-time inequality in [Conjecture 6.1](https://arxiv.org/pdf/1808.06717#page=21) at a positive measurement for a real symmetric substochastic matrix, nonnegative profiles of norm at most one and positive time. The file uses the exponential of a continuous linear map and ordinary derivatives. It has 38 printed axiom reports. The support test at zero, general semigroups, optimality, the second proof, cyclic conditioning and the return to the actual mesh are on paper. The logarithm is undefined for an identically zero measurement.
+
+The independent control `measured_heat_check.py` uses rational Poisson and logarithm enclosures on 102 measurements with 12 additional disconnected cases. It verifies 96 exact moment identities and checks all 1,530 nonempty events in six cyclic laws numerically. The tilted Fourier quadrature is numerical evidence only. The concentration bound for a moving cut is uniform after normalization by a short heat trace. Mesh comparison errors are taken at fixed physical period.
