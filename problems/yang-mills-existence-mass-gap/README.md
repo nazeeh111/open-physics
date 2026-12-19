@@ -201,6 +201,24 @@ $$
 
 The integrand may have either sign. Under the one-scale pressure hypothesis, Proposition 2.5 gives a sufficient upper bound using a weighted integral with one $n$ for each mesh and time window. It preserves the actual extracted couplings, including sparse meshes. The comparison with the selected phase is still needed. The [rectangular examples](paper/thermal-rectangles.pdf) show that even a uniform error of order $h^4$ per lattice site, with $h$ the mesh, can lose a massless contribution at fixed physical volume. Their dynamics are those of free fermions.
 
+## Pressure bounds and what they leave open
+
+[Local contractions and the low-temperature pressure of Wilson transfers](paper/axial-thermal.pdf) improves the power of the thermal upper bound under the single short-cube pressure comparison in that paper. It applies to isotropic meshes with $L/h$ divisible by four. In a fixed physical length unit,
+
+$$
+\Phi(t)=O(t^{-1/24}).
+$$
+
+The entropy per spatial volume satisfies the same bound. The upper logarithmic count per volume up to energy density $e$ is $O(e^{1/25})$. This argument allows arbitrary contractions on short arcs. Compensating phases on a finite union of spatial slabs preserve the unshifted trace of every energy level. They leave undetermined the absolute cutoff momentum origin on unobserved sectors. The proof does not assume the exterior test used in [the earlier comparison](paper/relative-thermal.pdf).
+
+[Local spectral factors](paper/outer-cells.pdf) give a lower test under explicit phase and locality hypotheses. For a local operation of squared signal at least $\exp(-A)$ in the band $[s/2,s)$ the preparation time can be taken proportional to $A/s$. With the stated charge, thermal and selected-phase matching inputs, a zero threshold that supplies polynomial signals at every small $s$ forces
+
+$$
+\phi_{\rm all}(t)\ \ge\ \frac{c}{t^3(\log(t/t_*))^3}
+$$
+
+for all sufficiently large $t$. The additional relative momentum assumptions permit the same conclusion at zero spatial momentum. This is a lower limit in the same regulator order, with the cell size fixed first. The proved upper rate leaves room for this lower rate. To obtain a physical gap on this route one still needs an incompatible upper estimate for the very same trajectory.
+
 ## A quantitative upper bound on the thermal trace
 
 Write $p(t,L)=(t L P^2)^{-1}\log Z(t,L,P,P)$ for the unshifted pressure. Suppose that on the original sequence of couplings the difference $p(u,u)-p(P,P)$ is bounded above uniformly for one choice of grid length $u$ in a fixed compact subset of $(0,\infty)$. This is an assumption on the Wilson systems. The [short-period result](paper/periodic-pressure.pdf) gives it under the block and density estimates specified there.

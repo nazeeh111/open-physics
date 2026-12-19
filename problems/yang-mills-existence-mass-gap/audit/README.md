@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 219 standalone AMS articles, 4003 rendered pages, 670 finite control programs, and 1775 local axiom reports across 188 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 221 standalone AMS articles, 4052 rendered pages, 672 finite control programs, and 1810 local axiom reports across 190 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -170,3 +170,11 @@ The spatial and null tests use local charges in a specified relativistic theory.
 The controls include 1,050 timelike and 42 null projection tests, 4,997 scale comparisons, 768 rational cone and shell checks, 84 positive compact measure checks, 672 tilted moment ratios and seven finite-dimensional ground-state systems. They mix exact arithmetic with explicitly limited numerical tests. The four Lean files add 79 axiom reports. They cover finite steps in the proofs. Continuum identification, asymptotic estimates and the use of charge laws still require mathematical review.
 
 The [independent preparation reading](reviews/rare-cells-return.md) records the draft hash and the sections covered. The [shifted trace review](reviews/shifted-comparison-return.md) and the additional program `shift_review_check.py` test the previous two papers. In particular the latter computes an example in which the real quadratic form at nonzero shift exceeds its zero-shift value away from the tuning temperature.
+
+## Local factors and the improved heat-trace power
+
+The new 1/24 upper power requires one pressure comparison at a shorter positive side. The time and momentum conclusions concern the original heat trace after choosing origins within central summands. Arbitrary absolute momentum labels are not bounded. The spectral-factor paper assumes local operations and estimates on the selected phase. It controls the preparation state after conditioning. Neither paper proves an exclusion of spectral accumulation at zero.
+
+The local-factor control checks 216 noncommuting Laurent paths, 120 probability identities and 47 Hamming bounds exactly, with 12 additional numerical derivative comparisons. The axial control checks 69,192 pair spacings, 504 placements, Fourier cycles, the endpoint inequalities and joint slab contractions. The modules add 35 Lean reports. These cover finite steps, including factor order and the derivative of a right symbol. Spectral factorization, operator limits and the analytic continuation are on paper.
+
+The revision to Section 5 of the [relative comparison](../paper/relative-thermal.pdf) uses heat times at least two in its chosen unit. The [earlier draft](https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/2349d668293a232c63da2eb60e19e466836fa0dc/paper/relative-thermal.tex) stated an extraction for all positive times at fixed volume. For a specified short length the onset in volume can depend on that length. The corrected argument bounds the needed tails using time one. Both arguments in the shifted profile are now explicitly on the mesh. The conclusions are unchanged.

@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 188 local Lean source files and 1775 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 190 local Lean source files and 1810 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -22,6 +22,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [AngularDefect](AngularDefect.lean) | 7 | Tensor-index algebra, Abel summation and implications between scalar norm bounds. |
 | [AngularPressure](AngularPressure.lean) | 10 | Frame area, radial weight, change of kernels, arcsine sign, first mode, Bernstein sign test, integer power and final contradiction. Subdivision is checked separately. |
 | [AxialLifts](AxialLifts.lean) | 5 | Twisted transfer, correction, adjoint and quotient-kernel identities. |
+| [AxialThermal](AxialThermal.lean) | 17 | Finite displacement and geometric bounds, removal of long heat pads, relative labels, local weights, volume factors and the exchange calculation. |
 | [BallInformation](BallInformation.lean) | 15 | Curl and radial energy identities, entropy powers, gamma moments and uniform loss on shrinking spectral intervals. |
 | [BianchiWinding](BianchiWinding.lean) | 6 | Cube matrices and injectivity implications, propagation of the twist cost and degree counts. |
 | [BoundaryRanks](BoundaryRanks.lean) | 17 | Null coefficients, entry estimates, complex rank obstruction, polynomial dimensions, projected Gram bound, sign contrast and density loss. |
@@ -100,6 +101,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [NullPrimitive](NullPrimitive.lean) | 17 | Scalar charge estimates, filter identities, three radii, shifted integrals and point and amplification lower bounds. |
 | [OneColumn](OneColumn.lean) | 11 | Spin-two normalization, resolvent and difference identities, heat convexity and the threshold margin. |
 | [OrbitHeat](OrbitHeat.lean) | 7 | Gauge products, variance floor, entropy bookkeeping, the final power and projection loss. |
+| [OuterCells](OuterCells.lean) | 18 | Noncommutative factor and commutator identities, inverse and normalized preparation rules, a finite floor estimate, sign decoding, band margins and thermal scaling. |
 | [OverlappingStrips](OverlappingStrips.lean) | 5 | Complementary intervals, entropy remainders, occupancy and sweep bounds. |
 | [PairedMomenta](PairedMomenta.lean) | 17 | Allocation of transfer lengths, cutoff errors, reflection, signed averages, tuple volume and spectral margins. |
 | [PairedWalls](PairedWalls.lean) | 12 | Conditional square identities, the tridiagonal precision, the Perron ratio and the endpoint correction. |
