@@ -198,6 +198,18 @@ Here $t$ is inverse temperature in a fixed physical unit. In particular $P^{-3}\
 
 This improves the earlier fixed-temperature bound. It still allows the positive $t^{-3}$ term of a massless gas. The [cylinder result](paper/cylinder-cooling.pdf) gives $O(t^{-1})$ under additional thermal Ward and response hypotheses. The gap test above requires a further improvement and a match to a selected physical theory. The [zero-mode calculation](paper/wilson-zero-modes.pdf) explains why an asymptotic at fixed spatial lattice size cannot be used on growing physical boxes without a new uniform estimate.
 
+## Arbitrary real displacements
+
+The [finite cover estimate](paper/shifted-covers.pdf) removes the divisibility restriction between a spatial shift and the box side. The finite inequality holds at the original Wilson coupling. Allowing all mesh approximations, put $B=\|\mathbf v\|_\infty$ for the largest absolute shift component. With the short-cube bounds of that paper the upper shifted trace density satisfies
+
+$$
+\Psi(t,\mathbf v)\le \min\{\Phi(t),(t/B)\Phi(B)\}\qquad(B>0).
+$$
+
+For $B>t$ this costs a strict fraction of a positive unshifted density. Under an additional positive lower density at $t$, the largest probability of any **total thermal momentum** is at most $(6t/L)^3+o(L^{-3})$ in the successive limits. The estimate admits escape to arbitrarily large momentum.
+
+The [relative momentum estimate](paper/relative-thermal.pdf) uses contractions outside one fixed-width slab. It asks that below one positive energy density they cannot detect a momentum difference exceeding the sum of the two energies by a prescribed subextensive error and a positive margin. Under this additional test and the short-period bound, the heat trace profile satisfies $\Phi(t)=O(t^{-1/24})$. A radial upper comparison gives $O(t^{-2/9})$ under the same test. The exterior condition concerns a larger family than the local words in the finite-circumference result. Both powers are compatible with a massless gas.
+
 ## Tests using bounded physical periods
 
 * [A single-length rotation estimate](paper/rotation-gap.pdf) and [three Wilson integrals](paper/wilson-cell.pdf) give a second approach. With the prescribed cell, smearing, extraction, charges and reconstruction, a smallness bound involving sixteen reflected insertions and two unmarked partition functions would yield $m>2^{-25}/h$ at one physical length $h$. The pressure correction is essential. All three integrals use the same original bare coupling and the marked integral uses the original field normalization. The number of links diverges as the cutoff is removed.

@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 213 standalone AMS articles, 3898 rendered pages, 663 finite control programs, and 1663 local axiom reports across 182 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 215 standalone AMS articles, 3929 rendered pages, 665 finite control programs, and 1696 local axiom reports across 184 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -156,3 +156,9 @@ The two 19 December additions use a common periodic Wilson measure for the latti
 The thermal-cone check compares a double Fourier integral with a residue calculation at 25 sampled frequencies, checks 2,592 continuation inequalities and tests a polynomial identity in rational arithmetic. The circumference check includes independent Fourier arguments in an alternating trace, 700 matrix comparisons, 1,004 irregular configurations, 490 folded momentum pairs, 2,307 finite common origins and 1,296 signed-energy events. The three-run test refutes a proposed uniform gain in one reflection iteration. These are finite controls. The local Lean files add 29 axiom reports. They include the deduction of a relative bound from uniform exponential control and the common-origin result for an arbitrary nonempty system of real intervals. The analytic trace estimate itself is on paper.
 
 The corrected energy-density paper has a new bibliographic citation and regenerated source archive and PDF. Previous review links refer to their pinned versions. The proofs and physical assumptions of that paper are unchanged.
+
+## Unrestricted mesh shifts and one exterior test
+
+The arbitrary-shift inequality holds at the regulator. The passage to physical units uses short-period pressure bounds and keeps volume fixed through cutoff removal. Positive lower trace density at a fixed temperature is additional in the largest-atom theorem. Its Fourier conclusion only concerns vague limits. The slab paper needs a relative spectral estimate for arbitrary exterior contractions and, for the stronger rate, an additional radial pressure inequality. Neither argument gives a strict improvement in a positive physical momentum band.
+
+The integer check multiplies mixed tensors for unequal index spaces in 12 cases, enumerates every link in two small periodic sign-group models, compares four covers after an axis exchange and verifies four strict pressure inequalities before taking logarithms. The latter tests have transverse periods of one mesh step. The 64 finite atom tests use a discrete product distribution. The slab check uses 1,024 exchange and 256 radial intervals, 16 noncommuting overlap examples and 48 finite spin systems. Together the Lean files add 33 axiom reports, including a finite Gram-matrix inequality on arbitrary finite sets. They do not formalize Wilson reconstruction or the analytic pressure argument.

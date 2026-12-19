@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 182 local Lean source files and 1663 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 184 local Lean source files and 1696 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -123,6 +123,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [RankOneTransfer](RankOneTransfer.lean) | 8 | Rank reduction, completion of the observations, curvature and scalar transmission margins. |
 | [RankPressure](RankPressure.lean) | 4 | Cooling, polynomial comparison and the contribution of the top levels. |
 | [RectangleDensity](RectangleDensity.lean) | 12 | Exchange, derivatives, log mixtures, ball bounds and mixing costs. |
+| [RelativeThermal](RelativeThermal.lean) | 17 | Scalar inequalities for compression and the Gram pairing, normalization, the analytic curve and bounds used for the rational integral tests. |
 | [RelativeTrace](RelativeTrace.lean) | 4 | Concavity, finite-scale absorption and propagation of two flux errors. |
 | [RepeatedBridges](RepeatedBridges.lean) | 6 | Cost of the repeated extension, information inequalities, alternating copies and estimates for two boundaries under the stated inputs. |
 | [ReplicaBridges](ReplicaBridges.lean) | 17 | Replica rotations, shell, gauge and tail estimates and cross-ratio comparisons. |
@@ -140,6 +141,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [ShearCusp](ShearCusp.lean) | 8 | Differentiation of the slit bound, monotonicity, explicit loss, contact inequality and comparison excluding a positive density. |
 | [ShearFlux](ShearFlux.lean) | 9 | Four-dimensional component identities for the curl and translation flux at the level of finite jets. |
 | [ShellTransmission](ShellTransmission.lean) | 6 | Scalar shell estimates and the limit of logarithmic transmission losses under the stated comparisons. |
+| [ShiftedCovers](ShiftedCovers.lean) | 16 | Passage from one spectral moment to higher powers, the cover and volume algebra, cancellation of the bulk pressure and a finite Gram bound for testing one momentum. |
 | [ShiftedSpectra](ShiftedSpectra.lean) | 9 | The tube and time margins, cusp coefficient, cutoff and grid arithmetic. |
 | [SliceLocality](SliceLocality.lean) | 4 | Finite mixture comparisons, their moment weights and obstruction to an unnormalized plateau approximation. |
 | [SliceRevelation](SliceRevelation.lean) | 10 | Erasure increments, contraction on chains, reference comparison and cubic scaling. |
