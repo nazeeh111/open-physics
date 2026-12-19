@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 311 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 349 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -171,3 +171,9 @@ The [paper](../paper/cyclic.pdf) supplies the block folding, placement of the ph
 [Trines](Cloning/Trines.lean) checks scalar consequences of (23), the unique third direction, cancellation of contributions of opposite signs, the identity for three rectangular blocks and commutation of projections from an idempotent compression. The channel conversion, the hypotheses of the abstract compression theorem, simultaneous block reduction, pairing, physical reconstruction, referee marginal classification and unequal-weight example are proved in the [manuscript](../paper/trines.pdf). The formal checks do not prove an unrestricted cubic bound.
 
 [CubicMajorant](Cloning/CubicMajorant.lean) proves the three-node quadrature identities and positivity, the explicit rational margin and the obstruction at every allowed threshold through $0.5748311$. It assumes domination only at three numbers. The [exact insertion check](../checks/cubic_majorant.py) computes the moments from physical matrices. The argument that the nodes are spectral values and the comparison with the true inverse are in [Section 8](../paper/trines.pdf#page=17).
+
+## Two labels in the four-projection formulation
+
+[TwoBlocks](Cloning/TwoBlocks.lean) checks identities for matrices in arbitrary finite dimensions. These include the symmetric dilation of rectangular records, products within and across the two groups in the reverse construction, trace identities, the two row sums and the transpose exchange. The choice of sign involutions on the two lists, the full norm reduction and the connection to channels are in [Section 2](../paper/twolabels.pdf#page=5).
+
+[TwoLabels](Cloning/TwoLabels.lean) proves the interpolation from three scalar bounds, the threshold move from 5.192 to 5.191, the weighted gap under the stated norm estimates, the exact cross-term cancellation and two outside-mass comparisons. The hypothesis of `twoTests` supplies the two inequalities after compression. The two-projection argument is on paper. The 283 positive matrices are verified by [exact elimination](../checks/transverse.py) and an [independent check](../checks/transverse_cross.py). This part of the formalization is conditional on those estimates.

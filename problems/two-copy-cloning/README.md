@@ -1,6 +1,6 @@
 # Two copies of the quantum cloning game
 
-**Status on 17 December 2026. Partial progress.** The exact unrestricted value remains open. Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. An exact integer certificate gives
+**Status on 19 December 2026. Partial progress.** The exact unrestricted value remains open. Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. An exact integer certificate gives
 
 ```math
 \frac{\tau}{16}\;\le\;\omega_2\;\le\;
@@ -20,6 +20,7 @@ The endpoints are $0.57481515620563046788\ldots$ and $0.57489928377539935303\ldo
 - **[A three-row inequality and weighted two-copy quantum cloning](paper/cyclic.pdf)** gives the exact score with a common binary readout on both players when $00,11$ each have probability $p$ and $01,10$ each have probability $1/2-p$. The interval starts at $p(39/100)=0.24793675\ldots$ and ends at $1/2$. The readout is a measurement that can recover the inserted bit in either mixed question on the occupied inputs. [Liuning Peng](https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf) already proved the uniform case with a readout on just one side. At uniform questions the new estimate uses both error masses, with coefficient $21\,000\,000$ on their sum. It gives no general sign when both errors are positive. [LaTeX](paper/cyclic.tex) · [Source archive](paper/arxiv/cyclic.tar.gz) · [Integer polynomials](checks/cyclic.json.gz) · [First check](checks/cyclic.py) · [Second check](checks/cyclic_cross.py) · [Perturbations](checks/test_cyclic.py) · [Physical scores](checks/cyclic_game.py) · [Lean steps](lean/Cloning/Cyclic.lean)
 
 - **[Matching and compression in the two-copy quantum cloning game](paper/matching.pdf)** determines three sharp thresholds for the [equivalent four-setting test](paper/schmidt.pdf) when one player fixes the position part of the label. With the sign condition the threshold in probability units is $0.5741272645\ldots$. Without it the threshold is $0.5749677418\ldots$, strictly above the unrestricted upper bound. The paper proves Bell pair extraction in this class, necessary variation for both players in general and a sharp operator inequality under two compression hypotheses. [LaTeX](paper/matching.tex) · [Source archive](paper/arxiv/matching.tar.gz) · [One fixed position](checks/one_position.py) · [Independent table check](checks/one_position_cross.py) · [Lean steps](lean/Cloning/OnePosition.lean)
+- **[Two labels and a matrix inequality for two-copy quantum cloning](paper/twolabels.pdf)** gives the exact uniform score $\tau/16$ in Peng’s four-projection formulation when each mixed projection uses at most two labels. For pairs with different directions it gives the strict upper bound $9191/16000$. Theorem 2.1 reformulates the unrestricted comparison and Theorem 4.1 bounds the loss of the estimate when extra labels occur. [LaTeX](paper/twolabels.tex) · [Source archive](paper/arxiv/twolabels.tar.gz) · [Integer witnesses](checks/transverse.json) · [Exact check](checks/transverse.py) · [Second check](checks/transverse_cross.py)
 - **[A uniform neighborhood for orthogonal records in two-copy quantum cloning](paper/neighborhood.pdf)** proves a sharp local bound in [Liuning Peng’s equivalent measurement problem](https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1#file-note07-md). The cubic score is an upper bound within $10^{-6}$ of six reference projections on one side and is attained at the center. The opposite player and both auxiliary dimensions are unrestricted. [Section 5](paper/neighborhood.pdf#page=11) gives an exact semidefinite test for any fixed measurement pair and bounds the loss on both sides near the center. [LaTeX](paper/neighborhood.tex) · [Source archive](paper/arxiv/neighborhood.tar.gz) · [Integer check](checks/neighborhood.py) · [Independent calculation](checks/neighborhood_cross.py) · [Lean steps](lean/Cloning/Neighborhood.lean)
 - **[Rechecking the endpoints in two-copy quantum cloning](paper/retest.pdf)** proves a sharp bound when the accepted endpoint vectors incur no loss on the second steps of four additional tests. It gives a quantitative comparison in both directions with single failures near equality. [LaTeX](paper/retest.tex) · [Source archive](paper/arxiv/retest.tar.gz) · [Complex checks](checks/retest.py) · [Exact derivative](checks/endpoint_slope.py) · [Lean steps](lean/Cloning/Retest.lean)
 - **[Private records near equality in two-copy quantum cloning](paper/records.pdf)** deduces common records on the two private registers from the single-failure mass and the distance to the cubic quotient. It gives an exact criterion for applying functions of the log Schmidt coefficients privately. [LaTeX](paper/records.tex) · [Source archive](paper/arxiv/records.tar.gz) · [Checks](checks/records.py) · [Lean steps](lean/Cloning/Records.lean)
@@ -156,6 +157,10 @@ python3 -IB checks/trine_frames.py
 python3 -IB checks/cubic_majorant.py
 python3 -IB checks/neighborhood.py
 python3 -IB checks/neighborhood_cross.py
+python3 -IB checks/transverse.py
+python3 -IB checks/transverse_cross.py
+python3 -IB checks/test_transverse.py
+python3 -IB checks/twoblock_test.py
 python3 -IB checks/matching.py
 python3 -IB checks/matching_cross.py
 python3 -IB checks/matching_arrays.py
@@ -201,7 +206,7 @@ The [channel test](checks/channels.py) compares every output entry on a mixed st
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 

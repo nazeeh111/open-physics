@@ -429,3 +429,81 @@ theorem certifiedAnalyticInterval :
 #print axioms Cloning.CubicMajorant.strict
 #print axioms Cloning.CubicMajorant.obstruction
 #print axioms Cloning.CubicMajorant.trueSwap
+
+/- Two-label records. The hypotheses below separate the interval arithmetic
+from the two integer matrix tests in the manuscript. -/
+example {N r G t : ℝ} (hn : 0 ≤ N) (hg : G ≤ 2*N)
+    (h0 : N/25 ≤ Cloning.TwoLabels.value N r G 0)
+    (h1 : 16/1000*N ≤ Cloning.TwoLabels.value N r G (27/100))
+    (h2 : 3/2500*N ≤ Cloning.TwoLabels.value N r G (39/100))
+    (ht : 0 ≤ t) (hu : t ≤ 39/100) :
+    3/2500*N ≤ N - 2*t*r - (2-t-t^2)/4*G :=
+  Cloning.TwoLabels.interval hn hg h0 h1 h2 ht hu
+
+example {N r G : ℝ} (hr : 2*r ≤ N) (hg : G ≤ 2*N)
+    (cut : N/2500 ≤ N - 2*(250/649)*r - 125000/(649*524)*G) :
+    0 ≤ (5191/1000)*N - 4*r - 8/(5191/1000-1)*G :=
+  Cloning.TwoLabels.transverse hr hg cut
+
+example {Q B : ℝ} (hb : 0 < B)
+    (h : 0 ≤ (4+5191/1000)*B/4 - 4*Q) :
+    Q/B ≤ 9191 / 16000 := Cloning.TwoLabels.transverseScore hb h
+
+section
+open Matrix Cloning.TwoBlocks
+
+example {I J : Type*} [Fintype I] [Fintype J] (X Y : Matrix I J ℝ)
+    (h : X * Yᵀ = 0) (k : Xᵀ * Y = 0) :
+    fromBlocks 0 X Xᵀ 0 * fromBlocks 0 Y Yᵀ 0 = 0 :=
+  liftOrthogonal X Y h k
+
+example {I : Type*} [Fintype I] [DecidableEq I] (X U : Matrix I I ℝ)
+    (hx : Xᵀ = X) (hu : U*Uᵀ = 1) :
+    (dbl X (Uᵀ*X*U) + off (X*U) (X*U)ᵀ) *
+      (dbl X (Uᵀ*X*U) - off (X*U) (X*U)ᵀ) = 0 :=
+  reverseOne X U hx hu
+
+example {I J : Type*} [Fintype I] (F b c : Matrix J I ℝ) :
+    dbl F F * (off c b)ᵀ - (dbl F F * (off b c)ᵀ)ᵀ =
+      off (F*bᵀ - (F*bᵀ)ᵀ) (F*cᵀ - (F*cᵀ)ᵀ) := exchange F b c
+
+end
+
+#print axioms Cloning.TwoLabels.twoTests
+#print axioms Cloning.TwoLabels.arc
+#print axioms Cloning.TwoLabels.quartic
+#print axioms Cloning.TwoLabels.chord
+#print axioms Cloning.TwoLabels.interval
+#print axioms Cloning.TwoLabels.transverse
+#print axioms Cloning.TwoLabels.transverseScore
+#print axioms Cloning.TwoLabels.transverseOutside
+#print axioms Cloning.TwoLabels.alignedOutside
+#print axioms Cloning.TwoLabels.weightedGap
+#print axioms Cloning.TwoLabels.cancel
+#print axioms Cloning.TwoLabels.crossBound
+#print axioms Cloning.TwoBlocks.offTranspose
+#print axioms Cloning.TwoBlocks.dblTranspose
+#print axioms Cloning.TwoBlocks.dblAdd
+#print axioms Cloning.TwoBlocks.offAdd
+#print axioms Cloning.TwoBlocks.dd
+#print axioms Cloning.TwoBlocks.doMul
+#print axioms Cloning.TwoBlocks.od
+#print axioms Cloning.TwoBlocks.oo
+#print axioms Cloning.TwoBlocks.liftSymm
+#print axioms Cloning.TwoBlocks.liftOrthogonal
+#print axioms Cloning.TwoBlocks.dblTrace
+#print axioms Cloning.TwoBlocks.liftTrace
+#print axioms Cloning.TwoBlocks.forward
+#print axioms Cloning.TwoBlocks.forwardOverlap
+#print axioms Cloning.TwoBlocks.reverseOverlap
+#print axioms Cloning.TwoBlocks.reverseSquares
+#print axioms Cloning.TwoBlocks.reverseSeparate
+#print axioms Cloning.TwoBlocks.reverseOne
+#print axioms Cloning.TwoBlocks.reverseTwo
+#print axioms Cloning.TwoBlocks.exchange
+#print axioms Cloning.TwoBlocks.same
+#print axioms Cloning.TwoBlocks.offSq
+#print axioms Cloning.TwoBlocks.dblSq
+#print axioms Cloning.TwoBlocks.pairedRows
+#print axioms Cloning.TwoBlocks.fullRows
+#print axioms Cloning.TwoBlocks.forwardRows

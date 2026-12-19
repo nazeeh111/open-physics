@@ -37,3 +37,5 @@ import Cloning.Diagonal
 import Cloning.Agreement
 import Cloning.Trines
 import Cloning.CubicMajorant
+import Cloning.TwoLabels
+import Cloning.TwoBlocks
