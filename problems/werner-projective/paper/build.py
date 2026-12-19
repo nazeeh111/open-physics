@@ -118,7 +118,7 @@ def main():
         "--match", action="store_true", help="require the same PDF bytes"
     )
     ap.add_argument(
-        "--paper", choices=("werner", "five", "transport", "weight", "rank", "symmetry", "cubic"), default="werner"
+        "--paper", choices=("werner", "five", "transport", "weight", "rank", "symmetry", "cubic", "sectoral"), default="werner"
     )
     args = ap.parse_args()
     source = HERE / (args.paper + ".tex")
