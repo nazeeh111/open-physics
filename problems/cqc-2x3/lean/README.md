@@ -10,6 +10,8 @@ For the paired variance estimate, the bias threshold and parts of the uniform es
 
 For the Jordan product estimate and scalar lemmas near two fair readouts, see [the formal coverage of that result](Central.md).
 
+For the real scalar bound, mixed moment integral and reduction to the vertices, see [the mixed moments paper’s formal coverage](Moments.md).
+
 ## Reproduction
 
 Use Lean 4.19.0 with the checked-in manifest. It pins mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b`. In this directory, with elan available, run

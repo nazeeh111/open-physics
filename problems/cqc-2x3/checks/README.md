@@ -10,6 +10,8 @@ For *A bias threshold for qubit–qutrit complementary correlations*, see the [b
 
 For *Complementary correlations near two fair qubit readouts*, see the [qutrit certificate, independent verification and entropy intervals](central/README.md).
 
+For *Mixed moments for qubit–qutrit complementary correlations*, see the [two matrix verifiers, scalar checks and examples](moments/README.md).
+
 Run these commands in the directory containing [the main README](../README.md). The default check uses the Python standard library, version 3.10 or newer.
 
 ```sh
