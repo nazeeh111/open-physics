@@ -15,6 +15,8 @@ The endpoints are $0.57481515620563046788\ldots$ and $0.57489928377539935303\ldo
 
 - **[Residual bounds for two-copy quantum cloning](paper/charges.pdf)** proves the displayed upper bound using the same 254 families of words as the variational paper. A change of recipient gives a factor of one half per slot that changes in a common direction. This gives a factor of one quarter between 00 and 11 and a factor of one half between 01 and 10. A lower bound on the input variation reduces the error. Subtracting six signed diagonal matrices from the ordinary Gram matrices gives a further gain of about $3.88\times 10^{-7}$. [LaTeX](paper/charges.tex) · [Source archive](paper/arxiv/charges.tar.gz) · [Residual sums](checks/reprice.py) · [Diagonal check](checks/diagonal.py) · [Integer elimination](checks/diagonal.cpp) · [Reproduction](certificate/README.md#residual-bounds) · [Lean scope](lean/README.md#residual-bounds)
 
+- **[Endpoint agreement and the referee state in two-copy quantum cloning](paper/trines.pdf)** determines the score under endpoint agreement for every positive symmetric weighting. At equality the normalized sum consists of rotated copies of the three-cycle strategy on orthogonal local spaces. The referee marginal then has an explicit set of possible correlation matrices. [LaTeX](paper/trines.tex) · [Source archive](paper/arxiv/trines.tar.gz) · [Polynomial check](checks/trine_game.py) · [Complex matrix tests](checks/trine_frames.py) · [Lean scope](lean/README.md#endpoint-agreement)
+
 - **[A three-row inequality and weighted two-copy quantum cloning](paper/cyclic.pdf)** gives the exact score with a common binary readout on both players when $00,11$ each have probability $p$ and $01,10$ each have probability $1/2-p$. The interval starts at $p(39/100)=0.24793675\ldots$ and ends at $1/2$. The readout is a measurement that can recover the inserted bit in either mixed question on the occupied inputs. [Liuning Peng](https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf) already proved the uniform case with a readout on just one side. At uniform questions the new estimate uses both error masses, with coefficient $21\,000\,000$ on their sum. It gives no general sign when both errors are positive. [LaTeX](paper/cyclic.tex) · [Source archive](paper/arxiv/cyclic.tar.gz) · [Integer polynomials](checks/cyclic.json.gz) · [First check](checks/cyclic.py) · [Second check](checks/cyclic_cross.py) · [Perturbations](checks/test_cyclic.py) · [Physical scores](checks/cyclic_game.py) · [Lean steps](lean/Cloning/Cyclic.lean)
 
 - **[Matching and compression in the two-copy quantum cloning game](paper/matching.pdf)** determines three sharp thresholds for the [equivalent four-setting test](paper/schmidt.pdf) when one player fixes the position part of the label. With the sign condition the threshold in probability units is $0.5741272645\ldots$. Without it the threshold is $0.5749677418\ldots$, strictly above the unrestricted upper bound. The paper proves Bell pair extraction in this class, necessary variation for both players in general and a sharp operator inequality under two compression hypotheses. [LaTeX](paper/matching.tex) · [Source archive](paper/arxiv/matching.tar.gz) · [One fixed position](checks/one_position.py) · [Independent table check](checks/one_position_cross.py) · [Lean steps](lean/Cloning/OnePosition.lean)
@@ -74,6 +76,16 @@ At 00, apply Bob’s test for 01, then Alice’s test for 01. Repeat for 10. At 
 
 For sequences tending to the benchmark, [Theorem 1.2](paper/retest.pdf#page=3) shows that $n$ tends to zero exactly when the single-failure mass in the opposite order tends to zero. For individual choices the two zero conditions can differ. [Section 6](paper/retest.pdf#page=10) states the unresolved sign test in endpoint coordinates. A one-qubit private rotation gives a [counterexample](checks/endpoint_slope.py) to a linear bound on each cross term separately. The new paper uses $m$ for disagreement and $m_{\rm st}$ for the earlier single-failure mass.
 
+### Endpoint agreement and the referee state
+
+Suppose the first steps from the two endpoints give the same vector at each mixed question. [Theorem 1.1](paper/trines.pdf#page=2) determines the optimal score when each endpoint has probability $p$ and each mixed question has probability $1/2-p$, for every $0<p<1/2$. At uniform questions this includes equality with $n=0$, by the earlier recheck theorem. A [weighted example](paper/trines.pdf#page=15) separates the two conditions. At $p=7/48$ both first steps can pass both rechecks and still disagree. The resulting physical score $304549/489408$ exceeds the agreement optimum $119/192$.
+
+The classification permits unused private dimensions. In each occupied pair the two players each use eight dimensions. The referee rotations may differ across pairs. At equality the two single-qubit referee marginals are maximally mixed. The [joint marginal](paper/trines.pdf#page=3) ranges over a ball in the sum of the singular values of the real $3\times3$ correlation matrix. Its radius for uniform questions is $0.14688476\ldots$. This is a consequence of the extra hypothesis. The original game allows all referee marginals.
+
+[Equation (15)](paper/trines.pdf#page=8) is an equivalent inequality in arbitrary dimension. An unrestricted improvement over the cubic strategy would require a violation with at least one projection error. [Proposition 7.1](paper/trines.pdf#page=14) gives a further necessary test when the unprojected matrix on one side commutes with its frame.
+
+[Section 8](paper/trines.pdf#page=17) gives a limitation on upper bounds. Even a scalar cubic polynomial chosen after seeing all the gates and the endpoint vector cannot certify $0.5748311$ by majorizing the mixed inverse on its spectrum. The [exact test](checks/cubic_majorant.py) computes four moments on each of two sets of gates and combines them with private flags. The actual inverse gives a strict inequality in the other direction on the same vector at the benchmark.
+
 ### An equivalent integer inequality
 
 Theorem 1.1 of [the signed matrix paper](paper/permutations.pdf) gives a specific target. For all dyadic sizes and all four choices of permutations together, prove $M^\top M\preceq 4\tau I$. A failure would give a finite strategy above the cubic score. Corollary 4.1 detects such a failure using only integer arithmetic. The matrices grow with the dimension of the strategy being approximated. Convergence by itself gives no upper bound on the size needed for a desired score.
@@ -128,7 +140,7 @@ Use `--json` for one record on standard output. Progress goes to standard error.
 
 ## Reproduction
 
-Run in this directory with Python 3.10 or later. The Clifford and two direct expansion checks, as well as the optional finite-rotation replay, use Clang++ with C++17 support. The diagonal check requires a C++17 compiler with signed 128-bit integers. The private-record and endpoint recheck examples use NumPy. The remaining commands use the standard library.
+Run in this directory with Python 3.10 or later. The Clifford and two direct expansion checks, as well as the optional finite-rotation replay, use Clang++ with C++17 support. The diagonal check requires a C++17 compiler with signed 128-bit integers. The private-record, endpoint recheck and complex quaternion examples use NumPy. The remaining commands use the standard library.
 
 ```sh
 python3 -IB checks/strategies.py
@@ -139,6 +151,9 @@ python3 -IB checks/permutations.py
 python3 -IB checks/failures.py
 python3 -IB checks/records.py
 python3 -IB checks/retest.py
+python3 -IB checks/trine_game.py
+python3 -IB checks/trine_frames.py
+python3 -IB checks/cubic_majorant.py
 python3 -IB checks/neighborhood.py
 python3 -IB checks/neighborhood_cross.py
 python3 -IB checks/matching.py

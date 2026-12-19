@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 276 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 311 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -163,3 +163,11 @@ The two [integer interval](../checks/matching.py) and [rational complement](../c
 [Cyclic](Cloning/Cyclic.lean) proves the four-vector dispersion identity, the projection comparison for an operator with given null directions, the Bernstein interpolation rules and the scalar argument for $0<t\le1/5$ from the displayed row estimates. It also checks the endpoint square completion in a real coordinate, the identities for the weights, the uniform cubic, the numerical equality for the strategy, the distance constant and the final readout error estimate.
 
 The [paper](../paper/cyclic.pdf) supplies the block folding, placement of the physical coordinates, polar correction and signed error calculation. The polynomial expansion and the 648 positivity tests use [integer arithmetic](../checks/cyclic.py) and [a second implementation](../checks/cyclic_cross.py) outside Lean. The weighted game theorem is not formalized end to end.
+
+## Endpoint agreement
+
+[Agreement](Cloning/Agreement.lean) proves support Cauchy–Schwarz, the two compression estimates from the abstract support relations, the product inequality, its equality implication, and the mixed quadratic bound for every $s>2$. The linear operator in this file is $2B$ in the [paper](../paper/trines.pdf), and the vector is $(M,N)$ before division by $\sqrt 2$. In the application, the two support actions are left multiplication by $P$ and right multiplication by $Q$. The two commutant projections are $E,F$. The theorem `fromSupports` takes these operator identities, the isometry, the norm bound for $2B$ and the three identifications of its moments as hypotheses. Its proof works in arbitrary finite-dimensional real inner product spaces.
+
+[Trines](Cloning/Trines.lean) checks scalar consequences of (23), the unique third direction, cancellation of contributions of opposite signs, the identity for three rectangular blocks and commutation of projections from an idempotent compression. The channel conversion, the hypotheses of the abstract compression theorem, simultaneous block reduction, pairing, physical reconstruction, referee marginal classification and unequal-weight example are proved in the [manuscript](../paper/trines.pdf). The formal checks do not prove an unrestricted cubic bound.
+
+[CubicMajorant](Cloning/CubicMajorant.lean) proves the three-node quadrature identities and positivity, the explicit rational margin and the obstruction at every allowed threshold through $0.5748311$. It assumes domination only at three numbers. The [exact insertion check](../checks/cubic_majorant.py) computes the moments from physical matrices. The argument that the nodes are spectral values and the comparison with the true inverse are in [Section 8](../paper/trines.pdf#page=17).

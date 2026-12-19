@@ -34,3 +34,6 @@ import Cloning.OnePosition
 import Cloning.ResidualPrice
 import Cloning.Cyclic
 import Cloning.Diagonal
+import Cloning.Agreement
+import Cloning.Trines
+import Cloning.CubicMajorant
