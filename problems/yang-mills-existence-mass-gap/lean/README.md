@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 184 local Lean source files and 1696 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 188 local Lean source files and 1775 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -96,6 +96,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [NeutralLayers](NeutralLayers.lean) | 11 | Bond and mode estimates, symmetric sums, dense and sparse planes, weighted selection and orbit counts. |
 | [NeutralVolume](NeutralVolume.lean) | 22 | Seam and torus identities, dimension counts, heat and cost estimates and a two-vector determinant. |
 | [NuclearObservations](NuclearObservations.lean) | 5 | Rank coefficients, slice counts, recursion and the omitted part. |
+| [NullAverages](NullAverages.lean) | 18 | Null coordinates, slit and support inequalities, positive test parameters, rescalings of thin edges and the Maxwell constant. |
 | [NullPrimitive](NullPrimitive.lean) | 17 | Scalar charge estimates, filter identities, three radii, shifted integrals and point and amplification lower bounds. |
 | [OneColumn](OneColumn.lean) | 11 | Spin-two normalization, resolvent and difference identities, heat convexity and the threshold margin. |
 | [OrbitHeat](OrbitHeat.lean) | 7 | Gauge products, variance floor, entropy bookkeeping, the final power and projection loss. |
@@ -120,8 +121,10 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [PressureChords](PressureChords.lean) | 9 | Geometry and signs in the three radii inequality, entropy increments, powers and the ground factor. |
 | [PressurePhases](PressurePhases.lean) | 9 | Deficit, signed power, trace and cooling estimates for several states. |
 | [QuantumCubes](QuantumCubes.lean) | 21 | Slab rows, extension energies, gauge cancellation, tilt and spectral comparisons. |
+| [RadialStress](RadialStress.lean) | 22 | Tensor and charge identities, iteration of the radii, loss bounds for sparse tests and spectral moments. |
 | [RankOneTransfer](RankOneTransfer.lean) | 8 | Rank reduction, completion of the observations, curvature and scalar transmission margins. |
 | [RankPressure](RankPressure.lean) | 4 | Cooling, polynomial comparison and the contribution of the top levels. |
+| [RareCells](RareCells.lean) | 22 | Reflection and moment estimates, tilted power selection, counting, invariant levels, stress signals and dilution. |
 | [RectangleDensity](RectangleDensity.lean) | 12 | Exchange, derivatives, log mixtures, ball bounds and mixing costs. |
 | [RelativeThermal](RelativeThermal.lean) | 17 | Scalar inequalities for compression and the Gram pairing, normalization, the analytic curve and bounds used for the rational integral tests. |
 | [RelativeTrace](RelativeTrace.lean) | 4 | Concavity, finite-scale absorption and propagation of two flux errors. |
@@ -176,6 +179,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [VariationalWilson](VariationalWilson.lean) | 5 | Conditional information envelope, coloring, subdivision and redundancy terms. |
 | [VirialSample](VirialSample.lean) | 5 | Record scales for a sequence, secant inequality, exterior geometry, second-moment cancellation and the lower-bound contradiction. |
 | [WallPrediction](WallPrediction.lean) | 5 | The transverse polarization, summability transfer, finite probability score and discrete strip minimization. |
+| [WeightedCells](WeightedCells.lean) | 17 | Relative square-root blocks, coherent comparison, floor cost, derivative estimates and algebra of the ground-state example. |
 | [WilsonCell](WilsonCell.lean) | 7 | Pressure secants, four coordinate replacements, the two-shape bound and an induction for attainable divisors. |
 | [WilsonCircles](WilsonCircles.lean) | 9 | Oscillator precision, projected compression, tangent and normal costs and axis exchange. |
 | [WilsonCounts](WilsonCounts.lean) | 5 | Dimension, rank, cost and averaged-cost inequalities in the counting argument. |

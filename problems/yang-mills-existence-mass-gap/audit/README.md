@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 215 standalone AMS articles, 3929 rendered pages, 665 finite control programs, and 1696 local axiom reports across 184 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 219 standalone AMS articles, 4003 rendered pages, 670 finite control programs, and 1775 local axiom reports across 188 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -162,3 +162,11 @@ The corrected energy-density paper has a new bibliographic citation and regenera
 The arbitrary-shift inequality holds at the regulator. The passage to physical units uses short-period pressure bounds and keeps volume fixed through cutoff removal. Positive lower trace density at a fixed temperature is additional in the largest-atom theorem. Its Fourier conclusion only concerns vague limits. The slab paper needs a relative spectral estimate for arbitrary exterior contractions and, for the stronger rate, an additional radial pressure inequality. Neither argument gives a strict improvement in a positive physical momentum band.
 
 The integer check multiplies mixed tensors for unequal index spaces in 12 cases, enumerates every link in two small periodic sign-group models, compares four covers after an axis exchange and verifies four strict pressure inequalities before taking logarithms. The latter tests have transverse periods of one mesh step. The 64 finite atom tests use a discrete product distribution. The slab check uses 1,024 exchange and 256 radial intervals, 16 noncommuting overlap examples and 48 finite spin systems. Together the Lean files add 33 axiom reports, including a finite Gram-matrix inequality on arbitrary finite sets. They do not formalize Wilson reconstruction or the analytic pressure argument.
+
+## Spin-two and null tests, rare transitions and time averages
+
+The spatial and null tests use local charges in a specified relativistic theory. Their comparison measures illustrate what the spectral assumptions alone can imply. The two preparation papers assume local operations and matching on the same periodic trajectory. The sharp matrix example for square roots uses just a time flow. It tests an operator inequality and does not realize the spatial hypotheses.
+
+The controls include 1,050 timelike and 42 null projection tests, 4,997 scale comparisons, 768 rational cone and shell checks, 84 positive compact measure checks, 672 tilted moment ratios and seven finite-dimensional ground-state systems. They mix exact arithmetic with explicitly limited numerical tests. The four Lean files add 79 axiom reports. They cover finite steps in the proofs. Continuum identification, asymptotic estimates and the use of charge laws still require mathematical review.
+
+The [independent preparation reading](reviews/rare-cells-return.md) records the draft hash and the sections covered. The [shifted trace review](reviews/shifted-comparison-return.md) and the additional program `shift_review_check.py` test the previous two papers. In particular the latter computes an example in which the real quadratic form at nonzero shift exceeds its zero-shift value away from the tuning temperature.

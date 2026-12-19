@@ -36,6 +36,18 @@ The character is normalized. The log estimate also gives an upper bound $\beta^{
 
 A finite Euclidean quotient $A_n$ uses $O(n)$ point locations in a fixed physical rectangle. If the theory is gapless, $\liminf A_n/\log n>0$. An upper estimate $A_n=o(\log n)$ on any unbounded sequence would suffice. It has to hold for the selected Wilson limit with the regulator and phase limits taken at each fixed test. This upper estimate remains open.
 
+## Spatial and null tests of the vacuum spectrum
+
+[Spatial measurements of the spin-two stress spectrum](paper/radial-stress.pdf) use a contraction $S(r)$ of the stress two-point function that removes the constant, scalar and null terms. With the local translation charges of that paper, gaplessness forces a positive lower limit for the maximum of $r^8 S(r)$ over a prescribed set of at most $\log_5\log\log(R/\ell)+O(1)$ radii in $[\sqrt{\ell R},R]$. The two Euclidean time planes can be kept a fixed distance apart. The matching of these stress entries to the selected Wilson phase at each separation is essential.
+
+[Compact null averages](paper/null-averages.pdf) give a different test. In units of a fixed short length the best variance $V(T)$ over disk profiles with a fixed transverse sampling function satisfies
+
+$$
+\lim_{T\to\infty}\frac{-\log V(T)}{2\sqrt{2T}}=M .
+$$
+
+Here $M$ is the invariant mass edge detected by the energy density. Under the additional local field and charge hypotheses $M>0$ is equivalent to a positive vacuum threshold. The signed and positive tests have the same leading coefficient for regularly varying cumulative mass at zero. No value of $M$ for Yang–Mills is inferred from the optimization alone.
+
 ## What survives removal of the finer mesh?
 
 For the [Wilson ball calculation](paper/ball-information.pdf) take two four-dimensional balls of radii $r,s$ and separation $R$ in lattice steps. In its weak coupling window the classical mutual information of **all links**, in nats, is
@@ -103,6 +115,12 @@ An alternative uses [positive energy differences at fixed total momentum](paper/
 [Counting Wilson transfer levels in windows of fixed energy width](paper/sector-entropy.pdf) gives a conditional lower bound at total energy $eV$, where $e$ is energy per spatial volume and $V$ is the physical spatial volume. Under its thermal, phase, momentum and local operation assumptions the logarithmic count per volume at one exact lattice momentum has lower coefficient at least $1/m$ on the scale $e\log(e_{\rm ref}/e)$. The maximizing momentum may vary with the cutoff. The width in energy units is chosen before the mesh and volume limits. A positive derivative of the preparation energy is used to reach this fixed width.
 
 At zero total momentum two copies have the same lower coefficient per combined volume. For **one copy** the estimate at zero momentum counts all levels below $eV$ and gives a lower coefficient $1/(2m)$. It allows a supported phase of zero individual probability. A finite upper bound on this latter coefficient along any sequence of energy densities decreasing to zero would exclude $m=0$ under the same dense matching assumptions. That upper bound is open.
+
+## What a rare local excitation costs
+
+Suppose a selected vacuum has a local contraction with spectral weight at least $\exp(-A)$ at energies in $[s/2,s)$. Under the matching, reflection and thermal assumptions of [Rare local transitions](paper/rare-cells.pdf), one can repeat this preparation on cells of side proportional to $D(A)/s$ and detect exponentially many states. [Time averages and square roots](paper/weighted-cells.pdf) reduce $D(A)$ from $A^2\log(2+A)$ to $A\log(2+A)$. If $A=O(\log(1/s))$ in fixed units, the latter result forces a lower bound of order $t^{-3}/(\log t\log\log t)^3$ on the logarithmic thermal trace per spatial volume. There is a separate comparison at exactly zero momentum under the stated translation hypotheses.
+
+A bound on the spin-two mass measure near zero as in Section 8 of the first paper allows bounded $A$ in the gapless case, giving a lower bound of order $t^{-3}$. In both arguments the cell and spectral window are fixed before cutoff removal at fixed volume. Large volume comes next. The missing infrared upper estimate must apply to the same systems as the preparation.
 
 ## Counts at zero spatial momentum
 
