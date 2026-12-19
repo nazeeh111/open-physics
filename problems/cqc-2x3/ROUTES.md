@@ -70,6 +70,12 @@ At $m_X=m_Z=593933/1450000$, Proposition 7.1 gives two three-point laws on the d
 
 The constraint missing from this relaxation can be tested directly. If the laws were physical, conditioning on $Z=-1$ would force $p(Q_0)-p(R_2)>7/8$ in the same qutrit state. The largest eigenvalue of $Q_0-R_2$ is $\sqrt{2/3}<7/8$. This rules out the pair, without giving the sign on all compatible pairs. [Exact checks and controls](checks/biases/README.md)
 
+## Restrictions on the qutrit marginal
+
+A violation requires $\operatorname{Tr}\tau^2>27/80$ and at least one qutrit outcome probability differing from $1/3$ by more than $1/75$. More precisely, it must fail both tests (2) and (3) in [the qutrit marginal paper](paper/marginal.pdf). The estimates apply to the state itself, including at singular marginals.
+
+Proposition 3.1 controls the ratios of crossed to matched standard deviations under the two tests. The [plane example in Section 7](paper/complementary.pdf) of the first paper shows the obstacle beyond them. Its qutrit probabilities are $1/2,1/4,1/4$ up to order in both bases. The loss of the matched label information is zero and both crossed Jensen differences are negative. Each ratio of standard deviations equals $1/3$, exceeding both cutoffs in Proposition 3.1. The actual gap is positive. The proof still needs another estimate for states where neither ratio can be made small. [Reproducible calculation](checks/anc/obstruction.py)
+
 ## Checks on stronger candidate arguments
 
 1. **Omitting the crossed data processing loss.** Section 7 gives a state of rank four on the span of two measured qutrit rays. Both direct crossed lower bounds lie between $-0.00001429$ and $-0.00001428$, even though $0.0011856<G<0.0011857$. Another measurement direction gives a positive lower bound. The two exact zero eigenvalues of the state are outside its specified support. The [rational verifier](checks/anc/obstruction.py) handles the four remaining eigenvalues through power sums.

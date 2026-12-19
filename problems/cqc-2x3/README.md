@@ -24,6 +24,19 @@ Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectiv
 
 [Mixed moments for qubit–qutrit complementary correlations (PDF)](paper/moments.pdf) · [TeX](paper/moments.tex) · [Bundled source and certificates](paper/arxiv/moments.tar.gz) · [Exact checks](checks/moments/README.md) · [Lean 4](lean/Moments.md)
 
+[Complementary correlations from the qutrit marginal (PDF)](paper/marginal.pdf) · [TeX](paper/marginal.tex) · [Source and checks](paper/arxiv/marginal.tar.gz) · [Exact calculations](checks/marginal/README.md) · [Lean 4](lean/Marginal.md)
+
+## Tests using the qutrit marginal
+
+[Theorem 1.1](paper/marginal.pdf) gives two simple ways to prove the proposed zero bound without restricting either qubit probability.
+
+- The qutrit purity $\operatorname{Tr}\rho_B^2$ is at most $27/80$.
+- All six qutrit outcome probabilities differ from $1/3$ by at most $1/75$. In particular neither qutrit measurement needs to have an exactly uniform law.
+
+Either condition suffices. Both include their endpoints and apply at every compatible rank. When both qubit means are nonzero, equality in the covered regions is equivalent to a product state.
+
+The paper's two examples have a $70\%$ probability of the positive qubit outcome in both settings. The full-rank example passes the purity test. The rank-four example has qutrit purity $1/2$ and passes the probability test. Its two zero joint eigenvalues contribute exactly zero to the entropy. [Strict intervals for the gaps in bits](checks/marginal/README.md)
+
 ## A test using two qubit probabilities
 
 If each qubit setting gives the positive outcome with probability between **40% and 60%**, including the endpoints, the proposed sign holds for every compatible state. There is no restriction on the unmeasured coordinate, conditional means or rank.
@@ -154,5 +167,7 @@ For the fifth paper, separate Codex sessions checked the analytic reduction and 
 For the paper near two fair qubit readouts, one independent Codex session reconstructed the binary loss and both measurement orders, tested extreme conditional means and identified a derivative check that was strengthened in the final verifier. Another contributed the [independent matrix expansion and characteristic polynomial check](checks/central/direct.py). The certificate calculation uses explicit rational matrix data. A [Lean proof](lean/CQC/CentralMatrix.lean) covers the Jordan estimate for arbitrary finite complex matrices under the stated Hermitian hypotheses.
 
 The mixed moments paper starts from the binary information loss and Jordan product estimate in the paper on two nearly fair readouts. The new proof retains a mixed third moment, translates the matrix test and uses separate coefficients for the two orders. One independent Codex session checked the scalar estimates, entropy reduction, singular limits and examples. A second contributed the [explicit matrix verification](checks/moments/operator_verify.py) with alternate centering pivots, an independent integer congruence for positivity and [negative controls](checks/moments/operator_controls.py).
+
+For the qutrit marginal paper, two independent Codex sessions reviewed the entropy and qutrit arguments. Both identified the same correction to the two lowest coefficients in the curvature proof. The analytic review checked both regularizations and prompted the sign-independent formulation of Lemma 5.1. The matrix review verified the polynomial identities independently and checked the example ranks, measurement laws and paired covariances over $\mathbb Q(\omega)$. The [rational checks](checks/marginal/README.md) and [Lean modules](lean/Marginal.md) describe which steps were verified and how.
 
 All reviews described here were internal. The papers have not been externally peer reviewed.
