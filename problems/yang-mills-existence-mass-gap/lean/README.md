@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 190 local Lean source files and 1810 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 193 local Lean source files and 1861 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -21,6 +21,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [AmplitudePressure](AmplitudePressure.lean) | 4 | Aggregation, sign selection, band weights and irregular scales. |
 | [AngularDefect](AngularDefect.lean) | 7 | Tensor-index algebra, Abel summation and implications between scalar norm bounds. |
 | [AngularPressure](AngularPressure.lean) | 10 | Frame area, radial weight, change of kernels, arcsine sign, first mode, Bernstein sign test, integer power and final contradiction. Subdivision is checked separately. |
+| [AnnularForms](AnnularForms.lean) | 16 | Product conditional variances, mixed Haar identities, martingale sums, resolvent localization and the positive spectral cut. |
 | [AxialLifts](AxialLifts.lean) | 5 | Twisted transfer, correction, adjoint and quotient-kernel identities. |
 | [AxialThermal](AxialThermal.lean) | 17 | Finite displacement and geometric bounds, removal of long heat pads, relative labels, local weights, volume factors and the exchange calculation. |
 | [BallInformation](BallInformation.lean) | 15 | Curl and radial energy identities, entropy powers, gamma moments and uniform loss on shrinking spectral intervals. |
@@ -113,6 +114,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [PhaseWords](PhaseWords.lean) | 5 | Gram null directions, graph approximation and spectral bounds. |
 | [PhysicalAxes](PhysicalAxes.lean) | 20 | Fixed-tilt powers, common-frame bounds, the matrix kernel at rest, cone coefficients, Fourier growth and spectral margins. |
 | [PhysicalHeat](PhysicalHeat.lean) | 15 | Commutators, tapers, conditional heat, convex inequalities and spectral margins. |
+| [PhysicalShells](PhysicalShells.lean) | 18 | Transport of coefficients, estimates through exceptional transitions, a fixed energy interval, tilted Gram identities and subspace errors. |
 | [PinskerTower](PinskerTower.lean) | 4 | Projection commutation and the forward and residual estimates. |
 | [PlaquetteInverse](PlaquetteInverse.lean) | 10 | Transported cube identities, center recovery, stability and finite flux entropy. |
 | [PlaquetteScreening](PlaquetteScreening.lean) | 16 | Local bracket and conditional identities, rare events, nested estimates, transfer and precision powers. |
@@ -145,6 +147,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [SharpInterface](SharpInterface.lean) | 13 | Root actions, segments, symmetric linearization, endpoint loss, time choice and deficits. |
 | [ShearCusp](ShearCusp.lean) | 8 | Differentiation of the slit bound, monotonicity, explicit loss, contact inequality and comparison excluding a positive density. |
 | [ShearFlux](ShearFlux.lean) | 9 | Four-dimensional component identities for the curl and translation flux at the level of finite jets. |
+| [ShellProfiles](ShellProfiles.lean) | 17 | Fourth norm and angular estimates, prediction and dyadic rate, interval losses and the dimension of surviving directions. |
 | [ShellTransmission](ShellTransmission.lean) | 6 | Scalar shell estimates and the limit of logarithmic transmission losses under the stated comparisons. |
 | [ShiftedCovers](ShiftedCovers.lean) | 16 | Passage from one spectral moment to higher powers, the cover and volume algebra, cancellation of the bulk pressure and a finite Gram bound for testing one momentum. |
 | [ShiftedSpectra](ShiftedSpectra.lean) | 9 | The tube and time margins, cusp coefficient, cutoff and grid arithmetic. |

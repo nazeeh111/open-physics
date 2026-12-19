@@ -78,6 +78,20 @@ The paper also estimates the physical joint measure in scaled variables $u=tE$, 
 
 This measures high energies. In the outer half of this thin strip the invariant masses have order $\sqrt{\epsilon}/t$, which diverges in the resolved regime. Section 10 gives an explicit spectral comparison in which deleting any fixed interval of small invariant masses preserves the precision of the high-energy estimate. The missing strict bound at fixed physical momentum therefore remains essential.
 
+## From shrinking measurements to one physical annulus
+
+[Wilson observations at fixed physical separation](paper/physical-shells.pdf) extend the comparison of 21 directions to a fixed positive time difference. It assumes a common history of the retained fields and estimates on intermediate actions and exceptional sets. Identification with the physical fields needs the mixed, separated Gram limits and selection hypotheses of Section 12. The proof first selects with positive probability, removes the resolution error, and only then passes to a character which may have probability zero.
+
+[Boundary profiles](paper/shell-profiles.pdf) give a test on one sufficiently fine fixed grid. Let $c_b(u)$ be the $b$th eigenvalue of the calibrated positive matrix in Section 1.3 of that paper. Under the stated comparison and charge hypotheses, for any $\beta>8$ the upper limit over dyadic $u$ of
+
+$$
+\frac{c_b(2u)}{c_b(u)+u^{-\beta}}
+$$
+
+is zero in a gapped phase and at least $2^{-8}$ in a gapless phase. The single energy-density direction allows $b=1$. The nine-direction comparison needs the full specified stress multiplet. The gapped direction needs the entire tested space to lie in the physical vacuum complement.
+
+[One- and two-link changes](paper/annular-forms.pdf) give a sufficient test using the unmarked link marginal on $T/4\le |x|_\infty\le3T/2$ in the selected law. With the square-root conditional information exponent, gaplessness forces at least $c(\log T)^3$ independent directions with response at most $C(\log T)^6/T^2$ in the variational form of Section 1. It also forces that many positive modes of the rate-one conditional update generator below $C'(\log T)^{14}/T^2$. These are necessary consequences of a gapless physical spectrum under the hypotheses. The generator acts on the link distribution. Its rates are not physical energies. An upper bound excluding the required directions is missing.
+
 ## What can an approximation of two distant regions detect?
 
 [Translation ranks and boundary observables in a selected vacuum](paper/boundary-ranks.pdf) gives the exact correction to the exponential rate for a spatial translation kernel on a bounded cube. In fixed physical units, at rank $k(\log t/t)^3\to s$ the rate of the best uniform error is $m_u+2(6s)^{1/3}$, where $m_u$ is the lower energy edge of the vector used. The paper constructs a vector of full spectral support under explicit hypotheses on one selected history. It also gives a test using one sampled position and a random sign at each end, on one level with $O(t^4)$ links per region.

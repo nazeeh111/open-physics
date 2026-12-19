@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 221 standalone AMS articles, 4052 rendered pages, 672 finite control programs, and 1810 local axiom reports across 190 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 224 standalone AMS articles, 4130 rendered pages, 676 finite control programs, and 1861 local axiom reports across 193 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -178,3 +178,9 @@ The new 1/24 upper power requires one pressure comparison at a shorter positive 
 The local-factor control checks 216 noncommuting Laurent paths, 120 probability identities and 47 Hamming bounds exactly, with 12 additional numerical derivative comparisons. The axial control checks 69,192 pair spacings, 504 placements, Fourier cycles, the endpoint inequalities and joint slab contractions. The modules add 35 Lean reports. These cover finite steps, including factor order and the derivative of a right symbol. Spectral factorization, operator limits and the analytic continuation are on paper.
 
 The revision to Section 5 of the [relative comparison](../paper/relative-thermal.pdf) uses heat times at least two in its chosen unit. The [earlier draft](https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/2349d668293a232c63da2eb60e19e466836fa0dc/paper/relative-thermal.tex) stated an extraction for all positive times at fixed volume. For a specified short length the onset in volume can depend on that length. The corrected argument bounds the needed tails using time one. Both arguments in the shifted profile are now explicitly on the mesh. The conclusions are unchanged.
+
+## From fixed distances to a single annulus
+
+The physical identification requires the same mixed pairs, reflection space and phase. Replacing the whole tested space by an auxiliary space with unobserved slow vectors could invalidate the gapped direction. The prediction test needs a uniform localization estimate across the retained levels. The heat-bath obstruction is for a finite marginal of the selected retained grid, with both exteriors integrated out. The proof uses the physical assumptions to infer low update frequencies in the gapless alternative.
+
+The 51 Lean reports cover parts of the three proofs, including the comparison of two time delays, the treatment of positive weights and the cancellation in the resolvent estimate. Finite controls include 36,627 seam tests, 7,488 determinant increments, 256 critical observation masks, 480 mixed Haar terms and 192 resolvents. [Independent shell checks](reviews/physical-shells-return.md) and `shell_review_check.py` give a further polarization and subspace test. The critical example in the boundary paper is a separate model.
