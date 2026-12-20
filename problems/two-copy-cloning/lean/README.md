@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 379 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 392 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -189,3 +189,9 @@ The analytic passage to a maximizing sequence, the word expansion, the rotation 
 [Regularity](Cloning/Regularity.lean) proves scalar facts used to compare the three different thresholds. These include the reciprocal estimate, the discriminants that give strict positivity in dimension three, the cancellation for four probes, the degree estimate given bounds for the interpolation weights, and identities for the comparison on each phase. [Acceptance](Acceptance.lean) applies the threshold theorem to four inequalities and checks the contact at the original lower bound.
 
 The [paper](../paper/regularity.pdf) proves the passage from the game to matrices, the rigidity of the quadratic terms, the interpolation estimate and the operator inequalities. The [arithmetic checks](../checks/regularity.py) are independent of Lean. The obstructions concern a specified dependence of a matrix on its inputs. The unrestricted value remains open.
+
+## Reading a mixed label
+
+[Private](Cloning/PrivateLabel.lean) proves the comparison for two commuting families of projections in a real inner product space. The proof passes from scalar positivity on each pair of labels to a joint inequality for all the vector records. It also proves a coordinate inequality for the two endpoint vectors and the scalar implications for the score and error mass.
+
+The [paper](../paper/private.pdf) explains the reduction, private measurements and the application to the game. The numerical hypotheses on the matrices are checked by [integer determinants](../checks/private.py) and a [second elimination](../checks/private_cross.py). Those computations and the physical example are outside Lean. The [regression test](../checks/test_private.py) compares the tables in the manuscript with the input data.

@@ -603,3 +603,44 @@ end
 #print axioms Cloning.Regularity.phaseDiscriminant
 #print axioms Cloning.Regularity.phaseMonotone
 #print axioms Cloning.Regularity.transferLoss
+
+/- The cell test applies on arbitrary finite real record spaces. -/
+section
+open Cloning.PrivateLabel
+
+example {I J D E : Type*} [Fintype I] [Fintype J] [Fintype D]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    (P : Partition I E) (Q : Partition J E)
+    (hc : ∀ i j x, P.op i (Q.op j x) = Q.op j (P.op i x))
+    (x : I → D → E) (y : J → D → E)
+    (hx : ∀ i a, P.op i (x i a) = x i a)
+    (hy : ∀ j b, Q.op j (y j b) = y j b)
+    (G : I → D → D → ℝ) (H : J → D → D → ℝ)
+    (K : I → J → D → D → ℝ)
+    (hp : ∀ i j u, 0 ≤ Cloning.Diagonal.form (cell (G i) (H j) (K i j)) u) :
+    0 ≤ (∑ i, pairForm (G i) (x i) (x i)) + (∑ j, pairForm (H j) (y j) (y j)) +
+      2 * ∑ i, ∑ j, pairForm (K i j) (x i) (y j) :=
+  Cloning.PrivateLabel.comparison P Q hc x y hx hy G H K hp
+
+example (N W Q B w : ℝ) (hN : 0 < N) (hB : 0 ≤ B) (hw : 574815/1000000 ≤ w)
+    (hc : Q ≤ (4+519704/100000-16*w)*B) (ht : 31/10000*N ≤ Q + 13*W) :
+    31/130000 ≤ W/N := by
+  have hv := Cloning.PrivateLabel.cost_nonpos (519704/100000) w B Q hB
+    (Cloning.PrivateLabel.thresholds.2.le.trans hw) hc
+  exact error_probability N W Q hN hv ht
+
+end
+
+#print axioms Cloning.PrivateLabel.project_inner
+#print axioms Cloning.PrivateLabel.pair_inner
+#print axioms Cloning.PrivateLabel.partition_form
+#print axioms Cloning.PrivateLabel.cell_nonneg
+#print axioms Cloning.PrivateLabel.comparison
+#print axioms Cloning.PrivateLabel.wrong_mass
+#print axioms Cloning.PrivateLabel.noisy_transfer
+#print axioms Cloning.PrivateLabel.perfect
+#print axioms Cloning.PrivateLabel.either_list
+#print axioms Cloning.PrivateLabel.endpoints
+#print axioms Cloning.PrivateLabel.cost_nonpos
+#print axioms Cloning.PrivateLabel.error_probability
+#print axioms Cloning.PrivateLabel.thresholds

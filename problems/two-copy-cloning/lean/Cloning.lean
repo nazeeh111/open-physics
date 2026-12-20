@@ -41,3 +41,4 @@ import Cloning.TwoLabels
 import Cloning.TwoBlocks
 import Cloning.Extended
 import Cloning.Regularity
+import Cloning.PrivateLabel

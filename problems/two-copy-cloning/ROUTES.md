@@ -261,3 +261,26 @@ The result still leaves a gap of more than $0.00007641545$ between the proofs. A
 In the one-sided dual from [Peng’s Note 19](https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1#file-note19-md), one can seek a matrix with a trace budget separately at each input. Searches for quadratic formulas that were exact on the three-cycle input led to failures even with one label on each side. The [regularity theorem](paper/regularity.pdf) gives an exact obstruction. Every rule with a second-order expansion at zero yields a homogeneous quadratic rule by scaling. Sixteen signed inputs in dimension four then force the three-question threshold. The true one-label threshold is strictly lower.
 
 Normalizing the inputs also leaves an obstruction. An aligned pair in dimension seven has pointwise solutions at the cubic score. At a specific normalized input, no selection can have a second-order expansion. A separate construction with many one-label blocks gives a degree bound for polynomials on the sphere. The [earlier polynomial test](paper/prices.pdf) varies measurement operators. Here the measurements are fixed and the entries of the records vary. A nonsmooth estimate remains possible, as does a proof using the full endpoint penalty.
+
+## Private labels and address contractions
+
+In the [private measurement test](paper/private.pdf) it is essential to sum the orthogonality corrections over all outcomes. Projection onto one private outcome can destroy orthogonality on that side. For instance $(1,1)$ and $(1,-1)$ are orthogonal, but their first components have inner product one. The [tests](checks/test_private.py) include this cancellation. Keeping only scalar bounds for each pair of labels left a positive numerical excess in the search. Full matrices on the two address factors gave the strict separation. The restricted construction has score below $0.57380390463$, so it supplies no improvement in the unrestricted lower bound. Removing the private measurement from the comparison still leaves an unresolved case with two labels in one mixed test and four in the other.
+
+## A rotation that defeats two estimates of the mixed overlap
+
+In the notation of the [single-failure argument](paper/failures.pdf) put $Z=I_2\otimes |X|$ and $s=\tau-4$. One sufficient estimate for the qubit problem is $r+16v/(s-1)\le s$. Two upper bounds on $r$ are
+
+```math
+ E_0=\operatorname{tr}(ZRZR),\qquad
+ A_0=\left\|\Gamma(ZRZ)\right\|_1 .
+```
+
+For the first, apply Cauchy–Schwarz to $Z^{1/2}RZ^{1/2}$ and its partial transpose, inserting a sign factor from $X$ on each side of the partial transpose. The partial transpose preserves the Frobenius norm. For the second, move the partial transpose across the trace and use $\|R\|=1$. Multiplication by the sign involution on the second tensor factor preserves both norms.
+
+Take private dimension one, the ordinary swap and $X=I_2/\sqrt2$. Use a gate which fixes $00,11$ and rotates $01,10$ with cosine $35/37$ and sine $12/37$. With $z=840/1369$, the central block of $R$ has diagonal $(z,-z)$ and off-diagonal $t=1-2(12/37)^2$. Hence $\Gamma R$ has eigenvalues $1+t,1-t,z,-z$. The [exact check](checks/rotation.py) gives
+
+```math
+ v=\frac{1296}{1369},\qquad E_0=2,\qquad A_0=1+z,\qquad r=1+z^2 .
+```
+
+Even $\min(E_0,A_0)+16v/(s-1)-s>0.025$, while $r+16v/(s-1)-s<-0.211$. No convex combination of these two estimates alone can establish the sufficient inequality. This example does not refute the inequality itself.
