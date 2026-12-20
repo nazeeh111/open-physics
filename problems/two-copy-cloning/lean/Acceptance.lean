@@ -644,3 +644,60 @@ end
 #print axioms Cloning.PrivateLabel.cost_nonpos
 #print axioms Cloning.PrivateLabel.error_probability
 #print axioms Cloning.PrivateLabel.thresholds
+
+/- One address per label. The record index can include both private factors. -/
+section
+open Cloning.Address
+example {D : Type*} [Fintype D] (s : ℝ) (hs : 5 ≤ s)
+    (χ : Four → Four → ℝ) (X : RecordArray D) (Z : Four × D → Four → ℝ)
+    (hχ : ∀ i r, χ i r ^ 2 = 1)
+    (ho : rowOrth X) (ho' : rowOrth (exchange X))
+    (hZ : ∀ i j, i ≠ j → ∑ q, Z q i * Z q j = 0) :
+    0 ≤ s*(mass X + ∑ q, ∑ i, Z q i^2) -
+      4*(∑ q, ∑ i, signs χ X q i * Z q i) -
+      price s * ∑ q, ((((∑ i, signs χ X q i)/2)+(∑ i, Z q i))^2+
+        (((∑ i, signs χ (exchange X) q i)/2)+Z q q.1)^2) :=
+  four_address_bound (by linarith) (uniform_boundary hs).le χ X Z hχ ho ho' hZ
+
+example {s : ℝ} (hs : 4 ≤ s) (j : Four) :
+    column s j (attaining s j) (attaining s j) (unitColumn j) = 0 :=
+  column_attain hs j
+
+example {s : ℝ} (hs : 4 ≤ s) (h : Cloning.Clifford.quartic (s+4) = 0) :
+    price s = 4/(s-1) := uniform_price hs h
+
+end
+
+#print axioms Cloning.Address.den_pos
+#print axioms Cloning.Address.aux_pos
+#print axioms Cloning.Address.contact
+#print axioms Cloning.Address.coeffs
+#print axioms Cloning.Address.coeff_sum
+#print axioms Cloning.Address.difference_pos
+#print axioms Cloning.Address.uniform_price
+#print axioms Cloning.Address.uniform_boundary
+#print axioms Cloning.Address.translate
+#print axioms Cloning.Address.split_head
+#print axioms Cloning.Address.single_square
+#print axioms Cloning.Address.reduced_nonneg
+#print axioms Cloning.Address.mean_nonneg
+#print axioms Cloning.Address.equality_mean
+#print axioms Cloning.Address.off_nonneg
+#print axioms Cloning.Address.local_split
+#print axioms Cloning.Address.local_nonneg
+#print axioms Cloning.Address.local_attain
+#print axioms Cloning.Address.supported_pair
+#print axioms Cloning.Address.shared_term
+#print axioms Cloning.Address.after_addback
+#print axioms Cloning.Address.ordered_sum
+#print axioms Cloning.Address.column_nonneg
+#print axioms Cloning.Address.column_attain
+#print axioms Cloning.Address.sign_norm
+#print axioms Cloning.Address.address_nonneg
+#print axioms Cloning.Address.exchange_mass
+#print axioms Cloning.Address.signed_mass
+#print axioms Cloning.Address.four_address_bound
+#print axioms Cloning.Address.uniform_parameters
+#print axioms Cloning.Address.projection_sum
+#print axioms Cloning.Address.cubic_controls
+#print axioms Cloning.Address.quadratic_controls

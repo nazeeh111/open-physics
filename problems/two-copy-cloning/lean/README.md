@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 392 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 425 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -195,3 +195,9 @@ The [paper](../paper/regularity.pdf) proves the passage from the game to matrice
 [Private](Cloning/PrivateLabel.lean) proves the comparison for two commuting families of projections in a real inner product space. The proof passes from scalar positivity on each pair of labels to a joint inequality for all the vector records. It also proves a coordinate inequality for the two endpoint vectors and the scalar implications for the score and error mass.
 
 The [paper](../paper/private.pdf) explains the reduction, private measurements and the application to the game. The numerical hypotheses on the matrices are checked by [integer determinants](../checks/private.py) and a [second elimination](../checks/private_cross.py). Those computations and the physical example are outside Lean. The [regression test](../checks/test_private.py) compares the tables in the manuscript with the input data.
+
+## Address restrictions
+
+[Address](Cloning/Address.lean) proves the inequality for four labels aligned with one player's address directions. The theorem `four_address_bound` takes a finite array with two address indices, a joint private index, signs with square one, the row and column orthogonality identities and orthogonal compressed rows. It sums a nonnegative eleven-variable form. The file also checks the equality parameters of the scalar form, the quartic price and the use of the largest root. The identification of these arrays and the attaining records with the game is in the [paper](../paper/addresses.pdf).
+
+For the other cases Lean checks the abstract projection sum and cancellation with common coefficients, a distance estimate after adding rank-one terms and the scalar quadratic and cubic interpolation tests. The assembly of the local matrices, their numerical entries and positivity, and the description of all equality patterns are outside Lean. Three integer verifiers are available in [Python](../checks/supports.py), [a second Python implementation](../checks/supports_cross.py) and [JavaScript](../checks/supports_factor.cjs).

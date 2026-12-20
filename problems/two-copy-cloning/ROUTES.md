@@ -284,3 +284,9 @@ Take private dimension one, the ordinary swap and $X=I_2/\sqrt2$. Use a gate whi
 ```
 
 Even $\min(E_0,A_0)+16v/(s-1)-s>0.025$, while $r+16v/(s-1)-s<-0.211$. No convex combination of these two estimates alone can establish the sufficient inequality. This example does not refute the inequality itself.
+
+## Restricting one side of an address test
+
+The proof of [the two one-sided cases](paper/addresses.pdf) uses extra quadratic forms with the other player's support projections. Charging only entries in each private coordinate loses a global cancellation. For example in case A, the part where the label 1 record can be nonzero and its complement must have common coefficients on the right contractions of the first test. The [tests](checks/test_supports.py) check these shared entries and the full sum.
+
+For case B the left ranges of the two records stay orthogonal when projected onto $\operatorname{span}(b,d)$. In the general binary case take the two rank-one projections onto $(a+b)/\sqrt{2}$ and $(a-b)/\sqrt{2}$. Their projected ranges coincide. This is the obstruction to applying the same argument to an arbitrary two-label test against four labels. The four-label case D permits additional records only in the stated directions.
