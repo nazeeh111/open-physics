@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 213 local Lean source files and 2084 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 214 local Lean source files and 2093 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -109,6 +109,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [NullPairs](NullPairs.lean) | 7 | The analytic identity theorem along both parameter curves given the extension, the ellipse condition, endpoint displacement, angular separation and the scale factors. |
 | [NullPrimitive](NullPrimitive.lean) | 17 | Scalar charge estimates, filter identities, three radii, shifted integrals and point and amplification lower bounds. |
 | [OneColumn](OneColumn.lean) | 11 | Spin-two normalization, resolvent and difference identities, heat convexity and the threshold margin. |
+| [OneTriple](OneTriple.lean) | 9 | Nine checks of the endpoint cost, charge scale, perpendicular windows, upper and lower comparisons, normalization, common phase and deterministic schedule. |
 | [OrbitHeat](OrbitHeat.lean) | 7 | Gauge products, variance floor, entropy bookkeeping, the final power and projection loss. |
 | [OrderedFields](OrderedFields.lean) | 8 | Removing heat pads, the ordered vector profile, bounds by energy band and steps in the heat estimate. |
 | [OuterCells](OuterCells.lean) | 18 | Noncommutative factor and commutator identities, inverse and normalized preparation rules, a finite floor estimate, sign decoding, band margins and thermal scaling. |

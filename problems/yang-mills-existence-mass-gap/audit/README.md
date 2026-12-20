@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 244 standalone AMS articles, 4476 rendered pages, 714 finite control programs, and 2084 local axiom reports across 213 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 245 standalone AMS articles, 4497 rendered pages, 716 finite control programs, and 2093 local axiom reports across 214 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -235,3 +235,7 @@ The [review record](reviews/transfer-disposition.md) links the six internal repo
 The six local Lean modules include the identity theorem along the two parameter curves once a common analytic extension is given. They also cover the ellipse and orbit bounds, exponent inequalities, several sampling estimates and an exact minimization in the free example. They do not construct the extension or prove the operator, gauge field or regulator-limit arguments. Independent Python checks include exact rational and numerical tests. The [endpoint control](../clover_endpoint_audit.py) uses a deterministic periodic $SU(2)$ link field with all translated patches and its gauge transform. Its spatial average has no interpretation as an ensemble expectation.
 
 All six new AMS articles were compiled from the archived sources, rebuilt to matching PDF bytes and checked page by page. In-text links to companion manuscripts published together refer to the versions in this [inventory](release.json). The upstream line references used in these six papers were checked against the October manifest and the compiled PDF destinations.
+
+## Final three-point criterion
+
+The [closing record](paused.md) describes the exact scope of the result. The [review decisions](reviews/one-triple-disposition.md) identify the corrected time ordering and two distinct mathematical reads. The accepted 21-page paper includes the two-variable continuation, both charge tests, phase average, signed inversion, diagonal formula, prescribed schedule and calibrated Wilson prescription. Its controls and the nine local Lean results address constituent steps. The strict rate and the interacting physical gap are unproved.

@@ -4,6 +4,22 @@
 
 [Research index](research-index.md) · [Group statements](audit/group-recheck.md) · [Source audit](audit/sources.md) · [Verification record](audit/README.md) · [Lean coverage](lean/README.md) · [Contributions](audit/credits.md) · [Earlier investigation](earlier-investigation.md)
 
+## Paused on 20 December 2026 UTC
+
+**[One stress three-point function and the full vacuum threshold](paper/one-triple.pdf)** · [LaTeX](paper/one-triple.tex) · [Source archive](paper/arxiv/one-triple.tar.gz) · [Independent review and replay](audit/reviews/one-triple-disposition.md)
+
+Take three copies of the momentum density $T_{01}$ and two fixed spatial momentum windows with disjoint directions. Let $K_g,K_h>0$ be their lower radii, in energy units. Theorem 1.1 gives a **conditional equivalence**. Under the stated field and phase hypotheses, the exponential rate $\Lambda$ of the signed three-point signal satisfies
+
+$$
+ \inf_{\chi} m_\chi>0 \quad\Longleftrightarrow\quad \Lambda>K_g+K_h.
+$$
+
+The same theorem applies to one chosen phase using its own correlations. The periodic Wilson measurements in Section 6 give the average over the supported phases. The average is taken **before** the absolute square. The proof uses translation charges on a total family of words to exclude the entire interval of low positive energies. It allows continuous spectrum at zero and a phase with no individual probability. A single arbitrary correlator would not justify this step.
+
+**What remains open.** Prove the strict excess on the matched Wilson family. Equivalently, the unfiltered prescription in (6.5) needs a positive exponential rate. It uses just a reference pair and an ordinary triple of the 44-link event at each integer, with a prescribed schedule of offsets. First remove the mesh at each fixed period and each fixed reading. Then take the specified large-volume limit. Take the large-time rate last. A finite-volume fit or an estimate just at the cone rate does not prove either strict inequality. No claim is made that the interacting estimate holds for any group.
+
+[The earlier work](research-index.md) and its original verification scope are preserved. The construction inputs, the proof for one specified representation and the new measurement are distinguished in the [status record](audit/paused.md).
+
 ## Citing the energy-density comparison
 
 The [review and citation record](ward-gap-review.md) concerns the pinned version of [From the energy density to the full vacuum gap](https://github.com/nazeeh111/open-physics/blob/bc8674e06329415e7b04e124ef47a57aa0d20e52/problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf). Under its hypotheses the energy-density edge lies between the full vacuum threshold and twice that threshold. A closely related comparison was posted by Liuning Peng on 12 December 2026 by a different, real-time route ([note](https://gist.github.com/Magicalliuning/f82c6c8e697f44584fb7d79e40320b01)); no priority is claimed. The [BibTeX entry](ward-gap-review.md#cite) records the historical review copy at 7b1196e. The linked correction at bc8674e removes the unchecked Wilson application from the abstract and qualifies its discussion in the text. The scope of later computational and agent checks is recorded separately in the [verification record](audit/README.md). The articles are unrefereed.
