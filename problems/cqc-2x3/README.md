@@ -12,6 +12,8 @@ Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectiv
 
 The [purification paper](paper/lift.pdf) combines the earlier uniform and spectral bounds in Corollary 8.1. The [remaining obstruction](ROUTES.md#what-the-purification-bound-leaves-open) concerns a possible full-rank stationary state. The investigation of the purification estimate is paused with the general sign open.
 
+The [odd trial paper](paper/odd.pdf) extends the region of the qubit marginal covered at all ranks. In particular, it suffices for each binary probability to lie between $3/8$ and $5/8$. The [purification](paper/lift.pdf) and [joint spectral](paper/tail.pdf) tests use different data and remain available independently. The unrestricted sign is under investigation.
+
 [Fixed qubit marginal (PDF)](paper/complementary.pdf) · [TeX](paper/complementary.tex) · [Bundled source and certificates](paper/arxiv/complementary.tar.gz) · [Exact checks](checks/README.md) · [Lean 4](lean/README.md) · [Search and controls](experiments/README.md) · [Prior results](PRIOR.md) · [Problem statement](../../RESEARCH_PLAN.md#p2)
 
 [Sharp information exclusion for two qutrit bases (PDF)](paper/exclusion.pdf) · [TeX](paper/exclusion.tex) · [Bundled source and certificates](paper/arxiv/exclusion.tar.gz) · [Exact checks](checks/exclusion/README.md)
@@ -43,6 +45,22 @@ The [purification paper](paper/lift.pdf) combines the earlier uniform and spectr
 [A joint spectral bound for complementary correlations on a qubit and a qutrit (PDF)](paper/tail.pdf) · [TeX](paper/tail.tex) · [Source and checks](paper/arxiv/tail.tar.gz) · [Reproduction](checks/tail/README.md) · [Lean 4](lean/Tail.md)
 
 [Complementary correlations near a pure marginal (PDF)](paper/lift.pdf) · [TeX](paper/lift.tex) · [Source and checks](paper/arxiv/lift.tar.gz) · [Reproduction](checks/lift/README.md) · [Lean 4](lean/Lift.md)
+
+[Odd trial functions for complementary correlations on a qubit and a qutrit (PDF)](paper/odd.pdf) · [TeX](paper/odd.tex) · [Source and certificates](paper/arxiv/odd.tar.gz) · [Replay](checks/odd/README.md) · [Lean 4](lean/Odd.md)
+
+## Three tests on the qubit means
+
+Give the qubit outcomes values $\pm1$. Let $x,z$ be the absolute means of $X,Z$, respectively. Write $a^2=\operatorname{Var}_R(\mathbb E[X\mid R])$ and $b^2=\operatorname{Var}_Q(\mathbb E[Z\mid Q])$. These variances measure how much the predicted qubit mean depends on the qutrit outcome. The following lower bounds for the gap $G_2=I(A:B)-I(X:R)-I(Z:Q)$ apply at every rank.
+
+| Sufficient condition | Lower bound in bits |
+|---|---|
+| $x,z\le 1/4$ | $(z^2a^2+x^2b^2)/(20000\ln 2)$ |
+| $0.478\le(x+z)/2\le0.481$ and $\lvert x-z\rvert\le0.05$ | $(a^2+b^2)/(50000\ln 2)$ |
+| $z\ge0.9995$ | $(a^2+x^2b^2)/(500\ln 2)$ |
+
+The last test also holds with the settings exchanged. The first test extends the earlier $1/5$ square. The [stronger coefficients on smaller squares](paper/moments.pdf) still apply. Neither the third qubit coordinate nor the qutrit marginal needs a separate bound in any of these tests. When both means are nonzero, the gap vanishes exactly on product states in these regions.
+
+The [proof](paper/odd.tex) uses an odd term in a variational estimate of the information lost on measurement. It retains the costs of both measurement orders, which can then compensate one another. The [integer certificates](checks/odd/README.md) check 15 polynomial identities. The paper gives a full-rank approximation and handles vanishing columns explicitly. [Six examples](checks/odd/matrix_examples.py) with three distinct predictions in each table include both rank-three and rank-six joint states.
 
 ## Near a pure marginal
 
@@ -327,13 +345,15 @@ The results use the actual Born tables. For example, the conditional mean at an 
 
 If a positive excess exists, some state attains its positive maximum. Sections 18 and 22 show that **every such maximizer** must have rank six, all twelve table entries positive and the stated logarithmic stationarity equation. This conclusion concerns maximizers. It does not independently rule out a smaller violation at a singular state.
 
-A violation would require all four local readouts to be nonuniform. For the qutrit eigenvalues $s\ge t\ge u$, $t<2^{1000}u$ would be necessary, every qutrit outcome would have probability strictly between $t/10^6$ and $7/10$, and either $3s<7t$ or $t<10^6u$ would hold. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. All the [one-basis bounds](paper/square.pdf) must be negative in both orientations. The qubit marginal must be outside the band of [Theorem 1.1 of the fourth-power paper](paper/rotation.pdf). For every splitting of the qutrit into a plane and a line, both [bounds with coherence](paper/flag.pdf) must be negative. The qutrit entropy must lie strictly below the [bound from the joint spectrum](paper/tail.pdf). The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
+A violation would require all four local readouts to be nonuniform. For the qutrit eigenvalues $s\ge t\ge u$, $t<2^{1000}u$ would be necessary, every qutrit outcome would have probability strictly between $t/10^6$ and $7/10$, and either $3s<7t$ or $t<10^6u$ would hold. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with the larger strictly between $1/4$ and $0.9995$. The pair would have to be outside the [middle band in the odd trial paper](paper/odd.pdf). The three small-signal tests above must all fail. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. All the [one-basis bounds](paper/square.pdf) must be negative in both orientations. The qubit marginal must be outside the band of [Theorem 1.1 of the fourth-power paper](paper/rotation.pdf). For every splitting of the qutrit into a plane and a line, both [bounds with coherence](paper/flag.pdf) must be negative. The qutrit entropy must lie strictly below the [bound from the joint spectrum](paper/tail.pdf). The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
 
 A violation must also fail every row in [Table 1 of the purification paper](paper/lift.pdf) and have a strictly negative lower estimate in (2). These tests alone cannot distinguish the sign everywhere. For example, a product with mixed marginals can have $d=e>0$, giving a negative estimate and zero actual gap.
 
 ## Contributions and review
 
 Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed the arguments, carried out the computations and partial Lean formalization, generated and checked the rational certificates and drafted the papers. The articles and [prior-work review](PRIOR.md) credit the earlier authors and identify the results used.
+
+For the [odd trial paper](paper/odd.pdf), three independent Codex reviews checked the square, the middle band and the large-mean proof. The reviews supplied separate coefficient and Bernstein calculations, direct complex evaluations, and a check of the singular limit. The release fixes the target of the band comparison in the verifier, requires both large-mean endpoints, and specifies the real part of each paired trace. [Verification details](checks/odd/README.md) distinguish the finite proofs from sample tests. The [Lean files](lean/Odd.md) formalize parts of the argument.
 
 For the first paper, independent Codex sessions checked the supporting planes, quantitative bounds, obstruction, plane analysis, two-product and two-event arguments, local stability, measurement remainder, trace and binary reductions, and uniform and biased qutrit readouts. Those checks contributed the equality argument for three outcomes, the tangent certificate method, the rotated sign estimate, the sharp weight calculation and the trine reduction for a missing outcome.
 

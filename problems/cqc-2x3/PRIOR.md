@@ -41,6 +41,10 @@ On 19 December 2026 we searched by title and statement, including [PN5](https://
 
 The [mixed moments paper](paper/moments.pdf) proves the sign on this entire probability square. The [earlier paper](paper/central.pdf) still gives twice the quantitative lower bound on the smaller square $[9/20,11/20]^2$. Both arguments allow all ranks. The negative example in Section 6 of the new paper uses the known higher-dimensional record construction, with a four-dimensional second party.
 
+## Odd trial functions in two measurement orders
+
+The [odd trial paper](paper/odd.pdf) builds on the binary loss inequalities in the [central](paper/central.pdf) and [mixed moments](paper/moments.pdf) papers, the [discarded-coordinate estimate](paper/hidden.pdf), and the Weyl expansion for qutrits. It extends the square of absolute means from side $1/5$ to $1/4$. Its band around $0.48$ makes no assumption on the third coordinate. Its large-mean result applies when an outcome has probability at least $0.99975$. These are sufficient conditions in addition to the zero-mean theorem of [Zhang and Qian](https://arxiv.org/pdf/2608.14806v4) and the [one-sided classical result](https://github.com/mxym/math/pull/48). They allow arbitrary joint rank and require the prescribed mutually unbiased bases on both sides. The [joint spectral result](paper/tail.pdf) uses the eigenvalues of the joint state and the entropy of the qutrit. The later [purification estimates](paper/lift.pdf) allow arbitrary finite measurements on Bob. Neither requires the same conditions on the qubit readouts.
+
 ## Results depending only on the qutrit
 
 The dimension pair and measurement assumptions match P2 and PN5. The [version-four preprint](https://arxiv.org/abs/2608.14806v4) and the [one-sided classical proof](https://github.com/mxym/math/pull/48) leave the general mixed-state claim open. The branch and literature recheck on 19 December 2026 found no proof of the unrestricted inequality or certified counterexample for this pair.

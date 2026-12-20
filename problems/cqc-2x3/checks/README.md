@@ -22,6 +22,8 @@ For *Complementary correlations for separated qutrit eigenvalues*, see the [poly
 
 For *Complex squares and information loss in two qutrit bases*, see the [two rational Gram matrices, independent verification and entropy checks](square/README.md).
 
+For *Odd trial functions for complementary correlations on a qubit and a qutrit*, see the [15 rational identities, scalar checks, mixed states and reproduction instructions](odd/README.md).
+
 For *A fourth-power trace bound for qubit–qutrit complementary correlations*, see the [three polynomial identities, 5,520 angular cells, independent expansions and mixed examples](rotation/README.md).
 
 For *Mutual information under binary mixing and complementary measurements on a qutrit*, see the [weight and angle certificates, limiting constant and examples](flag/README.md).

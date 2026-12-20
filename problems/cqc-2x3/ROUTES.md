@@ -62,6 +62,14 @@ The [earlier estimate](paper/central.pdf) requires $\max(|m_X|,|m_Z|)>1/10$ for 
 
 Outside the larger square we do not have the parameter bounds or skew information estimates of Proposition 4.1. For instance $3h(1/2)>1.025$ by the first two terms of its series. Lemma 5.1 applies for arbitrary real means only with the stated bounds on its other parameters. It cannot by itself justify substituting the entropy parameters at a general state.
 
+## Extending the variational test
+
+[Proposition 2.1](paper/odd.pdf) allows an odd Hermitian term $rJ$ in the trial matrix, and a function of the second matched observable in the next variation. In each order one needs a scalar lower bound on the whole disk of conditional Bloch coordinates. The chosen scalar functions determine the linear and quadratic costs in the operator estimate. It is the sum after matching these coefficients that must be nonnegative.
+
+Write $0\le x\le z$ for the sorted absolute qubit means. The [three tests](README.md#three-tests-on-the-qubit-means), the zero-mean result and the [bias threshold](paper/biases.pdf) leave only
+$$0<x\le z,\qquad 1/4<z<0.9995,\qquad x+z<6/5,$$
+outside the closed region $0.478\le(x+z)/2\le0.481$, $z-x\le0.05$. Other tests exclude further states. For instance, the new tests do not decide the sign from $x=z=0.35$ alone. To use this route for the remaining means, the scalar and matrix bounds must hold with compatible choices of parameters. The finite identities alone do not control the change of scalar minorant as the means vary.
+
 ## Why optimizing the separate laws falls short
 
 Theorem 1.2 of the [revised fifth paper](paper/biases.pdf) rules out excesses of $1/300$ bit or more. It allows mixtures of the paired quadratic estimates, splits the remaining curvature between two threshold comparisons, and checks 34 pairs of affine lower bounds. The estimates apply without conditions on the measured means.
@@ -157,6 +165,6 @@ A way to strengthen the test would be to retain the qutrit marginal in the two g
 
 ## What the purification bound leaves open
 
-This line of investigation is paused with the unrestricted sign open. Equations (2)–(4) of [Complementary correlations near a pure marginal](paper/lift.pdf) are in bits. For fixed smaller qubit eigenvalue $q>0$ and $0<d<q$ the error in $G_2-h_2(d)+h_2(e)$ has magnitude at most $d\log_2(16\exp(1)/q)$. The dominant terms can cancel when $e$ approaches $d$. For a product $\alpha\otimes\operatorname{diag}(1-d,d,0)$ with $0<d<q$, the leading two joint eigenvalues sum to $1-d$ and $G_2=0$. The negative lower bound in (2) therefore cannot certify a violation.
+Work on this purification argument is paused. The unrestricted sign remains open and the [variational approach](#extending-the-variational-test) is under investigation. Equations (2)–(4) of [Complementary correlations near a pure marginal](paper/lift.pdf) are in bits. For fixed smaller qubit eigenvalue $q>0$ and $0<d<q$ the error in $G_2-h_2(d)+h_2(e)$ has magnitude at most $d\log_2(16\exp(1)/q)$. The dominant terms can cancel when $e$ approaches $d$. For a product $\alpha\otimes\operatorname{diag}(1-d,d,0)$ with $0<d<q$, the leading two joint eigenvalues sum to $1-d$ and $G_2=0$. The negative lower bound in (2) therefore cannot certify a violation.
 
 A strict counterexample of any rank would refute the conjecture. For a proof it suffices to exclude the remaining rank-six minimizers from the stationary equation above. The trace exponential there depends on the same state through both the marginals and the conditional means. A failure of an estimate with free parameters does not produce such a state. The five spectral tests supplement the high-entropy, plane and measurement restrictions. They do not cover the full stationary set.
