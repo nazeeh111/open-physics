@@ -701,3 +701,43 @@ end
 #print axioms Cloning.Address.projection_sum
 #print axioms Cloning.Address.cubic_controls
 #print axioms Cloning.Address.quadratic_controls
+
+section
+open Cloning.Spectral
+
+example {x v z a : ℝ} (hx : x^2 ≤ 1)
+    (h₁ : |x|/16 ≤ v) (h₂ : (1-x^2)/32 ≤ 1-v)
+    (hz : 9*v^2*(1-v^2)/16/2 ≤ |z|) (ha : 1/2^6 ≤ a) :
+    eta x / 2^36 ≤ a*z^2 :=
+  spectral_weight hx (by linarith [coordinate_gap hx h₁ h₂]) ha
+
+example {m : ℕ} {M R E l s : ℝ} (hM : 0 ≤ M) (hR : 4 ≤ R)
+    (c u : ℕ → ℝ) (hc : ∀ k ≤ m+9, |c k| ≤ 2*M)
+    (hu : ∀ k ≤ m+9, |u k| ≤ R^k)
+    (hval : 1 ≤ |∑ k ∈ Finset.range (m+9+1), c k * u k|)
+    (he : M/2^39 ≤ E) (hl : s ≤ l) (hs : 5 ≤ s)
+    (hpass : E/2 ≤ (l-s)/8+2*((l-s)/(s-2)^2)) :
+    1/(2^41*R^(m+9))/2 ≤ l-s :=
+  threshold_gap hl hs (interpolation_loss hM hR c u hc hu hval he) hpass
+
+end
+
+#print axioms Cloning.Spectral.parameters
+#print axioms Cloning.Spectral.amplitude
+#print axioms Cloning.Spectral.weak_contact
+#print axioms Cloning.Spectral.strong_contact
+#print axioms Cloning.Spectral.plane
+#print axioms Cloning.Spectral.determinant
+#print axioms Cloning.Spectral.diagonal_difference
+#print axioms Cloning.Spectral.smaller_branch
+#print axioms Cloning.Spectral.larger_branch
+#print axioms Cloning.Spectral.coordinate_gap
+#print axioms Cloning.Spectral.two_signs
+#print axioms Cloning.Spectral.spectral_weight
+#print axioms Cloning.Spectral.shift
+#print axioms Cloning.Spectral.shifted_cost
+#print axioms Cloning.Spectral.cosine_bound
+#print axioms Cloning.Spectral.interpolation_loss
+#print axioms Cloning.Spectral.node_charge
+#print axioms Cloning.Spectral.threshold_gap
+#print axioms Cloning.Spectral.majorizing_error

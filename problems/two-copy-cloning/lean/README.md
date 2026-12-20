@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 425 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 444 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -201,3 +201,9 @@ The [paper](../paper/private.pdf) explains the reduction, private measurements a
 [Address](Cloning/Address.lean) proves the inequality for four labels aligned with one player's address directions. The theorem `four_address_bound` takes a finite array with two address indices, a joint private index, signs with square one, the row and column orthogonality identities and orthogonal compressed rows. It sums a nonnegative eleven-variable form. The file also checks the equality parameters of the scalar form, the quartic price and the use of the largest root. The identification of these arrays and the attaining records with the game is in the [paper](../paper/addresses.pdf).
 
 For the other cases Lean checks the abstract projection sum and cancellation with common coefficients, a distance estimate after adding rank-one terms and the scalar quadratic and cubic interpolation tests. The assembly of the local matrices, their numerical entries and positivity, and the description of all equality patterns are outside Lean. Three integer verifiers are available in [Python](../checks/supports.py), [a second Python implementation](../checks/supports_cross.py) and [JavaScript](../checks/supports_factor.cjs).
+
+## Spectral comparison
+
+[Spectral](Cloning/Spectral.lean) verifies the scalar contact conditions, the two-dimensional reduction given its moments, bounds for the two singular-vector coordinates and the resulting lower bound on a spectral weight. It proves the geometric estimate for arbitrary degree from bounds on the cosine coefficients. It also checks the cost of moving the threshold and the scalar error used for the upper approximation. The consumer combines the interpolation and threshold estimates at degree $m+9$.
+
+The finite-dimensional construction, the singular-value branches, cosine orthogonality, polynomial degree, perturbation argument and the application of the binary record result are in the [paper](../paper/spectral.pdf). The [exact tests](../checks/spectral.py) check the flag calculations and a range of quadrature sizes.

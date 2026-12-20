@@ -43,3 +43,4 @@ import Cloning.Extended
 import Cloning.Regularity
 import Cloning.PrivateLabel
 import Cloning.Address
+import Cloning.Spectral

@@ -290,3 +290,19 @@ Even $\min(E_0,A_0)+16v/(s-1)-s>0.025$, while $r+16v/(s-1)-s<-0.211$. No convex 
 The proof of [the two one-sided cases](paper/addresses.pdf) uses extra quadratic forms with the other player's support projections. Charging only entries in each private coordinate loses a global cancellation. For example in case A, the part where the label 1 record can be nonzero and its complement must have common coefficients on the right contractions of the first test. The [tests](checks/test_supports.py) check these shared entries and the full sum.
 
 For case B the left ranges of the two records stay orthogonal when projected onto $\operatorname{span}(b,d)$. In the general binary case take the two rank-one projections onto $(a+b)/\sqrt{2}$ and $(a-b)/\sqrt{2}$. Their projected ranges coincide. This is the obstruction to applying the same argument to an arbitrary two-label test against four labels. The four-label case D permits additional records only in the stated directions.
+
+## Majorizing the inverse on its spectrum
+
+A fixed degree fails even after optimizing the polynomial for each pair of spectral bases of binary records. At equality the choice of bases inside a repeated eigenspace can move the spectrum while leaving the records fixed. Simply prescribing a choice of bases at degeneracies cannot repair the comparison. Perturbation to simple positive spectra preserves the lower bound. [Theorem 1.1](paper/spectral.pdf) gives matching rates in the degree for this particular scalar test. The exact inverse and arguments retaining additional terms remain available.
+
+## Changing one purification
+
+Write $A,P,Q,B$ for accepted columns on $00,01,10,11$ in the [three-bit example](paper/failures.pdf). Use the coefficients $a=20/21$, $k=5/13$ and put $c=144/145$, $s=17/145$. On Alice's system for $01$ rotate the orthogonal pairs $h(i)=(1-i,i,1-i)$ and $d(1-i)=(1-i,1-i,1-i)$ by sending $h(i)$ to $c h(i)+s d(1-i)$ and $d(1-i)$ to $c d(1-i)-s h(i)$.
+
+The total squared norm is $N=4a^2+2(2+k^2)$. In order $AB,AP,AQ,BP,BQ,PQ$ the six inner products are
+
+$$
+ a^2/2,\quad a(1+c)/2,\quad a,\quad ac,\quad a,\quad (c+k(1+c))/2 .
+$$
+
+In just the $BP$ term change Bob's $P$ vector $(j,1-j,1-j)$ to $\tfrac35(0,j,1)+\tfrac45(1,j,0)$. The new vectors are orthonormal and orthogonal to each unchanged $(r,j,r)$. This preserves the reduced operator on Alice and the referee while raising the $BP$ term by $7aks/10$. The column quotient, obtained by adding twice the sum of the overlaps to $N$ and dividing by $4N$, increases from $196574291/342528280$ to $197224031/342528280>0.5757$. This exceeds the [unrestricted upper bound](paper/correction.pdf). Thus optimizing purifications independently for each pair is too loose. The [exact check](checks/purifications.py) computes the reduced operators, all six overlaps and both quotients.
