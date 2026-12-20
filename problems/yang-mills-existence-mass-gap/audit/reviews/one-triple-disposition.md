@@ -1,7 +1,7 @@
 
 # Review decisions for the three-point paper
 
-The [first mathematical review](one-triple-original.md) concerns the initial argument. The [second review](one-triple-return.md) covers the complete 21-page manuscript, with the same source bytes as [the released paper](../../paper/one-triple.tex). Both are internal Codex reviews. The packet and source identifiers allow the versions to be distinguished. The initial line numbers in the first report are historical.
+The [first mathematical review](one-triple-original.md) concerns the initial argument. The [second review](one-triple-return.md) covers the [complete 21-page manuscript](https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/08f0e4ae122d679f8dd7dd091a36f4a67cfca635/paper/one-triple.tex) at the source hash in the report. The [publication edition](../../paper/one-triple.tex) preserves the entire mathematical text and bibliography byte for byte. The [comparison](../publication.md) describes the revised closing note. Both are internal Codex reviews. The packet and source identifiers allow the versions to be distinguished. The initial line numbers in the first report are historical.
 
 ## Corrections and scope
 

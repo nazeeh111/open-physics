@@ -6,7 +6,7 @@ The order follows the argument from the continuum target to Wilson estimates and
 
 This snapshot lists 245 standalone AMS articles and 4497 pages. See the [verification record](audit/README.md), [source audit](audit/sources.md) and [historical work](earlier-investigation.md).
 
-**Investigation paused on 20 December 2026 UTC.** The [consolidated three-point paper](paper/one-triple.pdf) proves a rate criterion under explicit hypotheses. The [status and remaining estimate](audit/paused.md) distinguish the physical problem, the analytic result and the checks.
+**Investigation paused on 20 December 2026 UTC.** The [consolidated three-point paper](paper/one-triple.pdf) proves a rate criterion under explicit hypotheses. The [status and remaining estimate](audit/paused.md) distinguish the physical problem, the analytic result and the checks. The [publication record](audit/publication.md) compares the final manuscripts with the reviewed versions.
 
 ## The full spectrum and the trace
 

@@ -6,6 +6,8 @@
 
 The snapshot includes 245 standalone AMS articles, 4497 rendered pages, 716 finite control programs, and 2093 local axiom reports across 214 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
+The [publication record](publication.md) identifies the 18 final editions, the reviewed sources and the unchanged proof text. The [closing assessment](paused.md) states what is still missing.
+
 ## What to replay
 
 1. Use the [release inventory](release.json) and run `python3 verify.py` from the repository root. This verifies SHA-256 digests, checks each listed AMS archive against its working source, scans local Lean declarations and reruns the top-level Python controls independently, in isolated Python processes. The tests include exact rational and finite enumerations, negative controls, and floating-point comparisons. Their logs identify individual counts. They are checks on a proof, and some test only special cases or algebraic normalizations.

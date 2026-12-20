@@ -4,6 +4,8 @@ Nazeeh Abdul-Hadi chose the Jaffe–Witten problem, required a gap on the whole 
 
 The papers cite the underlying mathematical sources. The separate [source audit](sources.md) distinguishes the OpenAI construction and the assessment group's independent formal targets from the results developed here. The independent rational moment checker and its examples were preserved from the [concurrent addition](https://github.com/nazeeh111/yang-mills-existence-mass-gap/commit/bd436b9361b01208e7e671e23ef9b7e36b57e42e) credited to Nazeeh Abdul-Hadi.
 
+The [publication record](publication.md) connects the last 18 articles with their reviewed editions. The project keeps contribution and tool-use details in this record of credits and in the [review files](reviews/). The original editions remain accessible through the cited revisions.
+
 ## Selected-phase bounds
 
 * The coordinating agent developed the local rotation iteration, the comparison with a repeated Euclidean row and the single-scale conclusion in [the rotation paper](../paper/rotation-gap.pdf). The Wilson specialist sharpened the split reflection and boost geometry. The block and momentum specialists checked the transverse placement, signs, time continuation, locality and operator assumptions.
