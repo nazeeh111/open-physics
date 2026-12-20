@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 203 local Lean source files and 2000 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 207 local Lean source files and 2031 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -107,6 +107,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [NullPrimitive](NullPrimitive.lean) | 17 | Scalar charge estimates, filter identities, three radii, shifted integrals and point and amplification lower bounds. |
 | [OneColumn](OneColumn.lean) | 11 | Spin-two normalization, resolvent and difference identities, heat convexity and the threshold margin. |
 | [OrbitHeat](OrbitHeat.lean) | 7 | Gauge products, variance floor, entropy bookkeeping, the final power and projection loss. |
+| [OrderedFields](OrderedFields.lean) | 8 | Removing heat pads, the ordered vector profile, bounds by energy band and steps in the heat estimate. |
 | [OuterCells](OuterCells.lean) | 18 | Noncommutative factor and commutator identities, inverse and normalized preparation rules, a finite floor estimate, sign decoding, band margins and thermal scaling. |
 | [OverlappingStrips](OverlappingStrips.lean) | 5 | Complementary intervals, entropy remainders, occupancy and sweep bounds. |
 | [PairedMomenta](PairedMomenta.lean) | 17 | Allocation of transfer lengths, cutoff errors, reflection, signed averages, tuple volume and spectral margins. |
@@ -114,10 +115,12 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [PairedWalls](PairedWalls.lean) | 12 | Conditional square identities, the tridiagonal precision, the Perron ratio and the endpoint correction. |
 | [PerimeterLimit](PerimeterLimit.lean) | 25 | Finite variance estimate, overlap, current, score and projection inequalities, induction, two secants and inverse-radius clock. |
 | [PerimeterOffsets](PerimeterOffsets.lean) | 5 | Noncommuting boundary offsets, triangular change of variables and the scale estimate. |
+| [PeriodicCorrections](PeriodicCorrections.lean) | 10 | Endpoint moment comparison, perturbation, the extremal triple, rate conversion, polynomial factors and absorption estimates. |
 | [PeriodicPressure](PeriodicPressure.lean) | 4 | Finite diagonal mass bound, the secant weight, marked comparison and thermal absorption. |
 | [PeriodicRank](PeriodicRank.lean) | 9 | Periodic comparison, transfer of an error summed over momenta, the common momentum argument and threshold arithmetic. |
 | [PeriodicRows](PeriodicRows.lean) | 8 | Ordered lower limits, selection of rows, three readings and incompatibility of witnesses. |
 | [PhaseContinuity](PhaseContinuity.lean) | 4 | Dyadic estimates, distance comparison and clipping in the phase parameter. |
+| [PhaseOpenness](PhaseOpenness.lean) | 5 | Openness and local bounds under a continuous spectral test, global compactness and an actual zero when thresholds approach zero. |
 | [PhaseWords](PhaseWords.lean) | 5 | Gram null directions, graph approximation and spectral bounds. |
 | [PhysicalAxes](PhysicalAxes.lean) | 20 | Fixed-tilt powers, common-frame bounds, the matrix kernel at rest, cone coefficients, Fourier growth and spectral margins. |
 | [PhysicalHeat](PhysicalHeat.lean) | 15 | Commutators, tapers, conditional heat, convex inequalities and spectral margins. |
@@ -181,6 +184,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [TemporalGradients](TemporalGradients.lean) | 13 | Angular duality and incidence, one-step contraction, Gaussian equality and temporal comparisons. |
 | [ThermalCone](ThermalCone.lean) | 13 | Algebra of the aperture and rate, elliptic polynomial identities, saddle and support inequalities. |
 | [ThermalCrossing](ThermalCrossing.lean) | 3 | Square, Taylor and boundary estimates in thermal continuation. |
+| [ThermalEdges](ThermalEdges.lean) | 8 | Moving a heat pad, the signed interval bound, trace exponents, low-weight exclusion, boost separation and charge growth. |
 | [ThermalNuclearity](ThermalNuclearity.lean) | 7 | Cancellation of the ground pressure, compression and geometric summation of singular values. |
 | [ThermalRectangles](ThermalRectangles.lean) | 9 | Flavor multiplicities, determinant factors, Clifford identity, positive-time and contact terms, shell counts. |
 | [ThermalSeparation](ThermalSeparation.lean) | 5 | Residual, paired, prediction and product-reference estimates. |

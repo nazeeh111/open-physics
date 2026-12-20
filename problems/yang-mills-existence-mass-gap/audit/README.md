@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 235 standalone AMS articles, 4326 rendered pages, 694 finite control programs, and 2000 local axiom reports across 203 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 238 standalone AMS articles, 4386 rendered pages, 700 finite control programs, and 2031 local axiom reports across 207 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -217,3 +217,13 @@ The [review decisions](reviews/binary-measurements-disposition.md) record six se
 * The [spatial moments](../spatial_moments_check.py) and [independent replay](../spatial_moments_audit.py) check constants, derivative weights and the distinction between two powers.
 
 All five standalone archives reproduced the PDFs byte for byte. Rendered pages were inspected. The five new Lean modules add 41 scheduled reports. The combined check uses the earlier build evidence for unchanged files and new builds with the same pinned dependencies. The reports cover the listed scalar, finite and limit arguments. They do not formalize the complete analytic or field-theoretic proofs.
+
+## Fields and finite-period tests
+
+Three new reviews address the [real-time fields](reviews/ordered-fields-return.md), [thermal exponent](reviews/thermal-edges-return.md) and [periodic comparisons](reviews/periodic-corrections-return.md). The [decisions](reviews/thermal-tests-disposition.md) include the exclusion of the stronger mesh estimate. Each check used a bounded packet and its stated dependencies.
+
+* The [field checks](../ordered_fields_check.py) and [independent tests](../ordered_fields_audit.py) address noncommuting products, signs, the order of root and regulator limits, and zero-probability characters.
+* The [thermal calculations](../thermal_edges_check.py) test the exact interpolation exponents, 30 rational transfer examples, 90 heat shifts and 147 boost calculations. The [independent tests](../thermal_edges_audit.py) check thermal signs, interior heat factors, a continuous-spectrum limit and the growth of alternating traces. The independent proof of the interpolation is in the review.
+* The [periodic checks](../periodic_corrections_check.py) and [independent calculations](../periodic_corrections_audit.py) include 302 interpolation differences, 1,485 pairs of nodes for the sharper rate, two spin-chain tests and an obstruction to dropping uniform tail control.
+
+The three new archives reproduced the PDFs byte for byte. The rendered pages and the pinned formal-source destinations were checked. Four local Lean modules were built against the pinned project, adding 31 scheduled reports. The combined check retains the earlier evidence for unchanged sources. The formal statements concern inequalities, limits and compactness under explicit assumptions. The analytical reconstruction, complex interpolation, charge proof, and missing Wilson rate are outside that coverage.

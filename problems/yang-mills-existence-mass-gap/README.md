@@ -20,6 +20,26 @@ $$0\le m\le M_2\le 2m<\infty.$$
 
 It uses the charge on a total family of word vectors. A measurement of one arbitrary correlator does not supply this comparison. A closely related bound appears in Liuning Peng's public note of 12 December 2026 ([spin-two comparison](https://gist.github.com/Magicalliuning/ca0892771c57d149035c48c5167474ea)). Its proof has not been independently reviewed here.
 
+## Which phase can carry arbitrarily small energies?
+
+The [ordered-field argument](paper/ordered-fields.pdf) compares heat-regularized products to word vectors using the attachment of the specified October run. The estimates on bounded energy intervals and the local translation and rotation laws concern those same physical fields. They use the cited construction and the analytic inputs listed in the paper. The change of designated character in Proposition 1.3 uses the trace tests quantified over final records of that family. We have not compiled that change as a new upstream Lean theorem.
+
+With the common quantitative charge bounds, if one supported phase has a gap then all sufficiently nearby characters have a common positive lower bound. Thus, if the infimum over the compact character space is zero, **one supported character has threshold zero**. That character can have probability zero. The article gives distinct tests for some, almost every and all supported phases. For the ordinary pair ratio $Z(u)$ at time $u$ relative to $t$, Section 7 proves $Z(u)\le(t/u)^6$ for $u\ge t$. This upper bound still permits gaplessness.
+
+## Why an extra power of the mesh fails
+
+Let $W_p(g)$ be the fixed-period continuum limit of the normalized filtered measurement below for $0<E_{\rm out}-E_{\rm in}<g$. For a physical period $P_p$ define
+
+$$
+ \alpha(g)=\limsup_{p\to\infty}\frac{-\log W_p(g)}{P_p}.
+$$
+
+The [thermal transition theorem](paper/thermal-edges.pdf) gives $0\le\alpha(g)\le m_\chi$ for every character with the stated matching and charge hypotheses. It uses a uniform bound on a growing column of reflected insertions and the translation law on a total family. If the vacuum pair has no weight in this interval, the infimum of the **input** energies of these transitions is exactly $m_\chi$. This includes continuous spectra.
+
+In particular $W_p(g)>0$ at every sufficiently large fixed period on these hypotheses. The extra mesh power suggested in [Clover correlations, Corollary 6.1](paper/clover-section.pdf) is therefore impossible for this system. The normalized ratio can still go to zero as $p$ increases. A positive rate even on a subsequence would give a quantitative lower bound on $m_\chi$. Neither vanishing for a positive $g$ nor a positive rate is proved.
+
+A [second comparison](paper/periodic-corrections.pdf) uses the symmetry about half the period. If the specified alternating one-sided errors are $O(e^{-3n})$ on $n$ lags of physical step $d$, with $nd/R\to\alpha\in(0,1/4]$ for the available interval $R$, Proposition 2.2 gives a threshold strictly above $\pi\alpha^2/d$. A full-space application requires the same physical parameters on the total list in Theorem 5.2 or the separate stress comparison. Positive finite examples show that accurate agreement on one bounded interval is insufficient.
+
 ## Can three neighboring times decide the gap?
 
 On the specified construction, [three readings at each cutoff](paper/adjacent-energy.pdf) determine the threshold in the limit. The event changes with the cutoff. It cycles through a countable family of calibrated local word sums. Its two copies stay a fixed positive physical distance apart. Their extra displacements are $0,h,2h$, where $h$ is the mesh. For each fixed word sum first remove the mesh at fixed physical period along its recurring rows, then take the chosen volume refinement. The scaled differences of disagreement probabilities give
