@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 227 standalone AMS articles, 4184 rendered pages, 680 finite control programs, and 1942 local axiom reports across 196 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 230 standalone AMS articles, 4235 rendered pages, 683 finite control programs, and 1959 local axiom reports across 198 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -196,3 +196,13 @@ The independent control `measured_heat_check.py` uses rational Poisson and logar
 [The three-slab paper](../paper/rotating-bridges.pdf) uses the average of a bounded conditional covariance excess in the unweighted periodic measure. The derivation retains the tangential twist on the diagonal torus. A wrong displacement of every translated input cancels the signal. Using only coordinate continuation can leave a variance of order the spatial volume after normalization. The independent script `no_rate_check.py` tests those issues, including 1,680 exact Fourier reproductions, 15,189 numerical estimates of the slit potential and 12 cyclic identities. The main control checks 2,304 conditional projection triples, 1,299 exact Gram entries, 111 exact filtered identities and 18 numerical antipodal estimates.
 
 The [retained-record argument](../paper/retained-bridges.pdf) needs finite-period estimates through both sides of a separating region. The proof controls the errors from replacing predictions in the original, unweighted law. It applies the auxiliary score bounds after cutoff removal at each fixed period. Its controls include 32 information calculations, 49 finite subgroup orbit weights, 64 displacement identities, 600 projection updates and 200 Green function and spectral identities. The 43 new Lean reports for the pair of papers concern individual inequalities and identities. They do not formalize the conditional information hypotheses, Wilson interpolation, full reconstruction or strict infrared estimate.
+
+## Local entropy, winding currents and shrinking observations
+
+Three bounded reviews examined the [logarithmic estimate](reviews/logarithmic-effects-return.md), [prediction example](reviews/winding-predictions-return.md) and [comparison on the specified Wilson history](reviews/shrinking-probes-return.md). The [decisions and amendments](reviews/local-tests-disposition.md) identify the qualifications on the entropy theorem and on exact conditional averaging after smoothing. The reviews are independent agent checks with the stated source dependencies.
+
+* The [entropy checks](../logarithmic_effects_check.py) test 144 logarithmic inequalities, 121 separated double commutators including overlap controls, 1,152 energy-interval cases and 72 tensor and band identities.
+* The [prediction checks](../winding_predictions_check.py) include exact spin and conditional projection identities, three short periodic examples and a numerical comparison of the same current pairing by two methods on 256 states.
+* The [probe checks](../shrinking_probes_check.py) include 469 moving-width cases, 16 interpolation examples and 65,536 states of a joint law. The disjoint prediction formula was exact. The overlap example gives a nonzero error.
+
+The new PDFs were built from their standalone archives, compared byte for byte and checked on rendered pages. The two added Lean modules were built against the pinned project dependencies. The 17 new standard-axiom reports were checked together with the 1,942 earlier reports after checking that earlier sources were unchanged. These counts describe parts of the arguments, without certifying the full papers or the external construction.

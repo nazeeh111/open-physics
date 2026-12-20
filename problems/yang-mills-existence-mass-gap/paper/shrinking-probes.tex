@@ -1,0 +1,1507 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Shrinking bounded probes for calibrated Wilson correlations}]{hyperref}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{1.4em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\up}{\overline{\mathcal L}}
+\newcommand{\loc}[3]{\href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM/#1.lean\#L#2}{#3}}
+\newcommand{\src}[3]{\loc{#1}{#2}{\texttt{#3}}}
+\newcommand{\paper}[2]{\href{https://github.com/nazeeh111/open-physics/blob/fd7057ddc27dd5be5e161354fa854191edb8d004/problems/yang-mills-existence-mass-gap/paper/#1.pdf}{\emph{#2}}}
+
+\title[Shrinking bounded probes for Wilson correlations]
+{Shrinking bounded probes for calibrated\\ Wilson correlations}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\subjclass[2020]{81T25, 81T05, 60G42, 82B20}
+\keywords{Wilson measure, conditional localization, transfer operator,
+reflection positivity, spectral threshold}
+
+\begin{document}
+\begin{abstract}
+We construct bounded local observations that recover the exponential
+rate of reflected time differences of calibrated Wilson words.
+One function per label suffices, independently of the other
+insertions. With a separation parameter $k$, a choice using
+$O(k^8\log^4 k)$ retained links per insertion has physical radius
+$O(k^{-2}\log k)$. The normalizing factor is subexponential in $k$.
+The absolute error after restoring the normalization decays faster
+than every exponential in $k$ in the ordered regulator limits.
+A transfer interpolation argument includes time steps missing
+the retained grids and all fixed time derivatives. We also give
+a fixed-resolution comparison for continuous spectral tests.
+The inputs are conditional localization and a stopping estimate
+on one Wilson trajectory. We check their finite hypotheses against
+the specified October construction, including mixed label depths
+and spatial ties, taking the cited source theorems as inputs.
+We obtain a rate identity which allows threshold zero.
+\end{abstract}
+\maketitle
+
+\section{Introduction and result}
+
+Renormalized point observables can have large sup norms even
+when their reflected correlations stay bounded. If a proposed
+infrared estimate applies to bounded observations only, one
+must compare the two classes on the same trajectory. At a
+fixed number of lags one can first localize and then clip. An
+error small in this order can exceed the entire signal at a
+large separation. We give a choice of local observations for
+which the error costs no finite exponential rate.
+
+The time difference used here is the reflected square of a
+translate minus the original word, as in \cite{threshold}.
+The conditional localization estimates of \cite{local,central}
+control observables on a sequence of retained fields. The
+comparison in \cite[Sec.~7]{rotating} first tests bounded
+observations at fixed resolution. We separate that argument
+from an approximation in which the resolution changes with
+the lag. The new ingredients are a bound on the discarded tail
+from the multiscale stopping time, a successive replacement of
+individual labels and interpolation on the transfer strip.
+The latter avoids identifying translated block fields at
+incompatible offsets. For spatial ties we use the estimates
+underlying \cite[Sec.~2]{ties}.
+
+\subsection{Units and notation}
+
+Fix $\hbar=c_{\rm light}=1$ and the length unit $a_0=1$.
+The group is a compact connected matrix group with nonabelian
+simple Lie algebra in a fixed faithful unitary representation
+of dimension $n_G$. Set
+\[
+  |g|_*=\norm{g-1}_{\rm HS}/\sqrt{n_G},\qquad
+  w(g)=\tfrac12|g|_*^2=1-n_G^{-1}\operatorname{Re}\Tr g .
+\]
+On a periodic four-dimensional cube of physical period
+$P\in4\N$, $P>0$, with fine mesh $h=a_N$, use the Wilson law
+\cite{wilson}
+\begin{equation}\label{wilson}
+  Z^{-1}\exp\left(-\beta_{N,P}\sum_f w(U_f)\right)
+        \prod_e \dd U_e ,
+       \qquad \beta_{N,P}>0 .
+\end{equation}
+Here $e$ runs over positive links, the measures are Haar
+probabilities, a reversed link carries the inverse and $f$
+runs once over elementary plaquettes. We use the time coordinate
+last. The meshes satisfy $a_{j+1}=a_j/L_j$ with odd
+$L_j\ge3$. A grid point lies on some $a_j\Z^4$. Write
+\[
+     \up X=\limsup_{P\to\infty}\limsup_{N\to\infty}X_{P,N}.
+\]
+The periods and inner meshes are always from the specified
+construction or its indicated subsequences. For bounded complex
+errors we apply $\up$ to their moduli. The notation
+$\epsilon_k=\ee^{-\omega(k)}$ means that $\epsilon_k\ge0$
+and $\epsilon_k\ee^{Ak}\to0$ for every fixed $A>0$.
+All parameters indexed by $k$ are fixed during both regulator
+limits.
+
+Take a word $T$ of $m$ fixed labels at distinct positive-time
+grid points, and write $X_T$ for the product of its calibrated
+fine insertions. These are gauge invariant and bounded at each
+finite cutoff, with fixed stencils in fine steps. Use the
+same representatives under translation and reflected adjoint.
+Different labels may have different reference depths. The
+product on the empty list is one. Reflection
+$\Theta$ in time zero includes link reversal when required
+and complex conjugation. Let $\tau_t$ translate forward by
+$t$. For an observation $F$ define
+\[
+      c_F(t)=\E[(\Theta F)\tau_t F]
+\]
+at nonnegative fine-grid times before wraparound. We suppress
+the indices $P,N$. The unweighted continuum limit of $c_{X_T}$
+at fixed grid times is denoted by $C_T$. Assume the usual
+reflection representation, in particular
+\begin{equation}\label{laplace}
+     C_T(t)=\int_{[0,\infty)}\ee^{-tE}\dd\nu_T(E)
+          \quad (t\ge0),\qquad \nu_T\ge0,\quad \nu_T([0,\infty))<\infty .
+\end{equation}
+Here and below one can also use a common small backward
+translation of the whole positive-time word with the same
+identification. This gives an empty time interval at the
+reflection plane. The measure in \eqref{laplace} is for the
+unweighted hierarchy. We discuss its phase interpretation
+separately.
+
+\subsection{Result}
+
+Use the finite estimates specified in Section~\ref{finite}.
+Section~\ref{source} identifies the inputs on the family
+of \cite{ym}. Write
+\[
+ S_k=\exp((\log\log k)^2),\qquad
+ K_k=\exp(k/S_k^{1/8})
+\]
+for large positive integers $k$. Fix $0<\varepsilon<1$ and
+choose any
+\begin{equation}\label{choices}
+   4\log k\le u_k\le k^{1-\varepsilon},\qquad
+   j=j(k)=\min\{i:a_i^{-1}\ge\ee^{u_k}\},\qquad
+   D_k=\lceil k^2u_k\rceil .
+\end{equation}
+
+\begin{theorem}\label{main}
+For each fixed label $v$ there are gauge-invariant observations
+$Y_{v,k}$ of the original fine field, of modulus at most one,
+supported within physical radius $O(k^2u_k\ee^{-u_k})$ of
+the center in max distance. Before forward averaging each
+uses $O(k^8 u_k^4)$ retained links. They may depend on both
+regulators. Use translates and reflected adjoints of the same
+observations, and let $Y_{T,k}$ be their product for $T$.
+One may additionally smooth each forward average on the
+fine fields to obtain continuous observations satisfying
+the same estimate. The exact conditional-average formula
+is for the functions before this optional step.
+
+For every fixed word and every choice of finite $R_k>0$,
+\begin{equation}\label{compare}
+   \up\ \sup_{0\le t\le R_k}
+   \left|\partial_t^r\left(K_k^{2m}c_{Y_{T,k}}(t)-C_T(t)\right)\right|
+                       =\ee^{-\omega(k)}
+               \qquad(r=0,1,\ldots\ \text{fixed}).
+\end{equation}
+At nonmesh arguments the finite functions mean their
+positive-transfer extensions defined in Section~\ref{interpolate}.
+For $r=0$ the supremum may simply be taken over fine-grid times.
+The comparison is also valid for complex time on disks of radius
+$c_T(1+t)$ about the indicated real times, with some $c_T>0$.
+\end{theorem}
+
+The first choice $u_k=4\log k$ gives the bounds in the abstract.
+Taking $u_k=(\log k)^2$ gives support shrinking faster than
+any inverse power. The number of links counts the arguments
+of the retained function. Its computation may require the
+full finite law. No computational complexity bound is asserted.
+
+For $d>0$ put
+\begin{equation}\label{second}
+  \mathcal D_k(c,d)=c(2kd)-2c((2k+1)d)+c((2k+2)d),\qquad
+  m_T=\inf\supp(\nu_T|_{(0,\infty)}) .
+\end{equation}
+Use $m_T=+\infty$ for the zero restriction and
+$\ee^{-\infty}=0$.
+\begin{corollary}\label{rate}
+For any fixed $0<d_-<d_+<\infty$,
+\begin{equation}\label{rateeq}
+  \lim_{k\to\infty}\up\
+    \sup_{\substack{d_-\le d\le d_+\\d/h\in\N}}
+   \left|\mathcal D_k(c_{Y_{T,k}},d)^{1/(2kd)}-\ee^{-m_T}\right|=0 .
+\end{equation}
+The time width may depend on the regulators and on $k$.
+No divisibility of $P$ by $d$ is needed. All exponents use
+the numerical physical length in the fixed unit.
+\end{corollary}
+
+A common asymptotic upper bound $0<q<1$ on the roots in
+\eqref{rateeq} for a determining family would exclude
+$(0,-\log q)$ from its energy measures. We do not prove
+this bound or an infrared estimate at a specified simultaneous
+sequence $k,N,P\to\infty$.
+
+\section{Finite trajectory and conditional bounds}\label{finite}
+
+Use one Markov trajectory $V_N\to V_{N-1}\to\cdots$ starting
+from \eqref{wilson}. Write
+\[
+  \begin{aligned}
+  b_j&=b_*+s_0\log(1/a_j),& H_j&=\exp((\log\log b_j)^2),\\
+  B_j&=\lceil(\log b_j)^2\rceil,& M_j&=b_jH_j ,
+  \end{aligned}
+\]
+where $b_*>1$ and $s_0>0$. We use $L_j\le \log b_j$ eventually.
+In particular, uniformly for $j$ in $[v/2,4(v+1)]$ as
+$v\to\infty$,
+\begin{equation}\label{scale}
+    b_j=v S_v^{o(1)},\qquad H_j=S_v^{1+o(1)},\qquad
+    M_j=v S_v^{1+o(1)} .
+\end{equation}
+Indeed $b_j\ge c j$ and $b_{j+1}-b_j\le C\log\log b_j$
+for large $j$. Bounding the increments of $\sqrt{b_j}$ first
+gives $b_j=O(j^2)$, then $b_j=O(j\log\log j)$.
+
+We record the precise inputs used from \cite[Sec.~4]{central}.
+The constants may depend on the group, the trajectory, the
+fixed number of insertions, a finite set of depths, bounded
+label norms there and a fixed moment order. They are independent
+of the allowed periods, terminal indices and placements below.
+
+\begin{enumerate}
+\item The forward kernels are covariant under signed coordinate
+permutations, output-grid translations and gauge transformations.
+There is a realization by local independent randomness such
+that the links of $V_j$ in a region, given $V_N$, use only
+the fine field and auxiliary variables within an additional
+physical distance $h_j a_j$, $h_j=H_j^{o(1)}$. We allow an
+extra lattice layer for specifying endpoints. In particular
+disjoint enlarged regions use conditionally independent draws.
+\item Take a set $I$ of marks whose centers at level $j$ have
+pairwise periodic max distances at least $B_j^2$ in retained
+steps, with the corresponding condition at every finer level.
+We only need $j$ sufficiently large. Put
+\[
+  A_{I,j}=\E[X_I\mid V_j],\qquad
+  F_{I,j,D}=\E[A_{I,j}\mid\mathcal B_D(I)],
+\]
+where $\mathcal B_D(I)$ reads the links with both endpoints
+in the union of the radius-$D$ balls about the centers at
+level $j$. In the finite unweighted law, for $1\le p<\infty$,
+\begin{align}
+  \norm{A_{I,j}}_p&\le C_{p,j},\label{moment}\\
+  \norm{A_{I,j}-F_{I,j,D}}_p
+      &\le C_{p,j}\ee^{-\gamma_{p,j}\sqrt D},\label{local}\\
+  \norm{A_{I,j}-A_{U,j}A_{W,j}}_p
+      &\le C_{p,j}\ee^{-\gamma_{p,j}\sqrt D}\label{factor}
+\end{align}
+in the last line for $I=U\sqcup W$ and
+$\dist_j(U,W)\ge D$. The constants can be taken with
+\begin{equation}\label{cost}
+    C_{p,j}\ge1,\qquad
+    \log C_{p,j}\le b_j^{1+o(1)},\qquad
+    \gamma_{p,j}=c_p\,\frac{H_j^{5/3}}{\sqrt{M_j B_j}},
+    \quad c_p>0 .
+\end{equation}
+A fixed separated list of grid points satisfies the distance
+test for all large $j$ and $P$. In fact a fixed positive
+physical separation divided by $a_j$ eventually exceeds
+$B_j^2$. Coordinate ties are allowed.
+\item For the explicit clipping height we use the stopping step
+in the proof of \cite[Sec.~4]{central} on a single mark.
+Reveal the fields from $j$ upwards with the independent
+repair variables. For a stopping time $\sigma\in[j,N]$
+the variable $Z=A_{\{i\},\sigma}$ satisfies
+\begin{equation}\label{stop}
+ \E[Z\mid V_j]=A_{\{i\},j},\quad
+ |Z|\le\ee^{C M_\sigma},\quad
+ \PP(\sigma\ge v)\le\ee^{-v S_v^{4/3}}\quad
+          (4(j+1)\le v\le N).
+\end{equation}
+Indeed, stop at the first successful test or $N$. The event
+of surviving until $v$ requires failure at $j,\ldots,v-1$,
+exactly the persistence event there. The magnitude estimate
+uses the constant threshold in the pointwise test and the
+terminal bound if the stop is at $N$. The reverse filtration
+gives the indicated martingale by the Markov property. The
+optional sampling assertion here uses a bounded stopping
+time at each finite cutoff.
+\end{enumerate}
+
+We use the localization theorem with the central corrections
+to the repairs, so the group need not be simply connected.
+The fixed-moment argument below uses only \eqref{moment}
+through \eqref{cost} at orders $4,2,1$. The evolving scales
+in Theorem~\ref{main} additionally use \eqref{stop}.
+
+\subsection{The last output noise}
+
+For later clarity, suppose that conditional on $V_{j+1}$ and
+the prediction variables the output law on links $e$ is a
+product of densities proportional to
+$\exp(-\kappa\beta w(v_e Q_e^{-1}))$, $\kappa>0$ fixed,
+$0<\beta\le2b_{j+1}$. This is the last draw on the trajectory
+of Section~\ref{source}. For $n$ specified links denote the
+product density by $K(y)$, the marginal density by $p(y)$
+and its inserted version by $p_I(y)$. Since $0\le w\le2$,
+\begin{align}
+  \ee^{-C n b_{j+1}}\le K(y)&\le\ee^{C n b_{j+1}},\nonumber\\
+  p(y)=\E K(y),\qquad
+  p_I(y)&=\E[A_{I,j+1}K(y)] .\label{last}
+\end{align}
+The second equality uses conditional independence of the
+prediction variables from the earlier fine history given
+$V_{j+1}$. For an ordered list of $r$ derivatives in unit
+left-invariant link directions, including repetitions and
+different links, compactness and the product rule give
+\begin{equation}\label{noise}
+       |\partial^r K(y)|\le C_{r,G,\kappa}(1+b_{j+1})^r K(y).
+\end{equation}
+Each direction acts on one link. At fixed $j,n$, differentiation
+under \eqref{last} is justified by \eqref{moment} at $j+1$.
+The quotient $p_I/p$ is smooth with all fixed derivatives
+bounded independently of $N>j$ and $P$. The same argument
+with $A_{\varnothing,j+1}=1$ bounds the ordinary density.
+These estimates concern output links. Differentiating sharp
+flags or choices of minimizing branches in the input field
+would require a separate argument.
+
+\section{A comparison at fixed resolution}\label{fixed}
+
+Assume \eqref{laplace} and its fixed-time identification with the
+ordered bare correlations. In this section let $w_{P,N}$ be
+fine-grid time steps with $\up |w_{P,N}-d|=0$ for some $d>0$.
+An inner subsequence may depend on the period when the
+fixed-period limits of the bare words hold on the full mesh.
+This last property is checked in Section~\ref{source}.
+
+Choose $0<r_0<\tfrac14\min_{x\in T}x_{\rm time}$ for a
+nonempty positive-time word. At fixed sufficiently fine $j$
+use $D=\lfloor r_0/a_j\rfloor$. For $M>0$ let
+$\clip_M(z)=z/\max(1,|z|/M)$ and put
+\begin{equation}\label{fixedF}
+   V^{\rm loc}=F_{T,j,D},\qquad
+   W_{j,M}=\E[\clip_M(V^{\rm loc})\mid V_N] .
+\end{equation}
+The conditional expectation on the right integrates
+the forward draws only. The supports for all large $j$ belong
+to one box strictly inside positive times, independently
+of $P,N$ sufficiently large. The empty word can be represented
+by the constant one.
+
+\begin{proposition}\label{fixedprop}
+For every fixed $l\in\N\cup\{0\}$,
+\begin{equation}\label{fixedlimit}
+  \lim_{j\to\infty}\limsup_{M\to\infty}
+    \up\, |c_{W_{j,M}}(l w_{P,N})-C_T(ld)|=0 .
+\end{equation}
+At fixed $j,M$ take any common successive regulator limits
+of the entries for $l=0,1,\ldots$. They are the moments
+of a positive finite measure $\lambda_{j,M}$ on $[0,1]$.
+For every $g\in C[0,1]$,
+\begin{equation}\label{continuous}
+  \lim_{j\to\infty}\limsup_{M\to\infty}
+    \sup_{\lambda_{j,M}}
+    \left|\int g\,\dd\lambda_{j,M}
+             -\int g(\ee^{-dE})\dd\nu_T(E)\right|=0 .
+\end{equation}
+The conclusions also hold with bounded continuous local
+functions of the bare links in \eqref{fixedF}.
+\end{proposition}
+
+\begin{proof}
+First take an aligned lag $s\in a_j\N_0$, in a fixed compact
+time interval. Reflection and translation keep the two
+enlarged sets disjoint for all large $j,P$. Their distance
+is bounded below by the positive-time margin. The pairing
+of the forward averages therefore equals the pairing of the
+clipped retained functions. Use common bounds $B\ge1$ and
+$\gamma>0$ at $j$ from \eqref{cost} for orders $1,2,4$ and
+the required sublists. The discarded $L^2$ norm in
+\eqref{fixedF} is at most $B^2/M$. By Cauchy--Schwarz and
+\eqref{local}, replacing both clipped functions by the full
+conditional observables costs at most
+$2B^3/M+2B^2\ee^{-\gamma\sqrt D}$. Now apply \eqref{factor}
+to the reflected union and remove conditioning. Thus
+\begin{equation}\label{fixedbound}
+   |c_{W_{j,M}}(s)-c_{X_T}(s)|
+       \le 2 B^3/M+3 B^2\ee^{-\gamma\sqrt D}.
+\end{equation}
+For fixed $j$ there are only finitely many such $s$ in the
+interval. Take the ordered limits, keeping the same bare
+representatives. The second term tends to zero as $j\to\infty$
+because $\gamma=b_j^{-1/2+o(1)}$ and
+$a_j^{-1}=\exp((b_j-b_*)/s_0)$.
+
+For $l>0$ and $s_*=ld$ put
+$x=a_j\lfloor s_*/a_j\rfloor$. Eventually
+$l w_{P,N}$ lies between $x-a_j$ and $x+2a_j$ in the two
+limits. The finite function $c_{W_{j,M}}$ is convex in this
+interval by Lemma~\ref{transfer} below. Its upper chord uses
+these two endpoints. A lower bound is the extrapolated
+secant through $x+2a_j,x+5a_j$, with coefficients of
+absolute sum at most three. Consequently its error from
+$C_T(s_*)$ is bounded in upper limit by three times the
+right side of \eqref{fixedbound} plus three times the
+oscillation of $C_T$ within $5a_j$ of $s_*$. This proves
+\eqref{fixedlimit}. Lag zero is already aligned.
+
+At each fixed $j,M$ all entries have absolute value at most
+$M^2$. Successive diagonal extractions exist. Both Hankel
+matrices $(c_{i+l})$ and $(c_{i+l+1})$ of any resulting
+sequence are positive on finite lists by the transfer
+expansion in Lemma~\ref{transfer}. On polynomials let
+$\ip{x^i}{x^l}=c_{i+l}$. The sequence
+$a_n=\norm{x^n p}^2$ is bounded and satisfies
+$a_{n+1}^2\le a_n a_{n+2}$ by Cauchy--Schwarz. Hence
+$a_1\le a_0$, including when $a_0=0$. Multiplication by
+$x$ descends to the quotient and extends to a positive
+self-adjoint contraction. Its measure at $1$ gives
+$\lambda_{j,M}$. The masses are bounded in the outer
+limits by \eqref{fixedlimit} at $l=0$. Approximation by
+polynomials proves \eqref{continuous}.
+
+Finally at fixed regulators one can smooth any bounded
+measurable local observation on its finite product of link
+groups with independent conjugation-invariant, inversion-symmetric
+approximate identities. The smoothed functions preserve the
+bound, locality and gauge invariance. Left and right translations
+commute with the smoothing, as does inversion. Convergence in
+$L^2$ of product Haar implies the same under the fixed finite
+Wilson law since its density is bounded there. Choose the
+error tending to zero with $N$ for each $j,M$, and use the
+same smoothing on all translates and reflected copies.
+Cauchy--Schwarz leaves the scalar limits unchanged.
+\end{proof}
+
+\begin{corollary}\label{window}
+If the image of $\nu_T$ under $E\mapsto\ee^{-dE}$ charges
+a relatively open interval $I\subset[0,1]$, some fixed $j,M$
+and a single real polynomial $p$ give
+$\int p\,\dd\lambda_{j,M}>0$ for every such limit, with
+$p\le0$ on $[0,1]\setminus I$. In particular a nonzero
+positive-energy part is detected at fixed resolution.
+Conversely if for a common $q\in(0,1)$ all these bounded
+observations satisfy in the successive limits
+\[
+         \int |p(x)|^2(q-x)(1-x)\dd\lambda_{j,M}(x)\ge0
+                   \qquad(p\in\C[x]),
+\]
+then $\nu_T((0,-d^{-1}\log q))=0$.
+\end{corollary}
+\begin{proof}
+Take a continuous nonnegative function supported in $I$ with
+positive integral. Approximate it uniformly and subtract the
+approximation error to obtain the first polynomial. Apply
+\eqref{continuous}. For the converse pass each polynomial
+inequality by \eqref{continuous}, then approximate square
+roots of nonnegative continuous functions supported in
+$(q,1)$. The multiplier is strictly negative there.
+\end{proof}
+
+\section{One local observation per insertion}\label{shrinking}
+
+We now let the resolution depend on $k$ as in \eqref{choices}.
+At this crossing,
+\begin{equation}\label{cross}
+   u_k\le\log(1/a_j)\le u_k+O(\log\log u_k),\qquad
+   b_j\asymp u_k,\qquad j\le 1+u_k/\log 3 .
+\end{equation}
+Indeed the preceding level has $b_{j-1}<b_*+s_0 u_k$ and
+$L_{j-1}\le\log b_{j-1}$. Thus for every fixed $p$
+\begin{equation}\label{compete}
+    \log C_{p,j}=o(k),\qquad
+    \frac{\gamma_{p,j}\sqrt{D_k}}{k}
+         \asymp \frac{H_j^{7/6}}{\log b_j}\longrightarrow\infty .
+\end{equation}
+Here the positive exponent comes from $5/3-1/2=7/6$.
+It is important that the stretched exponential in \eqref{local}
+is in retained steps. At the same time
+\begin{equation}\label{radius}
+     a_j(D_k+h_j+2)=O(k^2u_k\ee^{-u_k})=o(1).
+\end{equation}
+
+\begin{lemma}\label{clipping}
+At the level in \eqref{choices}, for a single insertion $i$
+and any sub-$\sigma$-algebra $\mathcal B$ of the field $V_j$,
+put $F=\E[A_{\{i\},j}\mid\mathcal B]$. Uniformly in the
+allowed finite laws with $N\ge j$,
+\[
+             \norm{F-\clip_{K_k}F}_2=\ee^{-\omega(k)} .
+\]
+\end{lemma}
+\begin{proof}
+Set $v=\lfloor k/S_k^{7/6}\rfloor$. Then $v\ge4(j+1)$
+eventually, and $S_v/S_k\to1$. For the latter, the change
+in the square of $\log\log k$ is
+$O((\log\log k)^3/\log k)$. By \eqref{scale} and eventual
+monotonicity of $M_i$,
+\[
+ \max_{j\le i\le v} C M_i
+       \le k S_k^{-1/6+o(1)} \le \log K_k,\qquad
+ v S_v^{4/3}\sim k S_k^{1/6}.
+\]
+The function $z\mapsto (|z|-K_k)_+^2$ is convex. Apply
+conditional Jensen to $F=\E[Z\mid\mathcal B]$ in
+\eqref{stop}. The squared error is at most
+\[
+   \sum_{i=v}^N \exp(2 C M_i-i S_i^{4/3})
+       \le C'\exp(-v S_v^{4/3}/2).
+\]
+The sum is zero when $N<v$. For the last inequality use
+$2CM_i\le i S_i^{4/3}/2$ eventually and sum a geometric
+series. Taking square roots proves the assertion.
+\end{proof}
+
+Define, for a mark $i$ with label $v_i$,
+\begin{equation}\label{single}
+     G_i=\clip_{K_k}(F_{\{i\},j,D_k}),\qquad
+     Y_{v_i,k}=K_k^{-1}\E[G_i\mid V_N].
+\end{equation}
+Choose the functions at the origin and translate on the
+$j$-grid. The invariance of the joint law, the covariance
+of the kernels and the positive densities of the local
+marginals justify these choices. Radial clipping commutes
+with conjugation. We may use invariant versions by averaging
+over the compact gauge group. For reflected adjoints one
+takes the reflected adjoint of the same function.
+
+\begin{proposition}\label{singleprop}
+For a fixed finite list $I$ at $j$-grid points of pairwise
+physical separation at least a fixed $\delta>0$ in the
+periodic max distance,
+\begin{equation}\label{singlebound}
+ \left|\E X_I-K_k^{|I|}\E\prod_{i\in I}Y_{v_i,k}\right|
+                 \le \epsilon_k,\qquad \epsilon_k=\ee^{-\omega(k)} .
+\end{equation}
+The bound holds before the regulator limits with constants
+uniform in such placements. The continuous versions of the
+single-label functions can be used as well.
+\end{proposition}
+\begin{proof}
+Take $N\ge j$ and $k$ large enough. Each membership, separation
+and support test follows from \eqref{cross}--\eqref{radius}.
+In particular every finer level $l$ has $\delta/a_l\ge B_l^2$.
+All the enlarged dependence regions of the $G_i$ are pairwise
+disjoint. Conditional independence given $V_N$ gives the
+exact identity
+\begin{equation}\label{disjoint}
+     K_k^{|I|}\E\prod_{i\in I}Y_{v_i,k}=\E\prod_{i\in I}G_i .
+\end{equation}
+This accounts for the shared site randomness in a block
+step. Merely using disjoint output link sets would not suffice.
+
+Order the list and put $I_r=\{r,\ldots,|I|\}$ and
+$A_{\varnothing,j}=1$. The identity
+\[
+ A_{I,j}-\prod_iG_i
+   =\sum_{r=1}^{|I|}\left(\prod_{i<r}G_i\right)
+            (A_{I_r,j}-G_r A_{I_{r+1},j})
+\]
+gives an $L^1$ estimate without a moment order growing with
+the arity. Each parenthesis on the right has norm at most
+\[
+  C_{1,j}\ee^{-\gamma_{1,j}\sqrt{D_k}}
+  +C_{2,j}\big(C_{2,j}\ee^{-\gamma_{2,j}\sqrt{D_k}}
+                         +\ee^{-\omega(k)}\big).
+\]
+Indeed insert $A_{\{r\},j} A_{I_{r+1},j}$, use
+\eqref{factor} if the second group is nonempty, then
+Cauchy--Schwarz, \eqref{local} and Lemma~\ref{clipping}.
+By \eqref{compete} the bound is $\ee^{-\omega(k)}$.
+The prefactors in the sum cost at most $K_k^{|I|}=\ee^{o(k)}$.
+Taking expectations proves \eqref{singlebound}.
+
+The number of positive links in one retained ball is
+at most $4(2D_k+1)^4$. For a continuous version use the
+smoothing in Proposition~\ref{fixedprop} on the normalized
+$Y_{v,k}$ with $L^2$ error at most $\ee^{-k^2}$ at the
+given regulators. Make one choice for all translates and
+reflections of each label. The product error after rescaling
+is at most $|I|K_k^{|I|}\ee^{-k^2}$. This last replacement
+uses no enlarged support. The exact formula \eqref{disjoint}
+refers to the unsmoothed version.
+\end{proof}
+
+The distinction between the two projections is useful.
+The first in \eqref{single} uses the joint law and can
+depend on the period. The second is the forward operation
+on the actual field. Neither uses a character weight.
+The spectral question after \eqref{singlebound} concerns
+the ordinary dependence between the $G_i$ under the
+retained law. That dependence has not been factored.
+
+\section{Transfer and interpolation}\label{interpolate}
+
+\begin{lemma}\label{transfer}
+For a bounded bare observation $F$ in $[0,b]$ with
+$0<2b<P$ and $b/h\in\N$, the pair $c_F(t)$ has a holomorphic
+extension to $0<\operatorname{Re}t<P-2b$ of modulus at most
+$\norm F_\infty^2$. At interior real times it is nonnegative
+and convex. For fixed $s>0$, the centered difference
+\[
+      \Delta_s c(t)=c(t-s)-2c(t)+c(t+s)
+\]
+is nonnegative and convex in $t$ and nondecreasing in $s$
+where defined. A strict positive-time margin permits
+extension past zero.
+\end{lemma}
+\begin{proof}
+We give the transfer argument to specify the estimates for
+the present representations. See also \cite{luscher}.
+The Wilson one-step kernel on spatial slices is a positive
+self-adjoint operator $T$. Indeed, with temporal links fixed
+to the identity, the temporal plaquette factors are products
+of the kernel
+\[
+  \exp(-\beta)\exp\big((\beta/n_G)
+       \operatorname{Re}\Tr (u v^{-1})\big).
+\]
+The exponent apart from the constant is a nonnegative
+multiple of a real Gram kernel. The exponential series and
+tensor products give positivity. Integrating the temporal
+links averages one endpoint by site gauge transformations,
+giving the orthogonal gauge projection, which commutes with
+this kernel by simultaneous invariance. The square roots of
+the spatial weight multiply on both sides. All the kernels
+are bounded at fixed regulators and act on product Haar
+spaces.
+
+Let $B$ be the strip kernel with $F$ inserted, splitting
+face weights equally. Then $B$ is Hilbert--Schmidt for
+$b/h\ge1$, reflection gives the adjoint and the empty strips
+give transfer powers. In an orthonormal eigenbasis of $T$
+with eigenvalues $\lambda_i$ the expansion is
+\begin{equation}\label{trace}
+ c_F(t)=
+ \frac{\sum_{i,j}|B_{ij}|^2
+       \lambda_i^{t/h}\lambda_j^{(P-2b-t)/h}}
+      {\Tr T^{P/h}} .
+\end{equation}
+For zero eigenvalues use zero at positive real part and
+$0^0=1$ at an empty gap. The formula holds at integer mesh
+times by composition. At the two endpoints the sums are
+bounded after normalization by $\norm F_\infty^2$ by the
+original probability law. At interior complex times the
+absolute series is bounded by the geometric interpolation
+of these two sums by H\"older. Normal convergence on compact
+subsets follows by bounding the terms by the sum of their
+endpoint majorants. This proves the asserted extension.
+
+Each surviving term on the real interval is a positive
+multiple of $\exp(\theta t)$ with $\theta$ real. The
+centered difference multiplies this term by
+$2\cosh(\theta s)-2$. The assertions follow, even for the
+increasing exponentials of a finite periodic trace. If the
+support starts after a positive grid time $\sigma$, apply
+the same argument to $\tau_{-\sigma}F$ at $t+2\sigma$.
+Translation invariance gives the original pair at all
+nonnegative mesh times. One may fix this padded strip as the
+definition of the extension, including at zero.
+\end{proof}
+
+For example a finite comparison on a coarser time grid
+uses only secants. Let $x\le t\le x+a$, $a>0$, and
+$s_-\le s\le s_+$ with $s_->0$. Write $f_\pm=\Delta_{s_\pm}c$
+and $v=(t-x)/a$. In the interior of the strip,
+\begin{equation}\label{secants}
+\begin{split}
+ f_-(x+a)+(1-v)\big(f_-(x+a)-f_-(x+2a)\big)
+       &\le \Delta_s c(t)\\
+       &\le (1-v)f_+(x)+v f_+(x+a).
+\end{split}
+\end{equation}
+This follows by applying convexity at the two fixed widths.
+The lower bound uses a forward secant. A monotonicity
+assumption in the center time would fail on the far side
+of a periodic trace.
+
+\subsection{Interpolation at many aligned times}
+
+For positive sequences $d_k$ with $d_k\le k^{-4}$, let
+the sample times be the nonnegative integer multiples of
+$d_k$. The following elementary estimate keeps track of
+the amplification of sample errors.
+
+\begin{lemma}\label{complex}
+Fix $\sigma>0$. Suppose $f_{P,N,k}$ is holomorphic on the
+closed disks of radii $\rho(t)=(t+\sigma)/2$ about
+$0\le t\le R_k$ for sufficiently large regulators at each
+fixed $k$. Suppose further that on their union its modulus
+is at most $B_k=\ee^{o(k)}$, and that
+\begin{equation}\label{sample}
+  \up\,\max_{\substack{x\in d_k\N_0\\ x\le 2R_k+2\sigma}}
+     |f_{P,N,k}(x)|\le\epsilon_k=\ee^{-\omega(k)}.
+\end{equation}
+Assume $f$ is defined at these sample points.
+Then
+\[
+   \up\,\sup_{\substack{0\le t\le R_k\\|z-t|\le\rho(t)/8}}
+     |f_{P,N,k}(z)|=\ee^{-\omega(k)} .
+\]
+On the disks of half the latter radii the conclusion holds
+for every fixed derivative.
+\end{lemma}
+\begin{proof}
+Enlarge $\epsilon_k$ to at least $\ee^{-k^2}$, write
+$\epsilon_k=\ee^{-k b'_k}$, and choose
+$n=\lceil k\sqrt{b'_k}\rceil$. Thus $b'_k\to\infty$,
+$n/k\to\infty$, $n=o(k b'_k)$ and $n d_k\to0$.
+
+For each $t$ put $\rho=\rho(t)$. Choose $n$ equally spaced
+targets in $[t,t+\rho/16]$ including the endpoints, rounding
+each up to a sample time $x_i$, $0\le i<n$. For all large
+$k$ they satisfy
+\[
+    |x_i-t|\le\rho/8,\qquad
+    |x_i-x_l|\ge \rho\,|i-l|/(32n).
+\]
+These tests are in the finite list in \eqref{sample}.
+On $|z-t|\le\rho/8$ the sum of absolute Lagrange coefficients
+is at most
+\[
+      \sum_{i=0}^{n-1}
+           \frac{(8n)^{n-1}}{i!(n-1-i)!}
+       =\frac{(16n)^{n-1}}{(n-1)!}\le C^n .
+\]
+The Cauchy remainder on $|w-t|=\rho$ has modulus at most
+$2B_k(2/7)^n$. Indeed its integrand apart from
+$f(w)/(w-z)$ and the Cauchy factor is
+$\prod_i\big((z-x_i)/(w-x_i)\big)$, bounded by $(2/7)^n$.
+All choices use the same upper bound on the finite maximum.
+Taking the upper limits gives at most
+$C^n\epsilon_k+2B_k(2/7)^n=\ee^{-\omega(k)}$.
+The derivative estimate follows from Cauchy's formula
+since $\rho\ge\sigma/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose a fixed grid $\sigma>0$ smaller than half the earliest
+insertion time. For large $k$ use the shifted versions of the
+word and its probes in Lemma~\ref{transfer}. Both retain a
+positive-time margin. The continuum function extends to
+$\operatorname{Re}t>-2\sigma$ by the representation of the
+shifted word at $t+2\sigma$. It agrees on the real axis with
+\eqref{laplace} by translation of the pair and continuity.
+Apply Lemma~\ref{complex} with
+\[
+   f_{P,N,k}(t)=K_k^{2m}c_{Y_{T,k}}(t)-C_T(t),\qquad
+   d_k=a_{j(k)} .
+\]
+The bound on the disks follows from Lemma~\ref{transfer}
+and the finite mass of the shifted continuum measure, the
+period being sufficiently large at this fixed $k$. At the
+sample times the reflected union stays separated by a
+fixed positive amount determined by $T$ once the period
+avoids wraparound. Apply Proposition~\ref{singleprop}
+to those $2m$ insertions. Its error is uniform in the
+sample points. The remaining bare comparisons converge
+at each point by the fixed-time assumption, including
+spatial ties. Only a finite maximum is taken at each $k$.
+This gives \eqref{sample} and proves the theorem. For
+the empty word the comparison is exact.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{rate}]
+The limit expression after rescaling is
+\begin{equation}\label{ideal}
+ \mathcal D_k(C_T,d)=\int \ee^{-2kdE}(1-\ee^{-dE})^2\dd\nu_T(E).
+\end{equation}
+It is nonnegative, as is the finite second difference by
+Lemma~\ref{transfer}. If $m_T<\infty$, then for any
+$\eta>0$ there is a compact interval contained in
+$(0,m_T+\eta)$ with positive measure. On this interval the
+factor $(1-\ee^{-dE})^2$ has a strictly positive lower
+bound independent of $d\in[d_-,d_+]$. Consequently
+\[
+   c_\eta \ee^{-2kd(m_T+\eta)}
+     \le \mathcal D_k(C_T,d)
+     \le \nu_T([0,\infty))\ee^{-2kd m_T}.
+\]
+Use Theorem~\ref{main} with $R_k=(2k+2)d_+$.
+The error after rescaling is at most four times that in
+\eqref{compare} for $r=0$. In the ordered upper limits
+it is negligible relative to the displayed lower bound,
+uniformly in $d$. The root of $K_k^{2m}$ tends uniformly
+to one. Take the roots and then let $\eta$ tend to zero.
+If $m_T=\infty$, the ideal difference vanishes and the
+superexponential absolute bound alone suffices.
+\end{proof}
+
+\section{Identification on one Wilson construction}\label{source}
+
+We give the details for the source \cite{ym}, including
+the quantifiers in the common expansion. The links in this
+section point to individual declarations at the fixed
+revision. The argument is mathematical, taking the indicated
+source theorems with their stated hypotheses. It is not a
+formalization or an independent kernel recheck of \cite{ym}.
+We use the localization theorem and its proof in
+\cite[Sec.~4]{central}. See also the same-depth calculation
+in \cite{local}.
+
+\begin{proposition}\label{construction}
+Fix a connected group as above and a positive kernel penalty.
+Take $R$ to be the
+\src{Independent/ConstructionRun}{12-L31}{fundedRun}
+of \cite{ym}, with its own family, history and label
+representatives. For any fixed finite list of label depths
+and bounds on the coefficient norms, the finite inputs in
+Section~\ref{finite} apply to this family, uniformly over
+its allowed separated placements. Along the order and table
+of \src{Nonperturbative/Continuum}{26-L48}{continuum\_with\_position\_tests}
+the fixed-time identifications in \eqref{laplace} apply
+also at individual coordinate ties. At each fixed period
+one may further use arbitrary cofinal inner mesh sequences.
+\end{proposition}
+
+\subsection{Fixing the run}
+\noindent\emph{Proof of Proposition~\ref{construction}.}
+
+The type \src{Gauge/MatrixGroup}{22-L27}{Gauge} specifies a
+closed unitary matrix group and
+\src{Gauge/Lie}{178-L182}{Simple} concerns its Lie algebra.
+Connectedness is imposed here for the repair theorem.
+The \src{Gauge/MatrixGroup}{112-L117}{price} is $w$ above.
+The proof of \src{Nonperturbative/Headlines}{17-L26}{existence}
+uses $R$ before choosing the extraction order.
+The property of the selected witness in
+\src{Independent/ConstructionRun}{14-L31}{constructionRun}
+gives a campaign and
+\src{R2I/Campaign/Accepted}{60-L73}{Funded} on this very
+run. We use its entries \texttt{fixed} and \texttt{stoves}.
+In addition
+\src{FullVolume/Cross}{30-L53}{Run.family} uses the fields
+and transfers of $R$, with \texttt{makes}. The first
+conjunct of \src{FullVolume/Cross}{65-L75}{Run.again}
+gives \texttt{scrim}. By
+\src{MergeProof/Biscuit}{29-L34}{Scrim} its \texttt{costs}
+gives \src{MergeProof/Badlands}{42-L50}{Geyser} and its
+\texttt{back} bounds the permitted multiplicity from below
+by one. We discard the separate existence assertion in the
+second conjunct of \texttt{again}. This use of the specified
+run is stronger than invoking an arbitrary witness of an
+existential public statement.
+
+\subsection{Schedule and kernels}
+
+The \src{Lattice/Scale}{28-L43}{schedule} fixes the ratios
+and periods. Its \src{Lattice/Scale}{99-L124}{scale} is
+$\log(1/a_j)$. The entries
+\src{RG/History}{79-L91}{hatBeta} and \texttt{monitor}
+are $b_j,H_j$, with
+\loc{Gauge/Casimir}{174-L176}{positive slope}. The
+\src{RG/History}{97-L118}{Fits} conditions imply $b_*>1$.
+The \loc{RG/History}{213-L249}{selected history} gives
+the actual represented inverse coupling
+$\beta_j\in[b_j/2,2b_j]$ at each $j\le N$, with possible
+dependence on $P,N$. The terminal density is the
+\src{Wilson/Law}{55-L99}{bare} density with the
+\loc{Wilson/Law}{29-L29}{plaquette energy} of \eqref{wilson}.
+Successive unnormalized densities are exact pushes with the
+same total integral.
+
+Write $J_j$ for the profile index, $\sigma_j$ for the path
+width, $\lambda_j$ for the selector relaxation length and
+$C_j$ for the column bound. Here $C_j$ has no moment index.
+From \texttt{stoves} and
+\src{OPE/Therm/Request}{12-L27}{Offstage} we have
+$L_j,J_j\le\log b_j$. The path budgets, $C_j$,
+$\sigma_j^{-1},\lambda_j$ and the inverse linear clipping
+coefficient are $O(\log b_j)$. Also $J_j$ increases weakly
+to infinity with increments at most one. The logarithmic
+cost inequality of \texttt{Fits} gives
+\begin{equation}\label{columns}
+   \log L_{j-1}\ge J_j^2\log 2,\qquad
+   \log C_j\le\log L_{j-1}\quad(j\ge1)
+\end{equation}
+since \src{RG/History}{45-L61}{Stage} requires $C_j\ge1$.
+
+The \loc{RG/Block}{32-L79}{step density} is obtained by
+independent frame tags at the sites, then independent
+prediction tags at the links given those frames, and
+finally independent relative-link noises. The tag masses
+are \loc{RG/Measurable}{103-L138}{measurable and normalized}.
+Use independent uniforms for the tags and fresh independent
+noise per output link at every level. A frame is shared
+among all incident links. Its
+\loc{RG/Patch}{50-L55}{patch radius} at the step
+$j+1\to j$ is $(J_{j+1}+3)L_j$ in input units.
+The \loc{RG/Patch}{102-L155}{axial and minimizing frames}
+use ordered coordinate paths within the patch. The minimizing
+choice is local by uniqueness on the active branch, as
+required in \src{RG/Patch}{173-L185}{Branches}.
+The connector uses the two endpoint frames and straight
+paths of length $L_j$. Thus a one-step radius
+$R_j a_j$ with $R_j=C(J_{j+1}+1)\ge2$ suffices.
+The geometric decrease in $a_j$ and the bound on increments
+of $J_j$ give
+\[
+  \sum_{i=j}^{l-1}R_i a_i\le h_j a_j,\qquad
+  h_j=C'(J_j+1),\qquad h_j/L_{j-1}\to0 .
+\]
+Take $C'$ large enough to include plaquette tests and at
+least three extra layers. The last limit uses \eqref{columns}.
+The covariance in law is in
+\src{RG/History}{120-L134}{BlockControl}. The final
+one-link density is precisely the kernel used in
+\eqref{last}, with $\beta=\beta_{j+1}$. It is strictly
+positive at every field. Together with the
+\loc{RG/Block}{114-L155}{tag and noise masses} this proves
+positivity of every pushed density everywhere, as needed
+for evaluations on repaired fields.
+
+\subsection{The unmarked action}
+
+Suppress the level index and set $t=H/\sqrt b$.
+A flag is a vertex of a plaquette of chord above $t$.
+Let $S$ be the action in
+\src{RG/History}{176-L184}{Rep.exponent} after removing the
+volume constant and changing sign. Thus $S$ consists of the
+\loc{RG/PathActions}{210-L242}{principal action averaged over signed axes}
+plus the regular additive remainder. Write its normalized
+density as
+\[
+        W(V)=\mathcal Z^{-1}\ee^{-S(V)}G_\varnothing(V).
+\]
+Here $\mathcal Z$ incorporates removal of the same volume
+constant. Choose the fixed constants $A_0,C_0$ of the repair
+theorem of \cite{central} and put $q=\lceil A_0/\sqrt t\rceil$.
+Let $n_*$ count plaquettes with chord above $t/C_0$.
+The needed bounds are
+\begin{align}
+ S(V)&\ge H^{7/4}n_* -H^{1/8}|\Lambda_j|,\qquad
+     \mathcal Z\ge\ee^{-H^{1/8}|\Lambda_j|},\label{costaction}\\
+ S(V')-S(V)&\le b H^{1/4}n .\label{costchange}
+\end{align}
+Here $\Lambda_j$ is the site set. In \eqref{costchange}
+changed links lie in $n$ boxes of sides in $[q,2q]$ and
+all plaquettes containing changed links in $V'$ have
+chord at most $t$.
+
+For completeness, the clipped cost of a chord $z$ is
+$\beta_j c_2 z^2/2$ below or at $t$ and
+$\beta_j c_1 t z$ above. We have $0<16c_1<c_2\le1$ by
+\src{RG/PathActions}{138-L146}{Clip} and the diagonal of
+\src{RG/PathActions}{158-L185}{metric\_zero}.
+Every counted plaquette thus costs at least
+$cH^2/\log b$. The row squares are nonnegative.
+The \loc{RG/PathActions}{37-L56}{curvature slots}
+use isometric transports with
+\loc{Gauge/Curvature}{62-L62}{curvature norm} bounded by
+the plaquette chord. On a healthy footprint the absolute
+value of an \src{RG/PathActions}{84-L108}{atom} of degree
+$l$ is bounded by $t^l$ times the sum of absolute coefficients.
+The cubic and quartic sums have cost at most
+$C b\log b\,(t^3+t^4)=o(1)$ per anchor. The quadratic
+loop sum costs at most $2H^{1/J_j}t^2=o(1)$.
+The regular additive remainder costs at most $b^{-11/10}$
+per anchor by \src{RG/Activities}{98-L111}{EBound} and
+the empty derivative list of
+\src{RG/Masks}{144-L166}{supBounds}. This proves the first
+bound in \eqref{costaction}. For the other one put every
+link within $b^{-1/2}$ of the identity. There are no flags,
+$G_\varnothing=1$, and the row bounds give total cost per
+site at most $C(\log b)^C$. The negative log Haar volume
+per site is $O(\log b)$ by local coordinates. These costs
+are $o(H^{1/8})$.
+
+For \eqref{costchange}, each changed plaquette costs in
+the new clipped part at most $C H^2$. For a kept row at
+an anchor $x$, the selector bounds the chord of each
+plaquette based at $y$ by $t\ee^{\dist(x,y)/\lambda_j}$.
+The sum of absolute row coefficients weighted by
+$\exp(\sigma_j l)$, with $l$ the slot length including
+the transport, is $O(\log b)$. Since
+$\lambda_j\sigma_j\ge12$, the row norm is at most
+$Ct\log b$. At an anchor of distance $r$ from the altered
+links, the selector cannot switch for
+$r>C+\lambda_j\log(2/t)$. At such distances the difference
+of a row kept in both fields is bounded by
+\[
+    C t \log b\,\exp(-\sigma_j(r-C)_+/2).
+\]
+Indeed each altered term must reach a changed link. The same
+exponential tail applies to the masked atoms with the
+respective magnitude bounds, allowing an extra layer of
+plaquette reads. For the additive terms a changed value
+requires a support reaching within one step of an altered
+link. A connected cover by $l$ radius-$B$ balls has diameter
+at most $(2B+1)l$. The support weight $\ee^{100l}$ therefore
+bounds the sum of changes at one anchor by
+$C b^{-11/10}\ee^{-c(r-C)_+/B}$. These comparisons hold
+in each signed orientation. Summing over anchors with at
+most $C(1+r)^3$ per radial shell per changed link gives
+$C H^2(\log b)^C$ per changed link. There are at most
+$C q^4 n$ such links and $q^4=O(b/H^2)$. This proves
+\eqref{costchange}.
+
+\subsection{One expansion for every sublist}
+
+We give the representation before integrating the retained
+field. This is essential because a bound on a single
+coefficient after integration would not control either
+conditional factorization or localization.
+
+At a fixed $j<N$ take all subsets of the finite set of
+occurrences as modes, as in
+\src{Overlay/Terminal}{25-L28}{census}. In the
+\loc{Marker/Console}{21-L70}{marker algebra} the variables
+$\xi_i$ commute and $\xi_i^2=0$. Multiplication uses
+disjoint decompositions of the target subset. With
+$\xi_I=\prod_{i\in I}\xi_i$ the
+\loc{MergeProof/Bungalow}{52-L60}{initial polynomial}
+is the unnormalized Wilson density times
+\begin{equation}\label{birth}
+ \exp\Big(\sum_i\xi_i X_i\Big)=\prod_i(1+\xi_i X_i)
+                       =\sum_I \xi_I X_I .
+\end{equation}
+The \loc{Marker/Truncated}{24-L38}{finite exponential}
+runs through the full cardinality. In particular the
+coefficient of a set of distinct names is the mixed derivative
+at zero, once in each named source, without a factorial.
+No repeated derivatives are required.
+
+Push the polynomial by the actual kernels down to $j$.
+This is a finite-dimensional integral. The input is
+continuous on the compact fine configuration space, the
+branch kernels are bounded at fixed regulators, and the
+push is linear over real scalars in the integrand with
+real kernel. Thus every complex coefficient is pushed
+separately. If $q_j$ is the result, $[\xi_\varnothing]q_j$
+is the represented unnormalized density and
+\begin{equation}\label{ratio}
+     A_{I,j}(V)=\frac{[\xi_I]q_j(V)}
+                         {[\xi_\varnothing]q_j(V)} .
+\end{equation}
+This is Bayes' formula for the single joint chain. In
+particular the same polynomial applies to all sublists
+and to every field at this level.
+
+We detail the hypotheses of
+\src{MergeProof/West/Sylva}{8-L23}{Geyser.sylvan}.
+This is the mixed-depth version of
+\src{MergeProof/Badlands}{51-L58}{Geyser.at}.
+Take the stop $k$ in that declaration equal to our $j$.
+For each occurrence $i$ use its own depth $d_i$ with
+$\operatorname{ref}(d_i)\le j$. Use its actual successive
+embeddings for the locations from $j$ to $N$ and pad the
+unused locations arbitrarily. The test
+\src{MergeProof/Paddle}{20-L23}{Migrating} holds by
+construction, \src{Extra/MULTISOURCE_BOUNDS/Root}{95-L95}{Occupancy}
+by multiplicity one, and \texttt{Drake} by pairwise
+separation at least $B_j^2$. The distance in
+\src{Lattice/Site}{78-L81}{separation} is the maximum
+of the periodic coordinate distances. There is no condition
+of separation in each coordinate. Use identity motions
+with translated centers, or the signed and conjugate motions
+in \src{MergeProof/Weathervane}{10-L15}{stepUp}.
+The equalities in
+\loc{Source/Construction}{70-L98}{translation, reality and rotated}
+implement the same bare operations.
+
+For $A\ge1$ bounding the reference coefficient norms, put
+\begin{equation}\label{purse}
+    w'_i=\frac{a_j^{d_i} b_j^{-\omega_i}}
+                       {A C_j\prod_{l=1}^j C_l},
+     \qquad \omega_i=\src{MergeProof/Tender}{11-L12}{winter}(G,d_i) .
+\end{equation}
+Here \texttt{winter} is a fixed integer. Formula
+\eqref{purse} follows from
+\src{Bid/Fuels}{87-L90}{width} and
+\src{MergeProof/Traps}{19-L33}{plumR}. The estimate
+\texttt{stocking} bounds $w'_i$ times
+\src{Next/RANK/Insiders}{48-L50}{moneys} by
+$\src{MergeProof/Stove}{37-L37}{fly}(d_i,j)$.
+Since \texttt{moneys} equals $C_j$ times the nonnegative
+\texttt{paid} and $C_j\ge1$, this gives the required
+inequality for the latter. Integrability, the initial value
+and the recursion are exactly those of \eqref{birth} and
+the push just described. Compare the invocation in
+\src{MergeProof/West/Lais}{48-L62}{caughtX}, using here
+all modes of the actual finite list. At the stop,
+\src{MergeProof/Paddle}{12-L18}{marines} leaves each
+weight unchanged, and
+\src{MergeProof/ChaletS}{28-L28}{topPitch} gives $100$
+by \texttt{fixed} since $j<N$. We have not used the
+nonterminal exponent at $j=N$.
+
+The conclusion \src{MergeProof/Accent}{13-L46}{Served}
+represents $q_j$ as the common vacuum exponential times a
+finite regular exponential and a sum over the forced
+supports. Write $\eta=\exp(-b H^{1/4})$ and rescale
+each $\xi_i$ by $\eta$. The forced terms have nonempty
+inventory contained in their support and vanish unless
+that inventory is exactly the flag set there. Their supports
+are pairwise disjoint and the inventories cover all flags,
+by \texttt{Flow}, \texttt{Pattern} and
+\src{RG/Activities}{113-L132}{admissible}.
+Regular marked terms may overlap. On expanding the
+exponential, each contributing family has disjoint mark
+sets, so the factorial cancels all orders. Every term has
+a flag or a mark. Thus, writing $G_I$ for the sum of products
+over exact covers of flags and marks $I$, we obtain
+\[
+              \eta^{|I|} A_{I,j}=G_I/G_\varnothing .
+\]
+All the support tests inspect internal links and the flags
+on the support by \src{RG/Masks}{84-L110}{UsesFinal}.
+The flag reads require an extra layer of links. This layer
+does not enlarge the supports used to test disjointness.
+
+\subsection{Absolute bounds including the singletons}
+
+For a support $A_p$ write $l_p$ for the minimum number of
+radius-$B$ balls with connected union covering it, as in
+\src{Lattice/Support}{51-L76}{coverNumber}. Let $u_p$ be
+the rescaled value of a term in the preceding expansion.
+We claim
+\begin{equation}\label{budget}
+   \sup_z\sum_{p:z\in A_p}\ee^{100l_p}\norm{u_p}_\infty
+                                   \le \ee^{-H^{1/10}} .
+\end{equation}
+For unmarked forced terms use
+\src{RG/Activities}{98-L111}{KBound} with bound
+$\ee^{-H^{1/5}}$. Addresses grouped by support and inventory
+give the same value by absolute summability and disjointness,
+and grouping cannot increase the bound. For terms with at
+least two marks, each of the two \texttt{Towed} estimates
+in \texttt{Served} uses
+\src{Ac/Tree}{12-L13}{Hit} and
+\src{Push/GRID_APPROXIMATION/Nil}{47-L77}{wordsPrice}.
+More explicitly, before rescaling, the sum incident to a
+site of the coefficient majorants with weights
+$\ee^{100l_p}\prod_{i\in I_p}w'_i$ is at most one in each
+of the regular and forced classes. Here $I_p$ lists the
+marks in the term, and \texttt{Scoped} puts their centers
+in $A_p$. With $a=\max_i\eta/w'_i\le1$, these two classes
+contribute at most $2a^2$ after rescaling.
+
+For single marks use the separate terms
+\src{MergeProof/Badlands}{31-L33}{indexX} and
+\texttt{Ktone}, with the scalar
+\src{MergeProof/Cashew}{54-L54}{alto} equal to $a_j^{-d_i}$.
+They use the
+\src{Next/RANK/Insiders}{22-L29}{column} at $j$ obtained
+from the inverse terminal map at depth $d_i$. At the reference
+level its norm is at most $A$ by
+\src{Source/Insertion}{89-L114}{Based.reads}. The backward
+bound there gives norm at most $A\prod_{l=1}^j C_l$ at $j$.
+By \texttt{Based.cap} and
+\src{Source/Insertion}{52-L68}{remBound} the regular
+remainder and the forced entries together, before multiplying
+by $a_j^{-d_i}$, cost at most $A C_j\prod_{l=1}^j C_l$
+in the exponentially weighted sum. The extra multiplier
+$\sqrt{\exp(-H^{1/5})}$ on the forced budget is at most
+one. Their supports contain the center when nonzero.
+Grouping the forced coefficients by
+\src{MergeProof/Stow}{19-L20}{profile} uses absolute
+summability again.
+
+For the leading part in
+\src{Source/Insertion}{35-L39}{exponentialEntry} put the
+constant at the center. The other leading term uses the
+fixed footprint, of cover number at most one by
+\src{MergeProof/Badlands}{48-L49}{Geyser.heights}
+applied with both level indices equal to $j$.
+For a basis element of grade $g$ in the second grading,
+\src{Source/Construction}{44-L62}{Makes.priced}
+bounds the healthy value by $C_j t^g$, canceling
+$t^{-g}$ in \src{Labels/Reference}{58-L64}{scaled}.
+The \loc{Labels/Reference}{123-L128}{coefficient norm}
+is the sum of the absolute coordinates. The leading costs
+are therefore bounded by the preceding bound times a fixed
+constant allowing $\ee^{100}$. Signed motions preserve the
+absolute values of the moved functions and the cover numbers.
+
+By \eqref{columns} the product of column bounds is at most
+$a_j^{-1}$. Thus $(w'_i)^{-1}$ and every pre-rescaling
+singleton cost are at most $\exp(O(b_j))$. In particular
+$a\le\exp(-b H^{1/4}+O(b))$. Summing over the bounded
+number of singletons and the other two classes proves
+\eqref{budget}. At the cutoff the
+\loc{Source/Insertion}{77-L87}{initial cylinder} uses
+an unmasked polynomial on a
+\loc{Source/Local}{103-L130}{fixed stencil}. Compactness
+of the group bounds each unscaled basis polynomial there
+by a constant. The terminal coordinate equality in
+\texttt{Based} and the same backward estimate bound the
+inverse terminal coefficients. The remaining factor is at
+most a fixed power of $t_N^{-1}$ times $a_N^{-d_i}$.
+The resulting $\exp(O(b_N))$ is at most
+$\exp(b_N H_N^{1/4})$ for large $N$.
+
+Together with \eqref{costaction}--\eqref{costchange} this
+verifies the finite hypotheses of \cite[Sec.~4]{central}.
+The proof there supplies \eqref{moment}--\eqref{stop}
+on this group itself. The simply connected cover, when
+needed, is used only to fill the local central defects.
+No probability law or coupling is replaced by one for the
+covering group.
+
+\subsection{The ordered limit at ties}
+
+It remains to identify the limit of the reflected pair.
+The \loc{Extraction/Integrate}{19-L21}{periodic lift}
+evaluates \src{Extraction/LatticeFamily}{68-L83}{Family.numeric}
+at the wrapped positions. This is the expectation of the
+product of the calibrated cylinders. Reflection preserves this
+form by the exact identities above. With the chosen
+\src{Spec/Closed}{64-L74}{Final}, its
+\src{Spec/Closed}{19-L26}{seed} supplies
+\src{Extraction/Limits}{57-L73}{PointLimits}.
+This alone gives the volume limit on
+\src{Space/Configurations}{63-L70}{generic} configurations.
+The point and its mirror have coinciding spatial coordinates
+at zero spatial shift.
+
+Here is the additional argument on the same run.
+The theorem \src{FullVolume/Literal}{42-L62}{genuine}
+gives \src{FullVolume/Discrete}{48-L52}{FixedBounds}
+for every fixed mixed list of positional forward differences,
+uniformly in all periods once $N$ is large. The difference is
+normalized by the
+\loc{FullVolume/Skein}{18-L24}{physical mesh},
+and \src{FullVolume/Cohort}{33-L37}{spaceout} uses pairwise
+periodic max distance. For the present value comparison we
+need only orders zero and one. Moreover
+\src{FullVolume/Profiles}{25-L36}{PositionsUV}
+on the full mesh in the chosen continuum theorem supplies
+\src{FullVolume/Strings}{52-L58}{Cluster} at each period
+on \src{Extraction/Patch}{25-L29}{NoHit}. This excludes
+only periodic coincidences. It covers the empty stencil
+as well as fixed mixed stencils.
+
+Indeed on a compact neighborhood of any distinct configuration
+take a smaller positive separation valid for all large periods.
+A short displacement of each point can be implemented by
+coordinate paths on the fine grid staying within this
+separation margin. Telescoping the first differences bounds
+the change of the bare expectation by a fixed constant times
+the total coordinate displacement. Pass to the full mesh
+limit at fixed period by \texttt{Cluster}. This proves local
+equicontinuity across periods. At generic points and all
+large periods the full mesh limit agrees by uniqueness with
+the mesh limit used by \texttt{PointLimits}. The generic
+volume limit and continuity of the limiting hierarchy now
+identify the separated limit, by approximating the target
+by nearby generic points. This also proves invariance under
+cofinal changes of the inner sequence, separately at each
+fixed period. The same argument with higher differences
+and compactness gives the derivative statement in
+\cite[Sec.~2]{ties} if needed. These positional derivatives
+are distinct from the source coefficients of \eqref{birth}
+and the output derivatives of \eqref{noise}.
+
+Finally use the
+\loc{Hilbert/Kolmogorov}{34-L38}{Gram representation}
+and \src{OS/Dynamics}{57-L61}{chamber} of this unweighted
+hierarchy. The \loc{OS/Dynamics}{83-L104}{time semigroup}
+is strongly continuous and consists of self-adjoint
+contractions. The spectral theorem gives \eqref{laplace}
+at the positive-time word vectors, also after the indicated
+backward shift. This proves Proposition~\ref{construction}.\qed
+
+\section{Interpretation and finite controls}
+
+\subsection{From the mixture to a phase}
+
+Write $\pi$ for the full-support measure on the compact
+space of characters. For the
+\src{Phase/Mixture}{65-L91}{resolution} and the
+\loc{Phase/Mixture}{113-L149}{barycenter identity}
+in \cite{ym}, the value integrated is the value of the
+entire reflected word. In particular if $H_\chi^{\rm r}$
+denotes the reflection generator and $v_{\chi,T}$ the
+corresponding word vector, then
+\[
+ C_T(t)=\int \ip{v_{\chi,T}}
+            {\ee^{-tH_\chi^{\rm r}}v_{\chi,T}}\dd\pi(\chi).
+\]
+Each integrand is continuous in $\chi$ by the character
+evaluation on a fixed translated whole slab. The masses
+at $t=0$ are uniformly bounded by compactness. Polynomial
+approximation on $[0,1]$ applied to $\ee^{-H_\chi^{\rm r}}$
+therefore gives the same identity and continuity for every
+continuous spectral test in that variable.
+
+Consequently if a phase measure for this word charges an
+open positive-energy interval, the mixed measure charges
+it as well. Take a nonnegative continuous test supported
+in the corresponding open subset of $(0,1)$ with strictly
+positive expectation and use full support. Conversely, if
+the mixed measure charges such an interval, at least one
+phase charges it by integration. Thus $m_T$ is the infimum
+of the positive-energy thresholds for this word over the
+phases, with the empty restriction convention. This need
+not give the threshold in any specified single phase.
+
+For clarity, if $m_T\ge m_0>0$ for a common family spanning
+densely in each reflection space, every reflection projection
+on $(0,m_0)$ vanishes. A dense family can be taken at grid
+points and finite label bases whenever the positive-time
+words are total. Approximate the positions through distinct
+points and expand the squared norm of the difference using
+continuity of the separated Gram entries. At a phase with
+an isometry $J$ into this space satisfying
+\begin{equation}\label{attach}
+   \ip{Jv}{\ee^{-tH_\chi^{\rm r}}Jv}
+               =\int\ee^{-tE}\dd\nu^{\rm phys}_{\chi,v}(E),
+\end{equation}
+the physical projection on the same interval vanishes by
+uniqueness of compact moments. In \cite{ym} the relevant
+hypotheses are the \src{EveryPhase/Pack}{117-L132}{Almanac}
+attachments, including the identities at the designated
+point, and \src{EveryPhase/Projection}{94-L99}{bHeat\_pair}.
+Conversely, if some attached physical vector has positive
+spectral mass on a bounded open interval in $(0,\infty)$,
+the reflection projection on that interval is nonzero by
+\eqref{attach}. Some grid word then has a nonzero projection
+by density. Full support gives positive mixed mass for this
+word and Corollary~\ref{window} gives a test at fixed
+resolution. A unique physical vacuum and a common positive
+threshold require separate arguments.
+
+\subsection{A one-sided comparison using generic limits}
+
+There is a shorter argument when only an upper bound on
+the ideal second difference is needed. Suppose the word
+is internally generic and $d$ is a fixed grid length.
+For the original fine insertion put
+$A=\tau_{kd}(X_T-\tau_d X_T)$.
+Reflection positivity and Cauchy--Schwarz give at finite
+regulators, for any spatial grid vector $x$,
+\[
+  \left|\E[(\Theta A)\tau_x A]\right|
+       \le\E[(\Theta A)A]=\mathcal D_k(c_{X_T},d).
+\]
+Here the two squared norms agree by translation invariance,
+and the period is large enough to keep both words in the
+positive half. The left side uses the same three lags and
+relative spatial displacement $x$. Choose grid vectors
+approaching zero that avoid the finitely many forbidden
+coordinate equalities. For each such vector the three
+bare values converge by the generic point limits alone.
+Strong continuity of the spatial translations then gives
+\[
+    \mathcal D_k(C_T,d)
+         \le\liminf_P\liminf_N\mathcal D_k(c_{X_T},d).
+\]
+On the right Proposition~\ref{singleprop} allows replacement
+by the rescaled bounded observations for all sufficiently
+large $k$, with a superexponentially small error. This
+inequality needs no convergence on the spatial diagonal.
+The two-sided rate identification above uses the stronger
+comparison.
+
+\subsection{Independent finite calculations}
+
+We give two checks by exact summation and a separate
+interpolation test. The accompanying Python script
+\texttt{shrinking\_probes\_check.py} uses only integer and
+rational arithmetic. To test both time directions take a
+periodic $\Z/2\Z$ Wilson tube with one
+site in each spatial direction in the sign representation.
+Each spatial plaquette is trivial. In a temporal plaquette
+the temporal links cancel and the product is the product
+of two consecutive signs on a single spatial loop. Thus at
+$\beta=(\log 2)/2$ the three chains are independent, each
+having transfer proportional to
+\[
+            T=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+\]
+In units of fine steps use a time period of $96$ and one
+sign at time $2$. Spin summation and diagonalization give
+\[
+          c(t)=\frac{3^{t+4}+3^{92-t}}{3^{96}+1}
+                      \qquad(0\le t\le92).
+\]
+The script checks \eqref{secants} at $t=12,\ldots,78$
+and $s=3,\ldots,9$ with $a=3$, $s_-=3$, $s_+=9$.
+Of the $469$ tests, $176$ have both center and width
+off the coarse grid. In $259$ tests the forward secant in
+the lower bound has positive slope. A separate check of
+the interpolation uses $f(z)=(1-z)^{-1}$, radius $1/2$
+at zero and rounded grids with $4,8,16,32$ nodes. The
+exact error at $t$ is
+$(1-t)^{-1}\prod_i\big((t-x_i)/(1-x_i)\big)$, checking
+both the weights and the remainder.
+
+For the projection test take a time period of $24$.
+Keep every third sign and flip each of these eight signs
+independently with probability $1/4$. Sum all $65\,536$
+joint configurations of the retained hidden signs and
+their noisy observations, integrating intermediate signs
+with $T^3$. Compare all eight subsets of the three named
+marks at retained indices $0,2,4$ against a separate
+marked transfer product. All $2\,048$ numerators agree.
+The local projection of each hidden mark uses the observed
+triple centered there. The script checks its squared
+projection error, fourth moment and the convex clipping bound
+at height $1/2$. For centers $0,4$ the disjoint identity
+\eqref{disjoint} is exact, while the conditional factorization
+error in $L^1$ is strictly positive. For centers $0,2$
+one noise variable is shared, and replacing the joint draw
+by the product of conditional averages changes the pairing
+by approximately $3.68\cdot10^{-5}$. These calculations
+check finite identities and their dependence assumptions.
+The example is outside the simple-group localization theorem.
+
+\subsection{Scope}
+
+A test on bounded continuous observations at fixed resolution
+can be applied through Proposition~\ref{fixedprop} before
+raising the resolution. A result for increasing separations
+can instead use Theorem~\ref{main} on the particular products
+\eqref{single}. Constants allowed to depend arbitrarily on
+a fixed test in the first argument cannot be treated as
+uniform in the second. The retained law itself may still
+carry correlations down to zero energy. Establishing a
+strict positive threshold for a nontrivial physical sector
+as required by Jaffe and Witten \cite{clay} remains open
+in this argument.
+
+\subsection*{Acknowledgments}
+OpenAI Codex assisted with the analysis, the comparison
+with the cited source declarations, the preparation of the
+manuscript and the finite calculations.
+
+\begin{thebibliography}{99}
+
+\bibitem{rotating}
+N.~Abdul-Hadi,
+\paper{rotating-bridges}{A three-slab correlation criterion
+for the vacuum mass gap}, companion preprint, 2026.
+
+\bibitem{central}
+N.~Abdul-Hadi,
+\paper{central-repairs}{Central defects and conditional localization
+of Wilson observables}, companion preprint, 2026.
+
+\bibitem{local}
+N.~Abdul-Hadi,
+\paper{conditional-locality}{Conditional localization of gauge
+observables at a fixed block scale}, companion preprint, 2026.
+
+\bibitem{ties}
+N.~Abdul-Hadi,
+\paper{wall-prediction}{Spatial regularity and conditional variance
+on Wilson time slices}, companion preprint, 2026.
+
+\bibitem{threshold}
+N.~Abdul-Hadi,
+\paper{phase-threshold}{Spectral thresholds of selected Yang--Mills
+phases from periodic Wilson correlations}, research note, 2026.
+
+\bibitem{clay}
+A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}
+{Quantum Yang--Mills theory}, in \emph{The Millennium Prize Problems},
+Clay Mathematics Institute and American Mathematical Society, 2006.
+
+\bibitem{luscher}
+M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}
+{Construction of a selfadjoint, strictly positive transfer matrix
+for Euclidean lattice gauge theories},
+Comm. Math. Phys. \textbf{54} (1977), 283--292.
+
+\bibitem{wilson}
+K.~G.~Wilson,
+\href{https://doi.org/10.1103/PhysRevD.10.2445}
+{Confinement of quarks},
+Phys. Rev. D \textbf{10} (1974), 2445--2459.
+
+\bibitem{ym}
+Yang--Mills group,
+\href{https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM}
+{Yang--Mills construction, Lean sources}, October 28, 2026
+submission, revision \texttt{319ecd527424}.
+\end{thebibliography}
+\end{document}

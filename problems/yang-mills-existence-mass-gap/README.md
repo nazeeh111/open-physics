@@ -20,6 +20,22 @@ $$0\le m\le M_2\le 2m<\infty.$$
 
 It uses the charge on a total family of word vectors. A measurement of one arbitrary correlator does not supply this comparison. A closely related bound appears in Liuning Peng's public note of 12 December 2026 ([spin-two comparison](https://gist.github.com/Magicalliuning/ca0892771c57d149035c48c5167474ea)). Its proof has not been independently reviewed here.
 
+## How much weight can remain near the light cone?
+
+The [local entropy estimate](paper/logarithmic-effects.pdf) bounds relative entropy on a double cone of radius $R$ by a constant times $R$ times global mean energy. It assumes a translation-covariant local net with forward spectrum and a globally cyclic vacuum spanning the spatially invariant subspace. Applying the result to a stress tensor requires the paper’s additional field, locality, shell and translation hypotheses. Under those assumptions, for some numerical $\gamma>0$ and a fixed reference length $\ell>0$, a gapless theory has
+
+$$
+ e^{tp} C_{00}(t,\mathbf p)\ \ge\ \frac{c p^4}{t\,(\log(t/\ell))^{4/\gamma}}
+$$
+
+at sufficiently large physical times, uniformly on any compact band of momenta with $p=|\mathbf p|>0$. Here $C_{00}$ is the spatial Fourier transform of the centered energy-density correlation in the paper’s normalization. Proving a smaller order along a sequence at one such momentum would suffice on these hypotheses. Neither the required Wilson estimate nor all the additional operator hypotheses are established here.
+
+## What can an endpoint observation detect?
+
+In a [reversible continuous-time example](paper/winding-predictions.pdf) with transfer gap one, a bounded one-slice observation has an exponentially decaying correlation. The optimized polynomial of alternating conditional projections still has zero exponential decay rate for its squared cost. Winding currents in rare cycles cause the obstruction. In the same model the extra prediction variance from two more observations at the interval ends decays like $e^{-2kd}$ at physical lag $kd$. For the Wilson law this second estimate is a conditional test. It needs a common rate on the required approximations, together with the pressure and phase comparisons.
+
+The [shrinking-probe comparison](paper/shrinking-probes.pdf) works on the specified October family. For each fixed calibrated word it constructs products of bounded measurements whose second time differences recover that word’s positive-energy threshold in the unweighted reconstruction. One choice uses a physical radius $O(k^{-2}\log k)$ around each insertion. The fine mesh is removed at each fixed period before volume tends to infinity, with the lag index $k$ fixed during both limits. The large-$k$ root can equal one, corresponding to threshold zero. A single word need not see the whole spectrum.
+
 ## A correlation test on three consecutive time intervals
 
 In the [three-slab criterion](paper/rotating-bridges.pdf) observe the full spatial slices at times $0,d,2d,3d$ in the ordinary periodic Wilson law. Condition on the two outer slices. For the two inner slices take the supremum, over real functions bounded by one, of the positive part of

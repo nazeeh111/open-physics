@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 196 local Lean source files and 1942 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 198 local Lean source files and 1959 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -88,6 +88,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [LocalEnergy](LocalEnergy.lean) | 5 | Two-generator discriminant including zero curvature, absorption, the coefficient 52 and the dyadic mean-energy bound. |
 | [LocalFiber](LocalFiber.lean) | 11 | Orientation, boost Jacobian, momentum rounding, margins, coverage of phases and marker bounds. |
 | [LocalPreparations](LocalPreparations.lean) | 6 | Information, energy, thermal and nuclear gains and irregular scales. |
+| [LogarithmicEffects](LogarithmicEffects.lean) | 7 | Scalar amplification, energy-window estimates and integral comparison for the conditional stress test. |
 | [LongSeam](LongSeam.lean) | 11 | Exchange, spacings, coarse transport, terminal costs and slice frequency. |
 | [LongWide](LongWide.lean) | 4 | Capped length, uniform tail, covering and average for arbitrary short-direction periods. |
 | [MagneticFloor](MagneticFloor.lean) | 3 | Counting and inversion inequalities for a magnetic lower bound. |
@@ -106,6 +107,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [OuterCells](OuterCells.lean) | 18 | Noncommutative factor and commutator identities, inverse and normalized preparation rules, a finite floor estimate, sign decoding, band margins and thermal scaling. |
 | [OverlappingStrips](OverlappingStrips.lean) | 5 | Complementary intervals, entropy remainders, occupancy and sweep bounds. |
 | [PairedMomenta](PairedMomenta.lean) | 17 | Allocation of transfer lengths, cutoff errors, reflection, signed averages, tuple volume and spectral margins. |
+| [PairedPredictions](PairedPredictions.lean) | 10 | Second differences, compact energy bounds, perturbation, product replacement, spin prediction, anchor gain and shift estimates. |
 | [PairedWalls](PairedWalls.lean) | 12 | Conditional square identities, the tridiagonal precision, the Perron ratio and the endpoint correction. |
 | [PerimeterLimit](PerimeterLimit.lean) | 25 | Finite variance estimate, overlap, current, score and projection inequalities, induction, two secants and inverse-radius clock. |
 | [PerimeterOffsets](PerimeterOffsets.lean) | 5 | Noncommuting boundary offsets, triangular change of variables and the scale estimate. |
