@@ -291,6 +291,12 @@ The proof of [the two one-sided cases](paper/addresses.pdf) uses extra quadratic
 
 For case B the left ranges of the two records stay orthogonal when projected onto $\operatorname{span}(b,d)$. In the general binary case take the two rank-one projections onto $(a+b)/\sqrt{2}$ and $(a-b)/\sqrt{2}$. Their projected ranges coincide. This is the obstruction to applying the same argument to an arbitrary two-label test against four labels. The four-label case D permits additional records only in the stated directions.
 
+## Restricting the price to the two block structures
+
+Requiring the dual map to be isometric on every measurement block leaves cross terms between blocks uncontrolled. In the [three-dimensional example](paper/pinching.pdf), the basis directions $h_0,h_1$ lie in different blocks for each measurement. A sum of matrices block diagonal for the two measurements must have entry $G_{01}=0$. The feasible price problem at the three-cycle score has minimum $G_{01}=0.007068241083\ldots$. This obstruction persists for records with full range in each block.
+
+Allowing an extra positive matrix $R$ restores feasibility in the example. For one rank-one record in each list the sharp universal cutoff on the multiplier in $\operatorname{Tr}G+(p-1)\operatorname{Tr}R$ is between $1.9352894097$ and $1.9352894098$. In the general problem an unrestricted price may use cross terms. The exact game comparison also retains a nonnegative term discarded by the price bound.
+
 ## Keeping two address directions fixed
 
 For a record list $X_i$, the four projections in [Peng’s formulation](https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1#file-note07-md) give orthogonal ranges. Projecting all the records onto a common plane need not preserve this property. If the omitted address directions $e_0,e_1$ occur only at their matching labels, the missing terms $X_i^\top [e_k] X_j$ vanish for $i\ne j$ and $k=0,1$. This lets us apply the projected sum of squares in [the two-direction theorem](paper/directions.pdf). In general, already two orthogonal vectors $(e_0+e_2)/\sqrt2$ and $(e_0-e_2)/\sqrt2$ have nonorthogonal images in the remaining plane.

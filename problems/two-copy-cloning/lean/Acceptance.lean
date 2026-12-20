@@ -795,3 +795,54 @@ end
 #print axioms Cloning.Directions.lift_gap
 #print axioms Cloning.Directions.orthogonal_price
 #print axioms Cloning.Directions.uniform_parameters
+
+section
+open Cloning.Pinching
+
+example {s h budget : ℝ} (hs : Cloning.Root s)
+    (hg : budget ≤ 2*s-4*(64/67)^2)
+    (ht : 2*(8/(s-1)*(1+64/67)*243/268) ≤ budget+2*h) :
+    70682410/10^10 < h :=
+  lt_of_lt_of_le (entry hs).1 (forced hg ht)
+
+example {x y c l M u : ℝ} (hc : 1/2 ≤ c) (hl : 0 ≤ l)
+    (hu : l ≤ 1) (hm : 1/2 ≤ M) (hv : M ≤ 1)
+    (hd : u^2 = l^2*(1-M^2)*(1-M^2)/4) :
+    (l*(1+M*M)/2+u)*x^2+(l*(1+M*M)/2-u)*y^2+2*edge c l M M*x*y ≤
+      (c^2+l*(1+c)*(1+M)/2)*(x^2+y^2) :=
+  angular hc hl hu hm le_rfl hv hd
+
+example {z d a b : ℝ} (hz : 0 < z) (hd : 0 < d)
+    (ha : 0 < a) (hb : 0 < b) (hu : z ≤ 1/3) (h : b < a) :
+    d*(a*b/(3*d*a^2*(1+z))+3*b^2/(d*a*b*(1+z)/z)) < 1 :=
+  (matching hd ha hb hz hu h).2.2
+
+end
+
+#print axioms Cloning.Pinching.label_bound
+#print axioms Cloning.Pinching.overlap
+#print axioms Cloning.Pinching.square_cut
+#print axioms Cloning.Pinching.rayleigh
+#print axioms Cloning.Pinching.edge_bound
+#print axioms Cloning.Pinching.radial_bound
+#print axioms Cloning.Pinching.angular
+#print axioms Cloning.Pinching.extreme
+#print axioms Cloning.Pinching.stationary
+#print axioms Cloning.Pinching.slope
+#print axioms Cloning.Pinching.last_slope
+#print axioms Cloning.Pinching.norm_cost
+#print axioms Cloning.Pinching.pair_map
+#print axioms Cloning.Pinching.pair_geometry
+#print axioms Cloning.Pinching.forced
+#print axioms Cloning.Pinching.decreasing
+#print axioms Cloning.Pinching.primal_ratios
+#print axioms Cloning.Pinching.primal_entry
+#print axioms Cloning.Pinching.primal_remainder
+#print axioms Cloning.Pinching.trial_lower
+#print axioms Cloning.Pinching.rank_shift
+#print axioms Cloning.Pinching.matching
+#print axioms Cloning.Pinching.budget_fill
+#print axioms Cloning.Pinching.matched_trace
+#print axioms Cloning.Pinching.objective_match
+#print axioms Cloning.Pinching.cubic_increases
+#print axioms Cloning.Pinching.entry

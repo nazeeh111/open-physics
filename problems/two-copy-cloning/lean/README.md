@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 466 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 493 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -213,3 +213,9 @@ The finite-dimensional construction, the singular-value branches, cosine orthogo
 [Directions](Cloning/Directions.lean) proves the projected sum of squares from a common second moment, the four character identities used in the change of basis, and the column averaging identity for an arbitrary real inner product space. The latter proof shifts the column index before summing the cross terms. It also verifies the interpolation weights, the scalar consequence of deleting the contact coordinates, the uniform parameter choice, and the equality value given the norm and overlap data. The consumer uses the four signs in the abstract projection bound and combines the cubic substitution and label mass bound.
 
 The [written proof](../paper/directions.pdf) makes the reduction to these identities, builds the eight forms and classifies equality. The numerical matrices, their kernels and all 498 pivots are checked separately by [exact arithmetic](../checks/directions.py) and [a reconstruction](../checks/directions_cross.py).
+
+## Block-diagonal prices
+
+[Pinching](Cloning/Pinching.lean) proves the norm bound from isometry on a partition, the change of overlap, the two-dimensional quadratic comparison, and scalar bounds on the derivative and correction. It also checks the missing entry interval at the cubic root, the two Schur ratios and the block identities for the explicit matrices. The consumer derives an entry bound given the scalar witness inequalities, applies the angular estimate and checks the second ratio for all admissible coefficients.
+
+[The paper](../paper/pinching.pdf) supplies the semidefinite duality, the geometric reduction, the matrix constructions and the passage to the optimal thresholds. The [rational bisection](../checks/pinching.py) and [independent sign tests](../checks/pinching_cross.py) verify Table 1 separately.
