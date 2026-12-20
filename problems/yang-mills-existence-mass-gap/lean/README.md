@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 207 local Lean source files and 2031 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 213 local Lean source files and 2084 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -30,6 +30,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [BianchiWinding](BianchiWinding.lean) | 6 | Cube matrices and injectivity implications, propagation of the twist cost and degree counts. |
 | [BinaryWindows](BinaryWindows.lean) | 10 | Disagreement increments, positive transfer symbols, common rounding, quadratic bound, iteration and interval exclusion. |
 | [BoundaryRanks](BoundaryRanks.lean) | 17 | Null coefficients, entry estimates, complex rank obstruction, polynomial dimensions, projected Gram bound, sign contrast and density loss. |
+| [BoundedTransfers](BoundedTransfers.lean) | 9 | Complex radii, transverse vacuum weights, positive resolvent separation and exponents. |
 | [BridgeBlock](BridgeBlock.lean) | 17 | Action and duration bounds, projected comparisons, first visits and block costs. |
 | [BridgeFisher](BridgeFisher.lean) | 7 | Phase cancellation, variational gradients, dispersion and the critical pressure coefficient. |
 | [CalibratedRank](CalibratedRank.lean) | 8 | Diagonal selection, two cuts, isolation, clipping, common initial state and threshold comparison. |
@@ -72,6 +73,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [DyadicBridges](DyadicBridges.lean) | 15 | Adaptive gauge interpolation, dyadic corrections, moment tests and transfer losses. |
 | [ExactActivation](ExactActivation.lean) | 6 | Detector, exponent and conditional entropy budgets. |
 | [FiniteQuotient](FiniteQuotient.lean) | 10 | Finite quotient cancellation, central discrepancy, likelihood terms, and the conditional risk inequality. |
+| [FixedFrequency](FixedFrequency.lean) | 11 | Two-scale power choices, shell kernels, attainment of the minimum-energy root and the uniform boost bound. |
 | [FlatComparison](FlatComparison.lean) | 16 | Skew and wedge identities, interpolation, barrier iteration and derivative estimates. |
 | [ForestSpectrum](ForestSpectrum.lean) | 6 | Two-sided low-weight bounds from two-sided inverse-square heat decay for finite measures, with the zero atom treated separately. |
 | [FourthWindow](FourthWindow.lean) | 13 | Action derivatives, annuli, Gaussian coefficients, spectral normalization and weak response. |
@@ -104,6 +106,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [NeutralVolume](NeutralVolume.lean) | 22 | Seam and torus identities, dimension counts, heat and cost estimates and a two-vector determinant. |
 | [NuclearObservations](NuclearObservations.lean) | 5 | Rank coefficients, slice counts, recursion and the omitted part. |
 | [NullAverages](NullAverages.lean) | 18 | Null coordinates, slit and support inequalities, positive test parameters, rescalings of thin edges and the Maxwell constant. |
+| [NullPairs](NullPairs.lean) | 7 | The analytic identity theorem along both parameter curves given the extension, the ellipse condition, endpoint displacement, angular separation and the scale factors. |
 | [NullPrimitive](NullPrimitive.lean) | 17 | Scalar charge estimates, filter identities, three radii, shifted integrals and point and amplification lower bounds. |
 | [OneColumn](OneColumn.lean) | 11 | Spin-two normalization, resolvent and difference identities, heat convexity and the threshold margin. |
 | [OrbitHeat](OrbitHeat.lean) | 7 | Gauge products, variance floor, entropy bookkeeping, the final power and projection loss. |
@@ -150,6 +153,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [RotatingBridges](RotatingBridges.lean) | 23 | Projection inequalities, gradient iteration, a high spectral window, filter and moment identities, spatial differences, transfer to the strict band margin. |
 | [RotationGap](RotationGap.lean) | 11 | Split-row spacing, Euclidean iteration, compact and Gaussian energy-compression recurrences, contour estimates and convergence. |
 | [ScalarGrowth](ScalarGrowth.lean) | 7 | Concentration and slopes, monopole and tensor coefficients, mixed signs and the reflected bound. |
+| [ScalarTransfers](ScalarTransfers.lean) | 7 | Cost of merging positive fractions, the unequal optimal pair, and a polynomial certificate of the global minimum in the leakage estimate. |
 | [ScalarWeights](ScalarWeights.lean) | 8 | Form factors, boosts, shear and pair inequalities, scaling and polynomial-weight tests. |
 | [SeamPressure](SeamPressure.lean) | 11 | Gram and heat identities, the odd energy comparison, the optimized scalar bound and Gaussian equality. |
 | [SeamSlab](SeamSlab.lean) | 12 | Choice of layers, fan construction, cost, tilt and low-energy restriction. |
@@ -166,6 +170,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [SliceLocality](SliceLocality.lean) | 4 | Finite mixture comparisons, their moment weights and obstruction to an unnormalized plateau approximation. |
 | [SliceRevelation](SliceRevelation.lean) | 10 | Erasure increments, contraction on chains, reference comparison and cubic scaling. |
 | [SmoothGauge](SmoothGauge.lean) | 7 | Transport, compressed derivative and chart identities for the finite Wilson bound. |
+| [SpacelikeTransfer](SpacelikeTransfer.lean) | 10 | Cone costs, oriented transfers, polarization of the null residue and the shrinking charge test. |
 | [SpatialCube](SpatialCube.lean) | 2 | A pointwise bound and its passage to a spatial cube under the conditions in the module. |
 | [SpatialDirichlet](SpatialDirichlet.lean) | 13 | Weighted bridge inequality, optimizer and dispersion identities, path coupling budget and the fixed lattice exponent. |
 | [SpatialMoments](SpatialMoments.lean) | 7 | Radial maximization, strictness, squares, changes of weight and the summation estimates. |
@@ -187,6 +192,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [ThermalEdges](ThermalEdges.lean) | 8 | Moving a heat pad, the signed interval bound, trace exponents, low-weight exclusion, boost separation and charge growth. |
 | [ThermalNuclearity](ThermalNuclearity.lean) | 7 | Cancellation of the ground pressure, compression and geometric summation of singular values. |
 | [ThermalRectangles](ThermalRectangles.lean) | 9 | Flavor multiplicities, determinant factors, Clifford identity, positive-time and contact terms, shell counts. |
+| [ThermalSamples](ThermalSamples.lean) | 9 | Lag placement and size, high- and low-energy tails, cone bounds, reversed endpoints and error absorption. |
 | [ThermalSeparation](ThermalSeparation.lean) | 5 | Residual, paired, prediction and product-reference estimates. |
 | [ThermalTuning](ThermalTuning.lean) | 11 | Matched lists, pressure and rounding, volume errors, dyadic weights, radial transforms and endpoint powers. |
 | [TransitionRanks](TransitionRanks.lean) | 16 | Projection loss, energy surplus, determinant extension, factorial recursion, logarithmic cost, rank comparison, perturbation margin and physical threshold. |

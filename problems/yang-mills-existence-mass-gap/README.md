@@ -20,6 +20,27 @@ $$0\le m\le M_2\le 2m<\infty.$$
 
 It uses the charge on a total family of word vectors. A measurement of one arbitrary correlator does not supply this comparison. A closely related bound appears in Liuning Peng's public note of 12 December 2026 ([spin-two comparison](https://gist.github.com/Magicalliuning/ca0892771c57d149035c48c5167474ea)). Its proof has not been independently reviewed here.
 
+## A gap test on one spacelike patch
+
+A vacuum two-point function has no spectral weight on a spacelike patch in **either** a massive or a gapless relativistic theory. Instead consider a transition of the momentum density $J=T_{01}$ between two excited states. Let $k=(\tau,\mathbf k)$ be the difference of their four-momenta, with $|\mathbf k|>\tau>0$. The forward cone gives the input energy bound
+
+$$
+ d(k)=\frac{|\mathbf k|-\tau}{2}.
+$$
+
+Under the point energy and translation charge hypotheses in [Null pairs in the transfer support of the stress tensor](paper/null-pairs.pdf), **a gapless theory attains this minimum in closed block support at every such difference**. This means nonzero blocks between every pair of neighborhoods of the specified momenta. It requires no eigenstates on the light cone. The proof enlarges an excluded region by the double-cone theorem, continues in the squared spacelike length and applies the charge identity twice. The second application uses a total physical family.
+
+For a fixed smooth filter $f$ supported on one bounded patch strictly inside $|\mathbf k|>\tau>0$, let $W_p(f)$ be the normalized squared filter reading in [Section 6](paper/null-pairs.pdf#page=12) at physical period $P_p$ **after** removing the mesh. The missing Wilson estimate on this route is
+
+$$
+ \limsup_{p\to\infty}\frac{-\log W_p(f)}{P_p}
+ \ >\ \inf_{f(k)>0}d(k).
+$$
+
+The right side is already positive. Equality leaves the test inconclusive. A strict inequality with the stated periodic and physical attachments would give a common positive gap in the same tested characters. We have no such inequality for the calibrated Yang–Mills family.
+
+The [unbounded-frequency argument](paper/spacelike-transfer.pdf) recovers the full threshold at one fixed length. Separate [bounded-frequency](paper/bounded-transfers.pdf) and [two-scale](paper/fixed-frequency.pdf) arguments approach the light cone. [Euclidean time samples](paper/thermal-samples.pdf) give a finite prescription at each resolution and period. [Four scalar sites](paper/scalar-transfers.pdf) exhibit a nontrivial thermal signal and show how sending the period to infinity first can give a different rate.
+
 ## Which phase can carry arbitrarily small energies?
 
 The [ordered-field argument](paper/ordered-fields.pdf) compares heat-regularized products to word vectors using the attachment of the specified October run. The estimates on bounded energy intervals and the local translation and rotation laws concern those same physical fields. They use the cited construction and the analytic inputs listed in the paper. The change of designated character in Proposition 1.3 uses the trace tests quantified over final records of that family. We have not compiled that change as a new upstream Lean theorem.

@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 238 standalone AMS articles, 4386 rendered pages, 700 finite control programs, and 2031 local axiom reports across 207 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 244 standalone AMS articles, 4476 rendered pages, 714 finite control programs, and 2084 local axiom reports across 213 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -227,3 +227,11 @@ Three new reviews address the [real-time fields](reviews/ordered-fields-return.m
 * The [periodic checks](../periodic_corrections_check.py) and [independent calculations](../periodic_corrections_audit.py) include 302 interpolation differences, 1,485 pairs of nodes for the sharper rate, two spin-chain tests and an obstruction to dropping uniform tail control.
 
 The three new archives reproduced the PDFs byte for byte. The rendered pages and the pinned formal-source destinations were checked. Four local Lean modules were built against the pinned project, adding 31 scheduled reports. The combined check retains the earlier evidence for unchanged sources. The formal statements concern inequalities, limits and compactness under explicit assumptions. The analytical reconstruction, complex interpolation, charge proof, and missing Wilson rate are outside that coverage.
+
+## Excited-state transfers and spacelike filters
+
+The [review record](reviews/transfer-disposition.md) links the six internal reports. For [the fixed-patch theorem](../paper/null-pairs.pdf) review included the geometry of the endpoint displacement, tube domains, dependence of the edge-of-the-wedge neighborhood on the real coincidence balls, and propagation of the Chebyshev coefficient estimate through zero squared length. The conclusion is conditional on the local physical assumptions. No positive excess in the Wilson rate was verified.
+
+The six local Lean modules include the identity theorem along the two parameter curves once a common analytic extension is given. They also cover the ellipse and orbit bounds, exponent inequalities, several sampling estimates and an exact minimization in the free example. They do not construct the extension or prove the operator, gauge field or regulator-limit arguments. Independent Python checks include exact rational and numerical tests. The [endpoint control](../clover_endpoint_audit.py) uses a deterministic periodic $SU(2)$ link field with all translated patches and its gauge transform. Its spatial average has no interpretation as an ensemble expectation.
+
+All six new AMS articles were compiled from the archived sources, rebuilt to matching PDF bytes and checked page by page. In-text links to companion manuscripts published together refer to the versions in this [inventory](release.json). The upstream line references used in these six papers were checked against the October manifest and the compiled PDF destinations.

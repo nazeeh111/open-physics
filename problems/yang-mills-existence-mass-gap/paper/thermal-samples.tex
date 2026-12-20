@@ -1,0 +1,932 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Euclidean time samples for a signed thermal rate}]{hyperref}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalties 1 10000
+\setlength{\emergencystretch}{1.4em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Om}{\Omega}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vx}{\mathbf x}
+\newcommand{\vp}{\mathbf p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\src}[3]{\href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM/#1.lean\#L#2}{#3}}
+\newcommand{\comp}[2]{\href{https://github.com/nazeeh111/open-physics/blob/4ece75d86a05976956ed26971592c24fb8ba4a57/problems/yang-mills-existence-mass-gap/paper/#1.pdf}{\emph{#2}}}
+\newcommand{\vk}{\mathbf k}
+\newcommand{\vz}{\mathbf z}
+\newcommand{\vn}{\mathbf n}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\cone}{\overline V_+\cup\overline V_-}
+\newcommand{\newpaper}[2]{\href{https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/#1.tex}{\emph{#2}}}
+\newcommand{\vr}{\mathbf r}
+\newcommand{\vkstar}{\mathbf k_*}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\arctanh}{\operatorname{arctanh}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\title[Euclidean samples for a thermal rate]
+{Euclidean time samples for a signed thermal rate}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\subjclass[2020]{81T25, 41A10, 44A10, 60B12}
+\keywords{Wilson gauge theory, thermal transfer, signed energy difference,
+Chebyshev polynomial, Euclidean correlation, spectral rate}
+\begin{document}
+\begin{abstract}
+We recover a local exponential rate of positive thermal
+transition weights at a prescribed energy and momentum
+transfer. For each fixed energy resolution and desired
+rate cut, linearly many equally spaced Euclidean times
+suffice. The spacing stays fixed as the mesh is removed
+and the period grows. The samples can lie in any fixed
+fraction of a period next to the midpoint. Products of
+Chebyshev polynomials at several scales control both signs
+of the energy difference. The coefficient cost is at most
+exponential in the period, with a potentially large
+constant. On the specified Wilson family the inputs are
+disagreement probabilities of one event on forty-four
+links. A pair of finite transfer models shows that
+sublinearly many predetermined times cannot in general
+distinguish an empty neighborhood from a rate arbitrarily
+close to the kinematic cost. This last comparison concerns
+abstract transfers.
+\end{abstract}
+\maketitle
+
+\section{Which rate is sampled?}
+
+Let $P$ increase through a specified sequence of physical
+periods, and put $L=P/2-2t_0$ with $t_0>0$ fixed. Use
+fixed physical units and $\hbar=c=1$. Consider a probability
+$\mu_P$ on $\R\times(2\pi/P)\Z^3$ such that
+\begin{equation}\label{tails}
+                \int \ee^{-2Lx}\dd\mu_P(x,\vk)\le 1.
+\end{equation}
+Here $x$ is a signed energy difference. For
+$0\le s\le 2L$ the available samples are
+\begin{equation}\label{read}
+  C_P(s,\vx)=\int\ee^{-sx-\ii\vk\cdot\vx}\dd\mu_P(x,\vk).
+\end{equation}
+In the application the origin $s=0$ corresponds to
+two insertions a distance $2t_0$ apart on a time circle,
+and the midpoint is $s=L$. H\"older gives $|C_P|\le1$.
+
+Fix $T>0$, a spatial momentum $\vkstar$ and the boxes
+\[
+ U_\delta=\{(x,\vk):|x-T|<\delta,\quad
+                         |\vk-\vkstar|_\infty<\delta\}.
+\]
+We study the number
+\begin{equation}\label{rate}
+  I(T,\vkstar)=\lim_{\delta\downarrow0}
+       \limsup_{P\to\infty}\frac{-\log\mu_P(U_\delta)}{P}.
+\end{equation}
+The outer limit exists by monotonicity, allowing
+$-\log0=+\infty$. This definition asks about every
+neighborhood of a point. It does not require a rate
+function for a large deviation principle.
+
+For any bounded spatial set $V$ let $C_P(s;V)$ be the
+sum of the spatial Fourier coefficients of
+\eqref{read} at the frequencies in $V$, with normalized
+Haar measure and the plus sign. It equals the integral
+of $\ee^{-sx}$ over $\vk\in V$. A single uniformly
+chosen spatial displacement with the corresponding
+Fourier weight gives this quantity in expectation.
+We count distinct Euclidean times. We give separate
+spatial and precision costs below.
+
+\begin{theorem}\label{main}
+Fix $H>0$, $0<\delta<\min(1,T/4)$ and $0<\lambda<1/4$.
+Let $V_\delta=\{\vk:|\vk-\vkstar|_\infty<\delta\}$.
+For each sufficiently large $P$ there exist real
+coefficients $a_{j,P}$ such that
+\begin{equation}\label{sample}
+   Z_{P,\delta}=\sum_{j=0}^{m_P}
+                    a_{j,P} C_P(L+jd;V_\delta)
+\end{equation}
+has the following properties.
+\begin{enumerate}
+\item The spacing $d>0$ can be chosen from any given
+sequence decreasing to zero. It is fixed independently
+of $P$, with $m_P d\le\lambda P$, $m_P=O(P)$ and
+$\sum_j|a_{j,P}|\le\exp(CP)$.
+\item This linear combination is nonnegative. There is
+$0<\eta<\delta$ independent of $P$ with
+\begin{equation}\label{sand}
+ \ee^{-\delta P}\mu_P(U_\eta)
+       \le Z_{P,\delta}
+       \le \ee^{\delta P}\mu_P(U_\delta)+2\ee^{-2HP}.
+\end{equation}
+\item Consequently
+\begin{equation}\label{recover}
+  \lim_{\delta\downarrow0}
+     \min\left\{H,\limsup_{P\to\infty}
+        \frac{-\log Z_{P,\delta}}P\right\}
+                =\min\{H,I(T,\vkstar)\}.
+\end{equation}
+\end{enumerate}
+The choices are independent of the measure. The constants
+can depend on the transfer, resolution, rate cut and
+time fraction.
+\end{theorem}
+
+On the calibrated Wilson family, Section~\ref{wilson}
+applies the theorem directly to the event of \cite{clover}.
+The degree stays fixed in the inner mesh limit at each
+period. The subsequent limit in $P$ is taken with $d$
+fixed, before improving resolution. Coefficients can
+be very large. The theorem concerns information in
+expectations, with no claim of an efficient simulation
+procedure.
+
+\subsection{Prior work and comparison}
+
+Chebyshev expansions of functions of a Euclidean transfer
+were used for smeared spectral functions by Bailas,
+Hashimoto and Ishikawa \cite[Section 2]{bhi}.
+The negative energy differences in thermal correlations
+require extra control. In the Wilson setting
+\cite{binary,thermal,space} use the time collar on both
+sides of a fixed short separation to implement a smooth
+spectral filter with spacing tending to zero in the
+inner mesh limit. We instead ask for a local exponential
+rate in $P$. We exploit the full thermal circle and use
+several Chebyshev factors. Each factor suppresses a
+prescribed central range while their total growth on the
+two tails stays below the cost allowed by \eqref{tails}.
+
+In Section~\ref{lower} we also give a limitation of any
+sublinear number of prescribed times. The proof uses
+a recurrence for sampled exponentials. It applies to
+arbitrary processing of the resulting exact data on
+the indicated class of finite transfers.
+
+\section{Products on several energy scales}
+
+Write $y=x-T$. We construct a real polynomial $q_P$
+such that the nonnegative weight
+\begin{equation}\label{weight}
+          W_P(x)=\ee^{-Ly}q_P(\ee^{-dy})^2
+\end{equation}
+satisfies, for all sufficiently large $P$,
+\begin{align}
+ W_P(x)&\le \ee^{-2HP}(1+\ee^{-2Lx}) &&(|y|\ge\delta),\label{outer}\\
+ W_P(x)&\le \ee^{\delta P} &&(|y|<\delta),\label{inner}\\
+ W_P(x)&\ge \ee^{-\delta P} &&(|y|<\eta).\label{hole}
+\end{align}
+The factor $\ee^{-Ly}$ alone grows too fast to the
+left of $T$. The endpoint constraint in
+\eqref{tails} only helps once $x$ is negative.
+
+\subsection{Parameters}
+
+Take $c=1/8192$ and $R_0=32(1+T+H+\delta)$.
+Use a finite list of inner radii $D_j$ as follows.
+\begin{enumerate}
+\item For each $l\ge0$ with $2^l\delta\le R_0/2$
+include $\lceil 4/c\rceil$ copies of $2^l\delta/4$.
+\item Include a further $\lceil 8H/(c\delta)\rceil$
+copies of $\delta/4$.
+\end{enumerate}
+Write $J$ for the list length. Assign to its entries
+the successive outer radii $R_j=2^j R_0$,
+$0\le j<J$, and put $R_*=R_{J-1}$. Thus $D_j\le R_j/8$
+and
+\begin{equation}\label{levels}
+        J\le C\big(1+\log(R_0/\delta)+H/\delta\big).
+\end{equation}
+Choose the spacing $d$ so small that
+\begin{equation}\label{spacing}
+               dR_*\le1/16,\qquad 8cdR_*\le\lambda .
+\end{equation}
+This conservative prescription illustrates the possible
+size of the constants at fine resolution. We make no
+optimality claim for their dependence on $\delta$.
+
+Let $T_n$ be the Chebyshev polynomial defined by
+$T_n(\cos u)=\cos(nu)$. Put $n_j=\lfloor cP R_j\rfloor$
+and define
+\begin{align}
+   Y&=(1-z)/d,\qquad
+   A_j(Y)=1+2\frac{D_j^2-Y^2}{R_j^2-D_j^2},\nonumber\\
+   q_P(z)&=\prod_{j=0}^{J-1}
+         \frac{T_{n_j}(A_j(Y))}{T_{n_j}(A_j(0))}.\label{poly}
+\end{align}
+In particular $q_P(1)=1$. The degree of the square is
+at most $4\sum_j n_j\le 8cP R_*$. The sum of the absolute
+values of the coefficients of the square is at most
+$\exp(CP)$. In fact this coefficient norm is submultiplicative.
+Use $T_{n+1}=2X T_n-T_{n-1}$ with $X=A_j((1-z)/d)$,
+whose coefficient norm is fixed at each of the finitely
+many levels. Each normalizing denominator is at least one.
+
+\subsection{The central range}
+
+For $|Y|\le R_j$ the corresponding normalized factor
+has absolute value at most one. For $D_j\le|Y|\le R_j$
+the numerator has absolute value at most one and
+\begin{equation}\label{den}
+ \arcosh A_j(0)=2\arctanh(D_j/R_j)\ge 2D_j/R_j .
+\end{equation}
+Thus this factor has absolute value at most
+$2\exp(-cPD_j)$ for large $P$, by $n_j\ge cP R_j/2$
+and $T_n(\cosh a)=\cosh(na)$.
+
+Evaluate at $z=\exp(-dy)$. For $|y|\le R_0/2$ the
+mean value theorem and \eqref{spacing} give
+$|y|/2\le|Y|\le2|y|$. When $\delta\le|y|\le R_0/2$,
+choose $l$ with $2^l\delta\le |y|<2^{l+1}\delta$.
+This group has $|y|/8<D_j\le|y|/4$ and the last
+group has $D_j=\delta/4$. Use the exponential bound
+on these two groups and the bound one on all others.
+The logarithm of \eqref{weight} is at most
+\[
+             P |y|/2+2J\log2-P|y|-4HP\le-2HP
+\]
+for large $P$. On $|y|<\delta$ use
+the bound one on each factor to obtain \eqref{inner}.
+
+For $|Y|<\min_j D_j$ let $a_j(Y)=\arcosh A_j(Y)$. The logarithm
+of the absolute value of each normalized factor is
+at least $-n_j|a_j(Y)-a_j(0)|$, since $\log\cosh$
+is $1$-Lipschitz on the real line. The finitely many
+$a_j$ are continuous at zero. Choose $0<\eta<\delta$
+small enough that on $|y|<\eta$ we have $|Y|<\min_j D_j$ and
+\[
+       |y|/2+2c\sum_j R_j |a_j(Y)-a_j(0)|\le\delta .
+\]
+This proves \eqref{hole}.
+
+\subsection{The two tails}
+
+When $|Y|>R_j$ the argument $A_j(Y)$ is below $-1$
+and $|A_j(Y)|\le3Y^2/R_j^2$. From
+$|T_n(a)|\le(2|a|)^n$ for $|a|\ge1$ follows
+\begin{equation}\label{outside}
+ \log^+|q_P(\ee^{-dy})|^2\le
+       2cP\sum_{R_j\le|Y|}R_j
+                     \left(\log6+2\log\frac{|Y|}{R_j}\right),
+\end{equation}
+where $\log^+ u=\max(0,\log u)$, with value zero at
+zero. If the sum is nonempty let $U$ be its largest
+radius. The sums of $2^{-j}$ and $j2^{-j}$ over
+nonnegative integers are both two. Thus
+\[
+ \sum_{R_j\le |Y|}R_j\le2U,\qquad
+ \sum_{R_j\le |Y|}R_j\log\frac{|Y|}{R_j}
+                      \le2U\bigg(\log\frac{|Y|}{U}+\log2\bigg).
+\]
+Now $|Y|\le |y|\exp(d|y|)$ and $dU\le1/16$.
+If $d|y|\le1$, $U\le\ee |y|$. Otherwise
+$U\le1/(16d)\le|y|$. In both cases
+\[
+         U\log\frac{|Y|}{U}
+             \le U\log\frac{|y|}{U}+dU|y|
+             \le(1/\ee+1/16)|y| .
+\]
+Equations \eqref{spacing} and \eqref{outside} now give
+\begin{equation}\label{excess}
+        \log^+|q_P(\ee^{-dy})|^2\le 50cP|y|
+                                      \le P|y|/128 .
+\end{equation}
+The point of the geometric sequence is that this last
+estimate is independent of $J$.
+
+Take $|y|>R_0/2$. We have $L\ge P/4$ for large $P$.
+If $y>0$, combine \eqref{excess} with $-Ly$.
+If $y<0$, divide \eqref{weight} by $\exp(-2Lx)$.
+The remaining linear exponent is $L(y+2T)\le-7L|y|/8$.
+In either case the bound after including the polynomial
+is at most $\exp(-P|y|/8)\le\exp(-2HP)$.
+This finishes \eqref{outer}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the coefficients
+\[
+    q_P(z)^2=\sum_{j=0}^{m_P}h_j z^j,\qquad
+             a_{j,P}=h_j\exp((L+jd)T).
+\]
+The extra factor preserves the claimed coefficient
+bound. The linear combination in \eqref{sample} equals
+\begin{equation}\label{positive}
+              Z_{P,\delta}=\int_{\vk\in V_\delta}
+                            W_P(x)\dd\mu_P(x,\vk).
+\end{equation}
+The times fit within $[0,2L]$ for large $P$.
+Equations \eqref{outer}--\eqref{hole} and \eqref{tails}
+give \eqref{sand}.
+
+Put
+\[
+ I_r=\limsup_{P\to\infty}\frac{-\log\mu_P(U_r)}P,\qquad
+ J_\delta=\limsup_{P\to\infty}\frac{-\log Z_{P,\delta}}P.
+\]
+Then
+\begin{equation}\label{raterange}
+          \min\{I_\delta-\delta,2H\}
+                   \le J_\delta\le I_\eta+\delta .
+\end{equation}
+For the lower bound apply the upper estimate of the sum
+along a subsequence for $I_\delta$. This works also when
+$I_\delta=+\infty$. Both $\eta$ and $\delta$ tend to
+zero as the resolution is improved. Capping by $H$
+and using monotonicity gives \eqref{recover}.
+\end{proof}
+
+\subsection{Size of the linear combinations}
+
+The degree per unit period is at most $8cR_*$. If
+$dR_*$ is also bounded below by a positive constant,
+the same order controls the logarithmic coefficient
+cost per unit period. Indeed
+\[
+ \norm{A_j((1-z)/d)}_{\ell^1}
+            \le C(1+(dR_j)^{-2})
+\]
+for the coefficient norm. By the recurrence the
+logarithm of the coefficient norm of $q_P^2$ costs
+at most $C\sum_j n_j(1+\log(1/(dR_j)))=O(P R_*)$
+in this case, by the same geometric summation.
+For a grid with $\log(2Q_{l+1})\le C_0\log(2Q_l)$,
+choosing the first admissible $d=1/Q_l$ instead costs
+at most $O(P R_*\log(2R_*))$ for fixed $\lambda$.
+In either case, for fixed $H,T,\lambda$ and small
+$\delta$, both $m_P/P$ and
+$P^{-1}\log^+\sum|a_{j,P}|$ are at most
+$\exp(C H/\delta)$, with constants depending on the
+fixed parameters. This assertion follows from the
+explicit choices. It need not hold for an arbitrarily
+smaller choice of spacing in \eqref{spacing}.
+
+\section{Reading the Wilson probabilities}\label{wilson}
+
+Use the Wilson hypotheses and the measures of
+\cite[Section on a rate test in the periodic law]{space}.
+In particular fix the connected compact matrix group
+with simple nonabelian Lie algebra, its representation,
+one positive penalty and the same calibrated periodic
+refinement. Use $P\in4\N$ and nested grids with dense
+union $\Gamma$, with mesh $h$ removed at each period.
+Choose $t_0>0$ in $2\Gamma$ and the positive buffers of
+that comparison, and take $d$ from the common grid
+spacings. Use the positive signed-transfer measure of
+the momentum-density pair at separation $2t_0$,
+normalized by its total mass, after mesh removal.
+This is $\mu_P$ in \eqref{tails}. The periodic and
+vacuum field assumptions used in a physical conclusion
+are those of \cite{thermal,space} in the same character.
+
+\subsection{Two endpoints before filtering}
+
+Here are details justifying the long lags, since
+comparison of measures with a fixed small exponential
+weight would alone be insufficient. On the finest
+Wilson lattice let $S=2\one_A-1$ for the fixed event
+on forty-four links of \cite[Section 5]{clover}.
+Write $B_h(s,\vx)$ for one minus twice the disagreement
+probability of the reflected and shifted copies
+at center separation $2t_0+s$ and spatial displacement
+$\vx$. Use the reflected orientation of the links.
+On the whole interval of lags used here the two
+neighborhoods are disjoint and no elementary plaquette
+meets both distinguished links, for fine enough $h$.
+Thus the exact conditional calculation of \cite{clover}
+gives
+\[
+    B_h(s,\vx)=\tfrac14 C_{Y,h}(s,\vx)
+\]
+for the quadratic clover observable $Y$. In particular
+$B_h(2L,\mathbf0)=B_h(0,\mathbf0)$. Indeed time reflection
+negates $Y$ by its signed plaquette formula, and the
+ordinary product of the two real $Y$ values is invariant
+in expectation under interchanging the points and
+translating. Only this clover equality is needed. We
+do not impose a parity on the auxiliary link used
+to construct the event.
+
+Use the positive joint measure of the sign pair at
+the anchor and divide by $B_h(0,\mathbf0)$, positive
+for sufficiently late periods and meshes. Call this
+probability $\mu_{P,h}$. The transfer identity for
+\eqref{read} holds for $B_h(s,\vx)/B_h(0,\mathbf0)$
+at the lattice arguments in $0\le s\le 2L$. Both
+empty gaps outside the mark supports are positive.
+Thus
+\begin{equation}\label{exact}
+       \int\ee^{-2Lx}\dd\mu_{P,h}(x,\vk)=1 .
+\end{equation}
+The weak limit at fixed late $P$ is $\mu_P$ by the
+joint comparison of \cite[Proposition 6.2]{clover}
+and the momentum identification in \cite{space}.
+The same normalization is used in numerator and
+denominator. Lower semicontinuity in the weak limit
+gives \eqref{tails}. On $0<s<2L$ the endpoint
+bounds give uniform integrability of $\ee^{-sx}$,
+since there is a positive margin on both sides.
+This proves convergence at each of the finitely many
+lags in \eqref{sample} for fixed $P$. In particular
+no error estimate on the small collar is multiplied
+by a degree growing as the mesh goes to zero.
+
+\subsection{The spatial average}
+
+At any one lag take a uniform lattice spatial shift
+$X$ on the torus. Then
+\begin{equation}\label{Fourier}
+  \E_X\left[\frac{B_h(s,X)}{B_h(0,\mathbf0)}
+   \sum_{\vk\in V_\delta\cap(2\pi/P)\Z^3}
+                           \ee^{\ii\vk\cdot X}\right]
+\end{equation}
+is the required spatial projection at the cutoff
+for sufficiently fine meshes. There are only finitely
+many retained frequencies at this $P$. They belong
+to the principal zone and are isolated in the fixed
+grid of momenta by continuous functions, so the
+preceding limit applies to their sum. One may take
+the real part. The Fourier weight costs $O(1+P^3)$
+in supremum norm for fixed $V_\delta$.
+This counts expectations. A direct average over
+all $X$ still has $(P/h)^3$ terms.
+
+There is also a choice of spatial grid independent
+of the final mesh at each period. The normalized
+$\mu_P$ have a uniform second spatial moment on the
+periods under discussion, by the second differences
+of separated letters in \cite{space}. Take a common
+grid spacing $b_P\le\exp(-(2H+\delta+1)P)$ and use
+the uniform average only on that spatial subgrid.
+After the inner limit this adds precisely the
+frequencies congruent to the selected ones modulo
+$2\pi/b_P$ in each coordinate. Indeed the spatial
+average is finite at fixed $P$ and tests the Fourier
+characters of the limiting discrete momentum law.
+Different selected modes have disjoint congruence
+classes for large $P$. Every added mode has length
+at least $\pi/b_P$. In \eqref{positive} the added
+mass on $|x-T|<\delta$ therefore costs
+$O(b_P^2\exp(\delta P))$, while \eqref{outer} costs
+at most $2\exp(-2HP)$ over all the other energies.
+The lower bound is unchanged and \eqref{recover}
+still holds. This alternative may require exponentially
+many spatial locations.
+
+The coefficient estimate controls deterministic
+precision. If the normalized inputs $C_P(s;V_\delta)$
+are known with errors at most $\exp(-(C+3H)P)$ where
+$\sum_j|a_{j,P}|\le\exp(CP)$, the absolute error in
+$Z_{P,\delta}$ is at most $\exp(-3HP)$. Adding this
+allowance to the computed number before taking logarithms
+preserves \eqref{recover}. Individual normalized spatial
+readings require the additional Fourier weight above.
+In the raw probabilities one must also allow for the
+size of the denominator $B_h(0,\mathbf0)=h^{8+o(1)}$
+from \cite{clover}.
+
+\subsection{A physical use at a single transfer}
+
+Let $\mathcal S_{J,\chi}$ denote the support of the
+energy-momentum blocks of $J=T_{01}$ in one tested
+vacuum representation. On the hypotheses of the
+interpolation theorem of \cite{space}, for spacelike
+$(T,\vkstar)$ one has
+\begin{equation}\label{input}
+   I(T,\vkstar)\le p^0\quad\text{whenever}\quad
+     (q,p)\in\mathcal S_{J,\chi},\quad
+                              q-p=(T,\vkstar).
+\end{equation}
+Indeed on every small $U_\delta$ take a smooth
+multiplier bounded by one, supported inside the box
+and positive at the center. The integral of its square
+is bounded above by the box mass. The lower-endpoint
+block exclusion in \cite{space} bounds the rate of
+that integral by $p^0$.
+
+For example, take the quantitative hypotheses of
+\cite{bounded}, including the angular charge and
+compression estimates. Fix a direction $\vn$ and put
+\[
+       T=B^{3/4},\qquad \vkstar=\sqrt{T^2+B^2}\,\vn.
+\]
+If any tested phase is gapless, then for every
+$0<\xi<1/4$ the single-point support bound of
+\cite{bounded} and \eqref{input} give
+\[
+                   I(T,\vkstar)=o(B^\xi).
+\]
+Thus a positive upper limit of the sampled rate
+in \eqref{recover} divided by $B^\xi$ excludes
+such a phase. The order here is mesh removal,
+period growth, improvement of resolution and finally
+$B\downarrow0$. Each comparison uses the original
+Wilson law. No estimate for that law violating the
+displayed bound has been obtained.
+
+\section{A limitation for prescribed samples}\label{lower}
+
+We give two examples simultaneously by a norm
+comparison. A finite transfer below means a diagonal
+Hamiltonian with nonnegative energies $E_i$ and
+momenta $\vp_i\in(2\pi/P)\Z^3$ satisfying
+$|\vp_i|\le E_i$, and a Hermitian contraction $A$.
+Use the probability obtained by normalizing
+\begin{equation}\label{discrete}
+ \sum_{i,j}\ee^{-P E_i-2t_0(E_j-E_i)}|A_{ji}|^2
+         \delta_{(E_j-E_i,\vp_j-\vp_i)} .
+\end{equation}
+This is the pair from a single periodic trace. Exchanging
+$i,j$ gives equality in \eqref{tails}.
+
+\begin{theorem}\label{negative}
+Fix $K>T>0$, $\vkstar=(K,0,0)$ and
+$0<\delta<\min(1,T/64)$. At each $P$ prescribe any
+$n_P=O(P)$ lags in $[0,2L]$, and put
+$D_0=\limsup n_P/P$. There are two sequences of
+finite transfers with the same Hamiltonian at each
+period and a simple zero energy, giving real
+\eqref{read} and agreeing at every prescribed lag
+and every spatial displacement. Their normalizations
+in \eqref{discrete} agree as well. In one sequence
+$\mu_P^-(U_\delta)=0$ for all large $P$. In the other,
+with an absolute constant $C$,
+\begin{equation}\label{cost}
+ \begin{aligned}
+   (K-T)/2\le I^+(T,\vkstar)\le (K-T)/2
+       +\min\big\{& 2\delta+10(\log2)D_0,\\
+                  & C\delta(1+\log^+(D_0/\delta))\big\}.
+ \end{aligned}
+\end{equation}
+Use $\log^+0=0$.
+\end{theorem}
+
+In particular, when $n_P=o(P)$ the two sets of
+complete spatial data can miss a rate arbitrarily close
+to $(K-T)/2$, by choosing $\delta$ small. More
+quantitatively, distinguishing a missing $U_\delta$
+from $I\le (K-T)/2+h$ on this class requires
+$D_0\ge\delta\exp(c h/\delta)$ when $h/\delta$
+is sufficiently large. This is a restriction on all
+processing of the prescribed data. It is not a lower
+bound for Wilson measures, or for adaptive queries.
+
+\subsection{The cost near two holes}
+
+Adjoin lag zero to the list. Take $K_P$ a nearest
+positive momentum grid value to $K$ and put
+\begin{equation}\label{envelope}
+  e(x)=\max\{0,-x,(K_P-x)/2\},\qquad
+  w(x)=\exp(-P e(x)-2t_0 x).
+\end{equation}
+The function $\log w$ is $P$-Lipschitz for large
+$P$ and $w(-x)=w(x)\exp(-2Lx)$.
+Consider any real linear combination
+\begin{equation}\label{probe}
+   F(x)=\sum_l c_l(\ee^{-s_lx}+\ee^{-(2L-s_l)x}).
+\end{equation}
+It has at most $N=2(n_P+1)$ distinct exponents, all
+in $[0,2L]$ with the displayed negative sign. The product
+$wF$ is even.
+
+\begin{lemma}\label{norm}
+Let $V\ge1$, $R=4\delta\cosh V$ and put
+$S=[0,T+\delta+R]\setminus(T-\delta,T+\delta)$.
+If $|wF|\le1$ on $S$, then
+\begin{align}
+ \log|w(T)F(T)|&\le 2P\delta+5N\log2,\label{simple}\\
+ \log|w(T)F(T)|&\le 64\big(P\delta(V+1)+N\ee^{-V}\big).
+                                                        \label{strong}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For \eqref{simple} take $h=\delta/N$ and
+$v_j=w(T)F(T-2\delta+jh)$. The first $N$ terms for
+$j\ge0$ have absolute values at most $\exp(2P\delta)$.
+The sequence is a sum of powers of at most $N$ real
+numbers in $(0,1]$. Multiplying $\sum_{j\ge0}v_jz^j$
+by the product of the corresponding factors $1-rz$
+gives a polynomial of degree below $N$. Each coefficient
+costs at most $2^N\exp(2P\delta)$. The inverse product
+has coefficients through order $2N$ bounded by
+$\binom{3N}{N}\le 2^{3N}$. Thus
+$|v_{2N}|\le N2^{4N}\exp(2P\delta)$ as required.
+
+For \eqref{strong} let
+$M=\max_{[T-\delta,T+\delta]}|w F|$ and assume $M>1$,
+attained at $x_0$. We first give a complex disk bound
+for the entire function $f(y)=w(x_0)F(x_0+y)$,
+\begin{equation}\label{diskbound}
+           |f(y)|\le\exp(8N+3P R),\qquad |y|\le R/2.
+\end{equation}
+The function $q(u)=\exp(-2Lu) f(-u)$ is again a
+linear combination of exponentials with rates in
+$[0,2L]$. On $-R\le u\le -R/2$ its modulus is
+bounded by $\exp(2P R)$ by the hypothesis on $S$,
+since $R/2\ge2\delta$.
+
+To extend this estimate, take $h=R/(2N)$ and
+$\zeta=(u+R)/h$. For $|u|\le R/2$ we have
+$\re\zeta\ge N$, $|\zeta|\le3N$. Write
+$q(u)=\sum_i b_i r_i^\zeta$ with distinct
+$r_i\in(0,1]$. Interpolate $r^\zeta$ at these nodes
+by a polynomial of degree below $N$. Its coefficient
+sum in absolute value is at most $\exp(8N)$.
+Indeed the divided difference of order $j<N$ is
+bounded in modulus by $(4N)^j/j!$. This follows by
+integrating the $j$th derivative on the simplex of
+convex combinations of the nodes, of volume $1/j!$.
+The formula follows by iterating the fundamental
+theorem of calculus for divided differences. Here
+$|r^{\zeta-j}|\le1$ and each of the $j$ factors of
+the falling factorial costs at most $4N$.
+Each Newton basis polynomial costs at most $2^j$
+in coefficient norm. Summing gives the claimed bound.
+It expresses $q(u)$ as a combination of the first
+$N$ samples $q(-R+jh)$ with this coefficient bound.
+Recovering $f$ gives \eqref{diskbound}.
+
+On the rectangle $z=u+\ii v$, $|u|<\pi/2$, $|v|<V$,
+consider the subharmonic function
+\[
+                      \log|f(2\delta\sin z)|.
+\]
+On either vertical side the argument is real,
+$y=\pm2\delta\cosh v$, and $x_0+y$ lies outside
+the positive hole. Its negative can be in that hole,
+in which case $\cosh v\ge T/\delta-1$. Consequently
+the boundary value is bounded above by
+\begin{equation}\label{vertical}
+  2P\delta\cosh v+
+   \one_{\cosh v\ge T/\delta-1}\log M.
+\end{equation}
+This uses the evenness of $wF$. On the horizontal
+sides use \eqref{diskbound} since
+$|2\delta\sin z|\le R/2$.
+
+For explicit harmonic majorants set
+\begin{align*}
+ H_1(z)&=\frac{2}{\pi}\re(z\sin z+V\cos z),\\
+ H_2(z)&=2\sqrt{\delta/T}\,\re\cos(z/2),\\
+ H_3(z)&=\frac4\pi\re\left(\arctan\ee^{-V+\ii z}
+                                 +\arctan\ee^{-V-\ii z}\right).
+\end{align*}
+All three functions are nonnegative on the rectangle.
+For $H_1$ use $u\sin u\ge0$ and
+$V\cosh v-v\sinh v\ge0$. Its value on both vertical
+sides is $\cosh v$. There $H_2\ge1$ whenever the
+indicator in \eqref{vertical} is one. For $H_3$ use
+the branch of the arctangent at zero. On the open
+right half of the unit disk its real part lies
+between zero and $\pi/4$, attaining the latter on the
+open semicircle. This follows directly from the
+logarithm formula for the arctangent. Hence $H_3$
+is at least one on the open horizontal sides and
+$H_3(0)\le8\ee^{-V}/\pi$.
+
+Apply the maximum principle with majorant
+$2P\delta H_1+(\log M)H_2+(8N+3P R)H_3$.
+The four corners are immaterial, as one sees by
+adding positive multiples of logarithmic poles at
+those points, shifted to be nonnegative throughout,
+then decreasing the multipliers to zero. At zero
+we obtain
+\[
+ (1-2\sqrt{\delta/T})\log M\le
+      \frac4\pi P\delta V+
+             \frac8\pi\ee^{-V}(8N+3P R).
+\]
+Use $\delta<T/64$ and $R\ee^{-V}\le4\delta$ to
+get \eqref{strong}.
+\end{proof}
+
+\subsection{Two positive traces with identical data}
+
+\begin{proof}[Proof of Theorem~\ref{negative}]
+Choose $V=1+\log^+(N/(P\delta))$ in Lemma~\ref{norm}.
+Let $A_P$ be the smaller right side in \eqref{simple}
+and \eqref{strong}. Write $v(x)$ for the real vector
+with coordinates
+\[
+        w(x)\left(\ee^{-s_lx}+\ee^{-(2L-s_l)x}\right)
+\]
+over the augmented list of lags. By the lemma,
+$v(T)$ lies in $\exp(A_P)$ times the convex hull
+of $\{\pm v(x):x\in S\}$. Indeed this is compact
+and convex, and a separating linear functional
+would violate the lemma after rescaling. If its
+supremum on the hull were zero one could multiply
+it by any positive constant. By finite-dimensional
+convexity there is a representation
+\begin{equation}\label{split}
+  v(T)=\sum_{j=1}^m a_j v(x_j),\qquad x_j\in S,\quad
+  \sum_j|a_j|\le\exp(A_P),\qquad m\le n_P+2 .
+\end{equation}
+Move the negative terms to the left and multiply by
+$\exp(-A_P)$. This gives equal vectors with nonnegative
+weights bounded by one on each term. The left side
+includes the target with weight $\exp(-A_P)$.
+All other energies on both sides belong to $S$.
+
+We realize this equality inside two periodic traces.
+For each occurrence of $x\in S\cup\{T\}$ in the
+representation make two levels with energy and
+first coordinate momentum
+\begin{equation}\label{levels2}
+   (e(x)+h_P,p_x),\qquad(e(x)+h_P+x,p_x+K_P),
+   \qquad h_P=\frac{\pi+8\log P}{P}.
+\end{equation}
+All other momentum components vanish. Choose $p_x$
+by rounding $-e(x)$ to the momentum grid. Both levels
+satisfy the forward cone condition. In fact for $x\ge0$,
+$0\le e(x)\le K_P/2$ and $K_P-e(x)\le e(x)+x$.
+The rounding error is at most $\pi/P$.
+Add a second copy with all momenta negated. Use separate
+labels even at repeated eigenvalues. Both Hamiltonians
+have all these levels, a vacuum and one additional
+level of energy one and momentum zero.
+
+For each side make a real symmetric observable.
+In each two-level pair put the square root of its
+weight on the two off-diagonal entries, with zero
+weight if the term is absent on that side. Use the
+same entries in the opposite-momentum copy. Between
+the vacuum and the energy-one level use the entry
+one in both directions. All other entries vanish.
+These operators are contractions. At lag $s_l$ the
+unnormalized contribution of each doubled pair is
+its weight times
+\[
+                  2\cos(K_P x_1)\ee^{-P h_P}v_l(x),
+\]
+where $x_1$ is the first spatial displacement.
+This follows by inserting \eqref{levels2} into
+\eqref{discrete}, counting the reverse transfer with
+$2L=P-4t_0$. Equality of the prescribed data follows
+from \eqref{split}. The additional zero lag gives
+equality of the two masses at the anchor. The extra
+energy-one pair makes each mass bounded below by
+$\exp(-2t_0)$. There is also an upper bound independent
+of $P$, since $w(x)\le1$ for positive $x$, and
+$m=O(P)$ while $\exp(-P h_P)=O(P^{-8})$.
+The ordinary heat trace at time $P/4$ is bounded
+as well, by the count and the common shift $h_P$.
+
+On the right no positive energy difference is in
+$(T-\delta,T+\delta)$ at nonzero spatial momentum.
+On the left, for each fixed neighborhood of the
+target, the contribution at $(T,(K_P,0,0))$ is
+eventually included. Its probability is at least
+\[
+             c\exp(-P h_P-A_P)w(T).
+\]
+Since $e(T)\to(K-T)/2$, the upper bound in
+\eqref{cost} follows. For the lower bound, any
+transition in a small box of radius $r$ around
+the target has input energy at least
+$(K-T-2r)/2$ by the triangle inequality.
+There are $O(P)$ nonzero entries and the anchor
+mass stays positive. Let $r\downarrow0$.
+\end{proof}
+
+The models are finite spectral comparisons. The
+observables need not be local fields satisfying
+translation charge identities. They show why the
+signed moment data and the cone alone do not give
+a general sublinear prescription. The Wilson
+dynamics might permit a different conclusion.
+
+\subsection{The precision cost of a pointwise filter}
+
+For a linear combination satisfying the actual pointwise
+bounds there is a related limitation, even with no limit
+on the number of lags.
+\begin{proposition}\label{condition}
+Let $H\ge32\delta>0$ and let
+$F(x)=\sum_j a_j\exp(-s_j x)$ with $0\le s_j\le2L$.
+Suppose
+\[
+   |F(T)|\ge\ee^{-P\delta},\qquad
+   |F(x)|\le\ee^{-2HP}(1+\ee^{-2Lx})
+                                  \quad(|x-T|\ge\delta).
+\]
+For sufficiently large $P$,
+\begin{equation}\label{costprecision}
+      \log\sum_j |a_j|\ge \tfrac14 HP\exp(H/(4\delta)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $S=\sum_j|a_j|$ and use the rectangle of
+Lemma~\ref{norm} with $V=H/(4\delta)$. On the vertical
+sides $\log|F(T+\delta\sin z)|$ is at most
+$-2HP+\log2+P\delta\cosh v$. On the horizontal sides
+it is at most $\log^+ S+P\delta\cosh V$. Use $H_1,H_3$
+from that proof. The same maximum principle gives
+\begin{align*}
+ -P\delta\le{}&-2HP+\log2+2P\delta V/\pi\\
+       &+\frac8\pi\ee^{-V}
+                  (\log^+ S+2HP+P\delta\cosh V).
+\end{align*}
+Since $V\ge8$, $\delta\le H/32$ and
+$\ee^{-V}\cosh V\le1$, this implies
+\eqref{costprecision}. This argument only uses the
+upper bound outside the interval and the value at
+its center.
+\end{proof}
+
+Thus for fixed $T,H$ and small $\delta$ the construction
+has the correct exponential order in $1/\delta$ for
+the logarithmic coefficient cost per unit period.
+The lower bound here concerns pointwise filters.
+It is distinct from the information comparison using
+two positive traces.
+
+\section{Scope and checks}
+
+A fixed spatial Fourier projection and a linear
+number of time samples suffice for the local rate
+with specified resolution and a finite rate cap.
+The lower comparison depends on the prescribed
+samples. Neither comparison supplies an exponential
+upper bound on the spacelike transfer probability
+in the interacting theory. The positive gap in
+\cite{clay} remains open.
+
+The accompanying controls check the elementary
+polynomial bounds, the two endpoint weights, a
+signed finite trace, and interpolation from exact
+samples. This work is part of \emph{open-physics}.
+OpenAI Codex assisted with the estimates, the
+finite models and the exposition.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bounded}
+N.~Abdul-Hadi,
+\newpaper{bounded-transfers}{Transverse averages and bounded spacelike transfers of a translation current},
+companion preprint, 2026.
+
+\bibitem{space}
+N.~Abdul-Hadi,
+\newpaper{spacelike-transfer}{Spacelike transfers of a translation current and the vacuum mass threshold},
+companion preprint, 2026.
+
+\bibitem{thermal}
+N.~Abdul-Hadi,
+\newpaper{thermal-edges}{Small thermal energy differences and the vacuum threshold},
+companion preprint, 2026.
+
+\bibitem{binary}
+N.~Abdul-Hadi,
+\comp{binary-stress}{A binary momentum-density test on the finest Wilson lattice},
+preprint, 2026.
+
+\bibitem{clover}
+N.~Abdul-Hadi,
+\comp{clover-section}{Clover correlations on a calibrated Wilson family},
+preprint, 2026.
+
+\bibitem{bhi}
+G.~Bailas, S.~Hashimoto and T.~Ishikawa,
+\href{https://doi.org/10.1093/ptep/ptaa044}{Reconstruction of smeared spectral functions from Euclidean correlation functions},
+Prog. Theor. Exp. Phys. \textbf{2020} (2020), 043B07,
+\href{https://arxiv.org/abs/2001.11779}{arXiv:2001.11779}.
+
+\bibitem{clay}
+A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}
+{Quantum Yang--Mills theory}, in \emph{The Millennium Prize
+Problems}, Clay Mathematics Institute and American Mathematical
+Society, 2006, 129--152.
+\end{thebibliography}
+\end{document}
