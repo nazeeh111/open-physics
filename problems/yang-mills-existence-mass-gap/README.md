@@ -20,6 +20,42 @@ $$0\le m\le M_2\le 2m<\infty.$$
 
 It uses the charge on a total family of word vectors. A measurement of one arbitrary correlator does not supply this comparison. A closely related bound appears in Liuning Peng's public note of 12 December 2026 ([spin-two comparison](https://gist.github.com/Magicalliuning/ca0892771c57d149035c48c5167474ea)). Its proof has not been independently reviewed here.
 
+## Can three neighboring times decide the gap?
+
+On the specified construction, [three readings at each cutoff](paper/adjacent-energy.pdf) determine the threshold in the limit. The event changes with the cutoff. It cycles through a countable family of calibrated local word sums. Its two copies stay a fixed positive physical distance apart. Their extra displacements are $0,h,2h$, where $h$ is the mesh. For each fixed word sum first remove the mesh at fixed physical period along its recurring rows, then take the chosen volume refinement. The scaled differences of disagreement probabilities give
+
+$$
+ q_{1,f}(\xi)=\langle f_\xi,H_\xi f_\xi\rangle,\qquad
+ q_{2,f}(\xi)=\|H_\xi f_\xi\|^2
+$$
+
+after selecting the phase $\xi$. The unweighted readings initially give averages. Section 5 explains how to recover a designated character using the ground projection and identifying data. It gives no effective rate. The vectors form a graph core, so exclusion of **all** spectrum in $(0,g)$ is equivalent to $q_{2,f}(\xi)\ge g q_{1,f}(\xi)$ for every trial. Here $g$ is a fixed positive physical energy, allowed to depend on the group.
+
+Two results in Section 7 narrow the question further. Under the stated common null-space, trace and reconstruction inputs, there are one trial $w$, one interval $[a,b]\subset(0,\infty)$ and a single $c>0$ such that $\|\mathbf1_{[a,b]}(H_\xi)w_\xi\|^2\ge c$ in every supported phase. This establishes finite positive-energy excitations. It leaves the spectrum below $a$ open. Separating angular momenta gives
+
+$$
+ \max_\xi m_\xi
+ =\inf_{f\ \mathrm{with}\ \min_\xi q_{1,f}(\xi)>0}
+          \max_\xi\frac{q_{2,f}(\xi)}{q_{1,f}(\xi)}.
+$$
+
+Thus failure at **every** phase for a proposed $g$ has a single trial witnessing it with a uniform strict margin. The phase with the largest threshold need not be the one for which the other requirements of the Clay problem have been verified.
+
+A different [boundary test](paper/binary-windows.pdf) uses one small box at positive time. At fixed physical step $d$, write $x=p_1-p_0$, $y=p_2-p_1$ for the successive increments of disagreement. The finite bound $y\le x-2x^2$ allows $y/x$ arbitrarily near one for small positive $x$. The missing estimate would bound $y$ by $e^{-gd}x$ up to a vanishing error uniformly over the stated events.
+
+## What does a fixed event on 44 links measure?
+
+The [momentum-density test](paper/binary-stress.pdf) and [clover comparison](paper/clover-section.pdf) give an event independent of the coupling on the specified Wilson family. The number of time shifts grows while their total extra physical length tends to zero. Corollary 6.1 of the comparison defines the nonnegative filtered sum $Q_{p,N}(g)$ and the reflected normalization $B(0)$. The needed estimate for this route is
+
+$$
+ \lim_{p\to\infty}\lim_{N\to\infty}Q_{p,N}(g)/B(0)=0
+ \quad\text{for some }g>0 .
+$$
+
+Here $p$ indexes the chosen volume refinement and $N$ the mesh. Finite periods contain signed differences of transfer energies. The result concerns the physical vacuum spectrum only after both limits. With the stated conservation and translation identities on a total family, the estimate would give $m_\xi\ge g/2$ in all supported phases. The comparison at fixed separation bounds absolute errors and supplies no such vanishing.
+
+The [spatial moments](paper/spatial-moments.pdf) use rotations and spatial differences of this same event. For the dimensionless curl moments $H_k$ at physical time $t+kd$, the common stress assumptions give a uniform bound on $\sum k^{3/2}H_k$. In a gapless phase satisfying the additional real-time charge assumptions, $\sum_{k\le K}k^{5/2}H_k$ grows at least logarithmically. The extra power of $k$ matters. Strict improvement over the light cone in Yang–Mills theory remains open.
+
 ## How much weight can remain near the light cone?
 
 The [local entropy estimate](paper/logarithmic-effects.pdf) bounds relative entropy on a double cone of radius $R$ by a constant times $R$ times global mean energy. It assumes a translation-covariant local net with forward spectrum and a globally cyclic vacuum spanning the spatially invariant subspace. Applying the result to a stress tensor requires the paper’s additional field, locality, shell and translation hypotheses. Under those assumptions, for some numerical $\gamma>0$ and a fixed reference length $\ell>0$, a gapless theory has

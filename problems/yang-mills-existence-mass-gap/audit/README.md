@@ -4,7 +4,7 @@
 
 ## Checked inventory
 
-The snapshot includes 230 standalone AMS articles, 4235 rendered pages, 683 finite control programs, and 1959 local axiom reports across 198 Lean files. The eight earlier articles and historical experimental data retain their original scope.
+The snapshot includes 235 standalone AMS articles, 4326 rendered pages, 694 finite control programs, and 2000 local axiom reports across 203 Lean files. The eight earlier articles and historical experimental data retain their original scope.
 
 ## What to replay
 
@@ -206,3 +206,14 @@ Three bounded reviews examined the [logarithmic estimate](reviews/logarithmic-ef
 * The [probe checks](../shrinking_probes_check.py) include 469 moving-width cases, 16 interpolation examples and 65,536 states of a joint law. The disjoint prediction formula was exact. The overlap example gives a nonzero error.
 
 The new PDFs were built from their standalone archives, compared byte for byte and checked on rendered pages. The two added Lean modules were built against the pinned project dependencies. The 17 new standard-axiom reports were checked together with the 1,942 earlier reports after checking that earlier sources were unchanged. These counts describe parts of the arguments, without certifying the full papers or the external construction.
+
+## Binary measurements and physical energy
+
+The [review decisions](reviews/binary-measurements-disposition.md) record six separate checks of the five papers. The [source audit](december-20.md) identifies the construction used. The local checks use examples or specific inequalities. They do not prove a Wilson infrared estimate.
+
+* The [boundary calculations](../binary_windows_check.py) and [independent replay](../binary_windows_audit.py) test the finite inequalities and discretization.
+* The [neighboring shifts](../adjacent_energy_check.py), [additional phase examples](../adjacent_energy_audit.py) and [angular trials](../angular_trials_audit.py) examine signed transitions, conditioning, graph tests and common trials.
+* The [momentum-density controls](../binary_stress_check.py) and [independent controls](../binary_stress_audit.py) include comparisons with low-energy tails. The [clover calculations](../clover_section_check.py) and [second check](../clover_section_audit.py) address the local event, including its scale and geometry.
+* The [spatial moments](../spatial_moments_check.py) and [independent replay](../spatial_moments_audit.py) check constants, derivative weights and the distinction between two powers.
+
+All five standalone archives reproduced the PDFs byte for byte. Rendered pages were inspected. The five new Lean modules add 41 scheduled reports. The combined check uses the earlier build evidence for unchanged files and new builds with the same pinned dependencies. The reports cover the listed scalar, finite and limit arguments. They do not formalize the complete analytic or field-theoretic proofs.

@@ -1,6 +1,6 @@
 # Formal scope and replay
 
-This release has 198 local Lean source files and 1959 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
+This release has 203 local Lean source files and 2000 distinct scheduled axiom reports. The declared dependencies in the recorded build are drawn from the standard Lean axioms *propext*, *Classical.choice* and *Quot.sound*. The local project contains no added axioms or admitted proofs. The following modules cover parts of the analytic arguments, with the input assumptions visible in each statement. A local build does not verify the external gauge-theory construction, its physical interpretation, or the missing positive threshold.
 
 The toolchain and manifest pin Lean and mathlib at 4.19.0. With the toolchain available, run these commands from this directory.
 
@@ -17,15 +17,18 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | Module | Reports | Mathematical scope |
 |---|---:|---|
 | [AdaptiveWilson](AdaptiveWilson.lean) | 5 | Inserting transport factors into a group word, bounding the resulting loss and estimating tree errors. |
+| [AdjacentEnergy](AdjacentEnergy.lean) | 10 | Coin and difference identities, signs of the energy polynomial, row and graph estimates, interval exclusion and quadratic minimization. |
 | [AlternatingLinks](AlternatingLinks.lean) | 3 | Logarithmic determinant bound on singular values under explicit entry inequalities. |
 | [AmplitudePressure](AmplitudePressure.lean) | 4 | Aggregation, sign selection, band weights and irregular scales. |
 | [AngularDefect](AngularDefect.lean) | 7 | Tensor-index algebra, Abel summation and implications between scalar norm bounds. |
 | [AngularPressure](AngularPressure.lean) | 10 | Frame area, radial weight, change of kernels, arcsine sign, first mode, Bernstein sign test, integer power and final contradiction. Subdivision is checked separately. |
+| [AngularTrials](AngularTrials.lean) | 6 | Separation of weights, simultaneous finite trials, a uniform window bound and the extremum argument. |
 | [AnnularForms](AnnularForms.lean) | 16 | Product conditional variances, mixed Haar identities, martingale sums, resolvent localization and the positive spectral cut. |
 | [AxialLifts](AxialLifts.lean) | 5 | Twisted transfer, correction, adjoint and quotient-kernel identities. |
 | [AxialThermal](AxialThermal.lean) | 17 | Finite displacement and geometric bounds, removal of long heat pads, relative labels, local weights, volume factors and the exchange calculation. |
 | [BallInformation](BallInformation.lean) | 15 | Curl and radial energy identities, entropy powers, gamma moments and uniform loss on shrinking spectral intervals. |
 | [BianchiWinding](BianchiWinding.lean) | 6 | Cube matrices and injectivity implications, propagation of the twist cost and degree counts. |
+| [BinaryWindows](BinaryWindows.lean) | 10 | Disagreement increments, positive transfer symbols, common rounding, quadratic bound, iteration and interval exclusion. |
 | [BoundaryRanks](BoundaryRanks.lean) | 17 | Null coefficients, entry estimates, complex rank obstruction, polynomial dimensions, projected Gram bound, sign contrast and density loss. |
 | [BridgeBlock](BridgeBlock.lean) | 17 | Action and duration bounds, projected comparisons, first visits and block costs. |
 | [BridgeFisher](BridgeFisher.lean) | 7 | Phase cancellation, variational gradients, dispersion and the critical pressure coefficient. |
@@ -113,6 +116,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [PerimeterOffsets](PerimeterOffsets.lean) | 5 | Noncommuting boundary offsets, triangular change of variables and the scale estimate. |
 | [PeriodicPressure](PeriodicPressure.lean) | 4 | Finite diagonal mass bound, the secant weight, marked comparison and thermal absorption. |
 | [PeriodicRank](PeriodicRank.lean) | 9 | Periodic comparison, transfer of an error summed over momenta, the common momentum argument and threshold arithmetic. |
+| [PeriodicRows](PeriodicRows.lean) | 8 | Ordered lower limits, selection of rows, three readings and incompatibility of witnesses. |
 | [PhaseContinuity](PhaseContinuity.lean) | 4 | Dyadic estimates, distance comparison and clipping in the phase parameter. |
 | [PhaseWords](PhaseWords.lean) | 5 | Gram null directions, graph approximation and spectral bounds. |
 | [PhysicalAxes](PhysicalAxes.lean) | 20 | Fixed-tilt powers, common-frame bounds, the matrix kernel at rest, cone coefficients, Fourier growth and spectral margins. |
@@ -161,6 +165,7 @@ For a single declaration use the corresponding file with *lake env lean* after b
 | [SmoothGauge](SmoothGauge.lean) | 7 | Transport, compressed derivative and chart identities for the finite Wilson bound. |
 | [SpatialCube](SpatialCube.lean) | 2 | A pointwise bound and its passage to a spatial cube under the conditions in the module. |
 | [SpatialDirichlet](SpatialDirichlet.lean) | 13 | Weighted bridge inequality, optimizer and dispersion identities, path coupling budget and the fixed lattice exponent. |
+| [SpatialMoments](SpatialMoments.lean) | 7 | Radial maximization, strictness, squares, changes of weight and the summation estimates. |
 | [SpatialTilt](SpatialTilt.lean) | 10 | Ring identities for the double commutator and its product, posterior variational inequality, thermal denominator, column response, two-sign gain and dilution. |
 | [SpectralFlatness](SpectralFlatness.lean) | 3 | Maximum principle from a positive curvature sign above a ceiling, extension from bounded samples on a ray and finite iteration to every order. |
 | [StaggeredTraces](StaggeredTraces.lean) | 7 | Complex overlap estimate, contraction budgets and finite sixth-moment bounds for the weighted factorization. The lattice transfer and limits are separate. |

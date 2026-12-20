@@ -1,0 +1,5 @@
+# Review of spatial moments
+
+Assess the proposed Wilson spatial moment criterion against the requirement for a strictly positive physical mass threshold in a specified continuum phase in each compact simple group. Check the signs, normalizations, units, period and mesh limits, derivative orders and phase maxima. Trace whether the measurement is on the same trajectory and reconstructs the same field. Evaluate the physical shell formulas, estimate constants and the scope of the hypotheses used in each conclusion. Look for a counterexample to any claimed implication or finite identity and reproduce one discriminating check independently.
+
+The review targets are spatial-moments.tex and its controls. Companion papers clover-section.tex and binary-stress.tex provide named input results subject to their own hypotheses, and similarly for the earlier project papers and cited October Lean statements. A full recheck of the upstream development is outside scope. The private citation audit checks hashes and destinations only. Do not edit the packet. Report findings with locations, supporting evidence, severity and effect on the result.
