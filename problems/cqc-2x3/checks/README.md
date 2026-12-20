@@ -24,6 +24,8 @@ For *Complex squares and information loss in two qutrit bases*, see the [two rat
 
 For *A fourth-power trace bound for qubit–qutrit complementary correlations*, see the [two polynomial identities, angular comparisons, independent expansions and mixed examples](rotation/README.md).
 
+For *Mutual information under binary mixing and complementary measurements on a qutrit*, see the [weight and angle certificates, limiting constant and examples](flag/README.md).
+
 For *Complementary correlations on every qutrit plane*, see the [nine exact covers, scalar bounds and mixed states](twin/README.md).
 
 Run these commands in the directory containing [the main README](../README.md). The default check uses the Python standard library, version 3.10 or newer.

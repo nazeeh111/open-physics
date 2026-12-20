@@ -24,6 +24,8 @@ For the real Gram costs, complex phases, binary Holevo loss and the entropy impl
 
 For the real transform inequalities, complex quadratic form, Gram sign and variance comparison in the fourth-power argument, see [the trace estimate](Rotation.md).
 
+For the prior comparison, information balances and the integer test of the orientation bound, see [Binary mixing](Flag.md).
+
 For the plane reduction, endpoint tests, third eigenvalue estimate and direct sum criterion, see [Complementary correlations on every qutrit plane](Twin.md) for the formal statements and limits.
 
 ## Reproduction

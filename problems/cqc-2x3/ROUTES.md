@@ -142,3 +142,9 @@ With a positive third eigenvalue the off-diagonal terms between the plane and it
 The [fourth-power paper](paper/rotation.pdf) bounds the trace exponential from the first section of this page by a weighted average of traces. In two regions its Theorem 1.2 proves the upper bound one even with the second centering condition removed. The argument uses a common qutrit matrix and compares a two-by-two kernel to a polynomial in two diagonal qutrit observables. The first region covers the means $593933/1450000$ from the obstruction above when the third Bloch coordinate has magnitude at most $1/500$.
 
 The polynomial signs in Lemma 4.1 are independent of the qubit means. Extending this proof requires an angular comparison and a compatible skew estimate such as Lemma 5.2, with interpolation errors bounded as in Lemma 5.1. The supplied [certificates](checks/rotation/README.md) prove these requirements only on the indicated boxes. A failure of that comparison would still leave the trace and the entropy questions distinct.
+
+## A logarithmic weight and the set of line orientations
+
+[Theorem 1.1 on mixing](paper/flag.pdf) is sharp already for a binary first register and fixed classical second marginals. Applying it to two different tables need not be jointly sharp on any physical state. In Theorem 5.2 the fraction of lines for which the exact weight test can fail is asymptotic to a finite positive constant times $p^{1+c_*}/\log(1/p)$ as the plane probability $p$ tends to zero. This is an estimate on the test, and leaves open whether any of those states violates the inequality.
+
+For an arbitrary splitting, (20) compares the entropy increase from deleting the off-diagonal block with the entropy of a single binary matrix. Equation (21) bounds the changes to the measured tables by trace distance. A proof using just these bounds would need a choice of line that makes at least one lower bound nonnegative. A negative right side alone is inconclusive.
