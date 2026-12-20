@@ -148,3 +148,9 @@ The polynomial signs in Lemma 4.1 are independent of the qubit means. The revise
 [Theorem 1.1 on mixing](paper/flag.pdf) is sharp already for a binary first register and fixed classical second marginals. Applying it to two different tables need not be jointly sharp on any physical state. In Theorem 5.2 the fraction of lines for which the exact weight test can fail is asymptotic to a finite positive constant times $p^{1+c_*}/\log(1/p)$ as the plane probability $p$ tends to zero. This is an estimate on the test, and leaves open whether any of those states violates the inequality.
 
 For an arbitrary splitting, (20) compares the entropy increase from deleting the off-diagonal block with the entropy of a single binary matrix. Equation (21) bounds the changes to the measured tables by trace distance. A proof using just these bounds would need a choice of line that makes at least one lower bound nonnegative. A negative right side alone is inconclusive.
+
+## Joint eigenvalues and the entropy of the qutrit
+
+[The joint spectral estimate](paper/tail.pdf) optimizes $\mathcal D=S(AB)+M-S(A)$ at fixed mass $e$ outside the first two eigenvalues. The independent bound on this objective is already close to optimal when $e=0$. The state proving $C(0)>1.3692666670$ has qutrit entropy above $1.5771$ bits. At the other extreme a product of two pure states has $e=0$ and $\mathcal D=S(B)=0$. Thus even the exact value of $C(0)$ would fail as a uniform upper bound by the entropy of each individual qutrit marginal.
+
+A way to strengthen the test would be to retain the qutrit marginal in the two grouped variational estimates of Lemma 2.1. One needs the joint control $\mathcal D(\rho)\le S(\rho_B)$, including near products where the gap is zero. The first-variation formula in Theorem 1.2 applies to the maximum of $\mathcal D$ alone.

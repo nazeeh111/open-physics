@@ -26,6 +26,8 @@ For the real transform inequalities, complex quadratic form, Gram sign, mesh cov
 
 For the prior comparison, information balances and the integer test of the orientation bound, see [Binary mixing](Flag.md).
 
+For the trace and entropy bounds and the three strict gap tests under spectral hypotheses, see [Joint spectral bound](Tail.md).
+
 For the plane reduction, endpoint tests, third eigenvalue estimate and direct sum criterion, see [Complementary correlations on every qutrit plane](Twin.md) for the formal statements and limits.
 
 ## Reproduction

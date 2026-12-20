@@ -38,6 +38,26 @@ Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectiv
 
 [Mutual information under binary mixing and complementary measurements on a qutrit (PDF)](paper/flag.pdf) · [TeX](paper/flag.tex) · [Source and checks](paper/arxiv/flag.tar.gz) · [Reproduction](checks/flag/README.md) · [Lean 4](lean/Flag.md)
 
+[A joint spectral bound for complementary correlations on a qubit and a qutrit (PDF)](paper/tail.pdf) · [TeX](paper/tail.tex) · [Source and checks](paper/arxiv/tail.tar.gz) · [Reproduction](checks/tail/README.md) · [Lean 4](lean/Tail.md)
+
+## Joint spectrum and qutrit entropy
+
+Order the six eigenvalues of the joint density matrix in decreasing order and let $e=1-\lambda_1-\lambda_2$. Write $M=I(Z:Q)+I(X:R)$, and let $h_2$ denote binary entropy in bits. The [joint spectral bound](paper/tail.pdf) gives, for all states,
+
+```math
+S(AB)+M-S(A)<1.370+h_2(e)-\min\{2.85e,\,2.4e+0.018,\,0.256-e\}.
+```
+
+The gap is strictly positive if the qutrit entropy is at least the right hand side. Each row gives a sufficient condition.
+
+| Outside the largest two joint eigenvalues | Minimum $S(B)$ in bits |
+|---|---|
+| Zero | 1.370 |
+| At most 4% | 1.50 |
+| At most 7% | 1.55 |
+
+At fixed $e$ let $C(e)$ be the maximum of the left hand side. Then $1.3692666670<C(0)<1.370$. At $e=0$, every maximizer has joint rank two and strictly positive measurement tables. As $e$ tends to zero from above, $C(e)=C(0)+h_2(e)+\gamma e+o(e)$ with $\gamma<-2$. Equation (13) gives a variational formula for this coefficient. Section 5 exhibits rank-two and full-rank states. The rank-two example that gives the lower bound has a **positive** gap exceeding $0.2078$ bit.
+
 ## Mixing a plane and a line
 
 Fix the measurements. On a set of qutrit lines of **Haar measure greater than 0.80167**, the inequality holds for every mixture of a joint state on the perpendicular plane and a qubit state on the line. The [measure bound](paper/flag.pdf) counts line orientations. The general sign for arbitrary density operators remains open.
@@ -279,7 +299,7 @@ The results use the actual Born tables. For example, the conditional mean at an 
 
 If a positive excess exists, some state attains its positive maximum. Sections 18 and 22 show that **every such maximizer** must have rank six, all twelve table entries positive and the stated logarithmic stationarity equation. This conclusion concerns maximizers. It does not independently rule out a smaller violation at a singular state.
 
-A violation would require all four local readouts to be nonuniform. For the qutrit eigenvalues $s\ge t\ge u$, $t<2^{1000}u$ would be necessary, every qutrit outcome would have probability strictly between $t/10^6$ and $7/10$, and either $3s<7t$ or $t<10^6u$ would hold. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. All the [one-basis bounds](paper/square.pdf) must be negative in both orientations. The qubit marginal must be outside the band of [Theorem 1.1 of the fourth-power paper](paper/rotation.pdf). For every splitting of the qutrit into a plane and a line, both [bounds with coherence](paper/flag.pdf) must be negative. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
+A violation would require all four local readouts to be nonuniform. For the qutrit eigenvalues $s\ge t\ge u$, $t<2^{1000}u$ would be necessary, every qutrit outcome would have probability strictly between $t/10^6$ and $7/10$, and either $3s<7t$ or $t<10^6u$ would hold. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. All the [one-basis bounds](paper/square.pdf) must be negative in both orientations. The qubit marginal must be outside the band of [Theorem 1.1 of the fourth-power paper](paper/rotation.pdf). For every splitting of the qutrit into a plane and a line, both [bounds with coherence](paper/flag.pdf) must be negative. The qutrit entropy must lie strictly below the [bound from the joint spectrum](paper/tail.pdf). The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
 
 ## Contributions and review
 
@@ -314,5 +334,7 @@ For *Complementary correlations on every qutrit plane*, four independent Codex r
 For the fourth-power paper, three independent Codex reviews checked the trace calculation, the uniform angular comparison and the polynomial identities, respectively. The first review contributed a half-angle simplification. Keeping both parts of the amplitude in the same estimate gives the factor $10^{-5}$ in nats on the two smaller squares. The second checked the strip and the rounding argument, recomputed the quadrature data and tested a subset of cells under an undefined-behavior sanitizer. The initial release checked all 960 cells of those squares. The third contributed the [independent polynomial expansion](checks/rotation/gram_direct.py) and [direct state tests](checks/rotation/mixed_direct.py). These programs verify all three polynomial identities and the four characteristic polynomials separately. For the extension to the band, a fourth independent Codex review reconstructed 414 coefficients, detected all 19 deliberately reversed mixtures and checked the interpolation and endpoint arguments. The revised release checks all 5,520 angular cells with integer arithmetic. The Lean modules prove [selected analytic and algebraic steps](lean/Rotation.md).
 
 For *Mutual information under binary mixing and complementary measurements on a qutrit*, three independent Codex reviews checked the mixing bound, the sharpness example, the orientation calculation, the limiting argument and the coherent states. One review supplied the separate rational enclosure in [endpoint.py](checks/flag/endpoint.py). The [Lean development](lean/Flag.md) checks all 144 integer comparisons and the rational sum in the orientation argument. The operator and measure arguments remain manuscript proofs.
+
+For *A joint spectral bound for complementary correlations on a qubit and a qutrit*, three independent Codex reviews examined the reductions and symmetry counts, arithmetic, singular cases, stated examples and first variation. The [exact calculation](checks/tail/README.md) tests 358,103 Hermitian matrices and includes a second method using principal minors. The [Lean development](lean/Tail.md) proves the grouped trace and entropy bounds and the implications of the spectral inputs. The physical construction of those inputs and the optimum expansion remain outside Lean.
 
 All reviews described here were internal. The papers have not been externally peer reviewed.
