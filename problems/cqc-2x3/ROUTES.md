@@ -136,3 +136,9 @@ There is a second limitation. The ratio of the intermediate pair estimate to the
 [Theorem 1.1](paper/twin.pdf) controls two binary entropy losses on the leading spectral plane. The dependence on the binary signal survives the reduction to two spatial matrices. The [certified covers](checks/twin/README.md) check both endpoints in each of nine closed parameter ranges. Section 9 tests the advantage on states where either exact crossed bound and both metric tests are negative.
 
 With a positive third eigenvalue the off-diagonal terms between the plane and its orthogonal line carry a logarithmic cost. Section 7 uses a bound of $650$ from each of two endpoint intervals. For comparable eigenvalues that estimate is unavailable. The separate direct sum argument also loses its sign when $|\sum_i p_i x_i z_i|<|xz|$. A qutrit marginal of full rank is now necessary for a violation. Singular joint states with that marginal still need consideration.
+
+## Using both likelihoods in a fourth power
+
+The [fourth-power paper](paper/rotation.pdf) bounds the trace exponential from the first section of this page by a weighted average of traces. In two regions its Theorem 1.2 proves the upper bound one even with the second centering condition removed. The argument uses a common qutrit matrix and compares a two-by-two kernel to a polynomial in two diagonal qutrit observables. The first region covers the means $593933/1450000$ from the obstruction above when the third Bloch coordinate has magnitude at most $1/500$.
+
+The polynomial signs in Lemma 4.1 are independent of the qubit means. Extending this proof requires an angular comparison and a compatible skew estimate such as Lemma 5.2, with interpolation errors bounded as in Lemma 5.1. The supplied [certificates](checks/rotation/README.md) prove these requirements only on the indicated boxes. A failure of that comparison would still leave the trace and the entropy questions distinct.

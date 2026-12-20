@@ -51,6 +51,20 @@ Proposition 8.1 also handles states block diagonal on a qutrit plane and its ort
 
 Section 9 gives mixed states of joint ranks four, five and six with three distinct conditional means in each table. The [exact checks](checks/twin/examples.py) place each gap between $0.000255715694$ and $0.000255715695$ bits while four simpler lower bounds are negative. A further positive definite example has coherence between the plane and the third eigenvector.
 
+[A fourth-power trace bound for qubit–qutrit complementary correlations (PDF)](paper/rotation.pdf) · [TeX](paper/rotation.tex) · [Source and certificates](paper/arxiv/rotation.tar.gz) · [Exact calculations](checks/rotation/README.md) · [Lean 4](lean/Rotation.md)
+
+## Two regions with no qutrit restrictions
+
+Give the qubit outcomes values $\pm1$. Write $x,z$ for the absolute means of $X,Z$ and $y$ for the qubit Bloch coordinate perpendicular to both axes. The new test requires $|y|\le 0.002$ and either $x,z\in[0.408,0.411]$ or $x,z\in[0.449,0.451]$. In either region, at every rank,
+
+```math
+I(A:B)-I(X:R)-I(Z:Q)
+\ \ge\ \frac{\operatorname{Var}(\mathbb E[X\mid R])+\operatorname{Var}(\mathbb E[Z\mid Q])}{100000\ln 2}
+\quad\text{bits}.
+```
+
+Equality of the measured sum and quantum mutual information occurs exactly for product states there. The smaller means include $x=z=593933/1450000$ from the [obstruction for separate conditional laws](paper/biases.pdf). Here both likelihoods act on a common qutrit matrix. [Four mixed examples](checks/rotation/README.md) include exact zeros in the joint spectrum. Theorem 1.2 also bounds the trace exponential for two test laws when only the first satisfies the centering condition.
+
 ## A test that leaves one qutrit basis free
 
 Fix the two qubit observables $Z,X$ and the qutrit basis $R$. The [information-loss test](paper/square.pdf) gives a lower bound on the gap for **every** $Q$ mutually unbiased to $R$.
@@ -242,7 +256,7 @@ The results use the actual Born tables. For example, the conditional mean at an 
 
 If a positive excess exists, some state attains its positive maximum. Sections 18 and 22 show that **every such maximizer** must have rank six, all twelve table entries positive and the stated logarithmic stationarity equation. This conclusion concerns maximizers. It does not independently rule out a smaller violation at a singular state.
 
-A violation would require all four local readouts to be nonuniform. For the qutrit eigenvalues $s\ge t\ge u$, $t<2^{1000}u$ would be necessary, every qutrit outcome would have probability strictly between $t/10^6$ and $7/10$, and either $3s<7t$ or $t<10^6u$ would hold. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. All the [one-basis bounds](paper/square.pdf) must be negative in both orientations. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
+A violation would require all four local readouts to be nonuniform. For the qutrit eigenvalues $s\ge t\ge u$, $t<2^{1000}u$ would be necessary, every qutrit outcome would have probability strictly between $t/10^6$ and $7/10$, and either $3s<7t$ or $t<10^6u$ would hold. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. All the [one-basis bounds](paper/square.pdf) must be negative in both orientations. The qubit marginal must be outside the two regions of [Theorem 1.1 of the fourth-power paper](paper/rotation.pdf). The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
 
 ## Contributions and review
 
@@ -273,5 +287,7 @@ For the spectral paper, one independent Codex session checked the metric argumen
 For *Complex squares and information loss in two qutrit bases*, independent Codex reviews reconstructed the rational matrices and checked their ranks, the equality cases, the measurement loss and the limiting family. One review found that exchanging the settings already settled the first draft’s examples at equal weights. The revised states demonstrate the gain from unequal weights in both orientations. The [independent matrix check](checks/square/independent.py), [state calculations](checks/square/states.py) and [limiting checks](checks/square/limits.py) are adapted from that review. The finite positive semidefinite certificates are verified outside Lean.
 
 For *Complementary correlations on every qutrit plane*, four independent Codex reviews checked the plane reduction, the extension to a third eigenvalue, the interval algorithms and the mixed examples. The final archive was replayed on all nine closed ranges. The [Lean development](lean/Twin.md) includes the elimination, interval implications and scalar steps. The complete finite calculations and the reduction from quantum states are outside Lean.
+
+For the fourth-power paper, three independent Codex reviews checked the trace calculation, the uniform angular comparison and the polynomial identities, respectively. The first review contributed a half-angle simplification. Keeping both parts of the amplitude in the same estimate gives the final factor $10^{-5}$ in nats. The second checked the strip and the rounding argument, recomputed the quadrature data and tested a subset of cells under an undefined-behavior sanitizer. The release run checked all 960 cells. The third contributed the [independent polynomial expansion](checks/rotation/gram_direct.py) and [direct state tests](checks/rotation/mixed_direct.py). These verify the two polynomial identities and the four characteristic polynomials separately. The Lean modules prove [selected analytic and algebraic steps](lean/Rotation.md).
 
 All reviews described here were internal. The papers have not been externally peer reviewed.
