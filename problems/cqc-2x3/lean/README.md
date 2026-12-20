@@ -28,6 +28,8 @@ For the prior comparison, information balances and the integer test of the orien
 
 For the trace and entropy bounds and the three strict gap tests under spectral hypotheses, see [Joint spectral bound](Tail.md).
 
+For the purification estimates, see [Near a pure marginal](Lift.md) for the endpoint polynomials, real series argument, projection algebra and leading logarithm.
+
 For the plane reduction, endpoint tests, third eigenvalue estimate and direct sum criterion, see [Complementary correlations on every qutrit plane](Twin.md) for the formal statements and limits.
 
 ## Reproduction

@@ -28,6 +28,8 @@ For *Mutual information under binary mixing and complementary measurements on a 
 
 For *A joint spectral bound for complementary correlations on a qubit and a qutrit*, see the [matrix and entropy checks](tail/README.md).
 
+For *Complementary correlations near a pure marginal*, see the [rational estimates and five independent projector checks](lift/README.md).
+
 For *Complementary correlations on every qutrit plane*, see the [nine exact covers, scalar bounds and mixed states](twin/README.md).
 
 Run these commands in the directory containing [the main README](../README.md). The default check uses the Python standard library, version 3.10 or newer.
