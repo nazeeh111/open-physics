@@ -1,0 +1,136 @@
+\subsection{A three-copy inequality for a qutrit decoder}
+
+\begin{proof}[Proof of Lemma~\ref{lem:decoder}]
+Set $N=3M/8$. This is a density operator with
+$\operatorname{tr}_L N=I_8/8$. We average $N^{\otimes3}$
+over independent unitary basis changes on the four systems
+of dimensions $3,2,2,2$, permutations of the qubits and a
+choice of taking the complex conjugate or leaving the
+matrix unchanged. Each basis change acts identically on the
+three copies, with Haar probability. The constraints and the
+squared norm of the weight-three part are invariant. Denote
+the averaged matrix by $Y$.
+
+For one system of dimension $b$ let $S_i$ exchange the two
+copies other than $i\in\{0,1,2\}$ and let
+$C|a_0a_1a_2\rangle=|a_1a_2a_0\rangle$.
+Use local matrices
+\begin{align*}
+ B_0&=I,\qquad B_{1+i}=b S_i-I,\qquad B_4=C-C^{-1},\\
+ B_5&=b^2(C+C^{-1})-2b(S_0+S_1+S_2)+4I
+                                      \qquad (b=3).
+\end{align*}
+They are nonzero and orthogonal for the Hilbert--Schmidt
+inner product. This follows by tracing permutation products,
+using $b$ to the number of cycles for each trace.
+Their exact supports on the copies are the empty set,
+the exchanged pair for $B_{1+i}$, and all three copies for
+$B_4,B_5$. Here on a supported copy the partial trace vanishes,
+and on the others the matrix factors as the identity.
+
+We give the short dimension check that these matrices span the
+commutant. A matrix commuting with $U^{\otimes3}$ for every
+unitary $U$ also commutes with $T^{\otimes3}$ for every matrix
+$T$. Indeed differentiate at the identity, take the complex
+span of the infinitesimal actions and exponentiate. This covers
+positive definite matrices and hence all matrices by polar
+decomposition and continuity. For $b=3$, diagonal phases force
+the image of $|012\rangle$ to lie in the span of its six
+permutations. This image determines the matrix by applying
+$T^{\otimes3}$, which can take that vector to any product
+tensor. For $b=2$ the matrix preserves each Hamming weight,
+and bit complementation identifies its actions at weights
+zero and one with those at three and two. The sum of the
+three one-site raising operators maps the weight-zero vector
+to the sum of the three weight-one vectors. Commutation with
+this operator and its adjoint fixes the action on that line
+to the weight-zero scalar and preserves the line's orthogonal
+complement in weight one. This leaves at most $1+2^2=5$
+dimensions.
+
+With factors grouped by system, write
+\[
+      24^3 Y=\sum_{w} x_w\,
+             B_{w_0}\otimes B_{w_1}\otimes B_{w_2}\otimes B_{w_3}.
+\]
+The first letter ranges from 0 to 5 and the others from 0 to 4.
+The coefficient at the all-zero word is one. Use the following
+reductions.
+\begin{itemize}
+\item Drop words with an odd number of letters 4 by transpose
+invariance. A simultaneous permutation of copies permutes the
+letters $1,2,3$, and its signs on the remaining letters 4 cancel.
+\item Every qubit letter's support must be contained in the
+support of the first letter. Otherwise tracing out the logical
+system on the offending copy leaves $I_8/8$, giving zero
+against the qubit factors there.
+\item Identify words by simultaneous copy permutations and
+permutations of the last three letters. This gives 150
+surviving words in 19 classes.
+\end{itemize}
+
+For $0\le j\le3$, let $u_j$ denote the coefficient with
+first letter 1 and exactly $j$ letters 1 among the remaining
+positions, the rest zero. Then
+\begin{align}
+ \operatorname{tr}M^2
+    &=\frac8{27}\left(1+8\sum_{j=0}^3\binom3j3^j u_j\right),
+    &\|\Pi_3 M\|_{\rm F}^2&=64u_3.                 \label{eq:decoderweights}
+\end{align}
+Indeed tracing out copy zero leaves only the letters 0 and 1.
+Each contributes a factor $b$ from that trace. Their product
+is 24, reducing the denominator $24^3$ to $24^2$.
+Contract the two remaining copies with the swap on every
+system to get $\operatorname{tr}N^2$. In a system of dimension
+$b$, the contractions at those letters are $b$ and $b(b^2-1)$.
+For the projection onto full qubit weight replace the three
+qubit swaps by the swap minus $I/2$ on each qubit. These
+contract only letter 1. Multiplying by $(8/3)^2$ gives both
+formulas.
+
+We finish with a small rational certificate. The test indexed
+by $[-1]$ is $27(22/9-\operatorname{tr}M^2)\ge0$, by the
+preceding eigenvalue estimate. The other tests evaluate one of
+the following matrices, indexed from zero in the order shown.
+\[
+           24^3Y,\qquad 24^3\gamma(Y),\qquad
+                       24^3\gamma(YP_{(01)}),
+\]
+where $\gamma$ transposes the whole first copy and the swap
+is on all four systems. They are positive semidefinite. For
+the last matrix, before averaging, use
+$N^{\otimes3}P_{(01)}=(\sqrt N)^{\otimes3}P_{(01)}
+(\sqrt N)^{\otimes3}$. After partial transpose the middle
+operator is the outer product of $\sum_i|ii\rangle$ on the exchanged
+systems times the identity on the third. The surrounding
+factors are the corresponding square roots with the first
+one transposed.
+
+Here are the local lists in \texttt{decoder.json}. Write
+$abc$ for $|abc\rangle$. Use the middle column for test 0
+and the last for tests 1 and 2.
+\[
+\begin{array}{cll}
+\hline
+\text{List}&\text{Ordinary}&\text{Transposed}\\ \hline
+0 & 001-010,\ 001-100
+   & \sum_i ii0,\ \sum_i i0i\\
+1 & 000 &011\\
+2 & \sum_{\pi\in S_3}\operatorname{sgn}(\pi)
+            |\pi(0)\pi(1)\pi(2)\rangle & 012-021\\
+\hline
+\end{array}
+\]
+The two sums in the first row run from 0 to $b-1$ and
+list 2 is used only for $b=3$. Each record gives the test
+index followed within the same tuple by the four list indices
+when applicable. The integer vector in the record gives a
+linear combination of tensor products in lexicographic order,
+last index fastest. Use the quadratic form of this vector
+and the positive rational multiplier in the record.
+
+The script \texttt{decoder.py} starts with $64u_3$ and adds
+these 18 nonnegative terms. All 18 nonconstant coefficients
+cancel exactly. The constant lies between $1.4866$ and
+$1.4867$, proving the asserted bound.
+\end{proof}

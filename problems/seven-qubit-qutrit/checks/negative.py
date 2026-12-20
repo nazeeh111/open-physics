@@ -30,6 +30,14 @@ import orbit_rank
 import cyclic
 import five
 import spin5
+import tomography
+import fivepair
+import axisfour
+import balanced
+import hiding
+import fourleak
+import transmission
+import decoder
 
 
 def data(name):
@@ -48,6 +56,80 @@ def reject(name, expected, function, *args):
 
 
 def main():
+    reject('rank equation with line labels','rank equation',
+           fourleak.equation,Counter(),('t','001','0000000',1),1)
+    reject('unavailable triple compression','Fourier equation',
+           fourleak.equation,Counter(),('e','000','1110000',1),1)
+    reject('mixed plane variance','split scalar',fourleak.scalar,
+           Counter(),('D','10',3,0),1)
+    reject('negative leakage test','positive weight',fourleak.positive,
+           Counter(),('D','00',3,0),[1],-1)
+    reject('transmission with purity','plane hypotheses',
+           transmission.verify,{'pure':True})
+    test=data('decoder')
+    test[0][2]='-1'
+    reject('negative decoder coefficient','decoder multiplier',decoder.verify,test)
+    test=data('decoder')
+    test[0][1][0]+=1
+    reject('perturbed decoder direction','decoder cancellation',decoder.verify,test)
+    reject('missing decoder test','decoder cancellation',decoder.verify,test[1:])
+    reject('qubit alternating list','local list',decoder.vectors,2,True,2)
+    inp=data('fourthird')
+    reject('pure spectrum as general','balanced hypotheses',
+           balanced.verify,inp,False,(7,0,-1),2995)
+    inp=data('fourpure')
+    inp['eq']=[]
+    inp['tests']=[]
+    reject('empty four-site bound','balanced sign',
+           balanced.verify,inp,True,(1,0,0),1041)
+    for word in ('0001000','1110000'):
+        inp=data('hiding')
+        inp['tests']=[]
+        inp['eq']=[['z'+word,1]]
+        reject('unproved zero '+word,'unsupported vanishing moment',
+               hiding.verify,inp)
+    inp=data('hiding')
+    inp['tests']=[]
+    inp['eq']=[]
+    reject('missing hiding certificate','hiding sign',hiding.verify,inp)
+    inp=data('fivepair')
+    inp['pure']=True
+    reject('purity in a general plane bound','split and hypotheses',
+           fivepair.verify,inp)
+    inp=data('fivepair')
+    inp['tests']=[]
+    inp['eq']=[]
+    reject('empty comparison certificate','odd weight bound',
+           fivepair.verify,inp)
+    ident=[0,1,2,3]
+    reject('negative logical weight','logical trace',axisfour.logical,0,
+           [(ident,-1)])
+    reject('transpose of a three-cycle','logical symmetry',axisfour.logical,1,
+           [([1,2,0,3],1)])
+    reject('indefinite logical combination','logical square',axisfour.logical,
+           0,[(ident,1),([1,0,2,3],2)])
+    blank=((0,0,0,0),(0,0,0),(0,0,0))
+    reject('wrong tableau dimension','probe coordinates',axisfour.accumulate,
+           0,blank,[[1,2]],{})
+    inp=data('readincident')
+    inp['pure']=True
+    reject('extra purity assumption','frame hypotheses',
+           tomography.witness,'incident',inp)
+    inp=data('readoutside')
+    inp['split']=[2,5]
+    reject('wrong group sizes','frame hypotheses',
+           tomography.witness,'outside',inp)
+    tomography.ROWS[5][6]*=-1
+    try:
+        reject('wrong inverse sign','split inverse',tomography.transforms)
+    finally:
+        tomography.ROWS[5][6]*=-1
+    tomography.LOWER[0]+=1
+    try:
+        reject('excess tomography margin','logical weight lower bound',
+               tomography.bounds)
+    finally:
+        tomography.LOWER[0]-=1
     g,v=next(iter(check.load().items()))
     v[0][3]+=1
     reject('graph coefficient','coefficient mismatch',check.replay,g,v)

@@ -1,0 +1,168 @@
+\section{Bounds on approximate recovery}\label{sec:recovery}
+
+A quantitative question remains even when perfect recovery
+is impossible. How well can a decoder transmit the input's
+entanglement with a reference? We use entanglement fidelity
+for the maximally mixed input~\cite{Schumacher}. This is the
+probability of passing the projection test onto the initial
+maximally entangled state.
+
+\begin{theorem}\label{thm:recovery}
+Suppose $V$ solves~\eqref{eq:target}. The following are strict
+upper bounds on entanglement fidelity, for every choice of
+the retained sites and every decoding channel on those sites.
+In the first row the input can be \emph{any} two-dimensional
+logical subspace, known to the decoder.
+\[
+\begin{array}{cccc}
+ \text{Input}&\text{Sites retained}&\text{General}&\text{Pure}\\ \hline
+ \text{Qubit}&3&0.928&0.928\\
+ \text{Qutrit}&3&0.498&0.455\\
+ \text{Qutrit}&4&0.934&0.877
+\end{array}
+\]
+Also, for any logical two-plane and any four sites, some
+Pauli on those sites distinguishes two orthogonal states in
+the plane by a difference of more than $0.114$ in its mean.
+\end{theorem}
+
+We separate the estimates for the encoder from those for
+the decoder. In particular the inequality on three-qubit
+decoders below applies independently of this code problem.
+
+\subsection{Signal on either side of a cut}
+
+Let $W$ encode the chosen input of dimension $k=2$ or $3$ and
+let $R=WW^*/k$. Denote the retained system by $S$, put
+$m=2^{|S|}$, and set
+\[
+ \Delta_S=\frac1k\sum_{E\text{ on }S}
+     \left\|W^*EW-\operatorname{tr}(RE)I_k\right\|_{\rm F}^2.
+\]
+The sum includes all supports contained in $S$. Terms of
+weight at most two vanish. Put
+$\Omega_k=|\phi_k\rangle\langle\phi_k|$ where
+$|\phi_k\rangle=k^{-1/2}\sum_i|ii\rangle$.
+Let $\omega$ be the joint state of the reference $L$ and $S$
+after encoding half of $\Omega_k$ and tracing out $S^c$. Then
+\begin{align}
+ X&=\omega-I_k/k\otimes R_S,\notag\\
+ \|X\|_{\rm F}^2
+  &=\operatorname{tr}R_{S^c}^2-\frac1k\operatorname{tr}R_S^2
+   =\frac{\Delta_S}{km}.                       \label{eq:bellnorm}
+\end{align}
+The first equality uses the complementary spectra of a pure
+state. For the second, the coefficient of $E$ in the Pauli
+expansion of $X$ on $S$ is the transpose of the centered
+compression divided by $km$. Pauli orthogonality gives
+the claim.
+
+Write $A$ for the three sites and $B$ for the four.
+For $k=3$, use $p,q$ from Section~\ref{sec:fourinfo}.
+Equation~\eqref{eq:bellnorm} gives
+\[
+       2\Delta_A=1+3q-2p,\qquad \Delta_B=5+6p-q.
+\]
+The following upper bounds use exactly the calculation
+of \texttt{balanced.py} with a different initial row.
+The last column gives the number of nonnegative terms
+and the number of equations.
+\begin{center}
+\begin{tabular}{lllrr}
+\hline
+Data stem & Hypothesis & Objective & Bound & Counts\\ \hline
+\texttt{bellthree}& General & $3q-2p$ & $3.820$ & $126,\ 183$\\
+\texttt{bellfour}& General & $6p-q$ & $2.180$ & $126,\ 183$\\
+\texttt{bellthreepure}& Pure & $3q-2p$ & $2.810$ & $48,\ 143$\\
+\texttt{bellfourpure}& Pure & $6p-q$ & $1.230$ & $48,\ 143$\\ \hline
+\end{tabular}
+\end{center}
+
+For $k=2$, use the two projectors of Section~\ref{sec:plane}
+with $R_0=R$. The two bounds we need are
+\begin{equation}\label{eq:bellplane}
+                 \Delta_A<2.45,\qquad \Delta_B>0.62.
+\end{equation}
+Here is the full change to the calculation of that section.
+Use groups of sizes three and four, averaging permutations
+within each group. All other physical averages act as before.
+They preserve both objectives. For each of the three slots
+whose Pauli weight is at most two, replace its density label
+by 0 before sorting. This implements equations \texttt{n}
+directly, since the two densities then have equal means.
+In a pattern word the weight in slot $j$ is the number of
+letters outside $\{0,3-j\}$. Use no purity zeros. This gives
+1,645 moments. Use equations \texttt{e} and \texttt{t}, and
+the scalar, ordinary, transposed and stacked tests from
+Section~\ref{sec:plane}.
+
+Write $D_{ij}^{(0)}$ for the scalar \texttt{D} test with both
+density labels zero and split weight $(i,j)$, including the
+factor 128 in that test. Start \texttt{transmission.py} with
+$D_{30}^{(0)}/128$ and \texttt{fourleak.py} with
+$-(D_{03}^{(0)}+D_{04}^{(0)})/128$. These are $\Delta_A$ and
+$-\Delta_B$, respectively. Multiply by the given denominator,
+add the positive forms and the zero equations, and bound
+the remaining nonconstant terms in absolute value. There are
+430 and 431 positive terms respectively, with 5,976 equations
+in each file. The integer comparisons give~\eqref{eq:bellplane}.
+
+There are $4\cdot27+81=189$ possible nonzero summands on $B$.
+Each centered compression has eigenvalues $d_E,-d_E$ and
+contributes $d_E^2$. Thus some difference of means between
+its two eigenstates exceeds $2\sqrt{0.62/189}>0.114$.
+
+\subsection{Decoder effects}
+
+Let $\mathcal R$ be a channel from $S$ to a $k$-dimensional
+output. Pull back the projection test to get
+\[
+ M=(\mathrm{id}\otimes\mathcal R^*)(\Omega_k),\qquad
+ 0\preceq M\preceq I,\qquad
+ \operatorname{tr}_L M=I_m/k .
+\]
+The last two properties use complete positivity and unitality of
+the adjoint. The score satisfies
+\begin{equation}\label{eq:bellcost}
+ F=\operatorname{tr}(M\omega)=\frac1{k^2}+\operatorname{tr}(MX),
+ \qquad
+ (F-1/k^2)^2\le \frac{\Delta_S}{km}\|\Pi M\|_{\rm F}^2
+\end{equation}
+for any orthogonal projection $\Pi$ in the Hilbert--Schmidt
+inner product with $\Pi X=X$.
+
+First project away the scalar part. Write $m/k=a+r$ with
+$a$ an integer and $0\le r<1$. The eigenvalues of $M$ lie in
+$[0,1]$ and sum to $m/k$. Hence
+\[
+ \operatorname{tr}M^2\le a+r^2,\qquad
+ \|M-I/k^2\|_{\rm F}^2\le a+r^2-m/k^3 .
+\]
+Indeed, transferring mass from the smaller of two fractional
+eigenvalues to the larger until one hits an endpoint can
+only increase the sum of squares. For $(k,m)=(2,8)$ and
+$(3,16)$ the last bound gives $3$ and $122/27$, respectively.
+
+For $(k,m)=(3,8)$ we can instead project onto the part
+of weight three on $S$. This preserves $X$ since every
+proper subset is detected. Denote the projection by $\Pi_3$.
+
+\begin{lemma}\label{lem:decoder}
+If $0\preceq M\preceq I$ on $\mathbb C^3\otimes(\mathbb C^2)^{\otimes3}$
+and $\operatorname{tr}_L M=I_8/3$, then
+$\|\Pi_3 M\|_{\rm F}^2<1.487$.
+\end{lemma}
+
+Before proving the lemma, substitute into~\eqref{eq:bellcost}.
+For a qubit on $A$ we obtain
+$F<1/4+\sqrt{3\cdot2.45/16}<0.928$. For the full qutrit
+the two estimates are
+\[
+ F\le\frac19+\sqrt{\frac{1.487\Delta_A}{24}},
+ \qquad
+ F\le\frac19+\sqrt{\frac{122\Delta_B}{27\cdot48}}
+\]
+on $A$ and $B$, respectively. The general bounds use
+$\Delta_A<2.410$ and $\Delta_B<7.180$. Under purity use
+$\Delta_A<1.905$ and $\Delta_B<6.230$. This proves all entries
+in Theorem~\ref{thm:recovery}, subject to the lemma.

@@ -58,6 +58,25 @@ The measurement question concerns the probabilities on *every* logical input. If
 
 The resulting involution is a real linear combination of three products of equal Pauli axes in appropriate local bases. A rotation to one axis can entangle the three sites. The proof checks its effect on each scalar compression, including the terms meeting the triple in one site. This justifies the reduction only under the stated hypothesis. Separate rank-two and rank-one logical projectors then give an integer contradiction for the two parity classes. A joint measurement with entangled effects on an impure code is still possible as far as this argument goes. The proof does not exclude perfect discrimination of two specified words alone.
 
+## Which statistics survive erasures?
+
+With many preparations and a known encoder, distinct logical inputs can be distinguished by their Pauli expectations whenever the measurement map is injective. Measure either all Paulis of a fixed weight that meet a specified site or all those that avoid it. The nine nonempty choices above weight two give injective maps. To handle arbitrary traceless inputs the proof keeps a logical two-plane separate from its orthogonal line.
+
+After erasing two sites, any two of the three remaining informative weights suffice for tomography. The proof uses orthogonality of the remaining supports for orthogonal logical eigenvectors. The most delicate comparison uses integer bounds on odd-weight expectations of a plane and on terms meeting the erased pair in one site.
+
+After erasing three sites, the second and third traces of the remaining four-site density matrix put a lower bound on the mass beyond its first eight eigenvalues in a pure code. A traceless Hermitian matrix in the measurement kernel would have to be singular. The small-matrix classification in the paper then leaves at most two missing real directions. For general encoders every four-site set detects at least three parameters. No three-site set can recover an entire logical qubit, even on a chosen two-dimensional subspace. Such recovery would force purity equalities that are inconsistent with a three-copy estimate.
+
+## How well can the decoder work?
+
+Pull the projection onto the initial maximally entangled state back through the adjoint of the decoder. The centered part of the joint state after the erasure has squared norm given by a sum of Pauli variances. Two calculations put a ceiling on their inner product.
+
+- For a qutrit the two output purities on a balanced cut control both signals. For a qubit inside the code the calculation keeps the chosen plane and its orthogonal line separate. This gives two estimates without setting any low-order mean to zero.
+- With three qubits retained, the centered joint state only has Pauli components of weight three. A separate three-copy calculation bounds the squared norm of that part of any qutrit decoder effect by $1.487$. In this calculation the partial trace is essential. Combining the two sides gives a qutrit fidelity below one half on every triple. With four qubits retained the scalar subtraction gives a ceiling of $0.934$ for the qutrit. In the pure case the earlier paired-spectrum estimate gives $0.850467$.
+
+## Common parity on seven sites
+
+A product of seven local Pauli axes acting as a common scalar can be put into standard form by basis changes. Independent phase and bit averages, complex conjugation and permutations then leave 9,058 four-copy entries. An integer certificate uses only those entries, the actual multiplicity of each and a bound on the full Frobenius norm. A separate implementation expanded signed tensor products and verified the same remainder. The parity condition is essential. Products acting nontrivially on the logical system are outside this exclusion.
+
 ## What failed to decide the question?
 
 **Removing an equation.** Deleting any test admits four columns. A three-column subframe can be chosen to give exactly the prescribed failure. The two [sign](checks/one.txt) [tables](checks/two.txt) are useful as controls or initial points. The full checker rejects both.

@@ -54,6 +54,14 @@ python3 -I -B one_short.py --require-full two
 | [cyclic.py](cyclic.py) | shift.json and gauge013.json, gauge016.json, gauge123.json | Complete spectral list, basis changes and integer positivity tests for a cyclic shift |
 | [five.py](five.py) | five.txt | All 58 order-five spectra, six dimension tests and 48 two-copy certificates |
 | [spin5.py](spin5.py) | spin11023.txt, spin12012.txt, spin12014.txt, spin12123.txt | Three-factor certificates covering all four remaining spectra with integer square roots and rigorous error bounds |
+| [tomography.py](tomography.py) | readincident.json, readoutside.json | Logical spin estimates and all nine measurement bounds at one specified site |
+| [fivepair.py](fivepair.py) | fivepair.json | Plane bound for measurements of weights four and five after two erasures |
+| [balanced.py](balanced.py) | fourcut.json, fourpure.json, fourthird.json, fourplane.json | Four inequalities for the rank and information on four retained sites |
+| [hiding.py](hiding.py) | hiding.json | Conditional bound when all tests touching the erased triple have zero expectation |
+| [fourleak.py](fourleak.py), [transmission.py](transmission.py) | fourleak.json, transmission.json | Signal on a chosen logical two-plane for any split into three and four qubits |
+| [recovery.py](recovery.py), [recoverypure.py](recoverypure.py) | bellthree.json, bellfour.json, bellthreepure.json, bellfourpure.json | Qutrit signal bounds on both sides of the split |
+| [decoder.py](decoder.py) | decoder.json | Exact cancellation on 19 moments of a three-qubit decoder with qutrit output |
+| [axisfour.py](axisfour.py) | ax4proof.json | Full-support scalar Pauli exclusion from four copies and 1,814 explicit directions |
 | [logical3.py](logical3.py) | logical3.json | Opposite parity on a logical plane and line. Rebuilds the local matrices, signed moments, 825 equations and 153 positive tests |
 | [schmidt.py](schmidt.py) | Generated rows | Weight-four identity and the arithmetic for the four rank thresholds |
 | [relaxed.py](relaxed.py) | Generated rows | Dimension identity at sizes 3, 4 and 5 |
@@ -72,6 +80,10 @@ python3 -I -B spin5.py 12123
 ~~~
 
 The first two digits describe the rotations at the two fixed sites and the final three describe the logical action. The two-copy data start with a basis table. Every other line gives one spectrum and its witness in the format of the paper. Each three-factor file begins with its label and gives one lower triangle per line. The three-factor script reconstructs the spin bases, constraints and product rearrangement. It checks both sets of strict inequalities and requires the specified totals independently for each label.
+
+For the seven-site scalar test, `python3 -I -B -u axisfour.py` prints the logical ranks, orbit and equation counts, and signed remainder. This uses the hypothesis that all three codewords have a common parity in some product basis. The code may have no such parity. The split measurement tests use the three-copy contractions from the spin bounds. The ordinary and pure four-site certificates have different hypotheses, checked against their file labels before accepting a bound.
+
+The recovery tests distinguish two logically separate assumptions. The code tests use the rank-three parent even when the input is a qubit in a selected plane. The independent decoder inequality uses a positive contraction with prescribed partial trace. Its rational data give 17 matrix directions and one spectral inequality. Only the constant survives.
 
 ## Source archive and PDF
 

@@ -1,6 +1,6 @@
 # Can seven qubits protect one logical qutrit?
 
-**Open.** The maximum protected dimension is two or three. The results here rule out rank degeneracy and several families of encoders. They do not give a three-column encoder or prove that all such encoders are impossible.
+**Open.** The maximum protected dimension is two or three. The results here rule out rank degeneracy and several families of encoders. They also constrain what can be measured after erasures. The equations still have no certified solution or unrestricted contradiction.
 
 [Paper](paper/qutrit.pdf) · [LaTeX](paper/qutrit.tex) · [Source archive with certificates](paper/arxiv/qutrit.tar.gz) · [Lean 4](lean/README.md) · [Exact checks](checks/README.md) · [Search](search/README.md) · [Prior work](PRIOR.md)
 
@@ -21,10 +21,14 @@ The last equality is required for all 21 weight-one and 189 weight-two Paulis. T
 | --- | --- |
 | Can the 66 error images be dependent? | No. For the identity and all single-qubit Paulis the error Gram matrix is strictly greater than $10^{-4}I_{22}$. The image vectors are independent even for any other distinct Pauli family whose pairwise products have weight at most two. |
 | Could a single codeword come from a stabilizer construction? | No codeword can lie in any two-dimensional stabilizer subspace, even after an arbitrary local change of basis. The stabilizer subspace can have any distance. The other two vectors in the proposed code are unrestricted. |
-| How many sites are needed for recovery? | Any five suffice. No four suffice. For every triple erased, optimal entanglement fidelity is below $0.969455$, or below $0.850467$ in the pure case. Every two-site marginal of every codeword has least eigenvalue greater than $0.013$. |
+| How many sites are needed for recovery? | Any five suffice. No four suffice. With four sites retained, entanglement fidelity is below $0.934$, or below $0.850467$ under purity. With three retained, the bounds are $0.498$ and $0.455$. Every two-site marginal of every codeword has least eigenvalue greater than $0.013$. |
+| Could three qubits recover a qubit within the qutrit? | Every decoder on a triple has entanglement fidelity below $0.928$ on each logical two-plane. On the complementary four sites some Pauli distinguishes two orthogonal inputs in that plane by a difference in means above $0.114$. |
+| Can measurements on five sites identify the state? | Yes, given the encoder and repeated preparations. Any two of the weights three, four and five suffice on every five-site set. For a unit traceless logical variation the squared response exceeds $1/100$. |
+| What if only four sites remain? | At least three independent real parameters are observable on every set, or at least six in a pure code. The normalized projector has reduced rank at least seven on every set, at least nine in the pure case. |
+| Can one restrict measurements by a chosen site? | Yes. At each weight from three to seven, the Paulis meeting a specified site suffice for tomography. So do those avoiding it at each weight from three to six. |
 | Which four-site sets carry information at exact weight four? | On at least 34 of the 35 sets, some Pauli supported on the whole set has nonscalar compression. If one set is exceptional, its spin-averaged marginal has rank between eight and twelve, with unequal nonzero eigenvalues. |
 | Could the symmetry group treat all seven sites equivalently? | No. Even with arbitrary local corrections, the permutations must act intransitively. The full physical symmetry group modulo phase is finite and solvable. Its only possible prime divisors are 2 and 3. The permutation image has order dividing 144, so it admits no cycle of length five or seven. |
-| How much transversal symmetry could survive? | Modulo global phase, at most one nonidentity product of local unitaries acts as a scalar on the code. It must be an involution on at least five sites. Each physically nonscalar product unitary preserving the subspace needs at least four nonscalar factors. Every such gate has projective order in $\{1,2,3,4,6\}$. |
+| How much transversal symmetry could survive? | Modulo global phase, at most one nonidentity product of local unitaries acts as a scalar on the code. It must be an involution acting on exactly five or six sites. Each physically nonscalar product unitary preserving the subspace needs at least four nonscalar factors. Every such gate has projective order in $\{1,2,3,4,6\}$. |
 | What can three qubits measure exactly? | At most one nontrivial binary projective measurement up to exchanging the outcomes. It would require a joint effect with negative partial transpose on at least two cuts. No local protocol with classical communication can implement it. In a pure code no triple can implement it at all. |
 | How entangled would the encoding have to be? | Every word has Schmidt rank at least seven across some three-versus-four split. With the logical index kept on the side of three qubits, the encoding tensor has Schmidt rank at least thirteen on at least two splits. |
 | What would purity force? | The code would be orthogonal to its spin reversal. The weight-three mass $A_3$ of the normalized projector would satisfy $0.049839<A_3\le1/3$. |
@@ -32,6 +36,8 @@ The last equality is required for all 21 weight-one and 189 weight-two Paulis. T
 | What do the pure cubic relations give? | Each of the 21 pair contractions has the form $W_{ij}=w_i+w_j$. The seven vectors sum to zero, have total squared norm $9/5$ and span a complex space of dimension at least three orthogonal to every single-error image. |
 | Can one test be removed? | For **each** of the 210 possible omissions the largest dimension becomes exactly **four**. A three-column example also passes exactly the remaining 209 tests. |
 | Can a short sum-of-squares certificate decide nonexistence? | There is no refutation through degree eight in the real and imaginary amplitudes for the scalar-compression equations. This remains true with the eight weight equations fixed to the specific rational values in the paper. A second degree-eight obstruction holds even with purity, the specified spin and weight equations, and the cubic pair relations. |
+
+Fidelity is the probability of passing a maximally entangled projection test after encoding one half of the pair, erasing the missing sites and decoding. Theorem 29.1 uses a bound on arbitrary channels from three qubits to a qutrit. For four retained sites under purity, the separate spectral estimate in Corollary 7.2 gives the stronger value quoted above.
 
 The implications for a full encoder are conditional on its existence. The one-test deletion theorem and the limitations of the indicated polynomial proof systems hold unconditionally.
 

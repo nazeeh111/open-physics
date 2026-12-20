@@ -178,3 +178,103 @@ import Q733
 #print axioms Q733.Signs.split_form
 #check Q733.Signs.complex_sign
 #print axioms Q733.Signs.complex_sign
+#check Q733.Tomography.eigenvalue_bounds
+#print axioms Q733.Tomography.eigenvalue_bounds
+#check Q733.Tomography.alternating_sum
+#print axioms Q733.Tomography.alternating_sum
+#check Q733.Tomography.weighted
+#print axioms Q733.Tomography.weighted
+#check Q733.Tomography.nine_bounds
+#print axioms Q733.Tomography.nine_bounds
+#check Q733.Binary.overlap_smul
+#print axioms Q733.Binary.overlap_smul
+#check Q733.Binary.overlap_expand
+#print axioms Q733.Binary.overlap_expand
+#check Q733.Binary.response_partition
+#print axioms Q733.Binary.response_partition
+#check Q733.Binary.physical_response
+#print axioms Q733.Binary.physical_response
+#check Q733.Binary.direction_coeff
+#print axioms Q733.Binary.direction_coeff
+#check Q733.Binary.detect_off
+#print axioms Q733.Binary.detect_off
+#check Q733.Binary.direction_low
+#print axioms Q733.Binary.direction_low
+#check Q733.Binary.direction_term
+#print axioms Q733.Binary.direction_term
+#check Q733.Binary.direction_detected
+#print axioms Q733.Binary.direction_detected
+#check Q733.Binary.direction_self
+#print axioms Q733.Binary.direction_self
+#check Q733.Binary.ordinary_nonnegative
+#print axioms Q733.Binary.ordinary_nonnegative
+#check Q733.Binary.sideShadow_nonnegative
+#print axioms Q733.Binary.sideShadow_nonnegative
+#check Q733.Binary.split_simplex
+#print axioms Q733.Binary.split_simplex
+#check Q733.Binary.lift_character
+#print axioms Q733.Binary.lift_character
+#check Q733.Binary.char_off
+#print axioms Q733.Binary.char_off
+#check Q733.Binary.char_on
+#print axioms Q733.Binary.char_on
+#check Q733.Binary.char_mixed
+#print axioms Q733.Binary.char_mixed
+#check Q733.Binary.char_rest
+#print axioms Q733.Binary.char_rest
+#check Q733.Binary.spin_axis
+#print axioms Q733.Binary.spin_axis
+#check Q733.Binary.nine_physical
+#print axioms Q733.Binary.nine_physical
+#check Q733.FiveRead.single
+#print axioms Q733.FiveRead.single
+#check Q733.FiveRead.compare
+#print axioms Q733.FiveRead.compare
+#check Q733.FiveRead.three_four
+#print axioms Q733.FiveRead.three_four
+#check Q733.FiveRead.shadow_estimate
+#print axioms Q733.FiveRead.shadow_estimate
+#check Q733.FiveRead.three_five
+#print axioms Q733.FiveRead.three_five
+#check Q733.LastPair.single_cross
+#print axioms Q733.LastPair.single_cross
+#check Q733.LastPair.five_compare
+#print axioms Q733.LastPair.five_compare
+#check Q733.LastPair.euclidean
+#print axioms Q733.LastPair.euclidean
+#check Q733.LastPair.spectral
+#print axioms Q733.LastPair.spectral
+#check Q733.LastPair.combined
+#print axioms Q733.LastPair.combined
+#check Q733.FourCopies.residual
+#print axioms Q733.FourCopies.residual
+#check Q733.FourCopies.exclusion
+#print axioms Q733.FourCopies.exclusion
+#check Q733.Balanced.six
+#print axioms Q733.Balanced.six
+#check Q733.Balanced.spectral_tail
+#print axioms Q733.Balanced.spectral_tail
+#check Q733.Balanced.line_plane
+#print axioms Q733.Balanced.line_plane
+#check Q733.Balanced.factorization
+#print axioms Q733.Balanced.factorization
+#check Q733.Balanced.no_hiding
+#print axioms Q733.Balanced.no_hiding
+#check Q733.Recovery.variance
+#print axioms Q733.Recovery.variance
+#check Q733.Recovery.spectral_bound
+#print axioms Q733.Recovery.spectral_bound
+#check Q733.Recovery.response
+#print axioms Q733.Recovery.response
+#check Q733.Recovery.triple_qubit
+#print axioms Q733.Recovery.triple_qubit
+#check Q733.Recovery.triple_qutrit
+#print axioms Q733.Recovery.triple_qutrit
+#check Q733.Recovery.four_qutrit
+#print axioms Q733.Recovery.four_qutrit
+#check Q733.Recovery.pure_triple_qutrit
+#print axioms Q733.Recovery.pure_triple_qutrit
+#check Q733.Recovery.pure_four_qutrit
+#print axioms Q733.Recovery.pure_four_qutrit
+#check Q733.Recovery.pair_gap
+#print axioms Q733.Recovery.pair_gap

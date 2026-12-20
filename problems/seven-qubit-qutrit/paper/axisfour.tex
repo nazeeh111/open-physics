@@ -1,0 +1,246 @@
+\section{Excluding a common Pauli on all seven sites}\label{sec:allparity}
+
+Section~\ref{sec:degree8} showed that four copies leave room for
+a general code. We now use four copies with one extra hypothesis.
+
+\begin{theorem}\label{thm:allparity}
+No product of seven nonidentity single-qubit Paulis, in any choice
+of local bases, can act as a scalar on a solution
+of~\eqref{eq:target}.
+\end{theorem}
+
+Suppose there is such a product. Rotate its factors to $Z$ by local
+unitaries. The full set of detection conditions is invariant
+under this change, as in Section~\ref{sec:parity}. All three
+columns now have a common parity of computational weight.
+
+\subsection{Words}
+Set $\rho=VV^*/3$. Average $\rho^{\otimes4}$ over independent
+diagonal phases and
+bit flips on each site, site permutations and entrywise complex
+conjugation. Call the result $M$. For the phases one may use
+fifth roots of unity on the second basis vector since there are
+only four copies. A bit flip exchanges the two parities, but in
+each term all four copies still have one common parity.
+Conjugation preserves detection since the conjugate of a Pauli
+differs at most in sign. We require no further symmetry of the
+code.
+
+Group the computational indices by physical site. At each site
+the four row bits form $a$ and the four column bits form $b$,
+with copy $i$ assigned bit $i$ for $i=0,1,2,3$. A letter with
+these indices is $16a+b$. A word of length seven specifies a
+matrix entry of $M$.
+\begin{enumerate}
+\item At each letter require $|a|=|b|$ for the Hamming
+weights, by phase averaging. Otherwise the entry is zero.
+\item Identify a letter $v$ with $255-v$ by bit flips, keeping
+the smaller. This gives 35 letters. Their bitwise exclusive
+or over a word must be zero. Indeed before this identification
+the eight strings have a common parity and the exclusive or
+is either 0 or 255. The high bit of every retained letter is
+zero. All other entries vanish.
+\item Sort the letters. Take the least sorted word under
+simultaneous permutation of the four copies on both sides and
+under transpose. Use the smaller-letter convention after
+each operation. The copy permutations preserve each tensor
+power and $M$ is real symmetric.
+\end{enumerate}
+There are $352\,090$ sorted parity words and 9,058 representatives.
+To enumerate the words take six weakly increasing letters and
+append their exclusive or when it is an allowed seventh letter
+in the ordering. In order of increasing representative, let
+$x_j$ be the matrix entries. If $o_j$ is the number of sorted
+words in an orbit and $m_v$ counts occurrences of letter $v$
+in the representative, put
+\[
+ n_j=2^7o_j\,\frac{7!}{\prod_v m_v!},\qquad
+ t_j=\begin{cases} n_j &\text{if all letters have }a=b,\\
+                   0 &\text{otherwise}.\end{cases}
+\]
+The seven choices of bit flip are independent, and the
+multiplicities are permuted by the other operations. These
+are therefore the exact counts of matrix entries. The trace
+and the squared Frobenius norm give
+\begin{equation}\label{eq:axnorm}
+       t\cdot x=1,\qquad \sum_j n_jx_j^2\le 1/81.
+\end{equation}
+For the inequality use convexity and
+$\operatorname{tr}(\rho^2)=1/3$ on each of the four factors.
+
+\subsection{Equations}
+Use the following convention for permutations in this calculation.
+The entry $(P_g)_{a,b}$ is one if $a_i=b_{g(i)}$ for all $i$ and
+zero otherwise. The same convention applies to indices of local
+dimension three. Right multiplication by $P_g$ replaces the column
+$b$ by the string with entries $b_{g(i)}$ when looking up an entry
+of the original matrix.
+
+Apply \eqref{eq:kl4} tracing copy 3 and exchanging copies 2 and
+3. In particular for any $E$ supported on at most two sites
+\[
+ \operatorname{tr}_3\!\left[(I^{\otimes3}\otimes E)
+                    (3MP_{(23)}-M)\right]=0 .
+\]
+This permits nondiagonal matrix units by linearity. Use the
+following rules to obtain the rows of the certificate.
+\begin{itemize}
+\item For the three untraced copies take letters $16a+b$ with
+$0\le a<4$ and $0\le b<8$. Use either seven weakly increasing
+letters with $|a|=|b|$, or five such letters followed by two
+weakly increasing letters with $\big||a|-|b|\big|=1$. Require
+the exclusive or of the seven letters to be zero.
+\item On the latter two sites, when present, choose the
+off-diagonal matrix units which select the unique completion
+of the fourth bits with equal row and column weights. Elsewhere
+complete row and column by the same bit, summing over its two
+values. If there are no off-diagonal units, take any subset
+of at most two sites and multiply each summand by $-1$ per
+completed one on that subset. This inserts $Z$ at the selected sites.
+\item Omit terms with unequal parities. On the others take three
+times the entry with the two indicated column bits exchanged,
+minus the original entry, using the word rules above.
+\end{itemize}
+These choices only specify tests. We need no assertion that
+they exhaust the equations.
+
+Also use the entries at each representative of
+$\sum_g\operatorname{sgn}(g)MP_g=0$, since the fourth exterior
+power of a three-dimensional space vanishes. In each equation
+discard zero coefficients, divide by the positive common gcd
+and give the first coefficient positive sign. Drop empty and
+duplicate rows. Sort the rows first by length, then lexicographically
+as lists of pairs (index, coefficient) in increasing index order.
+There are 7,171 rows from detection and 405 from alternation.
+
+\subsection{Positive tests}
+Let $\gamma_k$ be partial transpose on the first $k$ copies,
+numbered from zero. On physical matrices let $\tau_k$ be
+$\gamma_k$ followed by conjugation with $X^{\otimes7}$ on
+those copies. For each of six lists in \texttt{ax4proof.json},
+use the given $k\in\{0,1,2\}$ and integer coefficients $c_g$.
+Form the logical and physical matrices
+\[
+ Q=\gamma_k\left(\sum_g c_g P_g\right),\qquad
+ B=\tau_k\left(M\sum_g c_g P_g\right),
+\]
+where the permutations act on copies of the corresponding space.
+The checker forms the logical matrices of size 81 and verifies
+by integer arithmetic
+\[
+ Q=Q^{\mathsf T},\qquad \operatorname{tr}Q>0,\qquad
+ (\operatorname{tr} Q) Q^2=\operatorname{tr}(Q^2)Q .
+\]
+They are positive semidefinite, of ranks $81,9,1,8,54,47$.
+Thus $B$ is positive semidefinite too. Indeed before averaging,
+with $V$ the encoder of that term, the physical expression is
+\[
+ 3^{-4}W Q W^\dagger,\qquad
+ W=(X^{\otimes 7}\overline V)^{\otimes k}
+                    \otimes V^{\otimes(4-k)} .
+\]
+This follows by moving the permutations through $V^{\otimes4}$
+and transposing the encoder and its adjoint on the selected
+copies. It does not use positivity of partial transpose on
+general matrices.
+
+Here are explicit vectors for testing $B$. Use three lists of
+site vectors in the four-copy computational basis, with each
+entry labelled by its displayed $a$.
+\[
+ \begin{array}{c|c|c}
+ \text{list}&\text{vector}&a\\ \hline
+ 0& |a\rangle &1,2,4,8\\
+ +& (|a\rangle+|15-a\rangle)/\sqrt2 &3,5,6\\
+ -& (|a\rangle-|15-a\rangle)/\sqrt2 &3,5,6 .
+ \end{array}
+\]
+Invariance of $B$ under simultaneous complementation of the
+row and column on any one site follows from the bit flips in
+the average. These commute with the permutations and pass
+through $\tau_k$. Thus an entry between two vectors of the
+same signed list is the entry at $(a,b)$ plus or minus the
+entry at $(a,15-b)$, with all other sites held fixed.
+
+Each test block gives three partitions with $4,3,3$ rows,
+respectively, allowing trailing zeros. Assign one physical
+site per cell and use $|0\rangle$ on any remaining sites.
+For each partition fill the cells by indices into the
+corresponding list, starting at zero, weakly increasing along
+rows and strictly increasing down columns. For each filling
+$T$, sum the tensor products over all distinct arrangements
+within each row, independently for each row. Then on the
+sites of each column of height $h$ apply
+\[
+        (h!)^{-1/2}\sum_{\pi\in S_h}\operatorname{sgn}(\pi)P_\pi .
+\]
+Use tensor products for the three lists, ordered lexicographically
+by the row readings in list order $0,+,-$, the last changing
+fastest. Keep triples of fillings if the exclusive or of all
+their labels $a$ is $2^k-1$ or $16-2^k$. Each integer vector in
+the block gives the coefficients of one test vector in this
+list. We need only the nonnegativity of its quadratic form,
+so no independence or spanning assertion is required.
+
+\subsection{Integer contraction and sign}
+For reproducibility we describe how \texttt{axisfour.py}
+evaluates these forms without constructing $B$. Introduce a
+commuting indeterminate for each of the 35 letters. Products
+of seven indeterminates stand for sorted words. The evaluation
+of such a product is linear in the matrix entries, with a
+single lookup for the entire word at each permutation.
+
+For a site with indices $(a,b)$ undo the bit flip and partial
+transpose by replacing
+\[
+  (a,b)\longmapsto(a\mathbin{\oplus}d,b\mathbin{\oplus}d),\qquad
+  d=(a\mathbin{\oplus}b\mathbin{\oplus}m)\mathbin{\&}m,\quad
+  m=2^k-1 ,
+\]
+where $\oplus$ denotes bitwise exclusive or and $\&$ bitwise
+intersection. This swaps and complements the selected pairs
+of bits and preserves equality of the two weights. Take the
+indeterminate of the resulting letter, using the smaller
+representative. Use the signed sums above for the two signed
+lists.
+
+For each pair of row arrangements, multiply the determinants
+of the local entries between the two arrangements within
+each column. To see this, in the two signed permutation sums
+for a column, absorb the first permutation by simultaneously
+permuting sites on both sides. This leaves the relative
+permutation with its sign, and the $h!$ choices cancel the
+normalization. Sum over the row arrangements. One can do this
+recursively by choosing the next entry of each nonempty
+row, omitting repeated indices within a column since they
+give zero determinant. Multiply across the lists and unused
+sites, and use bilinearity for the integer vectors.
+
+Discard monomials failing the parity test. For each $g$ apply
+the column permutation to every letter before the final
+orbit lookup, multiplying the result by $c_g$. This implements
+the right multiplication in $B$. The operations respect the
+smaller-letter convention since complementation commutes
+with permuting bits.
+
+Summing the forms for 1,814 vectors in 311 blocks and adding
+the equations with the signed integer multipliers from the
+file gives a linear form $a\cdot x\ge0$. Put
+\[
+ L=5\,010\,440\,322\,321\,642\,160\,128,\qquad b=a+Lt .
+\]
+The final integer check, clearing denominators by
+$128\cdot7!\cdot48$, is
+\begin{equation}\label{eq:axsign}
+                \sum_j b_j^2/n_j <81 L^2 .
+\end{equation}
+In fact the left side divided by $L^2$ is less than $276/1000$.
+Now \eqref{eq:axnorm} and Cauchy--Schwarz give
+$|b\cdot x|<L$. Hence $a\cdot x=b\cdot x-L<0$,
+a contradiction proving Theorem~\ref{thm:allparity}.
+
+The common parity assumption entered the word enumeration.
+Consequently the contradiction applies only when such a
+seven-site product acts as a scalar. It leaves the general
+four-copy feasibility result of Section~\ref{sec:degree8}
+intact.
