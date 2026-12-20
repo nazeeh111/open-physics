@@ -30,6 +30,25 @@ Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectiv
 
 [Weighted information inequalities for qubit ensembles and complementary correlations (PDF)](paper/hidden.pdf) · [TeX](paper/hidden.tex) · [Bundled source and certificates](paper/arxiv/hidden.tar.gz) · [Exact checks](checks/hidden/README.md) · [Lean 4](lean/Hidden.md)
 
+[Complementary correlations for separated qutrit eigenvalues (PDF)](paper/separation.pdf) · [TeX](paper/separation.tex) · [Source and checks](paper/arxiv/separation.tar.gz) · [Exact calculations](checks/separation/README.md) · [Lean 4](lean/Separation.md)
+
+## Separated qutrit eigenvalues
+
+Write $s\ge t\ge u$ for the eigenvalues of $\rho_B$. Either test suffices at any joint rank.
+
+- $3s\ge 7t$ and $t\ge 10^6u$. At $u=0$ this asks only for $s\ge7/10$. The eigenvectors can have any orientation.
+- Some outcome in either qutrit measurement has probability at most $t/10^6$. The two largest eigenvalues may be equal.
+
+Under either test the gap in bits satisfies
+
+```math
+I(A:B)-I(X:R)-I(Z:Q)
+\ \ge\ \frac{7}{200000\ln 2}
+\min\{\operatorname{Var}(\mathbb E[X\mid R]),\operatorname{Var}(\mathbb E[Z\mid Q])\}.
+```
+
+Here $X,Z$ have outcomes $\pm1$. If both qubit means are nonzero, the gap is zero exactly for products in these regions. The [rank-four and rank-six examples](checks/separation/examples.py) have a large eigenvalue even though **every** qutrit outcome probability is less than $7/10$. Section 7 distinguishes a failure of the metric comparison from an actual violation.
+
 ## Comparing the matched settings with other measurements
 
 Let $M=I(X:R)+I(Z:Q)$ be the sum in the question. Exchanging the two qutrit settings gives $C=I(X:Q)+I(Z:R)$. Write $Y_0=I(Y:Q)+I(Y:R)$ for the sum obtained with the third perpendicular Pauli axis. [Theorem 1.1](paper/hidden.pdf) gives two bounds in bits for **every state**.
@@ -179,7 +198,7 @@ The results use the actual Born tables. For example, the conditional mean at an 
 
 If a positive excess exists, some state attains its positive maximum. Sections 18 and 22 show that **every such maximizer** must have rank six, all twelve table entries positive and the stated logarithmic stationarity equation. This conclusion concerns maximizers. It does not independently rule out a smaller violation at a singular state.
 
-A violation would require all four local readouts to be nonuniform. Every qutrit outcome would have probability strictly between $0$ and $7/10$. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
+A violation would require all four local readouts to be nonuniform. For the qutrit eigenvalues $s\ge t\ge u$, every qutrit outcome would have probability strictly between $t/10^6$ and $7/10$, and either $3s<7t$ or $t<10^6u$ would hold. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
 
 ## Contributions and review
 
@@ -204,5 +223,7 @@ For the qutrit marginal paper, two independent Codex sessions reviewed the entro
 For the one-readout paper, two fresh Codex sessions independently reviewed the proof. One checked the entropy losses, imaginary coordinate, Jordan estimate and singular limit. A separate calculation by that reviewer used principal minors, root isolation and a logarithm series to bound the gaps in the three examples. The other reviewer reconstructed the two variance comparisons and perturbations, checked both strict margins and tested the formulas on singular states and nearly unused outcomes. The earlier integer certificates for the Jordan moment, uniform metric and large outcome were replayed separately.
 
 The weighted information paper combines a new criterion for Pauli weights with the earlier sharp qutrit inequality. It proves the comparison of two gains at arbitrary qubit means, including the optimal constant. One independent Codex review checked the Hessian reduction, the entropy argument and its support conditions, and contributed the [finite difference check](checks/hidden/interpolate.py). A separate Codex review checked the comparison of gains and contributed an [independent determinant test](checks/hidden/detcheck.py). The [Lean proofs](lean/Hidden.md) use a third calculation with polynomial enclosures.
+
+For the spectral paper, one independent Codex session checked the metric argument and the limiting cases. It identified a correction to the proof for singular states. The final regularization preserves the qubit marginal. A second session verified the determinants and recovered all 38,304 positive coefficients by rational interpolation. It checked all eight information intervals independently by matrix inertia and a second logarithm series. The [Lean calculation](lean/Separation.md) derives the polynomial sign using integer arithmetic and proves the three-dimensional comparison under the stated angle condition.
 
 All reviews described here were internal. The papers have not been externally peer reviewed.

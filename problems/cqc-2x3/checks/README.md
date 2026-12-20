@@ -18,6 +18,8 @@ For *Complementary correlations near one uniform qutrit readout*, see the [varia
 
 For *Weighted information inequalities for qubit ensembles and complementary correlations*, see the [eight rational checks and package verifier](hidden/README.md).
 
+For *Complementary correlations for separated qutrit eigenvalues*, see the [polynomial sign, entropy intervals and negative controls](separation/README.md).
+
 Run these commands in the directory containing [the main README](../README.md). The default check uses the Python standard library, version 3.10 or newer.
 
 ```sh
