@@ -25,8 +25,17 @@ For the three-factor calculations, [Mäkinen, *Introduction to SU(2) recoupling 
 
 The recovery criterion uses the entanglement fidelity of [Schumacher, *Sending quantum entanglement through noisy channels*](https://arxiv.org/abs/quant-ph/9604023). The maximally mixed input and the allowed decoder domain are specified in the paper.
 
+## Physics Commons PC-90147
+
+The [Physics Commons statement](https://github.com/OpenRSI-Foundation/physics-commons/issues/1803) is the same unrestricted problem. The local identifier P14 and the external number PC-90147 refer to the same question.
+
+- [Qingyun Qian](https://github.com/OpenRSI-Foundation/physics-commons/issues/2017) excludes three independent Pauli stabilizers and bounds the overlap with the joint eigenspace of four checks.
+- [Xinglang Zhang and Zhiqing Cui](https://github.com/OpenRSI-Foundation/physics-commons/issues/2176) give a [quantitative bound](https://github.com/DelicateNorman/pc-90147/blob/05738f3c6eea2d1b48f97259fc76fbf3945377ae/proof.md) on probability outside a prescribed joint eigenspace of two independent checks. It is at least $1/218$ outside seven local types and at least $1/28$ when the checks commute at every site.
+
+The [two-check proof in this project](https://github.com/nazeeh111/open-physics/blob/379f6869e28662053b50de4e5c01353c09987537/problems/seven-qubit-qutrit/paper/fixed.tex) treats exact containment in every type. It uses its own quotient calculations and certificates. The present extensions concern a single common parity and the information that survives erasures. None of these arguments assumes that an arbitrary solution must have a symmetry.
+
 ## Status check
 
 The check through 20 December 2026 covered the QIQCOP entry, arXiv and indexed public proof discussions, GitHub results and the public branches of [open-physics](https://github.com/nazeeh111/open-physics/branches). The matching repository target is [P14, Seven-qubit code for one logical qutrit](../../RESEARCH_PLAN.md). The [public Shoal problem](https://shoal.club/shoal/qubit-code-7-3-3) matched the same mathematical statement. On 20 December the listing said open, with zero passing routes. Its [results page](https://shoal.club/shoal/qubit-code-7-3-3/results) listed no verification jobs. No independent construction or unrestricted nonexistence proof was located. A literature search cannot rule out an unindexed or unpublished result.
 
-This work leaves the two-versus-three alternative open. The new restrictions in the accompanying manuscript address degeneracy, intersections with stabilizer subspaces, local measurements, exact four-site supports, the cubic span in pure codes, spin reversal on every logical two-plane and symmetries combining permutations with local rotations. The present estimates also cover restricted Pauli tomography, the loss of a logical two-plane after four erasures and common parity on all seven sites. The one-test deletion theorem solves a precisely stated relaxation.
+This work leaves the two-versus-three alternative open. The new restrictions in the accompanying manuscript address degeneracy, intersections with stabilizer subspaces, local measurements, exact four-site supports, the cubic span in pure codes, spin reversal on every logical two-plane and symmetries combining permutations with local rotations. The present estimates also cover restricted Pauli tomography, the loss of a logical two-plane after four erasures and common parity on six or seven sites. Further necessary conditions concern five-site parity and the rank of cubic contractions built from single errors. The one-test deletion theorem solves a precisely stated relaxation.

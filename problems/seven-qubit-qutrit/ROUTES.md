@@ -64,6 +64,12 @@ With many preparations and a known encoder, distinct logical inputs can be disti
 
 After erasing two sites, any two of the three remaining informative weights suffice for tomography. The proof uses orthogonality of the remaining supports for orthogonal logical eigenvectors. The most delicate comparison uses integer bounds on odd-weight expectations of a plane and on terms meeting the erased pair in one site.
 
+For weight four alone, the even part on the retained five sites is the measured part of a traceless input. A missed direction must be the difference of two orthogonal pure states whose reductions are exchanged by spin reversal. All directions missed on the same set live on one logical plane. This gives a graph with the failed erased pairs as edges.
+
+A marked-site upper bound below 3.928458 excludes four weak pairs at one site, since four would require at least $55/14$. To rule out three actual failures, compare a uniformly selected edge and its plane with the full state on the center, three marked neighbors and the remaining sites. The comparison allows different planes for the three edges. A nonzero spin pairing at the identity instead fixes a common plane and permits at most three failed pairs in the entire graph.
+
+In a pure code, missing three directions on one set would give a fourth unit vector by spin reversal of the corresponding cubic. The ordinary and spin-reversed transition strengths on that vector saturate a channel identity. A three-copy calculation then gives a contradiction. This leaves only a possible one-dimensional kernel under purity. It too is excluded if the spin pairings at weight one vanish.
+
 After erasing three sites, the second and third traces of the remaining four-site density matrix put a lower bound on the mass beyond its first eight eigenvalues in a pure code. A traceless Hermitian matrix in the measurement kernel would have to be singular. The small-matrix classification in the paper then leaves at most two missing real directions. For general encoders every four-site set detects at least three parameters. No three-site set can recover an entire logical qubit, even on a chosen two-dimensional subspace. Such recovery would force purity equalities that are inconsistent with a three-copy estimate.
 
 ## How well can the decoder work?
@@ -73,9 +79,19 @@ Pull the projection onto the initial maximally entangled state back through the 
 - For a qutrit the two output purities on a balanced cut control both signals. For a qubit inside the code the calculation keeps the chosen plane and its orthogonal line separate. This gives two estimates without setting any low-order mean to zero.
 - With three qubits retained, the centered joint state only has Pauli components of weight three. A separate three-copy calculation bounds the squared norm of that part of any qutrit decoder effect by $1.487$. In this calculation the partial trace is essential. Combining the two sides gives a qutrit fidelity below one half on every triple. With four qubits retained the scalar subtraction gives a ceiling of $0.934$ for the qutrit. In the pure case the earlier paired-spectrum estimate gives $0.850467$.
 
-## Common parity on seven sites
+## Common parity on five, six or seven sites
 
 A product of seven local Pauli axes acting as a common scalar can be put into standard form by basis changes. Independent phase and bit averages, complex conjugation and permutations then leave 9,058 four-copy entries. An integer certificate uses only those entries, the actual multiplicity of each and a bound on the full Frobenius norm. A separate implementation expanded signed tensor products and verified the same remainder. The parity condition is essential. Products acting nontrivially on the logical system are outside this exclusion.
+
+For six sites the seventh qubit can remain entangled with the others. A basis of fourteen matrices describes the average on its four copies. A bound on the fourth moment of the overlap uses the first moment of the twirl. The resulting weighted remainder contradicts positivity, including for codes with nonzero scalar expectations.
+
+Only weight five is left for a nonidentity product unitary acting by a common phase. On the sixteen even strings of five bits, the characters of weight at most two give the whole Fourier basis. Thus conditioning on such a string produces a scaled isometry to two qubits whenever its probability is nonzero. A Fourier bound first forces at least thirteen strings. A missing string can be moved to zero. The average then keeps that string fixed and uses the rank-one complements of the conditional isometries. An integer certificate rules out the missing string. All sixteen must occur. The argument leaves the symmetry itself possible.
+
+## Spin pairings with a single error
+
+Treat the alternating three-by-three matrix of spin-reversed pairings on two distinct sites as a three-vector. For each fixed single error, use these vectors as coefficients of the errors on the other six sites. The 21 resulting cubics are in the error span. The earlier pair contractions in the pure case lie in its orthogonal complement.
+
+If the new span had dimension at most fourteen, a projection onto fourteen error directions would have to capture the full off-site skew matrix. Bounding the part with zero logical partial trace and differentiating a trace identity give a linear inequality in three-copy moments. A certificate of the opposite strict sign excludes these ranks. Under purity the single-error frame is an isometry and a centered matrix estimate gives the stronger ranks in the paper. Even full rank here would allow a code in principle.
 
 ## What failed to decide the question?
 

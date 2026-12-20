@@ -27,3 +27,9 @@ import Q733.LastPair
 import Q733.FourCopies
 import Q733.Balanced
 import Q733.Recovery
+import Q733.Erasure
+import Q733.Twirl
+import Q733.Saturation
+import Q733.Conditional
+import Q733.SpinRank
+import Q733.SpinBlocks

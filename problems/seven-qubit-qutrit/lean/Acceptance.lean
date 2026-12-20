@@ -278,3 +278,79 @@ import Q733
 #print axioms Q733.Recovery.pure_four_qutrit
 #check Q733.Recovery.pair_gap
 #print axioms Q733.Recovery.pair_gap
+#check Q733.Erasure.response
+#print axioms Q733.Erasure.response
+#check Q733.Erasure.handshake
+#print axioms Q733.Erasure.handshake
+#check Q733.Erasure.count
+#print axioms Q733.Erasure.count
+#check Q733.Erasure.weak_pairs
+#print axioms Q733.Erasure.weak_pairs
+#check Q733.Erasure.two_neighbors
+#print axioms Q733.Erasure.two_neighbors
+#check Q733.Erasure.common_plane
+#print axioms Q733.Erasure.common_plane
+#check Q733.Erasure.seven_cycle
+#print axioms Q733.Erasure.seven_cycle
+#check Q733.Erasure.two_cycles
+#print axioms Q733.Erasure.two_cycles
+#check Q733.Erasure.linked
+#print axioms Q733.Erasure.linked
+#check Q733.FourCopies.overlap_power
+#print axioms Q733.FourCopies.overlap_power
+#check Q733.FourCopies.twirl_bound
+#print axioms Q733.FourCopies.twirl_bound
+#check Q733.FourCopies.twirl_exclusion
+#print axioms Q733.FourCopies.twirl_exclusion
+#check Q733.Binary.channel_pairs
+#print axioms Q733.Binary.channel_pairs
+#check Q733.Binary.outer_entry
+#print axioms Q733.Binary.outer_entry
+#check Q733.Binary.pair_energy
+#print axioms Q733.Binary.pair_energy
+#check Q733.Binary.channel_energy
+#print axioms Q733.Binary.channel_energy
+#check Q733.Binary.spin_energy
+#print axioms Q733.Binary.spin_energy
+#check Q733.Binary.spin_exchange_zero
+#print axioms Q733.Binary.spin_exchange_zero
+#check Q733.Binary.spin_saturation
+#print axioms Q733.Binary.spin_saturation
+#check Q733.Binary.saturation_from_pairings
+#print axioms Q733.Binary.saturation_from_pairings
+#check Q733.Conditional.kernel
+#print axioms Q733.Conditional.kernel
+#check Q733.Conditional.block_isometry
+#print axioms Q733.Conditional.block_isometry
+#check Q733.Conditional.complement
+#print axioms Q733.Conditional.complement
+#check Q733.Conditional.support
+#print axioms Q733.Conditional.support
+#check Q733.SpinRank.single_shadow
+#print axioms Q733.SpinRank.single_shadow
+#check Q733.SpinRank.profile
+#print axioms Q733.SpinRank.profile
+#check Q733.SpinRank.reserve
+#print axioms Q733.SpinRank.reserve
+#check Q733.SpinRank.spin_term
+#print axioms Q733.SpinRank.spin_term
+#check Q733.SpinRank.certificate
+#print axioms Q733.SpinRank.certificate
+#check Q733.SpinRank.difference
+#print axioms Q733.SpinRank.difference
+#check Q733.SpinRank.pure_fifteen
+#print axioms Q733.SpinRank.pure_fifteen
+#check Q733.SpinRank.pure_sixteen
+#print axioms Q733.SpinRank.pure_sixteen
+#check Q733.SpinRank.pure_seventeen
+#print axioms Q733.SpinRank.pure_seventeen
+#check Q733.SpinBlocks.rotate
+#print axioms Q733.SpinBlocks.rotate
+#check Q733.SpinBlocks.polarized
+#print axioms Q733.SpinBlocks.polarized
+#check Q733.SpinBlocks.variance
+#print axioms Q733.SpinBlocks.variance
+#check Q733.SpinBlocks.first_variation
+#print axioms Q733.SpinBlocks.first_variation
+#check Q733.FourCopies.row_exclusion
+#print axioms Q733.FourCopies.row_exclusion

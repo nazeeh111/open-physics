@@ -32,7 +32,13 @@ import five
 import spin5
 import tomography
 import fivepair
+import erasure
+import neighbors
+import auxiliary
 import axisfour
+import sixmark
+import rowfull
+import spinrank
 import balanced
 import hiding
 import fourleak
@@ -56,6 +62,56 @@ def reject(name, expected, function, *args):
 
 
 def main():
+    charge=((0,0),)*5
+    reject('invalid marked charge','charge size',rowfull.block,0,charge[:4])
+    reject('unknown logical form','test type',rowfull.positive,
+           {},12,charge,(0,0),[[1]],Counter())
+    reject('negative spectator index','test type',rowfull.positive,
+           {},1,charge,(-1,0),[[1]],Counter())
+    reject('wrong spectator block length','integer vector',rowfull.positive,
+           {},0,charge,(0,1),[[1]],Counter())
+    reject('fractional coefficient in direction','integer vector',rowfull.positive,
+           {},0,charge,(0,0),[[1.5]],Counter())
+    bad=data('spinrank')
+    bad['terms'][0][2]='-1'
+    reject('negative spin rank multiplier','spin rank multiplier',spinrank.verify,bad)
+    bad=data('spinrank')
+    bad['terms'].pop()
+    reject('omitted spin rank direction','spin rank cancellation',spinrank.verify,bad)
+    bad=data('spinrank')
+    bad['bound']='-3'
+    reject('modified spin rank value','spin rank sign',spinrank.verify,bad)
+    reject('phase of a nonidentity Pauli','phase of a nonscalar',spinrank.phase,[1,2])
+    shape=((0,0,0,0),(0,0,0),(0,0,0))
+    reject('six marked sites with seven cells','diagram',sixmark.add_block,
+           0,((7,0,0,0),*shape[1:]),0,[[1]],[])
+    reject('unknown spectator list','spectator index',sixmark.add_block,0,shape,3,[[1]],[])
+    reject('wrong spectator dimension','integer vector',sixmark.add_block,0,shape,1,[[1]],[])
+    reject('nonintegral spectator direction','integer vector',sixmark.add_block,0,shape,0,[[1.5]],[])
+    reject('empty incidence sum','incident erasure upper bound',
+           erasure.verify,{'tests':[],'eq':[]})
+    reject('three edges with no certificate','three neighbors contradiction',
+           neighbors.verify,{'tests':[],'eq':[]})
+    reject('plane shadow on the retained side','spin support',
+           neighbors.shadow,Counter(),'010','0000001',1)
+    reject('same-plane two-site shadow','spin support',
+           neighbors.shadow,Counter(),'000','1100000',1)
+    reject('even retained plane coefficient','odd plane coefficient',
+           neighbors.odd,Counter(),[[0,0],[[0,0,0],[1,0,1],[1,0,1]]],1)
+    reject('nonpositive incidence test','positive multiplier',
+           neighbors.verify,{'tests':[[['star',['A',1,0,0]],[1],0]],'eq':[]})
+    reject('missing auxiliary proof','auxiliary word contradiction',
+           auxiliary.verify,{'tests':[],'eq':[]})
+    reject('auxiliary ordinary single on retained side','Fourier support',
+           auxiliary.equation,Counter(),['e','020','0000001'],1)
+    reject('ordinary normal and auxiliary on the lost pair','Fourier support',
+           auxiliary.equation,Counter(),['e','120','1100000'],1)
+    reject('spin of two plane labels at weight two','Fourier support',
+           auxiliary.equation,Counter(),['s','000','1100000'],1)
+    reject('unavailable reduction through a lost site','retained reduction',
+           auxiliary.equation,Counter(),['b','210','1000000'],1)
+    reject('invalid auxiliary stack','stacked vector length',
+           auxiliary.positive,Counter(),['cup','2',0,0,0,0],[1,1],1)
     reject('rank equation with line labels','rank equation',
            fourleak.equation,Counter(),('t','001','0000000',1),1)
     reject('unavailable triple compression','Fourier equation',
