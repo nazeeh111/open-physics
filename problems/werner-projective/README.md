@@ -19,6 +19,10 @@ The lower bound on $v_c$ comes with a model on the whole sphere. The upper bound
 
 [Transport paper](paper/transport.pdf) · [LaTeX](paper/transport.tex) · [Source and data](paper/arxiv/transport.tar.gz) · [Two arithmetic checks](transport/README.md)
 
+**First moments of maximizing signs.** For the [degree-eleven test](paper/stationary.pdf) define $s=1/2-\|\Pi_1((f+g)/2)\|_2/\sqrt{3}$ using probability area and a positive score. Every maximizer has $0.001<s<0.1$. All pairs with $s\le 0.004$ score below $0.6919999$. Consequently a maximizer reaching $173/250$ would have $0.004<s<0.1$. The upper endpoint uses stationarity. This restricts a single proposed test and leaves the visibility interval unchanged.
+
+[First moments paper](paper/stationary.pdf) · [LaTeX](paper/stationary.tex) · [Source and data](paper/arxiv/stationary.tar.gz) · [Two exact calculations](stationary/README.md)
+
 **A necessary condition on local responses.** Reverse Bob's outcomes to make the correlations positive. For a pole $e$, use perpendicular coordinates and let $Z_j(f)=\int (x_1+i x_2)^j f(x)\,d\sigma(x)$ with probability area on the sphere. Write $X_j(e)=\operatorname{Re}(Z_j(f)\overline{Z_j(g)})$. A jointly measurable local model at $173/250$ would need probability greater than $0.367892968077$ that **every** pole with $X_1(e)\le 0$ has $X_3(e)<0$. This includes the axes of the individual dipoles. For the explicit menu of 1,024 axes per side in Section 7.3, every local decomposition would give probability greater than $1/3$ after the stated extension.
 
 With only the first and third harmonic traces prescribed, the exact minimum probability is in $(0.367892968077,0.367892968079)$. Prescribing the fifth trace raises that minimum strictly. Four pairs of signs show the three-trace minimum is below $0.39583832$. Neither relaxation enforces the higher traces needed for the Werner kernel.
@@ -76,6 +80,7 @@ The local construction still falls short by $0.000014806135$ in visibility. The 
 | Measurement axes | Locality holds through $1/\sqrt2$ for five axes on either side, $0.692020$ for six, $0.6920135$ for seven and $0.692007$ for eight. A violation at $0.692$ needs at least nine distinct lines on **each** side. | Section 7, [five-column proof](paper/five.pdf) and [eight-axis proof](paper/weight.pdf) |
 | Matrix factorizations | If $M_{ij}=p_iq_j\,e_i\cdot f_j$ for positive weights and unit vectors, a violation at $173/250$ requires $\sum M_{ij}^2/(p_iq_j)<0.1992(\sum_i p_i)(\sum_j q_j)$ in every such factorization. | [Rank paper, Theorem 1.2](paper/rank.pdf) |
 | Coefficient weight at $173/250$ | More than $0.5838\%$ of the absolute weight must lie outside the seven largest magnitudes per row, and separately per column. With nine columns each column must carry more than $0.0591\%$ of the absolute weight. The transposed statement holds for nine rows. | [Eight-axis paper, Sections 2 and 5](paper/weight.pdf) |
+| First moments | It suffices to control the degree-eleven test on odd signs of spherical polynomials through degree eleven with $0.004<s<0.1$. | [First moments, Theorem 1.1](paper/stationary.pdf) |
 | Restricted local models | The degree-eleven score is below $0.691999$ when either low-degree projection has a nontrivial rotational symmetry. The earlier test of 328 fixed responses also allows an unrestricted opposite party. The maximum over all signs is unknown. | [Symmetry paper](paper/symmetry.pdf) and Sections 8–9 |
 | Angular and finite comparisons | The first integer matrix with 77,500 settings per side works at $0.692329$. A symmetric integer matrix with 600,000 settings per side works at $0.69232$. | Section 10 and [transport paper, Theorem 1.1](paper/transport.pdf) |
 | Conditional estimate | The all-sign bound is below $0.6923157$. The two new integer matrices violate at $0.692317$ and $0.692316$, respectively. | [Conditional estimate, Sections 4–6](paper/gain.pdf) |
@@ -115,6 +120,8 @@ Run `python3 transport/verify.py` for the transfer between grids and the 600,000
 
 Run `python3 weight/verify.py` for the seven- and eight-axis constructions and the earlier rank-four and support conditions. Both [projection checks](weight/README.md) use integer arithmetic and include the interpolation costs. A C++20 program and an independent Python replay enumerate 143 nontrivial row types and verify a sum of squares for each test and for positivity of the law. Each calculation charges every remaining coefficient and checks the required margins. The full run uses only Python and the compiler. The Python replay is the slowest part of the polynomial checks.
 
+Run `python3 -ESBu stationary/verify.py` for the first moment restriction. The [two proofs](stationary/README.md) check the polygon maxima, the bounds near the hemisphere and continuous coverage of the large-$s$ range. They run offline and use no saved search tree.
+
 Run `python3 -ESBu sectoral/verify.py` for the five operator comparisons, the sharp cubic branch and the two probability calculations. Both [arithmetic checks](sectoral/README.md) run offline.
 
 Run `python3 cubic/verify.py` for the continuous optimum, finite cubic tests and third angular moments. The [reproduction guide](cubic/README.md) gives the two quadratures and the distinct grids used to check the moving boundary.
@@ -125,7 +132,7 @@ Run `python3 rank/verify.py` for the rank-five bound. The [checker](rank/README.
 
 Run `python3 five/verify.py` separately for the sharp five-column result. It uses just the Python standard library. The two evaluations share the data and reconstruct the row conditions and scalar bounds in different ways.
 
-With pdfLaTeX available, `python3 paper/build.py` checks the archived source and ancillary files against the working copies and compiles the archive in a fresh directory. Use `--match` to require byte equality with the supplied PDF on the same TeX distribution and fonts. Use `--paper five`, `--paper transport`, `--paper weight`, `--paper rank`, `--paper symmetry`, `--paper cubic`, `--paper sectoral` or `--paper gain` for the other papers. Each source is a single file with an embedded bibliography. No shell escape is used.
+With pdfLaTeX available, `python3 paper/build.py` checks the archived source and ancillary files against the working copies and compiles the archive in a fresh directory. Use `--match` to require byte equality with the supplied PDF on the same TeX distribution and fonts. Use `--paper five`, `--paper transport`, `--paper weight`, `--paper rank`, `--paper symmetry`, `--paper cubic`, `--paper sectoral`, `--paper gain` or `--paper stationary` for the other papers. Each source is a single file with an embedded bibliography. No shell escape is used.
 
 ## Contributions
 
@@ -152,5 +159,7 @@ Nazeeh Abdul-Hadi, *The optimal cubic Grothendieck kernel on the two-sphere*, pr
 Nazeeh Abdul-Hadi, *Sectoral harmonics and a necessary condition for Werner locality*, preprint, December 2026.
 
 Nazeeh Abdul-Hadi, *Conditional absolute values and a lower bound for the Grothendieck constant of order three*, preprint, December 2026.
+
+Nazeeh Abdul-Hadi, *First moments of maximizing signs for a spherical Bell functional*, preprint, December 2026.
 
 For a specific version of the data or code, cite the commit of this directory with the corresponding source bundle. The papers are prepared for public review. No journal or arXiv acceptance is claimed.

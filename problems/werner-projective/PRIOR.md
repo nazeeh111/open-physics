@@ -139,6 +139,14 @@ The [two computations](gain/README.md) obtain the conditional masses and moments
 
 The finite comparison uses the unit vectors along the cell centroids. Every symmetric integer rounding within one unit works at scale $10^{24}$. After simultaneous rounding allowances, the normalized excess of visibility times vector score over the sign bound is greater than $9.4\cdot10^{-9}$ for 570,000 settings at $0.692317$ and $2.23\cdot10^{-9}$ for 2,450,000 at $0.692316$. The [archive](paper/arxiv/gain.tar.gz) contains an interval calculator for individual entries. The analytic estimate applies to the whole matrix in each case.
 
+## First moments for the degree-eleven test
+
+The [first moments paper](paper/stationary.pdf) uses the same six multipliers as the [first paper](paper/werner.pdf), equation for $k_*$ in Section 8. The [symmetry proof](paper/symmetry.pdf) already excludes either response having rotationally symmetric projections through degree eleven. The new restrictions concern the norm of the degree-one projection of the average, for arbitrary responses. The parameter $s$ ranges over possible first moments of signs. It is distinct from the visibility.
+
+Both [offline calculations](stationary/README.md) enumerated the 13 polygon tests from [the earlier calculation](https://github.com/nazeeh111/open-physics/tree/e157c7c36aac53ae7c1cba52198baae7ec3ec992/problems/werner-projective/symmetry), following [Pokutta's polygon construction](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). They do not require the large dyadic search. Near the hemisphere each path checked 209,088 comparisons covering the critical angular amplitudes and all intervening heights. For the latitude variations both calculations used the same 14 nodes. Their 1,092 and 1,512 frequency tests respectively, followed by interval checks, cover all 13 gaps between them. The upper endpoint in $s$ excludes a global maximizer by variation of both responses. It does not assert a uniform score bound there for arbitrary pairs.
+
+The case $0.004<s<0.1$ for a possible maximizer at score $0.692$ or higher is unresolved. This paper does not change either bound on $v_c$.
+
 ## Integer examples and other claims
 
 A [comparison of the two later commits](https://github.com/istvanmarton/IBB/compare/2da2732ac90cfa9eb52eeaff92b349fedb9d3daa...722f1e292058e962fdef6c16563f91dce67e8998) through 15 December 2026 shows changes to the initial bound for strategy recovery in `IBB.c` and `IBB_WS.c`. Neither commit changes the examples. The independent vector bounds below and the attained sign scores use the matrix data directly.
