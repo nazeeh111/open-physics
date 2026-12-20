@@ -435,14 +435,14 @@ K_G(3)=\sup_{M,x_i,y_j}
 
 [Acín, Gisin and Toner](https://arxiv.org/abs/quant-ph/0606138) identify locality with $vK_G(3)\le1$. Indeed the finite local correlation polytope is the convex hull of the deterministic sign products. Its support inequalities give exactly this test, since flipping one party absorbs the minus sign. A shared fair flip of both outputs preserves each correlation and restores uniform marginals, hence the whole binary joint law. Trivial projectors can be handled by constant outputs.
 
-**Partial result, 17 December 2026.** The [spherical model](problems/werner-projective/paper/werner.pdf) and the [transport bound](problems/werner-projective/paper/transport.pdf) give
+**Partial result, 20 December 2026.** The [spherical model](problems/werner-projective/paper/werner.pdf) and the [conditional sign bound](problems/werner-projective/paper/gain.pdf) give
 
 ```math
-0.691985193865<v_c<0.692318152,\qquad
-1.44442262<K_G(3)<1.445117625155.
+0.691985193865<v_c<0.6923157,\qquad
+1.44442773<K_G(3)<1.445117625155.
 ```
 
-The [local model](problems/werner-projective/checks/README.md) covers the whole sphere. The new [upper bound](problems/werner-projective/transport/README.md) uses a positive transfer between spherical grids, together with the small first moment estimate and discrete searches of [Pokutta](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). Integer matrices of orders 77,500 and 600,000 certify nonlocality at $0.692329$ and $0.69232$, respectively. The target $K_G(3)\le250/173\approx1.4450867052$ remains undecided.
+The [local model](problems/werner-projective/checks/README.md) covers the whole sphere. The new [upper bound](problems/werner-projective/gain/README.md) uses the [positive transfer](problems/werner-projective/paper/transport.pdf), the small first moment estimate and the discrete searches of [Pokutta](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). It bounds the error between angles by conditioning on quadrature heights and estimating derivatives on all 4,096 intervals. Integer matrices of orders 570,000 and 2,450,000 certify nonlocality at $0.692317$ and $0.692316$. The earlier 77,500-setting test works at $0.692329$. The target $K_G(3)\le250/173\approx1.4450867052$ remains undecided. Closing the gap still requires a bound for unrestricted responses, or a local model with another $0.000014806135$ in visibility.
 
 **Sharp five-column result.** The [companion](problems/werner-projective/paper/five.pdf) proves $K_{d,5}=\sqrt2$ for every $d\ge2$ with arbitrary row counts. It classifies equality and gives a quantitative bound for sparse rows. The [two exact checks](problems/werner-projective/five/README.md) use 4,843 cases. For the Werner state this gives locality through $1/\sqrt2$ with five lines on one side. The six-line bound from the first paper is $0.692020$.
 

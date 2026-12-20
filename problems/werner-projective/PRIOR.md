@@ -131,7 +131,17 @@ The change of filter uses 8,192 Fejér heights, continuous longitudes and a posi
 
 The two angular calculations round upward to $0.6923181499376219$ and $0.692318150956482$. The paper uses $v_c<0.692318152$ and $K_{\mathrm G}(3)>1.44442262$ to leave room for rounding in the printed estimates. For the new 600,000-setting matrix the certified ratio exceeds $1.44442$. The [data and checker](transport/README.md) include an entry evaluator. Neither this ratio bound nor the continuous comparison decides $173/250$.
 
+### Conditional absolute values
+
+The [conditional estimate](paper/gain.pdf) replaces the angular argument after the modified cap in Proposition 4.1 of the [transport paper](paper/transport.pdf). It uses the same exhaustive cyclic and extension results of [Pokutta](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/) described above and the same small first moment estimate. A separate axis distribution and the gain from taking signs before averaging give $v_c<0.6923157$ and $K_{\mathrm G}(3)>1.44442773$. The input $173/250$ is still between the two visibility bounds.
+
+The [two computations](gain/README.md) obtain the conditional masses and moments with different Gauss weight formulas and different polynomial bases. Interpolation with second and fourth derivatives bounds all angles. During development, direct integration exposed a conversion error in the cosine implementation. The separate arithmetic review then exposed a missing $zP_0=P_1$ contribution in the Legendre second derivative. Both corrections precede the release. The checks include a shared numerical comparison of one conditional mass and drift, and an exact endpoint test on every differentiated Legendre list. The two proofs use 2,327 and 2,325 active cells out of 4,096. Using only the printed error allowances bounds the spherical sign score by $69235084700701/100005076790000<0.6923157$.
+
+The finite comparison uses the unit vectors along the cell centroids. Every symmetric integer rounding within one unit works at scale $10^{24}$. After simultaneous rounding allowances, the normalized excess of visibility times vector score over the sign bound is greater than $9.4\cdot10^{-9}$ for 570,000 settings at $0.692317$ and $2.23\cdot10^{-9}$ for 2,450,000 at $0.692316$. The [archive](paper/arxiv/gain.tar.gz) contains an interval calculator for individual entries. The analytic estimate applies to the whole matrix in each case.
+
 ## Integer examples and other claims
+
+A [comparison of the two later commits](https://github.com/istvanmarton/IBB/compare/2da2732ac90cfa9eb52eeaff92b349fedb9d3daa...722f1e292058e962fdef6c16563f91dce67e8998) through 15 December 2026 shows changes to the initial bound for strategy recovery in `IBB.c` and `IBB_WS.c`. Neither commit changes the examples. The independent vector bounds below and the attained sign scores use the matrix data directly.
 
 We compared [the two IBB files](https://github.com/istvanmarton/IBB/tree/2da2732ac90cfa9eb52eeaff92b349fedb9d3daa/Examples) to Table 4 of [arXiv:2611.22893](https://arxiv.org/abs/2611.22893). The 81-by-321 example is credited there to Sébastien Designolle. The sign values below are attained. The vector lower bounds use rational directions, and the upper bounds use positive semidefinite dual matrices. See `python3 checks/verify.py --only matrices`.
 
