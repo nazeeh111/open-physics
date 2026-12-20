@@ -125,6 +125,13 @@ python3 -IBu certificate/extended/direct.py
 python3 -IBu certificate/extended/finite.py
 ```
 
+Use `--extended` to compare the strongest bound with any number of rational or decimal targets in one run. The first command only checks the inputs. The second expands the factors, eliminates the signed coefficients and tests the six matrices in forward order. The options `--extended` and `--diagonal` select different certificates.
+
+```sh
+python3 -IB checks/interval.py --extended --inputs-only
+python3 -IBu checks/interval.py --extended --threshold 0.57485 --threshold 0.57489157 --threshold 0.574891572
+```
+
 The earlier 254-family calculations are also reproducible. The following quick check reconstructs the eight-qubit strategy, verifies the two cubic quotients, brackets the root, hashes the earlier certificate and checks its input cost.
 
 ```sh
@@ -151,7 +158,7 @@ python3 -IB checks/interval.py --diagonal --threshold 0.5748 --threshold 0.57485
 
 The remaining gap between the upper bound and the achievable score lies strictly between **0.00007641545246843718** and **0.00007641545246843719**. This measures the separation of the two proofs. It does not measure how far the strategy is from optimal.
 
-Use `--json` for one record on standard output. Progress goes to standard error. The [ten comparisons](checks/interval-diagonal.json) use the signed coefficient list and the diagonal check. The [earlier eight comparisons](checks/interval-example.json) include a fresh expansion of the factors. Both give exact fractions and test two points within the printed precision of the lower bound. [Reproduce both records](certificate/README.md#replay-the-interval-receipt)
+Use `--json` for one record on standard output. Progress goes to standard error. The [eleven comparisons](checks/interval-extended.json) use the full signed correction. They include the exact upper fraction and two thresholds separated by less than $10^{-40}$ near the cubic score. The [ten comparisons](checks/interval-diagonal.json) use the signed coefficient list and the diagonal check. The [earlier eight comparisons](checks/interval-example.json) include a fresh expansion of the factors. All three give exact fractions and test two points within the printed precision of the lower bound. [Reproduce all three records](certificate/README.md#replay-the-interval-receipt)
 
 ## Reproduction
 
@@ -188,6 +195,7 @@ python3 -IB certificate/variational.py
 python3 -IB checks/reprice.py --ledger
 python3 -IB checks/reprice.py --rotations
 python3 -IB checks/diagonal.py --direct --reverse
+python3 -IB checks/test_extended_interval.py
 python3 -IB checks/test_diagonal.py
 python3 -IB certificate/verify.py certificate/accepted.json.gz
 python3 -IB checks/hermite.py

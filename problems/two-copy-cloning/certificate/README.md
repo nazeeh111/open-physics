@@ -95,7 +95,29 @@ a3732160d3f8fa6017499caba5b90ab5c046cc9108e8339e4396de67d8b83343  variational.js
 
 ## Replay the interval receipt
 
-Run from the parent problem directory. The ten comparisons check the explicit strategy, the signed coefficients by digest, the full residual elimination, the input estimate and the six forward pivot runs. For a fresh expansion of all factors as well, omit `--from-ledger`. That changes the status field in the record.
+Run from the parent problem directory. For the [strongest interval](../checks/interval-extended.json), the following calculation starts with the integer factors and verifies the strategy and the signed correction. It uses the forward order of the six matrix tests. Thresholds are compared with exact rational arithmetic. The last two straddle the cubic strategy’s score. The upper threshold of that pair is still inside the unresolved interval.
+
+```sh
+python3 -IB checks/test_extended_interval.py
+python3 -IBu checks/interval.py --extended --json \
+  --threshold 0.5748 \
+  --threshold 0.57485 \
+  --threshold 0.57489157 \
+  --threshold 23455574688169176559657078543720157483/40799997503040000000000000000000000000 \
+  --threshold 0.57489157166 \
+  --threshold 0.574891572 \
+  --threshold 24433219335668852547707044310901901/42499999609000000000000000000000000 \
+  --threshold 0.5749 \
+  --threshold 23/40 \
+  --threshold 574815156205630467889643452329762920101257/1000000000000000000000000000000000000000000 \
+  --threshold 287407578102815233944821726164881460050631/500000000000000000000000000000000000000000 \
+  > extended.json
+diff -u checks/interval-extended.json extended.json
+```
+
+The [long calculation](extended/README.md) requires a C++17 compiler with signed 128-bit integers. To omit only the expansion, add `--from-ledger`. This checks the stored coefficients by digest and changes the status field in the output. A run with `--inputs-only` gives no upper bound. The [tests](../checks/test_extended_interval.py) check the input digests, the published fractions and comparisons, and rejection of incompatible options.
+
+The ten comparisons for the previous bound check the explicit strategy, the signed coefficients by digest, the full residual elimination, the input estimate and the six forward pivot runs. For a fresh expansion of all factors as well, omit `--from-ledger`. That changes the status field in the record.
 
 ```sh
 python3 -IB checks/test_diagonal.py
@@ -111,7 +133,7 @@ python3 -IB checks/interval.py --diagonal --from-ledger --json \
 diff -u checks/interval-diagonal.json diagonal.json
 ```
 
-The earlier record uses a fresh expansion and stops before diagonal subtraction. Both modes exit 2 on a failed check or malformed request. A successfully checked interval can still leave a target unresolved. The test suites cover arithmetic, output and failure paths and omit the expensive expansions.
+The earlier record uses a fresh expansion and stops before diagonal subtraction. All three modes exit 2 on a failed check or malformed request. A successfully checked interval can still leave a target unresolved. The test suites cover arithmetic, output and failure paths and omit the expensive expansions.
 
 ```sh
 python3 -IB checks/test_interval.py

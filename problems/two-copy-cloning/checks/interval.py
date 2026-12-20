@@ -66,7 +66,35 @@ def receipt(lo, hi, upper, cubic, targets):
     }
 
 
-def calculate(inputs_only, targets, *, diagonal=False, from_ledger=False):
+def extended_receipt(lo, hi, cubic, targets, inputs_only, from_ledger):
+    """Use the same functions as extended/bound.py, with one Schur order."""
+    b = run_path(str(CERT / "extended" / "bound.py"))
+    l, pay, corr = b["L"], b["PAY"], b["CORR"]
+    doc = l["read_source"]()
+    if inputs_only:
+        pay["data"](doc)
+        corr["read"]()
+        out = {"status": "inputs checked, upper not replayed", "labels": len(doc["labels"]),
+               "strategy_open_interval": [str(lo), str(hi)]}
+    else:
+        tags = l["labels"](doc)
+        raw = l["supplied"]() if from_ledger else b["expand"](doc, tags)
+        diag, large, small = l["reduce_ledger"](tags, raw)
+        fees = pay["verify"](doc)
+        inc, rem = corr["correction"](large, small)
+        upper = corr["final"](diag, inc, rem, fees, corr["projection"](doc))
+        out = receipt(lo, hi, upper, cubic, targets)
+        if from_ledger:
+            out["status"] = "recomputed from signed coefficient ledger"
+        out["ledger_sha256"] = l["LEDGER"]
+    out.update(game="unrestricted two-copy quantum cloning", certificate_sha256=l["SOURCE"],
+               input_cost=l["COST"], diagonal_sha256=pay["SHA"], correction_sha256=corr["SHA"])
+    return out
+
+
+def calculate(inputs_only, targets, *, diagonal=False, extended=False, from_ledger=False):
+    if diagonal and extended:
+        raise ValueError("choose just one certificate")
     if not __debug__:
         raise ValueError("the strategy checks require assertions. Run without -O")
     s = run_path(str(HERE / "strategies.py"))
@@ -79,6 +107,8 @@ def calculate(inputs_only, targets, *, diagonal=False, from_ledger=False):
         run_path(str(HERE / "score.py"))["main"]()
         s["permutation_checks"]()
         lo, hi = s["bracket"]()
+        if extended:
+            return extended_receipt(lo, hi, s["cubic"], targets, inputs_only, from_ledger)
         if inputs_only:
             data, ref = v["preflight"](CERT)
             out = {"status": "inputs checked, upper not replayed", "labels": len(data["labels"]),
@@ -111,8 +141,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--inputs-only", action="store_true",
                    help="quick strategy, file digest and input cost check. No upper claim")
-    p.add_argument("--diagonal", action="store_true",
-                   help="also check the sharper diagonal bound (requires C++17)")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--extended", action="store_true",
+                       help="check the strongest bound using signed residuals (requires C++17)")
+    group.add_argument("--diagonal", action="store_true",
+                       help="check the earlier diagonal bound (requires C++17)")
     p.add_argument("--from-ledger", action="store_true",
                    help="start with the pinned signed coefficients instead of regenerating them")
     p.add_argument("--threshold", type=threshold, action="append", default=[], metavar="X",
@@ -125,7 +158,7 @@ def main():
         p.error("comparison requires the full upper replay. Remove --inputs-only")
     try:
         result = calculate(args.inputs_only, args.threshold, diagonal=args.diagonal,
-                           from_ledger=args.from_ledger)
+                           extended=args.extended, from_ledger=args.from_ledger)
     except (AssertionError, ValueError, KeyError, OSError, EOFError, TypeError, ArithmeticError,
             subprocess.CalledProcessError) as exc:
         p.exit(2, f"Interval check failed ({type(exc).__name__}) {exc}\n")
@@ -135,8 +168,10 @@ def main():
     print(result["game"].capitalize(), "·", result["status"])
     print("Certificate SHA-256", result["certificate_sha256"])
     print("Input cost", result["input_cost"])
-    if args.diagonal:
+    if args.diagonal or args.extended:
         print("Diagonal SHA-256", result["diagonal_sha256"])
+    if args.extended:
+        print("Correction SHA-256", result["correction_sha256"])
     if args.inputs_only:
         print(result["labels"], "labels. Omit --inputs-only to compute the upper bound.")
         return
