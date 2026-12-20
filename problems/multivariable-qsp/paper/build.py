@@ -29,7 +29,7 @@ DIAGNOSTIC = re.compile(
 def content(source):
     checks = [
         "README.md", "requirements.txt", "algebraic.py", "data.py", "factor.py",
-        "solve.py", "verify.py", "corners.py", "paths.py", "tests.py",
+        "solve.py", "verify.py", "corners.py", "minors.py", "paths.py", "tests.py",
     ]
     examples = ("absolute cube fixed-prime monomial nemeth no-square odd-unit "
                 "parity phase repeated short sign three two unit wrong-length zero")

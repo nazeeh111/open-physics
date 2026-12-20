@@ -44,8 +44,22 @@ The verifier shares exact field arithmetic and JSON parsing with the solver. It 
 
 ```sh
 python3 -B corners.py
+python3 -B minors.py
 python3 -B paths.py
 python3 -B tests.py --full
 ```
 
-The first two checks use only the standard library. [corners.py](corners.py) checks the bidegree $(2,2)$ example of [Németh et al., equations (11)–(12)](https://arxiv.org/abs/2312.09072). [paths.py](paths.py) checks all eligible greedy removals on 5,570 words from a finite phase alphabet, including shortening and constants. [tests.py](tests.py) covers the 17 inputs, saved certificates, additional path expansions, cancellations, repeated factors, malformed data, tampering and interrupted runs. The full run includes degree five in the sharpness family. Add `--seven` for a substantially slower degree-seven stress test. Leave Python assertions enabled.
+The first three checks use only the standard library. [corners.py](corners.py) checks the bidegree $(2,2)$ example of [Németh et al., equations (11)–(12)](https://arxiv.org/abs/2312.09072). [paths.py](paths.py) checks all eligible greedy removals on 5,570 words from a finite phase alphabet, including shortening and constants. [tests.py](tests.py) covers the 17 inputs, saved certificates, additional path expansions, cancellations, repeated factors, malformed data, tampering and interrupted runs. The full run includes degree five in the sharpness family. Add `--seven` for a substantially slower degree-seven stress test. Leave Python assertions enabled.
+
+## Absolute irreducibility with integer arithmetic alone
+
+[minors.py](minors.py) gives a short second certificate for the two factors in the negative example. It starts directly from equation (12) of Németh et al. Let $H=h/2$ in the notation of the paper. It tests both $H(x,y)$ and $H(a^2,b^2)$, so no assumption about irreducibility under substitution is needed.
+
+For $d=\deg H$ form the map on pairs $U,V$ of total degree below $d$ given by $H(U_y-V_x)-UH_y+VH_x$. Its kernel contains the gradient. Nullity one forces absolute irreducibility by Appendix A. Order monomials by increasing exponent pairs, put the columns for $U$ first and use the row lists in the script. Omit the column of $V$ indexed by $(2k,2k-1)$ for the substitution power $k$.
+
+| Polynomial | Full matrix | Minor size | Determinant at $i=10$ | Determinant at $i=-10$ |
+| --- | --- | --- | --- | --- |
+| $H(x,y)$ | 28 × 20 | 19 | 24 | 62 |
+| $H(a^2,b^2)$ | 120 × 72 | 71 | 92 | 57 |
+
+The last two columns are residues modulo 101. Both substitutions respect $i^2=-1$. They check the polynomial and its coefficient conjugate. A nonzero residue proves that the original Gaussian integer minor is nonzero, hence that the complex matrix has rank at least the minor size. The gradient gives the matching upper bound. Together with the product and face checks in [corners.py](corners.py), this certifies the example without requiring FLINT.

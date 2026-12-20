@@ -2,14 +2,13 @@
 from pathlib import Path
 import re
 import subprocess
-import tempfile
 
 HERE = Path(__file__).resolve().parent
 EXPECTED = {'propext', 'Classical.choice', 'Quot.sound'}
 
 
-def run(*args):
-    result = subprocess.run(args, cwd=HERE, text=True, stdout=subprocess.PIPE,
+def run(*args, source=None):
+    result = subprocess.run(args, cwd=HERE, input=source, text=True, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT)
     if result.returncode or re.search(r'\b(?:warning|error):', result.stdout):
         raise SystemExit(result.stdout or 'Build failed')
@@ -55,7 +54,7 @@ if __name__ == '__main__':
     public = re.findall(r'^#print axioms (\S+)', acceptance, re.MULTILINE)
     check(run('lake', 'env', 'lean', '-DwarningAsError=true', 'Acceptance.lean'), public)
     theorem_names = names()
-    with tempfile.TemporaryDirectory(dir=HERE/'.lake') as temp:
-        source = Path(temp)/'CheckAll.lean'
-        source.write_text('import MQSP\n' + ''.join('#print axioms '+s+'\n' for s in theorem_names))
-        check(run('lake', 'env', 'lean', '-DwarningAsError=true', str(source)), theorem_names)
+    # The generated audit needs no scratch file or directory.
+    source = 'import MQSP\n' + ''.join('#print axioms '+s+'\n' for s in theorem_names)
+    check(run('lake', 'env', 'lean', '-DwarningAsError=true', '--stdin', source=source),
+          theorem_names)
