@@ -1,0 +1,949 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Single-entry synthesis for multivariable quantum signal processing}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\K}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Newt}{\operatorname{Newt}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title[Single-entry synthesis for multivariable QSP]{Single-entry synthesis for multivariable\\ quantum signal processing}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Multivariable quantum signal processing, Laurent polynomials,
+phase retrieval, absolute factorization, quantum circuit synthesis}
+
+\begin{document}
+\begin{abstract}
+Which Laurent polynomials occur in the upper left corner of a
+single-qubit multivariable quantum signal processing circuit?
+We reduce this question to one absolute factorization and a finite
+list of specified-pair tests of Ito, Mori, Sakamoto and Fujii.
+Simultaneous inversion fixes the translation of a spectral factor.
+In squared variables, two commuting involutions on the irreducible
+factors leave at most $2^{\lfloor D/2\rfloor}$ possible complements up
+to phase, where $D$ is the sum of the coordinate degrees of the target.
+This bound is attained at every odd $D$. For algebraic input the
+procedure returns exact phase factors and signal orders or certifies
+failure, including at a prescribed length. A second argument using
+exposed coefficients shows that the first entry of the bidegree
+$(2,2)$ example of N\'emeth and coauthors fails for every complement
+at every length.
+\end{abstract}
+\maketitle
+
+\section{The single-entry question}
+
+A signal transformation often specifies only one entry of a unitary.
+A negative result for one choice of the other entry then leaves a
+quantifier unresolved. We remove that quantifier in the single-qubit
+model of Ito, Mori, Sakamoto and Fujii \cite{Ito}. The number of
+signals is prescribed and may exceed the visible degree.
+
+Let $m\ge 2$, $a=(a_1,\ldots,a_m)$ and
+$L=\C[a_1^{\pm1},\ldots,a_m^{\pm1}]$. Write $\T=\{u\in\C:|u|=1\}$.
+For $F=\sum_k F_k a^k$ define
+\[
+ \overline F=\sum_k\overline{F_k}a^k,\qquad
+ \iota F=\sum_k F_k a^{-k},\qquad F^\star=\iota\overline F .
+\]
+Thus $F^\star(a)=\overline{F(a)}$ on $\T^m$. Equality on this
+torus is equality in $L$, by Fourier coefficient extraction.
+Put $c(z)=(z+z^{-1})/2$, $s(z)=(z-z^{-1})/2$ and
+\[
+ A(z)=\begin{pmatrix}c(z)&s(z)\\s(z)&c(z)\end{pmatrix},\qquad
+ D(u)=\begin{pmatrix}u&0\\0&\bar u\end{pmatrix}\quad(u\in\T).
+\]
+We use the phase factor $u=e^{\ii\phi}$ as the argument of $D$.
+The specified-pair problem asks whether
+\begin{equation}\label{eq:word}
+ M(P,Q):=\begin{pmatrix} P&Q\\-Q^\star&P^\star\end{pmatrix}
+   =D(u_0)\prod_{\nu=1}^{n}\bigl[A(a_{s_\nu})D(u_\nu)\bigr],
+ \qquad 1\le s_\nu\le m .
+\end{equation}
+Products are written from left to right in increasing index order.
+The empty product leaves $D(u_0)$. The input here consists of $P$
+and $n\ge0$ alone.
+
+\subsection*{Background and scope}
+Rossi and Chuang introduced the model and studied bivariate completion
+\cite{RC}. Their Theorem 2.4 prescribes real parts of two entries and
+uses a stability condition. The proposed decomposition criterion has
+obstructions identified in \cite{Mori,Nemeth}. In particular,
+unitarity and the elementary symmetries of a pair do not imply
+a circuit. Ito et al.\ \cite[Theorem~1]{Ito} resolved the
+specified-pair decision problem. Section~5 of that work separates a
+request for a concise nonrecursive description of pairs from the
+problem of finding a suitable partner of $P$. We answer the latter,
+in the precise form posed by Qian \cite{Qian}. Our criterion retains
+a recursive pair test. For the two questions see also \cite{A48}.
+
+Other versions of multivariate signal processing allow different
+signal gates, larger spaces or more general intervening unitaries
+\cite{Wolf,Laneve,Low,Shen,Jing}. In particular, the single-qubit
+restriction is singled out in \cite[p.~10]{Jing}.
+All assertions below concern \eqref{eq:word}. The factor ambiguity
+used here is classical in multidimensional Fourier phase retrieval
+\cite{Hayes,Bendory,Grohs}. The issue for synthesis is to pin down
+the shift, respect both symmetries, and test the resulting finite
+family for membership in this circuit model.
+
+\subsection*{Main result}
+For $P\ne0$ let $d_j=\max_{k\in\supp P}|k_j|$, $d=(d_1,\ldots,d_m)$
+and $D=\sum_jd_j$. For an ordinary polynomial $g$ and a coordinate
+bound $b$ put $\rev_b g=y^b g(y^{-1})$. A bar always acts on
+coefficients alone.
+
+\begin{theorem}[Projection to the first entry]\label{thm:main}
+The following tests are necessary and sufficient for $P$ to occur
+in \eqref{eq:word}.
+\begin{enumerate}
+\item Require $|P(\mathbf1)|=1$, $\iota P=P$,
+$\supp P\subset d+2\Z^m$ and $n-D\in2\N_0$, where
+$\N_0=\{0,1,\ldots\}$. The first test excludes $P=0$.
+For constant $P$ these tests suffice and $Q=0$.
+\item Otherwise write $P(a)=a^{-d}p(a^2)$, with $a^2$ taken
+coordinatewise. Form the ordinary polynomial
+\begin{equation}\label{eq:F}
+ F(y)=p(y)\overline p(y)-y^d,\qquad
+ F(a^2)=-a^{2d}(1-PP^\star)(a).
+\end{equation}
+Factor $F$ over $\C$ as $l\prod_{f\in\mathcal I} f^{e_f}$ with
+distinct monic primes in a fixed monomial order. Require $l>0$.
+Monicity refers to the leading coefficient.
+\item Let $Cf=\overline f$, and let $Jf$ be the monic associate of
+$\rev_b f$ for $b_j=\deg_{y_j} f$. Take each integer assignment
+\begin{equation}\label{eq:alloc}
+ 0\le k_f\le e_f,\qquad k_f+k_{Cf}=e_f,\qquad k_{Jf}=k_f .
+\end{equation}
+For each assignment form
+\begin{equation}\label{eq:partner}
+ h=\sqrt l\prod_{f\in\mathcal I}f^{k_f},\qquad
+ Q(a)=a^{-d}h(a^2).
+\end{equation}
+Keep $Q$ only when $\rev_d h=-h$.
+\item Require at least one of these $Q$ to pass the specified-pair
+test of \cite[Algorithm~1]{Ito} for $(P,Q,D)$.
+\end{enumerate}
+All circuit complements at length $n$ are exactly the constant
+unit-modulus multiples of the passing representatives. At most
+$2^{\lfloor D/2\rfloor}$ representatives reach the pair test.
+If any length works, the lengths are precisely $D+2\N_0$.
+For algebraic coefficients the procedure terminates in exact
+arithmetic and returns a word for each passing representative.
+\end{theorem}
+
+The criterion makes sense over $\C$ without a computable presentation
+of arbitrary complex numbers. The algorithmic assertion uses
+$\K\subset\C$ with specified embeddings. A phase output is an
+algebraic point of $\T$, specifying a real angle modulo $2\pi$.
+
+\section{Translation, multiplicity and phase}\label{sec:ambiguity}
+
+Each factor of \eqref{eq:word} has the displayed matrix form and
+determinant one. The form is closed under multiplication. Consequently
+\begin{equation}\label{eq:norm}
+ PP^\star+QQ^\star=1 .
+\end{equation}
+At $a=\mathbf1$ every signal is the identity. Replacing all variables
+by their inverses conjugates the word by $\operatorname{diag}(1,-1)$,
+so $\iota P=P$ and $\iota Q=-Q$. This is a simultaneous inversion.
+Changing just $a_j$ to $-a_j$ multiplies the word by $(-1)^{r_j}$
+if $r_j$ signals use that coordinate. In both entries every exponent
+$k_j$ has $|k_j|\le r_j$ and $k_j\equiv r_j\bmod 2$. Thus $r_j-d_j$
+is a nonnegative even integer and the first tests follow.
+
+\begin{lemma}[Width without a genericity assumption]\label{lem:width}
+For nonzero $G\in L$ denote the minimum and maximum exponents in
+coordinate $j$ by $b_j(G),t_j(G)$, and put $w_j=t_j-b_j$.
+Both extrema add under multiplication. If $P$ passes the first tests
+and is nonconstant, then $R=1-PP^\star\ne0$. Every solution
+of $QQ^\star=R$ has $w_j(Q)=2d_j$. If also $\iota Q=-Q$, its two
+extrema are $-d_j,d_j$.
+\end{lemma}
+\begin{proof}
+View the factors as Laurent polynomials in $a_j$ over the domain
+of Laurent polynomials in the other variables. The two highest
+coefficients multiply to a nonzero coefficient, as do the lowest.
+It follows that $GG^\star$ has extrema $\pm w_j(G)$.
+For $P$ the width is $2d_j$ by inversion. If $d_j>0$ the outer
+coefficients survive subtraction from $1$. There is at least one
+such $j$, and in every unused variable $R$ is independent of that
+variable. The claim follows, since inversion symmetry centers each
+nonzero support interval at zero.
+\end{proof}
+
+If $R=0$, then \eqref{eq:norm} forces $Q=0$. The same width argument
+shows that $P$ is a monomial times a phase, and $\iota P=P$ makes
+it a constant. Conversely a constant phase works at length zero.
+Padding by two signals will be proved in Section~\ref{sec:pair}.
+
+\subsection*{Direct Laurent factorization}
+One can work with the literal residual before passing to squares.
+The ring $L$ is a unique factorization domain by localization
+of a polynomial ring. Its units are $c a^v$ with $c\ne0$, $v\in\Z^m$,
+also seen from widths. To obtain its primes in $R$, clear the coordinate
+minima, factor absolutely and ignore monomial units. The involution
+$\star$ acts on associate classes. If $e_f$ denotes the multiplicity
+in $R=R^\star$, the two multiplicities in a two-element orbit agree.
+The multiplicities $k_f$ in $Q$ must satisfy
+\[
+                    k_f+k_{f^\star}=e_f .
+\]
+A fixed class requires even multiplicity and contributes half.
+A two-element orbit of multiplicity $e$ has $e+1$ splits.
+
+Given a product $G$ of the chosen prime powers, $R/(GG^\star)$ is a
+unit fixed by $\star$, hence a nonzero real constant $\lambda$.
+Negative $\lambda$ gives no solution. Otherwise every solution in
+this allocation has the form
+\[
+                  \eta\sqrt{\lambda}\,a^vG,\qquad |\eta|=1 .
+\]
+Containment in the length-$n$ box permits only
+$-n-b_j(G)\le v_j\le n-t_j(G)$. Inversion sharpens this to
+$2v_j=-b_j(G)-t_j(G)$, so there is at most one shift and a
+nonintegral answer is discarded. The full inversion and parity
+identities still need checking. This is the factor-flipping principle
+of phase retrieval, here applied to a residual that might have no
+spectral factor at all.
+
+\begin{lemma}[Phase equivalence]\label{lem:gauge}
+If $(P,Q)$ is achievable, then $(P,\eta Q)$ is achievable at the
+same length for every $\eta\in\T$.
+\end{lemma}
+\begin{proof}
+Choose $t\in\T$ with $t^2=\eta$. Conjugate $M(P,Q)$ by $D(t)$,
+absorbing $D(t)$ at the left and $D(\bar t)$ at the right. This
+multiplies the upper right entry by $t^2$ and fixes $P$.
+At length zero the entry is zero.
+\end{proof}
+
+\subsection*{Factoring after imposing parity}
+Now suppose $P$ is nonconstant and passes the first tests.
+By Lemma~\ref{lem:width}, the symmetry and parity conditions
+on any circuit complement give the unique representations
+\begin{equation}\label{eq:ordinary}
+ \begin{aligned}
+ P(a)&=a^{-d}p(a^2), &\rev_d p&=p,\\
+ Q(a)&=a^{-d}h(a^2), &\rev_d h&=-h .
+ \end{aligned}
+\end{equation}
+The exponents of each ordinary polynomial have coordinate minima
+zero and maxima $d_j$. Use $\iota P=P$ and $\iota Q=-Q$ to obtain
+$P^\star=\overline P$ and $Q^\star=-\overline Q$. Thus, under
+\eqref{eq:ordinary}, \eqref{eq:norm} becomes precisely
+\begin{equation}\label{eq:factor}
+                        h\overline h=F .
+\end{equation}
+In particular, the minus sign in \eqref{eq:F} is essential.
+This deduction takes place in the subring of even exponents after
+clearing denominators. It requires no claim that an irreducible
+polynomial stays irreducible on replacing $y$ by $a^2$.
+
+By Lemma~\ref{lem:width}, $F$ has multidegree $2d$ and no variable
+divisor. Also $\overline F=\rev_{2d}F=F$. On ordinary polynomials
+with no variable divisor, reversal in their own multidegrees is
+multiplicative, involutive and preserves irreducibility. Indeed,
+coordinate minima and maxima add, and a nontrivial factorization
+of the reverse would reverse back to one of the original polynomial.
+Normalizing the leading coefficient gives the involution $J$ on
+monic primes. It commutes with $C$ since conjugation preserves
+support. Both preserve $\mathcal I$ and $e_f$.
+
+Unique factorization in \eqref{eq:factor} gives the conjugation
+condition in \eqref{eq:alloc} and fixes the modulus of the leading
+coefficient of $h$ to $\sqrt l$. Conversely those conditions give
+\eqref{eq:factor}. In particular every such product has multidegree
+$d$ and no variable divisor. Reversal of $h$ up to a scalar requires
+the last equality of \eqref{eq:alloc}. When it holds, the scalar is
+$+1$ or $-1$, since applying reversal twice gives $h$.
+The test in \eqref{eq:partner} selects the required sign.
+Distinct surviving allocations are inequivalent by unique
+factorization. This proves exhaustiveness up to the phase of
+Lemma~\ref{lem:gauge}.
+
+\begin{proposition}[Size of the list]\label{prop:bound}
+After \eqref{eq:alloc}, the number of choices is either zero or
+$\prod_{\mathcal O}(e_{\mathcal O}+1)$, where the product is over
+orbits of $\langle C,J\rangle$ whose two $J$-orbits are interchanged
+by $C$. It is at most $2^{\lfloor D/2\rfloor}$.
+\end{proposition}
+\begin{proof}
+In the orbit of $f$, the exponent is constant on
+$B=\{f,Jf\}$. On $CB$ it is the complementary exponent out of
+$e=e_f$. The two sets are equal or disjoint. In the first case
+the exponent is forced to $e/2$, with failure for odd $e$.
+In the second it ranges from $0$ to $e$.
+
+Give a prime $f$ weight $w(f)=\sum_j\deg_{y_j} f$.
+An orbit with a free choice contributes $e|B|w(f)$ to the weight
+$D$ of $h$, independently of the choice. This is at least $2e$.
+Indeed the only exception could have $|B|=w(f)=1$. Then $f=y_j-b$
+for $b\ne0$ and $Jf=f$ forces $b=b^{-1}=\pm1$.
+This would give $Cf=f$. Summing $2e$ over the free orbits
+and using $e+1\le2^e$ proves the bound.
+\end{proof}
+
+\section{From a candidate to a word}\label{sec:pair}
+
+We give the specified-pair test explicitly. We also prove its
+validity here by examining the vertices of the Newton polytope.
+This gives a useful obstruction involving $P$ alone.
+
+\subsection*{Peeling a last signal}
+Start at length $D$. At a nonconstant stage, recompute the
+coordinate degrees of $P$. For a positive degree $d_j$ write
+$P_j^+=[a_j^{d_j}]P$, a polynomial in the remaining variables, and
+use the same slice of $Q$. Choose the first $j$ for which
+\begin{equation}\label{eq:face}
+                 P_j^+=r Q_j^+,\qquad |r|=1 .
+\end{equation}
+Use a nonzero coefficient of $Q_j^+$ for the ratio and check the
+entire slice. Fail if no such index exists. Choose either root
+$u^2=r$ and replace the row by
+\begin{equation}\label{eq:peel}
+ (P',Q')=\bigl(\bar u c(a_j)P-u s(a_j)Q,\ u c(a_j)Q-\bar u s(a_j)P\bigr).
+\end{equation}
+Record $(j,u)$ and decrease the remaining length by one. Require
+the degree sum of the new $P$ to equal the remaining length.
+At length zero require $P=u_0\in\T$ constant and $Q=0$.
+An inactive coordinate can be skipped. Its slice would be the whole
+pair and proportionality is impossible by inversion and $P(\mathbf1)\ne0$.
+These are the steps of \cite[Algorithm~1 and Remark~2]{Ito}
+specialized to the minimal length. The equality
+$M(P',Q')=M(P,Q)D(\bar u)A(a_j^{-1})$ proves soundness by reversal
+of the recorded list. We keep the terminal test as an explicit verification.
+For this filtered family it also follows from the preceding checks.
+The inverse preserves the norm identity and $|P(\mathbf1)|=1$,
+so a constant final $P$ is a phase and forces $Q=0$.
+
+\begin{lemma}[Exposed coefficients]\label{lem:vertices}
+Any word can be written
+\begin{equation}\label{eq:blocks}
+ D(u_0) A(a^{v_1}) D(u_1)\cdots A(a^{v_b})D(u_b)
+\end{equation}
+with $v_i\in\Z^m\setminus\{0\}$ and $u_i^2\notin\{1,-1\}$ for
+$1\le i<b$. For $b>0$,
+\[
+ \Newt(P)=\Newt(Q)=\sum_{i=1}^b[-v_i,v_i],
+ \qquad d_j=\sum_{i=1}^b |v_{i,j}| .
+\]
+Here $\Newt$ is the convex hull of the exponent support and the sum
+is Minkowski addition. At a vertex $k$ exposed by a linear functional
+$\ell$ nonzero on each $v_i$, set $\sigma_i=\operatorname{sgn}\ell(v_i)$.
+Then
+\begin{equation}\label{eq:lead}
+ k=\sum_i\sigma_i v_i,\qquad
+ P_k=\frac{u_0u_b}{2}\prod_{i=1}^{b-1}
+       \frac{u_i+\sigma_i\sigma_{i+1}\bar u_i}{2},\qquad
+ Q_k=\sigma_b\bar u_b^{\,2} P_k .
+\end{equation}
+In particular the ratio of any two vertex coefficients of $P$
+belongs to $\R\cup\ii\R$.
+\end{lemma}
+\begin{proof}
+The identities $A(z)A(w)=A(zw)$ and
+$D(u)A(w)=A(w^\delta)D(u)$ for $\delta=u^2=\pm1$ merge the
+two adjacent vectors at any exceptional interior phase, replacing
+$v,w$ by $v+\delta w$. Remove zero vectors and combine adjacent
+diagonal factors. Each merge reduces the number of blocks.
+
+Write $E_\sigma=(1,\sigma)^{\mathsf T}(1,\sigma)/2$. Since
+$A(a^v)=a^v E_++a^{-v}E_-$, every exponent is in the indicated
+sum of segments. The indicated signs uniquely maximize $\ell$
+among all paths in the product expansion. Multiplying their
+rank-one matrices gives \eqref{eq:lead}. No interior factor vanishes,
+and each is real or purely imaginary. Every vertex of the sum of
+segments can be exposed by such an $\ell$ by a small perturbation.
+Thus all vertices survive, even if many nonextreme terms cancel.
+Taking coordinate maxima proves the degree formula.
+\end{proof}
+
+\begin{proposition}[Length and the greedy choice]\label{prop:greedy}
+A realizable pair has a word of length $D$.
+Every index passing \eqref{eq:face} at positive degree can be used
+last in such a word, with either choice of the square root.
+\end{proposition}
+\begin{proof}
+The case $b=0$ gives a diagonal phase. Otherwise expand a vector
+$v$ into $\|v\|_1$ signed coordinate steps in any order, implementing
+$A(z^{-1})=D(\ii)A(z)D(-\ii)$. Combining diagonal factors gives a
+word of length $\sum_i\|v_i\|_1=D$ by Lemma~\ref{lem:vertices}.
+The initial degree bound rules out shorter words.
+
+If $v_{b,j}\ne0$, every path on the $j$th upper face uses last sign
+$\sigma_b=\operatorname{sgn} v_{b,j}$. The last rank-one factor
+gives \eqref{eq:face} with $r=\sigma_b u_b^2$ term by term.
+There is at least one such coordinate. If $v_{b,j}=0$, perturb the
+$j$th coordinate functional in two generic directions giving
+opposite signs on $v_b$. For small perturbations both maximizing
+vertices are on that upper face. Equation \eqref{eq:lead} gives
+opposite nonzero ratios there, ruling out \eqref{eq:face}.
+
+For a passing coordinate, negate the entire last vector if needed
+by the same diagonal conjugation, changing the final phase factor
+to $-\ii u_b$ in that case. Its square is now $r$. Put a positive
+$j$ step last. Changing a square root to its negative only adds a
+central minus sign, which can be moved to the initial phase.
+Peeling therefore leaves a word of length $D-1$. The degree sum
+of the prefix is at least $D-1$, since appending this signal
+increases each coordinate bound by at most the corresponding unit
+step, and the prefix entries have equal coordinate degrees by the
+lemma (or the prefix is constant). This proves the required equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every realization passes the first tests. Section~\ref{sec:ambiguity}
+puts its partner on the list up to a phase, and
+Proposition~\ref{prop:greedy} proves that the greedy test succeeds
+on this representative. Conversely a successful reduction gives
+the desired word by \eqref{eq:peel}, and Lemma~\ref{lem:gauge}
+restores any chosen phase. For every $j$,
+\[
+                       A(a_j)D(\ii)A(a_j)D(-\ii)=I .
+\]
+Append $(n-D)/2$ such pairs. This works also at $D=0$.
+The size bound is Proposition~\ref{prop:bound}. The finite
+arithmetic procedures are detailed in Section~\ref{sec:cost}.
+\end{proof}
+
+A useful consistency check is transposition of the entire word.
+Every elementary matrix is symmetric, so reversing the word fixes
+$P$ and sends $Q$ to $-Q^\star=\overline Q$. Thus conjugate
+allocations succeed or fail together.
+
+\section{Examples and a first-entry obstruction}\label{sec:examples}
+
+\begin{example}[One response, two orders]\label{ex:two}
+Let $m=2$, $a_1=a$, $a_2=b$, and take
+\[
+ P=\tfrac3{10}(ab+a^{-1}b^{-1})+
+       \tfrac{2\ii}{5}(ab^{-1}+a^{-1}b).
+\]
+The two complements, up to phase, are
+\[
+ Q_\pm=\tfrac3{10}(ab-a^{-1}b^{-1})
+         \ \pm\ \tfrac{2\ii}{5}(ab^{-1}-a^{-1}b).
+\]
+Indeed $A(a)D((3+4\ii)/5)A(b)$ gives $Q_-$ and transposition
+gives $Q_+$. These are inequivalent and exhaust the bound at $D=2$.
+In squared variables $x=a^2,y=b^2$ the two monic primes are
+$xy-1\pm(4\ii/3)(x-y)$, with $l=9/100$.
+Each is irreducible since its two coefficients as a linear polynomial
+in $x$ are coprime in $\C[y]$.
+\end{example}
+
+\begin{proposition}[Exponentially many passing representatives]\label{prop:sharp}
+For $N=2r+1$ and $P=c(a_1)^N$ the list contains exactly $2^r$
+phase classes and every one passes.
+\end{proposition}
+\begin{proof}
+Write $X=c(a_1)$, $S=s(a_1)$, $\zeta=e^{2\pi\ii/N}$.
+Choose independently $\epsilon_j=\pm1$ for $1\le j\le r$. Put
+\[
+              Q_\epsilon=S\prod_{j=1}^r (X^2-\zeta^{\epsilon_j j}).
+\]
+Since $-S^2=1-X^2$ and conjugation supplies precisely the missing
+roots of unity, $Q_\epsilon Q_\epsilon^\star=1-X^{2N}$.
+The degree, inversion and parity conditions hold. For a single active
+variable these conditions and the norm identity suffice
+\cite[Section~3.2]{Ito}. To see this directly, at positive degree
+the two scalar leading coefficients have equal nonzero modulus
+by the highest coefficient in the norm identity. Hence
+\eqref{eq:face} holds. Formula \eqref{eq:peel} kills both outer
+terms by inversion, decreases the degree by one by parity and
+invertibility, and preserves the symmetries with parity switched.
+At degree zero the odd entry vanishes. The products above are distinct
+up to phase by their different root sets and common leading coefficient
+as polynomials in $X^2$ after division by $S$. Proposition~\ref{prop:bound}
+gives the reverse inequality.
+\end{proof}
+
+This growth is possible with several active variables too.
+Replacing $a_1$ by $a_1\cdots a_m$ gives $2^r$ different classes
+at $D=m(2r+1)$, since $A(a_1\cdots a_m)=\prod_j A(a_j)$.
+The lower bound concerns listing all classes. It does not give a
+lower bound of the same order for a decision or a single witness.
+
+\subsection*{A norm-completable response with no word}
+N\'emeth, K\"ov\'er, Kulcs\'ar, Mikl\'osi and Gily\'en
+\cite[Theorem~4.2]{Nemeth} give an explicit pair of bidegree $(2,2)$.
+Ito et al.\ \cite[Section~4]{Ito} exclude that pair at every length.
+We ask whether changing its partner can help.
+
+Let $x=a^2$, $y=b^2$, $K=25\sqrt{37\cdot493}$. Define
+$P=a^{-2}b^{-2}p(x,y)/K$ and $Q=a^{-2}b^{-2}h(x,y)/K$.
+The matrices below have entry $[x^i y^j]$ in row $i$, column $j$,
+starting from zero. These are the polynomials of
+\cite[Eqs.~(11)--(12)]{Nemeth} in a common scaling.
+\begin{equation}\label{eq:bad}
+\begin{aligned}
+ (p_{ij})&=\begin{pmatrix}
+ 222&724-496\ii&684+336\ii\\
+ -732-48\ii&1384-719\ii&-732-48\ii\\
+ 684+336\ii&724-496\ii&222
+ \end{pmatrix},\\[3pt]
+ (h_{ij})&=\begin{pmatrix}
+ -222&-724+836\ii&336+684\ii\\
+ 732+396\ii&0&-732-396\ii\\
+ -336-684\ii&724-836\ii&222
+ \end{pmatrix}.
+\end{aligned}
+\end{equation}
+
+\begin{proposition}\label{prop:bad}
+This $P$ satisfies all the initial tests at $n=4$ and has exactly
+two norm-completing phase classes satisfying the required symmetries.
+It is the first entry of no word, even with extra variables or steps.
+\end{proposition}
+\begin{proof}
+The coefficient symmetries are visible in \eqref{eq:bad}.
+Multiplication gives
+\[
+         p\overline p-h\overline h=11\,400\,625\,x^2y^2=K^2x^2y^2 .
+\]
+Indeed for $0\le i,j\le4$, with out-of-range entries zero, the
+coefficient on the left is
+\[
+ \sum_{u,v=0}^2(p_{uv}\overline{p_{i-u,j-v}}-
+ h_{uv}\overline{h_{i-u,j-v}})
+ = K^2\,\mathbf1_{\{(i,j)=(2,2)\}} .
+\]
+Thus the norm test passes. But the two vertex coefficients
+$P_{2,-2}$ and $P_{2,2}$ have ratio $(684+336\ii)/222$.
+Lemma~\ref{lem:vertices} excludes every word with this $P$.
+
+Here is an independent factor check. Put
+$A_0=366+198\ii$, $B_0=168+342\ii$, $C_0=362-418\ii$.
+As a quadratic in $x$,
+\[
+ h/2=(111y^2+C_0y-B_0)x^2+A_0(1-y^2)x+B_0y^2-C_0y-111 .
+\]
+It is primitive since the leading coefficient is nonzero at $y=\pm1$.
+Its discriminant is $b_0(y^4+1)+b_1(y^3+y)+b_2 y^2$, where
+\[
+ \begin{aligned}
+ b_0&=20160-6912\ii,\qquad b_1=-654360-399912\ii,\\
+ b_2&=-669900-1040752\ii .
+ \end{aligned}
+\]
+A square in $\C(y)$ would be a polynomial square. A quadratic square
+root would be reciprocal or anti-reciprocal, by reversing and
+squaring. The latter forces $b_1=0$, the former
+$4b_0(b_2-2b_0)-b_1^2=0$. The last expression equals
+$-353922048000-586548144000\ii$. Hence $h$ is absolutely irreducible.
+It is not associated to $\overline h$, as seen at $(2,2)$ and $(2,0)$.
+These are the two possible factors up to scale and both have the
+required reversal sign. For either choice $h$ or $\overline h$,
+the $(2,2)$ corner fixes the ratio in \eqref{eq:face} to one.
+The $(2,0)$ and $(0,2)$ coefficients disagree with those of $p$,
+so neither face works. Unused variables cannot help by
+Lemma~\ref{lem:width} and Proposition~\ref{prop:greedy}.
+\end{proof}
+
+\section{Termination, certificates and cost}\label{sec:cost}
+
+\subsection*{Exact input and absolute factorization}
+Use algebraic numbers specified by integer polynomials with isolating
+data. Equality, conjugation, real comparison, arithmetic, and extraction
+of square roots and all univariate roots are effective in $\K$.
+For example one can make a polynomial monic and take its product
+over all embeddings of the number field of its coefficients into
+$\C$. This gives a nonzero rational polynomial. Isolate its roots
+and retain those satisfying the original equation in the specified
+embedding, with multiplicities determined by derivatives.
+Equivalently, for a finite procedure one can take the product over
+independent choices of conjugates of every nonleading coefficient.
+The product is rational by symmetry. Standard exact representations
+and their costs are discussed in \cite{Johansson}.
+
+We include an elementary factorization bound requiring no multivariate
+factorization oracle. Write $B=\prod_j(2d_j+1)$. Omit inactive
+coordinates. Send $y_j$ to $t^{b_j}$ with
+$b_j=\prod_{i<j}(2d_i+1)$. This substitution is injective on the
+coefficient box of multidegree $2d$, with image of degree at most
+$B-1$. Every divisor of $F$ lies in this box, by additivity of
+coordinate degrees. Normalize the substituted polynomial to be monic
+and split it into linear factors. For every submultiset of roots,
+decode the monic product and its complementary product by mixed-radix
+digits. Retain the split only if the decoded factors multiply to
+$F$ up to the recorded scalar in the original ring. In particular,
+carries cannot give false positives. Every split is found up to
+scalars, since its two factors can be normalized by their univariate
+leading coefficients. Recurse on any proper split using the corresponding
+root submultisets. Nonconstant factors cannot map to constants.
+If no proper split exists, the factor is absolutely irreducible.
+
+This also proves directly that factoring over $\K$ suffices for
+the criterion over $\C$. Every complex divisor up to a scalar decodes
+from a product of algebraic roots. Thus a solution with arbitrary
+complex coefficients implies an algebraic representative. All
+operations in \eqref{eq:face} and \eqref{eq:peel}, including the
+choices of phase factors, stay in $\K$. No angle itself has to
+be algebraic.
+
+\subsection*{A cost bound}
+Suppose $t_0$ terms of $P$ are supplied, and let $H$ be the number
+of assignments surviving \eqref{eq:alloc}, before checking the sign.
+Write $T_{\rm abs}$ for the full cost of absolutely factoring $F$,
+including normalizing and collecting multiplicities. Apart from
+$T_{\rm abs}$, a conservative bound on coefficient operations and
+index work in the nonconstant case is
+\begin{equation}\label{eq:cost}
+ O\!\left(m(t_0+1)^2+
+       m(D+1)^2 B^2 + (H+1)m\big((D+1)B^2+(n+1)B\big)\right).
+\end{equation}
+Here field operations, conjugation, equality, real sign, and one
+square root are counted as individual exact operations. The input
+and output must also be read and written. The initial tests can
+be applied before allocating dense arrays. There are at most $2D$
+prime occurrences. Pairwise identification of their images under
+$C,J$ and even naive box convolution fit the first two terms.
+One allocation uses at most $D$ prime multiplications. The pair test
+has at most $D$ stages, scanning at most $m$ slices of arrays of
+size at most $B$ per stage. An inverse step can use one extra
+exponent on each side in the selected coordinate. Successful words
+can be checked independently by starting at $D(u_0)$ and multiplying
+all four Laurent entries by the elementary gates. The core uses
+$d_j$ signals of type $j$. In the appended identities, the array
+returns to its previous value after each two signals. Thus even this
+full check uses $O((n+1)mB)$ operations per word. Constants need
+only the initial tests and linear output work for padding.
+
+For the mixed-radix procedure one may take
+\[
+ T_{\rm abs}\ \le\ T_{\rm split}
+               +O\!\left(m(D+1)2^B B^2\right),
+\]
+where $T_{\rm split}$ charges one complete univariate splitting of
+degree at most $B-1$ in the same cost model. Indeed there are at most
+$4D-1$ nodes in the splitting tree and at most $2^{B-1}$
+indexed subsets at a node. Both univariate products and the
+unspecialized check use at most quadratic work in $B$ per subset
+with sparse products or enlarged boxes. Appendix~\ref{sec:impl}
+describes a different implementation that avoids this subset search.
+
+These are arithmetic bounds. In a bit model one must charge the
+actual univariate splits, multiply the remaining operation bounds
+by a bound for the largest bit cost of a primitive on the intermediate
+representations, and charge exponent and input/output bit lengths.
+For a computable majorant in the mixed-radix version, fix a
+straight-line operation cap $N$ outside the one split. For example,
+with naive multiplication, table lookup and pairwise comparison
+one may use
+\[
+     N=10^4(m+1)^2(t_0+n+2)^4(B+1)^4(2^B+2^D).
+\]
+This allows $100(B+1)^3$ scalar operations per tested subset at
+each node, and the same per prime or pair-test stage per allocation,
+with ample room for the initial tests, orbit matching and padding.
+For each length up to $N$ enumerate straight-line programs on the
+input scalars, the constants $0,1,\ii,2$ and the computed univariate
+root list. Allow reuse of all earlier outputs, take both choices
+of a square root and omit divisions by zero. For a fixed effective
+representation the maximum bit cost $M$ of one primitive over these
+finitely many instructions is computable. The scalar computation costs at most
+$NM$ bit operations plus the full cost of producing the root list. This deliberately coarse bound
+makes no polynomial-time assertion. Both $B$ and the output list
+can be exponential, even apart from field extensions.
+
+\subsection*{What certifies a negative answer}
+A failed initial test is directly checkable. Otherwise give the
+factorization with multiplicities and evidence of absolute
+irreducibility for each factor. The verifier can reconstruct
+\eqref{eq:alloc}, check reversal and replay \eqref{eq:face}--\eqref{eq:peel}
+on every surviving representative. Failure of just one allocated
+partner is insufficient. Prime certificates and the complete
+negative example in Proposition~\ref{prop:bad} avoid any appeal to
+floating-point optimization.
+
+\appendix
+\section{Linear algebra for the factorization and its check}\label{sec:impl}
+
+We describe the two exact calculations used for the examples. They
+are variants of the logarithmic derivative method for polynomial
+factorization and irreducibility, as in the work of Ruppert and
+Gao discussed in \cite{Gao}. We give the details so that a
+factorization routine working only over the input field cannot
+silently weaken the result. All vector spaces below are over $\K$.
+
+\subsection*{A monic coordinate and the squarefree part}
+Given a nonconstant polynomial of total degree $r$, make the shear
+$y_1=t$, $y_j=z_j+u_jt$ for $j>1$. The coefficient of $t^r$ is the
+highest homogeneous part evaluated at $(1,u)$. It is a nonzero
+polynomial in $u$, hence nonzero somewhere in $\{0,\ldots,r\}^{m-1}$
+by successive univariate interpolation. Divide by that coefficient
+to get a monic $f$ in $t$. Every monic factor has $t$-degree equal
+to total degree, by additivity of both degrees. In particular every
+prime depends on $t$.
+
+For a polynomial $g$, the least-total-degree nonzero $b$ with
+$f\mid bg$ is, up to a scalar, $f/\gcd(f,g)$. It can be found as
+the first dependence of the columns $Mg\bmod f$ for monomials $M$
+in increasing total degree. Remainders use monic division in $t$.
+Indeed all solutions are multiples of this one, so at minimal degree
+the solution space is one-dimensional. For $g=f_t=\partial_t f$
+this gives the squarefree part since the characteristic is zero.
+Use that part as $f$ in the next step and reset $r=\deg f$.
+
+\subsection*{Residues separating the absolute components}
+For polynomials $g$ of total degree less than $r$ solve the linear
+congruences, one per remaining coordinate $z_j$,
+\begin{equation}\label{eq:residue}
+ f_t(f_t g_j-f_j g_t)-g(f_t f_{tj}-f_j f_{tt})=0 \pmod f .
+\end{equation}
+Subscripts here denote partial derivatives. For each monic absolute
+prime $h\mid f$, the image of $g/f_t$ in the function field of
+$h=0$ is defined since $h\nmid f_t$. Equation \eqref{eq:residue}
+says exactly that all derivations
+$\partial_j-(f_j/f_t)\partial_t$ annihilate this image.
+They extend the coordinate derivations of $\K(z)$, since
+$f_j/f_t=h_j/h_t$ on that component. Their common constants are
+$\K$. Indeed, differentiating the monic minimal polynomial of a
+common constant over $\K(z)$ gives relations of smaller degree.
+Their coefficients must vanish, so each coefficient of the minimal
+polynomial is a rational function with all partial derivatives zero.
+In characteristic zero these coefficients lie in $\K$, which is
+algebraically closed.
+
+Consequently the solution space is isomorphic to one copy of $\K$
+per prime. The map to the tuple of constant values is injective
+since a numerator vanishing on all components is divisible by $f$.
+It is surjective since $(f/h)h_t$ gives the coordinate vector at $h$.
+Thus dimension one certifies irreducibility. Otherwise, for dimension
+$k>1$ take a solution $g$ outside the span of $f_t$. Among the columns
+\[
+                   g^i f_t^{k-i}\bmod f,\qquad i=0,\ldots,k,
+\]
+the first dependence gives the least-degree monic polynomial
+vanishing on all distinct component values. To see this, divide by
+$f_t^k$ on each component and use squarefreeness for the converse.
+The polynomial is squarefree and has at least two roots. Split it
+over $\K$. For each root $\lambda$, $\gcd(f,g-\lambda f_t)$
+is exactly the product of the corresponding primes. Use the
+preceding dependence calculation for the complementary divisor,
+then divide and recurse. Each child has strictly smaller degree.
+Undo the shear and obtain multiplicities by repeated exact division
+of the original input. Check the reconstructed product. In one active
+variable direct univariate splitting suffices.
+
+For example, let $r_0$ be the initial total degree and
+$V=\binom{m+(r_0+1)^2}{m}$. All remainders and products in these
+linear systems have total degree at most $(r_0+1)^2$. There are at
+most $mV$ rows and $V$ columns per system. Monic long division
+never increases total degree and takes at most $V$ term eliminations.
+With naive dense operations, an ample bound for this implementation is
+\[
+ O\!\left((m+1)^3(r_0+1)^3 V^4
+        +(m+1)(r_0+1)^m V\right)
+\]
+plus at most $2r_0-1$ univariate splits of degrees at most $r_0$.
+Indeed there are at most $2r_0-1$ nodes, with a constant number of
+systems per node and one more per edge. This estimate also covers
+forming the columns, finding the shear, and undoing it.
+
+\subsection*{An independent test of each proposed prime}
+For a factor $h$ of degree $s$ form the space of polynomial vectors
+$G$ with $\deg G_i<s$ satisfying
+\[
+     h(\partial_jG_i-\partial_iG_j)=G_i\partial_jh-G_j\partial_i h .
+\]
+This says that $\sum_i (G_i/h)\,dy_i$ is closed. Nullity one
+suffices to certify absolute irreducibility. Distinct prime factors
+would give independent vectors $(h/p)\nabla p$, as is seen by
+dividing out the common repeated part and reducing modulo each
+prime. A pure power $h=c p^e$, $e>1$, would give the two independent
+vectors $\nabla h$ and $\nabla p$.
+
+For completeness an irreducible $h$ does give nullity one.
+Make the same linear change of variables, transforming the one-form
+with it. In coordinates $(t,z)$ closedness first gives
+$G_j h_t=G_t h_j\bmod h$, where $G_t$ now denotes the component
+of $G$ in the $t$ direction. On a smooth local chart with $h_t\ne0$
+use $(h,z)$ as coordinates. The form is
+\[
+ \frac{G_t}{h_t}\frac{dh}{h}
+  +\sum_j \frac{G_j h_t-G_t h_j}{h h_t}\,dz_j .
+\]
+The second term is regular there by the divisibility just proved.
+Closedness forces the tangential derivatives of $G_t/h_t$ to vanish
+on $h=0$, by taking the coefficient of the simple pole. The same
+constant-field argument as above shows that the residue is a scalar
+$\lambda$. Thus $G-\lambda\nabla h$ vanishes modulo $h$, and the
+degree bound forces equality to zero. These computations can equally
+be performed in the localization where $h_t$ is invertible.
+
+\section{A second finite search}\label{sec:formal}
+
+Here is the variant used for formal verification. It trades the
+vertex geometry and the efficient specified-pair test for a larger
+finite search. The two reductions can be checked independently.
+
+\subsection*{All count vectors}
+Try every vector $b$ of nonnegative counts with $\sum b_j=n$.
+For a word using these counts the row has the form
+$a^{-b}(p_b(a^2),q_b(a^2))$. A signal of type $j$ increments the count
+and multiplies the ordinary row on the right by
+\[
+ \frac12\begin{pmatrix}y_j+1&y_j-1\\y_j-1&y_j+1\end{pmatrix} D(u).
+\]
+The difference $p_b\bar p_b-q_b\bar q_b$ starts at $1$ and is
+multiplied by $y_j$ at each step, so it equals $y^b$. This uses no
+assumption on cancellations. Compute $p_b$ by sending a term of $P$
+at exponent $k$ to exponent $(k+b)/2$ whenever the latter is integral
+and nonnegative. One may discard a count vector if some term fails
+this test. Equivalently use any extension of the inverse exponent map
+to the other terms and insist that the final circuit has entry $P$.
+
+For $F_b=p_b\bar p_b-y^b\ne0$ try every submultiset product $g$ of
+its irreducible factors, with any fixed normalization of associates.
+A possible $q_b$ is $\alpha g$. For any $k$ with $[y^k]F_b\ne0$,
+\[
+               |\alpha|^2=\frac{[y^k]F_b}{[y^k](g\bar g)} .
+\]
+Check the denominator, positivity and the full identity. If $F_b=0$,
+take only $q_b=0$. This produces a finite cover up to phase even
+without computing coordinate widths. For each retained $q_b$ set
+$Q(a)=a^{-b}q_b(a^2)$ and test the actual Laurent pair $(P,Q)$ at length $n$. Allowing extra
+count vectors cannot cause false acceptance.
+
+\subsection*{Branching on a coefficient}
+At remaining length $t>0$ try the same pair at $t-2$ if $t\ge2$.
+Also try \eqref{eq:peel} at every coordinate and every unit $u$
+satisfying
+\[
+          u^2=\pm P_k/Q_k\qquad(k\in\supp Q)
+\]
+for at least one coefficient. Recurse at $t-1$, retaining the word
+whenever the shorter search succeeds. At zero use the diagonal test.
+Soundness follows from the inverse identities. For completeness,
+reduce a realizing word by the merges in Lemma~\ref{lem:vertices}.
+If expanding the reduced blocks costs fewer than $t$ steps,
+the loss is even by parity, so the first branch works by padding. Otherwise a nonzero last block remains. The lexicographically
+largest exponent is obtained by choosing the larger of $v_i,-v_i$
+in each block. The same rank-one calculation gives
+$P_k/Q_k=\pm u_b^2$. Expanding the final signed step, possibly with
+the diagonal conjugation implementing its inverse, yields a last
+phase from the trial set. The search therefore finds a word.
+All branching sets are finite and every call lowers $t$.
+
+The Lean~4 formalization calls this finite search
+\texttt{MQSP.recover}. For every $m\ge2$, $n\ge0$ and Laurent $P$,
+\texttt{MQSP.real\_synthesis} proves that the set is nonempty exactly
+when a word with real angles has upper-left entry $P$.
+The theorem \texttt{MQSP.recovered\_matrix} identifies the full
+matrix, including the sign and involution in the lower row.
+The theorem \texttt{MQSP.recover\_all\_classes} gives coverage up
+to phase. The proof uses noncomputable operations on $\C$ and has
+no pair-test hypothesis. The executable program uses the smaller
+lists and greedy test of the main text. Its implementation on
+algebraic inputs, the sharper count, the examples and the cost
+estimates are outside the formal proof.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bendory}
+T.~Bendory, R.~Beinert and Y.~C. Eldar,
+\emph{Fourier phase retrieval: uniqueness and algorithms},
+\arx{1705.09590v3} (2017), Theorem~3.21.
+
+\bibitem{Gao}
+S.~Gao, \emph{Factoring multivariate polynomials via partial
+differential equations}, Math. Comp. \textbf{72} (2003), 801--822.
+\doi{10.1090/S0025-5718-02-01428-X}.
+
+\bibitem{Grohs}
+P.~Grohs, S.~Koppensteiner and M.~Rathmair,
+\emph{Phase retrieval: uniqueness and stability},
+\arx{1901.07911v2} (2020), Theorem~3.7.
+
+\bibitem{Hayes}
+M.~H. Hayes,
+\emph{The reconstruction of a multidimensional sequence from the
+phase or magnitude of its Fourier transform},
+IEEE Trans. Acoust. Speech Signal Process. \textbf{30} (1982), 140--154.
+
+\bibitem{Ito}
+Y.~Ito, H.~Mori, K.~Sakamoto and K.~Fujii,
+\emph{Polynomial time constructive decision algorithm for multivariable
+quantum signal processing}, Quantum \textbf{10} (2026), 2102.
+\doi{10.22331/q-2026-05-12-2102}. \arx{2410.02332v3}.
+
+\bibitem{Jing}
+M.~Jing, X.~Wang, Z.~Yu and L.~Zhang,
+\emph{Multivariate quantum signal processing with optimal query
+complexity}, \arx{2610.03393v1} (2026).
+
+\bibitem{Johansson}
+F.~Johansson, \emph{Calcium: computing in exact real and complex
+fields}, \arx{2011.01728} (2020).
+
+\bibitem{Laneve}
+L.~Laneve, \emph{An adversary bound for quantum signal processing},
+Quantum \textbf{10} (2026), 2025. \arx{2506.20484v2}.
+
+\bibitem{Wolf}
+L.~Laneve and S.~Wolf, \emph{On multivariate polynomials achievable
+with quantum signal processing}, Quantum \textbf{9} (2025), 1641.
+\arx{2407.20823v2}.
+
+\bibitem{Low}
+G.~H. Low, \emph{Multivariate quantum signal processing},
+\arx{2610.01125v1} (2026).
+
+\bibitem{Mori}
+H.~Mori, K.~Mizuta and K.~Fujii, \emph{Comment on
+\textquotedblleft Multivariable quantum signal processing (M-QSP):
+prophecies of the two-headed oracle\textquotedblright},
+Quantum \textbf{8} (2024), 1512. \doi{10.22331/q-2024-10-29-1512}.
+
+\bibitem{Nemeth}
+B.~N\'emeth, B.~K\"ov\'er, B.~Kulcs\'ar, R.~B. Mikl\'osi and A.~Gily\'en,
+\emph{On variants of multivariate quantum signal processing and
+their characterizations}, \arx{2312.09072v1} (2023).
+
+\bibitem{A48}
+Open Quantum Problems,
+\href{https://open-quantum-problems.vercel.app/p/A48}{\emph{A48.
+Polynomials achievable by multivariable QSP}}, accessed 20 December 2026.
+
+\bibitem{Qian}
+Q.~Qian,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4138}
+{\emph{Which single Laurent polynomials admit a complementary entry in
+single-qubit multivariable QSP?}}
+Physics Commons, issue 4138, 20 December 2026.
+
+\bibitem{RC}
+Z.~M. Rossi and I.~L. Chuang,
+\emph{Multivariable quantum signal processing (M-QSP): prophecies
+of the two-headed oracle}, Quantum \textbf{6} (2022), 811.
+\doi{10.22331/q-2022-09-20-811}.
+
+\bibitem{Shen}
+Z.~Shen, Y.~Wu, X.~Yuan, X.-M. Zhang and Y.~Zhang,
+\emph{Quantum algorithms for multivariable polynomial transformations:
+from efficient synthesis to quantum channel transformations},
+\arx{2610.08714v1} (2026).
+\end{thebibliography}
+
+\end{document}

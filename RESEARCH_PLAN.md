@@ -29,6 +29,14 @@ The listed result folders are defaults for new work. Existing folders containing
 | [P15](#p15) | Bell Threshold — two-qubit Werner locality at 69.2% | [`problems/werner-projective`](problems/werner-projective/README.md) |
 | [P17](#p17) | Exact two-copy value of the quantum cloning game | [`problems/two-copy-cloning`](problems/two-copy-cloning/README.md) |
 
+<a id="mqsp"></a>
+
+## A48 · Single-entry synthesis in multivariable QSP
+
+**Additional question, 20 December 2026.** [Qingyun Qian’s exact formulation](https://github.com/OpenRSI-Foundation/physics-commons/issues/4138) asks which Laurent polynomials $P$ occur at a prescribed length in the single-qubit model of [Ito et al., §5](https://arxiv.org/abs/2410.02332). The input omits the other entry.
+
+The [preprint](problems/multivariable-qsp/paper/projection.pdf) resolves this question by absolute factorization and finitely many specified-pair tests. It gives exact recovery for algebraic inputs and an obstruction that excludes all partners of one norm-completable polynomial. The [Lean proof](problems/multivariable-qsp/lean/README.md) establishes the single-entry equivalence by an independent finite search. The [solver and verifier](problems/multivariable-qsp/checks/README.md) implement the smaller list and replay its certificates. The separate request in [A48](https://open-quantum-problems.vercel.app/p/A48) for a nonalgorithmic description of all pairs remains open here. [Statement comparison and credits](problems/multivariable-qsp/PRIOR.md).
+
 ## External proof review
 
 | ID | Research target | Scope of the external claim |

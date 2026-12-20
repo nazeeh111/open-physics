@@ -2,6 +2,10 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+The [single-entry QSP preprint](problems/multivariable-qsp/paper/projection.pdf) determines exactly which Laurent polynomials occur as the upper-left entry of a single-qubit multivariable circuit at a prescribed length. For algebraic coefficients it recovers all possible complements up to phase and gives a circuit for each, or certifies impossibility. The first entry of a known bivariate pair fails for every partner at every length.
+
+[A48 · Single-entry question](RESEARCH_PLAN.md#mqsp) · [Criterion and contributions](problems/multivariable-qsp/README.md) · [Exact solver and certificates](problems/multivariable-qsp/checks/README.md) · [Lean 4 proof](problems/multivariable-qsp/lean/README.md) · [LaTeX and ancillary files](problems/multivariable-qsp/paper/arxiv/projection.tar.gz) · [Prior work](problems/multivariable-qsp/PRIOR.md)
+
 The [quantum charging preprint](problems/battery-locality/paper/locality.pdf) proves $F(k)=\Theta(\sqrt{k})$ for battery terms on at most $k$ sites. The upper bound allows arbitrary finite auxiliaries and uses the operator norm of the whole charger. A variation on Mathew’s complete graph attains $\sqrt{k+1}$ for every $k\ge2$. The optimal constant remains open.
 
 [P3 · Statement](RESEARCH_PLAN.md#p3) · [Proof and checks](problems/battery-locality/README.md) · [Lean 4 proof](problems/battery-locality/lean/README.md) · [LaTeX source](problems/battery-locality/paper/arxiv/locality.tar.gz) · [Prior work](problems/battery-locality/PRIOR.md)
@@ -96,6 +100,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
+- `problems/multivariable-qsp/` holds the single-entry synthesis theorem, Lean proof and executable certificates.
 - `problems/battery-locality/` holds the square-root commutator theorem and its verification material.
 - `problems/werner-projective/` holds the spherical model, finite witnesses and exact checks for the Werner visibility bounds.
 - `problems/seven-qubit-qutrit/` holds the necessary conditions, sharp deletion theorem, exact certificates and formal proofs.
