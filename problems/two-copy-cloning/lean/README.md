@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 444 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 466 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -207,3 +207,9 @@ For the other cases Lean checks the abstract projection sum and cancellation wit
 [Spectral](Cloning/Spectral.lean) verifies the scalar contact conditions, the two-dimensional reduction given its moments, bounds for the two singular-vector coordinates and the resulting lower bound on a spectral weight. It proves the geometric estimate for arbitrary degree from bounds on the cosine coefficients. It also checks the cost of moving the threshold and the scalar error used for the upper approximation. The consumer combines the interpolation and threshold estimates at degree $m+9$.
 
 The finite-dimensional construction, the singular-value branches, cosine orthogonality, polynomial degree, perturbation argument and the application of the binary record result are in the [paper](../paper/spectral.pdf). The [exact tests](../checks/spectral.py) check the flag calculations and a range of quadrature sizes.
+
+## Two assigned directions
+
+[Directions](Cloning/Directions.lean) proves the projected sum of squares from a common second moment, the four character identities used in the change of basis, and the column averaging identity for an arbitrary real inner product space. The latter proof shifts the column index before summing the cross terms. It also verifies the interpolation weights, the scalar consequence of deleting the contact coordinates, the uniform parameter choice, and the equality value given the norm and overlap data. The consumer uses the four signs in the abstract projection bound and combines the cubic substitution and label mass bound.
+
+The [written proof](../paper/directions.pdf) makes the reduction to these identities, builds the eight forms and classifies equality. The numerical matrices, their kernels and all 498 pivots are checked separately by [exact arithmetic](../checks/directions.py) and [a reconstruction](../checks/directions_cross.py).

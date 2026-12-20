@@ -291,6 +291,12 @@ The proof of [the two one-sided cases](paper/addresses.pdf) uses extra quadratic
 
 For case B the left ranges of the two records stay orthogonal when projected onto $\operatorname{span}(b,d)$. In the general binary case take the two rank-one projections onto $(a+b)/\sqrt{2}$ and $(a-b)/\sqrt{2}$. Their projected ranges coincide. This is the obstruction to applying the same argument to an arbitrary two-label test against four labels. The four-label case D permits additional records only in the stated directions.
 
+## Keeping two address directions fixed
+
+For a record list $X_i$, the four projections in [Peng’s formulation](https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1#file-note07-md) give orthogonal ranges. Projecting all the records onto a common plane need not preserve this property. If the omitted address directions $e_0,e_1$ occur only at their matching labels, the missing terms $X_i^\top [e_k] X_j$ vanish for $i\ne j$ and $k=0,1$. This lets us apply the projected sum of squares in [the two-direction theorem](paper/directions.pdf). In general, already two orthogonal vectors $(e_0+e_2)/\sqrt2$ and $(e_0-e_2)/\sqrt2$ have nonorthogonal images in the remaining plane.
+
+The finite comparison permits a different distribution among the four shifts at each label, with the sum of the second moments held fixed. The [exact test](checks/directions.py) applies on $19/50\le t\le39/100$. Searching the same quadratic model with just one assigned direction left a negative numerical minimum. That calculation supplies neither a counterexample nor an upper bound for the one-direction problem.
+
 ## Majorizing the inverse on its spectrum
 
 A fixed degree fails even after optimizing the polynomial for each pair of spectral bases of binary records. At equality the choice of bases inside a repeated eigenspace can move the spectrum while leaving the records fixed. Simply prescribing a choice of bases at degeneracies cannot repair the comparison. Perturbation to simple positive spectra preserves the lower bound. [Theorem 1.1](paper/spectral.pdf) gives matching rates in the degree for this particular scalar test. The exact inverse and arguments retaining additional terms remain available.

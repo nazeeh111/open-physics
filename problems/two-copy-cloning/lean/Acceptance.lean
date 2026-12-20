@@ -741,3 +741,57 @@ end
 #print axioms Cloning.Spectral.node_charge
 #print axioms Cloning.Spectral.threshold_gap
 #print axioms Cloning.Spectral.majorizing_error
+
+section
+open Cloning.Directions
+open Cloning.PrivateLabel
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+example (x y : Slot → Slot → E) (L : Slot → ℝ)
+    (ho : ∀ j k, j ≠ k → ∑ l, ⟪x l j,y l k⟫ = 0) :
+    (∑ h, ∑ l, L (mix h l) * ⟪walsh x h l,walsh y h l⟫) =
+      (∑ h, ∑ l, ((∑ i, L i)/4) * ⟪walsh x h l,walsh y h l⟫) :=
+  walsh_mean x y L ho
+
+example {K D : Type*} [Fintype K] [Fintype D]
+    (P : Partition Slot E) (w : Slot → K → D → ℝ)
+    (s : Slot → K → Slot) (y : Slot → D → E) (G : D → D → ℝ) (x : Slot → K → E)
+    (mom : ∀ i a b, ∑ k, w i k a * w i k b = G a b)
+    (ho : ∀ i k j r, j ≠ r →
+      ⟪P.op i (combine (w i k) (y j)),P.op i (combine (w i k) (y r))⟫ = 0)
+    (hx : ∀ i k, P.op i (x i k) = x i k) :
+    0 ≤ (∑ i, ∑ k, (‖x i k‖^2-2*⟪x i k,translated (character (s i k)) (w i k) y⟫))
+      + ∑ j, pairForm G (y j) (y j) :=
+  common_bound P w (fun i k => character (s i k)) y G x mom
+    (fun i k => character_sq (s i k)) ho hx
+
+example {s m R Q : ℝ} (hs : Cloning.Root s) (hm : 0 ≤ m) (hr : 0 ≤ R)
+    (h : m/10^6/2 ≤ 2/s*(Q-R)) : m/10^6 ≤ Q := by
+  obtain ⟨hl,hu,_⟩ := uniform_parameters hs
+  exact lift_gap (by linarith) hu hm hr h
+
+end
+
+#print axioms Cloning.Directions.combine_inner
+#print axioms Cloning.Directions.combine_moment
+#print axioms Cloning.Directions.map_combine
+#print axioms Cloning.Directions.signs
+#print axioms Cloning.Directions.projected_energy
+#print axioms Cloning.Directions.square_identity
+#print axioms Cloning.Directions.common_bound
+#print axioms Cloning.Directions.common_signs
+#print axioms Cloning.Directions.mix_twice
+#print axioms Cloning.Directions.character_sq
+#print axioms Cloning.Directions.character_prod
+#print axioms Cloning.Directions.walsh_reindex
+#print axioms Cloning.Directions.walsh_cost
+#print axioms Cloning.Directions.walsh_mean
+#print axioms Cloning.Directions.signed_average
+#print axioms Cloning.Directions.common_rectangle
+#print axioms Cloning.Directions.separation
+#print axioms Cloning.Directions.deletion_estimate
+#print axioms Cloning.Directions.quartic_controls
+#print axioms Cloning.Directions.lift_gap
+#print axioms Cloning.Directions.orthogonal_price
+#print axioms Cloning.Directions.uniform_parameters
