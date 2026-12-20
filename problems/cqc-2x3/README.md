@@ -32,6 +32,33 @@ Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectiv
 
 [Complementary correlations for separated qutrit eigenvalues (PDF)](paper/separation.pdf) · [TeX](paper/separation.tex) · [Source and checks](paper/arxiv/separation.tar.gz) · [Exact calculations](checks/separation/README.md) · [Lean 4](lean/Separation.md)
 
+[Complex squares and information loss in two qutrit bases (PDF)](paper/square.pdf) · [TeX](paper/square.tex) · [Source and checks](paper/arxiv/square.tar.gz) · [Integer verification](checks/square/README.md) · [Lean 4](lean/Square.md)
+
+## A test that leaves one qutrit basis free
+
+Fix the two qubit observables $Z,X$ and the qutrit basis $R$. The [information-loss test](paper/square.pdf) gives a lower bound on the gap for **every** $Q$ mutually unbiased to $R$.
+
+Let $D,E$ be the positive roots of the two unnormalized qutrit states after measuring $Z$. Form their real Hilbert–Schmidt Gram matrix $G$ and its smaller eigenvalue $\gamma$. For each $R_i$ form the Gram matrix $G_i$ of $DR_i,ER_i$. For $\gamma>0$ write $\widehat h_R=\sum_i\lambda_{\min}(G^{-1/2}G_iG^{-1/2})$. Take $(a,b)=(1,1),(5,2)$ or $(2,5)$ and $L=\sqrt{a^2+b^2+2ab/3}$. In bits,
+
+```math
+\begin{aligned}
+I(A:B)-I(X:R)-I(Z:Q)
+&\ge I(A:R)-I(X:R)-I(Z:R)\\
+&\quad+\frac{(2-\sqrt2)\gamma}{a\ln 2}
+       \max\{0,a+b-L-b\widehat h_R\}.
+\end{aligned}
+```
+
+Here $I(A:R)$ keeps the qubit unmeasured. Set the correction to zero if $\gamma=0$. One can exchange both measurement settings. The underlying sharp inequality is
+
+```math
+a\sum_i|\operatorname{Tr}Q_iT^2|+b\sum_j|\operatorname{Tr}R_jT^2|
+\le L\operatorname{Tr}(T^*T)
+\quad\text{for }\operatorname{Tr}T^2=0 .
+```
+
+Section 4.1 gives nonclassical states of ranks four and six. Equal weights leave both tests negative in either orientation. Weights $(5,2)$ certify gaps above $0.0001215$ and $0.0002143$ bits. Those lower bounds survive replacing one qutrit basis by any complement of the other. The [control](checks/square/control.py) shows why a negative test value leaves the question undecided.
+
 ## Separated qutrit eigenvalues
 
 Write $s\ge t\ge u$ for the eigenvalues of $\rho_B$. Either test suffices at any joint rank.
@@ -198,7 +225,7 @@ The results use the actual Born tables. For example, the conditional mean at an 
 
 If a positive excess exists, some state attains its positive maximum. Sections 18 and 22 show that **every such maximizer** must have rank six, all twelve table entries positive and the stated logarithmic stationarity equation. This conclusion concerns maximizers. It does not independently rule out a smaller violation at a singular state.
 
-A violation would require all four local readouts to be nonuniform. For the qutrit eigenvalues $s\ge t\ge u$, every qutrit outcome would have probability strictly between $t/10^6$ and $7/10$, and either $3s<7t$ or $t<10^6u$ would hold. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
+A violation would require all four local readouts to be nonuniform. For the qutrit eigenvalues $s\ge t\ge u$, every qutrit outcome would have probability strictly between $t/10^6$ and $7/10$, and either $3s<7t$ or $t<10^6u$ would hold. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. All the [one-basis bounds](paper/square.pdf) must be negative in both orientations. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
 
 ## Contributions and review
 
@@ -227,3 +254,5 @@ The weighted information paper combines a new criterion for Pauli weights with t
 For the spectral paper, one independent Codex session checked the metric argument and the limiting cases. It identified a correction to the proof for singular states. The final regularization preserves the qubit marginal. A second session verified the determinants and recovered all 38,304 positive coefficients by rational interpolation. It checked all eight information intervals independently by matrix inertia and a second logarithm series. The [Lean calculation](lean/Separation.md) derives the polynomial sign using integer arithmetic and proves the three-dimensional comparison under the stated angle condition.
 
 All reviews described here were internal. The papers have not been externally peer reviewed.
+
+For *Complex squares and information loss in two qutrit bases*, independent Codex reviews reconstructed the rational matrices and checked their ranks, the equality cases, the measurement loss and the limiting family. One review found that exchanging the settings already settled the first draft’s examples at equal weights. The revised states demonstrate the gain from unequal weights in both orientations. The [independent matrix check](checks/square/independent.py), [state calculations](checks/square/states.py) and [limiting checks](checks/square/limits.py) are adapted from that review. The finite positive semidefinite certificates are verified outside Lean.

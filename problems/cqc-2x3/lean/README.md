@@ -20,6 +20,8 @@ For sharp comparisons of qubit information gains, weighted Pauli inequalities an
 
 For the polynomial sign, the choice of order and the resulting quadratic form comparison, see [the spectral test](Separation.md).
 
+For the real Gram costs, complex phases, binary Holevo loss and the entropy implication with certificate and spectral hypotheses, see [Complex squares](Square.md).
+
 ## Reproduction
 
 Use Lean 4.19.0 with the checked-in manifest. It pins mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b`. In this directory, with elan available, run

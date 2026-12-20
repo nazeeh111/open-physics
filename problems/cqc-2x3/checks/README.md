@@ -20,6 +20,8 @@ For *Weighted information inequalities for qubit ensembles and complementary cor
 
 For *Complementary correlations for separated qutrit eigenvalues*, see the [polynomial sign, entropy intervals and negative controls](separation/README.md).
 
+For *Complex squares and information loss in two qutrit bases*, see the [two rational Gram matrices, independent verification and entropy checks](square/README.md).
+
 Run these commands in the directory containing [the main README](../README.md). The default check uses the Python standard library, version 3.10 or newer.
 
 ```sh
