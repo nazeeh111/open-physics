@@ -34,6 +34,23 @@ Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectiv
 
 [Complex squares and information loss in two qutrit bases (PDF)](paper/square.pdf) · [TeX](paper/square.tex) · [Source and checks](paper/arxiv/square.tar.gz) · [Integer verification](checks/square/README.md) · [Lean 4](lean/Square.md)
 
+[Complementary correlations on every qutrit plane (PDF)](paper/twin.pdf) · [TeX](paper/twin.tex) · [Bundled source](paper/arxiv/twin.tar.gz) · [Exact checks](checks/twin/README.md) · [Lean 4](lean/Twin.md)
+
+## All qutrit marginals of rank at most two
+
+The inequality holds on every qubit–qutrit plane, for any orientation of the plane and every mixture supported there. More generally, if $\lambda_1\ge\lambda_2\ge\lambda_3$ are the eigenvalues of $\rho_B$, [Theorem 1.1](paper/twin.pdf) proves
+
+```math
+2^{1000}\lambda_3\le\lambda_2\quad\Longrightarrow\quad
+I(Z:Q)+I(X:R)\le S(\rho_A)+S(\rho_B)-S(\rho_{AB}).
+```
+
+Under this spectral condition, if both qubit means $x,z$ are nonzero then equality holds exactly at product states. A joint state of rank two can still have a qutrit marginal of rank three. Restricting either qutrit basis to a plane generally gives three nonorthogonal effects, so the two-qubit theorem alone does not give this result.
+
+Proposition 8.1 also handles states block diagonal on a qutrit plane and its orthogonal line. For block probabilities $p_i$ and qubit means $x_i,z_i$ in the occupied blocks, it suffices that $|\sum_i p_i x_i z_i|\ge |xz|$. This test allows any block weights and any orientation relative to the measured bases.
+
+Section 9 gives mixed states of joint ranks four, five and six with three distinct conditional means in each table. The [exact checks](checks/twin/examples.py) place each gap between $0.000255715694$ and $0.000255715695$ bits while four simpler lower bounds are negative. A further positive definite example has coherence between the plane and the third eigenvector.
+
 ## A test that leaves one qutrit basis free
 
 Fix the two qubit observables $Z,X$ and the qutrit basis $R$. The [information-loss test](paper/square.pdf) gives a lower bound on the gap for **every** $Q$ mutually unbiased to $R$.
@@ -225,7 +242,7 @@ The results use the actual Born tables. For example, the conditional mean at an 
 
 If a positive excess exists, some state attains its positive maximum. Sections 18 and 22 show that **every such maximizer** must have rank six, all twelve table entries positive and the stated logarithmic stationarity equation. This conclusion concerns maximizers. It does not independently rule out a smaller violation at a singular state.
 
-A violation would require all four local readouts to be nonuniform. For the qutrit eigenvalues $s\ge t\ge u$, every qutrit outcome would have probability strictly between $t/10^6$ and $7/10$, and either $3s<7t$ or $t<10^6u$ would hold. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. All the [one-basis bounds](paper/square.pdf) must be negative in both orientations. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
+A violation would require all four local readouts to be nonuniform. For the qutrit eigenvalues $s\ge t\ge u$, $t<2^{1000}u$ would be necessary, every qutrit outcome would have probability strictly between $t/10^6$ and $7/10$, and either $3s<7t$ or $t<10^6u$ would hold. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with at least one greater than $1/5$. The three small-signal tests above must all fail, and each measured qubit mean must have magnitude less than $1-10^{-8}$. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. All the [one-basis bounds](paper/square.pdf) must be negative in both orientations. The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
 
 ## Contributions and review
 
@@ -253,6 +270,8 @@ The weighted information paper combines a new criterion for Pauli weights with t
 
 For the spectral paper, one independent Codex session checked the metric argument and the limiting cases. It identified a correction to the proof for singular states. The final regularization preserves the qubit marginal. A second session verified the determinants and recovered all 38,304 positive coefficients by rational interpolation. It checked all eight information intervals independently by matrix inertia and a second logarithm series. The [Lean calculation](lean/Separation.md) derives the polynomial sign using integer arithmetic and proves the three-dimensional comparison under the stated angle condition.
 
-All reviews described here were internal. The papers have not been externally peer reviewed.
-
 For *Complex squares and information loss in two qutrit bases*, independent Codex reviews reconstructed the rational matrices and checked their ranks, the equality cases, the measurement loss and the limiting family. One review found that exchanging the settings already settled the first draft’s examples at equal weights. The revised states demonstrate the gain from unequal weights in both orientations. The [independent matrix check](checks/square/independent.py), [state calculations](checks/square/states.py) and [limiting checks](checks/square/limits.py) are adapted from that review. The finite positive semidefinite certificates are verified outside Lean.
+
+For *Complementary correlations on every qutrit plane*, four independent Codex reviews checked the plane reduction, the extension to a third eigenvalue, the interval algorithms and the mixed examples. The final archive was replayed on all nine closed ranges. The [Lean development](lean/Twin.md) includes the elimination, interval implications and scalar steps. The complete finite calculations and the reduction from quantum states are outside Lean.
+
+All reviews described here were internal. The papers have not been externally peer reviewed.

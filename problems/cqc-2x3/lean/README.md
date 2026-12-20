@@ -22,6 +22,8 @@ For the polynomial sign, the choice of order and the resulting quadratic form co
 
 For the real Gram costs, complex phases, binary Holevo loss and the entropy implication with certificate and spectral hypotheses, see [Complex squares](Square.md).
 
+For the plane reduction, endpoint tests, third eigenvalue estimate and direct sum criterion, see [Complementary correlations on every qutrit plane](Twin.md) for the formal statements and limits.
+
 ## Reproduction
 
 Use Lean 4.19.0 with the checked-in manifest. It pins mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b`. In this directory, with elan available, run

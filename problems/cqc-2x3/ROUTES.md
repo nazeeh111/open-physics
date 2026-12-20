@@ -130,3 +130,9 @@ The same section gives a limitation. Take a qutrit support spanned by one ray fr
 [Theorem 4.1](paper/square.pdf) adds a computable correction to $I(A:R)-I(X:R)-I(Z:R)$. The [two integer Gram certificates](checks/square/README.md) bound a local least eigenvalue cost. They make it possible to omit $Q$ entirely. Any violation has to survive all three weights and the exchanged settings. In Section 6, the best of those six lower bounds is below $-0.002051$ bits on a state whose true gap exceeds $0.18378$ bits. This is a failure of sufficiency. It rules out a proof by these tests alone.
 
 There is a second limitation. The ratio of the intermediate pair estimate to the cost has infimum $2-\sqrt2$. Section 5 bounds the corresponding infimum for the entropy loss in nats between $2-\sqrt2$ and $3-\sqrt5$. A [rational example](checks/square/obstruction.py) yields a ratio below $0.765$.
+
+## Arbitrary orientation on the leading qutrit plane
+
+[Theorem 1.1](paper/twin.pdf) controls two binary entropy losses on the leading spectral plane. The dependence on the binary signal survives the reduction to two spatial matrices. The [certified covers](checks/twin/README.md) check both endpoints in each of nine closed parameter ranges. Section 9 tests the advantage on states where either exact crossed bound and both metric tests are negative.
+
+With a positive third eigenvalue the off-diagonal terms between the plane and its orthogonal line carry a logarithmic cost. Section 7 uses a bound of $650$ from each of two endpoint intervals. For comparable eigenvalues that estimate is unavailable. The separate direct sum argument also loses its sign when $|\sum_i p_i x_i z_i|<|xz|$. A qutrit marginal of full rank is now necessary for a violation. Singular joint states with that marginal still need consideration.
