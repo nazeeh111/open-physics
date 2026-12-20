@@ -14,6 +14,16 @@ This record concerns the order-three **real** Grothendieck constant, with no res
 
 These comparisons give the baseline for the improvements. The results are bounded by the sources and versions examined. They make no priority claim against unpublished work.
 
+### A common latitude law and separate laws
+
+The [filter paper](paper/band.pdf) reuses the 72 matched pairs in the [first paper](paper/werner.pdf) and their original probabilities as a benchmark. Their starting point was the [Marseille archive](https://doi.org/10.5281/zenodo.25087810). Bounding omitted harmonics by their remaining energy times the largest omitted multiplier follows [Pokutta's profile-dependent latitude laws](https://lemmata.iol.berlin/grothendieck-lower-bounds/profile-latitudes/). The new optimization first fixes the probabilities and charges a common tail budget. It then changes the probabilities and finally bounds the best guarantee allowing both free probabilities and separate laws with the exact residual cost. The two ceilings refer to different optimizations.
+
+Each [arithmetic path](band/README.md) computed 147,456 harmonic cross products and as many mean energies. For each profile pair, the sum over degrees of the absolute differences between the two calculations was below $1.06\cdot10^{-13}$ for the cross products and $1.04\cdot10^{-13}$ for the energies. The proof uses the component error lemmas independently of that agreement.
+
+An initial trial allowance of $0.000148$ for omitted energy failed the projection check. The original mixture's actual omitted energy lies in $[0.000149236874,0.000149236996]$ and the revised mixture's lies in $[0.000149236953,0.000149237075]$. The final proof uses the respective budgets $0.000149237$ and $0.00014924$. Both multiplier calculations found the largest enclosed omitted term through degree 80,999 at degree 52,915. Monotonicity of the smoothing multiplier controls all later degrees.
+
+The dual polynomial of degree 24,469 bounds the common-law guarantee for the original weights. An expansion at one gives 21 positive subintervals. The interpolation calculation covers the same polar region using 1,457 subintervals. The separate-law proof uses one list of multipliers, applies it to every row and certifies 18 intervals per row with each procedure. This includes singular laws and cancellations between pairs. The [first-moment sign test](paper/stationary.pdf) and the external sign-search coverage are not inputs to the local construction.
+
 ### Menus and support restrictions
 
 [Marseille Team Maths, Section 13](https://hexagonmath.org/2612.01243v2) gives the fixed-column sign tests and the comparison through five columns. The [first paper, Section 7](paper/werner.pdf) gives a bound for six columns by polynomial inequalities on correlation matrices. The [five-column paper](paper/five.pdf) obtains the sharp value in that width. The [seven-axis argument](paper/weight.pdf) uses a uniform spherical approximation in dimension three and an explicit majority correction. The new profiles derive from the archived Marseille Team Maths data via the first paper’s boundaries. The proof uses the integer error lemmas in Appendices A and B of that paper. This result is independent of the dyadic searches.

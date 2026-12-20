@@ -3,13 +3,19 @@
 **The case $v=173/250=0.692$ remains open.** For any finite number of settings on each side, one copy per trial and all outcomes retained, the critical visibility $v_c$ satisfies
 
 $$
-0.691985193865 < v_c < 0.6923157,\qquad
-1.44442773 < K_{\mathrm G}(3) < 1.445117625155.
+0.69198527604950 < v_c < 0.6923157,\qquad
+1.44442773 < K_{\mathrm G}(3) < 1.445117453523.
 $$
 
-The lower bound on $v_c$ comes with a model on the whole sphere. The upper bound on $v_c$ uses the small first moment estimate and discrete search results from [Pokutta's dyadic rotation proof](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). The [audit record](PRIOR.md) specifies the checks completed here and the exhaustive search coverage taken from that work. Both ends improve on the comparisons in the [pinned IOL entry](https://github.com/ZIB-IOL/lemmata/tree/b44b8f3a5aba458a114655fc99d8528e7c15720c/docs/grothendieck-lower-bounds).
+The new lower bound holds for the whole sphere. The [construction](paper/band.pdf) gives an explicit local model at $0.691985276049$ using three Gaussian perturbations. The upper bound on $v_c$ uses the small first moment estimate and discrete search results from [Pokutta's dyadic rotation proof](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). The [audit record](PRIOR.md) specifies the checks completed here and the exhaustive search coverage taken from that work. Both ends improve on the comparisons in the [pinned IOL entry](https://github.com/ZIB-IOL/lemmata/tree/b44b8f3a5aba458a114655fc99d8528e7c15720c/docs/grothendieck-lower-bounds).
 
-[Paper](paper/werner.pdf) · [LaTeX](paper/werner.tex) · [Source and ancillary files](paper/arxiv/werner.tar.gz) · [Reproduction guide](checks/README.md) · [Earlier results](PRIOR.md) · [P15](../../RESEARCH_PLAN.md#p15)
+[Original paper](paper/werner.pdf) · [LaTeX](paper/werner.tex) · [Source and ancillary files](paper/arxiv/werner.tar.gz) · [Reproduction guide](checks/README.md) · [Earlier results](PRIOR.md) · [P15](../../RESEARCH_PLAN.md#p15)
+
+**A common spherical filter and its limits.** Both parties use the original 72 matched pairs of response functions, now with 71 positive probabilities. One party randomizes the internal direction using 47 latitudes followed by polynomial smoothing. Every trial returns both signs. The improvement over the original $v_c>0.691985193865$ uses the remaining harmonic energy to bound all omitted terms.
+
+For the original probabilities and specified tail allowance, the best guarantee over all common latitude laws lies between $0.69198527431773$ and $0.69198527509$. Changing the probabilities beats that ceiling with the same filter. Even with arbitrary weights, separate laws for the matched pairs and exact charging of every absolute residual, the guarantee stays below $0.691985541$. This ceiling concerns the construction and leaves the unrestricted Werner question open.
+
+[Filter paper](paper/band.pdf) · [LaTeX](paper/band.tex) · [Source and data](paper/arxiv/band.tar.gz) · [Two independent calculations](band/README.md)
 
 **Upper bound from conditional absolute values.** In the spherical sign test, the optimal response can depend on the axis used for quadrature. Conditioning on the signed Gauss height gives a lower bound on the extra score near the zeros of a comparison field. A derivative estimate controls the remaining error over all 4,096 closed angular intervals. This improves the transport result $v_c<0.692318152$. Normalized cell centroids give finite violations at $0.692317$ with 570,000 axes per party and at $0.692316$ with 2,450,000.
 
@@ -67,13 +73,15 @@ v_c=1/K_{\mathrm G}(3),\qquad
 \iff K_{\mathrm G}(3)\le 250/173.
 $$
 
-The local construction still falls short by $0.000014806135$ in visibility. The bound in the other direction is $0.0003157$ above the target. A decision requires a local proof reaching $0.692$ or a finite witness with $173Q>250C$ against **every** signing.
+The gap from the new certified lower endpoint to the target is $0.00001472395050$ in visibility. The bound in the other direction is $0.0003157$ above the target. A decision requires a local proof reaching $0.692$ or a finite witness with $173Q>250C$ against **every** signing.
 
 ## Results and limits
 
 | Scope | Result | Paper |
 |---|---|---|
-| All directions and menu sizes | A mixture of 72 pairs, a positive polynomial filter and a shared diffusion give the local bound. A Gaussian alternative attains $0.691985180778$. | Sections 2–3, Appendices A–B |
+| All directions and menu sizes | The reweighted model gives $v_c>0.69198527604950$ with a three-step construction at $0.691985276049$. | [Filter paper, Theorem 1.1 and Section 3](paper/band.pdf) |
+| Optimizing latitude laws | For the 72 matched pairs the best guarantee from the first coefficient minus all absolute residuals is strictly below $0.691985541$. | [Filter paper, Theorem 7.1](paper/band.pdf) |
+| Earlier model | A mixture of 72 pairs, a positive polynomial filter and a shared diffusion give the earlier local bound. The first Gaussian alternative attains $0.691985180778$. | Sections 2–3, Appendices A–B |
 | Finite odd cubic tests | $C>0.6921498\,Q_3$ for the nonzero odd cubic kernels with positive quadrature rules of even strengths at least 6 and 32 in either order. The conclusion is specific to the stated coefficient matrices. | [Cubic paper, Corollary 6.1](paper/cubic.pdf) |
 | Kernels of degree at most nine | No odd zonal kernel in this family works at $0.692$ on the sphere or on the stated positive quadrature rules, even with arbitrary three-dimensional vector assignments. | Section 4 |
 | Cross inner products | At the target every violation needs at least six distinct nonzero magnitudes. It also needs positive grouped contributions in each of $(0,0.40)$, $(0.65,0.86)$, $(0.86,0.97)$, $(0.97,1]$ and $(0.70,0.89)$. | Sections 5–6 |
@@ -114,6 +122,8 @@ python3 checks/cells.py --size 77500 3 4000
 
 The first command is a short test. The second computes the two full moment tables and compares them. The third checks the angular refinement and finite transfer, using the cited cap and small-moment inequalities. The fourth inspects an individual integer entry. Use `python3 checks/verify.py` for all checks from the first paper, including the restricted cases and both IBB files. See the [guide](checks/README.md) for the section names, data and dependencies.
 
+Run `python3 -ESBu band/verify.py` for the current lower endpoint and the two optimizations over latitude laws. The [reproduction guide](band/README.md) explains the four data files, the two projections through degree 4,095 and the separate tests for the continuous bounds. A complete replay can take hours.
+
 Run `python3 -ESBu gain/verify.py` for the current upper endpoint and both new finite examples. To inspect an entry of the larger matrix use `python3 -ESBu gain/cells.py 0 2449999`. The [guide](gain/README.md) gives separate commands for the Legendre and cosine calculations and identifies the inputs taken from earlier proofs.
 
 Run `python3 transport/verify.py` for the transfer between grids and the 600,000-setting example. The [reproduction guide](transport/README.md) lists the inputs and the separate earlier search archive. The new checker uses the Python standard library and does not rerun those prior exhaustive searches. To query one integer entry and the associated directions, use `python3 transport/cells.py 0 599999`.
@@ -132,7 +142,7 @@ Run `python3 rank/verify.py` for the rank-five bound. The [checker](rank/README.
 
 Run `python3 five/verify.py` separately for the sharp five-column result. It uses just the Python standard library. The two evaluations share the data and reconstruct the row conditions and scalar bounds in different ways.
 
-With pdfLaTeX available, `python3 paper/build.py` checks the archived source and ancillary files against the working copies and compiles the archive in a fresh directory. Use `--match` to require byte equality with the supplied PDF on the same TeX distribution and fonts. Use `--paper five`, `--paper transport`, `--paper weight`, `--paper rank`, `--paper symmetry`, `--paper cubic`, `--paper sectoral`, `--paper gain` or `--paper stationary` for the other papers. Each source is a single file with an embedded bibliography. No shell escape is used.
+With pdfLaTeX available, `python3 paper/build.py` checks the archived source and ancillary files against the working copies and compiles the archive in a fresh directory. Use `--match` to require byte equality with the supplied PDF on the same TeX distribution and fonts. Use `--paper five`, `--paper transport`, `--paper weight`, `--paper rank`, `--paper symmetry`, `--paper cubic`, `--paper sectoral`, `--paper gain`, `--paper band` or `--paper stationary` for the other papers. Each source is a single file with an embedded bibliography. No shell escape is used.
 
 ## Contributions
 
@@ -161,5 +171,7 @@ Nazeeh Abdul-Hadi, *Sectoral harmonics and a necessary condition for Werner loca
 Nazeeh Abdul-Hadi, *Conditional absolute values and a lower bound for the Grothendieck constant of order three*, preprint, December 2026.
 
 Nazeeh Abdul-Hadi, *First moments of maximizing signs for a spherical Bell functional*, preprint, December 2026.
+
+Nazeeh Abdul-Hadi, *A common spherical filter and Gaussian corrections for the two-qubit Werner state*, preprint, December 2026.
 
 For a specific version of the data or code, cite the commit of this directory with the corresponding source bundle. The papers are prepared for public review. No journal or arXiv acceptance is claimed.

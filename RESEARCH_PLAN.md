@@ -451,14 +451,16 @@ K_G(3)=\sup_{M,x_i,y_j}
 
 [Acín, Gisin and Toner](https://arxiv.org/abs/quant-ph/0606138) identify locality with $vK_G(3)\le1$. Indeed the finite local correlation polytope is the convex hull of the deterministic sign products. Its support inequalities give exactly this test, since flipping one party absorbs the minus sign. A shared fair flip of both outputs preserves each correlation and restores uniform marginals, hence the whole binary joint law. Trivial projectors can be handled by constant outputs.
 
-**Partial result, 20 December 2026.** The [spherical model](problems/werner-projective/paper/werner.pdf) and the [conditional sign bound](problems/werner-projective/paper/gain.pdf) give
+**Partial result, 20 December 2026.** The [spherical model](problems/werner-projective/paper/band.pdf) and the [conditional sign bound](problems/werner-projective/paper/gain.pdf) give
 
 ```math
-0.691985193865<v_c<0.6923157,\qquad
-1.44442773<K_G(3)<1.445117625155.
+0.69198527604950<v_c<0.6923157,\qquad
+1.44442773<K_G(3)<1.445117453523.
 ```
 
-The [local model](problems/werner-projective/checks/README.md) covers the whole sphere. The new [upper bound](problems/werner-projective/gain/README.md) uses the [positive transfer](problems/werner-projective/paper/transport.pdf), the small first moment estimate and the discrete searches of [Pokutta](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). It bounds the error between angles by conditioning on quadrature heights and estimating derivatives on all 4,096 intervals. Integer matrices of orders 570,000 and 2,450,000 certify nonlocality at $0.692317$ and $0.692316$. The earlier 77,500-setting test works at $0.692329$. The target $K_G(3)\le250/173\approx1.4450867052$ remains undecided. Closing the gap still requires a bound for unrestricted responses, or a local model with another $0.000014806135$ in visibility.
+The [new model](problems/werner-projective/band/README.md) uses the [earlier responses](problems/werner-projective/paper/werner.pdf) with new probabilities. It gives a whole-sphere rule at $0.691985276049$ by three Gaussian perturbations. Changing the probabilities with a common law on 47 latitudes beats the best guarantee under the original weights and the stated tail budget. Even with arbitrary probabilities, individual latitude laws and the exact absolute residual cost, these matched pairs give a guarantee below $0.691985541$. To reach the target by this method one must change the pairs or how residual terms are handled.
+
+The [upper bound](problems/werner-projective/gain/README.md) uses the [positive transfer](problems/werner-projective/paper/transport.pdf), the small first moment estimate and the discrete searches of [Pokutta](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). It bounds the error between angles by conditioning on quadrature heights and estimating derivatives on all 4,096 intervals. Integer matrices of orders 570,000 and 2,450,000 certify nonlocality at $0.692317$ and $0.692316$. The earlier 77,500-setting test works at $0.692329$. The target $K_G(3)\le250/173\approx1.4450867052$ remains undecided. The distance from the lower endpoint to the target is $0.00001472395050$. A decision still needs an unrestricted local model or a certified violating matrix.
 
 **First moments of maximizing signs.** For the fixed degree-eleven Bell functional, the [first moment argument](problems/werner-projective/paper/stationary.pdf) gives $0.001<s<0.1$ at every positive maximum, where $s=1/2-\|\Pi_1((f+g)/2)\|_2/\sqrt{3}$ with probability area on the sphere. A maximizer with score at least $173/250$ must satisfy $0.004<s<0.1$. Both [integer calculations](problems/werner-projective/stationary/README.md) cover the continuous ranges. For this test the remaining task is to bound the score throughout that open interval on odd signs of spherical polynomials of degree at most eleven.
 
