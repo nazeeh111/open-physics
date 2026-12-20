@@ -50,7 +50,7 @@ A [sharp bound for complex squares](problems/cqc-2x3/paper/square.pdf) gives an 
 
 The [qutrit plane theorem](problems/cqc-2x3/paper/twin.pdf) proves the inequality for every qutrit marginal of rank at most two and every orientation of the measured bases. It also covers a positive third eigenvalue at most $2^{-1000}$ times the second. The general rank-three case remains open.
 
-A [fourth-power trace estimate](problems/cqc-2x3/paper/rotation.pdf) proves the sign in two regions with no restriction on the qutrit marginal or the joint rank. Both absolute qubit means must lie in the same interval, $[0.408,0.411]$ or $[0.449,0.451]$, and the perpendicular Bloch coordinate must have magnitude at most $0.002$. In these regions equality holds exactly for product states.
+A [fourth-power trace estimate](problems/cqc-2x3/paper/rotation.pdf) proves the sign for a band of qubit marginals at every joint rank, with no restriction on the qutrit. The absolute means of the two qubit measurements must average between $0.400$ and $0.455$ inclusive and differ by at most $0.005$. The remaining Bloch coordinate has magnitude at most $0.002$. Equality in this band holds exactly for product states.
 
 The [binary mixing bound](problems/cqc-2x3/paper/flag.pdf) gives another test for a qutrit split into a plane and its orthogonal line. For fixed measurement bases it proves the inequality for every block diagonal state on more than four fifths of line orientations in Haar measure. The proof also gives a quantitative test with coherence between the two blocks.
 

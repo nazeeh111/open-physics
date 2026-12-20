@@ -30,19 +30,19 @@ def controls():
         temp = Path(name) / "changed.json"
         data["forms"][0][1][0][0] += 1
         temp.write_text(json.dumps(data))
-        reject("one unit in one Gram coefficient", lambda: gram.verify(temp, False))
-    vertices = [
-        list(map(int, s.split())) for s in Path("boxes.dat").read_text().splitlines()
-    ]
-    a = vertices[0][:]
-    a[4] *= 2
-    reject("observable out of range", lambda: next(boxes.vertex(a, False)))
-    a = vertices[1][:]
-    a[5] = 9999999
-    reject("negative skew determinant", lambda: next(boxes.vertex(a, False)))
-    a = vertices[0][:]
-    a[9] = 9000000
-    reject("bad weight criterion", lambda: next(boxes.vertex(a, False)))
+        reject("one unit in one Gram coefficient", lambda: gram.verify(temp, "c"))
+    vertices = list(boxes.read("boxes.dat"))
+
+    def try_change(index, pos, value):
+        row = dict(vertices[index])
+        row["params"] = row["params"].copy()
+        row["params"][pos] = Fraction(value)
+        next(boxes.vertex(row, (13, 3, 27, 11), boxes.I("1/10000")))
+
+    reject("observable out of range", lambda: try_change(0, 18, 10))
+    reject("negative skew determinant", lambda: try_change(1, 5, "9999999/10000000"))
+    reject("bad weight criterion", lambda: try_change(0, 9, "9/10"))
+    reject("negative mixture weight", lambda: try_change(10, 17, "100001/100000"))
     for s in (Fraction(-3, 5), Fraction(0), Fraction(2, 7)):
         v = boxes.I(s)
         l, r = v.mark()

@@ -22,7 +22,7 @@ For the polynomial sign, the choice of order and the resulting quadratic form co
 
 For the real Gram costs, complex phases, binary Holevo loss and the entropy implication with certificate and spectral hypotheses, see [Complex squares](Square.md).
 
-For the real transform inequalities, complex quadratic form, Gram sign and variance comparison in the fourth-power argument, see [the trace estimate](Rotation.md).
+For the real transform inequalities, complex quadratic form, Gram sign, mesh coverage, weighted comparisons and variance bounds in the fourth-power argument, see [the trace estimate](Rotation.md).
 
 For the prior comparison, information balances and the integer test of the orientation bound, see [Binary mixing](Flag.md).
 

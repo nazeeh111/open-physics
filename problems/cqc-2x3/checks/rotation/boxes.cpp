@@ -117,16 +117,15 @@ Approx quotient(const P& N,const P& D){
     return {std::move(Q),R(d,d)/R(minD,minD)};
 }
 struct Step {R wt,g,f,k,v,j,i,q,lam,b0,b1,h0,h1;};
-struct Reg {bool small;R t,ell,f,sh,z[5],scale;vector<Step> steps; vector<R> virtuals[15];};
+struct Reg {R t,sh,z[5],spare,left,right,q[9];vector<Step> steps; vector<R> virtuals[15];};
 Reg input(const char* file){
     ifstream a(file),p("profiles.dat");
     auto get=[&](){Z lo,hi;must(bool(a>>lo>>hi),"input");return R(lo,hi);};
     Reg d;
-    R kind=get();d.small=kind.l==unit;
-    must(kind.l==kind.r && (d.small||kind.l==0),"case");
-    d.t=get();d.ell=get();d.f=get();d.sh=get();
+    d.t=get();d.sh=get();
     for(auto& z:d.z)z=get();
-    d.scale=get();
+    d.spare=get();d.left=get();d.right=get();
+    for(auto& z:d.q)z=get();
     for(int j=0;j<=168;j++){
         Step s{get(),get(),get(),get(),get(),get(),get(),get(),get(),get(),get(),get(),get()};
         must(s.wt.l>=0 && s.b0.l>0 && s.b1.l>0,"weight");
@@ -145,7 +144,7 @@ Coord coordinate(const Reg&data,int i,int j){
     for(int l=0;l<=6;l++)y.c[ti(l,j*l)]=data.virtuals[i+9][l];
     P x2=x*x;
     P h=rat(100,61)*x;
-    y=data.scale*(y+4*x*(R(1)-h*h)*(data.z[0]+data.z[1]*h+data.z[2]*h*h+data.z[3]*h*h*h+data.z[4]*h*h*h*h));
+    y=(y+4*x*(R(1)-h*h)*(data.z[0]+data.z[1]*h+data.z[2]*h*h+data.z[3]*h*h*h+data.z[4]*h*h*h*h));
     return {x,R(1)-x2,2*x,R(1)+x2,y};
 }
 static uint64_t checks=0;
@@ -197,7 +196,7 @@ bool origin(const P&f){
 static Z worstError=0;
 void cell(const Reg&data,int i,int j){
     auto X=coordinate(data,i,0),Y=coordinate(data,j,1);
-    R left=data.small?R(3):rat(5,2),right=data.small?rat(162,100):rat(27,20);
+    R left=data.left,right=data.right;
     must(nonnegative(X.Y+left)&&nonnegative(Y.Y+left)&&nonnegative(right-X.Y)&&nonnegative(right-Y.Y),"virtual range");
     P cd=X.c*Y.c,ss=X.s*Y.s,cs=X.c*Y.s+X.s*Y.c,cs0=X.c*Y.s-X.s*Y.c;
     P d=X.d*Y.d,dd=d*d;
@@ -229,21 +228,15 @@ void cell(const Reg&data,int i,int j){
     worstError=max(worstError,err.r);
     auto norm=X.arg*X.arg+Y.arg*Y.arg;
     P loss=at0?R(1024)*norm:P(R(1));
-    R trap=rat(1,1000000)+rat(1,10000);
+    R trap=rat(1,1000000)+data.spare;
     a=a-err*loss-trap*norm;
     c=c-err*loss-trap;
-    R ell=data.ell,f=data.f;
+    auto& q=data.q;
     P p=rat(1,2)*(X.Y+Y.Y),v=rat(1,2)*(X.Y-Y.Y);
     P p2=p*p,v2=v*v;
-    if(data.small){
-        a=a-((ell/f)*(ell/f))*(p2+rat(2415,100)*v2);
-        b=b-(ell*(ell/f))*(rat(2375,1000)*p+rat(976,1000)*p2+rat(144,100)*v2);
-        c=c-(ell*ell)*(R(1)+2*p+rat(1004,1000)*p2+rat(54,1000)*v2);
-    }else{
-        a=a-((ell/f)*(ell/f))*(p2+rat(1912,100)*v2);
-        b=b-(ell*(ell/f))*(rat(2309,1000)*p+rat(96,100)*p2+rat(153,100)*v2);
-        c=c-(ell*ell)*(R(1)+2*p+rat(1006,1000)*p2+rat(88,1000)*v2);
-    }
+    a=a-(q[0]*p2+q[1]*v2);
+    b=b-(q[2]*p+q[3]*p2+q[4]*v2);
+    c=c-(q[5]+q[6]*p+q[7]*p2+q[8]*v2);
     P det=a*c-b*b-im*im;
     if(!(nonnegative(c) && (at0?origin(a):nonnegative(a)) && (at0?origin(det):nonnegative(det)))){
         cerr<<"box "<<i<<" "<<j<<" Taylor "<<double(err.r)/unit<<"\n";
@@ -254,8 +247,7 @@ int main(int argc,char** argv){
     must(argc==2,"missing input");
     for(int i=0;i<=cap;i++)for(int j=0;j<=i;j++)bin[i][j]=j==0||j==i?1:bin[i-1][j-1]+bin[i-1][j];
     auto d=input(argv[1]);
-    for(int i=-9;i<=5;i++){
-        for(int j=i;j<=5;j++)cell(d,i,j);
-        if(i==5)cout<<argv[1]<<" 120 cells, "<<checks<<" tests, depth "<<deepest<<", error units "<<worstError<<endl;
-    }
+    int ct=0;
+    for(int i=-9;i<=5;i++)for(int j=i;j<=5;j++){cell(d,i,j);ct++;}
+    cout<<argv[1]<<" cells "<<ct<<" tests "<<checks<<" depth "<<deepest<<" error units "<<worstError<<endl;
 }

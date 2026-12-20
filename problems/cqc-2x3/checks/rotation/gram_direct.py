@@ -1,6 +1,6 @@
-"""Independent exact proof check for the two supplied qutrit witnesses.
+"""Independent exact proof check for the three supplied qutrit witnesses.
 
-Run Python 3.9+ on this file with one argument, first.json or small.json.
+Run Python 3.9+ on this file with one argument, first.json, middle.json or small.json.
 To read the selected data from stdin, place '-' after that argument.
 All matrix arithmetic uses integer pairs for Eisenstein coefficients.
 Decimal output for positive margins is for display only.
@@ -17,11 +17,13 @@ from pathlib import Path
 if not __debug__:
     raise RuntimeError("Do not disable assertions for this check.")
 if len(sys.argv) not in [2, 3] or (len(sys.argv) == 3 and sys.argv[2] != "-"):
-    raise SystemExit("usage: python3 gram_direct.py first.json|small.json [-]")
+    raise SystemExit(
+        "usage: python3 gram_direct.py first.json|middle.json|small.json [-]"
+    )
 file = Path(sys.argv[1])
 case = file.name
-if case not in ["first.json", "small.json"]:
-    raise SystemExit("Choose first.json for II, small.json for I.")
+if case not in ["first.json", "middle.json", "small.json"]:
+    raise SystemExit("Choose first.json for c, middle.json for b or small.json for a.")
 spec = json.load(sys.stdin) if len(sys.argv) == 3 else json.loads(file.read_bytes())
 assert type(spec["den"]) is int and spec["den"] > 0
 assert all(type(c) is int for c in spec["center"])
@@ -113,6 +115,22 @@ if case == "first.json":
     beta, k0, k01, k1, g, s, e, e0, mu, d = map(
         F,
         ["1.309", "9.560", ".765", ".044", ".040", ".006", "8.28", "105", ".124", "1"],
+    )
+elif case == "middle.json":
+    beta, k0, k01, k1, g, s, e, e0, mu, d = map(
+        F,
+        [
+            "1.352",
+            "10.95",
+            ".760",
+            ".034",
+            ".032",
+            ".005",
+            "9.20",
+            "141",
+            ".107",
+            "1.1",
+        ],
     )
 else:
     beta, k0, k01, k1, g, s, e, e0, mu, d = map(

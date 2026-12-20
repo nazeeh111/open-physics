@@ -14,7 +14,20 @@ PAPER = HERE.parents[1] / "paper"
 ARCHIVE = PAPER / "arxiv" / "rotation.tar.gz"
 MEMBERS = {
     "rotation.tex": PAPER / "rotation.tex",
-    **{"anc/" + filename: HERE / filename for filename in ("boxes.py", "examples.py", "boxes.cpp", "gram.py", "boxes.dat", "profiles.dat", "first.json", "small.json")},
+    **{
+        "anc/" + filename: HERE / filename
+        for filename in (
+            "boxes.py",
+            "examples.py",
+            "boxes.cpp",
+            "gram.py",
+            "boxes.dat",
+            "profiles.dat",
+            "first.json",
+            "middle.json",
+            "small.json",
+        )
+    },
 }
 
 
@@ -49,7 +62,7 @@ def extract(root):
             (root / name).write_bytes(data)
     require(seen == set(expected), "incomplete archive")
     print(
-        "The TeX source and eight ancillary files match the archive and manifest.",
+        "The TeX source and nine ancillary files match the archive and manifest.",
         flush=True,
     )
 
@@ -128,10 +141,18 @@ def main():
             src = root / "anc"
             exe = root / "angular"
             subprocess.run(
-                [os.environ.get("CXX", "c++"), "-O3", "-std=c++20", "boxes.cpp", "-o", str(exe)],
-                cwd=src, check=True,
+                [
+                    os.environ.get("CXX", "c++"),
+                    "-O3",
+                    "-std=c++20",
+                    "boxes.cpp",
+                    "-o",
+                    str(exe),
+                ],
+                cwd=src,
+                check=True,
             )
-            for case in range(8):
+            for case in range(46):
                 subprocess.run([str(exe), f"b{case}.in"], cwd=src, check=True)
         if args.build or args.compare:
             pdf = build(root)

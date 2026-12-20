@@ -3,6 +3,7 @@ import CQC.RotationWeight
 import CQC.RotationGram
 import CQC.RotationBound
 import CQC.RotationSharp
+import CQC.RotationBand
 
 open CQC.Rotation
 
@@ -60,6 +61,27 @@ example (g : ℝ) (hg : Real.exp (-(Real.log 2*g)) ≤ 1) :
   · simp
   · exact hg
 
+-- Band endpoints, a mixture and a point between the old squares.
+example : ∃ p ∈ mesh, segment 430 p.1 p.2 :=
+  mesh_cover (by norm_num) (by norm_num)
+
+example : 3975/10000 ≤ (3975/10000:ℝ) ∧
+    (4025/10000:ℝ) ≤ 4575/10000 ∧
+    (0:ℝ) ≤ (4025/10000-3975/10000)/2 ∧
+    ((4025/10000-3975/10000)/2:ℝ) ≤ 1/400 :=
+  band_parameters (by norm_num) (abs_le.mpr ⟨by norm_num, by norm_num⟩)
+    (by norm_num) (by norm_num)
+
+example {e x y : ℝ} (h : e ≤ x) (j : e ≤ y) :
+    e ≤ mix (1/3) x y :=
+  mix_lower (by norm_num) (by norm_num) h j
+
+example {vx vz h n t q gram cost : ℝ}
+    (hx : vx+11*n^2 ≤ 99/10*t^2) (hq : 0 ≤ q)
+    (hz : q ≤ 4*h+1455/1000*n) (hv : vz = q^2)
+    (hg : 0 ≤ gram) (hc : gram+(2*h^2+99/100*t^2)/50000 ≤ cost) :
+    (vx+vz)/500000 ≤ cost := band_corner hx hq hz hv hg hc
+
 #print axioms CQC.Rotation.sq_nonneg_pair
 #print axioms CQC.Rotation.complete
 #print axioms CQC.Rotation.minors
@@ -109,3 +131,16 @@ example (g : ℝ) (hg : Real.exp (-(Real.log 2*g)) ≤ 1) :
 #print axioms CQC.Rotation.variance_z
 #print axioms CQC.Rotation.sharp_corner
 #print axioms CQC.Rotation.sharp_gap_bits
+#print axioms CQC.Rotation.mix_nonneg
+#print axioms CQC.Rotation.mix_lower
+#print axioms CQC.Rotation.combine_comparisons
+#print axioms CQC.Rotation.band_parameters
+#print axioms CQC.Rotation.band_distance
+#print axioms CQC.Rotation.mesh_width
+#print axioms CQC.Rotation.mesh_cover
+#print axioms CQC.Rotation.band_corner_ratio
+#print axioms CQC.Rotation.band_cos
+#print axioms CQC.Rotation.band_cost
+#print axioms CQC.Rotation.band_variance_z
+#print axioms CQC.Rotation.band_corner
+#print axioms CQC.Rotation.band_gap_bits
