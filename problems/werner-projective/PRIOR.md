@@ -157,6 +157,33 @@ Both [offline calculations](stationary/README.md) enumerated the 13 polygon test
 
 The case $0.004<s<0.1$ for a possible maximizer at score $0.692$ or higher is unresolved. This paper does not change either bound on $v_c$.
 
+## The 49,152-setting matrix and related games
+
+The [spiral grids paper](paper/spiral.pdf) studies the integer matrix $Z$ of [Pokutta, Sections 15.3–15.4](https://lemmata.iol.berlin/grothendieck-lower-bounds/). The [matrix archive](https://github.com/ZIB-IOL/lemmata/blob/b44b8f3a5aba458a114655fc99d8528e7c15720c/docs/grothendieck-lower-bounds/rotation-residual/eleven-degrees.zip) and [comparison archive](https://github.com/ZIB-IOL/lemmata/blob/b44b8f3a5aba458a114655fc99d8528e7c15720c/docs/grothendieck-lower-bounds/rotation-residual/classical-comparison.zip) contain byte-identical matrix, sign and family data. All 17 and 116 outer manifest entries checked, as did 66 entries of the inner comparison manifest. The matrix archive's verifier reproduced its recorded output. A separate integer reconstruction gave the same two feature digests, rational score $q$, original signing score $17950791945408718420227504$ and positive minimum signed fields $44568565522110435$ and $16390257468319336$.
+
+| Quantity | Earlier comparison | Current comparison |
+|---|---|---|
+| Attained sign score | $17950791945408718420227504$ | $17950847275605121507560570$ |
+| Upper bound for $C(Z)$ | $19187072374859300833198981$ | $18874477951918691844096000$ from the singular transform, or $18014270506371935024814489$ using the dyadic theorem |
+| Original vector score divided by $C(Z)$ | $1.35198982869618<q/C(Z)\le1.44510207528210$ | $1.4400098<q/C(Z)<1.445097622$ using the dyadic theorem |
+| Upper bound in all vector dimensions | $1.4451026363631$ | $1.445097841$ |
+
+The earlier upper bound for $C(Z)$ is quoted from Section 15.4. We checked its ratio arithmetic. The GNU/Linux transfer program and exhaustive Rust searches were not rerun. Both new upper bounds for $C(Z)$ prove the earlier inequality directly. The [offline calculations](spiral/README.md) independently construct the matrix and check the new estimates. The stronger one imports the continuous sign bound of [the conditional estimate](paper/gain.pdf). Both use exactly its 257 axis integers and eleven multipliers with probability area measure. The other uses the inequality of [Singh, Theorem 1.1](https://hexagonmath.org/2612.01714v3), derived in Section 8.2. The upper bounds on the vector-to-classical ratios use neither sign theorem.
+
+For arbitrary coefficients the archive's upper bound of $1.4451078676575$ fixes the vectors. Its bound of $1.4454316117514$ with free vectors assumes first-degree dominance. The new bound of $1.4451034$ covers every nonzero real coefficient list with free three-dimensional unit vectors. It also holds in arbitrary dimension when the remaining coefficients have magnitudes at most $1.1$ times the first. The proof uses 433 sign pairs and 189 linear systems. The first sign pair improves the earlier score by more than 3.082 parts per million. Both parties are best replies and the minimum signed fields are $59026164234330758$ and $11174118902330334$. A simultaneous change on both sides could still improve the score.
+
+The comparison archive also provides five games from the KG3 collaborator and their diagonal vector bounds. For each matrix we scored the supplied Alice signs against an exact Bob best reply. We formed an integer lower bound for the Schur complement of the diagonal vector certificate at scale $2^{96}$, subtracting the row count on the diagonal to cover entrywise floors. After subtracting an integer triangular factor times its transpose, each remainder was strictly diagonally dominant with positive diagonal. This gives the following outward bounds without an exhaustive classical search.
+
+| Dimensions | Attained sign score | Upper bound for $Q_\infty/C$ |
+|---|---|---|
+| $46\times126$ | 14335373469542 | 1.4331142778866606 |
+| $81\times126$ | 19824502844868 | 1.4378182335000169 |
+| $96\times126$ | 22873104234556 | 1.4385487764580394 |
+| $96\times321$ | 54658265666428 | 1.4399184424388734 |
+| $106\times321$ | 63355344236078 | 1.4404189814772760 |
+
+These five games cannot violate the target inequality. The larger spiral test still straddles the target. None of these comparisons changes the global visibility interval.
+
 ## Integer examples and other claims
 
 A [comparison of the two later commits](https://github.com/istvanmarton/IBB/compare/2da2732ac90cfa9eb52eeaff92b349fedb9d3daa...722f1e292058e962fdef6c16563f91dce67e8998) through 15 December 2026 shows changes to the initial bound for strategy recovery in `IBB.c` and `IBB_WS.c`. Neither commit changes the examples. The independent vector bounds below and the attained sign scores use the matrix data directly.

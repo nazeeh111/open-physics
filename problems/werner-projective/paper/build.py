@@ -30,7 +30,7 @@ def content(source):
     checks = HERE.parent / ("checks" if source.stem == "werner" else source.stem)
     files = {source.name: source.read_bytes()}
     for file in sorted(checks.iterdir()):
-        if file.name in ("README.md", "SHA256SUMS") or file.suffix in (
+        if (source.stem == "spiral" and file.name == "signs.bin") or file.name in ("README.md", "SHA256SUMS") or file.suffix in (
             ".cpp",
             ".py",
             ".json",
@@ -118,7 +118,7 @@ def main():
         "--match", action="store_true", help="require the same PDF bytes"
     )
     ap.add_argument(
-        "--paper", choices=("werner", "five", "transport", "weight", "rank", "symmetry", "cubic", "sectoral", "gain", "band", "stationary"), default="werner"
+        "--paper", choices=("werner", "five", "transport", "weight", "rank", "symmetry", "cubic", "sectoral", "gain", "band", "stationary", "spiral"), default="werner"
     )
     args = ap.parse_args()
     source = HERE / (args.paper + ".tex")
