@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 177 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 200 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -85,3 +85,11 @@ The auxiliary `bloch_forces` lemma proves a scalar fact about the three Bloch co
 [Recovery](Q733/Recovery.lean) proves the squared eigenvalue sum bound at fractional trace, the finite Cauchy–Schwarz estimate, the five fidelity comparisons and the existence of a large Pauli mean gap. The hypotheses include the appropriate spectral, matrix and certified response estimates. In the four-site pure case this file checks the response bound $0.877$. The smaller $0.850467$ in Corollary 7.2 follows by a separate spectral argument in the paper.
 
 [FourCopies](Q733/FourCopies.lean) proves the weighted remainder contradiction for arbitrary finite lists given the trace, squared norm, positivity and integer residual bounds. The physical orbit reduction, tableau evaluation and construction of these lists remain outside Lean.
+
+## Approximate compression and Pauli checks
+
+[Proximity](Q733/Proximity.lean) proves the sector decomposition of a complex compression, linearity of centering, nonnegative probabilities summing to one for a complete orthogonal resolution and the weighted norm comparison given the indicated norm bounds. The scalar estimates cover the energy comparison, the approximate weight simplex, an upper bound from the two blocks of a Pauli and the sum over sixteen character projectors given the indicated trace inequalities.
+
+[ProximityBounds](Q733/ProximityBounds.lean) enumerates the six long count patterns from the ordering, commutation and weight hypotheses. It proves the single-check estimates separately at weights one through four, the joint estimate for the five pairs of energy bounds and the strict implications at zero error or zero leakage. The estimate for weights one through three uses polynomial inequalities at the two ends of a closed interval.
+
+The [companion paper](../leakage/proximity.pdf) supplies the physical classification, rank and trace arguments, and the meaning and positivity of the moment forms. The six [integer witnesses](../leakage/README.md) provide inputs to the Lean comparisons. Lean does not read those files or formalize the full theorem about arbitrary encoders.

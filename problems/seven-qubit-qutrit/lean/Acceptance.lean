@@ -354,3 +354,49 @@ import Q733
 #print axioms Q733.SpinBlocks.first_variation
 #check Q733.FourCopies.row_exclusion
 #print axioms Q733.FourCopies.row_exclusion
+#check Q733.Proximity.center_sum
+#print axioms Q733.Proximity.center_sum
+#check Q733.Proximity.center_scale
+#print axioms Q733.Proximity.center_scale
+#check Q733.Proximity.sector_cut
+#print axioms Q733.Proximity.sector_cut
+#check Q733.Proximity.resolve
+#print axioms Q733.Proximity.resolve
+#check Q733.Proximity.centered_resolution
+#print axioms Q733.Proximity.centered_resolution
+#check Q733.Proximity.probability_nonneg
+#print axioms Q733.Proximity.probability_nonneg
+#check Q733.Proximity.probability_sum
+#print axioms Q733.Proximity.probability_sum
+#check Q733.Proximity.weighted_triangle
+#print axioms Q733.Proximity.weighted_triangle
+#check Q733.Proximity.linear_tradeoff
+#print axioms Q733.Proximity.linear_tradeoff
+#check Q733.Proximity.square_tradeoff
+#print axioms Q733.Proximity.square_tradeoff
+#check Q733.Proximity.simplex
+#print axioms Q733.Proximity.simplex
+#check Q733.Proximity.sixteen
+#print axioms Q733.Proximity.sixteen
+#check Q733.Proximity.response_bound
+#print axioms Q733.Proximity.response_bound
+#check Q733.Proximity.short_check
+#print axioms Q733.Proximity.short_check
+#check Q733.Proximity.patterns
+#print axioms Q733.Proximity.patterns
+#check Q733.Proximity.parity_tradeoff
+#print axioms Q733.Proximity.parity_tradeoff
+#check Q733.Proximity.pair_tradeoff
+#print axioms Q733.Proximity.pair_tradeoff
+#check Q733.Proximity.short_line
+#print axioms Q733.Proximity.short_line
+#check Q733.Proximity.one_tradeoff
+#print axioms Q733.Proximity.one_tradeoff
+#check Q733.Proximity.two_tradeoff
+#print axioms Q733.Proximity.two_tradeoff
+#check Q733.Proximity.three_tradeoff
+#print axioms Q733.Proximity.three_tradeoff
+#check Q733.Proximity.local_tradeoff
+#print axioms Q733.Proximity.local_tradeoff
+#check Q733.Proximity.consequences
+#print axioms Q733.Proximity.consequences

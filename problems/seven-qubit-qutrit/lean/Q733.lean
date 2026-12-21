@@ -33,3 +33,5 @@ import Q733.Saturation
 import Q733.Conditional
 import Q733.SpinRank
 import Q733.SpinBlocks
+import Q733.Proximity
+import Q733.ProximityBounds
