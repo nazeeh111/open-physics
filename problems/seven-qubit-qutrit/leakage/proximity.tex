@@ -1,0 +1,208 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Pauli checks for approximate qutrit encodings on seven qubits}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\bF}{\mathrm F}
+\newcommand{\centered}[1]{[#1]_0}
+\numberwithin{equation}{section}
+\raggedbottom
+\title[Pauli checks for qutrit encodings]{Pauli checks for approximate qutrit
+encodings on seven qubits}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Quantum error correction, stabilizer subspaces, approximate quantum
+codes, Pauli weight enumerators, semidefinite programming}
+\begin{document}
+\begin{abstract}
+For an isometry from a qutrit into seven qubits, let $\eps$ be the
+largest normalized Frobenius norm of the traceless compression of a
+Pauli of weight one or two. Let $\delta$ be the probability, on the
+maximally mixed logical input, of missing a specified joint eigenspace
+of two independent commuting Pauli checks.
+We prove $62\delta+77\eps>1$. This includes all seven local types
+left exceptional in a bound of Zhang and Cui for exact codes.
+A single check of weight at most four satisfies $26\delta+52\eps>1$.
+The proof compares the same weighted sum of compression errors
+inside and outside the specified eigenspace. Integer certificates
+establish the two estimates even when the projected maps lose rank.
+These bounds leave open the existence of an exact code without the
+additional checks.
+\end{abstract}
+\maketitle
+
+\section{Problem and bounds}
+On $\cH=(\CC^2)^{\otimes 7}$ choose a Pauli frame at each site.
+This means a common choice of three orthogonal measurement axes,
+with the identity also allowed. Take tensor products, ignoring
+overall signs, and write $\wt$ for the number of nonidentity factors.
+For a $3$ by $3$ matrix $T$ set $\centered{T}=T-\tr(T)I_3/3$.
+For an isometry $V:\CC^3\to\cH$ and an orthogonal projector $\Pi$ define
+\[
+  \eps=\max_{1\le\wt(E)\le2}
+            \frac{\|\centered{V^*EV}\|_{\bF}}{\sqrt3},
+  \qquad
+  \delta=1-\tfrac13\tr(V^*\Pi V).
+\]
+Here $\|T\|_{\bF}^2=\tr(T^*T)$. The maximum runs over $21+189=210$
+tests. The question of whether $\eps=0$ is possible is
+QIQCOP \texttt{op\_4765bc6f2ac91d46}, also Physics Commons
+PC-90147~\cite{zoo,commons}. It is the question of correcting an
+arbitrary error on one unknown qubit without assistance~\cite{kl}.
+For rational semidefinite bounds on the dimension see~\cite{am}.
+The definition of $\eps$ concerns individual compressions. It does
+not specify a metric on recovery channels.
+
+\begin{theorem}\label{thm:main}
+Let $V$ be any complex isometry as above.
+\begin{enumerate}
+\item If $\Pi$ specifies either outcome of a nonidentity Pauli check
+of weight at most four, then $26\delta+52\eps>1$. More precisely
+$m\delta+n\eps>1$ with the following coefficients.
+\[
+\begin{array}{c|rrrr}
+\text{weight}&1&2&3&4\\ \hline
+m & 4 & 17 & 5 & 26\\
+n & 11 & 52 & 16 & 30
+\end{array}
+\]
+\item If $\Pi$ specifies any joint outcome of two independent
+commuting Pauli checks, then $62\delta+77\eps>1$.
+\end{enumerate}
+\end{theorem}
+
+Independence means linear independence modulo phases for binary
+Pauli labels. The tests in $\eps$ use the frame of the checks.
+Each assertion is uniform in that frame. If only a fixed laboratory
+frame is used in measuring $\eps$, one may replace $\eps$ by
+$3\eps$ for arbitrary rotations of the checks. Indeed the
+sum of the absolute coordinates of a unit vector in $\RR^3$ is at
+most $\sqrt3$, so any two-site product costs at most a factor three
+by linearity. In particular the zero-error case is frame independent.
+
+\begin{corollary}
+If a complex $((7,3,3))_2$ code exists, its maximally mixed state has
+mass less than $61/62$ in every stabilizer subspace of dimension at
+most $32$, even after local unitaries. Conversely, any isometry into
+such a subspace has $\eps>1/77$ in the corresponding frame.
+\end{corollary}
+\begin{proof}
+Such a nonempty subspace is cut out by at least two independent
+checks~\cite{gottesman}. Keep any two. Passing to this larger
+eigenspace can only decrease the probability of missing it.
+\end{proof}
+
+\subsection{Relation to earlier results}
+Qian~\cite{qian} rules out exact containment in a joint eigenspace
+of three independent checks and proves leakage greater than $1/500$
+for four. Zhang and Cui~\cite{zc}, reviewed by Qian~\cite{review},
+obtain $\delta\ge1/218$ for two checks except for seven local types,
+and $\delta\ge1/28$ if the checks commute separately at every site.
+These statements assume exact error detection.
+An earlier manuscript~\cite{necessary} rules out exact containment for
+all two-check types by three-copy inequalities on the quotient
+Paulis. It also treats a single fixed parity of weight four.
+Here we give explicit separation for approximate detection.
+The quotient in the two-check case, the local test vectors for a
+single parity and some verification routines are shared with
+\cite{necessary}. We give the arguments for the new bounds below.
+
+The hypotheses allow arbitrary scalar means and arbitrary ranks of
+the error Gram matrix. They place no invariance requirement on $V$.
+The bound on two checks does not imply that every possible code has
+such checks.
+
+\section{Comparing the different outcomes}\label{sec:compare}
+
+For a map $W$ with $\tr(W^*W)=3$, put $X=WW^*/3$ and
+$r_E=\tr(XE)$. For each Hermitian Pauli $E$ define
+\begin{equation}\label{eq:defect}
+ d_E(X)=3\tr(XEXE)-r_E^2
+   =\tfrac13\|\centered{W^*EW}\|_{\bF}^2.
+\end{equation}
+We include $E=I$. Generally $d_I$ need not vanish for a projected
+map. The state $X$ is positive semidefinite of trace one and rank at
+most three. Conversely every such state has a factorization of the
+indicated form, with zero columns allowed.
+
+Take all joint spectral projectors $\Pi_j$ of the chosen independent
+checks, with $\Pi_0=\Pi$, and write
+$p_j=\tr(V^*\Pi_j V)/3$. They sum to one. For $p_j>0$ set
+\[
+ W_j=p_j^{-1/2}\Pi_j V,\qquad X_j=W_j W_j^*/3.
+\]
+A term with $p_j=0$ can be omitted since $\Pi_j V$ then vanishes.
+Whenever $E$ commutes with the checks,
+\begin{equation}\label{eq:block}
+ \centered{V^*EV}=\sum_j p_j\centered{W_j^*EW_j}.
+\end{equation}
+
+\begin{lemma}\label{lem:weighted}
+Choose nonnegative weights $w_E$ summing to one on a list of
+Paulis of weight at most two, each commuting with every check.
+The listed Paulis need not commute with one another. Suppose that on any
+one outcome the normalized states just described satisfy
+\begin{equation}\label{eq:energies}
+  d\ \le\ \sum_E w_E d_E(X)\ \le\ u.
+\end{equation}
+Then
+\begin{equation}\label{eq:slope}
+ (1-\delta)\sqrt d\le\eps+\delta\sqrt u
+\end{equation}
+for $0<d\le u$. For $m>1$, $n>0$ the two comparisons
+\begin{equation}\label{eq:threshold}
+              n^2d>1,\qquad (m-1)^2d>u
+\end{equation}
+give $m\delta+n\eps>1$.
+\end{lemma}
+
+\begin{proof}
+The estimates transfer to every outcome. Indeed the binary
+commutation form is nondegenerate. Its pairings with the independent
+checks realize every sign pattern, so conjugation by physical Paulis
+interchanges the outcomes while changing the tested Paulis by signs
+only. Equation~\eqref{eq:defect} removes those signs.
+
+In the direct sum of matrix spaces, multiply each component in
+\eqref{eq:block} by $\sqrt{w_E/3}$. The vector on the left has norm
+at most $\eps$ since the identity has scalar compression on $V$.
+The term with $j=0$ has norm at least $(1-\delta)\sqrt d$ and the
+sum of the norms of the others is at most $\delta\sqrt u$. This
+proves~\eqref{eq:slope}, including $\delta=1$. Divide by $\sqrt d$.
+The resulting coefficients of $\delta$ and $\eps$ on the right
+are strictly below $m$ and $n$. At least one of $\delta,\eps$ is
+positive.
+\end{proof}
+
+For later use one can average the weights as well as the states.
+Suppose a finite group permutes a list of error labels, preserves
+the set of eligible states, and intertwines the defects. A bound
+on the average over the group of a weighted sum is a bound on the
+weighted sum with each weight uniformly spread over its orbit.
+We always use this same averaging for both sides of
+\eqref{eq:energies}. We average moments of the states, so neither
+rank nor the value of a cubic expression is inferred from the mean
+state.
+
+\input{moments}
+\input{short}
+\input{pairs}
+\input{verification}
+\input{references}
+\end{document}

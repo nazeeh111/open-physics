@@ -22,6 +22,12 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## Probability of a fixed pair of outcomes
+
+The [second paper](leakage/proximity.pdf) asks how much of an arbitrary isometry can lie in the joint eigenspace of two independent commuting Pauli checks. Project onto each outcome, retaining its probability as a weight. A projected frame need not have rank three and its identity compression need not be scalar. Keeping the identity among the tests makes the energy comparison valid in those cases too.
+
+The permutation and axis reductions classify the two checks. They impose no symmetry on the isometry. Further permutations of quotient Pauli labels preserve the eligible errors and are implemented by changes of basis inside a sector. Both the lower and upper calculations average the same weights. The [integer programs](leakage/README.md#reproduction) give $62\delta+77\varepsilon>1$, with $\delta$ the missed probability and $\varepsilon$ the largest $\sqrt{d(E)}$ of a weight-one or weight-two error in the same frame.
+
 ## Four sites and the cubic relations
 
 For four sites $T$, sum $d(E)$ only over Paulis of support exactly $T$ to obtain $\delta_T$. An unordered pair of such sets has intersection size one, two or three. The average of the two defects is invariant under their exchange, so three separate integer certificates give bounds for the **sum** in all cases. These restrictions hold without a purity assumption.

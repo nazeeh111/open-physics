@@ -4,6 +4,8 @@
 
 [Paper](paper/qutrit.pdf) · [LaTeX](paper/qutrit.tex) · [Source archive with certificates](paper/arxiv/qutrit.tar.gz) · [Lean 4](lean/README.md) · [Exact checks](checks/README.md) · [Search](search/README.md) · [Prior work](PRIOR.md)
 
+[Pauli checks for approximate qutrit encodings on seven qubits](leakage/proximity.pdf) · [LaTeX](leakage/proximity.tex) · [Source archive with certificates](leakage/arxiv/proximity.tar.gz) · [Reproduction and second calculation](leakage/README.md)
+
 ## The problem
 
 [QIQCOP op_4765bc6f2ac91d46](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) is [P14](../../RESEARCH_PLAN.md#p14) here. It asks whether an arbitrary error on one unknown qubit can be corrected without assistance on a three-dimensional subspace. The target over the complex numbers is
@@ -15,7 +17,17 @@ $$
 
 The last equality is required for all 21 weight-one and 189 weight-two Paulis. The scalar may depend on the Pauli. No assumption about reality, purity, stabilizers or permutation symmetry is part of the problem.
 
-## What the paper proves
+## How close could a code come to a stabilizer subspace?
+
+On the maximally mixed logical input, every stabilizer subspace of dimension at most 32 would have probability **strictly below $61/62$**. The bound holds after arbitrary local changes of basis. The [companion paper](leakage/proximity.pdf) includes approximate encoders. For any specified joint outcome of two independent commuting Pauli checks it proves
+
+$$
+62\delta+77\varepsilon>1.
+$$
+
+Here $\delta$ is the probability of missing the specified outcome and $\varepsilon$ is the largest Frobenius norm of a traceless compression in the displayed equations, divided by $\sqrt3$. The tests use the axes of the checks. At zero error this choice of axes is immaterial. The argument covers all check types, including the seven exceptions in [Zhang and Cui](https://github.com/OpenRSI-Foundation/physics-commons/issues/2176). No hypothesis forces an arbitrary solution to concentrate in one of these subspaces.
+
+## Further results in the main paper
 
 | Question | Conclusion |
 | --- | --- |
@@ -50,10 +62,13 @@ Python 3.11 or newer suffices for the proof calculations. The checks use integer
 ```sh
 python3 -I -B checks/run.py
 python3 -I -B checks/negative.py
+python3 -I -B leakage/checks/run.py
 python3 -I -B checks/paper.py --replay
 ```
 
-The last command also needs pdfLaTeX. It unpacks the source bundle in a temporary directory, checks every member, compiles the paper and runs the proofs from the extracted files. See the [verification instructions](checks/README.md) for individual checks and the [Lean instructions](lean/README.md) for formal coverage.
+The last command rebuilds the main paper and also needs pdfLaTeX. It unpacks the source bundle in a temporary directory, checks every member, compiles the paper and runs the proofs from the extracted files. See the [verification instructions](checks/README.md) for individual checks and the [Lean instructions](lean/README.md) for formal coverage.
+
+For the companion paper, use [the separate build and independent comparison](leakage/README.md#reproduction).
 
 [One missing single-site test](checks/one.txt) and [one missing pair test](checks/two.txt) are explicit $128\times 3$ sign tables. Divide by $\sqrt{128}$. They are negative controls for the full problem. The required failures are `IIIIIIX` and `IXXIIII` respectively. The leftmost letter acts on bit zero of a row number. The [direct checker](checks/candidate.py) also accepts a new matrix in the documented Gaussian-integer format.
 
