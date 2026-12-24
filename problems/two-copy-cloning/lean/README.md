@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 598 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 628 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -241,3 +241,9 @@ The [paper](../paper/product.pdf) supplies the reduction to scalar arrays, the f
 [Shifts](Cloning/Shifts.lean) proves the error and root comparisons, the sine recurrence and its summation implication, the loss estimate for replacing two maps by equal maps and the numerical implications for both witnesses. The linear algebra lemmas give the finite-rank contradiction under the complementary equations, perpendicularity and injectivity assumptions. Further lemmas check the final algebraic contradiction for the space of small norms, the scalar propagation and the quantitative conclusion from the spectral deficit estimate.
 
 The [manuscript](../paper/shifts.pdf) supplies the reduction to a row contraction, the construction on trees, the geometry and polar variation giving the complementary equations, and the analytic estimates on sequences of matrices. The [integer witnesses](../checks/shifts.py), [separate construction](../checks/shifts_cross.py), [direct Bell contractions](../checks/shifts_game.py), [algebra checks](../checks/shifts_lemmas.py) and [finite-tree bracket](../checks/shifts_tree.cpp) run outside Lean. These results concern the restricted four-setting comparison.
+
+## Computational readouts with no private register
+
+[Qubit](Cloning/Qubit.lean) checks the elimination of the two scalar equations for matching parity readouts, monotonicity of the polynomial of degree eight and a strict root bracket. The formalized estimates include the quartic factorization, bounds on its coefficients, three square inequalities and their combination into the local bound under the stated scalar hypotheses. It also checks the arithmetic converting the two certified savings to score bounds.
+
+The [paper](../paper/qubit.pdf) gives the reduction from the game, the finite partition and the derivation of these scalar hypotheses from complex vectors. The [main verifier](../checks/qubit.py), [independent interval check](../checks/qubit_cross.py), [witness](../checks/qubit_witness.py) and [complex insertion tests](../checks/qubit_orientation.py) run separately. This result assumes that each player's four original tested computational bits commute.

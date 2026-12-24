@@ -374,3 +374,7 @@ O_1=\frac1{1+u^2}\begin{pmatrix}1-u^2&2u\\-2u&1-u^2\end{pmatrix},
 $$
 
 The [rational check](checks/isolated.py) gives an excess greater than $0.00039\|D\|_F^2$. This excludes the indicated allocation. A violation of the reduced inequality gives no higher game score. Trying to improve the allocation by charging a missing match to both endpoints also leaves a gap. If the first endpoint label is $x_1\ne i$, a missing overlap at the address $(x_1,j)$ imposes no such restriction at $(i,j)$.
+
+## A qubit remaining after one mixed insertion
+
+When the original tested computational bits commute on each side and Alice has two qubits, her four address spaces are lines. Each mixed question leaves a qubit on which the two possible insertions define two binary measurements. Replacing both by one classical measurement discards their relative angle. The [operator comparison](paper/qubit.pdf) keeps the angle, uses a common bound for all of Bob’s outcomes and proves positivity at both ends of each interval. With no private space on either side, the parity cases with matching offsets require a further analytic estimate. It separates the two angles by a quartic inequality. The argument uses the one-dimensional address spaces and does not extend directly to arbitrary multiplicities.

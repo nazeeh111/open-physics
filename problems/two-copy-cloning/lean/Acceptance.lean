@@ -1014,3 +1014,55 @@ end
 #print axioms Cloning.Shifts.exitEquation
 #print axioms Cloning.Shifts.twoExits
 #print axioms Cloning.Shifts.exitPairing
+
+/-! The parity threshold and its local implication, as used by another file. -/
+section QubitAcceptance
+
+example {l x h : ℝ} (hl : 4 ≤ l) (he : Cloning.Qubit.F l x h = l*(l^2-1))
+    (hr : h^2 = Cloning.Qubit.H l x) (hs : (3*l+1+h)*h = 8*(l+1)*x*(1+x)) :
+    Cloning.Qubit.P l = 0 ∧ (571538751496186892 : ℝ)/10^18 < (l+5)/16 ∧
+      (l+5)/16 < (571538751496186893 : ℝ)/10^18 :=
+  Cloning.Qubit.exactScore hl he hr hs
+
+example {l x h y k : ℝ} (hl : 4 ≤ l) (hx : 0 ≤ x) (hh : 0 < h)
+    (hr : h^2 = Cloning.Qubit.H l x)
+    (hs : (3*l+1+h)*h = 8*(l+1)*x*(1+x)) (hy : 0 ≤ y)
+    (hk : k^2 = Cloning.Qubit.H l y) :
+    Cloning.Qubit.F l y k ≤ Cloning.Qubit.F l x h :=
+  Cloning.Qubit.scalarMaximum hl hx hh hr hs hy hk
+
+example : ((4:ℚ)*10^7+51568000-111)/(16*10^7)=57229930625/10^11 :=
+  Cloning.Qubit.twoCapValues.1
+
+end QubitAcceptance
+
+#print axioms Cloning.Qubit.radicand
+#print axioms Cloning.Qubit.growthSquare
+#print axioms Cloning.Qubit.length
+#print axioms Cloning.Qubit.quarticFactor
+#print axioms Cloning.Qubit.quarticBound
+#print axioms Cloning.Qubit.quarticAt
+#print axioms Cloning.Qubit.supportSquare
+#print axioms Cloning.Qubit.scalarMaximum
+#print axioms Cloning.Qubit.reflectionStep
+#print axioms Cloning.Qubit.ceilingPrice
+#print axioms Cloning.Qubit.projectionSquares
+#print axioms Cloning.Qubit.averageNorm
+#print axioms Cloning.Qubit.geometry
+#print axioms Cloning.Qubit.geomBound
+#print axioms Cloning.Qubit.productBounds
+#print axioms Cloning.Qubit.collectCoefficients
+#print axioms Cloning.Qubit.collectFirst
+#print axioms Cloning.Qubit.secondBound
+#print axioms Cloning.Qubit.shiftPoly
+#print axioms Cloning.Qubit.strictPoly
+#print axioms Cloning.Qubit.polyBracket
+#print axioms Cloning.Qubit.doubleRoot
+#print axioms Cloning.Qubit.resultantIdentity
+#print axioms Cloning.Qubit.eliminate
+#print axioms Cloning.Qubit.exactScore
+#print axioms Cloning.Qubit.threeSquares
+#print axioms Cloning.Qubit.localBound
+#print axioms Cloning.Qubit.closeTwoSides
+#print axioms Cloning.Qubit.endpointCriterion
+#print axioms Cloning.Qubit.twoCapValues
