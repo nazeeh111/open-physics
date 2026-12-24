@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 229 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 279 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -41,6 +41,16 @@ The following results use rectangular complex matrices on the seven-qubit space.
 [ErrorSupport](Q733/ErrorSupport.lean) proves the physical Pauli product and ordered two-step identities. It obtains the rank-124 conclusion for the analysis map given the exclusion of five orthonormal missing vectors. It also checks the triangle estimate, the final sign of the two stored integer totals, and scalar implications for the spectral bound. [SupportForms](Q733/SupportForms.lean) proves positivity of the one- and two-swap expressions from the stated contraction identities.
 
 The [paper](../extension/extension.pdf) supplies the eigenbasis choice, compression and projection identifications, the probability comparison and the min–max arguments. The [external integer certificates](../extension/checks/README.md) prove the stronger gap and the transition inequalities. Constructing the moment arrays, deriving the contraction identities on the supporting spaces, verifying all the individual rows and recomputing their integer totals remain outside Lean.
+
+## Single-error spectra and local symmetries
+
+[GramAxes](Q733/GramAxes.lean) and [AxisGeometry](Q733/AxisGeometry.lean) prove the real-plane estimates, the determinant identity and the spectral alternative from the stated scalar hypotheses. [GramCubic](Q733/GramCubic.lean) proves the two signed cubic estimates on six residual eigenvalues and the preliminary interval.
+
+[AxisSchur](Q733/AxisSchur.lean) treats both cases of the Schur bound, the fourth-power estimate and the odd sum of seven signs. [OddAxes](Q733/OddAxes.lean) and [AxisInterval](Q733/AxisInterval.lean) assemble the centered cubic and variance arguments. The latter proves the lower endpoint $0.1$ given the stated scalar data, and checks the scalar deductions for the improved error-span estimate.
+
+[ParityFive](Q733/ParityFive.lean) proves identities for the complex conditional maps, vanishing of the complement minors under the indicated hypotheses and the weighted separation argument. [AxisCertificate](Q733/AxisCertificate.lean) checks the four aggregate integer comparisons, the weighted inequality, the overlap estimate and the impurity threshold from the norm bounds.
+
+The [paper](../axes/axes.pdf) supplies the operators, axes, eigenspaces, the relation of the moment data to the physical code and the min–max steps. The [integer programs](../axes/checks/README.md) construct and verify the signed coefficient arrays and their norms. There is no end-to-end Lean proof of either theorem.
 
 ## Balanced cuts
 

@@ -1,0 +1,128 @@
+\subsection{The positive terms}
+
+For $k\in\{0,1,2\}$ let $\Gamma_k$ transpose the first $k$ slots.
+Write $\tau_k$ for $\Gamma_k$ followed by conjugation by
+$X^{\otimes5}\otimes Y\otimes Y$ on each of these slots.
+The data give six lists $(k,(c_g))$ of integers. For the logical
+and physical spaces respectively form
+\begin{equation}\label{eq:logical}
+     Q=\Gamma_k\Bigl(\sum_g c_gP_g\Bigr),\qquad
+     T=\tau_k\Bigl(M\sum_g c_gP_g\Bigr).
+\end{equation}
+The program constructs each logical matrix of size $81$ and
+checks
+\[
+ Q=Q^{\mathsf T},\qquad
+ \tr Q>0,\qquad (\tr Q)Q^2=\tr(Q^2)Q.
+\]
+Thus each is positive semidefinite. Their ranks in order are
+$81,9,1,8,54,47$. This implies $T\succeq0$. Indeed before the
+average its value for an encoder $V'$ is $3^{-4}U Q U^*$ with
+\[
+ U=\big((X^{\otimes5}\otimes Y\otimes Y)\overline{V'}\big)^{\otimes k}
+                           \otimes (V')^{\otimes(4-k)} .
+\]
+This identity follows by moving $P_g$ through the four copies of
+the encoder and doing the indicated transposes. It does not
+require a general positivity property of partial transpose.
+
+\smallskip\noindent
+\emph{Marked vectors.} Use the following three ordered lists on
+four copies of a marked site, with the bit convention above.
+\[
+ \begin{array}{c|c|l}
+ \text{list}&\text{vector}&\text{labels }a\\ \hline
+ 0&\ket a&1,2,4,8\\
+ +&(\ket a+\ket{15-a})/\sqrt2&3,5,6\\
+ -&(\ket a-\ket{15-a})/\sqrt2&3,5,6
+ \end{array}
+\]
+Give each list a diagram with respectively $4,3,3$ rows of
+weakly decreasing lengths, allowing zeroes. Use at most five
+cells in total. Put a marked site at each cell and use $\ket0$
+on unused sites. Fill the cells with indices into their list,
+weakly increasing across rows and strictly increasing down
+columns. Sum the tensor products over distinct reorderings
+within each row, independently. On each column of height $m$
+apply
+\[
+           \frac1{\sqrt{m!}}\sum_{\pi\in S_m}
+                              \operatorname{sgn}(\pi)P_\pi.
+\]
+Use lexicographic order of the three row readings, last list
+fastest. Retain the triples whose labels $a$ have total exclusive
+or $2^k-1$ or $16-2^k$. These are simply choices of test vectors.
+
+\smallskip\noindent
+\emph{Unmarked vectors.} For the two remaining sites choose one
+list each from the following three. Here $e_j$ is a computational
+unit vector on four copies, with slot 0 the \emph{most}
+significant bit as in \texttt{degree8.py}. The slot names are
+the same on all seven sites.
+\begin{align*}
+ & (e_0),\\
+ & (e_1-e_2,\ e_4-e_8,\ e_1+e_2-e_4-e_8),\\
+ & (e_5+e_{10}-e_6-e_9,\
+          e_5+e_{10}+e_6+e_9-2e_3-2e_{12}).
+\end{align*}
+Tensor the marked vectors with the two lists in order, the
+last site fastest. Each recorded integer direction specifies
+the coefficients of one vector in this product. There are
+20,034 directions in 1,646 blocks. Sum their quadratic forms
+for the corresponding operators $T$ of~\eqref{eq:logical}.
+
+\smallskip\noindent
+\emph{Evaluation.} Use a commuting variable for each marked
+letter. To undo the spin operation on a marked entry $(a,b)$,
+set $m=2^k-1$ and
+\[
+  d=(a\mathbin{\oplus}b\mathbin{\oplus}m)\mathbin{\&}m,
+  \qquad (a,b)\longmapsto(a\mathbin{\oplus}d,b\mathbin{\oplus}d),
+\]
+with $\&$ the bitwise intersection. This exchanges and complements
+the selected pairs of bits. Use the smaller letter. For a signed
+list the entry between two list vectors is the sum or difference
+of the entries for $(a,b)$ and $(a,15-b)$ by simultaneous
+complementation. Each pair of column antisymmetrizers produces
+the determinant of the local entries. Simultaneously permuting
+the sites on both sides absorbs one permutation and cancels
+the factorial. The recursion in \texttt{axisfour.py} chooses one
+entry from each nonempty row for the next column. A repeated
+index there gives a zero determinant.
+
+Discard monomials of nonzero exclusive or. For each $g$ in the
+test, permute the marked column bits before looking up the
+resulting word. On an unmarked site expand $B_d P_g$ in the
+14-element basis. Multiply each output label $e$ by
+$(-1)^{|e\cap\{0,\ldots,k-1\}|}$ for the spin transpose, and
+evaluate on the list of unit-vector combinations. Applying
+these changes independently on both unmarked sites implements
+the desired tensor product. In the integer program a signed
+row of a matrix product is packed in a power-of-two base
+strictly greater than twice an upper bound on each entry.
+This is exact since each entry is a sum of at most $14^2$
+products, and the base is chosen from that count and the
+largest absolute input entries.
+
+\subsection{Separation}
+
+Write $c\cdot x$ for the sum of these positive forms and the
+50,479 equations with their signed multipliers. For a pure code
+$c\cdot x\ge0$. With the trace coefficients of~\eqref{eq:coord}
+put
+\[
+     L_0=3473995759706202,\qquad D=3397386240.
+\]
+All $n_j$ divide $D$. Direct integer summation gives
+\begin{align}
+ R&=\sum_j (c_j+L_0 t_j)^2(D/n_j)\notag\\
+  &=8104962848948356027894597129282662101594264
+                     <198 D L_0^2 .\label{eq:R}
+\end{align}
+The input to \texttt{five.py} is \texttt{five.json} in the source
+archive, distributed separately as \texttt{five.json.gz}. By~\eqref{eq:coord} and Cauchy--Schwarz,
+\begin{equation}\label{eq:margin}
+ |c\cdot x+L_0|\le\sqrt{R/(3456D)}<L_0/4 .
+\end{equation}
+In particular $c\cdot x<-3L_0/4$, which is impossible for a
+pure solution. This proves Theorem~\ref{thm:parity}.\qed

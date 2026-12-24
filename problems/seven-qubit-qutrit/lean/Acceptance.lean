@@ -458,3 +458,103 @@ import Q733
 #print axioms Q733.SupportForms.two_swap
 #check Q733.SupportForms.one_swap
 #print axioms Q733.SupportForms.one_swap
+#check Q733.GramAxes.seven_mass
+#print axioms Q733.GramAxes.seven_mass
+#check Q733.GramAxes.combine
+#print axioms Q733.GramAxes.combine
+#check Q733.GramAxes.aligned
+#print axioms Q733.GramAxes.aligned
+#check Q733.GramAxes.real_compression
+#print axioms Q733.GramAxes.real_compression
+#check Q733.GramAxes.plane_estimate
+#print axioms Q733.GramAxes.plane_estimate
+#check Q733.GramAxes.spectral_split
+#print axioms Q733.GramAxes.spectral_split
+#check Q733.GramAxes.gram_bound
+#print axioms Q733.GramAxes.gram_bound
+#check Q733.GramAxes.endpoints
+#print axioms Q733.GramAxes.endpoints
+#check Q733.AxisGeometry.wedge
+#print axioms Q733.AxisGeometry.wedge
+#check Q733.AxisGeometry.plane_loss
+#print axioms Q733.AxisGeometry.plane_loss
+#check Q733.AxisGeometry.triple
+#print axioms Q733.AxisGeometry.triple
+#check Q733.AxisGeometry.sum_estimate
+#print axioms Q733.AxisGeometry.sum_estimate
+#check Q733.AxisGeometry.off_diagonal
+#print axioms Q733.AxisGeometry.off_diagonal
+#check Q733.GramCubic.compressed
+#print axioms Q733.GramCubic.compressed
+#check Q733.GramCubic.positive_real
+#print axioms Q733.GramCubic.positive_real
+#check Q733.GramCubic.real_pair
+#print axioms Q733.GramCubic.real_pair
+#check Q733.GramCubic.small_eigenvalues
+#print axioms Q733.GramCubic.small_eigenvalues
+#check Q733.GramCubic.cubic_minorant
+#print axioms Q733.GramCubic.cubic_minorant
+#check Q733.GramCubic.negative_bound
+#print axioms Q733.GramCubic.negative_bound
+#check Q733.GramCubic.positive_bound
+#print axioms Q733.GramCubic.positive_bound
+#check Q733.GramCubic.sharpen
+#print axioms Q733.GramCubic.sharpen
+#check Q733.GramCubic.interval
+#print axioms Q733.GramCubic.interval
+#check Q733.OddAxes.centered_upper
+#print axioms Q733.OddAxes.centered_upper
+#check Q733.OddAxes.centered_cubic
+#print axioms Q733.OddAxes.centered_cubic
+#check Q733.OddAxes.sign_variance
+#print axioms Q733.OddAxes.sign_variance
+#check Q733.OddAxes.variance_gain
+#print axioms Q733.OddAxes.variance_gain
+#check Q733.OddAxes.schur_refinement
+#print axioms Q733.OddAxes.schur_refinement
+#check Q733.OddAxes.odd_contradiction
+#print axioms Q733.OddAxes.odd_contradiction
+#check Q733.AxisSchur.gap_sum
+#print axioms Q733.AxisSchur.gap_sum
+#check Q733.AxisSchur.gap_equal
+#print axioms Q733.AxisSchur.gap_equal
+#check Q733.AxisSchur.fourth_power
+#print axioms Q733.AxisSchur.fourth_power
+#check Q733.AxisSchur.odd_identity
+#print axioms Q733.AxisSchur.odd_identity
+#check Q733.ParityFive.complementary
+#print axioms Q733.ParityFive.complementary
+#check Q733.ParityFive.complement_kernel
+#print axioms Q733.ParityFive.complement_kernel
+#check Q733.ParityFive.vanishing_minors
+#print axioms Q733.ParityFive.vanishing_minors
+#check Q733.ParityFive.margin
+#print axioms Q733.ParityFive.margin
+#check Q733.ParityFive.exclusion
+#print axioms Q733.ParityFive.exclusion
+#check Q733.AxisCertificate.triangle
+#print axioms Q733.AxisCertificate.triangle
+#check Q733.AxisCertificate.weighted
+#print axioms Q733.AxisCertificate.weighted
+#check Q733.AxisCertificate.projection_overlap
+#print axioms Q733.AxisCertificate.projection_overlap
+#check Q733.AxisCertificate.impurity
+#print axioms Q733.AxisCertificate.impurity
+#check Q733.AxisCertificate.axes_total
+#print axioms Q733.AxisCertificate.axes_total
+#check Q733.AxisCertificate.minus_total
+#print axioms Q733.AxisCertificate.minus_total
+#check Q733.AxisCertificate.plus_total
+#print axioms Q733.AxisCertificate.plus_total
+#check Q733.AxisCertificate.mixed_total
+#print axioms Q733.AxisCertificate.mixed_total
+#check Q733.AxisInterval.centered
+#print axioms Q733.AxisInterval.centered
+#check Q733.AxisInterval.sharp_lower
+#print axioms Q733.AxisInterval.sharp_lower
+#check Q733.AxisInterval.bounds
+#print axioms Q733.AxisInterval.bounds
+#check Q733.AxisInterval.support_comparison
+#print axioms Q733.AxisInterval.support_comparison
+#check Q733.AxisInterval.support_threshold
+#print axioms Q733.AxisInterval.support_threshold

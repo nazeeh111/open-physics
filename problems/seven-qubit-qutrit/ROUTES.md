@@ -22,6 +22,16 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## Spectral bounds without a symmetry assumption
+
+The [single-error calculation](axes/geometry.tex) takes a complex extreme eigenvector and rotates its phase until its real and imaginary parts are orthogonal. The real part selects one axis on each qubit. These axes depend on the putative encoder. The [moment inequalities](axes/moments.tex) hold for every choice, so no alignment of the code itself is required. A real-vector calculation alone can miss an eigenvalue of the complex matrix.
+
+The fourth inequality keeps the couplings to the identity. With any choice of signs, a sum of seven commuting one-site Pauli axes has odd integer outcomes. Its second moment is at least one. Applying this to signs determined by a real eigenvector rules out a nearly flat spectrum of the six remaining eigenvalues. A [control](axes/audit/controls.py) satisfies the four moment inequalities but fails this odd-sign test. The interval for the single-error eigenvalues also tightens the [bound for all 211 translates](axes/odd.tex).
+
+## Pointwise products on pure codes
+
+The [four-copy calculation](axes/parity.tex) assumes a local product acts by one common phase. Only under this hypothesis does the earlier classification reduce the problem to a five-site parity. Applying a rank-one complement twice to the same marked outcome gives 385 further equations. The equations using purity are kept separate so their contribution can be [estimated for arbitrary means](axes/impurity.tex). An impure solution with squared low-weight means summing to more than $3\cdot10^{-11}$ could still have such a product. A solution of either kind could have trivial symmetry.
+
 ## Probability of a fixed pair of outcomes
 
 The [second paper](leakage/proximity.pdf) asks how much of an arbitrary isometry can lie in the joint eigenspace of two independent commuting Pauli checks. Project onto each outcome, retaining its probability as a weight. A projected frame need not have rank three and its identity compression need not be scalar. Keeping the identity among the tests makes the energy comparison valid in those cases too.
@@ -91,7 +101,7 @@ A product of seven local Pauli axes acting as a common scalar can be put into st
 
 For six sites the seventh qubit can remain entangled with the others. A basis of fourteen matrices describes the average on its four copies. A bound on the fourth moment of the overlap uses the first moment of the twirl. The resulting weighted remainder contradicts positivity, including for codes with nonzero scalar expectations.
 
-Only weight five is left for a nonidentity product unitary acting by a common phase. On the sixteen even strings of five bits, the characters of weight at most two give the whole Fourier basis. Thus conditioning on such a string produces a scaled isometry to two qubits whenever its probability is nonzero. A Fourier bound first forces at least thirteen strings. A missing string can be moved to zero. The average then keeps that string fixed and uses the rank-one complements of the conditional isometries. An integer certificate rules out the missing string. All sixteen must occur. The argument leaves the symmetry itself possible.
+Only weight five is left for a nonidentity product unitary acting by a common phase. On the sixteen even strings of five bits, the characters of weight at most two give the whole Fourier basis. Thus conditioning on such a string produces a scaled isometry to two qubits whenever its probability is nonzero. A Fourier bound first forces at least thirteen strings. A missing string can be moved to zero. The average then keeps that string fixed and uses the rank-one complements of the conditional isometries. An integer certificate rules out the missing string. All sixteen must occur. The argument for the sixteen outcomes alone leaves the symmetry possible. The four-copy test above excludes it under purity.
 
 ## Spin pairings with a single error
 

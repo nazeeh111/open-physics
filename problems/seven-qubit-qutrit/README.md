@@ -8,6 +8,8 @@
 
 [Error spans and omitted Pauli tests for a qutrit in seven qubits](extension/extension.pdf) · [LaTeX](extension/extension.tex) · [Source archive with certificates](extension/arxiv/extension.tar.gz) · [Exact checks and reproduction](extension/README.md)
 
+[Single-error spectra and local symmetries of a qutrit in seven qubits](axes/axes.pdf) · [LaTeX](axes/axes.tex) · [Source archive with certificates](axes/arxiv/axes.tar.gz) · [Reproduction and independent checks](axes/README.md)
+
 ## The problem
 
 [QIQCOP op_4765bc6f2ac91d46](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) is [P14](../../RESEARCH_PLAN.md#p14) here. It asks whether an arbitrary error on one unknown qubit can be corrected without assistance on a three-dimensional subspace. The target over the complex numbers is
@@ -19,9 +21,21 @@ $$
 
 The last equality is required for all 21 weight-one and 189 weight-two Paulis. The scalar may depend on the Pauli. No assumption about reality, purity, stabilizers or permutation symmetry is part of the problem.
 
+## What would a single error do?
+
+The 66 columns of $E_i V$, for the identity and 21 single-site Paulis, have Gram matrix $G\otimes I_3$ where $G_{ij}=\mathrm{tr}(VV^\dagger E_i E_j)/3$. The [spectral theorem](axes/axes.pdf) gives
+
+$$
+  0.1 I_{22}\prec G\prec 1.87 I_{22}.
+$$
+
+The theorem covers arbitrary complex encoders, including the possibility that the error images start out dependent. The lower bound rules out that dependence. The proof of both bounds uses the imaginary entries of $G$.
+
+The same paper shows that a product of local unitaries acting by a common phase on the code must be scalar on the entire space if the sum of squared low-weight means is at most $3\cdot 10^{-11}$. This holds in particular for a pure code, where all 210 means vanish. Nontrivial logical gates are still possible as far as this result goes.
+
 ## How much space would the errors occupy?
 
-The [error-span paper](extension/extension.pdf) proves that the identity and all 210 errors applied to the three columns would span **at least 124 of the 128 dimensions**. The proof retains the projector onto the 66 single-error images. At least 124 eigenvalues of the sum of all 211 image projectors exceed $10^{-11}$. The images fill the entire space if the sum of squared low-weight means of the normalized projector is at most $17/2500$. This includes pure codes. In that case no additional state could remain distinguishable from the code after an arbitrary single-qubit error.
+The [error-span paper](extension/extension.pdf) proves that the identity and all 210 errors applied to the three columns would span **at least 124 of the 128 dimensions**. The proof retains the projector onto the 66 single-error images. The [new Gram bounds](axes/odd.tex) imply that at least 124 eigenvalues of the sum of the 211 image projectors exceed $4\cdot10^{-8}$, improving the earlier threshold $10^{-11}$. The images fill the entire space if the sum of squared low-weight means of the normalized projector is at most $17/2500$. This includes pure codes. In that case no additional state could remain distinguishable from the code after an arbitrary single-qubit error.
 
 Removing any one test permits dimension four. On every three-plane in any such four-dimensional solution, the omitted compression is more than $651/1000$ from the scalars in operator norm for a single-site omission, and exactly one away for a pair. Thus no restriction to three columns restores the last equation. A general qutrit code need not have a four-dimensional extension.
 
@@ -72,12 +86,13 @@ python3 -I -B checks/run.py
 python3 -I -B checks/negative.py
 python3 -I -B leakage/checks/run.py
 python3 -I -B extension/checks/run.py
+python3 -I -B axes/checks/run.py
 python3 -I -B checks/paper.py --replay
 ```
 
 The last command rebuilds the main paper and also needs pdfLaTeX. It unpacks the source bundle in a temporary directory, checks every member, compiles the paper and runs the proofs from the extracted files. See the [verification instructions](checks/README.md) for individual checks and the [Lean instructions](lean/README.md) for formal coverage.
 
-Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction) and [error spans](extension/README.md#reproduction).
+Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction) and [spectra and symmetries](axes/README.md#reproduction).
 
 [One missing single-site test](checks/one.txt) and [one missing pair test](checks/two.txt) are explicit $128\times 3$ sign tables. Divide by $\sqrt{128}$. They are negative controls for the full problem. The required failures are `IIIIIIX` and `IXXIIII` respectively. The leftmost letter acts on bit zero of a row number. The [direct checker](checks/candidate.py) also accepts a new matrix in the documented Gaussian-integer format.
 
