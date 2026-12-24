@@ -29,6 +29,16 @@ The listed result folders are defaults for new work. Existing folders containing
 | [P15](#p15) | Bell Threshold — two-qubit Werner locality at 69.2% | [`problems/werner-projective`](problems/werner-projective/README.md) |
 | [P17](#p17) | Exact two-copy value of the quantum cloning game | [`problems/two-copy-cloning`](problems/two-copy-cloning/README.md) |
 
+<a id="parallel-qsp"></a>
+
+## Optimal direct factorization for parallel QSP
+
+**Additional question, 24 December 2026.** [Martyn, Rossi, Cheng, Liu and Chuang](https://doi.org/10.22331/q-2025-08-27-1834) ask about the measurement cost of directly factoring a generic polynomial. For a real polynomial $R$ of degree $2D$, nonnegative on the entire real line and normalized on $[-1,1]$, minimize $\prod_j\|F_j\|_\infty$ subject to $R=\prod_j|F_j|^2$ and $\deg F_j\le\lceil D/k\rceil$. Does this worst minimum grow at most polynomially in $D$ for two threads?
+
+The [preprint](problems/parallel-qsp/paper/direct.pdf) answers yes for every fixed $k$. The logarithm of the worst minimum has sharp order $k\log(1+D/k)$ uniformly for $D,k\ge2$. For two threads the upper bound is $400\lceil D/2\rceil^2$. A fixed bound of at least two on the number of root types gives sharp order $\sqrt D$. The unrestricted exponent is open. The [certified optimizer](problems/parallel-qsp/software/README.md) and [Lean proofs](problems/parallel-qsp/lean/README.md) have different scopes.
+
+The original paper already gave polynomial measurement bounds via sums of basis terms. [Muramatsu, Senda and Kawachi](https://ken.ieice.org/ken/paper/20261105y2a6/eng/) reported numerical results for sampled factorizations. The [prior-work check](problems/parallel-qsp/PRIOR.md) distinguishes those results, classical inequalities for prescribed factors and the separate [multivariable synthesis question](#mqsp).
+
 <a id="mqsp"></a>
 
 ## A48 · Single-entry synthesis in multivariable QSP

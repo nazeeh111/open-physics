@@ -1,0 +1,3354 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.8in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Direct factorization costs in parallel quantum signal processing}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cheb}{\mathcal C}
+\newcommand{\cost}{\mathcal K}
+\newcommand{\As}{\mathcal A}
+\newcommand{\Wgt}{\mathcal W}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arsh}{\operatorname{arsinh}}
+\raggedbottom
+\title[Direct factorization costs in parallel QSP]{Direct factorization costs in parallel\\ quantum signal processing}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Polynomial factorization, parallel quantum signal processing, uniform norm,
+logarithmic potentials, discrepancy, certified optimization}
+\begin{document}
+\begin{abstract}
+A globally nonnegative polynomial of degree $2D$ can be written as a
+product of squared moduli of $k$ complex polynomials of degree at most
+$\lceil D/k\rceil$. How small can the product of their uniform norms be
+when the input has norm one on $[-1,1]$?
+We prove that the logarithm of the worst minimum is of order
+$k\log(1+D/k)$, uniformly for $D,k\ge2$.
+Thus a single direct factorization has polynomial cost at every fixed
+thread count. For two threads our upper bound is quadratic in $D$.
+The construction exchanges roots to increase a product of Vandermonde
+determinants. A second construction uses discrepancy bounds for harmonic
+moments and permits prescribed loads. We obtain an exact extremal formula
+for two root types and a sharp equivalent in that class. With a fixed
+bound of at least two on the number of distinct types the two-thread
+order is $\sqrt D$, uniformly in the locations, and there is a
+polynomial-time exact algorithm on dense rational inputs even for
+variable thread count.
+Deciding whether the cost is one is NP-hard at two threads.
+At fixed thread count we give a quasipolynomial-time approximation
+scheme for the optimum.
+For even inputs we compare direct factorizations with signed products of
+squared Chebyshev polynomials. Either strategy can win by a polynomial factor.
+A quadratic filter family also beats every exact finite mixture of
+bounded single-copy polynomial responses in a depth-weighted model.
+At growing width we give a separation even against mixtures of
+serial responses and parallel basis products with a small allowed bias.
+We give independently checkable certificates of optimal root allocations,
+continuous norms and finite dictionary costs, including examples from
+entropy estimation and a fixed observable run with two to eight threads.
+\end{abstract}
+\maketitle
+
+\section{The direct problem}
+
+Write $I=[-1,1]$ and $\norm f=\max_{x\in I}|f(x)|$. Let $\mathcal P_D$
+be the real polynomials of degree $2D$, nonnegative on $\R$, with
+$\norm R=1$. For $k\ge1$ put $M=\ceil{D/k}$ and define
+\begin{equation}\label{def}
+ K_k(R)=\min\left\{\prod_{j=1}^k\norm{F_j}:
+ R(x)=\prod_{j=1}^k |F_j(x)|^2 \ (x\in\R),\
+ F_j\in\C[x],\ \deg F_j\le M\right\}.
+\end{equation}
+Write $\cost_{D,k}=\sup_{R\in\mathcal P_D} K_k(R)$ for the worst minimum.
+We allow constant threads and any allocation obeying the cap. All logs
+without a base are natural. The normalization is essential. For an
+unnormalized nonzero input $R$ we will write $K_k(R)$ for
+$K_k(R/\norm R)$ and keep the physical scale $\norm R$ explicit.
+
+Martyn, Rossi, Cheng, Liu and Chuang \cite{M} introduced this cost in
+parallel quantum signal processing (QSP). For a density matrix $\rho$,
+a direct factorization estimates $\tr(\rho^k R(\rho))$ with a bounded
+outcome rescaled by $\norm R\prod_j\norm{F_j}^2$ when the $F_j$ factor
+the normalized input. Consequently the optimal direct measurement bound
+in this model is proportional to $\norm R^2 K_k(R)^4$ at fixed statistical
+accuracy and confidence. The authors give polynomial measurement bounds
+for fixed $k$ by decomposing a target into a \emph{sum} of tractable
+terms \cite[Theorems 4.2 and 4.3, Appendices D and E]{M}.
+Their question about the cost of factoring a generic polynomial
+\cite[Section 6]{M} concerns a single product.
+
+\begin{theorem}\label{main}
+There are absolute positive constants $c,C$ such that for all $D,k\ge2$,
+\[
+ c k\log(1+D/k) \ \le\ \log\cost_{D,k}\
+ \le\ C k\log(1+D/k).
+\]
+For two threads, in particular,
+\[
+ (1+o(1))\sqrt{2D/\omega}\ \le\ \cost_{D,2}\ \le\ 400\ceil{D/2}^2,
+ \qquad \omega>0,\quad \omega\ee^\omega=\ee^{-1}.
+\]
+The constructive upper bound for $2\le k\le D$ is $(400 M^2)^{k-1}$.
+The lower equivalent
+is sharp among inputs with at most two root types, with conjugate roots
+counted as the same type. With any fixed bound $r\ge2$ on the
+number of distinct types, the two-thread worst minimum has order
+$\Theta_r(\sqrt D)$.
+\end{theorem}
+
+In particular, a bound polynomial in $D$ holds for every bounded thread
+count. It fails along any sequence with $D,k\to\infty$. Indeed for
+$k\le\sqrt D$ the lower logarithm dominates a constant times $k\log D$,
+and for $k\ge\sqrt D$ use monotonicity of $t\log(1+D/t)$.
+Taking $k$ of order $\sqrt D$ also rules out $D^{O(1)}\exp(O(k))$
+uniformly. The theorem gives a sharp order for the logarithm. The best
+unrestricted power at two threads remains open. For $k=1$ or $D\le1$
+the answer is one. Theorems~\ref{hard} and \ref{sweep} below address
+exact optimization and approximation on individual inputs.
+Theorem~\ref{profilethm} gives exact optimization with few types.
+Theorem~\ref{notchthm} compares a direct product with both optimized
+signed words and randomized serial responses.
+Section~\ref{hybrid} considers mixtures of the two comparison classes.
+
+\subsection{Root allocations and the order of the quantifiers}
+The fundamental theorem of algebra, even multiplicities of real zeros
+and conjugate symmetry give
+\begin{equation}\label{roots}
+ R=c|P|^2,\qquad P(x)=\prod_{i=1}^D(x-z_i),\qquad
+ \Im z_i\ge0,\quad c>0 .
+\end{equation}
+When $R$ is normalized, $\sqrt c=1/\norm P$. A real root of multiplicity $2a$ contributes $a$ objects and a nonreal
+conjugate pair of multiplicities $a,a$ contributes $a$ objects. Conversely,
+write $F^*(z)=\overline{F(\bar z)}$. The identity
+$R=\prod_j F_j F_j^*$ is polynomial. Comparison of multiplicities
+shows that every feasible choice gives an allocation of these very
+objects. Individual roots can be conjugated freely, and only the product
+of the moduli of the leading coefficients is fixed. Thus, with
+$P_B(x)=\prod_{i\in B}(x-z_i)$,
+\begin{equation}\label{allocation}
+ K_k(R)=\min_{\substack{B_1\sqcup\cdots\sqcup B_k=[D]\\ |B_j|\le M}}
+       \frac{\prod_j\norm{P_{B_j}}}{\norm P}\ \ge1.
+\end{equation}
+This proves attainment and gives an exact finite minimization for each
+input. At algebraic input one can compare real algebraic numbers at
+endpoints and critical points. Equalities can be decided exactly this
+way even when interval refinement alone would fail to terminate.
+
+Classical inequalities bound this quotient for \emph{every} choice of
+the factors. On $I$, Kneser's two-factor inequality and Borwein's
+multifactor inequality \cite{B,PR} have exponential worst cases.
+For example, splitting the positive and negative zeros of $T_{2m}$
+between two bins attains the classical two-factor bound at equal degrees.
+We prove in Section~\ref{real} that the very same input $T_{2m}^2$ has
+$K_2=3+2\sqrt2$. Here $T_a(\cos\theta)=\cos(a\theta)$.
+At $k\ge D\ge1$ every object is a singleton, so Borwein's inequality
+and the zeros of $T_D$ give the exact answer
+\begin{equation}\label{singleton}
+ \cost_{D,k}=2^{D-1}\prod_{a=1}^{\floor{D/2}}
+ \left(1+\cos\frac{(2a-1)\pi}{2D}\right)^2
+ \sim \tfrac12 B^D,
+\end{equation}
+where $B=2\exp(\frac2\pi\int_0^{\pi/2}\log(1+\cos t)\,dt)
+=3.209912\ldots$. For precision about the prefactor, apply midpoint
+summation to the log of the finite product \cite[(1.4)]{PR}.
+The log summand has bounded second derivative and vanishes at $\pi/2$,
+so even for odd $D$ the logarithmic error is $O(1/D)$.
+The prefactor comes from $2^{D-1}$.
+Prescribing multiplicities and varying the nodes of a monic polynomial
+to minimize its norm, as in the Bojanov--Chebyshev problem \cite{FNR},
+also changes the optimization.
+
+Muramatsu, Senda and Kawachi \cite{MSK} report a numerical advantage
+for the best sampled factorization of a high-order entropy polynomial
+over a previous decomposition, for the thread counts in their comparison.
+We test that phenomenon with explicit new inputs, exact optima and
+optimized signed decompositions. We know of no general bound for
+\eqref{allocation} in these sources. All variables in \eqref{roots}
+refer to a single scalar signal. Multivariable QSP \cite{RC} asks a
+different synthesis question for several signal operators.
+
+
+\section{A quadratic bound by root exchanges}\label{exchange}
+
+The following algorithm treats all the bins together. The key quantity
+is the product of distances \emph{within} bins. Maximizing a Vandermonde
+determinant is familiar from Fekete points and polynomial interpolation
+\cite{SV}. Here the points are supplied and we vary a partition.
+The stopping criterion concerns the change in two determinants at once.
+
+\begin{theorem}\label{quad}
+Let $D\ge1$, $k\ge2$, $M=\ceil{D/k}$. For any list of $D$ roots as
+in \eqref{roots}, including repeated roots, there is a partition with
+\[
+                    \prod_j\norm{P_{B_j}}\le
+               (400 M^2)^{k-1}\norm P.
+\]
+The algorithm uses a polynomial number of bit operations given indexed
+root approximations with the absolute accuracy specified below and a
+bit bound on their magnitudes.
+\end{theorem}
+
+\subsection{Algorithm}
+Set $h=1/(4M^2)$. Give each root a distinct Gaussian rational proxy
+within $h/(64M)$, and add $kM-D$ padding points $128M+j$ for
+$1\le j\le kM-D$. For example, take $q=2^{-\ceil{\log_2(1024M^3)}}$,
+approximate each root within $q$, round both coordinates to the nearest
+multiple of $q$, then add $qi/(D+1)$ to the real part for index
+$i=1,\ldots,D$. This costs less than $3q$ in displacement and makes
+the real parts pairwise distinct and nonintegral.
+
+Partition the proxies into $k$ bins of size $M$. While exchanging a
+point with a point of another bin increases
+\[
+             V=\prod_A\ \prod_{\{a,b\}\subset A}|a-b|
+\]
+by a factor strictly larger than two, make such an exchange. Here the
+inner product runs over unordered pairs of distinct indices. At
+termination, discard the padding and use the \emph{original} roots at
+their assigned indices. We use the same bin name for a set of proxies
+and its index set.
+
+All comparisons can use squared distances. If $|z_i|\le2^b$ with
+$b\ge1$, all distances lie between $q/(D+1)$ and
+$2^{b+O(\log(2D))}$. For $k\le D$ we have $kM\le2D$, so the log of
+the possible ratio of largest to smallest $V$ is
+$O(D^2(b+\log(2D)))$. This bounds the number of swaps. Scanning all
+pairs and comparing products of these rational distances has polynomial
+bit cost because the common coordinate denominator is $(D+1)/q$.
+When $k>D$ only singleton bins and constants are needed.
+The bound on the algorithm excludes obtaining the root list from
+coefficients. The verification of the numerical root lists is described
+in Section~\ref{algorithm}.
+
+\subsection{The exchange identity}
+For a proxy bin $A$ write $S_A(t)=\sum_{a\in A}|t-a|^{-1}$.
+The next identity connects a local stopping condition to an estimate
+at two unrelated evaluation points.
+
+\begin{lemma}\label{cross}
+Take distinct bins $A,B$ at termination. Let $f,g$ be the monic products
+over their respective proxies. If $s,t$ avoid the proxies and
+$|s-t|\le2$, then
+\[
+ \left|\frac{f(s)g(t)}{g(s)f(t)}\right|
+ \le 2\big(M+2S_B(s)\big)\big(M+2S_A(t)\big).
+\]
+\end{lemma}
+\begin{proof}
+Put $u_a=g(a)/f'(a)$ and $v_b=f(b)/g'(b)$. Exchanging $a$ and $b$
+multiplies $V$ by $|u_a v_b|/|b-a|^2$, which is at most two.
+We claim that
+\begin{equation}\label{partialfrac}
+ \frac{f(s)g(t)}{g(s)f(t)}
+ =1+\sum_{a\in A,\ b\in B}
+ \frac{u_av_b}{(b-a)^2}\,
+ \frac{(s-t)(b-a)}{(s-b)(t-a)} .
+\end{equation}
+Indeed $f(s)/g(s)=1+\sum_b v_b/(s-b)$ since both products are
+monic of the same degree, and similarly $g(t)/f(t)=1+\sum_a u_a/(t-a)$.
+Evaluating the two expansions at the other zeros gives
+$\sum_b v_b/(a-b)=-1$ and $\sum_a u_a/(b-a)=-1$.
+Use these in the single sums after multiplying the expansions.
+The numerator after collecting over $(b-a)(s-b)(t-a)$ is
+$-(t-a)+(s-b)+(b-a)=s-t$, proving \eqref{partialfrac}.
+Now $|b-a|\le|b-s|+|s-t|+|t-a|$. Apply the exchange bound to each
+term of \eqref{partialfrac} and sum to get
+$1+4M(S_B(s)+S_A(t))+8S_B(s)S_A(t)$, which suffices.
+\end{proof}
+
+For $s,t\in I-\ii h$ the distances to the original roots are at
+least $h$. Replacing a root by its proxy changes either distance by
+a relative amount at most $1/(64M)$. The ratio of those distances
+therefore changes by a factor at most $\exp(1/(16M))$ in either
+direction. The corresponding ratio for a padding point is at most
+$1+2/(128M-1)\le\exp(1/(16M))$. There are $2M$ ratios in
+Lemma~\ref{cross}. Thus by $\exp(1/8)<5/4$ the actual bin products obey
+\begin{equation}\label{rhopair}
+ \rho_{AB}(s,t):=
+ \left|\frac{P_A(s)P_B(t)}{P_B(s)P_A(t)}\right|
+ \le \tfrac52\big(M+2S_B(s)\big)\big(M+2S_A(t)\big).
+\end{equation}
+The shift prevents singularities even when several original roots coincide.
+
+\subsection{How many roots can be close to a large value?}
+Bounding every reciprocal distance by $1/h$ would lose a factor $M$.
+Instead we use a zero count and keep the dependence on the value of
+the whole polynomial. Put
+\[
+ U=\norm P\exp(D\sqrt{2h}),\qquad L(s)=\log(U/|P(s)|),\qquad s\in I-\ii h .
+\]
+\begin{lemma}\label{rootsum}
+$L(s)\ge0$ and
+\[
+ M+\frac{2}{k-1}\sum_B S_B(s)
+ \le 60M^2\left(1+\frac{L(s)}{k-1}\right).
+\]
+\end{lemma}
+\begin{proof}
+A point $v$ at distance at most $d$ from $I$ satisfies
+$|P(v)|\le\norm P\exp(D\sqrt{2d})$.
+To see this, write $v=(w+w^{-1})/2$ with $|w|\ge1$.
+The maximum modulus principle applied on the exterior, including
+infinity, to $w^{-D}P((w+w^{-1})/2)$ gives the bound $\norm P|w|^D$.
+Moreover
+$\cosh(\log|w|)=(|v-1|+|v+1|)/2\le1+d$.
+In particular $L(s)\ge0$.
+
+Let $N(r)$ count the original roots at distance at most $r$ from $s$,
+with multiplicity. For $r\ge h$, Jensen's formula at radius $2r$
+and the preceding growth estimate give
+\[
+ N(r)\log 2\le L(s)+D\sqrt{6r}.
+\]
+One may first take a slightly larger radius to avoid boundary zeros
+and then pass to the limit. Integrating gives
+\[
+ \sum_i\frac1{|s-z_i|}=\int_h^\infty N(r)\frac{dr}{r^2}
+ \le\frac{4M^2L(s)+4\sqrt6\,DM}{\log2}.
+\]
+The proxy sum is at most $64/63$ times this sum plus
+$(k-1)/(128M-1)$. Use $D\le kM$, $k/(k-1)\le2$ and
+$1+2/127+(64/63)16\sqrt6/\log 2<60$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{quad}]
+Choose $x_A$ attaining $\norm{P_A}$ and set $s_A=x_A-\ii h$.
+Moving downward increases every distance to an original root.
+Collecting the terms in the pair quotients gives the exact identity
+\[
+ \left(\prod_A|P_A(s_A)|\right)^k=
+ \prod_A |P(s_A)|\prod_{A<B}\rho_{AB}(s_A,s_B).
+\]
+For each $A$, the arithmetic-geometric mean inequality over the other
+bins and Lemma~\ref{rootsum} imply
+\[
+ \begin{aligned}
+ |P(s_A)|\prod_{B\ne A}(M+2S_B(s_A))
+ &\le U\ee^{-L(s_A)}(60M^2)^{k-1}
+          \left(1+\frac{L(s_A)}{k-1}\right)^{k-1}\\
+ &\le U(60M^2)^{k-1}.
+ \end{aligned}
+\]
+Using \eqref{rhopair} and taking $k$th roots bounds the quotient by
+\[
+ \exp(k/\sqrt2)\big(60\sqrt{5/2}\,M^2\big)^{k-1}
+ \le(400M^2)^{k-1},
+\]
+since $k/(k-1)\le2$ and $60\sqrt{5/2}\exp(\sqrt2)<400$.
+\end{proof}
+
+This proves the upper bound of Theorem~\ref{main} for $k\le D$.
+For $k>D$ use \eqref{singleton} and $k\log(1+D/k)\ge D/2$.
+The exchange rule controls a single product and need not minimize
+the quotient on a particular input.
+
+\section{A prescribed split by harmonic moments}\label{split}
+
+The exchange method permits padding to move between bins. We now
+prove an independent bound for any requested split size. This proof
+gives a different algorithm and underlies the formalization described
+in Section~\ref{formal}.
+
+Fix $n\ge1$ complex roots in the closed upper half-plane and a desired
+size $m\in\{0,\ldots,n\}$. We will choose a set $A$ of size $m$ so that
+\begin{equation}\label{splitbound}
+ \norm{P_A}\norm{P_{A^c}}\ \le\ (16n)^{2304}\norm P.
+\end{equation}
+The main difficulty is simultaneous control at points arbitrarily close
+to roots. First we move the evaluation point away from every root. Then
+we balance a logarithmic potential, up to error $O(\log n)$, by local
+moment constraints. The resulting assignment is independent of the
+evaluation point.
+
+\subsection{Separation and compactification}
+Put $h=1/(4n^2)$, $y=x-\ii h$ for $x\in I$, and set
+\[
+ w_i=\frac{z_i-\ii}{z_i+\ii},\qquad s=\frac{y-\ii}{y+\ii}.
+\]
+Moving down increases all distances to roots. On the other hand
+Markov's inequality on $I$ gives $\norm{P'}\le n^2\norm P$ for complex
+coefficients by taking the real projection in the direction of $P'(x)$
+at each $x$. Iterating and summing the Taylor series gives
+\begin{equation}\label{markov}
+ |P(y)|\le \ee^{n^2h}\norm P=\ee^{1/4}\norm P.
+\end{equation}
+We have $|w_i|\le1$ and $1+h/2\le |s|\le5/3$ by
+$|s|^2=1+4h/(x^2+(1-h)^2)$. The identity
+\begin{equation}\label{cayley}
+ |y-z_i|= |s-w_i|\, |y+\ii|\, |z_i+\ii|/2
+\end{equation}
+separates the two variables except in a bounded region. In a sum
+with weights of total mass zero, the term in $\log|y+\ii|$ disappears
+and the term in $\log|z_i+\ii|$ contributes a constant independent of $x$.
+
+\subsection{Rounding on a tree}
+Subdivide the square $[-1,1]^2$ dyadically. A level $\ell$ square has
+circumradius $r_\ell=\sqrt2\,2^{-\ell}$. Use the depth
+$H=\ceil{\log_2(256n^3)}$. For each object choose a level $H$ center
+$v_i$ with $|w_i-v_i|\le2r_H$, for instance the center of a cell
+containing $w_i$. Ties can be broken arbitrarily. This tolerance also
+allows snapping from approximate data. Then $|s-v_i|\ge h/4$, and
+\begin{equation}\label{snap}
+ \sum_i\big|\log|s-w_i|-\log|s-v_i|\big|
+ \le 8nr_H/h\le1 .
+\end{equation}
+
+\begin{lemma}\label{round}
+Write $p=m/n$. One can choose labels $a_i\in\{0,1\}$ with
+$\sum_i a_i=m$ such that in every cell $B$ of the tree
+\begin{equation}\label{mom}
+ \left|\sum_{v_i\in B}(a_i-p)Q(v_i)\right|
+ \le 5\max_{v\in B}|Q(v)|
+\end{equation}
+for every real harmonic polynomial $Q$ of degree at most two.
+\end{lemma}
+
+\begin{proof}
+Start with $a_i=p$. Process occupied cells from the bottom up. As long
+as a cell contains more than five fractional labels, take six of them.
+Choose a nonzero linear dependency among their five-dimensional columns
+\[
+     (1,\Re v_i,\Im v_i,\Re v_i^2,\Im v_i^2).
+\]
+Move along this dependency to the first boundary of the unit cube,
+freezing every integral coordinate permanently. All five sums over the
+cell are preserved, as are those of its ancestors. At the root, round
+the remaining at most five labels to bits preserving their integer total.
+This is a floating-variable argument in the spirit of Beck and Fiala
+\cite{BF}. Through the processing of $B$, all changes within $B$
+preserve the sum against $Q$, since the displayed coordinates span the
+required space. Afterwards only the final five or fewer fractional
+entries in $B$ can move, each by at most one. This proves \eqref{mom}.
+\end{proof}
+
+\begin{prop}\label{potential}
+For the same labels, simultaneously for all the points $s$ above, writing
+$\delta_i=a_i-p$ and $L=\ceil{\log_2(128n^2)}$, we have
+\[
+ \left|\sum_i\delta_i\log|s-w_i|\right|\le392L+8.
+\]
+\end{prop}
+
+\begin{proof}
+Fix $s$. In this proof $c_B,r_B$ denote the center and circumradius
+of a cell. Starting at the root, subdivide a nonempty cell if
+$|s-c_B|<q r_B$, where $q=2\sqrt2$. Call these internal cells near
+and the terminal nonempty cells far. The root is near. There are at most
+16 near cells at each level since their centers in each coordinate lie
+in an open interval of length four grid spacings. None is near at
+level $L\le H$, since $(q+1)r_L<h/4$ whereas $|s-v_i|\ge h/4$.
+Thus there are $N\le16L$ internal cells and at most $3N+1$ leaves.
+
+Define $f_B(v)=\log(|s-v|/(4r_B))$. The additive constant at the root
+cancels. Passing from a near cell to its children gives a contribution
+$-(\log 2)\sum_{v_i\in B}\delta_i$ besides the sums for the children.
+By \eqref{mom} this costs at most $5\log2$ per near cell.
+
+Fix a far cell $C$ of radius $r$. Its parent is near, so
+$(q-1)r\le|s-v|\le(2q+2)r$ on $C$. In particular $|f_C|<4/5$.
+For any descendant $B$ at relative depth $j\ge0$, set $u=2^{-j}$.
+Approximate the \emph{same} function $f_C$ by
+\[
+ Q_B(v)=f_C(c_B)-\Re\left(\frac{v-c_B}{s-c_B}
+                       +\frac{(v-c_B)^2}{2(s-c_B)^2}\right).
+\]
+Since $|c_B-c_C|\le(1-u)r$, the expansion parameter on $B$ has
+modulus at most $\eta=u/(q-1+u)$. The power series for $\log(1-z)$
+gives
+\[
+ \max_B|f_C-Q_B|\le\frac{\eta^3}{3(1-\eta)}
+ \le\frac{u^3}{3(q-1)^3}\le\frac{u^3}{18}.
+\]
+Telescope from $Q_C$ down to level $H$, where the approximation at
+$v_i$ is exact. Each difference between child and parent is harmonic
+of degree at most two and has magnitude at most
+$(1+1/8)2^{-3j}/18$ on the child if the parent is at relative depth
+$j$. Apply \eqref{mom} separately to the initial polynomial and each
+difference. The contribution of $C$ is bounded by
+\[
+  5\left(\frac45+\frac1{18}
+       +\frac{1+1/8}{18}\sum_{j\ge0}4^{j+1}2^{-3j}\right)<7.
+\]
+The quadratic term makes this series summable in two dimensions.
+Adding \eqref{snap}, the total is at most
+$1+5N\log2+7(3N+1)\le392L+8$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{splitbound}]
+Let $A=\{i:a_i=1\}$ and $b=\sum_i\delta_i\log|z_i+\ii|$.
+By \eqref{markov}, \eqref{cayley} and Proposition~\ref{potential},
+\[
+ |P_A(x)|\le |P_A(y)|
+ \le (\ee^{1/4}\norm P)^p\,\exp(b+392L+8).
+\]
+For the complement use $1-p$ and $-b$. Maximize separately and multiply.
+The log of the quotient is at most
+$784L+16+1/4\le 2304\log(16n)$, using $L\le8+2\log_2 n$.
+\end{proof}
+
+\subsection{Construction cost and several threads}
+Given the centers, building the sparse tree by bit paths and propagating
+fractional lists takes $O(n\log(2n))$ elementary operations, including
+at most $n$ constant-size pivots. One may use integer grid indices for
+the two coordinates, since translation and a common dilation preserve
+the harmonic space. The columns then have $O(\log(2n))$ bits per entry.
+A pivot has an integral null vector of this same bit order, obtained by
+minors of a maximal independent subsystem. A common denominator of the
+labels starts at $n$ and need only be multiplied by the absolute pivot
+coordinate of that vector at each step. Indeed the step is the distance
+of one label from a boundary divided by that coordinate, with the
+appropriate sign. All numerators and the common denominator therefore
+have $O(n\log(2n))$ bits. This gives a polynomial bit bound for the
+rounding, separate from computing or isolating the input roots. For
+centers in the upper half-plane within $4/B$ of the roots, the Cayley
+image error is at most $8/B$. Thus $B\ge8\cdot2^H$ suffices.
+
+\begin{cor}\label{prescribed}
+For $2\le k\le D$ one may prescribe \emph{any} positive bin sizes
+summing to $D$ and achieve a quotient at most $(64D/k)^{4608k}$
+in \eqref{allocation}, with the cap relaxed to the prescribed sizes.
+\end{cor}
+\begin{proof}
+Start with the list of prescribed loads.
+Recursively halve the list of loads as evenly as possible and split
+the objects to the requested sums by \eqref{splitbound}. Quotients
+multiply by cancellation of intermediate norms. At depth $j$ there
+are at most $2^j$ splits with total size at most $D$. Concavity, and
+monotonicity of $t\log(16D/t)$ for $t\le D$, give
+\[
+ \log\frac{\prod_j\norm{P_{B_j}}}{\norm P}\le 2304\sum_{j=0}^{\ceil{\log_2 k}-1}
+         2^j\log(16D/2^j)\le 4608 k\log(64D/k).
+\]
+For the last estimate put $J=\ceil{\log_2 k}$ and sum using
+$\sum_{i\ge1} i2^{-i}=2$. The bound is for the prescribed allocation sizes. In particular
+balanced sizes give a second proof of the required upper order.
+\end{proof}
+
+
+\section{The exact extremum for two root types}\label{twotype}
+
+Suppose there are two types with multiplicities $r,s>0$, $n=r+s$,
+$\tau=r/n$. We allow complex locations, real roots and cap slack.
+Write $u_j,v_j$ for their integer counts on thread $j$, with
+$\sum_j u_j=r$, $\sum_j v_j=s$ and $m_j=u_j+v_j\le\ceil{n/k}$. Put
+\begin{equation}\label{deviation}
+ E=\min \frac12\sum_{j=1}^k|u_j-\tau m_j|.
+\end{equation}
+Define $W\in(0,1)$ and $p,q$ by
+\begin{equation}\label{Weq}
+ W=\frac{\tau^r(1-\tau)^s(1-pq)^n}{(1+p)^r(1+q)^s},
+ \qquad p=W^{1/s},\qquad q=W^{1/r}.
+\end{equation}
+The right side falls strictly from a positive value to zero as $W$
+increases from zero to one, so the solution is unique.
+
+\begin{theorem}\label{exact}
+For fixed $r,s,k$ the maximum of $K_k$ over the two root locations is
+$(pq)^{-E}$. After changing the interval affinely to $[0,1]$, real roots
+at $q/(1+q)$ and $1/(1+p)$ attain the maximum. They maximize the quotient
+in \eqref{allocation} simultaneously for every allocation with these counts.
+\end{theorem}
+\begin{proof}
+For roots $a,b$ write $A(x)=|x-a|/\norm{x-a}$,
+$B(x)=|x-b|/\norm{x-b}$ and $V=\norm{A^r B^s}$. We first show $V\ge W$.
+Choose maximizers $x,y$ of $A,B$ respectively and write
+$\alpha=A(y)$, $\beta=B(x)$. If $V=1$ we are done. Otherwise
+$\alpha\le V^{1/r}<1$ and $\beta\le V^{1/s}<1$.
+At $tx+(1-t)y$, the reverse triangle inequality bounds $A$ and $B$
+below by $(1+\alpha)t-\alpha$ and $1-(1+\beta)t$ respectively.
+Both bounds are nonnegative on $[\alpha/(1+\alpha),1/(1+\beta)]$.
+Maximizing their powered product there by affine rescaling gives
+\[
+ V\ge\frac{\tau^r(1-\tau)^s(1-\alpha\beta)^n}
+ {(1+\beta)^r(1+\alpha)^s}.
+\]
+This expression decreases in both ratios, so $V$ dominates the right
+side of \eqref{Weq} evaluated at $V$. Thus $V\ge W$.
+For the proposed roots on $[0,1]$ we have
+$A=|(1+q)t-q|$, $B=|1-(1+p)t|$. The two endpoint heights of $A^r B^s$
+and its maximum between the roots are all $W$. It is monotone on each
+outer interval, so $V=W$.
+
+In a bin of counts $u,v$, removing the largest common power of $A^rB^s$
+gives $\norm{A^u B^v}\le V^{\min(u/r,v/s)}$. For the proposed pair this
+holds with equality at the endpoint where the unmatched type is one,
+including ties. Dividing the product by $V$ bounds the quotient above by
+\[
+ W^{-\frac12\sum_j|u_j/r-v_j/s|}
+   =(pq)^{-\frac12\sum_j|u_j-\tau m_j|}.
+\]
+Equality is simultaneous as claimed. Taking the minimum proves the result.
+\end{proof}
+
+The discrete part of the answer can be computed by a dynamic program on
+the remaining counts and number of bins. Charge $\max(su-rv,0)$ for a
+bin $(u,v)$ and divide the final minimum by $n$. To enclose the cost with
+integer arithmetic bisect in $z=W^{1/(rs)}$. The sign test is
+\[
+ n^n z^{rs}(1+z^r)^r(1+z^s)^s-r^r s^s(1-z^n)^n,
+\]
+and the answer is $z^{-nE}$. If $k\mid n$, all loads coincide and
+$E=b(k-b)/k$ for $b=r\bmod k$, by balancing integer counts.
+Slack changes the answer. For $r=s=5$ and $k=3$, the loads $(4,4,2)$
+permit $E=0$, whereas $(4,3,3)$ force $E\ge1/2$.
+For just one root type the quotient is always one.
+
+\begin{theorem}\label{equiv}
+Fix $k\ge2$. Put $b_0=\floor{k/2}$ and $h_*=b_0(k-b_0)/k$.
+As $n\to\infty$ through all integers, the worst optimum for at most
+two types is asymptotic to
+\[
+                  \left(\frac{2n}{b_0\omega}\right)^{h_*}.
+\]
+\end{theorem}
+\begin{proof}
+Take $r\le s$. Taking an $r$th root in \eqref{Weq} yields
+\begin{equation}\label{qeq}
+ \frac q\tau =
+ \frac{(1-\tau)^{(1-\tau)/\tau}(1-pq)^{1/\tau}}
+      {(1+p)(1+q)^{(1-\tau)/\tau}} .
+\end{equation}
+Hence $q\le\tau$. Also $q/\tau$ is bounded below by a positive absolute
+constant, by $p\le1$, $(1-\tau)^{1/\tau}\ge1/4$ and
+$(1+\tau)^{1/\tau}\le\ee$. As $\tau\to0$, $p=q^{\tau/(1-\tau)}\to1$.
+Along any subsequence on which $q/\tau\to c$, \eqref{qeq} gives
+$c=\ee^{-1-2c}/2$. Therefore $pq\sim\omega\tau/2$. When $\tau$ stays
+away from zero, $pq$ stays away from zero.
+
+Let $h_b=b(k-b)/k$, $b=r\bmod k$. Replacing $\tau m_j$ by $r/k$ in
+\eqref{deviation} changes any objective by at most $k\tau$, since
+$\sum_j|m_j-n/k|\le 2(k\ceil{n/k}-n)<2k$. The modified minimum
+is $h_b$, since counts as equal as possible are feasible and the
+remaining capacities can absorb $s$. Thus $E=h_b+O(k\tau)$.
+For $\tau\to0$ this exponent error gives a factor tending to one
+because $\tau\log(1/\tau)\to0$. After division by $n^{h_*}$, sequences
+with $r\to\infty$ contribute zero, as do bounded $r$ with $h_b<h_*$.
+Of the remaining counts the smallest, $r=b_0$, yields the largest
+constant and attains the displayed equivalent.
+\end{proof}
+
+\begin{proof}[Lower bounds in Theorem~\ref{main}]
+For $k=2$ use Theorem~\ref{equiv}. Uniformly for $2\le k\le D/2$,
+set $n=D$ and $r=\floor{k/2}$. Every bin with $u_j>0$ satisfies
+$u_j-\tau m_j\ge u_j(1-rM/D)\ge u_j/4$. Summing positive deviations
+gives $E\ge r/4$. Since $pq\le r/D$, the claim follows.
+If $k>D/2$, take $R=T_D^2$. With $a$ nonempty bins the monic
+Chebyshev lower bound $2^{1-d}$ in each positive degree $d$ gives
+$K\ge2^{a-1}$ by the leading coefficient of $T_D$.
+Now $a\ge\ceil{D/M}$, $M\le2$ and $a-1\ge D/4$ in this range.
+Finally $k\log(1+D/k)\le D$.
+\end{proof}
+
+
+\subsection{A fixed number of complex locations}\label{sparse}
+
+We next prove that the two-type growth order at two threads persists
+for any fixed bound on the number of distinct objects. The constant
+is uniform even when the locations approach one another or a point
+of the interval. The proof will use a finite collection of test points,
+one for each possible column of a nearly proportional allocation.
+
+\begin{theorem}\label{boundedtypes}
+Fix $r,k\ge2$. Let $P(x)=\prod_{\nu=1}^q(x-z_\nu)^{m_\nu}$, where
+$1\le q\le r$, the $z_\nu$ are distinct complex numbers, $m_\nu\ge1$
+and $\sum_\nu m_\nu=n$. For some allocation into $k$ balanced bins,
+\[
+          \prod_j\norm{P_{B_j}}\le C_{r,k} n^{(k-1)/2}\norm P .
+\]
+In particular, among inputs with at most $r$ types, the worst minimum
+at two threads is $\Theta_r(\sqrt n)$.
+\end{theorem}
+
+We first give two interpolation estimates. They keep track of which
+distances shrink when the points coalesce at different rates. All
+implicit constants in these estimates may depend on the number of
+nodes and the order of the derivative.
+
+\paragraph{Interpolation.}
+Let $X=\{x_1,\ldots,x_l\}$ be distinct real nodes of diameter at most
+one. Write
+\[
+ W(v)=\prod_i(v-x_i),\qquad h_i=|W'(x_i)|,\qquad
+ s_i=\min_{j\ne i}|x_i-x_j| .
+\]
+Use $s_i=1$ for $l=1$. Let $I_X f$ interpolate the indicated values
+by a polynomial of degree less than $l$.
+For $|v-x_i|\le s_i/4$ and integer $a\ge0$,
+\begin{equation}\label{nodal}
+                 |W^{(a)}(v)|\lesssim h_i s_i^{1-a}.
+\end{equation}
+This follows by differentiating the product. We use the elementary
+divided difference formula
+\[
+    f(v)-I_X f(v)=W(v) f[X,v],\qquad
+    \frac{d^a}{dv^a}f[X,v]=a!\,f[X,v^{[a+1]}],
+\]
+where brackets in the superscript indicate repetitions.
+The first identity follows by adding $v$ in Newton interpolation.
+For the second, take difference quotients in one entry at a time and
+coalesce the repeated nodes. Smoothness is needed locally at the
+repeated arguments. In particular, if derivatives of $f$ of positive
+orders through $l+b$ are bounded by $N$ on the relevant interval,
+the mean value bound for divided differences gives, for $b\ge1$,
+\begin{equation}\label{smoothI}
+           |(f-I_X f)^{(b)}(v)|\lesssim N h_i s_i^{1-b}.
+\end{equation}
+
+\begin{lemma}\label{dataI}
+If $|p_i-p_j|\le K |x_i-x_j|(h_i+h_j)$, then for $b\ge1$
+and $|v-x_i|\le s_i/4$,
+\[
+              |(I_X p)^{(b)}(v)|\lesssim K h_i s_i^{1-b}.
+\]
+\end{lemma}
+\begin{proof}
+Extend the data by constants on small disjoint neighborhoods of
+the nodes. For $a\ge1$,
+\[
+                      |p[X,x_i^{[a]}]|\lesssim K s_i^{1-a}.
+\]
+To see this, repeatedly use the difference recursion with the two
+farthest apart entries until two entries remain. Branches consisting
+of identical entries have zero divided difference in positive order.
+A final distinct pair $x_j,x_m$ gives at most $K(h_j+h_m)$.
+The product of the diameters used along its branch is at least
+$h_j s_i^{a-1}$, and likewise with $m$ in place of $j$. In fact each
+removed original node other than the final pair pays its distance to
+$x_j$, one extra copy of $x_i$ pays $|x_j-x_m|$, and the other $a-1$
+copies each pay at least $s_i$. Occurrences of $x_i$ are interchangeable.
+Now use the remainder formula at $x_i$ with \eqref{nodal}. All positive
+derivatives of the local constant vanish. This bounds every positive
+derivative of the interpolant at $x_i$. Taylor expansion of that
+fixed-degree polynomial proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{logI}
+Suppose $|z-x_j|\le \delta\le s_j/8$, $\delta>0$. Use the data
+$f_m=\log|x_m-z|$ for $m\ne j$ and $f_j=\log\delta$.
+For $|v-x_i|\le s_i/4$, $b\ge1$, we have
+\[
+ \left|\left(I_X f-\mathbf{1}_{i\ne j}\log|\cdot-z|\right)^{(b)}(v)\right|
+   \lesssim \frac{1+\log(s_j/\delta)}{s_j h_j}\,h_i s_i^{1-b}.
+\]
+For $i=j$ the subtracted function is understood to be zero.
+\end{lemma}
+\begin{proof}
+For a list $Y$ of at least two real arguments away from $z$, allowing
+repetitions, the ordinary logarithm of distance satisfies
+\[
+          |\log|\cdot-z|[Y]|\lesssim
+                   \frac{\max_{y\in Y}|y-z|}{\prod_{y\in Y}|y-z|}.
+\]
+For two arguments use the log ratio bound by distance divided by the
+smaller modulus. In general, if the diameter is at most half of the
+largest modulus, use the derivative bound on their hull. Otherwise
+recurse using the extreme arguments. Each removed distance is at most
+twice the diameter, giving the claimed induction.
+
+For $Y$ of size at least one with all $|y-x_j|\ge s_j/2$, put
+$m=\min_{y\in Y}|y-x_j|$. Using the special value at $x_j$ gives
+\[
+           |f[x_j,Y]|\lesssim
+                   \frac{1+\log(m/\delta)}{\prod_{y\in Y}|y-x_j|}.
+\]
+Use the log ratio directly for a single argument. Otherwise apply the
+recursion to $x_j$ and a farthest argument of $Y$. Deleting $x_j$ uses
+the preceding estimate, while deleting a farthest argument retains the
+minimum. For $i\ne j$, apply this inequality to $X$ augmented by
+repetitions of $v$, with the distinguished $x_j$ removed from $Y$.
+Now $m\asymp s_j$ and the product in the denominator is comparable to
+$h_j |x_i-x_j|$ times a further $|x_i-x_j|$ per additional repetition.
+The remainder formula and \eqref{nodal} give the result since
+$|x_i-x_j|\ge\max(s_i,s_j)$.
+For $i=j$ expand the interpolant in Newton order starting with $x_j$
+and proceeding by increasing distance. In each positive degree the
+preceding divided difference bound has $m=s_j$. Differentiating the
+Newton product $b$ times cancels all but $b$ distances in the denominator,
+each at least $s_j$. This proves the remaining case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{boundedtypes}]
+In bin $j$ put $u_{\nu j}$ copies of location $\nu$ and write
+$e_{\nu j}=ku_{\nu j}-m_\nu$. We restrict to
+$|e_{\nu j}|\le B_0=k(r+2)$.
+Let $C_j(M)$ count occurrences of $j$ in the first $M$ terms of
+$1,\ldots,k,1,\ldots$ repeated periodically. We prescribe total loads
+$C_j(n)$. Such a matrix always exists by assigning all copies of each
+location consecutively on this cycle. We will use
+\begin{equation}\label{cydef}
+             -(j-1)\le kC_j(M)-M< k .
+\end{equation}
+The bounded search is for this upper bound only. It can omit minimizers
+of \eqref{allocation}.
+
+\emph{Probes and subsequences.}
+For each candidate column $u$ of counts satisfying the deviation bound
+choose a maximizer $c\in I$ of $|Z_u|$, where
+$Z_u(x)=\prod_\nu(x-z_\nu)^{u_\nu}$.
+Let $w$ be the smaller of one and the distance from $c$ to the set
+$\{|Z_u|\le\norm{Z_u}/\ee\}\cap I$, taking the distance to the empty
+set to be infinite. Choose a probe $x\in I$ within $w/2$ of $c$ and at
+distance at least $w/(10(r+1))$ from every location. Deleting the
+forbidden intervals leaves positive length.
+Thus $|Z_u(x)|\ge\norm{Z_u}/\ee$. The number of probes is bounded
+in terms of $r,k$.
+
+If the asserted bound fails even for the best of these restricted
+balanced allocations, take a sequence with the quotient divided by
+$n^{(k-1)/2}$ tending to infinity. Then $n\to\infty$ by the fixed-degree
+bound of Borwein. Pass to subsequences throughout. Keep constant the
+number of locations and the column labels indexed by deviations.
+Let each multiplicity stay bounded or tend to infinity. Among all probes
+and locations stabilize the zero distances and take limits of every
+ratio of positive clipped distances $\min(1,|x-y|)$ in $[0,\infty]$.
+Implicit constants may now depend on the subsequence. A bound along it
+is enough for a contradiction.
+
+\emph{The tree.}
+At the top scale one, split into classes of mutual distance $o(1)$.
+For each mixed child, containing both locations and probes, use its
+diameter $R$ as scale. Split it into classes of mutual distance $o(R)$
+and repeat. The triangle inequality gives equivalence relations.
+The tree is finite with a fixed number of nodes. Cross distances at a
+split are comparable to the parent scale, with clipping at the top.
+At a mixed node below the top, all exterior locations are at distances
+whose ratios to $R$ tend to infinity.
+
+Mark every mixed node that has no mixed children or has a location
+of unbounded multiplicity in a probe-free child. The top is marked.
+Indeed a largest location has at least $n/r$ copies and any candidate
+column uses a positive fraction of them. Its normalized distance
+$|x-z_\nu|/(1+|z_\nu|)$ stays bounded below at every probe. To see this,
+compare the column with its value at a point in $I$ whose normalized
+distances to all locations are bounded below by a constant depending
+only on $r$, using deletion of short intervals for the bounded locations.
+All normalized distances are at most one. These distances are uniformly
+comparable to clipped distances on $I$.
+
+\emph{An estimate at successive marked nodes.}
+We attach a positive number $N_U$ to each marked node $U$ of scale
+$R$. Write $M_U$ for its total multiplicity and $E_U$ for the log
+modulus of the product of the factors exterior to $U$, with their
+original multiplicities. We will maintain
+\begin{equation}\label{invar}
+  1+M_U\lesssim N_U,\qquad |E_U^{(b)}|\lesssim N_U/R^b
+                     \quad(b\ge1).
+\end{equation}
+The derivative bound holds at real points within any fixed multiple
+of $R$ of a probe in $U$, for each fixed order $b$ and for all
+sufficiently large indices. At the top put $N_U=n$, with exterior
+field zero.
+
+From a marked node $U$ consider one of its immediate mixed children
+$V$. Follow each mixed branch in $V$ until the first marked node,
+including $V$ itself if marked. Call these nodes $U_1,\ldots,U_l$.
+Within $V$ the remaining locations have bounded multiplicity by
+construction. Use coordinates scaled by $R$ and translated about a
+probe in $V$. Choose one probe $x_i$ in each $U_i$ and let $r_i$ be
+its node's diameter in the new coordinates. Use $h_i,s_i$ above for
+these probes. The nodes in $X$ have diameter $o(1)$, $r_i=o(s_i)$,
+and all locations outside $U_i$ are at distances $\gg r_i$ with
+ratios tending to infinity. We claim that the choices
+\begin{equation}\label{propagate}
+                        N_{U_i}=N_U h_i r_i
+\end{equation}
+satisfy \eqref{invar}.
+
+All logs of distances in the verification of this claim use the scaled
+coordinates. Write $G$ for the exterior field of $V$, $E_i$ for that
+of $U_i$, $M_i=M_{U_i}$, and $N=N_U$. The positive derivatives of $G$
+of each fixed order are $O(N)$ throughout a neighborhood containing
+the real convex hull of the probes in $V$ and the intervals $|v-x_i|\le C r_i$ for each fixed
+$C$. This follows from \eqref{invar} at $U$ and separation by at least
+a constant from the other children of $U$. Put
+\[
+ A=\max_i\frac{1+M_i}{r_i h_i},\qquad
+ T=\max_i\frac1{h_i}\sup_{|v-x_i|\le r_i}|E_i'(v)|,\qquad
+ p_i=E_i(x_i)+ M_i\log r_i .
+\]
+We prove for fixed $C$ and $b\ge1$ that
+\begin{equation}\label{pressure}
+  \sup_{|v-x_i|\le C r_i}|E_i^{(b)}(v)|
+          \le h_i r_i^{1-b}\big(O(N)+o(A+T)\big).
+\end{equation}
+
+First bound the discrepancies of the data $p_i$. At $x_i$ ignore
+factors of zero exponent and upper bound every distance internal to
+$U_i$ by $r_i$. Compare that probe's column with the same column
+at a point in the scaled interval within $r_j$ of $x_j$ at distance
+$\gtrsim r_j$ from all locations in $U_j$. Such a point exists by
+length. For the original multiplicities, the resulting internal log
+loss at $j$ relative to $M_j\log r_j$ is $O(M_j)$. The exterior loss
+is at most $r_j h_j T$. For clarity, $k$ times each column log is
+the original log plus a sum with coefficients $ku_\nu-m_\nu$
+bounded by $B_0$. Use the same replacements for those deviations,
+first replacing the full nonnegative column exponents at $i$.
+At either probe the modified distances are at least the respective
+radius. Comparing them between the two probes changes their logs by
+at most a constant plus $\log(d/r_i)+\log(d/r_j)$, where
+$d=|x_i-x_j|$, by the triangle inequality. The extra move at $j$
+changes the exterior logs with bounded coefficients by $O(1)$.
+Using the defining near-maximality of the two probes in turn gives
+\[
+ |p_i-p_j|\lesssim 1+M_i+M_j+(r_i h_i+r_j h_j)T
+                                  +\log(d/r_i)+\log(d/r_j).
+\]
+Since $r_i/d,r_j/d\to0$ and $a\log(1/a)\to0$ as $a\downarrow0$,
+the right side is $o(A+T)d(h_i+h_j)$. Thus Lemma~\ref{dataI}
+bounds the derivatives of $I_Xp$ as in \eqref{pressure}.
+
+To recover $E_i$ from these data, first add $G-I_XG$, controlled
+by \eqref{smoothI}. For each location inside $U_j$, $p$ included
+its log with the special value $\log r_j$ at $x_j$. Subtract its
+interpolant and, only for $i\ne j$, add back its true log. By
+Lemma~\ref{logI} the total contribution to the right-hand factor in
+parentheses in \eqref{pressure} is bounded by a constant times
+\[
+        \sum_j\frac{M_j(1+\log(s_j/r_j))}{s_j h_j}=o(A).
+\]
+Finally the remaining locations in $V$ have bounded multiplicities.
+Each has distance from $x_i$ divided by $r_i$ tending to infinity
+for every $i$. Its true log derivatives of order $b$ near $x_i$
+are $o(r_i^{-b})$. Its interpolant satisfies the same data estimate
+as above with just the constant and logarithmic terms, so its
+contribution after division by $h_i r_i^{1-b}$ is also $o(A)$.
+This proves \eqref{pressure}. At $C=b=1$ absorb the $o(T)$ term
+to give $T=O(N)+o(A)$.
+
+Suppose $A/N$ were unbounded. Pass to a subsequence tending to infinity
+in this ratio and fix a maximizing index $i$. Then throughout every
+fixed multiple of $r_i$ around $x_i$ we have
+$|E_i'|=o((1+M_i)/r_i)$. The same holds for the exterior log of the
+column defining $x_i$, since deviations are bounded and all exterior
+distances divided by $r_i$ tend to infinity. In the scaled coordinates
+its $w$ is $O_r(r_i)$ by the choice of probe and the presence of a
+location in $U_i$. Thus its maximizer $c$ is also within $O_r(r_i)$.
+If the column has any internal copies, their total is
+$\gtrsim_{r,k} 1+M_i$ by the deviation bound and integrality. Move
+from $c$ a sufficiently large fixed multiple of $r_i$ on an available
+side inside the scaled interval. This more than doubles every internal
+distance and loses only $o(1+M_i)$ in the exterior log, contradicting
+maximality. If the column has no internal copy then $M_i$ is bounded.
+The exterior variation is $o(1)$ within distance $w$ of $c$, contrary
+to the unit loss defining $w$ (the unscaled $w$ tends to zero).
+Consequently $A=O(N)$. Together with \eqref{pressure} and rescaling,
+this proves \eqref{invar} with \eqref{propagate}.
+
+\emph{Allocation.}
+Impose $C_j(M_U)$ at each marked node. For a marked node with no
+mixed children assign the locations consecutively on the cycle.
+At a marked node with mixed children do the following separately
+in each child $V$. Give the next marked nodes $U_i$ their prescribed
+totals. Associate each remaining location in $V$ with one $U_i$
+below the last mixed node containing that location. Continue the
+cycle for $U_i$ past its original mass, assigning these extra locations
+in order from deeper to shallower nodes. This is just for computing
+the assignments outside the $U_i$. At every intervening mixed node
+the bin totals are then a sum of one cyclic vector per next marked
+descendant, since for each associated list the locations in that node
+form a prefix. Thus if there are $p$ such descendants, the discrepancy
+in bin $j$ of the node is at least $-p(j-1)$ by \eqref{cydef}.
+
+For locations in probe-free children of $U$ use individual cyclic
+assignments except at one location of multiplicity tending to infinity.
+Give it the balance needed for the prescribed totals of $U$. All
+rounding errors involved are less than one per cyclic vector, with
+at most $r$ vectors for disjoint nonempty parts. Hence this is possible
+for all sufficiently large indices and every individual deviation
+respects $B_0$.
+
+\emph{Summing the costs.}
+For each marked $U$ of scale $R$ and every probe $x$ in $U$ we have
+\begin{equation}\label{charges}
+      \sum_{z_\nu\in U}e_{\nu j}\log\frac{|x-z_\nu|}{R}
+                   \le(j-1)\log N_U+O(1),
+\end{equation}
+using clipped distances at the top. To see this, telescope the log
+along the mixed path of $x$. Each location leaving that path has
+distance comparable to the splitting scale, so the residual terms
+cost $O(1)$. Across a mixed edge of scale ratio $R'/R''<1$ the term
+is its child discrepancy times $\log(R'/R'')$. If the path continues
+through $V$ to $U_i$, the sum of these upper bounds up to and including
+the edge into $U_i$ is at most
+\[
+            (j-1)\log(1/(r_i h_i))+O(1).
+\]
+Indeed count the log contractions shared with each of the next
+marked descendants. The contribution from $U_i$ itself uses $r_i$.
+For $U_m$ with $m\ne i$, the common path ends at a scale comparable
+to $|x_i-x_m|$ in the scaled coordinates, giving precisely the other
+factors in $h_i$ up to constants. If the path exits into a probe-only
+child earlier, extend it to any next marked descendant below that
+split to upper bound the partial sum. Now \eqref{propagate} telescopes,
+since $N_{U_i}$ is bounded below by a positive constant. This proves
+\eqref{charges} by induction from the leaves.
+
+At the top replace clipped distances by normalized ones, changing
+the sum by $O(1)$. Use tildes for products of factors divided by
+$1+|z_\nu|$. At the probe of bin $j$ we get
+\[
+     k\log\norm{\widetilde Z_u}-\log\norm{\widetilde P}
+            \le k+\sum_\nu e_{\nu j}\log\frac{|x-z_\nu|}{1+|z_\nu|}
+            \le (j-1)\log n+O(1).
+\]
+Sum over $j$, divide by $k$ and cancel the normalizations to obtain
+the contradiction. Theorem~\ref{equiv} gives the two-thread lower.
+\end{proof}
+
+\section{Real zeros and a Chebyshev test}\label{real}
+
+Martyn et al.~\cite[footnote~3]{M} suggest interleaving for dense real
+zeros. The following bound requires no spacing condition.
+
+\begin{prop}\label{cyclic}
+If the roots are real and $2\le k\le D$, sorting and assigning cyclically
+achieves
+\[
+ K\le\left(\frac{\ee(1+\sqrt2)D^2}{k-1}\right)^{k-1}.
+\]
+\end{prop}
+\begin{proof}
+Pad the sorted list at $+\infty$ to length $kM$, interpreting dummy
+objects as constant factors one. Let $x_a$ maximize $|P_{B_a}|$,
+$y_a=x_a-\ii h$, $h>0$. For $f_{ab}(t)=\log|(y_a-t)/(y_b-t)|$ put
+$f_{ab}(\pm\infty)=0$. Expanding and pairing cross terms gives
+\[
+ \sum_a\log|P_{B_a}(y_a)|-\frac1k\sum_a\log|P(y_a)|
+ =\frac1k\sum_{a<b}\left(\sum_{i\in B_a}-\sum_{i\in B_b}\right)
+ f_{ab}(z_i).
+\]
+Each difference is an alternating sum over a sorted subsequence. It
+integrates the derivative, up to sign, over disjoint intervals. Since the
+two limits agree, its magnitude is at most half the total variation.
+If the points differ, the two critical points satisfy
+$(t-x_a)(t-x_b)=h^2$ and the extrema are
+$\pm\arsh(|x_a-x_b|/(2h))$. The equal-point case gives zero.
+By the argument of \eqref{markov},
+\[
+ \log K\le D^2h+(k-1)\arsh(1/h).
+\]
+Set $h=(k-1)/D^2$ and use $\arsh t\le\log((1+\sqrt2)t)$ for $t\ge1$.
+\end{proof}
+
+\begin{prop}\label{chebtest}
+For every $m\ge1$ we have $K_2(T_{2m}^2)=3+2\sqrt2$.
+\end{prop}
+\begin{proof}
+The factorization $T_{2m}=(\sqrt2 T_m-1)(\sqrt2 T_m+1)$ attains the
+bound. All roots are real. By changing phases and redistributing scale
+we may take real $F,G$ of degree $m$ with positive leading coefficients,
+$FG=T_{2m}$ and equal norm $L$. Their arithmetic mean has leading
+coefficient at least $\sqrt2$ times that of $T_m$ by the geometric
+mean inequality. Hence at some extremum of $T_m$ its modulus is at least
+$\sqrt2$. Indeed, if smaller at all $m+1$ extrema, subtract the matching
+leading multiple of $T_m$ and count sign changes of a polynomial of
+degree at most $m-1$. At these points $FG=1$, so
+$|(F+G)/2|\le(L+L^{-1})/2$. Thus $L\ge1+\sqrt2$ and $L^2\ge3+2\sqrt2$.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\definecolor{deep}{RGB}{28,68,99}
+\definecolor{warm}{RGB}{174,72,41}
+\foreach \a/\b in {0/0,6.9/1}{
+\begin{scope}[xshift=\a cm]
+ \draw[gray!80] (0,0)--(5.6,0);
+ \draw[gray!80] (0,0)--(0,2.7);
+ \foreach \i/\j in {0/-1,2.8/0,5.6/1}{
+ \draw (\i,0)--(\i,-.07) node[below,font=\small] {$\j$};}
+ \draw[gray!40,densely dotted] (0,2.5)--(5.6,2.5);
+ \node[anchor=east,font=\small] at (0,2.5) {$1$};
+ \ifnum\b=0
+  \draw[deep,very thick,domain=-1:1,samples=141,smooth]
+  plot ({2.8*(\x+1)},{2.5*abs((\x-0.38268343)*(\x-0.92387953))/(1.38268343*1.92387953)});
+  \draw[warm,thick,dashed,domain=-1:1,samples=141,smooth]
+  plot ({2.8*(\x+1)},{2.5*abs((\x+0.38268343)*(\x+0.92387953))/(1.38268343*1.92387953)});
+  \node[font=\small] at (2.8,2.88) {By sign, $K\approx 56.6$};
+ \else
+  \draw[deep,very thick,domain=-1:1,samples=141,smooth]
+  plot ({2.8*(\x+1)},{2.5*abs(1.41421356*(2*\x*\x-1)-1)/2.41421356});
+  \draw[warm,thick,dashed,domain=-1:1,samples=141,smooth]
+  plot ({2.8*(\x+1)},{2.5*abs(1.41421356*(2*\x*\x-1)+1)/2.41421356});
+  \node[font=\small] at (2.8,2.88) {Optimal, $K=3+2\sqrt2$};
+ \fi
+\end{scope}}
+\end{tikzpicture}
+\caption{The factor magnitudes $|F|/\norm F$ and $|G|/\norm G$ for
+$T_4^2$ at two threads. The product of the plotted curves has maximum
+$1/K$. Each curve is normalized separately.}
+\label{fig:cheb}
+\end{figure}
+
+
+\section{Complexity of optimal allocation}\label{complexity}
+
+A worst-case cost bound and an algorithm approximating the optimum
+for a particular input give different guarantees. We first show that
+even the decision whether the lower bound one is attained can be hard.
+We then give a general approximation scheme. This section concerns
+the bit model and dense representations of polynomials. We use
+$\varepsilon$ for relative optimization error, independently of the
+statistical accuracy of an experiment.
+
+\subsection{An endpoint family}
+For a rational number $3/5\le r\le5/3$, define
+\[
+ Q_r(x)=\frac{1+r}{8}(x^2+3)+\frac{r-1}{2}x .
+\]
+Its monic version is $x^2+4wx+3$ with $w=(r-1)/(r+1)$ and
+$|w|\le1/4$. This quadratic is strictly positive everywhere and
+$\log Q_r$ is convex on $I$. Indeed its second derivative has
+positive numerator $2(3-8w^2-4wx-x^2)$ over the squared monic
+quadratic. We have $Q_r(-1)=1$ and $Q_r(1)=r$. Given $D\ge1$
+such ratios, take $R=\prod_i Q_{r_i}/C$ with
+$C=\max(1,\prod_i r_i)$. Convexity of the log of every subproduct
+places its maximum at an endpoint. Thus $R\in\mathcal P_D$ and
+\begin{equation}\label{endcost}
+ K_k(R)^2=\frac1C\min_{\mathcal B}
+       \prod_{A\in\mathcal B}\max\left(1,\prod_{i\in A}r_i\right),
+\end{equation}
+with all loads up to $M$ allowed. This realizes a bounded-ratio,
+cardinality-constrained product partition problem by positive
+quadratics. For related multiplicative partition problems see \cite{Ng}.
+
+\begin{theorem}\label{hard}
+With the ratios supplied explicitly, deciding $K_2(R)=1$ is NP-complete
+even for even $D$ and $\prod_i r_i=1$. Consequently the two-thread
+decision problem on promised polynomial coefficients is NP-hard.
+For every fixed $k$ the ratio family has a fully polynomial-time
+approximation scheme for the squared cost. With variable $k$ no such
+scheme exists unless $\mathrm P=\mathrm{NP}$, even when $M=4$.
+\end{theorem}
+
+\begin{proof}
+Membership for the ratio problem follows by rational comparison.
+Reduce exact cover by three-sets \cite[problem SP2]{GJ}.
+Let the universe have $3h>0$ elements numbered from 1, and let
+$N\ge h$ triples be given. Put $B=16(N+2)$ and $q_i=1+B^{-i}$.
+For each triple $S$ use one object of ratio $r_S=\prod_{i\in S}q_i$.
+Add two distinguished objects of ratios
+\[
+ T=\left(\prod_i q_i\right)^{-1},\qquad
+ T'=\left(T\prod_S r_S\right)^{-1}
+\]
+and $|N-2h|$ objects of ratio one. Then $D=2(\max(h,N-h)+1)$
+and the total product is one. Every absolute log ratio is at most
+$(N+1)/(B-1)<1/8$. All ratios have polynomial bit length. Dense
+expansion preserves this property. For $r_i=u_i/v_i$ in positive
+integers one can use common denominator $8^D\max(\prod u_i,\prod v_i)$,
+and the numerator coefficient $\ell^1$ norm is at most
+$8^D\prod_i\max(u_i,v_i)$.
+
+Both full bins must have product one to attain \eqref{endcost} at one.
+Each contains a distinguished object, since there are fewer than
+$D/2$ padding objects and all triple ratios exceed one.
+In the bin with $T$ let $e_i$ count occurrences of element $i$ minus one.
+Then $\sum_i e_i\log q_i=0$. If $e_i$ is the first nonzero exponent,
+its contribution has magnitude at least $B^{-i}/2$, and all subsequent
+terms together have magnitude at most $(N+1)B^{-i}/(B-1)$. This is
+impossible. Thus this bin specifies an exact cover. Conversely an
+exact cover and its complement, together with $T$ and $T'$ respectively,
+fill the bins using the padding as needed.
+
+For the approximation claim take rational $0<\varepsilon\le1$,
+$q=1+\varepsilon/(2D)$ and find $a_i=\floor{\log_q r_i}$ by exact
+power comparisons. Then $|a_i|=O(D/\varepsilon)$. Process objects
+one at a time and keep the load and integer sum in the first $k-1$
+bins. The last bin is determined by the prefix. Minimize
+$H=\sum_A\max(0,\sum_{i\in A}a_i)$ over terminal states.
+For fixed $k$ the number of states and all bit lengths are polynomial
+in the input length and $1/\varepsilon$. The optimum squared cost is
+at least $q^{H_{\min}}/C$ and a minimizing state gives an allocation
+of squared cost at most $q^{H_{\min}+D}/C$.
+The ratio is at most $q^D\le1+\varepsilon$.
+
+Finally use the strongly NP-complete three-partition problem
+\cite[problem SP15]{GJ}. Let $3m$ positive integers satisfy
+$B/4<a_i<B/2$ and $\sum_i a_i=mB$, with $B$ polynomially bounded.
+Use $q=1+1/(4B)$, ratios $q^{a_i}$ and $m$ copies of $q^{-B}$.
+The absolute log ratios are at most $1/4$ and all bit lengths are
+polynomial. Take $k=m$, hence $M=4$. To have product one in every
+bin requires one negative exponent per bin and a triple summing to $B$.
+Otherwise the squared cost is at least $q$ because the exponents are
+integral. A relative tolerance $1/(8B)$ with a returned allocation
+would distinguish these cases in polynomial time.
+\end{proof}
+
+\subsection{Approximating the optimum for arbitrary roots}
+We next compress partial allocations by the effects they can still
+have on later test points. A second pass in the reverse direction
+accounts for future roots at earlier points. The number of states is
+controlled by the approximation of a separated logarithmic kernel,
+as in multipole methods \cite{GR}. No special geometry is required
+of the root set.
+
+\begin{theorem}\label{sweep}
+Write $n=D$, take $2\le k\le n$ and let $0<\varepsilon\le1$ be rational.
+Given indexed upper-half-plane root approximations with the certified
+absolute accuracy below, an allocation of squared cost at most
+$(1+\varepsilon)K_k^2$ can be found deterministically in bit time
+\[
+             B^{O(1)}\exp\!\big(O(k\log^3(2n/\varepsilon))\big),
+\]
+where $B$ is the total input bit length, including $\varepsilon$.
+This gives a quasipolynomial approximation scheme for fixed $k$.
+The same bound holds for dense rational polynomial input.
+\end{theorem}
+
+\begin{proof}
+\emph{A finite array of logarithms.}
+Set
+\[
+ h=\frac{\varepsilon}{64 n^2},\quad
+ \delta=\frac{\varepsilon}{64kn},\quad
+ \sigma=2^{-\ceil{\log_2(64n/\delta)}},\quad
+ N=\ceil{8n/\sqrt\varepsilon}.
+\]
+Require $\Im w_i\ge0$ and $|w_i-z_i|\le h\sigma$ for the rational
+centers. This needs $O(\log(2n/\varepsilon))$ fractional bits.
+For dense rational input, clear denominators and use polynomial-time
+complex root isolation with multiplicities and refinement
+\cite[Theorem 5]{MSW}. Real roots can be recognized by conjugation
+and the isolating separation, with real-centered approximations.
+This also gives a polynomial-time preprocessing option for
+Theorem~\ref{quad}. The iterative
+proposal stage in the code has no such guarantee. It is followed on
+failure by the subdivision described in Section~\ref{algorithm}.
+
+Use the rational probes
+\[
+ X=\left\{\pm\frac{N^2-j^2}{N^2+j^2}:0\le j\le N\right\}.
+\]
+The angles $2\arctan(j/N)$ and their reflections about $\pi/2$ have
+gaps at most $2/N$. For a bin of degree $m$, take the real projection
+of its polynomial at $\cos\theta$ in the direction of a maximizing
+value. Its derivative vanishes at that maximum, including at the
+endpoints in the angle coordinate. By Bernstein's trigonometric
+inequality applied twice \cite{QZ}, its second derivative has norm at
+most $m^2$ times the bin norm. A probe thus retains at least
+$1-m^2/(2N^2)$ of the norm, a log loss at most $m^2/N^2$.
+Moving the probes to $x-\ii h$ can only increase distances and costs
+at most $m^2 h$ in the log by \eqref{markov} with this step size.
+
+Put $C_i=\log|w_i+\ii|$. Compute entries $a_{ix}\in\sigma\mathbb Z$
+within $\sigma$ of
+\[
+                f_i(x)=\log|x-\ii h-w_i|-C_i.
+\]
+Both shifted distances for $w_i,z_i$ are at least $h$, so replacing
+the root costs at most another $\sigma$ in the log. The functions are
+bounded in absolute value by $\log(4/h)$ by the triangle inequality.
+For rational evaluation, reduce the squared distance ratio by a power
+of two to $[1,2]$. On this interval the series for
+$\frac12\log v=\operatorname{artanh}((v-1)/(v+1))$ has argument at
+most $1/3$ and geometric tail. The same series handles $\log 2$.
+Polynomial bit cost suffices.
+
+For an allocation, add the rows of $a$ of each color (bin), take that
+color's maximum over $X$ and sum over colors. After adding $\sum_i C_i$
+this score differs from the true log product by at most
+$\varepsilon/32+2n\sigma$, since the squared loads sum to at most $n^2$.
+
+\emph{Two deterministic passes.}
+Order the centers by real part. Put in $X_t$ the probes with exactly
+$t$ real parts less than or equal to the probe. A forward state at
+layer $t$ is a representative coloring of the first $t$ objects.
+Record its load vector and, for each color, its row sum at the probes
+in $\bigcup_{j\ge t}X_j$. Call the array of these sums its field.
+Begin with the empty coloring. For each retained state and each legal
+color of the next object, form the extended state and restrict the
+field to the new probe set. If an already retained successor has the
+same loads and field within $\delta$ in maximum norm, send the edge
+to one such successor. Otherwise retain the new representative.
+Use a fixed processing order to break ties. By restriction, addition
+of the same row and the triangle inequality, the error on any prefix
+path at layer $t$ is at most $t\delta$.
+
+Build the reverse graph analogously, starting with the empty suffix
+at layer $n$. Its states at $t$ represent objects $t+1,\ldots,n$,
+with probes in $\bigcup_{j\le t}X_j$ and error at most $(n-t)\delta$.
+Couple a forward and a reverse state at the same layer. Between
+layers $t-1$ and $t$ require the forward edge to go right and the
+reverse edge to go left with the \emph{same} color label for object
+$t$. Total loads can be required to fit the cap. Each feasible coloring
+induces a path. Conversely a complete path gives the indicated
+coloring, since the empty states at opposite ends and the labels
+determine both load sequences. This is where keeping the loads exact
+matters.
+
+At a coupled node, add the two fields on $X_t$ and take the maximum
+for each color there, using $-\infty$ for an empty set.
+Along a path take the componentwise maxima over nodes and sum the final
+components. This compressed score introduces at most $kn\delta$ error.
+The minimum path can be found by retaining the attainable vectors of
+maxima so far at each node. Each finite component is in
+$\sigma\mathbb Z$ with magnitude $O(n\log(4/h))$, giving at most
+$(n/\varepsilon)^{O(k)}$ such vectors. No further rounding is needed.
+
+\emph{State count.}
+At a fixed cut in either sweep, all assigned real parts lie on one
+side of some $c\in I$ and all relevant probes on the other, ties
+allowed. Use the nearest relevant probe as separator. Empty sides
+require no approximation. Partition distances from $c$ on the probe
+side into $[0,h/2]$, $[h/2,h]$, $[h,2h]$, and so on, truncating the
+last interval at the end of $I$. On one such interval write $x=d+ru$
+with midpoint $d$, half-length $r$ and $|u|\le1$. Then
+$r/|d-\ii h-w_i|\le1/2$ by vertical separation on the first interval
+and horizontal separation on the others. Expanding the real log there
+gives coefficients of $u^j$, $j\ge1$, bounded by $2^{-j}/j$ in
+magnitude. The tail beyond $p=\ceil{\log_2(16n/\delta)}$ is at most
+$2^{-p}$.
+
+Each stored field is therefore within
+$n(\sigma+2^{-p})<\delta/8$ of the evaluation of piecewise polynomials.
+In total they have $O(k\log^2(2n/\varepsilon))$ coefficients bounded
+by $O(n\log(4/h))$. Box the coefficients at mesh
+$\delta/(4(p+1))$. Two fields in one box differ by less than $\delta$,
+including both approximation errors. Two retained states with the
+same loads cannot share a box. Counting loads and boxes gives
+$\exp(O(k\log^3(2n/\varepsilon)))$ states per layer. Pairing, direct
+distance scans and propagation of vectors of maxima take polynomial
+time in these counts and the other stated parameters. The construction
+need only compare actual dyadic arrays. The boxes are used for counting.
+
+\emph{Guarantee.}
+The total log error, up to the common shift, is at most
+$E=\varepsilon/32+2n\sigma+kn\delta\le\varepsilon/16$.
+Comparing the minimizing path with the true optimum and squaring gives
+the factor $\exp(4E)\le1+\varepsilon$.
+If $G$ is the minimum path score and $U=\max_{x\in X}\sum_i a_{ix}$,
+the one-bin estimate also gives
+$|2(G-U)-\log K_k^2|\le\varepsilon/4$.
+For a rational interval set $t=\max(0,2(G-U)-\varepsilon/4)$,
+$m=\max(1,\ceil t)$. Approximate $\exp(t/m)$ from below by the
+Taylor polynomial through degree $d$ with
+$(d+1)!\ge48m/\varepsilon$. The tail is at most
+$3/(d+1)!\le\varepsilon/(16m)$. The $m$th power of the partial sum
+is a lower bound, with log gap at most
+$9\varepsilon/16\le\log(1+\varepsilon)$.
+\end{proof}
+
+\section{When a direct factorization helps}\label{basis}
+
+We now compare \emph{optimal} costs. Fix an even $R\in\mathcal P_D$.
+A word $w$ is a finite multiset of positive integers, giving the atom
+\[
+ U_w=\prod_{a\in w}T_a^2,\qquad U_\varnothing=1.
+\]
+Let $d(w)$ be the minimum peak load when packing the letters into $k$
+bins by their integer sizes. Each bin then implements the product of its
+$T_a$'s, a polynomial of definite parity and norm one. Words include
+monomials, products of squares, and $k$-tuples with some factors constant.
+For a budget $H\ge M$ define two signed expansion costs over
+$R=\sum_{d(w)\le H}\lambda_w U_w$ by
+\[
+ \As_H(R)=\min\sum_w|\lambda_w|,\qquad
+ \Wgt_H(R)=\min\left(\sum_w|\lambda_w|\sqrt{1+d(w)}\right)^2.
+\]
+The direct counterparts are $K_k^2$ for amplitude and
+$\Wgt_{\rm dir}$ for the minimum of $(1+d)K^4$ over feasible
+factorizations of quotient $K$ and query depth charge $d$, taking degree
+for definite parity and twice the degree otherwise, maximized across
+threads. In particular
+\begin{equation}\label{costs}
+ (1+M)K_k^4\le \Wgt_{\rm dir}\le (1+2M)K_k^4 .
+\end{equation}
+We justify these proxies in Section~\ref{resources}. The class of words
+matters. Allowing an arbitrary normalized direct factorization as a
+single atom would remove any advantage over the resulting dictionary.
+
+\subsection{A norm comparison at the exact cap}
+Write $R=\sum_{j=0}^D c_jT_{2j}$ and $\cheb(R)=\sum_{j=0}^D|c_j|$.
+The following applies also to unnormalized, signed even inputs.
+\begin{lemma}\label{equivalence}
+With $\lambda=3+\sqrt8$ and $D>0$,
+\[
+ \cheb(R)\le\As_H(R)\le\As_M(R)
+ \le \frac6{\lambda-1}\lambda^k\cheb(R).
+\]
+The construction on the right uses at most $k$ letters per word.
+For $\cheb_{1/2}(R)=\sum_j |c_j|\sqrt{1+j}$ one also has
+\[
+ k^{-1/2}\cheb_{1/2}(R)\le\sqrt{\Wgt_H(R)}
+ \le \frac6{\lambda-1}\lambda^k\cheb_{1/2}(R).
+\]
+\end{lemma}
+\begin{proof}
+Each $U_w$ has nonnegative Chebyshev coefficients summing to one by the
+product formula and evaluation at one. This proves the lower bound.
+
+For $j=qM+r$, $0\le r<M$, the polynomial $T_{2qM}=T_{2q}(T_M)$
+expands in powers of $T_M^2$ at cost at most $\lambda^q$. Indeed the
+coefficients of $T_{2q}$ alternate in even powers, by pairing its
+nonzero opposite roots. Their absolute sum is
+$|T_{2q}(\ii)|=(\lambda^q+\lambda^{-q})/2$. If $q=0$, use
+$T_{2r}=2T_r^2-1$ or the constant one. If $q,r>0$, use
+\begin{equation}\label{reflect}
+ T_{2j}=2T_{2qM}T_{2r}-T_{2(qM-r)} .
+\end{equation}
+The first term costs at most $6\lambda^q$ with $q+1\le k$ letters.
+In the second term the quotient has fallen by one. When $q<k$ summing
+the geometric series gives at most $6\lambda^k/(\lambda-1)$.
+When $q=k$ we have $r=0$ and cost at most $\lambda^k$.
+Every word used for index $j$ has $d(w)\le\min(j,M)$, proving the
+weighted upper bound. Conversely a word has no index above $k d(w)$,
+so its weighted coefficient sum is at most $\sqrt{k}\sqrt{1+d(w)}$.
+\end{proof}
+
+Another useful dual bound, valid at every budget, is
+\begin{equation}\label{twoeval}
+ \As_H(R)\ge |R(0)|+|R(1)-R(0)|.
+\end{equation}
+Indeed $U_w(1)=1$ and $0\le U_w(0)\le1$. More generally this bound
+holds for any atoms with those endpoint and center properties.
+It provides a quick certificate when a proposed mixture attains it.
+
+\subsection{A sharp advantage for direct products}
+Let $d\mu=dx/(\pi\sqrt{1-x^2})$ be arcsine probability measure on $I$.
+
+\begin{theorem}\label{adv}
+For each fixed $k\ge2$, uniformly for budgets $H\ge M$, the two suprema
+over even $R\in\mathcal P_D$ satisfy
+\[
+ \sup_R \frac{\As_H(R)^2}{K_k(R)^4}=\Theta_k(D),\qquad
+ \sup_R \frac{\Wgt_H(R)}{\Wgt_{\rm dir}(R)}=\Theta_k(D).
+\]
+The lower examples have $K_k(R)=1$.
+\end{theorem}
+\begin{proof}
+Orthogonality gives $c_0^2+\tfrac12\sum_{j>0}c_j^2\le1$, so
+$\cheb(R)\le\sqrt{2D+1}$. Lemma~\ref{equivalence},
+$\Wgt_H\le(1+M)\As_M^2$ and \eqref{costs} prove the upper bounds.
+
+For the converse use the Rudin--Shapiro recursion \cite{RS}.
+Start with $P_0=Q_0=1$ and set
+\[
+ P_{\ell+1}=P_\ell+z^{2^\ell} Q_\ell,\qquad
+ Q_{\ell+1}=P_\ell-z^{2^\ell} Q_\ell.
+\]
+For $N=2^\ell$ with $\ell$ odd, the coefficients
+$\epsilon_0,\ldots,\epsilon_{N-1}$ of $P_\ell$ are signs,
+$|P_\ell|^2+|Q_\ell|^2=2N$ on the circle, and
+$P_\ell(1)=\sqrt{2N}$. These facts follow immediately by induction,
+using two steps for the value at one. Put
+\[
+ A=\frac1{\sqrt{2N}}\sum_{j=0}^{N-1}\epsilon_j T_{2(N+j)},\qquad
+ B=(1+A)/2,\qquad R_0=B^{2k}.
+\]
+Taking the real part of $z^{2N}P_\ell(z^2)$ for $z=\ee^{\ii\theta}$
+gives $\norm A=A(1)=1$. Moreover $\int A\,d\mu=0$ and
+$\int A^2\,d\mu=1/4$. On $[-1,1]$,
+$((1+t)^{2k}-1)t\ge t^2$ by comparison with $(1+t)t$ after
+subtracting $t$. Hence
+\begin{equation}\label{witness}
+ \int R_0 A\,d\mu\ \ge\ \frac1{4\cdot4^k}.
+\end{equation}
+
+For any sufficiently large $D$ choose the largest such $N$ with
+$L=4N-2\le\floor{D/k}$. Then $N=\Theta_k(D)$. Choose balanced loads
+$m_j$ summing to $D$ and set
+\[
+ R=R_0\prod_{j=1}^k \big(1-\varepsilon+\varepsilon T_{2(m_j-L)}\big),
+ \qquad \varepsilon=\frac1{16k\,4^k}.
+\]
+Each added factor lies in $[1-2\varepsilon,1]$ on $I$, is positive on
+$\R$ since even Chebyshev polynomials are at least one outside $I$,
+and equals one at $1$. Group each with $B^2$ and use \eqref{roots}.
+This gives exactly $R\in\mathcal P_D$ and $K_k(R)=1$.
+Since $\norm{R-R_0}\le2k\varepsilon$, at least half of
+\eqref{witness} remains. By orthogonality the sum of $|c_j|$ over
+$N\le j<2N$ is at least $\sqrt{2N}/(4\cdot4^k)$.
+Only words of total letter size at least $N$ can contribute there.
+Each has coefficient mass one and $d(w)\ge N/k$. Thus the required
+amplitude is $\Omega_k(\sqrt D)$ even just on those words, and the
+weighted cost is $\Omega_k(D^2)$. Use \eqref{costs} to conclude.
+\end{proof}
+
+\subsection{An even family favoring the signed basis}
+The opposite behavior also occurs with the same observable, thread
+count and cap. We record estimates that do not require solving a
+linear program.
+
+\begin{prop}\label{reverse}
+Fix $k\ge2$ and $1\le r<k$. For $D>r$ with $s=D-r$ even, take
+$t=(D/r)^{r/s}$, $a=t/(1+t)$ and
+\[
+                R(x)=x^{2r}\left(\frac{x^2-a}{1-a}\right)^s .
+\]
+Then $R\in\mathcal P_D$, $\As_H(R)=\Theta_k(1)$,
+$\Wgt_H(R)=\Theta_k(\sqrt D)$ uniformly for $H\ge M$, and
+\[
+    K_k(R)=\Theta_k\big(D^{r(1-r/k)/2}\big).
+\]
+For $k=2$, $r=1$, we have $K_2(R)\sim D^{1/4}$.
+\end{prop}
+\begin{proof}
+Set $u=x^2$. On $[a,1]$ the maximum is one at one. On $[0,a]$
+the maximum is attained at $u=ar/D$ and equals $a^r(s/D)^s\le1$.
+Whole-line nonnegativity follows from parity.
+
+The objects consist of $r$ zeros and $s/2$ copies of each of
+$\pm\sqrt a$. Evaluate every bin free of zeros at zero. In every other
+bin use the geometric mean of its endpoint magnitudes as a lower bound
+for its norm. If $d$ objects lie in the free bins, this gives
+$K\ge t^{d/2}\ge t^{(D-rM)/2}$. Conversely, take balanced loads and
+place the zeros in distinct bins. Distribute opposite pairs, leaving at
+most one unpaired signed root per bin, with equal totals of both signs.
+After dividing each nonzero-root factor by $\sqrt{1-a}$, the unpaired
+factors cost $O(1)$ since $a\to1/2$. For $v$ opposite pairs the remaining
+norm in a free bin is $t^v$. In a bin with a zero it is bounded by one
+on $u\ge a$, and on $u\le a$ it is at most
+\[
+ t^v\max_{0\le u\le a}\sqrt u\,(1-u/a)^v
+ \le t^v\sqrt{a/(2v+1)}=O_k(D^{r/(2k)-1/2})=o(1).
+\]
+Here $v=D/(2k)+O(1)$. Multiplying proves the order.
+For $k=2$ choose the free load to be the even integer among
+$\floor{D/2},\ceil{D/2}$. No unpaired signed roots remain and the
+upper and lower bounds have ratio tending to one.
+
+It remains to bound $\cheb(R)$. Write $g(\theta)=R(\cos\theta)$ and
+$\delta=\operatorname{dist}(\theta,(\pi/2)\mathbb Z)$. For large $D$,
+$a$ stays in a compact subinterval of $(0,1)$. On $u\le a$ write
+$R=(D/r)^r u^r(1-u/a)^s$. On $u\ge a$ use
+$R=u^r(1-(1-u)/(1-a))^s$. Differentiating these expressions and using
+$(1-y)^j\le\ee^{-jy}$ for $0\le y\le1$ gives
+\[
+ \sum_{i=0}^2D^{-i}|d^i R/du^i|
+ \le C_k\exp(-c_kD\min(u,1-u))
+\]
+with positive constants, absorbing fixed powers of $Du$ into the
+exponential on the first interval. Since $\min(u,1-u)=\sin^2\delta$
+and $|du/d\theta|\le2\delta$, we have
+$|g''|\le C_k(D+D^2\delta^2)\exp(-c_kD\delta^2)$ after adjusting constants.
+Thus $\int_0^\pi g^2=O_k(D^{-1/2})$ and
+$\int_0^\pi |g''|^2=O_k(D^{3/2})$.
+By Parseval and Cauchy--Schwarz, for $\beta=0,1$,
+\[
+ \left(\sum_{j=0}^D|c_j|(1+j)^{\beta/2}\right)^2\le
+ \left(\sum_{j=0}^D(1+j^4/D^2)c_j^2\right)
+ \left(\sum_{j=0}^D\frac{(1+j)^\beta}{1+j^4/D^2}\right)
+ =O_k(D^{\beta/2}).
+\]
+For the last sum split at $\sqrt D$. Conversely $\int_0^\pi |g|=O_k(D^{-1/2})$,
+so each $|c_j|=O_k(D^{-1/2})$ while $\sum |c_j|\ge R(1)=1$.
+At least half the mass lies above a sufficiently small fixed multiple
+of $\sqrt D$. Apply Lemma~\ref{equivalence} for both lower bounds.
+\end{proof}
+
+For this family the ratio $\Wgt_{\rm dir}/\Wgt_H$ therefore has order
+$D^{1/2+2r(1-r/k)}$ for fixed $k$. The separation in either direction
+depends on the resource being counted.
+
+\subsection{A sharp certificate without a degree limit}\label{cubic}
+There is a small example where the comparison can be made against
+\emph{every} word of every degree, including words with large indices
+that cancel in the final expansion. We first give a general dual test.
+
+\begin{lemma}\label{sumfree}
+Let $S$ be a set of positive integers with no $a,b,a+b\in S$ (allowing
+$a=b$). For every word, $\sum_{j\in S}c_j(U_w)\le1/2$, where $c_j$ is
+the coefficient of $T_{2j}$. Thus
+\[
+            \As_H(R)\ge\left|R(1)-4\sum_{j\in S} c_j(R)\right|.
+\]
+\end{lemma}
+\begin{proof}
+Let $X,Y$ be independent sums of uniformly chosen subsets of the
+letters, treating copies separately. Then $c_j(U_w)=\Pr(|X-Y|=j)$,
+by expanding $\prod_{a\in w}(2+z^a+z^{-a})/4$ at
+$z=\ee^{2\ii\theta}$. Join two possible sums by an edge if their distance
+lies in $S$. The graph is triangle-free, so the probability of an edge
+is at most $1/2$ by the Motzkin--Straus bound \cite{MS}.
+Indeed, between two nonadjacent positive masses one can transfer all
+the mass to whichever has larger neighbor mass without decreasing the
+edge probability. Iterate to a clique, with at most two vertices.
+The dual assertion follows by $U_w(1)=1$.
+\end{proof}
+
+\begin{theorem}\label{amplification}
+For $B=(3x-x^3)/2$, $R=B^4$ and $k=2$, the direct quantities are
+$K_2=1$ and $\Wgt_{\rm dir}=4$. At every $H\ge6$ the signed optima are
+\[
+ \As_H=\frac{11941}{8192},\qquad
+ \Wgt_H=\left(\frac{5310+18396\sqrt2+1737\sqrt3+450\sqrt5+\sqrt7}
+                         {16384}\right)^2
+       =4.6534477\ldots .
+\]
+In particular the same strict lower bounds apply to the infima over
+unbounded word degrees.
+\end{theorem}
+
+\begin{proof}
+$B$ is increasing on $I$, with norm one and odd parity. Use $B$ twice
+and \eqref{costs}. For the signed upper bounds, the following coefficients
+multiplied by $1/16384$ give $R$ by the Chebyshev product identity.
+\[
+\begin{array}{c|rrrrrrr}
+ w & \varnothing &(1)&(2)&(2,3)&(3)&(4)&(6)\\ \hline
+ 16384\lambda_w&1286&18396&-1737&-144&-1868&450&1
+\end{array}
+\]
+Since $c_2(R)+c_3(R)=-3749/32768$, the lower bound in
+Lemma~\ref{sumfree} with $S=\{2,3\}$ matches the first cost.
+
+For the weighted lower bound use the functional $\sum_j \xi_j c_j$,
+where $\xi_j=0$ above $6$ and the entries starting at zero are
+\[
+ \left(1,\,2\sqrt2-1,\,-2\sqrt3-1,\,-5,\,2\sqrt5-1,\,
+        -5-2\sqrt2+4\sqrt3,\,2\sqrt7-1\right).
+\]
+It evaluates to $\operatorname{sgn}(\lambda_w)\sqrt{1+d(w)}$ on
+each displayed word. We verify feasibility on all words. Write
+$c_j=c_j(U_w)$. By Lemma~\ref{sumfree} for $\{1,4,6\}$, the functional
+is at most $(1+(2\sqrt7-1))/2=\sqrt7$. Also $c_5\le2c_0$ by
+Cauchy--Schwarz on the distribution of $X$ and its translate.
+Since $\xi_5>-23/25$, we have
+$c_0+\xi_5 c_5\ge-(7/25)(c_0+c_5)$. Thus with $v=c_2+c_3\le1/2$
+its value is at least $-5v-(7/25)(1-v)\ge-66/25>-\sqrt7$.
+This settles $d(w)\ge6$.
+
+Here are exact finite check details for $d(w)\le5$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Minimum peak degree $d$ &0&1&2&3&4&5\\
+\midrule
+Distinct words &1&2&6&13&30&55\\
+Tight words &1&1&1&2&1&0\\
+Lower bound on slack of other words & --- & .68 & .30 & .41 & .12 & .66\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, generate all multisets of positive integers of sum
+at most $d$, including the empty multiset. Form all pairwise multiset
+unions and discard duplicates and words seen at smaller $d$. For each
+remaining word of length $\ell$, list its $2^\ell$ subset sums $s_i$
+with multiplicity. Compare
+\[
+        -4^\ell\sqrt{1+d}\le \sum_{i,j}\xi_{|s_i-s_j|}
+                              \le 4^\ell\sqrt{1+d}.
+\]
+Collect equal radicals including $\sqrt4=2$. All tight inequalities
+cancel termwise. For the rest, replacing each $\sqrt a$ by its lower or
+upper multiple of $10^{-14}$ in the unfavorable direction gives the
+stated strict bounds after division by $4^\ell$. The complete integer
+test is in \texttt{amplification.py}. This proves dual feasibility and
+hence the second equality.
+\end{proof}
+
+For the unweighted result, composing throughout with $T_m$ scales the
+letters by $m$ and the sum-free test uses $\{2m,3m\}$.
+Thus the same optimum holds at every $H\ge6m$ for $B(T_m)^4$.
+
+
+\section{Certification of the optimum}\label{algorithm}
+
+For an input polynomial one normally wants a much better split than the
+uniform guarantee. This section describes a search that can stop with
+an incumbent and a certified gap, or prove that a specific allocation
+is optimal. All acceptance tests use integers and rationals. Floating
+point is used to propose candidates and pruning points.
+
+\subsection{Continuous norms}
+The input is an exact rational coefficient list. Split off repeated
+powers by polynomial gcds. Within each layer use simultaneous root
+iteration \cite{Aberth} as a proposal. A proposed center is
+$(a+\ii b)/B$ with integers $a,b$ and dyadic denominator $B$.
+For a layer $f$ of degree $d$ compute the coefficients of
+$B^d f((a+\ii b+z)/B)$. On $|z|=4$, require the magnitude of the
+linear term to exceed the sum of the magnitudes of the others, bounding
+the former below by the larger absolute component and the latter above
+by sums of absolute components. Rouch\'e's theorem certifies one zero
+in the disk. Require pairwise disjoint disks across all layers, include
+conjugates, account for every degree and multiply the layers back to
+the input up to the positive leading scale. Real-centered disks then
+contain real zeros, whose multiplicities must be even. The resulting
+factors specified by root indices are exact algebraic objects.
+
+\paragraph{A terminating alternative for close roots.}
+If the simultaneous iteration fails, the code starts with a dyadic
+square containing all roots by the Cauchy bound
+$1+\max_{j<d}|f_j/f_d|$ and subdivides into four equal squares.
+For a cell of center $c$ and half-side $s$, expand
+$f(c+z)=\sum a_jz^j$. Discard it if
+\[
+ \max(|\Re a_0|,|\Im a_0|)
+ >\sum_{j\ge1}(|\Re a_j|+|\Im a_j|)(2s)^j .
+\]
+This excludes no root. Conjugation permits keeping the upper half only,
+including its real boundary. If every zero is farther than $8ds$ from
+$c$, expanding the product shows that the right side is at most
+$\sqrt2\,|a_0|(\ee^{1/4}-1)<|a_0|/\sqrt2$.
+Consequently only $O(d^3)$ cells per layer and level survive.
+
+At sufficiently fine levels with $s=1/B$ the code tries the surviving
+centers in the disk test above, projecting those within $4s$ of the
+real axis onto that axis. For a fixed simple root $\xi$ in a cell,
+the chosen center $c'$ has $|c'-\xi|\le\sqrt2/B$ once nonreal roots
+are clear of the axis. Coefficientwise,
+\[
+ \frac{B f(c'+z/B)}{f'(\xi)}= B(c'-\xi)+z+O_f(1/B).
+\]
+Even with the component bounds, in units of $|f'(\xi)|/B$ the linear
+term on the test circle is at least $4/\sqrt2-o(1)$ and the remaining
+terms at most $2+o(1)$. Disks for distinct roots become disjoint.
+Skipping disks overlapping an accepted disk therefore leaves one per
+root. This proves termination for the squarefree layers.
+For example the subdivision certified the two locations
+$1/2\pm2^{-512}$ in the normalized square of
+$(x-1/2)^2-2^{-1024}$ at $B=2^{520}$, after the finite iteration
+budget was exhausted.
+
+\paragraph{Bounding subproducts.}
+Write $Q_i(x)=|x-z_i|^2$ and $N(B')=\max_I\prod_{i\in B'} Q_i$.
+At $x=t/B$ a lower bound $\ell_i(t)$ for $Q_i(x)$ is
+\[
+ B^{-2}\left((|t-a|-4)_+^2+(b-4)_+^2\right),\qquad b\ge0 .
+\]
+On all of $I$ an upper polynomial is
+$B^{-2}((Bx-a)^2+b^2+8(B+|a|+b)+16)$ by the disk bound.
+For each required bin and for the whole input, multiply the upper
+polynomials. The producer uses the convex hull of Bernstein coefficients
+and dyadic de Casteljau subdivision, keeping a point for a lower
+bound. A separate checker recomputes the lower value and covers $I$ by
+dyadic intervals. On each interval it substitutes $x=x_0+ht$, $|t|\le1$,
+and bounds the result by the constant coefficient plus the sum of the
+absolute nonconstant coefficients, bisecting when necessary.
+This step is independent of where the algorithm sampled the curve.
+
+\subsection{Covering all allocations}
+Let $U$ be a certified upper bound on the incumbent's product of $N$'s.
+The common denominator $N([D])$ in the normalized squared cost is
+independent of the allocation. A branch fixes a prefix of the objects
+in some order. Each object may enter any nonfull used bin, or open the
+next unused bin. This canonical first-use traversal covers every partition
+up to permutation, even with unused bins.
+
+\begin{prop}\label{cut}
+Choose one test point $t_j/B$ per bin. Let $L$ be a lower bound for
+\[
+ \min_{\sigma\ {\rm extending\ the\ prefix}}\prod_i
+                     \ell_i(t_{\sigma(i)})
+\]
+over assignments respecting the cap. A cut with
+$(1+\eta)L\ge U$ is valid for a relative tolerance $\eta$ in squared
+cost. If every branch is covered this way, the incumbent's squared cost
+is at most $(1+\eta)K_k^2$. If each branch instead has $L\ge U$ or
+every remaining completion is certified to tie the incumbent or lose,
+the incumbent is an exact minimizer.
+\end{prop}
+\begin{proof}
+Each bin maximum dominates its own test value. Multiply, then minimize
+over completions. An improved incumbent can only decrease the upper
+bound required in earlier cuts. Divide by the same positive whole norm.
+\end{proof}
+
+For two bins one can sort ratios of test values, handling zero costs
+first, and choose the best feasible cutoff. For more bins one may
+first relax the remaining capacities, retaining only the nonfull bins.
+The verifier can strengthen this by a dynamic program. It retains the
+least product for each vector of used capacities after each object.
+At a complete allocation use the lower witnesses of its norms.
+The verifier reconstructs the frontier from the branch and cut
+instructions. The saved prefix can be resumed after checking it against
+the exact input and thread count. A partial search still provides a
+feasible upper bound and the lower bound one. The tolerance compares
+objectives before division by the common norm. The width of a reported
+normalized interval also includes uncertainty in that norm.
+
+Two refinements are important near the absolute lower bound one.
+First, common maximizers prove equality. Identical nonempty bin
+multisets suffice. For reflection-invariant root multisets of an even
+input, write the squared modulus as $Q(x^2)$. Enclose its coefficients
+by interval arithmetic and prove nonnegativity of a lower polynomial
+for $(Q(0)-Q(t))/t$ or $(Q(1)-Q(t))/(1-t)$ on $[0,1]$ by subdivision.
+The same choice must work in every bin. For ties between competitors,
+permutations and reflections of entire bins preserve their norms.
+Reflections are used only on an even input and only with exactly
+matching reflected centers. Uniqueness of roots in the disks then
+makes this an exact symmetry.
+
+Second, when $k\mid D$, a subset test can replace the prefix search.
+Choose an anchor with $\ell_i(t_*)>0$ for all $i$. Put
+$A_*=\prod_i\ell_i(t_*)$. For every subset $B'$ of size $D/k$ form
+\[
+ b(B')=\max\left\{1,\max_{t\in\mathcal T}
+     \prod_{i\in B'}\frac{\ell_i(t)}{\ell_i(t_*)}\right\}.
+\]
+One can round the ratios down. Then $A_*\prod_j b(B_j)$ lower bounds
+the product of the bin norms squared. Discard any bin with
+$A_* b(B')\ge U$. On the remaining bins compute the least product on
+each residual mask by trying bins containing its first remaining index,
+with empty product one. Backtrack only through potentially improving
+covers for the tie check. The producer combines half-subsets to propose a
+solution. The checker scans all subsets once using its own lower values.
+For the three-thread degree-48 entropy example, 315 of the
+$\binom{24}{8}=735471$ subsets survive. There are
+$24!/(8!^3\,3!)$ unordered partitions before pruning.
+
+The optimization search can take exponential time.
+At fixed precision the program can fail to separate competitors or
+certify a norm. Such failures are distinct from a proof of optimality.
+
+\subsection{Deciding ties by a separation bound}\label{separation}
+
+A product of maxima can tie without any apparent symmetry. The
+following final test uses the size of a nonzero algebraic integer norm.
+It avoids testing equality of two algebraic expressions directly.
+Let $Q$ denote the product of the \emph{squared monic} bin norms,
+before dividing by the common squared norm. Assume $1<k<D$, since
+otherwise every allocation has the same cost.
+
+Write $f$ for the distinct squarefree integer layers used for root
+isolation, of degrees $d_f$ and positive leading coefficients $a_f$.
+Let $A$ be the least common multiple of the $a_f$. Then $Az_i$ is an
+algebraic integer, and every conjugate is bounded in modulus by
+\[
+ L=\max_f A\left(1+\max_{j<d_f}|f_j|/a_f\right).
+\]
+Put $d=2M$, $J=d!$, $S_0=\prod_f d_f!$, $N=S_0(d-1)^{2k}$ and
+$H=(2LJ)^{2D}$.
+
+\begin{prop}\label{sepgap}
+If a verified allocation has squared cost at most $1+2^{-b}$ times
+optimal, then it is optimal whenever
+\begin{equation}\label{gapbits}
+ b\ge N\left(1+2D\ceil{\log_2(2LJ)}\right).
+\end{equation}
+When all the roots are rational, one may instead take $A$ to be
+the least common multiple of their denominators, $L=\max(A,\max_i|Az_i|)$,
+$d=M$ and $S_0=1$, recomputing $J,N,H$ accordingly.
+\end{prop}
+
+\begin{proof}
+For a bin of size $m>0$ let $h$ be the monic polynomial with
+roots $Az_i,A\bar z_i$ for that bin, including repetitions. Its
+coefficients are algebraic integers. A maximizing point $t=Ax$ of
+$h$ on $[-A,A]$ is either an endpoint or a zero of $h'$. In the
+latter case $2mt$ is an algebraic integer by the leading term of
+$h'$, and all conjugates of $t$ have modulus at most $L$ by the
+Gauss--Lucas theorem applied after each embedding. The same bounds
+hold at the endpoints. Thus $Jt$ is integral and $J^{2m}h(t)$
+is integral with all conjugates bounded by $(2LJ)^{2m}$.
+Multiplying gives an algebraic integer
+$Y=(AJ)^{2D} Q$ with every conjugate bounded by $H$.
+
+Two such values lie in a common number field of degree at most $N$.
+Indeed, the compositum of the splitting fields has degree at most
+$S_0$, and we need adjoin at most $2k$ maximizing points of degrees
+at most $d-1$ over it. For rational roots apply the same argument
+to the monic degree-$m$ bin polynomial before squaring. Its maximum
+absolute value is positive, so an interior maximizer is critical for
+the polynomial itself. A linear factor needs only the endpoints.
+
+If $Y>Y_{\min}$, the norm of their difference has absolute value
+at least one. All other conjugates of that difference are bounded
+by $2H$. Hence
+\[
+          (2H)^{1-N}\le Y-Y_{\min}\le 2^{-b}H .
+\]
+Under \eqref{gapbits} the last expression is at most half the first,
+a contradiction.
+\end{proof}
+
+This gives a terminating exact algorithm in principle for rational
+inputs. Double the gap bits, refining the root and norm bounds as needed,
+until a winner is certified. At any fixed gap one may visit all leaves.
+Each bin has positive norm, and the dyadic bounds converge as the mesh
+and disk radii decrease. Therefore a sufficiently accurate upper witness
+and lower samples at each leaf certify that gap for a minimizer, even in
+the presence of ties. The degree bound in \eqref{gapbits} is finite and
+can be held fixed for the input. Its size makes this a last resort.
+The code caps the precision and search budgets, returns the status
+actually checked and permits resumption. On the square of the monic
+polynomial with roots $-1,-3/5,1$, two different splits both give
+the minimum monic norm product $8/5$ and the third gives $32/5$.
+The rational test proves a winner at 31 gap bits.
+
+\subsection{Exact optimization with few distinct types}\label{profiles}
+
+Theorem~\ref{boundedtypes} uses a bounded search to control growth.
+It would be unsafe to make that restriction in an optimizer. For
+example, take roots $2,22/9,-2$ with multiplicities $10,11,19$ and
+$k=2$. The unique unordered optimal split is
+\[
+                  (10,0,10),\qquad (0,11,9).
+\]
+Both columns peak at zero by strict log concavity and vanishing
+derivative, so the cost is one. Any optimal column must therefore
+also peak at zero. Its counts satisfy
+$11u_1+9u_2-11u_3=0$ and $\sum u_i=20$, which give just the two
+possibilities displayed. The discrepancy $|2u_2-11|=11$ exceeds
+$B_0=10$ in that proof.
+
+\begin{theorem}\label{profilethm}
+For dense rational input with $q$ distinct types and total bit length
+$b$ including the binary thread count,
+a minimizing allocation can be found in deterministic bit time
+$2^{2^{O(q)}} b^{O(1)}$, allowing the number of threads to vary.
+One can take an optimizer with at most $2^q$ distinct columns.
+An elementary algorithm takes
+$2^{2^{O(q)}}D^{O(q)} b^{O(1)}$ time.
+\end{theorem}
+
+\begin{proof}
+Take $1<k<D$, the other cases being immediate, with empty bins
+reported by multiplicity. Use the integer points of the simplex
+$u_i\ge0$, $\sum u_i\le M$. We seek exactly $k$ of them, repetitions
+allowed, summing to the vector of multiplicities. The cost to add is
+\[
+   f(u)=\sup_{x\in[-1,1]\setminus\{z_i\}}
+                          \sum_{i=1}^q 2u_i\log|x-z_i| .
+\]
+This finite convex function gives the log of the squared monic norm
+at integer points, including zero. Excluding the finite exceptional
+set does not change a supremum. By the parity argument for integer
+cones \cite{ES,JOS}, two distinct columns agreeing modulo two may
+both be replaced by their midpoint. This preserves feasibility,
+cannot increase the sum of costs and strictly decreases the sum of
+squared column lengths. This proves the support claim.
+
+For two representations with at most $s$ distinct columns each we
+can replace $N$ in Proposition~\ref{sepgap} by
+\[
+                  N_s=(2q)!\,(2q-1)^{2s}.
+\]
+The squarefree part has degree at most $2q$. At a positive interior
+maximum of a nonconstant squared bin polynomial we can divide the
+derivative equation by all repeated powers, leaving degree at most
+$2q-1$. More precisely, each type present with multiplicity $u_i$
+contributes a factor $((t-Az_i)(t-A\bar z_i))^{u_i-1}$ to cancel.
+Only one maximizing point per distinct column is needed.
+Thus, for distinct aggregate costs, the difference of their
+logarithmic objectives in absolute value is at least
+$(2H)^{1-N_s}/H$ by the mean value theorem on the two scaled
+positive values $Y\le H$. In particular we may use $2^{-B}$ with
+\[
+            B=N_s(1+2D\ceil{\log_2(2LJ)}).
+\]
+
+For clarity, evaluations of $f(u)$ within $2^{-t}$ on the dyadic
+grid of that mesh cost $\operatorname{poly}(b+t)$ bit operations.
+Choose $2^\tau$ bounding the roots with $\tau=O(b)$ nonnegative.
+The monic norm before squaring is at least $2^{-M}$ by Chebyshev
+extremality (take the real part). Perturbing each root by at most
+$\delta\le1$ perturbs the squared polynomial uniformly by at most
+$2M(2^\tau+2)^{2M}\delta$ by telescoping. Hence
+$t+O(D(\tau+1))$ fractional bits with a sufficient guard suffice.
+Use certified rational centers as in Theorem~\ref{sweep}. For the
+resulting rational polynomial test the endpoints and isolate the real
+derivative roots on the interval \cite[Theorem~5]{MSW}, handling
+constant bins separately. Refining their positions in proportion to
+the reciprocal coefficient sum of the derivative controls the value
+error. All coefficient bit sizes are polynomial in $b+t$.
+Use range reduction and the logarithm series, keeping the error
+below half a grid unit before rounding. We also have
+$|f(u)|=O(D(\tau+1))$.
+
+For the elementary algorithm take $s=2^q$ and
+$t=B+\ceil{\log_2(4k)}$. Minimize the rounded sum by a dynamic
+program with states given by the number used and the $q$ cumulative
+counts. Transitions try all legal next columns. The unrounded loss
+is at most $2k\,2^{-t}$. Apply the midpoint operation to the result.
+The final allocation and some optimum now have support at most $s$,
+so the gap forces equality. At most $D^2$ midpoint steps are needed.
+
+For the faster dependence on $D$ apply Jansen, Ohnesorge and
+Schumacher \cite[Assumption~30 and Proposition~31]{JOS}.
+Use one generator type, $q$ integer coordinates, no continuous
+coordinates, prescribed aggregate and prescribed count $k$ with
+total count bound $k$. Their support threshold is $s=2^{2q+1}$.
+The preceding evaluations, magnitude bound and gap at this larger
+$s$ meet their oracle hypotheses. The sparse gap integer $B$ is
+computable and at most $2^{2^{O(q)}} b^{O(1)}$. Substitution into
+their time bound proves the claim.
+\end{proof}
+
+\paragraph{A smaller certificate for repeated quadratic factors.}
+The implementation uses a count dynamic program, without invoking
+the general integer cone algorithm. Its input consists of distinct
+$(a_i,h_i)$ and their multiplicities, with rational $a_i,h_i$ and
+$h_i\ge0$, representing $(x-a_i)^2+h_i$.
+The code writes all columns explicitly, including empty ones.
+These specify the exact factorization. For each legal
+single bin (including those needed for uneven loads) it stores one
+dyadic sample giving a lower bound on the squared norm.
+To find samples it subdivides the reduced derivative using Bernstein
+coefficients. For the selected columns and the full input, a separate
+checker expands that derivative in local powers and accepts its sign
+by constant term domination. The removed factors are nonnegative.
+On intervals of radius $1/B'$ still unresolved, the interval containing
+a global maximum has center value at least
+$(1-4D^2/B')$ times that maximum by Markov's inequality.
+This gives an upper bound using those centers and the larger endpoint
+values on certified monotone intervals. The producer samples at least
+as accurately by including the analogous centers and endpoints.
+Taking a power of two $B'\ge 128kD^2 2^g$ suffices for a $1+2^{-g}$
+relative bracket on $K_k^2$. Indeed with $\rho=4D^2/B'$, the minimum
+sample product is at least $(1-\rho)^k$ times the true minimum.
+Midpoint compression cannot increase the actual cost. The upper bound
+for the chosen columns loses at most another $(1-\rho)^{-k}$, and
+division by the full norm loses at most $(1-\rho)^{-1}$.
+Thus the total factor is at most $(1-\rho)^{-2k-1}\le1+2^{-g}$.
+
+The checker recomputes the minimum product of lower bounds. To prove
+the winner directly it keeps the two cheapest distinct signatures at
+each state. A signature is a multiset of columns, identifying each
+with its reflection when the list of types is reflection invariant.
+Equivalent signatures have equal true costs. For a fixed transition
+inserting one multiset element is injective and preserves price order,
+so any discarded candidate has two distinct alternatives no costlier
+after extension. This suffices to test the cheapest signature other
+than the one selected, even if samples within a signature differ.
+One may also use the gap test. Here $A$ can clear all denominators
+of the $a_i,h_i$, $L=\max_i A(1+|a_i|+h_i)$, and the factorial
+$(2q)!$ in $N_s$ is unnecessary since the quadratic products are
+rational. The exponent $2s$ can be replaced by the number of distinct
+selected columns plus $\min(k,2^q)$ for a compressed optimum.
+In the examples, 858 single-bin samples suffice for
+$(-1,0),(1,0),(0,1/20)$ with multiplicities $54,49,17$ at $k=2$.
+The certified minimum squared cost is in $[1.005130006,1.005130008]$.
+
+\subsection{Optimizing the comparison class}
+For $H=M,2M$ we solve signed linear programs over \emph{all} words
+packable into $k$ bins of size $H$. Coefficients are matched through
+index $kH$, including zeros beyond $D$. This allows high-degree
+cancellation. The prices are $1$ for amplitude, or
+\[
+             p(w)=2^{-24}\floor{2^{24}\sqrt{1+d(w)}}
+\]
+for weighted amplitude. A rational revised simplex method starts from
+a triangular basis and a pool of short words and monomials.
+Column generation looks for a violated signed constraint
+$|\ell(U_w)|\le p(w)$ on the dual functional $\ell$.
+Adding a letter $a$ averages the shifts $-a,0,a$ of its even frequency
+vector with weights $1/4,1/2,1/4$. If every reachable shift is already
+bounded in absolute value by a lower bound on the price of every
+extension, the subtree may be omitted.
+
+The verifier expands the primal in ordinary powers, independently
+enumerates every packable multiset in sorted order and checks all dual
+inequalities, including signed tightness on the support. It uses
+\[
+ 4^{|w|}z^{\sum_{a\in w} a}U_w=\prod_{a\in w}(1+z^a)^2,
+ \qquad z=\ee^{2\ii\theta},\quad x=\cos\theta ,
+\]
+where $|w|$ counts letters. For speed it can pack convolution
+coefficients in an integer after shifting dual entries to be
+nonnegative. Each new letter increases the largest digit by at most a
+factor four, so two spare bits per possible letter prevent carries.
+Feasible loads are found separately by subset sums or exact packing.
+The unweighted optimum is rational and exact. For the weighted cost,
+squaring the optimum at the lower prices gives a lower bound and
+re-evaluating the primal at upper square-root prices gives an upper
+bound. The relative bracket factor is at most
+$((1+2^{-40})/(1-2^{-24}))^2$ for nonzero inputs.
+The closed formula of Theorem~\ref{amplification} uses the true prices.
+
+
+\section{From a certificate to a measurement guarantee}\label{resources}
+
+\subsection{Signal and gate convention}
+We specify access so that the comparison is reproducible. In each
+thread assume an independent copy of $\rho$ and a controlled Hermitian
+involution $U$ with signal projection $\Pi$ and signal block $\rho$.
+Write $J=2\Pi-I$ and $W=JU$. The subspace of an eigenvector of the
+signal block with eigenvalue $x$, together with its image under $U$,
+is invariant and has walk phases $\pm\arccos x$, with the obvious
+one-dimensional degeneracies. To see this, in the signal vector and
+its normalized leakage direction the diagonal of $U$ is $(x,-x)$ and
+its off-diagonal entries are $\sqrt{1-x^2}$. Thus a Laurent response
+$F((z+z^{-1})/2)$ on the unit circle implements $F(\rho)$ upon
+compression. State preparation, reflections about the known signal
+subspace and the permutation test are accounted for separately from
+the walk queries.
+
+For a degree-$m$ complex contraction $F$ this Laurent polynomial is
+supported on $[-m,m]$. Generalized QSP \cite[Theorem 6]{MW} uses $2m$
+selectors, $m$ of type $\operatorname{diag}(W,I)$ and $m$ of type
+$\operatorname{diag}(I,W^\dagger)$, with single-qubit gates between
+them and at the ends. In the definite parity case the exponents differ
+by two, so one can use $m$ selectors
+$\operatorname{diag}(W,W^\dagger)$ by applying the analytic construction
+to the polynomial in $z^2$ and shifting by $z^{-m}$.
+This selector costs one query in our model, since
+\[
+ \operatorname{diag}(W,W^\dagger)=
+ \operatorname{diag}(J,I)(I\otimes U)\operatorname{diag}(I,J).
+\]
+Other access or compilation conventions may change the costs. In
+particular, moving to a general singular value transform requires
+attention to normalization \cite{S}. Recent work on efficient circuit
+construction and phase finding \cite{Ko,Peng} addresses the conversion
+of a specified response into gates. Our optimization acts before that
+step and our implementation targets verifiability at moderate degrees.
+
+\subsection{Rational gate certificates}
+The algebraic root identities of Section~\ref{algorithm} and their
+implemented approximations have separate certificates.
+Replace each root by its rational disk center and choose orientations
+to expose parity when possible. Divide each monic response by a rational
+upper bound on its norm. For example, if $d_i$ bounds the absolute value
+of the centered linear factor on $I$ and $r_i$ is the disk radius, one
+can add $\prod_i(d_i+r_i)-\prod_i d_i$ to an upper bound for the
+original norm. Call the resulting polynomials $F_j$ and the recovery
+scale $A_0$, the positive leading coefficient of $R$ times the squared
+product of the divisors. Verify $1-|F_j|^2\ge0$ by subdivision on both
+halves of $I$. The coefficient $\ell^1$ norm $e_0$ of
+$R-A_0\prod_j|F_j|^2$ bounds its uniform error.
+
+To propose a sequence, shrink each response by
+$\alpha=1-2^{-40}$. After shifting and, for definite parity, compressing
+the powers as above, the target is an analytic polynomial $p$.
+Use the inside roots of the reciprocal polynomial for $1-|p|^2$
+to propose a complementary column entry $q$. For a unit column
+$v=(p,q)^\top$ on the circle, the leading and constant coefficient
+vectors are orthogonal in positive degree. Choose a last gate whose
+first column points along the leading vector, apply its adjoint, and
+remove one delay from the first coordinate. This reduces the degree.
+Iterate down to a constant gate. For the underlying spectral
+completion and product decomposition see \cite{BS,Haah,MW}.
+The intended complement and the
+rounding during this recursion need not be trusted.
+
+In detail, each supplied gate has the form
+$\left(\begin{smallmatrix}a&-\bar b\\ b&\bar a\end{smallmatrix}\right)$
+with $a,b\in\mathbb Q(\ii)$. Stereographic rounding of a unit vector in
+$\R^4$ to rational coordinates on the sphere ensures exactly
+$|a|^2+|b|^2=1$. The checker verifies this equation and multiplies the
+matrices with the actual signed Laurent delays, starting at the first
+basis vector. It compares the first entry against a separate Horner
+substitution of $\alpha F_j((z+z^{-1})/2)$.
+Let $e_j$ be the sum of the absolute real and imaginary parts of all
+coefficient differences. This bounds the error on the whole circle,
+hence on each compressed signal eigenvalue. The implemented amplitude
+and total uniform error bound are
+\begin{equation}\label{gateerror}
+          A=A_0\alpha^{-2k},\qquad e_{\rm impl}=e_0+2A\sum_j e_j.
+\end{equation}
+Indeed all compared responses are contractions, so the difference of
+squared moduli is at most twice the response error. Telescope the product.
+This verifies actual ideal-query sequences over rational $SU(2)$ gates.
+It gives no gate-set synthesis accuracy or device noise estimate.
+
+\subsection{Shots, copies and query costs}
+Success requires both the selector ancilla in its signal state and
+projection onto $\Pi$. A rounded Laurent entry $p$ can differ at
+opposite phases. After compression the scalar response at
+$x=\cos\theta$ is $f(x)=(p(\ee^{\ii\theta})+p(\ee^{-\ii\theta}))/2$,
+which retains the uniform bound in \eqref{gateerror}. Let $f_j$ be
+these compressed contractions. On each thread filter an independent
+copy and measure both conditions. Return zero on any failure. On joint success apply the real
+Hadamard test of a cyclic permutation of the filtered states and return
+its sign. The subnormalized states are $\sigma_j=\rho|f_j(\rho)|^2$.
+The permutation trace identity and commutativity give, for the rescaled
+outcome $X$,
+\begin{equation}\label{variance}
+ \mathbb E X=A\tr\!\left(\rho^k\prod_j|f_j(\rho)|^2\right),\qquad
+ \mathbb E X^2=A^2\prod_j\tr(\sigma_j).
+\end{equation}
+This proof includes the probability of failure. In particular discarded
+runs are charged. Since $\tr\rho^k\le1$, a uniform error for $R$ is
+also an absolute trace error. For an exact factorization $A=\norm R K^2$,
+as in \cite[Theorem 3.2]{M}.
+
+For a signed expansion of the raw input choose $w$ with probability
+$|\lambda_w|/A$, where $A=\sum_w|\lambda_w|$, and include its sign in the
+outcome. Both procedures give $|X|\le A$. For independent runs the
+sufficient count from Hoeffding's inequality \cite{Hoeffding} is
+\begin{equation}\label{shots}
+     N\ \ge\ 2A^2\varepsilon^{-2}\log(2/\delta)
+\end{equation}
+for statistical error $\varepsilon$ and failure probability $\delta$.
+With $\varepsilon=10^{-2}$ and $\delta=.05$ we use
+$\ceil{73780 A^2}$ since $\log 40<3.689$. Add approximation and
+implementation biases separately. The direct estimates use $kN$
+supplied copies and $N$ times the sum of the thread query counts.
+Constructing $U$ can require further copies or oracles. An ancillary
+Hadamard test, controlled permutation, physical qubits and native gate
+latencies are outside the query tally.
+
+For any strictly positive sampling probabilities on the support, a
+different resource measure multiplies a second-moment bound by expected
+cost. For a word charge $c_w=1+d(w)$, Cauchy--Schwarz gives
+\[
+ \min_{p}\left(\sum_w\frac{\lambda_w^2}{p_w}\right)
+          \left(\sum_w p_w c_w\right)
+          =\left(\sum_w|\lambda_w|\sqrt{c_w}\right)^2 .
+\]
+The minimizer is proportional to $|\lambda_w|/\sqrt{c_w}$, the
+resource-optimal importance sampling rule of \cite[Theorem 1]{CAS}.
+The unit overhead is a stated model choice. This proxy uses the bound
+one on the unscaled second moment. It is distinct from \eqref{shots}
+and from optimizing with knowledge of the spectrum.
+For example, changing the charge or exploiting measured variances can
+change the ranking. The reported direct value uses the selected
+amplitude minimizer and its compiled depth. It upper bounds the best
+direct proxy for the intended exact response when the same parity is
+realizable. We also use the unconditional lower bound in \eqref{costs}.
+
+\subsection{Serial comparator}
+For the even inputs in the experiment, a single-copy test can use
+$H(x)=x^{k-1}R(x)$ since $\tr(\rho H(\rho))=\tr(\rho^k R(\rho))$.
+Its degree and query charge are $2D+k-1$. For even $k$ the polynomial
+is odd and has range $[-b,b]$ on $I$ with $b=\max_{[0,1]} H$.
+For odd $k\ge3$ the range is $[0,b]$. In the latter case subtract $b/2$
+before normalization and restore it using $\tr\rho=1$. These shifts
+minimize the uniform amplitude under a scalar offset on $I$.
+We enclose $b$ by rational subdivision and use its upper endpoint for
+safe scaling and centering. A serial Hadamard test implements this
+comparison at one supplied copy per run. For the cubic example its
+ideal amplitude is one and its depth is 13, against amplitude one and
+depth three for the direct product. The parallel test spends two
+supplied copies per run. Serial tests can have much smaller amplitudes
+on other inputs.
+
+
+\subsection{A separation from randomized serial responses}\label{notch}
+
+A single serial polynomial is only one comparison. Randomization over
+Chebyshev orders \cite{Tosta} or over circuits \cite{MR} can reduce
+average query cost. We also compute a serial Chebyshev baseline for
+each example. Expand $x^{k-1}R=\sum_j c_jT_j$ and restore $c_0$
+classically. Its amplitude and weighted cost are
+$\sum_{j>0}|c_j|$ and $(\sum_{j>0}|c_j|\sqrt{1+j})^2$.
+For the cubic in Theorem~\ref{amplification}, the latter is about
+$3.585$, below the direct value of four.
+
+We now compare with a larger class. Allow any finite exact expansion
+\[
+       x^{k-1}R(x)=c+\sum_l \alpha_l P_l(x),\qquad
+       \norm{P_l}\le1,\qquad \deg P_l\le 2d_l ,
+\]
+where $d_l$ is a nonnegative integer. The free constant uses
+$\tr\rho=1$. This identity is necessary even if equality of trace
+means alone is required for all state dimensions. Indeed, use the
+maximally mixed states of ranks $r=1,2,\ldots$ to obtain equality
+at every $1/r$. Let $\Wgt_{\rm ser}$ be the infimum of
+$(\sum_l|\alpha_l|\sqrt{1+d_l})^2$. Allowing twice the charged
+degree makes the comparison favorable to the serial method.
+It does not require us to synthesize every such response.
+
+\begin{theorem}\label{notchthm}
+Let $0<t\le1/9$, $k=2$, $F=(T_2+t)/(1+t)$ and $R=F^4$. Then
+\[
+    K_2=1,\qquad \Wgt_{\rm dir}=3,\qquad
+    \Wgt_{\rm ser}>(347/200)^2>3.01 .
+\]
+Even over words of unrestricted degree the optimal signed amplitude
+exceeds one and the optimal weighted cost exceeds three. For example,
+at $t=1/9$ the quadratic is $F=(9x^2-4)/5$ and the signed optima are
+\begin{equation}\label{notchvalues}
+ \frac{383917}{375000},\qquad
+ \left(\frac{529+144\sqrt2+19890\sqrt3+495\sqrt5}{20000}\right)^2
+ =3.2924086\ldots .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Both direct factors can be $F$, so the first two claims follow from
+$\norm F=1$ and \eqref{costs}. We give separate lower certificates
+for the two comparison classes.
+
+\emph{Serial mixtures.}
+Use the odd part of each polynomial and write
+\[
+ u=(5,15,16,28,30)/30,\qquad w=(18,-39,-27,-476,1889)/1000,
+ \qquad L(p)=\sum_{i=1}^5 w_i p(u_i).
+\]
+The odd part of a degree-$2d$ contraction has norm at most one and
+degree at most $2d-1$. For $1\le d\le4$ interpolate it on the $d$
+positive points $z$ in the corresponding row below. The coefficient
+of $p(z)$ in $L(p)$ on that space is
+\[
+   b_z=\sum_i w_i\frac{u_i}z
+                  \prod_{v\ne z}\frac{u_i^2-v^2}{z^2-v^2}.
+\]
+Here $v$ runs over the same row. Direct substitution gives
+\[
+ \begin{array}{c|c|r}
+ d & 30z & \sum_z |b_z|\\ \hline
+ 1 & 30 &8483/6000\\
+ 2 &15,30&2920939/1687500\\
+ 3 &9,24,30&2369093/1184625\\
+ 4 &7,26,27,30&3020591/1351500
+ \end{array}
+\]
+Each last entry is at most $\sqrt{1+d}$. For $d\ge5$ use
+$\sum_i|w_i|=2449/1000<\sqrt6$. The constant term vanishes on
+taking odd parts. Thus $\sqrt{\Wgt_{\rm ser}}\ge L(xR)$.
+As $F$ runs along the segment from $T_2$ to $F_*=(9x^2-4)/5$,
+$L(xR)$ is a convex combination of $L(xT_2^{4-i}F_*^i)$ for
+$0\le i\le4$, by the binomial formula. All five numbers exceed
+$347/200$. The smallest is $216875069245663/125000000000000$.
+
+\emph{Primal word expansions.}
+Put $z=T_2(x)$ and omit the common divisor $(1+t)^4$.
+For the weighted objective use the following coefficients of
+$(z+t)^4$, with $f=(t-3t^2+t^3)/2$,
+\[
+ \begin{array}{c|ccccc}
+ w&\varnothing&(1,1)&(1,1,2)&(2,2)&(4)\\ \hline
+ \lambda_w & t^4-2t^3-f &8t^3&8t&1-2t-4f&f .
+ \end{array}
+\]
+The first coefficient is negative and the others positive.
+The signed weighted sum of absolute values with prices
+$\sqrt{1+d(w)}$ exceeds $\sqrt3(1+t)^4$.
+Indeed the gain at the empty word alone is at least
+$(1+\sqrt3)f$, while the only loss is $(\sqrt3-\sqrt2)8t^3$,
+and $f\ge t/3$. For the unweighted objective put
+\[
+ a=\frac{2048}{75}t^3,\quad b=8t-\frac{96}5t^3,\quad
+ h=\frac19\left(6t^2-2t-\frac{56}{15}t^3\right).
+\]
+Use the coefficients
+\[
+\begin{array}{c|cccc}
+ w&\varnothing&(1,1,1,1,1)&(1,1,2)&(2,2)\\ \hline
+ \lambda_w&t^4-4t^3/5 &a&b&1-5a/32-b/4+24h\\[2pt]
+ w&(2,2,2)&(5)&(6)&\\ \hline
+ \lambda_w&-16h&-a/256&h&
+\end{array}
+\]
+The signs are negative just at $\varnothing,(5),(6)$, so the absolute
+sum exceeds $(1+t)^4$. These identities follow by expansion using
+$T_j^2=(1+T_j(z))/2$. For instance the second table cancels powers
+five and six. The coefficient at $(2,2)$ in that table is at least
+$1-64t^3/15-2t-16t/3>0$.
+
+\emph{Dual certificates over all degrees.}
+Apply $\sum_j y_j c_j$ to the expansion in $T_{2j}$. Set $y_0=-1$
+and $y_j=-1$ for $j>4$. For the unweighted objective take
+\[
+            (y_1,y_2,y_3,y_4)=(1121,1725,-363,525)/675 .
+\]
+For the weighted objective take
+\[
+ \begin{aligned}
+ y_4&=1+2\sqrt5,& y_2&=2\sqrt3+(3-y_4)/4,\\
+ y_1&=2\sqrt2+(3-y_2)/4,&
+ y_3&=(32\sqrt3+7-12y_1-8y_2-y_4)/4.
+ \end{aligned}
+\]
+Substitution gives the signed price on every respective support.
+Here are the full steps for verifying feasibility. On the integers put
+$g_i=1+y_{|i|}$, a nonnegative sequence supported on $[-4,4]$.
+For a letter $a$ replace the row by
+$(g_{i-a}+2g_i+g_{i+a})/4$ at every $i$. These commuting averages
+preserve nonnegativity and cannot increase the maximum. After a word
+the dual value is the middle entry minus one by the product formula.
+This proves the lower constraint immediately. A letter $a\ge9$ may
+be applied first. The three translates have disjoint supports, so the
+new maximum is half the old one. It is at most two for the first
+objective and less than $1+\sqrt{10}$ for the second.
+
+For the remaining words start with the empty prefix and visit letters
+in nonincreasing order, with initial maximum eight. At a prefix $w$
+compute $d(w)$ by subset sums. Test that the middle entry minus one
+does not exceed its price. For any strict extension the peak load
+is at least
+\[
+       d'=\max\{d(w),1+\floor{(\sum_{a\in w}a)/2}\}.
+\]
+Stop the branch if the largest entry minus one is at most one or
+$\sqrt{1+d'}$, according to the objective. Otherwise visit each legal
+next letter. The counts by prefix length, including the root, are
+$(1,8,16,12,4,1)$ and $(1,8,25,10,1)$. All tests pass.
+For exact replication, use rational coefficients in the basis
+$1,\sqrt2,\sqrt3,\sqrt5$, testing equality first and otherwise bounding
+radicals outward at multiples of $10^{-15}$. The calculation in
+\texttt{notch.py} also checks the interpolation and expansion identities.
+This proves optimality and gives \eqref{notchvalues}.
+\end{proof}
+
+An exact two-query realization is available throughout the family.
+Set $\psi=\arctan\sqrt t$, let $B$ be the planar rotation by $\psi$
+and take $v=(\cos\phi,\sin\phi)^\top$ for $\phi=\pi/4-\psi/2$.
+With $D_z=\operatorname{diag}(z,z^{-1})$ and $x=(z+z^{-1})/2$,
+\[
+ (Bv)^\top D_z B D_z v
+   =\cos^2\!\psi\, T_2(x)+\sin^2\!\psi=F(x).
+\]
+Indeed $Bv$ interchanges the two coordinates of $v$.
+This formula uses ideal rotations. With a fixed rounding tolerance
+one cannot infer a uniform strict advantage as $t$ tends to zero.
+
+The serial and parallel infima above are taken separately. The result
+concerns exact mean polynomials, the stated charge and the second-moment
+bound. It gives no lower bound for mixtures that switch between the
+two access models, biased approximations, or adaptive measurements.
+
+\subsection{Mixtures of serial responses and parallel words}\label{hybrid}
+
+There is a reason for keeping the two comparisons in
+Theorem~\ref{notchthm} separate. Take $R\in\mathcal P_D$ at $k=2$.
+The identity
+\[
+            xR(x)=\tfrac12 x+\tfrac12 x(2R(x)-1)
+\]
+uses the empty parallel word and a bounded serial polynomial.
+With the relaxed serial charge of Theorem~\ref{notchthm}, this has
+weighted cost $(1+\sqrt{D+2})^2/4$. For $M\ge2$ it is strictly
+below $1+M$, since $D\le 2M$. The lower charge here is a mathematical
+relaxation. It need not be available in a circuit.
+
+We next exhibit a separation even allowing such mixtures.
+For $1\le s\le k$ allow atoms of the following forms, of charge $1+d$.
+\begin{itemize}
+\item A polynomial of norm at most one and degree at most $2d$.
+\item A function $x^{s-1}\prod_{i=1}^s Q_i(x)$ where each $Q_i$
+has degree at most $2d$ and sum of absolute Chebyshev coefficients
+at most one.
+\end{itemize}
+Here $d$ is a nonnegative integer. The second class contains every
+parallel word at any width through $k$, since multiplying Chebyshev
+polynomials preserves nonnegativity and unit sum of their coefficients.
+It also allows signs within a bin. For $G=c+\sum_j\lambda_j G_j$
+a finite sum of atoms with a free scalar, put
+$S=\sum_j|\lambda_j|\sqrt{1+d_j}$. We only require that
+\begin{equation}\label{mixbias}
+   \left|\tr(\rho G(\rho))-\tr(\rho^k R(\rho))\right|\le 1/100
+\end{equation}
+for all states of rank at most two. Thus the model allows both
+cancellation and bias.
+
+\begin{theorem}\label{hybridadv}
+For all sufficiently large $k$ and all integers
+$m\ge40 k^{1/4}\sqrt{\ceil{\log_2 k}}$, there are explicit even
+$R$ with $D=km$, $K_k=1$, $\Wgt_{\rm dir}=1+m$, for which every
+such mixture satisfies
+\[
+          \frac{S^2}{\Wgt_{\rm dir}}\gtrsim
+                       \frac{k^{1/4}}{\sqrt{\log k}} .
+\]
+\end{theorem}
+
+\begin{proof}
+Put $p=\ceil{\log_2 k}$ and set
+\[
+ \theta=\frac{40\sqrt p}{m k^{1/4}},\qquad
+ a=\frac{\cos(\pi/m)}{\cos\theta},\qquad
+ F(x)=T_m(ax),\qquad R(x)=F(x)^{2k}.
+\]
+We have $\theta\le1/\sqrt k$ and $m\theta=o(1)$, so $0<a<1$.
+All factors have definite parity, are bounded by one and attain
+modulus one at $\cos\theta$. This proves the direct claims by
+\eqref{costs}. In the walk model one may also scale the block
+encoding by tensoring its involution with the reflection having first
+row $(a,\sqrt{1-a^2})$ and lower-right entry $-a$. Include its first
+coordinate in the signal projection. The $m$th walk power then
+compresses to $F$.
+
+Write $H(t)=\cos^{k-1}(t)R(\cos t)$, and put
+$h=\theta/(100p)$. We have $H(\theta)\ge 1/2$ by Bernoulli's
+inequality. Uniformly for $\theta\le t\le\theta+h$,
+\[
+ \frac{d}{dt}\big[m\arccos(a\cos t)\big]
+       =\frac{ma\sin t}{\sqrt{1-a^2\cos^2t}}
+       =(1+o(1))\frac{m^2\theta}{\pi}.
+\]
+Indeed the denominator squared differs from $\sin^2(\pi/m)$
+by $O(\theta^2)=o(m^{-2})$. Thus the phase at $\theta+h$ is
+$\pi+(16/\pi+o(1))/\sqrt k$, giving
+$H(\theta+h)\le\exp(-256/\pi^2+o(1))$.
+
+We prove that the low-charge part of any competing mixture is smooth
+on the scale of that drop. On the disk $|z-\theta|\le\theta/4$ a
+single atom $G_j$ with $d=d_j$ and $d\theta\le1/8$ satisfies
+\begin{equation}\label{atomdisk}
+   |G_j(\cos z)-G_j(1)|\lesssim k^{1/4}\sqrt{(1+d)\theta}.
+\end{equation}
+For a serial atom, the argument of Lemma~\ref{rootsum} gives $|G_j(\cos z)|\le\exp(2d|\Im z|)$.
+Taylor expansion about zero on radius $1/(2d)$ gives a difference
+$O(d\theta)$, with constants handled separately.
+For the second class, $|\cos(nz)|\le1$ on the disk whenever
+$0\le n\le\max(1,2d)$. Indeed $n\theta\le1/4$ for large $k$, and
+$\sinh(n|\Im z|)\le\sin(n\Re z)$ by
+$|\Im z|\le\theta/4$ and $3\theta/4\le\Re z\le5\theta/4$.
+Also $|\cos(nz)-1|\lesssim n^2\theta^2$. Telescoping the
+products bounds the left side of \eqref{atomdisk} by
+$\min(2,O(k(1+d)^2\theta^2))$, which suffices.
+
+Suppose $S\le 1/(200\sqrt\theta)$. The total contribution of
+$d\theta>1/8$ on real arguments is then at most $\sqrt8/200$.
+For the remaining atoms truncate the Taylor series at $\theta$ after
+degree $p$. On $J=[\theta-\theta/8,\theta+\theta/8]$, Cauchy's
+bound applied to \eqref{atomdisk} gives total error at most
+$O(2^{-p}k^{1/4}\sqrt\theta\,S)=o(1)$.
+This gives an ordinary polynomial $P$ of degree at most $p$,
+including the offset.
+
+By \eqref{mixbias} at a pure state, $|c|\le 2+S$. Hence
+$\norm G\le 2+2S$. For $x=\cos t$ with $t\in J$, use the state
+of probabilities $x,1-x$. The contribution of the smaller eigenvalue
+to either mean is $O(\theta^2(1+S))=o(1)$. It follows that
+$|G(\cos t)-H(t)|\le 1/100+o(1)$.
+Thus $|P-H|<1/20$ on $J$ for large $k$.
+But Bernstein's inequality on $J$ gives
+\[
+  |P(\theta+h)-P(\theta)|
+     \le\frac{8p h}{\theta}\,\frac{21/20}{\sqrt{1-(8h/\theta)^2}}
+     <1/10 ,
+\]
+contradicting the two values of $H$. For complex coefficients we may
+first take real parts. This proves $S^2>1/(40000\theta)$ and
+the result.
+\end{proof}
+
+The comparison uses the second-moment bound with unit overhead
+per trial. The theorem makes no claim for variances adapted to a
+spectrum, mixtures containing arbitrary direct filters, adaptive
+protocols, or physical execution times.
+
+\paragraph{Two finite separations.}
+For this comparison allow every original parallel word at any
+$1\le s\le k$ and all the serial atoms above, with \eqref{mixbias}
+and the free offset. Put $m=128$, $a=(1-r^2)/(1+r^2)$ and
+$R=T_m(ax)^{2k}$. Since $a>\cos(\pi/128)$ the direct cost is
+$129$. The reflection has off-diagonal entry $2r/(1+r^2)$.
+The bounds below hold for every such mixture.
+\[
+ \begin{array}{rcrrr}
+ k&r&\theta&\text{contrast}&S^2\\\hline
+ 64&7/900&0.019&>0.950&>133\\
+ 4096&591/50000&0.0066&>0.868&>325
+ \end{array}
+\]
+These are query-model comparisons even at the smaller width.
+For example, at $k=64$ the direct shot bound \eqref{shots} already
+requires $4\,721\,920$ supplied copies at the indicated tolerance.
+
+To prove the table, let $b=3/25$, $h=b\theta$, and use the contrast
+\[
+            L(f)=f(\theta)-\tfrac12(f(\theta-h)+f(\theta+h)).
+\]
+For every admitted atom let $f(t)=G_j(\cos t)$. We claim that
+\begin{equation}\label{finitecharge}
+                   |L(f)|\le\sqrt{(1+d)\theta/3}.
+\end{equation}
+For the serial class the even part about $\theta$ is a polynomial
+in $\cos(t-\theta)$ of degree at most $n=2d$, bounded by one.
+When $0<nh\le\pi$, the difference between its values at $1$ and
+$\cos h$ is at most $1-\cos(nh)$ in modulus. Indeed the weights
+for the difference at the interpolation nodes $\cos(j\pi/n)$
+have signs $(-1)^j$ or are zero, by the cardinal product formula
+(the first cardinal polynomial is between zero and one there).
+Thus $T_n$ attains the maximum. Now
+$4\sin^4 y\le25y/9$ for $0\le y\le\pi/2$. The maximum of
+$4\sin^4 y/y$ occurs at $\tan y=4y$, beyond $11/8$ since
+$\tan y/y$ increases and $4y\cos y>1$ at $11/8$. At that root
+the quotient equals $4(16y^2/(1+16y^2))^2/y$, decreasing there
+and below $25/9$ already at $11/8$. Take $y=dh$.
+When $nh>\pi$, use $|L|\le2$ and $d\theta/3>25\pi/18>4$.
+The constant case is immediate.
+
+For a parallel word $f(t)=\cos^{s-1}(t)\prod_{j\in w}\cos^2(jt)$,
+the factors are nonnegative on the probe interval, and each letter
+is at most $d$. Put $u=\max(\{1\}\cup w)\theta$.
+For $u\ge3$ use $|L|\le1$.
+For $3/4\le u\le7/5$ use monotonicity, giving $|L|\le1/2$.
+If $u<3/4$, set $Y=-\log f$ on this interval. Since the cosine
+arguments are at most $0.84$ and $\cos(0.84)>2/3$, we have
+$0\le tY'\le 3Y$ and $0\le t^2 Y''\le(9/2)Y$ by
+$-\log\cos v\ge v^2/2$. Therefore
+\[
+     t^2|f''|\le \max(9Y^2,(9/2)Y)\ee^{-Y}<5,\qquad
+     |L(f)|\le(5/2)(3/22)^2<\sqrt{\theta/3}.
+\]
+In the remaining range $7/5\le u\le3$, use just the largest letter,
+giving
+\[
+  L(f)\le\cos^2 u,\qquad
+  -L(f)\le(1+\cos(2u)\cos(2bu))/2.
+\]
+The first bound is at most $0.81^2$ up to $u=5/2$. From there
+$3\cos^4(u)/u$ is increasing and less than one, since
+$-4u\tan u>1$. The second bound is at most $1/2,3/4,0.91$ on
+the successive intervals with endpoints $7/5,9/4,13/5,3$,
+respectively. Comparing each with $\sqrt{u/3}$ proves
+\eqref{finitecharge}.
+
+Finally apply the contrast to the three rank-two states with
+eigenvalues $\cos t,1-\cos t$. For any atom this changes $L(f)$
+by at most $4(1-\cos(\theta+h))$ by its norm bound. Constants
+cancel, and the allowed bias costs $2/100$. If the target contrast
+is $B_*$ then
+\[
+        S\ge\frac{B_*-0.02}{\sqrt{\theta/3}+4(1-\cos(\theta+h))}.
+\]
+For replication use the Taylor sums for cosine through orders 30 and
+32 for lower and upper bounds on the stated arguments. Evaluate the
+target mean at each spectrum using seven doublings $v\mapsto 2v^2-1$
+starting from each eigenvalue times $a$, and then integer powers.
+The two denominator bounds are $0.080488$ and $0.047014$ from above.
+The script \texttt{mixed.py} uses rational enclosures including
+outward rounding at $2^{-100}$ in the doubling steps.
+
+\section{Computational study}\label{experiments}
+The accompanying software uses exact rational inputs, power coefficients
+in increasing order, and only the Python standard library. It includes
+all root allocations selected for the benchmarks, their proof files and
+rational gates for the direct responses. We separate numerical examples
+from the asymptotic assertions of Sections~\ref{exchange}--\ref{basis}.
+
+\subsection{Targets and deterministic errors}
+The default observable is $\tr(\rho^k R(\rho))$ with the raw polynomial,
+including its scale. The measurement is then combined with any specified
+classical offset. All benchmark polynomials passed the global
+nonnegativity test. A physical target is specified only on $[0,1]$,
+while the factor costs and polynomial implementation bounds use $I$.
+For a density matrix, pointwise error at most $\beta x$ on the
+relevant spectrum implies absolute trace bias at most $\beta$.
+
+\paragraph{Entropy.}
+Write $u=1-x^2$, $a_j=4^{-j}\binom{2j}{j}$,
+$h_j=\sum_{i=1}^j(2i-1)^{-1}$, $H_j=\sum_{i=1}^j i^{-1}$.
+We estimate the entropy in nats by $C-\tr(\rho^k R(\rho))$ with
+\[
+ \begin{array}{c|cc}
+ k & C & R(x)\\ \hline
+ 2 & h_{D+1} & \displaystyle\sum_{j=0}^D a_j(C-h_j)u^j\\[3pt]
+ 3 & H_{D+1}/2 & \displaystyle\sum_{j=0}^D(C-H_j/2)u^j .
+ \end{array}
+\]
+The infinite series give $(C+\log x)/x^{k-1}$ for $0<x\le1$.
+For the first, differentiate the binomial series of $(1-u)^{-t}$
+in $t$ at $1/2$ and use $\log x=\frac12\log(1-u)$. For the second,
+multiply the log series by the geometric series. The first omitted
+coefficient vanishes. At $j\ge D+2$ the absolute coefficient is at most
+$a_{D+1}(j-D-1)/(2D+3)$ or $(j-D-1)/(2(D+2))$ respectively.
+Thus if every nonzero eigenvalue is at least $\gamma>0$, the trace
+bias is bounded respectively by
+\begin{equation}\label{entbias}
+ \frac{a_{D+1}(1-\gamma^2)^{D+2}}{(2D+3)\gamma^3},\qquad
+ \frac{(1-\gamma^2)^{D+2}}{2(D+2)\gamma^2}.
+\end{equation}
+Indeed sum the arithmetico-geometric tail and multiply by $x^{k-1}$.
+Zero eigenvalues contribute zero. Our numerical cutoff $\gamma=1/3$
+is restrictive and implies rank at most three. The rows for different
+$k$ approximate entropy with different polynomials. Within each row
+all methods use exactly the same polynomial and offset.
+
+\paragraph{Damping, oscillations and resolvents.}
+Write $E_j(y)=\sum_{i=0}^j(-y)^i/i!$.
+The fixed-observable experiment estimates $\tr(\rho^8\exp(-\rho^2))$
+using $R=x^{8-k}E_8(x^2)$ for $k=2,4,6,8$. In every case
+$x^k R$ is identical and Taylor's formula bounds the trace bias by $1/9!$.
+For the other filters $k=2$ and $D$ is even. The Gaussian uses
+$E_D(bx^2)$ for $\exp(-bx^2)$ with error at most $b^{D+1}/(D+1)!$.
+For $\cos^2(bx)$ square the Taylor polynomial of $\cos(bx)$ through
+degree $D$. The bound is $e(2+e)$ for $e=b^{D+2}/(D+2)!$ by using the
+vanishing next odd term. For $1/(1+bx^2)$ put $v=b/(1+b)$ and take
+$(1-v)\sum_{j=0}^D v^j u^j$. The error is
+$(vu)^{D+1}/(1+bx^2)\le v^{D+1}$. Multiplication by $x^2$ carries
+each uniform bound to a trace bound. The remaining inputs are exact
+polynomial controls, including the cubic and Chebyshev examples.
+
+\subsection{Comparison protocol}
+Sort the centers lexicographically and try contiguous and cyclic bins,
+the construction in Lemma~\ref{round}, sampled allocations and local
+exchanges. The sampler makes 1,024 balanced shuffles with seed
+$20261105$, using the same sequence for grid proposals and continuous
+verification. For every draw the checker regenerates the allocation and
+tests a lower point for each bin against the chosen sampled witness.
+The resulting sampled squared cost is within a factor $1+2^{-24}$ of
+the best in that pool. The full solver admits every cap-feasible load
+profile, uses relative bin tolerance $2^{-36}$ and a squared objective
+tolerance $2^{-24}$ ($2^{-32}$ for the large subset cover).
+Additional exact checks prove a minimizing partition in each of the
+22 cases. The costs themselves can be irrational.
+
+\paragraph{Approximation on the same root lists.}
+We also exercised Theorem~\ref{sweep} independently of the exact
+search, using $\varepsilon=1/4$. For $T_4^2$ with $k=3$, the cubic
+amplifier, the power $x^{32}$, the two-thread damped moment and
+two-thread entropy with $D=12$, the two passes together retained
+$182,44,162,374,1002$ states respectively, counting all layers.
+An independent checker enforces rational bounds on every logarithm,
+replays all legal transitions and minimizes the path scores in reverse
+order. On these five inputs the achieved squared costs are within
+a factor $1+2^{-32}$ of the certified exact optima, by a separate
+continuous-norm comparison. These examples illustrate the algorithm.
+The worst-case state bound is large and does not include the cost of
+the optional tight norm certificates.
+
+For the faster endpoint algorithm, take $q=129/128$ and ratios
+$q^{\pm1},q^{\pm3},q^{\pm5}$ with multiplicities $16,16,15$ per sign.
+Here $D=94$ and both bins have odd size 47. Their sums of exponents
+are opposite odd integers. Separating one pair with exponents
+$\pm1$ and splitting the remaining 46 pairs evenly attains $K_2^2=q$.
+The algorithm returned this optimum at $\varepsilon=1/100$.
+The implementation uses bit sets of attainable sums by cardinality,
+and the verifier uses explicit sets.
+
+\paragraph{Basis methods.}
+For Appendix E we use the descending
+product-to-sum construction of \cite[(112)--(125)]{M}. At index
+$j=ak+b$, $0<b<k$ and $a>0$, replace $T_{2j}$ by
+$2T_{2k}(T_a)T_{2b}-T_{2(ak-b)}$. Update the lower coefficient before
+processing it. Keep the final residual at $a=0$, expand even powers,
+and combine identical words before pricing. For example the residual
+in $T_6=2T_4T_2-T_2$ contributes to the low term. This implementation
+uses the defining identity so that boundary indices are unambiguous.
+The separate construction \eqref{reflect} divides by $M$ instead of
+$k$ and always respects the cap. Both are checked by coefficient
+multiplication. In five rows Appendix E uses a larger depth than $M$.
+For the moments at $k=4,6,8$ the depths are $4,5,7$ against caps
+$3,2,1$, and for three-thread entropy they are $5,9$ against $4,8$. The optimized comparisons use the whole word class,
+with independent optimizations for amplitude and for the weighted proxy.
+
+The public November 2026 meeting record \cite{MSK} describes the
+sampled comparison on a high-order polynomial for $-x\log x$.
+The abstract we could inspect gives no coefficient lists, sample counts,
+individual prices or code. The results below are an independent test of
+the reported qualitative effect. They cannot identify the authors'
+numerical instances or validate specific unpublished values.
+
+
+% BEGIN VERIFIED TABLES
+\begin{table}[tb]
+\caption{Squared normalized optimum and raw amplitudes. The pool column
+uses the best verified sample. E uses Appendix E at its own depth,
+F is \eqref{reflect}, and the next two columns optimize the signed basis
+at different caps. The last column includes gate scaling. Values are
+rounded to five significant digits.}\label{tab:amplitudes}
+\centering\small\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Input & $D$ & $k$ & $K_k^2$ & Pool & E & F & $\As_M$ & $\As_{2M}$ & Direct\\
+\midrule
+Moment & 11 & 2 & 1 & 0.36788 & 0.69742 & 0.58849 & 0.39055 & 0.39055 & 0.36788 \\
+Moment & 10 & 4 & 1.0405 & 0.67193 & 1.8687 & 0.48601 & 0.42683 & 0.41942 & 0.38277 \\
+Moment & 9 & 6 & 3.2408 & 3.3236 & 0.66586 & 0.67115 & 0.67115 & 0.60653 & 1.1922 \\
+Moment & 8 & 8 & 383.56 & 383.56 & 1.6326 & 2.7183 & 2.7183 & 1.6321 & 383.56 \\
+\addlinespace[3pt]
+Entropy & 12 & 2 & 1.003 & 4.0416 & 15.575 & 5.7947 & 5.7947 & 5.7947 & 4.0416 \\
+Entropy & 12 & 3 & 1.029 & 6.8349 & 89.836 & 11.41 & 11.41 & 11.41 & 6.6885 \\
+Entropy & 24 & 2 & 1 & 5.6141 & 34.971 & 8.6363 & 8.6363 & 8.6363 & 5.6138 \\
+Entropy & 24 & 3 & 1 & 13.085 & 411.05 & 23.092 & 23.092 & 23.092 & 12.5 \\
+\addlinespace[3pt]
+Gaussian 2 & 12 & 2 & 1 & 1 & 5.0611 & 1.8647 & 1.8647 & 1.8647 & 1 \\
+Gaussian 4 & 24 & 2 & 1 & 1 & 10.726 & 1.9817 & 1.9817 & 1.9817 & 1 \\
+Cosine 4 & 16 & 2 & 1.3592 & 1.7015 & 36.123 & 2.4462 & 2.2219 & 2.2219 & 1.3592 \\
+Cosine 6 & 20 & 2 & 2.1154 & 4.0748 & 77.333 & 2.3931 & 2.3929 & 2.3929 & 2.1154 \\
+Resolvent 1 & 16 & 2 & 1 & 0.99999 & 2.8724 & 1.5 & 1.5 & 1.5 & 0.99999 \\
+Resolvent 2 & 24 & 2 & 1 & 0.99996 & 5.2383 & 1.6666 & 1.6666 & 1.6666 & 0.99996 \\
+\addlinespace[3pt]
+Notch & 4 & 2 & 1 & 1 & 5.797 & 1.493 & 1.2014 & 1.0505 & 1 \\
+Cubic & 6 & 2 & 1 & 1 & 5.0444 & 1.6229 & 1.6229 & 1.4576 & 1 \\
+$P$ & 8 & 2 & 1 & 1 & 28.75 & 2 & 2 & 2 & 1 \\
+$Q$ & 8 & 2 & 1 & 20.391 & 1165 & 63 & 51.99 & 47.679 & 20.391 \\
+\addlinespace[3pt]
+$T_{4}^2$ & 4 & 3 & 33.971 & 170.42 & 299 & 9 & 9 & 1 & 33.971 \\
+$T_{16}^2$ & 16 & 2 & 33.971 & 84.515 & 9 & 9 & 9 & 1 & 33.971 \\
+$x^{32}$ & 16 & 2 & 1 & 1 & 12.582 & 2.4234 & 1 & 1 & 1 \\
+$T_8^4$ & 16 & 2 & 1 & 1 & 11 & 1 & 1 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tb]
+\caption{Selected depth $d$, weighted proxies and sufficient run counts.
+The weighted basis cost and basis run count each use their own optimizer
+at $H=2M$. M, E, G and C denote moment, entropy, Gaussian and cosine.
+The column Ch uses randomized serial Chebyshev orders, while the
+serial run count uses the single polynomial. Weighted entries are
+rounded from upper bounds.}\label{tab:resources}
+\centering\small\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{3}{c}{Weighted} & \multicolumn{3}{c}{Runs from \eqref{shots}}\\
+\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Input & $D$ & $k$ & $d$ & Direct & Basis & Ch & Direct & Basis & Serial\\
+\midrule
+M & 11 & 2 & 6 & 0.94736 & 0.332209 & 0.394511 & 9\,986 & 11\,254 & 9\,986 \\
+M & 10 & 4 & 3 & 0.586055 & 0.369404 & 0.394511 & 10\,810 & 12\,979 & 9\,986 \\
+M & 9 & 6 & 2 & 4.26417 & 0.732777 & 0.394511 & 104\,871 & 27\,143 & 9\,986 \\
+M & 8 & 8 & 2 & 441361 & 3.8672 & 0.394511 & 10\,854\,536\,640 & 196\,536 & 9\,986 \\
+\addlinespace[3pt]
+E & 12 & 2 & 12 & 212.345 & 48.015 & 19.5472 & 1\,205\,140 & 2\,477\,392 & 378\,292 \\
+E & 12 & 3 & 8 & 402.623 & 223.265 & 4.28112 & 3\,300\,611 & 9\,605\,166 & 46\,635 \\
+E & 24 & 2 & 12 & 409.686 & 118.454 & 31.0633 & 2\,325\,125 & 5\,502\,920 & 495\,393 \\
+E & 24 & 3 & 16 & 2656.25 & 1030.87 & 7.5892 & 11\,528\,126 & 39\,342\,553 & 67\,147 \\
+\addlinespace[3pt]
+G & 24 & 2 & 12 & 13 & 7.48532 & 0.3819 & 73\,781 & 289\,740 & 3\,393 \\
+C & 20 & 2 & 10 & 49.2229 & 23.0325 & 8.7664 & 330\,152 & 422\,451 & 62\,738 \\
+Notch & 4 & 2 & 2 & 3 & 3.29241 & 3.93575 & 73\,781 & 81\,420 & 73\,781 \\
+Cubic & 6 & 2 & 3 & 4 & 4.65345 & 3.58466 & 73\,781 & 156\,762 & 73\,781 \\
+$P$ & 8 & 2 & 4 & 5 & 11.8213 & 0.175111 & 73\,781 & 295\,120 & 651 \\
+$T_{16}^2$ & 16 & 2 & 8 & 10386 & 17 & 12.8097 & 85\,142\,057 & 73\,780 & 73\,781 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END VERIFIED TABLES
+
+\subsection{Results and interpretation}
+Table~\ref{tab:amplitudes} reports the parameter $b$ after the filter
+name. There $P=((T_4-T_2)/2)^4$, $Q=(T_4+T_2-1)^4$, and the cubic
+is the input of Theorem~\ref{amplification}. The notch row is
+Theorem~\ref{notchthm} at $t=1/9$. The distinction between
+$K_k^2$ and the raw amplitude is substantial. For $Q$, $K_2=1$
+but $\norm Q=(17/8)^4$. For the large three-thread entropy case the
+entry displayed as one is tightly separated from one,
+\[
+       1.000000005083\le K_3^2\le1.000000005091 .
+\]
+We also ran Theorem~\ref{quad} starting from consecutive blocks of
+sorted proxies, always taking a largest available gain. On two-thread
+entropy at $D=24$, six exchanges took the squared cost from more than
+$1.6\cdot10^{12}$ to $1.13349$ or less. The optimum is one.
+On $T_{16}^2$ the rule reduced it from above $4.1\cdot10^{15}$ to
+about $1991$, far above the optimum $33.97$. The exchange checker
+verifies the history of strict improvements and tests every remaining
+swap. Improving the Vandermonde objective does not guarantee that
+each individual move decreases the factorization cost.
+
+For all four entropy rows the sampled pool beats Appendix E and even
+the optimized signed amplitude. In fact the optimum at $H=M$ attains
+\eqref{twoeval}, hence no larger degree budget can reduce that amplitude.
+One can also see why the wider dictionary helps little here. The
+expansion of $(1-x^2)^j$ has coefficients alternating in sign by index,
+as follows from $1-x^2=\sin^2\theta$ at $x=\cos\theta$.
+For a nonnegative combination of these powers the unary expansion
+$T_{2i}=2T_i^2-1$ at $H\ge D$ has nonnegative constant weight
+$2c_0-R(1)$ and signs determined by index parity. It attains
+\eqref{twoeval}.
+
+For the two large entropy inputs the deterministic bounds
+\eqref{entbias} are below $0.002781$ and $0.008097$. At $D=12$ they
+are below $0.02980$ and $0.06180$, already larger than our statistical
+tolerance. The largest certified $e_{\rm impl}$ in the entire suite is
+below $3.4\cdot 10^{-28}$. This number concerns ideal rational rotations,
+with target approximation errors accounted for separately.
+
+Table~\ref{tab:resources} shows why a gain in amplitude alone can be
+misleading. On all four entropy rows the \emph{lower} bound
+$(1+M)\norm R^2 K_k^4$ on the direct weighted proxy exceeds the
+\emph{upper} bound for the optimized weighted basis at $2M$. A serial
+test has much smaller amplitude on some rows, at larger depth.
+In the other direction, for $P$ the direct solution of depth four
+uses a weighted proxy of five, against more than $11.82$ even for the
+wider dictionary. The cubic comparison remains favorable even without
+a degree limit. In the notch row the implemented direct charge is less than
+$3.000000001$, below both exact comparison bounds in
+Theorem~\ref{notchthm}, with ideal implementation error below $10^{-35}$.
+
+\pagebreak[3]
+Of the 22 selected direct splits only the notch and $T_8^4$ have
+lower weighted charges than the serial Chebyshev mixture on the same
+observable. The integer ceilings can add one run for a scale certified
+just above an exact integer threshold.
+
+The first four rows hold the polynomial trace fixed. From four to six
+threads the compiled peak depth falls from three to two and the
+sufficient run count rises almost tenfold. At eight threads it exceeds
+ten billion. The apparent depth saving relative to serial depth 23
+then comes with more than 86 billion supplied copies in this bound.
+Such numbers are sufficient estimates under \eqref{shots}, with no
+claim that so many runs are necessary.
+
+As a check on the operational meaning of these comparisons, the
+release evaluates \eqref{variance} on spectra $(2/3,1/3)$, $(1/2,1/2)$
+and $(1/3,1/3,1/3)$. For the signed comparison it uses the
+amplitude-optimal mixture at $2M$ and a specified minimum-depth packing.
+The per-run variances for the exact algebraic direct factors and the
+signed method on the first spectrum are respectively about $0.2572$
+and $0.7764$ for the cubic. For the eight-thread moment they are about
+$300.28$ and $1.848$. The 66 cases check agreement of polynomial
+means and enclose the variances. These are deterministic evaluations of
+an ideal experiment. No quantum hardware or sampled device data enter
+the results.
+
+\section{Designing the factors first for entropy}\label{designed}
+
+There is a different use of direct factorization when the approximation
+polynomial can itself be chosen. Here a power construction makes
+$K_k=1$ automatic. The work lies in controlling the degree, raw
+amplitude and bias together. Fix $k\ge2$ and suppose all nonzero
+eigenvalues are at least $\gamma$. Let $0<\gamma,\eta\le1/2$.
+
+\begin{theorem}\label{entropytheorem}
+There are explicit even polynomials $F$ and real constants $C>0$ such
+that $R=C F^{2k}$ has
+\[
+ \begin{split}
+  &\left|C-\tr(\rho^k R(\rho))+\tr(\rho\log\rho)\right|\le\eta,\qquad
+  \deg F=O_k\!\left(\gamma^{-1}\log(2/(\gamma\eta))\right),\\
+  &K_k(R)=1,\qquad
+  \norm R=O_k\!\left(\gamma^{1-k}\log^{(k+1)/2}(2/(\gamma\eta))\right).
+ \end{split}
+\]
+The optimal signed amplitude over all degrees is $2R(0)-R(1)$.
+Its ratio to the raw direct amplitude tends to two as
+$\gamma\eta\to0$ in this construction.
+\end{theorem}
+
+\begin{proof}
+Put $s=(k-1)/2$, $\alpha=s/(2k)$, $\beta=1/(2k)$,
+$u=1-x^2$, $L(u)=-\log(1-u)$, and
+$C=H_m/2+1/(k-1)$ where $H_m=\sum_{j=1}^m 1/j$.
+Take the Taylor polynomial $p$ through order $m$ at zero of
+\[
+                 (1-u)^{-\alpha}(1-L(u)/(2C))^\beta .
+\]
+Only the formal expansion is needed. Up to degree $m$ its coefficients
+are nonnegative and dominated by those of $(1-u)^{-\alpha}$.
+Indeed the log has $j$th coefficient at most $\alpha/j$.
+For the lower bound,
+$j[u^j]L(u)^h=h[u^{j-1}]L^{h-1}/(1-u)\le h H_{j-1}^{h-1}$.
+Summing the negative log terms thus gives the lower coefficient bound
+\[
+         \frac1j\left(\alpha-\frac{\beta}{2C-H_{j-1}}\right)\ge0.
+\]
+Exponentiation proves the assertion. The linear log coefficient is
+positive, so $p$ has degree $m$. In particular
+$p(1)\le\prod_{i=1}^m(1+\alpha/i)\le(\ee m)^\alpha$.
+
+The coefficients of $C p^{2k}$ through $m$ match
+$A=(1-u)^{-s}(C-L(u)/2)$. The latter satisfies
+$x^{k-1}A(1-x^2)=C+\log x$. The absolute coefficients of the two
+tails together are bounded by those of $(1-u)^{-s}(2C+L(u)/2)$.
+To evaluate their contribution for $x\ge\gamma$, extract a factor
+$u^{(m+1)/2}$ and evaluate this majorant at $\sqrt u$.
+Since $1-\sqrt u\ge x^2/2$, the trace bias is at most
+\[
+     2^s\big(2C+\tfrac12\log(2/\gamma^2)\big)
+                              \exp(-(m+1)\gamma^2/2).
+\]
+
+Next truncate the Chebyshev series of $p(1-x^2)$ through degree $2l$
+to get $F$. With $x=\cos\theta$ the coefficients of $\sin^{2j}\theta$
+at $T_{2i}$ have sign $(-1)^i$ and absolute values given by
+$\Pr(|S_{2j}|=2i)$ for a sum of independent uniform signs.
+Thus the removed mass is at most $2p(1)\exp(-l^2/m)$ by
+Hoeffding's inequality. Both the truncated and full norms occur at
+zero. The extra error in the $2k$th power times $C$ is at most
+$4k C p(1)^{2k}\exp(-l^2/m)$. Taking
+\[
+ m=\ceil{c_k\gamma^{-2}\log(2/(\gamma\eta))},\qquad
+ l=\min\{m,\ceil{\sqrt{c'_k m\log(2/(\gamma\eta))}}\}
+\]
+for sufficiently large fixed constants makes the two errors at most
+$\eta/2$ each. If $l=m$ no mass is removed. Equivalently increase
+$m$ and $l$ until the displayed tests hold. This proves the degree,
+amplitude and trace claims. The direct factors all have the same
+maximizer.
+
+Write $R=\sum c_jT_{2j}$. The signs are still alternating because the
+signed Laurent coefficients multiply by ordinary convolution with the
+signs determined by parity. We have $c_0\ge C$ from the constant term
+of the response and $R(1)\le C+\eta\le2C$. Thus the unary expansion
+with constant $2c_0-R(1)$ attains \eqref{twoeval}. Finally
+$R(0)\gtrsim_k m^s$ for large $m$. Before compression the coefficients
+of the power up to $m$ are
+\[
+       a_j\left(C-\tfrac12\sum_{i=0}^{j-1}\frac1{s+i}\right),
+       \qquad a_j=[u^j](1-u)^{-s}.
+\]
+The parenthesis is at least $1/(k-1)$ for $s\ge1$ and at least
+$1-\log2$ for $s=1/2$ by $H_{2m}-H_m\le\log2$.
+Their sum is $\gtrsim_k m^s$ by the binomial series and Stirling's
+formula. Compression costs at most $\eta/2$ in the norm. Since
+$R(1)=O_k(\log m)$, the ratio follows.
+\end{proof}
+
+
+\paragraph{Certificates for larger filters.}
+For finite examples we choose integer offsets, propose Taylor roots on
+a dyadic grid and drop frequencies during Horner evaluation. This
+perturbs the formal series construction. We check the resulting
+coefficients separately, as follows. For $k=2,3$, let
+$p(u)=\sum_{j=0}^m p_j u^j$ have nonnegative rational coefficients.
+With $x=\cos\theta$ use the response
+\[
+   F(x)=v_0+2\sum_{i=1}^l (-1)^i v_i T_{2i}(x),\qquad v_i\ge0 .
+\]
+For each $j$ independently evolve the Laurent coefficients of
+$((2+z+z^{-1})/4)^j$ from order zero, killing walks outside $[-l,l]$.
+Weight by $p_j$ and sum. The checker requires $v_i$ to be at most
+the resulting $i$th coefficient. Restoring signs by $z=-\ee^{2\ii\theta}$
+proves coefficientwise domination after sign removal. In particular
+$P_0=F(0)=v_0+2\sum_{i>0}v_i$ gives the exact norm and
+\[
+       \norm{C p(1-x^2)^{2k}-R(x)}
+                    =C\big(p(1)^{2k}-P_0^{2k}\big).
+\]
+It also checks the constant coefficient test for the signed optimum.
+This gives an exact identity and a minimizing direct split without
+root finding. To implement $F/P_0$ one may prepare the superposition
+on indices $0,\ldots,l$ with probabilities $v_0/P_0,2v_i/P_0$,
+control the signed powers $(-1)^i W^{2i}$, unprepare and project both
+index and signal. Indeed the compressed walk power gives $T_{2i}$.
+There are $2l$ controlled walk layers by testing the index at each
+step. This specifies an ideal circuit with an index register. It does
+not price state preparation or provide a physical compilation.
+
+For the remaining error put $b_j=[u^j]C p^{2k}$,
+$h_j=C-\sum_{i=0}^{j-1}(2i+k-1)^{-1}$ and $q=1-\gamma^2$.
+The checker computes $b_j$ by an integer power with sufficient bits to
+prevent carries and encloses the sum $\sum_{j\le m}|b_j-a_j h_j|$.
+Add the compression error and
+\[
+ q^{m+1}\left[
+  \gamma^{k-1}\sum_{j>m}b_j+
+  a_{m+1}\left(|h_{m+1}|\gamma^{k-3}+
+                         \frac{q\gamma^{k-5}}{2m+k+1}\right)\right].
+\]
+Indeed $x^{k-1}(1-x^2)^{m+1}$ peaks on $[\gamma,1]$ at $\gamma$
+when $(2m+k+1)\gamma^2\ge k-1$, as checked here.
+The $a_j$ are nonincreasing and
+$|h_{m+1+i}|\le |h_{m+1}|+i/(2m+k+1)$.
+Summing the two geometric tails gives the stated trace bias bound.
+
+Table~\ref{tab:design} gives results with $p_j,v_i$ on a common
+$2^{-80}$ grid. The polynomial degree is $4kl$ and the direct walk
+depth is $2l$. For these filters every unrounded signed-to-direct
+ratio of sufficient run counts exceeds $3.65$. Yet in all six cases
+an explicit unary expansion already has smaller \emph{weighted}
+cost than the direct implementation. The serial Chebyshev test
+also gives far smaller run counts, particularly at $k=3$. This
+illustrates the growth of the raw amplitude even with $K_k=1$.
+In the last row $\norm R>20\,851$.
+
+\begin{table}[tb]
+\caption{Large entropy filters at cutoff $1/r$. The column $\eta$ is
+an upper bound on trace bias. Run counts use \eqref{shots} with the
+stated upward rounding. The last two columns use the optimal signed
+amplitude and the randomized serial Chebyshev expansion.}\label{tab:design}
+\centering\small\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$r$ & $k$ & $C$ & $m$ & $l$ & $\eta$ & Direct & Signed & Serial \\
+\midrule
+8 & 2 & 5 & 1024 & 144 & $2.52\,10^{-8}$ & 243\,537\,208 & 891\,215\,561 & 7\,938\,909 \\
+8 & 3 & 5 & 1024 & 144 & $9.53\,10^{-7}$ & 396\,621\,572\,706 & 1\,583\,066\,864\,233 & 1\,367\,723 \\
+16 & 2 & 6 & 4096 & 304 & $4.61\,10^{-8}$ & 1\,426\,487\,886 & 5\,462\,392\,565 & 14\,863\,529 \\
+16 & 3 & 5 & 4096 & 304 & $3.94\,10^{-7}$ & 1\,905\,837\,362\,889 & 7\,615\,851\,624\,578 & 1\,371\,420 \\
+32 & 2 & 6 & 10240 & 480 & $7.90\,10^{-6}$ & 1\,960\,750\,160 & 7\,556\,993\,336 & 15\,203\,070 \\
+32 & 3 & 6 & 10240 & 480 & $2.52\,10^{-4}$ & 32\,078\,621\,702\,023 & 128\,277\,567\,192\,188 & 2\,078\,077 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These examples concern prescribed eigenvalue cutoffs and a fixed
+ideal walk. A rank bound alone does not imply the cutoff.
+Adaptive determination of polynomial degree is studied by Kato
+et al.~\cite{Kato}. The sample complexity problem with only copies
+of an unknown state, as in Chen, Gao and Wang~\cite{CGW}, has
+different access and cost conventions. The table gives sufficient
+counts in \eqref{shots} and makes no claim of optimal entropy
+estimation across access models.
+
+\newpage
+\section{Formal scope and outlook}\label{formal}
+
+\subsection{A second proof in Lean}
+The Lean~4 proofs assume a degree equation, whole-line nonnegativity
+and an interval upper bound one. They derive the roots and allow
+multiplicities. Separate evaluation points for each thread give
+the product of maxima by compactness. For $D,k\ge2$, $u=\min(k,D)$,
+they imply
+\begin{equation}\label{formal_bounds}
+ (1+D/u)^u \le \cost_{D,k}^{32},\qquad
+ \cost_{D,k}\le\big[\ee^2(40M)^{122472}\big]^{u-1}.
+\end{equation}
+For two threads the formal statements give
+$\sqrt D\le\cost_{D,2}\le400\ceil{D/2}^2$ for $D\ge2$.
+The quadratic proof replaces the shifted Jensen estimate by a finite sum.
+
+\paragraph{Quadratic bound.}
+Assume first $n$ is even and all the objects are distinct and nonreal.
+Take two equal bins maximizing $V$. Every single exchange ratio in
+\eqref{partialfrac} is at most one. For $x\in I$ write $d_i=|x-z_i|$ and
+\[
+             Q(x)=\sum_i\prod_{l\ne i}d_l .
+\]
+We claim $Q(x)\le48 n^2\norm P$. Fix $i$ and put
+$j=\#\{l:d_l\le d_i\}$, $q=j/n$, $r=q^2/12$. Then
+\begin{equation}\label{inflate}
+             \prod_l\max(d_l,r)\le2^j\norm P .
+\end{equation}
+Indeed, on the disk $|u-x|\le r$ choose $w$ with $0<|w|\le1$ and
+$2uw=w^2+1$. If $|t|=1$ and $\Re t=x$, then
+\[
+  (1-|w|)^2\le|t-w|\,|\bar t-w|=2|w||u-x|\le q^2|w|/6 .
+\]
+Thus $|w|\ge2/3$ and $(1+q/2)|w|\ge1$.
+The maximum modulus principle for $\prod_l(w^2+1-2wz_l)$ on the
+unit disk gives $|P(u)|\le |w|^{-n}\norm P\le2^j\norm P$.
+In the coordinate $v=u-x$ replace every factor $v-a$ with
+$a=z_l-x$, $|a|\le r$, by $(r^2-\bar a v)/r$.
+Its boundary modulus on $|v|=r$ is unchanged and its modulus at zero
+is $r$. Applying the maximum principle again proves \eqref{inflate}.
+
+If $d_i\ge r/2$, deleting the $i$th factor leaves at most
+$2\norm P/r$. Otherwise the other $j-1$ short distances are less than
+half of their enlarged values. Deleting the $i$th factor in
+\eqref{inflate} gives the same bound $2\norm P/r=24(n/j)^2\norm P$.
+Tied ranks are counted through the last member of each tie, so the sum
+of the inverse squared ranks is at most $\sum_{a=1}^n 1/a^2\le2$,
+as required.
+
+For real $x,y\in I$, apply \eqref{partialfrac} with the unit exchange
+bound. Each absolute summand is at most
+$(1+2/|x-b|)(1+2/|y-a|)$. Multiply by $|P(x)P(y)|$ to see that
+$|P_A(x)P_B(y)|^2$ is bounded by the product at $x,y$ of
+\[
+              (1+n)|P(x)|+2Q(x)\le98n^2\norm P .
+\]
+The existence of a partition satisfying this bound is closed in the
+roots by continuity and finiteness of the choices. Small distinct
+imaginary perturbations give the result for arbitrary configurations.
+For odd $D$ add one root at 128 and then discard it, losing at most
+$129/127$. Since the padded count is $2\ceil{D/2}$, this gives the
+constant 400. This proof uses an exact maximizer of $V$.
+The polynomial bit construction in Theorem~\ref{quad} uses a weaker
+stopping condition and a different estimate.
+
+\paragraph{Uniform bounds.}
+First peel a real quadratic $|x-z|^2$ successively using the
+fundamental theorem of algebra. At a real zero, nonnegativity forces
+the derivative to vanish, and continuity deals with the quotient at
+the removed root. The formal proof lifts each $z$ to a nonzero $w$
+in the closed disk satisfying $w+w^{-1}=2z$. For $|t|=1$ and
+$x=\Re t$ we have
+\[
+         2|w||x-z|=|t-w|\,|\bar t-w|.
+\]
+Moving to radius $1+1/n$ increases the distances. A reversed polynomial
+and the maximum modulus principle bound the total increase in the
+uniform norm by $(1+1/n)^{2n}\le\ee^2$. The proof balances the
+potential on the exterior circle using the same five harmonic moments,
+on unsnapped points. It charges at most 189 per near cell, at most
+81 such cells per scale, with $\floor{\log_2 n}+3$ scales. The two
+lifted distances and the two evaluation points lead to the stated
+larger exponent.
+
+To pass to $u$ threads, keep an extra factor $s^{122472}$ on the left
+of the product estimate for $s$ bins. If $s=a+b$, $1\le a\le b\le a+1$,
+then $s^2\le5ab$. A split of at most $sM$ objects thus costs at most
+one factor $\ee^2(40M)^{122472}$ after the extra factors are accounted
+for. Pad with constants if $k>D$.
+
+For the formal lower bound put $b=\ceil{u/8}$, $r=D-b$, choose
+$w\ge1$ with $w^r=\binom{D}{b}$, and work on $0\le t=(1+x)/2\le1$.
+Use the square of
+\[
+             (1-(1+w)t)^r(1-t)^b .
+\]
+On the part with first factor nonnegative its modulus is at most one.
+On the other part bound it by $\binom Db t^r(1-t)^b\le1$.
+The value at zero in the $t$ coordinate is one. At most $b$ bins
+contain an object at $t=1$. Every other bin can gain a factor $w$
+per root by moving to $t=1$. Comparing degrees and real multiplicities
+for arbitrary complex factors gives $K\ge w^{D-bM}$. Now
+$4(D-bM)\ge D$, $\binom Db\ge(D/b)^b$ and $D/b\ge1+D/u$,
+which imply \eqref{formal_bounds}. Taking $b=1$ for two threads gives
+$2(D-M)\ge D-1$ and $K^2\ge D$.
+
+Lean also verifies the serial lower bound of Theorem~\ref{notchthm}
+and the sum-free bound in Lemma~\ref{sumfree}. The multithread
+exchange argument, fixed-type bounds, complexity results, other
+resource comparisons and executable certificates are outside
+these formal theorems.
+
+\subsection{Questions left open}
+Theorem~\ref{boundedtypes} leaves open the sharp two-thread
+exponent when the number of types grows, even for real roots.
+For fixed $k>2$ the two-type lower exponent and the bounded-type
+upper exponent also differ. Can Theorem~\ref{sweep} be improved
+to a fully polynomial scheme for unrestricted roots at fixed $k$?
+Theorem~\ref{hard} shows why the fixed thread count matters.
+Finally, resource optimization for a specified device
+would need the actual oracle, gate and copy costs and a noise model.
+
+
+\paragraph{Reproducibility and contributions.}
+The direct question and model are due to Martyn, Rossi, Cheng,
+Liu and Chuang. Muramatsu, Senda and Kawachi motivated the entropy
+tests. The
+\href{https://github.com/nazeeh111/open-physics/tree/main/problems/parallel-qsp}
+{public sources} include the formalization, inputs, gates, certificates,
+independent checkers and build instructions. Generative AI assisted
+with derivations, software, drafting and internal review. There has
+been no external peer review.
+
+\begin{thebibliography}{99}
+\setlength{\baselineskip}{10.45pt}
+
+\bibitem{Aberth}
+O.~Aberth, \emph{Iteration methods for finding all zeros of a polynomial
+simultaneously}, Math. Comp. \textbf{27} (1973), 339--344.
+\doi{10.1090/S0025-5718-1973-0329236-7}.
+
+\bibitem{RS}
+P.~Balister, \emph{Bounds on Rudin--Shapiro polynomials of arbitrary degree},
+\arx{1909.08777}.
+
+\bibitem{BF}
+J.~Beck and T.~Fiala, \emph{\textquotedblleft Integer-making\textquotedblright\
+theorems}, Discrete Appl. Math. \textbf{3} (1981), 1--8.
+\doi{10.1016/0166-218X(81)90022-6}.
+
+\bibitem{BS}
+B.~K.~Berntson and C.~S\"underhauf,
+\emph{Complementary polynomials in quantum signal processing},
+Comm. Math. Phys. (2025). \doi{10.1007/s00220-025-05302-9}.
+
+\bibitem{B}
+P.~B.~Borwein, \emph{Exact inequalities for the norms of factors of
+polynomials}, Canad. J. Math. \textbf{46} (1994), 687--698.
+\doi{10.4153/CJM-1994-038-8}.
+
+\bibitem{CGW}
+Z.~Chen, M.~Gao and Q.~Wang,
+\emph{Optimal von Neumann entropy estimation}, \arx{2608.11151}.
+
+\bibitem{CAS}
+D.~Cugini, T.~A.~Atif and Y.~Suba\c{s}{\i},
+\emph{Resource-optimal importance sampling for randomized quantum algorithms},
+\arx{2603.13495}.
+
+\bibitem{ES}
+F.~Eisenbrand and G.~Shmonin,
+\emph{Carath\'eodory bounds for integer cones},
+Oper. Res. Lett. \textbf{34} (2006), 564--568.
+\doi{10.1016/j.orl.2005.09.008}.
+
+\bibitem{FNR}
+B.~Farkas, B.~Nagy and S.~Gy.~R\'ev\'esz,
+\emph{On the weighted Bojanov--Chebyshev problem and the sum of
+translates method of Fenton}, \arx{2112.10169}.
+
+\bibitem{GJ}
+M.~R.~Garey and D.~S.~Johnson,
+\emph{Computers and Intractability: A Guide to the Theory of NP-Completeness},
+W.~H.~Freeman, 1979, problems SP2 and SP15.
+
+\bibitem{GR}
+L.~Greengard and V.~Rokhlin, \emph{A fast algorithm for particle simulations},
+J. Comput. Phys. \textbf{73} (1987), 325--348.
+\doi{10.1016/0021-9991(87)90140-9}.
+
+\bibitem{Haah}
+J.~Haah, \emph{Product decomposition of periodic functions in quantum
+signal processing}, Quantum \textbf{3} (2019), 190.
+\doi{10.22331/q-2019-10-07-190}.
+
+\bibitem{Hoeffding}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random
+variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\doi{10.1080/01621459.1963.10500830}.
+
+\bibitem{JOS}
+K.~Jansen, F.~Ohnesorge and B.~Schumacher,
+\emph{A constructive FPT algorithm for integer cone optimization
+with convex costs}, \arx{2609.31328v5}.
+
+\bibitem{Kato}
+J.~Kato, A.~Tanji, H.~Harada, K.~Wada, K.~Ito and N.~Yamamoto,
+\emph{Adaptive identification of low-degree polynomials in quantum
+singular value transformation: application to nonlinear quantum
+properties estimation}, \arx{2606.10994}.
+
+\bibitem{Ko}
+T.~Ko, \emph{Exact and efficient circuit construction for block
+encoding matrix polynomials}, \arx{2608.15161}.
+
+\bibitem{M}
+J.~M.~Martyn, Z.~M.~Rossi, K.~Z.~Cheng, Y.~Liu and I.~L.~Chuang,
+\emph{Parallel quantum signal processing via polynomial factorization},
+Quantum \textbf{9} (2025), 1834. \doi{10.22331/q-2025-08-27-1834}.
+\arx{2409.19043}.
+
+\bibitem{MR}
+J.~M.~Martyn and P.~Rall, \emph{Halving the cost of quantum algorithms
+with randomization}, npj Quantum Inf. \textbf{11} (2025), 47.
+\doi{10.1038/s41534-025-01003-2}.
+
+\bibitem{MW}
+D.~Motlagh and N.~Wiebe, \emph{Generalized quantum signal processing},
+PRX Quantum \textbf{5} (2024), 020368.
+\doi{10.1103/PRXQuantum.5.020368}.
+
+\bibitem{MS}
+T.~S.~Motzkin and E.~G.~Straus, \emph{Maxima for graphs and a new
+proof of a theorem of Tur\'an}, Canad. J. Math. \textbf{17}
+(1965), 533--540. \doi{10.4153/CJM-1965-053-6}.
+
+\bibitem{MSK}
+K.~Muramatsu, R.~Senda and A.~Kawachi,
+\emph{Analysis of measurement cost via polynomial factorization in
+parallel quantum signal processing}, QIT55, poster, November 5, 2026.
+\href{https://ken.ieice.org/ken/paper/20261105y2a6/eng/}{IEICE meeting abstract}.
+
+\bibitem{MSW}
+K.~Mehlhorn, M.~Sagraloff and P.~Wang,
+\emph{From approximate factorization to root isolation with application
+to cylindrical algebraic decomposition}, \arx{1301.4870}.
+
+\bibitem{Ng}
+C.~T.~Ng, M.~S.~Barketau, T.~C.~E.~Cheng and M.~Y.~Kovalyov,
+\emph{\textquotedblleft Product Partition\textquotedblright\ and related
+problems of scheduling and systems reliability: computational complexity
+and approximation}, European J. Oper. Res. \textbf{207} (2010), 601--604.
+\doi{10.1016/j.ejor.2010.05.034}.
+
+\bibitem{Peng}
+C.~Peng, \emph{Quantum signal processing phase factorization via
+logarithmic derivatives}, \arx{2610.14259}.
+
+\bibitem{PR}
+I.~E.~Pritsker and S.~Ruscheweyh, \emph{Inequalities for products of
+polynomials I}, Math. Scand. \textbf{104} (2009), 147--160.
+\arx{1307.5455}.
+
+\bibitem{QZ}
+H.~Queff\'elec and R.~Zarouf, \emph{On Bernstein's inequality for polynomials},
+\arx{1903.10801}.
+
+\bibitem{RC}
+Z.~M.~Rossi and I.~L.~Chuang, \emph{Multivariable quantum signal
+processing (M-QSP): prophecies of the two-headed oracle},
+Quantum \textbf{6} (2022), 811. \doi{10.22331/q-2022-09-20-811}.
+
+\bibitem{S}
+C.~S\"underhauf, \emph{Generalized quantum singular value transformation},
+\arx{2312.00723}.
+\bibitem{SV}
+A.~Sommariva and M.~Vianello,
+\emph{Computing approximate Fekete points by QR factorizations of
+Vandermonde matrices}, Comput. Math. Appl. \textbf{57} (2009),
+1324--1336. \doi{10.1016/j.camwa.2008.11.011}.
+
+\bibitem{Tosta}
+A.~Tosta, T.~de Lima Silva, G.~Camilo and L.~Aolita,
+\emph{Randomized semi-quantum matrix processing},
+npj Quantum Inf. \textbf{10} (2024), 93.
+\doi{10.1038/s41534-024-00883-0}.
+\end{thebibliography}
+\end{document}
