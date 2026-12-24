@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 628 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 691 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -247,3 +247,9 @@ The [manuscript](../paper/shifts.pdf) supplies the reduction to a row contractio
 [Qubit](Cloning/Qubit.lean) checks the elimination of the two scalar equations for matching parity readouts, monotonicity of the polynomial of degree eight and a strict root bracket. The formalized estimates include the quartic factorization, bounds on its coefficients, three square inequalities and their combination into the local bound under the stated scalar hypotheses. It also checks the arithmetic converting the two certified savings to score bounds.
 
 The [paper](../paper/qubit.pdf) gives the reduction from the game, the finite partition and the derivation of these scalar hypotheses from complex vectors. The [main verifier](../checks/qubit.py), [independent interval check](../checks/qubit_cross.py), [witness](../checks/qubit_witness.py) and [complex insertion tests](../checks/qubit_orientation.py) run separately. This result assumes that each player's four original tested computational bits commute.
+
+## Bit flips and near-optimal states
+
+[Angles](Cloning/Angles.lean) proves that the cubic root lies in the interval used in the two price verifiers. It proves positivity of all 1,934 primitive signed triples in the list by integer reduction in the kernel and an interval comparison. The 10,883 queries include 158 zeros. The [list comparison](../checks/angles_lean.py) extracts the primitive rows used by the [angle](../checks/angles.py) and [designated player](../checks/angles_designated.py) checks. Equality of coefficients with the original expressions, including the reduction to zero, is checked externally.
+
+The module also checks the two label permutations, pairwise separation of the tags, selected scalar implications in the stability argument, the mass identity and the interval for the correlation radius. The [paper](../paper/angles.pdf) supplies the operator proof, the passage to the tables, the constructions and the quantitative classification. A [second calculation](../checks/angles_cross.py) and [tests of the Bell projections](../checks/angles_game.py) run separately. Both classes assume commutation of the original tested computational readouts.

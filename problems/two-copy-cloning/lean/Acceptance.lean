@@ -1066,3 +1066,85 @@ end QubitAcceptance
 #print axioms Cloning.Qubit.closeTwoSides
 #print axioms Cloning.Qubit.endpointCriterion
 #print axioms Cloning.Qubit.twoCapValues
+
+/-! Isolated signs and the equality model under the computational readout hypotheses. -/
+section AngleAcceptance
+open Cloning.Angles
+
+example {s : ℝ} (hs : Cloning.Root s) (z : Triple) (hz : z ∈ ledger) :
+    0 < eval s z := positives hs z hz
+
+example {s : ℝ} (hs : Cloning.Root s) :
+    J s + K s = (s+4) * mass s := gain hs
+
+example {s : ℝ} (hs : Cloning.Root s) :
+    (146884765573734:ℝ)/10^15 < (J s-K s)/(J s+K s) ∧
+    (J s-K s)/(J s+K s) < (146884765573735:ℝ)/10^15 := radius hs
+
+example : ledger.length = 1934 := ledgerLength
+
+end AngleAcceptance
+
+#print axioms Cloning.Angles.bracket
+#print axioms Cloning.Angles.floorValid
+#print axioms Cloning.Angles.correct
+#print axioms Cloning.Angles.check0
+#print axioms Cloning.Angles.check1
+#print axioms Cloning.Angles.check2
+#print axioms Cloning.Angles.check3
+#print axioms Cloning.Angles.check4
+#print axioms Cloning.Angles.check5
+#print axioms Cloning.Angles.check6
+#print axioms Cloning.Angles.check7
+#print axioms Cloning.Angles.check8
+#print axioms Cloning.Angles.check9
+#print axioms Cloning.Angles.check10
+#print axioms Cloning.Angles.check11
+#print axioms Cloning.Angles.check12
+#print axioms Cloning.Angles.check13
+#print axioms Cloning.Angles.check14
+#print axioms Cloning.Angles.check15
+#print axioms Cloning.Angles.check16
+#print axioms Cloning.Angles.check17
+#print axioms Cloning.Angles.check18
+#print axioms Cloning.Angles.check19
+#print axioms Cloning.Angles.check20
+#print axioms Cloning.Angles.check21
+#print axioms Cloning.Angles.check22
+#print axioms Cloning.Angles.check23
+#print axioms Cloning.Angles.check24
+#print axioms Cloning.Angles.check25
+#print axioms Cloning.Angles.check26
+#print axioms Cloning.Angles.check27
+#print axioms Cloning.Angles.check28
+#print axioms Cloning.Angles.check29
+#print axioms Cloning.Angles.check30
+#print axioms Cloning.Angles.check31
+#print axioms Cloning.Angles.check32
+#print axioms Cloning.Angles.check33
+#print axioms Cloning.Angles.check34
+#print axioms Cloning.Angles.check35
+#print axioms Cloning.Angles.check36
+#print axioms Cloning.Angles.check37
+#print axioms Cloning.Angles.check38
+#print axioms Cloning.Angles.check39
+#print axioms Cloning.Angles.check40
+#print axioms Cloning.Angles.allSigns
+#print axioms Cloning.Angles.ledgerLength
+#print axioms Cloning.Angles.positives
+#print axioms Cloning.Angles.rootIds
+#print axioms Cloning.Angles.gain
+#print axioms Cloning.Angles.difference
+#print axioms Cloning.Angles.total
+#print axioms Cloning.Angles.radius
+#print axioms Cloning.Angles.reciprocalEdge
+#print axioms Cloning.Angles.ratioDefect
+#print axioms Cloning.Angles.gramPair
+#print axioms Cloning.Angles.polarLoss
+#print axioms Cloning.Angles.arcAnticommutator
+#print axioms Cloning.Angles.mixedTies
+#print axioms Cloning.Angles.commuteOnTies
+#print axioms Cloning.Angles.separatePrivateTags
+#print axioms Cloning.Angles.rows
+#print axioms Cloning.Angles.oppositeError
+#print axioms Cloning.Angles.balanceScale

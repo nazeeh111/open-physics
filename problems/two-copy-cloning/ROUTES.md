@@ -378,3 +378,9 @@ The [rational check](checks/isolated.py) gives an excess greater than $0.00039\|
 ## A qubit remaining after one mixed insertion
 
 When the original tested computational bits commute on each side and Alice has two qubits, her four address spaces are lines. Each mixed question leaves a qubit on which the two possible insertions define two binary measurements. Replacing both by one classical measurement discards their relative angle. The [operator comparison](paper/qubit.pdf) keeps the angle, uses a common bound for all of Bob’s outcomes and proves positivity at both ends of each interval. With no private space on either side, the parity cases with matching offsets require a further analytic estimate. It separates the two angles by a quartic inequality. The argument uses the one-dimensional address spaces and does not extend directly to arbitrary multiplicities.
+
+## Moving a mixed cost to the opposite setting
+
+The [bit-flip calculation](paper/angles.pdf) works in arbitrary dimension with commuting original computational bits under either of the two extra conditions there. In the designated case one cannot simply condition on the conjugated bit and every original outcome. On the common block it suffices to add the separate minimum of each of two functions. The mixed potential selects the same endpoint outcome before and after the opposing setting changes. An earlier trial allowed dependence on the XOR alone. It still canceled but had too little freedom to close the numerical test.
+
+Allowing all angles in the same two-by-two splitting left a numerical excess in the mixed budget. Adding quadratic terms in the two residual measurements and requiring a common Gram matrix on the observed labels reduced the excess in a finite test without eliminating it. These searches do not refute the score bound for commuting bits. If the original computational bits themselves fail to commute, even the joint sector labels used in the proof are unavailable.
