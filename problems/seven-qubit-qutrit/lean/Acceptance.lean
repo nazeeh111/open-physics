@@ -400,3 +400,31 @@ import Q733
 #print axioms Q733.Proximity.local_tradeoff
 #check Q733.Proximity.consequences
 #print axioms Q733.Proximity.consequences
+#check Q733.Binary.Extension.energy
+#print axioms Q733.Binary.Extension.energy
+#check Q733.Binary.Extension.middle_gap
+#print axioms Q733.Binary.Extension.middle_gap
+#check Q733.Binary.Extension.ordered_gap
+#print axioms Q733.Binary.Extension.ordered_gap
+#check Q733.ExtensionGeometry.hit
+#print axioms Q733.ExtensionGeometry.hit
+#check Q733.ExtensionGeometry.separation
+#print axioms Q733.ExtensionGeometry.separation
+#check Q733.ExtensionGeometry.no_scalar
+#print axioms Q733.ExtensionGeometry.no_scalar
+#check Q733.ExtensionGeometry.affinity
+#print axioms Q733.ExtensionGeometry.affinity
+#check Q733.ExtensionGeometry.two_directions
+#print axioms Q733.ExtensionGeometry.two_directions
+#check Q733.ExtensionGeometry.loss
+#print axioms Q733.ExtensionGeometry.loss
+#check Q733.ErrorSpan.orthogonal_family
+#print axioms Q733.ErrorSpan.orthogonal_family
+#check Q733.ErrorSpan.bound
+#print axioms Q733.ErrorSpan.bound
+#check Q733.ErrorSpan.six
+#print axioms Q733.ErrorSpan.six
+#check Q733.ErrorSpan.full
+#print axioms Q733.ErrorSpan.full
+#check Q733.ErrorSpan.positive_bound
+#print axioms Q733.ErrorSpan.positive_bound

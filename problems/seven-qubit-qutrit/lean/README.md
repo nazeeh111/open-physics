@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 200 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 214 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -29,6 +29,16 @@ The following results use rectangular complex matrices on the seven-qubit space.
 - [Graph](Q733/Graph.lean) evaluates the compression of any Pauli on a graph basis. [Examples](Q733/Examples.lean) uses this formula and a binary syndrome to prove the isometry and every retained test for two explicit four-column examples. The scale is \((1+\mathrm i)/16\), the same normalization as \(1/\sqrt{128}\) up to phase.
 - [Rename](Q733/Rename.lean) and [Rotate](Q733/Rotate.lean) prove covariance under site permutations and changes of Pauli axis. [Deletion](Q733/Deletion.lean) proves `maximum_after_deletion` for every label of weight one or two, including existence of four columns that fail exactly that test.
 - [Lower](Q733/Lower.lean) provides three columns for each reduced list, an explicit two-column code for the full list and `two_or_three` for the full maximum. The stronger result in [Triple](Q733/Triple.lean) proves that a three-column subframe can be chosen to fail exactly the deleted test. If every three-column section through the first column passed it, the entire four-column matrix would too.
+
+## Error spans and omitted Pauli tests
+
+[Extension](Q733/Extension.lean) works with the physical four-column matrix in a supplied eigenbasis of the omitted single-site compression, up to a phase of modulus one. It proves the weighted Pauli estimate by scaling columns by $\sqrt3,2,2,\sqrt3$ and obtains $8g^2\ge1$ for the middle half-gap. Both signs of the outer mean are covered.
+
+[ExtensionGeometry](Q733/ExtensionGeometry.lean) proves the two intersections in complex dimension four and rules out a scalar quadratic form on a three-plane given the strict middle gap. It also proves the two-dimensional real inequalities for outcome amplitudes and the $0.0803$ probability consequence given the projection comparison and gap.
+
+[ErrorSpan](Q733/ErrorSpan.lean) extracts an orthonormal family from a large kernel. Given the indicated transition inequalities it derives the rank bounds for a linear map collecting identity and error coefficients, as well as the scalar comparison for the eigenvalue estimate.
+
+The [paper](../extension/extension.pdf) supplies the eigenbasis choice, compression and projection identifications, the probability comparison and the min–max arguments. The [external integer certificates](../extension/checks/README.md) prove the stronger gap and the transition inequalities. Lean does not verify those finite witnesses.
 
 ## Balanced cuts
 

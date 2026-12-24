@@ -99,6 +99,12 @@ Treat the alternating three-by-three matrix of spin-reversed pairings on two dis
 
 If the new span had dimension at most fourteen, a projection onto fourteen error directions would have to capture the full off-site skew matrix. Bounding the part with zero logical partial trace and differentiating a trace identity give a linear inequality in three-copy moments. A certificate of the opposite strict sign excludes these ranks. Under purity the single-error frame is an isometry and a centered matrix estimate gives the stronger ranks in the paper. Even full rank here would allow a code in principle.
 
+## The span of the error images
+
+If an extra state remains distinguishable from a proposed code after a single error, every product of two single errors takes the code to a space orthogonal to it. The [error-span argument](extension/extension.pdf) keeps both the code projector and a test projector outside the code. It proves a strictly positive transition sum to every six-dimensional test space. The calculation also tests individual vectors, where the bound depends on the squared low-weight means. Even if the error images fill the space, the code may still satisfy all detection equations.
+
+A different extension would put the proposed code inside a four-dimensional solution of all but one test. Weighting the ordered eigenvectors of the missing compression by $3,4,4,3$ in the Pauli identity gives a positive middle gap for a missing single-qubit test. Retaining the marked Pauli axis and the ordinary and reversed transition matrices strengthens the estimate. For a missing pair the earlier equality argument gives the maximum possible gap. In both cases every three-dimensional restriction fails the omitted test.
+
 ## What failed to decide the question?
 
 **Removing an equation.** Deleting any test admits four columns. A three-column subframe can be chosen to give exactly the prescribed failure. The two [sign](checks/one.txt) [tables](checks/two.txt) are useful as controls or initial points. The full checker rejects both.

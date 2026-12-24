@@ -6,6 +6,8 @@
 
 [Pauli checks for approximate qutrit encodings on seven qubits](leakage/proximity.pdf) · [LaTeX](leakage/proximity.tex) · [Source archive with certificates](leakage/arxiv/proximity.tar.gz) · [Reproduction and second calculation](leakage/README.md)
 
+[Error spans and omitted Pauli tests for a qutrit in seven qubits](extension/extension.pdf) · [LaTeX](extension/extension.tex) · [Source archive with certificates](extension/arxiv/extension.tar.gz) · [Exact checks and reproduction](extension/README.md)
+
 ## The problem
 
 [QIQCOP op_4765bc6f2ac91d46](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) is [P14](../../RESEARCH_PLAN.md#p14) here. It asks whether an arbitrary error on one unknown qubit can be corrected without assistance on a three-dimensional subspace. The target over the complex numbers is
@@ -16,6 +18,12 @@ $$
 $$
 
 The last equality is required for all 21 weight-one and 189 weight-two Paulis. The scalar may depend on the Pauli. No assumption about reality, purity, stabilizers or permutation symmetry is part of the problem.
+
+## How much space would the errors occupy?
+
+The [error-span paper](extension/extension.pdf) proves that the identity and all 210 errors applied to the three columns would span **at least 123 of the 128 dimensions**. They fill the entire space if the sum of squared low-weight means of the normalized projector is at most $17/2500$. This includes pure codes. In that case no additional state could remain distinguishable from the code after an arbitrary single-qubit error.
+
+Removing any one test permits dimension four. On every three-plane in any such four-dimensional solution, the omitted compression is more than $651/1000$ from the scalars in operator norm for a single-site omission, and exactly one away for a pair. Thus no restriction to three columns restores the last equation. A general qutrit code need not have a four-dimensional extension.
 
 ## How close could a code come to a stabilizer subspace?
 
@@ -63,12 +71,13 @@ Python 3.11 or newer suffices for the proof calculations. The checks use integer
 python3 -I -B checks/run.py
 python3 -I -B checks/negative.py
 python3 -I -B leakage/checks/run.py
+python3 -I -B extension/checks/run.py
 python3 -I -B checks/paper.py --replay
 ```
 
 The last command rebuilds the main paper and also needs pdfLaTeX. It unpacks the source bundle in a temporary directory, checks every member, compiles the paper and runs the proofs from the extracted files. See the [verification instructions](checks/README.md) for individual checks and the [Lean instructions](lean/README.md) for formal coverage.
 
-For the companion paper, use [the separate build and independent comparison](leakage/README.md#reproduction).
+Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction) and [error spans](extension/README.md#reproduction).
 
 [One missing single-site test](checks/one.txt) and [one missing pair test](checks/two.txt) are explicit $128\times 3$ sign tables. Divide by $\sqrt{128}$. They are negative controls for the full problem. The required failures are `IIIIIIX` and `IXXIIII` respectively. The leftmost letter acts on bit zero of a row number. The [direct checker](checks/candidate.py) also accepts a new matrix in the documented Gaussian-integer format.
 
