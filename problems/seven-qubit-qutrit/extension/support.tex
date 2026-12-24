@@ -1,0 +1,140 @@
+\section{Retaining the single-error space}\label{sec:support}
+
+The six-plane estimate already limits the missing space to five
+dimensions. We now rule out five by keeping track of which vectors
+can arise from single errors. For an operator $A$ put
+\[
+ \cE_j(A)=\sum_{E\in\cP_j}EAE,\qquad D=P+\cE_1(P).
+\]
+Let $Q$ project onto $\operatorname{im}D$. If $F$ has as its columns
+an orthonormal code basis and its 21 single-error translates,
+then $D=FF^*$. By detection, $F^*F=G\otimes I_3$ with
+$G_{ij}=\tr(\rho E_iE_j)$, where the list includes the identity.
+The single-error Gram theorem of~\cite{necessary} proves
+$G\succ10^{-4}I_{22}$ without assuming nondegeneracy. Thus
+\begin{equation}\label{eq:support-gap}
+       \rank Q=66,\qquad D\succeq10^{-4}Q.
+\end{equation}
+The proof of the next lemma uses just the dimension in
+\eqref{eq:support-gap}.
+
+\begin{lemma}\label{lem:support}
+Set $B=\cE_2(P)+\cE_1(Q)$. For every five-dimensional subspace
+$U\subseteq\ker Q$ with projector $X$,
+\begin{equation}\label{eq:support-energy}
+           b(U):=\tfrac15\tr(XB)>1/20000 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We describe the integer certificate in \texttt{support.json}.
+In Section~\ref{sec:cover} add a third label for the single-error
+space. The three states are $P/3,X/5,Q/66$, in this order.
+Each symmetry used there carries $Q$ into the single-error
+projector of the transformed code. This follows because conjugating
+the single-site errors merely permutes them up to signs.
+There are now 995 coordinates in~\eqref{eq:index}. Each has
+absolute value at most one. Indeed, expand a tensor product of
+letters in~\eqref{eq:letters} into Pauli strings. Its support in this
+basis is disjoint from that of every other letter word. Each of its
+nonzero coefficients has modulus one. The corresponding Pauli
+expectation is an average of products of three expectations of
+norm-one operators in states of trace one.
+
+Use the four mutually orthogonal projectors
+\[
+                 P,\qquad X,\qquad S=Q-P,\qquad T=I-Q-X .
+\]
+For three projector labels $A,C,H$ write $m_{ACH}$ for the array
+obtained as in~\eqref{eq:letters} with the \emph{unnormalized}
+operators. Expand by linearity. For instance, $S$ in one slot
+contributes 66 times state 2 minus three times state 0. The identity
+contributes 128 times state 0 on a slot of weight zero and zero
+otherwise.
+
+In the following list $H$ is any of $P,X,Q$, and $F$ denotes the
+swap transform of Section~\ref{sec:cover}. On a word with first
+weight $h_0$ we obtain
+\begin{align*}
+  3(Fm_{PPH})-128m_{PPH}&=0 &&(h_0\le2),\\
+  (Fm_{AAH})-m_{IAH}&=0 &&(A=X,S,T,\ h_0=0),\\
+  Fm_{ACH}&=0 &&(A,C\in\{P,X,S,T\},\ A\ne C,\ h_0=0),\\
+  Fm_{PCH}&=0 &&(C=X,T,\ h_0=1).
+\end{align*}
+The first three lines use detection or orthogonal projections.
+In the last line $C E P=0$ for every single-site Pauli $E$ since
+its image on the code is contained in $\operatorname{im}Q$.
+This derivation requires no detection property on $U$.
+Only the input array vanishes on words with an odd number of
+$L_4$ letters by symmetry. Right multiplication by a swap need
+not preserve symmetry, so the equations include odd output words.
+
+Use the positive forms of Section~\ref{sec:forms}, now with
+unnormalized projectors. In \texttt{c} stack three vectors indexed by
+$P,X,Q$ with a common last projector. The transposed swap again
+gives an outer product of the stacked vectors of entries.
+In \texttt{b} and \texttt{t} take the repeated projector to be $P$
+or $X$, using its rank three or five. Divide every nonzero equation
+row and every nonzero probe row by the positive greatest common
+divisor of its integer coefficients.
+
+For the objective use the two-copy transforms of the normalized
+states. In the notation of Section~\ref{sec:forms},
+\[
+             J=3B_{01}(2)+66B_{21}(1)=128\,b(U).
+\]
+The file gives a positive scale $d$, 305 signed multipliers
+$u_i$ on equation rows $H_i$ and 1,025 positive multipliers
+$v_j$ on probe rows $T_j$. With $e$ the constant coordinate,
+form the integer row
+\begin{equation}\label{eq:support-row}
+      \sum_i u_i H_i+\sum_j v_j T_j-dJ
+         = c e+\sum_{\alpha\ne e}r_\alpha e_\alpha ,
+\end{equation}
+where $e_\alpha$ extracts coordinate $\alpha$. Direct summation gives
+\[
+ \frac{-c}{128d}>0.000052,\qquad
+ \frac{\sum_{\alpha\ne e}|r_\alpha|}{128d}<0.00000021 .
+\]
+The right side of~\eqref{eq:support-row} is therefore strictly less
+than $-128d/20000$ at every admissible moment array. The left side
+is at least $-128d\,b(U)$. This proves~\eqref{eq:support-energy}.
+\end{proof}
+
+\begin{proof}[Proof of the dimension bound in Theorem~\ref{th:span}]
+On $\cR(\cC)^\perp$ both summands of $B$ vanish. In fact, applying
+one more single error to $\operatorname{im}Q$ gives only products
+of at most two single errors on $\cC$. A five-plane in this
+orthogonal complement would contradict Lemma~\ref{lem:support}.
+Thus $\dim\cR(\cC)\ge124$.
+\end{proof}
+
+\begin{proposition}\label{prop:support-spectrum}
+At least 124 eigenvalues of $P+L$ exceed $10^{-11}$.
+\end{proposition}
+\begin{proof}
+Write $K=P+L=D+\cE_2(P)$. The compression of $B$ to the
+62-dimensional space $\ker Q$ has at most four eigenvalues at
+most $1/20000$. Otherwise their eigenvectors violate
+\eqref{eq:support-energy}. Hence $B$ exceeds that threshold
+on a 58-dimensional subspace $W$ of $\ker Q$.
+Counting ordered products gives
+\[
+ \cE_1(D)=21P+3\cE_1(P)+2\cE_2(P).
+\]
+Each single arises once with the identity and twice from two
+different axes at its site. Therefore
+$B\preceq\cE_2(P)+10^4\cE_1(D)\preceq210000K$.
+Also $B\preceq210I$ since it is a sum of 210 projectors.
+
+Write $x=u+w$ with $u\in\operatorname{im}Q$, $w\in W$, and
+$e_x=\ip{x}{Kx}$. By~\eqref{eq:support-gap}, $\|u\|^2\le10^4 e_x$.
+When $w\ne0$,
+\[
+ \frac{\|w\|^2}{20000}<\|B^{1/2}w\|^2
+ \le 2\big(\ip{x}{Bx}+\ip{u}{Bu}\big)
+ \le 2(210000+210\cdot10^4)e_x.
+\]
+Consequently $\|x\|^2<10^{11} e_x$ for every nonzero $x$ in the
+direct sum, including the case $w=0$. Its dimension is $66+58=124$.
+\end{proof}

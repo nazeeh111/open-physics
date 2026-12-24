@@ -1,8 +1,8 @@
 # Replaying the proofs
 
-From this directory run `python3 -I -B run.py`. The four operator inequalities and five closed intervals use Python 3.11 or newer and the standard library. No optimizer, network connection or supplementary files are needed. All comparisons determining acceptance use integers or exact fractions.
+From this directory run `python3 -I -B run.py`. The five transition inequalities and five closed intervals use Python 3.11 or newer and the standard library. No optimizer, network connection or supplementary files are needed. All comparisons determining acceptance use integers or exact fractions.
 
-`python3 -I -B negative.py` checks that altered certificates are rejected, including a change of one unit in each claimed constant. For a slower reconstruction of all the covering weights from their directions, run `python3 -I -B run.py --recover`. The default replay already verifies the full identities by exact elimination.
+`python3 -I -B negative.py` checks that altered certificates are rejected, including a change of one unit in each claimed constant. For a slower reconstruction of the weights in the first four covering certificates from their directions, run `python3 -I -B run.py --recover`. The default replay already verifies the full identities by exact elimination.
 
 ## Covering
 
@@ -30,6 +30,16 @@ For scalar probes the fields are the type, the two labels and the weight. Types 
 | c | Two stacked directions with a common last label |
 | b, d | Transposed swap subtracted from a multiple of the identity for first labels 0, 1 respectively |
 | t, u | The two-swap test with three equal labels 0, 1 respectively |
+
+## Retaining the single-error space
+
+The five-plane calculation in `support.py` uses `support.json`. Label 2 denotes the normalized projector onto the single-error space. The unnormalized projectors P, X and Q have ranks 3, 5 and 66. The other two labels are S = Q − P and T = I − Q − X. The five-plane is orthogonal to the range of Q. Weight-two transitions from P to X and weight-one transitions from Q to X contribute to the objective. They are never set to zero in the certificate.
+
+* Each entry under `equations` contains three projector letters, a sorted seven-digit word and a signed integer. The word indexes the swap equations in the paper. The first slot weight is the number of digits 1, 2 and 4.
+* Each entry under `positive` contains the probe name, number of active sites, number of alternating pairs, integer direction and positive multiplier. The names start with m, q, c, b or t as above. For m use the following three projectors. For q, repeat the last projector if only two are listed. For c, the suffix gives the last slot and the three input directions are in P, X, Q order. For b the two letters are the repeated projector and the last one. For t the single letter denotes the projector in all three slots.
+* Before summation divide each nonzero equation or positive row by the positive gcd of its integer coefficients. Subtract `scale` times the objective, which includes the factor 128. The two terms of the energy have coefficients `[1,1]`. Compare the resulting constant with `value` and the sum of absolute nonconstant coefficients with `radius`. The strict comparisons use the worst permissible signs of all coordinates.
+
+The complete repository also includes `crosscheck/support_rows.py`. It expands all 305 equations and 1,025 probes a second way with Pauli products and direct tensor amplitudes, then compares the signed result and its margin.
 
 ## Omitted test
 

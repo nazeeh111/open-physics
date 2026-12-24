@@ -9,6 +9,7 @@ sys.path.insert(0,str(HERE))
 import controls
 import cover
 import gap
+import support
 
 
 def main():
@@ -19,7 +20,8 @@ def main():
     controls.run()
     gap.check_intervals(json.loads((HERE/'gap.json').read_bytes()))
     cover.check_all(args.recover)
-    print('Five intervals and four error-span inequalities verified exactly.')
+    support.check(json.loads((HERE/'support.json').read_bytes()))
+    print('Five intervals, four transition inequalities and the single-error projection bound passed.')
 
 
 if __name__ == '__main__':

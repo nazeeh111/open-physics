@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 214 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 229 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -38,7 +38,9 @@ The following results use rectangular complex matrices on the seven-qubit space.
 
 [ErrorSpan](Q733/ErrorSpan.lean) extracts an orthonormal family from a large kernel. Given the indicated transition inequalities it derives the rank bounds for a linear map collecting identity and error coefficients, as well as the scalar comparison for the eigenvalue estimate.
 
-The [paper](../extension/extension.pdf) supplies the eigenbasis choice, compression and projection identifications, the probability comparison and the min–max arguments. The [external integer certificates](../extension/checks/README.md) prove the stronger gap and the transition inequalities. Lean does not verify those finite witnesses.
+[ErrorSupport](Q733/ErrorSupport.lean) proves the physical Pauli product and ordered two-step identities. It obtains the rank-124 conclusion for the analysis map given the exclusion of five orthonormal missing vectors. It also checks the triangle estimate, the final sign of the two stored integer totals, and scalar implications for the spectral bound. [SupportForms](Q733/SupportForms.lean) proves positivity of the one- and two-swap expressions from the stated contraction identities.
+
+The [paper](../extension/extension.pdf) supplies the eigenbasis choice, compression and projection identifications, the probability comparison and the min–max arguments. The [external integer certificates](../extension/checks/README.md) prove the stronger gap and the transition inequalities. Constructing the moment arrays, deriving the contraction identities on the supporting spaces, verifying all the individual rows and recomputing their integer totals remain outside Lean.
 
 ## Balanced cuts
 

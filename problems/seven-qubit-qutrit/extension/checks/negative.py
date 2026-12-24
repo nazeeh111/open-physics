@@ -8,6 +8,7 @@ sys.path.insert(0,str(HERE))
 
 import cover
 import gap
+import support
 from linear import require
 
 
@@ -46,6 +47,20 @@ def main():
     count += reject(gap.verify,[0,2,1],data[0]['tests'],reason="bad interval")
     count += reject(cover.matrix_test,['d','000',1,0],[1,1],6,reason="test type")
     count += reject(cover.test_row,['A',0,1,3],1,reason="mixed means")
+    data = json.loads((HERE/'support.json').read_bytes())
+    support.check(data)
+    for field,reason in (('value','margin mismatch'),('radius','margin mismatch'),
+                         ('scale','margin mismatch'),('rank','wrong rank')):
+        bad = copy.deepcopy(data)
+        bad[field] += 1
+        count += reject(support.check,bad,reason=reason)
+    bad = copy.deepcopy(data)
+    bad['positive'][0][-1] *= -1
+    count += reject(support.check,bad,reason='test weight')
+    count += reject(support.relation,'PXP','0000011',reason='unsupported transition')
+    count += reject(support.relation,'XSP','0000001',reason='unsupported transition')
+    count += reject(support.positive,'tS',0,0,(1,),reason='permutation type')
+    count += reject(support.positive,'cX',2,1,(1,1),reason='vector length')
     print('Rejected',count,'changes to certificates or test definitions.')
 
 

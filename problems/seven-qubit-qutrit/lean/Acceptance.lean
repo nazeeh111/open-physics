@@ -428,3 +428,33 @@ import Q733
 #print axioms Q733.ErrorSpan.full
 #check Q733.ErrorSpan.positive_bound
 #print axioms Q733.ErrorSpan.positive_bound
+#check Q733.Binary.ErrorSupport.wt_add
+#print axioms Q733.Binary.ErrorSupport.wt_add
+#check Q733.Binary.ErrorSupport.transitions
+#print axioms Q733.Binary.ErrorSupport.transitions
+#check Q733.Binary.ErrorSupport.vanishing
+#print axioms Q733.Binary.ErrorSupport.vanishing
+#check Q733.Binary.ErrorSupport.dim
+#print axioms Q733.Binary.ErrorSupport.dim
+#check Q733.Binary.ErrorSupport.rank
+#print axioms Q733.Binary.ErrorSupport.rank
+#check Q733.Binary.ErrorSupport.remainder
+#print axioms Q733.Binary.ErrorSupport.remainder
+#check Q733.Binary.ErrorSupport.certify
+#print axioms Q733.Binary.ErrorSupport.certify
+#check Q733.Binary.ErrorSupport.spectral
+#print axioms Q733.Binary.ErrorSupport.spectral
+#check Q733.Binary.ErrorSupport.two_steps
+#print axioms Q733.Binary.ErrorSupport.two_steps
+#check Q733.Binary.ErrorSupport.recorded_margin
+#print axioms Q733.Binary.ErrorSupport.recorded_margin
+#check Q733.Binary.ErrorSupport.comparison
+#print axioms Q733.Binary.ErrorSupport.comparison
+#check Q733.SupportForms.scaled_projection
+#print axioms Q733.SupportForms.scaled_projection
+#check Q733.SupportForms.vanish
+#print axioms Q733.SupportForms.vanish
+#check Q733.SupportForms.two_swap
+#print axioms Q733.SupportForms.two_swap
+#check Q733.SupportForms.one_swap
+#print axioms Q733.SupportForms.one_swap

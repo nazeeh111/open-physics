@@ -23,7 +23,7 @@ WARN=re.compile(r'Overfull \\[hv]box|Underfull \\[hv]box|(?:Class|Package|LaTeX)
 def materials():
     files={p.name:p.read_bytes() for p in PAPER.glob('*.tex')}
     for name in ('run.py','cover.py','linear.py','gap.py','controls.py','negative.py',
-                 'six.json','one.json','ten.json','pure.json','gap.json','README.md'):
+                 'support.py','support.json','six.json','one.json','ten.json','pure.json','gap.json','README.md'):
         files['anc/'+name]=(CHECK/name).read_bytes()
     if 'extension.tex' not in files or 'anc/run.py' not in files:
         raise ValueError('manuscript or verification entry missing')

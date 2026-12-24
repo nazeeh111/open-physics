@@ -21,7 +21,7 @@ The last equality is required for all 21 weight-one and 189 weight-two Paulis. T
 
 ## How much space would the errors occupy?
 
-The [error-span paper](extension/extension.pdf) proves that the identity and all 210 errors applied to the three columns would span **at least 123 of the 128 dimensions**. They fill the entire space if the sum of squared low-weight means of the normalized projector is at most $17/2500$. This includes pure codes. In that case no additional state could remain distinguishable from the code after an arbitrary single-qubit error.
+The [error-span paper](extension/extension.pdf) proves that the identity and all 210 errors applied to the three columns would span **at least 124 of the 128 dimensions**. The proof retains the projector onto the 66 single-error images. At least 124 eigenvalues of the sum of all 211 image projectors exceed $10^{-11}$. The images fill the entire space if the sum of squared low-weight means of the normalized projector is at most $17/2500$. This includes pure codes. In that case no additional state could remain distinguishable from the code after an arbitrary single-qubit error.
 
 Removing any one test permits dimension four. On every three-plane in any such four-dimensional solution, the omitted compression is more than $651/1000$ from the scalars in operator norm for a single-site omission, and exactly one away for a pair. Thus no restriction to three columns restores the last equation. A general qutrit code need not have a four-dimensional extension.
 
