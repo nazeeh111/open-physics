@@ -1,1 +1,2 @@
-import MQSP.Angles
+import MQSP.Finite
+import MQSP.NormExample

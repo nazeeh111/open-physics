@@ -40,7 +40,8 @@ def content(source):
         "README.md", "audit.py", "lake-manifest.json", "lakefile.toml",
         "lean-toolchain", "Acceptance.lean", "MQSP.lean",
     ]
-    modules = "Angles Blocks Divisors Laurent Matrix Normal Peak Projection Search Word"
+    modules = ("Angles Blocks Corners Divisors Finite Greedy Laurent Matrix NormExample "
+               "Normal Peak Projection Search Word")
     lean.extend("MQSP/" + x + ".lean" for x in modules.split())
     files = {source.name: source.read_bytes()}
     for dirname, names in [("checks", checks), ("lean", lean)]:

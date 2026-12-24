@@ -38,6 +38,48 @@ example (a b : Fin m) (z : ℂ) (hz : unitPhase z) :
   have ho : unitPhase 1 := by simp [unitPhase]
   exact ⟨_, ((Word.start _ ho).append a _ hz).append b _ ho⟩
 
+-- Use the coefficient definition of the degree sum directly.
+example (hm : 2 ≤ m) (n : ℕ) (P : AddMonoidAlgebra ℂ (Fin m → ℤ)) :
+    (∃ a : Angles m, a.word.steps = n ∧ a.word.matrix 0 0 = P) ↔
+      (synthesize (⟨0, by omega⟩ : Fin m)
+        (∑ j : Fin m, P.support.sup (fun k => (k j).natAbs)) P).Nonempty ∧
+      ∃ k : ℕ, n = (∑ j : Fin m, P.support.sup (fun w => (w j).natAbs)) + 2*k :=
+  spectrum hm n P
+
+example (j : Fin m) (n : ℕ) (P Q : Laurent m) :
+    Word n P Q ↔ ∃ c ∈ synthesize j n P, ∃ u : ℂ, unitPhase u ∧ Q = scalar u * c.row.2 :=
+  synthesize_classes j n P Q
+
+example (j : Fin m) (n : ℕ) (P : Laurent m) (c : Circuit m)
+    (h : c ∈ synthesize j n P) :
+    c.valid ∧ c.steps = n ∧ c.matrix = !![P, c.row.2; -adjoint c.row.2, adjoint P] :=
+  synthesize_matrix j h
+
+-- Universally quantify over the last signal and the choice of square root.
+example (n : ℕ) (P Q : Laurent m) (h : Word (n+1) P Q) (hd : total P = n+1)
+    (j : Fin m) (u : ℂ) (hu : unitPhase u) (hp : 0 < widthAt P j)
+    (he : ∀ k, k j = (widthAt P j : ℤ) → P k = u^2 * Q k) :
+    legal n (peel j u (P,Q)) ∧ total (peel j u (P,Q)).1 = n :=
+  prefix_length (r := (P,Q)) h hd ⟨hp,hu,he⟩
+
+-- A positive case, its wrong-parity neighbor, and the published negative case.
+example (k : ℕ) : (synthesize (0 : Fin 2) (2*k) (scalar 1)).Nonempty :=
+  (phase_only _ _ _).mpr ⟨by simp [unitPhase], k, rfl⟩
+
+example (k : ℕ) : ¬ (synthesize (0 : Fin 2) (2*k+1) (scalar 1)).Nonempty := by
+  intro h
+  obtain ⟨_,a,he⟩ := (phase_only _ _ _).mp h
+  omega
+
+example (n : ℕ) : ¬ ∃ a : Angles 2, a.word.steps = n ∧
+    a.word.matrix 0 0 = nemethP (25 * (Real.sqrt (37*493) : ℂ)) :=
+  nemeth_all_lengths n
+
+example : ∃ P Q : AddMonoidAlgebra ℂ (Fin 2 → ℤ),
+    P * adjoint P + Q * adjoint Q = 1 ∧
+    ∀ n : ℕ, ¬ ∃ a : Angles 2, a.word.steps = n ∧ a.word.matrix 0 0 = P :=
+  norm_without_synthesis
+
 end
 
 #print axioms MQSP.Built.det
@@ -60,3 +102,32 @@ end
 #print axioms MQSP.synthesis
 #print axioms MQSP.real_synthesis
 #print axioms MQSP.zero_impossible
+#print axioms MQSP.Word.length
+#print axioms MQSP.exact_lengths
+#print axioms MQSP.Word.symmetries
+#print axioms MQSP.Built.minimal_counts
+#print axioms MQSP.greedy_step
+#print axioms MQSP.prefix_length
+#print axioms MQSP.greedy_sound
+#print axioms MQSP.greedy_complete
+#print axioms MQSP.greedy_pair
+#print axioms MQSP.Word.minimal_lift
+#print axioms MQSP.Word.compressed_cover
+#print axioms MQSP.synthesize_matrix
+#print axioms MQSP.synthesize_classes
+#print axioms MQSP.greedy_synthesis
+#print axioms MQSP.spectrum
+#print axioms MQSP.residual_identity
+#print axioms MQSP.Word.norm_identity
+#print axioms MQSP.Word.zero_residual
+#print axioms MQSP.Word.zero_partner
+#print axioms MQSP.greedy_zero
+#print axioms MQSP.phase_only
+#print axioms MQSP.Word.corner_test
+#print axioms MQSP.nemeth_corners
+#print axioms MQSP.nemeth_all_lengths
+#print axioms MQSP.GaussianTerms.integer_identity
+#print axioms MQSP.GaussianTerms.norm_raw
+#print axioms MQSP.nemeth_norm
+#print axioms MQSP.nemeth_obstruction
+#print axioms MQSP.norm_without_synthesis

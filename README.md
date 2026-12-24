@@ -2,7 +2,7 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
-The [single-entry QSP preprint](problems/multivariable-qsp/paper/projection.pdf) determines exactly which Laurent polynomials occur as the upper-left entry of a single-qubit multivariable circuit at a prescribed length. For algebraic coefficients it recovers all possible complements up to phase and gives a circuit for each, or certifies impossibility. The first entry of a known bivariate pair fails for every partner at every length.
+The [single-entry QSP preprint](problems/multivariable-qsp/paper/projection.pdf) determines exactly which Laurent polynomials occur as the upper-left entry of a single-qubit multivariable circuit at a prescribed length. For algebraic coefficients it recovers all possible complements up to phase and gives a circuit for each, or certifies impossibility. [Physics Commons](https://github.com/OpenRSI-Foundation/physics-commons/issues/4138#issuecomment-7920076756) also gives the basic finite reduction. Lean verifies the exact lengths, greedy synthesis and a bivariate example where the norm identity holds but every circuit fails.
 
 [A48 · Single-entry question](RESEARCH_PLAN.md#mqsp) · [Criterion and contributions](problems/multivariable-qsp/README.md) · [Exact solver and certificates](problems/multivariable-qsp/checks/README.md) · [Lean 4 proof](problems/multivariable-qsp/lean/README.md) · [LaTeX and ancillary files](problems/multivariable-qsp/paper/arxiv/projection.tar.gz) · [Prior work](problems/multivariable-qsp/PRIOR.md)
 

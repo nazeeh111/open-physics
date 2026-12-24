@@ -6,7 +6,7 @@
 
 Given only a Laurent polynomial $P$ and a signal count $n$, one can decide exactly whether $P$ is the upper-left entry of a single-qubit multivariable QSP word, for every $m\ge2$ and $n\ge0$. The structural criterion is over $\mathbb C$. For algebraic inputs it returns one circuit per possible complement up to constant phase, or a checkable reason for impossibility.
 
-This answers [Qingyun Qian’s formulation](https://github.com/OpenRSI-Foundation/physics-commons/issues/4138) of the missing-entry question from [Ito, Mori, Sakamoto and Fujii, `5](https://arxiv.org/abs/2410.02332). The other part of [A48](https://open-quantum-problems.vercel.app/p/A48), a concise nonalgorithmic characterization of arbitrary pairs, remains open here.
+[Qingyun Qian’s formulation](https://github.com/OpenRSI-Foundation/physics-commons/issues/4138) asks the missing-entry question from [Ito, Mori, Sakamoto and Fujii, §5](https://arxiv.org/abs/2410.02332). **Physics Commons closed the proposal on 21 December 2026.** [Schuture’s review](https://github.com/OpenRSI-Foundation/physics-commons/issues/4138#issuecomment-7920076756) gives the exhaustive divisor reduction using known results. The preprint develops the unique shift, sharp candidate bound, exact length proof and a first-entry obstruction. [A48](https://open-quantum-problems.vercel.app/p/A48) also asks for a concise nonalgorithmic characterization of arbitrary pairs. That separate question remains open here.
 
 ## Criterion
 
@@ -19,7 +19,7 @@ For $a=(a_1,\ldots,a_m)$, write $A(z)$ for the symmetric matrix with diagonal $(
 
 Widths of Laurent supports add under multiplication, even in the presence of cancellations. They force the shift of any inversion-odd complement. Conjugating a word by a diagonal phase supplies every constant phase of that complement. These two facts make the search exhaustive. The paper also proves the same reduction by factoring the original Laurent residual directly.
 
-At most $2^{\lfloor D/2\rfloor}$ representatives reach the pair test. For each odd $D$ the power $((a_1+a_1^{-1})/2)^D$ reaches that bound with every class realizable. The cost in `5 charges absolute factorization, all candidates, field operations and output. There is no polynomial-time claim for the single-entry problem. If one length works, the complete set of lengths is $D,D+2,D+4,\ldots$.
+At most $2^{\lfloor D/2\rfloor}$ representatives reach the pair test. For each odd $D$ the power $((a_1+a_1^{-1})/2)^D$ reaches that bound with every class realizable. The cost in §5 charges absolute factorization, all candidates, field operations and output. There is no polynomial-time claim for the single-entry problem. If one length works, the complete set of lengths is $D,D+2,D+4,\ldots$.
 
 ## Two checks worth trying
 
@@ -30,5 +30,6 @@ At most $2^{\lfloor D/2\rfloor}$ representatives reach the pair test. For each o
 
 * The [paper](paper/README.md) combines classical multidimensional phase retrieval with the specified-pair test. It derives the multiplicity constraints, sharp family, length statement and a proof of greedy reduction using the exposed coefficients of a product of signed signal blocks.
 * The [executable](checks/README.md) implements the compressed and direct factorizations. The separate verifier checks absolute irreducibility by linear algebra, accounts for every complement, replays failed reductions and multiplies all four entries of every circuit.
-* The [Lean development](lean/README.md) proves the single-entry equivalence for real angles, exact length, the full matrix and coverage of all complements up to phase. It uses a different finite search over $\mathbb C$ with no pair-test assumption. The optimized algorithm, arithmetic backend, complexity bounds and examples lie outside the formal proof.
+* The [Lean development](lean/README.md) proves two complete synthesis criteria over $\mathbb C$ without a pair-test hypothesis. The [greedy proof](lean/MQSP/Greedy.lean) uses one residual at the visible degree vector. It proves exact minimal length, parity, arbitrary valid last-signal choices, full matrix recovery and coverage up to phase. The [second proof](lean/MQSP/Angles.lean) uses a branching search. Both proofs use mathematical operations on complex numbers.
+* [Corners](lean/MQSP/Corners.lean) and [NormExample](lean/MQSP/NormExample.lean) verify that the specified bidegree $(2,2)$ pair satisfies the norm identity while its first entry is impossible at every length. The sharper orbit count, the cost analysis and the Python implementation of algebraic arithmetic remain outside the Lean proof.
 * The original pair algorithm and bidegree example retain their authors’ credit. See the [statement comparison](PRIOR.md) for sources. OpenAI Codex assisted with the derivations, writing, implementation, formalization and internal checks. This preprint has not undergone external peer review.
