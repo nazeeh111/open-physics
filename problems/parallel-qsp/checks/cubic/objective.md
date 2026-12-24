@@ -1,0 +1,1 @@
+For R=((3x-x^3)/2)^4, verify the common signed Chebyshev expansion, its exact unweighted amplitude, the squared weighted cost interval, tightness, and the finite dual checks at each minimum two-bin degree through five. The large-degree sum-free inequality and the quantum access model are separate mathematical arguments.

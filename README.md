@@ -2,6 +2,10 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+The [parallel QSP preprint](problems/parallel-qsp/paper/direct.pdf) gives a polynomial bound for a single direct factorization at every fixed number of threads. With two threads the general bound is quadratic. Among inputs with at most $r$ distinct root types, the sharp two-thread order is $\sqrt D$ for every fixed $r\ge 2$. Even deciding if the cost is one is NP-hard.
+
+[Question and status](RESEARCH_PLAN.md#parallel-qsp) · [Contributions and limits](problems/parallel-qsp/README.md) · [Optimization and benchmarks](problems/parallel-qsp/software/README.md) · [Lean 4](problems/parallel-qsp/lean/README.md) · [LaTeX source](problems/parallel-qsp/paper/arxiv/direct.tar.gz)
+
 The [single-entry QSP preprint](problems/multivariable-qsp/paper/projection.pdf) determines exactly which Laurent polynomials occur as the upper-left entry of a single-qubit multivariable circuit at a prescribed length. For algebraic coefficients it recovers all possible complements up to phase and gives a circuit for each, or certifies impossibility. [Physics Commons](https://github.com/OpenRSI-Foundation/physics-commons/issues/4138#issuecomment-7920076756) also gives the basic finite reduction. Lean verifies the exact lengths, greedy synthesis and a bivariate example where the norm identity holds but every circuit fails.
 
 [A48 · Single-entry question](RESEARCH_PLAN.md#mqsp) · [Criterion and contributions](problems/multivariable-qsp/README.md) · [Exact solver and certificates](problems/multivariable-qsp/checks/README.md) · [Lean 4 proof](problems/multivariable-qsp/lean/README.md) · [LaTeX and ancillary files](problems/multivariable-qsp/paper/arxiv/projection.tar.gz) · [Prior work](problems/multivariable-qsp/PRIOR.md)
@@ -104,6 +108,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
+- `problems/parallel-qsp/` holds the direct factorization bounds, optimizer, benchmark certificates and Lean proofs.
 - `problems/multivariable-qsp/` holds the single-entry synthesis theorem, Lean proof and executable certificates.
 - `problems/battery-locality/` holds the square-root commutator theorem and its verification material.
 - `problems/werner-projective/` holds the spherical model, finite witnesses and exact checks for the Werner visibility bounds.

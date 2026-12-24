@@ -1,0 +1,238 @@
+"""Same-observable decompositions and exact signed Chebyshev dictionary optimization."""
+from collections import defaultdict
+from fractions import Fraction as Q
+from functools import lru_cache
+from itertools import combinations_with_replacement
+from math import comb, isqrt, lcm, prod
+
+from cases import cheb
+from pricing import separate
+
+WEIGHT = 1 << 24
+
+
+def laurent(poly):
+    """Coefficient of z^(2j) after x=(z+z^-1)/2, for j>=0."""
+    if any(poly[1::2]):
+        raise ValueError("even polynomial required")
+    top = len(poly)//2
+    return [sum(Q(poly[2*i])*Q(comb(2*i, i-j), 4**i) for i in range(j, top+1))
+            for j in range(top+1)]
+
+
+def reflect(poly, k):
+    """Degree-tight construction of the Chebyshev norm comparison."""
+    a = laurent(poly)
+    c = [a[0]]+[2*x for x in a[1:]]
+    m = max(1, (len(a)-1+k-1)//k)
+    out = defaultdict(Q)
+    for i in range(len(c)-1, -1, -1):
+        if not c[i]:
+            continue
+        q, r = divmod(i, m)
+        value = c[i]
+        if q and r:
+            c[q*m-r] -= value
+            value *= 2
+        for j, t in enumerate(cheb(2*q)[::2]):
+            word = (m,)*j
+            if r:
+                out[word] -= value*t
+                out[(r,)+word] += 2*value*t
+            else:
+                out[word] += value*t
+    return {w: a for w, a in sorted(out.items()) if a}
+
+
+def appendix(poly, k):
+    """Expand T_{2ak+2b} downward by the product identity. Combine equal words."""
+    c = laurent(poly)
+    c = [c[0]]+[2*x for x in c[1:]]
+    out = defaultdict(Q)
+    coeff = cheb(2*k)[::2]
+    for i in range(len(c)-1, -1, -1):
+        if not c[i]:
+            continue
+        a, b = divmod(i, k)
+        value = c[i]
+        if not a:
+            if b:
+                out[(b,)] += 2*value
+                out[()] -= value
+            else:
+                out[()] += value
+            continue
+        if b:
+            c[a*k-b] -= value
+            value *= 2
+        for j, t in enumerate(coeff):
+            key = (a,)*j
+            if b:
+                out[key] -= value*t
+                out[tuple(sorted(key+(b,)))] += 2*value*t
+            else:
+                out[key] += value*t
+    return {w: a for w, a in sorted(out.items()) if a}
+
+
+@lru_cache(maxsize=65536)
+def makespan(word, k):
+    """Minimum possible maximum per-thread degree by exhaustive load DP."""
+    if len(word) <= k:
+        return max(word, default=0)
+    if not word or max(word) == 1:
+        return (len(word)+k-1)//k
+    if k == 2:
+        reachable = 1
+        for i in word:
+            reachable |= reachable << i
+        s = sum(word)
+        return s-((reachable & ((1 << (s//2+1))-1)).bit_length()-1)
+    if k == 1:
+        return sum(word)
+    states = {(0,)*k}
+    for x in reversed(word):
+        states = {tuple(sorted(a[:j]+(v+x,)+a[j+1:]))
+                  for a in states for j, v in enumerate(a) if not j or a[j-1] != v}
+    return min(a[-1] for a in states)
+
+
+def partitions(n, least=1):
+    if not n:
+        yield ()
+    for j in range(least, n+1):
+        if n == j or n >= 2*j:
+            for tail in partitions(n-j, j):
+                yield (j,)+tail
+
+
+def dictionary(d, k, depth):
+    """Seed columns. Pricing later includes every packable word.
+
+    The additional words include all products through total degree min(k*depth, 20)
+    in the unsquared factors, every squared monomial and the Appendix E patterns.
+    """
+    words = set()
+    for j in range(k+1):
+        words.update(combinations_with_replacement(range(1, depth+1), j))
+    for j in range(min(k*depth, 20)+1):
+        words.update(partitions(j))
+    words.update((1,)*j for j in range(k*depth+1))
+    for a in range(1, d//k+1):
+        for b in range(1, k):
+            for j in range(1, k+1):
+                words.add(tuple(sorted((a,)*j+(b,))))
+    return sorted((w for w in words if makespan(w, k) <= depth),
+                  key=lambda w: (sum(w), w))
+
+
+def column(word):
+    """Nonnegative integer Laurent numerator. Common divisor is 4^len(word)."""
+    v = {0: 1}
+    for j in word:
+        nxt = defaultdict(int)
+        for i, a in v.items():
+            nxt[i-j] += a
+            nxt[i] += 2*a
+            nxt[i+j] += a
+        v = nxt
+    return [(j, a) for j, a in v.items() if j >= 0]
+
+
+def price(word, k, weighted):
+    return isqrt((1+makespan(word, k))*WEIGHT**2) if weighted else 1
+
+
+def optimize(poly, k, depth, weighted=False):
+    """Signed revised simplex with exact fraction-free pivots and lexicographic RHS."""
+    d = len(poly)//2
+    if k < 1 or depth < 0 or not poly:
+        raise ValueError("nonempty polynomial, positive threads and nonnegative depth required")
+    if d == 0:
+        a = Q(poly[0])
+        sign = int(a > 0)-int(a < 0)
+        return ({(): a} if a else {}), [Q(sign*price((), k, weighted))]+[Q(0)]*(k*depth)
+    if depth*k < d:
+        raise ValueError("insufficient dictionary degree")
+    b = laurent(poly)+[Q(0)]*(depth*k-d)
+    m = len(b)
+    den = lcm(*(v.denominator for v in b))
+    rhs = [int(v*den) for v in b]
+    words = dictionary(d, k, depth)
+    if not weighted and not any(poly[:-1]) and poly[-1] > 0:
+        # Evaluation at x=1 is a dual certificate for a single monomial.
+        return {(1,)*d: Q(poly[-1])}, [Q(1)]+[Q(2)]*(m-1)
+    cols = [column(w) for w in words]
+    cost = [4**len(w)*price(w, k, weighted) for w in words]
+    # Triangular starting basis, diagonal ones in unscaled Laurent coordinates.
+    base = []
+    for i in range(m):
+        q, r = divmod(i, depth)
+        base.append(words.index(((r,) if r else ())+q*(depth,)))
+    inv = [[int(i == j) for j in range(m)] for i in range(m)]
+    for i, t in enumerate(base):
+        for j, x in cols[t]:
+            if j < i:
+                for l in range(i):
+                    inv[l][i] -= x*inv[l][j]
+    det = 1
+
+    def sign(i):
+        val = val0[i] or next(x for x in inv[i] if x)
+        return 1 if val > 0 else -1
+
+    for _ in range(5000):
+        val0 = [sum(a*b for a, b in zip(row, rhs)) for row in inv]
+        w = [cost[t]*sign(i) for i, t in enumerate(base)]
+        y = [sum(u*v for u, v in zip(w, col)) for col in zip(*inv)]
+        enter, numer, denom = None, 1, 1
+        for j, (col, c) in enumerate(zip(cols, cost)):
+            dot = sum(a*y[l] for l, a in col)
+            if abs(dot)*denom > numer*det*c:
+                enter, numer, denom = j, abs(dot), det*c
+                direction = 1 if dot > 0 else -1
+        if enter is None:
+            support = {words[j]: Q(val0[i]*4**len(words[j]), den*det)
+                       for i, j in enumerate(base) if val0[i]}
+            dual = [Q(a, det) for a in y]
+            if k*depth > 20:
+                # A signed endpoint functional can sometimes certify all degrees.
+                if not weighted:
+                    norm = sum(map(abs, support.values()))
+                    at_one, at_zero = sum(poly), poly[0]
+                    if abs(at_zero)+abs(at_one-at_zero) == norm:
+                        u = 1 if at_zero >= 0 else -1
+                        v = 1 if at_one >= at_zero else -1
+                        return support, [Q(u)]+[Q(2*((u-v)*(-1)**j+v)) for j in range(1, m)]
+                more, _ = separate(dual, k, depth, WEIGHT if weighted else 1, makespan)
+                if more:
+                    for word in more:
+                        if word in words:
+                            raise ArithmeticError("inconsistent pricing")
+                        words.append(word)
+                        cols.append(column(word))
+                        cost.append(4**len(word)*price(word, k, weighted))
+                    continue
+            return support, dual
+        pivot = [sum(row[i]*x for i, x in cols[enter]) for row in inv]
+        candidates = [i for i, v in enumerate(pivot) if direction*v*sign(i) > 0]
+        leaving = min(candidates, key=lambda i: tuple(Q(a, direction*pivot[i])
+                      for a in [val0[i]]+inv[i]))
+        p = pivot[leaving]
+        orientation = 1 if p > 0 else -1
+        row = inv[leaving]
+        for i in range(m):
+            if i == leaving:
+                inv[i] = [orientation*x for x in row]
+            else:
+                inv[i] = [orientation*(p*x-pivot[i]*v)//det for x, v in zip(inv[i], row)]
+        det = abs(p)
+        base[leaving] = enter
+    raise ArithmeticError("simplex pivot limit")
+
+
+def certificate(poly, k, depth, weighted):
+    support, y = optimize(poly, k, depth, weighted)
+    return dict(depth=depth, weighted=weighted,
+                coefficients=[[list(w), str(a)] for w, a in sorted(support.items())],
+                dual=list(map(str, y)))
