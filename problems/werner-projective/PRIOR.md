@@ -2,6 +2,56 @@
 
 This record concerns the order-three **real** Grothendieck constant, with no restriction on the size of a finite rectangular matrix. The [question](https://qiqc-op.com/problem/op_f481af11654b3f28/) and [Acín, Gisin and Toner, Theorem 1](https://arxiv.org/abs/quant-ph/0606138) fix the physical scope. The PDF derives the equivalence, including the zero marginals, and gives the new comparisons. The calculations below explain the use of prior work.
 
+## The unrestricted Bell inequality at 173/250
+
+The [finite test](paper/violation.pdf) uses the six odd multipliers from [Section 8 of the first paper](paper/werner.pdf), the regular polygons of [Pokutta](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/) with the weights in the [symmetry paper](paper/symmetry.pdf), and the latitude identity and last 14 records from the [stationary calculation](paper/stationary.pdf). The proof uses positive quadrature as in the [IOL transfer](https://lemmata.iol.berlin/grothendieck-lower-bounds/). All numerical inputs for the violation are in the [source archive](paper/arxiv/violation.tar.gz). The earlier local model supplies the opposite end of the interval for $v_c$. The earlier dyadic search coverage described below is relevant to the earlier upper bounds on $v_c$.
+
+A score near the target requires attention to the third angular component of the difference of the responses and the fifth component of their sum. The two components can occur together with arbitrary relative phase. The new comparison fixes these moments to within a ball, keeps arbitrary changes of the signs on the sphere, and eliminates a quadratic form on a pair of reference curves. A separate calculation prices the same moments using latitude variations at a maximizing pair.
+
+### Replay of the new result
+
+From the [checker directory](violation/README.md), run `python3 -ESBu verify.py`. Both methods use the same mathematical reductions and data. Their arithmetic differs.
+
+- Two independent subdivisions verify complete coverage by the 654 records of `charts.bin`. The rectangular proof visits 15,173 nodes and the triangular proof 23,138. Both reach depth 15. Positive trigonometric interpolation, absolute tail bounds and bounds on the masses cover the intervals between grid points.
+- Each arithmetic path verifies 4,565,870 rows and all 19,155,445,037 unordered interactions within the records, including diagonals. The first uses binary64 intervals and integer convolution. The second uses dyadic intervals and Fourier sums with analytic alias bounds. Both give a strict upper bound of $691999/10^6$ on the cases assigned to these records. The largest upper estimate rounded upward to a billionth was $0.691998865$ on both paths. The rounded estimates agreed in 562 regions. The proof uses the separate upper bounds, with no assumption of equal rounding.
+- The latitude calculations check 2,820 and 4,104 frequency matrices, respectively, and three nonnegative quadratic-form controls on each of 30 closed intervals. The remaining sign test enumerates the polygon words twice. Both calculations control the infinite frequency tails.
+- Two methods isolate the 1,024 positive Gauss heights and check all quadrature, azimuth and polynomial tables. The listed directions use exact roots. An entrywise error below 2 at scale $2^{80}$ costs at most $2^{45}$ in either total. All $2^{44}$ coefficients are covered. Direct evaluation on 57 pairs and their transposes also checked the implementation, including floor rounding of negative entries.
+- The full run used Python 3.14.7 and Apple Clang 21.0.0 on arm64. The [manifest](violation/SHA256SUMS) covers 38 files. Its digest is printed in Appendix C. After a typesetting correction to the command option, all 39 ancillary files, including the manifest, were compared byte for byte with the files used for the full calculation. The direct and bundled TeX builds produced the same PDF. Every page was inspected.
+
+Targeted tests removed part of the amplitude domain, perturbed a cosine, a Gauss weight, a band threshold and a radial price, and increased the radius of record 123 from $0.013684$ to $0.12$. These tests failed as expected, including both arithmetic paths for the altered radius. The unmodified record passed. A separate integer read of the packed records checked all tilt norms, reciprocal-product lower bounds, transform sizes and price encodings. The extra checks are diagnostics. The [paper](paper/violation.pdf) and its complete verifier give the argument.
+
+As a symmetry test we reflected the longitudes of records 123, 315, 604 and 615. This conjugates the angular coefficients and moment pairs. A grid row at nonzero longitude index $i$ and meridian index $j$ moves to $(p-i,n-1-j)$ under the folding of Section 5.2. The rows at longitude zero stay fixed. The centre of record 615 has zero fifth harmonic, so we also exchanged parties and rotated by $\pi$, both with and without the reflection. All six transformed records passed both paths. Within each path the upper estimates rounded up to the same billionth as the original records.
+
+A [direct calculation with the matrix tables](audits/README.md) groups terms by longitude difference and computes the first 12 powers and the constant term exactly. It recovers the vector lower bound without evaluating the taper multiplier. The all-positive sign lists have score divided by $Q$ in $(0.691988222606,0.691988222641)$. This cross-check concerns a single signing and the fixed vector strategy.
+
+A [change of radial basis](audits/README.md) reproduced the twelve angular matrices and the hemisphere polynomial exactly. After clearing denominators, the degrees of the kernel and its two tangential derivatives in the three variables are at most $22,22,11$. All three formulas agreed on a determining grid of $23\times23\times12$ rational points. The sixty-four upper Gram matrices in each proof also agree after the change of basis to within $10^{-21}$ per entry, with separate rounding allowances. Perturbations of both extreme degrees and of the derivative normalization failed the identity check.
+
+A [third coverage check](audits/README.md) uses the actual Cartesian centres. It chooses a single rational rotation throughout each solid in the two amplitudes and the phase. Convexity and Taylor bounds on the cosines and sines then suffice at the corners. The calculation covers 38,669 solids and excludes 1,679 others by the amplitude inequalities. All the certified squared distances have slack greater than $1.49\cdot10^{-9}$.
+
+### Additional comparisons checked in December 2026
+
+The [order-three equivalence](https://arxiv.org/abs/quant-ph/0606138) and the [question](https://qiqc-op.com/problem/op_f481af11654b3f28/) were checked against the single-copy, projective scope. The [IOL entry](https://lemmata.iol.berlin/grothendieck-lower-bounds/) still displayed its 14 December bounds on 24 December. The [IBB repository](https://github.com/istvanmarton/IBB/tree/722f1e292058e962fdef6c16563f91dce67e8998) still had the same two dimension-three examples. The two matrix comparisons below were run again. Neither the full value of $K_{\mathrm G}(3)$ nor the best threshold of the smaller spiral matrix follows from the new witness.
+
+[Tomás Correia](https://doi.org/10.5281/zenodo.25418786) reports $K_{\mathrm G}(3)<1.44514021$. The source used here is [revision e45cab5](https://github.com/Toolbloxindex/solved-problems/tree/e45cab54e8306a3b2e5b89fc322f03aa332fb7c0/research/grothendieck-werner-cubic-bell-locality). The five input and code digests for order three match the upstream replay record. We replayed `sphere.part` in eight serial residue classes, then used `combine(3, ...)` from `verify.py`. We also replayed `verify_kg3` from `verify_grothendieck_werner_blind.py` with its four frequency groups run serially. After pairing classes $r$ and $r+4$ from the first run, all 51,120 integers agreed across four groups, 426 odd degrees, 15 profile pairs and two quantities per pair. In units of $10^{-12}$ both programs gave $691975720766$ for the first coefficient rounded down, $584646$ and $747945$ for the two charges rounded up, and $691974388176$ for the final lower bound rounded down. The final rounding is applied to the unrounded difference. The comparisons here concern dimension three and projective measurements only.
+
+[Prospe Labs](https://github.com/Prospe-Labs/kg-window-bounds/tree/e8a22531146017c4fb24fffcdfc763ef281f414b) reports $K_{\mathrm G}(3)\le1.4451349$. The four sets of 601 coefficient intervals have nonempty intersections coefficient by coefficient. We checked the published hashes, reproduced all 1,204 entries in the multiplier table by the supplied integer program, and independently evaluated the four final quotients as rationals. The first rounds up to $1.4451348697207545$ at 16 decimal places. The [supplemental checker](audits/prospe.py) uses the published enclosures for the higher harmonics.
+
+For a check directly relevant to $173/250$, even the first coefficient of the [31 published pairs](https://github.com/Prospe-Labs/kg-window-bounds/blob/e8a22531146017c4fb24fffcdfc763ef281f414b/model/J8b.json) is below the target before smoothing and corrections. For each boundary with colatitude $\pi/2+q(\phi)$, put $E=e^{2\mathrm i q}$ and take its Fourier coefficients with convention $e^{-\mathrm i k\phi}$. The first moment $m$ of the sign against probability area satisfies
+
+$$
+m_z=(1+\widehat E_0)/4,\qquad m_x+\mathrm i m_y=-\mathrm i\widehat E_{-1}/4 .
+$$
+
+Indeed, the transverse integral involves $q/2+\sin(2q)/4$, $q$ has no first frequency, and $\cos(2q)$ has only even frequencies. With the supplied probabilities the coefficient is $c_1=3\sum p_i m_i\cdot m_i'$. A separate [integer Laurent calculation](audits/first.cpp) gave
+
+$$
+0.69198302540806860<c_1<0.69198302540806913 .
+$$
+
+To reproduce the enclosure, multiply the preceding Taylor term by $2\mathrm i q/j$ through $j=24$, keeping all frequencies and truncating both components towards zero on a $2^{-60}$ grid. Each side has Fourier absolute sum below 2 for $2q$. Starting with $e_0=0$, the individual coefficient errors are bounded by $e_j=2e_{j-1}/j+2^{-59}$. Charge $(\sum_{j=1}^{24}e_j+2^{25}/25!)/4$ per moment coordinate. The enclosure lies inside the published first interval. Both this comparison and Correia's bound are on the local-model side of the problem. Neither reaches the specified visibility.
+
+We also replayed [Yujie Zhang’s Appendix D verifier, version 1.1.0](https://github.com/yujie4phy/werner-locality-certificate/tree/6a153cc7593868b7df80baeb4d3bcb9155740469/axis). The exact check for Lemma 4 accounted for all 10,455 boxes. It excluded 5,044, covered 563 by a single axis in each box and covered the remaining 4,848 with 2,645 stored pseudo-POVM decompositions. This geometric certificate alone supplies no numerical bound on the order-three constant and no sign distribution for the visibility tested here. We use no part of it in the Bell inequality.
+
 ## What was compared
 
 | Source | Relevant statement | Check or use here |
@@ -66,7 +116,7 @@ The [data](symmetry/rotor.json) use 56 reference functions for order three and 3
 
 For small first moments, the computation adapts the 13 regular polygons of [Pokutta](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/) to this kernel. The resulting price is $53279524261/96096000000$ plus $0.38392636$ times the squared first-moment norm of the half-sum of the two responses. The degree-one correction applies only to the positive channel. A preliminary version of both checkers also allowed the correction in the negative channel. The final checks enforce the stronger negative-channel comparison and reproduce the same price. Both recompute the maxima and infinite tails. This part does not rely on the dyadic exclusion tables.
 
-The positive filter from the same line of work yields a finite test with $2^{22}$ measurement axes per party. With the quadratic taper in the paper, its exact coordinate score is $(4196350/4196353)^2$. Multiplying by $173/250$ beats the **restricted** score bound by $186127072609/17609378500609000000$. This is a constraint on representations of a candidate local table. It supplies no violation against arbitrary signs and leaves the unrestricted visibility interval unchanged.
+The positive filter from the same line of work yields a finite test with $2^{22}$ measurement axes per party. With the quadratic taper in the paper, its exact coordinate score is $(4196350/4196353)^2$. Multiplying by $173/250$ beats the **restricted** score bound by $186127072609/17609378500609000000$. This is a constraint on representations of a candidate local table. The restricted estimate by itself gave no violation against arbitrary signs. The finite-test paper proves the corresponding unrestricted sign bound and includes integer rounding.
 
 ## Reproducing the earlier estimates
 
@@ -143,7 +193,7 @@ The two angular calculations round upward to $0.6923181499376219$ and $0.6923181
 
 ### Conditional absolute values
 
-The [conditional estimate](paper/gain.pdf) replaces the angular argument after the modified cap in Proposition 4.1 of the [transport paper](paper/transport.pdf). It uses the same exhaustive cyclic and extension results of [Pokutta](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/) described above and the same small first moment estimate. A separate axis distribution and the gain from taking signs before averaging give $v_c<0.6923157$ and $K_{\mathrm G}(3)>1.44442773$. The input $173/250$ is still between the two visibility bounds.
+The [conditional estimate](paper/gain.pdf) replaces the angular argument after the modified cap in Proposition 4.1 of the [transport paper](paper/transport.pdf). It uses the same exhaustive cyclic and extension results of [Pokutta](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/) described above and the same small first moment estimate. A separate axis distribution and the gain from taking signs before averaging give $v_c<0.6923157$ and $K_{\mathrm G}(3)>1.44442773$. The input $173/250$ was between the two visibility bounds at that stage.
 
 The [two computations](gain/README.md) obtain the conditional masses and moments with different Gauss weight formulas and different polynomial bases. Interpolation with second and fourth derivatives bounds all angles. During development, direct integration exposed a conversion error in the cosine implementation. The separate arithmetic review then exposed a missing $zP_0=P_1$ contribution in the Legendre second derivative. Both corrections precede the release. The checks include a shared numerical comparison of one conditional mass and drift, and an exact endpoint test on every differentiated Legendre list. The two proofs use 2,327 and 2,325 active cells out of 4,096. Using only the printed error allowances bounds the spherical sign score by $69235084700701/100005076790000<0.6923157$.
 
@@ -155,7 +205,7 @@ The [first moments paper](paper/stationary.pdf) uses the same six multipliers as
 
 Both [offline calculations](stationary/README.md) enumerated the 13 polygon tests from [the earlier calculation](https://github.com/nazeeh111/open-physics/tree/e157c7c36aac53ae7c1cba52198baae7ec3ec992/problems/werner-projective/symmetry), following [Pokutta's polygon construction](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations/). They do not require the large dyadic search. Near the hemisphere each path checked 209,088 comparisons covering the critical angular amplitudes and all intervening heights. For the latitude variations both calculations used the same 14 nodes. Their 1,092 and 1,512 frequency tests respectively, followed by interval checks, cover all 13 gaps between them. The upper endpoint in $s$ excludes a global maximizer by variation of both responses. It does not assert a uniform score bound there for arbitrary pairs.
 
-The case $0.004<s<0.1$ for a possible maximizer at score $0.692$ or higher is unresolved. This paper does not change either bound on $v_c$.
+The first-moment calculation left $0.004<s<0.1$ for a possible maximizer at score $0.692$ or higher. The [finite-test paper](paper/violation.pdf) closes this case.
 
 ## The 49,152-setting matrix and related games
 
@@ -186,7 +236,7 @@ These five games cannot violate the target inequality. The larger spiral test st
 
 ## Integer examples and other claims
 
-A [comparison of the two later commits](https://github.com/istvanmarton/IBB/compare/2da2732ac90cfa9eb52eeaff92b349fedb9d3daa...722f1e292058e962fdef6c16563f91dce67e8998) through 15 December 2026 shows changes to the initial bound for strategy recovery in `IBB.c` and `IBB_WS.c`. Neither commit changes the examples. The independent vector bounds below and the attained sign scores use the matrix data directly.
+A [comparison of the two later commits](https://github.com/istvanmarton/IBB/compare/2da2732ac90cfa9eb52eeaff92b349fedb9d3daa...722f1e292058e962fdef6c16563f91dce67e8998) checked again on 24 December 2026 shows changes to the initial bound for strategy recovery in `IBB.c` and `IBB_WS.c`. Neither commit changes the examples. The independent vector bounds below and the attained sign scores use the matrix data directly.
 
 We compared [the two IBB files](https://github.com/istvanmarton/IBB/tree/2da2732ac90cfa9eb52eeaff92b349fedb9d3daa/Examples) to Table 4 of [arXiv:2611.22893](https://arxiv.org/abs/2611.22893). The 81-by-321 example is credited there to Sébastien Designolle. The sign values below are attained. The vector lower bounds use rational directions, and the upper bounds use positive semidefinite dual matrices. See `python3 checks/verify.py --only matrices`.
 

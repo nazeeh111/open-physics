@@ -29,11 +29,21 @@ DIAGNOSTIC = re.compile(
 def content(source):
     checks = HERE.parent / ("checks" if source.stem == "werner" else source.stem)
     files = {source.name: source.read_bytes()}
+    if source.stem == "violation":
+        for name in ("primary", "independent"):
+            directory = checks / name
+            if directory.is_symlink() or not directory.is_dir():
+                raise ValueError(directory)
+            for file in sorted(directory.iterdir()):
+                if file.suffix in (".cpp", ".hpp"):
+                    if file.is_symlink() or not file.is_file():
+                        raise ValueError(file)
+                    files[f"anc/{name}/{file.name}"] = file.read_bytes()
     for file in sorted(checks.iterdir()):
-        if (source.stem == "spiral" and file.name == "signs.bin") or file.name in ("README.md", "SHA256SUMS") or file.suffix in (
-            ".cpp",
-            ".py",
-            ".json",
+        if (
+            (source.stem, file.name) in {("spiral", "signs.bin"), ("violation", "charts.bin")}
+            or file.name in ("README.md", "SHA256SUMS")
+            or file.suffix in (".cpp", ".py", ".json")
         ):
             if file.is_symlink() or not file.is_file():
                 raise ValueError(file)
@@ -73,7 +83,7 @@ def clean(files, source):
         folder = Path(tmp)
         for name, data in files.items():
             f = folder / name
-            f.parent.mkdir(exist_ok=True)
+            f.parent.mkdir(parents=True, exist_ok=True)
             f.write_bytes(data)
         env = os.environ.copy()
         for key in ("TEXINPUTS", "BIBINPUTS", "BSTINPUTS", "TEXMFOUTPUT"):
@@ -118,7 +128,7 @@ def main():
         "--match", action="store_true", help="require the same PDF bytes"
     )
     ap.add_argument(
-        "--paper", choices=("werner", "five", "transport", "weight", "rank", "symmetry", "cubic", "sectoral", "gain", "band", "stationary", "spiral"), default="werner"
+        "--paper", choices=("werner", "five", "transport", "weight", "rank", "symmetry", "cubic", "sectoral", "gain", "band", "stationary", "spiral", "violation"), default="werner"
     )
     args = ap.parse_args()
     source = HERE / (args.paper + ".tex")
