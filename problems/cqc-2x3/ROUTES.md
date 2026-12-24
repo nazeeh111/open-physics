@@ -1,4 +1,6 @@
-# Where a general proof is missing
+# Methods and limitations of the earlier estimates
+
+The [current proof](paper/cover.pdf) handles all states by retaining two information losses and verifying matrix and scalar comparisons on a cover of the two absolute qubit means. It bypasses the stationary equation below. This history records what the earlier tests could establish separately. References to a violation describe necessary conditions under that hypothetical assumption.
 
 Use $G=I(A:B)-I(Z:Q)-I(X:R)$ in nats on this page. The sign is unchanged in bits. Write $\alpha=\rho_A$ and $\tau=\rho_B$. The theorem numbers below refer to the [paper](paper/complementary.pdf).
 
@@ -12,7 +14,7 @@ For a measurement table $p_{ij}$ let $L$ be the matrix diagonal in the correspon
 \log\rho=\log(\alpha\otimes\tau)+L_Q+L_R+G\,\mathbf1.
 ```
 
-In particular $\operatorname{Tr}\exp(\log(\alpha\otimes\tau)+L_Q+L_R)=e^{-G}>1$. Both likelihoods must be those of the same state. Bounding this trace by one for all remaining stationary states would prove the conjecture, including for states of lower rank. We have no such bound and no certified negative gap.
+In particular $\operatorname{Tr}\exp(\log(\alpha\otimes\tau)+L_Q+L_R)=e^{-G}>1$. Both likelihoods must be those of the same state. Bounding this trace by one for all remaining stationary states would prove the conjecture, including for states of lower rank. The direct argument does not need such a bound.
 
 Theorem 20.1 rules out commutation of the qutrit marginal with either diagonal matrix of conditional means. Corollary 23.2 requires three distinct conditional means in at least one table. Theorems 24.1 and 24.2 exclude a uniform qutrit readout and any qutrit probability at least $7/10$. The unrestricted condition in Theorem 1.1 and the sign test in Proposition 5.1 give further restrictions. Section 21 gives a sufficient test using the two tables and the qubit marginal. To apply it with tables alone one would have to cover every compatible qubit marginal. We have no proof that the matrices it requires can always be chosen.
 
@@ -143,7 +145,7 @@ There is a second limitation. The ratio of the intermediate pair estimate to the
 
 [Theorem 1.1](paper/twin.pdf) controls two binary entropy losses on the leading spectral plane. The dependence on the binary signal survives the reduction to two spatial matrices. The [certified covers](checks/twin/README.md) check both endpoints in each of nine closed parameter ranges. Section 9 tests the advantage on states where either exact crossed bound and both metric tests are negative.
 
-With a positive third eigenvalue the off-diagonal terms between the plane and its orthogonal line carry a logarithmic cost. Section 7 uses a bound of $650$ from each of two endpoint intervals. For comparable eigenvalues that estimate is unavailable. The separate direct sum argument also loses its sign when $|\sum_i p_i x_i z_i|<|xz|$. A qutrit marginal of full rank is now necessary for a violation. Singular joint states with that marginal still need consideration.
+With a positive third eigenvalue the off-diagonal terms between the plane and its orthogonal line carry a logarithmic cost. Section 7 uses a bound of $650$ from each of two endpoint intervals. For comparable eigenvalues that estimate is unavailable. The separate direct sum argument also loses its sign when $|\sum_i p_i x_i z_i|<|xz|$. A qutrit marginal of full rank is now necessary for a violation. This test alone also leaves singular joint states with that marginal.
 
 ## Using both likelihoods in a fourth power
 
@@ -165,6 +167,6 @@ A way to strengthen the test would be to retain the qutrit marginal in the two g
 
 ## What the purification bound leaves open
 
-Work on this purification argument is paused. The unrestricted sign remains open and the [variational approach](#extending-the-variational-test) is under investigation. Equations (2)–(4) of [Complementary correlations near a pure marginal](paper/lift.pdf) are in bits. For fixed smaller qubit eigenvalue $q>0$ and $0<d<q$ the error in $G_2-h_2(d)+h_2(e)$ has magnitude at most $d\log_2(16\exp(1)/q)$. The dominant terms can cancel when $e$ approaches $d$. For a product $\alpha\otimes\operatorname{diag}(1-d,d,0)$ with $0<d<q$, the leading two joint eigenvalues sum to $1-d$ and $G_2=0$. The negative lower bound in (2) therefore cannot certify a violation.
+The [variational approach](#extending-the-variational-test) led to a proof by a different method. The following limitation still applies to the purification bound. Equations (2)–(4) of [Complementary correlations near a pure marginal](paper/lift.pdf) are in bits. For fixed smaller qubit eigenvalue $q>0$ and $0<d<q$ the error in $G_2-h_2(d)+h_2(e)$ has magnitude at most $d\log_2(16\exp(1)/q)$. The dominant terms can cancel when $e$ approaches $d$. For a product $\alpha\otimes\operatorname{diag}(1-d,d,0)$ with $0<d<q$, the leading two joint eigenvalues sum to $1-d$ and $G_2=0$. The negative lower bound in (2) therefore cannot certify a violation.
 
 A strict counterexample of any rank would refute the conjecture. For a proof it suffices to exclude the remaining rank-six minimizers from the stationary equation above. The trace exponential there depends on the same state through both the marginals and the conditional means. A failure of an estimate with free parameters does not produce such a state. The five spectral tests supplement the high-entropy, plane and measurement restrictions. They do not cover the full stationary set.

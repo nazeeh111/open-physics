@@ -1,5 +1,7 @@
 # Replaying the proof calculations
 
+For the unrestricted theorem, see the [replay guide for *Complementary quantum correlations on a qubit and a qutrit*](cover/README.md). It explains the complete archive, independently checked parts and remaining formalization work.
+
 This page covers *Complementary correlations at a fixed qubit marginal*. For *Sharp information exclusion for two qutrit bases*, see the [separate archive, certificates and checks](exclusion/README.md).
 
 For *Hellinger distance and an entropy remainder for two qutrit measurements*, see the [two independent integer checks and example](roots/README.md).

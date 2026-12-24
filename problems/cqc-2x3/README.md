@@ -1,18 +1,51 @@
 # Complementary correlations for a qubit and a qutrit
 
-**Partial result. The general inequality remains open.** For all states, including mixed and rank-deficient states on $\mathbb C^2\otimes\mathbb C^3$, we obtain the strict bound
+**Computer-assisted proof in a preprint.** For every density operator on $\mathbb C^2\otimes\mathbb C^3$, including mixed states of every rank, and every pair of locally mutually unbiased projective settings, [Theorem 1.1](paper/cover.pdf) gives
 
 ```math
-I(Z:Q)+I(X:R)-I(A:B)<1/300\ \text{bit}.
+I(Q_A:Q_B)+I(R_A:R_B)\le S(\rho_A)+S(\rho_B)-S(\rho_{AB}).
 ```
 
-Here $Z,X$ and $Q,R$ are the qubit and qutrit mutually unbiased pairs, respectively. Each measured mutual information is classical. The quantum mutual information is $I(A:B)=S(\rho_A)+S(\rho_B)-S(\rho_{AB})$. The question asks whether the same excess is **at most zero**. Products give zero.
+The two terms on the left are classical mutual informations of separate measurement tables. The entropies on the right are von Neumann entropies. All are in bits. The bases have squared cross-overlaps $1/2$ and $1/3$ on the two respective parties. The proof allows arbitrary complex amplitudes and exact zeros.
 
-[Theorem 1.2 of the revised fifth paper](paper/biases.pdf) improves the first paper's $1/200$ bit bound. Sections 6 and 7 give the [two exact calculations](checks/biases/README.md) and a limitation. If we keep just the two conditional laws and their common mean, even the optimized estimate can be worse than $-2/625$ bit for the gap. The exhibited laws cannot come from a single quantum state. They violate an overlap bound after conditioning on one qubit outcome.
+[Paper](paper/cover.pdf) · [LaTeX](paper/cover.tex) · [Source with all certificates](paper/arxiv/cover.tar.gz) · [Reproduce the proof calculations](checks/cover/README.md) · [Lean 4 scope](lean/Cover.md) · [Prior work](PRIOR.md) · [P2](../../RESEARCH_PLAN.md#p2)
 
-The [purification paper](paper/lift.pdf) combines the earlier uniform and spectral bounds in Corollary 8.1. The [remaining obstruction](ROUTES.md#what-the-purification-bound-leaves-open) concerns a possible full-rank stationary state. The investigation of the purification estimate is paused with the general sign open.
+## When can both settings extract all the information?
 
-The [odd trial paper](paper/odd.pdf) extends the region of the qubit marginal covered at all ranks. In particular, it suffices for each binary probability to lie between $3/8$ and $5/8$. The [purification](paper/lift.pdf) and [joint spectral](paper/tail.pdf) tests use different data and remain available independently. The unrestricted sign is under investigation.
+Products give equality. Every other equality state has the following form, up to exchanging the settings. Let $Z$ be the difference of the qubit projections for $Q_A$ and $\tau=\rho_B$. Then
+
+```math
+\rho=\tfrac12(\mathbf1\otimes\tau+Z\otimes\tau E),
+\qquad E=E^*,\quad -\mathbf1\le E\le\mathbf1,\quad E\tau=\tau E,
+```
+
+where $E$ is diagonal in $Q_B$. The $Q$ table recovers all of $I(A:B)$ and the $R$ table has zero mutual information. Coherences in $\tau$ within a repeated eigenspace of $E$ are allowed.
+
+For the quantitative statement, order the two absolute qubit means as $0\le x\le z$, using outcomes $\pm1$. Write $a^2,b^2$ for the variances of the corresponding conditional means given the matched qutrit outcomes. Let $G_2$ be the right side of the inequality minus the left. Theorem 1.2 and Corollary 8.3 give
+
+```math
+G_2\ \ge\ \frac{10^{-14}}{\ln 2}(z^2a^2+x^2b^2),\qquad
+G_2\ \ge\ \frac{\lambda}{1+\lambda} I(A:B),\qquad
+\lambda=10^{-14}x^2(1-z^2).
+```
+
+If both means are nonzero, every nonproduct state has a strictly positive gap. Empty columns contribute zero because the conditional second moment times the column probability is bounded by that probability.
+
+## How the proof covers the continuum
+
+Two estimates for the loss of information under measurement pay for a Jensen difference that can have either sign. Keeping both orders of measurement leads to a scalar inequality on the entire disk of conditional means and a polynomial matrix comparison for the qutrit. Only the two **unconditional** qubit means determine which tests to use.
+
+- The axes, the square $z\le 1/5$ and the cap $z\ge 1999/2000$ have separate estimates.
+- In the middle, 1,753 closed rectangles and a supporting-plane argument cover the sorted disk. Exact Gram matrix identities and interval bounds certify the inequalities throughout each rectangle. No state or conditional probability is rounded to a nearby grid point.
+- Smoothing with $\rho_A\otimes\mathbf1/3$ keeps the qubit marginal fixed. Entropy and the conditional second moments extend continuously to the boundary. A pure marginal forces a product.
+
+The [verification guide](checks/cover/README.md) separates the mathematical argument, the reproducible finite checks, and independent tests. The [Lean development](lean/Cover.md) verifies deductions from explicit regional estimates. A complete formal proof and external peer review remain outstanding.
+
+## Earlier papers and certificates
+
+The earlier papers give stronger bounds on some subsets and explore other choices of data. Their statements, source archives and checks remain available. The uniform excess bound of $1/300$ bit in the [bias paper](paper/biases.pdf) is superseded by Theorem 1.1 above. The [limitation in that paper](checks/biases/README.md) illustrates why a proof must use more than the two conditional laws and their common mean. Some incompatible laws would give a negative lower estimate even after optimization.
+
+The [purification](paper/lift.pdf) and [joint spectral](paper/tail.pdf) estimates use different data. The [odd trial paper](paper/odd.pdf) already covers every rank when both binary probabilities are between $3/8$ and $5/8$. The [history of the approaches](ROUTES.md) explains the earlier restrictions.
 
 [Fixed qubit marginal (PDF)](paper/complementary.pdf) · [TeX](paper/complementary.tex) · [Bundled source and certificates](paper/arxiv/complementary.tar.gz) · [Exact checks](checks/README.md) · [Lean 4](lean/README.md) · [Search and controls](experiments/README.md) · [Prior results](PRIOR.md) · [Problem statement](../../RESEARCH_PLAN.md#p2)
 
@@ -106,7 +139,7 @@ At fixed $e$ let $C(e)$ be the maximum of the left hand side. Then $1.3692666670
 
 ## Mixing a plane and a line
 
-Fix the measurements. On a set of qutrit lines of **Haar measure greater than 0.80167**, the inequality holds for every mixture of a joint state on the perpendicular plane and a qubit state on the line. The [measure bound](paper/flag.pdf) counts line orientations. The general sign for arbitrary density operators remains open.
+Fix the measurements. On a set of qutrit lines of **Haar measure greater than 0.80167**, the inequality holds for every mixture of a joint state on the perpendicular plane and a qubit state on the line. The [measure bound](paper/flag.pdf) counts line orientations.
 
 For any block diagonal state with this splitting let $K$ denote its block. Write $p$ for the plane probability. For $M=Q,R$ let $r_i^M,s_i^M$ be the outcome probabilities conditional on the plane and line respectively. For $0<p<1$ set
 
@@ -177,7 +210,7 @@ a\sum_i|\operatorname{Tr}Q_iT^2|+b\sum_j|\operatorname{Tr}R_jT^2|
 \quad\text{for }\operatorname{Tr}T^2=0 .
 ```
 
-Section 4.1 gives nonclassical states of ranks four and six. Equal weights leave both tests negative in either orientation. Weights $(5,2)$ certify gaps above $0.0001215$ and $0.0002143$ bits. Those lower bounds survive replacing one qutrit basis by any complement of the other. The [control](checks/square/control.py) shows why a negative test value leaves the question undecided.
+Section 4.1 gives nonclassical states of ranks four and six. Equal weights leave both tests negative in either orientation. Weights $(5,2)$ certify gaps above $0.0001215$ and $0.0002143$ bits. Those lower bounds survive replacing one qutrit basis by any complement of the other. The [control](checks/square/control.py) shows why a negative test value cannot diagnose a violation.
 
 ## Separated qutrit eigenvalues
 
@@ -341,17 +374,21 @@ The results use the actual Born tables. For example, the conditional mean at an 
 - For every $c<2\log(2)/27$ with the natural logarithm in the constant, there is a neighborhood of all products on which the gap in bits is at least $c\,I(Z:Q)I(X:R)$, also in bits. Section 14 gives the limiting example. Section 16 allows the rank and outcome supports to vary.
 - Section 21 gives an information loss estimate for measurements and a sufficient matrix test using the two observed tables and the qubit marginal. The tables alone do not specify the unmeasured Bloch coordinate. A negative lower bound from that test would be inconclusive.
 
-## What remains
+## Earlier restrictions on a hypothetical violation
+
+These were necessary conditions in the earlier papers. The [unrestricted proof](paper/cover.pdf) rules out a violation directly and requires no stationarity hypothesis.
 
 If a positive excess exists, some state attains its positive maximum. Sections 18 and 22 show that **every such maximizer** must have rank six, all twelve table entries positive and the stated logarithmic stationarity equation. This conclusion concerns maximizers. It does not independently rule out a smaller violation at a singular state.
 
-A violation would require all four local readouts to be nonuniform. For the qutrit eigenvalues $s\ge t\ge u$, $t<2^{1000}u$ would be necessary, every qutrit outcome would have probability strictly between $t/10^6$ and $7/10$, and either $3s<7t$ or $t<10^6u$ would hold. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with the larger strictly between $1/4$ and $0.9995$. The pair would have to be outside the [middle band in the odd trial paper](paper/odd.pdf). The three small-signal tests above must all fail. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. All the [one-basis bounds](paper/square.pdf) must be negative in both orientations. The qubit marginal must be outside the band of [Theorem 1.1 of the fourth-power paper](paper/rotation.pdf). For every splitting of the qutrit into a plane and a line, both [bounds with coherence](paper/flag.pdf) must be negative. The qutrit entropy must lie strictly below the [bound from the joint spectrum](paper/tail.pdf). The missing step is a nonpositive excess at all remaining full-rank stationary points, or a verified strict counterexample. [Methods and limitations](ROUTES.md) gives more detail.
+A violation would require all four local readouts to be nonuniform. For the qutrit eigenvalues $s\ge t\ge u$, $t<2^{1000}u$ would be necessary, every qutrit outcome would have probability strictly between $t/10^6$ and $7/10$, and either $3s<7t$ or $t<10^6u$ would hold. Both measurements on the qutrit would lose information, neither score would commute with its marginal and at least one table would need three distinct conditional means. The two absolute qubit means would have to sum to less than $6/5$, with the larger strictly between $1/4$ and $0.9995$. The pair would have to be outside the [middle band in the odd trial paper](paper/odd.pdf). The three small-signal tests above must all fail. The [weighted bounds](paper/hidden.pdf) also require $C<29M/40$ and $Y_0<2M/25$ for a violation. All the [one-basis bounds](paper/square.pdf) must be negative in both orientations. The qubit marginal must be outside the band of [Theorem 1.1 of the fourth-power paper](paper/rotation.pdf). For every splitting of the qutrit into a plane and a line, both [bounds with coherence](paper/flag.pdf) must be negative. The qutrit entropy must lie strictly below the [bound from the joint spectrum](paper/tail.pdf). [Methods and limitations](ROUTES.md) gives more detail.
 
 A violation must also fail every row in [Table 1 of the purification paper](paper/lift.pdf) and have a strictly negative lower estimate in (2). These tests alone cannot distinguish the sign everywhere. For example, a product with mixed marginals can have $d=e>0$, giving a negative estimate and zero actual gap.
 
 ## Contributions and review
 
 Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed the arguments, carried out the computations and partial Lean formalization, generated and checked the rational certificates and drafted the papers. The articles and [prior-work review](PRIOR.md) credit the earlier authors and identify the results used.
+
+For [Complementary quantum correlations on a qubit and a qutrit](paper/cover.pdf), separate Codex reviews examined the analytic estimates, the passage to the finite tests, complex matrix identities, interval arithmetic, coverage, the quantitative bound and equality. The [verification guide](checks/cover/README.md) records independent checks and their limits. The related work on joint spectra and purification was developed in parallel and is credited separately below.
 
 For the [odd trial paper](paper/odd.pdf), three independent Codex reviews checked the square, the middle band and the large-mean proof. The reviews supplied separate coefficient and Bernstein calculations, direct complex evaluations, and a check of the singular limit. The release fixes the target of the band comparison in the verifier, requires both large-mean endpoints, and specifies the real part of each paired trace. [Verification details](checks/odd/README.md) distinguish the finite proofs from sample tests. The [Lean files](lean/Odd.md) formalize parts of the argument.
 
