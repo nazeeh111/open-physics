@@ -846,3 +846,171 @@ end
 #print axioms Cloning.Pinching.objective_match
 #print axioms Cloning.Pinching.cubic_increases
 #print axioms Cloning.Pinching.entry
+
+section
+open Cloning.Projection
+
+example {p a b A Q r v : ℝ} (ha : 7/32 ≤ a) (hab : a ≤ b) (hm : a+b = 1/2)
+    (hA : 0 ≤ A) (ht : A ≤ inputLimit) (hq : (23013/10000-p)*A ≤ Q)
+    (hr : r ≤ charge derivativeData a b) (hv : v ≤ slopeCost)
+    (hid : p*10^60 + 4*(10^30*Q) ≤
+       derivativeData.d₀*a+derivativeData.d₁*b+r + (p-trialValue)*v) :
+    p/4 < 5748897384/10^10 :=
+  fromIdentity derivativeData (Or.inl rfl) ha hab hm hA ht hq hr hv hid
+
+example : price finiteData < (trialValue - 3/10^10)*10^60 := finiteMargin
+
+end
+
+#print axioms Cloning.Projection.symmetric
+#print axioms Cloning.Projection.translate
+#print axioms Cloning.Projection.supporting
+#print axioms Cloning.Projection.cross_expansion
+#print axioms Cloning.Projection.penalty_expansion
+#print axioms Cloning.Projection.gram_expansion
+#print axioms Cloning.Projection.gram_nonneg
+#print axioms Cloning.Projection.gram_mul
+#print axioms Cloning.Projection.net_mul
+#print axioms Cloning.Projection.net_pair
+#print axioms Cloning.Projection.net_symm
+#print axioms Cloning.Projection.block
+#print axioms Cloning.Projection.abs_sum
+#print axioms Cloning.Projection.trial
+#print axioms Cloning.Projection.one_pivot
+#print axioms Cloning.Projection.endpoint
+#print axioms Cloning.Projection.compare
+#print axioms Cloning.Projection.projected
+#print axioms Cloning.Projection.signed_decomposition
+#print axioms Cloning.Projection.assigned_mass
+#print axioms Cloning.Projection.packed_inner
+#print axioms Cloning.Game.Triangle.projectionHalf
+#print axioms Cloning.Game.Triangle.projectionHalfLimit
+#print axioms Cloning.Projection.band
+#print axioms Cloning.Projection.byClasses
+#print axioms Cloning.Projection.fiveSums
+#print axioms Cloning.Projection.derivativeMargin
+#print axioms Cloning.Projection.finiteMargin
+#print axioms Cloning.Projection.slopeMargin
+#print axioms Cloning.Projection.fromIdentity
+#print axioms Cloning.Projection.uniformQuadratic
+#print axioms Cloning.Projection.uniformFirst
+#print axioms Cloning.Projection.evenNorm
+#print axioms Cloning.Projection.secondCoeff
+#print axioms Cloning.Projection.totalCoeff
+
+section
+open Cloning.Product
+
+example : ∃ x : ℝ, Cloning.Product.critical x ∧
+    57038075288506/10^14 < (4+Cloning.Product.threshold x)/16 ∧
+    (4+Cloning.Product.threshold x)/16 < 57038075288507/10^14 := by
+  obtain ⟨x,h⟩ := Cloning.Product.existsCritical
+  exact ⟨x,h,Cloning.Product.scoreBounds h⟩
+
+example {x : ℝ} (hx : Cloning.Product.critical x) :
+    (257:ℝ)/50 < pairedScore (257/50) x (1/8) :=
+  lt_trans (by norm_num : (257:ℝ)/50 < 5147/1000) (pairedGain hx)
+
+end
+
+#print axioms Cloning.Product.existsCritical
+#print axioms Cloning.Product.polynomialStrict
+#print axioms Cloning.Product.uniqueCritical
+#print axioms Cloning.Product.parameterBounds
+#print axioms Cloning.Product.thresholdMono
+#print axioms Cloning.Product.scoreBounds
+#print axioms Cloning.Product.bonusBounds
+#print axioms Cloning.Product.criticalEquation
+#print axioms Cloning.Product.contact
+#print axioms Cloning.Product.contactAmplitude
+#print axioms Cloning.Product.omitted
+#print axioms Cloning.Product.contactSlope
+#print axioms Cloning.Product.labelChoice
+#print axioms Cloning.Product.absent
+#print axioms Cloning.Product.rough
+#print axioms Cloning.Product.boundMean
+#print axioms Cloning.Product.otherMean
+#print axioms Cloning.Product.cutoff
+#print axioms Cloning.Product.labelCoefficient
+#print axioms Cloning.Product.productAverage
+#print axioms Cloning.Product.interpolate
+#print axioms Cloning.Product.noncommutingGap
+#print axioms Cloning.Product.twiceRoot
+#print axioms Cloning.Product.compatibleBound
+#print axioms Cloning.Product.compatible
+#print axioms Cloning.Product.pairedGain
+#print axioms Cloning.Product.algebraMap
+#print axioms Cloning.Product.inverseError
+#print axioms Cloning.Product.entryBound
+#print axioms Cloning.Product.weight
+
+section
+open Cloning.JointInputs
+
+example {x : ℝ} (h : 0 ≤ x) (k : x ≤ 1) : 0 < Cloning.JointInputs.poly x :=
+  Cloning.JointInputs.polynomialPositive h k
+
+example :
+    let s := 16*(5733955:ℝ)/10^7-4
+    0 < overlap (2/45) (18/25) (3/8)+16*meanMass (2/45) (18/25) (3/8)/(s-1)-s :=
+  Cloning.JointInputs.lower
+
+end
+
+#print axioms Cloning.JointInputs.errorBound
+#print axioms Cloning.JointInputs.squareBound
+#print axioms Cloning.JointInputs.polynomialPositive
+#print axioms Cloning.JointInputs.den_pos
+#print axioms Cloning.JointInputs.parameter
+#print axioms Cloning.JointInputs.angle
+#print axioms Cloning.JointInputs.loss
+#print axioms Cloning.JointInputs.boundLoss
+#print axioms Cloning.JointInputs.boundMean
+#print axioms Cloning.JointInputs.comparison
+#print axioms Cloning.JointInputs.productFactor
+#print axioms Cloning.JointInputs.scalarMass
+#print axioms Cloning.JointInputs.integratedMass
+#print axioms Cloning.JointInputs.rectangle
+#print axioms Cloning.JointInputs.vanishing
+#print axioms Cloning.JointInputs.normalized
+#print axioms Cloning.JointInputs.values
+#print axioms Cloning.JointInputs.lower
+
+section
+open Cloning.Shifts
+
+example {s μ c : ℝ} (hs : 5 ≤ s) (hm : 0 ≤ μ) (hu : μ ≤ 1) (hc : c ≤ 1) :
+    Cloning.Shifts.error s μ c ≤ 7/3*(1-c) := Cloning.Shifts.errorBound hs hm hu hc
+
+example : (1:ℚ)/10000 <
+    readScore 647 125 11804356652520907987768016976
+      56761046902543496782787833000072965506785427584 := noPenaltyExample.1
+
+example {s u v : ℝ} (hs : 5 ≤ s) (ht : s ≤ 648/125) (hv : v ≤ u)
+    (hc : Cloning.Shifts.b s (2/5)*Cloning.Shifts.eps^2 ≤ 2*(s-u)) :
+    1/10^42 < s-v := Cloning.Shifts.strictGap hs ht hv hc
+
+end
+
+#print axioms Cloning.Shifts.coefficients
+#print axioms Cloning.Shifts.penaltyRatio
+#print axioms Cloning.Shifts.errorBound
+#print axioms Cloning.Shifts.rootDistance
+#print axioms Cloning.Shifts.normLoss
+#print axioms Cloning.Shifts.restored
+#print axioms Cloning.Shifts.evaluatedRows
+#print axioms Cloning.Shifts.fullExample
+#print axioms Cloning.Shifts.noPenaltyExample
+#print axioms Cloning.Shifts.impossible
+#print axioms Cloning.Shifts.squareLt
+#print axioms Cloning.Shifts.localPropagation
+#print axioms Cloning.Shifts.propagationFirst
+#print axioms Cloning.Shifts.propagationLast
+#print axioms Cloning.Shifts.strictGap
+#print axioms Cloning.Shifts.sineRecurrence
+#print axioms Cloning.Shifts.adjacent
+#print axioms Cloning.Shifts.firstError
+#print axioms Cloning.Shifts.treeStarts
+#print axioms Cloning.Shifts.exitEquation
+#print axioms Cloning.Shifts.twoExits
+#print axioms Cloning.Shifts.exitPairing

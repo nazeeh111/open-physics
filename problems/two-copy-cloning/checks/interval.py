@@ -35,20 +35,20 @@ def decimal(x, upward=False, places=20):
     return f"{i}.{f:0{places}d}"
 
 
-def compare(x, upper, cubic):
+def compare(x, upper, cubic, strict=False):
     """Describe the unrestricted VALUE relative to x. It may exceed the strategy."""
     # The cubic is strictly increasing on [9,10] and brackets zero there.
     # Direct substitution remains exact inside the printed lower enclosure.
     if 16*x < 9 or (16*x < 10 and cubic(16*x) < 0):
         return "strictly above"
     if upper == x:
-        return "at most"
+        return "strictly below" if strict else "at most"
     if upper < x:
         return "strictly below"
     return "unresolved"
 
 
-def receipt(lo, hi, upper, cubic, targets):
+def receipt(lo, hi, upper, cubic, targets, *, strict=False):
     if not (9 <= 16*lo < 16*hi <= 10 and cubic(16*lo) < 0 < cubic(16*hi)):
         raise ValueError("invalid cubic bracket")
     if not hi <= upper <= 1:
@@ -57,11 +57,12 @@ def receipt(lo, hi, upper, cubic, targets):
         "status": "recomputed bounds",
         "strategy_open_interval": [str(lo), str(hi)],
         "upper": str(upper),
+        **({"upper_strict": True} if strict else {}),
         "upper_rounded_up": decimal(upper, True),
         "gap_open_interval": [str(upper-hi), str(upper-lo)],
         "gap_outward_decimal": [decimal(upper-hi), decimal(upper-lo, True)],
         "comparisons": [
-            {"threshold": str(x), "value": compare(x, upper, cubic)} for x in targets
+            {"threshold": str(x), "value": compare(x, upper, cubic, strict)} for x in targets
         ],
     }
 
@@ -92,8 +93,45 @@ def extended_receipt(lo, hi, cubic, targets, inputs_only, from_ledger):
     return out
 
 
-def calculate(inputs_only, targets, *, diagonal=False, extended=False, from_ledger=False):
-    if diagonal and extended:
+def projected_receipt(lo, hi, cubic, targets, inputs_only, from_ledger):
+    """Verify the shifted squares in both pivot orders before reporting a bound."""
+    engine = CERT / "expanded" / "bound.py"
+    b = run_path(str(engine))
+    data, pay, shifts = b["LEDGER"], b["FEES"], b["P"]
+    if inputs_only:
+        doc = data["read_source"]()
+        pay["data"](doc)
+        shifts["read"]()
+        data["validate"](data["supplied"]())
+        out = {"status": "inputs checked, upper not replayed", "labels": len(doc["labels"]),
+               "strategy_open_interval": [str(lo), str(hi)]}
+    else:
+        command = [sys.executable, "-IBu", str(engine), "--reverse"]
+        if from_ledger:
+            command.append("--from-ledger")
+        last = ""
+        with subprocess.Popen(command, stdout=subprocess.PIPE, text=True) as process:
+            for line in process.stdout:
+                print(line, file=sys.stderr, end="", flush=True)
+                last = line.rstrip()
+            status = process.wait()
+        if status:
+            raise subprocess.CalledProcessError(status, command)
+        upper = Fraction(shifts["TARGET"], 4*10**12)
+        if last != f"Strict upper bound {upper}":
+            raise ValueError("projected comparison did not report its strict trial bound")
+        out = receipt(lo, hi, upper, cubic, targets, strict=True)
+        if from_ledger:
+            out["status"] = "recomputed from signed coefficient ledger"
+        out["ledger_sha256"] = data["LEDGER"]
+    out.update(game="unrestricted two-copy quantum cloning", certificate_sha256=data["SOURCE"],
+               input_cost=data["COST"], diagonal_sha256=pay["SHA"], projection_sha256=shifts["SOURCE"])
+    return out
+
+
+def calculate(inputs_only, targets, *, diagonal=False, extended=False, projected=False,
+              from_ledger=False):
+    if sum([diagonal, extended, projected]) > 1:
         raise ValueError("choose just one certificate")
     if not __debug__:
         raise ValueError("the strategy checks require assertions. Run without -O")
@@ -107,6 +145,8 @@ def calculate(inputs_only, targets, *, diagonal=False, extended=False, from_ledg
         run_path(str(HERE / "score.py"))["main"]()
         s["permutation_checks"]()
         lo, hi = s["bracket"]()
+        if projected:
+            return projected_receipt(lo, hi, s["cubic"], targets, inputs_only, from_ledger)
         if extended:
             return extended_receipt(lo, hi, s["cubic"], targets, inputs_only, from_ledger)
         if inputs_only:
@@ -142,8 +182,10 @@ def main():
     p.add_argument("--inputs-only", action="store_true",
                    help="quick strategy, file digest and input cost check. No upper claim")
     group = p.add_mutually_exclusive_group()
+    group.add_argument("--projected", action="store_true",
+                       help="check the strict bound using shifted Gram squares (requires C++17)")
     group.add_argument("--extended", action="store_true",
-                       help="check the strongest bound using signed residuals (requires C++17)")
+                       help="check the earlier bound using signed residuals (requires C++17)")
     group.add_argument("--diagonal", action="store_true",
                        help="check the earlier diagonal bound (requires C++17)")
     p.add_argument("--from-ledger", action="store_true",
@@ -158,7 +200,8 @@ def main():
         p.error("comparison requires the full upper replay. Remove --inputs-only")
     try:
         result = calculate(args.inputs_only, args.threshold, diagonal=args.diagonal,
-                           extended=args.extended, from_ledger=args.from_ledger)
+                           extended=args.extended, projected=args.projected,
+                           from_ledger=args.from_ledger)
     except (AssertionError, ValueError, KeyError, OSError, EOFError, TypeError, ArithmeticError,
             subprocess.CalledProcessError) as exc:
         p.exit(2, f"Interval check failed ({type(exc).__name__}) {exc}\n")
@@ -168,15 +211,18 @@ def main():
     print(result["game"].capitalize(), "·", result["status"])
     print("Certificate SHA-256", result["certificate_sha256"])
     print("Input cost", result["input_cost"])
-    if args.diagonal or args.extended:
+    if args.diagonal or args.extended or args.projected:
         print("Diagonal SHA-256", result["diagonal_sha256"])
+    if args.projected:
+        print("Projection SHA-256", result["projection_sha256"])
     if args.extended:
         print("Correction SHA-256", result["correction_sha256"])
     if args.inputs_only:
         print(result["labels"], "labels. Omit --inputs-only to compute the upper bound.")
         return
     print("Achievable score τ/16 lies strictly between", *result["strategy_open_interval"])
-    print("Unrestricted value at most", result["upper"], "(rounded up", result["upper_rounded_up"] + ")")
+    relation = "strictly below" if result.get("upper_strict") else "at most"
+    print("Unrestricted value", relation, result["upper"], "(rounded up", result["upper_rounded_up"] + ")")
     print("Upper minus achievable score lies strictly between", *result["gap_outward_decimal"])
     for row in result["comparisons"]:
         print(row["threshold"], "·", row["value"])

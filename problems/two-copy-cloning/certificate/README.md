@@ -1,8 +1,12 @@
 # Replaying the unrestricted bounds
 
+## Shifted Gram squares
+
+The [paper](../paper/projection.pdf) proves $\omega_2<0.5748897384$ for the unrestricted supremum. The [reproduction guide](expanded/README.md) gives two expansions, the two rotation calculations, the tests of the input data and the comparison of their output tables. Both expansions use 640,017 coefficient labels. The endpoint is strict because the residual at the trial parameter is negative and the estimated slope is below one.
+
 ## Signed correction
 
-The [current paper](../paper/correction.pdf) proves
+The [earlier paper](../paper/correction.pdf) proves
 $$
 \omega_2\le\frac{23455574688169176559657078543720157483}{40799997503040000000000000000000000000}<0.574891572.
 $$
@@ -95,7 +99,29 @@ a3732160d3f8fa6017499caba5b90ab5c046cc9108e8339e4396de67d8b83343  variational.js
 
 ## Replay the interval receipt
 
-Run from the parent problem directory. For the [strongest interval](../checks/interval-extended.json), the following calculation starts with the integer factors and verifies the strategy and the signed correction. It uses the forward order of the six matrix tests. Thresholds are compared with exact rational arithmetic. The last two straddle the cubic strategy’s score. The upper threshold of that pair is still inside the unresolved interval.
+Run from the parent problem directory. The [current record](../checks/interval-projected.json) uses the shifted squares. The calculation verifies the cubic strategy and the strict bound from the integer factors. It can take hours. To skip only the expansion add `--from-ledger`. This changes the status field.
+
+```sh
+python3 -IB checks/test_projected_interval.py
+python3 -IBu checks/interval.py --projected --json \
+  --threshold 1437/2500 \
+  --threshold 11497/20000 \
+  --threshold 0.57488973839999999999 \
+  --threshold 0.5748897384 \
+  --threshold 0.57488973840000000001 \
+  --threshold 57489157/100000000 \
+  --threshold 23455574688169176559657078543720157483/40799997503040000000000000000000000000 \
+  --threshold 28744578583/50000000000 \
+  --threshold 143722893/250000000 \
+  --threshold 24433219335668852547707044310901901/42499999609000000000000000000000000 \
+  --threshold 5749/10000 \
+  --threshold 23/40 \
+  --threshold 574815156205630467889643452329762920101257/1000000000000000000000000000000000000000000 \
+  --threshold 287407578102815233944821726164881460050631/500000000000000000000000000000000000000000 > projected.json
+diff -u checks/interval-projected.json projected.json
+```
+
+For the [previous interval](../checks/interval-extended.json), the following calculation starts with the integer factors and verifies the strategy and the signed correction. It uses the forward order of the six matrix tests. Thresholds are compared with exact rational arithmetic. The last two straddle the cubic strategy’s score. The upper threshold of that pair is still inside the unresolved interval.
 
 ```sh
 python3 -IB checks/test_extended_interval.py

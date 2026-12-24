@@ -14,6 +14,8 @@ E+B^*(sI-M)^{-1}B\ \preceq\ sI.
 
 It must hold for every pair of finite private spaces and every choice of the four relevant mixed response unitaries. This is equivalent to the statement of the upper bound by a Schur complement. A strict violation at one set of gates would yield a strategy above the cubic score by taking a top eigenvector.
 
+The current [upper bound](paper/projection.pdf) leaves less than $0.0000745822$ above the strategy. It pays for using the eigenvector equation at a trial value by bounding its slope. The remaining obstruction is the full operator inequality above. [The product-input result](paper/product.pdf) and the vanishing criteria there exclude some arrays but leave general coupled responses.
+
 ## An exact obstruction
 
 Section 5 of the paper majorizes the inverse by a polynomial. Put $D_s=(s-2)(s+1)^2$ and $J_s(x)=s^2-3+sx+x^2$. Then
@@ -254,7 +256,7 @@ In the transverse test, omitting the term proportional to the product of the two
 
 The first trial with 329 word families used fewer equations. Refitting with 29,025 multipliers lowered the [first bound](certificate/extended/README.md). Pushing the smallest eigenvalues of the approximate matrices upward still left significant terms of both signs. Penalizing them one at a time loses the possibility of cancellation. We instead added a nonnegative Gram square on shorter words and removed a multiple of the known sum of the empty-word overlaps. The [new comparison](paper/correction.pdf) keeps the 445 large coefficients through this step. The [second check](certificate/extended/finite.py) keeps every coefficient and changes the rotation equations.
 
-The result still leaves a gap of more than $0.00007641545$ between the proofs. A higher numerical score for the relaxed moment problem does not give physical decoders. Extending the search for squared norms alone has supplied no argument that the residual can tend to zero at the cubic benchmark. In the operator test at the start of this file, a general proof still has to control the mixed inverse and endpoint couplings for the same local gates.
+That earlier calculation left a gap of more than $0.00007641545$ between the proofs. A higher numerical score for the relaxed moment problem does not give physical decoders. Extending the search for squared norms alone has supplied no argument that the residual can tend to zero at the cubic benchmark. In the operator test at the start of this file, a general proof still has to control the mixed inverse and endpoint couplings for the same local gates.
 
 ## A limitation on smooth matrix estimates
 
@@ -317,4 +319,58 @@ $$
  a^2/2,\quad a(1+c)/2,\quad a,\quad ac,\quad a,\quad (c+k(1+c))/2 .
 $$
 
-In just the $BP$ term change Bob's $P$ vector $(j,1-j,1-j)$ to $\tfrac35(0,j,1)+\tfrac45(1,j,0)$. The new vectors are orthonormal and orthogonal to each unchanged $(r,j,r)$. This preserves the reduced operator on Alice and the referee while raising the $BP$ term by $7aks/10$. The column quotient, obtained by adding twice the sum of the overlaps to $N$ and dividing by $4N$, increases from $196574291/342528280$ to $197224031/342528280>0.5757$. This exceeds the [unrestricted upper bound](paper/correction.pdf). Thus optimizing purifications independently for each pair is too loose. The [exact check](checks/purifications.py) computes the reduced operators, all six overlaps and both quotients.
+In just the $BP$ term change Bob's $P$ vector $(j,1-j,1-j)$ to $\tfrac35(0,j,1)+\tfrac45(1,j,0)$. The new vectors are orthonormal and orthogonal to each unchanged $(r,j,r)$. This preserves the reduced operator on Alice and the referee while raising the $BP$ term by $7aks/10$. The column quotient, obtained by adding twice the sum of the overlaps to $N$ and dividing by $4N$, increases from $196574291/342528280$ to $197224031/342528280>0.5757$. This exceeds the [earlier unrestricted upper bound](paper/correction.pdf). Thus optimizing purifications independently for each pair is too loose. The [exact check](checks/purifications.py) computes the reduced operators, all six overlaps and both quotients.
+
+## A scalar multiplier in the four-setting test
+
+A stronger version of the obstruction in [Section 3.3](paper/schmidt.pdf) reaches the parameter of [the separate-triples relaxation](paper/faces.pdf).
+
+Use the notation of Section 4 of the Schmidt paper. Drop the skew penalty as an upper test. Put $Q_i=\sum_t Q_{it}$, $W_i=\sum_t tQ_{it}$, $G_i=\widehat B_i$, $K=\frac14\sum_i V_i$, $\gamma=4/(s-1)$ and $c=\sqrt{\gamma/2}$. A tempting certificate uses symmetric $H_i,E_i$ and scalars $h,w$ with $w\ge0$,
+
+$$
+\sum_i H_i=sI,\qquad \sum_i E_i\preceq (4-2h)I-wK^\top K,\qquad
+\begin{pmatrix}
+H_i-\epsilon G_i/2-\gamma K^\top(Q_i+\epsilon W_i)K&-c I\\
+-c I&E_i+\epsilon(hG_i+wK^\top W_i K)
+\end{pmatrix}\succeq0
+$$
+
+for each $i$ and both signs. To see sufficiency, fix $(k,t)$, take $\epsilon_i=t\chi(i,k)$, and take the same second vector $z\in\operatorname{ran}(I+tB_k)$ in each block. The lower-right sum on this range is at most $4I$ since $\sum_i\epsilon_iG_i=2tB_k$ and $\sum_i\epsilon_iW_i=tF_k$. Optimize over $z$. The cost removed is $4c^2\|(I+tB_k)\bar x/2\|^2$ for $\bar x=\sum_i x_i/4$, which recovers the missing bonus $2\gamma\|(I+tB_k)\bar x/2\|^2$.
+
+Consider the bent signs $a=(-1,1,-1,-1)$, so $\widehat a=a$ with the normalized character table. There is one basis vector in each label $(i,a_i)$ and no others. Choose permutations $V_i$ sending the last coordinate to the unique disagreement between $a_i$ and $a_l\chi(i,l)$, and the first three to the other coordinates. The disagreement indices are a permutation of the four slots. Thus $B_i=G_i=a_i J$ with $J=\operatorname{diag}(1,1,1,-1)$. With $x=(u,u,u,v)$, $3u^2+v^2=1$, and $y=(1,1,1,1)/2$ we have $Kx=\langle x,y\rangle y$ and $Ky=y$.
+
+Now test the four positive matrices at signs $\epsilon_i=a_i$, with the same pair $(x,z)$ and $z=c\langle x,y\rangle y$. These four signs cannot arise from one label, but all four inequalities are needed by the proposed certificate. Since $\langle y,Jy\rangle=1/2$ and $\sum_i a_i W_i=I$, both multipliers cancel exactly. Positivity implies
+
+$$
+s\ge 2(3u^2-v^2)+\gamma(3u+v)^2 .
+$$
+
+The largest eigenvalue in the coordinates $(\sqrt3u,v)$ is $2\gamma+2\sqrt{1+\gamma+\gamma^2}$. For $s>2$ this requires $s^3-s^2-20s-12\ge0$, hence $(4+s)/16\ge0.57795645839\ldots$. Already $(u,v)=(2,1)/\sqrt{13}$ excludes $s\le 26/5$. This is a restriction on the certificate only. It persists with scalars selected after seeing all of Bob's operators. A possible stronger choice replaces $hG_i$ by $(LG_i+G_iL)/2$ and $2hI$ by $2L$ with symmetric $L$. On the required subspace the identities still cancel. The test on the four forbidden signs then no longer cancels all multipliers.
+
+The obstruction uses four signs that do not occur together at a single label. The [exact check](checks/scalar_multiplier.py) verifies the permutations and compares the upper test to the cubic for the relaxation. The [physical rank-one threshold](paper/product.pdf) is strictly lower.
+
+## Dropping the cost of disagreement
+
+Under the compatible-label hypothesis of the [finite-shift paper](paper/shifts.pdf), the difference of the two means in the four-setting test matters even for the supremum. The second [integer example](checks/shifts.py) exceeds the unpenalized comparison at $s=647/125$. The same input fails that comparison with the full cost restored. The [direct test](checks/shifts_game.py) checks the two signs and the physical score separately. Sections 4 and 5 of the paper prove nonattainment at zero cost and a strict loss at full cost even with arbitrary finite dimensions. Equalizing two maps by dilation preserves an input rank but can change the disagreement. It cannot on its own prove that the two penalized thresholds coincide.
+
+## Bounding one mixed question separately
+
+A reduced inequality can fail even when the four original local bits commute. Consider the $01$ question and write the referee bits as $i,j$. At the endpoints the tested outputs use the original coordinates. On $01$ insert Alice's tested bit $i$ and apply $O_i$ to her remaining qubit. Insert Bob's tested bit $j$ and apply $O_j$ to his remaining qubit. On $10$ use swaps. Write $k,l$ for Alice's second and Bob's first bit. For a real mixed input $D$ the amplitudes in these two slots are $Z^{ij}=O_i D O_j^\top$.
+
+Set $G=(s-1)/2$, $x=0.20623922$ and $r=0.57884993$. The trial estimate allocates $G+x[k\ne i]$ of the endpoint diagonal to the overlap with $01$ on Alice's untested side, with the same rule on Bob's side. At fixed $i,k$ completing the square in the endpoint vector gives the first term below. The second is its reflection. The proposed weights for the overlap with $10$ are $w_0=1,w_1=r,w_2=2/s$, indexed by the number of disagreements. The two mixed tests agree on their readouts only for $i=j$. The estimate would need
+
+$$
+\sum_{i,k}\frac{(Z^{i0}_{ki}+Z^{i1}_{ki})^2}{G+x[k\ne i]}
++\sum_{j,l}\frac{(Z^{0j}_{jl}+Z^{1j}_{jl})^2}{G+x[l\ne j]}
++\sum_{i,k,l}w_{[k\ne i]+[l\ne i]}(Z^{ii}_{kl})^2
+\le s\|D\|_F^2 .
+$$
+
+Take $O_0=I$, $u=13/200$ and
+
+$$
+O_1=\frac1{1+u^2}\begin{pmatrix}1-u^2&2u\\-2u&1-u^2\end{pmatrix},
+\qquad D=\begin{pmatrix}712&-122\\-122&680\end{pmatrix}.
+$$
+
+The [rational check](checks/isolated.py) gives an excess greater than $0.00039\|D\|_F^2$. This excludes the indicated allocation. A violation of the reduced inequality gives no higher game score. Trying to improve the allocation by charging a missing match to both endpoints also leaves a gap. If the first endpoint label is $x_1\ne i$, a missing overlap at the address $(x_1,j)$ imposes no such restriction at $(i,j)$.

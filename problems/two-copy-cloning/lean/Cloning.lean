@@ -46,3 +46,7 @@ import Cloning.Address
 import Cloning.Spectral
 import Cloning.Directions
 import Cloning.Pinching
+import Cloning.Projection
+import Cloning.Product
+import Cloning.JointInputs
+import Cloning.Shifts

@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 493 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 598 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -219,3 +219,25 @@ The [written proof](../paper/directions.pdf) makes the reduction to these identi
 [Pinching](Cloning/Pinching.lean) proves the norm bound from isometry on a partition, the change of overlap, the two-dimensional quadratic comparison, and scalar bounds on the derivative and correction. It also checks the missing entry interval at the cubic root, the two Schur ratios and the block identities for the explicit matrices. The consumer derives an entry bound given the scalar witness inequalities, applies the angular estimate and checks the second ratio for all admissible coefficients.
 
 [The paper](../paper/pinching.pdf) supplies the semidefinite duality, the geometric reduction, the matrix constructions and the passage to the optimal thresholds. The [rational bisection](../checks/pinching.py) and [independent sign tests](../checks/pinching_cross.py) verify Table 1 separately.
+
+## Shifted Gram squares
+
+[Projection](Cloning/Projection.lean) proves the translation inequality on real inner product spaces, its coefficient expansion, the one-sided eigenvector identity, two limit tests under uniform Taylor estimates, the quadratic coefficient formula and the five-class scalar comparison. It checks the exact numerical margins in both tables. The consumer instantiates the final bound with the derivative data and checks the finite-rotation margin.
+
+The [manuscript](../paper/projection.pdf) supplies the reduction from channels, the averaging subsequence, the physical variation paths and uniform remainder estimates, the interpretation of the Pauli words, and the use of the signed expansion. The [integer programs](../certificate/expanded) check the large factors, their positivity comparisons, and the rotation calculations. The Lean theorem `Cloning.Projection.fromIdentity` takes the resulting inequality and bounds on the moments and costs as hypotheses.
+
+## Product inputs for the four-setting test
+
+[Product](Cloning/Product.lean) proves existence and uniqueness of the isolated root, the score bracket, both contact equations and the final step for the omitted coefficients. It proves the scalar cutoff, estimates used to remove the negative labels, a weighted-average inequality and the lower bound on the off-diagonal terms given the norm estimate. It checks the rational upper comparison for compatible occupied pairs and the strict gain in the two-dimensional example given its expression. Four further lemmas cover the algebraic substitution and estimates for the correction to the forms.
+
+The [paper](../paper/product.pdf) supplies the reduction to scalar arrays, the full equality characterization, the simultaneous diagonalization argument, the norm estimates and the construction of both examples. The [interval calculation](../checks/array_rank.py), [second calculation](../checks/array_rank_cross.py) and [exact algebraic verification](../checks/array_rank_exact.py) check the positive forms outside Lean.
+
+## Rank two with vanishing incompatible pairs
+
+[JointInputs](Cloning/JointInputs.lean) checks the angle parametrization, the polynomial comparison in the estimate for a single direction, the pointwise and summed scalar inequalities used for the diagonal matrix estimate, the four-line rectangle weights, the final bound from the two costs and the rank-two example's constants. The geometry of the occupied spaces, the choice of eigenbases, the reductions to scalar inequalities and the isometry constructions are in the [paper](../paper/product.pdf).
+
+## Finite shifts and nonattainment
+
+[Shifts](Cloning/Shifts.lean) proves the error and root comparisons, the sine recurrence and its summation implication, the loss estimate for replacing two maps by equal maps and the numerical implications for both witnesses. The linear algebra lemmas give the finite-rank contradiction under the complementary equations, perpendicularity and injectivity assumptions. Further lemmas check the final algebraic contradiction for the space of small norms, the scalar propagation and the quantitative conclusion from the spectral deficit estimate.
+
+The [manuscript](../paper/shifts.pdf) supplies the reduction to a row contraction, the construction on trees, the geometry and polar variation giving the complementary equations, and the analytic estimates on sequences of matrices. The [integer witnesses](../checks/shifts.py), [separate construction](../checks/shifts_cross.py), [direct Bell contractions](../checks/shifts_game.py), [algebra checks](../checks/shifts_lemmas.py) and [finite-tree bracket](../checks/shifts_tree.cpp) run outside Lean. These results concern the restricted four-setting comparison.
