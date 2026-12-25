@@ -8,6 +8,7 @@
 #include <unordered_map>
 #include <string>
 #include <algorithm>
+#include <cstdint>
 using namespace std;
 using I=__int128;
 using L=long long;
