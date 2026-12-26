@@ -1,0 +1,75 @@
+\section{Reproduction and scope}\label{sec:verification}
+
+The supplementary directory \texttt{anc/checks} contains the integer
+calculations. Run \texttt{python3 -IB run.py} there with a C++17
+compiler supporting signed 128-bit integers. The driver builds three
+programs in a temporary directory. It checks list lengths, the
+digests of the sorted representatives, and every exclusion.
+The digests check reproducibility only. The mathematical tests
+act directly on the generated supports.
+
+\begin{enumerate}
+\item \texttt{enumerate.cpp} implements Lemma~\ref{lem:anchor}
+and~\eqref{eq:det} by fraction-free elimination~\cite{bareiss}. A zero leading
+minor indicates dependence in a Gram matrix, so the cardinality
+bound suffices. For a nonzero pivot the update is the difference
+of two products divided by the previous pivot, initially one.
+The program checks divisibility. This is the bordered-minor
+identity, obtained by taking Schur complements in the already
+eliminated principal block.
+\item \texttt{reduce.cpp} computes an integer test vector and
+then a cube representative. It uses back substitution with
+integer truncation on the right-hand side $10^9\mathbf1$.
+It may delete a negative component and solve on a smaller set,
+extending by zeros. Only the final inequalities on the entire
+support authorize an exclusion.
+\item \texttt{rows.py} uses integer row operations and rational
+back substitution. In \texttt{steps.json}, indices are integer
+strings written in decimal. The order for the 29 coefficients
+is the empty set, seven singleton masks, then pairs in
+lexicographic order of the two bit positions, starting with the
+least significant bit. The optional \texttt{-{}-direct} switch
+also checks all the representatives using
+\texttt{anc/audit/direct.py}. It inserts the signed shifts
+$X^f Z^g$ with $\wt(f\cup g)\le2$ instead of~\eqref{eq:cross}.
+In the last support it obtains $(a-4)z_1=0$ by a row-span test
+after adjoining the equations multiplied by $a$.
+\item \texttt{pure.cpp} performs the column construction.
+The independent implementation \texttt{anc/audit/columns.cpp}
+chooses whole columns. It compares column orders only at depth
+four. Before testing transitions it retains $1{,}680$ arrays of
+size 12, none of size 13, $48$ of size 14 and $36$ of size 15.
+No array survives. The triple enumeration is in \texttt{run.py}.
+The separate program \texttt{negative.py} checks the two
+Steane columns on the identity and all 210 errors, checks that
+the second column remains available after the cross equations,
+and rejects damaged data.
+\end{enumerate}
+
+For the integer widths, Gram minors of order $s$ are bounded
+by $100^s$, or $200^s$ for the difference basis in~\eqref{eq:det},
+by the Gram determinant inequality including its mixed-minor
+form. Before division the two-product differences are bounded
+by $2\cdot100^{18}$ or $2\cdot200^{16}$, respectively, both
+within signed 128-bit range. For back substitution the unscaled
+right-hand side of ones is a column of inner products against
+a vector of norm at most one, by the constant component of $B$.
+Scaling and the bound $10^9$ on accepted entries therefore fit
+the same width. In \texttt{pure.cpp} normalized entries exceeding
+$10^9$ cause the test to abandon the current reduction.
+One update has magnitude at most $2\cdot10^{18}$, within signed
+64-bit range. These bounds allow all computations without
+floating-point feasibility tolerances.
+
+The theorem restricts every word, including superpositions of any
+proposed encoding basis. It leaves open whether a complex
+three-plane whose words have larger supports satisfies all the
+tests in~\eqref{eq:kl}.
+
+\section*{Acknowledgments}
+We thank the maintainers of the problem lists~\cite{zoo,commons}.
+The earlier contributions of Qian~\cite{qian} and Zhang and
+Cui~\cite{zc} address Pauli checks shared by a code.
+Section~1 identifies the results used here from previous work.
+OpenAI Codex assisted with the proofs, the searches, the independent
+verification programs, the Lean formalizations and the manuscript.

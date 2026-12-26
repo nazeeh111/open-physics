@@ -670,3 +670,95 @@ example {ι σ : Type*} (S : Finset ι) (T : Finset σ) (w : σ → ℝ)
     (Q733.GateOrbit.orbit_bound T w pos total V iso S rep hr m hm) he hf h
 
 end GateAcceptance
+#check Q733.SparseMass.diagonal_budgets
+#print axioms Q733.SparseMass.diagonal_budgets
+#check Q733.SparseMass.kernel_identity
+#print axioms Q733.SparseMass.kernel_identity
+#check Q733.SparseMass.dual_test
+#print axioms Q733.SparseMass.dual_test
+#check Q733.SparseMass.reciprocal_sum
+#print axioms Q733.SparseMass.reciprocal_sum
+#check Q733.SparseMass.split_square
+#print axioms Q733.SparseMass.split_square
+#check Q733.SparseMass.parity_budget
+#print axioms Q733.SparseMass.parity_budget
+#check Q733.SparseMass.parity_single
+#print axioms Q733.SparseMass.parity_single
+#check Q733.SparseMass.monotone_step
+#print axioms Q733.SparseMass.monotone_step
+#check Q733.SparseMass.four_clique
+#print axioms Q733.SparseMass.four_clique
+#check Q733.SparseDirection.diagonal
+#print axioms Q733.SparseDirection.diagonal
+#check Q733.SparseDirection.identical
+#print axioms Q733.SparseDirection.identical
+#check Q733.SparseDirection.moving_zero
+#print axioms Q733.SparseDirection.moving_zero
+#check Q733.SparseDirection.nonpositive
+#print axioms Q733.SparseDirection.nonpositive
+#check Q733.SparseDirection.combine
+#print axioms Q733.SparseDirection.combine
+#check Q733.SparseDirection.strict_test
+#print axioms Q733.SparseDirection.strict_test
+#check Q733.SparseRatio.eliminate
+#print axioms Q733.SparseRatio.eliminate
+#check Q733.SparseRatio.filter_ratio
+#print axioms Q733.SparseRatio.filter_ratio
+#check Q733.SparseRatio.probability
+#print axioms Q733.SparseRatio.probability
+#check Q733.SparseRatio.obstruction
+#print axioms Q733.SparseRatio.obstruction
+#check Q733.SparseRatio.propagated_zero
+#print axioms Q733.SparseRatio.propagated_zero
+#check Q733.SparseRatio.filtered_zero
+#print axioms Q733.SparseRatio.filtered_zero
+#check Q733.SparseRatio.binary_row
+#print axioms Q733.SparseRatio.binary_row
+#check Q733.SparseRatio.rank_one_scalar
+#print axioms Q733.SparseRatio.rank_one_scalar
+#check Q733.SparsePure.point_limit
+#print axioms Q733.SparsePure.point_limit
+#check Q733.SparsePure.forced_weight
+#print axioms Q733.SparsePure.forced_weight
+#check Q733.SparsePure.disjoint_amplitudes
+#print axioms Q733.SparsePure.disjoint_amplitudes
+#check Q733.SparsePure.middle_row
+#print axioms Q733.SparsePure.middle_row
+#check Q733.SparsePure.middle_sum
+#print axioms Q733.SparsePure.middle_sum
+#check Q733.SparsePure.odd_triple
+#print axioms Q733.SparsePure.odd_triple
+#check Q733.SparsePure.cell_size
+#print axioms Q733.SparsePure.cell_size
+#check Q733.SparsePure.pair_incidence
+#print axioms Q733.SparsePure.pair_incidence
+
+section SupportAcceptance
+open Q733.Binary Matrix
+open scoped Matrix
+
+example (V : Frame 3) (f : Ket → ℝ) (z : ℂ)
+    (h : cut V (Q733.SparseDirection.test f) = z • (1 : Square 3)) :
+    (∑ x, Complex.normSq (V x 0) * f x) =
+      ∑ x, Complex.normSq (V x 1) * f x :=
+  Q733.SparseDirection.identical V 0 1 f z h
+
+example (a x₁ x₂ x₅ x₈ x₉ x₁₀ x₁₁ : ℂ)
+    (h₁ : x₁+x₁₀=0) (h₂ : x₂+x₁₀=0) (h₃ : x₂+x₉=0)
+    (h₄ : x₈+x₉+x₁₀=0) (h₅ : a*x₅+x₈=0)
+    (h₆ : a*x₁₁+x₈=0) (h₇ : x₁+x₅+x₁₁=0)
+    (p q r s t : ℝ) (hu : x₁ ≠ 0)
+    (h₀ : Complex.normSq a * (q*r*s) = t*p^2)
+    (hp : 0 ≤ p) (hq : 0 < q) (hr : 0 < r) (hs : 0 < s)
+    (u : p ≤ r) (v : p ≤ s) (w : t ≤ 2*q) : False :=
+  Q733.SparseRatio.obstruction a x₁ p q r s t
+    (Q733.SparseRatio.eliminate a x₁ x₂ x₅ x₈ x₉ x₁₀ x₁₁ h₁ h₂ h₃ h₄ h₅ h₆ h₇)
+    hu h₀ hp hq hr hs u v w
+
+example (a b x : ℂ) (c u v : Fin 3 → ℂ) (ha : a ≠ 0) (hb : b ≠ 0)
+    (rows : ∀ j, a*u j+b*v j=0)
+    (f : a*x+(∑ j, c j*v j)=0) (g : b*x+(∑ j, c j*u j)=0) :
+    x=0 :=
+  Q733.SparsePure.middle_sum Finset.univ a b x c u v ha hb (fun j _ => rows j) f g
+
+end SupportAcceptance

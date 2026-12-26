@@ -1,0 +1,166 @@
+\section{Pure codes}\label{sec:pure}
+Assume henceforth that the means in~\eqref{eq:kl} vanish.
+Each pair of bits is uniform in a measurement of any unit word.
+Writing $W$ for the Hamming weight of the outcome gives
+$\E W=7/2$ and $\E[W(W-1)]=21/2$. Thus
+\begin{equation}\label{eq:atom}
+                      \E(W-4)^2=2 .
+\end{equation}
+After complementing bits to place a chosen outcome at zero, its
+probability is at most $1/8$. Equality forces every other
+nonzero amplitude to have weight four. We call such an outcome
+saturated.
+
+\begin{proposition}\label{prop:two}
+A single unit word cannot have two saturated outcomes in the same
+product basis.
+\end{proposition}
+\begin{proof}
+Place the two outcomes at $\varnothing$ and a four-set $B$, with
+$A=B^c$. Every other point of $S$ has distance four from both
+and hence has two ones on $A$ and two on $B$. Denote the slices
+of $x$ and of an arbitrary $y\in Y$ at the strings $t$ on $A$
+by $x_t$ and $y_t$. Write $x_{t,p}$ for a further coordinate on $B$.
+We have
+\[
+     x_0=\alpha\ket{\varnothing}+\beta\ket B,\qquad \alpha\beta\ne0.
+\]
+Only even $t$ occur in $x$. On these strings the indicator of
+zero on $A$ equals $(I+\sum_{i\in A}Z_i)/4$. Consequently
+\[
+               \langle x_0,Ey_0\rangle=0
+\]
+for the identity and every single-site operator $E$ on $B$.
+Taking a bit projector and its complement eliminates the two
+endpoints in $y_0$. The two off-diagonal matrix units at each bit
+eliminate all entries of weights one and three.
+
+For a two-set $t\subset A$, a simultaneous transition from $11$
+to $00$ on $t$ gives $\langle x_0,y_t\rangle=0$. Indeed the
+unflipped bit of $A$ must be zero on the bra, by even parity.
+It follows that
+\[
+         \bar\alpha y_{t,\varnothing}+\bar\beta y_{t,B}=0 .
+\]
+For a pair $p\subset B$, define
+\[
+       u=\sum_{|t|=2}\overline{x_{t,B\setminus p}}\,y_{t,\varnothing},
+       \qquad
+       v=\sum_{|t|=2}\overline{x_{t,B\setminus p}}\,y_{t,B}.
+\]
+Thus $\bar\alpha u+\bar\beta v=0$. A transition from $11$ to $00$
+on $p$ and the opposite transition on $B\setminus p$ give,
+respectively,
+\[
+        \bar\alpha y_{0,p}+v=0,\qquad
+        \bar\beta y_{0,p}+u=0.
+\]
+Substitution gives $2\bar\alpha\bar\beta y_{0,p}=0$.
+We have proved $y_0=0$.
+
+Let $N$ count the ones on $A$ for normalized $y$.
+Pairwise uniformity gives $\E[(N-1)(N-3)]=0$. The missing outcome
+$N=0$ forces $N=2$ to be absent as well. Thus $Y$ has odd
+parity on $A$, whereas $x$ has even parity there. Measuring this
+parity reads the logical projection onto $\C x$ on three qubits.
+The sharp measurement theorem of~\cite{necessary} excludes this in
+a pure code.
+\end{proof}
+
+\subsection{One saturated outcome}
+Take the saturated outcome to be zero. Write the remaining support
+as the complements of a family $\mathcal T$ of triples. The outcome
+$00$ at any pair has probability $1/4$, of which $1/8$ comes from
+zero. Thus the triples containing this pair have total probability
+$1/8$. By Proposition~\ref{prop:two} at least two triples are
+needed. Counting incidences gives $3|\mathcal T|\ge42$, or $n\ge15$.
+
+At $n=15$ each pair belongs to exactly two distinct triples. For
+each pair $p$ record the unordered pair of extra points of those
+two triples. In all 120 such families on seven labeled points these
+21 records are distinct. The following short enumeration, included
+in \texttt{run.py}, checks the assertion. Start with all triples
+available and demand two at each pair. Choose a pair with unmet
+demand and take every possible subset of available triples through
+it of exactly the required size. Subtract all resulting incidences.
+Reject a negative demand, and remove from availability every triple
+using a filled pair. At zero demand, check the records. Every
+completion makes a unique choice at the selected pair.
+
+For any recorded $\{i,j\}$ the transition $10$ to $01$ on $i,j$
+has exactly one contributing product of amplitudes. In fact two
+triples related by this exchange share exactly a pair $p$ that
+records $\{i,j\}$. Zero itself contributes nothing to this
+transition. This contradicts purity.
+
+\subsection{No saturated outcome}
+Every pair outcome now needs at least three points of $S$, since
+it has probability $1/4$. Hence $n\ge12$. We finish by a second,
+smaller enumeration for $12\le n\le15$, which uses only necessary
+conditions on $x$.
+
+View the strings as the distinct rows of a binary array with seven
+columns. Complement each column if needed to put its number of
+ones between $6$ and $\lfloor n/2\rfloor$ and then order the columns
+by that count. Build columns from left to right. When appending a
+column, split every multiplicity of identical row prefixes
+between the two child prefixes in all possible ways. This accounts
+for all arrays up to row order. The search keeps the column counts
+nondecreasing. At each split both entries in each cell of a
+previous column must still be able to reach multiplicity three.
+In detail, in a previous bit class of size $s$, if $a$ new ones
+have been assigned and $u$ rows are unprocessed, require
+$s-a\ge3$ and $a+u\ge3$.
+
+To compare arrays, at each depth $j$ form the histogram of the
+first $j$ columns in increasing order of the binary prefix,
+taking the first column as the least significant bit. Concatenate
+the seven histograms in order of increasing depth. Choose an array
+whose concatenated list is lexicographically greatest among the
+allowed permutations of equal-count columns and complements of
+balanced columns. At depth $k$ the program tries swapping the new
+column with one of the same size, possibly itself, and optionally
+complementing the moved new column when balanced. If this increases
+the concatenated list through depth $k$, discard the prefix.
+The same transformation on a full array preserves all the column
+counts. The comparison is already decided in the first $k$
+histograms, independent of subsequent columns. Thus the chosen
+representative survives. Other equivalent arrays may survive too.
+
+At each length from four through seven the total probabilities
+on the distinct row prefixes are strictly positive. They
+annihilate every nonconstant sign of degree one or two.
+Eliminate over the integers and discard a prefix if any nonzero
+row in this span has all coefficients of the same weak sign.
+This argument allows unequal masses, including at full length.
+On reaching seven columns require distinct rows. Two further
+tests use the complex amplitudes.
+\begin{enumerate}
+\item At a single bit, the $1$ to $0$ transition has one term for
+each edge of $S$ parallel to that bit. The terms annihilate $1$
+and each sign on the other six bits. Any three or fewer distinct
+vertices of a binary cube are affinely independent, since a line
+through two vertices contains no third vertex. Hence one, two or
+three nonzero terms are impossible.
+\item For each pair of sites test the transitions $00$ to $11$
+and $01$ to $10$. A single contributing term is impossible.
+Reversing a transition conjugates the sum.
+\end{enumerate}
+
+The counts in \texttt{pure.cpp} are as follows. $N_j$ counts visits
+to length $j$ before the linear test. The next column counts full
+arrays after the linear tests and distinctness, and the last
+counts survivors of both transition tests.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\hline
+$n$ & $N_4$ & $N_5$ & $N_6$ & $N_7$ & Distinct & Survivors\\
+\hline
+12 & 4 & 10 & 21 & 35 & 35 & 0\\
+13 & 13 & 63 & 116 & 230 & 0 & 0\\
+14 & 149 & 1,890 & 1,572 & 896 & 1 & 0\\
+15 & 620 & 15,373 & 12,427 & 4,486 & 3 & 0\\
+\hline
+\end{tabular}
+\end{center}
+This proves the pure assertion of Theorem~\ref{thm:main}.

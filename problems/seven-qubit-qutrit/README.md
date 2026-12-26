@@ -12,6 +12,8 @@
 
 [Transversal groups of a qutrit in seven qubits](orders/orders.pdf) · [LaTeX](orders/orders.tex) · [Source archive with certificates](orders/arxiv/orders.tar.gz) · [Reproduction and independent checks](orders/README.md)
 
+[Support of individual words in a seven-qubit qutrit code](support/support.pdf) · [LaTeX](support/support.tex) · [Source archive with verification programs](support/arxiv/support.tar.gz) · [Reproduction and independent checks](support/README.md)
+
 ## The problem
 
 [QIQCOP op_4765bc6f2ac91d46](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) is [P14](../../RESEARCH_PLAN.md#p14) here. It asks whether an arbitrary error on one unknown qubit can be corrected without assistance on a three-dimensional subspace. The target over the complex numbers is
@@ -34,6 +36,12 @@ $$
 The theorem covers arbitrary complex encoders, including the possibility that the error images start out dependent. The lower bound rules out that dependence. The proof of both bounds uses the imaginary entries of $G$.
 
 The same paper shows that a product of local unitaries acting by a common phase on the code must be scalar on the entire space if the sum of squared low-weight means is at most $3\cdot 10^{-11}$. This holds in particular for a pure code, where all 210 means vanish. The action on the three-dimensional logical space can also be constrained.
+
+## How many nonzero coefficients would one codeword need?
+
+Pick a nonzero logical input and choose any orthonormal basis on each of the seven qubits. In the resulting product basis, the encoded vector must have **at least 11 nonzero entries**. If all 210 Pauli means vanish, it must have **at least 16**. In this pure case at most one outcome can attain probability 1/8 on a normalized word.
+
+The [proof](support/support.pdf) allows arbitrary complex amplitudes and arbitrary support in the two remaining logical directions. The count refers to the 128 entries in a tensor product of local bases. It does not bound the length of a decomposition using arbitrary product vectors.
 
 ## Which products of one-qubit gates could preserve the code?
 
@@ -87,7 +95,7 @@ The implications for a full encoder are conditional on its existence. The one-te
 
 ## Exact tests
 
-Python 3.11 or newer suffices for the proof calculations. The checks use integers and rational arithmetic, with no optimizer or network access. From this directory run
+Use Python 3.11 or newer. The support calculation also needs a C++17 compiler with signed 128-bit integers. The checks use integers and rational arithmetic, with no optimizer or network access. From this directory run
 
 ```sh
 python3 -I -B checks/run.py
@@ -96,12 +104,14 @@ python3 -I -B leakage/checks/run.py
 python3 -I -B extension/checks/run.py
 python3 -I -B axes/checks/run.py
 python3 -I -B orders/checks/run.py
+python3 -I -B support/checks/run.py
+python3 -I -B support/checks/negative.py
 python3 -I -B checks/paper.py --replay
 ```
 
 The last command rebuilds the main paper and also needs pdfLaTeX. It unpacks the source bundle in a temporary directory, checks every member, compiles the paper and runs the proofs from the extracted files. See the [verification instructions](checks/README.md) for individual checks and the [Lean instructions](lean/README.md) for formal coverage.
 
-Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction), [spectra and symmetries](axes/README.md#reproduction) and [transversal groups](orders/README.md#reproduction).
+Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction), [spectra and symmetries](axes/README.md#reproduction), [transversal groups](orders/README.md#reproduction) and [individual codewords](support/README.md#reproduction).
 
 [One missing single-site test](checks/one.txt) and [one missing pair test](checks/two.txt) are explicit $128\times 3$ sign tables. Divide by $\sqrt{128}$. They are negative controls for the full problem. The required failures are `IIIIIIX` and `IXXIIII` respectively. The leftmost letter acts on bit zero of a row number. The [direct checker](checks/candidate.py) also accepts a new matrix in the documented Gaussian-integer format.
 

@@ -22,6 +22,16 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## One word in a local basis
+
+Choose one normalized word and any product of local orthonormal bases. Its support must span the seven-dimensional real cube affinely, because the identity and seven diagonal signs have a positive definite Gram matrix. Applying the same eight operators to two perpendicular companion words gives sixteen independent vectors. This constrains the union of their supports.
+
+For a word with at most ten entries, [quadratic averages on the cube](support/cube.tex) force four strings at mutual distance four. Translating one to zero and permuting the bits gives two possible starting configurations. The [remaining linear tests](support/directions.tex) leave only one support requiring a separate [ratio calculation](support/exception.tex). The changes of scale apply to homogeneous equations only.
+
+In a pure code [two saturated outcomes](support/pure.tex) would let a three-qubit measurement pick out one logical line. The earlier sharp measurement obstruction rules that out. One saturated outcome leads to a covering problem. With none, each of the four cells on each pair must contain at least three strings. The [column checks](support/checks/README.md) allow unequal masses and use different representatives in the two enumerations.
+
+The result applies in every product basis. There is no reduction of general encoders to ones containing a word with ten entries, or fifteen in the pure case.
+
 ## Logical and physical gate orders
 
 A product of one-qubit gates preserving the three-plane has an induced logical unitary. The [earlier order bound](paper/gates.tex) concerns its action on all 128 dimensions. It allowed orders three, four and six. Squaring reduces six to three. The [new calculation](orders/spectra.tex) fixes a proposed gate, chooses local eigenbases, and tests the possible logical multiplicities. Averaging applies to the products of entries of a hypothetical projector. The projector itself need not be symmetric under the averaging group.

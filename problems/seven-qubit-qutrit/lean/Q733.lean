@@ -53,3 +53,7 @@ import Q733.GateMargins
 import Q733.GateWeights
 import Q733.GateAction
 import Q733.GateOrbit
+import Q733.SparseMass
+import Q733.SparseDirection
+import Q733.SparseRatio
+import Q733.SparsePure
