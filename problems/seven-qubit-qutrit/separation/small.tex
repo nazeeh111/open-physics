@@ -1,0 +1,136 @@
+\section{Supports of size at most fifteen}\label{sec:small}
+
+We explain the tests on any given binary set $S$.
+Only the coordinates of $x$ on $S$ are assumed nonzero.
+We successively remove strings from a set $R$ containing the
+supports of \emph{all} vectors in $\YY$.
+
+\subsection{Diagonal tests}
+For a string $s$ let $w_s=(1,s_1,\ldots,s_7)^{\mathsf T}$
+using ordinary integers for the entries. Write
+$r=\rank\{w_s:s\in S\}$ over the reals.
+The Gram matrix of $x$ and the seven vectors obtained by applying
+the one-bit projectors onto $1$ is
+\[
+                   G=\sum_{s\in S}|x_s|^2w_sw_s^{\mathsf T}.
+\]
+Its rank is $r$. By~\eqref{eq:compression}, a unit word $y\in\YY$
+gives the same Gram matrix, and the corresponding lists of vectors
+for orthogonal $y,z\in\YY$ are orthogonal to one another.
+All these vectors are supported on $R$, so
+\begin{equation}\label{eq:rank}
+                            |R|\ge 2r .
+\end{equation}
+We use the actual $r$, including when $G$ is singular.
+We can initialize $R$ with those $t$ for which $w_t$ is in the
+span of the $w_s$ and each pair of bits at $t$ occurs somewhere
+in $S$. The first restriction follows from equality of the ranges
+of the Gram matrices. The second follows by testing the projection
+onto each two-bit outcome.
+
+Let $D(U)$ be the matrix whose rows on a binary set $U$ are the
+constant, the seven bits and the twenty-one products of distinct
+bits. Its row space consists of restrictions of the tested diagonal
+observables.
+\begin{enumerate}
+\item If the row space of $D(R)$ contains the indicator of a
+single point $t$, remove $t$ from $R$. The observable has scalar
+compression on $\YY$ of rank at most one. On a plane this scalar
+must vanish.
+\item If a two-bit outcome occurring in $S$ is absent on $R$,
+there is a contradiction. So too if the row space of $D(S\cup R)$
+contains the indicator of a single $s\in S\setminus R$.
+In both cases the expectation on $x$ is positive and the
+expectation on every unit $y\in\YY$ is zero.
+\end{enumerate}
+
+\subsection{Transitions from a companion}
+Set $A_s=\overline{x_s}$, and write $t=s+f$ for a flip mask
+$f$. Identify masks with subsets of the sites. The cross equations
+for fixed output bits $b$ on $f$ and a monomial on the unflipped
+bits are
+\begin{equation}\label{eq:rows}
+  \sum_{\substack{s\in S,\ s|_f=b\\s+f\in R}}
+                \left(\prod_{j\in J}s_j\right) A_s y_{s+f}=0,
+  \qquad J\cap f=\varnothing,\quad |J|+|f|\le2.
+\end{equation}
+These are matrix units at the flipped positions times one-bit
+projectors. There are $29+98+84=211$ rows including the identity.
+If we temporarily regard $A_sy_t$ as independent unknowns,
+any isolated coordinate in the row space forces $y_t=0$, since
+$A_s\ne0$. This holds for every $y\in\YY$.
+
+The following change of scale can expose further zeros.
+Choose $B\subseteq S$ whose $w_s$ form a basis of the column span.
+There is a nonzero function
+\[
+                \lambda(s)=c_0\prod_{j=1}^7 c_j^{s_j}
+           \qquad\text{with}\quad \lambda(s)=A_s\quad(s\in B).
+\]
+Indeed, choose any complex logarithm for each $A_s$ on $B$,
+interpolate these values by a linear form on $w_s$, and
+exponentiate. In~\eqref{eq:rows} replace $A_s$ by
+$A_s/\lambda(s)$ and $y_t$ by $\lambda(t)y_t$.
+The multiplier $\lambda(t)/\lambda(s)$ is constant on each row,
+since the flipped positions and their orientations are fixed.
+The new first factors equal one throughout $B$.
+Thus for a given $t$ we identify all the variables with $s\in B$
+and retain separate variables for the remaining $s$.
+An isolated variable still forces $y_t=0$.
+This uses only homogeneous zero equations. The diagonal tests
+always use the original amplitudes.
+
+The program tests~\eqref{eq:rank} after deletion and alternates
+the transition and diagonal deletions until no further change
+or a contradiction. It first uses separate variables and then a
+basis selected by taking independent columns in increasing order.
+For one support of size fourteen the program uses another basis.
+With each string interpreted as a binary integer, it is
+\[
+                         \{0,7,25,30,42,45,52,76\}.
+\] The program verifies independence and membership before
+using any such choice. An unsuccessful choice simply leaves a
+larger set $R$.
+
+\subsection{An eight-point exception}\label{sec:eight}
+One set below size sixteen needs another step. Number the bits
+from least to most significant and use decimal strings. Here
+\[
+ \begin{split}
+    S&=\{0,7,25,30,106,109,115,116\},\qquad r=7,\\
+    A&=S+96,\qquad B=A+1,\qquad R=A\sqcup B .
+ \end{split}
+\]
+Addition of masks still denotes exclusive or. For $t\in R$ let
+$M_t$ be the compression to $\YY$ of $\ket{t}\!\bra{t}$ and
+$T_t=M_t-\frac12\tr(M_t)I_{\YY}$.
+By~\eqref{eq:compression} we have $D(R)T=0$ entrywise.
+The matrix $D(R)$ has rank fourteen. A basis for its kernel
+consists of the sign $+1$ on $A$ and $-1$ on $B$, restricted
+to each of the two values of the most significant bit and
+extended by zero on the other half. These rank and sign statements
+are checked directly in the supplementary programs.
+
+The transition with flip mask $10$ and output bits $00$ gives
+\[
+                  \overline{x_0}y_{10}
+                   +\overline{x_{116}}y_{126}=0
+                       \qquad(y\in\YY).
+\]
+Both $10$ and $126$ belong to $A$, in opposite halves.
+Consequently $M_{10}$ and $M_{126}$ are positive scalar
+multiples of one another. If one vanishes, both vanish.
+In that case the kernel description would give $T_t=0$ for all
+$t$, and hence $M_t=0$ by the rank-one bound, impossible.
+Thus every $T_t$ is a positive multiple of $T_{10}$ on $A$
+and a negative multiple on $B$.
+A nonzero positive semidefinite matrix of rank one on a plane
+has range equal to the positive eigenline of its traceless part.
+It follows that $\YY$ has an orthonormal basis $u,v$ supported
+exactly on $A,B$ respectively.
+
+The cross equations from $v$ to $u$ for a flip of the least
+significant bit now have just eight variables
+$\overline{u_t}v_{t+1}$, $t\in A$. The coefficient matrix has
+rank eight, as is checked by integer row operations.
+All eight products must vanish, a contradiction.

@@ -14,6 +14,8 @@
 
 [Support of individual words in a seven-qubit qutrit code](support/support.pdf) · [LaTeX](support/support.tex) · [Source archive with verification programs](support/arxiv/support.tar.gz) · [Reproduction and independent checks](support/README.md)
 
+[Hamming distance in the support of a seven-qubit codeword](separation/separation.pdf) · [LaTeX](separation/separation.tex) · [Source and verification programs](separation/arxiv/separation.tar.gz) · [Reproduction and independent checks](separation/README.md)
+
 ## The problem
 
 [QIQCOP op_4765bc6f2ac91d46](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) is [P14](../../RESEARCH_PLAN.md#p14) here. It asks whether an arbitrary error on one unknown qubit can be corrected without assistance on a three-dimensional subspace. The target over the complex numbers is
@@ -36,6 +38,12 @@ $$
 The theorem covers arbitrary complex encoders, including the possibility that the error images start out dependent. The lower bound rules out that dependence. The proof of both bounds uses the imaginary entries of $G$.
 
 The same paper shows that a product of local unitaries acting by a common phase on the code must be scalar on the entire space if the sum of squared low-weight means is at most $3\cdot 10^{-11}$. This holds in particular for a pure code, where all 210 means vanish. The action on the three-dimensional logical space can also be constrained.
+
+## Could the outcomes of one word correct a classical bit flip?
+
+**No, for a qutrit.** Choose any nonzero encoded word and any product of local orthonormal bases. Two distinct bit strings of positive probability must agree on at least five of the seven sites. Otherwise disjoint single-error balls would force the quantum dimension to be at most two. The Steane code reaches two, even with one word supported on the full sixteen-point Hamming code.
+
+The [proof](separation/separation.pdf) does not impose a common support or a stabilizer structure. It treats singular Gram matrices directly. The last step for the Hamming code allows unequal amplitudes and needs no assumption that the code is pure.
 
 ## How many nonzero coefficients would one codeword need?
 
@@ -95,7 +103,7 @@ The implications for a full encoder are conditional on its existence. The one-te
 
 ## Exact tests
 
-Use Python 3.11 or newer. The support calculation also needs a C++17 compiler with signed 128-bit integers. The checks use integers and rational arithmetic, with no optimizer or network access. From this directory run
+Use Python 3.11 or newer. The two calculations on individual codewords also use C++17 with signed and unsigned 128-bit integers, population counts and trailing zero counts. The checks use integers and rational arithmetic, with no optimizer or network access. From this directory run
 
 ```sh
 python3 -I -B checks/run.py
@@ -106,12 +114,14 @@ python3 -I -B axes/checks/run.py
 python3 -I -B orders/checks/run.py
 python3 -I -B support/checks/run.py
 python3 -I -B support/checks/negative.py
+python3 -I -B separation/checks/run.py
+python3 -I -B separation/checks/verify.py
 python3 -I -B checks/paper.py --replay
 ```
 
 The last command rebuilds the main paper and also needs pdfLaTeX. It unpacks the source bundle in a temporary directory, checks every member, compiles the paper and runs the proofs from the extracted files. See the [verification instructions](checks/README.md) for individual checks and the [Lean instructions](lean/README.md) for formal coverage.
 
-Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction), [spectra and symmetries](axes/README.md#reproduction), [transversal groups](orders/README.md#reproduction) and [individual codewords](support/README.md#reproduction).
+Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction), [spectra and symmetries](axes/README.md#reproduction), [transversal groups](orders/README.md#reproduction), [individual codewords](support/README.md#reproduction) and [classical distance](separation/README.md#reproduction).
 
 [One missing single-site test](checks/one.txt) and [one missing pair test](checks/two.txt) are explicit $128\times 3$ sign tables. Divide by $\sqrt{128}$. They are negative controls for the full problem. The required failures are `IIIIIIX` and `IXXIIII` respectively. The leftmost letter acts on bit zero of a row number. The [direct checker](checks/candidate.py) also accepts a new matrix in the documented Gaussian-integer format.
 

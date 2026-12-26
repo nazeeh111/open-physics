@@ -46,6 +46,10 @@ The [spectral and symmetry paper](axes/axes.pdf) uses the earlier manuscript's [
 
 The [transversal group paper](orders/orders.pdf) uses the earlier [physical order bound](paper/gates.tex), [common-phase classification](paper/symmetry.tex), [support bound](paper/readout.tex) and [pure-code exclusion](axes/axes.pdf). The new argument excludes projective orders three and four when a product preserves the code as a set. Order six is excluded by squaring. The general theorem of [Eastin and Knill](https://arxiv.org/abs/0811.4262) precludes universality under its hypotheses. The order restriction here is specific to the seven-qubit qutrit.
 
+## Classical distance in the support
+
+[Movassagh and Ouyang](https://arxiv.org/abs/2012.01453) study constructions starting from a classical code. [Goyeneche and Życzkowski](https://arxiv.org/abs/1404.3586) relate uniform quantum states to orthogonal arrays. In the [Hamming distance paper](separation/separation.pdf), the classical distance condition is imposed on just one word, with arbitrary nonzero amplitudes on its support. Other words are unrestricted. The argument uses the change of scale from the [support paper](support/directions.tex) and gives the dimension bound directly. The [Steane construction](https://arxiv.org/abs/quant-ph/9601029) attains it.
+
 ## Support of an individual word
 
 The [support paper](support/support.pdf) uses the earlier [axis estimates](axes/geometry.tex), [Gram bound](paper/gram.tex), [weight-four exclusion](paper/parity.tex) and [three-site measurement theorem](paper/readout.tex). It constrains one vector even if its companions are dense. The [orthogonal array construction of Goyeneche and Życzkowski](https://arxiv.org/abs/1404.3586) provides context for two-uniform states. The proof allows unequal probabilities. [Bravyi, Lee, Li and Yoshida](https://arxiv.org/abs/2405.01332) study entanglement via product overlap, a different question from support in a single product basis.

@@ -1,0 +1,122 @@
+\section{Enumeration and verification}\label{sec:enumerate}
+
+Starting with $\{0\}$, append one string in every possible way
+consistent with separation. Retain one representative for each
+orbit under bit flips and site permutations. This reaches every
+orbit by induction. Delete any string from a proposed set,
+send the remaining set to its representative, and apply the same
+map to the deleted string. The resulting extension is one of
+those tested.
+
+For clarity, the program \texttt{layers.cpp} uses the following
+choice of representative. For each ordered closest pair $(a,b)$,
+form the sorted list of ordered distances
+$(d(a,x),d(b,x))$ over the whole set.
+Keep all pairs attaining the least such list. Translate $a$ to
+zero and try every permutation taking $a+b$ to the mask of its
+weight $d$ with the $d$ low bits set. Take the least sorted list
+of strings obtained. This construction depends only on the
+orbit. Each list begins with $0,2^d-1$, since all other weights
+are at least $d$. A larger third entry than the best so far
+permits an early comparison.
+
+\begin{table}[ht]
+\centering
+\caption{Separated supports. The second column counts sets
+containing zero before taking orbits. The four tests are the
+rank bound~\eqref{eq:rank}, a missing cell, an isolated diagonal
+coordinate, and Section~\ref{sec:eight}.}
+\label{tab:count}
+\begin{tabular}{r r r r r r r}
+\hline
+Size & Containing zero & Orbits & Rank & Cell & Diagonal & Extra\\
+\hline
+1&1&1&1&0&0&0\\
+2&99&5&5&0&0&0\\
+3&3,675&8&8&0&0&0\\
+4&65,765&35&35&0&0&0\\
+5&611,100&69&69&0&0&0\\
+6&2,984,625&203&203&0&0&0\\
+7&7,490,595&300&300&0&0&0\\
+8&9,234,285&376&372&0&3&1\\
+9&5,371,650&191&188&2&1&0\\
+10&1,647,450&90&88&2&0&0\\
+11&367,290&27&25&2&0&0\\
+12&78,750&16&15&1&0&0\\
+13&16,380&4&4&0&0&0\\
+14&3,150&3&2&1&0&0\\
+15&450&1&1&0&0&0\\
+16&30&1&\multicolumn{4}{c}{Section~\ref{sec:full}}\\
+\hline
+\end{tabular}
+\end{table}
+
+The column of orbit counts and the last four columns in
+Table~\ref{tab:count} are obtained by running
+\texttt{python3 -IB run.py} in \texttt{anc/checks}.
+Use Python 3.11 or newer and a C++17 compiler with population
+count and trailing zero builtins. The independent count also
+uses unsigned 128-bit integers. The tested compiler was Apple
+Clang 21.
+The elimination in \texttt{rows.py} uses integer row operations
+and rational back substitution. To recognize an isolated
+variable, express each pivot variable in free variables. Its
+coordinate vector lies in the row space precisely when every
+coefficient in that expression vanishes.
+
+Run \texttt{python3 -IB verify.py} from the same directory
+for the independent checks. The archive includes the complete
+list in \texttt{anc/audit/sets.txt}.
+The program \texttt{count.cpp} independently counts all separated
+sets containing zero. Given a current set and its ordered list of
+possible further points, it appends each candidate in turn and
+restricts the remaining list to larger points at distance at
+least three from that candidate. This counts each set once.
+
+To compare with the orbit list, translate each element in turn
+to zero and order the bit columns by increasing column sums,
+trying every order at ties. Minimize first the tuple of column
+sums and then the sorted row list. Require distinct minima for
+different proposed representatives. If a set has $n$ points
+and its minimum is attained $m$ times, the number of sets in
+its orbit containing zero is $n\cdot7!/m$. Indeed, before
+ordering the columns there are $n\cdot7!$ choices of translate
+and permutation, with the same number mapping to each image.
+Every map giving the minimum was retained. Summing the orbit
+sizes gives exactly the direct counts in the second column.
+The program \texttt{signed.py} repeats the exclusions using
+$X^fZ^g$ for $\wt(f\cup g)\le2$, including the identity.
+For each fixed $f$ and fixed sign on the unflipped sites,
+summing over signs on $f$ with the binary character coefficients
+recovers each orientation in~\eqref{eq:rows}. Thus identifying the
+variables after a change of scale is valid for this row span too.
+This program applies the change immediately, so the first reason
+for exclusion can differ. It uses a different pivot order and
+reconstructs the two signs
+in Section~\ref{sec:eight} by solving for free coordinates.
+The additional checks in \texttt{hamming.py} and \texttt{check.py}
+cover the oriented identities, examples with complex phases
+and the following pair of codewords.
+
+\subsection{Sharpness}
+The preceding arguments exclude every possible support for the
+chosen word of a three-plane. To attain dimension two, take the
+two normalized uniform superpositions of $h(u,0)$ and $h(u,1)$
+respectively, each over the eight $u\in\F^3$. These are the
+Steane codewords~\cite{steane}. A flip at one or two sites
+leaves $H$, and every nonconstant sign of degree at most two
+sums to zero on each of the two sets by independence of any
+two distinct nonzero linear forms on $\F^3$. The two supports
+are disjoint. This verifies all 210 compressions, and each
+support separately has minimum distance four. Flipping the three
+bits $1,2,3$ exchanges the two words, proving quantum distance
+exactly three. Their equal superposition has support all of $H$.
+Thus the bound is sharp even for a word of support size sixteen.
+This proves Theorem~\ref{thm:main}.
+
+\section*{Acknowledgments}
+We thank the maintainers of the problem lists~\cite{commons,zoo}.
+The method of changing scale in homogeneous equations is adapted
+from~\cite{support}. OpenAI Codex assisted with the mathematical
+arguments, enumeration, independent checks, Lean formalizations
+and preparation of the manuscript.
