@@ -447,11 +447,11 @@ After fixing Alice, one can eliminate $00$ and $11$ together. We first tried a s
 
 For every length $m$ the corresponding threshold $\alpha_m$ is determined by a finite semidefinite program. At length three the program has a witness in dimension $2192$ for Alice and gives $0.57631533<\alpha_3<0.57631548$. Some finite length gives a bound below $0.575$, since the tests decrease to $\omega_{\rm c}$. We do not know the first such length. The extension of Bob's operators uses cyclic spaces for **all** words at the limit. At finite length the test controls only finitely many marginal equations. No construction of separate finite player systems at the limiting score follows from this argument.
 
-The remaining numerical gap is
+The gap for this earlier signed comparison was
 $$
 0.00007458209985164681 < U-\tau/16 < 0.00007458209985164682,
 $$
-with $U$ from the [signed comparison](checks/interval-signed.json). Proving the first matrix inequality in this file for all decoders would give $\omega_2=\tau/16$. A strategy exceeding the cubic value would instead require another upper comparison or a sequence reaching a proved bound.
+with $U$ from the [signed comparison](checks/interval-signed.json). The [current interval](checks/interval-commuting.json) has gap strictly between $0.00007458209860789825$ and $0.00007458209860789826$. Proving the first matrix inequality in this file for all decoders would give $\omega_2=\tau/16$. A strategy exceeding the cubic value would instead require another upper comparison or a sequence reaching a proved bound.
 
 ## Testing two commutator conditions on spectral data
 
@@ -481,3 +481,11 @@ Its maximum is $d+\sqrt{(1+d)^2+3}>5.28>s$. For example $5.19<s<5.20$ gives $d>4
 ## Finite word length and the remaining gap
 
 The [rounding argument](paper/rounding.pdf) supplies an explicit sufficient length to reach any score strictly above the [new rational endpoint](checks/interval-commuting.json). It first completes two missing matrix algebras, then allows a controlled increase of their commutators at each variation. The bound on the sum of the step sizes uses the change in the inverse square root of the excess. A positive commutator tolerance is essential to this calculation. We have no way to turn the rounded model into a pair of spatially separated channels with comparable score. The length estimate measures the excess over $U$, which may be strictly above the commuting value.
+
+## Why more coefficient sizes do not suffice for the pairwise test
+
+The [spectral approximation](paper/levels.pdf) retains the ranks as free variables. It bounds the error by $2/(k+2)$ for a geometric progression of $k$ permitted positive values. In (5) these are restrictions on the two free vectors of a four-branch quotient. Forming a strategy by adding the inserted vectors need not preserve this restriction on the resulting state's accepted vectors.
+
+The relaxation in Section 5 keeps the Gram matrix of all address blocks of the spectral projections, their common identity, the within-family projection equations and the positive matrices for each ordered pair. The [two-level table](checks/levels/two-level-table.json) passes all 1,156 pair tests and the positivity test for the bordered matrix of order 513. At $s=3256/625$ its normalized residual is greater than $4\cdot 10^{-4}$ for magnitudes $1,1/3$. The same table gives a positive residual whenever the ratio is between $315/1000$ and $340/1000$, by the concave quadratic in Section 6.4. Every prescribed grid with $k\ge1157$ contains such a pair. This forces the relaxed value above $0.5756$, even though the unrestricted value is below $0.57488973830424$. It rules out sufficiency of the listed constraints. There is no physical counterexample here.
+
+We also tried eliminating one list of records after linearizing the endpoint term. The numerical test kept the Gram matrix of the address blocks of the other list acting on an eigenbasis, together with the eigenvalue-weighted basis vectors. Even with the disagreement term the solver reported an excess around $0.053$ in the comparison with $s=\tau-4$. Its feasibility residual was around $10^{-6}$. The exact two-level obstruction above concerns a separate relaxation and requires no numerical feasibility assumption.

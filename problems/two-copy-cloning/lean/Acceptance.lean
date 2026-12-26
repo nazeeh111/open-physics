@@ -1188,3 +1188,148 @@ end MomentAcceptance
 #print axioms Cloning.MomentData.scoreBound
 #print axioms Cloning.MomentData.checkedScore
 #print axioms Cloning.MomentData.simultaneous
+
+/-! Two endpoints, the degree-three witness and the upper residual estimate. -/
+section BellWordAcceptance
+open Cloning.BellWords
+
+example : 1 < Cloning.BellWords.trial (4 * (57631533 / 10^8)) := Cloning.BellWords.lower
+
+example : 1 + 1/240 < Cloning.BellWords.trial (23/10) := Cloning.BellWords.distance
+
+example {ι : Type*} [Fintype ι] (a x : ι → ℝ) (target square : ℝ)
+    (h : target + square = Cloning.BellWords.tracePrice + ∑ i, a i * x i)
+    (hs : 0 ≤ square) (hx : ∀ i, |x i| ≤ 1/8)
+    (hr : ∑ i, |a i| ≤ Cloning.BellWords.residual) : target < 1 :=
+  Cloning.BellWords.upper a x target square h hs hx hr
+
+example {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (P B : E →ₗ[ℝ] E)
+    (pp : ∀ v, P (P v) = P v) (bb : ∀ v, B (B v) = B v)
+    (pbp : ∀ v, P (B (P v)) = (1/16:ℝ) • P v)
+    (bpb : ∀ v, B (P (B v)) = (1/16:ℝ) • B v)
+    {q : ℝ} (hq : 5/4 < q) (v : E) :
+    Cloning.BellWords.shift P B q ((q * Cloning.BellWords.den q)⁻¹ • Cloning.BellWords.numerator P B q v) = v :=
+  (Cloning.BellWords.inverse P B pp bb pbp bpb hq v).1
+
+end BellWordAcceptance
+
+#print axioms Cloning.BellWords.den_pos
+#print axioms Cloning.BellWords.multiply_left
+#print axioms Cloning.BellWords.multiply_right
+#print axioms Cloning.BellWords.inverse
+#print axioms Cloning.BellWords.lower
+#print axioms Cloning.BellWords.distance
+#print axioms Cloning.BellWords.cannot_approximate
+#print axioms Cloning.BellWords.margin
+#print axioms Cloning.BellWords.upper
+#print axioms Cloning.BellWords.dimension
+
+/-! Apply the signed trial comparison to the differentiated data. -/
+section ReturnSlopeAcceptance
+open Cloning.Projection Cloning.ReturnSlope
+
+example {p a b A Q r v : ℝ}
+    (ha : 7/32 ≤ a) (hab : a ≤ b) (hm : a+b = 1/2)
+    (hA : 0 ≤ A) (ht : A ≤ Cloning.Projection.inputLimit)
+    (hq : (23013/10000-p)*A ≤ Q)
+    (hr : r ≤ Cloning.Projection.charge Cloning.Projection.derivativeData a b) (htan : r ≤ Cloning.ReturnSlope.chargeT Cloning.Projection.derivativeData a b)
+    (hv : |v| ≤ 10^40 * Cloning.Projection.charge Cloning.ReturnSlope.costs a b)
+    (hid : p*10^60 + 4*(10^30*Q) ≤
+       Cloning.Projection.derivativeData.d₀*a+Cloning.Projection.derivativeData.d₁*b+r + (p-Cloning.Projection.trialValue)*v) :
+    p/4 < 574889738306/10^12 :=
+  lt_of_le_of_lt
+    (Cloning.ReturnSlope.fromSignedIdentity Cloning.Projection.derivativeData (Or.inl rfl) ha hab hm hA ht hq hr htan hv hid)
+    Cloning.ReturnSlope.margins.1
+
+example : Cloning.ReturnSlope.adjusted Cloning.Projection.finiteData < 57488973831/10^11 :=
+  Cloning.ReturnSlope.margins.2
+
+end ReturnSlopeAcceptance
+
+#print axioms Cloning.ReturnSlope.rate_pos
+#print axioms Cloning.ReturnSlope.rate_limit
+#print axioms Cloning.ReturnSlope.grouped
+#print axioms Cloning.ReturnSlope.tangent
+#print axioms Cloning.ReturnSlope.tangentPrice
+#print axioms Cloning.ReturnSlope.belowTrial
+#print axioms Cloning.ReturnSlope.fromSignedIdentity
+#print axioms Cloning.ReturnSlope.primary
+#print axioms Cloning.ReturnSlope.finite
+#print axioms Cloning.ReturnSlope.margins
+
+/- Checking the numerical consequence and the finite iteration. -/
+section GrowthAcceptance
+
+example : Cloning.Growth.target/4 < 57488973830424/10^14 :=
+  Cloning.Growth.decimal.2.trans (by norm_num)
+
+example : (Cloning.Growth.target + 1/48^2)/4 < 23/40 :=
+  Cloning.Growth.lengths.1
+
+example (P : ℝ → ℝ → Prop) {k r : ℝ}
+    (hr : 0 < r) (hk : 1/r ≤ k)
+    (step : ∀ x z : ℝ, P x z → r ≤ x → z ≤ 224*k →
+       x^2 ≤ 2 ∧ ∃ y w : ℝ, P y w ∧ 0 < y ∧ x^2+x^4/80 ≤ y^2 ∧
+         w ≤ z+(4/3)*x) : ¬ P r 0 :=
+  Cloning.Growth.iteration P hr hk step
+
+end GrowthAcceptance
+
+#print axioms Cloning.Growth.mass
+#print axioms Cloning.Growth.linear
+#print axioms Cloning.Growth.debit
+#print axioms Cloning.Growth.priceBound
+#print axioms Cloning.Growth.value
+#print axioms Cloning.Growth.decimal
+#print axioms Cloning.Growth.prerequisites
+#print axioms Cloning.Growth.lengths
+#print axioms Cloning.Growth.costChecks
+#print axioms Cloning.Growth.piecewise
+#print axioms Cloning.Growth.forcing
+#print axioms Cloning.Growth.gainFirst
+#print axioms Cloning.Growth.gainSecond
+#print axioms Cloning.Growth.rootGain
+#print axioms Cloning.Growth.inverseGain
+#print axioms Cloning.Growth.iteration
+
+/- The grid penalty, one-magnitude comparison and interval test. -/
+section LevelsAcceptance
+
+example {x : ℝ} (hl : 315 ≤ x) (hu : x ≤ 340) :
+    0 < Cloning.Levels.curve x := Cloning.Levels.interval hl hu
+
+example {ι : Type*} [Fintype ι] (a z : ι → ℝ) {N B q : ℝ}
+    (hn : 0 < N)
+    (hid : B-Cloning.Levels.flatPrice*N+q = ∑ i, a i*z i)
+    (hq : 0 ≤ q) (ha : ∑ i, |a i| ≤ Cloning.Levels.error)
+    (hz : ∀ i, |z i| ≤ N/16) : B < Cloning.Levels.flatS*N :=
+  Cloning.Levels.upper a z hn hid hq ha hz
+
+example {r s x y d e g : ℝ} (hr : 0 < r) (ha : 5 ≤ s) (hb : s ≤ 6)
+    (hs : 5 < s-32/(r+3)) (hx : s < x) (hg : 0 ≤ g) (hd : 0 ≤ d)
+    (hv : d ≤ 3/r) (he : |e| ≤ 3*Cloning.Levels.rowPrice s/(2*r))
+    (h : (1+d)*y = x+e+g) : s-32/(r+3) < y :=
+  Cloning.Levels.transfer hr ha hb hs hx hg hd hv he h
+
+end LevelsAcceptance
+
+#print axioms Cloning.Levels.logPrice
+#print axioms Cloning.Levels.variance
+#print axioms Cloning.Levels.roundingBudget
+#print axioms Cloning.Levels.envelope
+#print axioms Cloning.Levels.oneSided
+#print axioms Cloning.Levels.normalized
+#print axioms Cloning.Levels.pathMass
+#print axioms Cloning.Levels.ceiling
+#print axioms Cloning.Levels.missing
+#print axioms Cloning.Levels.boundedPrice
+#print axioms Cloning.Levels.lowering
+#print axioms Cloning.Levels.transfer
+#print axioms Cloning.Levels.scale
+#print axioms Cloning.Levels.charges
+#print axioms Cloning.Levels.upper
+#print axioms Cloning.Levels.residuals
+#print axioms Cloning.Levels.comparisons
+#print axioms Cloning.Levels.interval
+#print axioms Cloning.Levels.mesh
