@@ -14,7 +14,7 @@ E+B^*(sI-M)^{-1}B\ \preceq\ sI.
 
 It must hold for every pair of finite private spaces and every choice of the four relevant mixed response unitaries. This is equivalent to the statement of the upper bound by a Schur complement. A strict violation at one set of gates would yield a strategy above the cubic score by taking a top eigenvector.
 
-The current [upper bound](paper/projection.pdf) leaves less than $0.0000745822$ above the strategy. It pays for using the eigenvector equation at a trial value by bounding its slope. The remaining obstruction is the full operator inequality above. [The product-input result](paper/product.pdf) and the vanishing criteria there exclude some arrays but leave general coupled responses.
+The current [upper bound](paper/rounding.pdf) leaves less than $0.0000745821$ above the strategy. It combines a lower bound on the endpoint mass with the [signed slope estimate](paper/bellwords.pdf#page=11). The remaining obstruction is the full operator inequality above. [The product-input result](paper/product.pdf) and the vanishing criteria there exclude some arrays but leave general coupled responses.
 
 ## An exact obstruction
 
@@ -466,3 +466,18 @@ $$
 project onto the lines of angles $\pi/2+h$ and $r-h$ respectively. The commutator equalities follow by comparing the upper right entries. Direct numerical substitution gives $H\simeq-0.00681648$. The complementary lines have overlap about $0.54618$, above $1/2$. This calculation tests weakened conditions only. It does not realize the address projections.
 
 In a separate numerical test of the four-setting method we added Gram matrices for ordered products with common indices and their adjoints. Averaging the squared norms of the two sides still gave relaxed excesses of about $0.0528$ with two lists and $0.0239$ in the single-list version. These are solver estimates. We did not obtain a bound or a realizable violation from them.
+
+## Replacing the two address terms by a single term
+
+In the rectangular version of the [record comparison](paper/regularity.pdf), try replacing the sum of the left and right squared contractions by twice the left term, still dropping the nonnegative disagreement cost. This would suffice if it held for all data, by applying it also to the transpose. Already one record per side rules it out.
+
+Take $s=\tau-4$, $d=8/(s-1)$ and address vectors $e,f$ with inner product $1/2$. Use the two unit rank-one records $xv^\top,yv^\top$ with the same right vector $v$. In the plane of $e,f$, turn $e$ toward $f$ and $f$ toward $e$ through the same angle $\alpha$ to get $x,y$. With a one-dimensional left private factor, the ratio of the reward to the total record mass in the modified comparison is
+$$
+ 2\cos(\pi/3-2\alpha)+2d\cos^2\alpha
+ =d+(1+d)\cos(2\alpha)+\sqrt3\sin(2\alpha).
+$$
+Its maximum is $d+\sqrt{(1+d)^2+3}>5.28>s$. For example $5.19<s<5.20$ gives $d>40/21$. Thus this replacement loses the target even before optimizing the label sets. The example makes no assertion about the two original contractions.
+
+## Finite word length and the remaining gap
+
+The [rounding argument](paper/rounding.pdf) supplies an explicit sufficient length to reach any score strictly above the [new rational endpoint](checks/interval-commuting.json). It first completes two missing matrix algebras, then allows a controlled increase of their commutators at each variation. The bound on the sum of the step sizes uses the change in the inverse square root of the excess. A positive commutator tolerance is essential to this calculation. We have no way to turn the rounded model into a pair of spatially separated channels with comparable score. The length estimate measures the excess over $U$, which may be strictly above the commuting value.
