@@ -48,3 +48,8 @@ import Q733.AxisSchur
 import Q733.ParityFive
 import Q733.AxisCertificate
 import Q733.AxisInterval
+import Q733.GateGroup
+import Q733.GateMargins
+import Q733.GateWeights
+import Q733.GateAction
+import Q733.GateOrbit

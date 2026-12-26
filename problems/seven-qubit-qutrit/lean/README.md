@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 279 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 319 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -51,6 +51,18 @@ The [paper](../extension/extension.pdf) supplies the eigenbasis choice, compress
 [ParityFive](Q733/ParityFive.lean) proves identities for the complex conditional maps, vanishing of the complement minors under the indicated hypotheses and the weighted separation argument. [AxisCertificate](Q733/AxisCertificate.lean) checks the four aggregate integer comparisons, the weighted inequality, the overlap estimate and the impurity threshold from the norm bounds.
 
 The [paper](../axes/axes.pdf) supplies the operators, axes, eigenspaces, the relation of the moment data to the physical code and the min–max steps. The [integer programs](../axes/checks/README.md) construct and verify the signed coefficient arrays and their norms. There is no end-to-end Lean proof of either theorem.
+
+## Transversal groups
+
+Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean) also combines the finite averaging and norm arguments with the order-four contradiction at the physical dimension.
+
+- [GateAction](Q733/GateAction.lean) lifts scalar compression to the physical projector and computes the trace in a sector. It proves the zero row and two-row Gram implications, and shows that a scalar commutator of logical involutions is one using both its square and its determinant.
+- [GateWeights](Q733/GateWeights.lean) checks the scalar order-three calculations, the minority-pair polynomial, the weights of the two layers and the forced zero-string probability of 1/18 under the stated moment hypotheses.
+- [GateOrbit](Q733/GateOrbit.lean) proves the squared norm bound of 27 for a finite average of distinct entries in the tensor cube of a rank-three physical projector.
+- [GateMargins](Q733/GateMargins.lean) converts the coefficient sums and positivity hypotheses into the three contradictions.
+- [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
+
+The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
 
 ## Balanced cuts
 
