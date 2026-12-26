@@ -48,6 +48,25 @@ The program doubles the relative precision starting at 16 bits. In this example 
 
 The default `--max-gap 256` limits precision and `--nodes 100000` limits additional search nodes. A budget exit with code 2 leaves a checked proof or partial transcript. Reuse the command with `--resume` and a larger budget. A precision change starts a fresh search. During a given stage the frontier can be restored. Root and norm precision, integer sizes, memory, the recursion limit and run time still constrain the implementation. Large internal integers above 2,000 bits use the single-key JSON object `{"$pqsp_hex":"0x…"}` with a canonical signed hexadecimal value. Use `verify.read` to decode them. External coefficient arrays should use integers or rational strings within the parser's digit limit.
 
+## Reuse evaluation points across all two-thread allocations
+
+[The half-product solver](join.py) takes the same rational coefficients as `solve.py`. Start with an even Taylor polynomial for the cosine of four times the signal and square it. Run three cuts, resume from that checkpoint and demand a minimizing allocation.
+
+~~~sh
+mkdir -p example
+python3 -BO -c 'from cases import transform; import json; print(json.dumps(list(map(str,transform("cos",16,2,4)))))' > example/cos16.json
+python3 -BO join.py example/cos16.json example/cos16-proof.json --sample 1024 --steps 3
+python3 -BO join.py example/cos16.json example/cos16-proof.json --resume
+python3 -BO join_check.py example/cos16-proof.json --input example/cos16.json --complete --winner
+~~~
+
+The proof contains a feasible allocation and pairs of real points. At each pair, evaluating the first squared product at one point and its complement at the other yields a lower bound. The producer separates the even and odd indices of the root list and computes their partial products. The [checker](join_check.py) splits the same list into two consecutive halves, recomputes the bounds with unrounded integer numerators and checks the survivors in the opposite order. In the example nine pairs cover the comparison over 6,435 possible partitions up to bin exchange.
+
+- `--steps` counts additional pairs. The default −1 works to completion. The producer saves after each 16 additional pairs and on normal return. Resume checks the external polynomial, proof and incumbent, then rebuilds the surviving sets. A fresh job requires a new filename.
+- `--complete` rejects an unresolved search. Completion permits a relative tolerance of `1 + 2^(-gap)` in squared cost, with `--gap 24` the default. `--winner` additionally requires evidence that the returned allocation actually attains the minimum. The numerical value of the optimum can still be enclosed in an interval. The checker prints rational endpoints. See the [search and resource results](../joins/README.md) for the status of every case.
+- `--sample` sets the size of a random starting pool, with default 256. `--reserves` adds reversible lists and deeper swaps when creating a new job with two threads in either `solve.py` or `join.py`. See the [proposal comparisons](../reserves/README.md). An extra proposal is a possible starting allocation and carries no automatic guarantee of optimality.
+- This method requires at least two root occurrences. Above 30 occurrences both programs require `--large`. The bit sets can take one bit per legal partition in addition to the two lists of partial products and the sorting space. The paper's range-tree complexity for a fixed number of pairs concerns another implementation. Inputs which put the thresholds too close together can require a fresh run with larger `--bits` and `--accuracy`.
+
 ## Get a guaranteed construction without searching for the minimum
 
 ~~~sh

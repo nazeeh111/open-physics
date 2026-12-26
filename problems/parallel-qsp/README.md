@@ -1,8 +1,10 @@
 # Direct factorization costs in parallel quantum signal processing
 
-[Preprint](paper/direct.pdf) · [arXiv source](paper/arxiv/direct.tar.gz) · [LaTeX](paper/direct.tex) · [Optimizer](software/README.md) · [Lean 4](lean/README.md) · [Prior work](PRIOR.md) · [Verification record](AUDIT.md)
+[First paper](paper/direct.pdf) · [Source](paper/arxiv/direct.tar.gz) · [LaTeX](paper/direct.tex) · [Optimizer](software/README.md) · [Lean 4](lean/README.md) · [Prior work](PRIOR.md) · [Verification record](AUDIT.md)
 
-**The worst optimal cost is polynomial at every fixed thread count.** For two threads a constructive bound is $400\lceil D/2\rceil^2$. The best exponent for unrestricted inputs is still open.
+[Near-linear bound](paper/endpoints.pdf) · [LaTeX](paper/endpoints.tex) · [arXiv package](paper/arxiv/endpoints.tar.gz) · [Endpoint examples and search controls](reserves/) · [Half-product optimizer](joins/)
+
+**The worst optimal cost is polynomial at every fixed thread count.** The second paper reduces the two-thread upper bound from quadratic to $O_\varepsilon(D^{1+\varepsilon})$ for each $\varepsilon>0$. A family with four root locations forces $(3.68343057\ldots+o(1))\sqrt D$. For real zeros anywhere on the line it gives a strict power saving below one, even with additional nonreal zeros at distance at least $D^{-\alpha}$ from the interval for some absolute $\alpha>0$. The exact unrestricted power and boundedness of the ratio to $\sqrt D$ remain open.
 
 Let $R$ be real of degree $2D$, nonnegative on the whole real line and of norm one on $[-1,1]$. Let $M=\lceil D/k\rceil$. We minimize the product of $k$ uniform norms subject to
 
@@ -17,7 +19,10 @@ Write $K_k(R)$ for this minimum and $\mathcal K_{D,k}$ for its supremum over inp
 ## What is proved
 
 - **All widths.** Uniformly for $D,k\ge2$, $\log\mathcal K_{D,k}=\Theta(k\log(1+D/k))$. For $2\le k\le D$, the exchange algorithm gives $\mathcal K_{D,k}\le (400M^2)^{k-1}$. A second construction allows prescribed loads. For $k\ge D$, a classical theorem of Borwein gives the exact singleton answer. The cases $D\le1$ and $k=1$ cost one.
-- **Two threads.** The lower bound is $(1+o(1))\sqrt{2D/\omega}$ where $\omega e^\omega=e^{-1}$. It is the sharp equivalent among inputs with at most two distinct root types. For any fixed limit $r\ge2$ on the number of types, the sharp order is $\Theta_r(\sqrt D)$, uniformly even as complex locations coalesce. The constant in this last result can depend on $r$.
+- **Fixed width.** The second paper gives $O_{k,\varepsilon}(D^{k-1+\varepsilon})$ for each fixed $k\ge2$. It gives a polynomial search over indexed Gaussian rational roots for the two-thread bound. Its constants are ineffective and the search is intended as an existence construction.
+- **Root locations.** For roots at distance at least $h\in(0,1]$ from the interval, the separate bound $C_k h^{1-k}$ is independent of degree. Mutual separation is unnecessary. For two threads this gives $O(\sqrt D)$ when $h\ge D^{-1/2}$. A dense subset on the angular interval can give a constant cost even when all other roots are unrestricted.
+- **Two threads.** The sharp equivalent for at most two distinct types is $\sqrt{2D/\omega}$ where $\omega e^\omega=e^{-1}$. Four types give a strictly larger asymptotic coefficient. For any fixed limit $r\ge2$ on the number of types, the sharp order is $\Theta_r(\sqrt D)$, uniformly even as complex locations coalesce. The constant in this last result can depend on $r$.
+- **Root heights and angular spacing.** Write $z_i=\cos(\phi_i+\mathrm i u_i)$ with $0\le\phi_i\le\pi$. There are absolute $\alpha,\kappa>0$ giving $K_2=O(D^{1-\kappa})$ if each root is real or satisfies $|u_i|\le D^{-1+\alpha}$ or $|u_i|\ge D^{-\alpha}$. If **all** heights are at most $D^{-1+\alpha}$ and the ordered angular gaps are at most $D^{-1/2+\alpha}$ then $K_2=O(D^{1/2-\kappa})$. For odd $D$ include the two endpoint gaps. For even $D$ only the gaps within successive pairs matter. The proof does not give useful numerical values of the exponents. For a subset with angular heights and consecutive gaps at most $g\ge1/D$, endpoints included, there is an $O((Dg)^2\log^2(2Dg))$ bound regardless of the other roots.
 - **Optimization.** Deciding whether $K_2=1$ is NP-hard on normalized rational input. At fixed width there is a quasipolynomial approximation scheme for general inputs and a fully polynomial one for the endpoint family. With $q$ distinct types, dense rational input of bit length $b$ admits exact optimization in $2^{2^{O(q)}} b^{O(1)}$ bit operations, using the integer cone theorem cited in Section 8.4. The implementation uses an elementary dynamic program for rational quadratic types.
 - **Basis comparison.** At fixed $k$, the largest ratio of the optimal signed Chebyshev product shot proxy to the direct shot proxy on even inputs is $\Theta_k(D)$, even allowing higher-degree cancellation. Other inputs favor the signed method by a polynomial factor. Neither bound compares all quantum algorithms.
 
@@ -33,6 +38,8 @@ Conjugating individual representatives preserves all real-axis magnitudes. The l
 
 The fast construction exchanges roots to increase the product of within-bin distances. At termination a partial-fraction identity bounds the ratio at distinct peak points, and a zero count controls small distances. This guarantees a feasible split. The [exact optimizer](software/README.md) uses a separate search with independently verified lower and upper bounds. Its worst-case work can be exponential. The checker distinguishes an exact minimizing partition from a relative guarantee and from a partial search.
 
+The [second paper](paper/endpoints.pdf) gives another way to certify optima. Split the list of indices in half and reuse each pair of test points across all assignments. On a degree-44 rational approximation to $1/(1+3x^2)$, nine such pairs certify the exact winner among 352,716 allocations. The older search used 218,103 tree nodes. These are different units of computation. Both searches can take exponential work. Of 34 inputs, 31 have a proved winner at the original tolerance. [Additional certificates](joins/refined.csv) determine minimizing assignments in the other three cases.
+
 ## Where the advantage survives
 
 For a raw input the direct outcome scale is $A=\|R\|_\infty K_k^2$ after normalization. With statistical error 0.01 and confidence 95%, $\lceil73780 A^2\rceil$ independent trials suffice in the stated model. The weighted proxy $W$ multiplies an upper bound on the second moment by mean charge, with charge one plus peak query depth. These measures answer different questions.
@@ -42,9 +49,11 @@ For a raw input the direct outcome scale is $A=\|R\|_\infty K_k^2$ after normali
 | $T_{2m}^2$, two threads | The split by sign can cost exponentially much. The minimum is exactly $3+2\sqrt2$. A signed expansion can be cheaper still. |
 | $((3x-x^3)/2)^4$, two threads | Direct $A=1$ against optimal signed amplitude $11941/8192$ at unrestricted degree. Randomized serial Chebyshev orders beat the direct weighted cost. |
 | $((9x^2-4)/5)^4$, two threads | Direct $W=3$ beats optimized signed words and separately beats every exact finite serial mixture in the relaxed model. A mixture that switches between the two classes can do better than three. |
+| Same quadratic filter with depth at most two | The best finite mixture of two-bin words and serial contractions has $A=1493/1250$ and $W=4.27402114\ldots$ even when serial degree up to four is allowed. |
+| Squared sine with frequency four | A degree-30 approximation uses 91,653 direct trials at depth eight. At trace bias 0.001 the same prescription requires at least 157,270 trials against arbitrary parallel words mixed with odd serial contractions of degree at most eight, with trace control in all dimensions. |
 | Scaled $T_{128}$ filters | Direct $W=129$. Even allowing mixtures of serial responses with parallel signed words and trace bias 0.01 on rank-two states, $W>133$ at width 64 and $W>325$ at width 4,096. These widths require substantial copy resources. |
 
-Theorem 9.2 gives a growing-width separation even for a larger mixture class. It allows a free offset and any width up to $k$ in a parallel atom. Arbitrary direct filters as atoms, adaptive protocols and spectrum-dependent variance optimization fall outside this comparison.
+Theorem 9.2 of the first paper gives a growing-width separation even for a larger mixture class. It allows a free offset and any width up to $k$ in a parallel atom. Arbitrary direct filters as atoms, adaptive protocols and spectrum-dependent variance optimization fall outside this comparison.
 
 ## Reproducing the work
 
@@ -53,6 +62,9 @@ Theorem 9.2 gives a growing-width separation even for a larger mixture class. It
 | [22 benchmark rows](results/costs.csv) · [spectra](results/states.csv) · [exchanges](exchanges/exchange.csv) | Exact direct winners, 1,024 seeded shuffles per row, the Appendix E and cap-respecting decompositions, 88 dictionary optimizations, rational gate lists and 66 ideal-state tests |
 | [Approximation examples](approximations/) · [multiplicities](profiles/) | Five general sweeps, the degree-188 endpoint input and five count-based examples including a 30-thread certificate |
 | [Larger entropy filters](entropy/costs.csv) | Six separately designed powers, degrees 1,152 through 5,760, with spectral promises, continuous error certificates and ideal controlled-walk implementations |
+| [Search comparison](reserves/comparison.csv) · [controls](reserves/controls.csv) · [four-location examples](reserves/edges.csv) | Sixteen development cases, fourteen additional filters, continuous costs, seven exact winners on rounded lower-bound examples through degree 2,048 |
+| [Half-product certificates](joins/search.csv) | Coverage and exact-winner flags for the paired evaluation algorithm, with a separately implemented checker |
+| [Mixed costs](joins/coupled.csv) · [Resource comparisons](joins/resources.csv) · [Circuit checks](joins/gates.csv) | Eighteen further filters and 108 optimization certificates. Direct beats optimized words in the trial bound on 15 filters, and the mixed dictionary on three. All 18 favor the mixed dictionary for the weighted proxy. |
 | [Software guide](software/README.md) · [audit](AUDIT.md) | Reproduction commands, resumption, assumptions, checks against altered data and limitations |
 | [Formal statements](lean/README.md) | The two independent upper bounds, lower bounds, and selected ingredients of the comparisons verified by Lean |
 
@@ -70,14 +82,28 @@ python3 -BOu profile_batch.py
 python3 -BOu entropy_batch.py
 python3 -BO mixed.py
 python3 -BO tables.py
+python3 -BOu reserve_batch.py ../results ../reserves
+python3 -BOu controls.py ../results ../reserves
+python3 -BO quality.py
+python3 -BO lag_limit.py
+python3 -BOu edge_batch.py ../reserves
+python3 -BOu join_batch.py ../joins --controls
+python3 -BOu extended_basis.py ../joins
+python3 -BOu refine.py ../joins
+python3 -BOu coupled.py ../joins
+python3 -BOu gate_batch.py ../joins
+python3 -BO two_mix.py
+python3 -BO sine_gap.py
+python3 -BO assess.py ../joins
+python3 -BO ../checks/lorentz/replay.py
 ~~~
 
 The paper builder extracts and compiles the bundled source. With the original TeX stack, add `--match` to require an identical PDF. See the [formal build instructions](lean/README.md) for the pinned Lean and mathlib versions.
 
-The November 2026 [Muramatsu, Senda and Kawachi report](https://ken.ieice.org/ken/paper/20261105y2a6/eng/) motivated the entropy tests. All four fixed-input entropy rows show a lower direct shot bound than either the original or the optimized signed expansion, yet the optimized weighted comparison reverses the ranking. These are independent inputs. The public record we found did not expose the authors' coefficients or samples.
+The November 2026 [Muramatsu, Senda and Kawachi report](https://ken.ieice.org/ken/paper/20261105y2a6/eng/) motivated the entropy tests. All four fixed-input entropy rows in the first paper show a lower direct shot bound than either the original or the optimized signed expansion, yet the optimized weighted comparison reverses the ranking. These are independent inputs. The public record we found did not expose the authors' coefficients or samples.
 
 All shot counts are sufficient theoretical bounds. Approximation and implementation errors are additional. State preparation, implementing the block encoding, native gates and noise are outside the comparison. No hardware run or device speedup is claimed.
 
 ## Contributions and status
 
-Nazeeh Abdul-Hadi set the research objective, comparison priorities and publication requirements. OpenAI Codex developed mathematical arguments, implementations, formal proofs, experiments and manuscript drafts with fresh-context AI reviews. The repository records these as preprint results pending external review. The source package is prepared for submission. No arXiv submission is implied.
+Nazeeh Abdul-Hadi set the research objective, comparison priorities and publication requirements. OpenAI Codex developed mathematical arguments, implementations, formal proofs, experiments and manuscript drafts with fresh-context AI reviews. The repository records these as preprint results pending external review. Both TeX packages are prepared for submission. No arXiv submission is implied.

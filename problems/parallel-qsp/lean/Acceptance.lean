@@ -13,3 +13,49 @@ import PQSP
 #print axioms PQSP.uniform_lower
 #print axioms PQSP.sum_free_mass
 #print axioms PQSP.serial_notch_lower
+
+#check PQSP.Profile.flatten
+#print axioms PQSP.Profile.flatten
+#print axioms PQSP.Six.obstruction
+#print axioms PQSP.Six.location
+#print axioms PQSP.Six.two_type_bound
+
+open Polynomial PQSP.Six
+-- Check the exact degree, upper and lower quantifiers and the *independent*
+-- evaluation points in the finite comparison.
+example :
+    ∃ a : ℝ, 0 < a ∧ (normalized a).natDegree = 12 ∧
+      (∀ x : ℝ, 0 ≤ (normalized a).eval x) ∧
+      (∀ x : ℝ, |x| ≤ 1 → (normalized a).eval x ≤ 1) ∧
+      (∃ x : ℝ, |x| ≤ 1 ∧ (normalized a).eval x = 1) ∧
+      ∀ F G : ℂ[X], F.natDegree ≤ 3 → G.natDegree ≤ 3 →
+      (∀ x : ℝ, (normalized a).eval x = ‖F.eval (x:ℂ)‖^2 * ‖G.eval (x:ℂ)‖^2) →
+      ∃ x y : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧ 8 < ‖F.eval (x:ℂ)‖ * ‖G.eval (y:ℂ)‖ :=
+  PQSP.Six.obstruction
+
+example (a b : ℂ) :
+    ∃ s t : ℝ, 0 < s ∧ 0 < t ∧
+    ∀ r : ℕ, r ≤ 3 → ∀ V : ℝ,
+      (∀ x : ℝ, |x| ≤ 1 → distance a s x ^ r * distance b t x ^ (6-r) ≤ V) →
+      ∃ p q : ℕ, p ≤ 3 ∧ q ≤ 3 ∧ p+q=r ∧
+        ∀ x y : ℝ, |x| ≤ 1 → |y| ≤ 1 →
+          (distance a s x ^ p * distance b t x ^ (3-p)) *
+          (distance a s y ^ q * distance b t y ^ (3-q)) ≤ 8*V := by
+  obtain ⟨s,hs,ha⟩ := PQSP.Six.location a
+  obtain ⟨t,ht,hb⟩ := PQSP.Six.location b
+  exact ⟨s,t,hs,ht,fun r hr _ sup => two_type_bound ha hb r hr sup⟩
+
+#check PQSP.Clearance.separated_cost
+#print axioms PQSP.Clearance.separated_cost
+
+
+#check PQSP.Profile.radial
+#print axioms PQSP.Profile.radial
+#check PQSP.Join.sample
+#print axioms PQSP.Join.sample
+#check PQSP.Join.coverage
+#print axioms PQSP.Join.coverage
+
+#check PQSP.Joint.lower
+#print axioms PQSP.Joint.lower
+#print axioms PQSP.Joint.expansion

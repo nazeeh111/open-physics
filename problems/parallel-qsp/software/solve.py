@@ -82,6 +82,8 @@ def main():
     p.add_argument("-k", "--threads", type=int, default=2)
     p.add_argument("--nodes", type=int, default=100000, help="additional DFS nodes, -1 for all")
     p.add_argument("--resume", action="store_true", help="verify and continue the existing proof")
+    p.add_argument("--reserves", action="store_true",
+                   help="seed a new two-thread job with reversible lists and deeper swaps")
     p.add_argument("--cover", action="store_true", help="try a near-unit subset cover for full bins")
     p.add_argument("--bits", type=int, default=128)
     p.add_argument("--accuracy", type=int, default=36, help="bits of relative norm accuracy")
@@ -91,6 +93,8 @@ def main():
     args = p.parse_args()
     if args.input.resolve() == args.output.resolve() or args.nodes < -1:
         p.error("specify different files and a node budget >= -1")
+    if args.reserves and (args.threads != 2 or args.resume):
+        p.error("--reserves applies only when creating a new two-thread job")
     poly = read(args.input)
     if args.resume:
         rec, data, report = resume(args.output, poly, args.threads)
@@ -102,6 +106,9 @@ def main():
             p.error("choose a fresh output or use --resume")
         rec, data = create(poly, args.threads, args.bits, args.accuracy,
                            args.gap, args.sample, args.seed)
+    if args.reserves:
+        from reserve import seed_incumbent
+        seed_incumbent(rec, data)
     if args.cover and (data.n < args.threads or data.n % args.threads):
         p.error("--cover requires equal, nonempty, full bins")
     report = advance(rec, data, args.output, None if args.nodes == -1 else args.nodes, args.cover)

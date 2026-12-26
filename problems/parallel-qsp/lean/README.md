@@ -8,7 +8,7 @@ lake build
 lake env lean -DwarningAsError=true Acceptance.lean
 ~~~
 
-The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All seven reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
+The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 17 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
 
 ## Reading the statements
 
@@ -24,6 +24,18 @@ The real polynomial has natural degree $2D$. It is nonnegative at **all** real a
 | `serial_notch_lower` | For every finite exact single-copy expansion of the notch family, even allowing degree twice the charged depth, weighted amplitude exceeds $347/200$. |
 | `sum_free_mass` | The probability bound for a sum-free set of positive differences used in the unlimited-degree signed comparison. |
 
+The second paper adds the following declarations.
+
+| Declaration in `PQSP` | Scope |
+| --- | --- |
+| `Profile.flatten` | The envelope and rounding argument for a real profile with the stated distance and mesh hypotheses. |
+| `Six.obstruction` | A normalized degree-12 polynomial forces cost greater than eight for all admissible complex factorizations. |
+| `Six.location` and `Six.two_type_bound` | At that degree two normalized distance types always admit a split of cost at most eight. The last example in the acceptance file connects the two statements. |
+| `Clearance.separated_cost` | A nonempty even list of diameter at most $L$, mutual distances at least $4r>0$, and an arbitrary test set at distance at least $r$ admits a simultaneous bound $4L/r$ times the whole-product norm. |
+| `Profile.radial` | An envelope with variable error $1+t-L(t)$ and a common orientation at the deepest point. |
+| `Join.sample` and `Join.coverage` | A product bound for independent halves and the lower endpoint and relative guarantee implied by complete coverage, including loose incumbent enclosures. |
+| `Joint.lower` and `Joint.expansion` | A dual inequality over every exact finite mixture in the depth-two model and the matching polynomial expansion. Prices $(1,1)$ give amplitude and $(\sqrt3,\sqrt2)$ give the square root of weighted cost. |
+
 For $D \ge k$ the two uniform statements give the same order in the logarithm. For $D<k$ use $D/2\le k\log(1+D/k)\le D$ and $M=1$. The numerical exponent in the formal uniform upper bound is deliberately loose.
 
 ## Proof map
@@ -34,5 +46,13 @@ For $D \ge k$ the two uniform statements give the same order in the logarithm. F
 - [Family](PQSP/Family.lean), [Multiplicity](PQSP/Multiplicity.lean), [Obstruction](PQSP/Obstruction.lean) and [UniformLower](PQSP/UniformLower.lean) build the obstruction for all legal factorizations. In particular, they do not assume the competitor uses our proposed root grouping.
 - [Moments](PQSP/Moments.lean), [Serial](PQSP/Serial.lean) and [Notch](PQSP/Notch.lean) check the rational odd-moment functional and the lower bound on any finite expansion with a free constant. The finite mixture may use arbitrary real contractions of degree at most twice the query charge.
 - [SumFree](PQSP/SumFree.lean) proves the auxiliary graph inequality.
+
+- [Profile](PQSP/Profile.lean) starts from the analytic distance bound and constructs a Lipschitz approximation with sign choices on a mesh. [Six](PQSP/Six.lean) and [TwoSites](PQSP/TwoSites.lean) prove the strict finite separation.
+- [Clearance](PQSP/Clearance.lean) uses Schwarz's lemma on a complex logarithm, inversion about a pole to include infinity, and the earlier swap inequality. Its list separation assumption is stronger than the hypotheses of the paper's full bound for roots away from the interval.
+
+- [Join](PQSP/Join.lean) proves the implications of the checked inequalities. The formalization assumes the supplied lower samples and continuous enclosures. Enumeration, the search heuristic, the root finder and file parsing are outside that statement.
+- [Joint](PQSP/Joint.lean) uses an evaluation functional on odd parts at five rational points. It allows serial degree up to twice the integer depth. The algebraic identity uses the degree-three atom at depth two in the relaxed model.
+
+The [second paper](../paper/endpoints.pdf) also requires signed selections, limiting profiles, close-pair compression and asymptotic norm estimates. These steps have analytic proofs and remain outside the formalization.
 
 The formal proofs are independent of the benchmark files. They do not certify the bit complexity of the algorithms, the general $k$ exchange constant, the sharp two-type equivalent, the full signed dictionary analysis, the numerical certificates or the circuit and resource model. See the [paper](../paper/direct.pdf) and the [executable checks](../software/README.md) for those arguments.
