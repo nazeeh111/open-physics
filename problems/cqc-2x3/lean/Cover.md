@@ -2,20 +2,29 @@
 
 [Paper](../paper/cover.pdf) · [Analytic and finite verification](../checks/cover/README.md) · [Acceptance file](CoverAcceptance.lean) · [Axiom report](cover-axioms.txt)
 
-**Partial formalization.** The formal conclusion is a theorem about complex matrices of order six, their partial traces and the two actual Born tables. The sign and the two lower bounds are conditional on four regional estimates. Products and the record states are proved to give equality without assuming any of those estimates.
+**Partial formalization.** The formal conclusion is a theorem about complex matrices of order six, their partial traces and the two actual Born tables. The [fair and supporting-plane regions](Sector.md) have unconditional sign and equality theorems at every rank. The [two information estimates](Information.md) and [signed matrix trials](Trials.md) are also proved. [ThreeEstimates](CQC/ThreeEstimates.lean) reduces the unrestricted sign, quantitative bound and equality classification to the small square, cap and rectangle estimates. A complete formal proof of these three estimates is outstanding.
+
+The original four-field interface below remains available for reuse. The supporting-plane field now has a proof. Each proof guide includes its own acceptance checks, transitive axiom audit and credits.
 
 ## Reproduce the build
 
-From this directory, use the pinned Lean 4.19.0 toolchain, Lake manifest and Mathlib dependencies. Build the four entry modules so that the entire dependency tree of this paper is present.
+From this directory, use the pinned Lean 4.19.0 toolchain, Lake manifest and Mathlib dependencies. Build the original reduction and the later entry modules.
 
 ```sh
 lake build CQC.CoverGram CQC.CoverDisk CQC.CoverWeights CQC.CoverReconstruction
+lake build CQC.ThreeEstimates CQC.TrialCap
+for entry in Axis Sector Testing Trial
+do
+  stem=$(printf '%s' "$entry" | tr '[:upper:]' '[:lower:]')
+  lake env lean -DwarningAsError=true "$entry"Acceptance.lean > "$stem"-check.txt || exit 1
+  cmp "$stem"-check.txt "$stem"-axioms.txt || exit 1
+done
 lake env lean -DwarningAsError=true CoverAcceptance.lean > cover-check.txt
 cmp cover-axioms.txt cover-check.txt
 python3 -IB ../checks/cover/verify.py --lean-data
 ```
 
-The last command regenerates the two finite data modules from a fresh extraction of the paper archive. The acceptance file requests the axioms of 270 new theorems across 32 modules and two earlier Gram implications. Dependencies in the report are subsets of `propext`, `Classical.choice` and `Quot.sound`. The cover calculations use `decide +kernel`. There are no admissions, new axioms or native decision procedures.
+The last command regenerates the two finite data modules from a fresh extraction of the paper archive. The original cover acceptance file requests the axioms of 270 theorems across 32 modules and two earlier Gram implications. The four additional acceptance files check a further 39 declarations. Dependencies in the report are subsets of `propext`, `Classical.choice` and `Quot.sound`. The cover calculations use `decide +kernel`. There are no admissions, new axioms or native decision procedures.
 
 ## What the main implication says
 
@@ -34,7 +43,7 @@ Write $x\le z$ for the absolute qubit means, $a^2,b^2$ for the corresponding con
 | `small` | $k=1/4000$ on $0\le x\le z\le 1/5$ from Appendix B. |
 | `cap` | $k=1/500$ for positive means in the open disk with $z\ge1999/2000$ from Appendix C. |
 | `boxes` | $k=1/400000000$ for positive ordered means in the open disk, on each closed rectangle appearing in the verified chains. Sections 4–8 supply these estimates. |
-| `plane` | $k=10^{-14}$ in the ordered open disk above and to the right of any corner satisfying the explicit displaced test `Margin.margin`. Sections 2, 3 and 8.5 supply the supporting-plane argument. |
+| `plane` | $k=10^{-14}$ in the ordered open disk above and to the right of any corner satisfying the explicit displaced test `Margin.margin`. Proved by [Plane.regional](CQC/PlaneRegion.lean) using Sections 2, 3 and 8.5. |
 
 From these inputs, `quantitative_from_regions` proves $G\ge10^{-14}V$ for arbitrary rank. `relative_from_regions` gives Corollary 8.3. The conditions are hypotheses of implications and have no global declarations as axioms. An audit of axiom use does not establish the hypotheses.
 
@@ -52,4 +61,4 @@ From these inputs, `quantitative_from_regions` proves $G\ge10^{-14}V$ for arbitr
 
 [Simultaneous](CQC/CoverSimultaneous.lean) constructs a common eigenbasis of the commuting qutrit matrices. [Scores](CQC/CoverScores.lean) and [Record](CQC/CoverRecord.lean) identify the entropies and both tables, even with coherences within repeated-score spaces. In [Equality](CQC/CoverEquality.lean), `sufficient_equality` proves zero gap for products and either orientation of a record.
 
-[Three](CQC/CoverThree.lean), [Commute](CQC/CoverCommute.lean) and [Anticommutation](CQC/CoverAnticommutation.lean) prove the dimension-three step on page 29. If $C,E$ are real diagonal in their respective unbiased bases, $T$ commutes with both and $T(CE+EC)=0$, then $TC=0$ or $TE=0$. [Reconstruction](CQC/CoverReconstruction.lean) derives the record form from the saturation identities in Section 9. The entropy argument forcing those identities at zero gap on the axes, the regional hypotheses above and the full computational certificates remain outside this formalization.
+[Three](CQC/CoverThree.lean), [Commute](CQC/CoverCommute.lean) and [Anticommutation](CQC/CoverAnticommutation.lean) prove the dimension-three step on page 29. If $C,E$ are real diagonal in their respective unbiased bases, $T$ commutes with both and $T(CE+EC)=0$, then $TC=0$ or $TE=0$. [Reconstruction](CQC/CoverReconstruction.lean) derives the record form from the saturation identities in Section 9. The [axis argument](CQC/AxisConclusion.lean) now supplies the full equality classification whenever a qubit readout is fair. For two biased readouts, strictness away from products follows from the quantitative estimate.

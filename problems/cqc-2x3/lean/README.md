@@ -1,6 +1,6 @@
 # Lean 4 proofs for complementary correlations
 
-The [unrestricted preprint](../paper/cover.pdf) has a [partial formalization](Cover.md) in Lean 4. It treats actual complex density matrices and projective measurement tables. The deduction of the sign, quantitative estimate and relative bound assumes four explicit regional estimates. The analytic proofs of those estimates and the full matrix and interval checks are outside Lean.
+The [unrestricted preprint](../paper/cover.pdf) has a [partial formalization](Cover.md) in Lean 4. It treats actual complex density matrices and projective measurement tables. The [fair and supporting-plane regions](Sector.md) are proved for every rank, including equality. The [binary testing formula and entropy estimates](Information.md) and the [signed matrix trials](Trials.md) use strictly positive inputs for the inverse logarithmic mean. The global deduction in [ThreeEstimates](CQC/ThreeEstimates.lean) requires the small square, cap and rectangle estimates.
 
 The earlier files prove entropy results from spectral and Born data and several scalar estimates used in the [first paper](../paper/complementary.pdf) and [second paper](../paper/exclusion.pdf).
 

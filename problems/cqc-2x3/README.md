@@ -39,7 +39,7 @@ Two estimates for the loss of information under measurement pay for a Jensen dif
 - In the middle, 1,753 closed rectangles and a supporting-plane argument cover the sorted disk. Exact Gram matrix identities and interval bounds certify the inequalities throughout each rectangle. No state or conditional probability is rounded to a nearby grid point.
 - Smoothing with $\rho_A\otimes\mathbf1/3$ keeps the qubit marginal fixed. Entropy and the conditional second moments extend continuously to the boundary. A pure marginal forces a product.
 
-The [verification guide](checks/cover/README.md) separates the mathematical argument, the reproducible finite checks, and independent tests. The [Lean development](lean/Cover.md) verifies deductions from explicit regional estimates. A complete formal proof and external peer review remain outstanding.
+The [verification guide](checks/cover/README.md) separates the mathematical argument, the reproducible finite checks, and independent tests. The [Lean development](lean/Cover.md) proves the inequality and equality classification in the [fair and supporting-plane regions](lean/Sector.md) at every rank. It also proves the [two information estimates](lean/Information.md) and [weighted trial bound](lean/Trials.md). The full sign and classification still depend on the small square, cap and rectangle estimates in Lean. External peer review remains outstanding.
 
 ## Earlier papers and certificates
 
