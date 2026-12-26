@@ -1,0 +1,72 @@
+\section{Verification and scope}
+
+The idea behind the computation is to look for separating linear
+forms on moments, a method closely related to semidefinite
+bounds on quantum codes~\cite{amnh,am}. In the search we removed
+linear dependencies, tested positivity on smaller subspaces and
+used approximate negative eigendirections to select vectors.
+Rounding those vectors changes the inequalities. We therefore
+recovered integer multipliers and expanded every expression anew.
+The signs in the proofs use only the resulting integers.
+
+The ancillary directory \texttt{anc/checks} in the source bundle contains the three
+integer tables as plain JSON files, the order-four screen and the primary
+verification programs. From the extracted directory run
+\begin{center}
+\texttt{python3 -I -B anc/checks/run.py}
+\end{center}
+with Python 3.11 or later. The computation needs no external
+packages. The following details specify the conventions used
+in reconstructing the finite sums.
+\begin{itemize}
+\item In a physical row index the least significant bit is the
+first site. Coefficients one come first. A mask $S$ describes
+its support by the ones in its binary representation.
+The three-copy order-three table instead stores the length of
+an initial segment of at most two sites.
+\item In the two-copy tables the four types are numbered from zero
+in the order of~\eqref{eq:pairforms}. In the order-three cubic
+table the four types in~\eqref{eq:third} have labels
+$\mathtt{o},\mathtt{t},\mathtt{v},\mathtt{r}$ in that order.
+The order-four cubic table uses a bit to indicate conjugation
+of the third amplitude.
+\item For a product of $d$ entries a site carries the two lists
+of $d$ row and column bits. The phase condition retains a site
+only if the two lists have equal weight. Permuting sites within
+each coefficient class corresponds to sorting these site labels.
+Permitted bit flips complement the two lists together.
+For the half turns in the order-four cubic case, take the smaller
+of each label and its complement and retain the parity of the
+number of replacements. This gives exactly the orbits under
+permutations and even numbers of flips. Indeed after matching the
+smaller labels, two strings of choices differ in an even number of
+positions precisely when their parities agree.
+\item The cubic programs group the terms under factor permutations
+and conjugation. The program
+\texttt{anc/audit/expand.cpp} independently constructs classes from the
+images of each new monomial. The driver \texttt{anc/audit/direct.py}
+compares the signed residuals class by class. The supplementary
+documentation describes the data format and the checks of the
+case coverage. The second screening program
+\texttt{anc/audit/charge\_check.py} enumerates all $28$ and $160$
+nonconstant triples with their site counts before reduction at
+orders three and four, respectively. It uses the full list of
+binary strings and rational stationarity equations to check
+both survivor lists.
+\end{itemize}
+
+The exclusions are conditional on the proposed product being a
+symmetry. No step takes a code of unknown symmetry and replaces
+it by a symmetric code. In particular, a three-plane with trivial
+transversal group is consistent with Theorem~\ref{thm:orders}.
+Deciding whether any such code exists still requires an isometry
+meeting all 210 tests or a contradiction for all remaining
+subspaces.
+
+\section*{Acknowledgments}
+We thank the maintainers of the lists~\cite{zoo,commons}.
+The contributions of Qian~\cite{qian} and Zhang and Cui~\cite{zc}
+concern common eigenspaces. The proof uses the prior results identified in
+Section~1. OpenAI Codex assisted in developing the arguments,
+searching for certificates, writing the verification programs
+and formal proofs, and preparing the manuscript.

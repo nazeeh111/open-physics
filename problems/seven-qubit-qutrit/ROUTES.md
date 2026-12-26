@@ -22,6 +22,14 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## Logical and physical gate orders
+
+A product of one-qubit gates preserving the three-plane has an induced logical unitary. The [earlier order bound](paper/gates.tex) concerns its action on all 128 dimensions. It allowed orders three, four and six. Squaring reduces six to three. The [new calculation](orders/spectra.tex) fixes a proposed gate, chooses local eigenbases, and tests the possible logical multiplicities. Averaging applies to the products of entries of a hypothetical projector. The projector itself need not be symmetric under the averaging group.
+
+Independent screening on all physical strings leaves seven order-three and four order-four cases. Nine contradict [two-copy identities](orders/tests.tex). Two require [three-copy tests](orders/cubic.tex). In the order-three case a two-row compression fixes a diagonal entry in the other logical sector. In the order-four case the three logical eigenvalues are distinct, which lets one bound the total squared size of the averaged terms by 27. The [verifier](orders/README.md) uses exact integers for both contradictions.
+
+An involution can still act on the qutrit with two distinct eigenvalues. No step forces any product except the identity to preserve a proposed code.
+
 ## Spectral bounds without a symmetry assumption
 
 The [single-error calculation](axes/geometry.tex) takes a complex extreme eigenvector and rotates its phase until its real and imaginary parts are orthogonal. The real part selects one axis on each qubit. These axes depend on the putative encoder. The [moment inequalities](axes/moments.tex) hold for every choice, so no alignment of the code itself is required. A real-vector calculation alone can miss an eigenvalue of the complex matrix.

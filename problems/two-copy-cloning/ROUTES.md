@@ -384,3 +384,85 @@ When the original tested computational bits commute on each side and Alice has t
 The [bit-flip calculation](paper/angles.pdf) works in arbitrary dimension with commuting original computational bits under either of the two extra conditions there. In the designated case one cannot simply condition on the conjugated bit and every original outcome. On the common block it suffices to add the separate minimum of each of two functions. The mixed potential selects the same endpoint outcome before and after the opposing setting changes. An earlier trial allowed dependence on the XOR alone. It still canceled but had too little freedom to close the numerical test.
 
 Allowing all angles in the same two-by-two splitting left a numerical excess in the mixed budget. Adding quadratic terms in the two residual measurements and requiring a common Gram matrix on the observed labels reduced the excess in a finite test without eliminating it. These searches do not refute the score bound for commuting bits. If the original computational bits themselves fail to commute, even the joint sector labels used in the proof are unavailable.
+
+## Separate trace data in a one-sided bound
+
+In the [four-setting formulation](paper/matching.pdf), let $p_A,p_B$ be the two matched bonuses and $\kappa$ the correlation. With $s=\tau-4$, a sufficient test is
+
+$$
+ \kappa+\frac{8p_A}{s-1}+\Lambda(A,X)-\Lambda(B,X)\le s/2 .
+$$
+
+Averaging with the swapped inequality would cover both bonuses. For $D=X^{1/2}$, the [missing power sum result](paper/moments.pdf) rules out any function of the common Schmidt matrix, dimension and individual traces of words in $D,D^{1/2}A_iD^{1/2}$ up to a fixed degree. The corresponding data agree through any prescribed degree, yet the left side exceeds the target by more than $0.000095$. This is a loss in a sufficient test. The example gives no increase in the game score. Mixed words or a different placement of powers of the Schmidt coefficients may carry more information.
+
+A different test splits the correlation around the averages. In the notation of the paper define $M_i$ by the formula for $A_i$ with $U_i$ replaced by $K$ and define $N_j$ from $B_j$ and $L$ in the same way. Write $\widehat B=HB$ and $\widehat N=HN$, where $H=S/2$. For a real parameter $h$, replacing the cross term between $A-hM$ and $\widehat B-h\widehat N$ by the arithmetic mean of the two squared norms adds
+
+$$
+\frac18\sum_i\left\|D\big(A_i-\widehat B_i-h(M_i-\widehat N_i)\big)D\right\|_F^2.
+$$
+
+With the disagreement penalty omitted this stronger test gave a numerical excess at $h=1/2$ in input dimension four. The underlying unmodified expression was below the target. In another test we split the orthogonal records into signed positive parts and formed Gram matrices of products of their square roots, including products with the matrix units between the factors. Enforcing the common inner products and both sets of label orthogonality constraints removed the first numerical optimizer but left other relaxed points above the target. Neither search gives a physical violation or a certified improved upper bound.
+
+## A fifteen-parameter family of prices for orthogonal records
+
+Use the two orthogonal families of records in [Liuning Peng's Note 7](https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1#file-note07-md) and the signs $c_{ij}$ of the symmetric character table, with $f_j(i)=c_{ij}/2$. Take two arbitrary orthogonal matrices $U,V$ of order $n=4r$ with rows $u_i,v_j$ in $D\otimes\mathbb R^r$, and labels $p_i,q_j$ in the four-element group. Let $a_i=\langle e_{p_i}|u_i$ and $b_j=\langle f_{q_j}|v_j$ be rows, and define $T_{ij}=c_{p_iq_j}\langle u_i,v_j\rangle$. Use $s$ for the root greater than 5 of $s^3-2s^2-17s+2=0$.
+
+Consider the quadratic form
+$$
+ L(X,Y)=sN-4\langle XT,Y\rangle-\frac4{s-1}(\|A\|^2+\|B\|^2)
+            +\frac4{s^2-1}\|A-B\|^2
+$$
+where $X,Y$ are arbitrary $4$ by $n$ matrices with columns $X_i,Y_j$, $N=\|X\|^2+\|Y\|^2$, $A=Xa+Yb$ and
+$$
+ B=\sum_i\langle e_{p_i},X_i\rangle u_i+\sum_j\langle f_{q_j},Y_j\rangle v_j.
+$$
+Reshape this last row as a $4$ by $r$ matrix with address first. Inner products and norms are Euclidean or Hilbert–Schmidt. A physical left private space gives a list of such pairs with the sum of $X^\top X$ block diagonal in $p$, and the sum of $Y^\top Y$ block diagonal in $q$. Indeed take the records $\sum_{p_i=p}X_i u_i^\top$ and likewise on the other side, stacking all private coordinates. These conditions are precisely orthogonality of their left ranges, while the bases give orthogonality of right ranges. Conversely one may choose bases in the right ranges of the records and pad to full bases. Thus the [upper test for orthogonal records](paper/twolabels.pdf#page=4) is equivalent to nonnegativity of the sum of the displayed forms under those constraints in all dimensions.
+
+A sufficient certificate for a fixed pair of bases consists of symmetric matrices $H,K$ zero on the respective diagonal blocks with
+$$
+ L(X,Y)+\operatorname{tr}(H X^\top X+K Y^\top Y)\ge0
+$$
+for every single pair $X,Y$ without constraints. This is also necessary by semidefinite duality on the sum of outer products of vectorized pairs, with total norm squared normalized to 1. A normalized identity is strictly feasible.
+
+We tested a family of 15 coefficients in this dual. Write $\Delta_p$ for deletion of the off-block entries in the $p$ partition. Let $U_0=U,V_0=V$ and let $U_1,V_1$ have rows $e_{p_i}\otimes a_i$ and $f_{q_j}\otimes b_j$. Order the four matrices
+$$
+ T_{hl}[i,j]=c_{p_iq_j}\langle (U_h)_i,(V_l)_j\rangle
+$$
+by $00,10,01,11$. Put $P=\Delta_p(aa^\top), Q=\Delta_q(bb^\top)$. For $H$ take a linear combination of
+$$
+ U_1 U^\top,\quad TQT^\top,\quad P TQT^\top,\quad PTT^\top,\quad aa^\top,\quad
+ T_{\alpha}T_\beta^\top \qquad(\alpha\le\beta)
+$$
+with symmetric parts taken and diagonal blocks removed. For $K$ exchange the two bases and labels and use the same coefficients. This is the family tested here. Other choices, including more general dependence on both bases, remain possible.
+
+The [data](checks/price_family.json) contain ten pairs of bases of order four or eight and sixteen directions. Each orthogonal matrix is a product of Householder reflections in increasing starting coordinate followed by a diagonal sign matrix. Treat the bases as a single direct sum of dimension 72 by putting the private spaces in orthogonal summands, retaining their address order. All fifteen functions restrict to the corresponding functions on each summand. This follows by taking inner products, contractions of the addresses and matrix products separately on the orthogonal summands.
+
+For each direction divide by $N$, giving a constant and fifteen coefficients. The [integer and rational check](checks/price_family.py) bounds every constant from above by using $5.19704249<s<5.1970425$ in the appropriate terms, with exact signs of the cubic. All matrix operations use integers with the displayed factors of two included before division. There is a positive mixture cancelling the fifteen columns. To verify this, form $M$ with the constant column replaced by ones. For an approximation $M_0$ with entries truncated to 24 places, take $J=(M_0^\top)^{-1}$ in exact arithmetic. Then $\|I-J M^\top\|_\infty\le r=16\|J\|_\infty 10^{-24}<1$. Thus the solution of $M^\top w=e_1$ is within $r\|Je_1\|_\infty/(1-r)$ of $Je_1$ in maximum norm. All weights exceed $0.000013265$ and their weighted upper bounds sum to less than $-3/10^7$.
+
+A second implementation uses the opposite order of reflection application on columns and directly solves for integer null weights by fraction-free elimination. It uses monotonicity of $L$ in $s$ from $\|A-B\|^2\le2(\|A\|^2+\|B\|^2)$. It gives the same conclusion. The example rules out this family. Negative individual matrix directions need not combine to give block diagonal sums and do not give a cloning strategy.
+
+## Eliminating the endpoints and testing Pauli words
+
+After fixing Alice, one can eliminate $00$ and $11$ together. We first tried a short expansion in products of Bell projections. Fitting the coefficients to finitely many decoders worked on the first sample. Searching over the decoders after each fit produced new negative directions even with products of length three. A direction in that matrix comparison is not a strategy. The [Pauli word calculation](paper/bellwords.pdf) treats the full spaces of length at most three, allowing all coefficients to depend on the instance. It proves that even this larger choice cannot give a bound as low as $0.575$.
+
+For every length $m$ the corresponding threshold $\alpha_m$ is determined by a finite semidefinite program. At length three the program has a witness in dimension $2192$ for Alice and gives $0.57631533<\alpha_3<0.57631548$. Some finite length gives a bound below $0.575$, since the tests decrease to $\omega_{\rm c}$. We do not know the first such length. The extension of Bob's operators uses cyclic spaces for **all** words at the limit. At finite length the test controls only finitely many marginal equations. No construction of separate finite player systems at the limiting score follows from this argument.
+
+The remaining numerical gap is
+$$
+0.00007458209985164681 < U-\tau/16 < 0.00007458209985164682,
+$$
+with $U$ from the [signed comparison](checks/interval-signed.json). Proving the first matrix inequality in this file for all decoders would give $\omega_2=\tau/16$. A strategy exceeding the cubic value would instead require another upper comparison or a sequence reaching a proved bound.
+
+## Testing two commutator conditions on spectral data
+
+In [Peng's Note 28](https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1#file-note28-md), put $t=2/s$, $\theta=1-t$, $d=8/(s-1)$ with $s=\tau-4$. After separating the readout difference and the sign disagreements the remaining form divided by $s$ is
+$$
+ H=\|t(X-Y)+\theta(U-V)\|_F^2+2\theta\langle U,V\rangle_F .
+$$
+Here is a failed test of the idea that the skew parts could control this expression. Impose $U-U^\top=-(V-V^\top)=-(2/d)[X,Y]$ and take $U=PX,\ V=QY$ with orthogonal projections $P,Q$. Use $a=0.08075151$ and $r=1.2093593$ in radians. Write $W$ for rotation by $r$, $X=\operatorname{diag}(1,a)$ and $Y=W\operatorname{diag}(a,1)W^\top$. For
+$$
+ h=\tfrac12\arcsin\!\left(\frac{4(1-a)\cos r\sin r}{d(1+a)}\right)
+$$
+project onto the lines of angles $\pi/2+h$ and $r-h$ respectively. The commutator equalities follow by comparing the upper right entries. Direct numerical substitution gives $H\simeq-0.00681648$. The complementary lines have overlap about $0.54618$, above $1/2$. This calculation tests weakened conditions only. It does not realize the address projections.
+
+In a separate numerical test of the four-setting method we added Gram matrices for ordered products with common indices and their adjoints. Averaging the squared norms of the two sides still gave relaxed excesses of about $0.0528$ with two lists and $0.0239$ in the single-list version. These are solver estimates. We did not obtain a bound or a realizable violation from them.

@@ -558,3 +558,115 @@ import Q733
 #print axioms Q733.AxisInterval.support_comparison
 #check Q733.AxisInterval.support_threshold
 #print axioms Q733.AxisInterval.support_threshold
+#check Q733.GateGroup.from_six
+#print axioms Q733.GateGroup.from_six
+#check Q733.GateGroup.exponent_two
+#print axioms Q733.GateGroup.exponent_two
+#check Q733.GateGroup.self_inverse
+#print axioms Q733.GateGroup.self_inverse
+#check Q733.GateGroup.abelian
+#print axioms Q733.GateGroup.abelian
+#check Q733.GateGroup.phase_one
+#print axioms Q733.GateGroup.phase_one
+#check Q733.GateGroup.size
+#print axioms Q733.GateGroup.size
+#check Q733.GateGroup.faithful_size
+#print axioms Q733.GateGroup.faithful_size
+#check Q733.GateMargins.pairs
+#print axioms Q733.GateMargins.pairs
+#check Q733.GateMargins.bounded_residual
+#print axioms Q733.GateMargins.bounded_residual
+#check Q733.GateMargins.third
+#print axioms Q733.GateMargins.third
+#check Q733.GateMargins.fourth_bound
+#print axioms Q733.GateMargins.fourth_bound
+#check Q733.GateMargins.fourth_gap
+#print axioms Q733.GateMargins.fourth_gap
+#check Q733.GateMargins.fourth
+#print axioms Q733.GateMargins.fourth
+#check Q733.GateWeights.two_layers
+#print axioms Q733.GateWeights.two_layers
+#check Q733.GateWeights.common_moments
+#print axioms Q733.GateWeights.common_moments
+#check Q733.GateWeights.four_sites
+#print axioms Q733.GateWeights.four_sites
+#check Q733.GateWeights.four_exclusion
+#print axioms Q733.GateWeights.four_exclusion
+#check Q733.GateWeights.five_exclusion
+#print axioms Q733.GateWeights.five_exclusion
+#check Q733.GateWeights.doublet_indicator
+#print axioms Q733.GateWeights.doublet_indicator
+#check Q733.GateWeights.indicator_values
+#print axioms Q733.GateWeights.indicator_values
+#check Q733.GateWeights.layer_masses
+#print axioms Q733.GateWeights.layer_masses
+#check Q733.GateWeights.singleton
+#print axioms Q733.GateWeights.singleton
+#check Q733.GateWeights.layer_quadratic
+#print axioms Q733.GateWeights.layer_quadratic
+#check Q733.GateWeights.trace_gate
+#print axioms Q733.GateWeights.trace_gate
+#check Q733.GateAction.lift
+#print axioms Q733.GateAction.lift
+#check Q733.GateAction.sector
+#print axioms Q733.GateAction.sector
+#check Q733.GateAction.scalar_trace
+#print axioms Q733.GateAction.scalar_trace
+#check Q733.GateAction.main_identity
+#print axioms Q733.GateAction.main_identity
+#check Q733.GateAction.sector_identity
+#print axioms Q733.GateAction.sector_identity
+#check Q733.GateAction.zero_block
+#print axioms Q733.GateAction.zero_block
+#check Q733.GateAction.singleton_row
+#print axioms Q733.GateAction.singleton_row
+#check Q733.GateAction.doublet
+#print axioms Q733.GateAction.doublet
+#check Q733.GateAction.cube_phase
+#print axioms Q733.GateAction.cube_phase
+#check Q733.GateAction.square_phase
+#print axioms Q733.GateAction.square_phase
+#check Q733.GateAction.commutator
+#print axioms Q733.GateAction.commutator
+#check Q733.GateOrbit.projector_mass
+#print axioms Q733.GateOrbit.projector_mass
+#check Q733.GateOrbit.cube_mass
+#print axioms Q733.GateOrbit.cube_mass
+#check Q733.GateOrbit.distinct
+#print axioms Q733.GateOrbit.distinct
+#check Q733.GateOrbit.average
+#print axioms Q733.GateOrbit.average
+#check Q733.GateOrbit.orbit_bound
+#print axioms Q733.GateOrbit.orbit_bound
+
+-- Type checks at the physical dimension and at the finite sum interface.
+section GateAcceptance
+open Q733.Binary Matrix
+open scoped Matrix
+
+example (V : Frame 3) (E : Op) (z : ℂ) (h : cut V E = z • (1 : Square 3)) :
+    (3 : ℂ) • (proj V * E * proj V) = trace (proj V * E) • proj V :=
+  Q733.GateAction.main_identity h
+
+example (B : Square 2) (r : ℂ) (h : Bᴴ * B = r • (1 : Square 2)) :
+    B * Bᴴ = r • (1 : Square 2) :=
+  Q733.GateAction.doublet B h
+
+example (A B : Square 3) (z : ℂ) (ha : A * A = 1) (hb : B * B = 1)
+    (comm : A * B = z • (B * A)) : z = 1 :=
+  Q733.GateAction.commutator A B ha hb comm
+
+example {ι σ : Type*} (S : Finset ι) (T : Finset σ) (w : σ → ℝ)
+    (pos : ∀ x ∈ T, 0 ≤ w x) (total : ∑ x ∈ T, w x = 1)
+    (V : σ → Frame 3) (iso : ∀ x ∈ T, (V x)ᴴ * V x = 1)
+    (rep : ι → Q733.GateOrbit.Entry × Q733.GateOrbit.Entry × Q733.GateOrbit.Entry)
+    (hr : Function.Injective rep) (m e : ι → ℝ)
+    (hm : ∀ i ∈ S, ∑ x ∈ T, w x *
+      (Q733.GateOrbit.cube (Q733.GateOrbit.entryAt (V x)) (rep i)).re = m i)
+    (he : ∑ i ∈ S, (e i)^2 = 2125572036592917380548)
+    (f : ℝ) (hf : 0 ≤ f)
+    (h : 25684811309759 + f = ∑ i ∈ S, e i * m i) : False :=
+  Q733.GateMargins.fourth S m e f
+    (Q733.GateOrbit.orbit_bound T w pos total V iso S rep hr m hm) he hf h
+
+end GateAcceptance
