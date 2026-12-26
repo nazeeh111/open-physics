@@ -1,3 +1,9 @@
+import PQSP.Joint
+import PQSP.Join
+import PQSP.Clearance
+import PQSP.Profile
+import PQSP.Six
+import PQSP.TwoSites
 import PQSP.Quadratic
 import PQSP.General
 import PQSP.SumFree

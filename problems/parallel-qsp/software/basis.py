@@ -143,7 +143,7 @@ def price(word, k, weighted):
     return isqrt((1+makespan(word, k))*WEIGHT**2) if weighted else 1
 
 
-def optimize(poly, k, depth, weighted=False):
+def optimize(poly, k, depth, weighted=False, *, serial_cap=False):
     """Signed revised simplex with exact fraction-free pivots and lexicographic RHS."""
     d = len(poly)//2
     if k < 1 or depth < 0 or not poly:
@@ -158,12 +158,30 @@ def optimize(poly, k, depth, weighted=False):
     m = len(b)
     den = lcm(*(v.denominator for v in b))
     rhs = [int(v*den) for v in b]
-    words = dictionary(d, k, depth)
+    if serial_cap:
+        if k != 2:
+            raise ValueError("serial mixture is defined here for two bins")
+        # Price all longer words on demand, even at small depths.
+        words = [w for j in range(3)
+                 for w in combinations_with_replacement(range(1,depth+1), j)]
+        words.extend((1,)*j for j in range(3,2*depth+1))
+    else:
+        words = dictionary(d, k, depth)
     if not weighted and not any(poly[:-1]) and poly[-1] > 0:
         # Evaluation at x=1 is a dual certificate for a single monomial.
         return {(1,)*d: Q(poly[-1])}, [Q(1)]+[Q(2)]*(m-1)
     cols = [column(w) for w in words]
     cost = [4**len(w)*price(w, k, weighted) for w in words]
+    divisors = [4**len(w) for w in words]
+    if serial_cap:
+        # A negative singleton (-r,) names the serial T_r response.
+        # The nonnegative Laurent coordinates of T_(2j+1)(x)/x alternate.
+        for r in range(1, depth+1, 2):
+            words.append((-r,))
+            j = r//2
+            cols.append([(i, (-1)**(j-i)) for i in range(j+1)])
+            divisors.append(1)
+            cost.append(isqrt((1+r)*WEIGHT**2) if weighted else 1)
     # Triangular starting basis, diagonal ones in unscaled Laurent coordinates.
     base = []
     for i in range(m):
@@ -192,12 +210,12 @@ def optimize(poly, k, depth, weighted=False):
                 enter, numer, denom = j, abs(dot), det*c
                 direction = 1 if dot > 0 else -1
         if enter is None:
-            support = {words[j]: Q(val0[i]*4**len(words[j]), den*det)
+            support = {words[j]: Q(val0[i]*divisors[j], den*det)
                        for i, j in enumerate(base) if val0[i]}
             dual = [Q(a, det) for a in y]
-            if k*depth > 20:
+            if k*depth > 20 or serial_cap:
                 # A signed endpoint functional can sometimes certify all degrees.
-                if not weighted:
+                if not weighted and not serial_cap:
                     norm = sum(map(abs, support.values()))
                     at_one, at_zero = sum(poly), poly[0]
                     if abs(at_zero)+abs(at_one-at_zero) == norm:
@@ -211,6 +229,7 @@ def optimize(poly, k, depth, weighted=False):
                             raise ArithmeticError("inconsistent pricing")
                         words.append(word)
                         cols.append(column(word))
+                        divisors.append(4**len(word))
                         cost.append(4**len(word)*price(word, k, weighted))
                     continue
             return support, dual
