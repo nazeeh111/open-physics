@@ -22,6 +22,14 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## Classical distance in one support
+
+Disjoint balls around even one word's possible outcomes give a separate [sharp dimension bound](separation/separation.pdf). Their common radius is one, so at most sixteen centers fit. At smaller sizes the [linear tests](separation/small.tex) use the actual dimension of the span of the word and its seven one-bit projections. The argument simultaneously covers words whose Gram matrix is singular. The [programs](separation/checks/README.md) use bit translations and site permutations just to label supports.
+
+At [sixteen centers](separation/hamming.tex) the balls partition the cube. The cross equations express every companion on each translated Hamming code as a sign times the reciprocal conjugate of the chosen word, multiplied by a function of at most one bit. Two-bit transitions compare products on complementary slices. Logarithms of the magnitudes then give a one-body observable whose means on the chosen word and any companion have opposite signs. Equality forces balance. This puts the plane of companions in the span of fifteen orthonormal images of a single unit vector, violating Bessel's inequality.
+
+An arbitrary three-plane need not contain a vector supported on a binary code of minimum distance three. The unresolved case permits classical bit errors on different outcomes to produce the same string.
+
 ## One word in a local basis
 
 Choose one normalized word and any product of local orthonormal bases. Its support must span the seven-dimensional real cube affinely, because the identity and seven diagonal signs have a positive definite Gram matrix. Applying the same eight operators to two perpendicular companion words gives sixteen independent vectors. This constrains the union of their supports.

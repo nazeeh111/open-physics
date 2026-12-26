@@ -762,3 +762,61 @@ example (a b x : ℂ) (c u v : Fin 3 → ℂ) (ha : a ≠ 0) (hb : b ≠ 0)
   Q733.SparsePure.middle_sum Finset.univ a b x c u v ha hb (fun j _ => rows j) f g
 
 end SupportAcceptance
+#check Q733.HammingSplit.split_row
+#print axioms Q733.HammingSplit.split_row
+#check Q733.HammingSplit.nontrivial_pair
+#print axioms Q733.HammingSplit.nontrivial_pair
+#check Q733.HammingSplit.paired
+#print axioms Q733.HammingSplit.paired
+#check Q733.HammingSplit.opposite_ratios
+#print axioms Q733.HammingSplit.opposite_ratios
+#check Q733.HammingBias.product_log
+#print axioms Q733.HammingBias.product_log
+#check Q733.HammingBias.both_slices
+#print axioms Q733.HammingBias.both_slices
+#check Q733.HammingBias.flipped
+#print axioms Q733.HammingBias.flipped
+#check Q733.HammingBias.pair_positive
+#print axioms Q733.HammingBias.pair_positive
+#check Q733.HammingBias.pair_nonnegative
+#print axioms Q733.HammingBias.pair_nonnegative
+#check Q733.HammingBias.opposite
+#print axioms Q733.HammingBias.opposite
+#check Q733.HammingBias.balance
+#print axioms Q733.HammingBias.balance
+#check Q733.HammingRank.two_lists
+#print axioms Q733.HammingRank.two_lists
+#check Q733.HammingRank.intersection_zero
+#print axioms Q733.HammingRank.intersection_zero
+#check Q733.HammingRank.rank_one
+#print axioms Q733.HammingRank.rank_one
+#check Q733.HammingRank.proportional
+#print axioms Q733.HammingRank.proportional
+#check Q733.HammingRank.kill_product
+#print axioms Q733.HammingRank.kill_product
+#check Q733.HammingBessel.expansion
+#print axioms Q733.HammingBessel.expansion
+#check Q733.HammingBessel.orbit_sum
+#print axioms Q733.HammingBessel.orbit_sum
+#check Q733.HammingBessel.obstruction
+#print axioms Q733.HammingBessel.obstruction
+
+section HammingAcceptance
+open scoped Matrix ComplexOrder
+
+example (r : ℕ) (X : Matrix (Fin 128) (Fin 8) ℂ)
+    (Y Z : Matrix (Fin r) (Fin 8) ℂ)
+    (hy : Yᴴ * Y = Xᴴ * X) (hz : Zᴴ * Z = Xᴴ * X) (h : Yᴴ * Z = 0) :
+    2 * X.rank ≤ r := by
+  simpa only [Fintype.card_fin] using Q733.HammingRank.two_lists X Y Z hy hz h
+
+example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (T : Fin 15 → E → E) (ψ : E) (v : Fin 2 → E)
+    (herm : ∀ i a b, @inner ℂ _ _ (T i a) b = @inner ℂ _ _ a (T i b))
+    (hp : ‖ψ‖ = 1) (unit : ∀ j, ‖v j‖ = 1)
+    (orth : Orthonormal ℂ (fun i => T i ψ))
+    (both : Orthonormal ℂ (fun z : Fin 2 × Fin 15 => T z.2 (v z.1)))
+    (mem : ∀ j, ∃ a : Fin 15 → ℂ, v j = ∑ i, a i • T i ψ) : False :=
+  Q733.HammingBessel.obstruction T ψ v herm hp unit orth both mem
+
+end HammingAcceptance

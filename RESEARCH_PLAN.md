@@ -468,6 +468,8 @@ The [transversal group paper](problems/seven-qubit-qutrit/orders/orders.pdf) tre
 
 The [paper on individual codewords](problems/seven-qubit-qutrit/support/support.pdf) shows that every nonzero word would have at least 11 nonzero entries in every product of local orthonormal bases. The bound rises to 16 when the 210 Pauli means vanish. The proof allows arbitrary complex amplitudes. It leaves open whether a code with more widely supported words exists. [Source archive](problems/seven-qubit-qutrit/support/arxiv/support.tar.gz) · [Independent checks](problems/seven-qubit-qutrit/support/README.md)
 
+The [Hamming distance paper](problems/seven-qubit-qutrit/separation/separation.pdf) gives a sharp bound of two protected dimensions if even one nonzero word has support of classical minimum distance at least three in some product of local orthonormal bases. The result allows arbitrary complex amplitudes and singular Gram matrices. The support hypothesis has not been established for an arbitrary code. [Source archive](problems/seven-qubit-qutrit/separation/arxiv/separation.tar.gz) · [Independent checks](problems/seven-qubit-qutrit/separation/README.md)
+
 **Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
 
 <a id="p15"></a>
