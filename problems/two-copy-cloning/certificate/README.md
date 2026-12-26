@@ -1,5 +1,26 @@
 # Replaying the unrestricted bounds
 
+## Signed estimate below the trial score
+
+[Section 6](../paper/bellwords.pdf#page=11) gives $\omega_2\le\omega_{\rm c}<0.574889738306$. It uses the same two tables as the shifted squares, with a new estimate for the signed term. The second calculation using only finite rotations gives $\omega_{\rm c}<0.57488973831$. These comparisons allow equality at the individual rational endpoints.
+
+Run from the parent problem directory after the [two expansions](expanded/README.md). The transcripts are needed to check the data against the expansions. Without them the first command checks the calculation from the printed totals. The last test checks the order and sign of both insertions on the cubic strategy.
+
+```sh
+python3 -IB checks/signed_trial.py --logs primary.log finite.log --json \
+  --threshold 0.5748 \
+  --threshold 0.57485 \
+  --threshold 0.5748897383 \
+  --threshold 0.574889738306 \
+  --threshold 0.57488973831 \
+  --threshold 0.57488973839999999999 \
+  --threshold 0.5748897384 \
+  --threshold 0.575 > signed.json
+cmp checks/interval-signed.json signed.json
+python3 -IB checks/test_signed_trial.py
+python3 -IB checks/trial_moments.py
+```
+
 ## Shifted Gram squares
 
 The [paper](../paper/projection.pdf) proves $\omega_2<0.5748897384$ for the unrestricted supremum. The [reproduction guide](expanded/README.md) gives two expansions, the two rotation calculations, the tests of the input data and the comparison of their output tables. Both expansions use 640,017 coefficient labels. The endpoint is strict because the residual at the trial parameter is negative and the estimated slope is below one.
@@ -99,7 +120,7 @@ a3732160d3f8fa6017499caba5b90ab5c046cc9108e8339e4396de67d8b83343  variational.js
 
 ## Replay the interval receipt
 
-Run from the parent problem directory. The [current record](../checks/interval-projected.json) uses the shifted squares. The calculation verifies the cubic strategy and the strict bound from the integer factors. It can take hours. To skip only the expansion add `--from-ledger`. This changes the status field.
+Run from the parent problem directory. The [earlier trial record](../checks/interval-projected.json) uses the shifted squares. The calculation verifies the cubic strategy and the strict bound from the integer factors. It can take hours. To skip only the expansion add `--from-ledger`. This changes the status field.
 
 ```sh
 python3 -IB checks/test_projected_interval.py

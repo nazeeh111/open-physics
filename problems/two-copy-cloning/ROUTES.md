@@ -440,3 +440,29 @@ The [data](checks/price_family.json) contain ten pairs of bases of order four or
 For each direction divide by $N$, giving a constant and fifteen coefficients. The [integer and rational check](checks/price_family.py) bounds every constant from above by using $5.19704249<s<5.1970425$ in the appropriate terms, with exact signs of the cubic. All matrix operations use integers with the displayed factors of two included before division. There is a positive mixture cancelling the fifteen columns. To verify this, form $M$ with the constant column replaced by ones. For an approximation $M_0$ with entries truncated to 24 places, take $J=(M_0^\top)^{-1}$ in exact arithmetic. Then $\|I-J M^\top\|_\infty\le r=16\|J\|_\infty 10^{-24}<1$. Thus the solution of $M^\top w=e_1$ is within $r\|Je_1\|_\infty/(1-r)$ of $Je_1$ in maximum norm. All weights exceed $0.000013265$ and their weighted upper bounds sum to less than $-3/10^7$.
 
 A second implementation uses the opposite order of reflection application on columns and directly solves for integer null weights by fraction-free elimination. It uses monotonicity of $L$ in $s$ from $\|A-B\|^2\le2(\|A\|^2+\|B\|^2)$. It gives the same conclusion. The example rules out this family. Negative individual matrix directions need not combine to give block diagonal sums and do not give a cloning strategy.
+
+## Eliminating the endpoints and testing Pauli words
+
+After fixing Alice, one can eliminate $00$ and $11$ together. We first tried a short expansion in products of Bell projections. Fitting the coefficients to finitely many decoders worked on the first sample. Searching over the decoders after each fit produced new negative directions even with products of length three. A direction in that matrix comparison is not a strategy. The [Pauli word calculation](paper/bellwords.pdf) treats the full spaces of length at most three, allowing all coefficients to depend on the instance. It proves that even this larger choice cannot give a bound as low as $0.575$.
+
+For every length $m$ the corresponding threshold $\alpha_m$ is determined by a finite semidefinite program. At length three the program has a witness in dimension $2192$ for Alice and gives $0.57631533<\alpha_3<0.57631548$. Some finite length gives a bound below $0.575$, since the tests decrease to $\omega_{\rm c}$. We do not know the first such length. The extension of Bob's operators uses cyclic spaces for **all** words at the limit. At finite length the test controls only finitely many marginal equations. No construction of separate finite player systems at the limiting score follows from this argument.
+
+The remaining numerical gap is
+$$
+0.00007458209985164681 < U-\tau/16 < 0.00007458209985164682,
+$$
+with $U$ from the [signed comparison](checks/interval-signed.json). Proving the first matrix inequality in this file for all decoders would give $\omega_2=\tau/16$. A strategy exceeding the cubic value would instead require another upper comparison or a sequence reaching a proved bound.
+
+## Testing two commutator conditions on spectral data
+
+In [Peng's Note 28](https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1#file-note28-md), put $t=2/s$, $\theta=1-t$, $d=8/(s-1)$ with $s=\tau-4$. After separating the readout difference and the sign disagreements the remaining form divided by $s$ is
+$$
+ H=\|t(X-Y)+\theta(U-V)\|_F^2+2\theta\langle U,V\rangle_F .
+$$
+Here is a failed test of the idea that the skew parts could control this expression. Impose $U-U^\top=-(V-V^\top)=-(2/d)[X,Y]$ and take $U=PX,\ V=QY$ with orthogonal projections $P,Q$. Use $a=0.08075151$ and $r=1.2093593$ in radians. Write $W$ for rotation by $r$, $X=\operatorname{diag}(1,a)$ and $Y=W\operatorname{diag}(a,1)W^\top$. For
+$$
+ h=\tfrac12\arcsin\!\left(\frac{4(1-a)\cos r\sin r}{d(1+a)}\right)
+$$
+project onto the lines of angles $\pi/2+h$ and $r-h$ respectively. The commutator equalities follow by comparing the upper right entries. Direct numerical substitution gives $H\simeq-0.00681648$. The complementary lines have overlap about $0.54618$, above $1/2$. This calculation tests weakened conditions only. It does not realize the address projections.
+
+In a separate numerical test of the four-setting method we added Gram matrices for ordered products with common indices and their adjoints. Averaging the squared norms of the two sides still gave relaxed excesses of about $0.0528$ with two lists and $0.0239$ in the single-list version. These are solver estimates. We did not obtain a bound or a realizable violation from them.
