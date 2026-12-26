@@ -1,0 +1,1055 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.34in,vmargin=1.2in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Pauli words at the two mixed questions in quantum cloning}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\ox}{\otimes}
+\newcommand{\al}{\alpha}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\ww}{\mathcal W}
+\newcommand{\pa}{\mathcal A}
+\newcommand{\mc}{\mathcal K}
+\title[Pauli words at the mixed questions]{Pauli words at the two mixed questions\\ in quantum cloning}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Quantum cloning game, semidefinite programming, free product,
+Pauli matrices, positive kernels}
+\begin{document}
+\begin{abstract}
+We study the two matrix multipliers that remain after fixing one
+player in the two-copy cloning game and eliminating both endpoint
+questions. We restrict the multipliers to words of length at most
+$m$ in the fixed player's output Pauli matrices. At every length
+we give a finite semidefinite program for the best bound in this
+class, allowing coefficients to be chosen separately for every
+instance. A realization by finite matrices gives the converse.
+At length three the best bound lies strictly between
+$0.57631533$ and $0.57631548$. For one choice of decoders in
+dimension $2192$, at least one multiplier in every feasible pair
+at score $0.575$ has operator-norm distance greater than $1/240$
+from its degree-three space.
+We give integer certificates for both comparisons.
+The bounds decrease to the commuting-operator value.
+A signed estimate using an earlier certificate bounds this limit
+strictly below $0.574889738306$. The exact finite-dimensional
+game value remains open.
+\end{abstract}
+\maketitle
+
+\section{The comparison and its cost}
+
+The referee holds two qubits $R=R_1R_2$ of a state shared with
+Alice and Bob. The players have arbitrary finite systems. Both
+receive the same uniform two-bit string, independent of the state.
+They apply local channels without communication and each returns
+two qubits. In position $j$ the referee pairs $R_j$ with Alice's
+output if the bit is zero and Bob's otherwise. Both pairs must pass
+the projection onto $(|00\rangle+|11\rangle)/\sqrt2$.
+Let $\omega_2$ be the supremum of the probability of this event.
+The two positions may be processed jointly. There is no condition
+on the referee marginal.
+
+This problem comes from~\cite{CES,NF}. Naig and Fenner proved
+\[
+  (5+\sqrt{17})/16\le\omega_2\le (11+\sqrt{65})/32 .
+\]
+For the largest root $\tau$ of $z^3-14z^2+47z-26=0$, the known
+interval used here is
+\begin{equation}\label{eq:known}
+  0.57481515620 < \tau/16\le\omega_2<0.5748897384 .
+\end{equation}
+The lower bound is due to Xiang and Patel~\cite{Xiang,Patel}.
+Peng~\cite{Binary} credits skippyssk with an earlier three-cycle
+strategy. The strict upper bound is from~\cite{Proj}.
+In Section~\ref{sec:limitcost} we give a small refinement
+using the same two coefficient lists, and apply it to the
+commuting-operator value as well.
+
+\subsection{Removing the endpoints}
+We use the fixed-player method attributed to npnelson
+in~\cite{Bell,Fixed} and the two-endpoint dual of
+Peng~\cite{Two}. We describe the comparison on the original qubits
+to specify which matrix entries count toward the degree.
+
+Adjoining unused registers and extending isometries to unitaries
+lets us use a common input space for each player and a unitary
+decoder at each question. Only the tested outputs matter. Fix
+Alice's decoders on $A$, with $\dim A$ a multiple of four.
+Write $P$ for the projection on $RA$ for question $00$.
+For the two mixed questions $01,10$, indexed by $x=1,2$
+respectively, let $P_x$ be Alice's single test with $R_x$. It
+acts trivially on $R_{3-x}$.
+On $R$ and a four-dimensional register of Bob let $B$ be the
+endpoint test at $11$. Bob's last decoder is absorbed in his input
+coordinates. All operators extend by identities on omitted
+factors, including any spectator Bob uses.
+
+For $q>5/4$ define
+\[
+ G_q=(qI-P-B)^{-1},\qquad D(q)=(q-1)^2-1/16.
+\]
+In endpoint coordinates the two Bell insertions mapping the
+unused four-dimensional input into the winning spaces have product
+of one adjoint with the other equal to $I/4$, identifying the
+two unused registers. This follows by contracting
+$\tfrac12\sum_i|i,i\rangle$ in the common referee coordinate.
+Thus $PBP=P/16$, $BPB=B/16$, and the Gram matrix of the
+two insertions has norm $5/4$. Direct multiplication gives
+\begin{equation}\label{eq:inverse}
+ qG_q=I+\frac{(q-1)(P+B)+PB+BP}{D(q)} .
+\end{equation}
+
+For $u_x\in\Ran P_x$ write
+\[
+ S=u_1+u_2,\quad n=\norm{u_1}^2+\norm{u_2}^2,\qquad
+ L_q=\ip S{G_q S}.
+\]
+A \emph{multiplier} $Y_x$ is Hermitian on $RA$, has zero partial
+trace over $R_{3-x}$, and is used only through its compression by
+$P_x$. Consider the comparison
+\begin{equation}\label{eq:comp}
+ L_q\ \le\ n+\sum_{x=1}^2 \ip{u_x}{Y_x u_x}
+ \qquad\text{for all }u_x\in\Ran P_x .
+\end{equation}
+One can fix Bob's dimension to four when testing this inequality.
+Adding spectators tensors the entire inequality by an identity.
+
+\subsection{What is restricted}
+Use the Pauli matrices $I,X,Y,Z$, in that order. A letter on
+$A$ is the pullback under Alice's decoder of any of the fifteen
+nonidentity Pauli products at $00$, or of any of the three
+nonidentity Pauli matrices on the tested qubit at either mixed
+question. Count a two-qubit product at $00$ as one letter.
+A word is an ordered product of letters, with the identity
+allowed at length zero.
+
+Let $\mathcal V_{x,m}$ consist of compressions by $P_x$ of
+Hermitian matrices of the form
+\begin{equation}\label{eq:words}
+  \sum_{\abs{w}\le m} C_w\ox A(w),\qquad
+  \Tr_{R_{3-x}}C_w=0,
+\end{equation}
+where $A(w)$ is the word on $A$ and each coefficient is a
+complex matrix on $R$. One may take the Hermitian part of any
+such sum since reversal preserves the length. The condition
+on each coefficient loses nothing if only the sum has zero
+partial trace. Apply the projection onto the traceless part in
+$R_{3-x}$, which commutes with compression.
+
+Let $\al_m$ be the infimum of $q/4$ for which every finite choice
+of Alice's decoders admits~\eqref{eq:comp} with
+$P_x Y_x P_x\in\mathcal V_{x,m}$. All coefficients can depend on the
+entire choice of Alice's decoders and the dimension.
+\begin{theorem}\label{th:main}
+  The degree-three threshold satisfies
+  \[
+               0.57631533 < \al_3 < 0.57631548 .
+  \]
+  There is a single choice on $A$ of dimension $2192$ such that
+  every pair of multipliers satisfying~\eqref{eq:comp} at
+  $q=23/10$ obeys
+  \[
+     \max_{x=1,2}\ \inf_{V\in\mathcal V_{x,3}}
+              \norm{P_xY_xP_x-V}_{\rm op}>1/240 .
+  \]
+  On this same choice, \eqref{eq:comp} fails with degree at most
+  three at the lower endpoint of the displayed interval for $\al_3$.
+\end{theorem}
+The distance statement is nonvacuous. By~\eqref{eq:known} the
+unrestricted multipliers exist at $q/4=0.575$, as we verify in
+Section~\ref{sec:dual}. Thus the lower certificate distinguishes
+two methods of bounding the game. Its test vectors need only
+satisfy finitely many of the mixed marginal equations.
+
+\begin{theorem}\label{th:finite}
+ For every $m\ge1$ and $q>5/4$, one finite semidefinite program
+ tests degree $m$ in~\eqref{eq:comp} for all finite dimensions.
+ Whenever the test fails, its moments give a finite choice of
+ Alice's decoders for which the comparison is impossible at that
+ degree. The sequence $\al_m$ decreases to the value with commuting
+ player algebras.
+\end{theorem}
+
+The generators here differ from the pairs of setting maps and
+output projections used in the polynomial bounds of~\cite{Prices}.
+Both methods use a finite realization at a prescribed length.
+Here the two mixed questions give different boundary relations,
+and the letters of one endpoint shift the sixteen spectral
+subspaces of the other. For related results on positive polynomials on free
+products of finite abelian groups see~\cite{JKM}. The limiting
+argument uses the positive-kernel construction familiar
+from~\cite{NPA}. The finite tests, their realization and the limit
+are proved below. We make no identification of the commuting value
+with the finite-dimensional supremum.
+
+\section{The fixed-player test}\label{sec:dual}
+
+We first record why the unrestricted comparison is exact.
+For a vector $u_x$ write $\rho_x=\Tr_{\rm Bob}|u_x\rangle
+\langle u_x|$. Consider the condition
+\begin{equation}\label{eq:physical}
+ \rho_x=\tfrac12 I_{R_{3-x}}\ox\Tr_{R_{3-x}}\rho_x ,
+\end{equation}
+with factors placed by their register names.
+
+\begin{lemma}\label{lm:fixed}
+For fixed finite Alice decoders the following conditions are
+equivalent.
+\begin{enumerate}
+ \item Every strategy using them has score at most $q/4$.
+ \item $L_q\le n$ for all $u_x\in\Ran P_x$
+ satisfying~\eqref{eq:physical}, allowing a Bob spectator.
+ \item There are unrestricted multipliers satisfying~\eqref{eq:comp}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Bob's endpoint decoder can be taken to be the identity even
+when beginning with channels, by dilation and a common basis
+change. For fixed mixed decoders let $\Pi_x$ be the joint
+mixed winning projection. Set $T=qI-P-B$, which is positive
+definite. Addition $J$ from $\Ran\Pi_1\oplus\Ran\Pi_2$ satisfies
+$JJ^*=\Pi_1+\Pi_2$. The score bound is $T\succeq JJ^*$.
+This is equivalent to $J^*T^{-1}J\preceq I$ by the norm of
+$T^{-1/2}J$.
+
+A vector in $\Ran\Pi_x$ has~\eqref{eq:physical} because
+decoding on Bob's side separates a pure Bell pair. Conversely
+take a vector satisfying~\eqref{eq:physical}. A Bell pair
+on $R_{3-x}$ and a fresh output qubit, times a purification of
+the other marginal, has the same density on $RA$. A Bob
+isometry takes one purification to the other by the Schmidt
+decomposition. Padding permits a unitary in each branch.
+Zero vectors need no constraint on the decoder. These choices
+are independent at $01$ and $10$, giving the equivalence of the
+first two conditions.
+
+For the last equivalence take density matrices on the direct sum
+of the two Alice-tested subspaces with Bob's four-dimensional
+register. Their spectral decompositions can be put in orthogonal
+Bob flags, producing pairs $u_x$ with $n=1$ and preserving every
+linear functional here. Thus the attainable lists consisting of
+the two traceless parts of $\rho_x$ and $L_q$ form a compact
+convex set. Impose zero traceless parts and maximize $L_q$.
+The normalized identity on the direct sum satisfies the
+constraints since $P_x$ is independent of $R_{3-x}$. Strict
+feasibility gives dual attainment by finite-dimensional
+semidefinite duality. The dual asks to minimize $\lambda$ with
+\[
+ L_q\le\lambda n+\sum_x\ip{u_x}{Y_x u_x}
+\]
+for unrestricted multipliers. In particular $\lambda\le1$ gives
+the required comparison. Conversely the compression of any
+multiplier has expectation zero under~\eqref{eq:physical}.
+\end{proof}
+
+Restricting the multiplier space retains this duality, now imposing
+zero expectation only for that space. Simply bounding the length
+of the words used to write the two fixed mixed projections does
+not bound the length required of their multipliers. Indeed for a
+fixed dimension $N$ the spans of the words stabilize by length
+$N^2-1$, because equality of two successive spans implies closure
+under multiplication by each letter. This observation alone gives
+no uniform length.
+
+\section{A finite program}\label{sec:program}
+
+\subsection{Bell labels and words}
+Use the additive group $D=\mathbb F_2^2\oplus\mathbb F_2^2$.
+Identify its elements with $0,\ldots,15$ in binary, with the
+first pair of bits most significant. Write $\sigma_p$ for the
+Pauli product labelled by $p$. The commutation sign
+$\chi(p,b)$ is $-1$ for distinct nonzero labels on one qubit
+and $+1$ otherwise, multiplied over the two positions.
+It is a nondegenerate bicharacter.
+
+Use three groups of labels
+\[
+ D_0=D,\qquad D_1=\mathbb F_2^2\oplus0,\qquad
+ D_2=0\oplus\mathbb F_2^2 .
+\]
+For $p\in D_j$ let $A_{j,p}$ be Alice's pulled-back Pauli, with
+identity at $p=0$. On the full system put
+\[
+ T_{j,p}=\overline{\sigma_p}\ox A_{j,p},\qquad
+ U_p=\overline{\sigma_p}\ox\sigma_p^{\rm Bob}.
+\]
+Each family separately represents its label group by self-adjoint
+unitaries. The two Pauli phases in a product cancel. The average
+over $D_0$ of $T_{0,p}$ is $P$ and the other two averages are
+$P_1,P_2$, by the Pauli expansion of the Bell projection.
+Writing $Q_b$ for the joint spectral projections of $U$ gives
+\begin{equation}\label{eq:grade}
+ U_p=\sum_b\chi(p,b)Q_b,\quad B=Q_0,\quad
+ T_{j,p}Q_b=Q_{b+p}T_{j,p}.
+\end{equation}
+The last relation follows from commutation of the player
+operators and the sign on $R$.
+
+Use reduced words in the free product of $D_0,D_1,D_2$. A letter
+$(j,p)$ has $p\ne0$. Adjacent letters in one group combine
+by addition, deleting a zero. Write $w^*$ for reversal,
+$g(w)$ for the sum of its labels in $D$, and $T(w)$ for the
+ordered product. The empty word is $e$. The row $(x,w)$ means
+$T(w)u_x$. Its normal form drops a last letter in group $x$,
+since $P_x u_x=u_x$ is equivalent to $T_{x,p}u_x=u_x$ for all
+$p\in D_x$.
+
+\subsection{Coordinates}
+Use real variables with the intended meaning
+\[
+  m_b(x,w,y)=\operatorname{Re}\ip{u_x}{Q_b T(w)u_y},
+  \qquad x,y\in\{1,2\},\quad |w|\le m .
+\]
+Impose the following identifications.
+\begin{enumerate}
+ \item A first letter $(x,p)$ can be deleted upon changing
+ $b$ to $b+p$. A last letter in group $y$ can be deleted
+ without change. When $x=y$ and $w=e$, one may add any
+ element of $D_x$ to $b$.
+ \item Transposition replaces $(x,w,y,b)$ by
+ $(y,w^*,x,b+g(w))$.
+ \item Exchange of the two slots exchanges the boundaries and
+ the two mixed groups, and swaps both pairs of bits in each label.
+ Independently one may permute the three nonzero axes in each
+ slot throughout the data.
+\end{enumerate}
+The first two rules follow directly from~\eqref{eq:grade}.
+For the third, each permutation is a group automorphism preserving
+the bicharacter. Average the coordinates over the slot exchange
+and the two groups of permutations. This operation preserves
+all tests below and the objective. In using these rules on
+unsymmetrized vectors we always take this average.
+
+The normalization and the equations for the two mixed questions
+are
+\begin{align}
+ \sum_{x,b}m_b(x,e,x)&=1,\label{eq:trace}\\
+ \sum_b m_b(x,w,x)&=0\quad
+       \text{if }g(w)\notin D_x,\quad |w|\le m .\label{eq:zero}
+\end{align}
+Indeed $T(w)$ is a product on $A$ times a phase times
+$\overline{\sigma_{g(w)}}$ on $R$. When $g(w)\notin D_x$
+this last matrix has zero partial trace over $R_{3-x}$.
+The Hermitian part therefore belongs after compression
+to~\eqref{eq:words}. Conversely, Section~\ref{sec:realize}
+constructs vectors on which \emph{all} the required complex
+expectations vanish from just the real equations~\eqref{eq:zero}.
+
+\subsection{Positive matrices}
+Let $\ww_k$ consist of all rows $(x,w)$ in normal form with
+$|w|\le k$. For a fixed group $j$, let $D_j\ww_k$ be the list
+obtained by prefixing one group element, including zero, and
+putting rows in normal form. Retain each distinct row once.
+Use the lists
+\[
+  \begin{cases}
+    \ww_k, & m=2k,\\
+    \sg_j=D_j\ww_k,\quad j=0,1,2, & m=2k+1.
+  \end{cases}
+\]
+For each list and each $b\in D$ require positive semidefiniteness
+of the matrix
+\begin{equation}\label{eq:gram}
+ H_b((x,w),(y,v))=m_{b+g(w)}(x,w^*v,y).
+\end{equation}
+For an odd length, two rows both of length $k+1$ have their
+first letters in the same group, so the index has length at
+most $2k+1$. The matrix is the real Gram matrix of the vectors
+$Q_bT(w)u_x$. In particular positivity is necessary.
+
+\subsection{Objective}
+Use the four linear functionals
+\begin{align*}
+ a&=\sum_{x,y,b}m_b(x,e,y),&
+ p&=\tfrac1{16}\sum_{x,y,b}\sum_{\ell\in D}m_b(x,\ell,y),\\
+ b_0&=\sum_{x,y}m_0(x,e,y),&
+ h&=\tfrac1{16}\sum_{x,y}\sum_{\ell\in D}m_0(x,\ell,y).
+\end{align*}
+Here $x,y$ range over $\{1,2\}$ and $b,\ell$
+over $D$. In word position $\ell$ denotes $(0,\ell)$, with
+$\ell=0$ denoting $e$. These four numbers are respectively
+$\norm S^2$, $\ip S{P S}$, $\ip S{B S}$ and
+$\operatorname{Re}\ip S{BP S}$. By~\eqref{eq:inverse} the
+quantity to maximize is
+\begin{equation}\label{eq:objective}
+  F_q=\frac{D(q)a+(q-1)(p+b_0)+2h}{qD(q)}.
+\end{equation}
+Write $f_m(q)$ for this maximum.
+
+All indices occur in the matrices. For length $2k$ or less,
+split the word into two pieces of length at most $k$, reversing
+the first piece to make a row. For length $2k+1$ take the central
+letter into the right row and use its group list. Row reduction
+at the two boundaries is exactly the first identification rule,
+with the change of $b$ on the left absorbed in~\eqref{eq:gram}.
+By~\eqref{eq:trace} and slot symmetry each boundary has mass
+$1/2$. Its four equal masses at labels differing by $D_x$ imply
+$m_b(x,e,x)\le1/8$. Diagonal entries of all Gram matrices have this
+form. Hence
+\begin{equation}\label{eq:entry}
+                   |m_b(x,w,y)|\le 1/8
+\end{equation}
+by two-by-two positivity. This proves compactness. There is a
+strictly feasible point. Give each empty diagonal word mass
+$1/32$ per label and set all other reduced coordinates to zero.
+Two normal rows with the same boundary $x$ have $w^*v$ in $D_x$
+only if they are identical, since each represents a distinct
+coset $wD_x$. Thus the matrices are $I/32$.
+
+\section{Finite realization and the limit}\label{sec:realize}
+
+\begin{lemma}\label{lm:finite}
+Any feasible table of length $m\ge1$ has a realization with
+Alice dimension at most sixteen times the largest list size.
+The realizing vectors have mass one in~\eqref{eq:trace}, realize
+the four functionals, and have zero expectation for both
+spaces~\eqref{eq:words} after compression.
+\end{lemma}
+\begin{proof}
+Write $d$ for the largest list size. For each $b$ use an independent
+space $\mc_b=\C^d$. Realize the Gram matrices by real vectors
+$\xi_{b,x,w}$ in these spaces. At odd length, first realize the
+common part $\ww_k$ once in each space. Every list can be realized
+there with exactly these vectors on the common part, since two
+realizations of the common Gram matrix are related by an isometry
+on their spans, extendible to an orthogonal transformation.
+The additional rows in distinct lists have distinct first groups,
+so there are no further identifications to make.
+
+For group $j$ use $\sg_j=D_j\ww_k$ if $m=2k+1$.
+If $m=2k$, use instead $\sg_j=D_j\ww_{k-1}\subseteq\ww_k$.
+This list is closed under prefixing by $D_j$ and reducing.
+For each $\ell\in D_j$ prescribe the action
+\begin{equation}\label{eq:transport}
+ \xi_{b,x,w}\ \longmapsto\ \xi_{b+\ell,x,\ell w}
+                  \qquad ((x,w)\in\sg_j).
+\end{equation}
+Here $\ell w$ is prefixing in group $j$ with normal reduction.
+Before dropping any terminal boundary letter, the row product
+in~\eqref{eq:gram} is unchanged because the two prefixes cancel.
+The shift in $b$ cancels the shift of the first grade.
+Dropping a boundary letter now uses exactly the boundary
+identification, including its change of index when it is on the
+left. Thus~\eqref{eq:transport} is an isometry of the spans,
+also for singular Grams. Its inverse uses the same $\ell$.
+Composition on these spans is the group law by row reduction.
+
+For fixed $j$, on each coset of $D_j$ the complementary spaces
+have the same dimension. Choose an orthonormal basis of each and
+transport it by the identity on basis indices. This extends the
+actions to unitary representations $T_{j,\ell}$ on
+$\mc=\bigoplus_b\mc_b$. There are no constraints between the
+three groups. Let $Q_b$ be the summand projections and
+$U_p=\sum_b\chi(p,b)Q_b$. Then~\eqref{eq:grade} holds and
+\[
+            u_x=\sum_b \xi_{b,x,e}
+\]
+is fixed by group $x$. By induction from the last letter,
+$Q_bT(w)u_x=\xi_{b,x,w}$ for every row used in the matrices.
+In the even case, each step acts on a row of length at most
+$k-1$. In the odd case the last prefix may act on a row of
+length $k$. The splitting argument after~\eqref{eq:objective}
+therefore realizes all the coordinates. Choosing real bases
+throughout makes their unaveraged inner products real.
+
+It remains to obtain actual qubit operators. Adjoin a copy
+$R'$ of $R$ and set, on $R'\ox\mc$,
+\begin{equation}\label{eq:remove}
+        \widetilde A_{j,p}=\sigma_p\ox T_{j,p},\qquad
+        \widetilde B_p=\sigma_p\ox U_p .
+\end{equation}
+Each family now satisfies the Pauli multiplication law, including
+its complex phases. The two families belonging to opposite
+players commute because their two commutation signs cancel.
+The representation of Bob's $4$ by $4$ matrix algebra splits off
+a factor $\C^4$, leaving a multiplicity space of dimension
+$16d$. Alice's operators act on that space. This uses only the
+matrix units. Their off-diagonal entries identify the ranges
+of the diagonal projections. The same argument for
+each Alice family identifies it with a unitary change of
+coordinates of the appropriate qubit or qubits. The remaining
+multiplicity allows an unused qubit in the mixed questions.
+
+Take the vectors $\Phi_4\ox u_x$ with
+$\Phi_4=\tfrac12\sum_{i=0}^3|i,i\rangle_{RR'}$.
+On their whole subspace $\Phi_4\ox\mc$ the dressed operators
+induce exactly the previous $T_{j,p},U_p$, since
+$\overline{\sigma_p}\ox\sigma_p$ fixes $\Phi_4$.
+Consequently the vectors are in Alice's tested ranges and
+give the claimed functionals.
+
+For a word $w$, the product of the new Alice letters
+on $R'$ is a phase times $\sigma_{g(w)}$. Contracting with
+$\Phi_4$ against a referee coefficient $\overline{\sigma_r}$
+gives zero unless $r=g(w)$, by Pauli orthogonality.
+In~\eqref{eq:words} all allowed $r$ lie outside $D_x$.
+In the matching case the remaining expectation is a phase
+times $\sum_b m_b(x,w,x)$, which vanishes by~\eqref{eq:zero}.
+This proves the assertion for arbitrary matrix coefficients
+by linearity, including coefficients chosen after the construction.
+\end{proof}
+
+\begin{proposition}\label{pr:exact}
+ At $q>5/4$, comparison~\eqref{eq:comp} holds in every finite
+ instance at degree $m$ if and only if $f_m(q)\le1$.
+ In this event a common choice of coefficients suffices.
+\end{proposition}
+\begin{proof}
+If $f_m(q)>1$, apply Lemma~\ref{lm:finite} to a maximizing
+table. The multiplier expectation is zero for every choice,
+while $L_q>1=n$.
+
+For the converse use semidefinite duality with the strictly
+feasible point of Section~\ref{sec:program}. In the space with
+the identifications already imposed, the dual gives an identity
+expressing $F_q$ as $f_m(q)$ times the trace functional, plus
+a real linear combination of the left sides of~\eqref{eq:zero},
+minus positive semidefinite forms paired against the Gram
+matrices. Evaluate it on the averaged table of arbitrary
+Alice-supported $u_1,u_2$. Normalization is unnecessary by
+homogeneity. The zero equations are not imposed on this table.
+Each of their left sides is an average of real parts of
+expectations of $T(w)$ in a single branch with $g(w)\notin D_x$.
+An axis permutation just chooses a different word. A slot
+exchange also changes which branch is used. The Hermitian parts
+of all these operators have the form~\eqref{eq:words}, with
+coefficients fixed by the dual. Dropping the subtracted forms
+proves~\eqref{eq:comp}.
+\end{proof}
+
+\subsection{Commuting player algebras}
+Use a Hilbert space for the players with commuting unital
+$*$-algebras of bounded operators. Each player's output Pauli
+families have the stated matrix algebra relations in that
+player's algebra. The referee is a separate factor. This is
+equivalent to using local unitary decoders with finite extra
+registers and entries in the corresponding algebra. To transfer
+a represented $d$-dimensional output to a fresh register, the
+swap built from its matrix units and the transposed matrix units
+on the new register is a unitary. Conversely a decoder pulls the
+matrix units back. We may take the von Neumann closures.
+Denote the supremum in this model by $\omega_{\rm c}$.
+
+For each $q>5/4$, the sequence $f_m(q)$ is nonincreasing.
+Indeed a feasible longer table is realized by
+Lemma~\ref{lm:finite}, so it restricts to a feasible shorter
+table. Its limit is the supremum of $L_q$ on normalized pairs
+accepted in the two mixed questions in the commuting model.
+One inequality follows by taking the tables of such pairs.
+In a mixed winning vector the tested Bob output is in a pure
+Bell pair with $R_{3-x}$. Factoring out this matrix algebra, or
+swapping the output to a new register, shows~\eqref{eq:zero}
+for every length.
+
+For the other inequality, take a coordinatewise convergent
+subsequence of maximizers as $m$ increases, using~\eqref{eq:entry}
+and countability. All finite Gram matrices on normal rows are
+positive in the limit. For each $b$ quotient the finite linear
+combinations of row symbols by the null space of this Gram
+form and complete, using complex scalars. Prefixing gives
+unitaries by~\eqref{eq:transport} on the orthogonal sum of the
+sixteen spaces. Formula~\eqref{eq:remove} again gives commuting
+Pauli families and two vectors in Alice's ranges. The vanishing
+argument now holds at every length.
+
+To realize the missing Bob tests, let $\pa$ be the algebra
+generated by Alice's operators after~\eqref{eq:remove}.
+At a given mixed question write the new vector as
+$\sum_{i=0}^1 |i\rangle_{R_{3-x}} z_i$. All complex coefficients
+with zero partial trace were tested. Applying them to the
+off-diagonal matrix units and the difference of the two diagonal
+units gives
+\begin{equation}\label{eq:cyclic}
+ \ip{z_i}{C z_j}=\delta_{ij}\ip{z_0}{C z_0}
+          \qquad(C\in\mathcal B(R_x)\ox\pa).
+\end{equation}
+The cyclic subspaces generated by $z_0,z_1$ for this algebra
+are orthogonal, and $Cz_1\mapsto Cz_0$ is isometric by using
+$C^*C$ in~\eqref{eq:cyclic}. It intertwines the two restrictions,
+and both closed subspaces reduce the algebra. On adjoining
+a Bob flag, interchange the second subspace at flag zero with
+the first at flag one by this isometry and its adjoint. Act as
+identity on the complement. The resulting unitary commutes with
+the full matrix algebra on $R_x$, so acts trivially on it, and
+it commutes with Alice. At flag zero it takes the vector into
+a Bell pair on the unfinished slot times $\sqrt2 z_0$.
+This works for the zero vector as well. Use this construction
+separately for the two questions. Bob may use the algebra
+generated by these entries and his existing endpoint operators,
+all in Alice's commutant. This realizes the limiting objective.
+
+Finally the first Schur argument in Lemma~\ref{lm:fixed} applies
+unchanged to commuting operators. If $q<4\omega_{\rm c}$ and
+$q>5/4$, a commuting strategy gives $L_q>1$ at mass one. If
+$q>4\omega_{\rm c}$, choose $4\omega_{\rm c}<q'<q$.
+For every physical commuting pair, $L_{q'}\le n$. Since
+$P+B\succeq0$, the spectral theorem gives
+$G_q\preceq(q'/q)G_{q'}$. The limiting objective is therefore
+strictly below one at $q$, so some finite length works.
+This proves Theorem~\ref{th:finite}.
+
+\section{The degree-three certificates}\label{sec:cert}
+
+Here we detail a rational certificate on each side of the
+threshold. The files and verification commands are specified
+below. The approximate solutions used to find the integers are
+unnecessary for the checks.
+
+\subsection{Lists and reductions}
+At $m=3$, $\ww_1$ has $2(1+15+3)=38$ rows. For group zero
+there are four possible suffixes per boundary, the empty suffix
+and three letters from the opposite mixed group. Each permits
+sixteen prefixes. For group one, boundary one has nineteen
+suffixes, only the empty one losing the three nonzero prefixes.
+Boundary two has sixteen suffixes, each permitting four prefixes.
+Group two has the same total. Thus
+\begin{equation}\label{eq:sizes}
+      |\sg_0|=128,\qquad |\sg_1|=|\sg_2|=73+64=137.
+\end{equation}
+The dimension in Lemma~\ref{lm:finite} is $16\cdot137=2192$.
+For a given group $j$, translation by a group element in
+\eqref{eq:transport} permutes the rows of $\sg_j$.
+By the entry calculation for that translation, the matrices
+for $b$ and $b+\ell$ agree up to permutation, even before
+testing positivity. Axis permutations and slot exchange now
+leave just three cases
+\[
+                  (j,b)=(0,0),\ (1,0),\ (1,1).
+\]
+Indeed after translation in $D_1$ only the low pair of bits
+can remain, and every nonzero low label is equivalent to $1$.
+
+Order the rows of $\sg_j$ first by boundary $x=1,2$.
+Use the empty suffix first and then all one-letter suffixes
+in groups other than $x,j$, sorted by $16i+p$ for a letter
+$(i,p)$. For each suffix list it without prefix, then with each
+nonzero prefix in group $j$ in increasing label order. Omit
+the nonzero prefixes for the empty suffix if $x=j$.
+
+For clarity we specify the coordinate names in the files.
+After the boundary reductions of Section~\ref{sec:program},
+clear the bits in $D_x$ from $b$ for an empty diagonal word.
+Consider both orientations, with the label change for
+transposition. In each orientation put the left boundary at one
+by a slot exchange if necessary. In each slot rename the nonzero
+axes $1,2,3$ by order of first occurrence in the word and then
+$b$. Keep the lexicographically first triple $(y,w,b)$, comparing
+words lexicographically as lists of letter codes.
+Taking the union of the keys of the three matrices gives
+$1355$ coordinates. The distinct forms in~\eqref{eq:zero} number
+$51$. To list them one may use the reduced keys with $y=1$
+and a nonzero low pair of bits in $g(w)$, summing over all
+sixteen $b$ and removing duplicate forms. Deleting first and
+last group-one letters preserves the low label and only
+permutes summands.
+
+\subsection{Lower certificate}
+The array \texttt{values} in \texttt{bell3.json} gives the key
+and an integer for each coordinate. Divide by $10^{17}$.
+The trace equals one, all $51$ forms vanish, and the numerators
+of the three Gram matrices are positive definite. The following
+calculation uses small integers relative to taking exact
+determinants. At each step write the current matrix as
+\[
+             \begin{pmatrix}a&v^\top\\v&W\end{pmatrix},
+              \qquad W\text{ of size }l .
+\]
+Check $a>0$ and continue on
+\[
+              W-\lfloor vv^\top/a\rfloor-lI
+\]
+with entrywise floor. This is a lower bound for the Schur
+complement because the symmetric matrix of fractional parts
+has operator norm at most $l$. Positive pivots suffice by
+backward induction. In the order above the minimum pivots are
+\[
+          1175390577,\qquad 826581138,\qquad 693563574 .
+\]
+The four functionals, with common denominator $8\cdot10^{17}$,
+have numerators
+\begin{equation}\label{eq:numerators}
+ \begin{aligned}
+       n_a&= 1140817420836633296, &
+       n_p&= 371304485389708481,\\
+       n_{b_0}&= 370968107673779120, &
+       n_h&= 92775872579734802 .
+ \end{aligned}
+\end{equation}
+Write $l_*=57631533/10^8$ and $u_*=57631548/10^8$.
+Substituting the four fractions in~\eqref{eq:objective} gives
+\begin{equation}\label{eq:excess}
+   F_{4l_*}-1>3\cdot10^{-8},\qquad
+   F_{23/10}-1=\frac{629323427681208727}{149730000000000000000}
+             >\frac1{240}.
+\end{equation}
+By Lemma~\ref{lm:finite}, one choice of Alice's decoders realizes
+both inequalities and annihilates every allowable degree-three
+multiplier. Continuity at $4l_*$ and decrease of the inverse as
+$q$ increases imply $\al_3>l_*$.
+
+Suppose now that~\eqref{eq:comp} holds at $q=23/10$ on this
+choice. For any $V_x\in\mathcal V_{x,3}$ we have
+\[
+ F_{23/10}-1
+ \le\sum_x\ip{u_x}{(P_xY_xP_x-V_x)u_x}
+ \le\max_x\norm{P_xY_xP_x-V_x}_{\rm op}
+\]
+by the unit total mass. Taking best approximations in the
+finite-dimensional spaces proves the distance assertion.
+
+\subsection{Upper certificate}
+Write $t$ for the trace form, $Z_i$ for the $51$ forms, and
+$H_j$ here for the three matrices in file order.
+The \texttt{weights} field gives an integer trace weight followed
+by pairs of a sparse form and an integer multiplier. Divide
+these integers by $10^{17}$ to obtain $c_0$ and $c_i$, respectively.
+The \texttt{factors} field gives matrices of sizes $128$ by $48$,
+$137$ by $70$, $137$ by $95$. Divide by $10^{14}$ to obtain $W_j$.
+Expand the linear form
+\begin{equation}\label{eq:residual}
+ R=F_{4u_*}+\sum_{j=1}^3\Tr(W_j^\top H_j W_j)
+                      -c_0 t-\sum_{i=1}^{51}c_i Z_i .
+\end{equation}
+Using one entry for each of the $1355$ keys, the check gives
+\[
+ c_0=\frac{24999991728204743}{25000000000000000},\qquad
+ \norm R_1<1.077\cdot10^{-6},
+\]
+where the norm is the sum of the absolute coefficients.
+For every feasible table~\eqref{eq:entry} and the positive
+matrices give
+\[
+        F_{4u_*}\le c_0+\norm R_1/8 < 1-1.96\cdot10^{-7}.
+\]
+The maximum is continuous for $q>5/4$ by compactness and
+\eqref{eq:objective}. Therefore Proposition~\ref{pr:exact}
+gives $\al_3<u_*$. This completes the proof of
+Theorem~\ref{th:main}.
+
+\subsection{Reproduction and scope}
+The certificate and programs are available in~\cite{Data}.
+In the checks directory run
+\begin{verbatim}
+python3 -IB bell3.py
+node bell3_cross.mjs --translations
+\end{verbatim}
+The Python program uses integer elimination and rational arithmetic.
+The second program builds an orbit dictionary by applying every
+permutation, slot exchange and reversal. It verifies positivity
+by approximating a square root factor for each integer matrix
+after subtracting $10^6 I$. With integer factor $C$ at scale
+$10^{10}$, it checks that $10^{20}H-C C^\top$ has strictly
+positive row margins, where $H$ here denotes the integer matrix.
+The translation option checks
+$1{,}133{,}376$ identities under the generators of the groups
+on the row lists. The program also expands the inverse and squared terms independently,
+using integer arithmetic throughout the numerical comparisons.
+
+The accompanying Lean file checks the two-projection inverse
+given the projection relations and the final scalar comparisons
+given the integer totals. The Gram construction, the verification
+of the full tables and the limiting argument are outside that
+formalization. The method gives a finite test at each length.
+It neither bounds the length needed at the cubic score nor shows
+that the commuting supremum is approached by finite strategies.
+
+\section{A bound for the limit}\label{sec:limitcost}
+
+We now give an upper bound for the limit in
+Theorem~\ref{th:finite}. It uses the signed identity in the
+shifted-square proof~\cite{Proj}, with the same integer inputs.
+The adjustment in the finite-dimensional bound is less than
+$10^{-10}$. It also yields a threshold at which some finite length suffices.
+
+\begin{theorem}\label{th:limitcost}
+ For the unrestricted and commuting games,
+ \[
+       \omega_2\le\omega_{\rm c}\le U<0.574889738306,
+ \]
+ where $U$ is the rational number in~\eqref{eq:U} for the
+ differentiated rotations. Both versions of the integer
+ comparison give $\omega_{\rm c}<0.57488973831$.
+ In particular, at score $23/40$ the least sufficient length
+ in~\eqref{eq:words} exists and is at least four.
+\end{theorem}
+
+\subsection{Why the signed identity applies}
+We detail the transfer to commuting operations, following the
+argument for an earlier bound in~\cite[Section~4]{Prices}.
+Let $\Lambda=4\omega_{\rm c}$. For any commuting strategy write
+$\Pi_i$, $0\le i\le3$, for the four joint projections in binary
+order, and $J$ for addition on the direct sum of their ranges.
+Then $J^*J\preceq\Lambda I$. Along a maximizing sequence take
+unit tuples $g=(g_i)$ in these sums with
+$\norm{S}^2\to\Lambda$, now writing $S=Jg$. Then
+\[
+ \sum_i\norm{\Pi_i S-\Lambda g_i}^2
+  =\norm{(J^*J-\Lambda I)g}^2
+  \le\Lambda(\Lambda-\norm S^2).
+\]
+This supplies both orientations of the eigenvector equations
+of~\cite[Section~3]{Proj} against every bounded word. Use the
+same averages over rotations, exchange of the players with
+bit complementation, and exchange of the two slots. Pass to a
+subsequence on which the finitely many scalar averages in the
+calculation converge.
+
+All Bell overlap estimates in~\cite[Sections~2 and 3]{Proj}
+apply in this model. When two different recipients are compared,
+the matrix units of their two output registers commute, so their
+joint algebra splits off the two matrix factors. The same
+contraction of Bell vectors therefore gives $1/2$ per retained
+slot. In the three-question inequality~\cite[Lemma~2.2]{Three}
+the remaining steps use only these contractions, the commutation
+of operators on different players and different referee slots,
+and an identity of squared norms. They apply here without a
+dimension restriction. Consequently the mass lemma
+of~\cite[Section~2]{Proj} holds. Its hypothesis
+$4(\Lambda-1)\ge5197/1000$ follows from~\eqref{eq:known}.
+For the limiting squared masses $a$ per endpoint and $b$ per
+mixed question we have
+\begin{equation}\label{eq:band}
+       7/32\le a\le b,\qquad a+b=1/2 .
+\end{equation}
+
+For completeness, the variations in that proof take
+$g_i$ to $\exp(tK_i)(g_i+t z_i)$, with $z_i$ in the original
+accepted space. The generators are local skew-adjoint words
+or sums of such operators on opposite players. For an arbitrary
+local Bob word $K_i$ the flag version uses instead
+$\left(\begin{smallmatrix}0&-K_i^*\\K_i&0\end{smallmatrix}\right)$
+and $(g_i,tz_i)$ on the enlarged space. The referee factors in
+the generators reduce to scalars. The exponentials are thus
+available in the player algebras after norm closure and finite
+amplification. They carry the accepted spaces to those for the
+modified decoders, since the actions on opposite players commute.
+All word and increment norms are bounded uniformly along the
+sequence. For each path the averaged inequality
+$\Lambda\sum_i\norm{g_i(t)}^2-\norm{\sum_i g_i(t)}^2\ge0$
+has the Taylor estimate
+\[
+           d_n+t l_n+t^2 Q_n\ge-C|t|^3
+\]
+near zero, with $C$ independent of the sequence index $n$.
+Here $d_n\to0$. Passing to the limit in the polynomial
+at each fixed $t$ gives $t l+t^2 Q\ge-C|t|^3$.
+Using both signs and then taking $t$ to zero gives
+$l=0$ followed by $Q\ge0$. These are the first and second
+variation conditions used in the certificate.
+
+The remaining word equalities use Pauli multiplication,
+commutation between players and simultaneous rotations.
+Translations are positive matrix comparisons on finite Gram
+matrices. Thus the expansions and integer eliminations in
+\cite[Sections~4, 5 and 7]{Proj} apply with the same
+coefficients, including the trial value
+$\kappa=2.2995589536$. Their original strict comparison gives
+$\Lambda<\kappa$. In particular the second variation sum
+at $23013/10000$ is nonnegative since it is at least
+$(23013/10000-\Lambda)$ times a sum of squared norms.
+
+\subsection{Using the equation below the trial value}
+Let $d_0,d_1$ be the
+diagonal coefficients in~\cite[Sections~5 and 7]{Proj}.
+Denote the five absolute sums there, in the same order of
+boundary pairs, by $R=(R_{00},R_{01},R_{03},R_{11},R_{12})$.
+Put
+\[
+   W_c(a,b)=\left(a,\frac{ca+b/c}{4},\frac a4,b,\frac b2\right)
+                \qquad(c>0).
+\]
+Every moment in a class has absolute value at most the
+corresponding entry. For $01$ use Cauchy--Schwarz in the
+averages to obtain $\sqrt{ab}/2$, then
+$2\sqrt{ab}\le ca+b/c$. The other four entries are exactly
+the overlap estimates recalled above.
+
+Divide the signed identity of~\cite[Proposition~3.3]{Proj}
+by $10^{60}$. Dropping the nonnegative remainder of the
+translated squares and the nonnegative variation sum gives
+\begin{equation}\label{eq:price}
+  \Lambda\le
+  \frac{d_0a+d_1b+R\cdot W_c(a,b)}{10^{60}}
+            +(\kappa-\Lambda)v .
+\end{equation}
+Here $v$ is $16/10^{20}$ times the sum of each signed
+one-sided weight times its moment. Indeed the trial expression
+on the left of the identity is $(\Lambda-\kappa)v$ after
+division. The two extra mass multipliers in the data are zero.
+Collect $16$ times the absolute weights by class \emph{before}
+evaluating any moment. The resulting list $H$ from the $489$
+terms in \texttt{projection.json.gz} is
+\[
+ \begin{aligned}
+ H_{00}&=3569663249601372784,  & H_{01}&=20010185625784369920,\\
+ H_{03}&=4925052638176379168,  & H_{11}&=1482790456990484016,\\
+ H_{12}&=2535645678922324720 .
+ \end{aligned}
+\]
+Using~\eqref{eq:band} gives
+\[
+ |v|\le H\cdot W_1(a,b)/10^{20}<11/250.
+\]
+The right-hand side of the first inequality at $a=7/32,1/4$
+respectively is less than $0.043251,0.043892$.
+
+For the residual in~\eqref{eq:price} use $c=17/15$ and set
+\[
+ T(a)=\frac{d_0a+d_1b+R\cdot W_{17/15}(a,b)}{10^{60}},
+       \qquad b=1/2-a.
+\]
+This choice nearly minimizes the bound on the class $01$
+at $a=7/32$. Since $T$ is affine, the two endpoint evaluations
+suffice. The entries below are $\lfloor10^{15}(\kappa-T(a))\rfloor$.
+\[
+ \begin{array}{lrr}
+ \toprule
+ \text{rotation identities}& a=7/32 & a=1/4\\
+ \midrule
+ \text{differentiated}&394706&1206252\\
+ \text{finite}&377140&1189286\\
+ \bottomrule
+ \end{array}
+\]
+In particular both maxima occur at $7/32$.
+Since $\kappa-\Lambda>0$, we obtain
+\begin{equation}\label{eq:U}
+ \frac{\Lambda}{4}\le
+     U=\frac{T(7/32)+(11/250)\kappa}{4(1+11/250)}.
+\end{equation}
+In the same order the resulting bounds are
+\[
+  0.57488973830548211470\ldots
+            \quad\text{and}\quad 0.57488973830968855876\ldots .
+\]
+The last assertion of Theorem~\ref{th:limitcost} now follows
+from Theorems~\ref{th:main} and~\ref{th:finite}.
+
+\subsection{Checking the comparison}
+Run \texttt{signed\_trial.py}~\cite{Trial} to verify the weights,
+endpoint values and gap to the cubic score from both tables.
+To check fresh expansions~\cite{Inputs}, add
+\texttt{--logs primary.log finite.log}.
+On the three-cycle strategy, \texttt{trial\_moments.py} evaluates
+both insertions of all $489$ terms over the cubic field.
+Omitting the adjoint sign changes $19$ reverse insertions.
+A factor $1/4$ at boundary $12$ fails on seven terms.
+
+Lean proves the bound given the signed inequality, coefficient
+totals and moment estimates. Constructing limit moments and
+expanding the integer data remain outside Lean.
+
+\section*{Acknowledgments}
+The method builds on npnelson's argument as reported by
+Liuning Peng and on Peng's two-endpoint dual.
+The author used AI for proof development, optimization,
+formalization and writing. Independent AI-assisted reviews
+checked the realization, integer tables, commuting argument
+and both insertion orders.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Fixed}
+N.~Abdul-Hadi, \emph{Fixing one player in the two-copy quantum
+cloning game}, 2026, \href{https://github.com/nazeeh111/open-physics/blob/070d57c9e3a2751e3eb7588c6081c0bc639ac2a1/problems/two-copy-cloning/paper/fixed.pdf}{070d57c}.
+
+\bibitem{Prices}
+N.~Abdul-Hadi, \emph{Polynomial matrix bounds for two-copy quantum
+cloning}, 2026, \href{https://github.com/nazeeh111/open-physics/blob/65937088a06d3775f2e076b4eba08010b29751a5/problems/two-copy-cloning/paper/prices.pdf}{6593708}.
+
+\bibitem{Data}
+N.~Abdul-Hadi, \emph{Integer data for the mixed-question Pauli
+comparison}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/tree/c371d92109619163f2d62c54333df37190913277/problems/two-copy-cloning/checks}{Data and checking programs},
+\href{https://github.com/nazeeh111/open-physics/blob/c371d92109619163f2d62c54333df37190913277/problems/two-copy-cloning/lean/Cloning/BellWords.lean}{Lean file}.
+
+\bibitem{JKM}
+A.~Jindal, I.~Klep and S.~McCullough,
+\emph{Operator-valued Positivstellens\"atze on matrix convex sets
+and free products of finite abelian groups}, 2026.
+\href{https://arxiv.org/abs/2604.27062v1}{arXiv:2604.27062v1}.
+
+\bibitem{NPA}
+M.~Navascu\'es, S.~Pironio and A.~Ac\'in,
+\emph{A convergent hierarchy of semidefinite programs characterizing
+the set of quantum correlations}, New J. Phys. \textbf{10} (2008),
+073013.
+\href{https://doi.org/10.1088/1367-2630/10/7/073013}{doi:10.1088/1367-2630/10/7/073013}.
+
+\bibitem{Bell}
+L.~Peng, \emph{Two-copy quantum cloning --- exact values under
+Bell commutation and one-sided partial swaps}, December 2026.
+\href{https://gist.github.com/Magicalliuning/aea098e66946a274e83fe2e06cb9a87a/5e35bb21874f85697d043c28662714644106d32d}{Research note, revision 5e35bb2}.
+
+\bibitem{Two}
+L.~Peng, \emph{A linear defect bound and an exact two-endpoint
+dual for two-copy cloning}, December 2026.
+\href{https://gist.github.com/Magicalliuning/cf147fe4dd9f61a46b8d045be4decb11/ec7bde3858ae055a40c5692eb03110ec8f2b2adf}{Note and verification files, revision ec7bde3}.
+
+\bibitem{Three}
+N.~Abdul-Hadi, \emph{Three questions in the two-copy quantum
+cloning game}, 2026, \href{https://github.com/nazeeh111/open-physics/blob/6998ec1aebfef48cd4eacf536a54d67cb3619d4a/problems/two-copy-cloning/paper/faces.pdf}{6998ec1}.
+
+\bibitem{Inputs}
+N.~Abdul-Hadi, \emph{Shifted Gram squares for two-copy quantum
+cloning, integer certificates and verification programs}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/tree/8860809d4a6234b190f738ef27ed8f73056a8f9b/problems/two-copy-cloning/certificate/expanded}{Revision 8860809}.
+
+\bibitem{Trial}
+N.~Abdul-Hadi, \emph{Signed trial comparison for the five classes
+of moments}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/ae3a1b97a5835393a3bd58c73c82c14b23453901/problems/two-copy-cloning/checks/signed_trial.py}{Rational calculation},
+\href{https://github.com/nazeeh111/open-physics/blob/ae3a1b97a5835393a3bd58c73c82c14b23453901/problems/two-copy-cloning/lean/Cloning/ReturnSlope.lean}{Lean file}.
+
+\bibitem{Proj}
+N.~Abdul-Hadi, \emph{Shifted Gram squares for two-copy quantum
+cloning}, 2026, \href{https://github.com/nazeeh111/open-physics/blob/c4bb5b77dd567bc2bda78d2af87653246042b3cb/problems/two-copy-cloning/paper/projection.pdf}{c4bb5b7}.
+
+\bibitem{CES}
+L.~Colisson Palais, L.~Escol\`a-Farr\`as and F.~Speelman,
+\emph{A quantum cloning game with applications to quantum position
+verification}, 20th Conference on the Theory of Quantum Computation,
+Communication and Cryptography, LIPIcs \textbf{350} (2025),
+2:1--2:17. \href{https://doi.org/10.4230/LIPIcs.TQC.2025.2}{doi:10.4230/LIPIcs.TQC.2025.2}.
+
+\bibitem{NF}
+E.~C.~Naig and S.~A.~Fenner,
+\emph{Parallel repetition in the two-player quantum cloning game},
+2026. \href{https://arxiv.org/abs/2608.00930v1}{arXiv:2608.00930v1}.
+
+\bibitem{Patel}
+R.~Patel, \emph{Sharp certified bounds for the unrestricted two-copy
+quantum cloning game}, December 2026.
+\href{https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21}{Manuscript and verification archive, revision 36b65a8}.
+
+\bibitem{Binary}
+L.~Peng, \emph{Two-copy quantum cloning with a binary readout on
+just one occupied player space}, December 2026.
+\href{https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf}{Note and attribution, revision b6681c4}.
+
+\bibitem{Xiang}
+C.~Xiang, \emph{Tight zero-float rational bounds and emergent Bell
+commutation for the unrestricted two-copy quantum cloning game},
+December 2026.
+\href{https://doi.org/10.5281/zenodo.25004547}{doi:10.5281/zenodo.25004547}.
+\href{https://github.com/xccElephant/two-copy-cloning-game-bounds/tree/3541eb8b5284453a513f0458ed928123c3b41729}{Archive, revision 3541eb8}.
+
+
+\end{thebibliography}
+\end{document}
