@@ -1,5 +1,7 @@
 # Lean 4 coverage for the all-rank inequality
 
+[Independent regional proofs](Physical.md) on this branch discharge the supporting-plane input and prove the fair-readout classification. This page documents the four-field reduction as originally released.
+
 [Paper](../paper/cover.pdf) · [Analytic and finite verification](../checks/cover/README.md) · [Acceptance file](CoverAcceptance.lean) · [Axiom report](cover-axioms.txt)
 
 **Partial formalization.** The formal conclusion is a theorem about complex matrices of order six, their partial traces and the two actual Born tables. The sign and the two lower bounds are conditional on four regional estimates. Products and the record states are proved to give equality without assuming any of those estimates.

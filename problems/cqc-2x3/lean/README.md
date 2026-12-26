@@ -1,5 +1,7 @@
 # Lean 4 proofs for complementary correlations
 
+[Independent regional proofs](Physical.md) on this branch cover the fair readouts and supporting region, leaving three regional estimates for the full Lean proof. The overview below records the previous baseline.
+
 The [unrestricted preprint](../paper/cover.pdf) has a [partial formalization](Cover.md) in Lean 4. It treats actual complex density matrices and projective measurement tables. The deduction of the sign, quantitative estimate and relative bound assumes four explicit regional estimates. The analytic proofs of those estimates and the full matrix and interval checks are outside Lean.
 
 The earlier files prove entropy results from spectral and Born data and several scalar estimates used in the [first paper](../paper/complementary.pdf) and [second paper](../paper/exclusion.pdf).
