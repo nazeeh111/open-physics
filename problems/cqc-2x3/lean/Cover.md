@@ -2,7 +2,9 @@
 
 [Paper](../paper/cover.pdf) · [Analytic and finite verification](../checks/cover/README.md) · [Acceptance file](CoverAcceptance.lean) · [Axiom report](cover-axioms.txt)
 
-**Partial formalization.** The formal conclusion is a theorem about complex matrices of order six, their partial traces and the two actual Born tables. The [fair and supporting-plane regions](Sector.md) have unconditional sign and equality theorems at every rank. The [two information estimates](Information.md) and [signed matrix trials](Trials.md) are also proved. [ThreeEstimates](CQC/ThreeEstimates.lean) reduces the unrestricted sign, quantitative bound and equality classification to the small square, cap and rectangle estimates. A complete formal proof of these three estimates is outstanding.
+**Partial formalization.** The formal conclusion is a theorem about complex matrices of order six, their partial traces and the two actual Born tables. The [fair and supporting-plane regions](Sector.md) have unconditional sign and equality theorems at every rank. The [two information estimates](Information.md) and [signed matrix trials](Trials.md) are also proved. [ComparisonInputs](CQC/ComparisonInputs.lean) takes four inputs covering three regions. The unrestricted sign, quantitative and relative bounds, and equality characterization remain conditional on these comparisons. See [Comparisons](Comparisons.md) for the precise implications, reductions and remaining work.
+
+The [small-square](SmallSquare.md), [cap](Edge.md) and [rectangle](Comparisons.md) proofs supply [ThreeEstimates](CQC/ThreeEstimates.lean) under the new hypotheses. The two cap comparisons have [Weyl coordinates](Weyl.md). The [Gram](Gram.md) and [coefficient](Ledger.md) modules check positivity and polynomial cancellation for explicit witnesses.
 
 The original four-field interface below remains available for reuse. The supporting-plane field now has a proof. Each proof guide includes its own acceptance checks, transitive axiom audit and credits.
 
@@ -13,7 +15,9 @@ From this directory, use the pinned Lean 4.19.0 toolchain, Lake manifest and Mat
 ```sh
 lake build CQC.CoverGram CQC.CoverDisk CQC.CoverWeights CQC.CoverReconstruction
 lake build CQC.ThreeEstimates CQC.TrialCap
-for entry in Axis Sector Testing Trial
+lake build CQC.ComparisonInputs CQC.BoxUnrestricted CQC.BoxBounded CQC.BoxTail CQC.ScaleSum
+lake build CQC.GramLift CQC.WeylRecords CQC.GramPlan
+for entry in Axis Sector Testing Trial Small Edge Weyl Gram Ledger Check Comparison Box
 do
   stem=$(printf '%s' "$entry" | tr '[:upper:]' '[:lower:]')
   lake env lean -DwarningAsError=true "$entry"Acceptance.lean > "$stem"-check.txt || exit 1
