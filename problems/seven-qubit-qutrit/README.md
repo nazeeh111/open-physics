@@ -10,6 +10,8 @@
 
 [Single-error spectra and local symmetries of a qutrit in seven qubits](axes/axes.pdf) · [LaTeX](axes/axes.tex) · [Source archive with certificates](axes/arxiv/axes.tar.gz) · [Reproduction and independent checks](axes/README.md)
 
+[Transversal groups of a qutrit in seven qubits](orders/orders.pdf) · [LaTeX](orders/orders.tex) · [Source archive with certificates](orders/arxiv/orders.tar.gz) · [Reproduction and independent checks](orders/README.md)
+
 ## The problem
 
 [QIQCOP op_4765bc6f2ac91d46](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) is [P14](../../RESEARCH_PLAN.md#p14) here. It asks whether an arbitrary error on one unknown qubit can be corrected without assistance on a three-dimensional subspace. The target over the complex numbers is
@@ -31,7 +33,13 @@ $$
 
 The theorem covers arbitrary complex encoders, including the possibility that the error images start out dependent. The lower bound rules out that dependence. The proof of both bounds uses the imaginary entries of $G$.
 
-The same paper shows that a product of local unitaries acting by a common phase on the code must be scalar on the entire space if the sum of squared low-weight means is at most $3\cdot 10^{-11}$. This holds in particular for a pure code, where all 210 means vanish. Nontrivial logical gates are still possible as far as this result goes.
+The same paper shows that a product of local unitaries acting by a common phase on the code must be scalar on the entire space if the sum of squared low-weight means is at most $3\cdot 10^{-11}$. This holds in particular for a pure code, where all 210 means vanish. The action on the three-dimensional logical space can also be constrained.
+
+## Which products of one-qubit gates could preserve the code?
+
+The [transversal group theorem](orders/orders.pdf) rules out physical projective orders three, four and six. Every preserving product would square to a scalar on the full space. A single choice of local bases turns the whole group into commuting Pauli words up to phase. There would be at most **eight physical classes** and **four logical classes**. In a pure code the action would be faithful, leaving at most four physical classes.
+
+These statements assume neither a stabilizer construction nor vanishing low-weight means. They do not require a nontrivial symmetry to exist. Allowing permutations as well gives a separate bound of 576 on the order of the full group modulo global phase.
 
 ## How much space would the errors occupy?
 
@@ -63,7 +71,7 @@ Here $\delta$ is the probability of missing the specified outcome and $\varepsil
 | Can one restrict measurements by a chosen site? | Yes. At each weight from three to seven, the Paulis meeting a specified site suffice for tomography. So do those avoiding it at each weight from three to six. |
 | Which four-site sets carry information at exact weight four? | On at least 34 of the 35 sets, some Pauli supported on the whole set has nonscalar compression. If one set is exceptional, its spin-averaged marginal has rank between eight and twelve, with unequal nonzero eigenvalues. |
 | Could the symmetry group treat all seven sites equivalently? | No. Even with arbitrary local corrections, the permutations must act intransitively. The full physical symmetry group modulo phase is finite and solvable. Its only possible prime divisors are 2 and 3. The permutation image has order dividing 144, so it admits no cycle of length five or seven. |
-| How much transversal symmetry could survive? | Modulo global phase, at most one nonidentity product of local unitaries acts as a scalar on the code. It must be an involution acting on exactly five sites. After aligning these axes, all 16 allowed five-bit outcomes must occur. Each leaves an isometry to the other two qubits up to scale. Each physically nonscalar product unitary preserving the subspace needs at least four nonscalar factors. Every such gate has projective order in $\{1,2,3,4,6\}$. |
+| How much transversal symmetry could survive? | Modulo global phase, at most one nonidentity product of local unitaries acts as a scalar on the code. It must be an involution acting on exactly five sites. After aligning these axes, all 16 allowed five-bit outcomes must occur. Each leaves an isometry to the other two qubits up to scale. Each physically nonscalar product unitary preserving the subspace needs at least four nonscalar factors. The earlier list of possible orders is narrowed to $\{1,2\}$ in the [transversal group paper](orders/orders.pdf). |
 | What can three qubits measure exactly? | At most one nontrivial binary projective measurement up to exchanging the outcomes. It would require a joint effect with negative partial transpose on at least two cuts. No local protocol with classical communication can implement it. In a pure code no triple can implement it at all. |
 | How entangled would the encoding have to be? | Every word has Schmidt rank at least seven across some three-versus-four split. With the logical index kept on the side of three qubits, the encoding tensor has Schmidt rank at least thirteen on at least two splits. |
 | What would purity force? | The code would be orthogonal to its spin reversal. The weight-three mass $A_3$ of the normalized projector would satisfy $0.049839<A_3\le1/3$. |
@@ -87,12 +95,13 @@ python3 -I -B checks/negative.py
 python3 -I -B leakage/checks/run.py
 python3 -I -B extension/checks/run.py
 python3 -I -B axes/checks/run.py
+python3 -I -B orders/checks/run.py
 python3 -I -B checks/paper.py --replay
 ```
 
 The last command rebuilds the main paper and also needs pdfLaTeX. It unpacks the source bundle in a temporary directory, checks every member, compiles the paper and runs the proofs from the extracted files. See the [verification instructions](checks/README.md) for individual checks and the [Lean instructions](lean/README.md) for formal coverage.
 
-Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction) and [spectra and symmetries](axes/README.md#reproduction).
+Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction), [spectra and symmetries](axes/README.md#reproduction) and [transversal groups](orders/README.md#reproduction).
 
 [One missing single-site test](checks/one.txt) and [one missing pair test](checks/two.txt) are explicit $128\times 3$ sign tables. Divide by $\sqrt{128}$. They are negative controls for the full problem. The required failures are `IIIIIIX` and `IXXIIII` respectively. The leftmost letter acts on bit zero of a row number. The [direct checker](checks/candidate.py) also accepts a new matrix in the documented Gaussian-integer format.
 

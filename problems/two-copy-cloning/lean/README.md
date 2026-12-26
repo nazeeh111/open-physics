@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 691 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 705 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -259,3 +259,9 @@ The module also checks the two label permutations, pairwise separation of the ta
 [MomentData](Cloning/MomentData.lean) checks the seven integer inputs in the [appendix](../paper/moments.pdf#page=9). The kernel verifies the scaled column identities, the leading minor inequalities for the contractions, positive mixture weights, cancellation of all six trace differences and a strict rational score comparison. [MomentScore](Cloning/MomentScore.lean) proves the implication for the real root of the cubic. [Moments](Cloning/Moments.lean) builds finite lists of positive integer scales and integer counts. It proves cancellation through any prescribed finite degree except the chosen order and bounds the fraction of mass coming from interchanged copies.
 
 The [source comparison](../checks/moments_source.py) matches the paper and [JSON](../checks/moments.json) to the typed inputs. The [independent rational verifier](../checks/moments_cross.py) enumerates all 625 ordered fourth-degree words. The group reduction, the matrix interpretation, the application to physical arrays and the proof of the sharp size bound for multisets are written arguments. The Lean construction with integer scales proves the existence of finite counts without the polynomial size estimate.
+
+## Pauli words and the signed estimate
+
+[BellWords](Cloning/BellWords.lean) proves a two-sided inverse identity assuming the two projection and contraction identities. It checks the lower comparison at $0.57631533$, the excess above $1/240$ at $0.575$ and the upper implication at $0.57631548$ from the given scalar totals and residual estimates. The [Python](../checks/bell3.py) and [Node.js](../checks/bell3_cross.mjs) programs check the integer table and dual. The Gram construction, dimension count, duality argument and convergence to the commuting value are in the [paper](../paper/bellwords.pdf).
+
+[ReturnSlope](Cloning/ReturnSlope.lean) proves the $17/15$ estimate, the bound $11/250$ on the slope after scaling, and the rational upper comparisons for the two coefficient lists in [Projection](Cloning/Projection.lean). The variable multiplying the difference from the trial in Lean is $-10^{60}$ times the paper's $v$. Applying the result to a game assumes the mass, moment, variation and signed identity estimates in the statement. The [calculation](../checks/signed_trial.py) verifies the grouped weights against the input and the two totals against the transcripts when supplied. The physical argument, the transfer to commuting players and the integer expansions are outside Lean.

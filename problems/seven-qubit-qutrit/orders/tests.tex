@@ -1,0 +1,119 @@
+\section{Linear identities and two-copy exclusions}\label{sec:cert}
+We now work in one fixed case of~\eqref{eq:three-list} or
+\eqref{eq:four-list}. Write $P_{xy}$ for a computational basis
+entry and reserve a single subscript $P_c$ for a charge projector.
+For every operator $E$ supported on at most two sites, including
+the identity, we have
+\begin{align}
+ 3PEP-\tr(PE)P &=0,\label{eq:main}\\
+ \big(3\tr(P_c E)-k_c\tr(PE)\big)P &=0.\label{eq:color}
+\end{align}
+For the second equality, compress the first to the $k_c$-dimensional
+sector and take the trace there. Here $E$ may be a nondiagonal
+matrix unit on its support, extended by the identity. Thus the
+equations include transitions between different residues.
+
+\subsection{What is averaged}
+All moments below are averages of entries of $P^{\otimes d}$
+for a single code at a time, with $d=2$ or $3$. We first average
+over independent one-site diagonal phases. For a monomial
+\[
+               \prod_{\ell=1}^d P_{x_\ell y_\ell}
+\]
+the result vanishes unless the number of ones among the $x_\ell$
+equals that among the $y_\ell$ at each physical site. Fourth
+roots of unity suffice for every phase average here and below,
+since the exponents lie between $-3$ and $3$. Also
+$P_{xy}=0$ unless $c(x)=c(y)$ is occupied. We average over
+permutations of the sites with the same coefficient in
+\eqref{eq:charge}, over arbitrary bit flips at unused sites and
+over complex conjugation. Thus the moments are real. The group
+of site permutations and bit flips used here normalizes the
+diagonal phases up to scalars. Complex conjugation preserves
+each coordinate support and the detection equations.
+
+Each of these transformations takes a putative solution to a
+solution in the indicated case. None asserts that the code itself
+is invariant. We identify reordered factors of a product, and
+transpose of the whole monomial gives its conjugate. Within a
+rank-one sector the column indices of the factors in that sector
+may also be permuted independently, since each entry there is
+$a_x\overline{a_y}$ for a single vector $a$.
+
+\subsection{Nonnegative forms}
+For a matrix $P$ write $\psi=\vecop P=\sum_{x,z}P_{xz}\ket{x,z}$
+and let $\overline P$ denote entrywise conjugation. We use the positive semidefinite operators
+\begin{equation}\label{eq:pairforms}
+ P\otimes P,\quad P\otimes\overline P,\quad
+ \psi\psi^*,\quad k_c P_c\otimes\overline P_c-\psi_c\psi_c^*,
+ \qquad \psi_c=\vecop P_c .
+\end{equation}
+Indeed $P_c\otimes\overline P_c$ is an orthogonal projection
+fixing $\psi_c$, and $\norm{\psi_c}^2=k_c$. For the last test the
+vector is supported on $B_c\times B_c$, so the entries may be
+read directly from $P$.
+
+For clarity, fix a site mask $S$ of size at most two. View strings
+with ones only in $S$ as zero-padded strings. If
+$E=\ket i\bra j$ on $S$, then, for $x,z$ arbitrary, the
+$(x,z)$ entry of~\eqref{eq:main} is
+\begin{equation}\label{eq:row}
+       \sum_t \left(3P_{x,i+t}P_{j+t,z}
+                  -P_{j+t,i+t}P_{xz}\right)=0 ,
+\end{equation}
+where the sum is over strings $t$ zero on $S$. In the
+$(x,z)$ entry of~\eqref{eq:color} the summand is
+\[
+             (3\cdot\one_{\{c(i+t)=c\}}-k_c)\,P_{j+t,i+t}P_{xz}.
+\]
+This also specifies which transpose is used in the trace.
+
+\begin{lemma}\label{lem:pairs}
+The cases in the following table are impossible. The last two
+columns count the terms in the integer certificate.
+\[
+\begin{array}{c|c|c|r|r}
+\text{order}&\text{active coefficients}&b&
+ \text{equalities}&\text{positive forms}\\ \hline
+3&1^5&002&45&8\\
+3&1^6&001&63&15\\
+3&1^6&011&75&46\\
+3&1^6&012&120&8\\
+3&1^6&112&73&49\\
+3&1^7&012&89&31\\ \hline
+4&1^4 2^3&011&144&68\\
+4&1^4 2^3&012&321&116\\
+4&1^5 2^2&012&165&0
+\end{array}
+\]
+Here superscripts denote multiplicities.
+\end{lemma}
+
+\begin{proof}
+The finite identities are given in \texttt{pairs.json}.
+For each row let $D>0$ be the supplied integer. The calculation
+starts with $D(\tr P)^2$, adds the listed signed multiples of
+\eqref{eq:main} and~\eqref{eq:color} at the specified entries, and
+then adds positive integer multiples of $v^*Mv$, with explicit
+integer vectors $v$ and $M$ from~\eqref{eq:pairforms}.
+The program \texttt{pairs.py} expands the expressions and groups
+the products as described above. Every resulting coefficient is
+zero. Taking expectations would therefore give
+\[
+                        0=9D+\sum_j d_j\,\E(v_j^*M_jv_j),
+                        \qquad d_j>0,
+\]
+which is impossible. The last row uses only linear equalities
+in the two-copy entries.
+\end{proof}
+
+There is also a short argument for the first row. Weights $0,3$
+and $2,5$ in the two occupied sectors give $\mu=5/2$ and
+probability $1/6$ at weight zero in the first sector. On this
+logical two-plane the operator $I-W/3$ restricts the marked
+strings to the zero string. Both $I-W/3$ and its product with
+any single-qubit operator on the two unused sites are detected.
+The conditional matrix at the zero string, multiplied by $\sqrt6$,
+would therefore encode a qubit on the two unused sites with either
+one erasable. Recovery on the two disjoint qubits would clone the
+unknown input, a contradiction~\cite{nocloning}.
