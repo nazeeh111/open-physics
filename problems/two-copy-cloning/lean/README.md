@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 705 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 760 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -269,3 +269,7 @@ The [source comparison](../checks/moments_source.py) matches the paper and [JSON
 ## Rounding and growth
 
 [Growth](Cloning/Growth.lean) proves the scalar estimates in [Rounding finite word data](../paper/rounding.pdf). These include the endpoint mass floor, the rational upper comparison from the given coefficient totals, a choice between two variations under the error inequality, their numerical gains and a finite iteration assuming the stated one-step estimates. The projection construction, norm estimates, expansion, rotation equations and derivation of the hypotheses for this game remain outside Lean. The [input checks](../checks/commutators.py) use exact integers and rationals.
+
+## Distinct Schmidt coefficients
+
+[Levels](Cloning/Levels.lean) covers scalar parts of the [paper](../paper/levels.pdf). These include the logarithmic and variance comparisons, the effect of normalizing an ensemble, the loss implied by the path and singular value estimates, the grid threshold change, and the comparison from the 90 residual coefficients. The sign of the two-level quadratic on $[315,340]$ and the bound on the logarithmic mesh are proved in Lean. The constructions of the ensemble and the examples, the reduction from the original game, and the identification and positivity of the large matrices remain outside Lean. The [two integer programs](../checks/levels) check those matrices. The proof of the scalar threshold change alone gives no algorithm for computing $p_k$.
