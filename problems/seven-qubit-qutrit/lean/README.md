@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 319 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 350 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,17 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Individual codewords
+
+Four modules add 31 checked declarations. The [acceptance file](Acceptance.lean) instantiates the diagonal comparison at the physical dimension. It also combines the exceptional linear equations with the probability bounds and tests the middle-row argument on three summands.
+
+- [SparseMass](Q733/SparseMass.lean) checks the two energy budgets, scalar dual and reciprocal bounds, and the parity comparison giving the four-clique implication under the stated bounds.
+- [SparseDirection](Q733/SparseDirection.lean) relates diagonal compression to weighted sums on the 128 physical strings. It checks a scaling identity for zero equations and finite sums in the separation argument.
+- [SparseRatio](Q733/SparseRatio.lean) checks complex elimination in the exceptional support, the ratio identity, the probability contradiction from the stated estimates and propagation of zeros.
+- [SparsePure](Q733/SparsePure.lean) proves the scalar probability limit, the weight implication at saturation, the middle-row cancellation, the odd-parity implication and the cell and incidence inequalities.
+
+The [paper](../support/support.pdf) supplies the geometric and measurement arguments, including the reductions to finite lists. The [external verifiers](../support/checks/README.md) perform the searches and check the actual integer certificates. The connection of these computations to the hypotheses of the Lean lemmas remains outside the formalization.
 
 ## Balanced cuts
 

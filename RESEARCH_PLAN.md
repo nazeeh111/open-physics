@@ -466,6 +466,8 @@ The [paper on single-error spectra and local symmetries](problems/seven-qubit-qu
 
 The [transversal group paper](problems/seven-qubit-qutrit/orders/orders.pdf) treats every product of one-qubit gates preserving the code. In a common set of local bases these products would be commuting Pauli words up to phase. There would be at most eight physical classes and at most four distinct logical actions modulo phase. The exclusions apply to arbitrary complex subspaces. A solution could have no nontrivial product symmetry. [Source archive](problems/seven-qubit-qutrit/orders/arxiv/orders.tar.gz) · [Independent checks](problems/seven-qubit-qutrit/orders/README.md)
 
+The [paper on individual codewords](problems/seven-qubit-qutrit/support/support.pdf) shows that every nonzero word would have at least 11 nonzero entries in every product of local orthonormal bases. The bound rises to 16 when the 210 Pauli means vanish. The proof allows arbitrary complex amplitudes. It leaves open whether a code with more widely supported words exists. [Source archive](problems/seven-qubit-qutrit/support/arxiv/support.tar.gz) · [Independent checks](problems/seven-qubit-qutrit/support/README.md)
+
 **Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
 
 <a id="p15"></a>
