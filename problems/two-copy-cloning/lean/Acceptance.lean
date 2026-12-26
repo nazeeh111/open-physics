@@ -1148,3 +1148,43 @@ end AngleAcceptance
 #print axioms Cloning.Angles.rows
 #print axioms Cloning.Angles.oppositeError
 #print axioms Cloning.Angles.balanceScale
+
+/-! Exact integer comparison and the finite cancellation argument. -/
+section MomentAcceptance
+open Cloning.Moments Cloning.MomentData
+
+example : (checks && margin (total 0) (total 7) (total 8)) = true :=
+  certificate
+
+example {s : ℝ} (hs : Cloning.Root s) :
+    95598 / 10^9 < total 7 / (total 0 : ℝ) +
+      8*total 8 / ((total 0 : ℝ)*(s-1)) - s/2 :=
+  checkedScore hs
+
+example {s b : ℝ} (hs : Cloning.Root s) (hb : -4 ≤ b) :
+    ∃ x : List Atom, (∀ z ∈ x, 0 < z.t) ∧
+      (∀ (f g : ℕ → ℝ), f 4 = g 4 → ∀ k ≤ 37,
+        (plus k x : ℝ)*f k + minus k x*g k =
+        (plus k x : ℝ)*g k + minus k x*f k) ∧
+      95 / 1000000 <
+        (plus 4 x * (total 7 / (total 0 : ℝ) +
+          8*total 8 / ((total 0 : ℝ)*(s-1)) - s/2) + minus 4 x*b) /
+           (plus 4 x + minus 4 x : ℝ) :=
+  simultaneous 37 hs hb
+
+end MomentAcceptance
+
+#print axioms Cloning.Moments.massAppend
+#print axioms Cloning.Moments.stepSums
+#print axioms Cloning.Moments.cancel
+#print axioms Cloning.Moments.positiveScales
+#print axioms Cloning.Moments.oneStep
+#print axioms Cloning.Moments.massBound
+#print axioms Cloning.Moments.scalesExist
+#print axioms Cloning.Moments.gain
+#print axioms Cloning.Moments.sameData
+#print axioms Cloning.Moments.matchedOrders
+#print axioms Cloning.MomentData.certificate
+#print axioms Cloning.MomentData.scoreBound
+#print axioms Cloning.MomentData.checkedScore
+#print axioms Cloning.MomentData.simultaneous
