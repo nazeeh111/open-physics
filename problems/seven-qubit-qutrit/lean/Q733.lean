@@ -57,3 +57,7 @@ import Q733.SparseMass
 import Q733.SparseDirection
 import Q733.SparseRatio
 import Q733.SparsePure
+import Q733.HammingSplit
+import Q733.HammingBias
+import Q733.HammingRank
+import Q733.HammingBessel

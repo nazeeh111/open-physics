@@ -55,3 +55,7 @@ import Cloning.Angles
 import Cloning.Moments
 import Cloning.MomentData
 import Cloning.MomentScore
+import Cloning.BellWords
+import Cloning.ReturnSlope
+import Cloning.Growth
+import Cloning.Levels

@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 350 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 369 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,17 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Classical distance in a codeword
+
+Four modules add 19 declarations. The [acceptance file](Acceptance.lean) instantiates the rank argument with 128 physical coordinates and eight diagonal columns. It also instantiates the Bessel argument with fifteen errors on each of two vectors.
+
+- [HammingRank](Q733/HammingRank.lean) proves the dimension inequality from two orthogonal lists with the same Gram matrix, even at singular rank. It checks the kernel implication, a rank-one test and two-coordinate propagation.
+- [HammingSplit](Q733/HammingSplit.lean) derives the product equation for the two complex coefficients from opposite orientations of a four-point split, including the nonvanishing steps.
+- [HammingBias](Q733/HammingBias.lean) checks logarithms of the modulus equation, cancellation between slices, the change under a bit flip and the equality case from the sums over complementary pairs.
+- [HammingBessel](Q733/HammingBessel.lean) derives the contradiction from Hermitian errors, the two orthonormal families and membership of both companions in the error span of a unit vector. It proves the finite Parseval step and applies Bessel's inequality.
+
+The [paper](../separation/separation.pdf) supplies the identification of the Hamming set, the character decomposition, the construction of the witness vector and the eigenline argument for the exceptional class. The [external checkers](../separation/checks/README.md) verify the finite lists and systems. The modules do not formalize the full theorem.
 
 ## Individual codewords
 
