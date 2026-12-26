@@ -1,6 +1,6 @@
 # Shifted Gram squares for two-copy quantum cloning
 
-For the current bound below $0.574889738306$, apply the [signed estimate](../README.md#signed-estimate-below-the-trial-score) to the transcripts from this directory. The following comparison retains the original trial score for reproducibility.
+For the current bound below $0.57488973830424$, apply the [rounding and growth calculation](../README.md#rounding-and-growth) to the transcripts from this directory. The [earlier signed estimate](../README.md#signed-estimate-below-the-trial-score) uses the same files. The following comparison retains the original trial score for reproducibility.
 
 The comparison is strict for the supremum over all finite local dimensions.
 
@@ -24,6 +24,7 @@ python3 -IBu debits.py --reverse > pivots.log
 python3 -IBu finite.py > finite.log
 python3 -IBu tables.py --logs primary.log finite.log
 python3 -IBu ../../checks/signed_trial.py --logs primary.log finite.log
+python3 -IBu ../../checks/commutators.py --logs primary.log finite.log
 ```
 
 [The first program](bound.py) reads the [integer factors](factors.json.gz), regenerates the signed list, compares the supplied [ledger](ledger.txt.gz) byte for byte, tests the [six diagonal corrections](debits.json.gz) in both orders and adds the [translated terms](projection.json.gz). Differentiated rotations give 278,392 pivots. It verifies the total cost and slope by integer and rational comparisons.

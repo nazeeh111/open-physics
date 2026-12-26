@@ -1,5 +1,29 @@
 # Replaying the unrestricted bounds
 
+## Rounding and growth
+
+The [rounding paper](../paper/rounding.pdf) gives $\omega_2\le\omega_{\rm c}\le U<0.57488973830424$. For scores near the previous upper bound, the fraction of the accepted mass in **each** endpoint after averaging is at least $4379/20000$ in the exact commuting case. The new calculation uses the differentiated rotation table. The finite rotation table is checked against the earlier result.
+
+Run from the problem directory after the [two expansions](expanded/README.md), with the same log files as below. The comparison with the stored JSON checks all ten thresholds. The last command uses NumPy to test the construction on finite examples.
+
+```sh
+python3 -IB checks/commutators.py --logs primary.log finite.log --json \
+  --threshold 0.5748 \
+  --threshold 0.57485 \
+  --threshold 0.5748897383 \
+  --threshold 0.574889738304 \
+  --threshold 0.57488973830424 \
+  --threshold 0.5748897383045 \
+  --threshold 0.574889738305 \
+  --threshold 0.574889738306 \
+  --threshold 0.5748897384 \
+  --threshold 0.575 | cmp - checks/interval-commuting.json
+python3 -IB checks/test_commutators.py
+python3 -IB checks/rounding.py
+```
+
+Omit `--logs primary.log finite.log` to use the printed tables. The three input digests and the size and cost estimates are still checked. The faster `--tables-only` option skips the input scan and changes the `input_sizes_checked` field. Neither option redoes the integer elimination.
+
 ## Signed estimate below the trial score
 
 [Section 6](../paper/bellwords.pdf#page=11) gives $\omega_2\le\omega_{\rm c}<0.574889738306$. It uses the same two tables as the shifted squares, with a new estimate for the signed term. The second calculation using only finite rotations gives $\omega_{\rm c}<0.57488973831$. These comparisons allow equality at the individual rational endpoints.
