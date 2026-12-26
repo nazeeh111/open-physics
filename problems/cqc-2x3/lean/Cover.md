@@ -2,11 +2,11 @@
 
 [Paper](../paper/cover.pdf) · [Analytic and finite verification](../checks/cover/README.md) · [Acceptance file](CoverAcceptance.lean) · [Axiom report](cover-axioms.txt)
 
-**Partial formalization.** The formal conclusion is a theorem about complex matrices of order six, their partial traces and the two actual Born tables. The [fair and supporting-plane regions](Sector.md) have unconditional sign and equality theorems at every rank. The [two information estimates](Information.md) and [signed matrix trials](Trials.md) are also proved. [ComparisonInputs](CQC/ComparisonInputs.lean) takes four inputs covering three regions. The unrestricted sign, quantitative and relative bounds, and equality characterization remain conditional on these comparisons. See [Comparisons](Comparisons.md) for the precise implications, reductions and remaining work.
+**Partial formalization.** The conclusions concern complex matrices of order six, their partial traces and the actual Born tables. The [fair and supporting-plane regions](Sector.md) and the [closed cap](CapBoundary.md) have unconditional sign and equality theorems at every rank. On the cap the larger absolute qubit mean is at least $1999/2000$. The two [cap endpoint inequalities](CapProof.md) have proofs. The sign, quantitative and relative bounds and classification on the entire disk still require further checks.
 
-The [small-square](SmallSquare.md), [cap](Edge.md) and [rectangle](Comparisons.md) proofs supply [ThreeEstimates](CQC/ThreeEstimates.lean) under the new hypotheses. The two cap comparisons have [Weyl coordinates](Weyl.md). The [Gram](Gram.md) and [coefficient](Ledger.md) modules check positivity and polynomial cancellation for explicit witnesses.
+[TileTarget](CQC/TileTarget.lean) and [Tiles](Tiles.md) identify the remaining obligations. There are ten normalized [small-square comparisons](SquareTrace.md), [77 fixed comparisons](RectCatalog.md) and [scalar tests throughout the tiles](CQC/AssembleCertificate.lean). The [comparison guide](Comparisons.md) explains the reduction using the [information estimates](Information.md) and [signed trials](Trials.md). The [matrix verification rules](Rectangles.md), [vertical support](Disk.md), [contact tests](Contact.md) and [dyadic arithmetic](Grid.md) include general implications and an exact check of two signed moment matrices at the first B01 vertex. Their hypotheses must be verified for every use.
 
-The original four-field interface below remains available for reuse. The supporting-plane field now has a proof. Each proof guide includes its own acceptance checks, transitive axiom audit and credits.
+The original four-field interface below remains available. Its supporting-plane and cap fields now have proofs. The [cap guide](CapBoundary.md) gives the separate commands for regenerating and checking the endpoint certificates and the all-rank application. The ordinary Lake build below checks the transfer with both endpoints as arguments.
 
 ## Reproduce the build
 
@@ -17,7 +17,10 @@ lake build CQC.CoverGram CQC.CoverDisk CQC.CoverWeights CQC.CoverReconstruction
 lake build CQC.ThreeEstimates CQC.TrialCap
 lake build CQC.ComparisonInputs CQC.BoxUnrestricted CQC.BoxBounded CQC.BoxTail CQC.ScaleSum
 lake build CQC.GramLift CQC.WeylRecords CQC.GramPlan
-for entry in Axis Sector Testing Trial Small Edge Weyl Gram Ledger Check Comparison Box
+lake build CQC.TileTarget CQC.WeylCatalogProof CQC.WeylLarge CQC.WeylBandProof
+lake build CQC.VerticalMoved CQC.VerticalCurvature CQC.JetInverse CQC.TileMomentSample
+lake build CQC.CapClassification
+for entry in Axis Sector Testing Trial Small Edge Weyl Gram Ledger Check Comparison Box SquareTrace Rectangles Disk Contact Tile Grid GridMoment CapBoundary
 do
   stem=$(printf '%s' "$entry" | tr '[:upper:]' '[:lower:]')
   lake env lean -DwarningAsError=true "$entry"Acceptance.lean > "$stem"-check.txt || exit 1

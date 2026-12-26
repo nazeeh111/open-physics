@@ -12,7 +12,7 @@ $$
 
 and characterizes equality by products and the two perfect-record alternatives of the [main proof](CQC/CoverReduction.lean). The companion theorem `relative_from_comparisons` gives the [relative bound](CQC/CoverRelative.lean) under the same hypotheses.
 
-**This implication is conditional.** The current proof takes the following four arguments before the state or bases. None quantifies over a qubit–qutrit density operator.
+**This implication is conditional.** Both [cap endpoints](CapProof.md) have since been proved, and the [closed-cap transfer](CapBoundary.md) includes every rank. [Tiles](Tiles.md) gives the more detailed form of the remaining comparisons. The current proof takes the following four arguments before the state or bases. None quantifies over a qubit–qutrit density operator.
 
 | Hypothesis | Domain and required conclusion | Proved implication |
 | --- | --- | --- |

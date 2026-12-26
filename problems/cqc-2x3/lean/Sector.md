@@ -2,7 +2,7 @@
 
 [Full preprint](../paper/cover.pdf) · [Original Lean reduction](Cover.md) · [Fair-case checks](AxisAcceptance.lean) · [Sector checks](SectorAcceptance.lean)
 
-**Partial Lean proof.** The [matrix statements](CQC/PlaneRegion.lean) use complex density matrices, partial traces, Born probabilities and entropies in bits. In the domains below no input certificate or unproved entropy inequality is assumed. The remaining [three estimates](CQC/ThreeEstimates.lean) are explicit mathematical hypotheses of the all-state implication.
+**Partial Lean proof.** The [matrix statements](CQC/PlaneRegion.lean) use complex density matrices, partial traces, Born probabilities and entropies in bits. In the domains below no input certificate or unproved entropy inequality is assumed. The [three-estimate implication](CQC/ThreeEstimates.lean) records the other regions. The [closed cap](CapBoundary.md) now has a separate proof, and [Tiles](Tiles.md) describes the remaining inputs.
 
 ## What is proved
 
