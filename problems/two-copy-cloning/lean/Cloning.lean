@@ -52,3 +52,6 @@ import Cloning.JointInputs
 import Cloning.Shifts
 import Cloning.Qubit
 import Cloning.Angles
+import Cloning.Moments
+import Cloning.MomentData
+import Cloning.MomentScore

@@ -1,6 +1,6 @@
 # Two copies of the quantum cloning game
 
-**Status on 24 December 2026. Partial progress.** The exact unrestricted value remains open. Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The present bounds are
+**Status on 26 December 2026. Partial progress.** The exact unrestricted value remains open. Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The present bounds are
 
 ```math
 \frac{\tau}{16}\;\le\;\omega_2\;<\;
@@ -16,6 +16,8 @@ The achievable score is $0.57481515620563046788\ldots$. [Liuning Peng](https://g
 ## Papers and results
 
 - **[Shifted Gram squares for two-copy quantum cloning](paper/projection.pdf)** proves the displayed bound. It translates three families of long words by shorter ones. A one-sided eigenvector equation evaluated at a trial score gives another cancellation with a controlled error. The two expansions agree on 640,017 signed coefficients. Both the derivative and finite-rotation calculations yield a strict comparison. [LaTeX](paper/projection.tex) · [Source archive](paper/arxiv/projection.tar.gz) · [Reproduction](certificate/expanded/README.md) · [Interval](checks/interval-projected.json) · [Lean scope](lean/README.md#shifted-gram-squares)
+
+- **[A missing power sum and trace bounds for two-copy quantum cloning](paper/moments.pdf)** proves a limitation of the four-setting method. For every degree $m$ there are inputs of dimension $O(m^9)$ for which all separate traces through degree $m$ agree on the five prescribed matrices, while a one-sided estimate exceeds its target by more than $0.000095$. The scalar construction has sharp order $m^{2r+1}$ for a missing power of fixed order $r$. Neither result changes the unrestricted interval. [LaTeX](paper/moments.tex) · [Source archive](paper/arxiv/moments.tar.gz) · [Inputs](checks/moments.json) · [Integer check](checks/moments.py) · [Rational check](checks/moments_cross.py) · [Source comparison](checks/moments_source.py) · [Lean scope](lean/README.md#a-missing-power-sum-and-separate-trace-bounds)
 
 - **[Bit flips and near-optimal states in two-copy quantum cloning](paper/angles.pdf)** proves the value $\tau/16$ in two classes. Both require the four original tested computational bits to commute on each side. Conjugate the endpoint bit on one wire by the mixed flip on the other. In the first class each pair of original and conjugated bits has squared principal cosines in $[0,1/8]\cup\{1\}$. In the second, for each mixed question at least one player's conjugate commutes with that player's two endpoint bits. Optimal pure states are coherent sums of blocks of dimension eight per player. The referee marginals form a segment. [LaTeX](paper/angles.tex) · [Source archive](paper/arxiv/angles.tar.gz) · [Angles](checks/angles.py) · [Designated players](checks/angles_designated.py) · [Second check](checks/angles_cross.py) · [Gates](checks/angles_game.py) · [Lean scope](lean/README.md#bit-flips-and-near-optimal-states)
 
@@ -247,6 +249,10 @@ python3 -IB checks/array_rank_cross.py
 python3 -IB checks/array_rank_exact.py
 python3 -IB checks/array_rank_examples.py
 python3 -IB checks/array_joint.py
+python3 -IB checks/moments.py
+python3 -IB checks/moments_cross.py
+python3 -IB checks/moments_source.py
+python3 -IB checks/price_family.py
 python3 -IB checks/angles.py
 python3 -IB checks/angles_designated.py
 python3 -IB checks/angles_cross.py
@@ -287,6 +293,8 @@ The [two-direction check](checks/directions.py) reads the coefficients from the 
 
 The [product-input verifier](checks/array_rank.py) checks five positive forms by integer intervals. A [second calculation](checks/array_rank_cross.py) checks the inverse and the pivots independently. A [third](checks/array_rank_exact.py) verifies all 200 coefficient equations in a polynomial quotient ring. The [examples](checks/array_rank_examples.py) include the support enumeration. The [rank-two test](checks/array_joint.py) checks the weaker vanishing condition, the scalar reductions and a direct example. The [scalar multiplier example](checks/scalar_multiplier.py) concerns a [failed proof method](ROUTES.md#a-scalar-multiplier-in-the-four-setting-test).
 
+The two [trace calculations](paper/moments.pdf#page=7) use Python 3.10 or later without external libraries. One uses signed minors and the other checks all 625 ordered traces. The source comparison parses the printed inputs and the constants in Lean. The [test of a family of prices](checks/price_family.py) checks a separate [obstruction](ROUTES.md#a-fifteen-parameter-family-of-prices-for-orthogonal-records) with the full endpoint penalty. Its directions need not be physical records.
+
 The [interval check for the flips](checks/angles.py) verifies 45 strictly positive Bernstein coefficients. For [designated players](checks/angles_designated.py) both choices of the player at the second question are covered. The [second calculation](checks/angles_cross.py) changes polynomial basis and eliminates the other two coordinates. The [sign list](checks/angles_lean.py) must match the 1,934 primitive triples checked in Lean. The [direct Bell tests](checks/angles_game.py) use NumPy.
 
 The [readout verifier](checks/qubit.py) checks the 366 rectangles in the [two-angle cover](checks/qubit.json.gz). The [second verifier](checks/qubit_cross.py) works from sector addresses and checks the smaller caps by subdivision. The [witness](checks/qubit_witness.py) uses rational rotations. The [complex examples](checks/qubit_orientation.py) require NumPy and test the adjoint conventions.
@@ -317,7 +325,7 @@ The [channel test](checks/channels.py) compares every output entry on a mixed st
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles moments` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 
