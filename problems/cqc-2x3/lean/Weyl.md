@@ -1,6 +1,6 @@
 # Qutrit coordinates for the complementary correlations estimate
 
-[WeylCap.lean](CQC/WeylCap.lean) reduces the two matrix tests in [Edge.md](Edge.md) to explicit real polynomial inequalities. The reduction works for **every pair of unbiased complex qutrit frames**. The trace and symmetry statements have no certificate hypotheses. The two polynomial inequalities remain inputs in [physical_cap](CQC/WeylCap.lean).
+[WeylCap.lean](CQC/WeylCap.lean) reduces the two matrix tests in [Edge.md](Edge.md) to explicit real polynomial inequalities. The reduction works for **every pair of unbiased complex qutrit frames**. The trace and symmetry statements have no certificate hypotheses. The [endpoint certificates](CapProof.md) prove the two inputs to [physical_cap](CQC/WeylCap.lean).
 
 ## Why the coordinates suffice
 
@@ -17,7 +17,7 @@ Here the Fourier coefficients represent $T,U,V$ themselves. The [numerical witne
 
 ## Scope and replay
 
-`CQC.Cover.Weyl.Test d` is a universal inequality for conjugate-symmetric coefficients with the stated eigenvalue interval for the second observable and two homogeneous centering equations. It need not assume a normalization. The hypotheses at $d=0$ and $d=1/20$ are still explicit. This work proves that they suffice for the physical cap estimate. The other regions remain separate.
+`CQC.Cover.Weyl.Test d` is a universal inequality for conjugate-symmetric coefficients with the stated eigenvalue interval for the second observable and two homogeneous centering equations. It need not assume a normalization. The tests at $d=0$ and $d=1/20$ suffice for the physical cap estimate. See [the assembly theorem](certificates/CQC/CapProved.lean) for their joint use.
 
 With the pinned Lean 4.19.0 project, run
 

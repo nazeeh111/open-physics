@@ -1,6 +1,6 @@
 # Checking trace polynomials in the Lean kernel
 
-This part of the [qubit–qutrit project](../README.md) connects Hermitian trace expansions to the integer matrix checker. It covers the general rules for combining an ordinary Gram form, a localizing form for a spectral interval, and the two centering equations. The final [Weyl.settle](CQC/WeylRecords.lean) is an implication. A proof of a particular endpoint still requires the coefficient data and the checks in its hypotheses.
+This part of the [qubit–qutrit project](../README.md) connects Hermitian trace expansions to the integer matrix checker. It covers the general rules for combining an ordinary Gram form, a localizing form for a spectral interval, and the two centering equations. The final [Weyl.settle](CQC/WeylRecords.lean) is an implication. The [two endpoint proofs](CapProof.md) verify its hypotheses with the published coefficient data.
 
 ## What a checked identity says
 

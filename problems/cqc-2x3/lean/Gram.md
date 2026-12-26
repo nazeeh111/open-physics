@@ -7,7 +7,7 @@ $$
 \sum_{i,j} H_{ij}\operatorname{Re}(\overline{z_i}z_j)\ge 0.
 $$
 
-This is a statement about a real quadratic form on complex inputs. The displayed statement does not assert symmetry for arbitrary arrays, or any identity between the form and a particular trace polynomial. The remaining polynomial identities are separate from the positivity tests. See [Weyl.md](Weyl.md) and [Edge.md](Edge.md) for the cap reduction.
+This is a statement about a real quadratic form on complex inputs. The displayed statement does not assert symmetry for arbitrary arrays, or any identity between the form and a particular trace polynomial. The [two endpoint proofs](CapProof.md) supply the cap polynomial identities separately from the positivity tests. See [Weyl.md](Weyl.md) and [Edge.md](Edge.md) for the cap reduction.
 
 ## What the kernel verifies
 

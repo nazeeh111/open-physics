@@ -1,6 +1,6 @@
 # A measurement with a nearly certain outcome
 
-[EdgeCap.lean](CQC/EdgeCap.lean) supplies the cap estimate of [ThreeEstimates](CQC/ThreeEstimates.lean) **assuming two explicit qutrit inequalities**. The scalar estimate, including the closed disk, is unconditional. These results formalize Appendix C of the [paper](../paper/cover.tex). The larger signed mean is denoted by $x$ in the scalar files. The region interface orders the absolute means and uses $z$ for the larger one.
+[EdgeCap.lean](CQC/EdgeCap.lean) supplies the cap estimate of [ThreeEstimates](CQC/ThreeEstimates.lean) from two explicit qutrit inequalities. The [endpoint certificates](CapProof.md) supply both hypotheses. The scalar estimate, including the closed disk, is unconditional. These results formalize Appendix C of the [paper](../paper/cover.tex). The larger signed mean is denoted by $x$ in the scalar files. The region interface orders the absolute means and uses $z$ for the larger one.
 
 ## Checked statements
 
@@ -13,7 +13,7 @@ $$
 
 The mixed coefficient has its sign. The proof uses [averaged derivatives](CQC/EdgeAverage.lean), [a tangent estimate](CQC/EdgeTangent.lean), [bounds on the slopes](CQC/EdgeSlopes.lean) and [a global comparison](CQC/EdgeSupport.lean). The extension to the circle includes the points $u=0$. [EdgeScores](CQC/EdgeScores.lean) identifies this scalar cost with the one used in the [signed trial](Trials.md).
 
-* [EdgeComparison](CQC/EdgeComparison.lean) specifies the remaining tests. For a Hermitian $T$ with $\operatorname{Tr}(T^2)=1$, put $\langle H\rangle=\operatorname{Re}\operatorname{Tr}(T^2H)$, $\mathcal I(H)=\langle H^2\rangle-\operatorname{Re}\operatorname{Tr}(THTH)$ and $\Gamma(H)=\langle H^2\rangle-2\mathcal I(H)/3$. The observables $U,V$ are diagonal in unbiased qutrit frames, both are centered in this state, and the spectrum of $V$ lies in $[-2,1/100]$. For $d=0,1/20$ the required tests are
+* [EdgeComparison](CQC/EdgeComparison.lean) specifies the two tests. For a Hermitian $T$ with $\operatorname{Tr}(T^2)=1$, put $\langle H\rangle=\operatorname{Re}\operatorname{Tr}(T^2H)$, $\mathcal I(H)=\langle H^2\rangle-\operatorname{Re}\operatorname{Tr}(THTH)$ and $\Gamma(H)=\langle H^2\rangle-2\mathcal I(H)/3$. The observables $U,V$ are diagonal in unbiased qutrit frames, both are centered in this state, and the spectrum of $V$ lies in $[-2,1/100]$. For $d=0,1/20$ the required tests are
 
 $$
 \begin{aligned}
@@ -26,7 +26,7 @@ $$
 
 The test at $1/20$ corresponds to H00 and the test at zero to H01 in [endpoints.py](../checks/cover/endpoints.py). Their interpolation, [signed rescaling](CQC/EdgeRescale.lean) and [cancellation of the mixed terms](CQC/EdgePayment.lean) are proved here.
 
-* [CapTests.region](CQC/EdgeCap.lean) proves the physical estimate with coefficient $1/500$ from these two tests. [EdgeAcceptance.lean](EdgeAcceptance.lean) applies it to the common reduction. The last declaration takes the small square and rectangular estimates as additional hypotheses. It covers all ranks through the existing reduction. The unconditional all-rank sign still requires these hypotheses to be discharged in Lean.
+* [CapTests.region](CQC/EdgeCap.lean) proves the physical estimate with coefficient $1/500$ from these two tests. [EdgeAcceptance.lean](EdgeAcceptance.lean) applies it to the common reduction. The last declaration takes the small square and rectangular estimates as additional hypotheses. It covers all ranks through the existing reduction. The [cap theorem](certificates/CQC/CapProved.lean) discharges the endpoint premise, leaving the other regional estimates to the common reduction.
 
 ## Reproduction
 
