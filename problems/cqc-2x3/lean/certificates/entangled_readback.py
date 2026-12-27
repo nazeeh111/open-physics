@@ -1,4 +1,5 @@
 """Optional direct matrix comparison for the U01 examples. Requires NumPy."""
+import argparse
 from decimal import Decimal as D, getcontext
 from fractions import Fraction as F
 from pathlib import Path
@@ -91,10 +92,14 @@ def check(x, z, m, t):
 
 def main():
     getcontext().prec = 78
-    data = [(check(*v), v) for v in exact.cases()]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--both", action="store_true", help="include the adjacent rectangle")
+    both = parser.parse_args().both
+    cases = exact.adjacent_cases() if both else exact.cases()
+    data = [(check(*v), v) for v in cases]
     error = max(a[0] for a, v in data)
-    require(len(data) == 80 and error < 2e-14, "matrix comparison")
-    print("Verified 80 complex matrices, including both Born tables and partial transposes.")
+    require(len(data) == (260 if both else 80) and error < 2e-14, "matrix comparison")
+    print(f"Verified {len(data)} complex matrices, including both Born tables and partial transposes.")
     print("Maximum absolute difference in bits", error)
     print("Minimum mixed entangled gap in bits", min(a[1] for a, v in data if v[-1] == F(1, 2)))
 

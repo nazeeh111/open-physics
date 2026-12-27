@@ -52,6 +52,16 @@ The remaining eigenvalues are $tp/m$ and $tq/m$, each repeated $m-1$ times, and 
 
 The sample uses both signs on each edge, omitting the duplicate sign of zero. The interior pair has absolute values $(1/200,119/320)$. There are sixteen signed pairs, each giving one pure state, two entangled mixtures at $t=1/2$, and two products at $t=1$. The check certifies $G_2>37/100$ bit on all 32 entangled mixtures. This bound is specific to the examples.
 
+### The common edge at $z=3/8$
+
+The optional `--both` test also samples the adjacent rectangle $0\le x\le 1/25$, $3/8\le z\le 2/5$. It adds all sign choices for
+
+$$
+ |a|\in\{0,1/100,1/50,1/25\},\qquad |b|\in\{3/8,31/80,2/5\}.
+$$
+
+These give $7\cdot6=42$ signed pairs. Six are already in the first sample, all on the common edge. Thus the combined test uses $16+42-6=52$ pairs. It checks 52 pure states, 104 entangled mixtures and 104 products. For **all 104 mixtures** the rational calculation certifies $G_2>9/25$ bit. In the numerical comparison the smallest mixed gap is about $0.36242$ bit. The stronger $37/100$ lower bound above is retained only for the first sample. Neither sample supplies a uniform positive gap on a rectangle. In particular, the products have zero gap.
+
 Square roots are enclosed by integer squares. The logarithm calculation reduces each positive probability to $v\in[1,2)$ by powers of two. It expands $\ln v$ in $w=(v-1)/(v+1)$, with remainder after $n$ terms at most $2w^{2n+1}/((2n+1)(1-w^2))$. Zero masses are omitted exactly. The calculation rejects an interval touching zero unless it is identically zero. The [optional readback](certificates/entangled_readback.py) constructs the complex six-dimensional matrices, takes both partial traces and diagonalizes the states numerically. The interval bound is independent of that calculation.
 
 ## Reproduction
@@ -65,12 +75,14 @@ lake env lean -s131072 -DwarningAsError=true WitnessAcceptance.lean > "$tmp/witn
 cmp witness-axioms.txt "$tmp/witness.txt"
 lake env python3 -IB certificates/entry_replay.py "$tmp/entry" --entry U01_0001
 python3 -IB certificates/entangled_entry.py ../checks/cover/tiles
+python3 -IB certificates/entangled_entry.py ../checks/cover/tiles --both
 ~~~
 
 The exact calculation uses only the Python standard library. The optional numerical comparison requires NumPy.
 
 ~~~sh
 python3 -IB certificates/entangled_readback.py
+python3 -IB certificates/entangled_readback.py --both
 ~~~
 
 Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed the two coordinated proofs of the disk and matrix conditions, the fixed-mean transfer and the independent tests. The [paper](../paper/cover.pdf) gives the full computer-assisted result and credits the underlying contributions.

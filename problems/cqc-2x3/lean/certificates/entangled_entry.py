@@ -1,4 +1,4 @@
-"""Regression on the first unrestricted rectangle, including all four edges.
+"""Regression on one or two adjacent unrestricted rectangles, including their edges.
 
 Test the entropy conclusions on pure states, entangled mixtures of ranks
 four and six, and products. All interval endpoints are rational.
@@ -136,7 +136,8 @@ def example(x, z, m, t):
     if t == 1:
         require(covers(g, 0) and covers(reserve, 0), "product")
     else:
-        require(bits.l > F(37, 100), "strict entropy bound")
+        original = abs(x) <= F(1, 100) and F(59, 160) <= abs(z) <= F(3, 8)
+        require(bits.l > (F(37, 100) if original else F(9, 25)), "strict entropy bound")
         if x:
             require(iq.l > 0 and ir.l > 0 and g.l > reserve.h/400000000 > 0, "variance bound")
     return rank, bits, joint, q, r
@@ -151,25 +152,46 @@ def cases():
                     yield x, z, m, t
 
 
-def check(tiles):
+def adjacent_cases():
+    # Include both signs without double-counting the common edge or the sign of zero.
+    group = set(cases())
+    for a in (F(0), F(1, 100), F(1, 50), F(1, 25)):
+        for b in (F(3, 8), F(31, 80), F(2, 5)):
+            for x in {a, -a}:
+                for z in (b, -b):
+                    for m, t in [(2, F(0)), (2, F(1, 2)), (3, F(1, 2)), (2, F(1)), (3, F(1))]:
+                        group.add((x, z, m, t))
+    return sorted(group)
+
+
+def check(tiles, both=False):
     sys.path.insert(0, str(tiles.parent))
     from grams import read_file
     bases()
-    box = read_file(tiles/"U01.gz")["rectangles"][0][0]
+    source = read_file(tiles/"U01.gz")["rectangles"]
+    box = source[0][0]
     require(box == [0, 1000000, 36875000, 37500000], "wrong rectangle")
+    rectangles = [box]
+    if both:
+        require(source[10][0] == [0, 4000000, 37500000, 40000000], "eleventh rectangle")
+        rectangles.append(source[10][0])
     counts = {}
-    for x, z, m, t in cases():
-        require(box[0] <= abs(x)*10**8 <= box[1] and
-                box[2] <= abs(z)*10**8 <= box[3], "rectangle")
+    for x, z, m, t in (adjacent_cases() if both else cases()):
+        require(any(a <= abs(x)*10**8 <= b and u <= abs(z)*10**8 <= v
+                    for a, b, u, v in rectangles), "rectangle")
         rank, *_ = example(x, z, m, t)
         counts[t, rank] = counts.get((t, rank), 0)+1
-    require(sorted(counts.values()) == [16]*5, "case count")
-    print("Checked 16 pure states, 32 entangled mixtures and 32 products.")
-    print("The entangled mixtures have ranks four and six and gaps above 37/100 bit.")
+    n = 52 if both else 16
+    require(sorted(counts.values()) == [n]*5, "case count")
+    gap = "9/25" if both else "37/100"
+    print(f"Checked {n} pure states, {2*n} entangled mixtures and {2*n} products.")
+    print(f"The entangled mixtures have ranks four and six and gaps above {gap} bit.")
     print("Checked both signed means, the two MUB pairs, zero eigenvalues and empty columns.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tiles", type=Path)
-    check(parser.parse_args().tiles.resolve())
+    parser.add_argument("--both", action="store_true", help="include the adjacent rectangle")
+    args = parser.parse_args()
+    check(args.tiles.resolve(), args.both)
