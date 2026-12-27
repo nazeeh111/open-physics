@@ -10,11 +10,11 @@ When $xz$ is nonzero the division needed to construct $A',D'$ preserves both cen
 
 [Square.target_eq](CQC/WeylSquare.lean) evaluates the homogeneous polynomial at the actual Weyl coefficients of $T=\sqrt C,A,D$. If $\operatorname{Tr}C=1$ it gives exactly one ninth of the difference between the two sides. The factor comes from two normalized traces. The proof uses the positive semidefinite square root and works for singular $C$.
 
-## What remains to check
+## Finite verification
 
 For each ordered pair $0\le j\le i<4$, the hypothesis `Square.Suffices i j` requires the real part of the specified quartic trace polynomial to be nonnegative on conjugate-symmetric coefficients with the two centering equations. The first and second parameter choices are independent. The proof of [Square.ten](CQC/WeylSquare.lean) applies the ten hypotheses to the physical small-square reduction.
 
-[WeylSquareCheck.lean](CQC/WeylSquareCheck.lean) supplies the proof rules for the ten coefficient checks. The two constant score modes, the separate trace of either score, and unrestricted scalar signs all enter the calculation. A list of integer matrices and a set of coefficient summaries still have to satisfy the checks. The general implications alone leave these ten comparisons open in Lean.
+[WeylSquareCheck.lean](CQC/WeylSquareCheck.lean) supplies the proof rules for the ten coefficient checks. The two constant score modes, the separate trace of either score, and unrestricted scalar signs all enter the calculation. The [certificate replay](SquareProof.md) applies those rules to the ten vertices and supplies the small-square regional result.
 
 ## Replay
 
