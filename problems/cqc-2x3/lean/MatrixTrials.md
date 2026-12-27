@@ -20,6 +20,24 @@ python3 -IB certificates/matrix_regression.py
 
 The [rational regression tests](certificates/matrix_regression.py) check 16,000 inclusions at fixed sample points, both signs of the reciprocal, interval division and degenerate cases. They expand the mixed series independently at three arguments and four truncation lengths. They also test the three actual pairs of matrices, replacing a pivot permutation, removing the trial coefficients and changing the leaf count in turn. These tests run outside Lean.
 
+## What a rejected control means
+
+The [two-dimensional examples](MatrixExamples.lean) use the matrix decision with two pivots. The test checks every coordinate. It rejects a missing pivot, a singular diagonal matrix and the indefinite matrix with diagonal entries one and off-diagonal entries two.
+
+Consider $\operatorname{diag}(1,1+2x^2)$ for $-1\le x\le1$. Its second diagonal entry has Bernstein controls $3,-1,3$ in degree two. The strict test fails at the middle control even though the matrix is positive definite everywhere. On substituting $x=(u-1)/2$ or $x=(u+1)/2$, the second entry becomes
+
+$$
+\frac32-u+\frac12u^2\quad\text{or}\quad\frac32+u+\frac12u^2.
+$$
+
+The controls are now $3,1,1$ or $1,1,3$. Lean checks both resulting matrices, including all nine controls after extending trivially in the second variable. The theorem `no_gap` proves that every point of the original parameter domain has a representative in one of these two cells with the same polynomial value. Thus failure of a strict test can be resolved without changing the trial or removing any points.
+
+~~~sh
+lake build CQC.JetMatrix
+lake env lean -s131072 -DwarningAsError=true MatrixExamples.lean > "$tmp/examples.txt"
+cmp matrix-examples-axioms.txt "$tmp/examples.txt"
+~~~
+
 ## Reconstructing a proposal
 
 The [proposal generator](certificates/matrix_guides.py) checks the 125 input digests, copies the paper's C++ checker into a new directory and instruments that copy to report its subdivision and pivot choices. A C++20 compiler is needed for this step. The signs of all the pivots still have to be checked using the interval operations of the intended verifier.
