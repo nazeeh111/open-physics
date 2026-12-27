@@ -63,4 +63,4 @@ cmp corner.actual corner-axioms.txt
 python3 -IB certificates/corner_moments.py ../checks/cover/tiles
 ```
 
-The [acceptance file](CornerAcceptance.lean) audits the general theorems. The numerical check is separate from kernel verification of the concrete arrays.
+The [acceptance file](CornerAcceptance.lean) audits the general theorems. The [archive replay](RectangleChecks.md) checks the concrete arrays in the Lean kernel. The Python calculation above is an independent check.
