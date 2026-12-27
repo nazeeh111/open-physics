@@ -4,6 +4,8 @@
 
 The question for each rectangle is whether two real symmetric matrices are positive semidefinite throughout it. Subdivision makes the interval bounds tighter. On each smaller rectangle the verifier tests nine Bernstein controls for each of the two matrices. Passing all eighteen is sufficient. A failed bound can mean that the enclosure was too wide.
 
+The [executable Lean test](MatrixExecution.md) uses integer fields and caches the intermediate matrices. Lean proves it agrees with the full test on every input, including an input that fails.
+
 ## What passed
 
 The separate calculation with unbounded Python integers gave the following results. The rightmost column gives the smallest lower endpoint encountered during elimination, multiplied by $2^{43}$.

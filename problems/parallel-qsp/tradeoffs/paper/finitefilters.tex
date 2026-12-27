@@ -1,0 +1,158 @@
+\subsection{Extra cubic slots or a new filter?}\label{sec:finitefilters}
+
+There are two different design tasks. We first keep a given
+polynomial and allow more slots. Then we keep the number of
+slots and allow the polynomial to change within an error tolerance.
+In both cases $A$ is the product of the squared local norms.
+The following results are for mathematical filters before gate
+rounding.
+
+\paragraph{Keeping the polynomial.}
+For the rational projections of $\exp(-x^2/16)$ used in the
+cap comparison, Table~\ref{tab:widths} gives the \emph{least}
+width with $q=3$ at which $A\le1.01$. For example at degree
+240, raising the width from 40 to 43 reduces the multiplier
+from over $1.38$ to below $1.000381$. No width at most 42 can
+give the specified $1\%$ margin. All three calculations refer
+to the same polynomial. Its error is at most $10^{-419}$.
+
+\begin{table}[ht]
+\centering
+\caption{Least cubic width $k$ at multiplier at most $1.01$.
+The lower bounds apply to all assignments at the stated widths.
+The last column uses one certified assignment.}
+\label{tab:widths}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Degree & Full width & $k$ & Lower at $m/3$ & Lower at $k-1$ & Upper at $k$\\
+\midrule
+24 & 4 & 5 & 1.181248 & 1.181248 & 1.002332\\
+48 & 8 & 9 & 1.206202 & 1.206202 & 1.001615\\
+72 & 12 & 13 & 1.230419 & 1.230419 & 1.008163\\
+96 & 16 & 18 & 1.253958 & 1.029777 & 1.007850\\
+120 & 20 & 22 & 1.276722 & 1.062323 & 1.001262\\
+144 & 24 & 26 & 1.298740 & 1.093943 & 1.000237\\
+192 & 32 & 35 & 1.340807 & 1.015660 & 1.001638\\
+240 & 40 & 43 & 1.380696 & 1.061755 & 1.000381\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is a lower certificate using three probes, valid also
+with spare capacity. Write the fixed response as
+$P(x)=c\prod_i d_i(x)$ where $d_i(x)=|x-z_i|^2$.
+Choose points $t_0,t_-,t_+$ of $I$ with $P(t_0)>0$.
+Sort the two ratios $d_i(t_\pm)/d_i(t_0)$ as $l_i\le h_i$.
+Let $q=2r+1$ and take any subset $S$ of $2rk+j$ labels
+with $j\ge1$. At least $j$ bins have all $q$ entries in $S$.
+In each of $j$ such bins, at least $r+1$ entries prefer
+the same probe out of $t_-,t_+$. Test there and test the
+remaining bins at $t_0$. Writing parentheses for increasing
+order separately among the labels in $S$ gives
+\begin{equation}\label{eq:threepoint}
+ A\ge P(t_0)\prod_{i=1}^{(r+1)j}h_{(i)}
+                       \prod_{i=1}^{rj}l_{(i)} .
+\end{equation}
+Indeed choose exactly $r+1$ preferred entries per tested bin
+and use the smaller ratios for all others there. The two
+separate lower bounds on the products are valid even if the
+orders use some of the same labels. The program tests zero
+and the endpoints, varying $j$ and taking prefixes by
+decreasing $h_i/l_i$ or $h_i$ using lower estimates of the
+ratios. Any ordering is valid. Disks bound numerator distances
+below and denominator distances above.
+
+For the assignments set $N=m/2$, $L=N-k$ and $h=2k-N$.
+Order the $N$ mirror pairs by decreasing $|\Re(1/z)|$ of
+a disk center. Use the first $h$ pairs in order, selecting
+$L$ of them to make two complementary triples each. For
+selection $j=1,\ldots,L$ use also pairs $k+1-j,k+j$ in
+one-based indexing. Give their two entries in one triple
+the opposite sign of the real part to that of the first
+entry and reflect for the other triple. The unused pairs in
+the first $h$ stay intact. These lists cover the labels once
+since $k-L=h$. A dynamic program indexed by processed pairs
+and selections minimizes the product of proxy norms over
+this family. It has $O(m^2)$ states and uses integer scores
+from 33 uniform probes with each squared distance scaled
+by $2^{64}$ and rounded down. Only the proposals use that
+grid. The checker verifies root disks and continuous norms
+as above. An earlier solution can always be padded by constants.
+The file \texttt{counts/width/study.csv} distinguishes the
+38 proposed assignments from the best upper bounds so far.
+
+\paragraph{Redesign at fixed width.}
+At $k=8$, $\tau=1$, take $\eta=10^{-27}$. A design with
+cubic amplitudes attains $A=1-\eta$, even allowing comparison
+with arbitrary interval probabilities of degree at most six.
+Its normalized product $P$ has degree 48 and satisfies
+\[
+    \norm{P-f}\le 5.38\cdot10^{-31},\qquad
+    |P(x)-f(x)|\le1.89\cdot10^{-28}x^2 .
+\]
+Use~\eqref{eq:floortest}. Even if the multiplier is unrestricted,
+eight quadratic amplitudes cannot reach that accuracy.
+Their degree is at most 32 and the next Laurent coefficient
+of the target has magnitude at least
+$\tfrac12(1/4)^{17}/17!>8.18\cdot10^{-26}$.
+By comparison, the four fixed responses at $m=24$ obtained
+by shifting the last Chebyshev coefficient in the earlier
+experiment all meet this tolerance but each requires a cubic
+multiplier above $1.16$.
+
+To propose a filter we solve for several triples of complex
+numbers $(a,b,c)$ with $\Re a=\Re b+\Re c$. Each triple supplies
+an amplitude $(1-a x)(1+b x)(1+c x)$ and its reflection.
+For each $v$ among $a,b,c$ put $z=v/(1+\sqrt{1-v^2})$, using
+the branch with $|z|<1$. Since
+$1-v\cos t=(1-z\exp(\ii t))(1-z\exp(-\ii t))/(1+z^2)$,
+the coefficient of $T_{2j}$ in $\log P$ is
+$-(4/j)\sum_v\Re(z^{2j})$ for $j\ge1$. The desired values
+are $-\tau/2$ at $j=1$ and zero at larger $j$.
+The constant term is fixed by $P(0)=1$. The code rescales
+the moments and takes damped or minimum-norm Newton steps,
+then rounds the free variables to dyadics. It recomputes
+$\Re a$ by addition. The supplied starting values are part
+of the recipes. The search need not converge.
+
+\paragraph{Verification and reuse.}
+The checker multiplies the local squared moduli $p$ as integer
+polynomials divided by powers of two. It tests $p(0)=1$,
+$p'(0)=0$ and nonnegative Bernstein controls of $(1-p)/x^2$
+on $I$. For the full product of degree $2m$ it bounds both
+$P-f$ and $(P-f)/x^2$ by the sum of absolute Chebyshev
+coefficients after Taylor truncation through $J=2m+8$ in $x^2$.
+If the $m$ nonconstant coefficients were rounded down on a
+$2^{-b}$ grid, the total allowance for both calculations is
+\[
+              m2^{-b}+\tau^{J+1}/(J+1)! .
+\]
+Indeed before division both errors carry a factor $x^2$.
+For a bound $Q$ on the quotient,~\eqref{eq:floortest} applies
+at $\eta\ge Q/(Q+\tau/(1+\tau))$.
+The 20 examples in \texttt{counts/flat} attain the minimum
+at their respective rounded tolerances. For 11 the Laurent
+test also excludes all lower caps at the same width.
+These are selected successful searches. For instance the
+degree-240 solver reached its iteration limit from one
+starting point before succeeding from a different one.
+
+A block for $\tau_i$ can be used at any $0<s_i\le1$ by
+substituting $\sqrt{s_i}\,x$. A product of blocks has parameter
+$\sum_i s_i\tau_i$ and quotient bound $\sum_i s_iQ_i$ by
+telescoping since all factors and targets have norms at most
+one. The planner minimizes active slots subject to this
+sufficient inequality using the printed upper bounds on $Q_i$.
+Indeed for any multiset of blocks minimize the linear error
+bound on the slice $\sum_i s_i\tau_i=\tau$ of the unit cube.
+At a vertex at most one coordinate is fractional. Delete
+zeros. The two available base parameters are $1$ and $1/16$,
+so the full blocks have total parameter in sixteenths.
+For each slot count and attainable total below $\tau$ keep
+the minimum loss, trying every block as the last, possibly
+scaled, one. Positive losses justify discarding costs already
+over budget. The output carries the integer filters and
+rational substitutions, so it can be checked independently
+of the search table. Failure of this planner leaves general
+feasibility open.

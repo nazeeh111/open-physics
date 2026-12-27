@@ -1,0 +1,134 @@
+\subsection{Exact covers at higher degree}\label{sec:cover}
+
+For small $q$ one can often prove optimality without traversing all
+partitions. The implementation uses standard methods from integer
+programming, including set partitioning, branching on pairs as in
+Ryan and Foster~\cite{RF} and subset-row inequalities as in
+Jepsen et al.~\cite{Subset}. We give the certification details
+because near ties in products of norms can defeat tests based on
+floating-point objective values.
+
+Pad the list to $n=kq$ by distinct labels of modulus one.
+Enumerate the $\binom nq$ possible rows, each a set of $q$ labels.
+For row $A$ let $M_A$ be the squared norm of its monic product
+with units for the padding. Enclose each true root in a rational
+rectangle from its certified disk. At any rational point of $I$,
+the product of the squared distances to the rectangles is a lower
+bound on $M_A$. Use the largest of these bounds from $-1,0,1$
+and an optional fourth probe specific to $A$, giving $L_A$.
+A linear program on the logs proposes positive rational prices
+$p_i$, checked on \emph{every} row to satisfy
+\[
+                   P_A=\prod_{i\in A}p_i\le L_A .
+\]
+The objective is to maximize $\sum_i\log p_i$ subject to the log
+constraints. There are no repeated labels within a row, unlike
+the relaxation of Section~\ref{sec:transport}. A mixed integer
+program on promising rows proposes covers. The choice between
+these and the starting partition uses certified upper bounds.
+
+\paragraph{An alternative test for a unique optimum.}
+Instead one may price a particular candidate cover from above.
+For each selected row require $P_A\ge U_A$, where $U_A$ bounds
+its squared norm from above. For every other row require
+$P_A<L_A$. This suffices for uniqueness on labelled partitions
+up to row order. Cancel any common rows of the candidate and
+a competitor. The remaining covers use exactly the same
+labels, so their price products agree. The competitor has
+a strictly higher cost. This test can decide the comparison
+with an interior maximum in every selected row, without
+identifying any maximizing algebraic number exactly. The code
+\texttt{row\_prices.py} proposes prices by maximizing a common
+log margin on the other rows, with equality to the log upper
+bounds on the selected rows. It rounds to a rational lattice,
+adjusts one price per selected row and checks all inequalities
+in integer arithmetic. Ties preclude success of this test.
+We now return to prices bounded from above by the lower tests
+on every row.
+
+\begin{prop}\label{prop:cover}
+Let $s$ be the raw leading coefficient, $U$ a certified upper bound
+on the incumbent's squared cost including $s$, and
+$D_0=s\prod_i p_i$. For an integer scale $h\ge1$ form
+\[
+             c_A=\fl{h L_A/P_A}\ge h .
+\]
+To prove a lower bound $D_0 T/h$ it suffices to rule out covers of
+the labels with $\prod_A(c_A/h)<T/h$. For $T=\ceil{h U/D_0}$
+one may exempt any family of covers known to cost at least as much
+as the incumbent. Ruling out the other covers then proves the
+incumbent optimal.
+\end{prop}
+\begin{proof}
+A cover uses each price once, giving the bound by multiplication.
+At the given $T$ every nonexempt cover left after exclusion of
+smaller products has cost at least $U$ on the squared scale.
+\end{proof}
+
+Rows with $c_A\ge T$ can be discarded. A direct recursion selects
+an uncovered index and tries each still available row $A$ containing
+it, deleting its labels and replacing $T$ by $\ceil{Th/c_A}$.
+This threshold is rounded up for safety. At $T\le h$ no smaller
+product exists. At an empty set of labels the remaining product
+is one. The verifier memoizes successful bounds by the remaining
+labels and the set of exemption families still consistent with
+the prefix. It never treats exhaustion of the search budget as a
+certificate.
+
+One useful exemption concerns a set of incumbent rows all attaining
+their maxima at a common endpoint. Regrouping their labels cannot
+decrease the cost by testing at that endpoint. Freeze the remaining
+rows, or apply the same rule separately at the other endpoint.
+We can also reflect a whole family when checked symmetry of the
+isolating intervals and the polynomial implies the corresponding
+exact root symmetry. To check an endpoint $e=\pm1$ for a squared
+bin polynomial $p$, test nonnegativity of
+$(p(e)-p(x))/(1-ex)$ by Bernstein subdivision. Passing to this
+quotient amplifies the coefficient error bound by at most $\deg p$
+by summing the monomial differences. For odd $q$ full preimages
+under $T_q$ can be recognized on the ordered simple objects of a
+Chebyshev input, giving the relevant endpoint by identity even at
+a tied maximum.
+
+\paragraph{A second round of pricing.}
+When many rows survive, split a pair of labels into the cases
+where they must occur together or separately. In the first case
+discard rows containing exactly one of the pair, and in the second
+discard rows containing both. Each leaf supplies fresh rational
+prices $a_i>0$ and a finite list of subsets $S$ with prices
+$0<b_S\le1$. Check on every remaining row that
+\[
+    c_A/h\ \ge\ Q_A=\prod_{i\in A}a_i
+                     \prod_S b_S^{\fl{|A\cap S|/2}} .
+\]
+On a complete cover the sum of the exponents for $S$ is at most
+$\fl{|S|/2}$. Thus the product of the $Q_A$ is at least
+$D_1=\prod_i a_i\prod_S b_S^{\fl{|S|/2}}$.
+Run the preceding recursion at this leaf with costs
+$\fl{c_A/Q_A}$ and threshold $\ceil{T/D_1}$. In particular a
+leaf with $D_1\ge T/h$ is finished immediately. Branching pairs,
+subsets and prices may be chosen heuristically. Their validity
+is checked using integers. The worst-case enumeration and tree
+sizes can still be exponential.
+
+\paragraph{Counting all optimal partitions.}
+Suppose the exclusion lower bound is strictly greater than $U$,
+the objects are distinct, the loads saturated, and the verifier
+uses just one partition into exemption classes. Then every optimum
+refines those classes. A class consisting of one row is fixed.
+For a class with a common maximizing endpoint $e$, testing every
+new row at $e$ recovers the class product exactly. Thus a new
+partition within the class ties if and only if every one of its
+rows still peaks at $e$. This gives a convenient counting method.
+
+For each such row let $v_A$ be its squared endpoint value.
+It can occur in an optimum only if
+$1\le v_A/P_A\le U/D_0$, since all other price ratios are at
+least one. Check these necessary tests with outward bounds.
+Certify peak rows by the preceding tests and reject nonpeak rows
+when a rational probe proves a larger value. Count twice, allowing
+unresolved rows in the upper count alone. For an uncovered
+set $S$ choose one element $i$ deterministically, put $N(\varnothing)=1$
+and sum $N(S\setminus A)$ over eligible $A\subseteq S$ containing $i$.
+Each unordered cover appears once. Multiply the counts across
+classes. Equality of the upper and lower counts certifies the total.

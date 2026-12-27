@@ -30,6 +30,10 @@ Write $K_k(R)$ for this minimum and $\mathcal K_{D,k}$ for its supremum over inp
 
 [Martyn, Rossi, Cheng, Liu and Chuang](https://doi.org/10.22331/q-2025-08-27-1834) already obtained polynomial measurement guarantees at fixed width by decomposing targets into sums. The question here concerns **one exact product**. All threads use the same scalar signal. [Multivariable QSP synthesis](../multivariable-qsp/README.md) is a separate problem.
 
+Start with [a worked example](tradeoffs/START.md) or the [short paper on two quadratic slots](tradeoffs/quadratic/two.pdf). The latter proves $W(2,2)=6.639239662064\ldots$ over all complex root lists and gives the corresponding sharp law for small uniform errors. Its [code and certificates](tradeoffs/quadratic/README.md) compare every pairing at each proposed response.
+
+The [companion on approximation and measurement](tradeoffs/README.md) makes the endpoint construction quantitative uniformly in the number of bins. It treats the loss from reoptimizing subsets, degree slack, precision, scoring all outcomes and statistical estimation. Its [factorizer and verifier](tradeoffs/software/README.md) include a matching solver for quadratic factors and separate proofs of optimality on higher-degree examples. The [Gaussian analysis](tradeoffs/paper/gausslaw.tex) classifies the cost at each fixed cap under near-best polynomial accuracy. For one walk model the [budget calculation](tradeoffs/software/gauss_budget.py) proves a minimum of 61,820 calls for the specified sufficient rule.
+
 ## What is proved
 
 - **All widths.** Uniformly for $D,k\ge2$, $\log\mathcal K_{D,k}=\Theta(k\log(1+D/k))$. For $2\le k\le D$, the exchange algorithm gives $\mathcal K_{D,k}\le (400M^2)^{k-1}$. A second construction allows prescribed loads. For $k\ge D$, a classical theorem of Borwein gives the exact singleton answer. The cases $D\le1$ and $k=1$ cost one.
