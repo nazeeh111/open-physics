@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 776 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 803 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -279,3 +279,9 @@ The [source comparison](../checks/moments_source.py) matches the paper and [JSON
 [Increments](Cloning/Increments.lean) verifies the change in the quadratic form for arbitrary finite families in a real inner product space. It retains the short square in the translated comparison. The theorem `assembled` combines the variation inequalities with two signed expansions, mass, overlap and slope hypotheses to obtain the [rational endpoint](../checks/interval-increments.json). The module checks the decimal bounds and improvement, including which way to divide by the uncertain slope. `range` treats scores below the mass estimate separately.
 
 The use of actual players, the limiting argument, and the proof that the integer expansions have the stated coefficients remain outside this module. The [two additional checkers](../certificate/increments/README.md) use the earlier table and verify the 642 coefficients. This leaves the unconditional Lean interval for finite channels at the top of this file unchanged.
+
+## Invariant supports and weights
+
+[SupportWeights.lean](Cloning/SupportWeights.lean) treats the [weighted comparison](../paper/supportweights.pdf). `projection` proves the estimate for two self-adjoint idempotents with the two specified triple products. `array` and `transposeCost` give the resulting cross estimate assuming the two norms and the mixed inner product. `blocks` checks the four-coordinate quadratic inequalities from scalar data, with the other mixed block obtained by exchanging the inputs. `certified` combines the summed cell comparison, a readout Cauchy inequality and the array bound.
+
+`lowValid` and `highValid` verify the coefficients, matrix tests and plane equalities in the two branches. The variables are $y=s-2$ in the first and $w=z-1$ in the second. `envelope` joins the branches at zero disagreement weight and selects the smaller rational function for every $s>2$. `cycle` checks the two-label value identity. `crossover` and `uniform` check the threshold relations. The construction from actual records, the trace identities furnishing the hypotheses, and the reduction between channels and the four projections are external to this module. The uniform upper bound still needs the support hypothesis in this proof.

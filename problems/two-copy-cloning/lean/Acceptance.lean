@@ -1369,3 +1369,51 @@ end IncrementAcceptance
 #print axioms Cloning.Increments.gain
 #print axioms Cloning.Increments.assembled
 #print axioms Cloning.Increments.range
+
+/- The two weighted branches and the array comparison. -/
+section WeightAcceptance
+open Cloning.SupportWeights
+
+example {s : ℝ} (hs : 2 < s) :
+    ∃ (ε : ℝ) (u : Weights), 0 ≤ ε ∧ Valid s (min (one s) (two s)) 0 ε u :=
+  envelope hs
+
+example {s d ε : ℝ} {u : Weights} (p : Valid s d 0 ε u)
+    {n r g D X Y Z C K : ℝ} (he : 0 ≤ ε) (hd : 0 ≤ D)
+    (cell : 4*r + (u.x-u.h-2)*X + (2*u.c+u.h*u.R-4)*Y + (2*u.v-4)*Z - 6*u.ell*C ≤
+      u.x*g + 2*u.m*D + s*n)
+    (readout : 2*(X+u.R*Y+u.R^2*Z) ≤ g+u.R^2*D)
+    (arrayBound : 6*C ≤ 2*D-Z+K/2) (hk : 0 ≤ K) :
+    0 ≤ s*(n+g+2*D)-4*r-d*((g+D)+2*(X+Y+Z))+d^2/(d+4)*K := by
+  have h := certified p cell readout arrayBound hk
+  linarith only [h,mul_nonneg he hd]
+
+end WeightAcceptance
+
+#print axioms Cloning.SupportWeights.kill
+#print axioms Cloning.SupportWeights.projection
+#print axioms Cloning.SupportWeights.array
+#print axioms Cloning.SupportWeights.transposeCost
+#print axioms Cloning.SupportWeights.combine
+#print axioms Cloning.SupportWeights.crossover
+#print axioms Cloning.SupportWeights.sign
+#print axioms Cloning.SupportWeights.uniform
+#print axioms Cloning.SupportWeights.det
+#print axioms Cloning.SupportWeights.same
+#print axioms Cloning.SupportWeights.firstCell
+#print axioms Cloning.SupportWeights.lastCell
+#print axioms Cloning.SupportWeights.mixed
+#print axioms Cloning.SupportWeights.collect
+#print axioms Cloning.SupportWeights.planeFirst
+#print axioms Cloning.SupportWeights.planeSecond
+#print axioms Cloning.SupportWeights.cycle
+#print axioms Cloning.SupportWeights.blocks
+#print axioms Cloning.SupportWeights.certified
+#print axioms Cloning.SupportWeights.lowSigns
+#print axioms Cloning.SupportWeights.lowValid
+#print axioms Cloning.SupportWeights.largeDenom
+#print axioms Cloning.SupportWeights.highBounds
+#print axioms Cloning.SupportWeights.highValid
+#print axioms Cloning.SupportWeights.tradeZero
+#print axioms Cloning.SupportWeights.tradeFull
+#print axioms Cloning.SupportWeights.envelope
