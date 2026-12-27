@@ -8,7 +8,7 @@ lake build
 lake env lean -DwarningAsError=true Acceptance.lean
 ~~~
 
-The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 17 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
+The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 21 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
 
 ## Reading the statements
 
@@ -35,6 +35,17 @@ The second paper adds the following declarations.
 | `Profile.radial` | An envelope with variable error $1+t-L(t)$ and a common orientation at the deepest point. |
 | `Join.sample` and `Join.coverage` | A product bound for independent halves and the lower endpoint and relative guarantee implied by complete coverage, including loose incumbent enclosures. |
 | `Joint.lower` and `Joint.expansion` | A dual inequality over every exact finite mixture in the depth-two model and the matching polynomial expansion. Prices $(1,1)$ give amplitude and $(\sqrt3,\sqrt2)$ give the square root of weighted cost. |
+
+The [third paper](../paper/quantitative.pdf) adds four declarations in [Margins](PQSP/Margins.lean). The variable $k$ in the inequalities is the real-valued cardinality of the finite bin type.
+
+| Declaration in `PQSP.Margins` | Scope |
+| --- | --- |
+| `independent` | Converts a pairwise crossing inequality with a common saving into a bound on the sum over independent probes. |
+| `start` | Chooses zero-sum offsets simultaneously on a nonempty finite probe set. |
+| `reserve` | Chooses one bin with the prescribed margin for every future probe on one side, including an infinite set. |
+| `traverse` | One choice of that bin works throughout a closed depth interval. Other coordinates increase at rates between one and three, and the total stays zero. |
+
+The crossing bound, available rates and room for the interval are hypotheses. These statements check the combinatorial part of Section 7. The analytic selection, endpoint estimates, growth with the number of locations and optimization theorems remain outside Lean.
 
 For $D \ge k$ the two uniform statements give the same order in the logarithm. For $D<k$ use $D/2\le k\log(1+D/k)\le D$ and $M=1$. The numerical exponent in the formal uniform upper bound is deliberately loose.
 

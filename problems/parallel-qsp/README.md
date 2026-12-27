@@ -4,7 +4,9 @@
 
 [Near-linear bound](paper/endpoints.pdf) · [LaTeX](paper/endpoints.tex) · [arXiv package](paper/arxiv/endpoints.tar.gz) · [Endpoint examples and search controls](reserves/) · [Half-product optimizer](joins/)
 
-**The worst optimal cost is polynomial at every fixed thread count.** The second paper reduces the two-thread upper bound from quadratic to $O_\varepsilon(D^{1+\varepsilon})$ for each $\varepsilon>0$. A family with four root locations forces $(3.68343057\ldots+o(1))\sqrt D$. For real zeros anywhere on the line it gives a strict power saving below one, even with additional nonreal zeros at distance at least $D^{-\alpha}$ from the interval for some absolute $\alpha>0$. The exact unrestricted power and boundedness of the ratio to $\sqrt D$ remain open.
+[Quantitative bounds](paper/quantitative.pdf) · [LaTeX](paper/quantitative.tex) · [arXiv package](paper/arxiv/quantitative.tar.gz) · [Binary multiplicities](countcuts/)
+
+**The worst optimal cost is polynomial at every fixed thread count.** For two threads and arbitrary roots the upper bound is now $D(\log(10D))^C$ for an absolute constant $C$. The four-location family in the second paper forces $(3.68343057\ldots+o(1))\sqrt D$. The exact unrestricted exponent and boundedness of the ratio to $\sqrt D$ remain open. With $r=o(\sqrt{\log D/\log\log D})$ distinct locations the upper bound reduces to $D^{1/2+o(1)}$. This last estimate allows coalescing complex locations and arbitrary multiplicities.
 
 Let $R$ be real of degree $2D$, nonnegative on the whole real line and of norm one on $[-1,1]$. Let $M=\lceil D/k\rceil$. We minimize the product of $k$ uniform norms subject to
 
@@ -19,11 +21,12 @@ Write $K_k(R)$ for this minimum and $\mathcal K_{D,k}$ for its supremum over inp
 ## What is proved
 
 - **All widths.** Uniformly for $D,k\ge2$, $\log\mathcal K_{D,k}=\Theta(k\log(1+D/k))$. For $2\le k\le D$, the exchange algorithm gives $\mathcal K_{D,k}\le (400M^2)^{k-1}$. A second construction allows prescribed loads. For $k\ge D$, a classical theorem of Borwein gives the exact singleton answer. The cases $D\le1$ and $k=1$ cost one.
-- **Fixed width.** The second paper gives $O_{k,\varepsilon}(D^{k-1+\varepsilon})$ for each fixed $k\ge2$. It gives a polynomial search over indexed Gaussian rational roots for the two-thread bound. Its constants are ineffective and the search is intended as an existence construction.
+- **Fixed width.** The [third paper, Theorem 1.1](paper/quantitative.pdf) gives $D^{k-1}(\log(10D))^{C_k}$ for each fixed $k\ge2$. This replaces the $D^\varepsilon$ loss of the second paper. It gives a polynomial bit search on indexed Gaussian rational roots at each fixed width. The degree of this running-time bound is too large for the search to be practical.
 - **Root locations.** For roots at distance at least $h\in(0,1]$ from the interval, the separate bound $C_k h^{1-k}$ is independent of degree. Mutual separation is unnecessary. For two threads this gives $O(\sqrt D)$ when $h\ge D^{-1/2}$. A dense subset on the angular interval can give a constant cost even when all other roots are unrestricted.
-- **Two threads.** The sharp equivalent for at most two distinct types is $\sqrt{2D/\omega}$ where $\omega e^\omega=e^{-1}$. Four types give a strictly larger asymptotic coefficient. For any fixed limit $r\ge2$ on the number of types, the sharp order is $\Theta_r(\sqrt D)$, uniformly even as complex locations coalesce. The constant in this last result can depend on $r$.
+- **Two threads.** The sharp equivalent for at most two distinct types is $\sqrt{2D/\omega}$ where $\omega e^\omega=e^{-1}$. Four types give a strictly larger asymptotic coefficient. For any fixed limit $r\ge2$ on the number of types, the sharp order is $\Theta_r(\sqrt D)$, uniformly even as complex locations coalesce. Theorem 9.1 of the third paper bounds the cost by $\sqrt D\exp(C r^2\log(2r))$ for $r\ge2$.
 - **Root heights and angular spacing.** Write $z_i=\cos(\phi_i+\mathrm i u_i)$ with $0\le\phi_i\le\pi$. There are absolute $\alpha,\kappa>0$ giving $K_2=O(D^{1-\kappa})$ if each root is real or satisfies $|u_i|\le D^{-1+\alpha}$ or $|u_i|\ge D^{-\alpha}$. If **all** heights are at most $D^{-1+\alpha}$ and the ordered angular gaps are at most $D^{-1/2+\alpha}$ then $K_2=O(D^{1/2-\kappa})$. For odd $D$ include the two endpoint gaps. For even $D$ only the gaps within successive pairs matter. The proof does not give useful numerical values of the exponents. For a subset with angular heights and consecutive gaps at most $g\ge1/D$, endpoints included, there is an $O((Dg)^2\log^2(2Dg))$ bound regardless of the other roots.
 - **Optimization.** Deciding whether $K_2=1$ is NP-hard on normalized rational input. At fixed width there is a quasipolynomial approximation scheme for general inputs and a fully polynomial one for the endpoint family. With $q$ distinct types, dense rational input of bit length $b$ admits exact optimization in $2^{2^{O(q)}} b^{O(1)}$ bit operations, using the integer cone theorem cited in Section 8.4. The implementation uses an elementary dynamic program for rational quadratic types.
+- **Binary multiplicities.** Given a fixed number of distinct rational quadratics and their binary multiplicities, Theorem 10.1 of the third paper proves polynomial bit time for an exact minimizer, including a binary thread count. The proof uses convex integer cone optimization and lower bounds for linear forms in logarithms. A [separate two-thread implementation](countcuts/) finds and verifies a minimizing allocation on every one of 13 tests. Its search tree can grow exponentially.
 - **Basis comparison.** At fixed $k$, the largest ratio of the optimal signed Chebyshev product shot proxy to the direct shot proxy on even inputs is $\Theta_k(D)$, even allowing higher-degree cancellation. Other inputs favor the signed method by a polynomial factor. Neither bound compares all quantum algorithms.
 
 ## How a split works
@@ -50,6 +53,7 @@ For a raw input the direct outcome scale is $A=\|R\|_\infty K_k^2$ after normali
 | $((3x-x^3)/2)^4$, two threads | Direct $A=1$ against optimal signed amplitude $11941/8192$ at unrestricted degree. Randomized serial Chebyshev orders beat the direct weighted cost. |
 | $((9x^2-4)/5)^4$, two threads | Direct $W=3$ beats optimized signed words and separately beats every exact finite serial mixture in the relaxed model. A mixture that switches between the two classes can do better than three. |
 | Same quadratic filter with depth at most two | The best finite mixture of two-bin words and serial contractions has $A=1493/1250$ and $W=4.27402114\ldots$ even when serial degree up to four is allowed. |
+| Band-pass filter $[(27/4)x^2(1-x^2)^2]^{21}$ | At ideal depth 32 the direct trial prescription gives 83,775. Any signed sum of squared Chebyshev words at trace bias at most 0.001 in all dimensions needs at least 92,216 by the same prescription. Unrestricted serial contractions can give a lower amplitude. |
 | Squared sine with frequency four | A degree-30 approximation uses 91,653 direct trials at depth eight. At trace bias 0.001 the same prescription requires at least 157,270 trials against arbitrary parallel words mixed with odd serial contractions of degree at most eight, with trace control in all dimensions. |
 | Scaled $T_{128}$ filters | Direct $W=129$. Even allowing mixtures of serial responses with parallel signed words and trace bias 0.01 on rank-two states, $W>133$ at width 64 and $W>325$ at width 4,096. These widths require substantial copy resources. |
 
@@ -65,6 +69,7 @@ Theorem 9.2 of the first paper gives a growing-width separation even for a large
 | [Search comparison](reserves/comparison.csv) · [controls](reserves/controls.csv) · [four-location examples](reserves/edges.csv) | Sixteen development cases, fourteen additional filters, continuous costs, seven exact winners on rounded lower-bound examples through degree 2,048 |
 | [Half-product certificates](joins/search.csv) | Coverage and exact-winner flags for the paired evaluation algorithm, with a separately implemented checker |
 | [Mixed costs](joins/coupled.csv) · [Resource comparisons](joins/resources.csv) · [Circuit checks](joins/gates.csv) | Eighteen further filters and 108 optimization certificates. Direct beats optimized words in the trial bound on 15 filters, and the mixed dictionary on three. All 18 favor the mixed dictionary for the weighted proxy. |
+| [Count proofs](countcuts/proofs.csv) · [Band-pass examples](countcuts/bands.csv) | Thirteen exact minimizing allocations, six controls with the prior dynamic program and six independent checks of the closed formula. The largest degree is $6(10^{18}+1)$, encoded by three multiplicities. |
 | [Software guide](software/README.md) · [audit](AUDIT.md) | Reproduction commands, resumption, assumptions, checks against altered data and limitations |
 | [Formal statements](lean/README.md) | The two independent upper bounds, lower bounds, and selected ingredients of the comparisons verified by Lean |
 
@@ -79,6 +84,8 @@ python3 -BOu replay.py
 python3 -BOu vandermonde.py ../results ../exchanges --batch
 python3 -BOu approx_examples.py
 python3 -BOu profile_batch.py
+python3 -BOu countcuts_batch.py
+python3 -BOu passband_check.py
 python3 -BOu entropy_batch.py
 python3 -BO mixed.py
 python3 -BO tables.py
@@ -106,4 +113,4 @@ All shot counts are sufficient theoretical bounds. Approximation and implementat
 
 ## Contributions and status
 
-Nazeeh Abdul-Hadi set the research objective, comparison priorities and publication requirements. OpenAI Codex developed mathematical arguments, implementations, formal proofs, experiments and manuscript drafts with fresh-context AI reviews. The repository records these as preprint results pending external review. Both TeX packages are prepared for submission. No arXiv submission is implied.
+Nazeeh Abdul-Hadi set the research objective, comparison priorities and publication requirements. OpenAI Codex developed mathematical arguments, implementations, formal proofs, experiments and manuscript drafts with fresh-context AI reviews. The repository records these as preprint results pending external review. All three TeX packages are prepared for submission. No arXiv submission is implied.

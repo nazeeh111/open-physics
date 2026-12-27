@@ -59,3 +59,15 @@ example (a b : ℂ) :
 #check PQSP.Joint.lower
 #print axioms PQSP.Joint.lower
 #print axioms PQSP.Joint.expansion
+
+#check PQSP.Margins.independent
+#print axioms PQSP.Margins.independent
+
+#check PQSP.Margins.start
+#print axioms PQSP.Margins.start
+
+#check PQSP.Margins.reserve
+#print axioms PQSP.Margins.reserve
+
+#check PQSP.Margins.traverse
+#print axioms PQSP.Margins.traverse
