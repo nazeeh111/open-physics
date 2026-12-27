@@ -1,4 +1,4 @@
-"""Scalar interval readback of both directions at the first U01 record.
+"""Scalar interval readback of both directions on selected U01 records.
 
 The original arrays are interpolated without jets. All endpoints are
 rational. No parser or rule choice from the Lean subdivision is used.
@@ -20,9 +20,18 @@ R = F(1,4)
 N = 6
 
 
-def inputs(source, project):
-    body = source.read_text().split("def rU01_0001 : Entry :=")[1].split("def rU01_0002")[0]
-    require("⟨⟨0,1000000,36875000,37500000⟩,.unrestricted," in body, "unexpected rectangle")
+# Entry index and original endpoints in units of 10^-8.
+BOUNDS = {
+    1: (0,1000000,36875000,37500000),
+    11: (0,4000000,37500000,40000000),
+}
+
+def inputs(source, project, index=1):
+    coordinates = BOUNDS[index]
+    block = ",".join(map(str,coordinates))
+    lo,hi,base,top = [F(x,10**8) for x in coordinates]
+    body = source.read_text().split(f"def rU01_{index:04d} : Entry :=")[1].split(f"def rU01_{index+1:04d}")[0]
+    require("⟨⟨"+block+"⟩,.unrestricted," in body, "unexpected rectangle")
     bank, params = (int(x,16) for x in re.findall(r"0x[0-9a-f]+",body))
     require(bank.bit_length() <= 33*4*128 and params.bit_length() <= 47*4*64, "word lengths")
 
@@ -46,10 +55,10 @@ def inputs(source, project):
             if not v:
                 continue
             value = F(v,10**11)*factor
-            if pivot <= F(59,160):
+            if pivot <= base:
                 left[j] += (1+pivot)*value
             else:
-                require(pivot >= F(3,8), "crossed pivot")
+                require(pivot >= top, "crossed pivot")
                 right[j] += (1-pivot)*value
 
     def entry(i):
@@ -62,7 +71,7 @@ def inputs(source, project):
         def interp(c):
             a,b,d,e = c
             return (1-u)*((1-v)*a+v*b) + u*((1-v)*d+v*e)
-        x,z = u/100, (59+v)/160
+        x,z = lo+(hi-lo)*u, base+(top-base)*v
         return (x,z,*(interp(c) for c in table.values()),interp(left),interp(right))
     return point
 
@@ -105,7 +114,7 @@ def coefficients(point, rect, rev):
     return x,z,m*z.square()*p,d,m*l,m*C*g,Box(0)
 
 
-def verify(point, rev, limit=22):
+def verify(point, rev, limit=22, scales=(F(1,60),F(1,60),1)):
     @lru_cache(None)
     def setup(rect):
         X,Z,h,q,A,B,E = coefficients(point,rect,rev)
@@ -150,7 +159,7 @@ def verify(point, rev, limit=22):
             found[rule] += 1
             continue
         require(depth < limit, ("unresolved",rev,box))
-        sizes = [(b-a)*scale for (a,b),scale in zip(box,(F(1,60),F(1,60),1),strict=True)]
+        sizes = [(b-a)*scale for (a,b),scale in zip(box,scales,strict=True)]
         j = sizes.index(max(sizes))
         a,b = box[j]
         c = (a+b)/2
@@ -158,17 +167,19 @@ def verify(point, rev, limit=22):
     return found
 
 
-def audit(source, project):
+def audit(source, project, index=1):
     require(divided(F(0),F(0),F(0)) == (F(1,5),F(1,5)), "double contact")
-    point = inputs(source,project)
+    point = inputs(source,project,index)
     for direction in (False,True):
-        result = verify(point,direction)
-        print("U01_0001",int(direction),result,flush=True)
+        result = (verify(point,direction) if index==1 else
+                  verify(point,direction,34,(F(1,15),F(1,15),1)))
+        print(f"U01_{index:04d}",int(direction),result,flush=True)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("record",type=Path)
     p.add_argument("project",type=Path,nargs="?",default=HERE.parent)
+    p.add_argument("--index",type=int,choices=sorted(BOUNDS),default=1)
     args = p.parse_args()
-    audit(args.record,args.project)
+    audit(args.record,args.project,args.index)

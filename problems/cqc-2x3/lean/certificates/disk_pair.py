@@ -1,6 +1,6 @@
-"""Rebuild a direct kernel test on a pair of text subdivisions.
+"""Rebuild a direct kernel test on the recorded text subdivisions.
 
-Both raw strings are the entries in the published archive. Every proof
+The raw strings are the entries in the published archive. Every proof
 must be checked by Lean, including the conversion from text to a tree.
 """
 import argparse
@@ -24,7 +24,10 @@ def modules(record, terms):
     group = record[:3]
     root = "DiskPair"+record
     result = {}
-    for b,name in [(0,"Front"),(1,"Back")]:
+    tail = record.startswith("T")
+    checks = [(1,"Back")] if tail else [(0,"Front"),(1,"Back")]
+    header = HEADER.replace("320000000","900000000") if tail else HEADER
+    for b,name in checks:
         mode,path,count = terms[record,b]
         raw = path.read_text()
         archive.require(count>0 and path.name==f"{record}-{b}.tree",path)
@@ -37,7 +40,7 @@ def modules(record, terms):
         result[root+name] = f"""import CQC.Record{group}
 import CQC.DiskCollection
 
-{HEADER}
+{header}
 def {label} : Direction :=
   ⟨{tight}, {text}⟩
 
@@ -48,20 +51,8 @@ theorem {label}_ok : {label}.run r{record} {flag} = true := by
 
 end {NAMESPACE}
 """
-    source = f"""import CQC.{root}Front
-import CQC.{root}Back
-
-{HEADER}
-def pair{record} : PairProof :=
-  ⟨direction{record}Back, some direction{record}Front⟩
-
-theorem pair{record}_ok : pair{record}.run r{record} = true := by
-  change (direction{record}Back.run r{record} true &&
-    direction{record}Front.run r{record} false) = true
-  rw [Bool.and_eq_true]
-  exact ⟨direction{record}Back_ok, direction{record}Front_ok⟩
-
-theorem rows{record} : Fifth.twoRows r{record} = true := by
+    if record.startswith("U"):
+        application = f"""theorem rows{record} : Fifth.twoRows r{record} = true := by
   decide +kernel
 
 theorem disk{record} : r{record}.Throughout Entry.Supports :=
@@ -71,35 +62,72 @@ theorem disk{record} : r{record}.Throughout Entry.Supports :=
 #print axioms rows{record}
 #print axioms disk{record}
 
-end {NAMESPACE}
+"""
+    else:
+        archive.require(tail or record.startswith("B"),"type of disk trial")
+        kind = "tail" if tail else "bounded"
+        application = f"""theorem disk{record} : r{record}.Throughout Entry.Supports := by
+  refine PairProof.valid ?_ pair{record}_ok
+  change Kind.{kind} = Kind.unrestricted → _
+  intro h
+  cases h
+
+#print axioms pair{record}_ok
+#print axioms disk{record}
+
+"""
+    imports = "\n".join("import CQC."+name for name in result)
+    forward = "none" if tail else "some direction"+record+"Front"
+    condition = "decide (r"+record+".kind = .tail)" if tail else (
+        f"direction{record}Front.run r{record} false")
+    reduction = "by decide +kernel" if tail else "direction"+record+"Front_ok"
+    source = f"""{imports}
+
+{header}
+def pair{record} : PairProof :=
+  ⟨direction{record}Back, {forward}⟩
+
+theorem pair{record}_ok : pair{record}.run r{record} = true := by
+  change (direction{record}Back.run r{record} true &&
+    {condition}) = true
+  rw [Bool.and_eq_true]
+  exact ⟨direction{record}Back_ok, {reduction}⟩
+
+{application}end {NAMESPACE}
 """
     result[root] = source
     return result
 
 
+REPORTS = {"U01_0011": "disk-u01-0011-axioms.txt",
+           "B01_0073": "disk-b01-0073-axioms.txt"}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("directory",type=Path)
-    p.add_argument("record",help="unrestricted record, e.g. U01_0011")
+    p.add_argument("record",help="e.g. B01_0073, T02_0008 or U01_0011")
     p.add_argument("--generate-only",action="store_true")
     args=p.parse_args()
     dest=args.directory.resolve()
-    _,terms=archive.prepare(dest,"U")
-    archive.require((args.record,0) in terms and (args.record,1) in terms,"unrecognized record")
+    if not args.record.startswith(("U","B","T")):
+        p.error("choose a B, T or U record")
+    _,terms=archive.prepare(dest,args.record[0])
+    archive.require((args.record,1) in terms,"unrecognized record")
     source=modules(args.record,terms)
     for name,text in source.items():
         (dest/"CQC"/(name+".lean")).write_text(text)
-    if args.record=="U01_0011":
+    if args.record in REPORTS:
         for name,text in source.items():
             recorded=HERE/"CQC"/(name+".lean")
             archive.require(recorded.read_bytes()==text.encode(), "changed source for "+name)
-        print("Reproduced three checked inputs for U01_0011.",flush=True)
+        print(f"Reproduced {len(source)} checked inputs for {args.record}.",flush=True)
     if not args.generate_only:
         archive.cap_replay.run(dest,["Record"+args.record[:3],*source],None)
-        if args.record=="U01_0011":
-            expected=HERE/"disk-u01-0011-axioms.txt"
+        if args.record in REPORTS:
+            expected=HERE/REPORTS[args.record]
             archive.require((dest/"reports.txt").read_bytes()==expected.read_bytes(),
-                            "U01_0011 dependency report differs")
+                            args.record+" dependency report differs")
 
 
 if __name__=="__main__":
