@@ -82,5 +82,6 @@ T01 band factors and checks that a sign change and a one-unit change of
 the constant fail the coefficient conditions. It prints dependencies
 for both comparison rules, intermediate lemmas, the controls, and two
 sparsity proofs. The [recorded report](rectangles-axioms.txt) concerns
-these declarations only. It makes no claim about the completion of the
-finite catalogue or the complete entropy inequality.
+these declarations only. The [catalogue replay](FixedComparisons.md)
+checks the 77 applications and supplies the fixed comparisons to the
+conditional entropy theorem.

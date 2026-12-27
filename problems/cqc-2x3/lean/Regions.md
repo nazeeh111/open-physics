@@ -44,9 +44,10 @@ in addition to the state and bases.
 * `TileConditions` requires the [scalar tests](CQC/AssembleCertificate.lean)
   uniformly on the specified tiles.
 
+[AllFixed](certificates/CQC/AllFixed.lean) applies the [77 proofs](FixedComparisons.md)
+to discharge `AtomTests`. Its conclusion still assumes `TileConditions`.
 The unrestricted [paper](../paper/cover.pdf) uses separate
-[exact arithmetic checks](../checks/cover/README.md). The Lean theorem
-above is conditional on the two displayed inputs.
+[exact arithmetic checks](../checks/cover/README.md).
 
 ## Replay
 

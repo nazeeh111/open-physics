@@ -12,7 +12,7 @@ The comparison arguments are independent of the particular state in the conclusi
 | --- | --- | --- |
 | Small square | Ten fixed polynomials indexed by $0\le j\le i<4$ | [All ten proofs](SquareProof.md) use the [signed reduction](SmallSquare.md) and [normalization](SquareTrace.md) |
 | Cap | Two fixed polynomials at $0$ and $1/20$ | [Both endpoint proofs](CapProof.md) are supplied by the regenerated modules |
-| Atom tests | [44 bounded and 33 unrestricted comparisons](RectCatalog.md) | [Signed matrix and coefficient rules](Rectangles.md) |
+| Atom tests | [44 bounded and 33 unrestricted comparisons](RectCatalog.md) | [All 77 proofs](FixedComparisons.md) apply the [signed matrix and coefficient rules](Rectangles.md) |
 | Tile conditions | At every admissible point of each tile, real data pass at least one of the three local tests | [Scalar certificate](CQC/AssembleCertificate.lean), [disk support](Disk.md) and [contact estimates](Contact.md) |
 
 The table distinguishes the premises of this reusable theorem from proofs of particular premises supplied in separate files. In particular, `TileConditions` is a statement about a continuum of real points. Covering the region by finitely many tiles does not itself verify those conditions. Each local test includes the weights, scalar identities, moment matrices, two quadratic forms and support on the open disk. The [dyadic interval rules](Grid.md) include a signed moment example. The [joint application](Regions.md) supplies both the small-square and cap inputs. It still requires the fixed atom proofs and the local conditions uniformly on the tiles. The paper's [separate arithmetic verification](../checks/cover/README.md) is outside the Lean kernel.
