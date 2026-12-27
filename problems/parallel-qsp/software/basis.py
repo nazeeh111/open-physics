@@ -143,7 +143,7 @@ def price(word, k, weighted):
     return isqrt((1+makespan(word, k))*WEIGHT**2) if weighted else 1
 
 
-def optimize(poly, k, depth, weighted=False, *, serial_cap=False):
+def optimize(poly, k, depth, weighted=False, *, serial_cap=False, adaptive=False):
     """Signed revised simplex with exact fraction-free pivots and lexicographic RHS."""
     d = len(poly)//2
     if k < 1 or depth < 0 or not poly:
@@ -158,7 +158,20 @@ def optimize(poly, k, depth, weighted=False, *, serial_cap=False):
     m = len(b)
     den = lcm(*(v.denominator for v in b))
     rhs = [int(v*den) for v in b]
-    if serial_cap:
+    if adaptive and serial_cap:
+        raise ValueError("adaptive pivots are for parallel words")
+    if adaptive:
+        # A short basis for even responses in the doubled angle. One
+        # packable word for every Laurent degree suffices to start.
+        words = []
+        for i in range(m):
+            a, b = divmod(i, 2)
+            w = (1,)*b+(2,)*a
+            if makespan(w, k) > depth:
+                q, r = divmod(i, depth)
+                w = ((r,) if r else ())+q*(depth,)
+            words.append(w)
+    elif serial_cap:
         if k != 2:
             raise ValueError("serial mixture is defined here for two bins")
         # Price all longer words on demand, even at small depths.
@@ -186,7 +199,7 @@ def optimize(poly, k, depth, weighted=False, *, serial_cap=False):
     base = []
     for i in range(m):
         q, r = divmod(i, depth)
-        base.append(words.index(((r,) if r else ())+q*(depth,)))
+        base.append(i if adaptive else words.index(((r,) if r else ())+q*(depth,)))
     inv = [[int(i == j) for j in range(m)] for i in range(m)]
     for i, t in enumerate(base):
         for j, x in cols[t]:
@@ -199,21 +212,44 @@ def optimize(poly, k, depth, weighted=False, *, serial_cap=False):
         val = val0[i] or next(x for x in inv[i] if x)
         return 1 if val > 0 else -1
 
-    for _ in range(5000):
+    for _ in range(30000 if adaptive else 5000):
         val0 = [sum(a*b for a, b in zip(row, rhs)) for row in inv]
         w = [cost[t]*sign(i) for i, t in enumerate(base)]
         y = [sum(u*v for u, v in zip(w, col)) for col in zip(*inv)]
         enter, numer, denom = None, 1, 1
+        if adaptive:
+            # Score a violated word by the possible objective decrease
+            # along its pivot. A zero basic numerator gets weight one as
+            # a tie-breaking surrogate. The actual ratio test remains exact.
+            distances = [abs(v) or 1 for v in val0]
+            order = sorted(range(m), key=lambda i: distances[i]*cost[base[i]])
+            numer = 0
         for j, (col, c) in enumerate(zip(cols, cost)):
             dot = sum(a*y[l] for l, a in col)
-            if abs(dot)*denom > numer*det*c:
-                enter, numer, denom = j, abs(dot), det*c
-                direction = 1 if dot > 0 else -1
+            if abs(dot) <= det*c:
+                continue
+            s = 1 if dot > 0 else -1
+            if not adaptive:
+                if abs(dot)*denom > numer*det*c:
+                    enter, direction, numer, denom = j, s, abs(dot), det*c
+                continue
+            gap, bn, bd = abs(dot)-det*c, 1, 0
+            for i in order:
+                h = sum(inv[i][l]*a for l, a in col)
+                if s*h*sign(i) > 0 and abs(h)*bn > bd*distances[i]:
+                    bn, bd = distances[i], abs(h)
+                    # Adding rows can only decrease the score.
+                    if gap*bn*denom <= numer*bd:
+                        break
+            else:
+                if not bd:
+                    raise ArithmeticError("violated column without a leaving row")
+                enter, direction, numer, denom = j, s, gap*bn, bd
         if enter is None:
             support = {words[j]: Q(val0[i]*divisors[j], den*det)
                        for i, j in enumerate(base) if val0[i]}
             dual = [Q(a, det) for a in y]
-            if k*depth > 20 or serial_cap:
+            if adaptive or k*depth > 20 or serial_cap:
                 # A signed endpoint functional can sometimes certify all degrees.
                 if not weighted and not serial_cap:
                     norm = sum(map(abs, support.values()))
@@ -235,8 +271,11 @@ def optimize(poly, k, depth, weighted=False, *, serial_cap=False):
             return support, dual
         pivot = [sum(row[i]*x for i, x in cols[enter]) for row in inv]
         candidates = [i for i, v in enumerate(pivot) if direction*v*sign(i) > 0]
-        leaving = min(candidates, key=lambda i: tuple(Q(a, direction*pivot[i])
-                      for a in [val0[i]]+inv[i]))
+        ratios = {i: Q(val0[i], direction*pivot[i]) for i in candidates}
+        best = min(ratios.values())
+        ties = [i for i, x in ratios.items() if x == best]
+        leaving = ties[0] if len(ties) == 1 else min(ties, key=lambda i:
+            tuple(Q(a, direction*pivot[i]) for a in inv[i]))
         p = pivot[leaving]
         orientation = 1 if p > 0 else -1
         row = inv[leaving]
@@ -250,8 +289,47 @@ def optimize(poly, k, depth, weighted=False, *, serial_cap=False):
     raise ArithmeticError("simplex pivot limit")
 
 
-def certificate(poly, k, depth, weighted):
-    support, y = optimize(poly, k, depth, weighted)
+def certificate(poly, k, depth, weighted, *, adaptive=False):
+    support, y = optimize(poly, k, depth, weighted, adaptive=adaptive)
     return dict(depth=depth, weighted=weighted,
                 coefficients=[[list(w), str(a)] for w, a in sorted(support.items())],
                 dual=list(map(str, y)))
+
+
+def reprice(poly, k, depth, weighted, previous):
+    """Refit a verified active set and check the resulting certificate.
+
+    Independent control inputs can share a dual. A rank defect, inconsistency
+    or change of sign asks the caller to solve afresh.
+    """
+    from basis_check import verify_lp
+    words = [tuple(w) for w, _ in previous["coefficients"]]
+    m = k*depth+1
+    target = laurent(poly)
+    if len(target) > m or len(words) > m:
+        return None
+    a = [[Q(0)]*len(words)+[target[r] if r < len(target) else Q(0)] for r in range(m)]
+    for j, w in enumerate(words):
+        for r, t in column(w):
+            a[r][j] = Q(t)
+    for i in range(len(words)):
+        p = next((j for j in range(i, m) if a[j][i]), None)
+        if p is None:
+            return None
+        a[i], a[p] = a[p], a[i]
+        a[i] = [t/a[i][i] for t in a[i]]
+        for j in range(m):
+            if i != j and a[j][i]:
+                a[j] = [u-a[j][i]*v for u, v in zip(a[j], a[i])]
+    if any(row[-1] for row in a[len(words):]):
+        return None
+    data = []
+    for j, w in enumerate(words):
+        c = a[j][-1]*4**len(w)
+        if c*Q(previous["coefficients"][j][1]) < 0:
+            return None
+        if c:
+            data.append([list(w), str(c)])
+    proof = dict(previous, coefficients=data)
+    verify_lp(poly, k, depth, weighted, proof)
+    return proof

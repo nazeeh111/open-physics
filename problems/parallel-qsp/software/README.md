@@ -121,6 +121,20 @@ The five examples in [profiles](../profiles/) cover slack, an optimum far from p
 
 For two threads, [countcuts.py](countcuts.py) searches boxes of multiplicities. Its [reader](countcuts_check.py) independently checks the tree with integer logarithm bounds, continuous norm estimates and capacity tests. The [instructions and evidence](../countcuts/) include an interrupted run, checks against six earlier optima, and a degree-$6(10^{18}+1)$ example with an exact minimizing allocation in 11 instructions. For more than two threads use the preceding multiplicity solver.
 
+## Solve filters whose roots lie on a circle in the transformed variable
+
+See [the example and file format](../rings/) for the inputs and cost model. [ring.py](ring.py) proposes a split from ordered ratios, using floating point only for proposals. [ring_check.py](ring_check.py) checks it independently using rational enclosures. The proof contains indices, so the checker can reconstruct the exact factors without expanding a high power.
+
+~~~sh
+python3 -BO ring_check.py ../rings/u2-k2-m4096-r2.json ../rings/u2-k2-m4096-r2.proof.json --bits 96
+python3 -BO ../checks/rings/replay.py
+python3 -BOu ring_batch.py ../rings --regenerate
+~~~
+
+For small even controls, [basis.py](basis.py) can solve the signed comparison with `adaptive=True`. It starts from a triangular list with one word per Laurent degree. The simplex ranks candidate entries by estimated improvement. Full separation still tests whether any admissible word violates the dual. The independent [checker](basis_check.py) expands the primal in power coordinates and checks the dual against every admissible word. The adaptive loop stops with an error after 30,000 iterations if no certificate has been found. No optimality claim follows in that case.
+
+After changing the polynomial, `reprice` can reuse a verified support and dual for the same objective, width and cap. It solves for the new coefficients exactly and verifies all constraints again. When consistency, independence or signs fail, the batch tries a new solve. A failed certificate check always stops the comparison.
+
 ## Solve an even quartic in a Chebyshev signal
 
 For `[m,A,B,C]`, [quartic.py](quartic.py) finds exact direct factors and both optimal signed costs at degree cap $m$ for the normalized response $A T_m^4+B T_m^2+C$. The [separate checker](quartic_check.py) validates rational enclosures by squaring. The [filter guide](../quartic/) explains the symbolic factors, input restrictions, verified resume and the resource model. Run `python3 -BOu quartic_batch.py ../quartic` to replay the thirteen records. The proof uses the closed forms of Section 8 of the [fourth paper](../paper/energy.pdf). The conditional energy search of Section 5.1 is a separate complexity argument.

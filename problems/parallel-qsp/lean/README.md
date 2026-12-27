@@ -8,7 +8,7 @@ lake build
 lake env lean -DwarningAsError=true Acceptance.lean
 ~~~
 
-The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 25 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
+The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 30 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
 
 ## Reading the statements
 
@@ -57,6 +57,18 @@ The [fourth paper](../paper/energy.pdf) adds four checks in [Contacts](PQSP/Cont
 | `round` | Prescribed parities and total, prefix errors below two, individual errors below four, and bounded weighted sums in each class. |
 
 This part does not formalize the measure construction, the analytic maximum principle, the angular count bound, or the formulas for quartic filters.
+
+The [fifth paper](../paper/stability.pdf) adds five checks in [RingPrice](PQSP/RingPrice.lean). They cover the finite inequalities behind the comparison of two evaluation tests.
+
+| Declaration in `PQSP.RingPrice` | What it proves |
+| --- | --- |
+| `one_bin` | Clipping each ratio still gives a lower test for one bin of bounded size. |
+| `all_bins` | Multiplying the clipped tests gives a global lower bound for any assignment satisfying the cap. |
+| `free_count` | At most $pH$ objects lie in bins that contain one of $p$ exceptions, for capacity $H$. |
+| `sorted` | A sorted prefix bounds every eligible selection from below, even if some earlier scores are negative. |
+| `combine` | Adding two lists in opposite order does not increase the larger spread. |
+
+These statements assume the specified bin tests or order inequalities. They do not formalize the analytic estimates, the implementation of directed arithmetic, or the general stability and approximation theorems.
 
 For $D \ge k$ the two uniform statements give the same order in the logarithm. For $D<k$ use $D/2\le k\log(1+D/k)\le D$ and $M=1$. The numerical exponent in the formal uniform upper bound is deliberately loose.
 

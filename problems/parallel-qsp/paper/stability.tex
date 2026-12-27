@@ -1,0 +1,3253 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.8in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Stability and concentration for optimal direct factorization in parallel quantum signal processing}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cheb}{\mathcal C}
+\newcommand{\cost}{\mathcal K}
+\newcommand{\As}{\mathcal A}
+\newcommand{\Wgt}{\mathcal W}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arsh}{\operatorname{arsinh}}
+\DeclareMathOperator{\sech}{sech}
+\numberwithin{equation}{section}
+\raggedbottom
+\DeclareMathOperator{\arctanh}{arctanh}
+\setlength{\emergencystretch}{1.5em}
+
+\title[Stability and concentration for optimal factorization]{Stability and concentration for optimal direct factorization in parallel quantum signal processing}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Polynomial factorization, root perturbation, uniform norm, quantum signal processing, discrepancy}
+\begin{document}
+\begin{abstract}
+Split a degree-$n$ polynomial into two factors of nearly equal
+degrees. How small can we make the product of their uniform
+norms on $[-1,1]$? In parallel quantum signal processing the
+input is the normalized squared modulus of the polynomial.
+We prove that changing this input by at most $\delta$ can
+change the logarithm of the optimal cost by order
+$\min(\log n,n\delta^{1/(2n)})$, and no more.
+If instead we may choose an input within this error, we can
+bound the cost independently of $n$. With two factors we
+obtain $C_\eta(1+\log(1/\delta))^{1+\eta}$ for every
+$\eta>0$, and an obstruction of square-root order in the
+same logarithm. With any fixed number of factors the bound
+is still polynomial in the logarithm. For exact inputs we
+prove a square-root bound in $n$ under a condition on the
+regions of large values. We also certify exact optima for a
+family of filters whose cost drops to one under an
+exponentially small perturbation.
+\end{abstract}
+\maketitle
+
+\section{The problem and the main results}
+A product can be small throughout an interval even though
+each of its factors is large somewhere. This matters when
+a different quantum circuit must implement each factor.
+For example, put $P(x)=2x^2-1$. Its norm on $I=[-1,1]$
+is one. Its two linear factors have their largest magnitudes
+at opposite ends. For every split $P=FG$ into two linear
+factors,
+\[
+          \|F\|_I\|G\|_I=2(1+1/\sqrt2)^2=3+2\sqrt2 .
+\]
+Rescaling $F$ and $G$ by reciprocal constants leaves this
+cost unchanged. At higher degree we can choose which roots
+go together. The question is how much that freedom buys.
+
+\paragraph{Direct factorization.}
+All norms below are uniform norms on $I$. For $k\ge2$ and
+a real polynomial $R$ of degree $2n\ge2$, nonnegative on
+the entire line and of norm one, put
+\[
+ K_k(R)=\min\left\{\prod_{j=1}^k\|F_j\|_I:
+ R(x)=\prod_{j=1}^k|F_j(x)|^2\quad (x\in\mathbb R),\quad
+ F_j\in\mathbb C[x],\quad\deg F_j\le\lceil n/k\rceil\right\}.
+\]
+We call this the direct cost. To list all possibilities, take
+one upper representative per conjugate pair and half of each
+real multiplicity. Write $P$ for the monic polynomial with
+these $n$ roots, $M=\|P\|_I$, so $R=|P|^2/M^2$ on the line.
+Assign the roots, counting repetitions, to bins of capacity
+$\lceil n/k\rceil$. The monic products $P_j$ in the bins give
+cost $\prod_j\|P_j\|_I/M$. Comparing multiplicities recovers
+every possible cost this way, since conjugating individual
+roots preserves their magnitudes on the line. Thus the minimum
+is attained. Empty products are one. Balanced means the counts
+differ by at most one. For two bins balance is forced. For
+larger $k$ an optimum need not be balanced \cite{D}.
+
+Martyn, Rossi, Cheng, Liu and Chuang \cite{M} use this
+factorization for property estimation. All threads process
+the same scalar signal, so the problem is univariate.
+Normalizing the individual factors gives an ideal measurement
+with outcome bound $K_k^2$. At fixed confidence and statistical
+accuracy, the corresponding sufficient trial count scales as
+$K_k^4$. The polynomial bounds in \cite[Sec.~4]{M} allow a
+sum of products. The numerical comparison of Muramatsu,
+Senda and Kawachi \cite{MSK} concerns sampled factorizations
+for a particular entropy approximation. Classical factor norm
+inequalities of Borwein and of Pritsker and Ruscheweyh
+\cite{B,PR} bound prescribed factors. Here we fix the input
+first and then choose its best split.
+
+\paragraph{What is known for exact inputs.}
+For two threads and arbitrary roots, \cite{D,E,Q} give
+\[
+ (3.68343057\ldots+o(1))\sqrt n
+    \le \sup_R K_2(R)\le n(\log(10n))^{C}.
+\]
+Whether an absolute constant times $\sqrt n$ always suffices
+remains open. This paper studies three questions.
+
+\begin{enumerate}
+\item \emph{How much can a small input error change the optimum?}
+Theorem~\ref{stable} gives a sharp bound. A direct estimate
+of root motion can lose a power near an endpoint. We refine
+the matching near a maximum of each factor by counting the
+roots that can lie there. Classical results of Ostrowski,
+Krause and Beauzamy \cite{Krause,Beauzamy} give context for
+the root perturbation problem. Theorem~\ref{ringtransition}
+gives a family where sorting certifies the optimum. In
+Section~\ref{sec:checks} two degree-$16\,386$ inputs are
+within $2^{-83\,609}$ of each other, yet their ideal direct
+trial bounds differ by a factor exceeding a thousand.
+\item \emph{When does the square-root bound hold exactly up
+to a constant?} Section~\ref{sec:pressure} estimates the
+size of intervals containing too few roots near the real
+axis. Sections~\ref{peaktsection} and~\ref{sec:moving}
+use a different condition. A bounded number of reference
+points must account for the large values of the input, with
+an explicit penalty for values away from them. The reference
+points can approach one another and all roots may be
+distinct. For two separated regions and fixed $k$ the sharp
+power is $\lfloor k^2/4\rfloor/k$. We have no uniform bound
+on the number of regions or on the penalty for general inputs.
+\item \emph{What if we can choose the approximation?}
+Sections~\ref{sec:approx} and~\ref{sec:relative} keep the
+original degree and bound the cost using only the error
+tolerance and the number of threads. The lower bound applies
+to every allowed approximation of the example. The upper
+bound constructs a perturbation with enough roots near each
+part of the interval. Theorem~\ref{relmesh} provides the
+needed estimate uniformly in the angular spacing.
+\end{enumerate}
+
+\paragraph{Conventions.}
+We use natural logarithms. The notation $a\lesssim b$ means
+$a\le C b$, and $a\asymp b$ means both inequalities up to
+constants. Constants are absolute unless dependence is
+indicated or a parameter is fixed in an asymptotic statement.
+The standard ellipse bound is
+\[
+ |Z(z)|\le\|Z\|_I|\xi|^{\deg Z},\qquad
+ z=(\xi+\xi^{-1})/2,\quad|\xi|\ge1 .
+\]
+Apply the maximum principle in the exterior disk to
+$\xi^{-\deg Z}Z((\xi+\xi^{-1})/2)$.
+Since $|\xi|+|\xi|^{-1}=|z-1|+|z+1|$, at distance $s\le10$
+from the interval we have $\log|\xi|\le C\sqrt s$.
+
+\section{Uniform stability of the optimal value}
+
+Write $\mathcal P_n$ for the real polynomials of degree exactly
+$2n$ which are nonnegative on the line and have norm one on
+$I=[-1,1]$. For $0<\delta\le 1$ set
+\[
+ \Omega_n(\delta)=\sup_{\substack{R,Q\in\mathcal P_n\\
+                              \|Q-R\|_I\le\delta}}
+                      |\log K_2(Q)-\log K_2(R)|.
+\]
+The supremum is over pairs, without restrictions on common roots,
+multiplicities, leading coefficients or separation.
+
+\begin{theorem}\label{stable}
+For all sufficiently large $n$, uniformly in $0<\delta\le1$,
+\[
+              \Omega_n(\delta)\asymp
+              \min\{\log n,\ n\delta^{1/(2n)}\}.
+\]
+For an absolute $r_0>0$ and $r=\delta^{1/(2n)}\le r_0$, every
+admissible partition can be transported to the other polynomial,
+preserving the loads, with at most $Cnr$ increase in log cost.
+\end{theorem}
+
+For example, suppose that knowing the response to absolute
+error $2^{-b}$ should determine its optimal cost within a
+factor of two. The worst-case threshold is
+$b=2n\log_2 n+O(n)$. The same leading term works for any
+fixed factor greater than one. The theorem concerns how
+precisely the input must be specified. Computing a good
+partition from exact data is a separate problem.
+
+\subsection{Transporting a partition}
+We first match the two lists of roots. We then improve the
+bound on root motion near a point where a factor is largest.
+The last step compares the product of the perturbed distances
+with the original norm by moving the evaluation point a short
+distance off the real line.
+
+Use chordal distance on the complex sphere,
+\[
+        [z,w]=\frac{|z-w|}{\sqrt{1+|z|^2}\sqrt{1+|w|^2}}.
+\]
+For a polynomial $Q$ as in the theorem, let $\zeta_1,\ldots,\zeta_{2n}$
+be all its roots. Write
+\[
+ \frac{|Q(z)|}{(1+|z|^2)^n}
+      =c_Q\prod_{i=1}^{2n}[z,\zeta_i].
+\]
+The formula extends to infinity. One has $c_Q\ge 2^{-n}$
+by testing a maximizer on $I$. For any polynomial $T$ of degree
+at most $2n$,
+\[
+    |T(z)|/(1+|z|^2)^n\le C^{2n}\|T\|_I
+\]
+by the ellipse estimate or by expanding in Chebyshev polynomials.
+Throughout the proof $C$ can change between occurrences.
+
+All roots in the homotopy $Q+t(R-Q)$, $0\le t\le1$,
+therefore lie in the open set
+\[
+         \mathcal O=\left\{w:\prod_i[w,\zeta_i]<(C r)^{2n}\right\}
+\]
+for a sufficiently large absolute $C$. The leading coefficient
+stays positive. The number of roots with multiplicities in each
+component is constant by continuity of roots, or by applying
+Rouch\'e locally on small disjoint circles about the roots at
+any parameter. Complex conjugation permutes components, and
+one meeting the real line is invariant. In each invariant
+component the counts of representatives match, since real roots
+are counted with half their multiplicity. In a non-invariant
+pair use the component in the upper half plane. This gives a
+bijection of upper representatives preserving components.
+
+We use the following elementary estimate. On a connected subset
+of chordal diameter $d>0$, for any $l$ points $v_i$ of the sphere,
+\[
+                    \sup_w\prod_{i=1}^l[w,v_i]\ge(d/(2e))^l.
+\]
+Indeed take two points of the set at distance $b$ arbitrarily
+close to $d$. All distances $u\in[0,b]$ from the first occur
+and each factor dominates $|u-u_i|$ with $u_i$ the corresponding
+distance of $v_i$. Average the logarithms on $[0,b]$.
+It follows that each component has diameter at most $Cr$.
+
+Transport a two-bin partition of $R$ to $Q$ by this matching.
+We refine the bound on the motion for any one bin of $Q$.
+Use all the paired roots of that bin with both conjugates,
+denoting this list by $J$. Thus $|J|\ge n-1$.
+The argument also works for the full list of $Q$.
+Let $x\in I$ maximize the product of the ordinary distances
+to the members of $J$ on $I$. We have
+\[
+ \#\{i\in J:[x,\zeta_i]\le t\}\le C n\sqrt t \quad (0<t\le 1),
+ \qquad
+             \prod_{i\in J}[x,\zeta_i]\ge e^{-C n}.
+                                                        \tag{1}
+\]
+For small $t$ the chordal ball in question is contained in a
+Euclidean disk of radius $C t$ about $x$. Jensen's formula
+on twice that disk for the bin product and the ellipse growth
+estimate give the first bound. For other $t$ it is trivial.
+The second follows by integrating the first in $dt/t$.
+
+For every $\zeta_i$ in $J$, put $t=[x,\zeta_i]$. We claim
+that the whole component containing this root has diameter
+\[
+                              d\le C(rt+r^2).            \tag{2}
+\]
+For $w$ in that component, $[x,w]\le t+Cr$.
+The factors of $J$ at distance greater than $2(t+Cr)$ from $x$
+have product at $w$ at least $e^{-C'n}$ by (1) and the
+triangle inequality. The number of remaining factors in
+the original list of size $2n$ is at most
+\[
+            n+1+Cn\sqrt{t+r}\le n(1+C'\sqrt{t+r}).
+\]
+Here $n\sqrt t$ is bounded below by (1), since $\zeta_i$ is counted.
+Applying the connected set estimate to these remaining factors
+yields
+\[
+                   d\le (C r)^{2/(1+C'\sqrt{t+r})}
+\]
+for sufficiently small $r$. For $t\le\sqrt r$ this is $O(r^2)$
+since $r^{1/4}\log(1/r)$ is bounded. From $\sqrt r$ to a
+sufficiently small absolute constant it is $O(r^{3/2})=O(rt)$.
+For larger $t$ the first diameter bound suffices. This proves (2).
+
+For the full list take a maximum of $Q$ at $x$. Then $R(x)\ge1-\delta$,
+so (2) gives
+\[
+ \log(c_Q/c_R)\le -\log(1-\delta)+
+      \sum_{i=1}^{2n}\log(1+Cr+Cr^2/[x,\zeta_i])\le Cnr.
+                                                        \tag{3}
+\]
+For the last estimate the sum with $\log(1+Cr^2/t)$ is
+$O(nr)$ by (1), integrating the counting function against
+$Cr^2/(t(t+Cr^2))$ on the positive line. Use the trivial count
+above one. Conjugate roots obey the reflected bound.
+
+Finally write $\lambda_z(w)=|w-z|/\sqrt{1+|z|^2}$ and
+take a bin maximum $x$ as in (1). For a matched pair $\zeta,z$
+of upper representatives of $Q,R$ and $v=x-\mathrm i r^2$,
+we have
+\[
+     \lambda_z(v)\ge\lambda_z(x),\qquad
+     \lambda_z(v)\gtrsim r^2,\qquad
+     \lambda_z(x)\ge\lambda_\zeta(x)-C(rt+r^2),
+       \quad t=[x,\zeta].
+\]
+The first assertion uses $\Im z\ge0$. For the second separate
+$|z|\le4$ from larger moduli, and the third follows from (2).
+When $t\ge C_1 r^2$ with a sufficiently large $C_1$ the log of
+$\lambda_\zeta(x)/\lambda_z(v)$ is at most $C(r+r^2/t)$.
+For smaller $t$ it is bounded above by a constant. The count
+in (1) shows that these upper bounds sum to $O(nr)$ as in (3).
+Passing back from $v$ to the real norm for the transported
+comparison bin costs $O(nr)$ in logs by ellipse growth, since
+$v$ has distance $r^2$ from $I$. This proves
+\[
+   \log\left\|\prod_{\zeta\ {\rm in\ bin}}\lambda_\zeta\right\|_I
+          \le \log\left\|\prod_{z\ {\rm in\ bin}}\lambda_z\right\|_I
+                +Cnr .
+\]
+The full costs use the additional factors $\sqrt{c_Q},\sqrt{c_R}$.
+Use (3), then transport an optimal partition in each direction.
+The elementary unrestricted polynomial bound of \cite{D}
+gives $O(\log n)$ for the log cost even when $r>r_0$.
+This proves the upper assertions.
+\subsection{The matching lower bound}
+
+Here are details even for arbitrarily small $\delta$, where
+a change from $2n$ to $2n-2$ in the root exponent would matter.
+We use one exceptional real or nonreal root and $m=n-1$ bulk
+roots. Put $l=\lfloor n/2\rfloor$. We need the following simple
+observation. For a bin of roots with modulus at most $1/8$ the
+maximum is at an endpoint. Indeed on $[-1/2,1/2]$ each distance
+is smaller than its endpoint distances, and on either outer
+piece it is monotone. Suppose the bulk log ratios
+\[
+                   w(z)=\log\frac{|1+z|}{|1-z|}
+\]
+are positive and the whole product has equal endpoint moduli.
+The bin without the exception has at least $l$ roots and its
+maximum is on the left. The other bin has maximum on the right.
+Consequently the optimal log cost is exactly the sum of the
+$l$ smallest bulk log ratios, attained by assigning these
+roots together. Reflection of individual representatives has
+no effect on these values.
+
+First take $\eta=r/4$ with $0<r\le c_0/n$, for a small
+absolute $c_0$. Set
+\[
+  d=8m\eta,\qquad c=\tanh(\operatorname{arctanh}(d)/m),
+  \qquad P(x)=(x-c)^m(x+d).
+\]
+Thus $8\eta\le c\le9\eta$ for $c_0$ small enough,
+$P$ has equal endpoint moduli, and
+$B=|P(1)|=(1-c)^m(1+d)\ge 1/2$.
+Use the two inputs
+\[
+    R=P^2/B^2,\qquad Q=(P^2+\eta^{2n})/(B^2+\eta^{2n}).
+\]
+Both have norm one and their uniform distance is at most
+$4\eta^{2n}\le\delta$. For $Q$ take the roots of
+$P-\mathrm i\eta^n$, conjugating if needed.
+There is one within $d/4$ of $-d$, by Rouch\'e on that
+circle, and the remaining $m$ have the form
+\[
+   c+\rho e^{2\pi \mathrm i(j+1/4)/m}
+                         +O(\eta/m^2),\qquad
+     \rho=(\eta^n/(c+d))^{1/m},\quad 0\le j<m .
+\]
+Indeed $\rho/\eta=(\eta/(c+d))^{1/m}$ tends uniformly to one.
+For $u=z-c$ solve
+\[
+ u=\rho e^{2\pi \mathrm i(j+1/4)/m}
+                   (1+u/(c+d))^{-1/m}
+\]
+with the analytic branch taking one at zero. On $|u|\le2\rho$
+the last factor is $1+O(1/m^2)$. Rouch\'e gives one solution
+for each index there, distinct by the displayed equation.
+All roots are of modulus less than $1/8$ and bulk real parts
+are positive for the stated choice of $c_0$ and large $m$.
+
+On the disk about $c$ in question
+$w(z)=2\Re z+O(|z|^3)$. The sum of the $l$ smallest cosines
+on an equally spaced grid of $m$ points on the circle is
+$-m/\pi+O(1)$ by integration, since $l=m/2+O(1)$.
+Choosing those indices for the free bin of $Q$ shows
+\[
+       \log K_2(R)-\log K_2(Q)
+                \ge 2\rho m/\pi-O(\eta+m\eta^3)\gtrsim nr.
+\]
+In particular the estimate is uniform as $r\downarrow0$.
+
+We give a second construction in the range
+$c_0/n\le r\le c_1\log n/n$, for a small fixed $c_1>0$.
+This time take
+\[
+ c=\tanh\big(\log(m/10)/(2m)\big),\qquad \eta=r/4 ,
+ \qquad
+ A_\eta(x)=\left(\frac{x+1}{2}\right)^2
+       \frac{(x-c)^{2m}+\eta^{2m}}{(1-c)^{2m}+\eta^{2m}} .
+\]
+Here $A_0$ and $A_\eta$ are of norm one. For $A_0$ on $[0,1]$
+each factor is bounded by its value at one in modulus. On the
+other half, with $y=x+1$, the square root is at most
+\[
+        (y/2)(m/10)\exp(-my/(1+c))\le1.
+\]
+For $A_\eta$ use its convex mixture of $A_0$ with
+$((x+1)/2)^2$. The mixture weight is at most
+$(\eta/(1-c))^{2m}\le r^{2n}$ for all large $n$ since
+$r\ge c_0/n$.
+
+The exception is $-1$, and the bulk roots of the monic
+representative have form
+$z_j=c+\eta e^{2\pi\mathrm i(j+1/4)/m}$. Each bulk ratio is
+positive for small $c_1$. For either polynomial every bin
+containing the exception has maximum on the right. In fact
+its number $q$ of bulk roots is $m/2+O(1)$. On $[0,1]$ each
+factor has maximum at one. On the interval $[-1,-1/2]$
+the derivative of the log distance of a bulk root is at most
+$-1/2$ for large $m$. On $[-1/2,0]$ the distance is at most
+$2/3$ times its left endpoint value. Thus on the left half
+the ratio to the right endpoint value of this bin is at most
+\[
+         O(1/m)\exp\left(\sum_{\rm in\ bin}w(z_j)\right)
+         \le O(1/m)\exp\big(q(w(c)+3\eta)\big)<1 ,
+\]
+where only bulk entries enter the sum.
+The same sorting rule is therefore exact, using the right
+endpoint norm of the full product. Using the $l$ smallest
+cosines and
+\[
+   w(c+\eta e^{\mathrm i\theta})=
+       w(c)+2\eta\cos\theta+O(\eta(c+\eta)^2)
+\]
+gives a log cost difference at least $c_2nr$.
+At larger $r$ use the example at the upper end of this
+second range, since the modulus of continuity is monotone.
+This finishes Theorem~\ref{stable}.
+
+\section{A transition that can be optimized by sorting}
+\label{sec:ring}
+
+An exact direct factorization can be sensitive to a perturbation
+much smaller than its target accuracy. We give a quantitative
+example with $k$ bins, including even polynomial transformations.
+It also leads to a short certificate that handles degree slack
+and arbitrary partitions of split preimages.
+
+\subsection{Two competing tests}
+Use monic bin products $P_j$ in (4). For a target with arbitrary
+positive leading coefficient multiply both sides by the square
+root of that coefficient to recover the actual norm products.
+For a single object $i$ let $c_i>0$ and $d_i\ge0$ be the
+geometric means of its linear-factor magnitude against two
+probability measures on $I$. Use the same two measures for
+every object. Put $w_i=d_i/c_i$ and $H=\lceil n/k\rceil$.
+For any assignment and any $\tau\ge1$,
+\[
+ \prod_{j=1}^k\|P_j\|_I\ \ge\
+       \prod_i c_i\prod_i \min\{\tau,\max(w_i,\tau^{1-H})\}.
+                                                        \tag{4}
+\]
+Indeed after division by the first test, a bin contributes
+at least the larger of one and the product of its $w_i$.
+If any value was increased by the lower clipping, the
+new product in that bin is at most one by its cardinality.
+Otherwise only decreases occur. This proves (4), also for
+empty bins. In particular the price can be maximized over
+$\tau$ by checking one and the values $w_i>1$. In log
+coordinates the slope can change downwards only at these
+values and the price is eventually constant or decreasing.
+This lower bound can be tried with any feasible split.
+Equality requires continuous upper bounds for the bin norms
+and proves global optimality, even if the assignment uses
+unequal loads.
+
+Here is a useful variant. If $p<k$ specified objects are
+exceptional, at least $n-pH$ other objects lie in bins
+without exceptions. Use the second test on those bins and
+the first on the rest. When $l=n-pH\ge0$ and the $(l+1)$st
+smallest nonexceptional ratio is at least one, the product
+of the $l$ smallest nonexceptional ratios is a valid multiplier
+of $\prod_i c_i$, whether or not the exceptional ratios vanish.
+An absent next ratio does not impose a condition.
+This generalizes the two tests in the even family of \cite{D}.
+
+\subsection{Preimages of a circular list}
+Fix $1\le p\le k/2$ and let $m$ be a positive multiple of $k$.
+Use $d=1$ or $2$, $u=T_d(x)$, $y=(1+u)/2$, and
+\[
+ R_r(x)=y^{2p/d}\frac{(u-c)^{2m}+r^{2m}}{(1-c)^{2m}+r^{2m}},
+ \qquad
+ n=dm+p,\qquad H=dm/k+1 .
+                                                        \tag{5}
+\]
+Here $0<c\le1/8$ and $0\le r\le1/8-c$.
+The fixed exceptional objects are $p$ copies of the zero
+at $-1$ for $d=1$, or $p$ copies of the zero at $0$ for
+$d=2$. In particular the power of $y$ gives a polynomial
+nonnegative on the entire line in both cases.
+Define
+\[
+ z_j=c+r\exp(2\pi\mathrm i(j+1/4)/m),\qquad
+ a_j=\log\left|\frac{1+z_j}{1-z_j}\right|,\quad 0\le j<m .
+\]
+The monic polynomial in $u$ with these roots is
+$(u-c)^m-\mathrm i r^m$. The $d$ preimages per root may
+be kept together in the construction. All lower bounds below
+allow them to be split.
+
+Assume
+\[
+               ((1+c)/(1-c))^m\le(1+dm/p)^{p/d}.
+                                                        \tag{6}
+\]
+Then $R_r(1)=\|R_r\|_I=1$. To see this, for $|z|\le1/8$
+one has $|u-z|\le|1-z|$ for $0\le u\le1$, and
+$|u-z|\le(1-y)|1+z|$ for $-1\le u\le0$. The second
+inequality follows by linear interpolation between $-1,0$
+and $|z|/|1+z|\le1/7$. Also
+$\sup_{0\le y\le1}y^b(1-y)^a\le (1+a/b)^{-b}$
+for $a\ge0$, $b>0$. Apply these bounds to $\sqrt{R_0}$,
+then use
+\[
+           R_r=(1-\epsilon)R_0+\epsilon y^{2p/d},\qquad
+           \epsilon=\frac{r^{2m}}{(1-c)^{2m}+r^{2m}} .    \tag{7}
+\]
+
+Let $S$ be the sum of the smallest $l=m(k-p)/k$ values
+of $a_j$. Suppose all the remaining ones are nonnegative.
+Then
+\[
+                             \log K_k(R_r)\ge\max(0,S).    \tag{8}
+\]
+Use first the point $x=1$ for $d=1$, or the mean of
+the log magnitudes at $x=\pm1$ for $d=2$.
+These tests give the whole norm when combined.
+Use second the point with $u=-1$. Each root of
+$T_d(x)-z_j$ has log ratio $a_j/d$.
+For $d=2$ this follows from
+$x^2=(1+z_j)/2$ at either root and the product of
+its endpoint distances. The $dl=n-pH$ smallest ratios
+in the variant of (4) thus give (8).
+
+For a matching upper bound divide the indices into $k$ lists
+of size $m/k$, placing one exceptional object in each of $p$
+different bins. With $A$ the sum of the $a_j$ on such a list,
+the bin containing it has ratio to its first test at most
+\[
+  \begin{cases}
+    \max(1,\exp(A)/(2(1+dm/k))^{1/d})&
+                         \text{with an exceptional object},\\
+    \max(1,\exp(A))&\text{otherwise}.
+  \end{cases}                                           \tag{9}
+\]
+Indeed this is the preceding endpoint comparison now
+applied to the bin, with $y^{1/d}$ in modulus when there is
+an exception. For the extra factor of two, on setting
+$h=dm/k\ge1$ the maximum of $y(1-y)^h$ is
+$(1+1/h)^{-h}/(h+1)\le1/(2(h+1))$.
+The second bound is exact, and the first
+is exact whenever it gives one.
+Hence (8) and (9) are an optimality test using only
+one product comparison per list after the ordering step.
+For example, if $S\ge0$, partition the $l$ smallest values
+among the free bins so that all their sums are nonnegative,
+and require the other bins to have first bound one. When
+all bin bounds are one only the universal lower bound is
+needed. The procedure certifies success without a general
+optimization search. It need not succeed on arbitrary data.
+
+\begin{theorem}\label{ringtransition}
+Fix $k,p,d$ as above and $0<\alpha<1/(100k)$.
+Let $m\to\infty$ through multiples of $k$, with
+\[
+              m\log\frac{1+c}{1-c}=
+                   \frac p d\log(\alpha m)+o(1).
+\]
+Uniformly for $0\le r\le C_0(\log m)/m$ with fixed $C_0$,
+\[
+ \begin{split}
+      0\le\log K_k(R_r)-\max(0,S)&\le C_k r,\\
+ S&=\frac{p(k-p)}{dk}\log(\alpha m)
+                 -\frac{2m r}{\pi}\sin(\pi p/k)+o(1).
+ \end{split}
+\]
+For $|S|>C_k r$ one has equality in (8). For $k=2$
+this equality holds throughout the range for sufficiently
+large $m$.
+\end{theorem}
+\begin{proof}
+Condition (6) holds for large $m$. Ordering the $a_j$
+is the same as ordering the cosines when $r>0$, since
+the real part is $c+r\cos\theta$ and the imaginary part
+has square $r^2\sin^2\theta$. More explicitly the squared
+ratio is
+\[
+  \frac{(1+c)^2+r^2+2r(1+c)\cos\theta}
+       {(1-c)^2+r^2-2r(1-c)\cos\theta}.
+\]
+At least $\lceil m/2\rceil$ cosines are nonnegative for
+this grid when $m$ is even, and at least $\lfloor m/2\rfloor$
+always. Thus the omitted $mp/k$ values are nonnegative.
+The sum of cosines in the first $l$ positions is
+$-m\sin(\pi p/k)/\pi+O(1)$ by integration.
+Use $w(c+r e^{\mathrm i\theta})=
+w(c)+2r\cos\theta+O(r(c+r)^2)$ with $w$ as in the
+stability proof. This gives the expression for $S$,
+a total sum $m w(c)+o(1)$ and a range of $O(r)$.
+
+Use the $l$ smallest positions for the free bins when
+$S\ge-1$. Otherwise replace selected positions successively
+by larger ones until the sum first reaches $-1$. This is
+possible since the largest $l$ positions have positive sum.
+Each replacement can change the sum by at most $O(r)$.
+Call the resulting sum $S'$. Within the selected and unselected
+sets separately assign in sorted cyclic order to the respective
+bins. Their sums differ from their own group means by $O(r)$
+since the first and last subsequences interlace.
+For a bin with an exception the sum is at most
+\[
+    \frac{m w(c)+1}{p}+o(1)
+             \le \frac1d\log(1+dm/k)
+\]
+by the choice of $\alpha$. All such bins thus give one in (9).
+The sum of positive parts for the free bins is at most
+$\max(0,S)+O_k(r)$, and equals the positive part of $S$
+if $|S|>C_k r$ with a large enough constant, or if there
+is only one free bin. This proves the theorem.
+\end{proof}
+
+For $d=1$ and $p=\lfloor k/2\rfloor$ the hard end of the
+transition has the sharp power $h_k$ for two concentration
+regions. For $d=2$ and $r=0$ this is the same type of even
+transformation as the reverse comparison in \cite{D} with a
+different centering constant. Here the conclusion includes
+an exact optimizer, the transition to distinct bulk roots,
+and a simultaneous estimate of sensitivity. In both cases
+taking $r$ above the displayed threshold by a fixed positive
+multiple of $(\log m)/m$ gives exact cost one, while the
+uniform perturbation in (7) is at most
+$\exp(-2m\log m+2m\log\log m+O(m))$. All direct identities
+are exact. Allowing a uniform approximation error of that
+size already permits using the cost-one member for the hard
+member, at the same cap.
+
+\subsection{Even responses, power moments and signed products}
+
+For $d=2$ these are filters on a density matrix, where
+the unweighted response in the trace is multiplied by $x^k$.
+The ideal observable is $\operatorname{tr}(\rho^k R_r(\rho))$
+for a positive semidefinite matrix of trace one. It is useful
+to compare with a high power, for instance when testing for
+eigenvalues close to one. Write $t=x^2$, $a=(1+c)/2$,
+$Z=((1+c)/(1-c))^{2m}$ and $b=p+(k-1)/2$. Define
+\[
+   L_b= Z\left(\frac{b}{2m+b}\right)^b
+        \left(\frac{2m}{2m+b}\right)^{2m},\qquad
+   J=2m\left(\frac{4}{(4m)^2}+\frac{2c}{(1-c)(4m-1)}\right).
+\]
+Then
+\[
+ \left|\operatorname{tr}(\rho^k R_r(\rho))-
+               \operatorname{tr}(\rho^{8m+2p+k})\right|
+ \le \epsilon+\max\{a^{4m+p}, L_b,J\}.
+                                                        \tag{10}
+\]
+Indeed we can bound $x^{k-1}|R_r(x)-x^{8m+2p}|$ on $[0,1]$
+and use the trace-one condition. The change (7) costs at most
+$\epsilon$. For $t\le a$ the two weighted terms for $r=0$
+are nonnegative, each bounded by one of the first two
+quantities in the maximum. Use
+$R_0=t^p Z(1-t/a)^{2m}$ there. For $t\ge a$ compare
+$t^2$ with $v=(2t-1-c)/(1-c)$, using
+\[
+     0\le v\le t^2,\qquad t^2-v=(1-t)^2+2c(1-t)/(1-c).
+\]
+The difference of their powers is at most $2m(t^2-v)t^{4m-2}$.
+Maximizing the two terms gives the third bound. In particular
+(10) is $O_k(m^{-(k-1)/2}+\log(m)/m)$ in Theorem~\ref{ringtransition}.
+The unweighted uniform error for the high power need not tend
+to zero. At $t=a p/(2m+p)$ the low lobe of $R_0$ has a
+positive limiting height there.
+
+For clarity, take signed words $\prod_i T_{\nu_i}(x)^2$
+whose letters can be placed on $k$ threads with sum of indices
+at most $H$ per thread, and allow the empty word. Let
+$A_H$ be the least sum of absolute coefficients for a signed
+expansion, with no error allowed. Write $B_H$ for the same
+minimum with each coefficient multiplied by $\sqrt{1+D_w}$,
+where $D_w$ is the smallest possible maximum load for that word.
+The ideal weighted proxy for this comparison is $B_H^2$, by the importance sampling rule of \cite{CAS}.
+For any common budget $H\ge dm/k+1$ in the even case,
+\[
+ \begin{split}
+ |A_H(R_r)-A_H(R_0)|&\le\epsilon(A_H(R_0)+1),\\
+ |B_H(R_r)-B_H(R_0)|&\le\epsilon(B_H(R_0)+\sqrt2).
+ \end{split}                                             \tag{11}
+\]
+Indeed both are atomic norms on their span and $x^{2p}$ uses
+$p$ copies of $T_1^2$, on distinct threads.
+In the regime of Theorem~\ref{ringtransition} these prices
+are $\Theta_k(1)$ and $\Theta_k(m^{1/4})$ respectively.
+We give the details for the change in parameters from \cite{D}.
+
+Let $g(\theta)=R_0(\cos\theta)$ and
+$\xi=\operatorname{dist}(\theta,(\pi/2)\mathbb Z)$.
+On $t\le a$ use the preceding expression with $Z=O_k(m^p)$.
+On $t\ge a$ use $t^p(1-(1-t)/(1-a))^{2m}$.
+Differentiation through order two and $(1-v)^h\le e^{-hv}$
+for $0\le v\le1$ give
+\[
+    \sum_{j=0}^2 m^{-j}|d^j R_0/dt^j|
+                    \le C_k e^{-c_k m\min(t,1-t)} .
+\]
+In the first interval the polynomial factors in $mt$ are
+absorbed by decreasing $c_k$. Since $|dt/d\theta|\le2\xi$ and
+$\min(t,1-t)=\sin^2\xi$, integration gives
+$\int_0^\pi |g|=O_k(m^{-1/2})$,
+$\int_0^\pi g^2=O_k(m^{-1/2})$, and
+$\int_0^\pi |g''|^2=O_k(m^{3/2})$.
+For the Chebyshev expansion $\sum c_jT_{2j}$, Parseval and
+Cauchy--Schwarz therefore give
+\[
+   \sum_j |c_j|(1+j)^{\beta/2}
+   \le\left(\sum_j(1+j^4/m^2)c_j^2\right)^{1/2}
+         \left(\sum_j\frac{(1+j)^\beta}{1+j^4/m^2}\right)^{1/2}
+               =O_k(m^{\beta/4}),\qquad \beta=0,1 .
+\]
+The reverse order bounds follow since $\max|c_j|=O_k(m^{-1/2})$
+and $\sum|c_j|\ge1$. These two sums are equivalent up to fixed
+factors to $A_H,B_H$ by the degree-capped word lemma of
+\cite{D}. This proves the assertions for $R_0$ and hence for
+$R_r$ by (11).
+
+At the direct optimum the bounded-outcome amplitude for a
+normalized input is $K_k^2$. In particular these signed and
+direct amplitudes behave differently under (7).
+The sorted construction itself uses definite parity for
+$d=2$, with degrees $2m/k$ and $2m/k+1$. Ideal trial bounds
+refer to independent samples from the stated bounded-outcome
+estimators. Other estimators can require different trial counts. The
+trace guarantee (10) is separate from sampling and implementation
+errors. We have no hardware measurements.
+
+
+\subsection{An explicit signed bound at large orders}
+Here take $k=d=2$, $p=1$, so $H=m+1$ at the cap. With
+$Z=((1+c)/(1-c))^{2m}$ as before, a convenient upper
+certificate requiring no expanded polynomial is
+\[
+                    A_H(R_r)\le
+          3+3Z\left(1/m+2^{-m}\right)+36Z(4/5)^m .        \tag{12}
+\]
+We prove this for $R_0$ and apply (7), using $x^2=T_1^2$.
+Denote by $\|f\|_{\rm Ch}$ the sum of absolute Chebyshev
+coefficients in $u=T_2(x)$. This equals the coefficient sum
+in absolute value in $x$, since $T_j(u)=T_{2j}(x)$.
+Write $b_j$ for the probabilities of a binomial random
+variable $J$ with $2m$ trials and success probability
+$c/(1+c)$. Thus
+\[
+     R_0=Z(1+u)\sum_{j=0}^{2m}(-1)^j b_j u^{2m-j}/2,\qquad
+                   \sum_{j=0}^{2m}(-1)^j b_j=1/Z.
+\]
+Choose a mode $h\le m$. From the coefficients $(-1)^j b_j$
+subtract $1/Z$ at $h$, and denote the new partial sums
+through $j$ by $D_j$. For $j<h$ we have $|D_j|\le b_j$
+by alternation with increasing magnitudes. For $j\ge h$
+we have $|D_j|\le b_{j+1}$ by summing the decreasing tail,
+using zero beyond the end. Hence $\sum |D_j|\le1$ and
+$\sum_{j\ge m}|D_j|\le 2^{-m}$ by
+$\Pr(J\ge m)\le 4^m(1/8)^m$. Summing by parts gives
+\[
+  R_0=\frac{(1+u)u^{2m-h}}{2}
+       +\frac Z2\sum_{j=0}^{2m-1}D_j(u^2-1)u^{2m-j-1}.
+\]
+For every integer $q\ge0$,
+$\|(1-u^2)u^q\|_{\rm Ch}\le 2/(q+1)$.
+Indeed the Laurent coefficients of $\cos^q\theta$ are
+the probabilities of the simple symmetric random walk
+$S_q$, and folding gives the same absolute sum. At index $t$
+in the support of $S_{q+2}$ the ratio of the two probabilities
+for $q$ and $q+2$ is
+$((q+2)^2-t^2)/((q+2)(q+1))$ by binomial coefficients.
+Use $\mathbb E[S_{q+2}^2]=q+2$ and the triangle inequality.
+Thus $\|R_0\|_{\rm Ch}\le1+Z(1/m+2^{-m})$.
+
+In the original binomial expansion the sum of absolute
+coefficients for $j>H$ in Chebyshev index is at most
+$2Z\exp(-H^2/(4m+2))\le 2Z(4/5)^m$ by the two-sided
+random-walk tail bound for at most $2m+1$ steps.
+For completeness, at positive $t$ the moment generating
+function for $q$ steps is $(\cosh t)^q\le\exp(qt^2/2)$
+by power series. Apply Markov's inequality with $t=H/q$
+for $q>0$ and use symmetry. For $j\le H$ the word cost of
+$T_{2j}$ is at most three using $2T_j^2-1$. For $H<j<2H$
+write $j=H+v$ and use
+$T_{2j}=2T_{2H}T_{2v}-T_{2(H-v)}$, of cost at most
+$2\cdot3^2+3=21$ at the same cap. This proves (12).
+
+\paragraph{The linear signal.}
+For $d=1$ the input is generally not even. The squared
+Chebyshev word dictionary alone cannot represent it on $I$.
+On $[0,1]$ the uniform error against $x^{2m+p}$ is at most
+\[
+ \epsilon+\max\left\{(c/(1-c))^{2m},\
+                    p/(2m+2)^2+c/(1-c)\right\}.         \tag{13}
+\]
+For $0\le x\le c$ use the first term. Otherwise compare
+$(x-c)/(1-c)$ with $x$, using their difference in absolute
+value $c(1-x)/(1-c)$, and compare $y^2$ with $x$, using
+$y^2-x=(1-x)^2/4$. Bound the two differences of powers
+by the derivative at the larger argument and use
+$\max (1-x)^j x^v\le (j/(j+v))^j$ on $[0,1]$.
+This proves (13) including the mixing term and gives the
+same upper bound on trace bias for the power $2m+p+k$.
+
+\section{Certificates and numerical comparisons}\label{sec:checks}
+
+A certificate for (5) consists of its rational parameters
+and a partition of the $m$ indices. A list $J$ represents the
+product of $(T_d(x)-z_j)/(1-z_j)$ for $j\in J$. The last $p$
+lists include the exceptional factor $(x+1)/2$ when $d=1$ and
+$x$ when $d=2$. These products give (5) exactly by comparing
+their squared magnitudes. The checker derives the interval
+maxima by (9) and verifies equality with (8) or the universal
+lower bound one. A failed test gives no optimality conclusion.
+
+The $l$ smallest scores for $r>0$ correspond to
+$|4j+1-2m|<2l$ since these distances are the odd numbers
+through $2m-1$ in some order. Thus the sorted part of the
+verification needs a single pass after checking the index
+partition. To enclose scores the checker multiplies squared
+ratios directly. It bounds $\pi$ using the alternating
+arctangent series at $1/5$ and $1/239$ in Machin's formula,
+then bounds each cosine by a directed Taylor calculation
+on $[0,\pi/2]$. All arithmetic in the acceptance decision
+is integral or rational. The floating-point proposal can
+be replaced independently. Neither measurement nor a phase
+synthesis experiment is used to accept a split.
+
+\paragraph{A large-order example.}
+Take $d=k=2$, $p=1$, $m=4096$, $c=113565/268435456$.
+The degree is $16386$ and the degree cap is $4097$.
+The following entries for the amplitude $K_2^2$ are rounded.
+The trial counts use the upper enclosures.
+The last column gives $b$ for $\|R_r-R_0\|_I\le 2^{-b}$.
+\[
+\begin{array}{crrr}
+\toprule
+ r & K_2^2 & \text{direct trials} & b\\
+\midrule
+0  &31.99977804&75\,549\,672&\text{identical}\\
+c  & 3.52322621&915\,841&91\,801\\
+2c & 1         &73\,780&83\,609\\
+\bottomrule
+\end{array}
+\]
+For each response (10) bounds the bias in the estimate of
+$\operatorname{tr}(\rho^{32772})$ by $0.000567$. The corresponding
+unweighted approximation on $[0,1]$ has a certified upper
+error of $0.045982$. The difference matters because many
+eigenvalues can be small. The explicit signed construction
+in (12) has amplitude at most $3.74999$ and the rational
+upper bound gives $1\,037\,526$ trials on each input.
+At $r=0$ this prescription uses less than $1/70$ of the trials
+of the exact direct prescription. For a task permitting
+$2^{-83609}$ additional bias one can instead use the direct
+$r=2c$ filter on that same target. The large exact penalty
+therefore need not be paid for an approximation task.
+
+\paragraph{Independent controls.}
+At small orders we also expanded the power coefficients,
+ran the general root and partition search of \cite{D} and
+replayed its bounds against the same polynomial. For even
+instances we checked signed prices by exact rational linear
+programs with full pricing of all words packable at the cap.
+Weighted coefficients use dyadic bounds on the square roots,
+as in \cite{D}. The signed methods in the following comparison
+are the descending recurrence of \cite[App.~E]{M}, the
+degree-capped reflection recurrence of \cite{D} and the
+optimized word price. All use the same normalized response.
+For $d=k=2$, $p=1$ and $c=1/32$, rounded values are
+\[
+\begin{array}{ccrrrrr}
+\toprule
+m&r&K_2^2&\text{App.~E}&\text{reflection}&A_H&B_H^2\\
+\midrule
+4&0  &1.284130&12.909667&2.151005&1.000643&4.687841\\
+4&2c &1       &12.909667&2.151005&1.000643&4.687841\\
+8&0  &1.648990&14.093994&2.518329&1.000001&6.042856\\
+8&2c &1       &14.093994&2.518329&1.000001&6.042856\\
+\bottomrule
+\end{array}
+\]
+For $m=4$ and $r=2c$ the exact direct split has the smaller
+amplitude. The weighted direct price is $6$, so signed words
+have the smaller weighted price. The two criteria can give
+different recommendations even on the identical input.
+
+\paragraph{Accounting.}
+We use $\lceil73780 A^2\rceil$ independent trials for amplitude
+$A$, sufficient at sampling error $0.01$ and confidence
+at least $95\%$ by Hoeffding's inequality \cite{Hoeffding}.
+We count $k$ copies per direct trial and charge degree per
+thread for definite parity, twice degree otherwise, under the
+query convention in \cite{D}. The comparisons exclude gate
+synthesis error, noise, state preparation and device timing.
+They give no lower bound on a variance-aware strategy, an
+enlarged dictionary or a different quantum algorithm.
+The data set contains $60$ filters. In $18$ cases we checked
+the direct price also by expanded root search. In $18$ even
+cases we checked the unit and weighted word prices, including
+nine cases in both groups. The remaining $33$ use the compact
+tests. At degree $66$ the signed dual check covers $61\,654$
+packable words per objective. The solver for large dictionaries
+can start with one word of each Laurent degree, score possible
+pivots by their objective drop and add violated columns on
+demand. For a new polynomial it can refit the previous support
+by rational elimination. We verify the power identity, all dual
+constraints and equality on the signed support again, including
+after a successful refit. The finite search limits can prevent
+completion. They never relax the acceptance tests.
+
+For $m=4096$ in the displayed example we repeated the three
+direct checks with a separate arithmetic implementation using
+nested square roots for the cosines. The accompanying Lean~4
+files check the clipping inequality, the count of objects free
+of exceptions, a sorted-price inequality and a reverse-order
+step. These results start from numerical inequalities for bin
+tests. They do not formalize the analytic estimates, the root
+enclosures or the asymptotic theorems.
+
+\section{Semicircle averages for arbitrary zeros}\label{sec:pressure}
+A large product near $x$ restricts how its roots can be
+distributed. We measure these restrictions by taking a
+weighted average on each semicircle centered at $x$.
+If the average after rescaling changes very little between
+two radii, the roots must populate every sufficiently long
+interval near $x$. The last result of this section adds the
+losses over all radii. The later theorems on peak regions
+use only the notation $U$ from this section.
+For $n\ge1$ write $I=[-1,1]$, $P(t)=\prod_{i=1}^n(t-a_i-\mathrm i b_i)$, $b_i\ge0$,
+and $M=\|P\|_I$.
+For arbitrary input roots first conjugate each one below the real axis.
+Every count at a lower probe uses the resulting upper representatives.
+For $x\in I$ and $y\in\mathbb R$ put
+\[
+ U(x,y)=\frac12\sum_i\log((x-a_i)^2+b_i^2+y^2)-\log M,\qquad
+ m_x(r)=\sum_i\frac{r^2}{r^2+(x-a_i)^2+b_i^2}.
+\]
+The same formula defines $U$ outside the interval. There is a unique
+$h_x>0$ with $U(x,h_x)=1$. All root counts include multiplicities.
+We use disks in the $(x,y)$ plane. For $0<r\le1-|x|$ set
+\[
+ k_x(r)=\frac{2}{\pi r}\int_0^\pi
+               U(x+r\cos\theta,r\sin\theta)\sin\theta\,d\theta.
+\]
+This is the inward normal derivative at $x$ of the harmonic extension of
+the semicircle data with zero data on the diameter.
+
+\begin{lemma}\label{press}
+The function $k_x$ is nondecreasing on its domain. There are
+absolute $C_*,c,C>0$ such that if $C_* h_x\le r\le 1-|x|$ then
+\[
+  c/h_x\le k_x(r),\qquad
+  m_x(r)\le C r k_x(r),\qquad
+  k_x(r)\le C m_x(r)/r .
+\]
+Writing $D^+_r$ for the upper half disk centered at $x$ and
+$\mu=\Delta U$ in the plane, put
+\[
+ \mathcal D(r)=\int_{x-r}^{x+r} -U(t,0)\,dt+
+                  \int_{D^+_r} y\,d\mu(t,y).
+\]
+For $2r\le1-|x|$ one has
+\[
+  \mathcal D(r)\le \frac{4\pi}{3}r^2\big(k_x(2r)-k_x(r)\big).
+\]
+\end{lemma}
+\begin{proof}
+Each term of $\mu$ is $2\pi$ times the point mass at $(a_i,0)$ if
+$b_i=0$ and otherwise has density
+\[
+       \frac{2b_i^2}{((t-a_i)^2+y^2+b_i^2)^2}.
+\]
+In particular it is positive, of total mass $2\pi$. Green's
+identity with the harmonic function $y$ on $D^+_r$ gives
+\[
+               (\pi/2)r^3 k'_x(r)=\mathcal D(r)
+\]
+for almost all $r$. One can first exclude small half disks about
+the real singularities. Their new boundary terms tend to zero,
+since $y$ is bounded by the small radius there. Local absolute
+continuity of the semicircle integral away from zero follows by
+integrating the locally integrable gradient on annuli, with
+continuity at radii through real singularities also following
+directly by domination using $|\log\sin\theta|$. Thus the formula
+implies monotonicity. Integrating $2/(\pi u^3)$ from $r$ to $2r$
+and using monotonicity of $\mathcal D$ proves its bound.
+
+Write $V(t)=U(x,t)$. For $t\ge 2h_x$ one has $V(t)\ge1+3m_x(t)/8$
+by $-\log(1-v)\ge v$ applied to the increments from $h_x$.
+Also for $L\ge1$,
+\[
+ m_x(Lt)\le L^2m_x(t),\qquad
+ V(Lt)\le V(t)+(L^2-1)m_x(t)/2 .
+\]
+At any radius $r$ pair the two semicircle values with opposite
+horizontal coordinates. Their average equals
+\[
+ V(r)+\frac14\sum_i\log(1-\xi_i^2\cos^2\theta),\qquad
+       \xi_i=\frac{2r(x-a_i)}{r^2+(x-a_i)^2+b_i^2}.
+\]
+The error is nonpositive. Its absolute integral with weight
+$\sin\theta$ is $O(m_x(r))$ since $|\xi_i|\le1$,
+$\sum\xi_i^2\le4m_x(r)$ and
+$-\log(1-\xi_i^2u^2)\le-\xi_i^2\log(1-u^2)$.
+
+Let $W_r$ be the harmonic extension on the full disk of the
+semicircle values extended by odd reflection. Then $U\le W_r$ in
+$D^+_r$ by the maximum principle, using $U(t,0)\le0$.
+At an endpoint coinciding with a logarithmic singularity one
+can first truncate the upper boundary data from below, use
+odd reflection with zero data on the diameter, then take the
+decreasing limit in the upper half disk. The finite corner
+jumps of the truncated data have harmonic measure zero, and $U$
+is bounded above there. In particular for $r=Lt$, $L\ge2$,
+$t\ge2h_x$, the disk Poisson formula, pairing opposite
+horizontal coordinates, yields
+\[
+    V(t)\le W_r(x,t)
+            =t k_x(r)+O\big(L^{-3}(V(r)+m_x(r))\big).
+\]
+Indeed for odd reflection the Poisson kernel difference at
+$(x,t)$ is $4L^{-1}\sin\theta+O(L^{-3}\sin\theta)$ before
+division by $2\pi$. The error uses the paired estimate above.
+The last two bounds on growth show the error is $O(V(t)/L)$.
+Fix $L$ large enough that $t k_x(r)\ge V(t)/2$. This gives the
+first two claims for $C_*=2L$, using monotonicity for the first.
+For the last, $r k_x(r)\le4V(r)/\pi$ by the paired estimate.
+Compare $V(r)$ with the average of $U(t,0)$ on one of the segments
+$r/2\le |t-x|\le r$. For roots at distance $>10r$ from $x$, expand
+to first order, choosing the side on which the sum of linear
+terms is nonnegative. The difference between the average of the
+far logs and their values in $V(r)$ is then at least $-C m_x(r)$
+by the quadratic remainder. Each nearer root loses at most an
+absolute constant on average by integrability of the logarithm
+after scaling by $r$, and there are $O(m_x(r))$ such roots.
+Since the average is nonpositive this proves $V(r)\lesssim m_x(r)$.
+\end{proof}
+\begin{theorem}\label{flatmeasure}
+There are absolute $\gamma,c,C>0$ with the following property.
+Suppose $C_* h_x\le r\le(1-|x|)/2$.
+Write $k=k_x(r)$ and $\delta=(k_x(2r)-k)/k$.
+For $|u-x|\le\gamma r$ and $0<v\le\gamma r$,
+\[
+ c k v-C\delta k r^2/v
+ \ \le\ N_u(v):=\#\{i:(u-a_i)^2+b_i^2\le v^2\}
+ \ \le\ C k v+C\delta k r^2/v.
+\]
+In particular any interval centered at $u$ of radius $v$ with
+$v/r\ge C\sqrt\delta$ contains $\gtrsim kv$ projections of
+roots of height at most $v$. Also
+\[
+     \#\{i:|a_i+\mathrm i b_i-(t-\mathrm i h_t)|\le w\}
+        \lesssim k w
+       \qquad (|t-u|\le 4v,\ 0<w\le v).
+\]
+This last assertion holds even without the restriction on $\delta$.
+\end{theorem}
+
+\begin{proof}
+Write $W=W_r$. On the disk of radius $r/2$ about $x$ one has
+$|\nabla W|\lesssim k$ and $|\nabla^2W|\lesssim k/r$. Indeed
+the integral of the absolute semicircle data in angular measure
+is $O(m_x(r))$. To see this, the expansion for the far roots in
+the previous proof has real horizontal linear coefficient $B$
+with $r|B|\lesssim m_x(r)$, since the chosen side gains at least
+$r|B|/2$ before the remainder, and $V(r)>0$. There is no linear
+term in the vertical direction. Relative to $V(r)$ the near roots
+contribute at most $O(1+|\log\sin\theta|)$ each in absolute value,
+and $V(r)\lesssim m_x(r)$. The derivative estimates now follow by
+differentiating the disk Poisson kernel.
+Thus $\partial_y W(t,0)\ge k/2$ for $|t-x|\le 8\gamma r$
+with a sufficiently small absolute $\gamma$. Since $U\le W\lesssim k y$
+on the central upper half disk and $U$ is even, Jensen's formula on
+the disk of radius $4w$ centered at $(t,h_t)$ gives the packing
+bound whenever $h_t\le w$. Each root counted contributes an absolute
+positive mass to $\mu$ within $2w$ of the center by integration on
+a disk of radius $b_i$ about $(a_i,0)$, or by the atom if $b_i=0$.
+Indeed the given lower probe distance bounds the distance from
+$(a_i,0)$ to $(t,h_t)$ as well as $b_i$. For $h_t>w$ the count vanishes.
+
+For the even extension $W^+(t,y)=W(t,|y|)$ we claim
+\[
+   \int_{B((u,0),2v)} |W^+-U|\,dA \lesssim v\mathcal D(r)
+                     \qquad (|u-x|,v\le 2\gamma r).
+\]
+By Green's formula (see e.g.~\cite{Pa}), in the upper half disk $W-U$ is the harmonic extension of
+$-U$ from the diameter with zero on the arc, plus the Green
+potential of $\mu$ restricted to the open half disk. This is
+Green's formula, with the usual factor $1/(2\pi)$ for the
+logarithmic Green kernel. To handle the logarithmic singularities
+excise small half disks in Green's formula. The Green kernel
+vanishes on the diameter and is bounded by a constant
+times the height near each singularity for a fixed interior
+evaluation point, so the new boundary contributions tend to zero.
+The harmonic contribution is bounded by the upper half-plane
+Poisson integral of the diameter data, extended by zero.
+Integrating over each horizontal line and then over $0<y<2v$
+gives at most $2v$ times the first term of $\mathcal D(r)$.
+The Green kernel is bounded by that of the upper
+half-plane. The latter, with pole at $(a,b)$, has integral
+\[
+  \int_{\mathbb R}\frac12\log
+  \frac{(t-a)^2+(y+b)^2}{(t-a)^2+(y-b)^2}\,dt=2\pi\min(y,b)
+\]
+by integrating the Poisson kernel in its height parameter.
+This gives the stated estimate also for the Green part.
+
+Take a fixed nonnegative smooth test supported on a unit disk
+and equal to one on the concentric half disk. At center $(u,0)$
+and scale $s\le 4v$ denote its translate and rescaling by $\phi_s$.
+The distributional Laplacian of $W^+$ is twice the normal derivative
+of $W$ on the diameter times length. Thus
+\[
+  \int\phi_s\,d\mu=2\int\phi_s(t,0)\partial_y W(t,0)\,dt
+                           +O(\mathcal D(r)/s),
+\]
+with main term comparable with $ks$. For the upper count take
+a test with scale $4v$, applying the integral estimate with $2v$
+instead of $v$. Every counted root contributes at least $\pi$
+by integrating to radius $b_i$.
+For the lower count use $s=v/4$. For a root at distance more than
+$v$ from $u$ its density on this test is comparable with its density
+at any point of the upper half disk of radius $v/2$ about $u$,
+or identically zero there for a real root. Consequently the total of
+these contributions is $O(\mathcal D(r)/v)$ by the height moment
+on that half disk. The remaining roots each contribute $O(1)$.
+Apply Lemma~\ref{press} to complete the proof.
+\end{proof}
+\begin{cor}\label{squaredholes}
+Take $C_*h_x\le R/2$ and $R\le 1-|x|$. On each radius
+$r=R/2,R/4,\ldots$ through $r\ge C_* h_x$, take any finite family
+of disjoint intervals $[u-v,u+v]$ with $|u-x|\le\gamma r$,
+$0<v\le\gamma r$ and $N_u(v)<c k_x(r)v/2$.
+For an absolute choice of $c$ one has
+\[
+  \sum_r\sum_{[u-v,u+v]}(v/r)^2\le C\log\left(C\frac{m_x(R)h_x}{R}\right).
+\]
+In particular this bounds the sum of the squares of the largest
+relative gaps at the indicated scales.
+\end{cor}
+
+\begin{proof}
+Fix a scale, abbreviating $k=k_x(r)$.
+On the line use the positive measure $\rho$ given by $-U(t,0)\,dt$
+on the diameter plus the horizontal projection of $y\,d\mu(t,y)$
+from the upper half disk. Thus $\|\rho\|=\mathcal D(r)$.
+In the lower test at $s=v/4$ the main term is $\gtrsim kv$.
+For an interval in the family, with $c$ chosen sufficiently small,
+either the contribution of the distant roots on this test is
+$\gtrsim kv$ or the integral of $W^+-U$ on the test disk is
+$\gtrsim kv^3$. In both cases
+\[
+          k\lesssim \int\frac{d\rho(t)}{v^2+(t-u)^2}.
+\]
+Indeed the first case gives $\rho([u-v,u+v])\gtrsim kv^2$
+by the density comparison. For the second case use the Green
+and Poisson representation on the part with $|t-u|\le v$ as
+before. The remaining contributions at height $y$ on the test
+disk are bounded by the integral of $Cy/(t-u)^2$ against
+$\rho$, by the half-plane formulas and $\log(1+w)\le w$.
+
+For each interval some $L=1,2,4,\ldots$ satisfies
+\[
+         \rho([u-Lv,u+Lv])\gtrsim k (Lv)^2 L^{-1/2}.
+\]
+Otherwise the dyadic sum for the previous display would be too
+small. Group the intervals by a choice of $L$. In each group select
+disjoint enlarged intervals greedily in decreasing order of length.
+For each selected radius $Lv$, all intervals it accounts for in
+the original family have radii at most $v$, and total radii at most
+$3Lv$ by disjointness. Their squared radii sum to at most
+$3Lv^2$, hence at most $C L^{-1/2}/k$ times the mass of that
+selected interval. Summing over $L$ proves a bound
+$C\mathcal D(r)/k$ for the squared radii at that scale.
+There is also the trivial bound $O(r^2)$.
+Lemma~\ref{press} thus bounds the sum at that scale after division
+by $r^2$ by $C\log(k_x(2r)/k_x(r))$. Telescope and use the two
+end estimates of that lemma.
+\end{proof}
+
+\section{A bound in terms of the number of peak regions}\label{peaktsection}
+
+The number of distinct roots can be as large as the degree in
+the next result. The hypothesis instead measures where an
+individual factor might be large. The test uses only the input
+polynomial and a list of points. All upper half-plane
+representatives, including repeated ones, are used in the test.
+
+For $s=(y,h)$ write
+\[
+ \ell_s(z)=\tfrac12\log(|y-z|^2+h^2),\qquad
+ d(s,s')=\log\frac{|y-y'|^2+(h')^2+h^2}{hh'} .
+\]
+Fix $k\ge2$ and let $P$ and $U$ be as above. Use between one
+and $m$ reference points $s_i=(x_i,H_i)$ with $x_i\in I$,
+$0<H_i\le1$, $U(s_i)\ge0$, and pairwise horizontal separations
+at least $\sigma\in(0,1]$. For a constant $A>0$ put
+\[
+ \mathcal B(A)=\max\left(0,\sup_{y\in I}
+       \inf_{\substack{i\\0<h\le1}}
+                 \{U(y,h)+A\,d((y,h),s_i)\}\right).
+\]
+Thus the test allows a point far from the references if
+the product there is sufficiently small, even after increasing
+the squared root distances by a suitable common amount.
+
+Let $v^a$ be the nondecreasing vector in $\mathbb R^k$ defined by
+\[
+        v^a_j=a/k-\mathbf1_{j\le a},\qquad 0\le a<k ,
+\]
+and set $h_k=\lfloor k^2/4\rfloor/k$.
+For two or more reference points put
+\[
+ b_k=\max_{0\le a,b<k}\sum_{j=1}^k
+             \max\{v^a_j,v^b_j,(j-1)/(2k)\}.
+\]
+We will use $h_k$ in place of $b_k$ when there are just two.
+For a single reference use zero.
+
+\begin{theorem}\label{peakt}
+There is a constant $C_k$ depending only on $k$ such that the
+optimal norm ratio for the partition into $k$ bins satisfies
+\[
+ \log K_k\le \beta\log n+
+          C_k m\log(2m/\sigma)+\mathcal B(C_k m),
+\]
+where the indices of vertices are integers, and $\beta$ is zero for one reference, $h_k$ for two, and
+$b_k$ for more than two. One can use $\beta=(k-1)/4$ if
+all references have $1-|x_i|\ge\sigma$, taking the smaller
+of the available exponents. Here $b_2=1/2$ and
+$b_k=3k/8+O(1)$.
+For two bins and $1-|x_i|\ge\sigma$ one may replace the
+entire estimate by
+\[
+       \log K_2\le \tfrac12\log n+
+                    C\log(2/\sigma)+\mathcal B(C)
+\]
+independently of $m$.
+\end{theorem}
+
+We use $K_k$ for the minimum of
+$\prod_{j=1}^k\|P_j\|_I/\|P\|_I$ for monic bin products of
+degrees at most $\lceil n/k\rceil$. In particular the theorem
+applies to $R=|P|^2/M^2$. We give the proof with all constants
+independent of the root multiplicities and of their heights.
+
+\subsection{Smooth tests}
+For a partition of any indexed list of points in the plane,
+write $D_j$ for the signed measure consisting of bin $j$ minus
+one $k$th of the full counting measure.
+Say that the partition has constant $L$ for smooth tests if
+\[
+          \left|\int f\,dD_j\right|\le L
+\]
+whenever $f$ is $C^3$, is supported on a disk of arbitrary
+radius $u>0$ and has derivatives of orders $p=0,\ldots,3$
+bounded by $u^{-p}$ in the plane.
+The following elementary facts will be useful.
+
+\begin{enumerate}
+\item Every finite list has a partition with sizes differing by
+at most one and constant $O_k(1)$ for smooth tests.
+\item If a partition has constant $L$ then for any two points
+in the open upper half plane in our probe coordinates
+\[
+  \left|\int(\ell_s-\ell_{s'})\,dD_j\right|\lesssim L d(s,s').
+\]
+Here and below the coordinates of $s$ are the real evaluation
+point and the positive smoothing parameter.
+\end{enumerate}
+
+For the first fact start with fractions $1/k$ for each point
+and bin. Work up a dyadic square tree containing all the points,
+starting at a depth where each leaf contains only copies of
+a single point. Freeze integral assignments. Within each square
+preserve the sum of fractions for every point, and preserve for
+each bin its moments in the real coordinates of total degree
+at most two, including the count. Move along null directions to
+the boundary of the current faces of the simplices until at
+most $6k$ points remain fractional. Indeed each fractional point
+has at least one degree of freedom and there are at most $6k$
+moment constraints in addition to the individual sum constraints.
+At the root finish the count assignment by any distribution
+of its remaining points giving the required sizes. The numbers
+already integral are at most $\lfloor n'/k\rfloor$ for list
+size $n'$, so this is possible.
+
+On each square the discrepancy of a quadratic is at most $6k$
+times its supremum there. In a leaf the same bound holds for
+arbitrary functions since its points coincide. One may use a
+root square larger than any prescribed size and extend up an
+arbitrary chain of ancestors with the same bound for discrepancy.
+For a test of scale $u$ begin at side length comparable with $u$,
+using the quadratic Taylor polynomial on each meeting square.
+Only $O(1)$ squares are used. On passing to side length $v<u$
+the change of the polynomial on each child is $O((v/u)^3)$,
+and $O((u/v)^2)$ squares matter. Sum the resulting geometric
+series. Extend the tree below a leaf by the same rule for
+coincident points if necessary. This proves the first fact.
+
+For the second, each derivative of $\ell_s$ with respect to
+$y$ or $h$ at spatial distance $w$ from $y$ has derivatives
+in the two coordinates of $z$ of orders $p=0,\ldots,3$
+bounded by $C(h+w)^{-1-p}$. Cut the plane smoothly into
+a disk of radius comparable with $h$ and dyadic annuli
+outside. The smooth test bound gives $O(L/h)$ for the
+derivative of the signed integral by geometric summation.
+Increase both heights to $h+h'+|y-y'|$, joining the results
+horizontally there, to get the stated bound.
+\subsection{A local partition at a reference}
+The next construction assigns roots near one reference point.
+We group them by distance to the point and balance one group
+at a time. A long gap between consecutive distances would
+make this expensive. The size of the full product at the
+reference limits how long such a gap can be.
+
+Fix a reference $s=(x,H)$, and a radius $\rho\le1/10$ with
+$H\le\rho$. Take the roots in $|z-x|\le\rho$. There is a
+partition of them with bin sizes differing by at most one and
+constant $O_k(1)$ for smooth tests such that the vector
+\[
+          u_j=\int (\ell_s-\log\rho)\,dD_j
+\]
+on this list has spread at most $\log n+O_k(1)$. If
+$1-|x|\ge\rho$ its spread is at most
+$\tfrac12\log n+O_k(1)$. Spread means maximum minus minimum.
+The bins may be permuted jointly at the end.
+
+To see the restriction imposed by $P$, sort these roots by
+$d(z)=\max(H,|z-x|)$. Complete the last group with dummy entries
+of radius $\rho$ to obtain consecutive groups of $k$ entries.
+Consider any group containing a true root. If $r$ and $R$ are
+its smallest and largest radii, respectively, then
+\[
+       R/r\lesssim_k n,\qquad
+       R/r\lesssim_k\sqrt n\quad\text{if }1-|x|\ge\rho.
+\]
+Indeed it suffices to treat $R>10Lr$ for a sufficiently large
+constant $L=L(k)$. Compare $\sum_i\ell_s(z_i)\ge\log M$
+with the average of the real log modulus at distances from
+$Lr/2$ to $Lr$ on an available side. For the second bound
+average on both sides. The roots with $|z_i-x|\le r$
+each gain at least $\log((L/2-1)/\sqrt{2})$ and there is at
+least one. Fewer than $k$ roots have distances strictly
+between $r$ and $R$. Each can lose at most an absolute constant
+on average by integrability after rescaling by $Lr$ for
+distances at most $2Lr$, and by a distance ratio bound otherwise.
+All roots at distances at least $R$ can lose at most
+$C Lr/R$ each, improved to $C(Lr/R)^2$ in the second case
+by cancellation of the linear terms. Take $L$ large enough that
+the first gains exceed the intermediate losses by at least one.
+The average cannot exceed $\log M$, proving the ratio bounds.
+
+Group the true roots also into shells according to the dyadic
+intervals for $d(z)$ starting at $\rho$ and decreasing inward.
+A group of $k$ meeting two or more shells, or using dummies, is
+assigned directly, one entry per bin, ignoring dummies with
+score zero. Its individual true scores are $\ell_s(z)-\log\rho$.
+The spread for this group follows from the ratio bound since
+$0\le\ell_s(z)-\log d(z)\le\tfrac12\log 2$.
+Within a single shell take \emph{all} remaining groups together.
+Apply the smooth test partition to these roots. The bin sizes
+are equal. Their vector of centered scores has spread $O_k(1)$.
+Indeed subtract the log of the shell radius instead of $\log\rho$.
+On that shell the resulting function agrees with a compactly
+supported smooth test at its scale, up to an absolute factor.
+Use a cutoff outside twice the shell radius and inside a quarter
+radius if $H$ is below a quarter radius. Thus there is one
+freely permutable vector of bounded spread per shell in addition
+to the crossing groups.
+
+Add the vectors successively, assigning the next vector in
+reverse sorted order to the current totals. For any pair of bins,
+the difference of new totals has modulus at most the larger of
+the two previous spreads, since the two differences have opposite
+signs. Thus the final spread is at most the maximum for the
+individual vectors. Centering by the bin average has no effect
+on this argument.
+
+This partition has constant $O_k(1)$ for smooth tests. On each
+shell it does so separately, since at most two crossing groups
+contribute points on a shell besides the smooth test partition.
+In every union of innermost shells the centered counts have
+modulus at most one, since only one group can cross the last
+boundary. For a test on a disk of radius $v$, sum the shells
+of radius at most $v$ after subtracting the value at $x$.
+The constant part is controlled by the preceding count bound.
+For a shell of radius $w\le v$ multiply the residual by a
+smooth cutoff on a disk of radius $2w$ about $x$. It is a
+smooth test at scale $2w$ times $O(w/v)$ by the mean value
+theorem and the derivative bounds. Sum geometrically. The disk
+of the test can meet only $O(1)$ shells of radius greater than
+$v$, by distances from $x$ and the single possible bottom
+shell containing the clipped radii. This proves the assertion.
+\subsection{Assembling the partitions}
+Choose $\rho=c_0\sigma/m^2$ for a sufficiently small absolute
+$c_0$. Only references with $H_i\le\rho$ require local
+partitions. For each, the number of roots in its disk of
+radius $\rho$ is at most $C n\sqrt\rho$. Indeed
+$|P(x_i-\mathrm iH_i)|\ge M$ by the upper representatives
+and $U(s_i)\ge0$. On the circle of radius $4\rho$ about this
+point the log modulus is at most $\log M+C n\sqrt\rho$ by
+the polynomial ellipse bound. Jensen's formula proves the
+assertion, since the counted roots are within $2\rho$.
+Use $c_0$ so that at least half the roots are exterior to all
+these disks.
+
+For $n<4k(m+1)$ the estimate with $C_k m$ follows directly.
+Indeed on $I$ the ratio of a linear factor to its norm in
+modulus is at least $\min(1,|y-z|)/3$ at $y$.
+Its log has an absolute lower bound on average over $y\in I$.
+Thus even the product of the individual norms divided by $M$
+is at most $\exp(Cn)$. In the remaining cases take the local
+partitions above and sort the centered vectors increasingly,
+with bin labels $1,\ldots,k$ in that order. Set $u^{(i)}=0$
+for references of height greater than $\rho$.
+
+Assign the exterior roots to balance the total sizes.
+For example start with the smooth test partition on that list.
+Every local count differs from its mean by less than one.
+Moving $O(k(m+1))$ exterior occurrences therefore suffices to
+achieve prescribed final counts differing by at most one.
+The desired exterior counts are nonnegative by the size
+assumption and the number of exterior roots. The resulting
+global partition has smooth test constant $O_k(m)$, by adding
+the local bounds and the exterior bound.
+
+Use the global $D_j$ and put $a_j=\int\ell_{(0,1)}\,dD_j$,
+so $\sum_j a_j=0$. We have at every reference
+\[
+ \int\ell_{s_i}\,dD_j
+     =a_j+u^{(i)}_j+O_k(m\log(2/\rho)).
+\]
+For $H_i>\rho$ the global smooth estimate suffices. Otherwise first reach $(x_i,\rho)$ by that
+estimate. On the local list $\ell_{(x_i,\rho)}-\log\rho$
+costs $O_k(1)$ by a cutoff on its disk. On the other lists
+the change from $\rho$ to $H_i$ costs $O_k(m)$ by the
+smooth estimate on annuli. Indeed away from the disk the
+kernel difference on radius $w\ge\rho$ has spatial
+derivatives of orders $p\le3$ bounded by $C\rho^2 w^{-2-p}$.
+Use cutoffs starting at $\rho/2$.
+
+Now at any $y\in I$ the log modulus of bin $j$ is bounded
+above by
+\[
+ \frac{\log M}{k}+a_j+\max_i u^{(i)}_j+
+       O_k(m\log(2/\rho))+\frac{\mathcal B(C_km)}{k}.
+\]
+To see this, bound each log by $\ell_{(y,h)}$ and use the
+global smooth estimate from reference $i$, before taking the
+infimum in $h,i$. Sum the bin maxima. It remains only to
+bound $\sum_j\max_i u^{(i)}_j$.
+
+\paragraph{Sorted vectors.}
+Each centered increasing vector with spread at most one is
+a convex combination of the $v^a$, with weight at each positive
+$a$ equal to the successive difference there and remaining
+weight at zero. With one reference the sum vanishes. With
+two references take spread bound $\log n+O_k(1)$ in both
+and maximize the convex expression at two vertices. For
+$a\le b$,
+\[
+        \sum_j\max(v^a_j,v^b_j)=(b-a)(k-b+a)/k\le h_k.
+\]
+For more references at most two are within $\rho$ of
+the endpoints, and all other spreads are at most
+$\tfrac12\log n+O_k(1)$. The maximum at position $j$ over
+all vertices of unit spread is $(j-1)/k$. This proves the
+claimed estimate including the case of only interior references.
+For the asymptotic expression use $s=a/k$, $t=b/k$ with $s\le t$.
+Up to $O(1/k)$ the sum divided by $k$ is the integral on $[0,1]$
+of the largest of $x/2,s\mathbf1_{x\ge s},t\mathbf1_{x\ge t}$,
+by bounded variation. The integral on $[0,t]$ is at most $t^2/3$,
+attained at $s=2t/3$ by direct integration. The remaining part
+is $1/4$ for $t\le1/2$ and $t(1-t)$ otherwise. Thus the maximum
+is $3/8$ at $t=3/4$, also attained to within $O(1/k)$ on the grid.
+
+\paragraph{Many interior references and two bins.}
+Use instead $\rho=c_0\sigma$. No reserve count is needed.
+Replace each local list of odd size temporarily by a single
+point at $x_i$, and each even list by the empty list. Sign the
+resulting list including the exterior roots by the smooth test
+construction. Replace the singletons and empty lists by the
+corresponding local partitions with no sorting, respecting
+the indicated total when odd. Thus all counts work, and in
+each local bin $|u^{(i)}_j|\le\tfrac14\log n+O(1)$ by centering.
+
+The global smooth test constant remains absolute. Indeed the
+difference between a local signed measure and its representative
+has zero total. For support radius $v\ge\rho$ its contribution
+to the change is $O(\rho/v)$ by subtracting the value at $x_i$
+and applying the local bound with a cutoff, exactly as for
+the innermost shells. There are $O(v/\rho)$ contributing disks.
+For $v<\rho$ there are only a bounded number and the local
+estimate suffices. Therefore one may repeat the proof with
+smooth test constant $O(1)$ and sum the two individual bounds
+on $u^{(i)}_j$, as claimed.
+\subsection{Sharpness with two regions}
+The power $h_k$ cannot be reduced. This holds with all root
+types distinct and nonreal. Fix $p=\lfloor k/2\rfloor$,
+$N=n-p$ and take $c_n\in(0,1)$ with
+\[
+         ((1+c_n)/(1-c_n))^N=n^p .
+\]
+Use $N$ arbitrary upper representatives in
+$|z-c_n|\le1/(10n)$ and $p$ in $|z+1-1/n|\le1/(10n)$.
+The constants below can depend on $k$. We may take $n$
+large enough that $c_n=O_k(\log(n)/n)$ is small.
+
+For $d=\min(1+y,1-y)$ the central factors with a common
+height $H\le C/\sqrt n$ have product of increased distances at
+most
+\[
+     C'\,(1\pm c_n)^N\exp(-c n d)
+\]
+on the left and right halves respectively, for a fixed $c>0$
+and $C'$ depending also on $C$. Indeed on the outer quarters
+this follows by the squared distance formula, adding $O_C(1/n)$
+to the squared unperturbed distance. On the central half the
+ratio per root is bounded strictly below one. At either endpoint
+the same product is comparable with $(1\pm c_n)^N$ even at
+height zero. With $H=0$ the exceptional factors are bounded
+by $C_k n^{-p}(1+nd)^p$ on the left and by a constant on the
+right, with matching lower bounds at the endpoints. Thus
+$M\asymp_k (1-c_n)^N$.
+
+Take the left reference at height $L/n$ and the right one at
+height $L/\sqrt n$ for a sufficiently large constant $L=L(k)$.
+Both $U$ values are nonnegative. On the left the raised
+exceptional factors gain at least a constant times $L^p$ in
+product, and on the right the raised central factors gain
+at least $\exp(c'L^2)$ for large $n$.
+At any point of either half use the height of its reference.
+The displayed upper estimates remain valid with constants
+depending also on $L$, as do the exceptional upper estimates.
+Thus the distance term for fixed $A$ costs at most
+$O_A(1+\log(1+nd))$, absorbed up to a constant by the exponential
+decay. This gives $\mathcal B(A)=O_{A,k}(1)$.
+
+Conversely test every bin at the right endpoint except bins
+with no exceptional factors, which we test at the left.
+All bins together at the right give a constant times $M$ from
+below. Each change gains at least a constant times $n^{p/k}$
+since all loads are $n/k+O_k(1)$ even with cap slack.
+There are at least $k-p$ changes. Hence throughout this family
+\[
+                           K_k\asymp_k n^{h_k}.
+\]
+
+\section{Moving reference points without separation}\label{sec:moving}
+
+We next remove horizontal separation from the square-root
+result for a fixed number of regions, including when the reference points approach one
+another at a rate depending on the degree. We use genuine
+near maxima as references here. The price for treating more
+general geometries is a weaker power for some larger thread
+counts.
+
+\begin{theorem}\label{moving}
+For each $k\ge2,m\ge1$ there is a constant $C_{k,m}$ with
+the following property. Take any multiset of $n$ upper
+representatives and at most $m$ points $x_i\in I$ with
+\[
+                           |P(x_i)|\ge M/\mathrm e .
+\]
+There is a single balanced partition with smooth test constant
+at most $C_{k,m}$ such that, for every bin $j=1,\ldots,k$ and
+all these points simultaneously,
+\[
+  k\int \log\left(\frac{|x_i-z|}{\sqrt{1+|z|^2}}\right)dD_j(z)
+                \ \le\ (j-1)\log n+C_{k,m}.
+\]
+Consequently for any nonempty such list and any heights
+$0<H_i\le\min(1,\min_z|x_i-z|)$, using the same formula
+for $\mathcal B$ without a sign condition on $U(s_i)$, one has
+\[
+             \log K_k\le \frac{k-1}{2}\log n+
+                            C_{k,m}+\mathcal B(C_{k,m}).
+\]
+No bound on the number of distinct roots is assumed.
+\end{theorem}
+
+We detail a reduction to finitely many clusters. The difficulty
+is that a single interval of scales between neighboring clusters
+can contain arbitrarily many roots at arbitrarily many different
+scales. They cannot simply be moved to the ends of that interval.
+We keep some roots to define the tree and partition the rest
+in their actual positions. Bounds on how far the construction
+can recurse use the same interpolation estimates as in \cite{Q}.
+All constants in this proof may depend on $m,k$. We specify
+which ones must be independent of the small separation parameter
+$\eta$ used below.
+
+\subsection{Selecting the tree}
+For the construction assume a nonempty list and take distinct reference points, called probes in this proof.
+Use the metric $d_0(u,v)=\min(1,|u-v|)$. Assign every occurrence
+to a nearest probe with ties fixed. For each probe $x$ sort
+its assigned roots by distance to $x$. Break the sorted list
+at the distinct distances from $x$ to other probes and at one.
+Ties may be put on either side. In each resulting list keep the
+first and last $B=10km$ entries, or the whole list when it has
+at most $2B$. We use $r_0=10B(m+1)^2$ as an upper bound on
+the number of distinct kept locations and probes together.
+Every unkept occurrence has at least $B$ kept entries on
+each side from the same list in the weak sense, in particular
+with no probe distance strictly between their distances and its own.
+
+Take $L=100$, $K\ge10^4$ sufficiently large depending on $m$. Use a sufficiently small
+$\eta>0$ depending on $k,m$ and put
+$\tau=(\eta/(4r_0))^{2r_0+1}$.
+The tree on the probes and the kept locations has root scale
+one and other scales $R_U$ equal to the $d_0$ diameter of the
+node $U$. Children of a node of scale $R$ have mutual distances
+at least $\tau R$. Each proper node has scale $R_U\le\eta D_U$,
+where $D_U$ is its $d_0$ distance to the rest of the tree's
+initial point set. The distance $D_U$ is achieved at a sibling.
+Indeed at each nonsingleton node join points at distances at
+most $R(\eta/(4r_0))^j$ and take components. Two successive
+partitions agree for some $1\le j\le 2r_0$ by the number
+of points. Take those components as children. Their diameters
+are at most $r_0R(\eta/(4r_0))^{j+1}$ and the separations exceed
+$R(\eta/(4r_0))^j$. This also verifies the assertions concerning
+ancestors by induction.
+
+The splits are proper since for $j=1$ a connected node would
+have diameter much less than its scale. At the root, to ensure
+a lower bound on the diameter, take $n$ sufficiently large in
+terms of $k,m$. At most $C(1+n\sqrt u)$ roots are within $u$
+of each probe for $u\le1$, by the ellipse estimate and Jensen
+at the probe. Thus at least half the roots have assigned distance
+above a positive constant depending only on $m$. At least one
+is kept. This guarantees the initial split by taking $\eta$
+sufficiently small. If there are no probes use the smooth test construction alone.
+For bounded $n$ use the fact that $M$ is at least $\exp(-Cn)\prod_z\sqrt{1+|z|^2}$ by averaging
+logs, and every individual normalized distance is at most
+two. At each probe the product gives a lower bound for each
+normalized distance as well.
+
+\paragraph{Assigning all occurrences.}
+Use only the nodes containing probes. For each such node $U$
+choose a probe $x_U$ in it. The following rule assigns every
+root to a node as a local root or to an edge. In either case
+the root is owned by the node or edge and by all its ancestors.
+The roots on an edge from $V$ down to $U$ are owned by $V$
+but not by $U$.
+
+For a root assigned to $x$, with assigned distance $d$, take
+the smallest node $V$ on the path to $x$ with $R_V\ge d$.
+The next child $U$ on that path has $R_U<d$. It exists because
+$d>0$. If $d\ge D_U$, assign the root locally at $V$.
+Otherwise $R_U<d<D_U$. Assign the root according to
+\[
+ \begin{array}{ll}
+ d\le K R_U & \text{local at }U,\\
+ d\ge D_U/K & \text{local at }V,\\
+ K R_U<d<D_U/K & \text{on the edge }V\to U .
+ \end{array}
+\]
+We take $K^2\eta<1$. Call the edge special if the open interval
+$(R_U,D_U)$ occurs in this rule for at least one root, whether
+or not it is put on the edge. No kept root can cause this.
+In fact a kept root at distance less than $D_U$ belongs
+to $U$ and hence has distance at most $R_U$.
+
+Here are consequences of the rule.
+\begin{enumerate}
+\item For a proper node $U$ of positive scale, all owned roots
+have distance at most $(K+1)R_U$ from $x_U$. If its entering
+edge is ordinary this improves to $2R_U$. Unowned roots
+are at distance at least $K R_U$ from every probe in $U$,
+improved to $D_U/2$ on an ordinary entering edge.
+Indeed if the assigned probe is outside $U$ use nearest choice
+and the triangle inequality. If it is inside, an unowned root
+must have passed the test for the entering edge or stayed
+higher. Similarly any root with assigned probe in $U$ and
+$d\le R_U$ belongs to $U$.
+\item A local root at $V$ has clipped distance at least
+$\tau R_V/K$ to every probe in $V$. For the rule assigning
+a root locally at the lower node, use $d>R_V$ in this assertion.
+\item For a special edge $V\to U$, choose the occurrence that
+witnesses it, assigned to $x$ in $U$. The $B$ inner kept
+occurrences of its list have distances $\le R_U$ and at least
+the largest distance from $x$ to a probe of $U$. Hence $U$ has
+positive scale. The $B$ outer ones have distances $\ge D_U$.
+If $V$ contains a probe outside $U$, all these outer distances
+are at most $R_V$ and all those occurrences are local at $V$.
+These facts follow from the breaks at probe distances, and
+from the exclusion of kept distances in $(R_U,D_U)$.
+\end{enumerate}
+\subsection{Where to restart the count cycle}
+
+A cyclic count of size $h$ means the vector consisting of
+the bin counts in the first $h$ positions of the periodic
+sequence $1,\ldots,k$. For such a vector $c$ one has
+$k c_j-h\ge -(j-1)$. We mark certain nodes with positive
+owned count and require a single cyclic count at each mark.
+At other nodes the count will be a sum of cyclic counts.
+
+Here is the bottom-up rule. A node without any owned roots
+sends nothing. Combine all lists of cyclic counts coming
+from its children. An ordinary edge transmits its counts
+unchanged. On a special edge the lower node will send a
+single cyclic count, and the edge sends a single cyclic
+count increased in size by the number of roots on the edge.
+The choice realizing this increase is given below. With the
+local roots at the node, reduce the number of nonempty vectors
+as far as the following procedure permits. Two vectors, one
+of size divisible by $k$, can be combined for free. Otherwise
+continue a vector with the local roots, completing its last
+period if possible, then combine with a second vector.
+Use each continuation in order and do not switch vectors
+before completing a period. When only one vector is left
+append all remaining local roots to it, or start a vector
+if necessary. Mark the node precisely when its result is
+one nonempty vector. This rule determines only counts.
+When the number of local roots is large, use a smooth test
+partition of the local list and move a bounded number of its
+points to achieve the indicated local counts. Indeed no node
+combines more than $m$ vectors, so the target count for each
+bin differs from its local mean by at most $2m+1$.
+
+Both ends of every special edge are marked. To check this
+for its lower end $U$, follow the path from the witnessing
+probe $x$ up to $U$. From $U$ downward until the first node with two or more
+probe-containing children there is only one child containing
+a probe. At that first
+branch all the remaining inner kept occurrences from item 3
+are local, since their assigned distances are at least the
+largest probe distance from $x$ in $U$. Thus between that branch
+and $U$, inclusive, there are at least $B$ local occurrences
+to reduce at most $m$ vectors to one. If a lower special
+edge occurs along this part of the path, it already returns
+one vector by induction from below. With only one probe in $U$
+the conclusion is immediate. At $V$ either $U$ contains
+all its probes, or item 3 gives at least $B$ local roots.
+This proves the claim and justifies the bottom-up rule.
+The root node is marked as well since at least half the
+occurrences have assigned distances bounded away from zero
+and hence are local there for small $\eta$, using the bound
+$(K+1)\eta$ on child radii with the lower-node enlargement.
+Here if such an occurrence were on a special edge from
+the root, its distance would be less than $1/K$. To cover
+this possibility, choose $K$ initially also larger than twice
+the reciprocal of the positive distance bound for the outer
+half of the list.
+
+Consider now an ordinary child $V$ of a marked node $U$.
+ Stop on every
+descending branch at its first mark, obtaining nodes
+$U_1,\ldots,U_l$. They are disjoint. If $l=0$ there are
+no roots owned by $V$. Otherwise its owned roots outside
+these $l$ nodes number at most $km$. Indeed no edge with
+root contributions can occur before the first marks.
+For an explicit count, start with these $l$ vectors and sum
+over them the least nonnegative residues of minus their sizes
+modulo $k$. A free merge leaves this integer unchanged.
+Each use of a local root at an unmarked node reduces it by one
+because only incomplete periods are continued there.
+Thus at most $(k-1)l$ local roots intervene.
+At every intermediate node the count is a sum of at most
+as many cyclic vectors as first marks below it.
+\subsection{Scale estimates between marks}
+
+For a mark $U$ let $M_U$ be its owned root count and $E_U$
+the sum of exterior log distances. Use for each real log the
+local analytic continuation given by the average of logs for
+the root and its conjugate with the specified real value at
+the center. Define
+\[
+   N_U=1+M_U+\sup_{|v-x_U|\le L R_U}|E_U(v)-E_U(x_U)|.
+\]
+All marks have positive scale since a singleton probe cannot
+own a root. The separation facts give analyticity on these
+disks and $N_{\rm root}=1+n$.
+
+For an ordinary edge $U\to V$ as above, use coordinates scaled
+by $R_U$ throughout the next calculation. Use logs of distances
+in the new coordinates and let $M'$ denote the product norm in
+these coordinates. For the $l\ge1$ first marks use the notation
+\[
+   x_i=x_{U_i},\quad r_i=R_{U_i}/R_U,\quad
+   M_i=M_{U_i},\quad E_i=E_{U_i},\quad
+   h_i=\prod_{j\ne i}|x_i-x_j|,\quad
+   s_i=\min_{j\ne i}|x_i-x_j|,
+\]
+with $s_i=1$ for $l=1$. Here the $h_i$ are interpolation
+denominators, distinct from the capital $H_i$ of the reference
+heights. Distances within $V$ are Euclidean and at most
+$\eta$ in these coordinates. In particular $r_i\le\eta s_i$.
+
+We prove
+\[
+                  N_{U_i}\le C_{k,m,\eta} N_U h_i r_i .
+                                                        \tag{A}
+\]
+We give details of the interpolation step to state precisely
+which constants may depend on $\eta$. Write
+\[
+ A=\max_i\frac{1+M_i}{h_i r_i},\qquad
+ F=\max_i\sup_{|v-x_i|\le Lr_i}
+             \frac{|E_i(v)-E_i(x_i)|}{h_i r_i}.
+\]
+One has $A\lesssim F$ with an absolute constant. Indeed each
+first mark enters by an ordinary edge. All its owned roots
+are within $2r_i$ of $x_i$. Move the real point $x_i$ by
+$30r_i$ inside the scaled interval, possible since
+$r_i\le\eta$. Every internal distance increases by a factor
+at least $14$. The log modulus at $x_i$ is within one of
+the maximum, and $M_i\ge1$. Thus the exterior must change
+by at least a constant times $1+M_i$.
+
+Put $p_i=E_i(x_i)+M_i\log(2r_i)$.
+Then
+\[
+       \log M'-1\le p_i\le\log M'+C M_i+F h_i r_i .
+\]
+For the first inequality replace the internal distances by
+$2r_i$ at $x_i$. For the second, average the whole log over
+a real segment of length $r_i$ adjoining $x_i$. Each internal
+root loses only $O(1)$ on average from its replacement value.
+Consequently
+\[
+       |p_i-p_j|\lesssim
+          \eta(A+F)|x_i-x_j|(h_i+h_j).
+\]
+
+We use two real-node interpolation bounds, recalled in the
+appendix. If $I_X$ denotes interpolation at $X=\{x_1,\dots,x_l\}$,
+the data bound shows that the oscillation of $I_Xp$ from $x_i$
+to any $|v-x_i|\le Lr_i$ is at most
+$C_m\eta(A+F)h_i r_i$. We have taken
+$L\eta\le1/(100m^2)$. Let $G$ be the exterior log for $V$.
+It is holomorphic on the disk about $x_1$ of radius
+$D_V/(4R_U)$ with oscillation $O(N_U)$ there.
+Indeed $E_U$ has the required bound on the larger disk of
+its definition and at most $M_U$ new terms are at distances
+at least $D_V/(2R_U)$. For $E_U$ note that the chosen center
+and $x_1$ are at distance at most two even at the root.
+All nodes and evaluation points lie in the central half of
+this smaller disk by separation of $V$. Its radius is at least
+$\tau/4$. The contour remainder formula gives
+\[
+            |G(v)-I_XG(v)|\le C_m\tau^{-l} N_U h_i |v-x_i|.
+\]
+Indeed on the circle subtract the constant $G(x_1)$ and use
+the interpolation remainder with numerator $\prod_j(v-x_j)$.
+
+To recover $E_i$ from the interpolated data, first add
+$G-I_XG$. For each root owned by $U_j$ subtract its interpolation
+with the special value $\log(2r_j)$ at $x_j$, adding its ordinary
+analytic log at $v$ only when $j\ne i$.
+By the one-root interpolation bound the oscillation of all
+these changes divided by $h_i r_i$ is
+\[
+    \lesssim_m
+       \sum_j\frac{M_j(1+\log(s_j/r_j))}{s_j h_j}
+                  \lesssim_m \sqrt\eta\, A .
+\]
+For each remaining root in $V$ add its ordinary log minus its
+interpolant. Its distance to each $x_i$ is at least
+$r_i/(2\eta)$. The true oscillation on the small disk is
+$O(\eta)$ and the data difference between nodes $i,j$ is at most
+\[
+ \log(1+2\eta |x_i-x_j|/r_i)+
+ \log(1+2\eta |x_i-x_j|/r_j).
+\]
+This gives data constant $O(\eta A)$ using
+$1/r_i\le A h_i$. There are at most $km$ such roots.
+We obtain
+\[
+      F\le C_m\tau^{-l}N_U+C_{k,m}\sqrt\eta\,(A+F)
+\]
+with the second constant independent of $\eta$. Taking $\eta$
+sufficiently small proves (A).
+\subsection{Across a special edge}
+Let $V\to U$ be special. Work in the original coordinates
+about $x_U$. Set
+\[
+   a=(K+2)R_U,\qquad b=D_U/(2K).
+\]
+We take $\eta$ small enough that $a<b/2$. All roots owned by
+$U$ are at distances at most $a$, and any root of distance
+strictly between $a$ and $b$ is an edge root. For this last
+fact any probe outside $U$ has distance at least $D_U$ to
+$x_U$. A root in the indicated annulus has its assigned probe
+in $U$, with assigned distance more than $K R_U$ and less
+than $D_U/K$. Roots on the edge have actual distances between
+$a/2$ and $3b$.
+
+For $a\le s\le b$ define $F_s$ to be the log from roots at
+distance strictly greater than $s$ from $x_U$, with local
+analytic continuation. Use the quantity
+\[
+ N(s)=1+\#\{|z-x_U|\le s\}
+      +\sup_{|v-x_U|\le s/4}|F_s(v)-F_s(x_U)|.
+\]
+For any $a\le r\le s\le b$ one has
+\[
+ N_U\lesssim N(a),\qquad N(r)\lesssim N(s),\qquad
+ N(b)\lesssim N_V .
+\]
+For the first, the extra terms of $E_U$ not in $F_a$ have
+distances at least $K R_U$. Use $K>4L$. For the second use
+the smaller disk and count the terms added back from distances
+in $(r,s]$. For the third, all roots within $b$ belong to $V$
+by the definitions or the separation facts at $V$, and the
+disk for $F_b$ is inside the disk for $E_V$. Each added
+analytic log changes by $O(1)$.
+
+If the open annulus $(r,s)$ contains at most $k$ occurrences,
+then in fact
+\[
+                          N(r)\lesssim_k (r/s) N(s).
+                                                        \tag{B}
+\]
+For the proof we may take $s/r$ arbitrarily large in terms of
+$k$. The log from distances at least $s$ has oscillation
+$O(N(s))$ on the disk of radius $s/4$, including any roots
+on that circle of distance $s$ by direct estimation.
+On a disk of radius $L' r$ it has oscillation
+$O(L' r N(s)/s)$ by Cauchy's estimate for any fixed
+$L'=L'(k)$, taking $s/r\ge 10L'$. Average on an available side
+at distances between $L'r/2$ and $L'r$. The roots within $r$
+each gain at least $\log(L'/2-1)$ from their log value at
+$x_U$, where there is at least one such root and the total
+log is within one of the optimum. Each intermediate root loses
+at most an absolute constant on average. Take $L'$ sufficiently
+large in terms of $k$. It follows that
+$1+\#\{|z-x_U|\le r\}\lesssim_k (r/s)N(s)$.
+For the analytic part of $N(r)$ the intermediate roots
+contribute $O(k)$ in oscillation and the rest are controlled by
+the same Cauchy estimate, proving (B).
+
+\paragraph{Distributing the edge roots.}
+For a list $J$ use $\delta_j(J)=k\#(J\text{ in bin }j)-\#J$.
+Let $\delta^U_j$ refer to all the roots owned by $U$, and
+$\delta_j(z)$ to one occurrence. Sort edge roots by the
+radius $t(z)=|z-x_U|$ clipped to $[a,b]$. We merge the child and edge in three steps to obtain the
+desired cyclic counts.
+\begin{enumerate}
+\item Continue the child's cycle until the last unfinished period
+is completed or the list runs out. If there is no unfinished
+period use no initial entries.
+\item Form consecutive complete groups of $k$ from the remainder
+and use the cyclic order on the final fewer than $k$ entries.
+\item For the complete groups use the shell procedure of
+Section~\ref{peaktsection} for the scores $\log(t(z)/b)$,
+ending by sorting the resulting score totals in increasing
+bin order. Use a separate shell for each endpoint of the
+clipping range, containing every entry with that clipped
+radius including actual equality. Those scores are constant. Elsewhere the
+smooth cutoff estimate is the same as for a log at positive
+height since the log is used away from its center.
+\end{enumerate}
+The construction has smooth test constant $O_k(1)$ on the edge,
+using the shell proof and the bounded initial and final lists.
+We claim
+\[
+   \delta_j^U\log(a/b)+
+             \sum_{z\ {\rm on\ edge}}\delta_j(z)\log(t(z)/b)
+        \le (j-1)\log(N_V/N_U)+O_{k,m,\eta}(1).             \tag{C}
+\]
+Indeed in increasing $\log t$ the expression on the left
+integrates the \emph{negative} running deviation, starting
+from the child counts and ending at $b$. The initial part
+through the last initially assigned radius costs at most
+$j-1$ times that log length since all prefix counts are cyclic.
+The same bound applies from the first final entry through $b$.
+If the edge does not have enough entries to complete a
+child's unfinished period, use the entire interval as the
+initial part, even for an empty edge. In all other cases a
+part without entries uses length zero. Each of these parts has at most $k$ roots
+in its open interval.
+
+On the intervening part the deviation starts and ends at zero.
+The spread of the uncentered score totals is at most the largest
+log span of a single complete group plus $O_k(1)$, by the
+reverse order rule. After sorting and centering, $k$ times
+the $j$th centered score is at most $j-1$ times this spread,
+by comparing it to each of the other scores. Use zero if
+there are no complete groups. The largest span again has
+at most $k$ occurrences in its open interval. Apply (B) on
+the at most three ordered disjoint intervals, ignoring shared
+endpoints, and the crude comparison on the intervening parts.
+Their total log length is at most $\log(N_V/N_U)+O_{k,m,\eta}(1)$.
+This proves (C).
+\subsection{Summation at a probe}
+Choose $\eta$ to meet all preceding conditions. From now
+on all bounded errors can depend on $k,m,\eta$. There are
+boundedly many local lists and edge lists, each with bounded
+smooth test constant and bounded total deviation per bin.
+This proves the smooth test assertion of Theorem~\ref{moving}.
+
+Fix a probe $x$. In the signed sums with coefficients
+$\delta_j(z)$ we may replace
+$\log(|x-z|/\sqrt{1+|z|^2})$ by the following scores at
+bounded total cost.
+\begin{enumerate}
+\item On a local list at $V$ use $\log R_W$, where $W$ is the
+least common ancestor of $x$ and $V$, taking $W=V$ if the
+path contains $V$.
+\item On a special edge $V\to U$ of the path use $\log t(z)$
+as in (C). For a special edge not on the path use $\log R_W$,
+where $W$ is the least common ancestor of $V$ and $x$.
+\end{enumerate}
+Here $x$ denotes its singleton in taking ancestors.
+For verification, at a local list in the first rule the
+clipped distances from $x$ are comparable with $R_W$. If
+$x$ belongs to $V$ use item 2 of the separation facts and
+the radius bound. Otherwise the assigned probe and $x$
+have clipped distance at least $\tau R_W$ and nearest
+assignment gives half that lower bound for the root. The
+upper bound follows by containment in $W$. The same argument
+works on an edge off the path since the assigned probe is
+in $U$. On distance ranges comparable with $R_W$, subtract
+$\log R_W$ and use a smooth cutoff on a disk of radius
+comparable with $R_W$, avoiding the center. All derivatives
+through order three have the required bounds times a fixed
+constant. At the top scale where unbounded distances are
+allowed, the normalized log is $O(1/|z|)$ at infinity, with
+derivatives of order $p$ bounded by $C_p|z|^{-1-p}$. Sum
+the smooth tests on outer dyadic annuli as well.
+
+On the special edge on the path one has $|x-x_U|\le R_U$.
+Moving from $x$ to $x_U$ in the log costs a bounded sum,
+by the smooth test estimate on annuli of radius $w\gtrsim K R_U$
+with factors $O(R_U/w)$, summable geometrically.
+The normalization term is smooth on the whole bounded region.
+Clipping the radius at the two ends also costs a bounded
+sum, since it changes the score only on the two separately
+assigned clipped lists with distances comparable with their
+clipping radii. Each such list has bounded smooth test
+constant by the shell construction and at most a bounded
+number of additional entries in groups crossing its ends.
+Use the actual smooth log minus the constant with a cutoff
+on those distance ranges.
+
+After these replacements telescope the scores from scale one
+along the path. At an ordinary step from a node $W$ to a child
+$Y$ the contribution is $\delta_j^Y\log(R_Y/R_W)$.
+Only nodes with owned roots enter this expression.
+On a special step $V\to U$ the contribution is the left
+side of (C) to within $O(1)$, because the endpoint radii
+$a,b$ are comparable with $R_U,R_V$ respectively, and
+both the child and the extended cyclic counts have
+bounded deviations.
+
+Consider an ordinary child $V$ of a marked $U$, stopping
+at the first marks $U_i$ as in (A). At an ordinary step
+of this part the deviation of the lower node is at least
+$-(j-1)$ times the number of first marks below it, including
+itself if marked. Charge the log contraction once to each
+of these first marks. If the probe path reaches $U_i$,
+the total charged to $U_i$ is $\log(1/r_i)$.
+For $U_s$ with $s\ne i$ the common path ends at a scale
+at least $|x_i-x_s|$ in parent coordinates. If the probe
+path runs out of nonzero contributions before reaching
+any first mark, extend its charged prefix to any such
+mark below that prefix for an upper bound. Thus the cost
+of the ordinary part leading to $U_i$ is at most
+\[
+          (j-1)\log(1/(r_i h_i))\le
+                     (j-1)\log(N_U/N_{U_i})+O(1)
+\]
+by (A). When there are no first marks in this child there
+is nothing to charge. Together with (C), the bounds telescope
+to $(j-1)\log(1+n)+O(1)$ since all the sizes $N_U$ are
+at least one. This proves the simultaneous inequalities.
+
+Finally replace the normalized real log at each reference by
+$\ell_{(x_i,H_i)}-\frac12\log(1+|z|^2)$, costing $O(1)$
+by the same smooth test bound on annuli $w\gtrsim H_i$
+with factors $O(H_i^2/w^2)$. Transfer to an arbitrary
+$y\in I$ by the reference penalty exactly as in the preceding
+section. The normalization terms sum to zero over the bins
+and $\sum_{j=1}^k(j-1)/k=(k-1)/2$, completing the proof.
+
+\section{Approximate direct factorization at the original degree}\label{sec:approx}
+
+Fix $0<\delta\le1$ and put $\Lambda=1+\log(1/\delta)$. Define
+\[
+ A_k(\delta)=\sup_{n\ge1}\ \sup_R\
+   \inf_{\substack{Q:\ \|Q-R\|_I\le\delta}} K_k(Q),
+\]
+where $R$ and $Q$ are both normalized, globally nonnegative
+and of degree exactly $2n$. One may choose $Q$ before splitting
+the roots. There is no degree slack in the approximant.
+
+\begin{theorem}\label{tapprox}
+For every fixed $k\ge2$,
+\[
+ c_k\Lambda^{h_k}\le A_k(\delta)\le C_k\Lambda^{C_k},
+ \qquad
+ A_2(\delta)\le C\Lambda^2\log^2(2\Lambda),
+ \qquad h_k=\lfloor k^2/4\rfloor/k .
+\]
+In the upper bounds we can require $Q$ to be even when $R$ is
+even. The construction uses a positive perturbation on the
+line followed by normalization.
+\end{theorem}
+
+Thus the log of the worst optimum grows as $\log\log(1/\delta)$
+as $\delta\to0$, uniformly over the allowed degrees in the upper
+bound. The result concerns a single product, with no increase
+in the number of terms. If a trace functional uses
+$\operatorname{tr}(\rho^k R(\rho))$ for a density matrix $\rho$,
+the extra absolute bias is at most $\delta$, by diagonalizing
+$\rho$ and using $\operatorname{tr}(\rho^k)\le1$.
+
+\subsection{Making an angular mesh}
+Write the roots as $\cos(\phi+\ii b)$ with $0\le\phi\le\pi$.
+Use one representative per conjugate pair and half the real
+multiplicities. We claim that for $n\ge C\Lambda$ we can obtain
+$Q$ as above with the following stronger property. For
+$g=C_0\Lambda/n$ every interval of length $g$ in $[0,\pi]$
+has at least $cng$ roots with $\phi$ in the interval and
+$|b|\le g$. The constants are absolute.
+
+Set $L=C_1\Lambda$, $v=L/n$ and $m=\lfloor1/v\rfloor$, with
+$C_1$ sufficiently large. Take $n/\Lambda$ large enough for
+$m$ to exceed a large fixed constant. On the circle use
+\[
+ B(t)=\left(\frac{\sin(mt/2)}{m\sin(t/2)}\right)^2
+                           \cos((n-m+1)t).
+\]
+This is an even real trigonometric polynomial of degree at
+most $n$. For real $t$, with $d(t)$ its distance to $2\pi\mathbb Z$,
+\[
+ |B(t)|+\ee^{-L}|B(t+\ii v)|\lesssim (1+m d(t))^{-2},
+ \qquad B(\ii v)\ge c_1\ee^L .
+\]
+Indeed $1/2\le mv\le1$, the normalized sine quotient is bounded
+in this strip by its finite exponential sum, and away from zero
+one can use the sine denominator. At the center the hyperbolic
+sine quotient is at least one.
+
+Divide $[0,\pi]$ into equal cells of lengths in $[A/m,2A/m]$
+with $A$ a sufficiently large absolute constant. Use their
+midpoints $\theta_j$ and their negatives. If $R$ is even,
+divide $[0,\pi/2]$ instead, using the orbits
+$\{\theta_j,-\theta_j,\pi+\theta_j,\pi-\theta_j\}$.
+Set $s_\phi=1$ on the original and negative midpoints and
+$s_\phi=(-1)^n$ on the two additional translates when present.
+Put
+\[
+ F(\cos z)=\sum_j e_j\sum_{\phi\text{ in orbit }j}s_\phi B(z-\phi),
+                         \qquad e_j\in\{0,1\}.
+\]
+This defines a real polynomial of degree at most $n$ by
+evenness in $z$, with parity $n$ in the second construction.
+The separation on the full circle gives $\|F\|_I\le C_2$
+independently of the choices. At $\theta_j+\ii v$ the total
+of the absolute values of all terms other than the one at
+$\theta_j$ is at most $C A^{-2}\ee^L$, which we take to be at
+most $c_1\ee^L/10$.
+
+Choose $\epsilon=\delta/(4(1+C_2^2))$ and
+\[
+ T=R+\epsilon(1+F^2),\qquad Q=T/\|T\|_I .
+\]
+Then $1\le\|T\|_I\le 1+\delta/4$, $\|Q-R\|_I\le\delta$,
+and $T$ is positive on the whole line, of degree $2n$ by
+the sign of the leading coefficient. Choose $e_j=1$ when
+\[
+ |R(\cos(\theta_j+\ii v))+\epsilon|
+             \le \epsilon c_1^2\ee^{2L}/4 ,
+\]
+and zero otherwise. The reverse triangle inequality
+in the two cases gives, for every midpoint,
+\[
+ U(\theta_j\pm\ii v)\ge L,\qquad
+ U(z)=\log|Q(\cos z)| .
+\]
+Here we used $c\epsilon\ee^{2L}\ge\ee^L$ for large $C_1$,
+as well as conjugation. The additional midpoints in $[0,\pi]$
+in the even construction satisfy the same estimate by symmetry.
+
+For completeness, fix such a midpoint $s$. Take a disk about
+$s$ of radius $a$ between $A_0v$ and $2A_0v$ avoiding zeros on
+its boundary, with $A_0$ large and fixed. Write $U=H-G$ in
+the disk, with $H$ harmonic and $G$ the sum of the positive
+logarithmic Green functions at its zeros, counted with
+multiplicity. The ellipse bound gives $H\le 2na$.
+By Harnack's inequality for $2na-H$ using the value at
+$s+\ii v$, and interior harmonic estimates, one has
+$|\nabla H|\lesssim n$ and $|\nabla^2 H|\lesssim n/a$
+on the central half disk. Consequently
+\[
+ H(s)\ge \tfrac12\big(H(s+\ii v)+H(s-\ii v)\big)-Cnv^2/a
+                                      \ge L/2.
+\]
+On a real interval of length $c v$ centered at $s$ we have
+$H\ge L/4$ and $U\le0$. The integral of a single Green
+function there is $O_{A_0}(v)$, by the majorant
+$\log(2a/|t-z_0|)$ for a pole $z_0$. Thus there are
+$\gtrsim L$ zeros in the disk.
+
+Choose $g=C_0\Lambda/n$ sufficiently large compared to the
+cell width and to $2A_0v$, increasing the threshold on
+$n/\Lambda$ if needed. Every interval of length $g$ contains
+such a disk in the sense that its horizontal projection lies
+strictly inside the interval. The cosine map is one-to-one
+with nonzero derivative in the strip $0<\Re z<\pi$.
+At most a factor of two is lost when taking representatives.
+This proves the claim.
+\subsection{Using the mesh for any fixed number of threads}
+
+The next argument converts an angular mesh to a partition.
+It works for an arbitrary fixed number of factors. The sharper
+two-factor estimate in Section~\ref{sec:relative} uses the
+additional lower count proved above.
+Suppose that, after adjoining $0,\pi$, the angles with
+$|b|\le g$ have largest gap at most $g$, where $g\ge 1/n$.
+Then
+\[
+                 K_k\le C_k(ng)^{C_k}.                    \tag{14}
+\]
+For two factors \cite[Thm.~13.1]{E} gives
+$K_2\le C(ng)^2\log^2(2ng)$ under exactly this hypothesis.
+Both conclusions suffice with $g$ from the construction.
+For $n=O_k(\Lambda)$ just use the exact degree bound
+$C_k n^{2(k-1)}$ of \cite{D} with $Q=(R+t)/(1+t)$ and $t=\delta/4$.
+This gives strict positivity and error at most $t/(1+t)$.
+We may also use that degree bound to prove (14) if $g$ exceeds
+any fixed small threshold depending on $k$.
+
+Here are details of (14). They combine the walk of \cite{E}
+with smooth tests and a distribution of the mesh among pairs
+of bins. Let $h=1/n$, $H=A_k g$ for a sufficiently large
+constant $A_k$ and assume $h+H\le 1$. Put
+\[
+ L_s(t)=\log|1-\ee^{-s+\ii t}|,\qquad
+ \mathcal P_s(t)=\frac{1-\ee^{-2s}}{|1-\ee^{-s+\ii t}|^2}.
+\]
+Use periodic convolution, with ordinary Lebesgue measure in
+the integral. Then
+$L_s*(\mathcal P_u/(2\pi))=L_{s+u}$
+by the Poisson formula, and
+$2\partial_s L_s=\mathcal P_s-1$.
+
+For every representative put $a=\ee^{-|b|+\ii\phi}$.
+For $t=\ee^{\ii\theta}$ the corresponding distance at $\cos\theta$
+is $\ee^{|b|}|(1-at)(1-\bar a t)|/2$. Replace $t$ by
+$\ee^{-h}t$ in this product. The original distance is bounded
+by $\ee^h$ times its replacement since
+$|1-w|^2\le\ee^h |1-\ee^{-h}w|^2$ for $|w|\le1$.
+The full product of replacements is at most $M$ by the maximum
+principle in the disk. Its individual log terms, up to constants,
+are $L_{h+|b|}(\theta\pm\phi)$, using both signs.
+We need a balanced partition for which each bin log minus $1/k$
+of the total, called its centered log, is within
+$O_k(\log(2ng))$ of a constant. Indeed the constants may be taken
+to sum to zero by evaluating at a common angle. The product of
+bin norms is then at most $M\exp(nh+O_k(\log(2ng)))$.
+
+Select a maximal list of angles from the mesh separated by
+at least $g$ from one another and the two ends. Its gaps are
+at most $4g$ by maximality. In order, make full blocks of
+$k(k-1)$ such angles, returning any leftover ones to the
+ordinary list of unselected roots. The retained angles will
+be called anchors. Within each block label them with the same
+list of all unordered pairs of bins repeated twice. For each
+pair the resulting anchor list has even size and gaps including
+the ends at most $G=C_k g$. Temporarily allot each anchor
+half to either bin in its label. This gives equal total counts
+in all bins. Partition the ordinary list with the balanced
+smooth test rule of Section~\ref{peaktsection} applied to
+the points $a$ in the disk.
+
+First raise the evaluation height from $h$ to $h+H$ for all
+ordinary roots. This changes their centered log by
+$O_k(\log(1+H/h))$. In fact their centered sum of the two
+Poisson kernels with parameters $\ee^{-s}a,\ee^{-s}\bar a$
+is $O_k(1/s)$ for $0<s\le1$. To see this, use
+$\Re((1+w)/(1-w))$ at $w=\ee^{-s+\ii\theta}a$ or its
+reflected version in $a$. Derivatives of orders $j=0,\ldots,3$
+on the disk have bounds $C(s+d)^{-1-j}$ at distance $d$ from
+the corresponding point $\ee^{\mp\ii\theta}$ of the unit
+circle. One may multiply by a smooth cutoff at distance
+$c s$ from the exterior pole, vanishing near that pole and
+one throughout the unit disk, and cut off outside a fixed larger
+disk. Sum the test estimates on a disk of radius $s$ and
+dyadic annuli about the boundary point. Integration in $s$
+gives the claim, since the count discrepancy is at most one.
+
+For the anchors replace $h+|b|$ by $h+H$. This costs
+$O_k(\log(2ng))$ up to constants, for any final allocation.
+Indeed,
+\[
+ L_s(t)+s/2=\tfrac12\log(2(\cosh s-\cos t)).
+\]
+At circular distances $d\ge H$ the change on the right is
+$O(H^2/d^2)$, and elsewhere it is $O(\log(1+H/h))$.
+Use separation of the reflected list and $H/g=A_k$.
+
+At this stage the provisional centered log of bin $j$,
+up to constants, equals $L_h*p_j$, where $p_j$ is the sum
+with centered weights of the densities
+\[
+ \frac{\mathcal P_{H+|b|}(\,\cdot-\phi)+
+       \mathcal P_{H+|b|}(\,\cdot+\phi)}{2\pi},
+\]
+taking $b=0$ for anchors. The even function $p_j$ has integral
+$\eta_j$ over $[0,\pi]$, where $\eta_j$ is the centered count
+and $|\eta_j|\le1$. Moreover $\|p_j\|_\infty\le C_k/H$
+with $C_k$ independent of $A_k$. For the ordinary list use
+the smooth estimate above. For anchors the provisional centered
+weights have bounded prefix sums by the block rule, and the
+Poisson kernel has variation $O(1/H)$. We may equally use
+$L_{h+H}*p_j$ at cost $O_k(1)$ by integrating
+$\|\partial_s L_s\|_1\le2\pi$ over a length $H$.
+
+We recall the elementary walk rule of \cite{E}. On an even
+list with gaps at most $G$ in $[0,\pi]$ including both ends,
+let $Y$ vanish at both ends and have Lipschitz constant at
+most $1/(4G)$. Unit steps at the listed angles can be chosen
+with cumulative sum $C$ starting and ending at zero and
+\[
+         \sup_{0\le u\le\pi}\left|\int_0^u(C-Y)\right|\le32G .
+\]
+Indeed maintain $|C-Y|\le5/2$ just after each step, preferring
+a step opposing the sign of the integral. At least one step
+is feasible. In a positive excursion a forced upward step
+leaves $C-Y<-1/2$, while each downward step reduces the
+previous post-step value by at least $3/4$. Thus after four
+steps of this excursion the integral cannot increase further
+until the next change of sign. The negative case is symmetric.
+Since $|C-Y|\le11/4$ in the gaps, this costs at most $11G$.
+Redo the last two steps to obtain total zero. The earlier
+total is even and has modulus at most $5/2+3/4$, and this
+repair adds at most $8G$ to the error. An empty list can
+be handled directly.
+
+For each pair $(j,k)$ with $j<k$ take
+$Y'=2(\eta_j/\pi-p_j)$, $Y(0)=0$, admissible by the choice
+of $A_k$. For all other pairs take $Y=0$. Use each step
+to put the whole anchor in the first or second bin according
+to the step sign. The counts remain as before. The change
+for the first bin of each pair is one half the convolution
+of $L_{h+H}$ with the distributional derivative of the
+periodic odd extension of $C$, with the opposite change for
+the second bin. Replacing $C$ by $Y$ costs $O(G/H)$ by two
+integrations by parts. Indeed the odd difference has a periodic
+primitive of supremum at most $32G$ and
+$\|L_{h+H}''\|_1\lesssim 1/H$ by differentiation.
+This cancels $L_{h+H}*p_j$ up to a constant for each $j<k$.
+The last bin follows from zero sum. This proves (14) and the
+upper bounds of Theorem~\ref{tapprox}.
+\subsection{An obstruction stable against all approximants}
+
+Fix $p=\lfloor k/2\rfloor$ and let $m=n-p$ tend to infinity.
+For $1\le j\le m$, take
+\[
+ a_j=c_j+\ii(1/4+j/(4m)),\qquad
+ \log\frac{|1+a_j|}{|1-a_j|}=\frac p m\log(\alpha m)
+\]
+with a small fixed $\alpha>0$ depending only on $k$.
+There is a solution $0<c_j=O_k((\log m)/m)$ by the uniform
+positive derivative at $c_j=0$. Set
+\[
+ P(x)=(x+1)^p\prod_{j=1}^m (x-a_j),\qquad
+ R=P P^*/|P(1)|^2,\quad P^*(z)=\overline{P(\bar z)}.
+\]
+For $0\le x\le1$ all distances are at most their values at
+one for large $m$. For $-1\le x\le0$ put $y=(x+1)/2$.
+By convexity of each distance between $-1$ and zero,
+$|x-a_j|/|1+a_j|\le1-c y$ for an absolute $c>0$.
+Thus
+\[
+ |P(x)|/|P(1)|\le (\alpha m)^p y^p(1-c y)^m\le1
+\]
+for sufficiently small $\alpha$. This proves the normalization.
+
+Take the $2m$ disjoint circles of radius $1/(100m)$ about the
+$a_j$ and their conjugates. On every circle $|R|\ge\exp(-C_k n)$.
+For instance on the $j$th upper circle the other upper distances
+have product at least
+$(j-1)!(m-j)!/(5m)^{m-1}\ge\exp(-C m)$
+by the vertical spacing, the binomial bound and Stirling's
+formula. The other distances except for the central factor
+have a fixed positive lower bound, and $|P(1)|\le C^n$.
+
+For every admissible $Q$ with error $\delta\le\exp(-C'_k n)$,
+the ellipse bound for $Q-R$ and Rouch\'e's theorem now give
+one zero of $Q$ in each of these disks. Among the $n$
+representatives call the $m$ thus located ordinary. Each has
+log ratio of the distances at $-1$ and $1$ at least
+$p\log(\alpha m)/m-C/m$ by the uniform derivative bounds there.
+At most $p$ bins can contain a remaining representative.
+Use the value at $1$ in those bins and at $-1$ in all others.
+The latter bins contain at least $n-p\lceil n/k\rceil$
+ordinary representatives. Since $Q(1)\ge1-\delta$, every
+admissible factorization costs at least
+\[
+ \sqrt{1-\delta}\,
+ \exp\left((n-p\lceil n/k\rceil)
+            \frac{p\log(\alpha m)-C}{m}\right)
+                  \gtrsim_k n^{p(1-p/k)} .
+\]
+Choose $n$ a sufficiently small fixed multiple of $\log(1/\delta)$,
+rounded down, for small $\delta$. For bounded $\Lambda$ use
+$K_k\ge1$. This proves the lower bound in Theorem~\ref{tapprox}.
+
+\section{An estimate uniform in the size of the mesh}\label{sec:relative}
+
+Here we improve the two-thread bound in Theorem~\ref{tapprox}.
+We also obtain a bound for exact factorization, with no limit
+required for the power of the degree describing the mesh size.
+
+\begin{theorem}\label{relmesh}
+Write the $n$ representatives as $\cos(\phi+\ii b)$ with
+$0\le\phi\le\pi$. Suppose $1/n\le g\le1$, and every interval
+of length $g$ in $[0,\pi]$ contains at least $cng$ angles
+with $|b|\le g$, for some fixed $c>0$. For every $\eta>0$,
+\[
+               K_2\le C_{c,\eta} (ng)^{1+\eta}.
+\]
+Consequently, for every $\eta>0$,
+$A_2(\delta)\le C_\eta \Lambda^{1+\eta}$, with even
+approximants available for even inputs.
+\end{theorem}
+
+In \cite[Thm.~1.1]{Energy} a bound of the form
+$n^{1-\beta+o(1)}$ holds for fixed $0<\beta<1$ when
+$g=n^{-\beta+o(1)}$. It permits an error in the logarithm of
+size $o(\log n)$, which can dominate $\log(ng)$. Here the
+error will be $o(\log(ng))$. Two changes are important.
+We represent all high roots by signed masses on the mesh.
+We also coordinate the first horizontal moments of the local
+partitions, since summing absolute errors of first order over
+the mesh can cost a factor of $\log n$.
+
+The approximation assertion follows by using Section~\ref{sec:approx}
+for $n\ge C\Lambda$, and the exact upper bound of \cite{Q}
+for smaller $n$. We prove the first assertion. Put
+$N=ng$, $T=\log N$. By \cite[Thm.~13.1]{E} we can assume
+$N\to\infty$, and by \cite{Q} we can assume $g\to0$.
+We argue along arbitrary sequences, passing to subsequences.
+All $o(T)$ terms are uniform over the probes for the given
+sequence, and constants can depend on $c$.
+
+The proof has three stages. First, replace the effect of the
+roots high above the angular interval by a density on that
+interval. Second, use groups of low roots to realize nearly the
+same potential with integer signs. Finally, choose signs on the
+remaining roots by minimizing a logarithmic energy. We choose
+the groups before the minimization and set their integer
+loads afterwards. This order lets the final choices account
+for the effect of all the remaining roots at once.
+
+\subsection{Probes and the primary list}
+Use upper representatives. Put
+\[
+ l(y)=g(\sqrt{1-|y|}+g),\qquad
+ s=x-\ii h,\qquad h=\min(h_0(x),l(x)),
+\]
+where $h_0$ is the first height with $|P(x-\ii h_0)|=\ee M$,
+capped at one. Let $X$ consist of these $s$ for $x\in I$.
+We use the lifted distances $|s-z|$ for roots of angular height
+$|b|\le g$, called low, and the original distances for all
+other roots. Every distance dominates the real one, and the
+product is at most $\ee M$ by monotonicity.
+
+We recall the initial probe estimates of \cite[Sec.~3]{Q}
+for $s_0=x-\ii h_0$. At an endpoint $e$ set
+\[
+ A(r)=n+\sum_z (r+|z-e|)^{-1},\qquad
+ r_*=\min(1,\inf_{x\in I}|s_0-e|).
+\]
+These use the original full input. Then $h_0\gtrsim n^{-2}$
+and for $r_*\le r\le1$,
+\[
+      A(r)\lesssim n/\sqrt r,\qquad
+      r A(r)\gtrsim\sqrt{r/r_*}.
+\]
+For $|s_0-e|\asymp r$ on the side of $e$ we have
+$1/h_0\lesssim A(r)$ and at most $C A(r)v$ roots within
+$v$ of $s_0$ for $v\le c' r$, with a sufficiently small
+constant $c'$. These estimates follow from the half-disk
+bound and Jensen's formula in the initial probe argument.
+In particular for $1-|x|$ bounded below, $1/h_0\lesssim n$
+and the last count is $O(nv)$ for small $v$.
+
+Divide $[0,\pi]$ into equal lengths $H$ asymptotic to $10^6g$
+and use their midpoints $\theta_j$. Set
+\[
+       c_j=\cos\theta_j,\qquad r_j=10g\sin\theta_j .
+\]
+The radii satisfy $r_j\asymp l(c_j)$. Centers are separated by
+at least $1000$ times the larger radius, by the cosine difference
+formula. The first and last centers have endpoint distances
+comparable with $g^2$. Every disk of radius $r_j$ contains
+$\gtrsim N$ low roots by the mesh condition and the complex
+cosine formula. For $v$ up to a sufficiently small multiple
+of $r_j$, the number of roots from that disk within $v$ of a
+probe is $O(Nv/r_j)$. Indeed if there is one, then
+$1-|x|\asymp\sin^2\theta_j$, $l(x)\asymp r_j$ and $h\le v$.
+Thus $h=h_0$ and the preceding estimates apply.
+
+We will use the realization lemma of \cite[Sec.~4]{Energy}.
+We specify its local use here. In a disk of radius $r$ with
+population $\gtrsim B$ and packing bound $O(Bv/r)$ as above,
+where $N^\xi\le B\le N^C$ for fixed $\xi>0,C$, one may
+reserve an even sublist and use a probability measure $\mu$
+in the disk of radius $2r$ with
+\[
+ |L\mu(z)-\log r|\lesssim\log T\quad(|z-c_j|\le40r),\qquad
+ \operatorname{Lip}(L\mu)\le T^{101}/r ,
+ \quad L\mu(z)=\int\log|z-v|\,d\mu(v).
+\]
+Use the center of the given disk in place of $c_j$ when needed.
+For every even signed load $w$, $|w|\le T^2$, the reserved list
+admits a signing of total $w$ whose log potential at probes
+differs from $wL\mu$ by $O(\log T)$. To apply the lemma with
+the stated parameter $T$ one first rescales the disk to unit
+radius and keeps only $\asymp B$ of its roots. The packing
+hypothesis supplies clearance $\gtrsim 1/B$ in these coordinates.
+The proof there only needs a positive power lower bound on $B$
+and $O(T)$ dyadic classes. Equivalently use as its degree
+parameter $N^{C+2}$ rounded up, as absorbed in the
+Lipschitz estimate. For disks a fixed
+multiple of $r$ away from the probes one can use the
+large-clearance construction there directly.
+Apply this with $B=N$ to obtain the primary measures $\mu_j$.
+
+\subsection{Removing the high roots}
+Give the high roots signs by the smooth test construction on
+$a=\exp(-|b|+\ii\phi)$ with two bins. Choose signed total zero
+for an even high count, and minus one for an odd high count.
+The signed sum of their real log distances at $x$ equals,
+up to a constant,
+\[
+              \int_0^\pi \log|x-\cos t|\,p(t)\,dt
+\]
+where $p$ is the signed sum of reflected Poisson densities
+with parameters $a,\bar a$, normalized as in the proof of (14).
+This follows by the same Poisson formula at boundary height zero.
+We can add a constant to $p$ to arrange integral $-\nu$, where
+$\nu$ is the low count modulo two. The additional log integral
+is constant by the cosine formula. We have $\|p\|_\infty\lesssim1/g$. To see this,
+apply the smooth Poisson estimate of Section~\ref{sec:approx}
+at shift $g/2$ to the scaled parameters $\ee^{g/2}a$.
+The smooth bound is invariant under this common dilation.
+
+Write $y_j=\Re\int z\,d\mu_j(z)$. Interpolate linearly in
+the real coordinate at successive $y_j$, extending the first
+and last linear pieces up to the endpoints. Denote the basis
+functions by $b_j$ and put
+\[
+ u_j=\int_0^\pi b_j(\cos t)\,p(t)\,dt .
+\]
+They give $|u_j|\lesssim1$, $\sum u_j=-\nu$. Indeed the
+coefficient functions are bounded and have support of angular
+length $O(g)$, by the spacing and the displacement at most $2r_j$.
+Uniformly for $s\in X$ we claim
+\[
+ \int_0^\pi\log|x-\cos t|\,p(t)\,dt
+                   =\sum_j u_j L\mu_j(s)+O(\log T).       \tag{15}
+\]
+Here are details of estimates used also below. For centers within
+$C_0 l(x)$ of $x$, $C_0$ a sufficiently large fixed constant,
+there are boundedly many and their radii are comparable with
+$l(x)$. The integral of $|\log(|x-\cos t|/l(x))|$ over
+$|x-\cos t|\le C_1 l(x)$ is $O_{C_1}(g)$. For example the
+angular length of $|x-\cos t|\le u l(x)$ for $u\le1$ is
+$O(g\sqrt u)$ by the cosine difference formula, separating
+$1-|x|\le 4g^2$ and its complement. This proves the local
+comparison since the interpolation reproduces constants.
+
+On a dyadic ring of distance $d\gtrsim l(x)$ the mesh widths
+and radii there are $O(l(x)+g\sqrt d)$ and the sum of the radii
+is $O(d)$. Beyond a sufficiently large local region they and
+the interpolation spans are smaller than $d/10$.
+The linear terms in the real coordinates cancel by interpolation,
+and the imaginary derivative at a real argument vanishes.
+The error in replacing the integrand by
+$\sum b_j(\cos t)L\mu_j(s)$ is bounded by
+$C(l(x)^2+\max r_j^2)/d^2$ using the participating indices
+and $h\le l(x)$. To sum this, the mass of $|p|$ per basis
+support is $O(1)$ and the squared local mesh widths sum to
+$O(d(l(x)+g\sqrt d))$. The $l(x)^2$ term also sums on the
+ring to $O(d(l(x)+g\sqrt d))$ before division by $d^2$.
+Indeed for $d\ll 1-|x|$ there are $O(d/l(x))$ cells, otherwise
+$O(\sqrt d/g)$ and $l(x)\lesssim g\sqrt d$. The series of
+$(l(x)+g\sqrt d)/d$ is bounded since $l(x)\ge g^2$.
+This proves (15).
+\subsection{Keeping the accumulated first moments bounded}
+
+It is important to cancel the horizontal errors from different
+centers before summing their absolute values.
+Suppose a signed log error at each center is $O(\log T)$ on
+all probes and, for $|s-c_j|\ge 10 r_j$, equals
+\[
+             -\Re\frac{v_j}{s-c_j}
+               +O\left(\frac{r_j^2}{|s-c_j|^2}\right),
+                   \qquad |v_j|\lesssim r_j.             \tag{16}
+\]
+Assume we can choose $\Re v_j$ of either weak sign,
+independently at each center. Then the total error can be
+made $O(\log T)$ uniformly. Start from the two ends separately
+and choose the sign opposing the running horizontal sum.
+Since radii are nondecreasing toward the middle, each partial
+sum is $O(r_j)$ at its last index. Thus on every consecutive
+string the sum is at most a constant times the maximum radius
+there, splitting at the middle when necessary. On each dyadic
+ring of distance $d$ used in (15), summation by parts costs
+$O((l(x)+g\sqrt d)/d)$ for the horizontal terms because
+$1/(s-c_j)$ has supremum and total variation $O(1/d)$ on
+each side. The imaginary terms are bounded absolutely using
+$h\sum r_j/d^2\lesssim l(x)/d$. Sum the quadratic errors
+as in (15) and use the local bounds for the remaining
+boundedly many centers.
+
+The primary realization errors can be chosen as in (16).
+We detail the adjustment of the construction in
+\cite[Sec.~4]{Energy} so the sign requirement is explicit.
+Use rescaled coordinates with radius one. In its large-clearance
+case take the circle about the arithmetic mean of the reserved
+cluster, still of diameter $O(T^{-25})$, with radius $T^{-24}$.
+For all choices of the positive subset of prescribed size,
+the error moment about the mean is $O(T^{-23})$, averaging
+to zero. The near estimate is unchanged since the clearance
+is at least $T^{-12}$ before clustering. The expansion at
+infinity gives (16) with either weak sign, the sum of the
+second-order errors being $O(1/|s|^2)$ in these coordinates.
+
+In the other case recall the construction. It uses
+$J\asymp 1/a$ smaller cells, $a\asymp T^{-10}$, with centers
+$x_j$ at least $10a$ apart and $\mu$ the average of the
+uniform circles of radius $a$ about them. The signed load in
+each cell is $2\theta_j$, $\theta_j\in\{0,\pm1\}$. Start
+with the successive differences of $\lfloor jw/(2J)\rfloor$.
+The errors $2\theta_j-w/J$ have bounded partial sums, and only
+$O(T^2)$ cells have nonzero load. Consequently the first
+moment of these errors at the centers is bounded, and their
+contribution after removing the linear term for $|s|\ge10$
+is $O(1/|s|^2)$ by summation by parts. The error from realizing
+the loads at the smaller cells has first moment $o(1)$ and
+remainder $O(1/|s|^2)$ there. Indeed the signed units are
+a point and signed pairs of total pair length $O(a)$ per
+nonzero choice, and the errors from replacing tuple members
+by their representatives have total length $O(T^{-3}Ja)$.
+Use the derivative of the Taylor remainder and
+$O(T^2 a+T^{-3}Ja)=o(1)$.
+
+To obtain either sign for the horizontal error, add a fixed
+number of opposite choices on unused cells, taking one from
+each end of the ordered list. There are $\gtrsim J$ unused
+centers on each side of a gap of length bounded below by a
+positive constant, by the spacing and the count. Hence a
+bounded number of pairs suffices to move the moment past
+zero in either direction. The partial sums are still bounded.
+The local $O(\log T)$ estimate of \cite[Sec.~4]{Energy} is
+unchanged in order, since only boundedly many unit choices
+have changed and their clipped logarithms have modulus
+$O(\log T)$ locally. This proves (16) after rescaling.
+
+\paragraph{Close pairs.}
+In addition to the primary reservations, we will make finitely
+many further reservations, only very near the two endpoints.
+On the remaining low list put $\Delta(z)=\operatorname{dist}(z,X)$.
+Group roots by a nearest primary center to their projection
+on $I$. A root in group $j$ is within $C r_j$ of $c_j$ by
+$|b|\le g$ and cosine spacing. Use
+\[
+                q(z)=\min(\Delta(z),r_j)
+\]
+inside that group. This quantity is comparable up to absolute
+factors to $\min(\Delta(z),l(y))$ for the projection $y$.
+One has $q(z)\gtrsim r_j/N^2$. Indeed $h_0\gtrsim n^{-2}$
+suffices if $1-|y|=O(g^2)$. Otherwise any probe within a
+small multiple of $1-|y|$ has $h\gtrsim\sqrt{1-|y|}/n$
+by the initial probe estimates, giving even
+$q(z)\gtrsim r_j/N$.
+
+We need separation across group boundaries. With the globally
+Lipschitz function
+\[
+ q_0(z)=\min\left(\Delta(z),\min_j (|z-c_j|+r_j)\right)
+\]
+comparable to $q(z)$, remove pairs of distance less than
+$T^{-5}$ times the larger $q_0$ as long as possible.
+Assign each pair to the group of its first point.
+Within a group there are only $O(T)$ dyadic ranges
+$u\le\max q_0<2u$, since the two values are comparable.
+Sign each such collection with opposite signs per pair.
+
+The signs can be chosen so that the total group error is
+$O(1)$ on the probes and admits (16) outside a sufficiently
+large fixed multiple of $r_j$. Here is a direct proof.
+For pairs $(a_i,b_i)$ in a range use the square tree of the
+smooth test argument. Begin with coefficients in $[-1,1]$
+equal to zero, move to signs while preserving the real
+moments through degree two of the differences
+$\delta_{a_i}-\delta_{b_i}$ until at most six coefficients
+remain free at a node. Group by $a_i$, stop the downward
+subdivision at side $u/100$ up to a factor of two, and
+work from leaves upward as before. For a polynomial or smooth
+test $f$, a free coefficient changing at a square with side
+$v$ costs at most $C T^{-5}u\sup|\nabla f|$ on the doubled
+square for the pair difference. Thus at every square the
+final signed discrepancy for a quadratic is bounded by six
+times this estimate, since the quadratic moments there were
+zero before the last free coefficients were passed upward.
+
+For clarity, one must also control the higher order remainder
+at the leaves if their populations are unbounded. For this
+logarithmic test use complex moments as in the short-pair
+lemma of \cite{E}. In each leaf first preserve the complex
+moments of the differences through degree $p$ for $p$
+decreasing from the population plus two to two, keeping
+also the real quadratic moments throughout. At most $2p+6$
+coefficients are still free at the end of a stage. At a leaf
+center $c$ and side $v$ this gives final bounds
+$C(p+1)^2 T^{-5}u(2v)^{p-1}$ on the complex moments
+of order $p\ge1$ by differencing powers. For $p$ above the leaf
+population use the trivial sum instead. After the last
+stage reduce to the real quadratic constraints.
+
+For the log at $s$ use the quadratic Taylor test about each
+square center at distance $d\ge 8v$ from $s$, zero otherwise.
+Passing from parent to child gives gradient $O(v^2/d^3)$ on
+the doubled child, also when switching from zero since then
+$d\asymp v$. Summing over the grid at that level costs
+$O(T^{-5}u/v)$, and summing down to $v\asymp u/100$
+costs $O(T^{-5})$. Each occupied leaf has $d\ge u/2$ by
+clearance. The terms of degree three and above on that leaf
+cost $O(T^{-5}uv^2/d^3)$ by the moment bounds, again summable.
+At distance $D$ from the group center exceeding a sufficiently
+large multiple of $r_j$, start at a square of size $O(r_j)$
+containing the group and increase the multiple if necessary.
+The first moment has size $O(T^{-5}u)$. After subtracting
+the linear term the root-square test costs
+$O(T^{-5}u r_j/D^2)$. The lower levels with $v$ fixed have
+$O((r_j/v)^2)$ occupied squares, costing
+$O(T^{-5}u r_j^2/D^3)$ per level including the leaf terms.
+There are $O(T)$ levels. Summation over all ranges proves
+(16) in the asserted region. The whole signing of a group
+can be reversed. The preceding summation argument with the
+enlarged fixed multiple gives total error $O(1)$.
+\subsection{Energy and the endpoints}
+
+We recall how the energy comparison in \cite[Sec.~2]{Energy}
+is used, to check its scale dependence. Associate to every
+remaining low root $z$ a uniform probability measure $\beta_z$
+on its circle of radius $s_z=T^{-130}q_0(z)$. The hundredfold
+disks are disjoint by the pairing rule. Besides the primary
+measures, called the primary class, we allow the endpoint
+classes constructed below. Write $r_i,c_i$ also for the
+radii and centers used to reserve these additional measures.
+Use arbitrary real charges $m_i$ on the measures $\mu_i$,
+and signs $\sigma_z$ at base circles. Require total charge
+zero and each class sum even integral except for the primary
+class, whose sum is integral of parity $\nu$. This is possible
+since every reservation and pair removed an even count.
+For
+\[
+ \tau=\sum_z\sigma_z\beta_z+\sum_i m_i\mu_i,\quad
+ S=L\tau,\quad E(\tau)=-\int S\,d\tau ,
+\]
+minimize $E(\tau)+\sqrt T\sum_i m_i^2$. As in \cite{Energy},
+existence follows from nonnegative log energy for zero total
+and coercivity. Put
+\[
+ S_z=\int S\,d\beta_z,\qquad
+ A_i=\int S\,d\mu_i-\sqrt T m_i .
+\]
+Within every class the $A_i$ coincide by stationarity.
+Write $a$ for the primary value. For distinct classes,
+and for a base circle and any measure, respectively,
+the transfer and sign change comparisons give
+\begin{align*}
+ |A_i-A_j|&\le
+ \log\frac{(|c_i-c_j|+r_i+r_j)^2}{r_i r_j}
+                                      +O(\sqrt T+\log T),\\
+ -\sigma_z(S_z-A_i)&\le
+ \log\frac{(|z-c_i|+s_z+r_i)^2}{s_z r_i}
+                                      +O(\sqrt T+\log T).
+\end{align*}
+Indeed change two charges by opposite twos, or flip a sign
+and compensate at $\mu_i$, using the local potential bounds
+to estimate the quadratic terms.
+
+The maximum lemma of \cite[Sec.~2]{Energy} says that
+$|A_i-a|,-\sigma_z(S_z-a)\le B=O(T)$ imply
+\[
+          \|S-a\|_\infty\le B+o(T),\qquad |m_i|=O(\sqrt T).
+                                                               \tag{17}
+\]
+We explain the uniformity here. The proof of that lemma uses
+only disjointness within each family of enlarged disks, the
+local bounds $|L\mu_i-\log r_i|=O(\log T)$ on the larger
+contact disks, and oscillation $o(1)$ in sum for the
+contact terms meeting a fourfold base disk, before multiplication
+by their charges. It works by rescaling about a maximizing
+source. The absolute bounds on the logarithms of the radii
+in the setup of \cite{Energy} are unnecessary in this step.
+Indeed when the maximum $M_1$ of $|S-a|$ is comparable to or
+larger than $T$, use $|m_i|\lesssim M_1/\sqrt T$ by definition
+and suppose $M_1-B\gtrsim M_1$. Reverse signs to take a positive
+maximum. It occurs on a negative source. On a base disk the
+other base terms are harmonic in the fourfold disk. Removing
+the oscillation of the base itself and of the intersecting
+contact terms costs $o(M_1)$. Harnack's inequality applied
+to the harmonic deficit then excludes the negative base disks,
+with a fixed relative margin by the bound on $S_z$.
+
+On a negative contact disk remove the variation of that
+contact, $O(M_1\log T/\sqrt T)$, on its eightfold enlargement.
+Truncate the remaining function from below at
+$(1-\kappa)M_1$ with sufficiently small fixed $\kappa>0$.
+The result is subharmonic there because the negative base
+sources are in the open set where the truncation is constant.
+The nonnegative superharmonic deficit below
+$M_1+O(M_1\log T/\sqrt T)$ has size $O(M_1\log T/\sqrt T)$
+at the maximum. Its $\mu_i$-average is at most $O(1+\log T)$
+times that value by the disk Green representation as in
+\cite{Energy}. The positive harmonic part and distant Green
+poles obey Harnack, and after rescaling each nearby Green
+pole has value bounded below there and integral $O(1+\log T)$
+by the local log bound. Thus the truncation acts on mass
+$o(1)$ and $\int(S-a)\,d\mu_i=M_1-o(M_1)$, contradicting
+$A_i-a+\sqrt Tm_i\le B$. This proves (17) without dependence
+on absolute scale. The oscillation hypothesis follows from
+$s_z\lesssim T^{-130}r_i$ whenever such disks meet and the
+Lipschitz estimate. For primary disks this follows from $q_0$
+directly. For the additional disks it follows from the nearby
+endpoint probe as checked below.
+
+Away from the immediate endpoint ranges, that is, if
+$(1-|y|)/g^2\to\infty$ at the projection $y$ of a low base
+root, use its own primary center in the second comparison.
+Since $q_0(z)\gtrsim r_j/N$, this gives
+\[
+                 -\sigma_z(S_z-a)\le T+o(T).
+\]
+Within $O(g^2)$ of an endpoint the radius $r_j$ is comparable
+with $g^2$ and $|z-e|=O(g^2)$. We include the needed
+modification of \cite[Sec.~6]{Energy}.
+
+\paragraph{Chains at the endpoints.}
+Use the original value $r_*$ defined above. Pass to
+subsequences with
+\[
+ w=\lim\big(\log_N(g^2/r_*)\big)_+,\qquad 0\le w\le2 .
+\]
+For $w>0$ take the uniform limit on $[0,w]$
+\[
+       p(t)=\lim\left(\log_N\frac{g A(g^2 N^{-t})}{n}\right)_+ .
+\]
+These functions are nondecreasing and $1$-Lipschitz, and
+the initial probe bounds give $p(0)=0$,
+\[
+           p(t)\le t/2,\qquad
+           t-p(t)\le 1+(t-w)/2 .
+\]
+For the second inequality apply $rA(r)\gtrsim\sqrt{r/r_*}$
+first for $t<w$. At every differentiability point $0<t<w$
+of positive derivative some dyadic shell
+$r/2<|z-e|\le r$, $r=g^2 N^{-t+o(1)}$, has
+$\gtrsim_t rA(r)$ roots. To recall the argument, for successive
+dyadic radii $r_j$ and shell populations $B_j$ write
+$v_j=B_j/(r_j A(r_j))$. On a string $a,\ldots,b$ near that depth,
+\[
+ A(r_b)\le C\left(A(r_a)+\sum_{j=a}^b v_j A(r_j)\right).
+\]
+Average the real log product at distances between $5r_b$
+and $6r_b$ from the end and compare with an initial probe
+within $2r_*$. Each root within $r_b/2$ gains a fixed amount,
+other roots within $12r_b$ lose at most a constant on average
+and those farther away lose $O(r_b/|z-e|)$ each. This gives
+the inequality after division by $r_b$. If all $Cv_j\le1/2$,
+successively isolating the last term gives
+$A(r_b)/A(r_a)\le 2C\exp(2C\sum v_j)$.
+On $[t-\epsilon,t+\epsilon]$ the log growth is at least
+a fixed multiple of $p'(t)\epsilon T$ for small fixed
+$\epsilon$ and large $N$. Some $v_j$ is therefore bounded
+below independently of $\epsilon$. Let $\epsilon$ decrease
+sufficiently slowly to zero.
+
+The shell consists of low roots since $r=o(g^2)$, and
+$rA(r)$ is between $N^{(w-t)/2+o(1)}$ and $O(N)$.
+As in \cite{Energy}, cover by finitely many disks of radius
+$r/10^4$ and take one having a fixed fraction. If its center
+has height at most $r/10^3$ use the real part of the disk center
+and radius $r/200$ for the reservation. This center can lie outside
+$I$. Taking its real part moves it by at most $r/10^3$. The local count bound holds
+at nearby probes since $l(x)\ge g^2$, so $h=h_0$ whenever
+the probe is close enough to count. Otherwise use the
+large-clearance case on the smaller disk. These measures
+are away from the end by a fixed fraction of the scale even
+on the required enlargements and lie within $O(r)$ of $e$.
+For fixed distinct depths they are disjoint on enlargement,
+and separated from the primary ones. When a fourfold base disk
+meets one of these disks, $\Delta(z)\le |z-e|+r_*$, by the
+definition of $X$, and $r_*=o(r)$. Thus $s_z\lesssim T^{-130}r$
+as required.
+
+Fix $\alpha>0$. Take a finite list of available depths so
+the intervals between consecutive depths of length at most
+$\alpha$ capture at least $p(w)-\alpha$ of the integral of
+$p'$. This is possible by taking in each cell of a mesh of
+width $\alpha/2$ the two extreme points with positive
+derivative up to arbitrarily small tolerances, ignoring
+cells of zero increase. Denote the captured length up to
+$t$ by $f(t)$, so $f(t)\ge p(t)-\alpha$. Connect the
+successive measures across the captured intervals to form
+classes. Keep these classes distinct from the primary one.
+Use the first comparison above from the primary end center
+and across the remaining gaps. For the measure at depth $u$,
+\[
+             |A_i-a|/T\le u-f(u)+o(1)\le1+\alpha+o(1).
+\]
+Indeed a gap of length $v$ costs at most $vT+o(T)$.
+
+For a low base root near the end take
+$d=(\log_N(g^2/\max(|z-e|,\Delta(z))))_+$.
+If $w=0$ use no endpoint measures and set $p(0)=0$.
+Since the new probes with height $l(x)$ have height at
+least $g^2$, we have $d\le w+o(1)$, clipping to $w$ in
+limiting formulas. Also
+\[
+           \log_N(g^2/q_0(z))\le 1+p(d)+o(1).
+\]
+If $\Delta(z)\le |z-e|/2$, apply the height bound at a
+nearest probe of comparable endpoint distance, or use
+$l(x)\ge g^2$. Otherwise use $d-p(d)\le1$.
+Compensate at the last depth $u\le d$, using the primary
+end center at depth zero if necessary. The distance is at
+most $g^2N^{-u+o(1)}$ up to a constant.
+Since $f(u)\ge f(d)-\alpha$, the second comparison gives
+\[
+          -\sigma_z(S_z-a)\le(1+2\alpha)T+o(T).
+\]
+The limiting statements are uniform by taking a potentially
+violating sequence of base roots. Apply (17).
+
+\subsection{Rounding and conclusion}
+
+At either endpoint the finite additional list can be rounded
+within each class to even loads preserving its sum. In depth
+order choose prefix errors in their prescribed cosets modulo
+two, bounded by two with either sign, zero at class boundaries.
+Choose the sign as in \cite[Sec.~6]{Energy} to keep the integral
+of this step function bounded by $2\alpha$, using only gaps
+of length at most $\alpha$ within classes. Each log potential
+equals $\log\max(r,|s-e|)+O(\log T)$, so summation by parts
+shows the rounding cost is at most $2\alpha T+o(T)$ per end.
+The finite number of realizations costs $o(T)$.
+
+On the primary list round $m_j-u_j$ to even loads of the same
+total, which is even by the choice of $\nu$. The horizontal
+rounding lemma of \cite[Sec.~3]{Energy} gives error $O(\log T)$
+against $L\mu_j(s)$, summed over the whole list. In fact its
+gap statistic on dyadic rings above the local spacing is
+$O(1)$ by the same bound $C(l(x)+g\sqrt d)/d$ as in (15),
+restricting the gaps to the span and stopping at distance
+comparable with $l(x)$. This application uses the real
+centroids, displaced by at most $2r_j$. The masses after
+all rounding have size at most $T^2$ by (17), the bounded
+$u_j$ and the bounded rounding changes. The realizations
+cost $O(\log T)$ in total by (16).
+
+By (15) the high roots restore precisely the subtracted
+potential up to $O(\log T)$ and a constant. The low count
+difference is $\nu$, and the full difference is zero or
+$\pm1$. Including the short pairs, the signed log at every
+probe is within $(1+6\alpha)T+o(T)$ of a common constant.
+Take real maxima of the two bins, dominate by the chosen
+distances, and use the bound $\ee M$ on their full product at
+each probe. The constants cancel on multiplying the two
+squared estimates. As $\alpha$ is arbitrary this proves
+Theorem~\ref{relmesh}.
+
+\section{Limitations and contributions}
+For the general two-thread problem the stability theorem controls
+changes in the optimum. Its upper bound uses the previously
+established polynomial bound for large perturbations.
+The peak estimates lose uniformity when many reference points
+are required. The squared-gap estimate controls a sum over
+scales. It does not by itself give a way of choosing one
+partition with small discrepancy at all those scales.
+The unrestricted worst-case power remains to be determined.
+For the approximation problem there is also a gap in the powers
+of $\Lambda$. The proof gives a construction over the reals.
+It does not give sharp bit complexity for forming the perturbed
+polynomial or its factors.
+
+Martyn, Rossi, Cheng, Liu and Chuang introduced the parallel
+task. The algorithmic comparisons use the word and measurement
+models in \cite{M,D,CAS}. The interpolation tools in the appendix
+are from \cite{Q}. Generative AI assisted with mathematical
+development, code, writing and internal checks. These checks
+do not constitute external peer review or hardware validation.
+
+\appendix
+\section{Two interpolation bounds}
+We include the estimates from \cite{Q} for independent reading.
+Here $l$ is the number of interpolation nodes.
+Let $X=\{x_1,\ldots,x_l\}$ be distinct real nodes of diameter at
+most one, let $I_X$ be the polynomial interpolation operator of
+degree less than $l$, and set
+\[
+ W(v)=\prod_{i=1}^l(v-x_i),\qquad h_i=|W'(x_i)|,\qquad
+                        s_i=\min_{j\ne i}|x_i-x_j|.
+\]
+Use $s_i=1$ for $l=1$. In these estimates we take complex $v$
+with $|v-x_i|\le s_i/(100l^2)$, so
+$|W(v)|\le 2 h_i |v-x_i|$. The small disk allows polynomial
+dependence on the number of nodes even when their spacings
+vary by arbitrarily large factors.
+
+\begin{lemma}\label{data}
+If real data $p_i$ satisfy
+$|p_i-p_j|\le K|x_i-x_j|(h_i+h_j)$ then
+\[
+                |I_X p(v)-p_i|\lesssim l^3 K h_i |v-x_i|.
+\]
+\end{lemma}
+\begin{proof}
+Take $v\ne x_i$ and work separately to either side of $x_i$,
+using reflection to discuss the right side. For any node $x_m$
+on that side write $R_m=x_m-x_i$ and take the first point
+$t_m$ on $[x_i,x_m]$ maximizing $|W|$. The $t_m$ are
+nondecreasing as $R_m$ increases, and Markov's inequality on
+that segment gives
+\[
+     |W(t_m)|\ge h_i R_m/(2l^2),\qquad
+                        t_m-x_i\ge R_m/(2l^2).
+\]
+Indeed the bound on the derivative gives the first claim at
+$x_i$ and the second by integration. Each $t_m$ is interior.
+
+For the Lagrange coefficients without their common factor $W(v)$
+there is a cancellation to the right of $t_m$,
+\begin{equation}\label{lagtail}
+ \left|\sum_{x_j>t_m}\frac1{W'(x_j)(v-x_j)}\right|
+             \lesssim |W(t_m)|^{-1}.
+\end{equation}
+Integrate $1/(W(z)(v-z))$ along the vertical through $t_m$
+and close to the right. The pole at $v$ lies to the left.
+At $z=t_m+\mathrm i y$, all factors of $W$ have modulus at
+least their value in modulus at $t_m$. The factor for $x_i$
+supplies in addition
+$\sqrt{1+(y/(t_m-x_i))^2}$, and
+$|v-z|\ge |x_i-z|/2$. The resulting bound is integrable
+and gives \eqref{lagtail}.
+
+Starting at $x_i$, record a node $x_m$ whenever $h_m$
+is strictly smaller than the previous minimum while moving
+to the right. Define a step function with initial value $p_i$
+which changes to $p_m$ at $t_m$ for each such record, in the
+same order. Multiple changes at one point are allowed.
+The jump has size at most $2K R_m h_i$ by the data hypothesis.
+By \eqref{lagtail} its contribution to the sum of the
+coefficients times the step values minus the initial value
+is $O(l^2 K)$. At any node $x_j>x_i$, let $p_m$ be the step
+value there, allowing $m=i$. We have $h_m\le h_j$, since
+every record through $x_j$ has already acted. Further,
+$|x_m-x_i|\le 2l^2 |x_j-x_i|$ by the bound on $t_m$.
+Thus the residual $p_j-p_m$ has size
+$O(l^2 K |x_j-x_i|h_j)$. Its contribution after multiplication
+by $1/(W'(x_j)(v-x_j))$ is $O(l^2 K)$.
+Summing over records and nodes on both sides gives $O(l^3 K)$.
+The Lagrange formula for $I_Xp(v)-p_i$ multiplies this sum
+by $W(v)$, proving the lemma.
+\end{proof}
+
+For real $t$, the log distance $\log|t-z|$ has a holomorphic
+continuation near any real point different from $z$, given by the
+half sum of the logs for $z,\bar z$ with the real branch value
+at the center. Write $f_z(v)$ for this local continuation near
+$x_i$ when $|v-x_i|<|x_i-z|$. All values below at real nodes are
+real log distances unless modified explicitly.
+
+\begin{lemma}\label{onepole}
+Let $|z-x_j|\le a_j\le s_j/(100l^2)$ with $a_j>0$.
+Interpolate the data $f(x_j)=\log a_j$ and
+$f(x_m)=\log|x_m-z|$ for $m\ne j$. If $i=j$ put $F=0$,
+and otherwise let $F=f_z$ near $x_i$. Then
+\[
+ |(I_X f-F)(v)-(I_X f-F)(x_i)|
+   \lesssim l^2 h_i |v-x_i|\,
+              \frac{1+\log(s_j/a_j)}{s_j h_j}.
+\]
+\end{lemma}
+\begin{proof}
+Write $z=\alpha+\mathrm i b$ with $b\ge0$ after reflection.
+The assertion at $v=x_i$ is immediate. Let $Y$ be a nonempty
+subset of $X\setminus\{x_j\}$, possibly augmented by $v$ if
+$i\ne j$. Set $D=\max_{y\in Y}|y-x_j|$ and
+$d=\min_{y\in Y}|y-x_j|$. For $m=|Y|\ge2$ the ordinary
+divided difference satisfies
+\begin{equation}\label{vertical}
+            |f[Y]|\lesssim D/\prod_{y\in Y}|y-x_j|.
+\end{equation}
+Indeed the values of $f$ on $Y$ are the limits as $H\to\infty$ of
+\[
+    \log H-\frac1{2\mathrm i}\int_b^H
+    \left(\frac1{y-\alpha-\mathrm i u}
+                -\frac1{y-\alpha+\mathrm i u}\right)\,du .
+\]
+For nonreal $v$ this follows by analytic continuation on the
+small disk at $x_i$, with locally uniform convergence by the
+expansion at infinity. A divided difference of each resolvent
+is the product of its values up to sign. For either sign
+\[
+   |y-\alpha\pm\mathrm i u|
+    \ge (1-1/(10l^2))|y-x_j|
+                         \sqrt{1+(u/D)^2}\qquad(y\in Y).
+\]
+For a real node compare with $y-x_j\pm\mathrm i u$, using
+$|\alpha-x_j|\le a_j$. For $v$ compare instead with
+$x_i-x_j\pm\mathrm i u$ and use
+$|v-x_i|\le |x_i-x_j|/(100l^2)$ to replace $|x_i-x_j|$
+by $|v-x_j|$. Since $m\le l$, the multiplicative loss in the
+product is bounded and two factors suffice to make the estimate
+integrable, proving \eqref{vertical}.
+
+For $m\ge1$ this implies
+\[
+       |f[x_j,Y]|\lesssim
+          \frac{m(1+\log(d/a_j))}{\prod_{y\in Y}|y-x_j|}.
+\]
+For a singleton compare with the special value directly,
+using bounded variation from $x_i$ to $v$ if necessary.
+Otherwise remove $x_j$ and a point farthest from it in turn
+in the divided difference recursion. For the term losing $x_j$
+use \eqref{vertical} and divide by $D$. In the other term
+the minimum $d$ is unchanged and the missing factor in the
+product is exactly $D$. Induction gives the claim.
+
+If $i\ne j$, use $Y=(X\setminus\{x_j\})\cup\{v\}$ in
+$f_z(v)-I_X f(v)=W(v)f[X,v]$. Here $d$ is comparable to $s_j$,
+and $|v-x_j|\ge s_j/2$. The result follows. For $i=j$, order
+the nodes for Newton interpolation by increasing distance to
+$x_j$, starting there. In each nonconstant term $Y$ consists
+of the subsequent nodes through the last in that coefficient.
+Its minimum distance is $s_j$. The product multiplying the
+coefficient cancels all distance denominators except the
+last up to a factor of two, since $|v-x_j|\le s_j/(100l^2)$.
+It also supplies $|v-x_j|$. Summing at most $l-1$ such terms
+proves the remaining assertion.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Beauzamy}
+B.~Beauzamy, \emph{How the roots of a polynomial vary with its
+coefficients: A local quantitative result}, Canad. Math. Bull.
+\textbf{42} (1999), 3--12. \doi{10.4153/CMB-1999-001-6}.
+
+\bibitem{CAS}
+D.~Cugini, T.~A.~Atif and Y.~Suba\c{s}{\i},
+\emph{Resource-optimal importance sampling for randomized quantum algorithms},
+\arx{2603.13495}.
+
+\bibitem{Krause}
+G.~M.~Krause, \emph{Bounds for the variation of matrix eigenvalues
+and polynomial roots}, Linear Algebra Appl. \textbf{208--209}
+(1994), 73--82. \doi{10.1016/0024-3795(94)90432-4}.
+
+\bibitem{PR}
+I.~E.~Pritsker and S.~Ruscheweyh, \emph{Inequalities for products of
+polynomials I}, Math. Scand. \textbf{104} (2009), 147--160.
+\arx{1307.5455}.
+
+\bibitem{M}
+J.~M.~Martyn, Z.~M.~Rossi, K.~Z.~Cheng, Y.~Liu and I.~L.~Chuang,
+\emph{Parallel quantum signal processing via polynomial factorization},
+Quantum \textbf{9} (2025), 1834. \doi{10.22331/q-2025-08-27-1834}.
+\arx{2409.19043}.
+
+\bibitem{MSK}
+K.~Muramatsu, R.~Senda and A.~Kawachi,
+\emph{Analysis of measurement cost via polynomial factorization in
+parallel quantum signal processing}, QIT55, poster, November 5, 2026.
+\href{https://ken.ieice.org/ken/paper/20261105y2a6/eng/}{IEICE meeting abstract}.
+
+\bibitem{Pa}
+M.~Papadimitrakis, \emph{Notes on classical potential theory},
+University of Crete, 2004.
+\href{https://fourier.math.uoc.gr/tmem/lnotes/papadimitrakis\%2Bnotes-on-classical-potential-theory.pdf}{Lecture notes}.
+
+\bibitem{E}
+N.~Abdul-Hadi, \emph{A near-linear bound for two-thread polynomial
+factorization in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/paper/endpoints.pdf}
+{Archived version}.
+
+\bibitem{Energy}
+N.~Abdul-Hadi, \emph{Balancing roots and certifying optimal splits in
+parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/paper/energy.pdf}
+{Archived version}.
+
+\bibitem{D}
+N.~Abdul-Hadi, \emph{Direct factorization costs in parallel quantum
+signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/paper/direct.pdf}
+{Archived version}.
+
+\bibitem{Q}
+N.~Abdul-Hadi, \emph{Quantitative bounds for direct polynomial
+factorization in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/63dd79dce1ae8645386202e8a32c1a692840fd06/problems/parallel-qsp/paper/quantitative.pdf}
+{Archived version}.
+
+\bibitem{B}
+P.~B.~Borwein, \emph{Exact inequalities for the norms of factors of
+polynomials}, Canad. J. Math. \textbf{46} (1994), 687--698.
+\doi{10.4153/CJM-1994-038-8}.
+
+\bibitem{Hoeffding}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random
+variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\doi{10.1080/01621459.1963.10500830}.
+
+\end{thebibliography}
+
+\end{document}

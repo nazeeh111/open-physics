@@ -80,3 +80,10 @@ example (a b : ℂ) :
 #print axioms PQSP.Contacts.flip
 #check PQSP.Contacts.round
 #print axioms PQSP.Contacts.round
+
+#check PQSP.RingPrice.all_bins
+#print axioms PQSP.RingPrice.all_bins
+#print axioms PQSP.RingPrice.one_bin
+#print axioms PQSP.RingPrice.free_count
+#print axioms PQSP.RingPrice.sorted
+#print axioms PQSP.RingPrice.combine

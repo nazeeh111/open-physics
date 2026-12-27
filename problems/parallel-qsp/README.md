@@ -8,7 +8,13 @@
 
 [Balancing roots](paper/energy.pdf) · [LaTeX](paper/energy.tex) · [arXiv package](paper/arxiv/energy.tar.gz) · [Exact quartic filters](quartic/)
 
-**The worst optimal cost is polynomial at every fixed thread count.** For two threads and arbitrary roots the upper bound is now $D(\log(10D))^C$ for an absolute constant $C$. The four-location family in the second paper forces $(3.68343057\ldots+o(1))\sqrt D$. The exact unrestricted exponent and boundedness of the ratio to $\sqrt D$ remain open. With $r=o(\sqrt{\log D/\log\log D})$ distinct locations the upper bound reduces to $D^{1/2+o(1)}$. This last estimate allows coalescing complex locations and arbitrary multiplicities.
+[Stability and concentration](paper/stability.pdf) · [LaTeX](paper/stability.tex) · [arXiv package](paper/arxiv/stability.tar.gz) · [60 filters and worked example](rings/)
+
+**One exact product always has polynomial cost for a fixed number of threads.** The open question is how fast that cost grows. For two threads, some inputs force about $3.68343\sqrt D$ even with the best split. The strongest general upper bound proved here is $D(\log(10D))^C$. We have not proved a constant times $\sqrt D$ for arbitrary roots.
+
+**If you can choose the approximation, the cost can be bounded independently of degree.** The [fifth paper](paper/stability.pdf) keeps the degree fixed and the polynomial nonnegative on the whole real line. For an allowed uniform change $\delta$, write $L=1+\log(1/\delta)$. Some inputs force at least $c\sqrt L$ even after this change. For every input and every fixed $\eta>0$ we can achieve cost at most $C_\eta L^{1+\eta}$. These are worst-case bounds over all degrees.
+
+**Why it matters.** The [worked example](rings/) compares two degree-16,386 filters. Their values differ by at most $2^{-83\,609}$ on the entire interval. Both estimate the same high power of a density matrix with bias below 0.000567. Their best direct splits give 75,549,672 and 73,780 trials under the same ideal confidence rule. That is a change of about a thousandfold in the guarantee. No hardware performance is inferred.
 
 Let $R$ be real of degree $2D$, nonnegative on the whole real line and of norm one on $[-1,1]$. Let $M=\lceil D/k\rceil$. We minimize the product of $k$ uniform norms subject to
 
@@ -29,6 +35,9 @@ Write $K_k(R)$ for this minimum and $\mathcal K_{D,k}$ for its supremum over inp
 - **Root heights and angular spacing.** Write $z_i=\cos(\phi_i+\mathrm i u_i)$ with $0\le\phi_i\le\pi$. There are absolute $\alpha,\kappa>0$ giving $K_2=O(D^{1-\kappa})$ if each root is real or satisfies $|u_i|\le D^{-1+\alpha}$ or $|u_i|\ge D^{-\alpha}$. If **all** heights are at most $D^{-1+\alpha}$ and the ordered angular gaps are at most $D^{-1/2+\alpha}$ then $K_2=O(D^{1/2-\kappa})$. For odd $D$ include the two endpoint gaps. For even $D$ only the gaps within successive pairs matter. The proof does not give useful numerical values of the exponents. For a subset with angular heights and consecutive gaps at most $g\ge1/D$, endpoints included, there is an $O((Dg)^2\log^2(2Dg))$ bound regardless of the other roots.
 - **Angular counts.** In the [fourth paper, Theorem 1.1](paper/energy.pdf), take $g=D^{-\beta+o(1)}$ with $0<\beta<1$. If every angular interval of length $g$ contains at least $cDg$ roots of height at most $g$, then $K_2\le D^{1-\beta+o(1)}$. The other roots are unrestricted. This gives the half exponent at $\beta=1/2$ under a lower count condition, with a possible subpower loss. Theorem 5.1 gives an estimate for irregular configurations via logarithmic energy and rounding.
 - **Exact filters.** Section 8 of the fourth paper solves the direct and both signed word optima at cap $m$ for every globally nonnegative even quartic in $T_m$. The [certificate reader](software/quartic_check.py) accepts a binary order without expanding the degree-$4m$ polynomial. These filters favor the signed method or tie it in the bounded-outcome amplitude.
+- **Peak regions.** In the fifth paper, Theorem 7.1 gives $K_2=O(\sqrt D)$ if a bounded number of reference points near the maximum have bounded penalty $\mathcal B(C_{2,m})$. The points can move together as the degree grows. The condition measures how quickly the response becomes small away from the references. For two separated regions, Theorem 6.1 gives the sharp power $\lfloor k^2/4\rfloor/k$ at fixed $k$.
+- **Precision.** Theorem 2.1 proves a sharp worst-case change of order $\min\{\log D,D\delta^{1/(2D)}\}$ in the log of the optimal two-thread cost for a uniform input error $\delta$. Controlling the optimum to a fixed factor by uniform accuracy alone takes $2D\log_2 D+O(D)$ bits in the worst case. This statement allows an adverse perturbation. In Theorems 8.1 and 9.1 the algorithm chooses the nearby polynomial.
+- **Very fine meshes.** Under the lower count hypothesis above, Theorem 9.1 gives $K_2\le C_{c,\eta}(Dg)^{1+\eta}$ for every fixed $\eta>0$ uniformly over $1/D\le g\le1$. The exponent now applies even if $Dg$ grows more slowly than any power of $D$.
 - **Optimization.** Deciding whether $K_2=1$ is NP-hard on normalized rational input. At fixed width there is a quasipolynomial approximation scheme for general inputs and a fully polynomial one for the endpoint family. With $q$ distinct types, dense rational input of bit length $b$ admits exact optimization in $2^{2^{O(q)}} b^{O(1)}$ bit operations, using the integer cone theorem cited in Section 8.4. The implementation uses an elementary dynamic program for rational quadratic types.
 - **Binary multiplicities.** Given a fixed number of distinct rational quadratics and their binary multiplicities, Theorem 10.1 of the third paper proves polynomial bit time for an exact minimizer, including a binary thread count. The proof uses convex integer cone optimization and lower bounds for linear forms in logarithms. A [separate two-thread implementation](countcuts/) finds and verifies a minimizing allocation on every one of 13 tests. Its search tree can grow exponentially.
 - **Basis comparison.** At fixed $k$, the largest ratio of the optimal signed Chebyshev product shot proxy to the direct shot proxy on even inputs is $\Theta_k(D)$, even allowing higher-degree cancellation. Other inputs favor the signed method by a polynomial factor. Neither bound compares all quantum algorithms.
@@ -74,6 +83,7 @@ Theorem 9.2 of the first paper gives a growing-width separation even for a large
 | [Half-product certificates](joins/search.csv) | Coverage and exact-winner flags for the paired evaluation algorithm, with a separately implemented checker |
 | [Mixed costs](joins/coupled.csv) · [Resource comparisons](joins/resources.csv) · [Circuit checks](joins/gates.csv) | Eighteen further filters and 108 optimization certificates. Direct beats optimized words in the trial bound on 15 filters, and the mixed dictionary on three. All 18 favor the mixed dictionary for the weighted proxy. |
 | [Count proofs](countcuts/proofs.csv) · [Band-pass examples](countcuts/bands.csv) | Thirteen exact minimizing allocations, six controls with the prior dynamic program and six independent checks of the closed formula. The largest degree is $6(10^{18}+1)$, encoded by three multiplicities. |
+| [Response perturbations](rings/) · [60 certified rows](rings/certified.csv) | Two to eight threads. Exact minimizing splits, uniform change, trace bias, trial and query bounds, 18 expanded direct checks and 36 signed optimization certificates. |
 | [Quartic filters](quartic/) · [certified comparisons](quartic/certified.csv) | Thirteen symbolic solutions with exact direct factors, continuous norms, optimal signed expansions, trial and query comparisons. Nine have additional power-basis and dictionary checks. |
 | [Software guide](software/README.md) · [audit](AUDIT.md) | Reproduction commands, resumption, assumptions, checks against altered data and limitations |
 | [Formal statements](lean/README.md) | The two independent upper bounds, lower bounds, and selected ingredients of the comparisons verified by Lean |
@@ -92,6 +102,8 @@ python3 -BOu profile_batch.py
 python3 -BOu countcuts_batch.py
 python3 -BOu passband_check.py
 python3 -BOu quartic_batch.py ../quartic
+python3 -BOu ring_batch.py ../rings --regenerate
+python3 -BO ../checks/rings/replay.py
 python3 -BOu entropy_batch.py
 python3 -BO mixed.py
 python3 -BO tables.py
@@ -119,4 +131,4 @@ All shot counts are sufficient theoretical bounds. Approximation and implementat
 
 ## Contributions and status
 
-Nazeeh Abdul-Hadi set the research objective, comparison priorities and publication requirements. OpenAI Codex developed mathematical arguments, implementations, formal proofs, experiments and manuscript drafts with fresh-context AI reviews. The repository records these as preprint results pending external review. All four TeX packages are prepared for submission. No arXiv submission is implied.
+Nazeeh Abdul-Hadi set the research objective, comparison priorities and publication requirements. OpenAI Codex developed mathematical arguments, implementations, formal proofs, experiments and manuscript drafts with fresh-context AI reviews. The repository records these as preprint results pending external review. All five TeX packages are prepared for submission. No arXiv submission is implied.
