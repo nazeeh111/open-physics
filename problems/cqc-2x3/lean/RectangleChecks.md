@@ -10,14 +10,16 @@ The [record reader](certificates/read_tiles.py) compares the generated data with
 
 The [application](certificates/CQC/AffineProved.lean) uses this result to remove the corner checks from the hypotheses. Its remaining premise is [defined explicitly](CQC/CornerResidual.lean) and includes the other moment, cost, matrix and disk conditions. The [report](certificates/rectangle-affine-axioms.txt) lists the axiom dependencies of the assembled theorems. The generated finite tests use `decide +kernel`. Digests establish reproducibility and play no role in the proofs.
 
+**Nonlinear moments.** Lean proves the six control inequalities for each of the two edges and each sign of the [forward unrestricted trial](Fifth.md). There are 481 rectangles, so this adds $481 \cdot 2 \cdot 6 \cdot 2 = 11{,}544$ five-dimensional tests. Together with the affine checks it accounts for all 33,504 signed moment matrices. [MomentsProved](certificates/CQC/MomentsProved.lean) supplies the moment premise on every visit. The [remaining predicate](CQC/FifthRest.lean) still requires the cost, matrix and disk inequalities. See the [source manifest](certificates/fifth-source.sha256) and [cumulative axiom report](certificates/rectangle-fifth-axioms.txt).
+
 ## Reproduction
 
 Use the pinned Lean project. Run from its root, with a new output directory on a filesystem that supports symlinks. The [record manifest](certificates/tile-source.sha256) and [affine manifest](certificates/affine-source.sha256) specify the expected files in compilation order.
 
 ```sh
-lake build CQC.TileLeaves CQC.CornerResidual
+lake build CQC.TileLeaves CQC.CornerResidual CQC.FifthRest
 tmp=$(mktemp -d)
 lake env python3 -IB certificates/rectangle_replay.py "$tmp/checked"
 ```
 
-The affine stage compiles 56 modules including the record stage. It reads the archived inputs, generates the Lean definitions, checks source digests, compiles the files, and matches the names and dependency lists printed by Lean. The log for each module and the aggregate `reports.txt` are retained in the chosen directory. To inspect the generated files without running Lean, use `--generate-only` with a separate directory. This option performs no proof checking.
+The nonlinear stage compiles 69 modules including the record stage. It reads the archived inputs, generates the Lean definitions, checks source digests, compiles the files, and matches the names and dependency lists printed by Lean. The log for each module and the aggregate `reports.txt` are retained in the chosen directory. To inspect the generated files without running Lean, use `--generate-only` with a separate directory. This option performs no proof checking. Select an earlier stage with `--through affine`.

@@ -12,12 +12,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import affine_tiles
 import cap_replay
+import fifth_tiles
 import record_replay
 from record_replay import require
 
 
 STAGES = (
     ("affine", 27, "AffineProved"),
+    ("fifth", 12, "MomentsProved"),
 )
 
 
@@ -34,7 +36,10 @@ def generate(dest, through, folder=record_replay.TILES):
 
     append("RecordedProved")
     for stage, size, conclusion in STAGES:
-        names = affine_tiles.generate(src, src)
+        if stage == "fifth":
+            names = fifth_tiles.generate(src, src)
+        else:
+            names = affine_tiles.generate(src, src, costs=stage == "cost", frame=stage == "frame")
         require(len(names) == size, "generated module count for " + stage)
         manifest = record_replay.check_hashes(src, stage, [name + ".lean" for name in names])
         require(manifest == names, "dependency order for " + stage)
