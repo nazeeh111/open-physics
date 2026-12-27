@@ -1,0 +1,177 @@
+\section{Counting outcomes}\label{sec:arrays}
+
+We now prove the support assertion. Measure $x$ in a product of
+local bases. Rotate these bases to the computational basis and
+write $S=\{s:x_s\ne0\}$ and $\mu_s=|x_s|^2$, taking $\|x\|=1$.
+By the earlier support bound, it suffices to exclude
+$|S|=16,17,18$. We start with sixteen and seventeen.
+Think of the elements of $S$ as the rows of a binary array with
+seven columns. Each row has its own positive probability. The
+relation with orthogonal arrays~\cite{arrays} is useful even
+though the weights need not be equal.
+
+Every two columns give each pair of bits with probability $1/4$.
+Each of these four cells contains at least three rows, since a row
+has probability strictly below $1/8$. In fact we may ignore any
+one column and still have this strict bound on a specified outcome
+of the other six. Given that outcome, the two amplitudes on the
+last site form a vector $(a,b)$. If it is nonzero, measuring the
+last site along its normalized direction produces an outcome of
+probability $|a|^2+|b|^2$. Apply~\cite{probability} in that basis.
+
+\begin{lemma}\label{lem:edge}
+Suppose two rows differ in only one bit. Ignore this bit and
+measure distance from their common six-bit string. If every other
+row has distance three or four, the array cannot occur.
+\end{lemma}
+\begin{proof}
+Let $D$ be the random distance. The six indicators of disagreement
+are unbiased and pairwise independent. Thus $\E D=3$ and
+$\E[D(D-1)]=6\cdot5/4=15/2$. It follows that
+\[
+    \E[(D-3)(D-4)]=15/2-6\cdot3+12=3/2 .
+\]
+Only the selected pair contributes. The value there is 12, so
+its probability is $1/8$, contrary to the six-bit bound.
+\end{proof}
+
+\subsection{Discarding impossible arrays}
+At depth $k$, group the strings by their first $k$ bits. For
+each distinct prefix $u$ let $m_u$ be the total probability of
+that group. Then $m_u>0$ and
+\begin{equation}\label{eq:weights}
+       \sum_u \sg{h\cdot u}m_u=0
+       \quad\text{for}\quad 1\le\wt(h)\le 2 .
+\end{equation}
+Indeed these are the expectations of the one- and two-bit signs.
+If the span of these rows contains a nonzero vector with all
+entries nonnegative, its dot product with any positive mass
+vector is strictly positive. This rules out a solution. When the kernel is a
+line, normalizing by the sum gives the only possible masses.
+At depth at least six each must be below $1/8$.
+At any depth a group of $r$ rows has mass below $r/8$.
+
+Two further tests come from off-diagonal entries of the reduced
+states. At a fixed site, an edge is a pair of strings with the same
+other six bits $v$. The products $\bar x_{0v} x_{1v}$ on these
+edges sum to zero, and so do their sums weighted by any one of
+the six remaining signs. The notation puts the chosen bit first.
+There must be either zero or at least four edges in this direction.
+In fact any three or fewer distinct vertices of the six-cube are
+affinely independent, since no line through two vertices contains
+a third. The equations on the products therefore have full column
+rank for one, two or three edges. For a pair of sites each
+transition $00\leftrightarrow11$ or $01\leftrightarrow10$ gives
+a sum
+\begin{equation}\label{eq:transition}
+          \sum_{v}\bar x_{\alpha v}x_{\beta v}=0
+\end{equation}
+over the other five bits. Exactly one nonzero term is impossible.
+
+\subsection{Coverage under relabelings}
+The permitted operations on the array are reordering rows, permuting
+sites and exchanging the outcomes at a site. The latter two are
+physical unitaries preserving all the hypotheses, applied to the
+whole code. None needs to preserve the particular code being tested.
+
+Complement columns so the number of ones is at most
+$\lfloor |S|/2\rfloor$ and sort them by this count. Each count
+is at least six by the cell condition. Starting with one empty
+prefix of multiplicity $|S|$, split each prefix of multiplicity
+$r$ into two children with multiplicities $r-j,j$, for all
+$0\le j\le r$. This enumerates every array up to row order.
+Keep splits that can still reach the chosen column count and three
+rows per two-column cell. For example, in an old bit class of size
+$s$ with $a$ new ones already assigned and $u$ rows left to
+process, we must have $s-a\ge3$ and $a+u\ge3$.
+
+The first calculation extends the search in~\cite{support}. It
+compares the histograms of prefixes of lengths $1,\ldots,k$,
+concatenated in that order, counting each prefix in increasing
+integer order with the first bit least significant. Among equivalent
+full arrays with ordered column counts choose one with greatest
+lexicographic list. A swap of the last available column with an
+equal-count column, possibly followed by a complement of the moved
+column when balanced, cannot improve any initial list of this
+representative. Any such improvement persists on completion.
+This justifies discarding a prefix when the comparison improves.
+The program applies the sign tests from depth four. At size
+seventeen it also applies the one-dimensional six- and seven-bit
+bounds and the edge count at depth six. Here identical prefixes
+have multiplicity at most two and doubletons count the edges
+in the last direction.
+
+The independent search keeps rows with a common prefix in a
+consecutive interval. Put the new ones at the end of each
+interval. At each step among equal-weight columns choose a
+column minimizing the list of counts of ones in the current
+intervals, considered from first to last. Balanced columns can
+be read either way. A later column giving a strictly smaller list
+in those same intervals shows that the earlier choice was not
+minimal. The counts do not depend on later splits within the
+intervals. Every array admits this ordering by successive choices.
+Also a prefix of length $k$ can occur at most $2^{7-k}$ times.
+
+This search tests a further condition on triples. Any three-bit
+distribution with uniform pairs is constant on each parity class,
+since only its constant and triple sign can have nonzero Fourier
+coefficients. If the two probabilities per pattern are $\alpha$
+and $\beta$, then $\alpha+\beta=1/4$. If one pattern in a parity
+is absent, all four in it are absent. Also at least one parity
+has four patterns each represented by at least two rows. Otherwise
+both $\alpha$ and $\beta$ are strictly below $1/8$. These tests
+help the second search use a different set of intermediate arrays.
+
+\begin{table}[t]
+\centering
+\caption{Number of prefixes visited after adding a column and
+before the sign tests at the indicated depth. The last column
+counts complete arrays left after the tests.}\label{tab:visit}
+\small
+\begin{tabular}{lrrrrrr}
+\hline
+Search & Size & Four & Five & Six & Seven & Left\\
+\hline
+First &16&3\,166&149\,805&256\,815&123\,991&695\\
+First &17&10\,997&1\,004\,593&7\,334\,287&381\,018&1\\
+Second&16&1\,514&63\,114&100\,308&33\,516&4\,966\\
+Second&17&2\,882&229\,901&1\,515\,192&120\,187&2\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{The remaining arrays}
+Table~\ref{tab:visit} gives the exact counts. At size seventeen
+the first search leaves just the first of the following two sets.
+The second search leaves both. We write each string as an integer
+between 0 and 127.
+\[
+\begin{split}
+ &\{0,1,6,24,30,\mathbf{44},\mathbf{45},50,51,74,75,84,85,96,102,120,127\},\\
+ &\{0,1,7,\mathbf{28},\mathbf{29},42,43,49,54,73,78,82,83,100,101,120,126\}.
+\end{split}
+\]
+The bold entries in either row differ only in the last binary digit.
+Deleting that digit gives exactly the distances of
+Lemma~\ref{lem:edge} from the common string. This rules out
+seventeen outcomes.
+
+At size sixteen the first calculation translates a row to zero
+by bit flips and sends a closest pair through that row to the
+least possible nonzero difference by a permutation. It minimizes
+the sorted image over all ordered closest pairs and all such
+permutations. An isometry giving the least list must send a
+closest pair to $0,2^\delta-1$ where $\delta$ is the minimum
+distance. Indeed this is the smallest possible second entry once
+zero is first, and that entry is attainable. The resulting 31
+lists, in increasing order and numbered $0,\ldots,30$, are the
+sets in \texttt{cases.json}. The second program explicitly maps
+all 4,966 of its arrays to these representatives by finding
+the image of zero under the inverse map and matching the columns
+one at a time. It checks the full sorted lists at the end.
+
+For lists 0 through 6 use the pair $0,1$ in
+Lemma~\ref{lem:edge}. List 30 has minimum distance three and is
+excluded by~\cite{separation}. The remaining lists have no
+one-bit edges. They require us to consider the phases of the
+amplitudes.

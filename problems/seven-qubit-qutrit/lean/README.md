@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 411 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 461 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,17 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Measurement support and stabilizer nullity
+
+Seven modules check 50 declarations for the [paper](../sparse/sparse.pdf).
+
+* [SparseSupport](Q733/SparseSupport.lean) checks the conditional two-amplitude rotation, parity probabilities of triples and the size of a fibre of a surjective additive map. [SparseEdge](Q733/SparseEdge.lean) derives the forced mass of one eighth from the six-bit distance moments.
+* [SparseAngles](Q733/SparseAngles.lean) proves the four-phase pairing, sector equation and fourth-power reduction. [SparseUnequal](Q733/SparseUnequal.lean) treats two distinct lengths, a repeated term, the binomial after squaring and the strict inequality between two magnitudes.
+* [SparseMinors](Q733/SparseMinors.lean) proves the rank and determinant identities, the last two-minor implication and the Plücker relation. [SparseCubic](Q733/SparseCubic.lean) proves the local tensor signs, their product and the pair incidence equations given the vertex representation.
+* [SparseSpin](Q733/SparseSpin.lean) checks the product factorization of a two-qubit vector, nonzero local factors, and the phase and rotation identities.
+
+The complete theorems are not formalized. The graph reduction, construction of the charts, exhaustive search, evaluation of each branch and the transport of all physical errors use the manuscript and [independent exact checks](../sparse/checks/README.md).
 
 ## Product probabilities
 

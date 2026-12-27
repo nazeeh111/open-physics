@@ -1,0 +1,81 @@
+\section{Reproducing the finite proof}\label{sec:verify}
+
+The source archive contains the manuscript, two verification
+implementations of each proof and four small data files. The programs
+use the Python standard library and C++17 with signed 128-bit
+integer arithmetic. In the extracted archive run the following
+commands from \texttt{anc/checks}.
+\begin{verbatim}
+python3 -IB run.py
+python3 -IB verify.py
+python3 -IB eighteen.py
+python3 -IB ../audit/extra.py
+python3 -IB equator.py
+python3 -IB ../audit/exterior.py
+python3 -IB damage.py
+\end{verbatim}
+The accompanying guide gives the input conventions and the
+commands for checking a single part. None of the tests uses
+floating-point arithmetic, a tolerance for accepting a code or a
+numerical optimizer.
+
+\subsection{What the programs check}
+The first pair of commands covers Sections~\ref{sec:arrays}--%
+\ref{sec:kernels}. Both read \texttt{cases.json} as a proposed
+list of supports and phase charts. Each proves coverage.
+The first program constructs the branches. The second uses
+\texttt{guide.json} to locate choices of pivots and splits.
+The guide contains no matrices of the equations to be proved.
+For instance, to remove a free row the second program independently
+generates scalar conditions for its being nonzero, then verifies
+that every possibility has already been excluded. When a split
+leaves a quotient equation, the program checks it by multiplication.
+It reconstructs the linear relations by summing signed Pauli
+shifts and obtains the cubic equations by contraction of basis
+tensors. Both programs check the 107 further tests, including the
+four substitutions in~\eqref{eq:sector}.
+
+The next two commands check Section~\ref{sec:eighteen}.
+They read \texttt{eighteen.json} and check the seven supports and
+22 phase charts. The second also reads \texttt{steps.json} and
+checks the signed relations before using any proposed pivot.
+
+The following two commands cover Sections~\ref{sec:checks}--%
+\ref{sec:equators}. They regenerate the four-column determinants,
+search all the planes, check the equivalence maps, and repeat the
+rank tests on the six families. The second builds the actual 128
+basis vectors using Gaussian integers up to normalization.
+For each family it checks the identity and all 210 error actions
+on this basis, the bilinear spin form and the identification of
+the quadratic form with the determinant. Its reconstruction of
+the final equations uses a different choice of Pauli partners and
+row elimination. The last command tests rejection of damaged
+inputs and compares~\eqref{eq:minority} with direct physical Pauli
+sums on additional vectors.
+
+\subsection{Arithmetic and logical scope}
+The verification needs only valid consequences of the equations.
+Limits on row lengths or the size of coefficients can stop an
+elimination or discard an equation. Such an event cannot by itself
+rule out a solution. In particular a missing pivot is never taken
+as evidence of full rank. The sign eliminations use exact
+divisions, or in a preliminary test, a rank bound over a finite field.
+A nonzero maximal minor modulo two or three is nonzero over
+the rationals. The large minor tests clear
+denominators and use signed integer arithmetic with overflow
+trapping and range checks. Every successful test ends with a
+specified contradiction from the retained equations.
+
+The conclusions concern a possible code with all the low-weight
+expectations zero. They exclude neither a pure code in which
+all words obey the two restrictions nor a code with nonzero
+low-weight means. There is no reduction of the general existence
+question to the supports or the check spaces tested here.
+
+\section*{Acknowledgments}
+We thank the maintainers of the problem lists~\cite{zoo,commons}.
+Qian~\cite{qian} and Zhang and Cui~\cite{zc} studied checks shared
+by all codewords. The earlier results used here are identified
+in Section~1. OpenAI Codex assisted with the mathematics, search,
+verification programs, Lean formalization of selected arguments
+and preparation of the manuscript.

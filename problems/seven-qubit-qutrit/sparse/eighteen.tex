@@ -1,0 +1,148 @@
+\section{Eighteen outcomes}\label{sec:eighteen}
+
+There is one more support size to exclude. It illustrates why
+equal-length cancellation alone would give an incomplete search.
+Some transitions have four terms in two pairs of unequal lengths.
+Others have five terms. We retain the full equation in such a case,
+while using necessary consequences to reduce the phases.
+
+\subsection{A second count of the supports}
+The interval search of Section~\ref{sec:arrays} gives 50 arrays
+at size eighteen, covered by the seven lists in Table~\ref{tab:more}.
+It uses a stronger test for~\eqref{eq:weights}. Write the prefix
+masses as linear forms in the free coordinates of a nullspace
+basis chosen by elimination. The free coordinates are themselves
+masses and hence positive. With $s$ the sum of all masses before
+normalization, necessary inequalities include
+\[
+     m_i>0,\qquad r_i s-8m_i>0 .
+\]
+Here $r_i$ is the multiplicity through depth five and is one
+thereafter. For adjacent full strings one may also use
+$s-8(m_i+m_j)>0$. Reject a form with no positive coefficient.
+With two free coordinates, divide each inequality by the first
+coordinate and intersect the resulting open intervals for the
+positive ratio. An empty intersection excludes the prefix.
+Skipping an optional comparison only retains more candidates.
+
+The implementation in \texttt{arrays18.cpp} makes a separate
+enumeration. Its canonical comparison tries all permutations of
+equal-weight columns and all complements of balanced columns
+at each tested depth. Describe each column by its weight followed
+by the counts of its ones in the lexicographically ordered cells
+of the preceding columns. Keep a lexicographically least sequence
+of descriptions. If a relabeling improves this sequence on a
+prefix, it improves the full description too, which proves coverage.
+
+There is a useful quick rank test in this enumeration. For a
+prefix of length $k\ge4$ write $b_i$ for the row of values of
+bit $i$ on the distinct prefixes, numbered from zero, using
+pointwise multiplication. The rational span of the sign rows
+in~\eqref{eq:weights} contains the integral rows
+\begin{equation}\label{eq:binary}
+ 1-2b_0,\quad b_i-b_0,\quad 2b_0b_1-b_0,\quad
+ b_ib_j-b_0b_1\quad(i<j).
+\end{equation}
+For example, half the difference between $1-2b_0$ and
+$(1-2b_i)(1-2b_j)$ is $b_i+b_j-2b_ib_j-b_0$.
+Subtracting this from $(b_i-b_0)+(b_j-b_0)$ gives
+$2b_ib_j-b_0$, and subtraction and division by two give the
+last rows. Modulo two the span in~\eqref{eq:binary} contains
+$1$, all $b_i$, and the pair differences. If these have full
+column rank, so do the original rational rows. For other prefixes
+the search uses integer row operations and mass tests. Both
+programs check actual permutations and bit flips to the lists.
+
+\begin{table}[t]
+\centering
+\caption{The size-eighteen calculation. Multiplicities are counts
+from the interval search. The last two columns give the number
+of charts excluded using only transitions and the number requiring
+the two companion columns.}\label{tab:more}
+\begin{tabular}{rrrrrr}
+\hline
+List & Multiplicity & Choices & Charts & Transitions & Companions\\
+\hline
+0 &12&8&4&4&0\\
+1 & 2&1&0&0&0\\
+2 & 6&4&3&0&3\\
+3 &12&4&3&0&3\\
+4 & 6&16&6&6&0\\
+5 & 6&16&6&3&3\\
+6 & 6&1&0&0&0\\
+\hline
+Total &50&50&22&13&9\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Two lengths in a transition}
+These seven lists, numbered separately from the sixteen-point
+lists, have no one-bit edge. For each four-term transition,
+the squared-magnitude test groups the four terms into two pairs
+of equal lengths within each pair.
+
+\begin{lemma}\label{lem:unequal}
+Let $a,b,c,d$ be unit complex numbers and $r,s>0$. If
+$r(a+b)+s(c+d)=0$, then either $a+b=c+d=0$ or $ab=cd$.
+\end{lemma}
+\begin{proof}
+Put $U=r(a+b)$ and $V=s(c+d)$. Since $a,b$ have modulus one,
+$U=ab\bar U$. Similarly $V=cd\bar V$. If $U\ne0$ then $U=-V$
+implies $ab=cd$. Otherwise both sums vanish.
+\end{proof}
+
+Thus we have two alternatives even when the lengths are unknown.
+The second gives a homogeneous angular relation modulo two.
+Use both alternatives, the two-term rules as before, and initially
+no restrictions from the five-term sums. The 50 choices in
+Table~\ref{tab:more} count these combinations of alternatives.
+They give the 22 charts in \texttt{eighteen.json}, checked by
+the two methods of Section~\ref{sec:phases} with 18 coordinates.
+No permutation of a chart is needed here. On lists 1 and 6 the
+two-term relations alone are inconsistent.
+
+\subsection{Thirteen exclusions and nine linear systems}
+On list 0 the magnitudes, in order of their first appearances,
+are $1,u_1,u_2,u_3,u_4$ after scaling. The sign equations give
+$u_4^2=1+u_2^2$. In each chart the transition on mask 3
+from $00$ to $11$ has sum $2u_1(1\pm u_4)$, which cannot vanish.
+On lists 2 through 5 the squared magnitudes are proportional
+to 1 and 2. Scale the amplitudes to lengths 1 and $\sqrt{2}$.
+The remaining transition sums are then Laurent polynomials
+in the phases over $\mathbb Q(\sqrt2)$.
+
+For each of the six charts of list 4 a transition on mask 96
+has only one term after collection. In three charts of list 5,
+translate the equations by monomials to compare like terms.
+Their rational span contains a single monomial, counting $\sqrt2$
+as an optional factor in a term. For example on chart $(0,1)$
+of list 5 the four equations after such translations take the form
+\[
+ \begin{aligned}
+  X+Y+U+V&=0, &\qquad X-Y+W-Z&=0,\\
+  X-Y-W+Z&=0, & -X-Y+U+V&=0 .
+ \end{aligned}
+\]
+Here $X,Y,U,V,W,Z$ are nonzero monomials including the length
+factors. The first and last give $X+Y=0$, and the other two give
+$X-Y=0$. This is impossible.
+
+For the other nine charts the following two observations supply
+any extra relations needed before solving~\eqref{eq:cross}.
+For unit $a,b,c$, the equality $a+2b+c=0$ gives $a=c=-b$.
+Also if $a,c,w$ are unit, $ac=w^2$ and
+\[
+                     2w\pm\sqrt2(a+c)=0 ,
+\]
+then squaring gives $a^2+c^2=0$ and hence $(a/w)^4=-1$.
+One program uses the implication
+$P+\sqrt2 Q=0\Rightarrow P^2-2Q^2=0$ before comparing the
+two terms of the resulting binomial. The other checks the phase
+relations by the two observations directly.
+
+Now apply the linear elimination and branching rules of
+Section~\ref{sec:kernels}. Each of the nine cases fails a rank,
+support, cell or parity test. None requires a further cubic test.
+This excludes eighteen outcomes, proving the first assertion of
+Theorem~\ref{thm:main}.

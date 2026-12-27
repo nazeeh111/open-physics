@@ -66,3 +66,10 @@ import Q733.ShellOverlap
 import Q733.ShellSpectrum
 import Q733.ShellMoment
 import Q733.ShellMargins
+import Q733.SparseSupport
+import Q733.SparseEdge
+import Q733.SparseAngles
+import Q733.SparseMinors
+import Q733.SparseCubic
+import Q733.SparseSpin
+import Q733.SparseUnequal

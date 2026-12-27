@@ -922,3 +922,125 @@ example (d d' : ℝ) (tr : 254/1000 < d+d') (cap : d' < 251/1000) :
     3/1000 < d := Q733.ShellMargins.five d d' tr cap
 
 end ProductAcceptance
+
+#check Q733.SparseSupport.rotate
+#print axioms Q733.SparseSupport.rotate
+#check Q733.SparseSupport.strict_edge
+#print axioms Q733.SparseSupport.strict_edge
+#check Q733.SparseSupport.triple_masses
+#print axioms Q733.SparseSupport.triple_masses
+#check Q733.SparseSupport.singleton_parities
+#print axioms Q733.SparseSupport.singleton_parities
+#check Q733.SparseSupport.diagonal_edge
+#print axioms Q733.SparseSupport.diagonal_edge
+#check Q733.SparseSupport.parity_fibre
+#print axioms Q733.SparseSupport.parity_fibre
+#check Q733.SparseSupport.at_most_sixteen
+#print axioms Q733.SparseSupport.at_most_sixteen
+
+#check Q733.SparseEdge.point
+#print axioms Q733.SparseEdge.point
+#check Q733.SparseEdge.expected
+#print axioms Q733.SparseEdge.expected
+#check Q733.SparseEdge.only_edge
+#print axioms Q733.SparseEdge.only_edge
+#check Q733.SparseEdge.forced_mass
+#print axioms Q733.SparseEdge.forced_mass
+
+#check Q733.SparseAngles.unit_conj
+#print axioms Q733.SparseAngles.unit_conj
+#check Q733.SparseAngles.unit_ne_zero
+#print axioms Q733.SparseAngles.unit_ne_zero
+#check Q733.SparseAngles.paired
+#print axioms Q733.SparseAngles.paired
+#check Q733.SparseAngles.two_signs
+#print axioms Q733.SparseAngles.two_signs
+#check Q733.SparseAngles.same_square
+#print axioms Q733.SparseAngles.same_square
+#check Q733.SparseAngles.unit_sum
+#print axioms Q733.SparseAngles.unit_sum
+#check Q733.SparseAngles.sector
+#print axioms Q733.SparseAngles.sector
+#check Q733.SparseAngles.fourth
+#print axioms Q733.SparseAngles.fourth
+
+#check Q733.SparseMinors.alternating
+#print axioms Q733.SparseMinors.alternating
+#check Q733.SparseMinors.plucker
+#print axioms Q733.SparseMinors.plucker
+#check Q733.SparseMinors.last_two
+#print axioms Q733.SparseMinors.last_two
+#check Q733.SparseMinors.nonzero_minor
+#print axioms Q733.SparseMinors.nonzero_minor
+#check Q733.SparseMinors.free_rows
+#print axioms Q733.SparseMinors.free_rows
+#check Q733.SparseMinors.physical_minors
+#print axioms Q733.SparseMinors.physical_minors
+#check Q733.SparseMinors.wedged_equation
+#print axioms Q733.SparseMinors.wedged_equation
+#check Q733.SparseMinors.test_single_term
+#print axioms Q733.SparseMinors.test_single_term
+#check Q733.SparseMinors.two_rows
+#print axioms Q733.SparseMinors.two_rows
+
+#check Q733.SparseCubic.local_identity
+#print axioms Q733.SparseCubic.local_identity
+#check Q733.SparseCubic.exchange
+#print axioms Q733.SparseCubic.exchange
+#check Q733.SparseCubic.product_identity
+#print axioms Q733.SparseCubic.product_identity
+#check Q733.SparseCubic.incident_sum
+#print axioms Q733.SparseCubic.incident_sum
+#check Q733.SparseCubic.all_pairs
+#print axioms Q733.SparseCubic.all_pairs
+#check Q733.SparseCubic.fit_triangle
+#print axioms Q733.SparseCubic.fit_triangle
+#check Q733.SparseCubic.common_factor
+#print axioms Q733.SparseCubic.common_factor
+
+#check Q733.SparseSpin.spin_product
+#print axioms Q733.SparseSpin.spin_product
+#check Q733.SparseSpin.product_spin
+#print axioms Q733.SparseSpin.product_spin
+#check Q733.SparseSpin.tensor
+#print axioms Q733.SparseSpin.tensor
+#check Q733.SparseSpin.three_factors
+#print axioms Q733.SparseSpin.three_factors
+#check Q733.SparseSpin.equator
+#print axioms Q733.SparseSpin.equator
+#check Q733.SparseSpin.local_factors
+#print axioms Q733.SparseSpin.local_factors
+#check Q733.SparseSpin.rotated
+#print axioms Q733.SparseSpin.rotated
+#check Q733.SparseSpin.make_zero
+#print axioms Q733.SparseSpin.make_zero
+
+section SparseAcceptance
+open Q733.SparseMinors
+
+example (a b c d : Row)
+    (ac : minor a c = 0) (ad : minor a d = 0)
+    (h : 2 * minor a b + (-1) * minor c d = 0) :
+    minor a b = 0 ∧ minor c d = 0 :=
+  last_two a b c d 2 (-1) (by norm_num) (by norm_num) ac ad h
+
+example (b c : ℂ) (hb : Complex.normSq b = 1) (hc : Complex.normSq c = 1)
+    (e : (c+b)^4=c*(c-b)^4) : c=1 ∧ b^2= -1 :=
+  Q733.SparseAngles.fourth b c hb hc e
+
+end SparseAcceptance
+
+#check Q733.SparseUnequal.direction
+#print axioms Q733.SparseUnequal.direction
+#check Q733.SparseUnequal.coincide
+#print axioms Q733.SparseUnequal.coincide
+#check Q733.SparseUnequal.two_pairs
+#print axioms Q733.SparseUnequal.two_pairs
+#check Q733.SparseUnequal.double_entry
+#print axioms Q733.SparseUnequal.double_entry
+#check Q733.SparseUnequal.conjugate_factor
+#print axioms Q733.SparseUnequal.conjugate_factor
+#check Q733.SparseUnequal.fourth_ratio
+#print axioms Q733.SparseUnequal.fourth_ratio
+#check Q733.SparseUnequal.relative_size
+#print axioms Q733.SparseUnequal.relative_size

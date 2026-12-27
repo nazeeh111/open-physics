@@ -46,6 +46,12 @@ The [spectral and symmetry paper](axes/axes.pdf) uses the earlier manuscript's [
 
 The [transversal group paper](orders/orders.pdf) uses the earlier [physical order bound](paper/gates.tex), [common-phase classification](paper/symmetry.tex), [support bound](paper/readout.tex) and [pure-code exclusion](axes/axes.pdf). The new argument excludes projective orders three and four when a product preserves the code as a set. Order six is excluded by squaring. The general theorem of [Eastin and Knill](https://arxiv.org/abs/0811.4262) precludes universality under its hypotheses. The order restriction here is specific to the seven-qubit qutrit.
 
+## Stabilizer checks on one state
+
+[Beverland, Campbell, Howard and Kliuchnikov](https://arxiv.org/abs/1904.01124) introduced stabilizer nullity as a resource measure. [Van den Nest, Dehaene and De Moor](https://arxiv.org/abs/quant-ph/0308151) describe local Clifford operations on graph states. [Hsu and Kuo](https://arxiv.org/abs/2608.25414) study magic witnesses for superpositions in codeword-stabilized codes.
+
+The [measurement support and nullity paper](sparse/sparse.pdf) asks about a single logical input of a hypothetical pure code, even after arbitrary local basis changes. Its five checks would fix only that state. The earlier [stabilizer qubit exclusion](paper/subspace.tex) covers arbitrary means and six checks. The new result also raises the support bound from 16 to 19 in the pure case. Neither conclusion requires a codeword-stabilized description.
+
 ## Product probabilities
 
 [Bravyi, Lee, Li and Yoshida](https://arxiv.org/abs/2405.01332) study the maximum product overlap of logical states as a measure of geometric entanglement. The [probability bound](probability/probability.pdf) here uses the particular length and dimension and does not assume stabilizer structure. The [earlier support paper](support/support.pdf) bounds occurrences of $1/8$ for an individual pure input. The new result excludes a neighborhood of $1/8$ in a pure code and proves a uniqueness statement under pair uniformity in just one measurement basis. The latter uses the [weight-three parity exclusion](paper/readout.tex) from the earlier paper. Spin reversal uses the [shadow transform of Rains](https://arxiv.org/abs/quant-ph/9611001).
