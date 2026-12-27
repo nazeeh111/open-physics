@@ -14,7 +14,7 @@ E+B^*(sI-M)^{-1}B\ \preceq\ sI.
 
 It must hold for every pair of finite private spaces and every choice of the four relevant mixed response unitaries. This is equivalent to the statement of the upper bound by a Schur complement. A strict violation at one set of gates would yield a strategy above the cubic score by taking a top eigenvector.
 
-The current [upper bound](paper/rounding.pdf) leaves less than $0.0000745821$ above the strategy. It combines a lower bound on the endpoint mass with the [signed slope estimate](paper/bellwords.pdf#page=11). The remaining obstruction is the full operator inequality above. [The product-input result](paper/product.pdf) and the vanishing criteria there exclude some arrays but leave general coupled responses.
+The current [upper bound](paper/increments.pdf) leaves less than $0.0000745804$ above the strategy. It combines the [mass estimate](paper/rounding.pdf), the [signed slope estimate](paper/bellwords.pdf#page=11) and a change of accepted inputs. The remaining obstruction is the full operator inequality above. [The product-input result](paper/product.pdf) and the vanishing criteria there exclude some arrays but leave general coupled responses.
 
 ## An exact obstruction
 
@@ -451,7 +451,7 @@ The gap for this earlier signed comparison was
 $$
 0.00007458209985164681 < U-\tau/16 < 0.00007458209985164682,
 $$
-with $U$ from the [signed comparison](checks/interval-signed.json). The [current interval](checks/interval-commuting.json) has gap strictly between $0.00007458209860789825$ and $0.00007458209860789826$. Proving the first matrix inequality in this file for all decoders would give $\omega_2=\tau/16$. A strategy exceeding the cubic value would instead require another upper comparison or a sequence reaching a proved bound.
+with $U$ from the [signed comparison](checks/interval-signed.json). The [current interval](checks/interval-increments.json) has gap strictly between $0.00007458039040625929$ and $0.00007458039040625930$. Proving the first matrix inequality in this file for all decoders would give $\omega_2=\tau/16$. A strategy exceeding the cubic value would instead require another upper comparison or a sequence reaching a proved bound.
 
 ## Testing two commutator conditions on spectral data
 
@@ -480,7 +480,7 @@ Its maximum is $d+\sqrt{(1+d)^2+3}>5.28>s$. For example $5.19<s<5.20$ gives $d>4
 
 ## Finite word length and the remaining gap
 
-The [rounding argument](paper/rounding.pdf) supplies an explicit sufficient length to reach any score strictly above the [new rational endpoint](checks/interval-commuting.json). It first completes two missing matrix algebras, then allows a controlled increase of their commutators at each variation. The bound on the sum of the step sizes uses the change in the inverse square root of the excess. A positive commutator tolerance is essential to this calculation. We have no way to turn the rounded model into a pair of spatially separated channels with comparable score. The length estimate measures the excess over $U$, which may be strictly above the commuting value.
+The [rounding argument](paper/rounding.pdf) supplies an explicit sufficient length to reach any score strictly above the [rounding endpoint](checks/interval-commuting.json). It first completes two missing matrix algebras, then allows a controlled increase of their commutators at each variation. The bound on the sum of the step sizes uses the change in the inverse square root of the excess. A positive commutator tolerance is essential to this calculation. We have no way to turn the rounded model into a pair of spatially separated channels with comparable score. The length estimate measures the excess over $U$, which may be strictly above the commuting value.
 
 ## Why more coefficient sizes do not suffice for the pairwise test
 
@@ -489,3 +489,9 @@ The [spectral approximation](paper/levels.pdf) retains the ranks as free variabl
 The relaxation in Section 5 keeps the Gram matrix of all address blocks of the spectral projections, their common identity, the within-family projection equations and the positive matrices for each ordered pair. The [two-level table](checks/levels/two-level-table.json) passes all 1,156 pair tests and the positivity test for the bordered matrix of order 513. At $s=3256/625$ its normalized residual is greater than $4\cdot 10^{-4}$ for magnitudes $1,1/3$. The same table gives a positive residual whenever the ratio is between $315/1000$ and $340/1000$, by the concave quadratic in Section 6.4. Every prescribed grid with $k\ge1157$ contains such a pair. This forces the relaxed value above $0.5756$, even though the unrestricted value is below $0.57488973830424$. It rules out sufficiency of the listed constraints. There is no physical counterexample here.
 
 We also tried eliminating one list of records after linearizing the endpoint term. The numerical test kept the Gram matrix of the address blocks of the other list acting on an eigenbasis, together with the eigenvalue-weighted basis vectors. Even with the disagreement term the solver reported an excess around $0.053$ in the comparison with $s=\tau-4$. Its feasibility residual was around $10^{-6}$. The exact two-level obstruction above concerns a separate relaxation and requires no numerical feasibility assumption.
+
+## Changes to the accepted inputs
+
+In the [new calculation](paper/increments.pdf#page=4), keeping only the change in the coefficient of the input norm corresponds to setting $T=0$. The input search gave a positive contribution in that case, but the remaining terms could also be used. The optimized change on a fixed span has a positive semidefinite constraint. We used the relaxation to select integer columns and [verified the result](certificate/increments/README.md) with the columns fixed. No optimality of the selected columns is needed. Changing the gates as well led to thousands of additional moments in a trial expansion. We found no corresponding proof at the cubic score.
+
+For the [equivalent two-matrix question](paper/twolabels.pdf#page=5), another trial diagonalized the orthogonal matrix and formed the Gram matrix of blocks of each symmetric matrix between its spectral projections, keeping the address indices. The numerical relaxation left negative directions even on some small grids of phases. Such a matrix of pairings need not come from two symmetric matrices with zero product. No counterexample or unrestricted strategy follows.

@@ -59,3 +59,4 @@ import Cloning.BellWords
 import Cloning.ReturnSlope
 import Cloning.Growth
 import Cloning.Levels
+import Cloning.Increments

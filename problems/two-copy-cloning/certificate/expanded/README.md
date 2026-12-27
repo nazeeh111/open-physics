@@ -1,6 +1,6 @@
 # Shifted Gram squares for two-copy quantum cloning
 
-For the current bound below $0.57488973830424$, apply the [rounding and growth calculation](../README.md#rounding-and-growth) to the transcripts from this directory. The [earlier signed estimate](../README.md#signed-estimate-below-the-trial-score) uses the same files. The following comparison retains the original trial score for reproducibility.
+For the bound below $0.57488973659604$, finish with the [accepted inputs](../increments/README.md). For the preceding bound below $0.57488973830424$, apply the [rounding and growth calculation](../README.md#rounding-and-growth) to the transcripts from this directory. The [earlier signed estimate](../README.md#signed-estimate-below-the-trial-score) uses the same files. The following comparison retains the original trial score for reproducibility.
 
 The comparison is strict for the supremum over all finite local dimensions.
 

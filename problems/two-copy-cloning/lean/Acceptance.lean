@@ -1333,3 +1333,39 @@ end LevelsAcceptance
 #print axioms Cloning.Levels.comparisons
 #print axioms Cloning.Levels.interval
 #print axioms Cloning.Levels.mesh
+
+/- Displacing accepted inputs and evaluating both signed tables. -/
+section IncrementAcceptance
+open Cloning.Increments Cloning.Projection
+
+example {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (u w z t : I → E) (p : ℝ) (hp : p ≤ trialValue)
+    (hq : 0 ≤ variation p u w (fun i => z i - t i)) :
+    saving beta trialValue u w z t ≤ variation beta u w z :=
+  lower beta u w z t hp hq
+
+example {p v η Q R C : ℝ} (hv : |v| ≤ 11/250) (hh : |η| ≤ slope) (hr : R ≤ Q)
+    (h : p+(p-trialValue)*v+(4*Q+C)/10^30 ≤ Cloning.Growth.cost)
+    (hF : payment ≤ residual R C v + (p-center)*η) :
+    p/4 < 57488973659604/10^14 := by
+  have ht := comparison hv hh hr h hF
+  linarith only [ht, rounded.2]
+
+end IncrementAcceptance
+
+#print axioms Cloning.Increments.changePrice
+#print axioms Cloning.Increments.displace
+#print axioms Cloning.Increments.lower
+#print axioms Cloning.Increments.keep
+#print axioms Cloning.Increments.priced
+#print axioms Cloning.Increments.amount
+#print axioms Cloning.Increments.signed
+#print axioms Cloning.Increments.constants
+#print axioms Cloning.Increments.slopeBound
+#print axioms Cloning.Increments.negative
+#print axioms Cloning.Increments.comparison
+#print axioms Cloning.Increments.exactValue
+#print axioms Cloning.Increments.rounded
+#print axioms Cloning.Increments.gain
+#print axioms Cloning.Increments.assembled
+#print axioms Cloning.Increments.range

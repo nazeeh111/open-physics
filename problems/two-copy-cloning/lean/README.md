@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 760 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 776 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -273,3 +273,9 @@ The [source comparison](../checks/moments_source.py) matches the paper and [JSON
 ## Distinct Schmidt coefficients
 
 [Levels](Cloning/Levels.lean) covers scalar parts of the [paper](../paper/levels.pdf). These include the logarithmic and variance comparisons, the effect of normalizing an ensemble, the loss implied by the path and singular value estimates, the grid threshold change, and the comparison from the 90 residual coefficients. The sign of the two-level quadratic on $[315,340]$ and the bound on the logarithmic mesh are proved in Lean. The constructions of the ensemble and the examples, the reduction from the original game, and the identification and positivity of the large matrices remain outside Lean. The [two integer programs](../checks/levels) check those matrices. The proof of the scalar threshold change alone gives no algorithm for computing $p_k$.
+
+## Varying the accepted inputs
+
+[Increments](Cloning/Increments.lean) verifies the change in the quadratic form for arbitrary finite families in a real inner product space. It retains the short square in the translated comparison. The theorem `assembled` combines the variation inequalities with two signed expansions, mass, overlap and slope hypotheses to obtain the [rational endpoint](../checks/interval-increments.json). The module checks the decimal bounds and improvement, including which way to divide by the uncertain slope. `range` treats scores below the mass estimate separately.
+
+The use of actual players, the limiting argument, and the proof that the integer expansions have the stated coefficients remain outside this module. The [two additional checkers](../certificate/increments/README.md) use the earlier table and verify the 642 coefficients. This leaves the unconditional Lean interval for finite channels at the top of this file unchanged.
