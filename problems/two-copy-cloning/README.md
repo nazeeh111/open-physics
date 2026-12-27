@@ -16,6 +16,8 @@ The [spectral approximation](paper/levels.pdf#page=6) gives $p_k\le\omega_2\le p
 
 ## Papers and results
 
+- **[A transition between two optimal strategies for weighted two-copy cloning](paper/supportweights.pdf)** determines the optimum for all positive paired weights under [Peng’s support condition](https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1#file-note14-md). In his four-projection formulation, each label support must be invariant under its own readout. The single-label and three-cycle scores meet at $s=(1+\sqrt{41})/2$. The paper gives a sharp coefficient for the off-diagonal mass at every disagreement weight from zero to $d$ on the three-cycle branch. This does not narrow the unrestricted interval. [LaTeX](paper/supportweights.tex) · [Source archive](paper/arxiv/supportweights.tar.gz) · [Exact tests](checks/supportweights.py) · [Obstruction](checks/omit_difference.py) · [Lean scope](lean/README.md#invariant-supports-and-weights)
+
 - **[Varying the accepted inputs in two-copy quantum cloning](paper/increments.pdf)** gives the displayed upper bound. Keep each local generator fixed and subtract the variation evaluated at a second accepted input. The terms with two generators cancel. Two programs check the remaining signed coefficients and recover the same rational upper bound. [LaTeX](paper/increments.tex) · [Source archive](paper/arxiv/increments.tar.gz) · [Reproduction](certificate/increments/README.md) · [Interval](checks/interval-increments.json) · [Lean scope](lean/README.md#varying-the-accepted-inputs)
 
 - **[Rounding finite word data with small commutators and an application to two-copy quantum cloning](paper/rounding.pdf)** proves the earlier upper bound $U_{\rm r}=0.57488973830423836614\ldots$. A level-$N$ two-party moment table has a finite projective realization through length $2k$ with cross-party commutators of norm at most $\pi/[4(N-1-k)]$ for $1\le k\le N-2$. For the separate Pauli word tests below, $\alpha_m\le U_{\rm r}+1/(4k^2)$ for $m\ge 2^{340k+160}$. In particular $\alpha_{2^{16480}}<0.575$. The construction does not give separated players. [LaTeX](paper/rounding.tex) · [Source archive](paper/arxiv/rounding.tar.gz) · [Reproduction](certificate/README.md#rounding-and-growth) · [Exact comparisons](checks/commutators.py) · [Interval](checks/interval-commuting.json) · [Examples](checks/rounding.py) · [Lean scope](lean/README.md#rounding-and-growth)
@@ -245,6 +247,9 @@ python3 -IB checks/address.py
 python3 -IB checks/supports.py
 python3 -IB checks/supports_cross.py
 python3 -IB checks/test_supports.py
+python3 -IB checks/supportweights.py
+python3 -IB checks/omit_difference.py
+python3 -IB checks/frame_price.py
 python3 -IB checks/spectral.py
 python3 -IB checks/purifications.py
 python3 -IB checks/directions.py
@@ -341,6 +346,8 @@ The [price check](checks/pinching.py) verifies the rational brackets and correct
 
 The [spectral checks](checks/spectral.py) use rational arithmetic to test the rotations, the invariant planes and discrete cosine orthogonality. A separate [four-column example](checks/purifications.py) shows why optimizing a purification separately for each overlap can give too high a value. See [the derivation](ROUTES.md#changing-one-purification).
 
+The [weight tests](checks/supportweights.py) require only Python 3.10 or later. They check 90 rational inputs, the mixed terms in all sixteen positions, equality on the plane, and the private transpose on a four-label example with incomplete supports. The [disagreement example](checks/omit_difference.py) checks both signs in the [failed extension](ROUTES.md#subtracting-the-full-readout-disagreement). The [frame test](checks/frame_price.py) checks a separate [obstruction to proofs using individual eigenvectors](ROUTES.md#replacing-a-spectral-basis-by-a-tight-frame).
+
 The [address comparison](paper/addresses.pdf) uses 94 rational matrix tests of total order 6,682. The first program does elimination with downward bounds. The second takes the opposite pivot order and checks every division exactly. For a fast independent test run `node checks/supports_factor.cjs` with Node.js 20 or later. It proves strict diagonal dominance of each residual after subtracting an integer factor times its transpose. The [tests](checks/test_supports.py) include rectangular records, cancellation across private coordinates and deliberate errors in the data.
 
 The [private measurement checks](checks/test_private.py) compare all 92 coefficient pairs with the printed tables and compare two constructions of the positive matrices entry by entry. The [constant-label example](checks/private_example.py) counts negative eigenvalues at the two rational endpoints. A separate [rotation](checks/rotation.py) rules out two estimates of the mixed overlap described in [the research notes](ROUTES.md).
@@ -359,7 +366,7 @@ The [channel test](checks/channels.py) compares every output entry on a mixed st
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles moments bellwords rounding levels increments` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles moments bellwords rounding levels increments supportweights` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 

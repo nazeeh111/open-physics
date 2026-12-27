@@ -495,3 +495,46 @@ We also tried eliminating one list of records after linearizing the endpoint ter
 In the [new calculation](paper/increments.pdf#page=4), keeping only the change in the coefficient of the input norm corresponds to setting $T=0$. The input search gave a positive contribution in that case, but the remaining terms could also be used. The optimized change on a fixed span has a positive semidefinite constraint. We used the relaxation to select integer columns and [verified the result](certificate/increments/README.md) with the columns fixed. No optimality of the selected columns is needed. Changing the gates as well led to thousands of additional moments in a trial expansion. We found no corresponding proof at the cubic score.
 
 For the [equivalent two-matrix question](paper/twolabels.pdf#page=5), another trial diagonalized the orthogonal matrix and formed the Gram matrix of blocks of each symmetric matrix between its spectral projections, keeping the address indices. The numerical relaxation left negative directions even on some small grids of phases. Such a matrix of pairings need not come from two symmetric matrices with zero product. No counterexample or unrestricted strategy follows.
+
+## Subtracting the full readout disagreement
+
+In [the weight comparison](paper/supportweights.pdf), setting $\sigma=d$ subtracts $d\|A-B\|^2$ from the cost. At $s=9/2$ the resulting bound is nonnegative under invariant supports, even without the private transpose term. Here is an exact obstruction to removing the invariance hypothesis from this stronger estimate.
+
+Use private dimension one, the standard $e$ basis, $f_0=(1,1,1,1)/2$ and $f_1=(1,1,-1,-1)/2$. Write $[v]$ for the projection onto a nonzero vector, dividing by its squared norm. Let $P$ project onto the space where the last two coordinates are equal. Take
+$$
+\begin{aligned}
+ U&=[(-5,1,0,0)],& V&=[(1,5,-1,-1)],\\
+ W&=[(7,14,-8,-8)],& Z&=[(128,-72,-7,-7)],\\
+ X_0&=3U,& X_1&=3(P-U)+11V,\\
+ Y_0&=5(P-W)-3Z,&Y_1&=14W.
+\end{aligned}
+$$
+All other records vanish. Both same-list products vanish, but $X_1 E_0 X_0\ne0$. With $d=(s-2)(s+1)/(2s)$ the [exact test](checks/omit_difference.py) gives $N=439$ and
+$$
+\begin{aligned}
+ sN-4r-2d(\|A\|^2+\|B\|^2)&=-2082449357/4412454228,\\
+ sN-4r-d\|A+B\|^2&=5745404689/1357678224.
+\end{aligned}
+$$
+The second expression retains the disagreement cost. This weighted example gives no violation of the original comparison.
+
+A separate search kept the Gram matrix of products of the four-label records and short words in the projections and address matrices. We included the private transpose. At the uniform parameter, expanding one set of 112 words to 160 left a negative numerical residual near $-0.050895$ after normalization by $N/2$. The moment data need not come from matrices obeying the product constraints. This search gave neither a strategy nor a certified improvement.
+
+## Replacing a spectral basis by a tight frame
+
+The [record comparison](paper/supportweights.pdf) requires orthogonality within each list. An attempted upper bound keeps the first list fixed and diagonalizes the second. Each eigenvector would be bounded separately by its quadratic form in a common price matrix. This fails even with equal readouts.
+
+Take $s=5197043/10^6$, $t=2/s$, $d=8/(s-1)$. This $s$ is strictly above $\tau-4$ by substitution in the cubic. Use the orthonormal directions $a,b,c,e$ and the paper's labels $e_\pm=(a\pm b)/\sqrt{2}$ and $f_\pm=(a\pm c)/\sqrt{2}$. All four signs between these labels are positive. In private dimension one take $X_+=[e_+]+t[c]$ and $X_-=[e_-]$. Write $X=X_++X_-$ and $A=\sqrt2\,a^\top$.
+
+A spectral direction $v$ of the second list has eigenvalue $y$ and label $f_z$, $z=\pm1$. Its term in the comparison, after expanding the two readouts, is
+$
+ L(v,y,z)=s y^2\|v\|^2-4y\,v^\top Xv
+ -d\big(y^2(f_z^\top v)^2+2(Av)y f_z^\top v\big).
+$
+For an orthonormal basis the total cost is $s(2+t^2)-2d+\sum L$. Thus a symmetric $G$ with $L(v,y,z)+v^\top Gv\ge0$ on all directions and $\operatorname{Tr}G\le s(2+t^2)-2d$ would suffice for these labels.
+
+Such a price would work on any weighted family with $\sum u vv^\top=I$. Put $q=197/200$, $p=7$, $w=(1-q^2)/(p^2-q^2)$. For each sign take $v=a+zhc$, $y=2/(1+h)$, with weights $(1-w)/2$ for $h=q$ and $w/2$ for $h=p$. Include $b,e$ with weight one, positive label and eigenvalues $t,0$. These directions satisfy the identity resolution and $y f_z^\top v=Av$ separately. Yet the [rational calculation](checks/frame_price.py) gives
+$
+ s(2+t^2)-2d+\sum u L(v,y,z)<-1/3000.
+$
+The same obstruction holds at $\tau-4$ by keeping all records and coefficients $y$ fixed and decreasing $s$ in the cost. Transferring a multiple of the squared readout difference does not affect this example. The directions overlap and give no admissible spectral basis.
