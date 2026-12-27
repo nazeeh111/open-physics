@@ -28,6 +28,9 @@ spectrum is assumed. The [white-noise argument](ClosedSmall.md) stays
 inside the closed square. The [cap argument](CapBoundary.md) also
 uses a rotation at the lower boundary.
 
+The [positive-support formulation](Support.md) spells out the Born-table and
+spectral sums in bits, including empty columns and zero eigenvalues.
+
 ## What the joint theorem assumes
 
 [SpecialRegions](certificates/CQC/SpecialRegions.lean) supplies the ten
