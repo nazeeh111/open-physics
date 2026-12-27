@@ -1,0 +1,739 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.25in,vmargin=1.18in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Parity agreement in two-copy quantum cloning}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\E}{\mathcal E}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{I}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\title{Parity agreement in two-copy quantum cloning}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Quantum cloning game, parallel repetition, parity, stability}
+\begin{document}
+\begin{abstract}
+Take the part of the state that passes a mixed question of the two-copy
+cloning game. Test whether the other mixed response predicts the
+parity of the referee's two bits on this part. If both such predictions
+are perfect, the largest uniform score is $\tau/16$, where $\tau$
+is the largest root of $x^3-14x^2+47x-26$. We prove a bound on
+the score excess linear in the probability of parity error. The
+measurements on a player may be incompatible. The proof splits the
+two mixed inputs on one player and estimates the interference between
+the parts. We also give a necessary range for the error of any
+improving strategy with commuting computational readouts. The
+unrestricted value remains open.
+\end{abstract}
+\maketitle
+
+\section{The parity test}
+
+Two referee qubits share an arbitrary state with Alice and Bob.
+Independently of this state, the referee samples two independent
+fair bits and sends both to both players. Each player applies a local channel depending on the
+whole question and returns two qubits, without communication.
+At each position, the referee tests for $(\ket{00}+\ket{11})/\sqrt2$
+between the referee qubit and Alice's output for bit zero or Bob's
+output for bit one. Both tests must pass. This is the two-copy game
+of Naig and Fenner~\cite{NF}, following~\cite{CES}. Local systems
+are finite with no bound on dimension.
+
+Call $00,11$ the endpoints. Number the mixed questions $01,10$
+by $m=0,1$, respectively. Purify the input, dilate the local
+channels to unitaries and write $P_f$ for the winning projection
+at question $f$ on the common input space, including the referee. We use one such
+realization throughout. For an input unit vector $\psi$, take
+$\psi_m=P_{f_m}\psi$ at mixed question $f_m$.
+On $\psi_m$ compare the two bits below.
+\begin{itemize}
+\item the exclusive or of the referee's two computational bits,
+\item the exclusive or of the tested outputs of the players
+at the \emph{other} mixed question $f_{1-m}$.
+\end{itemize}
+These two measurements use disjoint systems. The second one uses
+the other responses on the projected input. No second round of play
+is needed. Denote their disagreement projection by $B_m$. The
+unnormalized error on this question is $\norm{B_m \psi_m}^2$, also
+defined when $\psi_m=0$. This comparison depends on the realization
+and bases. A common basis change at each position is allowed, using
+conjugate bases across a Bell pair.
+
+\begin{theorem}\label{main}
+Let $\tau$ be the unique root in $(9,10)$ of
+\[
+           x^3-14x^2+47x-26=0,\qquad w_*=\tau/16 .
+\]
+For the uniform score $p_{\rm win}$ let
+\[
+       n=\sum_f\norm{P_f\psi}^2=4p_{\rm win},\qquad
+       d_0=\sum_m\norm{B_m \psi_m}^2 .
+\]
+Without any commutation assumption,
+\begin{equation}\label{physical}
+             4n(p_{\rm win}-w_*)\le 21000000\,d_0 .
+\end{equation}
+In particular the maximum with $d_0=0$ is
+$w_*=0.57481515620563\ldots$.
+\end{theorem}
+
+The constant in~\eqref{physical} is large. The assertion is
+linear in a probability even as the two successful mixed branches
+have arbitrarily different norms or arbitrarily small nonzero
+Schmidt coefficients. Section~\ref{weighted} gives a weighted
+version. Section~\ref{bits} shows that for commuting computational
+readouts a score above $w_*$ would require, on a top state of the same
+gates, a strictly positive conditional error below $0.91\%$.
+
+\paragraph{Prior work.}
+Naig and Fenner proved the uniform bounds
+$(5+\sqrt{17})/16\le\omega_2\le(11+\sqrt{65})/32$.
+Xiang~\cite{Xiang} and Patel~\cite{Patel} attained $w_*$. Peng
+credits skippyssk for the earlier three-cycle construction~\cite{Peng}.
+The unrestricted upper bound we use for comparison is
+$\omega_2<0.57488973659604$~\cite{Inc}.
+
+Peng~\cite{Peng} proved the uniform value with a common binary
+readout on one player's occupied spaces. Such a readout recovers
+the inserted bit in either mixed question. We use the weighted
+two-player estimate in~\cite{Cyclic}, based on Peng's description
+of the equality space and his estimate with readout errors. In our
+test the relation between the two bits on a player can change sign
+across a shared label. Section~\ref{example} gives an attaining
+example in which no pair of bases gives a common binary readout
+on either player. Compatibility of the original bits and additional
+conjugated bits gives other sufficient conditions
+\cite{ZC,Read}. Our parity test involves only the two mixed
+responses and the occupied vectors.
+
+\section{Rows of the mixed questions}\label{weighted}
+
+We use the following notation to distinguish the probability of a
+question from the norm of its accepted vector. For $0<t\le39/100$
+write
+\begin{equation}\label{weights}
+ \begin{gathered}
+ s=2/t,\qquad b=1/t,\qquad \gamma=(s-1-t)/4,\qquad e=1+4/\gamma,\\
+ p=\frac{4+s}{2(8+s+e)},\qquad q=\tfrac12-p,\qquad
+ w=\frac{(4+s)q}{4}=\frac{(4+e)p}{4}.
+ \end{gathered}
+\end{equation}
+Each endpoint has probability $p$ and each mixed question has
+probability $q$. Uniform sampling corresponds to $s=e=\tau-4$.
+Indeed $s^3-2s^2-17s+2=0$, with $5.197042<s<5.198$
+by substitution and monotonicity above $5$.
+
+Absorb the tested endpoint unitaries into the state. This is
+legitimate because the input state is free. For each question
+let $I_f$ insert the two normalized Bell pairs and undo the tested
+responses. A vector $h_f$ specifies all unused systems. Then
+$I_f I_f^*=P_f$. For question probabilities $\pi_f$ define
+\[
+      N=\sum_f\norm{h_f}^2/\pi_f>0,\qquad
+      W=\frac{\norm{\sum_f I_f h_f}^2}{N}.
+\]
+The largest such quotient is the largest score for fixed gates,
+by taking the two products of the block row $(\sqrt{\pi_f}I_f)_f$
+with its adjoint. For an actual state of positive score put
+$h_f=\pi_f I_f^*\psi$. Then $W\ge p_{\rm win}$ by
+Cauchy--Schwarz, and common rescaling preserves $W$.
+
+Use inner products with their real parts understood. For $m=0,1$
+order the two positions with Alice's tested position first. Write
+\[
+  2 I_{f_m}h_{f_m}=\sum_{i,v=0}^1 \ket{i,v}_{m} y^m_{iv},
+ \qquad
+  y^m_{iv}=(L_i^m\otimes R_v^m)h_{f_m}.
+\]
+Here $\ket{i,v}_0=\ket{i,v}$ and $\ket{i,v}_1=\ket{v,i}$.
+Each local pair $L_i^m$ or $R_v^m$ consists of isometries with
+orthogonal ranges summing to the whole local space. They insert
+a fixed tested bit and undo the response. The rows live in the
+original physical order unless indicated otherwise. Put
+\[
+  \Y=(y^m_{iv})_{m,i,v},\qquad M=\sum_m\norm{h_{f_m}}^2,\qquad
+  \norm{\Y}^2=4M,\qquad
+  (T\Y)^m_{iv}=y^{1-m}_{vi}.
+\]
+Define the contractions of each branch against endpoint addresses by
+\[
+ Z_A^m=\sum_{i,v} (\langle i,v|_m\otimes\id)y^m_{iv},\qquad
+ Z_B^m=\sum_{i,v} (\id\otimes\langle i,v|_m)y^m_{iv}.
+\]
+A bra here acts on the indicated player's physical qubits, leaving
+the private registers unchanged. Identify the remaining indices in
+the order of the two surviving bits, then Alice's and Bob's private
+registers. Write $Z_H=Z_H^0+Z_H^1$ for $H=A,B$, and
+\begin{equation}\label{excess}
+ \E(\Y)=\ip{\Y}{T\Y}-sM+\frac{\gamma}{4}
+                         \big(\norm{Z_A}^2+\norm{Z_B}^2\big).
+\end{equation}
+Then
+\begin{equation}\label{endpoints}
+                     4N(W-w)\le\E(\Y).
+\end{equation}
+In fact for endpoint inputs $u,v'$ in the same index order the
+left side is
+\[
+ \ip{\Y}{T\Y}-sM+2\ip u{Z_A}+2\ip{v'}{Z_B}
+             -e(\norm u^2+\norm{v'}^2)+2\ip u{v'} .
+\]
+This follows by expanding the four insertions. Their endpoint
+overlap is $(1/4)\ip u{v'}$. Bound the last inner product by
+half the sum of the two squares and maximize in $u,v'$,
+using $1/(e-1)=\gamma/4$.
+
+\subsection{The readout estimate used below}
+
+We state the facts from~\cite[Sections 4 and 5]{Cyclic} in these
+coordinates. Choose one binary projective measurement on each
+player, with projections $P_i^H$ for $i=0,1$. Its readout errors
+are
+\[
+ d_H=\sum_{m,i}\norm{(\id-P_i^H)y^m_{ii}}^2,\qquad
+ r=\sqrt{d_A}+\sqrt{d_B} .
+\]
+An operator on a single player acts by the identity on the other
+one. The opposite insertion is isometric, so using only $ii$
+counts each tested bit once.
+
+Temporarily place the tested bit first on \emph{each} player.
+Let $\KK_t$ be the linear subspace consisting of
+\begin{equation}\label{pattern}
+ k^m_{iv}=\sum_{j=0}^1\ket{i,j}_A\ket{v,j}_B\,g_j
+       +\ket{\bar i,i}_A\ket{\bar v,v}_B\,z^m_{iv},
+       \qquad z^m_{ii}=t g_{\bar i}.
+\end{equation}
+The bar complements a bit. The two private vectors $g_j$ in
+this formula are common to all rows and the four $z^m_{iv}$ for
+$i\ne v$ are free. Write $h=\operatorname{dist}(\Y,\KK_t)$. The estimate is
+\begin{equation}\label{old}
+ \E(\Y)\le -h^2/10400+24bhr+21br^2\qquad(1/5\le t\le39/100).
+\end{equation}
+For $0<t<1/5$ we use only the conclusion $\E(\Y)\le0$ at $r=0$.
+The statement with occupied supports follows also by replacing
+each mixed insertion by an isometry into the prescribed range
+that agrees on the occupied input, after padding. These results
+require legal insertions but place no restriction on the choice of
+the two free inputs.
+
+\section{Splitting one player's two inputs}\label{split}
+
+Let $A_m$ and $B'_m$ be Alice's and Bob's mixed tested bit
+observables, respectively, with eigenvalues $(-1)^i$ and $(-1)^v$
+on the ranges of the corresponding insertion maps. Write
+$H_m$ for either local pair, using the notation $H=A,B$. Define
+\begin{equation}\label{cos}
+       C_H=(H_0H_1+H_1H_0)/2 .
+\end{equation}
+This self-adjoint contraction commutes with both $H_m$ since
+$H_m^2=\id$. On the eigenspace of $H_m$ with eigenvalue $a$,
+the compression of $C_H$ equals $a$ times the compression of
+$H_{1-m}$. Consequently
+\begin{equation}\label{delta}
+ \Delta=\frac12\sum_{m,i,v}
+       \ip{y^m_{iv}}{(\id-C_A\otimes C_B)y^m_{iv}}
+      =4\sum_m\norm{B_m I_{f_m}h_{f_m}}^2 .
+\end{equation}
+Indeed the error projection in row $i,v$ is
+$(\id-(-1)^{i+v} A_{1-m}\otimes B'_{1-m})/2$.
+Compress each factor separately, then use the amplitude $1/2$
+of each inserted row. In particular $0\le\Delta\le4M$.
+
+\begin{theorem}\label{mainweight}
+For arbitrary responses and all the inputs above,
+\begin{align}
+ \Delta=0 &\ \Longrightarrow\ W\le w\qquad(0<t\le39/100),
+                                                          \label{zero}\\
+ \E(\Y)&\le \left(2600(28b+4+12\gamma)^2+21b+6\right)\Delta
+                   \qquad(1/5\le t\le39/100).             \label{estimate}
+\end{align}
+Equality in~\eqref{zero} is attainable. For uniform questions the
+coefficient in~\eqref{estimate} is below $21000000$.
+\end{theorem}
+
+Here is the idea of the proof. The two signs of $C_H$ indicate
+whether the two local readouts tend to agree or to be complements.
+A small $\Delta$ means that the players largely agree on this sign.
+We split the input of just one player by a measurement of the
+sign before the tested bits are inserted. Both pieces then have
+legal insertions. On one piece we reverse a bit to use the common
+readout estimate. The main issue is to control interference between
+the two pieces, since the sign is measured in a different space
+for each mixed question.
+
+\subsection{Choosing the split}
+Write $\sgn x=1$ for $x\ge0$ and $-1$ otherwise. Use the averaged
+pullbacks to the free input spaces
+\[
+ U_m=\frac12\sum_i(L_i^m)^*C_A L_i^m,\qquad
+ V_m=\frac12\sum_v(R_v^m)^*C_B R_v^m.
+\]
+They are self-adjoint contractions. For each $m$, split $h_{f_m}$
+using the two projections of $\sgn V_m$ on Bob's input. Alternatively
+use $\sgn U_m$ on Alice's input. We will use the same player for
+both questions. Write $\Y^\lambda$ for the resulting array for sign
+$\lambda\in\{1,-1\}$. In particular $\Y=\Y^++\Y^-$ and the two
+values of $M$ add to the original $M$. Define
+\[
+ E_H=\frac12\sum_{\lambda,m,i,v}
+ \ip{y^{m,\lambda}_{iv}}{(\id-\lambda C_H)y^{m,\lambda}_{iv}} .
+\]
+
+\begin{lemma}\label{choice}
+One choice of player gives $E_A+E_B\le2\Delta$.
+\end{lemma}
+\begin{proof}
+Use joint spectral coordinates $u,v$ for $U_m\otimes\id$ and
+$\id\otimes V_m$. For each $m$ the contribution to $\Delta$
+is the integral of $2(1-uv)$ against the spectral measure of
+$h_{f_m}$. The contribution to $E_A+E_B$ with Bob's split is the
+integral of $2(2-\sgn(v)(u+v))$, by summing the four rows.
+With Alice's split use $\sgn(u)$. For $-1\le u,v\le1$,
+\[
+      4-(\sgn u+\sgn v)(u+v)\le4(1-uv).
+\]
+For different signs use $uv\le0$. For like signs use
+$2|uv|\le|u|+|v|$. Thus the average of the two total costs is at
+most $2\Delta$.
+\end{proof}
+
+By exchanging players and positions together we may suppose
+Bob is selected. We will use the exact orthogonality
+\begin{equation}\label{roworth}
+    \ip{y^{m,+}_{iv}}{(K\otimes\id)y^{m,-}_{iv}}=0
+                \qquad\text{for every operator $K$ on Alice}.
+\end{equation}
+Pull back through both insertions. Bob's two input projections
+are orthogonal and his insertion is an isometry. There is no
+assertion here relating different rows.
+
+Denote by $\Pi_H^\lambda$ the physical projection for sign
+$\lambda$ of $C_H$. The mass on the wrong physical sign satisfies
+\begin{equation}\label{leak}
+ L_H=\sum_\lambda\norm{\Pi_H^{-\lambda}\Y^\lambda}^2\le 2 E_H,
+       \qquad L_A+L_B\le4\Delta .
+\end{equation}
+This is the scalar bound $\mathbf1_{\{\sgn x\ne\lambda\}}
+\le 1-\lambda x$. We use $\Pi_H^\lambda$ on the actual output
+space of the inverse maps, whereas the input split used $U_m$
+or $V_m$. These operations need not coincide.
+
+\subsection{Two applications of the readout estimate}
+For sign $+$ keep both wires unchanged. For sign $-$ complement the
+second referee bit and the second physical bit on each player.
+This is a simultaneous change of coordinates preserving the two
+standard Bell pairs. Relabel the inserted bit at that position as
+well. In these coordinates local bit observables are unchanged for
+the first wire and multiplied by $\lambda$ for the second. The
+comparison~\eqref{excess} is invariant. Let $h_\lambda$ be the
+distance in~\eqref{old} in these sign-dependent coordinates and
+put $H_*=\sqrt{h_+^2+h_-^2}$.
+
+On each player and for each sign try the two corrected binary
+readouts as the common readout and keep the cheaper one. In
+choosing the readout of question $m$ we incur errors only at
+$1-m$. Their sum over the four rows is exactly the corresponding
+part of $E_H$, by compression as in~\eqref{delta}. Only half
+this sum is counted in $d_H$, since the other player's inserted
+bit is immaterial. Taking the smaller of the two costs gives
+\[
+  \sum_\lambda d_H^\lambda\le E_H/4,\qquad
+  \sum_\lambda r_\lambda^2\le (E_A+E_B)/2\le\Delta .
+\]
+Consequently~\eqref{old} and Cauchy--Schwarz give
+\begin{equation}\label{separate}
+ \sum_\lambda \E(\Y^\lambda)
+       \le -H_*^2/10400+24b H_*\sqrt\Delta+21b\Delta .
+\end{equation}
+For $t<1/5$ and $\Delta=0$ the left side is still nonpositive.
+
+\section{Interference between the two signs}\label{inter}
+
+In a pairing assigned to sign $\lambda$ we may apply its coordinate
+change to \emph{both} vectors. Thus $\Pi_H^\lambda$ still denotes
+the original sign projection carried along by this change.
+The other array in this pairing uses the same change, even though
+its distance to~\eqref{pattern} is measured in different coordinates.
+
+\subsection{The mixed inner product}
+We claim
+\begin{equation}\label{mix}
+  \ip{\Y}{T\Y}-\sum_\lambda\ip{\Y^\lambda}{T\Y^\lambda}
+       \le4(1+b)H_*\sqrt\Delta+6\Delta.
+\end{equation}
+The left side equals
+$2\sum_\lambda\ip{T\Y^\lambda}{\Pi_A^\lambda\Y^{-\lambda}}$,
+by self-adjointness of $T$ and commutation with a physical
+Alice projection. Consider one summand in the coordinates of
+$\lambda$.
+
+On the two equal-bit rows of each branch let $W_i$ act on Alice's
+physical bits with diagonal $(1,t,b,1)$ on
+$ii,i\bar i,\bar i i,\bar i\bar i$ in local tested-first order.
+For $k\in\KK_t$ we have
+\[
+                  (Tk)^m_{ii}=W_i k^m_{ii}.
+\]
+Indeed exchanging the branches reverses both physical orders.
+It interchanges the coefficient of $g_{\bar i}$ with that of
+$t g_{\bar i}$, and preserves the one of $g_i$.
+The norm of the difference for $\Y^\lambda$ on these rows is
+at most $(1+b)h_\lambda$. The part with $W_i$ pairs to zero
+by~\eqref{roworth}, including the factor $\Pi_A^\lambda$.
+
+On the other rows $i\ne v$, the second vector is in the range
+for Alice's current bit $i$ since $\Pi_A^\lambda$ commutes
+with both bit observables. Project the first vector to this
+same range. It came from the opposite branch with bit $v$.
+Thus the squared norm after projection is the error in predicting
+that bit with the other corrected readout. The sum of these squared
+norms over the signs and the unequal rows is at most $E_A$,
+again by compression. Cauchy--Schwarz now bounds the left side of
+\eqref{mix} by
+\[
+        2\big((1+b)H_*+\sqrt{E_A}\big)\sqrt{L_A} .
+\]
+Use $L_A\le4\Delta$, $E_A\le2\Delta$ and $4\sqrt2<6$.
+
+\subsection{The endpoint terms}
+The next estimate uses the fact that the two local insertions
+at one question have orthogonal ranges for different values of
+the same tested bit. We will prove
+\begin{equation}\label{zgoal}
+ \sum_{H=A,B}\left(\norm{Z_H(\Y)}^2-
+          \sum_\lambda\norm{Z_H(\Y^\lambda)}^2\right)
+                \le48 H_*\sqrt\Delta .
+\end{equation}
+Put $Q_H=Z_H^0-Z_H^1$. We use
+\begin{equation}\label{zdiff}
+ \norm{Z_H}^2=2\sum_m\norm{Z_H^m}^2-\norm{Q_H}^2 .
+\end{equation}
+On arbitrary arrays $\norm{Q_H}_{\rm op}\le\sqrt8$ by the
+triangle inequality on the eight rows, and $Q_H$ vanishes on
+\eqref{pattern}. Indeed either branch contributes
+$2\sum_j\ket{jj}g_j$ to the corresponding endpoint contraction.
+Thus $\sum_\lambda\norm{Q_H(\Y^\lambda)}^2\le8H_*^2$.
+
+The player left uncontracted is denoted by $H'$. A projection
+$\Pi_{H'}^\lambda$ passes unchanged through $Q_H$. Also, on
+an array with each row in the specified bit range on $H'$,
+\[
+                   \norm{Q_H(\Y)}\le2\norm{\Y}.
+\]
+For each branch the two sums indexed by the bit on $H'$ are
+orthogonal. Each such sum uses only two rows. This proves the
+bound by summing over the two branches, and it remains valid
+after projection by $\Pi_{H'}^\lambda$. Splitting the cross term
+by these two projections and using Cauchy--Schwarz gives
+\begin{equation}\label{debit}
+ -2\ip{Q_H(\Y^+)}{Q_H(\Y^-)}
+    \le 2\sqrt8 H_*\,2\sqrt{L_{H'}} .
+\end{equation}
+
+For the first term of~\eqref{zdiff} with $H=A$, each branch's two
+signs stay orthogonal. Indeed at fixed $m$, the surviving Bob
+bit $v$ distinguishes two orthogonal subspaces. At fixed $v$,
+pull back the isometry $R_v^m$. Only Alice's summed linear map
+acts on the remaining inputs, so the orthogonal Bob projections
+still separate the terms.
+
+For $H=B$ we retain Alice's bit $i$ as an extra index in each
+branch, defining
+\[
+    (L y^m)_i=\sum_v(\id\otimes\langle i,v|_m)y^m_{iv}.
+\]
+On the actual rows $\norm{L y^m}=\norm{Z_B^m}$ since Alice's
+two ranges are orthogonal. This equality also holds separately
+on both signs. On arbitrary arrays $0\preceq L^*L\preceq2\id$.
+Write $D$ for the rowwise projection onto Alice's address $ii$
+in the local tested-first order. Directly from~\eqref{pattern},
+\[
+                L^*L k^m=2D k^m,\qquad
+                \norm{L^*L-2D}_{\rm op}\le2.
+\]
+In fact contraction at Bob's address $vi$ selects exactly $g_i$,
+twice in the sum over $v$, and the extra term has wrong tested
+bit. Retaining $i$ in $L$ prevents any contribution from
+$g_{\bar i}$ in the adjoint.
+
+Taking $L$ on each branch, the change in $2\sum_m\norm{Z_B^m}^2$
+is therefore
+\[
+      4\sum_\lambda\ip{L^*L\Y^\lambda}
+                              {\Pi_A^\lambda\Y^{-\lambda}}
+             \le 8 H_*\sqrt{L_A}.
+\]
+Here $L^*L$ commutes with the Alice projections, and $2D$ gives
+zero in the pairing by~\eqref{roworth}. Finally sum~\eqref{debit}
+over $H$ and use
+$\sqrt{L_A}+\sqrt{L_B}\le\sqrt{8\Delta}$.
+With $8\sqrt{L_A}\le16\sqrt\Delta$ this proves~\eqref{zgoal}.
+
+\subsection{Conclusion of the comparison}
+Combining~\eqref{separate}, \eqref{mix} and~\eqref{zgoal} gives
+\[
+ \E(\Y)\le -H_*^2/10400+(28b+4+12\gamma)H_*\sqrt\Delta
+                      +(21b+6)\Delta .
+\]
+Completing the square proves~\eqref{estimate}. With $\Delta=0$
+both interference bounds vanish for every $t$ in~\eqref{weights}.
+The occupied readout bound and~\eqref{endpoints} now give~\eqref{zero}.
+In the uniform case $b<13/5$ and $\gamma<1$, so
+$28b+4+12\gamma<89$ and $2600\cdot89^2+21b+6<21000000$.
+For actual uniform inputs choose $h_f=I_f^*\psi$.
+Then $N=4n$ and $\Delta=4d_0$. This proves the upper assertion
+of Theorem~\ref{main} when $n>0$, and $n=0$ is immediate.
+
+\section{Attainment and a change of sign}\label{example}
+
+We recall the construction in~\cite[Section 4]{Cyclic}. Use
+two physical qubits and a private qubit per player. The endpoints
+are standard. In each mixed branch use the tested-first order
+on each player. For inserted bit $i$ the four local columns are
+\[
+  \ket{a}\mapsto\ket{i,a,a}\quad(a=0,1),\qquad
+  \ket{*}\mapsto\ket{\bar i,i,\bar i},\qquad
+  \ket{\circ}\mapsto\ket{i,i,\bar i}.
+\]
+The eight images across the two values of $i$ are distinct.
+Reversing the physical qubits preserves each bit range. Thus
+the two mixed observables are equal on each player and
+$\Delta=0$ for every tuple with these gates.
+
+For each mixed input take $\ket{0,0}+\ket{1,1}+t\ket{*,*}$.
+The mixed inner products at the two equal-bit rows each give
+$1+2t$ and the other two give zero. The extra term with coefficient
+$t$ vanishes under either endpoint contraction. Thus
+\[
+ M=4+2t^2,\qquad \ip{\Y}{T\Y}=4+8t,\qquad
+ Z_A=Z_B=4\sum_{j=0}^1\ket{j,j,j,j}.
+\]
+Substitution gives $\E(\Y)=0$ by $st=2$ and $4\gamma=s-1-t$.
+Use the common endpoint input $Z_A/(e-1)$. Then $W=w$ by
+equality in~\eqref{endpoints}. As the upper bound applies to
+all tuples with these gates, the normalized sum of the four
+insertions is a top state. In particular $I_f^*\psi$ on this
+state is a nonzero scalar multiple of $h_f$ for each $f$, by
+the eigenvector equation for the block row. This proves
+attainment in both theorems.
+
+To see the effect of a variable sign, use two copies of these
+gates with a shared flag. In the second copy flip the second
+referee qubit in the input and flip the second returned qubit
+of each player at every question. The Bell tests are invariant
+under simultaneous flips. Use a unit superposition of the two
+flagged inputs with both amplitudes nonzero. The gates preserve
+the flags. On the second copy the two mixed observables of
+each player are negatives of each other. Both flags therefore
+give perfect parity agreement and the same score.
+
+For either player, suppose that some fixed qubit bases gave a
+common binary readout on the occupied columns. A single
+reflection would then act there by the respective traceless
+qubit reflections in those bases, tensored with the identity on
+the unused input. On the first flag consider the shared vector
+$\ket{0,0,0}$, obtained with unused input $\ket0$. Its companions
+with the other bit value are $\ket{1,0,0}$ and $\ket{0,1,0}$ in
+the two orders. Both are occupied. They are orthogonal to each
+other and to the shared vector. Agreement of the two actions
+forces both off-diagonal entries to vanish, and the signs of
+the two diagonal reflections must agree. On the second flag
+the same shared vector has its tested bit reversed in exactly
+one of the two branches, so those signs must be opposite.
+All these vectors belong to the relevant occupied spaces since
+the two mixed inputs have nonzero coefficients on $\ket{0,0}$
+on both flags. This contradiction works on either player.
+
+\section{A necessary range for commuting readouts}\label{bits}
+
+Suppose that the four original bit projections on each player
+commute. They are the two endpoint bits tested on that player
+and the two mixed tested bits. The following statement concerns
+a top state for fixed gates. For finite systems such a state
+always exists. Replacing the input by it can only increase the
+score.
+
+\begin{corollary}\label{window}
+The supremum with commuting original bits is at most
+$0.57482785434$. If the top score exceeds $w_*$, the conditional
+probability of a parity error, given a successful mixed question
+under uniform sampling, satisfies
+\[
+           0<\frac{d_0}{\norm{\psi_0}^2+\norm{\psi_1}^2}<0.0091 .
+\]
+\end{corollary}
+
+\begin{proof}
+For a top state of score $P>w_*$ take $h_f=I_f^*\psi$.
+Write $a$ for the sum of the two endpoint input masses, $m=M$
+for the mixed mass and $\sigma=16P-4$. Both masses are positive,
+since using only two projections gives score at most $1/2$.
+In the block row eigenvector equation, multiply the Gram matrix
+by four, remove its diagonal $4\id$ and take inner products with
+the endpoint and mixed components separately. This gives
+\[
+        (\sigma-1)a\le4\sqrt{am},\qquad
+        (\sigma-2)m\le4\sqrt{am}.
+\]
+Indeed the endpoint coupling has norm one, the mixed contribution
+is $\ip{\Y}{T\Y}\le 2m$, and the common cross term is
+$\ip u{Z_A}+\ip{v'}{Z_B}\le4\sqrt{am}$.
+For the latter bound $\norm{Z_H^j}\le2\norm{h_{f_j}}$ by
+orthogonality on the uncontracted player. For the mixed
+bound, move the two isometries for the second wire to opposite
+sides of the inner product. Cauchy--Schwarz gives
+\begin{align*}
+ \left|\sum_{i,v}\ip{y^0_{iv}}{y^1_{vi}}\right|
+ &\le\left(\sum_{i,v}\norm{((L_v^1)^*L_i^0\otimes\id)h_{f_0}}^2
+                 \right)^{1/2}\\
+ &\qquad{}\times
+    \left(\sum_{i,v}\norm{(\id\otimes(R_v^0)^*R_i^1)h_{f_1}}^2
+                 \right)^{1/2}\\
+ &=2\norm{h_{f_0}}\norm{h_{f_1}} .
+\end{align*}
+Completeness of the two insertion pairs was used in the last
+equality. Thus for $\eta=m/(a+m)$,
+\[
+  0.524<\frac{(\sigma-1)^2}{16+(\sigma-1)^2}
+   \le\eta\le\frac{16}{16+(\sigma-2)^2}<0.611 ,
+\]
+where $\sigma>\tau-4>5.197$ suffices.
+
+Retain the separate costs in set A of~\cite[Sections 3, 5 and 7]{Read}.
+The endpoint cost per unit mass is at most
+$u_e=5.1972456640$. The mixed cost is at most
+$u_m=5.1972456728$ after summing four rows. In fact
+\begin{equation}\label{unitcost}
+  \sigma\le (1-\eta)u_e+\eta u_m
+              -0.0107107959\,\frac{\Delta}{a+m}.
+\end{equation}
+Here is the additional finite calculation. In the notation of
+that paper the two offsets $U,V$ of the other mixed bits measure
+disagreement with their respective referee bits. Hence $U\ne V$
+is the event in~\eqref{delta}. For clarity take $a',b'\in\{0,\ldots,7\}$
+to be the row labels $\alpha,\beta$ there, whose low bits are
+$U,V$. In units of $10^{-10}$ use the integer entries
+$E,Y,P$ of Appendix A of~\cite{Read}, indexing the four printed
+potentials in order by $0,1,2,3$. Put
+\[
+ \begin{aligned}
+  p'&=(P_0,P_1,-P_1,-P_0,P_2,P_3,-P_3,-P_2),\\
+  f(i,j)&=\begin{cases}
+      E_{ij}&j<2,\\
+      Y_{i\bmod4,3-j}&2\le j<4,\\
+      0&j\ge4 .
+    \end{cases}
+ \end{aligned}
+\]
+On the event of unequal low bits the mixed-to-mixed cost
+vanishes. The maximum of
+$4(f(a',b')+f(b',a')-p'_{a'}-p'_{b'})$ over the 32 ordered
+pairs with unequal low bits is $51544024892$, at $(0,3)$
+and its exchange. The two potentials sum to zero in expectation
+over the four rows as in~\cite{Read}. Thus the saving per unit
+of unequal mass in a row is at least
+$(51972456728-51544024892)/(4\cdot10^{10})=0.0107107959$.
+Summing proves~\eqref{unitcost}.
+
+Substitute $\eta<0.611$ and drop the last term
+of~\eqref{unitcost} to obtain $P<0.57482785434$. Keeping that
+term and using $\eta>0.524$ gives
+\[
+ \frac{\Delta}{4m}<
+ \frac{5.1972456728-5.197042}{4\cdot0.524\cdot0.0107107959}
+    <0.0091 .
+\]
+This is the desired conditional probability by~\eqref{delta}.
+Its strict positivity follows from Theorem~\ref{main}.
+\end{proof}
+
+\section{Scope and checks}
+The parity criterion does not follow just from a unitary dilation.
+For example let both mixed questions use the original tested
+positions with identity responses. On the first mixed question
+use the two unused bits in state $\ket{0,0}$. The other responses
+then predict zero parity, while both parities of the referee bits
+are equally likely. The corresponding conditional error is $1/2$.
+A positive parity error permits a positive right hand side in
+\eqref{physical}. We have no bound removing this term in general.
+
+The accompanying checks reproduce the extra cost calculation,
+test the split and the interference identities, and check the
+strategy with two flags. The Lean file covers parts of the
+reflection, splitting and scalar estimates. The operator
+reduction and the application to physical responses are proved
+in the text.
+
+\section*{Acknowledgments}
+The author used OpenAI Codex for mathematical exploration,
+derivations, independent checks, implementation and editing.
+The three-row comparison and its credit to Liuning Peng are
+essential to the estimates here.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{Cyclic}
+N.~Abdul-Hadi, \emph{A three-row inequality and weighted two-copy
+quantum cloning}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/547486c7df3ced9321ec1e06768c51cfcb9946a0/problems/two-copy-cloning/paper/cyclic.pdf}{Revision 547486c}.
+
+\bibitem{Read}
+N.~Abdul-Hadi, \emph{Two-copy quantum cloning with commuting
+computational readouts}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/530768b532c76cbf8544586790db7f69ae44d166/problems/two-copy-cloning/paper/readouts.pdf}{Revision 530768b}.
+
+\bibitem{Inc}
+N.~Abdul-Hadi, \emph{Varying the accepted inputs in two-copy
+quantum cloning}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/e5f652a614537cab98b68e5dc091427568dd863c/problems/two-copy-cloning/paper/increments.pdf}{Revision e5f652a}.
+
+\bibitem{CES}
+L.~Colisson Palais, L.~Escol\`a-Farr\`as and F.~Speelman,
+\emph{A quantum cloning game with applications to quantum position
+verification}, 20th Conference on the Theory of Quantum Computation,
+Communication and Cryptography, LIPIcs \textbf{350} (2025),
+2:1--2:17. \href{https://doi.org/10.4230/LIPIcs.TQC.2025.2}{doi:10.4230/LIPIcs.TQC.2025.2}.
+
+\bibitem{NF}
+E.~C.~Naig and S.~A.~Fenner,
+\emph{Parallel repetition in the two-player quantum cloning game},
+2026. \href{https://arxiv.org/abs/2608.00930v1}{arXiv:2608.00930v1}.
+
+\bibitem{Patel}
+R.~Patel, \emph{Sharp certified bounds for the unrestricted two-copy
+quantum cloning game}, December 2026.
+\href{https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21}{Manuscript and verification archive, revision 36b65a8}.
+
+\bibitem{Peng}
+L.~Peng, \emph{Two-copy quantum cloning with a binary readout on
+just one occupied player space}, December 2026.
+\href{https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf}{Note and attribution, revision b6681c4}.
+
+\bibitem{Xiang}
+C.~Xiang, \emph{Tight zero-float rational bounds and emergent Bell
+commutation for the unrestricted two-copy quantum cloning game},
+December 2026.
+\href{https://doi.org/10.5281/zenodo.25004547}{doi:10.5281/zenodo.25004547}.
+\href{https://github.com/xccElephant/two-copy-cloning-game-bounds/tree/3541eb8b5284453a513f0458ed928123c3b41729}{Archive, revision 3541eb8}.
+
+\bibitem{ZC}
+X.~Zhang and Z.~Cui, \emph{The exact two-copy quantum cloning score
+for compatible bit readouts}, Physics Commons PC-90170, December 2026.
+\href{https://github.com/DelicateNorman/pc-90170/blob/a8270b36443f5cba2f67632bb81d498561dabe1e/proof.md}{Proof and checks, revision a8270b3}.
+\end{thebibliography}
+\end{document}
