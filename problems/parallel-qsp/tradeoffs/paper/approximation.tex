@@ -1,0 +1,247 @@
+\section{Small additive error at unchanged degree}\label{sec:perturb}
+
+We prove~\eqref{eq:prec} first at $D=kq$, allowing the input to have
+degree \emph{at most} $n=2kq$. The construction returns a strictly
+positive polynomial of norm one and degree $n$. It has two steps.
+A small change in the highest frequencies supplies roots close to every
+part of the unit circle. After coloring the other roots we use the
+reserved ones to cancel the potential at coarse scales. This shortens
+the range of scales in which we pay a constant per octave.
+
+\subsection{Creating enough roots}
+Let $\alpha=\eps/20$, $a_0=\log(1000/\alpha)$,
+$b=B_0(a_0+k)$, and $s=b/n$. Here $B_0$ is a sufficiently large
+absolute integer. We may assume $n\ge C_* b$ for an arbitrarily large
+fixed constant $C_*$. In the other case the exact bound of
+Section~\ref{sec:exact} suffices since $q=O(1+a_0/k)$.
+For strict positivity and full degree in this fallback add
+$\alpha(2+T_n)$ and renormalize. As $n$ is even, $T_n\ge1$ outside $I$.
+
+\begin{lem}\label{lem:supply}
+For $B_0\ge6$ and $C_*\ge4096$, a polynomial $S$ as above can be
+chosen within $\eps$ of $R$ so that for each $\theta\in[0,\pi]$ at
+least $b/32$ upper disk objects satisfy
+\[
+ |\arg w-\theta|\le 2048s,\qquad -\log|w|\le2048s.
+\]
+\end{lem}
+\begin{proof}
+Set $r=\ee^{-s}$, $m_0=\fl{1/(10s)}$, and
+$\zeta_\ell=\ee^{2\pi\ii\ell/m_0}$ for $0\le\ell<m_0$. Write
+$x(z)=(z+z^{-1})/2$ and form the ordinary polynomial
+\[
+ G_0(z)=z^n\big[R(x(z))+\alpha(2+T_n(x(z)))\big].
+\]
+Choose $\sigma_\ell=1$ if $\Re G_0(r\zeta_\ell)\ge0$ and $-1$
+otherwise. Define
+\[
+ H(z)=m_0^{-2}\sum_\ell\sigma_\ell
+     \left(\sum_{j=0}^{m_0-1}(z/(r\zeta_\ell))^j\right)^2 .
+\]
+The coefficients are real by conjugate symmetry and
+$H(r\zeta_\ell)=\sigma_\ell$. On $|z|=1$, taking absolute values
+before the outer sum and using discrete orthogonality gives
+$|H(z)|\le \ee^{2m_0s}$. Put
+\[
+ G(z)=G_0(z)+\frac{\alpha}{10}\big(H(z)+z^{2n}H(1/z)\big)
+     =z^n S_0(x(z)).
+\]
+The reciprocal symmetry gives a real $S_0$ of degree at most $n$.
+The added term after removing $z^n$ has norm at most $\alpha/2$ on
+$I$. By Chebyshev extrapolation its modulus on the exterior is at most
+$(\alpha/2)T_n(|x|)$. For completeness, the extrapolation inequality
+follows by subtracting a larger multiple of $T_n$ that agrees at a
+hypothetical violating exterior point. The $n$ alternating intervals
+and this point would give too many zeros. Thus $S_0$ is positive on
+$\RR$, has degree $n$ and satisfies
+$\alpha/2\le S_0\le2$ on $I$, $\norm{S_0-R}\le4\alpha$.
+Taking $S=S_0/\norm{S_0}$ uses at most $8\alpha$ error.
+At $r\zeta_\ell$ the reversed term before scaling has modulus at most
+$\exp(-2b+4m_0s)$, whereas the sign of the direct term adds at
+least $\alpha/10$ in absolute real part. Therefore
+\begin{equation}\label{eq:nodes}
+                        |G(r\zeta_\ell)|\ge\alpha/20 .
+\end{equation}
+
+Let $\sigma$ be the multiset of $n$ inner zeros of $G$. They are the
+doubled disk objects, with no unit-circle or real zeros. Let
+$L(u,\theta)$ be the Poisson integral of $\log S_0(\cos\theta)$ at
+$\ee^{-u+\ii\theta}$. The boundary factorization gives
+$L=\mathrm{const}+2U_u(\sigma)$ and $\norm L_\infty\le a_0$.
+Differentiating the Poisson kernel, whose logarithmic derivative
+in $u$ has modulus at most $1/\sinh u$, yields
+\[
+ |P_u(\sigma)(\theta)-n|=|\partial_u L(u,\theta)|\le a_0/u .
+\]
+At a node $\zeta=\zeta_\ell$, divide $G$ by the Blaschke product
+of its inner zeros. The quotient is bounded by $2$ in the disk.
+By~\eqref{eq:nodes} and $1-v^2\le -2\log v$ for $0<v\le1$,
+\[
+ \sum_{w\in\sigma}\frac{(1-r^2)(1-|w|^2)}
+                         {|1-r\bar\zeta w|^2}
+ \le 2\log(40/\alpha)\le2a_0 .
+\]
+Indeed each summand is one minus the squared modulus of a Blaschke
+factor. Subtract $r^2$ times this sum from $(1-r^2)P_s(\sigma)$
+at the node. Since $1-r^2\ge s$, the result is
+\begin{equation}\label{eq:count}
+ \sum_{w\in\sigma}\frac{(1-r^2)^2}{|1-r\bar\zeta w|^2}
+             \ge b-3a_0\ge b/2.
+\end{equation}
+Each term is at most four. For $|w-\zeta|\ge Ms$, $M=512$, replace
+$r$ in the denominator by $\ee^{-Ms}$. The new absolute denominator
+before squaring is at most three times the old one by the triangle
+inequality. The numerator in the Poisson kernel at $Ms$ is at least
+$Ms$, and $P_{Ms}(\sigma)\le2n$. The tail in~\eqref{eq:count} is
+therefore at most $72 b/M<b/4$. Thus at least $b/16$ zeros are
+within $Ms$ of the node. The nearest node to $\ee^{\ii\theta}$
+is within $20\pi s$. Reflecting to the upper half-disk can only
+decrease the distance, and loses at most a factor two in count.
+Finally $|w-\ee^{\ii\theta}|\le575s$ bounds the log radius by
+$1150s$ and the angular displacement by $575\pi s$.
+\end{proof}
+
+\subsection{Canceling the coarse potential}
+Choose the constant $C_0$ in Lemma~\ref{lem:color} for doubled lists.
+Fix an integer $L\ge20(C_0+3)$, $B_0\ge32L$ and
+$C_3\ge100\cdot2048 L$, then $C_*\ge4 C_3$.
+Partition $[0,\pi]$ into $\fl{\pi/(C_3s)}$ equal intervals, so their
+length $h$ satisfies $C_3s\le h\le2C_3s\le1/2$ and $h\ge1/q$.
+Reserve $Lk$ upper objects close to each of the two quarter points
+of every interval, at relative locations $1/4$ and $3/4$.
+Lemma~\ref{lem:supply} ensures disjoint choices with angular errors
+at most $h/(100L)$ and log depths at most $h$. The remaining count
+is divisible by $k$. Color these objects using Lemma~\ref{lem:color},
+writing $\mu_j$ for the doubled errors.
+
+For each $j$ let $f_j(t)=P_h(\mu_j)(t)/(2\pi)$ on $[0,\pi]$.
+The densities are bounded by $C_0/h$, have zero integral by
+reflection symmetry and zero mass of $\mu_j$, and sum to zero.
+The next elementary rounding is the reason for the two separate
+clusters in each interval.
+
+\begin{lem}\label{lem:reserve}
+Assign the reserved objects so that each color receives an equal
+number. It is possible to do this so that the signed measures
+\[
+ \nu_j=f_j(t)\,\dd t+
+   \sum_{\text{reserved }i}(\one_{\{i\text{ has color }j\}}-1/k)
+                                     \delta_{\arg w_i}
+\]
+satisfy, for $E_j(x)=\nu_j([0,x])$ and $I_j(x)=\int_0^x E_j(t)\dd t$,
+\[
+ E_j(\pi)=0,\qquad \norm{E_j}_\infty=O(1),\qquad
+ \norm{I_j}_\infty=O(h).
+\]
+Each cluster gives at most $2L$ objects to any color.
+\end{lem}
+\begin{proof}
+At every interval boundary prescribe cumulative counts by rounding
+the cumulative reserve divided by $k$ minus the cumulative integral
+of $f_j$. Round down or up to maintain the total, which is an integer.
+The initial and final values are exact. In $[d,d+h]$ fix a color,
+write $e,e'$ for its boundary errors, and suppress the subscript.
+The required count is $2L+w$, where
+$w=e'-e-\int_d^{d+h} f(t)\dd t$ is integral with $|w|\le C_0+2$.
+
+Assume $|I(d)|\le h$. Give the color $L+v$ and $L+w-v$ points in
+the two clusters. At the nominal locations this would give
+\[
+ \frac{I(d+h)}h=\frac{I(d)}h+e+
+ \int_d^{d+h}\frac{d+h-t}h f(t)\dd t+\frac v2+\frac w4.
+\]
+The ideal real choices of $v$ making this zero sum to zero over colors.
+Round them within one to integers still summing to zero. The choice of
+$L$ puts both counts between $0$ and $2L$, so all prescribed assignments
+can be made. The rounding costs at most $1/2$ in the display. Moving
+from nominal to actual locations costs at most $6L/(100L)$ by total
+absolute mass. Induction gives $|I|\le h$ at all boundaries.
+Within each interval the bounded total variation of the measure
+implies both claimed bounds.
+\end{proof}
+
+By two integrations by parts the $g_h$ potential of $\nu_j$ and its
+reflection is bounded by an absolute constant. Indeed
+$\norm{g_h'}_\infty=O(1/h)$ and $\int |g_h''|=O(1/h)$, as follows
+by differentiating the kernel and using
+$|1-\ee^{-h+\ii t}|^2\asymp h^2+t^2$ on $[-\pi,\pi]$.
+The boundary terms with $E_j$ vanish and the remaining ones are
+$O(1)$. Let $\eta_j$ be the doubled disk errors of the reserved
+points. Restoring their true radii in this comparison costs $O(1)$.
+For angular distance $d$ modulo $2\pi$ and radial parameter in
+$[h,2h]$,~\eqref{eq:kernels} bounds each change by
+$Ch(1+h/(h^2+d^2))$. Sum over the intervals, each with bounded
+absolute mass for the color discrepancy. By~\eqref{eq:kernels} again,
+\[
+               \norm{U_{2h}(\mu_j)+U_h(\eta_j)}_\infty=O(1).
+\]
+For $0<u\le h$ we have $\norm{P_u(\eta_j)}_\infty=O(1/u)$.
+The adjacent intervals use the pointwise $O(1/u)$ bound. At angular
+distance $d\ge h$ the kernel is $O(h/d^2)$ and these terms sum to
+$O(1/h)$. Together with Lemma~\ref{lem:color}, integration down to
+$1/q$ proves
+\[
+ \norm{U_{1/q}(\mu_j+\eta_j)}_\infty=O(1+\log(hq)).
+\]
+Now $hq=O(1+a_0/k)$. Inserting this in~\eqref{eq:transfer},
+and using the exact fallback for the other regime,
+proves~\eqref{eq:prec} at $D=kq$. For the general case use
+$\ceil J$ active bins, adding constants. If one bin suffices take
+an exact spectral factor.
+
+\subsection{How much of the obstruction survives?}
+First take $R=T_D^2$. Suppose $S=A\prod_{i=1}^k f_i$ is within
+$\eps\le1/8$, for any interval probabilities of local degree $2q$
+and $A>0$. Set $H=\sum_i(1-f_i)$ and $L=\log(A/(1-\eps))\ge0$.
+At the extrema of $T_D$ we have $H\le L$, since the product is at
+most $\exp(-H)$. For $D\ge2\pi q$, applying Bernstein's
+trigonometric derivative inequality to $H(\cos\theta)$ from the
+nearest multiple of $\pi/D$ gives $\norm H\le2L$. For any real $t$,
+\[
+ \sum_i |1-f_i(\cos(\theta+\ii t))|\le2L\ee^{2q|t|}.
+\]
+Indeed choose phases aligning the summands at the point of interest.
+On the real circle the same combination is bounded by $H$.
+The maximum principle for Laurent polynomials gives the display.
+Thus $|S(\cos(\theta+\ii t))|\le A\exp(2L\ee^{2q|t|})$.
+The Fourier coefficient at $2D$ has modulus at least $1/4-\eps$.
+Shifting its contour by $1/(2q)$ in the decreasing direction gives
+\[
+                1/4-\eps\le A\exp(2\ee L-J).
+\]
+This forces $\log A\ge cJ-C$ independently of $k$. Put $A=K^2$.
+The elementary bound $A\ge1-\eps$ covers bounded $J$. This proves
+the fixed-error part of Theorem~\ref{thm:one}.
+
+At saturation there is the stronger inequality
+\begin{equation}\label{eq:chebleading}
+                   K\ge\sqrt{1-2\eps}\,2^{k-1}.
+\end{equation}
+The absolute leading coefficient of a degree-at-most-$d$ polynomial
+at order $d\ge1$ is at most $2^{d-1}$ times its norm, by Chebyshev
+alternation and a phase rotation for complex coefficients. Apply it
+to the error of degree at most $2D$ and to each $F_i$. Compare the
+result with the leading coefficient $2^{2D-2}$ of the target.
+
+For the precision dependence return to~\eqref{eq:edge} with
+$r=\fl{k/2}$, $D=kq$. Suppose $\eps\le(1000q)^{-2D}$. Put
+$\rho_0=1/(16q)$ and draw circles of this radius around $1,-a$.
+On either circle $|R|\ge(\rho_0/2)^{2D}$ since $\norm P\le2^D$.
+Each Chebyshev coefficient of $S-R$ has modulus at most $2\eps$.
+The recurrence gives $|T_j|\le3^j$ there since $|z|\le17/16$.
+Thus $|S-R|\le 3\eps\,3^{2D}<|R|$.
+Rouch\'e's theorem forces the original cluster counts. The disks are
+conjugation invariant, so at least $k-r$ bins have all $q$ roots
+near $-a$. Moving them from $-1$ to $1$ gains at least
+$(1+a-\rho_0)/(1-a+\rho_0)\ge B\exp(-3\rho_0)$ per root,
+using $a\le1/3$. Consequently
+\[
+ K\ge \sqrt{1-\eps}\,\ee^{-3k/16}(2q)^{h_k}.
+\]
+Put $a'=\log(1/\eps)$. For large enough $a'/k$ choose
+$q=\min(Q,\fl{\sqrt{a'/k}})$. This ensures $2kq\log(1000q)\le a'$
+and the log scale of this lower bound is of order
+$k\log(2+\min\{Q,a'/k\})$ when the chosen $q$ is sufficiently large. Use~\eqref{eq:chebleading}
+for the remaining cases. This elementary argument proves
+the order for the maximum over $q\le Q$. The next section treats a
+prescribed $q$ without taking that maximum.

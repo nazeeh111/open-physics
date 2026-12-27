@@ -2,6 +2,12 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+The [parallel QSP tradeoffs preprint](problems/parallel-qsp/tradeoffs/paper/tradeoffs.pdf) asks how parallel depth savings affect measurements. At full degree $2kq$ the worst log cost of one product has order $k\log(2q)$ for exact or fixed small relative error and order $k$ for fixed small additive error. A construction gives a uniform exact bound of $q(\log(4q))^C$ per additional thread. At fixed statistical accuracy a specified model of local polynomial measurements and cyclic tests needs order $k$ rounds.
+
+For two quadratic slots the [short paper](problems/parallel-qsp/tradeoffs/quadratic/two.pdf) gives the exact maximum $W(2,2)=6.639239662064\ldots$ and the effect of a small change in the response. The [worked guide](problems/parallel-qsp/tradeoffs/START.md) explains what the factorization cost means for a measurement.
+
+[Results and limits](problems/parallel-qsp/tradeoffs/README.md) · [Factorizer and certificates](problems/parallel-qsp/tradeoffs/software/README.md) · [Formal bounds](problems/parallel-qsp/tradeoffs/bridge/README.md) · [LaTeX and data](problems/parallel-qsp/tradeoffs/paper/arxiv/tradeoffs.tar.gz)
+
 [Parallel quantum signal processing](problems/parallel-qsp/) has a polynomial cost bound for a single product at every fixed thread count. For two threads, the [known lower family](problems/parallel-qsp/paper/endpoints.pdf) costs about $3.68343\sqrt D$, and the [general upper bound](problems/parallel-qsp/paper/quantitative.pdf) is $D(\log(10D))^C$. The sharp unrestricted exponent is open. With a fixed number of root types, the sharp worst-case order is $\sqrt D$ for any limit of at least two types.
 
 The [stability paper](problems/parallel-qsp/paper/stability.pdf) bounds cost independently of degree when the algorithm can choose a nearby response. Two [degree-16,386 filters](problems/parallel-qsp/rings/) agree to over 83,600 bits in uniform error yet their ideal direct trial bounds differ by a factor of about 1,024. The [previous paper](problems/parallel-qsp/paper/energy.pdf) solves a family of Chebyshev filters exactly. A [separate solver](problems/parallel-qsp/countcuts/) handles binary multiplicities.
@@ -132,7 +138,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
-- `problems/parallel-qsp/` holds the direct factorization bounds, optimizer, benchmark certificates and Lean proofs.
+- `problems/parallel-qsp/` holds the direct factorization study and the [accuracy and measurement tradeoffs](problems/parallel-qsp/tradeoffs/README.md), with optimizers, certificates and Lean proofs.
 - `problems/multivariable-qsp/` holds the single-entry synthesis theorem, Lean proof and executable certificates.
 - `problems/cqc-2x3/` holds the all-rank complementary correlations proof, earlier papers and executable certificates.
 - `problems/battery-locality/` holds the square-root commutator theorem and its verification material.

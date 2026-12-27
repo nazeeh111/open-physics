@@ -1,0 +1,1053 @@
+\section{Algorithms and certificates}\label{sec:experiments}
+
+A large degree bound on the log cost gives little guidance on a
+particular input. We implemented several constructions and a separate
+arithmetic verifier. There are three different numerical tasks.
+First partition the exact algebraic roots, given by enclosures and
+multiplicities. Next produce bounded filters with explicit dyadic
+coefficients and certify the resulting change. Finally check actual
+unitary sequences in the ideal walk convention. Only the first
+task is needed to certify the minimum in~\eqref{eq:ratio}.
+
+\subsection{Root objects from rational data}
+The input is a rational coefficient list in the power or Chebyshev
+basis. The generator uses square-free decomposition, floating-point
+roots in either basis as starting points, and fixed-point Newton
+refinement with guard bits. These choices can fail on difficult
+inputs. A failed proposal is never used as evidence.
+For a response $S$ the certificate gives integer polynomials $f$
+with positive leading terms and integer multiplicities. The verifier
+checks their powered product against $S$ up to its positive scale.
+
+For one such $f$ of degree $n$ and leading coefficient $a_n$ the
+list gives distinct dyadic centers $z_i$ and disjoint closed disks
+of radii $r_i$. It suffices to verify
+\[
+               n|f(z_i)|\le r_i a_n\prod_{j\ne i}|z_i-z_j|.
+\]
+Indeed put $v_i=f(z_i)/(a_n\prod_{j\ne i}(z_i-z_j))$.
+The matrix $\operatorname{diag}(z_i)-v\one^\top$ has characteristic
+polynomial $f/a_n$ by the rank-one determinant formula and interpolation
+at the $z_i$. Its row Gershgorin disks lie in the listed disks.
+Thus each listed disk contains exactly one zero, counting multiplicity.
+Conjugate disks are paired, nonreal disks avoid the line, and real
+centers have even layer multiplicity. The disk assignment therefore
+specifies exact objects without treating decimals as roots.
+
+\subsection{Partitions and norm bounds}
+The base search tries consecutive and cyclic assignment by real part,
+alternating direction in successive blocks ordered by disk angle,
+the five-moment split on a finite mesh, and forty shuffles with a
+fixed seed. A local search exchanges an object pair or moves one
+object into an unused slot, scoring changes on a cosine grid.
+For the perturbed variants the search also tries small reserves
+as in Lemma~\ref{lem:reserve}. The numerical choices of reserve and
+mesh are heuristics. The code compares the \emph{certified} final
+bounds. The additional search in \ttt{improve.py} tries
+$\ceil{D/q}$ nonconstant bins and the Vandermonde rule of~\cite{Direct}.
+The exact degree-two assignment has its own implementation.
+
+The separate \ttt{angles.py} gives a two-rule search. It can
+also keep a certified choice and test the new angles on exactly
+the same response. Use integer multiples of $\pi/(2^{34}q')$
+for proxy angles, where $q'=\ceil{D'/k}$ and $D'$ counts the
+selected response objects. Pad with constant objects to $kq'$.
+The integer angle sums implement Proposition~\ref{prop:balangle}
+without roundoff in comparisons. The verifier replays the complete
+order and every assignment. To bound proxy error, for a disk center
+$a+\ii b$ and radius $r$ enclosing one root $z$, let $c$ approximate
+$\cos t$ with error at most $\delta$. Its inner disk representative
+$w$ in the upper half-plane obeys
+\[
+        |w-\ee^{\ii t}|^2 \le
+        |w-\ee^{\ii t}|\,|w-\ee^{-\ii t}|
+        =2|w|\,|z-\cos t|
+        \le 2(|a-c|+|b|+r+\delta).
+\]
+If the representative uses $\bar z$, the same equality of
+distances applies. The program uses the smaller of two and
+the resulting distance bound. A dummy adds one. By the
+proposition this certifies
+$\log K\le 2k\sqrt{q'(2w_*+4T/k)}$ for the normalized
+angle proposal. The tighter individual norm enclosures below
+decide which proposal to return.
+
+For a proposed bin, the squared modulus of its monic product at
+the centers is the rational polynomial $\prod_i ((x-a_i)^2+b_i^2)$
+where $z_i=a_i+\ii b_i$. Define
+\[
+ M_i=(1+|a_i|)^2+b_i^2,\qquad
+ \delta_i=r_i(2+2|a_i|+2|b_i|+r_i).
+\]
+The change of the product for true roots has power coefficient
+$\ell^1$ norm bounded by
+$\prod_i(M_i+\delta_i)-\prod_i M_i$, by expansion. This bounds
+the uniform error too. For any rational polynomial a rational test
+point supplies a lower norm bound. On each leaf of a binary tree
+of interval bisections the largest absolute Bernstein control is
+an upper bound by convexity. The verifier regenerates the controls
+from the polynomial and follows the supplied tree, rejecting missing
+or extra leaves. It uses the generating function in
+Lemma~\ref{lem:elevate}, independently of the generator's conversion.
+These are continuous bounds, including the endpoints.
+
+An alternative for large coefficients uses an integer polynomial.
+For a dyadic step $s=2^j$, replace each coefficient $p_i$ by
+$m_i=\fl{p_i/s}$. If $l\le\|m\|\le b$ and
+$E=\sum_i(p_i-sm_i)$, the original norm lies in
+$[\max(0,sl-E),sb+E]$. The verifier reconstructs $m$ and $E$.
+For $b$ it accepts either a subdivision proof or the sum of
+absolute Chebyshev coefficients by a binomial transform.
+A numerical guess for a maximizing angle contributes only an
+exact rational lower test. For a degree-$n$ center with
+$O(n^2)$-bit dyadic denominators the input integers for subdivision
+can thus have $O(n+b_0)$ bits at relative tolerance $2^{-b_0}$.
+Indeed the largest power coefficient is at most $3^{n+1}\|p_{\rm orig}\|$
+by the Chebyshev recurrence and the bound on each cosine coefficient.
+Taking a step no larger than $2^{-b_0-2(n+1)-8}$ times the largest
+power coefficient suffices. The initial reconstruction still uses
+the original precision.
+
+The optional routine \ttt{choose} in \ttt{ensemble.py} tests
+the conditional decision in Theorem~\ref{thm:ensemble} on
+distinct integer sites with a common scale. The loss is a
+positive rational combination of squared monic moduli on both
+bins at supplied grid points. Requiring and forbidding nodes
+gives two determinant sums. Complement symmetry interchanges
+the required and forbidden sets for the second bin.
+Fraction-free arithmetic matched 1,380 restricted determinants
+against enumeration for child sizes one through four. These
+tests exercise a finite sum. They do not implement the full
+continuous covering construction.
+
+For exhaustive certificates the verifier traverses every partition
+up to bin permutation by assigning each successive object either to
+an existing bin with room or to the first unused bin. It compares the
+selected upper bound to every competing lower bound. Relabeling
+equal copies of the same certified zero is harmless. When needed it
+can prove a common maximizing endpoint instead. In that test, a
+center control at the endpoint dominates every other control by
+twice the power coefficient error bound. This suffices because all
+Bernstein controls on $I$ of any $x^j$ at a degree $\ge j$ belong
+to $[-1,1]$, by expanding $(p-(1-p))^j$ and elevating. A common
+maximizer proves $K=1$ even if the enclosures of many candidates
+overlap.
+
+At $q=2$ we run the Hungarian calculation of
+Section~\ref{sec:matching} directly on positive rational ratios, using
+multiplication in place of adding log costs. The independent proof
+format is even simpler. It charges each object a positive rational
+price $p_i$ below its squared singleton norm. For \emph{every} pair
+$i,j$, one rational probe must give
+\[
+                |x-z_i^{\rm true}|^2 |x-z_j^{\rm true}|^2\ge p_i p_j
+\]
+using the certified disks. Thus the leading coefficient times
+$\prod_i p_i$ is a lower bound for the squared cost on the raw input.
+It remains valid if endpoint classification or an assignment proposal
+was numerically inaccurate.
+
+\input{covercert}
+
+\subsection{Dyadic filters and gates}
+From the selected bin centers we form complex polynomials and round
+in Chebyshev coordinates after scaling down by upper norm bounds.
+The output gives real and imaginary coefficient lists for each filter,
+along with a positive rational output multiplier. The verifier checks
+the norm of each squared modulus on $I$ and expands the product.
+The absolute Chebyshev coefficient sum of the residual must be at most
+$2^{-44}$. This check is separate from the original change $S-R$,
+which is bounded by the interval tree. Neither condition silently
+permits extra degree.
+
+For $p=(1\pm T_d)/2$ the compiler uses $d$ identical projector
+steps, and for a general binary quadratic it uses the explicit
+square-root formula in Section~\ref{sec:examplesinfo} for $p$ and
+$1-p$. In that formula, with $\tau^2=p(0)-\beta^2$, a factor on
+the unit circle has coefficients $((\sigma-\tau)/2,\beta,
+(\sigma+\tau)/2)$. These proposals use high-precision dyadics.
+In the general case it estimates outer factors of $p$ and $1-p$
+by a log Fourier transform followed by Newton corrections to
+their autocorrelations. For related spectral synthesis
+see~\cite{Berntson}. A small positive floor regularizes the initial
+proposal. We check the resulting gates directly. Each program contains an initial nonzero
+integer vector $v$ representing $v/\|v\|_2$ and a list of integer
+rays $u$. The gate for a ray is
+\[
+               I+(z-1)\frac{u u^\top}{u^\top u}.
+\]
+These are exactly unitary on the circle. The checker propagates
+integer numerator coefficients and a common squared denominator.
+The autocorrelation of the successful component gives its exact
+cosine coefficients. Their difference from the desired coefficients
+has absolute sum bounding the local probability error.
+
+For a product of probabilities use the sum of the local errors times
+the multiplier. For arbitrary scores of range $A$, a coupling
+bounds the change in expectation by $2A$ times the sum of local
+total variation errors, counting repeated trials. For a mixture
+use this estimate term by term. These are errors of a specified
+program with ideal rotations and walk calls. A hardware gate set,
+imperfect state preparation and noise require further estimates.
+
+\section{Numerical comparisons}\label{sec:numbers}
+
+The main grid contains 26 rational inputs and 111 certificates, with
+degree up to 128. It includes 53 direct partitions over original and
+perturbed responses. The generator and tables distinguish the raw
+signal multiplier $A$ from the normalized direct $K^2=A/\norm S$.
+For signed successes the range is their total absolute weight.
+For scored outcomes it is the sampled range, which can be smaller
+than the sum of individual absolute weights in an expansion into
+all strings.
+
+\subsection{Targets and comparators}
+The endpoint inputs use $r=\fl{k/2}$ and
+\[
+ R(x)=\left(\frac{1+x}2\right)^{2r}
+            \left(\frac{m x-1}{m-1}\right)^{2(D-r)} .
+\]
+The choices $(k,q,m)=(2,4,5),(4,8,11),(6,8,11),(2,32,31)$
+all peak at $1$ by the critical point test of
+Proposition~\ref{prop:two}. We also vary the cap on the first
+input, test the wave $T_D^2$ and use a two-quadrature filter
+\[
+          (3T_D/5-T_{D-2}/4)^2+(T_{D-1}/2+1/50)^2 .
+\]
+Other tests use $x^{24}$ and, for $k=2$, the even-order Taylor
+truncation through $2D$ of $\exp(t(x-1))$. The latter targets
+$\Tr(\rho^2\exp(t(\rho-I)))$, with bias at most
+$t^{2D+1}/(2D+1)!$ on the density spectrum. We use $(q,t)=(4,2),(10,6)$.
+
+For a von Neumann entropy example, take $k=3$, $d=3q$ even and
+$H_j=\sum_{i=1}^j 1/i$. Truncating the expansion of $-\log x$
+in $1-x^2$ gives
+\begin{align*}
+ -x\log x &\simeq x H_{d+1}/2-x^3 R_d(x),\\
+ R_d(x)&=\frac12\sum_{j=0}^d(1-x^2)^j
+                                \sum_{i=j+1}^{d+1}\frac1i .
+\end{align*}
+This is the type of separation used in~\cite{Martyn,MSK}.
+Indeed $1-(1-x^2)^i=x^2\sum_{j<i}(1-x^2)^j$.
+The first trace is known since $\Tr\rho=1$.
+When every nonzero eigenvalue is at least $g$, the total discarded
+trace is bounded by
+\[
+                      \frac{(1-g^2)^{d+2}}{2(d+2)g^2}
+\]
+by summing the geometric tail before averaging with eigenvalue
+weights. We set $g=1/3$. Here $R_d$ has raw norm $(d+1)/2$.
+
+We compare the direct input, a carrier perturbation
+$R+(2+T_{2kq})/400$, and a mesh variant adding another reciprocal
+polynomial of norm at most $1/800$. The latter uses numerical signs
+as proposals for the construction in Section~\ref{sec:perturb}.
+We also test the folding construction with interval effects, its
+signed global-square variant, and the even-input decomposition of
+Martyn et al.~\cite[Appendix E]{Martyn}. For the last baseline
+we update coefficients in descending order using
+$T_{2mk+2r}=2T_{2mk}T_{2r}-T_{2mk-2r}$, $0<r<k$, $m>0$.
+Expand $T_{2k}(T_m)$ and $T_2(T_r)$ into powers and merge identical
+commutative words. The remainder may share a slot with one carrier,
+so this method has its own degree bound. We certify the actual
+collected identity. We do not assume that either signed expansion
+is an optimal dictionary solution.
+
+We replayed Cheng's root-pair and assignment routines~\cite{Cheng}
+on each direct instance. We supplied the high part by appending the
+$k$ low zero coefficients removed by the routine, normalizing
+rationally before conversion to floating point. Among 25 unperturbed
+inputs, nine proposals matched our certified objects, ten triggered
+the routine's odd real multiplicity rejection, and six failed our
+distance test. We use the resulting partition only after a complete
+match. On the degree-16 two-quadrature input its raw squared cost
+is about $929.72$, against $15.13$ for the certified optimum.
+This tests a pairing and ordering heuristic, with the grid norm
+replaced by a continuous certificate. We do not claim to reproduce
+the samples of~\cite{MSK}.
+
+\subsection{Ranges, errors and resources}
+All 26 exhaustive runs, covering 1,571 partitions in total, certified
+an optimum. This includes exhaustions of the \emph{changed} inputs
+for the two perturbations. The first Taylor input needed the common
+endpoint argument. Larger direct instances carry feasible upper
+bounds unless independently certified.
+
+\begin{table}[t]
+\centering\small
+\caption{Selected raw range bounds, rounded for display. The right
+column uses the even-input expansion with its own cap. A dash means
+that a method was outside the selected grid.}
+\label{tab:ranges}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Input $(k,q)$ & Direct & Carrier & All outcomes & Squares & App.~E\\
+\midrule
+Endpoint $(2,4)$ & 25.629 & 1.468 & 1.002 & 4.111 & ---\\
+Endpoint $(4,8)$ & 341.82 & 40.06 & 1.00002 & 3.513 & ---\\
+Endpoint $(6,8)$ & 6319.75 & 2223.76 & 1.00039 & 4.740 & ---\\
+Endpoint $(2,32)$ & 62.207 & 2.251 & 1.00000 & 1.502 & ---\\
+Wave $(2,4)$ & 33.971 & 34.165 & 1 & 9 & 9\\
+Wave $(8,1)$ & $3.39\cdot10^7$ & $3.41\cdot10^7$ & 92.429 & 381929 & 332929\\
+Two quadratures $(2,4)$ & 15.130 & 15.323 & 0.761 & 5.488 & ---\\
+Entropy $(3,8)$ & 12.503 & 47.960 & 12.500 & 19.450 & 411.05\\
+Entropy $(3,16)$ & 24.5003 & --- & 24.500 & 33.289 & 1395.87\\
+Thermal $(2,4)$ & 1.000 & 2.363 & 1.000 & 1.475 & ---\\
+Thermal $(2,10)$ & 1.000 & 2.493 & 1.000 & 1.337 & ---\\
+Power $(4,3)$ & 1 & --- & 1.011 & 5.666 & 166.98\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ranges} shows examples in which perturbation helps
+and examples in which it hurts. On the first endpoint input the
+unperturbed optimum has $K^2=25.62890625$. Increasing the cap to
+five and seven lowers it to $11.390625$ and $2.25$, respectively.
+For the carrier with the original cap the raw multiplier is about
+$1.468$, while $K^2$ for the changed normalized response is about
+$1.457$. At $(4,8)$ the mesh gives a smaller raw multiplier than
+the carrier but consumes more of the error budget, so it needs
+more shots under our rule.
+
+We use failure probability $1/20$ and total error $1/40$. With
+the implemented multiplier $A$ and total certified deterministic
+bias $b$, the reported sufficient count is
+\begin{equation}\label{eq:shots}
+                  \left\lceil \frac{2(3689/1000)A^2}{(1/40-b)^2}
+                  \right\rceil,\qquad b<1/40 .
+\end{equation}
+The program checks $\log40<3689/1000$ by a positive partial sum of
+the exponential series. When $b\ge1/40$ it gives no count. This
+occurs in all six rows for $d=6$ in the entropy example. Each shot
+in this table uses $k$ copies. A safe walk bound is $2q$ per slot
+or the listed depth of the App.~E word, using the Chebyshev block
+for each letter with fresh signal ancillas. A count without a gate
+file is an ideal-filter budget.
+
+\begin{table}[t]
+\centering\small
+\caption{Sufficient shots from~\eqref{eq:shots} and actual single-shot
+variances at spectrum $(2/3,1/3)$ for selected gate programs.
+The two methods of comparison can rank the same programs differently.}
+\label{tab:moments}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Input & Program & Depth & Shots & Variance\\
+\midrule
+Endpoint $(2,4)$ & Direct & 8 & 7,753,875 & 0.00418\\
+ & Carrier & 8 & 51,916 & 0.02511\\
+ & All outcomes & 8 & 11,853 & 1.00401\\
+\addlinespace
+Entropy $(3,8)$ & Direct & 16 & 4,036,144 & 55.23\\
+ & Carrier & 16 & 191,898,560 & 373.80\\
+ & All outcomes & 16 & 4,034,435 & 154.63\\
+\addlinespace
+Thermal $(2,4)$ & Direct & 8 & 11,805 & 0.35597\\
+ & Carrier & 8 & 134,524 & 1.06435\\
+ & All outcomes & 8 & 11,805 & 0.93371\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For 21 programs we calculated the first two moments for the actual
+integer rays at three spectra with exact rational arithmetic.
+For the second moment, sum the squared score under the ordinary
+marginals in~\eqref{eq:law}. For example direct joint success gives
+$A^2\prod_i\Tr(\rho p_i(\rho))$. Table~\ref{tab:moments}
+illustrates the distinction between a state-independent sufficient
+budget and a state-specific variance. On the first thermal input
+two methods have the same sufficient count of $11{,}805$, while
+the actual variances at the specified state differ by more than
+a factor of two. The largest circuit and
+coefficient residual bound in that suite was below $10^{-9}$.
+A separate floating-point check of both walk phases for 95 local
+circuits and of dense controlled permutations for the 18 programs
+with $k\le4$ agreed within $10^{-11}$ after normalizing moments by
+$\max(1,A)$ or its square.
+
+\subsection{Budgets using the second moment}
+We tested~\eqref{eq:soft} on the same 21 programs.
+For products the planner takes a grid in $[0,1]$ with an initially
+uniform distribution. For its current vector $m$ of ordinary slot
+means, it multiplies the mass at $x$ by
+$k^{-1}\sum_i p_i(x)/m_i$ and normalizes. It rounds the final
+reciprocals of the means to positive rational weights. Only the
+continuous test~\eqref{eq:dualv} on the implemented probabilities
+matters for the certificate. The procedure needs neither convergence
+of the grid iteration nor a supplied spectrum.
+
+For an outcome row let $b$ be the norm bound of its local multiplier
+(one if absent), $t_j$ its signed count table, $H=\max_j|t_j|$
+and $A=\sum bH$ over the rows. The row probability is $bH/A$,
+and conditional on this choice the magnitude at count $j$ is
+$A|t_j|/H$. The other signs disappear upon squaring.
+The unsigned count has a binomial law with an unknown mean parameter
+in $[0,1]$. Elevate the table of $t_j^2$ from degree $n$ to $8n$
+and take its largest coefficient $U$. The row contributes at most
+$AbU/H$ to the second moment. This works with the implemented
+probabilities since the repeated measurements are identical.
+
+\begin{table}[t]
+\centering\small
+\caption{Sufficient counts with the same gates, bias allowances and
+confidence. Here both columns use a tighter rational upper bound
+on $\log 40$ than Table~\ref{tab:moments}.}
+\label{tab:planner}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Input & Program & Range only & Second moment\\
+\midrule
+Endpoint $(2,4)$ & Direct & 7,753,622 & 302,535\\
+ & Carrier & 51,914 & 35,630\\
+ & All outcomes & 11,852 & 11,852\\
+Endpoint $(4,8)$ & Direct & 1,379,253,894 & 4,035,008\\
+ & Carrier & 38,658,431 & 4,539,409\\
+ & All outcomes & 11,805 & 11,805\\
+Wave $(8,1)$ & All outcomes & 100,845,593 & 58,958,176\\
+Two quadratures $(3,3)$ & All outcomes & 73,213 & 56,689\\
+Entropy $(3,8)$ & Direct & 4,036,012 & 4,035,158\\
+ & Carrier & 191,892,289 & 66,674,907\\
+ & All outcomes & 4,034,303 & 4,034,303\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:planner} uses the same total accuracy $1/40$ and
+failure probability $1/20$. To bound a log, reduce by powers of
+two to $x\in[1,2]$ and put $t=(x-1)/(x+1)$. Use the odd powers
+through 41 of the series for $2\operatorname{arctanh}t$
+and add $2t^{43}/(43(1-t^2))$. The variance-sensitive comparison
+between the two direct programs even changes direction on the
+second endpoint example. The certificate file stores enough
+information to recompute the scores, positive weights, shot counts
+and deterministic bias against the original polynomial. A signed
+histogram gives a rational estimate by~\eqref{eq:soft}. The planner
+chooses the least sufficient count among submitted candidates.
+It gives no guarantee of optimality over all instruments.
+
+\paragraph{Additional searches.}
+The seven quadratic-cap files use the price test. Their certified
+squared-cost ratios to optimum are below $1+10^{-8}$. At $k=6$ for
+$T_{12}^2$ the assignment is also separated from the other 719
+permutations by rational lower probes. Already at this size the
+composition in Section~\ref{sec:chebpairs} is suboptimal
+(Figure~\ref{fig:pair}).
+The ratios of optimized amplitude cost to composition at
+$k=6,8,12,24$ are approximately $0.98118,0.89912,0.83734,0.80401$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.84cm,y=1cm]
+\definecolor{inkblue}{RGB}{31,77,104}
+\definecolor{ochre}{RGB}{164,68,35}
+\foreach \s/\heading in {0/{Composition},8/{Optimal pairing}}{
+ \begin{scope}[xshift=\s cm]
+ \node[font=\small] at (2.5,2.55) {\heading};
+ \foreach \j in {0,...,5}{
+  \pgfmathtruncatemacro{\i}{\j+1}
+  \node[font=\footnotesize] at (\j,1.96) {$-a_{\i}$};
+  \node[font=\footnotesize] at (\j,-.35) {$a_{\i}$};
+  \ifnum\s=0
+    \draw[inkblue,line width=1pt] (\j,1.6)--(\j,0);
+  \else
+    \ifnum\j=0
+       \draw[ochre,line width=1.3pt] (0,1.6)--(3,0);
+    \else
+       \ifnum\j=3
+         \draw[ochre,line width=1.3pt] (3,1.6)--(0,0);
+       \else
+         \draw[inkblue,line width=1pt] (\j,1.6)--(\j,0);
+       \fi
+    \fi
+  \fi
+  \fill (\j,1.6) circle (1.7pt);
+  \fill (\j,0) circle (1.7pt);
+ }
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The first improvement for the tested wave with six quadratic
+factors. Columns index magnitudes $a_i=\cos((2i-1)\pi/24)$.
+Only the partners at columns one and four change.
+Each segment specifies two zeros of one factor.}
+\label{fig:pair}
+\end{figure}
+
+For $T_{24}^2$ with $k=8,q=6$ the base search gives raw squared
+cost $8.69\cdot10^6$. Trying four full bins and padding gives about
+$3204.66$, compared with $640533.15$ from the tested determinant
+search. The scored $T_6^2$ count elevated to eight trials has range
+$67/35$. At sixteen trials the corresponding range is about $1.32821$.
+The scalar target stays fixed in these comparisons, while the
+observable in~\eqref{eq:observable} changes.
+
+For a separate check of Lemma~\ref{lem:lift} take
+$R=(0.47T_{30}+0.33T_{13}+0.20)^2$, $k=24,q=18$. We use
+23 repeated coins and the pointer of 73 outcomes. We try several
+widths and check the degrees directly. Frequencies through $2q-1$
+in the pointer score can still be deconvolved exactly because
+$4q+1$ prevents aliasing. Above $q$ we bound the actual scores by
+their coefficient sums without invoking the constant-norm estimate.
+The selected width is seven, with certified range below $7.463$.
+The identity is checked by finite differences of the rational count
+tables and polynomial multiplication. This example tests the
+construction, with no optimality claim.
+
+\subsection{Balancing angles}\label{sec:angledata}
+Table~\ref{tab:angles} uses the construction of
+Theorem~\ref{thm:cyclic} with $N=q+1$. Number the roots from
+zero in angular order. For $r=k-2j$ interior marks use indices
+$\fl{l N/(r+1)}$, $1\le l\le r$. Replace each root by the left
+endpoint of a containing interval of length $2^{-40}$ on that
+grid. The checker evaluates the rational Chebyshev sum at both
+ends of each interval. The disjoint brackets account for all
+the roots. The reported norm products concern the resulting
+\emph{dyadic} sites with the original integer multiplicities.
+We compare cyclic assignment, reversing direction after each
+group, and the angle rule of Proposition~\ref{prop:balangle}.
+The verifier multiplies the actual real polynomials, checks
+the assignments, and encloses the group and full norms independently.
+In particular, on the last row the lower bound for cyclic assignment
+exceeds $1.9\cdot10^9$ and the angle rule costs less than $376$.
+These are costs of specified rules. The minimum can be smaller.
+
+\begin{table}[t]
+\caption{Rational instances with marked sites. The span column
+bounds the widest group of proxy angles in radians. The last
+three columns bound the product $K$ of amplitude norms after
+normalization, rounded upwards.}
+\label{tab:angles}
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$k$ & $q$ & Span & Cyclic & Reversing & Balancing\\
+\midrule
+2 & 15 & 0.201 & 466.004 & 4.846 & 4.846\\
+2 & 31 & 0.100 & 1972.614 & 4.862 & 4.862\\
+3 & 15 & 0.200 & 9221.459 & 99.407 & 14.988\\
+3 & 31 & 0.100 & 107583.215 & 279.371 & 12.849\\
+4 & 15 & 0.199 & 181022.377 & 285.000 & 47.811\\
+4 & 31 & 0.099 & 4491116.928 & 731.796 & 44.400\\
+5 & 23 & 0.132 & 24079712.482 & 5782.719 & 158.025\\
+6 & 23 & 0.134 & 1901316604.086 & 7410.693 & 375.286\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the separate two-thread examples $(1-T_q^2)^2$ with $q=4,16$,
+the verifier also recovers enclosures of the known squared costs
+$16q^4$ and $16$. The latter is obtained by balancing with a
+fixed ordering for ties, which puts the even and odd angular
+indices into separate groups. Normalizing the response and
+rounding a filter have separate error checks. With the alternative
+integer enclosures the same experiment reaches $q=64$. The
+squared costs are $16$ and $268435456$. The bounded dyadic
+implementation of the first choice has multiplier below
+$16.0000001$ and certified uniform residual at most $2^{-44}$.
+
+We also replayed angle balancing on all 53 product responses of
+the main grid using the same root disks. Its squared scale was
+strictly lower than for the stride rule on 41 responses, and
+strictly higher than for the reversing rule on 16. The remaining
+comparisons with these rules had overlapping enclosures. On
+the 26 responses with certified optima the largest upper ratio
+to the optimal squared scale was less than $11.391$, on the
+exact slack example with $k=2,q=7$. These tests support including
+several proposals in the search.
+
+\subsection{Short intervals for two threads}
+The construction in Theorem~\ref{thm:thin} uses a large quadrature.
+We implemented a smaller experiment in \ttt{cells.py} using integer
+conditional expectations. The asymptotic bound does not cover this
+variant.
+
+Use the separated integer grid from the proof after clearing
+denominators, and sort by real part. Try successive groups of
+two, three or six indices, including a final short group.
+Alternate net signs on odd groups. For groups of three also try
+reversing the first and last two odd groups if there are at
+least four. For an odd group add a point above the horizontal
+center at four times the maximum of one, the horizontal span
+and the largest height, rounding the center down. Give it the
+opposite sign to the excess. For each local choice weight the
+two complementary subsets by the floor of $2^{32}$ times the
+product of their Vandermonde moduli on this integer grid.
+
+For $m=4q$, take the projections $2mi/(m^2+i^2)$,
+$-m\le i\le m$, rounded to the same grid. At each step fix one
+group to minimize the conditional mean of the sum over probes
+and bins of the squared monic moduli. Also try fourth powers
+with groups of six. Independence makes the conditional mean of
+each term a product of short sums. Keep the best proposal by
+the product of the two grid maxima. Separately begin from each
+distinct proposal and use up to $4q$ steepest improving swaps
+for that grid objective. Retain the best resulting proposal.
+Both retained assignments go to the continuous verifier with
+the original disks. No grid decision certifies a uniform norm.
+
+We used all 16 direct responses at $k=2$, $D=2q$ and $q\le12$
+in the main experiment. The two retained choices together
+recovered the certified assignment up to equal copies on
+eleven of the twelve responses flagged optimal by the baseline.
+On the twelfth, the exponential at $q=4$, a different assignment
+also attains one by a common endpoint. This endpoint test also
+proves optimality for the unperturbed exponential at $q=10$.
+
+There was one strict improvement over the existing search.
+For the exponential with the mesh correction at $q=10$, the
+winner among the initial proposals made no swaps. Its certified
+squared scale was below $2.69071746$. A different proposal
+won the grid comparison after one swap. Its grid price was less
+than $0.99741$ of the initial winner's, yet its continuous scale
+exceeded $2.69078064$, as did the previous choice. The programs
+therefore retain both winners until continuous verification.
+
+\subsection{Coordinated root exchanges}\label{sec:cycles}
+Our test of larger moves uses the cyclic exchange neighborhood
+for partition problems~\cite{VLSN} and a subset recursion as in
+Held and Karp~\cite{HK}. We use products of rational bounds in
+place of sums of edge costs. This avoids rounding the logs of
+nearly equal quantities. These searches are distinct from
+maximizing determinants or solving exactly on two bins by the
+complementary partial products of~\cite{Endpoints}.
+
+At saturation take states $(j,B)$ for each bin $S_j$ and each of
+its $a$-element subsets $B$. An edge from $(i,A)$ to $(j,B)$,
+$i\ne j$, prices the replacement of $B$ by $A$ in $S_j$.
+A cycle using each participating bin exactly once carries out
+all its replacements simultaneously. The ratio of new to old
+squared cost is the product on this cycle of
+\[
+         \frac{\|P_{(S_j\setminus B)\cup A}\|^2}{\|P_{S_j}\|^2}.
+\]
+Here $P_S$ is the monic product on the indices in $S$.
+
+For proposal generation, choose a common grid of probes.
+Scale coordinates by $2^{40}$ and round the center to nearest
+integers. In both coordinates subtract one plus the scaled radius
+rounded up from the distance to the rounded center, with a floor
+at zero. Sum the two squares. Use the maximum of products of
+these lower proxies to score a row. The grid is the rational
+parametrization from the preceding experiment with $m=12q$,
+again rounded after scaling. For a fixed starting state in
+the least bin of the cycle, store the smallest path product
+to each final state for each visited bin subset. Appending
+one edge to a fresh bin and closing to the start gives the
+best ratio across allowed lengths, capped at one. Prefixes with identical
+state and subset have the same continuations and the same
+denominator after closing. Thus the recurrence can store
+integer numerators only. With $b=\binom qa$ there are at most
+$O(2^k (kb)^3)$ arithmetic operations for the recursion, excluding
+edge construction. We apply the best strictly improving grid move
+up to five times in this study. The final assignment competes
+with the original under continuous upper bounds, recompiling
+the filters if the choice changes.
+
+For verification, \texttt{cycle\_check.py} uses one supplied
+dyadic probe per edge. Round the root disks outward to dyadic
+rectangles. The product of squared distances to the rectangles
+at the probe is a lower bound on the numerator of the edge.
+Use a verified continuous upper bound for the incumbent denominator
+and round the ratio down in units of $2^{-42}$. A second recursion
+builds suffixes returning to a fixed state in the largest bin.
+Its minimum, truncated at one, is a certified lower bound on
+every squared cost ratio in the neighborhood. The probe values
+need not maximize any function. A bound of one certifies
+the absence of a strict improvement in the specified cycles.
+
+For example, take the six real roots
+\[
+                 (80,100,125,-71,-85,-116)/128 .
+\]
+Start with the first three paired with the last three in reverse
+order. For the unnormalized monic product, the products of
+amplitude norms for this partition, its best single swap,
+and the best of all fifteen pairings, have respective numerators
+\[
+                6468294393,\quad6555101175,\quad5955583725
+\]
+over $2^{34}$. These values follow by testing each quadratic at
+its two endpoints and its vertex. One three-bin cycle attains
+the unique minimum. The squared scale decreases even though all
+single swaps increase it.
+
+The eight examples in \texttt{cycles/study.csv} include this
+constructed example and seven selected responses from the main
+grid. These are development cases. We tested cycles of lengths
+two and three with $a=1$, also $a=2$ at $q=8$. Four certified
+upper bounds fell strictly below the original lower bounds.
+Six final assignments have lower ratio one throughout their
+tested neighborhoods. For the entropy polynomial at $(3,8)$
+the mesh response went from a raw squared scale above
+$47.54812$ to below $42.71837$ by exchanging two roots per
+participating bin. In the ideal rounded-filter experiment
+the sufficient count from~\eqref{eq:shots} changed from
+$250882410$ to $202503575$, including the truncation error.
+The unperturbed response had a smaller sufficient count than
+either. These comparisons include the polynomial rounding
+bound and exclude additional gate synthesis error.
+
+\input{countcases}
+\input{finitefilters}
+
+\subsection{Certified optima beyond enumeration}\label{sec:coverdata}
+In a separate grid the verifier of Section~\ref{sec:cover} proved
+optimality of all 24 selected partitions. This means optimality
+for the input polynomial with its actual algebraic roots. The
+optimum values themselves are enclosed, and the dyadic filters
+have separate residual checks. The extra Taylor case uses $t=4$.
+The extra entropy-polynomial cases use $R_D$ at $k=8,12$ to test
+splitting. The entropy interpretation of the trace formula above
+requires $k=3$.
+
+\begin{table}[t]
+\centering
+\caption{Higher-degree optimal partitions. The ratio
+compares the optimal squared scale to composition on waves and
+to the starting partition on the other inputs. Ratios are
+rounded to six decimals. The columns headed Rows and
+Kept count possible bins and those below the initial exclusion threshold.
+The last two columns count pair-tree and direct recursion nodes
+in the stored proofs, excluding proposal work.}
+\label{tab:cover}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Input & $(k,q)$ & Ratio & Rows & Kept & Pairs & Direct\\
+\midrule
+Wave & $(10,3)$ & 1.000000 & 4,060 & 33 & 0 & 11\\
+Wave & $(11,3)$ & 0.990662 & 5,456 & 33 & 0 & 19\\
+Wave & $(12,3)$ & 1.000000 & 7,140 & 140 & 0 & 120\\
+Wave & $(13,3)$ & 0.989007 & 9,139 & 39 & 0 & 17\\
+Wave & $(14,3)$ & 0.895747 & 11,480 & 46 & 0 & 25\\
+Wave & $(15,3)$ & 0.988323 & 14,190 & 210 & 0 & 194\\
+Wave & $(16,3)$ & 0.896757 & 17,296 & 82 & 0 & 65\\
+Wave & $(24,3)$ & 0.764498 & 59,640 & 909 & 55 & 50\\
+Wave & $(6,4)$ & 0.962718 & 10,626 & 23 & 0 & 5\\
+Wave & $(8,4)$ & 0.808412 & 35,960 & 34 & 0 & 7\\
+Quadratures & $(12,3)$ & 0.957875 & 7,140 & 112 & 0 & 224\\
+Entropy & $(12,3)$ & 0.999407 & 7,140 & 36 & 0 & 15\\
+Taylor & $(8,3)$ & 1.000000 & 2,024 & 1,592 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the wave at $q=3$, composition is optimal at each $2\le k\le10$.
+The first failure is $k=11$, and composition is optimal again
+at $k=12$. The equality checks identify full preimages of the outer
+roots by their order. Table~\ref{tab:cover}
+includes the subsequent strict improvements. At $k=24$ there
+are more than $2\cdot10^{61}$ unordered partitions of the 72
+objects, using $72!/((3!)^{24}24!)$. The basic prices alone leave
+a factor of about $1.1152$ between the incumbent upper bound and
+the lower bound. Only 909 rows need further attention.
+The second pricing stage uses 34 subsets. Every one of its 28
+leaves is checked by rational arithmetic. These are results on
+specific instances. Neither the size of a candidate list nor the
+observed tree size controls the worst-case search time.
+
+We also counted all optimal root partitions on this grid, ignoring
+bin order, choices of conjugate and scalar redistribution.
+The strict exclusion test in Section~\ref{sec:cover} applies to
+each of the 24 certificates. The two integer counts agree in
+every case. There are 21 unique optima, including the wave with
+24 cubic factors. The waves at 14 and 16 cubic factors have
+$3^2=9$ and $15^2=225$ optimal partitions respectively.
+The Taylor example has $568\,142\,920\,800$. The counts help
+explain why repeating an optimization can give a different exact
+partition even when the levels of the objective are well separated.
+
+\input{relbench}
+
+\subsection{A statistical certificate from observed counts}
+For a finite-sample demonstration at $D=kq$, $k\ge4$, we use a three-batch
+variant of Section~\ref{sec:rounds}. Take $m=\fl{k/2}$, $p=q$.
+Thus $m\ge2$, as required in~\eqref{eq:tail}.
+Use the two centered batches of~\eqref{eq:varfit} and separately
+record the mean $\widehat u$ of $k$-cycle signs. No oracle for the
+largest eigenvalue is used. Write $N_Y,N_Z,N_0$ for their respective
+numbers of rounds. We show how to certify a confidence interval
+directly from the resulting counts. This calculation does not
+require $k\ge C\log(1/\eta)$.
+
+At a candidate largest eigenvalue $\lambda=\cos\theta$ put
+$s=1-\lambda$ and $E_j=\min(s^j,2^{2-j}s^2)$. Use five tests of
+individual failure probability $\delta/5$. Three concern the sample
+mean $w$ of the sign for each batch, of size $N$ and cycle length $j$.
+They require
+\[
+       |w-\lambda^j|\le E_j+
+                   \sqrt{5(1-\lambda^{2j})/(N\delta)} .
+\]
+This follows from~\eqref{eq:tail} and the variance bound for a sign
+with mean at least $\lambda^j$. The two remaining tests require
+\begin{align*}
+ \|Y-\widehat v_Y C(\theta)\|_*
+       &\le 2 E_m+\sqrt{5(4/m+4s^2)/(N_Y\delta)},\\
+ |Z-\widehat v_Z g(\theta)|
+       &\le 2 E_m+
+            \sqrt{5((2g(\theta)+4s)/m+4s^2)/(N_Z\delta)} .
+\end{align*}
+Use~\eqref{eq:varfit} and Markov's inequality at the \emph{true}
+eigenvalue. The union bound covers that value with probability at
+least $1-\delta$. There is no additional union over the fitted grid.
+Enclose the union of
+$[\lambda^k R(\lambda)-E_k,\lambda^k R(\lambda)+E_k]$
+over the surviving candidates. Its midpoint has the corresponding
+half-width guarantee on the coverage event.
+
+The checker bisects $[0,1]$ with rational arithmetic. It discards a
+subinterval only if a test fails throughout it. On $[a,b]$ use the
+derivative bound $\min(j^2,j/\sqrt{1-b^2})$ for $T_j$ with the
+first term at $b=1$. Early stopping retains the entire range on a
+surviving interval. The discrete Fourier scores use a cosine Taylor
+enclosure with $\pi$ checked by Machin's identity. The checker also
+supports a sparse Chebyshev target of absolute coefficient sum at most
+one. A numerical fit of~\eqref{eq:objective} is supplied as an optional
+point estimate. We clip it to the certified interval. The confidence
+claim uses the interval, independently of the quality of that fit.
+
+\begin{table}[t]
+\centering\small
+\caption{Simulated $95\%$ intervals for $T_{kq}^2$, rounded outwards.
+The final column counts nominal rounds in millions. Histograms are
+sampled in aggregate.}
+\label{tab:confidence}
+\begin{tabular}{@{}lrrrlr@{}}
+\toprule
+Spectrum & $k$ & $q$ & Trace & Interval & Rounds\\
+\midrule
+Near pure & 8 & 1 & 0.45152 & $[0.43847,0.46500]$ & 17\\
+ & 16 & 4 & 0.46834 & $[0.45304,0.48318]$ & 33\\
+ & 32 & 1 & 0.46417 & $[0.45169,0.47864]$ & 65\\
+ & 32 & 8 & 0.46885 & $[0.45446,0.48342]$ & 65\\
+ & 64 & 8 & 0.46888 & $[0.45333,0.48224]$ & 129\\
+$(29,2,1)/32$ & 16 & 4 & 0.18394 & $[0.17775,0.18981]$ & 33\\
+$(1,1,1)/3$ & 16 & 2 & $1.01\cdot10^{-9}$ & $[-0.00007,0.00012]$ & 33\\
+Pure & 32 & 4 & 1 & $[0.99877,1.00000]$ & 65\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:confidence} uses $N_0=10^6$, $N_Y=N_Z=10^6 k$.
+The near-pure spectra are $(m_0,1)/(m_0+1)$ with $m_0=3(kq)^2$,
+so $kq\arccos\lambda$ stays near $\sqrt{2/3}$.
+We simulated multinomial occupancies of the eigenvalue labels in
+the proof of Theorem~\ref{thm:rounds}, then the sums of outcomes
+conditioned on these occupancies and signs. This produced the
+histograms without instantiating billions of quantum systems.
+All eight intervals contain the traces computed from the separate
+rational spectra. On the flat spectrum the raw fit was about $0.001295$
+and lay outside the tighter interval. The verifier is deterministic
+given the histograms. The probability guarantee assumes ideal,
+independent sampling of rounds. Floating-point simulation and a
+particular set of seeds do not certify a physical sampling law.
+
+We also used just the $10^6$ signs of the $k$-cycle batch.
+Let $h$ be the empirical frequency of negative signs among $N$
+draws, $u$ its true probability, and $p=1-2u$. By the binomial
+Chernoff bound, except with probability at most $\delta$,
+\[
+                  |\sqrt h-\sqrt u|\le\sqrt{\log(2/\delta)/N}.
+\]
+Indeed for either tail at $v$ the exponent per draw is the binary
+relative entropy of $v$ with respect to $u$. This dominates squared
+distance of their square-root vectors by Jensen's inequality applied
+to the log of the square-root likelihood ratio. Use
+$\lambda^k\le p\le\lambda^{k-1}$ and $p-\lambda^k\le E_k$ to
+enclose $\lambda$ and bound the trace as above.
+All eight intervals covered the computed traces. On the near-pure
+inputs $(k,q)=(32,1)$ and $(32,8)$ their widths were about $0.0451$
+and $0.4443$. These sign-only runs use fewer rounds than
+Table~\ref{tab:confidence} and do not measure any local lists.
+
+\section{Scope of verification and open questions}\label{sec:scope}
+
+The Lean~4 development checks the Chebyshev leading coefficient
+inequality from just the extrema, the associated lower bounds for complex products, signed
+products and finite trees of polynomial probabilities at full degree,
+the binomial second-moment calculation and the multiplication of
+pairwise price bounds for quadratic certificates. It proves
+the abstract recursion and the price inequalities with subset
+penalties in Section~\ref{sec:cover}, conditional on valid
+rows and local bounds. It also checks
+the rational transform and the two-sided exponential estimate for
+finite independent samples. For an input split into real linear
+factors on $I$, it proves the polynomial quotient and remaining
+degree under relative error, including endpoint zeros. It checks
+the obstruction for positive sums of degree-capped nonnegative terms.
+For $(1-T_q^2)^2$ the declarations
+\ttt{sine\_normalized}, \ttt{sine\_optimum} and \ttt{sine\_split}
+prove normalization, the optimum four for complex factors
+and the endpoint cost $4q^2$ of the explicit split. The
+identification of that split with cyclic order is separate.
+A separate development imports
+the exact factorization development of~\cite{Direct} and specializes
+it to $D=kq$. In particular its quantified statements give
+\[
+     (2q)^{2k}\le K_{\min}^{\,9}
+       \quad\text{on a witness},\qquad
+     K_{\min}\le (12288q^2)^{k-1}\quad\text{on every input}.
+\]
+It also checks the stronger witness exponent $h_k$ in integer-power
+form and the supremum of the corresponding infima as a real number.
+In addition, \ttt{worst\_peak} proves
+\[
+ W(k,q)\le(16\ee)^k(192(1+\log(1+q)))^{k-1}q^{e_k}
+\]
+including the floor in~\eqref{eq:locationpower}.
+The relative version of the witness lower bound has the additional
+factor $\sqrt{1-\eps}$ for $0\le\eps<1$.
+Products are tested at independent points of the interval,
+equivalent to using the product of maxima by compactness.
+The discrepancy route also gives $(2q)^{734836 k}$.
+The transfer lemmas formalize balanced rounding in
+the zero-sum hyperplane, decomposition into zero-sum vectors with
+entries in $\{-1,0,1\}$ and the bounded error of one feedback
+step. The profile file verifies the spare term in
+\eqref{eq:spareprofile} and the slope bound on $V$ from finite
+pair inequalities. It proves the active rounding and interpolation
+estimates, geometric growth across skips and cancellation of
+the constant tests from \eqref{eq:otherside}.
+The theorem \texttt{probe\_sorted} verifies the additive form of
+\eqref{eq:twoprobes} under the threshold and cardinality conditions,
+and \texttt{probe\_pair} verifies the two-object price inequality.
+The strict comparison of two covers given their price
+inequalities is \texttt{strict\_prices}. With the rates multiplied
+by $k$, \texttt{one\_boundary} and \texttt{two\_boundaries}
+check the sums giving $k/3$ and $3k/8$ in
+Theorem~\ref{thm:sparse}. The analytic reduction to those
+finite sums is separate.
+For Section~\ref{sec:critical}, \ttt{triple\_dual} proves
+\eqref{eq:tripledual} for any singled-out variable and
+\ttt{triple\_active} checks equality on both parameter ranges.
+The finite weighted comparison for the lower bound
+in~\eqref{eq:criticalcertificate} is \ttt{grid\_mass}.
+The continuous reduction and the interval arithmetic for
+the kernel are separate.
+The theorem \texttt{exchange\_barrier} checks that the
+two squared norms cannot both yield a product improvement
+under the degree and alternating evaluation hypotheses used
+in Proposition~\ref{prop:wavebar}. The strictness and padding
+arguments there are separate.
+For the two exchange bounds the proof uses a finite
+substitute for Lemma~\ref{lem:diskprod}, given below.
+The sharper constants in Theorem~\ref{thm:location},
+the separate two-thread constructions, the uniform bound in
+Theorem~\ref{thm:records},
+transport, peak asymptotics, perturbation, sharp calibration
+rates, nonlinear estimation and numerical certificates have analytic
+or executable checks outside this mechanization.
+
+\paragraph{A finite product proof used in Lean.}
+For the $n$ distances $d_i=|x-z_i|$ put
+$r_i=\#\{j:d_j\le d_i\}$. Then
+\[
+             \prod_i\max(d_i,r_i^2/(24n^2))\le \|P\| .
+\]
+Indeed, if any distance is increased, take the largest such distance
+and let $r$ be its rank. Each of the first $r$ enlarged distances
+is at most $r^2/(24n^2)$. Inflating every original distance to at
+least twice this threshold costs at most $2^r$ by taking a circle
+mean in~\eqref{eq:ellipse}. The finite formal version of this step
+in~\cite{Direct} reflects the inner zeros across the circle and
+uses maximum modulus. We recover a factor $2^{-r}$ on the first
+$r$ terms, as required.
+
+Next add $h=m^2/(96n^2)$ to every original distance. Relative to
+the rank bound this costs at most
+\[
+   \prod_{j=1}^n\left(1+\frac{m^2}{4j^2}\right)
+     \le\prod_{j=1}^n\left(\frac{(j+m)^2}{j(j+2m)}\right)^2
+     \le\binom{2m}m^2\le16^m .
+\]
+The ranks can only increase under ties. The first inequality follows
+by expansion and the second by cancellation of factorials.
+Use $n=kq$, $m=k-1$ and bound $1+q+2 S_{ij}$ by $768q^2 Y_{ij}$
+with the notation of~\eqref{eq:pairloc}. This holds since
+$768q^2 h\ge2$. Multiplying as in~\eqref{eq:pointwise} now gives
+the constant $16\cdot768=12288$.
+
+For the varying radii let $a=\max\{1/q,\sqrt{1-|x|}\}$ and
+$L=1+\log(1+q)$. Add $a/(96qL)$ instead. When $a=1/q$
+the preceding proof works with $m=k$. Otherwise a second rank
+bound holds with $a r_i/(8n)$ in place of $r_i^2/(24n^2)$.
+Indeed the two unit-circle preimages of $x$ are separated by
+$2\sqrt{1-x^2}\ge2a$. For $|u-x|\le a t/4$, $0<t\le1$, the
+inner inverse Joukowski coordinate $w$ of $u$ has
+$(1-|w|)a\le2|w||u-x|$ by the product of the two chord lengths.
+Thus the norm on this circle grows by at most
+$(1+t/2)^n\le2^{nt}$, as needed for the same rank proof.
+The additive enlargement then costs at most $(16\ee)^k$ by
+the preceding product estimate and
+\[
+ 1+\frac{k}{12Lj}\le\left(1+\frac{k^2}{4j^2}\right)
+                  \exp\left(\frac{k}{L(k+j)}\right),
+        \qquad \sum_{j=1}^{kq}\frac1{k+j}\le\log(1+q).
+\]
+Use the quadratic term when $j\le k$ and the exponential otherwise.
+The signed cancellation in~\eqref{eq:pairloc} also has a finite
+proof. The negative swap coefficient $-w_{ab}$ is the product
+of the Lagrange cardinal polynomial at $a$ evaluated at $b$
+and its counterpart at $b$ evaluated at $a$. Their row sums
+are one by interpolation between the two bases. In the count
+of pairs the formal proof subtracts the least depth on a
+given side and inducts on the smaller set of positive depths.
+This gives the stated constant and exponent.
+
+\paragraph{Open questions.}
+For fixed $k$ the power $h_k$ is attained by the repeated-root
+construction. Theorem~\ref{thm:records} puts the unrestricted exponent
+between $h_k$ and $k-1$ in the sense of lower and upper limits.
+Even at $k=2$ we do not know whether the power is $1/2$
+or whether the cost divided by $\sqrt q$ stays bounded.
+The saving for real roots in~\cite{Endpoints} does not settle
+these questions. For the two-bin exchange rule, Proposition~\ref{prop:radius}
+leaves a logarithmic gap when the exchange size grows.
+The all-precision laws in
+Theorem~\ref{thm:one} determine orders on a log scale. Finding
+sharp constants and practical constructions for the worst inputs
+at intermediate precision remains open. The statistical
+bounds are for the specific round operations of
+Section~\ref{sec:rounds}. At fixed $q$, Theorem~\ref{thm:jets}
+reduces intermediate precision to finite problems. Theorem~\ref{thm:curve}
+characterizes the limiting base by paths in a weighted polynomial
+problem. The first loss occurs on the scale $\log(2q)$
+in~\eqref{eq:stattransition}. Finding its leading constant and
+finite-size bounds near it remains open. None of these statistical bounds rules out faster
+algorithms with general coherent access.
+
+\paragraph{Contributions and reproducibility.}
+The direct cost and its use in a trace estimate come from
+\cite{Martyn}. The balanced benchmark follows the research note
+\cite{Note} and the companion study \cite{Direct}. The method
+of endpoint correction comes from~\cite{Endpoints}. The
+fixed-width polylogarithmic loss and several steps of the argument
+also appear in~\cite{Quantitative}. Here the loss above $q$ per
+additional bin is uniform in width, as is the polynomial exponent
+for the construction. This paper also develops the bounds using peak locations, the sharp
+worst exponent of interlacing, the angle assignment estimate,
+the change of assignment on nested intervals,
+the bound for sampled partitions,
+the subquadratic algorithm for two unrestricted factors,
+the integral bound for changing signs in that algorithm,
+the fractional allocation rate, quadratic pairing
+analysis, several-site exponents, Hermite interpolation and
+boundary corrections for few sites, the obstruction for all splits,
+precision and spare-degree laws, the two-site repair threshold,
+coefficient field bounds, the cost of reoptimizing only part of a
+partition, approximation schemes for the optimum, the sharp
+paired-root bound, classical hardness at fixed local degree and
+near the sorting threshold, certificates for two-bin optima,
+Gaussian allocation, error and budget laws, the transition to
+interior probes, strict price certificates, common maxima through
+equal-weight quadrature, the effect of imposing local parity,
+comparison of outcome models, and
+statistical round bounds including the Taylor coefficient reduction and the limiting curve.
+Nazeeh Abdul-Hadi set the research questions, comparison priorities
+and verification requirements. Generative AI assisted with mathematical
+derivations, drafting, programming, formal proofs and independent
+fresh-context checks. The ancillary files contain sources, inputs,
+certificates, tables, formal statements and replay instructions.
+The internal checks do not constitute external peer review.

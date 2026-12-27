@@ -1,0 +1,603 @@
+\section{Approximating the minimum for a given root list}\label{sec:countopt}
+
+A polynomial worst-case bound need not give a small ratio to the
+best allocation of a particular input. Here we give two approximation
+schemes. They concern the optimization of an \emph{exact} product.
+The tolerance $\delta$ in this section is relative error in squared
+cost, unrelated to the tolerance for changing the response or to
+measurement error.
+
+Use $n=D\ge1$ indexed objects, $k\ge2$, $n\le kq$, with the degree
+cap in~\eqref{eq:ratio}. The input consists of Gaussian rational
+sites $z_i$, and $0<\delta\le1$ rational. They may also be centers
+certified to within $\delta/(10^6 n^3)$ of the corresponding
+objects. We use geometric hypotheses on the centers. The output
+is an assignment of the original indices.
+
+\begin{thm}\label{thm:groupopt}
+Suppose all but $b$ of the centers have distance at least
+$a\in(0,1]$ from $I$, for rational $a$. There is a deterministic
+algorithm returning an assignment with squared cost at most
+$1+\delta$ times the minimum, in bit time
+\[
+   2^{O(p\log(2p))} B^{O(1)},\qquad
+   p=kb+\ceil{k^5/(a\delta^2)},
+\]
+where $B$ is total binary input length. In particular, for fixed
+$k,a,b$ this is an efficient polynomial-time approximation scheme.
+The parameter $b$ may instead count distinct exceptional
+centers, with their repetitions kept together for counting.
+\end{thm}
+
+\begin{thm}\label{thm:coneopt}
+Suppose there are at most $b$ distinct centers in $I$.
+Every center $u+\ii v$ outside $I$ must satisfy
+\[
+                  |v|\le\dist(u,I).
+\]
+For fixed $k,b$ there is a fully polynomial-time approximation
+scheme for squared cost. Its bit time is at most
+$(2kn/\delta)^{O(k(1+b))} B^{O(1)}$ with no prescribed clearance.
+\end{thm}
+
+The unrestricted sweep of~\cite{Direct} has time
+$B^{O(1)}\exp(O(k\log^3(2n/\delta)))$. Its endpoint subclass
+has an FPTAS by load rounding. Theorem~\ref{thm:coneopt}
+also allows the maximizing probes to move with the allocation.
+In Theorem~\ref{thm:groupopt}, the key is to impose integrality
+only on the number of objects of each class assigned to each bin.
+The characteristic feature of this relaxation is an additive
+log error independent of the population of each class.
+The use of a bounded number of integral variables and subsequent
+rounding has precedents in scheduling, e.g.~\cite{Jansen}.
+Moment control here is related to the close-pair proof
+in~\cite{Endpoints}. We have arbitrary fractional assignments with
+integral margins, and must preserve all those margins during rounding.
+
+\paragraph{A common finite objective.}
+Up to an additive constant the log cost of an allocation
+$\mathcal B$ on the centers is
+\[
+       \sum_{j=1}^k \max_{x\in I}\sum_{i\in B_j}
+               (\log|x-z_i|-\log\max(1,|z_i|)).
+\]
+The outer normalization in~\eqref{eq:ratio} is irrelevant when
+comparing assignments. Working on the centers changes the sum of
+the log monic norms by at most $\delta/1000$ for \emph{every}
+allocation. Indeed, for a polynomial $P$ of degree $d\ge1$ with a
+linear divisor $x-z$ write $P=(x-z)Q$. Choose two
+points within $1/(2d^2)$ of a maximum of $|Q|$ at that distance
+from one another. Markov gives $|Q|\ge\norm Q/2$ there, and one
+point has $|x-z|\ge1/(4d^2)$. Thus $\norm Q\le8d^2\norm P$.
+For maximum displacement $\sigma$, use successive single changes, each
+costing at most $1+8d^2\sigma$, so the log loss over all bins
+is at most $8n^3\sigma$.
+
+Use an equally spaced grid of $M=\ceil{10^4 n^2/\delta}$
+points $-1+2(j+\theta)/M$, $0\le j<M$. Choose $\theta$
+among $l/(2n+1)$, $0\le l\le2n$, so that each center's horizontal
+distance to the grid is at least $1/(2M(n+1))$. Modulo one, the
+forbidden interval from each real part excludes at most one
+candidate. By Markov's inequality the loss in the log of a
+bin norm is at most $4d^2/M$, including the two ends.
+Write $l_i(x)$ for the normalized log term above.
+All grid entries have magnitude $O(\log(2n/\delta))$.
+For $\abs{z_i}>2$ the ratio is between $1/2$ and $3/2$, and
+otherwise use the grid clearance. Compute rational entries
+$\tilde l_i(x)$ to error $\sigma_0$ on a common dyadic mesh of
+order $\sigma_0$, where $0<\sigma_0\le\delta/(1000n)$.
+Squared ratios are rational, so the logarithm computation in
+Section~\ref{sec:records} applies. The resulting sum of row maxima
+differs from the true objective up to the same additive constant
+by at most $\delta/100$ on any integral allocation.
+
+\paragraph{Integer counts and a fractional assignment.}
+For every center and bin use a variable $X_{ij}\ge0$, with
+$\sum_j X_{ij}=1$ and $\sum_i X_{ij}\le q$. Partition the
+centers into classes $C$ to be specified. Require
+$\sum_{i\in C}X_{ij}$ to equal a separate integer variable
+for each $C,j$. Minimize $\sum_j y_j$ with constraints
+\[
+                 y_j\ge\sum_i X_{ij}\tilde l_i(x)
+                 \qquad(x\text{ on the grid}).
+\]
+Every integral assignment is feasible with its grid score.
+By the fixed integer dimension theorem of Lenstra~\cite[Sec.~5]{Lenstra}
+and its improvements by Kannan and by Frank and Tardos, in the
+form stated in~\cite[Theorem~1]{Bredereck}, we may use
+$2^{O(d\log(2d))}$ times a polynomial in the program length for
+$d$ integer variables. Feasibility suffices. Bisect the objective
+to additive error $\delta/100$ in a bounded range using the
+entry bound above. Fix each integer variable by binary search
+for the smallest feasible value with the previous ones fixed.
+The residual rational linear program gives a fractional solution
+of polynomial bit length. Empty classes need no variables.
+
+We give a rounding fact used in choosing the classes.
+Within one class keep the object sums and the integral
+bin sums fixed. Form the bipartite graph of the entries strictly
+between zero and one, on objects and bins in the class.
+Take separate copies of the bin vertices in different classes.
+Every incident vertex has degree at least two by integrality.
+Within any collection of whole classes the dimension of the
+space of perturbations on these entries preserving the sums is
+\[
+                       d'=|E|-|V|+\#\text{components}.
+\]
+Indeed on choosing a spanning forest one may freely specify
+the entries off the forest and then solve along it by leaf removal.
+In such a collection any one bin, counting its copies together,
+is incident to at most $2d'$ fractional edges. Each nonforest
+edge gives a simple fundamental cycle, using the bin at most
+once on that cycle. An edge not on any such cycle would be a
+bridge. Summing the margin equations with opposite signs on
+one side of that bridge would make its value integral.
+
+Take a region made of whole classes, centers represented by
+complex numbers $z$, and an origin $c$. Suppose all
+$|z-c|\le r/16$ and each class has diameter at most $\xi r$.
+For all bins preserve the fractional moments
+$\sum_i X_{ij}(z_i-c)^l$ for $1\le l\le m$. When $d'>2km$,
+move to a boundary along a nonzero null direction on the
+fractional graph preserving these moments too. Never change
+an integral entry again. Start with $m=n$ and descend through
+$m=1$. At the end of each stage $d'\le 2km$. For every $l\ge1$
+the moment of order $l$ in each bin can subsequently differ
+from its original value by at most
+\begin{equation}\label{eq:marginmoment}
+             4k l^2\xi r (r/16)^{l-1}.
+\end{equation}
+At the end of stage $l$ that moment was exact and the bin had
+at most $4kl$ incident fractional edges. Subtract the power
+at one reference site per class because the margins are fixed.
+Use the difference of powers on each changing edge. For $l>n$
+use all entries from the start instead. The estimate holds
+regardless of subsequent choices preserving margins and fixed
+entries.
+
+\paragraph{Classes for separated roots.}
+For Theorem~\ref{thm:groupopt}, take each distinct exceptional
+center as its own class. Round its bin totals directly, assigning
+the indicated integer counts. Its log contribution does not
+change. Reflect the other centers to the upper half-plane.
+First treat those of modulus at most four. Let $r_0$ be the
+largest power of two at most $a$. Use layers $r=r_j=2^j r_0$
+through one, containing centers at distance in $[r,2r)$
+from $I$, and in the top layer all remaining bounded centers
+at distance at least one. Use an axis-parallel square grid of
+side $r/16$ starting at zero, choosing boundary ties consistently.
+There are $O(1)$ occupied horizontal rows and $O(1/r)$ squares
+in each. Within each such square take a finer square grid so
+that every class has diameter at most $\xi_j r$, using
+$O(\xi_j^{-2})$ classes per square, with
+\[
+                 \xi_j=\rho(3/4)^j,\qquad
+                 \rho=c_0\delta/k^2
+\]
+for a sufficiently small absolute $c_0$. Thus the total number of
+classes is $O(1/(a\rho^2))$ by summing the ratio $8/9$.
+For centers of modulus greater than four use $z_i'=1/z_i$ and
+a single region centered at zero with radius $1/4$, taking
+$O(\rho^{-2})$ classes of diameter at most $\rho$.
+For these centers the normalized log is $\log|1-x z_i'|$.
+
+Perform the moment procedure separately in each coarse square,
+taking $c$ its center, and in the reciprocal region with $r=4$,
+$\xi=\rho$. For the latter finish by moving to integral entries,
+preserving margins alone. This is possible since any remaining
+cycle gives a direction. The series for $\log|1-x z_i'|$
+and~\eqref{eq:marginmoment} bound the error there by $O(k\rho)$
+per bin and probe.
+
+In each horizontal row of a layer, process the squares from left
+to right. On the entire prefix so far, preserve just its complex
+first moment in every bin while reducing $d'$ to at most $2k$.
+All squares started this pass with their first moments exact,
+so at the end of each prefix step its first moments are exact.
+After the row, finish by the same cycle rounding as before.
+It follows that in each bin the final first-moment errors
+$\Delta_c$ of individual squares satisfy
+\begin{equation}\label{eq:prefixprice}
+            \left|\sum_{c\ \mathrm{in\ any\ prefix}}\Delta_c\right|
+                     \le4k\xi_j r .
+\end{equation}
+Indeed that prefix, at its last exact stage, had at most $4k$
+fractional edges incident to this bin. Centering in different
+squares does not matter since each class total is fixed.
+
+For a real probe $x\in I$ and occupied square put $d=|x-c|\ge r/2$.
+In the log series about $c$, the constant term cancels, up
+to the object normalizations addressed below. By
+\eqref{eq:marginmoment}, the terms of order $l\ge2$ have
+total error at most $C k\xi_j(r/d)^2$ per bin in this square.
+These bounds sum to $O(k\xi_j)$ on the row by horizontal
+spacing. The linear terms have total error bounded by
+\[
+                 \left|\sum_c\frac{\Delta_c}{x-c}\right|
+                                  \le C k\xi_j .
+\]
+Use~\eqref{eq:prefixprice} and summation by parts.
+On the whole horizontal line at this height the reciprocal
+has supremum $O(1/r)$ and variation $O(1/r)$ by integration
+of $|x-c|^{-2}$, since the height is at least $r/32$.
+Summing over rows and layers gives $O(k\rho)$ per bin.
+In these estimates the normalizations $-\log\max(1,|z_i|)$
+for the bounded objects may change a bin's field by a constant.
+The constants cancel on summing bin maxima since each object
+has total assignment one both before and after rounding.
+
+The total change in the grid objective computed with exact logs
+is therefore $O(k^2\rho)\le\delta/100$ on choosing $c_0$ small
+enough. For example take $c_0=2^{-28}$. Indeed for
+$t=r/(16d)\le1/8$, $\frac14\sum_{l\ge2} l t^{l-2}<1$, so
+the constant for the higher terms in one square can be taken
+as one. Each horizontal band $hr\le|x-\Re c|<(h+1)r$ has
+at most 34 centers in a row. Hence $\sum (r/d)^2<200$.
+The reciprocal variation and end value together cost at most
+$32(1+\pi)/r$. There are at most 66 rows per layer and
+$\sum\xi_j\le4\rho$. Including the reciprocal region, which
+costs at most $32 k\rho$ per bin, the error is below
+$2\cdot10^5 k^2\rho$. The entry approximation costs at most $n\sigma_0$ also
+for a fractional assignment. All pivots are rational with polynomial
+bit cost. Moments through degree $n$ have polynomial bit length.
+Clear denominators and use an integral null vector of polynomial
+bit length from minors. In each pivot the common denominator of
+the fractions need only acquire a factor equal to the modulus
+of the direction entry hitting its bound. The total number of
+such pivots is at most $kn$. The number of integer variables is
+$O(kb+k/(a\rho^2))$. This proves Theorem~\ref{thm:groupopt},
+since all log losses together are below $\delta/8$ and
+$\exp(\delta/4)\le1+\delta$.
+
+\paragraph{A small set of moving peaks.}
+For Theorem~\ref{thm:coneopt}, divide the grid at the distinct
+real centers in $I$. Each of the at most $b+1$ nonempty pieces
+consists of consecutive grid points. Each individual exact log
+is concave within a piece since
+\[
+     (\log|x-u-\ii v|)''=
+         \frac{v^2-(x-u)^2}{((x-u)^2+v^2)^2}\le0 .
+\]
+Choose $\sigma_0=\delta/(1000 n M)$. Guess for each bin
+and each piece a grid point maximizing the exact sum of that
+bin on the piece. Retain in a dynamic program the exact
+loads and rounded sums for each bin at its guessed points and
+at their immediate neighbors in their own pieces, when present.
+Add one object at a time to any bin with spare capacity and
+keep one path for each equal state. At termination require
+every stored neighbor of bin $j$ to be at most $2|B_j|\sigma_0$ above
+its guessed point. Minimize the sum over bins of their largest
+rounded values at the guessed points, over all guesses and
+surviving states.
+
+The optimum induces an accepted state with the true grid
+maximizers as guesses. On any path representing an accepted
+state, in the exact logs a neighbor can be at most
+$4|B_j|\sigma_0$ above the guess in bin $j$.
+Concavity makes every difference in the outward direction
+at most this large. Hence the exact piece maximum is within
+$4M|B_j|\sigma_0$ of the guess, even for a piece with just
+one or two points. The total missed log cost is at most
+$4Mn\sigma_0$, besides the entry, grid and center errors.
+This again suffices after squaring. Each recorded value has
+$(2n/\delta)^{O(1)}$ possibilities by the mesh and entry
+bounds. There are at most $M^{k(b+1)}$ guesses and
+$O(k(b+1))$ stored coordinates. This proves the time bound.
+Neither scheme requires exact comparisons between algebraic
+critical values.
+\hfill$\square$
+
+\subsection{Exterior pairs. A sharp bound and a decision threshold}
+\label{sec:paired}
+
+Let $D$ be even, $0<D\le kq$, and consider
+\begin{equation}\label{eq:paired}
+ R(x)=\prod_{i=1}^{D/2}(1-c_i^2 x^2)^2,\qquad 0<c_i<1 .
+\end{equation}
+These targets have norm one attained at zero. All the roots are
+real and outside $I$. Each object gives a linear factor $1+c_i x$
+or $1-c_i x$, so every bin has a concave log on $I$ and norm at
+least one. This is a particularly simple case of
+Theorem~\ref{thm:coneopt}. Despite the approximation guarantee,
+recognizing when there is no loss is hard even quite close to
+a family admitting a sorting algorithm.
+
+\begin{thm}\label{thm:paired}
+For even $q$ the minimum is always one. For odd $q$ let
+\[
+  r=(D-k(q-1))_+,\qquad
+  L_q=(1+1/q)^{(q+1)/2}(1-1/q)^{(q-1)/2}
+\]
+with $0^0=1$. The supremum of the minimum over~\eqref{eq:paired}
+is exactly $L_q^r$. In particular $\log L_q=1/(2q)+O(q^{-3})$
+as $q\to\infty$.
+\end{thm}
+\begin{proof}
+A complete pair can be put in one bin without loss. This suffices
+for even $q$ or $r=0$. Otherwise $r$ is even. Split the $r/2$
+smallest pairs between $r$ distinct bins, giving one single factor
+to each. Fill these bins to $q$ with complete pairs and the others
+to $q-1$ in the same way. For a bin with a singleton of slope $c$,
+set $y=c|x|$. Its magnitude is at most
+$(1+y)(1-y^2)^{(q-1)/2}$ since the other slopes in that bin are
+at least $c$. The maximum over $0\le y\le1$ occurs at $1/q$.
+Conversely take all $c_i$ equal to $c\ge1/q$ for $q>1$.
+At least $r$ bins are full in any allocation. Each has unequal
+numbers of the signs. At the test $x=\pm1/(cq)$ favoring its
+majority the magnitude is at least $L_q$. For $q=1$ let
+$c\uparrow1$. Expanding the logarithms gives the asymptotic.
+\end{proof}
+
+Now set $k=2$, $D=2q$ and $q=2m+1\ge3$. Write the slopes in
+nondecreasing order. Let $\Delta=c_q-c_1$ and
+\[
+    d_*=\sum_{i=1}^{m+1}c_i-\sum_{i=m+2}^{q}c_i,\qquad
+    H(x)=\prod_{i=1}^{m+1}(1+c_i x)\prod_{i=m+2}^q(1-c_i x).
+\]
+\begin{prop}\label{prop:ordered}
+If $d_*\ge0$, the allocation $H(x),H(-x)$ is optimal, with
+amplitude cost $\max_{0\le x\le1}H(x)^2$.
+In particular this applies whenever $\Delta/c_1\le1/m$.
+For distinct slopes with $d_*>0$ the optimal root allocation is unique
+up to bin order.
+\end{prop}
+\begin{proof}
+Label the bin with more positive signs $A$ and the other $B$.
+For $x\ge0$ on $I$, each of $A(x),B(-x)$ is at least $H(x)$.
+Indeed among $q$ factors with at least $m+1$ positive signs
+the smallest product selects the $m+1$ smallest positive
+slopes and $m$ largest negative slopes in absolute value.
+For the proposed allocation $(\log H)'(0)=d_*\ge0$,
+so a maximum occurs at a nonnegative argument. If $d_*>0$
+such an argument is strictly positive. Distinct slopes then
+make the selection strict against every different allocation.
+Finally $d_*\ge c_1-m\Delta$.
+\end{proof}
+
+For rational slopes use the parameter
+\[
+ s=\max(0,m-\ceil{c_1/\Delta})\quad(\Delta>0),
+ \qquad s=0\quad(\Delta=0).
+\]
+Thus $s$ counts how far the minimum number of increments of
+size $\Delta$ needed to offset $c_1$ falls below $m$.
+The following result concerns exact classical allocation.
+The hardness of the unit decision in~\cite{Direct} used positive
+quadratics with endpoint maxima. Here every full response has
+a single interior maximum, and every bin log is concave.
+
+\begin{thm}\label{thm:decision}
+On the two-bin inputs above, an exact optimum can be found in time
+$q^{O(s+1)} \mathcal L^{O(1)}$ for binary input length $\mathcal L$. Deciding
+whether the minimum equals one is NP-complete and is
+$\mathrm W[1]$-hard parameterized by $s$. For every fixed
+rational $0<\gamma<1$ these hardness assertions already hold with all
+slopes distinct, $1/4\le c_i\le1/2$, and
+\[
+          \frac1m<\frac{\Delta}{c_1}
+                     \le\frac1m+3m^{-2+\gamma}.
+\]
+The decision statement takes the rational slopes as input.
+There is also NP-hardness for promised rational coefficient
+lists. The reduction does not give hardness for a fixed
+positive approximation tolerance.
+\end{thm}
+
+\begin{proof}
+In bin $A$ let $e_i$ be the indicator of including the plus of
+pair $i$ minus that of including the minus. Set
+$L=\sum e_i>0$, an odd integer, and $d=\sum c_i e_i$.
+The two functions $A(x)$ and $B(-x)$ both have log derivative
+$d$ at zero. The cost equals one exactly for $d=0$ by concavity.
+This proves membership in NP.
+
+Fix the number of plus factors in $A$. With $d>0$ we can improve
+or preserve the cost by exchanging a selected plus for a smaller
+plus, or a selected minus for a larger minus in absolute slope,
+as long as the new derivative remains nonnegative. In fact both
+$A(x)$ and $B(-x)$ decrease for $x>0$ and their maxima remain
+on the nonnegative side. With $d<0$ use the reverse exchanges
+and $x<0$. Each such change has size at most $\Delta$ in $d$.
+Thus for each possible number of plus factors it suffices to
+include the two sorted extremes and the allocations with
+$|d|\le\Delta$. This follows by continuing strict changes of
+the derivative towards zero, with ties in sorting irrelevant.
+
+For $\Delta>0$ put $z_i=(c_i-c_1)/\Delta$ and
+$N_-=\#\{i:e_i=-1\}$. If $|d|\le\Delta$ then
+\[
+ (m-N_-)+\sum_{e_i=1}z_i+\sum_{e_i=-1}(1-z_i)
+                  =m+(d-Lc_1)/\Delta <s+2 .
+\]
+There are at most $2(m-N_-)$ zeros among the $e_i$.
+Use reference signs $+1$ for $z_i<1/2$ and $-1$ otherwise.
+Each opposite sign costs at least $1/2$ in the sums.
+At most $2s+3$ indices can differ from the reference, counting
+zeros as changes. Enumerate those indices, including both
+possibilities (take both or neither) for a zero. Check the
+load and retain the best choice. At $\Delta=0$ use the sorted rule.
+
+All candidate norm products can be compared exactly in polynomial
+bit time. For clarity each bin maximum is at an endpoint or a
+real root of its derivative. For two nonconstant bins form the
+polynomial of all products of values at such arguments, allowing
+also complex derivative roots. One can use two univariate
+resultants, eliminating $x,y$ from $(x^2-1)A'(x)$,
+$(y^2-1)B'(y)$ and $T-A(x)B(y)$ in succession. It is nonzero,
+of degree $O(q^2)$ in $T$, with polynomial coefficient bit size
+by the determinant bounds. The same procedure compares two
+allocations by taking the product of their value polynomials.
+Its square-free part has distinct roots separated by at least
+$2^{-\mathrm{poly}(\mathcal L)}$ by the discriminant and the elementary
+root bound. Thus sufficiently accurate rational enclosures,
+with overlapping intervals tested against this separation,
+also certify equal values. Compute maxima to that accuracy by
+bisection of the decreasing log derivative, checking the two
+endpoints first. Polynomially many bits suffice by the elementary
+coefficient bound on derivatives on $I$.
+
+For hardness reduce from Clique with parameter $t$, the
+requested clique size. Use~\cite{Karp} for classical complexity
+and complementation of Independent Set in~\cite{DF} for the
+parameterized result. See also~\cite{ALW} on reductions from
+Clique to sums with a prescribed number of terms. We spell out the
+integer encoding since coefficients two are allowed in the
+subset test below. Take a simple graph on $N\ge t\ge2$ vertices.
+Use a label for each of $t$ vertex positions and one for each
+pair of positions. If necessary add one extra label so that
+the number of labels is even, say $2r$. Available objects are
+one choice of vertex at each position, one choice of ordered
+adjacent vertices at each pair, and a single choice at the
+extra label if present.
+
+Choose $m$ polynomially large in $N,t$, so that $H=m-r\ge m/2$,
+$H\ge2$, $r\le m^\gamma$, and $m+r+1$ exceeds the number of
+available objects by at least two. Use any fixed integer power
+large enough for the given $\gamma$. Let $q=2m+1$. Give each
+object an integer code in base $4q(q+N+1)$.
+There is a digit one in its label and zero at all other labels.
+For each incidence between a position and a pair there is one
+more digit. A vertex choice contributes its index at all its
+incidences, and a pair choice contributes $N$ minus the corresponding
+vertex index at its two incidences. Other entries are zero.
+The target $S$ has one in each label and $N$ at each incidence.
+Add padding codes to reach $m+r+1$ codes in all. One is zero,
+and every other padding code has one in a new leading digit
+and a distinct low offset from $0$ to $q$. The target is zero
+in the leading digit. All codes $b_i$ are distinct, with
+$P=\sum b_i>S$. For coefficients $a_i\in\{0,1,2\}$ the conditions
+\begin{equation}\label{eq:code}
+                    \sum_i a_i=2r,\qquad \sum_i a_i b_i=S
+\end{equation}
+are equivalent in feasibility to a clique. Indeed no carries
+occur. Each label then uses exactly one coefficient one, padding
+is excluded by the leading digit and cardinality, and the
+incidence digits enforce consistency. Conversely each ordering
+of a clique specifies such coefficients.
+
+Take $\lambda=1/(100q^4(P+S+1))$. Before dividing by four,
+use one low slope $1+\lambda b_i$ per code, and $H$ high slopes
+\[
+   1+1/H+\lambda\big((P-S)/H+j-(H+1)/2\big),
+                       \qquad 1\le j\le H .
+\]
+The total is $q$ slopes. They are distinct and after division
+lie in $[1/4,1/2]$. Their relative spread satisfies
+\[
+     1/H < \Delta/c_1 < 1/H+1/(10m^2)<1/(H-1).
+\]
+In particular $s=r$ and the stated promise holds since
+$1/H-1/m=r/(Hm)\le2m^{-2+\gamma}$. The promised bound
+is decidable by clearing a fixed rational exponent.
+In the equation $4d=0$ the entire perturbation
+due to $\lambda$ is at most
+$\lambda(2P+S+H^2)<1/H$. Thus
+\[
+                L+H^{-1}\sum_{\rm high}e_j=0 .
+\]
+This forces $L=1$ and $e_j=-1$ at every high slope.
+On the low slopes put $a_i=1-e_i$. The remaining count and
+perturbation equations are exactly~\eqref{eq:code}.
+Conversely a choice solving~\eqref{eq:code} sets $2r$ low
+signs to zero. Put both members of $r$ such pairs in $A$ and
+neither member of the others. The $H$ high minus and $H+1$
+remaining low plus factors complete its load $q$ with $d=0$.
+
+The code length, rational bit lengths and dense expansion all
+have polynomial size. The output parameter $s=r$ depends only on $t$,
+proving the parameterized claim as well. Even on no instances,
+choose any $2r$ low indices as zeros and otherwise follow the
+converse allocation. Then $|d|\le\lambda(S+P)/4<1/(400q^4)$.
+Tangents to the two bin logs at zero give
+$\log K_{\min}\le2|d|$. This explains the distinction between
+exact unit cost and approximation here.
+\end{proof}
+
+\subsection{The first hard local degree}\label{sec:fixedhard}
+
+The integrality of quadratic matching in Section~\ref{sec:matching}
+marks a computational boundary. The construction in~\cite{Direct}
+already precludes an FPTAS at cap four unless $\mathrm P=\mathrm{NP}$.
+The corresponding endpoint reduction at cap three follows
+by using exponents $3a_i-B$ in the same reduction from three-partition,
+with common ratio $1+1/(12B)$ for target sum $B$.
+Their absolute values are at most $B$ and their total is zero.
+A nonzero sum in one bin forces total positive excess at least one
+over the bins, giving the required inverse-polynomial gap.
+We give a version for real exterior roots with a common interior
+peak. It also treats every higher cap and distinguishes the
+parities for the paired class.
+
+\begin{thm}\label{thm:fixedhard}
+For variable $k$ and each fixed $q\ge3$, the decision whether
+the minimum cost is one is strongly NP-complete on inputs
+\[
+ R(x)=\prod_{i=1}^{kq}(1+c_i x)^2,\qquad
+ 0<|c_i|\le1/2,\qquad \sum_i c_i=0 ,
+\]
+specified by rational slopes with a common denominator.
+For odd $q$ the hardness already holds for~\eqref{eq:paired}.
+In each hard class, an FPTAS for the squared cost returning an
+allocation would imply $\mathrm P=\mathrm{NP}$. This obstruction
+also applies with a dense rational coefficient list as input
+and an allocation of the root occurrences as output.
+\end{thm}
+\begin{proof}
+The full log is concave with zero derivative at zero. Thus
+$\norm R=R(0)=1$. Use the bin amplitudes $\prod_{i\in A}(1+c_i x)$, which
+all equal one at zero. Other scalar normalizations preserve the
+product of the norms. Each such canonical amplitude has norm
+at least one. It attains
+one exactly when the sum of its slopes is zero. This proves
+membership for the listed inputs. For denominator $L$ a
+nonzero bin sum $d$ has $|d|\ge1/L$. The log of the positive
+bin amplitude has second derivative at least $-q$ on $I$,
+since $|c_i/(1+c_i x)|\le1$. Testing at $d/q$ shows that
+its log norm is at least $d^2/(2q)$. Thus any allocation
+failing a sum test has squared cost at least $1+1/(qL^2)$.
+
+Use the strongly NP-complete Numerical Three-Dimensional
+Matching problem~\cite[SP16]{GJ}. Its three lists have $m$
+positive integers each and a target $B$. A matching uses
+one entry from each list per triple, with every triple
+summing to $B$. We can assume the total is $mB$ since
+otherwise the answer is negative by inspection.
+Subtract $B$ from every entry of the third list and append
+$q-3$ lists of $m$ zeros. Denote the entries by $b_{ji}$,
+with $1\le j\le q$. Define integer labels
+\[
+       a_j=(2q+1)^{j-1}\ (j<q),\qquad
+       a_q=-\sum_{j<q}a_j .
+\]
+Take $M=1+q\max_{j,i}|b_{ji}|$, and put
+$h_{ji}=Ma_j+b_{ji}$, $L=2\max_{j,i}|h_{ji}|$.
+All $h_{ji}$ are nonzero. For the first construction take
+$k=m$ and the slopes $h_{ji}/L$. For the paired construction,
+at odd $q$, take $k=2m$ and include also every opposite slope.
+In both cases the total is zero and the height of the integer
+data stays polynomial on the strongly bounded instances
+for fixed $q$.
+
+A full bin with sum zero must have zero label sum since its
+remaining terms add to less than $M$ in absolute value.
+Let $d_j$ count original minus opposite occurrences of label
+$j$ in the bin. We have
+\[
+            \sum_{j<q}(d_j-d_q)(2q+1)^{j-1}=0.
+\]
+Since $|d_j-d_q|\le q$, successive reductions modulo $2q+1$
+give $d_j=d_q$ for all $j$. In the first construction their
+common value is one. In the second it cannot be zero by odd
+parity. It must be $1$ or $-1$, since the bin has size $q$.
+Consequently a bin uses each label once with a common
+orientation. Its first three entries give a matching triple.
+The bins of original orientation therefore give the required
+matching. Conversely pad a matching with the zero entries
+and repeat with opposite orientation when required.
+
+The output denominator is polynomially bounded in this
+reduction. An allocation within a factor $1+1/(2qL^2)$
+would therefore decide the source problem in polynomial time.
+Expansion has polynomial bit cost, and all roots are rational,
+so bins specified by their roots can be tested directly.
+\end{proof}

@@ -1,0 +1,130 @@
+\subsection{Relative error with exact zeros}\label{sec:relbench}
+The relative search in \ttt{relative.py} changes only a multiplier
+$H$, retaining the whole input $R$. It tries a constant rescaling,
+$1+\gamma T_{2u}$, the square adjustment~\eqref{eq:tilt} and
+\[
+ H=(1-\eps)\frac{(1-(\eps/3)T_v^b)^2}{(1-\eps/3)^2},
+                    \qquad vb\le kq-D .
+\]
+The last choice uses a product over $b$th roots of unity.
+The verifier certifies the displayed forms or tests the actual
+quotient against both bounds by Bernstein subdivision. It checks
+root objects of $R$ and $H$ separately. A two-site proposal
+sorts extra objects by their ratios at the two endpoints and
+accounts for each displaced ordinary root. The search also
+tries the general assignments of Section~\ref{sec:experiments}.
+
+The optional refinement fixes the bins and moves only surplus
+roots. Normalize each additional linear object at $1$. On a
+cosine grid try to put the log of the squared multiplier between
+zero and $\log((1+\eps)/(1-\eps))$ before multiplying by $1-\eps$,
+while making each bin peak at $1$. We apply damped least squares
+to the positive parts of the violations with a small margin away
+from $1$. Round the extra factors to $1+(p+\ii t)(x-1)$ with
+dyadic slopes. A sufficient certificate checks a common maximizing
+endpoint for the bins and $H(1)=1-\eps$. Then
+$K^2=(1-\eps)R(1)$ is minimal by evaluation at $1$.
+
+A rounded filter can lose relative accuracy near a single zero
+even with a tiny absolute error. For rational complex base roots
+we use common scalar rounding on each polynomial to keep the
+original zeros. In the separate implementation test the checker
+requires exact identity of the expanded, scaled dyadic product
+with $R$ times its own rational quotient. It controls the latter
+on the full interval. If needed, an extremal multiplier is moved
+slightly inside the tolerance before this second construction.
+These are filter certificates. Conversion to approximate quantum
+gates would need its own error analysis near zeros.
+
+\begin{table}[t]
+\centering\small
+\caption{Two-site examples with relative tolerance $1/100$.
+The first value is the optimal exact squared cost. The next two
+are upper bounds on the relative squared cost before and after
+refining the extra roots. All are rounded to six decimals.
+The last column gives a proof of optimality for the selected
+algebraic factors, when available.}
+\label{tab:relative}
+\begin{tabular}{@{}rrr rrr l@{}}
+\toprule
+$D$ & $k$ & $q$ & Exact & Initial & Refined & Proof\\
+\midrule
+8 & 2 & 4 & 25.628906 & 25.372617 & 25.372617 & Saturation\\
+8 & 2 & 5 & 11.390625 & 5.967338 & 5.967338 & Quartic\\
+8 & 2 & 6 & 5.062500 & 0.990000 & 0.990000 & Common peak\\
+8 & 2 & 7 & 2.250000 & 0.990000 & 0.990000 & Common peak\\
+8 & 3 & 4 & 25.628906 & 3.974530 & 3.974530 & ---\\
+8 & 3 & 5 & 11.390625 & 1.200215 & 1.200215 & ---\\
+8 & 3 & 6 & 5.062500 & 0.990000 & 0.990000 & Common peak\\
+8 & 4 & 4 & 25.628906 & 2.675920 & 2.675920 & ---\\
+8 & 4 & 5 & 11.390625 & 1.042150 & 0.990000 & Common peak\\
+8 & 4 & 6 & 5.062500 & 0.990000 & 0.990000 & Common peak\\
+8 & 5 & 4 & 25.628906 & 1.764737 & 1.764737 & ---\\
+16 & 2 & 12 & 4.299817 & 0.990000 & 0.990000 & Common peak\\
+32 & 4 & 10 & 79.496847 & 0.990000 & 0.990000 & Common peak\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:relative} uses the reflected form of~\eqref{eq:edge}
+with the ordinary site replaced by $1/5$ at $D=8$ and $1/11$
+otherwise. The endpoint multiplicity in the amplitude is one,
+except at $D=32$ where it is two. The peak tests of
+Proposition~\ref{prop:two} with the actual $B$ verify the first
+column of costs. At $D=8$, $k=2$ the first cap achieving $0.99$
+is exactly six by Corollary~\ref{cor:finite} and the construction
+at six. We checked 192 trials on 13 inputs, nine with certified
+algebraic minimizers. Write $A$ for the external multiplier of
+the saved dyadic filters $G_i$, so the squared cost of the
+implemented response is $A\prod_i\|G_i\|^2$. This product including
+$A$ attains $0.99$ in seven files. The stronger equality $A=0.99$
+holds in five of those files, including the $D=8$, $k=4$, $q=5$
+implementation reused at $q=6$. Section~\ref{sec:fields} explains
+the strict inequality on the two inputs with ordinary site $1/11$.
+A rejected
+candidate at $D=8$, $k=4$, $q=5$ passed \emph{every} grid test for bin norms at
+$\cos(j\pi/144)$, $0\le j\le144$. Two squared norms exceeded
+one, respectively at $-7323/10000$ and $9999/10000$.
+The rational test \ttt{relative\_tests.py} isolates the interior
+grid by the zeros of $U_{143}$ and verifies both violations.
+
+\paragraph{Checking a large degree without expanding it.}
+For the original reflected input of Theorem~\ref{thm:threshold}
+let $k=3$, $n=6\cdot10^{11}$, $t=3n$ and $\eps=1/8$.
+The least $d$ giving the absolute minimum is six.
+Indeed at $d=5$, $N=30$ we have $P_N\le N\Gamma_1+\log(1+\eps)$
+by $1+\eps\cosh(Nv)\le(1+\eps)\ee^{Nv}$ for $v\ge0$.
+Then~\eqref{eq:verticaltest} gives normalized log cost above one,
+using $\log t>28$, $\log(1-\eps)\ge-\eps/(1-\eps)$ and the
+alternating series for $\Gamma_1$.
+
+At $d=6$, $N=36$ use the polynomial in~\eqref{eq:compress} with
+$\alpha=7/152$ so $\cosh(36h)=20$. This finite choice only needs
+$\alpha\le\eps$. In the ordering of that construction the three
+extra lists are
+\[
+    \{1,\ldots,9\},\qquad\{18,15,13,11,10\},\qquad
+    \{17,16,14,12\}.
+\]
+Give the first bin the endpoint root and fill all remaining
+positions with ordinary roots. Isolate $\cos\theta_j$ by the
+sign changes of $T_{18}$ and $\cosh h$ by the increasing branch
+of $T_{36}$. These intervals prove $|\Im z_j|>1/200$.
+For a list $A$ with $m$ ordinary roots put
+$s=m/(1+10^{-9})-200|A|>0$. We have $\beta<10^{-9}$ and
+$B^{n+6}<12201$ by integer comparison. As in the peak argument,
+the right maximum is at $1$ and the ratio of the left maximum to
+that value is at most
+\[
+  12201\prod_{j\in A}\left|\frac{1+z_j}{1-z_j}\right|
+             \times\begin{cases}
+              1/(2\ee s),&\text{first bin},\\
+              1,&\text{other bins}.
+             \end{cases}
+\]
+The three bounds are below $0.82,0.86,0.80$, respectively.
+The file \ttt{large\_relative.py} verifies the strict peak tests
+against one without iterating over the repeated roots.
+The accompanying \ttt{relative/replay.py} also checks the three
+tighter numerical bounds. This example concerns
+degrees and norms. The required query depths would be very large.

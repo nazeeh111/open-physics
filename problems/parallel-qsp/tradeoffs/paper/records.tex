@@ -1,0 +1,772 @@
+\subsection{A uniform bound from finite endpoint corrections}
+\label{sec:records}
+
+\begin{thm}\label{thm:records}
+There is an absolute $C$ such that, simultaneously for $k\ge2$ and $q\ge1$,
+\begin{equation}\label{eq:records}
+ W(k,q)\le \left(q(\log(4q))^C\right)^{k-1}.
+\end{equation}
+One can find such a partition deterministically in polynomial bit
+complexity given indexed approximations to the roots, with the input
+convention at the end of the proof. In particular,
+$\limsup_{q\to\infty}\Gamma_q/\log q\le1$.
+\end{thm}
+
+The endpoint correction of \cite{Endpoints} uses limits of radial
+profiles and signed groups of total one. At fixed width
+\cite{Quantitative} already obtains a polylogarithmic loss and
+a polynomial search. Both its proof and ours select on unequal
+scales, test the supply of roots in rings and use extra room
+in the exchange bound for two probes on the same side.
+Here we need absolute constants. We use a common supply for
+all bins, round the slopes of a vector of sum zero and group
+the bins by a preliminary moment construction. This lets the
+width grow and gives one algorithm with polynomial degree
+independent of both parameters. The logarithmic losses in this proof
+are upper bounds.
+
+We give details of the selection argument first. Write
+$U(x,h;y)=\log\max(h,|x-y|)$ for $x\in\RR$, $h\ge0$, with
+real or complex $y$. In a clipping radius we use only positive
+values when a distance could vanish.
+
+\paragraph{One signed unit on intervals of unequal lengths.}
+\begin{lem}\label{lem:varunit}
+Let $I_i$ be disjoint intervals of lengths $l_i$ in $[0,1]$,
+with centers $a_i$, $\sum l_i\ge c>0$ and $l_i\ge 2^{-T}$,
+$T\ge2$. There are labels $\sigma_i\in\{-1,0,1\}$ of sum one
+with
+\begin{equation}\label{eq:varunit}
+ \sum_i \sigma_i U(x,\max(h,l_i);a_i)
+       =\log\max(1,h,|x|)+O_c(\log(2T))
+\end{equation}
+for all $x\in\RR$, $h\ge0$. The partial sums in spatial order
+are $O_c(1)$.
+\end{lem}
+
+\begin{proof}
+All constants in this proof can depend on $c$. We first give a
+rounding observation. Take a family of intervals $J_j$ with disjoint
+fivefold dilates in a fixed bounded interval, lengths $d_j$ in
+$[2^{-T-2},1]$, and $\sum d_j\gtrsim1$. There is a subfamily of
+total length $\gtrsim1$ such that for every real $x$
+\begin{equation}\label{eq:roundedlengths}
+ \sum_b \min(1,2^{-b}/\dist(x,E_b))\lesssim\log(2T).
+\end{equation}
+Here $E_b$ consists of the centers with $2^{-b-1}<d_j\le2^{-b}$,
+using zero for an empty class and one at a center.
+In fact for the original family the integral of a summand on the
+bounded interval is $O(p_b\log(C/p_b))$, $p_b$ the total length
+in that class. Integrate its distribution function, bounded at
+level $u\in(0,1)$ by $\min(C,Cp_b/u)$. Concavity bounds the
+sum by $O(\log(2T))$. Keep intervals containing at least one
+point where the sum is at most a sufficiently large multiple of
+this bound. For any $x$ choose a closest such witness among the
+retained intervals, one witness per interval. Its distance to
+any retained center $v_j$ is at most $2|x-v_j|+d_j/2$.
+This proves~\eqref{eq:roundedlengths} after retention. For a
+finite test, the summands can be rounded up to powers of two with
+a floor $1/(T+2)$ on nonempty classes. The resulting step function
+has polynomially many rational breakpoints for rational input.
+
+Use the retained family and put $E=\bigcup J_j$. Given a real
+point $a$ at distance $\gtrsim1$ from $E$, with all $J_j$ on one
+side and at distance $O(1)$, we can select some of these intervals
+so that their oriented endpoint differences have sum bounded by
+$O(\log(2T))$ at every probe once the distances are clipped at
+the individual lengths. At $a$, with no clipping, we can achieve
+a positive amount $\gtrsim1$, provided $\max d_j$ is sufficiently
+small. We need the same conclusion with smaller individual clips,
+at least $d_j/(C T^C)$.
+
+For this assertion we use the interval Ahlfors function as in
+\cite{Endpoints}, see also \cite[Lemma~3.3]{FY}. With a sign convention
+chosen for the upper half-plane, it is
+\[
+ f(z)=\tanh\left(\frac14\int_E\frac{\dd t}{t-z}\right)
+     =\int_E\frac{\beta(t)}{t-z}\,\dd t,\qquad 0\le\beta\le1 .
+\]
+Indeed the imaginary part inside the hyperbolic tangent is between
+zero and $\pi/4$ in the upper half-plane. Thus $|f|\le1$ and
+$\Im f\ge0$ there. Reflect and integrate along both sides of the
+intervals, using boundedness and decay at infinity. This gives
+$\beta(t)=\Im f(t+\ii0)/\pi$ almost everywhere. In particular
+$|f(a)|\gtrsim1$. For any $H>0$,
+\[
+ \left|\int_E\beta(t)K(t)\dd t\right|\le C,\qquad
+ K(t)=\frac{\one_{\{|t-x|>H\}}}{t-x}.
+\]
+The difference of $K$ and $\Re(1/(t-x-\ii H))$ has bounded integral
+norm $2\log 2$ by scaling.
+
+In each length class independently choose indicators $\lambda_j$
+by rounding the successive integrals $\int_{J_j}\beta$ to either
+$0$ or $d_j$ in spatial order, keeping accumulated error at most
+$2^{-b}$. Choose the nearer of the two resulting errors, since a
+target outside the rounding interval cannot increase the error.
+Within any interval the cumulative error is at most $2^{1-b}$.
+The same bound holds across all gaps in that class. For a given
+probe use $H=h$, increased to at least $d_j$ if $|x-v_j|\le
+3d_j/2$ for some $j$. There is at most one such $j$. The kernel
+on each class, including its jumps, can be extended through the
+central gap with total variation
+\[
+ O\big(1/\max(H,\dist(x,E_b))\big)
+\]
+on the real line. Indeed when the center distance is large compared
+with the class length use the two monotone tails and connect them
+across the missing interval. Otherwise the same conclusion follows
+from the increase of $H$ or from a gap of order the class length.
+In all cases the denominator is $\gtrsim 2^{-b}$. Integration by
+parts, also bounding the two boundary terms, and
+\eqref{eq:roundedlengths} give
+\[
+ \left|\sum_j\lambda_j\int_{J_j} K(t)\dd t\right|
+                \lesssim\log(2T).
+\]
+If $H=0$ there is a gap at $x$ and this follows by a limit.
+The integrals are differences of endpoint values of
+$U(x,H;\cdot)$. Changing to the requested clips, with the common
+lower limit $h$, affects at most one interval and costs $O(\log(2T))$.
+At $a$ the rounding error against $1/(t-a)$ is
+$O(\sum_{b:E_b\ne\varnothing}2^{-b})=O(\max d_j)$. This proves
+the assertion, choosing the orientation for positive gain. The
+gain is bounded above too by the total length and the distance to $a$.
+
+We now construct intervals for these differences. There is a
+distinguished center $a=a_i$ of length $l=l_i$ such that on the
+scales $r=1,B^{-1},B^{-2},\ldots$ with $r\ge C_1l$, apart from
+$O(1)$ exceptions, the intervals fully in
+$r/B<|t-a|<r$ and of length at most $\xi r$ have total length
+at least $c' r$. Here $B,C_1$ are sufficiently large fixed
+integers and $\xi$ is any sufficiently small fixed positive number.
+The constant $c'>0$ can be fixed before $\xi$.
+
+To see this restrict Lebesgue measure to the middle halves of the
+$I_i$. Outside a set of this measure at most $c/8$, every interval
+centered at the point of radius $u\le1$ has measure at least $c_0u$
+for sufficiently small $c_0>0$. For each bad point take a witnessing
+open interval and cover compact subsets by a finite subcover
+of multiplicity at most two, deleting redundant intervals.
+Their union has length at most three. Also
+\[
+              \int_{\RR}\sum_i\frac{l_i^2}{(l_i+|v-a_i|)^2}\dd v
+                    \le 2 .
+\]
+Choose a good point where this sum is $O_c(1)$ and move it to its
+interval center $a$. Distances to other centers change by at
+most a constant factor. For $r\ge C_1 l$ the ball of radius $r/2$
+has measure $\gtrsim c_0 r$, and deleting the ball of radius
+$2r/B$ leaves at least a fixed fraction for $B$ large. An
+interval of length $>\xi r$ whose middle half meets this region
+must have center distance $O(r)$ and length $O(r)$ by disjointness.
+The displayed sum bounds the number of such intervals over all
+scales by $O_{c,\xi}(1)$, each relevant at only $O_{B,\xi}(1)$
+scales. This proves the assertion by taking $\xi<1/B$.
+
+On each good scale rescale by $r$ and use the more populated side
+by length. Split the centers in each dyadic length class, in
+order, cyclically among $K_0$ lists, and pair consecutive centers
+in each list within that class. In one list a pair at class length
+$u$ (lengths in $(u/2,u]$) spans at least $K_0 u/2$.
+The intervals from the pairs are disjoint within a class.
+Consequently, in each list the sum of the lower bounds $K_0u/2$
+is $\gtrsim1$, with constant independent of $K_0$, if $\xi$ is
+sufficiently small after $K_0$ is chosen. Indeed at most a constant
+times $K_0$ centers per class need be lost in forming complete groups.
+Discard spans longer than $\eta$ or longer than $C_2 T K_0 u$.
+Their lost lower bounds sum to $O(K_0\xi/\eta+1/C_2)$, since the
+number per class above a threshold is at most its reciprocal.
+Choose $C_2$ large and $\xi$ small. Select in decreasing order
+of span, retaining disjoint fivefold dilates and dropping each
+conflicting span. The retained spans still have total length
+$\gtrsim1$. Indeed the original intervals $I_i$ for the paired
+centers of this list have total length $\gtrsim1/K_0$, but that
+alone would lose a factor $K_0$. Instead charge the whole segment
+of consecutive indices between the paired centers in their
+length class. It contains $K_0+1$ centers. The corresponding
+$I_i$ are disjoint, also across classes, and contained in constant
+dilates of the retained spans, proving the claim.
+
+Apply the rounding observation in each list, with endpoint clips
+given by the original intervals after rescaling. Their ratio to
+the span is at least $1/(2C_2 T K_0)$, and no larger than one
+for $K_0\ge2$. Choose $\eta$ sufficiently small for the gain
+estimate at $a$. The lower bound on that gain can be fixed
+independently of $K_0$. Take $K_0$ large enough to obtain at
+least $\log B$ altogether. This order of choices is consistent
+since the lower bound on total length was independent of $K_0$
+and $\eta$. Use enough lists to bring the cumulative gain
+over good shells to their number times $\log B$, with bounded
+error. At a given step use none if already above the new target,
+otherwise stop at the first overshoot or use them all.
+Every attained gain is positive and bounded.
+
+Give $a$ label $+1$ and use the resulting oriented differences
+on the other intervals. The signed counts have bounded prefixes
+since spans are disjoint in each list on each shell, and different
+shells use disjoint radial ranges. Put $v=\max(h,|x-a|)$.
+For $v\le r/(4B)$ the shell's effect differs from its gain by
+$O(v/r)$ found by integrating the kernel difference over its
+spans. For $v\ge4r$ the effect is $O(r/v)$ by the Lipschitz bound
+for the clipped logarithm on the shell. The bounded number of
+other shells cost $O(\log(2T))$ altogether. The first set of
+shells thus contributes $\log^+(1/\max(v,l))+O(1)$, allowing
+for the omitted scales and both cutoffs, where $\log^+ u=
+\max(0,\log u)$. Adding the term $\log\max(v,l)$ proves
+\eqref{eq:varunit}.
+\end{proof}
+
+\paragraph{Transfers among a growing number of bins.}
+For the rest of the proof put $n=kq$, $T=\ceil{\log_2(2n)}$,
+$L=\log(2T)$. First suppose $k\le T$. A probe is a pair
+$(x,h)$ with $x$ real and $h>0$. A centered bin sum is the
+sum of the $U(x,h;z_i)$ assigned to that bin minus $1/k$ of
+their total over the list in question.
+
+\begin{lem}\label{lem:transferunit}
+In a disk of radius $r>0$ centered at a real $e$ take $N$ roots,
+$C_0 k\le N\le n$. Fix a family of probes. Suppose that at each of them, for all $u\ge h$,
+\[
+                 \#\{i:|x-z_i|\le u\}\le C_1 N u/r .
+\]
+Here $C_1$ is fixed and $C_0$ sufficiently large.
+One can reserve a fixed sublist with the following choices, for
+every integer vector $v$ with entries in $\{-1,0,1\}$ and sum zero.
+Its bin counts are equal up to the increments $v_j$, and the
+centered bin sums satisfy
+\[
+    v_j \log\max(r,|x-e|,h)+O(L)
+\]
+simultaneously at all probes. The constants are independent of
+$k$ and the same reservation works for all $v$.
+\end{lem}
+
+\begin{proof}
+Translate and rescale to $e=0$, $r=1$. We construct disjoint
+intervals on $[-1,1]$ of total length $\gtrsim1$ with lengths
+$u_i$ and centers $a_i$. With each associate a tuple of $k$
+roots at distance $O(u_i)$ from $a_i$, each with clipped
+distance at least $c u_i/k$ at all probes. Start with the full
+interval and all roots. A node of length $u$ contains the roots
+still under consideration with real parts in it and imaginary
+parts of absolute value at most $u$. Send ties in real part
+to just one child. Stop if at least $k$ roots have clipped
+distance at least $u/2$ from every probe. Keep any $k$ of these.
+Otherwise discard the fewer than $k$ such roots, so all others
+have absolute height at most $u/2$, and divide into halves.
+Stop in any event when $u$ first falls below $C_2 k/N$, keeping
+any $k$ roots when possible and otherwise discarding the node.
+Here $C_2$ is a sufficiently large absolute constant and $C_0$
+larger still. At the last scale the asserted minimum follows
+from the probe count, which gives at least $1/(C_1 N)$ for every
+clipped distance. The discards number $O(N/C_2)$, while every
+nonempty node below the root holds at most $O(Nu)$ roots, using
+one of its roots' nearby probes and the count hypothesis.
+This proves the total length claim.
+
+Enlarge these intervals by a factor $A=T^3$, capping the lengths
+at one. If any length is capped, its single tuple works since
+the change of scale and the minimum distance cost $O(L)$.
+Otherwise keep a subfamily with disjoint fivefold dilates of
+the enlarged intervals and total enlarged length $\gtrsim1$,
+by decreasing greedy selection. Apply Lemma~\ref{lem:varunit}
+to the enlarged intervals after a fixed affine change of scale,
+increasing $T$ by an absolute factor if needed.
+For each nonzero label $\sigma_i$, use that tuple and put
+$1+\sigma_i v_j$ of its members into bin $j$. At uniform fictitious
+positions with the enlarged clips, this gives the assertion by
+\eqref{eq:varunit}. At most one enlarged interval has
+$|x-a_i|\le2Au_i$. There all replacements by actual clipped logs
+cost $O(L)$ per bin, by the minimum distance. The others cost at most
+\[
+       C\sum_i\frac{u_i}{|x-a_i|}\le C T/A ,
+\]
+where only these other intervals are summed. Indeed each distance
+annulus has total enlarged length at most a constant times its radius,
+and there are $O(T)$ relevant annuli, or a constant number for
+$|x|>4$. The centering contributes at most the same bound.
+Translation back adds $v_j\log r$ as required.
+\end{proof}
+
+
+\paragraph{Radii for testing a partition.}
+Work first with $n=kq$ distinct roots, of nonnegative imaginary
+part. Use a real grid $\mathcal X$ of step at most $1/(32n^2)$
+including both endpoints. Let $P$ be the full monic product,
+$M=\norm P$ and $M_0$ its grid norm, so $M_0\ge(31/32)M$ by
+Markov's inequality on real projections. For each $x\in\mathcal X$
+choose the unique $h_*>0$ with
+\[
+             \prod_i(|x-z_i|^2+h_*^2)^{1/2}=2M_0 .
+\]
+Let $h$ be the largest power of two at most $\min(1,h_*)$.
+This is our probe at $x$. We have $h\gtrsim n^{-2}$, by
+\eqref{eq:ellipse} at $x-\ii h_*$, and
+\begin{equation}\label{eq:testclip}
+         \sum_i U(x,h;z_i)\le\log(2M).
+\end{equation}
+The clipping is useful for two reasons. It is a circle average
+of an ordinary log distance and allows the use of curvature
+rather than an absolute sum of first derivatives.
+
+We recall the local curvature estimate of \cite{Endpoints}. With
+\[
+ m_x(s)=\sum_i\frac{s^2}{s^2+|x-z_i|^2},\qquad h_*\le R\le1-|x|,
+\]
+we have
+\begin{equation}\label{eq:curv36}
+ 1\le C\,m_x(R)h_*/R,\qquad
+ \#\{i:|x-z_i|\le u\}\le C\,m_x(R)u/R
+                 \quad(h\le u\le R).
+\end{equation}
+Here is the argument with the grid normalization. Write $m=m_x(R)$,
+and call distances $>10R$ far. Put $b=\sum_{\rm far}1/(x-z_i)$.
+In $|w|\le4R$ the far log product differs from the corresponding
+log product in the definition of $h_*$ by
+$\Re(bw)+O(m(|w|^2+h_*^2)/R^2)$. There are $O(m)$ other roots.
+Compare the log at height $h_*$ in that definition with the real
+log product averaged over $R/2\le|w|\le R$ on the side where
+$\Re(bw)\ge0$. Each near root contributes at least $\log R-C$
+to the average by direct integration. Thus
+\[
+ 1+R|\Re b|+
+    \sum_{\rm near}\log\frac{11R}{(|x-z_i|^2+h_*^2)^{1/2}}
+                       \le C m ,
+\]
+since $2M_0/M\ge31/16$. For $Q(w)=P(x+w)\exp(-\ii w\Im b)$
+it follows that $\log|Q|\le\log M+Cm$ in that disk and
+$\log|Q|\le\log M$ on $[-R,R]$. Hence on $|w|\le R/2$
+\[
+              \log|Q(w)|\le\log M+C m|\Im w|/R .
+\]
+Indeed the harmonic measure of the semicircular boundary in a
+half disk of radius $R$ is $O(|\Im w|/R)$ in this range, by
+odd reflection across the diameter and the interior gradient
+estimate. At $-\ii h_*$ the near factors dominate their values
+in the defining product, and the corrected far factors lose
+at most $Cmh_*^2/R^2$ in the log. This proves the first bound
+in~\eqref{eq:curv36}, also when $h_*>R/2$ by $m\gtrsim1$.
+Jensen's formula there with circle radius $8u$ proves the second
+bound for $h\le u\le R/32$, since $h_*\le2h$. For larger $u$
+use the near count.
+
+\paragraph{How far apart the corrections may be.}
+For each endpoint $e=\pm1$ put
+\[
+ d_i=|z_i-e|,\qquad N(r)=\#\{i:d_i\le r\},\qquad
+ B(r)=n+\sum_i1/\max(r,d_i).
+\]
+Assign each probe to its nearer endpoint, fixing ties. Set
+$r_x=\max(|x-e|,h_x)$, $t_x=-\log r_x$, and let $w$ be the
+largest depth $t_x$ on that side. Then $w\le C T$.
+On $0\le t\le w$ use the profile and its unused part
+\[
+ F(t)=\log\frac{B(\ee^{-t})}{B(1)},\qquad G(t)=t-F(t).
+\]
+The profiles can differ at the two ends. They vanish at zero.
+We claim, with absolute constants, that
+\begin{equation}\label{eq:decay}
+ 0\le F'(t)\le1-c_1\ \text{a.e.},\qquad
+ rB(r)\ge c(r/\ee^{-w})^{c_1}\quad (\ee^{-w}\le r\le1).
+\end{equation}
+Indeed put $v=\ee^{-w}$. If $v<1/4$ a deepest probe has
+$|x-e|\le v$ and $h_*\le2v$. We have $vB(v)\gtrsim1$.
+This holds directly if some $d_i\le4v$. Otherwise compare the
+product defining $h_*$ with $|P(x)|$ to obtain
+$1\lesssim \sum_i v^2/d_i^2\le v B(v)$.
+For $v\le r\le1/8$,
+\[
+                   N(r)\le C r\sum_{d_i>r}1/d_i .
+\]
+Compare the same product with the log product averaged on $I$
+at distances $5r$ to $6r$ from $e$. Every root with $d_i\le r$
+gains at least $\log(4/\sqrt8)$ in the average. The losses
+are at most a constant per root up to $12r$ by integrability,
+and $O(r/d_i)$ beyond. The whole average is at most $\log M$.
+Thus $F'(t)=N(r)/(r B(r))\le1-c_1$ almost everywhere with
+$r=\ee^{-t}$. For $r>1/8$ the term $n$ alone in $B$ gives the
+strict bound. The function is piecewise smooth and continuous,
+so integration proves~\eqref{eq:decay}.
+
+At any probe
+\begin{equation}\label{eq:recipsum}
+         \sum_i \frac{1}{\max(h_x,|x-z_i|)}\le C T B(r_x).
+\end{equation}
+For $r=r_x$, roots beyond $4r$ from $e$ contribute at most
+$2B(r)$. Within $4r$ there are at most $4r B(r)$ roots.
+If $h_x\ge r/4$ this suffices. Otherwise $R=r/2$ in
+\eqref{eq:curv36} has $m_x(R)\le C m_e(r)\le C r B(r)$.
+Sum the local counts on doubling radii and bound the
+remaining terms directly.
+
+\begin{lem}\label{lem:records}
+Fix a sufficiently large constant $K_0$ and a sufficiently
+small constant $\theta>0$. Use dyadic rings
+\[
+       R_j/2<d_i\le R_j,\qquad R_j=2^{-j},\qquad
+       s_j=-\log R_j\le w-C_3 L,\quad j\ge1 .
+\]
+Here $C_3$ is sufficiently large. A ring is available if its
+count $a_j$ satisfies
+\[
+               a_j\ge K_0 k,\qquad a_j\ge\theta m_e(R_j).
+\]
+On any depth interval in $[0,w-C_3 L]$ containing no available
+$s_j$ in its interior, the increase of $F$ is $O(1)$.
+\end{lem}
+
+\begin{proof}
+It suffices to bound $B(R_{b+1})/B(R_a)$ on a consecutive
+string $a\le j\le b$ of unavailable rings. Moving the two
+ends by bounded amounts has bounded cost because $F$ is
+$1$-Lipschitz. Write $B_0=B(R_a)$, $B_1=B(R_{b+1})$.
+By the proof of~\eqref{eq:decay},
+$N(r)/r\le(1-c_1)B(r)$ also at a jump of $N$.
+Therefore
+\begin{equation}\label{eq:strings}
+ c_1 B_1\le B_0+2\sum_{j=a}^b a_j/R_j,\qquad
+ \sum_{j=a}^b m_e(R_j)/R_j\le C B_1 .
+\end{equation}
+Indeed the second sum for one root is at most
+$\sum_j\min(1/R_j,R_j/d_i^2)\le C/\max(R_{b+1},d_i)$,
+restricting to the given string, with $1/0=+\infty$.
+Now $a_j\le K_0 k+\theta m_e(R_j)$.
+The $\theta$ term can be absorbed for small fixed $\theta$.
+The other term costs $O(K_0 k/R_{b+1})$, also absorbed since
+$R_{b+1} B_1\ge c\exp(c_1(C_3 L-\log 2))$ and $k\le T$.
+This proves the lemma.
+\end{proof}
+
+At an available ring take twelve disjoint reservations of
+Lemma~\ref{lem:transferunit}, first dividing its roots into
+twelve parts as equally as possible. Indeed for $u\ge h_x$
+smaller than $R_j/32$, any probe meeting a ring root within
+$u$ has $|x-e|\in[15R_j/32,33R_j/32]$. Use~\eqref{eq:curv36}
+with scale $R_j/4$, since $m_x(R_j/4)\le C m_e(R_j)$.
+This gives the required count $C a_j u/R_j$, also true for
+$u\ge R_j/32$. The bound for each part loses only a constant
+factor. Choose $\theta$ first, then $K_0$ and $C_3$.
+At a depth $s=s_j$ these reservations can give any integral
+count change $v$ of sum zero and $\|v\|_\infty\le12$.
+Decompose $v$ into twelve vectors of sum zero with entries
+in $\{-1,0,1\}$ by rounding $v/12$ to floors or ceilings
+preserving the sum. Subtracting leaves magnitudes at most
+eleven. Continue with the new bound.
+
+We need the actual contribution of a reservation at points
+much closer to the endpoint. Let $Q_s(x)$ denote the vector
+of centered clipped log sums over the twelve reservations, and use
+$Q_s(e,0)$ for evaluation at the endpoint without clipping.
+Then, writing $b_s=Q_s(e,0)+s v$, we have
+\begin{equation}\label{eq:localized}
+\begin{split}
+ \|b_s\|_\infty&\le C_*,\\
+ Q_s(x)&=-\min(s,t_x)v+\one_{t_x\ge s}b_s+
+ \begin{cases}
+  O(L),&|t_x-s|\le\log 8,\\
+  O(\exp(-|t_x-s|)),&\text{otherwise}
+ \end{cases}
+\end{split}
+\end{equation}
+on this side, with errors per coordinate. On the other side
+the corresponding formula is
+\begin{equation}\label{eq:otherside}
+                 Q_s(x)=v\log|x-e|+O(\ee^{-s}).
+\end{equation}
+All bounds are uniform in the permitted transfers.
+
+To verify this, translate $e$ to zero and rescale by $R_j$.
+For every real Lipschitz test on the closed half-annulus
+$1/2\le|z|\le1$, $\Im z\ge0$, the centered sum on one reserved
+list differs from its count change times any one test value by
+at most a constant times the Lipschitz constant. Extend the
+test to the plane with unchanged constant, for instance by
+the infimum of the cones from its graph. Moving each tuple
+to its center costs $O(1)$ times the Lipschitz constant, since
+the original intervals are disjoint and there are at most two
+objects per tuple in any bin. At the centers use the bounded
+spatial prefixes in Lemma~\ref{lem:varunit} and summation by
+parts. This argument covers a single tuple as well.
+Apply it to $\log|z|$ for the first bound, and for
+$t_x>s+\log 8$ to $\log|z-(x-e)/R_j|-\log|z|$, whose magnitude
+and Lipschitz constant on the ring are $O(r_x/R_j)$. For the
+latter claim write the difference as $\log|1-(x-e)/(R_j z)|$.
+There is no clipping in this case. For $t_x<s-\log 8$
+the clipped log differs from $\log r_x$ by $O(R_j/r_x)$
+and has Lipschitz constant of the same order in rescaled
+coordinates. On the other side, subtract $\log|x-e|$
+since $|x-e|\ge1\ge h_x$ and $R_j\le1/2$. The remaining test
+has magnitude and Lipschitz constant $O(R_j)$, proving
+\eqref{eq:otherside}. At comparable depths use
+Lemma~\ref{lem:transferunit}. This proves~\eqref{eq:localized}.
+
+\paragraph{Using the distance saved by two probes on the same side.}
+On each side choose available depths in increasing order,
+starting with the first, then each time taking the next depth
+at least $g_0$ past the last chosen one. Take $g_0\ge 10$ an
+absolute constant larger than $10(C_*+1)$. By
+Lemma~\ref{lem:records}, $F$ increases by at most a constant
+$C_4$ before the first and between consecutive chosen depths.
+After the last its increase is $O(L)$, or the total increase
+is $O(L)$ if there are none. Reserve at each chosen depth as
+above. All rings are disjoint, also between the two sides.
+
+The remainder is divisible by $k$. Use equal sizes and
+factor-two Vandermonde exchanges there. Write $Z_j(x)$ for
+the centered bin sums of the remainder with the clipped logs.
+If empty take all of them to be zero. Write $F_x$ for the
+profile at $t_x$ on the side of $x$. Fix one side and put
+$\tau_x=t_x$ on this side and $\tau_x=0$ otherwise. Then
+\begin{equation}\label{eq:pairprofile36}
+   (Z_i-Z_j)(x)-(Z_i-Z_j)(y)
+       \le 2\log n+F_x+F_y-2\min(\tau_x,\tau_y)+C L .
+\end{equation}
+Indeed average $\log|P_i(z)P_j(v)/(P_j(z)P_i(v))|$ over
+independent circles about $x,y$ of radii $h_x,h_y$. Here
+$P_i,P_j$ are the remainder products. Jensen's formula gives
+the left side. The signed cancellation in \eqref{eq:pairloc}
+bounds the ratio in modulus by
+\[
+       2(1+b S(z))(1+b S(v)),\quad
+ S(z)=\sum_l|z-z_l|^{-1},\qquad b=|x-y|+h_x+h_y .
+\]
+We may include all roots in the sums. Pole coincidences on
+circles are understood almost everywhere. With $\gamma=1-1/T$,
+\[
+  \EE|z-z_l|^{-\gamma}\le C T\max(h_x,|x-z_l|)^{-\gamma}
+\]
+by integration of the angular singularity. Apply concavity of
+the log to $(1+b S(z))^\gamma$, use subadditivity and
+$\sum_{l=1}^n a_l^\gamma\le n^{1-\gamma}(\sum_l a_l)^\gamma$
+for $a_l\ge0$. By~\eqref{eq:recipsum} the resulting upper bound
+on $\EE\log(1+b S(z))$ is
+$\log(1+b B(r_x))+O(L)$.
+Now $b\le4\exp(-\min(\tau_x,\tau_y))$, and $r_x B(r_x)\gtrsim1$
+by~\eqref{eq:decay}. Since $n\le B(1)\le2n$, this gives
+\eqref{eq:pairprofile36}.
+
+Set $\alpha=(k-1)/k$. For $s\in[0,w]$ put
+\[
+ A_{ij}(s)=\max_x\{(Z_i-Z_j)(x)-F_x-2(s-\tau_x)_+\},
+ \qquad V_i(s)=\frac1{2k}\sum_{j\ne i}(A_{ij}(s)-A_{ji}(s)).
+\]
+These are computed separately on each side but $V(0)$ is common.
+The $A_{ij}$ are nonincreasing and $2$-Lipschitz, so the vector
+$V$ of sum zero is $\alpha$-Lipschitz in the maximum norm.
+The two penalties together pay at least $2(s-\min(\tau_x,\tau_y))$
+when this is positive. Consequently
+$A_{ij}(s)+A_{ji}(s)\le2\log n-2s+C L$.
+At $s=t_x$ on the chosen side, sum the bounds
+$(Z_i-Z_j)(x)\le A_{ij}(s)+F_x$ over $j\ne i$ and divide by $k$.
+Since $\sum Z_j=0$, this gives
+\begin{equation}\label{eq:spareprofile}
+            Z_i(x)\le V_i(s)+\alpha\log n-\alpha G(s)+C L .
+\end{equation}
+The subtraction of $\alpha G(s)$ allows long gaps with few
+available rings.
+
+\paragraph{Rounding at consecutive available depths.}
+Use the chosen depths $s_1<\cdots<s_m$. At depth $s_l$ make
+the count change $v_l=u_{l-1}-u_l$, where $u_0=u_m=0$ and
+the $u_l$ are integral vectors of sum zero of maximum norm
+at most six. These changes preserve the bin sizes.
+For a depth $t$ the leading terms of~\eqref{eq:localized} sum
+to the negative of a path $Y(t)$. It starts at zero. At $s_l$
+it jumps by $-b_{s_l}$ and then has slope $u_l$ until the next
+chosen depth. Its slope outside these steps is zero.
+Indeed the slope of $\sum_l\min(s_l,t)v_l$ between $s_j$
+and $s_{j+1}$ is $\sum_{l>j}v_l=u_j$. All other terms
+in~\eqref{eq:localized} sum to $O(L)$ by geometric separation.
+The constant test value in~\eqref{eq:otherside} cancels on
+summing over all chosen rings of the opposite endpoint, since
+$\sum_l v_l=u_0-u_m=0$ on each side. The remaining terms of
+\eqref{eq:otherside} have bounded sum.
+The jump is determined once $u_l$ is chosen and is uniformly
+bounded by $C_*$. We will ensure
+\begin{equation}\label{eq:track}
+ E(t)=V(t)-V(0)-Y(t),\qquad \|E(t)\|_\infty\le\alpha G(t)+O(L).
+\end{equation}
+
+At $s=s_l$ just before its jump keep
+$\|E\|_\infty\le H=\alpha G(s)+h$, where $h$ starts at a
+sufficiently large absolute constant and will increase only on
+skipped steps. This holds initially by the Lipschitz bound
+and the bounded increase of $F$ before $s_1$. The same argument
+covers the initial interval. For $l<m$ put $g=s_{l+1}-s_l$.
+Use either of the following rules where the stated condition
+holds, with the indicated overlap.
+
+If $g\le H/4$, put $d=V(s+g)-V(s)$. Round
+\[
+                  d/g+4E/H
+\]
+to floors or ceilings preserving the sum zero to obtain $u_l$.
+Its norm is at most five. Ignoring the jump for a moment, at
+the next depth
+\[
+ \|E+d-gu_l\|_\infty\le(1-4g/H)H+g=H-3g.
+\]
+At $s+y$, $0\le y\le g$, the deviation of $V$ from linear
+interpolation is at most $2\alpha y(g-y)/g\le2y$. Thus the
+error before including the jump is at most $H-y$. Including
+it costs at most $C_*$. At the next depth the invariant holds
+with $h$ unchanged, since $G$ is nondecreasing and $g>C_*$.
+
+If $g\ge H/8$ we may instead skip the step by setting $u_l=0$.
+The error at $s+y$ is at most
+\[
+       H+C_*+\alpha y\le\alpha G(s+y)+h+C_*+C_4 .
+\]
+Increase $h$ by $C_*+C_4$. By~\eqref{eq:decay}, $H\gtrsim1+s$
+so on such steps $1+s$ increases by at least a fixed factor.
+There are only $O(L)$ skips, because $w=O(T)$. This proves
+the invariant with $h=O(L)$. The last jump and the tail after
+it cost $O(L)$ by the same argument with the remaining increase
+of $F$. If there are no chosen depths, use the zero path.
+This proves~\eqref{eq:track} on both sides.
+
+Combining~\eqref{eq:localized}, \eqref{eq:spareprofile} and
+\eqref{eq:track}, each full centered bin sum is at most
+\[
+                   V_i(0)+\alpha\log n+C L
+\]
+uniformly on the grid. By \eqref{eq:testclip}, adding back
+the means and maximizing separately gives log cost at most
+$(k-1)\log n+C k L$. Passing to continuous norms using Markov's
+inequality costs $O(k)$ in the log. Since $k\le T$, we have
+$\log n=\log q+O(\log\log(4q))$ and $L=O(\log\log(4q))$.
+This proves~\eqref{eq:records} in this range.
+
+\paragraph{Removing the width restriction.}
+Group the $k$ bins into groups of $\ceil{\log_2(2q)}$,
+allowing a shorter last group. Let $m$ be the number of groups.
+First split the entire list among them with the prescribed sizes.
+One split of $N$ objects into any two prescribed loads costs
+$O(\log(2N))$ in log cost by the proof of Lemma~\ref{lem:color}
+and~\eqref{eq:transfer}. Use the desired fraction in the
+single rounding step, $s=1/N$, and the two complementary errors.
+The individual factors $2|w|$ cancel in the product.
+Bisect by group count. At distance $j$ above the bottom in
+the resulting balanced tree there are $O(m/2^j)$ nodes with
+at most $2^j q\ceil{\log_2(2q)}$ objects each, counting levels
+from total height $\ceil{\log_2 m}$. For $m>1$ the total
+log loss is $O(m\log(2q))=O(k)$, and for $m=1$ there is none.
+Each group of size $k'\ge2$ now has
+$k'\le\ceil{\log_2(2k'q)}$. Apply the preceding result and
+multiply, using $\sum(k'-1)=k-m$. A singleton needs no split.
+This proves the uniform bound, extending to repeated points by
+continuity. The assertion about $\Gamma_q$ follows by taking
+$k\to\infty$ first in Theorem~\ref{thm:transport}.
+
+
+\paragraph{Finite construction.}
+Given the indexed objects to absolute accuracy $1/(4096n^3)$,
+with moduli at most $2^b$ and $b\ge1$, we count time polynomial
+in $n,b$ and the bit length of the supplied Gaussian rationals.
+For raw inputs first reflect $a+\ii v$ to $a+\ii|v|$. This
+preserves real-axis distances and cannot increase approximation
+error relative to the reflected object. Move to distinct
+upper half-plane proxies as in the proof of
+Theorem~\ref{thm:thin}, using mesh $1/(1024n^3)$ and offsets
+$j/(n+1)$ mesh units. Transferring the final partition costs
+$O(1)$ in the log by Lemma~\ref{lem:diskprod}.
+The initial prescribed splits use the finite moment construction
+following~\eqref{eq:arbitrary}. The disk points needed there
+come from quadratic equations and can be obtained by rational
+approximations in polynomial time. Each subsequent group uses
+its own value of $n$. The exchanges terminate in polynomially
+many swaps by the separation and diameter bounds on the proxies.
+All heights and counts for a group are computed on its new list,
+with the same original proxy positions.
+
+Here are details to avoid assuming exact comparisons of real
+logarithms. All grid norm and probe tests use squared rational
+products. Decrease the dyadic probe height until the defining
+inequality is met. We may use a grid with $O(n^2)$ points.
+Use a cutoff $2^{-j}\ge 2^{c_2\ceil{\log_2(2T)}}\ee^{-w}$
+with a large integer $c_2$ in Lemma~\ref{lem:records}.
+The right side is rational since $\ee^{-w}$ is the smallest
+probe radius $r_x$ on that side. This shortens the depth
+range by $O(L)$ as before. Ring counts and $m_e$ are tested
+by rational arithmetic. Use a fixed integer spacing in ring
+indices large enough for the lower bound on $g_0$.
+
+In Lemma~\ref{lem:varunit} try all centers to find the required
+shell populations, allowing a bounded number of omissions.
+All interval operations can use rationals, taking integer or
+dyadic fixed parameters in the estimates. There is no need to
+compute the analytic density. In one normalized shell and list
+form the intervals after retention and use as variables the
+integrals of a function with values in $[0,1]$ on each interval.
+We give explicit linear feasibility tests for their required
+properties. For each of the finitely many probes of the construction
+use the kernel $K$ with the increased cutoff from that proof.
+Constrain the weighted integral against $K$ to be bounded by
+an absolute constant. At the distinguished center, without
+clipping, require a positive lower bound after orientation.
+For this step subdivide the retained intervals into pieces
+of length at most $n^{-C_6}$ and approximate $K$ on each by
+a constant, splitting also at its jumps. All relevant positions
+have polynomial bit size. Where nonzero the denominator on
+the retained intervals is at least a constant times a span,
+hence at least an inverse polynomial in $n$, since the tuple
+intervals have that lower bound before and after normalization.
+For sufficiently large fixed $C_6$ the integral error is $o(1)$
+uniformly. Use separate variables in $[0,1]$ for the density
+on the pieces, multiplying by their lengths in the sums.
+The true density averaged on the pieces satisfies these tests
+with fixed slack if the upper bound is enlarged and the lower
+bound decreased by a fixed factor. The resulting step density
+has the same bounds up to these fixed factors. Prefix rounding
+works unchanged, and the argument needs only the probes tested,
+the gains at the center and the absolute bound on the density.
+
+For clarity, bounded linear inequalities with such slack can
+even be solved by elementary rational steps. Round coefficients
+to a common dyadic denominator of polynomial size to lose less
+than a quarter of the slack. The coefficient vectors have
+Euclidean norms bounded by a polynomial $D_0$. From an iterate
+in the box violating one of the relaxed inequalities
+$a\cdot z\le b_0$, subtract $\lambda a$ and clip coordinates
+to the box, with $\lambda$ the remaining slack divided by
+$D_0^2$. Squared distance to the point satisfying the stronger
+constraints drops by at least $\lambda^2D_0^2$. The initial
+squared distance is bounded by the number of variables.
+Thus polynomially many steps with common polynomial bit
+denominators suffice. In choosing whole lists to follow
+the accumulated shell target $\log B$ one can compare rational
+products to powers of the integer $B$.
+
+Finally we may compute the profiles, $V$, the jumps, depth
+differences, $E$ and $H$ with error $O(n^{-8})$ throughout.
+For example use a common mesh $2^{-\ceil{30\log_2(2n)}}$.
+The reciprocal sums defining $B$ involve denominators bounded
+below by $c n^{-2}$, so one can round the summands directly by
+rational comparisons of squares. Compute logs to within two
+mesh units by reduction by powers of two and the series for
+$\operatorname{arctanh}$ on $[-1/3,1/3]$. For $y=2^m v$ with
+$1\le v<2$, compute $\log 2$ to absolute error at most the mesh
+divided by $2+|m|$ before multiplying by $m$.
+Take the maxima
+and center exactly on these data. The jumps use only logs
+of distances at the endpoint and integer counts. Compute each
+running error from the actual previous choices using these
+data. There are $O(T)$ steps and the slopes are bounded, so
+the stated errors follow by the triangle inequality.
+The approximate vectors $E,d$ can be centered again to ensure
+zero sums. Compare $g$ to $H/5$ using the approximations.
+For sufficiently large $n$ the selected rule is applicable
+by the overlap of its conditions. On an active step the
+rounded vector has norm at most six. Its distance from the
+true argument of rounding is at most $1+O(n^{-8})$ since $g,H$
+are bounded below and $\|d\|_\infty/g,\|E\|_\infty/H$ are
+bounded. This replaces $H-3g$ by at most $H-5g/2$, still
+sufficient for the interpolation and the next step.
+All remaining decisions use rational arithmetic of polynomial
+bit size. Constants in the construction can be fixed successively
+by the inequalities above. Bounded degrees may instead use
+exchanges alone. Return the original indices. This algorithm
+is a worst-case construction and does not guarantee an
+approximation ratio to the minimum for a given input.
+\hfill$\square$

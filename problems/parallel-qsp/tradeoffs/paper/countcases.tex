@@ -1,0 +1,274 @@
+\subsection{Proving optimality with counts in two bins}
+\label{sec:countcases}
+
+Here is a second option for proving global optimality. It uses
+an existing feasible partition, for instance from the short groups.
+We use the prefix search of~\cite{Direct} as a starting point,
+with three changes. We can branch on counts in groups of objects,
+price a branch by a mixture of probe pairs, and certify the best
+assignment at a node separately from the remaining assignments.
+
+For $n=2q$ fix one label in the first bin. A node specifies a
+list of disjoint groups covering all labels, and a required
+count $c_G$ in the first bin from each group $G$. The number of
+represented assignments is $\prod_G\binom{|G|}{c_G}$.
+To split $G$ into $H,J$, create a child for each count from
+$\max(0,c_G-|J|)$ through $\min(|H|,c_G)$ for $H$. The other
+count is determined. The reader constructs these subproblems
+itself and requires all children.
+
+Put $h_i(x)=|x-z_i|^2$ for the true root represented by object
+$i$. A mixture gives nonnegative weights of sum one on probe
+pairs $(x_l,y_l)$ in $I^2$. Write $a_i,b_i$ for lower bounds
+on the corresponding weighted means of $\log_2 h_i(x_l)$ and
+$\log_2 h_i(y_l)$. Then a lower bound on the log product of
+the two monic squared norms throughout the node is
+\[
+              \sum_i b_i+\sum_G\sum_{j=1}^{c_G} d_{G,j},
+ \qquad d_{G,1}\le\cdots\le d_{G,|G|}
+                   \text{ the sorted }a_i-b_i\text{ on }G .
+\]
+Indeed each norm dominates every probe evaluation, and the
+display minimizes the resulting linear lower bound. If a minimizing
+assignment of that linear problem is the selected partition, the
+bound for all others can be increased by
+\[
+       \min_{G:\,0<c_G<|G|}(d_{G,c_G+1}-d_{G,c_G}).
+\]
+Any other assignment exchanges at least one selected and unselected
+label inside some such group. A tie costs zero. An entire node can
+also be recognized as the selected partition if each free group
+consists of copies of one certified root and its representative
+matches up to permutation of copies and bins. Equality of overlapping
+root disks alone is insufficient.
+
+For squared scale upper bound $U$, leading coefficient $c$ and
+requested ratio $\gamma\ge1$, the price must reach
+$\log_2(U/(c\gamma))$. Each comparison uses integer mixture weights
+before division by their sum, dyadic probes with denominator $2^{42}$,
+and log ticks of size $2^{-40}$. At nonpositive lower squared distance
+discard the proposed probe. To get a lower log, separate the integer
+exponent and round the mantissa in $[1,2)$ down to a multiple of
+$2^{-88}$. Square and round down. If the result is at least two,
+divide by two, round down and emit a one, otherwise emit a zero.
+Iterate for 40 bits. At every step the retained mantissa lies in
+$[1,2)$ and gives a lower bound after accounting for the emitted
+powers of two. This proves the directed bound even at a threshold.
+Use the negative of a lower log of the reciprocal for the price
+to be met.
+
+Floating point proposes tests and mixtures. The exact reader
+rechecks coverage and every price. A partial tree gives no
+global ratio. A fresh partition can be proposed from unresolved
+leaves, but its continuous upper bound must be below a certified
+lower bound for the incumbent to count as a strict improvement.
+The proof is then restarted with this selection. For equal labels
+the price test can be inconclusive even for an optimal split.
+There is no general bound on the number of nodes better than
+exhaustion, and the finite tests need not close.
+
+\begin{table}[tb]
+\centering\small
+\caption{Numbers of price tests for three complete proofs of the
+same optimum. The last column counts mixed tests within the preceding
+column. These counts omit candidate generation.}
+\label{tab:counts}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Response & $q$ & Partitions & Prefix & Halves & With mixtures & Mixed\\
+\midrule
+Quadratures exact & 4 & 35 & 9 & 12 & 9 & 2\\
+Quadratures mesh & 4 & 35 & 9 & 12 & 9 & 2\\
+Endpoint mesh & 4 & 35 & 12 & 14 & 14 & 0\\
+Wave exact & 4 & 35 & 7 & 11 & 11 & 0\\
+Thermal carrier & 10 & 92,378 & 149 & 205 & 202 & 2\\
+Thermal mesh & 10 & 92,378 & 183 & 246 & 244 & 1\\
+Wave exact & 12 & 1,352,078 & 123 & 228 & 200 & 8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:counts} uses one-object splits with a single pair
+of probes per test, half splits with a single pair, and half
+splits with up to two updates of a mixture. All three allow
+the separate minimizing assignment. Every ratio is one.
+On five of these seven development cases, mixtures reduce the
+price count compared with the same splits without mixtures.
+Prefix splitting often needs fewer tests. In particular for
+the thermal mesh example the proof certifies the choice from
+the short groups \emph{before} the grid swap. For the perturbed
+responses the optimality claim concerns the changed polynomial.
+
+\subsection{Gaussian comparisons}
+\label{sec:gaussbench}
+
+First we test the four caps of Theorem~\ref{thm:gausslaw} on
+identical rational responses for $\exp(-x^2/16)$.
+Truncate its series in $x^2$ through degree $2m+4$, then delete
+Chebyshev degrees above $2m$ in $x$. Let $C$ be the absolute
+coefficient of $T_{2m+2}$ and $R$ the sum of the absolute
+coefficients at higher degrees plus $16^{-(2m+5)}/(2m+5)!$.
+The uniform error of this response is at most $C+R$ and
+$E_m\ge C-R$ by alternation on the extrema of $T_{2m+2}$.
+We use $E_m$ at $\tau=1/16$ here. Each row of
+Table~\ref{tab:captest} bounds $(C+R)/(C-R)$ and gives
+an upper bound on $C+R$.
+
+Start a numerical search on the arc of~\eqref{eq:gaussarc},
+using five corrections from~\eqref{eq:gaussarcformula} with
+the average interpolation node replaced by $\tau/2$ and
+$F_m(0)$ by $\ee^{-\tau/2}$. Take Newton steps on the
+polynomial itself in the variable $x^2$, then extract square
+roots. This is only a heuristic for a starting point. Disjoint
+disk verification in $x$ checks the result on the exact rational
+polynomial. For example, ordinary power-basis companion proposals
+with the same disk test failed at $m=60,72$ in our development
+runs. The arc proposals passed at both sizes.
+
+\begin{table}[tb]
+\centering\small
+\caption{A fixed response of degree $2m$ at four local caps.
+The ratio and error are upper bounds. The four right columns
+show optimal raw squared scales rounded to nearest.}
+\label{tab:captest}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$ & Ratio & Error & $q=1$ & $q=2$ & $q=3$ & $q=4$\\
+\midrule
+12 & 1.002237 & $10^{-32}$ & 7.85628 & 1.01283 & 1.18125 & 1.00000\\
+24 & 1.001204 & $10^{-70}$ & 19.87020 & 1.01676 & 1.20620 & 1.00000\\
+36 & 1.000824 & $10^{-109}$ & 40.35861 & 1.01834 & 1.23042 & 1.00000\\
+48 & 1.000626 & $10^{-150}$ & 73.24172 & 1.01940 & 1.25396 & 1.00000\\
+60 & 1.000505 & $10^{-193}$ & 123.72536 & 1.02002 & 1.27672 & 1.00000\\
+72 & 1.000423 & $10^{-237}$ & 198.66156 & 1.02043 & 1.29874 & 1.00000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For odd caps one and three we test~\eqref{eq:twoprobes}
+at the endpoints. The reader verifies every assigned endpoint
+maximum using Bernstein controls, the set of missed preferences
+and the strict separation of their ratios from all remaining
+ones. For cap two it verifies the quadratic prices of
+Theorem~\ref{thm:sharpgauss} by squaring and testing at zero or
+the endpoints. At cap four, sort by $\Re(1/z_i^2)$ on one
+representative of each mirror pair of roots in the $x$ variable.
+Put the first and last pairs together and continue inward.
+A mirror pair contributes the quadratic
+$t^2+2((\Im z_i)^2-(\Re z_i)^2)t+|z_i|^4$ in $t=x^2$.
+Interval bounds on the derivative of each product of two
+such quadratics prove its maximum at zero. All four caps
+therefore have verified \emph{exact} optimizers on these fixed
+polynomials. This comparison concerns ideal factorizations.
+The reported very small approximation errors exclude any
+subsequent gate rounding.
+
+\paragraph{Changing the error allowance.}
+For $\exp(-x^2)$ take $m=12,24,36$. Start each time with the
+Taylor sum through order $2m+4$ in $x^2$. Project as before
+and add $(a^m-1)$ times the absolute value of the original
+coefficient at $T_{2m+2}$ to the coefficient at $T_{2m}$,
+for $a=1,3/2,2,3$. At cap three use the three ranks of
+Theorem~\ref{thm:exactcubic} on the proposed disks. All twelve
+fixed polynomials have uniquely optimal labelled partitions
+certified by strict prices, checking $220$, $2024$ and $7140$
+possible rows respectively per input. In every selected row
+a rational interior value strictly beats both endpoint upper
+bounds. This is finite evidence on different polynomials from
+the minimax ones of that theorem.
+
+At $m=24$ the four optimal squared scales at cap three are
+approximately $1.39826$, $1.17207$, $1.16275$ and $1.25418$.
+At cap one the first and third have scales about $74709$
+and $556889$. Their approximation errors are at most
+$8\cdot10^{-41}$ and $2\cdot10^{-33}$ respectively.
+Thus the same coefficient change can move costs in opposite
+directions. A larger allowance need not help if one fixes
+the rule for spending it.
+
+In another twelve cases choose $l=2,4$ and $a=0,3/2$ at
+the same three sizes. Divide the Taylor sum by
+$H=(1-a^2x^2/m)^l$, interpolate at the $2(m-l)+2$ zeros of
+$T_{2(m-l)+2}$ and multiply by $H$. The interpolant is even.
+In these cases the remaining roots are all nonreal, checked
+by disjoint disks. Thus at cap one every conjugate pair
+determines one factor in both models. The real part of the
+allocation contributes exactly one in the interval model,
+by testing $H$ at zero and using the displayed quadratic
+factors. For global squares it contributes
+$(1+a/\sqrt m)^{2l}$, since the real zeros have to pair with
+themselves. The formulas include $a=0$ by using constant slots.
+At $m=24,l=4,a=3/2$ this gives about $8004.44$ and $67822.14$
+respectively, with uniform error at most $10^{-35}$.
+The choice $a=0$ costs about $24869.37$ in either class
+and gives error at most $6\cdot10^{-33}$.
+
+The reader \texttt{precision\_check.py} checks the interpolation
+identity by reducing Chebyshev degrees at the nodes. It checks
+the error by the sum of absolute Chebyshev coefficients of
+the difference from the Taylor sum plus the Taylor remainder,
+and also bounds it below using zero or one. The reported
+optima are for these individual rational responses. We do
+not infer finite-degree optimality among all approximations
+satisfying the same error bound.
+
+\paragraph{Walk budgets.}
+Next take $\tau=1$ at $k=2$ for the trace
+$\Tr(\rho^2\exp(-\rho^2))$. We compare polynomial design with
+allocation on a prescribed family of even responses. In
+\eqref{eq:paired} let $D=2q$ for odd $q$. Use the smallest
+power of two $d>q^{3/2}$, the nearest integer $b$ to
+$d\sqrt{2q}$, and
+\[
+        c_i=\frac{d}{b+(q-1)/2-i},\qquad 0\le i<q .
+\]
+In all reported cases $d_*>0$ in Proposition~\ref{prop:ordered}
+after reindexing. The logarithm series, and the Lipschitz
+constant one for the exponential on the negative half-line,
+give uniform bias at most
+\[
+          \left|2\sum c_i^2-1\right|
+                +\frac{\sum c_i^4}{1-\max c_i^2}.
+\]
+An independent count tree splits by the number of positive
+slopes in the first bin, after fixing one positive slope.
+A pair of opposite probes suffices in each of the $q$ branches
+using the minimizing exception in one. At $q=127$ these 127 tests
+cover $\binom{253}{126}>7.23\cdot10^{74}$ partitions.
+The optimal $K^2$ is between $1.012171055953$ and $1.012171055955$.
+Sorting the roots by position and assigning alternately gives
+about $1.01587$. Separating by sign costs over $10^{13}$.
+
+\begin{table}[tb]
+\centering\small
+\caption{Approximating $\exp(-x^2)$ with two slots. $A$ is the
+implemented multiplier and $b$ includes approximation and gate errors,
+both rounded up. Depth and calls are per shot in the walk convention.
+The dash means the stated bias bound exhausts the tolerance.}
+\label{tab:gatesgauss}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Design & $A$ & $b$ & Depth & Calls & Shots & Total calls\\
+\midrule
+$q=7$ & 1.260208 & 0.0419802 & 14 & 28 & --- & ---\\
+$q=15$ & 1.098676 & 0.0193524 & 30 & 60 & 279,220 & 16,753,200\\
+$q=31$ & 1.051341 & 0.0083892 & 48 & 96 & 29,556 & 2,837,376\\
+$q=63$ & 1.021970 & 0.0040960 & 52 & 104 & 17,635 & 1,834,040\\
+$q=127$ & 1.012172 & 0.0019879 & 52 & 104 & 14,274 & 1,484,496\\
+Taylor & 1.000000 & 0.0006511 & 12 & 24 & 12,445 & 298,680\\
+Quartic & 0.996779 & 0.0032212 & 4 & 4 & 15,455 & 61,820\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For another design take each amplitude equal to
+$\sum_{j=0}^3(-x^2/4)^j/j!$. The fourth power has bias at
+most $4/(4^4\,4!)$ by the alternating remainder and
+telescoping. Its ideal squared scale is one. The last design
+is the four-query probability of Section~\ref{sec:gaussbudget}.
+Table~\ref{tab:gatesgauss} charges~\eqref{eq:shots} including
+the independently checked walk errors, below $10^{-12}$ in
+every row. High-degree coefficients can vanish under dyadic
+rounding, which accounts for the shorter implemented depths
+on the larger inputs. All rows still use two copies per shot.
+The last uses a constant probability on one slot.

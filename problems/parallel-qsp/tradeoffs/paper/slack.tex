@@ -1,0 +1,211 @@
+\section{Scoring with spare degree}\label{sec:slack}
+
+Here and below write $n=2D$ and $M=2q$. The parameter $X=k\beta^2$
+measures the ratio of the squared frequency, in units of $M$, to the
+number of available slots. The proof has two parts. At frequencies of
+order $M\sqrt k$, we can encode the entire polynomial with bounded
+scores. At higher frequencies we spend most slots on a single count
+and use the remaining slots for a slowly varying multiplier.
+
+\subsection{Degree elevation}
+If $P$ has norm at most one on $I$ and degree at most $d\le N$, define
+its degree-$N$ Bernstein coefficients by
+\[
+ P(2p-1)=\sum_{i=0}^N b_i\binom Ni p^i(1-p)^{N-i}.
+\]
+These are the scores for observing $i$ successes in $N$ trials.
+Bounds on these coefficients have also been used to study recovery
+from binomial samples \cite{Vinayak}. We need a version with the
+precise exponential rate and a prefactor independent of $N$ when
+$d=O(\sqrt N)$.
+
+\begin{lem}\label{lem:elevate}
+For $N\ge1$,
+\[
+                  \max_i |b_i|\le C\sqrt{2+d^2/N}\,
+                               \exp(N\rate(d/N)).
+\]
+\end{lem}
+\begin{proof}
+At the two endpoints use evaluation. For an interior index put
+$\rho=i/(N-i)$, $z=\rho\ee^{\ii t}$ and
+$v=2\sqrt\rho\,|\sin(t/2)|/(1+\rho)$. The coefficient of $z^i$ in
+\[
+               (1+z)^N P((z-1)/(z+1))
+\]
+is $\binom Ni b_i$. For the argument of $P$, half the sum of the
+distances to $\pm1$ is $1/\sqrt{1-v^2}$. Hence by the exterior bound
+used in~\eqref{eq:ellipse}, the modulus of this generating function
+divided by $(1+\rho)^N$ is at most
+\begin{equation}\label{eq:berncontour}
+ (1-v^2)^{N/2}\exp(d\operatorname{arctanh} v)
+                        \le\exp(N\rate(d/N)),
+\end{equation}
+by maximizing at $v=d/N$, with limits at a possible pole.
+In Cauchy's formula divide the angular mean of this bound by the
+probability of $i$ in a $\mathrm{Bin}(N,i/N)$ law. This is a mode,
+so the probability is at least $c/\sqrt{1+N\rho/(1+\rho)^2}$.
+Indeed Chebyshev's variance inequality puts most of the mass within
+two standard deviations. This proves the lemma for $d/N>1/2$.
+
+For $d/N\le1/2$, leave $N_0=N/(4+d^2/N)$ in the exponent of
+$(1-v^2)^{N_0/2}$ and maximize the rest. The exponent increases by
+$O(1)$ since the derivative of $u\rate(d/u)$ is
+$\tfrac12\log(1-(d/u)^2)$ and $N-N_0\ge3N/4$.
+The angular mean of the reserved factor is at most
+$C/\sqrt{1+N_0\rho/(1+\rho)^2}$ by $1-v^2\le\exp(-v^2)$ and a
+Gaussian integral. Division by the mode probability proves the result.
+\end{proof}
+
+\subsection{A bounded polynomial in two variables}
+To use the frequency budget of one slot fully, it is tempting to
+write a long polynomial as a short one in $T_m(x)$ with coefficients
+depending on $x$. Mere existence of such a representation would give
+no control of the coefficients. The next construction achieves
+uniform control on the entire square before restricting to the curve
+$y=T_m(x)$.
+
+\begin{lem}\label{lem:lift}
+Let $q\ge6$, $p=\fl{q/6}$, and $\deg R\le n$, $\norm R\le1$.
+There is a finite sum
+\[
+        R(x)=\sum_{\alpha} H_\alpha(x,T_{m_\alpha}(x)),
+        \qquad p\le m_\alpha\le2p,\quad
+        \sum_\alpha\norm{H_\alpha}_{I^2}\le C,
+\]
+where $\deg_x H_\alpha\le q$ and
+$\deg_y H_\alpha\le\ceil{n/p}+1$.
+\end{lem}
+\begin{proof}
+Write $F(\theta)=R(\cos\theta)$.
+For $m\ge1$ and $u_a=(t+2\pi a)/m$ set
+\[
+ L_m(\theta,t)=\frac1m\sum_{a=0}^{m-1} F(u_a)K_m(\theta-u_a).
+\]
+Here $K_m$ is the Fej\'er kernel of Section~\ref{sec:score}.
+The nonnegative weights sum to one and have the cardinal property
+$L_m(\theta,m\theta)=F(\theta)$. On expanding, the sum selects
+multiples of $m$ in the $u_a$ frequency. Thus the degrees in
+$\theta,t$ are at most $m-1,\ceil{n/m}$, respectively.
+Write $L_m=E_m+O_m$ for the even and odd parts in $t$. Both have
+norm at most one. Since $L_m(-\theta,-t)=L_m(\theta,t)$, their parities
+in $\theta$ are the same as in $t$.
+
+If $B$ is an odd trigonometric polynomial of norm at most one,
+$B(\theta)\sin(m\theta) F(\theta)$ has the following extension
+from $t=m\theta$:
+\[
+ B(\theta)\big(\sin(m\theta)E_m(\theta,t)
+                         +\sin t\, O_m(\theta,t)\big).
+\]
+It is even in each angle, has norm at most two, and its degrees
+are at most $\deg B+2m-1$ and $\ceil{n/m}+1$.
+There is also an extension of $U(\theta)F(\theta)$, where
+$U(\theta)=(\sin(p\theta)/(p\sin\theta))^2$. It is
+\[
+ U(\theta) E_p(\theta,t)+
+       \frac{\sin(p\theta)}{p^2\sin^2\theta}\sin t\,O_p(\theta,t).
+\]
+Both factors in the numerator of the quotient involving $O_p$ are
+divisible by $\sin\theta$. Removable values are understood here.
+The resulting polynomial in the two cosines has the required degrees.
+Its norm is bounded by $1+\pi/2$, since
+$|\sin(p\theta)|\le p|\sin\theta|$ and
+$|O_p(\theta,t)|\le(\pi/2)p|\sin\theta|$ by the trigonometric
+Bernstein inequality starting from the nearest multiple of $\pi$.
+
+Finally use the identity
+\[
+ 1-U(\theta)=\frac4{p^2}\sum_{a=1}^{p-1}(p-a)\sin^2(a\theta).
+\]
+Replace one copy of $\sin(a\theta)$ by
+$\sin((p+a)\theta)\cos(p\theta)-\cos((p+a)\theta)\sin(p\theta)$.
+For the first term use $m=p+a$, $\deg B\le p+a$, and for the
+second use $m=p$, $\deg B\le p+2a$. In both cases
+$\deg B+2m-1\le6p\le q$. The sum of the absolute scalar multipliers
+is bounded. Evenness in each angle finishes the polynomial lift.
+\end{proof}
+
+\subsection{One fixed measurement for many coefficient functions}
+Suppose we must output any one of a list of bounded mean functions
+$g_i(x)$ of degree at most $q$, with the index $i$ known only after
+measuring the other slots. It is important that the last slot can be
+measured independently. Take $L=4q+1$, $\phi_a=2\pi a/L$, and use
+the probabilities
+\begin{equation}\label{eq:pointer}
+ p_a(\cos\theta)=
+ \frac{K_{2q}(\theta-\phi_a)+K_{2q}(\theta+\phi_a)}{2L},
+ \qquad 0\le a<L.
+\end{equation}
+They are nonnegative even trigonometric polynomials of degree $<2q$
+and sum to one. Score outcome $a$ by evaluating at $\phi_a$ the
+cosine polynomial $g_i(\cos\theta)$ with frequency $r$ multiplied by
+$(1-|r|/(2q))^{-1}$. By discrete orthogonality, $3q<L$ suffices for
+the expected score to be $g_i$.
+
+These scores have magnitude at most $C\norm{g_i}$. Indeed extend the
+multiplier $m_r$ for nonnegative frequencies linearly from $2$ at $q$
+to zero at $2q$, then by zero. The even convolution kernel with this
+multiplier is the sum over $j\ge0$ of
+\[
+                 (j+1)(m_j-2m_{j+1}+m_{j+2})K_{j+1},
+\]
+as seen by telescoping twice. Its absolute weight is bounded, since
+the second differences are $O(1/q^2)$ except at two corners where
+they are $O(1/q)$. Thus the same probability vector works for all $i$.
+
+\begin{lem}\label{lem:low}
+For fixed $C_1$ and $n\le \min(kM,C_1 q\sqrt k)$ the range for an
+exact response of norm at most one and degree at most $n$ is $O_{C_1}(1)$.
+\end{lem}
+\begin{proof}
+Bounded $k$ is covered by~\eqref{eq:full}, or directly by a sign if
+$k=1$. For sufficiently large $k$ and $q\le5$ use
+Lemma~\ref{lem:elevate} with $k$ copies of the coin $(1+x)/2$.
+For $q\ge6$ apply Lemma~\ref{lem:lift}. Since $p\ge q/11$, the
+degree in $y$ is $O_{C_1}(\sqrt k)$ and fits in $k-1$ slots.
+Use $k-1$ slots for the coin $(1+T_m(x))/2$, with the index $i$
+its count. Elevating in $y$ to order $k-1$ gives coefficients
+$g_i(x)$ of degree at most $q$ bounded by
+$C_{C_1}\norm{H_\alpha}_{I^2}$ by Lemma~\ref{lem:elevate}.
+Use~\eqref{eq:pointer} in the last slot and combine the terms by
+sampling. The sum of the ranges is bounded as claimed.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:range}]
+For the lower bound use~\eqref{eq:contour}.
+For $X\le16$ apply Lemma~\ref{lem:low} with $n=2q\sqrt{kX}$.
+For $\beta\ge1/4$ use Lemma~\ref{lem:fold} with $p=q$.
+In the even and odd recursions of Section~\ref{sec:score}, elevate
+each nonconstant count of order $l$ to $N=k-1$ or $k-2$ as allowed
+by the other slots. Then $l\le J$ and
+\[
+                N\rate(l/N)\le k\rate(\beta)+O(\log(2+k)).
+\]
+Indeed $u\rate(l/u)$ is decreasing, and integrating its derivative
+from $N$ to $k$ costs $O(\log(2+k))$ even for $l=N$, by integrating
+the logarithmic singularity. The number of summands is polynomial
+in $k$, and $X\ge k/16$ absorbs these losses in~\eqref{eq:rate}.
+
+In the remaining regime set
+\[
+ \ell=\fl{k/(4+X)},\quad N=k-\ell,\quad s=\fl{\sqrt\ell},
+ \quad Q=sM.
+\]
+Here $\ell\ge4$ and $N\ge19k/20$. Apply the unrestricted part of
+Lemma~\ref{lem:fold} at width $Q$. Each term uses $T_{hM}$ with
+$h\le J$, multiplied by a bounded polynomial of degree at most $2Q$.
+There are $O((1+n/Q)^2)=O((1+X)^2)$ terms. Use $N$ copies of
+$(1+T_M)/2$ and the degree-$N$ Bernstein table for $T_h$. Since
+$h/N\le1/2$, the cost is bounded by
+\[
+ C\sqrt{2+X}\exp(k\rate(\beta)+C\ell\beta^2)
+              \le C'\sqrt{2+X}\exp(k\rate(\beta))
+\]
+by Lemma~\ref{lem:elevate} and the same derivative formula.
+The remaining $\ell$ slots suffice for the multiplier by
+Lemma~\ref{lem:low}, since $2Q=4s q$ and $2s\le\ell$.
+Multiply the scores of these independent blocks. Summing the ranges
+proves~\eqref{eq:rate}. Finally $\rate(v)\asymp v^2$ on $[0,1]$
+and $\allcost_\eps\ge1-\eps$ prove the second assertion.
+\end{proof}

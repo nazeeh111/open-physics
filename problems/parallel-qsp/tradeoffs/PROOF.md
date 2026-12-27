@@ -1,0 +1,114 @@
+# Why the worst cost is exponential in the number of slots
+
+Here is a short proof of the order result. It assumes the fundamental theorem of algebra, partial fractions and the maximum modulus principle. The lower example comes from the supplied research note. The upper proof simplifies the [companion paper’s root exchange argument](https://github.com/nazeeh111/open-physics/blob/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/paper/direct.pdf) for this purpose. The [long paper](paper/tradeoffs.pdf) proves stronger bounds and gives algorithms. The [audit](PRIOR.md) also reconstructs the note’s moment argument.
+
+Let $k\ge2$ be the number of slots, $q\ge1$ the degree cap on each amplitude, and $D=kq$. All norms below are maxima of absolute values on $[-1,1]$. For each real polynomial $R$ of degree $2D$ that is nonnegative on the real line and has norm one, choose the cheapest identity $R(x)=\prod_{j=1}^k |F_j(x)|^2$ valid at every real $x$, with $\deg F_j\le q$. The cost is the product of the amplitude norms. Take the supremum over $R$ to get $W(k,q)$. We will prove
+
+$$
+(2q)^{2k/9}\ \le\ W(k,q)\ \le\ (2q)^{4k}.
+$$
+
+## Turn the problem into a choice of partners
+
+Global nonnegativity forces real roots to have even multiplicity. Take one copy for each two. From each pair of nonreal conjugate roots take the one in the upper half-plane, again counting multiplicity. Call the resulting list of $D$ roots the objects and let $P$ be the monic polynomial with these roots. Then $R=|P|^2/\|P\|^2$ on the real line.
+
+An assignment puts $q$ objects in each slot. Let $P_j$ be the monic product of the corresponding linear factors. Its cost after normalizing the full response is
+
+$$
+K=\frac{\prod_{j=1}^k\|P_j\|}{\|P\|}.
+$$
+
+This accounts for every possible cost. Indeed, the real-line identity is a polynomial identity after replacing each squared magnitude by the polynomial times its coefficientwise conjugate. Each object must occur in one amplitude, possibly conjugated, which does not change its magnitude at real inputs. The leading coefficient fixes the product of the scales.
+
+## A lower bound that defeats every grouping
+
+Put $r=\lfloor k/2\rfloor$, $t=D/r$, $B=t^{1/(t-1)}$ and $a=(B-1)/(B+1)$. Consider
+
+$$
+P(x)=(1+x)^r(x-a)^{D-r}.
+$$
+
+Its maximum magnitude occurs at $1$. To see this, put $u=(1+x)/2$. The ratio $|P(x)/P(1)|$ is the $r$th power of
+
+$$
+u\,|(1+B)u-B|^{t-1}.
+$$
+
+Where the expression inside the absolute value is nonnegative, both factors are at most one. On the other part the maximum occurs at $u=B/(t(1+B))$ by differentiation. Its value is $B(1-1/t)^{t-1}/(1+B)<1$, using $B^{t-1}=t$.
+
+At most $r$ slots can receive a root at $-1$. In each remaining slot, evaluating at $-1$ instead of $1$ increases the magnitude by $B$ per root. Use the value at $1$ for every slot that did get a root at $-1$. Dividing the product of these evaluations by $|P(1)|$ gives
+
+$$
+K\ge B^{(k-r)q}
+=t^{qr(k-r)/(D-r)}\ge (2q)^{r(k-r)/k}.
+$$
+
+Here $t\ge2q$. For even $k$, the final exponent is $k/4$. For odd $k\ge3$ it is $(k^2-1)/(4k)\ge2k/9$.
+
+## An upper bound from exchanging roots
+
+First assume distinct objects. Choose an assignment maximizing the product $V$ of the distances between pairs **within** slots. A maximizing assignment exists because there are finitely many. We use it only for a worst-case guarantee. It need not minimize $K$.
+
+### One exchange controls two slots
+
+Take any two slot polynomials $f,g$. For each zero $a$ of $f$ and $b$ of $g$ write
+
+$$
+u_a=\frac{g(a)}{f'(a)},\qquad v_b=\frac{f(b)}{g'(b)}.
+$$
+
+Exchanging $a,b$ multiplies $V$ by $|u_a v_b|/|b-a|^2$. This follows by cancelling all distances that stay fixed. Maximality therefore gives $|u_a v_b|\le |b-a|^2$.
+
+The partial fractions of the two monic quotients give the identity
+
+$$
+\frac{f(s)g(t)}{g(s)f(t)}
+=1+\sum_{a,b}\frac{u_av_b}{b-a}
+                \frac{s-t}{(s-b)(t-a)} .
+$$
+
+For verification, multiply $f(s)/g(s)=1+\sum_b v_b/(s-b)$ and $g(t)/f(t)=1+\sum_a u_a/(t-a)$. In the two single sums insert $1=-\sum_a u_a/(b-a)$ and $1=-\sum_b v_b/(a-b)$, respectively. These identities are just the same partial fractions evaluated at the zeros. Collect terms.
+
+### Move just below the interval
+
+For each slot choose a maximizer $x_j$ of $|P_j|$. Use $s_j=x_j-i/q^2$ with $i^2=-1$. Since all the objects are in the closed upper half-plane, this move increases every distance to a root. In particular $|P_j(s_j)|\ge\|P_j\|$.
+
+Take $s=s_j$ and $t=s_\ell$ for the chosen pair of slots. Both denominators $|s-b|,|t-a|$ are at least $1/q^2$, while $|s-t|\le2$. Each term of the double sum has magnitude at most
+
+$$
+\frac{2|b-a|}{|s-b||t-a|}
+\le 4q^2+4q^4,
+$$
+
+by going from $b$ to $s$ to $t$ to $a$. There are $q^2$ terms. Thus the absolute quotient $\rho_{j\ell}$ is at most $9q^6$.
+
+### Control the full polynomial at those points
+
+For any $s=x-ih$ with $x\in[-1,1]$, $h>0$, choose $w$ with $0<|w|<1$ and $s=(w+w^{-1})/2$. Such a root exists because the two solutions are reciprocal, and points on the unit circle map to real inputs. The function $w^D P((w+w^{-1})/2)$ is a polynomial bounded by $\|P\|$ on that circle. The maximum modulus principle gives $|P(s)|\le |w|^{-D}\|P\|$.
+
+Write $|w|=e^{-v}$. The sum of the distances to the endpoints gives
+
+$$
+2\cosh v=|s-1|+|s+1|\le2+2h.
+$$
+
+The equality follows by writing $s\pm1=(w\pm1)^2/(2w)$. Since $\cosh v\ge1+v^2/2$, this proves $v\le\sqrt{2h}$. With $h=1/q^2$, every $|P(s_j)|$ is at most $e^{\sqrt2 k}\|P\|$.
+
+### Multiply the pair comparisons
+
+In the following identity all the evaluations at the wrong slot cancel.
+
+$$
+\left(\prod_j |P_j(s_j)|\right)^k
+= \prod_j |P(s_j)| \prod_{j<\ell}\rho_{j\ell}.
+$$
+
+Taking the $k$th root and dividing by $\|P\|$ gives
+
+$$
+K\le e^{\sqrt2 k}(3q^3)^{k-1}\le(2q)^{4k}.
+$$
+
+Finally, perturb any repeated objects to distinct ones in the upper half-plane. Along a subsequence the assignment of the labels is constant. The coefficients and interval norms converge, and the limiting monic product has positive norm. This proves the same bound for repeated objects.
+
+Together the bounds answer the order question. They also rule out a uniform estimate $D^A 2^{Bk}$ for the exact single product with fixed $A,B$, by taking $q=k$ and letting $k$ grow. They leave room for better algorithms that change the response, use sums of products or keep more information from each measurement.

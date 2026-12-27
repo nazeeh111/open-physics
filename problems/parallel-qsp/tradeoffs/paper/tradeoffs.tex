@@ -1,0 +1,641 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.87in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Polynomial factorization and measurement tradeoffs in parallel quantum signal processing}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\rate}{\mathcal I}
+\newcommand{\weight}{\mathcal S}
+\newcommand{\allcost}{\mathcal A}
+\newcommand{\direct}{\mathcal K}
+\newcommand{\ttt}[1]{\texttt{#1}}
+\newcommand{\Def}{\coloneqq}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{1}
+\title[Factorization and measurement tradeoffs in parallel QSP]{Polynomial factorization and measurement tradeoffs\\ in parallel quantum signal processing}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Parallel QSP, polynomial factorization, logarithmic potential, trace estimation}
+\begin{document}
+\begin{abstract}
+We split a normalized globally nonnegative polynomial of degree
+$2D$ into $k$ squared moduli of degree-$q$ or smaller amplitudes.
+Let $K$ be the worst minimum product of their uniform norms on
+$[-1,1]$. For $1<J=D/q\le k$ we show $\log K\asymp J\log(2q)$.
+At $D=kq$ we obtain $K\le(q(\log(4q))^C)^{k-1}$ uniformly.
+The sharp general power is open. We give error and spare-degree
+laws, algorithms and certificates. For a Gaussian needing scalar
+degree $2H$, the least width attaining the minimum multiplier
+has order $H^{3-(4/\pi)\arctan\sqrt2}$ with quadratic amplitudes
+and order $H$ with cubics. At saturation, signed sums of interval
+probabilities have worst weight of order $4^k$, and scores on
+all outcomes have cost of order $2^k$. Estimating
+$\Tr(\rho^k R(\rho))$ at fixed accuracy and confidence takes
+order $1+J^2/k$ rounds in a local model with cyclic tests.
+\end{abstract}
+\maketitle
+\vspace*{-2.1em}
+\begingroup\fontsize{9.1}{9.25}\selectfont\tableofcontents\endgroup
+\clearpage
+
+\begin{center}\textsc{A calibration example}\end{center}
+
+Consider one response of degree $24$. Put
+\[
+ B=6^{1/5},\qquad a=(B-1)/(B+1),\qquad
+ P(x)=(1+x)^2(x-a)^{10},\qquad R(x)=P(x)^2/P(1)^2.
+\]
+On $[-1,1]$ we have $0\le R\le1$ by the reflected example in
+Proposition~\ref{prop:two}. Suppose that a slot of degree $q$
+can implement the probability $|F(x)|^2/\norm F^2$ for a
+nonzero polynomial $F$ of degree at most $q$, with uniform norm on this
+interval. Require the product of the unnormalized squared moduli
+to equal $R$. Write $K$ for the product of the norms.
+
+At most two slots can have a zero at $-1$. If there are $j$ such slots, they
+have room for at most $jq-2\le2q-2$ ordinary zeros of $P$. Every slot with only zeros at $a$ increases in
+modulus by a factor $B$ per zero when its evaluation moves from
+$1$ to $-1$. Thus $K\ge B^{(12-2q)_+}$. For $1\le q\le6$ fill
+two slots with one exceptional zero each and $q-1$ ordinary
+zeros. Both attain their norms at $1$ by the same proposition.
+Distribute the other zeros arbitrarily within the remaining
+capacity. This attains the bound.
+
+\begin{center}
+\begin{tabular}{@{}cccll@{}}
+\toprule
+Slots $k$ & Cap $q$ & Used degrees & Minimum $K$ & Multiplier $K^2$\\
+\midrule
+$2$ & $6$ & $6,6$ & $1$ & $1$\\
+$3$ & $4$ & $4,4,4$ & $B^4$ & $6^{8/5}$\\
+$4$ & $3$ & $3,3,3,3$ & $B^6$ & $6^{12/5}$\\
+$6$ & $2$ & six copies of $2$ & $B^8$ & $6^{16/5}$\\
+$12$ & $1$ & twelve copies of $1$ & $36$ & $1296$\\
+\midrule
+$4$ & $4$ & $4,4,2,2$ & $B^4$ & $6^{8/5}$\\
+$4$ & $5$ & $5,5,1,1$ & $B^2$ & $6^{4/5}$\\
+$4$ & $6$ & $6,6,0,0$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The upper part keeps the total available degree equal to twelve.
+The last three rows increase the cap at fixed width. For a scalar
+input $x$ and independent local outcomes, the indicator $Y$ of
+joint success has mean $R(x)/K^2$. In particular at $x=1$,
+\[
+               \EE[K^2Y]=1,\qquad \Var(K^2Y)=K^2-1.
+\]
+With twelve slots the variance here is $1295$. A bound based only
+on the squared range uses $1296^2$. Neither number
+is a necessary sample count for learning an unknown response.
+The variance refers to this particular statistic, and the range
+can be used in a uniform confidence bound.
+
+Sections~\ref{sec:exact}--\ref{sec:fields} study what an exact or
+approximate product can achieve. Changing the statistic allows
+signed combinations or scores on all outcomes. For a trace with
+weight $\rho^k$, changing the width also changes the observable.
+Sections~\ref{sec:joint} and~\ref{sec:rounds} specify which data
+the estimator receives before giving statistical lower bounds.
+Sections~\ref{sec:gausslaw}--\ref{sec:floor} treat a Gaussian
+filter, followed by the algorithms and numerical comparisons.
+\clearpage
+
+\section{Factorization, calibration and trace estimation}\label{sec:intro}
+A product of small polynomials can be much smaller than the product
+of their norms. In parallel quantum signal processing (QSP) that
+difference determines how much a normalized measurement has to be
+rescaled. How small can one make the rescaling by choosing the
+factors? There are two further choices. One can replace the target by
+a nearby polynomial, and one can decide which local outcomes to keep.
+We show that all three choices matter.
+
+Throughout, $I=[-1,1]$, $\norm{\cdot}$ denotes its uniform norm, and
+$T_n(\cos\theta)=\cos(n\theta)$. Logs are natural. Fix integers $k\ge2$,
+$q\ge1$ and $1\le D\le kq$. Let $\mathcal R_D$ consist of real
+polynomials of degree exactly $2D$, nonnegative on the whole real
+line and of norm one. For $R\in\mathcal R_D$ we want a real response $S$
+with $\norm{S-R}\le\eps$.
+
+\subsection{Three ways to produce a response}
+\emph{One product.} Write
+\begin{equation}\label{eq:product}
+ S(x)=\prod_{i=1}^k|F_i(x)|^2,\qquad
+ F_i\in\CC[x],\quad \deg F_i\le q,\qquad K=\prod_i\norm{F_i}.
+\end{equation}
+The identity is on $\RR$. Define $\direct_\eps(D,k,q)$ as the supremum
+over $R\in\mathcal R_D$ of the infimum of $K$. At zero tolerance write
+$W(k,q)=\direct_0(kq,k,q)$. Write $\direct_\eps^{\rm rel}(D,k,q)$
+for the analogous quantity with $|S-R|\le\eps R$ throughout $I$.
+A direct estimator that accepts only joint
+success rescales by $K^2$.
+
+\emph{Signed sums.} A local probability is a real polynomial $f$ with
+$\deg f\le2q$ and $0\le f\le1$ on $I$. Define the weight of a finite
+representation by
+\begin{equation}\label{eq:signed}
+ S=\sum_\ell c_\ell \prod_{i=1}^k f_{\ell i},\qquad
+ B=\sum_\ell |c_\ell|,\qquad c_\ell\in\RR .
+\end{equation}
+Denote the worst infimum of $B$ by $\weight_\eps$. Write
+$\weight_\eps^{\,\mathrm{sq}}$ when we further require
+$f_{\ell i}=|P_{\ell i}|^2$ for complex polynomials of degree at most $q$.
+For example, $1-x^2$ is an interval probability but fails the latter
+condition. Sampling a term proportionally to $|c_\ell|$ and accepting
+joint success gives range bound $B$.
+
+\emph{Scoring all outcomes.} Choose a finite experiment with a classical
+random seed of finite support, independent of $x$. In one experiment each of $k$ slots
+has a finite list of local probabilities $p_{ia}$ summing to one on $I$.
+Its scalar response is
+\begin{equation}\label{eq:score}
+ \sum_{a_1,\ldots,a_k} b(a_1,\ldots,a_k)\prod_{i=1}^k p_{ia_i}(x),
+ \qquad |b|\le A .
+\end{equation}
+Neither a score nor a signed weight may depend directly on $x$.
+Average over the seed to obtain $S$. Write $\allcost_\eps$ for the
+worst infimum of $A$. The same seed may specify all the lists and the
+score. Our constructions require no communication of outcomes between
+slots to select the measurements. The lower bounds for this model also
+allow a tree of local choices based on earlier outcomes.
+
+All three worst costs refer to uniform scalar approximation before
+applying the response to a state. The quantity estimated in the
+parallel trace model of Martyn et al.~\cite{Martyn} is
+\begin{equation}\label{eq:observable}
+ z_R=\Tr[\rho^k R(\rho)] .
+\end{equation}
+For instance, an unbiased shot bounded by $A$ in absolute value gives
+an additive statistical error $\eta$ at failure probability $\delta$
+with $\ceil{2A^2\log(2/\delta)/\eta^2}$ independent shots
+\cite{Hoeffding}. Scalar error adds at most $\eps$ since
+$\Tr\rho^k\le1$. This is a sufficient budget. A large value of this
+formula alone gives no lower bound on the required samples.
+Section~\ref{sec:quantum} specifies the oracles, the order of the
+measurements and a setting in which a variance lower bound does hold.
+
+\subsection{Results}
+Write
+\[
+ J=D/q,\quad \beta=J/k,\quad X=J^2/k,\quad
+ \tau=(J^4/k)^{1/3},\quad h_k=\fl{k^2/4}/k .
+\]
+The constants $c,C>0$ below are absolute unless indexed, and may change
+at successive occurrences.
+
+\begin{thm}[One product]\label{thm:one}
+At saturation
+\[
+     (2q)^{h_k}\le W(k,q)\le(2q)^{Ck}.
+\]
+For $q<D\le kq$ put $\Delta=kq-D$, with $D/0=\infty$.
+Let $0<\eps\le1/8$, $a=\log(1/\eps)$ and
+$B_*=a/k+\log(2+a/J)$. Uniformly over these parameters,
+\begin{align*}
+ \log\direct_0(D,k,q)&\asymp J\log(2q),\\
+ \log(1+\direct_\eps(D,k,q))&\asymp J\log(2+\min\{q,B_*\}),\\
+ \log(1+\direct_\eps^{\rm rel}(D,k,q))
+     &\asymp J\log(2+\min\{q,B_*+D/\Delta\}).
+\end{align*}
+For $D\le q$ both error criteria have value $\sqrt{1-\eps}$,
+including at $\eps=0$.
+\end{thm}
+
+If $D\le q$ rescale a single factor and test at a maximum of $R$.
+For larger $D$ even one degree can matter. Section~\ref{sec:every}
+constructs a degree-$D$ polynomial $P$ for which \emph{all}
+nontrivial splittings $P=AB$ satisfy
+$\|A\|\|B\|\ge D^c\|P\|$. This supplies the missing exact
+obstruction when the optimizer could put all but one root in a
+single bin. The balanced order follows from the two-site and
+rounding arguments in Section~\ref{sec:exact}. Accounting for
+the locations of the factor peaks improves the general upper bound.
+Theorem~\ref{thm:location} gives
+\[
+ W(k,q)\le \min\left\{\left(\frac{\ee kq}{k-1}\right)^{2(k-1)},
+           (C\log(2q))^{k-1}q^{e_k}\right\},
+ \quad e_k\le\frac{5k-2+k^{-1}}4 .
+\]
+This reduces the exponent $2(k-1)$ of~\cite{Direct} for every
+$k\ge3$ and the explicit constant for two threads. In fact
+$e_k=k-1+2\fl{(k+1)^2/8}/k$. On real roots this is the sharp
+power for cyclic coloring and for global determinant maximization
+on distinct roots. Theorem~\ref{thm:cyclic} gives inputs on which
+these rules cost order $q^{e_k}$ at fixed $k$, whereas balancing
+ordered angles gives cost at most $C^k$. These differences
+motivate the sampling construction of Theorem~\ref{thm:ensemble}
+and its local version, Theorem~\ref{thm:thin}. The latter
+uses a test on a partition and its neighbors to confine difficult
+instances to a strip about the interval. It gives an alternative
+two-thread bound $q^{11/6+o(1)}$ and leads to the short-interval
+search tested in Section~\ref{sec:experiments}.
+
+Our strongest general estimate is Theorem~\ref{thm:records},
+\begin{equation}\label{eq:subquad}
+ W(k,q)\le
+ \left(q(\log(4q))^C\right)^{k-1}.
+\end{equation}
+At fixed width the endpoint method~\cite{Endpoints} gives
+$O_{k,\eps}(D^{k-1+\eps})$. A quantitative construction in
+\cite{Quantitative} gives $D^{k-1}(\log(10D))^{C_k}$. The constant in~\eqref{eq:subquad}
+is absolute, so the estimate also controls the order of limits
+with $k$ growing first. We round simultaneous transfers on a
+range of widths and split larger widths into groups by moments.
+One deterministic algorithm takes polynomial time from indexed
+root approximations, with an absolute exponent. Its proof gives
+no useful running time at moderate degrees.
+
+For two threads~\cite{Endpoints} also gives a lower bound
+$(3.68343057\ldots+o(1))\sqrt{2q}$ using four root locations
+and a bound strictly below the first power on real roots.
+Our separate $O(q^{4/3})$ construction in Theorem~\ref{thm:gap}
+extends to a common confocal ellipse. For roots at distance
+at least $a\in(0,1]$ from $I$, Theorem~\ref{thm:ensemble} bounds
+a moment of sampled costs and gives the minimum bound
+$(C/a^2)^{k-1}$. For the minimum at fixed $k$, the stronger
+$O_k(a^{1-k})$ is available in~\cite{Endpoints}.
+
+For at most $r$ locations the bound
+$n^{(k-1)/2}\exp(Ckr^2\log(2kr))$ at degree $n$ from
+\cite{Quantitative} allows arbitrary coalescence. With the
+same form of prefactor Theorem~\ref{thm:sparse} gives the
+upper power $\gamma_k\le3k/8$, strictly below $(k-1)/2$
+for $k\ge4$. If the sites stay away from the endpoints we
+get $(k-1)/4$. The latter power also holds for the corresponding
+partition problem on the full unit circle. There it is sharp at
+$k=2$ with as few as three sites.
+
+For a given list, Section~\ref{sec:countopt} approximates the
+optimum within a prescribed relative tolerance in squared cost.
+With fixed width and a fixed lower bound on the distance of all
+but a bounded number of sites from $I$, the polynomial exponent
+in the input length is absolute. For a class with piecewise
+concave log factors the time is also polynomial in the reciprocal
+tolerance for fixed width and a fixed number of pieces.
+With real exterior pairs at two threads, sorting is optimal in
+a narrow range of slopes. Just beyond this range, even deciding
+whether the minimum is one is NP-complete. With variable width
+and fixed local degree $q\ge3$ it is strongly NP-complete on
+real exterior inputs, including paired inputs for odd $q$.
+These statements concern the classical search for an exact
+allocation. They give no lower bound on quantum computation.
+
+A different phenomenon occurs for $f(x)=\exp(-\tau x^2)$ with
+$\tau>0$ fixed. In Section~\ref{sec:gausslaw} take even $m=kq$
+and allow error up to a subexponential multiple of the best
+uniform error at degree $2m$. Vary $k$ with the local cap $q$.
+Even allowing interval probabilities, the optimal multiplier
+of a single product tends to $\exp((\ee/\pi-1/2)\tau)$ for $q=2$,
+grows as $\exp((2C_3+o(1))\sqrt{\tau m})$ for $q=3$
+with $.0599<C_3<.0601$,
+and tends to one for every fixed $q\ge4$. The lower bounds
+allow the polynomial to change. For the best polynomial,
+Theorem~\ref{thm:exactcubic} gives an eventually exact cubic
+assignment even when some maxima move into the interior.
+When the allowed error is multiplied by $\exp(L)$, a
+constant factor reduction of the multiplier first occurs on
+the scale $L\asymp\sqrt m$ at cap three and
+$L\asymp\sqrt m\log m$ at cap one. For the latter the
+asymptotic gains differ between global squares and interval
+probabilities. For cap three we identify a second transition.
+The least log error ratio allowing any fixed multiplier bound
+greater than one is
+$m(\tfrac12\log\log m+d_*+o(1))$ with $-.402867<d_*<-.402863$
+(Theorem~\ref{thm:critical}).
+
+There is a way to keep the best approximation and make the
+multiplier tend to one. At cap three, increase the number of
+slots by about $6.63\%$ at fixed total degree. Theorem~\ref{thm:width}
+gives the sharp threshold and the correction of order $m^{2/3}$
+for any fixed multiplier bound greater than one.
+Theorems~\ref{thm:free} and~\ref{thm:floor} address a different
+question. At error $\eta$ the value at zero forces a multiplier
+at least $1-\eta$. How many slots suffice for equality? Let
+$2H$ be asymptotic to the necessary scalar degree, with $H$
+specified by~\eqref{eq:filterdegree}. For global squares no number of
+linear amplitude slots suffices at high precision. Quadratic
+amplitudes need order $H^{1.783653\ldots}$ slots, or order $H^2$
+with even local probabilities. Cubics need only order $H$.
+At the leading optimum of a sufficient query budget charging
+actual degree, cubics are already enough and quadratics are
+insufficient. Section~\ref{sec:finitefilters} gives finite designs
+and error certificates.
+
+Section~\ref{sec:partial} treats local optimization.
+Suppose no reassignment within any $r$ of the $k$ bins lowers
+the cost, $1\le r<k$. For $q\ge4r^2\log(2q)$ the worst log
+ratio to the optimum has order
+$(kq/r^2)\log(2r)$ by Corollary~\ref{cor:blocks}.
+In particular, reoptimizing even $k-1$ bins at a time
+can miss an exponential improvement. The examples have
+a common maximum in every $r$ bins. Theorem~\ref{thm:common}
+gives the sharp order under this contact condition for every $q$.
+
+At fixed small additive tolerance, $\log(1+\direct_\eps)$ has
+order $1+J$, regardless of the number of extra slots.
+Sections~\ref{sec:perturb} and~\ref{sec:prescribed} first prove
+\begin{align}
+ \log(1+\direct_\eps(D,k,q))
+ &\le C m\log(2+\min\{q,a/m\}),\qquad m=\ceil J,\label{eq:prec}\\
+ \log(1+\direct_\eps(kq,k,q))
+ &\asymp k\log(2+\min\{q,a/k\}).\label{eq:envelope}
+\end{align}
+To get the full law, Section~\ref{sec:reciprocal} uses further
+factors for correction. Section~\ref{sec:slackprec} shows that
+even arbitrarily many slots cannot remove the contribution of
+$\log(2+a/J)$. The exponents used in separating length scales
+are large. These order bounds alone can give poor finite estimates.
+
+Relative error preserves zero multiplicities. At fixed tolerance
+the exact worst order survives whenever the spare degree per slot
+is bounded. Yet for the two-site example with $D=kn$,
+Section~\ref{sec:relative} shows that adding only
+$(h_k/(k\Gamma_1)+o(1))\log n$ degrees per slot can attain the
+absolute floor $\sqrt{1-\eps}$, and determines the threshold
+to within rounding. Here $\Gamma_1$ is the limiting log cost per
+thread at $q=1$.
+
+Our proof uses one discrepancy estimate for the exact and
+approximate problems. The same estimate helps determine the
+growth rate in the number of threads. Theorem~\ref{thm:transport}
+defines a computable constant $\Gamma_q$ by allowing fractional
+numbers of bins and proves
+\[
+        \log W(k,q)=k\Gamma_q+O(q^2\sqrt k+\log(2kq)).
+\]
+At $q=2$ there is no integrality loss. A bipartite assignment gives
+an optimum for each input, and Section~\ref{sec:chebpairs} computes
+the limiting cost for Chebyshev inputs. Even these oscillatory
+polynomials can be improved upon as lower examples.
+Yet when $\log(1/\eps)=o(k)$ at fixed $q$, the base is precisely
+the Chebyshev base. Theorem~\ref{thm:transition} gives a continuous
+interpolation up to the exact base using a constraint on the
+logarithmic potential in the closed disk.
+
+In the other direction, Section~\ref{sec:peaks} gives an exponent
+formula at fixed $k$ for several macroscopic root types.
+The exponent is at most $h_k$ for up to four background types, and
+for almost every choice of positive limiting proportions at each
+fixed number of types. One background type already attains $h_k$.
+The unrestricted fixed-$k$ exponent is unresolved.
+
+Section~\ref{sec:fields} treats a different constraint. Even for
+rational inputs, a common field for exact factors can have large
+degree. We determine the sharp degrees for three representations,
+show how field size can change the best norm, and give a separate
+obstruction to dyadic normalization.
+
+\begin{thm}[Signed products]\label{thm:signed}
+For $0\le\eps\le1/8$,
+\[
+ c(J+\ee^{c\tau})\ \le\ \weight_\eps(D,k,q)\
+ \le\ C(J+\ee^{C\tau}).
+\]
+The same bounds hold for $\weight_\eps^{\,\mathrm{sq}}$ if $q\ge2$.
+For $q=1$, $\log(1+\weight_\eps^{\,\mathrm{sq}})=\Theta(D)$ even with
+arbitrarily many slots. At saturation $D=kq$ we have
+$\weight_\eps=\Theta(4^k)$ and
+$\weight_\eps^{\,\mathrm{sq}}\le C(3+2\sqrt2)^k$.
+The last base is sharp at $q=1$.
+\end{thm}
+
+\begin{thm}[All outcomes]\label{thm:range}
+For $0\le\eps\le1/8$, set
+\[
+ \rate(v)=\tfrac12\big((1+v)\log(1+v)+(1-v)\log(1-v)\big)
+ \quad(0\le v\le1),
+\]
+with $0\log0=0$. Then
+\begin{align}
+ \log\allcost_\eps(D,k,q)&=k\rate(\beta)+O(\log(2+X)),\label{eq:rate}\\
+ \log(1+\allcost_\eps(D,k,q))&\asymp 1+X .
+\end{align}
+At $D=kq$ the sharper estimate is $\allcost_\eps=\Theta(2^k)$.
+\end{thm}
+
+The last two theorems have exact upper constructions for \emph{every}
+real polynomial of degree at most $2D$ and norm at most one. Their
+lower bounds use just $T_D^2$ and allow error. In particular, for
+$J\to\infty$ and $k\ge J^4$, a single product at fixed positive tolerance
+has exponential cost in $J$, signed products of interval probabilities
+cost order $J$, and scoring all outcomes has bounded cost. For
+$\beta\to0$ with $X\to\infty$, the last log cost is asymptotic to $X/2$.
+These comparisons are between models at the same slot count.
+Changing $k$ also changes the weight $\rho^k$ in~\eqref{eq:observable}.
+
+There are refinements at both ends of the degree range. At fixed
+$q$ and fixed $h=k-\ceil{D/q}$, the worst costs in
+Theorems~\ref{thm:signed} and~\ref{thm:range} for interval probabilities
+are of order $4^k k^{-h/2}$ and $2^k k^{-h/2}$, respectively
+(Section~\ref{sec:edges}). For exact signed representations at fixed
+$q$, Section~\ref{sec:spectral} gives the exponential rate by a
+one-variable extremal problem. The global-square base at saturation
+is at least $4.57$ for every $q$.
+
+The distinction between calibration on $I$ and estimating a trace is
+substantial. Consider first a direct measurement reporting a single bit for
+joint success. When it also gives the cyclic sign on success only,
+the reflected two-root example requires order
+$K_{\min}^2\eta^{-2}\log(1/\delta)$ rounds, even allowing
+nonlinear estimation and adaptive choices of exact partitions.
+At fixed $k$, a three-site construction still gives a polynomial
+obstruction if the sign is kept on every round. However when
+$D=kq$ and $k\ge C\log(q/\eta)$, keeping every sign gives
+a sharp worst-case order $kq^2\eta^{-2}\log(1/\delta)$.
+Section~\ref{sec:joint} gives these results with precise hypotheses.
+
+We then allow more general measurements. A round allows $k$ copies
+of the state divided into groups. Each group can use one cyclic
+test and each slot one local polynomial measurement, as detailed in
+Section~\ref{sec:rounds}. No uniform scalar calibration is imposed
+on a round. The output can use all the classical data nonlinearly.
+
+\begin{thm}[Statistical rounds]\label{thm:rounds}
+Let $0<\eta\le1/48$, $0<\delta\le1/16$ and $k\ge C\log(1/\eta)$.
+Define
+\[
+                \Lambda=\max(D,\sqrt k),\qquad
+                x=\frac{q\eta}{\Lambda},\qquad
+                G=\log\frac{k}{\log(1/\eta)}.
+\]
+In the round model of Section~\ref{sec:rounds}, the worst number of
+rounds for estimating $\Tr(\rho^k R(\rho))$ with additive error $\eta$
+at failure probability at most $\delta$, over $R\in\mathcal R_D$
+and all density matrices, is
+\begin{equation}\label{eq:roundlaw}
+              \Theta\left(1+\frac{\log(1/\delta)}
+                         {k\min\{x^2,x,G\}}\right).
+\end{equation}
+The upper bound holds for all real $R$ of degree at most $2D$ and
+norm at most one. The lower bound needs only three levels.
+At $D=kq$ the order is $k\eta^{-2}\log(1/\delta)$. For fixed
+$\eta,\delta$ in the stated range the order is $1+D^2/(kq^2)$
+for every $k\ge2$, with constants allowed to depend on $\eta,\delta$.
+\end{thm}
+
+The precision restriction matters. To illustrate it, fix $q$ and
+$D=kq$, and divide the minimax round count by
+$\eta^{-2}\log(1/\delta)$. With $\eta,\delta$ in the ranges above,
+let $p_k=\log(1/\eta)/(k\log k)$.
+If $p_k\le1+0.30/\log(25q)$ eventually, the normalized cost
+has order $k$. If $\liminf p_k\ge2q+1$, its $k$th root converges to
+$B_q(2q)^2$ in $[1,4]$. The latter is greater than three at $q=1$
+and converges to four as $q$ grows \emph{after} taking the
+fixed-$q$ limit. Sections~\ref{sec:precision} and
+\ref{sec:information} prove these results and treat lower degrees.
+Between these regimes Theorem~\ref{thm:jets} determines the
+normalized cost up to $\exp(o(k))$ by optimizing the first
+$\fl{k p_k}+1$ Taylor coefficients at zero. Theorem~\ref{thm:curve}
+then gives the limit of its $k$th root whenever $p_k\to p$.
+The onset of an exponential cost occurs at a threshold $p_q^*$
+of order $\log(2q)$ as $q\to\infty$. In particular
+\[
+       1.09<p_1^*<1.24,\qquad
+       \liminf_{q\to\infty}p_q^*/\log(2q)\ge2/\pi.
+\]
+These conclusions use~\eqref{eq:qonepath} and~\eqref{eq:stattransition}.
+At full precision, letting $2D/k\to a$ first and $q\to\infty$
+next, the normalized base tends to $\max(1,4\ee^{-\alpha})$
+when $(1-a/(2q))\log(2q)\to\alpha$. The sharp scale for
+spare degree in this limit is in Theorem~\ref{thm:slope}.
+
+The trace-one constraint helps in both directions. There can be few
+large eigenvalues, but many small positive ones can realize moments
+that are difficult to estimate.
+
+\subsection{Prior work and scope}\label{sec:prior}
+Martyn, Rossi, Cheng, Liu and Chuang \cite[Theorem 3.2 and
+Eqs.~(27)--(32)]{Martyn} introduced the direct problem and gave the
+$O(K^4/\eta^2)$ measurement guarantee. Their general property
+estimation algorithm separates low powers and samples a signed
+expansion of the remaining polynomial in products of squared
+Chebyshev polynomials. Thus a large minimum in~\eqref{eq:product}
+does not contradict their general algorithm. Their Appendix B describes
+the numerical factorization in Cheng's implementation \cite{Cheng}.
+Muramatsu, Senda and Kawachi \cite{MSK} reported improved sampled
+measurement proxies for the high part of an entropy approximation.
+The public meeting abstract does not give enough information to
+reproduce their numerical instances.
+
+The classical inequalities of Kneser and Borwein bound the product
+of norms for \emph{every specified splitting}, with sharp exponential
+growth in the total degree \cite{Borwein,PR}. Minimizing over splittings
+changes the quantifier. Bojanov--Chebyshev problems optimize root
+locations for prescribed multiplicities \cite{FNR}. We use equal
+peaks of such products to study a different integer allocation
+problem. Floating variables are classical in discrepancy theory
+\cite{BF}. Matching local moments to control logarithmic potentials
+also occurs in approximation of subharmonic functions \cite{Atom}.
+Here each assigned point must come from the given multiset.
+
+The starting two-root obstruction and a dyadic moment proof for the
+balanced problem were given in an unpublished research note
+\cite{Note}. A concurrent study in the same research project
+\cite{Direct} treats arbitrary degrees, the two-type extremum,
+a bounded number of distinct sites and certified optimization.
+Its sequel~\cite{Endpoints} gives the signed selection and
+endpoint profile method used in Section~\ref{sec:records} and
+a search based on complementary partial products.
+Another study~\cite{Quantitative} quantifies both the endpoint
+method and the cost for few sites, and optimizes with binary
+multiplicities. A further work~\cite{Energy} balances two bins
+by logarithmic energy under angular count assumptions and
+solves an exact family of Chebyshev filters.
+The companion~\cite{Stability} bounds sensitivity to changes in the
+input and studies concentration near peak regions. It also gives
+bounds at unchanged degree for additive error, including a stronger
+two-thread upper power in the log of the inverse error.
+Our error estimates track changing width and degree cap, as well
+as relative error and the price of discarding outcomes. The related problems of decomposing a single
+unitary polynomial into QSP gates \cite{Haah,MW} and of multivariable
+synthesis \cite{Rossi} have different constraints. Lin and Shang
+\cite{Lin} consider parallel trace estimation with access to
+vectorized states. Our round bound assumes local polynomial effects
+on fresh copies of the unknown density matrix.
+
+Power traces can also be estimated using other access models.
+Liu and Wang~\cite{Liu} and Chen, Liu and Wang~\cite{CLW}
+study sample and computational complexity for powers, including
+noninteger orders. Wang~\cite{Wang} gives minimax bounds for a
+single high power sum. Shin et al.~\cite{Shin} use Newton--Girard
+identities to reduce the copy width. Chen et al.~\cite{Chen}
+address simultaneous estimation of several nonlinear functionals.
+Shi et al.~\cite{Shi} use qubit reuse for simultaneous moments.
+Song~\cite{Song} studies polynomial traces using classical shadows.
+Ye, Liu and Deng~\cite{Ye} show a separation for joint measurements
+with different replica limits. Our lower bound permits one use of
+a list of polynomial effects evaluated on each copy and
+specific cyclic measurements. Our high-precision argument uses
+Newton's identities in reverse to construct nearby spectra, with
+no rank promise.
+
+\input{exact}
+\input{transport}
+\input{chebyshev}
+\input{peaks}
+\input{sparse}
+\input{approximation}
+\input{prescribed}
+\input{rigid}
+\input{reciprocal}
+\input{slackprec}
+\input{relative}
+\input{opposite}
+\input{threshold}
+\input{continuum}
+\input{chebplots}
+\input{fields}
+\input{families}
+\input{scores}
+\input{slack}
+\input{signed}
+\input{edges}
+\input{spectral}
+\input{quantum}
+\input{readout}
+\input{sign}
+\input{rounds}
+\input{precision}
+\input{information}
+\input{countopt}
+\input{gausslaw}
+\input{critical}
+\input{free}
+\input{width}
+\input{floor}
+\input{experiments}
+\input{references}
+\end{document}

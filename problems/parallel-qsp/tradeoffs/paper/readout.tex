@@ -1,0 +1,269 @@
+\section{What joint success actually costs}\label{sec:joint}
+
+Here we allow nonlinear postprocessing of independent rounds but
+restrict the data kept from each round. A direct instrument uses an
+\emph{exact} factorization of the target, at the prescribed cap. It
+performs a $k$-cycle and uses local success probabilities
+\[
+        p_i=|F_i|^2/\norm{F_i}^2,\qquad
+        \prod_i p_i=R/A,\qquad A=K^2
+\]
+at $H=\rho$. It reports the joint success bit $J_{\rm s}$. In the first
+version it reports the cycle sign only on success. In the second
+it reports the sign on every round, including failure. In either
+version the next factorization can depend on all the previous data.
+There is no access to individual slot outcomes, extra probes or
+other groups. Write $A_*=\min K^2$ for this input. We take
+$0<\eta\le1/48$ and $0<\delta\le1/16$.
+
+Equation~\eqref{eq:law} shows that the signed payoff
+$X=A J_{\rm s}\sigma$ has second moment
+\begin{equation}\label{eq:margsecond}
+           \EE X^2=A^2\prod_i Lp_i,\qquad
+                     Lp=\Tr(\rho p(\rho)).
+\end{equation}
+In particular, $A^2$ need not be the correct scale even if the
+norm cost itself is optimal.
+
+\subsection{Certified use of the second moment}
+Suppose $X$ has mean within $b<\eta$ of the target and
+$\EE X^2\le V$, $V>0$. The following rational statistic uses the
+exponential bounds of Catoni~\cite{Catoni,WR}. Put $e=\eta-b$,
+$t=e/V$ and take
+\begin{equation}\label{eq:soft}
+  N=\ceil{2V\log(2/\delta)/e^2},\qquad
+       \widehat z=\frac1N\sum_{j=1}^N\frac{6 X_j}{6+(tX_j)^2}
+\end{equation}
+on independent identically distributed samples. Then the error
+is at most $\eta$ except with probability $\delta$. Indeed, for
+$g(y)=6y/(6+y^2)$,
+\[
+             \exp(\pm g(y))\le1\pm y+y^2/2.
+\]
+The derivative of $\log(1+y+y^2/2)-g(y)$ has numerator
+$y^3((y+2)^2+14)$ over a positive denominator. Use oddness for the
+other sign. Taking expectations and bounding $1+u\le\ee^u$ gives
+$\EE\exp(\pm(g(tX)-t\EE X))\le\exp(t^2 V/2)$.
+Markov's inequality proves the claim. This uses the raw second moment
+and an explicit transform. The transform need not be monotone.
+The estimator can be biased.
+
+For the product in~\eqref{eq:margsecond}, positive weights $v_i$
+give the certificate
+\begin{equation}\label{eq:dualv}
+ \prod_i Lp_i
+       \le\frac1{\prod_i v_i}
+             \left(\max_{0\le x\le1}\frac1k\sum_i v_i p_i(x)\right)^k.
+\end{equation}
+Its infimum equals the worst product under the relaxation to
+\emph{all} probability measures on $[0,1]$. Indeed, in the compact
+convex hull of the vectors $(p_i(x))$ maximize the sum of logarithms
+at $m$. If no coordinate is identically zero, positive vectors exist.
+The derivative towards any generating vector gives
+$\sum p_i(x)/m_i\le k$, proving equality with $v_i=1/m_i$.
+A zero coordinate is immediate by a limit. This is the diagonal
+case of the equivalence principle of optimal design \cite{KW}.
+The certificate uses the ordinary slot law. The effects themselves
+still obey their bounds on $[-1,1]$.
+
+\subsection{When the sign is discarded on failure}
+
+\begin{thm}\label{thm:erased}
+Reflect the family~\eqref{eq:edge} by $x\mapsto-x$. Suppose $D\ge k$,
+$1\le r\le k$, $D/r\ge2$ and $kq\ge D$. For the first readout the
+minimax number of rounds over density matrices is
+\[
+      \Theta(A_*\eta^{-2}\log(1/\delta)),\qquad
+      A_*=B^{2(D-rq)_+},
+\]
+with universal constants. The lower bound holds in dimension two.
+\end{thm}
+
+\begin{proof}
+The response, already normalized, is
+\[
+          R(x)=((1+x)/2)^{2r}
+                   ((x-a)/(1-a))^{2(D-r)}.
+\]
+Both elementary squared factors are in $[0,1]$ on $[0,1]$ since
+$a\le1/3$. Their maximum there is one at $1$. For any allocation
+write $f_i$ for the product of these probabilities in bin $i$.
+Then $p_i=f_i/\norm{f_i}$ and $\prod_i\norm{f_i}=A$.
+In~\eqref{eq:margsecond} we have $\prod_i Lp_i\le1/A$ with equality
+on a pure state. Use Proposition~\ref{prop:two} and~\eqref{eq:soft}.
+
+For the lower bound take the two eigenvalues $1-u,u$. On
+$1/(64D)\le u\le 1/(8D)$, the first contribution to the target,
+$(1-u)^k R(1-u)$, is at least $(7/8)(5/8)$ by Bernoulli's inequality.
+Its log derivative is at most $-D$ since $2(D-r)\ge D$.
+The absolute derivative of the other contribution is at most
+$k u^{k-1}+3D u^k\le D(u+3u^2)$.
+Consequently the two choices
+$u_0=1/(64D)$ and $u_1=u_0+5\eta/D$ give targets more than $2\eta$
+apart.
+
+At any common history, condition on the chosen factorization.
+A simulator gives failure with no sign with probability $1-1/A$.
+Otherwise it draws $k$ independent labels from the spectrum, uses
+the elementary coins in each bin at that bin's label, and requires
+all to succeed. Give the sign on success according to the constant-label
+rule in Section~\ref{sec:rounds} below. Both the ordinary joint
+probability and the signed expectation are correct by
+\eqref{eq:law}, so these data have the required law.
+
+For each label or elementary coin draw the vector of square roots
+of the probabilities is $C\sqrt D$-Lipschitz in $u$ on this
+interval. For a coin of probability $h(u)^2$, the two coordinates
+are $|h|,\sqrt{1-h^2}$, with $|h'|\le3/2$ and
+$1-h^2\ge c/D$. For the labels use $u\ge1/(64D)$.
+The affinity, defined as the sum of geometric means of the
+probabilities, therefore loses at most $C D(u_1-u_0)^2$ per draw.
+Conditioning at successive prefixes adds at most these losses for
+the $k+D\le2D$ draws. Revealing less can only increase affinity
+by Cauchy--Schwarz. The unthinned experiment also puts probability at
+least $35/64$ on positive success under either hypothesis.
+Its affinity is thus at least $1-C\eta^2$ and bounded below by a
+positive constant. After thinning, the conditional affinity is at
+least $\exp(-C'\eta^2/A_*)$ since $A\ge A_*$.
+The same holds after internal randomization. Multiplying down
+the transcript tree gives a lower bound $\exp(-C'N\eta^2/A_*)$.
+An accurate estimate distinguishes the two hypotheses, so the
+affinity is at most $2\sqrt\delta$ by Cauchy--Schwarz on the two
+decision regions. This proves the result.
+\end{proof}
+
+\subsection{When the sign is always kept}
+
+For the same two-site family the thinning argument loses information
+if the sign is reported also on failure. We change the witness so
+that even perfect knowledge of the sign distribution is insufficient.
+
+\begin{thm}\label{thm:fullsign}
+Fix $k\ge2$ and $0<\gamma<1$. At $D=kq$, for all sufficiently
+large $q$ there are targets with three distinct real zeros for which
+\[
+    A_*\ge c_{k,\gamma}\,q^{2(1-\gamma)h_k}
+\]
+and the minimax number of rounds of the second readout is
+$\Theta_{k,\gamma}(A_*\eta^{-2}\log(1/\delta))$. The lower bound
+uses three-dimensional states with identical $\Tr\rho^k$.
+\end{thm}
+
+\begin{proof}
+Use two background roots $a<b$ with weights $w,1-w$ for $w$
+close to one. In coordinates $t=(x-a)/(b-a)$ the interval has
+endpoints $-\ell,1+r'$ and interior peak $w$. The equal-height
+condition is
+\[
+ \ell^w(1+\ell)^{1-w}=w^w(1-w)^{1-w}=(1+r')^w(r')^{1-w}.
+\]
+The two outer parameters are uniquely determined by monotonicity.
+As $w\to1$, $\ell\to1$ from below and $r'/(1-w)$ tends to the
+positive solution of $y+\log y=-1$. For the latter, take logarithms,
+subtract $(1-w)\log(1-w)$, divide by $1-w$ and bracket with
+fixed values of $y$. Thus $a<0<b$ and the interior peak
+$c=a+(b-a)w$ tends to one from below. In~\eqref{eq:peakE} the column
+$V$ has entries
+\[
+             l=\log\frac{\ell}{1+\ell},\quad
+             m=\log\frac{w}{1-w},\quad n=\log\frac{1+r'}{r'} .
+\]
+Here $l<m<n$ and $\lambda_2=(m-l)/(n-l)\to1$ when the middle
+entry of $\lambda$ is $-1$. Choose and fix $w$ so $c^k>0.9$,
+$c>3/4$ and $\lambda_2>1-\gamma$.
+
+Take $r=\fl{k/2}$ defects at $1$ and background counts
+$wD+O_k(1),(1-w)D+O_k(1)$ with total $D-r$.
+Tune the two sites as in~\eqref{eq:tuned} with both endpoint
+heights a sufficiently large \emph{fixed} amount below the interior
+height. This is possible by the same invertible Jacobian.
+Write $R$ for the normalized square. By~\eqref{eq:peakE} and the
+floor-ceiling rule for a single defect type,
+\[
+                   A_*\asymp_{k,\gamma} D^{2\lambda_2 h_k}.
+\]
+Writing $\kappa=-\Phi''(c)>0$, we have on bounded $y$-intervals
+\begin{equation}\label{eq:bell}
+            R(c+y/\sqrt{\kappa D})\longrightarrow\exp(-y^2)
+                      \quad\text{in }C^1 .
+\end{equation}
+Indeed the log derivative at $c$ is $O(\log D)$, its leading
+second derivative for the unsquared product is $-\kappa D+O(\log D)$
+and its third derivative is $O(D)$ near $c$. The peak estimates
+of Section~\ref{sec:peaks} bound the endpoint maxima by their tuned
+heights plus fixed constants independent of the fixed height offsets
+for large $D$. More explicitly the inward background slopes divided
+by $D$ tend to strictly negative constants, and the defect factors
+after scaling are bounded by a fixed polynomial in the inward
+coordinate. The defects contribute $r\log(1-c)$ at the center.
+Thus the offsets can force the global maximum to occur near $c$,
+where strict concavity places it within $O(\log D/D)$ of $c$.
+
+We need a uniform fact about \emph{every} assignment. For $0\le x\le1/2$
+all its normalized probabilities $p_i(x)$ are exponentially small
+in $q$. For a limiting fraction $v$ of the first background site,
+the log modulus per root tends away from the sites to
+$v\log|x-a|+(1-v)\log|x-b|$. At $v=w$ this is strictly below
+both endpoint heights on $[0,1/2]$. At $v=0$ it is strictly below
+the left height, and at $v=1$ strictly below the right height.
+Interpolate linearly on $[0,w]$ and $[w,1]$, retaining a uniform
+gap. Compare each finite bin with its value at $-1$ or $1-1/q$,
+respectively. Site shifts, missing background copies and defects
+affect the inequalities by $O_{k,\gamma}(\log q)$ in log modulus.
+The same argument on a slightly enlarged interval, or direct
+differentiation of the factors at positive distance from all roots,
+gives the exponential estimate also for the derivatives of the
+normalized amplitudes there.
+
+There is at most one eigenvalue above $1/2$. In $\prod_i Lp_i$
+the contribution with every label equal to that eigenvalue is at
+most $1/A$. All remaining terms total $O_k(\exp(-c_1 q))$,
+by a union bound over the slot of a small label. For an optimal
+allocation~\eqref{eq:margsecond} is therefore $O_{k,\gamma}(A_*)$,
+which proves the upper estimate.
+
+For the lower estimate use a smooth path of spectra
+$(x,u(x),1-x-u(x))$ near $x=c$ with constant sum of $k$th powers.
+Take the two smaller entries at $c$ to be $(1-c)/3$ and $2(1-c)/3$.
+The implicit function theorem applies since they are distinct and
+positive. Parameterize by $x=c+y/\sqrt{\kappa D}$. By
+\eqref{eq:bell} and the exponential bound on the other labels
+the trace converges in $C^1$ on $[1/4,1/2]$ to
+$c^k\exp(-y^2)$. Its derivative is bounded above by $-1/4$ there
+for large $q$. Thus $y=1/4$ and $y=1/4+10\eta$ give a testing pair.
+
+At a fixed allocation the joint success probabilities can be refined
+by label tuples as in the simulator. On the tuple of only top labels
+the square root of the probability is
+\[
+              x^{k/2}\sqrt{R(x)/A}.
+\]
+Its $y$-derivative is $O(A^{-1/2})$ throughout the chosen interval
+by~\eqref{eq:bell}. On any other tuple, the square roots are products
+of square roots of label masses and absolute values of normalized
+amplitudes. At least one amplitude and its derivative are exponentially
+small. All other derivatives are polynomially bounded by Markov's
+inequality. The same sign rule applies to each tuple for both states.
+Consequently the sum of squared differences of square roots over the
+two success outcomes is at most $C_{k,\gamma}\eta^2/A_*$, using
+$A\ge A_*$ and the polynomial bound on $A_*$. This follows first
+for the refinement, then for the observed successes by the triangle
+inequality in Euclidean norm.
+
+The marginal sign probabilities are identical for both states,
+bounded away from zero since the fixed limiting spectrum is mixed.
+Success probabilities tend uniformly to zero. Thus both failure
+probabilities are bounded below by a positive constant and their
+differences are the negatives of the corresponding success differences.
+This gives the same bound on squared differences of square roots for
+failures. The conditional affinity is at least
+$1-C_{k,\gamma}\eta^2/A_*$, uniformly even for an adaptive choice
+of the next partition. Finish as in Theorem~\ref{thm:erased}.
+\end{proof}
+
+Theorems~\ref{thm:erased} and~\ref{thm:fullsign} concern a specified
+readout of exact factors. They allow arbitrary classical processing,
+but they cease to apply when individual outcomes are available or
+the scalar response may change. In particular a count lower bound
+for this channel is compatible with very different round costs in
+the next section.
