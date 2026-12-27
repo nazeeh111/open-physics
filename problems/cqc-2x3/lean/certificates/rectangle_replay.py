@@ -21,6 +21,7 @@ STAGES = (
     ("affine", 27, "AffineProved"),
     ("fifth", 12, "MomentsProved"),
     ("cost", 16, "CostsProved"),
+    ("frame", 16, "FrameProved"),
 )
 
 

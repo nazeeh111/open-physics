@@ -14,14 +14,16 @@ The [application](certificates/CQC/AffineProved.lean) uses this result to remove
 
 **Auxiliary costs.** The [cost checks](Costs.md) give the unrestricted ceiling and the bound on the tail weight. The unrestricted group has 21 integer controls on each of 481 rectangles. The tail group has 280 rectangles. [CostsProved](certificates/CQC/CostsProved.lean) deduces the tile conditions from just the matrix-form and disk inequalities, using the previous moment results. See the [source manifest](certificates/cost-source.sha256) and [cumulative axiom report](certificates/rectangle-cost-axioms.txt).
 
+**Deletion and pivot conditions.** For every unrestricted entry the auxiliary pivot lies strictly between zero and the trial height. For each tail entry the omitted atom coordinates vanish. These facts justify the [matrix compression](MatrixReduction.md) on the recorded data. [FrameProved](certificates/CQC/FrameProved.lean) proves that the two compressed matrix tests and the disk support estimates suffice. The remaining predicates are called `MatrixTests` and `DiskTests`. See the [source manifest](certificates/frame-source.sha256) and [cumulative axiom report](certificates/rectangle-frame-axioms.txt).
+
 ## Reproduction
 
-Use the pinned Lean project. Run from its root, with a new output directory on a filesystem that supports symlinks. The [record manifest](certificates/tile-source.sha256) and [affine manifest](certificates/affine-source.sha256) specify the expected files in compilation order.
+Use the pinned Lean project. Run from its root, with a new output directory on a filesystem that supports symlinks. The [record manifest](certificates/tile-source.sha256), [affine manifest](certificates/affine-source.sha256) and the three further manifests linked above specify the expected files in compilation order.
 
 ```sh
-lake build CQC.TileLeaves CQC.CornerResidual CQC.FifthRest CQC.LastTests
+lake build CQC.TileLeaves CQC.CornerResidual CQC.FifthRest CQC.LastTests CQC.MatrixEntry
 tmp=$(mktemp -d)
 lake env python3 -IB certificates/rectangle_replay.py "$tmp/checked"
 ```
 
-The cost stage compiles 86 modules including the record stage. It reads the archived inputs, generates the Lean definitions, checks source digests, compiles the files, and matches the names and dependency lists printed by Lean. The log for each module and the aggregate `reports.txt` are retained in the chosen directory. To inspect the generated files without running Lean, use `--generate-only` with a separate directory. This option performs no proof checking. Select an earlier stage with `--through affine`.
+The final stage compiles 103 modules including the record stage. It reads the archived inputs, generates the Lean definitions, checks source digests, compiles the files, and matches the names and dependency lists printed by Lean. The log for each module and the aggregate `reports.txt` are retained in the chosen directory. To inspect the generated files without running Lean, use `--generate-only` with a separate directory. This option performs no proof checking. To stop after an earlier proof, use `--through affine`, `--through fifth` or `--through cost`.
