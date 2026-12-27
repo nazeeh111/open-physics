@@ -1,6 +1,6 @@
 # From interval tests to disk support
 
-[Proof map](Cover.md) · [Scalar inequality](Disk.md) · [Contact estimates](Contact.md) · [Recorded coefficients](Records.md) · [Lean checks](DiskChecks.lean)
+[Proof map](Cover.md) · [Scalar inequality](Disk.md) · [Contact estimates](Contact.md) · [Recorded coefficients](Records.md) · [Lean checks](DiskChecks.lean) · [Tail and unrestricted subdivisions](DiskArchive.md)
 
 ## What the checker proves
 
