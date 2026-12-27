@@ -4,6 +4,8 @@
 
 Each application needs a recorded rectangle, a binary subdivision, series lengths and a sequence of pivots for each of the nine Bernstein controls of each matrix. A proposal determines a Boolean expression. A proof of its evaluation to true, together with the recorded corner restrictions, gives both inequalities at every admissible point of that rectangle.
 
+The [complete matrix archive](MatrixArchive.md) records the subdivision, series lengths and pivot schedules for all 1,753 entries. It includes the separate integer calculation on 5,608 leaves and the Lean readback of all 681,444 pivot coordinates.
+
 ## Domain checks
 
 Lean evaluates the scale and radius conditions on the unsplit entries `rB01_0001`, `rU01_0001` and `rT01_0002`. The second one has a full edge at zero first mean. The [negative controls](certificates/CQC/MatrixGuards.lean) reject the individual radius at one and the joint radius at $(0,1)$. These five checks concern the domain of the arithmetic. Positive definiteness requires additional computations.

@@ -13,7 +13,7 @@ $$
 
 The conclusion covers every admissible real point of the rectangle. The [whole-cover theorem](CQC/BoundRoute.lean) takes the existence of successful trees for the recorded entries as a hypothesis. It also requires the disk estimates and the discrete tests. This file describes the proof of the implication. It makes no assertion of a successful numerical run on the entire cover.
 
-The [replay instructions](MatrixTrials.md) give the checked domain examples, proposal generator and an independent integer implementation of the matrix tests.
+The [full input table](MatrixArchive.md) has passed a separate integer sweep and a Lean check of its dimensions. The [replay instructions](MatrixTrials.md) give the checked domain examples, proposal generator and an independent integer implementation of the matrix tests.
 
 ## Coordinates and enclosures
 

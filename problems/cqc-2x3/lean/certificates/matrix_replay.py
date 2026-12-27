@@ -64,7 +64,7 @@ def render(name, obj, terms=None):
         "T": (4, 6, "tail_checked"),
         "U": (5, 8, "unrestricted_checked (by decide +kernel)"),
     }[kind]
-    terms = terms or truncations(name, obj["box"])
+    terms = terms if terms is not None else (obj["terms"] if "terms" in obj else truncations(name, obj["box"]))
     require(len(terms) == 4 and all(type(t) is int and 0 <= t <= 40000 for t in terms),
             "wrong term counts")
     ns = "Replay" + group + "_" + index

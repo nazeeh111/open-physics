@@ -77,9 +77,10 @@ def check(dest, case):
 
 def validate_report(src, stdout):
     """Check declaration names in order as well as their axiom sets."""
-    pattern=re.compile(r"^'([^']+)' depends on axioms: \[propext(?:, Classical.choice)?(?:, Quot.sound)?\]$")
+    pattern=re.compile(r"^'([^']+)' (?:does not depend on any axioms|"
+                       r"depends on axioms: \[propext(?:, Classical.choice)?(?:, Quot.sound)?\])$")
     content=src.read_text()
-    require(not re.search(r'\b(sorry|admit|sorryAx|native_decide|unsafe|axiom)\b',content),
+    require(not re.search(r'\b(sorry|admit|sorryAx|native_decide|unsafe|axiom|ofReduceBool|ofReduceNat|implemented_by|extern)\b',content),
             'unexpected proof escape in '+src.name)
     expected=re.findall(r'^#print axioms (\S+)$',content,re.M)
     actual=stdout.splitlines()

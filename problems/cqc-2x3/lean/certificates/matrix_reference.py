@@ -300,7 +300,7 @@ def verify(name, data, heads, obj, terms=None):
     code = name[1]
     box, vertices = data
     need(obj["box"] == box, "mismatched coordinates")
-    lengths = terms or matrix_replay.truncations(name, box)
+    lengths = terms if terms is not None else (obj["terms"] if "terms" in obj else matrix_replay.truncations(name, box))
     matrix_replay.render(name, obj, lengths)
     count, margin = 0, None
 
