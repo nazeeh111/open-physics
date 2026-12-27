@@ -8,6 +8,8 @@ I(Q_A:Q_B)+I(R_A:R_B)\le S(\rho_A)+S(\rho_B)-S(\rho_{AB}).
 
 The two terms on the left are classical mutual informations of separate measurement tables. The entropies on the right are von Neumann entropies. All are in bits. The bases have squared cross-overlaps $1/2$ and $1/3$ on the two respective parties. The proof allows arbitrary complex amplitudes and exact zeros.
 
+**New to the proof?** The [six-page guide](paper/reader.pdf) starts with a mixed state whose two measurement tables can be checked by hand. It explains how the proof covers every state and what happens at zero eigenvalues. [LaTeX](paper/reader.tex) · [Source and example check](paper/arxiv/reader.tar.gz)
+
 [Paper](paper/cover.pdf) · [LaTeX](paper/cover.tex) · [Source with all certificates](paper/arxiv/cover.tar.gz) · [Reproduce the proof calculations](checks/cover/README.md) · [Lean 4 scope](lean/Cover.md) · [Prior work](PRIOR.md) · [P2](../../RESEARCH_PLAN.md#p2)
 
 ## When can both settings extract all the information?

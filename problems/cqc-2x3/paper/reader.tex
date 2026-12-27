@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,left=1.07in,right=1.07in,top=0.98in,bottom=0.99in,
+  headheight=15pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{24,48,69}
+\definecolor{teal}{RGB}{0,91,90}
+\definecolor{tint}{RGB}{237,246,244}
+\definecolor{ash}{RGB}{78,91,103}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={Nazeeh Abdul-Hadi},
+  pdftitle={How much correlation can two measurements reveal?}]{hyperref}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\phys}{\mathcal I}
+\newcommand{\pagehead}[2]{\noindent{\color{teal}\sffamily\small\bfseries #1}\par
+  \vspace{2pt}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{5pt}}
+\newcommand{\topic}[1]{\par\vspace{5pt}\noindent{\color{ink}\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{10pt}%
+\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\mainref}{https://github.com/nazeeh111/open-physics/blob/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/paper/cover.pdf}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ash}Complementary correlations}
+\fancyhead[R]{\small\sffamily\color{ash}A qubit and a qutrit}
+\fancyfoot[L]{\small\sffamily\color{teal}\href{\mainref}{Full proof}\enspace
+  $\cdot$\enspace\hyperlink{references}{References}}
+\fancyfoot[R]{\small\sffamily\color{ash}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+How much correlation can two\\measurements reveal?\par}
+\vspace{3pt}
+{\sffamily\color{teal}Nazeeh Abdul-Hadi\quad$\cdot$\quad A guide to the qubit--qutrit inequality\par}
+
+\textbf{Abstract.}
+Two observers repeat an experiment in two different measurement settings.
+Can the sum of their two measured correlations exceed the information shared
+by the original quantum systems? For a qubit and a qutrit with locally
+mutually unbiased bases the answer is no. We explain the computer-assisted
+proof in~\cite{main}, derive a sharp gap bound for states supported on two
+matched basis vectors, and show how the proof handles zero probabilities.
+
+\topic{Two experiments on fresh copies}
+Alice has a two-level system and Bob a three-level system. In setting $Q$
+they each measure in one orthonormal basis. In setting $R$ they both change
+basis. The bases on each side are \emph{mutually unbiased}. Preparing any
+basis vector of one setting and measuring in the other gives every outcome
+with equal probability, $1/2$ for Alice and $1/3$ for Bob.
+
+Write $\rho$ for their joint state and $\rho_A,\rho_B$ for its partial
+traces. The classical mutual information $I_Q$ measures how much Bob's
+outcome tells him about Alice's in the $Q$ experiment. Define $I_R$ using
+the other experiment. All quantities below are in bits.
+\panel{\textbf{The answer for every complex density matrix on
+$\mathbb C^2\otimes\mathbb C^3$}\par
+\[
+ I_Q+I_R\ \le\ \underbrace{S(\rho_A)+S(\rho_B)-S(\rho)}_{\phys\;=\;\text{quantum mutual information}} .
+\]
+The gap $G_2=\phys-I_Q-I_R$ can be zero. For instance, an equal mixture of
+$\ket{00}$ and $\ket{11}$ in the $Q$ bases has $I_Q=\phys=1$ and $I_R=0$.}
+
+\topic{How to compute the quantities}
+If $P_i$ and $T_j$ are the rank-one projections for $Q$, put
+$p_{ij}=\tr(\rho(P_i\otimes T_j))$. Let $p_{i\cdot},p_{\cdot j}$ be the
+row and column sums. With eigenvalues counted with multiplicity,
+\[
+ I_Q=\sum_{p_{ij}>0}p_{ij}\log_2\frac{p_{ij}}{p_{i\cdot}p_{\cdot j}},
+ \qquad S(M)=-\sum_{\lambda_k(M)>0}\lambda_k(M)\log_2\lambda_k(M).
+\]
+Every positive cell has two positive marginals, so its logarithm is defined.
+The second sum uses the continuous value $0$ of $-t\log_2 t$ at $t=0$.
+
+\topic{Reading this note}
+Page 2 works out a mixed state with four zero eigenvalues. Page 3 explains
+why the example attains a sharp bound. Pages 4 and 5 explain the general
+argument and where the finite verification enters. Page 6 describes equality.
+For the full derivations and certificates, see~\cite{main}.
+
+\newpage
+\pagehead{01\quad A worked example}{Both settings reveal information}
+
+Use the computational bases for $Q$. For $R$, take Alice's two vectors
+$(\ket0\pm\ket1)/\sqrt 2$ and Bob's three vectors
+\[
+ \ket{r_j}=\frac{\ket0+\omega^j\ket1+\omega^{2j}\ket2}{\sqrt3},
+ \qquad j=0,1,2,\qquad \omega=e^{2\pi i/3}.
+\]
+The two signs give orthogonal qubit vectors. On Bob's side
+$1+\omega+\omega^2=0$ gives orthogonality. The squared entry magnitudes
+are $1/2$ and $1/3$, respectively.
+
+\topic{The state}
+Let $\ket{\psi_\pm}=(\ket{00}\pm\ket{11})/\sqrt2$. Prepare $\psi_+$ with
+probability $3/4$ and $\psi_-$ with probability $1/4$. The density matrix
+is zero outside the span of $\ket{00},\ket{11}$. On that span it is
+\[
+ \rho=\tfrac34\ket{\psi_+}\!\bra{\psi_+}
+      +\tfrac14\ket{\psi_-}\!\bra{\psi_-}
+ =\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix}.
+\]
+Its eigenvalues are $3/4,1/4,0,0,0,0$. Thus it is positive semidefinite
+and has trace one. The two marginal spectra are $(1/2,1/2)$ and
+$(1/2,1/2,0)$. With $h(t)=-t\log_2t-(1-t)\log_2(1-t)$ and the same
+zero convention as above, $\phys=2-h(1/4)$.
+
+\topic{The observations}
+Alice's outcomes label the rows and Bob's label the columns. In the second table the
+entry at sign $\pm$ and column $j$ is
+$(1\pm \tfrac12\cos(2\pi j/3))/6$, by the Born rule.
+\[
+ \begin{array}{c|ccc}
+ Q&0&1&2\\ \hline
+ 0&1/2&0&0\\
+ 1&0&1/2&0
+ \end{array}
+ \qquad\qquad
+ \begin{array}{c|ccc}
+ R&0&1&2\\ \hline
+ +&6/24&3/24&3/24\\
+ -&2/24&5/24&5/24
+ \end{array}
+\]
+In the first table Bob knows Alice's bit. Column 2 never occurs. In
+the second table Alice's bit is still fair, but conditional on Bob's
+outcome her probability of $+$ is $3/4,3/8,3/8$, respectively. Hence
+\[
+ I_Q=1,\qquad
+ I_R=1-\tfrac13 h(1/4)-\tfrac23 h(3/8)>0 .
+\]
+
+\panel{\textbf{An exact check of the sign}
+\[
+ G_2=\tfrac23\big(h(3/8)-h(1/4)\big)
+     =\tfrac1{12}\log_2\!\left(\frac{6912}{3125}\right)
+     >\tfrac1{12}\ \text{bit}.
+\]
+The last step uses $6912>2\cdot3125$. The gap is approximately $0.09544$
+bits. No rounded entropy is needed to establish its sign.}
+
+\newpage
+\pagehead{02\quad A sharp bound for the example family}{What changes when the phase changes?}
+
+Keep the first setting fixed. Allow any locally unbiased second setting.
+On the same two basis vectors take
+\[
+ \rho=\begin{pmatrix}p&c\\\overline c&1-p\end{pmatrix},
+ \qquad 0\le p\le1,\qquad |c|^2\le p(1-p),
+ \qquad s=2|c|.
+\]
+The other four coordinates have zero mass. The number $s$ measures the
+size of the off-diagonal entry. Put $f(t)=1-h((1+t)/2)$ for $|t|\le1$.
+\panel{\textbf{Proposition.} At each fixed $0\le s\le1$, the smallest gap
+over these states and settings is
+$\displaystyle\ \frac23\big(f(s)-f(s/2)\big)$.
+It is attained at $p=1/2$, $c=s/2$ with the bases on page 2.}
+
+\textbf{Proof.} Put $d=2p-1$ and $r=\sqrt{d^2+s^2}\le1$. Both marginals
+have entropy $h(p)$. The displayed block has eigenvalues $(1\pm r)/2$.
+Since $I_Q=h(p)$,
+\[
+ \phys-I_Q=f(r)-f(d)\ge f(s).
+\]
+Indeed integrating the power series of $\operatorname{atanh}t$ gives
+\[
+ f(t)=\frac1{\ln 2}\sum_{k=1}^{\infty}\frac{t^{2k}}{2k(2k-1)} .
+\]
+At $|t|=1$ use continuity and monotone convergence. The binomial expansion
+of $(d^2+s^2)^k$ proves the inequality term by term.
+
+In the second setting Bob's probabilities are $1/3$. Up to relabelling,
+Alice's three conditional means are $s\cos(\theta+2\pi j/3)$ for some
+phase $\theta$. Indeed, write $b_{ij}=\langle i\mid r_j\rangle$ for
+Bob's basis coefficients. The ratios $b_{1j}/b_{0j}$ have modulus one
+and sum to zero by row orthogonality. Dividing by one ratio leaves
+$1,\omega,\omega^2$ in some order. Alice's two analogous ratios are
+opposite. The Born rule therefore gives the two conditional probabilities
+$\big(1\pm s\cos(\theta+2\pi j/3)\big)/2$. The three means average to zero.
+
+Consequently $I_R$ is the average of $f$ at those three means.
+Expand $\cos^{2k}t$ using $(e^{it}+e^{-it})^{2k}/4^k$. The coefficients
+are nonnegative. Averaging over the three angles cancels every frequency
+except multiples of three. Each remaining conjugate pair contributes a
+nonnegative coefficient times a cosine, maximized at $\theta=0$. Thus
+\[
+ I_R\le\frac{f(s)+2f(s/2)}3,\qquad
+ G_2\ge f(s)-\frac{f(s)+2f(s/2)}3 .
+\]
+The proposed state has $d=0$ and the three means $s,-s/2,-s/2$, so both
+bounds are equalities. This includes the diagonal and pure endpoints.
+\hfill$\square$
+
+\newpage
+\pagehead{03\quad The general argument}{Why a simple entropy bound falls short}
+
+Return to arbitrary $\rho$. Label the two qubit outcomes by $\pm1$ and
+call the observables $X$ in setting $R$ and $Z$ in setting $Q$. Relabel
+signs and exchange settings if needed so their means satisfy $0\le x\le z$.
+Write $B$ for Bob's quantum system, $A$ for Alice's, and $Q_B,R_B$
+for Bob's classical outcomes. Use $I$ for mutual information, including
+when one system is classical.
+
+\topic{An identity that separates the difficulty}
+Write down the following two losses of information.
+\begin{align*}
+ L_1&= I(Z:B)-I(Z:Q_B),\\
+ L_2&= I(A:B)-I(Z:B)-I(A:R_B)+I(Z:R_B).
+\end{align*}
+Both are nonnegative by data processing~\cite{frenkel}. For $L_1$, Bob
+simply measures his system. For $L_2$, encode a fair bit by preparing
+$\rho$ or $(Z\otimes\id)\rho(Z\otimes\id)$. Their average removes
+Alice's off-diagonal blocks in the $Z$ basis. The information about the
+bit before measuring Bob is the entropy increase under this operation.
+After Bob measures $R_B$ it is the corresponding increase on $AR_B$.
+Write $\Delta$ for dephasing in the $Z$ basis. The identity
+\[
+ S(\Delta\rho)-S(\rho)=I(A:B)-I(Z:B)+S(\Delta\rho_A)-S(\rho_A)
+\]
+follows by expanding the two mutual informations. Subtracting the same
+identity after Bob's measurement cancels the marginal term and gives $L_2$.
+
+\[
+ G_2=L_1+L_2+\underbrace{I(A:R_B)-I(X:R_B)-I(Z:R_B)}_{J}.
+\]
+Here $I(Z:R_B)$ describes a crossed choice of bases. It cancels between
+$L_2$ and $J$, so only the two original tables enter the gap.
+
+\topic{The term that can be negative}
+Condition on an outcome of positive probability of $R_B$. Let $(u,v,w)$ be
+the resulting qubit's Bloch coordinates along $X,Z$ and the perpendicular
+axis. Their averages are $(x,z,y)$. The eigenvalues of a qubit of radius
+$t$ are $(1\pm t)/2$, so
+\[
+ J=\E F(u,v,w)-F(x,z,y),\qquad
+ F(u,v,w)=f\big(\sqrt{u^2+v^2+w^2}\big)-f(u)-f(v).
+\]
+The series on page 3 gives $F\ge0$. But two equally likely conditional
+vectors $(a,0,0)$ and $(0,a,0)$ give $J<0$ for $0<a\le1$.
+Both terms in the average vanish while $F(a/2,a/2,0)>0$.
+
+\topic{A complete proof when one binary measurement is fair}
+If $x=0$, then $F(u,v,w)\ge f(\sqrt{v^2+w^2})-f(v)$ by the same
+series. The right side is convex in $(v,w)$. It is the relative entropy
+of the qubit with coordinates $(0,v,w)$ with respect to its $Z$-dephased
+state, so convexity follows by keeping and then discarding a classical
+mixing label~\cite{frenkel}. Jensen's inequality now gives $J\ge0$.
+This special case also follows from Zhang and Qian~\cite{zq}.
+
+\newpage
+\pagehead{04\quad What the computer verifies}{How one proof reaches every state}
+
+\topic{Only two parameters select a region}
+Unbiasedness makes Alice's two axes perpendicular, so $x^2+z^2\le1$.
+The proof in~\cite{main} divides this sector according to the
+\emph{unconditional} means $x,z$. Every region still allows all compatible
+conditional qubit states and complex qutrit matrices.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Region & Where the proof is given in~\cite{main}\\ \midrule
+$x=0$ & Section 3 and the argument on page 4 here\\
+$z\le 1/5$ & Appendix B, a small square of means\\
+$z\ge 1999/2000$ & Appendix C, an almost certain outcome\\
+Remaining means & Sections 3--8, a supporting plane and 1,753 rectangles\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Why the rectangles suffice}
+When $J$ is negative, the proof retains quantitative lower bounds on
+$L_1$ and $L_2$ in both orders of measurement. It chooses test functions
+that reduce the required bound to a scalar inequality over the whole
+conditional disk and matrix inequalities for the qutrit. The latter use
+77 fixed comparisons plus matrix tests that vary with the means. The
+rectangles are split into three groups. In 992 rectangles both conditional
+scores have explicit bounds. In 481 the proof avoids one such bound, and
+in 280 an estimate for a large mean replaces one disk calculation.
+
+On each rectangle the verifier interpolates rational parameters and
+bounds the errors in the scalar series. It checks polynomial identities
+and matrix positivity using integer arithmetic and outward bounds.
+Subdivisions cover both sides of every cut. A separate check verifies
+that the rectangles and the supporting-plane argument leave no gap.
+The \href{https://github.com/nazeeh111/open-physics/tree/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/checks/cover}{archived computation}
+is part of the proof. The Lean formalization is partial.
+
+\topic{What happens at zero}
+If $\rho_A$ is pure, positivity forces the joint support into its
+one-dimensional support tensored with Bob's space, giving a product.
+Otherwise $\rho_A$ is positive definite. For $0<\varepsilon<1$, use
+\[
+ \rho_\varepsilon=(1-\varepsilon)\rho+
+                \varepsilon\,\rho_A\otimes\id_3/3 .
+\]
+This matrix is positive definite and preserves $x,z$. Entropies converge
+as $\varepsilon\downarrow0$. In a binary column of masses $p_+,p_-$ the
+contribution to the conditional second moment is
+\[
+ 0\le\frac{(p_+-p_-)^2}{p_++p_-}\le p_++p_- .
+\]
+It therefore extends by zero at an empty column. This also preserves the
+quantitative estimates in the limit.
+
+\newpage
+\pagehead{05\quad Equality and scope}{When is the gap exactly zero?}
+
+\topic{Products and records}
+For a product state $I_Q=I_R=\phys=0$.
+In any other equality state one setting recovers all the information.
+Call it $Q$, exchanging the settings if necessary. Theorem 1.1 of~\cite{main} gives
+the precise form, writing $\tau=\rho_B$ and $Z$ for the difference of
+Alice's two $Q$ projections,
+\[
+ \rho=\tfrac12(\id_2\otimes\tau+Z\otimes\tau E),\quad
+ E=E^*,\qquad -\id_3\le E\le\id_3,\qquad E\tau=\tau E ,
+\]
+where $E$ is diagonal in Bob's $Q$ basis. An outcome with eigenvalue
+$e$ gives Alice the probabilities $(1+e)/2$ and $(1-e)/2$. Diagonalizing
+$\tau$ within each eigenspace of $E$ leaves those probabilities unchanged.
+Thus reading the eigenspace already recovers the full mutual information.
+The other measurement on Alice's side gives a fair bit independent of Bob.
+The necessity of this form is proved in Section 9 of~\cite{main}.
+
+\topic{When both measurements are biased}
+Let $a^2$ and $b^2$ be the variances of Alice's conditional means given
+Bob's outcomes in $R$ and $Q$, respectively. The quantitative theorem gives
+\[
+ (\ln 2)G_2\ \ge\ 10^{-14}(z^2a^2+x^2b^2).
+\]
+If $xz>0$ and $G_2=0$, both conditional means must be constant.
+The mean determines a binary law. Thus $I_Q=I_R=0$. Then $\phys=0$, forcing a product. This is why nonproduct
+equality can occur only on an axis.
+
+\topic{Earlier results}
+Theorem VI.1 of~\cite{zq} allows arbitrary finite measurements by Bob
+when one qubit readout is fair. Corollary VII.6 treats one equal mixture
+of two specified product rays with orthogonal records. The proof in~\cite{mxym} allows arbitrary mixed states conditional on a classical
+record on either side. All three results impose conditions on the state.
+
+\hypertarget{references}{}
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{main} N.~Abdul-Hadi, \href{\mainref}{\emph{Complementary quantum
+correlations on a qubit and a qutrit}}, preprint (2026).
+\bibitem{frenkel} P.~E.~Frenkel, \href{https://arxiv.org/abs/2208.12194}{\emph{Integral formula for quantum relative entropy implies data processing inequality}}, Quantum \textbf{7} (2023), 1102.
+\bibitem{zq} T.~Zhang and L.~Qian, \href{https://arxiv.org/abs/2608.14806v4}{\emph{The complementary quantum correlations conjecture: Counterexamples and sufficient conditions}}, arXiv:2608.14806v4 (2026).
+\bibitem{mxym} \texttt{mxym}, \href{https://github.com/mxym/math/blob/cd190998fad4e271664234baaafa040c02666a30/research/cqc-five-dimensional-threshold-qubit-qutrit-discord/THREE.md}{\emph{One-sided classicality rules out a qubit--qutrit CQC violation}}, \texttt{mxym/math}, pull request 48, \texttt{THREE.md} (2026).
+\end{thebibliography}
+\smallskip
+Nazeeh Abdul-Hadi directed the research. OpenAI Codex developed the
+argument, calculations and exposition. Run \texttt{python3 -IB anc/example.py} to check page 2 with rational arithmetic.
+}
+\end{document}
