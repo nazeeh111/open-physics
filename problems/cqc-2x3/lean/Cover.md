@@ -8,6 +8,8 @@
 
 The [closed-square transfer](ClosedSmall.md) keeps the constant in a regional bound, including at a rank-deficient limit. The [ten proofs](SquareProof.md) supply its interior bound at $z\le 1/5$. The [recorded trial reduction](Records.md) gives the exact trial formulas for all three types of rectangle and proves how a sound test on each subdivision leaf would suffice. Its independent reader matches 669,480 input coefficients. Lean checks the [concrete itinerary](RecordedProof.md) and the weight restrictions for all 1,753 records. The [concrete moment checks](RectangleChecks.md) verify all 33,504 signed matrices, using [corner interpolation](Corner.md) and [degree-five control polynomials](Fifth.md). The [auxiliary costs](Costs.md) have integer tests as well. The [matrix reduction](MatrixReduction.md) eliminates zero rows exactly. The [disk checker](DiskChecks.md) proves support from finite certificates, including a direct example on a band of the first B01 record. The two positive semidefinite matrix tests and disk support still need uniform verification across the cover.
 
+For [one rectangle](ClosedEntry.md), a positive definite approximation preserves the two signed qubit means exactly. The estimate at the original means therefore extends to singular states, including on the lower edges. The theorem assumes the fixed comparisons and verification of that entry alone.
+
 The original four-field interface below remains available. Its supporting-plane, small-square and cap fields now have proofs. The [joint replay](Regions.md) checks the regenerated certificates and their all-rank applications. The ordinary Lake build below checks the transfers with the finite comparisons as arguments.
 
 ## Reproduce the build
