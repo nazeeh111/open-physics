@@ -1,5 +1,9 @@
 # Replaying the unrestricted bounds
 
+## Varying the accepted inputs
+
+The [accepted-input calculation](increments/README.md) gives $\omega_2\le\omega_{\rm c}<0.57488973659604$. It uses the differentiated table from the [shifted squares](expanded/README.md), the [rounding estimate](#rounding-and-growth) below and a second calculation with 642 nonzero coefficients. The [current receipt](../checks/interval-increments.json) contains eleven comparisons. For the proofs and the scope of the checks see the [paper](../paper/increments.pdf) and [Lean notes](../lean/README.md#varying-the-accepted-inputs).
+
 ## Rounding and growth
 
 The [rounding paper](../paper/rounding.pdf) gives $\omega_2\le\omega_{\rm c}\le U<0.57488973830424$. For scores near the previous upper bound, the fraction of the accepted mass in **each** endpoint after averaging is at least $4379/20000$ in the exact commuting case. The new calculation uses the differentiated rotation table. The finite rotation table is checked against the earlier result.
