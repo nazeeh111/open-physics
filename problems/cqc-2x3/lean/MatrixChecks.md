@@ -13,6 +13,8 @@ $$
 
 The conclusion covers every admissible real point of the rectangle. The [whole-cover theorem](CQC/BoundRoute.lean) takes the existence of successful trees for the recorded entries as a hypothesis. It also requires the disk estimates and the discrete tests. This file describes the proof of the implication. It makes no assertion of a successful numerical run on the entire cover.
 
+The [replay instructions](MatrixTrials.md) give the checked domain examples, proposal generator and an independent integer implementation of the matrix tests.
+
 ## Coordinates and enclosures
 
 The two interpolation coordinates range over the closed unit square. [Splitting a cell](CQC/JetTree.lean) includes the common edge in both children. [BoundLeaf](CQC/BoundLeaf.lean) converts leafwise statements into a statement for the square and restricts to $0<x\le z$ and $x^2+z^2<1$, where $x,z$ are the ordered absolute qubit means. The fair case $x=0$ has a [separate proof](Sector.md).
