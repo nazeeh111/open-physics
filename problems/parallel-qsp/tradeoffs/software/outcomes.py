@@ -184,3 +184,4 @@ def square_plan(a, k, q, bits=23):
             size *= fs[j]["bound"]**2
         bound += size
     return {"kind": "squares", "terms": entries, "factors": fs, "bound": bound}
+

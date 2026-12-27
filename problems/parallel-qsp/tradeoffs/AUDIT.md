@@ -100,6 +100,8 @@ Tests include a missed peak despite passing all 145 cosine nodes, collisions wit
 
 ### Source release
 
+The archive at commit 54a2d2a produced the correct PDF but failed the grid replay. Removing a blank line from the end of eight Python files had changed the recorded generator digest. This revision restores the original bytes, checks the 111 version records during packaging and leaves the data, tables and PDF unchanged. Use this revision or a later one for reproduction.
+
 The [member list](paper/members.txt) controls the source archive. Run `python3 -BSO paper/build.py` to compare the files with that list and compile in a fresh directory. The [builder](paper/build.py) uses pdfLaTeX with shell escapes disabled for three passes and checks the final log, the recorder and the PDF. With `--write` it first compares independent builds with and without ancillary files. With `--match` it compares the compiled PDF to the distributed one. An exact byte comparison depends on the TeX stack. The numerical replay uses CPython 3.12. The standard-library and numerical suites are separate. See [the archive instructions](REPRODUCE.md) for the extracted layout and the [bridge instructions](bridge/README.md) for the external proof dependency.
 
 The bundle is prepared for source distribution. No submission or journal endorsement is implied.

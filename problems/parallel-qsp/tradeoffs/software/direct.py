@@ -162,3 +162,4 @@ def compile_factors(s, pts, chosen, cert_bits=34):
         if residual <= Q(1, 1 << 44):
             return dict(factors=factors, amplitude=amplitude, tolerance=Q(1, 1 << 44))
     raise ArithmeticError("increase --root-bits for the compiled filter")
+
