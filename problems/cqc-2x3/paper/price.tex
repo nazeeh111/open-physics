@@ -1,0 +1,449 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,margin=1.08in,top=0.94in,bottom=1.04in,footskip=29pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Certifying complementary correlations from one joint table and a dephased reference}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\I}{\mathcal I}
+\newcommand{\HQ}{I_Q}
+\newcommand{\HR}{I_R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mainref}{https://github.com/nazeeh111/open-physics/blob/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/paper/cover.pdf}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 2pt}
+\raggedbottom
+\title{\vspace{-2.6em}Certifying complementary correlations from one\\
+  joint table and a dephased reference}
+\author{Nazeeh Abdul-Hadi}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.4em}
+\begin{abstract}
+Two local measurements reveal two amounts of classical correlation.
+We bound their sum using the first joint outcome table and a reference
+state obtained by dephasing in a basis that preserves both reduced states.
+For a binary second readout on one party, the cost of the unknown table
+reduces to a weighted quantile of the reference log odds. This cost is
+optimal among classical tables with the prescribed marginals and support.
+We apply the test to qubit--qutrit states with freely varying coherences.
+We also certify explicit strict gaps for entangled families of every rank
+by rational interval arithmetic. Singular states and empty outcomes are
+included.
+\end{abstract}
+
+\section{What one table can certify}
+
+Write $\I(M)=S(M_A)+S(M_B)-S(M)$ for the quantum mutual
+information of a finite-dimensional bipartite state $M$. Here $S$ is
+von Neumann entropy. For local projective settings $Q,R$ let
+$\HQ(M),\HR(M)$ be the classical mutual informations of the respective
+joint outcome tables. We use bits throughout and set $0\log_2 0=0$.
+The gap of interest is
+\[
+ G(M)=\I(M)-\HQ(M)-\HR(M).
+\]
+For mutually unbiased local bases on $\C^2\otimes\C^3$, the full
+inequality $G\ge0$ is treated in~\cite{main}. Here we ask a different
+question. If one actual joint table is known, what can we certify
+without computing the other table or diagonalizing $M$? This can also
+be useful for measurements with no prescribed overlap.
+
+Fix an orthonormal basis $(e_a)$ and remove the off-diagonal entries of
+$M$ in that basis. We require
+\begin{equation}
+ N=\sum_a \bra{e_a}M\ket{e_a}\ket{e_a}\bra{e_a},
+ \qquad N_A=M_A,\quad N_B=M_B.                         \label{eq:ref}
+\end{equation}
+A product of eigenbases of the two reduced states always works.
+Indeed, partial trace in the product basis sums diagonal blocks, so
+the reduced states of $N$ are the diagonals of those of $M$.
+Degenerate eigenspaces allow a choice of basis.
+
+Only the second readout on Alice is required to be binary. Label
+its outcomes $0,1$ and Bob's by $j$. Put $q_{ij}=\Pr_N(R_A=i,R_B=j)$.
+For columns $J=\{j:q_{0j}q_{1j}>0\}$ define
+\begin{equation}
+ \ell_j=\log_2(q_{0j}/q_{1j}),\qquad
+ L(c)=\sum_{j\in J}\max\{-q_{0j}(\ell_j-c),\,q_{1j}(\ell_j-c)\}.
+ \label{eq:price}
+\end{equation}
+This number depends only on the reference and the second setting.
+
+\newpage
+\section{Eliminating the unknown table}
+
+\begin{theorem}\label{th:price}
+Under~\eqref{eq:ref}, every real $c$ gives
+\begin{equation}
+ G(M)\ \ge\ \I(N)-\HQ(M)-\HR(N)-L(c).                 \label{eq:main}
+\end{equation}
+If $J$ is nonempty, some $c=\ell_j$ minimizes $L$. If $J$ is empty,
+the cost vanishes.
+\end{theorem}
+
+\begin{proof}
+Let $p$ be the table of $R$ on $M$. It has the same two marginals
+as $q$. Positivity implies $|M_{ab}|^2\le M_{aa}M_{bb}$ in the
+dephasing basis. Thus $M$ vanishes on $\ker N$. For any positive
+effect $E$, $\Tr(NE)=0$ implies that $E$ kills $\supp N$, hence
+$\Tr(ME)=0$. In particular $p$ vanishes wherever $q$ does. In each
+column outside $J$ the column sum then forces $p=q$.
+
+Let $D$ denote relative entropy in bits, evaluated on the support
+of the second argument. Diagonality of $\log_2 N$ there gives the
+usual dephasing identity~\cite{coherence}. Data processing under the
+second measurement~\cite{frenkel} now yields
+\begin{equation}
+ \I(M)-\I(N)=S(N)-S(M)=D(M\Vert N)\ge D(p\Vert q).   \label{eq:dpi}
+\end{equation}
+The marginal entropies in the difference of classical informations
+cancel. Write $d_j=p_{0j}-q_{0j}$. By the column equations,
+$p_{1j}-q_{1j}=-d_j$. Expanding the logarithms gives
+\begin{align}
+ \HR(M)-\HR(N)-D(p\Vert q)
+   &=\sum_{i,j:\,q_{ij}>0}(p_{ij}-q_{ij})\log_2 q_{ij}\notag\\
+   &=\sum_{j\in J}d_j(\ell_j-c)\ \le\ L(c).             \label{eq:linear}
+\end{align}
+The row equation gives $\sum_{j\in J}d_j=0$, and nonnegativity gives
+$-q_{0j}\le d_j\le q_{1j}$. Maximizing separately on these intervals
+proves the last step. Combining~\eqref{eq:dpi} and~\eqref{eq:linear}
+proves~\eqref{eq:main}. The next lemma proves the minimizer claim.
+\end{proof}
+
+\begin{lemma}\label{lem:quantile}
+Over all nonnegative tables $p$ with the marginals of $q$ and
+$\supp p\subseteq\supp q$, the maximum of $\sum_{j\in J}d_j\ell_j$
+is $\min_c L(c)$.
+\end{lemma}
+
+\begin{proof}
+For $J\ne\varnothing$, put $w_j=q_{0j}+q_{1j}$ and
+$s=\sum_{j\in J}q_{0j}$. In decreasing order of score, take the first
+level $c$ at which the cumulative weight reaches $s$. Then
+\[
+ \sum_{\ell_j>c}w_j\ \le s\le\sum_{\ell_j\ge c}w_j .
+\]
+Assign the whole column to row zero above $c$ and to row one below
+$c$. Distribute the remaining required row-zero mass over tied columns.
+This is feasible by the displayed inequalities. Keep the forced
+columns unchanged. Each term now attains its maximum in~\eqref{eq:price},
+so the upper bound holds with equality at this choice of $c$. For
+$J=\varnothing$ the only allowed table is $q$.
+\end{proof}
+
+\newpage
+\section{How to use the bound}
+
+For example, suppose the reference table and an extremal table are
+\[
+ q=\frac1{12}\begin{pmatrix}4&1&1\\1&2&3\end{pmatrix},
+ \qquad
+ p_*=\frac1{12}\begin{pmatrix}5&1&0\\0&2&4\end{pmatrix}.
+\]
+Row zero needs six units. The first column holds five units and
+the second supplies the sixth. The scores are $2,-1,-\log_2 3$,
+so $c=-1$. Only the first and third columns pay a cost, in total
+$(3+\log_2(3/2))/12=(\log_2 12)/12$ bits.
+The maximization is exact for classical tables. The table $p_*$
+need not arise from the specified quantum state.
+
+For a fixed reference define $D_*(N)=G(N)-\min_c L(c)$. Rearranging
+Theorem~\ref{th:price} gives a useful test for a whole set of states.
+\begin{corollary}\label{cor:test}
+For every $M$ satisfying~\eqref{eq:ref},
+\[
+ G(M)\ge D_*(N)+\HQ(N)-\HQ(M).
+\]
+In particular, if $D_*(N)>\epsilon$ and the first setting extracts
+no more information from $M$ than from $N$, then $G(M)>\epsilon$.
+\end{corollary}
+One can use the same reference for any collection of coherences that
+preserves the reductions and the specified diagonal. Checking equality
+of the first tables is sufficient to check equality of their informations.
+
+\subsection*{A limit of this test}
+A chosen reference may lose too much correlation. Let $X,Y,Z$ be the
+Pauli matrices. Use $Q=(X,\text{computational})$ and
+$R=(Z,\text{Fourier})$. Put $C=4/5$, $S_0=3/5$ and
+\[
+ \xi_0=(C,0,S_0)^{\mathsf T},\quad \xi_1=(0,1,0)^{\mathsf T},\quad
+ \xi_2=(-S_0,0,C)^{\mathsf T}.
+\]
+Let $B$ have these columns, $W=\ket{\xi_0}\bra{\xi_2}+\ket{\xi_2}\bra{\xi_0}$
+and
+\[
+ N=\frac{\id+(3X+4Z)/10}{2}\otimes
+        B\,\operatorname{diag}(3,2,1)B^*/6,\qquad
+ M=N+\frac1{48}\frac{4X-3Z}{5}\otimes W.
+\]
+The smallest eigenvalue of $N$ is $1/24$, while the perturbation
+has operator norm $1/48$. Both perturbation factors have zero trace.
+Dephasing in the product eigenbasis recovers $N$ and both marginals
+are unchanged. The diagonal of $W$ in the computational basis is
+$2CS_0(-1,0,1)$, and in the Fourier basis its first entry is
+$2(C^2-S_0^2)/3$. The other factor has nonzero diagonals in each
+Pauli setting used here. Both tables of $M$ thus differ from the
+product of their marginals. Since $N$ is a product, its scores are
+constant and $\min L=0$. The best right-hand side of~\eqref{eq:main}
+is $-\HQ(M)<0$. This is a limitation of the sufficient test.
+
+\newpage
+\section{Two sets of qubit--qutrit states}
+
+Keep the bases $Q,R$ and the vectors $\xi_j$ of the previous section.
+The Fourier vectors are $f_k=(1,\omega^k,\omega^{2k})^{\mathsf T}/\sqrt3$,
+where $\omega=e^{2\pi i/3}$. The identity $1+\omega+\omega^2=0$
+gives an orthonormal basis. The squared overlaps are $1/3$ on Bob's
+side and $1/2$ on Alice's, where $X$ has the Hadamard eigenbasis.
+Fix $y=1/4$. Choose signed $x,z$ with $(|x|,|z|)$ in either closed
+rectangle below. The entries are integers to be divided by $10^8$.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+ & $\min |x|$ & $\max |x|$ & $\min |z|$ & $\max |z|$\\
+\midrule
+$\mathcal B$ & 26218159 & 26615565 & 27666666 & 28333333\\
+$\mathcal T$ & 0 & 3642342 & 92810368 & 93184229\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the rectangles \texttt{B01\_0073} and \texttt{T02\_0008}
+of~\cite{main}. We give a separate calculation on them.
+With $r=\sqrt{x^2+y^2+z^2}$, $d=\sqrt{x^2+y^2}$ and
+$\eta=(x+iy)/d$, put
+\[
+ \alpha=\sqrt{(1+z/r)/2},\quad \beta=\sqrt{(1-z/r)/2},\qquad
+ e_+=\binom{\alpha}{\eta\beta},\quad e_-=\binom{-\beta}{\eta\alpha}.
+\]
+Here $0<r<1$. The two vectors are orthonormal, and weighting them
+by $P_\pm=(1\pm r)/2$ gives $(\id+xX+yY+zZ)/2$.
+In the table, normalize each triple separately to sum to one.
+Call the normalized triples $a$ and $b$, and let
+$u_j=P_+a_j$, $v_j=P_-b_j$.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Rank of $M_t$ & Weights for $a$ & Weights for $b$ & $t$\\
+\midrule
+1 & $(1,0,0)$ & $(0,1,0)$ & $1$\\
+2 & $(1,0,0)$ & $(0,1,0)$ & $1/2$\\
+3 & $(2,0,1)$ & $(0,1,0)$ & $1/2$\\
+4 & $(3,0,1)$ & $(0,2,1)$ & $1/2$\\
+5 & $(2,1,1)$ & $(0,3,1)$ & $1/2$\\
+6 & $(6,1,1)$ & $(1,6,1)$ & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $\ket{\pm j}=e_\pm\otimes \xi_j$. In this product basis take
+\begin{align*}
+ N&=\operatorname{diag}(u_0,u_1,u_2,v_0,v_1,v_2),\\
+ M_t&=N+h\ket{+0}\bra{-1}+\overline h\ket{-1}\bra{+0},
+ \qquad h=t\sqrt{u_0v_1}.
+\end{align*}
+The first two rows share a reference. For any complex $|t|\le1$
+the only changed block has trace $u_0+v_1$ and determinant
+$(1-|t|^2)u_0v_1$. It is positive semidefinite, and the whole matrix
+has trace one. Orthogonality in each local factor makes both partial
+traces of the added terms zero. The reduced spectra are $P_\pm$
+and $m_j=u_j+v_j$, so~\eqref{eq:ref} holds.
+
+\newpage
+\section{Uniform gaps, including the singular cases}
+
+\begin{theorem}\label{th:examples}
+For the five distinct references and the six indicated real choices of
+$t$, the following strict lower bounds hold throughout the closed
+rectangles, for both signs of each coordinate. All entries are in bits.
+\[
+\begin{array}{c@{\qquad}cc}
+ \toprule
+ & D_*(N) & G(M_t)\\
+ \midrule
+ \mathcal B & 1/10 & 1/5\\
+ \mathcal T & 1/100 & 3/100\\
+ \bottomrule
+\end{array}
+\]
+The bounds in the $D_*$ column also hold for $G(M)$ for every $M$ with
+the same reductions and the specified diagonal if $\HQ(M)\le\HQ(N)$.
+In particular, it holds for $M_t$ for every complex $|t|\le1$.
+The six states at the tabulated values are entangled and have the
+indicated ranks. Their second setting is informative, as is the first
+whenever $x\ne0$.
+\end{theorem}
+
+\begin{proof}
+The changed block has rank one for the first row and rank two for the
+remaining rows. Counting positive entries outside it proves the ranks.
+In the partial transpose the off-diagonal pair connects $\ket{+1}$
+and $\ket{-0}$. The resulting principal determinant is
+$u_1v_0-|h|^2<0$. In the last row $u_1v_0/(u_0v_1)=1/36<1/4$,
+and in every other row $u_1v_0=0$. The partial transpose of a separable
+state is a sum of positive product terms. This proves entanglement.
+
+For the $X$ row $\sigma=\pm1$ define
+\[
+ w_{\sigma j}=\tfrac12[(1+\sigma x/r)u_j+(1-\sigma x/r)v_j].
+\]
+The computational supports of $\xi_0$ and $\xi_1$ are disjoint. Hence no
+coherence $h$ contributes to $Q$, whose row is
+\[
+ (C^2w_{\sigma0}+S_0^2w_{\sigma2},\quad w_{\sigma1},\quad
+ S_0^2w_{\sigma0}+C^2w_{\sigma2}).
+\]
+This proves the assertion about complex $t$ once we have the first
+column of bounds, by Corollary~\ref{cor:test}. Since $P_+P_->0$,
+the middle cell differs from its independent value if $x\ne0$ and
+$a_1\ne b_1$, as holds for every row. If $x=0$ both rows are identical.
+
+For $R$ and real $h$, identify $0,1$ with $+,-$ and let $\gamma=(1/3,-1/6,-1/6)$. Its cells are
+\begin{align}
+ p_{\sigma k}
+   &=\frac{1+\sigma z}{6}+\gamma_k\left(A_\sigma-
+         \sigma(C+S_0)h\,d/r\right),                         \label{eq:cells}\\
+ A_\sigma&=CS_0\left[(1+\sigma z/r)(u_0-u_2)
+                    +(1-\sigma z/r)(v_0-v_2)\right].\notag
+\end{align}
+Indeed $|\langle f_k,\xi_0\rangle|^2=1/3+2CS_0\gamma_k$ and
+$|\langle f_k,\xi_2\rangle|^2=1/3-2CS_0\gamma_k$.
+The cross term uses $\Re(\langle f_k,\xi_0\rangle\langle \xi_1,f_k\rangle)
+=(C+S_0)\gamma_k$ and the product $-\sigma d/(2r)$ of the two
+qubit amplitudes with one conjugated.
+
+\newpage
+The $R$ row sums are $(1\pm z)/2$ and the column sums are
+$(1+2D,1-D,1-D)/3$ with $D=CS_0(m_0-m_2)$.
+The calculation below also checks
+$p_{+0}<(1+z)(1+2D)/6$ for the tabulated choices, proving $\HR>0$.
+For $q$ set $h=0$ in~\eqref{eq:cells}. Its entries are positive, and
+its last two columns coincide. Thus choosing $c=\ell_1$ in
+\eqref{eq:price} leaves just
+\begin{equation}
+ L(\ell_1)=\max\{-q_{+0}\Delta,q_{-0}\Delta\},\qquad
+ \Delta=\log_2\frac{q_{+0}q_{-1}}{q_{-0}q_{+1}} .          \label{eq:cost}
+\end{equation}
+We bound $G(N)-L(\ell_1)\le D_*(N)$ from below. For $G(M_t)$
+we use the spectrum directly. The pure row has spectrum $(1,0,\ldots,0)$.
+In the other five rows the changed block has eigenvalues
+\[
+ \lambda_+=\tfrac12\big(u_0+v_1+\sqrt{(u_0-v_1)^2+4|h|^2}\big),
+ \qquad \lambda_-=\frac{(1-|t|^2)u_0v_1}{\lambda_+}.
+\]
+The untouched entries supply the other four eigenvalues. In particular
+a zero is determined by the formula, with no small-eigenvalue cutoff.
+
+\subsection*{How the rational certificate works}
+All entropies are first enclosed in natural units, then divided by
+an interval for $\ln2$. With all terms in a common unit we use
+\[
+ G=S(M_A)+S(M_B)+H(Q_{AB})+H(R_{AB})
+       -S(M)-H(Q_A)-H(Q_B)-H(R_A)-H(R_B),
+\]
+where $H$ denotes table entropy. For a vector of probabilities with
+entries $v_i\in[l_i,h_i]$ intersect each interval with $[0,1]$.
+For any rational $a$, normalization gives
+\[
+ -\sum_i v_i\ln v_i=a+\sum_i g_a(v_i),\qquad
+ g_a(v)=-v\ln v-av,\quad g_a(0)=0 .
+\]
+By concavity the smaller endpoint value is a lower bound.
+Every positive endpoint $e$ gives a tangent upper bound
+\[
+ g_a(v)\le g_a(e)+(-\ln e-1-a)(v-e).
+\]
+Take the maximum of this line at the two ends, then the smaller
+of the available upper bounds. At $l_i=h_i=0$ both bounds are zero.
+The program chooses $a$ near the central slopes to reduce interval
+width. Every such choice gives valid enclosures.
+
+For $v>0$ scale $v$ by $2^m$ to put $u=2^m v$ in $[1,2)$
+and set $s=(u-1)/(u+1)$. Then $0\le s\le1/3$ and
+\[
+ 0\le\ln u-2\sum_{j=0}^{n-1}\frac{s^{2j+1}}{2j+1}
+       \le\frac{2s^{2n+1}}{(2n+1)(1-s^2)}.
+\]
+The geometric tail follows by bounding every remaining denominator
+by its first value. Use $n=32$ and round powers and terms outward
+on the grid $2^{-114}\mathbb Z$. Use $s=1/3$, $n=28$ with exact
+fractions for $\ln2$. Square roots use integer square roots on the
+same grid, with the two squared endpoints checked against the input.
+
+\newpage
+\subsection*{Coverage and replay}
+Changing the sign of $x$ swaps the $Q$ rows and leaves the $R$ table
+and spectra unchanged. Start with $x\ge0$ and both signs of $z$.
+On each closed rectangle, interval addition, subtraction and
+multiplication enclose the expressions above. Divisors must be
+positive. Accept a rectangle only if the lower endpoint strictly
+exceeds the claimed bound and the required sign and support checks
+succeed. Otherwise bisect along one coordinate and keep both closed
+children. An unresolved rectangle at depth 32 stops the run with an error. The counts below sum the terminal rectangles for the
+two signs of $z$ in each calculation.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{6}{c}{Row of the weight table} & Total\\
+\cmidrule(lr){2-7}
+ & 1 & 2 & 3 & 4 & 5 & 6 &\\
+\midrule
+$\mathcal B$, state       & 2 & 2 & 2 & 2 & 2 & 2 & 12\\
+$\mathcal B$, reference   & \multicolumn{1}{c}{--} & 2 & 2 & 2 & 2 & 8 & 16\\
+$\mathcal T$, state       & 2 & 2 & 2 & 5 & 128 & 38 & 177\\
+$\mathcal T$, reference   & \multicolumn{1}{c}{--} & 2 & 2 & 2 & 132 & 118 & 256\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first reference equals the second. The deepest bisection has
+depth eight. By induction on these subdivisions the bounds hold
+throughout both closed sets. This completes the proof.
+\end{proof}
+
+The bundled \texttt{anc/verify.py} uses Python 3.10 or later. Run
+\begin{quote}
+\ttfamily python3 -IB anc/verify.py
+\end{quote}
+to recompute all rational bounds, including the 461 terminal
+rectangles. It also compares the classical optimum with exhaustive
+enumeration on 57,750 small integer instances, including zero
+marginals. These finite tests are supplementary to Lemma~\ref{lem:quantile}.
+
+With \verb|--matrix|, NumPy independently forms the complex
+matrices at 396 specified states. It checks both Born tables and the
+spectra against the rational enclosures up to floating-point error.
+It also tests 144 examples with varying measurement bases and complex
+coherences, and the example in Section 3. These numerical comparisons
+are diagnostics. All strict inequalities in Theorem~\ref{th:examples}
+use the rational calculation.
+
+\paragraph{Contributions.}
+Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed
+the proof, the verification programs and the manuscript in the course
+of the qubit--qutrit project.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{main} N.~Abdul-Hadi, \href{\mainref}{\emph{Complementary quantum
+correlations on a qubit and a qutrit}}, preprint (2026).
+\bibitem{coherence} T.~Baumgratz, M.~Cramer and M.~B.~Plenio,
+\href{https://doi.org/10.1103/PhysRevLett.113.140401}{\emph{Quantifying coherence}},
+Phys. Rev. Lett. \textbf{113} (2014), 140401.
+\bibitem{frenkel} P.~E.~Frenkel,
+\href{https://doi.org/10.22331/q-2023-09-07-1102}{\emph{Integral formula for quantum relative entropy implies data processing inequality}},
+Quantum \textbf{7} (2023), 1102.
+\end{thebibliography}
+}
+\end{document}

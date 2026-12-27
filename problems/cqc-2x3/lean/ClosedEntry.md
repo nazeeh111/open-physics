@@ -11,7 +11,7 @@ Let $x,z$ be the smaller and larger of the absolute qubit means. Write $G$ for t
 An entry satisfies $x^2+z^2<1$ throughout its closed rectangle. Given the fixed [comparison tests](RectCatalog.md) and the [pointwise trial tests](CQC/TileExact.lean) for this entry alone, Lean proves
 
 $$
-  V/400000000\le (\ln 2)G\quad (x>0),\qquad
+  V/400000000\le (\ln 2)G,\qquad
   \frac{s}{1+s} I(A:B)\le G,\qquad
   s=\frac{x^2(1-z^2)}{400000000}.
 $$
@@ -29,6 +29,28 @@ $$
 Thus $\sigma=(I+T)\otimes I_3/6$ is positive definite. Tracelessness and $\operatorname{tr}(XZ)=0$ give the same means $a,b$ in $\sigma$. [FixedInterior](CQC/FixedInterior.lean) checks the state and both marginals. For $0<t\le1$, [StateBlend](CQC/StateBlend.lean) proves that $(1-t)\rho+t\sigma$ is an interior state and has the two specified means exactly.
 
 The [spectral continuity proof](CQC/StateLimit.lean) uses a compact set of unitary matrices and eigenvalue lists in $[0,1]^d$. Fix a limiting state and $\epsilon>0$. Pairs whose list entropy differs from its entropy by at least $\epsilon$ form a closed subset of that compact set. Under $(U,p)\mapsto U\operatorname{diag}(p)U^*$ their image is compact. It omits the limiting state because all its spectral resolutions have the same entropy. Hence every sufficiently close density matrix has entropy within $\epsilon$. Repeated eigenvalues at zero are included. The [table limit](CQC/CoverBoundary.lean) bounds each possibly empty column's variance contribution by its total mass. Taking $t=1/(n+1)$ gives the desired inequality by passage to the limit.
+
+## When the smaller mean vanishes
+
+[ClosedAxis](CQC/ClosedAxis.lean) extends the variance bound itself
+to $x=0$. If the qubit score with mean zero still varies after
+conditioning on the qutrit outcome, its contribution to $V$ can be
+strictly positive.
+
+At a point with means $0,z$ in absolute value let $H$ be the right
+endpoint of the smaller-mean interval and put $w=\min(H,z)>0$.
+Choose a product state whose nonzero signed mean is unchanged
+and whose other mean is $w$. It is positive definite because the
+upper right corner of the rectangle lies inside the unit disk.
+Mixing in a fraction $t$ of this state gives ordered absolute means
+$(tw,z)$ for $0<t\le1$, including the possible tie at $t=1$.
+The whole path stays in this one rectangle. Continuity of the gap
+and of the variance at empty columns gives the estimate at the limit.
+
+The theorem `Entry.quantitative_closed` takes exactly the assumptions
+on the comparisons and this rectangle's tests described above.
+[The fixed comparisons](FixedComparisons.md) are supplied by
+`verified_atoms`. The rectangle still needs its own verification.
 
 ## Regression at all four corners
 
@@ -49,7 +71,9 @@ Indeed the flag entropy cancels from the quantum mutual information, the first r
 ## Replay
 
 ```sh
-lake build CQC.ClosedEntry
+lake build CQC.ClosedAxis
+lake env lean -DwarningAsError=true CQC/ClosedAxis.lean > closed.actual
+cmp closed.actual closed-axis-axioms.txt
 lake env lean -DwarningAsError=true EntryAcceptance.lean > entry.actual
 cmp entry.actual entry-axioms.txt
 python3 -IB certificates/fixed_means.py ../checks/cover/tiles
