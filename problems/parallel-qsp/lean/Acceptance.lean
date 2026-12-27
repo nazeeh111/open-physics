@@ -87,3 +87,30 @@ example (a b : ℂ) :
 #print axioms PQSP.RingPrice.free_count
 #print axioms PQSP.RingPrice.sorted
 #print axioms PQSP.RingPrice.combine
+
+#check PQSP.Reflection.both
+#print axioms PQSP.Reflection.reflected
+#print axioms PQSP.Reflection.both
+#print axioms PQSP.Reflection.integer_band
+
+#check PQSP.Arms.exchange
+#print axioms PQSP.Arms.site
+#print axioms PQSP.Arms.separate
+#print axioms PQSP.Arms.changed
+#print axioms PQSP.Arms.lower
+#print axioms PQSP.Arms.opposite
+#print axioms PQSP.Arms.exchange
+
+-- Verify which quantities are upper bounds and which terms carry signs.
+example (U L x y e : ℝ) (he : 0 ≤ e) (hl : L ≤ U) (hL : L ≤ 1+e)
+    (hx : x ≤ max (1/2) ((3-L)/4) + 8*e) (hy : U-2-3*e ≤ y) :
+    (U+L)/2 ≤ 11/13+6*e ∨ (x-y)/2 ≤ 11/13+6*e :=
+  PQSP.Arms.exchange U L x y e he hl hL hx hy
+
+-- With zero error the finite inequalities for this step do not by
+-- themselves yield 5/6. The following values tie the two branches.
+example : ∃ U L x y : ℝ, L ≤ U ∧ L ≤ 1 ∧
+    x ≤ max (1/2) ((3-L)/4) ∧ U-2 ≤ y ∧
+    5/6 < (U+L)/2 ∧ 5/6 < (x-y)/2 := by
+  refine ⟨11/13,11/13,7/13,-15/13,by norm_num,by norm_num,?_,by norm_num,by norm_num,by norm_num⟩
+  exact le_max_of_le_right (by norm_num)

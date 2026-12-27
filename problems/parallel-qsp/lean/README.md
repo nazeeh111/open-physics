@@ -8,7 +8,7 @@ lake build
 lake env lean -DwarningAsError=true Acceptance.lean
 ~~~
 
-The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 30 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
+The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 39 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
 
 ## Reading the statements
 
@@ -69,6 +69,18 @@ The [fifth paper](../paper/stability.pdf) adds five checks in [RingPrice](PQSP/R
 | `combine` | Adding two lists in opposite order does not increase the larger spread. |
 
 These statements assume the specified bin tests or order inequalities. They do not formalize the analytic estimates, the implementation of directed arithmetic, or the general stability and approximation theorems.
+
+The [sixth paper](../paper/windows.pdf) adds nine checks in [Arms](PQSP/Arms.lean) and [Reflection](PQSP/Reflection.lean).
+
+| Declaration | What it proves |
+| --- | --- |
+| `Arms.site` and `Arms.separate` | A bound on the remaining log length and the inconsistency of a large range with the same-end estimate. |
+| `Arms.changed`, `Arms.lower` and `Arms.opposite` | Upper and lower inequalities after a change at one end, including additive errors. |
+| `Arms.exchange` | Given the two range estimates, one choice costs at most $11/13$ plus six times the error. The last example in `Acceptance.lean` checks why these inequalities alone do not yield $5/6$. |
+| `Reflection.reflected` and `Reflection.both` | The exact product identity for a reflected evaluation and the two-sided bound for its signed logarithmic sum. |
+| `Reflection.integer_band` | Enlarging the interval by the sum of the individual coefficient errors preserves every eligible signed sum. |
+
+These proofs start with explicit inequalities on the inputs. The analytic estimates that supply them, the tree rounding argument and the numerical checkers remain outside this formalization.
 
 For $D \ge k$ the two uniform statements give the same order in the logarithm. For $D<k$ use $D/2\le k\log(1+D/k)\le D$ and $M=1$. The numerical exponent in the formal uniform upper bound is deliberately loose.
 

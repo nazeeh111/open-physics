@@ -10,7 +10,11 @@
 
 [Stability and concentration](paper/stability.pdf) · [LaTeX](paper/stability.tex) · [arXiv package](paper/arxiv/stability.tar.gz) · [60 filters and worked example](rings/)
 
+[Root allocation and exact optimization](paper/windows.pdf) · [LaTeX](paper/windows.tex) · [arXiv package](paper/arxiv/windows.tar.gz) · [Exact Gaussian splits](reflection/) · [Marker counts](markers/)
+
 **One exact product always has polynomial cost for a fixed number of threads.** The open question is how fast that cost grows. For two threads, some inputs force about $3.68343\sqrt D$ even with the best split. The strongest general upper bound proved here is $D(\log(10D))^C$. We have not proved a constant times $\sqrt D$ for arbitrary roots.
+
+**What changed in the sixth paper?** We can now handle many different complex roots if relatively few points cover the regions where their placement matters. For example, the upper exponent drops to $11/13+o(1)$ if the number of different roots grows like any fixed power of $\log D$. On the practical side, we certified the best split of a degree-108 Gaussian filter among about 973 trillion choices.
 
 **If you can choose the approximation, the cost can be bounded independently of degree.** The [fifth paper](paper/stability.pdf) keeps the degree fixed and the polynomial nonnegative on the whole real line. For an allowed uniform change $\delta$, write $L=1+\log(1/\delta)$. Some inputs force at least $c\sqrt L$ even after this change. For every input and every fixed $\eta>0$ we can achieve cost at most $C_\eta L^{1+\eta}$. These are worst-case bounds over all degrees.
 
@@ -38,6 +42,7 @@ Write $K_k(R)$ for this minimum and $\mathcal K_{D,k}$ for its supremum over inp
 - **Peak regions.** In the fifth paper, Theorem 7.1 gives $K_2=O(\sqrt D)$ if a bounded number of reference points near the maximum have bounded penalty $\mathcal B(C_{2,m})$. The points can move together as the degree grows. The condition measures how quickly the response becomes small away from the references. For two separated regions, Theorem 6.1 gives the sharp power $\lfloor k^2/4\rfloor/k$ at fixed $k$.
 - **Precision.** Theorem 2.1 proves a sharp worst-case change of order $\min\{\log D,D\delta^{1/(2D)}\}$ in the log of the optimal two-thread cost for a uniform input error $\delta$. Controlling the optimum to a fixed factor by uniform accuracy alone takes $2D\log_2 D+O(D)$ bits in the worst case. This statement allows an adverse perturbation. In Theorems 8.1 and 9.1 the algorithm chooses the nearby polynomial.
 - **Very fine meshes.** Under the lower count hypothesis above, Theorem 9.1 gives $K_2\le C_{c,\eta}(Dg)^{1+\eta}$ for every fixed $\eta>0$ uniformly over $1/D\le g\le1$. The exponent now applies even if $Dg$ grows more slowly than any power of $D$.
+- **Markers.** The [sixth paper](paper/windows.pdf) uses $r\ge2$ distinct locations or the [interval count](markers/) with a floor of two. If $\log r=o(\sqrt{\log D})$ then $K_2\le D^{11/13+o(1)}$. If also all roots stay a fixed distance from both endpoints, $K_2\le D^{1/2+o(1)}$. The extra $o(1)$ is in the exponent. Neither bound gives a uniform constant times $\sqrt D$ for all roots. Section 6 gives extensions at fixed width.
 - **Optimization.** Deciding whether $K_2=1$ is NP-hard on normalized rational input. At fixed width there is a quasipolynomial approximation scheme for general inputs and a fully polynomial one for the endpoint family. With $q$ distinct types, dense rational input of bit length $b$ admits exact optimization in $2^{2^{O(q)}} b^{O(1)}$ bit operations, using the integer cone theorem cited in Section 8.4. The implementation uses an elementary dynamic program for rational quadratic types.
 - **Binary multiplicities.** Given a fixed number of distinct rational quadratics and their binary multiplicities, Theorem 10.1 of the third paper proves polynomial bit time for an exact minimizer, including a binary thread count. The proof uses convex integer cone optimization and lower bounds for linear forms in logarithms. A [separate two-thread implementation](countcuts/) finds and verifies a minimizing allocation on every one of 13 tests. Its search tree can grow exponentially.
 - **Basis comparison.** At fixed $k$, the largest ratio of the optimal signed Chebyshev product shot proxy to the direct shot proxy on even inputs is $\Theta_k(D)$, even allowing higher-degree cancellation. Other inputs favor the signed method by a polynomial factor. Neither bound compares all quantum algorithms.
@@ -68,6 +73,7 @@ For a raw input the direct outcome scale is $A=\|R\|_\infty K_k^2$ after normali
 | Same quadratic filter with depth at most two | The best finite mixture of two-bin words and serial contractions has $A=1493/1250$ and $W=4.27402114\ldots$ even when serial degree up to four is allowed. |
 | Band-pass filter $[(27/4)x^2(1-x^2)^2]^{21}$ | At ideal depth 32 the direct trial prescription gives 83,775. Any signed sum of squared Chebyshev words at trace bias at most 0.001 in all dimensions needs at least 92,216 by the same prescription. Unrestricted serial contractions can give a lower amplitude. |
 | Squared sine with frequency four | A degree-30 approximation uses 91,653 direct trials at depth eight. At trace bias 0.001 the same prescription requires at least 157,270 trials against arbitrary parallel words mixed with odd serial contractions of degree at most eight, with trace control in all dimensions. |
+| [Gaussian of degree 108](reflection/) | The direct prescription gives 73,781 trials. The best signed parallel words give 289,740. Allowing an odd serial response at depth 54 reduces the count to 3,393. |
 | Scaled $T_{128}$ filters | Direct $W=129$. Even allowing mixtures of serial responses with parallel signed words and trace bias 0.01 on rank-two states, $W>133$ at width 64 and $W>325$ at width 4,096. These widths require substantial copy resources. |
 
 Theorem 9.2 of the first paper gives a growing-width separation even for a larger mixture class. It allows a free offset and any width up to $k$ in a parallel atom. Arbitrary direct filters as atoms, adaptive protocols and spectrum-dependent variance optimization fall outside this comparison.
@@ -85,6 +91,7 @@ Theorem 9.2 of the first paper gives a growing-width separation even for a large
 | [Count proofs](countcuts/proofs.csv) · [Band-pass examples](countcuts/bands.csv) | Thirteen exact minimizing allocations, six controls with the prior dynamic program and six independent checks of the closed formula. The largest degree is $6(10^{18}+1)$, encoded by three multiplicities. |
 | [Response perturbations](rings/) · [60 certified rows](rings/certified.csv) | Two to eight threads. Exact minimizing splits, uniform change, trace bias, trial and query bounds, 18 expanded direct checks and 36 signed optimization certificates. |
 | [Quartic filters](quartic/) · [certified comparisons](quartic/certified.csv) | Thirteen symbolic solutions with exact direct factors, continuous norms, optimal signed expansions, trial and query comparisons. Nine have additional power-basis and dictionary checks. |
+| [Reflected search](reflection/certified.csv) · [Marker counts](markers/certified.csv) | Eleven Gaussian optimizers with continuous norms, approximation errors and resource prices. Matching cover and disjointness certificates on 34 inputs. |
 | [Software guide](software/README.md) · [audit](AUDIT.md) | Reproduction commands, resumption, assumptions, checks against altered data and limitations |
 | [Formal statements](lean/README.md) | The two independent upper bounds, lower bounds, and selected ingredients of the comparisons verified by Lean |
 
@@ -104,6 +111,8 @@ python3 -BOu passband_check.py
 python3 -BOu quartic_batch.py ../quartic
 python3 -BOu ring_batch.py ../rings --regenerate
 python3 -BO ../checks/rings/replay.py
+python3 -BOu marker_batch.py ../markers
+python3 -BOu reflection_batch.py ../reflection
 python3 -BOu entropy_batch.py
 python3 -BO mixed.py
 python3 -BO tables.py
@@ -131,4 +140,4 @@ All shot counts are sufficient theoretical bounds. Approximation and implementat
 
 ## Contributions and status
 
-Nazeeh Abdul-Hadi set the research objective, comparison priorities and publication requirements. OpenAI Codex developed mathematical arguments, implementations, formal proofs, experiments and manuscript drafts with fresh-context AI reviews. The repository records these as preprint results pending external review. All five TeX packages are prepared for submission. No arXiv submission is implied.
+Nazeeh Abdul-Hadi set the research objective, comparison priorities and publication requirements. OpenAI Codex developed mathematical arguments, implementations, formal proofs, experiments and manuscript drafts with fresh-context AI reviews. The repository records these as preprint results pending external review. All six TeX packages are prepared for submission. No arXiv submission is implied.

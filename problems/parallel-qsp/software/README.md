@@ -2,6 +2,13 @@
 
 Run the commands here from `problems/parallel-qsp/software/`. The programs use the Python standard library. The recorded run used CPython 3.12.16. Optimization mode is supported. All acceptance tests raise exceptions on failure.
 
+## Choose a method
+
+- For arbitrary roots or several threads, use the general solver below.
+- For an even response with a sharp maximum at zero and simple quartets off the axes, try the [reflected-pair optimizer](../reflection/). Its reader can certify an exact minimizing split even when the excess in squared cost is smaller than machine precision.
+- For repeated quadratics given by large multiplicities, use the [count search](../countcuts/).
+- To check the geometric hypothesis of the sixth paper, use the [marker certificates](../markers/). This is a separate calculation on the original roots.
+
 ## Solve an input
 
 Give the power coefficients in increasing degree as a JSON array. Use integers and strings such as `"5/8"`. Numeric JSON decimals are rejected. The leading coefficient must be positive, the degree even and all real roots of even multiplicity. Constant positive inputs are allowed. The solver keeps the original scale. It reports the squared cost after normalizing the input by its interval maximum.

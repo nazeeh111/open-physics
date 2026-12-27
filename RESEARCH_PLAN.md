@@ -41,6 +41,8 @@ The [fourth preprint](problems/parallel-qsp/paper/energy.pdf) proves $K_2\le D^{
 
 The [fifth preprint](problems/parallel-qsp/paper/stability.pdf) proves a worst-case change of order $\min(\log D,D\delta^{1/(2D)})$ in log cost at uniform distance $\delta$. When we may choose the nearby polynomial, the two-thread cost is at most $C_\eta(1+\log(1/\delta))^{1+\eta}$ for any fixed $\eta>0$, independently of $D$. The exact cost is $O(\sqrt D)$ under a bounded peak-region penalty. The [60 checked examples](problems/parallel-qsp/rings/certified.csv) include exact direct optima, uniform errors, trace bias and ideal measurement costs.
 
+The [sixth preprint](problems/parallel-qsp/paper/windows.pdf) gives $D^{11/13+o(1)}$ if the number $r$ of distinct sites or [markers](problems/parallel-qsp/markers/) satisfies $\log r=o(\sqrt{\log D})$. With roots also bounded away from both ends, it gives $D^{1/2+o(1)}$. The [eleven Gaussian cases](problems/parallel-qsp/reflection/) have certified minimizing splits through degree 108. In the largest case the trial guarantee favors direct factorization over all signed parallel Chebyshev words, and a mixed schedule allowing serial contractions does better still.
+
 The original paper already gave polynomial measurement bounds via sums of basis terms. [Muramatsu, Senda and Kawachi](https://ken.ieice.org/ken/paper/20261105y2a6/eng/) reported numerical results for sampled factorizations. The [prior-work check](problems/parallel-qsp/PRIOR.md) distinguishes those results, classical inequalities for prescribed factors and the separate [multivariable synthesis question](#mqsp).
 
 <a id="mqsp"></a>
