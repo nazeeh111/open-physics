@@ -71,3 +71,12 @@ example (a b : ℂ) :
 
 #check PQSP.Margins.traverse
 #print axioms PQSP.Margins.traverse
+
+#check PQSP.Contacts.transfer
+#print axioms PQSP.Contacts.transfer
+#check PQSP.Contacts.free
+#print axioms PQSP.Contacts.free
+#check PQSP.Contacts.flip
+#print axioms PQSP.Contacts.flip
+#check PQSP.Contacts.round
+#print axioms PQSP.Contacts.round
