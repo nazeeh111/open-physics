@@ -1,4 +1,4 @@
-import CQC.DiskCover
+import CQC.DiskRead
 import CQC.DiskStripChecks
 
 /-! Dependencies of the numerical rules, the checks on degenerate
@@ -54,3 +54,24 @@ input and the transfer to the recorded disk proposition. -/
 #print axioms CQC.Cover.Boxes.Recorded.Sweep.supports
 #print axioms CQC.Cover.Boxes.Recorded.Sweep.visit_ok
 #print axioms CQC.Cover.Boxes.Recorded.Sweep.across
+
+#print axioms CQC.Cover.Vertical.Rim.polynomial
+#print axioms CQC.Cover.Vertical.Rim.checked
+#print axioms CQC.Cover.Vertical.Rim.same_cost
+#print axioms CQC.Cover.Vertical.Rim.left_eq
+#print axioms CQC.Cover.Vertical.Rim.right_eq
+#print axioms CQC.Cover.Vertical.Rim.price_bound
+#print axioms CQC.Cover.Vertical.Rim.support_case
+#print axioms CQC.Cover.Vertical.Arithmetic.rim_correct
+#print axioms CQC.Cover.Vertical.Arithmetic.relative_correct
+#print axioms CQC.Cover.Vertical.Arithmetic.elementary_ok
+#print axioms CQC.Cover.Vertical.Arithmetic.amplify_ok
+#print axioms CQC.Cover.Vertical.Arithmetic.scaled_ok
+#print axioms CQC.Cover.Boxes.Recorded.Sweep.Cell.sound
+#print axioms CQC.Cover.Boxes.Recorded.Sweep.Cell.checked
+#print axioms CQC.Cover.Boxes.Recorded.Sweep.Cell.supports
+#print axioms CQC.Cover.Boxes.Recorded.Sweep.Cell.evaluate_eq
+#print axioms CQC.Cover.Boxes.Recorded.Sweep.Cell.cached_eq
+#print axioms CQC.Cover.Boxes.Recorded.Sweep.Input.covers
+#print axioms CQC.Cover.Boxes.Recorded.Sweep.Input.supports
+#print axioms CQC.Cover.Boxes.Recorded.Sweep.Input.controls_pass
