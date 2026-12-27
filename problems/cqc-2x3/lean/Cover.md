@@ -1,20 +1,42 @@
 # Lean 4 coverage for the all-rank inequality
 
-[Paper](../paper/cover.pdf) · [Analytic and finite verification](../checks/cover/README.md) · [Acceptance file](CoverAcceptance.lean) · [Axiom report](cover-axioms.txt)
+[Six-page guide](../paper/reader.pdf) · [Paper](../paper/cover.pdf) · [Analytic and finite verification](../checks/cover/README.md) · [Acceptance file](CoverAcceptance.lean) · [Axiom report](cover-axioms.txt)
 
-**Partial formalization.** The conclusions concern complex matrices of order six, their partial traces and the actual Born tables. The [fair and supporting-plane regions](Sector.md), the [closed small square and the closed cap](Regions.md) have unconditional sign and equality theorems at every rank. The larger absolute qubit mean is at most $1/5$ on the square and at least $1999/2000$ on the cap. All ten [small-square comparisons](SquareProof.md) and both [cap endpoint inequalities](CapProof.md) have proofs. The sign, quantitative and relative bounds and classification on the entire disk still require further checks.
+**The paper proves the inequality for all complex qubit–qutrit states.**
+The [computer-assisted proof](../paper/cover.pdf) includes mixed states
+of every rank. Its [integer calculations](../checks/cover/README.md) can
+be replayed separately. The Lean proof covers the following steps.
 
-[TileTarget](CQC/TileTarget.lean) and [Tiles](Tiles.md) identify the remaining obligations. The [joint application](certificates/CQC/SpecialRegions.lean) takes [77 fixed comparisons](RectCatalog.md) and [scalar tests throughout the tiles](CQC/AssembleCertificate.lean) as premises. The [comparison guide](Comparisons.md) explains the reduction using the [information estimates](Information.md) and [signed trials](Trials.md). The [matrix verification rules](Rectangles.md), [vertical support](Disk.md), [contact tests](Contact.md) and [dyadic arithmetic](Grid.md) include general implications and an exact check of two signed moment matrices at the first B01 vertex. Their hypotheses must be verified for every use.
+| Step | What Lean proves |
+| --- | --- |
+| [State and measurements](CQC/CoverState.lean) | The inputs are a positive semidefinite trace-one matrix of order six and local bases with squared overlaps $1/2$ and $1/3$. The conclusion compares the two ordinary measurement tables with the joint state and its partial traces. |
+| [Fair and supporting-plane regions](Sector.md) | The sign and the equality classification hold at every rank under the stated conditions on the means. |
+| [Small square and cap](Regions.md) | The sign and classification also hold if the larger absolute qubit mean is at most $1/5$ or at least $1999/2000$. This uses [ten square comparisons](SquareProof.md) and [two endpoint inequalities](CapProof.md). |
+| [Fixed comparisons](FixedComparisons.md) | All 77 qutrit matrix inequalities needed for the rectangle argument hold. Those proofs can be reused wherever a rectangle calls for the same comparison. |
 
-The [closed-square transfer](ClosedSmall.md) keeps the constant in a regional bound, including at a rank-deficient limit. The [ten proofs](SquareProof.md) supply its interior bound at $z\le 1/5$. The [recorded trial reduction](Records.md) gives the exact trial formulas for all three types of rectangle and proves how a sound test on each subdivision leaf would suffice. Its independent reader matches 669,480 input coefficients. Lean checks the [concrete itinerary](RecordedProof.md) and the weight restrictions for all 1,753 records. The [concrete moment checks](RectangleChecks.md) verify all 33,504 signed matrices, using [corner interpolation](Corner.md) and [degree-five control polynomials](Fifth.md). The [auxiliary cost tests](Costs.md) also pass on every entry. Lean verifies the deletion and pivot conditions for the [compressed matrices](MatrixReduction.md) on every entry. The [disk checker](DiskChecks.md) proves support from finite certificates, including both orders on the entire first U01 record and two horizontal bands of the first B01 record. The two positive semidefinite matrix tests and disk support still need uniform verification across the cover.
+**Where the formal proof stops.** The [all-rank theorem](certificates/CQC/AllFixed.lean)
+still takes one hypothesis, `TileConditions`, in addition to the state and
+basis conditions. It asks for bounds at every point of the remaining
+rectangles. The [uniform matrix tests](MatrixChecks.md) and the
+[disk tests](DiskChecks.md) would suffice. For the chosen data both
+types of tests need kernel proofs on every required rectangle.
+The numerical results in [MatrixArchive](MatrixArchive.md) and
+[DiskArchive](DiskArchive.md) are separate evidence. The [ordered Lean table](DirectionTable.md)
+recovers the recorded disk inputs, including all 3,226 directions.
+
+## How the checks fit together
+
+[TileTarget](CQC/TileTarget.lean) and [Tiles](Tiles.md) identify the remaining obligations. [RectProved](certificates/CQC/RectProved.lean) supplies the [77 fixed comparisons](RectCatalog.md). The [joint application](certificates/CQC/AllFixed.lean) requires the [scalar tests throughout the tiles](CQC/AssembleCertificate.lean). The [comparison guide](Comparisons.md) explains the reduction using the [information estimates](Information.md) and [signed trials](Trials.md). The [matrix verification rules](Rectangles.md), [vertical support](Disk.md), [contact tests](Contact.md) and [dyadic arithmetic](Grid.md) include general implications and an exact check of two signed moment matrices at the first B01 vertex. Their hypotheses must be verified for every use.
+
+The [closed-square transfer](ClosedSmall.md) keeps the constant in a regional bound, including at a rank-deficient limit. The [ten proofs](SquareProof.md) supply its interior bound at $z\le 1/5$. The [recorded trial reduction](Records.md) gives the exact trial formulas for all three types of rectangle and proves how a sound test on each subdivision leaf would suffice. Its independent reader matches 669,480 input coefficients. Lean checks the [concrete itinerary](RecordedProof.md) and the weight restrictions for all 1,753 records. The [concrete moment checks](RectangleChecks.md) verify all 33,504 signed matrices, using [corner interpolation](Corner.md) and [degree-five control polynomials](Fifth.md). The [auxiliary cost tests](Costs.md) also pass on every entry. Lean verifies the deletion and pivot conditions for the [compressed matrices](MatrixReduction.md) on every entry. The [disk checker](DiskChecks.md) proves support from finite certificates, including both orders on `U01_0001` and [`U01_0011`](DiskArchive.md) and two horizontal bands of the first B01 record. The two positive semidefinite matrix tests and disk support still need uniform verification across the cover.
 
 For [one rectangle](ClosedEntry.md), a positive definite approximation preserves the two signed qubit means exactly. The estimate at the original means therefore extends to singular states, including on the lower edges. The theorem assumes the fixed comparisons and verification of that entry alone.
 
 The [uniform matrix checker](MatrixChecks.md) proves that successful finite tests on a subdivision imply both matrix inequalities throughout a rectangle. The numerical tests remain hypotheses until the associated proof terms have been checked.
 
-The [first U01 rectangle](VerifiedU01.md) now has a complete trial proof, including both matrix inequalities and both disk directions. Its all-rank application requires the fixed comparison catalogue. The accompanying independent tests include entangled states of ranks four and six.
+The [first U01 rectangle](VerifiedU01.md) now has a complete trial proof, including both matrix inequalities and both disk directions. Its all-rank theorem takes the fixed comparison catalogue as an argument. The [catalogue proof](certificates/CQC/RectProved.lean) supplies this argument. The accompanying independent tests include entangled states of ranks four and six.
 
-The [combined replay](Archive.md) verifies that the 5,421 visits require exactly the predicates indexed by 1,753 records. It gives the all-rank inequality from a passing plan for those records and the fixed comparisons. The plan is still an input. The [source](certificates/CQC/IndexedCheck.lean) states the implication with the two explicit squared overlaps.
+The [combined replay](Archive.md) verifies that the 5,421 visits require exactly the predicates indexed by 1,753 records. It gives the all-rank inequality from a passing plan for those records and the fixed comparisons. Here the plan and its acceptance are inputs. The [source](certificates/CQC/IndexedCheck.lean) states the implication with the two explicit squared overlaps.
 
 The original four-field interface below remains available. Its supporting-plane, small-square and cap fields now have proofs. The [joint replay](Regions.md) checks the regenerated certificates and their all-rank applications. The ordinary Lake build below checks the transfers with the finite comparisons as arguments.
 

@@ -36,5 +36,5 @@ python3 -B certificates/rectreadback.py CQC/RectCatalog.lean ../checks/cover/gra
 
 The last command reads back all 7,546 matrix entries and every band and
 skew parameter. It uses a separate list of positions to recover the integer
-headers. These checks detect transcription changes. The analytic claims
-require proofs in addition to the reproduction check.
+headers. These checks detect transcription changes. For the proofs of all 77 claims, see the
+[fixed comparisons and replay instructions](FixedComparisons.md).
