@@ -10,6 +10,8 @@ The [closed-square transfer](ClosedSmall.md) keeps the constant in a regional bo
 
 For [one rectangle](ClosedEntry.md), a positive definite approximation preserves the two signed qubit means exactly. The estimate at the original means therefore extends to singular states, including on the lower edges. The theorem assumes the fixed comparisons and verification of that entry alone.
 
+The [uniform matrix checker](MatrixChecks.md) proves that successful finite tests on a subdivision imply both matrix inequalities throughout a rectangle. The numerical tests remain hypotheses until the associated proof terms have been checked.
+
 The original four-field interface below remains available. Its supporting-plane, small-square and cap fields now have proofs. The [joint replay](Regions.md) checks the regenerated certificates and their all-rank applications. The ordinary Lake build below checks the transfers with the finite comparisons as arguments.
 
 ## Reproduce the build
