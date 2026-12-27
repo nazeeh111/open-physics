@@ -20,6 +20,18 @@ python3 -IB certificates/matrix_regression.py
 
 The [rational regression tests](certificates/matrix_regression.py) check 16,000 inclusions at fixed sample points, both signs of the reciprocal, interval division and degenerate cases. They expand the mixed series independently at three arguments and four truncation lengths. They also test the three actual pairs of matrices, replacing a pivot permutation, removing the trial coefficients and changing the leaf count in turn. These tests run outside Lean.
 
+## Kernel proofs on individual rectangles
+
+**rU01_0001.** The [proof](certificates/CQC/MatrixU01At0001.lean) checks both matrices, of orders 5 and 8, with all nine Bernstein controls for each. The rectangle is $[0,1/100] \times [59/160,3/8]$. The conclusion applies at every admissible point with $0<x\le z$ and $x^2+z^2<1$. The [report](certificates/matrix-u01-axioms.txt) covers the exact decision and its transfer to the real matrices.
+
+~~~sh
+python3 -IB certificates/matrix_guides.py "$tmp/orders-U01" --group U01 --limit 1
+lake env python3 -IB certificates/matrix_replay.py "$tmp/check-U01" \
+    --guides "$tmp/orders-U01" --group U01 --index 1 --terms 2 4 4 4
+cmp certificates/CQC/MatrixU01At0001.lean "$tmp/check-U01/CQC/MatrixU01At0001.lean"
+cmp certificates/matrix-u01-axioms.txt "$tmp/check-U01/reports.txt"
+~~~
+
 ## What a rejected control means
 
 The [two-dimensional examples](MatrixExamples.lean) use the matrix decision with two pivots. The test checks every coordinate. It rejects a missing pivot, a singular diagonal matrix and the indefinite matrix with diagonal entries one and off-diagonal entries two.
