@@ -1,0 +1,117 @@
+\section{An upper bound for the fourth trace}\label{sec:four}
+
+We prove Proposition~\ref{prop:trace}. The input consists of
+the $35$ complex numbers $c_t$ indexed by triples $t$. No
+companion words occur in this calculation. The target matrix is
+\begin{equation}\label{eq:T}
+ T_{ef}=\mathbf 1_{\{|e\cap f|=1\}}
+       \sum_{i\notin e\cup f}\bar c_{e\cup\{i\}} c_{f\cup\{i\}} .
+\end{equation}
+Thus $\tr(T^4)$ has four factors $c$ and four conjugates.
+The same holds for $L^4$, where $L=\sum_t|c_t|^2$.
+
+\subsection{Monomials}
+For a tuple $a=(a_1,\ldots,a_k)$ of triples write
+$c_a=\prod_i c_{a_i}$ and let $\nu(a)\in\mathbb Z^7$ count the
+occurrences of each site in $a$, including repetitions. Apply a
+uniform permutation of sites and multiply each $c_t$ by
+$\prod_{i\in t}e^{\mathrm i\theta_i}$ with independent uniform
+phases. The quantities in~\eqref{eq:gram1} are permuted or
+unchanged. The rows of $H$ and its columns are rephased, so
+the bounds on $HH^*$ are preserved and $T$ transforms by unitary
+similarity. We use the real parts of the resulting averages,
+denoted by brackets. In particular $\tr(T^4)$ stays fixed.
+
+The coordinates are $[c_a\bar c_b]$ for four-tuples with
+$\nu(a)=\nu(b)$. Unequal counts give zero by the phase average.
+We may permute the slots of either tuple, interchange the two
+tuples by conjugation and permute the seven sites. The program
+obtains $589$ coordinates. For example one may first sort the
+common vector $\nu$ and then use only permutations of sites of
+equal multiplicity. No assumption on the stabilizer of $c$ enters
+this computation.
+
+\subsection{Rows with a small error}
+Use the following two expressions, where $e$ is a pair,
+$i\ne j$, and $a,b$ are three-tuples of triples.
+\begin{align}
+ &[(7\lambda_e-L)c_a\bar c_b],\label{eq:diagrow}\\
+ &[(HH^*)_{ij}c_a\bar c_b].\label{eq:offrow}
+\end{align}
+Expansion gives integer coefficient vectors. Divide a nonzero
+row by the greatest common divisor of its coefficients, choosing
+the sign so its first nonzero coefficient is positive.
+In particular this normalization cannot increase an absolute
+error bound. Call the $756$ rows used $E_\ell$.
+By~\eqref{eq:gram1} and the off-diagonal hypothesis,
+\begin{equation}\label{eq:rowbound}
+ |E_\ell|\le1032\delta B_0,\qquad B_0=1.000001 .
+\end{equation}
+Indeed $7\cdot129+129=1032$ and each $|c_t|\le1+17\delta$
+by any one of its pair equations. We have
+$(1+17\delta)^8<B_0$, so every coordinate also has absolute
+value at most $B_0$. Finally $L^4\le 7^4 B_0$ by
+$(1+129\delta/7)^4<B_0$.
+
+\subsection{Integer squares}
+Each of the $110$ positive terms in the certificate is of the form
+\begin{equation}\label{eq:fourpos}
+ Q_j=\left[\left|\sum_{(a,b)} v_{a,b}\,c_a\bar c_b\right|^2\right],
+       \qquad v_{a,b}\in\mathbb Z .
+\end{equation}
+Within a sum, $b$ has fixed length $r\in\{0,1,2\}$, $a$ has
+length $4-r$, and $\nu(a)-\nu(b)$ is constant. This last property
+makes every product in the expansion have matching site counts.
+The two tuples are separately sorted in increasing order of
+binary masks, allowing equality. The files specify $11$ lists
+of monomials and the coefficients used on each list. The verification
+guide gives the ordering convention.
+
+\begin{proof}[Proof of Proposition~\ref{prop:trace}]
+Set $D=2^{79}$. The certificate uses a normalization coefficient
+$n=-15344140465176001380352$ and gives
+\begin{equation}\label{eq:fourid}
+ -D\tr(T^4)-n L^4-\sum_\ell a_\ell E_\ell
+        -\sum_j b_j Q_j=\sum_i r_i z_i ,
+\end{equation}
+where $z_i$ are the $589$ coordinates. The multipliers $b_j$
+are nonnegative integers. Expanding~\eqref{eq:fourid} gives
+\begin{align*}
+ \sum_i|r_i|&=2563162127246772345717<D/200,\\
+ \sum_\ell |a_\ell|&<1200000D,\qquad 0<-2401n<61D.
+\end{align*}
+The sign of the squares in~\eqref{eq:fourid} gives the upper bound
+\[
+ \tr(T^4)\le B_0\bigl(61+1200000\cdot1032\delta+1/200\bigr)
+                         <125/2
+\]
+by~\eqref{eq:rowbound}. When the pair sums are exactly one
+and $HH^*=3I$, the sharper upper bound is
+\[
+  \frac{36843844419014826086570869}{2^{79}}<61 .
+\]
+
+We describe the independent checks of the integer expansion.
+The first program, \texttt{fourth.cpp}, sorts by the common
+multiplicity vector. It evaluates the fourth trace by expanding
+closed walks of four steps in~\eqref{eq:T}, holding the first
+ordered pair of adjacent vertices fixed and multiplying by
+$21\cdot10$. Every first edge gives the same averaged expression
+by a permutation of sites. The second program,
+\texttt{expand.cpp}, enumerates the permutations of the two
+four-tuples and sorts the seven columns of the resulting eight
+masks. It expands $\sum_{e,f}|(T^2)_{ef}|^2$ for all $441$
+ordered endpoints. The two programs construct the squares from
+\eqref{eq:fourpos} separately. The Python drivers combine their
+respective rows with the multipliers, using arbitrary precision
+integers. Both give the coefficient sum above.
+\end{proof}
+
+The verifications require neither a numerical optimizer nor a
+decision about its convergence. The largest square uses at most
+$2000$ terms of magnitude at most $20000$ in its coefficient
+vector. An expanded coefficient is bounded by
+$(2000\cdot20000)^2<2^{63}$. The objectives use at most
+$35^4$ terms for $L^4$ and $21\cdot10^4\cdot4^4$ for the fourth
+trace, counted with multiplicity. The remaining large integer
+products are taken only in the Python drivers.

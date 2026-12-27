@@ -61,3 +61,8 @@ import Q733.HammingSplit
 import Q733.HammingBias
 import Q733.HammingRank
 import Q733.HammingBessel
+import Q733.ShellPairs
+import Q733.ShellOverlap
+import Q733.ShellSpectrum
+import Q733.ShellMoment
+import Q733.ShellMargins

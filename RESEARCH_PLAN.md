@@ -474,6 +474,8 @@ The [paper on individual codewords](problems/seven-qubit-qutrit/support/support.
 
 The [Hamming distance paper](problems/seven-qubit-qutrit/separation/separation.pdf) gives a sharp bound of two protected dimensions if even one nonzero word has support of classical minimum distance at least three in some product of local orthonormal bases. The result allows arbitrary complex amplitudes and singular Gram matrices. The support hypothesis has not been established for an arbitrary code. [Source archive](problems/seven-qubit-qutrit/separation/arxiv/separation.tar.gz) · [Independent checks](problems/seven-qubit-qutrit/separation/README.md)
 
+The [product probability paper](problems/seven-qubit-qutrit/probability/probability.pdf) bounds the probability of any product outcome on any input by $p<0.167729$. A pure qutrit code would satisfy $p<1/8-10^{-9}$. Two planes forced by the weight-five and weight-six amplitudes would give four eigenvalues incompatible with an integer bound on the trace of the fourth power. The unrestricted existence question remains open. [Source archive](problems/seven-qubit-qutrit/probability/arxiv/probability.tar.gz) · [Independent checks](problems/seven-qubit-qutrit/probability/README.md)
+
 **Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
 
 <a id="p15"></a>

@@ -820,3 +820,105 @@ example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
   Q733.HammingBessel.obstruction T ψ v herm hp unit orth both mem
 
 end HammingAcceptance
+
+#check Q733.ShellPairs.unit_equality
+#print axioms Q733.ShellPairs.unit_equality
+#check Q733.ShellPairs.adjoint_contradiction
+#print axioms Q733.ShellPairs.adjoint_contradiction
+#check Q733.ShellPairs.three_pairs
+#print axioms Q733.ShellPairs.three_pairs
+#check Q733.ShellPairs.five_set
+#print axioms Q733.ShellPairs.five_set
+#check Q733.ShellPairs.zero_column
+#print axioms Q733.ShellPairs.zero_column
+#check Q733.ShellPairs.mass_conflict
+#print axioms Q733.ShellPairs.mass_conflict
+#check Q733.ShellPairs.hafnian_elimination
+#print axioms Q733.ShellPairs.hafnian_elimination
+#check Q733.ShellPairs.zero_choice
+#print axioms Q733.ShellPairs.zero_choice
+#check Q733.ShellPairs.four_ratio
+#print axioms Q733.ShellPairs.four_ratio
+#check Q733.ShellOverlap.application
+#print axioms Q733.ShellOverlap.application
+#check Q733.ShellOverlap.margins
+#print axioms Q733.ShellOverlap.margins
+#check Q733.ShellOverlap.closest_component
+#print axioms Q733.ShellOverlap.closest_component
+#check Q733.ShellOverlap.first_layer
+#print axioms Q733.ShellOverlap.first_layer
+#check Q733.ShellOverlap.two_eigenvalues
+#print axioms Q733.ShellOverlap.two_eigenvalues
+#check Q733.ShellOverlap.equality_across_inputs
+#print axioms Q733.ShellOverlap.equality_across_inputs
+#check Q733.ShellSpectrum.plus_space
+#print axioms Q733.ShellSpectrum.plus_space
+#check Q733.ShellSpectrum.minus_space
+#print axioms Q733.ShellSpectrum.minus_space
+#check Q733.ShellSpectrum.orthogonal
+#print axioms Q733.ShellSpectrum.orthogonal
+#check Q733.ShellSpectrum.trace_lower
+#print axioms Q733.ShellSpectrum.trace_lower
+#check Q733.ShellSpectrum.obstruction
+#print axioms Q733.ShellSpectrum.obstruction
+#check Q733.ShellMoment.tangent
+#print axioms Q733.ShellMoment.tangent
+#check Q733.ShellMoment.signed_tangents
+#print axioms Q733.ShellMoment.signed_tangents
+#check Q733.ShellMoment.sum_lower
+#print axioms Q733.ShellMoment.sum_lower
+#check Q733.ShellMoment.diagonal_nonneg
+#print axioms Q733.ShellMoment.diagonal_nonneg
+#check Q733.ShellMoment.diagonal_interval
+#print axioms Q733.ShellMoment.diagonal_interval
+#check Q733.ShellMoment.rotate_projection
+#print axioms Q733.ShellMoment.rotate_projection
+#check Q733.ShellMoment.rotate_trace
+#print axioms Q733.ShellMoment.rotate_trace
+#check Q733.ShellMoment.rotate_test
+#print axioms Q733.ShellMoment.rotate_test
+#check Q733.ShellMoment.fourth
+#print axioms Q733.ShellMoment.fourth
+#check Q733.ShellMoment.obstruction
+#print axioms Q733.ShellMoment.obstruction
+#check Q733.ShellMargins.tolerances
+#print axioms Q733.ShellMargins.tolerances
+#check Q733.ShellMargins.mass_identities
+#print axioms Q733.ShellMargins.mass_identities
+#check Q733.ShellMargins.mass_error
+#print axioms Q733.ShellMargins.mass_error
+#check Q733.ShellMargins.layer_caps
+#print axioms Q733.ShellMargins.layer_caps
+#check Q733.ShellMargins.opposite
+#print axioms Q733.ShellMargins.opposite
+#check Q733.ShellMargins.six
+#print axioms Q733.ShellMargins.six
+#check Q733.ShellMargins.five
+#print axioms Q733.ShellMargins.five
+#check Q733.ShellMargins.weighted_margin
+#print axioms Q733.ShellMargins.weighted_margin
+#check Q733.ShellMargins.positive_side
+#print axioms Q733.ShellMargins.positive_side
+#check Q733.ShellMargins.negative_side
+#print axioms Q733.ShellMargins.negative_side
+#check Q733.ShellMargins.fourth_margin
+#print axioms Q733.ShellMargins.fourth_margin
+#check Q733.ShellMargins.integers
+#print axioms Q733.ShellMargins.integers
+
+section ProductAcceptance
+open Matrix
+open scoped Matrix
+example (P R T : Matrix (Fin 21) (Fin 21) ℂ)
+    (hp : Pᴴ=P) (ep : P*P=P) (hr : Rᴴ=R) (er : R*R=R)
+    (tp : (trace P).re = 2) (tr : (trace R).re = 2)
+    (ht : T.IsHermitian)
+    (bp : 2*(199/100) ≤ (trace (P*T)).re)
+    (br : (trace (R*T)).re ≤ -2*(199/100))
+    (cap : (trace ((T*T)*(T*T))).re < 125/2) : False :=
+  Q733.ShellMoment.obstruction P R T hp ep hr er tp tr ht bp br cap
+
+example (d d' : ℝ) (tr : 254/1000 < d+d') (cap : d' < 251/1000) :
+    3/1000 < d := Q733.ShellMargins.five d d' tr cap
+
+end ProductAcceptance

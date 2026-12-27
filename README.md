@@ -70,6 +70,8 @@ The [paper on individual codewords](problems/seven-qubit-qutrit/support/support.
 
 The [Hamming distance paper](problems/seven-qubit-qutrit/separation/separation.pdf) gives a sharp bound of two protected dimensions if even one nonzero word has support of classical minimum distance at least three in some product of local orthonormal bases. [Source archive](problems/seven-qubit-qutrit/separation/arxiv/separation.tar.gz) · [Independent checks](problems/seven-qubit-qutrit/separation/README.md)
 
+The [product probability paper](problems/seven-qubit-qutrit/probability/probability.pdf) bounds the probability of any product outcome on any input by $p<0.167729$. A pure qutrit code would satisfy $p<1/8-10^{-9}$. [Source archive](problems/seven-qubit-qutrit/probability/arxiv/probability.tar.gz) · [Independent checks](problems/seven-qubit-qutrit/probability/README.md)
+
 [P14 · Statement](RESEARCH_PLAN.md#p14) · [Paper](problems/seven-qubit-qutrit/paper/qutrit.pdf) · [Exact checks](problems/seven-qubit-qutrit/checks/README.md) · [Lean 4 coverage](problems/seven-qubit-qutrit/lean/README.md) · [LaTeX and certificates](problems/seven-qubit-qutrit/paper/arxiv/qutrit.tar.gz)
 
 [Complementary quantum correlations on a qubit and a qutrit](problems/cqc-2x3/paper/cover.pdf) gives a **computer-assisted proof for every state and every allowed pair of bases**. The two classical mutual informations sum to at most the quantum mutual information. The preprint characterizes equality and bounds the gap from below by an explicit positive fraction of quantum mutual information when both qubit readouts are biased. The earlier bounds below remain available.

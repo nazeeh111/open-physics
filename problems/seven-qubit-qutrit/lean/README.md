@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 369 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 411 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,18 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Product probabilities
+
+The [paper](../probability/probability.pdf) uses five additional Lean modules. The [acceptance file](Acceptance.lean) checks 42 new declarations and instantiates the two-plane obstruction on a 21-dimensional space.
+
+- [ShellPairs](Q733/ShellPairs.lean) checks complex equalities in the distance-two, four and six cases, including the equality case in Cauchy–Schwarz, a five-site substitution and elimination from the four-site identities.
+- [ShellOverlap](Q733/ShellOverlap.lean) proves the implication of the residual inequality, the two integer margins and the passage from the product comparison to a first-layer bound.
+- [ShellSpectrum](Q733/ShellSpectrum.lean) treats the exact eigenspaces from the two matrix identities under the given range and kernel assumptions. Two projections of trace two force the fourth trace to be at least 64 at equality.
+- [ShellMoment](Q733/ShellMoment.lean) proves the perturbed spectral contradiction. It diagonalizes a Hermitian matrix, bounds the diagonals of both projections and sums two tangent inequalities. There is no orthogonality assumption between the projections.
+- [ShellMargins](Q733/ShellMargins.lean) checks the weight identities, perturbation estimates, error allowances and strict Rayleigh and fourth-trace margins from the stated scalar inequalities.
+
+The passage from error detection to the layer vectors, the matrix expansions and the construction of the two planes are in the paper. The [independent integer checkers](../probability/checks/README.md) handle the large coefficient lists outside Lean. The complete probability theorem has not been formalized.
 
 ## Classical distance in a codeword
 
