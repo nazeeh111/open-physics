@@ -14,6 +14,8 @@ The [uniform matrix checker](MatrixChecks.md) proves that successful finite test
 
 The [first U01 rectangle](VerifiedU01.md) now has a complete trial proof, including both matrix inequalities and both disk directions. Its all-rank application requires the fixed comparison catalogue. The accompanying independent tests include entangled states of ranks four and six.
 
+The [combined replay](Archive.md) verifies that the 5,421 visits require exactly the predicates indexed by 1,753 records. It gives the all-rank inequality from a passing plan for those records and the fixed comparisons. The plan is still an input. The [source](certificates/CQC/IndexedCheck.lean) states the implication with the two explicit squared overlaps.
+
 The original four-field interface below remains available. Its supporting-plane, small-square and cap fields now have proofs. The [joint replay](Regions.md) checks the regenerated certificates and their all-rank applications. The ordinary Lake build below checks the transfers with the finite comparisons as arguments.
 
 ## Reproduce the build
