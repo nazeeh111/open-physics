@@ -1,6 +1,6 @@
 # Disk support on all 1,753 rectangles
 
-[Proof map](Cover.md) · [Disk tests](DiskChecks.md) · [Lean checks](DiskArchiveChecks.lean) · [Dependencies](disk-archive-axioms.txt)
+[Proof map](Cover.md) · [Disk tests](DiskChecks.md) · [Ordered table](DirectionTable.md) · [Lean checks](DiskArchiveChecks.lean) · [Dependencies](disk-archive-axioms.txt)
 
 ## Scope of the calculations
 
