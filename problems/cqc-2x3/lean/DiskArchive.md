@@ -180,12 +180,45 @@ The [generator](certificates/disk_pair.py) checks the three
 reproduced proof sources byte for byte before it calls Lean. It
 also checks the declaration names and compares the dependency
 report. Adding `--generate-only` skips the Lean call. Supplying
-a different U record requests a new calculation, with no prior
+a different B, T or U record requests a new calculation, with no prior
 claim that its kernel check has finished.
 
 The test text, the order of the two directions and the choice of
 precision all enter the calculation. A different subdivision with
 the same number of leaves would require a fresh check.
+
+## A bounded example and the ordered table
+
+For the bounded record `B01_0073` the smaller and larger absolute
+means range over
+
+$
+0.26218159\le x\le0.26615565,\qquad
+0.27666666\le z\le0.28333333.
+$
+
+The [forward](certificates/CQC/DiskPairB01_0073Front.lean) and
+[reverse](certificates/CQC/DiskPairB01_0073Back.lean) strings have
+29 and 25 terminal cells. [The pair proof](certificates/CQC/DiskPairB01_0073.lean)
+combines the two reductions and gives disk support throughout this
+rectangle. Run the same pair driver as above with `B01_0073` in a new
+directory. [Four declarations](certificates/disk-b01-0073-axioms.txt)
+record the two reductions, their conjunction and the resulting support.
+The [ordered proofs](OrderedDisk.md) identify this calculation and the
+one on `U01_0011` with the precise entries of the complete table.
+
+For an additional check on `U01_0011`, run the following after
+regenerating its pair.
+
+~~~sh
+python3 -IB certificates/disk_unrestricted.py "$out/pair/CQC/RecordU01.lean" --index 11
+~~~
+
+This [second calculation](certificates/disk_unrestricted.py) reads the
+original numerical arrays into rational intervals. It subdivides anew,
+independently of the two strings, and uses 9,035 and 344,384 terminal
+boxes. The default `--index 1` reproduces the earlier 11,308 boxes on
+`U01_0001`. These counts describe an independent check.
 
 Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed
 the sharper bounds, tree search, independent integer evaluator and

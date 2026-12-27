@@ -23,6 +23,9 @@ The [index proof](Archive.md) fixes the order of the 1,753 distinct entries, inc
 
 The subdivision check in the [reader](certificates/direction_table.py) is independent of the numerical tests. Each split bisects one of the two rectangle coordinates or the horizontal probe interval. Assign the root weight one and give each child half its parent’s weight. A leaf at depth $d$ then has weight $2^{-d}$. A stack records the children that still need a description. The reader checks that the stack empties exactly at the end of the string and that the leaf weights sum to one. The maximum observed depth is 23. The stack condition rules out a missing child even if other entries in a damaged file have the right total length.
 
+The [kernel proofs at selected indices](OrderedDisk.md) check both the
+identity of the table entries and the disk inequalities at those indices.
+
 ## Reproduce the comparison
 
 From the pinned Lean 4.19.0 project, use a fresh destination.
