@@ -1,0 +1,383 @@
+\section{Nonlinear estimation on the density spectrum}\label{sec:rounds}
+
+We now estimate~\eqref{eq:observable} directly. The crucial feature
+is $\rho^k$. When the trace is appreciable at large $k$, its main
+contribution can be located with much shorter signals than the degree
+of $R$. The resulting estimator fits an angle to several batches of
+data. It need never produce a scalar polynomial $S$ of the form
+\eqref{eq:score} representing $R$.
+
+\subsection{Round model}
+Each round provides at most $k$ fresh copies of $\rho$, one per
+slot. The slots can be partitioned into disjoint groups. Each group
+may use one controlled cyclic permutation of its inputs and the sign
+measurement of Section~\ref{sec:quantum}. Each slot admits one
+measurement with any finite list of effects $p_a(\rho)$, where
+$p_a$ are polynomial probabilities of degree $\le2q$ on $I$.
+Singleton groups and discarded outcomes are allowed. Groups are
+fixed before observing any outcomes of that round. Lists can be
+chosen using earlier local outcomes. A group sign is available after
+its local outcomes. Classical randomization, adaptation across rounds
+and final processing are unrestricted. Fixing the random seed and the
+observed history fixes the coefficients of each chosen polynomial.
+The state enters its evaluation through the oracle. There is no other state or
+oracle access in the lower bound.
+
+This model accounts for a specific quantum operation on several
+copies. It does not cover arbitrary entangled probes of the walk,
+coherent processing across rounds or general joint measurements.
+The upper bound uses fixed lists with at most $2q$ walk calls per
+active slot and classical memory between rounds. We count rounds,
+leaving the synthesis of the walk, permutations, local basis changes
+and arithmetic as separate resources.
+
+\subsection{An angular separation estimate}
+We use $p$ frequencies and the norm
+$\|y\|_*^2=p^{-1}\sum_{l=1}^p |y_l|^2$. Set
+\[
+ C(\alpha)=(\cos(l\alpha))_{l=1}^p,\quad
+ g(\alpha)=1-\cos(p\alpha),\quad b(\alpha)=\min(1,p\alpha).
+\]
+\begin{lem}\label{lem:separate}
+For $\theta,\phi\in[0,\pi/2]$, $d=|\theta-\phi|$, $s=\theta+\phi$,
+\[
+          \|C(\theta)-C(\phi)\|_*
+                  \ge c\min(1,pd)\min(1,ps).
+\]
+\end{lem}
+\begin{proof}
+The squared norm averages $4\sin^2(ld/2)\sin^2(ls/2)$.
+For $pd\ge4\pi$, average instead with weights
+$(1-|l|/p)_+/p$ on signed integers. This average is at most twice
+the original one. By the product formula and nonnegativity of the
+Fej\'er kernel it is at least
+$1-K_p(d)/p-K_p(s)/p\ge1-2/16$.
+Here $\sin(x/2)\ge x/\pi$ on $[0,\pi]$.
+
+For $p<512$, just the term $l=1$ suffices with a fixed smaller
+constant. For $p\ge512$, $pd<4\pi$ and $ps\le64\pi$, take
+$p/256\le l\le p/128$. The two sines there are bounded below by
+constants times $pd$ and $ps$, respectively. In the remaining
+case take $p/16\le l\le p/8$. The first sine is at least $c pd$,
+and summing a geometric progression shows that the sum of squares
+of the second is at least $(p/16-1)/2-\pi/(2s)\ge c p$.
+\end{proof}
+
+
+\subsection{Two measurements that locate an eigenangle}
+Let $\lambda=\cos\theta$ be the top eigenvalue, $s=1-\lambda$,
+and let $F(\alpha)=\cos^k\alpha\,R(\cos\alpha)$ on $[0,\pi/2]$.
+The tail $e_j=\Tr\rho^j-\lambda^j$ for $j\ge2$ satisfies
+\begin{equation}\label{eq:tail}
+ e_j\le\min\{s^j,2^{2-j}s^2,2^{1-j}\}.
+\end{equation}
+Every other eigenvalue is at most $1/2$. Thus $|z_R-F(\theta)|\le e_k$.
+By angular Bernstein and $k\sin\alpha\cos^{k/2-1}\alpha\le C\sqrt k$
+for $k\ge4$,
+\begin{equation}\label{eq:Fprime}
+              |F'(\alpha)|\le C\Lambda\cos^{k/2}\alpha .
+\end{equation}
+
+Use the pointer~\eqref{eq:pointer} with $p$ in place of $q$ and
+score its outcome $a$ by the vector
+$w(a)_l=\cos(l\phi_a)/(1-l/(2p))$, $1\le l\le p$. Its norm is at
+most two, and its mean at $\cos\alpha$ is $C(\alpha)$.
+A second measurement, called the gap measurement below, returns
+$W=2$ on success of the probability $g(\alpha)/2$ and zero otherwise.
+Its second moment is $2g(\alpha)$. The two measurements have
+degrees at most $2p-1$ and $p$, respectively.
+
+The following deterministic estimate explains how we will use them.
+Suppose we have data $(Y,\widehat v_Y)$ and $(Z,\widehat v_Z)$,
+with $Y$ a vector, $Z$ scalar, and the two estimated masses between
+$v/2$ and $1$ for a common $0<v\le1$. For $0<t<1$ define
+\begin{equation}\label{eq:objective}
+ L(\alpha)=\max\left\{\|Y-\widehat v_Y C(\alpha)\|_*,
+             \frac{|Z-\widehat v_Z g(\alpha)|}{b(\alpha)+t}\right\}.
+\end{equation}
+Assume $L(\theta)\le C_2 E$, $E\ge t$, and $E/v$ sufficiently
+small depending on $C_2$. Fit $\phi$ by minimizing $L$ to additive
+error $t$ on a grid of spacing $\le t/p$ including $\pi/2$.
+We may restrict to a terminal subinterval containing $\theta$.
+Then
+\begin{equation}\label{eq:fit}
+                       p|\phi-\theta|\le C E/v .
+\end{equation}
+Indeed, $\|C'\|_*\le p$, $b$ is $p$-Lipschitz and $|g'|\le p b$.
+Rounding $\theta$ up to a grid point changes the second numerator
+by at most $t(b(\theta)+t)$ and the denominator by at most a factor
+of two. Hence $L(\phi)\le C E$. Subtracting residuals gives
+\[
+ v\|C(\phi)-C(\theta)\|_*\le C E,\qquad
+ v|g(\phi)-g(\theta)|\le C E (b(\phi)+b(\theta)+t).
+\]
+When $p(\theta+\phi)\ge1$ use Lemma~\ref{lem:separate} and small
+$E/v$. For $t\le p(\theta+\phi)<1$ use instead
+$|g(\phi)-g(\theta)|\ge c p^2 |\theta-\phi|(\theta+\phi)$.
+For $p(\theta+\phi)<t$ the estimate is immediate. This proves
+\eqref{eq:fit}.
+
+\subsection{Upper bound when $x$ is bounded}
+Fix a sufficiently large absolute $A_0$, chosen in the next subsection.
+Suppose $x\le A_0$, with $x,G,\Lambda$ as in Theorem~\ref{thm:rounds}.
+For the frequency limits $p$ below set $t=c_0\eta p/\Lambda$ for
+a sufficiently small constant $c_0$. Our estimates will be within
+$\eta$ with probability at least $4/5$ before confidence amplification.
+When a fit is used, return $F(\phi)$.
+
+\paragraph{Short local degrees.}
+Let $q\le C_1\log(1/\eta)$, for a large fixed $C_1$ specified below.
+Take $p=q$, $m=\fl{k/4}$ and $v=\Tr\rho^m$.
+Write $\xi=\sqrt k\, t\le c_0 C_1\eta\log(1/\eta)$.
+Increasing the constant in the hypothesis on $k$, assume $m\ge2$
+and $2^{2-m}\le t$, since $t\ge c_0\eta/k$.
+For each of two independent batches use $N=\ceil{1/(k t^2)}$ rounds,
+with one $m$-cycle in each. In the first batch use the pointer in
+every slot of that cycle and record the sign $\sigma$ and
+$\sigma m^{-1}\sum_i w(a_i)$. Let $\widehat v_Y,Y$ be their sample
+means. In the other batch use the gap measurement in every slot
+and take $\widehat v_Z,Z$ analogously.
+
+By~\eqref{eq:law}, at $\theta$ the residuals in~\eqref{eq:objective}
+before division have means bounded in norm by $2e_m$.
+For the second moment the same sign multiplies both terms of a
+difference, as in
+\[
+             \sigma\left(\frac1m\sum_i w(a_i)-C(\theta)\right).
+\]
+Squaring removes it. Thus we may use the independent ordinary slot
+law with probabilities $\Tr(\rho p_a(\rho))$.
+The ordinary pointer mean differs from $C(\theta)$ by at most $2s$,
+and the ordinary gap mean differs from $g(\theta)$ by at most $2s$.
+The one-round residual second moments are consequently bounded by
+\begin{equation}\label{eq:varfit}
+               4/m+4s^2,\qquad (2g(\theta)+4s)/m+4s^2 .
+\end{equation}
+In particular the squared mean from the rest of the spectrum is
+retained in both estimates.
+
+Write $b=b(\theta)$, so $s\le b^2$ and $g(\theta)\le2b^2$.
+By Markov's inequality on squared deviations and a union bound,
+with probability at least $4/5$ the two estimates of $v$ have errors
+at most $C\xi$ and $L(\theta)\le C E$ with
+\[
+                E=t+\frac{\xi s+e_m}{b+t}\le C'\xi .
+\]
+Here $1/\sqrt{mN}=O(t)$. If $\min(\widehat v_Y,\widehat v_Z)\le T\xi$
+for a sufficiently large constant $T$, return zero. Its error is
+at most $((T+C)\xi)^4+e_k$, because $\lambda^k\le v^4$. This is at
+most $\eta$ for small $c_0$, since $\eta^3\log^4(1/\eta)$ is bounded.
+
+Otherwise $v\ge (T-C)\xi$, both estimates are within a factor of two of
+$v$, and $E/v$ is small enough by choice of $T$.
+Restrict the fit to $\cos^m\alpha\le2\min(\widehat v_Y,\widehat v_Z)$.
+The true angle is included. Throughout the segment between
+$\theta$ and the result $\phi$, $\cos^m\alpha\le4v$. Hence
+\[
+ |F(\phi)-F(\theta)|\le C\Lambda v^2|\phi-\theta|
+          \le C(\Lambda/q)v E\le C' c_0\eta .
+\]
+Indeed $v\sqrt k\,s/(b+t)\le C$ by~\eqref{eq:tail}, $s\le b^2$,
+$m\asymp k$ and $\lambda^m\le\ee^{-ms}$. Also $e_m/(b+t)\le t$.
+Choose $c_0$ small enough to allow for the residual $e_k$.
+
+\paragraph{Longer local degrees.}
+Let $q>C_1\log(1/\eta)$ and take $p=\fl{q/2}\ge q/3$.
+Use the local filter
+\[
+ P(w)=w^2\,\PP\{\mathrm{Bin}(q-2,(1+w)/2)\ge0.85(q-2)\}.
+\]
+It is a probability of degree $\le q$. On $[0.9,1]$ it is at least
+$w^2/2$ and on $[0,1/2]$ it is at most $a\eta w^2$ by Hoeffding,
+for a sufficiently small fixed $a>0$ and then large $C_1$.
+Multiply all outcome probabilities of the pointer or gap measurement
+by $P$, adding the rejection outcome $1-P$. This fits the degree cap.
+
+Use two batches, each with $\ceil{1/t^2}$ independent singletons.
+The estimated masses are the observed acceptance frequencies.
+For $Y,Z$ average the respective scores, setting rejected scores
+to zero. Now $v=\Tr(\rho P(\rho))$, with contribution away from
+$\lambda$ at most $a\eta s^3$. The residual for one slot is the
+difference of its score from the value at $\theta$ on acceptance,
+zero on rejection. The means are bounded by $2a\eta s^3$. The
+second moments are $O(1)$ and $O(b^2)$ since the gap second moment
+is $2g(\theta)$ on the leading label before filtering and the other
+labels have total probability $s\le b^2$. Thus with probability
+at least $4/5$ both estimates of $v$ have errors $O(t)$ and
+$L(\theta)\le C E$ for $E=t+a\eta s^3/(b+t)$.
+
+If the smaller estimated mass is at most $1/4$, return zero. For
+small $c_0$ this implies $\lambda<0.9$ and $|z_R|\le\lambda^{k-1}\le\eta$.
+Otherwise the unrestricted fit works with $v$ bounded below and gives
+\[
+                 |\phi-\theta|\le C(t+a\eta s^{5/2})/p .
+\]
+If $t$ dominates the second term use~\eqref{eq:Fprime} directly.
+If the second term dominates choose $a$ small enough to ensure
+$|\phi-\theta|\le\theta/2$. Then $\cos^{k/2}\alpha\le\exp(-c k s)$
+on the intervening segment by $1-\cos(\theta/2)\ge s/4$.
+The error in $F$ is at most
+$C a\eta(\Lambda/p)s^{5/2}\exp(-c k s)\le C' a\eta$, since
+$\Lambda/p\le3k$. This proves the bound at constant confidence.
+The order of constant choices is $A_0$, then $a$, $C_1$, $T$,
+$c_0$, and finally the constant in the condition on $k$.
+
+In both cases repeat independently and take the median of
+$O(\log(1/\delta))$ scalar answers. The first case has $kt^2\le1$
+by choice of $c_0$. In the second case singleton slots from separate
+repetitions can share a round. Thus the total is
+$O(1+\log(1/\delta)/(k x^2))$ rounds.
+
+\subsection{High resolution in one slot}
+Suppose $x>A_0$. We can afford a pointer with angular resolution
+$\Delta=c_2\eta/\Lambda$ and exponentially small tail.
+Take $p=\ceil{4\pi/\Delta}$ and $l=\fl{q/p}\ge c_3 x$, with $c_2$
+small and then $A_0$ large. At input angle $\alpha$ use a uniform
+grid of $2q+1$ angles $\phi$ with probabilities proportional to
+\[
+ U(\alpha-\phi)^l+U(\alpha+\phi)^l,\qquad
+ U(t)=\left|\frac1p\sum_{j=0}^{p-1}\ee^{\ii jt}\right|^2 .
+\]
+These are even trigonometric polynomials of degree at most $q$ in
+$\alpha$ and the normalization is independent of $\alpha$ by
+orthogonality. Set $\psi=\arccos|\cos\phi|$. Conditional on a label
+of eigenangle $\alpha\in[0,\pi/2]$, the probability
+$|\psi-\alpha|>\Delta$ is at most $C\exp(-cl)$. Indeed outside
+circular distance $\Delta$ from zero, $U\le1/16$, and its grid
+average is $1/p$. The average of $U^l$ equals its integral average
+and is at least $(4/\pi^2)^l/(\pi p)$ by restricting to $|t|\le1/p$.
+A bad outcome misses both arcs, giving the estimate.
+
+Return $F(\psi)$ from each independent singleton. If
+$\lambda^k\le\eta/8$, any eigenvalue label gives an answer within
+$\eta$ on success, by~\eqref{eq:Fprime} and~\eqref{eq:tail}.
+Otherwise $1-\lambda\le\log(8/\eta)/k$. The ordinary slot law
+selects the leading label except with at most this probability.
+In either case the slot failure probability is
+$P_{\rm bad}\le C(\exp(-c x)+\exp(-G))$. We can ensure this is
+small enough by our choices of $A_0$ and of the constant in the
+condition on $k$. A median over $kN$ slots fails with probability
+at most $(4P_{\rm bad})^{kN/2}$ by counting subsets. This proves the
+upper bound of~\eqref{eq:roundlaw} in the remaining regime.
+
+\subsection{Three limits on statistical information}
+\begin{proof}[Lower bound of Theorem~\ref{thm:rounds}]
+For diagonal states an auxiliary classical simulator draws independent
+eigenvalue labels with probabilities the eigenvalues themselves.
+Each local outcome uses its probability list evaluated at its label.
+A cycle has positive sign when all its labels agree and otherwise
+a fresh fair sign. To verify the simulator fix a path. Averaging over
+the labels gives the independent product law without the sign, and
+the contribution from constant labels gives the second term
+in~\eqref{eq:law}. This proves equality of the observed laws even
+along an adaptive path. The labels need not describe the actual
+conditioned state of a quantum experiment. We can allow the labels
+in the enlarged classical transcript for the lower bounds.
+
+\emph{A pair of states.} Put $\lambda=\cos\alpha$, $\mu=1-\lambda$
+and consider the spectrum $(\lambda,\mu)$.
+When $D\ge\sqrt k$, take $R=T_D^2$ and compare
+\[
+         \alpha_0=\pi/(4D),\qquad \alpha_1=\alpha_0+10\eta/D
+                                           \le\pi/(3D).
+\]
+Here
+\[
+          z(\alpha)=\lambda^k\cos^2(D\alpha)+\mu^k T_D(\mu)^2 .
+\]
+Throughout this interval $\lambda^k\ge1-\pi^2 k/(18D^2)\ge0.45$
+and $\sin(2D\alpha)\ge\sqrt3/2$. The derivative of the first
+term is at most $-0.38D$. The absolute derivative of the second is
+at most
+\[
+ k\sin\alpha\,\mu^{k-1}
+      +\mu^k D\sin\alpha/\sqrt{1-\mu^2}
+ \le D\left(\pi\mu/3+\frac{\mu^2}{2\sqrt{1-\mu^2}}\right)<0.15D,
+\]
+since $\alpha\le\pi/6$ and $\mu\le1-\sqrt3/2$.
+Thus $z'(\alpha)\le-0.23D$.
+
+When $D<\sqrt k$ take $R(w)=w^{2D}$, $K_0=k+2D$,
+$\alpha_0=1/(2\sqrt{K_0})$ and
+$\alpha_1=\alpha_0+12\eta/\sqrt{K_0}$. The target
+$\lambda^{K_0}+\mu^{K_0}$ has derivative
+$-K_0\sin\alpha\,(\lambda^{K_0-1}-\mu^{K_0-1})\le-\sqrt{K_0}/4$.
+Indeed $\alpha\le3/(4\sqrt{K_0})$, $\mu\le9/(32K_0)$ and
+$\sin\alpha\ge0.9\alpha$.
+
+In both cases the alternative at $\alpha_1$ differs from every target
+in an initial interval by more than $2\eta$. Use the interval from
+$\alpha_0$ to $\alpha_0+\eta/D$ in the first case and to
+$\alpha_0+\eta/\sqrt{K_0}$ in the second. Thus an accurate estimator
+gives a test that accepts the alternative with probability at least
+$1-\delta$ there at $\alpha_1$ and at most $\delta$ throughout
+the initial interval.
+
+For $x\le1/24$ compare just the two endpoints $\alpha_0,\alpha_1$.
+The vector of square roots of the label probabilities has squared
+speed $(1+\lambda)/(4\lambda)$. For each probability list the
+unit vector from~\eqref{eq:ell1} has speed at most $q$ in the
+eigenangle by projecting onto real unit directions and using
+Bernstein. Taking the norms of successive pairs of coordinates
+to form the square-root probability vector is a contraction.
+The eigenangles $\alpha,\arccos\mu$ have derivatives of magnitude
+at most one here.
+Thus the affinity $\sum_i\sqrt{p_i p_i'}$ of each conditional label
+or outcome draw at a common prefix is at least
+$1-q^2(\alpha_1-\alpha_0)^2\ge1-144 x^2$.
+The sign given the labels and any internal randomness add no loss.
+Multiplying these lower bounds by induction gives transcript
+affinity at least $(1-144 x^2)^{2kN}$ in $N$ rounds.
+Cauchy--Schwarz on the two decision regions bounds the affinity by
+$2\sqrt\delta$. This gives $N\ge c\log(1/\delta)/(k x^2)$.
+
+\emph{An interval of states.} The test probability is a polynomial
+in $\lambda$ of degree $\le n_0=Nk(2q+1)$ by the label simulation.
+Each slot contributes a label probability and an outcome probability.
+Averaging over any external randomization preserves this finite
+degree bound, for instance by interpolating at $n_0+1$ points.
+Use $\lambda=(1+\cos t)/2$ to get a trigonometric polynomial
+bounded by one on the whole real circle. On $0\le\alpha\le\pi/6$,
+$t=2\arcsin(\sqrt2\sin(\alpha/2))$ has derivative bounded above
+and below by positive constants. The test probability is therefore
+at most $\delta$ on an interval of length at least $c\eta/\Lambda$,
+and at least $1-\delta$ at a point within $C\eta/\Lambda$ of every
+point of that interval.
+
+Interpolate in $t$ from $l+1$ equally spaced nodes on this interval,
+where $l=\fl{4\ee C n_0\eta/\Lambda}$, using one point if $l=0$.
+The sum of absolute Lagrange weights is at most $C_4^l$ by bounding
+it for $l\ge1$ by $(Cl/c)^l 2^l/l!$. The remainder by iterated
+trigonometric Bernstein and ordinary real interpolation is at most
+\[
+             \frac{(C n_0\eta/\Lambda)^{l+1}}{(l+1)!}\le1/4 .
+\]
+It follows that $\log(1/\delta)\le C' n_0\eta/\Lambda$.
+Thus $N\ge c\log(1/\delta)/(k x)$, also covering the quadratic
+bound up to constants when $x\ge1/24$.
+
+\emph{A common eigenvalue.} Finally take
+$s=\log(1/\eta)/(8k)$ and the two spectra
+$(1-s,s,0)$ and $(1/2,s,1/2-s)$.
+For $R(w)=(1+w^{2D})/2$ the first target is at least
+$(1-s)^k/2\ge\eta^{1/4}/2$. The second is at most $2^{1-k}$.
+The gap exceeds $2\eta$ for the stated choice of constants.
+If all $kN$ labels, padded if necessary, are the common index,
+the conditional simulator laws agree exactly for the two inputs.
+Their overlap is at least $s^{kN}$, forcing $2\delta\ge s^{kN}$.
+Thus $N\ge c\log(1/\delta)/(k G)$. At least one round is necessary.
+
+Combining proves~\eqref{eq:roundlaw}. At fixed $\eta,\delta$ it is
+of order $1+D^2/(kq^2)$. The remaining bounded values of $k$ at
+fixed accuracy and confidence are covered by~\eqref{eq:full} for
+the upper bound and by one necessary round for the lower, using
+$R(w)=w^{2D}$ on a pure and a maximally mixed qubit.
+\end{proof}
+
+In $N$ rounds the constructions use at most $kN$ preparations
+and $2qkN$ walk calls. There is no matching assertion about gates
+or total runtime. The confidence term in~\eqref{eq:roundlaw}
+reflects three limitations. Local measurements resolve nearby
+eigenangles only gradually, polynomial tests cannot have arbitrary
+selectivity at a fixed degree, and even perfectly resolved labels
+can miss the leading eigenvalue.

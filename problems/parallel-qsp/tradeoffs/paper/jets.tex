@@ -1,0 +1,453 @@
+\subsection{Intermediate precision and Taylor coefficients}\label{sec:jets}
+
+We give a finite optimization that determines the statistical cost
+up to $\exp(o(k))$ throughout the precision range. It uses the
+usual quotient norm for a Taylor polynomial at zero, sometimes
+called a jet. Both the location and the width of the transition
+matter. Rounding the number of coefficients can change a statistical
+bound unless we control the cost of adding more coefficients.
+
+Set $n=(M+1)k$. For a regular $L$ let $\nu_{k,L}$ be the absolute
+weight norm at grade $k$ from the preceding upper proof. Use complex
+scores and coefficients. On real polynomials this is equivalently
+the cost with real parts of phased products as generators. For
+$k\le m\le n$ put
+\begin{align*}
+ \nu_{k,L,m}(F)&=\min\{\nu_{k,L}(P):\ \deg P\le n,\quad
+                      P\equiv F\bmod x^{m+1}\},\\
+ J_{k,L}(m)&=\max_{\substack{R\in\RR[x],\,\deg R\le 2D\\\norm R\le1}}
+                      \nu_{k,L,m}(x^kR),\\
+ J_k(m)&=\max\{1,\ \sup_{L\ \mathrm{regular\ in}\ \mathcal L} J_{k,L}(m)\}.
+\end{align*}
+The dependence on $D,q$ is understood. In finite dimension the
+norm balls are compact. Indeed in one slot the image of the
+score ball for a list is an ellipsoid. The support in any real
+direction on the complex space has square linear in the matrix
+\begin{equation}\label{eq:localgram}
+    G_{\mathbf p}=\sum_i\frac{v(p_i)v(p_i)^*}{Lp_i},
+     \qquad v(p)=\text{coefficient vector of }xp(x).
+\end{equation}
+As in~\eqref{eq:design}, its maximum is attained with at most $M+1$
+outcomes. Thus the convex hull of those smaller lists suffices for
+the one-slot ball and, by multilinearity, for the product norm.
+Carath\'eodory's theorem bounds the number of terms needed in a
+convex combination. All monomials through degree $n$ have norm
+at most one, since the local scores for $x^j$, $1\le j\le M+1$,
+can use the probabilities $(1\pm x^{j-1})/2$ and scores $\pm1$.
+Consequently $J_k(m)\le\exp(O_q(k))$ by the Chebyshev expansion.
+
+\begin{thm}\label{thm:jets}
+Fix $q$. Uniformly for $1\le D\le kq$, $0<\delta\le1/16$,
+$0<\eta\le1/48$, put
+\[
+ m=\min\{n,\max\{k,\fl{\log(1/\eta)/\log k}\}\}.
+\]
+Then the normalized round count in Theorem~\ref{thm:information} satisfies
+\[
+                   \log C_k(\eta,\delta)=2\log J_k(m)+o(k).
+\]
+Changing $m$ by $o(k)$ within $[k,n]$ leaves this formula valid.
+So does restricting $L$ in $J_k$ to at most $k$ positive
+eigenvalues and remaining mass at zero.
+\end{thm}
+
+With this restriction the optimization at each $k$ uses finitely
+many real variables. The list lengths, number of product terms and
+number of eigenvalues all have finite bounds. This is an exponential
+comparison, with no efficient computation claim. To prove convergence of $J_k(\fl{pk})^{1/k}$ at
+intermediate $p$ we will use a separate argument in
+Section~\ref{sec:barrier}.
+
+\paragraph{Stability in the number of coefficients.}
+We first work with $L$ in a compact set of regular functionals, so
+all one-slot norms are uniformly equivalent to the coefficient norm.
+We claim that for integers $h\ge1$ with $h=o(k)$, $k\le m\le n-h$,
+\begin{equation}\label{eq:jetstable}
+     J_{k,L}(m+h)\le \exp(o(k))\max\{1,J_{k,L}(m)\}.
+\end{equation}
+If $m-k=o(k)$, take the Taylor truncation itself. Each coefficient
+through order $o(k)$ of $R$ is at most $\exp(o(k))$ by Cauchy's
+estimate at a small fixed radius, then letting the radius decrease
+to zero. Otherwise pass to a subsequence with $m-k$ bounded below
+by a positive multiple of $k$.
+
+The dual of the quotient consists of complex-linear functionals
+$\ell$ of norm at most one on the original space vanishing on
+$x^j$, $m+h<j\le n$, for the larger cutoff. Put
+\[
+        E=x\partial_x,\qquad U=x(n-E).
+\]
+Both have operator norm $O(k)$ on grade $k$. They act on products
+by summing their one-slot actions, using $M+1$ in place of $n$ in
+one slot. In particular $U$ kills $x^n$ and raises every lower
+monomial by one degree.
+
+Here is a polynomial identity to separate the top $h$ retained
+coefficients from the others. Use the variable $t$ and write
+\[
+ A(t)=\prod_{i=0}^{h-1}\left(t-\frac{k+i}k\right)
+        \prod_{i=1}^h\left(\frac{n+i}k-t\right),\qquad
+ B(t)=\prod_{i=1}^h\left(\frac{m+i}k-t\right).
+\]
+There are polynomials $V,W$ of degrees at most $3h$ and coefficient
+sums $\exp(o(k))$ in absolute value with $VA+WB=1$.
+Indeed interpolate $1/A$ at the $h$ zeros of $B$. At those points
+the product of the first $h$ factors of $A$ is at least $h!/k^h$
+for large $k$ and so is the second product. For $h\ge2$ the
+Lagrange denominators in absolute value are at least
+$(h-1)!/(2k)^{h-1}$. All nodes are bounded, giving the required
+bound for $V$ since $h\log(k/h)=o(k)$. Dividing $1-VA$ by $B$
+costs at most $\exp(O_q(h))$ in coefficient norm. For example,
+reverse the polynomials and use the first $3h+1$ coefficients of
+the product of $h$ geometric series with bounded ratios.
+
+Apply this identity at $E/k$ to $x^k R$. The functional
+$\ell W(E/k)B(E/k)$ vanishes on degrees above $m$ and has norm
+at most $\exp(o(k))$. For the other term use
+\[
+        A(E/k)(x^k R)= (U/k)^h \big(x^k R^{(h)}/k^h\big).
+\]
+Thus $\ell V(E/k)(U/k)^h$ also has the requisite vanishing and
+norm bound. The degree of $R^{(h)}$ is at most $2D$ and
+$\|R^{(h)}\|/k^h\le(C_q k/h)^h$ by Cauchy's estimate at distance
+$(h/k)^2$ and~\eqref{eq:ellipse}. Taking suprema proves
+\eqref{eq:jetstable}.
+
+For the worst cost $J_k$, regular $L$ tending to a nonregular
+functional contribute at most $\exp(o(k))$. Indeed for any
+$\xi>0$ the argument of~\eqref{eq:pupper} at such a limit gives
+a fixed regular $L'$ whose full cost at $a=M$ is at most
+$(1+\xi)^k$ for all large $k$, and $Lp\le(1+\xi)L'p$ for all
+nearby $L$ on nonnegative polynomials. The change of norm costs
+at most $(1+\xi)^{k/2}$ by rescaling scores. Let $\xi$ decrease
+to zero. Compactness and~\eqref{eq:jetstable} now give
+\begin{equation}\label{eq:worststable}
+              \log J_k(m+h)=\log J_k(m)+o(k).
+\end{equation}
+
+The same compactness argument justifies restricting the number of
+eigenvalues. Truncate to the largest $k$ entries and put the remaining
+mass at zero. The error on each moment of positive order of $L$ is
+at most $1/(k+1)$. At a regular subsequential limit the truncated
+functionals are eventually regular. On the positive cone the two
+functionals then bound each other within factors $1+o(1)$, since
+the limit is bounded below on the compact set of nonnegative
+norm-one polynomials. Rescaling scores changes the cost by at most
+$\exp(o(k))$. At a nonregular limit the baseline one suffices as
+above. Apply this reasoning to sequences approaching the supremum.
+
+\paragraph{Estimating Taylor data and fitting the larger eigenvalues.}
+Put $w=\ceil{k/\sqrt{\log k}}$, $m_+=\min(n,m+w)$.
+For a fixed $\xi>0$ use the finite pilot cover of the preceding
+upper proof. At regular centers choose the center itself as $L'$.
+At nonregular centers use the preceding full-cost estimate.
+For each center the comparison event gives
+\[
+ Lp\le(1+\xi)L'p,\qquad
+ J_{k,L'}(m_+)\le(1+\xi)^k J_k(m_+).
+\]
+Here $L$ is the unknown true functional. The constants below can
+depend on this finite cover.
+
+After selecting a center, estimate traces for a basis of the real
+polynomials of degree $\le n$ with zero constant coefficient.
+Choose a basis of maximum absolute determinant among real parts of
+phased products with at least one active slot, using the local
+score balls of $L'$. These products span by the monomial test.
+The coordinates of any such product in this basis have modulus
+at most one by determinant replacement. For any real polynomial
+$P$ with zero constant coefficient, each coordinate is thus at most
+$\nu_{k,L'}(P)$ in modulus. Products of constants alone cancel.
+With $N_0$ fresh rounds divided equally up to rounding, estimate these
+$n$ means by the cycle statistics. Their second moments are at most
+$(1+\xi)^k$. By a union bound and Chebyshev's inequality the
+errors are all at most
+\[
+                  C n(1+\xi)^{k/2}/\sqrt{N_0}
+\]
+with conditional probability at least $19/20$ when the pilot
+choice is good and $N_0\ge2n$.
+
+Fit any spectrum passing these mean tests as in
+Section~\ref{sec:precision}. On the compactified space evaluate
+each $f$ with $f(0)=0$ by
+\[
+        \Tr_\lambda f=f'(0)+\sum_i\big(f(\lambda_i)-\lambda_i f'(0)\big).
+\]
+This is continuous by the uniform tail bound for powers of order
+at least two, and assigns trace one to $x$ even at missing mass.
+For two passing spectra take the
+$r$ distinct eigenvalues $t_i\ge u=\log^3 k/k$ of their union.
+In particular $r\le2/u$. Write
+\[
+      W(x)=\prod_{i=1}^r(x-t_i),\qquad R=E_0+WQ_0,
+                         \qquad\deg E_0<r .
+\]
+For $r=0$ use $E_0=0$. The coefficients of $E_0$ and the uniform
+norm of $Q_0$ are bounded by $\exp(o(k))$, by successive removal
+of factors after subtracting the value at the node. Each step
+costs at most $(2D)^2$ by Markov, and each partial product in the
+Newton interpolant has absolute coefficient sum at most $\ee^2$.
+In particular $x^r Q_0$ has degree at most $2D$ and norm at most
+$\exp(o(k))$.
+
+Choose a cheapest $P$ at grade $k$ agreeing with $x^{k+r}Q_0$
+through order $m_+$. It is divisible by $x^r$ and can be taken
+real by conjugation. Now use
+\[
+                         F=x^k E_0+W P/x^r .
+\]
+It agrees with $x^kR$ at the nodes and through order $m_+-r$ at
+zero, and agrees identically if $m_+=n$. The first summand costs
+at most $\exp(o(k))$ by its monomial expansion. On grade $k$,
+$P\mapsto(P(x)-P(0))/x$ has norm $O(k)$ by telescoping a product.
+All one-slot atoms have value of modulus at most one at zero and
+the one-slot difference quotient has bounded norm. Thus the second
+summand costs at most
+$\exp(o(k))(1+\xi)^k J_k(m_+)$, using at most $r$ such operations.
+
+When $m_+<n$ the remaining difference below $u$ contributes at
+most $\exp(O(k))u^{m_+-r}=o(\eta)$ per spectrum. Indeed
+the one-slot coefficient norms are bounded at each fixed center,
+and $w\log k$ dominates $k\log\log k$. There is no tail error
+at $m_+=n$. By summing the basis coordinates of $F$, the
+difference of the two desired traces is therefore at most
+\[
+   \frac{\exp(o(k))(1+\xi)^{3k/2}J_k(m_+)}{\sqrt{N_0}}+o(\eta).
+\]
+Use independent median amplification and let $\xi$ decrease to zero.
+The constraint $N_0\ge2n$ costs at most a polynomial factor.
+Equation~\eqref{eq:worststable} proves the upper half of
+Theorem~\ref{thm:jets}.
+
+\paragraph{Information in adaptive local outcomes.}
+We need a bound for a general dual functional, for which evaluation
+at a single point is no longer sufficient. The following argument
+uses fixed local dimension and symmetry of multiplication.
+
+\begin{lem}\label{lem:adaptivejet}
+Fix a regular $L$. Suppose $1\le b\le k$ slots are used, each with
+a local probability list chosen using previous outcomes. Write
+$p_i$ for the polynomial of the observed outcome in slot $i$ and
+$m_i=L_0p_i$ for its conditional probability, where $L_0\to L$
+as $k\to\infty$. If $\ell$ is a complex-linear functional of dual
+norm at most one for $\nu_{k,L}$, then
+\[
+        \EE\left|\frac{\ell(x^b\prod_{i=1}^b p_i)}{\prod_{i=1}^b m_i}
+             \right|^2\le\exp(o(k)).
+\]
+The estimate is uniform in the strategy, $b$ and $\ell$. Other
+information can arrive between these slots if it does not change
+the conditional probability rule for the next slot.
+\end{lem}
+
+\begin{proof}
+Use the coefficient space of dimension $d=M+1$ for polynomials
+of degrees one through $M+1$ with no constant term. The complex
+score ball of a list maps onto $G_{\mathbf p}^{1/2}$ of the
+unit ball by elementary linear algebra, with $G_{\mathbf p}$
+as in~\eqref{eq:localgram} restricted to this space.
+A mixture of lists, labeling also the selected list in the
+outcome, gives the corresponding convex combination of their
+matrices. Some list has positive definite matrix by mixing the
+monomial tests.
+
+Fix $\xi>0$. Each conditional second moment of the vector
+$v(p_i)/m_i$ is bounded in positive semidefinite order by
+$(1+\xi)G_j$ for a member of a fixed finite collection
+$G_1,\ldots,G_B$ of list matrices at $L$, for large $k$.
+Indeed all list matrices are bounded by regularity and
+$\sum_i\norm{p_i}\le 2M+1$ by nonnegativity of the cosine
+polynomials. Take a finite net among them and mix each representative
+with a small fixed fraction of the positive definite list.
+The latter gives a positive multiple of the identity absorbing
+the net error. Take the fraction small enough that the factor
+required so far is less than $\sqrt{1+\xi}$, and then use
+$L_0p\ge Lp/\sqrt{1+\xi}$ on nonnegative polynomials.
+
+Define the symmetric complex multilinear form
+$T(f_1,\ldots,f_b)=\ell(\prod_i f_i)$, padding by unused slots.
+Its absolute value is at most one on products of local score
+balls. At every slot assign a dominating matrix before observing
+the outcome. Fix total counts $r_1,\ldots,r_B$ for the assigned
+matrices, $\sum r_j=b$. The expected squared value of $T$ on the
+random vectors, times the indicator of those totals, is at most
+\begin{equation}\label{eq:tensorsum}
+     (1+\xi)^b \left\|T\circ
+            \bigotimes_{j=1}^B(G_j^{1/2})^{\otimes r_j}\right\|_2^2,
+\end{equation}
+where the squared norm sums the squared moduli on ordered basis
+vectors. To prove this, condition at the first slot. If the label
+chosen has zero remaining count the contribution vanishes.
+Otherwise apply the induction bound for the remaining counts to
+$T$ with the first argument fixed. Averaging its squared entries
+uses just the second-moment matrix bound in the first argument.
+Symmetry gives the same right side whatever label was chosen.
+This proves~\eqref{eq:tensorsum} by induction including arbitrary
+intervening randomization.
+
+The transformed tensor is symmetric within each group. Test it on
+one independent uniform complex unit vector repeated throughout
+each group. Its squared modulus has mean equal to the squared norm
+in~\eqref{eq:tensorsum} divided by
+$\prod_j\binom{r_j+d-1}{d-1}$. Indeed for a unit vector $v$ uniform
+on the complex sphere, distinct monomials of degree $r$ are orthogonal
+by coordinate phases, and
+$\EE|v^\alpha|^2=\alpha!(d-1)!/(r+d-1)!$ by integrating independent
+standard complex Gaussians in polar coordinates. Expanding gives
+the stated factor. Every test is at most one in modulus.
+Both this product of binomials and the number of count vectors
+are polynomial in $k$ for fixed $\xi$. Sum~\eqref{eq:tensorsum}
+and then let $\xi$ decrease to zero.
+\end{proof}
+
+\paragraph{Realizing the dual on small eigenvalues.}
+The affinity bound of Section~\ref{sec:rounds} gives $C_k\ge c_q'>0$
+for large $k$ without a lower cutoff on $\eta$. Thus it suffices
+to prove the matching exponential lower estimate along any
+subsequence with $\log J_k(m)/k$ bounded away from zero. The
+Taylor truncation bound implies $m-k\ge c k$ there. Put
+\[
+                      m_-=m-2w,\qquad l=m-w .
+\]
+Pass to a further subsequence on which near maximizing functionals
+$L_k$ for $J_k(m_-)$ converge, say with $J_{k,L_k}(m_-)\ge
+J_k(m_-)/2$. The limit must be regular by~\eqref{eq:worststable}
+and its proof.
+
+Fix a sufficiently small $\xi>0$. Approximate the limit by a
+fixed functional $L$ given by a finite spectrum of total mass
+$1-d$, $d>0$, with the remaining mass $d$ at zero. Include at
+least $M+2$ distinct fixed eigenvalues in $(0,1)$ by adding small
+eigenvalues and reducing others slightly. For all large $k$,
+$L_k p\le(1+\xi)Lp$ for nonnegative $p$ of degree $\le M$.
+By rescaling scores this implies
+\[
+   J_{k,L}(m_-)\ \ge\ (1+\xi)^{-k/2} J_{k,L_k}(m_-).
+\]
+
+There is a functional $\ell$ of dual norm at most one on grade
+$k$ at $L$, real on real polynomials and vanishing on degrees
+above $m_-$, and a target $R\in\mathcal R_D$ such that
+\[
+       T_*=\ell(x^kR)\ \ge\ J_{k,L}(m_-)/(C k) .
+\]
+Indeed take a norming functional on the quotient, rotate its
+phase and average with its conjugate. The maximizer in the
+definition of $J_{k,L}$ has Chebyshev coefficients bounded by
+two. Every $T_i$ through degree $2D$ is a combination of a bounded
+number of globally nonnegative squares of norm at most one with
+bounded coefficients. Use $T_{2j}=2T_j^2-1$ and
+$T_{2j+1}=2T_jT_{j+1}-T_1$, polarizing the product, including
+$T_1=T_0 T_1$. Nonzero squares of lower degree after normalization
+are limits of allowed targets by adding a small multiple of $x^{2D}$
+and normalizing again. Select a term and adjust the sign of the
+functional.
+
+Replace the mass at zero by $l$ eigenvalues
+$y_i=2di/(l(l+1))$, $1\le i\le l$. Keeping their first power sum
+fixed, vary the next ones by
+\[
+        s_j(t)=s_j(0)+t\,\ell(x^j), \qquad 2\le j\le l .
+\]
+This is possible with differentiable distinct positive eigenvalues
+for $|t|\le l^{-l}\exp(-C_d l)$. Indeed the coefficients of the
+monic polynomial in descending order are the Taylor coefficients
+through order $l$ of
+$\exp(-\sum_{j=1}^l s_j(t)z^j/j)$ by Newton's identities.
+Since $|\ell(x^j)|\le1$, this series changes on $|z|=1/2$ by
+$O(|t|)$, so the monic polynomial changes on $[0,1]$ by at most
+$|t|\exp(O(l))$. At both ends of the interval of radius
+$d/(2l(l+1))$ about $y_i$ the initial magnitude is at least
+\[
+   (d/(2l(l+1)))^l(i-1)!(l-i)!\ge l^{-l}\exp(-C'_d l).
+\]
+All signs persist with $C_d$ sufficiently large. The intervals
+are disjoint and positive, so the roots remain simple and have
+the prescribed power sums. The resulting local functionals $L_t$
+converge to $L$ uniformly along these paths.
+
+The unused $w$ moments between $m_-$ and $l$ suppress leakage
+into higher moments. Indeed $a_j=s'_j(t)/j$ is a linear
+combination of $y_i(t)^{j-1}$, so for $j>l$ it satisfies
+the recurrence given by the monic polynomial. The absolute
+coefficient at lag $i$ is at most $1/i!$ by the trace bound.
+Among $a_1,\ldots,a_l$ only indices at most $m_-$ can contribute,
+so their contribution at any later step is at most
+$\sum_{i>w}1/i!\le\exp(-w\log w+O(w))$. The newly generated
+terms can amplify this by at most $\exp(O(n))$ through step $n$.
+Consequently, on polynomials $P$ of degree at most $n$ without
+constant or linear terms, the derivative of the trace equals
+\begin{equation}\label{eq:jetderiv}
+              \ell(P)+O\big(\|P\|_1\exp(-c w\log w)\big).
+\end{equation}
+Here $\|\cdot\|_1$ is the sum of absolute coefficients, and
+$w\log w$ dominates $k$.
+
+\paragraph{Testing under adaptive decisions.}
+We use Fisher information in the elementary sense of expected
+squared log derivative of a path probability. Conditional log
+derivatives have conditional mean zero and thus add in second
+moment. Fix a common history before the round. A local list has
+probabilities $m_i=L_t p_i\ge c\norm{p_i}$ and $|m_i'|\le C m_i$,
+by the fixed distinct eigenvalues, fixed degree and prescribed
+derivatives. Zero polynomials can be removed. Each local draw
+thus has bounded information. For a group of $b\ge2$ slots let
+$p_i$ now denote the observed local probability polynomials. Write
+\[
+     U=\prod_{i=1}^b m_i,\qquad
+     V=\Tr\left(\rho^b\prod_{i=1}^b p_i(\rho)\right),\qquad h=V/U .
+\]
+The sign probabilities are $(1\pm h)/2$ by~\eqref{eq:law}. The
+local draws have their ordinary marginals up to the sign reveal,
+including with interleaved choices based on completed groups.
+Uniformly $0\le h\le 1-c'$ with $c'>0$. Indeed this is the
+probability of identical eigenvalue labels in the group conditional
+on the local outcomes in the diagonal simulator. The posterior
+probability of any one label in the first slot is bounded away
+from one. Even after its deletion at least $M+1$ distinct fixed
+positive points remain, so their weighted sum on a nonnegative
+polynomial of norm one has positive minimum. Singleton signs
+are deterministic.
+
+By~\eqref{eq:jetderiv} the conditional information in the sign
+is bounded by
+\[
+ \frac{(h')^2}{1-h^2}
+      \le C\left(b^2+\left|\frac{\ell(x^b\prod_i p_i)}{U}\right|^2\right).
+\]
+Indeed $|U'/U|\le C b$ and the coefficient sum after division by
+$U$ is at most $\exp(O(k))$ by regularity and fixed degree.
+Lemma~\ref{lem:adaptivejet} bounds the expected contribution by
+$\exp(o(k))$. Hence the entire round has information at most
+$\exp(o(k))$ uniformly in all strategies and histories. One may
+condition on any random seed, whose own derivative is zero.
+
+Compare $t=0$ with $t_1=3\eta/T_*$. The latter lies on the path
+because $\eta\le k^{-m}$ and $m-l=w$, with $w\log k$ dominating
+$k$. By~\eqref{eq:jetderiv} the two desired traces differ by
+$3\eta(1+o(1))$. The vector of square roots of probabilities
+has squared speed one quarter of the information. Integrating
+and taking half the squared distance bounds the loss of affinity
+per round by $e_k=t_1^2\exp(o(k))=o(1)$. This applies conditionally
+at each common history. Thus $(1-e_k)^N\le2\sqrt\delta$ as in
+Section~\ref{sec:rounds}. It follows that
+\[
+       \log C_k\ge2\log J_k(m_-)-k\log(1+\xi)-o(k).
+\]
+Let $\xi$ decrease to zero and apply~\eqref{eq:worststable}.
+This proves Theorem~\ref{thm:jets}.
+
+\paragraph{Recovery of the full statistical rate.}
+At $m=n$, evaluation at any $z\notin I$ for a fixed regular $L$
+gives
+\[
+       J_k(n)\ge |z|^k|T_D(z)|^2/\Phi_L(z)^k .
+\]
+If $2D/k\to a>0$, the $k$th root on the right tends to
+$|z|r(z)^a/\Phi_L(z)$. The baseline one suffices when $a=0$.
+Taking suprema and using Theorem~\ref{thm:jets}, including
+\eqref{eq:worststable}, gives the lower bound in
+Theorem~\ref{thm:information} whenever $m=n-o(k)$.
+Together with the full-cost upper bound this gives the limit
+also for the supremum over precisions.

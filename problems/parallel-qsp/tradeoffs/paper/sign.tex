@@ -1,0 +1,103 @@
+\subsection{A regime where the sign alone is optimal}
+
+The fixed-$k$ hypothesis of Theorem~\ref{thm:fullsign} is important.
+If the number of threads is large enough, even ignoring the joint
+bit and using just the marginal cycle signs can be optimal up to a
+constant factor. Here the worst case is over all targets.
+
+\begin{thm}\label{thm:signonly}
+Suppose $k\ge C\log(q/\eta)$, with a sufficiently large universal
+constant and with $\eta,\delta$ in the ranges of this section.
+For $1\le D\le kq$, the sign alone suffices in
+\[
+            O\left((1+D^2/k)\eta^{-2}\log(1/\delta)\right)
+\]
+rounds. This is also a lower bound up to a constant even with the
+joint success bit of adaptively chosen exact factorizations if
+$4^{\ceil{D/q}}\ge D^2/k$. In particular the minimax round cost
+of the second readout at $D=kq$ is
+$\Theta(kq^2\eta^{-2}\log(1/\delta))$ under the stated hypothesis
+on $k$.
+\end{thm}
+
+\begin{proof}
+Write $p=\Tr\rho^k$ and let $\lambda$ be the largest eigenvalue.
+Put $F(p)=pR(p^{1/k})$. Bernstein's inequality on the interval
+gives, for $0<p<1$,
+\[
+         |F'(p)|\le1+\frac{2D}{k\sqrt{1-p^{2/k}}}
+              \le1+\frac{2D}{\sqrt{k(1-p)}} .
+\]
+Thus $F$ has Lipschitz constant $C'(1+D/\sqrt k)$ as a function
+of $\sqrt{1-p}$. As $0\le p-\lambda^k\le 2^{1-k}$,
+\[
+   |z_R-F(p)|\le2^{1-k}+C'(1+D/\sqrt k)2^{(1-k)/2}
+                    \le\eta/2 .
+\]
+Estimate $(1-p)/2$ by the empirical frequency of negative signs,
+clipping to $[0,1/2]$. Its square root has mean squared error
+at most $1/N$ with $N$ samples. For positive true frequency $u$,
+bound the squared error after taking square roots by the original
+squared error divided by $u$. At zero there is no error. Apply
+Markov's inequality and use independent medians.
+
+For the lower bound use the same two-state comparisons in
+Section~\ref{sec:rounds}. The states are $(\lambda,1-\lambda)$
+with $\lambda=\cos\alpha$, $\alpha\asymp1/\Lambda$,
+$\Lambda=\max(D,\sqrt{k})$. Their angles differ by at most
+$12\eta/\Lambda$ and their targets differ by more than $2\eta$.
+Reveal the labels of the diagonal simulator as extra data for
+analysis. This can only decrease affinity. The vector of square
+roots of the probabilities of all label tuples has speed $O(\sqrt k)$
+in $\alpha$, by independence and the unit length of each vector.
+The sign conditional on a tuple includes no additional information.
+The tuple of all top labels has probability at least $1-C k/\Lambda^2$
+by a union bound.
+
+For $D\ge\sqrt k$ use $R=T_D^2$. On the top tuple the probability
+of joint success is $\cos^2(D\alpha)/A$. Every factorization
+satisfies $A\ge4^{\ceil{D/q}-1}$ by the leading coefficient
+argument of~\eqref{eq:chebleading}, applied to the nonconstant
+factors. The square-root probability vector of this binary bit
+has speed at most $D/\sqrt A$, by differentiation, using
+$1-\cos^2(D\alpha)/A\ge\sin^2(D\alpha)$. This is $O(\sqrt k)$
+under the hypothesis. For $D<\sqrt k$ take $R=x^{2D}$.
+The top probability is $\cos^{2D}\alpha$ since all roots are zero.
+This bit is obtained by requiring $D$ coins of probability
+$\cos^2\alpha$ all to succeed, so its square-root speed is at
+most $\sqrt D$.
+
+On every other tuple we may bound the speed by $C D$. Indeed,
+the square-root probabilities of a single factor of degree $d$
+have speed at most $d$ with respect to its input angle, by the
+unit-vector argument for~\eqref{eq:ell1}. Both eigenangles have
+speed at most one in $\alpha$ here. Combining the slots and
+retaining only their joint bit cannot increase the distance.
+The total probability of these other tuples is $O(k/\Lambda^2)$.
+Thus the vector of square roots of all joint probabilities has
+squared speed $O(k)$, using the product rule and summing the
+conditional squared speeds weighted by the tuple probabilities.
+These speed arguments also hold at zeros by piecewise smoothness
+and continuity.
+
+The loss of affinity per round is at most $C'' k\eta^2/\Lambda^2$,
+uniformly at every common history. To use this estimate for the
+whole error range, note that affinity is also bounded below by an
+absolute positive constant. Both hypotheses give the top tuple
+probability bounded away from zero. Conditional on it, in the
+first case the failure probability is at least $1/2$, and in the
+second the joint success probability is bounded away from zero.
+The same transcript test as in Theorem~\ref{thm:erased} now gives
+the required lower bound. At saturation the side condition follows
+from $k\ge C\log(q/\eta)$ for a sufficiently large constant.
+\end{proof}
+
+For example with $D=kq$ and $k\ge C\log(q/\eta)$, discarding
+the sign on failure costs $(2q)^{\Theta(k)}$ in the worst case
+after extracting the accuracy and confidence factors. Here use
+Theorem~\ref{thm:erased} and the sufficient fourth-power budget
+with Theorem~\ref{thm:one}. Retaining the sign reduces this to
+order $kq^2$. Section~\ref{sec:rounds} allows different local lists
+and keeps their individual outcomes. Its order is $k$, a gain in
+scaling when $q$ grows. These comparisons fix the number of copies available in a
+round, and do not include classical compilation time.

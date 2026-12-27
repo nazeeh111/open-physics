@@ -1,0 +1,125 @@
+# What does parallelism cost?
+
+Imagine replacing one degree-12 amplitude by four degree-3 amplitudes. The four small circuits can run at once. The squared magnitude of each amplitude must fit between zero and one. If the four circuits peak at different inputs, they can succeed together very rarely.
+
+Three numbers answer different questions.
+
+* The **degree cap** $q$ limits the work on the busiest of the $k$ parallel slots.
+* The **amplitude cost** $K$ is the product of the separate peak magnitudes before rescaling. For a normalized target it is at least one.
+* The **multiplier** $A=K^2$ tells us how much to multiply the joint success probability by to recover the target value at the same input. For a target with maximum one, the largest joint success probability is $1/A$.
+
+The direct product can be expensive even after the best allocation of work. A different way of using the measurement outcomes can change that conclusion.
+
+This guide is for choosing a design and reading its certificate. The [short proof](PROOF.md) answers the order question. The [paper](paper/tradeoffs.pdf) gives the sharper bounds and their proofs. The [software guide](software/README.md) gives commands for general inputs.
+
+## A calculation you can check by hand
+
+Take $B=6^{1/5}$, $a=(B-1)/(B+1)$ and $P(x)=(1+x)^2(x-a)^{10}$. The response is $R(x)=P(x)^2/P(1)^2$. Its maximum on $[-1,1]$ is one. There are two copies of the root $-1$ and ten of $a$ to allocate among the amplitudes.
+
+In a group containing only $a$, the amplitude grows by a factor $B$ per root when we move from $1$ to $-1$. At most two groups can receive a copy of $-1$. With four groups of degree three, those two groups can take at most four copies of $a$. That leaves at least six unprotected copies. Giving each special group two ordinary roots attains the bound, since $(1+x)(x-a)^2$ peaks in absolute value at $1$. The other two groups each take three copies of $a$.
+
+| Available slots | Maximum amplitude degree | Degrees actually used | Minimum amplitude cost $K$ | Multiplier $A=K^2$ |
+| ---: | ---: | --- | ---: | ---: |
+| 2 | 6 | 6, 6 | 1 | 1 |
+| 4 | 3 | 3, 3, 3, 3 | $6^{6/5}$ | $6^{12/5}\approx73.7$ |
+| 4 | 5 | 5, 5, 1, 1 | $6^{2/5}$ | $6^{4/5}\approx4.19$ |
+| 12 | 1 | Twelve ones | 36 | 1,296 |
+
+You can verify the stated peaks with one derivative. Put $t=(1+x)/2$ and $z=|(1+B)t-B|$. A factor containing one copy of $-1$ and five copies of $a$ has magnitude $tz^5$ relative to its value at $x=1$. Where $(1+B)t\ge B$ it is at most one. On the other part the maximum occurs at $t=B/(6(1+B))$ and equals $B(5/6)^5/(1+B)<1$. The same peak bound holds with fewer copies of $a$, since $z^j\le\max(1,z^5)$ for $0\le j\le5$. Squaring the five-copy bound verifies the normalization of $P$.
+
+This is [page 2 of the paper](paper/tradeoffs.pdf#page=2). The same target can be cheap, expensive, or cheap again depending on the local degree cap. The table concerns a fixed scalar response. For a quantity such as $\operatorname{Tr}(\rho^k R(\rho))$, changing $k$ can also change the question.
+
+## What is proved for all inputs?
+
+Let $k\ge2$ and $q\ge1$ be integers. Take a polynomial $R$ of degree $2D$ that is nonnegative for every real input and has maximum one on $[-1,1]$. Choose $k$ complex polynomials $F_j$ of degree at most $q$. Their squared magnitudes must multiply to $R$ for every real input. The total number of linear factors to allocate is $D$. Each conjugate pair of nonreal zeros supplies one, and each double real zero supplies one. Count repetitions.
+
+Why does a choice of roots suffice? A root $u+iv$ contributes $(x-u)^2+v^2$ to the squared magnitude. The same is true of $u-iv$. Matching zeros and the overall scale therefore reduces the problem to grouping the roots. For each grouping, take the largest $|F_j(x)|$ over the whole interval separately for every slot and multiply the results.
+
+At full capacity $D=kq$, let $W(k,q)$ be the largest possible cost after choosing the best factors for each input, with “largest” interpreted as a supremum. The answer to the order question is **yes**.
+
+$$
+(2q)^{\lfloor k^2/4\rfloor/k}\le W(k,q)
+\le \big[q(\log(4q))^C\big]^{k-1}.
+$$
+
+Here $C$ is independent of both parameters. The notation $\lfloor t\rfloor$ means rounding $t$ down to an integer, and $\log$ is the natural logarithm. In words, the two bounds put the logarithm of $W$ between two constant multiples of $k\log(2q)$. This is the meaning of $(2q)^{\Theta(k)}$. For fixed $k$ the growth is at most polynomial in $q$. For fixed $q$ it is exponential in $k$. The starting note and the [earlier work](PRIOR.md) already contain the order result. A contribution here is the bound with a uniform power of the logarithm, even when both $k$ and $q$ grow. The exact power of $q$ remains open. For example, at two slots there is a square-root lower bound and an upper bound of $q$ times a power of its logarithm.
+
+| If the design allows… | What happens in the worst case |
+| --- | --- |
+| Enough degree for one slot to do all the work | $K=1$ for exact normalized targets. |
+| Spare capacity with $q<D\le kq$ | The exact log cost has order $(D/q)\log(2q)$. |
+| Fixed small uniform additive error at full capacity | The worst cost grows exponentially in $k$ with no growing base in $q$. |
+| Fixed small relative error at full capacity | The original order persists. Relative accuracy at a real zero forces the same order of vanishing. |
+| Mixing products of interval probabilities with signed weights | The worst total absolute weight has order $4^k$ at full capacity. |
+| Scoring all observed outcomes | The worst score bound has order $2^k$ in the paper's model at full capacity. |
+
+The [formal proof](bridge/README.md) covers the balanced order with explicit, weaker upper bounds. The [verification record](AUDIT.md) distinguishes formal proofs, paper arguments, numerical searches and exact finite certificates.
+
+## Where does the signal go at degree eight?
+
+With two slots of degree two, a degree-eight response has four root objects. There are only three ways to group them into pairs. Taking the cheapest grouping for each input, then the worst input, gives exactly $W(2,2)=6.639239662064\ldots$. The extremizer has three copies of one root and one of another. All three groupings cost the same. The [17-page paper](quadratic/two.pdf) shows why no real or complex list can do worse. [Figure 1](quadratic/two.pdf#page=2) shows where the signal goes.
+
+At a maximum of that normalized response, the two scaled circuits succeed together only about **2.27%** of the time. A small uniform adjustment can help. Adding a constant works well for this exact maximizer, but can make a nearby target more expensive. The [small factorizer](quadratic/README.md) tries both directions from the proof as well as the constant lift, always keeping the exact assignment available.
+
+## How should I read a measurement estimate?
+
+A shot is one independent run. If each run returns a number between $-A$ and $A$ with the desired mean, a standard sufficient count for statistical error $e$ and failure probability $\delta$ is
+
+$$
+N=\left\lceil 2 A^2\log(2/\delta)/e^2 \right\rceil .
+$$
+
+This count makes the probability of missing the mean by more than $e$ at most $\delta$. At the same accuracy and confidence, the unrounded count scales as $A^2=K^4$. The degree-eight example above has $A\approx44.08$, so the sufficient count is about 1,943 times the range-one count. Add approximation and gate errors separately. At the input where $R=1$, the rescaled scalar joint-success indicator has variance $A-1$. The count above uses only the range and can be conservative. The [planner](planning/budgets.csv) illustrates this on a fixed input.
+
+### What if the experiment records less information?
+
+Consider estimating the trace $\operatorname{Tr}(\rho^k R(\rho))$, a weighted sum of the values of $R$ on the eigenvalues of a density matrix $\rho$. Each round of a direct experiment uses the exact factors, one slot per copy. A cyclic test also produces a sign, either $+1$ or $-1$.
+
+Return to the **degree-24 response in the opening calculation**. It belongs to the family of normalized squares of $(1+x)^r(x-a)^{D-r}$, where $t=D/r$, $B=t^{1/(t-1)}$ and $a=(B-1)/(B+1)$. Here $k\le D\le kq$, $1\le r\le k$ and $t\ge2$. The opening case has $D=12$ and $r=2$. The separate degree-eight maximizer has both zeros strictly inside the interval and falls outside this family.
+
+Suppose we keep only the bit telling us whether all slots succeeded, and the sign only when they did. For this family, [Theorem 22.1](paper/tradeoffs.pdf#page=129) gives matching upper and lower bounds up to universal factors. The number of rounds needed in the worst case over states has order
+
+$$
+\frac{A_*}{e^2}\log(1/\delta),
+$$
+
+where $A_*$ is the smallest possible multiplier on that input. It equals $B^{2\max(0,D-rq)}$. Here $0<e\le1/48$ and $0<\delta\le1/16$. Even changing the exact split in response to earlier data cannot beat that order with this restricted record. This example shows why squaring $A_*$ for a range guarantee can be conservative.
+
+If we keep the sign on failures too, there is a different way to estimate the trace when $k$ is large. For $D=kq$ and $k\ge C\log(q/e)$, [Theorem 22.3](paper/tradeoffs.pdf#page=131) gives order $kq^2 e^{-2}\log(1/\delta)$ in the worst case over targets and states. The constant $C$ must be sufficiently large. This comparison holds with the same restrictions on the experiment.
+
+[Section 23](paper/tradeoffs.pdf#page=133) allows individual local outcomes and cyclic tests on disjoint groups. Each round can use up to $k$ fresh copies and each local measurement has probabilities of degree at most $2q$. For fixed $0<e\le 1/48$ and $0<\delta\le1/16$, the optimal worst-case number of rounds in that model has order $1+(D/q)^2/k$. This statement does not bound arbitrary coherent algorithms. None of the numerical examples is a hardware measurement.
+
+## A case where three extra slots help
+
+For one degree-240 approximation to $\exp(-x^2/16)$, the cap is three throughout. The polynomial stays fixed. All bounds refer to the continuous interval.
+
+| Slots | Every assignment costs at least | Verified assignment costs at most |
+| ---: | ---: | ---: |
+| 40 | 1.380696 | 1.380697 |
+| 41 | 1.201571 | 1.201692 |
+| 42 | 1.061755 | 1.063272 |
+| 43 | 0.999999 | 1.000381 |
+
+So **43 is the least width with multiplier at most 1.01**. A smaller width could always be padded with constant slots. The [data](counts/width/study.csv) contain seven more width thresholds. For the best scalar Gaussian polynomial at large even degree, the extra fraction at the transition is about 6.63%. Integer effects and finite-degree errors matter.
+
+If the filter itself may change, the story changes too. Write $2H$ for the approximate minimum scalar degree at a given small error $\eta$. For a Gaussian the lowest possible multiplier is $1-\eta$, by testing the origin. To attain that value with squared moduli of quadratic amplitudes, the least width grows as $H^{3-(4/\pi)\arctan\sqrt2}$ up to constant factors. Requiring each local probability to be even raises the power from about 1.784 to 2. With cubic amplitudes the least width has order $H$. These are large-degree results for fixed Gaussian parameter. The existence proofs alone do not give a fast optimizer.
+
+## Run two examples
+
+Use Python 3.12 in this directory. The commands below require only the standard library.
+
+~~~sh
+case_dir=results/edge-2-4
+python3 -BSO software/check.py "$case_dir/input.json" "$case_dir/exact.json"
+out=$(mktemp -d)
+python3 -BSO software/flat_combine.py solve "$out/filter.json" --slots 8 --tau 1 --error 1e-27
+python3 -BSO software/flat_combine.py verify "$out/filter.json" --slots 8 --tau 1 --error 1e-27
+~~~
+
+The first command checks a degree-16 target and proves its chosen assignment optimal. The program prints a narrow interval around the multiplier. Its exact value is $A=(3/2)^8=25.62890625$. Here is a way to check that value.
+
+The input equals the square of $(1+x)((5x-1)/4)^7/2$. To verify the identity one can evaluate the [supplied coefficients](results/edge-2-4/input.json) and this square at the 17 distinct points $j/8$ for integers $-8\le j\le8$. The unsquared polynomial has maximum magnitude one at $1$. Its only interior critical point apart from its repeated zero is $-17/20$, where its magnitude is $(3/40)(21/16)^7<1$. Every allocation to two groups of four places the root $-1$ with three copies of $1/5$. Replacing the seventh power by a third in that formula gives this group's amplitude, again of norm one. Its other interior critical point is $-7/10$, where the magnitude is $(3/20)(9/8)^3<1$. The remaining four identical factors have product norm $(3/2)^4$. Square this to obtain $A$.
+
+The next two commands build and independently check a Gaussian filter. Eight cubic amplitudes attain $1-10^{-27}$. Eight quadratic amplitudes cannot meet that tolerance at any multiplier. The verifier checks a certificate for the requested target, so changing the input requires a fresh check.
+
+For other inputs start with the [factorizer](software/README.md). Look for a rigorous lower bound or an exhaustive proof before calling any proposed assignment optimal. The [full replay](REPRODUCE.md) also checks negative tests and printed tables.

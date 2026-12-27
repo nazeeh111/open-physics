@@ -1,0 +1,151 @@
+\section{From scalar responses to quantum measurements}\label{sec:quantum}
+
+\subsection{Oracle and order of operations}
+Assume an isometric signal subspace, with isometry $J_0$, and a
+controlled unitary walk $W$ such that
+\[
+ J_0^\dagger W^j J_0=T_{|j|}(H)\qquad(j\in\mathbb Z)
+\]
+for the Hermitian contraction $H$ of interest. This is the walk
+compression used in qubitization \cite{LC}. We take $H=\rho$ unless
+otherwise specified. Counts of walk calls assume unit cost controlled
+access. The cost of producing a density-matrix block encoding depends
+on the input model.
+
+Every list of polynomial probabilities of degree at most $M=2q$
+can be implemented with at most $M$ such calls. On the circle take
+Fej\'er--Riesz factors $p_a(\cos\theta)=|c_a(\ee^{\ii\theta})|^2$
+and form a column $c(z)=\sum_{j=0}^d c_j z^j$, $d\le M$. Its
+squared norm on the unit circle is one. When $d>0$ the highest
+Fourier coefficient in this identity yields $c_d^\dagger c_0=0$.
+Let $P$ project onto $c_d$. Multiplying by $I-P+z^{-1}P$ removes
+the leading coefficient without introducing a negative power.
+Iterate, taking the actual degree at each stage. Reverse the steps
+from the resulting constant unit vector, implementing $I-P+zP$
+using a basis change and a controlled walk. This is the column
+version of polynomial loop factorization \cite{Haah,MW}.
+The outcome effect, compressed to the signal subspace, is $p_a(H)$
+since its Fourier polynomial is even. This argument concerns
+probabilities. A particular parity-restricted QSP amplitude
+construction can have additional conditions. For $p=T_q^2$ one
+can also use the degree-$q$ Chebyshev block directly.
+
+For the pointer~\eqref{eq:pointer} there is a short alternative.
+Prepare $L$ basis states with uniform amplitude on the first $2q$
+of them. Apply $W^j$ controlled by index $j$ there and use the
+inverse discrete Fourier transform of length $L$. At eigenphase
+$\theta$ this gives probabilities $K_{2q}(\theta-\phi_a)/L$.
+Randomly reflect the reported index with probability one half to
+get~\eqref{eq:pointer}. Conditional powers can be implemented in
+$2q-1$ calls by controlling on the inequalities $j\ge1,\ldots,2q-1$.
+
+For a group of $b$ slots prepare $\rho^{\otimes b}$ and a control
+in $|+\rangle$. Coherently apply the cyclic permutation $V_b$ of
+the \emph{inputs} on control one. Then apply the local measurements
+and measure $X$ on the control. Denote its sign by $\sigma$.
+For any fixed path of local outcomes, write $E_i=p_{ia_i}(H)$.
+If $H$ commutes with $\rho$, the joint probability of the path
+and sign $s$ is
+\begin{equation}\label{eq:law}
+ \frac12\left(\prod_i\Tr(\rho E_i)+s\,\Tr\left(\rho^b\prod_i E_i\right)\right).
+\end{equation}
+Indeed the two diagonal control blocks agree by permutation invariance,
+and the off-diagonal trace contracts indices around the cycle
+\cite{Quek}. The path effect is the tensor product even if the lists
+along it were chosen using previous local outcomes. The local
+instruments need not preserve the system after measurement.
+For such adaptation the list choices here ignore the control sign.
+
+Thus multiplying a score in~\eqref{eq:score} by $\sigma$ gives the
+mean $\Tr(\rho^k S(H))$. Ignoring the sign gives independent ordinary
+slot outcomes for fixed lists, of probabilities $\Tr(\rho E_i)$.
+They need not have the same law as a scalar experiment evaluated
+at one common $x$. This distinction matters for the second moment.
+A product of normalized success effects in~\eqref{eq:product} uses
+score $K^2$ on joint success and zero elsewhere. For a raw target
+of norm $U$, the analogous range is $UK^2$ with $K$ computed after
+normalization. A signed mixture uses range $B$ by sampling according
+to absolute weights.
+
+\subsection{Two second-moment bounds}
+In both statements the measurement lists, finite seed distribution
+and scores are fixed independently of the unknown state and the sign.
+They must satisfy scalar calibration $\norm{S-T_D^2}\le\eps<1/2$.
+Set $D=kq$.
+
+\begin{prop}[Identical coins with $H=\rho$]\label{prop:variance}
+For $k$ copies of the same $T_q^2$ coin in a $k$-cycle, there is a
+two-level state at which the squared payoff has expectation at least
+$(1-2\eps)^2 4^{k-2}$. Exact calibration is possible with second
+moment $O(4^k)$ at every state.
+\end{prop}
+\begin{proof}
+Average the scores over strings of the same count and over any
+randomization, giving $a_i$ at count $i$. With $p=T_q(x)^2$,
+scalar calibration approximates $(1+T_k(2p-1))/2$ by the binomial
+expectation of $a_i$ for all $0\le p\le1$. Comparing the top power
+in $y=2p-1$ by alternation shows
+\[
+ \left|2^{-k}\sum_i\binom ki(-1)^{k-i}a_i\right|
+                  \ge (1-2\eps)2^{k-2}.
+\]
+There is a state $\rho=\operatorname{diag}(\lambda,1-\lambda)$
+with $\Tr(\rho T_q(\rho)^2)=1/2$. The marginal is one at
+$\lambda=1$. For $q=1$ use $\lambda=1/2$ at the other end, and
+for $q\ge2$ use $\lambda=\cos(\pi/(2q))$, where the marginal is
+at most $1-\lambda<1/2$. Apply continuity.
+By~\eqref{eq:law} the marginal count law is now $\mathrm{Bin}(k,1/2)$.
+Cauchy--Schwarz and Jensen give the asserted bound.
+The exact table $(1+b_{i,k})/2$ of~\eqref{eq:bern} proves the upper.
+\end{proof}
+
+\begin{prop}[Arbitrary local lists with a shifted signal]\label{prop:shifted}
+Suppose the signal is $H=2\rho-I$ with the corresponding walk.
+For arbitrary degree-$\le2q$ local probability lists, including
+adaptive choices, some two-level state has second moment at least
+$(1-2\eps)^2 2^{k-4}$. The same bound holds at some scalar input
+for the classical probability tree without the control.
+\end{prop}
+\begin{proof}
+Put $c(p)=[T_M]p$. At each node $\sum_p |c(p)|\le1$ by applying
+the top coefficient bound to a signed sum of the probabilities.
+Thus the mass $\EE_{\rm seed}\sum_{\rm paths}\prod_i|c(p_i)|$
+is at most one by induction. The top Chebyshev coefficient of $S$ is
+$2^{1-k}\EE_{\rm seed}\sum_{\rm paths} b\prod_i c(p_i)$, where $b$
+is the leaf score. By alternation its modulus is at least $1/2-\eps$.
+Cauchy--Schwarz therefore gives
+\[
+       \EE_{\rm seed}\sum_{\rm paths} b^2\prod_i|c(p_i)|
+                  \ge(1-2\eps)^2 4^{k-2}.
+\]
+Consider $\rho=\operatorname{diag}((1+x)/2,(1-x)/2)$ and let
+$Y_p(x)=((1+x)p(x)+(1-x)p(-x))/2$. Write $G$ for geometric mean
+with respect to $x=\cos\theta$, $\theta$ uniform.
+We claim $G(Y_p)\ge|c(p)|/2$. Factor
+$p(\cos\theta)=|Q(z)|^2$ with $z=\ee^{\ii\theta}$,
+$Q=\sum_{j=0}^M a_j z^j$. Thus $|c(p)|=2|a_0 a_M|$.
+Let $E,O$ be the even and odd parts of $F=(1+z)Q/2$. Then
+\[
+                   Y_p=|F(z)|^2+|F(-z)|^2=2(|E|^2+|O|^2).
+\]
+The constant coefficient of $E$ is $a_0/2$ and, since $M$ is even,
+the coefficient of $z^{M+1}$ in $O$ is $a_M/2$. The geometric
+mean is superadditive on nonnegative functions by concavity of
+the logarithm after normalizing the two means to one.
+Apply Jensen's formula to $E$ and the reversal of $O$ to obtain
+$G(Y_p)\ge(|a_0|^2+|a_M|^2)/2\ge|c(p)|/2$. Zero terms follow
+directly. For the scalar experiment take $Y_p=p$ and use the
+constant or last coefficient of $Q$.
+
+By~\eqref{eq:law}, averaging the second moment over $x$ now gives
+the result, since the arithmetic mean of $\prod_iY_{p_i}$ is at least
+its geometric mean $\prod_iG(Y_{p_i})$.
+\end{proof}
+
+In each case subtract at most $(1+\eps)^2$ for a variance bound.
+For the average of $N$ independent identical shots the mean squared
+error is the squared bias plus this variance divided by $N$, with
+the actual variance used for equality. These statements do not
+bound the complexity of nonlinear processing of several batches.
+Proposition~\ref{prop:shifted} assumes access to the shifted signal,
+and does not supply the same general-list bound for $H=\rho$.
