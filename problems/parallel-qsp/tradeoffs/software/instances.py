@@ -74,3 +74,4 @@ def cases():
                  Q(t**(4*q+1), factorial(4*q+1)))
     add_case("power", 4, 3, [0]*24+[1], simple)
     return examples
+

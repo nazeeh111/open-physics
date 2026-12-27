@@ -231,3 +231,4 @@ def proposals(points, k, q, seed=19043, samples=40):
         return g
     out["exchange"] = min((exchange(g) for g in sorted(out.values(), key=value)[:3]), key=value)
     return {label: sorted(sorted(s) for s in gs) for label, gs in out.items()}
+

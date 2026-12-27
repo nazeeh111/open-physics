@@ -9,6 +9,7 @@ from argparse import ArgumentParser
 from gzip import GzipFile
 from hashlib import sha256
 from io import BytesIO
+import json
 import os
 from pathlib import Path
 import re
@@ -24,6 +25,22 @@ DIAGNOSTIC = re.compile(
     r"pdfTeX warning|destination with the same identifier|Rerun to get|^! ",
     re.MULTILINE,
 )
+
+
+def check_generators(files):
+    """The archived observations pin the exact bytes of the eight generators."""
+    engines = ("assign", "compare", "direct", "instances", "outcomes", "poly", "roots", "run")
+    stamp = sha256(b"".join(files[f"anc/software/{n}.py"] for n in engines)).hexdigest()
+    checked = 0
+    for path, data in files.items():
+        if (path.startswith("anc/results/") and path.endswith(".json")
+                and not path.endswith(("/input.json", ".walk.json"))):
+            if json.loads(data)["generation"]["stamp"] != stamp:
+                raise ValueError(f"Generator bytes do not match {path}")
+            checked += 1
+    if not checked:
+        raise ValueError("No grid certificates")
+    print("Checked generator versions", checked)
 
 
 def content(source):
@@ -56,6 +73,7 @@ def content(source):
         files[path] = data
     if source.name not in files or any(f.name not in files for f in HERE.glob("*.tex")):
         raise ValueError("Missing TeX source")
+    check_generators(files)
     return files
 
 

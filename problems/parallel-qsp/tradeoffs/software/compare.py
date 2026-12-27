@@ -67,3 +67,4 @@ def appendix(a, k):
     upper = max(depth[t] for t in terms)
     return {"kind": "appendix", "depth": upper, "bound": sum(map(abs, terms.values())),
             "terms": [[list(key), w] for key, w in sorted(terms.items())]}
+

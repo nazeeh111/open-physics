@@ -177,3 +177,4 @@ def unpack(proof):
         m, b = layer["multiplicity"], 1 << layer["precision"]
         for x, y, r in layer["upper"]:
             yield from [(Q(x, b), Q(y, b), Q(r, b))] * (m if y else m//2)
+

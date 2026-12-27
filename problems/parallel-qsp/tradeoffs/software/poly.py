@@ -261,3 +261,4 @@ def resource(amplitude, precision=Q(1, 100), failure=Q(1, 20)):
     require(precision > 0 and 0 < failure < 1 and amplitude >= 0, "budget parameters")
     m = (ceil(2/Q(failure))-1).bit_length()
     return ceil(2*Q(amplitude)**2*m*Q(347, 500)/precision**2)
+
