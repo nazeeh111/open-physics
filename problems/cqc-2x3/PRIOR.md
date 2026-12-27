@@ -8,6 +8,12 @@ The [current preprint](paper/cover.pdf) gives a computer-assisted proof for the 
 
 In particular, the sufficient conditions in [The complementary quantum correlations conjecture: Counterexamples and sufficient conditions, v4](https://arxiv.org/pdf/2608.14806v4) and [One-sided classicality rules out a qubit–qutrit CQC violation](https://github.com/mxym/math/blob/cd190998fad4e271664234baaafa040c02666a30/research/cqc-five-dimensional-threshold-qubit-qutrit-discord/THREE.md) leave out general states with two biased binary readouts. The dated entries below describe the scope at each earlier stage.
 
+## Catalogue review, 26 December 2026
+
+[Open Quantum Problems, PN5](https://openquantumproblems.com/np/PN5) lists the positive solution as a claim by Nazeeh Abdul-Hadi. Its [issue 215](https://github.com/jpbruneton/open_quantum_problems/issues/215) identifies [the 24 December preprint and archived verifier](https://github.com/nazeeh111/open-physics/tree/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3). The catalogue reports a successful replay of that verifier and separate floating-point tests at 5,164 points across the rectangles. It describes which arguments were followed by hand and which estimates received numerical checks. Its assessment of the accompanying Lean proofs was based on reading the earlier sources. The [current coverage and replay instructions](lean/Cover.md) describe subsequent formal work.
+
+The catalogue review used AI assistance under maintainer supervision. External peer review is outstanding.
+
 ## What the cited results establish
 
 - Schneeloch, Broadbent and Howell posed the [mutual information inequality](https://arxiv.org/abs/1404.6496v4). The von Neumann mutual information refers to the state before measurement. Each classical mutual information uses its own joint measurement distribution.

@@ -43,6 +43,8 @@ The [verification guide](checks/cover/README.md) describes the computer-assisted
 
 The [all-rank implication](lean/Tiles.md) combines the [information estimates](lean/Information.md), [two trial orders](lean/Trials.md) and [coefficient reductions](lean/Comparisons.md). Its two remaining inputs are the [77 fixed rectangle comparisons](lean/RectCatalog.md) and the [scalar hypotheses on the rectangles](lean/CQC/AssembleCertificate.lean). Lean verifies the [recorded geometry and weights](lean/RecordedProof.md). The [affine](lean/Corner.md) and [nonlinear](lean/Fifth.md) moment tests and the [auxiliary costs](lean/Costs.md) have finite reductions. The [contact estimates](lean/Contact.md) and [interval methods](lean/Grid.md) address the remaining uniform checks. External peer review remains outstanding.
 
+[Open Quantum Problems, PN5](https://openquantumproblems.com/np/PN5) lists the result as a claimed positive solution. Its [catalogue review](PRIOR.md#catalogue-review-26-december-2026) reports a full replay of the archived verifier and a separate numerical comparison. The review concerned the 24 December version.
+
 ## Earlier papers and certificates
 
 The earlier papers give stronger bounds on some subsets and explore other choices of data. Their statements, source archives and checks remain available. The uniform excess bound of $1/300$ bit in the [bias paper](paper/biases.pdf) is superseded by Theorem 1.1 above. The [limitation in that paper](checks/biases/README.md) illustrates why a proof must use more than the two conditional laws and their common mean. Some incompatible laws would give a negative lower estimate even after optimization.
