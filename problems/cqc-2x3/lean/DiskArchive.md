@@ -35,7 +35,8 @@ Of the tail directions, 275 use the sharper table below. The
 remaining five and both orders on the unrestricted records use
 the basic table. The first unrestricted rectangle has separate
 [kernel proofs of both directions](certificates/CQC/DiskUProved.lean).
-Those proofs use their own subdivisions. The [paper](../paper/cover.pdf)
+Those proofs use their own subdivisions. The [second example](#a-pair-checked-directly-from-the-archive)
+takes both strings directly from the archive. The [paper](../paper/cover.pdf)
 has a separate verification on the entire cover.
 
 ## Contact tables
@@ -129,6 +130,42 @@ in Lean. Use `--family U --only U01_0001` for both directions on
 one unrestricted record. Omitting `--only` runs the entire selected
 family, which can take substantially longer. The default is `T`.
 Use `--mode generate` to reproduce inputs without executing a disk test.
+
+## A pair checked directly from the archive
+
+For record `U01_0011`, let $x$ and $z$ be the smaller and larger
+absolute qubit means. The [support theorem](certificates/CQC/DiskPairU01_0011.lean)
+proves the disk inequalities wherever
+
+$$
+0<x\le 1/25,\qquad 3/8\le z\le 2/5.
+$$
+
+The calculation uses the exact
+[forward](certificates/CQC/DiskPairU01_0011Front.lean) and
+[reverse](certificates/CQC/DiskPairU01_0011Back.lean) strings from
+the compressed archive. They have 16 and 17 leaves. Lean checks
+the parser and each leaf by kernel reduction. It also checks the
+two rows that determine the spectral pivots. Together these give
+`diskU01_0011 : rU01_0011.Throughout Entry.Supports` without a
+numerical premise. This theorem supplies the disk part of one
+trial. The [matrix part](MatrixChecks.md) is a separate condition.
+
+To replay the [five declarations](certificates/disk-u01-0011-axioms.txt),
+use the pinned Lean project and a fresh directory.
+
+~~~sh
+lake build CQC.DiskCollection
+out=$(mktemp -d)
+lake env python3 -IB certificates/disk_pair.py "$out/pair" U01_0011
+~~~
+
+The [generator](certificates/disk_pair.py) checks the three
+reproduced proof sources byte for byte before it calls Lean. It
+also checks the declaration names and compares the dependency
+report. Adding `--generate-only` skips the Lean call. Supplying
+a different U record requests a new calculation, with no prior
+claim that its kernel check has finished.
 
 Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed
 the sharper bounds, tree search, independent integer evaluator and
