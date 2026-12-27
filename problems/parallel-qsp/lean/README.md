@@ -8,7 +8,7 @@ lake build
 lake env lean -DwarningAsError=true Acceptance.lean
 ~~~
 
-The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 21 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
+The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 25 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
 
 ## Reading the statements
 
@@ -46,6 +46,17 @@ The [third paper](../paper/quantitative.pdf) adds four declarations in [Margins]
 | `traverse` | One choice of that bin works throughout a closed depth interval. Other coordinates increase at rates between one and three, and the total stays zero. |
 
 The crossing bound, available rates and room for the interval are hypotheses. These statements check the combinatorial part of Section 7. The analytic selection, endpoint estimates, growth with the number of locations and optimization theorems remain outside Lean.
+
+The [fourth paper](../paper/energy.pdf) adds four checks in [Contacts](PQSP/Contacts.lean). The first three start from local minimality for a symmetric bilinear form. They include the diagonal penalty in the form.
+
+| Declaration in `PQSP.Contacts` | Scope |
+| --- | --- |
+| `transfer` | Bound on the difference of two derivatives from testing moves of size two in both directions. |
+| `free` | Equality of derivatives when all real transfers are allowed. |
+| `flip` | The one-sided bound from flipping one base sign and sending the compensating load to a contact. |
+| `round` | Prescribed parities and total, prefix errors below two, individual errors below four, and bounded weighted sums in each class. |
+
+This part does not formalize the measure construction, the analytic maximum principle, the angular count bound, or the formulas for quartic filters.
 
 For $D \ge k$ the two uniform statements give the same order in the logarithm. For $D<k$ use $D/2\le k\log(1+D/k)\le D$ and $M=1$. The numerical exponent in the formal uniform upper bound is deliberately loose.
 

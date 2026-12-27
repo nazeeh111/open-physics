@@ -121,6 +121,10 @@ The five examples in [profiles](../profiles/) cover slack, an optimum far from p
 
 For two threads, [countcuts.py](countcuts.py) searches boxes of multiplicities. Its [reader](countcuts_check.py) independently checks the tree with integer logarithm bounds, continuous norm estimates and capacity tests. The [instructions and evidence](../countcuts/) include an interrupted run, checks against six earlier optima, and a degree-$6(10^{18}+1)$ example with an exact minimizing allocation in 11 instructions. For more than two threads use the preceding multiplicity solver.
 
+## Solve an even quartic in a Chebyshev signal
+
+For `[m,A,B,C]`, [quartic.py](quartic.py) finds exact direct factors and both optimal signed costs at degree cap $m$ for the normalized response $A T_m^4+B T_m^2+C$. The [separate checker](quartic_check.py) validates rational enclosures by squaring. The [filter guide](../quartic/) explains the symbolic factors, input restrictions, verified resume and the resource model. Run `python3 -BOu quartic_batch.py ../quartic` to replay the thirteen records. The proof uses the closed forms of Section 8 of the [fourth paper](../paper/energy.pdf). The conditional energy search of Section 5.1 is a separate complexity argument.
+
 ## Compile a direct allocation into rational gates
 
 ~~~sh

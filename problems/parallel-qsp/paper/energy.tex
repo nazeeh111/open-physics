@@ -1,0 +1,1363 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.8in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Balancing roots and certifying optimal splits in parallel quantum signal processing}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cheb}{\mathcal C}
+\newcommand{\cost}{\mathcal K}
+\newcommand{\As}{\mathcal A}
+\newcommand{\Wgt}{\mathcal W}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arsh}{\operatorname{arsinh}}
+\DeclareMathOperator{\sech}{sech}
+\raggedbottom
+
+\title[Balancing roots in parallel signal processing]{Balancing roots and certifying optimal splits in parallel quantum signal processing}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Polynomial factors, uniform norm, logarithmic energy, discrepancy, quantum signal processing}
+\begin{document}
+\begin{abstract}
+Given a polynomial on a real interval, we seek two factors of
+nearly equal degrees with small product of uniform norms. We
+introduce an energy minimization with integer signs and auxiliary
+real charges. It gives a geometric bound in terms of occupied disks,
+their separations and the local spacings of their centers.
+If every angular interval of length $g=n^{-\beta+o(1)}$ contains
+at least $cng$ of the $n$ roots with angular height at most $g$,
+the ratio to the norm of the product is at most
+$n^{1-\beta+o(1)}$. The other roots are unrestricted.
+We also solve the direct problem exactly for every globally
+nonnegative even quartic in a Chebyshev polynomial, including
+complex root configurations. For these filters we solve two
+signed word optimization problems under the same degree cap.
+Compressed arithmetic certificates work for binary orders without
+expanding the high degree polynomial.
+\end{abstract}
+\maketitle
+
+\section{The direct problem}
+All uniform norms are on $I=[-1,1]$. Let $R$ be real of degree
+$2n$, nonnegative on $\mathbb R$, with $\|R\|=1$. Define
+\[
+ K_2(R)=\min\left\{\|F\|\,\|G\|:
+ R=|F|^2|G|^2\ \text{on }\mathbb R,\quad
+ F,G\in\mathbb C[x],\quad
+ \max(\deg F,\deg G)\le\lceil n/2\rceil\right\}.
+\]
+This is the single-product optimization in two-thread parallel
+quantum signal processing \cite{M}. All circuits use the same
+scalar argument. A polynomial measurement bound using a sum of
+products \cite[Sec.~4]{M} concerns a different optimization.
+The entropy comparison announced in \cite{MSK} is numerical.
+Classical inequalities of Borwein and of Pritsker and Ruscheweyh
+\cite{B,PR} concern products of norms of prescribed factors.
+Our minimum is over assignments of the roots.
+
+Write $R=|P|^2/\|P\|^2$ with $P$ monic of degree $n$,
+choosing half of each real multiplicity and one representative
+per conjugate pair with multiplicity. Each assignment to two
+bins of sizes differing by at most one gives a candidate, of
+cost the product of the two monic bin norms divided by $\|P\|$.
+Conversely compare roots in the identity for $R$, viewing
+conjugation on the real line as conjugation of coefficients.
+Every admissible split gives such an assignment because individual
+conjugations preserve the real-axis moduli. Write $K$ for the
+cost of an assignment. Except when choosing a representative
+for interpolation we use all upper half-plane roots, including
+the real axis.
+
+For the unrestricted problem, earlier results \cite{D,E,Q}
+give
+\[
+  (3.68343057\ldots+o(1))\sqrt n\le
+       \sup_R K_2(R)\le n(\log(10n))^{C_0}.
+\]
+Determining the exponent without any hypothesis on the roots
+remains open. We prove the following result under a lower bound
+on counts. Write $z_i=\cos(\phi_i+\mathrm i u_i)$,
+$0\le\phi_i\le\pi$, $u_i\in\mathbb R$, and count each occurrence.
+\begin{theorem}\label{main}
+Suppose $g=n^{-\beta+o(1)}$ for fixed $0<\beta<1$. Assume every
+interval of length $g$ in $[0,\pi]$ contains at least $cng$
+angles $\phi_i$ with $|u_i|\le g$, for some fixed $c>0$.
+Then $K_2(R)\le n^{1-\beta+o(1)}$.
+\end{theorem}
+In particular this gives the square-root exponent as an upper
+bound at $\beta=1/2$. It allows a subset of roots to provide
+the count, with no restriction on the heights of the others.
+For example, one may put comparable multiplicities at the
+midpoints of angular cells of size $g/4$ and add an arbitrary
+list of a comparable total size. The maximum-gap theorem
+of \cite{E} gives $O((ng)^2\log^2(2ng))$ here. It requires
+only a mesh, with no multiplicity lower bound.
+When all roots are real in $I$ the estimate of \cite{E}
+for small paired gaps already gives the exponent of
+Theorem~\ref{main}. Our proof uses a different mechanism
+for arbitrary complex heights.
+
+Theorem~\ref{geometry} below is a bound for irregular
+configurations. It separates the control of the log potential
+from the error of rounding. Theorem~\ref{exactshift} and
+Theorem~\ref{prices} give exact, nonasymptotic results for
+filters of the form $A T_m^4+B T_m^2+C$ after normalization,
+where $T_m(\cos\theta)=\cos(m\theta)$. In that class we can
+compare a single product with all admitted sums without a
+search over subsets or a list of all the words.
+
+Throughout, implicit constants are uniform for fixed constants
+in the hypotheses. We use $T=\log n$ in asymptotic arguments
+and take $n$ large. Symbols for local parameters, including
+the order $m$ in the last sections, are independent of the
+subscripts on $T_m$.
+
+\section{Continuous auxiliary charges and an exchange estimate}
+
+Here is a reduction to a geometric problem about rounding logarithmic potentials.
+We use planar coordinates with all
+asymptotic assertions uniform as $T\to\infty$. Normalize distances so
+that every point and every disk under discussion is in $|z|\le 10$.
+For a signed measure $\nu$ write
+\[
+ L\nu(x)=\int\log|x-y|\,d\nu(y),\qquad
+ E(\nu,\tau)=-\int L\nu\,d\tau,\qquad
+ E(\nu)=E(\nu,\nu).
+\]
+Use a finite collection of base points $b$ with associated probability
+measures $\beta_b$ uniform on circles of radii $s_b>0$ about the points.
+Assume the $100s_b$ disks are disjoint and $\log(1/s_b)=O(T)$.
+
+Use also probability measures $\mu_i$, called contacts, supported
+in disks $D_i$ of radii $r_i>0$ about $c_i$. Suppose the concentric
+$20D_i$ are disjoint. They may meet base disks. Assume
+\[
+ \big|L\mu_i(x)-\log r_i\big|=O(\log T)\quad (x\in 10D_i),
+ \qquad \log(1/r_i)=O(T),
+\]
+\[
+ \sup_b\sum_{i:D_i\cap 4B_b\ne\varnothing}\operatorname{osc}_{4B_b} L\mu_i=o(1),
+ \tag{1}
+\]
+where $B_b$ is the closed disk of radius $s_b$ about $b$.
+The potentials are assumed continuous. There is at least one contact.
+Group the contacts arbitrarily into classes $\mathcal G$ and
+prescribe a parity for the total of each class, consistent with
+the base count and an overall sum of zero.
+
+Minimize
+\[
+  E(\nu)+\lambda\sum_i m_i^2,\qquad
+  \nu=\sum_b\sigma_b\beta_b+\sum_i m_i\mu_i,\qquad
+  \lambda=\sqrt{T}
+\]
+with $\sigma_b=\pm1$, real $m_i$, zero total and the prescribed
+class totals modulo two. A minimum exists. The admissible sets are
+closed and log energy is nonnegative on zero-total measures of this
+form. For instance convolve with a radial smooth approximation to the
+identity. For the smooth measures this follows by integration by
+parts using the $O(1/|x|)$ decay at infinity. The energies converge by
+continuity of the potentials on compact sets.
+
+The convention for $L$ makes a negative point charge the
+analogue of a pole of a rational function. In the following
+inequalities the cost of a compensated sign change is obtained
+by expanding the quadratic, including its diagonal penalty.
+Set $S=L\nu$, $S_b=\int S\,d\beta_b$ and
+$A_i=\int S\,d\mu_i-\lambda m_i$.
+Stationarity for continuous transfers implies $A_i=A_j$ within
+each class. For arbitrary $i,j$ we have
+\[
+ |A_i-A_j|\le E(\mu_i-\mu_j)+2\lambda \quad (i\ne j).
+ \tag{2}
+\]
+Indeed transfer two between the two contacts in either direction.
+Changing a base sign and compensating at a contact gives
+\[
+ -\sigma_b(S_b-A_i)\le E(\beta_b-\mu_i)+\lambda .
+ \tag{3}
+\]
+The upper bound in (3) for $S_b-A_i$ applies at poles, that is,
+negative base signs. At positive signs it yields a lower bound.
+By (1) and the formula $L\beta_b(x)=\log\max(s_b,|x-b|)$,
+\[
+ E(\beta_b-\mu_i)\le
+ \log\frac{(|b-c_i|+s_b+r_i)^2}{s_b r_i}+O(\log T).
+ \tag{4}
+\]
+The analogous estimate with $b,s_b$ replaced by $c_j,r_j$ holds
+in (2).
+
+\paragraph{From averages to extrema.}
+\begin{lemma}\label{energymax}
+Suppose (2)--(4) give, for some $a\in\mathbb R$ and
+$0\le B=O(T)$,
+\[
+ |A_i-a|\le B,\qquad -\sigma_b(S_b-a)\le B .
+\]
+Then
+\[
+       M:=\sup_{\mathbb C}|S-a|\le B+o(T),
+                     \qquad \max_i |m_i|=O(\sqrt{T}).
+ \tag{5}
+\]
+\end{lemma}
+\begin{proof}
+The base circles may meet the contacts.
+We may work on a sequence with $M\gtrsim T$, since otherwise
+the assertions follow directly from $\lambda |m_i|\le M+B$.
+On such a sequence $|m_i|=O(M/\sqrt{T})$.
+Assume for a contradiction that $M-B\gtrsim M$.
+The case without any sources is excluded since then all $A_i=0$
+and $M=|a|\le B$. If necessary replace all signs, charges and $a$ by their negatives
+so the positive maximum equals $M$. The continuous function $S-a$
+is harmonic at infinity and its positive maximum is attained on a
+negative source, meaning either a base circle with $\sigma_b=-1$
+or the support of a contact with $m_i<0$. This follows by
+subharmonicity off the negative sources on the sphere.
+If a value on a negative base circle is $M-o(M)$,
+remove the variation of the contact terms whose disks meet $4B_b$,
+which is $o(M)$
+by (1). After additionally removing the variation of the base term
+at $b$ itself, which is $O(1)$, the function on $4B_b$ is
+harmonic up to a constant, since all untouched contact potentials
+are harmonic there. Its supremum is at most $M+o(M)$.
+Harnack's inequality for the deficit below this upper bound shows
+$S_b-a=M-o(M)$. The same argument at a point of $B_b$ shows
+that every negative base disk stays a fixed fraction of $M$ below
+the maximum if $M-B\gtrsim M$.
+
+
+Choose $\eta>0$ small enough that $B\le (1-2\eta)M$
+and $S-a<(1-2\eta)M$ on all negative base disks, passing
+to a subsequence. Take a maximizing point in $D_i$, $m_i<0$.
+On $8D_i$ remove $m_i(L\mu_i-\log r_i)$, of norm $o(M)$ by (1),
+and truncate the resulting function from below at $(1-\eta)M$.
+The resulting function $V$ is subharmonic there, since the negative
+base circles are surrounded by a region where the truncation is
+constant. There are no other contacts in this disk.
+Thus $0\le W=M+o(M)-V$ is superharmonic there and is $o(M)$ at
+the maximizing point $z$. In fact
+\[
+     \int W\,d\mu_i \lesssim (1+\log T) W(z).
+\]
+To avoid a rate issue in using this estimate, note that the
+$o(M)$ used to define $W$, and also $W(z)$, can be taken
+$O(M\log T/\sqrt{T})$ by (1). For the displayed estimate use
+the Riesz decomposition in $6D_i$ \cite[Sec.~5.9]{Pa}. The positive harmonic part
+is controlled by Harnack. For a Green pole in $2D_i$ the value
+at $z$ is bounded below by a positive constant and the integral
+is $O(1+\log T)$ by (1) after rescaling. For a Green pole outside
+$2D_i$ use Harnack on the interior. For instance in units of $r_i$ a Green pole
+$|w|\le2$ has value $\log|(36-\bar w z)/(6(z-w))|
+\ge\log(34/18)$ at $|z|\le1$. It follows that $\int W\,d\mu_i=o(M)$. Since
+$|S-a|\le M$, the region on which the truncation acts has
+$\mu_i$-mass $o(1)$ and $\int(S-a)\,d\mu_i=M-o(M)$.
+But this integral is $A_i-a+\lambda m_i\le B$.
+This contradiction proves (5).
+\end{proof}
+
+\section{Rounding on a horizontal list}
+
+\begin{lemma}\label{horizontal}
+A probe is $s=x-\mathrm i h$ with $h\ge0$ and $x$ real.
+Consider a finite list of ordered centers $x_1<\dots<x_M$ in a
+bounded interval, with radii $d_j>0$ such that the corresponding
+open intervals are disjoint. Suppose the virtual probability
+measures $\mu_j$ have support within $C d_j$ of $x_j$, with $x_j=\Re\int z\,d\mu_j(z)$, and on probes
+\[
+  |L\mu_j(s)-\log\max(d_j,|s-x_j|)|\le C\log T.
+\]
+Assume the centers are separated by $100C$ times the larger
+of their radii, with $C\ge1$. Allow arbitrary real masses $m_j$,
+one specified parity per index and suppose their total is an
+integer of the required parity. Then one can choose integers
+$w_j$ of those parities with $|w_j-m_j|\le4$, preserving the total,
+with the following bound.
+
+Use the positive distance
+\[
+ d=\max\{h,\min_j (|x-x_j|+d_j)\}
+\]
+and assume the list is nonempty. For $v\ge d$ put
+\[
+ g_x(v)=\min\left(1,v^{-1}\sup_{|t-x|\le 8v}\min_j |t-x_j|\right).
+\]
+For bounded probes, the log error is bounded by
+\[
+  \left|\sum_j(w_j-m_j)L\mu_j(s)\right|
+    \le C_1\left(\log T+\sum_{d\le v\le C_2} g_x(v)\right),
+ \tag{6}
+\]
+where $v$ runs through dyadic scales, including also the first
+scale above $C_2$ if needed. Here and below take $C_2$ larger
+than twice the fixed diameter under consideration.
+
+\end{lemma}
+\begin{proof}
+Use gaps $J_j=[x_j,x_{j+1}]$ of lengths $l_j$. The prefix
+errors $e_j=\sum_{i\le j}(w_i-m_i)$ run in specified cosets of
+$2\mathbb Z$ independently, except for $e_M=e_0=0$.
+Choose $|e_j|\le2$ and, separately in each dyadic length class
+$l\le l_j<2l$, keep the running sum $\sum e_j l_j$ bounded
+by $4l$ in absolute value. Indeed either sign is possible for
+each nonzero error. Thus the step function equal to $e_j$ on
+the interior of $J_j$ has primitive of oscillation at most
+$8l$ when restricted to that class, including parts of gaps.
+
+Replace $L\mu_j(s)$ by $\log|x-\mathrm i d-x_j|$.
+For $|x-x_j|<d$ and $h<d$, either $|x-x_j|\ge d/2$
+or $d_j\ge d/2$, since $|x-x_j|+d_j\ge d$. In the former case
+the shift from $h$ to $d$ costs $O(1)$ per term, and there
+are at most a bounded number of centers with $|x-x_j|<d$ when
+$h<d$: a center strictly inside that interval has an open radius
+interval containing at least one of $x-d,x+d$ in its closure.
+In all cases the change of shift beyond $d$ is zero or has
+total signed cost $O(1)$ by bounded variation and the prefix bound.
+At most one index can have $|s-x_j|< 10C d_j$.
+At such an index the replacement costs $O(\log T)$ since
+$d\le\max(h,|x-x_j|+d_j)$. Away from this exception the error
+from displacing the measure, at distance $|s-x_j|\asymp v$, is
+\[
+ O\left(\frac{d_jh+d_j^2}{v^2}\right)
+\]
+by Taylor expansion, since the first horizontal moment vanishes. Using the disjoint intervals, the $h$ terms sum to $O(1)$
+and the other terms cost $O(g_x(v))$ in a dyadic ring above $d$,
+since
+$d_j\lesssim v g_x(v)$ for those indices.
+Here one may use $v$ with distances between $v$ and $2v$.
+Distances below the first such scale have bounded total
+squared error by disjointness for distances between $d/2$ and
+$2d$, and still smaller distances are exceptional by the definition
+of $d$. This proves the required
+bound for the replacement. To make the shift argument precise,
+exclude the one exceptional index throughout and split the
+summation by parts into the two resulting strings.
+
+For the replaced sum integrate by parts once to get the
+step function tested against the derivative of
+$\log|t-x+\mathrm i d|$. On the central interval $|t-x|\le 2d$
+the integral is bounded. For $v\le|t-x|\le2v$ this derivative
+has supremum and total variation $O(1/v)$ on each side.
+When $g_x(v)\le1/4$, every gap meeting this ring has length
+$O(v g_x(v))$. Thus the sum of the primitive bounds over the
+contributing classes is $O(v g_x(v))$ and a further integration
+by parts costs $O(g_x(v))$. For larger $g_x(v)$ the same bound
+follows directly from $|e_j|\le2$. This proves (6).
+\end{proof}
+
+\section{Realizing a charge at an occupied interval}
+
+\begin{lemma}\label{realize}
+Here the entire indexed list has at most $n$ roots, $T=\log n$ and $X$ is a bounded probe set in the closed lower
+half-plane. Distances to $X$ are at least $n^{-C_0}$ for all the
+upper half-plane roots under consideration. Use a horizontal center
+$c$, radius $r\ge n^{-C_0}$, $N\ge n^\xi$ for a fixed $\xi>0$,
+and a population of at least $c_0 N$ indexed roots in the disk
+of radius $r$ about $c$. Assume the local estimate
+\[
+        \#\{i:|z_i-s|\le u\}\le C_0 Nu/r
+           \qquad(s\in X,\quad 0<u\le c_0r).
+ \tag{7}
+\]
+Then there is an even sublist, a probability measure $\mu$ supported
+in the disk of radius $2r$ about $c$, and for every even $w$ with
+$|w|\le T^2$ an assignment on that same sublist of total $w$.
+Write $J_w(s)$ for its signed log. One can ensure
+\begin{align*}
+ \big|L\mu(v)-\log r\big|&=O(\log T)
+       &&(|v-c|\le 40r),\qquad
+       \operatorname{Lip}(L\mu)\le T^{100}/r,\\
+ |J_w(s)-wL\mu(s)|&\lesssim\log T &&(s\in X),\\
+ |J_w(s)-wL\mu(s)|&\lesssim T^{-3}r/|s-c|+r^2/|s-c|^2
+                         &&(s\in X,\ |s-c|\ge 10r).
+\end{align*}
+
+\end{lemma}
+\begin{proof}
+Work in rescaled coordinates with $r=1$, $c=0$. If
+at least $T^{90}$ points have clearance at least $T^{-12}$,
+some square of side $T^{-25}$ contains $2\lceil T^2\rceil$ of
+them. Reserve that many. Use a circle of radius $T^{-24}$ about
+one of the selected points for $\mu$. Its log potential is
+$\log\max(T^{-24},|v-z|)$, for center $z$. Every assignment
+of total $w$ works by the distances to the probes.
+
+Otherwise discard all such points. The others have imaginary
+parts at most $T^{-12}$. Partition $[-1,1]$ into intervals of
+length $a$ comparable with $T^{-10}$. Each occupied cell has
+at most $C_1 Na$ points, since a point in that cell supplies
+a probe at distance at most $2T^{-12}$. It follows that at
+least $c_1/a$ cells have population at least $c_1Na$.
+Thin these to $J\gtrsim 1/a$ cells whose centers $x_j$ are
+separated by at least $10a$, ordered by real part. The cells
+fit in disks of radius $a$ about their centers. Choose in each
+a transfer for two bins as in the tuple selection argument of \cite[Sec.~6]{Q},
+using $Na$ as population parameter. Its hypotheses hold by (7).
+Since $c_0 N\le n$ we have $\log(10Na)\le T$ for large $n$
+and hence only $O(T)$ dyadic classes.
+In the signed log this permits a load $2\theta_j$, for
+$\theta_j=0,1,-1$, with response
+\[
+ 2\theta_j\log\max(a,|s-x_j|)+
+ \begin{cases}
+    O(\log T),& |s-x_j|\le 3a,\\
+    O((|\theta_j|+T^{-3})a/|s-x_j|),& |s-x_j|>3a .
+ \end{cases}
+ \tag{8}
+\]
+For clarity, the tuple argument selects pairs of small diameter,
+using one representative per pair. The representative labels
+of total one are chosen by the signed unit construction of
+\cite{Q}, using the interval Ahlfors function of
+\cite{Po,FY}. Leaving each pair split gives total zero.
+Sending both members to the bin specified by each label
+gives total two in signed units. Reversing the labels gives
+minus two. The proof for a shell only uses (7), the containing
+disk and the clearance lower bound to select the unit and the
+tuples. The pair length $O(a)$ for the unit and total tuple
+diameter $O(aT^{-3})$ give the far estimate. The estimate for
+the zero choice close to the cell uses the same replacement
+bound as for either sign. This step uses only the tuple result
+for two bins, with fixed rescaled packing constants.
+
+Take $\mu$ to be the average of uniform circles of radii $a$
+at $x_j$. Put $\theta_j$ equal to the successive differences
+of $\lfloor j w/(2J)\rfloor$ for $1\le j\le J$. For large $T$
+the differences have the required values, the total signed
+load is $w$, and the prefix errors relative to $w/J$ are
+bounded by two. The error terms in (8) sum to $O(\log T)$
+by spacing and the harmonic sum. Summation by parts gives
+the same estimate for the discrepancy from $wL\mu$, since
+the clipped logarithm has variation $O(\log T)$ in $x_j$.
+To obtain the stronger far estimate we next reduce the first
+moment error.
+
+Set $b=T^{-4}$ and group the selected centers by cells of
+length $b$. At least $c_2/b$ of these cells contain at least
+$c_2 b/a$ centers, using the separation and the count just
+as before. The number of nonzero choices so far is $|w|/2$.
+Discarding these centers leaves at least $c_2 b/(2a)$ unused
+centers in each such cell. For any fixed $L$, in each of these
+cells there are $L$ disjoint pairs of unused centers of length
+between $c_3 b$ and $b$, with $c_3$ independent of $L$. Pair
+the first $L$ with the last $L$. The first horizontal moment of
+the coefficient errors $2\theta_j-w/J$ at the centers has
+absolute value at most four by summation by parts. Choose
+$L$ large enough that using all the new pairs with opposite
+signs and the desired orientation can change this moment by
+at least four. Use a prefix to reduce its absolute value to
+at most $2b$. This increases the uniform bound on the prefix
+errors by at most $2L$ and leaves $O(T^4)$ nonzero $\theta_j$.
+
+For $|s|\ge10$ the errors in (8) now sum to
+$O((T^4 a+T^{-3})/|s|)$. The clipped log of the centers
+has no clipping here. Subtract its constant and linear Taylor
+terms. The remainder has total variation $O(1/|s|^2)$ along
+the list, so the new moment and the bounded prefix errors
+give the stated far estimate. The size and Lipschitz estimates
+for $L\mu$ are immediate from the clipped formula. Rescaling
+adds the same $w\log r$ on both sides.
+\end{proof}
+
+\section{A bound from an arbitrary family of occupied intervals}
+
+\begin{theorem}\label{geometry}
+Let $P$ have $n$ upper half-plane roots in $|z|\le 4$, $n$ even.
+Use probes $s=x-\mathrm i h(x)$, $x\in[-1,1]$, at which every root
+distance dominates its real value and $|P(s)|\le C\norm P$.
+We assume $0\le h\le1$ and write $\Delta(z)$ for distance to
+the probe set $X$, capped at one. Require $\Delta(z_i)\ge n^{-C_0}$.
+We may include a bounded number of additional roots at $3$ and use
+the old probes, changing the constant in the norm comparison.
+There is no requirement that all the roots be close to the interval.
+
+Suppose we have a nonempty list of disks of radii $r_j$ centered at
+real $c_j\in[-2,2]$, no two centers closer than $1000$ times the
+larger radius. Each has $N_j\ge n^\xi$ roots satisfying (7) there.
+Write $T=\log n$ and assume
+$n^{-C_0}\le r_j\le 1$. Define
+\[
+ q(z)=\min\{\Delta(z),\min_j (|z-c_j|+r_j)\},
+\]
+\[
+ B=\max_i\min_{p\in\mathcal P}
+  \left\{\sum_j p_j\log\frac{(|z_i-c_j|+r_j)^2}{q(z_i)}
+     +\sum_{j,k}p_jp_k\log\frac1{D_{jk}}\right\},
+\]
+where $\mathcal P$ is the simplex of probability vectors on the list,
+$D_{jk}=|c_j-c_k|$ for distinct indices, and $D_{jj}=r_j$.
+In particular one may use a point mass at any one contact. In the next formula use $g_x(v)$ of (6) with the original centers
+$c_j$, and $d(s)=\max(h,\min_j(|x-c_j|+r_j))$. To avoid endpoint
+losses in the mesh statistic one may restrict the supremum in the
+definition of $g_x(v)$ to $t$ in the closed span of the centers
+and take zero for an empty set. Put
+\[
+          \Gamma=\sup_{s\in X}\sum_{d(s)/16\le v\le 100}g_x(v).
+\]
+Then there is a balanced split with
+\[
+                 \log K\le B+C_1\Gamma+o(T).
+ \tag{9}
+\]
+The constant $C_1$ is absolute. The error is uniform for the
+fixed input constants in these conditions.
+
+\end{theorem}
+\begin{proof}
+Reserve the charges in the realization lemma. Set $D_j$ equal
+to the disks of twice the specified radii, and use all contacts
+in one class, of even parity.
+Pair the remaining roots at distances below
+$T^{-5}\max(q(z),q(w))$ as long as possible. In such a pair the
+two values differ by a relative $O(T^{-5})$ by the Lipschitz
+property. Group pairs by dyadic ranges $u\le\max(q(z),q(w))<2u$.
+Each list can be signed with opposite signs per pair at total
+log cost $O(T^{-5})$ on $X$. Indeed use the short-pair moment argument of \cite{E} with clearance $u/2$ and leaf size comparable with $u/100$
+rather than the length bound. In every moment estimate the linear
+factor for length is now $O(T^{-5}u)$, with the other scale
+factors unchanged. This gives the extra factor $T^{-5}$ in both
+the telescoping and the leaf sum. There are $O(T)$ lists.
+
+Use the unpaired roots as base points $b$ with circle radii
+$s_b=T^{-120} q(b)$, using the function above. They are disjoint even after
+hundredfold enlargement. The regularity hypothesis (1) holds
+by the realization lemma. In detail, at most a bounded number
+of contact centers have distance from $b$ at most $10r_j$.
+Only these can meet $4B_b$ by the definition of $q$.
+For each such center the Lipschitz bound gives oscillation
+$O(s_b T^{100}/r_j)=O(T^{-20})$, since $q(b)\le11r_j$.
+All other contacts are harmonic across this base disk.
+This proves (1).
+
+In (3) compensate at a convex combination $\sum_j p_j\mu_j$.
+This is admissible because it changes the class total by exactly
+two. The extra quadratic term is now $\lambda\sum_jp_j^2\le\lambda$.
+By horizontal separation, the energy of the combination is at most
+$\sum_{j,k}p_jp_k\log(1/D_{jk})+O(\log T)$ and its cross term has
+the same bound as in (4) averaged over $j$. Apply (5) with the
+common derivative $a=A_j$,
+absorbing $O(\lambda+\log T)$ in the $o(T)$ term. Each base
+circle gives the correct log on $X$. For rounding the other
+terms first use the real centroids of the contacts.
+In (6) take $d_j=r_j/4$ and $C=30$. Each realization circle
+has radius at least $r_jT^{-24}$ and each support lies within
+$4r_j$ of its real centroid, so these choices work for large
+$T$. The spacing remains at least $996$ times the larger
+original radius. The new distance cutoff is at least $d(s)/12$. Replacing
+$c_j$ by them in the gap statistic costs at most a universal
+factor and an additive constant in the sum. To check this, at
+scales with $g_x(2v)\ll1$ each center within $10v$ of $x$ has
+radius $O(vg_x(2v))$ by separation and the adjacent gap on
+at least one side. This applies as long as the span is not
+a singleton. A singleton has no rounding error. The change
+in the ends of the span has the same bound whenever relevant.
+At other scales the enlarged term is at most a constant times
+$g_x(2v)$. The lower cutoff changes by at most an absolute
+factor. For the restriction of the gap statistic to the span
+in (6), the step function vanishes off the span. The only other
+use of this statistic is the bound for radii at nearby centers,
+which follows from the same adjacent gap argument.
+
+Thus the integer rounding in (6) changes the log sum by at most
+$C\Gamma+O(\log T)$. The prescribed parities are even. By (5)
+every new load has size at most $T^2$. Apply the realization
+lemma. There is at most one local error $O(\log T)$ and
+the linear far errors sum to $O(T^{-2})$, by horizontal
+packing in dyadic rings. When there is only one contact its far error is plainly bounded.
+Otherwise the quadratic errors cost
+$O(1+\Gamma)$ in the same way as in (6).
+Hence the actual signed log sum differs from $a$ by at most
+the right side of (9) on every probe. Apply this at the
+real maxima of the two bin products, lifting to their respective
+probes and using opposite signs. The total load is zero, so this
+proves the assertion.
+\end{proof}
+
+\subsection{Finding the charges with local moves}\label{sec:searchenergy}
+
+We spell out the computational content of the energy step. Assume
+that the circles defining all the measures, their averaging
+weights and the compensating probability vectors used in (3) are
+rational data, with at most polynomially many entries. Suppose
+the radii are at least $n^{-C_0}$, increasing the fixed constant
+as needed. Each compensation vector uses only one class.
+There is an algorithm polynomial in $n$ and the explicit rational
+input length obtaining (2), (3) and
+the specified averaged versions of (3) within additive $O(1)$,
+and stationarity within $o(1)$. All subsequent estimates
+with $o(T)$ therefore still hold. This claim concerns this step
+given the reservations. It does not give a polynomial bound for
+finding an exact optimal split.
+
+Choose $N\ge n$ to be $n$ plus the number of data entries.
+Compute the entire symmetric matrix including the charge
+penalty to entrywise error at most $N^{-30}$. In particular use
+a dyadic approximation to the original $\lambda=\sqrt{\log n}$,
+obtainable by logarithm evaluation and bisection. The mutual energy of two circles
+is the average on one of the negative log distance to the
+other center, clipped in distance at the other radius.
+Thus a uniform quadrature needs only polynomially many points
+by the polynomial Lipschitz bound. Sines and cosines on a
+bounded interval and the logarithms after range reduction
+admit rational evaluations by their series in polynomial
+bit time. The argument also covers intersecting circles,
+since the clipped logarithm is continuous. Use fixed dyadic
+rounding and add $2N^{-28}$ to each diagonal. On the zero-total
+subspace the resulting matrix is positive semidefinite
+even after subtracting the original penalty, by Cauchy--Schwarz
+and the energy inequality.
+
+Start with any signs and integer class totals within $O(N)$
+realizing the required parities and zero total. After fixing
+the signs and class totals minimize the rational quadratic
+form exactly on the corresponding affine space. This is a
+linear system, nonsingular in the free coordinates because
+of the penalty. Test the two directions of every contact
+transfer between classes. For every base flip test compensation
+at each individual contact as well as every supplied compensation
+vector for this base.
+Take any move lowering the approximate objective by at least
+one, and minimize on the new affine space again. Initialize
+the class totals by choosing the required residues in
+$\{0,1\}$ except in one class which absorbs the balance,
+using one contact per class. The starting objective is then
+$O(N^2 T)$, by the bound $O(T)$ for all mutual energies.
+It stays nonnegative, and the Euclidean norm of the charges
+is $O(N\sqrt T)$. Consequently every solve has polynomial
+bit size by the determinant bound on rational systems,
+and the number of moves is polynomial. At termination the
+objective errors in all tests are $o(1)$ and the derivative
+errors are $o(1)$ by the same norm estimate. Thus every listed
+test gives its required inequality with an additive constant.
+When continuous stationarity is used across a whole class,
+compare the two coordinates directly to get a uniform $o(1)$,
+regardless of the class size.
+
+\section{Following the endpoint density}
+
+Take the ordinary probes $s=x-\mathrm i h(x)$ with
+$|P(s)|=\mathrm e\norm P$, capped at $h=1$.
+Here and below asymptotic exponents are along a subsequence and
+all logarithms with subscript $n$ have base $n$.
+For $e\in\{-1,1\}$ use the notation
+\[
+ A(r)=n+\sum_i\frac1{r+|z_i-e|},\qquad
+ r_{\min}=\min(1,\inf_{s\in X}|s-e|).
+\]
+We use three elementary consequences of the interval growth estimate,
+in the forms of the initial probe lemma in \cite{Q}:
+\[
+ A(r)\lesssim n/\sqrt r,\qquad rA(r)\gtrsim\sqrt{r/r_{\min}}
+       \quad(r_{\min}\le r\le1),\qquad
+  1/h\lesssim A(\min(1,|s-e|))
+\]
+in the last inequality for probes on the assigned side.
+Also if $|s-e|\asymp r$ then at most $O(A(r)v)$ roots lie within
+$v$ of that probe for $0<v\le c r$, with sufficiently small $c$.
+This follows in the proof of that lemma by the half-disk estimate
+and Jensen's formula. In particular $h\gtrsim n^{-2}$ everywhere.
+
+Fix $0<\beta<1$. Put
+$w=\max(0,\lim \log_n(1/r_{\min})-2\beta)$ and consider
+the case $w>0$. Pass to a further subsequence to get the uniform
+limit
+\[
+  p(t)=\lim\big(\log_n A(n^{-2\beta-t})-1-\beta\big)_+,
+                \qquad 0\le t\le w .
+\]
+All functions are nondecreasing and $1$-Lipschitz. From the growth
+estimate, first at $t<w$ and then by continuity,
+\[
+      p(t)\le t/2,\qquad
+      t-p(t)\le 1-\beta+(t-w)/2 .
+ \tag{10}
+\]
+At each differentiability point $0<t<w$ with $p'(t)>0$
+there are dyadic $r=n^{-2\beta-t+o(1)}$ for which
+\[
+ N(r):=\#\{i:r/2<|z_i-e|\le r\}\gtrsim_t r A(r).
+ \tag{11}
+\]
+To prove this write $r_j=2^{-j}$, $A_j=A(r_j)$,
+$u_j=N(r_j)/(r_j A_j)$. On any subinterval $[a,b]$
+of the dyadic indices near that depth,
+\[
+ A_b\le K\left(A_a+\sum_{j=a}^b u_j A_j\right)
+\]
+for an absolute $K$. Indeed average the logarithm of the
+polynomial between distances $5r_b$ and $6r_b$ from $e$
+in the interval, comparing with a probe within $2r_{\min}$.
+The gain per root at distance at most $r_b/2$ from $e$
+is bounded below by a positive constant. For distances up to
+$12r_b$ the loss per other root is bounded by integrability,
+and at distances $d>12r_b$ it is $O(r_b/d)$. This gives
+the displayed inequality after separating distances above $r_a$.
+If every $K u_j\le1/2$, it follows successively that
+$A_b/A_a\le 2K\exp(2K\sum_{j=a}^b u_j)$, by isolating
+the last term and iterating the resulting inequality.
+Apply this on the indices spanning $t-\delta$ to $t+\delta$.
+For all small fixed $\delta>0$ the log increase is
+$\gtrsim p'(t)\delta T$ for large $n$, while the number of
+indices is $O(\delta T)$. Some $u_j$ has a positive lower
+bound independent of $\delta$. Now take $\delta$ to zero
+sufficiently slowly. This proves (11).
+
+Such a shell supplies a contact at scale comparable with $r$.
+More precisely at least $n^{(w-t)/2+o(1)}$ roots up to a
+constant are available by the lower bound on $rA(r)$.
+Cover the closed shell by a fixed number of disks of radius
+$r/10^4$ centered in it and retain a disk with a fixed fraction.
+If its center is within $r/10^3$ of the real line, use a
+disk of radius $r/200$ centered on the projection. Condition
+(7) follows from the count above since every relevant probe
+satisfies $|s-e|\asymp r$. Otherwise take a small cluster and
+the large-clearance case of the realization lemma,
+with the disk centered at the nonreal point. In either case
+the larger disks $20D_i$ are separated from $e$ and contacts
+at distinct fixed depths are disjoint for large $n$.
+
+\paragraph{Partition into classes.}
+Suppose there is already a primary class with common derivative
+$a$ and at least one contact within $n^{-2\beta+o(1)}$ of $e$
+of radius $n^{-2\beta+o(1)}$. Suppose all primary contact
+disks including their twentyfold enlargements avoid
+$|z-e|\le n^{-2\beta-o(1)}$.
+For fixed small $\eta>0$ use finitely many of the available
+positive depths, arranged as $0<t_1<\cdots<t_m<w$.
+We can arrange that the union of intervals $[t_i,t_{i+1}]$
+of length at most $\eta$ captures at least $p(w)-\eta$
+of the integral of $p'$. Indeed on a mesh of width $\eta/2$,
+in every mesh cell of positive increase take available points
+arbitrarily close to the essential infimum and supremum of
+the set where $p'>0$. Use absolute continuity and the finiteness
+of the mesh. The number of points here depends on $\eta$, with
+the empty list allowed. At each chosen depth take a contact
+as above, with its reserved even sublist. Put consecutive
+contacts in the same class precisely across gaps of length
+at most $\eta$, starting a new class at the first point.
+All class totals are even.
+
+Let $f(t)$ denote the length of the captured intervals in
+$[0,t]$, counting all of each short interval. Then
+\[
+               f(t)\ge p(t)-\eta .
+\]
+Using (2) across the successive gaps, from the primary
+contact at depth zero onwards, gives
+\[
+             |A_i-a|/T\le t_i-f(t_i)+o(1)
+                         \le1-\beta+\eta+o(1).
+ \tag{12}
+\]
+Indeed at a jump from $u$ to $v$ the distance is at most
+$n^{-2\beta-u+o(1)}$ and the cost divided by $T$ is at
+most $v-u+o(1)$. Within a class the cost is zero.
+
+If a base point $b$ has $|b-e|\le n^{-2\beta+o(1)}$
+and clearance $\Delta(b)$, set
+\[
+ d=\big(\log_n(1/\max(|b-e|,\Delta(b)))-2\beta\big)_+ .
+\]
+It is enough to treat $\Delta(b)\le n^{-2\beta+o(1)}$ here.
+We have $d\le w+o(1)$ since a nearest probe is within twice
+the maximum from $e$. Also
+\[
+ \log_n(1/\Delta(b))\le 1+\beta+p(d)+o(1)
+\]
+with limiting depths clipped at $w$. Indeed use the height
+estimate at a nearest probe if $\Delta(b)\le |b-e|/2$.
+Otherwise the inequality follows from
+$2\beta+d\le1+\beta+p(d)$ by (10). Thus when
+$\log_n(\Delta(b)/s_b)=o(1)$, using (3) at the last available
+contact up to depth $d$, or the primary one if none, gives
+\[
+          -\sigma_b(S_b-a)/T\le 1-\beta+2\eta+o(1).
+ \tag{13}
+\]
+To check this, if the last depth is $u$ the distance
+in (4) is at most $n^{-2\beta-u+o(1)}$, and
+$f(u)\ge f(d)-\eta$. Combine (4) and (12).
+The argument when $w=0$ needs only the primary contact.
+If $\log_n(1/r_{\min})$ tends to less than $2\beta$,
+no point of the specified depth and clearance occurs.
+
+\paragraph{Rounding at an end.}
+After (5), round the masses in each new class preserving
+its even total. The cumulative errors in the order of increasing
+depth are zero at class boundaries. Within a class choose
+them in the required cosets modulo two with either sign
+and absolute value at most two. Across an interval
+$[t_i,t_{i+1}]$ within a class, use its error as slope of a
+piecewise linear function initially zero, choosing the sign
+to oppose its current value. Across all other intervals use
+slope zero. Its modulus stays below $2\eta$ by induction.
+The change of the log potential divided by $T$ on all probes
+is this function up to sign and $o(1)$, evaluated at
+$(\log_n(1/|s-e|)-2\beta)_+$. Indeed each unit mass at depth
+$t_i$ has potential $\log\max(n^{-2\beta-t_i},|s-e|)+o(T)$
+uniformly by (1) and the support bound, and one sums by parts.
+The number of these contacts is fixed, so implementing the
+integer loads on their sublists costs a further $o(T)$.
+
+\section{Proof of the angular count theorem}
+
+Write $z_i=\cos(\phi_i+\mathrm i u_i)$,
+$0\le \phi_i\le\pi$. Suppose $g=n^{-\beta+o(1)}$, $0<\beta<1$,
+and that every interval of length $g$ in $[0,\pi]$ contains
+at least $cng$ projected angles of roots with $|u_i|\le g$,
+for some fixed $c>0$. Then
+\[
+                         K_2(R)\le n^{1-\beta+o(1)}.
+ \tag{14}
+\]
+No upper count condition or height restriction on the other
+roots is needed. In particular the square-root exponent follows
+under this count condition at $g=n^{-1/2+o(1)}$.
+The proof uses finite depth chains near both endpoints.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Conjugate each lower half-plane root before constructing probes.
+This preserves $\phi_i$, $|u_i|$ and the norm of every bin.
+Use the ordinary height probes of the preceding section for the
+whole list. Roots outside $|z|\le4$ can be signed separately with
+total zero or one according to parity and log variation $O(1)$
+on all probes, by descending moments of $1/z_i$ as in \cite{E}.
+For an odd bounded list pad with one root at $3$, deleting it
+at the end at a cost $O(1)$ in the signed log estimate.
+If needed reverse the far list to obtain balance.
+All count and pressure estimates below refer to the original input.
+
+Let $H$ be comparable with $10^6g$ and divide $[0,\pi]$
+exactly into lengths $H$, with midpoints $\theta_j$.
+Use $c_j=\cos\theta_j$ and $r_j=10g\sin\theta_j$.
+Here one can take $\pi/H=\lfloor\pi/(10^6 g)\rfloor$.
+Spacing exceeds $1000$ times the larger radius for large $n$,
+by the cosine difference identity. The twentyfold
+enlargements of the doubled disks stay at distance $\gtrsim g^2$
+from the endpoints. The count hypothesis gives at least $cng$
+roots in each disk by the derivative bound on the complex cosine.
+The centers stay at endpoint distance $\gtrsim g^2$, and
+$1-|c_j|\asymp \sin^2\theta_j$.
+For probes within $2r_j$ of $c_j$ use $A_e(v)\lesssim n/\sqrt v$
+at endpoint distance $v\asymp1-|c_j|$ and the count at these probes.
+Thus the number within $u$ is $O(nu/\sin\theta_j)$ for
+$u$ up to a sufficiently small multiple of $r_j$.
+This gives (7), and all the resulting contacts form the primary
+class.
+
+The mesh statistic $\Gamma$ for just this class is $O(1)$.
+Indeed write $l(x)=g(\sqrt{1-|x|}+g)$.
+The nearest distance with radius included is comparable
+with $l(x)$ by cosine spacing. More generally, in
+$|y-x|\le 8v$ the nearest center to $y$ on the interval
+is within $O(l(x)+g\sqrt v)$. Thus on the indicated
+dyadic scales $v\gtrsim l(x)\gtrsim g^2$ the sum is bounded
+by geometric series for $l(x)/v$ and $g/\sqrt v$.
+
+Pass to subsequences and add the contacts of the preceding
+section on both ends. Use $q$ of the proof of (9), taking the
+minimum over all the new disks as well, with distance in the
+plane for nonreal centers. For any root $b$ let $y$ be its nearest point in $I$ and
+$D=|b-y|$. The minimum of $|b-c_j|+r_j$ on the primary
+list is comparable with $D+l(y)$.
+For additional contacts at the ends, $|b-c_i|+r_i$
+is comparable with $|b-e|+r_i$, since the center is
+within a fixed multiple of its radius from $e$.
+Each added radius exceeds $r_{\min,e}$ by a power of $n$.
+Since $\Delta(b)\le |b-e|+r_{\min,e}$ when $r_{\min,e}<1$,
+the new disks never reduce the scale below a constant times
+$\Delta(b)$ by themselves. Hence in fact
+\[
+                 q(b)\asymp \min(\Delta(b),D+l(y)).
+ \tag{15}
+\]
+The base signs and circles are constructed as in (9) after
+the reservations. Set $a$ equal to the primary derivative.
+For $D+l(y)\gg g^2$ with ratio tending to infinity, use a
+convex combination of primary contacts in (3). We need the
+bound
+\[
+       -\sigma_b(S_b-a)\le
+         \log\frac{D+l(y)}{q(b)}+o(T).
+ \tag{16}
+\]
+Put $d=\min(1,D+l(y))$. For $d=O(l(y))$ use the nearest
+primary contact. Otherwise take a one-sided segment of length
+$d$ from $y$ in $I$. Push its normalized length to the nearest
+primary centers. On this segment all gaps meeting the segment
+and the distance to the first and last centers used are
+$O(l(y)+g\sqrt d)=O(d)$. Every primary Voronoi interval has
+length at most a constant multiple of its contact radius by
+cosine spacing. If $s,t$ are mapped to distinct centers,
+their distance is at most a fixed multiple of the distance of
+those centers by separation. If mapped to the same center,
+it is at most a fixed multiple of that radius.
+Therefore the energy term in (9) is at most
+$\log(1/d)+O(1)$, by integration of $\log(1/|s-t|)$.
+All centers used are within $O(d)$ of $b$, as are their disks.
+This proves (16).
+
+When $D\ge l(y)$ we have $\Delta(b)\ge\min(1,D)$, so (16)
+costs $o(T)$. When $D<l(y)$ and $l(y)/g^2\to\infty$,
+\[
+            \Delta(b)\gtrsim \sqrt{1-|y|}/n.
+\]
+Indeed either $\Delta(b)\gtrsim 1-|y|$ or nearby probes
+satisfy the height lower bound at that scale by the initial
+probe lemma. Hence (16) costs at most $(1-\beta)T+o(T)$.
+
+It remains to consider bounded $(D+l(y))/g^2$. In this case
+$|b-e|=O(g^2)$ at one end and (15) gives $q(b)\asymp
+\min(\Delta(b),g^2)$. If $\Delta(b)\ge g^2$ simply use
+the first primary contact at this end. Otherwise (13) applies.
+All statements for base points hold uniformly by passing to
+a potentially violating sequence of points.
+
+Thus (12), (13), (16) and (5) give
+$|S-a|\le (1-\beta+2\eta)T+o(T)$ on the full plane.
+The primary list contributes $o(T)$ rounding and
+realization error as in (9). At each end the error is at
+most $2\eta T+o(T)$. Taking the bin maxima gives the desired
+conclusion on letting $\eta\downarrow0$. All uses of
+subsequences apply to any putative violating sequence,
+so this proves (14).
+\end{proof}
+
+\section{A lower bound from alternating samples and an exact family}
+
+This argument has no root-density hypothesis. Unlike the upper bound
+by energy, it can certify exact optima. We work with an even number
+$2m$ of roots, $m\ge1$. Let $P$ be any degree $2m$ representative
+with positive leading coefficient $c$, so the normalized input is
+$|P|^2/\|P\|^2$. The choice of conjugates inside $P$ is free,
+including for the lower bound. Every admissible split can be
+oriented to give polynomials $F,G$ with
+$FG=P$, both leading coefficients positive, and
+$\|F\|=\|G\|=\sqrt L$, where
+$L/\|P\|$ is its cost. Indeed one may assign the chosen
+representatives to bins separately in each conjugate orbit,
+keeping both bins' absolute values up to scale on the real line.
+The two degrees must equal $m$.
+
+For any distinct $x_0<\cdots<x_m$ in the interval put
+$d_j=\prod_{i\ne j}|x_j-x_i|$.
+A necessary condition for a split is
+\begin{equation}\tag{16a}\label{sampling}
+     2\sqrt{c L}\le\sum_{j=0}^{m}\frac{|L+P(x_j)|}{d_j}.
+\end{equation}
+In fact let $G^*$ mean coefficientwise conjugation.
+For $x\in[-1,1]$ we have
+\[
+ |L+P(x)|^2-L|F(x)+G^*(x)|^2
+             =(L-|F(x)|^2)(L-|G(x)|^2)\ge0.
+\]
+The leading coefficient of $F+G^*$ is at least $2\sqrt c$
+by the arithmetic-geometric mean inequality.
+Lagrange interpolation and the triangle inequality give
+\eqref{sampling}. One can screen a proposed range of $L$
+using this inequality. In general the feasible set of this test
+need not be assumed to be a single ray.
+
+\begin{theorem}\label{exactshift}
+Let $m\ge1$, $a\ge0$, $b\in\mathbb R$, $r=a^2+b^2$,
+$H_\pm=1+r\pm2a$ and $N=\max(r^2,H_+ H_-)$.
+Writing $t=T_m(x)$, define
+\[
+ R(x)=\frac{((t-a)^2+b^2)((t+a)^2+b^2)}{N}.
+\]
+Then $R$ has norm one, and the exact cost is
+\[
+                 K_2(R)=\frac{H_+}{\sqrt N}.
+\]
+Every minimizing split gives, up to bin exchange and reciprocal
+positive rescalings, squared moduli
+$((t-a)^2+b^2)/\sqrt N$ and $((t+a)^2+b^2)/\sqrt N$.
+\end{theorem}
+\begin{proof}
+The numerator is a convex quadratic in $t^2$ and its maximum
+on $[0,1]$ is $N$. Both displayed factors before normalization
+have maximum $H_+$, giving the upper bound. For the lower bound
+choose
+\[
+ P=(t-a-\mathrm i b)(t+a-\mathrm i b)
+   =t^2-2\mathrm i b t-r .
+\]
+Thus $\sqrt c$ is the leading coefficient of $T_m$.
+Use the extrema of $T_m$ as nodes. We have
+$\sum d_j^{-1}=\sqrt c$, by interpolation of $T_m$ with the
+alternating signs $(-1)^{m-j}$. Also $|L+P(x_j)|$ is
+constant there. Squaring \eqref{sampling} gives
+\[
+  0\le (L+1-r)^2+4b^2-4L=(L-H_-)(L-H_+).
+\]
+If $a>0$ the interval norm $\|P\|$ exceeds $H_-$,
+since $\sqrt{H_+H_-}>H_-$ when $H_->0$ and $\|P\|>0$
+otherwise. When $a=0$, $\|P\|=H_+$. In all cases
+$L\ge\|P\|$ implies $L\ge H_+$.
+
+At equality all leading-coefficient inequalities are equalities.
+In particular the two leading coefficients coincide, and every
+$(-1)^{m-j}(F+G^*)(x_j)$ is real and equals two.
+Thus $F+G^*=2T_m$. Write $F=T_m+U$ and $G=T_m-U^*$.
+On the real line $\Re(FG)=T_m^2-|U|^2$ gives
+$|U|^2=r$ identically, so $U$ is constant.
+The imaginary part gives $\Im U=-b$, and hence
+$\Re U=\pm a$. This proves the stated uniqueness.
+\end{proof}
+
+For $a=1/\sqrt2$, $b=0$ one recovers
+$K_2(T_{2m}^2)=3+2\sqrt2$ from \cite{D}.
+The extension to nonreal roots uses the freedom to orient conjugate
+representatives, as well as an inequality for complex factor values.
+
+\subsection{Optimal costs of squared Chebyshev words}
+
+More generally consider the whole family
+\[
+    R(x)=\frac{A T_m(x)^4+B T_m(x)^2+C}{N_0},
+   \qquad N_0=\max(C,A+B+C),
+\]
+\[
+    A>0,\qquad C\ge0,\qquad B\ge-2\sqrt{AC}.
+\]
+These are exactly the normalized nonnegative polynomials of this
+form on the real line, since $T_m^2$ runs through $[0,\infty)$
+and the quadratic is convex. In the interval $|B|\le2\sqrt{AC}$
+Theorem~\ref{exactshift} applies with
+$r=\sqrt{C/A}$ and $a^2=r/2-B/(4A)$, $b^2=r/2+B/(4A)$.
+When $B>2\sqrt{AC}$ one has $K_2=1$. Indeed write the
+numerator as $A(t^2+u)(t^2+v)$ with $u,v\ge0$.
+The two factors have a common maximum and one can take
+$t+\mathrm i\sqrt u$ and $t+\mathrm i\sqrt v$ before scaling.
+Throughout the family $K_2\le3+2\sqrt2$, with equality precisely
+for $r=1/2$, $a^2=r$ in the first case. This follows from
+$H_+\le(1+\sqrt r)^2$ and $\sqrt N\ge\max(r,|1-r|)$.
+
+Compare finite signed sums of words $U_w=\prod_{j\in w}T_j^2$
+with positive integer letters, allowing repeats and the empty
+word. The cost $d(w)$ is the least maximum sum on dividing
+the letters into two lists. Impose $d(w)\le m$, including
+on words whose high frequencies cancel in the sum.
+For $R=\sum_w\lambda_w U_w$ use
+\[
+  \mathcal A=\sum_w|\lambda_w|,\qquad
+  \mathcal W=\left(\sum_w|\lambda_w|\sqrt{1+d(w)}\right)^2.
+\]
+In this independent-trial model the constant word is charged
+since it multiplies the purity. These are the amplitude and
+the proxy including a unit overhead, with the polynomial
+degrees charged before any implementation-specific increase
+for parity.
+
+\begin{theorem}\label{prices}
+At this cap the same three terms displayed in the numerator of $R$
+attain both optima, with
+\[
+   \min\mathcal A=\frac{C+A+|B|}{N_0},\qquad
+   \min\mathcal W=\left(\frac{C+(A+|B|)\sqrt{1+m}}{N_0}\right)^2.
+\]
+\end{theorem}
+
+\begin{proof}
+For a word let $p_u$ be the probability that a sum $X$ of
+independent steps equals $u$, where the letter $j$ gives step
+$-j,0,j$ with probabilities $1/4,1/2,1/4$ respectively.
+In the expansion in $T_{2u}$ the coefficient at $u=0$ is
+$p_0$ and the others are $2p_u$ for $u>0$, by multiplying
+the Laurent polynomials of the steps. We will use
+\[
+   p_m\le1/4,\qquad p_0\ge p_m,\qquad
+   p_m\le 5/32\quad\text{if all letters are less than $m$}.
+ \tag{17}
+\]
+The second inequality follows by Cauchy--Schwarz because $X$
+is the difference of independent copies of a uniform subset sum.
+For a nonempty word the probability of any nonzero value is
+at most $1/4$. We prove this by induction from the empty word. For $u>0$ the recurrence
+is $p_u=p'_u/2+(p'_{u-j}+p'_{u+j})/4$. At $u=j$ use
+$2p'_j+p'_0+p'_{2j}\le1$ by symmetry. At all other $u$
+use the induction bound.
+
+Suppose the letters are less than $m$. If two distinct
+letters have ratio other than two or its inverse, their
+sum of steps has mass $1/4$ at zero and at most $1/8$
+elsewhere, as the two-letter expansion shows. Convolve
+with the remaining distribution and use its bound $1/4$
+at $m$. This gives $p_m\le 1/8+1/32$.
+If there are two distinct letters left to consider, all
+letters are $q,2q$ for some $q$. In units of $q$ the law
+is symmetric unimodal. Indeed if $p'_j$ is the distribution
+of the sum of the larger steps in units of $2q$, adding
+one smaller step gives probabilities $p'_j/2$ at $2j$ and
+$(p'_j+p'_{j+1})/4$ at $2j+1$. Since $p'_j$ is a binomial
+mass shifted by its mean, these probabilities decrease for
+nonnegative indices. Further single smaller steps preserve
+this property by the three-term recurrence. Hence the
+mass at $m$ is zero or at most $1/7$ since $m/q\ge3$
+when integral. Finally for $\ell$ identical letters the
+nonzero mass at $m$ is at most
+$\binom{2\ell}{\ell+2}4^{-\ell}$, whose maximum occurs at
+$\ell=7,8$ by taking successive ratios and is less than $5/32$.
+The empty word is immediate.
+
+Choose $\sigma=1$ for $B\ge0$ and $\sigma=-1$ otherwise.
+Take $h=1$ or $h=\sqrt{1+m}$. On the even Chebyshev basis
+use the linear functional with values
+\[
+   1,\quad 2\sigma h-1,\quad 1+8h(1-\sigma)
+\]
+at $1,T_{2m},T_{4m}$ respectively and zero otherwise.
+It evaluates to $1,\sigma h,h$ on $1,t^2,t^4$.
+We show that on a word its absolute value is at most the
+chosen price, one or $\sqrt{1+d(w)}$ respectively. The
+functional value is
+\[
+   p_0+2(2\sigma h-1)p_m+2(1+8h(1-\sigma))p_{2m}.
+ \tag{18}
+\]
+For $\sigma=1$ it is nonnegative. At $h=1$ it is at most
+one, and its increase at the other price is at most $h-1$
+by (17), sufficient when $d(w)=m$.
+
+For $\sigma=-1$ we first check the upper bound.
+If $p_{2m}=0$ it is immediate. Otherwise the sum of the
+letters is $2m$, so $d(w)=m$. At length two the word is
+$(m,m)$ and gives $h$. At lengths $\ell\ge3$ the extreme
+mass is $p_{2m}=4^{-\ell}$, and $p_0\le3/8$ by considering
+two steps and convolving with the rest. Hence the value
+is at most $3/8+(16h+1)/32\le h$.
+For the lower bound the words $(m)$ and $(m,m)$ are already
+accounted for. A word containing $m$ with other letters of
+sum at most $m$ and no second $m$ has
+$p_m=p'_0/4+p'_m/2\le 1/8$.
+Here $p'_0\le1/2$ if just one letter remains, in which case
+$p'_m=0$. Otherwise $p'_0\le3/8$, $p'_m\le1/16$ since only
+the extreme sum can contribute.
+If all letters are smaller, (17) applies. In both cases (18)
+is at least $-(4h+1)5/32$, using $p_0\ge p_m$.
+This suffices when $h=1$ or $d(w)=m$.
+
+Finally take the weighted price and $d(w)<m$.
+If $p_m=0$ the assertion holds because $p_{2m}=0$.
+Otherwise $d(w)\ge m/2$ and all letters are smaller.
+For the positive sign there are at least two letters, so
+$3/8+(4h-2)5/32\le h/\sqrt2$ bounds (18) from above.
+For the negative sign $(4h+1)5/32\le h/\sqrt2$ if
+$h\ge2$, and always $h/\sqrt2\le\sqrt{1+d(w)}$.
+When $m=1$ this case is empty. When $m=2$ only $(1,1)$
+can occur and $p_m=1/16$. This proves both bounds.
+Linearity and the triangle inequality now prove optimality.
+\end{proof}
+
+\subsection{A resource comparison and small certificates}
+
+The normalized direct amplitude is $K_2^2$. In the first branch,
+\[
+ H_+^2-(1+2|b^2-a^2|+r^2)
+       =2r-2|b^2-a^2|+4a(1+r)+4a^2 .
+\]
+It follows that the direct amplitude exceeds the optimal word
+amplitude precisely for $B<2\sqrt{AC}$. In the remaining range
+both are one. The direct proxy, even at the nominal depth $m$,
+is at least the word optimum since
+$\sqrt{1+m}\min\mathcal A\ge\sqrt{\min\mathcal W}$.
+Other transformations can have the reverse ordering
+\cite{D,E,Q}. This comparison is confined to the specified
+word class. It says nothing about an unrestricted serial response.
+
+In the walk accounting of \cite{D,M}, charge a definite-parity
+factor its degree, and a mixed-parity factor twice that degree.
+The minimum direct peak charge is
+\[
+ d_{\rm dir}=\begin{cases}
+ m,&m\text{ even or } B=C=0,\\
+ 2m,&\text{otherwise}.
+ \end{cases}
+\]
+Indeed the displayed optimal factors attain these charges.
+If $m$ is odd two definite-parity degree-$m$ factors would
+both be odd, giving a zero of order at least four in $R$
+at zero. As $T_m$ has a simple zero there, this requires
+$B=C=0$. Thus the optimal direct proxy with this accounting
+is $(1+d_{\rm dir})K_2^4$. The displayed realization has
+total queries per trial twice $d_{\rm dir}$ except at
+odd $m$ with $C=0<B$. There one factor is proportional
+to $T_m$, giving $3m$. The optimal word expansion uses
+zero, $m$ or $2m$ total queries per trial. Both procedures
+take two input copies per trial in the parallel model.
+
+For estimating $\operatorname{tr}(\rho^2 R(\rho))$ we use
+independent bounded outcomes \cite{M,D}.
+With amplitude $A_0$ the prescription
+$\lceil 73780 A_0^2\rceil$ trials suffices for sampling error
+$0.01$ with failure probability at most $0.05$ by
+Hoeffding's inequality \cite{Hoeffding}. This uses the exact
+target with ideal polynomial queries and charges failures.
+For the words use probabilities proportional to absolute
+coefficients and include their signs. Expected query counts
+in the data use this sampling law. The weighted proxy instead
+optimizes the product of an upper bound for the second moment
+and expected charge, with probabilities proportional to the
+absolute coefficients divided by the square root of the
+charge. Neither comparison is a lower bound on experimental
+measurements, a hardware forecast, or a measurement of variance
+on a particular spectrum.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rcrrrr@{}}
+\toprule
+$m$ & $(A,B,C)$ & $K_2^2$ & $\min\mathcal A$
+    & Direct trials & Word trials\\
+\midrule
+ $3$ & $(1,5,0)$    & $1$ & $1$ & 73\,780 & 73\,780\\
+ $4$ & $(4,-4,1)$   & $33.9706$ & $9$ & 85\,142\,057 & 5\,976\,180\\
+ $5$ & $(2,-2,1)$   & $21.2667$ & $5$ & 33\,368\,626 & 1\,844\,500\\
+ $5$ & $(1,1,1)$    & $3$ & $1$ & 664\,020 & 73\,780\\
+ $6$ & $(2,-1,5)$   & $6.7345$ & $4/3$ & 3\,346\,230 & 131\,165\\
+ $4096$ & $(64,-64,17)$ & $32.5504$ & $145/17$ & 78\,171\,929 & 5\,367\,559\\
+\bottomrule
+\end{tabular}
+\caption{Selected exact filters. Direct amplitudes are rounded
+for display. The trial counts use upper enclosures or exact values.
+The signed dictionary has cap $m$, including when mixed parity
+increases direct query depth.}
+\label{filtertable}
+\end{table}
+
+For example $(4,-4,1)$ gives $T_{2m}^2$, while $(64,-64,17)$
+raises the minimum to $1/17$ in $(16T_{2m}^2+1)/17$.
+For $(1,1,1)$ at $m=5$ the direct depth is ten, the word
+depth is five, and their proxies are $99$ and
+$(1+2\sqrt6)^2/9$. Table~\ref{filtertable} uses the same
+trial rule for both despite the different circuit charges.
+
+\paragraph{Certificate format.}
+For binary $m$ and rational $A,B,C$, the optimizer
+\texttt{quartic.py} selects the radical formulas by comparing
+squares with a sign test. It returns the three signed coefficients
+and rational enclosures of the nonnegative radicals.
+The expressions defined by the branch and the input give the
+exact factors, with common scaling $(A/N_0)^{1/4}$.
+The independent \texttt{quartic\_check.py} tests membership,
+squares the interval endpoints, checks the two coefficient
+identities and applies the two optimality theorems. Trial counts
+use the upper bound for the direct amplitude. The small proof
+represents a filter and an optimality calculation without
+expanding a degree-$4m$ polynomial or generating a circuit of
+that length. In the bit model this calculation is polynomial
+in the binary input length and the requested precision. Indeed
+it uses a fixed number of rational operations and square roots,
+each evaluable by integer square root to any dyadic precision.
+Nonzero rational denominators and reciprocal scales are at most
+exponential in input length. At a vanishing radicand the
+inequality $|\sqrt u-\sqrt v|\le\sqrt{|u-v|}$ for nonnegative
+arguments suffices, since nesting depth is fixed.
+The implementation checks accuracy before accepting an answer.
+
+There are thirteen replayable examples, including two with
+$m\ge 10^{18}$. In the nine cases with $m\le6$ the optimizer
+was checked against power-basis root allocation and the
+independent primal and dual linear program checks of \cite{D}.
+All amplitude intervals agree, and the weighted intervals
+overlap with the verified estimates using rounded prices.
+The ideal target approximation error is zero. No compilation
+or hardware run is part of these examples.
+
+\paragraph{Scope and credits.}
+The direct problem and the parallel measurement setting are due to
+Martyn, Rossi, Cheng, Liu and Chuang. The geometric argument uses
+the signed selections of \cite{Q} and the interval formula for the
+Ahlfors function \cite{Po,FY}. The source distribution includes
+Lean proofs of the abstract quadratic move inequalities and
+the simultaneous parity and prefix rounding statement.
+The potential-theoretic bounds, the full asymptotic argument
+and the optimality theorems for the quartics remain outside
+that formalization. Generative AI assisted in mathematical
+development, computation, writing and internal review. There
+has been no external peer review.
+
+\begin{thebibliography}{99}
+
+\bibitem{Po}
+C.~Pommerenke, \emph{\"Uber die analytische Kapazit\"at},
+Arch. Math. \textbf{11} (1960), 270--277. \doi{10.1007/BF01236943}.
+
+\bibitem{PR}
+I.~E.~Pritsker and S.~Ruscheweyh, \emph{Inequalities for products of
+polynomials I}, Math. Scand. \textbf{104} (2009), 147--160.
+\arx{1307.5455}.
+
+\bibitem{M}
+J.~M.~Martyn, Z.~M.~Rossi, K.~Z.~Cheng, Y.~Liu and I.~L.~Chuang,
+\emph{Parallel quantum signal processing via polynomial factorization},
+Quantum \textbf{9} (2025), 1834. \doi{10.22331/q-2025-08-27-1834}.
+\arx{2409.19043}.
+
+\bibitem{MSK}
+K.~Muramatsu, R.~Senda and A.~Kawachi,
+\emph{Analysis of measurement cost via polynomial factorization in
+parallel quantum signal processing}, QIT55, poster, November 5, 2026.
+\href{https://ken.ieice.org/ken/paper/20261105y2a6/eng/}{IEICE meeting abstract}.
+
+\bibitem{FY}
+M.~Fortier Bourque and M.~Younsi,
+\emph{Rational Ahlfors functions}, \arx{1307.5042}.
+
+\bibitem{Pa}
+M.~Papadimitrakis, \emph{Notes on classical potential theory},
+University of Crete, 2004.
+\href{https://fourier.math.uoc.gr/tmem/lnotes/papadimitrakis\%2Bnotes-on-classical-potential-theory.pdf}{Lecture notes}.
+
+\bibitem{E}
+N.~Abdul-Hadi, \emph{A near-linear bound for two-thread polynomial
+factorization in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/paper/endpoints.pdf}
+{Archived version}.
+
+\bibitem{D}
+N.~Abdul-Hadi, \emph{Direct factorization costs in parallel quantum
+signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/paper/direct.pdf}
+{Archived version}.
+
+\bibitem{Q}
+N.~Abdul-Hadi, \emph{Quantitative bounds for direct polynomial
+factorization in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/63dd79dce1ae8645386202e8a32c1a692840fd06/problems/parallel-qsp/paper/quantitative.pdf}
+{Archived version}.
+
+\bibitem{B}
+P.~B.~Borwein, \emph{Exact inequalities for the norms of factors of
+polynomials}, Canad. J. Math. \textbf{46} (1994), 687--698.
+\doi{10.4153/CJM-1994-038-8}.
+
+\bibitem{Hoeffding}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random
+variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\doi{10.1080/01621459.1963.10500830}.
+
+\end{thebibliography}
+
+\end{document}
