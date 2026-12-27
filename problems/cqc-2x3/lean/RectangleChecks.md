@@ -12,14 +12,16 @@ The [application](certificates/CQC/AffineProved.lean) uses this result to remove
 
 **Nonlinear moments.** Lean proves the six control inequalities for each of the two edges and each sign of the [forward unrestricted trial](Fifth.md). There are 481 rectangles, so this adds $481 \cdot 2 \cdot 6 \cdot 2 = 11{,}544$ five-dimensional tests. Together with the affine checks it accounts for all 33,504 signed moment matrices. [MomentsProved](certificates/CQC/MomentsProved.lean) supplies the moment premise on every visit. The [remaining predicate](CQC/FifthRest.lean) still requires the cost, matrix and disk inequalities. See the [source manifest](certificates/fifth-source.sha256) and [cumulative axiom report](certificates/rectangle-fifth-axioms.txt).
 
+**Auxiliary costs.** The [cost checks](Costs.md) give the unrestricted ceiling and the bound on the tail weight. The unrestricted group has 21 integer controls on each of 481 rectangles. The tail group has 280 rectangles. [CostsProved](certificates/CQC/CostsProved.lean) deduces the tile conditions from just the matrix-form and disk inequalities, using the previous moment results. See the [source manifest](certificates/cost-source.sha256) and [cumulative axiom report](certificates/rectangle-cost-axioms.txt).
+
 ## Reproduction
 
 Use the pinned Lean project. Run from its root, with a new output directory on a filesystem that supports symlinks. The [record manifest](certificates/tile-source.sha256) and [affine manifest](certificates/affine-source.sha256) specify the expected files in compilation order.
 
 ```sh
-lake build CQC.TileLeaves CQC.CornerResidual CQC.FifthRest
+lake build CQC.TileLeaves CQC.CornerResidual CQC.FifthRest CQC.LastTests
 tmp=$(mktemp -d)
 lake env python3 -IB certificates/rectangle_replay.py "$tmp/checked"
 ```
 
-The nonlinear stage compiles 69 modules including the record stage. It reads the archived inputs, generates the Lean definitions, checks source digests, compiles the files, and matches the names and dependency lists printed by Lean. The log for each module and the aggregate `reports.txt` are retained in the chosen directory. To inspect the generated files without running Lean, use `--generate-only` with a separate directory. This option performs no proof checking. Select an earlier stage with `--through affine`.
+The cost stage compiles 86 modules including the record stage. It reads the archived inputs, generates the Lean definitions, checks source digests, compiles the files, and matches the names and dependency lists printed by Lean. The log for each module and the aggregate `reports.txt` are retained in the chosen directory. To inspect the generated files without running Lean, use `--generate-only` with a separate directory. This option performs no proof checking. Select an earlier stage with `--through affine`.

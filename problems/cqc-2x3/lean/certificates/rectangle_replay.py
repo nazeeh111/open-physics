@@ -20,6 +20,7 @@ from record_replay import require
 STAGES = (
     ("affine", 27, "AffineProved"),
     ("fifth", 12, "MomentsProved"),
+    ("cost", 16, "CostsProved"),
 )
 
 
