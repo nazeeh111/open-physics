@@ -538,3 +538,12 @@ $
  s(2+t^2)-2d+\sum u L(v,y,z)<-1/3000.
 $
 The same obstruction holds at $\tau-4$ by keeping all records and coefficients $y$ fixed and decreasing $s$ in the cost. Transferring a multiple of the squared readout difference does not affect this example. The directions overlap and give no admissible spectral basis.
+
+## Where the commuting bit proof stops
+
+For the original computational readouts the [ordered projection comparison](paper/readouts.pdf#page=5) uses vectors $S_\ell P_k u$. Summing over $\ell$ removes the off-diagonal terms of the fixed matrix. Replacing these vectors by joint outcomes of $S$ and $P$ would require an extra commutation. For example, set $P$ to the first coordinate projection and $S$ to the projection onto $(1,1)/\sqrt2$. Then $PS-SP$ has operator norm $1/2$, although the sum over $S,I-S$ used by the proof is exact. This pair occurs with a controlled real rotation by $\pi/4$ as in the paper.
+
+Let $u$ denote the eigenvalue of the symmetrized product of the two reflections. There are two distinct limits here.
+
+- At $u=1$ the exact proof uses different coefficients from those on $[-1,1/8]$. Simply extending the interval formula beyond $1/8$ need not preserve positivity. [The test](checks/readouts_limit.py) evaluates the same matrices at $u=1/4$. For $U=1$, multiplying the fourth-order determinant in (17) by $10^{16}$ gives a number strictly between $-318380109587$ and $-318380109586$ in set B, and between $-315354596256$ and $-315354596255$ in set C. This tests the fixed coefficients. It supplies no strategy beating the cubic value.
+- With arbitrary original bits even the common sectors indexed by $\alpha,\beta$ can fail to exist. Nothing in the unitary extension of a channel gives that commutation. The ordered comparison handles the extra conjugated measurement after the original sectors have been formed.

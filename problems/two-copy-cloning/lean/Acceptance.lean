@@ -1417,3 +1417,48 @@ end WeightAcceptance
 #print axioms Cloning.SupportWeights.tradeZero
 #print axioms Cloning.SupportWeights.tradeFull
 #print axioms Cloning.SupportWeights.envelope
+
+/- Ordered projections, the interval comparison and the cubic signs. -/
+section ReadoutAcceptance
+open Cloning.Readouts
+
+example {E I J A : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [Fintype I] [Fintype J] [Fintype A] [DecidableEq I]
+    (P : Measurement I E) (S : Measurement J E)
+    (tag : A → I) (M : A → A → ℝ) (C : J → A → A → ℝ) (x : A → E)
+    (hp : ∀ j, Positive (fun i k => M i k + C j i k)) :
+    0 ≤ form (cut tag M) (fun i => P.atIndex (tag i) (x i)) +
+      ∑ j, form (C j) (fun i => S.atIndex j (P.atIndex (tag i) (x i))) :=
+  ordered P S tag M C x hp
+
+example {s : ℝ} (hs : Cloning.Root s) (z : Cloning.Angles.Triple)
+    (hz : z ∈ ledger) : 0 < Cloning.Angles.eval s z := positives hs z hz
+
+example {s p : ℝ} (hs : Cloning.Root s) (hp : 16*p ≤ 4+51972456728/10^10) :
+    p - (s+4)/16 < 12699/10^9 := shortGap hs (allBound hp)
+
+end ReadoutAcceptance
+
+#print axioms Cloning.Readouts.frame
+#print axioms Cloning.Readouts.diagonal
+#print axioms Cloning.Readouts.lift
+#print axioms Cloning.Readouts.sumFixed
+#print axioms Cloning.Readouts.formAdd
+#print axioms Cloning.Readouts.ordered
+#print axioms Cloning.Readouts.freeSum
+#print axioms Cloning.Readouts.interval
+#print axioms Cloning.Readouts.allBound
+#print axioms Cloning.Readouts.shortGap
+#print axioms Cloning.Readouts.check0
+#print axioms Cloning.Readouts.check1
+#print axioms Cloning.Readouts.check2
+#print axioms Cloning.Readouts.check3
+#print axioms Cloning.Readouts.check4
+#print axioms Cloning.Readouts.check5
+#print axioms Cloning.Readouts.check6
+#print axioms Cloning.Readouts.check7
+#print axioms Cloning.Readouts.check8
+#print axioms Cloning.Readouts.check9
+#print axioms Cloning.Readouts.allSigns
+#print axioms Cloning.Readouts.ledgerLength
+#print axioms Cloning.Readouts.positives

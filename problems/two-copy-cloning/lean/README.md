@@ -8,7 +8,7 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 803 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 826 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
 
 ## Formal interval for arbitrary finite channels
 
@@ -285,3 +285,9 @@ The use of actual players, the limiting argument, and the proof that the integer
 [SupportWeights.lean](Cloning/SupportWeights.lean) treats the [weighted comparison](../paper/supportweights.pdf). `projection` proves the estimate for two self-adjoint idempotents with the two specified triple products. `array` and `transposeCost` give the resulting cross estimate assuming the two norms and the mixed inner product. `blocks` checks the four-coordinate quadratic inequalities from scalar data, with the other mixed block obtained by exchanging the inputs. `certified` combines the summed cell comparison, a readout Cauchy inequality and the array bound.
 
 `lowValid` and `highValid` verify the coefficients, matrix tests and plane equalities in the two branches. The variables are $y=s-2$ in the first and $w=z-1$ in the second. `envelope` joins the branches at zero disagreement weight and selects the smaller rational function for every $s>2$. `cycle` checks the two-label value identity. `crossover` and `uniform` check the threshold relations. The construction from actual records, the trace identities furnishing the hypotheses, and the reduction between channels and the four projections are external to this module. The uniform upper bound still needs the support hypothesis in this proof.
+
+## Ordered measurements
+
+[Readouts.lean](Cloning/Readouts.lean) proves the matrix step in [Section 3](../paper/readouts.pdf#page=5) in a real inner product space. A complex space can be treated using the real part of its inner product. `lift` passes from positive scalar forms to vector Gram forms. `ordered` sums over the second measurement and keeps only the diagonal blocks of the fixed matrix. It assumes no commutation between the two measurements. `freeSum` handles a constant block, and `interval` checks the implication from Bernstein coefficients. `allBound` and `shortGap` give the numerical implications under the stated cost comparison.
+
+The [generator](../checks/readouts_lean.py) records the nonzero signs from the exact computation for the two designations. Of 1,038 sign queries, 77 return zero. Normalizing the rest gives 440 distinct positive triples. Lean proves positivity for each at the cubic root. Generation of the triples, the matrix tests, the cancellations for physical insertions and the deduction for the full strategy are outside this module. The [exact verifier](../checks/readouts.py) and [Bell contractions](../checks/readouts_game.py) check the finite arithmetic and the example.
