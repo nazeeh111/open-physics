@@ -83,8 +83,8 @@ Separate Codex reviews checked the analytic reductions, both orders of the matri
 ## File identity
 
 ```text
-1e8d20360e916b68615b5f4a3e99f6d668b045810ff9f75a75b286db635ad0df  paper/cover.pdf
-20e37197e293623d0ca694845e5f8cc21bc9537abf891aa7fe62b2c1626739ff  paper/cover.tex
-a698c1e80c7b4cd3d888be94eafa50cff337a4402c084857e497a2ee7096729c  paper/arxiv/cover.tar.gz
-d99c0a7eadae364c045f782de32b83785cdc81551ada857e39ee282b0d65e94c  checks/cover/inputs.sha256
+1b915ad26ca49f5c2c42f706f862e4c7275f6033ba8a6fe94094e2cd378f1171  paper/cover.pdf
+6b04422bcbddb03526f0d2c46eb8444408de0de3a017909c6a8bd523286ab318  paper/cover.tex
+d23693ee45baf59906db0b98b361c53e10b3ff00e3b62b1135a0ff9d093f6dbf  paper/arxiv/cover.tar.gz
+245c3863b45c3e9e2b9cfe3a7fea97ceaba108e1d8ebc2648de2a759e4a45fb1  checks/cover/inputs.sha256
 ```
