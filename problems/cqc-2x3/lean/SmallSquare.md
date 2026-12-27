@@ -8,7 +8,7 @@ Appendix B considers a positive definite qubit–qutrit state. Write $x,z$ for t
 
 [reduce_square](CQC/SmallReduced.lean) bounds the two-order trace polynomial by $2G$, where $G$ is the quantum information minus the sum of the measured informations, multiplied by $\log 2$ to convert bits to nats. Its hypotheses concern the state, the two qubit frames and the means. This implication is unconditional on the indicated domain. The two qutrit frames can be arbitrary.
 
-For complementary qutrit frames, [square_input](CQC/SmallRegion.lean) proves the small-square input of the all-rank argument **given ten explicit matrix comparisons**. [SmallChecks](CQC/SmallCorners.lean) states these remaining comparisons. This part has only qutrit data and real scalars. There is no unknown entropy bound in the ten hypotheses. A proof of their validity still needs to identify the trace polynomials with the certified forms and verify their positivity.
+For complementary qutrit frames, [square_input](CQC/SmallRegion.lean) proves the small-square input of the all-rank argument **given ten explicit matrix comparisons**. [SmallChecks](CQC/SmallCorners.lean) states the comparisons in terms of qutrit data and real scalars. The [ten proofs](SquareProof.md) identify the trace polynomials with the certified forms and prove their positivity. The [closed-square application](Regions.md) includes all ranks.
 
 ## The discarded coordinate
 

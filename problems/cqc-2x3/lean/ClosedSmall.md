@@ -63,8 +63,8 @@ cmp upper-check.txt closedsmall-axioms.txt
 [The tests](ClosedSmallAcceptance.lean) include full and zero noise,
 coincident settings for the path estimate, zero rate and recovery of the
 coefficient used on the full disk. [The dependency report](closedsmall-axioms.txt)
-concerns the transfer results. A concrete application still requires the
-interior variance inequality for the domain in question.
+concerns the transfer results. The [ten comparison proofs](SquareProof.md) provide the interior
+estimate used in the [all-rank application](Regions.md).
 
 Nazeeh Abdul-Hadi directed the investigation. Both Codex developments
 independently derived the white-noise argument. The companion development
