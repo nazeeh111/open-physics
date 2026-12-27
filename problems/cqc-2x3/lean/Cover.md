@@ -12,6 +12,8 @@ For [one rectangle](ClosedEntry.md), a positive definite approximation preserves
 
 The [uniform matrix checker](MatrixChecks.md) proves that successful finite tests on a subdivision imply both matrix inequalities throughout a rectangle. The numerical tests remain hypotheses until the associated proof terms have been checked.
 
+The [first U01 rectangle](VerifiedU01.md) now has a complete trial proof, including both matrix inequalities and both disk directions. Its all-rank application requires the fixed comparison catalogue. The accompanying independent tests include entangled states of ranks four and six.
+
 The original four-field interface below remains available. Its supporting-plane, small-square and cap fields now have proofs. The [joint replay](Regions.md) checks the regenerated certificates and their all-rank applications. The ordinary Lake build below checks the transfers with the finite comparisons as arguments.
 
 ## Reproduce the build
