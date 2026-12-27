@@ -1,27 +1,36 @@
-# Disk support for the tail and unrestricted families
+# Disk support on all 1,753 rectangles
 
 [Proof map](Cover.md) · [Disk tests](DiskChecks.md) · [Lean checks](DiskArchiveChecks.lean) · [Dependencies](disk-archive-axioms.txt)
 
 ## Scope of the calculations
 
-Two families of [records](Records.md) admit the following numerical
-certificates. The terms *tail* and *unrestricted* name types of trial
-in the proof. Both families cover specified regions of the qubit
-means. The bounded family is a separate part of the cover.
+One step in the proof asks for a bound that depends on the two
+absolute qubit means $x\le z$. Each rectangle of the [recorded cover](Records.md)
+comes with a proposed bound. We need it at every point of that
+rectangle satisfying $0<x\le z$ and $x^2+z^2<1$, for every admissible
+pair of auxiliary variables in the unit disk.
 
-| Trial | Rectangles | Directions per rectangle | Leaves |
+The first and last families below require both orders of the two
+means. A tail record requires only the reverse order. Repeated visits
+to a rectangle reuse the same check, so the number of directions is
+$2(992+481)+280=3{,}226$.
+
+| Trial | Rectangles | Directions | Subdivision leaves |
 | --- | ---: | ---: | ---: |
-| [Tail](certificates/disk-tail.json.gz) | 280 | 1 | 18,337 |
-| [Unrestricted](certificates/disk-free.json.gz) | 481 | 2 | 28,052 |
-| Total | 761 | | 46,389 |
+| [Bounded](certificates/disk-bounded.json.gz) | 992 | 1,984 | 470,309 |
+| [Tail](certificates/disk-tail.json.gz) | 280 | 280 | 18,337 |
+| [Unrestricted](certificates/disk-free.json.gz) | 481 | 962 | 28,052 |
+| Total | 1,753 | 3,226 | 516,698 |
 
 The [independent integer implementation](certificates/readback/readback.cpp)
-accepted all 1,242 directions. It reconstructs the endpoints and
+accepted all 3,226 directions. It reconstructs the endpoints and
 tests the leaf inequalities without a search or floating point
 arithmetic. Lean proves the error estimates and the implications
 from successful Lean tests to disk support. A kernel proof of a
 particular success requires a separate reduction. The integer
-calculation does not discharge these premises in Lean.
+calculation does not discharge these premises in Lean. The other
+pointwise requirement is the [pair of matrix inequalities](MatrixArchive.md)
+on each rectangle.
 
 At admissible points the smaller mean is positive but can approach
 zero. For the tail the [reverse order](CQC/DiskBounded.lean)
@@ -31,7 +40,9 @@ also uses the locations of the active pivots. The independent reader
 decodes the original weights and checks the sides of each active
 pivot before computing the two contributions.
 
-Of the tail directions, 275 use the sharper table below. The
+The bounded family uses the sharper table below in 340
+directions and the basic table in 1,644 directions.
+Of the tail directions, 275 use the sharper table. The
 remaining five and both orders on the unrestricted records use
 the basic table. The first unrestricted rectangle has separate
 [kernel proofs of both directions](certificates/CQC/DiskUProved.lean).
@@ -92,7 +103,8 @@ the packed weights and signed trial coefficients. Repeated visits
 may use the same proof. A missing forward direction is allowed
 only for a tail record.
 
-The [tail](certificates/CheckT.lean) and [unrestricted](certificates/CheckU.lean)
+The [bounded](certificates/CheckB.lean), [tail](certificates/CheckT.lean)
+and [unrestricted](certificates/CheckU.lean)
 Lean drivers read the trees and evaluate the tests on the original
 record declarations. Independently, the [coefficient reader](certificates/disk_input.py)
 extracts the parameters from all 1,753 regenerated records. The
@@ -116,6 +128,7 @@ It accepts a new output directory for each run.
 
 ~~~sh
 out=$(mktemp -d)
+python3 -IB certificates/disk_archive.py "$out/bounded" --family B
 python3 -IB certificates/disk_archive.py "$out/tail" --family T
 python3 -IB certificates/disk_archive.py "$out/free" --family U
 lake build CQC.DiskCollection
@@ -124,10 +137,13 @@ cmp "$out/report" disk-archive-axioms.txt
 lake env python3 -IB certificates/disk_archive.py "$out/execute" --mode lean --only T01_0001
 ~~~
 
-Each integer run rejects four damaged inputs and verifies the
-whole selected family. The last command executes one tail record
-in Lean. Use `--family U --only U01_0001` for both directions on
-one unrestricted record. Omitting `--only` runs the entire selected
+The reader first checks the exact list of directions, including
+negative tests for omissions, duplicates and invalid flags. Each
+integer run rejects four damaged trees before checking the selected
+directions. For a short arithmetic check use
+`--family B --only B01_0073` or `--family U --only U01_0001`.
+Each of these options tests both directions. The last command in
+the block executes the Lean test on one tail record. Omitting `--only` runs the entire selected
 family, which can take substantially longer. The default is `T`.
 Use `--mode generate` to reproduce inputs without executing a disk test.
 
@@ -166,6 +182,10 @@ also checks the declaration names and compares the dependency
 report. Adding `--generate-only` skips the Lean call. Supplying
 a different U record requests a new calculation, with no prior
 claim that its kernel check has finished.
+
+The test text, the order of the two directions and the choice of
+precision all enter the calculation. A different subdivision with
+the same number of leaves would require a fresh check.
 
 Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed
 the sharper bounds, tree search, independent integer evaluator and

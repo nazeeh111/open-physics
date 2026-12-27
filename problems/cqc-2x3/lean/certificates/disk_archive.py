@@ -25,6 +25,9 @@ import record_replay
 require = cap_replay.require
 # File, SHA-256 after decompression, records, leaves, sharper orders.
 PACKS = {
+    "B": ("disk-bounded.json.gz",
+          "c546f3098459663d8cade470370e787afdb751dd4f6e72cd1269ab012c84e5cb",
+          992,470309,340),
     "T": ("disk-tail.json.gz",
           "6848fde0e9f272a577d7692ed0996bfa165301df7a9c5c31cdab5e4d4236e21b",
           280,18337,275),
@@ -35,6 +38,31 @@ PACKS = {
 STREAM = "b55b3514bd2f14201fab284267d64f5433dd63a2bda41f5187dad3c013124f56"
 
 
+def check_directions(labels, keys):
+    """Exactly one reverse tree and, off the tail, exactly one forward tree."""
+    needed = {(tag, b) for tag in labels for b in ((1,) if tag.startswith("T") else (0, 1))}
+    for tag, b in keys:
+        require(type(b) is int and (tag, b) in needed, "unknown or duplicate direction")
+        needed.remove((tag, b))
+    require(not needed, "missing direction")
+
+
+def direction_controls():
+    labels = {"B01_0001", "T01_0001", "U01_0001"}
+    good = [("B01_0001", 0), ("B01_0001", 1), ("T01_0001", 1),
+            ("U01_0001", 0), ("U01_0001", 1)]
+    check_directions(labels, reversed(good))
+    invalid = [good[:j] + good[j+1:] for j in range(len(good))]
+    invalid += [good + [good[0]], good + [("T01_0001", 0)],
+                [("B01_0001", False)] + good[1:], good[:-1] + [("U01_0001", 2)]]
+    for keys in invalid:
+        try:
+            check_directions(labels, keys)
+        except ValueError:
+            continue
+        raise ValueError("accepted damaged direction list")
+
+
 def prepare(dest,family):
     dest.mkdir(parents=True,exist_ok=False)
     order = record_replay.generate(dest)
@@ -43,19 +71,20 @@ def prepare(dest,family):
     name,digest,total,expected_leaves,tight = PACKS[family]
     labels = {t for t in archive if t.startswith(family)}
     require(len(labels) == total, "family count")
-    indices = {(tag,b) for tag in labels for b in ((1,) if family=="T" else (0,1))}
     data = dest/"coefficients.txt"
     data.write_text("".join(k+"\n"+v for k,v in archive.items()))
     require(cap_replay.hash_source(data) == STREAM, "coefficient stream")
 
     disk_cells.controls()
+    direction_controls()
     raw = gzip.decompress((HERE/name).read_bytes())
     file = dest/"proposals.json"
     file.write_bytes(raw)
     require(cap_replay.hash_source(file) == digest, "changed archive")
+    rows = json.loads(raw)
+    check_directions(labels, ((tag,b) for tag,b,_,_ in rows))
     terms = {}
-    for tag,b,mode,source in json.loads(raw):
-        require(type(b) is int and (tag,b) in indices and (tag,b) not in terms, "orientation or label")
+    for tag,b,mode,source in rows:
         require(mode in ("plain","tight"), "invalid table selection")
         tree = disk_cells.load(source)
         require("\n".join(tree.lines())+"\n" == source, "noncanonical tree")
@@ -66,7 +95,6 @@ def prepare(dest,family):
         leaves = sum(line.startswith("p ") for line in source.splitlines())
         require(len(source.splitlines()) == 2*leaves-1, "incomplete tree")
         terms[tag,b] = (mode,path,leaves)
-    require(set(terms) == indices, "missing record")
     require(sum(v[2] for v in terms.values()) == expected_leaves, "leaf count")
     require(sum(v[0] == "tight" for v in terms.values()) == tight, "precision modes")
     print("Matched",total,"records,",len(terms),"directions and",expected_leaves,"leaves.",flush=True)
@@ -135,7 +163,7 @@ def evaluate(dest,order,tags,terms,family):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("directory",type=Path,help="new output directory")
-    p.add_argument("--family",choices=sorted(PACKS),default="T",help="T for tail, U for unrestricted")
+    p.add_argument("--family",choices=sorted(PACKS),default="T",help="B for bounded, T for tail, U for unrestricted")
     p.add_argument("--only",nargs="+",metavar="TAG",help="e.g. T01_0001 T03_0001")
     p.add_argument("--mode",choices=("generate","integer","lean"),default="integer")
     args = p.parse_args()
