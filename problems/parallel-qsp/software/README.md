@@ -117,6 +117,10 @@ For each possible bin a point sample supplies a lower price. A dynamic program m
 
 The five examples in [profiles](../profiles/) cover slack, an optimum far from proportional counts, complex roots, high multiplicities and thirty threads. Regenerate with `python3 -BOu profile_batch.py example/profiles --write`. Individual instances run in memory. The CLI emits one explicit column per thread even above the degree. The complexity theorem instead compresses excess empty columns to a multiplicity. Use the checker’s `--exact` for rational endpoints instead of rounded outward decimal output. For very large integers the exact printer uses hexadecimal numerator and denominator. The state count can be large when there are many distinct types. The implementation uses the elementary dynamic program from the paper, with dyadic samples in place of a logarithm oracle. It does not implement the general integer cone algorithm.
 
+## Check very large multiplicities without expanding the polynomial
+
+For two threads, [countcuts.py](countcuts.py) searches boxes of multiplicities. Its [reader](countcuts_check.py) independently checks the tree with integer logarithm bounds, continuous norm estimates and capacity tests. The [instructions and evidence](../countcuts/) include an interrupted run, checks against six earlier optima, and a degree-$6(10^{18}+1)$ example with an exact minimizing allocation in 11 instructions. For more than two threads use the preceding multiplicity solver.
+
 ## Compile a direct allocation into rational gates
 
 ~~~sh
