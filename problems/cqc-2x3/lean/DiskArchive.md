@@ -1,0 +1,136 @@
+# Disk support for the tail and unrestricted families
+
+[Proof map](Cover.md) · [Disk tests](DiskChecks.md) · [Lean checks](DiskArchiveChecks.lean) · [Dependencies](disk-archive-axioms.txt)
+
+## Scope of the calculations
+
+Two families of [records](Records.md) admit the following numerical
+certificates. The terms *tail* and *unrestricted* name types of trial
+in the proof. Both families cover specified regions of the qubit
+means. The bounded family is a separate part of the cover.
+
+| Trial | Rectangles | Directions per rectangle | Leaves |
+| --- | ---: | ---: | ---: |
+| [Tail](certificates/disk-tail.json.gz) | 280 | 1 | 18,337 |
+| [Unrestricted](certificates/disk-free.json.gz) | 481 | 2 | 28,052 |
+| Total | 761 | | 46,389 |
+
+The [independent integer implementation](certificates/readback/readback.cpp)
+accepted all 1,242 directions. It reconstructs the endpoints and
+tests the leaf inequalities without a search or floating point
+arithmetic. Lean proves the error estimates and the implications
+from successful Lean tests to disk support. A kernel proof of a
+particular success requires a separate reduction. The integer
+calculation does not discharge these premises in Lean.
+
+At admissible points the smaller mean is positive but can approach
+zero. For the tail the [reverse order](CQC/DiskBounded.lean)
+cancels the common factor of its square before the interval tests.
+For the unrestricted family the [first order](CQC/DiskFreeEntry.lean)
+also uses the locations of the active pivots. The independent reader
+decodes the original weights and checks the sides of each active
+pivot before computing the two contributions.
+
+Of the tail directions, 275 use the sharper table below. The
+remaining five and both orders on the unrestricted records use
+the basic table. The first unrestricted rectangle has separate
+[kernel proofs of both directions](certificates/CQC/DiskUProved.lean).
+Those proofs use their own subdivisions. The [paper](../paper/cover.pdf)
+has a separate verification on the entire cover.
+
+## Contact tables
+
+Put $s=X^2$, $t=Z^2$, $s+t\le R<1$, $c=79/100$. In degree $i$ write
+
+$$
+ p_i=\sum_{j=0}^i t^j(s+t)^{i-j},\qquad
+ q_i=\sum_{j=0}^i s^j(s+t)^{i-j}.
+$$
+
+The [polynomial identities](CQC/VerticalPolynomial.lean) and
+[coefficient formulas](CQC/VerticalCoefficients.lean) give the
+terms of $K$, $D$ and $W$ respectively as
+
+$$
+ \frac{(p_i+q_i)/(i+2)-ct^i}{2i+3},\quad
+ \frac{q_i-ct^i}{2i+3},\quad
+ \frac{p_i-c(i+1)t^i}{2i+3}.
+$$
+
+Every term is nonnegative. Since $p_i,q_i\le(i+1)R^i$, the first
+is at most $2R^i/(2i+3)$ and the second is at most $R^i/2$. If
+$s\ge1/2$, then $s p_i=(s+t)^{i+1}-t^{i+1}\le R^i$. This gives
+the same improved bound for the third term as for the first. For
+$n$ terms retained, let $E=R^n/(1-R)$. Summation gives
+
+| Cost | Upper bound on the omitted sum |
+| --- | --- |
+| $K$ | $2E/(2n+3)$ |
+| $D$ | $E/2$ |
+| $W$ if $s\ge 1/2$ | $2E/(2n+3)$ |
+| $W$ otherwise | $E$ |
+
+[DiskSharp](CQC/DiskSharp.lean) proves these estimates and
+[DiskTighter](CQC/DiskTighter.lean) applies them to the contact
+table. The improved $W$ estimate requires a verified lower bound
+on the entire range of $s$. Tables at variable arguments keep the
+original bounds. [DiskRefined](CQC/DiskRefined.lean) transports
+the modified initial table to the same analytic inequality and
+proves that caching after a horizontal cut preserves the test.
+
+## Subdivision and readback
+
+Each interior node specifies which of the two rectangle coordinates
+or the horizontal probe to bisect. A leaf specifies truncation
+orders and a rule. Both children include the midpoint. There is
+no list of sampled vertical coordinates. Each of the [leaf
+inequalities](DiskChecks.md) covers the full admissible vertical
+interval. The [collection theorem](CQC/DiskCollection.lean)
+requires a matching record for every visit, including both
+the packed weights and signed trial coefficients. Repeated visits
+may use the same proof. A missing forward direction is allowed
+only for a tail record.
+
+The [tail](certificates/CheckT.lean) and [unrestricted](certificates/CheckU.lean)
+Lean drivers read the trees and evaluate the tests on the original
+record declarations. Independently, the [coefficient reader](certificates/disk_input.py)
+extracts the parameters from all 1,753 regenerated records. The
+integer implementation recomputes the [dyadic operations](certificates/readback/readback.hpp), the
+[three term sums and their differences](certificates/readback/readback-costs.hpp)
+and the subdivision checks. The units are $2^{-43}$. All products
+are computed in signed 128-bit arithmetic. Each input to a product
+of quadratic models has coefficient one-norm plus maximum absolute
+remainder at most $2^{63}-1$. Consequently each convolution sum and
+the sum of discarded absolute products are less than $2^{126}$,
+leaving room for the rounding allowance. Conversion to the 64-bit
+grid representation checks the result. An out-of-range intermediate
+or a missing node fails the run.
+
+## Reproduction
+
+Use the pinned project, Python 3.10 or newer and a C++17 compiler
+with a signed 128-bit integer type. The [replay](certificates/disk_archive.py)
+checks both the decompressed data and the reconstructed inputs.
+It accepts a new output directory for each run.
+
+~~~sh
+out=$(mktemp -d)
+python3 -IB certificates/disk_archive.py "$out/tail" --family T
+python3 -IB certificates/disk_archive.py "$out/free" --family U
+lake build CQC.DiskCollection
+lake env lean -DwarningAsError=true DiskArchiveChecks.lean > "$out/report"
+cmp "$out/report" disk-archive-axioms.txt
+lake env python3 -IB certificates/disk_archive.py "$out/execute" --mode lean --only T01_0001
+~~~
+
+Each integer run rejects four damaged inputs and verifies the
+whole selected family. The last command executes one tail record
+in Lean. Use `--family U --only U01_0001` for both directions on
+one unrestricted record. Omitting `--only` runs the entire selected
+family, which can take substantially longer. The default is `T`.
+Use `--mode generate` to reproduce inputs without executing a disk test.
+
+Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed
+the sharper bounds, tree search, independent integer evaluator and
+Lean transfer, building on the coordinated theory of the vertical
+inequality and the recorded cover. See [prior work](../PRIOR.md).
