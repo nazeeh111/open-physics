@@ -10,7 +10,7 @@ The two terms on the left are classical mutual informations of separate measurem
 
 **The investigation is paused.** The paper gives a computer-assisted proof. The [Lean proof](lean/PhysicalReplay.md) covers several regions unconditionally and reduces the full result to one [finite calculation](lean/Table.md). That calculation has passed outside Lean. Its complete verification in the Lean kernel and external peer review of the paper are pending.
 
-**New to the proof?** The [six-page illustrated guide](paper/reader.pdf) starts with two measurement tables you can check by hand. Page 3 plots the smallest gap as the coherence changes. Page 5 maps the proof regions and explains what happens at zero eigenvalues. [LaTeX](paper/reader.tex) · [Source and example check](paper/arxiv/reader.tar.gz)
+**New to the proof?** The [six-page illustrated guide](paper/reader.pdf) starts with two measurement tables you can check by hand. Page 3 plots the smallest gap as the coherence changes. [Move the slider in Figure 1](https://nazeeh111.github.io/research/cqc-2x3/#worked-example) to see the second table change and follow the gap in bits. Page 5 maps the proof regions and explains what happens at zero eigenvalues. [LaTeX](paper/reader.tex) · [Source and example check](paper/arxiv/reader.tar.gz)
 
 **A test using one measured table.** The [seven-page note](paper/price.pdf) bounds the unknown second table using a dephased reference. It gives certified gaps for entangled families of every rank. [Lean proof of the bound](lean/Transport.md) · [LaTeX](paper/price.tex) · [Source and verifier](paper/arxiv/price.tar.gz)
 
@@ -18,7 +18,7 @@ The two terms on the left are classical mutual informations of separate measurem
 
 **Where to look in the paper.** Figure 1 on page 3 compares both tables with the gap in bits. Figure 2 on page 6 locates the three types of rectangle. Figure 3 on page 27 enlarges a single slice and shows exactly where the supporting-plane argument takes over. The [figure check](checks/cover/recheck/figures.py) reads the same closed intervals as the proof verifier.
 
-## When can both settings extract all the information?
+## When does equality hold?
 
 Products give equality. Every other equality state has the following form, up to exchanging the settings. Let $Z$ be the difference of the qubit projections for $Q_A$ and $\tau=\rho_B$. Then
 
@@ -41,7 +41,11 @@ If both means are nonzero, every nonproduct state has a strictly positive gap. E
 
 ## How the proof covers the continuum
 
-Two estimates for the loss of information under measurement pay for a Jensen difference that can have either sign. Keeping both orders of measurement leads to a scalar inequality on the entire disk of conditional means and a polynomial matrix comparison for the qutrit. Only the two **unconditional** qubit means determine which tests to use.
+Measuring one setting cannot reveal more information than the original state contains. Applying that fact separately to the two settings would count the same information budget twice. To bound the sum, the proof keeps track of what Bob loses when he measures the qutrit.
+
+Page 4 of the [guide](paper/reader.pdf) writes the gap as a sum of three terms. Two are losses of information and are always nonnegative. The third compares a function of the average qubit state with its values on the conditional states. It can be negative, even with just two conditional states. The key estimate shows that the two losses together cover any such shortfall.
+
+Using both orders of measurement gives one inequality for numbers in a disk and matrix inequalities for the qutrit. Only the two **unconditional** qubit means determine which tests to use. The conditional means still range over the whole disk.
 
 - The axes, the square $z\le 1/5$ and the cap $z\ge 1999/2000$ have separate estimates.
 - In the middle, 1,753 closed rectangles and a supporting-plane argument cover the sorted disk. Exact Gram matrix identities and interval bounds certify the inequalities throughout each rectangle. No state or conditional probability is rounded to a nearby grid point.
@@ -49,7 +53,7 @@ Two estimates for the loss of information under measurement pay for a Jensen dif
 
 The [verification guide](checks/cover/README.md) describes the computer-assisted proof in the paper. In the [Lean development](lean/Cover.md), the sign and equality cases hold at every rank for a [fair readout or the supporting-plane region](lean/Sector.md) and for [both closed regions](lean/Regions.md), $z\le 1/5$ and $z\ge1999/2000$. The [support formulation](lean/Support.md) states the bound with the two overlap constants and explicitly excludes zero masses from the logarithms. Regenerated integer proofs cover all ten [small-square comparisons](lean/SquareProof.md) and both [cap endpoints](lean/CapProof.md).
 
-The [all-rank implication](lean/Tiles.md) combines the [information estimates](lean/Information.md), [two trial orders](lean/Trials.md) and [coefficient reductions](lean/Comparisons.md). The [combined replay](lean/Archive.md) proves the equivalence between the tests on 5,421 visits and those on 1,753 records. The [discrete checks](lean/RectangleChecks.md) cover all 33,504 signed moment matrices, the auxiliary costs and the pivot and deletion conditions. Lean also proves all [77 fixed comparisons](lean/FixedComparisons.md). It proves the [inequality on two adjoining closed rectangles](lean/PhysicalReplay.md) at every rank. The [unrestricted Lean statement](lean/certificates/CQC/GlobalRelease.lean) requires a proof that the [finite table](lean/Table.md) passes. Independent integer calculations passed all 100,944 matrix controls and all 3,226 disk directions. A kernel proof of all these successes and external peer review of the preprint remain outstanding.
+The [all-rank implication](lean/Tiles.md) combines the [information estimates](lean/Information.md), [two trial orders](lean/Trials.md) and [coefficient reductions](lean/Comparisons.md). The [combined replay](lean/Archive.md) proves the equivalence between the tests on 5,421 visits and those on 1,753 records. The [discrete checks](lean/RectangleChecks.md) cover all 33,504 signed moment matrices, the auxiliary costs and the pivot and deletion conditions. Lean also proves all [77 fixed comparisons](lean/FixedComparisons.md). It proves the [inequality on three closed rectangles](lean/PhysicalReplay.md) at every rank. The [map](lean/row-map.svg) shows the exact ranges of the two absolute means. The [unrestricted Lean statement](lean/certificates/CQC/GlobalRelease.lean) requires a proof that the [finite table](lean/Table.md) passes. Independent integer calculations passed all 100,944 matrix controls and all 3,226 disk directions. The [formal proof](lean/certificates/CQC/ThreeRows.lean) leaves 1,750 row calculations open in Lean. External peer review of the preprint is pending.
 
 [Open Quantum Problems, PN5](https://openquantumproblems.com/np/PN5) lists the result as a claimed positive solution. Its [catalogue review](PRIOR.md#catalogue-review-26-december-2026) reports a full replay of the archived verifier and a separate numerical comparison. The review concerned the 24 December version.
 

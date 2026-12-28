@@ -13,13 +13,13 @@ be replayed separately. The Lean proof covers the following steps.
 | [Fair and supporting-plane regions](Sector.md) | The sign and the equality classification hold at every rank under the stated conditions on the means. |
 | [Small square and cap](Regions.md) | The sign and classification also hold if the larger absolute qubit mean is at most $1/5$ or at least $1999/2000$. This uses [ten square comparisons](SquareProof.md) and [two endpoint inequalities](CapProof.md). |
 | [Fixed comparisons](FixedComparisons.md) | All 77 qutrit matrix inequalities needed for the rectangle argument hold. Those proofs can be reused wherever a rectangle calls for the same comparison. |
-| [Two adjoining rectangles](PhysicalReplay.md) | The inequality, equality cases and variance bound hold if $x\le 1/100$ and $59/160\le z\le 2/5$, or if $x\le1/25$ and $3/8\le z\le2/5$. This includes $x=0$ and states of every rank. |
+| [Three closed rectangles](PhysicalReplay.md) | The inequality, equality cases and variance bound hold on the two adjoining rectangles and on the separate strip $x\le 1/50$, $1/4\le z\le 21/80$. The [map](row-map.svg) gives all six intervals. This includes $x=0$ and states of every rank. |
 
 Here $x\le z$ are the absolute means of the two qubit scores, each with outcomes $+1$ and $-1$.
 
-**What remains in Lean.** The [explicit theorem in bits](certificates/CQC/GlobalRelease.lean) takes one finite hypothesis in addition to the state and basis assumptions. Its name is `Concrete.passed = true`. The [table proof](Table.md) explains how the two numerical tests on every entry imply the estimates throughout the cover. The [matrix replay](MatrixArchive.md) and the [disk replay](DiskArchive.md) passed on all 1,753 entries using independent integer programs. A kernel proof of success on the entire table remains outstanding.
+**What remains in Lean.** The [explicit theorem in bits](certificates/CQC/GlobalRelease.lean) takes one finite hypothesis in addition to the state and basis assumptions. Its name is `Concrete.passed = true`. The [table proof](Table.md) explains how the two numerical tests on every entry imply the estimates throughout the cover. The [matrix replay](MatrixArchive.md) and the [disk replay](DiskArchive.md) passed on all 1,753 entries using independent integer programs. The [three proved rows](certificates/CQC/ThreeRows.lean) leave 1,750 addresses to certify in Lean.
 
-[Read the statements and reproduce the applications](PhysicalReplay.md) · [Local dependencies](certificates/physical-region-axioms.txt) · [Global dependencies](certificates/physical-table-axioms.txt)
+[Read the statements and reproduce the applications](PhysicalReplay.md) · [Local dependencies](certificates/three-axioms.txt) · [Global dependencies](certificates/physical-table-axioms.txt)
 
 ## How the checks fit together
 

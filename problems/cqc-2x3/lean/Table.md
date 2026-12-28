@@ -38,7 +38,9 @@ The two independent calculations are external to the Lean kernel. None of their 
 
 The [first complete example](certificates/CQC/FirstRow.lean) uses address 1,272, counting from zero. It is record `U01_0001`. The [matrix identification](certificates/CQC/AddressU01At0001.lean) checks the four series lengths and all 18 pivot orders against the packed entry. The two disk proofs use the strings selected by this very address. The [earlier proof on the same rectangle](VerifiedU01.md) used different approximations for the disk. A proof of the same geometric bound alone cannot justify replacing one string by another.
 
-The theorem `First.row_ok` proves that both tests pass on this row. The [second complete row](certificates/CQC/NextRow.lean) is at address 1,282. It uses the [matrix proof](certificates/CQC/AddressU01At0011.lean) and both [text-based disk proofs](certificates/CQC/DiskPairU01_0011.lean) for record `U01_0011`. Lean checks the strings, the precision in each direction and the address. The theorem `Next.remaining` removes both rows from the global condition, leaving 1,751 addresses.
+The theorem `First.row_ok` proves that both tests pass on this row. The [second complete row](certificates/CQC/NextRow.lean) is at address 1,282. It uses the [matrix proof](certificates/CQC/AddressU01At0011.lean) and both [text-based disk proofs](certificates/CQC/DiskPairU01_0011.lean) for record `U01_0011`. Lean checks the strings, the precision in each direction and the address. The theorem `Next.remaining` removes those two rows from the global condition.
+
+The [interval proof](certificates/interval_replay.py) verifies address 1,273 as well. It checks the packed matrix input and both disk directions for `U01_0002`, then joins its result to `First.row_ok`. The [three-row theorem](certificates/CQC/ThreeRows.lean) combines this pair with `Next.row_ok`. Its equivalence `Concrete.remaining` leaves **1,750 addresses**. The [picture of these rows](PhysicalReplay.md) shows why consecutive addresses need not be neighbors in the plane.
 
 At address 1,023, record `T02_0008`, the [matrix proof](certificates/CQC/MatrixT02At0008.lean) and its [link to the table](certificates/CQC/AddressT02At0008.lean) establish the matrix part. The [reports](certificates/ordered-rows-axioms.txt) list the dependencies of these deductions.
 
@@ -69,5 +71,25 @@ To run additional numerical checks in the same invocation, append one of the fol
 | `--all` | Compile and evaluate the entire table. This can take substantial time. |
 
 The [Lean program](certificates/RunTable.lean) reports an index only after both tests succeed. The driver verifies the index, all four endpoints, the matrix leaf count and the number of disk directions before accepting a line. The four examples use 72 control matrices and seven directions with 175 disk cells. Numerical execution is useful for finding a bad input. The dependency reports distinguish it from a theorem about the result.
+
+## Kernel proofs for a range of addresses
+
+Give the [interval driver](certificates/interval_replay.py) the first address and the address immediately after the last one. For instance, the following command verifies the two actual entries 1272 and 1273 after the setup above.
+
+~~~sh
+lake env python3 -IB certificates/interval_replay.py "$out/pair" 1272 1274
+~~~
+
+The pair uses 118 modules and 55 declaration reports. The [additional reports](certificates/interval-axioms.txt) cover the interval rules and both entries. At 1272 the driver reuses the expanded proof of the first row. At 1273 it generates a [matrix proof](certificates/CQC/ProofMatrix1273.lean) and a [disk proof](certificates/CQC/ProofDisk1273.lean) by kernel reduction. The [join](certificates/CQC/Range1272To1274.lean) gives the [interval theorem](certificates/CQC/IntervalConclusion.lean). The driver compares all four generated sources byte for byte with the published files. The matrix proof was also replayed independently in a Lean environment containing its imports. The [application to all three rectangles](PhysicalReplay.md#reproduction) uses a larger set of imports.
+
+By default the program reuses the first proof whenever address 1272 occurs. It generates both tests at every other address. Pass `--recompute` to generate both tests at 1272 as well. A block of at most 16 addresses becomes a theorem `Segment lo hi`. It says every address $i$ with $\mathrm{lo}\le i<\mathrm{hi}$ passes. The [joining lemma](certificates/CQC/RowIntervals.lean) requires the right endpoint of one interval to be the left endpoint of the next. For example, proofs on $[0,3)$ and $[4,6)$ cannot be joined across the missing address 3.
+
+To inspect the schedule for the entire table without carrying out the arithmetic, run
+
+~~~sh
+python3 -IB certificates/interval_replay.py "$out/plan" 0 1753 --generate-only
+~~~
+
+The schedule contains 3,729 modules, including 110 blocks. We checked the coverage and the final joining argument with the block statements as explicit hypotheses. **The remaining work is to certify the arithmetic inside the blocks.** Removing `--generate-only` asks Lean to perform those reductions. Even one row can take substantial time. Only a successful proof for $[0,1753)$ would supply `all_passed`. No run reads numerical results into a proof.
 
 Nazeeh Abdul-Hadi directed the research. OpenAI Codex developed the matrix and disk checkers in coordinated sessions, proved the common implication and independently reconstructed the ordered inputs.
