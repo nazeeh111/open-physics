@@ -8,13 +8,15 @@ lake build
 lake env lean -DwarningAsError=true Acceptance.lean
 ~~~
 
-The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 60 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
+The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 77 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
 
 ## What the new finite proofs cover
 
 - [Powers](PQSP/Powers.lean) gives the integer restriction for a supplied row of the inverse operator, the cancellation and lower bound for alternating sums, and the two-boundary comparison. It also checks how the two error terms give the square-root rate, an elementary signed lower bound and a sufficient trial ceiling.
 - [Prices](PQSP/Prices.lean) checks the signed dual inequality, the treatment of the largest frequency, a geometric-sum identity, the signed price calculation and trial inequalities at powers 13 and 15. The last theorem needs control of the probability at index six for power five. The bound on the total probability alone would be too weak.
 - [Spread](PQSP/Spread.lean) checks the quadratic penalty for a shift spread equally over several sites, the total, individual load and sign inequalities, integer rounding choices, the first-moment sign and the final parameter calculation.
+- [Bands](PQSP/Bands.lean) treats the weighted penalty and marker sums. The two endpoint changes turn a set of explicit inequalities into the exponent $5/6$, with errors. The analytic comparison estimates are hypotheses.
+- [Orbit](PQSP/Orbit.lean) turns an overlapping chain and a disjoint chain of the same length and advance into a bound for every whole number of periods. It also checks the cubic bound for the intervals at repeated Chebyshev roots. The radius enclosures use [independent code](../orbits/).
 
 These are finite steps in the [Chebyshev](../paper/powers.pdf) and [interval count](../paper/spread.pdf) arguments. The hypotheses of each Lean declaration identify the inputs still supplied by the paper. No formal claim is made here for the continuous kernel, the full multiscale construction, the positive word decomposition or any benchmark file.
 
