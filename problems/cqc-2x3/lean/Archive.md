@@ -8,7 +8,7 @@ The [combined table test](Table.md) instantiates the two numerical checks at all
 
 The main application in this directory takes a positive semidefinite complex matrix of order six and trace one, and two unitary bases on each side. The two local squared overlaps are $1/2$ and $1/3$. Its [information functions](Support.md) sum over strictly positive cells or eigenvalues, with multiplicity. Thus a vanishing marginal probability never occurs in a logarithmic denominator.
 
-The [global implication](certificates/CQC/ArchiveConclusion.lean) has three mathematical inputs in addition to the state and bases.
+The [general implication](certificates/CQC/ArchiveConclusion.lean) has three mathematical inputs in addition to the state and bases. The [final application](PhysicalReplay.md) supplies the first and reduces the other two to a single calculation with fixed inputs.
 
 | Input | Required statement |
 |---|---|

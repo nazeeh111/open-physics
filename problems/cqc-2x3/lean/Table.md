@@ -1,6 +1,6 @@
 # One finite test for the middle of the proof
 
-[The proof in the paper](../paper/cover.pdf) · [How the index works](Archive.md) · [Matrix data](MatrixArchive.md) · [Disk data](DirectionTable.md)
+[The proof in the paper](../paper/cover.pdf) · [All-rank applications](PhysicalReplay.md) · [How the index works](Archive.md) · [Matrix data](MatrixArchive.md) · [Disk data](DirectionTable.md)
 
 The input is a fixed collection of integers and subdivision trees. The test takes no state, no basis and no continuous parameter. Lean proves that a successful result supplies the rectangle estimates used in the proof. **Certifying that result inside Lean is a separate task.**
 

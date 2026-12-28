@@ -14,7 +14,7 @@ In the namespace `CQC.Cover.Boxes.Recorded.U01`, `accepted` checks a pair of cer
 
 `verified` proves all the trial conditions on the entry with **no hypotheses**. It includes the signed moments, auxiliary costs and pivot conditions. Its conclusion concerns the trial on admissible coordinates. The physical conclusions `regional` and `quantitative` also take the [fixed comparisons](RectCatalog.md) as an input. Neither requires anything about the remaining rectangles.
 
-With that input, the sign and equality classification hold throughout this rectangle at every rank. At $x=0$ the argument uses the [fair case](Sector.md). For $x>0$ the gap $G_2$ in bits and the [variance reserve](CQC/CoverBasis.lean) satisfy
+The [all-rank theorem](certificates/CQC/FirstRegion.lean) now supplies the [77 fixed comparisons](FixedComparisons.md) as well. It proves the sign, classifies equality and gives a quantitative bound with no remaining certificate hypothesis. The [replay guide](PhysicalReplay.md) gives the exact statements and commands. At $x=0$ the sign follows from the [fair case](Sector.md) and the lower bound follows from [an inward limit](CQC/ClosedAxis.lean). On the entire closed rectangle the gap $G_2$ in bits and the [variance reserve](CQC/CoverBasis.lean) satisfy
 
 $$
  (\ln 2) G_2 \ge V/400000000 .
