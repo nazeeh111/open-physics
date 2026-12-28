@@ -82,6 +82,7 @@ def check(p, data, d):
 
 def validate_terminal(data, d):
     """A separate reconstruction of the constant-size terminal identity."""
+    integer(d, 1)
     k = 50
     n = 2 * k + 1
     left = [0] * (n + 1)
@@ -106,6 +107,24 @@ def validate_terminal(data, d):
 
 def exceptional():
     """All half-unit words used in the order-independent p=5 argument."""
+
+    # The seven-term primal at m=2, in the ordinary power basis.
+    # Substitution x=T_(m/2) preserves the identity and scales both bins.
+    from algebra import power
+    from basis_check import identity
+    from cases import cheb
+
+    primal = [
+        ((), -17),
+        ((2, 2), 80),
+        ((2, 2, 2, 2), 1040),
+        ((2, 2, 4), 920),
+        ((4, 4), 25),
+        ((5,), -32),
+        ((5, 5), 32),
+    ]
+    _, cost, cap = identity(power(cheb(2), 10), 2, [(w, Q(v, 2048)) for w, v in primal])
+    require(cost == Q(1073, 1024) and cap == 5, "exceptional upper bound")
 
     # Z at integer coordinates twice the index in units m/2, multiplied by 8.
     def score(j):
@@ -134,8 +153,37 @@ def exceptional():
     return n
 
 
+def validate_words(p, data, d, stream):
+    """At order two, check each emitted pair against the proved identity."""
+    from collections import Counter
+
+    q = p // 2
+    step = 2**p
+    # Four terms restore the signed top and the affine correction.
+    e = Q(2, step)
+    c = Q(p, p - 1) * (1 - (-1) ** q * e)
+    expected = (
+        ((2,) * q, (2,) * q, c / 2),
+        ((), (), (1 - c + e) / step),
+        ((p,), (), -8 * e / step),
+        ((p,), (p,), 8 * e / step),
+    )
+    stream = iter(stream)
+    for row in expected:
+        require(next(stream, None) == row, "signed affine terms")
+    for ((i, a, w), n), (left, right, coef) in zip(data.items(), stream, strict=True):
+        required = Counter(2 * t for t in w)
+        required[2] += a
+        required[4] += i
+        require(
+            Counter(left + right) == required and max(sum(left), sum(right)) <= p,
+            "emitted terms or packing",
+        )
+        require(coef * d * step == n * 2**a, "emitted coefficient")
+
+
 def replay(powers):
-    from power_exact import expansion, price, terminal
+    from power_exact import emit, expansion, price, terminal
 
     print("Half-unit words checked:", exceptional())
     validate_terminal(*terminal())
@@ -143,8 +191,9 @@ def replay(powers):
     for p in powers:
         data, d = expansion(p)
         result = check(p, data, d)
+        validate_words(p, data, d, emit(2, p, data, d))
         require(result == price(p), "incorrect signed amplitude")
-        print(p, len(data), d.bit_length(), flush=True)
+        print(p, len(data), d.bit_length(), "coefficients and lists OK", flush=True)
 
 
 if __name__ == "__main__":

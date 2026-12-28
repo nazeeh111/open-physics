@@ -224,7 +224,11 @@ def lists(m, p):
     expansion() if a compact representation is preferable.
     """
     require(integer(m, 2) % 2 == 0, "even m needed")
-    t, d = expansion(p)
+    yield from emit(m, p, *expansion(p))
+
+
+def emit(m, p, t, d):
+    """Stream the terms of an already constructed expansion."""
     q = p // 2
     u = 4**q
     v = Q(p * (u - (-1) ** q), (p - 1) * u)
@@ -238,10 +242,12 @@ def lists(m, p):
         b = [[], []]
         for j, letter in enumerate(reversed(h)):
             b[j].append(letter)
-        for _ in range(i):
-            b[sum(b[0]) > sum(b[1])].append(2)
-        for _ in range(a):
-            b[sum(b[0]) > sum(b[1])].append(1)
+        loads = list(map(sum, b))
+        for many, size in ((i, 2), (a, 1)):
+            for _ in range(many):
+                side = int(loads[0] > loads[1])
+                b[side].append(size)
+                loads[side] += size
         require(max(map(sum, b)) <= q, "packing failed")
         yield (
             tuple(m * x for x in b[0]),

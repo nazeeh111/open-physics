@@ -58,3 +58,20 @@ class WordPrices(unittest.TestCase):
         for p in (1, 5, 10, False):
             with self.assertRaises(ValueError):
                 expansion(p)
+
+    def test_terminal_denominator_and_output(self):
+        for d in (0, False, -1):
+            with self.assertRaises(ValueError):
+                validate_terminal({}, d)
+        from power_exact_check import validate_words
+
+        data, d = expansion(15)
+        rows = list(lists(2, 15))
+        validate_words(15, data, d, rows)
+        left, right, c = rows[-1]
+        with self.assertRaises(ValueError):
+            validate_words(15, data, d, [*rows[:-1], (left, right, c + 1)])
+        with self.assertRaises(ValueError):
+            validate_words(15, data, d, [*rows[:-1], (left + (1,), right, c)])
+        with self.assertRaises(ValueError):
+            validate_words(15, data, d, rows[:-1])
