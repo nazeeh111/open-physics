@@ -6,7 +6,9 @@ The [companion verification record](leakage/README.md#reproduction) covers a sec
 
 ## Five checks on one word
 
-The [25-page paper](nullity/nullity.pdf) proves the single-word restriction without a purity assumption. All 35 members of the [source archive](nullity/arxiv/nullity.tar.gz) matched their sources, the extracted manuscript reproduced the PDF byte for byte and every page was visually inspected. Both verification paths ran from the extracted source and reproduced the original records.
+The [illustrated 25-page paper](nullity/nullity.pdf) proves the single-word restriction without a purity assumption. All 36 members of the [source archive](nullity/arxiv/nullity.tar.gz) matched their sources. Building from the extracted files reproduced the PDF byte for byte. Every page was inspected.
+
+The 25 ancillary files are byte-identical to those in the [verified calculation](https://github.com/nazeeh111/open-physics/tree/1f99929ff5e56ca9f926190fa949aa35dabf0770/problems/seven-qubit-qutrit/nullity). The full solver and audit figures below are from that calculation. The new archive was also tested on groups 11, 20, 67, 87 and 88. The diagram checks reconstructed the three graph identifiers from their edges, the Pauli commutation rule on all 105 pairs and the counts in the last diagram from the case record.
 
 * All 2,097,152 labelled graphs were screened. The 505,560 retained graphs belong to three orbits. All 8,001 transformations of check spaces were verified, covering 198 representatives. The sign and rank tests gave 770 patterns in 129 groups.
 * A separate integer checker replayed all 155 systems, including repeated stages. The [record](nullity/checks/replay.json) contains summaries and digests only. The checker reconstructs the proof and does not trust the record.
@@ -15,8 +17,8 @@ The [25-page paper](nullity/nullity.pdf) proves the single-word restriction with
 
 | File | SHA-256 |
 | --- | --- |
-| [Paper](nullity/nullity.pdf) | `368451fc8b86a3492c1a48f3addd2f6e89d0fa804b87d73644cf1317d925b905` |
-| [Source and verification programs](nullity/arxiv/nullity.tar.gz) | `fd72fcf0dc9000cb8ccb106308465f54fbf9ad211f91e6b4f28de7deaf574340` |
+| [Paper](nullity/nullity.pdf) | `a04be9193ebedb53f3afa7951aa2f08598a6d3a79bc8da4941c0da1a4e077aac` |
+| [Source and verification programs](nullity/arxiv/nullity.tar.gz) | `0f3996ec3d45bd88be30d5b87528247fe1eb211a9b051b6ff494da8d828d1ba7` |
 | [Case record](nullity/checks/replay.json) | `34c3c836e544eb8da2af6db699a635bb977e06ccac64331f9b5f677b8f56a214` |
 
 ## Measurement support and stabilizer nullity

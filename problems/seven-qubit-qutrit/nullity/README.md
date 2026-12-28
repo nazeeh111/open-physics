@@ -1,6 +1,6 @@
 # How many Pauli checks can be certain on one encoded state?
 
-[Paper](nullity.pdf) · [LaTeX](nullity.tex) · [Source and checking programs](arxiv/nullity.tar.gz) · [Verification guide](checks/README.md)
+[Illustrated paper](nullity.pdf) · [Offline guide](illustrated.html) · [LaTeX](nullity.tex) · [Source and checking programs](arxiv/nullity.tar.gz) · [Verification guide](checks/README.md)
 
 **At most four independent checks, even for one input.** If seven qubits can protect a qutrit against an arbitrary error on one qubit, none of the encoded states can give certain answers to five independent Pauli checks. This holds after rotating any of the seven qubits separately. It also holds when the code has nonzero low-weight Pauli averages.
 
@@ -13,6 +13,28 @@ A qutrit has three independent logical states. An encoding must protect every su
 Start with the 128-dimensional space of seven qubits. Five independent checks with definite answers would successively reduce the allowed space to 64, 32, 16, 8 and then 4 dimensions. The theorem rules out even one encoded vector in **any** such four-dimensional space. Its other two logical directions were free to use all 128 dimensions. In the terminology of stabilizer nullity, seven minus the number of independent definite checks is at least three for every nonzero word.
 
 For example, measure seven independent commuting Pauli checks. This measurement may have an entangled eigenbasis. At least four strings of answers must be possible. If there are exactly four, their bitwise exclusive-or cannot be zero. For ordinary separate measurements on the seven qubits, the earlier bounds are [eleven outcomes](../support/README.md) in general and [nineteen](../sparse/README.md) when all 210 low-weight means vanish.
+
+## A short route through the paper
+
+Each independent commuting check with a prescribed sign halves the number of available dimensions.
+
+$$
+128 \longrightarrow 64 \longrightarrow 32 \longrightarrow 16
+\longrightarrow 8 \longrightarrow 4.
+$$
+
+Start with [page 2](nullity.pdf#page=2). The picture shows the restriction on the first input and the freedom left to the other two. The small matrix below it shows exactly which entries must vanish and which must agree.
+
+| Page | What to look for |
+| --- | --- |
+| [5](nullity.pdf#page=5) | Edges that meet give anticommuting measurements. Three disjoint edges give a commuting triple. |
+| [7](nullity.pdf#page=7) | The three graphs describe possible choices of basis under the five-check assumption. |
+| [9](nullity.pdf#page=9) | In the four-column example, a missing measurement outcome leaves at most one direction for the companions in that block. |
+| [20](nullity.pdf#page=20) | Swapping the probabilities 3/4 and 1/4 changes the average sign from +1/2 to −1/2. |
+| [22–23](nullity.pdf#page=22) | The table and final diagram account for the 129 groups and the branches within them. |
+| [24](nullity.pdf#page=24) | Why the result leaves the general existence question open. |
+
+The [chart and overview](illustrated.html) are a single HTML file. Download and open the file to view it offline. The mathematical paper includes all five figures in its LaTeX source.
 
 ## Why checking three graphs is enough
 
