@@ -1,5 +1,7 @@
 # From the recorded trials to the entropy inequality
 
+The [combined table test](Table.md) instantiates the two numerical checks at all 1,753 addresses. The implications in this page apply to general choices of witnesses as well.
+
 [Statement in bits](certificates/CQC/ArchiveConclusion.lean) · [Certificate formulation](certificates/CQC/ArchiveWitness.lean) · [Dependencies](certificates/archive-axioms.txt) · [Combined replay](certificates/archive_replay.py)
 
 ## Exact scope of the deduction
