@@ -1,0 +1,113 @@
+\section{Verification and conclusion}\label{sec:end}
+
+\subsection{Coverage}
+Table~\ref{tab:counts} records the exclusions in the order used
+by the program. The first support test uses the zero coordinates
+from the sign matrices of~\eqref{eq:cross}. A support reaching
+the last row may have several remaining systems of equations on
+its amplitudes, as in Figure~\ref{fig:map}.
+
+\begin{table}[htbp]
+\centering
+\caption{Successive restrictions on the four-outcome supports.}
+\label{tab:counts}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Test & Excluded & Left\\
+\midrule
+After verified graph and support maps & & $106\,411$\\
+Certain check of weight one or two & $58\,834$ & $47\,577$\\
+Three checks in a product basis & $1\,724$ & $45\,853$\\
+Rotation removes an outcome & $1\,303$ & $44\,550$\\
+Zero means and positive probabilities & $42\,210$ & $2\,340$\\
+First support test & $865$ & $1\,475$\\
+No surviving amplitude case & $1\,394$ & $81$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\proofmap
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Section~\ref{sec:start} a counterexample must have exactly
+four affinely independent outcomes. Section~\ref{sec:bases}
+places the word on a tested support. By
+Sections~\ref{sec:means} and~\ref{sec:lift}, its two companions
+must occur in a retained case. There are 106 such cases.
+In 41 of them the available free rows already fail the neighbor
+test. In one case~\eqref{eq:spin} fails by
+Table~\ref{tab:three}. In the remaining 64 cases every possible
+edge is deleted by the equations and the neighbor test in
+Section~\ref{sec:minors}. This contradicts the independence
+of the two companions.
+\end{proof}
+
+\subsection{How to check the finite calculation}
+The ancillary directory of the source archive contains
+\texttt{checks} and \texttt{audit}. From that directory run
+\begin{verbatim}
+python3 -IB checks/run.py --audit
+\end{verbatim}
+The calculation needs Python 3.11 or later and a C++17 compiler
+with signed 128-bit integers and overflow trapping. It does not
+require a numerical solver. The default run without
+\texttt{--audit} also verifies the maps and the final integer
+identities. The extra checks are described below.
+
+\medskip\noindent\textbf{Exact ranks.}
+For the 35-column systems of~\eqref{eq:lift}, the first
+implementation performs integer elimination with content reduction.
+It limits the magnitude of stored entries to $2^{28}$, so the
+difference of two products is at most $2^{57}$ before reduction.
+An exceeded limit stops the program. Both C++ executables use
+overflow trapping.
+
+For each of the $95\,841$ systems, let $N$ be the number of
+proposed null vectors. The audit checks every matrix-vector product
+over the integers. It separately checks rank $N$ of the vectors
+and rank $35-N$ of the original rows modulo the prime $65\,521$.
+The two modular ranks are lower bounds for the rational ranks,
+since a determinant nonzero modulo the prime is nonzero over the
+integers. The exact zero products give the matching upper bounds.
+This is a dimension certificate over $\C$ as well.
+
+\medskip\noindent\textbf{Coordinate and coefficient checks.}
+The second implementation applies signed Pauli permutations to the
+128 computational entries of graph basis vectors, suppressing their
+common normalization. It compares the cross equations, verifies the
+pivot and free determinants in~\eqref{eq:K}, and reconstructs the
+cubic equations by contracting signed basis vectors.
+It uses a separate implementation of Laurent arithmetic.
+The checks cover $7\,046$ cross rows, $631$ block decompositions
+and $127\,123$ ordered contractions, counting repeated uses.
+The audit takes the proposed supports and the chosen pivots as
+inputs. It checks those pivots and the resulting coefficient
+arrays. It does not independently search for a different
+classification of amplitude cases.
+
+\medskip\noindent\textbf{Witnesses.}
+Across 67 rounds the calculation produces 764 nonempty systems
+of the form~\eqref{eq:row}, comprising $48\,154$ integer equations.
+The replay checks $1\,654$ combinations isolating individual minors.
+In $1\,393$ the remaining coefficient is a single monomial.
+The audit independently multiplies the transposed coefficient
+array by the proposed integer weights and checks nonvanishing
+of the resulting factors.
+
+\newpage
+\subsection{What remains open}
+The argument leaves open both a pure code whose words have
+larger measurement supports and a code with nonzero low-weight
+means. It provides no construction and does not show that five
+outcomes can be attained. The support exclusion uses the zero
+means already in the rotation step, as well as in the cubic
+identities. Extending either argument to arbitrary scalar
+compressions would require additional work.
+
+\section*{Acknowledgments}
+We thank the maintainers of the Quantum Information and Quantum
+Computation Open Problem Zoo. The earlier papers used in the
+argument are identified in Section~\ref{sec:inputs}. OpenAI Codex
+assisted with the mathematics, symbolic search, verification
+programs, figures, exposition and Lean formalization of selected
+steps.

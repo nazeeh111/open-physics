@@ -567,3 +567,9 @@ The [second expansion](certificate/retained/replay.py) keeps both projections in
 ## Combining old and new signs
 
 A first search retuned only the multipliers of the 164 original equations and two further identities. The gain was small. We then used the fact that the differentiated rotations preserve the number of player letters after reduction. This permits exact recovery of the 4,978 nonmass terms of length at most four, without recomputing pivots on longer words. An optimization with explicit absolute values reached its time limit. Optimizing the equivalent linear objective with bounded moment variables instead provided signed multipliers. We combined several choices, rounded their integer coefficients and [verified each of the four comparisons](checks/interval-short.json). Neither the trial vectors used in this search nor a finite list of moment tests supplies a physical strategy above the cubic score.
+
+## Keeping the two single-pass errors separate
+
+The [one-sided estimate](paper/oneway.pdf) factors each column as four right unitary translates of a fixed matrix. Projecting by the spectrum of their average isolates an almost constant part. On the remaining directions, the small first error controls the image under the recheck. A second projection on the left controls the angle. Using one fixed support on the right after translating would lose an orthogonality. The proof instead keeps the support for each cell.
+
+The approximation costs include $\sqrt{\Delta}/t$ and $t^2$ after normalizing the mixed mass to one. Taking $t=\Delta^{1/6}/2$ gives a cube-root error. At zero error we can send $t$ to zero while keeping a penalty for the opposite error. With both errors positive, adding the two reflected inequalities allows a gain. We would need an estimate that retains more of the negative terms or a strategy exploiting this case.

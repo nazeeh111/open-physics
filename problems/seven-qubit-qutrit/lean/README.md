@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 494 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 517 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,16 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Four outcomes in a pure code
+
+[OutcomeFour](Q733/OutcomeFour.lean) adds 23 declarations for the [five-outcome paper](../outcomes/outcomes.pdf). These are the parts proved in Lean.
+
+* The phase ratio has modulus one and gives the conjugate square after multiplication by the probability. The two-entry identity, the scalar cancellation in a rotation, the phase split and the spin comparison are proved under their stated hypotheses.
+* The lifted cross and square equations hold on an additive group of exponent two. Lean proves when a nonzero coordinate forces an equation on the squares and when a zero coordinate in the lifted system forces the corresponding companion coordinate to vanish.
+* The determinant identities explain why a nonzero row is independent of at least one endpoint of a nonzero minor. Lean checks the residual equation on minors, the algebra of isolating a coordinate with integer weights, the incident sums of the pair vectors given their decomposition, and the implication from a factored determinant.
+
+The hypotheses, including the pair decomposition, are explicit. The graph reduction, the physical realization of the local rotations, the branch classification, the actual arrays and the final exhaustive exclusions are outside this module. The [finite proof and independent checks](../outcomes/checks/README.md) supply that part of the argument.
 
 ## Five checks on one word
 
