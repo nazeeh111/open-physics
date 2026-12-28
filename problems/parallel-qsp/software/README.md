@@ -8,6 +8,7 @@ Run the commands here from `problems/parallel-qsp/software/`. The programs use t
 - For an even response with a sharp maximum at zero and simple quartets off the axes, try the [reflected-pair optimizer](../reflection/). Its reader can certify an exact minimizing split even when the excess in squared cost is smaller than machine precision.
 - For repeated quadratics given by large multiplicities, use the [count search](../countcuts/).
 - To check the geometric hypothesis of the sixth paper, use the [marker certificates](../markers/). This is a separate calculation on the original roots.
+- For an even Chebyshev order with repeated roots, read the [power example](../powers/). Try `python3 -BO cheb_power_check.py ../powers/t4-17.json ../powers/t4-17.proof.json`. An input such as `[4,17]` is an order and power only in this specialized tool.
 
 ## Solve an input
 

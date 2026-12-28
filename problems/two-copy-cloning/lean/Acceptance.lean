@@ -1497,3 +1497,49 @@ example (p d w : ℝ) (hd : 0 ≤ d) (hw : w < 611/1000)
 #print axioms Cloning.Parity.mixedShare
 #print axioms Cloning.Parity.bitScore
 #print axioms Cloning.Parity.defectCeiling
+
+/-- Positive forms, including arbitrary projective blocks, may be retained. -/
+example {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (x y : V) :
+    2 * ⟪x,y⟫ - ‖y‖^2 ≤ ‖x‖^2 := Cloning.Retained.projected x y
+
+/-- Check the gain in probability units using just the printed rational tables. -/
+example : 684/10^10 < Cloning.Increments.point/4 - Cloning.Retained.threshold :=
+  Cloning.Retained.improvement
+
+#print axioms Cloning.Retained.projected
+#print axioms Cloning.Retained.projectedSum
+#print axioms Cloning.Retained.keep
+#print axioms Cloning.Retained.atValue
+#print axioms Cloning.Retained.tangent
+#print axioms Cloning.Retained.signed
+#print axioms Cloning.Retained.interpolate
+#print axioms Cloning.Retained.twoMasses
+#print axioms Cloning.Retained.segment
+#print axioms Cloning.Retained.four
+#print axioms Cloning.Retained.located
+#print axioms Cloning.Retained.parameters
+#print axioms Cloning.Retained.numbers
+#print axioms Cloning.Retained.improvement
+#print axioms Cloning.Retained.startingBand
+#print axioms Cloning.Retained.strict
+#print axioms Cloning.Retained.assembled
+
+/-- Apply the signed comparison on a finite family of terms. -/
+example {I : Type*} [Fintype I] (c m w : I → ℝ) (h : ∀ i, |m i| ≤ w i) :
+    (∑ i, c i*m i) ≤ ∑ i, |c i| * w i :=
+  Cloning.Short.absPair c m w h
+
+/-- The new bound is strictly smaller, assuming the hypotheses for each proof. -/
+example : 38/10^10 < Cloning.Retained.threshold - Cloning.Short.bound :=
+  Cloning.Short.constants.2.2.2
+
+#print axioms Cloning.Short.subtract
+#print axioms Cloning.Short.remove
+#print axioms Cloning.Short.absPair
+#print axioms Cloning.Short.cheaper
+#print axioms Cloning.Short.constants
+#print axioms Cloning.Short.exactSigns
+#print axioms Cloning.Short.masses
+#print axioms Cloning.Short.both
+#print axioms Cloning.Short.row
+#print axioms Cloning.Short.assembled

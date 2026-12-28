@@ -114,3 +114,52 @@ example : ∃ U L x y : ℝ, L ≤ U ∧ L ≤ 1 ∧
     5/6 < (U+L)/2 ∧ 5/6 < (x-y)/2 := by
   refine ⟨11/13,11/13,7/13,-15/13,by norm_num,by norm_num,?_,by norm_num,by norm_num,by norm_num⟩
   exact le_max_of_le_right (by norm_num)
+
+#check PQSP.Spread.penalty
+#check PQSP.Spread.scales
+#print axioms PQSP.Spread.penalty
+#print axioms PQSP.Spread.total
+#print axioms PQSP.Spread.load
+#print axioms PQSP.Spread.mean_bound
+#print axioms PQSP.Spread.choices
+#print axioms PQSP.Spread.moment
+#print axioms PQSP.Spread.scales
+
+-- The cost of changing a total by two is four in the quadratic term,
+-- whether a request uses one site or several.
+example {ι : Type*} (s : Finset ι) (a : ι → ℝ) (hs : 0 < s.card) :
+    (s.card : ℝ) * (∑ i ∈ s, (a i + 2 / s.card)^2) =
+      (s.card : ℝ) * (∑ i ∈ s, (a i)^2) + 4 * (∑ i ∈ s, a i) + 4 := by
+  convert PQSP.Spread.penalty s a 2 hs using 1
+  ring
+
+#check PQSP.Powers.row
+#check PQSP.Powers.signed
+#print axioms PQSP.Powers.row
+#print axioms PQSP.Powers.telescope
+#print axioms PQSP.Powers.drift
+#print axioms PQSP.Powers.boundaries
+#print axioms PQSP.Powers.scale
+#print axioms PQSP.Powers.signed
+#print axioms PQSP.Powers.trials
+
+-- A tight cap comparison uses the strict lower bound on amplitude.
+example (A : ℝ) (a : 1 < A) (b : A ≤ 1+50/(2:ℝ)^23) :
+    ⌈73780 * A^2⌉₊ = 73781 :=
+  PQSP.Powers.trials 23 A (le_refl _) a b
+
+#check PQSP.Prices.dual
+#check PQSP.Prices.five
+#print axioms PQSP.Prices.dual
+#print axioms PQSP.Prices.top
+#print axioms PQSP.Prices.reduce
+#print axioms PQSP.Prices.formula
+#print axioms PQSP.Prices.fifteen
+#print axioms PQSP.Prices.thirteen
+#print axioms PQSP.Prices.five
+
+-- The lower comparison needs the atom at six, not just the total
+-- probability of an integer sum. The weaker inequality can be negative.
+example : (1-(3/8 : ℝ))/8 - (3/8)/4 < 0 := by norm_num
+example : ⌈73780 * (3758112881/(3758096384:ℝ))^2⌉₊ = 73781 :=
+  PQSP.Prices.fifteen _ (by norm_num) (le_refl _)

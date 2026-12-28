@@ -36,3 +36,5 @@ python3 -BOu marker_batch.py ../markers
 ~~~
 
 The batch rebuilds the target polynomial independently of each [root file](../joins/) and checks every table entry. To regenerate proofs use `python3 -BOu marker_batch.py example/markers --build`. Completed files are checked on restart. In the single-case commands `--input FILE` also binds the proof to a separate coefficient list. The reader ignores the allocation in the root file.
+
+The [interval count paper](../paper/spread.pdf) extends the range of counts in the earlier bound. Its first figure uses the degree-32 cosine case. Run `python3 -BO ../markers/figure.py --check ../paper/spread.tex` from `software` to verify the input, check the three disjoint witnesses and compare the generated TikZ with the embedded figure.
