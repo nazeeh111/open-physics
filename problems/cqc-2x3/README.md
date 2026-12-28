@@ -10,11 +10,13 @@ The two terms on the left are classical mutual informations of separate measurem
 
 **The investigation is paused.** The paper gives a computer-assisted proof. The [Lean proof](lean/PhysicalReplay.md) covers several regions unconditionally and reduces the full result to one [finite calculation](lean/Table.md). That calculation has passed outside Lean. Its complete verification in the Lean kernel and external peer review of the paper are pending.
 
-**New to the proof?** The [six-page guide](paper/reader.pdf) starts with a mixed state whose two measurement tables can be checked by hand. It explains how the proof covers every state and what happens at zero eigenvalues. [LaTeX](paper/reader.tex) · [Source and example check](paper/arxiv/reader.tar.gz)
+**New to the proof?** The [six-page illustrated guide](paper/reader.pdf) starts with two measurement tables you can check by hand. Page 3 plots the smallest gap as the coherence changes. Page 5 maps the proof regions and explains what happens at zero eigenvalues. [LaTeX](paper/reader.tex) · [Source and example check](paper/arxiv/reader.tar.gz)
 
 **A test using one measured table.** The [seven-page note](paper/price.pdf) bounds the unknown second table using a dephased reference. It gives certified gaps for entangled families of every rank. [Lean proof of the bound](lean/Transport.md) · [LaTeX](paper/price.tex) · [Source and verifier](paper/arxiv/price.tar.gz)
 
 [Paper](paper/cover.pdf) · [LaTeX](paper/cover.tex) · [Source with all certificates](paper/arxiv/cover.tar.gz) · [Reproduce the proof calculations](checks/cover/README.md) · [Lean 4 scope](lean/Cover.md) · [Prior work](PRIOR.md) · [P2](../../RESEARCH_PLAN.md#p2)
+
+**Where to look in the paper.** Figure 1 on page 3 compares both tables with the gap in bits. Figure 2 on page 6 locates the three types of rectangle. Figure 3 on page 27 enlarges a single slice and shows exactly where the supporting-plane argument takes over. The [figure check](checks/cover/recheck/figures.py) reads the same closed intervals as the proof verifier.
 
 ## When can both settings extract all the information?
 

@@ -80,6 +80,16 @@ The main replay includes [controls.py](controls.py). It rejects a one-unit coeff
 
 Separate Codex reviews checked the analytic reductions, both orders of the matrix estimate, coefficient conventions, coverage and equality. Their tests informed these supplementary scripts. The argument in Section 9 treats the equality cases without assuming full rank. The proof is computer-assisted and has not been externally peer reviewed. The companion formalization identifies the precise hypotheses that remain outside Lean.
 
+## Checking the figures
+
+The [figure check](recheck/figures.py) reconstructs both probability tables, the 91 points on the gap curve and the values printed in the [guide](../../paper/reader.pdf). It checks the colored regions in all 250 slabs against the rectangle data. It also recovers the 13 adjoining intervals in Figure 3 directly from group T02. The plot coordinates are rounded for display. The sign in the worked example follows from the exact comparison $6912>6250$.
+
+Run from the problem directory in the repository.
+
+~~~sh
+python3 -IB checks/cover/recheck/figures.py
+~~~
+
 ## File identity
 
 ```text
