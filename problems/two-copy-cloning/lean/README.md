@@ -8,7 +8,29 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 888 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 901 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+## One unrestricted mixed response
+
+[Routing.lean](Cloning/Routing.lean) checks thirteen parts of the
+[proof for a prescribed response at 01](../paper/routing.pdf).
+At 10 both players may use arbitrary local responses.
+
+* `endpointConstant` and `cubicParameters` check the operator norm
+  constant and the conversion to the auxiliary cubic.
+* `conservation`, `polarLoss`, `young`, `perturb`, `cover` and
+  `signed` check real inner product estimates. Given the two
+  quadratic bounds and the estimate for the change of the response,
+  the new comparison is nonnegative. Equality forces zero change
+  on both sets of positions.
+* `total`, `totalFromLoss`, `polarThreshold` and `separate` verify
+  the two numerical budgets. `equalityMass` checks the last zero
+  implication for a sum of nonnegative terms.
+
+The physical insertion maps, their polar decompositions and the
+construction of the two finite matrices are justified in the paper.
+The [two exact verifiers](../checks/routing/README.md) check
+the null vectors and signs outside Lean.
 
 ## One-sided Bell rechecks
 
