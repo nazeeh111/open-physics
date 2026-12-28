@@ -1561,3 +1561,23 @@ example {W L m : ℝ} (hm : 0 ≤ m)
 #print axioms Cloning.OneWay.atZero
 #print axioms Cloning.OneWay.finish
 #print axioms Cloning.OneWay.zeroAndEquality
+
+/-- Two bounds on the changed rows suffice for the second table. -/
+example {c o x : ℝ} (hc : c ≤ (1/240 : ℝ)^2*x)
+    (ho : o ≤ (9/100 : ℝ)^2*x) :
+    c/(1/360)+o/(9/125) ≤ (19/160)*x :=
+  Cloning.Routing.separate hc ho
+
+#print axioms Cloning.Routing.endpointConstant
+#print axioms Cloning.Routing.cubicParameters
+#print axioms Cloning.Routing.conservation
+#print axioms Cloning.Routing.polarLoss
+#print axioms Cloning.Routing.young
+#print axioms Cloning.Routing.perturb
+#print axioms Cloning.Routing.cover
+#print axioms Cloning.Routing.signed
+#print axioms Cloning.Routing.total
+#print axioms Cloning.Routing.totalFromLoss
+#print axioms Cloning.Routing.polarThreshold
+#print axioms Cloning.Routing.separate
+#print axioms Cloning.Routing.equalityMass

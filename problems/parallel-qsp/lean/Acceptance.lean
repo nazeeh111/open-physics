@@ -163,3 +163,23 @@ example (A : ℝ) (a : 1 < A) (b : A ≤ 1+50/(2:ℝ)^23) :
 example : (1-(3/8 : ℝ))/8 - (3/8)/4 < 0 := by norm_num
 example : ⌈73780 * (3758112881/(3758096384:ℝ))^2⌉₊ = 73781 :=
   PQSP.Prices.fifteen _ (by norm_num) (le_refl _)
+
+#print axioms PQSP.Bands.move
+#print axioms PQSP.Bands.penalty
+#print axioms PQSP.Bands.telescope
+#print axioms PQSP.Bands.depth
+#print axioms PQSP.Bands.cut
+#print axioms PQSP.Bands.large
+#print axioms PQSP.Bands.distinct
+#print axioms PQSP.Bands.first
+#print axioms PQSP.Bands.shallow
+#print axioms PQSP.Bands.second
+#print axioms PQSP.Bands.range_bound
+
+#check PQSP.Orbit.squeeze
+#print axioms PQSP.Orbit.step
+#print axioms PQSP.Orbit.cover
+#print axioms PQSP.Orbit.pack
+#print axioms PQSP.Orbit.shift
+#print axioms PQSP.Orbit.squeeze
+#print axioms PQSP.Orbit.cubic

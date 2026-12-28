@@ -1,6 +1,8 @@
 import PQSP.Prices
 import PQSP.Powers
 import PQSP.Spread
+import PQSP.Bands
+import PQSP.Orbit
 import PQSP.Arms
 import PQSP.Reflection
 import PQSP.RingPrice
