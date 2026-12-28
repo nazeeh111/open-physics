@@ -12,6 +12,8 @@ The two terms on the left are classical mutual informations of separate measurem
 
 **A test using one measured table.** The [seven-page note](paper/price.pdf) bounds the unknown second table using a dephased reference. It gives certified gaps for entangled families of every rank. [Lean proof of the bound](lean/Transport.md) · [LaTeX](paper/price.tex) · [Source and verifier](paper/arxiv/price.tar.gz)
 
+**When one qubit measurement is fair.** The [stability paper](paper/axis.pdf) derives a quantitative bound without subdividing the qubit means. It gives entangled examples of ranks five and six with the same measured tables as a separable state. [Proof and Lean coverage](lean/FairStability.md) · [LaTeX](paper/axis.tex) · [Source and checks](paper/arxiv/axis.tar.gz)
+
 [Paper](paper/cover.pdf) · [LaTeX](paper/cover.tex) · [Source with all certificates](paper/arxiv/cover.tar.gz) · [Reproduce the proof calculations](checks/cover/README.md) · [Lean 4 scope](lean/Cover.md) · [Prior work](PRIOR.md) · [P2](../../RESEARCH_PLAN.md#p2)
 
 ## When can both settings extract all the information?
