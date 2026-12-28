@@ -1497,3 +1497,29 @@ example (p d w : ℝ) (hd : 0 ≤ d) (hw : w < 611/1000)
 #print axioms Cloning.Parity.mixedShare
 #print axioms Cloning.Parity.bitScore
 #print axioms Cloning.Parity.defectCeiling
+
+/-- Positive forms, including arbitrary projective blocks, may be retained. -/
+example {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (x y : V) :
+    2 * ⟪x,y⟫ - ‖y‖^2 ≤ ‖x‖^2 := Cloning.Retained.projected x y
+
+/-- Check the gain in probability units using just the printed rational tables. -/
+example : 684/10^10 < Cloning.Increments.point/4 - Cloning.Retained.threshold :=
+  Cloning.Retained.improvement
+
+#print axioms Cloning.Retained.projected
+#print axioms Cloning.Retained.projectedSum
+#print axioms Cloning.Retained.keep
+#print axioms Cloning.Retained.atValue
+#print axioms Cloning.Retained.tangent
+#print axioms Cloning.Retained.signed
+#print axioms Cloning.Retained.interpolate
+#print axioms Cloning.Retained.twoMasses
+#print axioms Cloning.Retained.segment
+#print axioms Cloning.Retained.four
+#print axioms Cloning.Retained.located
+#print axioms Cloning.Retained.parameters
+#print axioms Cloning.Retained.numbers
+#print axioms Cloning.Retained.improvement
+#print axioms Cloning.Retained.startingBand
+#print axioms Cloning.Retained.strict
+#print axioms Cloning.Retained.assembled
