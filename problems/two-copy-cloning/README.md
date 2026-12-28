@@ -5,20 +5,20 @@
 | What is known | Winning probability |
 | --- | --- |
 | Achieved by a three-cycle strategy | $0.57481515620563046788\ldots$ |
-| Strict upper bound, including the commuting model | $0.57488966817958473$ |
-| Width of the remaining interval | Less than $0.000074512$ |
+| Strict upper bound, including the commuting model | $0.57488966429732551$ |
+| Width of the remaining interval | Less than $0.000074509$ |
 
-[Illustrated paper](paper/retained.pdf) · [LaTeX](paper/retained.tex) · [arXiv source bundle](paper/arxiv/retained.tar.gz) · [Exact checks](certificate/retained/README.md) · [Lean coverage](lean/README.md#retaining-thirteen-projected-squares)
+[Illustrated paper](paper/retained.pdf) · [LaTeX](paper/retained.tex) · [arXiv source bundle](paper/arxiv/retained.tar.gz) · [Exact checks](certificate/short/README.md) · [Lean coverage](lean/README.md#combining-signed-words-of-length-at-most-four)
 
-**How to read the proof.** Figure 1 shows the two Bell pairs tested for each question. Figure 2 enlarges the remaining interval. Figure 3 explains why four rational inequalities cover every possible value in the range being excluded. The three-cycle strategy could already be optimal.
+**How to read the proof.** Figure 1 shows the two Bell pairs tested for each question. Figure 2 enlarges the remaining interval. Figure 3 shows the share of long words in each class of error terms. Figure 4 explains why four rational inequalities cover every possible value in the range being excluded. The three-cycle strategy could already be optimal.
 
 Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The commuting value is $\omega_{\rm c}$. As of 28 December 2026,
 
 ```math
-\frac{\tau}{16}\le\omega_2\le\omega_{\rm c}< U=0.57488966817958473.
+\frac{\tau}{16}\le\omega_2\le\omega_{\rm c}< U=0.57488966429732551.
 ```
 
-[Liuning Peng](https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf) credits skippyssk with the three-cycle construction. [Xiang](https://doi.org/10.5281/zenodo.25004547) and [Patel](https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21) obtained the cubic score. The [certificate](certificate/retained/README.md) combines 642 signed coefficients and 480 slopes. Two programs verify the [four strict inequalities](checks/interval-retained.json). See [prior results and credit](PRIOR.md).
+[Liuning Peng](https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf) credits skippyssk with the three-cycle construction. [Xiang](https://doi.org/10.5281/zenodo.25004547) and [Patel](https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21) obtained the cubic score. The [certificate](certificate/short/README.md) retains 6,276 signed constants and 548 slopes. Two expansions verify the [four strict inequalities](checks/interval-short.json). See [prior results and credit](PRIOR.md).
 
 **When is the best score known?** Take the part of the shared state that passes question 01. Apply the responses for 10 to that part. Do the tested outputs agree with the referee about whether the two bits are equal or different? Repeat with 01 and 10 exchanged. This mathematical check on a strategy adds no round to the game.
 
@@ -26,7 +26,7 @@ If both parity predictions are perfect, the maximum score is exactly $\tau/16$. 
 
 | Hypothesis | Conclusion |
 | --- | --- |
-| All finite strategies | $\tau/16\le\omega_2<0.57488966817958473$ |
+| All finite strategies | $\tau/16\le\omega_2<0.57488966429732551$ |
 | Perfect parity predictions in both directions | The maximum is $\tau/16$ |
 | The four original bits commute on each player | $\tau/16\le\omega_{\rm bit}\le0.57482785434$ |
 | The same commutations and the angle condition below | The maximum is $\tau/16$ |
@@ -43,7 +43,7 @@ The [spectral approximation](paper/levels.pdf#page=6) gives $p_k\le\omega_2\le p
 
 ## Papers and results
 
-- **[A tighter upper bound for two-copy quantum cloning](paper/retained.pdf)** recovers part of thirteen sums of squares discarded in an earlier comparison. Keeping the coefficient signs until the last step gives a strict bound for every finite strategy and for the commuting model. [LaTeX](paper/retained.tex) · [Source archive](paper/arxiv/retained.tar.gz) · [Reproduction](certificate/retained/README.md) · [Interval](checks/interval-retained.json) · [Lean scope](lean/README.md#retaining-thirteen-projected-squares)
+- **[A tighter upper bound for two-copy quantum cloning](paper/retained.pdf)** recovers part of thirteen sums of squares discarded in an earlier comparison. Keeping the coefficient signs until the last step gives a strict bound for every finite strategy and for the commuting model. [LaTeX](paper/retained.tex) · [Source archive](paper/arxiv/retained.tar.gz) · [Reproduction](certificate/short/README.md) · [Interval](checks/interval-short.json) · [Lean scope](lean/README.md#combining-signed-words-of-length-at-most-four)
 
 - **[Parity agreement in two-copy quantum cloning](paper/parity.pdf)** proves the sharp value with perfect parity predictions. The example in Section 5 attains the bound at zero error even though neither player has a common binary readout in any fixed bases. [LaTeX](paper/parity.tex) · [Source archive](paper/arxiv/parity.tar.gz) · [Exact checks](checks/parity.py) · [Complex examples](checks/parity_numeric.py) · [Lean coverage](lean/README.md#parity-agreement)
 
@@ -184,7 +184,7 @@ By [Theorem 8.1](paper/schmidt.pdf#page=15), a strategy scoring $p\ge4/7$ satisf
 
 ## What can the interval decide?
 
-For the strongest bound, start with the [large signed comparison](certificate/expanded/README.md) then verify the [accepted inputs](certificate/increments/README.md) and [retained squares](certificate/retained/README.md). Use a C++17 compiler supporting signed 128-bit integers and Node.js with BigInt. The large calculation can take hours.
+For the strongest bound, start with the [large signed comparison](certificate/expanded/README.md) then verify the [accepted inputs](certificate/increments/README.md), [retained squares](certificate/retained/README.md) and [short words](certificate/short/README.md). Use a C++17 compiler supporting signed 128-bit integers and Node.js with BigInt. The large calculation can take hours.
 
 ```sh
 set -e
@@ -202,12 +202,14 @@ node certificate/increments/replay.mjs
 python3 -IB certificate/retained/test_retained.py -v
 python3 -IBu certificate/retained/check.py --logs primary.log finite.log
 python3 -IBu certificate/retained/replay.py
+python3 -IB certificate/short/test_short.py -v
+python3 -IBu certificate/short/check.py
 ```
 
-Use [check.py](certificate/retained/check.py) with `--threshold` for the [current interval](checks/interval-retained.json). [commutators.py](checks/commutators.py) checks the [earlier comparison and finite lengths](checks/interval-commuting.json). Use [signed_trial.py](checks/signed_trial.py) for the [earlier signed comparison](checks/interval-signed.json). Omitting `--logs` uses the two printed tables. The first command below checks those tables against fresh transcripts. The last two commands check the earlier strict trial comparison at $0.5748897384$. The first of those checks only the inputs and the second expands the factors in both elimination orders. Use `--extended` separately for the [previous calculation](certificate/extended/README.md).
+Use [check.py](certificate/short/check.py) with `--threshold` for the [current interval](checks/interval-short.json). [commutators.py](checks/commutators.py) checks the [earlier comparison and finite lengths](checks/interval-commuting.json). Use [signed_trial.py](checks/signed_trial.py) for the [earlier signed comparison](checks/interval-signed.json). The short-word calculation uses the earlier verified table and recomputes its signed coefficients through length four. The transcript comparison is separate. The last two commands check the earlier strict trial comparison at $0.5748897384$. The first of those checks only the inputs and the second expands the factors in both elimination orders. Use `--extended` separately for the [previous calculation](certificate/extended/README.md).
 
 ```sh
-python3 -IB certificate/retained/check.py --logs primary.log finite.log --threshold 0.57488966817 --threshold 0.57488966817958473 --threshold 0.57488966818
+python3 -IB certificate/short/check.py --threshold 0.57488966429 --threshold 0.57488966429732551 --threshold 0.5748896643
 python3 -IB checks/interval.py --projected --inputs-only
 python3 -IBu checks/interval.py --projected --threshold 0.57485 --threshold 0.5748897384 --threshold 0.57489157
 ```
@@ -228,7 +230,11 @@ python3 -IB checks/interval.py --diagonal --threshold 0.5748 --threshold 0.57485
 | --- | --- |
 | 0.5748 | Strictly above, by the achievable strategy |
 | 0.57485 | Unresolved |
-| 0.57488966817 | Unresolved |
+| 0.57488966429 | Unresolved |
+| 0.57488966429732550 | Unresolved |
+| 0.57488966429732551 | Strictly below, by the signed short-word bound |
+| 0.5748896643 | Strictly below, by the same bound |
+| 0.57488966817 | Strictly below, by the same bound |
 | 0.57488966817958473 | Strictly below, by retaining projected squares |
 | 0.57488966818 | Strictly below, by the same estimate |
 | 0.574889736596 | Strictly below, by the same estimate |
@@ -250,9 +256,9 @@ python3 -IB checks/interval.py --diagonal --threshold 0.5748 --threshold 0.57485
 | 0.5749 | Strictly below, by either elimination |
 | 23/40 = 0.575 | Strictly below, by the variational certificate |
 
-The gap $U-\tau/16$ lies strictly between **0.00007451197395426211** and **0.00007451197395426212**. For the [preceding comparison](checks/interval-increments.json) it was strictly between 0.00007458039040625929 and 0.00007458039040625930. For the [rounding bound](checks/interval-commuting.json) the gap was strictly between 0.00007458209860789825 and 0.00007458209860789826. For the [earlier signed estimate](checks/interval-signed.json) the gap was strictly between 0.00007458209985164681 and 0.00007458209985164682. At the earlier trial value the gap was strictly between 0.00007458219436953211 and 0.00007458219436953212. This measures the separation of the proofs. The actual advantage over the achievable score could be zero. The previous [signed correction](paper/correction.pdf) had a gap strictly between 0.00007641545246843718 and 0.00007641545246843719.
+The gap $U-\tau/16$ lies strictly between **0.00007450809169504211** and **0.00007450809169504212**. For the [first projected-square estimate](checks/interval-retained.json) it was strictly between 0.00007451197395426211 and 0.00007451197395426212. For the [accepted-input comparison](checks/interval-increments.json) it was strictly between 0.00007458039040625929 and 0.00007458039040625930. For the [rounding bound](checks/interval-commuting.json) the gap was strictly between 0.00007458209860789825 and 0.00007458209860789826. For the [earlier signed estimate](checks/interval-signed.json) the gap was strictly between 0.00007458209985164681 and 0.00007458209985164682. At the earlier trial value the gap was strictly between 0.00007458219436953211 and 0.00007458219436953212. This measures the separation of the proofs. The actual advantage over the achievable score could be zero. The previous [signed correction](paper/correction.pdf) had a gap strictly between 0.00007641545246843718 and 0.00007641545246843719.
 
-Use `--json` for one record on standard output. Progress goes to standard error. The [sixteen current comparisons](checks/interval-retained.json) use the strict rational upper bound $U$. [Reproduce this record](certificate/retained/README.md#recompute-the-coefficients) with or without the large calculation. The [eight signed comparisons](checks/interval-signed.json) use an earlier bound. Four earlier records follow. The [fourteen comparisons](checks/interval-projected.json) include the strict endpoint and its two neighbors at precision $10^{-20}$. The [eleven comparisons](checks/interval-extended.json) use the full signed correction. They include the exact upper fraction and two thresholds separated by less than $10^{-40}$ near the cubic score. The [ten comparisons](checks/interval-diagonal.json) use the signed coefficient list and the diagonal check. The [earlier eight comparisons](checks/interval-example.json) include a fresh expansion of the factors. All four give exact fractions and test two points within the printed precision of the lower bound. [Reproduce all four records](certificate/README.md#replay-the-interval-receipt)
+Use `--json` for one record on standard output. Progress goes to standard error. The [twenty current comparisons](checks/interval-short.json) use the strict rational upper bound $U$. [Reproduce this record](certificate/short/README.md#recompute-the-coefficients) with or without the large calculation. The [eight signed comparisons](checks/interval-signed.json) use an earlier bound. Four earlier records follow. The [fourteen comparisons](checks/interval-projected.json) include the strict endpoint and its two neighbors at precision $10^{-20}$. The [eleven comparisons](checks/interval-extended.json) use the full signed correction. They include the exact upper fraction and two thresholds separated by less than $10^{-40}$ near the cubic score. The [ten comparisons](checks/interval-diagonal.json) use the signed coefficient list and the diagonal check. The [earlier eight comparisons](checks/interval-example.json) include a fresh expansion of the factors. All four give exact fractions and test two points within the printed precision of the lower bound. [Reproduce all four records](certificate/README.md#replay-the-interval-receipt)
 
 ## Reproduction
 
