@@ -41,6 +41,20 @@ The [study](quadratic/cases/study.csv) checks every one of 168 pairings on 56 fe
 
 The [separate Lean file](quadratic/lean/Dual.lean) covers eight real algebra statements in the limiting problem. These include the two interpolation bounds, the two minimized expressions and the matching residual identities. They are conditional on the analytic reductions. The exact global extremal theorem and the asymptotic analysis are paper proofs.
 
+### Illustrated guide and companion studies
+
+We rebuilt each paper from its own archive, compared the PDF bytes with the saved version and inspected all pages. The figures are vector drawings. Replay each study separately, from its own directory or from the ancillary directory inside its archive. The [guide check](guide/README.md) compares the five figures to their generators and data. It does not redo the underlying optimizations.
+
+| Study | Verification | Limits |
+| --- | --- | --- |
+| [Three locations and rates](rates/README.md) | [12 inputs](rates/cases/three.csv) with 293 feasible count tables in the ten smaller cases. Four corrupted records were rejected. The separate [upper bound](rates/software/cap.py) certifies 5,182 rectangles and 26,542 circular intervals by integer arithmetic. | The finite cover is part of the proof of the bound $4.4^k$ for quadratic slots. It does not prove sharpness. |
+| [A vertical strip](strip/README.md) | [15 inputs](strip/cases/strip.csv), including ten exhaustive searches representing 1,439,714 partitions of labeled roots up to permutation of the slots. Six alterations were rejected. The [auxiliary tests](strip/software/scalar_tests.py) include 58,890 vertices and 11,070 signed lists. | The algorithm works inside the strip. The estimates with exceptions are analytic. Exact upper certificates prove optimality when matched by a lower bound, including the value one. |
+| [Changing the degree](shifts/README.md) | The [tests](shifts/cases/shifts.csv) covered 1,638 signed choices in the exhaustive cases and rejected four changed records. The code compares continuous maxima and minima. | The theorem gives a local variation bound. The numerical comparisons are for individual inputs. |
+
+Independent internal reviews addressed the two-cycle assignment, lower constants, finite cover, interpolation rank, signed interval counts, the critical packing value, the sharp scalar inequality and the estimates for outlying roots. The final text includes the normalization and endpoint conventions used in those checks. We rechecked changes to the critical packing argument separately.
+
+The Lean files [Charges](rates/lean/Charges.lean) and [Angular](rates/lean/Angular.lean) cover ten finite statements on cut counts, deviations and the pair bound. [Endpoint](strip/lean/Endpoint.lean) covers seven inequalities for the partition, distance estimates and exchange. [Shift](shifts/lean/Shift.lean) covers five counting and cancellation statements. All were run from the unpacked archives with Lean 4.19.0 and mathlib at the revision below. The axiom reports contain only the standard propositional extensionality, choice and quotient principles or subsets of them. The analytic arguments, computer-assisted cover and certificate programs remain outside this Lean coverage.
+
 ## Formal proofs
 
 The [local library](lean/README.md) and the [bridge to the pinned direct study](bridge/README.md) specify the precise propositions. The proof of the real supremum uses bounded products evaluated at independent choices of arguments. A real polynomial of exact degree $2kq$ must be nonnegative on the entire line, bounded above by one on the closed interval and attain one. The object decomposition follows from the fundamental theorem of algebra in the imported development.

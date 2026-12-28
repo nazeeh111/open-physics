@@ -1,0 +1,388 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.28in,textheight=8.94in,centering]{geometry}
+\usepackage[expansion=false]{microtype}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\definecolor{ink}{RGB}{23,45,64}
+\definecolor{teal}{RGB}{0,97,98}
+\definecolor{clay}{RGB}{158,57,27}
+\definecolor{muted}{RGB}{77,92,108}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Why grouping the roots matters in parallel quantum signal processing}]{hyperref}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\repo}{https://github.com/nazeeh111/open-physics}
+\newcommand{\entry}{\repo/tree/main/problems/parallel-qsp/tradeoffs}
+\newcommand{\release}{\repo/blob/2139fb62197f954da4bed9826720cccbdc8298a4/problems/parallel-qsp/tradeoffs}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[1]{#2}{guide#1}%
+  {\sffamily\bfseries\color{teal}\small PARALLEL QSP\enspace/\enspace #1}\par
+  \vspace{2pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\medskip}
+\newcommand{\note}[1]{\par\noindent{\small\color{muted}#1\par}}
+\newcommand{\footline}[1]{\par\vfill{\color{teal}\hrule height .5pt}\smallskip\note{#1}}
+\newcommand{\wcode}[1]{{\small\ttfamily #1}}
+\newcommand{\marka}{\tikz[baseline=-.52ex]\draw[ink,fill=ink] (-.073,-.073) rectangle (.073,.073);}
+\newcommand{\markb}{\tikz[baseline=-.52ex]\draw[teal,fill=teal] (0,0) circle (.083);}
+\setlength\parindent{0pt}
+\setlength\parskip{4pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{One product, two ways to split it}{guide1}
+{\sffamily\bfseries\color{ink}\LARGE
+ Why grouping the roots matters in\\[3pt]parallel quantum signal processing\par}
+{\small\color{muted}Nazeeh Abdul-Hadi\hfill Illustrated guide\quad December 2026\par}
+\medskip
+In parallel quantum signal processing (QSP), several short circuits work on
+the same input. We call each parallel position a \emph{slot}. The magnitude
+of its polynomial must stay at most one for \emph{every} input. If one peaks on the left and
+another on the right, their joint success can be rare everywhere.
+
+\lead{One product, two ways to split it}
+Take $P(x)=x^{44}(1-x^2)^2$ on $[-1,1]$. Give each of four circuits
+twelve roots. After putting the two roots at $-1$ into slots 1 and 2,
+where should the two roots at $1$ go? Fill the remaining places with zeros.
+
+\input{slots}
+
+\note{Each row is a slot. Dots mark $0$, squares $-1$ and open circles $1$.
+The curves show the slot magnitudes divided by their own maxima.
+Moving the two circles reduces the squared cost by a factor of more than
+twelve million. The two curves need not have identical peaks to improve the cost.}
+
+\lead{What the numbers mean}
+Write $\norm f=\max_{-1\le x\le1}|f(x)|$. For a split $P=P_1\cdots P_k$
+define the amplitude cost $K$ and the multiplier $A$ by
+\[
+ K=\frac{\prod_j\norm{P_j}}{\norm P},\qquad A=K^2,\qquad
+ R(x)=\frac{|P(x)|^2}{\norm P^2}.
+\]
+If each slot succeeds independently with probability
+$|P_j(x)|^2/\norm{P_j}^2$, all succeed with probability $R(x)/A$.
+Even at the best input this is only $1/A$. On the right it is about
+$5.2\%$. On the left it is about four chances in a billion.
+
+\lead{Check the difference}
+Put $s=x^2$. Then $\norm P=\max_{0\le s\le1}s^{22}(1-s)^2=(11/12)^{22}/144$.
+On the left the four norms are all two. On the right two are one and two
+equal $\max_{0\le s\le1}s^5(1-s)=5^5/6^6$. Substitution gives both labels.
+
+\footline{The direct product is the subject of pages 2--4. Pages 5--7 explain
+which conclusions change when the target, measurements or data analysis can change.}
+
+\parttitle{2}{How extra degree can help}
+Hold the target fixed. Suppose a slot can take at most $q$ roots.
+The next example gives the \emph{minimum} cost for four choices of width
+and degree. This time even the best assignment can be expensive.
+
+Put $B=6^{1/5}$, $a=(B-1)/(B+1)$ and
+\[
+                  P(x)=(1+x)^2(x-a)^{10}.
+\]
+The response $R=|P|^2/\norm P^2$ has degree 24.
+A square \marka\ denotes a root at $-1$, a dot \markb\ a root at $a$.
+A slot with a square vanishes at $-1$. In a slot without one,
+every dot increases the magnitude by $B$ when we move from $1$ to $-1$.
+
+\input{widths}
+
+\note{Each group between separators is one slot. The right column is the
+best multiplier. The two middle rows allow four slots each. Raising the degree cap
+from three to five lets the busiest slots take more roots.}
+
+\lead{Count the roots in slots without a square}
+There are two squares, so at most $2q$ of the twelve roots can share a
+slot with a square. In the other slots at least $(12-2q)_+$ dots remain,
+where $v_+=\max(v,0)$. Evaluate the slots with a square at $1$ and all
+others at $-1$. Since $P$ peaks at $1$, this gives
+\[
+                    K\ \ge\ B^{(12-2q)_+}.
+\]
+Each displayed assignment attains equality. For instance at $q=5$,
+two slots have five roots each and the other two have just one.
+The two uncovered dots cost $B^2$ in amplitude or $B^4=6^{4/5}$ in
+the multiplier.
+
+\lead{Check the peak without plotting}
+Set $u=(1+x)/2$ and $z=|(1+B)u-B|$. A slot with one square and five
+dots has magnitude $uz^5$ relative to its value at $1$. To the right
+of the zero of $z$, both $u$ and $z$ are at most one. To its left,
+differentiation gives the maximum at $u=B/(6(1+B))$, with value
+$B(5/6)^5/(1+B)<1$. This proves the peak claim for $P$, which has
+two copies of this slot. It works also with $0\le j\le5$ dots because
+$uz^j\le\max\{u,uz^5\}$.
+
+\footline{The extra capacity helps this input by allowing unequal degrees.
+Other targets can be costly even if a single slot is only one degree short.}
+
+\parttitle{3}{A hard input for any number of slots}
+Fix $k\ge2$ and $q\ge1$, and fill all $D=kq$ places.
+Among real polynomials $R$ of degree $2D$ that are nonnegative on
+the whole real line and have $\norm R=1$, define
+\[
+ W(k,q)=\sup_R\ %
+ \min_{\substack{R(x)=\prod_{j=1}^k|F_j(x)|^2\ \text{for real }x\\
+                         \deg F_j\le q}}
+          \prod_{j=1}^k\norm{F_j}.
+\]
+We choose the best split for each input before taking the worst input.
+The cost grows exponentially in $k$, with a base polynomial in $q$.
+\[
+      \boxed{\quad (2q)^{2k/9}\ \le\ W(k,q)\ \le\ (2q)^{4k}.\quad}
+\]
+Both constants are universal. The short proof below leaves room to
+improve the upper bound.
+
+\lead{Why complex factors do not give extra freedom}
+Real zeros of $R$ have even multiplicity. Take one root per two
+copies and one per conjugate pair of nonreal roots. The monic polynomial
+$P$ on this list satisfies $R=|P|^2/\norm P^2$. Every feasible split
+assigns $q$ entries to each slot. Indeed, replacing $|F_j|^2$ by $F_j$
+times its coefficientwise conjugate gives a polynomial identity.
+Conjugating a root changes no distance to a real input, and the leading
+coefficient fixes the product of the scales. Conversely every allocation
+works after scaling. Its cost is exactly $K$ from page 1.
+
+\lead{Force some slots to miss an exceptional root}
+Let $r=\floor{k/2}$ and $t=D/r$. Generalize the preceding example to
+\[
+ B=t^{1/(t-1)},\qquad a=\frac{B-1}{B+1},\qquad
+ P(x)=(1+x)^r(x-a)^{D-r}.
+\]
+Again $\norm P=|P(1)|$. With $u,z$ as on page 2, the relative magnitude
+is $(uz^{t-1})^r$. On the left of the zero of $z$, the inner maximum
+occurs at $u=B/(t(1+B))$ and is $B(1-1/t)^{t-1}/(1+B)<1$.
+At least $k-r$ slots have only ordinary roots. Testing those at $-1$
+and the others at $1$ gives
+\[
+ K\ge B^{(k-r)q}=t^{qr(k-r)/(D-r)}
+          \ge (2q)^{h_k},\qquad h_k=\frac{\floor{k^2/4}}{k}.
+\]
+Here $t\ge2q$ and $h_k\ge 2k/9$, also for odd $k$.
+
+\input{powers}
+\note{At even width $k$, the lower power is $k/4$. It is sharp for
+the class of inputs with at most three root locations. The optimal
+power for unrestricted inputs is still open.}
+
+\footline{This lower construction comes from the supplied research note.
+It already rules out $D^a 2^{bk}$ for fixed $a,b$ by setting $q=k$ and letting $k$ grow.}
+
+\parttitle{4}{Why the cost cannot grow faster}
+First assume the roots are distinct and in the closed upper half-plane.
+Among all equal splits, maximize the product $V$ of distances between pairs
+of roots in the same slot. This choice makes single exchanges easy to bound.
+It need not minimize the amplitude cost.
+
+\lead{Compare two slots}
+Let $f,g$ be their monic polynomials, with roots $a$ of $f$ and $b$ of $g$.
+Put $u_a=g(a)/f'(a)$ and $v_b=f(b)/g'(b)$. Swapping $a$ and $b$
+multiplies $V$ by $|u_av_b|/|b-a|^2$, by cancelling unchanged distances.
+Thus $|u_av_b|\le |b-a|^2$. Partial fractions give
+\[
+ \frac{f(s)g(t)}{g(s)f(t)}
+ =1+\sum_{a,b}\frac{u_av_b}{b-a}\frac{s-t}{(s-b)(t-a)} .
+\]
+To check this identity, multiply $f(s)/g(s)=1+\sum_b v_b/(s-b)$ by the
+analogous expansion of $g(t)/f(t)$. In the two single sums use
+$\sum_a u_a/(b-a)=-1$ and $\sum_b v_b/(a-b)=-1$, obtained by evaluating
+the respective quotients at their zeros.
+
+\lead{Move below the interval}
+For each $P_j$ choose a maximizer $x_j$. Put $s_j=x_j-\ii/q^2$,
+so every root is farther away and $|P_j(s_j)|\ge\norm{P_j}$.
+Set $s=s_j$ and $t=s_\ell$ for the two slots.
+Since $|s-t|\le2$ and both denominator distances are at least $1/q^2$,
+each summand is bounded in magnitude by
+\[
+ \frac{2|b-a|}{|s-b||t-a|}\le4q^2+4q^4
+\]
+using the path $b,s,t,a$. The absolute quotient $\rho_{j\ell}$ is at
+most $9q^6$ after summing the $q^2$ terms.
+
+\lead{Control the full polynomial and multiply}
+For $s=x-\ii h$ with $x\in[-1,1]$ and $h>0$ take $s=(w+w^{-1})/2$,
+$0<|w|=\ee^{-v}<1$. The two solutions are reciprocal and neither is
+on the unit circle. Since $w^DP((w+w^{-1})/2)$ is a polynomial
+bounded by $\norm P$ on that circle, the maximum modulus principle
+gives $|P(s)|\le\ee^{Dv}\norm P$. Also
+$2+v^2\le 2\cosh v=|s-1|+|s+1|\le2+2h$ by
+$s\pm1=(w\pm1)^2/(2w)$. At $h=q^{-2}$ the inflation is at most
+$\ee^{\sqrt2 k}$. Cross terms cancel in
+\[
+ \bigg(\prod_j|P_j(s_j)|\bigg)^k
+    =\prod_j|P(s_j)|\prod_{j<\ell}\rho_{j\ell}.
+\]
+Taking $k$th roots gives $K\le\ee^{\sqrt2 k}(3q^3)^{k-1}\le(2q)^{4k}$.
+Perturb repeated roots to distinct ones and take a subsequence with the
+same assignment of labels. Continuity of the norms finishes the proof.
+
+\footline{This is a short version of the root exchange proof in
+\href{\repo/blob/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/paper/direct.pdf}{Direct factorization costs}.
+A sharper general result is $W(k,q)\le[q(\log(4q))^C]^{k-1}$ for an absolute $C$.}
+
+\parttitle{5}{Which changes help?}
+A designer can choose the cap, allow an error or change the measurement.
+We first keep a \emph{single product} of $k$ squared polynomial magnitudes.
+The next page changes which measurements contribute to an estimate.
+
+\lead{Allow unused degree}
+Write $2D$ for the degree of the target. If $D\le q$, one slot suffices.
+If $q<D\le kq$, the logarithm of the worst optimal exact cost has
+order $(D/q)\log(2q)$ up to universal factors. Extra slots need not
+make a given cap cheap. Increasing the cap itself can help, as on page 2.
+
+\lead{Fix the target or redesign it}
+For one fixed degree-240 polynomial approximating $\exp(-x^2/16)$,
+each slot has cap three. We need at least 40 slots by degree alone.
+How many make the multiplier $A$ at most $1.01$?
+
+\input{filter}
+
+\note{Each label encloses the best multiplier, rounded outwards. With 42
+slots every grouping fails the test. A checked grouping succeeds with
+43 slots. A narrower plan could be padded by constant slots, so 43
+is the minimum for this polynomial.}
+
+\lead{Treat small values with care}
+For a target $R$ and product $S$, an additive tolerance allows
+$|S-R|\le\epsilon$. A relative tolerance requires
+$|S-R|\le\epsilon R$ even near the zeros. For $\epsilon<1$, the latter
+forces each zero of $R$ on the interval to keep its multiplicity.
+A different multiplicity would force the ratio to zero or infinity.
+For instance, adding a tiny positive constant changes every value
+by the same small amount but violates relative accuracy at a zero.
+
+At saturation $D=kq$ and fixed $0<\epsilon\le1/8$, the worst optimal
+multiplier for additive error is at most $C_\epsilon^k$, uniformly in $q$.
+For relative error the logarithmic obstruction of page 3 survives.
+Here we pay the actual factor norms of $S$, including its scale.
+
+When we are free to choose the entire approximation to $\exp(-x^2)$,
+eight cubic slots can reach error $10^{-27}$ and the minimum possible
+multiplier $1-10^{-27}$. The lower bound follows by evaluation at zero.
+At the same width, quadratic slots cannot achieve that accuracy at any scale.
+
+\footline{The first Gaussian example optimizes a grouping of a fixed polynomial.
+The second changes both the allowed polynomial and the Gaussian parameter.
+They answer separate design questions.}
+
+\parttitle{6}{A multiplier is only part of a shot budget}
+For one scalar input write $Y=1$ if all slots succeed, and $0$ otherwise.
+Then $\mathbb E[AY]=R(x)$. At an input with $R(x)=1$,
+\[
+     \mathbb E[(AY)^2]=A,\qquad \operatorname{Var}(AY)=A-1 .
+\]
+A bound using only the range can be conservative.
+
+\lead{Estimating a trace}
+For a density matrix $\rho$, the target
+$\operatorname{Tr}(\rho^k R(\rho))$ sums $\lambda^k R(\lambda)$ over
+its eigenvalues, counting multiplicity. The direct test attaches a
+cyclic permutation sign to successful outcomes. If the shot is in
+$[-A,A]$ with deterministic bias at most $b$, independent repetitions
+suffice at absolute error $e>b$ and failure probability $\delta$ with
+\[
+       N=\left\lceil\frac{2 A^2\log(2/\delta)}{(e-b)^2}\right\rceil .
+\]
+This follows from Hoeffding's inequality. For exact normalized products,
+$A^2=K^4$. A bound on the second moment can reduce the sufficient count.
+
+\lead{Same target, three measurement programs}
+Take two copies per shot, cap four, error $1/40$ and failure probability
+$1/20$. The response is $((1+x)/2)^2((5x-1)/4)^{14}$.
+Its exact minimum multiplier is $(3/2)^8=25.62890625$.
+
+\input{budget}
+
+\note{Sufficient independent shots from certified programs, plotted on a
+logarithmic scale. Each program has a walk depth bound of eight. The budgets include deterministic error and assume ideal calls.
+They are theoretical estimates.}
+
+The direct program uses the exact response. The second slightly changes
+the polynomial within the budget. The third assigns numerical scores to
+all local outcomes, including failures. Both bias and fluctuations can change.
+
+\lead{Where a lower bound applies}
+For the hard family on page 3, if each round keeps only joint success
+and the sign on success, the worst number of rounds over states has
+order $A_* e^{-2}\log(1/\delta)$ for $0<e\le1/48$ and $0<\delta\le1/16$.
+Here $A_*$ is the optimum exact multiplier. This result concerns that
+specific record and permits adaptive exact allocations.
+
+\footline{Retaining more information changes the statistical problem.
+The factorization lower bound alone gives no lower bound on the number
+of queries in a general quantum algorithm.}
+
+\parttitle{7}{How to check a factorization}
+A proposed split is useful when its response and cost can be checked.
+Declaring it the cheapest also requires a lower bound against all alternatives.
+The following examples use Python 3.12 and the standard library.
+
+\lead{Start with an exact optimum}
+Use the \href{\entry}{project directory} named \wcode{tradeoffs}.
+The first command checks the response and the continuous maxima of the
+two-slot example on page 6. The second checks the walk program.
+\begin{small}
+\begin{verbatim}
+cd software
+p=../results/edge-2-4
+python3 -BSO check.py "$p/input.json" "$p/exact.json"
+python3 -BSO walk_check.py "$p/input.json" "$p/exact.json" \
+    "$p/exact.walk.json"
+\end{verbatim}
+\end{small}
+
+For a product with response $S$ the general checker reports the
+raw squared scale under the historical field name \wcode{amplitude}.
+The field \wcode{normalized\_sq} is that number divided by $\norm S$.
+A narrow upper bound certifies feasibility. Read the optimality
+field before calling the allocation best, especially if $S$ has changed.
+
+\lead{Build and check a new design}
+Still in \wcode{software}, reproduce the second Gaussian on page 5.
+The solver writes a new certificate. The verifier takes the requested
+parameters separately, so the target is fixed by the command.
+\begin{small}
+\begin{verbatim}
+out=$(mktemp -d)
+python3 -BSO flat_combine.py solve "$out/filter.json" \
+    --slots 8 --tau 1 --error 1e-27
+python3 -BSO flat_combine.py verify "$out/filter.json" \
+    --slots 8 --tau 1 --error 1e-27
+\end{verbatim}
+\end{small}
+
+\lead{Choose the next calculation}
+For at most three locations use \href{\entry/rates}{the count-based solver}.
+At cap two, minimum-cost pairing reduces to weighted matching.
+For general coefficients use the \href{\release/software/README.md}{factorizer and planner}.
+A grid can propose peaks. Rigorous bounds must cover the entire interval.
+The \href{\release/REPRODUCE.md}{replay instructions} explain how to check
+saved decisions and detect altered data.
+
+\lead{Sources and scope}
+\small
+\href{https://arxiv.org/abs/2409.19043}{Martyn, Rossi, Cheng, Liu and Chuang}
+introduce the parallel protocol. Their Theorem 3.2 in arXiv v2 gives the
+fourth-power guarantee. \href{https://ken.ieice.org/ken/paper/20261105y2a6/eng/}{Muramatsu, Senda and Kawachi}
+report numerical comparisons for entropy. The unpublished note
+\emph{Parallel QSP at exact balanced degree} gives the lower construction
+and an alternative proof using moment rounding.
+The \href{\release/PRIOR.md}{proof audit} distinguishes these sources.
+
+The \href{\release/paper/tradeoffs.pdf}{full mathematical study} gives
+the accuracy laws, measurement models and examples on pages 2, 5 and 6.
+The \href{\entry/rates}{three-location paper} supplies page 1.
+The \href{\entry/quadratic}{two-quadratic paper} solves $W(2,2)$ exactly.
+This guide summarizes those results and makes no separate priority claim.
+
+\footline{The companion archive includes TeX figures and a small data check.
+The full software, formal proofs and measurement assumptions are in the linked studies.}
+\end{document}

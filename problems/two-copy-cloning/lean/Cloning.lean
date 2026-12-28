@@ -64,3 +64,4 @@ import Cloning.SupportWeights
 import Cloning.Readouts
 import Cloning.Parity
 import Cloning.Retained
+import Cloning.Short

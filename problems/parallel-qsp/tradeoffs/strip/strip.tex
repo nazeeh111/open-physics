@@ -1,0 +1,265 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.88in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={Sharp factorization bounds for roots in a vertical strip}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\DeclareMathOperator{\osc}{osc}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\title[Polynomial factorization in a vertical strip]{Sharp factorization bounds\\for roots in a vertical strip}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Polynomial factorization, parallel quantum signal processing, balanced partition}
+\begin{document}
+\begin{abstract}
+Given a polynomial of degree $kq$, split its roots into $k$ groups
+of size $q$ and minimize the product of the group norms relative
+to the norm of the whole polynomial on $[-1,1]$. If the roots
+lie in a vertical strip of half-width at most $1/\sqrt2$, we
+compute the worst optimum exactly. Two real root locations suffice
+for equality. We then allow $m$ arbitrary exceptions. For
+$m=O(k)$ the sharp power of $q$ is $r(k-r)/k$, where
+$r=\min(m,\lfloor k/2\rfloor)$. The constants are uniform in the
+number of distinct roots, and the same power holds if the strip
+is widened by $O(1/q)$. The proofs use a sharp partition inequality
+for real numbers and transfers between roots near opposite ends.
+We give algorithms and exact rational certificates for the strip.
+\end{abstract}
+\maketitle
+
+\section{When do the endpoints suffice?}\label{sec:intro}
+
+For $0<a<1$, where does $|x^2-a^2|$ reach its maximum on $[-1,1]$?
+The larger of $1-a^2$ and $a^2$ gives the answer. If $a<1/\sqrt2$
+the endpoints win. If $a>1/\sqrt2$ the center wins. The same
+threshold has a useful consequence for products of \emph{any}
+degree. If the real parts of all the roots have magnitude at most
+$1/\sqrt2$, every subproduct of linear factors has an endpoint
+maximum. The imaginary parts can be arbitrary.
+
+This observation reduces a problem about norm optimization to
+grouping real numbers. It also raises a stability question.
+Suppose a few roots lie outside this strip. How much can they cost
+even under an optimal grouping?
+
+Fix integers $k\ge2$ and $q\ge1$. Write $n=kq$,
+$I=[-1,1]$ and $\norm f=\max_{x\in I}|f(x)|$. Suppose $P$ is
+a monic complex polynomial of degree $n$. For a factorization
+$P=P_1\cdots P_k$ into monic degree-$q$ factors write
+\[
+      K=\frac{\prod_{j=1}^k\norm{P_j}}{\norm P},\qquad
+        \mathcal K(P)=\min K .
+\]
+The minimum is over a finite set of assignments of the roots.
+We count occurrences, including repeated roots. The loss is
+at least one, with equality exactly when all $k$ factors can
+attain their maxima at the same input. Throughout, logs are
+natural unless the base is specified. At a zero, $\log 0=-\infty$.
+
+\input{geometry}
+
+\subsection{Main results}
+
+Call the region $|\Re z|\le c$ the strip of half-width $c$.
+The cases of no exceptions and a few exceptions admit different
+answers. Put $c_*=1/\sqrt2$.
+\begin{itemize}
+\item At $0<c\le c_*$ the maximum of $\mathcal K(P)$ over
+polynomials with every root in the strip equals
+\[
+               \left(\frac{1+c}{1-c}\right)^{C_{k,q}},
+ \qquad C_{k,q}=\max_{1\le i<n}\frac{q r_i(k-r_i)}{\max(i,n-i)},
+ \quad r_i=i\bmod k .
+\]
+Theorem~\ref{thm:scalar} gives a parity formula for the exponent,
+and Theorem~\ref{thm:strip} gives the reduction to real weights.
+Two real locations suffice for equality. In particular, at fixed
+width $k$ the answer stays bounded independently of $q$.
+
+\item Permit at most $m$ arbitrary exceptions to the strip of
+half-width $c_*$. For fixed $A\ge1$, $0\le m\le Ak$ and
+$r=\min(m,\floor{k/2})$, the supremum of $\mathcal K(P)$ lies
+between
+\[
+        (2q)^{r(k-r)/k}\qquad\text{and}\qquad
+                        C_A^k(1+q)^{r(k-r)/k}.
+\]
+Here $C_A$ depends only on $A$. Corollary~\ref{cor:count} gives
+the same bounds when the half-width is increased by $A/q$.
+There is no restriction on the number of distinct locations.
+Figure~\ref{fig:overview} shows the sharp powers for $k=8$.
+
+\item For any number of exceptions, Theorems~\ref{thm:tail}
+and~\ref{thm:weighted} charge one logarithmic term for the
+degree and another for the size of the exception list or the
+amount by which roots leave the strip. If there are
+$kq^{o(1)}$ exceptions, the upper power is still
+$\floor{k^2/4}/k+o(k)$ as $q\to\infty$.
+\end{itemize}
+
+\subsection{An exact example with four slots}
+
+Use $P=(x+19/35)^2(x-1/5)^6$ and put two roots in each slot.
+The ratio $|1-z|/|-1-z|$ for one root $z$ is $(3/2)^3$ at
+$-19/35$ and $(3/2)^{-1}$ at $1/5$. Call $3$ and $-1$ their
+weights. A positive sum in a slot means that $1$ wins over
+$-1$ for that slot. The sum over the entire list is zero.
+
+\input{weights}
+
+The two roots of weight three can go together or apart, as shown
+in Figure~\ref{fig:weights}. Their
+respective losses are $(3/2)^6$ and $(3/2)^4$ by adding the
+positive slot sums. The second value is the best possible.
+In fact this input is worst among all degree-eight polynomials
+with roots in the strip $|\Re z|\le19/35$. The formula above
+gives $C_{4,2}=4/3$ and $(1+c)/(1-c)=(3/2)^3$ there.
+
+\subsection{Context and previous work}
+
+In parallel quantum signal processing, separate factors are
+scaled to be implementable on the signal interval \cite{Martyn}.
+Write $R(x)=|P(x)|^2/\norm P^2$. Running the scaled factors at one
+scalar input gives joint success probability $R(x)/K^2$.
+Conversely every real polynomial of degree $2n$, globally
+nonnegative and of norm one, has this form. Take half of each
+real multiplicity and one representative of each nonreal
+conjugate pair, with repetitions. Any representation as a
+product of $k$ squared magnitudes of degree at most $q$ per
+amplitude is a partition of these roots up to conjugation,
+since multiplication with the coefficientwise conjugate gives a
+polynomial identity and all $k$ degrees must equal $q$.
+Conjugation preserves real-input magnitudes and the strip.
+The leading constant fixes the product of the scales.
+
+Muramatsu, Senda and Kawachi \cite{Muramatsu} report sampled
+factorizations for an entropy response. We ask for the worst input
+after minimization. Even a sharp lower bound here does not imply
+a lower bound on the measurements or queries of a general quantum
+algorithm. The measurement record and representation matter
+\cite{Martyn,Tradeoffs}.
+
+Classical inequalities bound the norms of factors of a polynomial
+\cite{Borwein,Pritsker}. Optimizing over the grouping changes
+the quantifiers. For $W(k,q)=\sup_P\mathcal K(P)$ with no strip
+constraint, set $h_k=\floor{k^2/4}/k$. The two-location lower
+example and a moment construction originate in \cite{Note}.
+The general bounds include
+\[
+       (2q)^{h_k}\le W(k,q)
+              \le [q(\log(4q))^C]^{k-1}
+\]
+for an absolute $C$ \cite{Direct,Tradeoffs}. For comparison,
+\cite{Rates} obtains $C^k(1+q)^{h_k}$ with at most three
+locations. The arguments there and in the present paper both
+use the ordering of cyclic counts. Here the geometry controls
+the possible peaks even when all $n$ roots are distinct.
+The sharp unrestricted power remains open.
+
+The scalar optimization is related to balanced number partitioning
+\cite{ZMP} and rank-based scheduling \cite{CS,LD}. Those problems
+include objectives such as the spread of the sums and the maximum
+load. Here the signed loss counts the total cancelled magnitude.
+In particular a range estimate alone misses the exact constant
+for some parities. We also use the two-endpoint idea that underlies
+lower tests for individual inputs \cite[Section~3]{Stability}.
+Theorem~\ref{thm:strip} makes the tests exact on every subproduct
+in a whole region of the complex plane.
+
+\input{scalar}
+\input{exceptions}
+\input{penalty}
+\input{algorithms}
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{Direct}
+N.~Abdul-Hadi, \emph{Direct factorization costs in parallel quantum
+signal processing}, companion preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/paper/direct.pdf}{Manuscript and}
+\href{https://github.com/nazeeh111/open-physics/tree/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/lean}{formal development}.
+
+\bibitem{Tradeoffs}
+N.~Abdul-Hadi, \href{https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/paper/tradeoffs.pdf}{\emph{Polynomial factorization and measurement tradeoffs in parallel quantum signal processing}}, preprint, 2026.
+
+\bibitem{Stability}
+N.~Abdul-Hadi,
+\href{https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/paper/stability.pdf}{\emph{Stability and concentration for optimal direct factorization in parallel quantum signal processing}}, preprint, 2026.
+
+\bibitem{Rates}
+N.~Abdul-Hadi, \href{https://github.com/nazeeh111/open-physics/blob/main/problems/parallel-qsp/tradeoffs/rates/rates.pdf}{\emph{Three root locations and exponential rates in parallel quantum signal processing}}, preprint, 2026.
+
+\bibitem{Borwein}
+P.~B.~Borwein, \emph{Exact inequalities for the norms of factors
+of polynomials}, Canad. J. Math. \textbf{46} (1994), 687--698.
+\doi{10.4153/CJM-1994-038-8}.
+
+\bibitem{CS}
+E.~G.~Coffman, Jr.\ and R.~Sethi, \emph{Algorithms minimizing
+mean flow time: schedule-length properties}, Acta Inform.
+\textbf{6} (1976), 1--14..
+
+\bibitem{Martyn}
+J.~M.~Martyn, Z.~M.~Rossi, K.~Z.~Cheng, Y.~Liu and I.~L.~Chuang,
+\emph{Parallel quantum signal processing via polynomial factorization},
+Quantum \textbf{9} (2025), 1834.
+\doi{10.22331/q-2025-08-27-1834}. Numbering follows \arx{2409.19043v2}.
+
+\bibitem{Muramatsu}
+K.~Muramatsu, R.~Senda and A.~Kawachi,
+\href{https://ken.ieice.org/ken/paper/20261105y2a6/eng/}{\emph{Analysis of measurement cost via polynomial factorization
+in parallel quantum signal processing}}, QIT meeting, 5 November 2026,
+public abstract.
+
+\bibitem{Pritsker}
+I.~E.~Pritsker, \emph{Norms of products and factors polynomials},
+\arx{math/0101164}.
+
+\bibitem{LD}
+P.~S.~Ravi and L.~Tun\c{c}el, \emph{Approximation ratio of LD algorithm
+for multi-processor scheduling and the Coffman--Sethi conjecture},
+\arx{1505.01005v2}.
+
+\bibitem{ZMP}
+J.~Zhang, K.~Mouratidis and H.~H.~Pang,
+\href{https://ijcai.org/proceedings/2011/0122.pdf}{\emph{Heuristic algorithms for balanced multi-way number partitioning}},
+IJCAI, 2011.
+
+\bibitem{Note}
+\emph{Parallel QSP at exact balanced degree}, unpublished research
+note, 21 December 2026. See the discussion in
+\cite{Tradeoffs}.
+\end{thebibliography}
+\end{document}

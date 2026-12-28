@@ -1,0 +1,376 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.88in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={Three root locations and exponential rates in parallel quantum signal processing}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareMathOperator{\osc}{osc}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\title[Root locations and rates in parallel QSP]{Three root locations and exponential rates in parallel quantum signal processing}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Polynomial factorization, parallel quantum signal processing, approximation theory, root allocation}
+\begin{document}
+\begin{abstract}
+A polynomial can be small across an interval although its factors
+are large at different points. If there are $k$ factors of equal
+degree $q$, how much of this loss can one avoid by regrouping the
+roots? For at most three distinct root locations we determine the
+sharp power of $q$ at every fixed $k$. It is $\fl{k^2/4}/k$.
+Two cyclic allocations suffice, uniformly in complex locations
+and multiplicities. With four real locations we improve the leading
+constant in the lower bound from the best two-location family. Longer
+lists built from Laguerre zeros give a lower bound uniform in $k$.
+When each factor has degree two and $k$ grows, the worst
+exponential base is between $3.53$ and $4.40$.
+For repeated roots we give a rank bound and prove full rank
+through five background sites.
+The unrestricted sharp power at fixed $k$ remains open.
+\end{abstract}
+\maketitle
+
+\section{How far can the peaks separate?}
+
+Each circuit must work at every input. One factor might be largest
+near the left endpoint and another near the right. Each has to be
+scaled down by its own maximum, yet their product never gets the
+benefit of both peaks at once. Can we move roots from one factor
+to another to make their peaks line up?
+
+Let $I=[-1,1]$ and let $\norm{f}=\max_{x\in I}|f(x)|$.
+Fix integers $k\ge2$ and $q\ge1$ and put $n=kq$. For a monic
+complex polynomial $P$ of degree $n$, set
+\[
+ \mathcal K(P)=\min_{P=P_1\cdots P_k}
+                 \frac{\prod_{j=1}^k\norm{P_j}}{\norm P},
+ \qquad
+ W(k,q)=\sup_P\mathcal K(P),\qquad h_k=\frac{\fl{k^2/4}}{k}.
+\]
+The minimum is over monic degree-$q$ factors. In particular
+each factor is allowed to attain its maximum at its own point.
+The parameter $k$ counts the parallel slots and $q$ is the degree
+available to each one.
+
+\paragraph{\emph{The link with parallel signal processing.}}
+Parallel quantum signal processing uses low-degree polynomial
+transformations in separate circuits \cite{Martyn}. For the exact
+product problem, a normalized response $R$ is a real polynomial
+of degree $2n$ that is nonnegative on the entire real line with
+$\norm R=1$. Take half the multiplicity of each real root and
+one member of each conjugate pair, with multiplicity. The resulting
+monic polynomial $P$ satisfies $R(x)=|P(x)|^2/\norm P^2$ on the
+real line. The minimum of $\prod_j\norm{F_j}$ over
+$R=\prod_j|F_j|^2$ with $\deg F_j\le q$ is $\mathcal K(P)$.
+Indeed the identity is polynomial after multiplying each
+amplitude by its coefficientwise conjugate. A real root must
+supply two copies per occurrence in an amplitude. A nonreal
+root and its conjugate give equal distances on the line.
+Counting degrees forces each slot to have degree $q$, and the
+leading coefficient fixes the product of the normalizations.
+This also proves the converse by scaling any allocation.
+
+With $K=\mathcal K(P)$, normalizing the factors separately reduces
+the peak amplitude of the product from one to $1/K$.
+The normalized probability at a point where $R=1$ becomes $1/K^2$.
+A direct estimator of range $[-K^2,K^2]$ consequently has a
+range-based sufficient independent-shot budget proportional to
+$K^4$ at fixed accuracy and confidence \cite[Theorem~3.2]{Martyn}.
+This statement alone gives no lower bound on the variance of a given
+measurement, and it imposes no such cost on a different estimator.
+
+\subsection{A change of two slots}
+
+Here is an example in which one decision changes the squared cost by
+a factor of more than twelve million. Use
+\[
+             P(x)=x^{44}(1-x^2)^2,\qquad k=4,\quad q=12 .
+\]
+Call the two roots at $-1$ the first list and the two at $1$ the
+second list. Give the first list to slots 1 and 2. Should the second
+list go to slots 3 and 4, or should we start again at slot 1?
+Fill all remaining places with zeros. Figure~\ref{fig:slots} shows
+the result. Write $K_{\rm alloc}$ for the cost of one allocation,
+before minimizing.
+
+\input{allocations}
+
+The calculation uses only one-variable maxima. Put $s=x^2$.
+The full norm is
+\[
+       M=\max_{0\le s\le1}s^{22}(1-s)^2
+               =(11/12)^{22}/144 .
+\]
+Continuing the cycle gives four factors of norm two.
+Restarting gives two copies of $x^{10}(x^2-1)$, of norm
+$m=\max_{0\le s\le1}s^5(1-s)=5^5/6^6$, and two copies of
+$x^{12}$, of norm one. The two squared costs are therefore
+\[
+    \frac{256}{M^2}=244\,152\,754.6875\ldots,\qquad
+    \frac{m^4}{M^2}=19.19516\ldots .
+\]
+With both exceptional sites near the same end it can be better
+to continue the cycle. Section~\ref{sec:finite} gives such an
+example and checks all possible allocations in both cases.
+
+\subsection{Results and scope}
+Classical inequalities for factors bound the ratio of norms for
+\emph{every} splitting \cite{Borwein,Pritsker}. Here the grouping
+is a choice. To prove a lower bound for a given input we must check
+all its groupings, even the ones that look unpromising.
+In parallel quantum signal processing, Muramatsu, Senda and Kawachi
+\cite{Muramatsu} compared sampled factorizations for entropy
+estimation. Our question asks how costly the \emph{best} grouping
+can be, over all inputs of a given degree.
+
+The order of the logarithm of $W$ is known. The original
+two-location example and a rounding construction were given
+in a research note \cite{Note}. For an account of that argument,
+the exchange proof and later improvements see
+\cite{Direct,Endpoints,Quantitative,Tradeoffs}. In particular, for
+some absolute constant $C$,
+\begin{equation}\label{intro:prior}
+        (2q)^{h_k}\le W(k,q)
+              \le [q(\log(4q))^C]^{k-1}.
+\end{equation}
+There are two different limiting questions. If the number $k$
+of factors is fixed, the main issue is the power of $q$. If the
+degree $q$ of each factor is fixed, it is the exponential base
+$\exp\Gamma_q$, where
+\[
+                  \Gamma_q=\lim_{k\to\infty}\frac{\log W(k,q)}{k}.
+\]
+The limit exists by \cite[Theorem~3.1]{Tradeoffs}.
+
+\begin{itemize}
+\item For at most three root locations, Theorem~\ref{thm:few-three}
+replaces the right side of \eqref{intro:prior} by $C_1^k(1+q)^{h_k}$.
+The sites may move, merge or leave the interval. The sharp power
+already occurs with two multiplicity classes whose positions
+depend on $q$. An earlier estimate for few locations uses interpolation
+at maxima \cite[Section~6]{Tradeoffs}. Another uses a covering count
+for instances with many distinct locations \cite{Windows}.
+Our three-site proof uses only local averages, endpoint slopes
+and integer counts.
+\item Theorem~\ref{thm:lower-fixed} shows why the leading constant
+for two locations need not persist with more sites. It extends
+the two-factor construction of \cite{Endpoints} to arbitrary fixed
+width. For even $k$ the exhibited cost is asymptotic to
+$(3.68343057\ldots\sqrt{2q})^{k/2}$. Theorem~\ref{thm:lower-rate}
+uses longer lists and gives
+$\Gamma_q\ge\frac14\log(64q)-O(q^{-1}\log q)$.
+\item Theorem~\ref{gamma:bounds} gives a concrete pair of bounds
+at $q=2$. An angular test
+and a rational covering of the disk give the upper base $22/5$.
+A real-rooted family has higher exponential cost per
+factor than the worst family for $q=1$. This is a comparison at
+fixed width between inputs of different degrees.
+\item Section~\ref{sec:rank} concerns repeated sites with prescribed
+limiting proportions and a bounded number of extra roots near
+peaks. A rank calculation reduces the exponent to a scalar
+allocation problem. We extend the unconditional rank result
+from four to five background sites, and bound the possible
+loss of rank beyond five.
+\end{itemize}
+
+All constants in the order estimates are independent of the root
+positions unless a dependence is indicated. We use natural logarithms.
+The examples in Sections~\ref{sec:lower} and~\ref{sec:lower-rate}
+are lower bounds for the unrestricted optimum. No assertion that
+either family maximizes this optimum is needed.
+
+\input{few}
+\input{lower}
+\input{gamma}
+\input{rank}
+
+\section{Choosing an allocation in practice}\label{sec:finite}
+
+An implementation needs only three counts per slot. Put
+$z_i=a_i+\ii b_i$ and $Q_i(x)=(x-a_i)^2+b_i^2$. A slot
+with counts $u_i$ has squared magnitude $\prod Q_i^{u_i}$.
+We compare the two cyclic rules of Theorem~\ref{thm:few-three}
+whenever both are feasible. The rule in the theorem chooses
+a guaranteed allocation from the positions and counts alone.
+The software can check both costs and keep the cheaper upper bound.
+
+\paragraph{\emph{A continuous maximum using a polynomial of degree at most five.}}
+Omit terms of multiplicity zero. The derivative has the sign of
+\[
+           D(x)=\sum_i 2u_i(x-a_i)\prod_{j\ne i} Q_j(x)
+\]
+where the product is positive. In fact it equals $D$ times the
+nonnegative polynomial $\prod Q_i^{u_i-1}$, so a sign test works
+through a real root as well. With at most three sites, the degree
+bound for $D$ is independent of the number of copies.
+
+The verifier converts $D$ to Bernstein coefficients on $[-1,1]$
+and bisects any interval on which their signs do not certify
+monotonicity. One sign suffices because the Bernstein basis
+is nonnegative. On a remaining interval at the chosen depth,
+each convex quadratic is bounded above by its larger endpoint
+value. Multiply these upper bounds with the indicated powers.
+Endpoint evaluations give lower bounds. All these operations use
+rational arithmetic on rational input. Taking products for the
+slots and dividing by the enclosure of the full squared norm
+gives an interval for $K_{\rm alloc}^2$. Endpoint continuity and
+subdivision on an increasingly fine mesh give convergence. The
+test may stop without a result if the requested precision exceeds
+the implemented limits.
+
+\paragraph{\emph{Exact search over small count tables.}}
+Enumerate the nonnegative integer rows with sum $q$. At each step
+subtract one row from the remaining counts, allowing only rows at
+least as large as the preceding row in lexicographic order. Ending at zero gives
+a feasible table. Sorting rows gives each allocation up to slot
+permutation exactly once. Caching partial problems yields a
+recursion for the number of tables and the minima of the lower
+and upper products. Its correctness follows by induction on the
+remaining row count. The verifier repeats the recursion ordering
+the columns differently. The result encloses the global minimum,
+even when it does not decide a tie between tables.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Squared costs on the full interval, rounded for display.
+The last column minimizes over all count tables. A good
+worst-case power need not give the best split of a particular input.}
+\label{tab:alloc}
+\begin{tabular}{lrrr rrr}
+\toprule
+Input & $k$ & $q$ & Tables & Continue & Restart & Minimum\\
+\midrule
+Equal counts & 3 & 4 & 23 & $19.13$ & $4897.98$ & $8.11$\\
+Mixed sites  & 4 & 5 & 57 & $1.32$ & $1.63$ & $1.32$\\
+Opposite ends& 4 &12 & 9 & $2.44\cdot10^8$ & $19.20$ & $19.20$\\
+One end     & 4 &12 & 9 & $1$ & $173\,354.27$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For reproducibility, the four rows of Table~\ref{tab:alloc} use
+\begin{align*}
+  P_1(x)&=x^4(x-1)^4(x+1)^4,\\
+  P_2(x)&=(x-1/3)^{12}(x-9/10)^5(x+11/12)^3,\\
+  P_3(x)&=x^{44}(1-x^2)^2,\\
+  P_4(x)&=(x-1/8)^{44}(x+99/100)^2(x+1)^2 .
+\end{align*}
+In the last row, continuing puts one exceptional root in each slot.
+All four factors then have a common maximum at $1$. To check this on the left, write
+$y=1/8-x\in[0,9/8]$. The two possible magnitudes are
+$y^{11}|c-y|$ with $c=9/8$ or $9/8-1/100$. For $y\le c$ the
+maximum is $11^{11}c^{12}/12^{12}$, and for $y\ge c$ the value
+is at most $(9/8)^{11}/100$. Both bounds are below
+$(7/8)^{11}(199/100)$, the smaller magnitude at $1$.
+On $[1/8,1]$ both magnitudes increase. Hence the cost is one.
+
+The accompanying program checks 293 tables over ten small inputs,
+including nonreal roots, and compares candidate costs on two
+larger inputs of degrees 480 and 512. It also compares a stride
+through roots sorted by real part with consecutive blocks.
+Only the ten small searches certify the minimum. Run
+\texttt{python3 -BSO anc/software/site\_study.py} at the top
+level of the source archive. The files record integer counts
+and outward bounds, so no floating-point peak search is needed.
+
+\paragraph{\emph{What remains open.}}
+The count estimate for the cyclic rules uses the fact that there
+are just two lists beyond the most frequent site. With more lists one has to account for
+which maxima can actually compete.
+The sharp power for general inputs, even with two factors, and
+the exact value of $\Gamma_2$ both remain unresolved.
+
+\paragraph{\emph{Formal scope.}}
+The file \texttt{anc/lean/Charges.lean} proves the finite
+inequalities used to charge a range of errors in
+Section~\ref{sec:few}. It includes the two-endpoint maximum
+and the nested positive-part estimate, with the exact integer
+constant $\fl{k^2/4}$. The file \texttt{anc/lean/Angular.lean}
+checks the weighted two-site inequality, its finite price version
+and identities used to bound the pair norm. The analysis, numerical
+cover and programs are outside this formalization.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{Direct}
+N.~Abdul-Hadi, \emph{Direct factorization costs in parallel quantum
+signal processing}, companion preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/paper/direct.pdf}{Manuscript and}
+\href{https://github.com/nazeeh111/open-physics/tree/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/lean}{formal development}.
+
+\bibitem{Endpoints}
+N.~Abdul-Hadi, \href{https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/paper/endpoints.pdf}{\emph{A near-linear bound
+for two-thread polynomial factorization in parallel quantum signal
+processing}}, companion preprint, 2026.
+
+\bibitem{Quantitative}
+N.~Abdul-Hadi, \href{https://github.com/nazeeh111/open-physics/blob/63dd79dce1ae8645386202e8a32c1a692840fd06/problems/parallel-qsp/paper/quantitative.pdf}{\emph{Quantitative bounds for direct polynomial factorization in parallel
+quantum signal processing}}, companion preprint, 2026.
+
+\bibitem{Tradeoffs}
+N.~Abdul-Hadi, \href{https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/paper/tradeoffs.pdf}{\emph{Polynomial factorization and measurement tradeoffs in parallel quantum signal processing}}, preprint, 2026.
+
+\bibitem{Windows}
+N.~Abdul-Hadi, \href{https://github.com/nazeeh111/open-physics/blob/9d15333957c6f4a155d680d88a525ae6e9c44b7c/problems/parallel-qsp/paper/windows.pdf}{\emph{Root allocation and exact optimization in parallel quantum signal processing}}, preprint, 2026.
+
+\bibitem{Borwein}
+P.~B.~Borwein, \emph{Exact inequalities for the norms of factors
+of polynomials}, Canad. J. Math. \textbf{46} (1994), 687--698.
+\doi{10.4153/CJM-1994-038-8}.
+
+\bibitem{Martyn}
+J.~M.~Martyn, Z.~M.~Rossi, K.~Z.~Cheng, Y.~Liu and I.~L.~Chuang,
+\emph{Parallel quantum signal processing via polynomial factorization},
+Quantum \textbf{9} (2025), 1834.
+\doi{10.22331/q-2025-08-27-1834}. Numbering follows \arx{2409.19043v2}.
+
+\bibitem{Muramatsu}
+K.~Muramatsu, R.~Senda and A.~Kawachi,
+\href{https://ken.ieice.org/ken/paper/20261105y2a6/eng/}{\emph{Analysis of measurement cost via polynomial factorization
+in parallel quantum signal processing}}, QIT meeting, 5 November 2026,
+public abstract.
+
+\bibitem{Pritsker}
+I.~E.~Pritsker, \emph{Norms of products and factors polynomials},
+\arx{math/0101164}.
+
+\bibitem{Taylor}
+M.~Taylor,
+\href{https://mtaylor.web.unc.edu/wp-content/uploads/sites/16915/2021/11/borsuk.pdf}{\emph{Borsuk's theorem}}, Corollary~1.3.
+
+\bibitem{Note}
+\emph{Parallel QSP at exact balanced degree}, unpublished research
+note, 21 December 2026. See the discussion in
+\cite{Tradeoffs}.
+\end{thebibliography}
+\end{document}

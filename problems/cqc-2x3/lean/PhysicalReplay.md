@@ -6,9 +6,19 @@ All statements start with the same experiment. The state is a positive semidefin
 
 The [positive-support formulation](Support.md) measures information in bits. It sums over occupied cells and positive eigenvalues. A positive cell makes both its marginals positive. A zero eigenvalue contributes zero by continuity. No eigenvalue threshold or full-rank assumption occurs in the statements.
 
-## Two adjoining rectangles with no certificate hypothesis
+## Reading the three rectangles
 
 Give the two qubit outcomes scores $+1$ and $-1$. Take the absolute values of the two mean scores and call the smaller one $x$ and the larger one $z$. For example, an outcome probability of $0.505$ gives an absolute mean of $0.01$.
+
+The shaded rectangles below are three cases in which Lean checks the whole argument. A point fixes the two absolute means. The proof covers every state and basis choice compatible with those means.
+
+![Three closed rectangles. Rows 1272 and 1282 touch at z equal to three eighths. Row 1273 occupies a lower strip.](row-map.svg)
+
+The row numbers are addresses in the calculation. They do not indicate distance in the picture. The white space shows what these three rows leave out. Other [regional theorems](Cover.md) apply elsewhere.
+
+For example, take probabilities $0.505$ and $0.6275$ for the two positive outcomes. The absolute means are $|2(0.505)-1|=0.01$ and $|2(0.6275)-1|=0.255$. This is inside the lower rectangle. For these means, the conclusion holds for every compatible pure state and every compatible mixture.
+
+### The first rectangle
 
 The theorem [first_rectangle](certificates/CQC/FirstRegion.lean) proves the inequality whenever
 
@@ -49,6 +59,18 @@ For example, $x=1/50$ and $z=3/8$ lie in the second row. With the same $x$, the 
 
 The theorem `two_rectangles` gives the inequality in bits. The theorems `Eleven.classified` and `Eleven.lower_bound` give the equality criterion and the same variance bound with denominator $400\,000\,000$ on the entire union, including its edges and every rank. The [regional dependency report](certificates/physical-region-axioms.txt) covers these three results.
 
+### The separate lower rectangle
+
+The [third row proof](certificates/CQC/ThreeRows.lean) adds
+
+$$
+  0\le x\le 1/50,\qquad 1/4\le z\le 21/80.
+$$
+
+This rectangle is separated from the first two by a gap in $z$. The [coordinate proof](certificates/CQC/RowRegion.lean) selects one of the three rows and checks the endpoints as exact fractions. In particular, it never fills the gap by interpolation.
+
+The theorem `three_rectangles` gives the inequality in bits on the union. The theorem `Concrete.classified` gives the variance bound above, the inequality and the equality criterion together. Neither theorem assumes that an arithmetic check succeeded. The [declaration reports](certificates/three-axioms.txt) list their dependencies.
+
 ## The whole state space
 
 [Theorem from_table](certificates/CQC/GlobalRelease.lean) removes the restrictions on $x,z$ and adds one finite hypothesis.
@@ -59,7 +81,7 @@ CQC.Cover.Boxes.Recorded.Concrete.passed = true
 
 The Boolean on the left has no arguments. It refers to particular stored integers and strings through the definitions in [ArchiveTable](certificates/CQC/ArchiveTable.lean). The [reduction](Table.md) accounts for all 1,753 rectangles. Success on a single row also gives a theorem for every state in the corresponding rectangle. The theorem for the whole state space uses the other proof regions as well.
 
-**The remaining Lean task is to prove that equality.** The [matrix calculations](MatrixArchive.md) and [disk calculations](DiskArchive.md) have passed using independent integer programs. A successful program execution does not give a Lean proof of its return value. The [global audit](certificates/physical-table-axioms.txt) checks the implication. The hypothesis is visible in the theorem statement. It is never introduced as an axiom.
+**The remaining Lean task is to prove that equality.** The [theorem `Concrete.remaining`](certificates/CQC/ThreeRows.lean) reduces it to the other 1,750 addresses. It removes exactly 1272, 1273 and 1282. The [matrix calculations](MatrixArchive.md) and [disk calculations](DiskArchive.md) have passed using independent integer programs. A successful program execution does not give a Lean proof of its return value. The [global audit](certificates/physical-table-axioms.txt) checks the implication. The hypothesis is visible in the theorem statement. It is never introduced as an axiom.
 
 ## Reproduction
 
@@ -80,6 +102,15 @@ lake env python3 -IB certificates/physical_replay.py "$out/table" --scope table 
   --catalogue "$out/first/catalogue"
 ~~~
 
-The first run regenerates 219 modules. The second assembles 223 modules for the two rectangles. The last assembles 586 modules for the global implication. The catalogue option reuses only checked Lean source for the fixed comparisons. Omitting it regenerates that source independently. The driver compiles the modules and compares all dependency reports. The option `--generate-only` stops after preparation. Numerical execution is a separate [command](Table.md#reproduction).
+The three scopes use 219 modules for the first rectangle, 223 for the adjoining pair and 586 for the implication on all states. The catalogue option reuses only checked Lean source for the fixed comparisons. Omitting it regenerates that source independently. The driver compiles the modules and compares all dependency reports. The option `--generate-only` stops after preparation. Numerical execution is a separate [command](Table.md#reproduction).
+
+To reproduce the theorem about all three rectangles, keep the same catalogue and use a new directory.
+
+~~~sh
+lake env python3 -IB certificates/interval_replay.py "$out/three" 1272 1274 \
+  --states --catalogue "$out/first/catalogue"
+~~~
+
+The interval includes 1272 and 1273. The option `--states` also imports the proof for 1282 and applies the three results to physical states. The program prepares 602 modules with 5,867 expected dependency reports. We checked the release in stages and matched the regenerated sources and individual Lean reports in dependency order. A single clean build of all 602 modules remains unverified.
 
 Nazeeh Abdul-Hadi directed this investigation. OpenAI Codex developed the analytic reductions, certificate generators, Lean proofs, independent calculations and replay checks in coordinated sessions. The [prior-work note](../PRIOR.md) distinguishes the mathematical preprint, catalogue review and subsequent Lean work.
