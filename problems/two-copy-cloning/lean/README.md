@@ -8,7 +8,29 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 877 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 888 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+## One-sided Bell rechecks
+
+[OneWay.lean](Cloning/OneWay.lean) checks eleven scalar steps in
+[the recheck proof](../paper/oneway.pdf). Here $m_A$ is the normalized
+mass on which Alice passes alone and $m_B$ counts Bob alone.
+
+* `parameters`, `cubic`, `covered` and `margins` check the parameter
+  bounds, the identity from the cubic, the mixed product estimate
+  and the numerical margins. `angle` gives a scalar consequence
+  of the two bounds on the projection angles.
+* `pay` and `opposite` check how much of the negative term is available
+  after including the cost of the opposite error.
+* Write $m_A=z^6$ with $0\le z\le 1$. The cube root is $z^2$.
+  `atHalf` uses the positive scale $z/2$ and `atZero` handles zero by
+  a separate argument. Given the estimate at every scale,
+  `finish` gives $W-\tau/16+m_B/16384\le14z^2$ and
+  `zeroAndEquality` deduces the upper bound and the necessary
+  condition for equality at $m_A=0$.
+
+The map from channels to matrices, the spectral decompositions and
+the estimates before the choice of scale are proved in the paper.
 
 ## Combining signed words of length at most four
 

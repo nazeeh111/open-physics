@@ -1543,3 +1543,21 @@ example : 38/10^10 < Cloning.Retained.threshold - Cloning.Short.bound :=
 #print axioms Cloning.Short.both
 #print axioms Cloning.Short.row
 #print axioms Cloning.Short.assembled
+
+/-- The one-direction estimate also keeps a cost for the opposite error. -/
+example {W L m : ℝ} (hm : 0 ≤ m)
+    (h : ∀ t : ℝ, 0 < t → t ≤ 1/2 → 4*(W-L)+m/4096 ≤ Cloning.OneWay.cost 0 t) :
+    W ≤ L ∧ (W = L → m = 0) :=
+  Cloning.OneWay.zeroAndEquality hm h
+
+#print axioms Cloning.OneWay.parameters
+#print axioms Cloning.OneWay.cubic
+#print axioms Cloning.OneWay.covered
+#print axioms Cloning.OneWay.margins
+#print axioms Cloning.OneWay.angle
+#print axioms Cloning.OneWay.pay
+#print axioms Cloning.OneWay.opposite
+#print axioms Cloning.OneWay.atHalf
+#print axioms Cloning.OneWay.atZero
+#print axioms Cloning.OneWay.finish
+#print axioms Cloning.OneWay.zeroAndEquality
