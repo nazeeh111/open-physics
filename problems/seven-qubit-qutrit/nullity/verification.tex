@@ -1,0 +1,122 @@
+\section{Finite verification and conclusion}\label{sec:verify}
+\subsection{Coverage}
+Table~\ref{tab:coverage} summarizes the calculation. The map
+from 8001 planes to 198 representatives requires only a cover.
+No uniqueness or minimality of the representatives is used.
+For each representative the program reconstructs all 210
+nonidentity actions and the identity. It starts the tests
+on an arbitrary reference in that space. The cases at a
+given step need only cover the possibilities. They can overlap.
+
+\begin{table}[ht]
+\centering
+\caption{Counts in the verification. A branch records one
+choice of the required commuting planes.}\label{tab:coverage}
+\begin{tabular}{lr}
+\hline
+Stage or method & Count\\ \hline
+Labelled graphs passing the two tests &505560\\
+Check spaces tested after the maps &198\\
+Check spaces surviving Section~\ref{sec:support}&65\\
+Choices including type and mean information &770\\ \hline
+Groups tested by basic minor equations &63\\
+Groups tested with the polynomial refinement &3\\
+Groups divided according to $\cL$ &63\\ \hline
+Branches excluded by incompatible phases &39\\
+Branches excluded by intersections &7\\
+Branches excluded by the minor equations &32\\
+Branches in product coordinates &13\\
+Branches with an untouched qubit &2\\
+Branches settled by Section~\ref{sec:sectors}&4\\ \hline
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The pure case is the earlier theorem of~\cite{sparse}.
+In any remaining counterexample Proposition~\ref{prop:roots}
+and the verified changes of check generators put the designated
+word in one of the tested spaces. Sections~\ref{sec:fibres}
+and~\ref{sec:support} give the 129 groups.
+The three group rows in Table~\ref{tab:coverage} sum to 129.
+The first 66 are excluded by the equations and support tests of
+Section~\ref{sec:minors}. The remaining 63 have 97 branches in
+all, accounted for by the last six rows of the table. Each is
+excluded by a necessary condition on the reference and its
+companions. This is a contradiction.
+\end{proof}
+
+\subsection{How to reproduce the exact checks}
+The ancillary directory of the source archive contains
+\texttt{checks} and \texttt{audit}. Run the following from their
+parent with Python 3.11 or later and a C++17 compiler supporting
+signed 128-bit integers.
+\begin{verbatim}
+python3 -IB checks/run.py
+python3 -IB audit/verify.py
+\end{verbatim}
+The first command builds temporary executables. The inputs
+\texttt{spaces.txt} and \texttt{plan.txt} propose representatives
+and select a method for each group. All maps and group labels
+are checked before use. A plan entry cannot declare success.
+
+For the minor equations, \texttt{cells.py} constructs the
+rational bases and \texttt{engine.cpp} generates the equations.
+All three linear methods use homogeneous equations with integer
+coefficients, after clearing denominators. To prove a linear form
+zero, the solver reduces it using previous rows. A pivot operation
+on coefficient vectors $a,b$ with $b_j\ne0$ replaces $a$ by
+a nonzero rational multiple of $b_j a-a_j b$. It may also
+apply the null-direction rule of Section~\ref{sec:minors}.
+An oversized row may be dropped. A skipped or incomplete test
+never proves vanishing.
+
+The separate checker \texttt{proof.cpp} is given the original
+system, the target forms and a list of discrete choices.
+These record source and pivot indices, counts of back
+substitutions and proposed null directions. The checker builds
+its own basis. It uses a directly indexed accumulator and full
+integer pivots, while the solver merges
+sorted rows with reduced multipliers. It verifies each proposed
+zero quadratic form before allowing its polarized rows.
+It reduces every target claimed zero to the empty row.
+Stored coefficients have magnitude at most $2^{55}$.
+The difference of two products has magnitude at most $2^{111}$
+before content reduction and fits in a signed 128-bit integer. Both compilations use overflow trapping.
+The proof streams are generated and checked in memory.
+
+There are 155 integer systems including repeated tests after
+deletions. The largest has 3444 variables. In the recorded run
+8941 of 37633 targets were proved zero. Only the proved zeros
+are used. In particular the verification does not require a
+numerical rank tolerance or a full rank claim about a large
+matrix.
+
+The second command expands the polynomial identities in
+Section~\ref{sec:linear} and the diagonal tests by comparing
+formal monomials. It computes the product and untouched-site
+operator coefficients from small matrices over the Gaussian
+integers. For the 103 marked-minor systems it enumerates
+physical Paulis, reads the rational bases and reconstructs the
+equations in Python. It compares 178992 normalized equation rows
+and 10970 target forms with the first generation. This audit
+shares the support and basis selection with the first program.
+Its purpose is to check the translations into linear equations.
+The four sector contradictions are mathematical arguments
+whose listed finite inputs are checked separately.
+
+\subsection{The unresolved case}
+The theorem restricts each vector in a possible solution.
+It gives no reason that a three-dimensional code must meet
+one of the four-dimensional stabilizer spaces, even after local
+basis changes. A code for which all vectors have at most four
+independent checks in every local basis remains possible by
+this argument. Neither this verification nor the earlier
+pure-code result decides whether such a code exists.
+
+\section*{Acknowledgments}
+We thank the maintainers of the problem lists~\cite{zoo,commons}.
+The work of Qian~\cite{qian} and Zhang and Cui~\cite{zc} concerns
+checks shared by the code. The earlier results used for
+individual words are identified in Section~\ref{sec:start}.
+OpenAI Codex assisted with the mathematics, search, verification
+software, Lean formalization of selected arguments and manuscript.

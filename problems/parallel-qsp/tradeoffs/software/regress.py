@@ -124,6 +124,39 @@ def check_range():
               result["proposal_used_A_hi"], flush=True)
 
 
+def check_near_real():
+    """Protect the exact path against a real starting pair for a positive quadratic."""
+    import plan
+    import plan_check
+    import run
+    from poly import mul
+    target = dict(k=2, q=1, basis="power", coefficients=["1.0000000000000001", -2, 1])
+    proof = run.generate(target, exhaustive=True)
+    with TemporaryDirectory() as folder:
+        dest = Path(folder)/"notch.json"
+        save(dest, proof)
+        direct = check.verify(target, load(dest))
+        insist(direct["normalized_sq"] == (1, 1), "single-root allocation")
+        candidates = {m: plan.propose(target, m, False, None, 40)
+                      for m in ("effects", "exact")}
+        menu = dict(format="pqsp-program-1", candidates=candidates)
+        save(dest, menu)
+        winner, info = plan_check.verify(target, load(dest))
+        insist(winner == "exact" and info["exact"]["shots"] == 47218 and
+               info["effects"]["shots"] == 188871, "near-real menu")
+    for places in (16, 36, 58, 80, 170):
+        n = 10**places
+        for factor in ([1], [1, 0, 1], [5, 4, 1]):
+            coeffs = mul([n+1, -2*n, n], factor)
+            layers = roots.isolate(coeffs, max(116, 2*places))
+            pts = check.root_list(coeffs, layers)
+            insist(len(pts) == len(coeffs)//2 and all(y > r for x, y, r in pts),
+                   "unresolved conjugate pair")
+    # A pair of real roots with odd multiplicity cannot define a global square.
+    reject(lambda: roots.isolate([10**16-1, -2*10**16, 10**16]), "odd real multiplicity")
+    print("Near-real root layers and both shot budgets verified", flush=True)
+
+
 def test_roots(large):
     f = [1]+[0]*225+[1]
     insist(roots.refine(f, 1j, 128) == (0, 1 << 128), "binary scaling")
@@ -142,5 +175,6 @@ if __name__ == "__main__":
     check_swap_constant()
     check_assignment()
     check_range()
+    check_near_real()
     test_roots(options.large)
     print("regressions passed")

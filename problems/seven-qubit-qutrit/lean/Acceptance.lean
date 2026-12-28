@@ -1044,3 +1044,70 @@ end SparseAcceptance
 #print axioms Q733.SparseUnequal.fourth_ratio
 #check Q733.SparseUnequal.relative_size
 #print axioms Q733.SparseUnequal.relative_size
+
+#check Q733.NullitySigns.cut_entries
+#print axioms Q733.NullitySigns.cut_entries
+#check Q733.NullitySigns.cost_bound
+#print axioms Q733.NullitySigns.cost_bound
+#check Q733.NullitySigns.small_cost
+#print axioms Q733.NullitySigns.small_cost
+#check Q733.NullitySigns.select
+#print axioms Q733.NullitySigns.select
+#check Q733.NullitySigns.sector
+#print axioms Q733.NullitySigns.sector
+#check Q733.NullitySigns.inverse_difference
+#print axioms Q733.NullitySigns.inverse_difference
+#check Q733.NullitySigns.agree_zero
+#print axioms Q733.NullitySigns.agree_zero
+#check Q733.NullitySigns.incompatible
+#print axioms Q733.NullitySigns.incompatible
+#check Q733.NullitySigns.balanced
+#print axioms Q733.NullitySigns.balanced
+#check Q733.NullitySigns.reversals
+#print axioms Q733.NullitySigns.reversals
+#check Q733.NullitySigns.common_axis
+#print axioms Q733.NullitySigns.common_axis
+#check Q733.NullitySigns.extremal
+#print axioms Q733.NullitySigns.extremal
+#check Q733.NullityMinors.scalar_compression
+#print axioms Q733.NullityMinors.scalar_compression
+#check Q733.NullityMinors.marked_zero
+#print axioms Q733.NullityMinors.marked_zero
+#check Q733.NullityMinors.joint_minors
+#print axioms Q733.NullityMinors.joint_minors
+#check Q733.NullityMinors.neighbors
+#print axioms Q733.NullityMinors.neighbors
+#check Q733.NullityMinors.phase_conflict
+#print axioms Q733.NullityMinors.phase_conflict
+#check Q733.NullityMinors.conditional_reverse
+#print axioms Q733.NullityMinors.conditional_reverse
+#check Q733.NullityMinors.endpoint
+#print axioms Q733.NullityMinors.endpoint
+#check Q733.NullityProof.cross_zero
+#print axioms Q733.NullityProof.cross_zero
+#check Q733.NullityProof.sound
+#print axioms Q733.NullityProof.sound
+#check Q733.NullityProof.excludes
+#print axioms Q733.NullityProof.excludes
+#check Q733.NullityProof.vanishing_sum
+#print axioms Q733.NullityProof.vanishing_sum
+#check Q733.NullityProof.strict_average
+#print axioms Q733.NullityProof.strict_average
+#check Q733.NullityProof.nonzero_test
+#print axioms Q733.NullityProof.nonzero_test
+#check Q733.NullityFactors.missing_product
+#print axioms Q733.NullityFactors.missing_product
+#check Q733.NullityFactors.opposite_sectors
+#print axioms Q733.NullityFactors.opposite_sectors
+#check Q733.NullityFactors.scalar_cost
+#print axioms Q733.NullityFactors.scalar_cost
+#check Q733.NullityFactors.transport
+#print axioms Q733.NullityFactors.transport
+#check Q733.NullityFactors.transported_sum
+#print axioms Q733.NullityFactors.transported_sum
+#check Q733.NullityFactors.square_components
+#print axioms Q733.NullityFactors.square_components
+#check Q733.NullityFactors.inverse_components
+#print axioms Q733.NullityFactors.inverse_components
+#check Q733.NullityFactors.moment_relations
+#print axioms Q733.NullityFactors.moment_relations

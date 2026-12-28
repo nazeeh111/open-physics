@@ -62,3 +62,4 @@ import Cloning.Levels
 import Cloning.Increments
 import Cloning.SupportWeights
 import Cloning.Readouts
+import Cloning.Parity

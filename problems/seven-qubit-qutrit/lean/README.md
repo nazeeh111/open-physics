@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 461 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 494 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,17 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Five checks on one word
+
+Four modules add 33 checked declarations for the [paper](../nullity/nullity.pdf).
+
+* [NullitySigns](Q733/NullitySigns.lean) covers the extension cost and conditional probability comparisons, including the opposite-sector alternatives.
+* [NullityMinors](Q733/NullityMinors.lean) proves the exterior compression with nonzero means, the two possible pairings, the support implication from a nonzero minor, the phase contradiction and a conditional reversal.
+* [NullityProof](Q733/NullityProof.lean) proves soundness of a calculus for linear combinations, cancellation and the positive matrix rule. It also checks the sign-average inference.
+* [NullityFactors](Q733/NullityFactors.lean) checks the product equality case, the cost of opposite missing outcomes, and matrix and scalar identities for an untouched physical qubit.
+
+The graph classification, matching decomposition, case division, polynomial bases and full computational certificate are outside Lean. The [independent replay](../nullity/checks/README.md) uses a separate C++ checker. There is no Lean theorem deciding existence.
 
 ## Measurement support and stabilizer nullity
 
