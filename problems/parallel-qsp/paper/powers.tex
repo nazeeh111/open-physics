@@ -1,0 +1,2013 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.8in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{282F3A}
+\definecolor{ember}{HTML}{B33C19}
+\definecolor{ocean}{HTML}{235C77}
+\definecolor{stone}{HTML}{5A6471}
+\definecolor{rulegray}{HTML}{CBD0D5}
+\tikzset{hot/.style={draw=ember,line width=1.5pt},
+  other/.style={draw=ocean,line width=1pt,dash pattern=on 5pt off 3pt},
+  guide/.style={draw=rulegray,line width=.4pt},
+  leader/.style={draw=stone,line width=.5pt}}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Optimal factorizations of Chebyshev powers for parallel quantum signal processing}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cheb}{\mathcal C}
+\newcommand{\cost}{\mathcal K}
+\newcommand{\As}{\mathcal A}
+\newcommand{\Wgt}{\mathcal W}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arsh}{\operatorname{arsinh}}
+\DeclareMathOperator{\sech}{sech}
+\numberwithin{equation}{section}
+\raggedbottom
+\DeclareMathOperator{\arctanh}{arctanh}
+\setlength{\emergencystretch}{1.5em}
+
+\title[Optimal factorizations of Chebyshev powers]{Optimal factorizations of Chebyshev powers\\
+for parallel quantum signal processing}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Chebyshev polynomials, norms of factors, discrete Laplacian,
+quantum signal processing, signed decompositions}
+\begin{document}
+\begin{abstract}
+Given a polynomial with repeated roots, how should the copies
+be divided between two factors to minimize the product of their
+uniform norms? We answer this question asymptotically for powers
+$T_m^p$ of the Chebyshev polynomial, with both degrees fixed at
+$mp/2$. For even $m$ and odd $p$, the optimum exceeds a universal
+constant $4.7892679\ldots$ by order $m^{-2}+p^{-1/2}$. When feasible, the optimal
+allocation on the Chebyshev grid has multiplicity differences
+growing from one to $m-1$. It becomes optimal on the full interval
+at power scale $m^4$. For $m=4$ the first winning odd power is
+$17$. We prove the estimates by representing sampled logarithms as
+a weighted Laplacian on a cycle. Its inverse limits the search to
+at most $3^{m-2}$ lists, independently of the power. At the same
+degree cap we also find the exact minimum signed amplitude
+for odd $p\ge7$. Its excess over one is asymptotic to
+$2/(p\,2^p)$. We compare the resulting ideal
+sampling guarantees and give independently checkable certificates.
+\end{abstract}
+\maketitle
+
+\section{Which factor gets each root?}\label{sec:intro}
+
+A product can stay small while its factors have large peaks
+at different points. This matters in parallel quantum signal
+processing. Each thread must implement a bounded response,
+so each factor is divided by \emph{its own} maximum magnitude.
+The two rescalings multiply. In the protocol of Martyn, Rossi,
+Cheng, Liu and Chuang \cite{M}, the sufficient number of
+independent trials grows as the fourth power of that product.
+
+Consider the filter $R(x)=T_m(x)^{2p}$, where
+$T_m(\cos\theta)=\cos(m\theta)$. There are $m$ distinct
+roots, and each occurs $p$ times in the amplitude $T_m^p$.
+At first sight, the simplest rule is to split the copies
+of each root as evenly as possible. For odd $p$ this leaves
+one copy of each root to assign. With four roots that rule
+can be optimal. Increasing $p$ from $15$ to $17$ makes
+it strictly suboptimal. Figure~\ref{fig:four} shows why
+the five peaks of the original filter alone cannot predict
+the switch.
+
+\subsection{The objective}
+Write $\|f\|=\max_{-1\le x\le1}|f(x)|$. For a globally
+nonnegative real polynomial $R$ of degree $2D$ with
+$\|R\|=1$, define
+\[
+ K_2(R)=\min\bigl\{\|F\|\,\|G\|:\ R=|F|^2|G|^2,\
+       F,G\in\C[x],\quad \deg F,\deg G\le\lceil D/2\rceil\bigr\}.
+\]
+The identity holds on the whole real line. We call one
+such product a \emph{direct split}. The factors may have
+different maximizers in the norm calculation.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,
+    text=ink,line cap=round,line join=round]
+\node[anchor=west] at (0,136) {\bfseries A\quad A peak between samples};
+\node[anchor=east] at (414,136) {$p=3$ \quad Squared magnitude of the first factor};
+\draw[guide] (44.000,12.000) -- (408.000,12.000);
+\node[left=4pt] at (44.000,12.000) {$0$};
+\draw[guide] (44.000,41.000) -- (408.000,41.000);
+\node[left=4pt] at (44.000,41.000) {$5$};
+\draw[guide] (44.000,70.000) -- (408.000,70.000);
+\node[left=4pt] at (44.000,70.000) {$10$};
+\draw[guide] (44.000,99.000) -- (408.000,99.000);
+\node[left=4pt] at (44.000,99.000) {$15$};
+\node[below=2pt] at (44.000,12.000) {$-1$};
+\node[below=2pt] at (135.000,12.000) {$-0.5$};
+\node[below=2pt] at (226.000,12.000) {$0$};
+\node[below=2pt] at (317.000,12.000) {$0.5$};
+\node[below=2pt] at (408.000,12.000) {$1$};
+\node[right] at (416,12) {$x$};
+\draw[other] (44,45.805) -- (408,45.805);
+\node[anchor=south west,text=ocean] at (45,46.805) {Balanced cost \enspace $5.828$};
+\draw[hot] plot coordinates {
+(44.000,25.045) (44.758,23.096) (45.517,21.371) (46.275,19.853) (47.033,18.522)
+(47.792,17.362) (48.550,16.357) (49.308,15.493) (50.067,14.755) (50.825,14.131)
+(51.583,13.610) (52.342,13.180) (53.100,12.833) (53.858,12.558) (54.617,12.347)
+(55.375,12.193) (56.133,12.088) (56.892,12.026) (57.650,12.001) (58.408,12.008)
+(59.167,12.041) (59.925,12.097) (60.683,12.171) (61.442,12.259) (62.200,12.359)
+(62.958,12.468) (63.717,12.582) (64.475,12.700) (65.233,12.820) (65.992,12.940)
+(66.750,13.058) (67.508,13.173) (68.267,13.284) (69.025,13.390) (69.783,13.491)
+(70.542,13.585) (71.300,13.672) (72.058,13.751) (72.817,13.823) (73.575,13.888)
+(74.333,13.944) (75.092,13.993) (75.850,14.034) (76.608,14.067) (77.367,14.093)
+(78.125,14.111) (78.883,14.123) (79.642,14.128) (80.400,14.126) (81.158,14.118)
+(81.917,14.104) (82.675,14.085) (83.433,14.061) (84.192,14.032) (84.950,13.999)
+(85.708,13.962) (86.467,13.922) (87.225,13.878) (87.983,13.831) (88.742,13.782)
+(89.500,13.731) (90.258,13.678) (91.017,13.624) (91.775,13.568) (92.533,13.512)
+(93.292,13.455) (94.050,13.397) (94.808,13.339) (95.567,13.282) (96.325,13.225)
+(97.083,13.168) (97.842,13.112) (98.600,13.057) (99.358,13.002) (100.117,12.949)
+(100.875,12.897) (101.633,12.847) (102.392,12.798) (103.150,12.750) (103.908,12.704)
+(104.667,12.660) (105.425,12.617) (106.183,12.576) (106.942,12.536) (107.700,12.499)
+(108.458,12.463) (109.217,12.429) (109.975,12.396) (110.733,12.366) (111.492,12.336)
+(112.250,12.309) (113.008,12.283) (113.767,12.259) (114.525,12.236) (115.283,12.215)
+(116.042,12.195) (116.800,12.177) (117.558,12.160) (118.317,12.144) (119.075,12.129)
+(119.833,12.116) (120.592,12.104) (121.350,12.092) (122.108,12.082) (122.867,12.073)
+(123.625,12.064) (124.383,12.056) (125.142,12.049) (125.900,12.043) (126.658,12.037)
+(127.417,12.032) (128.175,12.028) (128.933,12.024) (129.692,12.020) (130.450,12.017)
+(131.208,12.015) (131.967,12.012) (132.725,12.010) (133.483,12.008) (134.242,12.007)
+(135.000,12.006) (135.758,12.005) (136.517,12.004) (137.275,12.003) (138.033,12.002)
+(138.792,12.002) (139.550,12.001) (140.308,12.001) (141.067,12.001) (141.825,12.001)
+(142.583,12.000) (143.342,12.000) (144.100,12.000) (144.858,12.000) (145.617,12.000)
+(146.375,12.000) (147.133,12.000) (147.892,12.000) (148.650,12.000) (149.408,12.000)
+(150.167,12.000) (150.925,12.000) (151.683,12.000) (152.442,12.000) (153.200,12.000)
+(153.958,12.000) (154.717,12.000) (155.475,12.000) (156.233,12.000) (156.992,12.000)
+(157.750,12.000) (158.508,12.000) (159.267,12.000) (160.025,12.000) (160.783,12.000)
+(161.542,12.000) (162.300,12.000) (163.058,12.000) (163.817,12.000) (164.575,12.000)
+(165.333,12.000) (166.092,12.000) (166.850,12.000) (167.608,12.000) (168.367,12.000)
+(169.125,12.000) (169.883,12.000) (170.642,12.001) (171.400,12.001) (172.158,12.001)
+(172.917,12.001) (173.675,12.002) (174.433,12.002) (175.192,12.003) (175.950,12.004)
+(176.708,12.005) (177.467,12.006) (178.225,12.008) (178.983,12.009) (179.742,12.012)
+(180.500,12.014) (181.258,12.017) (182.017,12.020) (182.775,12.024) (183.533,12.028)
+(184.292,12.033) (185.050,12.039) (185.808,12.045) (186.567,12.053) (187.325,12.061)
+(188.083,12.070) (188.842,12.081) (189.600,12.092) (190.358,12.105) (191.117,12.120)
+(191.875,12.136) (192.633,12.154) (193.392,12.173) (194.150,12.195) (194.908,12.219)
+(195.667,12.245) (196.425,12.273) (197.183,12.304) (197.942,12.338) (198.700,12.375)
+(199.458,12.416) (200.217,12.459) (200.975,12.506) (201.733,12.557) (202.492,12.612)
+(203.250,12.672) (204.008,12.735) (204.767,12.804) (205.525,12.877) (206.283,12.956)
+(207.042,13.040) (207.800,13.130) (208.558,13.226) (209.317,13.329) (210.075,13.438)
+(210.833,13.554) (211.592,13.677) (212.350,13.807) (213.108,13.946) (213.867,14.092)
+(214.625,14.247) (215.383,14.411) (216.142,14.584) (216.900,14.766) (217.658,14.958)
+(218.417,15.159) (219.175,15.371) (219.933,15.594) (220.692,15.828) (221.450,16.073)
+(222.208,16.330) (222.967,16.599) (223.725,16.880) (224.483,17.174) (225.242,17.480)
+(226.000,17.800) (226.758,18.133) (227.517,18.481) (228.275,18.842) (229.033,19.218)
+(229.792,19.609) (230.550,20.014) (231.308,20.435) (232.067,20.872) (232.825,21.324)
+(233.583,21.792) (234.342,22.277) (235.100,22.778) (235.858,23.296) (236.617,23.830)
+(237.375,24.382) (238.133,24.951) (238.892,25.538) (239.650,26.142) (240.408,26.763)
+(241.167,27.403) (241.925,28.060) (242.683,28.735) (243.442,29.428) (244.200,30.139)
+(244.958,30.869) (245.717,31.616) (246.475,32.381) (247.233,33.164) (247.992,33.965)
+(248.750,34.784) (249.508,35.621) (250.267,36.475) (251.025,37.346) (251.783,38.234)
+(252.542,39.140) (253.300,40.062) (254.058,41.001) (254.817,41.955) (255.575,42.926)
+(256.333,43.912) (257.092,44.913) (257.850,45.929) (258.608,46.959) (259.367,48.003)
+(260.125,49.061) (260.883,50.131) (261.642,51.214) (262.400,52.309) (263.158,53.414)
+(263.917,54.531) (264.675,55.657) (265.433,56.793) (266.192,57.937) (266.950,59.089)
+(267.708,60.248) (268.467,61.414) (269.225,62.585) (269.983,63.761) (270.742,64.941)
+(271.500,66.124) (272.258,67.310) (273.017,68.496) (273.775,69.683) (274.533,70.869)
+(275.292,72.054) (276.050,73.236) (276.808,74.415) (277.567,75.588) (278.325,76.757)
+(279.083,77.918) (279.842,79.072) (280.600,80.217) (281.358,81.352) (282.117,82.476)
+(282.875,83.588) (283.633,84.687) (284.392,85.771) (285.150,86.840) (285.908,87.891)
+(286.667,88.925) (287.425,89.941) (288.183,90.935) (288.942,91.909) (289.700,92.860)
+(290.458,93.788) (291.217,94.691) (291.975,95.568) (292.733,96.419) (293.492,97.241)
+(294.250,98.034) (295.008,98.797) (295.767,99.529) (296.525,100.228) (297.283,100.895)
+(298.042,101.527) (298.800,102.123) (299.558,102.684) (300.317,103.207) (301.075,103.693)
+(301.833,104.139) (302.592,104.546) (303.350,104.912) (304.108,105.238) (304.867,105.521)
+(305.625,105.761) (306.383,105.959) (307.142,106.112) (307.900,106.221) (308.658,106.285)
+(309.417,106.303) (310.175,106.276) (310.933,106.203) (311.692,106.083) (312.450,105.916)
+(313.208,105.702) (313.967,105.442) (314.725,105.134) (315.483,104.779) (316.242,104.377)
+(317.000,103.927) (317.758,103.431) (318.517,102.888) (319.275,102.298) (320.033,101.663)
+(320.792,100.981) (321.550,100.254) (322.308,99.483) (323.067,98.667) (323.825,97.808)
+(324.583,96.906) (325.342,95.962) (326.100,94.976) (326.858,93.951) (327.617,92.886)
+(328.375,91.783) (329.133,90.642) (329.892,89.466) (330.650,88.254) (331.408,87.010)
+(332.167,85.733) (332.925,84.425) (333.683,83.087) (334.442,81.722) (335.200,80.331)
+(335.958,78.914) (336.717,77.475) (337.475,76.014) (338.233,74.533) (338.992,73.035)
+(339.750,71.520) (340.508,69.991) (341.267,68.449) (342.025,66.897) (342.783,65.337)
+(343.542,63.770) (344.300,62.198) (345.058,60.623) (345.817,59.047) (346.575,57.473)
+(347.333,55.902) (348.092,54.336) (348.850,52.777) (349.608,51.228) (350.367,49.690)
+(351.125,48.164) (351.883,46.654) (352.642,45.161) (353.400,43.686) (354.158,42.232)
+(354.917,40.801) (355.675,39.393) (356.433,38.011) (357.192,36.656) (357.950,35.331)
+(358.708,34.036) (359.467,32.772) (360.225,31.542) (360.983,30.346) (361.742,29.185)
+(362.500,28.062) (363.258,26.976) (364.017,25.928) (364.775,24.920) (365.533,23.951)
+(366.292,23.024) (367.050,22.137) (367.808,21.291) (368.567,20.487) (369.325,19.725)
+(370.083,19.005) (370.842,18.325) (371.600,17.687) (372.358,17.090) (373.117,16.533)
+(373.875,16.016) (374.633,15.538) (375.392,15.097) (376.150,14.694) (376.908,14.326)
+(377.667,13.993) (378.425,13.693) (379.183,13.424) (379.942,13.186) (380.700,12.977)
+(381.458,12.794) (382.217,12.636) (382.975,12.501) (383.733,12.388) (384.492,12.294)
+(385.250,12.217) (386.008,12.156) (386.767,12.108) (387.525,12.072) (388.283,12.045)
+(389.042,12.027) (389.800,12.014) (390.558,12.007) (391.317,12.003) (392.075,12.001)
+(392.833,12.000) (393.592,12.000) (394.350,12.000) (395.108,12.000) (395.867,12.000)
+(396.625,12.002) (397.383,12.006) (398.142,12.013) (398.900,12.027) (399.658,12.050)
+(400.417,12.086) (401.175,12.139) (401.933,12.215) (402.692,12.319) (403.450,12.458)
+(404.208,12.641) (404.967,12.877) (405.725,13.176) (406.483,13.550) (407.242,14.013)
+(408.000,14.579)
+};
+\draw[fill=white,draw=ink,line width=.9pt] (44.000,25.045) circle (2.4pt);
+\draw[fill=white,draw=ink,line width=.9pt] (97.307,13.151) circle (2.4pt);
+\draw[fill=white,draw=ink,line width=.9pt] (226.000,17.800) circle (2.4pt);
+\draw[fill=white,draw=ink,line width=.9pt] (354.693,41.220) circle (2.4pt);
+\draw[fill=white,draw=ink,line width=.9pt] (408.000,14.579) circle (2.4pt);
+\fill[ember] (309.346,106.303) circle (2.6pt);
+\draw[leader] (309.346,106.303) -- ++(-17,4) -- ++(-9,0) node[left,text=ember] {Peak \enspace $\mathbf{16.259}$};
+\draw[leader] (356.693,44.220) -- (371,73) -- (399,73);
+\node[anchor=south,align=center] at (383,74) {Highest sample\\$\mathbf{5.038}$};
+\node[anchor=west] at (0,-33) {\bfseries B\quad The winning split changes};
+\node[anchor=east] at (414,-33) {Cost over the full interval};
+\draw[guide] (44.000,-152.150) -- (408.000,-152.150);
+\node[left=3pt] at (44.000,-152.150) {$5.50$};
+\draw[guide] (44.000,-122.900) -- (408.000,-122.900);
+\node[left=3pt] at (44.000,-122.900) {$5.75$};
+\draw[guide] (44.000,-93.650) -- (408.000,-93.650);
+\node[left=3pt] at (44.000,-93.650) {$6.00$};
+\draw[guide] (44.000,-64.400) -- (408.000,-64.400);
+\node[left=3pt] at (44.000,-64.400) {$6.25$};
+\draw[other] (44,-113.724) -- (408,-113.724);
+\node[anchor=south east,text=ocean] at (411,-112.724) {Balanced};
+\node[below=2pt] at (44.000,-158.000) {$11$};
+\node[below=2pt] at (96.000,-158.000) {$13$};
+\node[below=2pt] at (148.000,-158.000) {$15$};
+\draw[leader] (148.000,-110.578) -- (160.000,-98.578) node[anchor=west] {$5.855$};
+\node[below=2pt] at (200.000,-158.000) {$17$};
+\draw[leader] (200.000,-123.154) -- (188.000,-144.154) node[anchor=east] {$5.748$};
+\node[below=2pt] at (252.000,-158.000) {$19$};
+\node[below=2pt] at (304.000,-158.000) {$21$};
+\node[below=2pt] at (356.000,-158.000) {$23$};
+\node[below=2pt] at (408.000,-158.000) {$25$};
+\node[right] at (416,-158) {$p$};
+\draw[leader] (95,-93) -- (82,-101) node[left=2pt,text=ember] {Triangular};
+\draw[hot] plot coordinates {
+(44.000,-68.986) (96.000,-93.504) (148.000,-110.578) (200.000,-123.154) (252.000,-132.805)
+(304.000,-140.445) (356.000,-146.644) (408.000,-151.774)
+};
+\fill[ember] (44.000,-68.986) circle (2.5pt);
+\fill[ember] (96.000,-93.504) circle (2.5pt);
+\fill[ember] (148.000,-110.578) circle (2.5pt);
+\fill[ember] (200.000,-123.154) circle (2.5pt);
+\fill[ember] (252.000,-132.805) circle (2.5pt);
+\fill[ember] (304.000,-140.445) circle (2.5pt);
+\fill[ember] (356.000,-146.644) circle (2.5pt);
+\fill[ember] (408.000,-151.774) circle (2.5pt);
+\end{tikzpicture}
+\caption{The four-root example. In A, open circles mark the five
+extrema of $T_4$. The triangular split has reflected factors, so
+its cost is the highest point of the solid curve. In B, dots are
+costs for odd powers. The straight segments guide the eye. The
+dashed line is the balanced cost $3+2\sqrt2$ in both panels.}
+\label{fig:four}
+\end{figure}
+
+Here $D=mp$ and $m$ is even. Both degrees must be $mp/2$.
+Since every root is real, both factors are real up to scalar
+multiples and their product can be taken to be $T_m^p$.
+Indeed a nonreal zero of either would survive in the polynomial
+identity obtained by conjugating the coefficients.
+The product of norms is unchanged by reciprocal rescaling.
+For even $p$, two identical copies of $T_m^{p/2}$ attain the
+lowest possible cost, one. In what follows $p$ is odd.
+
+Order the roots from right to left,
+$t_i=\cos((i+1/2)\pi/m)$ for $0\le i<m$.
+The integer $s_i$ counts copies in $F$ minus copies in $G$.
+Thus the multiplicities are $(p+s_i)/2$ and $(p-s_i)/2$,
+and the exact constraints on the list $\boldsymbol s$ are
+\begin{equation}\label{legal}
+       s_i\ \text{odd},\qquad |s_i|\le p,\qquad \sum_i s_i=0 .
+\end{equation}
+Use the same positive leading coefficient $2^{(m-1)p/2}$
+in both factors. Write $K(\boldsymbol s)$ for their cost.
+The \emph{triangular split} has
+\begin{equation}\label{triangle}
+       s_i^*=(-1)^i(2i+1)\quad(0\le i<m/2),\qquad
+                            s_{m-1-i}^*=-s_i^* .
+\end{equation}
+At $m=8$ this gives $(1,-3,5,-7,7,-5,3,-1)$.
+The largest difference is $m-1$, so the list becomes
+feasible exactly at $p=m-1$.
+
+\subsection{Results and proof strategy}
+Define $a_0$ by
+\begin{equation}\label{limit}
+       \ee^{a_0}=
+       \left(\frac{\Gamma(1/4)\Gamma(5/4)}
+        {\Gamma(3/4)^2}\right)^2=4.7892679\ldots\, .
+\end{equation}
+Our main estimate, with absolute implied constants, is
+\begin{equation}\label{introestimate}
+        \log K_2(T_m^{2p})-a_0\asymp m^{-2}+p^{-1/2}.
+\end{equation}
+Here $u\asymp v$ means that each quantity is bounded above
+by a fixed positive multiple of the other.
+The one-sided notation $u\lesssim v$ means $u\le C v$ for
+such a constant $C$. Logarithms are natural unless specified.
+Since the costs stay bounded, the same order holds for
+$K_2-\ee^{a_0}$.
+
+The two errors have different sources. On the extremal grid
+of $T_m$, the best log cost differs from $a_0$ by order
+$m^{-2}$ once the triangular split is feasible. To see why,
+we turn the list into a sequence of heights around a cycle.
+The closest high and low points give a lower bound on the
+cost of any split. Equality forces a simple two-run pattern
+(Figure~\ref{fig:cycle}). Between grid points a steep factor
+can exceed its sampled maximum. Shorter runs reduce the slope
+but raise the grid cost. Balancing these effects gives the
+second term in \eqref{introestimate}. The triangular split
+wins uniquely up to exchange for odd $p\ge36m^4$ and loses
+for $m-1\le p\le c m^4$ for some absolute $c>0$.
+
+Section~\ref{sec:four} treats four roots without the general
+machinery. Sections~\ref{sec:grid}--\ref{sec:both} prove
+the grid bound, the search restriction and the joint estimate.
+Section~\ref{sec:words} gives the exact signed price for
+$p\ge7$ and explains why it approaches one. The constructive
+part uses finite integer arithmetic and a reduction valid
+for all larger odd powers. Section~\ref{sec:data} gives the certification
+method and interprets the sampling costs.
+
+\subsection{Scope and earlier work}
+Classical inequalities for products of polynomial norms
+\cite{B,PR} bound the possible loss for prescribed factors.
+Here the partition is a decision variable.
+The original parallel QSP paper \cite[Theorems 4.2--4.3]{M}
+already gives polynomial measurement guarantees for fixed
+width by summing simpler products. Muramatsu, Senda and
+Kawachi \cite{MSK} report numerical comparisons for an
+entropy approximation. We study an exact product in one real variable,
+with no multivariable synthesis problem.
+
+Earlier work proves polynomial bounds for a single product
+at fixed width \cite{D,Q} and gives the cost at $p=1$,
+also covered by a more general quartic result \cite{Energy}.
+The present family allows arbitrarily many roots and
+arbitrarily high multiplicities. Their locations are
+prescribed. In particular \eqref{introestimate} leaves open
+the sharp worst-case power for arbitrary root locations.
+
+\section{Four roots and a change of optimizer}\label{sec:four}
+
+\subsection{The best split with differences of one}
+For any even $m$, put $B=3+2\sqrt2$.
+Among all splits with $|s_i|=1$ the minimum is $B$.
+Indeed give both factors $T_m^{(p-1)/2}$ and split
+the remaining copy as
+\begin{equation}\label{balanced}
+          T_m=(\sqrt2\,T_{m/2}-1)(\sqrt2\,T_{m/2}+1).
+\end{equation}
+Both factors reach magnitude $1+\sqrt2$ at points
+where $|T_m|=1$.
+
+For the lower bound, use the alternation argument of
+\cite[Sec.~5]{D}. Remove the common factor and denote
+the remaining two real factors of $T_m$ by $U,V$, with
+positive leading coefficients. Rescale so that the original
+two norms both equal $L$. The leading coefficient of
+$(U+V)/2$ is at least that of $\sqrt2\,T_{m/2}$ by the
+arithmetic-geometric mean inequality. At some extremum of
+$T_{m/2}$ the mean must have magnitude at least $\sqrt2$.
+Otherwise subtract the multiple of $T_{m/2}$ matching the
+leading coefficient. The difference would have at least
+$m/2$ sign changes and degree below $m/2$. At the extrema
+$UV=1$ and the removed factor has magnitude one. Thus
+$\sqrt2\le(L+L^{-1})/2$ and $L\ge1$ give $L^2\ge B$.
+
+\subsection{Two candidates suffice}
+Write
+\[
+ S(x)=\sum_i s_i\log|x-t_i|,\qquad S_j=S(\cos(j\pi/m)).
+\]
+Away from the roots the squared magnitudes have logarithms
+$p\log|T_m(x)|\pm S(x)$. On the grid these reduce to
+$\pm S_j$. Taking the two maxima independently gives
+\begin{equation}\label{oscs}
+       \log K(\boldsymbol s)\ \ge\
+                 \tfrac12\operatorname{osc}S_j,\qquad
+       \operatorname{osc}S_j=\max_{0\le j\le m} S_j
+                               -\min_{0\le j\le m} S_j .
+\end{equation}
+We call the right side the sampled log cost.
+
+\begin{prop}\label{fourswitch}
+For $m=4$ the unique optimal list, up to exchange, is
+\[
+  \begin{cases}
+      (1,-1,-1,1) & p\le15,\\
+      (1,-3,3,-1) & p\ge17
+  \end{cases}
+\]
+for positive odd $p$.
+\end{prop}
+
+\begin{proof}
+The four roots are $a,b,-b,-a$ with
+$a=\sqrt{2+\sqrt2}/2$, $b=\sqrt{2-\sqrt2}/2$.
+Set $c=1/\sqrt2$. Parameterize a list of cost at most
+$B$ as $(E+u,-E+v,-E-v,E-u)$. Here $E,u,v$ are
+integers and both $u,v$ have parity opposite to $E$.
+By swapping factors take $u\ge0$. Direct substitution gives
+\[
+      S(0)= E\log B,\qquad
+      \tfrac12(S(1)+S(-1))=-E\log B .
+\]
+Hence $|E|\le1$. For the differences within the two
+pairs of nonzero grid points, put
+\[
+ r=\frac{1+a}{1-a},\quad s=\frac{1+b}{1-b},\quad
+ t=\frac{a+c}{a-c},\quad w=\frac{c+b}{c-b}.
+\]
+The bound on oscillation gives
+$B^{-1}\le r^u s^v\le B$ and $B^{-1}\le t^u w^v\le B$.
+If $u>0$, then $h=-v>0$ since $r>B$. If $u\ge2$ then
+$h\ge4$ by $r^2/s^3>B$, contradicting
+\[
+       B^2\ge(r/t)^u(w/s)^h\ge(r/t)^2(w/s)^4>B^2.
+\]
+If $u=0$, then $|E|=1$ and the first pair must have equal
+values by the saturated mean bound. Hence $v=0$.
+If $u=1$, then $E=0$ and $h$ is odd. The inequalities
+$r/s>B$ and $w^5/t>B$ leave just $h=3$. This proves the
+two-candidate assertion. Each strict comparison follows by enclosing
+$r,s,t,w$ between consecutive multiples of $10^{-3}$.
+
+The first list costs $B$ by \eqref{balanced}. The second
+is feasible from $p=3$. Its sampled cost is $w^3/t\approx
+5.038$ at every such power. In the full norm the factors
+are reflections up to sign, so its cost is
+\begin{equation}\label{quadpeak}
+  \max_{-1\le x\le1} f_p(x),\qquad
+  f_p(x)=2^{3p}\prod_{i=0}^3 |x-t_i|^{p+s_i^*}.
+\end{equation}
+In particular $f_3$ has maximum about $16.259$.
+Increasing $p$ by two multiplies $f_p$ by $T_4^2\le1$
+on the interval. It suffices to compare $p=15$ and $17$.
+
+For clarity, the following small rational enclosures suffice.
+At $p=15$, $f_p(680988/10^6)>5.854$.
+At $p=17$, each gap between consecutive roots has exactly
+one maximum since $\sum_i(p+s_i^*)/(x-t_i)$ decreases
+from $+\infty$ to $-\infty$. The two outer gaps attain
+their maxima at $\pm1$, with values below $2.250$.
+The three interior maxima lie in $[k,k+1]/10^6$ as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}rrcc@{}}
+\toprule
+Gap from left & $k$ & Log derivative at ends & Upper bound on $f_{17}$\\
+\midrule
+1 & $-727\,563$ & $+,\,-$ & $0.225$\\
+2 & $49\,899$   & $+,\,-$ & $1.402$\\
+3 & $684\,256$  & $+,\,-$ & $5.749$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce these inequalities, enclose $a,b$ between
+$923879532511/10^{12}$, $382683432365/10^{12}$ respectively
+and the next decimal tick, by squaring. In each derivative
+term use the two endpoints of the corresponding root
+interval. In the product use the largest distance between
+the two intervals. Every upper bound is below $B$.
+This proves the switch.
+\end{proof}
+
+\section{The optimum on the extremal grid}\label{sec:grid}
+
+We first solve the discrete problem in \eqref{oscs}. The
+key is to replace the coefficients of logarithms, which
+have both signs, by differences of heights with positive
+weights. Then the two extreme heights suffice to certify
+a lower bound, and a nearby pair of extremes gives a
+strict penalty for changing the pattern.
+
+\subsection{Statement}
+Define positive constants
+\[
+ a_r=2\int_0^1
+           t^{r-1/2}\frac{1-t}{(1+t)(-\log t)}\,dt
+           \quad(r\ge0),\qquad b_r=a_{r-1}-a_r\quad(r\ge1).
+\]
+For cyclic distances $1\le l\le m$ put
+\[
+      w_l=\sum_{k\in\mathbb Z} b_{|l+2mk|},\qquad
+      C_m=\sum_{l=1}^{m} w_l .
+\]
+All series here converge. In fact $\sum_{r\ge1} b_r=a_0$
+by telescoping, since $a_r\to0$ by dominated convergence.
+The identification of $a_0$ with \eqref{limit} is proved
+at the end of this section.
+
+\begin{theorem}\label{peakexact}
+For every even $m$ and odd $p$ one has $\log K_2(R)\ge C_m$.
+For the sampled log cost in \eqref{oscs} this bound is
+sharp when $p\ge m-1$, attained only by
+$\boldsymbol s^*$ and its negative. For every other split with $m\ge4$,
+\[
+         \operatorname{osc} S_j>2C_m+1/(4m^2).
+\]
+At $m=2$ the only split up to exchange with $|s_0|=1$ is
+the indicated one. Larger odd magnitudes multiply the sampled
+cost in log units by at least three. For all $p\ge m-1$,
+\[
+          C_m\le\log K_2(R)
+             \le\log K(\boldsymbol s^*)\le C_m+C m^2/p .
+\]
+In particular for odd $p\ge36m^4$ the triangular assignment
+also minimizes on the full interval and is unique up to
+interchange. As $m$ grows through even integers, $C_m=a_0+\Theta(m^{-2})$.
+\end{theorem}
+
+\subsection{A height function on a cycle}
+
+All subscripts in this subsection are periodic of period $2m$.
+Extend $s$ by $s_{-1-i}=s_i$. Write
+\[
+ V_0=s_0/2,\quad V_j-V_{j-1}=(s_{j-1}+s_j)/2,\qquad
+ H_0=0,\quad H_{j+1}-H_j=V_j.
+\]
+These sequences exist periodically. The differences defining
+$V$ have sum zero and $V_{-1-j}=-V_j$, giving zero sum
+for $V$. Thus $H_{-j}=H_j$. The values $H_j$ lie in
+$\mathbb Z$ at even indices and in $\mathbb Z+1/2$ at odd
+indices. Finally the two parity classes have equal average
+height. Indeed
+\[
+        H_{j+1}-2H_j+H_{j-1}=(s_{j-1}+s_j)/2
+\]
+has alternating sum zero, which is $-4$ times the alternating
+sum of $H$. In particular $\max H-\min H\ge1$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt, font=\sffamily\footnotesize,
+    text=ink,line cap=round,line join=round]
+\node[anchor=west] at (0,171) {\bfseries A\quad Eight multiplicity differences};
+\node[anchor=east] at (420,171) {Sign removed \enspace $(-1)^is_i$};
+\draw[guide] (42,100) -- (407,100);
+\node[anchor=east] at (33,91) {$s_i$};
+\draw[hot] (64.000,106.000) -- (110.000,118.000) -- (156.000,130.000) -- (202.000,142.000) -- (248.000,142.000) -- (294.000,130.000) -- (340.000,118.000) -- (386.000,106.000);
+\draw[leader] (64,100) -- (64.000,106.000);
+\fill[ember] (64.000,106.000) circle (2.6pt);
+\node at (64,91) {$+1$};
+\draw[leader] (110,100) -- (110.000,118.000);
+\fill[ember] (110.000,118.000) circle (2.6pt);
+\node at (110,91) {$-3$};
+\draw[leader] (156,100) -- (156.000,130.000);
+\fill[ember] (156.000,130.000) circle (2.6pt);
+\node at (156,91) {$+5$};
+\draw[leader] (202,100) -- (202.000,142.000);
+\fill[ember] (202.000,142.000) circle (2.6pt);
+\node at (202,91) {$-7$};
+\draw[leader] (248,100) -- (248.000,142.000);
+\fill[ember] (248.000,142.000) circle (2.6pt);
+\node at (248,91) {$+7$};
+\draw[leader] (294,100) -- (294.000,130.000);
+\fill[ember] (294.000,130.000) circle (2.6pt);
+\node at (294,91) {$-5$};
+\draw[leader] (340,100) -- (340.000,118.000);
+\fill[ember] (340.000,118.000) circle (2.6pt);
+\node at (340,91) {$+3$};
+\draw[leader] (386,100) -- (386.000,106.000);
+\fill[ember] (386.000,106.000) circle (2.6pt);
+\node at (386,91) {$-1$};
+\node[anchor=west] at (0,66) {\bfseries B\quad The resulting heights on one cycle};
+\node[anchor=east] at (420,66) {Site $16$ repeats site $0$};
+\node[anchor=east] at (35,42) {$\frac12$};
+\node[anchor=east] at (35,23) {$0$};
+\node[anchor=east] at (35,4) {$-\frac12$};
+\draw[guide] (42,23) -- (408,23);
+\draw[draw=ocean,line width=1.1pt] (42.000,23.000) -- (64.875,42.000) -- (87.750,23.000) -- (110.625,42.000) -- (133.500,23.000) -- (156.375,4.000) -- (179.250,23.000) -- (202.125,4.000) -- (225.000,23.000) -- (247.875,4.000) -- (270.750,23.000) -- (293.625,4.000) -- (316.500,23.000) -- (339.375,42.000) -- (362.250,23.000) -- (385.125,42.000) -- (408.000,23.000);
+\draw[draw=ink,fill=white,line width=.8pt] (42.000,23.000) circle (2.3pt);
+\node at (42.0,-9) {$0$};
+\fill[ocean] (64.875,42.000) circle (2.6pt);
+\draw[draw=ink,fill=white,line width=.8pt] (87.750,23.000) circle (2.3pt);
+\node at (87.75,-9) {$2$};
+\fill[ocean] (110.625,42.000) circle (2.6pt);
+\draw[draw=ink,fill=white,line width=.8pt] (133.500,23.000) circle (2.3pt);
+\node at (133.5,-9) {$4$};
+\fill[ocean] (156.375,4.000) circle (2.6pt);
+\draw[draw=ink,fill=white,line width=.8pt] (179.250,23.000) circle (2.3pt);
+\node at (179.25,-9) {$6$};
+\fill[ocean] (202.125,4.000) circle (2.6pt);
+\draw[draw=ink,fill=white,line width=.8pt] (225.000,23.000) circle (2.3pt);
+\node at (225.0,-9) {$8$};
+\fill[ocean] (247.875,4.000) circle (2.6pt);
+\draw[draw=ink,fill=white,line width=.8pt] (270.750,23.000) circle (2.3pt);
+\node at (270.75,-9) {$10$};
+\fill[ocean] (293.625,4.000) circle (2.6pt);
+\draw[draw=ink,fill=white,line width=.8pt] (316.500,23.000) circle (2.3pt);
+\node at (316.5,-9) {$12$};
+\fill[ocean] (339.375,42.000) circle (2.6pt);
+\draw[draw=ink,fill=white,line width=.8pt] (362.250,23.000) circle (2.3pt);
+\node at (362.25,-9) {$14$};
+\fill[ocean] (385.125,42.000) circle (2.6pt);
+\draw[draw=ink,fill=white,line width=.8pt] (408.000,23.000) circle (2.3pt);
+\node at (408.0,-9) {$16$};
+\node[anchor=east] at (34,-9) {$j$};
+\end{tikzpicture}
+\caption{The triangular split for $m=8$. Reflect the eight
+entries in A before computing the heights in B. The open sites
+have height zero. The filled sites form two runs around the
+cycle. The closest high and low sites at $j=3,5$ witness
+the full sampled oscillation.}
+\label{fig:cycle}
+\end{figure}
+
+Think of the heights as labels on equally spaced sites.
+At a high site the following operator adds up the drops to
+the other sites, giving greater weight to closer neighbors.
+Define the weighted graph Laplacian
+\[
+  (\mathcal L H)_j=\sum_{r\ge1} b_r(2H_j-H_{j-r}-H_{j+r})
+              =\sum_{k\ne j} w_{\operatorname{dist}(j,k)}
+                                  (H_j-H_k).
+\]
+Distances on the right count steps by the shorter route
+around the cycle. We claim that
+\begin{equation}\label{lapid}
+                              S_j=(\mathcal L H)_j .
+\end{equation}
+To check this let $f_l=\log|2\sin(\pi(l-1/2)/(2m))|$.
+The cosine difference formula, reflection and $\sum s_i=0$
+give $S_j=\sum_{i\bmod 2m} s_i f_{j-i}$. Both $S$ and
+$\mathcal L H$ have zero alternating sum. For $S$ use
+$f_{1-l}=f_l$, and for the other use the vanishing
+alternating sum of $H$.
+
+On the integers let $K_0=2a_0$, $K_l=-b_{|l|}$ for $l\ne0$,
+and $g_l=\log|l-1/2|$. Directly
+\[
+ K_l+K_{l-1}=2(g_{l+1}-2g_l+g_{l-1}).
+\]
+Indeed $a_{r-1}+a_r=2\log((r+1/2)/(r-1/2))$ by
+integrating $t^{v-1}$ first in $v$ between $r-1/2$ and
+$r+1/2$. This gives the identity for $l\ge2$ and gives
+$2\log3$ on both sides at $l=1$. Use symmetry for $l\le0$.
+Sum the identity over translates by $2m$. The second
+difference of $g$ periodizes to that of $f$, by the
+product for the sine \cite{DLMF}, pairing opposite translates before
+taking logarithms. Explicitly the resulting log differs
+from $g_l$ by the sum of
+$\log|1-(l-1/2)^2/(2mk)^2|$ over $k\ge1$ and a constant.
+The second differences are absolutely summable. Convolution
+with $H$ now gives
+\[
+ (\mathcal L H)_j+(\mathcal L H)_{j-1}
+      =\sum_i (s_{i-1}+s_i)f_{j-i}=S_j+S_{j-1}.
+\]
+The possible alternating difference vanishes by the
+zero alternating sums. This proves \eqref{lapid}.
+
+\subsection{The closest extreme pair}
+
+The weights decrease strictly up to $m$. In the integral
+for $b_r$ replace $t^{r-1}$ by
+$(t^{l-1}+t^{2m-l-1})/(1-t^{2m})$ to obtain $w_l$.
+The decrease follows term by term for $0<t<1$. We shall
+also use
+\begin{equation}\label{wspacing}
+           w_m\gtrsim m^{-2},\qquad
+           w_l-w_{l+1}\gtrsim m^{-4}\quad(1\le l<m).
+\end{equation}
+For the second bound the difference in numerators is
+$(1-t)(t^{l-1}-t^{2m-l-2})\ge (1-t)^2t^{m-2}$.
+Integrate over $1-1/m\le t\le1-1/(2m)$, on which the
+remaining weight in the integral after removal of
+$t^{r-1}$ is comparable to $1-t$ and the denominator
+$1-t^{2m}$ is bounded above by one. The first bound
+follows on the same range.
+
+Let $A$ be the set of maxima of $H$ and $D$ its minima.
+Take a closest pair $i\in A,j\in D$. Let
+\[
+       \lambda=\tfrac12\sum_{k:\,k-i\ {\rm odd}}
+                                    w_{\operatorname{dist}(i,k)} .
+\]
+Both $(\mathcal L H)_i$ and $-(\mathcal L H)_j$
+are at least $\lambda$ since distances of opposite parity
+carry at least half a unit of height difference. We estimate
+the two excesses together.
+
+Suppose first that the extrema are on the same parity
+class. It consists of $m$ points on a cycle, with weights
+$w_{2l}$ at reduced distance $l$. At $i$, every point of
+that class outside $A$ contributes at least its weight.
+At $j$, the analogous assertion holds outside $D$. Write
+\[
+          W=2\sum_{1\le l<m/2}w_{2l}+w_m .
+\]
+Of the available weight $2W$, the amount exempted by
+$A\setminus\{i\}$ and $D\setminus\{j\}$ is at most
+$2\sum_{l=1}^{m/2-1}w_{2l}=W-w_m$. Indeed the shorter
+open arc between the chosen points contains no member of
+either set. Along the remaining open arc, containing at
+most $m-2$ sites, the exemption at a site is at most the
+weight to its nearer endpoint. There are at most two
+sites at each such distance. This proves
+\[
+       (\mathcal L H)_i-(\mathcal L H)_j
+                   \ge 2\lambda+W+w_m=2C_m .
+\]
+If the reduced distance exceeds one we miss at least one
+of the $m-2$ possible exemptions. Otherwise equality in
+their sum requires every site on that open arc to be assigned
+to the nearer endpoint's extreme. There are no ties, since
+$m$ is even. For equality all sites
+on the other parity must be exactly half a unit from both
+extremes, or we gain at least $w_m$. Thus the heights are
+constant on one parity and on the other form two contiguous
+half cycles, one half unit above and one half unit below
+that constant.
+
+If the extrema have opposite parity their distance $d$
+is odd, $1\le d<m$, and their heights differ by at least
+$3/2$. On the short open arc every site on the parity
+of $i$ is below its maximum by at least one and similarly
+for $j$. The two excesses get at least
+$2\sum_{2l<d,\,l\ge1} w_{2l}$ there. At each endpoint the
+other comparison contributes at least $w_d$ in excess.
+At every remaining site at least one comparison has an
+excess of at least one height unit. Indeed the two
+height differences sum to at least $3/2$ and just one
+uses the baseline $1/2$. Count on the longer arc the
+sites $k$ steps from either endpoint for $1\le k\le m-d$.
+These are disjoint lists and the smaller weight at each is
+$w_{d+k}$. Thus the excesses sum to at least
+\[
+       2\sum_{2l<d,\,l\ge1}w_{2l}+2\sum_{k=d}^{m}w_k
+           \ \ge\ W+w_m+2w_m .
+\]
+This proves the bound with strict improvement in this case.
+
+\subsection{How much does a second change of sign cost?}
+\label{sec:gap}
+
+We need a quantitative version of the equality case. Write
+$D_H=\max H-\min H$. If $D_H>1$, the preceding comparison
+already gives an extra $w_m$. For extrema of the same parity,
+the comparison at the other endpoint uses a drop of at least
+two. Opposite parities were treated separately. We have
+$w_m\ge 2/[m(m+1)]$. Indeed the weight multiplying $t^{r-1}$
+in $b_r$ is at least $1-t$, by
+$-\log t\le(1-t)/\sqrt t$ (equivalently $\sinh x\ge x$ for
+$x\ge0$).
+
+Suppose $D_H=1$. The varying parity takes just the two
+extreme values, equally often, and the other parity is
+constant midway between them. On the varying parity a
+\emph{run} is a maximal string of consecutive sites at the
+same height. We consider any pattern with more than two
+runs. Each boundary between runs gives a closest pair
+of extremes. In the proof above, equality at a boundary
+would require the next $m/2$ sites to have the new value.
+Number these sites from $1$ to $m/2$, starting immediately
+after the boundary. A wrong value at position $k$ loses
+\[
+              w_{2k-2}-w_{2k}\qquad (2\le k\le m/2).
+\]
+This is the difference between exemption at the nearer
+endpoint and at the farther endpoint. These losses add
+within each boundary comparison.
+
+For $4\le r\le 3m/4$ the loss with $2k=r$ exceeds $7/m^3$.
+In fact the integral gives
+\begin{align*}
+ w_{r-2}-w_r
+ &\ge 2\int_0^1 t^{r-2}(1-t)^2(1-t^{2m-2r+2})\,dt\\
+ &=\frac4{(r-1)r(r+1)}
+   -\frac4{(2m-r+1)(2m-r+2)(2m-r+3)}
+   >\frac7{m^3}.
+\end{align*}
+We used $1-t^2\ge2t(1-t)$ and dropped the factor
+$1/(1-t^{2m})$. The same display gives
+$w_{r-2}-w_r\gtrsim r^{-3}$ for $r\le m/2$.
+
+Choose a shortest run. Its length $h$ in the varying
+parity is at most $m/4$. Look at the first
+$N=\max(1,\lfloor m/8\rfloor)$ sites after this run.
+The two boundaries of the run demand opposite values
+at each of these sites. They compare positions $h+k$
+and $k$ for $1\le k\le N$. For even $m\ge6$ both
+positions are at most $3m/8$ and $N\ge m/14$.
+Thus one boundary loses more than $7N/(2m^3)$,
+at least $1/(4m^2)$. When $m=4$ the loss at position
+two is $w_2-w_4\ge 4/(3\cdot4\cdot5)-4/(5\cdot6\cdot7)$,
+also greater than $1/(4m^2)$. This proves the claimed
+gap in oscillation for every pattern other than the
+two half cycles.
+
+\subsection{Equality and the full interval}
+
+For the indicated two half cycles, the Laplacian on the
+constant parity is at most $\lambda$ in absolute value.
+On the other parity, each site has the term $\lambda$ in
+absolute value plus the total weight to the opposite half.
+The latter is largest at either boundary. Indeed the weight
+to the same half is a sum of two initial segments of the
+decreasing sequence $w_{2l}$ of combined length $m/2-1$,
+smallest when one segment is empty. The two limiting values
+are thus $\pm C_m$.
+
+Reflection $H_{-j}=H_j$ forces the boundaries between
+the halves, in full cycle coordinates, to be centered at
+the indices $m/2$ and $3m/2$ of the constant parity.
+In detail, on the varying parity an arc of $m/2$ consecutive
+sites invariant under reflection has midpoint $0$ or $m$
+on the full cycle. Its two end gaps have midpoints at
+distance $m/2$ from its center. The successive increments
+$V_j$ therefore alternate between $1/2$ and $-1/2$,
+except for equal adjacent increments centered at those
+two boundary indices. Since $s_0=2V_0$ and
+$s_j=2(V_j-V_{j-1})-s_{j-1}$, this gives precisely the
+triangular assignment or its negative. Conversely either
+of those assignments gives this pattern.
+
+To pass from the extrema to every $x\in[-1,1]$ put
+$x=\cos\theta$ and take the nearest grid angle
+$\theta_j=j\pi/m$. Write $v=m|\theta-\theta_j|$,
+so $0\le v\le\pi/2$. On the way from $\theta_j$ to
+$\theta$ the derivative of $S(\cos\theta)$ in angular
+coordinates has modulus at most $C m^2/(\pi/2-v)$.
+To see this, in the reflected formula the derivative
+kernels are translates of $\tfrac12\cot(\theta/2)$.
+In cyclic order beginning just beyond the moving point
+their values are monotone, with maximum absolute value
+at most $m/(\pi/2-v)$ by $|\cot x|\le1/|x|$ for
+$0<|x|\le\pi/2$. The partial sums from index zero of
+the reflected triangular signs have magnitude at most $m/2$
+by direct summation, and those on any cyclic interval at
+most $m$. Summation by parts gives derivative bound
+$2m^2/(\pi/2-v)$. Thus
+\[
+       |S(\cos\theta)-S_j|\le
+                     2m\log\frac{\pi/2}{\pi/2-v}.
+\]
+For $v\le\pi/4$ this is at most $3m v$ and
+$p\log|\cos v|\le-pv^2/2$. For $v\ge\pi/4$ the
+logarithm in the display is at most $-3\log|\cos v|$,
+using $\cos v\le\pi/2-v$ and $\cos v\le1/\sqrt2$.
+Thus when $p\ge6m$, the latter range makes no positive
+contribution above the grid bound. The former costs at most
+$9m^2/(2p)$ by maximizing a quadratic. For smaller $p\ge m-1$ the
+same order follows separately. In either bin let $e_i$
+be the nonnegative multiplicities. The nearest root term
+in the reflected sum cannot increase by more than
+$O(m)$ in moving from the grid angle, and the remaining
+terms in the signed part have derivative $O(m^2)$ by
+the same summation argument. For the unsigned part with
+the nearest root removed the ratio of the absolute
+Chebyshev values divided by that sine factor stays
+bounded relative to its grid value, by
+$\cos v=\sin(\pi/2-v)$ and comparison of sine to its
+argument. The cost is $O(m+p)=O(m^2/p)$ in this range.
+At an exact root use continuity of the factors.
+Taking the maxima of both squared moduli proves the
+claimed upper bound. The discrete gap then forces the
+unique assignment when $p\ge36m^4$, since
+$9m^2/(2p)\le 1/(8m^2)$ then. At $m=2$ one can use the
+endpoint values directly. The triangular split attains
+$3+2\sqrt2$ and all other splits cost more.
+
+Finally,
+\[
+ C_m=a_0+\sum_{k\ge1}(-1)^{k-1} b_{km}.
+\]
+Indeed the full off-diagonal sum is
+$2a_0-2\sum_{k\ge1}b_{2km}$ and $w_m=2\sum_{k\ge0} b_{(2k+1)m}$.
+The alternating correction is between $b_m-b_{2m}$
+and $b_m$. The same integral as in \eqref{wspacing}
+gives $b_m-b_{2m}\gtrsim m^{-2}$, and $b_m=O(m^{-2})$
+by integration, using $-\log t\ge 1-t$.
+Iterate the relation for $a_{r-1}+a_r$ and use
+$a_r\to0$ to get
+\[
+ e^{a_0/2}=\prod_{j\ge0}
+        \frac{(j+3/4)^2}{(j+1/4)(j+5/4)} .
+\]
+Use the limit formula for $\Gamma$ in \cite{DLMF} to get
+\eqref{limit}. The powers of the cutoff cancel since
+$1/4+5/4=2(3/4)$. This finishes the proof of
+Theorem~\ref{peakexact}.
+
+\section{How many splits need checking?}
+\label{sec:inverse}
+
+There is a stronger restriction on continuous optimizers
+even before the large-power regime. It will let us search
+the remaining powers without loops of length $p$.
+
+\begin{theorem}\label{adjacent}
+For every even $m$ and odd $p$, each assignment with cost
+at most $3+2\sqrt2$ satisfies
+\[
+       |s_0|=|s_{m-1}|=1,\qquad
+           |s_{j-1}+s_j|\le 2\quad(1\le j<m).
+\]
+In particular every minimizer has
+$|s_j|\le\min(p,2j+1,2m-2j-1)$. Up to interchange at most
+$3^{m-2}$ candidate lists need be examined, regardless of $p$.
+\end{theorem}
+
+\begin{proof}
+The balanced construction \eqref{balanced} proves feasibility
+at cost $3+2\sqrt2$. To restrict the other possible minimizers,
+we will recover the adjacent sums from the sampled logs.
+The key point is that the recovery operator has nonpositive
+off-diagonal entries.
+
+On the cycle of length $2m$ write $A$ for the ordinary
+graph Laplacian, $(Au)_j=2u_j-u_{j-1}-u_{j+1}$.
+For a Fourier mode of angle $\theta$ write
+$v=2-2\cos\theta$. The corresponding multiplier of
+$\mathcal L$ is $v\,G(v)$ for $v>0$, where
+\[
+       G(v)=2\int_0^1
+           \frac{t^{-1/2}(1-t)}{(-\log t)((1-t)^2+t v)}\,dt .
+\]
+Indeed sum the geometric series for
+$\sum_{r\ge1}t^{r-1}(1-\cos r\theta)$ in the formula
+for the $b_r$. Define $Q(v)=1/G(v)$, $Q(0)=0$.
+The latter value is the limit by divergence at $t=1$
+for $v=0$.
+
+Two elementary properties of $Q$ are needed. First it is
+strictly concave on $[0,4]$. In fact $G(v)$ is an integral
+of $(v+s)^{-1}$ against a positive measure supported on more
+than one point, by setting $s=(1-t)^2/t$. For $v>0$ the
+strict Cauchy--Schwarz inequality gives
+$2G'(v)^2<G(v)G''(v)$, so $Q''(v)<0$. Differentiation is
+justified on compact subintervals of $v>0$ by the integral
+itself. Continuity extends strict concavity to the endpoint.
+
+Second, $Q(A)$ has nonpositive off-diagonal entries.
+Here is a direct proof. Approximate $G$ by positive finite sums
+$G_N(v)=\sum_i \alpha_i/(v+s_i)$, with distinct $s_i>0$,
+at all positive eigenvalues, and with $G_N(0)\to\infty$.
+One may truncate to compact subsets of $0<t<1$ and use
+Riemann sums for this finite set of arguments. The reciprocal
+of a finite sum has partial fractions
+\[
+                  1/G_N(v)=a+bv-\sum_j c_j/(v+d_j),
+                 \qquad b>0,\quad c_j,d_j>0 .
+\]
+Indeed there is one simple zero of $G_N$ between each pair
+of consecutive poles by monotonicity. This exhausts its
+numerator degree, and the residues of the reciprocal are
+negative by the sign of $G_N'$. The inverse of $A+d_j I$
+has nonnegative entries by applying the minimum principle
+at a negative minimum of a putative solution with nonnegative
+right side. Thus the reciprocal matrices have nonpositive
+off-diagonal entries. Pass to the limit on this fixed cycle.
+
+By cyclic symmetry the common diagonal of $Q(A)$ is the
+mean of $Q(v)$ over all $2m$ frequencies. It is strictly
+less than $Q(2)$ by strict concavity and the mean of $v$.
+The row sums vanish since $Q(0)=0$. We have
+\[
+ \frac{s_{j-1}+s_j}{2}=-(A H)_j=-(Q(A)S)_j,
+\]
+by \eqref{lapid}. Moreover $Q(2)=1/\log(3+2\sqrt2)$.
+For example use $m=2$, $(s_0,s_1)=(1,-1)$. The left side
+as a vector is $(1,0,-1,0)$, of eigenvalue two, and direct
+evaluation gives $S=-\log(3+2\sqrt2)(1,0,-1,0)$.
+The function $Q$ is the same for all $m$.
+
+For any proposed split as in the theorem, the absolute value
+of each coordinate of $Q(A)S$ is therefore strictly less than
+\[
+                Q(2)\, 2\log(3+2\sqrt2)=2 ,
+\]
+by the diagonal bound, the signs in its row and
+\eqref{oscs}. Every coordinate on the other side is
+integral. This proves the asserted inequalities and the
+endpoint conditions by reflection. Starting at either end
+bounds the successive magnitudes by increasing the preceding
+bound by two. After fixing $s_0=1$, each interior entry has at most
+three choices. The zero sum fixes the last entry.
+\end{proof}
+
+\section{The sharp rate when both parameters grow}\label{sec:both}
+
+The formula for the sampled optimum suggests a common
+limit. We can obtain it without any relation between the
+rates at which the two parameters tend to infinity.
+
+\begin{theorem}\label{both7}
+There are absolute $c,C>0$ such that for even $m\ge2$
+and odd $p\ge1$,
+\[
+   c(m^{-2}+p^{-1/2})\le\log K_2(T_m^{2p})-a_0
+                         \le C(m^{-2}+p^{-1/2}).
+\]
+In particular the cost tends to $\exp(a_0)$ whenever
+both parameters tend to infinity with the stated parities.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bound]
+Use several shorter runs of the two heights. If the runs have length about $d$, the loss on the
+grid is of order at most $d^{-2}$. The slopes will cost
+another $O(d^2/p)$ between samples. This motivates the
+choice $d\asymp p^{1/4}$ whenever the cycle is long enough. Choose $k\equiv1\bmod 4$ positive
+with
+\[
+               d=m/(2k)\asymp\min(m,p^{1/4}).
+\]
+For instance take the smallest such $k$ no smaller than
+$m/(2p^{1/4})$. We may suppose $\min(m,p)$ sufficiently
+large by the constant upper bound of Theorem~\ref{adjacent}.
+
+Use the sublattice of parity opposite to $m/2$, containing
+$m$ sites. On this sublattice give $H$ alternating runs of
+values $\pm1/2$, setting $H=0$ on the other sublattice.
+A common shift of heights will be understood so that
+$H_0=0$. Arrange $k$ runs in half a revolution, repeating
+their lengths in the other half with opposite signs. They
+can be chosen with both of the following properties.
+\begin{enumerate}
+\item The first run has midpoint at $0$ in the full cycle,
+and the list is reflection symmetric. Every run has
+length $d+O(1)$ in sublattice sites.
+\item In any string of $j$ consecutive runs the total
+length is $jd+O(1)$. Their alternating sum of lengths
+is $O(d)$.
+\end{enumerate}
+Indeed write $k=4b+1$, $m/2=q$, choose the first length
+$L_0$ nearest $d$ with $L_0\equiv q\bmod4$, and take
+the next $2b$ lengths in equal pairs. Follow these by
+their reverse. The $b$ pair lengths before doubling
+must sum to $(q-L_0)/4$. Take successive differences
+of the floors of $j(q-L_0)/(4b)$, $j=0,\dots,b$, when
+$b>0$. The resulting deviations from $d$ have bounded
+prefix sums, and the equal pairs cancel in alternating
+sums. The half-cycle total is exact and $k$ is odd, giving
+both properties on the periodic extension. For $k=1$ take
+$L_0=q$. The parity of $L_0$ puts the center of the first
+run at zero as required.
+
+Recover $s_0=2V_0$ and $s_j=2(V_j-V_{j-1})-s_{j-1}$.
+The sequence is periodic since the alternating sum of
+$H$ vanishes. It has $s_{-1-i}=s_i$ by reflection and
+the initial value. Its forward sum is zero by summing
+over the full cycle. All entries are odd integers.
+The alternating sum of $H$ on any index interval is $O(d)$
+by property 2 and hence so are the alternating sums of
+its second differences. The recursion gives $|s_i|=O(d)$,
+within the allowed cap for large $p$. Partial sums of
+$s_i$ over cyclic intervals are $O(d)$ as well by summing
+$s_{j-1}+s_j=2(V_j-V_{j-1})$.
+
+On the constant sublattice the absolute Laplacian is at
+most $\lambda$, in the notation of the closest-pair proof.
+On the varying one it equals $\lambda$ plus the sum of
+$b_{2|l|}$ over offsets $l$ of the opposite sign on the
+infinite periodic list of runs. This sum is convex on
+each run, since $b_r$ is an integral of positive multiples
+of $t^{r-1}$. At a boundary site, for each $l\ge1$
+exactly one of the two offsets $l,-l$ sees the opposite
+sign, except possibly when $l$ is within an absolute
+constant of $jd$ for an integer $j\ge1$, by property 2.
+The total weight of the exceptions is $O(d^{-2})$
+since $b_r\lesssim r^{-2}$. As $m$ is even, $\lambda$
+equals the sum of $b_l$ over positive odd $l$.
+Thus the absolute Laplacian is at most $a_0+O(d^{-2})$.
+The passage to continuous norms in Theorem~\ref{peakexact}
+now uses $O(d)$ in the partial sum estimate, giving the
+additional error $O(d^2/p)$. This proves the upper bound.
+
+\end{proof}
+
+\subsection{Two ways to pay for a large imbalance}
+\label{sec:sharplower}
+
+For the lower bound in Theorem~\ref{both7} take a minimizing
+split and put
+\[
+   M=\max_j|s_j|,\qquad \eta=\log K_2(T_m^{2p})-a_0 .
+\]
+We know that $\eta\gtrsim m^{-2}$. Two facts compete here.
+A small $M$ makes the height pattern turn frequently. A large
+$M$ creates steep slopes at which sampling can miss a peak.
+
+\par\smallskip\noindent\textbf{A slope estimate.}\enspace
+Use the coordinate $u=m\theta/\pi$. Let $D_j$ be the
+derivative of $S(\cos(\pi u/m))$ at $u=j$. On $|u-j|\le1/4$
+both functions
+\[
+       L_\pm(u)=p\log|\cos\pi u|\pm S(\cos(\pi u/m))
+\]
+have second derivative bounded in modulus by $C p$.
+In the reflected log-sine formula each term is bounded
+after two differentiations by a constant times its
+multiplicity divided by the squared cyclic distance to
+its half-integer root. Sum the inverse squares and use
+$|s_i|\le p$. With a choice of scale these functions are
+the logs of the squared moduli. Their global maxima sum to
+$2\log K_2$, bounded by an absolute constant. At each grid
+point they sum to zero, so each lies within a constant of
+its maximum. Testing displacement $p^{-1/2}/4$ in the
+favorable direction gives $|D_j|\lesssim\sqrt p$. Both
+directions are available by periodicity.
+
+The derivative difference across one root satisfies
+\[
+ D_{j+1}-D_j=\sum_{l\ne j}\gamma_{jl}(s_j-s_l),
+       \qquad \gamma_{jl}>0,\qquad\gamma_{j,j+1}\gtrsim1 .
+\]
+Indeed the kernel $(\pi/(2m))\cot(\pi(u-l-1/2)/(2m))$
+decreases between these two evaluations for all $l\ne j$,
+and its differences sum to zero over all $l$ by translation.
+The neighboring coefficient is bounded below by integrating
+the derivative in absolute value using $|\sin v|\le|v|$.
+Reverse all signs if necessary and take $s_j=M$.
+Since $s_j+s_{j+1}\le2$ by Theorem~\ref{adjacent},
+with reflection at the ends, we obtain
+\begin{equation}\label{Mbound}
+                         M\lesssim\sqrt p .
+\end{equation}
+
+\par\smallskip\noindent\textbf{How often must the pattern deviate?}\enspace
+Orient a closest pair from a highest site $i$ to a lowest
+site $j$ in $d\le m$ steps. Use subscripts $i+r$ in that
+direction. Put $L=8(M+1)$. When $L< m$ consider the drops
+$h_r=H_i-H_{i+r}$ for $1\le r\le L$. Compare with
+$h_r^*=1/2$ for odd $r$ and $h_r^*=1$ for even $r$.
+The comparison list has alternating second differences
+of magnitude one at positions $2$ through $L-1$.
+For the actual list, the alternating sum of those
+differences has magnitude at most $M$. Indeed the
+adjacent sums $(s_{k-1}+s_k)/2$ telescope with alternating
+signs, in either direction of traversal. Each height
+error contributes with total absolute coefficient at most
+four. Therefore
+\begin{equation}\label{drift7}
+          \sum_{r=1}^L |h_r-h_r^*|
+                   \ge (L-2-M)/4\ \gtrsim L .
+\end{equation}
+
+\par\smallskip\noindent\textbf{Height range greater than one.}\enspace
+We claim $\eta\gtrsim 1/M$.
+The comparison at the closest pair gives
+$S_i-S_j\ge 2C_m+c/d$ for an absolute $c>0$.
+For extrema of the same parity the range is at least two.
+On each odd step of the short open arc, beyond the two
+half-unit contributions used in the proof, at least one
+unit remains between the two comparisons. There are $d/2$
+such sites, each with both weights at least $w_d\gtrsim d^{-2}$.
+For opposite parities the excess already counted beyond
+$2C_m$ is at least
+$2\sum_{d\le k<m,\ k\ {\rm odd}}w_k$.
+This is $\gtrsim1/d$ when $d\le m/2$, using $w_k\gtrsim k^{-2}$.
+For $d>m/2$ there are still $d-1$ unused sites in the
+long open arc after counting the two lists of $m-d$ sites.
+Each contributes at least $w_m$ in excess, again giving
+$\gtrsim1/d$.
+
+Thus $d\le L$ suffices. When $d>L$, discard the $c/d$
+improvement and start again from the original $2C_m$ bound.
+The $L$ sites in
+\eqref{drift7} are strictly inside the short arc.
+There $h_r\ge h_r^*$ by closest choice and the parity
+restriction. In either closest-pair argument only
+$h_r^*$ was charged to the comparison from $i$.
+Each additional unit counts at weight at least
+$w_L\gtrsim L^{-2}$. Applying \eqref{drift7} now gives
+$2\eta\ge S_i-S_j-2C_m\gtrsim1/L$, proving the claim.
+Together with \eqref{Mbound} this implies
+$\eta\gtrsim p^{-1/2}$.
+
+\par\smallskip\noindent\textbf{Height range equal to one.}\enspace
+First, $\eta\gtrsim M^{-2}$. This follows from the
+$m^{-2}$ bound when $m<4L$. Otherwise take the closest
+pair at any run boundary, so $d=2$. The deviations in
+\eqref{drift7} are now exactly the wrong values on even
+steps $4\le r\le L$. Each loses $w_{r-2}-w_r\gtrsim L^{-3}$
+in the comparison of that pair, by Section~\ref{sec:gap}.
+Adding these losses gives the assertion.
+
+We next show that when $M\ge3$,
+\begin{equation}\label{boundaryloss}
+                   \log K(\boldsymbol s)-C_m\gtrsim M^2/p .
+\end{equation}
+This step holds for \emph{any} feasible range-one pattern.
+The magnitudes of the increments $V_k$ are all $1/2$.
+On a run the numbers $y_k=(-1)^k s_k$ change at each
+step by two in one fixed direction. At the midpoint $k$
+between different runs, $y_k=y_{k-1}$ and the direction
+changes. This follows by taking second differences of
+the heights on the two parities. Hence $|s_j|=M$ at
+some last site $j$ of a run, which belongs to a closest
+pair across its boundary.
+
+At that site the derivative has size $\gtrsim M$.
+To see why, pair the cotangents on the two sides to obtain
+\[
+ D_j=\sum_{k=0}^{m-1}c_k(s_{j-1-k}-s_{j+k}),\qquad
+ c_k=\frac{\pi}{2m}\cot\frac{(k+1/2)\pi}{2m}.
+\]
+The coefficients are positive and decreasing, with
+$c_0\ge 2\cos(\pi/8)>1.8$ and $c_1\le2/3$.
+The leading term has magnitude at least $2c_0(M-1)$.
+Every cyclic interval sum of the $s_k$ has magnitude at
+most $M+1$, by summing the adjacent sums and adding back
+half the two endpoint entries. Summation by parts bounds
+the rest by $2c_1(M+1)$. The difference is $\gtrsim M$
+for $M\ge3$.
+
+At this closest pair the appropriate two grid logs sum
+to at least $2C_m$. Keep the other site fixed and move
+from $j$ in the favorable direction by $\epsilon M/p$.
+For a small absolute $\epsilon>0$ this is at most $1/4$.
+The linear gain dominates the quadratic remainder by
+the second derivative bound above. This proves
+\eqref{boundaryloss}. Combining the bounds $M^{-2}$ and
+$M^2/p$ gives $\eta\gtrsim p^{-1/2}$, with $M=1$
+already covered by the first bound. This proves Theorem~\ref{both7}.
+
+\begin{cor}\label{threshold}
+The power scale $m^4$ for eventual continuous optimality is
+sharp up to absolute factors. For even $m\ge4$ and odd
+$m-1\le p\le c m^4$, with $c>0$ sufficiently small, the
+triangular assignment is feasible and fails to minimize.
+For $p\ge36m^4$ odd it is the unique minimizer up to exchange.
+\end{cor}
+
+\begin{proof}
+For the triangular assignment $M=m-1$. Its excess over $a_0$
+is at least a constant times $m^2/p$ by \eqref{boundaryloss}.
+If $p\le c m^4$ then $(m^{-2}+p^{-1/2})/(m^2/p)\le c+\sqrt c$.
+Apply the constructive upper bound and take $c$ small.
+The other direction is Theorem~\ref{peakexact}.
+\end{proof}
+
+\section{The exact price of a signed sum}\label{sec:words}
+
+The direct optimizer balances the peaks of two factors.
+Suppose instead that each trial may select a different product.
+A \emph{word} is $W=\prod_i T_{d_i}^2$ with positive integer
+letters $d_i$. Include the empty word. To fit the cap, the
+letters must split into two lists of sum at most $b=mp/2$
+each. For an exact identity $R=\sum_W a_W W$ with real
+coefficients, define its signed amplitude by $A=\sum_W |a_W|$.
+Let $A_{m,p}$ be its minimum for $R=T_m^{2p}$.
+The set of words is finite up to reordering.
+
+\begin{theorem}\label{wordcap}
+For every even $m\ge2$ and odd $p\ge7$,
+\begin{equation}\label{exactA}
+ A_{m,p}=1+\frac{2}{(p-1)2^p}
+       +\frac{4}{4^p}\left(7-(-1)^{(p-1)/2}\frac p{p-1}\right).
+\end{equation}
+The right side is a lower bound also for $p=3,5$.
+At $p=5$ the exact value is $1073/1024$.
+For $p=3$ the linear programs of Section~\ref{sec:data} give
+$33/13$ at $m=2,4,6,8,10$.
+For all positive odd powers the minimum of the sufficient
+trial rule $\lceil73780 A^2\rceil$ equals $73\,781$ precisely
+when $p\ge15$, and is larger otherwise. At the relaxed cap
+$m(p+1)/2$, the word with $p$ letters of size $m$ gives
+amplitude one, optimal by evaluation at one.
+\end{theorem}
+
+For orientation, splitting off one copy of $T_m^2$ gives
+\begin{equation}\label{simpleword}
+        T_m^{2p}=T_m^{2p-2}
+                 (4T_{m/2}^4-4T_{m/2}^2+1).
+\end{equation}
+This fits the tighter cap and costs nine for every odd $p$.
+At $p=1$ it is optimal by \cite{Energy}. Formula
+\eqref{exactA} says that the excess over one becomes as
+small as $(2+o(1))/(p\,2^p)$, uniformly in the order.
+For comparison, the direct measurement amplitude
+is at least $\exp(2a_0)>22$ by Theorem~\ref{peakexact}. The trial rule in the theorem is a fixed
+prescription, explained in Section~\ref{sec:data}.
+
+\subsection{A lower bound by testing frequencies}
+Here is a guide to the longer proof. We first find a linear
+functional that takes values in $[0,1]$ on every legal word.
+It certifies the lower bound without enumerating the words.
+To attain the bound, only two negative coefficients will be
+needed. After fixing them, the remaining task is to write a
+polynomial as a positive combination. A finite calculation
+does this for small powers. At every larger power the same
+step removes two degrees until a single fixed calculation
+applies. The reduction is independent of $m$.
+
+Put $p=2q+1\ge3$, $y=T_{2m}(x)$ and $X=1+y=2T_m(x)^2$.
+The target is $2^{-p}X^p$. Write $x=\cos\theta$.
+On even polynomials define a linear functional $Z$ by
+giving its values on the basis $\cos(2j\theta)$, $0\le j\le mp$.
+It is zero unless $j=dm$. In that case set
+\[
+ Z_d=1-\cos(d\pi/2)+\frac{d\sin(d\pi/2)}{p-1}
+              \quad(0\le d<p),\qquad Z_p=8.
+\]
+The exceptional top weight accounts for the degree cap.
+All other weights lie in $[0,2]$, with $Z_0=0$.
+
+We claim $0\le Z(W)\le1$ for every legal word. The cosine
+coefficients are nonnegative and sum to one. In fact
+they give the law of $|\sum_i Y_i|$ for independent
+steps $Y_i$ taking values $-d_i,0,d_i$ with probabilities
+$1/4,1/2,1/4$ \cite{Energy}.
+First suppose all letters are multiples of $m$.
+Then $\sum d_i/m\le2q=p-1$ by packing. Write the word
+as $g(y)$. The ordinary weights give
+\[
+                 Z(W)=1-g(0)+g'(0)/(p-1).
+\]
+At a zero the derivative vanishes since the factors
+$(1+T_k(y))/2$, $k=d_i/m$, are nonnegative near zero.
+Otherwise the logarithmic derivative of this factor at zero
+is $k\tan(k\pi/4)\le k$. This proves the upper bound.
+
+If any letter is not a multiple of $m$, the probability
+of a multiple of $m$ in the sum is at most $1/2$, by
+conditioning on the other steps. With $t$ letters the
+probability at zero is at least $2^{-t}$.
+Only at the full total $mp$ can the top frequency occur.
+For $t\ge3$ this gives
+\[
+              Z(W)\le 2(1/2-2^{-t})+6\cdot2/4^t\le1.
+\]
+Indeed both extreme sums require all steps to go in the
+same direction. Without the top frequency the result is
+immediate. With it and $t\le2$ the only possibility is
+two letters of size $mp/2$. Their middle frequency is
+not a multiple of $m$, so $Z(W)=8/8=1$.
+
+Consequently $2Z(f)-f(1)$ is bounded by one in absolute
+value on every word. On $2^{-p}X^p$ the ordinary weights
+alone give $Z=1+2^{-p}/(p-1)$. Correcting the weight on
+the top term of coefficient $2/4^p$ gives the right side
+of \eqref{exactA} for $2Z(R)-1$. This proves the lower bound.
+The resulting lower bound exceeds $1+2/(12\cdot2^{13})$ for $3\le p\le13$,
+giving more than $73\,781$ trials. At $p=15$ the formula
+is $3758112881/3758096384$, giving exactly $73\,781$
+trials. The amplitude cannot increase on replacing $p$
+by $p+2$, since each list can receive one more copy of $m$.
+
+\subsection{Reducing the construction to positive terms}
+We now prove the upper bound in \eqref{exactA}.
+Write $\epsilon_\ell=2^{1-\ell}$, $\sigma=(-1)^q$,
+$C=p(1-\sigma\epsilon_p)/(p-1)$ and $D=C-1$.
+Consider the following polynomial in $y$, with its top term removed.
+\begin{equation}\label{residue}
+        F_p=X^p-CX^{p-1}+D-\epsilon_p T_p(y).
+\end{equation}
+It has degree at most $p-1$. Both its value and its first
+derivative vanish at zero. We will expand $F_p$ as a
+nonnegative combination of words fitting the cap.
+\par\noindent To recover the original filter after this step, use the identity
+\[
+              T_p(y)=8T_{mp/2}(x)^4-8T_{mp/2}(x)^2+1 .
+\]
+In the resulting expression for $2^{-p}X^p$ the only
+subtractions have total mass at most $2^{-p}(D+7\epsilon_p)$,
+since $D>\epsilon_p$ for $p\ge7$. The signed coefficients
+sum to one. This gives exactly the upper bound sought.
+
+The basic positive terms will be $y^{2i}X^a$. Apart from
+the positive factor $2^a$ these use $i$ letters of size
+$2m$ and $a$ letters of size $m$. They fit whenever
+\[
+          2i+a\le 2q,\qquad i\le2\lfloor q/2\rfloor .
+\]
+Indeed split the larger letters as evenly as possible and
+fill the remaining slots of size $m$.
+
+\subsection{The finite calculations}\label{finite7}
+Two finite checks suffice for the upper bound in \eqref{exactA}.
+We give its short algorithm so that it can be reproduced
+independently of the optimization software. All arithmetic
+is rational. For a polynomial of degree at most $2s$ in
+$y$, process the coefficient pairs at indices $2i,2i+1$
+in increasing order. Call the current pair $u,v$. Require
+$u>0$ and $0\le v\le(2s-2i)u$. With $a=\lfloor v/u\rfloor$
+and $b=v-au$ subtract
+\[
+      y^{2i}\big((u-b) X^a + b X^{a+1}\big).
+\]
+This zeros the pair. At the end take the remaining coefficient
+of $y^{2s}$. If that term conflicts with packing, replace
+$y^{2s}$ by $y^{2s-2}(1-2X+X^2)$ and combine coefficients.
+
+For the second calculation put
+\[
+ H_{2k+1}=\frac1{4^k}
+    \sum_{\substack{0\le r\le k\\r\ {\rm even}}}
+               (r+1)(1+T_{2k+1-2r}(y)).
+\]
+The following are the inputs and outcomes. The recurrence
+$T_{n+1}=2yT_n-T_{n-1}$ starts at $1,y$.
+\begin{enumerate}
+\item For each of the $197$ odd $7\le p<401$, use $F_p$
+and $s=q$, starting at $i=1$. When $q$ is odd replace
+the last term as above. All pair tests pass and all final
+coefficients are nonnegative.
+\item With $s=50$ and starting at $i=0$ use
+\begin{equation}\label{tail7}
+ \frac X4+\sum_{a=2}^{101}X^a-H_{101}
+             -\frac1{1000}\sum_{i=0}^{25}y^{2i}(X+X^2).
+\end{equation}
+All tests pass, and the remaining coefficient of $y^{100}$
+is zero. Thus every term produced has $i\le49$.
+\end{enumerate}
+The routine \texttt{finite} in \texttt{power\_exact.py}
+clears denominators by $(p-1)4^q$ and $1000\cdot4^{50}$,
+respectively. The first calculation proves the required
+claim for the initial range of powers. The code also tests the
+unmodified last coefficient in the second calculation. This supplies
+a fixed final step for arbitrarily large powers.
+
+\subsection{The reduction for all larger powers}
+Assume $q\ge200$. The idea is to set aside positive terms
+at each stage, leaving a polynomial of degree two less
+after removing a factor $y^2$. At stage $j$ put
+$k=q-j$ and $\ell=2k+1$. Except for the positive terms
+already set aside and a small list of signed corrections,
+the remainder will have the form
+\begin{equation}\label{stateword}
+      y^{2j}\left(\sum_{a=0}^{\ell}c_a X^a-H_\ell\right),
+                  \qquad c_\ell=1 .
+\end{equation}
+We start at $j=1$ and stop when $k=50$.
+Two elementary rules drive the reduction.
+
+\par\smallskip\noindent\textbf{Rule 1. Degree reduction.}\enspace
+While $k>50$ reserve $\delta_k(X+X^2)$ inside the
+parentheses, with $\delta_k=1/(5k^2)$, to pay for later
+corrections. Put $d_a=c_a$ except that $d_1,d_2$ are
+decreased by $\delta_k$. All $d_a$ will be nonnegative.
+Use the elementary identity
+\[
+         X^\ell=X^{\ell-1}+y+y^2\sum_{a=0}^{\ell-2}X^a .
+\]
+To dispose of $y$, take one unit from $d_0,\dots,d_{\ell-2}$
+in order, denoting the amounts taken by $\alpha_a$.
+Replace each $\alpha_a(y+X^a)$ by
+\[
+            \alpha_a X^{a+1}
+                 -\alpha_a y^2 \sum_{r=0}^{a-1}X^r .
+\]
+This leaves positive terms of degree at most $\ell-1$,
+plus $y^2\sum_{r=0}^{\ell-2} c'_r X^r$ where
+\begin{equation}\label{renew7}
+           c'_r=\sum_{a=0}^{r}\alpha_a
+               =\min\left(1,\sum_{a=0}^{r}d_a\right).
+\end{equation}
+The needed supply of one unit is checked below.
+
+\par\smallskip\noindent\textbf{Rule 2. Chebyshev reduction.}\enspace
+For odd $n\ge3$ the product identity for cosines gives
+\begin{align*}
+ -(1+T_n)={}&-4y^2(1+T_{n-2})\\
+       &+2(1+T_{n-2})+(1+T_{|n-4|})+4(X^2-2X).
+\end{align*}
+For $n=1$ just use $-(1+T_1)=-X$. Applied to $-H_\ell$,
+the first terms give exactly $-y^2 H_{\ell-2}$. All
+remaining Chebyshev terms have positive coefficients and
+odd indices $r\le 2k-1$.
+
+For $r\le k$, $1+T_r(y)=2T_{rm}(x)^2$ fits alongside
+the $j$ letters of size $2m$. For $r=2a-1>k$ put
+$W_i=T_{im}(x)^2$. Use
+\begin{equation}\label{reducepair}
+   1+T_r(y)=8W_aW_{a-1}-X-2X(U_{a-1}(y)-U_{a-2}(y)),
+\end{equation}
+where $U_{-1}=0$, $U_0=1$, $U_i=2yU_{i-1}-U_{i-2}$.
+This follows from $T_a+T_{a-1}=X(U_{a-1}-U_{a-2})$.
+As $a\le k$, placing the two single letters first leaves
+at least $j$ and $j+1$ slots, in units of $m$, on the
+two sides. They hold the $j$ letters of size $2m$.
+
+\par\smallskip\noindent\textbf{Initialization.}\enspace
+Polynomial division gives
+\[
+ \frac{T_p(y)-\sigma p y}{y^2}
+       =4\sum_{r=0}^{q-1}(-1)^r(r+1)T_{p-2-2r}(y).
+\]
+Multiply by $y^2$ and use $4y^2 T_i=T_{i+2}+2T_i+T_{|i-2|}$
+to check the cancellations, with $T_1=y$. Thus $F_p/y^2$
+has the form in parentheses in \eqref{stateword} at $j=1$,
+plus nonnegative multiples of $1+T_{p-2-2r}$ for odd $r$
+with coefficients $(r+1)4^{-(q-1)}$. Handle these just as
+in the second rule. The starting coefficients are
+\[
+ c_0=D+\epsilon_p,\qquad
+ c_a=\frac{a+1+\sigma p\epsilon_p(p-2-a)}{p-1}
+                              \quad(1\le a\le p-2).
+\]
+Indeed for $a>0$ divide $X^p-CX^{p-1}+D-\sigma p\epsilon_p y$
+by $y^2=(X-1)^2$. For $a=0$ evaluate at $X=0$, where every
+odd-indexed term $1+T_i$ vanishes.
+
+\par\smallskip\noindent\textbf{Supply for the first rule.}\enspace
+The constant coefficient is unchanged by \eqref{renew7}
+and belongs to $[3/(8q),1/(2q)+2^{-q}]$. Initially
+$c_a\ge3(a+1)/(8q)$ for $a>0$. These inequalities follow
+from $p^2\epsilon_p<1/4$ and the displayed formulas.
+Up to and including stage $j$ the sum of the reserves
+$\delta_{q-i}$ for $1\le i\le j$ is at most $j/(100q)$.
+For $j\le q/2$ bound each summand by $4/(5q^2)$.
+Otherwise bound the sum by $1/250$ by integration over
+$[50,\infty)$. These estimates concern only stages $k>50$.
+
+Consequently $d_1\ge j/(3q)$ by \eqref{renew7}, using
+$c_0$ at each step and allowing for truncation at one.
+More explicitly the bound before reserving is the smaller
+of one and $3j/(8q)$, less the previous reserves. Also
+$c_2$ starts above $1/q$ and grows by at least $j/(4q)$
+until reaching one, with the increment truncated at one.
+Indeed $c_0+d_1-\delta_k\ge j/(4q)$. It then stays one.
+This proves nonnegativity at indices one and two, and gives
+$c_2=1$ by $j>q/2$. All $c_a$ with $a\ge3$ still present
+are nondecreasing until capped at one. For $j\le q/2$
+the initial lower bounds for $3\le a\le q-1$ alone sum
+to more than one and these indices are available.
+For $j>q/2$, $d_1+d_2\ge1$. Thus the supply needed in
+the first rule is always present. At the stopping stage
+$j=q-50$ we have $c_1\ge1/4$ and $c_a=1$ for $2\le a\le101$.
+
+\par\smallskip\noindent\textbf{Paying for the signed corrections.}\enspace
+After extracting the positive words in the second rule,
+write the other terms as multiples of $y^{2i}X$ and
+$y^{2i}X^2$ by replacing $y^{2b+1}$ by $y^{2b}(X-1)$.
+Their indices satisfy $j\le i\le j+\lfloor(k-1)/2\rfloor$.
+At a stage with parameter $k$ the sum of their absolute
+coefficients, including initialization if present, is at most
+\[
+                      100(k+1)^2(5/8)^k.
+\]
+Indeed the coefficient sum in absolute value for $U_a$
+is at most $(5/2)^a$ by its recurrence. In \eqref{reducepair}
+the term after the word costs at most $1+4(5/2)^k$
+before the substitution for odd powers, which at most doubles
+the sum. Each summand in the second rule uses three such
+terms counting multiplicities and $4(X^2-2X)$, and the
+weights in each of the two source lists sum to at most
+$(k+1)^2/4^k$.
+
+For any $k\ge51$ the bound summed over all stages with
+parameter at least $k$ is at most
+$300(k+1)^2(5/8)^k$, by a geometric series. This is below
+$1/(5k^2)$ by checking at $51$ and taking successive ratios.
+Thus all corrections landing before the stopping stage
+are covered. Those landing at or beyond it have total cost
+less than $1/1000$, and their indices are at most $q-50+25$.
+Apply the second finite calculation \eqref{tail7}, multiplied
+by $y^{2(q-50)}$. Its reserves cover these remaining terms.
+The extra coefficients beyond those in \eqref{tail7} are
+nonnegative, and all resulting indices $i$ are at most $q-1$.
+This gives the required positive expansion of $F_p$ and
+completes the proof of \eqref{exactA}.
+
+\subsection{An exceptional small power}\label{sec:five}
+
+At $p=5$, extrapolating \eqref{exactA} would underestimate
+the optimum. The exact value is $1073/1024$ for every
+even $m$. Here is a separate proof. Throughout this
+subsection use units $h=m/2$. The cosine coordinate at
+frequency $2j$ has index $j/h$ in these units. Write
+$W_a=T_{ah}^2$. A feasible identity, verified by expansion, is
+\[
+ T_m^{10}=\frac{1}{2048}
+ (-17+80W_2^2+1040W_2^4+920W_2^2W_4
+          +25W_4^2-32W_5+32W_5^2).
+\]
+For the dual use the functional $Z$ with values
+\[
+ \begin{array}{c|rrrrrrr}
+   \text{index}&0&2&4&5&6&8&10\\ \hline
+        Z &0&7/4&1&0&-1/4&4&8
+ \end{array}
+\]
+and $1/8$ at all other indices. Direct evaluation gives
+$2Z(T_m^{10})-1=1073/1024$.
+
+We verify $0\le Z(W)\le1$ first for letters whose sizes
+are multiples of $1/2$ in these units. This is a finite
+calculation. In units of $h/2$ take every nondecreasing
+list of positive integers with total at most $20$ having
+a sublist of sum $s$ with both $s$ and its complement at most
+$10$. There are $2361$ lists including the empty one.
+For each, start with mass one at zero. For each letter
+$d$ replace each mass by the three masses in proportions
+$1:2:1$ at offsets $-d,0,d$. Summing against the table at
+half the absolute index gives minimum zero and maximum one.
+
+If exactly one size is nonintegral in units of $h$, only
+the zero step of this letter leaves an integer index.
+Hence the result is the average of $1/8$ and the value
+for the remaining word. Otherwise suppose there are at least
+two nonintegral letters and one is not a half-integer.
+Modulo one its three step probabilities are $1/2,1/4,1/4$
+at distinct residues. The second nonintegral letter has
+no atom exceeding $1/2$ modulo one. Conditioning on the
+other letters gives probability $r\le3/8$ of an integer
+sum.
+Let $P_i$ be the probability of absolute index $i$.
+For $i=6$ and $8$ we have $P_i\le P_0$ and hence $2P_i\le r$.
+Indeed the sum is the difference of two independent random
+sublist sums, each in $[0,10]$. For each fixed $i>5$, pairs
+of possible sums differing by $i$ are disjoint. For each pair
+with probabilities $u,v$ use $2uv\le u^2+v^2$ and sum.
+Only index six has a negative weight. Thus
+\[
+          Z(W)\ge (1-r)/8-P_6/4\ge (1-2r)/8>0.
+\]
+For the upper bound we obtain
+\[
+ Z(W)\le (1-r)/8 + 7r/4 -7P_0/4
+                    +9P_8/4+25P_{10}/4
+       \le (1-r)/8+2r+25P_{10}/4 .
+\]
+This is at most one if $P_{10}=0$ or there are at least
+four letters, since then $P_{10}\le2/4^4$.
+With two letters a full sum requires both sizes five.
+With three it requires sizes $5,a,5-a$, with $2a$
+nonintegral in the case under consideration. The only
+integer absolute indices are then $0,5,10$, and $P_{10}=2/4^3$.
+The bound follows in this last case as well.
+
+\section{Certification and resource estimates}\label{sec:data}
+
+\subsection{What the certificate checks}
+The input is the pair of integers $(m,p)$. This convention
+keeps the degree separate from the length of the input file.
+A certificate specifies the two multiplicities at each
+root by giving $s_i$. The leading coefficients are fixed
+as in Section~\ref{sec:intro}. Checking \eqref{legal} and
+the list of all distinct roots proves the exact polynomial
+identity without expanding the degree-$2mp$ response.
+
+The solver proposes dyadic intervals for the roots of
+$T_m$. Its reader evaluates the integer-scaled Chebyshev
+recurrence at both endpoints. Strict sign changes in
+$m$ disjoint intervals imply that there is just one
+simple real root in each. No trigonometric approximation
+enters this check.
+
+For each factor discard roots of zero multiplicity.
+On every open interval between consecutive remaining
+roots the logarithm of the squared modulus is
+\begin{equation}\label{certlog}
+   \ell(x)=(m-1)p\log 2+\sum_{i:e_i>0}e_i\log|x-t_i|,
+                    \qquad e_i=p\pm s_i .
+\end{equation}
+It is strictly concave, since its second derivative is
+$-\sum e_i/(x-t_i)^2$. The solver proposes a rational
+point $v$ in each such gap. The reader verifies membership
+and bounds the maximum there between $\ell(v)$ and
+$\ell(v)+2|\ell'(v)|$ by the tangent inequality. The
+outer gaps have their maxima at the two endpoints. This
+covers the entire interval even if a root of the target
+disappears from one factor, as in Figure~\ref{fig:four}A.
+
+In the implementation all logarithms for the certificate
+are taken to base two. Then the derivative correction
+uses $2/\log 2<3$ multiplying the absolute rational
+sum $\sum_i e_i/(v-t_i)$. Interval endpoints are used
+throughout. The integer logarithm routine normalizes
+a positive integer into $[1,2)$ and repeatedly squares,
+keeping the next binary digit of the logarithm.
+For $q$ requested fractional bits, rounding the mantissa
+down on a mesh $2^{-q-5}$ loses at most $2^{-q-4}$ in
+logarithm per step. Even including the initial truncation
+the propagated loss after $q$ squarings is below one unit
+in the scaled logarithm. The unused final mantissa costs
+less than one more. The sum of the two peak logarithms
+equals $2\log_2 K$, which fixes the conversion back to $K$.
+
+\subsection{Proving optimality}
+For odd $p\ge36m^4$, the reader checks the triangular list
+directly. Otherwise it generates all lists from
+Theorem~\ref{adjacent}, starting at the last root. The
+solver starts at the first. Reflection and exchange give
+the same cost, so it suffices to consider one representative
+of each orbit. The reader compares all competitors against
+the certified upper bound for the proposed winner.
+Most lose already at rational points near the grid. These
+points need only lie in the interval. If a comparison needs
+more precision, the proof supplies an additional pair of
+points, one per factor. Any missing competitor or unresolved
+comparison prevents certification.
+
+The search remains exponential in $m$. Its list bound is
+independent of $p$, while the arithmetic precision and input
+length still depend on $p$. Our implementation limits the
+enumeration branch to $m\le30$ and has a separate node
+budget. The solver saves a checked first split before
+searching. Resuming revalidates this file and restarts
+any unfinished enumeration. The batch driver skips completed
+cases after checking them. The results below certify the
+proposed minimizers. The finite-precision procedure has
+no general termination guarantee for separating ties.
+
+\subsection{What is being measured?}
+The target is $\tr(\rho^2 R(\rho))$ for a density matrix
+$\rho$. We use the ideal two-thread model of
+\cite[Theorem 3.2]{M} with a controlled Hermitian involution
+whose signal block is $\rho$ \cite{D}. Each trial uses two
+copies. With contraction filters $f,g$, the successful
+outputs have subnormalized states
+$\sigma_f=\rho|f(\rho)|^2$ and $\sigma_g=\rho|g(\rho)|^2$.
+Return zero on any failure. On joint success use the
+sign from the swap test. Its expectation including failures is
+\[
+ \tr\!\left(\mathrm{SWAP}\,(\sigma_f\otimes\sigma_g)\right)
+         =\tr(\sigma_f\sigma_g)
+         =\tr\bigl(\rho^2 |f(\rho)|^2 |g(\rho)|^2\bigr).
+\]
+This common trace is essential for multiplying the responses
+at the same eigenvalue. Use the two factors divided by
+their norms and multiply the observation by $K^2$.
+For a signed sum, choose word $W$ with probability
+$|a_W|/A$, take the two products of Chebyshev polynomials
+for its lists, and multiply by $A\operatorname{sgn}(a_W)$.
+The empty word still requires a purity measurement.
+
+The resulting unbiased outcomes have magnitude at most $A$,
+where $A=K^2$ for a direct split. For independent trials,
+sampling error $0.01$ and failure probability at most $0.05$,
+Hoeffding's inequality \cite{Hoeffding} gives the prescription
+\[
+                 N(A)=\lceil73780\, A^2\rceil
+\]
+since $\log40<3.689$. All counts in this paper use this
+rounded sufficient rule. Optimizing it leaves open the
+actual variance, the best possible estimator and the
+performance of a noisy implementation.
+
+Charge a definite-parity filter one walk query per degree
+and a general one twice its degree, as in \cite{D}.
+This counts selectors in a particular synthesis convention.
+The larger thread charge is the depth in our tables.
+For the direct list, reflection symmetry $s_i=s_{m-1-i}$
+gives even factors, since there is no root at zero.
+Otherwise both factors have mixed parity. Thus the depths
+are $mp/2$ and $mp$, respectively. The two charges are equal,
+so the total number of direct walk queries is twice the
+depth times $N$. A word takes $\sum d_i$ queries in total,
+and its depth is the larger load in its packing. State
+preparation, control gates and experimental noise are
+outside this accounting.
+
+\subsection{Examples}
+Table~\ref{tab:direct} gives representative rows of a
+53-case study. Its cost column is rounded for display.
+Both ends of each interval for the optimal direct cost
+give the same integer trial count.
+\begin{table}[tb]
+\centering\small
+\caption{Optimal direct splits. Lists count representatives
+after symmetry. A dash means that the formula
+decides the winner. The peak difference is $\max_i|s_i|$.}
+\label{tab:direct}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $p$ & Lists & Peak difference & $K_2$ & Sufficient trials\\
+\midrule
+4 & 3 & 5 & 1 & 5.828427 & $85\,142\,057$\\
+4 & 15 & 5 & 1 & 5.828427 & $85\,142\,057$\\
+4 & 17 & 5 & 3 & 5.747825 & $80\,529\,090$\\
+8 & 31 & 140 & 3 & 5.407684 & $63\,093\,389$\\
+12 & $1\,001$ & $6\,907$ & 5 & 4.940093 & $43\,941\,929$\\
+12 & $746\,495$ & $6\,907$ & 11 & 4.816975 & $39\,722\,463$\\
+12 & $746\,497$ & --- & 11 & 4.816975 & $39\,722\,463$\\
+32 & $10^{60}+1$ & --- & 31 & 4.793115 & $38\,941\,268$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $m=4,p=17$, freeing the multiplicities saves
+$4\,612\,967$ trials relative to the best split with
+differences of one. The depth rises from $34$ to $68$.
+The optimized direct schedule uses $161\,058\,180$ copies
+and $10\,951\,956\,240$ walk queries.
+\par At the same nominal cap the signed guarantee requires
+only $73\,781$ trials.
+Thus optimizing the split does not settle which measurement
+scheme to use. At $m=32$ in the last
+row of Table~\ref{tab:direct} the trial bound falls by over half relative to that
+same baseline. This row tests compressed arithmetic at
+large multiplicities. Its query depth alone rules out
+a practical run with those parameters.
+
+\begin{table}[tb]
+\centering\small
+\caption{Signed sums at the direct degree cap $p$ for $m=2$.
+The third column uses \eqref{simpleword}. The last column
+uses exact signed linear optimization and agrees with
+\eqref{exactA} from $p=7$ onward.}
+\label{tab:words}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$p$ & Optimal amplitude & Three terms & Optimal trials\\
+\midrule
+$1$ & $9$ & $5\,976\,180$ & $5\,976\,180$\\
+$3$ & $33/13$ & $5\,976\,180$ & $475\,423$\\
+$5$ & $1073/1024$ & $5\,976\,180$ & $81\,010$\\
+$7$ & $24689/24576$ & $5\,976\,180$ & $74\,461$\\
+$9$ & $524591/524288$ & $5\,976\,180$ & $73\,866$\\
+$11$ & $2097373/2097152$ & $5\,976\,180$ & $73\,796$\\
+$13$ & $67110253/67108864$ & $5\,976\,180$ & $73\,784$\\
+$15$ & $3758112881/3758096384$ & $5\,976\,180$ & $73\,781$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $m\in\{2,4,6,8,10\}$ and odd $p$ such that $mp/2\le23$,
+we also solve the full signed linear program of \cite{D}. Table~\ref{tab:words} illustrates
+the result. The verifier multiplies the terms in ordinary
+power coordinates, checks their packings and tests the dual
+inequality on every packable word. Exact agreement on the
+support proves optimality. Using $T_j(T_{m/2})=T_{jm/2}$
+extends every feasible expansion at order two to all even
+orders, with every degree multiplied by $m/2$. This
+transfers the upper bound. The dual certificate is checked
+separately for each claimed optimum. In particular for $p=3$
+the bound $33/13$ is feasible in every even order.
+We leave exact optimality at that power for $m>10$ open.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,
+  text=ink,line cap=round,line join=round]
+\node[anchor=west] at (0,132) {\bfseries Two ways to measure the same filter};
+\node[anchor=east] at (415,132) {Sufficient trials, logarithmic scale};
+\foreach \r/\t in {155/5,235/6,315/7,395/8}{
+  \draw[guide] (\r,23) -- (\r,116);
+  \node[below] at (\r,23) {$10^{\t}$};
+}
+\node[anchor=west] at (0,95) {Chebyshev power};
+\node[anchor=west,text=stone] at (0,81) {$m=4,\ p=17$};
+\node[anchor=west] at (0,48) {Gaussian filter};
+\node[anchor=west,text=stone] at (0,34) {Degree $108$};
+\draw[draw=stone] (144.4356,93) -- (387.4762,93);
+\draw[draw=stone] (144.4356,46) -- (191.9607,46);
+\foreach \a/\t in {144.4356/93,191.9607/46}{
+  \draw[draw=ocean,line width=1.2pt,fill=white] (\a,\t) circle (3pt);
+}
+\fill[ember] (387.4762,93) ++(-3,-3) rectangle ++(6,6);
+\fill[ember] (144.4356,46) ++(-3,-3) rectangle ++(6,6);
+\node[anchor=south west,text=ocean] at (141,96) {Words \enspace $73\,781$};
+\node[anchor=south east,text=ember] at (391,96) {Direct \enspace $80\,529\,090$};
+\node[anchor=south east,text=ember] at (150,50) {$73\,781$};
+\node[anchor=south west,text=ocean] at (187,50) {$289\,740$};
+\end{tikzpicture}
+\caption{The smaller trial budget depends on the response.
+Squares denote an optimal direct split, circles an optimal
+signed word sum for this trial rule. Within each row the observable and nominal
+degree cap per thread agree. The Gaussian data are from
+\cite{Windows}. The figure compares sufficient bounds under
+ideal queries.}
+\label{fig:compare}
+\end{figure}
+
+Figure~\ref{fig:compare} illustrates the effect of the target.
+For these Chebyshev powers the signed class always offers
+a better trial bound than any single product when $p$ is odd.
+Indeed $K^2\ge\ee^{2a_0}>9$ while the three-term expansion
+costs at most nine. Other filters can favor direct splits.
+For example the degree-$108$ Gaussian approximation of
+\cite{Windows} uses $73\,781$ direct trials against
+$289\,740$ for optimal signed words. Allowing serial terms
+there reduces the bound further. These comparisons depend
+both on the target and on the permitted measurements.
+
+\subsection{If a small approximation error is acceptable}
+There is a third option. For odd $p$, let
+$\epsilon=1/(8p)$ and put
+\[
+ f=T_m^{(p-1)/2}(1-\epsilon+\epsilon x^{m/2}),
+                       \qquad \widetilde R=f^4 .
+\]
+The degree of $\widetilde R$ is exactly $2mp$. Its two
+identical factors have cost one and fit the same cap.
+With $z=T_m^2$ both $R$ and $\widetilde R$ lie between
+$z^{p-1}-1/p$ and $z^{p-1}$ on the interval. Indeed
+$(1-z)z^{p-1}\le1/p$ and
+$1-(1-2\epsilon)^4\le8\epsilon$.
+Thus the uniform error and the absolute trace bias are at
+most $1/p$, using $\tr(\rho^2)\le1$. The $73\,780$ trials
+at amplitude one pay only for sampling. If the total error
+is fixed, subtract the bias allowance before applying the
+concentration inequality.
+
+\subsection{Verification and limitations}
+The \href{https://github.com/nazeeh111/open-physics/tree/44e3ca83a13878dfeec32ab3f7e33f2d690698b5/problems/parallel-qsp/powers}{archived calculation}
+provides the inputs, proofs and instructions. To start with
+one row, use \texttt{t4-17.json} and its corresponding proof
+with \texttt{cheb\_power\_check.py}. The two integer fields
+are $m=4$ and $p=17$. An independent check for order four
+uses nested square roots and rational products. It shares
+no root calculation or logarithm routine with the main
+solver. The numerical peak bounds in the crossover proof can
+also be checked directly from \eqref{quadpeak}.
+For the signed formula, a separate reader multiplies out
+the $197$ initial identities using closed Chebyshev
+coefficients and checks the two lists for each term.
+It also verifies the seven-term identity at power five.
+The reduction at powers $401$ and $403$, one for each sign
+of $\sigma$, produces $56\,028$ and $56\,628$ positive terms.
+The reader verifies both lists and every coefficient in both
+cases. It tests the terminal identity at $102$ integer arguments. The latter suffices by its degree. The Lean files
+\texttt{Powers.lean} and \texttt{Prices.lean} check finite
+steps in the inverse-row estimate, alternating sums, boundary
+losses, rate balance, dual inequalities and trial ceilings.
+The analytic kernel identities, continuous estimates and
+construction of the positive expansion are outside this
+formalization. The software does not synthesize
+hardware gates for the displayed powers.
+
+\section*{Acknowledgments}
+Martyn, Rossi, Cheng, Liu and Chuang introduced the parallel
+factorization problem and its measurement interpretation.
+This work builds on the direct and signed optimization
+methods in \cite{D,Energy}. Generative AI assisted with
+the mathematics, code, exposition and internal checks.
+The manuscript has not undergone external peer review.
+
+\begin{thebibliography}{99}
+
+\bibitem{D}
+N.~Abdul-Hadi, \emph{Direct factorization costs in parallel quantum
+signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/paper/direct.pdf}
+{Archived version}.
+
+\bibitem{Q}
+N.~Abdul-Hadi, \emph{Quantitative bounds for direct polynomial
+factorization in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/63dd79dce1ae8645386202e8a32c1a692840fd06/problems/parallel-qsp/paper/quantitative.pdf}
+{Archived version}.
+
+\bibitem{Energy}
+N.~Abdul-Hadi, \emph{Balancing roots and certifying optimal splits in
+parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/paper/energy.pdf}
+{Archived version}.
+
+\bibitem{Windows}
+N.~Abdul-Hadi, \emph{Root allocation and exact optimization in
+parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/paper/windows.pdf}
+{Archived version}.
+
+\bibitem{B}
+P.~B.~Borwein, \emph{Exact inequalities for the norms of factors of
+polynomials}, Canad. J. Math. \textbf{46} (1994), 687--698.
+\doi{10.4153/CJM-1994-038-8}.
+
+\bibitem{Hoeffding}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random
+variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\doi{10.1080/01621459.1963.10500830}.
+
+\bibitem{M}
+J.~M.~Martyn, Z.~M.~Rossi, K.~Z.~Cheng, Y.~Liu and I.~L.~Chuang,
+\emph{Parallel quantum signal processing via polynomial factorization},
+Quantum \textbf{9} (2025), 1834. \doi{10.22331/q-2025-08-27-1834}.
+\arx{2409.19043}.
+
+\bibitem{MSK}
+K.~Muramatsu, R.~Senda and A.~Kawachi,
+\emph{Analysis of measurement cost via polynomial factorization in
+parallel quantum signal processing}, QIT55, poster, November 5, 2026.
+\href{https://ken.ieice.org/ken/paper/20261105y2a6/eng/}{IEICE meeting abstract}.
+
+\bibitem{DLMF}
+National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions}.
+\href{https://dlmf.nist.gov/4.22.E1}{Eq.~4.22.1} and
+\href{https://dlmf.nist.gov/5.8.E1}{Eq.~5.8.1}.
+
+\bibitem{PR}
+I.~E.~Pritsker and S.~Ruscheweyh, \emph{Inequalities for products of
+polynomials I}, Math. Scand. \textbf{104} (2009), 147--160.
+\arx{1307.5455}.
+
+\end{thebibliography}
+\end{document}
