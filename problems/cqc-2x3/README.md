@@ -8,11 +8,13 @@ I(Q_A:Q_B)+I(R_A:R_B)\le S(\rho_A)+S(\rho_B)-S(\rho_{AB}).
 
 The two terms on the left are classical mutual informations of separate measurement tables. The entropies on the right are von Neumann entropies. All are in bits. The bases have squared cross-overlaps $1/2$ and $1/3$ on the two respective parties. The proof allows arbitrary complex amplitudes and exact zeros.
 
-**The investigation is paused.** The paper gives a computer-assisted proof. The [Lean proof](lean/PhysicalReplay.md) covers several regions unconditionally and reduces the full result to one [finite calculation](lean/Table.md). That calculation has passed outside Lean. Its complete verification in the Lean kernel and external peer review of the paper are pending.
+**Formal verification is ongoing.** The paper gives a computer-assisted proof. The [Lean proof](lean/PhysicalReplay.md) covers several regions unconditionally and reduces the full result to one [finite calculation](lean/Table.md). That calculation has passed outside Lean. Its complete verification in the Lean kernel and external peer review of the paper are pending.
 
 **New to the proof?** The [six-page illustrated guide](paper/reader.pdf) starts with two measurement tables you can check by hand. Page 3 plots the smallest gap as the coherence changes. Page 5 maps the proof regions and explains what happens at zero eigenvalues. [LaTeX](paper/reader.tex) · [Source and example check](paper/arxiv/reader.tar.gz)
 
 **A test using one measured table.** The [seven-page note](paper/price.pdf) bounds the unknown second table using a dephased reference. It gives certified gaps for entangled families of every rank. [Lean proof of the bound](lean/Transport.md) · [LaTeX](paper/price.tex) · [Source and verifier](paper/arxiv/price.tar.gz)
+
+**A sharp gap for three orthogonal pairs.** The [illustrated paper](paper/trine.pdf) shows how three equally spaced qubit states arise from a qutrit measurement. It gives a sharp gap at fixed coherence, with entangled examples of full rank. [Proof and Lean coverage](lean/Trine.md) · [LaTeX](paper/trine.tex) · [Source and checks](paper/arxiv/trine.tar.gz)
 
 **When one qubit measurement is fair.** The [stability paper](paper/axis.pdf) derives a quantitative bound without subdividing the qubit means. It gives entangled examples of ranks five and six with the same measured tables as a separable state. [Proof and Lean coverage](lean/FairStability.md) · [LaTeX](paper/axis.tex) · [Source and checks](paper/arxiv/axis.tar.gz)
 
