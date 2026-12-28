@@ -498,6 +498,8 @@ The [measurement support and stabilizer nullity paper](problems/seven-qubit-qutr
 
 The [five-check paper](problems/seven-qubit-qutrit/nullity/nullity.pdf) removes the purity assumption for stabilizer nullity. On any one encoded state, **at most four independent Pauli checks** could have certain answers, even after arbitrary local rotations. This leaves open whether a code in which every state meets that limit exists. [Source and checks](problems/seven-qubit-qutrit/nullity/arxiv/nullity.tar.gz) · [Plain-language guide](problems/seven-qubit-qutrit/nullity/README.md)
 
+The [paper on stabilizer measurements](problems/seven-qubit-qutrit/outcomes/outcomes.pdf) proves that every nonzero word of a **pure** code would have at least five possible outcomes in every complete stabilizer measurement, even with separate rotations of the seven qubits. For general codes the bound is four. Both existence questions remain open. [Illustrated guide](problems/seven-qubit-qutrit/outcomes/README.md) · [Source and exact checks](problems/seven-qubit-qutrit/outcomes/arxiv/outcomes.tar.gz)
+
 **Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
 
 <a id="p15"></a>

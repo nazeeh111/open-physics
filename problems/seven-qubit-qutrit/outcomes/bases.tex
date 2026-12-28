@@ -1,0 +1,133 @@
+\section{Coordinates for the measurement}\label{sec:bases}
+
+\subsection{One graph for a complete basis}
+A local Clifford transformation permutes the Pauli axes at each
+site, up to signs. By~\cite[Theorem 1]{vdd} it can carry a chosen
+stabilizer basis vector to a graph state. Its full group of checks
+is then the graph stabilizer, since both have binary dimension seven.
+The other joint eigenvectors are determined up to phases. A change of
+generators acts linearly on the sign bits, and a change in the
+reference signs translates them. Thus we retain the affine
+independence of the four outcomes.
+
+Write $G$ for the symmetric binary adjacency matrix, with diagonal
+zero. Physical sites are numbered $0,\ldots,6$. Identify a binary
+column $u$ with the integer $\sum_{i=0}^6 2^i u_i$ whenever an
+ordering is needed. The graph basis is
+\[
+     \ket{G_l}=2^{-7/2}\sum_{u\in\F^7}
+           \sg{\sum_{i<j}G_{ij}u_i u_j+l\cdot u}\ket u .
+\]
+All binary additions are taken modulo two. The action of $X^pZ^q$,
+up to a phase independent of $l$, is
+\begin{equation}\label{eq:action}
+       \ket{G_l}\ \longmapsto\
+          \sg{p\cdot l}\ket{G_{l+Gp+q}} .
+\end{equation}
+Substitute $u+p$ for $u$ in the defining sum. The cross term in
+the quadratic exponent is $(Gp)\cdot u$. This proves the formula.
+
+Choose one of the four labels as the origin by applying a Pauli
+$Z^l$. Fix the remaining labels $a,b,c$ and put
+\[
+ L=\spn_{\F}\{a,b,c\},\qquad H=L^\perp,\qquad
+ \ell_u=u_1a+u_2b+u_3c\quad(u\in\F^3).
+\]
+Here $\perp$ is for the binary dot product. The four independent
+checks fixed on $x$ have a group with labels $(p,Gp)$ for $p\in H$.
+They can be signed to be positive on $\ket{G_0}$. We use a separate
+three-bit index $u$ inside $L$. Put
+\[
+        O=(o_0,o_1,o_2,o_3)=(0,1,2,4),\qquad
+        x=\sum_{i=0}^3 x_i\ket{G_{\ell_{o_i}}},\qquad x_i\ne0 .
+\]
+Thus $1,2,4$ name the three distinct coordinate vectors of $\F^3$.
+
+\subsection{Why the finite reduction covers every basis}
+There are $2^{21}$ labelled graphs. The program \texttt{bases.cpp}
+starts from 59 graphs and checks that their closures under adjacent
+vertex swaps and local complementation are disjoint and exhaustive.
+Local complementation toggles precisely the edges among the
+neighbors of a chosen vertex. These moves give equivalent
+measurement bases by a site permutation or local Cliffords~\cite{vdd}.
+The search includes disconnected graphs.
+
+On each graph the number of affinely independent four-element
+supports up to translation is
+\[
+                 \frac{127\cdot126\cdot124}{4!}=82\,677 .
+\]
+Indeed an ordered choice after fixing the first point must avoid
+successive spans of sizes $1,2,4$. No nonzero translation preserves
+such a support. It would partition the four points into two pairs
+of the same difference and make their sum zero.
+
+We also identify supports by certain transformations of a fixed graph
+basis. The following criterion is enough to certify all supplied maps.
+Write $e_i$ for a physical coordinate vector.
+
+\begin{lemma}\label{lem:maps}
+Let $D$ be an invertible binary $7\times7$ matrix preserving the
+multiset of unordered triples
+\[
+              \{e_i,Ge_i,e_i+Ge_i\},\qquad 0\le i<7,
+\]
+where repetitions inside triples are retained. The label map $l\mapsto Dl$
+can be realized, up to phases of individual vectors, by a permutation of
+sites and local Clifford operators.
+\end{lemma}
+\begin{proof}
+The binary translation induced by a Pauli with label $(p,q)$ is
+$\sigma(p,q)=Gp+q$. The three nonidentity single-site Paulis
+give the indicated triple. Match sites and then match axes at
+each site using the triple equality. Every permutation of the
+three axes is realized up to signs by a single-qubit Clifford.
+This includes the case with a zero and two equal translations.
+For the resulting change $M$ of Pauli labels we have
+$\sigma M=D\sigma$ by linearity. Thus $M$ preserves the label
+subspace $\ker\sigma$ of the graph stabilizer. The implementing
+unitary sends $\ket{G_0}$ to some graph basis vector.
+A Pauli translation restores the origin. Applying the same unitary
+to $\ket{G_l}=Z^l\ket{G_0}$ now gives the asserted label action.
+\end{proof}
+
+The checker reads seven proposed column images per matrix,
+tests invertibility on all 127 nonzero vectors, and checks
+Lemma~\ref{lem:maps}. It closes each support under these maps,
+choosing the least sorted translate at each step. A full
+automorphism group is unnecessary. This gives $106\,411$
+representatives. In $58\,834$ cases a nonidentity check in $H$
+has weight at most two, contradicting the zero mean on $x$.
+We keep $47\,577$ representatives.
+
+\subsection{Where the companions may lie}
+The 16 cosets of $L$ give 16 blocks of eight coordinates each.
+Use the least binary integer $r_f$ of each coset as its representative,
+in increasing order, starting at $r_0=0$. Equivalently clear the
+three leading bits of a row-reduced basis of $L$, starting with
+the most significant bit. This gives a linear complement.
+The label at position $u$ of block $f$ is $r_f+\ell_u$.
+The first word uses just four entries in block zero.
+Neither companion has yet been restricted.
+
+Let $M$ be the set of blocks on which at least one companion
+has a nonzero component. An upper bound $U\supseteq M$ is called
+\emph{admissible} if both tests below hold.
+\begin{enumerate}
+\item For each $0\ne p\in H$ there is an $f\in U$ with $p\cdot r_f=1$.
+\item If additionally $\wt(p,Gp)=3$, there is an $f\in U$ with
+$p\cdot r_f=0$.
+\end{enumerate}
+The weight of $(p,q)$ counts sites with $(p_i,q_i)\ne(0,0)$.
+Failure of the first test would fix a common Pauli sign on all
+three words. Failure of the second would give the positive sign
+on $x$ and the negative sign on both companions. Both conclusions
+are excluded in Section~\ref{sec:inputs}. These tests are preserved
+when $U$ is enlarged. The first test also implies $|U|\ge4$,
+since the cosets must span the four-dimensional quotient.
+
+There is an early test on $H$ itself. Every three-dimensional
+subspace of $H$ is the kernel of the functional $p\mapsto p\cdot r_f$
+for some $f\ne0$. If its Pauli labels use at most one nonidentity
+axis at each site, the product measurement in those axes contradicts
+the nineteen-outcome bound. We test all fifteen functionals.

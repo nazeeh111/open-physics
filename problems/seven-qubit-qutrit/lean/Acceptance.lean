@@ -1111,3 +1111,49 @@ end SparseAcceptance
 #print axioms Q733.NullityFactors.inverse_components
 #check Q733.NullityFactors.moment_relations
 #print axioms Q733.NullityFactors.moment_relations
+#check Q733.OutcomeFour.phase_unit
+#print axioms Q733.OutcomeFour.phase_unit
+#check Q733.OutcomeFour.phase_times_probability
+#print axioms Q733.OutcomeFour.phase_times_probability
+#check Q733.OutcomeFour.two_entries
+#print axioms Q733.OutcomeFour.two_entries
+#check Q733.OutcomeFour.rotate_pair
+#print axioms Q733.OutcomeFour.rotate_pair
+#check Q733.OutcomeFour.same_or_opposite
+#print axioms Q733.OutcomeFour.same_or_opposite
+#check Q733.OutcomeFour.split_phases
+#print axioms Q733.OutcomeFour.split_phases
+#check Q733.OutcomeFour.binomial_magnitude
+#print axioms Q733.OutcomeFour.binomial_magnitude
+#check Q733.OutcomeFour.spin_upper
+#print axioms Q733.OutcomeFour.spin_upper
+#check Q733.OutcomeFour.spin_conflict
+#print axioms Q733.OutcomeFour.spin_conflict
+#check Q733.OutcomeFour.mark_ne
+#print axioms Q733.OutcomeFour.mark_ne
+#check Q733.OutcomeFour.mark_step
+#print axioms Q733.OutcomeFour.mark_step
+#check Q733.OutcomeFour.grade_step
+#print axioms Q733.OutcomeFour.grade_step
+#check Q733.OutcomeFour.lift_cross
+#print axioms Q733.OutcomeFour.lift_cross
+#check Q733.OutcomeFour.lift_square
+#print axioms Q733.OutcomeFour.lift_square
+#check Q733.OutcomeFour.force_square
+#print axioms Q733.OutcomeFour.force_square
+#check Q733.OutcomeFour.zero_coordinate
+#print axioms Q733.OutcomeFour.zero_coordinate
+#check Q733.OutcomeFour.witness
+#print axioms Q733.OutcomeFour.witness
+#check Q733.OutcomeFour.endpoints
+#print axioms Q733.OutcomeFour.endpoints
+#check Q733.OutcomeFour.no_edges
+#print axioms Q733.OutcomeFour.no_edges
+#check Q733.OutcomeFour.wedge_row
+#print axioms Q733.OutcomeFour.wedge_row
+#check Q733.OutcomeFour.incident
+#print axioms Q733.OutcomeFour.incident
+#check Q733.OutcomeFour.pair_equations
+#print axioms Q733.OutcomeFour.pair_equations
+#check Q733.OutcomeFour.determinant_factor
+#print axioms Q733.OutcomeFour.determinant_factor

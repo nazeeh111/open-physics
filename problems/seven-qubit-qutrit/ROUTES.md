@@ -22,6 +22,14 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## Four outcomes in an entangled basis
+
+A word with four outcomes in a complete stabilizer basis would give either a binary plane or four affinely independent strings. The [five-check theorem](nullity/nullity.pdf) already excludes the plane for any code. The [five-outcome theorem](outcomes/outcomes.pdf) excludes the second possibility under purity. The assumption is on the chosen word. Neither companion is required to have small support.
+
+The reduction to graphs uses local Cliffords and site permutations on the whole code. Translations and verified linear maps of the graph labels preserve supports and change phases which are still free variables. The search derives extra equations conditional on a companion coordinate being nonzero, then branches on the extra conditions. Computing only the generic ranks would miss exceptional values of the four complex amplitudes.
+
+Two independent companions require a nonzero two-by-two minor. The [integer calculation](outcomes/checks/README.md) uses equations on the minors as well as restrictions on which blocks their rows can occupy. Purity is used in deriving the reference equations and in the alternating cubic identities. The test leaves open four outcomes at nonzero error averages, as well as larger supports at all averages.
+
 ## Product measurements
 
 For a closest product vector, use it as the all-zero string and take its normalized projection as the first word. This word vanishes on weight one. The orthogonal plane vanishes at zero. [Averaging two products of matrix entries](probability/two.tex) gives an upper bound on the original maximum. Local phases and site permutations only group coefficients. The argument applies to arbitrary complex subspaces including those with a singular error Gram matrix.

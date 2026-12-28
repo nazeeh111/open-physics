@@ -1,0 +1,144 @@
+% Vector drawings made from the definitions in the text.
+\definecolor{ink}{HTML}{19333F}
+\definecolor{teal}{HTML}{006961}
+\definecolor{slate}{HTML}{465F6D}
+\definecolor{pale}{HTML}{DBEBE8}
+\definecolor{rust}{HTML}{984322}
+\tikzset{
+  drawing/.style={x=1pt,y=1pt,draw=ink,text=ink,
+    font=\sffamily\small,line join=round,line cap=round},
+  figtitle/.style={font=\sffamily\small\bfseries,inner sep=1pt},
+  legend/.style={font=\sffamily\footnotesize,text=slate,inner sep=1pt},
+  ruleline/.style={draw=slate!60,line width=.6pt},
+  active/.style={draw=teal,line width=1.6pt},
+  passive/.style={draw=slate!60,line width=.65pt},
+  dot/.style={circle,draw=teal,fill=teal,minimum size=7.5pt,inner sep=0pt},
+  hollow/.style={circle,draw=slate!75,fill=white,minimum size=5pt,inner sep=0pt},
+  ball/.style={circle,draw=ink,fill=white,minimum size=17pt,inner sep=0pt},
+  forward/.style={draw=ink,line width=.8pt,-{Stealth[length=4pt,width=4pt]}}
+}
+
+\newcommand{\fourfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[drawing]
+ \begin{scope}[shift={(39,11)}]
+  \node[figtitle] at (56,108) {A plane};
+  \path[fill=pale] (0,11) rectangle (112,79);
+  \draw[active] (0,11)--(112,11)--(112,79)--(0,79)--cycle;
+  \foreach \x/\y/\z in {0/11/0,112/11/a,0/79/b,112/79/{a+b}}{
+    \node[dot] at (\x,\y) {};
+    \ifnum\x=0
+      \node[anchor=east] at (\x-3,\y) {$\z$};
+    \else
+      \node[anchor=west] at (\x+3,\y) {$\z$};
+    \fi
+  }
+  \node[legend] at (56,-10) {Two independent differences};
+  \node at (56,-27) {$0+a+b+(a+b)=0$};
+ \end{scope}
+ \begin{scope}[shift={(245,11)}]
+  \node[figtitle] at (67,108) {The remaining case};
+  \foreach \i/\x/\y in {0/0/1,1/96/1,2/0/61,3/96/61,4/38/27,5/134/27,6/38/87,7/134/87}
+      \coordinate (u\i) at (\x,\y);
+  \foreach \i/\j in {1/3,2/3,4/5,4/6,5/7,6/7,1/5,2/6,3/7}
+      \draw[passive] (u\i)--(u\j);
+  \foreach \i in {1,2,4}\draw[active] (u0)--(u\i);
+  \foreach \i in {3,5,6,7}\node[hollow] at (u\i) {};
+  \foreach \i in {0,1,2,4}\node[dot] at (u\i) {};
+  \node[anchor=east] at (-3,1) {$0$};
+  \node[anchor=west] at (99,1) {$a$};
+  \node[anchor=east] at (-3,61) {$b$};
+  \node at (49,37) {$c$};
+  \node[legend] at (67,-10) {Three independent differences};
+  \node at (67,-27) {$0+a+b+c\ne0$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Filled points have positive probability. The left set
+fills a binary plane and is excluded by the earlier bound.
+On the right four of the eight labels in a three-dimensional
+affine space occur. Lines show addition of a basis vector.}
+\label{fig:four}
+\end{figure}}
+
+\newcommand{\rotationfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[drawing]
+ \node[figtitle] at (65,82) {Pair of positions};
+ \node[figtitle] at (183,82) {Relative signs};
+ \node[figtitle,anchor=west] at (265,82) {Combined action};
+ \foreach \y/\x/\z/\s/\result in {58/0/1/+/{Rotate the pair},32/2/3/-/{Leave fixed},6/4/5/-/{Leave fixed}}{
+    \ifnum\y=58
+       \draw[active] (40,\y)--(90,\y);
+       \node[ball,fill=pale] at (90,\y) {$\z$};
+    \else
+       \draw[ruleline,dashed] (40,\y)--(90,\y);
+       \node[ball,draw=slate!70,text=slate] at (90,\y) {$\z$};
+    \fi
+    \node[ball,fill=pale] at (40,\y) {$\x$};
+    \node at (183,\y) {$+1,\ \s 1$};
+    \node[anchor=west,inner sep=1pt] at (265,\y) {\result};
+ }
+ \node[legend] at (195,-17) {Shaded circles mark the four initial amplitudes.};
+\end{tikzpicture}
+\caption{Two actions with displacement $1$ and masks $0,6$.
+On positions $0,1$ their effects add. On the other two rows
+they cancel. Positions $6,7$ are initially empty.}
+\label{fig:rotate}
+\end{figure}}
+
+\newcommand{\edgefigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[drawing]
+ \node[figtitle] at (105,94) {A proposed nonzero minor};
+ \node[figtitle,anchor=west] at (230,94) {Blocks its neighbors cover};
+ \coordinate (i) at (61,42);
+ \coordinate (j) at (143,42);
+ \coordinate (a) at (17,70);
+ \coordinate (b) at (29,9);
+ \coordinate (c) at (186,70);
+ \coordinate (d) at (186,9);
+ \draw[active] (i)--(j);
+ \draw[draw=ink,line width=.85pt] (a)--(i)--(b) (j)--(c);
+ \draw[ruleline] (d)--(c);
+ \foreach \v/\f in {a/5,b/11,c/3,d/8}
+       \node[ball] at (\v) {$\f$};
+ \node[ball,fill=pale] at (i) {$3$};
+ \node[ball,fill=pale] at (j) {$5$};
+ \node[above] at (61,50) {row $i$};
+ \node[above] at (143,50) {row $j$};
+ \node[anchor=west,inner sep=1pt] at (230,67) {$\{3,5,11\}$};
+ \node[anchor=west,inner sep=1pt] at (230,43) {At least four are needed.};
+ \node[anchor=west,inner sep=1pt,text=rust] at (230,19) {Delete the edge $ij$.};
+\end{tikzpicture}
+\caption{An example of the neighbor test. Circles represent
+rows and their numbers are block labels. If the thick edge were
+realized, the row marked $8$ would have to vanish. Neither
+endpoint has an edge to it. The other rows occupy at most
+three blocks.}\label{fig:edges}
+\end{figure}}
+
+\newcommand{\proofmap}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[drawing]
+  \node[figtitle,anchor=west] at (0,108) {Measurement supports};
+  \node[figtitle,anchor=west] at (214,108) {Cases for the amplitudes};
+  \node[anchor=west,inner sep=1pt] at (0,85) {$47\,577$ with no small check};
+  \draw[forward] (8,74)--(8,59);
+  \node[anchor=west,inner sep=1pt] at (0,46) {$81$ supports remain};
+  \draw[forward] (119,46)--(180,46)--(180,85)--(207,85);
+  \node[anchor=west,inner sep=1pt,text=teal] at (214,85) {$106$ cases};
+  \draw[ruleline] (222,75)--(222,9);
+  \foreach \y/\n/\key in {61/41/{Insufficient support},35/64/{Vanishing minors},9/1/{Spin bound}}{
+    \draw[forward] (222,\y)--(239,\y);
+    \node[anchor=east,inner sep=1pt] at (262,\y) {$\n$};
+    \node[anchor=west,inner sep=1pt] at (271,\y) {\key};
+  }
+\end{tikzpicture}
+\caption{The change of counting unit. A support may lead to
+several sets of relations on its four amplitudes. The last three
+counts sum to $106$.}\label{fig:map}
+\end{figure}}

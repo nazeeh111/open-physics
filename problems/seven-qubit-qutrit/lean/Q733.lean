@@ -77,3 +77,4 @@ import Q733.NullitySigns
 import Q733.NullityMinors
 import Q733.NullityProof
 import Q733.NullityFactors
+import Q733.OutcomeFour
