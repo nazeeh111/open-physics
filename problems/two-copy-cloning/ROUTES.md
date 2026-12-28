@@ -14,7 +14,7 @@ E+B^*(sI-M)^{-1}B\ \preceq\ sI.
 
 It must hold for every pair of finite private spaces and every choice of the four relevant mixed response unitaries. This is equivalent to the statement of the upper bound by a Schur complement. A strict violation at one set of gates would yield a strategy above the cubic score by taking a top eigenvector.
 
-The current [upper bound](paper/increments.pdf) leaves less than $0.0000745804$ above the strategy. It combines the [mass estimate](paper/rounding.pdf), the [signed slope estimate](paper/bellwords.pdf#page=11) and a change of accepted inputs. The remaining obstruction is the full operator inequality above. [The product-input result](paper/product.pdf) and the vanishing criteria there exclude some arrays but leave general coupled responses.
+The current [upper bound](paper/retained.pdf) leaves less than $0.000074512$ above the strategy. It uses the [mass estimate](paper/rounding.pdf), [changes of accepted inputs](paper/increments.pdf) and a comparison using thirteen projected squares. The remaining obstruction is the full operator inequality above. [The product-input result](paper/product.pdf) and the vanishing criteria there exclude some arrays but leave general coupled responses.
 
 ## An exact obstruction
 
@@ -451,7 +451,7 @@ The gap for this earlier signed comparison was
 $$
 0.00007458209985164681 < U-\tau/16 < 0.00007458209985164682,
 $$
-with $U$ from the [signed comparison](checks/interval-signed.json). The [current interval](checks/interval-increments.json) has gap strictly between $0.00007458039040625929$ and $0.00007458039040625930$. Proving the first matrix inequality in this file for all decoders would give $\omega_2=\tau/16$. A strategy exceeding the cubic value would instead require another upper comparison or a sequence reaching a proved bound.
+with $U$ from the [signed comparison](checks/interval-signed.json). The [current interval](checks/interval-retained.json) has gap strictly between $0.00007451197395426211$ and $0.00007451197395426212$. Proving the first matrix inequality in this file for all decoders would give $\omega_2=\tau/16$. A strategy exceeding the cubic value would instead require another upper comparison or a sequence reaching a proved bound.
 
 ## Testing two commutator conditions on spectral data
 
@@ -557,3 +557,9 @@ $$
 The sign split acts on one player's free input. For the endpoint contraction on the other player, the proof keeps the inserted bit as a separate index until after taking the squared norm. This uses actual orthogonality of the insertion ranges.
 
 Even identity responses can have positive error. In the successful 01 component take the two unused qubits in $|00\rangle$. The 10 responses predict equal bits with certainty while the two referee parities are equiprobable. This gives conditional error $1/2$. Under the commuting-bit assumption the [smaller ceiling](paper/parity.pdf#page=8) confines any improving top state to a narrow interval of errors. It does not rule out that interval.
+
+## Retaining part of a projected square
+
+The [four-corner calculation](paper/retained.pdf#page=8) first collects signed terms belonging to the same moment. Estimating the constant term and slope separately loses this cancellation. At a trial value different from the true supremum the one-sided equations need not vanish. The proof uses them as equalities only at the supremum. Convexity then allows two evaluations for each of the two extreme endpoint masses.
+
+The [second expansion](certificate/retained/replay.py) keeps both projections in the eight auxiliary squares. The main verifier contracts each pair of projections first. They agree on the complete signed lists. Varying one endpoint by a continuum of possible tangent weights can tune this comparison but cannot by itself justify convergence to the cubic score. The interval between the proofs remains positive.
