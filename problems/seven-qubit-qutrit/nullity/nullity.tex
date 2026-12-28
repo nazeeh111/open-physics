@@ -1,7 +1,20 @@
 \documentclass[11pt,reqno]{amsart}
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amssymb}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.62in,centering,headsep=18pt]{geometry}
+% All five drawings use native PDF paths. No EPS conversion is needed.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\linespread{1.04}
+\setlength{\textfloatsep}{15pt plus 2pt minus 3pt}
+\setlength{\intextsep}{15pt plus 2pt minus 3pt}
+\setlength{\floatsep}{15pt plus 2pt minus 3pt}
+\renewcommand{\topfraction}{.83}
+\renewcommand{\bottomfraction}{.63}
+\renewcommand{\textfraction}{.14}
+\setcounter{topnumber}{2}
 \usepackage[expansion=false]{microtype}
 \usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
  pdftitle={Five Pauli checks on one word of a seven-qubit code}]{hyperref}
@@ -32,6 +45,7 @@
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\sg}[1]{(-1)^{#1}}
 \newcommand{\eps}{\varepsilon}
+\input{figures}
 \raggedbottom
 \title[Five Pauli checks on one word]{Five Pauli checks on one word\\
 of a seven-qubit code}
@@ -41,51 +55,54 @@ of a seven-qubit code}
 quantum weight enumerators, alternating tensors}
 \begin{document}
 \begin{abstract}
-Suppose a complex subspace of seven qubits has dimension at least
-three and corrects an arbitrary error on one qubit without assistance.
-We show that no nonzero vector in this subspace can be a simultaneous
-eigenvector of five independent Pauli operators, even after a
-product of local unitaries. Equivalently, every codeword has
-stabilizer nullity at least three in every local basis.
-The result extends a bound for pure codes to arbitrary low-weight
-error expectations. To control these expectations we represent
-the squared Pauli coefficients of a two-qubit state as a mixture
-of perfect matchings. This leaves three graph states from which
-to generate the possible check spaces. We test the two remaining
-logical directions by equations in their minors, keeping the first
-word variable. We give an exact finite verification with a separate
-integer certificate checker. Existence of a code protecting a qutrit
-in seven qubits remains open.
+Can a single encoded state give a certain answer to five independent
+Pauli measurements? We prove that it cannot if the code protects a
+qutrit against an arbitrary error on one of seven qubits. In fact,
+every nonzero word of any such complex code of dimension at least
+three has stabilizer nullity at least three, even after independent
+unitary changes of basis on the seven qubits. This extends the
+pure-code bound to arbitrary error expectations. We represent the
+squared Pauli coefficients of a two-qubit state by probabilities on
+perfect matchings of six points. This reduces the choice of an
+auxiliary basis to three graph types. We then test whether two
+unrestricted companion vectors can complete the first word to a
+code. The finite calculation uses integer certificates with a
+separate checker. The existence of a seven-qubit code protecting a
+qutrit remains open.
 \end{abstract}
 \maketitle
 
-\section{What one encoded input can satisfy}\label{sec:start}
-A Pauli check asks a yes-or-no question of a quantum state.
-If the state is an eigenvector, its answer is certain.
-How many independent answers of this kind can be certain on
-one input of a code protecting a three-level system?
+\section{How many measurement results can be certain?}\label{sec:start}
+A Pauli check measures a product of one-qubit observables and
+returns a sign. For example, $Z_1 Z_2$ returns $+1$ when two
+measured bits agree and $-1$ when they differ. Their agreement can
+be certain even if neither bit is predictable. We ask how many
+independent checks can have certain answers on \emph{one} encoded
+state of a code that protects a three-level system.
 
-Let $\cH=(\C^2)^{\otimes7}$, and write $\cP_j$ for the strings
-in $\{I,X,Y,Z\}^{\otimes7}$ of weight $j$. Weight counts the
-nonidentity factors. For the orthogonal projection $P$ onto a
-code $\cC\subset\cH$, the Knill--Laflamme conditions~\cite{kl}
-at distance at least three are
+Let $\cH=(\C^2)^{\otimes 7}$ and let $\cP_j$ be the strings of
+weight $j$ in $\{I,X,Y,Z\}^{\otimes7}$. Weight counts nonidentity
+factors. A code $\cC\subset\cH$ with orthogonal projector $P$
+corrects an arbitrary error on one unknown qubit without assistance
+if and only if it satisfies the Knill--Laflamme equations~\cite{kl}
 \begin{equation}\label{eq:kl}
  PEP=\mu_E P,\qquad
  \mu_E=\tr(PE)/\dim\cC,\qquad E\in\cP_1\cup\cP_2 .
 \end{equation}
-The 21 single-site and 189 two-site tests include, up to phase,
-all nontrivial products of two single-site errors. We call the
-code \emph{pure} if all 210 means vanish.
+There are $7\cdot3=21$ single-site tests and
+$\binom72 3^2=189$ two-site tests. Together with the identity
+they span the products of any two single-site errors.
+Every input has the same mean $\mu_E$ for each test.
 
-Independence of Paulis means binary independence of their labels
-modulo phase. A stabilizer subspace is a simultaneous eigenspace
-of independent commuting Paulis with specified signs. Five checks
-on seven qubits leave a space of dimension $2^{7-5}=4$.
-The stabilizer nullity of a nonzero vector is seven minus the
-number of independent Pauli checks on which it has definite
-values~\cite{Nullity}. Such checks automatically commute, since
-anticommuting operators cannot share an eigenvector.
+Two checks with certain answers on the same state commute,
+since anticommuting operators cannot share a nonzero eigenvector
+with nonzero eigenvalues.
+A list is independent if no nonempty product is a scalar.
+Each new independent commuting check halves the dimension of the
+joint eigenspace with prescribed signs. Such a space is called a
+\emph{stabilizer subspace}. The stabilizer nullity of a state on
+seven qubits is seven minus the maximum number of independent
+checks with certain answers on it~\cite{Nullity}.
 
 \begin{theorem}\label{thm:main}
 If $\dim\cC\ge3$ and \eqref{eq:kl} holds, then for every
@@ -94,15 +111,37 @@ unitaries $U_1,\ldots,U_7$,
 \[
        \cC\cap (U_1\otimes\cdots\otimes U_7)\cK=\{0\}.
 \]
-Thus every nonzero encoded vector has stabilizer nullity at
-least three after any such basis change.
 \end{theorem}
 
-The hypothesis on checks, in a proof by contradiction, concerns
-just one vector. Its two orthogonal companions have arbitrary
-complex amplitudes on all 128 coordinates. In particular the
-proof does not require the code to be codeword-stabilized
-or the single-error images to be independent.
+In words, \emph{at most four independent checks can be certain
+on a single word}. Equivalently, every nonzero word has stabilizer
+nullity at least three, even after local changes of basis. The
+other words need not give definite answers to these checks.
+The proof allows degenerate codes and arbitrary complex coefficients.
+
+\wordfigure
+
+\subsection{Why the question is about three vectors}
+For a qutrit encoding write $V=(x,y,z)$, a $128\times3$ matrix
+with $V^*V=I_3$. The star denotes conjugate transpose. Suppose
+five independent checks give definite signs on $x$. They leave
+$2^{7-5}=4$ coordinates in a joint eigenbasis, as in
+Figure~\ref{fig:words}. The problem is to fit two more vectors
+around $x$. For each tested error we need
+\begin{equation}\label{eq:three}
+ \underbrace{\begin{pmatrix}
+ x^*Ex & x^*Ey & x^*Ez\\
+ y^*Ex & y^*Ey & y^*Ez\\
+ z^*Ex & z^*Ey & z^*Ez
+ \end{pmatrix}}_{V^*EV}
+ =
+ \begin{pmatrix}\mu_E&0&0\\0&\mu_E&0\\0&0&\mu_E\end{pmatrix}.
+\end{equation}
+The first row forces $y,z$ to be orthogonal to each $Ex$.
+The bottom right block forces them to reproduce the same mean
+on every normalized superposition. The code is called \emph{pure} when all
+210 means vanish. Our task is to keep the unknown means in
+these equations.
 
 \begin{corollary}\label{cor:measurement}
 Measure any nonzero word in the joint eigenbasis of seven
@@ -118,6 +157,11 @@ The corresponding products of checks are certain on the word,
 contrary to Theorem~\ref{thm:main}.
 \end{proof}
 
+Write $+$ as 0 and $-$ as 1. If exactly four strings can occur,
+their bitwise sum modulo two cannot be zero. Otherwise adding
+one of the strings to all four would give $0,u,v,u+v$, spanning
+only two independent directions.
+
 The basis in this corollary can be entangled. In a product basis
 the earlier lower bounds are eleven outcomes in general~\cite{support}
 and nineteen under purity~\cite{sparse}. The latter paper proves
@@ -126,9 +170,26 @@ case, in which at least one low-weight mean is nonzero. The
 distinction matters even on a single input, because the two
 companion directions must reproduce each of its low-weight means.
 
-\subsection{Scope and inputs}
+\subsection{Guide to the proof}
+Sections~\ref{sec:extension} and~\ref{sec:fibres} turn the
+five-check assumption into a short list of coordinate systems.
+Sections~\ref{sec:support} and~\ref{sec:branches} use the first
+row of~\eqref{eq:three} to remove coordinates and then compare
+the signs of the means. In Sections~\ref{sec:minors}
+and~\ref{sec:coordinates} we use the remaining block of the
+matrix. Two independent columns must have a nonzero
+two-by-two minor. Linear equations for products of those
+minors exclude most of the remaining possibilities.
+
+For a short example of the logic, the reader can go directly
+from the sign equation~\eqref{eq:sign} to Section~\ref{sec:sectors}.
+There the last four cases are settled by comparing probabilities
+conditional on one binary measurement. Section~\ref{sec:verify}
+accounts for all cases and explains the checks.
+
+\subsection{Scope and earlier results}
 The existence question is the $((7,3,3))_2$ problem~\cite{zoo,commons}.
-The codeword-stabilized family has been excluded~\cite{cws}.
+The codeword-stabilized family was excluded~\cite{cws}.
 Variational searches are reported in~\cite{var}. Common checks
 on the entire code were considered in~\cite{qian,zc,necessary}.
 The present argument builds on the following results. The
@@ -164,5 +225,6 @@ on $\dim\cC=3$ and we assume at least one $\mu_E\ne0$.
 \input{coordinates}
 \input{sectors}
 \input{verification}
+\clearpage
 \input{references}
 \end{document}

@@ -20,7 +20,11 @@
 
 [Measurement support and stabilizer nullity of seven-qubit codewords](sparse/sparse.pdf) · [LaTeX](sparse/sparse.tex) · [Source and verification programs](sparse/arxiv/sparse.tar.gz) · [Plain-language guide](sparse/README.md)
 
-[Five Pauli checks on one word of a seven-qubit code](nullity/nullity.pdf) · [LaTeX](nullity/nullity.tex) · [Source and verification programs](nullity/arxiv/nullity.tar.gz) · [Plain-language guide](nullity/README.md)
+[Five Pauli checks on one word of a seven-qubit code](nullity/nullity.pdf) · [LaTeX](nullity/nullity.tex) · [Source and verification programs](nullity/arxiv/nullity.tar.gz) · [Plain-language guide](nullity/README.md) · [Illustrated overview for offline reading](nullity/illustrated.html)
+
+## A quick way into the results
+
+Start with the [illustrated reading guide](nullity/README.md#a-short-route-through-the-paper) for a restriction that applies to **each** encoded state. The question is whether three states can meet all 210 error tests at once. [Page 2](nullity/nullity.pdf#page=2) shows those tests as a single three-by-three matrix. [Page 24](nullity/nullity.pdf#page=24) explains the remaining gap.
 
 ## The problem
 

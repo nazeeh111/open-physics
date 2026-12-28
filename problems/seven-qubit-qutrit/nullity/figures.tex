@@ -1,0 +1,183 @@
+% Original diagrams. Dimensions in the TikZ pictures are in TeX points.
+% Labels, line weights and position carry the information in monochrome.
+\definecolor{figink}{HTML}{1B303B}
+\definecolor{figteal}{HTML}{00665F}
+\definecolor{figslate}{HTML}{485F6A}
+\definecolor{figlight}{HTML}{DCEAE9}
+\definecolor{figgray}{HTML}{EDF0F1}
+\tikzset{
+  paper/.style={x=1pt,y=1pt,draw=figink,text=figink,
+                font=\sffamily\small,line join=round,line cap=round},
+  tinylabel/.style={font=\sffamily\footnotesize,text=figslate,inner sep=1pt},
+  headlabel/.style={font=\sffamily\bfseries\small,inner sep=1pt},
+  pointlabel/.style={circle,draw=figink,line width=.75pt,fill=white,
+                inner sep=0pt,minimum size=15pt,font=\sffamily\footnotesize},
+  edgeid/.style={fill=white,text=figteal,inner sep=1.1pt,
+                 font=\sffamily\bfseries\footnotesize},
+  edge/.style={draw=figink,line width=.85pt},
+  focus/.style={draw=figteal,line width=1.65pt},
+  guide/.style={draw=figslate!65,line width=.52pt},
+  flow/.style={draw=figslate,line width=.68pt,-{Stealth[length=4pt,width=4pt]}}
+}
+
+\newcommand{\wordfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper]
+  \node[headlabel,anchor=west] at (0,98) {Three logical directions};
+  \node[tinylabel,anchor=east] at (414,98) {32 joint eigenspaces of dimension 4};
+  \foreach \labeltext/\yy in {Reference/70,Companion/44,Companion/18}{
+    \node[anchor=west,inner sep=0pt] at (1,\yy) {\labeltext};
+  }
+  \node at (70,70) {$x$};
+  \node at (70,44) {$y$};
+  \node at (70,18) {$z$};
+  \foreach \yy in {18,44}{
+    \foreach \i in {0,...,31}{
+      \draw[draw=figslate!75,fill=figlight,line width=.5pt]
+            (88+10.2*\i,\yy-7) rectangle ++(8,14);
+    }
+  }
+  \draw[fill=figteal,draw=figteal] (88,63) rectangle ++(8,14);
+  \draw[guide] (102,63)--(102,77) (102,70)--(172,70)
+                   (342,70)--(412.2,70) (412.2,63)--(412.2,77);
+  \node[tinylabel] at (257,70) {zero in the other 31 eigenspaces};
+\end{tikzpicture}
+\caption{The assumption tested in the proof. A definite pattern of
+five signs confines $x$ to one block of four coordinates. All blocks
+are initially available to $y$ and $z$. Shading indicates permission
+to have a nonzero component.}\label{fig:words}
+\end{figure}}
+
+\newcommand{\matchingfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper]
+  \foreach \xx/\panel/\heading in {100/left/One star,312/right/One perfect matching}{
+    \begin{scope}[shift={(\xx,0)}]
+      \node[headlabel] at (0,76) {\heading};
+      \foreach \name/\angle in {A/150,B/90,C/30,D/-30,E/-90,F/-150}{
+        \coordinate (\panel\name) at ({54*cos(\angle)},{54*sin(\angle)});
+      }
+      \foreach \i/\j in {A/B,A/C,A/D,A/E,A/F,B/C,B/D,B/E,B/F,C/D,C/E,C/F,D/E,D/F,E/F}{
+        \draw[draw=figslate!26,line width=.45pt] (\panel\i)--(\panel\j);
+      }
+    \end{scope}
+  }
+  \foreach \j/\v/\pos in {B/1/.53,C/15/.56,D/13/.65,E/4/.6,F/7/.52}{
+    \draw[focus] (leftA)--(left\j) node[edgeid,pos=\pos] {\v};
+  }
+  \foreach \i/\j/\v in {A/B/1,C/D/2,E/F/3}{
+    \draw[focus] (right\i)--(right\j) node[edgeid,midway] {\v};
+  }
+  \foreach \panel in {left,right}{
+    \foreach \v in {A,B,C,D,E,F}{\node[pointlabel] at (\panel\v) {\v};}
+  }
+  \node[tinylabel] at (100,-79) {five pairwise anticommuting labels};
+  \node[tinylabel] at (312,-79) {three mutually commuting labels};
+\end{tikzpicture}
+\caption{The two-qubit labels as the edges of a six-vertex graph.
+A thick edge carries its Pauli label. The stars A to F are listed
+in row order in the proof of Lemma~\ref{lem:matching}. On the
+right, labels $1,2,3$ pair up all six vertices. Only two of the
+three labels are independent.}\label{fig:matching}
+\end{figure}}
+
+\newcommand{\rootfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper]
+  \begin{scope}[shift={(68,0)}]
+    \foreach \v/\angle in {0/90,6/30,1/-30,4/-90,2/-150,5/150}{
+      \coordinate (a\v) at ({50*cos(\angle)},{50*sin(\angle)});
+    }
+    \coordinate (a3) at (0,0);
+    \foreach \i/\j in {0/3,1/3,2/3,1/4,2/4,0/5,2/5,0/6,1/6}{
+      \draw[edge] (a\i)--(a\j);
+    }
+  \end{scope}
+  \begin{scope}[shift={(212,0)}]
+    \foreach \v/\xx/\yy in {0/-53/0,1/53/0,2/22/40,3/22/-40,4/-22/-40,5/-22/40,6/0/0}{
+      \coordinate (b\v) at (\xx,\yy);
+    }
+    \foreach \i/\j in {1/2,1/3,0/4,3/4,0/5,2/5,0/6,1/6}{
+      \draw[edge] (b\i)--(b\j);
+    }
+  \end{scope}
+  \begin{scope}[shift={(356,0)}]
+    \foreach \v [count=\i from 0] in {0,5,2,3,4,1,6}{
+      \coordinate (c\v) at ({50*cos(90-360*\i/7)},{50*sin(90-360*\i/7)});
+    }
+    \foreach \i/\j in {2/3,1/4,3/4,0/5,2/5,0/6,1/6}{
+      \draw[edge] (c\i)--(c\j);
+    }
+  \end{scope}
+  \foreach \prefix/\xx/\code/\counttext in
+           {a/68/103864/{15\,960},b/212/104020/{110\,880},c/356/104096/{378\,720}}{
+    \foreach \v in {0,...,6}{\node[pointlabel] at (\prefix\v) {\v};}
+    \node[headlabel,text=figteal] at (\xx,-76) {Graph \code};
+    \node[tinylabel] at (\xx,-92) {$\counttext$ labelled graphs};
+  }
+\end{tikzpicture}
+\caption{Representatives of the three graph orbits from
+Proposition~\ref{prop:roots}. Here the numbered vertices are the
+seven physical qubits. Each graph supplies a choice of basis,
+without prescribing the three logical vectors.}\label{fig:roots}
+\end{figure}}
+
+\newcommand{\reversalfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper]
+  \node[tinylabel,anchor=west] at (0,64) {In one sector of $A$};
+  \node[tinylabel] at (219,64) {Conditional probabilities};
+  \node[tinylabel] at (377,64) {Mean of $B$};
+  \foreach \yy/\nleft/\nright/\answer/\name in
+     {40/3/1/+/{Reference},12/1/3/-/{Orthogonal line}}{
+    \node[anchor=west,inner sep=0pt] at (1,\yy) {\name};
+    \path[fill=figteal] (113,\yy-10) rectangle ++(53*\nleft,20);
+    \path[fill=figgray] (113+53*\nleft,\yy-10) rectangle (325,\yy+10);
+    \draw[draw=figslate,line width=.6pt] (113,\yy-10) rectangle (325,\yy+10);
+    \node[text=white,font=\footnotesize] at (113+26.5*\nleft,\yy) {$+\,:\,\nleft/4$};
+    \node[font=\footnotesize] at (325-26.5*\nright,\yy) {$-\,:\,\nright/4$};
+    \node at (377,\yy) {$\answer 1/2$};
+  }
+\end{tikzpicture}
+\caption{A conditional reversal. The signs mark the $B=+1$
+and $B=-1$ outcomes. Swapping their probabilities negates
+the mean. The fractions illustrate the rule and are not
+assumed values for a code.}\label{fig:reversal}
+\end{figure}}
+
+\newcommand{\casefigure}{%
+\begin{figure}[htbp]
+\centering
+\vspace*{10pt}
+\begin{tikzpicture}[paper]
+  \node[headlabel,anchor=west] at (0,144) {129 groups};
+  \draw[guide] (7,132)--(7,79);
+  \draw[flow] (7,115)--(33,115);
+  \draw[flow] (7,79)--(33,79);
+  \node[headlabel,anchor=west] at (40,115) {66 tested as a whole};
+  \node[tinylabel,anchor=west] at (40,100) {63 basic and 3 refined};
+  \node[headlabel,anchor=west] at (40,79) {63 split by missing outcomes};
+  \draw[guide] (47,66)--(47,21);
+  \draw[flow] (47,53)--(67,53);
+  \draw[flow] (47,21)--(67,21);
+  \node[anchor=west,inner sep=1pt] at (73,53) {12 leave no branch};
+  \node[anchor=west,inner sep=1pt] at (73,21) {51 leave 97 branches};
+  \draw[flow] (180,21)--(206,21)--(206,144)--(226,144);
+  \node[headlabel,anchor=west,text=figteal] at (233,144) {97 branches};
+  \foreach \ypos/\numb/\what in {117/39/{incompatible phases},97/7/{ray intersections},
+    77/32/{minor equations},57/13/{product coordinates},37/2/{untouched qubit},17/4/{sector arguments}}{
+    \node[headlabel,anchor=east] at (251,\ypos) {\numb};
+    \node[inner sep=1pt,anchor=west] at (265,\ypos) {\what};
+  }
+  \draw[guide] (258,8)--(258,126);
+\end{tikzpicture}
+\caption{How the cases close. The unit of counting changes at
+the arrow on the right. A group fixes a check space and a
+reference type. A branch also fixes the set of required
+commuting planes. The alternatives need only cover the
+possibilities.}\label{fig:cases}
+\end{figure}}
