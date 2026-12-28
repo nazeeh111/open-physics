@@ -1523,3 +1523,23 @@ example : 684/10^10 < Cloning.Increments.point/4 - Cloning.Retained.threshold :=
 #print axioms Cloning.Retained.startingBand
 #print axioms Cloning.Retained.strict
 #print axioms Cloning.Retained.assembled
+
+/-- Apply the signed comparison on a finite family of terms. -/
+example {I : Type*} [Fintype I] (c m w : I → ℝ) (h : ∀ i, |m i| ≤ w i) :
+    (∑ i, c i*m i) ≤ ∑ i, |c i| * w i :=
+  Cloning.Short.absPair c m w h
+
+/-- The new bound is strictly smaller, assuming the hypotheses for each proof. -/
+example : 38/10^10 < Cloning.Retained.threshold - Cloning.Short.bound :=
+  Cloning.Short.constants.2.2.2
+
+#print axioms Cloning.Short.subtract
+#print axioms Cloning.Short.remove
+#print axioms Cloning.Short.absPair
+#print axioms Cloning.Short.cheaper
+#print axioms Cloning.Short.constants
+#print axioms Cloning.Short.exactSigns
+#print axioms Cloning.Short.masses
+#print axioms Cloning.Short.both
+#print axioms Cloning.Short.row
+#print axioms Cloning.Short.assembled

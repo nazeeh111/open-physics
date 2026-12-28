@@ -8,12 +8,32 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 867 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 877 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+## Combining signed words of length at most four
+
+[Short.lean](Cloning/Short.lean) contains ten results for the
+[revised upper bound](../paper/retained.pdf#page=8). The earlier
+calculation treats the two sides of the comparison separately. A
+moment on both sides can cost less if its coefficients are combined
+before taking absolute values.
+
+* `subtract`, `remove` and `cheaper` justify moving a signed
+  term across the inequality, removing the corresponding absolute
+  charges, and bounding the joint charge.
+* `exactSigns` checks the four strict margins from the
+  [two tables](../checks/interval-short.json) by rational arithmetic.
+  `masses` and `both` give the statements at every admissible mass.
+* `assembled` proves the strict bound $0.57488966429732551$ under
+  explicit hypotheses on the moments, the comparison and its finite
+  coefficient lists. The [word calculations](../certificate/short/README.md)
+  and the reduction from quantum channels to this comparison are
+  separate parts of the written proof.
 
 ## Retaining thirteen projected squares
 
 [Retained.lean](Cloning/Retained.lean) has 17 results for the
-[projected square bound](../paper/retained.pdf). The exact
+[first projected square bound](https://github.com/nazeeh111/open-physics/blob/d6a348ca52d4a7cf5135ff762283cde61cc91176/problems/two-copy-cloning/paper/retained.pdf). The exact
 [integer output](../checks/interval-retained.json) contains both
 trial levels and both groups of seven coefficients. All entries are
 converted to the common denominator used by `denominator`.
