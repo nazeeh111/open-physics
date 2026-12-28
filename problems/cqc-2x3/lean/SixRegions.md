@@ -44,7 +44,7 @@ The calculation uses two tables in the same order. One selects the matrices and 
 
 1. The [matrix generator](certificates/split_word.py) separates the lower- and higher-order matrices. For example, row 72 has orders [five](certificates/CQC/BlocksB01At0073Low.lean) and [nine](certificates/CQC/BlocksB01At0073High.lean). The [combination](certificates/CQC/BlocksB01At0073.lean) takes both proofs and checks the remaining hypotheses. The [address proof](certificates/CQC/AddressB01At0073.lean) identifies the packed input.
 2. The [disk generator](certificates/ordered_disks.py) recovers the literal subdivisions from the archives. Lean parses and checks the original data in both directions. The two calculations meet at [72](certificates/CQC/TwinB01_0073.lean), [1297](certificates/CQC/TwinU01_0026.lean) and [1298](certificates/CQC/TwinU01_0027.lean).
-3. The [four-row proof](certificates/CQC/FourRows.lean) combines 72 with the [three earlier entries](certificates/CQC/ThreeRows.lean). The [six-row proof](certificates/CQC/SixRows.lean) adds the two adjoining rows. The theorem `outside_six` says that the complete test is equivalent to success on the **other 1,747 addresses**. The [unrestricted theorem](certificates/CQC/GlobalRelease.lean) still needs that proof.
+3. The [four-row proof](certificates/CQC/FourRows.lean) combines 72 with the [three earlier entries](certificates/CQC/ThreeRows.lean). The [six-row proof](certificates/CQC/SixRows.lean) adds the two adjoining rows. The later [seven-row proof](SevenRegions.md) includes one more rectangle with a large qubit mean. The [unrestricted theorem](certificates/CQC/GlobalRelease.lean) still requires checks at the other 1,746 addresses.
 
 ## Reproducing the results
 
