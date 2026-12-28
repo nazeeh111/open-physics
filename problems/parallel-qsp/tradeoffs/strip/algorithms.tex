@@ -1,0 +1,147 @@
+\section{Exact certificates without a peak search}\label{sec:practice}
+
+The closed strip admits a particularly short certificate. For
+roots $z_i=a_i+\ii b_i$ set
+\[
+ L_i=(1+a_i)^2+b_i^2,\qquad R_i=(1-a_i)^2+b_i^2,\qquad
+                       \pi_i=R_i/L_i .
+\]
+The test $2a_i^2\le1$ suffices. For every set $J$ of indices
+the squared norm of its monic product is
+\[
+                B(J)=\max\left(\prod_{i\in J} L_i,
+                                        \prod_{i\in J}R_i\right).
+\]
+Thus indices certify the factor identity, and for a partition
+$J_1,\ldots,J_k$ the exact squared cost is
+\begin{equation}\label{eq:numerical}
+                  K^2=\frac{\prod_j B(J_j)}{B(\{1,\ldots,n\})}.
+\end{equation}
+All terms are rational on rational coordinates. No critical
+points need to be isolated, even for high degrees.
+
+\paragraph{\emph{Comparing candidates.}}
+Use the $\pi_i$ to sort weights, reflecting by reciprocals if
+$\prod_i\pi_i<1$. Run the following rules on consecutive blocks
+of size $k$.
+\begin{itemize}
+\item Always read the slot indices in forward order.
+\item Use the two directions from Theorem~\ref{thm:scalar}.
+For even $q$, reverse after half the blocks. For odd $q$,
+read the middle block forward and the others backward.
+\item In each block give the largest remaining weight to
+the lightest slot, the next largest to the next lightest,
+and so on, comparing loads at the start of the block.
+\end{itemize}
+The positive affine transformation used to make the total
+weight zero preserves the initial order. It also preserves load
+order after each full block, since all slots have the same
+current size. Compare products of the $\pi_i$ to implement all
+these tests without evaluating logs. In particular we can try
+both rules in the odd, odd case without testing the width of
+the transformed middle block. The cheaper candidate has the
+sharp worst-case guarantee. The number of comparisons and
+rational products is $O(n\log n)$ for these rules, with bit
+lengths growing with the input. The reported comparisons also
+include consecutive groups of $q$ sorted roots as a baseline.
+
+At $q=2$ matching the largest with the smallest, then the next
+largest with the next smallest, gives a minimum on each input.
+Indeed pair the largest $a$ with $b$ and the smallest $d$
+with $c$. Replacing sums $a+b,c+d$ with $a+d,b+c$ preserves
+their total and moves both inside the old range, which cannot
+increase the sum of the positive parts. Now use induction.
+For general roots without the strip condition the related
+quadratic problem admits weighted bipartite matching
+\cite[Section~3.1]{Tradeoffs}.
+
+\paragraph{\emph{Local improvement and exact search.}}
+In a slot let $u$ be the product of its $\pi_i$. A swap between
+slots with products $u>1>v$ sends the products to $u/t,vt$,
+where $t$ is a ratio of the two exchanged prices.
+For a strict improvement one must have $1<t<u/v$, by the
+two-sum argument above or direct substitution. Two slots on
+the same side of one already attain their lower bound
+$\max(1,uv)$ for the product of their two positive-part
+multipliers. The program can use the best improving swap for
+a specified number of steps.
+
+For a small input, fix the first remaining index $i$. Try every
+set of $q-1$ partners for $i$, multiply the squared norm by
+the optimum on the complement and take the minimum. The empty
+problem has value one. Each unordered partition of the labels
+appears once, since the group containing $i$ is unique.
+Store the results on subsets to avoid repeating work. The
+reader uses the last remaining label and the two endpoint
+products of \eqref{eq:numerical} instead of the ratio calculation.
+It proves optimality by recomputing the minimum, or immediately
+when the cost is one.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Squared costs for six inputs. The first two are extremal
+for their own strip widths. The four remaining lists have complex
+sites. Values are rounded for display.}
+\label{tab:examples}
+\begin{tabular}{@{}lrr rrrr@{}}
+\toprule
+List & $k$ & $q$ & Consecutive & Cyclic & Lightest & Best\\
+\midrule
+Two sites &4& 2& $129.75$ & $25.63$ & $25.63$ & $25.63$\\
+Two sites &5& 3& $3.99\cdot10^7$ & $708.80$ & $708.80$ & $708.80$\\
+Mixed &3& 3& $28.36$ & $13.29$ & $1.201$ & $1.083$\\
+Mixed &5& 2& $18741.52$ & $18.28$ & $1.621$ & $1.621$\\
+Mixed &16&16& $4.87\cdot 10^{77}$ & $8.37$ & $1$ & $1$\\
+Mixed &24&25& $8.92\cdot 10^{206}$ & $560409$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{\emph{Reproduction.}}
+The last column of Table~\ref{tab:examples} is optimal for every
+row, by exhaustive search for the first four and by attainment
+of one for the last two. On the nine-root example, trying up to four improving
+swaps from the least costly initial proposal gives $1.15309$ to five decimals. The exact minimum is
+$1.08269$ to five decimals. The full set includes 15 lists.
+The 10 searches on at most 15 labels account for 1,439,714
+partitions before reusing partial results. Repeated roots
+still have different labels.
+
+All inputs, outputs, figures and checks accompany the source.
+Run the following in the extracted archive.
+\begin{center}
+\texttt{python3 -BSO anc/software/strip\_study.py}
+\end{center}
+The script verifies the table using rational products. It also
+checks that the reader rejects changes to an index, an input,
+a cost, the claimed count or the choice of allocation, and
+rejects a site outside the strip. The implementation takes a
+list of roots and is limited to the strip theorem. It does not
+find roots from coefficients. The estimates with exceptions
+are existence results based on different constructions.
+
+\paragraph{\emph{A finite check on the proof.}}
+The auxiliary script \texttt{anc/software/scalar\_tests.py}
+checks 58,890 two-gap vertices, including the signs of all three
+pieces in the even case. On 11,070 sorted lists with entries in a
+five-point grid, it compares the constructive and optimal costs by
+a separate recursion. The script also samples the geometric
+inequality. These checks address finite specializations of the
+proof. They play no role in passing to arbitrary inputs.
+
+The file \texttt{anc/lean/Endpoint.lean} checks seven scalar
+inequalities in Lean. These include the even and odd partition
+estimates after clearing denominators, the squared endpoint gap,
+the effect of averaging two endpoint errors and the bound on the
+central quadratic remainder. The analytic estimates, rounding and
+certificate programs are separate.
+
+\section{Remaining questions}
+Widening the strip enough to allow many roots at every real
+position removes the separation that limits the number of
+competing maxima. The cost $Ck\log(2\widehat M)$ in
+Theorem~\ref{thm:weighted} can then be comparable with the
+whole bound. Controlling that term sharply when a positive
+fraction of the roots escape remains a problem. Even at fixed
+width it is unknown whether arbitrary positions can force a
+larger power than $h_k$.

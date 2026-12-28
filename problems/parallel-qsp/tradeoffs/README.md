@@ -8,6 +8,18 @@ The [companion study](../README.md) treats the direct problem, its complexity an
 
 For a shorter entry point, [Two quadratic amplitudes in parallel quantum signal processing](quadratic/two.pdf) determines the unrestricted maxima at degrees six and eight. In particular $W(2,2)=6.639239662064\ldots$. It also identifies the worst inputs when a small uniform change is allowed. The [worked example and checker](quadratic/README.md) and [standalone source bundle](quadratic/arxiv/two.tar.gz) are separate from the longer paper.
 
+## Which paper should I read?
+
+Start with the [seven-page illustrated guide](guide/guide.pdf). It follows the same polynomial through different assignments, explains the sharp order and reads the measurement budgets from a certificate. The [guide source](guide/arxiv/guide.tar.gz) includes data for all five figures.
+
+| Question | Result | Check it |
+| --- | --- | --- |
+| Are three distinct root locations enough to force the known lower power? | [Yes, even two suffice](rates/rates.pdf). For up to three locations the upper bound has the same power. The paper also bounds the large-width base for quadratic slots between 3.53 and 4.40. | [Three-site solver](rates/README.md) · [Source](rates/arxiv/rates.tar.gz) |
+| Can the maximum of every subproduct be found by checking two points? | [Yes, in a sharp vertical strip](strip/strip.pdf). There is an exact worst cost there and a sharp degree exponent when a few roots may leave. | [Endpoint solver](strip/README.md) · [Source](strip/arxiv/strip.tar.gz) |
+| How expensive is a change of degree using a limited set of roots? | [Changing the degree of a divisor](shifts/shifts.pdf) gives the leading loss from this operation under a packing bound. The quantity is a variation of a quotient, separate from the cost of the full product. | [Reallocation solver](shifts/README.md) · [Source](shifts/arxiv/shifts.tar.gz) |
+
+Each study has its own source archive. The [audit](AUDIT.md) lists which proofs are formal, which assertions use finite computation and which comparisons prove optimality.
+
 ### The main distinction
 
 The best split can be costly even if the target never exceeds one. The four-slot example on [page 2](paper/tradeoffs.pdf#page=2) gives a multiplier of about 73.7 at degree three and 4.19 at degree five, for the same response. The [short guide](START.md) explains the arithmetic and the difference between a multiplier, a shot budget and a statistical lower bound.
@@ -64,6 +76,8 @@ The paper also gives a self-contained construction using five harmonic moments. 
 - **Fixed $q$.** The [fractional allocation problem](paper/transport.tex) determines $\lim W(k,q)^{1/k}$. Quadratic factors admit exact matching. The Chebyshev input is strictly subextremal in this limit already at $q=2$. The [precision transition](paper/continuum.tex) interpolates between the Chebyshev base and the exact base.
 - **Fixed $k$.** The [several-site calculation](paper/peaks.tex) determines the power of $q$ by a finite optimization for tuned repeated roots. It gives an upper exponent $h_k$ with up to four background sites, or almost every set of proportions at each fixed site count. A single background site with endpoint defects attains $h_k$. The unrestricted leading power remains open even for two slots.
 - **Any split.** A [separate construction](paper/rigid.tex) forces a loss of at least $D^c$ for every split of one degree-$D$ polynomial into two nonconstant factors. In particular a cap of $D-1$ can already be costly, however many slots are available.
+
+With [at most three root locations](rates/few.tex) the unrestricted upper estimate can be replaced by $C^k(1+q)^{h_k}$. The locations can depend on the degree. With [at most $m$ exceptions to a strip](strip/penalty.tex) of half-width $1/\sqrt2$, put $r=\min(m,\lfloor k/2\rfloor)$. For $m\le Ak$ the restricted maximum is between $(2q)^{r(k-r)/k}$ and $C_A^k(1+q)^{r(k-r)/k}$. The strip calculation allows arbitrarily many locations. Both results include nonreal roots.
 
 ## Optimizing a particular input
 

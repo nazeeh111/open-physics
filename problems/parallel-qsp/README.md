@@ -42,6 +42,8 @@ Write $K_k(R)$ for this minimum and $\mathcal K_{D,k}$ for its supremum over inp
 
 Start with [a worked example](tradeoffs/START.md) or the [short paper on two quadratic slots](tradeoffs/quadratic/two.pdf). The latter proves $W(2,2)=6.639239662064\ldots$ over all complex root lists and gives the corresponding sharp law for small uniform errors. Its [code and certificates](tradeoffs/quadratic/README.md) compare every pairing at each proposed response.
 
+The [illustrated guide](tradeoffs/guide/guide.pdf) shows how the signals change with the split. For [three locations](tradeoffs/rates/README.md) the sharp power is $\lfloor k^2/4\rfloor/k$. For [roots in a vertical strip](tradeoffs/strip/README.md) of half-width $1/\sqrt2$ the exact worst case reduces to a real partition inequality. The [divisor study](tradeoffs/shifts/README.md) asks how much the shape must change if one alters the degree using a limited number of roots.
+
 The [companion on approximation and measurement](tradeoffs/README.md) makes the endpoint construction quantitative uniformly in the number of bins. It treats the loss from reoptimizing subsets, degree slack, precision, scoring all outcomes and statistical estimation. Its [factorizer and verifier](tradeoffs/software/README.md) include a matching solver for quadratic factors and separate proofs of optimality on higher-degree examples. The [Gaussian analysis](tradeoffs/paper/gausslaw.tex) classifies the cost at each fixed cap under near-best polynomial accuracy. For one walk model the [budget calculation](tradeoffs/software/gauss_budget.py) proves a minimum of 61,820 calls for the specified sufficient rule.
 
 ## What is proved

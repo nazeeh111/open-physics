@@ -12,6 +12,8 @@ The direct product can be expensive even after the best allocation of work. A di
 
 This guide is for choosing a design and reading its certificate. The [short proof](PROOF.md) answers the order question. The [paper](paper/tradeoffs.pdf) gives the sharper bounds and their proofs. The [software guide](software/README.md) gives commands for general inputs.
 
+For a visual reading path use [the seven-page guide](guide/guide.pdf). Page 1 shows how two different arrangements change the peaks. Page 2 gives the example below. Pages 5–7 connect filter design to a shot budget.
+
 ## A calculation you can check by hand
 
 Take $B=6^{1/5}$, $a=(B-1)/(B+1)$ and $P(x)=(1+x)^2(x-a)^{10}$. The response is $R(x)=P(x)^2/P(1)^2$. Its maximum on $[-1,1]$ is one. There are two copies of the root $-1$ and ten of $a$ to allocate among the amplitudes.
@@ -54,6 +56,15 @@ Here $C$ is independent of both parameters. The notation $\lfloor t\rfloor$ mean
 | Scoring all observed outcomes | The worst score bound has order $2^k$ in the paper's model at full capacity. |
 
 The [formal proof](bridge/README.md) covers the balanced order with explicit, weaker upper bounds. The [verification record](AUDIT.md) distinguishes formal proofs, paper arguments, numerical searches and exact finite certificates.
+
+## Does root geometry help?
+
+Yes. Two simple tests lead to different guarantees.
+
+* **Count distinct locations.** At most three distinct roots of the amplitude, counted once per location, give the sharp exponent $\lfloor k^2/4\rfloor/k$ at fixed $k$. The [solver](rates/README.md) can compare two ways of assigning them. For $x^{44}(1-x^2)^2$, restarting the allocation of the exceptional roots at the first slot reduces $K^2$ from about 244 million to 19.20. On another supplied example the reverse choice wins.
+* **Check horizontal position.** If every complex root has real part between $-1/\sqrt2$ and $1/\sqrt2$, every factor has a maximum at one of the two endpoints. The [strip solver](strip/README.md) then checks exact rational costs for rational root coordinates, even when every root is different. With eight slots, allowing one root outside this strip raises the sharp power of $q$ from zero to $7/8$. Four exceptions already give power two. [Figure 1](strip/strip.pdf#page=2) shows all the intermediate powers.
+
+For a different question about changing a factor's degree, the [seven-root calculation](shifts/README.md) compares adding one root with removing one and adding two. It controls the variation of the ratio between old and new magnitudes. This can matter in a rounding proof even if another assignment is much cheaper.
 
 ## Where does the signal go at degree eight?
 
