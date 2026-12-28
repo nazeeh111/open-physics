@@ -1,0 +1,814 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.32in,vmargin=1.125in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{203D54}
+\definecolor{Sea}{HTML}{006959}
+\definecolor{Brick}{HTML}{9C3D29}
+\definecolor{Mist}{HTML}{DFE9EC}
+\definecolor{LineGrey}{HTML}{586A73}
+\tikzset{figuretext/.style={font=\small\sffamily,text=Ink,inner sep=1.5pt},
+  thinrule/.style={draw=LineGrey,line width=0.55pt},
+  accent/.style={draw=Sea,line width=1.2pt}}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={One-sided Bell rechecks in two-copy quantum cloning}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\av}{\mathop{\rm Av}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\wc}{\omega_{\rm c}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\R}{\mathbb{R}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HS}{\mathrm{HS}}
+\title[One-sided Bell rechecks in two-copy cloning]{One-sided Bell rechecks\\in two-copy quantum cloning}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Cloning game, Bell projections, parallel repetition, stability}
+\begin{document}
+\begin{abstract}
+Consider the two-copy quantum cloning game. At either question
+that tests one output from each player, keep the component
+that passes both tests. Test that component again, now using
+the responses for the two questions that test a single player.
+We prove that the best score is the known cubic value
+$0.5748151562\ldots$ if an Alice pass in this recheck always
+implies a Bob pass. The converse implication is unnecessary.
+At equality both implications hold. We give a dimension-independent
+bound with a cube-root error when the implication is approximate.
+The proof separates two parts of each purification by the spectrum
+of an average of four unitaries and estimates their interaction
+in two ways.
+\end{abstract}
+\maketitle
+
+\section{A condition on successful answers}\label{sec:game}
+
+In the game of Colisson Palais, Escol\`a-Farr\`as and
+Speelman~\cite{CES}, a referee tests for a maximally entangled
+pair with one of two players. In two copies the referee holds
+qubits $R_1,R_2$ in an arbitrary state shared with Alice and Bob.
+The players have arbitrary finite systems. Independently of the
+state the referee draws two uniform independent bits $f_1,f_2$.
+Each player receives both bits, applies a local channel and
+returns two qubits without communicating. The referee tests
+$R_j$ with Alice's output $j$ if $f_j=0$ and Bob's if $f_j=1$.
+The test is the projection onto
+$(|00\rangle+|11\rangle)/\sqrt 2$. Both tests must pass.
+The players may process the two output positions jointly.
+
+We call $00,11$ the \emph{endpoint questions} and $01,10$
+the \emph{mixed questions}. Use a unitary realization of the
+channels. To obtain one, take local isometric dilations with
+a common output environment on each side, pad the spaces and
+extend the isometries to unitaries on a fixed embedding of
+the input. A purification register can be left untouched.
+Absorb Alice's response at $00$ and Bob's at $11$ into the
+state. In these coordinates call the two endpoint responses
+\emph{standard}. The hypotheses below refer to a chosen such
+realization.
+
+Let $P_f$ be the actual acceptance projection pulled back
+through the responses for $f$. For a unit input $\psi$, the
+unnormalized successful component is $x_f=P_f\psi$.
+At a mixed question $f$, let $H_f$ and $C_f$ be the tests on
+the same two wires using the standard responses of Alice and
+Bob respectively. The two projections commute. The recheck
+uses these projections on $x_f$. It is a way to analyze a
+strategy and adds no round to the game.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={figuretext},x=1cm,y=1cm]
+\node[anchor=east,text=LineGrey] at (-.22,1.43) {Alice passes};
+\node[anchor=east,text=LineGrey] at (-.22,.45) {Alice fails};
+\node[text=LineGrey] at (1.62,2.36) {Bob passes};
+\node[text=LineGrey] at (4.99,2.36) {Bob fails};
+\foreach \x/\y/\labeltext/\tone in
+ {1.62/1.43/{both pass}/Ink,4.99/1.43/{Alice alone}/Brick,
+  1.62/.45/{Bob alone}/Sea,4.99/.45/{both fail}/Ink}{
+ \node[draw=\tone,fill=\tone!5,text=\tone,minimum width=3.20cm,
+ minimum height=.87cm,line width=.58pt,rounded corners=1.6pt]
+ at (\x,\y) {\labeltext};
+}
+\draw[Brick,->,line width=.7pt] (6.65,1.43)--(7.3,1.43);
+\node[anchor=west,text=Brick] at (7.38,1.43) {count in $m_A$};
+\draw[Sea,->,line width=.7pt] (1.62,.01)--(1.62,-.42)--(2.1,-.42);
+\node[anchor=west,text=Sea] at (2.18,-.42) {count in $m_B$};
+\end{tikzpicture}
+\caption{Four outcomes of the standard tests on a successful
+mixed answer. The hypothesis $m_A=0$ excludes only the upper
+right outcome, for both mixed questions.}
+\label{fig:outcomes}
+\end{figure}
+
+We will allow any $x_f\in\ran P_f$, even if they did not
+arise from a common input. Define
+\begin{align*}
+ M_*&=\sum_f\|x_f\|^2>0, &
+ W&=\frac{\|\sum_f x_f\|^2}{4M_*},\\
+ m_A&=\frac{\sum_{f=01,10}\|H_f(I-C_f)x_f\|^2}{M_*},&
+ m_B&=\frac{\sum_{f=01,10}\|(I-H_f)C_fx_f\|^2}{M_*}.
+\end{align*}
+The letters on $m_A,m_B$ refer to the player who passes
+alone, as in Figure~\ref{fig:outcomes}. If $x_f=P_f\psi$ then
+$M_*=\langle\psi,\sum_f x_f\rangle$. Cauchy--Schwarz shows
+that the actual winning probability $M_*/4$ is at most $W$.
+
+Let $\tau$ be the unique root in $(9,10)$ of $t^3-14t^2+47t-26$,
+and put $\omega_*=\tau/16=0.5748151562\ldots$.
+
+\begin{theorem}\label{th:cost}
+For every strategy and every choice of accepted components,
+\begin{equation}\label{eq:cost}
+       W-\omega_*+\frac{m_B}{16384}\ \le\ 14\,m_A^{1/3}.
+\end{equation}
+The same estimate holds after exchanging $A$ and $B$.
+\end{theorem}
+
+\begin{corollary}\label{th:zero}
+If $H_f(I-C_f)x_f=0$ for both mixed questions, then
+$W\le\omega_*$. Equality forces $(I-H_f)C_f x_f=0$ for both
+questions as well. For actual accepted components the largest
+winning probability under the hypothesis is exactly $\omega_*$.
+\end{corollary}
+
+\begin{proof}
+The upper bound and the equality condition follow from
+Theorem~\ref{th:cost}. For attainment use the three-cycle
+strategy of Xiang~\cite{Xiang} and Patel~\cite{Patel}.
+Peng~\cite{Binary} attributes the earlier construction to
+skippyssk. Section~5 of~\cite{Linear} gives its common input
+and shows that both single-pass masses vanish.
+\end{proof}
+
+\lead{What changes in this estimate.}
+Naig and Fenner~\cite{NF} gave the first improved two-copy
+bounds. For $m=m_A+m_B$, earlier results bound $W-\omega_*$
+by $(35/16)m+m^{3/4}/2$~\cite{Power}, $7m/4$~\cite{Linear}
+and $m$~\cite{Unit}. These estimates are useful when both
+errors are small. Theorem~\ref{th:cost} permits a penalty
+for one error when only the other is known to be small.
+In particular, along any sequence of strategies with
+$\liminf W\ge\omega_*$ and $m_A\to0$, one has $m_B\to0$
+and $W\to\omega_*$. When both errors are positive the bounds can still allow
+$W>\omega_*$. The unrestricted
+value remains open.
+
+\section{Two arrays from the mixed answers}\label{sec:arrays}
+
+We first isolate the analytic inequality. The array construction
+is related to the three-measurement formulation of~\cite{Fixed}.
+We give the forward map in full because we need to preserve
+the two errors separately.
+
+Set $s=\tau-4$ and
+\begin{equation}\label{eq:constants}
+ d=s/4,\qquad g=4/(s-1),\qquad k=1/(2d),\qquad
+ s=1+k+4g .
+\end{equation}
+The last identity follows from $s^3-2s^2-17s+2=0$.
+We use real parts of inner products, and the Hilbert--Schmidt
+norm on matrices unless indicated otherwise.
+
+Let $i,j$ run from 0 to 3. On a finite complex Hilbert space
+$\mathcal H$ take three projective measurements
+$(P_{ij})$, $(Q_j)$ and $(R_i)$. Within each family the
+projections are orthogonal and sum to the identity.
+There are no relations between families. For matrices
+$u_{ij},v_{ij}$ from a common auxiliary space to $\mathcal H$
+assume
+\begin{equation}\label{eq:gram}
+ Q_j u_{ij}=u_{ij},\quad u_{ij}u_{ij}^*=\rho_j,\qquad
+ R_i v_{ij}=v_{ij},\quad v_{ij}v_{ij}^*=\sigma_i .
+\end{equation}
+Thus a column of $u$ and a row of $v$ each have a common
+left Gram matrix. Use the notation
+\begin{align*}
+ S_j&=\sum_i P_{ij}, & T_i&=\sum_j P_{ij},&
+ \bar u_j&=\tfrac14\sum_i u_{ij},& \bar v_i&=\tfrac14\sum_j v_{ij}.
+\end{align*}
+In sums over cells both indices run over all four values.
+Write
+\begin{align*}
+ N&=\sum_{ij}\big(\|u_{ij}\|^2+\|v_{ij}\|^2\big),&
+ T&=\sum_{ij}\langle u_{ij},v_{ij}\rangle,\\
+ w&=\tfrac14\sum_{ij}(u_{ij}+v_{ij}),&
+ p&=\sum_{ij}P_{ij}(u_{ij}+v_{ij}).
+\end{align*}
+The two error quantities are
+\begin{align}
+ \Delta&=\sum_{ij}\big(\|S_j(u_{ij}-\bar u_j)\|^2+
+                \|T_i(v_{ij}-\bar v_i)\|^2\big),\label{eq:firsterr}\\
+ \Delta'&=4\sum_j\|(I-S_j)\bar u_j\|^2+
+          4\sum_i\|(I-T_i)\bar v_i\|^2 .\label{eq:seconderr}
+\end{align}
+
+\begin{proposition}\label{prop:arrays}
+For all such arrays,
+\begin{equation}\label{eq:arrays}
+  2T+g(\|w\|^2+\|p\|^2)-dN+\frac{\Delta'}{4096}
+       \le 56 N^{2/3}\Delta^{1/3}.
+\end{equation}
+\end{proposition}
+
+\subsection{The map from the game}
+Write $\xi_1=x_{01}$, $\xi_2=x_{10}$ and $z=\xi_1+\xi_2$.
+Let $F,B$ denote the standard double Bell projections for
+Alice and Bob, respectively. Write $F_1,F_2$ for Alice's
+actual single Bell tests at $01,10$. On the two referee qubits
+use $L_{ij}=\sigma_i\otimes\sigma_j$ with the Pauli matrices
+in the order $I,X,Y,Z$. In this paragraph the subscript on
+$\sigma$ denotes a Pauli matrix. Take $\mathcal H$ to be the
+referee and Alice together, and place Bob on the auxiliary
+side. Define
+\[
+ P_{ij}=L_{ij}F L_{ij},\qquad Q_j=L_{0j}F_2 L_{0j},
+       \qquad R_i=L_{i0}F_1 L_{i0}.
+\]
+These are measurements by orthogonality of the Bell basis.
+Define
+\[
+ D_{ij}=L_{ij}^{\rm ref}\otimes\overline{L_{ij}}^{\rm Bob},
+ \qquad u_{ij}=D_{ij}\xi_2/4,\qquad v_{ij}=D_{ij}\xi_1/4 ,
+\]
+where the Bob factor acts on his two standard qubits.
+View a vector on the two sides as its matrix of coefficients.
+The first condition on each family in~\eqref{eq:gram} follows
+from the actual Alice test. To see the second, apply Bob's
+actual decoder before tracing him out. At $10$ his Bell pair
+implies that the remaining reduced operator is a tensor product
+with $I/2$ on referee wire 1. Conjugating by $\sigma_i$ on
+that wire changes nothing. The argument for $01$ uses wire 2.
+This gives the full Gram equalities, including when the
+successful components are unnormalized.
+
+The average of the four $D_{i0}$ is $C_{10}$ and the average
+of the four $D_{0j}$ is $C_{01}$, by the Pauli expansion of a
+Bell projection. Furthermore,
+\[
+ S_j u_{ij}=\tfrac14 D_{ij}H_{10}\xi_2,\qquad
+ T_i v_{ij}=\tfrac14 D_{ij}H_{01}\xi_1 .
+\]
+For instance summing $P_{ij}$ over $i$ removes the first
+Bell projection and conjugates the second by $L_{0j}$.
+The four unitaries in either average fix the range of the
+corresponding Bob projection pointwise.
+Taking the means and the differences in~\eqref{eq:firsterr}
+and~\eqref{eq:seconderr} gives exactly
+\[
+ \Delta=M_*m_A,\qquad \Delta'=M_*m_B .
+\]
+Also $N=\|\xi_1\|^2+\|\xi_2\|^2$, $T=\langle\xi_1,\xi_2\rangle$
+and
+\begin{equation}\label{eq:bonuses}
+ w=Bz,\qquad p=4BFz .
+\end{equation}
+Indeed $\sum_{ij}D_{ij}=16B$ and
+$P_{ij}D_{ij}=D_{ij}F$.
+
+\subsection{Removing the endpoints}
+Put $q=1+d=\tau/4$. One has $FBF=F/16$ and $BFB=B/16$,
+by contracting the two normalized Bell pairs at the endpoints.
+In particular $\|F+B\|_{\rm op}\le1+1/4<q$, by the Gram
+matrix of the two range inclusions. Write $J_0$ for addition
+from the two endpoint ranges, so $J_0J_0^*=F+B$. Maximizing
+\[
+ \|x_{00}+x_{11}+z\|^2-q(\|x_{00}\|^2+\|x_{11}\|^2)
+\]
+over the endpoint vectors gives $q\langle z,(qI-F-B)^{-1}z\rangle$.
+This follows by completing the square with $qI-J_0^*J_0$.
+Direct multiplication using the two contraction identities gives
+\[
+ q(qI-F-B)^{-1}
+     =I+\frac{d(F+B)+FB+BF}{d^2-1/16}.
+\]
+Using~\eqref{eq:bonuses}, in particular $\|4BFz\|=\|Fz\|$,
+we get
+\begin{align}
+ 4 M_*(W-\omega_*)&\le 2T-dN+
+  \frac{4s(\|w\|^2+\|p\|^2)+8\langle w,p\rangle}{s^2-1}
+       \notag\\
+ &\le 2T-dN+g(\|w\|^2+\|p\|^2).\label{eq:elim}
+\end{align}
+Proposition~\ref{prop:arrays} now implies Theorem~\ref{th:cost}
+since $N\le M_*$. Exchanging the players and complementing both
+question bits proves its reflected version.
+
+\section{Separating the variation in each column}\label{sec:split}
+
+Here is the idea behind the decomposition. In one column all
+four matrices have the same left Gram matrix, so we may write
+them as a fixed matrix multiplied on the right by four unitaries.
+Where the average of these unitaries nearly preserves length,
+take a common part. On the remaining directions the variation
+is substantial. The small error in~\eqref{eq:firsterr} then
+forces the contribution seen by $S_j$ to be small there.
+A second spectral projection on the left is used to control the
+angle with $S_j$. We need both projections. In particular, the
+one on the auxiliary space will be allowed to depend on the cell.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={figuretext},x=1cm,y=1cm]
+\node[draw=Ink,fill=Mist!45,minimum width=2.6cm,minimum height=.89cm,
+ rounded corners=2pt] (input) at (0,0) {$u_{ij}=L_j W_{ij}$};
+\node[draw=Sea,fill=Sea!6,minimum width=3.70cm,minimum height=.89cm,
+ rounded corners=2pt] (aa) at (5,.96) {$A_{ij}=L_j E_j W_{ij}$};
+\node[draw=Brick,fill=Brick!5,minimum width=3.70cm,minimum height=.89cm,
+ rounded corners=2pt] (bb) at (5,-.96) {$b^\circ_{ij}=L_j(I-E_j)W_{ij}$};
+\node[draw=Sea,minimum width=2.48cm,minimum height=.89cm,
+ rounded corners=2pt] (a) at (10.28,.96) {$a_j$};
+\node[draw=Brick,minimum width=2.48cm,minimum height=.89cm,
+ rounded corners=2pt] (b) at (10.28,-.96) {$b_{ij}=D_j b^\circ_{ij}$};
+\draw[->,Sea] (input.east)--(aa.west);
+\draw[->,Brick] (input.east)--(bb.west);
+\draw[->,Sea] (aa.east)--(a.west)
+ node[midway,above,font=\footnotesize\sffamily]{average};
+\draw[->,Brick] (bb.east)--(b.west)
+ node[midway,above,font=\footnotesize\sffamily]{project};
+\node[text=Sea,font=\footnotesize\sffamily] at (5,1.70) {small variation};
+\node[text=Brick,font=\footnotesize\sffamily] at (5,-1.70) {small image under $S_j$};
+\end{tikzpicture}
+\caption{The two parts of one column of $u$. The upper row
+gives a common matrix $a_j$. The lower row keeps four matrices
+with a common left Gram matrix. The same construction applies
+to each row of $v$.}
+\label{fig:filter}
+\end{figure}
+
+Fix $0<t\le1/2$. Factor $u_{ij}=L_j W_{ij}$ with $Q_j L_j=L_j$
+and $W_{ij}$ unitary on the auxiliary space. For instance, take
+$L_j=u_{0j}$. Equal left Gram matrices give the factorization by
+singular value decomposition, extending orthonormal bases across
+the kernels. Define
+\[
+ \bar W_j=\tfrac14\sum_i W_{ij},\quad
+ \Omega_j=I-\bar W_j\bar W_j^*,\quad
+ E_j=\mathbf 1_{[0,t^2]}(\Omega_j).
+\]
+Here $\mathbf 1_I$ denotes the spectral projection for the
+interval $I$. The operator $\Omega_j$ lies between zero and the
+identity. Use the left projection $D_j$ of $Q_j S_j Q_j$
+for $[0,1/25]$ \emph{within} $Q_j\mathcal H$, extended by zero
+outside this subspace. In particular
+\[
+ D_j\le Q_j,\qquad \|S_j D_j\|_{\rm op}\le1/5 .
+\]
+Define the four terms in Figure~\ref{fig:filter} by
+\begin{align*}
+ A_{ij}&=L_j E_j W_{ij}, &a_j&=L_j E_j\bar W_j,\\
+ b^\circ_{ij}&=L_j(I-E_j) W_{ij}, &b_{ij}&=D_j b^\circ_{ij}.
+\end{align*}
+For $v$ use the same construction with indices interchanged,
+$R_i,T_i$ in place of $Q_j,S_j$, and corresponding symbols
+$C_{ij},c_i,z^\circ_{ij},z_{ij},J_i$ for
+$A_{ij},a_j,b^\circ_{ij},b_{ij},D_j$.
+
+Define the cell projections on the auxiliary space by
+$\Pi_{ij}=W_{ij}^*E_j W_{ij}$ and analogously $\Sigma_{ij}$
+for $v$. The following identities hold exactly.
+\begin{equation}\label{eq:right}
+ A_{ij}=A_{ij}\Pi_{ij},\qquad b_{ij}\Pi_{ij}=0,\qquad
+ C_{ij}=C_{ij}\Sigma_{ij},\qquad z_{ij}\Sigma_{ij}=0 .
+\end{equation}
+The matrices $b_{ij}b_{ij}^*$ are independent of $i$ for fixed
+$j$, and $z_{ij}z_{ij}^*$ are independent of $j$ for fixed $i$.
+Use
+\begin{align*}
+ X&=\sum_j a_j,&Y&=\sum_i c_i,& E&=\sum_j S_j a_j,&F&=\sum_i T_i c_i,\\
+ \beta&=\tfrac14\sum_{ij} b_{ij},&
+ \delta&=\tfrac14\sum_{ij} z_{ij},&
+ D&=\sum_j D_j,&J&=\sum_i J_i .
+\end{align*}
+From this point on $F$ denotes the sum in this display.
+The summands of $X$ are pairwise orthogonal, as are the
+summands of $Y$, $E$ and $F$ within each sum. Also
+\begin{equation}\label{eq:orth}
+                  \langle X,\beta\rangle=\langle Y,\delta\rangle=0.
+\end{equation}
+Indeed cross-column terms vanish by the $Q_j$ projections.
+In column $j$ the product of $a_j$ with the adjoint of the mean
+of $b_{ij}$ contains $E_j\bar W_j\bar W_j^*(I-E_j)=0$.
+This uses the spectral choice of $E_j$. The other identity
+follows by exchanging families.
+
+Write
+\begin{align*}
+ M&=\|X\|^2+\|Y\|^2,&
+ Z&=\sum_{ij}(\|b_{ij}\|^2+\|z_{ij}\|^2),\\
+ B_0&=M-\|E\|^2-\|F\|^2,&
+ W_0&=\|DX\|^2+\|JY\|^2 .
+\end{align*}
+Thus $B_0$ is the sum of $\|(I-S_j)a_j\|^2$ and
+$\|(I-T_i)c_i\|^2$. The two errors of the approximation are
+\begin{align*}
+ h^2&=\sum_{ij}(\|A_{ij}-a_j\|^2+\|C_{ij}-c_i\|^2),\\
+ l^2&=\sum_{ij}(\|b^\circ_{ij}-b_{ij}\|^2+
+                       \|z^\circ_{ij}-z_{ij}\|^2)
+\end{align*}
+with $h,l\ge0$. The approximants are $u'_{ij}=a_j+b_{ij}$
+and $v'_{ij}=c_i+z_{ij}$. Their total squared norm satisfies
+\begin{equation}\label{eq:mass}
+       N'=4M+Z=N-h^2-l^2 .
+\end{equation}
+The first equality is~\eqref{eq:orth}. For the second,
+$A_{ij}$ and $b^\circ_{ij}$ are orthogonal by their right
+projections. Taking the mean of $A_{ij}$ and projecting
+$b^\circ_{ij}$ on the left remove exactly the stated squared
+norms. Apply the same reasoning in the other family.
+
+\begin{lemma}\label{lem:errors}
+The errors satisfy
+\begin{equation}\label{eq:errors}
+ l\le 5\sqrt{\Delta}/t,\qquad
+ h^2\le\Delta+\frac{4t^2}{1-t^2} B_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppress $j$ in one column and use
+$\sum_i(W_i-\bar W)(W_i-\bar W)^*=4\Omega$.
+The column's contribution to $\Delta$ is
+$4\Tr(S L\Omega L^* S)$. Since $I-E_j\preceq\Omega/t^2$,
+\[
+ \sum_i\|S b^\circ_i\|^2\le 4\Tr(SL\Omega L^* S)/t^2 .
+\]
+On the range of $Q-D$ within this column, the compression of
+$S$ is bounded below by $1/25$ and has no cross term with $D$.
+Thus projecting $b^\circ_i$ costs at most $25\|S b^\circ_i\|^2$
+in squared norm. This proves the first estimate after summing
+over columns and the other family.
+
+For $h^2$ split $A_i-a$ by $S$ and $I-S$. The first part costs
+at most the contribution to $\Delta$, since
+$E_j\Omega E_j\preceq\Omega$. On the second part use
+\[
+ E_j\Omega E_j\preceq
+       \frac{t^2}{1-t^2}E_j\bar W\bar W^* E_j.
+\]
+After applying $(I-S)L$, taking traces and multiplying by
+four, this gives $4t^2\|(I-S)a\|^2/(1-t^2)$. Summing proves
+the second estimate.
+\end{proof}
+
+\subsection{Cost of replacing the arrays}
+Define $T'=\sum_{ij}\langle u'_{ij},v'_{ij}\rangle$,
+$w'=X+Y+\beta+\delta$ and $p'=E+F$. The last quantity
+uses only the common parts. We have
+\begin{align}
+ 2T+g(\|w\|^2+\|p\|^2)-dN
+  \le{}&2T'+g(\|w'\|^2+\|p'\|^2)-dN' \notag\\
+       &{}+2\sqrt N\,h+17\sqrt{N\Delta}/t .
+                   \label{eq:replace}
+\end{align}
+Indeed, $2T$ is the quadratic form of interchanging $u,v$ on the
+direct sum. The two arrays together change in norm by at most
+$h+l$. Thus $2T-2T'\le 2\sqrt N(h+l)$. By orthogonality
+across columns of $u$ and rows of $v$,
+$\|w\|,\|w'\|\le\sqrt{N/2}$. Averaging removes the first
+error, so $\|w-w'\|\le l/\sqrt2$ by the same orthogonality.
+For $p$ the common Gram condition gives
+\[
+ \sum_{ij}\|P_{ij}u_{ij}\|^2
+ =\sum_j\Tr(S_j\rho_j)\le\tfrac14\sum_{ij}\|u_{ij}\|^2.
+\]
+The reflected inequality and \eqref{eq:mass} imply
+$\|p\|,\|p'\|\le\sqrt{N/2}$. The high part $A_{ij}-a_j$
+and its reflection contribute at most $\sqrt{2\Delta}$ to
+$\|p-p'\|$ by the proof of Lemma~\ref{lem:errors}.
+For $b^\circ$ the common left Gram matrix gives
+\[
+ \sum_{ij}\|P_{ij}b^\circ_{ij}\|^2
+     =\tfrac14\sum_{ij}\|S_j b^\circ_{ij}\|^2 .
+\]
+Using the reflected relation as well,
+$\|p-p'\|\le\sqrt{2\Delta}+\sqrt{\Delta/2}/t
+\le\sqrt{2\Delta}/t$. Now $g<1$, $N'\le N$ and the first
+bound of~\eqref{eq:errors} give~\eqref{eq:replace}.
+
+\section{Two estimates for the same inner product}\label{sec:mix}
+
+The main difficulty is controlling terms between the residuals
+$b_{ij}$ and $z_{ij}$. To do this we first estimate an easier
+pairing, between $b_{ij}$ and $c_i$, in two ways. Each estimate
+leaves a negative term. Together the two negative terms cover
+the residual pairing.
+
+Put $Z_b=\sum_{ij}\|b_{ij}\|^2$ and
+$h_c^2=\sum_{ij}\|C_{ij}-c_i\|^2$. Use $Z_z,h_a$ for the
+reflected expressions. Fix
+\[
+              \lambda=3/4,\qquad r=4/5,\qquad\theta=1-r=1/5.
+\]
+All sums in the next two estimates without displayed indices
+are sums over the cells.
+
+\lead{Estimate using the right projection.}
+By~\eqref{eq:right},
+$\langle b_{ij},c_i\rangle=\langle R_i b_{ij},c_i(I-\Pi_{ij})\rangle$.
+Use $2\langle x,y\rangle\le4d\langle x,Lx\rangle+
+(4d)^{-1}\langle y,L^{-1}y\rangle$ with $L=I-\lambda J_i$.
+Since $L^{-1}=I+3J_i$, we obtain
+\begin{align}
+ 2\sum\langle b_{ij},c_i\rangle
+ &\le d Z_b-4d\lambda\sum\|J_i b_{ij}\|^2 \notag\\
+ &\quad+\frac{4\|Y\|^2-\sum\|c_i\Pi_{ij}\|^2}{4d}
+               +\frac3d\|JY\|^2 .\label{eq:mix1}
+\end{align}
+Here $\sum\|R_i b_{ij}\|^2=Z_b/4$ since $b_{ij}b_{ij}^*$
+is independent of $i$. Also $J_i\le R_i$ and
+$\sum\|J_i c_i(I-\Pi_{ij})\|^2\le4\|JY\|^2$.
+
+\lead{Estimate using the left projection.}
+Completing the square with $D_j b_{ij}=b_{ij}$ gives
+\[
+ 2\sum\langle b_{ij},c_i\rangle
+ =d Z_b+\frac1d\sum_i\|D c_i\|^2
+      -d\sum\|b_{ij}-D_jc_i/d\|^2 .
+\]
+In a fraction $\theta$ of the last sum retain only the right
+projection $I-\Sigma_{ij}$. By~\eqref{eq:right},
+$\sum\|c_i(I-\Sigma_{ij})\|^2\le h_c^2$. In the remaining
+fraction average over $i$ for each $j$, and use the orthogonality
+of the $D_j$. It follows that
+\begin{align}
+ 2\sum\langle b_{ij},c_i\rangle
+ &\le d Z_b+\frac{\|Y\|^2-\sum_i\|(I-D)c_i\|^2}{d}
+         -d\theta\sum\|b_{ij}(I-\Sigma_{ij})\|^2 \notag\\
+ &\quad-4dr\|\beta-DY/(4d)\|^2
+             +2\theta\sqrt{Z_b}\,h_c .\label{eq:mix2}
+\end{align}
+
+\lead{Combining the estimates.}
+Average~\eqref{eq:mix1} and~\eqref{eq:mix2}, then add the
+same average with the families interchanged. The negative
+terms with coefficients $2d\lambda$ and $d\theta/2$ cover
+$2\sum\langle b_{ij},z_{ij}\rangle$. Indeed each of these
+inner products equals both
+\[
+ \langle J_i b_{ij},z_{ij}(I-\Pi_{ij})\rangle
+       \quad\text{and}\quad
+ \langle D_j z_{ij},b_{ij}(I-\Sigma_{ij})\rangle ,
+\]
+and $4d^2\lambda\theta>1$.
+
+For the terms involving the two types of projections we use
+\begin{align}
+ \sum_i\|(I-D)c_i\|^2+\tfrac14\sum\|a_j\Sigma_{ij}\|^2
+ &\ge \langle Y,(I-D)X\rangle-2\|X\|h_c .
+ \label{eq:charge}
+\end{align}
+To see this, pair $(I-D)c_i$ with
+$\sum_j a_j\Sigma_{ij}$. The squared norm of this sum is
+$\sum_j\|a_j\Sigma_{ij}\|^2$ because $Q_j a_j=a_j$.
+Replacing each $a_j\Sigma_{ij}$ in the pairing by $a_j$
+has total cost at most
+\[
+ \left(\sum\|c_i(I-\Sigma_{ij})\|^2\right)^{1/2}
+ \left(\sum\|(I-D)a_j\|^2\right)^{1/2}\le 2h_c\|X\|.
+\]
+This proves~\eqref{eq:charge}, including for cell-dependent
+$\Sigma_{ij}$. Together with its reflection and the errors
+from~\eqref{eq:mix2}, the total error is at most
+\[
+ 2k(\|X\| h_c+\|Y\|h_a)
+    +\theta(\sqrt{Z_b}h_c+\sqrt{Z_z}h_a)
+       \le (k+\theta)\sqrt N\, h .
+\]
+
+Use the differences
+\[
+ U=X-Y,\qquad V=E-F,\qquad G=U-V+JY-DX,\quad
+ \Gamma=\beta+\delta,\quad\Lambda=\beta-\delta .
+\]
+The two main pairings on the right of~\eqref{eq:charge} add up to
+\[
+ \langle Y,(I-D)X\rangle+\langle X,(I-J)Y\rangle
+       =M-W_0-\langle U,V+G\rangle .
+\]
+Also $D\beta=\beta$, $J\delta=\delta$ and~\eqref{eq:orth} give
+\begin{align*}
+ &-2dr\big(\|\beta-DY/(4d)\|^2+\|\delta-JX/(4d)\|^2\big)\\
+ &\qquad \le -dr(\|\Gamma\|^2+\|\Lambda\|^2)-r\langle U,\Lambda\rangle .
+\end{align*}
+Including $2\langle X,Y\rangle=M-\|U\|^2$ therefore gives
+\begin{align}
+ 2T'\le{}&(1+k)M+dZ-\|U\|^2+k\langle U,V+G\rangle+4kW_0
+     \notag\\
+ &{}-dr(\|\Gamma\|^2+\|\Lambda\|^2)-r\langle U,\Lambda\rangle
+             +(k+\theta)\sqrt N\,h . \label{eq:cross}
+\end{align}
+
+\section{Paying for the variation}\label{sec:pay}
+
+The low spectral subspaces defining $D_j,J_i$ need not be
+orthogonal to $S_j,T_i$. The next bound quantifies precisely
+where this angle enters. Put
+\[
+ B_1=\sum_j\|(I-S_j)(I-D_j)a_j\|^2+
+                 \sum_i\|(I-T_i)(I-J_i)c_i\|^2 .
+\]
+Then
+\begin{equation}\label{eq:angles}
+ B_0\ge B_1+\tfrac{24}{25}W_0,\qquad
+ \|G\|\le\sqrt{6B_1}+\sqrt{2W_0}/5 .
+\end{equation}
+For the first inequality, $D_j$ commutes with the compression
+$Q_jS_jQ_j$. Thus the two parts of $(I-S_j)a_j$ obtained
+from $D_j$ and $I-D_j$ are orthogonal. Moreover
+$\|(I-S_j)D_ja_j\|^2\ge(24/25)\|D_ja_j\|^2$.
+Apply this also to the other family.
+
+For the second inequality use
+\[
+ X-E-DX=\sum_j(I-S_j)(I-D_j)a_j-\sum_j S_j D_j a_j .
+\]
+In the first sum at most three summands survive upon projection
+onto any $S_\ell$. Its squared norm is bounded by three times
+the sum of their squared norms before projection, after summing
+over $\ell$. In the second sum the squared norm is at most
+$\|DX\|^2/25$ by orthogonality. Subtract the formula for the
+other family and apply the triangle inequality and Cauchy--Schwarz.
+
+\begin{lemma}\label{lem:penalty}
+The approximating terms satisfy
+\begin{align}
+ 2T'+g(\|w'\|^2+\|p'\|^2)-dN'
+ &\le (k+\theta)\sqrt N\,h
+       -\frac{B_0}{8}-\frac{\|\Gamma\|^2+\|\Lambda\|^2}{512}.
+ \label{eq:penalty}
+\end{align}
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:orth} we have
+\[
+ \|w'\|^2+\|p'\|^2=
+ 4M-2B_0-\|U\|^2-\|V\|^2-2\langle U,\Lambda\rangle+\|\Gamma\|^2.
+\]
+Add $g$ times this identity to~\eqref{eq:cross}. The coefficient
+of $M$ is $1+k+4g=4d$, which cancels by~\eqref{eq:mass}.
+Set
+\[
+ a=2g-1/8,\qquad b=24a/25-4k,\qquad
+ K=\frac{k^2}4\left(\frac1g+\frac6a+\frac2{25b}\right).
+\]
+By~\eqref{eq:angles}, completing three squares gives
+\begin{align*}
+ &k\langle U,V+G\rangle-g\|V\|^2-2g B_0+4k W_0\\
+ &\quad\le -B_0/8+k\|U\|\big(\|V\|+\sqrt{6B_1}+\sqrt{2W_0}/5\big)
+               -g\|V\|^2-aB_1-bW_0\\
+ &\quad\le -B_0/8+K\|U\|^2 .
+\end{align*}
+The remaining mixed term is $-(2g+r)\langle U,\Lambda\rangle$.
+It suffices that
+\begin{equation}\label{eq:margins}
+ dr-g>\frac1{512},\qquad
+ 1+g-K-\frac{(2g+r)^2}{4(dr-1/512)}>0 .
+\end{equation}
+For a rational check use $5.197<s<5.198$, obtained by
+substitution in the cubic. Hence $d>1.299$, $0.952<g<0.954$,
+$k<0.385$, $a>1.779$ and $b>0.1678$.
+They give $4d^2\lambda\theta>1$, $K<0.182$ and a margin
+greater than $0.002$ in the second inequality
+of~\eqref{eq:margins}. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:arrays}]
+We may suppose $N>0$. The opposite error $\Delta'$ is also
+controlled by the terms in~\eqref{eq:penalty}. Write
+$\beta_j=\frac14\sum_i b_{ij}$, with corresponding means
+$\delta_i$ for $z$. The difference between $\bar u_j$ and
+$a_j+\beta_j$ is the average of $b^\circ_{ij}-b_{ij}$.
+Since $\sum_j\|\beta_j\|^2=\|\beta\|^2$ and the same relation
+holds for $\delta$, two uses of $\|x+y\|^2\le2\|x\|^2+2\|y\|^2$
+give
+\[
+ \Delta'\le 8 B_0+16(\|\beta\|^2+\|\delta\|^2)+4l^2
+       =8 B_0+8(\|\Gamma\|^2+\|\Lambda\|^2)+4l^2 .
+\]
+Combining~\eqref{eq:replace} and~\eqref{eq:penalty}, and using
+$2+k+\theta<13/5$, bounds the left side of~\eqref{eq:arrays} by
+\[
+ \frac{13}{5}\sqrt N\,h+\frac{17}{t}\sqrt{N\Delta}
+                       -\frac3{25}B_0+\frac{l^2}{1024}.
+\]
+The coefficient $3/25$ is smaller than $1/8-8/4096$.
+By~\eqref{eq:errors} and $t\le1/2$ we have
+$h\le\sqrt\Delta+(4/\sqrt3)t\sqrt{B_0}$.
+Complete the square in $\sqrt{B_0}$. The expression above is
+at most
+\begin{equation}\label{eq:finish}
+ \frac{13}{5}\sqrt{N\Delta}+
+      76t^2N+\frac{17}{t}\sqrt{N\Delta}+
+                          \frac{25\Delta}{1024t^2} .
+\end{equation}
+Here $(13/5)^2(16/3)/(4\cdot3/25)<76$.
+
+If $\Delta=0$, let $t\downarrow0$. Otherwise, writing
+$x=\Delta/N\in(0,1]$, take $t=x^{1/6}/2$.
+The four terms in~\eqref{eq:finish} divided by $N$ become
+\[
+             (13/5)\sqrt x,\quad 19x^{1/3},\quad
+             34x^{1/3},\quad (100/1024)x^{2/3}.
+\]
+Their sum is less than $56x^{1/3}$. This proves the proposition.
+\end{proof}
+
+\section{What the estimate detects}
+
+If a strategy wins with probability at least $\omega_*+\epsilon$
+for $\epsilon>0$, its accepted components must satisfy both
+\[
+ m_A\ge \left(\frac{\epsilon+m_B/16384}{14}\right)^3,\qquad
+ m_B\ge \left(\frac{\epsilon+m_A/16384}{14}\right)^3.
+\]
+For arbitrary accepted tuples, a small mass on one side need
+not imply a small sum. For instance take identity endpoint responses,
+and at $01$ take a standard Alice acceptance vector with Bob's
+standard Bell pair changed to an orthogonal Bell vector by a
+Pauli $X$. Bob undoes this change at $01$. This gives an
+accepted $x_{01}$ with $m_A=1$ if all other columns are zero.
+The reflected example has $m_B=1$. The estimate makes no
+assumption on the ranks of the left Gram matrices.
+The power and the numerical constants have not been optimized.
+A sign argument for two positive errors would still be needed
+to prove that $\omega_*$ is the unrestricted value.
+
+\section*{Acknowledgments}
+The recheck uses the single-failure quantities introduced by
+Peng~\cite{Power}. The strategy credits are given after
+Corollary~\ref{th:zero}. The author used OpenAI Codex for
+derivations, proof checking, numerical tests and manuscript
+preparation. The proof of the estimate is analytic.
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Linear}
+N.~Abdul-Hadi, \emph{A linear bound for single Bell failures in
+two-copy cloning}, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/496beabcd456b5bd491144705eef641f25fee9f3/problems/two-copy-cloning/paper/failures.pdf}{Revision 496beab}.
+
+\bibitem{Fixed}
+N.~Abdul-Hadi, \emph{Fixing one player in the two-copy quantum
+cloning game}, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/070d57c9e3a2751e3eb7588c6081c0bc639ac2a1/problems/two-copy-cloning/paper/fixed.pdf}{Revision 070d57c}.
+
+\bibitem{CES}
+L.~Colisson Palais, L.~Escol\`a-Farr\`as and F.~Speelman,
+\emph{A quantum cloning game with applications to quantum position
+verification}, 20th Conference on the Theory of Quantum Computation,
+Communication and Cryptography, LIPIcs \textbf{350} (2025),
+2:1--2:17. \href{https://doi.org/10.4230/LIPIcs.TQC.2025.2}{doi:10.4230/LIPIcs.TQC.2025.2}.
+
+\bibitem{NF}
+E.~C.~Naig and S.~A.~Fenner,
+\emph{Parallel repetition in the two-player quantum cloning game},
+2026. \href{https://arxiv.org/abs/2608.00930v1}{arXiv:2608.00930v1}.
+
+\bibitem{Patel}
+R.~Patel, \emph{Sharp certified bounds for the unrestricted two-copy
+quantum cloning game}, December 2026.
+\href{https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21}{Manuscript and verification archive, revision 36b65a8}.
+
+\bibitem{Binary}
+L.~Peng, \emph{Two-copy quantum cloning with a binary readout on
+just one occupied player space}, December 2026.
+\href{https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf}{Note and attribution, revision b6681c4}.
+
+\bibitem{Power}
+L.~Peng, \emph{A three-quarter power estimate with the transfer
+remainder retained}, December 2026.
+\href{https://gist.github.com/Magicalliuning/5a684f7734c7ba735bf648c7bcc5634c/2c41654d395b51a5da307f1cd5a14ad113cee49f}{Proof and checks, revision 2c41654}.
+
+\bibitem{Unit}
+L.~Peng, \emph{A unit coefficient for single Bell failures in two-copy
+quantum cloning}, December 2026.
+\href{https://gist.github.com/Magicalliuning/b2160c09edb9c4d16c761066b38007fa/92d88c2d2efa1e4300b1d23dd72140d803907c0e}{Revision 92d88c2}.
+
+\bibitem{Xiang}
+C.~Xiang, \emph{Tight zero-float rational bounds and emergent Bell
+commutation for the unrestricted two-copy quantum cloning game},
+December 2026.
+\href{https://doi.org/10.5281/zenodo.25004547}{doi:10.5281/zenodo.25004547}.
+\href{https://github.com/xccElephant/two-copy-cloning-game-bounds/tree/3541eb8b5284453a513f0458ed928123c3b41729}{Archive, revision 3541eb8}.
+\end{thebibliography}
+\end{document}
