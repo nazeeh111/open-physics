@@ -8,7 +8,29 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 850 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 867 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+## Retaining thirteen projected squares
+
+[Retained.lean](Cloning/Retained.lean) has 17 results for the
+[projected square bound](../paper/retained.pdf). The exact
+[integer output](../checks/interval-retained.json) contains both
+trial levels and both groups of seven coefficients. All entries are
+converted to the common denominator used by `denominator`.
+
+* `projectedSum` and `keep` justify replacing a sum of squared norms
+  by its cross terms minus the square of the change.
+* `atValue` and `interpolate` handle signed trial equations at the
+  unknown value. `signed` bounds an arbitrary finite list of moments.
+* `twoMasses` and `four` reduce the comparison to two endpoint masses
+  at two trial levels. `numbers` proves all four strict comparisons
+  by rational arithmetic.
+* `assembled` gives the strict upper estimate $0.57488966817958473$
+  under the earlier comparison, the mass and moment bounds and the
+  two signed expansions. The channel reduction and the coefficient
+  computations for this estimate remain outside this implication.
+  The two [integer verifiers](../certificate/retained/README.md)
+  check the new expansion separately.
 
 ## Formal interval for arbitrary finite channels
 

@@ -1,0 +1,860 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.32in,vmargin=1.125in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{203D54}
+\definecolor{Sea}{HTML}{006959}
+\definecolor{Brick}{HTML}{9C3D29}
+\definecolor{Mist}{HTML}{DFE9EC}
+\definecolor{LineGrey}{HTML}{586A73}
+\tikzset{figuretext/.style={font=\small\sffamily,text=Ink,inner sep=1.5pt},
+  thinrule/.style={draw=LineGrey,line width=0.55pt},
+  accent/.style={draw=Sea,line width=1.2pt}}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={A tighter upper bound for two-copy quantum cloning}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\av}{\mathop{\rm Av}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\wc}{\omega_{\rm c}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\R}{\mathbb{R}}
+\title[An upper bound for two-copy cloning]{A tighter upper bound for\\two-copy quantum cloning}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Quantum cloning game, parallel repetition, commuting operators,
+Bell projections, sums of squares}
+\begin{document}
+\begin{abstract}
+In the two-copy quantum cloning game, two players see the same
+pair of bits. Each returns two qubits, and they win only if both
+of the referee's Bell tests pass. We prove that the probability
+of winning is less than $0.57488966818$, even for commuting
+player algebras. The bound allows arbitrary finite dimensions,
+joint processing of the two outputs and any referee marginal.
+We recover part of thirteen sums of squares discarded in an
+earlier estimate. Keeping the signs of the coefficients until
+the final step reduces the comparison to four rational
+inequalities. The best known strategy scores
+$0.5748151562\ldots$, leaving a gap of less than $0.000074512$.
+The exact unrestricted value remains open.
+\end{abstract}
+\maketitle
+
+\section{The game and the bound}
+
+A referee, Alice and Bob share a state. The referee holds two
+qubits $R_1,R_2$. Independently of the state, the referee draws
+one uniform string $x=x_1x_2$ and sends it in full to both
+players. Without communicating, each player applies a local
+channel chosen for that string and returns two qubits.
+For each $j$, the referee tests $R_j$ with Alice's output $A_j$
+if $x_j=0$ and with Bob's output $B_j$ if $x_j=1$. Each test
+projects onto $(|00\rangle+|11\rangle)/\sqrt2$.
+The players win if both tests pass.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={figuretext},x=1cm,y=1cm]
+\foreach \n/\word/\first/\second/\tone/\ttwo/\kind in
+  {0/00/A/A/Sea/Sea/endpoint,1/01/A/B/Sea/Brick/mixed,
+   2/10/B/A/Brick/Sea/mixed,3/11/B/B/Brick/Brick/endpoint}{
+  \begin{scope}[xshift=\n*3.3cm]
+  \node[font=\sffamily\bfseries] at (0,2.18) {\word};
+  \node[font=\footnotesize\sffamily,text=LineGrey] at (0,-.59) {\kind};
+  \foreach \j/\x/\who/\col in {1/-.57/\first/\tone,2/.57/\second/\ttwo}{
+    \draw[double=\col!6,draw=\col,double distance=1.4pt,line width=.56pt]
+      (\x,.28) -- (\x,1.20);
+    \node[draw=Ink,circle,minimum size=.66cm,line width=.55pt,fill=white]
+       at (\x,1.48) {$R_{\j}$};
+    \node[draw=\col,text=\col,fill=\col!6,line width=.75pt,
+      rounded corners=1.3pt,minimum width=.89cm,minimum height=.58cm]
+       at (\x,0) {$\who_{\j}$};
+  }
+  \end{scope}
+}
+\foreach \x in {1.65,4.95,8.25}
+  \draw[thinrule,draw=Mist] (\x,-.68) -- (\x,2.36);
+\end{tikzpicture}
+\caption{The two Bell tests for each question. A double line joins
+the two qubits tested together. Alice ($A$) and Bob ($B$) each
+receive both bits, so either output may depend on the full column.}
+\label{fig:game}
+\end{figure}
+
+Write $\omega_2$ for the supremum over all such strategies
+with finite local systems. A player may process the two positions
+jointly. We also bound the commuting value $\wc$, defined in
+Section~\ref{sec:setup}.
+Let $\tau$ be the unique zero in $(9,10)$ of
+\[
+                        t^3-14t^2+47t-26.
+\]
+The polynomial is strictly increasing there and changes sign.
+
+\begin{theorem}\label{main}
+For the unrestricted two-copy quantum cloning game,
+\[
+ \frac{\tau}{16}\ \le\ \omega_2\ \le\ \wc\
+ <\ U=\frac{57488966817958473}{10^{17}} .
+\]
+The width satisfies
+\[
+  0.00007451197395426211 < U-\tau/16 < 0.00007451197395426212 .
+\]
+\end{theorem}
+
+Colisson Palais, Escol\`a-Farr\`as and Speelman~\cite{CES}
+introduced the cloning game. Naig and Fenner~\cite{NF} gave
+the original two-copy bounds
+\[
+      \frac{5+\sqrt{17}}{16}\le\omega_2
+           \le\frac{11+\sqrt{65}}{32}.
+\]
+Xiang~\cite{Xiang} and Patel~\cite{Patel} obtained the score
+$\tau/16$ using a three-cycle construction. Peng~\cite{Binary}
+credits skippyssk for the earlier construction. These results
+supply the lower bound in Theorem~\ref{main}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={figuretext},x=1cm,y=1cm]
+% The first scale runs from the Naig--Fenner endpoints.
+\def\leftpos{2.19261}
+\def\rightpos{2.22797}
+\draw[LineGrey,line width=1pt] (0,2.05) -- (12.1,2.05);
+\foreach \x in {0,12.1} \draw[Ink,line width=.8pt] (\x,1.92)--(\x,2.18);
+\node[anchor=west] at (-.08,2.50) {$0.5701941$};
+\node[anchor=east] at (12.18,2.50) {$0.5956956$};
+\node[font=\sffamily\small\bfseries] at (6.05,2.50) {Naig and Fenner};
+\fill[Sea!5] (\leftpos,2.04) -- (\rightpos,2.04) -- (12.1,.2) -- (0,.2) -- cycle;
+\draw[thinrule,densely dashed] (\leftpos,2.04)--(0,.2) (\rightpos,2.04)--(12.1,.2);
+\draw[Sea,line width=1.1pt] (\leftpos,1.89)--(\leftpos,2.21);
+\draw[Brick,line width=1.1pt] (\rightpos,1.89)--(\rightpos,2.21);
+\draw[Ink,line width=1.1pt] (0,.20) -- (12.1,.20);
+\fill[Sea] (0,.20) circle (2.9pt);
+\draw[Brick,line width=1.3pt,fill=white] (12.1,.20) circle (2.9pt);
+\node[fill=white,inner sep=3pt] at (4.68,.72)
+  {remaining width $\simeq 7.4512\times10^{-5}$};
+\node[anchor=west,text=Sea] at (-.08,-.25) {achieved $\ 0.5748151562\ldots$};
+\node[anchor=east,text=Brick] at (12.18,-.25) {strict upper bound $\ 0.5748896682$};
+\end{tikzpicture}
+\caption{The same probability on two scales. The lower line magnifies
+the short interval marked on the upper line by a factor of about
+342. The open circle denotes an upper estimate, rounded up here.
+The actual value could equal the filled point.}
+\label{fig:range}
+\end{figure}
+
+\lead{Size of the improvement.}
+The preceding upper bound was $0.57488973659603672718\ldots$
+\cite{Inc}. The reduction is about $6.84\times10^{-8}$ in
+probability, or $0.092\%$ of the preceding gap. Figure~\ref{fig:range}
+shows how much uncertainty remains. The three-cycle strategy
+could still be optimal.
+
+\lead{Idea of the proof.}
+An upper estimate in~\cite{Proj} drops several nonnegative
+squared norms. Recovering part of a single one is easy. For
+a vector $u$ in that estimate choose a simpler vector $v$ and use
+\begin{equation}\label{eq:recover}
+ \norm u^2\ge \norm u^2-\norm{u-v}^2
+               =2\operatorname{Re}\ip u v-\norm v^2.
+\end{equation}
+The right side pairs the original vector only with the simpler
+one. We choose $v$ so that these pairings can be combined with
+an existing list of inner products, called moments.
+A moment can appear many times with different signs.
+We add its coefficients before bounding its size.
+
+The second step concerns the unknown number $\lambda=4\wc$.
+We keep its coefficient with its sign in each moment. After
+taking absolute values the comparison is convex in $\lambda$
+and affine in one more variable, the mass of an endpoint
+question. Its maximum on a rectangle is controlled by the
+four corners. This avoids a separate estimate on the magnitude
+of the slope.
+
+\lead{Guide to the calculation.}
+Section~\ref{sec:setup} states the earlier comparison we need.
+Sections~\ref{sec:change} and~\ref{sec:ledger} explain how to
+obtain the new coefficients. Readers wishing to check the
+last arithmetic first can go straight to~\eqref{eq:short}
+and Figure~\ref{fig:corners}.
+
+\section{The quantities used in the comparison}\label{sec:setup}
+
+\subsection{Four accepted vectors}
+In the commuting model the referee has the same two qubits.
+The players' observables act on a common Hilbert space. For
+each question each player represents the matrix algebra of
+the two outputs by a unital system of matrix units. The two
+players' algebras commute, and operators of the same player
+on different questions need not commute. One may adjoin private
+finite registers, which can also provide any untested output
+factor. This is the model of~\cite{BellWords,Inc}.
+It includes the finite game. Indeed, dilate each local channel
+to an isometry with an environment, pad the spaces and extend
+to a unitary on a fixed embedding of the input. Pull the
+output matrices back through that unitary.
+
+Number questions $00,01,10,11$ by $0,1,2,3$ in that order.
+For fixed responses let $P_x$ be the projection for passing both
+tests at $x$. A vector in $\ran P_x$ will be called accepted at
+$x$. The map $\mathcal A$ adding four accepted vectors satisfies
+$\mathcal A\mathcal A^*=\sum_x P_x$. Thus $\lambda=4\wc$ is the supremum of
+$\norm{\mathcal A}_{\rm op}^2$. Take a sequence of responses and accepted
+tuples $g=(g_x)$ with $\sum_x\norm{g_x}^2=1$ and, writing
+$S=\sum_xg_x$, with $\norm S^2\to\lambda$. Then
+\begin{equation}\label{eq:limit}
+                   \norm{P_x S-\lambda g_x}\longrightarrow0
+                      \qquad (0\le x\le3).
+\end{equation}
+Indeed $A=\lambda I-\mathcal A^*\mathcal A$ satisfies $0\preceq A^2\preceq\lambda A$
+and $\ip g{Ag}\to0$. This argument requires no maximizing state.
+
+Use real parts of inner products from here on. Average over the
+exchange of positions and over the exchange of players with both
+question bits complemented. Also average over independent qubit
+rotations in the two positions as in~\cite[Section 2]{Inc}.
+A rotation of the outputs and the conjugate change of coordinates
+on the referee preserve Bell acceptance. All lists of vectors and
+pairings used below are finite and uniformly bounded. Pass to a
+subsequence along which their averages converge and denote the
+limits by $\av$. Such limits preserve sums of squares, since
+limits of positive semidefinite Gram matrices remain positive
+semidefinite. Define
+\[
+ a=\av\norm{g_0}^2=\av\norm{g_3}^2,\qquad
+ b=\av\norm{g_1}^2=\av\norm{g_2}^2,\qquad
+ e=\av\ip{g_0}{g_3}.
+\]
+In particular $a+b=1/2$.
+
+\subsection{Moment bounds}
+It suffices to exclude
+\begin{equation}\label{eq:band}
+                4U\le\lambda\le\ell,\qquad
+                \ell=2.2995589464 .
+\end{equation}
+Indeed $\lambda<\ell$ by~\cite{Inc}. In this band $\lambda>2.299558$.
+We use the following two estimates from~\cite[Section 4]{Inc}.
+\begin{equation}\label{eq:mass}
+                         7/32\le a\le1/4 .
+\end{equation}
+For a product $W$ of local unitaries and individual referee-qubit
+unitaries, the moment $\av\ip{g_x}{W g_y}$ satisfies the bounds
+\begin{equation}\label{eq:caps}
+\begin{array}{c|ccccc}
+ \text{boundary class }xy &00&01&03&11&12\\ \hline
+ \text{bound on absolute value}&a&(a+b)/4&a/4&b&b/2.
+\end{array}
+\end{equation}
+These are pairs of \emph{question numbers}. For instance $03$
+pairs questions $00$ and $11$. Interchange the boundaries if
+necessary and use the question symmetries. Denote the row of
+five bounds by $w(a)$.
+
+For clarity, the factors in~\eqref{eq:caps} come from contracting
+competing Bell pairs. Keep the positions in which the recipient
+changes in a common direction. Each such position contributes
+$1/2$ in operator norm, since the two represented qubit
+algebras commute. Local unitaries only change the choice of
+matrix units, since one can move a referee rotation across a
+Bell pair. Use Cauchy--Schwarz in the average and
+$\sqrt{ab}/2\le(a+b)/4$.
+For~\eqref{eq:mass}, let $u$ be the common endpoint-to-mixed
+pairing and $m=\av\ip{g_1}{g_2}$. Equation~\eqref{eq:limit} gives
+$(\lambda-1)a=2u+e$ and $(\lambda-1)b=2u+m$. If $a>b$ then
+$2u+e\le\sqrt{ab}+a/4<5a/4$, a contradiction. For the other
+end, the three-question estimate used in~\cite[Section 4]{Inc}
+gives $2m+4u\le(16/9)b+(369/350)a$. Substitute for $2m+4u$
+and use $a+b=1/2$ to obtain $a>7/32$.
+
+\subsection{The signed comparison we use}
+We specify the inputs from the two earlier calculations so
+that their different normalizations are explicit. Write
+\[
+ D=10^{15},\qquad E=10^{12},\qquad
+ M=16ED^2/10^8=16\cdot10^{34},\qquad
+ \kappa=2.2995589536 .
+\]
+Use the two diagonal coefficients $d'$ and the five absolute
+sums $r'$ of the differentiated table in~\cite{Proj,Inputs}.
+Their order is that of~\eqref{eq:caps}. Set
+\begin{equation}\label{eq:T}
+                 T(a)=\frac{d'\cdot(a,b)+r'\cdot w(a)}{D^4}.
+\end{equation}
+
+The shifted Gram comparison in~\cite{Proj} is an upper bound
+obtained from an identity with several nonnegative terms on the
+left. We keep the following terms, in the notation of
+\cite[Sections 2--5]{Inc}.
+\begin{itemize}
+\item $\cQ$ is the sum of the six groups of second variations.
+The accepted changes fixed in~\cite{Data} give $\cR\le\cQ$.
+For each column the difference is a second variation evaluated
+at $\kappa\ge\lambda$, hence nonnegative.
+\item $c_0$ is the sum of the three short squared norms in the
+shifted ordinary blocks, including all their columns.
+\item $v$ is the linear combination of moments from the 489
+signed one-sided equations, with weights $16w_i/10^{20}$
+in the file \texttt{projection.json.gz} of~\cite{Inputs}.
+\item $\mathcal S_i$ is the sum of squared column norms of
+projected block $i$, before the factor $4/D^2$.
+Section~\ref{sec:change} specifies these blocks.
+\end{itemize}
+For a real parameter $z$, define the affine expression
+\begin{equation}\label{eq:F}
+          F_z=10^8\left(\frac{\cR+c_0/4}{D^2}
+                             +\frac{z-\kappa}{4}v\right).
+\end{equation}
+
+\begin{lemma}\label{prior}
+For any subset $I$ of the 38 projected blocks,
+\begin{equation}\label{eq:old}
+ \lambda+\frac4{10^8}
+       \left(F_\lambda+10^{-22}\sum_{i\in I}\mathcal S_i\right)
+              \le T(a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Before omitting unused squares, the signed comparison in
+\cite{Proj}, with the shifted ordinary squares separated as in
+\cite[Section 4]{Inc}, has on the left
+\[
+ D^4\big(\lambda+(\lambda-\kappa)v\big)
+ +4D^2\cQ+D^2 c_0+4D^2\sum_{i\in I}\mathcal S_i
+\]
+plus nonnegative terms. The projected blocks are disjoint from
+the ordinary and variation blocks. Each selected block contributes
+$4D^2\mathcal S_i$ by the squared-norm formula of~\cite{Proj}.
+The sign of the trial term follows from~\eqref{eq:limit} on both
+orientations of a one-sided equation. The differentiated table
+bounds the right side by $D^4 T(a)$ using~\eqref{eq:caps}.
+Replace $\cQ$ by $\cR$, divide by $D^4$, and use $10^8/D^2=10^{-22}$.
+\end{proof}
+
+\section{Which squares can be retained?}\label{sec:change}
+
+The following operation is the source of the improvement.
+It changes a factor of a positive form, so there is no need to
+verify the positivity of a new large matrix.
+
+\subsection{Words and signs}
+Label the Pauli matrices $I,X,Y,Z$ by $0,1,2,3$ and denote them
+by $\sigma_0,\ldots,\sigma_3$. A mask $h=4h_1+h_2$ specifies
+one such matrix on each wire. A letter of player $A$ at question
+$x$ is the product
+\[
+ D_{Ax}(h)=\overline{\sigma_{h_1}\otimes\sigma_{h_2}}
+       \ \otimes\ \pi_{Ax}(\sigma_{h_1}\otimes\sigma_{h_2})
+\]
+where $\pi_{Ax}$ represents the output operators and a bar
+denotes entrywise conjugation. Require $h_j=0$ on positions
+assigned to $B$. Use the analogous convention for $B$.
+The integer encoding of the letter is $16x+h$. For two words
+$c,d$ on the respective players let $D(c,d)$ be their product
+in that order. A row $r=(j,c,d)$ stands for
+$V_r=D(c,d)g_j$. We always take the averaged real pairing.
+
+Masks of adjacent letters on the same player at the same
+question combine by bitwise exclusive or. The Pauli phases cancel
+between a matrix and its conjugate. For a word $c$ write $|c|$
+for the exclusive or of its masks. The sign $\eps(h,k)$ is
+$-1$ raised to the number of positions where both masks are
+nonzero and different. Letters on opposite players commute up to
+this sign on the referee qubits. For instance, with $\rev$
+denoting reversal,
+\begin{align}
+ D(c,d)^* D(f,j)&=\eps(|d|,|c^\rev f|)D(c^\rev f,d^\rev j),
+                    \label{eq:multiply}\\
+ 16P_x&=\sum_{h,k}D_{Ax}(h)D_{Bx}(k).\label{eq:project}
+\end{align}
+Here the sum includes zero and uses exactly the allowed masks
+at $x$. The second formula is the Pauli expansion of the two
+Bell pairs.
+
+Each pairing below is a signed sum of moments
+\[
+                    m_\nu=\av\ip{g_x}{D(c,d)g_y}.
+\]
+Use the same identification of moments as in~\cite{Proj,Inc}.
+Letters at their own accepted boundary act as the identity.
+When a letter must pass the opposite player's word to reach
+its boundary, retain the sign. At equal boundaries a nonzero
+total mask on a wire belonging to a player with empty word forces
+the moment to vanish. To see this, insert the same fixing letter
+with an anticommuting axis at both boundaries.
+We also identify moments under adjoints, the two question
+symmetries and the permutations of the three Pauli axes.
+An odd permutation can be implemented by a rotation with
+a sign on one axis. That sign occurs twice in a letter.
+Restoring the order of the players after a reversal uses
+\eqref{eq:multiply}. A moment equal to its own negative is zero.
+
+\subsection{Rows of a projected block}
+All the indices used here start at zero. We recall the factor
+convention of~\cite{Proj,Inputs}. A projected block $i$ has
+six labels $(x,y,p,q,c,d)$, a list of row descriptors and
+an integer matrix $F^i$, with one row per descriptor.
+The masks $p,q$ select disjoint sets of whole positions, allowed
+for Alice at $x$ and for Bob at $y$. Write $h\subseteq p$
+when the binary support of $h$ is contained in that of $p$.
+The character projection is
+\[
+ Q_i=\frac{1}{n_i}
+   \sum_{h\subseteq p,\ k\subseteq q}
+       \eps(h,c)\eps(k,d)D_{Ax}(h)D_{By}(k),
+\]
+where $n_i$ counts the summands. The letters in this sum
+represent an abelian group, and the signs form a character.
+Consequently $Q_i^2=Q_i=Q_i^*$.
+
+Let $G_i$ be the subgroup of $S_3\times S_3$ fixing the axes
+in $c$ and $d$, with zero fixed by every permutation. Write
+$n'_i=|G_i|$. For $\pi\in S_3$ put
+\begin{align*}
+ f_0(\pi)&=1,&
+ f_1(\pi)&=3\mathbf 1_{\pi(1)=1}-1,\\
+ f_2(\pi)&=\mathbf 1_{\pi(2)=1}-\mathbf 1_{\pi(3)=1},&
+ f_3(\pi)&=\operatorname{sgn}(\pi).
+\end{align*}
+If descriptor $j$ consists of $(r,u,v)$, set
+\[
+   Y^i_j=\sum_{(\pi,\rho)\in G_i}
+                  f_u(\pi)f_v(\rho)Q_i V_{(\pi,\rho)r}.
+\]
+The permutations relabel the axes in the two positions
+of the words in $r$. For a real factor $F$ of the same size
+as $F^i$ define
+\[
+ \mathcal S_i(F)=\sum_k \av\Big\|\sum_j F_{jk}Y^i_j\Big\|^2,
+                 \qquad \mathcal S_i=\mathcal S_i(F^i).
+\]
+
+\subsection{Changing selected rows}
+For each block in Table~\ref{tab:blocks}, choose the row indices
+listed in the file \texttt{factors.json.gz} of~\cite{New}.
+Use the rows of the integer array $\alpha^i$ there in the
+listed order and put zeros on all unlisted rows. Write
+\[
+   \Delta^i=\frac{\alpha^i}{10n'_i},\qquad
+   \mathcal B_i=10^{-22}\big(\mathcal S_i(F^i)-\mathcal S_i(F^i-\Delta^i)\big).
+\]
+The modified form is a sum of squared norms for any choice
+of the integers. Hence
+\begin{equation}\label{eq:keep}
+                     \mathcal B_i\le10^{-22}\mathcal S_i .
+\end{equation}
+
+\begin{table}[ht]
+\caption{The thirteen factors used in the comparison. A changed
+row contributes one integer per column. Block numbers refer to the
+array \texttt{centers} in the earlier data~\cite{Inputs}.}
+\label{tab:blocks}
+\centering
+\small
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{@{}l*{13}{r}@{}}
+\toprule
+Block $i$ &0&2&6&8&12&13&14&15&20&24&28&32&34\\
+\midrule
+Changed rows &11&7&13&7&27&13&13&2&4&3&3&7&2\\
+Columns &53&49&80&70&88&74&74&52&28&43&64&68&64\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a second way to compute the same number, use~\eqref{eq:recover}
+on every column. This gives
+\begin{equation}\label{eq:cross}
+ \mathcal B_i=10^{-22}\sum_{j,l}
+   \left(2\sum_k\Delta^i_{jk}F^i_{lk}
+               -\sum_k\Delta^i_{jk}\Delta^i_{lk}\right)
+                            \av\ip{Y^i_j}{Y^i_l}.
+\end{equation}
+In particular every term has $j$ in the chosen list. There are
+112 such rows in all. For weights $\phi,\psi$ of descriptors
+on $r,r'$ the pairing in~\eqref{eq:cross} is
+\[
+ \sum_{h\in G_i}\left(\sum_{g\in G_i}\phi(g)\psi(gh)\right)
+                 \av\ip{V_r}{Q_i V_{h r'}} .
+\]
+Indeed the two projections contract to one. Relabeling by
+$g^{-1}$ sends the first word back to $r$ and preserves $Q_i$.
+The formula follows by grouping the second word by the relative
+permutation $h$. This derivation also covers the nonconstant
+descriptor weights $f_1,f_2,f_3$.
+
+\section{One list of signed coefficients}\label{sec:ledger}
+
+\subsection{An affine list from the earlier variation}
+Here we give the precise rule for changing the trial used
+in~\cite{Inc}. For a moment $m_\nu=\av\ip{g_x}{Wg_y}$ put
+\[
+ j_\nu^+=\av\ip{g_x}{WP_y S},\qquad
+ j_\nu^-=\av\ip{P_x S}{Wg_y}.
+\]
+By~\eqref{eq:limit}, both are $\lambda m_\nu$.
+For a real parameter $z$ the two expressions
+\begin{equation}\label{eq:trial}
+                          j_\nu^\pm-zm_\nu
+\end{equation}
+are affine in $z$. They vanish at $z=\lambda$. At another
+value they need not vanish. This distinction lets us use the
+equations without first estimating their slopes.
+
+Begin with the expansion in~\cite[Section 5]{Inc}, with data
+\texttt{steps.json.gz} of~\cite{Data}. It starts with $F_\ell$,
+subtracts eight sums of squares and five nonnegative linear
+terms, and adds 164 signed equations. Make the following changes.
+\begin{enumerate}
+\item Start with $F_z$ from~\eqref{eq:F}. In each of the
+95 one-sided equations use~\eqref{eq:trial} at $z$.
+Keep the sixteen differences of orientations, the three
+stationarity equations and the fifty rotation identities
+unchanged. The latter 69 expressions vanish identically on the
+averaged limiting moments as proved in~\cite{Inc}.
+\item Omit the subtraction of
+$(84586606645/E)(a/4-e)$. This is allowed since
+$e\le a/4$ by~\eqref{eq:caps}. The other four subtractions
+retain their earlier nonnegative weights.
+\item To each of the 164 equation weights add $\beta_j/E$,
+in file order, with $\beta$ from~\cite{New}. This changes
+no value at $z=\lambda$. The integer record
+\texttt{trial} uses exactly~\eqref{eq:trial}. The records
+\texttt{eig}, \texttt{skew} and \texttt{diff} use the
+normalizations of~\cite[Section 5]{Inc}.
+\end{enumerate}
+
+\subsection{New terms}
+Add all thirteen $\mathcal B_i$ in~\eqref{eq:cross}. Also subtract
+eight new sums of squared norms. The original eight remain
+in the calculation. To describe the new ones, let $R_h$ be
+the referee factor in a letter of mask $h$.
+For index $4i+x$ with $0\le i\le2$, take the input rows
+$(x,r)$ at question $x$ of joint block $i$ of~\cite{Inputs},
+in file order. Use the vectors
+\[
+                      R_h P_x R_h V_r,\qquad h=0,1,5
+                        \quad\text{for }i=0,1,2,
+\]
+respectively. For index 12 use the 130 unprojected vectors $V_r$
+listed in \texttt{rows} of~\cite{Data}. Denote the resulting
+list for index $l$ by $(u_j^l)_j$.
+With $A^l$ the integer matrix in \texttt{factors} of~\cite{New},
+the new subtractions total
+\begin{equation}\label{eq:aux}
+        \sum_{l,k}\av\Big\| E^{-1}\sum_j A^l_{jk}u^l_j\Big\|^2 .
+\end{equation}
+The index set and dimensions are
+\[
+\begin{array}{c|rrrrrrrr}
+ l&0&1&4&5&6&8&9&12\\ \hline
+ \text{rows}&76&10&75&11&11&78&13&130\\
+ \text{columns}&9&1&10&2&2&11&2&1 .
+\end{array}
+\]
+Subtracting these terms may look counterproductive in a lower
+bound. They change the signed coefficients of individual moments
+and can reduce the sum of the absolute values left to estimate.
+
+\subsection{What the calculation certifies}
+Call the expression after these changes $L_z$. For the
+actual value $z=\lambda$, every equation added was zero, and
+every subtracted square or linear term was nonnegative. Thus
+\[
+  L_\lambda\le F_\lambda+\sum_{i\in I}\mathcal B_i
+    \le F_\lambda+10^{-22}\sum_{i\in I}\mathcal S_i .
+\]
+Together with Lemma~\ref{prior}, this yields
+\begin{equation}\label{eq:decisive}
+              \lambda+\frac4{10^8}L_\lambda\le T(a).
+\end{equation}
+We will bound the left side by grouping the entire expansion,
+including the $\lambda$ terms.
+
+Let $D_*=1296M$. After identifying equal moments write
+\begin{equation}\label{eq:two}
+        D_* L_z=\sum_\nu c_\nu(z)m_\nu,\qquad
+        c_\nu(z)=A_\nu+E(z-\ell)B_\nu .
+\end{equation}
+Here $A_\nu,B_\nu$ are integers. Subscripts $\nu$ refer to
+moment labels, whereas $i$ in $\mathcal B_i$ refers to projected blocks.
+The coefficient of the slope can be obtained directly.
+For each moment collect the old one-sided weights $w_i$ in
+$v$ and the total trial weights $y_i/E$, after the change
+by $\beta_i/E$. At this label the contribution to $B_\nu$ is
+\begin{equation}\label{eq:rate}
+  1296\left(64\cdot10^{10}\sum w_i
+              -16\cdot10^{10}\sum y_i\right).
+\end{equation}
+Indeed the first sum comes from $(10^8/4)v$ in the slope
+of~\eqref{eq:F} and the second from the minus sign
+in~\eqref{eq:trial}. Divide the slope by $E$ and multiply by
+$D_*$. The constant coefficient is the expansion at $z=\ell$.
+
+For the new projected terms one can compute the integer scale
+without working with algebraic numbers. Multiply $F^i$ and
+$F^i-\Delta^i$ by $1440$ before squaring. Since $10 n'_i$
+divides $1440$, both matrices are integral. The routine for a
+projected block in~\cite{Inputs} returns four times the expansion
+of the corresponding sum of squared norms. Thus the difference
+of its outputs is multiplied by
+\[
+                       \frac{D_*}{4\cdot1440^2\cdot10^{22}}.
+\]
+Exact division is checked coefficient by coefficient. For
+\eqref{eq:aux} the multiplier is $-D_*/E^2$ before projection,
+and the projections use~\eqref{eq:project} with the exchange
+sign of $h$. This specifies the new calculation entirely in
+terms of integer data.
+
+\section{Four strict inequalities}\label{sec:four}
+
+Let $d(z)=(c_{00}(z),c_{11}(z))$ denote just the coefficients
+of the two bare diagonal moments $a,b$ in~\eqref{eq:two}.
+Here the words are empty. Excluding these two labels, sum
+$\abs{c_\nu(z)}$ separately in each of the five boundary
+classes of~\eqref{eq:caps}. Call the resulting vector $r(z)$.
+The moment bounds give
+\[
+ L_z\ \ge\ \frac{d(z)\cdot(a,b)-r(z)\cdot w(a)}{D_*}.
+\]
+Define the residual
+\begin{equation}\label{eq:gap}
+ \mathcal H(z,a)=T(a)-z-
+       \frac{4}{10^8D_*}
+             \big(d(z)\cdot(a,b)-r(z)\cdot w(a)\big),
+                  \qquad b=1/2-a .
+\end{equation}
+By~\eqref{eq:decisive} the unknown pair $(\lambda,a)$ must satisfy
+$\mathcal H(\lambda,a)\ge0$.
+
+To reproduce the last arithmetic, at each trial level write
+$\mathcal H(z,a)+z=A(z)a+B(z)b$. For a vector of seven entries
+$u=(d_0,d_1,r_{00},r_{01},r_{03},r_{11},r_{12})$, put
+\[
+ \begin{aligned}
+   l(u)&=d_0+r_{00}+(r_{01}+r_{03})/4,\\
+   n(u)&=d_1+r_{11}+r_{01}/4+r_{12}/2 .
+ \end{aligned}
+\]
+Form $u=(d',r')/D^4+4(-d(z),r(z))/(10^8 D_*)$.
+Then $A(z)=l(u)$ and $B(z)=n(u)$. Rounding both upward gives
+\begin{equation}\label{eq:short}
+\begin{array}{c|rr}
+ z & A(z)\ \text{at most} & B(z)\ \text{at most}\\ \hline
+ 4U & 4.59911734620910363041 & 4.59911734466425196451\\
+ \ell&4.59911734585534809403 & 4.59911735090936755749
+\end{array}
+\end{equation}
+For example, on the second row of Table~\ref{tab:corners} add the
+two numbers in the first row of~\eqref{eq:short}, divide by four
+and subtract $4U$. The result is $-2.127\times10^{-17}$.
+The upward rounding preserves a strict negative sign there.
+
+\begin{lemma}\label{corners}
+On the rectangle $4U\le z\le\ell$, $7/32\le a\le1/4$,
+the maximum of $\mathcal H$ is attained at a corner.
+\end{lemma}
+
+\begin{proof}
+For fixed $z$, the expression~\eqref{eq:gap} is affine in $a$.
+In particular its value is at most the larger of its two endpoint
+values. For either endpoint $a$, the coefficients of $w(a)$
+are nonnegative. Each entry of $r(z)$ is a sum of absolute
+values of affine functions of $z$ and is therefore convex.
+It occurs with a positive sign. The other terms are affine
+in $z$. On either vertical edge the value is thus at most
+the larger of the two corner values on that edge.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={figuretext}]
+\fill[Sea!4] (0,0) rectangle (6.0,2.65);
+\draw[Ink,line width=.8pt] (0,0) rectangle (6.0,2.65);
+\draw[thinrule,dashed] (0,1.07)--(6.0,1.07);
+\draw[thinrule,dotted] (3.65,0)--(3.65,1.07);
+\foreach \x/\y/\num in {0/0/1,6/0/2,0/2.65/3,6/2.65/4}{
+  \node[draw=Sea,circle,fill=white,line width=.95pt,text=Sea,minimum size=5.8mm]
+     at (\x,\y) {\num};
+}
+\fill[Ink] (3.65,1.07) circle (2pt);
+\node[anchor=south] at (3.65,1.19) {$(a,z)$};
+\node[anchor=north] at (0,-.34) {$7/32$};
+\node[anchor=north] at (6,-.34) {$1/4$};
+\node[anchor=north] at (3,-.34) {endpoint mass $a$};
+\node[anchor=east] at (-.40,0) {$4U$};
+\node[anchor=east] at (-.40,2.65) {$\ell$};
+\node[rotate=90] at (-1.35,1.32) {trial $z$};
+\node[anchor=west,font=\small\sffamily\bfseries] at (6.92,2.57) {How to read the check};
+\node[anchor=west,text width=4.65cm,align=left,font=\small] at (6.92,1.14)
+ {First move to the ends of the dashed line. Along each vertical
+  edge the graph lies below the chord joining the corner values.};
+\end{tikzpicture}
+\caption{Why four evaluations suffice. Numbers refer to
+the rows of Table~\ref{tab:corners}. Both axes represent intervals
+and use independent scales.}
+\label{fig:corners}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Four strict upper estimates on the residual in~\eqref{eq:gap}.
+The signs are checked with exact fractions, including the small
+margin on the second row.}
+\label{tab:corners}
+\begin{tabular}{@{}crrc@{}}
+\toprule
+Corner & Trial $z$ & Mass $a$ & Upper estimate for $\mathcal H(z,a)$\\
+\midrule
+1 & $4U$ & $7/32$ & $-4.8\times10^{-11}$\\
+2 & $4U$ & $1/4$  & $-2.0\times10^{-17}$\\
+3 & $\ell$ & $7/32$ & $-2.7\times10^{-7}$\\
+4 & $\ell$ & $1/4$  & $-2.7\times10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The integer computation in Section~\ref{sec:checks} gives
+Table~\ref{tab:corners}. All four signs are negative, so
+Lemma~\ref{corners} excludes every point in the rectangle.
+In particular, \eqref{eq:mass} and $\mathcal H(\lambda,a)\ge0$
+exclude~\eqref{eq:band}. Since $\lambda<\ell$ already,
+$\lambda<4U$. The other two comparisons follow from the
+strategy and dilation in Sections 1 and 2. The width is
+checked by evaluating the cubic at the two claimed rational
+endpoints for $\tau$, using monotonicity on $(9,10)$.
+\end{proof}
+
+\section{Verification and scope}\label{sec:checks}
+
+The data and both programs are in~\cite{New}. The larger
+calculation in~\cite{Inputs} checks the earlier differentiated
+table by multiplication, positivity and elimination tests.
+Two programs in~\cite{Data} agree on the 642 signed coefficients
+of the accepted-input calculation.
+
+\lead{Direct computation.}
+In the certificate directory run \texttt{python3 -IBu check.py}.
+It reconstructs the earlier variation, subtracts the two squared
+forms for each projected block, and contracts equal projections
+in~\eqref{eq:aux}. It obtains $A_\nu$ at $\ell$ and $B_\nu$
+by~\eqref{eq:rate}. There are 642 nonzero constants and 480
+nonzero slopes. Every nonzero slope has a nonzero constant.
+The program checks~\eqref{eq:short} and Table~\ref{tab:corners}.
+
+\lead{Second computation.}
+Run \texttt{python3 -IBu replay.py}. This program uses the cross
+term~\eqref{eq:cross} and keeps both projections in~\eqref{eq:aux}.
+It substitutes the endpoints directly into~\eqref{eq:trial}
+and~\eqref{eq:F}, recovering the slopes by subtraction.
+Both programs check the SHA-256 digests of both integer lists in
+the ordering of~\cite{Data}. They share the Pauli word rules and
+earlier data. The numerical search supplied only integer inputs.
+No convergence hypothesis or positivity tolerance is used.
+
+\lead{Formal scope.}
+The Lean~4 file \texttt{Cloning/Retained.lean} verifies the
+square comparison, interpolation and all four signs from the two
+integer tables. Its final implication assumes the moment bounds
+and signed expansion. The channel reduction and table generation
+are outside this formalization.
+
+\section*{Acknowledgments}
+The variation method is due to Peng~\cite{Peng}, who credits
+npnelson for the signed word and stationarity methods.
+The author used OpenAI Codex for mathematical exploration,
+derivations, the numerical search, implementation, independent
+checks and preparation of the manuscript. The internal checks
+do not constitute external peer review.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BellWords}
+N.~Abdul-Hadi, \emph{Pauli words at the two mixed questions in quantum
+cloning}, 2026, \href{https://github.com/nazeeh111/open-physics/blob/8aff15aba41609fbb2c4c28dbdd7d8ca569f7f29/problems/two-copy-cloning/paper/bellwords.pdf}{8aff15a}.
+
+\bibitem{Inputs}
+N.~Abdul-Hadi, \emph{Shifted Gram squares for two-copy quantum
+cloning, integer certificates and verification programs}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/tree/8860809d4a6234b190f738ef27ed8f73056a8f9b/problems/two-copy-cloning/certificate/expanded}{Revision 8860809}.
+
+\bibitem{Proj}
+N.~Abdul-Hadi, \emph{Shifted Gram squares for two-copy quantum
+cloning}, 2026, \href{https://github.com/nazeeh111/open-physics/blob/c4bb5b77dd567bc2bda78d2af87653246042b3cb/problems/two-copy-cloning/paper/projection.pdf}{c4bb5b7}.
+
+\bibitem{Data}
+N.~Abdul-Hadi, \emph{Varying the accepted inputs in two-copy quantum
+cloning, integer data and verification programs}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/tree/64c178559a04bf2fe0647f31f0fe155af08d9751/problems/two-copy-cloning/certificate/increments}{Revision 64c1785}.
+
+\bibitem{Inc}
+N.~Abdul-Hadi, \emph{Varying the accepted inputs in two-copy
+quantum cloning}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/e5f652a614537cab98b68e5dc091427568dd863c/problems/two-copy-cloning/paper/increments.pdf}{Revision e5f652a}.
+
+\bibitem{New}
+N.~Abdul-Hadi, \emph{Projected squares for two-copy quantum cloning,
+integer data and verification programs}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/tree/fa514f112c70b201e78be2c739f349d3f662d0a9/problems/two-copy-cloning/certificate/retained}{Revision fa514f1}.
+
+\bibitem{CES}
+L.~Colisson Palais, L.~Escol\`a-Farr\`as and F.~Speelman,
+\emph{A quantum cloning game with applications to quantum position
+verification}, 20th Conference on the Theory of Quantum Computation,
+Communication and Cryptography, LIPIcs \textbf{350} (2025),
+2:1--2:17. \href{https://doi.org/10.4230/LIPIcs.TQC.2025.2}{doi:10.4230/LIPIcs.TQC.2025.2}.
+
+\bibitem{NF}
+E.~C.~Naig and S.~A.~Fenner,
+\emph{Parallel repetition in the two-player quantum cloning game},
+2026. \href{https://arxiv.org/abs/2608.00930v1}{arXiv:2608.00930v1}.
+
+\bibitem{Patel}
+R.~Patel, \emph{Sharp certified bounds for the unrestricted two-copy
+quantum cloning game}, December 2026.
+\href{https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21}{Manuscript and verification archive, revision 36b65a8}.
+
+\bibitem{Peng}
+L.~Peng, \emph{Unrestricted two-copy quantum cloning --- an
+upper bound of 0.57524568562765334}, December 2026.
+\href{https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73}{Proof and certificates, revision 481af58}.
+
+\bibitem{Binary}
+L.~Peng, \emph{Two-copy quantum cloning with a binary readout on
+just one occupied player space}, December 2026.
+\href{https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf}{Note and attribution, revision b6681c4}.
+
+\bibitem{Xiang}
+C.~Xiang, \emph{Tight zero-float rational bounds and emergent Bell
+commutation for the unrestricted two-copy quantum cloning game},
+December 2026.
+\href{https://doi.org/10.5281/zenodo.25004547}{doi:10.5281/zenodo.25004547}.
+\href{https://github.com/xccElephant/two-copy-cloning-game-bounds/tree/3541eb8b5284453a513f0458ed928123c3b41729}{Archive, revision 3541eb8}.
+\end{thebibliography}
+\end{document}
