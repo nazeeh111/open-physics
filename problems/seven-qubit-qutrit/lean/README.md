@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 517 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 543 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,16 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Pair correlations
+
+[Correlation](Q733/Correlation.lean) adds 26 declarations for the [paper on pair correlations](../correlations/correlations.pdf). It proves the following parts of the argument under the hypotheses in the file.
+
+* Two Cauchy estimates on a weighted graph and the inequality for three singular-value lists give the scalar part of the triangle and determinant bound.
+* Two counts of the cross terms imply the factor $15/7$. The cofactor estimate for a sum of matrices, the incidence counts given their multiplicities and the final Cauchy estimate give the scalar part of the bound on the contraction with two triples.
+* The nonnegative scalar tests imply the weight comparison given the certificate inequality. The proof of the parameter substitution includes vanishing weights. The product bound then forces purity if all two-qubit marginals factor.
+
+The tensor contractions, incidence multiplicities, physical realization of the Gram matrices and 57-by-37 elimination are not formalized in this module. The [manuscript and exact checks](../correlations/checks/README.md) give these arguments and the integer data separately.
 
 ## Four outcomes in a pure code
 

@@ -1157,3 +1157,55 @@ end SparseAcceptance
 #print axioms Q733.OutcomeFour.pair_equations
 #check Q733.OutcomeFour.determinant_factor
 #print axioms Q733.OutcomeFour.determinant_factor
+#check Q733.Correlation.cross_count
+#print axioms Q733.Correlation.cross_count
+#check Q733.Correlation.cross_square
+#print axioms Q733.Correlation.cross_square
+#check Q733.Correlation.regroup
+#print axioms Q733.Correlation.regroup
+#check Q733.Correlation.incidence_count
+#print axioms Q733.Correlation.incidence_count
+#check Q733.Correlation.jordan_count
+#print axioms Q733.Correlation.jordan_count
+#check Q733.Correlation.lorentz_add
+#print axioms Q733.Correlation.lorentz_add
+#check Q733.Correlation.combine_terms
+#print axioms Q733.Correlation.combine_terms
+#check Q733.Correlation.global_cs
+#print axioms Q733.Correlation.global_cs
+#check Q733.Correlation.triangle_energy
+#print axioms Q733.Correlation.triangle_energy
+#check Q733.Correlation.graph_triangle
+#print axioms Q733.Correlation.graph_triangle
+#check Q733.Correlation.layer_norm
+#print axioms Q733.Correlation.layer_norm
+#check Q733.Correlation.layer_cs
+#print axioms Q733.Correlation.layer_cs
+#check Q733.Correlation.combine_layers
+#print axioms Q733.Correlation.combine_layers
+#check Q733.Correlation.mixed_test
+#print axioms Q733.Correlation.mixed_test
+#check Q733.Correlation.two_by_two
+#print axioms Q733.Correlation.two_by_two
+#check Q733.Correlation.product_test
+#print axioms Q733.Correlation.product_test
+#check Q733.Correlation.jordan_test
+#print axioms Q733.Correlation.jordan_test
+#check Q733.Correlation.positive_sum
+#print axioms Q733.Correlation.positive_sum
+#check Q733.Correlation.parameter
+#print axioms Q733.Correlation.parameter
+#check Q733.Correlation.cancellation
+#print axioms Q733.Correlation.cancellation
+#check Q733.Correlation.lower_bound
+#print axioms Q733.Correlation.lower_bound
+#check Q733.Correlation.tests_hold
+#print axioms Q733.Correlation.tests_hold
+#check Q733.Correlation.from_moments
+#print axioms Q733.Correlation.from_moments
+#check Q733.Correlation.strict_gap
+#print axioms Q733.Correlation.strict_gap
+#check Q733.Correlation.product_mass
+#print axioms Q733.Correlation.product_mass
+#check Q733.Correlation.product_implies_pure
+#print axioms Q733.Correlation.product_implies_pure
