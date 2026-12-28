@@ -37,4 +37,6 @@ python3 -BOu marker_batch.py ../markers
 
 The batch rebuilds the target polynomial independently of each [root file](../joins/) and checks every table entry. To regenerate proofs use `python3 -BOu marker_batch.py example/markers --build`. Completed files are checked on restart. In the single-case commands `--input FILE` also binds the proof to a separate coefficient list. The reader ignores the allocation in the root file.
 
-The [interval count paper](../paper/spread.pdf) extends the range of counts in the earlier bound. Its first figure uses the degree-32 cosine case. Run `python3 -BO ../markers/figure.py --check ../paper/spread.tex` from `software` to verify the input, check the three disjoint witnesses and compare the generated TikZ with the embedded figure.
+The [interval count paper](../paper/spread.pdf) gives the upper exponent $5/6+o(1)$ for any subpolynomial number of markers. The first figure uses the degree-32 cosine case. Run `python3 -BO ../markers/figure.py --check ../paper/spread.tex` from `software` to verify the input, check the three disjoint witnesses and compare the generated TikZ with the embedded figure.
+
+A different computation asks how many markers are needed per distinct root as the order of a Chebyshev filter grows. The [interval chains](../orbits/) certify eleven parameter ranges. The exact asymptotic coefficient for the squared filter is $372/439$. It does not imply that rounding $372m/439$ gives the right count at a given order $m$.

@@ -51,26 +51,27 @@ in parallel quantum signal processing}
 \author{Nazeeh Abdul-Hadi}
 \date{December 2026}
 \keywords{Norms of polynomial factors, discrepancy, logarithmic potential,
-quantum signal processing}
+circle maps, quantum signal processing}
 \begin{document}
 \begin{abstract}
-A parallel circuit evaluates its polynomial factors separately.
-The product of their uniform norms can therefore matter even
-when the input polynomial has norm one. We study how cheaply
-one can split the roots of a nonnegative polynomial of degree
-$2n$ between two threads. The roots may have arbitrary complex
-locations and multiplicities. If $r$ real points meet a family
-of intervals determined by the polynomial and
-$\log r=o(\log n/\log\log n)$, we obtain cost at most
-$n^{11/13+o(1)}$. The same hypothesis gives $n^{1/2+o(1)}$
-when the roots stay a fixed distance from the endpoints.
-It suffices to count distinct roots in the closed upper
-half-plane in place of the intervals. The proof distributes
-a change of two units of signed multiplicity over many small
-groups of roots. A quadratic penalty controls each group's
-share without increasing the cost of the change. A separate
-example shows that one local rounding step has sharp error
-of order $\log\log n$ under its counting hypothesis alone.
+How much does it cost to split a nonnegative polynomial
+between two parallel quantum signal processing circuits?
+Each factor is normalized separately, so the two maxima
+can occur at different points. We bound the minimum product
+of the norms using a cover by points, called markers.
+For a polynomial of degree $2n$ whose test intervals require
+$n^{o(1)}$ markers, we obtain an upper bound of
+$n^{5/6+o(1)}$. If the roots also stay a fixed distance
+from both endpoints the bound is $n^{1/2+o(1)}$.
+The proof charges the largest rounding errors to a decreasing
+count of markers. Two coordinated changes near the endpoints then
+limit the range of the signed logarithmic potential.
+For Chebyshev filters we compute the limiting fraction of
+markers using a circle map. The squared polynomial $T_m^2$
+requires $(372/439)m+O(1)$ markers, while every $T_m^{2p}$
+with integral $p\ge2$ requires exactly $m$. A separate lower
+bound shows why a local signing error cannot in general be
+made bounded under a counting hypothesis alone.
 \end{abstract}
 \maketitle
 
@@ -251,7 +252,7 @@ maxima gives the direct cost. The rescaled trial is bounded
 by $K_2^2$ for an optimal split. Thus a sufficient number
 of independent trials for fixed accuracy and confidence
 scales as $K_2^4$ \cite{M,Hoeffding}. This is an ideal
-measurement bound. It does not estimate device performance.
+measurement bound. Hardware performance requires separate data.
 
 \subsection{One interval for every input value}
 To compare two allocations without singularities at the
@@ -289,135 +290,913 @@ required intervals certify that fewer markers cannot suffice.
 The \href{https://github.com/nazeeh111/open-physics/tree/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/markers}
 {archived data and verifier} give the exact rational comparisons.
 
-\subsection{The bound}
-Use $T=\log n$ and
-\[
- \delta(r,n)=\left(\frac{\log T\,\log(10rT)}{T}\right)^{1/5}.
-\]
-Logarithms are natural unless the base is specified.
-All results below using $T$ concern sufficiently large $n$.
-Constants in $O(\cdot)$ are absolute unless specified.
-Write $A\lesssim B$ if $A\le C B$ with a constant of
-this kind, and $A\asymp B$ if also $B\lesssim A$.
-
-\begin{theorem}\label{theorem7}
-With $r=r(I)$,
-\begin{equation}\label{global7}
-          \log K_2(R)\le (11/13+C\delta(r,n))\log n .
-\end{equation}
-For a nonempty $X\subset I$ put
+\subsection{The cost bound}
+All logarithms are natural unless the base is specified.
+We use $T=\log n$ in asymptotic estimates, write
+$A\lesssim B$ for $A\le C B$, and write $A\asymp B$
+if also $B\lesssim A$. Constants are absolute unless
+dependence is indicated. A test is the pair $(x,h(x))$
+for $x\in X$. The clearance of $z$ from these tests is
 $d(z)=\min(1,\inf_{x\in X}D_{x,h(x)}(z))$.
-Suppose $0<\sigma\le1$ and each root with $d(z)< n^{-1/2}$
-has a witness $x\in X$ such that
+
+\begin{theorem}\label{theorem8}
+For each $\epsilon>0$ there is a constant $C_\epsilon$
+such that, uniformly for $n\ge2$,
+\begin{equation}\label{full8}
+           K_2(R)\le n^{5/6+\epsilon} r(I)^{C_\epsilon}.
+\end{equation}
+For a nonempty $X\subset I$ suppose $0<\sigma\le1$ and
+each root with $d(z)<n^{-1/2}$ has a witness $x\in X$
+satisfying
 \[
-          D_{x,h(x)}(z)\le2d(z),\qquad 1-|x|\ge\sigma .
+         D_{x,h(x)}(z)\le2d(z),\qquad 1-|x|\ge\sigma .
 \]
-Then there is a split of $P$ into monic factors of degrees
-differing by at most one for which
-\begin{equation}\label{interior7}
- \log\frac{\|P_1\|_X\|P_2\|_X}{M}
-     \le (1/2+C\delta(r(X),n))\log n+\log(1/\sigma).
+Then there is a balanced monic split $P=P_1P_2$ with
+\begin{equation}\label{interior8}
+ \frac{\|P_1\|_X\|P_2\|_X}{M}
+            \le \sigma^{-1} n^{1/2+\epsilon}r(X)^{C_\epsilon}.
 \end{equation}
 \end{theorem}
 
-Thus $\log r=o(T/\log T)$ gives an upper exponent $11/13$
-on the full interval. For example $r$ may be as large as
-$\exp((\log n)^{0.99})$. If all roots also stay outside
-fixed disks about the endpoints, the upper exponent is
-$1/2$. Indeed one can take $X=I$ and a fixed $\sigma>0$
-in \eqref{interior7}, by the triangle inequality. For a
-proper subset $X$ the denominator in that estimate still
-uses the full norm.
+In particular, if $r(I)$ grows more slowly than every
+positive power of $n$, the upper exponent is $5/6+o(1)$.
+For instance it is enough that $r(I)\le n^{1/\sqrt{\log\log n}}$.
+If all roots also stay outside fixed disks about the endpoints,
+we can take $X=I$ and fixed $\sigma>0$ in \eqref{interior8}
+for large $n$, giving $1/2+o(1)$. On a proper subset $X$
+the denominator is still the norm on the full interval.
+The constants are implicit. Taking $\epsilon<1/6$ in
+\eqref{full8} also gives a power saving over $n$ whenever
+$r(I)\le n^\delta$ for a sufficiently small fixed
+$\delta>0$.
 
-\subsection{What changes relative to earlier results?}
-General polynomial bounds for a direct split hold at
-every fixed width \cite{D,E,Q}. With two factors, the
-known unrestricted estimates in this series are
+\subsection{Scope and earlier bounds}
+Polynomial upper bounds for the direct cost hold for
+every fixed number of threads \cite{D,E,Q}. For two threads
+the unrestricted estimates in this series are
 \[
     (3.68343057\ldots+o(1))\sqrt n
        \ \le\ \sup_R K_2(R)\ \le\ n(\log(10n))^{C_0}.
 \]
-The lower bound is an explicit family \cite[Sec.~6]{E}.
-For a fixed number of distinct roots a matching upper
-order $\sqrt n$ holds, with a constant depending on that
-number \cite{D}. The preceding interval count theorem
-\cite{Windows} needs $\log r=o(\sqrt T)$ for the same
-upper exponents as here. We extend the range of counts.
-When $r$ is a fixed positive power of $n$, \eqref{global7}
-does not improve the general estimate.
+The lower bound comes from four root locations
+\cite[Sec.~6]{E}. With a fixed bound on the number of
+locations an upper bound of order $\sqrt n$ is known,
+with a constant depending on that bound \cite{D}.
+With a fixed number of exceptional roots outside the strip
+$|\Re z|\le1/\sqrt2$, the sharp square-root upper order
+also holds in the even-degree amplitude problem
+\cite{Strip}. The marker count can be as large as $n$, so
+\eqref{full8} leaves the unrestricted exponent open.
 
-This optimization has a single scalar variable.
-Multivariable synthesis is a different problem. The
-polynomial trial bound for basis expansions in
-\cite[Sec.~4]{M} uses a sum of products, whereas
-\eqref{direct7} requires a single product. The November
-2026 meeting abstract \cite{MSK} reports sampled splits
-for an entropy approximation. It supplies no general
-factorization bound. Classical product inequalities
-\cite{B,PR} allow prescribed factors. Here we choose the
-assignment after seeing all the roots.
+For comparison, the first marker estimate \cite{Windows}
+gives an exponent $11/13+o(1)$ under
+$\log r=o(\sqrt T)$. An earlier version of the present
+paper \cite{Spread} obtains that exponent under
+$\log r=o(T/\log T)$ and gives an explicit error rate
+in the exponent. We remove the $\log T$ in this
+condition and reduce $11/13$ to $5/6$.
 
-\subsection{How the proof is organized}
-Give a root sign $+1$ if it goes to the first bin and
-$-1$ if it goes to the second. Write
-$S(x)=\sum_z\epsilon_z\log D_{x,h(x)}(z)$ for the signed
-sum. Since each smoothed distance dominates the actual
-distance and the full product costs at most $\ee M$,
+The optimization in \eqref{direct7} uses one scalar
+variable. Multivariable synthesis concerns a different
+problem. The polynomial measurement bound for the
+basis expansion in \cite[Sec.~4]{M} allows a sum of
+products. We require one product throughout.
+The November 2026 meeting abstract \cite{MSK}
+compares sampled factorizations of an entropy approximation.
+It gives no general bound for the optimum.
+Classical product inequalities \cite{B,PR} treat prescribed
+factors. Here the assignment itself is optimized.
+
+\subsection{How to read the results}
+Section~\ref{sec:rotation} can be read independently of
+the cost proof. It shows how to count markers for a family
+of oscillatory polynomials, and why even a large count
+can be compatible with cost one.
+
+For the cost proof give a root sign $+1$ if it goes to
+the first factor and $-1$ otherwise. Let
+$f_{x,h}(z)=\log D_{x,h}(z)$ and put
+$S(x)=\sum_z\epsilon_z f_{x,h(x)}(z)$ for this choice of signs.
+The two smoothed log products equal half the smoothed
+log of the full product plus or minus $S(x)/2$. Each dominates the actual
+log magnitude of its factor. Taking their maxima separately
+gives
 \begin{equation}\label{osc7}
   \log\frac{\|P_1\|_X\|P_2\|_X}{M}
        \le 1+\tfrac12\bigl(\sup_X S-\inf_X S\bigr).
 \end{equation}
-It suffices to control how much a signed logarithmic sum
-varies. Adding a constant independent of the test has no
-effect on this goal.
+Thus only the range of $S$ matters.
 
-The argument temporarily replaces groups of roots by sites
-where a real load can be varied. A load is the sum of signs,
-or its real-valued relaxation. A \emph{request} specifies
-where and at what scale the proof needs this freedom.
-The difficulty is that a disk with many roots may contain
-no large group at one location. We allow a request to use
-several sites. If it uses $J$ sites with loads $a_j$, the
-new penalty is $J\sum_j a_j^2$. Its quadratic cost for a
-change of two units divided equally among the sites is
+Changing one root's assignment changes its sign by two.
+It would be convenient to spread this change continuously
+over several nearby roots. We do so temporarily, then
+round the resulting real numbers back to allowable sums of
+signs. The proof has three main steps.
+\begin{enumerate}
+\item Select locations so the expensive roundings at any
+one test correspond to nested intervals with decreasing
+marker counts (Section~\ref{sec:sites}). Reserve enough
+roots to implement the changes (Section~\ref{sec:supply}).
+\item Minimize a logarithmic energy to bound the variation
+of the signed sum (Section~\ref{sec:energy}). Round the
+totals and distribute them among the reserved roots
+(Section~\ref{sec:forest}).
+\item Determine where the changes are available from growth
+estimates for the input polynomial (Section~\ref{sec:paths}).
+If the range is still too wide, change signs near one or both
+ends to bring it down to $(5/3+o(1))\log n$ for
+$r=n^{o(1)}$ (Section~\ref{sec:flip}). The factor of
+one half in \eqref{osc7} then gives $5/6$.
+\end{enumerate}
+Section~\ref{sec:barrier} proves a sharp limitation of a
+local signing step when the test set is prescribed.
+
+\section{How many markers does a Chebyshev filter need?}
+\label{sec:rotation}
+
+The cost bound is most useful when many test intervals can
+share a marker. A family for which the count is large
+clarifies what that condition measures. It also exhibits
+a feature of the count that is hard to infer from modest
+degrees. The limiting fraction of markers can stay exactly
+constant while the response changes.
+
+Let $T_m(\cos\theta)=\cos(m\theta)$ and consider
+\begin{equation}\label{chebfamily}
+ R_{m,p,a}(x)=
+       \left(\frac{T_m(x)^2+a^2}{1+a^2}\right)^p,\qquad
+         m,p\ge1\text{ integers},\quad a\ge0.
+\end{equation}
+The degree is $2mp$. Write $N_{m,p,a}$ for the minimum
+number of markers before applying the lower cutoff of two.
+Put $A=\ee^{1/p}\sqrt{1+a^2}>1$.
+
+\begin{theorem}\label{locks}
+There is a continuous, nonincreasing function $d(A)$
+such that for fixed $p,a$,
 \[
-                         J\sum_{j=1}^J(2/J)^2=4 .
+                N_{m,p,a}/m\longrightarrow d(A).
 \]
-At the same time the penalty keeps each individual load
-small enough to be rounded. This permits wider spacings
-between the scales at which the proof makes adjustments.
-
-Section~\ref{sec:supply} reserves roots for these requests.
-Section~\ref{sec:net} rounds their totals, then distributes
-each total among actual roots. Section~\ref{sec:penalty}
-derives the comparison inequality for the real loads.
-Section~\ref{sec:paths} selects the requests and proves
-Theorem~\ref{theorem7}. Section~\ref{sec:barrier} gives a
-separate lower bound on a local signing step. It explains
-a limitation of a counting argument used in the proof.
-
-\section{Reserving groups of roots}\label{sec:supply}
-
-In this section we work with general tests of the form
+It is one for $1<A\le\sinh(\pi/2)$ and decreases to zero
+as $A\to\infty$. Each rational value in $(0,1)$ occurs on a
+nondegenerate interval of parameters, whereas each irrational
+value occurs only once. In the interior of a constant
+interval one has $N_{m,p,a}=m d(A)+O_{p,a}(1)$. In particular
 \[
- f_{x,h}(z)=\log D_{x,h}(z),\qquad
- D_{x,h}(z)=(|x-z|^2+h^2)^{1/2}.
+ N_{m,1,0}=\frac{372}{439}\,m+O(1),
+ \qquad N_{m,p,0}=m\quad(p\ge2).
 \]
-Here $x\in[-1,1]$, $0\le h\le1$, and $z$ is in the closed
-upper half-plane. We allow any set of tests with
-$d(z)=\min(1,\inf_{x,h} D_{x,h}(z))\ge n^{-3}$ at all input
-roots. All counts include multiplicity.
+The first coefficient is valid throughout
+$|A-\ee|\le10^{-8}$. The second equality holds at every
+degree, with no error term.
+\end{theorem}
 
-\subsection{Small cells}
+The fraction in this theorem measures the number of markers
+per distinct root location in the upper list. The $m$ locations
+remain distinct even for large $p$. Theorem~\ref{theorem8}
+concerns the number of markers relative to the full degree.
+Figure~\ref{fig:orbit} shows certified portions of the graph.
 
-Imagine that the proof will later ask us to change a signed
-count by two. We reserve roots in advance so that three choices
-remain possible, giving totals $-2,0,2$. The following lemma
-also controls the first moment of the change. This is what
-allows errors from faraway cells to cancel.
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,
+    line cap=round,line join=round,text=ink]
+\node[anchor=west] at (0,332) {\bfseries A\quad Limiting markers per root location};
+\draw[guide] (56,311.00) -- (405,311.00);
+\node[anchor=east] at (53,311.00) {$1$};
+\draw[guide] (56,251.00) -- (405,251.00);
+\node[anchor=east] at (53,251.00) {$4/5$};
+\draw[guide] (56,236.00) -- (405,236.00);
+\node[anchor=east] at (53,236.00) {$3/4$};
+\draw[guide] (56,211.00) -- (405,211.00);
+\node[anchor=east] at (53,211.00) {$2/3$};
+\draw[guide] (56.00,201) -- (56.00,314);
+\node[below] at (56.00,202) {\(2\)};
+\draw[guide] (105.86,201) -- (105.86,314);
+\node[below] at (105.86,202) {\(2.4\)};
+\draw[guide] (155.71,201) -- (155.71,314);
+\node[below] at (155.71,202) {\(2.8\)};
+\draw[guide] (205.57,201) -- (205.57,314);
+\node[below] at (205.57,202) {\(3.2\)};
+\draw[guide] (255.43,201) -- (255.43,314);
+\node[below] at (255.43,202) {\(3.6\)};
+\draw[guide] (305.29,201) -- (305.29,314);
+\node[below] at (305.29,202) {\(4\)};
+\draw[guide] (355.14,201) -- (355.14,314);
+\node[below] at (355.14,202) {\(4.4\)};
+\draw[guide] (405.00,201) -- (405.00,314);
+\node[below] at (405.00,202) {\(4.8\)};
+\node[anchor=east] at (45,194) {$A$};
+\begin{scope}\clip (56,203) rectangle (405,315);
+\fill[ocean!13] (93.52,311.00) rectangle (127.79,273.50);
+\fill[ocean!13] (130.91,273.50) rectangle (136.89,268.14);
+\fill[ocean!13] (141.38,268.14) rectangle (145.53,265.21);
+\fill[ocean!13] (145.53,265.21) rectangle (150.48,261.00);
+\fill[ocean!13] (157.71,261.00) rectangle (172.67,251.00);
+\fill[ocean!13] (185.01,251.00) rectangle (214.05,236.00);
+\fill[ocean!13] (238.98,236.00) rectangle (269.01,225.29);
+\fill[ocean!13] (277.49,225.29) rectangle (312.27,211.00);
+\fill[ocean!13] (381.19,211.00) rectangle (497.98,191.00);
+\draw[ocean,line width=2.5pt] (-43.71,311.00) -- (93.52,311.00);
+\draw[ocean,line width=2.5pt] (127.79,273.50) -- (130.91,273.50);
+\draw[ocean,line width=2.5pt] (136.89,268.14) -- (141.38,268.14);
+\draw[ocean,line width=2.5pt] (150.48,261.00) -- (157.71,261.00);
+\draw[ocean,line width=2.5pt] (172.67,251.00) -- (185.01,251.00);
+\draw[ocean,line width=2.5pt] (214.05,236.00) -- (238.98,236.00);
+\draw[ocean,line width=2.5pt] (269.01,225.29) -- (277.49,225.29);
+\draw[ocean,line width=2.5pt] (312.27,211.00) -- (381.19,211.00);
+\end{scope}
+\fill[ember] (145.53,265.21) circle (2.8);
+\draw[stone,dashed] (123.31,256.70) rectangle (163.19,277.70);
+\node[anchor=west] at (0,172) {\bfseries B\quad Near the ordinary squared Chebyshev filter};
+\draw[guide] (56,132.00) -- (405,132.00);
+\node[anchor=east] at (53,132.00) {$7/8$};
+\draw[guide] (56,103.94) -- (405,103.94);
+\node[anchor=east] at (53,103.94) {$6/7$};
+\draw[guide] (56,88.60) -- (405,88.60);
+\node[anchor=east] at (53,88.60) {$372/439$};
+\draw[guide] (56,66.52) -- (405,66.52);
+\node[anchor=east] at (53,66.52) {$5/6$};
+\draw[guide] (56.00,42) -- (56.00,154);
+\node[below] at (56.00,43) {\(2.54\)};
+\draw[guide] (143.25,42) -- (143.25,154);
+\node[below] at (143.25,43) {\(2.62\)};
+\draw[guide] (230.50,42) -- (230.50,154);
+\node[below] at (230.50,43) {\(2.70\)};
+\draw[guide] (317.75,42) -- (317.75,154);
+\node[below] at (317.75,43) {\(2.78\)};
+\draw[guide] (405.00,42) -- (405.00,154);
+\node[below] at (405.00,43) {\(2.86\)};
+\node[anchor=east] at (45,35) {$A$};
+\begin{scope}\clip (56,44) rectangle (405,155);
+\fill[ocean!13] (-204.66,328.43) rectangle (95.26,132.00);
+\fill[ocean!13] (122.53,132.00) rectangle (174.88,103.94);
+\fill[ocean!13] (214.14,103.94) rectangle (250.44,88.60);
+\fill[ocean!13] (250.44,88.60) rectangle (293.76,66.52);
+\fill[ocean!13] (357.01,66.52) rectangle (487.89,14.14);
+\draw[ocean,line width=2.5pt] (95.26,132.00) -- (122.53,132.00);
+\draw[ocean,line width=2.5pt] (174.88,103.94) -- (214.14,103.94);
+\draw[ocean,line width=2.5pt] (293.76,66.52) -- (357.01,66.52);
+\end{scope}
+\fill[ember] (250.44,88.60) circle (2.8);
+\draw[leader] (253.44,91.60) -- (270.44,111.60) -- ++(15,0);
+\node[anchor=west,text=ember] at (285.44,111.60) {$A=\mathrm{e}$};
+\draw[ocean,line width=2.5pt] (24,7) -- (44,7);
+\node[anchor=west] at (47,7) {Certified value};
+\fill[ocean!13] (151,2) rectangle (169,12);
+\node[anchor=west] at (172,7) {Possible range};
+\fill[ember] (298,7) circle (2.8);
+\node[anchor=west] at (304,7) {Squared filter};
+\end{tikzpicture}
+\caption{Bounds on $d(A)$ from two chains of intervals per
+parameter range. Each solid segment shows a constant value.
+In the spaces between them, monotonicity confines the graph
+to the shaded rectangles. Panel B enlarges the dashed box in A.
+The interval certified around $\mathrm e$ is too narrow to
+draw at this scale and is shown by a dot.}
+\label{fig:orbit}
+\end{figure}
 
-We use the signed unit argument at a range of scales. The counts in the hypotheses refer to the original population.
-Only a specified fraction of that population needs to be available.
+\subsection{A local limit for the intervals}
+Put $\lambda=\operatorname{arsinh}a$, $b=\lambda/m$,
+$\theta_j=(j-1/2)\pi/m$ for $1\le j\le m$.
+A list of upper representatives is $p$ copies of
+$\cos(\theta_j-\mathrm i b)$ for each $j$. Indeed these
+values solve $T_m=\pm\mathrm i a$ with the requisite
+multiplicities in the squared modulus. For real $x$ we have
+\[
+  |x-\cos(\theta_j-\mathrm i b)|^2+h^2
+      =(\cos\theta_j-x\cosh b)^2+
+                       (1-x^2)\sinh^2 b+h^2 .
+\]
+Thus at an uncapped height the common smoothing equation
+takes the exact form
+\begin{equation}\label{exactellipse}
+       |T_m(x\cosh b+\mathrm i\sqrt{(1-x^2)\sinh^2 b+h^2})|=A .
+\end{equation}
+Here the normalization follows by multiplying over $j$ and
+using the leading coefficient of $T_m$.
+
+Use the angular coordinate
+$t=m\theta/\pi-1/2$ for $x=\cos\theta$. It runs from
+$-1/2$ to $m-1/2$. Define $u=t-\lfloor t+1/2\rfloor$ and
+the periodic function
+\begin{equation}\label{rprofile}
+ q_A(t)=\sqrt{u^2+\pi^{-2}
+       \operatorname{arsinh}^2\!\sqrt{A^2-\sin^2(\pi u)}} .
+\end{equation}
+Let $j_*=\min(t+1/2,m-1/2-t)$. For large $j_*$ the image of
+the test interval in this coordinate has left and right
+ends
+\begin{equation}\label{locallimit}
+         t-q_A(t)+O_{p,a}(1/j_*),\qquad
+         t+q_A(t)+O_{p,a}(1/j_*).
+\end{equation}
+Indeed write $\sqrt{(1-x^2)\sinh^2 b+h^2}=(\sin\theta)v/m$.
+At bounded $v\ge m\sinh b$ the inverse cosine of the
+argument in \eqref{exactellipse} is
+\[
+      \theta-\mathrm i v/m+O_{p,a,v}(1/(m j_*)).
+\]
+This follows by Taylor expansion. The displacement is
+$O(\sin\theta/m)$, a small fraction of the distance to the
+nearer branch point for large $j_*$. The real displacement
+is $O(m^{-2})$ and the second derivative on the segment is
+$O((\sin\theta)^{-3})$. The squared modulus in
+\eqref{exactellipse} is therefore
+$\sin^2(\pi u)+\sinh^2 v+O(1/j_*)$ uniformly in a fixed
+bounded range of $v$. The limiting solution is strictly above
+$\lambda$ even at $\sin^2(\pi u)=1$, since $A^2>1+a^2$.
+A sufficiently large fixed $v$ goes above the target, at a
+height below the cap for large $m$. The product increases in
+$h$, and the derivative of $\sinh^2 v$ stays positive near
+these solutions. This determines $v$ up to $O_{p,a}(1/j_*)$.
+The nearest distance of $x\cosh b$ to a $\cos\theta_j$
+is $(\pi\sin\theta/m)(|u|+O_{p,a}(1/j_*))$ by Taylor
+expansion at the bracketing angles. Substitution in the
+distance identity and the same inverse cosine estimate prove
+\eqref{locallimit}.
+
+For a fixed $J$ the end portions $j_*\le J$ need only
+$O_{p,a,J}(1)$ markers. Indeed the nearest projected root to
+$x$ supplies a marker after clipping to $I$. In these portions
+the projected first or last root is within $O_{p,a,J}(m^{-2})$
+of $x$, and only boundedly many projected roots are that
+close to the appropriate endpoint. This follows from
+$1-\cos\theta\gtrsim\theta^2$ on $[0,\pi]$.
+
+\subsection{The advance from one interval to the next}
+Write
+\[
+       L(t)=t-q_A(t),\qquad R(t)=t+q_A(t),
+       \qquad F_A=L^{-1}\circ R .
+\]
+Within this subsection $R(t)$ denotes the right endpoint. Both endpoints increase
+strictly. In fact $|q'_A|<1$ between half integers.
+For $0<u<1/2$ put $h=\operatorname{arsinh}
+\sqrt{A^2-\sin^2(\pi u)}$. Then
+\[
+ q_A q'_A=u-\frac{h\sin(\pi u)\cos(\pi u)}
+                           {\pi\sinh h\cosh h}.
+\]
+The subtracted term is nonnegative and at most $u$.
+Use evenness on the other half. This also shows that
+$q'_A$ jumps down at the half integers. The map $F_A$ is
+an increasing homeomorphism with $F_A(t+1)=F_A(t)+1$.
+The next ideal interval centered at $F_A(t)$ just touches
+the one at $t$.
+
+The distance advanced in one step depends on the starting
+phase. What matters for the count is the average step
+over many iterations. Define the translation number by
+\[
+                 \omega(A)=\lim_{k\to\infty}
+                          (F_A^k(t)-t)/k.
+\]
+The limit exists independently of $t$. The minimum and
+maximum over $t$ of the numerator differ by at most one
+by monotonicity and translation by one. The minima are
+superadditive and the maxima subadditive. Dividing by $k$
+gives the common limit, and
+$|F_A^k(t)-t-k\omega(A)|\le1$. Continuity follows by
+uniform approximation using fixed $k$. These elementary
+facts are the lift form of the circle rotation number
+\cite[Sec.~3]{Glendinning}.
+
+For the ideal intervals on a stretch of length $s$, the
+minimum count is $s/\omega(A)+O_A(1)$. Starting at its left
+end, iterate $F_A$ and use the successive touching points
+as markers. Increasing endpoints ensure coverage between
+successive centers. For a lower bound take all iterates
+in the stretch except the last and perturb the centers
+by successively taking a step slightly larger than $F_A$.
+A finite list can be perturbed so that it stays inside the
+stretch by continuity, and the resulting intervals are
+pairwise disjoint. The stated count follows. For the actual
+intervals, sandwich the part $j_*\ge J$ between ideal
+families with parameters $A-\xi$ and $A+\xi$. For any
+fixed small $\xi>0$, strict increase of $q_A$ with $A$,
+periodicity and \eqref{locallimit} allow fixed $J$ large
+enough. Markers on the real line can be clipped to the
+angular domain. Divide by $m$ and let $\xi\downarrow0$.
+This proves the limit with $d=1/\omega$, and gives
+the bounded error whenever both comparison families have
+the same translation number.
+
+As $A$ increases, $F_A$ increases strictly and $\omega$
+is nondecreasing. The minimum radius occurs at $u=0$,
+with value $\operatorname{arsinh}(A)/\pi$, and the maximum
+at $|u|=1/2$ exceeds $1/2$. Thus $F_A(t)=t+1$ has a
+solution exactly when $A\le\sinh(\pi/2)$, yielding
+$\omega=1$ there. For larger $A$ all steps exceed one,
+and their minimum tends to infinity with $A$.
+
+Here is why all rational values occur on intervals.
+For integers $k>l>0$, $\omega=k/l$ holds precisely when
+$F_A^l(t)=t+k$ somewhere. Necessity follows from the
+extrema bound for the displacement, and sufficiency by
+iteration and translation. The displacement cannot be
+constant. At a half integer $R'$ jumps down and $L'$
+jumps up. Thus every jump in the one-sided derivatives
+of $F_A$ is down, with at least one strict jump.
+The same is true under every positive iterate by the chain
+rule and positivity of both derivatives. Consequently the
+minimum and maximum displacements reach $k$ at distinct
+parameters, since each increases strictly and continuously.
+Between them the translation number is $k/l$.
+Conversely, if $\omega(A)$ is irrational and $B>A$,
+let $\eta=\min(F_B-F_A)>0$. Choose a positive integer $l$
+with $0<k-l\omega(A)<\eta$ for some integer $k$, by
+density of the irrational rotation. At a point of maximum
+displacement of $F_A^l$ one has $F_B^l(t)\ge
+F_A^l(t)+\eta>t+k$. Iteration gives $\omega(B)\ge k/l$.
+This proves the assertions about level sets.
+\subsection{Certifying the fraction 372/439}\label{sec:certificate8}
+
+The following short integer calculation locates $\ee$ in the
+interior of the level set with $\omega=439/372$. We give
+the complete calculation because a decimal estimate of
+a translation number would not determine the fraction.
+The chain starting at zero covers $439$ periods with $372$
+steps, with a strict overlap at every step. The chain
+starting at $1/4$ has the same advance in the same number
+of steps with strict separation throughout. Consequently
+$F_A^{372}(0)>439$ and $F_A^{372}(1/4)<439+1/4$.
+
+Use $N=10^{10}$, placing the centers at $t/N$ for the
+integers $t$ below. To check a proposed radius $a/N$ with
+$1/2\le a/N\le1$, take $u=(t+N/2)\bmod N-N/2$.
+The sign of
+\begin{equation}\label{test8}
+ \cosh\!\left(2\pi\sqrt{a^2-u^2}/N\right)
+       -\cos(2\pi u/N)-2A^2
+\end{equation}
+is the sign of $a/N-q_A(t/N)$. This is the double-angle
+identity applied to \eqref{rprofile}.
+The code evaluates the two series through degree $48$
+with $\pi$ replaced by $3.141592653589793$ and $\ee^2$
+by $7.389056098930650$. Both constants have errors below
+$10^{-15}$, for instance by Machin's formula with the first
+$13$ and $4$ terms for $\arctan(1/5)$ and $\arctan(1/239)$
+and by the exponential series through degree $30$.
+Each series tail is bounded by twice $6.29^{50}/50!$.
+Since $\sinh(6.29)<300$, the resulting $Q/(10^{15} S)$
+differs from \eqref{test8} at $A=\ee$ by less than $10^{-12}$.
+The two explicit checks at each center thus certify that
+its radius lies within $100/N$ of $a/N$ even for
+$|A-\ee|\le10^{-8}$. The choice of $a$ by bisection is
+only a way to find integers passing the checks.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\small
+\textsf{\textbf{Integer check for the two chains.} Run with Python 3 and assertions enabled.}
+\begin{verbatim}
+N = 10**10
+D = 10**30*N*N
+J = 4*3141592653589793**2
+
+def C(z):
+    a = b = 1
+    for k in range(24,0,-1):
+        b *= D*(2*k)*(2*k-1)
+        a = a*z+b
+    return a
+
+S = C(0)
+def Q(t,a):
+    u = (t+N//2)%N-N//2
+    return 10**15*(C(J*(a*a-u*u))-C(-J*u*u))-14778112197861300*S
+
+def solve(t,d):
+    l,h = N//2,N
+    while l+1 < h:
+        a = (l+h)//2
+        if Q(t+d*a,a)<0:
+            l = a
+        else:
+            h = a
+    return l
+
+for x,s in [(0,-1),(N//4,1)]:
+    t = x
+    a = first = solve(t,0)
+    for j in range(372):
+        assert N//2+100 <= a <= N-100
+        assert Q(t,a-100) < -2*10**8*S
+        assert Q(t,a+100) >  2*10**8*S
+        if j<371:
+            t += a+1000*s
+            a = solve(t,1)
+            t += a
+    print(x+439*N-t-a-first)
+\end{verbatim}
+\end{minipage}\par\medskip
+All assertions hold. The printed closing differences are
+$-9\,267\,122$ and $8\,261\,172$, respectively. The previous $371$
+differences between the step and the sum of the proposed
+radii, in grid units, are $1000s$ by construction.
+Thus all the steps in a chain have the required strict
+inequality, including the return to the starting phase.
+Here $C(z)/S$ in the code is $\sum_{k=0}^{24}
+(z/D)^k/(2k)!$ by expansion of the recurrence.
+The independently checkable part is the list of centers,
+radii and the strict inequalities. No convergence estimate
+for an empirical rotation number is used.
+
+\subsection{One marker per root for repeated Chebyshev factors}
+Here $a=0$ and $p\ge2$ in \eqref{chebfamily}.
+Take $m\ge2$, let $t=\pi/(2m)$ and put
+$\alpha=\operatorname{arsinh}(\sqrt{\ee})$, $b=\alpha/m$.
+At a real zero $x_j=\cos\theta_j$ the marker interval
+has radius $h(x_j)$. This is at most
+\[
+          H_j=\tanh b\sqrt{\sin^2\theta_j+\sinh^2 b}.
+\]
+Indeed $x_j+\mathrm i H_j=\cos(\phi-\mathrm i b)$
+with $\cos\phi=x_j/\cosh b$. Its Chebyshev modulus is
+at least $\sinh(mb)=\sqrt{\ee}\ge\ee^{1/p}$.
+
+Put $v=\sin^2t$, $w=\sin^2(2jt)$ for adjacent roots
+$j,j+1$, $1\le j<m$. Their separation is $2\sqrt{wv}$
+and $w\ge4v(1-v)$. By concavity of the square root,
+\[
+ (H_j+H_{j+1})^2\le
+       4\tanh^2 b\big(w(1-2v)+v+\sinh^2 b\big).
+\]
+With $q=\sinh^2 b/v$, it therefore suffices to show
+\[
+          q\left(1-3v+\frac{1+q}{4(1-v)}\right)<1 .
+\]
+We have $(2\alpha/\pi)^2<2/3$ since
+$\sinh(\pi/\sqrt6)>\sqrt{\ee}$, for instance by the first
+three positive terms of the hyperbolic sine series.
+Also $\sinh(ct)\le c\tan t$ for $0<c\le1$ and
+$0\le t\le\pi/4$, by integrating $\cosh(ct)\le\sec^2t$
+(the latter follows from $\tanh t\le\tan t$).
+Thus $0\le q\le 2/(3(1-v))$. The expression is convex
+in $q$ and is zero at $q=0$. At the other endpoint it is
+\[
+       \frac23\left(3-2z+\frac{z^2}4+\frac{z^3}6\right),
+                          \qquad z=1/(1-v)\in[1,2].
+\]
+This is convex and at most $17/18$ by its endpoint values.
+The $m$ intervals at the roots are therefore disjoint.
+All intervals can be met using the roots as markers, which
+also gives the answer for $m=1$. This completes the proof
+of Theorem~\ref{locks}.
+
+\subsection{The count and the cost measure different things}
+For even $m$ and $p=1$ put $b=\sqrt{1+a^2}$.
+The exact quartic formula of \cite[Secs.~7--8]{Energy}
+applied with $T_m=2T_{m/2}^2-1$ gives
+\[
+       K_2(R_{m,1,a})=1+\frac{2(1+\sqrt{b+1})}{b}.
+\]
+The optimum in the signed dictionary of squared Chebyshev
+words is $1+8/b^2$ for the sum of absolute coefficients,
+charging the constant. A letter $T_j^2$ costs $j$.
+The letters in a word must fit in two bins with total
+charge at most $m/2$ each. The
+corresponding direct amplitude is $K_2^2$. In particular
+the direct cost changes strictly as $a$ increases, even
+where the limiting marker fraction stays fixed.
+For even $p$ a split into identical halves always gives
+$K_2=1$. For example $p=2$, $a=\sqrt{\ee-1}$ has the
+same $A=\ee$ and the same limiting fraction $372/439$
+as $p=1$, $a=0$. At $a=0$ the single power has cost
+$3+2\sqrt2$ for even $m$. Its square needs all $m$
+markers but has optimal cost one.
+
+\section{Selecting sites without concentrating the error}\label{sec:sites}
+
+A request for a change of two in a signed root count will be
+represented by a probability distribution on a list of sites.
+The change can be shared in real proportions in the energy
+argument. We must later produce integer counts at the sites.
+We will see
+that at a fixed test a large rounding error requires the
+marker count near that test to decrease by a large factor.
+Figure~\ref{fig:thin8} illustrates both parts of the argument.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,
+ text=ink,line cap=round,line join=round]
+\node[anchor=west] at (0,195) {\bfseries A\quad Keep two of four pieces};
+\foreach \i/\n/\c in {0/9/16,1/15/65,2/11/16,3/13/65}{
+ \fill[ocean!\c] ({27+72*\i},165) rectangle ++(70,16);
+ \node at ({62+72*\i},173) {\ifnum\c>50 \color{white}\fi \n};
+}
+\node[anchor=west] at (323,173) {Initial mass};
+\foreach \i/\n/\c in {0/2/14,1/5/80,2/5/80,3/3/14,8/4/80,9/2/14,10/1/14,11/6/80}{
+ \fill[ocean!\c] ({99+18*\i},137) rectangle ++(16,16);
+ \node at ({107+18*\i},145) {\ifnum\c>50 \color{white}\fi \n};
+}
+\foreach \x in {99,169,243,313}{\draw[leader] (\x,164) -- (\x,154);}
+\node[anchor=west] at (323,145) {Next split};
+\node[anchor=west] at (0,109) {\bfseries B\quad A large error reduces the marker count};
+\foreach \j in {0,...,30}{
+  \fill[stone] ({24+9*\j},89) circle (1.3);
+}
+\draw[ember,line width=.9pt,dashed] (159,18) -- (159,98);
+\fill[ember] (159,89) circle (2.65);
+\node[anchor=west] at (307,89) {31 markers};
+\foreach \y/\outer/\inner/\a/\b in {68/138/66/31/15,46/57/22/13/5,24/12/4/3/1}{
+  \draw[stone,line width=.9pt] ({159-\outer},\y) -- ({159+\outer},\y);
+  \foreach \sign in {-1,1}
+   \draw[stone,line width=.9pt] ({159+\sign*\outer},\y-3) -- ++(0,6);
+  \draw[ocean,line width=3pt] ({159-\inner},\y) -- ({159+\inner},\y);
+  \node[anchor=west] at (307,\y) {\(\a\) to \(\b\)};
+}
+\end{tikzpicture}
+\caption{Two parts of the site selection.
+In A the darker pieces are kept. The numbers are masses
+before renormalization. In B the outer interval on each line
+contains a shorter blue one about the same marker. The next
+outer interval fits inside the preceding blue one. Hence the
+product of count ratios is $(31/15)(13/5)(3/1)\le31$.
+The proof uses this cancellation for the largest errors.}
+\label{fig:thin8}
+\end{figure}
+
+
+The scale of a request is $u$ and its center is $c\in I$.
+We work at finitely many levels with lengths $w$ decreasing
+by a factor $B\ge 2$. At any one level
+\[
+       w/B<u\le w .
+\]
+The centers lie in distinct intervals of a grid of length $w$.
+Let $\mathcal M$ be a fixed nonempty finite set of
+markers on the real line and $m$ its counting measure.
+In the application we take a smallest set meeting the
+test intervals and use $r=r(X)$. Write $\mathbb B(t,v)$ for a closed interval
+of radius $v$ on the line, or a closed disk in the plane
+when the argument is complex.
+
+For each request suppose we have a finite set of candidate
+centers $t\in \mathbb B(c,C_0 u)$ with sizes $0<d_t\le C_0 u$.
+For a fixed $A\ge 100$ assume that
+\begin{equation}\label{candidates}
+ \{\mathbb B(t,A d_t)\}_t\text{ are disjoint},\qquad
+                       \sum_t d_t\ge \kappa u .
+\end{equation}
+Here $C_0\ge 1$ and $\kappa>0$ are fixed. Below, constants
+in this selection rule may depend on these data. In the
+application a size measures distance from the tests. We will
+also use sites made from a small group of roots, for which
+the size is the width of the group.
+
+\begin{lemma}\label{porous}
+Fix $K\ge 100(C_0+1)$. One can select a nonempty subset for
+each request and positive weights $\lambda_t$ of sum one
+on each such subset so that the following properties hold.
+\begin{enumerate}
+\item For every selected $t$, and $d_t\le v\le K u$,
+\begin{equation}\label{markercontrol}
+ m(\mathbb B(t,v))\le C(v/u)m(\mathbb B(c,3K u)).
+\end{equation}
+\item For every interval of radius $v\le K u$,
+\begin{equation}\label{smallball}
+        \sum_{t\in \mathbb B(y,v),\ d_t\le v}\lambda_t
+                       \le C (v/u)^{1/2}.
+\end{equation}
+\item If $u'\ge u$ and the request of scale $u'$ was processed
+earlier, no selected center $t$ of size $d_t\le\rho u$ of the current request is
+within $\rho u$ of a selected center $t'$ of the earlier
+one with $d_{t'}\le K u$. Here $\rho>0$ is fixed, independent
+of $B$ and the number of levels.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Process requests in decreasing order of $u$, with any tie
+rule. First discard centers violating \eqref{markercontrol}
+with a sufficiently large constant $C$. If the mass on
+the right vanishes there are no violations. Otherwise choose
+one violating interval for each such center and take a disjoint
+subfamily greedily by decreasing radius. All these intervals
+lie in $\mathbb B(c,3K u)$, so the sum of the selected radii is
+at most $u/C$. The size intervals $\mathbb B(t,d_t)$ of the violating
+centers are covered by the threefold enlargements. This loses
+at most $\kappa u/4$ in the size sum.
+
+We describe how the weights will be chosen once a size sum
+of at least $\kappa u/2$ remains. Start with normalized length
+on the union of the remaining $\mathbb B(t,d_t)$. Enclose the union
+in an interval of length $C' u$, for fixed $C'$.
+Subdivide it into four equal parts. Keep the two of largest
+mass, or just one if the second has zero mass. Multiply the
+retained masses by a common factor of at most two to restore
+the original mass. Repeat inside every retained interval,
+with fixed conventions for grid boundaries. Stop when a grid
+interval is shorter than the smallest $d_t$. Give each center
+the final mass in its size interval and keep only positive
+weights. At depth $j$, any grid interval has mass at most
+$C 2^{-j}$ because its initial mass was at most $C4^{-j}$.
+The same square-root bound in relative length holds for an
+arbitrary interval by using a comparable grid length, or by
+the density bound at the last stage for shorter intervals.
+This proves \eqref{smallball}, using $\mathbb B(y,2v)$ for the
+corresponding pieces of the mass.
+
+The retained centers of any one request satisfy a further
+local estimate. In an interval of length $s$, the centers
+with sizes at most $s$ can be covered by at most
+$C (s/l)^{1/2}$ intervals of length $l$, for $0<l\le s$.
+Indeed the support of the retained length has this property
+down to the last grid length. An interval at the starting
+scale meets a bounded number of comparable grid intervals,
+and each has at most $2^j$ retained descendants $j$ steps later.
+If the starting scale exceeds the whole grid, start at the root.
+For centers of sizes at most $l$ use the support estimate with a
+constant enlargement. For sizes between $a$ and $2a$,
+$l\le a\le s$, use this estimate at scale $a$ instead.
+Each contributing interval sees only a bounded number of
+centers by disjointness. Summing the resulting geometric series
+gives the claim. For $l$ below the last grid length the first
+group is empty and the second argument still applies.
+
+Now also exclude centers within $\rho u$ of the indicated
+earlier centers. Only $O_K(1+\log(1/\rho))$ earlier requests
+can be relevant. For $u\le u'\le 10K u/\rho$, their grid
+lengths belong to at most $O_K(1+\log(1/\rho))$ levels,
+and the earlier request center must be within $O_K(w')$
+of $c$. For larger scales at most one earlier request
+can contribute. Two of them would have selected centers
+within $2(C_0+1)u$ of one another, both with size at most
+$K u$, contrary to the separation already imposed.
+The local cover just proved, on an interval of length
+$4K u$, shows that the excluded region has length
+$O_K(\rho^{1/2}(1+\log(1/\rho))u)$. It also bounds the
+length of its $\rho u$-neighborhood by the same estimate.
+
+Only discard candidates with $d_t\le\rho u$ in this last
+step. Their size intervals fit in the enlarged exclusion,
+so the lost size sum is at most $\kappa u/4$ for fixed
+sufficiently small $\rho$. Larger candidates need no such
+separation because a test cannot see them at a small scale.
+This completes the induction.
+\end{proof}
+\begin{lemma}\label{telescope}
+For each request $i$ use the sites chosen above and write
+\[
+          v_i=\min_{t\text{ chosen at }i}
+                         (|x-t|+h+d_t),\qquad h\ge0.
+\]
+Suppose that there is one marker $a$ satisfying
+$|x-a|\le C_* v_i$ for every $i$, where $C_*$ is fixed.
+If $\mathcal I$ is any subset of requests, then
+\[
+           \sum_{i\in\mathcal I}\log^+(u_i/v_i)
+             \le C\bigl(\#\mathcal I+\log\#\mathcal M\bigr).
+\]
+Here $\log^+ q=\max(0,\log q)$ for $q>0$.
+\end{lemma}
+\begin{proof}
+Choose a constant $b$ larger than $10(C_*+K+C_0+1)/\rho$.
+It suffices to use the indices with $v_i<u_i/b^3$.
+Let $t_i$ attain the minimum. At each such index the marker
+count estimate gives
+\[
+ \log(u_i/v_i)\le C+
+           \log\frac{m(\mathbb B(a,b u_i))}{m(\mathbb B(a,b v_i))}.
+\]
+Indeed the inner interval fits in $\mathbb B(t_i,2b v_i)$ and
+$\mathbb B(c_i,3K u_i)$ fits in the outer interval. The denominator
+is positive.
+
+If $i$ precedes $j$ among these indices then $v_i\ge
+\rho u_j/2$. Otherwise $t_i$ would have size below $K u_j$
+and be within $\rho u_j$ of the new center $t_j$ of size
+less than $\rho u_j$. Enlarge the inner radius in the estimate above to get
+\[
+       \log(u_i/v_i)\le C+
+          \log\frac{m(\mathbb B(a,b u_i))}{m(\mathbb B(a,2b v_i/\rho))}.
+\]
+This follows by the same argument, applying
+\eqref{markercontrol} at $4b v_i/\rho$. Now each denominator
+is at least the next numerator. The product of the ratios
+is at most $\#\mathcal M$, as asserted.
+\end{proof}
+\section{Where the sites come from}\label{sec:supply}
+
+We give the details for increasing $n$ and put $T=\log n$.
+Constants may depend on a fixed $0<\tau<1/100$. They will
+be independent of the two spacings chosen later.
+For a root $z$ use the clearance
+\[
+                d(z)=\min(1,\inf_{x\in X}D_{x,h(x)}(z)).
+\]
+For all the original occurrences $d(z)\ge n^{-3}$ for
+sufficiently large $n$. In fact if $h(x)<1$, the product of
+distances at $x-\mathrm i h(x)$ is at least $\mathrm e M$.
+The Bernstein--Walsh bound for the interval gives
+$1\le C n\sqrt{h(x)}$. As every height has this lower bound, so does the
+clearance of any point. We continue to count
+all occurrences in growth estimates, even when a group is set
+aside for separate treatment.
+
+\subsection{Counts used to make a request}
+Write
+\[
+ m_x(u)=\sum_z\frac{u^2}{u^2+|x-z|^2},\qquad
+ A_e(u)=n+\sum_z\frac{1}{u+|z-e|}\quad(e=\pm1).
+\]
+The notation $m_x(u)$ for this smoothed root count is distinct
+from $m(B)$ for the number of markers.
+For an endpoint $e$ put $r_e=\min(1,\inf_{x\in X}D_{x,h(x)}(e))$.
+We recall the following growth facts and specify their uses.
+\begin{enumerate}
+\item By the semicircle estimate and its local count bound
+\cite[Sec.~5]{Stability}, for $C_* h(x)\le u\le v\le1-|x|$,
+\begin{equation}\label{press8}
+ 1/h(x)\lesssim m_x(u)/u\lesssim m_x(v)/v.
+\end{equation}
+When $u\le c_0(1-|x|)$ for a sufficiently small absolute $c_0$,
+the count at distance $D_{t,h(t)}\le w$ for any $|t-x|\le4u$
+is $O(m_x(u) w/u)$ for $0<w\le u$. Apply that bound at a
+large fixed multiple of $u$ using
+$m_x(Cu)\le C^2 m_x(u)$ and distance at most $\sqrt2 w$
+to the lower probe. A capped height gives an empty count at
+the small scales used here.
+
+\item By the endpoint estimate \cite[Sec.~4]{Windows},
+for $r_e\le u\le v\le1$,
+\begin{equation}\label{end8}
+ u A_e(u)\gtrsim\sqrt{u/r_e},\qquad
+ A_e(u)\lesssim \sqrt{v/u}\,A_e(v).
+\end{equation}
+Near $e$ the estimate used there is
+\[
+ \log(|P(w)|/M)\lesssim
+        u A_e(u)\min(1,\sqrt{|w-e|/u})
+                      \quad (|w-e|\le10u).
+\]
+In particular when $r_e\le v\le u$ the count within $v$
+of $e$ is $O(\sqrt{uv}\,A_e(u))$ by Jensen's formula at
+the lower probe within $2r_e$ of $e$, or by a limit.
+Use this argument at small $v$, where the height is
+uncapped. For $v$ comparable to $u$ use the definition of
+$A_e(u)$.
+
+At tests with $|t-e|$ between $\eta u$ and $4u$, for fixed
+$\eta>0$, the count at smoothed distance at most $w\le u$
+is $O_\eta(w A_e(u))$. For $w$ small compared with $\eta u$
+use an upper and a lower half disk of radius comparable to
+$\eta u$ at $t$, with zero log bound on the diameter
+and bound $O(u A_e(u))$ on the semicircles. The resulting
+bound within $10w$ is $O_\eta(w A_e(u))$ by the disk
+Poisson kernel with odd reflection. Apply Jensen's formula
+on a circle of radius $4w$ at the lower probe. If $h(t)>w$
+the count is zero. For larger $w$ use the definition of $A_e$.
+The same interior argument at distance at least $\eta$
+from the ends gives $O_\eta(nw)$ when $u=1$. A count in a disk
+of radius $v$ at either end with a lower probe within $2v$
+is $O(n\sqrt v)$ by ordinary interval growth and Jensen.
+\end{enumerate}
+
+We use the following requests. The rules deciding which
+ones to keep appear in Section~\ref{sec:paths}.
+\begin{itemize}
+\item An interior request is centered at a witness $c\in X$,
+with $C_* h(c)\le u\le c_0(1-|c|)$ and $N=m_c(u)$.
+\item An end request is centered at $c=e$ with $u\ge r_e$
+and $N=u A_e(u)$.
+\end{itemize}
+In both cases $u\le 1/1000$, $N\ge T^{3000}$, and the disk
+$|z-c|\le u$ must contain at least $\tau N$ roots.
+The count in $|z-c|\le5u$ is at most $C N$, and
+$m_c(u)\le C N$ in both cases. At a request of either type
+the clearance of each root in this larger disk is $O(u)$,
+using the witness or the probe at the end.
+
+\paragraph{The reference.}
+For control of unbounded roots use the change of variables
+of \cite[Sec.~3]{Windows}. Choose $y=4$ or $6$ with at
+least half the occurrences outside $|z-y|<1$. Set aside the
+ones inside, to be signed separately. For the reference request
+use the retained list, $u=1$, $N=n$ and $c=0$. There is no
+disk condition here. The later transformation
+$W(z)=1/(4(y-z))$ puts the retained roots in a bounded set.
+If at least $n/8$ retained occurrences have $d(z)\ge1/20$,
+take a square of side $T^{-200}$ in transformed coordinates
+containing at least $T^{2000}$ of them and use a single site
+of weight one and size one. For the other reference case use
+only the retained occurrences with $d(z)<1/20$ as an initial
+pool. They are in a bounded region within $1/20$ of $I$.
+The nearer endpoints of the interval require the same
+precaution as in an end request.
+
+\subsection{A local change of two units}
+In a short horizontal interval, called a cell, we need to
+realize three possible signed counts on the same reserved
+list. Near the cell we allow a logarithmic error. At a distant
+test the first moment must also be controlled. We recall the
+construction from \cite[Sec.~2]{Spread}.
+The letters $v,a,M$ in the next lemma denote a cell center,
+a length and a local population parameter. The test log
+is $f_{x,h}(z)=\log D_{x,h}(z)$.
 
 \begin{lemma}\label{cell}
 Consider a group of at least $cM$ and at most $CM$ occurrences
@@ -524,1076 +1303,1054 @@ $O(a/D^2)$ times the total length of the opposite pairs
 gives the same estimate. This proves the lemma.
 \end{proof}
 
-\subsection{Finding enough cells}
-
-Here is the supply calculation for one request. We work
-in the original coordinates. Let $u\le1/10$ be its scale,
-$c$ a real center, and $N\ge T^{3000}$ an intensity parameter.
-In $|z-c|\le u$ suppose the count is at least $N/T^2$,
-and in $|z-c|\le 5u$ at most $C N$. The following three
-types of requests will be used.
+\subsection{Two kinds of candidates}
+For each request except the single-site reference just
+described we produce candidates satisfying \eqref{candidates}.
+The spacing constant $A$ may be any sufficiently large fixed
+number. In the end case it is enough to consider
+$u\ge T^{9000}r_e$. Put $a=uT^{-50}$. We will use the following
+two possibilities.
 \begin{enumerate}
-\item An interior request has a test at $c$ of height at
-most $u$ and distance $1-|c|\ge100u$ from the ends. On
-nearby tests, for $|x-c|\le 4u$, assume
-$\#\{D_{x,h}(z)\le w\}\le C N w/u$ for $0<w\le u$.
-\item An end request has $c$ an endpoint and a test within
-distance $2u$ of $c$ in the smoothed metric. For
-$w=10uT^{-12}$ assume the number of roots within $w$ of this
-end is at most $C N\sqrt{w/u}$.
-\item For the single reference request take $u=1$, $N=n$,
-use at least $n/2$ retained roots and omit the containing
-disk requirement. Roots with $d(z)<1/10$ are within
-$1/10$ of $I$. At each end assume the count bound of
-part 2 whenever some test is within distance $2w$ of that end.
+\item A group of at least $T^{2000}$ occurrences in a square
+of side $uT^{-200}$ with clearances at least $uT^{-120}$.
+Use one representative $p$ as the site, with
+$t=\Re p$ and $d_t=d(p)$.
+\item A cell on the real line centered at $t$ of length $a$,
+with the signings of Lemma~\ref{cell}. Use size $d_t=a$,
+and site $p=t+\mathrm i a$. Its clearance lies between $a$
+and $C a$.
 \end{enumerate}
-In all three cases assume the following finer local estimate.
-Put $a=u T^{-50}$. For a real $v\in I$ at distance at least
-$u T^{-12}$ from the endpoints that has a test with
-$|x-v|\le 3a$, $h\le a$, set
+
+First consider the occurrences in the disk of radius $3u$
+around the request center, or the retained list at the
+reference. For the reference in the second case above the
+ones with $d(z)\ge1/20$ need not be used as candidates.
+They will be counted as distant roots in the cell argument.
+If at least $\tau N/100$ available occurrences in this region
+have $d(z)\ge uT^{-120}$, discard those in squares with
+fewer than $T^{2000}$ such occurrences. The $O(T^{400})$
+squares lose $o(N)$ occurrences. Take the first type of
+candidate and keep disjoint $\mathbb B(t,A d_t)$ greedily in
+decreasing size. The resulting sum of sizes is $\gtrsim_\tau u$.
+Indeed if a retained size is comparable with $u$ there is
+nothing to prove. Otherwise, all occurrences removed on
+account of a retained interval are within $C_A d_t$ of
+a test witnessing its representative, since the heights
+of the roots are bounded by their clearances at these
+small sizes. In the interior use the local count bound.
+At an end, before forming squares discard the $O(\sqrt\eta N)$ occurrences
+within $2\eta u$ of that end. Take fixed $\eta$ small in
+terms of $\tau$. At the reference apply this discard only
+to roots of clearance below $\eta u$, at either end.
+The test needed in the count then exists within $4\eta u$
+of that end, so the same estimate holds with $N=n$.
+The remaining small representatives have witnessing tests a
+distance at least $\eta u$ from the ends, taking the
+small-size threshold sufficiently low in terms of $\eta,A$.
+The preceding counts show that at most $C_{\tau,A} N d_t/u$
+occurrences are charged to each kept interval. This proves
+the lower bound.
+
+We give details for the second possibility, to ensure a
+positive fraction of length even when the cells carry very
+different populations. Call a root thin when $d(z)<uT^{-120}$.
+In $|z-c|\le u$ there are at least $\tau N/2$ thin
+occurrences after removing those within $10\eta u$ of the
+ends in the end and reference cases. For the reference use
+the initial pool in place of the disk. We may take $\eta$
+still smaller in terms of $\tau$. Thin roots have real parts
+in $I$ after these exclusions. Divide the line into cells
+of length $a$. Write $m_t$ for the thin population and
+$M_t=\sum_z a^2/(a^2+|z-t|^2)$ for the full smoothed count
+at their midpoint $t$. Use the cells with $m_t>0$ meeting
+the surviving region, taking all thin roots in those cells.
+We have
 \[
-             M_v=\sum_{z}\frac{a^2}{a^2+|z-v|^2},
+                  \sum_t M_t\lesssim N .
 \]
-summing over the full input. On every test with
-$|x-v|\le4a$, the count at distance $w\le a$ is
-$O(M_v w/a)$. In the interior and end cases assume
-$\sum_z u^2/(u^2+|z-c|^2)\le C N$.
-The reference request uses a compactifying map for
-unbounded roots as specified below.
+In the disk of radius $5u$ each root costs $O(1)$ by
+spacing. Each farther root costs at most
+$C(a/u) u^2/(u^2+|z-c|^2)$ by counting the $O(u/a)$ cells.
+At the reference use $n$ terms and the same spacing estimate.
 
-Suppose first that at least $N/T^3$ occurrences in the
-target disk (in the reference case, among the retained
-roots) have $d(z)\ge u T^{-120}$. A square of side
-$u T^{-200}$ contains at least $T^{2000}$ of these.
-For the reference use squares in the bounded new coordinates,
-where clearances are comparable. A reserved even group
-of $2\lceil T^4\rceil$ such occurrences can support any
-even load of size at most $T^3$. At the reference, comparisons are in transformed coordinates,
-up to a test-independent constant in the original logs.
-Use a single site near
-one of the occurrences for the control. Its represented
-scale is $u$.
+Consequently cells with $m_t\ge c_\tau M_t$ and
+$m_t\ge T^{110}$ contain $\gtrsim_\tau N$ thin occurrences.
+Each has $m_t\le C_\tau Na/u$ by the local counts applied
+at a witness for one member of the cell. Also the count
+at distance $w\le a$ from any test seeing a member at
+distance at most $a$ is $O(M_t w/a)$ by \eqref{press8}
+and its local count estimate centered at the same witness
+on a fixed multiple of scale $a$. The comparison of smoothed
+counts follows by the triangle inequality. This verifies
+the conditions of Lemma~\ref{cell}, with $M=m_t$ and the
+clearance bound since $uT^{-120}\le aT^{-60}$.
+The existence of a nearby test gives the upper clearance
+bound at $t+\mathrm i a$. Selecting separated midpoints
+greedily loses only a constant factor in the number of
+cells. This proves \eqref{candidates}.
 
-Otherwise one needs the following argument, since a single
-location of large multiplicity might be unavailable. Use only
-the occurrences of clearance below $u T^{-120}$, called
-thin in this calculation. Retain at least $N/(2T^2)$
-of them in the target region, away from the two endpoints
-by $10uT^{-12}$. For an interior request no removal is
-needed. For an end request use the count bound there.
-At the reference a thin occurrence in an end region
-supplies the test needed in the counting assumption.
-The real parts of the retained thin occurrences lie in $I$.
+Apply Lemma~\ref{porous}, with large fixed $K$, to the
+resulting lists, using the grid specified later. The reference
+can be treated separately using only \eqref{smallball}.
+For the second type this gives
+$\lambda_t\le C T^{-25}$. We can take the spacing constant
+$A$ much larger than the constant $C_1$ in Lemma~\ref{cell}.
+Indeed the local population and packing bounds in the second
+case were fixed before choosing $A$.
+\section{A common potential for the requests}\label{sec:energy}
 
-Divide the real line into cells of length $a$, with midpoints
-$v$. We explain a useful precaution about the edge of a
-counting region. In a larger disk of radius $3u$ allow
-additional roots of any clearance. If there are at least
-$N/T^4$ occurrences there of clearance at least
-$uT^{-120}$, use the preceding single-site construction in
-that larger disk. All roots in this disk have clearance
-$O(u)$ by the requesting test. At the reference consider
-only retained roots, as before. All roots set aside in the
-compactification are a fixed distance from $I$.
+We extend the minimization in \cite[Secs.~3--4]{Spread}, now
+with unequal weights and with circles at two different
+resolutions. Keeping a fixed fraction of the clearance as
+a radius at the larger sites avoids a logarithmic loss at
+each level. In this section the number of levels is
+$O(1+T/L)$ where $L=\log B\ge1$, and the total number
+of requests is $n^{O(1)}$. The constants implicit in these
+two assumptions are absolute.
 
-Consider cells with $m_v>0$ and centers $v\in I$ in successively enlarged horizontal
-windows of radii $u+2a+j u T^{-18}$ about $c$, and distance
-at least $5uT^{-12}-j uT^{-18}$ from either end, for
-$0\le j\le \lceil 10\log T\rceil$. For the reference omit
-the first restriction. Write $m_v$ for the number of thin
-occurrences in the cell and $P_j$ for the sum over these
-windows. The initial sum is at least $N/(2T^2)$ for large
-$T$ and all sums are $O(N)$. For some $j$ one has
-$P_{j+1}\le2P_j$. Then
+\subsection{Preparing the points}
+As in \cite[Sec.~6]{Stability} the roots set aside near $y$
+can be given balanced signs, with either unit total if their
+number is odd, and signed test sums $O(1)$ by bounded
+derivatives there. In this odd case put a temporary root
+at $8$ in the retained list and match its sign later.
+If $n$ is odd add a dummy at $10$. Both contribute bounded
+logs. The resulting list has even length. In the
+transformed plane use the centers and heights
 \[
-             \sum_{v\ {\rm in\ window}\ j} M_v\lesssim P_j .
-\]
-Indeed every root in the next window contributes $O(1)$
-by spacing. So do the at most $N/T^4$ thicker occurrences
-in the larger disk. A thin root in a cell outside the
-next window contributes $O(a/(uT^{-18}))$ by the tail
-sum on the grid. Outside the larger disk use
-$O((a/u)u^2/(u^2+|z-c|^2))$ for its contribution.
-The reference has only $n$ terms and roots omitted by
-compactification contribute $O(a)$ each by their distance
-from $I$. These estimates prove the display.
-
-Consequently at least a constant times $N/T^2$ occurrences
-in this window are in cells with $m_v\ge c' M_v$ and
-$m_v\ge T^{110}$, by taking $c'$ small and using the
-$O(T^{50})$ cells. Moreover $m_v\lesssim N T^{-10}$
-for every such cell. In the interior case use the
-witness for one thin occurrence and the count bound
-at distance $3a$. Near an end, the application below
-will use the bound $O(N\sqrt{a/u})$ for disks of radius
-$3a$ about such witnesses, and at the reference
-$O(n\sqrt a)$. We include these last two bounds as
-hypotheses for the supply calculation. In fact these
-arguments give $m_v\lesssim N T^{-25}$ in all cases.
-There are therefore at least $T^{20}$ qualifying cells.
-Choose exactly $J=\lceil T^{16}\rceil$ with their centers
-separated by $(100+4C_1)a$, and apply Lemma~\ref{cell} in each.
-Use $M=m_v$, so in particular $M\le n$. The thin branch
-requires $u T^{-120}>n^{-3}$ and hence $a\ge n^{-3}$.
-The size and packing hypotheses hold by $m_v\asymp M_v$
-and the finer estimate, using a nearby witness from
-the cell. A test seeing any member at distance at most
-$a$ has $|x-v|\le 4a$.
-
-The powers of $T$ in this construction serve only to separate
-the scales. In particular the $T^{20}$ candidate cells allow
-a fixed spacing factor as well as the choice of $T^{16}$
-sites up to rounding. No numerical thresholds for moderate
-degrees are inferred from these powers.
-
-For simultaneous availability we will take at most
-$O(T)$ colors and assign one color to each request,
-so that disks of the same color require disjoint
-occurrences. Within a request the cells use disjoint
-lists. Give the original occurrences independent uniform
-colors. There are at most $n^{O(1)}$ boxes or squares
-to consider in this proof, chosen before the coloring.
-In each box of size $T^4$ or more the probability of
-fewer than two occurrences of the required color is at
-most $\exp(-c T^3)$. The analogous bound for the
-single-site group of size at least $T^{2000}$ holds
-with the required $2\lceil T^4\rceil$ occurrences.
-The union bound gives all reservations simultaneously.
-\section{Scales and integer loads}\label{sec:net}
-
-There are two rounding problems. First the total assigned
-to each request must be even. Then that total must come
-from actual root signs. The first step uses a forest linking
-nearby requests. The second uses the order of the small
-cells along the line.
-
-We describe a construction at logarithmic spacing $L$, with
-a second parameter $H$. Throughout,
-\[
-      \log T\le L,\qquad 100L\le H\le T/10 .
-\]
-When constructing a grid round $L$ up so that $B=\exp L$ is
-a power of two. We only use parameters with $H/L$ tending
-to infinity or larger than a sufficiently large absolute
-constant.
-
-\subsection{Requests and the sites used in the energy}
-
-Use the subdivisions of $[-8,8)$ into $B$ equal children at
-each step, down to interval lengths less than $n^{-4}$.
-Mark the root interval for the reference request. At a
-nonroot interval of length $w$ allow one request with
-center $c$ in that interval and scale $u$ in $(w/B,w]$.
-There are no more than $C r T$ requests, $2\le r\le n$,
-and $w<1/1000$ at nonroot requests, as will hold for large
-$n$. The scale of the reference is one. The disk of
-radius $3u$ used for each reservation lies within a fixed
-enlargement of the interval. Thus $O(T/L+1)$ colors suffice
-in the supply argument, by using separate palettes per level
-and coloring interval indices periodically modulo $20$.
-Every chosen list is even. Write $J_i=1$ for the single-site
-case at request $i$, and $J_i=\lceil T^{16}\rceil$ in the
-case with small cells. The sites which will represent this
-request need not be original roots.
-
-\par\smallskip\noindent\textbf{Putting the roots in a bounded region.}
-We recall the coordinate change of \cite[Sec.~5]{Windows}.
-Choose $y=4$ or $6$ so at least half the original list is
-outside $|z-y|<1$. Set aside the list inside that disk,
-to be signed by the smooth test partition of
-\cite[Sec.~6]{Stability} with total zero if even, and
-either unit if odd. Its signed log is $O(1)$ on all
-tests by the bounded derivatives there. For an odd list use
-a temporary root at $8$, matching its sign at the end.
-Also add a root at $10$ if the original degree is odd.
-Both dummies affect eventual log bounds by at most a constant.
-All growth and supply estimates use the original list,
-except for the specified restriction on the reference.
-The other reservations avoid the set-aside disk. Put
-\[
- W(z)=\frac1{4(y-z)},\qquad
  X'=\frac{y-x}{4((y-x)^2+h^2)},\qquad
  H'=\frac{h}{4((y-x)^2+h^2)} .
 \]
-Then
+For $f_{x,h}(p)=\log D_{x,h}(p)$ one has
+\begin{equation}\label{transform8}
+ f_{X',H'}(W(p))=f_{x,h}(p)-\log|y-p|
+                   -\log(4\sqrt{(y-x)^2+h^2}).
+\end{equation}
+We use $d'$ for clearance in the new coordinates, still
+capped at one. It is $1$-Lipschitz and comparable with $d$
+on retained points by this formula, including at large
+$|p|$. The map and its inverse on the image have bounded
+Lipschitz constants in the bounded neighborhoods of the
+nonreference requests.
+
+Throughout, $0<\gamma<1/1000$ will be chosen small. In the
+transformed plane take a maximal subset of the selected
+square sites, including the single-site reference if present,
+separated by at least $\gamma$ times the larger clearance.
+Use these as physical sites. Redirect each remaining square
+site to a conflicting physical site. Also redirect any cell
+site within $\gamma$ times the larger clearance of a physical
+site to the latter. In these changes the clearances are
+comparable by the Lipschitz property. Except at the reference,
+in original coordinates the displacement is $O(\gamma d_t)$.
+In particular the order of the real parts within a request
+is unchanged. A physical site can now serve several requests.
+A cell site redirected in this way requires no cell signing.
+It still has the weight bound of its original cell.
+
+Reserve one group of $2\lceil T^5\rceil$ occurrences at each
+physical site in its original square. Implement the retained
+cell sites by Lemma~\ref{cell}. To make the reservations
+simultaneously, color the original occurrences independently
+and uniformly with $O(1+T/L)$ colors. Assign one color per
+request, with separate palettes at each level and a separate
+reference color. A fixed palette size suffices since the
+candidate regions lie in fixed enlargements of the grid
+intervals. A physical site uses only its original request's
+color. Within a request the chosen groups are disjoint.
+Every relevant box of size at least $T^4$ has two occurrences
+of the assigned color and every physical square has enough
+for its whole group with positive probability. Indeed the
+failure probability for each is at most $\exp(-cT^3)$ by
+the binomial tail bound, and there are only $n^{O(1)}$
+boxes. Take a successful coloring.
+
+After removing the reservations, pair remaining points
+greedily within $\gamma$ times the larger clearance.
+Take the signs of the pairs opposite. Among the unpaired
+points, if one is within $\gamma/10$ times the larger clearance
+of a physical site, attach it to the physical group as one
+extra occurrence. Each point and site is involved in at most
+one such attachment. Write $\delta_i$ for the parity assigned
+to a request, initially zero. For each attachment toggle
+the parity at the original request of the physical site.
+The unpaired and unattached points are the base points.
+The number of base points plus $\sum_i\delta_i$ is even.
+
+We can give the short pairs opposite signs and choose the
+signs on the attachments so the error, compared with moving
+each attachment onto its site, totals at most $C\gamma T$
+on all tests. Apply the short pair estimate
+\cite[Sec.~5]{Windows} in each dyadic range of the smaller
+clearance. All these clearances exceed $c n^{-3}$. At an
+attachment, whichever sign is chosen, the remaining group
+will later supply the complementary even load. Its capacity
+will exceed all the required loads.
+
+For a retained cell site with initial transformed clearance
+$D\asymp a$, allow displacement at most $\gamma D/20$
+in the closed upper half-plane. This is $O(\gamma a)$
+in original coordinates. The new clearance is between
+$D/2$ and $2D$. The displacement keeps separation from
+every physical site at least $\gamma/3$ times the larger
+final clearance. The following placement also avoids
+the base circles even when a cell begins at a base point.
+
+There is at most one base point in the disk of radius
+$\gamma D/5$ at the initial position. Two there would be
+closer than $\gamma$ times the larger clearance. Exclude
+the disk of radius $8\gamma^2D$ about that point, if present.
+This uses at most a fraction $51200\gamma^2$ of the area
+available, since at least half the displacement disk is
+available. If a base point is farther than $\gamma D/5$
+from the initial position, its distance after displacement
+is at least $3\gamma D/20$. By the Lipschitz property of
+clearance the maximum of the two final clearances is at
+most $2D$ plus their final distance. Thus in all cases the
+separation is at least $3\gamma^2$ times this maximum
+for $\gamma$ sufficiently small.
+
+For earlier retained cell sites within $\gamma D/5$ of the
+initial position exclude disks of radius $4T^{-80} D$.
+Their clearances and their cell lengths are comparable with
+$D$. At each level there are only a bounded number of relevant
+grid intervals, with $O(T^{50})$ cells per request. These
+exclusions have total area $O(T^{51}T^{-160}D^2)$.
+A position remains, and separation between cell sites is
+at least $T^{-80}$ times the larger clearance. Here again
+more distant sites pose no restriction by Lipschitz continuity.
+
+\subsection{Why the comparison now costs only a constant}
+Represent each base point and physical site by normalized
+arclength on a circle of radius $\gamma^3 d'$. Use radius
+$T^{-120}d'$ at the retained cell sites. The disks enlarged
+by $\gamma^{-1}$ are disjoint for $\gamma$ small enough
+and $n$ large. Use the same circle for every use of a
+physical site. Write $\beta_{ij}$ for the circle measure
+of site $j$ at request $i$, and
 \[
- f_{X',H'}(W(z))= f_{x,h}(z)
-           -\log|y-z|-\log\big(4\sqrt{(y-x)^2+h^2}\big).
+                      \mu_i=\sum_j\lambda_{ij}\beta_{ij}
 \]
-For sums of total zero this changes only a constant
-independent of the test. Write $d'(p)$ for the infimum of
-the transformed test distances at $p$, capped at one.
-It is Lipschitz with constant one. On retained sites
-$d'(W(z))\asymp d(z)$, also for unbounded $z$, by the
-formula. On the bounded region of the nonroot requests $W$
-and its inverse on the image have bounded Lipschitz constants.
-
-\par\smallskip\noindent\textbf{The remaining roots.}
-Remove the reserved occurrences. On the remaining list in
-transformed coordinates greedily pair sites at distance
-less than $T^{-8}$ times their larger clearance, as long as
-possible. Give each pair opposite signs. Applying the short
-pair estimate of \cite[Sec.~5]{Windows} in each dyadic
-clearance range gives a choice with total signed log error
-$O(T^{-7})$ on all transformed tests. The unpaired occurrences
-are the base points.
-
-Represent each request by $J_i$ artificial sites. For a
-single-site request start at the image of one reserved point.
-For a small cell with midpoint $v$ start at $W(v+\mathrm i a)$,
-using its own cell length $a=u T^{-50}$. At the start
-positions the transformed clearances are between $c uT^{-120}$
-and $C u$. For the lower bound use the imaginary part in
-the small-cell case, and for the upper bound use the requesting
-test or $u=1$. Move these positions by at most $uT^{-220}$
-in transformed coordinates, avoiding zero. They can be taken
-in the upper half-plane, so that all sites, including base
-points, have separation at least $T^{-300}$ times the
-larger of their clearances. Here and below take $n$
-sufficiently large.
-
-To check this, place the artificial sites one at a time.
-In a disk of radius $2uT^{-220}$ about a starting position,
-there is at most one base point by its clearance and the
-pairing rule. Earlier artificial sites there have request
-scales $u'$ with $c uT^{-120}\le u'\le C T^{120}u$.
-At each level at most a constant number of nonroot requests
-can contribute. Indeed the sites are within $C u'$ of the
-transformed request center, which has spacing governed
-by disjoint grid intervals of common length at least $u'$
-in original coordinates. The reference is just one more
-request. Thus $O(T^{17})$ sites need be avoided. The excluded
-disks may be taken of radius $C u T^{-300}$, of negligible
-total area compared with the allowed half disk. For a farther
-point the Lipschitz property of $d'$ ensures the required
-separation. This also proves that all changes in scale
-estimates are by absolute factors.
-
-\subsection{Rounding the total of each request}
-
-Write $\mathcal P$ for the set of requests. At a nonroot
-request define $F_i(x,h)$ as the average of $f_{x,h}$
-at the original coordinates of its artificial sites. At
-the reference use the average of the transformed logs
-plus $\log(4\sqrt{(y-x)^2+h^2})$. The latter expression
-is bounded in modulus by $C\log T$, by the clearance
-bounds at the reference. In joint sums of total zero,
-returning from the transformed tests to these conventions
-and to the original logs for base points costs only a
-test-independent constant. Write $w_i$ for the length of
-the marked interval, including $w_0=16$ at the reference.
-
-\begin{lemma}\label{tree7}
-There is a partition of the requests into classes so that
-whenever
+for its weighted mean. A base point is a single index of
+weight one. Denote the original center and scale of each
+index by $(z_i,d_i)$, taking $(c_i,u_i)$ at requests, $(0,1)$
+at the reference, and the original location and clearance
+at base points. Put
 \[
-    \max(w_i,w_j,|c_i-c_j|)\le e^{H}\min(w_i,w_j)
+      \ell_{ik}=\log\min(1,\max(d_i,d_k,|z_i-z_k|)).
 \]
-the two requests belong to the same class, using $c_0=0$
-at the reference. Given any real totals $m_i$ with even
-integer sums in each class, there are even integers $q_i$
-preserving every class sum and satisfying
+
+\begin{lemma}\label{energycost}
+For any two indices $i,k$, including equal indices,
+\[
+ \iint\log|z-w|\,d\mu_i(z)d\mu_k(w)
+                               =\ell_{ik}+O_{\tau,\gamma}(1).
+\]
+For an individual site $j$ at $i$ the corresponding
+integral against $\beta_{ij}$ and $\mu_k$ is bounded above
+by the same right side and equals it up to a bounded
+error when the two centers are separated by a sufficiently
+large multiple of the larger scale, or $d_k\gtrsim d_i$.
+\end{lemma}
+\begin{proof}
+The upper bound follows from the sizes and the change of
+coordinates. For widely separated centers use the distance
+between the transformed centers. Points outside a sufficiently
+large fixed disk have transformed clearance bounded below,
+and their separation from a nonreference request of small
+scale is bounded below as well. The clipping handles the
+remaining large distances.
+
+For the lower bound it suffices to show that the potential
+of $\mu_k$ is at least $\log d_k-O_{\tau,\gamma}(1)$ everywhere.
+At a base point this is the circle formula
+$\log\max(s,|v-p|)$ for radius $s$ and center $p$. For a
+request, the sizes $d_t$ are comparable with the transformed
+clearances of their final sites. Except for the single-site
+reference, the final centers have separation at least a
+constant times the larger size within that request, by
+\eqref{candidates} and the bounded coordinate changes.
+At distance $w\le d_k$ from any point, the sum of weights
+of centers of size $\le w$ within that distance is
+$O((w/d_k)^{1/2})$ by \eqref{smallball}. Indeed, if there
+is such a center, all original real coordinates in question
+are within $O(w)$ of the first one. Integrating this bound
+in $dw/w$ gives a constant for the negative log down to each
+size. Going from size to circle radius costs $O_\gamma(1)$
+for physical sites. For cell sites this further loss is
+$O(\log T)$ times the weight of at most a bounded number of
+nearby cells, each at most $C T^{-25}$. Here all cell sizes
+within the request are equal. This proves the potential bound,
+including for a single-site reference by its circle formula.
+Integrate first against the index of larger scale to conclude.
+\end{proof}
+
+\subsection{The minimum and its comparisons}
+Partition the requests into classes as in Section~\ref{sec:forest}.
+With a sign $\alpha_{i1}$ at each base point and arbitrary
+real loads $\alpha_{ij}$ at request sites, put
+\[
+    \nu=\sum_{ij}\alpha_{ij}\beta_{ij},\qquad
+                     S(z)=\int\log|z-w|\,d\nu(w).
+\]
+Minimize
+\begin{equation}\label{en8}
+             -\int S\,d\nu+
+             \sum_{i\ {\rm request}}\sum_j\frac{\alpha_{ij}^2}{\lambda_{ij}}
+\end{equation}
+subject to zero total and an integral total of parity
+$\sum_{i\text{ in class}}\delta_i$ in each class. This is
+feasible by the parity condition and the presence of the
+reference. Log energy is nonnegative at zero total by the
+Dirichlet integral, as in \cite[Sec.~3]{Windows}. Thus the
+positive penalty and closed constraints give a minimum.
+At each request the adjusted site means
+\[
+              \int S\,d\beta_{ij}-\alpha_{ij}/\lambda_{ij}
+\]
+are equal throughout its class by infinitesimal transfers.
+Write $V_i$ for this value, using the ordinary mean at base
+points. Set $a_0=V_0$ at the reference. Put
+\[
+   b_i=\log_n(1/d_i),\qquad m_{ik}=-\ell_{ik}/T,\qquad
+                     \Phi_i=(V_i-a_0)/T .
+\]
+Negative base signs give upper indices, positive ones lower
+indices. A request is both. For upper $i$ and lower $k$,
+\begin{equation}\label{comparison8}
+   \Phi_i-\Phi_k\le b_i+b_k-2m_{ik}
+                                      +O_{\tau,\gamma}(1/T).
+\end{equation}
+Indeed add $2(\mu_i-\mu_k)$, changing each participating
+request by twice its weights with the appropriate sign.
+This preserves all required parities and flips participating
+base signs. The linear term in the change is $-4(V_i-V_k)$.
+The quadratic term is at most
+$4T(b_i+b_k-2m_{ik})+O_{\tau,\gamma}(1)$ by
+Lemma~\ref{energycost}, since the penalty adds four per
+request. The equal-index case is immediate. In particular
+the comparison with the reference bounds each one-sided
+value by $b_i+O_{\tau,\gamma}(1/T)$.
+
+\begin{lemma}\label{pass8}
+Suppose one makes at most $C(1+T/H)$ such transfers at
+the minimum, including the possibility of none, maintaining
+valid signs. Here $H\ge1$ and $C$ is absolute. At the new
+charges use individual adjusted means at requests and ordinary
+means at bases, relative to the original $a_0$ and divided
+by $T$. Suppose the upper values are at most $U$ and
+the lower values at least $-V$, for $|U|,|V|\le 10$.
+Then every request load satisfies
+$|\alpha_{ij}|\lesssim T\lambda_{ij}$. The signed smoothed
+sums using the centers instead of the circles have range at
+most
+\[
+                      (U+V)T+O(\gamma T)
+\]
+on the transformed tests. All constants here are absolute
+for sufficiently large $n$ with fixed $\tau,\gamma$.
+\end{lemma}
+\begin{proof}
+Use the current signs in the definition of upper and lower
+indices. Center $S$ at $A=a_0+(U-V)T/2$ and let
+$M_*=\sup|S-A|$ on the plane. At a circle of negative net
+charge some charge there is negative, hence its true mean
+is at most $a_0+UT$. The reverse holds at a positive
+circle. The maximum can be taken on a negative circle by
+subharmonicity elsewhere on the sphere, and the minimum
+on a positive one, since the potential is harmonic at
+infinity. If every net charge is zero the potential is
+constant. In this case take the minimum before any transfers
+first. Either there are opposite nonzero charges at a
+shared circle, or all charges are zero and $a_0=0$ there.
+After transfers with every net charge zero the range is zero
+directly.
+
+On any circle of radius $s$ the oscillation is
+$O(\gamma M_*)$. In its concentric disk of radius
+$s/\gamma$ remove the potential of its own net charge
+and add a constant so the new harmonic function agrees
+with $S-A$ on the outer boundary. Its absolute value is
+at most $M_*$ there. Apply the interior gradient bound,
+noting that the removed term was constant on the inner
+circle. This proves $M_*\le (U+V)T/2+O(\gamma M_*)$
+when there is a nonzero net charge. In particular the
+initial minimum has $M_*=O(T)$ by \eqref{comparison8}
+with the reference and $b_i\le3$. Subtracting the adjusted
+means gives the asserted load bound there. All permitted
+transfers together preserve this order, including at
+shared sites.
+
+Finally, $f_{X',H'}$ is the log potential of the probability
+density
+$(H')^2/(\pi(|z-X'|^2+(H')^2)^2)$, or of a point mass
+if $H'=0$. This follows by radial integration. The smoothed
+sum on the circles therefore has range at most $2M_*$.
+At a circle with center $p$ the error of using its center
+is at most
+\[
+       C s^2(H')^2/(|p-X'|^2+(H')^2)^2
+\]
+per unit of charge by the disk mean estimate, and is zero
+when $H'=0$. Each net charge is $O(M_*)$ by comparing
+the circle averages on radii $s$ and $2s$. On the enlarged
+disk of radius $s/\gamma$ the displayed density is comparable
+to its value at $p$ since $s/\gamma\ll d'(p)$. Integrating
+over the disjoint disks proves a total error $O(\gamma^2 M_*)$.
+For zero net charges the center sum also vanishes and
+$U+V\ge0$ by the presence of requests.
+\end{proof}
+\section{Rounding to signs}\label{sec:forest}
+
+Here we prescribe a grid of length $16$ at the root and
+divide each interval into $B=\exp L$ children at each step,
+where $B$ is a power of two. Use at most $C T/L$ levels
+and at most $C rT$ requests, including the reference at the
+root. We assume $L\ge1$, $100L\le H\le T/10$. Write
+$F_i$ for the weighted average of the smoothed log tests
+at the final sites of a request in original coordinates.
+At the reference use transformed tests and add
+$\log(4\sqrt{(y-x)^2+h^2})$ as in \eqref{transform8}.
+These conventions cost only a common additive constant
+in sums of total zero. A consequence of Lemma~\ref{energycost}
+used below is that, at a nonreference request,
+\begin{equation}\label{control8}
+       F_i(x,h)=\log\max(u_i,D_{x,h}(c_i))+O_\tau(1).
+\end{equation}
+Indeed each site has smoothed distance at least $c d_t$.
+Use \eqref{smallball} and integrate in $dw/w$ as in that
+lemma up to distance $O(u_i)$. Farther away use direct
+distance comparison. At the reference $F_0=O_\tau(1)$
+by the same argument in transformed coordinates.
+Enlarge the fixed constants if needed at a single-site
+reference.
+
+\begin{lemma}\label{forest8}
+There is a partition of requests into classes such that
+\[
+  \max(w_i,w_j,|c_i-c_j|)\le \ee^H\min(w_i,w_j)
+       \quad\Longrightarrow\quad i,j\text{ are in the same class}.
+\]
+For arbitrary real totals $m_i$ with integral class sums
+of the required parity, one can choose integers $q_i$ of
+parities $\delta_i$ preserving all class sums and satisfying
 \[
  |q_i-m_i|\lesssim T/L,\qquad
  \sup_{x,h}\left|\sum_i(q_i-m_i)F_i(x,h)\right|
-       \lesssim H\sqrt{(T/L)\log(10rT)} .
+                \lesssim_\tau H\sqrt{(T/L)\log(10rT)} .
 \]
-The supremum is over the given tests.
 \end{lemma}
-
 \begin{proof}
-Use the construction of \cite[Sec.~2]{Windows}, recorded
-here to track the two parameters separately. Retain vertices
-with a marked descendant, including the vertex itself, at
-most $D=\lceil H/L\rceil+4$ levels below. At each retained
-vertex $V$ choose such a mark $\pi(V)$, using its own mark
-when present. Attach each retained parent to its first retained
-child if any, connect its retained children in a chain in
-horizontal order, and connect horizontally adjacent retained
-intervals of equal length. The classes are the components.
-For the displayed pair, take ancestors of common length
-at least the maximum on the left, with that length as small
-as possible. They are equal or adjacent and all the intervening
-ancestors are retained. The claim follows also at the root.
+This is the forest argument of \cite[Sec.~3]{Spread}.
+We include the bounds since the spacing $L$ can now be fixed.
+Retain vertices with a marked descendant at most
+$\lceil H/L\rceil+4$ levels below, including a mark at the
+vertex itself. A mark means a request. Each retained vertex
+uses such a descendant as representative, preferring itself.
+Join each retained parent to its first retained child if any,
+join retained siblings in a chain in horizontal order, and
+join adjacent retained intervals on the same level.
+The components give the classes. Indeed the two intervals
+in the display have equal or adjacent ancestors at the
+smallest common grid length at least the maximum on the left.
+All intermediate vertices are retained.
 
-Take any spanning tree per component. Its degrees are bounded.
-Direct edges to the top of this tree. For the subtree below
-each edge, take the negative of the sum of the $m_i$ on
-its marks, modulo two. Give the edge a random flow in this
-coset, using the two choices bracketing zero to obtain
-mean zero, independently from edge to edge. These flows
-have modulus at most two. Add outgoing minus incoming
-flow at $V$ to the load at $\pi(V)$. For unmarked vertices
-this difference is even and at a mark it gives the required
-parity by the subtree formula. The same is true at the top
-by the class sum. A mark represents only its own ancestors,
-so the individual bound follows by counting levels.
+Use a spanning tree per component, directed toward any
+one of its vertices. For the subtree below each edge take
+a flow in the coset of $2\mathbb Z$ given by the sum of
+$\delta_i-m_i$ on that subtree. Choose independently between
+the two possibilities bracketing zero with mean zero,
+using zero when possible. Add outgoing minus incoming
+flow at each vertex to its representative. This gives
+the required parities by subtraction on subtrees, with
+even contribution at unmarked vertices. The class totals
+are unchanged. Degrees are bounded, flows have modulus at
+most two, and a representative serves only its ancestors.
+These facts give the first bound.
 
-For a test the random error is a sum of independent flows
-times differences of represented logs. We check that the
-sum of squares of these differences is $O(H^2)$ per level,
-counting child chains at the parent level. A representative
-of an interval of length $s$ has sites at horizontal distance
-$O(s)$ from the interval, and of heights $O(s)$, with
-clearance at least $s\exp(-C H)$. On a nearby parent the
-differences therefore cost $O(H)$ on its parent-to-child
-edge and on adjacent-parent edges. Beyond distance $C_0s$
-from the test coordinate $x$ they cost $O(s/|x-c|)$ by
-differentiation, where $c$ is the parent midpoint and
-$C_0$ is sufficiently large. These squares sum as claimed.
-The root uses the separate bound on $F_0$.
+For a fixed test the error is a sum of independent flows
+times differences of the representative values. Their
+squared differences sum to $O_\tau(H^2)$ per level, counting
+a sibling chain at its parent. To see this a representative
+of a length-$s$ interval has scale between $s\ee^{-C H}$
+and $s$, and center within that interval. All nearby
+parent comparisons cost $O_\tau(H)$ by \eqref{control8}.
+At distance $v>C s$ from $x$ they cost $O(s/v)$
+by differentiation, summable in square. On a sibling chain
+of child size $l=s/B$, replace representatives by real
+child midpoints outside distance $C l$ of $x$, at cost
+$O(l/v)$ each. On a distant parent the sum of replacement
+costs and variation of the midpoint logs is $O(s/v)$.
+On a nearby parent the sum and variation on each remaining
+side are $O(1+\log B)$ by monotonicity and a harmonic sum.
+The bounded number of excluded edges and any crossing
+edge cost $O_\tau(H)$ each. Square the total variation
+on the chain. The reference uses its separate bound.
 
-On a child chain of child size $l=s/B$ replace a child
-representative by the real midpoint of that child in
-the log test, except within $C_0 l$ of $x$. The cost of
-each replacement is $O(l/v)$ at distance $v>C_0 l$ from
-$x$. On a parent farther than $C_0 s$ the sum of these
-costs and the total variation of the midpoint tests are
-both $O(s/|x-c|)$. On a closer parent the sum costs
-$O(1+\log B)$, and the variation on each remaining side
-has that same bound by monotonicity. The bounded number
-of exceptional edges and the possible crossing edge cost
-$O(H)$ each. Squaring the total variation on each chain
-proves the claim.
-
-It suffices to check a net of $\exp(O(\log(10rT)))$ tests.
-Use all nonroot artificial sites and a fixed extra site
-at $3$ in original coordinates. Group tests by a nearest
-such site and a dyadic range $[v,2v)$ of its test distance.
-There are $O(rT^{17})$ sites, $O(T)$ ranges and each
-group lies in a square of side $4v$. Take a representative
-per occupied square of side $v/(100rT^{10})$ in a subdivision.
-The nonroot logs change by $O((rT^{10})^{-1})$ within
-such a square. For the reference use the same argument with its $J_0$
-inverse images added to the list. They have clearance at
-least $cT^{-120}$, the extra site keeps the minimum distance
-bounded above, and all test-independent constants cancel
-in differences. Thus the extension costs $O(1)$. The sum of squares
-is $O(H^2 T/L)$ over the levels. Hoeffding's inequality
-and the union bound prove the assertion.
+A net with at most $(10rT)^{C}$ tests suffices. Group
+the tests by a nearest original-coordinate site and a
+dyadic range $[v,2v)$ of its smoothed distance, adding
+a site at $3$ to bound $v$ and including inverse images of
+the reference sites. There are $O(r T^{51})$ sites and
+$O(T)$ ranges, with each group in a square of side $4v$
+in the $(x,h)$ plane. Use one test per occupied square
+of side $v/(100rT^{10})$ in a subdivision. All site logs
+change by $O(1/(rT^{10}))$, including at the reference
+by \eqref{transform8}. The extension thus costs $O(1)$.
+The independent bounded differences estimate and a union
+bound prove the result.
 \end{proof}
+
+\subsection{Errors inside a request}
+At each request take the real loads after the transfers
+of Lemma~\ref{pass8}. Use $m_i=\sum_j\alpha_{ij}$ in
+Lemma~\ref{forest8} and change each site load to
+\[
+               b_{ij}=\alpha_{ij}+(q_i-m_i)\lambda_{ij}.
+\]
+This implements precisely the error in that lemma.
+The loads still satisfy $|b_{ij}|\le C T\lambda_{ij}$.
+At every site we now want an integer, even except at sites
+assigned the parity of an attached occurrence. At each such
+site this odd parity is used only once, at the original
+request.
+
+For one request omit $i$ and order the sites by $t_j$.
+Round every prefix to the next integer of its required
+parity, or round all prefixes down in the same way.
+The last prefix is already correct. The differences $l_j$
+of the rounded prefixes therefore sum to $q_i$, and
+the prefix errors of $e_j=l_j-b_j$ have constant weak sign
+and modulus below two. On a remaining cell $|b_j|<1$,
+so $l_j\in\{0,\pm2\}$. Use the cell signing of total $l_j$.
+On a physical site sum all the assigned integers, subtract
+the already chosen sign of its attachment if present,
+and use the remaining even total on the reserved group.
+The capacities suffice since a physical site is used at
+most once by a request and by $O(1)$ requests per level.
+For the latter assertion a use puts the site within $O(u_i)$
+of the request's center, with $u_i\le w_i$, apart from
+the single reference. The sum of the absolute integers at
+one physical site is thus $O(T^2)$.
+
+For the moment work with the integer point loads at physical
+sites. At a request set
+\[
+          v_i=\min_j(|x-t_j|+h+d_{t_j}),\qquad
+          D=D_{x,h}(c_i).
+\]
+Write $E_i$ for the difference from the desired logs with
+loads $b_{ij}$, using actual signs inside the cells. For a
+nonreference request we claim
+\begin{align}
+ |E_i|&\lesssim_\tau 1+\log^+(u_i/v_i),\label{near8}\\
+ E_i&= A_i\,\partial_t f_{x,h}(c_i)
+        +O_\tau(T^{-6}u_i/D+u_i^2/D^2)
+               &&(D>C_2 u_i),\label{far8}
+\end{align}
+where $C_2$ is a sufficiently large constant, $|A_i|\lesssim u_i$
+and the two rounding choices give opposite weak signs for
+$A_i$. At the reference we need only $O_\tau(1+\log T)$,
+since $v_i\gtrsim T^{-120}$ or the reference uses one site.
+
+Here are details of \eqref{near8}. For a final site $p_j$
+its distance $D_{x,h}(p_j)$ is comparable with
+$|x-t_j|+h+d_{t_j}$ by the displacement and clearance bounds.
+In the sum of the $e_j$ times the site logs, first use
+$\log\max(v_i/4,D_{x,h}(t_j))$. The variation along the list
+is $O(1+\log^+(u_i/v_i))$ by monotonicity on each side of
+$x$. This controls the sum by the prefix bound.
+At most one site satisfies $d_{t_j}>|x-t_j|+h$ by
+disjointness. At this site the change to the true site log
+is $O(1+\log^+(u_i/v_i))$ by the size and clearance bounds.
+All other sites have $|x-t_j|+h\ge v_i/2$, so there is no
+clipping. On a ring $v\le |x-t_j|+h\le2v$ such changes are
+$O(d_{t_j}/v)$ and sum to $O(1)$ since the size intervals are
+disjoint. There are $O(1+\log^+(u_i/v_i))$ rings up to a
+constant times $u_i$, and larger distances are immediate.
+
+For remaining cells use Lemma~\ref{cell}. Inside a constant
+multiple of $a$ the error is $O_\tau(\log T)$ and
+$v_i\lesssim a=u_i T^{-50}$ absorbs it. Outside this range
+use $O_\tau(a/D_{x,h}(t_j))$ for the change per cell and
+the same ring sum. This proves \eqref{near8}.
+For the reference with many sites one can perform the same
+estimate in bounded original coordinates. Conversion to
+transformed coordinates costs a common constant in the
+test sums, and the weighted average and actual sums have
+matching total.
+
+For \eqref{far8} use
+$y_j=\Re p_j$ at a physical site, and the real first moment
+from Lemma~\ref{cell} at a remaining cell. These $y_j$ are
+increasing by the choice of $A$. The first moment error is
+\[
+                   A_i=\sum_j e_j(y_j-c_i).
+\]
+Summation by parts gives its size and signs. For the quadratic
+remainder on real $y_j$ the derivative is $O(u_i/D^2)$,
+so the same summation costs $O(u_i^2/D^2)$. The vertical
+displacements at physical sites cost
+$O(\sum_j d_{t_j}^2/D^2)$ since the vertical derivative at the
+real line vanishes. For cell targets use the absolute load
+bound $\sum_j|b_j|\le CT$, giving a cost $O(Ta/D)$
+in replacing them by the $y_j$. The remaining cell errors sum
+to $O_\tau(T^{-8}u_i/D+u_i^2/D^2)$ by Lemma~\ref{cell}
+and disjointness. These estimates prove \eqref{far8}.
+
+\subsection{Adding the errors}
+
+On a nonroot level order the requests by $c_i$, and use the
+choice of rounding that keeps the running sum of the $A_i$
+within $C w$. Outside $|x-c_i|\le C_3 w$ with $C_3>C_2$,
+the derivative in \eqref{far8} has size and total variation
+$O(1/v)$ on either side of a ring of radius $v$.
+The first moments thus cost $O(w/v)$ there. The same bound
+holds for the quadratic errors since there are $O(v/w)$
+requests in the ring. The remaining linear errors cost
+$O_\tau(T^{-6})$ per ring with $O(T)$ rings. This gives
+$O_\tau(1)$ per level.
+
+There are only a bounded number of nearby requests per level.
+For every test choose a marker within its interval of radius
+$R_x$. It is within $C v_i$ of $x$ for every nonreference
+request. In fact an original root is within $O(d_{t_j})$
+of the projected center, including in the cell case.
+Thus \eqref{near8} and Lemma~\ref{telescope} bound the
+total error over these nearby requests by
+$O_\tau(T/L+\log(2r))$.
+Replacing point charges at the physical sites by the actual
+square members costs $o(1)$ in total. At one group there
+are $O(T^5)$ roots within $O(uT^{-200})$ of the original
+site with clearance at least $uT^{-120}$, using its original
+request scale. Each nonreference
+group thus costs at most
+\[
+          C T^{-75} d_t/(|x-t|+h+d_t).
+\]
+For a fixed request the sum without $C T^{-75}$ costs
+$O(1+\log T)$ nearby by disjointness on rings down to
+$uT^{-120}$, including at most one oversized site.
+For $D>C_2 u$ it costs $O(u/D)$. Summing over the grid
+as in the preceding ring count gives $o(1)$.
+Use the same near estimate at a bounded reference
+with several square groups.
+Use transformed coordinates directly for the
+single-site reference.
+
+Combining the estimates and returning to the original
+coordinates by \eqref{transform8}, the two bin degrees differ
+by at most one. At every test the twice log magnitudes of the
+bin products on the real line are bounded by the full smoothed
+log plus and minus the signed smoothed sum, respectively.
+The former is at most $\log M+1$. Using the two suprema
+separately therefore gives
+\begin{equation}\label{master8}
+ \log\frac{\|P_1\|_X\|P_2\|_X}{M}\le
+ \frac{U+V}2 T+C\gamma T+
+ O_{\tau,\gamma}\left(\frac TL+\log(2rT)
+                 +H\sqrt{(T/L)\log(10rT)}\right).
+\end{equation}
+The constant multiplying $\gamma T$ is absolute.
+\section{How much of the logarithm can be saved?}\label{sec:paths}
+
+All lengths in this section are measured in units of $T=\log n$,
+except for $L,H$ and where stated otherwise. Take $L,H$
+fixed, with $100L\le H$, and let $n$ be sufficiently large.
+In the full version take $X=I$. The interior version uses
+the stated condition on witnesses. Fix a test within twice
+the clearance of each original root of clearance below one,
+choosing the required interior witness when applicable.
+The two dummies have clearance one.
+
+\subsection{The requests}
+For the witness $x$ of an occurrence of clearance $d$
+consider all dyadic scales
+\[
+ T^{9000}d\le u\le\min(c_0(1-|x|),16/B).
+\]
+Request a control at $x$ if the count in $|z-x|\le u$
+is at least $\tau m_x(u)$. Use $c_0$ as in \eqref{press8}
+and also take $c_0\le1/100$. In the full version also
+request a control at $e$ for dyadic
+$T^{9000}r_e\le u\le16/B$ when the count in $|z-e|\le u$
+is at least $\tau u A_e(u)$. Equations \eqref{press8}
+and \eqref{end8} give $N\ge T^{3000}$ in both cases.
+Take $B$ sufficiently large that $16/B\le1/1000$.
+
+Use the grid in Section~\ref{sec:forest}, assigning $u$
+to the level $w/B<u\le w$. In each grid interval keep one
+request, if present, giving priority to the ends. Keep the
+reference at the root. There are $O(T/L)$ levels and
+$O(rT)$ retained requests. Indeed every interior request
+center has a marker within $2d\le w$ using its defining root,
+and the ends add at most two intervals per level.
+Perform the preceding site selection and energy minimization
+on the retained requests.
+
+A request originally at scale $u$ has a substitute at distance
+at most $B u$ and scale between $u/B$ and $B u$.
+For two requests of scales $u\ge v$ at distance $O(u)$,
+\eqref{comparison8} at their substitutes costs at most
+$\log_n(u/v)+O_{\tau,\gamma}(L/T)$. The same holds with
+the smaller request replaced by a target of scale $v$.
+When the natural log ratio is at most $H/2$ the substitutes
+are in the same class by Lemma~\ref{forest8}. In this case
+the comparison costs zero.
+
+At a target $i$, meaning an index at which an adjusted
+or ordinary mean is needed, use its own scale $d_i$.
+For an interior request use its defining witness, stopping
+at its own scale. Every required interior level down to
+$T^{9000}d_i$ was considered for its defining root. This
+root is within $d_i$ of the witness, which has height at
+most $d_i$. End requests have no interior portion.
+The reference has $b_i=0$.
+
+\subsection{Adding up the savings}
+Join consecutive requested dyadic levels on a path when
+their natural log separation is at most $H/2$. A path may
+have an end part and an interior part, treated separately.
+There are $O(1+T/H)$ gaps and joined runs. Truncating a
+joined run at a prescribed depth can lose one step of
+length at most $H/(2T)$ at the cut. Only a bounded number
+of cuts will be used at a time. We record errors of size
+\begin{equation}\label{error8}
+ \mathcal E=C\tau+
+          C_{\tau,\gamma}\left(L/H+H/T+
+                                      (\log T)/T\right),
+\end{equation}
+allowing changes to absolute constants in estimates
+$O(\mathcal E)$. In particular the first coefficient
+is independent of all parameters.
+
+For an end write
+\[
+ p_e(t)=\log_n(A_e(n^{-t})/n),\qquad
+ C_e(t)=\text{joined length on that end in }[0,t].
+\]
+Then
+\begin{equation}\label{csave8}
+             C_e(t)\ge 2p_e(t)-O(\mathcal E),
+                  \qquad 0\le t\le\log_n(3/r_e).
+\end{equation}
+Indeed on a joined run $p_e$ increases by at most half
+its length plus $O(1/T)$ by \eqref{end8}. On an unrequested
+string $u_j=U2^{-j}$, $0\le j\le k$, one has
+\[
+     A_e(u_k)\le 2 A_e(U)+2\tau\sum_{j=0}^k A_e(u_j).
+\]
+For the outer terms use $|z-e|>U$, for each remaining shell
+use the failed count at $u_j$, and include the innermost
+disk at $u_k$. Absorb the last term and iterate to give
+$A_e(u_k)\le C A_e(U)\exp(C\tau k)$.
+Adding one bordering scale changes this by at most a fixed
+factor. The first and last cutoffs together lose
+$O((L+\log T)/T)$ since $p_e$ is $1$-Lipschitz and
+$p_e(0)=O(1/T)$. Summing proves \eqref{csave8}.
+
+In the interior version a target of $d_i\ge n^{-1/2}$
+already has the required one-sided bound by comparison
+with the reference. For the others put $s=\sigma$.
+In the full version assign $z_i$ to its nearer end $e$
+and put
+\[
+        s=\min(1,\max(d_i,|z_i-e|)),\qquad t_i=\log_n(1/s).
+\]
+End targets satisfy $r_e\le3s$, as do the base points and
+interior requests by the witness bound. Use the end path
+to depth $t_i$, then the interior path at the witness
+$x$ from $s$ to $d_i$ if $d_i<s/10$. In this case
+$1-|x|\asymp s$ for the full version. In both versions
+the interior upper cutoff thus loses at most $O(L/T)$
+in depth. For the full version one has
+\begin{equation}\label{height8}
+              t_i\le b_i\le 1+p_e(t_i)+O(1/T).
+\end{equation}
+For $d_i\ge s/10$ use \eqref{end8} at a constant multiple
+of $s$. Otherwise apply \eqref{press8} at a small multiple
+of $s$ whenever $h(x)$ is sufficiently small relative to $s$.
+Use $m_x(s)\lesssim s A_e(s)$ by distance comparison.
+Larger heights are covered by \eqref{end8} again.
+
+Write $J_i$ for the joined length on the interior portion
+and put $F(v)=m_x(v)/v^2$. At an interior target
+$F(d_i)\gtrsim1/d_i^2$ by the defining root. Also
+$F(s)\le n/s^2$ and in the full version
+$F(s)\lesssim A_e(s)/s$. On each joined run
+$\log_n F$ increases by at most its length plus $O(1/T)$
+by \eqref{press8}. On an unrequested string the same
+calculation as for $A_e$ gives
+\[
+ F(u_k)\le 2 F(U)+4\tau\sum_{j=0}^k F(u_j)
+               \quad\Longrightarrow\quad
+ F(u_k)\le C F(U)\exp(C\tau k).
+\]
+The initial and final losses are as before since the log
+slope is bounded by two in modulus. It follows that
+\begin{equation}\label{isave8}
+ J_i\ge
+ \begin{cases}
+  2b_i-1-2\log_n(1/\sigma)-O(\mathcal E)
+                               &\text{in the interior version},\\
+  2b_i-1-p_e(t_i)-t_i-O(\mathcal E)
+                               &\text{in the full version}.
+ \end{cases}
+\end{equation}
+For $d_i\ge s/10$ the second bound follows from
+\eqref{height8} and the first from $b_i\le\log_n(10/\sigma)$.
+A path shorter than the cutoffs costs only the same errors.
+
+Compare adjusted means successively along a path from
+the reference, paying for each unjoined portion and using
+equality on the joined portions. A change of center at the
+junction costs only $O_{\tau,\gamma}(L/T)$ in addition to
+the unjoined length, since the displacement is $O(s)$.
+With no requests on a portion use its entire length.
+In the interior version, $\Phi_i$ at upper indices and
+$-\Phi_i$ at lower ones are bounded by $b_i-J_i+O(\mathcal E)$.
+Combining $J_i\ge0$ with \eqref{isave8} gives
+$1/2+\log_n(1/\sigma)+O(\mathcal E)$.
+
+In the full version define
+\begin{equation}\label{arms8}
+ g_i=t_i-C_e(t_i),\qquad W_i=b_i-C_e(t_i)-J_i .
+\end{equation}
+At the reference set $t_i=g_i=W_i=0$ and assign it to
+either end. The one-sided bounds are now $W_i+O(\mathcal E)$,
+where
+\begin{equation}\label{width8}
+ 0\le g_i\le 1+O(\mathcal E),\qquad
+      W_i\le \min(1,(1+g_i)/2)+O(\mathcal E).
+\end{equation}
+Indeed use \eqref{csave8} and \eqref{height8} first,
+then combine $J_i\ge0$ with \eqref{isave8} and use
+$C_e(t_i)\ge p_e(t_i)-O(\mathcal E)$.
+For upper $i$ and lower $j$ assigned to the same end,
+\begin{equation}\label{common8}
+      \Phi_i-\Phi_j\le W_i+W_j-2\min(g_i,g_j)+O(\mathcal E).
+\end{equation}
+Start the comparisons at depth $\min(t_i,t_j)$ on both
+paths. Between the first controls after this cut, or targets
+if there are none, use \eqref{comparison8}. Their distance is
+$O(B n^{-\min(t_i,t_j)})$ with the usual clipping. Thus we
+pay at most the sum of the two lengths from the cut to
+these first controls plus $O_{\tau,\gamma}(L/T)$.
+The omitted unjoined length on each path is $\min(g_i,g_j)$
+since $t-C_e(t)$ is nondecreasing.
+\section{Changing the signs at both ends}\label{sec:flip}
+
+One change can leave a second, smaller excess on the
+opposite side. We will reduce both excesses. To control
+the decrease at neighboring points we must account for
+the interior part of a path as well.
+
+\begin{lemma}\label{flip8}
+In the full version take an upper index $a$ on side $e$
+with $t_a\ge\log_n4$. There is a change by
+$O(1+T/H)$ transfers affecting the opposite side only by
+$O(\mathcal E)$ in normalized means. On its own side
+all new upper values at $i$ are at most
+\[
+              \Phi_i-2\min(g_a,g_i)+O(\mathcal E).
+\]
+All new lower values at $j$ on that side are at least
+\[
+                     \Phi_a-W_a-1-O(\mathcal E).
+\]
+These are estimates for each adjusted site mean after
+the change, relative to the original reference.
+\end{lemma}
+\begin{proof}
+Use $2(\mu_a-\mu_0)$, where the subscript $0$ denotes the
+reference. For every joined run on the path to $a$,
+including its interior portion, add
+$2(\mu_{\rm shallow}-\mu_{\rm deep})$ between the
+substituted first and last requests on the run. These
+extra changes are internal to classes. If $a$ is a base
+point it changes sign.
+
+Write $C_a(v)$ for the total joined length on this path
+up to depth $v$, continued constantly after depth $b_a$.
+Thus $C_a(b_a)=C_e(t_a)+J_a$. For every site at index $i$
+the change in normalized mean is
+\begin{equation}\label{change8}
+              -2m_{ai}+2C_a(m_{ai})+O(\mathcal E).
+\end{equation}
+To verify this, first evaluate against the average $\mu_i$.
+A request at depth $v$ along the path has scale $n^{-v}$
+and center within $O(n^{-v})$ of $z_a$, with the usual
+clipping at the largest scale. For an interior level this
+uses the witness. Its substitute changes this comparison
+by at most a factor $O(B^2)$. By Lemma~\ref{energycost}
+the log interaction divided by $T$ is
+$-\min(v,m_{ai})+O_{\tau,\gamma}(L/T)$. In fact when
+$|z_i-z_a|$ dominates both scales use the triangle inequality,
+and otherwise use the larger scale in the clipped distance.
+Sum the two endpoint values on every run and include the
+first transfer. The adjusted-mean penalty changes by at most
+$2/T$ per transfer at a participating site.
+
+For an individual site at $i$ a direct use of the same
+error per run could lose an unwanted factor $\log T$.
+Instead use its own location and clearance throughout to
+define $m'_{ai}$ in place of $m_{ai}$. The same calculation
+with this fixed evaluation circle works by the potential
+bound in Lemma~\ref{energycost}. In detail, when the
+evaluation clearance is larger than the request scale,
+the other circles have clearances at most a constant
+times that scale. For a large ratio the Lipschitz
+clearance therefore separates their centers by at least
+a fixed multiple of the evaluation clearance. Comparable
+scales use the potential lower bound directly.
+We have $|m'_{ai}-m_{ai}|=O((\log T)/T)$, since every
+site at $i$ has clearance between $c T^{-120}d_i$ and
+$C d_i$ and displacement $O(d_i)$, or is at the reference
+with the clipped distance convention. The right side
+of \eqref{change8} before the error is $2$-Lipschitz in
+the common depth, so this loss occurs just once.
+
+On the opposite side $m_{ai}=O(1/T)$, since $z_a$ is
+within $1/4$ of its end. On the same side
+$m_{ai}\ge\min(t_a,t_i)-O(1/T)$. Monotonicity of
+$v-C_a(v)$ and \eqref{change8} now prove the upper bound.
+Every new upper index was already upper.
+
+For the lower bound put $m=m_{aj}$. If
+$m\le\min(t_a,t_j)+\log_n4$, apply \eqref{common8}
+and \eqref{change8} to obtain the stronger estimate
+$\Phi_a-W_a-W_j-O(\mathcal E)$. If $j=a$ changed
+base sign the equal-index instance of \eqref{common8}
+still holds, since $J_a\le b_a-t_a$ gives $W_a\ge g_a$.
+In the complementary case $m>\min(t_a,t_j)+\log_n4$, the separation
+and both clearances are below one quarter of the larger
+end radius. Thus $|t_a-t_j|=O(1/T)$. Compare $a$ with
+$j$ from the cut at depth $m$ using only the rest of
+the path to $a$. The first control there, or $a$ if
+necessary, lies within $O(B n^{-m})$ of $z_j$. As in the
+proof of \eqref{common8}, the resulting estimate is
+\[
+  \Phi_a-\Phi_j\le b_a+b_j-2m-
+             (C_a(b_a)-C_a(m))+O(\mathcal E).
+\]
+No saving on the path from the cut to $j$ is needed.
+For $j=a$ this is the trivial equal-index bound even
+if $a$ changed sign. After applying \eqref{change8}
+the new lower value is at least
+\[
+             \Phi_a-W_a-b_j+C_a(m)-O(\mathcal E).
+\]
+Here $C_a(m)\ge C_e(t_a)$ and
+$b_j\le 1+p_e(t_j)+O(1/T)\le 1+C_e(t_a)+O(\mathcal E)$
+by \eqref{height8} and \eqref{csave8}. This proves the lemma.
+\end{proof}
+
+\subsection{Two changes suffice}
+Let $U$ be the largest upper value and $V$ the largest
+negated lower value at the minimum. Both are nonnegative
+by the reference. Reverse all signs if needed so $U\ge V$.
+Suppose $U+V>5/3$. For $a,c$ attaining $U,-V$ we have
+\[
+ U>5/6,\quad V>2/3-O(\mathcal E),\quad
+ g_a\ge 2U-1-O(\mathcal E),\quad g_c\ge 2V-1-O(\mathcal E).
+\]
+They are on opposite sides by \eqref{common8}, since
+otherwise $U+V\le 4-4V+O(\mathcal E)$.
+Apply Lemma~\ref{flip8} at $a$. All upper values on
+that side become at most $1/2+O(\mathcal E)$ by
+\eqref{width8}, since $g_a\ge2/3-O(\mathcal E)$.
+All lower values are at least $U-2-O(\mathcal E)$,
+hence at least $-7/6-O(\mathcal E)$.
 
 \begin{figure}[tb]
 \centering
-\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,
-   line join=round,line cap=round,text=ink]
-\node[anchor=west] at (0,163) {\bfseries A\quad One request, four small cells};
-\draw[guide] (17,105) -- (400,105);
-\draw[draw=stone] (18,113) -- (18,107) -- (399,107) -- (399,113);
-\node[above=1pt] at (208,105) {Reservation interval};
-\foreach \a/\b in {54/1,144/2,270/3,366/4}{
- \draw[fill=ocean!7,draw=ocean,line width=.6pt] (\a,136) circle (17pt);
- \foreach \x/\y in {-9/-3,-5/3,7/-5,3/7,10/0,-1/-8}{
-  \fill[ink] (\a+\x,136+\y) circle (1.3pt);
- }
- \draw[draw=ember,line width=1.45pt] (\a-3.3,136) -- (\a+3.3,136)
-          (\a,132.7) -- (\a,139.3);
- \node[below=1pt,text=ocean] at (\a,105) {$v_{\b}$};
- \draw[draw=rulegray,densely dashed] (\a,119) -- (\a,108);
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,text=ink,
+    line cap=round,line join=round]
+\node[anchor=west] at (0,148) {\bfseries Which points can still exceed $1/2$?};
+\fill[ember!13] (42,67) -- (100,82) -- (119.333,67) -- cycle;
+\foreach \v/\t in {37/{1/3},67/{1/2},97/{2/3},127/{5/6}}{
+ \draw[guide] (42,\v) -- (390,\v);
 }
-\node[anchor=west] at (0,68) {\bfseries B\quad A total of two can move in either direction};
-\node[anchor=west] at (12,43) {Real loads};
-\node[anchor=west] at (12,24) {Round prefixes up};
-\node[anchor=west] at (12,5) {Round prefixes down};
-\foreach \a/\b in {165/1,220/2,275/3,330/4}{
- \node at (\a,43) {$1/2$};
+\foreach \v/\t in {37/{1/3},67/{1/2},97/{2/3},127/{5/6}}{
+ \node[anchor=east] at (38,\v) {\(\t\)};
 }
-\foreach \a/\b/\c in {165/2/0,220/0/0,275/0/0,330/0/2}{
- \node[text=ocean] at (\a,24) {$\b$};
- \node[text=ember] at (\a,5) {$\c$};
+\draw[stone,dashed] (42,67) -- (390,67);
+\draw[ocean,line width=1.3pt] (42,67) -- (274,127);
+\draw[ember,line width=1.3pt] (42,127) -- (158,37);
+\draw[ink,line width=2.1pt] (42,67) -- (100,82) -- (119.333,67);
+\draw[stone,densely dotted] (119.333,19) -- (119.333,67);
+\draw[leader] (42,19) -- (390,19);
+\foreach \x/\t in {42/0,119.333/{2/9},158/{1/3},274/{2/3},390/1}{
+ \draw[leader] (\x,19)--++(0,-3);
+ \node[below=2pt] at (\x,16) {\(\t\)};
 }
-\draw[guide] (362,0) -- (362,52);
-\node at (390,43) {Sum $2$};
-\node at (390,24) {Sum $2$};
-\node at (390,5) {Sum $2$};
+\node[anchor=west] at (395,19) {$g_i$};
+\node[anchor=west,text=ocean,fill=white,inner sep=1.7pt] at (281,127) {$(1+g_i)/2$};
+\node[anchor=west,text=ember,fill=white,inner sep=1.7pt] at (165,37) {$5/6-3g_i/2$};
+\node[anchor=west] at (251,80) {Threshold};
+\draw[leader] (273,74) -- (273,67);
 \end{tikzpicture}
-\caption{One request may use many sites. In this schematic,
-dots are roots and crosses denote the sites representing
-the cells. The two ways of rounding give the same total
-and shift its first moment in opposite directions.
-The proof uses many more cells and the effective coordinates
-from Lemma~\ref{cell}.}
-\label{fig:cells}
+\caption{Locating the second change. For $g_i\le g_c$
+the two inequalities give the smaller of the two lines as
+an upper bound, up to the error in \eqref{error8}.
+Only the shaded triangle can exceed $1/2$.
+For $g_i\ge g_c$ the separate upper bound is $1/3$
+up to errors.}
+\label{fig:flip8}
 \end{figure}
 
-\subsection{Splitting the rounded totals among actual roots}
-
-Figure~\ref{fig:cells} illustrates the sign choice used below.
-The common shift in the next formula shares the rounding
-correction equally among the $J_i$ sites of request $i$.
-
-For one request $i$, suppose real loads $a_j$ at its $J_i$
-artificial sites satisfy
+For the other side we locate any excess more precisely
+(Figure~\ref{fig:flip8}). On the side of $c$ consider the original upper indices $i$
+with $\Phi_i>1/2$. If $g_i\ge g_c$, \eqref{common8} gives
 \[
-    |a_j|\le C T/J_i,\qquad m_i=\sum_j a_j .
+     \Phi_i\le 1+(1+g_c)/2-V-2g_c+O(\mathcal E)
+               \le 3-4V+O(\mathcal E)<1/2.
 \]
-After Lemma~\ref{tree7} use loads
-$b_j=a_j+(q_i-m_i)/J_i$ as the targets. We implement each
-$q_i$ by signs on the reserved occurrences. The following
-bound is on the \emph{total} error, up to a single
-test-independent additive constant,
+For the others the same comparison gives
 \[
- \sup_{x,h}\left|\sum_i\left(J_i^{\rm actual}(x,h)
-                 -\sum_j b_j f_{x,h}(p_{ij})\right)\right|
-                    \lesssim (T/L)\log T .                 \tag{R}
+      \Phi_i\le (1+g_i)/2+1-V-2g_i+O(\mathcal E),
+        \qquad g_i\le 2/9+O(\mathcal E).
 \]
-Here $p_{ij}$ are the inverse images and $J_i^{\rm actual}$
-denotes the signed log sum on that request. In particular
-the term called $J_i^{\rm actual}$ is a function, whereas
-$J_i$ alone counts the sites. At the reference we are
-free to use transformed logs on both sides since the totals
-agree. In the single-site case arbitrary signs of the allowed
-total work. There are $O(T^4)$ of them. Their displacement
-from the artificial site in the working coordinates is
-$O(uT^{-200})$ and the clearance at least $c u T^{-120}$.
-The error is $O(T^{-76})$ locally, improving to
-$O(T^{-190}u/D_{x,h}(c))$ at distances larger than $20u$
-for a nonroot request. The single-site reference uses
-only the local estimate.
-
-For a request with small cells arrange them by their midpoint
-$v_j$. Write $y_j$ for the signed real coordinate in
-Lemma~\ref{cell}. We can and do choose the cells more
-than $(100+4C_1)a$ apart at the selection step, at a fixed
-cost in their count. Then the $y_j$ are increasing.
-Round the $b_j$ by taking each prefix to its next even
-integer, or by taking all prefixes down to even integers.
-Differences are $2\theta_j\in\{0,\pm2\}$ since $|b_j|<1$,
-and sum to $q_i$. The prefix errors have constant weak
-sign and modulus below two. Use the corresponding signings
-in the cells. The constant $C_1$ can be fixed before
-selecting the cells because the packing and population
-constants are uniform.
-
-The error for this request is $O(\log T)$ at every test.
-To verify this first use the clipped logs
-$\log\max(a,D_{x,h}(v_j))$. Their variation along the
-ordered list is $O(\log T)$, since the list spans
-$O(u)$ and $a=uT^{-50}$. Apply summation by parts to
-the prefix errors. The error in replacing the actual
-cell sums by $2\theta_j$ times these logs is $O(\log T)$
-on the at most one nearby cell and
-$O(\sum_{D_j\ge10a} a/D_j)=O(1+\log J_i)$ elsewhere
-by spacing, with $D_j=D_{x,h}(v_j)$. For the target terms
-the artificial points are within $O(a)$ of the midpoints
-with heights comparable to $a$ and $|b_j|<1$,
-so the same summation suffices.
-
-For distance $D=D_{x,h}(c)>20u$ the error has the form
+If there is an offending index, take $b$ with the largest
+$g_b$ among them. If $t_b<\log_n4$ no change is needed
+since all these upper values are at most $1/2+O(\mathcal E)$.
+Otherwise also apply Lemma~\ref{flip8} at $b$. This
+change can be computed from the original minimum and added
+to the first one. They affect different base signs, and
+each changes the opposite side only within the errors.
+For each offending upper value we subtract at least
+$2g_i-O(\mathcal E)$, so all upper values are now at most
+$1/2+O(\mathcal E)$. The lower values on this side are
+at least
 \[
-       A_i\,\partial_t f_{x,h}(c)
-          +O(T^{-6}u/D+u^2/D^2),\qquad
-       A_i=\sum_j(2\theta_j-b_j)y_j,\quad |A_i|\lesssim u .
+   \Phi_b-W_b-1-O(\mathcal E)
+              \ge -1-g_b/2-O(\mathcal E)
+              \ge -10/9-O(\mathcal E).
 \]
-Indeed the moment given by Lemma~\ref{cell} replaces
-$v_j$ by $y_j$ at quadratic cost, summed using
-$J_i a^2\le u^2$. Replacing $p_{ij}$ in the target
-by $y_j$ costs $O(Ta/D)$ since the absolute loads sum
-to $O(T)$. The tuple errors are $O(T^{-8}J_i a/D)$.
-For the remaining second-order terms subtract the constant
-and linear parts at $c$ and use summation by parts, with
-derivative of the remainder $O(u/D^2)$. The expression
-for $A_i$ is unchanged by subtracting $c$ from each
-$y_j$, and the two prefix roundings give opposite weak
-signs for $A_i$.
+If no second change is used the original lower bound
+$-1-O(\mathcal E)$ suffices. Thus the range is at most
+$1/2+7/6+O(\mathcal E)=5/3+O(\mathcal E)$, as required.
 
-At each nonroot level with grid length $w$, order the
-requests by $c$. Choose the signs of the $A_i$ greedily
-opposite to the accumulated sum, keeping it $O(w)$.
-Single-site requests use $A_i=0$. Within distance $C_2w$
-of $x$ there are $O(1)$ requests, handled by their local
-bounds. In either remaining direction the derivative of
-$f_{x,h}$ on a ring of distance $d$ to $2d$ has size and
-variation $O(1/d)$, so summation by parts costs $O(w/d)$.
-There are $O(d/w)$ requests there. Thus the quadratic
-errors sum geometrically and the linear errors with the
-factor $T^{-6}$ cost $O(T^{-5})$ on this level. Including
-the reference, summation over all levels proves (R).
-\section{An exchange with a quadratic penalty}\label{sec:penalty}
+\subsection{The choices of constants}
+For the full version use $5/3+O(\mathcal E)$ in
+\eqref{master8}. For the interior version use
+$1+2\log_n(1/\sigma)+O(\mathcal E)$, or just the
+reference comparison if this latter estimate is larger
+than six. For a given $\epsilon>0$, first choose $\tau$ and
+$\gamma$ sufficiently small. Next choose $L$ sufficiently
+large in terms of these constants and $\epsilon$, and finally
+$H$ sufficiently large in terms of all three. This order
+makes the terms proportional to $T$, including $T/L$,
+as small as desired beyond the leading coefficients.
+Use $2\sqrt{ab}\le\eta a+b/\eta$ with fixed small
+$\eta>0$ to absorb the square root term at the cost of
+an additional $C_\epsilon\log(10rT)$. Since
+$\log T=o(T)$ this proves the two assertions for all
+sufficiently large $n$. The finitely many smaller degrees
+can be included by increasing $C_\epsilon$ using the
+fixed-degree bound in \cite{D}.
 
-We now choose the real loads that the preceding section will
-round. A quadratic penalty lets us move two units between
-requests at bounded extra cost while keeping each individual
-load small. This is the point of allowing several sites for
-one request.
-
-Index the requests and the base points together by $i$.
-Use $J_i=1$ at a base point. Give a request the original
-location and scale $(z_i,d_i)=(c_i,u_i)$, using $(0,1)$
-for the reference. A base point has its actual original
-location $z_i$ and clearance $d_i=d(z_i)$. For the circles,
-in contrast, use all the individual sites in the transformed
-plane. Write $\beta_{ij}$ for normalized arclength on the
-circle centered at the $j$th such site $p'_{ij}$ with radius
-$T^{-330}d'(p'_{ij})$. Define
-\[
-                 \mu_i=J_i^{-1}\sum_{j=1}^{J_i}\beta_{ij}.
-\]
-All these circles have disjoint disks even after enlargement
-by $T^{20}$. For distinct or identical circles one has
-\begin{equation}\label{logpair7}
-   \iint\log|z-w|\,d\beta_{ij}(z)d\beta_{kl}(w)
-     =\log \min(1,\max(d_i,d_k,|z_i-z_k|))+O(\log T).
-\end{equation}
-Indeed the left side is the log distance of the two centers
-for different circles, and the log radius for one circle.
-Each request site is within $O(d_i)$ of the transformed
-center except possibly for the reference. In every case its
-clearance is between $c T^{-120}d_i$ and $C d_i$. The same
-bounds hold for base points. Thus the separation gives the
-needed lower estimate if the original distance is at most
-a fixed sufficiently large multiple of the larger scale.
-This includes the reference and any location with $|z_i|>3$
-under the clipping convention. Otherwise both points are
-bounded and away from the omitted disk's center, and direct
-comparison of the transformed distance suffices. The upper
-bound follows by the same scale estimates.
-
-For real coefficients $\alpha_{ij}$ let
-\[
-  \nu=\sum_{ij}\alpha_{ij}\beta_{ij},\quad
-  S(z)=\int\log|z-w|\,d\nu(w),\quad
-  E(\nu)=-\int S\,d\nu .
-\]
-Minimize
-\begin{equation}\label{penalty7}
-             E(\nu)+\sum_{i\ {\rm request}}J_i\sum_j\alpha_{ij}^2
-\end{equation}
-subject to zero overall sum, signs $\alpha_{i1}=\pm1$ on
-base points and an even integral total in each class of
-requests. The remaining base count is even. Thus the feasible
-set is nonempty and closed. Energy is nonnegative at zero
-total by the Dirichlet integral
-$(2\pi)^{-1}\int_{\mathbb C}|\nabla S|^2\,dA$ as in
-\cite[Sec.~3]{Windows}. The penalty gives coercivity.
-
-At a minimizer the adjusted means
-\[
-                      \int S\,d\beta_{ij}-J_i\alpha_{ij}
-\]
-are constant on all sites within a class of requests. Indeed
-the two opposite infinitesimal transfers in that class are
-feasible. Write $V_i$ for this value on a request and use the
-unmodified mean for $V_i$ at a base point. Write $a_0$ for
-the value at the reference. For a base sign $-1$ use $i$
-as an upper index, and for $+1$ as a lower index. A request
-is both. Put
-\[
- b_i=\log_n(1/d_i),\qquad
- m_{ik}=\log_n\frac1{\min(1,\max(d_i,d_k,|z_i-z_k|))},
- \qquad \Phi_i=(V_i-a_0)/T .
-\]
-For $i$ upper and $k$ lower, one has
-\begin{equation}\label{comp7}
-           \Phi_i-\Phi_k\le b_i+b_k-2m_{ik}
-                                   +O((\log T)/T).
-\end{equation}
-To see this add $2(\mu_i-\mu_k)$, flipping each participating
-base sign. For distinct indices the linear change in the
-objective is $-4(V_i-V_k)$ and the quadratic change at most
-$4(E(\mu_i-\mu_k)+2)$. Each request contributes just four
-to the latter penalty cost since $J_i\sum_j(2/J_i)^2=4$.
-Apply \eqref{logpair7}. The equal-index case is immediate.
-In particular
-\begin{equation}\label{initial7}
-     \Phi_i\le b_i+O((\log T)/T)\quad(i\text{ upper}),\qquad
-   -\Phi_i\le b_i+O((\log T)/T)\quad(i\text{ lower}).
-\end{equation}
-
-\begin{lemma}\label{transfer7}
-Every request at this minimum has $|\alpha_{ij}|\lesssim T/J_i$.
-In addition to the original minimum consider a change by
-$O(1+T/H)$ transfers of the same form as above, preserving
-the class constraints and giving legal signs at base points.
-Use the new adjusted means at individual request sites,
-without requiring them to be equal, and the new means at base
-points. If every upper value is at most $a_0+TU$ and every
-lower value is at least $a_0-TL_0$, using the new signs, with
-$U,L_0=O(1)$, the final signs can give
-\[
- \log \frac{\|P_1\|_X\|P_2\|_X}{\|P\|_I}
-   \ \le\ \frac{U+L_0}2 T+
-       O\left((T/L)\log T+H\sqrt{(T/L)\log(10rT)}\right),
-\]
-provided for every $x\in X$ there is a test $(x,h)$
-that bounds the full product by
-$\mathrm e\|P\|_I$ and dominates all the individual real
-distances. The same statement applies to the original minimum.
-\end{lemma}
-
-\begin{proof}
-First the range of the potential follows from the one-sided
-conditions on the new means. At a negative request charge the
-actual mean is at most the adjusted mean, and at a positive
-one it is at least the adjusted mean. Put
-$A=a_0+T(U-L_0)/2$ and $M_*=\sup_{\mathbb C}|S-A|$, now
-using the changed charges. The circles and total-zero
-condition give a continuous potential harmonic at infinity.
-The oscillation on a source circle is
-$O(M_* T^{-20}\log T)$. Indeed the difference of means
-on that radius and twice that radius bounds its absolute
-charge by $2M_*/\log 2$. Remove its own potential, constant
-on the circle. On the enlarged disk the remaining harmonic
-function has oscillation $O(M_*\log T)$, giving the assertion
-by the interior gradient estimate. A maximum may be taken on
-a negative circle by subharmonicity elsewhere on the sphere,
-and a minimum on a positive one, unless all charges vanish.
-In the latter case the bounds on adjusted means apply
-directly. Consequently
-\[
-                    M_*\le (U+L_0)T/2+O(1).
-\]
-Here the two-sided values at the requests ensure $U+L_0\ge0$.
-
-For the original minimum use \eqref{initial7}, so
-$\sup|S-a_0|\lesssim T$ since $b_i=O(1)$. Subtract the
-adjusted mean from the true mean to obtain
-$J_i|\alpha_{ij}|\lesssim T$ at every request. The permitted
-transfers preserve this bound, since every incident transfer
-has size $2/J_i$ per site.
-
-For a transformed test, $f_{X',H'}$ is the log potential of
-a probability measure, with density
-$(H')^2/(\pi(|z-X'|^2+(H')^2)^2)$ for $H'>0$, and unit
-point mass at $X'$ for $H'=0$. This follows by the disk
-formula for the Laplacian or radial integration. Thus the
-integral of the test against $\nu$ differs from $A$ by
-at most $M_*$. Replacing each circle by its center costs
-$o(1)$ in total. Indeed if $H'=0$ the mean is exact.
-Otherwise the difference at an individual site is at most
-\[
-       C s^2 (H')^2/(|p'-X'|^2+(H')^2)^2
-\]
-for circle radius $s$ and center $p'$. This is the disk
-mean estimate since $s$ is at most $T^{-330}$ times
-the test distance. Use disjointness of the disks enlarged
-by $T^{20}$ and integrate the kernel, comparable throughout
-each such disk, to sum the estimates even after multiplication
-by $O(T)$.
-
-Return to the original coordinates up to the usual common
-constant. Round the request totals with Lemma~\ref{tree7},
-adding the increment equally to its sites. The change in
-the signed test sums is exactly the change in the averages
-of that lemma. Then \textup{(R)} gives actual signs with
-the stated additional error. The removed close pairs have
-negligible total error. Undoing the dummies and the list
-set aside changes the signed sums by $O(1)$ and leaves bin
-sizes differing by at most one. Write $P_1,P_2$ for their
-two monic products. At any test point their twice log
-magnitudes on the real line are bounded by the log full
-test product plus and minus the signed sum, respectively.
-Use independent maximizing points or sequences to obtain
-the asserted bound.
-\end{proof}
-\section{Proof of the interval count bound}\label{sec:paths}
-This section proves Theorem~\ref{theorem7}.
-The estimates so far apply to any suitable selection of
-requests. It remains to show that we can place enough of
-them to improve the bound. When a disk has enough roots
-we can make a request there. When it has few roots the
-corresponding scale contributes little to the growth of
-a local sum. We quantify that alternative separately at
-interior points and at the two ends. The counting argument and the
-change at one endpoint follow \cite[Secs.~3--5]{Windows}.
-There are now fewer scales and a penalty to track.
-
-For the monic product $P$ of $n$ upper representatives set
-$M=\|P\|_I$, $I=[-1,1]$. On the full interval define
-\[
- h(x)^2=\max\{s\in[0,1]:\prod_z(|x-z|^2+s)\le \ee^2 M^2\}.
-\]
-Take tests $(x,h(x))$ for $x\in X$, a nonempty subset of $I$.
-Each height is $\gtrsim n^{-2}$ by interval growth,
-since at an uncapped height the modulus of $P$ at the lower
-probe $x-\mathrm i h(x)$ is at least $\ee M$.
-Let $r$ be the larger of two and the least number of
-points in $I$, called markers, meeting every interval
-\[
-       [x-R_x,x+R_x],\qquad R_x=\min_z D_{x,h(x)}(z),
-                      \qquad x\in X .
-\]
-Clipping the real parts of the roots to $I$ gives a
-feasible set. As in Section~\ref{sec:aim}, we use two versions of the argument.
-\begin{enumerate}
-\item In the interior version fix $0<\sigma\le1$ and
-require that every root of clearance below $n^{-1/2}$
-has a witness $x\in X$ with $D_{x,h(x)}(z)\le2d(z)$ and
-$1-|x|\ge\sigma$. We need only the conclusion on $X$,
-relative to $M$.
-\item In the full version take $X=I$ with no further
-restriction on the witnesses.
-\end{enumerate}
-Fix a witnessing test within twice the clearance for each
-root of clearance below one, subject to the stated condition.
-Dummies, if present, have clearance one.
-
-\subsection{Interior scales}
-
-For a witness put $m_x(u)=\sum_z u^2/(u^2+|z-x|^2)$.
-For $C_* h(x)\le u\le v\le1-|x|$, the semicircle estimates
-of \cite[Sec.~5]{Stability} give
-\begin{equation}\label{pressure7}
-       1/h(x)\lesssim m_x(u)/u\lesssim m_x(v)/v .
-\end{equation}
-If also $u\le c_0(1-|x|)$ with $c_0$ small enough, the
-count at smoothed distance $w\le u$ from any test with
-horizontal coordinate within $4u$ of $x$ is $O(wm_x(u)/u)$.
-Apply the local packing bound there at a sufficiently
-large absolute multiple of $u$, using
-$m_x(Cu)\le C^2m_x(u)$. A smoothed distance at most $w$
-implies ordinary distance at most $\sqrt2 w$ at the lower
-probe. Capped heights cannot contribute at these small
-scales. The finer packing condition in Section~\ref{sec:supply}
-follows the same way, by working at a fixed multiple of
-$a$ about a test witnessing a thin root in the cell.
-The mass at that scale and the mass at the midpoint $v$ on
-scale $a$ are comparable by distance comparison. The
-witnesses used for the finer condition have height below
-$aT^{-60}$, or one may increase the fixed multiple of $a$.
-
-For every retained original location with clearance $d<1$
-use dyadic scales
-\[
-          T^{9000}d\le u\le\min\{c_0(1-|x|),16/B\}.
-\]
-Request an interior control at $x$ on scale $u$ if the disk
-of radius $u$ there contains at least $m_x(u)/T^2$ roots.
-Take $c_0\le1/100$. The intensity $N=m_x(u)$ is at least
-$T^{3000}$ by \eqref{pressure7}. The count within $5u$
-is at most $26N$, verifying the other supply hypotheses.
-
-\subsection{The ends and the reference}
-
-Only the full version needs end requests. For each $e=\pm1$
-let
-\[
- A_e(u)=n+\sum_z(u+|z-e|)^{-1},\quad
- p_e(t)=\log_n(A_e(n^{-t})/n),\quad
- r_*=\min(1,\inf_{x\in I}D_{x,h(x)}(e)).
-\]
-Recall from \cite[Sec.~4]{Windows} that for $r_*\le u\le v\le1$
-\begin{equation}\label{ep7}
-       u A_e(u)\gtrsim\sqrt{u/r_*},\qquad
-            A_e(u)\lesssim\sqrt{v/u}\,A_e(v).
-\end{equation}
-The common estimate there is
-\[
- \log(|P(w)|/M)\lesssim u A_e(u)
-              \min(1,\sqrt{|w-e|/u})\qquad(|w-e|\le 10u).
-\]
-Separate roots within $20u$, use interval growth on the
-end segment for their product and sum the variation of
-the outer logs. For the square root use the half-disk
-estimate after $w=e(1-u\zeta^2)$. A lower probe within
-$2r_*$ of $e$ gives the first bound in \eqref{ep7} if
-$r_*$ is small. Jensen's formula at that probe bounds the
-count within distance $w$ of $e$ by $C\sqrt{wu}\,A_e(u)$
-for $r_*\le w\le u$. Dyadic summation gives the second
-bound. If $r_*$ is bounded below use direct comparison.
-
-For dyadic $T^{9000}r_*\le u\le16/B$ request a control
-at $e$ if the disk of radius $u$ contains at least
-$u A_e(u)/T^2$ roots. Put $N=u A_e(u)$. Equation
-\eqref{ep7} gives $N\ge T^{3000}$, and the upper disk count
-and $m_e(u)\lesssim N$ are immediate. The end count
-condition uses $w=10uT^{-12}\ge r_*$. At a witnessing
-lower probe of height at most $a$ within $3u+O(a)$
-of the end the count in a disk of radius $3a$ is
-$O(N\sqrt{a/u})$. Indeed apply Jensen at radius $8a$.
-At distance $O(a)$ from the end use the square-root bound
-directly. At larger distance $l$ the interior half-disk
-estimate at radius comparable to $l$ gives log growth
-$O(a A_e(u)\sqrt{u/l})$ on that circle, which suffices.
-For the reference, needed in both versions, the end count
-and the analogous $O(n\sqrt a)$ small-disk count follow
-by Jensen and ordinary interval growth $O(n\sqrt w)$ in
-the log at distance $O(w)$ from $I$, using the lower probe
-of modulus at least $\ee M$.
-
-\subsection{Which requests to keep}
-
-For $w/B<u\le w$, keep one request per grid interval
-of length $w$, giving priority to an end request.
-The count per level is $O(r)$. Each interior center
-has a marker within $2d\le w$, using the root whose
-witness it is. The ends give at most two more intervals.
-Apply the reservations and the energy minimum of the
-previous sections to the retained requests including
-the reference. There are $O(T/L+1)$ levels since
-$d,r_*\gtrsim n^{-2}$.
-
-Every original request at scale $u$ has a substitute with
-center within $Bu$ and scale between $u/B$ and $Bu$.
-If two levels $u\ge v$ have centers within $C u$,
-\eqref{comp7} for their substitutes therefore costs at
-most $\log_n(u/v)+O(L/T)$. This holds also for an
-unmoved target of scale $v$ at that distance.
-If two levels on one path have natural log ratio at most
-$H/2$, the substitutes are in the same class by
-Lemma~\ref{tree7}, since $H\ge100L$.
-
-Here and below a \emph{path} is the ordered list of scales
-used to reach one target. Later comparisons charge for gaps
-on this list. We use a path also for a retained request considered as a
-target. An interior request uses its defining witness and
-stops at its own scale $d_i=u$. Its available interior
-levels include all the required levels down to $T^{9000}d_i$,
-since these were examined for the original root. Its test has
-height at most $d_i$ and at least one original root within
-$d_i$ of the witness. A retained end request has no interior
-part. The reference has $b_i=0$.
-\subsection{Savings along a path}
-
-A scale $u$ has depth $\log_n(1/u)$. The length from $u$
-to $v\le u$ is $\log_n(u/v)$. Thus a length of one
-corresponds to changing the scale by a factor of $n$.
-All lengths below use this convention unless specified.
-Write $\epsilon=L/H+H/T$.
-On the path to a target use the original dyadic levels with
-requests. Join consecutive requested levels if their natural
-log separation is at most $H/2$. Each joined step costs
-zero in the comparison of adjusted means. There are
-$O(1+T/H)$ gaps and joined runs, so the total cost of
-the $O(L/T)$ errors is $O(\epsilon)$. A joined step cut by
-one of the path endpoints can be dropped at cost $O(H/T)$.
-There are only a bounded number of such cuts. For an end
-write $C_e(t)$ for the length of the joined intervals
-intersected with $[0,t]$. One has
-\begin{equation}\label{ends7}
-           C_e(t)\ge 2p_e(t)-O(\epsilon)
-             \quad (0\le t\le\log_n(3/r_*)).
-\end{equation}
-In fact $p_e$ increases by at most half the length plus
-$O(1/T)$ on each joined run by \eqref{ep7}. Across a
-consecutive block of unused dyadic levels $U\ge u\ge V$,
-$A_e(V)\le C A_e(U)$. Terms beyond $U$ cost at most
-$2A_e(U)$. Each intermediate shell at $u$ costs at most
-$2T^{-2}A_e(V)$ and the innermost disk at most
-$T^{-2}A_e(V)$, which together are absorbed for large
-$T$. Include bordering dyadic steps by changing the
-constant. The missing initial and final scales cost
-$O((L+\log T)/T)$ in normalized length, and $p_e$ is
-$1$-Lipschitz with $p_e(0)=O(1/T)$. This proves \eqref{ends7}.
-
-In the interior version a target with $d_i\ge n^{-1/2}$
-already satisfies the desired one-sided estimates by
-\eqref{initial7}. For smaller $d_i$ start at scale $\sigma$
-and go to $d_i$ using its witness $x$ and interior requests.
-The witness condition applies also to such a request
-target, since the original clearance was smaller.
-If $d_i\ge \sigma/100$ use the initial bound, so suppose
-$d_i<\sigma/100$. In the full version set
-\[
-   \rho_i=\min(1,\max(d_i,|z_i-e|)),\qquad
-   t_i=\log_n(1/\rho_i),
-\]
-choosing a nearer end $e$. Use its end path down to
-$\rho_i$, then the interior path to $d_i$.
-For $d_i\ge\rho_i/10$ omit the interior path. Otherwise
-the witness has $1-|x|\asymp\rho_i$, and the shift of
-its center for the junction is $O(\rho_i)$ when $\rho_i<1$.
-One has $r_*\le3\rho_i$ and
-\begin{equation}\label{height7}
-          t_i\le b_i\le 1+p_e(t_i)+O(1/T).
-\end{equation}
-Indeed for $d_i\ge\rho_i/10$ use \eqref{ep7} with
-the constant change of scale. Otherwise, at the witnessing
-probe the interior half-disk bound from the end estimate
-gives $1\lesssim A_e(\rho_i)h(x)$, or the same follows from
-\eqref{ep7} if the height is comparable to $\rho_i$.
-For $\rho_i$ of constant order ordinary interior growth
-suffices.
-
-For the interior computation let $s$ be the starting
-scale $\sigma$ or $\rho_i$, and let $J$ be the joined
-length between $s$ and $d_i$ in the interior list.
-Set $F(v)=m_x(v)/v^2$. The witness gives
-$F(d_i)\gtrsim 1/d_i^2$. Also $F(s)\le n/s^2$,
-and in the full version $F(s)\lesssim A_e(s)/s$
-by distance comparison. On joined runs $\log_n F$
-increases by at most the length plus $O(1/T)$ by
-\eqref{pressure7}. On a consecutive block of unused levels
-$F(V)\lesssim F(U)$ as above, since terms at distances
-beyond $U$ cost at most $2F(U)$ and the intermediate
-terms at each level $u$ at most $4 T^{-2} F(V)$.
-The initial and final cutoffs cost $O((L+\log T)/T)$
-since the log slope of $F$ is at most two in modulus.
-In particular if the working range is empty the same loss
-covers it. Hence
-\[
- J\ge
- \begin{cases}
-   2b_i-1-2\log_n(1/\sigma)-O(\epsilon)
-      &\text{in the interior version},\\
-   2b_i-1-p_e(t_i)-t_i-O(\epsilon)
-      &\text{in the full version}.
- \end{cases}
-\]
-The second conclusion is automatic for an omitted interior
-path by \eqref{height7} and $b_i=t_i+O(1/T)$ in that case.
-
-Compare successively from the reference, summing the unjoined
-portions. More explicitly the initial comparison to a first
-request at scale $u$ costs at most $\log_n(1/u)+O(L/T)$.
-Use \eqref{comp7} across each subsequent gap with the larger
-scale controlling the distance, and the same argument to the
-target, using the whole gap if there are no requests. At a
-junction the shift is controlled by the junction scale.
-In the interior version the one-sided bounds for $\Phi_i$
-on upper indices and $-\Phi_i$ on lower indices are at most
-$b_i-J+O(\epsilon)$. Together with \eqref{initial7} this gives
-$\tfrac12+\log_n(1/\sigma)+O(\epsilon)$. Taking the smaller
-bound with \eqref{initial7} if needed allows the use of
-Lemma~\ref{transfer7}.
-
-In the full version put
-\[
-   g_i=t_i-C_e(t_i),\qquad W_i=b_i-C_e(t_i)-J .
-\]
-The corresponding one-sided bounds are at most
-$W_i+O(\epsilon)$, where
-\begin{equation}\label{widths7}
-       0\le g_i\le 1+O(\epsilon),\qquad
-       W_i\le\min\{1,(1+g_i)/2\}+O(\epsilon).
-\end{equation}
-Indeed $g_i\le1-p_e(t_i)+O(\epsilon)$.
-Use $J\ge0$ together with its other lower bound and
-$C_e(t_i)\ge p_e(t_i)-O(\epsilon)$ to get the second
-estimate. For upper $i$ and lower $j$ assigned to the same
-end, we have the stronger comparison
-\begin{equation}\label{common7}
-   \Phi_i-\Phi_j\le W_i+W_j-2\min(g_i,g_j)+O(\epsilon).
-\end{equation}
-Start both paths at depth $\min(t_i,t_j)$ and use the
-comparison directly between their outermost requests, or
-their targets if necessary, within the truncated paths.
-Their centers are separated by at most the common outer
-scale times $O(B)$, with distances clipped at one.
-The cost of this connection by \eqref{comp7} is at most
-the sum of the two lengths from the common start to these
-first points, plus $O(L/T)$. The common part omitted on each
-path has unsaved length $\min(g_i,g_j)$ by monotonicity
-of $t-C_e(t)$. This proves \eqref{common7}.
-\subsection{Reversing an extreme imbalance}
-
-The remaining difficulty is that the two largest departures
-can occur near opposite ends. The same-side comparison
-\eqref{common7} first locates these extremes. Then we flip
-one extreme and compensate along its path. The resulting
-range estimate will compete with the original one.
-
-Let $U$ be the largest $\Phi_i$ at an upper index and $V$
-the largest $-\Phi_j$ at a lower one. Both are nonnegative
-by the reference and at most $1+O(\epsilon)$. The target
-range is $22/13+O(\epsilon)$. Suppose $U+V>22/13$ and
-reverse all signs if needed so that $U\ge V$.
-Choose $b,c$ attaining $U,-V$. By \eqref{widths7},
-\[
- U\ge11/13,\qquad V\ge9/13-O(\epsilon),\qquad
- g_b\ge2U-1-O(\epsilon),\qquad g_c\ge2V-1-O(\epsilon).
-\]
-These indices are on opposite ends, as otherwise
-\eqref{common7} gives $U+V\le4-4V+O(\epsilon)$,
-impossible for small $\epsilon$.
-
-Write $e$ for the end of $b$. Change $\nu$ first by
-$2(\mu_b-\mu_0)$, where $\mu_0$ is the reference.
-On the end path from scale one to depth $t_b$ add
-$2(\mu_{\rm shallow}-\mu_{\rm deep})$ per joined run,
-using the substituted requests at its first and last
-levels and truncating to levels at depth at most $t_b$.
-These additional transfers are internal to classes. If
-$b$ is a base point its sign changes from negative to
-positive. All changes together are $O(1+T/H)$ permitted
-transfers.
-
-Let $\Phi'_i$ denote any new adjusted site mean at $i$
-relative to the old $a_0$ and divided by $T$, using the
-ordinary mean at a base point. For every $i$ on the
-changed side
-\[
-        \Phi'_i=\Phi_i-2m_{bi}+2C_e(\min(t_b,t_i))
-                       +O(\epsilon).
-\]
-On the other side $\Phi'_i=\Phi_i+O(\epsilon)$.
-In fact a control used at depth $s$ on the end path
-has $m_{ji}=\min(s,t_i)+O(L/T)$ there, by its scale
-and distance to the endpoint. Its interaction with the
-opposite side costs $O(L/T)$, as does the reference on
-both sides. Sum \eqref{logpair7} and use the bound on
-the number of runs. Each transfer changes the penalty
-correction at a participating site by only two before
-division by $T$, even for a request with many sites.
-This verifies the formulas for the new adjusted means.
-No stationarity is assumed after the change.
-
-At every new upper index on this side use
-$m_{bi}\ge\min(t_b,t_i)-O(1/T)$ and
-\eqref{widths7}. Then
-\[
-     \Phi'_i\le(1+g_i)/2-2\min(g_b,g_i)+O(\epsilon)
-                       \le 1/2+O(\epsilon).
-\]
-For a new lower index $j$ we claim
-$\Phi'_j\ge U-2-O(\epsilon)$.
-When $m_{bj}\le\min(t_b,t_j)+\log_n4$, use
-\eqref{common7} with $W_b,W_j\le1+O(\epsilon)$ in
-the change formula. Otherwise both clearances and the
-separation are smaller than a quarter of the larger end
-radius. The two end radii are comparable, so
-$|t_b-t_j|=O(1/T)$. Using \eqref{comp7} directly gives
-\[
- \Phi'_j\ge U-b_b-b_j+2C_e(\min(t_b,t_j))-O(\epsilon)
-               \ge U-2-O(\epsilon)
-\]
-by \eqref{height7}, \eqref{ends7} and the Lipschitz
-bound on $p_e$. The comparisons at $j=b$ apply trivially
-to the old value even if $b$ changed base sign.
-
-On the opposite side the lower bound is at least
-$-V-O(\epsilon)\ge U-2-O(\epsilon)$. For any upper
-index $i$ there, comparison with $c$ yields
-\[
-  \Phi'_i\le\min\{(1+g_i)/2,\,
-              (1+g_i)/2+1-V-2\min(g_i,g_c)\}+O(\epsilon).
-\]
-For $g_i\le g_c$ the intersection of the two lines
-gives the upper bound $(3-V)/4+O(\epsilon)$.
-If $g_i\ge g_c$, use $W_i\le1+O(\epsilon)$ and
-$W_c\le(1+g_c)/2+O(\epsilon)$ in \eqref{common7} instead.
-This gives $3-4V+O(\epsilon)\le(3-V)/4+O(\epsilon)$.
-Thus the new range is at most
-\[
- (3-V)/4+2-U+O(\epsilon)
-       \le11/4-5(U+V)/8+O(\epsilon)
-       \le22/13+O(\epsilon).
-\]
-The adjusted values here satisfy the second case of
-Lemma~\ref{transfer7}.
-
-\subsection{Choosing the two spacings}
-
-We now quantify the cost of the two roundings. The bounds
-on the two log costs, divided by $T$, are
-$1/2+\log_n(1/\sigma)$ and $11/13$, respectively,
-plus
-\begin{equation}\label{fourlosses}
-  O\left(\frac LH+\frac HT+\frac{\log T}{L}
-                    +H\sqrt{\frac{\log(10rT)}{T L}}\right).
-\end{equation}
-Let $\delta=((\log T)\log(10rT)/T)^{1/5}$. When $\delta$
-is bounded below, keep just the reference request. Use
-$L\asymp\log T$, $H=L^2$ and count parameter two in
-Lemma~\ref{transfer7}. The sole total is already an even
-integer. The initial estimates \eqref{initial7} suffice
-since every $b_i$ is bounded. This also recovers the
-polynomial bound needed in this case. Otherwise take $L$ equal to $(\log T)/\delta$
-rounded up to a multiple of $\log 2$, and $H=L/\delta$.
-The required inequalities on $L,H$ hold for small enough
-$\delta$ and large $n$. The four terms in \eqref{fourlosses}
-are $O(\delta)$, since $\delta^5\ge (\log T)^2/T$.
-This proves \eqref{global7} and \eqref{interior7}.
+This completes the proof of Theorem~\ref{theorem8}.
 
 \section{A limit of local signed selections}\label{sec:barrier}
 
@@ -1739,39 +2496,58 @@ $2\log2$, preserving the lower bound.
 Neither graph is required to come from a polynomial norm.
 
 \section{What remains open}
-The count enters the proof through the number of tests
-needed for simultaneous rounding in Lemma~\ref{tree7}.
-The loss in \eqref{fourlosses} must tend to zero for
-the stated exponent improvement. A list with as many
-markers as roots need not give this saving. The lower
-bound in Theorem~\ref{unitloss} concerns one device in the
-proof. It does not decide the growth of \eqref{direct7}
-for arbitrary roots.
+There are two different uses of finite tests here.
+The intervals in Figure~\ref{fig:markers} certify a hypothesis
+of Theorem~\ref{theorem8}. The chains in
+Section~\ref{sec:certificate8} certify a limiting count.
+Neither identifies the cheapest assignment on a given
+polynomial. A certificate for that task has to compare
+the norms of the competing splits, as in \cite{Windows}.
+The proof of Theorem~\ref{theorem8} is an existence argument.
+It gives no polynomial running time for exact optimization.
 
-For a chosen input the marker count can be checked by a
-finite cover and disjoint witness intervals, as illustrated
-by \eqref{cosine7}. Such a check concerns the hypothesis.
-To certify the minimizing split itself requires a separate
-norm comparison. The computational work in \cite{Windows}
-gives examples of both checks. The present proof establishes
-an existence bound and does not supply an efficient exact
-optimizer.
+The marker count enters the bound twice. In
+Lemma~\ref{telescope} the largest losses are paid for
+by the log of the number of markers. In Lemma~\ref{forest8}
+the count bounds the size of a net of tests. When the
+count is comparable with the degree, the total rounding
+error can be of order $\log n$. Theorem~\ref{unitloss}
+rules out one possible simplification of the local step,
+with prescribed tests. Its obstruction need not occur
+at the heights determined by a polynomial. It remains
+open whether an absolute constant times $\sqrt n$ bounds
+the cost of the best balanced split for arbitrary roots.
 
-The accompanying \texttt{Spread.lean} verifies the
-finite penalty identity, total and individual load
-estimates, signs of rounded moments and a parameter
-calculation. The analytic arguments, the multiscale
-construction and the full theorems have written proofs
-here and remain outside that formalization.
+\subsection*{Verification and reproducibility}
+The \href{https://github.com/nazeeh111/open-physics/tree/cb6d2a73d4e31e62b52fc2741e7762a0aa64d5be/problems/parallel-qsp/orbits}
+{interval chains and independent reader} include eleven
+certified parameter ranges. The reader uses integer
+interval arithmetic with bounds on the elementary functions.
+It checks both closing steps and the radius inequalities.
+The code in Section~\ref{sec:certificate8} is self-contained.
+Its assertions should be enabled. The repository reader
+uses explicit exceptions and also works with Python's
+optimization flags.
+
+The accompanying \href{https://github.com/nazeeh111/open-physics/tree/cb6d2a73d4e31e62b52fc2741e7762a0aa64d5be/problems/parallel-qsp/lean/PQSP}
+{Lean files} verify finite parts of the proof.
+\texttt{Bands.lean} covers the weighted penalty, the marker
+sum, the common-depth estimate and the numerical inequalities
+for both changes of signs. \texttt{Orbit.lean} bounds iterates
+from the two chain inequalities and verifies the cubic
+estimate for repeated roots. The analytic estimates,
+the radius enclosures and the full asymptotic theorems
+remain outside the formalization.
 
 \section*{Acknowledgments}
-Martyn, Rossi, Cheng, Liu and Chuang introduced the
-factorization question for parallel quantum signal
-processing. The local signing and energy arguments here
-build on \cite{Q,Energy,Stability,Windows}. Generative AI
-assisted with mathematics, exposition, figures and
-internal checks. This work has not undergone external
-peer review.
+Martyn, Rossi, Cheng, Liu and Chuang posed the factorization
+question for parallel quantum signal processing. The energy
+and signing arguments here build on
+\cite{Q,Energy,Stability,Windows}. The marker theorem
+strengthens the earlier version \cite{Spread}.
+Generative AI assisted with the mathematics, software,
+figures, exposition and internal checks. This work has
+not undergone external peer review.
 
 \begin{thebibliography}{99}
 
@@ -1812,10 +2588,30 @@ parallel quantum signal processing}, preprint, 2026.
 \href{https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/paper/windows.pdf}
 {Archived version}.
 
+\bibitem{Spread}
+N.~Abdul-Hadi, \emph{An interval count bound for direct
+factorization in parallel quantum signal processing},
+earlier version, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/paper/spread.pdf}
+{Archived preprint}.
+
+\bibitem{Strip}
+N.~Abdul-Hadi, \emph{Sharp factorization bounds for roots in
+a vertical strip}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/3b998c60e659f7d99f6ad15b34562b4a37ec3d5a/problems/parallel-qsp/tradeoffs/strip/strip.pdf}
+{Archived version}.
+
 \bibitem{B}
 P.~B.~Borwein, \emph{Exact inequalities for the norms of factors of
 polynomials}, Canad. J. Math. \textbf{46} (1994), 687--698.
 \doi{10.4153/CJM-1994-038-8}.
+
+\bibitem{Glendinning}
+P.~Glendinning, \emph{Introduction to the dynamics of piecewise
+smooth maps}, Manchester Institute for Mathematical Sciences,
+MIMS EPrint 2016.18, 2016.
+\href{https://eprints.maths.manchester.ac.uk/2455/1/Lecture_Notesv2.pdf}
+{Lecture notes}.
 
 \bibitem{Hoeffding}
 W.~Hoeffding, \emph{Probability inequalities for sums of bounded random
