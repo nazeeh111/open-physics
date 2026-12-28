@@ -1,0 +1,932 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs}
+\usepackage[letterpaper,left=1.17in,right=1.17in,top=.93in,bottom=1in,
+            headheight=15pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage{tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true,pdfauthor={Nazeeh Abdul-Hadi},
+  pdftitle={How much mutual information can two complementary measurements miss?}]{hyperref}
+\definecolor{navy}{RGB}{26,54,78}
+\definecolor{sea}{RGB}{22,126,122}
+\definecolor{rust}{RGB}{169,67,19}
+\definecolor{gold}{RGB}{205,144,33}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\MI}{\mathcal I}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\data}{\mathcal M}
+\newcommand{\Fb}{\mathcal F}
+\newcommand{\proj}[1]{\lvert #1\rangle\!\langle #1\rvert}
+\newcommand{\uniform}{\mathsf U}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\range}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\mainref}{https://github.com/nazeeh111/open-physics/blob/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/paper/cover.pdf}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\renewcommand{\topfraction}{.91}
+\renewcommand{\textfraction}{.09}
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\linespread{1.085}
+
+\title{\vspace{-2.5em}How much mutual information can two\\
+complementary measurements miss?}
+\author{Nazeeh Abdul-Hadi}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.3em}
+\begin{abstract}
+We fix two locally mutually unbiased projective settings on a qubit
+and a qutrit. Suppose each entry of each observed joint distribution
+is within $10^{-4}$ of $1/6$. For every prescribed rank from two
+to six, the same two tables realize every gap from $0.0002$ to
+$1.96$ bits between quantum mutual information and the sum of the
+two measured mutual informations. At every rank, including one, we
+construct at least 48 distinct states with these data and separate
+them into two groups by their information. Every mixed-state rank
+also admits a separable realization. We prove quantitative local
+inversion estimates at known Fourier vectors and show how to vary
+rank without changing either table.
+\end{abstract}
+
+\section{Two fixed tables}
+
+Imagine that all six cells in each of two tables have probability
+$1/6$. In both settings the outcomes of the two observers are
+independent. How much correlation can their quantum state contain?
+Figure~\ref{fig:fixed} follows a continuous path of states that give
+exactly these tables. The path starts at a product state and ends
+at an entangled pure state. Every interior point has rank two.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=322pt,y=68pt,font=\small,text=navy]
+  \foreach \y in {0,0.5,1,1.5,2}{
+    \draw[navy!16] (0,\y)--(1,\y);
+    \node[anchor=east] at (-.012,\y) {\y};
+  }
+  \foreach \x/\lab in {0/0,.25/0.25,.5/0.5,.75/0.75,1/1}{
+    \draw[navy!45] (\x,0)--(\x,-.055);
+    \node[anchor=north] at (\x,-.06) {\lab};
+  }
+  \draw[navy!60] (0,2.02)--(0,0)--(1.01,0);
+  \node[anchor=south east] at (-.01,2.02) {bits};
+  \draw[rust,line width=1pt,densely dashed] plot coordinates {
+(0.000000,0.000000) (0.015625,0.116115) (0.031250,0.200622) (0.046875,0.272971)
+(0.062500,0.337290) (0.078125,0.395538) (0.093750,0.448864) (0.109375,0.498028)
+(0.125000,0.543564) (0.140625,0.585873) (0.156250,0.625262) (0.171875,0.661976)
+(0.187500,0.696212) (0.203125,0.728134) (0.218750,0.757878) (0.234375,0.785560)
+(0.250000,0.811278) (0.265625,0.835116) (0.281250,0.857148) (0.296875,0.877437)
+(0.312500,0.896038) (0.328125,0.912999) (0.343750,0.928362) (0.359375,0.942163)
+(0.375000,0.954434) (0.390625,0.965202) (0.406250,0.974489) (0.421875,0.982317)
+(0.437500,0.988699) (0.453125,0.993651) (0.468750,0.997180) (0.484375,0.999295)
+(0.500000,1.000000) (0.515625,0.999295) (0.531250,0.997180) (0.546875,0.993651)
+(0.562500,0.988699) (0.578125,0.982317) (0.593750,0.974489) (0.609375,0.965202)
+(0.625000,0.954434) (0.640625,0.942163) (0.656250,0.928362) (0.671875,0.912999)
+(0.687500,0.896038) (0.703125,0.877437) (0.718750,0.857148) (0.734375,0.835116)
+(0.750000,0.811278) (0.765625,0.785560) (0.781250,0.757878) (0.796875,0.728134)
+(0.812500,0.696212) (0.828125,0.661976) (0.843750,0.625262) (0.859375,0.585873)
+(0.875000,0.543564) (0.890625,0.498028) (0.906250,0.448864) (0.921875,0.395538)
+(0.937500,0.337290) (0.953125,0.272971) (0.968750,0.200622) (0.984375,0.116115)
+(1.000000,0.000000)
+  };
+  \draw[sea,line width=1.5pt,line join=round] plot coordinates {
+(0.000000,0.000000) (0.015625,0.062316) (0.031250,0.114127) (0.046875,0.161934)
+(0.062500,0.207120) (0.078125,0.250346) (0.093750,0.292000) (0.109375,0.332341)
+(0.125000,0.371551) (0.140625,0.409768) (0.156250,0.447098) (0.171875,0.483628)
+(0.187500,0.519427) (0.203125,0.554554) (0.218750,0.589059) (0.234375,0.622984)
+(0.250000,0.656366) (0.265625,0.689238) (0.281250,0.721629) (0.296875,0.753564)
+(0.312500,0.785067) (0.328125,0.816159) (0.343750,0.846859) (0.359375,0.877185)
+(0.375000,0.907152) (0.390625,0.936777) (0.406250,0.966072) (0.421875,0.995051)
+(0.437500,1.023727) (0.453125,1.052111) (0.468750,1.080214) (0.484375,1.108047)
+(0.500000,1.135620) (0.515625,1.162943) (0.531250,1.190026) (0.546875,1.216877)
+(0.562500,1.243506) (0.578125,1.269923) (0.593750,1.296136) (0.609375,1.322153)
+(0.625000,1.347985) (0.640625,1.373641) (0.656250,1.399130) (0.671875,1.424463)
+(0.687500,1.449648) (0.703125,1.474698) (0.718750,1.499624) (0.734375,1.524438)
+(0.750000,1.549154) (0.765625,1.573786) (0.781250,1.598351) (0.796875,1.622868)
+(0.812500,1.647357) (0.828125,1.671844) (0.843750,1.696357) (0.859375,1.720930)
+(0.875000,1.745607) (0.890625,1.770441) (0.906250,1.795503) (0.921875,1.820887)
+(0.937500,1.846730) (0.953125,1.873243) (0.968750,1.900792) (0.984375,1.930174)
+(1.000000,1.965334)
+  };
+  \fill[sea] (1,1.965334) circle[radius=2.3pt];
+  \node[anchor=east,text=sea] at (.985,2.085) {$1.965334$};
+  \node[text=sea,anchor=west] at (.315,1.60) {Information gap $G$};
+  \node[text=rust,anchor=west] at (.38,.63) {Joint entropy $S(\rho_t)$};
+  \node[anchor=north] at (.50,-.34) {Weight $t$ of the entangled state};
+\end{tikzpicture}
+\caption{Two uniform tables throughout. Both measured mutual
+informations vanish, so the gap equals the quantum mutual
+information. Dashes show the entropy of the joint state.
+The curves use the spectra derived in Section~\ref{sec:uniform}.}
+\label{fig:fixed}
+\end{figure}
+
+\newpage
+\subsection{The measurements and the gap}
+
+Alice and Bob share a density operator $\rho$ on
+$\C^2\otimes\C^3$. Each uses two orthonormal bases, one per
+setting. Squared overlaps between bases equal $1/2$ on Alice's
+side and $1/3$ on Bob's. On separate copies they measure the first
+pair of bases or the second pair. The resulting $2\times3$
+probability tables are $P$ and $R$. Write $\data(\rho)=(P,R)$.
+We ask about the states compatible with the \emph{entire} pair of
+tables, including all four marginal distributions.
+
+For a probability list $p$ write $H(p)=-\sum_i p_i\log_2 p_i$
+and $h(u)=H(u,1-u)$. Entropy at a zero mass is defined by
+$0\log_2 0=0$. The von Neumann entropy $S$ applies $H$ to
+the eigenvalue list. Let $I(P)$ denote the sum of the two
+marginal entropies minus the joint entropy of $P$. Set
+\begin{equation}
+ \MI(\rho)=S(\rho_A)+S(\rho_B)-S(\rho),\qquad
+ G(\rho)=\MI(\rho)-I(P)-I(R).
+ \label{eq:gap}
+\end{equation}
+All information quantities are in bits. The gap is the quantity
+in the complementary correlations question of Schneeloch, Broadbent
+and Howell~\cite{sbh}.
+
+\begin{theorem}\label{thm:main}
+Fix any such bases. Let $P,R$ be any two probability tables
+satisfying
+\begin{equation}
+ \max_{i,j}\max\{|P_{ij}-1/6|,\,|R_{ij}-1/6|\}\le 10^{-4}.
+ \label{eq:box}
+\end{equation}
+The following conclusions hold with $\data(\rho)=(P,R)$ exactly.
+\begin{enumerate}
+\item At each rank $r=2,3,4,5,6$ and each
+$g\in[1/5000,49/25]$, there is a state of rank $r$ with $G(\rho)=g$.
+\item At every rank $r=1,\ldots,6$ there are at least 36 distinct
+entangled states with $G(\rho)>49/25$ and at least 12 other distinct
+states with $\MI(\rho)<1/5000$. If either table is not a product
+distribution, these 12 states can all be chosen entangled.
+\item Every rank $r=2,\ldots,6$ admits a separable state with
+$\MI(\rho)<0.007$. A separable pure state exists precisely when
+both tables are products.
+\end{enumerate}
+\end{theorem}
+
+The first assertion prescribes both the rank and a real number.
+It uses no interpolation of the observed probabilities.
+For instance, even if one knows in advance that $\rho$ has
+rank five, measurements satisfying~\eqref{eq:box} cannot
+distinguish a gap of $0.01$ bit from one of $1.9$ bits.
+The constants give explicit sufficient ranges. We make no
+optimality claim for the radius or either endpoint.
+
+\paragraph{How the construction works.}
+We first find two pure states with identical data and very
+different entropies. We then show that each can follow independent
+changes of the ten free entries in the two tables. To prescribe
+rank, we set aside a few basis vectors and subtract their small
+contribution from the target probabilities before solving for
+the pure states. We finally mix the corrected states. This last
+step changes the gap while keeping all twelve probabilities fixed.
+
+\newpage
+\section{Two pure states with uniform tables}\label{sec:uniform}
+
+Use the first bases as coordinates. After harmless phase changes
+and permutations the second amplitude map is $F_2\otimes F_3$,
+where $(F_n)_{jk}=e^{2\pi\ii jk/n}/\sqrt n$ for $0\le j,k<n$.
+Indeed, dephase the first row and column so that all their entries
+are positive. In order three the other two scaled rows must be
+$(1,\omega,\bar\omega)$ and $(1,\bar\omega,\omega)$ in some
+order, since three unit complex numbers summing to zero form an
+equilateral triangle. Here $\omega=e^{2\pi\ii/3}$. The order-two
+case uses $1+(-1)=0$.
+
+It is convenient to write this transform as $F_6$. Input index
+$k$ represents $(k\bmod 2,k\bmod 3)$, and output index $l$
+represents $(l\bmod 2,2l\bmod 3)$. This follows from
+\[
+  e^{2\pi\ii kl/6}=(-1)^{kl}\omega^{2kl}.
+\]
+In particular indices $0$ and $3$ refer to the two qubit coordinates
+at Bob's first outcome. All vectors of length six below use this
+input order.
+
+\subsection{The endpoints in Figure~\ref{fig:fixed}}
+
+Let $s=\sqrt3$, $d=(1-s)/2+\ii\sqrt{s/2}$ and
+\[
+ a_\pm=\frac{(1,\pm\ii)^{\mathsf T}}{\sqrt2},
+ \qquad b=\frac{(1,\omega,\omega)^{\mathsf T}}{\sqrt3}.
+\]
+We write vectors as rows when listing their coordinates. Take
+\begin{align}
+ v&=a_+\otimes b
+      =\frac{1}{\sqrt6}(1,\ii\omega,\omega,\ii,\omega,\ii\omega),
+       \label{eq:lo}\\
+ w&=\frac{1}{\sqrt6}(1,\ii d,-d,-\ii,-\bar d,\ii\bar d).
+       \label{eq:hi}
+\end{align}
+The second vector comes from Bj\"orck's circulant matrix
+\cite[Eq.~(9)]{bbeltz}. Both give uniform lists of squared
+moduli before and after $F_6$. For $v$ this follows by applying the
+two local transforms separately. For $w$ put
+$z_k=\sqrt6\,w_k$ and $c_j=\sum_k z_{k+j}\bar z_k$ with cyclic
+indices. Using $d\bar d=1$ gives
+\[
+ c_0=6,\quad c_1=c_3=0,\quad
+ c_2=(d+\bar d)^2-2-2(d+\bar d)=0,
+\]
+since $d+\bar d=1-s$. Also $c_{6-j}=\bar c_j$. Expanding
+$|(F_6w)_l|^2$ as $36^{-1}\sum_j e^{2\pi\ii lj/6}c_j$
+proves the claim. The inner product of $v$ and $w$ vanishes
+by cancellation within the index pairs $(0,3),(1,2),(4,5)$.
+
+Write $p=1/\sqrt3$ and $q=1-p$. Pairing coordinates $k$ and
+$k+3$ for $k=0,2,4$ gives
+\[
+ \Tr_B\proj{w}
+  =\begin{pmatrix}1/2&\ii(3-2s)/6\\-\ii(3-2s)/6&1/2\end{pmatrix}
+  =p\proj{a_+}+q\proj{a_-}.
+\]
+Thus $\MI(\proj{w})=2h(p)$ and $\MI(\proj{v})=0$.
+Both give the same two uniform tables. In particular
+$2h(p)\simeq 1.965334$ is an attained value.
+
+\newpage
+\subsection{The entire curve and its rank}
+
+Set $\rho_t=(1-t)\proj{v}+t\proj{w}$ for $0\le t\le1$.
+The joint entropy is $h(t)$, since $v,w$ are orthogonal.
+Alice's entropy is $h(qt)$. To compute Bob's entropy write
+\[
+ w=\sqrt p\,a_+\otimes b_++\sqrt q\,a_-\otimes b_-,
+ \qquad \langle b_+,b_-\rangle=0,\quad \|b_\pm\|=1 .
+\]
+The overlap $\langle b,b_+\rangle$ vanishes by
+$\langle v,w\rangle=0$. Equations~\eqref{eq:lo}--\eqref{eq:hi} give
+$q|\langle b,b_-\rangle|^2=|\langle a_-\otimes b,w\rangle|^2=2/3-p$.
+Hence Bob has eigenvalue $pt$ on $b_+$. On its orthogonal
+complement the trace is $1-pt$. In an orthonormal basis starting with $b_-$ the
+determinant of $qt\proj{b_-}+(1-t)\proj{b}$ is
+\[
+ qt(1-t)\big(1-|\langle b,b_-\rangle|^2\big)
+   =t(1-t)(q-2/3+p)=t(1-t)/3.
+\]
+With
+\[
+ \lambda_\pm(t)=\frac{1-pt\pm\sqrt{(1-pt)^2-4t(1-t)/3}}2
+\]
+we obtain the formula plotted on the first page,
+\begin{equation}
+ G(\rho_t)=h(qt)+H\big(pt,\lambda_+(t),\lambda_-(t)\big)-h(t).
+ \label{eq:curve}
+\end{equation}
+All omitted joint eigenvalues are zero. The formula extends to
+both endpoints by continuity of $-u\log_2 u$ at zero.
+
+\begin{proposition}\label{prop:flat}
+With both tables uniform, every $g\in(0,2h(1/\sqrt3))$ occurs
+at each rank $2,\ldots,6$. Zero occurs at ranks $1,2,3,4,6$
+and cannot occur at rank $5$.
+\end{proposition}
+
+\begin{proof}
+For rank two apply continuity to~\eqref{eq:curve}.
+For larger ranks use the following fact. If $A,B$ are positive
+semidefinite and $\alpha,\beta>0$, then
+\[
+ \ker(\alpha A+\beta B)=\ker A\cap\ker B,\qquad
+ \range(\alpha A+\beta B)=\range A+\range B .
+\]
+The first identity follows from
+$\langle u,Au\rangle=\|\sqrt A\,u\|^2$ and the corresponding
+identity for $B$. Take orthogonal complements for the second.
+
+For rank
+$r\ge3$ put $b_k=(\omega^{j^2+kj})_{j=0}^2/\sqrt3$.
+The four vectors $a_\pm\otimes b_k$, $k=1,2$, are orthonormal,
+have uniform tables and span the orthogonal complement of
+$\C^2\otimes b$. On projecting onto $\C^2\otimes b$, the vectors
+$v$ and $w$ give independent vectors by the two overlaps above.
+
+Let $\tau$ be the equal mixture of any $r-2$ of these four
+projectors. Then $(1-\eta)\rho_t+\eta\tau$ has the same tables
+and rank $r$ for $0<\eta,t<1$. For any fixed $g$ in the stated
+interval, first take $\eta>0$ small enough to bracket $g$ at
+$t=0,1$. Continuity gives an interior $t$ with gap $g$.
+
+Here $G=\MI$, and $\MI=0$ holds exactly for products
+\cite{watrous}. Product ranks are products of the marginal
+ranks. All possible choices are realized by taking local mixtures
+of the $a_\pm$ and of $b_0,b_1,b_2$, with positive weights on
+the desired number of vectors.
+\end{proof}
+
+\newpage
+\section{Moving both tables independently}\label{sec:chart}
+
+We now allow all cells to change. We specify the two tables
+independently, requiring each to have total mass one. The main point is to
+keep a nearby pure state available after either table changes.
+
+For $n=3$ or $6$ let $F=F_n$. Regard $\C^n$ as a real Euclidean
+space and define
+\[
+ \Fb(u)=(|u|^2,|Fu|^2)\in L,\qquad
+ L=\bigl\{(e,f)\in\R^n\oplus\R^n:\textstyle\sum e_j=\sum f_j\bigr\}.
+\]
+Squares are coordinatewise. A unit vector $u$ is called flat here
+if both lists have all entries $1/n$. Write $D=D\Fb_u$.
+Two exact identities are
+\begin{align*}
+ D h&=2\Re\bigl(\bar u\odot h,\,\overline{Fu}\odot Fh\bigr),\\
+ \Fb(u+h)&=\Fb(u)+Dh+\Fb(h),
+\end{align*}
+where $\odot$ denotes entrywise multiplication. Allowing $h$ to
+vary freely avoids a parametrization of the unit sphere. If the
+target lists have mass one, normalization follows from the equation.
+
+\begin{lemma}\label{lem:chart}
+Suppose $D$ has a real-linear right inverse $T:L\to\C^n$ of norm
+at most $K$. If $y\in L$ and
+\begin{equation}
+ \|y-\Fb(u)\|\le\delta,\qquad
+ K(\delta+3t^2/2)\le t,\qquad 3Kt<1,\qquad t>0,
+ \label{eq:constants}
+\end{equation}
+then $\Fb(u+h)=y$ has a solution with $\|h\|\le t$.
+This choice of $h$ depends continuously on $y$.
+\end{lemma}
+
+\begin{proof}
+For complex scalars,
+$\big||a|^2-|b|^2\big|\le(|a|+|b|)|a-b|$.
+Taking Euclidean norms for each list and using unitarity gives
+\[
+ \|\Fb(h)-\Fb(k)\|
+ \le\sqrt2(\|h\|+\|k\|)\,\|h-k\|.
+\]
+Consequently $\|\Fb(h)\|\le3\|h\|^2/2$. The map
+\[
+ h\longmapsto T\bigl(y-\Fb(u)-\Fb(h)\bigr)
+\]
+preserves the closed ball of radius $t$ and is a contraction there
+with constant at most $3Kt$. At its fixed point, applying $D$
+gives the desired equation. Solutions selected this way for two
+targets differ by at most $K/(1-3Kt)$ times the distance between
+the targets.
+\end{proof}
+
+For unit-mass targets, an entrywise error at most $\epsilon$
+gives $\delta=\sqrt{2n}\,\epsilon$ or any larger bound. The
+following choices satisfy~\eqref{eq:constants}.
+
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$n$ & $K$ & $\epsilon$ & $\delta$ & $t$ & $3Kt$\\
+\midrule
+$6$ & $7/2$ & $11/100000$ & $77/200000$ & $1/500$ & $21/1000$\\
+$3$ & $5/4$ & $1/40$ & $1/16$ & $1/10$ & $3/8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\subsection{A check of the derivative}\label{sec:deriv}
+
+For a flat vector $u$ set
+\[
+ C=\Re\!\left(\diag(\sqrt n\,\overline{Fu})\,F\,\diag(\sqrt n\,u)\right).
+\]
+Each row and column of $C$ sums to one. Taking real inner
+products of the rows of $D$ gives
+\begin{equation}
+ DD^{\mathsf T}=\frac4n
+ \begin{pmatrix}\id&C^{\mathsf T}\\ C&\id\end{pmatrix}.
+ \label{eq:deriv}
+\end{equation}
+Indeed the rows within one list are orthogonal with squared
+norm $4/n$. The cross inner products give the real parts in $C$.
+If $\sigma$ is the norm of $C$ on the orthogonal complement
+of the constants and $\sigma<1$, the block matrix without the
+factor $4/n$ has smallest eigenvalue at least $1-\sigma$ on
+$L$. This follows by splitting off the constant lists, whose
+common direction has eigenvalue two. The missing direction
+$(\mathbf1,-\mathbf1)$ is normal to $L$. Thus $D$ is onto $L$
+and its minimum-norm right inverse satisfies
+\[
+ \|T\|\le\sqrt{\frac{n}{4(1-\sigma)}} .
+\]
+
+Here are the eigenvalues of $CC^{\mathsf T}$. A superscript
+in parentheses denotes multiplicity.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$n$ & Vector & Squared singular values\\
+\midrule
+3 & $b$ & $1,\ (1/4)^{(2)}$\\
+6 & $v$ & $1,\ 0,\ (1/4)^{(2)},\ (3/4)^{(2)}$\\
+6 & $w$ & $1,\ 0,\ (1-s/2)^{(2)},\ ((3s-4)/2)^{(2)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $b$ and $v$ the Gram matrix has diagonal $1/2$ and
+entries $1/4$ at the two cyclic neighbors, with zeros elsewhere.
+The Fourier vectors diagonalize it. For $w$, substitution of
+\eqref{eq:hi} gives $\left(\begin{smallmatrix}A&B\\ B&A\end{smallmatrix}\right)$,
+where, with $u_0=(3-s)/12$ and $v_0=(s-1)/4$,
+\[
+ A=\begin{pmatrix}
+ 1/2&u_0&v_0\\ u_0&2v_0&(9-5s)/6\\ v_0&(9-5s)/6&2v_0
+ \end{pmatrix},\qquad
+ B=\begin{pmatrix}
+ 1/2-s/3&v_0&u_0\\ v_0&s/6&0\\ u_0&0&s/6
+ \end{pmatrix}.
+\]
+Multiplying the characteristic polynomials of $A+B$ and $A-B$
+gives
+\[
+ \lambda(\lambda-1)(\lambda-1+s/2)^2
+                 (\lambda+2-3s/2)^2 .
+\]
+In dimension six $\sigma\le\sqrt3/2<7/8$, hence
+$\|T\|\le\sqrt{12}<7/2$. In dimension three
+$\sigma=1/2$ gives $\|T\|\le\sqrt{3/2}<5/4$.
+
+\newpage
+\subsection{Forty-eight choices of the initial vector}
+
+A ray is a unit vector up to an overall complex phase. In
+dimension six there is a known list of 48 rays with uniform
+data~\cite{bbeltz,bf}. We describe them to check separation
+and the conditioning of the local inverse. We need no assertion
+that the list is exhaustive.
+
+The twelve product vectors are the two choices of $a_\pm$
+tensored with one of the six vectors
+\[
+ b_{c,k}=3^{-1/2}(\omega^{cj^2+kj})_{j=0}^2,
+ \qquad c\in\{1,-1\},\quad k=0,1,2.
+\]
+They follow from $v$ by Fourier modulations and conjugation.
+Conjugation reverses the Fourier indices. Modulation shifts
+them. These operations preserve the singular values of the
+real derivative. Squared overlaps between distinct product rays
+are either zero or $1/3$, by summing three terms.
+
+The other 36 vectors are
+\[
+ w_{j,k}(l)=e^{2\pi\ii kl/6}w(l+j),\qquad j,k,l\in\mathbb Z/6\mathbb Z .
+\]
+Shifts and modulations act by local unitaries in the tensor
+coordinates above. They preserve the uniform tables, the
+Schmidt coefficients and the derivative singular values.
+Every overlap in this group has the modulus of
+$\langle w,w_{j,k}\rangle$ for a difference of indices. The
+squared moduli are as follows, with each index replaced by its
+distance from zero on the six-cycle.
+\[
+\begin{array}{c|cccc}
+  j\backslash k&0&1&2&3\\ \hline
+ 0 &1&0&0&0\\
+ 1 &0&(2-s)/6&s/6&1/3\\
+ 2 &0&s/6&1-s/2&2s/3-1\\
+ 3 &0&1/3&2s/3-1&(7-4s)/3
+\end{array}
+\]
+The entries follow by inserting~\eqref{eq:hi} into
+$\left|\sum_l\overline{w(l)}e^{2\pi\ii kl/6}w(l+j)\right|^2$
+and using $s^2=3$. Thus all off-identity entries are at most
+$1/3$. Within either group the trace distance between distinct
+pure projectors is at least $\sqrt{2/3}$, since for two unit
+vectors it is the square root of one minus their squared overlap.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,text=navy,font=\small]
+ \draw[navy!28] (0,3)--(380,3);
+ \foreach \j in {0,...,11}{
+   \fill[sea] ({13+10*\j},24) circle[radius=3pt];
+ }
+ \foreach \i in {0,1,2}{
+   \foreach \j in {0,...,11}{
+     \fill[rust] ({252+10*\j},{14+10*\i}) circle[radius=3pt];
+   }
+ }
+ \node at (68,-12) {12 product rays};
+ \node at (307,-12) {36 entangled rays};
+ \node[align=center,font=\footnotesize] at (187,23) {same two\\tables};
+ \draw[navy!55,->] (151,23)--(134,23);
+ \draw[navy!55,->] (223,23)--(240,23);
+\end{tikzpicture}
+\caption{The initial rays at the uniform data. Each dot supplies a
+separate nearby pure state as the two tables vary. The product
+rays may become entangled after this change.}
+\label{fig:rays}
+\end{figure}
+
+\newpage
+\section{Holding the data fixed while changing rank}\label{sec:fixed}
+
+Write $y=(P,R)$ for the prescribed data. For any density matrix
+$\tau$ and $0\le\eta\le10^{-6}$ put
+\[
+ y'=\frac{y-\eta\data(\tau)}{1-\eta}.
+\]
+Each list in $y'$ sums to one. Each entry is within
+$(10^{-4}+\eta)/(1-\eta)<11/100000$ of $1/6$, hence positive.
+Use Lemma~\ref{lem:chart} at any of the 48 initial vectors $u$.
+It gives a unit vector $u'$ with data $y'$ and
+$\|u'-u\|\le1/500$. The state
+\begin{equation}
+ D_u=(1-\eta)\proj{u'}+\eta\tau
+ \label{eq:lift}
+\end{equation}
+has data $y$ by linearity of the Born rule. It is positive
+semidefinite and has trace one.
+
+\subsection{Entropy estimates for the two groups}
+
+The entropy of~\eqref{eq:lift} satisfies
+\begin{equation}
+ S(D_u)\le h(\eta)+\eta\log_2 5<0.000025 .
+ \label{eq:noise}
+\end{equation}
+Indeed its largest eigenvalue is at least $1-\eta$ by evaluation
+on $u'$. For remaining mass $e\le\eta$, entropy is maximized by
+sharing it equally among the other five eigenvalues.
+The resulting expression increases with $e$ on this interval.
+
+If $u=a\otimes b$ is a product, let $E=\id-\proj{a}$ on Alice's
+side. A measurement of $E$ on the perturbed pure state succeeds
+with probability
+\[
+ \|(E\otimes\id)u'\|^2
+ =\|(E\otimes\id)(u'-u)\|^2\le \|u'-u\|^2 .
+\]
+The smaller eigenvalue of $(D_u)_A$ is therefore at most
+$1/500^2+\eta\le5\cdot10^{-6}$. The entropy triangle
+inequality \cite{watrous} gives
+\begin{equation}
+ \MI(D_u)\le2S((D_u)_A)\le2h(5\cdot10^{-6})<1/5000.
+ \label{eq:low}
+\end{equation}
+
+For an entangled initial vector, trace distance from its projector
+is at most $1/500+\eta$. Here trace distance means half the trace
+norm. For pure vectors it equals
+$\sqrt{1-|\langle u',u\rangle|^2}\le\|u'-u\|$.
+It cannot increase under partial trace and bounds the change of
+each projection probability. Alice's largest eigenvalue is at most
+$p+1/500+\eta<0.58$, so $S((D_u)_A)\ge h(0.58)>0.981$.
+Now the other side of the entropy triangle inequality gives
+\[
+ \MI(D_u)\ge 2S((D_u)_A)-2S(D_u)>1.96195.
+\]
+These states are entangled. Indeed concavity of the conditional
+entropy makes it nonnegative on separable states, for which
+$\MI\le S(\rho_A)\le1$.
+
+\newpage
+\subsection{Prescribing both rank and information gap}
+
+Let $\uniform$ denote the uniform table. Write
+$D(P\Vert\uniform)=\sum_{ij}P_{ij}\log_2(6P_{ij})$.
+Subtracting the relative entropies of the marginals with respect
+to their uniform laws gives $I(P)$. Thus $\ln z\le z-1$ yields
+\[
+ I(P)\le D(P\Vert\uniform)
+       \le\frac{6}{\ln2}\sum_{i,j}(P_{ij}-1/6)^2 .
+\]
+Consequently $I(P)+I(R)<1.1\cdot10^{-6}$. The entangled group
+has $G>1.96$. Equation~\eqref{eq:low} gives $G<0.0002$
+in the other group.
+
+To obtain 48 states of rank $r$, use $\eta=0$ when $r=1$.
+Otherwise give $\tau$ equal weight on $r-1$ computational
+basis vectors and take any $0<\eta\le10^{-6}$. Every coordinate
+of $u'$ is nonzero, since its initial modulus is $1/\sqrt6$.
+The range of a sum of positive matrices is the sum of their
+ranges. Thus $D_u$ has rank $r$. Within each group the perturbations
+of the pure projectors have trace distance at most $1/500$,
+so the separation in Figure~\ref{fig:rays} persists. Adding the
+same noise preserves distinctness.
+
+If either table is not a product, every pure realization is
+entangled, since a product state always has product outcome
+distributions. At $\eta=0$ such a pure state has a negative
+eigenvalue after partial transpose, namely the negative product
+of its two Schmidt coefficients. By the continuous choice in
+Lemma~\ref{lem:chart}, this persists for all sufficiently small
+$\eta>0$. The minimum over twelve choices suffices.
+This proves the second assertion of Theorem~\ref{thm:main}.
+
+\paragraph{The interval at fixed rank.}
+
+For the interval assertion we use just $v$ and $w$. At rank two
+put $\eta=0$. For $r>2$, take $\eta=10^{-6}$ and let $\tau$
+be uniform on $r-2$ computational vectors selected from indices
+$1,2,4,5$. This leaves the two coordinates $0,3$ free. Before
+perturbation the two vectors projected onto these coordinates
+are the columns of
+\[
+ \frac1{\sqrt6}\begin{pmatrix}1&1\\ \ii&-\ii\end{pmatrix}.
+\]
+Both singular values equal $1/\sqrt3$. The perturbation has
+Frobenius norm at most $\sqrt2/500$, hence the columns remain
+independent. For every $0<\theta<1$ the state
+\begin{equation}
+ (1-\theta)D_v+\theta D_w
+ \label{eq:path}
+\end{equation}
+has rank $(r-2)+2=r$ and the original two tables. Its gap is
+continuous, including at the endpoints, by continuity of the
+eigenvalues and of $-u\log_2u$ at zero. The strict inequalities
+at the endpoints put every prescribed gap in the stated closed
+interval at some interior $\theta$. No monotonicity is needed.
+
+\newpage
+\section{Separable realizations}\label{sec:sep}
+
+There is a direct way to realize both tables with just two pure
+products. One fair classical bit is shared by Alice and Bob.
+It controls opposite changes in the local probabilities, which
+cancel in the marginals and survive in the correlations.
+
+We first allow for the desired rank. For $r=2$ put $\eta=0$,
+and for $r>2$ let $\eta=10^{-6}$ and take $\tau$ as in
+\eqref{eq:path}. Work with the residual data $y'$ of
+Section~\ref{sec:fixed}. For either table write $p_{\pm,j}$ for
+its two rows, with column number $j$. Define
+\[
+ b_j=p_{+,j}+p_{-,j},\qquad a=\sum_j(p_{+,j}-p_{-,j}),\qquad
+ c_j=p_{+,j}-p_{-,j}-ab_j .
+\]
+The notation is used separately for each setting. We have
+$\sum b_j=1$, $\sum c_j=0$, and, with $e=11/100000$,
+\[
+ |a|\le6e,\quad |b_j-1/3|\le2e,\quad
+ |c_j|\le2e+6e(1/3+2e)<0.000441.
+\]
+For a common sign $\epsilon=\pm1$ prescribe Alice's mean and
+Bob's distribution in each setting by
+\begin{equation}
+ a_\epsilon=a+\epsilon/50,\qquad
+ b_{\epsilon,j}=b_j+50\epsilon c_j .
+ \label{eq:sign}
+\end{equation}
+If the two parties are conditionally independent given
+$\epsilon$, then the equally weighted average has column masses
+$b_j$ and signed differences
+$\tfrac12\sum_\epsilon a_\epsilon b_{\epsilon,j}=ab_j+c_j$.
+These determine the original table.
+
+For a fixed sign, Alice's two means $z,x$ in~\eqref{eq:sign}
+have modulus below $0.021$. The unit Bloch vector
+$(x,\sqrt{1-x^2-z^2},z)$ realizes both by a pure qubit.
+For Bob, each entry differs from $1/3$ by less than
+$2e+50(0.000441)<1/40$. Lemma~\ref{lem:chart} in dimension
+three at $b$ realizes both triples by one pure qutrit.
+
+Multiply this mixture of two pure products by $1-\eta$ and
+add $\eta\tau$. It is separable and gives both requested tables.
+The two qubit rays differ, and both qutrit vectors have nonzero
+amplitude at Bob's coordinate zero. Projecting onto that coordinate
+proves independence modulo the support of $\tau$, hence rank $r$.
+Both pure qubits have $y$ coordinate at least
+$\sqrt{1-2(0.021)^2}$. The expectation of $\proj{a_-}$ is
+therefore at most half of one minus this number, before the
+contribution of $\eta\tau$. The smaller qubit eigenvalue is at most
+\[
+ (1-\sqrt{1-2(0.021)^2})/2+\eta<0.00023 .
+\]
+Thus $\MI\le2h(0.00023)<0.007$. Finally, for two product tables
+the four local marginals alone suffice. The same constructions
+without the sign perturbation realize them by one product vector.
+This proves the last assertion of Theorem~\ref{thm:main}.
+
+\newpage
+\section{A biased example and the range of the argument}
+
+Here is a pair of measured tables with both qubit readouts
+biased. The deviations are small enough to fall under the theorem.
+The entries below are signed changes in units of $10^{-5}$ from
+the uniform probability $1/6$. For example, the top left cell of
+the first table has mass $1/6+8\cdot10^{-5}$.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=33pt,y=25pt,font=\small,text=navy]
+ \foreach \x/\paneltitle in {0/{First setting},6.2/{Second setting}}{
+   \node[font=\bfseries\small] at (\x+1,1.6) {\paneltitle};
+   \foreach \j in {0,1,2}{
+     \node[font=\footnotesize] at (\x+\j,.86) {Bob \j};
+   }
+   \node at (\x-.86,0) {$+$};
+   \node at (\x-.86,-1) {$-$};
+ }
+ \foreach \x/\y/\n in {0/0/8,1/0/-3,2/0/1,0/-1/-6,1/-1/5,2/-1/-5,
+                          6.2/0/-4,7.2/0/-6,8.2/0/2,6.2/-1/7,7.2/-1/3,8.2/-1/-2}{
+  \pgfmathtruncatemacro{\shadeamount}{5*abs(\n)+7}
+  \ifnum\n>0
+    \fill[sea!\shadeamount] (\x-.482,\y-.477) rectangle (\x+.482,\y+.477);
+    \node at (\x,\y) {$+\n$};
+  \else
+    \fill[rust!\shadeamount] (\x-.482,\y-.477) rectangle (\x+.482,\y+.477);
+    \node at (\x,\y) {$\n$};
+  \fi
+ }
+ \node[font=\footnotesize] at (1,-2.02) {qubit mean $+0.00012$};
+ \node[font=\footnotesize] at (7.2,-2.02) {qubit mean $-0.00016$};
+\end{tikzpicture}
+\caption{Both tables have nonzero mutual information. The plus and
+minus signs outside the grids label Alice's outcomes. Within the
+grids the signs distinguish increases and decreases from $1/6$.}
+\label{fig:data}
+\end{figure}
+
+The strict bounds obtained from these integers are
+\[
+ 53665<10^{12} I(P)<53666,\qquad
+ 28708<10^{12} I(R)<28709 ,
+\]
+and $82374<10^{12}(I(P)+I(R))<82375$. The sum is less
+than a ten-millionth of a bit. The very same pair of biased
+tables can describe a state of rank three with $G=1$ bit, a
+separable state of rank three, or an entangled pure state.
+
+\subsection{Relation to the sign of the gap}
+
+The complementary correlations question asks whether $G\ge0$,
+whereas Theorem~\ref{thm:main} asks what values $G$ can take at
+fixed data. Zhang and Qian~\cite[Theorem VI.1]{zq} prove the sign
+when one qubit readout is fair. The one-sided classical case
+is covered by~\cite{mxym}. A separate computer-assisted
+preprint~\cite{main} gives the sign for every qubit--qutrit
+state with the local bases considered here.
+
+For~\eqref{eq:box}, each absolute qubit mean is at most
+$6\cdot10^{-4}$. Thus the small-square argument of~\cite{main}
+already gives $G\ge0$ throughout this neighborhood. The present
+proof of the range of attained gaps uses only the local
+constructions and entropy estimates above. It needs no
+subdivision of the qubit means.
+
+\newpage
+\section{Pure realizations away from the uniform tables}
+\label{sec:any}
+
+The existence of a nearby pure state extends to any interior
+pair of qubit means if Bob starts with uniform marginals.
+The size of the neighborhood can now depend on those means.
+
+\begin{proposition}\label{prop:open}
+Let $x^2+z^2<1$. Start with two product tables in which Alice
+has means $z,x$ respectively and Bob is uniform in both settings.
+There is a relative neighborhood in the product of probability
+simplices in which every pair of tables has a pure realization
+and a realization of each rank $2,\ldots,6$. All the latter
+ranks also admit separable realizations.
+\end{proposition}
+
+\begin{proof}
+Take a pure qubit $a$ with Bloch vector $(x,y,z)$,
+choosing $y^2=1-x^2-z^2$ and the sign so that $y$ and $xz$
+agree in sign when $xz\ne0$. Take $b$ as in
+Section~\ref{sec:uniform}. In this proof use ordinary tensor
+order and put $H=F_2$. All input amplitudes of $a\otimes b$
+are nonzero. Changes of the six moduli therefore vary the first
+six probabilities independently. It suffices to show that
+phase changes alone vary the second list in five independent
+directions.
+
+Set $A=\diag(\overline{Ha})H\diag(a)$ and
+$B=\diag(\overline{F_3b})F_3\diag(b)$. For a real vector of
+phase increments $f$, the infinitesimal input change is
+$\ii(a\otimes b)\odot f$. By the differential in
+Section~\ref{sec:chart} the change in the second list is
+$-2\Im(A\otimes B)f$. Direct multiplication gives
+\[
+ H(\Re A)H=\tfrac12\begin{pmatrix}1&z\\x&0\end{pmatrix},
+ \quad H(\Im A)H=\tfrac12\begin{pmatrix}0&0\\0&-y\end{pmatrix}.
+\]
+For clarity, $A$ is obtained by using
+$|a_0|^2=(1+z)/2$ and $\bar a_0a_1=(x+\ii y)/2$.
+On the constant line $B$ acts by $1/3$. On the real plane of
+zero-sum vectors it acts by the complex scalar
+$-(1+\ii\sqrt3)/6$. Indeed $\Re B=(J-\id)/6$ and
+$\Im B=(J-3\id)/(6\sqrt3)$, where $J$ is the all-ones matrix.
+The constant line thus yields rank one because $y\ne0$.
+The two remaining directions each yield rank two because
+\[
+ \det(\Im A+\sqrt3\Re A)=-(\sqrt3 y+3xz)/4\ne0 .
+\]
+This proves rank five for the phase differential. The full
+differential is onto the eleven-dimensional equal-mass space.
+Lemma~\ref{lem:chart} now applies for some finite $K$ and
+sufficiently small $t,\delta$.
+
+Shrinking the neighborhood leaves the pure vector with all
+coordinates nonzero. The construction~\eqref{eq:lift} gives
+every higher rank. For separability replace $1/50$ in
+\eqref{eq:sign} by a fixed sufficiently small $\alpha>0$ and
+$50$ by $1/\alpha$. Both perturbed qubit means stay inside
+the disk, and both qutrit lists approach the uniform list as
+the data approach the starting tables and $\eta$ tends to zero.
+The same projection argument gives every required rank.
+\end{proof}
+
+\newpage
+\linespread{1}\selectfont
+\section*{Verification and scope}
+
+The vectors at uniform data are known~\cite{bbeltz,bf}.
+Entanglement can sometimes be detected with mutually unbiased
+bases~\cite{spengler}. In the neighborhood~\eqref{eq:box} we
+obtain both entangled and separable realizations at every mixed
+rank by varying the states at fixed data.
+
+\paragraph{Exact checks.}
+The accompanying \texttt{anc/algebra.py} uses rational arithmetic
+with $\beta^4=3/4$ and $\ii^2=-1$, where $\beta=\sqrt{s/2}$.
+It checks the transforms, overlaps, reduced qubit entries and
+the power sums that determine the three characteristic polynomials.
+The script \texttt{anc/verify.py} checks the constants and the
+130 plotted points in Figure~\ref{fig:fixed}. It brackets square
+roots by integer squaring. For positive probabilities it reduces
+the logarithm argument by powers of two to $u\in[1,2]$, then
+uses $y=(u-1)/(u+1)$ and
+\[
+ 0\le\ln u-2\sum_{j=0}^{35}\frac{y^{2j+1}}{2j+1}
+       \le\frac{2y^{73}}{73(1-y^2)} .
+\]
+The zero terms are omitted exactly. Run
+\texttt{python3 -IB anc/verify.py} from the source directory.
+A second script, \texttt{anc/diagnostics.py}, uses NumPy to test
+the construction with both local bases. Its numerical results
+are independent of the proof.
+
+\paragraph{Formal coverage.}
+The accompanying Lean~4 proofs include the fixed-point argument
+under its norm hypotheses and an intermediate value theorem
+for actual density matrices with two common Born tables.
+They prove spectral continuity and the formula for the rank
+inside an open segment. The Fourier computations, endpoint
+constructions and entropy constants are established in the text
+and the exact checks above.
+
+\paragraph{Contributions.}
+Nazeeh Abdul-Hadi directed the research. OpenAI Codex developed
+the arguments, formal proofs, figures and verification programs
+and prepared the manuscript.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{main}
+N.~Abdul-Hadi,
+\href{\mainref}{\emph{Complementary quantum correlations on a qubit and a qutrit}},
+preprint (2026).
+\bibitem{bbeltz}
+I.~Bengtsson, W.~Bruzda, {\AA}.~Ericsson, J.-{\AA}.~Larsson, W.~Tadej and K.~{\.Z}yczkowski,
+\href{https://doi.org/10.1063/1.2716990}{\emph{Mutually unbiased bases and Hadamard matrices of order six}},
+J. Math. Phys. \textbf{48} (2007), 052106.
+\bibitem{bf}
+G.~Bj\"orck and R.~Fr\"oberg,
+\href{https://doi.org/10.1016/S0747-7171(08)80153-8}{\emph{A faster way to count the solutions of inhomogeneous systems of algebraic equations, with applications to cyclic $n$-roots}},
+J. Symbolic Comput. \textbf{12} (1991), 329--336.
+\bibitem{mxym}
+\texttt{mxym},
+\href{https://github.com/mxym/math/blob/cd190998fad4e271664234baaafa040c02666a30/research/cqc-five-dimensional-threshold-qubit-qutrit-discord/THREE.md}{\emph{One-sided classicality rules out a qubit--qutrit CQC violation}},
+\texttt{mxym/math}, pull request 48 (2026).
+\bibitem{sbh}
+J.~Schneeloch, C.~J.~Broadbent and J.~C.~Howell,
+\href{https://doi.org/10.1103/PhysRevA.90.062119}{\emph{Uncertainty relation for mutual information}},
+Phys. Rev. A \textbf{90} (2014), 062119.
+\bibitem{spengler}
+C.~Spengler, M.~Huber, S.~Brierley, T.~Adaktylos and B.~C.~Hiesmayr,
+\href{https://doi.org/10.1103/PhysRevA.86.022311}{\emph{Entanglement detection via mutually unbiased bases}},
+Phys. Rev. A \textbf{86} (2012), 022311.
+\bibitem{watrous}
+J.~Watrous, \href{https://cs.uwaterloo.ca/~watrous/TQI/}{\emph{The Theory of Quantum Information}},
+Cambridge University Press, 2018.
+\bibitem{zq}
+T.~Zhang and L.~Qian,
+\href{https://arxiv.org/abs/2608.14806v4}{\emph{The complementary quantum correlations conjecture: Counterexamples and sufficient conditions}},
+arXiv:2608.14806v4 (2026).
+\end{thebibliography}
+}
+\end{document}

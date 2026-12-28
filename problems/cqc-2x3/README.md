@@ -14,6 +14,8 @@ The two terms on the left are classical mutual informations of separate measurem
 
 **A test using one measured table.** The [seven-page note](paper/price.pdf) bounds the unknown second table using a dephased reference. It gives certified gaps for entangled families of every rank. [Lean proof of the bound](lean/Transport.md) · [LaTeX](paper/price.tex) · [Source and verifier](paper/arxiv/price.tar.gz)
 
+**What can the same two tables hide?** With all twelve cells fixed close to $1/6$, the [fixed-table paper](paper/fiber.pdf) realizes every gap from 0.0002 to 1.96 bits at each rank from two to six. Figure 1 follows one family with uniform probabilities. [Formal coverage](lean/Fiber.md) · [LaTeX](paper/fiber.tex) · [Source and checks](paper/arxiv/fiber.tar.gz)
+
 **A sharp gap for three orthogonal pairs.** The [illustrated paper](paper/trine.pdf) shows how three equally spaced qubit states arise from a qutrit measurement. It gives a sharp gap at fixed coherence, with entangled examples of full rank. [Proof and Lean coverage](lean/Trine.md) · [LaTeX](paper/trine.tex) · [Source and checks](paper/arxiv/trine.tar.gz)
 
 **When one qubit measurement is fair.** The [stability paper](paper/axis.pdf) derives a quantitative bound without subdividing the qubit means. It gives entangled examples of ranks five and six with the same measured tables as a separable state. [Proof and Lean coverage](lean/FairStability.md) · [LaTeX](paper/axis.tex) · [Source and checks](paper/arxiv/axis.tar.gz)

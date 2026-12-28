@@ -134,6 +134,8 @@ I(Q_A:Q_B)+I(R_A:R_B)
 
 #### Earlier results on P2
 
+**The range at fixed data.** The [illustrated paper](problems/cqc-2x3/paper/fiber.pdf) constructs states of every rank that reproduce both observed tables exactly. If each cell lies within $10^{-4}$ of $1/6$, every rank from two to six realizes the entire gap interval $[0.0002,1.96]$ bits. The [Lean interpolation theorem](problems/cqc-2x3/lean/Fiber.md) takes two verified endpoints as hypotheses. The paper supplies the endpoint construction.
+
 **Separate estimates.** A [stability bound](problems/cqc-2x3/paper/axis.pdf) quantifies the loss at a fair readout. The [three-pair paper](problems/cqc-2x3/paper/trine.pdf) gives the minimum gap at fixed total coherence in its family. The [projective inequality in Lean](problems/cqc-2x3/lean/Trine.md) starts with the entries of the density operator and needs no finite table hypothesis.
 
 **Partial results, 16 December 2026.** The [preprint](problems/cqc-2x3/paper/complementary.pdf) proves that the excess is strictly below $1/200$ bit for every state, with zero eigenvalues allowed. The zero bound follows if either qutrit measurement has uniform probabilities, if any qutrit outcome has probability at least $7/10$, or if each table has at most two distinct conditional qubit means. These are sufficient conditions. If a violation exists, every state attaining the maximum excess has rank six and all twelve joint probabilities positive. That [approach](problems/cqc-2x3/ROUTES.md) left open the sign at the remaining full-rank stationary states. The project includes [exact calculations](problems/cqc-2x3/checks/README.md) and a [partial Lean 4 formalization](problems/cqc-2x3/lean/README.md).

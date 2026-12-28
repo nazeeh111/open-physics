@@ -4,6 +4,8 @@ The [unrestricted preprint](../paper/cover.pdf) has a [partial formalization](Co
 
 The [additional rectangles](SixRegions.md) include a separate region where the gap is at least one part in 6.4 billion of the quantum mutual information. Two separate proofs give [stability at a fair readout](FairStability.md) and [a sharp coherence bound for three orthogonal pairs](Trine.md).
 
+The [fixed-table result](Fiber.md) includes a Lean proof that any two density matrices with matching tables realize every strictly intermediate gap on the segment between them. The rank throughout the open segment equals the rank of their sum.
+
 The earlier files prove entropy results from spectral and Born data and several scalar estimates used in the [first paper](../paper/complementary.pdf) and [second paper](../paper/exclusion.pdf).
 
 For the two additional modules on squared Hellinger distance and the relative entropy remainder, see [formal scope and reproduction](Roots.md).
