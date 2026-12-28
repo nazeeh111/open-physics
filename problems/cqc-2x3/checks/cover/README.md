@@ -25,7 +25,7 @@ pdflatex -no-shell-escape -halt-on-error cover.tex
 pdflatex -no-shell-escape -halt-on-error cover.tex
 ```
 
-The archive has one LaTeX file and 125 ancillary files. The figure is part of the source. The PDF build uses AMS classes, Latin Modern, TikZ, microtype and hyperref. The proof calculations and typesetting are separate. Rebuilding the PDF alone checks no mathematical inequality.
+The archive has one LaTeX file and 125 ancillary files. All three figures are typeset in the source. The PDF build uses AMS classes, Latin Modern, TikZ, microtype and hyperref. The proof calculations and typesetting are separate. Rebuilding the PDF alone checks no mathematical inequality.
 
 ## What is certified
 
@@ -78,13 +78,13 @@ CXX=clang++ python3 -IBu checks/cover/recheck/instrument.py --jobs 2
 
 The main replay includes [controls.py](controls.py). It rejects a one-unit coefficient error, a negative pivot, a missing interval, inadmissible weights, a truncated stream and trailing input. [identities.py](identities.py) exercises series identities at axes and repeated arguments. [examples.py](examples.py) verifies actual states at ranks one through six using exact amplitudes up to normalization, including the partial traces, unitaries, squared overlaps and probability tables. It omits zero masses exactly and encloses the entropy changes from a weight of $2^{-100}$ as described in Section 10.
 
-Separate Codex reviews checked the analytic reductions, both orders of the matrix estimate, coefficient conventions, coverage and equality. Their tests informed these supplementary scripts. The rank-free argument on page 29 replaces an earlier case split. The proof is computer-assisted and has not been externally peer reviewed. The companion formalization identifies the precise hypotheses that remain outside Lean.
+Separate Codex reviews checked the analytic reductions, both orders of the matrix estimate, coefficient conventions, coverage and equality. Their tests informed these supplementary scripts. The argument in Section 9 treats the equality cases without assuming full rank. The proof is computer-assisted and has not been externally peer reviewed. The companion formalization identifies the precise hypotheses that remain outside Lean.
 
 ## File identity
 
 ```text
-1b915ad26ca49f5c2c42f706f862e4c7275f6033ba8a6fe94094e2cd378f1171  paper/cover.pdf
-6b04422bcbddb03526f0d2c46eb8444408de0de3a017909c6a8bd523286ab318  paper/cover.tex
-d23693ee45baf59906db0b98b361c53e10b3ff00e3b62b1135a0ff9d093f6dbf  paper/arxiv/cover.tar.gz
-245c3863b45c3e9e2b9cfe3a7fea97ceaba108e1d8ebc2648de2a759e4a45fb1  checks/cover/inputs.sha256
+5ec892569d053c6e6f8a9c9d65f40b27ab40ace37a4cec5307a89d88e279b3ed  paper/cover.pdf
+4ab501005cc28e0780f66ca670d018030f83877c1e87dc6367f6faab805079c9  paper/cover.tex
+45176630f05bf0a98f9f890418d84545f50e9de5705eac282e864ac432ee7511  paper/arxiv/cover.tar.gz
+d62eb5696f0db09a21c934e222bd396d83ea3228371fe2ec252291d3d41f5cd0  checks/cover/inputs.sha256
 ```
