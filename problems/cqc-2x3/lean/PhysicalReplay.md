@@ -2,11 +2,11 @@
 
 [The theorem in the paper](../paper/cover.pdf) · [The fixed comparisons](FixedComparisons.md) · [The final finite test](Table.md) · [Reproduction program](certificates/physical_replay.py)
 
-Both statements start with the same experiment. The state is a positive semidefinite complex matrix of order six with trace one. The four local measurement bases are unitary. Within each party the squared overlaps are $1/2$ on the qubit and $1/3$ on the qutrit. One experiment uses the first pair of bases and a separate experiment uses the second pair. The two joint tables give the two classical mutual informations.
+All statements start with the same experiment. The state is a positive semidefinite complex matrix of order six with trace one. The four local measurement bases are unitary. Within each party the squared overlaps are $1/2$ on the qubit and $1/3$ on the qutrit. One experiment uses the first pair of bases and a separate experiment uses the second pair. The two joint tables give the two classical mutual informations.
 
 The [positive-support formulation](Support.md) measures information in bits. It sums over occupied cells and positive eigenvalues. A positive cell makes both its marginals positive. A zero eigenvalue contributes zero by continuity. No eigenvalue threshold or full-rank assumption occurs in the statements.
 
-## A closed region with no certificate hypothesis
+## Two adjoining rectangles with no certificate hypothesis
 
 Give the two qubit outcomes scores $+1$ and $-1$. Take the absolute values of the two mean scores and call the smaller one $x$ and the larger one $z$. For example, an outcome probability of $0.505$ gives an absolute mean of $0.01$.
 
@@ -36,6 +36,19 @@ This formula is used only for a positive denominator. The bound gives a continuo
 
 [The local audit](certificates/physical-first-axioms.txt) includes the inequality, equality cases, lower bound and bound relative to the quantum mutual information. The proof uses the [two orders and both matrices for the first entry](VerifiedU01.md) together with [all 77 fixed comparisons](certificates/CQC/RectProved.lean).
 
+### What the second rectangle adds
+
+The [theorem on the union](certificates/CQC/RegionalRelease.lean) adds the rectangle $0\le x\le1/25$, $3/8\le z\le2/5$. The two rectangles share part of the line $z=3/8$. Here is the exact union.
+
+| Smaller absolute mean | Allowed larger absolute mean |
+|---|---|
+| $0\le x\le 1/100$ | $59/160\le z\le2/5$ |
+| $1/100<x\le 1/25$ | $3/8\le z\le2/5$ |
+
+For example, $x=1/50$ and $z=3/8$ lie in the second row. With the same $x$, the value $z=37/100$ is below the region. The [selection proof](certificates/CQC/VerifiedEleven.lean) keeps track of that step in the boundary.
+
+The theorem `two_rectangles` gives the inequality in bits. The theorems `Eleven.classified` and `Eleven.lower_bound` give the equality criterion and the same variance bound with denominator $400\,000\,000$ on the entire union, including its edges and every rank. The [regional dependency report](certificates/physical-region-axioms.txt) covers these three results.
+
 ## The whole state space
 
 [Theorem from_table](certificates/CQC/GlobalRelease.lean) removes the restrictions on $x,z$ and adds one finite hypothesis.
@@ -50,7 +63,7 @@ The Boolean on the left has no arguments. It refers to particular stored integer
 
 ## Reproduction
 
-Run from this directory with Lean 4.19.0 and the pinned mathlib. The following setup includes dependencies for both applications. Use new output directories. The full calculation needs substantial time and disk space.
+Run from this directory with Lean 4.19.0 and the pinned mathlib. The following setup includes dependencies for all three applications. Use new output directories. The full calculation needs substantial time and disk space.
 
 ~~~sh
 lake build CQC.GramLift CQC.WeylPattern CQC.WeylCatalogProof
@@ -61,10 +74,12 @@ lake build CQC.RectangleWitness CQC.VisitIndex CQC.ExplicitBits CQC.ClosedAxis
 lake build CQC.DiskCollection CQC.OutputCheck
 out=$(mktemp -d)
 lake env python3 -IB certificates/physical_replay.py "$out/first" --scope first
+lake env python3 -IB certificates/physical_replay.py "$out/region" --scope region \
+  --catalogue "$out/first/catalogue"
 lake env python3 -IB certificates/physical_replay.py "$out/table" --scope table \
   --catalogue "$out/first/catalogue"
 ~~~
 
-The first command after setup regenerates 219 modules. The second assembles 586 modules and reuses only checked Lean source for the fixed catalogue. Omitting the catalogue option regenerates that source independently. In either case, the driver compiles the sources and compares all dependency reports. The option `--generate-only` stops after preparation. Numerical execution is a separate [command](Table.md#reproduction).
+The first run regenerates 219 modules. The second assembles 223 modules for the two rectangles. The last assembles 586 modules for the global implication. The catalogue option reuses only checked Lean source for the fixed comparisons. Omitting it regenerates that source independently. The driver compiles the modules and compares all dependency reports. The option `--generate-only` stops after preparation. Numerical execution is a separate [command](Table.md#reproduction).
 
 Nazeeh Abdul-Hadi directed this investigation. OpenAI Codex developed the analytic reductions, certificate generators, Lean proofs, independent calculations and replay checks in coordinated sessions. The [prior-work note](../PRIOR.md) distinguishes the mathematical preprint, catalogue review and subsequent Lean work.

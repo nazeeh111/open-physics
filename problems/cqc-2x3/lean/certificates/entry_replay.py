@@ -20,6 +20,12 @@ EXAMPLES = {
                  "MatrixU01At0001", "VerifiedU01"],
 }
 
+# The joint statement on the union also needs the original entry.
+EXAMPLES["U01_0011"] = EXAMPLES["U01_0001"] + [
+    "DiskPairU01_0011Front", "DiskPairU01_0011Back", "DiskPairU01_0011",
+    "MatrixU01At0011", "VerifiedEleven",
+]
+
 
 def generate(dest, example):
     order = EXAMPLES[example]

@@ -1,4 +1,4 @@
-# A verified unrestricted rectangle
+# Two adjoining unrestricted rectangles
 
 [Proof](certificates/CQC/VerifiedU01.lean) · [Dependencies](certificates/entry-u01_0001-axioms.txt) · [Replay](certificates/entry_replay.py) · [Fixed-mean limit](ClosedEntry.md)
 
@@ -21,6 +21,19 @@ $$
 $$
 
 The [limit proof](CQC/FixedMeans.lean) keeps both signed means fixed. This is essential when moving toward the interior by adding white noise would leave the rectangle.
+
+## Two rectangles with a common edge
+
+The [joint proof](certificates/CQC/VerifiedEleven.lean) adds entry 11 from group U01. Its higher endpoint in $x$ is four times that of the first entry.
+
+| Record | Smaller absolute mean $x$ | Larger absolute mean $z$ |
+|---|---|---|
+| U01 0001 | $[0,1/100]$ | $[59/160,3/8]$ |
+| U01 0011 | $[0,1/25]$ | $[3/8,2/5]$ |
+
+In the namespace `Eleven`, `verified` supplies all conditions on the second entry. Its [matrix proof](certificates/CQC/MatrixU01At0011.lean) uses 18 controls. Its [disk proof](certificates/CQC/DiskPairU01_0011.lean) checks 16 forward cells and 17 reverse cells, starting with the original strings.
+
+The lemma `covered` chooses a valid entry throughout the union. If $x\le 1/100$, one may take the full interval $59/160\le z\le 2/5$ and split it at $3/8$. For $1/100<x\le 1/25$ one needs $3/8\le z\le 2/5$. The common edge belongs to both records. The [combined report](certificates/entry-u01_0011-axioms.txt) covers the two trials, their conversion to the original means and the estimates conditional on the fixed comparisons. The [final application](certificates/CQC/RegionalRelease.lean) supplies those comparisons and proves the quantitative estimate on the boundary as well. The [replay guide](PhysicalReplay.md) includes the command for the full union.
 
 ## Independent tests on complex states
 
@@ -74,6 +87,7 @@ tmp=$(mktemp -d)
 lake env lean -s131072 -DwarningAsError=true WitnessAcceptance.lean > "$tmp/witness.txt"
 cmp witness-axioms.txt "$tmp/witness.txt"
 lake env python3 -IB certificates/entry_replay.py "$tmp/entry" --entry U01_0001
+lake env python3 -IB certificates/entry_replay.py "$tmp/both" --entry U01_0011
 python3 -IB certificates/entangled_entry.py ../checks/cover/tiles
 python3 -IB certificates/entangled_entry.py ../checks/cover/tiles --both
 ~~~

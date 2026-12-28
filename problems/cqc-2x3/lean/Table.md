@@ -34,19 +34,21 @@ The theorem `all_rows` says this is equivalent to success of `row i` for every $
 
 The two independent calculations are external to the Lean kernel. None of their return values is introduced into Lean as an axiom. The paper has its own [finite verification](../checks/cover/README.md). Its subdivision counts differ because the Lean tests use different enclosures and subdivisions.
 
-## A proof at an actual table address
+## Proofs at actual table addresses
 
 The [first complete example](certificates/CQC/FirstRow.lean) uses address 1,272, counting from zero. It is record `U01_0001`. The [matrix identification](certificates/CQC/AddressU01At0001.lean) checks the four series lengths and all 18 pivot orders against the packed entry. The two disk proofs use the strings selected by this very address. The [earlier proof on the same rectangle](VerifiedU01.md) used different approximations for the disk. A proof of the same geometric bound alone cannot justify replacing one string by another.
 
-The theorem `First.row_ok` proves that both tests pass on this row. The theorem `First.remaining` says that success of the whole table is equivalent to success at each of the other 1,752 addresses. At address 1,023, record `T02_0008`, the [second matrix proof](certificates/CQC/MatrixT02At0008.lean) and its [link to the table](certificates/CQC/AddressT02At0008.lean) establish the matrix part. The [reports](certificates/ordered-rows-axioms.txt) list the dependencies of these deductions.
+The theorem `First.row_ok` proves that both tests pass on this row. The [second complete row](certificates/CQC/NextRow.lean) is at address 1,282. It uses the [matrix proof](certificates/CQC/AddressU01At0011.lean) and both [text-based disk proofs](certificates/CQC/DiskPairU01_0011.lean) for record `U01_0011`. Lean checks the strings, the precision in each direction and the address. The theorem `Next.remaining` removes both rows from the global condition, leaving 1,751 addresses.
 
-The [replay program](certificates/ordered_rows.py) regenerates both matrix proof sources from the ordered data and compares them before compiling. After the setup in the next section, run the following command with a new directory.
+At address 1,023, record `T02_0008`, the [matrix proof](certificates/CQC/MatrixT02At0008.lean) and its [link to the table](certificates/CQC/AddressT02At0008.lean) establish the matrix part. The [reports](certificates/ordered-rows-axioms.txt) list the dependencies of these deductions.
+
+The [replay program](certificates/ordered_rows.py) regenerates all three matrix proof sources from the ordered data and compares them before compiling. After the setup in the next section, run the following command with a new directory.
 
 ~~~sh
 lake env python3 -IB certificates/ordered_rows.py "$out/individual"
 ~~~
 
-This run has 115 modules and 54 declaration reports. The option `--generate-only` checks the assembly of the inputs and stops before compilation. An additional numerical run of the [compiled Lean matrix program](certificates/RunMatrices.lean) matched all 1,753 rows and 5,608 leaf counts. The output includes all four endpoints of every rectangle. This run is independent of the proof of the selected rows.
+This run has 121 modules and 73 declaration reports. The option `--generate-only` checks the assembly of the inputs and stops before compilation. An additional numerical run of the [compiled Lean matrix program](certificates/RunMatrices.lean) matched all 1,753 rows and 5,608 leaf counts. The output includes all four endpoints of every rectangle. This run is independent of the proof of the selected rows.
 
 ## Reproduction
 

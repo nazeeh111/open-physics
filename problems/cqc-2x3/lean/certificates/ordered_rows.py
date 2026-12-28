@@ -20,9 +20,13 @@ from record_replay import require
 MATRICES = {
     1023: "T02_0008",
     1272: "U01_0001",
+    1282: "U01_0011",
 }
 
-APPLICATIONS = ["FirstRow"]
+APPLICATIONS = [
+    "FirstRow", "DiskPairU01_0011Front", "DiskPairU01_0011Back", "DiskPairU01_0011",
+    "NextRow",
+]
 
 
 def generate(dest):
