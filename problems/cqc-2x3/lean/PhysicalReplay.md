@@ -6,7 +6,9 @@ All statements start with the same experiment. The state is a positive semidefin
 
 The [positive-support formulation](Support.md) measures information in bits. It sums over occupied cells and positive eigenvalues. A positive cell makes both its marginals positive. A zero eigenvalue contributes zero by continuity. No eigenvalue threshold or full-rank assumption occurs in the statements.
 
-## Reading the three rectangles
+The [six-rectangle theorem](SixRegions.md) extends the first three results below. It includes a positive relative gap on each of the three added rectangles.
+
+## Reading the first three rectangles
 
 Give the two qubit outcomes scores $+1$ and $-1$. Take the absolute values of the two mean scores and call the smaller one $x$ and the larger one $z$. For example, an outcome probability of $0.505$ gives an absolute mean of $0.01$.
 
@@ -81,7 +83,7 @@ CQC.Cover.Boxes.Recorded.Concrete.passed = true
 
 The Boolean on the left has no arguments. It refers to particular stored integers and strings through the definitions in [ArchiveTable](certificates/CQC/ArchiveTable.lean). The [reduction](Table.md) accounts for all 1,753 rectangles. Success on a single row also gives a theorem for every state in the corresponding rectangle. The theorem for the whole state space uses the other proof regions as well.
 
-**The remaining Lean task is to prove that equality.** The [theorem `Concrete.remaining`](certificates/CQC/ThreeRows.lean) reduces it to the other 1,750 addresses. It removes exactly 1272, 1273 and 1282. The [matrix calculations](MatrixArchive.md) and [disk calculations](DiskArchive.md) have passed using independent integer programs. A successful program execution does not give a Lean proof of its return value. The [global audit](certificates/physical-table-axioms.txt) checks the implication. The hypothesis is visible in the theorem statement. It is never introduced as an axiom.
+**The remaining Lean task is to prove that equality.** The [theorem `Concrete.outside_six`](certificates/CQC/SixRows.lean) reduces it to the other 1,747 addresses. It removes exactly 72, 1272, 1273, 1282, 1297 and 1298. The [matrix calculations](MatrixArchive.md) and [disk calculations](DiskArchive.md) have passed using independent integer programs. A successful program execution does not give a Lean proof of its return value. The [global audit](certificates/physical-table-axioms.txt) checks the implication. The hypothesis is visible in the theorem statement. It is never introduced as an axiom.
 
 ## Reproduction
 
@@ -112,5 +114,7 @@ lake env python3 -IB certificates/interval_replay.py "$out/three" 1272 1274 \
 ~~~
 
 The interval includes 1272 and 1273. The option `--states` also imports the proof for 1282 and applies the three results to physical states. The program prepares 602 modules with 5,867 expected dependency reports. We checked the release in stages and matched the regenerated sources and individual Lean reports in dependency order. A single clean build of all 602 modules remains unverified.
+
+For all six cases, use the [additional source and replay instructions](SixRegions.md#reproducing-the-results).
 
 Nazeeh Abdul-Hadi directed this investigation. OpenAI Codex developed the analytic reductions, certificate generators, Lean proofs, independent calculations and replay checks in coordinated sessions. The [prior-work note](../PRIOR.md) distinguishes the mathematical preprint, catalogue review and subsequent Lean work.

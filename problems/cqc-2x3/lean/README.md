@@ -2,6 +2,8 @@
 
 The [unrestricted preprint](../paper/cover.pdf) has a [partial formalization](Cover.md) in Lean 4. It treats actual complex density matrices and projective measurement tables. The [fair and supporting-plane cases](Sector.md), the [closed small square and the closed cap](Regions.md) are proved for every rank, including equality. The [binary testing formula and entropy estimates](Information.md) and [signed trials](Trials.md) use positive definite inputs where the inverse logarithmic mean is needed. The [combined deduction](Regions.md) uses all ten [small-square proofs](SquareProof.md) and both [cap endpoints](CapProof.md). The [fixed comparisons](FixedComparisons.md) and [discrete checks](RectangleChecks.md) are verified. On [two adjoining rectangles](PhysicalReplay.md) Lean proves the result at every rank with no assumptions on the certificates. The [unrestricted statement in bits](certificates/CQC/GlobalRelease.lean) still requires a proof that the [fixed finite table](Table.md) passes.
 
+The [additional rectangles](SixRegions.md) include a separate region where the gap is at least one part in 6.4 billion of the quantum mutual information. Two separate proofs give [stability at a fair readout](FairStability.md) and [a sharp coherence bound for three orthogonal pairs](Trine.md).
+
 The earlier files prove entropy results from spectral and Born data and several scalar estimates used in the [first paper](../paper/complementary.pdf) and [second paper](../paper/exclusion.pdf).
 
 For the two additional modules on squared Hellinger distance and the relative entropy remainder, see [formal scope and reproduction](Roots.md).

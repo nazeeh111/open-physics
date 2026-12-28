@@ -8,6 +8,7 @@ from pathlib import Path
 import os
 import re
 import subprocess
+import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
@@ -46,7 +47,7 @@ def main():
     expected = REPORT.read_text().splitlines()
     lines = []
     done = set()
-    with tempfile.TemporaryDirectory(prefix="trine-lean-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="trine-lean-", ignore_cleanup_errors=True) as tmp:
         root = Path(tmp)
         (root/"CQC").mkdir()
         env = os.environ.copy()
@@ -92,8 +93,10 @@ def main():
             lines.extend(row)
             done.add(name)
             print("Verified", len(row), "declarations in", name, flush=True)
-    require(lines == expected and len(lines) == len(set(lines)) == 98, "full report")
-    print("All 21 proof modules and 98 declarations agree.")
+        require(lines == expected and len(lines) == len(set(lines)) == 98, "full report")
+        print("All 21 proof modules and 98 declarations agree.", flush=True)
+    if root.exists():
+        print("Temporary build cleanup incomplete at", root, file=sys.stderr)
 
 
 if __name__ == "__main__":
