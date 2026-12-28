@@ -3,7 +3,7 @@
 Only generation of starting points requires NumPy. The exact verifier has
 no external dependencies and never calls a numerical root finder.
 """
-from math import gcd
+from math import gcd, isqrt
 from poly import Q, add, common, natural, power, primitive, require, scale, sub, to_cheb, trim
 
 
@@ -92,6 +92,49 @@ def starts(f, basis):
     return list(map(complex, routine(z)))
 
 
+def quadratic_seeds(c, b, a, bits):
+    """Real and imaginary parts as rationals, even when the gap rounds to zero in binary64."""
+    disc = Q(b*b-4*a*c)
+    center = -Q(b, 2*a)
+    work = bits+32
+    num = abs(disc.numerator) << (2*work)
+    length = Q(isqrt(num//disc.denominator), 1 << work)/(2*abs(a))
+    if disc < 0:
+        return [(center, -length), (center, length)]
+    return [(center-length, 0), (center+length, 0)]
+
+
+def pair_seeds(f, guesses, bits):
+    """Retry numerical roots on the real axis in pairs, using exact local Taylor data.
+
+    Used only as a fallback when an entire layer has to be nonreal.
+    A negative local discriminant gives Newton two nonreal starting points.
+    The same residual and isolation tests still apply.
+    """
+    real = sorted(Q(z.real) for z in guesses if not z.imag)
+    if not real or len(real) % 2:
+        raise ArithmeticError("no real pairs to lift")
+    points = [(Q(z.real), Q(z.imag)) for z in guesses if z.imag]
+    for left, right in zip(real[::2], real[1::2]):
+        t = (left+right)/2
+        # Move into the valley even if its center is not a binary64 number.
+        scale = 1 << (bits+40)
+        for _ in range(bits.bit_length()+3):
+            c, b, a = Q(f[-1]), Q(0), Q(0)
+            for coeff in f[-2::-1]:
+                c, b, a = c*t+coeff, b*t+c, a*t+b
+            if not a or b*b < 4*a*c:
+                break
+            nxt = Q(round(scale*(t-b/(2*a))), scale)
+            if nxt == t:
+                break
+            t = nxt
+        if not a or b*b >= 4*a*c:
+            raise ArithmeticError("no nonreal Taylor pair")
+        points.extend((x+t, y) for x, y in quadratic_seeds(c, b, a, bits))
+    return points
+
+
 def refine(f, z, bits):
     """Fixed-point Newton. The isolation test is the acceptance criterion."""
     n = len(f)-1
@@ -99,8 +142,9 @@ def refine(f, z, bits):
     s = 1 << work
     # Scaling a binary float by a very large power of two via a float
     # product overflows even at a unit root. Convert before the shift.
-    x, y = round(s*Q(z.real)), round(s*Q(z.imag))
-    for _ in range(50+2*n):
+    u, v = z if isinstance(z, tuple) else (z.real, z.imag)
+    x, y = round(s*Q(u)), round(s*Q(v))
+    for _ in range(50+2*n+bits):
         u, v, a, b = f[-1]*s, 0, 0, 0
         for ci in f[-2::-1]:
             a, b = u+((x*a-y*b) >> work), v+((x*b+y*a) >> work)
@@ -126,8 +170,17 @@ def residual(f, z, base):
 
 
 def sample_layer(f, bits, basis):
-    pts = sorted(refine(f, z, bits) for z in starts(f, basis))
     n = len(f)-1
+    if n == 1:
+        pts = [(round(-Q(f[0], f[1])*(1 << bits)), 0)]
+    elif n == 2:
+        pts = [(round(x*(1 << bits)), round(y*(1 << bits)))
+               for x, y in quadratic_seeds(*f, bits)]
+    else:
+        guesses = starts(f, basis.removeprefix("pair-"))
+        if basis.startswith("pair-"):
+            guesses = pair_seeds(f, guesses, bits)
+        pts = sorted(refine(f, z, bits) for z in guesses)
     rad = 8*n
     if len(pts) != n or sorted((x, -y) for x, y in pts) != pts:
         raise ArithmeticError("nonconjugate numerical roots")
@@ -155,8 +208,11 @@ def isolate(p, bits=116):
     proof = []
     for j, f in layers(p):
         issue = None
+        methods = ["chebyshev", "power"] if len(f) > 3 else ["direct"]
+        if j % 2 and len(f) > 3:
+            methods.extend(["pair-chebyshev", "pair-power"])
         for precision in (bits, 2*bits):
-            for basis in ("chebyshev", "power"):
+            for basis in methods:
                 try:
                     pts = sample_layer(f, precision, basis)
                     issue = None
@@ -177,4 +233,3 @@ def unpack(proof):
         m, b = layer["multiplicity"], 1 << layer["precision"]
         for x, y, r in layer["upper"]:
             yield from [(Q(x, b), Q(y, b), Q(r, b))] * (m if y else m//2)
-
