@@ -547,3 +547,13 @@ Let $u$ denote the eigenvalue of the symmetrized product of the two reflections.
 
 - At $u=1$ the exact proof uses different coefficients from those on $[-1,1/8]$. Simply extending the interval formula beyond $1/8$ need not preserve positivity. [The test](checks/readouts_limit.py) evaluates the same matrices at $u=1/4$. For $U=1$, multiplying the fourth-order determinant in (17) by $10^{16}$ gives a number strictly between $-318380109587$ and $-318380109586$ in set B, and between $-315354596256$ and $-315354596255$ in set C. This tests the fixed coefficients. It supplies no strategy beating the cubic value.
 - With arbitrary original bits even the common sectors indexed by $\alpha,\beta$ can fail to exist. Nothing in the unitary extension of a channel gives that commutation. The ordered comparison handles the extra conjugated measurement after the original sectors have been formed.
+
+## Why positive parity error still matters
+
+For a given strategy write $p$ for its score and $n=4p$. Let $d_0$ be the sum over both mixed questions of the probabilities of passing and then getting the parity wrong with the opposite responses. The [parity estimate](paper/parity.pdf#page=2) gives
+$$
+4n(p-\tau/16)\le21\,000\,000\,d_0.
+$$
+The sign split acts on one player's free input. For the endpoint contraction on the other player, the proof keeps the inserted bit as a separate index until after taking the squared norm. This uses actual orthogonality of the insertion ranges.
+
+Even identity responses can have positive error. In the successful 01 component take the two unused qubits in $|00\rangle$. The 10 responses predict equal bits with certainty while the two referee parities are equiprobable. This gives conditional error $1/2$. Under the commuting-bit assumption the [smaller ceiling](paper/parity.pdf#page=8) confines any improving top state to a narrow interval of errors. It does not rule out that interval.
