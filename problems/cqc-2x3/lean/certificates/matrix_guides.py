@@ -5,6 +5,7 @@ They are untrusted inputs to Lean. Only a completed proof of Enclose.check
 gives a Lean certificate for a rectangle.
 """
 import argparse
+from importlib.util import module_from_spec, spec_from_file_location
 from hashlib import sha256
 import json
 import os
@@ -17,7 +18,15 @@ HERE = Path(__file__).resolve().parent
 COVER = HERE.parent.parent / "checks" / "cover"
 sys.path.insert(0, str(COVER))
 import grams
-import replay
+
+
+# The Gram proof scripts also import a file named replay.py.
+# Bind this reader to the cover encoder, independent of import order.
+spec = spec_from_file_location("cqc_cover_replay", COVER/"replay.py")
+if spec is None or spec.loader is None:
+    raise ImportError("cannot load cover encoder")
+replay = module_from_spec(spec)
+spec.loader.exec_module(replay)
 
 
 def require(condition, message):

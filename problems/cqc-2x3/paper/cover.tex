@@ -1,10 +1,20 @@
 \documentclass[11pt,reqno]{amsart}
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
+\providecommand{\DoNotLoadEpstopdf}{}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb}
 \usepackage{tikz}
+\definecolor{figink}{RGB}{24,48,69}
+\definecolor{sea}{RGB}{0,95,97}
+\definecolor{clay}{RGB}{158,66,23}
+\definecolor{linegray}{RGB}{181,195,199}
+\definecolor{bounded}{RGB}{167,202,222}
+\definecolor{scaled}{RGB}{245,208,153}
+\definecolor{tail}{RGB}{133,194,171}
+\definecolor{small}{RGB}{212,197,224}
+\definecolor{plane}{RGB}{232,235,236}
 \usepackage[expansion=false]{microtype}
-\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+\usepackage[hidelinks,bookmarksnumbered=true,pdfauthor={Nazeeh Abdul-Hadi},
 pdftitle={Complementary quantum correlations on a qubit and a qutrit}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -32,27 +42,35 @@ pdftitle={Complementary quantum correlations on a qubit and a qutrit}]{hyperref}
 quantum mutual information, skew information, matrix inequalities}
 \begin{document}
 \begin{abstract}
-For every state of a qubit and a qutrit we prove that the sum
-of the classical mutual informations in two locally mutually
-unbiased projective measurement settings is at most the
-quantum mutual information. We also characterize equality.
-Apart from products, equality occurs precisely when one
+How much of the correlation in a quantum state can two
+complementary measurements reveal? For every state of a
+qubit and a qutrit, the sum of the two classical mutual
+informations is at most the quantum mutual information
+when the local projective bases are mutually unbiased.
+Apart from products, equality holds exactly when one
 setting reads out all the information in a classical record.
-When both binary readouts are biased we give an explicit
-positive lower bound on the gap as a fraction of the quantum
-mutual information. The proof retains two terms in a variational estimate
-of binary information loss. A scalar inequality on a disk and
-polynomial inequalities for a pair of qutrit observables then
-suffice. The scalar estimates and the matrix comparisons are
-certified on a cover of the two qubit means using 1,753
-rectangles and analytic estimates. We give
-integer witnesses and a verifier using rational enclosures.
-The passage to states of arbitrary rank uses continuity at
-zero eigenvalues and at empty measurement columns.
+If both qubit readouts are biased, we bound the gap below
+by a positive fraction of the quantum mutual information.
+The proof separates two information losses from a term
+that can have either sign. Quantitative estimates for the
+losses reduce the problem to a scalar inequality on a disk
+and polynomial inequalities for two qutrit observables.
+The computer-assisted part uses rational enclosures and
+integer witnesses on a cover of the two qubit means by
+1,753 rectangles, complemented by analytic estimates.
+Continuity at zero eigenvalues and empty measurement
+columns gives the result at every rank.
+
 \end{abstract}
 \maketitle
 
 \section{The inequality and its equality cases}\label{sec:introduction}
+
+Two observers share many copies of the same state. On one
+set of copies they both use setting $Q$. On another they
+both use setting $R$. By data processing, the mutual information
+in each table bounds the original mutual information from below.
+The question is whether these two bounds can be added.
 
 Let $\rho=\rho_{AB}$ be a density operator on
 $\C^2\otimes\C^3$, with marginals $\sigma=\rho_A$ and
@@ -77,8 +95,9 @@ $Q$ put
  I_2(Q_A:Q_B)=\sum_{p_{jk}>0}p_{jk}\log_2
                        \frac{p_{jk}}{p_{j\cdot}p_{\cdot k}},
 \]
-and similarly for $R$. The two tables are obtained in
-separate experiments. Denote the difference by
+and similarly for $R$. The dots denote marginal sums.
+A positive cell makes both its marginal sums positive.
+The gap, in bits, is
 \[
           G_2=I_2(A:B)_\rho-I_2(Q_A:Q_B)-I_2(R_A:R_B).
 \]
@@ -104,8 +123,147 @@ eigenvalue of $E$. Within a group of repeated
 eigenvalues the qutrit state need not be diagonal in the
 measuring basis. Thus the characterization permits mixed
 conditional states, missing outcomes and coherences within
-an eigenspace. For instance any diagonal table in the $Q$
-product basis gives equality.
+an eigenspace. For instance, any state diagonal in the $Q$
+product basis gives equality. In a nonproduct equality state,
+one setting recovers all of $I_2(A:B)_\rho$ and the two
+outcomes in the other setting are independent.
+
+\subsection*{A mixed state with information in both settings}
+
+Use the computational bases for $Q$. For $R$ take the qubit
+vectors $(|0\rangle\pm |1\rangle)/\sqrt2$ and the qutrit vectors
+\[
+ |r_j\rangle=\frac{|0\rangle+\omega^j|1\rangle+\omega^{2j}|2\rangle}{\sqrt3},
+ \qquad \omega=e^{2\pi\mathrm i/3},\quad j=0,1,2.
+\]
+The relation $1+\omega+\omega^2=0$ gives orthogonality.
+The squared moduli of all entries are $1/2$ and $1/3$ on the
+respective sides. For $0\le s\le1$ take a state supported on
+$|00\rangle,|11\rangle$ with block
+\[
+ \rho_s\big|_{\operatorname{span}\{|00\rangle,|11\rangle\}}
+       =\frac12\begin{pmatrix}1&s\\s&1\end{pmatrix}.
+\]
+Its eigenvalues are $(1+s)/2,(1-s)/2$ and four zeros, so
+$\rho_s$ is positive semidefinite with trace one. Both marginal
+entropies are one bit. The first table gives one bit as well.
+In the second table the Born probability at sign $\pm$ and
+column $j$ is
+\[
+        p_{\pm,j}=\frac{1\pm s\cos(2\pi j/3)}{6}.
+\]
+Bob's three outcomes each have mass $1/3$. Conditional on
+them, Alice's probabilities of $+$ are $(1+s)/2$ once and
+$(1-s/2)/2$ twice. Unconditionally her bit is fair.
+With $h_2(t)=-t\log_2t-(1-t)\log_2(1-t)$ extended continuously,
+subtracting the measured informations from $2-h_2((1+s)/2)$
+therefore gives
+\[
+ G_2(\rho_s)=\tfrac23\big[h_2((1-s/2)/2)-h_2((1-s)/2)\big].
+\]
+For $s=1/2$ both tables are informative, yet
+\[
+ G_2(\rho_{1/2})=\tfrac1{12}\log_2(6912/3125)>\tfrac1{12}
+ \quad\text{bit}.
+\]
+The strict inequality uses $6912>2\cdot3125$.
+Figure~\ref{fig:example} illustrates the calculation.
+At $s=0$ the same first table gives equality.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[font=\footnotesize,text=figink,inner sep=1pt]
+ \begin{scope}[x=29pt,y=17pt,yshift=61pt]
+\node[text=figink] at (-.70,1.94) {$Q$};
+\foreach \x in {0,1,2}{\node at (\x,1.94) {$\x$};}
+\node at (-.70,1) {$0$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea] (-0.482,0.525) rectangle ++(.964,.95);
+\node[text=white] at (0,1) {$1/2$};
+\filldraw[line width=.35pt,draw=linegray,fill=white] (0.518,0.525) rectangle ++(.964,.95);
+\node[text=figink] at (1,1) {$0$};
+\filldraw[line width=.35pt,draw=linegray,fill=white] (1.518,0.525) rectangle ++(.964,.95);
+\node[text=figink] at (2,1) {$0$};
+\node at (-.70,0) {$1$};
+\filldraw[line width=.35pt,draw=linegray,fill=white] (-0.482,-0.475) rectangle ++(.964,.95);
+\node[text=figink] at (0,0) {$0$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea] (0.518,-0.475) rectangle ++(.964,.95);
+\node[text=white] at (1,0) {$1/2$};
+\filldraw[line width=.35pt,draw=linegray,fill=white] (1.518,-0.475) rectangle ++(.964,.95);
+\node[text=figink] at (2,0) {$0$};
+ \end{scope}
+ \begin{scope}[x=29pt,y=17pt,yshift=-2pt]
+\node[text=figink] at (-.70,1.94) {$R$};
+\foreach \x in {0,1,2}{\node at (\x,1.94) {$\x$};}
+\node at (-.70,1) {$+$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea!42!white] (-0.482,0.525) rectangle ++(.964,.95);
+\node[text=figink] at (0,1) {$6/24$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea!21!white] (0.518,0.525) rectangle ++(.964,.95);
+\node[text=figink] at (1,1) {$3/24$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea!21!white] (1.518,0.525) rectangle ++(.964,.95);
+\node[text=figink] at (2,1) {$3/24$};
+\node at (-.70,0) {$-$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea!14!white] (-0.482,-0.475) rectangle ++(.964,.95);
+\node[text=figink] at (0,0) {$2/24$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea!35!white] (0.518,-0.475) rectangle ++(.964,.95);
+\node[text=figink] at (1,0) {$5/24$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea!35!white] (1.518,-0.475) rectangle ++(.964,.95);
+\node[text=figink] at (2,0) {$5/24$};
+ \end{scope}
+ \begin{scope}[xshift=139pt,yshift=9pt]
+\begin{scope}[x=154pt,y=146pt,font=\footnotesize,inner sep=1.8pt]
+ \foreach \y in {0.2,0.4,0.6}{
+   \draw[linegray,line width=.25pt] (0,\y)--(1,\y);
+   \node[anchor=east] at (0,\y) {$\y$};
+ }
+ \draw[figink,line width=.5pt] (0,.6)--(0,0)--(1.01,0);
+ \node[anchor=east] at (0,0) {$0$};
+ \foreach \x/\lab in {0/0,0.5/{1/2},1/1}{
+   \draw[figink] (\x,0)--++(0,-.018);
+   \node[anchor=north] at (\x,-.018) {$\lab$};
+ }
+ \node[anchor=south west,text=figink] at (0,.627) {Gap $G_2$ (bits)};
+ \node[anchor=north,text=figink] at (.5,-.105) {Coherence $s$};
+ \draw[clay,densely dotted,line width=.65pt] (.5,0)--(.5,.09543725);
+ \draw[sea,line width=1.05pt,line join=round] plot coordinates {
+   (0,0) (0.0125,0.00005636) (0.025,0.00022545) (0.0375,0.00050735)
+   (0.05,0.00090215) (0.0625,0.00141003) (0.075,0.00203117) (0.0875,0.00276583)
+   (0.1,0.00361428) (0.1125,0.00457688) (0.125,0.00565399) (0.1375,0.00684606)
+   (0.15,0.00815356) (0.1625,0.00957703) (0.175,0.01111703) (0.1875,0.01277421)
+   (0.2,0.01454924) (0.2125,0.01644287) (0.225,0.0184559) (0.2375,0.02058917)
+   (0.25,0.0228436) (0.2625,0.02522018) (0.275,0.02771993) (0.2875,0.03034397)
+   (0.3,0.03309347) (0.3125,0.03596969) (0.325,0.03897395) (0.3375,0.04210766)
+   (0.35,0.0453723) (0.3625,0.04876945) (0.375,0.05230078) (0.3875,0.05596805)
+   (0.4,0.05977313) (0.4125,0.06371799) (0.425,0.06780471) (0.4375,0.07203551)
+   (0.45,0.07641271) (0.4625,0.08093879) (0.475,0.08561637) (0.4875,0.09044821)
+   (0.5,0.09543725) (0.5125,0.10058661) (0.525,0.10589959) (0.5375,0.1113797)
+   (0.55,0.11703067) (0.5625,0.12285647) (0.575,0.12886134) (0.5875,0.13504979)
+   (0.6,0.14142664) (0.6125,0.14799705) (0.625,0.15476654) (0.6375,0.16174105)
+   (0.65,0.16892695) (0.6625,0.17633112) (0.675,0.18396097) (0.6875,0.19182454)
+   (0.7,0.19993055) (0.7125,0.20828848) (0.725,0.2169087) (0.7375,0.22580255)
+   (0.75,0.23498253) (0.7625,0.24446241) (0.775,0.25425749) (0.7875,0.26438482)
+   (0.8,0.27486354) (0.8125,0.28571521) (0.825,0.2969644) (0.8375,0.30863922)
+   (0.85,0.32077224) (0.8625,0.33340153) (0.875,0.34657225) (0.8875,0.3603387)
+   (0.9,0.37476748) (0.9125,0.38994207) (0.925,0.40597019) (0.9375,0.42299611)
+   (0.95,0.44122306) (0.9625,0.46095889) (0.975,0.48272672) (0.9875,0.50762867)
+   (0.99375,0.52215857) (0.996875,0.53046405) (0.9984375,0.53513733) (0.99921875,0.53773431)
+   (0.99960938,0.539163) (0.99980469,0.53994244) (0.99990234,0.54036471) (0.99995117,0.54059212)
+   (0.99997559,0.54071396) (0.99998779,0.54077895) (1,0.54085208)
+ };
+ \filldraw[white,line width=.45pt,fill=clay] (.5,.09543725) circle[radius=2.25pt];
+ \draw[clay,line width=.45pt] (.49,.117)--(.38,.245)--(.30,.245);
+ \node[anchor=east,text=clay] at (.30,.245) {$0.09544$};
+ \fill[sea] (1,.54085208) circle[radius=1.5pt];
+ \node[anchor=east,text=sea] at (.98,.54) {$0.54085$};
+\end{scope}
+ \end{scope}
+\end{tikzpicture}
+\caption{One state, two measurements. At $s=1/2$ the tables at
+left have Alice's outcomes in rows and Bob's in columns.
+Darker cells have greater mass. The curve gives the gap
+$G_2(\rho_s)$ as $s$ varies. The marked point
+corresponds to the two tables.}
+\label{fig:example}
+\end{figure}
 
 \subsection{Relation to earlier results}
 Schneeloch, Broadbent and Howell~\cite{SBH} proposed
@@ -158,7 +316,9 @@ the imaginary part of the qubit marginal. We use nats in
 the proof, with $G=(\log 2)G_2$ and $\log$ natural. All
 terminating decimals in the estimates are exact rationals.
 
-The two variances give a quantitative version of the inequality.
+For example, $a^2$ measures how much the mean of Alice's
+$X$ outcome changes when Bob tells her his $R$ outcome.
+Together the two variances give a quantitative bound.
 
 \begin{theorem}\label{thm:quantitative}
 For the same states and measurements as in Theorem~\ref{thm:main},
@@ -173,10 +333,29 @@ around their respective marginal means. The crossed weights
 allow perfect records on the axes. We make no claim of
 optimality for the constant.
 
-The difference $G$ consists of two nonnegative information
-losses and a Jensen difference that can be negative. The key
-point is to keep enough of the losses to pay for that difference.
-Section~\ref{sec:input} identifies the two costs.
+Here is the main difficulty. Write $\mathsf A,\mathsf B$
+for the unmeasured systems and use $Q,R$ for the qutrit
+outcomes. In natural units the gap is the sum of three terms,
+\begin{align*}
+ L_Q &= I(Z:\mathsf B)-I(Z:Q),\\
+ L_R &= I(\mathsf A:\mathsf B)-I(Z:\mathsf B)
+                      -I(\mathsf A:R)+I(Z:R),\\
+ J   &= I(\mathsf A:R)-I(X:R)-I(Z:R).
+\end{align*}
+The crossed term $I(Z:R)$ cancels. The first two terms are
+information losses and hence nonnegative, as shown in
+Section~\ref{sec:input}. The last term can be negative.
+To see this, take a classical $R$ register recording which
+of two equiprobable qubit states was prepared, the positive
+eigenstate of $X$ or that of $Z$. For a qubit
+of Bloch radius $t$, write $f(t)=(1-h_2((1+t)/2))\log 2$.
+Then $J=2f(1/2)-f(1/\sqrt2)<0$.
+In the series $f(t)=\sum_{k\ge1}t^{2k}/(2k(2k-1))$
+the quadratic terms cancel and all higher terms give
+strictly negative differences.
+The proof needs lower bounds on the two losses strong
+enough to offset this possible deficit.
+
 Section~\ref{sec:plane} handles the axes and the region where
 a tangent plane alone suffices. In the rest of the disk a
 test function with a linear and a quadratic perturbation
@@ -222,12 +401,7 @@ arguments and take limits only in the resulting inequalities.
 
 \begin{figure}[tb]
 \centering
-\begin{tikzpicture}[x=7.5cm,y=7.5cm,font=\small]
- \definecolor{bounded}{RGB}{175,208,227}
- \definecolor{scaled}{RGB}{242,204,147}
- \definecolor{tail}{RGB}{142,195,174}
- \definecolor{small}{RGB}{210,193,221}
- \definecolor{plane}{RGB}{229,231,233}
+\begin{tikzpicture}[x=7.35cm,y=7.35cm,font=\small,text=figink,inner sep=2pt]
  \begin{scope}
   \clip (0,0)--(45:1) arc[start angle=45,end angle=90,radius=1]--cycle;
   \fill[plane] (0,0) rectangle (1,1);
@@ -360,9 +534,9 @@ arguments and take limits only in the resulting inequalities.
      (0.1,0.89999999)--(0.1,0.89499999)--(0.0975,0.89499999)--(0.0975,0.89333333)--cycle;
   \fill[black] (0,.9995) rectangle (1,1);
  \end{scope}
- \draw[black!70] (0,0)--(45:1) arc[start angle=45,end angle=90,radius=1]--cycle;
- \draw[->] (0,0)--(.744,0) node[right] {$x$};
- \draw[->] (0,0)--(0,1.065) node[above] {$z$};
+\draw[figink,line width=.5pt] (0,0)--(45:1) arc[start angle=45,end angle=90,radius=1]--cycle;
+ \draw[->,figink] (0,0)--(.754,0) node[right] {$x$};
+ \draw[->,figink] (0,0)--(0,1.065) node[above] {$z$};
  \node[below left] at (0,0) {$0$};
  \foreach \x in {.2,.4,.6}{
    \draw (\x,0)--++(0,-.012) node[below] {$\x$};
@@ -370,28 +544,40 @@ arguments and take limits only in the resulting inequalities.
  \foreach \y in {.2,.4,.6,.8,1}{
    \draw (0,\y)--++(-.012,0) node[left] {$\y$};
  }
- \node[rotate=45] at (.51,.458) {$x=z$};
- \node at (.093,.485) {\textbf{U}};
- \node at (.365,.61) {\textbf{B}};
- \node at (.11,.944) {\textbf{T}};
- \node[above right] at (.4,.922) {$x^2+z^2=1$};
- \begin{scope}[shift={(.81,.88)},font=\footnotesize]
-  \node[anchor=west,font=\small] at (0,.08) {\textbf{Sufficient tests}};
+ \node[rotate=45] at (.51,.448) {$x=z$};
+ \node at (.088,.504) {\textsf{\textbf{U}}};
+ \node at (.36,.61) {\textsf{\textbf{B}}};
+ \node at (.10,.942) {\textsf{\textbf{T}}};
+ \node[above right] at (.37,.925) {$x^2+z^2=1$};
+ \draw[clay,line width=.75pt] (0,.92)--(.27298,.92);
+ \fill[clay] (.27298,.92) circle[radius=1.55pt];
+ \node[anchor=west,text=clay] at (.277,.89) {$P$};
+ \begin{scope}[shift={(.84,.937)},font=\footnotesize]
+  \node[anchor=west,font=\small\bfseries] at (0,.016) {Rectangle tests};
   \foreach \c/\y/\txt in {
-     small/0/{Small means},
-     scaled/-.103/{U\quad One scaled score},
-     bounded/-.206/{B\quad Two bounded scores},
-     tail/-.309/{T\quad One disk estimate},
-     plane/-.412/{Supporting plane}}{
-    \filldraw[draw=black!40,fill=\c] (0,\y) rectangle ++(.047,-.047);
-    \node[anchor=west] at (.066,\y-.0235) {\txt};
+    bounded/-.080/{B\quad Two bounded scores},
+    scaled/-.184/{U\quad One scaled score},
+    tail/-.288/{T\quad One disk estimate}}{
+   \filldraw[draw=black!40,fill=\c] (0,\y) rectangle ++(.044,-.044);
+   \node[anchor=west] at (.059,\y-.022) {\txt};
+  }
+  \node[anchor=west,font=\small\bfseries] at (0,-.441) {Analytic estimates};
+  \foreach \c/\y/\txt in {
+    small/-.537/{Small means},
+    plane/-.641/{Supporting plane},
+    black/-.745/{Near certainty}}{
+   \filldraw[draw=black!40,fill=\c] (0,\y) rectangle ++(.044,-.044);
+   \node[anchor=west] at (.059,\y-.022) {\txt};
   }
  \end{scope}
 \end{tikzpicture}
-\caption{Partition by the two absolute qubit means. The steps
-show where the finite cover ends and the supporting plane
-suffices. The sliver above $z=.9995$ is treated analytically.
-Only the portion $x\le z$ is needed by exchange.}
+\caption{Which proof applies at a pair of qubit means?
+The diagonal comes from the ordering $x\le z$ and the arc
+from $x^2+z^2\le1$. The three families B, U and T cover
+the middle region up to a staircase. The supporting plane
+covers the region between that staircase and the arc.
+The cap $z\ge .9995$ is too narrow to resolve at this scale.
+Figure~\ref{fig:slab} enlarges a slice ending at $P$.}
 \label{fig:cover}
 \end{figure}
 
@@ -1813,6 +1999,41 @@ and either $e^2+a^2\ge1$ or the strict test \eqref{eq:secant}
 at $(e,a)$. This suffices by Proposition~\ref{prop:plane}.
 No boundary point can fall between neighboring slabs.
 
+For example, consider the slab $0.92\le z\le0.92208$ in
+Figure~\ref{fig:slab}. Thirteen rectangles span it from
+$x=0$ to $e=0.27298$. The strict supporting test at the
+lower corner $(e,0.92)$ applies at every remaining point
+because both coordinates can only increase there.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=659pt,y=42pt,text=figink,font=\footnotesize,inner sep=2pt]
+ \fill[tail!73] (0,0) rectangle (.27298,1);
+ \fill[plane] (.27298,0)--(0.39191836,0)--(0.39167414,0.05)--(0.39142973,0.1)--(0.39118515,0.15)--(0.39094039,0.2)--(0.39069544,0.25)--(0.39045032,0.3)--(0.39020501,0.35)--(0.38995952,0.4)--(0.38971385,0.45)--(0.38946799,0.5)--(0.38922196,0.55)--(0.38897574,0.6)--(0.38872933,0.65)--(0.38848274,0.7)--(0.38823597,0.75)--(0.38798901,0.8)--(0.38774187,0.85)--(0.38749454,0.9)--(0.38724702,0.95)--(0.38699932,1)--(.27298,1)--cycle;
+ \foreach \x in {0.03899714, 0.05849571, 0.07799428, 0.09749285, 0.11699142, 0.13648999, 0.15598857, 0.17548714, 0.19498571, 0.21448428, 0.23398285, 0.25348142}{
+   \draw[white,line width=1pt] (\x,0)--(\x,1);
+ }
+ \draw[figink,line width=.5pt] (0,0)--(0.39191836,0)--(0.39167414,0.05)--(0.39142973,0.1)--(0.39118515,0.15)--(0.39094039,0.2)--(0.39069544,0.25)--(0.39045032,0.3)--(0.39020501,0.35)--(0.38995952,0.4)--(0.38971385,0.45)--(0.38946799,0.5)--(0.38922196,0.55)--(0.38897574,0.6)--(0.38872933,0.65)--(0.38848274,0.7)--(0.38823597,0.75)--(0.38798901,0.8)--(0.38774187,0.85)--(0.38749454,0.9)--(0.38724702,0.95)--(0.38699932,1)--(0,1)--cycle;
+ \draw[clay,line width=.8pt] (.27298,0)--(.27298,1);
+ \fill[clay] (.27298,0) circle[radius=1.75pt];
+ \node[anchor=north east,text=clay] at (.27298,-.03) {$P$};
+ \node[anchor=east] at (-.003,1) {$0.92208$};
+ \node[anchor=east] at (-.003,0) {$0.92$};
+ \node[anchor=east] at (-.003,.50) {$z$};
+ \node[anchor=base] at (.135,1.18) {13 closed intervals};
+ \node[anchor=base] at (.330,1.18) {Supporting plane};
+ \node[anchor=north] at (0,-.04) {$0$};
+ \node[anchor=north] at (.135,-.04) {$x$};
+ \node[anchor=north] at (.27298,-.43) {$e=0.27298$};
+ \node[anchor=west] at (.396,.52) {$x^2+z^2=1$};
+\end{tikzpicture}
+\caption{One of the 250 horizontal slabs, enlarged vertically.
+The vertical cuts are the actual interval endpoints in group T02.
+The intervals include both endpoints. The test at
+$P=(0.27298,0.92)$ covers the remaining points of the slab in the disk.}
+\label{fig:slab}
+\end{figure}
+
 In the latter test, round $\sqrt{e^2+a^2}$ down at scale
 $2^{96}$ by integer squaring and use monotonicity of $H$.
 For $\at u$ reduce $(1+u)/(1-u)$ by powers of two into $[1,2]$.
@@ -3129,21 +3350,21 @@ and Appendix~\ref{sec:square} specify their conventions.
 The test programs also reject altered coefficients, a negative
 pivot, missing intervals and incomplete input streams.
 
-The \href{https://github.com/nazeeh111/open-physics/tree/9e7c262449dc2ae1253d3e99c5c06d372d149a94/problems/cqc-2x3/lean}{companion Lean 4 proofs}
-start with complex density matrices and their Born tables.
-They establish Theorem~\ref{thm:main}, including equality,
-when $z\le 1/5$ or $z\ge 1999/2000$, at every rank.
-They check the integer Gram witnesses and coefficient
-identities for all ten comparisons in Appendix~\ref{sec:square}
-and both endpoints in Appendix~\ref{sec:cap}.
-On the full disk the formalization reduces Theorem~\ref{thm:main},
-\eqref{eq:quantitative} and Corollary~\ref{cor:quantum} to
-two sets of hypotheses. These are the 77 fixed qutrit
-comparisons and the scalar inequalities on the rectangles
-in Section~\ref{sec:cover}. Lean verifies the cover and
-the interpolation weights for all 1,753 rectangles.
-The arithmetic checks above supply the two sets of
-hypotheses outside the linked Lean development.
+The \href{https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/lean/PhysicalReplay.md}{companion Lean 4 development}
+starts with complex density matrices and Born tables.
+It proves the sign and equality statements at all ranks
+on several regions, including $z\le1/5$ and
+$z\ge1999/2000$. Two further regions are the closed rectangles
+$[0,1/100]\times[59/160,3/8]$ and
+$[0,1/25]\times[3/8,2/5]$ in the $(x,z)$ plane.
+Lean verifies all 77 fixed comparisons, the cover and
+the discrete conditions on the records.
+The unrestricted Lean theorem has one remaining hypothesis,
+that a particular finite test passes on the 1,753 records.
+Separate integer programs have checked this test. A proof
+of the entire calculation in the Lean kernel remains open.
+The computer-assisted proof in this paper uses the
+ancillary verifier described above.
 
 Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex
 developed the arguments, generated the rational witnesses,

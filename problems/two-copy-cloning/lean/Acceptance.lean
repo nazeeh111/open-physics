@@ -1462,3 +1462,64 @@ end ReadoutAcceptance
 #print axioms Cloning.Readouts.allSigns
 #print axioms Cloning.Readouts.ledgerLength
 #print axioms Cloning.Readouts.positives
+
+/-- Sum the two candidate errors on a spectral pair before integrating. -/
+example (u v : ℝ) (u₀ : -1 ≤ u) (u₁ : u ≤ 1) (v₀ : -1 ≤ v) (v₁ : v ≤ 1) :
+    4 - (Cloning.Parity.orient u + Cloning.Parity.orient v)*(u+v) ≤ 4*(1-u*v) :=
+  Cloning.Parity.signChoice u₀ u₁ v₀ v₁
+
+example (p d w : ℝ) (hd : 0 ≤ d) (hw : w < 611/1000)
+    (hp : 16*p-4 ≤ (51972456640*(1-w)+51972456728*w)/10^10 - 107107959/10^10*d) :
+    p < 57482785434/10^11 :=
+  Cloning.Parity.bitScore hd hw hp
+
+#print axioms Cloning.Parity.commuteLeft
+#print axioms Cloning.Parity.commuteRight
+#print axioms Cloning.Parity.cosineBound
+#print axioms Cloning.Parity.compression
+#print axioms Cloning.Parity.splitCross
+#print axioms Cloning.Parity.cancelBound
+#print axioms Cloning.Parity.twoSigns
+#print axioms Cloning.Parity.smallMean
+#print axioms Cloning.Parity.angleLoss
+#print axioms Cloning.Parity.signChoice
+#print axioms Cloning.Parity.globalChoice
+#print axioms Cloning.Parity.betterBit
+#print axioms Cloning.Parity.squaredErrors
+#print axioms Cloning.Parity.csPair
+#print axioms Cloning.Parity.combineLoss
+#print axioms Cloning.Parity.mixedChange
+#print axioms Cloning.Parity.endpointChange
+#print axioms Cloning.Parity.addChanges
+#print axioms Cloning.Parity.parityBound
+#print axioms Cloning.Parity.uniformBound
+#print axioms Cloning.Parity.atZero
+#print axioms Cloning.Parity.mixedShare
+#print axioms Cloning.Parity.bitScore
+#print axioms Cloning.Parity.defectCeiling
+
+/-- Positive forms, including arbitrary projective blocks, may be retained. -/
+example {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (x y : V) :
+    2 * ⟪x,y⟫ - ‖y‖^2 ≤ ‖x‖^2 := Cloning.Retained.projected x y
+
+/-- Check the gain in probability units using just the printed rational tables. -/
+example : 684/10^10 < Cloning.Increments.point/4 - Cloning.Retained.threshold :=
+  Cloning.Retained.improvement
+
+#print axioms Cloning.Retained.projected
+#print axioms Cloning.Retained.projectedSum
+#print axioms Cloning.Retained.keep
+#print axioms Cloning.Retained.atValue
+#print axioms Cloning.Retained.tangent
+#print axioms Cloning.Retained.signed
+#print axioms Cloning.Retained.interpolate
+#print axioms Cloning.Retained.twoMasses
+#print axioms Cloning.Retained.segment
+#print axioms Cloning.Retained.four
+#print axioms Cloning.Retained.located
+#print axioms Cloning.Retained.parameters
+#print axioms Cloning.Retained.numbers
+#print axioms Cloning.Retained.improvement
+#print axioms Cloning.Retained.startingBand
+#print axioms Cloning.Retained.strict
+#print axioms Cloning.Retained.assembled

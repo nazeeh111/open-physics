@@ -1,11 +1,21 @@
 \documentclass[11pt]{article}
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
+\providecommand{\DoNotLoadEpstopdf}{}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,booktabs}
 \usepackage[letterpaper,left=1.07in,right=1.07in,top=0.98in,bottom=0.99in,
   headheight=15pt,headsep=17pt,footskip=27pt]{geometry}
 \usepackage[expansion=false]{microtype}
-\usepackage{xcolor,fancyhdr}
+\usepackage{xcolor,fancyhdr,tikz}
+\definecolor{figink}{RGB}{24,48,69}
+\definecolor{sea}{RGB}{0,95,97}
+\definecolor{clay}{RGB}{158,66,23}
+\definecolor{linegray}{RGB}{181,195,199}
+\definecolor{bounded}{RGB}{167,202,222}
+\definecolor{scaled}{RGB}{245,208,153}
+\definecolor{tail}{RGB}{133,194,171}
+\definecolor{small}{RGB}{212,197,224}
+\definecolor{plane}{RGB}{232,235,236}
 \definecolor{ink}{RGB}{24,48,69}
 \definecolor{teal}{RGB}{0,91,90}
 \definecolor{tint}{RGB}{237,246,244}
@@ -19,12 +29,12 @@
 \newcommand{\id}{\mathbf 1}
 \newcommand{\R}{\mathbb R}
 \newcommand{\phys}{\mathcal I}
-\newcommand{\pagehead}[2]{\noindent{\color{teal}\sffamily\small\bfseries #1}\par
+\newcommand{\pagehead}[2]{\pdfbookmark[1]{#2}{guide\thepage}\noindent{\color{teal}\sffamily\small\bfseries #1}\par
   \vspace{2pt}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{5pt}}
 \newcommand{\topic}[1]{\par\vspace{5pt}\noindent{\color{ink}\sffamily\bfseries #1}\par\nobreak}
 \newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{10pt}%
 \colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{ink}#1}}\endgroup\par\smallskip}
-\newcommand{\mainref}{https://github.com/nazeeh111/open-physics/blob/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/paper/cover.pdf}
+\newcommand{\mainref}{https://github.com/nazeeh111/open-physics/blob/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/paper/cover.pdf}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\color{ash}Complementary correlations}
@@ -42,18 +52,19 @@
 \raggedbottom
 \begin{document}
 \thispagestyle{plain}
+\pdfbookmark[1]{How much correlation can two measurements reveal?}{summary}
 {\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
 How much correlation can two\\measurements reveal?\par}
 \vspace{3pt}
 {\sffamily\color{teal}Nazeeh Abdul-Hadi\quad$\cdot$\quad A guide to the qubit--qutrit inequality\par}
 
 \textbf{Abstract.}
-Two observers repeat an experiment in two different measurement settings.
-Can the sum of their two measured correlations exceed the information shared
-by the original quantum systems? For a qubit and a qutrit with locally
-mutually unbiased bases the answer is no. We explain the computer-assisted
-proof in~\cite{main}, derive a sharp gap bound for states supported on two
-matched basis vectors, and show how the proof handles zero probabilities.
+Two observers measure copies of a shared state in two settings.
+Can their two classical mutual informations add up to more than the
+quantum mutual information? For a qubit and a qutrit with locally
+mutually unbiased bases the answer is no. We explain the proof
+in~\cite{main}, find the smallest gap for a family of states supported
+on two matched basis vectors, and show how zeros enter the calculation.
 
 \topic{Two experiments on fresh copies}
 Alice has a two-level system and Bob a three-level system. In setting $Q$
@@ -85,11 +96,26 @@ row and column sums. With eigenvalues counted with multiplicity,
 Every positive cell has two positive marginals, so its logarithm is defined.
 The second sum uses the continuous value $0$ of $-t\log_2 t$ at $t=0$.
 
-\topic{Reading this note}
-Page 2 works out a mixed state with four zero eigenvalues. Page 3 explains
-why the example attains a sharp bound. Pages 4 and 5 explain the general
-argument and where the finite verification enters. Page 6 describes equality.
-For the full derivations and certificates, see~\cite{main}.
+\topic{Where the information goes in the example on page 2}
+\begin{center}
+\begin{tikzpicture}[x=385pt,y=1pt,font=\small,text=figink,inner sep=1pt]
+ \fill[sea] (0,0) rectangle (.84123967,13);
+ \fill[figink] (.84123967,0) rectangle (.91971440,13);
+ \fill[clay!30] (.91971440,0) rectangle (1,13);
+ \draw[white,line width=.8pt] (.84123967,0)--(.84123967,13)
+                              (.91971440,0)--(.91971440,13);
+ \draw[linegray] (0,17)--(0,20)--(1,20)--(1,17);
+ \node[anchor=south] at (.50,23) {Quantum mutual information $\simeq 1.18872$ bits};
+ \draw[sea] (.26,0)--(.26,-6);
+ \node[anchor=north,text=sea] at (.26,-8) {$I_Q=1$};
+ \draw[figink] (.880477,0)--(.880477,-4)--(.665,-4)--(.665,-8);
+ \node[anchor=north] at (.665,-9) {$I_R\simeq0.09328$};
+ \draw[clay] (.959857,0)--(.959857,-8);
+ \node[anchor=north,text=clay] at (.933,-9) {Gap $\simeq0.09544$};
+\end{tikzpicture}
+\end{center}
+Pages 2 and 3 derive these numbers and the sharp bound for this family.
+Pages 4 and 5 explain the general proof. Page 6 describes equality.
 
 \newpage
 \pagehead{01\quad A worked example}{Both settings reveal information}
@@ -119,25 +145,54 @@ $(1/2,1/2,0)$. With $h(t)=-t\log_2t-(1-t)\log_2(1-t)$ and the same
 zero convention as above, $\phys=2-h(1/4)$.
 
 \topic{The observations}
-Alice's outcomes label the rows and Bob's label the columns. In the second table the
-entry at sign $\pm$ and column $j$ is
-$(1\pm \tfrac12\cos(2\pi j/3))/6$, by the Born rule.
-\[
- \begin{array}{c|ccc}
- Q&0&1&2\\ \hline
- 0&1/2&0&0\\
- 1&0&1/2&0
- \end{array}
- \qquad\qquad
- \begin{array}{c|ccc}
- R&0&1&2\\ \hline
- +&6/24&3/24&3/24\\
- -&2/24&5/24&5/24
- \end{array}
-\]
-In the first table Bob knows Alice's bit. Column 2 never occurs. In
-the second table Alice's bit is still fair, but conditional on Bob's
-outcome her probability of $+$ is $3/4,3/8,3/8$, respectively. Hence
+Alice's outcomes label the rows and Bob's the columns. In the $R$ table
+the Born probability at sign $\pm$ and column $j$ is
+$(1\pm\tfrac12\cos(2\pi j/3))/6$. Darker cells have greater mass.
+\begin{center}
+\begin{tikzpicture}[font=\small,text=figink,inner sep=1pt]
+ \begin{scope}[x=45pt,y=21pt]
+\node[text=figink] at (-.70,1.94) {$Q$};
+\foreach \x in {0,1,2}{\node at (\x,1.94) {$\x$};}
+\node at (-.70,1) {$0$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea] (-0.482,0.525) rectangle ++(.964,.95);
+\node[text=white] at (0,1) {$1/2$};
+\filldraw[line width=.35pt,draw=linegray,fill=white] (0.518,0.525) rectangle ++(.964,.95);
+\node[text=figink] at (1,1) {$0$};
+\filldraw[line width=.35pt,draw=linegray,fill=white] (1.518,0.525) rectangle ++(.964,.95);
+\node[text=figink] at (2,1) {$0$};
+\node at (-.70,0) {$1$};
+\filldraw[line width=.35pt,draw=linegray,fill=white] (-0.482,-0.475) rectangle ++(.964,.95);
+\node[text=figink] at (0,0) {$0$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea] (0.518,-0.475) rectangle ++(.964,.95);
+\node[text=white] at (1,0) {$1/2$};
+\filldraw[line width=.35pt,draw=linegray,fill=white] (1.518,-0.475) rectangle ++(.964,.95);
+\node[text=figink] at (2,0) {$0$};
+ \end{scope}
+ \begin{scope}[x=45pt,y=21pt,xshift=216pt]
+\node[text=figink] at (-.70,1.94) {$R$};
+\foreach \x in {0,1,2}{\node at (\x,1.94) {$\x$};}
+\node at (-.70,1) {$+$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea!42!white] (-0.482,0.525) rectangle ++(.964,.95);
+\node[text=figink] at (0,1) {$6/24$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea!21!white] (0.518,0.525) rectangle ++(.964,.95);
+\node[text=figink] at (1,1) {$3/24$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea!21!white] (1.518,0.525) rectangle ++(.964,.95);
+\node[text=figink] at (2,1) {$3/24$};
+\node at (-.70,0) {$-$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea!14!white] (-0.482,-0.475) rectangle ++(.964,.95);
+\node[text=figink] at (0,0) {$2/24$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea!35!white] (0.518,-0.475) rectangle ++(.964,.95);
+\node[text=figink] at (1,0) {$5/24$};
+\filldraw[line width=.35pt,draw=linegray,fill=sea!35!white] (1.518,-0.475) rectangle ++(.964,.95);
+\node[text=figink] at (2,0) {$5/24$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+In $Q$, Bob knows Alice's bit exactly. The empty column contributes
+zero. In $R$, Alice's bit is still fair. If Bob sees column 0, the
+probability of $+$ is $(6/24)/(8/24)=3/4$. In each other column it is
+$3/8$. Since the three columns are equally likely,
 \[
  I_Q=1,\qquad
  I_R=1-\tfrac13 h(1/4)-\tfrac23 h(3/8)>0 .
@@ -153,7 +208,7 @@ The last step uses $6912>2\cdot3125$. The gap is approximately $0.09544$
 bits. No rounded entropy is needed to establish its sign.}
 
 \newpage
-\pagehead{02\quad A sharp bound for the example family}{What changes when the phase changes?}
+\pagehead{02\quad A sharp bound for the example family}{How small can the gap be?}
 
 Keep the first setting fixed. Allow any locally unbiased second setting.
 On the same two basis vectors take
@@ -162,12 +217,68 @@ On the same two basis vectors take
  \qquad 0\le p\le1,\qquad |c|^2\le p(1-p),
  \qquad s=2|c|.
 \]
-The other four coordinates have zero mass. The number $s$ measures the
-size of the off-diagonal entry. Put $f(t)=1-h((1+t)/2)$ for $|t|\le1$.
-\panel{\textbf{Proposition.} At each fixed $0\le s\le1$, the smallest gap
-over these states and settings is
-$\displaystyle\ \frac23\big(f(s)-f(s/2)\big)$.
-It is attained at $p=1/2$, $c=s/2$ with the bases on page 2.}
+The four unused coordinates have zero mass. The coherence $s$ measures
+the size of the off-diagonal entry. Put $f(t)=1-h((1+t)/2)$ for $|t|\le1$.
+
+\noindent\begin{minipage}[c]{.51\linewidth}
+\raggedright
+\textbf{Proposition.} Fix $0\le s\le1$. Over these states and settings the
+smallest possible gap is
+\[
+ \frac23\big(f(s)-f(s/2)\big).
+\]
+It is attained at $p=1/2$, $c=s/2$ with the bases on page 2. The marked
+point is the mixed state on that page.
+\end{minipage}\hfill
+\begin{minipage}[c]{.46\linewidth}\centering
+\begin{tikzpicture}[text=figink]
+\begin{scope}[x=153pt,y=121pt,font=\footnotesize,inner sep=1.8pt]
+ \foreach \y in {0.2,0.4,0.6}{
+   \draw[linegray,line width=.25pt] (0,\y)--(1,\y);
+   \node[anchor=east] at (0,\y) {$\y$};
+ }
+ \draw[figink,line width=.5pt] (0,.6)--(0,0)--(1.01,0);
+ \node[anchor=east] at (0,0) {$0$};
+ \foreach \x/\lab in {0/0,0.5/{1/2},1/1}{
+   \draw[figink] (\x,0)--++(0,-.018);
+   \node[anchor=north] at (\x,-.018) {$\lab$};
+ }
+ \node[anchor=south west,text=figink] at (0,.627) {Minimum gap (bits)};
+ \node[anchor=north,text=figink] at (.5,-.113) {Coherence $s$};
+ \draw[clay,densely dotted,line width=.65pt] (.5,0)--(.5,.09543725);
+ \draw[sea,line width=1.05pt,line join=round] plot coordinates {
+   (0,0) (0.0125,0.00005636) (0.025,0.00022545) (0.0375,0.00050735)
+   (0.05,0.00090215) (0.0625,0.00141003) (0.075,0.00203117) (0.0875,0.00276583)
+   (0.1,0.00361428) (0.1125,0.00457688) (0.125,0.00565399) (0.1375,0.00684606)
+   (0.15,0.00815356) (0.1625,0.00957703) (0.175,0.01111703) (0.1875,0.01277421)
+   (0.2,0.01454924) (0.2125,0.01644287) (0.225,0.0184559) (0.2375,0.02058917)
+   (0.25,0.0228436) (0.2625,0.02522018) (0.275,0.02771993) (0.2875,0.03034397)
+   (0.3,0.03309347) (0.3125,0.03596969) (0.325,0.03897395) (0.3375,0.04210766)
+   (0.35,0.0453723) (0.3625,0.04876945) (0.375,0.05230078) (0.3875,0.05596805)
+   (0.4,0.05977313) (0.4125,0.06371799) (0.425,0.06780471) (0.4375,0.07203551)
+   (0.45,0.07641271) (0.4625,0.08093879) (0.475,0.08561637) (0.4875,0.09044821)
+   (0.5,0.09543725) (0.5125,0.10058661) (0.525,0.10589959) (0.5375,0.1113797)
+   (0.55,0.11703067) (0.5625,0.12285647) (0.575,0.12886134) (0.5875,0.13504979)
+   (0.6,0.14142664) (0.6125,0.14799705) (0.625,0.15476654) (0.6375,0.16174105)
+   (0.65,0.16892695) (0.6625,0.17633112) (0.675,0.18396097) (0.6875,0.19182454)
+   (0.7,0.19993055) (0.7125,0.20828848) (0.725,0.2169087) (0.7375,0.22580255)
+   (0.75,0.23498253) (0.7625,0.24446241) (0.775,0.25425749) (0.7875,0.26438482)
+   (0.8,0.27486354) (0.8125,0.28571521) (0.825,0.2969644) (0.8375,0.30863922)
+   (0.85,0.32077224) (0.8625,0.33340153) (0.875,0.34657225) (0.8875,0.3603387)
+   (0.9,0.37476748) (0.9125,0.38994207) (0.925,0.40597019) (0.9375,0.42299611)
+   (0.95,0.44122306) (0.9625,0.46095889) (0.975,0.48272672) (0.9875,0.50762867)
+   (0.99375,0.52215857) (0.996875,0.53046405) (0.9984375,0.53513733) (0.99921875,0.53773431)
+   (0.99960938,0.539163) (0.99980469,0.53994244) (0.99990234,0.54036471) (0.99995117,0.54059212)
+   (0.99997559,0.54071396) (0.99998779,0.54077895) (1,0.54085208)
+ };
+ \filldraw[white,line width=.45pt,fill=clay] (.5,.09543725) circle[radius=2.25pt];
+ \draw[clay,line width=.45pt] (.49,.117)--(.38,.245)--(.30,.245);
+ \node[anchor=east,text=clay] at (.30,.245) {$0.09544$};
+ \fill[sea] (1,.54085208) circle[radius=1.5pt];
+ \node[anchor=east,text=sea] at (.98,.54) {$0.54085$};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}
 
 \textbf{Proof.} Put $d=2p-1$ and $r=\sqrt{d^2+s^2}\le1$. Both marginals
 have entropy $h(p)$. The displayed block has eigenvalues $(1\pm r)/2$.
@@ -179,15 +290,16 @@ Indeed integrating the power series of $\operatorname{atanh}t$ gives
 \[
  f(t)=\frac1{\ln 2}\sum_{k=1}^{\infty}\frac{t^{2k}}{2k(2k-1)} .
 \]
-At $|t|=1$ use continuity and monotone convergence. The binomial expansion
-of $(d^2+s^2)^k$ proves the inequality term by term.
+At $|t|=1$ use continuity and monotone convergence. Expand $(d^2+s^2)^k$.
+The mixed terms are nonnegative, proving the inequality term by term.
 
 In the second setting Bob's probabilities are $1/3$. Up to relabelling,
 Alice's three conditional means are $s\cos(\theta+2\pi j/3)$ for some
 phase $\theta$. Indeed, write $b_{ij}=\langle i\mid r_j\rangle$ for
 Bob's basis coefficients. The ratios $b_{1j}/b_{0j}$ have modulus one
-and sum to zero by row orthogonality. Dividing by one ratio leaves
-$1,\omega,\omega^2$ in some order. Alice's two analogous ratios are
+and sum to zero by row orthogonality. Rotate one ratio to $1$.
+The other two then have real part $-1/2$ and opposite imaginary
+parts, so they are $\omega,\omega^2$. Alice's two analogous ratios are
 opposite. The Born rule therefore gives the two conditional probabilities
 $\big(1\pm s\cos(\theta+2\pi j/3)\big)/2$. The three means average to zero.
 
@@ -215,7 +327,7 @@ for Bob's classical outcomes. Use $I$ for mutual information, including
 when one system is classical.
 
 \topic{An identity that separates the difficulty}
-Write down the following two losses of information.
+Consider the following two losses of information.
 \begin{align*}
  L_1&= I(Z:B)-I(Z:Q_B),\\
  L_2&= I(A:B)-I(Z:B)-I(A:R_B)+I(Z:R_B).
@@ -248,9 +360,9 @@ $t$ are $(1\pm t)/2$, so
  J=\E F(u,v,w)-F(x,z,y),\qquad
  F(u,v,w)=f\big(\sqrt{u^2+v^2+w^2}\big)-f(u)-f(v).
 \]
-The series on page 3 gives $F\ge0$. But two equally likely conditional
-vectors $(a,0,0)$ and $(0,a,0)$ give $J<0$ for $0<a\le1$.
-Both terms in the average vanish while $F(a/2,a/2,0)>0$.
+The series on page 3 gives $F\ge0$. For two equally likely conditional
+vectors $(a,0,0)$ and $(0,a,0)$, both terms in the average vanish.
+Yet $F(a/2,a/2,0)>0$ for $0<a\le1$. Thus $J<0$ is possible.
 
 \topic{A complete proof when one binary measurement is fair}
 If $x=0$, then $F(u,v,w)\ge f(\sqrt{v^2+w^2})-f(v)$ by the same
@@ -263,42 +375,196 @@ This special case also follows from Zhang and Qian~\cite{zq}.
 \newpage
 \pagehead{04\quad What the computer verifies}{How one proof reaches every state}
 
-\topic{Only two parameters select a region}
-Unbiasedness makes Alice's two axes perpendicular, so $x^2+z^2\le1$.
-The proof in~\cite{main} divides this sector according to the
-\emph{unconditional} means $x,z$. Every region still allows all compatible
-conditional qubit states and complex qutrit matrices.
+\topic{Which proof applies?}
+Alice's mutually unbiased measurements have perpendicular axes. Their
+means satisfy $x^2+z^2\le1$. Sorting the means gives the sector below.
+Each point represents every state with those means.
 
-\begin{center}
-\renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}ll@{}}
+\noindent\begin{minipage}[c]{.285\linewidth}
+\centering
+\begin{tikzpicture}[x=4.05cm,y=4.05cm,font=\scriptsize,text=figink,inner sep=2pt]
+ \begin{scope}
+  \clip (0,0)--(45:1) arc[start angle=45,end angle=90,radius=1]--cycle;
+  \fill[plane] (0,0) rectangle (1,1);
+  \fill[small] (0,0) rectangle (1,.2);
+  \fill[bounded] (0,0.2)--(0,0.2125)--(0,0.2125)--(0,0.22641509)--
+     (0,0.22641509)--(0,0.23820754)--(0,0.23820754)--(0,0.25)--
+     (0,0.25)--(0,0.25333333)--(0,0.25333333)--(0,0.26333333)--
+     (0,0.26333333)--(0,0.26999999)--(0,0.26999999)--(0,0.27666666)--
+     (0,0.27666666)--(0,0.29)--(0,0.29)--(0,0.30833333)--
+     (0,0.30833333)--(0,0.31749999)--(0,0.31749999)--(0,0.32666666)--
+     (0,0.32666666)--(0,0.33124999)--(0,0.33124999)--(0,0.33583333)--
+     (0,0.33583333)--(0,0.345)--(0,0.345)--(0,0.36333333)--
+     (0,0.36333333)--(0,0.37249999)--(0,0.37249999)--(0,0.37708332)--
+     (0,0.37708332)--(0,0.38166666)--(0,0.38166666)--(0,0.38624999)--
+     (0,0.38624999)--(0,0.39083333)--(0,0.39083333)--(0,0.39541666)--
+     (0,0.39541666)--(0,0.4)--(0,0.4)--(0,0.41)--
+     (0,0.41)--(0,0.42)--(0,0.42)--(0,0.44)--
+     (0,0.44)--(0,0.48)--(0,0.48)--(0,0.495)--
+     (0,0.495)--(0,0.51)--(0,0.51)--(0,0.528)--
+     (0,0.528)--(0,0.546)--(0,0.546)--(0,0.564)--
+     (0,0.564)--(0,0.6)--(0,0.6)--(0,0.62)--
+     (0,0.62)--(0,0.64)--(0,0.64)--(0,0.66)--
+     (0,0.66)--(0,0.68)--(0,0.68)--(0,0.7)--
+     (0,0.7)--(0,0.72666666)--(0,0.72666666)--(0,0.75333333)--
+     (0,0.75333333)--(0,0.78)--(0,0.78)--(0,0.798)--
+     (0,0.798)--(0,0.816)--(0,0.816)--(0,0.834)--
+     (0,0.834)--(0,0.852)--(0,0.852)--(0,0.87)--
+     (0,0.87)--(0,0.88666666)--(0,0.88666666)--(0,0.90333333)--
+     (0,0.90333333)--(0,0.90666666)--(0,0.90666666)--(0,0.91166666)--
+     (0,0.91166666)--(0,0.91333333)--(0,0.91333333)--(0,0.92)--
+     (0,0.92)--(0,0.92416)--(0,0.92416)--(0,0.92810368)--
+     (0,0.92810368)--(0,0.93184229)--(0,0.93184229)--(0,0.93538649)--
+     (0,0.93538649)--(0,0.93874639)--(0,0.93874639)--(0,0.94193158)--
+     (0,0.94193158)--(0,0.94495114)--(0,0.94495114)--(0,0.94781368)--
+     (0,0.94781368)--(0,0.95198859)--(0,0.95198859)--(0,0.9558295)--
+     (0,0.9558295)--(0,0.95936314)--(0,0.95936314)--(0,0.96)--
+     (0,0.96)--(0,0.9632)--(0,0.9632)--(0,0.967984)--
+     (0,0.967984)--(0,0.97214608)--(0,0.97214608)--(0,0.97576709)--
+     (0,0.97576709)--(0,0.97891737)--(0,0.97891737)--(0,0.98292307)--
+     (0,0.98292307)--(0,0.98616769)--(0,0.98616769)--(0,0.98879583)--
+     (0,0.98879583)--(0,0.99092462)--(0,0.99092462)--(0,0.99328422)--
+     (0,0.99328422)--(0,0.99503032)--(0,0.99503032)--(0,0.99632244)--
+     (0,0.99632244)--(0,0.99727861)--(0,0.99727861)--(0,0.99798617)--
+     (0,0.99798617)--(0,0.99850977)--(0,0.99850977)--(0,0.99889723)--
+     (0,0.99889723)--(0,0.99918395)--(0,0.99918395)--(0,0.99939612)--
+     (0,0.99939612)--(0,0.9995)--(0.007297,0.9995)--(0.007297,0.99939612)--
+     (0.009361,0.99939612)--(0.009361,0.99918395)--(0.011975,0.99918395)--(0.011975,0.99889723)--
+     (0.015275,0.99889723)--(0.015275,0.99850977)--(0.019426,0.99850977)--(0.019426,0.99798617)--
+     (0.024625,0.99798617)--(0.024625,0.99727861)--(0.031109,0.99727861)--(0.031109,0.99632244)--
+     (0.039161,0.99632244)--(0.039161,0.99503032)--(0.049116,0.99503032)--(0.049116,0.99328422)--
+     (0.061369,0.99328422)--(0.061369,0.99092462)--(0.071556,0.99092462)--(0.071556,0.98879583)--
+     (0.083274,0.98879583)--(0.083274,0.98616769)--(0.096725,0.98616769)--(0.096725,0.98292307)--
+     (0.11213,0.98292307)--(0.11213,0.97891737)--(0.123504,0.97891737)--(0.123504,0.97576709)--
+     (0.135915,0.97576709)--(0.135915,0.97214608)--(0.149446,0.97214608)--(0.149446,0.967984)--
+     (0.164183,0.967984)--(0.164183,0.9632)--(0.173622,0.9632)--(0.173622,0.96)--
+     (0.175464,0.96)--(0.175464,0.95936314)--(0.185483,0.95936314)--(0.185483,0.9558295)--
+     (0.196014,0.9558295)--(0.196014,0.95198859)--(0.207077,0.95198859)--(0.207077,0.94781368)--
+     (0.214453,0.94781368)--(0.214453,0.94495114)--(0.222062,0.94495114)--(0.222062,0.94193158)--
+     (0.229912,0.94193158)--(0.229912,0.93874639)--(0.238008,0.93874639)--(0.238008,0.93538649)--
+     (0.246356,0.93538649)--(0.246356,0.93184229)--(0.254964,0.93184229)--(0.254964,0.92810368)--
+     (0.263836,0.92810368)--(0.263836,0.92416)--(0.27298,0.92416)--(0.27298,0.92)--
+     (0.29,0.92)--(0.29,0.91333333)--(0.291,0.91333333)--(0.291,0.91166666)--
+     (0.303,0.91166666)--(0.303,0.90666666)--(0.308,0.90666666)--(0.308,0.90333333)--
+     (0.33973658,0.90333333)--(0.33973658,0.88666666)--(0.36967112,0.88666666)--(0.36967112,0.87)--
+     (0.39999563,0.87)--(0.39999563,0.852)--(0.42854462,0.852)--(0.42854462,0.834)--
+     (0.45555537,0.834)--(0.45555537,0.816)--(0.48121152,0.816)--(0.48121152,0.798)--
+     (0.50565879,0.798)--(0.50565879,0.78)--(0.53990099,0.78)--(0.53990099,0.75333333)--
+     (0.57204831,0.75333333)--(0.57204831,0.72666666)--(0.60233514,0.72666666)--(0.60233514,0.7)--
+     (0.62394213,0.7)--(0.62394213,0.68)--(0.64467174,0.68)--(0.64467174,0.66)--
+     (0.66,0.66)--(0.66,0.64)--(0.64,0.64)--(0.64,0.62)--
+     (0.62,0.62)--(0.62,0.6)--(0.6,0.6)--(0.6,0.564)--
+     (0.5775,0.564)--(0.5775,0.546)--(0.555,0.546)--(0.555,0.528)--
+     (0.5325,0.528)--(0.5325,0.51)--(0.51,0.51)--(0.51,0.495)--
+     (0.495,0.495)--(0.495,0.48)--(0.48,0.48)--(0.48,0.44)--
+     (0.45888888,0.44)--(0.45888888,0.42)--(0.420625,0.42)--(0.420625,0.41)--
+     (0.4146875,0.41)--(0.4146875,0.4)--(0.4,0.4)--(0.4,0.39541666)--
+     (0.39541666,0.39541666)--(0.39541666,0.39083333)--(0.39083333,0.39083333)--(0.39083333,0.38624999)--
+     (0.38624999,0.38624999)--(0.38624999,0.38166666)--(0.38166666,0.38166666)--(0.38166666,0.37708332)--
+     (0.37708332,0.37708332)--(0.37708332,0.37249999)--(0.37249999,0.37249999)--(0.37249999,0.36333333)--
+     (0.36333333,0.36333333)--(0.36333333,0.345)--(0.345,0.345)--(0.345,0.33583333)--
+     (0.33583333,0.33583333)--(0.33583333,0.33124999)--(0.33124999,0.33124999)--(0.33124999,0.32666666)--
+     (0.32666666,0.32666666)--(0.32666666,0.31749999)--(0.31749999,0.31749999)--(0.31749999,0.30833333)--
+     (0.30833333,0.30833333)--(0.30833333,0.29)--(0.29,0.29)--(0.29,0.27666666)--
+     (0.27807782,0.27666666)--(0.27807782,0.26999999)--(0.27012971,0.26999999)--(0.27012971,0.26333333)--
+     (0.26615565,0.26333333)--(0.26615565,0.25333333)--(0.25423348,0.25333333)--(0.25423348,0.25)--
+     (0.25,0.25)--(0.25,0.23820754)--(0.23820754,0.23820754)--(0.23820754,0.22641509)--
+     (0.22641509,0.22641509)--(0.22641509,0.2125)--(0.215,0.2125)--(0.215,0.2)--cycle;
+  \fill[scaled] (0,0.2)--(0,0.2125)--(0,0.2125)--(0,0.4)--
+     (0,0.4)--(0,0.6)--(0,0.6)--(0,0.68)--
+     (0,0.68)--(0,0.78)--(0,0.78)--(0,0.83)--
+     (0,0.83)--(0,0.83666666)--(0,0.83666666)--(0,0.84333333)--
+     (0,0.84333333)--(0,0.88)--(0.09,0.88)--(0.09,0.84333333)--
+     (0.096,0.84333333)--(0.096,0.83666666)--(0.09,0.83666666)--(0.09,0.83)--
+     (0.12,0.83)--(0.12,0.78)--(0.15,0.78)--(0.15,0.68)--
+     (0.16,0.68)--(0.16,0.6)--(0.195,0.6)--(0.195,0.4)--
+     (0.22641509,0.4)--(0.22641509,0.2125)--(0.215,0.2125)--(0.215,0.2)--cycle;
+  \fill[tail] (0,0.88)--(0,0.92)--(0,0.92)--(0,0.92416)--
+     (0,0.92416)--(0,0.92810368)--(0,0.92810368)--(0,0.93184229)--
+     (0,0.93184229)--(0,0.93538649)--(0,0.93538649)--(0,0.93874639)--
+     (0,0.93874639)--(0,0.94193158)--(0,0.94193158)--(0,0.94495114)--
+     (0,0.94495114)--(0,0.94781368)--(0,0.94781368)--(0,0.95198859)--
+     (0,0.95198859)--(0,0.9558295)--(0,0.9558295)--(0,0.95936314)--
+     (0,0.95936314)--(0,0.96)--(0,0.96)--(0,0.9632)--
+     (0,0.9632)--(0,0.967984)--(0,0.967984)--(0,0.97214608)--
+     (0,0.97214608)--(0,0.97576709)--(0,0.97576709)--(0,0.97891737)--
+     (0,0.97891737)--(0,0.98292307)--(0,0.98292307)--(0,0.98616769)--
+     (0,0.98616769)--(0,0.98879583)--(0,0.98879583)--(0,0.99092462)--
+     (0,0.99092462)--(0,0.99328422)--(0,0.99328422)--(0,0.99503032)--
+     (0,0.99503032)--(0,0.99632244)--(0,0.99632244)--(0,0.99727861)--
+     (0,0.99727861)--(0,0.99798617)--(0,0.99798617)--(0,0.99850977)--
+     (0,0.99850977)--(0,0.99889723)--(0,0.99889723)--(0,0.99918395)--
+     (0,0.99918395)--(0,0.99939612)--(0,0.99939612)--(0,0.9995)--
+     (0.007297,0.9995)--(0.007297,0.99939612)--(0.009361,0.99939612)--(0.009361,0.99918395)--
+     (0.011975,0.99918395)--(0.011975,0.99889723)--(0.015275,0.99889723)--(0.015275,0.99850977)--
+     (0.019426,0.99850977)--(0.019426,0.99798617)--(0.024625,0.99798617)--(0.024625,0.99727861)--
+     (0.031109,0.99727861)--(0.031109,0.99632244)--(0.039161,0.99632244)--(0.039161,0.99503032)--
+     (0.049116,0.99503032)--(0.049116,0.99328422)--(0.061369,0.99328422)--(0.061369,0.99092462)--
+     (0.071556,0.99092462)--(0.071556,0.98879583)--(0.083274,0.98879583)--(0.083274,0.98616769)--
+     (0.096725,0.98616769)--(0.096725,0.98292307)--(0.11213,0.98292307)--(0.11213,0.97891737)--
+     (0.123504,0.97891737)--(0.123504,0.97576709)--(0.135915,0.97576709)--(0.135915,0.97214608)--
+     (0.149446,0.97214608)--(0.149446,0.967984)--(0.164183,0.967984)--(0.164183,0.9632)--
+     (0.173622,0.9632)--(0.173622,0.96)--(0.175464,0.96)--(0.175464,0.95936314)--
+     (0.185483,0.95936314)--(0.185483,0.9558295)--(0.196014,0.9558295)--(0.196014,0.95198859)--
+     (0.207077,0.95198859)--(0.207077,0.94781368)--(0.214453,0.94781368)--(0.214453,0.94495114)--
+     (0.222062,0.94495114)--(0.222062,0.94193158)--(0.229912,0.94193158)--(0.229912,0.93874639)--
+     (0.238008,0.93874639)--(0.238008,0.93538649)--(0.246356,0.93538649)--(0.246356,0.93184229)--
+     (0.254964,0.93184229)--(0.254964,0.92810368)--(0.263836,0.92810368)--(0.263836,0.92416)--
+     (0.27298,0.92416)--(0.27298,0.92)--(0.075,0.92)--(0.075,0.88)--cycle;
+  \fill[tail] (0.09,0.89333333)--(0.09,0.89499999)--(0.09,0.89499999)--(0.09,0.89999999)--
+     (0.1,0.89999999)--(0.1,0.89499999)--(0.0975,0.89499999)--(0.0975,0.89333333)--cycle;
+  \fill[black] (0,.9995) rectangle (1,1);
+ \end{scope}
+\draw[figink,line width=.5pt] (0,0)--(45:1) arc[start angle=45,end angle=90,radius=1]--cycle;
+ \draw[->,figink] (0,0)--(.754,0) node[right] {$x$};
+ \draw[->,figink] (0,0)--(0,1.065) node[above] {$z$};
+ \node[below left] at (0,0) {$0$};
+ \foreach \x in {.2,.4,.6}{
+   \draw (\x,0)--++(0,-.012) node[below] {$\x$};
+ }
+ \foreach \y in {.2,.4,.6,.8,1}{
+   \draw (0,\y)--++(-.012,0) node[left] {$\y$};
+ }
+ \node[rotate=45] at (.51,.408) {$x=z$};
+ \node at (.088,.504) {\textsf{\textbf{U}}};
+ \node at (.36,.61) {\textsf{\textbf{B}}};
+ \node at (.10,.942) {\textsf{\textbf{T}}};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.70\linewidth}
+\raggedright
+\textbf{Reading the map in~\cite{main}.}
+On the left axis one readout is fair. Below $z=1/5$
+and above $z=1999/2000$ the estimates in Appendices B and C apply.
+A supporting plane handles the band next to the arc.
+\par\smallskip
+{\small
+\begin{tabular}{@{}clr@{}}
 \toprule
-Region & Where the proof is given in~\cite{main}\\ \midrule
-$x=0$ & Section 3 and the argument on page 4 here\\
-$z\le 1/5$ & Appendix B, a small square of means\\
-$z\ge 1999/2000$ & Appendix C, an almost certain outcome\\
-Remaining means & Sections 3--8, a supporting plane and 1,753 rectangles\\
-\bottomrule
-\end{tabular}
-\end{center}
+ & Test in the middle region & Rectangles\\ \midrule
+\textsf{\bfseries B}& Two bounded scores &992\\
+\textsf{\bfseries U}& One scaled score &481\\
+\textsf{\bfseries T}& One disk estimate &280\\ \midrule
+ & Total &1,753\\ \bottomrule
+\end{tabular}}
+\end{minipage}
 
-\topic{Why the rectangles suffice}
-When $J$ is negative, the proof retains quantitative lower bounds on
-$L_1$ and $L_2$ in both orders of measurement. It chooses test functions
-that reduce the required bound to a scalar inequality over the whole
-conditional disk and matrix inequalities for the qutrit. The latter use
-77 fixed comparisons plus matrix tests that vary with the means. The
-rectangles are split into three groups. In 992 rectangles both conditional
-scores have explicit bounds. In 481 the proof avoids one such bound, and
-in 280 an estimate for a large mean replaces one disk calculation.
+\topic{Why finitely many rectangles are enough}
+If $J<0$, it is essential to know \emph{how much} information the two
+losses on page 4 account for. The proof bounds them in both orders of
+measurement. This gives a scalar test on the whole disk of possible
+conditional means and matrix tests for the qutrit.
 
-On each rectangle the verifier interpolates rational parameters and
-bounds the errors in the scalar series. It checks polynomial identities
-and matrix positivity using integer arithmetic and outward bounds.
-Subdivisions cover both sides of every cut. A separate check verifies
-that the rectangles and the supporting-plane argument leave no gap.
-The \href{https://github.com/nazeeh111/open-physics/tree/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/checks/cover}{archived computation}
-is part of the proof. The Lean formalization is partial.
+A rectangle limits only the two unconditional means $x,z$. Inside it
+the verifier interpolates rational parameters, bounds series tails and
+checks matrix positivity with outward rounding. Each cut keeps both
+children and their shared edge. A separate check proves that the union
+and the supporting plane cover every point. No state is rounded to a grid.
+
+The \href{https://github.com/nazeeh111/open-physics/tree/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/checks/cover}{archived computation}
+is part of the proof. Lean verifies the 77 fixed comparisons.
+The \href{https://github.com/nazeeh111/open-physics/blob/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/lean/PhysicalReplay.md}{unrestricted Lean theorem}
+still assumes that a specific finite calculation succeeds.
 
 \topic{What happens at zero}
 If $\rho_A$ is pure, positivity forces the joint support into its
@@ -309,8 +575,8 @@ Otherwise $\rho_A$ is positive definite. For $0<\varepsilon<1$, use
                 \varepsilon\,\rho_A\otimes\id_3/3 .
 \]
 This matrix is positive definite and preserves $x,z$. Entropies converge
-as $\varepsilon\downarrow0$. In a binary column of masses $p_+,p_-$ the
-contribution to the conditional second moment is
+as $\varepsilon\downarrow0$. Take a column with masses $p_+,p_-$ and $p_++p_->0$.
+Its contribution to the conditional second moment satisfies
 \[
  0\le\frac{(p_+-p_-)^2}{p_++p_-}\le p_++p_- .
 \]
@@ -330,8 +596,8 @@ Alice's two $Q$ projections,
  \rho=\tfrac12(\id_2\otimes\tau+Z\otimes\tau E),\quad
  E=E^*,\qquad -\id_3\le E\le\id_3,\qquad E\tau=\tau E ,
 \]
-where $E$ is diagonal in Bob's $Q$ basis. An outcome with eigenvalue
-$e$ gives Alice the probabilities $(1+e)/2$ and $(1-e)/2$. Diagonalizing
+where $E$ is diagonal in Bob's $Q$ basis. An outcome of positive probability
+with eigenvalue $e$ gives Alice the probabilities $(1+e)/2$ and $(1-e)/2$. Diagonalizing
 $\tau$ within each eigenspace of $E$ leaves those probabilities unchanged.
 Thus reading the eigenspace already recovers the full mutual information.
 The other measurement on Alice's side gives a fair bit independent of Bob.
@@ -348,8 +614,8 @@ The mean determines a binary law. Thus $I_Q=I_R=0$. Then $\phys=0$, forcing a pr
 equality can occur only on an axis.
 
 \topic{Earlier results}
-Theorem VI.1 of~\cite{zq} allows arbitrary finite measurements by Bob
-when one qubit readout is fair. Corollary VII.6 treats one equal mixture
+When one qubit readout is fair, Theorem VI.1 of~\cite{zq}
+allows arbitrary finite measurements by Bob. Corollary VII.6 treats one equal mixture
 of two specified product rays with orthogonal records. The proof in~\cite{mxym} allows arbitrary mixed states conditional on a classical
 record on either side. All three results impose conditions on the state.
 

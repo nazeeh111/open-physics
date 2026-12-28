@@ -20,6 +20,12 @@
 
 [Measurement support and stabilizer nullity of seven-qubit codewords](sparse/sparse.pdf) · [LaTeX](sparse/sparse.tex) · [Source and verification programs](sparse/arxiv/sparse.tar.gz) · [Plain-language guide](sparse/README.md)
 
+[Five Pauli checks on one word of a seven-qubit code](nullity/nullity.pdf) · [LaTeX](nullity/nullity.tex) · [Source and verification programs](nullity/arxiv/nullity.tar.gz) · [Plain-language guide](nullity/README.md) · [Illustrated overview for offline reading](nullity/illustrated.html)
+
+## A quick way into the results
+
+Start with the [illustrated reading guide](nullity/README.md#a-short-route-through-the-paper) for a restriction that applies to **each** encoded state. The question is whether three states can meet all 210 error tests at once. [Page 2](nullity/nullity.pdf#page=2) shows those tests as a single three-by-three matrix. [Page 24](nullity/nullity.pdf#page=24) explains the remaining gap.
+
 ## The problem
 
 [QIQCOP op_4765bc6f2ac91d46](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) is [P14](../../RESEARCH_PLAN.md#p14) here. It asks whether an arbitrary error on one unknown qubit can be corrected without assistance on a three-dimensional subspace. The target over the complex numbers is
@@ -59,9 +65,15 @@ The [proof](separation/separation.pdf) does not impose a common support or a sta
 
 A measurement of seven qubits returns a seven-bit string. There are 128 strings. Even if the input and all seven measurement bases are chosen to make as many probabilities as possible vanish, **at least 11 strings** must remain possible. In a pure code, **at least 19** must remain possible. Purity means that every pair of qubits is completely mixed on every input.
 
-For example, three independent parity equations on the measured bits would leave only 16 possibilities. That rules out even one such state in a pure code. The [proof](sparse/sparse.pdf) also excludes a single state fixed by five independent Pauli checks, even when the checks use different axes. The two other logical directions can have arbitrary complex coefficients.
+For example, three independent parity equations on the measured bits would leave only 16 possibilities. That rules out even one such state in a pure code. The [proof](sparse/sparse.pdf) also treats checks that use different axes at the same site.
 
 See the [general support bound](support/support.pdf), the [guide to the stronger pure-code results](sparse/README.md) and the [two verification programs](sparse/checks/README.md).
+
+## How many checks can have certain answers on one input?
+
+**At most four independent Pauli checks.** Five would restrict a state to four dimensions. The [new paper](nullity/nullity.pdf) rules out even one encoded state in any such space. The other two logical directions may range over the full space of 128 dimensions. The result applies to arbitrary complex codes and to all choices of local axes, even when some of the 210 error averages are nonzero.
+
+This also limits measurements in an entangled basis. Measure seven commuting, independent Pauli checks. At least four strings of answers must remain possible on every input. If there are exactly four, their bitwise exclusive-or must be nonzero. See the [guide](nullity/README.md) for why this leaves the existence question open.
 
 ## Which products of one-qubit gates could preserve the code?
 
@@ -90,7 +102,7 @@ Here $\delta$ is the probability of missing the specified outcome and $\varepsil
 | Question | Conclusion |
 | --- | --- |
 | Can the 66 error images be dependent? | No. For the identity and all single-qubit Paulis the error Gram matrix is strictly greater than $10^{-4}I_{22}$. The image vectors are independent even for any other distinct Pauli family whose pairwise products have weight at most two. |
-| Could a single codeword come from a stabilizer construction? | No nonzero codeword can lie in a stabilizer subspace of dimension two. In a [pure code](sparse/README.md) the same holds for dimension four. Both bounds allow any distance for the stabilizer space and arbitrary local basis changes. |
+| Could a single codeword come from a stabilizer construction? | No nonzero codeword can lie in a [stabilizer subspace of dimension four or less](nullity/README.md), even after arbitrary local basis changes. The stabilizer subspace can have any distance. |
 | How many sites are needed for recovery? | Any five suffice. No four suffice. With four sites retained, entanglement fidelity is below $0.934$, or below $0.850467$ under purity. With three retained, the bounds are $0.498$ and $0.455$. Every two-site marginal of every codeword has least eigenvalue greater than $0.013$. |
 | Could three qubits recover a qubit within the qutrit? | Every decoder on a triple has entanglement fidelity below $0.928$ on each logical two-plane. On the complementary four sites some Pauli distinguishes two orthogonal inputs in that plane by a difference in means above $0.114$. |
 | Can measurements on five sites identify the state? | Yes, given the encoder and repeated preparations. Any two of the weights three, four and five suffice on every five-site set. For a unit traceless logical variation the squared response exceeds $1/100$. |
@@ -137,12 +149,14 @@ python3 -IB sparse/audit/extra.py
 python3 -IB sparse/checks/equator.py
 python3 -IB sparse/audit/exterior.py
 python3 -IB sparse/checks/damage.py
+python3 -IB nullity/checks/run.py
+python3 -IB nullity/audit/verify.py
 python3 -I -B checks/paper.py --replay
 ```
 
 The last command rebuilds the main paper and also needs pdfLaTeX. It unpacks the source bundle in a temporary directory, checks every member, compiles the paper and runs the proofs from the extracted files. See the [verification instructions](checks/README.md) for individual checks and the [Lean instructions](lean/README.md) for formal coverage.
 
-Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction), [spectra and symmetries](axes/README.md#reproduction), [transversal groups](orders/README.md#reproduction), [individual codewords](support/README.md#reproduction), [classical distance](separation/README.md#reproduction), [product probabilities](probability/README.md#reproduction) and [measurement support and stabilizer nullity](sparse/README.md#reproduction).
+Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction), [spectra and symmetries](axes/README.md#reproduction), [transversal groups](orders/README.md#reproduction), [individual codewords](support/README.md#reproduction), [classical distance](separation/README.md#reproduction), [product probabilities](probability/README.md#reproduction), [pure-code support and nullity](sparse/README.md#reproduction) and [five checks on one word](nullity/README.md#reproduction).
 
 [One missing single-site test](checks/one.txt) and [one missing pair test](checks/two.txt) are explicit $128\times 3$ sign tables. Divide by $\sqrt{128}$. They are negative controls for the full problem. The required failures are `IIIIIIX` and `IXXIIII` respectively. The leftmost letter acts on bit zero of a row number. The [direct checker](checks/candidate.py) also accepts a new matrix in the documented Gaussian-integer format.
 

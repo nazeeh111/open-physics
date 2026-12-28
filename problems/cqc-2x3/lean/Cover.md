@@ -13,16 +13,13 @@ be replayed separately. The Lean proof covers the following steps.
 | [Fair and supporting-plane regions](Sector.md) | The sign and the equality classification hold at every rank under the stated conditions on the means. |
 | [Small square and cap](Regions.md) | The sign and classification also hold if the larger absolute qubit mean is at most $1/5$ or at least $1999/2000$. This uses [ten square comparisons](SquareProof.md) and [two endpoint inequalities](CapProof.md). |
 | [Fixed comparisons](FixedComparisons.md) | All 77 qutrit matrix inequalities needed for the rectangle argument hold. Those proofs can be reused wherever a rectangle calls for the same comparison. |
+| [Two adjoining rectangles](PhysicalReplay.md) | The inequality, equality cases and variance bound hold if $x\le 1/100$ and $59/160\le z\le 2/5$, or if $x\le1/25$ and $3/8\le z\le2/5$. This includes $x=0$ and states of every rank. |
 
-**Where the formal proof stops.** The [all-rank theorem](certificates/CQC/AllFixed.lean)
-still takes one hypothesis, `TileConditions`, in addition to the state and
-basis conditions. It asks for bounds at every point of the remaining
-rectangles. The [uniform matrix tests](MatrixChecks.md) and the
-[disk tests](DiskChecks.md) would suffice. For the chosen data both
-types of tests need kernel proofs on every required rectangle.
-The numerical results in [MatrixArchive](MatrixArchive.md) and
-[DiskArchive](DiskArchive.md) are separate evidence. The [ordered Lean table](DirectionTable.md)
-recovers the recorded disk inputs, including all 3,226 directions.
+Here $x\le z$ are the absolute means of the two qubit scores, each with outcomes $+1$ and $-1$.
+
+**What remains in Lean.** The [explicit theorem in bits](certificates/CQC/GlobalRelease.lean) takes one finite hypothesis in addition to the state and basis assumptions. Its name is `Concrete.passed = true`. The [table proof](Table.md) explains how the two numerical tests on every entry imply the estimates throughout the cover. The [matrix replay](MatrixArchive.md) and the [disk replay](DiskArchive.md) passed on all 1,753 entries using independent integer programs. A kernel proof of success on the entire table remains outstanding.
+
+[Read the statements and reproduce the applications](PhysicalReplay.md) · [Local dependencies](certificates/physical-region-axioms.txt) · [Global dependencies](certificates/physical-table-axioms.txt)
 
 ## How the checks fit together
 
@@ -34,7 +31,7 @@ For [one rectangle](ClosedEntry.md), a positive definite approximation preserves
 
 The [uniform matrix checker](MatrixChecks.md) proves that successful finite tests on a subdivision imply both matrix inequalities throughout a rectangle. The numerical tests remain hypotheses until the associated proof terms have been checked.
 
-The [first U01 rectangle](VerifiedU01.md) now has a complete trial proof, including both matrix inequalities and both disk directions. Its all-rank theorem takes the fixed comparison catalogue as an argument. The [catalogue proof](certificates/CQC/RectProved.lean) supplies this argument. The accompanying independent tests include entangled states of ranks four and six.
+Lean verifies both matrix inequalities and both disk directions on [two adjoining U01 rectangles](VerifiedU01.md). The [all-rank application](certificates/CQC/RegionalRelease.lean) supplies the fixed comparisons and also covers the closed edge at zero by [a limit inside the rectangle](CQC/ClosedAxis.lean). The independent examples include entangled states of ranks four and six.
 
 The [combined replay](Archive.md) verifies that the 5,421 visits require exactly the predicates indexed by 1,753 records. It gives the all-rank inequality from a passing plan for those records and the fixed comparisons. Here the plan and its acceptance are inputs. The [source](certificates/CQC/IndexedCheck.lean) states the implication with the two explicit squared overlaps.
 

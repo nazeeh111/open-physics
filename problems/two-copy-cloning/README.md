@@ -1,6 +1,6 @@
 # Two copies of the quantum cloning game
 
-**Status on 27 December 2026. Partial progress.** The exact unrestricted value remains open. Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The present bounds are
+**Status on 28 December 2026. Partial progress.** The exact unrestricted value remains open. Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The present bounds are
 
 ```math
 \frac{\tau}{16}\le\omega_2\le\omega_{\rm c}\le U<0.57488973659604.
@@ -8,13 +8,18 @@
 
 The achievable score is $0.57481515620563046788\ldots$. [Liuning Peng](https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf) credits skippyssk with the three-cycle construction. [Xiang](https://doi.org/10.5281/zenodo.25004547) and [Patel](https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21) obtained the cubic score. The [upper bound](paper/increments.pdf) permits arbitrary finite local dimensions, coupled responses to the whole question and every referee marginal. It also holds for the commuting-operator value $\omega_{\rm c}$. The [rational endpoint](checks/interval-increments.json) is $U=0.57488973659603672718\ldots$. Its distance from $\tau/16$ is less than $0.0000745804$. We have no proof that either upper comparison is sharp. The [integer calculations](certificate/increments/README.md) combine the earlier table with 642 new signed coefficients. See [prior results and credit](PRIOR.md).
 
-**What does the new result cover?** In the original game, the players may use different, incompatible measurements on different questions. Suppose instead that each player's four tested computational bits can be read together. This means that their four projections commute on that player. The responses can still act jointly on both qubits.
+**When is the best score known?** Take the part of the shared state that passes question 01. Apply the responses for 10 to that part. Do the tested outputs agree with the referee about whether the two bits are equal or different? Repeat with 01 and 10 exchanged. This mathematical check on a strategy adds no round to the game.
 
-| Allowed strategies | What is proved |
+If both parity predictions are perfect, the maximum score is exactly $\tau/16$. The proof allows incompatible measurements on the same player. A separate result applies when each player's four original computational bit projections commute.
+
+| Hypothesis | Conclusion |
 | --- | --- |
 | All finite strategies | $\tau/16\le\omega_2<0.57488973659604$ |
-| The four original bits commute on each player | $\tau/16\le\omega_{\rm bit}\le0.57482785455$ |
-| The same commutations and the angle condition below | The maximum is exactly $\tau/16$ |
+| Perfect parity predictions in both directions | The maximum is $\tau/16$ |
+| The four original bits commute on each player | $\tau/16\le\omega_{\rm bit}\le0.57482785434$ |
+| The same commutations and the angle condition below | The maximum is $\tau/16$ |
+
+Under the commutation hypothesis, any gates beating the cubic score would have a maximizing state with a **positive parity error below 0.91%**, conditional on passing a uniformly sampled mixed question. The [proof](paper/parity.pdf#page=8) uses separate bounds for the two types of questions.
 
 For 01 and 10, choose one player each time. On that player compare the endpoint bit on the other wire before and after the mixed response's bit flip. The angle condition allows squared principal cosines at most $9/16$ or exactly $1$ for the two chosen pairs. The other two pairs are unrestricted. The [paper](paper/readouts.pdf#page=2) gives the definition and a rotation example. The commutations here concern bits on the **same** player. They are different from the commutation **between** players in the definition of $\omega_{\rm c}$.
 
@@ -25,6 +30,8 @@ For 01 and 10, choose one player each time. On that player compare the endpoint 
 The [spectral approximation](paper/levels.pdf#page=6) gives $p_k\le\omega_2\le p_k+2/(k+2)$. It restricts the positive Schmidt coefficients of the two free mixed branches to $k$ prescribed magnitudes up to one common factor. The ranks remain unbounded. This convergence concerns separate players. The [Pauli word bounds](paper/bellwords.pdf) converge to the commuting value, which could be larger.
 
 ## Papers and results
+
+- **[Parity agreement in two-copy quantum cloning](paper/parity.pdf)** proves the sharp value with perfect parity predictions. The example in Section 5 attains the bound at zero error even though neither player has a common binary readout in any fixed bases. [LaTeX](paper/parity.tex) · [Source archive](paper/arxiv/parity.tar.gz) · [Exact checks](checks/parity.py) · [Complex examples](checks/parity_numeric.py) · [Lean coverage](lean/README.md#parity-agreement)
 
 - **[Two-copy quantum cloning with commuting computational readouts](paper/readouts.pdf)** bounds the possible gain above the cubic score by $0.000012699$ if the four original bits commute on each side. The key step applies two sets of projections in a fixed order so the bit flip can change the other readouts. The angle theorem covers the two value results in the earlier bit-flip paper. The stability conclusions there still require their original hypotheses. [LaTeX](paper/readouts.tex) · [Source archive](paper/arxiv/readouts.tar.gz) · [Exact tables](checks/readouts.py) · [Winning strategy](checks/readouts_game.py) · [Lean coverage](lean/README.md#ordered-measurements)
 
@@ -229,7 +236,7 @@ Use `--json` for one record on standard output. Progress goes to standard error.
 
 ## Reproduction
 
-Run in this directory with Python 3.10 or later. The Clifford and two direct expansion checks, as well as the optional finite-rotation replay, use Clang++ with C++17 support. The diagonal check requires a C++17 compiler with signed 128-bit integers. The private-record, endpoint recheck and complex quaternion examples use NumPy. The independent length-three check uses Node.js with BigInt support. The remaining commands use the standard library.
+Run in this directory with Python 3.10 or later. The Clifford and two direct expansion checks, as well as the optional finite-rotation replay, use Clang++ with C++17 support. The diagonal check requires a C++17 compiler with signed 128-bit integers. The private-record, endpoint recheck, complex quaternion and numerical parity examples use NumPy. The independent length-three check uses Node.js with BigInt support. The remaining commands use the standard library.
 
 ```sh
 python3 -IB checks/strategies.py
@@ -259,6 +266,8 @@ python3 -IB checks/address.py
 python3 -IB checks/supports.py
 python3 -IB checks/supports_cross.py
 python3 -IB checks/test_supports.py
+python3 -IB checks/parity.py
+python3 -IB checks/parity_numeric.py
 python3 -IB checks/readouts.py
 python3 -IB checks/readouts_game.py
 python3 -IB checks/readouts_lean.py
@@ -361,6 +370,8 @@ The [two-dimensional example](checks/isolated.py) rules out [one allocation to a
 The [price check](checks/pinching.py) verifies the rational brackets and correction thresholds. An [independent calculation](checks/pinching_cross.py) recovers the table and tests the explicit matrices. The thresholds describe a sufficient matrix comparison. They give no increase in the known achievable cloning score.
 
 The [spectral checks](checks/spectral.py) use rational arithmetic to test the rotations, the invariant planes and discrete cosine orthogonality. A separate [four-column example](checks/purifications.py) shows why optimizing a purification separately for each overlap can give too high a value. See [the derivation](ROUTES.md#changing-one-purification).
+
+The [parity checker](checks/parity.py) computes the largest cost over 32 mismatched label pairs, verifies the score and error bounds with rational arithmetic, and applies all four Bell projections to the 1,024 coordinates of the two-flag strategy in the cubic field. The [numerical check](checks/parity_numeric.py) tests the splitting and interference estimates on 40 complex examples, using both possible choices of player.
 
 The [readout checker](checks/readouts.py) reads the coefficients directly from the [LaTeX source](paper/readouts.tex). It checks the 112 positive leading minors and two cost maxima, then uses exact cubic arithmetic to verify the angle theorem. For each choice of players, all 43 Bernstein coefficients are nonnegative and the right endpoint is strict. The [strategy test](checks/readouts_game.py) checks all 256 coordinates on all four questions. The [sign comparison](checks/readouts_lean.py) regenerates the 440 distinct positive triples checked by Lean. The [limit test](checks/readouts_limit.py) shows why the coefficients need to change to cover a wider angle interval. These four scripts use Python 3.10 or later with the standard library.
 

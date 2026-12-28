@@ -34,6 +34,16 @@ cmp certificates/CQC/MatrixU01At0001.lean "$tmp/check-U01/CQC/MatrixU01At0001.le
 cmp certificates/matrix-u01-axioms.txt "$tmp/check-U01/reports.txt"
 ~~~
 
+**rU01_0011.** The [proof](certificates/CQC/MatrixU01At0011.lean) checks both matrices, of orders 5 and 8, with all nine Bernstein controls for each. The rectangle is $[0,1/25] \times [3/8,2/5]$. The conclusion applies at every admissible point with $0<x\le z$ and $x^2+z^2<1$. The [report](certificates/matrix-u01-0011-axioms.txt) covers the exact decision and its transfer to the real matrices.
+
+~~~sh
+python3 -IB certificates/matrix_guides.py "$tmp/orders-U01-0011" --group U01 --limit 11
+lake env python3 -IB certificates/matrix_replay.py "$tmp/check-U01-0011" \
+    --guides "$tmp/orders-U01-0011" --group U01 --index 11 --terms 4 8 8 8
+cmp certificates/CQC/MatrixU01At0011.lean "$tmp/check-U01-0011/CQC/MatrixU01At0011.lean"
+cmp certificates/matrix-u01-0011-axioms.txt "$tmp/check-U01-0011/reports.txt"
+~~~
+
 ## What a rejected control means
 
 The [two-dimensional examples](MatrixExamples.lean) use the matrix decision with two pivots. The test checks every coordinate. It rejects a missing pivot, a singular diagonal matrix and the indefinite matrix with diagonal entries one and off-diagonal entries two.

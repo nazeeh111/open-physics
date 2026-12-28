@@ -73,7 +73,20 @@ The rational inputs and certificates are authoritative. Text summaries can be ro
 | Signed products | `run.py INPUT PROOF --method squares` or `--method appendix` and `check.py INPUT PROOF`. The latter requires even input and reports its own depth. |
 | Gate sequences and shot budgets | `walk.py` and `walk_check.py` for one supported response, or `plan.py` and `plan_check.py` for a full menu |
 
-Exact input coefficients are converted to integer square-free layers. Disk centers start from numerical roots followed by fixed-point Newton steps. Integer residuals and disjoint disks certify each layer. Repeated roots remain separate indexed objects. The factors are given exactly by those objects plus the positive leading scale, with conjugation and redistribution of scalars immaterial to norms. A tuple of indices refers to the disk order, with each pair represented in the upper half-plane and each real root used at half multiplicity.
+Exact input coefficients are converted to integer square-free layers. Linear and quadratic layers use rational arithmetic and integer square roots for the centers. Higher degrees use numerical starts followed by fixed-point Newton steps. For an odd-multiplicity layer with apparently real roots, the solver can also retry neighboring pairs using a local quadratic expansion with rational coefficients. This retry is a proposal and can fail on closely spaced clusters. Increase the root precision for unresolved disks or try another representation. Integer residuals and disjoint disks certify each layer. Repeated roots remain separate indexed objects. The factors are given exactly by those objects plus the positive leading scale, with conjugation and redistribution of scalars immaterial to norms. A tuple of indices refers to the disk order, with each pair represented in the upper half-plane and each real root used at half multiplicity.
+
+For example, the polynomial $(1-x)^2+10^{-16}$ stays positive. Its constant coefficient rounds to one in ordinary double precision. Preserve it as a string.
+
+~~~sh
+out=$(mktemp -d)
+printf '%s\n' '{"k":2,"q":1,"coefficients":["1.0000000000000001",-2,1]}' > "$out/near.json"
+python3 -BO run.py "$out/near.json" "$out/proof.json" --exhaustive
+python3 -BSO check.py "$out/near.json" "$out/proof.json"
+python3 -BO plan.py "$out/near.json" "$out/menu.json"
+python3 -BSO plan_check.py "$out/near.json" "$out/menu.json"
+~~~
+
+The normalized squared cost is one. Under the default assumptions on this unnormalized input, the sufficient budget for the exact candidate is 47,218 shots. The all-outcome candidate uses 188,871. Both are certified upper budgets for these specific plans.
 
 For the determinant method use `improve.py`. A raw Vandermonde product can be identically zero over all neighbors of a poor partition. The program assigns distinct rational proxies with error at most $3/(1024q^3)$ for the true roots or skips that proposal if the isolating radii are too large. It stops once no exchange improves the determinant product by more than two. It then evaluates the original algebraic objects. The [exchange proof](https://github.com/nazeeh111/open-physics/blob/main/problems/parallel-qsp/tradeoffs/paper/inflation.tex) bounds the distortion at saturation. The test `regress.py --large` starts from six copies of each endpoint in separate bins and checks recovery of a cost-one split.
 

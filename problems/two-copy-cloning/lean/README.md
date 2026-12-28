@@ -8,7 +8,29 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 826 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 867 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+## Retaining thirteen projected squares
+
+[Retained.lean](Cloning/Retained.lean) has 17 results for the
+[projected square bound](../paper/retained.pdf). The exact
+[integer output](../checks/interval-retained.json) contains both
+trial levels and both groups of seven coefficients. All entries are
+converted to the common denominator used by `denominator`.
+
+* `projectedSum` and `keep` justify replacing a sum of squared norms
+  by its cross terms minus the square of the change.
+* `atValue` and `interpolate` handle signed trial equations at the
+  unknown value. `signed` bounds an arbitrary finite list of moments.
+* `twoMasses` and `four` reduce the comparison to two endpoint masses
+  at two trial levels. `numbers` proves all four strict comparisons
+  by rational arithmetic.
+* `assembled` gives the strict upper estimate $0.57488966817958473$
+  under the earlier comparison, the mass and moment bounds and the
+  two signed expansions. The channel reduction and the coefficient
+  computations for this estimate remain outside this implication.
+  The two [integer verifiers](../certificate/retained/README.md)
+  check the new expansion separately.
 
 ## Formal interval for arbitrary finite channels
 
@@ -291,3 +313,9 @@ The use of actual players, the limiting argument, and the proof that the integer
 [Readouts.lean](Cloning/Readouts.lean) proves the matrix step in [Section 3](../paper/readouts.pdf#page=5) in a real inner product space. A complex space can be treated using the real part of its inner product. `lift` passes from positive scalar forms to vector Gram forms. `ordered` sums over the second measurement and keeps only the diagonal blocks of the fixed matrix. It assumes no commutation between the two measurements. `freeSum` handles a constant block, and `interval` checks the implication from Bernstein coefficients. `allBound` and `shortGap` give the numerical implications under the stated cost comparison.
 
 The [generator](../checks/readouts_lean.py) records the nonzero signs from the exact computation for the two designations. Of 1,038 sign queries, 77 return zero. Normalizing the rest gives 440 distinct positive triples. Lean proves positivity for each at the cubic root. Generation of the triples, the matrix tests, the cancellations for physical insertions and the deduction for the full strategy are outside this module. The [exact verifier](../checks/readouts.py) and [Bell contractions](../checks/readouts_game.py) check the finite arithmetic and the example.
+
+## Parity agreement
+
+[Parity.lean](Cloning/Parity.lean) adds 24 theorems for the [parity paper](../paper/parity.pdf). The geometry lemmas show how the symmetrized product of the two bit reflections commutes with them, contracts norm and compresses on an eigenspace. The next lemmas treat an orthogonal split and the scalar choice of sign. The final group combines interference estimates, proves the numerical coefficient in the score bound and checks the conversion from the assumed costs to the score and parity error bounds.
+
+The choice of physical projections, the simultaneous spectral decomposition, the full row and address identities, and the passage from channels to the hypotheses remain paper proofs. The [exact checker](../checks/parity.py) verifies the finite costs and the construction. The [complex examples](../checks/parity_numeric.py) exercise the two choices of splitting player.

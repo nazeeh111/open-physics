@@ -46,6 +46,12 @@ The [spectral and symmetry paper](axes/axes.pdf) uses the earlier manuscript's [
 
 The [transversal group paper](orders/orders.pdf) uses the earlier [physical order bound](paper/gates.tex), [common-phase classification](paper/symmetry.tex), [support bound](paper/readout.tex) and [pure-code exclusion](axes/axes.pdf). The new argument excludes projective orders three and four when a product preserves the code as a set. Order six is excluded by squaring. The general theorem of [Eastin and Knill](https://arxiv.org/abs/0811.4262) precludes universality under its hypotheses. The order restriction here is specific to the seven-qubit qutrit.
 
+## Five checks on one word with arbitrary error averages
+
+[Five Pauli checks on one word of a seven-qubit code](nullity/nullity.pdf) extends the [pure-code theorem](sparse/sparse.pdf) to arbitrary low-weight means. A perfect matching argument chooses an auxiliary stabilizer extension. It leaves both companion columns arbitrary. The [checks](nullity/checks/README.md) include a second integer implementation for the elimination certificates.
+
+The result concerns one encoded vector. Work by Qian and by Zhang and Cui on checks shared by the whole code is cited above. The proof uses the [earlier paper](paper/qutrit.pdf) for the weight bounds, positive pair reductions, exclusion of a sixth check, common-check restrictions and the logical parity result. These reductions leave open a code all of whose words have fewer than five checks in every local basis.
+
 ## Stabilizer checks on one state
 
 [Beverland, Campbell, Howard and Kliuchnikov](https://arxiv.org/abs/1904.01124) introduced stabilizer nullity as a resource measure. [Van den Nest, Dehaene and De Moor](https://arxiv.org/abs/quant-ph/0308151) describe local Clifford operations on graph states. [Hsu and Kuo](https://arxiv.org/abs/2608.25414) study magic witnesses for superpositions in codeword-stabilized codes.

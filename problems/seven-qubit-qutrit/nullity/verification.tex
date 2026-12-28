@@ -1,0 +1,143 @@
+\section{Finite verification and conclusion}\label{sec:verify}
+\subsection{Coverage}
+Table~\ref{tab:coverage} follows the reduction from graphs
+to groups. We verify a map from every initial possibility to
+a representative and reconstruct all 210 nonidentity actions
+and the identity there. Several representatives may be equivalent.
+
+\begin{table}[htbp]
+\centering
+\caption{What is counted at each stage of the reduction.}
+\label{tab:coverage}
+\small
+\begin{tabular}{@{}rl l@{}}
+\toprule
+Count & Objects & How obtained\\
+\midrule
+$2\,097\,152$ & Labelled graphs & All 21 edge bits\\
+$505\,560$ & Retained graphs & Two extension conditions\\
+$3$ & Graph types & Local complementation and relabelling\\
+$8\,001$ & Planes & $2\,667$ per graph type\\
+$198$ & Check spaces & Verified changes of generators\\
+$65$ & Surviving spaces & Rank and sign tests\\
+$770$ & Mean patterns & Including the reference type\\
+$129$ & Groups & Same space and reference type\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\casefigure
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The pure case is the earlier theorem of~\cite{sparse}.
+In any remaining counterexample Proposition~\ref{prop:roots}
+and the verified changes of check generators put the designated
+word in one of the tested spaces. Sections~\ref{sec:fibres}
+and~\ref{sec:support} give the 129 groups.
+As Figure~\ref{fig:cases} shows, the equations and support
+tests of Section~\ref{sec:minors} exclude 66 groups directly.
+Among the other 63, twelve have no possible set of required
+planes. The 51 remaining groups give 97 branches. Each is
+excluded by a necessary condition on the reference and its
+companions. This is a contradiction.
+\end{proof}
+
+\subsection{How to reproduce the exact checks}
+The ancillary directory of the source archive contains
+\texttt{checks} and \texttt{audit}. Run the following from their
+parent with Python 3.11 or later and a C++17 compiler supporting
+signed 128-bit integers.
+\begin{verbatim}
+python3 -IB checks/run.py
+python3 -IB audit/verify.py
+\end{verbatim}
+The first command builds temporary executables. The inputs
+\texttt{spaces.txt} and \texttt{plan.txt} propose representatives
+and select a method for each group. All maps and group labels
+are checked before use. A plan entry cannot declare success.
+
+For the minor equations, \texttt{cells.py} constructs the
+rational bases and \texttt{engine.cpp} generates the equations.
+All three linear methods use homogeneous equations with integer
+coefficients, after clearing denominators. To prove a linear form
+zero, the solver reduces it using previous rows. A pivot operation
+on coefficient vectors $a,b$ with $b_j\ne0$ replaces $a$ by
+a nonzero rational multiple of $b_j a-a_j b$. It may also
+apply the null-direction rule of Section~\ref{sec:minors}.
+An oversized row may be dropped. A skipped or incomplete test
+never proves vanishing.
+
+The separate checker \texttt{proof.cpp} is given the original
+system, the target forms and a list of discrete choices.
+These record source and pivot indices, counts of back
+substitutions and proposed null directions. The checker builds
+its own basis. It uses a directly indexed accumulator and full
+integer pivots, while the solver merges
+sorted rows with reduced multipliers. It verifies each proposed
+zero quadratic form before allowing its polarized rows.
+It reduces every target claimed zero to the empty row.
+Stored coefficients have magnitude at most $2^{55}$.
+The difference of two products has magnitude at most $2^{111}$
+before content reduction and fits in a signed 128-bit integer. Both compilations use overflow trapping.
+The proof streams are generated and checked in memory.
+
+There are 155 integer systems including repeated tests after
+deletions. The largest has 3444 variables. In the recorded run
+8941 of 37633 targets were proved zero. Only the proved zeros
+are used. In particular the verification does not require a
+numerical rank tolerance or a full rank claim about a large
+matrix.
+
+The second command expands the polynomial identities in
+Section~\ref{sec:linear} and the diagonal tests by comparing
+formal monomials. It computes the product and untouched-site
+operator coefficients from small matrices over the Gaussian
+integers. For the 103 marked-minor systems it enumerates
+physical Paulis, reads the rational bases and reconstructs the
+equations in Python. It compares 178992 normalized equation rows
+and 10970 target forms with the first generation. This audit
+shares the support and basis selection with the first program.
+Its purpose is to check the translations into linear equations.
+The four sector contradictions are mathematical arguments
+whose listed finite inputs are checked separately.
+
+\subsection{The unresolved case}
+A solution must avoid every space in Theorem~\ref{thm:main}.
+One might hope that three independent columns alone force an
+intersection with one such space. In fact, before imposing
+error correction, almost every triple avoids \emph{all} of them.
+
+Here is a parameter count with the quantifiers made explicit.
+Take three arbitrary complex columns in $\C^{128}$. If a nonzero
+combination belongs to a locally rotated $\cK$, reorder and
+rescale the combination to write
+\[
+   x=(U_1\otimes\cdots\otimes U_7)w-\lambda y-\mu z,
+        \qquad w\in\cK .
+\]
+Even allowing arbitrary complex two-by-two matrices $U_i$, the
+triple $(x,y,z)$ on the right is parametrized by at most
+\[
+  \underbrace{512}_{y,z}+\underbrace{56}_{U_1,\ldots,U_7}
+       +\underbrace{8}_{w}+\underbrace{4}_{\lambda,\mu}
+       =580
+\]
+real numbers. The ambient space has $768$ real dimensions.
+On each bounded parameter box the polynomial map is Lipschitz.
+Dividing each side into $n$ parts covers the image by
+$O(n^{580})$ sets of diameter $O(1/n)$, of total outer volume
+$O(n^{-188})$. Countably many boxes, finitely many choices of
+$\cK$ and the three choices of column still give volume zero.
+Orthonormalizing a full-rank triple leaves its span unchanged.
+
+This argument says nothing about the distribution of triples
+satisfying~\eqref{eq:kl}. Whether those equations admit three
+orthonormal columns remains open.
+
+\section*{Acknowledgments}
+We thank the maintainers of the problem lists~\cite{zoo,commons}.
+The work of Qian~\cite{qian} and Zhang and Cui~\cite{zc} concerns
+checks shared by the code. The earlier results used for
+individual words are identified in Section~\ref{sec:start}.
+OpenAI Codex assisted with the mathematics, search, verification
+software, Lean formalization of selected arguments and manuscript.
