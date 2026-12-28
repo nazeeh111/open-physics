@@ -24,9 +24,12 @@ Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The commuting value i
 
 If both parity predictions are perfect, the maximum score is exactly $\tau/16$. The proof allows incompatible measurements on the same player. A separate result applies when each player's four original computational bit projections commute.
 
+A different check also gives the exact score. Take the part that passes 01 and recheck its two Bell pairs with Alice's response for 00 and Bob's for 11. Repeat on the part that passes 10. If **Alice never passes alone** in either recheck, the maximum is $\tau/16$. The same holds with the players exchanged. [Figure 1](paper/oneway.pdf) shows the four possible outcomes.
+
 | Hypothesis | Conclusion |
 | --- | --- |
 | All finite strategies | $\tau/16\le\omega_2<0.57488966429732551$ |
+| Alice never passes alone in the two Bell rechecks | The maximum is $\tau/16$ |
 | Perfect parity predictions in both directions | The maximum is $\tau/16$ |
 | The four original bits commute on each player | $\tau/16\le\omega_{\rm bit}\le0.57482785434$ |
 | The same commutations and the angle condition below | The maximum is $\tau/16$ |
@@ -44,6 +47,8 @@ The [spectral approximation](paper/levels.pdf#page=6) gives $p_k\le\omega_2\le p
 ## Papers and results
 
 - **[A tighter upper bound for two-copy quantum cloning](paper/retained.pdf)** recovers part of thirteen sums of squares discarded in an earlier comparison. Keeping the coefficient signs until the last step gives a strict bound for every finite strategy and for the commuting model. [LaTeX](paper/retained.tex) · [Source archive](paper/arxiv/retained.tar.gz) · [Reproduction](certificate/short/README.md) · [Interval](checks/interval-short.json) · [Lean scope](lean/README.md#combining-signed-words-of-length-at-most-four)
+
+- **[One-sided Bell rechecks in two-copy quantum cloning](paper/oneway.pdf)** proves the cubic maximum under a one-way implication between the two recheck outcomes. The estimate for small errors is independent of dimension. [LaTeX](paper/oneway.tex) · [Source archive](paper/arxiv/oneway.tar.gz) · [Exact checks](checks/oneway.py) · [Matrix examples](checks/oneway_numeric.py) · [Lean scope](lean/README.md#one-sided-bell-rechecks)
 
 - **[Parity agreement in two-copy quantum cloning](paper/parity.pdf)** proves the sharp value with perfect parity predictions. The example in Section 5 attains the bound at zero error even though neither player has a common binary readout in any fixed bases. [LaTeX](paper/parity.tex) · [Source archive](paper/arxiv/parity.tar.gz) · [Exact checks](checks/parity.py) · [Complex examples](checks/parity_numeric.py) · [Lean coverage](lean/README.md#parity-agreement)
 
@@ -128,7 +133,16 @@ The missing step is to match the upper bound and an achievable score for arbitra
 
 Take a unit input and its four projected vectors, retaining the private systems and pulling each successful vector back to input coordinates. For $01$ and $10$ recheck these vectors with a different pair of tests. On a bit going to Alice use the corresponding output of her $00$ decoder. For Bob use his $11$ decoder. Let $m$ be the squared norm with exactly one failure in these rechecks, summed over both mixed questions and divided by the sum of squared norms of all four projected vectors. We assume positive total mass here.
 
-[Theorem 1.1](paper/failures.pdf#page=2) bounds the original score by $\tau/16+7m/4$. It improves the earlier term $35m/16+m^{3/4}/2$ of [Liuning Peng](https://gist.github.com/Magicalliuning/5a684f7734c7ba735bf648c7bcc5634c/2c41654d395b51a5da307f1cd5a14ad113cee49f). The positive coefficient leaves a possible gain at $m>0$.
+[Theorem 1.1](paper/failures.pdf#page=2) bounds the original score by $\tau/16+7m/4$. It improves the earlier term $35m/16+m^{3/4}/2$ of [Liuning Peng](https://gist.github.com/Magicalliuning/5a684f7734c7ba735bf648c7bcc5634c/2c41654d395b51a5da307f1cd5a14ad113cee49f). The positive coefficient leaves a possible gain at $m>0$. [Peng's later estimate](https://gist.github.com/Magicalliuning/b2160c09edb9c4d16c761066b38007fa/92d88c2d2efa1e4300b1d23dd72140d803907c0e) reduces the coefficient to $1$ for qubits.
+
+Split $m=m_A+m_B$ according to who passes alone. If the strategy gains $\epsilon>0$ over $\tau/16$, then [the one-sided estimate](paper/oneway.pdf) gives
+
+$$
+m_A\ge \left(\frac{\epsilon+m_B/16384}{14}\right)^3,\qquad
+m_B\ge \left(\frac{\epsilon+m_A/16384}{14}\right)^3.
+$$
+
+Both types of error must therefore occur. At the cubic score, if either type is absent then both are absent.
 
 At $m=0$ and the cubic score, take the Schmidt coefficients on the two accepted mixed branches, placing each referee qubit on the side of its selected player. Pool the lists. [Theorem 6.1](paper/failures.pdf#page=9) shows that they split into triples $x,x,2x/(\tau-4)$ with $x>0$. The two equal entries come from simultaneous passes in the rechecks. The third comes from simultaneous failures. The theorem also bounds the change in weighted sums of functions of the logarithms near equality, without a rank assumption.
 
@@ -262,7 +276,7 @@ Use `--json` for one record on standard output. Progress goes to standard error.
 
 ## Reproduction
 
-Run in this directory with Python 3.10 or later. The Clifford and two direct expansion checks, as well as the optional finite-rotation replay, use Clang++ with C++17 support. The diagonal check requires a C++17 compiler with signed 128-bit integers. The private-record, endpoint recheck, complex quaternion and numerical parity examples use NumPy. The independent length-three check uses Node.js with BigInt support. The remaining commands use the standard library.
+Run in this directory with Python 3.10 or later. The Clifford and two direct expansion checks, as well as the optional finite-rotation replay, use Clang++ with C++17 support. The diagonal check requires a C++17 compiler with signed 128-bit integers. The private-record, endpoint recheck, complex quaternion, numerical parity and numerical one-sided recheck examples use NumPy. The independent length-three check uses Node.js with BigInt support. The remaining commands use the standard library.
 
 ```sh
 python3 -IB checks/strategies.py
@@ -271,6 +285,8 @@ python3 -IB checks/channels.py
 python3 -IB checks/faces.py
 python3 -IB checks/permutations.py
 python3 -IB checks/failures.py
+python3 -IB checks/oneway.py
+python3 -IB checks/oneway_numeric.py
 python3 -IB checks/records.py
 python3 -IB checks/retest.py
 python3 -IB checks/trine_game.py
@@ -413,6 +429,8 @@ The [private-record check](checks/records.py) uses complex data to test the two 
 
 The [single-failure check](checks/failures.py) verifies the common input and all four projected vectors in dimensions 2 through 7 over the cubic quotient. It tests the transfer, the three weighted pairings, the swap and the comparison with a gate preserving the first site in dimensions 2 and 3 using fractions. It also tests unequal complex inputs and detects an incorrect conjugation on the second player.
 
+The [one-sided check](checks/oneway.py) verifies both orientations of the recheck on the cubic strategy, examples with just one type of error, and the rational margins. The [numerical test](checks/oneway_numeric.py) checks the matrix estimates with incompatible measurements and compares the arrays with actual responses. The proof uses no numerical approximation.
+
 The [signed matrix check](checks/permutations.py) compares twelve full Bell projections with the sparse rule, including unequal local dimensions. It checks the decoder on two explicit orthogonal maps, the obstruction to block permutations, scalar estimates in Section 6 and every one of the 4,096 cubic eigenvector equations. Giving both players the same gates breaks 480 of these equations.
 
 The [three-question check](checks/faces.py) tests sixteen choices of dimension and weights. It constructs the five Bell pairings, checks the two decoding isometries, applies encoded Bell projections, computes the score with fractions and checks rational brackets on both cubics of the paper. Gaussian integer tests in dimensions 2, 3, 4 and 7 check the phases, joint column isometry and all specified Gram blocks, including dependent lists. A signed example separates the two relaxations. A second example rules out testing a single endpoint direction at a time.
@@ -421,7 +439,7 @@ The [channel test](checks/channels.py) compares every output entry on a mixed st
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles moments bellwords rounding levels increments supportweights readouts parity retained` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles moments bellwords rounding levels increments supportweights readouts parity retained oneway` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 
