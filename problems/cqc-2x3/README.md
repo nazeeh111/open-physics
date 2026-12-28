@@ -8,6 +8,8 @@ I(Q_A:Q_B)+I(R_A:R_B)\le S(\rho_A)+S(\rho_B)-S(\rho_{AB}).
 
 The two terms on the left are classical mutual informations of separate measurement tables. The entropies on the right are von Neumann entropies. All are in bits. The bases have squared cross-overlaps $1/2$ and $1/3$ on the two respective parties. The proof allows arbitrary complex amplitudes and exact zeros.
 
+**The investigation is paused.** The paper gives a computer-assisted proof. The [Lean proof](lean/PhysicalReplay.md) covers several regions unconditionally and reduces the full result to one [finite calculation](lean/Table.md). That calculation has passed outside Lean. Its complete verification in the Lean kernel and external peer review of the paper are pending.
+
 **New to the proof?** The [six-page guide](paper/reader.pdf) starts with a mixed state whose two measurement tables can be checked by hand. It explains how the proof covers every state and what happens at zero eigenvalues. [LaTeX](paper/reader.tex) · [Source and example check](paper/arxiv/reader.tar.gz)
 
 **A test using one measured table.** The [seven-page note](paper/price.pdf) bounds the unknown second table using a dephased reference. It gives certified gaps for entangled families of every rank. [Lean proof of the bound](lean/Transport.md) · [LaTeX](paper/price.tex) · [Source and verifier](paper/arxiv/price.tar.gz)

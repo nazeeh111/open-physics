@@ -102,7 +102,7 @@ The argument uses a local analytic estimate and an integer interval certificate 
 
 ### P2. Complementary correlations for a qubit and qutrit
 
-[Results and scope](problems/cqc-2x3/README.md) · [Full proof](problems/cqc-2x3/paper/cover.pdf) · [Bundled LaTeX and certificates](problems/cqc-2x3/paper/arxiv/cover.tar.gz) · [Replay](problems/cqc-2x3/checks/cover/README.md) · [Lean 4](problems/cqc-2x3/lean/Cover.md)
+[Six-page guide](problems/cqc-2x3/paper/reader.pdf) · [Results and scope](problems/cqc-2x3/README.md) · [Full proof](problems/cqc-2x3/paper/cover.pdf) · [Bundled LaTeX and certificates](problems/cqc-2x3/paper/arxiv/cover.tar.gz) · [Replay](problems/cqc-2x3/checks/cover/README.md) · [Lean 4](problems/cqc-2x3/lean/Cover.md)
 
 **Question.** For every density matrix $\rho_{AB}$ on $\mathbb C^2\otimes\mathbb C^3$, and every pair of local mutually unbiased orthonormal projective bases $Q_A,R_A$ and $Q_B,R_B$, is
 
@@ -120,7 +120,11 @@ I(Q_A:Q_B)+I(R_A:R_B)
 
 **Catalogue review, 26 December 2026.** [Open Quantum Problems, PN5](https://openquantumproblems.com/np/PN5) lists the claimed positive solution and reports a successful rerun of the archived verifier. The [scope of the review](problems/cqc-2x3/PRIOR.md#catalogue-review-26-december-2026) distinguishes the paper calculation from later Lean proofs.
 
-**Lean update, 27 December 2026.** All-rank sign and equality theorems cover a [fair readout and the supporting-plane region](problems/cqc-2x3/lean/Sector.md), the [closed small square and the closed cap](problems/cqc-2x3/lean/Regions.md). The larger absolute qubit mean $z$ lies in $[0,1/5]$ or $[1999/2000,1]$ in the last two cases. The [positive-support formulation](problems/cqc-2x3/lean/Support.md) includes a singular mixed-state check. Lean checks [all ten small-square comparisons](problems/cqc-2x3/lean/SquareProof.md), [both cap endpoints](problems/cqc-2x3/lean/CapProof.md) and [all 1,753 rectangle records](problems/cqc-2x3/lean/RecordedProof.md). The [discrete verification](problems/cqc-2x3/lean/RectangleChecks.md) includes 33,504 signed moment matrices and all auxiliary cost tests. The [global implication](problems/cqc-2x3/lean/Archive.md) still requires the [77 fixed comparisons](problems/cqc-2x3/lean/RectCatalog.md) and uniform matrix and disk bounds over the complete cover. The [first U01 trial](problems/cqc-2x3/lean/VerifiedU01.md) is verified in full. See the [proof map](problems/cqc-2x3/lean/Cover.md) for reproduction and credit.
+**Paused on 28 December 2026.** Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed the arguments, computations and Lean proofs in coordinated sessions. The [one-table test](problems/cqc-2x3/paper/price.pdf) is a separate sufficient criterion when only one joint measurement distribution is known.
+
+**What Lean proves.** Give the qubit outcomes scores $+1,-1$ and order the two absolute mean scores as $x\le z$. The inequality and equality cases hold at every rank for a [fair qubit readout or the supporting-plane region](problems/cqc-2x3/lean/Sector.md), on the [two closed regions](problems/cqc-2x3/lean/Regions.md) $z\le1/5$ and $z\ge1999/2000$, and on a [closed rectangle](problems/cqc-2x3/lean/PhysicalReplay.md) with $x\le1/100$ and $59/160\le z\le3/8$. The proofs include [zero eigenvalues and empty columns](problems/cqc-2x3/lean/Support.md). Lean verifies [all 77 fixed comparisons](problems/cqc-2x3/lean/FixedComparisons.md) and the [discrete tests](problems/cqc-2x3/lean/RectangleChecks.md), including 33,504 signed moment matrices.
+
+**What remains.** The [unrestricted Lean theorem](problems/cqc-2x3/lean/certificates/CQC/GlobalRelease.lean) assumes that [one finite test](problems/cqc-2x3/lean/Table.md) succeeds. The test takes no state or basis as input. Independent integer calculations passed all [100,944 matrix controls](problems/cqc-2x3/lean/MatrixArchive.md) and [3,226 disk directions](problems/cqc-2x3/lean/DiskArchive.md). A Lean proof of success on every row remains open. The [proof map](problems/cqc-2x3/lean/Cover.md) gives the statements and replay commands.
 
 #### Earlier results on P2
 

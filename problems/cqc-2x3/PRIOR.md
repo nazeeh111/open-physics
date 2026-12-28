@@ -14,6 +14,12 @@ In particular, the sufficient conditions in [The complementary quantum correlati
 
 The catalogue review used AI assistance under maintainer supervision. External peer review is outstanding.
 
+## Distinguishing the papers and the formal proof
+
+The title [Complementary correlations near a pure marginal](https://hexagonmath.org/2612.08870v1) matches the [earlier paper on purification](paper/lift.pdf). It treats states near a pure marginal. Its open-problem statement predates the [unrestricted computer-assisted proof](paper/cover.pdf), titled *Complementary quantum correlations on a qubit and a qutrit*. Dates in the search notes below refer to what was known at the time of each search.
+
+By 28 December the [Lean application](lean/PhysicalReplay.md) had discharged the 77 fixed comparisons and reduced the unrestricted claim to one calculation on the [archived tables](lean/Table.md). The independent integer checks passed. The unrestricted Lean result still has that calculation as a hypothesis. The catalogue review above predates these Lean proofs.
+
 ## What the cited results establish
 
 - Schneeloch, Broadbent and Howell posed the [mutual information inequality](https://arxiv.org/abs/1404.6496v4). The von Neumann mutual information refers to the state before measurement. Each classical mutual information uses its own joint measurement distribution.
