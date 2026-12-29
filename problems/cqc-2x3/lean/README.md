@@ -4,6 +4,8 @@ The [unrestricted preprint](../paper/cover.pdf) has a [partial formalization](Co
 
 The [seven proved rectangles](SevenRegions.md) include a separate region where the gap is at least one part in 6.4 billion of the quantum mutual information. Two separate proofs give [stability at a fair readout](FairStability.md) and [a sharp coherence bound for three orthogonal pairs](Trine.md).
 
+The [near-equality proofs](Rigidity.md) give a product estimate on the whole closed cap, the seven rectangles and most of the small square. The six-cycle estimate includes zero inputs. The global distance bound and the sharp trace-exponential argument have partial formal coverage.
+
 The [fixed-table result](Fiber.md) includes a Lean proof that any two density matrices with matching tables realize every strictly intermediate gap on the segment between them. The rank throughout the open segment equals the rank of their sum.
 
 The earlier files prove entropy results from spectral and Born data and several scalar estimates used in the [first paper](../paper/complementary.pdf) and [second paper](../paper/exclusion.pdf).
