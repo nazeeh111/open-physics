@@ -4,6 +4,23 @@ The manuscript and the exact proof data travel together in [qutrit.tar.gz](paper
 
 The [companion verification record](leakage/README.md#reproduction) covers a second paper and its six certificates. Its independent calculation checks all 2,880 lower coefficients and 166 upper coefficients. The original paper and the archive listed below are unchanged.
 
+## Pair marginals and commuting Hamiltonians
+
+The [16-page paper](marginals/marginals.pdf) proves a necessary condition on the joint realization of pair histograms. It gives an energy gap for commuting two-local Hamiltonians. Existence remains open.
+
+* The [28-member archive](marginals/arxiv/marginals.tar.gz) reproduced the PDF byte for byte. All checks used the extracted files. After an interruption following the two-copy audit, a second extraction of the same archive supplied the five remaining three-copy tests. All 16 pages were inspected, including the five vector figures, both tables and the references. The PDF embeds 29 fonts and has 12 distinct external reference targets.
+* The [integer reconstruction](marginals/checks/facets.py) and [separate sign calculation](marginals/audit/catalog.py) recovered 147 facets. Both checked the dimensions, all 128 signs per row and distinct orbit signatures. The published orbit count supplies completeness. For 140 cases the largest ratio of squared coefficient norm to squared constant was $41/24$.
+* The [two-copy](marginals/checks/weighted.py) and [three-copy](marginals/checks/layers.py) programs compare exact integer sums and rational bounds. The [independent calculation](marginals/audit/independent.py) expands the full vectors and checks the six bounds separately. All 49,650 nonzero coefficient records agreed by digest.
+* A mathematical review identified an extra sign in the draft's row 147. The data had three nonzero entries and the table printed four. The [table check](marginals/checks/printed.py) rejected the draft, then verified the corrected row, the other six factorizations, all five layer rows, the worked example and the weighted norm. A separate check rejected changes in each of the seven tuples. The proof also specifies that each leaf is paired with its attached center.
+* [Examples](marginals/checks/examples.py) include a two-dimensional code with two fixed qubits that passes all 210 Pauli tests, and classical pair data on the boundary despite four positive entries on every pair.
+* The [25 new Lean declarations](lean/README.md#pair-marginals-and-commuting-observables) cover the finite-law deduction and scalar bounds. Four typed examples use the results from a separate module. The build and acceptance run passed for 568 declarations with only the three standard axioms listed in the [Lean guide](lean/README.md). The quantum reductions and finite certificates are separate.
+
+| Item | SHA-256 |
+| --- | --- |
+| [Paper](marginals/marginals.pdf) | `2f47fd296c3462ec17d897e8cf2eb25cb8cf478df69e7825860c8b29c63c0258` |
+| [Source and checks](marginals/arxiv/marginals.tar.gz) | `a2c02d47eb2bdf054ebae103eee67186668902be81b8710dbbbe729d684eec69` |
+| [Signed residual digests](marginals/data/residuals.txt) | `57698ff9dbcab28d032009c2428defe11e425a1e9073cdd50ffcaebb0d8eb583` |
+
 ## Pair correlations
 
 The [13-page paper](correlations/correlations.pdf) proves a necessary relation between the first two Pauli weights of any proposed code. It includes all directions of the finite certificate. The existence question stays open.

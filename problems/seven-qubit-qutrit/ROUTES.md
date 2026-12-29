@@ -22,6 +22,14 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## Measurements and commuting Hamiltonians
+
+The [marginal paper](marginals/marginals.pdf) asks whether the low-order means can lie on a boundary of the polytope of classical pair data. The reference sign can occupy any of eight positions. This is a symmetry of the inequalities, so all placements are tested. Permutations of equal-weight sites, local basis changes and complex conjugation are applied to tensors from one hypothetical code. No permutation or reality restriction is placed on the subspace.
+
+An energy estimate covers 140 of the 147 cut-facet orbits. The single-error Gram bound covers three more. Five exact tests on three copies and one weighted test on two copies bound the remaining probabilities, including the contributions outside the proposed support. In particular, a codeword cannot be supported on any two consecutive Hamming layers of two or more measured sites.
+
+A [full-rank state](marginals/marginals.pdf#page=4) reproduces the expectation of every observable in a given commuting family of one- and two-qubit terms. It may depend on the family. Reproducing all 210 potentially noncommuting Pauli averages by one full-rank state would require a further argument. Such a state alone would still leave code existence unresolved.
+
 ## Correlations of pairs
 
 For a code with nonzero single-site Pauli mean, the pair norm exceeds three times the sum of the squared single-site means. A pair norm of zero forces every single-site mean to vanish. That implication does not follow merely from the classical relationship between a joint distribution and its marginals.

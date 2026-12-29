@@ -1,0 +1,148 @@
+\section{How to reconstruct the three-copy sum}\label{sec:directions}
+
+This section gives a definition of the positive forms and the
+equations used in Table~\ref{tab:certs}. The data are short lists
+of vectors in specified tensor bases. Their span need not exhaust
+any representation. Each vector separately gives a valid
+nonnegative test, which is all the proof requires.
+
+\subsection{Marked strings}
+In three copies a single site has the ordered basis
+\[
+       \ket{000},\quad e_0,e_1,e_2,\quad
+       \bar e_0,\bar e_1,\bar e_2,\quad \ket{111}.
+\]
+The sole one in $e_i$ and the sole zero in $\bar e_i$ are
+in position $i$. A bar on these symbols means bit complement.
+In each of the two three-dimensional spaces use the indicated
+order. Number the twenty allowed row-column pairs by
+\begin{equation}\label{eq:letters}
+\begin{array}{c|cccc}
+  \text{pair}&(000,000)&(e_i,e_j)&(\bar e_i,\bar e_j)&(111,111)\\ \hline
+  \text{letter}&0&1+3i+j&10+3i+j&19 .
+\end{array}
+\end{equation}
+A marked word in an equation uses two hexadecimal digits per
+letter. An unused word uses one digit per $B_j$ in~\eqref{eq:basis}.
+
+\subsection{Test vectors}
+For vectors $v_1,\ldots,v_r$ let $\operatorname{Sym}$ denote the
+sum of their tensor products over all $r!$ orderings, including
+repetitions. Use $\wedge$ for the unnormalized signed sum over
+orderings. In particular, $v\wedge w=v\otimes w-w\otimes v$.
+The symmetric sum on an empty list is the scalar one.
+
+A section begins with \texttt{M} followed by $m$ and $a_*$.
+A block has header
+\[
+            \mathtt B\ \ \alpha\ \ ax_1x_2x_3y_1y_2y_3d\
+                         \ h\ \ t\ \ r\ \ n .
+\]
+Here $\alpha=0,1,2$ chooses the corresponding array
+$T_\alpha$ in~\eqref{eq:three}. In the eight-digit field,
+$x=(x_1,x_2,x_3)$ and $y=(y_1,y_2,y_3)$ are weakly decreasing
+triples of nonnegative integers. The $m$ marked factors comprise
+$a$ copies of $\ket{000}$, $|x|=\sum x_i$ sites using the $e$'s,
+$|y|$ sites using the $\bar e$'s and $d$ copies of $\ket{111}$,
+in that order.
+
+For $x$, choose two weakly increasing lists $p,q$ from $\{0,1,2\}$
+of respective lengths $x_1-x_2$ and $x_2-x_3$. Define
+$w_i=e_{i+1}\wedge e_{i+2}$ with indices taken modulo three. The
+tensor on the $|x|$ sites is
+\begin{equation}\label{eq:probe}
+ L_x(p,q)=\operatorname{Sym}(e_{p_j})_j\otimes
+      \operatorname{Sym}(w_{q_j})_j\otimes
+      (e_0\wedge e_1\wedge e_2)^{\otimes x_3}.
+\end{equation}
+For $y$ do the same with the complemented symbols. Enumerate the
+four lists in lexicographic order, with the two lists for $x$
+first. For each choice, the number of ones in copy $i$ among the
+$|x|$ sites equals
+\[
+        \#\{j:p_j=i\}+x_2-\#\{j:q_j=i\}.
+\]
+For $y$ this formula counts zeros. Thus all elementary tensors in a
+basis vector have the same three marked weights. Keep the vector if
+all three weights belong to $\Omega_m$, after replacing the first
+weight $v$ by $m-v$ for $\alpha=1,2$. This replacement accounts
+for $X$ in $\tau$.
+
+On the $u$ unused sites take $u-h$ copies of $\ket{000}$.
+For $n_0=h-2t$ use
+\[
+   D_0=e_0-e_1,\qquad D_1=e_0+e_1-2e_2
+\]
+and append the symmetric sum on $n_0-j$ copies of $D_0$ and $j$
+copies of $D_1$, followed by $(D_0\wedge D_1)^{\otimes t}$.
+Run $j=0,\ldots,n_0$ as the fastest index. The full list has $n$
+vectors $v_1,\ldots,v_n$.
+
+The $r$ lines following the header are integer rows $c$ of length
+$n$. For each row add to $P_+$ the term
+\begin{equation}\label{eq:vec}
+  \frac{\mean{v(c),T_\alpha v(c)}}{p(x)p(y)\,2^t n_0!},\qquad
+  v(c)=\sum_i c_i v_i,\qquad
+  p(x)=2^{x_2-x_3}6^{x_3}(x_1-x_2)!(x_2-x_3)! .
+\end{equation}
+All divisors are strictly positive. They reduce the size of the
+integer coefficients when the sums are evaluated.
+
+\subsection{One term by hand}
+Consider the following complete block from the $m=3$ data.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\texttt{B 1 01110000 4 2 1 1}\\
+\texttt{1053321}
+\end{tabular}
+\end{center}
+Here $x=(1,1,1)$ and $y=(0,0,0)$. There is one marked tensor
+$e_0\wedge e_1\wedge e_2$. Its weights $(1,1,1)$ become $(2,1,1)$
+in the support test. The four unused sites give exactly two
+alternating pairs. With
+\[
+          v=(e_0\wedge e_1\wedge e_2)
+                       \otimes(D_0\wedge D_1)^{\otimes2}
+\]
+the term is $1053321^2\mean{v,\tau(MU)v}/24$.
+The factor $24$ comes from the six orderings of the first triple
+and the two orderings of each of the two pairs.
+
+The main checker avoids expanding both sides of every quadratic
+form. In an alternating group of $j$ sites it fixes the row order
+and sums the column orders with signs, giving a determinant.
+Each row permutation gives the same value after permuting sites
+and changing the column ordering, with both signs accounted for.
+This supplies the factor $j!$. For a symmetric group of factors
+the same argument uses all positive signs. These factors cancel
+the divisor in~\eqref{eq:vec}. The independent checker instead
+expands both tensor vectors explicitly, including all signs,
+and divides after accumulation.
+
+\subsection{Signed equations}
+A record $\mathtt E\ k_0\ w\ v\ c$ fixes the first $k_0$ marked
+letters and traces slot one at the other marked sites. In each
+of these other letters the two bits of slot one are placeholders
+equal to zero. Replace them together by zero or one and sum over
+all $2^{m-k_0}$ choices. Denote the resulting words by $w'$.
+Use the empty unused word for the symbol \texttt{-}.
+
+Let $[A]_{w,v}$ denote the coefficient of an array in the
+coordinates of Section~\ref{sec:residual}. The record contributes
+\begin{equation}\label{eq:eqrow}
+            c\,2^u\sum_{w'}[3MU-M]_{w',v}
+\end{equation}
+to $E_0$. The dual coefficient selector on an unused site is
+$B_j/\hs{B_j}^2$ in the Frobenius inner product. Of the letters
+in~\eqref{eq:basis}, $B_0,B_2$ act as the identity on slot one.
+Every record satisfies
+\[
+             k_0+\#\{i:v_i\notin\{0,2\}\}\le2 .
+\]
+Expanding the selectors in matrix units therefore expresses
+\eqref{eq:eqrow} as a linear combination of~\eqref{eq:partial}.
+The factor $2^u$ clears denominators in the local expansion of
+right multiplication by $U$. For example, the coefficient of
+$B_j$ in $2B_iF_{01}$ is
+$2\tr(B_j^* B_i F_{01})/\hs{B_j}^2$.
+These rules also specify which exterior terms enter the bound.

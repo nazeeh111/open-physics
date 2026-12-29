@@ -1,0 +1,141 @@
+% All figures use vector paths and the document fonts.
+\definecolor{ink}{HTML}{1C3147}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{rust}{HTML}{9B4219}
+\definecolor{ice}{HTML}{D8EDEA}
+\definecolor{light}{HTML}{EFF2F5}
+\definecolor{gold}{HTML}{F7E1CA}
+\definecolor{linegray}{HTML}{A7B5BB}
+\tikzset{
+  labeltext/.style={font=\sffamily\footnotesize,inner sep=2pt,text=ink,align=center},
+  titletext/.style={font=\sffamily\small\bfseries,text=ink,align=center},
+  cube/.style={circle,fill=teal,draw=teal,inner sep=0pt,minimum size=.86cm,
+      text=white,font=\sffamily\footnotesize\bfseries},
+  emptycorner/.style={cube,draw=rust,fill=white,text=rust,line width=1.1pt},
+  site/.style={circle,draw=teal,fill=ice,inner sep=0pt,minimum size=.71cm,
+      text=ink,font=\sffamily\small\bfseries,line width=.8pt},
+  edge/.style={draw=ink,line width=.86pt},
+  diamondmark/.style={rectangle,rotate=45,fill=rust,minimum size=4.1pt,inner sep=0pt},
+  guide/.style={linegray,line width=.42pt}
+}
+\newcommand{\triangleexample}{%
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,color=ink]
+\node[titletext] at (2.2,4.25) {A law on three bits};
+\foreach \i/\x/\y in {000/0/0,100/3.1/0,010/1.32/1.15,110/4.42/1.15,
+                        001/0/2.37,101/3.1/2.37,011/1.32/3.52,111/4.42/3.52}
+   \coordinate (p\i) at (\x,\y);
+\draw[edge] (p000)--(p100)--(p101)--(p001)--cycle;
+\draw[edge] (p001)--(p011)--(p111)--(p101) (p111)--(p110)--(p100);
+\draw[edge,densely dashed] (p000)--(p010)--(p011) (p010)--(p110);
+\foreach \i in {001,010,011,100,101,110} \node[cube] at (p\i) {\i};
+\foreach \i in {000,111} \node[emptycorner] at (p\i) {\i};
+\node[labeltext] at (2.21,-.84) {Each solid vertex has mass $1/6$.};
+\draw[guide] (5.98,-.65)--(5.98,4.27);
+\node[titletext] at (9.65,4.25) {Any of its three pairs};
+\foreach \j in {0,1} {
+  \node[labeltext] at ({9+.0+1.68*\j},3.42) {bit 2 $=\j$};
+  \node[labeltext,anchor=east] at (8.02,{2.42-1.54*\j}) {bit 1 $=\j$};
+}
+\foreach \i/\j/\p/\col in {0/0/1/ice,0/1/2/teal,1/0/2/teal,1/1/1/ice}{
+  \fill[\col] ({8.19+1.68*\j},{1.69-1.54*\i}) rectangle ++(1.62,1.46);
+  \ifnum\p=1 \node[text=ink] at ({9+1.68*\j},{2.42-1.54*\i}) {$1/6$};
+  \else \node[text=white] at ({9+1.68*\j},{2.42-1.54*\i}) {$2/6$};\fi
+}
+\node[labeltext] at (9.65,-.84) {All four entries are positive.};
+\end{tikzpicture}}
+
+\newcommand{\centergraph}{%
+\begin{tikzpicture}[x=1cm,y=1cm,color=ink]
+\draw[fill=light,draw=none,rounded corners=8pt] (8.35,-.44) rectangle (12.30,2.33);
+\draw[edge] (0,1.74)--(7.54,1.74) (2.06,1.74)--(3.77,0)--(5.48,1.74)
+   (9.37,1.38)--(11.28,1.38);
+\foreach \n/\x/\y in {1/2.06/1.74,2/5.48/1.74,3/3.77/0}
+   \node[site] at (\x,\y) {\n};
+\foreach \n/\x in {4/0,5/7.54}
+   \node[site,draw=rust,fill=white] at (\x,1.74) {\n};
+\foreach \n/\x in {6/9.37,7/11.28}
+   \node[site,fill=ink,text=white,draw=ink] at (\x,1.38) {\n};
+\node[labeltext] at (3.77,2.46) {centers};
+\node[labeltext] at (0,.85) {leaf};
+\node[labeltext] at (7.54,.85) {leaf};
+\node[labeltext] at (10.33,.25) {isolated pair};
+\end{tikzpicture}}
+
+\newcommand{\facetplot}{%
+\begin{tikzpicture}[x=1cm,y=1cm,color=ink]
+\foreach \v/\p in {0.5/0,1/0.775,1.5/1.55,2/2.325,2.5/3.10,3/3.875}{
+  \draw[guide,densely dotted] (0,\p)--(8.35,\p) (8.92,\p)--(13.84,\p);
+  \node[labeltext,anchor=east] at (-.07,\p) {\v};
+}
+\draw[ink,line width=.55pt] (0,4.08)--(0,0)--(8.35,0) (8.92,0)--(13.84,0);
+\draw[rust,dashed,line width=.7pt] (0,2.015)--(8.35,2.015) (8.92,2.015)--(13.84,2.015);
+\node[labeltext,fill=white,text=rust,anchor=west] at (1.02,2.015) {Cauchy threshold $9/5$};
+\node[titletext] at (4.18,4.45) {140 orbits below the threshold};
+\node[titletext] at (11.39,4.45) {Seven square forms};
+\begin{scope}[x=.058cm,y=1.55cm,shift={(0,-.5)}]
+\draw[teal,line width=1pt] plot coordinates {(1,0.656250) (2,0.656250) (3,0.680000) (4,0.680000) (5,0.728395) (6,0.728395) (7,0.728395) (8,0.753086) (9,0.760000) (10,0.777778) (11,0.777778) (12,0.802469) (13,0.802469) (14,0.820000) (15,0.820000) (16,0.827160) (17,0.827160) (18,0.833333) (19,0.833333) (20,0.836735) (21,0.840000) (22,0.840000) (23,0.860000) (24,0.875000) (25,0.877551) (26,0.888889) (27,0.888889) (28,0.900000) (29,0.900000) (30,0.900000) (31,0.900826) (32,0.901235) (33,0.906250) (34,0.917355) (35,0.920000) (36,0.933884) (37,0.940000) (38,0.940000) (39,0.940000) (40,0.944444) (41,0.944444) (42,0.950413) (43,0.959184) (44,0.983471) (45,1.000000) (46,1.000000) (47,1.000000) (48,1.000000) (49,1.000000) (50,1.000000) (51,1.000000) (52,1.000000) (53,1.000000) (54,1.016529) (55,1.031250) (56,1.040816) (57,1.040816) (58,1.049587) (59,1.066116) (60,1.069444) (61,1.081633) (62,1.093750) (63,1.097222) (64,1.099174) (65,1.099174) (66,1.099174) (67,1.099174) (68,1.111111) (69,1.122449) (70,1.148148) (71,1.156250) (72,1.160000) (73,1.163265) (74,1.163265) (75,1.165680) (76,1.166667) (77,1.166667) (78,1.177515) (79,1.187500) (80,1.187500) (81,1.189349) (82,1.197531) (83,1.201183) (84,1.208333) (85,1.208333) (86,1.218750) (87,1.220000) (88,1.224852) (89,1.236111) (90,1.250000) (91,1.250000) (92,1.255102) (93,1.260000) (94,1.260355) (95,1.280000) (96,1.285714) (97,1.285714) (98,1.290657) (99,1.302222) (100,1.311111) (101,1.312500) (102,1.314050) (103,1.319444) (104,1.337778) (105,1.345679) (106,1.345679) (107,1.357143) (108,1.370370) (109,1.373333) (110,1.396694) (111,1.396694) (112,1.402367) (113,1.406250) (114,1.408163) (115,1.440000) (116,1.444444) (117,1.444444) (118,1.444444) (119,1.448980) (120,1.462810) (121,1.465000) (122,1.468750) (123,1.470588) (124,1.471111) (125,1.476563) (126,1.491349) (127,1.531250) (128,1.531856) (129,1.540816) (130,1.544423) (131,1.570313) (132,1.578512) (133,1.592593) (134,1.595156) (135,1.597222) (136,1.620499) (137,1.625000) (138,1.641975) (139,1.704082) (140,1.708333)};
+\end{scope}
+\foreach \i in {1,35,70,105,140}
+  \node[labeltext,anchor=north] at ({.058*\i},-.03) {\i};
+\node[diamondmark] at (9.22,2.06667) {};
+\node[labeltext,anchor=north] at (9.22,-.03) {75};
+\node[diamondmark] at (9.94,2.08281) {};
+\node[labeltext,anchor=north] at (9.94,-.03) {66};
+\node[diamondmark] at (10.66,2.13125) {};
+\node[labeltext,anchor=north] at (10.66,-.03) {125};
+\node[diamondmark] at (11.38,2.26300) {};
+\node[labeltext,anchor=north] at (11.38,-.03) {115};
+\node[diamondmark] at (12.10,2.84167) {};
+\node[labeltext,anchor=north] at (12.10,-.03) {145};
+\node[diamondmark] at (12.82,3.10000) {};
+\node[labeltext,anchor=north] at (12.82,-.03) {146};
+\node[diamondmark] at (13.54,3.87500) {};
+\node[labeltext,anchor=north] at (13.54,-.03) {147};
+\node[labeltext] at (4.1,-.75) {position in increasing order};
+\node[labeltext] at (11.4,-.75) {catalogue number};
+\node[labeltext,rotate=90] at (-1.13,2.1) {ratio $n_*/s_*^2$};
+\end{tikzpicture}}
+
+\newcommand{\layerbars}[3]{%
+\begin{scope}[xshift=#1cm]
+\node[titletext] at (2.70,3.73) {#2};
+\foreach \i/\n in {#3}{
+  \ifnum\i<3 \def\barfill{white}\def\barline{linegray}
+  \else\ifnum\i>4 \def\barfill{white}\def\barline{linegray}
+  \else \def\barfill{teal!32!white}\def\barline{teal} \fi\fi
+  \draw[fill=\barfill,draw=\barline,line width=.7pt]
+    ({.76*\i-.28},0) rectangle ++(.56,{.082*\n});
+  \node[labeltext,anchor=south] at ({.76*\i},{.082*\n+.02}) {\n};
+  \node[labeltext,anchor=north] at ({.76*\i},-.09) {\i};
+}
+\draw[ink,line width=.55pt] (-.38,0)--(5.70,0);
+\node[labeltext] at (2.67,-.78) {score};
+\end{scope}}
+\newcommand{\layerplot}{%
+\begin{tikzpicture}[x=1cm,y=1cm,color=ink]
+\layerbars{0}{Seven ordinary bits}{0/1,1/7,2/21,3/35,4/35,5/21,6/7,7/1}
+\layerbars{7.45}{One double and five ordinary}{0/1,1/5,2/11,3/15,4/15,5/11,6/5,7/1}
+\end{tikzpicture}}
+
+\newcommand{\certificateplot}{%
+\begin{tikzpicture}[x=1cm,y=1cm,color=ink]
+\node[labeltext,anchor=east] at (-.17,2.9) {$m$};
+\fill[teal] (.15,2.78) rectangle ++(.32,.24);
+\node[labeltext,anchor=west] at (.52,2.9) {only accepted strings};
+\fill[gold,draw=rust,line width=.5pt] (5.0,2.78) rectangle ++(.32,.24);
+\node[labeltext,anchor=west] at (5.38,2.9) {one or two excluded strings};
+\node[labeltext] at (11.69,2.9) {sum};
+\foreach \v/\t in {0/0,.25/0.25,.50/0.50,.75/0.75,1/1}{
+  \draw[guide,dotted] ({10.5*\v},-.1)--({10.5*\v},2.51);
+  \node[labeltext,anchor=north] at ({10.5*\v},-.1) {\t};
+}
+\draw[ink,densely dashed,line width=.8pt] (10.4895,-.06)--(10.4895,2.50);
+\foreach \m/\f/\b/\s in {3/18/66/843,4/77/19/963,5/15/57/723,6/74/21/953,7/16/45/613}{
+  \pgfmathsetmacro\y{.53*(7-\m)}
+  \node[labeltext,anchor=east] at (-.17,{\y+.158}) {\m};
+  \fill[teal] (0,\y) rectangle ({.105*\f},{\y+.315});
+  \draw[draw=rust,fill=gold,line width=.45pt]
+    ({.105*\f},\y) rectangle ({.0105*\s},{\y+.315});
+  \node[labeltext] at (11.69,{\y+.158}) {0.\s};
+}
+\end{tikzpicture}}

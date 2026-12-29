@@ -1209,3 +1209,82 @@ end SparseAcceptance
 #print axioms Q733.Correlation.product_mass
 #check Q733.Correlation.product_implies_pure
 #print axioms Q733.Correlation.product_implies_pure
+#check Q733.PairMarginals.eps_range
+#print axioms Q733.PairMarginals.eps_range
+#check Q733.PairMarginals.facet_energy
+#print axioms Q733.PairMarginals.facet_energy
+#check Q733.PairMarginals.long_square
+#print axioms Q733.PairMarginals.long_square
+#check Q733.PairMarginals.heavy_lower
+#print axioms Q733.PairMarginals.heavy_lower
+#check Q733.PairMarginals.heavy_reference
+#print axioms Q733.PairMarginals.heavy_reference
+#check Q733.PairMarginals.squared_upper
+#print axioms Q733.PairMarginals.squared_upper
+#check Q733.PairMarginals.heavy_exterior
+#print axioms Q733.PairMarginals.heavy_exterior
+#check Q733.PairMarginals.weighted_truncation
+#print axioms Q733.PairMarginals.weighted_truncation
+#check Q733.PairMarginals.cube_lower
+#print axioms Q733.PairMarginals.cube_lower
+#check Q733.PairMarginals.residual_gap
+#print axioms Q733.PairMarginals.residual_gap
+#check Q733.PairMarginals.layer_3
+#print axioms Q733.PairMarginals.layer_3
+#check Q733.PairMarginals.layer_4
+#print axioms Q733.PairMarginals.layer_4
+#check Q733.PairMarginals.layer_5
+#print axioms Q733.PairMarginals.layer_5
+#check Q733.PairMarginals.layer_6
+#print axioms Q733.PairMarginals.layer_6
+#check Q733.PairMarginals.layer_7
+#print axioms Q733.PairMarginals.layer_7
+#check Q733.PairMarginals.ordinary_facet
+#print axioms Q733.PairMarginals.ordinary_facet
+#check Q733.PairMarginals.omitted_probability
+#print axioms Q733.PairMarginals.omitted_probability
+#check Q733.PairMarginals.trace_cost
+#print axioms Q733.PairMarginals.trace_cost
+#check Q733.PairMarginals.energy_gap
+#print axioms Q733.PairMarginals.energy_gap
+#check Q733.PairMarginals.no_ground_word
+#print axioms Q733.PairMarginals.no_ground_word
+#check Q733.PairMarginals.residual_square
+#print axioms Q733.PairMarginals.residual_square
+#check Q733.PairMarginals.expectation_congr
+#print axioms Q733.PairMarginals.expectation_congr
+#check Q733.PairMarginals.lower_expectation
+#print axioms Q733.PairMarginals.lower_expectation
+#check Q733.PairMarginals.mix
+#print axioms Q733.PairMarginals.mix
+#check Q733.PairMarginals.from_facets
+#print axioms Q733.PairMarginals.from_facets
+
+/- Explicit consumer types for the pair-marginal bounds. -/
+open Q733.PairMarginals in
+example {ι : Type} (m : Fin 28 → ℝ) (v : Fin 28 → Fin 128 → ℝ)
+    (s : ι → ℝ) (a : ι → Fin 28 → ℝ)
+    (zeroMean : ∀ j, ∑ i, v j i = 0)
+    (facets : ∀ z : Fin 28 → ℝ, (∀ f, 0 ≤ s f + ∑ j, a f j*z j) →
+      ∃ p : Fin 128 → ℝ, (∀ i, 0 ≤ p i) ∧ (∑ i, p i = 1) ∧
+        ∀ j, ∑ i, p i*v j i = z j)
+    (bounds : ∀ f, (1/250000000)*s f ≤ s f + ∑ j, a f j*m j) :
+    ∃ q : Fin 128 → ℝ, (∀ i, 1/32000000000 ≤ q i) ∧ (∑ i, q i = 1) ∧
+      ∀ j, ∑ i, q i*v j i = m j := by
+  obtain ⟨q,h,t,b⟩ := from_facets m v s a zeroMean facets bounds
+  refine ⟨q,fun i => ?_,t,b⟩
+  have hc : (1:ℝ)/32000000000 = eps/128 := by norm_num [eps]
+  exact hc.le.trans (h i)
+
+example {q x y : ℝ} (h : 0 ≤ q) (h₀ : 9*32*x^2 ≤ 13^2)
+    (h₁ : 3*32*y^2 ≤ 2*q*20200^2)
+    (f : (1-q)^3 ≤ x+y+4*30000*q) : (1:ℝ)/250000000 < q :=
+  Q733.PairMarginals.layer_4 h h₀ h₁ f
+
+example {g : ℝ} (h : 7 < g) (x t : ℝ) (hg : g = 6*x-2+72*t)
+    (q z : ℝ) (h₀ : q ≤ t) (h₁ : 15*z^2 ≤ q)
+    (f : -(58074*z+(4*58074+40)*q) ≤ 5-4*x) : (1:ℝ)/250000000 < t :=
+  Q733.PairMarginals.heavy_exterior h₀ (Q733.PairMarginals.heavy_lower h hg) h₁ f
+
+example {E T : ℝ} (h : 0 < T) (hE : (1/250000000)*T ≤ E) : 0 < E :=
+  Q733.PairMarginals.no_ground_word h hE

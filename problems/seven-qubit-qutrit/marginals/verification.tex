@@ -1,0 +1,96 @@
+\section{Reproduction and limits}\label{sec:verification}
+
+\subsection{Exact checks}
+The source archive includes the data and two implementations.
+From the extracted directory, the primary verification command is
+\begin{verbatim}
+python3 -IB anc/checks/verify.py
+\end{verbatim}
+It uses the Python standard library. It recovers all $147$ facet normals, checks their
+support and distinction, compares both printed tables with the
+data, and builds the two- and three-copy sums. It tests the
+rational residual bounds by integer arithmetic. As small checks on the interpretation, it
+also verifies the two-dimensional example in
+Section~\ref{sec:question} and counts the pairs in
+Figure~\ref{fig:example}.
+
+A separate calculation uses sign coordinates for the facets
+and a direct expansion of the computational vectors. It needs
+a C++17 compiler with checked 128-bit integer operations, such
+as Clang or GCC. The following commands use a temporary directory
+for the compiled program.
+\begin{verbatim}
+python3 -IB anc/audit/catalog.py
+python3 -IB anc/audit/run.py
+\end{verbatim}
+In the second implementation the three-copy computation starts
+with the individual $0$ and $1$ bits of both sides of each test.
+It uses Pauli tensors as coefficient selectors for the unused
+sites. The two-copy calculation uses the full vectors in both
+eigenspaces of the unused swap. The implementations compare
+signed coefficient lists, including their exterior counts and
+multiplicities, via the digests in \texttt{residuals.txt}.
+Each also checks the inequalities directly. The number of
+nonzero orbit coefficients is $178$ for the weighted case and,
+in order of increasing $m$, $3252$, $12085$, $10293$, $18142$
+and $5700$ for the ordinary cases.
+
+\subsection{How the certificates were found}
+The search used a smaller problem with support restricted to
+the accepted strings. We varied the averaged tensor subject to
+the trace and detection equations, minimizing the sum of the
+squared negative eigenvalues of the positive tests. Negative
+eigenspaces gave directions for separating linear forms. We
+rounded the directions in integer tensor bases, fitted the
+equation multipliers and restored all the omitted strings in
+each partial trace. The two-copy calculation also used
+a search over short vectors followed by rational elimination.
+The verification uses the resulting sums and requires neither
+convergence nor an optimal value for these searches.
+
+The companion Lean~4 proofs cover the finite-law construction
+from facet inequalities and selected scalar estimates, including
+the five substitutions in~\eqref{eq:master}. The facet
+classification, quantum reductions and coefficient calculations
+are separate mathematical and computational inputs.
+
+\subsection{Two consequences for individual states}
+For any three sites the sum of the probabilities of $000$ and
+$111$ is positive by the complementary-outcome lemma
+in~\cite[Section~8]{necessary}. Proposition~\ref{prop:ordinary}
+gives the explicit lower bound $\eps$ for this sum. Although
+that proposition uses $\rho$, identity~\eqref{eq:triangle}
+transfers the bound to every unit codeword.
+
+For the seven-site case define
+\[
+   H_2=3I+\sum_{E\in\cP_2}r_E E .
+\]
+Given a unit product vector $\phi=\bigotimes_i\phi_i$, take
+$N_i=2\ket{\phi_i}\bra{\phi_i}-I$ on each qubit. Expanding these
+axes in the Pauli basis gives
+\[
+   \mean{\phi,H_2\phi}
+      =3+\sum_{i<j}\gamma_{ij}
+      =\tfrac12\left(\mean{\big(\textstyle\sum_i N_i\big)^2}-1\right)
+      \ge4q>4\eps .
+\]
+Thus no product vector belongs to the kernel of this operator.
+This argument controls product vectors and gives no strictly
+positive lower bound on entangled vectors.
+
+\subsection{What remains open}
+The obstruction applies to a single codeword whenever it is
+required to minimize a nonconstant commuting two-local Hamiltonian.
+A general candidate for~\eqref{eq:kl} need not satisfy such a
+requirement. In particular zero Pauli means on all $210$ tests are
+compatible with Theorem~\ref{thm:law}. The results give neither a
+three-dimensional encoder nor a contradiction for all possible
+encoders.
+
+\smallskip\noindent\textit{Acknowledgments.}
+QIQCOP records the seven-qubit question~\cite{zoo}. We thank the
+authors of the cut enumerations and the SMAPO maintainers for
+making the facet data available. The author used OpenAI Codex
+for the derivations, certificate search, verification programs,
+Lean proofs and preparation of the manuscript.

@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 543 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 568 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,16 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Pair marginals and commuting observables
+
+[PairMarginals](Q733/PairMarginals.lean) adds 25 declarations for the [paper](../marginals/marginals.pdf). They cover the following parts of the argument.
+
+* The scalar energy and square bounds, the weighted reference branch, the weighted exterior comparison and each of the five ordinary substitutions in the norm estimate.
+* A joint distribution on 128 outcomes given the facet description, the stated slack for each inequality and the vanishing uniform mean of the 28 features. Its pointwise lower bound is explicit. Two laws agreeing on the features give the same affine expectations.
+* The scalar deduction that a positive gap excludes a ground state. Four additional consumer examples in [Acceptance.lean](Acceptance.lean) apply the results at independently specified types.
+
+The classification, physical moment identities, signed orbit coefficients and assembly of the common density matrix are outside the Lean proof. See the [exact programs](../marginals/checks/README.md) and the tensor derivations in the paper.
 
 ## Pair correlations
 

@@ -80,7 +80,15 @@ The [earlier five-check result](nullity/nullity.pdf) implies at least four outco
 
 The [pair-correlation theorem](correlations/correlations.pdf) compares the first two [Shor–Laflamme weights](https://arxiv.org/abs/quant-ph/9610040) of a possible code. [Du, Zhang, Poon and Zeng](https://arxiv.org/abs/2410.07983) study Knill–Laflamme coefficient vectors. The general marginal questions treated by [Serrano-Ensástiga, Giraud and Martin](https://arxiv.org/abs/2507.12680) and [Lewis](https://arxiv.org/abs/2611.05757) concern different constraints. Here all 210 scalar compressions apply to the same subspace of dimension at least three.
 
-The [earlier three-copy calculation](paper/triples.tex) supplies the moment identities and positive operators. The [new paper](correlations/README.md) bounds additional cubic contractions and combines them with tests that depend on a common real parameter. Its exact certificate includes the case of zero pair weight. A product marginal on every pair would force purity. A general nonexistence proof would also need to exclude pure codes and codes satisfying this lower bound with nonzero pair weight.
+The [earlier three-copy calculation](paper/triples.tex) supplies the moment identities and positive operators. The [pair-correlation paper](correlations/README.md) bounds additional cubic contractions and combines them with tests that depend on a common real parameter. Its exact certificate includes the case of zero pair weight. A product marginal on every pair would force purity. A general nonexistence proof would also need to exclude pure codes and codes satisfying this lower bound with nonzero pair weight.
+
+## Pair marginals and commuting observables
+
+The [earlier three-site lemma](paper/triangle.tex) excludes simultaneous omission of 000 and 111 on any triple. The [new marginal result](marginals/marginals.pdf) gives a uniform numerical gap, handles all facets of the pair-marginal polytope and derives a condition for commuting two-local observables. The inputs include [the small reductions](paper/local.tex), [the single-error spectrum and axis estimate](axes/axes.pdf) and the three-copy positivity calculation.
+
+[Christof and Reinelt](https://doi.org/10.1142/S0218195901000560) enumerated cut-polytope facets. [Deza and Dutour Sikirić](https://arxiv.org/abs/1501.05407) proved completeness of the 147 orbits for eight vertices. We used the [SMAPO catalogue](https://comopt.ifi.uni-heidelberg.de/software/SMAPO/cut/swcut_8) and included the tight cuts from which the normals are reconstructed.
+
+[Bravyi and Vyalyi](https://arxiv.org/abs/quant-ph/0308021) analyze commuting two-local Hamiltonians. [Marvian and Lidar](https://arxiv.org/abs/1410.5487) prove a perturbation theorem for a code defined by a degenerate ground space. The new result on seven qubits excludes even one codeword lying in the ground space of a nonconstant sum of commuting two-local terms. It allows the ground space to be larger than the proposed code.
 
 ## Status check
 
@@ -91,5 +99,7 @@ The [public Shoal problem](https://shoal.club/shoal/qubit-code-7-3-3) matched th
 On 28 December 2026 the [QIQCOP entry](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) still listed the question as unsolved. A renewed search by statement and title found no full resolution in accessible papers or public proofs. The [five-outcome result](outcomes/README.md) is a partial advance under purity.
 
 On 28 December 2026 a further check by title and mathematical statement found no full resolution. [QIQCOP](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) still marked the problem unsolved. The [rational SDP bounds of Anglès Munné and Huber](https://arxiv.org/pdf/2603.19901#page=10), Table 1, still give a range from two to three.
+
+On 29 December 2026 the [QIQCOP statement](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) still listed the problem as unsolved. The check by title, code parameters and mathematical statement found no verified general resolution in the accessible literature or public proofs. The [rational SDP bounds](https://arxiv.org/pdf/2603.19901#page=10) continue to allow two or three dimensions.
 
 This work leaves the two-versus-three alternative open. The new restrictions in the accompanying manuscript address degeneracy, intersections with stabilizer subspaces, local measurements, exact four-site supports, the cubic span in pure codes, spin reversal on every logical two-plane and symmetries combining permutations with local rotations. The present estimates also cover restricted Pauli tomography, the loss of a logical two-plane after four erasures and common parity on six or seven sites. Further necessary conditions concern five-site parity and the rank of cubic contractions built from single errors. The one-test deletion theorem solves a precisely stated relaxation.

@@ -512,6 +512,8 @@ The [paper on stabilizer measurements](problems/seven-qubit-qutrit/outcomes/outc
 
 The [paper on pair correlations](problems/seven-qubit-qutrit/correlations/correlations.pdf) gives a necessary condition for arbitrary complex codes. If the 21 one-qubit Pauli averages have sum of squares $A_1$, the 189 two-qubit averages must have Euclidean norm at least $(10000/3333)A_1$. Consequently, if all pair marginals are products, they must all be maximally mixed. Existence remains open. [Reading guide](problems/seven-qubit-qutrit/correlations/README.md) · [Source and exact checks](problems/seven-qubit-qutrit/correlations/arxiv/correlations.tar.gz)
 
+The [pair-marginal theorem](problems/seven-qubit-qutrit/marginals/marginals.pdf) shows that the 21 measured pairs would be compatible with a distribution positive on all 128 strings, for every choice of local bases. No individual codeword could minimize a nonconstant sum of commuting one- and two-qubit terms. The full existence question remains open. [Reading guide](problems/seven-qubit-qutrit/marginals/README.md) · [Source and exact checks](problems/seven-qubit-qutrit/marginals/arxiv/marginals.tar.gz)
+
 **Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
 
 <a id="p15"></a>
