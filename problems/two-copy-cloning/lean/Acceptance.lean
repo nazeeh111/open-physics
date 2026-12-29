@@ -1625,3 +1625,40 @@ example {e a b : ℝ} (ha : 0 ≤ a) (hb : b^2 ≤ (2*e/(1+e^2))^2)
 #print axioms Cloning.Pairs.residual
 #print axioms Cloning.Pairs.margin
 #print axioms Cloning.Pairs.score
+
+/-- A scalar consequence of the two worst error terms. -/
+example {h d L : ℝ} (small : 320000000000*d ≤ h)
+    (estimate : h/800-400000000*d ≤ L) : 0 ≤ L :=
+  Cloning.Cosines.spectral small estimate
+
+#print axioms Cloning.Cosines.Address
+#print axioms Cloning.Cosines.phase
+#print axioms Cloning.Cosines.ch
+#print axioms Cloning.Cosines.first
+#print axioms Cloning.Cosines.commute
+#print axioms Cloning.Cosines.last
+#print axioms Cloning.Cosines.unit
+#print axioms Cloning.Cosines.orthogonal
+#print axioms Cloning.Cosines.phases
+#print axioms Cloning.Cosines.shiftPhase
+#print axioms Cloning.Cosines.walsh
+#print axioms Cloning.Cosines.walshNorm
+#print axioms Cloning.Cosines.walshShift
+#print axioms Cloning.Cosines.contraction
+#print axioms Cloning.Cosines.privateChange
+#print axioms Cloning.Cosines.privateSquares
+#print axioms Cloning.Cosines.innerCoefficient
+#print axioms Cloning.Cosines.reverseBound
+#print axioms Cloning.Cosines.contribution
+#print axioms Cloning.Cosines.leakage
+#print axioms Cloning.Cosines.weights
+#print axioms Cloning.Cosines.factor
+#print axioms Cloning.Cosines.crossedSquare
+#print axioms Cloning.Cosines.mixedPositive
+#print axioms Cloning.Cosines.diagonalEleven
+#print axioms Cloning.Cosines.larger
+#print axioms Cloning.Cosines.robust
+#print axioms Cloning.Cosines.spectral
+#print axioms Cloning.Cosines.mismatch
+#print axioms Cloning.Cosines.table
+#print axioms Cloning.Cosines.passToScore
