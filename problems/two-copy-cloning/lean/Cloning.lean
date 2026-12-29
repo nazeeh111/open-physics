@@ -68,3 +68,4 @@ import Cloning.Short
 import Cloning.OneWay
 import Cloning.Routing
 import Cloning.Completion
+import Cloning.Pairs

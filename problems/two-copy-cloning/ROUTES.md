@@ -580,7 +580,7 @@ The [two-list proof](paper/routing.pdf#page=6) computes the overlap before the p
 
 Allowing an arbitrary unitary on the two fourth-label words led to a different search. We used lists before and after the unitary, added lists that change one set of coordinates at a time, and then tested a joint list with extra partial-trace identities. Even the joint numerical search left a negative eigenvalue of order $10^{-5}$ after accounting for the requested positive margin. The [new proof](paper/completion.pdf#page=8) explains what was missing. Flipping the second referee bit gives another optimal pattern in which the fourth label is used and both players always switch. We included those directions, separated the independent phases and checked a matrix with 14 independent null vectors. The remaining 662 directions admit a strict positive margin.
 
-The new certificate does not cover a response that also mixes the two words at the third label. A trial calculation allowed independent completions on the pairs $(1,6)$ and $(2,5)$, using the binary word labels of Figure 1. Even with the endpoint difference retained, a numerical fit of the enlarged form left a negative eigenvalue near $-0.06$. A failed search is inconclusive about the existence of a certificate.
+The fourth-label certificate by itself does not cover a response that also mixes the two words at the third label. A trial calculation allowed independent completions on the pairs $(1,6)$ and $(2,5)$, using the binary word labels of Figure 1. Even with the endpoint difference retained, a numerical fit of the enlarged form left a negative eigenvalue near $-0.06$. A failed search is inconclusive about the existence of a certificate.
 
 ## A failure of estimates using only the means
 
@@ -600,3 +600,20 @@ $$
 $$
 
 For $s>5$ this requires $s>5.2587$, whereas the cubic strategy has $s=\tau-4<5.198$. The four tests use different unitaries. They exclude a common choice of multipliers based on the means and give no higher game score. A trial formula adding the overlap of the two unitary lists passed the equality equations at the cubic example but failed on varying the phases. Full dependence on the two lists remains possible.
+
+## Moving two labels and testing independent changes
+
+The [two-label mixing calculation](paper/pairs.pdf) uses the endpoint inverse without dropping the difference term. Two changes of basis turn the bounded part of each response into a rotation. Negating its second output gives a reflection. Applying the real-part estimate to the two eigenspaces bounds each change by a sum in the other row. Using all linear combinations makes it possible to assign two positive matrix weights. The [tables](checks/pairs/README.md) verify this for both arrangements.
+
+We tried splitting a general rotation into two equal rotations, using one system of inner products across both steps. The numerical search left negative eigenvalues for a range of full angles. Separately, we tested three coordinate systems at once, with the endpoint, 01 and 10 bases on each side. The simple identities for unitary changes between all three led to an indefinite trial matrix. Both tests are inconclusive. A fourth-degree mixed-vector calculation with additional local variations still permitted numerical data at the current upper endpoint. They have no known realization as a strategy.
+
+There is also a specific loss when the involution in the [symmetric formula](paper/schmidt.pdf#page=4) is chosen independently of the gate. In that formula $W=U^\top S U$, $K=\operatorname{Tr}_1 U/2$ and $S$ swaps two qubits. Write $M=I_2\otimes X$, $P=I_2\otimes K$ and $g=4/(s-1)$. Before subtracting the endpoint disagreement, the quantity to bound by $s$ for $\|X\|=1$ is
+
+$$
+ \langle WM,M\Gamma W\rangle+2g\left(\|KX\|^2+
+ \langle P^\top S P M,M\Gamma W\rangle\right).
+$$
+
+Here $\Gamma$ transposes the first qubit only. Keep $W$ on the left of the first inner product and replace the two occurrences of $\Gamma W$ by $\Gamma W'$ with a freely chosen symmetric involution of the same signature. This fails even for rank one.
+
+Take private dimension two, $X=hh^\top$ for the first coordinate vector $h$ of the four-dimensional remaining input, and $v_i=|i\rangle\otimes(|00\rangle+|11\rangle)/\sqrt2$. We have $\langle v_i,Sv_j\rangle=\delta_{ij}/2$. Choose $U$ mapping $|i\rangle\otimes h$ to $(8v_i+3Sv_i)/\sqrt{97}$ and complete these orthonormal columns. Take $W'$ diagonal, positive on both of these input coordinates, with six positive and two negative signs in all. Then $M\Gamma W'=M$. The three terms inside the comparison, before the factors $2g$, are $169/97,361/388,361/388$. Their weighted sum is $(169+361g)/97>5.289>s$. This uses $s<5.19705$ and gives a failure only of the modified comparison. The original game uses the same $W$ in all three places.
