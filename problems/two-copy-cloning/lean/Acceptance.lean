@@ -1603,3 +1603,25 @@ example {X ell L a : ℝ} (ha : a < 1) (he : ell ≤ a*X)
 #print axioms Cloning.Completion.sharp
 #print axioms Cloning.Completion.oldPositions
 #print axioms Cloning.Completion.fourthLabel
+
+/-- A rotation on a pair of spaces with a bounded off-diagonal block
+has the required lower bound on the diagonal cosine. -/
+example {e a b : ℝ} (ha : 0 ≤ a) (hb : b^2 ≤ (2*e/(1+e^2))^2)
+    (hc : a^2+b^2=1) : (1-e^2)/(1+e^2) ≤ a :=
+  Cloning.Pairs.diagonal ha hb hc
+
+#print axioms Cloning.Pairs.halfAngle
+#print axioms Cloning.Pairs.diagonal
+#print axioms Cloning.Pairs.subtracted
+#print axioms Cloning.Pairs.inverseFactors
+#print axioms Cloning.Pairs.eliminate
+#print axioms Cloning.Pairs.signedRotation
+#print axioms Cloning.Pairs.involution
+#print axioms Cloning.Pairs.lowerRealPart
+#print axioms Cloning.Pairs.changes
+#print axioms Cloning.Pairs.reflection
+#print axioms Cloning.Pairs.gramExpansion
+#print axioms Cloning.Pairs.matrixWeight
+#print axioms Cloning.Pairs.residual
+#print axioms Cloning.Pairs.margin
+#print axioms Cloning.Pairs.score
