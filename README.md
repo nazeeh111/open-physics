@@ -34,6 +34,8 @@ The [quantum charging preprint](problems/battery-locality/paper/locality.pdf) pr
 
 [P3 · Statement](RESEARCH_PLAN.md#p3) · [Proof and checks](problems/battery-locality/README.md) · [Lean 4 proof](problems/battery-locality/lean/README.md) · [LaTeX source](problems/battery-locality/paper/arxiv/locality.tar.gz) · [Prior work](problems/battery-locality/PRIOR.md)
 
+A [companion study of initial entanglement](problems/battery-entanglement/README.md) gives the exact cost curve for Mathew’s matching battery. To reach power of order $\sqrt k$ with one active site per charging term, chargers with two energies need order $k$ initial bits. General static chargers need order $\log k$ bits in a fixed positive time window. Longer protocols attain this order of peak and average power from a product start. [Illustrated guide](problems/battery-entanglement/paper/guide.pdf) · [Manuscript](problems/battery-entanglement/paper/initial.pdf) · [Reproduction](problems/battery-entanglement/README.md#reproduce-the-result)
+
 The [Werner-state preprint](problems/werner-projective/paper/violation.pdf) gives a **Bell violation at $v=173/250$** on one copy with binary projective measurements and all outcomes retained. The integer inequality has $2^{22}$ settings per party. The certified ratio of classical bound to vector score is below $0.69199998948$. The proof also gives $K_{\mathrm G}(3)>10^6/691999$ by a limit through finite menus. [LaTeX and data](problems/werner-projective/paper/arxiv/violation.tar.gz) · [Two verification paths](problems/werner-projective/violation/README.md)
 
 Together with the [whole-sphere local model](problems/werner-projective/paper/band.pdf), this places the exact projective threshold in $0.69198527604950<v_c<0.691999$. The [earlier upper bound](problems/werner-projective/paper/gain.pdf) used Pokutta’s dyadic searches and the [transport proof](problems/werner-projective/paper/transport.pdf). Its finite examples violate at $0.692317$ and $0.692316$. [Earlier source and data](problems/werner-projective/paper/arxiv/gain.tar.gz) · [Checks](problems/werner-projective/gain/README.md)
@@ -180,6 +182,7 @@ The public arguments below cover the stated questions. The links distinguish the
 - `problems/multivariable-qsp/` holds the single-entry synthesis theorem, Lean proof and executable certificates.
 - `problems/cqc-2x3/` holds the all-rank complementary correlations proof, earlier papers and executable certificates.
 - `problems/battery-locality/` holds the square-root commutator theorem and its verification material.
+- `problems/battery-entanglement/` holds the ground-start power bounds, constructions, proofs and reproducible checks.
 - `problems/werner-projective/` holds the spherical model, finite witnesses and exact checks for the Werner visibility bounds.
 - `problems/seven-qubit-qutrit/` holds the necessary conditions, sharp deletion theorem, exact certificates and formal proofs.
 - `problems/two-copy-cloning/` holds the unrestricted bounds, restricted optima, strategies and formal checks.

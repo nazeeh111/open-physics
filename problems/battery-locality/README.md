@@ -4,6 +4,8 @@
 >
 > Pinned commit: [`7b1196e`](https://github.com/nazeeh111/open-physics/tree/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/battery-locality) · Paper: [locality.pdf](paper/locality.pdf) (blob `39dda83`) · [Lean theorem (qubit batteries)](lean/Battery/Qubit.lean) · [Lean README](lean/README.md) · [How to cite](#cite)
 
+**Companion result on initial states.** The [initial entanglement study](../battery-entanglement/README.md) addresses the separate power question from the ground space. It determines the product optimum and the relative entropy cost for Mathew’s matching, then quantifies how the permitted charger and the time window change the answer. The historical status above concerns the original locality result.
+
 [Paper (PDF)](paper/locality.pdf) · [LaTeX](paper/locality.tex) · [Source bundle](paper/arxiv/locality.tar.gz) · [Lean proof](lean/README.md) · [Reproduction](#reproduce-the-checks) · [Prior work](PRIOR.md)
 
 **The preprint proves $F(k)=\Theta(\sqrt{k})$.** The lower bound is realized by finite qubit systems. The converse is uniform in both system sizes, the number of interaction terms, and the effective charging locality $q$.
