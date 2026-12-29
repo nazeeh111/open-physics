@@ -67,3 +67,4 @@ import Cloning.Retained
 import Cloning.Short
 import Cloning.OneWay
 import Cloning.Routing
+import Cloning.Completion
