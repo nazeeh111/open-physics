@@ -8,7 +8,33 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 901 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 916 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+## Arbitrary fourth-label completions
+
+[Completion.lean](Cloning/Completion.lean) checks fifteen parts of the
+[unitary completion argument](../paper/completion.pdf). Both responses
+at 10 are free. At 01 the first three labels on each side have
+prescribed positions. The remaining positions admit any joint unitary
+with that player's spectator.
+
+* `transfer` proves the cross term identity for a common linear isometry.
+  `errorPair` and `rowBound` control a symmetric matrix error on vectors
+  by the maximum absolute row sum. `pivot`, `rounding`, `netMargin`
+  and `clear` check a scaled elimination step, the error comparison,
+  the numerical margin and subtraction of a kernel component.
+* `projectionDifference`, `recheck` and `cost` transfer the lower
+  bound on the retained coordinates to a loss for disagreement of the
+  two standard Bell tests. `score` and `sharp` give the normalized
+  inequality and its equality conditions.
+* `switch`, `oldPositions` and `fourthLabel` handle conservation in
+  a column and the earlier case in which some fourth-label mass
+  must stay at its original position.
+
+These are conditional results. The [exact verifiers](../checks/completion/README.md)
+handle the cubic matrix, null products and positive pivots.
+The translation of physical channels to the lists and the classification
+of all maximizing mixed rows are paper proofs.
 
 ## One unrestricted mixed response
 

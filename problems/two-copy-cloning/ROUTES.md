@@ -578,4 +578,25 @@ The approximation costs include $\sqrt{\Delta}/t$ and $t^2$ after normalizing th
 
 The [two-list proof](paper/routing.pdf#page=6) computes the overlap before the private rotations and the endpoint terms after them. The same rotation on two entries allows their inner product to move between lists. To handle a change of position we kept a squared norm of the original fourth-label entries and two squared norms of the linear term in the change. Charging both position sets at the same rate gives the first bound. The second spends less on the old positions, where the polar decomposition makes the change quadratic in a small mixing amplitude.
 
-Allowing an arbitrary unitary on the two fourth-label words led to a different search. We used lists before and after the unitary, added lists that change one set of coordinates at a time, and then tested a joint list with extra partial-trace identities. Even the joint numerical search left a negative eigenvalue of order $10^{-5}$ after accounting for the requested positive margin. This supplies neither a proof of impossibility for that search nor a better strategy. A fully unrestricted first response can also mix the other six words.
+Allowing an arbitrary unitary on the two fourth-label words led to a different search. We used lists before and after the unitary, added lists that change one set of coordinates at a time, and then tested a joint list with extra partial-trace identities. Even the joint numerical search left a negative eigenvalue of order $10^{-5}$ after accounting for the requested positive margin. The [new proof](paper/completion.pdf#page=8) explains what was missing. Flipping the second referee bit gives another optimal pattern in which the fourth label is used and both players always switch. We included those directions, separated the independent phases and checked a matrix with 14 independent null vectors. The remaining 662 directions admit a strict positive margin.
+
+The new certificate does not cover a response that also mixes the two words at the third label. A trial calculation allowed independent completions on the pairs $(1,6)$ and $(2,5)$, using the binary word labels of Figure 1. Even with the endpoint difference retained, a numerical fit of the enlarged form left a negative eigenvalue near $-0.06$. A failed search is inconclusive about the existence of a certificate.
+
+## A failure of estimates using only the means
+
+One way to use the [three-measurement formulation](paper/fixed.pdf) is to fix the unitaries on the right of the [two arrays](paper/oneway.pdf#page=3). Consider a scalar row of the resulting matrix problem. Write $u_{ij}=\overline W_{ij}x_j$, $v_{ij}=\overline V_{ij}y_i$, where $W,V$ have entries of modulus one. With $p=u_{00}+v_{00}$, $w=\sum_{ij}(u_{ij}+v_{ij})/4$ and $g=4/(s-1)$, the expression to dominate at that row is
+
+$$
+2\operatorname{Re}\sum_{ij}\overline{u_{ij}}v_{ij}+g(|w|^2+|p|^2)-\frac4{s^2-1}|p-w|^2.
+$$
+
+Try to pay for this by $x^*H x+y^*K y$ with Hermitian $H,K$ of diagonal $s$. The off-diagonal terms cancel on summing over the full orthogonal records. Allow arbitrary dependence on the four column means of $W$ and the four row means of $V$.
+
+This cannot work. Use a balanced sign vector $a$ and set $W_{ij}=(1+\mathrm i a_i a_j)/\sqrt2$. First use $V=W$ and $x=y=(1,1,1,1)$. Then use $V=\overline W$, $x=\mathrm i a$, $y=a$ for each of $(1,1,-1,-1),(1,-1,1,-1),(1,-1,-1,1)$. Every mean is $1/\sqrt2$. In all four tests $u=v$. Dividing by $\|x\|^2+\|y\|^2=8$, the first term is 4. The two quantities $(|w|^2+|p|^2,|p-w|^2)$ after the same division are $(9/2,5/2)$ in the first test and $(1/2,1/2)$ in each other test. Each list of input vectors has sum of outer products $4I$. Averaging thus forces
+
+$$
+ s\ge4+\frac{6}{s-1}-\frac4{s^2-1},\qquad
+ s^3-4s^2-7s+2\ge0 .
+$$
+
+For $s>5$ this requires $s>5.2587$, whereas the cubic strategy has $s=\tau-4<5.198$. The four tests use different unitaries. They exclude a common choice of multipliers based on the means and give no higher game score. A trial formula adding the overlap of the two unitary lists passed the equality equations at the cubic example but failed on varying the phases. Full dependence on the two lists remains possible.
