@@ -134,6 +134,8 @@ I(Q_A:Q_B)+I(R_A:R_B)
 
 #### Earlier results on P2
 
+**Near equality.** The [stability paper](problems/cqc-2x3/paper/rigidity.pdf) bounds distance to the equality states by $10^5 G_2^{1/4}$ in the full trace norm and proves that the exponent is optimal. The global estimate uses the earlier computer-assisted bound. A separate analytic argument gives the sharp coefficient $1/24$ for aligned marginals. The [formal development](problems/cqc-2x3/lean/Rigidity.md) checks the six-cycle estimate, the loss bounds on the small square and product estimates on several closed regions. It identifies the extra operator estimate needed for the product bound near two fair means. This extra step only concerns the strengthening.
+
 **The range at fixed data.** The [illustrated paper](problems/cqc-2x3/paper/fiber.pdf) constructs states of every rank that reproduce both observed tables exactly. If each cell lies within $10^{-4}$ of $1/6$, every rank from two to six realizes the entire gap interval $[0.0002,1.96]$ bits. The [Lean interpolation theorem](problems/cqc-2x3/lean/Fiber.md) takes two verified endpoints as hypotheses. The paper supplies the endpoint construction.
 
 **Separate estimates.** A [stability bound](problems/cqc-2x3/paper/axis.pdf) quantifies the loss at a fair readout. The [three-pair paper](problems/cqc-2x3/paper/trine.pdf) gives the minimum gap at fixed total coherence in its family. The [projective inequality in Lean](problems/cqc-2x3/lean/Trine.md) starts with the entries of the density operator and needs no finite table hypothesis.

@@ -14,6 +14,8 @@ The two terms on the left are classical mutual informations of separate measurem
 
 **A test using one measured table.** The [seven-page note](paper/price.pdf) bounds the unknown second table using a dephased reference. It gives certified gaps for entangled families of every rank. [Lean proof of the bound](lean/Transport.md) · [LaTeX](paper/price.tex) · [Source and verifier](paper/arxiv/price.tar.gz)
 
+**How close is a state to equality?** The [illustrated paper](paper/rigidity.pdf) proves that a state with gap $G_2$ bits lies within $10^5 G_2^{1/4}$ of a product or a classical record in the full trace norm. The exponent is optimal. When both marginals are diagonal in one measured setting, a six-cycle gives a separate sharp estimate. Figure 1 compares two gaps with the same observed tables. [Lean coverage and reproduction](lean/Rigidity.md) · [LaTeX](paper/rigidity.tex) · [Source and checks](paper/arxiv/rigidity.tar.gz)
+
 **What can the same two tables hide?** With all twelve cells fixed close to $1/6$, the [fixed-table paper](paper/fiber.pdf) realizes every gap from 0.0002 to 1.96 bits at each rank from two to six. Figure 1 follows one family with uniform probabilities. [Formal coverage](lean/Fiber.md) · [LaTeX](paper/fiber.tex) · [Source and checks](paper/arxiv/fiber.tar.gz)
 
 **A sharp gap for three orthogonal pairs.** The [illustrated paper](paper/trine.pdf) shows how three equally spaced qubit states arise from a qutrit measurement. It gives a sharp gap at fixed coherence, with entangled examples of full rank. [Proof and Lean coverage](lean/Trine.md) · [LaTeX](paper/trine.tex) · [Source and checks](paper/arxiv/trine.tar.gz)
