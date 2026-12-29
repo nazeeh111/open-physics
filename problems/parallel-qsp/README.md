@@ -46,6 +46,8 @@ Start with [a worked example](tradeoffs/START.md) or the [short paper on two qua
 
 The [illustrated guide](tradeoffs/guide/guide.pdf) shows how the signals change with the split. For [three locations](tradeoffs/rates/README.md) the sharp power is $\lfloor k^2/4\rfloor/k$. For [roots in a vertical strip](tradeoffs/strip/README.md) of half-width $1/\sqrt2$ the exact worst case reduces to a real partition inequality. The [divisor study](tradeoffs/shifts/README.md) asks how much the shape must change if one alters the degree using a limited number of roots.
 
+For [up to four distinct complex roots](tradeoffs/clusters/clusters.pdf) the upper and lower powers match at exact balance, with a constant to the power $k$ allowed. The [optimizer](tradeoffs/clusters/README.md) works directly with large real-root multiplicities. Two further results concern [the number of logarithmic moments needed for polynomial control](tradeoffs/moments/moments.pdf) and [exponential control at four complex sites](tradeoffs/pressure/pressure.pdf).
+
 The [companion on approximation and measurement](tradeoffs/README.md) makes the endpoint construction quantitative uniformly in the number of bins. It treats the loss from reoptimizing subsets, degree slack, precision, scoring all outcomes and statistical estimation. Its [factorizer and verifier](tradeoffs/software/README.md) include a matching solver for quadratic factors and separate proofs of optimality on higher-degree examples. The [Gaussian analysis](tradeoffs/paper/gausslaw.tex) classifies the cost at each fixed cap under near-best polynomial accuracy. For one walk model the [budget calculation](tradeoffs/software/gauss_budget.py) proves a minimum of 61,820 calls for the specified sufficient rule.
 
 ## What is proved

@@ -59,10 +59,14 @@ The [formal proof](bridge/README.md) covers the balanced order with explicit, we
 
 ## Does root geometry help?
 
-Yes. Two simple tests lead to different guarantees.
+Yes. The number and location of the roots both matter.
 
-* **Count distinct locations.** At most three distinct roots of the amplitude, counted once per location, give the sharp exponent $\lfloor k^2/4\rfloor/k$ at fixed $k$. The [solver](rates/README.md) can compare two ways of assigning them. For $x^{44}(1-x^2)^2$, restarting the allocation of the exceptional roots at the first slot reduces $K^2$ from about 244 million to 19.20. On another supplied example the reverse choice wins.
+* **Count distinct locations.** At most [four distinct roots](clusters/clusters.pdf) of the amplitude, counted once per location, give the sharp exponent $\lfloor k^2/4\rfloor/k$ at fixed $k$. For three sites the [solver](rates/README.md) can compare two ways of assigning them. For $x^{44}(1-x^2)^2$, restarting the allocation of the exceptional roots at the first slot reduces $K^2$ from about 244 million to 19.20. On another supplied example the reverse choice wins.
 * **Check horizontal position.** If every complex root has real part between $-1/\sqrt2$ and $1/\sqrt2$, every factor has a maximum at one of the two endpoints. The [strip solver](strip/README.md) then checks exact rational costs for rational root coordinates, even when every root is different. With eight slots, allowing one root outside this strip raises the sharp power of $q$ from zero to $7/8$. Four exceptions already give power two. [Figure 1](strip/strip.pdf#page=2) shows all the intermediate powers.
+
+The same exponent can hide large differences on an individual input. In [one four-site example](clusters/README.md) a cyclic split of 300 million roots costs roughly $3.20\times10^{13}$. A different split costs about $18.02444$, and the verifier proves that no split at those degrees can improve it. The solver compares the cost of assigning one more copy of a root to each factor.
+
+Another way to summarize the roots is to expand the logarithm of the magnitude on the interval in cosines. At four locations six suitably scaled coefficients give [a polynomial bound](moments/moments.pdf) at fixed width. With five, the cost can grow exponentially in their size. The [five-coefficient proof](pressure/pressure.pdf) shows that it grows no faster. These results use balanced degrees.
 
 For a different question about changing a factor's degree, the [seven-root calculation](shifts/README.md) compares adding one root with removing one and adding two. It controls the variation of the ratio between old and new magnitudes. This can matter in a rounding proof even if another assignment is much cheaper.
 

@@ -1,0 +1,295 @@
+\section{An optimizer for two large multiplicities}\label{sec:marginal}
+
+In the opening example, the cyclic allocation costs
+about $3.2\cdot10^{13}$. An optimal split costs less than $19$. To
+certify it we need the norms of only $23$ distinct polynomials,
+including the full product. This is possible because the roots occupy
+four sites and just three copies lie outside the two most frequent
+sites.
+
+The algorithm uses convexity of the log norm as a function of the
+counts, also used in \cite[Section~10]{Quantitative} for optimization
+with binary multiplicities. The relevant discrete optimization
+principle is classical marginal allocation \cite{Federgruen}. We give
+a direct method with a checkable lower bound on the optimum.
+
+\subsection{Reducing the number of counts}
+
+Choose two sites $a,b$ with multiplicities $m_a,m_b$. A \emph{table}
+specifies how to distribute every other site between the $k$ slots.
+Keep tables with at most $q$ entries in each slot and identify tables
+that differ by a permutation of slots. For a fixed table, let $H_j$
+be the monic product of the roots already placed in slot $j$ and
+$c_j=q-\deg H_j$. If $t_j$ copies of $b$ go to that slot, its log
+norm is
+\[
+ f_j(t_j)=\log\big\|H_j(x)(x-a)^{c_j-t_j}(x-b)^{t_j}\big\|_\infty .
+\]
+The remaining constraints are $0\le t_j\le c_j$, $t_j$ integral,
+and $\sum_j t_j=m_b$. They are feasible since $\sum_j c_j=m_a+m_b$.
+
+\begin{prop}\label{prop:marginal}
+For arbitrary complex sites, fix a table and a feasible allocation.
+Let $E$ be any nonnegative upper bound on the saving in $\sum_j f_j$
+from every feasible exchange of one $b$ for one $a$ between two
+slots. Then the allocation is within $\min(m_a,m_b)E$ of the minimum
+for that table. In particular, if no exchange improves the sum, the
+allocation is optimal for the table.
+\end{prop}
+
+\begin{proof}
+On the interval with the finitely many root locations deleted,
+the log magnitude is affine in $t_j$. Its supremum gives $f_j$
+at integer arguments by continuity of the product, and gives
+a finite convex extension to $[0,c_j]$. Thus the marginal costs
+\[
+ d_j(v)=f_j(v)-f_j(v-1),\qquad 1\le v\le c_j ,
+\]
+are nondecreasing. To reach any other allocation with this table,
+move copies of $b$ from slots that must lose them to slots that
+must gain them. Each donor's removable marginal can only decrease
+and each recipient's next marginal can only increase. Every
+exchange therefore saves at most $E$. At most $\min(m_a,m_b)$
+exchanges suffice.
+\end{proof}
+
+The test requires at most three row norms per slot, for the current
+count and its two neighbors. Subtracting the full log norm gives a
+bound on $\log K$. Take the minimum of the lower bounds over the
+tables and the smallest certified upper bound among all feasible
+allocations tried.
+
+\subsection{Finding an allocation without listing its increments}
+
+With exact comparisons one can choose the $m_b$ cheapest entries
+from the $k$ sorted lists $d_j$, breaking ties to take prefixes.
+Efficient selection from sorted lists is well studied
+\cite{Selection}. We describe a simple rule that also tolerates
+inexact comparisons.
+
+Suppose we can estimate each marginal with absolute error at
+most $\epsilon$. With $s>0$ entries still to take and $l$ nonempty
+lists, set $p=\max(1,\lfloor s/l\rfloor)$. In each list inspect the
+$p$th remaining entry, or its last entry if shorter. Choose the
+smallest estimate. Accept that entire prefix of its list and repeat.
+
+\begin{prop}\label{prop:prefix}
+The rule uses $O(k^2(1+\log(m_b+1)))$ marginal evaluations and loses
+at most $2m_b\epsilon$ in the sum of log norms on its table.
+\end{prop}
+
+\begin{proof}
+Let $v\le p$ be the length of the chosen prefix. In any optimum
+for the remaining $s$ entries, say $w$ entries come from this list.
+If $w<v$, at most $(l-1)(p-1)\le s-v$ entries in other lists lie
+strictly before their inspected positions. Hence we can remove
+$v-w$ entries at or beyond those positions, removing from the
+ends of the selected prefixes. Each removed cost is at least the
+last chosen cost minus $2\epsilon$. Replacing them by the missing
+entries increases cost by at most $2(v-w)\epsilon$. If $w\ge v$
+there is no loss. Iterating proves the error bound.
+
+Each step either exhausts a list or removes at least $s/(2k)$
+entries. There are $O(k(1+\log(m_b+1)))$ steps, each inspecting
+at most $k$ lists.
+\end{proof}
+
+\paragraph{\emph{Dependence on the smaller multiplicities.}}
+Suppose $r$ copies lie outside $a,b$. There are at most $B_r$
+tables, where the Bell number $B_r$ counts partitions of $r$
+labeled objects. Discard blocks larger than $q$ and partitions
+with more than $k$ blocks. Then forget labels and append empty
+slots. At most $r$ slots already contain a root. For $e$ empty
+slots use just one list, repeating each marginal of an empty slot
+$e$ times. A prefix of length $e u+v$, $0\le v<e$, gives $u+1$
+copies of $b$ to $v$ slots and $u$ to the rest. Thus
+\[
+ O\bigl(B_r(r+1)^2(1+\log n)\bigr)
+\]
+marginal evaluations suffice, with at most $r+2$ distinct final
+rows per table. Individual evaluations still require arithmetic on growing integers.
+The bound may be large even for a moderate $r$. The programs
+below use explicit slots and enumerate multiplicities of the
+remaining sites directly.
+
+\subsection{Certifying maxima on the full interval}
+
+For rational real sites each row can be checked using only
+integer arithmetic. Take an accuracy parameter $T\ge1$ and
+let $\beta$ be the bit length of $n$. Multiply all coordinates
+by $S=D2^L$, where $D$ is a common denominator of the sites and
+$L=T+4\beta+10$. Write $Z_i=Sz_i$. In these coordinates
+the interval is $[-S,S]$. In a row with counts $u_i$, cut at the
+interior roots having positive count. On each open gap
+\[
+ \frac{d}{dy}\log\left|\prod_i ((y-Z_i)/S)^{u_i}\right|
+        =\sum_{i:u_i>0}\frac{u_i}{y-Z_i}
+\]
+decreases strictly. Supply a closed bracket of length at most
+one with integer endpoints, avoiding the occupied roots. At its
+left end check a nonnegative derivative unless that end is the
+left boundary of the gap. At its right end check a nonpositive
+derivative unless it is the right boundary. These tests locate
+a maximum for every gap, including the exterior ones. Bisection
+produces the brackets.
+
+Indeed an interior stationary point lies between two occupied
+sites. If their nearest distances on the left and right are $A,B$,
+the derivative equality implies $1/A\le n/B$ and $1/B\le n/A$.
+As $A+B\ge2^L$, both distances are at least $2^L/(n+1)$.
+A maximizing domain endpoint is at least $2^L$ from any occupied
+site. Thus bisection can avoid the poles. For distance $d$ from
+a bracket to an occupied site, use $\log(d/S)$ for the lower
+term and add at most $1/d$ for the upper term.
+
+\paragraph{\emph{Rounding control.}}
+Let $H$ be the bit length of $\max(S,\max_i|Z_i|)$, $h$ the
+bit length of $H$ and $p=25+2T+4\beta+2h$. All logarithms use
+units of $2^{-p}$. Write $d/S=2^j v$ with $1\le v<2$. For
+$v$ and for $2$ use $z=(v-1)/(v+1)$ and
+\[
+ \log v=2\sum_{i=0}^{m-1}\frac{z^{2i+1}}{2i+1}+\rho,\qquad
+ 0\le \rho\le\frac{3}{4\cdot9^m},\qquad
+ m=\lceil p/3\rceil .
+\]
+The tail bound follows from $z\le1/3$. Round $z$ and $z^2$
+outward, generate the odd powers by multiplication by the
+enclosed $z^2$, and round each product and each summand outward.
+The power intervals have width at most four units. Indeed each
+multiplication takes width $w$ to at most $3+w/8$, since the
+upper bounds on $z^2$ and on the powers are at most $1/8$
+and $1$. Each summand costs at most ten units of width, so
+the series including its tail costs at most $4p$. Since
+$|j|\le H+1$, and $d\ge2^{L-\beta-1}$, the row log norm has
+an enclosure of width at most
+\[
+ n\bigl(2^{1+\beta-L}+(1+4p(H+2))2^{-p}\bigr)
+      \le \epsilon=2^{-T-2\beta-8}.
+\]
+For the last inequality use $n<2^\beta$, $H<2^h$ and
+$p\le32\cdot2^{T+\beta+h}$. The same bound holds for the full
+log norm. For selecting prefixes, evaluating the lower series
+bounds at the left bracket endpoints gives estimates below the
+true row values by at most $\epsilon$. Differences of these
+estimates have absolute error at most $\epsilon$.
+
+\paragraph{\emph{Width of the final certificate.}}
+By Proposition~\ref{prop:prefix} any one exchange can save at most
+$2n\epsilon$ on the proposed rows. Using intervals for the four
+terms in that exchange gives an upper bound at most
+$(2n+4)\epsilon$. By Proposition~\ref{prop:marginal} the resulting
+table interval has width at most
+\[
+       (k+1)\epsilon+n(2n+4)\epsilon<2^{-T}.
+\]
+Taking minima preserves the width bound. The checker can also
+certify an exact minimizer if it separates the best upper bound
+from the competing lower bounds and verifies that its own table
+admits no improvement. Exact cancellation helps with ties.
+The checker recognizes powers of the same row and reflection
+of the interval.
+
+\paragraph{\emph{Equal products at exact maxima.}}
+There is a short test for a rational gap maximum, even between
+adjacent lattice points. In a row of degree $m$, the log derivative
+in $D x$ has an integer numerator with leading coefficient $m$
+after clearing its distinct poles. Hence a rational interior
+maximizer satisfies $m D x\in\mathbb Z$. The bracket for $m D x$
+has length at most $m/2^L<1$. Test the sole possible integer by
+the derivative and include the domain endpoints. A rational
+maximum gives a product of powers of the rational distances
+$|y-Z_i|/S$. For equality we use the greatest common
+divisor test of
+\cite[Proposition~2.1]{Products}. Collect the ratio of two products
+as integer bases with signed exponents. For $u>0>v$ and
+$g=\gcd(a,b)>1$, use the identity
+\[
+          a^u b^v=(a/g)^u(b/g)^v g^{u+v}.
+\]
+Merge repeated bases and discard zero exponents and bases equal
+to one. Each step decreases the product of distinct remaining
+bases by at least a factor of two. Once no such pair remains,
+the numerator and denominator are coprime, so equality holds
+exactly when both are empty. This uses no expansion of large
+powers. It also checks tied maxima in different gaps.
+For example, the four roots $-4,-1/4,-1/10,1$ give two cheapest
+pairings with products of quadratic norms
+$(11/2)(3/2)=6(11/8)=33/4$. With a bracket alone, a comparison
+can remain unresolved. The enclosure still applies.
+
+\subsection{Two exact four-site computations}\label{sec:large-examples}
+
+The two inputs below have rational sites. All displayed decimals
+in the input data are exact. For the first, take $k=3$,
+$q=10^8$ and use the following order of sites and multiplicities.
+\[
+ \begin{array}{r@{\qquad}r}
+ -0.7071067271617313 &149\,999\,999\\
+  0.7071067642984683 &149\,999\,998\\
+ -1&2\\
+  1&1
+ \end{array}
+\]
+First place the copies of $-1$ in slots $1,2$ and the copy of
+$1$ in slot $1$. Give the positive interior site the counts
+$(50\,000\,000,49\,999\,999,49\,999\,999)$, then try
+$(49\,999\,998,50\,000\,003,49\,999\,997)$.
+Fill each slot with the negative interior site. This transfer
+lowers $K$ from about $4.26\cdot10^8$ to about $2.53\cdot10^5$.
+There is a larger gain from moving the two endpoint types to
+disjoint slots. An optimal count matrix, with one slot per row, is
+\[
+ \begin{pmatrix}
+ 50\,000\,007&49\,999\,992&0&1\\
+ 49\,999\,996&50\,000\,003&1&0\\
+ 49\,999\,996&50\,000\,003&1&0
+ \end{pmatrix}.
+\]
+It gives $2.891728438637409\le\log K\le2.891728438637410$.
+
+For the second, take $k=4$, $n=65\,536$ and sites
+$-1,z,1-d,1$ with counts $2,n-34,31,1$, where
+\[
+ z=-0.0021654619260743847,\qquad d=0.00015374506994760953 .
+\]
+Put one $-1$ in each of the first two slots. Allocate eight
+roots from $\{1-d,1\}$ per slot, then try $(9,9,7,7)$.
+Fill at $z$. In each trial choose the best of all four positions
+of the copy of $1$. The second trial attains the optimum when
+the $1$ goes to either of the last two slots.
+
+\begin{table}[ht]
+\centering
+\caption{Log cost divided by $\log n$, rounded to six decimal
+places. The cyclic rule visits slots in order, continuing through
+the input sites as listed. The two trials are specified in the text.
+Each last entry has a certificate of global optimality.}
+\label{tab:large-counts}
+\begin{tabular}{r@{\quad}rrrr}
+\toprule
+Degree $n$ & Cyclic & First trial & Second trial & Minimum\\
+\midrule
+$300\,000\,000$ & $1.593074$ & $1.017914$ & $0.637401$ & $0.148147$\\
+$65\,536$       & $1.302929$ & $1.215240$ & $0.774100$ & $0.774100$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In both cases the two remaining multiplicities are $2$ and $1$.
+They give $18$ and $40$ labeled tables, respectively, each
+reducing to four up to permutations. The certificates include
+$23$ and $20$ distinct rows including the full product.
+The figures in Table~\ref{tab:large-counts} describe these finite inputs.
+They give no limiting exponent.
+
+\paragraph{\emph{Reproduction.}}
+The supplied checker uses $T=70$. It checks the input counts,
+every gap of each listed polynomial, coverage of the tables and
+all feasible exchanges. It does not call the optimizer. On eight
+smaller inputs we also bounded all $964$ labeled count matrices
+directly by subdivision in the Bernstein basis. On each subinterval
+the absolute endpoint values give a lower bound and the largest
+absolute Bernstein coefficient gives an upper bound by positivity
+and partition of unity. These checks used exact rational
+arithmetic. The accompanying instructions specify the file
+format, the extra numerical checks and the limits on enumeration.

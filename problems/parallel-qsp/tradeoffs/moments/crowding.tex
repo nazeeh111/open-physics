@@ -1,0 +1,238 @@
+\section{When exceptional copies must share a slot}
+\label{sec:crowding}
+
+The deficit budget does not say which slots may receive an
+exceptional copy. Suppose a circuit design fixes this choice in
+advance, including the exact number of copies in every slot.
+Placing many of them in one slot moves its useful test point away
+from the endpoint. This produces a second cost.
+
+\begin{thm}\label{thm:crowding}
+Use the family \eqref{eq:ourP}, with the notation and range of
+Theorem~\ref{thm:counter}. Prescribe any integers
+$0\le e_\nu\le q$ with $\sum_\nu e_\nu=a$.
+Put
+\[
+ J=\{\nu:e_\nu=0\},\qquad
+ C=\sum_\nu(e_\nu-1)_+,\qquad
+ H=r|J|\lambda,\qquad A=\sum_{\nu:e_\nu>0} e_\nu\log e_\nu.
+\]
+Thus $|J|=k-a+C$ and $H=h_k\lambda+Cr\lambda$.
+The budget $D_0$ is feasible exactly when $D_0\ge C$.
+For $D_0\ge C$ the minimum ratio subject to these counts and the budget satisfies
+\[
+ \log\mathcal K(e,D_0)
+   =\max\left\{H\Phi_m\left(\frac{D_0-C}{H}\right),A\right\}+O_m(k)
+\]
+uniformly over all such choices.
+\end{thm}
+
+\begin{proof}
+Write $I$ for the occupied slots, the complement of $J$.
+The deficits at an occupied slot sum to at least $e_\nu-1$.
+A baseline assignment starts each frequent site at $L$ copies,
+then removes any $e_\nu-1$ of these copies at each occupied slot.
+This is possible since $q=mL+1$. Redistribute the removed copies
+and the $k-a$ extra copies of the first frequent root, putting
+one in each free slot. This has deficit $C$. Its count changes
+$v^0_{\nu i}$ satisfy $\sum_i|v^0_{\nu i}|\le1+e_\nu$.
+
+\emph{Lower bounds.}
+If $D_0-C\le H\tau_m$, then $D_0=O_m(k\lambda)$.
+Use the group comparison in the proof of Theorem~\ref{thm:flow}
+before replacing $H$ by the smaller $h_k\lambda$.
+It gives $H\Phi_m((D_0+k)/H)-O_m(k)$.
+The Lipschitz estimate absorbs $C+k\le2k$.
+For larger budgets keep all $|J|$ free slots in the argument
+using the exact annihilator \eqref{eq:dual}. The resulting
+bound is $H/m-O_m(k)$, since $\epsilon\lambda=O(1)$ and
+the error in the mass of the annihilator is $O_m(\epsilon)$.
+
+There is a second test even when the budget is unlimited.
+For each occupied slot test at $1-\eta e_\nu/L$, using a fixed
+$\eta>0$ so small that the entire test interval remains a fixed
+distance from every frequent root. This is possible since
+$e_\nu/L\le m+1$. Test the free slots at $1$.
+The change of all frequent log distances in the slot from
+their values at $1$ is $O_m(e_\nu)$, as there are at most
+$q$ of them. The exceptional term is
+$-e_\nu\lambda+e_\nu\log e_\nu+O_m(e_\nu)$ when present.
+Summing and using \eqref{eq:raising}, the terms in $\lambda$
+cancel because $kr=a$. The extra $k-a$ frequent copies cost
+$O_m(k)$. Subtracting \eqref{eq:full} times $k$ leaves
+$A-O_m(k)$.
+
+\emph{A common direction.}
+Let $T=\max\{0,(D_0-C-2(m-1)k)/H\}$.
+Choose an optimizer $\alpha$ for \eqref{eq:frontier} at
+$\min(T,\tau_m)$. Put $\phi=\Phi_m(T)$ and
+$y=\mathbf e_0+\sum_i\alpha_i f_i$.
+Then $y_0=\max_j y_j$.
+Otherwise a small contraction of $\alpha$ by a factor $1-t$
+would replace $y$ by $(1-t)y+t\mathbf e_0$.
+Its maximum would scale by $1-t$ and its minimum could only
+increase relative to that scaling. This contradicts optimality
+since $\phi>0$.
+Moreover
+\[
+                     \|\alpha\|_1\le K_m(1-\phi)
+\]
+for a constant $K_m$. For $m>1$ this follows from the chord
+joining $(0,1)$ to $(\tau_m,1/m)$ above the convex graph.
+For $m=1$ take $\alpha=0$.
+
+Fix a sufficiently small constant $\delta>0$ depending only on $m$.
+For $\nu\in I$ put
+\[
+ h_\nu=(e_\nu-r)\lambda,\qquad
+ b_\nu=
+ \begin{cases}
+  \log(e_\nu)/\lambda & e_\nu\le\delta L,\\
+  1 & e_\nu>\delta L.
+ \end{cases}
+ \qquad
+ \bar b=H^{-1}\sum_{\nu\in I}h_\nu b_\nu.
+\]
+We have $\sum_{\nu\in I}h_\nu=H$ and $0\le b_\nu\le1$.
+Also $H\bar b=A+O_m(k)$. In the first case the difference
+per slot is $r\log e_\nu$. In the second,
+$|\log(e_\nu/L)|=O_{m,\delta}(1)$ and $\lambda=O_\delta(e_\nu)$.
+All constants used to choose $\delta$ below are independent of it.
+
+Set $u=\max\{\phi,\bar b\}$. If $\phi<1$, multiply $\alpha$ by
+$(1-u)/(1-\phi)$ and update $y$ accordingly. If $\phi=1$ we
+already have $\alpha=0$. The updated list still peaks at zero,
+has oscillation $u$ and satisfies
+$\|\alpha\|_1\le K_m(1-u)$. Indeed the minimum occurs away
+from zero and scales by the contraction factor, while the
+zeroth coordinate also receives the complementary weight.
+Choose an index $j_*\ne0$ attaining the minimum.
+
+For $\bar b<1$ put
+\[
+             \theta_\nu=\frac{1-b_\nu}{1-\bar b}\quad(\nu\in I).
+\]
+Then $\sum_{\nu\in I}h_\nu\theta_\nu=H$ and
+$\theta_\nu(1-u)\le1-b_\nu$.
+The key property of the rescaled occupied list
+$y^{(\nu)}=\mathbf e_0+\theta_\nu(y-\mathbf e_0)$ is
+\[
+ y^{(\nu)}_0-y^{(\nu)}_{j_*}
+                 =1-\theta_\nu(1-u)\ge b_\nu .
+\]
+All lists retain $j_*$ as a minimum, while a slot with many
+exceptional copies gets more room at the endpoint.
+If $\bar b=1$, all occupied slots have $b_\nu=1$,
+$\alpha=0$ and $y_{j_*}=0$. Use $\theta_\nu=0$ throughout.
+In this case every use of the mass identity below is multiplied
+by $\alpha$ or by $y_{j_*}$.
+
+\emph{Integer counts.}
+Add the following real corrections to the baseline rows,
+\[
+              z_\nu=
+        \begin{cases}
+          r\lambda\,\alpha & \nu\in J,\\
+          -h_\nu\theta_\nu\,\alpha & \nu\in I.
+        \end{cases}
+\]
+They have zero row and column sums. Their total negative mass
+is $H\|\alpha\|_1$, since the two groups apply opposite multiples
+of a common vector with equal total weight.
+Round each of the first $m-1$ columns by taking differences of
+floors of its consecutive partial sums, starting with zero.
+This preserves its sum and changes each entry by less than one.
+Choose the last column to restore the row sums. Its sum is then
+zero too, and its errors are bounded by $m-1$. Zero rows remain
+zero, even in the middle of the list. The resulting counts have
+the prescribed totals and degree. The deficit is at most
+\[
+                 C+H\|\alpha\|_1+2(m-1)k\le D_0
+\]
+when $T>0$. If $T=0$ no correction is made and the cost in
+deficits is $C$.
+
+Write $V_\nu=\sum_i|v_{\nu i}|$ for the final count changes
+relative to the initial $L$ places per frequent site.
+Free slots satisfy $V_\nu=O_m(1+\lambda)$.
+At occupied slots with $e_\nu\le\delta L$,
+\[
+ V_\nu\le K'_m e_\nu(1+\log(L/e_\nu)).
+\]
+Indeed $\theta_\nu\|\alpha\|_1\le K_m(1-b_\nu)$.
+Consequently $V_\nu/L$ is as small as needed by first choosing
+$\delta$ small and then $L$ large. Also
+\[
+             (\lambda+V_\nu)^2/L=O_m(1+e_\nu)
+\]
+by boundedness of $x(1+\log(1/x))^2$ on $(0,1]$.
+Thus these counts are nonnegative. Occupied slots with
+$e_\nu>\delta L$ retain their feasible baseline counts.
+
+\emph{Continuous maxima.}
+For a free slot or an occupied slot with $e_\nu\le\delta L$,
+write $g_\nu=y$ or $g_\nu=y^{(\nu)}$, respectively.
+Uniformly in these slots, with $0\log0=0$,
+\[
+ \log\|P_\nu\|\le D+
+ \max_j\left\{(r-e_\nu)\lambda(g_\nu)_j+
+               e_\nu\log e_\nu\,\mathbf1_{\{j=0\}}\right\}
+ +O_m(1+e_\nu),
+\]
+where $D$ is the reference log norm in \eqref{eq:full}.
+To see this, work first near an extremum. The variations in
+\eqref{eq:profile} and the changes of the frequent counts together
+cost $O_m((\lambda+V_\nu)t)$ at distance $t$.
+Absorb this in half the negative term and a remainder
+$O_m((\lambda+V_\nu)^2/L)$, using $t\ge t^2$ for $0\le t\le1$.
+The other half at the first endpoint gives
+\[
+ \sup_{t>0}\{e_\nu\log t-cLt/2\}
+       =-e_\nu\lambda+e_\nu\log e_\nu+O_m(e_\nu)
+\]
+for positive $e_\nu$. At the other extrema use $e_\nu\log2$.
+Replacing the perturbed frequent columns by $f_i$ in the
+count corrections costs $O_m(\epsilon V_\nu)=O_m(1+e_\nu)$.
+The baseline and rounding terms also cost $O_m(1+e_\nu)$.
+
+To check the estimate off these neighborhoods, put
+$U_\nu=\max_i(-v_{\nu i})_+$. Factor out
+$Q_\epsilon^{L-U_\nu}$ and bound each remaining linear factor
+by two. By the fixed gap the resulting log bound is
+$L\log b-c' L+O_m(1+V_\nu)$ for a fixed $c'>0$.
+The right side of the proposed estimate before replacing
+columns and dropping the baseline is at least
+$D-O_m(V_\nu)$, by taking any nonzero test index.
+This comparison holds for the same sufficiently small
+$\delta$ and large $L$ chosen above.
+For the remaining occupied slots $e_\nu>\delta L$, use the
+crude bound $q\log2\le D+O_{m,\delta}(e_\nu)$.
+
+The free maxima contribute $H y_0$ above the reference value.
+At a small occupied slot, the excess of the first test over
+the one at $j_*$ is at most
+$e_\nu\log e_\nu-h_\nu b_\nu=r\log e_\nu=O(e_\nu)$.
+The contribution there is thus at most
+$-h_\nu\theta_\nu y_{j_*}+O_m(1+e_\nu)$.
+The same bound holds at a large occupied slot since its
+$\theta_\nu$ is zero. Summing and subtracting \eqref{eq:full}
+times $k$ proves the upper bound $H(y_0-y_{j_*})+O_m(k)$.
+Finally this equals $H u+O_m(k)$, the asserted quantity by
+the Lipschitz estimate and the estimate of $H\bar b$.
+\end{proof}
+
+If only the number $t$ of occupied slots is specified, then
+$\lceil a/q\rceil\le t\le a$ and $C=a-t$.
+For fixed $t$ the first term of the maximum is unchanged.
+The second is minimized by making the positive counts differ
+by at most one, by convexity of $x\log x$.
+The minimum lies between $a\log(a/t)$ and $a\log(2a/t)$,
+so one may use $a\log(a/t)$ up to the same $O_m(k)$ error.
+
+For example, take $t=1$ when $a\le q$, with no budget limit.
+The log cost is
+\[
+        \max\{(a-r)\lambda/m,\ a\log a\}+O_m(k).
+\]
+If $k=L^{\xi+o(1)}$ with $0<\xi<1$, the ratio to $k\log L$
+therefore tends to $\max\{1/m,\xi\}/2$.

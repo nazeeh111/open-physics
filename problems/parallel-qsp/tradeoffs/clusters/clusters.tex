@@ -1,0 +1,301 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.88in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={Optimal polynomial factorization at four root locations}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareMathOperator{\osc}{osc}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\title[Optimal polynomial factors at four root locations]{Optimal polynomial factorization\\
+at four root locations}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Norms of products, polynomial factorization, parallel quantum signal processing, discrepancy, discrete convexity}
+\begin{document}
+\begin{abstract}
+We partition the roots of a degree-$kq$ polynomial into $k$ factors
+of degree $q$. The cost is the product of their uniform norms on
+$[-1,1]$ divided by the norm of the original polynomial.
+With at most four distinct complex roots the worst optimal cost
+lies between $(2q)^h$ and $C^k q^h$, where $h=\fl{k^2/4}/k$
+and $C$ is absolute. The upper bound also holds with six
+coefficients of the log modulus in place of the degree scale.
+The proof adjusts root counts at the actual competing peaks.
+We give a real family on which bounded changes in the counts
+cannot attain the sharp power, and compute the price of limiting
+the changes. When two peaks approach one another, keeping one
+site balanced can require changes of order $q^{1/3}$ at another
+site to maintain bounded cost per slot. We also give an optimizer that works with large
+multiplicities directly. For one polynomial of degree $300$ million,
+a certificate using only $23$ distinct norms proves global
+optimality.
+\end{abstract}
+\maketitle
+
+\section{Which roots should go together?}
+
+A polynomial can be small throughout an interval while its factors
+are large at different points. This is a problem when each factor
+must be scaled down separately. We ask how small the loss can be
+made by choosing the factors.
+
+Here is an example with four real root locations. Two sites
+near $-1/\sqrt2$ and $1/\sqrt2$ hold almost $150$ million
+copies each. There are also two copies of $-1$ and one of $1$.
+Divide the roots into three groups of $100$ million. Cycle
+through the groups in the listed order and the product of the
+three norms is about $32$ trillion times the full norm. In the
+best split it is just over $18$ times the full norm. The
+difference between these allocations involves only a few
+copies. Figure~\ref{fig:example} compares four choices.
+Section~\ref{sec:large-examples} gives the exact input and the
+certificate.
+
+\input{example}
+
+\subsection{The results}
+A polynomial of degree $kq$ has $kq$ roots counted with
+multiplicity. If they occupy at most four locations in the
+complex plane, we prove that the largest possible optimal ratio
+has the power
+\[
+                 q^{h_k},\qquad h_k=\fl{k^2/4}/k ,
+\]
+up to factors bounded above and below by absolute constants
+raised to the power $k$ (Theorem~\ref{thm:four}). For two,
+three and four slots the powers are $1/2,2/3,1$, respectively.
+We allow arbitrarily small distances between roots, and $k$ can
+grow. The two-site lower example is known. The issue is whether
+one can always match its power. Three sites admit two simple
+cyclic rules \cite{Rates}. A fourth site forces us to make a
+different kind of choice.
+
+\begin{itemize}
+\item Section~\ref{sec:transfer} exhibits the difficulty already
+with three slots. If each count stays within a constant of its
+average, the cost can grow linearly in $q$ even when the optimum
+stays bounded. We compute the full leading log cost as a function
+of the allowed imbalance. It can have a plateau followed by
+another fall. Theorem~\ref{thm:uniform-window} gives the least
+imbalance to leading order at each width.
+\item Section~\ref{sec:coalesce} brings two peaks close together.
+If one site must stay balanced, a second site can require
+changes of order $q^{1/3}$ per slot for bounded cost per slot.
+Allowing one extra copy per slot at the first site can eliminate
+this requirement. In Figure~\ref{fig:coalesce} that one copy
+replaces a shift of more than $220{,}000$ copies.
+\item Appendix~\ref{app:large} identifies the endpoint proportions
+that are most expensive to handle. Appendix~\ref{sec:periodic}
+explains a different effect. Even with no constraint on the
+imbalance, the optimum can oscillate indefinitely as the degree
+increases. We compute their range and the sharp error at the next scale
+(Theorem~\ref{thm:sharp-remainder}).
+\item Section~\ref{sec:marginal} gives an algorithm to find and
+verify a split when two sites contain nearly all the copies.
+Its number of norm evaluations grows only logarithmically with
+the degree for a fixed number of remaining copies. The verifier
+uses exact rational data, checks the whole interval and reports
+a gap if an exact comparison cannot be resolved.
+\item Sections~\ref{sec:four-counts}--\ref{sec:four-steep}
+prove the general four-site upper bound. The argument chooses
+which two sites exchange copies and locates the competing peaks
+accurately enough to price the exchange. The proof of the
+existence of a uniform constant uses subsequences. It gives no
+numerical value for that constant.
+\item Sections~\ref{sec:four-balanced} and~\ref{sec:four-moments}
+allow prescribed degrees a bounded distance from the mean.
+They also replace $q$ in the upper bound by $1+B_6$, where
+$B_6$ measures the first six cosine coefficients of the log
+modulus in the normalization of \eqref{four:moment-integral}.
+These can all be small even at large degrees.
+\end{itemize}
+
+\subsection{Why this ratio matters}
+In parallel quantum signal processing \cite{Martyn}, let a
+real polynomial $R$ be nonnegative on the real line and have
+degree $2kq$ and norm one on $[-1,1]$. We can write
+$R=|P|^2/\norm P^2$ on the real line by taking half the copies
+of each real root and one representative per conjugate pair,
+including multiplicities. In a factorization $R=\prod_j|F_j|^2$
+with $k$ slots of degree at most $q$, every slot is full.
+Counting multiplicities in the polynomial identity shows that
+all these factorizations arise by assigning the root copies of
+$P$, up to conjugation and scalar factors. Neither changes the
+product of norms after normalization. Thus the ratio studied here
+is exactly the amplitude scaling cost $K$.
+
+Theorem~3.2 of \cite{Martyn} gives query depth at most $2q$ and
+a sufficient measurement count $O(K^4/\epsilon^2)$ for their
+trace estimate of $\operatorname{tr}(\rho^kR(\rho))$ to additive
+error $\epsilon$. The choice of factors matters even for a fixed
+target, as in the numerical entropy study \cite{Muramatsu}.
+Our examples concern the normalization entering that guarantee.
+They give no lower bound on the number of measurements required
+by an arbitrary estimator.
+
+\subsection{Relation to other norm inequalities}
+Classical product inequalities \cite{Borwein,Pritsker} bound the
+ratio for a given factorization. Here each input can choose its
+own best factorization. With unrestricted root locations the worst
+log cost has order $k\log(2q)$ by the two-site construction and
+hierarchical rounding of \cite{Note}, also treated in
+\cite{Direct,Tradeoffs}. This order estimate leaves the sharp
+power of $q$ unresolved. The four-site restriction gives one
+case in which the exact power can be determined uniformly.
+It restricts the number of locations, with no bound on how
+many copies a location may carry.
+
+\input{statement}
+\input{transfer}
+\input{width}
+\input{collision}
+\input{collision-example}
+\input{methods}
+\input{core}
+\input{balanced}
+
+\section{What the certificates establish}
+
+The bounds on four moving complex sites are analytic. Their
+proof uses only the count allocations constructed above.
+The algorithm makes a separate promise. For a fixed list of
+rational real sites it encloses the best ratio and, when the
+separation tests succeed, identifies an exact optimum.
+Its running time depends on the number of assignments at
+the other sites. A small number of distinct roots alone does
+not make that number small.
+
+We also checked the finite optimization in
+Theorem~\ref{prop:transfer} independently. For every
+$2\le k\le11$, $1\le r\le k/2$ and
+$d\in[0,b]$ on the mesh $1/(12k)$, the program enumerates
+endpoint assignments up to permutations, including repetitions.
+It begins each $X_j$ at $-d$ and takes the cheapest increments
+of one mesh unit until their sum is zero. This is exact even
+for real transfers since every bend of \eqref{tr:cost} lies
+on that mesh, and tied increments can be taken in prefix order.
+It agrees with \eqref{tr:branches} on all $2{,}010$ budgets
+after $340{,}374$ evaluations of assignment costs.
+
+The accompanying Lean 4 developments prove the finite
+transfer estimate and its sharpness for two abstract costs,
+an estimate for three ordered peak lists, and the marginal
+exchange criterion including its error allowance. They also
+establish the discrete convexity of the logarithmic norm for
+a row of complex polynomial factors. A further file verifies
+the finite overlap optimization, restoration of the required
+grids and the sharp width estimates in \eqref{eq:sharp-window}.
+The analytic localization, uniform asymptotics and interval
+arithmetic software have separate proofs or tests. Detailed
+reproduction instructions are in the ancillary files.
+
+For an unrestricted polynomial with many distinct roots,
+can a suitable choice of exchanges keep the power $h_k$?
+At fixed site count, \cite[Section~10]{Quantitative} gives
+polynomial bit complexity even for finding an exact minimizing
+partition with a variable number of slots. Our two-site
+adjustment exploits a different parameter, the number of copies
+outside those sites. Finding short, easily checked certificates
+for large numbers of \emph{comparable} multiplicities remains
+a practical issue.
+
+\appendix
+\input{large}
+\input{period}
+\input{sharp}
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{6pt}
+\bibitem{Direct}
+N.~Abdul-Hadi,
+\href{https://github.com/nazeeh111/open-physics/blob/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/paper/direct.pdf}{\emph{Direct factorization costs in parallel quantum signal processing}}, preprint, 2026.
+
+\bibitem{Quantitative}
+N.~Abdul-Hadi,
+\href{https://github.com/nazeeh111/open-physics/blob/63dd79dce1ae8645386202e8a32c1a692840fd06/problems/parallel-qsp/paper/quantitative.pdf}{\emph{Quantitative bounds for direct polynomial factorization in parallel quantum signal processing}}, preprint, 2026.
+
+\bibitem{Tradeoffs}
+N.~Abdul-Hadi,
+\href{https://github.com/nazeeh111/open-physics/blob/718e9297b8f0ba1306771dba9bf523c714548671/problems/parallel-qsp/tradeoffs/paper/tradeoffs.pdf}{\emph{Polynomial factorization and measurement tradeoffs in parallel quantum signal processing}}, preprint, 2026.
+
+\bibitem{Rates}
+N.~Abdul-Hadi,
+\href{https://github.com/nazeeh111/open-physics/blob/718e9297b8f0ba1306771dba9bf523c714548671/problems/parallel-qsp/tradeoffs/rates/rates.pdf}{\emph{Three root locations and exponential rates in parallel quantum signal processing}}, preprint, 2026.
+
+\bibitem{Borwein}
+P.~B.~Borwein, \emph{Exact inequalities for the norms of factors
+of polynomials}, Canad. J. Math. \textbf{46} (1994), 687--698.
+\doi{10.4153/CJM-1994-038-8}.
+
+
+\bibitem{Federgruen}
+A.~Federgruen and H.~Groenevelt,
+\href{https://doi.org/10.1287/opre.34.6.909}{The greedy procedure
+for resource allocation problems: Necessary and sufficient
+conditions for optimality}, \emph{Operations Research} \textbf{34}
+(1986), 909--918.
+\bibitem{Selection}
+H.~Kaplan, L.~Kozma, O.~Zamir and U.~Zwick,
+\href{https://drops.dagstuhl.de/entities/document/10.4230/OASIcs.SOSA.2019.5}{Selection from
+heaps, row-sorted matrices, and $X+Y$ using soft heaps},
+\emph{OASIcs} \textbf{69} (2019), 5:1--5:21.
+
+\bibitem{Products}
+K.~Etessami, A.~Stewart and M.~Yannakakis,
+\emph{A note on the complexity of comparing succinctly represented
+integers, with an application to maximum probability parsing},
+\arx{1304.5429v3}.
+
+\bibitem{Martyn}
+J.~M.~Martyn, Z.~M.~Rossi, K.~Z.~Cheng, Y.~Liu and I.~L.~Chuang,
+\emph{Parallel quantum signal processing via polynomial factorization},
+Quantum \textbf{9} (2025), 1834. \doi{10.22331/q-2025-08-27-1834}.
+See also \arx{2409.19043v2}.
+
+\bibitem{Muramatsu}
+K.~Muramatsu, R.~Senda and A.~Kawachi,
+\href{https://ken.ieice.org/ken/paper/20261105y2a6/eng/}{\emph{Analysis of measurement cost via polynomial factorization
+in parallel quantum signal processing}}, QIT meeting, 5 November 2026,
+public abstract.
+
+\bibitem{Pritsker}
+I.~E.~Pritsker, \emph{Norms of products and factors of polynomials},
+\arx{math/0101164}.
+
+\bibitem{Note}
+\emph{Parallel QSP at exact balanced degree}, unpublished research
+note, 21 December 2026. See the discussion in \cite{Tradeoffs}.
+\end{thebibliography}
+\end{document}

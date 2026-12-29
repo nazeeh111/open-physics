@@ -1,0 +1,312 @@
+\section{Why the bounded cost still oscillates}\label{sec:periodic}
+
+A leading power of zero need not give a limiting cost. We can
+retain the integer constraint and compute the entire bounded
+term per slot in \eqref{tr:family} without a cap on imbalance.
+The estimate below is uniform even when $k$ grows arbitrarily
+fast compared with $p$.
+
+Put $L=\log2$, $U=1+2L$, $c(u)=u\log(u/4)-u$ with $c(0)=0$,
+and
+\[
+ C_*=\max\{c(a)+bL,0,c(b)+aL\},\qquad
+ \Lambda(y)=\max\{L-y,0,y-U\}.
+\]
+Thus $\Lambda$ is distance from the interval $[L,U]$. Write
+$F_x$ for linear interpolation between consecutive integer
+values of $v\mapsto\Lambda(gv-x)$.
+\begin{thm}\label{thm:oscill}
+For the polynomials \eqref{tr:family}, define
+\begin{equation}\label{tr:periodic}
+ J(\ell)=\min_{M\in\ZZ}
+ \left\{r F_{b\ell}(M/r)+(k-r)F_{a\ell}(M/(k-r))\right\}.
+\end{equation}
+With no imbalance restriction, the optimum satisfies
+\[
+ \log\mathcal K(P)=J(\ell)-kC_*+O(k\ell^2/p).
+\]
+The implied constant is absolute for all sufficiently large $p$.
+For fixed $k,r$ the function $J$ has period $gk/\gcd(k,r)$.
+Figure~\ref{fig:oscillations} displays one period in two cases.
+In particular for $k=2,r=1$,
+\begin{equation}\label{tr:limits}
+ \liminf_{p\to\infty}\mathcal K(P)=1,\qquad
+ \limsup_{p\to\infty}\mathcal K(P)=\frac{3+2\sqrt2}{2\ee}.
+\end{equation}
+\end{thm}
+
+\subsection{A lower comparison valid for repeated copies}
+For one slot abbreviate $s=s_j,t=t_j,Y=g\theta_j$. Define
+\begin{align*}
+ A_{st}&=(s-a)\ell+sU-tL,\qquad
+ B_{st}=(b-t)\ell-tU+sL,\\
+ W_{st}(Y)&=\max\{Y-A_{st},0,B_{st}-Y\}.
+\end{align*}
+With $D_{st}=-pL-\ell/4+(s+t-1)L/2$, we claim
+\begin{align}
+ k^{-1}\log\norm P&=-pL-\ell/4+C_*+O(\ell^2/p),\label{tr:precise-full}\\
+ \log\norm{P_j}&\ge D_{st}+W_{st}(Y)
+             -O\left(\frac{\ell^2+(s+t+|\theta_j|)\ell}{p}\right).
+                 \label{tr:precise-slot}
+\end{align}
+For $s+t=1$ and $|\theta_j|\le\ell/g+5$ the second relation is
+an equality to $O(\ell^2/p)$.
+
+To see the constants, use the three neighborhoods of
+Section~\ref{sec:transfer}. For $0\le s,t\le1$ and the indicated
+imbalances, the log at $x=-1+y$ after subtracting $D_{st}$ is
+\[
+ a\ell+Y+tL+s\log y-4py+O(\ell^2/p+\ell y+p y^2).
+\]
+The derivative of the smooth part in $y$ is
+$-4p+O(\ell+py)$, at most $-2p$ in a sufficiently small fixed
+neighborhood. Hence the maximum is at $y\le s/(2p)$, including
+$y=0$ when $s=0$. Optimizing the displayed leading terms with
+$y=s/(4p)$ gives $(a-s)\ell+Y+tL+c(s)$ to $O(\ell^2/p)$.
+At the right endpoint interchange $a,b$ and $s,t$ and negate
+$Y$. The center contributes $O(\ell^2/p)$ after subtracting
+$D_{st}$, by a quadratic loss and $O(\ell |x|)$ variation.
+The complement is negligible as before. This proves
+\eqref{tr:precise-full} on taking $s=a,t=b,\theta=0$ with
+real powers of absolute values. It also proves the equality
+claim since $c(1)=-U$.
+
+For arbitrary counts test the center and the two ends directly.
+On the left use $y=0$ if $s=0$ and $y=1/(4p)$ otherwise.
+For $s\ge1$ the constant $-s\log4-1$ is at least $-sU$.
+The errors from the change of the frequent counts and from
+the far endpoint are $O((s+t+|\theta_j|)\ell/p)$ since the
+logs in question are smooth there. The right test is analogous.
+This proves \eqref{tr:precise-slot} without a bound on any
+individual count. At an optimal allocation $\log K=O(k)$ by
+Theorem~\ref{prop:transfer}, so $\sum_j|\theta_j|=O(k\ell)$ by
+the three-test argument. Consequently
+\begin{equation}\label{tr:lower-model}
+ \log\mathcal K(P)\ge\sum_j W_{s_jt_j}(g\theta_j)-kC_*
+                             -O(k\ell^2/p).
+\end{equation}
+
+\subsection{Paying for the integer grid}
+Suppose first that each slot receives one endpoint copy. We call
+these slots single. The two types of costs are
+\[
+ W_{10}(g\theta)=\Lambda(g\theta-b\ell),\qquad
+ W_{01}(g\theta)=\Lambda(-g\theta-a\ell).
+\]
+Here $\theta$ is an integer and the two groups have equal
+integer totals of $\theta$ and $-\theta$, respectively.
+Given this common total $M$, convexity shows that each group
+can split it between the two nearest counts to its average.
+This proves \eqref{tr:periodic} for the single slots with
+no bounds on their frequent counts.
+
+In fact a minimizing $M$ satisfies
+$|M-rb\ell/g|\le 3r$ for a suitable choice among ties.
+To see this extend the objective to real $M$. Its bends are
+at integers, so its unrestricted minimum is attained at an
+integer. For $M\ge r\ceil{(b\ell+U)/g}$ the first term has
+right slope $g$. The second term has slope at least $-g$.
+For $M\le r\fl{(b\ell+L)/g}$ the first term has left
+slope $-g$, and the second has slope at most $g$. These two
+integer cutoffs give the assertion since $U/g<2$.
+As $rb=(k-r)a$ and $r\le k-r$, all the resulting counts have
+$|\theta_j|\le\ell/g+4$ and therefore fit. This gives the
+upper estimate in the theorem by \eqref{tr:precise-slot}.
+
+We next show that the model value $J(\ell)$ is a lower bound
+even with repeated copies. At a minimizing real $M$ the two
+piecewise linear terms have supporting slopes $g\mu$ and
+$-g\mu$, with $|\mu|\le1$. Indeed the sum has nonpositive
+left derivative and nonnegative right derivative. For
+$(s,t)=(1,0)$ or $(0,1)$ let
+\[
+  \psi_{st}=\min_{n\in\ZZ}\{W_{st}(gn)-\mu gn\}.
+\]
+The supporting lines touch at the chosen group averages, using
+the sign change in the second group. Therefore
+$J(\ell)=r\psi_{10}+(k-r)\psi_{01}$.
+
+For arbitrary $s,t$ put $T_{st}=A_{st}$ if $\mu\ge0$ and
+$T_{st}=B_{st}$ otherwise. We have for every real $Y$
+\begin{equation}\label{tr:tilt}
+ W_{st}(Y)-\mu Y\ge
+       -\mu T_{st}+(1-|\mu|)(B_{st}-A_{st})_+/2 .
+\end{equation}
+This follows by using $W$ with weight $1-|\mu|$ and
+$W-\operatorname{sgn}(\mu)Y$ with the remaining weight.
+In single slots $B_{st}\le A_{st}$ and
+\[
+ 0\le\psi_{st}+\mu T_{st}\le(1-|\mu|)g.
+\]
+For $\mu\ge0$ test the grid point just above or equal to
+$A_{st}$, and for $\mu<0$ the one just below or equal to
+$B_{st}$. This bounds the cost of using an integer.
+
+The sum of $T_{st}$ is fixed because it is affine in the two
+counts. If $e$ slots have no endpoint copy, at most $2e$
+copies are in nonsingle slots. Hence replacing all nonsingle
+slots by single slots in the sum of the tilted lower bounds
+could cost at most $2e(1-|\mu|)g$ for the integer grid.
+But $B_{00}-A_{00}=\ell$, so the empty slots alone already
+pay $e(1-|\mu|)\ell/2$ in \eqref{tr:tilt}. This suffices for
+$\ell\ge4g$. Since $\sum_j Y_j=0$, we have proved
+$\sum_j W_{s_jt_j}(Y_j)\ge J(\ell)$. Together with
+\eqref{tr:lower-model} this proves the stated uniform error.
+
+\subsection{The full range of the oscillation}
+
+For a fixed width there is a short formula for the largest
+and smallest limiting costs. In this subsection write
+$n=k-r$, $d_0=\gcd(k,r)$, $m=k/d_0$, and set
+\[
+ w=U-L,\qquad \sigma=g-w,\qquad B=nL-rU,\qquad
+ f(z)=z\big(g(1-z)+B/k\big).
+\]
+
+\begin{prop}\label{prop:oscillation-range}
+The least positive period of $J$ is $gm$. The set of limits
+of $\log\mathcal K(P)$ along subsequences of integers $p$
+tending to infinity is
+\[
+ [B_+,J_{\max}]-kC_*,\qquad
+ J_{\max}=\begin{cases}
+     k\sigma/2&r=n,\\
+     k\max_{0\le j\le m} f(j/m)&r<n ,
+ \end{cases}
+\]
+where $j$ is integral. In the second case we need only the nearest
+grid point to $z_*=(1+B/(kg))/2$.
+\end{prop}
+
+\begin{proof}
+The defining minimum is continuous in $\ell$ by the common
+Lipschitz bound of its terms. The period $gm$ follows by
+adding $rn/d_0$ to $M$ in \eqref{tr:periodic}. Since $\log p$
+tends to infinity with increments tending to zero, each phase
+occurs as a subsequential limit.
+
+Adding the lower estimates from opposite ends of the two
+intervals gives $J\ge gM-rb\ell-rU+na\ell+nL-gM=B$.
+Also $J\ge0$. Equality with $B_+$ holds at $M=0$,
+$-rb\ell=nL$. For $r=n$ the answer is immediate from
+\[
+ J=k\operatorname{dist}\big(g\ZZ,\ell/2+[L,U]\big).
+\]
+In particular there is a unique maximizing phase modulo $2g$.
+This proves \eqref{tr:limits} as $C_*=0$ for two slots.
+
+Assume $r<n$, hence $m\ge3$. The supporting lines used above
+give the exact dual formula
+\begin{align*}
+ J(\ell)&=\max_{|\mu|\le1}\{r\psi(b\ell,\mu)+n\psi(a\ell,-\mu)\},\\
+ \psi(x,\mu)&=\min_{j\in\ZZ}\big(\Lambda(gj-x)-\mu gj\big).
+\end{align*}
+Indeed every such pair of lines bounds the sum from below,
+and one pair attains it. For $0\le t\le1$ define
+\[
+ E_t(v)=\min\{tv+(v-w)_+,\ (1-t)(g-v)\}\qquad(0\le v\le g).
+\]
+Write $[y]_g$ for the residue in $[0,g)$. The nearest grid
+points on either side of the favored end of the interval give
+\begin{align*}
+ \psi(x,t)&=-t(x+U)+E_t([x+U]_g),\\
+ \psi(x,-t)&=t(x+L)+E_t([-x-L]_g).
+\end{align*}
+More distant grid points cost at least as much by monotonicity
+on each side of that end.
+
+Let $t=|\mu|$. Denote by $R,S$ the group sizes receiving
+$t,-t$ respectively and by $\xi,\eta$ the corresponding
+residues. The dual value is
+\[
+ tB'+R E_t(\xi)+S E_t(\eta),\quad B'=SL-RU\le B,\quad
+ R\xi+S\eta=gd_0j-B'
+\]
+for an integer $j$. The phase terms cancel in the last identity.
+
+For $t\ge\sigma/g$ the two lines $tv,(1-t)(g-v)$ meet at
+$(1-t)g\le w$, so $E_t$ is their minimum. Writing $z=j/m$,
+the dual value divided by $k$ is at most
+\[
+ \min\{tgz,\ B'/k+(1-t)g(1-z)\}.
+\]
+For $0\le z\le1$ take the weighted average with weights
+$1-z,z$ to obtain the upper bound $f(z)$. For $z<0$ or
+$z>1$ use the bound $f(0)$ or $f(1)$ respectively.
+
+For $t\le\sigma/g$ the maximum of $E_t$ is
+$(\sigma+wt-gt^2)/2$, by solving for the intersection at
+$v\ge w$. Put $A=B/k+w/2=(1/2-a)(U+L)>0$. The normalized
+dual value is at most $\sigma/2+(\sigma/g)A$, strictly less
+than the best grid value. In fact $0<\sigma/g<1/16$ by
+$0.69<L<0.70$ and $1.76<g<1.77$. Using
+$z_*=(1+\sigma/g)/4+A/(2g)$ gives
+\[
+ \max_{0\le j\le m} f(j/m)
+ \ \ge\ gz_*^2-g/(4m^2)
+ \ \ge\ 5g/144+A/4
+ \ >\ \sigma/2+(\sigma/g)A.
+\]
+
+For attainment take the nearest $z=j/m$ to $z_*$, set
+$t=2z_*-z$ and put $v=(1-t)g$. Both $z$ and $t$ lie in
+$(1/12,11/12)$ because $1/4<z_*<3/4$. Choose integers
+$i,h$ with $nh-ri=d_0j$. The equations
+\[
+             b\ell+U=gi+v,\qquad a\ell+L=gh-v
+\]
+are consistent since $kv=gd_0j-B$. At this phase the residues
+for $\mu=t$ both equal $v$, attaining the upper bound.
+The maximum is strictly above the minimum since $f(z)=gtz>0$
+and $f(z)-B/k=g(1-t)(1-z)>0$.
+
+Finally equality in the upper bound requires $B'=B$, an
+interior maximizing grid point $z$, and equality of both
+residues with $v$. Indeed both lines must be tight in the
+weighted average. Each maximizing $j$ gives exactly one phase
+modulo $gm$ by the displayed equations. There are at most two
+such indices and they must be consecutive if there are two.
+A smaller positive period would have to exchange the two phases
+by a half-period shift. This changes the first residue by
+$gn/(2d_0)$ modulo $g$, either zero or $g/2$. The two maximizing
+residues instead differ by $g/m$, impossible for $m\ge3$.
+\end{proof}
+
+\input{oscillations}
+
+\subsection{Why the error order is necessary}
+
+Take $k=2$, $r=1$ and $p$ the nearest integer to
+$\exp(2gj)$ as the integer $j$ tends to infinity.
+Then $\ell=2gj+O(1/p)$ and $J=C_*=0$ since $L<g<U$.
+The optimum uses one endpoint copy per slot and imbalances
+$m=j+1,-m$ for large $j$. Any other integer in the single-copy
+model incurs a fixed gap. Putting both copies together leaves
+an empty slot of model cost at least $\ell/2$.
+The comparison \eqref{tr:lower-model} and the upper witness
+therefore force the stated choice.
+
+Put $c=\sqrt{1/2-\ell/(8p)}$. The full norm occurs at zero.
+Both end peaks have a fixed negative excess in the expansion
+\eqref{tr:precise-full}, and on the central gap the modulus
+decreases with $|x|$. Both slots too have their largest values
+near the center. For the slot with the left endpoint copy the
+log modulus relative to its value at zero is
+\[
+ \log(1+x)+p\log(1-x^2/c^2)+m\log((c-x)/(c+x)).
+\]
+The first derivative at zero is $O(m)$ and the second derivative
+is at most $-c_0p$ near zero for some $c_0>0$. Hence the maximum
+occurs at $x=O(m/p)$. On that scale the expression is
+\[
+ (1-2m/c)x-px^2/c^2+O(m^2/p^2+m^4/p^3).
+\]
+The quadratic maximizer lies on the same scale and the other
+slot is its reflection. Thus
+\[
+ \log\mathcal K(P)=\frac{2(m-c/2)^2}{p}+o(1/p),
+ \qquad \frac{p}{k\ell^2}\log\mathcal K(P)\longrightarrow
+                                  \frac{1}{4g^2}.
+\]
+Even a phase with vanishing leading term attains the order
+of the uniform remainder in Theorem~\ref{thm:oscill}.

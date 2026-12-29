@@ -1,0 +1,85 @@
+\section{Rational certificates for the curves}\label{sec:budgetcert}
+
+For four frequent sites, $0.323044<\Phi_4(1)<0.323045$.
+All four coefficients are already in use, but lowering the
+value to $1/4$ still requires a budget increase greater than
+$0.41$. We give a reproducible calculation of these transitions.
+It provides an independent finite test of the structure in
+Theorem~\ref{thm:segments}.
+
+\begin{prop}\label{prop:budgetpieces}
+The bounds in Table~\ref{tab:budgetcert} hold to the displayed
+rounding. For every $2\le m\le12$, the supplied data also
+enclose every positive breakpoint and its associated value.
+\end{prop}
+
+\begin{proof}
+Solve \eqref{eq:segment-primal} and \eqref{eq:segment-dual}
+at each $2\le r\le m$. For the first system the code uses
+the lower level $b=\beta-H/2$ and height $H$, thus expressing
+the two levels as $b+H \mathbf1_{\{j\ \rm even\}}$.
+Check the strict sign and range tests of
+Proposition~\ref{prop:segment-systems}, the order of the
+budgets $t_r$ and the decrease of the slope magnitudes.
+By \eqref{eq:segment-test} each pair of solutions gives
+both a feasible vertex and a supporting line. At a prescribed
+budget between two successive vertices, linear interpolation
+of the coefficients gives an upper bound attained by the line.
+We describe how all comparisons can be made without assuming
+exact real arithmetic.
+
+The accompanying calculation checks all 66 pairs of systems.
+It encloses $F$ entrywise within $\eta=10^{-24}$ of a rational
+matrix. For a system of order $N$ with rational central matrix
+$A$ the code verifies the inverse exactly and checks
+$\rho=N\eta\|A^{-1}\|_\infty<1$ using the largest absolute row
+sum. If $x$ solves the central system, the true solution differs
+in maximum norm by at most $\rho\|x\|_\infty/(1-\rho)$.
+Indeed multiplication by $A^{-1}$ reduces the perturbed matrix
+to the identity plus a matrix of norm at most $\rho$.
+All strict tests include these errors.
+
+For the entries, factor each cosine difference into twice a
+product of sines. Reduce the angles to $[0,\pi/2]$. Bound
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ by 32 terms of each
+alternating series and the next term. Use the sine polynomial
+through degree 44 with error at most $x^{45}/45!$ plus the
+angle error. For the logarithm reduce by powers of two to
+$1\le u\le2$. With $z=(u-1)/(u+1)$ use
+\[
+ 0\le\log u-2\sum_{\ell=0}^{35}\frac{z^{2\ell+1}}{2\ell+1}
+   \le \frac{2z^{73}}{73(1-z^2)} .
+\]
+This follows by integrating the geometric series. The same
+bound supplies $\log 2$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\caption{First corner, three values and start of the plateau,
+rounded to six decimals.}
+\label{tab:budgetcert}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $t_2$ & $\Phi_m(1/2)$ & $\Phi_m(1)$ & $\Phi_m(2)$ & $\tau_m$\\
+\midrule
+ 2 & 0.567296 & 0.559313 & 0.500000 & 0.500000 & 0.567296\\
+ 3 & 0.663315 & 0.575450 & 0.333333 & 0.333333 & 0.961797\\
+ 4 & 0.672396 & 0.577534 & 0.323044 & 0.250000 & 1.412784\\
+ 6 & 0.675206 & 0.578237 & 0.323210 & 0.186336 & 2.267608\\
+ 8 & 0.675632 & 0.578350 & 0.323245 & 0.186521 & 3.124097\\
+12 & 0.675784 & 0.578390 & 0.323258 & 0.186558 & 4.838300\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\emph{Reproduction.}
+Run \texttt{python3 -BSO anc/software/profile\_study.py}
+in the extracted archive. It needs only the Python 3.12 standard
+library. A separate reader checks \eqref{eq:segment-test} on
+297 pairs $(m,t)$ with rational $\alpha,p,n,t$. Between samples
+the chord of upper bounds lies above $\Phi_m$. The lower lines
+from the two samples and the floor $1/m$ bound it from below.
+Checking the endpoints and all line crossings gives a gap
+below $10^{-12}$ throughout, including the constant continuation
+from the last sample. This last check uses no assumptions about the active indices.

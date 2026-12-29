@@ -1,0 +1,307 @@
+\section{A cube-root threshold when one site must stay balanced}
+\label{sec:coalesce}
+
+Can a small change in which counts are fixed have a large effect
+on the number of copies that must move? Consider two frequent
+sites and two near the right endpoint. If each slot can take at
+most one copy of site $B$, one may have to change a frequent
+count by order $q^{1/3}$ to keep the cost bounded per slot.
+Allowing two copies per slot there can remove this requirement.
+
+Let $p,k,r$ be integers with $p\ge1$, $k\ge2$, $1\le r\le k/2$.
+Set $q=3p+2$ and let $u>0$ be small. Work in the coordinate
+$t=4(1-x)/3$ on $[0,8/3]$. Define
+\[
+ \xi=\left(\frac52-\frac54u+\frac{5}{16}u^2-\frac1{32}u^3\right)^{-1},
+ \qquad Z=u-\xi+\mathrm i\sqrt{\xi(1-u/2-\xi)} .
+\]
+Use the monic polynomial $P$ with the following sites.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Site & $0$ & $*$ & $A$ & $B$\\
+\midrule
+Root in $x$ & $-1/2$ & $1-3Z/4$ & $1$ & $1-3u/4$\\
+Root in $t$ & $2$ & $Z$ & $0$ & $u$\\
+Copies & $2kp$ & $kp+2k-3r$ & $r$ & $2r$\\
+Copies in slot $j$ & $2p+\Delta_j$
+ & $p+2-a_j-b_j-\Delta_j$ & $a_j$ & $b_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row describes all allocations of degree $q$ per slot.
+For an integer $s\ge0$ and a real $D\ge0$, let $\mathcal C_{s,D}(u)$
+be the least norm ratio subject to
+\begin{equation}\label{co:constraints}
+       \sum_j (b_j-1)_+\le s,\qquad \max_j|\Delta_j|\le D .
+\end{equation}
+The first sum is the minimum number of copies of $B$ one would
+have to move to leave at most one per slot. This follows by
+sending all excess copies to distinct empty positions, since
+$2r\le k$. Neither $a_j$ nor the count at $*$ has a separate
+constraint.
+
+\begin{thm}\label{co:law}
+There exists an absolute $u_0>0$ for which, uniformly in
+$p,k,r,s,D$,
+\begin{equation}\label{co:worst}
+ \sup_{0<u\le u_0}\log\mathcal C_{s,D}(u)
+   =\frac{(r-s)_+}{2}\log\left(1+\frac p{(1+D)^3}\right)+O(k).
+\end{equation}
+More precisely, put
+\[
+ N=p u^3,\qquad g=-3\log(1-u/2),\qquad
+ E_N=u+\frac{1+\log N}{\sqrt N}.
+\]
+For $0<u\le u_0$ and $N$ sufficiently large,
+\begin{equation}\label{co:point}
+ \log\mathcal C_{s,D}(u)=r\log\frac{k}{r}
+   +(r-s)_+\left(\frac12\log\frac{5\mathrm e N}{8}-gD\right)_+
+   +O(k E_N).
+\end{equation}
+The constants are absolute. Without constraints, the first term
+alone gives the log cost up to $O(k E_N)$.
+\end{thm}
+
+For even $k$ and $r=k/2$, setting $s=0$ requires exactly one
+copy of $B$ per slot. The worst value of $\mathcal C_{0,D}(u)^{1/k}$
+stays bounded as $p$ grows if and only if $D=\Omega(p^{1/3})$.
+Taking $s=r$ and $D=0$ suffices as well. Without either constraint
+the optimal ratio per slot tends to $\sqrt2$ when $u\to0$ and
+$p u^3\to\infty$. These are statements about count restrictions
+on this family.
+
+\subsection{Two peaks whose separation is adjustable}
+
+Let $Q(t)=|t-Z|^2$, $W(t)=\frac12\log Q(t)$ and
+\[
+   F(t)=2\log|1-t/2|+W(t),\qquad V(t)=\log|1-t/2|-W(t).
+\]
+The choice of $\xi$ makes $Q(u)=\xi(1-u/2)$ and
+$Q(0)=\xi(1-u/2)^5$. Thus $F(0)=F(u)$ and $V(0)-V(u)=g$.
+Direct differentiation gives
+\[
+ F'(t)=-\frac{3(t-u)(t-v)}{2(1-t/2)Q(t)},\qquad
+ v=u+\frac23(1-u/2-5\xi/2)=u/3+O(u^2).
+\]
+In particular $F$ has a boundary maximum at $0$ and an interior
+maximum at $u$. These are the only global maxima for small $u$.
+Indeed $F$ increases on $(2,8/3]$ and the value at $8/3$ is
+strictly below $F(0)$ already at $u=0$, as is seen from
+$Q(8/3)<81Q(0)$ there.
+
+Write $A_0=5/4$. On bounded sets of $y\ge0$,
+\begin{equation}\label{co:profile}
+ \frac{F(uy)-F(0)}{u^3}=-A_0 y(y-1)^2+O(u),
+\end{equation}
+also after one or two derivatives in $y$. This follows by
+integrating the displayed derivative and using $Q(0)\to2/5$.
+The left side vanishes at $0$ and has a double zero at $1$.
+The error therefore improves to $O(uy)$ near zero and
+$O(u(y-1)^2)$ near one.
+
+\subsection{The cost of one slot}
+
+Denote the maximum over $t$ of
+\begin{equation}\label{co:B}
+\begin{split}
+ B_{a,b,d}(t)={}&p(F(t)-F(0))+(2-a-b)(W(t)-W(0))\\
+              &+d(V(t)-V(0))
+                +a\log(t/u)+b\log|1-t/u|
+\end{split}
+\end{equation}
+by $M(a,b,d)$. At a site combine its coefficients first,
+omitting a term of zero weight. These are shifted logarithms
+of the slot moduli, with $d$ the count deviation at site $0$.
+For $\alpha=r/k$ the constants cancel exactly, giving
+\begin{equation}\label{co:objective}
+             \log K=\sum_j M(a_j,b_j,\Delta_j)
+                                -k M(\alpha,2\alpha,0).
+\end{equation}
+Fractional parameters here describe the $k$th root of the full
+modulus.
+
+Let $L=\log N$ and $\psi(z)=z\log(z/(A_0\mathrm e))$, with
+$\psi(0)=0$. Uniformly for $0\le a,b\le2$ and $|d|\le C(1+L)/u$,
+for any fixed $C$, we have
+\begin{equation}\label{co:one}
+ M(a,b,d)=
+ \max\{-aL+\psi(a),\ -bL/2+\psi(b/2)-gd\}+O_C(E_N)
+\end{equation}
+for large $N$.
+
+To prove this, take $y=t/u$. In a small fixed neighborhood
+of zero put $z=Ny$. Then \eqref{co:profile} gives
+\[
+ B_{a,b,d}(t)+aL=-A_0 z + a\log z+
+                   O_C\big((u+y+(1+L)/N)z\big).
+\]
+Near one put $z=\sqrt N(y-1)$. The corresponding formula is
+\[
+\begin{split}
+ B_{a,b,d}(t)+bL/2+gd={}&-A_0 z^2 + b\log|z|\\
+ &+O_C\left((u+|y-1|)z^2+u+\frac{(1+L)|z|}{\sqrt N}\right).
+\end{split}
+\]
+Here $W,V$ have bounded derivatives near the two peaks.
+In either neighborhood it suffices to maximize over bounded
+$z$, by comparison with $z=1$. Indeed one may first make the
+neighborhoods and $u_0$ small enough that the terms from
+\eqref{co:profile} retain at least half their leading decay.
+On bounded $z$ the errors are $O_C(E_N)$. Maximizing
+$-A_0 z + a\log z$ and $-A_0 z^2 + b\log|z|$ gives precisely
+$\psi(a),\psi(b/2)$, including the zero-weight cases.
+
+The remaining points cannot give a larger maximum. For
+$0\le y\le2$ outside those neighborhoods the smooth log
+drops by at least a constant times $N$, against an increase
+of $O_C(1+L)$ from the other terms. For $2u\le t\le1$,
+integrating $F'$ from $3t/4$ to $t$ gives $F(t)-F(0)\le-c_0t^3$
+with $c_0>0$. The drop is at least $c_0Ny^3$ against an
+increase of $O_C((1+L)y+\log(2+y))$. Finally $|d|=o(p)$
+uniformly in this range of $N$ as $p\to\infty$, since
+$(1+L)/u=O(p^{1/3})$. On $1\le t<2$ the slot log decreases,
+because its derivative is
+\[
+        \frac{2p+d}{t-2}+(p+2-a-b-d)W'(t)+\frac a t+\frac b{t-u},
+                  \qquad W'(t)\le1\quad(t\ge1).
+\]
+On $2<t\le8/3$ it increases, and at $8/3$ the smooth gap times
+$p$ dominates $O_C(|d|+1+\log(1/u))=o(p)$. This proves
+\eqref{co:one}. In particular
+\[
+           k M(\alpha,2\alpha,0)
+                = -rL + k\psi(\alpha)+O(kE_N).
+\]
+
+\subsection{An allocation and a matching lower bound}
+
+Set
+\[
+      Z_0=\tfrac12\log(A_0\mathrm e N/2),\qquad
+        d_*=\min\big\{\lfloor D\rfloor,\ \lfloor Z_0/g\rfloor\big\}.
+\]
+Use the following pairs of slots, writing $(a,b,d)$ for their
+parameters.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Action & First slot & Second slot & Number of pairs\\
+\midrule
+Move one copy of $B$ & $(1,2,0)$ & $(0,0,0)$ & $\min(s,r)$\\
+Move frequent copies & $(1,1,d_*)$ & $(0,1,-d_*)$ & $(r-s)_+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The other $k-2r$ slots take $(0,0,0)$. This uses the required
+counts and respects the budgets. In particular $d_*=O(p^{1/3})$
+so both frequent counts are positive for large $N$.
+By \eqref{co:one}, the first kind of pair costs
+$-L+\psi(1)+O(E_N)$ in the sum of slot maxima. The second
+costs this plus $(Z_0-gD)_+$ to the same precision, since
+$gd_*\le Z_0$ and each rounding step costs $g=O(u)$.
+All other slots contribute $O(E_N)$ each. Subtracting the
+full term proves the upper estimate in \eqref{co:point}.
+
+We now allow arbitrary nonnegative counts at all four sites.
+Choose a minimizing allocation. First we bound the total
+movement at the frequent site. At
+\[
+ t_A=u/(A_0N),\qquad
+ t_B=u\left(1+1/\sqrt{2A_0N}\right),
+ \quad \lambda=\log(A_0 N),\quad \mu=\tfrac12\log(2A_0N),
+\]
+put $v_i=V(t_i)-V(0)$ for $i=A,B$. We have
+$v_A=O(u/N)$ and $v_B=-g+O(u/\sqrt N)$. At these exact
+test points \eqref{co:B} gives
+\begin{align*}
+ B_{a,b,d}(t_A)&=-a\lambda-1+d v_A
+                       +O((1+a+b)(u+N^{-1/2})),\\
+ B_{a,b,d}(t_B)&=-b\mu-1/2+d v_B
+                       +O((1+a+b)(u+N^{-1/2})).
+\end{align*}
+Neither expansion requires a bound on $d$.
+The first test summed over all slots is within $O(k)$
+of the full term because $\sum_j\Delta_j=0$
+and $0\le\alpha\log(1/\alpha)\le1/\mathrm e$.
+For each negative $\Delta_j$ we may use the second test instead.
+The gain over the sum of the first tests is at least
+\[
+          (v_A-v_B)\sum_j(-\Delta_j)_+-O(k(1+L)).
+\]
+Since $v_A-v_B\gtrsim u$ and the upper estimate was $O(k(1+L))$,
+we obtain $u\sum_j|\Delta_j|\lesssim k(1+L)$.
+Consequently we can replace $v_A,v_B$ by $0,-g$ in \emph{any}
+selection of these tests at total cost $O(kE_N)$.
+
+Use the endpoint $t=0$ for each slot with $a_j=0$, giving
+zero exactly in \eqref{co:B}. In the $m\le r$ remaining slots
+use first $t_A$. The resulting log ratio is at least
+\[
+                  r\log(k/r)+r-m-O(kE_N).
+\]
+Taking $t_B$ instead, when beneficial, increases this lower
+bound by at least the sum over occupied $A$ slots of
+\[
+                 (a_j\lambda-b_j\mu+1/2-gD)_+
+\]
+up to the same total error. Each such term is at least
+\[
+          \big(a_j-(b_j-1)_+\big)_+\,(Z_0-gD)_+ .
+\]
+Indeed we need only consider $Z_0-gD>0$ and $b_j\le a_j$,
+using integer counts. Write $Z_0-gD=\lambda-\mu+1/2-gD$.
+For $1\le b_j\le a_j$ the difference before taking positive
+parts equals
+\[
+    (a_j-b_j)(\lambda-Z_0+gD)+(b_j-1)(\lambda-\mu)\ge0 .
+\]
+Decreasing $b_j$ from one to zero only helps. Summing gives
+at least $(r-s)_+(Z_0-gD)_+$. This proves \eqref{co:point}.
+
+\subsection{Optimizing the separation}
+
+If $N$ stays below a fixed absolute threshold, the ratio is
+at most $C^k$ by taking the second type of pair with zero
+movement. Here are details for uniformity as $u\to0$.
+In \eqref{co:B} replace $a\log(t/u)+b\log|1-t/u|$ by
+$a\log(p^{1/3}t)+b\log(p^{1/3}|t-u|)$.
+This leaves \eqref{co:objective} unchanged. Now $u p^{1/3}$
+is bounded. Testing the full term at $t=u+p^{-1/3}$ gives
+a lower bound $-O(k)$ since
+$|F'(t)|\lesssim(t+u)^2$ near zero.
+For the slot upper bounds, $F(t)\le F(0)$ for $t\le2u$,
+and for $2u\le t\le1$ the cubic drop $c_0pt^3$ controls
+the growth $O(1+\log(1+p^{1/3}t))$. The portion $t\ge1$
+is treated as before. This argument applies for large $p$.
+For bounded $p$ the same conclusion follows by testing the
+full product at $t=1$, a fixed distance from all sites.
+
+Thus throughout $0<u\le u_0$ we may replace the positive
+part in \eqref{co:point} by
+\[
+                   \big(\tfrac12\log(1+p u^3)-gD\big)_+
+\]
+with total error $O(k)$. In the bounded-$N$ case this uses also
+$\log K\ge0$ and $r\log(k/r)\le k/\mathrm e$.
+Write $z=(1+D)u$. Then
+\[
+ \log(1+p u^3)\le\log\left(1+\frac p{(1+D)^3}\right)
+                       +3\max(0,\log z) .
+\]
+Since $gD\ge 3(z-u)/2$, the extra contribution is bounded.
+Taking $u=u_0/(1+D)$ proves the reverse bound up to $O(k)$.
+
+For fixed $k,r,s$ with $s<r$, suppose $D\to\infty$ and
+$p/D^3\to\infty$. The precise worst value in \eqref{co:worst} is
+\[
+         r\log(k/r)+\frac{r-s}{2}\log\left(\frac{5p}{8\mathrm e^2D^3}\right)
+                                                         +o(1).
+\]
+Indeed $u=1/D$ already gives this expression.
+By \eqref{co:point} any sequence approaching the supremum within
+$o(1)$ must have $N\to\infty$ and $Du$ bounded above and away
+from zero. Otherwise the bounded-$N$ estimate or the loss in
+$(3/2)(\log(Du)-Du)$ excludes it. On that compact range
+$gD=3Du/2+o(1)$ and $E_N=o(1)$, so the unique maximizer
+of $\log z-z$ at $z=1$ proves the formula and forces $Du\to1$.
