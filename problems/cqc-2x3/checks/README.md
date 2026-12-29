@@ -2,6 +2,26 @@
 
 For the unrestricted theorem, see the [replay guide for *Complementary quantum correlations on a qubit and a qutrit*](cover/README.md). It explains the complete archive, independently checked parts and remaining formalization work.
 
+For [*Sharp information bounds for qubit measurements and a qubit–qutrit application*](../paper/measurement.pdf) the [Lean guide](../lean/POVM.md) gives the exact statements about arbitrary finite qubit measurements. To check the bundled derivations and examples from this directory, run
+
+~~~sh
+python3 -IB measurement_panels.py
+out=$(mktemp -d)
+tar -xzf ../paper/arxiv/measurement.tar.gz -C "$out"
+(
+  cd "$out"
+  python3 -IB anc/algebra.py
+  python3 -IB anc/example.py
+  for pass in 1 2 3
+  do
+    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode measurement.tex
+  done
+  python3 -IB anc/diagnostics.py
+)
+~~~
+
+Only the last diagnostic requires NumPy. The exact programs check a polynomial certificate, the sharp weighted qubit coefficient, spectral enclosures for both entangled examples and the binary detector formula. The numerical experiment compares information and relative entropy for 768 qubit measurements, 528 bipartite states and 384 ensembles with replacement probabilities. The computation is independent of the unrestricted finite cover.
+
 For [*A three-column estimate for complementary quantum correlations*](../paper/columns.pdf), see the [formal coverage and replay](../lean/Columns.md). From this directory run
 
 ~~~sh

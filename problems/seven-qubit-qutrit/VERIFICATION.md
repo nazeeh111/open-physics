@@ -4,6 +4,23 @@ The manuscript and the exact proof data travel together in [qutrit.tar.gz](paper
 
 The [companion verification record](leakage/README.md#reproduction) covers a second paper and its six certificates. Its independent calculation checks all 2,880 lower coefficients and 166 upper coefficients. The original paper and the archive listed below are unchanged.
 
+## The pair spectrum
+
+The [18-page paper](spectrum/spectrum.pdf) proves a rank and eigenvalue bound for the operator formed from a proposed code's pair means. It also restricts individual vectors in its kernel. It leaves the existence of a three-dimensional code open.
+
+* Rebuilding the [17-member archive](spectrum/arxiv/spectrum.tar.gz) reproduced the PDF byte for byte. The programs ran from the extracted source. All 18 pages were inspected, including the four vector figures, two tables and bibliography. The PDF embeds 27 fonts and has 10 external reference targets.
+* [Determinants](spectrum/checks/verify.py) and an independent [signed Pauli calculation](spectrum/audit/pauli.py) gave matching coefficient digests, equation ranks and residuals. The rank-two and rank-four inequalities used 88 and 102 directions, with zero residuals after integer elimination. The split used 135 directions and 304 supplied relations. The exact absolute remainder divided by the scale is below 0.00001. See the [verification guide](spectrum/checks/README.md).
+* The [controls](spectrum/checks/controls.py) compare exchange conventions, test the spin and logical identities and recover the four support types. The two-column example passes every Pauli test. The three-column example fails 18 pair tests. The controls reject all 15 intentionally invalid inputs or operations.
+* The [19 new Lean theorems](lean/README.md#pair-spectrum) address tensor dependence from the local slice equations and inequalities derived from the certificate bounds. Five examples in a separate file apply them. All 587 declarations across 94 modules passed the pinned acceptance check with only the three standard axioms. The finite calculations and remaining quantum arguments are separate.
+
+| Item | SHA-256 |
+| --- | --- |
+| [Paper](spectrum/spectrum.pdf) | `209500174dd724ad5daa6c1fa5e6a8885bf6e5bd4769bffd5f26dacf5b2be31e` |
+| [Source and checks](spectrum/arxiv/spectrum.tar.gz) | `32f8fd713d125e6f1f7978cc35b7d71bd5dce48d155f2889b1f0e42726e69682` |
+| [rank2](spectrum/data/rank2.txt) | `e588c9b30a2abb34111488f556ea6ddf5b87d863bbd568b85e6b495e9f36d79c` |
+| [rank4](spectrum/data/rank4.txt) | `7785b0b386beefd5b486ac1354e93d3f78dde00c73aadb0871c85ce0cbe2e2e0` |
+| [triple](spectrum/data/triple.txt) | `00e1e4a015026f4bc9b902ff0cb553dffaa63237ec525f305604e830182e68ab` |
+
 ## Pair marginals and commuting Hamiltonians
 
 The [16-page paper](marginals/marginals.pdf) proves a necessary condition on the joint realization of pair histograms. It gives an energy gap for commuting two-local Hamiltonians. Existence remains open.

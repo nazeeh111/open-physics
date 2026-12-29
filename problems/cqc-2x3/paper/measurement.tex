@@ -1,0 +1,1384 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,left=1.1in,right=1.1in,top=.95in,bottom=1.0in,
+            headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Sharp information bounds for qubit measurements and a qubit--qutrit application}]{hyperref}
+\definecolor{ink}{RGB}{24,50,71}
+\definecolor{sea}{RGB}{0,100,96}
+\definecolor{clay}{RGB}{154,64,23}
+\definecolor{pale}{RGB}{186,207,210}
+\definecolor{mist}{RGB}{230,244,239}
+\definecolor{apricot}{RGB}{251,239,222}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\mathsf M}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\at}{\operatorname{arctanh}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}[2]{D\!\left(#1\,\middle\Vert\,#2\right)}
+\newcommand{\mi}[2]{I(#1\mathbin{:}#2)}
+\newcommand{\half}{\tfrac12}
+\newcommand{\chp}{\chi_{\rm p}}
+\newcommand{\che}{\chi_{\rm e}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ren}{\eta_d}
+\newcommand{\fighead}[1]{\textsf{\bfseries #1}}
+\newcommand{\repo}{https://github.com/nazeeh111/open-physics}
+\newcommand{\priorlink}{\repo/blob/5d549a9fa7e3750412457f3266dd05ff8ec1c8e6/problems/cqc-2x3/paper/complementary.pdf}
+\newcommand{\mainlink}{\repo/blob/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/paper/cover.pdf}
+\newcommand{\prooflink}{\repo/blob/bd7f327e1f843051987fc56a617a55cbc6313d74/problems/cqc-2x3/lean}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\textfraction}{.07}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\linespread{1.04}
+\title{\vspace{-2.3em}Sharp information bounds for qubit measurements\\and a qubit--qutrit application}
+\author{Nazeeh Abdul-Hadi}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.7em}
+\begin{abstract}
+How much of a qubit's information can a measurement retain if we
+know its sensitivity at the maximally mixed state? Let $d$ be the
+largest eigenvalue of the second moment matrix of the measurement's
+Bloch vectors, weighted by the outcome probabilities at that state.
+We prove that the sharp uniform contraction coefficient for both
+relative entropy and Holevo information is $2d/(1+d)$. We characterize
+the finite measurements attaining this supremum. Two diagonal
+effects realize the full range of coefficients at fixed $d$. For a qutrit ensemble with a
+common one-dimensional block in a measured basis $Q$, we determine
+the exact weights in the information bound for $Q$ and any unbiased
+basis $R$. Writing $I_Q,I_R$ for the two measured informations and $\chi$ for the
+Holevo information, we obtain $I_Q+3I_R\le 2\chi$. This yields sharp
+linear lower bounds for the complementary correlation gap of a
+qubit and a qutrit under a condition on only two conditional states.
+The results include singular inputs. Lean~4 proofs accompany the two
+uniform contraction theorems and their optimality.
+\end{abstract}
+
+\section{Information retained by a measurement}\label{sec:start}
+
+Suppose a detector signals a rare bit with probability $t$ when
+the bit is present and never signals it falsely. If the bit has
+prior probability $p$, the fraction of its information revealed is
+\[
+             \frac{h_2(tp)-p\,h_2(t)}{h_2(p)}
+                \ \longrightarrow\ t \qquad (p\downarrow0),
+\]
+where $h_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$. Encode the bit in two orthogonal
+qubit states. The effects $\diag(0,t)$ and $\diag(1,1-t)$ implement
+this detector. Its largest directional second moment is
+$d=t/(2-t)$. Our first result says that no qubit measurement with
+this value of $d$ can retain a greater fraction, even with
+arbitrarily many messages, noncommuting states and many outcomes.
+
+Write $\sigma=(\sigma_1,\sigma_2,\sigma_3)$ for the Pauli matrices.
+A state is $\rho_x=(\id+x\cdot\sigma)/2$ with $x\in\R^3$, $|x|\le1$.
+For a finite positive operator-valued measurement (POVM) $\op$ write
+\begin{equation}\label{eq:effects}
+  E_i=w_i(\id+n_i\cdot\sigma),\quad
+  w_i=\tfrac12\Tr E_i\ge0,\quad
+  \sum_i w_i=1,\quad \sum_i w_i n_i=0,\quad |n_i|\le1 .
+\end{equation}
+These conditions are equivalent to $E_i\ge0$ and $\sum_i E_i=\id$.
+Take $n_i=0$ at a zero effect. The outcome law is
+$(\op\rho_x)_i=w_i(1+n_i\cdot x)$.
+
+\clearpage
+We use bits, with $0\log_2 0=0$. The entropy of $\rho$ is
+$S(\rho)=-\Tr\rho\log_2\rho$. The relative entropy
+$\D{\rho}{\tau}=\Tr\rho(\log_2\rho-\log_2\tau)$ is finite
+when $\supp\rho\subseteq\supp\tau$ and infinite otherwise.
+The classical definitions use diagonal matrices. For a message
+$A$ with probabilities $p_a$ and states $\rho_a$, set
+$\bar\rho=\sum_a p_a\rho_a$ and
+$\chi=S(\bar\rho)-\sum_a p_a S(\rho_a)$. Let $Y$ have conditional
+law $\op\rho_a$ given $A=a$. All measured mutual informations
+are classical. For $P_{ai}=p_a(\op\rho_a)_i$ they are computed as
+$H_2(P_A)+H_2(P_Y)-H_2(P)$, with $H_2$ the Shannon entropy in bits.
+
+\begin{theorem}[Uniform contraction]\label{thm:main}
+For any qubit POVM as in~\eqref{eq:effects}, put
+\begin{equation}\label{eq:d}
+ C=\sum_i w_i n_i n_i^{\mathsf T},\qquad
+ d=\lambda_{\max}(C),\qquad \ren=\frac{2d}{1+d}.
+\end{equation}
+Then $0\le d\le1$. For every pair of states of finite relative
+entropy and every finite ensemble, respectively,
+\begin{equation}\label{eq:upper}
+  \D{\op\rho}{\op\tau}\le\ren\D{\rho}{\tau},
+       \qquad \mi{A}{Y}\le\ren\chi .
+\end{equation}
+At each $d$ the coefficient is the smallest nonnegative one that
+works for all such measurements, for either inequality.
+For $0<d<1$ each inequality is strict if the input information is positive.
+\end{theorem}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex]
+\begin{scope}[x=5.65cm,y=3.68cm]
+\fill[mist] (0,0) plot[variable=\u,domain=0:1,samples=81] (\u,{2*\u/(1+\u)}) -- cycle;
+\draw[pale,densely dotted] (0,1) -- (1,1) -- (1,0);
+\draw[pale,densely dotted] (0,2/3) -- (.5,2/3);
+\draw[pale,densely dotted] (0,.5) -- (.5,.5) -- (.5,0);
+\draw[ink,->] (0,0) -- (1.065,0) node[right] {$d$};
+\draw[ink,->] (0,0) -- (0,1.12) node[left] {$\eta$};
+\draw[sea,very thick] plot[variable=\u,domain=0:1,samples=81] (\u,{2*\u/(1+\u)});
+\draw[clay,thick,dashed] (0,0) -- (1,1);
+\draw[ink] (.5,.5) -- (.5,2/3);
+\fill[sea] (.5,2/3) circle (2.5pt);
+\fill[clay] (.5,.5) circle (2.5pt);
+\node[below left] at (0,0) {$0$};
+\node[below] at (.5,0) {$1/2$};
+\node[below] at (1,0) {$1$};
+\node[left] at (0,.5) {$1/2$};
+\node[left] at (0,2/3) {$2/3$};
+\node[left] at (0,1) {$1$};
+\node[sea] at (.32,.84) {$2d/(1+d)$};
+\node[clay] at (.76,.54) {$d$};
+\end{scope}
+\begin{scope}[xshift=7.3cm]
+\node[anchor=west,ink] at (0,3.8) {\fighead{Two measurements at $d=1/2$}};
+\node[anchor=west,sea] at (0,3.05) {\fighead{No false signals}};
+\node[anchor=west] at (0,2.49) {$\ds E_1=\diag(0,2/3)$};
+\node[anchor=west] at (0,1.97) {Optimal fraction $2/3$};
+\node[anchor=west,clay] at (0,1.15) {\fighead{Symmetric errors}};
+\node[anchor=west] at (0,.57) {$\ds E_1=(\id+\sigma_3/\sqrt{2})/2$};
+\node[anchor=west] at (0,.05) {Optimal fraction $1/2$};
+\end{scope}
+\end{tikzpicture}
+\caption{The best fraction for an individual measurement lies
+between the two curves. Every intermediate value occurs too, even
+for two outcomes. The second effect in each example is $\id-E_1$.}
+\label{fig:band}
+\end{figure}
+
+At $d=0$ the law is independent of the state. At $d=1$ the
+measurement resolves one Pauli axis perfectly, possibly with
+outcomes subdivided. For a specific measurement the second moment
+alone need not determine the best constant. Figure~\ref{fig:band}
+illustrates the difference. We identify all measurements on
+the upper curve in Section~\ref{sec:worst}.
+
+\clearpage
+\subsection{Why a qutrit enters the problem}\label{sec:why}
+Choose two orthonormal bases $Q,R$ of $\C^3$ with all squared overlaps
+$1/3$. Suppose each state in a qutrit ensemble has the following
+form in the $Q$ basis, with the same isolated ray in every state,
+\begin{equation}\label{eq:block}
+                 \begin{pmatrix}
+                   * & * & 0\\
+                   * & * & 0\\
+                   0 & 0 & *
+                 \end{pmatrix}.
+\end{equation}
+The restriction of $R$ to the first two levels is a qubit measurement
+with three equatorial directions separated by $120^\circ$.
+It has $d=1/2$. The third level adds a uniform law and its
+weight can itself encode information. Accounting for that weight
+gives
+\begin{equation}\label{eq:qutrit-intro}
+              \mi{A}{Q}+3\mi{A}{R}\le2\chi .
+\end{equation}
+Section~\ref{sec:qutrit} gives all possible coefficients. In a
+bipartite experiment it suffices that the two qutrit states
+conditioned on one qubit measurement have form~\eqref{eq:block}.
+The joint state can be entangled and have no such decomposition.
+We obtain the full set of linear bounds in three information
+quantities in Section~\ref{sec:gap}.
+
+\subsection{Prior work and scope}
+The comparison between contraction of relative entropy and its
+infinitesimal metric is classical in the theory of quantum channels.
+See Hiai and Ruskai~\cite{HR} for the metric comparison and
+Hirche, Rouz\'e and Stilck Fran\c{c}a~\cite[Lemma 2.4]{HRF} for
+the information formulation. We give the short reductions needed
+here. The main estimate is a bound at \emph{every} input in terms
+of the measurement's second moment at one input.
+
+Schneeloch, Broadbent and Howell~\cite{SBH} proposed the
+complementary correlations inequality. Wang, Wang and Chen~\cite{WWC}
+proved the qubit case and gave the crossed data processing step we
+use. Zhang and Qian~\cite[Theorem VI.1 and Corollary VII.6]{ZQ}
+treated a fair qubit readout and a particular equal mixture of two
+products with orthogonal qutrit rays. The qubit--qutrit result of
+\cite{mxym} covers states classical on either side. The separate
+dimension-five estimate in that work concerns a discrimination problem.
+
+We build on the weighted qubit and equatorial trine estimates
+in~\cite{prior}. The earlier sharp weighted exclusion result
+for arbitrary qutrit ensembles~\cite{exclusion} has a different
+coefficient region. Here the common ray permits a stronger bound.
+Also, a trine of \emph{signals} read by a binary detector~\cite{trine}
+is a different problem from the trine of \emph{effects} in this paper.
+The unrestricted qubit--qutrit inequality has a separate
+computer-assisted proof~\cite{main}. The argument for
+\eqref{eq:qutrit-intro} uses no finite cover. It needs the common
+isolated ray. The formal scope is specified in Section~\ref{sec:verification}.
+
+\clearpage
+\section{From the center of the ball to every state}\label{sec:metric}
+
+When taking derivatives we multiply all information
+quantities by $\ln 2$, so derivatives use natural logarithms. The
+input and output entropy functions, up to affine terms, are
+\begin{align}
+  g(r)&=\tfrac12\big[(1+r)\ln(1+r)+(1-r)\ln(1-r)\big],\nonumber\\
+  F(x)&=g(|x|),&
+  B(x)&=\sum_i w_i(1+n_i\cdot x)\ln(1+n_i\cdot x).
+  \label{eq:potentials}
+\end{align}
+Indeed, $F(x)=\ln 2-(\ln 2)S(\rho_x)$ by the two eigenvalues
+$(1\pm |x|)/2$. The term omitted from the negative output entropy
+is $\sum_i w_i(1+n_i\cdot x)\ln w_i$, with zero weights omitted.
+Throughout the proof $\E$ denotes expectation under the fixed
+weights $w_i$.
+
+At $x=r e$, $0\le r<1$, express a test direction as $u e+v h$,
+where $e,h$ are orthonormal. When the state is at the center or the
+test is radial, choose any missing direction. Write
+\[
+ c_i=n_i\cdot e,\quad s_i=n_i\cdot h,\qquad
+ H(r)=\frac{\at r}{r}\quad(r>0),\qquad H(0)=1.
+\]
+Since $g'(r)=\at r$ and $g''(r)=1/(1-r^2)$, the directional
+second derivatives are
+\begin{equation}\label{eq:metrics}
+    K=\frac{u^2}{1-r^2}+H(r)v^2,\qquad
+    J=\E\frac{(uc+vs)^2}{1+rc}.
+\end{equation}
+The second formula is the classical Fisher information of the
+measurement along the line. At the center $K=u^2+v^2$, so the
+largest ratio $J/K$ is precisely $d$.
+
+\begin{proposition}[Metric comparison]\label{prop:metric}
+At every interior state, $J\le\ren K$. If $0<d<1$ and the
+direction is nonzero, the inequality is strict.
+\end{proposition}
+
+\subsection{A variance estimate at two endpoints}
+The denominator in $J$ can be very small for some outcomes. We
+move it to the other side of a dual inequality, where it becomes
+a \emph{weight}. We can then interpolate between the center and
+the boundary without dividing by a vanishing probability.
+
+Take a real score $f_i$ with $\E f=0$. Set $p=\E(cf)$ and
+$q=\E(sf)$. The centered law and the moment condition give
+\begin{equation}\label{eq:law}
+  \E c=\E s=0,\quad c^2+s^2\le1,\qquad
+  \E(ac+bs)^2\le d(a^2+b^2)
+\end{equation}
+for all real $a,b$. Here the middle inequality holds at each
+outcome. We may assume $d>0$ since otherwise $J=0$.
+
+\clearpage
+\begin{lemma}[Endpoint estimates]\label{lem:two}
+For $0<d\le1$ set
+\[
+ k=\begin{cases}
+       (2-d)/(7-8d),&0<d\le1/2,\\
+       d,&1/2\le d\le1.
+   \end{cases}
+\]
+The two expressions agree at $1/2$. Then
+\begin{equation}\label{eq:endpoints}
+ d\,\E f^2\ge p^2+q^2,\qquad
+ d\,\E[(1+c)f^2]\ge d p^2+k q^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the first inequality use
+$p^2+q^2=\E[(pc+qs)f]$ and apply Cauchy--Schwarz
+and~\eqref{eq:law}. The assertion is immediate when $p=q=0$.
+
+For the second we need a bound on the cost of the transverse
+coordinate $s$. Put $T=1-c^2-s^2$. For $0\le t\le1$ define
+\[
+    a=1-c-\big[2t-t^2(1+c)\big]T .
+\]
+This choice makes the following determinant a square times $T$,
+\begin{equation}\label{eq:square}
+  (1+c)a-s^2=[1-t(1+c)]^2 T.
+\end{equation}
+Hence the symmetric matrix with diagonal $1+c,a$ and off-diagonal
+$s$ is positive semidefinite. At $c=-1$ this follows directly
+from $s=0$, $a=2$. Testing on $(f-p,-b)$ and averaging gives
+\begin{equation}\label{eq:score}
+ \E[(1+c)f^2]-p^2=\E[(1+c)(f-p)^2]\ge 2bq-b^2\E a.
+\end{equation}
+To control $\E a$ by second moments, observe that
+\[
+ c+\tfrac54c^2+\tfrac14 s^2-cT
+   =\left(c+\tfrac{c^2+s^2}{2}\right)^2+\tfrac14(c^2+s^2)T\ge0 .
+\]
+Expanding $a$ and bounding its term $t^2cT$ gives
+\begin{align*}
+ a&\le (1-t)^2+(t^2-1)c+
+       (2t+t^2/4)c^2+(2t-3t^2/4)s^2,\\
+ \E a&\le (1-t)^2+d(4t-t^2/2).
+\end{align*}
+The last two quadratic coefficients are nonnegative.
+For $d\ge1/2$ use $t=0$. Otherwise the minimizing choice
+$t=2(1-2d)/(2-d)$ lies in $[0,1]$ and gives
+$d(7-8d)/(2-d)$. In both cases $\E a\le d/k$.
+Taking $b=kq/d$ in~\eqref{eq:score} proves the assertion.
+\end{proof}
+
+When all vectors lie on the unit circle in this plane,
+$T=0$ and the determinant vanishes. Keeping $T$ in the proof
+is essential for the estimate at small $d$. It includes effects
+whose Bloch vectors are short or point out of the plane.
+
+\clearpage
+\subsection{Interpolation and the transverse coefficient}
+Under the output law $w_i(1+rc_i)$ the mean score is $rp$.
+Interpolate the two estimates in~\eqref{eq:endpoints} with weights
+$1-r,r$ and subtract $d r^2p^2$. This gives
+\begin{equation}\label{eq:variance}
+ d\Var_Y f\ge (1-r+rd-dr^2)p^2+(1-r+rk)q^2 .
+\end{equation}
+Twice the first coefficient exceeds $(1+d)(1-r^2)$ by
+$(1-d)(1-r)^2$. The transverse estimate is as follows.
+
+\begin{lemma}\label{lem:transverse}
+For $0\le r<1$ and $0<d\le1$,
+\begin{equation}\label{eq:transverse}
+             2(1-r+rk)H(r)\ge 1+d.
+\end{equation}
+The inequality is strict when $d<1$.
+\end{lemma}
+\begin{proof}
+If $d\ge1/2$, then $k=d$. Jensen's inequality applied to
+$H(r)=\int_0^1(1-r^2s^2)^{-1}\,ds$ gives
+$H(r)\ge (1-r^2/3)^{-1}$. Now use
+\[
+ 2(1-r+rd)-(1+d)(1-r^2/3)
+    =(1-d)(1-r)^2+(4d-2)r^2/3 .
+\]
+For $d\le1/2$ and $r\le1/4$, we have $H(r)\ge1$ and
+$2(1-r+rk)>3/2$. For the remaining range use
+\[
+       H(r)\ge\frac{15-4r^2}{15-9r^2}.
+\]
+Indeed, the difference $\at r-r(15-4r^2)/(15-9r^2)$ vanishes
+at zero and has derivative $36r^6/[(1-r^2)(15-9r^2)^2]$.
+After clearing the positive denominators, it suffices to prove
+\begin{align*}
+ 0&<2\big[(1-r)(7-8d)+r(2-d)\big](15-4r^2)
+              -(1+d)(7-8d)(15-9r^2)\\
+  &= A d^2+B d+C,\\
+ A&=120-72r^2,\quad B=-225+210r+55r^2-56r^3,\\
+ C&=105-150r+7r^2+40r^3 .
+\end{align*}
+Here $A>0$. For clarity the entire discriminant check is the
+polynomial identity
+\[
+ 729(4AC-B^2)=\sum_{i=0}^6 a_i(1-r)^{6-i}(r-1/4)^i ,
+\]
+with coefficients, in order,
+\[
+ \begin{array}{rrrr}
+ 11457008,&78144288,&150330096,&97831936,\\
+ 12558336,&1179648,&524288.&
+ \end{array}
+\]
+Both factors in every monomial are nonnegative, and the first
+or last term is positive. This proves~\eqref{eq:transverse}.
+\end{proof}
+
+\clearpage
+\subsection{Recovering the Fisher information}
+\begin{proof}[Proof of Proposition~\ref{prop:metric}]
+Write $D_r=1-r^2>0$. By~\eqref{eq:variance} and
+Lemma~\ref{lem:transverse},
+\begin{equation}\label{eq:dual}
+   \frac{1+d}{2}\left(D_r p^2+\frac{q^2}{H(r)}\right)
+                 \le d\Var_Y f .
+\end{equation}
+Take the score
+\[
+       l_i=\frac{uc_i+vs_i}{1+rc_i},\qquad f_i=l_i-\E l .
+\]
+The subtracted mean is under $w$, so $\E f=0$. Under the
+output law, $l$ has mean zero. Thus $\Var_Y f=J$. Also
+$up+vq=\E[(uc+vs)l]=J$. Applying Cauchy--Schwarz gives
+\[
+ J^2\le
+   \underbrace{\left(\frac{u^2}{D_r}+H(r)v^2\right)}_{K}
+        \left(D_r p^2+\frac{q^2}{H(r)}\right)
+    \le K\,\frac{2d}{1+d}J .
+\]
+If $J>0$, divide by $J$. In this case $(p,q)\ne(0,0)$ and the last
+comparison is strict for $d<1$. If $J=0$ the conclusion is immediate.
+\end{proof}
+
+\subsection{Passing to entropy and handling the boundary}
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:main}]
+The proposition says that $\ren F-B$ has a positive semidefinite
+Hessian on the open ball. It is continuous on the closed ball
+because $t\ln t\to0$ at zero. Its restriction to each nonconstant
+closed chord is convex, strictly so when $0<d<1$, since the open
+segment is interior. Jensen's inequality now proves the second
+inequality of~\eqref{eq:upper} by subtracting the values at the mean.
+If $\chi>0$ the positive-prior states cannot all agree.
+
+For the first inequality take the tangent at $y$ with $|y|<1$.
+For any $|x|\le1$,
+\begin{align*}
+ F(x)-F(y)-\nabla F(y)\cdot(x-y)&=(\ln 2)\D{\rho_x}{\rho_y},\\
+ B(x)-B(y)-\nabla B(y)\cdot(x-y)&=(\ln 2)\D{\op\rho_x}{\op\rho_y}.
+\end{align*}
+For the first identity use the two spectral projections of $\rho_y$.
+The traceless part of $\ln\rho_y$ is $H(|y|)\,y\cdot\sigma$,
+also at $y=0$. The second identity follows by expansion, discarding
+zero effects. Convexity gives the desired comparison, strictly for
+distinct states when $0<d<1$. If $|y|=1$, finite input divergence
+forces $\rho_x=\rho_y$. Outside support inclusion the right side
+is infinite for $d>0$. At $d=0$ the measurement is constant.
+\end{proof}
+
+\clearpage
+\section{Sharpness and the extremal measurements}\label{sec:worst}
+
+For a fixed measurement let $\eta(\op)$ be the supremum of
+$\D{\op\rho}{\op\tau}/\D{\rho}{\tau}$ over positive finite
+denominators. Then
+\begin{equation}\label{eq:sup}
+  \eta(\op)=\sup_{\chi>0}\frac{\mi{A}{Y}}{\chi}
+           =\sup_{|x|<1,\,K>0}\frac{J}{K},
+  \qquad   d\le\eta(\op)\le\ren .
+\end{equation}
+Indeed, the tangent and Jensen arguments just given work with the
+last supremum in place of $\ren$. Conversely take a displacement
+$\epsilon$ in a fixed direction from an interior point. The respective
+divergences, in natural units, are $\epsilon^2 J/2+o(\epsilon^2)$
+and $\epsilon^2 K/2+o(\epsilon^2)$. The Jensen gaps for two
+equiprobable opposite displacements have the same expansions.
+The lower bound follows at $x=0$. This also shows that binary
+ensembles suffice in the first supremum.
+
+\begin{proof}[Proof of optimality in Theorem~\ref{thm:main}]
+For the opening example the weights are $t/2,1-t/2$ and the
+axial coordinates are $-1,t/(2-t)$ when $t>0$. Their second
+moment is $t/(2-t)$. Choose $t=2d/(1+d)$.
+The limit in the introduction follows from
+$h_2(p)=-p\log_2 p+O(p)$. Alternatively, compare the common
+message's pure state to the mean. The relative entropy ratio is
+$\ln(1-tp)/\ln(1-p)\to t$. Both tests have positive finite
+denominators for $0<p<1$. At $d=0$ the least nonnegative
+coefficient is zero.
+\end{proof}
+
+In fact, every value between the curves in Figure~\ref{fig:band}
+occurs with two outcomes. We first record an inequality valid at
+any point $x$ of the open ball for every direction $w$ and unit $e$,
+\begin{equation}\label{eq:point}
+              (e\cdot w)^2\le [1-(e\cdot x)^2]K.
+\end{equation}
+Indeed, at $x=r u$ with $|u|=1$, the inverse of the input
+Hessian has eigenvalues $1-r^2$ along $u$ and $1/H(r)$ on
+$u^\perp$. Its quadratic form on $e$ is at most
+$1-r^2(e\cdot u)^2$, since $H(r)\ge1$. Apply Cauchy--Schwarz
+in this metric. The argument at $r=0$ is ordinary Cauchy--Schwarz.
+
+For $0<d<1$ take vectors $-b e,c e$ of weights $c/(b+c),b/(b+c)$,
+where $\sqrt d\le b\le1$ and $c=d/b$. Their second moment is $d$
+along $e$. Writing $z=e\cdot x$, direct substitution gives
+\[
+    J=\frac{d(e\cdot w)^2}{(1-bz)(1+cz)},\qquad
+    \eta(\op)=\sup_{|z|<1}\frac{d(1-z^2)}{(1-bz)(1+cz)} .
+\]
+Here~\eqref{eq:point} is sharp for $x=ze$, $w=e$. To evaluate the
+supremum set $2\gamma=1-d+\sqrt{(1-b^2)(1-c^2)}$. Then
+\[
+ (1-bz)(1+cz)=(d+\gamma)(1-z^2)
+                     +\gamma\left(z-\frac{b-c}{2\gamma}\right)^2 .
+\]
+Since $0\le b-c\le1-d\le2\gamma$, the supremum is $d/(d+\gamma)$,
+using a limit at $z=1$ if necessary. It varies continuously from
+$d$ to $2d/(1+d)$ as $b$ goes from $\sqrt d$ to one.
+
+\clearpage
+\begin{theorem}[Characterization at fixed second moment]\label{thm:latitude}
+Let $0<d\le1$. A finite qubit measurement satisfies
+$\eta(\op)=2d/(1+d)$ if and only if for some unit vector $e$,
+\begin{equation}\label{eq:mass}
+                m_e:=\sum_{i:\,n_i=-e} w_i=\frac{d}{1+d}.
+\end{equation}
+Then every other positive-weight vector lies in the plane
+$n\cdot e=d$.
+\end{theorem}
+
+\begin{proof}
+First, $(1+d)^2 m_e\le \E(n\cdot e-d)^2\le d+d^2$.
+Equality requires $n\cdot e=d$ off the indicated group.
+If $d=1$, take an eigenvector $e$ of $C$ with eigenvalue one.
+Then $(n\cdot e)^2=1$ almost surely. Balance gives equal mass
+on $\pm e$, and~\eqref{eq:sup} gives the assertion.
+
+Fix $e$ and let $x\to e$ from the interior. For any $n_i\ne-e$
+the denominator $1+n_i\cdot x$ stays bounded away from zero,
+whereas $K\ge H(|x|)|w|^2$ and $H(|x|)\to\infty$.
+Here $H(r)\le1/(1-r^2)$ by the integral formula.
+The contribution to $J/K$ from these finitely many terms tends
+to zero uniformly in nonzero $w$. The remaining terms contribute
+at most $m_e(1+e\cdot x)$ by~\eqref{eq:point}. Taking $x=r e$
+and $w=e$ gives that value exactly for this group. Thus the
+boundary upper limit is $2m_e$.
+
+For $0<d<1$ equality in~\eqref{eq:sup} at the upper bound is
+impossible at any interior point by Proposition~\ref{prop:metric}.
+Normalize $|w|=1$ and take a convergent subsequence of a maximizing
+sequence in the closed ball times the unit sphere. If the supremum
+equals $\ren$, continuity in the interior forces a boundary limit.
+The preceding calculation and the mass bound give~\eqref{eq:mass}.
+Conversely that mass gives the required supremum by radial approach.
+\end{proof}
+
+\paragraph{Rank-one examples.}
+For rank-one effects $\Tr C=1$, so $d\ge1/3$.
+Every $1/3\le d<1$ is possible in the theorem. Put mass $d/(1+d)$
+at $-e$ and distribute the remainder equally among three unit vectors
+with $n\cdot e=d$ and azimuths separated by $120^\circ$. Their
+transverse components sum to zero, and the eigenvalues of $C$ are
+$d,(1-d)/2,(1-d)/2$. This gives a tetrahedron at $d=1/3$.
+At $d=1/2$ two opposite transverse components in place of the
+three give the trine. At $d=1$ take a projective measurement.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex]
+\begin{scope}[scale=1.32]
+\draw[pale] (0,0) circle (1);
+\draw[pale,dashed] (-1,0) -- (1,0);
+\draw[ink,->] (0,-1.05)--(0,1.11) node[above] {$e$};
+\draw[sea,thick] (-.866,.5)--(.866,.5);
+\draw[sea,dashed] (0,.5) ellipse (.866 and .17);
+\draw[sea,->] (0,0)--(-.866,.5);
+\draw[sea,->] (0,0)--(.866,.5);
+\fill[sea] (-.866,.5) circle (1.9pt) (.866,.5) circle (1.9pt);
+\fill[clay] (0,-1) circle (2.1pt);
+\draw[clay,thick,->] (0,0)--(0,-.93);
+\draw[sea] (.866,.5) -- (1.19,.5);
+\node[right,sea] at (1.19,.5) {$n_i\cdot e=d$};
+\draw[clay] (.08,-1) -- (1.19,-1);
+\node[right,clay] at (1.19,-1) {$-e$};
+\end{scope}
+\begin{scope}[xshift=8cm]
+\node[anchor=west,ink] at (-.7,1.3) {\fighead{Where the weight goes}};
+\node[anchor=west,sea] at (-.7,.48) {Plane\quad $1/(1+d)$};
+\node[anchor=west,clay] at (-.7,-.43) {Pole\qquad $d/(1+d)$};
+\node[anchor=west,ink] at (-.7,-1.22) {Shown for $d=1/2$};
+\end{scope}
+\end{tikzpicture}
+\caption{The extremal geometry. Two opposite points on the
+latitude circle and the lower pole form a trine. For general
+effects, the points at height $d$ can also lie inside the disk.}
+\label{fig:pole}
+\end{figure}
+
+\clearpage
+\section{The cost of replacing a state}\label{sec:flag}
+
+A detector may receive either the intended state or a fixed
+replacement. Even if the replacement probability depends on the
+message, revealing the entire replacement flag can greatly
+overestimate the information available to the detector. The
+part of the replacement state shared with the average signal
+need not be flagged at all.
+
+\begin{lemma}[Partial revelation]\label{lem:flag}
+Let $p_a$ be message probabilities, $b_a+c_a=1$ with
+$b_a,c_a\ge0$, and let $\tau_a,\omega$ be density matrices
+in any common finite dimension. Put
+\[
+ Y_a=b_a\tau_a+c_a\omega,\qquad
+ \bar b=\sum_a p_a b_a,\quad
+ \bar\tau=\frac{1}{\bar b}\sum_a p_a b_a\tau_a .
+\]
+When $\bar b>0$, denote by $\chi_\tau$ the Holevo information
+of the $\tau_a$ with probabilities $p_ab_a/\bar b$.
+If $\omega\ge\lambda\bar\tau$ with $0\le\lambda\le1$, set
+$q=1-\lambda$. Let $F,U$ be bits with conditional probabilities
+$c_a,qc_a$ of one. Then
+\begin{equation}\label{eq:flag}
+ \chi(Y)\le\bar b\chi_\tau+\mi{A}{U}
+          \le\bar b\chi_\tau+q\,\mi{A}{F}.
+\end{equation}
+For $\bar b=0$ the output is constant and the signal term is zero.
+\end{lemma}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex,
+ box/.style={rounded corners=2pt,draw=pale,fill=white,minimum height=.74cm,
+              minimum width=2.4cm,align=center},
+ link/.style={->,line width=.65pt,ink}]
+\fill[mist,rounded corners=3pt] (7.3,.02) rectangle (12.85,2.39);
+\fill[apricot,rounded corners=3pt] (7.3,-1.33) rectangle (12.85,-.19);
+\node[box] (m) at (1.3,.53) {Message $a$};
+\node[box] (t) at (5.15,1.78) {Signal};
+\node[box] (r) at (5.15,-.34) {Replacement};
+\node[box] (s) at (8.88,1.78) {$\tau_a$};
+\node[box] (av) at (8.88,.58) {$\bar\tau$};
+\node[box] (o) at (8.88,-.76) {$\omega'$};
+\draw[link] (m) -- node[above left] {$b_a$} (t);
+\draw[link] (m) -- node[below left] {$c_a$} (r);
+\draw[link] (t) -- (s);
+\draw[link] (r.east) -- node[above left] {$\lambda$} (av.west);
+\draw[link] (r.east) -- node[below] {$q$} (o.west);
+\node[align=center,sea] at (11.45,1.18) {\fighead{$U=0$}\\[1mm]mean $\bar\tau$};
+\node[clay] at (11.45,-.76) {\fighead{$U=1$}};
+\end{tikzpicture}
+\caption{Reveal only the residual part of the replacement.
+The two branches with $U=0$ are mixed before the receiver
+sees them. Even the revealed flag costs at most $q\,\mi{A}{F}$.}
+\label{fig:flags}
+\end{figure}
+
+\begin{proof}
+Write $\omega=\lambda\bar\tau+q\omega'$ with $\omega'$ a state,
+arbitrary when $q=0$. Reveal $U$ with the output as in
+Figure~\ref{fig:flags}. Discarding it cannot increase information
+by data processing~\cite{Frenkel}. The chain rule for a direct
+sum gives the flag information plus the two weighted conditional
+Holevo quantities. On $U=1$ the state is fixed. On $U=0$ the
+unnormalized state is $b_a\tau_a+\lambda c_a\bar\tau$ with
+normalized average $\bar\tau$. Concavity of entropy bounds its
+weighted Holevo quantity by $\bar b\chi_\tau$. For the second
+inequality, independently pass $F$ with probability $q$, otherwise
+report zero. Revealing the independent pass decision as well
+gives exactly $q\,\mi{A}{F}$. Zero-probability branches are omitted.
+\end{proof}
+
+\clearpage
+For $\omega=\id/2$ the eigenvalues of $\bar\tau$ are
+$(1\pm r)/2$ for some $r\in[0,1]$. Taking
+$\lambda=1/(1+r)$ gives
+\begin{equation}\label{eq:q}
+                   q=\frac{r}{1+r}\le\frac12.
+\end{equation}
+If $\bar\tau=\omega$, even the variable replacement probabilities
+cost nothing in~\eqref{eq:flag}. In dimension $m$ with $\omega=\id/m$
+one may take $q=1-1/m$. This worst coefficient is sharp.
+Take a common pure signal and send the uniform state instead
+with small probability $p$, with the message specifying which
+was sent. Testing membership in the orthogonal complement gives
+the detector of Section~\ref{sec:start} with $t=1-1/m$ and
+$\chi_\tau=0$.
+
+\section{A qubit estimate for two parts of the signal}\label{sec:polar}
+
+To apply Theorem~\ref{thm:main} we must also account for information
+in the qubit coordinate invisible to the detector. For completeness
+we give the curvature argument underlying the weighted qubit bound
+in~\cite{prior}, which sharpens the qubit comparison used
+in~\cite{WWC,mxym}. Define
+\begin{equation}\label{eq:cstar}
+ H(\sqrt{u_*})=1+\frac{u_*}{4(1-u_*)},\quad 0<u_*<1,\qquad
+ c_*=\frac{1}{(1-u_*)(1+3u_*)}.
+\end{equation}
+There is exactly one such root. In particular,\[
+ 0.484541816896<u_*<0.484541816897,\qquad
+ 0.7906755213<c_*<0.7906755214.
+\]
+To check these brackets one can sum $H(\sqrt u)=\sum_{j\ge0}u^j/(2j+1)$
+through $j=61$ and bound the tail by $u^{62}/[125(1-u)]$.
+
+
+\begin{lemma}[Polar and equatorial information]\label{lem:polar}
+In a qubit ensemble let $P$ be a projective measurement along
+the polar axis. Let $\che$ be the Holevo information of the
+qubits obtained by dropping their polar coordinates. Then
+\begin{equation}\label{eq:polar}
+                \chi\ge\che+c_*\,\mi{A}{P}.
+\end{equation}
+In particular, for orthogonal axes $Z,X$,
+$\chi\ge\mi{A}{Z}+c_*\,\mi{A}{X}$.
+\end{lemma}
+
+\begin{proof}
+Write the length of the equatorial vector as $a$ and the polar
+coordinate as $b$. The required convexity is that of
+\[
+          g\big(\sqrt{a^2+b^2}\big)-g(a)-c_* g(b).
+\]
+More precisely, this is a function of the equatorial vector and
+$b$, and its Jensen gap is the difference in~\eqref{eq:polar}
+times $\ln 2$. By rotational symmetry the tangential direction decouples from
+the meridian. Its second derivative for a unit tangent is
+$H(\sqrt{a^2+b^2})-H(a)\ge0$ by the integral for $H$.
+It remains to check the meridian. We work first at
+$0<u=a^2+b^2<1$, $b\ne0$.
+
+\clearpage
+Put $h=H(\sqrt u)$, $D=1/(1-u)$ and $L=(D-h)/u$.
+The Hessian of the first term on this meridian is
+\[
+ K=h\id+L\begin{pmatrix}a\\b\end{pmatrix}\begin{pmatrix}a&b\end{pmatrix}.
+\]
+Here $D-L=(h-1)/u>0$. Subtracting $g(a)$ leaves
+$K_{aa}-1/(1-a^2)=b^2[D/(1-a^2)-L]>0$.
+The largest admissible coefficient of $g(b)$ at this point
+is the Schur complement multiplied by $1-b^2$,
+\begin{align}
+ C(a,b)
+ &= (1-b^2)\left(K_{bb}-
+              \frac{K_{ab}^2}{K_{aa}-1/(1-a^2)}\right)
+   =\frac{(1+a^2D)(D-L)}{D-L+a^2L}.
+ \label{eq:schur}
+\end{align}
+Thus $C(a,b)^{-1}$ is a ratio of affine functions of $a^2$
+at fixed $u$. It takes its supremum at $a^2=0$ or $a^2=u$, with the
+latter value understood as a limit. At $a^2=0$ it is one.
+Writing $k=1-1/h$, the value at $a^2=u$ is
+\[
+                  1+q(u),\qquad q(u)=u(u/k-2).
+\]
+To maximize $q$, set $W=u/k$. Since
+$dh/du=(D-h)/(2u)$, one has $dk/du>0$ and
+\[
+ \frac{du}{dk}=\frac{2u(1-u)}{(1-k)(u-k)},\qquad
+ \frac{dq}{dk}=\frac{W(4-3u-W)}{1-k}.
+\]
+In the first formula $u>k$ follows from $h<D$.
+The sign in the second is the sign of
+$h-1-u/[4(1-u)]$. Dividing this difference by $u$ gives
+\[
+      \frac1{12}-\sum_{j\ge2}
+                  \left(\frac14-\frac{1}{2j+1}\right)u^{j-1}.
+\]
+It decreases strictly from $1/12$ to $-\infty$, proving existence
+and uniqueness in~\eqref{eq:cstar}. At the maximum,
+$W=4-3u_*$ and $q(u_*)=u_*(2-3u_*)$.
+In particular $q(u_*)<1/3$ since $u_*>1/3$, as is seen by
+retaining $1+u/3+u^2/5$ in $H(\sqrt u)$ at $u=1/3$.
+This gives the uniform coefficient $c_*>3/4$.
+
+The Hessian comparison extends to the omitted interior points by
+continuity, using the even power series of $g$ near zero.
+Continuity of the function on the closed ball includes pure states.
+Finally take $X$ as polar axis and measure the remaining qubit
+along $Z$. Its available information is at most $\che$ by data
+processing. This proves the last assertion.
+\end{proof}
+
+\clearpage
+\section{A measured pair of levels and a classical remainder}\label{sec:qutrit}
+
+Let $Q=(\ket{q_j})$ and $R=(\ket{r_i})$ be orthonormal bases
+in dimension $m\ge3$ with $|\langle q_j|r_i\rangle|^2=1/m$.
+Let $\PP$ be the span of the first two $Q$ rays. We study
+ensembles in which only this pair can have off-diagonal
+entries in the $Q$ basis. Each state has the form
+\begin{equation}\label{eq:states}
+ T_a=b_a \rho_{(v_a,z_a)}
+       \ \oplus\ \diag(c_{a,3},\ldots,c_{a,m}),
+ \qquad b_a+\sum_{j=3}^m c_{a,j}=1 .
+\end{equation}
+All masses are nonnegative, $v_a\in\R^2$ and $|v_a|^2+z_a^2\le1$.
+Take any normalized qubit in a zero block. Let $K$ denote the
+block label, distinguishing the plane and all remaining rays, and
+$F$ the bit indicating the complement of the plane. Set
+\[
+ J=\mi{A}{Q},\qquad L=\mi{A}{R},\qquad T=\chi(\{p_a,T_a\}).
+\]
+Here $A$ is the message. Write $\chp$ for the Holevo information
+inside $\PP$, and $J_{\rm p}$ for the polar information there, both
+with conditional prior $p_ab_a/\bar b$. Entropy of a direct sum
+and the classical chain rule give
+\begin{equation}\label{eq:chain}
+       T=\mi{A}{K}+\bar b\chp,\qquad
+       J=\mi{A}{K}+\bar b J_{\rm p}.
+\end{equation}
+Here $\bar b=\sum_a p_a b_a$. A term with zero weight contributes zero.
+
+\subsection{What the second measurement sees}
+Compress $|r_i\rangle\langle r_i|$ to $\PP$. Its diagonal is
+$(1/m,1/m)$ and its off-diagonal entry has modulus $1/m$. Thus its
+Bloch form is $(\id+n_i\cdot\sigma)/m$ with $n_i$ an equatorial
+unit vector. Identifying the equator with the unit circle in $\R^2$ gives
+\begin{equation}\label{eq:phase}
+ \Pr(R=i\mid A=a)=\frac{1+b_a n_i\cdot v_a}{m},\qquad
+ d=\lambda_{\max}\left(\frac1m\sum_i n_i n_i^{\mathsf T}\right).
+\end{equation}
+Completeness gives $\sum_i n_i=0$ and $1/2\le d\le1$ by the trace.
+Writing $n_i=(\cos\theta_i,\sin\theta_i)$ yields
+$d=(1+|m^{-1}\sum_i e^{2\mathrm i\theta_i}|)/2$ by the two-by-two
+eigenvalue formula. When $m=3$ the three vectors form a trine.
+Indeed each pair sums to a unit vector, so their pairwise dot
+products are $-1/2$. Consequently $d=1/2$ for \emph{every}
+choice of the unbiased bases.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex]
+\begin{scope}[scale=1.38]
+\draw[pale] (0,0) circle (1);
+\draw[sea,line width=.8pt,->] (0,0)--(1,0) node[right] {$n_1$};
+\draw[sea,line width=.8pt,->] (0,0)--(-.5,.866) node[above] {$n_2$};
+\draw[sea,line width=.8pt,->] (0,0)--(-.5,-.866) node[below] {$n_3$};
+\draw[clay,line width=1pt,->] (0,0)--(-1,0) node[left] {$-n_1$};
+\draw[sea] (.35,0) arc (0:120:.35);
+\node[sea,font=\footnotesize] at (.32,.5) {$120^\circ$};
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+\node[anchor=west,ink] at (0,1.23) {\fighead{The three outcomes of $R$}};
+\foreach \i in {1,2,3}{
+ \node[ink] at ({3.15+1.36*\i},.68) {$\i$};
+}
+\node[anchor=west,ink] at (0,.02) {Isolated $Q$ ray};
+\node[anchor=west,ink] at (0,-.80) {Plane state $-n_1$};
+\foreach \i in {1,2,3}{
+ \fill[sea] ({2.79+1.36*\i},-.14) rectangle ++(.72,.32);
+}
+\foreach \i in {2,3}{
+ \fill[clay] ({2.61+1.36*\i},-.96) rectangle ++(1.08,.32);
+}
+\node[clay] at (4.51,-.80) {$0$};
+\end{scope}
+\end{tikzpicture}
+\caption{Compressing to the plane produces the three radial
+measurement directions. The bars show the outcome probabilities
+for two orthogonal states. The first outcome excludes the plane
+state and detects the isolated ray with probability $1/3$.}
+\label{fig:trine}
+\end{figure}
+
+\clearpage
+\begin{theorem}[Information in the two measurements]\label{thm:split}
+For~\eqref{eq:states} and~\eqref{eq:phase},
+\begin{equation}\label{eq:split}
+      \frac12 J + \frac{1+d}{2d}L\le T .
+\end{equation}
+More precisely, if $\bar b>0$ and $r=|\sum_a p_ab_a v_a|/\bar b$,
+then with $q=r/(1+r)$,
+\begin{equation}\label{eq:surplus}
+ T-\frac{L}{\ren}\ \ge\
+       c_*\big[J-\mi{A}{K}\big]+\mi{A}{K}-q\,\mi{A}{F}.
+\end{equation}
+In dimension three the exact range of real weights for which
+$\alpha J+\beta L\le T$ holds for all these ensembles is
+\begin{equation}\label{eq:weights}
+             \alpha\le1,\qquad \beta\le\frac32,\qquad
+             \alpha+\frac{\beta}{3}\le1 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+When $\bar b=0$ the second measurement is uniform and $J=T$.
+Otherwise the law of $R$ in~\eqref{eq:phase} is exactly the law
+of the compressed POVM on the effective qubit
+\[
+    Y_a=b_a\rho_{(v_a,0)}+(1-b_a)\id/2.
+\]
+Let $\che$ refer to the ensemble with polar coordinates removed,
+conditioned on the plane. Apply Theorem~\ref{thm:main} to $Y$,
+Lemma~\ref{lem:flag} with~\eqref{eq:q}, and Lemma~\ref{lem:polar}
+within the plane, in that order. This gives
+\[
+ \frac{L}{\ren}\le\chi(Y)\le\bar b\che+q\,\mi{A}{F}
+       \le \bar b(\chp-c_*J_{\rm p})+q\,\mi{A}{F}.
+\]
+Substitution of~\eqref{eq:chain} proves~\eqref{eq:surplus}.
+Since $F$ is a function of $K$, $q\le1/2$ and $c_*>1/2$,
+the right side of~\eqref{eq:surplus} is at least $J/2$.
+
+For a qutrit, whenever $T>0$, set $s=J/T$, $t=L/T$.
+By~\eqref{eq:split} and data processing,
+\begin{equation}\label{eq:polygon}
+       (s,t)\in\RR=\{(s,t)\mid 0\le s\le1,\quad
+                                   0\le t\le(2-s)/3\}.
+\end{equation}
+Testing the linear function $\alpha s+\beta t$ on the four
+vertices proves sufficiency in~\eqref{eq:weights}. If $T=0$ then $J=L=0$. Each vertex is approached by
+two-message ensembles as shown below, proving necessity.
+\end{proof}
+
+\paragraph{A stronger coefficient from the mean state.}
+For a qutrit $K$ and $F$ carry exactly the same information.
+Consequently~\eqref{eq:surplus} gives
+\[
+        T-\tfrac32 L\ge c_*[J-\mi{A}{F}]
+                             +\frac{\mi{A}{F}}{1+r}
+            \ge\min\{c_*,(1+r)^{-1}\}J.
+\]
+When the average equatorial signal vanishes, the coefficient
+of $J$ rises from $1/2$ to $c_*$. The lower bound holds even
+if the probability of entering the plane depends on the message.
+
+\clearpage
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex]
+\begin{scope}[x=5.7cm,y=5.65cm]
+\fill[mist] (0,0) -- (1,0) -- (1,1/3) -- (0,2/3) -- cycle;
+\draw[pale,densely dashed] (0,1/3) -- (1,1/3);
+\draw[ink,->] (-.07,0) -- (1.18,0) node[right] {$s$};
+\draw[ink,->] (0,-.07) -- (0,.83) node[above] {$t$};
+\draw[sea,very thick] (0,2/3) -- (1,1/3);
+\draw[clay,very thick] (1,1/3) -- (1,0);
+\node[ink] at (.45,.235) {\large $\mathcal R$};
+\node[sea,rotate=-18] at (.56,.58) {$s+3t=2$};
+\node[left] at (0,1/3) {$1/3$};
+\node[left] at (0,2/3) {$2/3$};
+\node[below] at (1,0) {$1$};
+\node[below left] at (0,0) {$0$};
+\foreach \x/\y in {0/0,1/0,1/{1/3},0/{2/3}}{
+  \filldraw[fill=white,draw=ink,thick] (\x,\y) circle (3pt);}
+\node[above right,ink] at (.017,.01) {\fighead{A}};
+\node[above left,ink] at (.98,.01) {\fighead{B}};
+\node[above right,ink] at (1,1/3) {\fighead{C}};
+\node[above right,ink] at (.008,2/3) {\fighead{D}};
+\end{scope}
+\begin{scope}[xshift=7.7cm]
+\node[anchor=west,ink] at (0,4.47) {\fighead{Limiting information ratios}};
+\node[anchor=west,align=left] at (0,3.66) {\fighead{A}\enspace Both ratios vanish\\[-1pt]Generic equatorial direction};
+\node[anchor=west,align=left] at (0,2.56) {\fighead{B}\enspace Only $Q$ retains the bit\\[-1pt]Two different $Q$ rays};
+\node[anchor=west,align=left] at (0,1.46) {\fighead{C}\enspace $R$ retains one third\\[-1pt]A ray and a plane state};
+\node[anchor=west,align=left] at (0,.36) {\fighead{D}\enspace $R$ retains two thirds\\[-1pt]Antipode of a trine direction};
+\end{scope}
+\end{tikzpicture}
+\caption{The closed convex hull of $(J/T,L/T)$ for the qutrit
+ensembles in~\eqref{eq:states}. The four limits suffice to test any
+linear estimate. No assertion about filling the interior is needed.}
+\label{fig:region}
+\end{figure}
+
+\subsection{Four limiting experiments}\label{sec:vertices}
+For A and D, use equiprobable states in $\PP$ with equatorial
+Bloch vectors $(r\pm\epsilon)e$, where $e$ is a unit vector,
+$0<r<1$ and $0<\epsilon<1-r$. Then $J=0$. At fixed $r$
+let $\epsilon\downarrow0$. The limit of $L/T$ is
+\[
+       \frac{1-r^2}{3}\sum_{i=1}^3
+             \frac{(n_i\cdot e)^2}{1+r(n_i\cdot e)} .
+\]
+As $r\uparrow1$ this tends to zero for a direction avoiding
+all three antipodes and to $2/3$ for an antipode. For B choose
+two distinct $Q$ rays, distinguished by $Q$ and erased by $R$.
+
+For C choose the singleton ray and the pure plane state antipodal
+to $n_1$. The two $R$ laws are $(1/3,1/3,1/3)$ and
+$(0,1/2,1/2)$. With prior $p$ on the singleton, $T=J=h_2(p)$
+and $L=h_2(p/3)-p\,h_2(1/3)$, since the last two outcomes can
+be merged. Let $p\downarrow0$. This completes the proof of
+optimality in Theorem~\ref{thm:split}.
+
+\paragraph{Relative entropy.}
+The same weights work for finite relative entropies of two states
+of form~\eqref{eq:states}, measured and unmeasured. For states $V,W$ with $\supp V\subseteq\supp W$, let
+$W_p=(1-p)W+pV$. Differentiating on $\supp W$ gives
+\[
+  \lim_{p\downarrow0}\frac{S(W_p)-(1-p)S(W)-pS(V)}{p}
+   =-\Tr[(V-W)\log_2 W]+S(W)-S(V)=\D{V}{W}.
+\]
+Here $W$ is invertible on its support and $\Tr(V-W)=0$.
+Divide the ensemble bound by $p$ and apply this identity to
+the input and to the two measured laws. Output support inclusion follows by positivity. Conversely,
+averaging the pair inequalities against the ensemble mean recovers
+the ensemble statement and hence necessity of the weights.
+
+\clearpage
+\section{The complementary correlation gap}\label{sec:gap}
+
+Let $\rho_{AB}$ be any state on $\C^2\otimes\C^m$. Alice's
+projective measurements $X,Z$ have squared overlaps $1/2$ and
+Bob's $R,Q$ have squared overlaps $1/m$. Write
+\begin{align*}
+ \mi{A}{B}&=S(\rho_A)+S(\rho_B)-S(\rho_{AB}),\\
+ G&=\mi{A}{B}-\mi{Z}{Q}-\mi{X}{R}.
+\end{align*}
+After measuring $X$ alone, let $T=\mi{X}{B}$ denote the Holevo
+information of the resulting ensemble on Bob. In this section
+$J=\mi{X}{Q}$ and $L=\mi{X}{R}$. The crossed readout $J$ is
+useful even though it does not occur in $G$.
+
+Our only structural assumption is that the two unnormalized
+conditional matrices
+\begin{equation}\label{eq:condition}
+     B_i=(\bra{x_i}\otimes\id)\rho_{AB}(\ket{x_i}\otimes\id)
+                      \quad(i=0,1)
+\end{equation}
+are block diagonal in $Q$ with a common pair and the remaining
+levels singletons. This means~\eqref{eq:states} after normalization
+at positive probability. The off-diagonal block between the two
+$X$ outcomes can be arbitrary subject to positivity.
+
+\begin{theorem}[Sharp linear bounds for a qutrit]\label{thm:gap}
+Under~\eqref{eq:condition} with the indicated block structure,
+\begin{equation}\label{eq:general}
+          G\ge\frac{1-d}{2d}\,L+(c_*-\half)J\ge0 ,
+\end{equation}
+where $d$ is given by~\eqref{eq:phase}. In dimension $m=3$ we have
+\begin{equation}\label{eq:two}
+   G\ge \tfrac12 L+(c_*-\tfrac12)J,\qquad
+   G\ge \tfrac13 T+(c_*-\tfrac23)J.
+\end{equation}
+More generally, for $m=3$ and any fixed admissible bases, the
+inequality $G\ge aT+bJ+eL$ holds for every such state if and only if
+\begin{equation}\label{eq:all}
+\begin{gathered}
+   a\le1,\qquad a+b\le c_*,\\
+   a+b+e/3\le c_*-1/3,\qquad a+2e/3\le1/3 .
+\end{gathered}
+\end{equation}
+Here $a,b,e$ can be any real numbers. The conditions do not
+change if the state is required to have full rank.
+\end{theorem}
+
+For example, the second inequality of~\eqref{eq:two} implies a
+gap of at least one third of Bob's information about $X$ before
+Bob measures. Both coefficients on its right are best possible
+with the other fixed. The older bound $G\ge T/4$ for a joint
+state split by a measured ray~\cite{prior} follows as a special case.
+
+\clearpage
+\subsection{Lower bound}
+Let $\mathcal X$ and $\mathcal Q$ denote dephasing in $X$ on
+Alice and in $Q$ on Bob. The crossed inequality
+of Wang, Wang and Chen~\cite[Eq.~(12)]{WWC} reads
+\begin{equation}\label{eq:cross}
+           \mi{A}{B}+J\ge T+\mi{A}{Q}.
+\end{equation}
+Here $\mi{A}{Q}$ is the Holevo information of Alice's ensemble
+when Bob measures $Q$. To see~\eqref{eq:cross}, apply data
+processing under $\mathcal Q$ to $\D{\rho}{\mathcal X\rho}$.
+The difference $S(\mathcal X\rho)-S(\rho)$ is that relative
+entropy, since the reference logarithm is block diagonal.
+The support inclusion follows from
+$\mathcal X\rho=(\rho+U\rho U^*)/2$ for the unitary $U$ changing
+the sign on the second $X$ sector. The two dephasings commute.
+Expanding the entropies gives~\eqref{eq:cross} at every rank.
+
+By Lemma~\ref{lem:polar}, $\mi{A}{Q}\ge\mi{Z}{Q}+c_*J$. Hence
+\begin{equation}\label{eq:basic-gap}
+               G\ge T-(1-c_*)J-L .
+\end{equation}
+Using~\eqref{eq:split} gives~\eqref{eq:general} immediately.
+For a qutrit, $L\le(2T-J)/3$ gives the second bound
+in~\eqref{eq:two}. For $T>0$ the full assertion follows on checking
+\[
+       a+bs+et\le1-(1-c_*)s-t
+\]
+at the four vertices of Figure~\ref{fig:region}. These are exactly
+the tests in~\eqref{eq:all}. When $T=0$ both $J$ and $L$ vanish
+and~\eqref{eq:basic-gap} suffices.
+
+\subsection{Why every test is necessary}
+The vertices from Section~\ref{sec:vertices} already control the
+right side of~\eqref{eq:basic-gap}. We must show that its left
+side can be as small as that expression \emph{at the same time}.
+
+\paragraph{Vertices A and D.}
+Take Alice classical in $X$ with the two equiprobable plane
+states from Section~\ref{sec:vertices} on Bob. Then
+$\mi{A}{B}=T$, $\mi{Z}{Q}=0$ by unbiasedness and $J=0$.
+Thus $G=T-L$ exactly. The radial limits give $(s,t)=(0,0)$
+and $(0,2/3)$ and force the first and last tests in~\eqref{eq:all}.
+
+\clearpage
+\paragraph{Vertices B and C.}
+Take Bob classical on two orthogonal states. Let $K$ be the label,
+with $\Pr(K=1)=p$, $0<p<1$. For $K=1$ use the singleton
+ray. For $K=0$ use a different $Q$ ray for B, or the plane
+antipode from Section~\ref{sec:vertices} for C. In both cases
+$Q$ recovers $K$. Prepare qubit states $\tau_0,\tau_1$ on Alice
+given these labels. If $\chi_A$ is their Holevo information, then
+\[
+  \mi{A}{B}=\chi_A,\qquad \mi{Z}{Q}=\mi{Z}{K},\qquad
+  T=J=\mi{X}{K}.
+\]
+We now choose $\tau_0,\tau_1$ to approach the sharp weighted
+qubit coefficient while controlling $L/J$.
+
+In the meridian notation of Lemma~\ref{lem:polar}, use coordinates
+$(a,b)$ along $Z,X$, respectively. Take $a=\sqrt{u_*}$ and $b>0$
+small. At this interior mean let $K_{ij}$ denote the entries of
+the Hessian in that proof. Define
+\[
+   w=\left(-\frac{K_{ab}}{K_{aa}-1/(1-a^2)},\,1\right),\qquad
+   v_0=(a,b)-p\eps w,\qquad
+   v_1=(a,b)+(1-p)\eps w .
+\]
+For fixed $b,p$ and sufficiently small $\eps>0$ these Bloch vectors
+are interior, since the denominator in $w$ is positive. A Taylor
+expansion of the three Jensen gaps gives
+\[
+ \frac{\chi_A-\mi{Z}{K}}{\mi{X}{K}}
+ \ \longrightarrow\
+ (1-b^2)\left(K_{bb}-
+          \frac{K_{ab}^2}{K_{aa}-1/(1-a^2)}\right)= C(a,b)
+                   \quad(\eps\downarrow0).
+\]
+The common second-order factor is $p(1-p)\eps^2/(2\ln 2)$.
+For B, $L=0$. For C the two $R$ laws $P_0,P_1$ are those in
+Section~\ref{sec:vertices}. Given $R=i$, the $X$ mean changes by
+$\eps(\Pr(K=1\mid R=i)-p)$. The ratio of its variance to
+$p(1-p)\eps^2$ is therefore
+\[
+  \lim_{\eps\downarrow0}\frac{L}{J}
+    =p(1-p)\sum_i\frac{(P_1(i)-P_0(i))^2}{(1-p)P_0(i)+pP_1(i)}
+    =\frac{1-p}{3-p}.
+\]
+Let $b\downarrow0$ next. By~\eqref{eq:schur}, $C(a,b)\to c_*$.
+Finally let $p\downarrow0$. These are the other two tests in
+\eqref{eq:all}. Since each finite example has $T>0$, a sufficiently
+small admixture of $\id/6$ preserves any strict failure, preserves
+the conditional block structure and gives full rank. This proves
+Theorem~\ref{thm:gap}.\hfill$\square$
+
+\clearpage
+\section{Two entangled examples}\label{sec:examples}
+
+The conditional assumption in~\eqref{eq:condition} can hold
+even when the joint state has no block decomposition on Bob.
+Here are full-rank and rank-five examples that produce precisely
+the same three measured tables.
+
+Use the standard bases for $X,Q$. Use the Hadamard basis on
+Alice for $Z$ and on Bob use the Fourier basis for $R$, with
+entries $3^{-1/2}\exp(2\pi\mathrm i jk/3)$, $0\le j,k\le2$.
+The geometric sum gives orthogonality, and the squared overlaps
+are $1/2$ and $1/3$. In the $X,Q$ basis set
+\begin{align}
+ 24\rho_k &=\begin{pmatrix} P&W\\ W^*&S\end{pmatrix},\qquad k=16,32,
+ \label{eq:example}\\
+ P&=\begin{pmatrix}8&2&0\\2&4&0\\0&0&2\end{pmatrix},
+ \quad S=\begin{pmatrix}2&-1&0\\-1&3&0\\0&0&5\end{pmatrix},
+ \quad W=\begin{pmatrix}1&0&\sqrt{k}\\0&0&0\\0&0&0\end{pmatrix}.
+ \nonumber
+\end{align}
+Both diagonal blocks are positive definite and their traces sum
+to $24$. Write $W=\ket{0}\bra{u}$ with $u=(1,0,\sqrt{k})^{\mathsf T}$.
+Since $(P^{-1})_{00}=1/7$, the Schur complement is
+$S-\ket{u}\bra{u}/7$. Its positivity is equivalent to
+$u^*S^{-1}u=(3+k)/5\le7$. Equality gives exactly one zero eigenvalue
+by congruence with a rank-one perturbation of the identity.
+The partial transpose on Alice has, after multiplying by 24,
+the principal submatrix $\left(\begin{smallmatrix}2&\sqrt{k}\\
+\sqrt{k}&2\end{smallmatrix}\right)$ on $\ket{0,2},\ket{1,0}$.
+Its determinant is negative. Each product state's partial transpose
+is positive, hence neither example is separable.
+
+A projection on Bob reducing the joint matrix must commute with
+$P,S,W$. The eigenvalues of $P$ are $6\pm\sqrt8,2$, all distinct.
+The two plane blocks of $P$ and $S$ do not commute, so their only
+common reducing projections within the plane are zero and the
+identity. The entry $W_{02}$ also links the plane to the last ray.
+Thus no nontrivial projection on Bob reduces the joint matrix.
+
+The two diagonal blocks determine the $X$ tables, while only
+the diagonal of $W$ enters the $Z,Q$ table. Directly,
+\[
+ p_{XQ}=\frac1{24}\begin{pmatrix}8&4&2\\2&3&5\end{pmatrix},\quad
+ p_{XR}=\frac1{72}\begin{pmatrix}18&12&12\\8&11&11\end{pmatrix},\quad
+ p_{ZQ}=\frac1{48}\begin{pmatrix}12&7&7\\8&7&7\end{pmatrix}.
+\]
+Here $T=\mi{X}{B}\simeq0.200462$, $J\simeq0.139964$, $L\simeq0.020285$ bits,
+and $\mi{Z}{Q}\simeq0.007089$ bits. Neither qubit readout is fair.
+The common conditional structure gives the same lower bounds
+in~\eqref{eq:two} for both examples.
+
+\clearpage
+\subsection{An exact check of the gaps}
+Put $f=(z-8)(z-4)-4$ and $g_0=(z-2)(z-3)-1$. The characteristic
+polynomial of $24\rho_k$ is
+\begin{equation}\label{eq:poly}
+  (z-2)\big[f g_0 (z-5)-(z-4)((z-3)(z-5)+k g_0)\big].
+\end{equation}
+This follows by a block determinant or by expanding along the
+row of the isolated coordinate. The two marginal matrices
+multiplied by $24$ are
+$\left(\begin{smallmatrix}14&1\\1&10\end{smallmatrix}\right)$
+and $P+S$. For $\mi{X}{B}=T$ one also needs the entropy of the
+block diagonal state $(P\oplus S)/24$.
+\begin{table}[h]
+\centering
+\caption{Outward bounds in bits. The zero eigenvalue at $k=32$ is
+detected exactly. Each open interval contains the corresponding value.}
+\label{tab:example}
+\smallskip
+\begin{tabular}{@{}rrcc@{}}
+\toprule
+$k$ & Rank & $\mi{A}{B}$ & $G$\\
+\midrule
+16 & 6 & $(0.38695745,0.38695746)$ & $(0.35958380,0.35958381)$\\
+32 & 5 & $(0.64332456,0.64332457)$ & $(0.61595090,0.61595091)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The script \texttt{anc/example.py} independently expands the
+determinant at seven integers, enough for degree six, and isolates
+all roots by exact rational signs. It checks that the disjoint
+intervals and exact roots account for the full degree. Zero contributes
+zero. For a positive eigenvalue divided by $24$, reduce its reciprocal
+by powers of two to $1\le x\le2$. With $t=(x-1)/(x+1)$ one has
+\[
+ 0\le \ln x-2\sum_{j=0}^{26}\frac{t^{2j+1}}{2j+1}
+       \le\frac{2t^{55}}{55(1-t^2)} .
+\]
+The geometric tail proves the displayed remainder. Apply this also
+at $x=2$ and divide by an enclosure of $\ln2$. For a probability
+interval $[a,b]\subset(0,1]$ the entropy contribution lies between
+$a\log_2(1/b)$ and $b\log_2(1/a)$. All these operations, including
+the comparisons in Table~\ref{tab:example}, can use integers and
+rational numbers only.
+
+\paragraph{What the conditional hypothesis excludes.}
+If $X$ prepares two different $R$ rays, we have $T=L>0$ and
+$J=0$. The inequality $J+3L\le2T$ fails. With Alice classical
+in $X$, the complementary gap is exactly zero. Thus the positive
+$T/3$ term in~\eqref{eq:two} cannot hold for general conditional
+states. This is also a simple check on the role of the isolated ray.
+
+\clearpage
+\section{Verification and scope}\label{sec:verification}
+
+The two sharp \emph{uniform} coefficients in
+Theorem~\ref{thm:main} are formalized in Lean 4.19.0 using the
+corresponding mathlib release. The statement at a fixed $d$
+quantifies over all finite measurement and ensemble alphabets
+in the base universe. For each $d\in[0,1]$, the two least-element
+theorems identify $2d/(1+d)$ as the smallest nonnegative coefficient.
+The relative entropy statement includes an explicit support hypothesis.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Declaration under \texttt{CQC.Orbit}\\
+\midrule
+Fisher comparison on a meridian & \texttt{View.fisher\_bound}\\
+Convexity on the closed ball & \texttt{Measurement.convex}\\
+Born rule, including zero effects & \texttt{born}\\
+Eigenvalues and both marginals & \texttt{Reader.measured}\\
+Relative entropy and output support & \texttt{relative\_rate}, \texttt{probability\_support}\\
+Optimal uniform information bound & \texttt{optimal\_information}\\
+Optimal uniform divergence bound & \texttt{optimal\_relative}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \href{\prooflink/POVM.md}{proof guide} gives replay commands.
+The 29 modules have 141 declaration reports, rechecked together by
+an independent import. Only the standard foundations
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
+occur. The formal proofs use no admitted statements or new axioms.
+The strictness, characterization of individual extremal measurements,
+replacement lemma and qutrit applications are proved here on paper.
+
+\paragraph{Reproduction.}
+The source archive includes three files in \texttt{anc}.
+In addition to the spectral check of Section~\ref{sec:examples},
+\texttt{algebra.py} checks the scalar identities with exact arithmetic.
+The optional \texttt{diagnostics.py} uses NumPy to test random
+complex effects, general replacement states, all four limiting
+experiments and bipartite matrices of several ranks. It also
+reconstructs both examples by a separate numerical route.
+The calculations that establish inequalities use only the analytic
+arguments and the exact checks. Sampling is used for diagnostics.
+
+\paragraph{Scope.}
+The condition on~\eqref{eq:condition} makes the sharp linear
+theory possible. The proof for all qubit--qutrit states in~\cite{main}
+uses different estimates. Its remaining finite verification in Lean
+is separate from the measurement theorems above.
+
+\paragraph{Contributions.}
+Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed
+the proofs, carried out the formalization, prepared the figures and
+verification scripts, and wrote the manuscript. The trine case and
+weighted qubit estimate come from~\cite{prior}. The crossed entropy
+inequality comes from~\cite{WWC}.
+
+\clearpage
+\begin{thebibliography}{12}
+\raggedright
+\setlength{\itemsep}{5pt}
+
+\bibitem{prior}
+N.~Abdul-Hadi,
+\href{\priorlink}{\emph{Complementary correlations at a fixed qubit marginal}},
+preprint (2026).
+
+\bibitem{main}
+N.~Abdul-Hadi,
+\href{\mainlink}{\emph{Complementary quantum correlations on a qubit and a qutrit}},
+preprint (2026).
+
+\bibitem{exclusion}
+N.~Abdul-Hadi,
+\href{\repo/blob/bd7f327e1f843051987fc56a617a55cbc6313d74/problems/cqc-2x3/paper/exclusion.pdf}{\emph{Sharp information exclusion for two qutrit bases}},
+preprint (2026).
+
+\bibitem{trine}
+N.~Abdul-Hadi,
+\href{\repo/blob/bd7f327e1f843051987fc56a617a55cbc6313d74/problems/cqc-2x3/paper/trine.pdf}{\emph{Binary measurements of qubit trines and complementary correlations}},
+preprint (2026).
+
+\bibitem{Frenkel}
+P.~E.~Frenkel,
+\href{https://doi.org/10.22331/q-2023-09-07-1102}{\emph{Integral formula for quantum relative entropy implies data processing inequality}},
+Quantum \textbf{7} (2023), 1102.
+
+\bibitem{HR}
+F.~Hiai and M.~B.~Ruskai,
+\href{https://arxiv.org/abs/1508.03551}{\emph{Contraction coefficients for noisy quantum channels}},
+arXiv:1508.03551 (2015).
+
+\bibitem{HRF}
+C.~Hirche, C.~Rouz\'e and D.~Stilck Fran\c{c}a,
+\href{https://doi.org/10.22331/q-2022-11-28-862}{\emph{On contraction coefficients, partial orders and approximation of capacities for quantum channels}},
+Quantum \textbf{6} (2022), 862.
+
+\bibitem{mxym}
+\texttt{mxym},
+\href{https://github.com/mxym/math/blob/cd190998fad4e271664234baaafa040c02666a30/research/cqc-five-dimensional-threshold-qubit-qutrit-discord/THREE.md}{\emph{One-sided classicality rules out a qubit--qutrit CQC violation}},
+\texttt{mxym/math}, pull request 48 (2026).
+
+\bibitem{SBH}
+J.~Schneeloch, C.~J.~Broadbent and J.~C.~Howell,
+\href{https://doi.org/10.1103/PhysRevA.90.062119}{\emph{Uncertainty relation for mutual information}},
+Phys. Rev. A \textbf{90} (2014), 062119.
+
+\bibitem{WWC}
+J.~Wang, Q.~Wang and K.~Chen,
+\href{https://arxiv.org/abs/2608.04916v1}{\emph{Complementary quantum correlations are universal for qubits}},
+arXiv:2608.04916v1 (2026).
+
+\bibitem{ZQ}
+T.~Zhang and L.~Qian,
+\href{https://arxiv.org/abs/2608.14806v4}{\emph{The complementary quantum correlations conjecture: Counterexamples and sufficient conditions}},
+arXiv:2608.14806v4 (2026).
+\end{thebibliography}
+\end{document}

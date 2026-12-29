@@ -1,0 +1,162 @@
+\section{Integer certificates and reproduction}\label{sec:verify}
+
+The supplementary files contain three lists of directions and
+multipliers. The calculations below use only integer addition,
+multiplication, exact division and comparison. Numerical
+semidefinite optimization served to find directions. No solver
+status or eigenvalue tolerance enters a certificate.
+
+\subsection{Evaluating one direction}
+Use the three vectors on the local copies
+\[
+ e_0=\ket{001}-\ket{010},\quad
+ e_1=\ket{001}+\ket{010}-2\ket{100},\quad
+ e_*=\ket{000}.
+\]
+For $0\le2k\le r\le n$, place $k$ factors
+$e_0\otimes e_1-e_1\otimes e_0$ on the first $2k$ sites.
+On the next $r-2k$ sites use the sum of all tensors with $j$
+copies of $e_1$ and the remaining copies $e_0$. Fill the last
+$n-r$ sites with $e_*$. Write the resulting vector as
+$v(n,r,k,j)$. With a second group use the tensor product
+\[
+ v(n,r,k,j)\otimes v(7-n,s,l,h).
+\]
+A row gives integer coordinates $z_{jh}$ in this list, starting
+at zero and varying $h$ fastest. Empty groups give a scalar one.
+For tag \texttt{c} append the second block of coordinates.
+A test $Q$ is the quadratic form of the operator in
+Section~\ref{sec:positivity} at the indicated vector, multiplied
+by $128^3/2^{k+l}$. The Gram test \texttt{A} instead evaluates
+$z^{\T}W(r,k)z$ directly.
+
+To expand one permutation term, multiply every local $L_i$ on
+the right by the local permutation and apply the one-site spin
+transpose on slot zero when indicated. Denote these five matrices
+by $U_i$. With commuting variables $y_i$ let
+$G_{ab}=\mean{e_a,(\sum_i y_i U_i)e_b}$ for $a,b\in\{0,1,*\}$.
+Writing $G_2$ for the first two rows and columns, the entry of
+the normalized test between $j$ and $j'$ on this group uses
+\begin{equation}\label{eq:det}
+ (\det G_2)^k\,G_{**}^{\,n-r}
+ [u^j v^{j'}]\big((1,u)G_2(1,v)^{\T}\big)^{r-2k}.
+\end{equation}
+Each alternating pair contributes $2\det G_2$, cancelling one
+factor two in the normalization. For the second group use separate
+variables. Multiply, sum over coordinates with their weights and
+replace each monomial by the coordinate~\eqref{eq:index} in its
+slot labels, with the stated zeros. This also works for the
+nonsymmetric summands in a block test. The factors $128^3$
+have already been accounted for by~\eqref{eq:words}.
+
+\subsection{The two spectral files}
+The first line of \texttt{rank2.txt} or \texttt{rank4.txt} is
+$\texttt{P}\ d\ t\ p$, all three numbers positive integers.
+Subsequent lines contain a tag, a label, $r,k$, a positive
+multiplier $a_j$ and the direction. Labels are the three slots
+in order, the last slot alone for \texttt{c}, or a dash for
+\texttt{A}. Let $L$ denote the left side of~\eqref{eq:two} or
+\eqref{eq:four}. With $1$ represented by the all-zero word, check
+\begin{equation}\label{eq:reduction}
+             tL-p-\sum_j a_j Q_j=0
+             \pmod{\text{span of \eqref{eq:exchange}}}.
+\end{equation}
+For example, in the first file the first direction has tag
+\texttt{m}, slots $000$, $r=7$, $k=2$ and coordinates
+$(3,0,-1,0)$. It uses two alternating pairs, then three sites
+carrying either zero or two copies of $e_1$.
+
+\begin{table}[ht]
+\centering
+\caption{Integer reductions. The last column gives strict lower
+bounds proved by cross multiplication. Equation ranks refer to
+the 166 coordinates after the spin zeros are imposed.}\label{tab:files}
+\begin{tabular}{lrrrr}
+\toprule
+File & Directions & Equation rank & Residual & $p/t$ exceeds\\
+\midrule
+\texttt{rank2.txt} & 88 & 77 & 0 & $271/1000$\\
+\texttt{rank4.txt} & 102 & 63 & 0 & $62/1000$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For clarity, a row is reduced by choosing its last nonzero
+coordinate, in the lexicographic order of~\eqref{eq:index}.
+Given a pivot row with coefficient $a$ there and a current row
+with coefficient $b$, take $a$ times the current row minus $b$
+times the pivot row. Divide by common factors. If no pivot exists,
+save the new row as a pivot for an equation, or report failure
+when reducing~\eqref{eq:reduction}. The two zero residuals and
+positivity of the $Q_j$ prove Lemma~\ref{lem:cert}.
+
+\subsection{The split file}
+The header of \texttt{triple.txt} is $\texttt{M}\,q$ with
+$q=10^{48}$. Directions now include $s,l$ immediately after
+$r,k$. Each line beginning \texttt{E} gives the slot labels, the
+seven letters of a word and a signed multiplier for an exchange
+equation, with group break after the third letter. The last
+two types \texttt{N}, \texttt{W} carry signed multipliers for the
+equations following~\eqref{eq:DT}. Write $F_i$ for all these
+equation rows. Adding the $135$ positive tests and $304$ signed
+equations gives
+\begin{equation}\label{eq:tail}
+ q(243b-4D)+\sum_j a_j Q_j+\sum_i u_i F_i
+                  =K_0+\sum_{\alpha\ne0} v_\alpha m_\alpha .
+\end{equation}
+The exact output obeys
+\[
+  52.93 < K_0/q < 52.935,\qquad
+   \sum_{\alpha\ne0}|v_\alpha|/q < 0.00001 .
+\]
+Since $|m_\alpha|\le1$, the right side of~\eqref{eq:tail} is less
+than $53q$. This proves Lemma~\ref{lem:split} and finishes the
+proof of Theorem~\ref{thm:main}.
+
+\subsection{Independent calculation and scope}
+The source archive places the data and verification programs in
+\texttt{anc}. From there, run
+\begin{verbatim}
+python3 -IB checks/verify.py
+python3 -IB audit/pauli.py
+python3 -IB checks/controls.py --mutations
+\end{verbatim}
+The first program uses~\eqref{eq:det}. The second constructs the
+signed Pauli actions on three bits, expands the alternating
+patterns as signed binary strings, derives the exchange equations
+from multiplication phases and eliminates from the opposite end
+of the coordinate order. The second derivation uses a left swap.
+Transposing the local relation replaces $F$ by $J F J$, where
+$J=\operatorname{diag}(1,1,1,1,-1)$. Inputs of odd alternating
+parity vanish. Hence the two exchanges agree on even output
+words and differ by an overall sign on odd outputs, whose
+unexchanged coefficients vanish too. This gives equivalent
+equations. All supplied split equations use even output words.
+The two programs agree on the coefficient digests
+of all $325$ directions and $304$ supplied relations, as well
+as the ranks and the split remainder. The controls test the
+spin identities, projection tests, exchange orientations, actual
+compressions and rejection of damaged certificates. They recover
+Table~\ref{tab:supports} by enumerating all $11\,811$ binary
+three-spaces in seven bits and all $1\,395$ four-spaces there
+that contain the all-ones word.
+
+A companion Lean~4 file proves the local tensor dependence from
+the slice equations at three full-rank sites and checks the real
+inequalities turning the certificate bounds into the spectral
+and cut conclusions. The construction of the equations, the
+integer lists and the Pauli-check argument have separate proofs
+above. We claim no complete formalization.
+
+\subsection{The remaining question}
+Even a proof that $H$ were always invertible would leave the
+pure case, for which $H=3I$. A resolution would require either
+an isometry satisfying every scalar compression or a further
+obstruction that applies also when the error images considered
+here fill the entire Hilbert space.
+
+\smallskip\noindent\textit{Acknowledgments.}
+The problem is recorded by QIQCOP~\cite{zoo}. The author used
+OpenAI Codex in the derivations, the search for certificates,
+independent calculations, Lean proofs, review and preparation
+of the manuscript.

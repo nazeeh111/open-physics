@@ -1,0 +1,122 @@
+% Diagrams and plots use vector paths and document fonts.
+\definecolor{ink}{HTML}{18324A}
+\definecolor{teal}{HTML}{00655A}
+\definecolor{rust}{HTML}{9A421B}
+\definecolor{pale}{HTML}{DEF0EB}
+\definecolor{fog}{HTML}{F0F3F7}
+\definecolor{sand}{HTML}{F9E4CF}
+\definecolor{mid}{HTML}{9AAEB7}
+\tikzset{
+ ident/.style={font=\sffamily\footnotesize,inner sep=2pt,align=center,text=ink},
+ titletext/.style={font=\sffamily\small\bfseries,inner sep=2pt,align=center,text=ink},
+ num/.style={font=\sffamily\scriptsize,inner sep=1.5pt,text=ink},
+ site/.style={circle,inner sep=0pt,minimum size=.62cm,font=\sffamily\footnotesize\bfseries,
+     text=white,fill=teal,draw=teal},
+ dot/.style={circle,inner sep=0pt,minimum size=.29cm,fill=teal,draw=teal},
+ axis/.style={ink,line width=.65pt,-{Stealth[length=2mm]}},
+ guide/.style={mid,line width=.4pt},
+ limit/.style={rust,line width=1.0pt,dashed},
+ bd/.style={teal,line width=1.15pt}
+}
+
+\newcommand{\spectrumline}{%
+\begin{tikzpicture}[x=1cm,y=1cm,color=ink,line cap=round]
+\node[ident,anchor=east] at (2.84,1.49) {Every code};
+\node[ident,anchor=east] at (2.84,.55) {If $\lambda_1=0$};
+\draw[axis] (3,-.15)--(13.54,-.15);
+\foreach \x/\q in {3.5/0,6.5/{1/16},9.5/{1/8},12.5/{3/16}}{
+ \draw[guide] (\x,-.24)--(\x,1.9);
+ \node[ident,below] at (\x,-.24) {$\q$};}
+\draw[bd,-{Stealth[length=2.4mm]}] (6.5,1.49)--(13.35,1.49);
+\draw[bd,-{Stealth[length=2.4mm]}] (9.5,.55)--(13.35,.55);
+\foreach \x/\y in {6.5/1.49,9.5/.55}{
+ \draw[bd,fill=white] (\x,\y) circle (.09cm);
+ \node[ident,anchor=west,text=teal] at ({\x+.20},{\y+.27}) {$\lambda_3=\lambda_4$};}
+\fill[rust] (3.5,.55) circle (.105cm);
+\node[ident,anchor=west,text=rust] at (3.74,.55) {$\lambda_1=\lambda_2=0$};
+\end{tikzpicture}}
+
+\newcommand{\cutpicture}{%
+\begin{tikzpicture}[x=1cm,y=1cm,color=ink,line cap=round]
+\foreach \j/\q in {0/{Three edges in $A$},1/{Twelve edges across},2/{Six edges in $B$}}{
+\begin{scope}[xshift={4.7*\j cm}]
+ \node[titletext] at (1.94,3.43) {\q};
+ \foreach \i in {1,...,3}\coordinate (a\i) at ({.51+1.43*(\i-1)},2.41);
+ \foreach \i in {1,...,4}\coordinate (b\i) at ({.28+1.11*(\i-1)},.55);
+ \ifnum\j=0
+  \draw[bd] (a1)--(a2)--(a3) (a1) to[bend left=21] (a3);
+ \fi
+ \ifnum\j=1
+  \foreach \i in {1,...,3}\foreach \k in {1,...,4}
+      \draw[draw=ink,line width=.54pt] (a\i)--(b\k);
+ \fi
+ \ifnum\j=2
+  \draw[draw=rust,line width=.98pt] (b1)--(b2)--(b3)--(b4)
+   (b1) to[bend left=35] (b3) (b2) to[bend left=35] (b4)
+   (b1) to[bend right=23] (b4);
+ \fi
+ \foreach \i in {1,...,3}\node[dot] at (a\i) {};
+ \foreach \i in {1,...,4}\node[dot,draw=rust,fill=white,line width=.95pt] at (b\i) {};
+\end{scope}}
+\draw[guide] (4.28,-.06)--(4.28,3.42);
+\draw[bd] (.34,-.22)--(.34,-.36)--(3.56,-.36)--(3.56,-.22);
+\draw[draw=ink,line width=.8pt] (4.89,-.22)--(4.89,-.36)--(13.13,-.36)--(13.13,-.22);
+\node[ident] at (1.95,-.73) {Contribution $-1$};
+\node[ident] at (9.01,-.73) {Required together $-2$};
+\end{tikzpicture}}
+
+\newcommand{\budgetcurve}{%
+\begin{tikzpicture}[x=1cm,y=1cm,color=ink,line cap=round]
+\node[titletext] at (3.67,4.54) {The full range of $D$};
+\node[titletext] at (10.97,4.54) {Near the maximum};
+\draw[axis] (.37,0)--(7.62,0) node[ident,below] {$D$};
+\draw[axis] (.37,0)--(.37,4.13);
+\foreach \j in {0,3,6,9}{
+  \draw[guide] ({.37+.75*\j},0)--++(0,-.09);
+  \node[num,below] at ({.37+.75*\j},-.12) {$\j$};}
+\foreach \y/\t in {0/2,1.88/3,3.76/4}{
+  \draw[guide] (.33,\y)--(7.14,\y);
+  \node[num,anchor=east] at (.29,\y) {$\t$};}
+\draw[limit] (.37,3.76)--(7.12,3.76);
+\draw[bd] plot[domain=0:9,samples=46] ({.37+.75*\x},{1.88*((53+4*\x)*(18-4*\x/3)/243-2)});
+\node[ident,text=teal] at (2.49,2.34) {Upper bound on $bw$};
+\draw[teal] (2.57,2.6)--(3.27,3.02);
+\draw[guide] (8,0)--(8,4.13);
+\draw[axis] (9.06,0)--(13.88,0) node[ident,below] {$D$};
+\draw[axis] (9.06,0)--(9.06,4.13);
+\foreach \x/\q in {0/0,.5/{1/2},1/1}{
+  \draw[guide] ({9.06+4.37*\x},0)--++(0,-.09);
+  \node[num,below] at ({9.06+4.37*\x},-.12) {$\q$};}
+\foreach \y/\t in {0/{3.90},1.88/{3.95},3.76/{4.00}}{
+ \draw[guide] (9.04,\y)--(13.43,\y);
+ \node[num,anchor=east] at (9.02,\y) {$\t$};}
+\draw[limit] (9.06,3.76)--(13.43,3.76);
+\draw[bd] plot[domain=0:1,samples=25] ({9.06+4.37*\x},{37.6*((53+4*\x)*(18-4*\x/3)/243-3.9)});
+\node[ident,text=rust] at (11.24,3.31) {Required $bw\ge4$};
+\node[dot,minimum size=.14cm] at ({9.06+4.37/8},{37.6*(53.5*107/1458-3.9)}) {};
+\draw[teal] (9.60625,1.13)--(10.04,1.68);
+\node[ident,text=teal,anchor=west,fill=white] at (9.92,2.06) {Peak at $D=1/8$\\below $3.93$};
+\end{tikzpicture}}
+
+\newcommand{\paritypicture}{%
+\begin{tikzpicture}[x=1cm,y=1cm,color=ink]
+\foreach \x/\t in {1.22/{All odd},4.57/{One even},8.03/{Two even},11.45/{All even}}
+  \node[titletext] at (\x,3.03) {\t};
+\foreach \x/\y/\v in {1.22/1.64/000,4.57/2.35/100,4.57/1.64/010,4.57/.93/001,
+                       8.03/2.35/011,8.03/1.64/101,8.03/.93/110,11.45/1.64/111}{
+ \foreach \i in {1,2,3}{
+    \pgfmathtruncatemacro{\d}{mod(floor(\v/pow(10,3-\i)),10)}
+    \ifnum\d=1 \node[dot] at ({\x+.58*(\i-2)},\y) {};
+    \else \node[dot,draw=rust,fill=white,line width=.95pt] at ({\x+.58*(\i-2)},\y) {};\fi}}
+\foreach \i in {1,2,3}{
+  \draw[guide,densely dashed] (5.44,{3.06-.71*\i})--(7.16,{3.06-.71*\i});
+  \node[num,fill=white] at (6.30,{3.06-.71*\i}) {$\i$};}
+\node[ident] at (1.22,.16) {No distinction};
+\node[ident] at (4.57,.16) {$s_i=1$};
+\node[ident] at (8.03,.16) {$t_i,t_j$ proportional};
+\node[ident] at (11.45,.16) {No distinction};
+\node[dot] at (4.22,-.57) {};
+\node[ident,anchor=west] at (4.43,-.57) {even pair};
+\node[dot,draw=rust,fill=white,line width=.95pt] at (7.05,-.57) {};
+\node[ident,anchor=west] at (7.26,-.57) {odd pair};
+\end{tikzpicture}}
