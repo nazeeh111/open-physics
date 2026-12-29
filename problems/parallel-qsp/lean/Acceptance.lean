@@ -183,3 +183,15 @@ example : ⌈73780 * (3758112881/(3758096384:ℝ))^2⌉₊ = 73781 :=
 #print axioms PQSP.Orbit.shift
 #print axioms PQSP.Orbit.squeeze
 #print axioms PQSP.Orbit.cubic
+
+#check PQSP.Mismatch.project
+#print axioms PQSP.Mismatch.positive_drop
+#print axioms PQSP.Mismatch.contact
+#print axioms PQSP.Mismatch.sector
+#print axioms PQSP.Mismatch.repair
+#print axioms PQSP.Mismatch.adjacent
+#print axioms PQSP.Mismatch.test
+#print axioms PQSP.Mismatch.project
+#print axioms PQSP.Mismatch.block
+#print axioms PQSP.Mismatch.final_interval
+#print axioms PQSP.Mismatch.transition

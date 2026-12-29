@@ -8,10 +8,11 @@ lake build
 lake env lean -DwarningAsError=true Acceptance.lean
 ~~~
 
-The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 77 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
+The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 87 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
 
 ## What the new finite proofs cover
 
+- [Mismatch](PQSP/Mismatch.lean) checks the two integer drops at a high and a low contact, the local quadratic inequality near the edge of a strip, the correction and neighboring-row estimates, and the finite inequalities for projected sample tests. The interval lemmas and comparison at powers 2983 and 2985 use the [nine-root enclosures](../checks/nine/). The analytic construction of the line and the rounding theorem are in the [paper](../paper/mismatch.pdf). They are outside this formalization.
 - [Powers](PQSP/Powers.lean) gives the integer restriction for a supplied row of the inverse operator, the cancellation and lower bound for alternating sums, and the two-boundary comparison. It also checks how the two error terms give the square-root rate, an elementary signed lower bound and a sufficient trial ceiling.
 - [Prices](PQSP/Prices.lean) checks the signed dual inequality, the treatment of the largest frequency, a geometric-sum identity, the signed price calculation and trial inequalities at powers 13 and 15. The last theorem needs control of the probability at index six for power five. The bound on the total probability alone would be too weak.
 - [Spread](PQSP/Spread.lean) checks the quadratic penalty for a shift spread equally over several sites, the total, individual load and sign inequalities, integer rounding choices, the first-moment sign and the final parameter calculation.
