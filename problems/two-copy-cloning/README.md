@@ -12,7 +12,7 @@
 
 **How to read the proof.** Figure 1 shows the two Bell pairs tested for each question. Figure 2 enlarges the remaining interval. Figure 3 shows the share of long words in each class of error terms. Figure 4 explains why four rational inequalities cover every possible value in the range being excluded. The three-cycle strategy could already be optimal.
 
-Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The commuting value is $\omega_{\rm c}$. As of 28 December 2026,
+Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The commuting value is $\omega_{\rm c}$. As of 29 December 2026,
 
 ```math
 \frac{\tau}{16}\le\omega_2\le\omega_{\rm c}< U=0.57488966429732551.
@@ -30,6 +30,7 @@ A different check also gives the exact score. Take the part that passes 01 and r
 | --- | --- |
 | All finite strategies | $\tau/16\le\omega_2<0.57488966429732551$ |
 | Alice never passes alone in the two Bell rechecks | The maximum is $\tau/16$ |
+| [Two prescribed labels at 01](paper/pairs.pdf#page=2), either stated rule for mixing the other two and arbitrary responses at 10 | The maximum is $\tau/16$ |
 | The [three prescribed labels at 01](paper/completion.pdf#page=2) with arbitrary unitary completion and unrestricted responses at 10 | The maximum is $\tau/16$ |
 | Perfect parity predictions in both directions | The maximum is $\tau/16$ |
 | The four original bits commute on each player | $\tau/16\le\omega_{\rm bit}\le0.57482785434$ |
@@ -50,6 +51,8 @@ The [spectral approximation](paper/levels.pdf#page=6) gives $p_k\le\omega_2\le p
 - **[A tighter upper bound for two-copy quantum cloning](paper/retained.pdf)** recovers part of thirteen sums of squares discarded in an earlier comparison. Keeping the coefficient signs until the last step gives a strict bound for every finite strategy and for the commuting model. [LaTeX](paper/retained.tex) · [Source archive](paper/arxiv/retained.tar.gz) · [Reproduction](certificate/short/README.md) · [Interval](checks/interval-short.json) · [Lean scope](lean/README.md#combining-signed-words-of-length-at-most-four)
 
 - **[One-sided Bell rechecks in two-copy quantum cloning](paper/oneway.pdf)** proves the cubic maximum under a one-way implication between the two recheck outcomes. The estimate for small errors is independent of dimension. [LaTeX](paper/oneway.tex) · [Source archive](paper/arxiv/oneway.tar.gz) · [Exact checks](checks/oneway.py) · [Matrix examples](checks/oneway_numeric.py) · [Lean scope](lean/README.md#one-sided-bell-rechecks)
+
+- **[Mixing two labels in the two-copy quantum cloning game](paper/pairs.pdf)** prescribes four positions on each side at 01. On the last two labels the players can each use a joint unitary, with the probability of changing rows bounded by $1/4$ for every input in one row. A separate rule lets one pair mix arbitrarily and bounds the other. [Figure 1](paper/pairs.pdf#page=2) shows both rules. Both responses at 10 are unrestricted. The maximum is $\tau/16$ in each family. [LaTeX](paper/pairs.tex) · [Source archive](paper/arxiv/pairs.tar.gz) · [Exact checks](checks/pairs/README.md) · [Lean scope](lean/README.md#mixing-two-labels-at-question-01)
 
 - **[Unitary completions at one question in two-copy quantum cloning](paper/completion.pdf)** allows both players to respond arbitrarily at 10. At 01 it removes the previous restriction on how often the fourth label can switch positions. [Figure 1](paper/completion.pdf#page=2) gives the six positions still prescribed. [Figure 2](paper/completion.pdf#page=3) shows the two optimal patterns. Section 7 classifies the accepted mixed answers, including their phases and Schmidt coefficients. [LaTeX](paper/completion.tex) · [Source archive](paper/arxiv/completion.tar.gz) · [Two exact checks](checks/completion/README.md) · [Lean scope](lean/README.md#arbitrary-fourth-label-completions)
 - **[Two-copy quantum cloning with one unrestricted mixed response](paper/routing.pdf)** leaves both players free at 10. The three prescribed labels at 01 allow independent unitaries on a private space of any finite size. The fourth label can change position under either of the [two tests](paper/routing.pdf#page=3). The [comparison plot](paper/routing.pdf#page=5) shows how they differ. [LaTeX](paper/routing.tex) · [Source archive](paper/arxiv/routing.tar.gz) · [Two exact checks](checks/routing/README.md) · [Lean scope](lean/README.md#one-unrestricted-mixed-response)
@@ -291,6 +294,12 @@ python3 -IB checks/permutations.py
 python3 -IB checks/failures.py
 python3 -IB checks/oneway.py
 python3 -IB checks/oneway_numeric.py
+for rule in separate joint
+do
+    python3 -IB checks/pairs/check.py "$rule"
+    node checks/pairs/replay.mjs "$rule"
+    python3 -IB checks/pairs/physical.py "$rule"
+done
 python3 -IB checks/completion/check.py
 node checks/completion/replay.mjs
 python3 -IB checks/completion/physical.py
@@ -441,6 +450,8 @@ The [single-failure check](checks/failures.py) verifies the common input and all
 
 The [one-sided check](checks/oneway.py) verifies both orientations of the recheck on the cubic strategy, examples with just one type of error, and the rational margins. The [numerical test](checks/oneway_numeric.py) checks the matrix estimates with incompatible measurements and compares the arrays with actual responses. The proof uses no numerical approximation.
 
+For [mixing two labels](checks/pairs/README.md), the integer and interval programs each verify the two comparisons, including the exact null products and all 2,660 positive pivots across the two cases. The Python integer calculation also checks the quantitative margin. The NumPy program compares both forms with physical responses on every free input for 48 choices of gates.
+
 For [arbitrary completions](checks/completion/README.md) the independent checks verify 14 kernel vectors and 662 positive pivots in a matrix of order 676. The integer test also verifies the quantitative margin, the Bell rechecks and the equality positions. A separate [physical test](checks/completion/physical.py) includes superpositions of both patterns with phases.
 
 For the earlier [small-change result](checks/routing/README.md) the Python and Node.js verifiers build the two matrices independently for each table. One checks integer leading minors after a rigorous rounding step. The other takes interval Schur complements in reverse order. Both verify three independent null vectors and positive complements of orders 269 and 302. A separate [physical test](checks/routing/physical.py) compares the two forms on complex input spaces.
@@ -453,7 +464,7 @@ The [channel test](checks/channels.py) compares every output entry on a mixed st
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles moments bellwords rounding levels increments supportweights readouts parity retained oneway routing completion` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles moments bellwords rounding levels increments supportweights readouts parity retained oneway routing completion pairs` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 

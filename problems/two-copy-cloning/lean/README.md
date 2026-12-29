@@ -8,7 +8,17 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 916 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 931 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+## Mixing two labels at question 01
+
+[Pairs.lean](Cloning/Pairs.lean) checks fourteen theorems and the definition of a signed rotation used in [Mixing two labels](../paper/pairs.pdf). The proofs cover both choices of the two summands in the rotation.
+
+* `halfAngle`, `diagonal` and `subtracted` check the conversion of the off-diagonal bound. `inverseFactors` and `eliminate` give the coefficients of the endpoint inverse and the endpoint inequality.
+* `signedRotation`, `involution`, `lowerRealPart`, `changes` and `reflection` prove the identities behind the two changes of row. They take the cosine, sine and change of basis as given operators.
+* `gramExpansion` and `matrixWeight` allow positive weights supplied by a Gram factorization. `residual`, `margin` and `score` give the estimates used to pass from a matrix bound to the score, under the displayed hypotheses.
+
+The written proof supplies the changes of basis, the rows of the matrix and the equality argument. The [two exact implementations](../checks/pairs/README.md) verify the concrete matrices outside Lean. The hypotheses at 01 remain restrictions on both players.
 
 ## Arbitrary fourth-label completions
 
