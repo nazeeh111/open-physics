@@ -6,7 +6,7 @@
 
 - **See the problem in one graph.** On [page 2 of the Chebyshev paper](paper/powers.pdf#page=2), five samples suggest a cost near 5.04. The actual peak between them is 16.26. The [four-root example](powers/) shows how the optimum switches at power 17.
 - **Check the general result.** The [first paper](paper/direct.pdf) gives the constructive polynomial bound. The [quantitative paper](paper/quantitative.pdf) gives the strongest unrestricted two-thread upper bound in this series. The [interval count paper](paper/spread.pdf) improves the exponent when a small set of points covers the important regions.
-- **Compare measurement budgets.** The [Gaussian filter](reflection/) favors a direct product over signed Chebyshev products. [Chebyshev powers](powers/) favor signed products. Both comparisons use sufficient ideal trial bounds. A broader measurement model can change the winner.
+- **Compare measurement budgets.** The [Gaussian filter](reflection/) favors a direct product over signed Chebyshev products. At the original two-thread cap the [Chebyshev comparison](mismatch/) favors the direct product at order three and power one. Even powers and order one tie. The signed product dictionary wins on the remaining Chebyshev powers. Both comparisons use sufficient ideal trial bounds. A broader measurement model can change the winner.
 
 ## Papers and source packages
 
@@ -23,6 +23,8 @@
 [Root allocation and exact optimization](paper/windows.pdf) · [LaTeX](paper/windows.tex) · [arXiv package](paper/arxiv/windows.tar.gz) · [Exact Gaussian splits](reflection/) · [Marker counts](markers/)
 
 [Optimal Chebyshev powers](paper/powers.pdf) · [LaTeX](paper/powers.tex) · [arXiv package](paper/arxiv/powers.tar.gz) · [53 optimal splits](powers/certified.csv) · [27 signed comparisons](powers/pricing/certified.csv)
+
+[Unequal degrees](paper/mismatch.pdf) · [LaTeX](paper/mismatch.tex) · [arXiv package](paper/arxiv/mismatch.tar.gz) · [Prescribed degrees](mismatch/) · [Nine-root proof](checks/nine/)
 
 [Interval count bound](paper/spread.pdf) · [LaTeX](paper/spread.tex) · [arXiv package](paper/arxiv/spread.tar.gz) · [Finite marker counts](markers/) · [Limiting fractions](orbits/)
 
@@ -59,6 +61,7 @@ The [companion on approximation and measurement](tradeoffs/README.md) makes the 
 - **Precision.** Theorem 2.1 proves a sharp worst-case change of order $\min\{\log D,D\delta^{1/(2D)}\}$ in the log of the optimal two-thread cost for a uniform input error $\delta$. Controlling the optimum to a fixed factor by uniform accuracy alone takes $2D\log_2 D+O(D)$ bits in the worst case. This statement allows an adverse perturbation. In Theorems 8.1 and 9.1 the algorithm chooses the nearby polynomial.
 - **Very fine meshes.** Under the lower count hypothesis above, Theorem 9.1 gives $K_2\le C_{c,\eta}(Dg)^{1+\eta}$ for every fixed $\eta>0$ uniformly over $1/D\le g\le1$. The exponent now applies even if $Dg$ grows more slowly than any power of $D$.
 - **Repeated Chebyshev roots.** For even $m$ and odd $p$ the optimum for $T_m^{2p}$ is $4.789267949\ldots+\Theta(m^{-2}+p^{-1/2})$. The [proof](paper/powers.pdf) gives an exact grid optimizer once $p\ge m-1$. The same list wins on the full interval for odd $p\ge36m^4$ and loses for $m-1\le p\le c m^4$ with a small absolute $c>0$. The trial comparison has a different threshold. At every odd power from 15 onward the best signed word sum at cap $mp/2$ costs 73,781 trials under the stated rule.
+- **Unequal degrees.** For $T_m^{2p}$, let $d$ be the difference of the two prescribed degrees. For $1\le d=o(m)$, the optimum tends to $4.789267949\ldots$ as both $m$ and $p$ grow. This includes the closest degrees at odd $mp$. At the opposite extreme, when the smaller degree $l$ is tiny compared with $m$, the [ninth paper](paper/mismatch.pdf) gives a sharp equivalent proportional to $m/l$. For any fixed number of prescribed positive degrees the order is $\max(1,m/l)$ with $l$ the smallest degree.
 - **Wider range of counts.** If $r=D^{o(1)}$, the [revised bound](paper/spread.pdf#page=3) gives $K_2\le D^{5/6+o(1)}$. This includes every fixed power of $\log D$. If the roots also stay a fixed distance from both ends, the upper exponent drops to $1/2+o(1)$. Here $r$ counts points meeting the test intervals. One may instead use the number of distinct roots, with a minimum of two. Without either restriction the sharp exponent remains open.
 - **What a marker count measures.** Even with the best split, the two factors can attain their largest magnitudes at different inputs. The test intervals indicate where an individual root is close enough to matter in the proof. For $T_m^2$ the smallest count is $(372/439)m+O(1)$. For $T_m^4$ it is exactly $m$, yet two identical factors give cost one. See the [proof of the fraction](orbits/) and the [34 finite examples](markers/). The local $\log\log D$ obstruction in the paper concerns a prescribed test set.
 - **Optimization.** Deciding whether $K_2=1$ is NP-hard on normalized rational input. At fixed width there is a quasipolynomial approximation scheme for general inputs and a fully polynomial one for the endpoint family. With $q$ distinct types, dense rational input of bit length $b$ admits exact optimization in $2^{2^{O(q)}} b^{O(1)}$ bit operations, using the integer cone theorem cited in Section 8.4. The implementation uses an elementary dynamic program for rational quadratic types.
@@ -85,6 +88,8 @@ For a raw input the direct outcome scale is $A=\|R\|_\infty K_k^2$ after normali
 
 | Case | Verified comparison |
 | --- | --- |
+| $T_9^{202}$, two threads | Raising the larger degree from 455 to 456 reduces the [optimal direct trial bound](mismatch/) from 11,593,180 to 1,196,151. The second split requires a higher degree cap. |
+| $T_9^{5970}$, two threads | The new [optimal list](checks/nine/) saves three direct trials at the switch. A signed sum at the same cap needs 73,781 trials by the same rule. For an angular Gaussian target, the bias budget instead allows two identical filters at a total of 75,670 trials. |
 | $T_{2m}^2$, two threads | The split by sign can cost exponentially much. The minimum is exactly $3+2\sqrt2$. A signed expansion can be cheaper still. |
 | $((3x-x^3)/2)^4$, two threads | Direct $A=1$ against optimal signed amplitude $11941/8192$ at unrestricted degree. Randomized serial Chebyshev orders beat the direct weighted cost. |
 | $((9x^2-4)/5)^4$, two threads | Direct $W=3$ beats optimized signed words and separately beats every exact finite serial mixture in the relaxed model. A mixture that switches between the two classes can do better than three. |
@@ -112,6 +117,7 @@ Theorem 9.2 of the first paper gives a growing-width separation even for a large
 | [Quartic filters](quartic/) · [certified comparisons](quartic/certified.csv) | Thirteen symbolic solutions with exact direct factors, continuous norms, optimal signed expansions, trial and query comparisons. Nine have additional power-basis and dictionary checks. |
 | [Reflected search](reflection/certified.csv) · [Marker counts](markers/certified.csv) | Eleven Gaussian optimizers with continuous norms, approximation errors and resource prices. Matching cover and disjointness certificates on 34 inputs. |
 | [Chebyshev powers](powers/README.md) · [direct](powers/certified.csv) · [signed](powers/pricing/certified.csv) | 53 continuous-norm certificates and 27 linear programs. Separate readers also check the large-power construction and the [four-root transition](checks/powers/). |
+| [Unequal degrees](mismatch/) · [direct](mismatch/direct/certified.csv) · [loads](mismatch/loads/certified.csv) · [signed](mismatch/pricing/certified.csv) | 113 optimal splits, 19 allocations and 32 rational linear programs. Two independent calculations check the change at nine roots. |
 | [Chebyshev marker limits](orbits/certified.csv) · [Proofs and method](orbits/) | Eleven ranges with constant limiting fraction. The two chains at $A=e$ use 744 centers. An independent reader verifies the radius bounds and both closing steps. |
 | [Software guide](software/README.md) · [audit](AUDIT.md) | Reproduction commands, resumption, assumptions, checks against altered data and limitations |
 | [Formal statements](lean/README.md) | The two independent upper bounds, lower bounds, and selected ingredients of the comparisons verified by Lean |
@@ -138,6 +144,11 @@ python3 -BOu power_words.py ../powers/pricing
 python3 -BOu power_exact_check.py
 python3 -BO ../checks/powers/replay.py
 python3 -BO ../checks/powers/figures.py --check ../paper/powers.tex
+python3 -BO ../checks/nine/replay.py
+python3 -BO ../checks/nine/weights.py
+python3 -BO ../checks/nine/figures.py --check ../paper/mismatch.tex
+python3 -BOu odd_words.py ../mismatch/pricing
+python3 -BOu degree_batch.py ../mismatch
 python3 -BO ../markers/figure.py --check ../paper/spread.tex
 python3 -BOu marker_orbit.py ../orbits
 python3 -BO marker_orbit_check.py ../orbits/chebyshev.json --e

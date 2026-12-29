@@ -8,6 +8,7 @@ Run the commands here from `problems/parallel-qsp/software/`. The programs use t
 - For an even response with a sharp maximum at zero and simple quartets off the axes, try the [reflected-pair optimizer](../reflection/). Its reader can certify an exact minimizing split even when the excess in squared cost is smaller than machine precision.
 - For repeated quadratics given by large multiplicities, use the [count search](../countcuts/).
 - Use the [finite marker certificates](../markers/) to check the geometric hypothesis of the interval count bound. For the large-order limit of Chebyshev filters, see [the interval chains](../orbits/) and run `python3 -BO marker_orbit_check.py ../orbits/chebyshev.json --e`. Both checks concern the input geometry.
+- For any Chebyshev order from 2 to 192, use [the prescribed degree search](../mismatch/). An input `[m,p,d]` specifies the order, power and degree difference. For example, `python3 -BO degree_check.py ../mismatch/direct/9-2985-1.json ../mismatch/direct/9-2985-1.proof.json` checks optimality. This reader recomputes every exclusion from the empty list. It can take exponential time. For several prescribed degrees use the angular constructor and the separate continuous bound reader.
 - For an even Chebyshev order with repeated roots, read the [power example](../powers/). Try `python3 -BO cheb_power_check.py ../powers/t4-17.json ../powers/t4-17.proof.json`. An input such as `[4,17]` is an order and power only in this specialized tool.
 
 ## Solve an input
