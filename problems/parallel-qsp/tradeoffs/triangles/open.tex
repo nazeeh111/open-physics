@@ -1,0 +1,185 @@
+\begin{abstract}
+Divide the zeros of a degree-$kq$ polynomial among $k$ factors
+of degree $q$. How small can we make the product of their
+uniform norms on $[-1,1]$? With at most three root locations,
+three different rows of counts suffice to attain the minimum.
+Testing at most three more rows certifies an optimal table.
+We find such a table using $O(\log(2q))$ signs of comparisons
+between pairs of rows, with an absolute constant independent
+of $k$. The search follows a single triangle through a lattice
+polygon and groups consecutive exchanges along two parallel
+lines. Its comparison order is sharp when only signs reveal
+the root locations. With unused capacity the same result holds
+at two locations. At three, one vacancy can force four rows.
+For rational squared distances we distinguish
+a polynomial bit bound for exact signs from a practical solver
+that encloses the optimum and can sometimes certify the exact
+choice at low precision. The certificate can be read without
+repeating the search. We give continuous norm checks, exhaustive
+comparisons at small degrees and a formal verification of the
+support test and the resulting error bound.
+\end{abstract}
+\maketitle
+
+\section{An allocation you can check by hand}\label{sec:open}
+
+Imagine dividing twenty objects into five groups of four.
+There are eight copies of a first type, eight of a second
+and four of a third. If only the counts in each group matter,
+there are 149 different ways to make the division, ignoring
+the order of the five groups. For the polynomial below, the
+best division is
+\begin{equation}\label{eq:example}
+\begin{array}{c rrr c}
+\toprule
+   &\text{First}&\text{Second}&\text{Third}&\text{Times used}\\
+\midrule
+ A&1&2&1&3\\
+ B&2&1&1&1\\
+ C&3&1&0&1\\
+\bottomrule
+\end{array}
+\end{equation}
+One can verify the answer by checking just three alternatives
+to pairs of rows. We first show how, then prove why it works
+and how to find the three rows.
+
+\subsection{The cost of one row}
+
+Each object represents a zero of a monic polynomial $P$.
+Here the three roots are
+\[
+ z_1=-1/4,\qquad z_2=3/2+\ii/\sqrt5,\qquad z_3=-3/2 .
+\]
+A group with counts $(x,y,4-x-y)$ gives one monic factor.
+In the plane of the first two counts, put
+\[
+ f(x,y)=\log \max_{-1\le t\le1}
+    |t-z_1|^x |t-z_2|^y |t-z_3|^{4-x-y}.
+\]
+The log of the product of the factor norms is the sum of
+these row costs. Minimizing the sum is the problem. It makes
+no difference to the choice if we also subtract the constant
+$\log\norm P$, where $\norm{P}=\max_{[-1,1]}|P|$.
+The adjusted sum gives the log of the normalization cost.
+
+\input{example-figure}
+
+The six dots marked in Figure~\ref{fig:six} are all we need.
+Take each edge of the triangle $ABC$ in turn. For instance,
+keep the total counts of $A$ and $B$ and put $C$ in place
+of one of them. The remaining counts must be $A+B-C=(0,2)$.
+The other two edges give $(2,2)$ and $(4,0)$. The log cost
+increases in all three exchanges. The corresponding increments lie in
+\[
+\begin{array}{ccl}
+ (A,B)\to(C,(0,2))&& [0.134414,0.134415],\\
+ (A,C)\to(B,(2,2))&& [1.098612,1.098613],\\
+ (B,C)\to(A,(4,0))&& [0.542324,0.542325].
+\end{array}
+\]
+The six intervals in the figure are rounded separately.
+The tighter differences above use the unrounded enclosures.
+
+Why can no more complicated change do better? The plane through
+the three chosen values lies below the other three. The function
+$f$ is convex and the triangle has area $1/2$. These two facts
+force the plane below \emph{every lattice value}. Summing the
+plane over any allocation gives the same answer, because the
+column totals are fixed. Thus the proposed table attains a global
+lower bound. Its log normalization cost lies in
+$[1.500978,1.500979]$. The script \texttt{example.py} proves
+the numerical intervals and also checks all 149 tables
+(10,905 with ordered groups).
+
+\subsection{What is optimized}
+
+In parallel quantum signal processing by direct factorization
+\cite{Martyn}, one starts with a real polynomial $R$ nonnegative
+on the whole real line and normalized to have maximum one on
+$I=[-1,1]$. Write
+\[
+ R=|P|^2/\norm{P}^2,\qquad
+ P(t)=\prod_{i=1}^s(t-z_i)^{m_i},\qquad n=\sum_i m_i.
+\]
+Each nonreal conjugate pair supplies one root of $P$ and a real
+root of multiplicity $2m$ supplies $m$. Combine identical squared
+distances and use the representative in the closed upper half-plane.
+Then $\deg R=2n$. In any exact identity $R=\prod_{j=1}^k |F_j|^2$
+on the real line, comparison of zeros fixes these same column
+totals. The choice of conjugate has no effect on the norms.
+The product of the absolute leading coefficients of the factors
+is $1/\norm{P}$. Thus we can allocate the $n$ roots to monic
+factors $P_j$ and minimize
+\begin{equation}\label{eq:cost}
+ K=\frac{\prod_{j=1}^k\norm{P_j}}{\norm P},
+ \qquad P=\prod_{j=1}^k P_j,\qquad \deg P_j\le q.
+\end{equation}
+Constants and empty slots are allowed. Here $k\ge2$ and $q\ge1$
+are integers, and $1\le n\le kq$. Dividing each factor by its own
+norm gives a squared response $R/K^2$. In the bounded direct
+estimator this leads to a sufficient trial budget proportional
+to $K^4$ at fixed error and confidence. This paper treats the
+classical optimization in \eqref{eq:cost}. Neither the precision
+cost nor the comparison lower bound below counts quantum trials.
+
+At most three types may occur, including any unused capacity.
+More precisely we allow
+\begin{itemize}
+ \item $s\le3$ when $n=kq$,
+ \item $s\le2$ when $n<kq$, adding a type of value one with
+       multiplicity $kq-n$ to fill the slots.
+\end{itemize}
+Pad any remaining types with count zero. We may impose a common
+interval of allowed integer counts in each column. Different
+columns may have different intervals. For example a radius $D$
+requires $|u_i-m_i/k|\le D$ in each physical column of every row
+$u$. Round the endpoints of each such interval inward. The dummy
+column has no radius restriction.
+
+\begin{thm}[Search and certificate]\label{thm:result}
+Suppose the average row belongs to the allowed count intervals.
+\begin{enumerate}
+\item An optimal allocation uses at most three distinct rows.
+It has a certificate of optimality using at most six row norms.
+One additional norm, that of $P$, gives the normalized cost.
+\item A deterministic search finds an optimal allocation and a
+certificate using $O(\log(2q))$ signs of
+\[
+           f(A)+f(B)-f(C)-f(D),\qquad A+B=C+D,
+\]
+where $f$ is the log norm of a row. The implied constant is
+absolute, even for binary multiplicities and arbitrarily large $k$.
+\item This comparison order cannot be improved when only ternary
+signs of rational linear combinations of row log norms reveal
+the root locations. The lower bound already holds for $k=2$
+and three real roots with specified counts.
+\item For rational squared-distance data the exact comparison
+algorithm admits a deterministic polynomial bit bound. The
+supplied implementation instead uses a requested absolute
+log tolerance. It can prove exact optimality when its tests
+settle the comparisons. Otherwise it encloses both the optimum
+and the chosen log cost in one interval of the requested width.
+\end{enumerate}
+\end{thm}
+
+If the average violates a count interval, feasibility is impossible.
+The theorem therefore includes a feasibility test. Its first two
+parts extend to any real convex objective on the lattice points of
+a planar convex lattice polygon. In the search, it matters that the
+goal is a single prescribed mean. There is no need to compute a
+triangulation of the entire lower hull.
+
+\subsection{Relation to earlier work}
+
+The factorization problem in \cite{Martyn} and the grouping
+question in \cite{Note} motivate the search. For any fixed number of sites, \cite[Section~10]{bit-quant}
+already proves exact polynomial bit complexity for rational
+squared distances at cap $\ceil{n/k}$, with both multiplicities
+and the variable slot count $k$ encoded in binary. Its peak
+calculation underlies our implementation. Here the emphasis
+is on the number of comparisons, the size of a local certificate
+and direct verification even with count bounds. There are simpler special cases. For example, with two
+types and a full slot, the log cost is convex along a line, so
+rounding the mean suffices. The transition to a triangular
+domain is the subject of this paper.

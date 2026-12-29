@@ -1,0 +1,1791 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.32in,vmargin=1.125in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{203D54}
+\definecolor{Sea}{HTML}{006959}
+\definecolor{Brick}{HTML}{9C3D29}
+\definecolor{Mist}{HTML}{DFE9EC}
+\definecolor{LineGrey}{HTML}{586A73}
+\tikzset{figuretext/.style={font=\small\sffamily,text=Ink,inner sep=1.5pt},
+  thinrule/.style={draw=LineGrey,line width=0.55pt},
+  accent/.style={draw=Sea,line width=1.2pt}}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Address measurements in two-copy quantum cloning}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\pr}[1]{[#1]}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ph}{\widehat P}
+\newcommand{\qh}{\widehat Q}
+\newcommand{\reverseR}{\widehat{\mathcal R}}
+\newcommand{\reverseDelta}{\widehat\delta}
+\newcommand{\sgnset}{\{0,1\}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ran}{\operatorname{ran}}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\title[Address measurements in two-copy cloning]{Address measurements in\\two-copy quantum cloning}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Quantum cloning game, parallel repetition, orthogonal records,
+projective measurements, stability}
+\begin{document}
+
+\begin{abstract}
+In two copies of the quantum cloning game, a three-cycle
+strategy wins with probability $0.5748151562\ldots$.
+We show that it is optimal under either of two restrictions in
+Peng's four-projection formulation. Each mixed test associates
+a label with a direction in a four-dimensional address space.
+In the first result the matching address projection preserves
+each label space on Alice's side in one mixed test and on Bob's
+side in the other. This also gives a weighted result and a bound
+for approximate invariance. In the second result none of the
+four measurements has to satisfy invariance. Outside the common
+space of a label and its address, the probability of matching
+must be at most one quarter. The proof uses a Fourier transform
+on four addresses and a finite identity over a real cubic field.
+The private dimensions are arbitrary. The unrestricted value
+remains open.
+\end{abstract}
+\maketitle
+
+\section{Two ways to reach the cubic value}\label{intro}
+
+The two-copy game asks Alice and Bob to preserve two Bell pairs
+without knowing, when they prepare the initial state, which
+player will be tested on each pair. The referee holds two qubits,
+in an arbitrary state shared with the players' finite systems.
+Independently the referee draws a uniform two-bit string and
+sends it to both players. Without communicating, each player
+applies a channel depending on the full string and returns
+two qubits. At each position the referee selects Alice for
+a zero and Bob for a one. The projection onto
+$(|00\rangle+|11\rangle)/\sqrt2$ on the referee qubit and the
+selected output must succeed at both positions.
+The channels may process the two outputs jointly.
+
+In this game~\cite{CES,NF}, the questions $00,11$ use a single
+player each. Call them the \emph{endpoints}. The mixed questions
+$01,10$ use both players. Naig and Fenner~\cite{NF} proved
+\[
+       (5+\sqrt{17})/16\le \omega_2\le (11+\sqrt{65})/32 .
+\]
+Let $\tau$ be the largest root of $z^3-14z^2+47z-26$.
+For the unrestricted supremum the comparison we use is
+\[
+ 0.57481515620563\ldots=\tau/16\ \le\ \omega_2\
+     <\ 0.57488966429732551 .
+\]
+The lower bound is attained by the strategy of Xiang~\cite{Xiang}
+and Patel~\cite{Patel}. Peng~\cite{Binary} credits skippyssk with
+the earlier three-cycle construction. The upper bound is
+from~\cite{Sharp}.
+
+We give two sufficient conditions for the lower bound to be
+sharp. Both concern a representation of the optimization by
+four projections. The first only constrains two measurements.
+The second allows a nonzero angle between each label and its
+matching address in all four measurements. Figure~\ref{fig:map}
+summarizes the distinction.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={figuretext}]
+\node[font=\small\sffamily\bfseries] at (2.32,1.84) {Crossed invariance};
+\node[font=\small\sffamily\bfseries] at (7.82,1.84) {Angle condition};
+\foreach \x/\a in {1.25/Alice,3.39/Bob,6.75/Alice,8.89/Bob}
+ \node at (\x,1.29) {\a};
+\foreach \y/\a in {.69/$X$,0/$Y$}{
+ \node at (-.25,\y) {\a};
+ \node at (5.25,\y) {\a};
+}
+\foreach \x/\y in {1.25/.69,3.39/0}{
+ \draw[rounded corners=2pt,fill=Sea!8,draw=Sea] (\x-.975,\y-.25) rectangle (\x+.975,\y+.25);
+ \node[text=Sea,font=\small\sffamily\bfseries] at (\x,\y) {invariant};}
+\foreach \x/\y in {1.25/0,3.39/.69}{
+ \draw[rounded corners=2pt,thinrule] (\x-.975,\y-.25) rectangle (\x+.975,\y+.25);
+ \node at (\x,\y) {arbitrary};}
+\foreach \x in {6.75,8.89}\foreach \y in {0,.69}{
+ \draw[rounded corners=2pt,draw=Ink,fill=Mist!45] (\x-.975,\y-.25) rectangle (\x+.975,\y+.25);
+ \node at (\x,\y) {$\le 1/4$ or $1$};}
+\end{tikzpicture}
+\caption{The two theorems restrict different features of the
+mixed tests. On the right the numbers are eigenvalues of the
+matching address projection compressed to one label. They are
+not bounds on the overall probability of passing a test.}
+\label{fig:map}
+\end{figure}
+
+\subsection{The four projections}
+We use Peng's formulation~\cite[Note 07]{Peng}.
+A derivation of the optimization identity in both directions
+is given in~\cite[Section 2]{Nbh}. In this model the referee
+has an address space $D=\R^4$. Alice and Bob have $D\otimes L$
+and $D\otimes R$ for arbitrary finite real spaces $L,R$.
+Call the last factors private. For two orthonormal bases
+$(e_i),(f_j)$ of $D$ write
+\[
+   \ip{e_i}{f_j}=c_{ij}/2,\qquad
+   c=\begin{pmatrix}
+   1&1&1&1\\ 1&1&-1&-1\\ 1&-1&1&-1\\ 1&-1&-1&1
+   \end{pmatrix}.
+\]
+This is the order used below. One may always put a sign matrix
+of order four with orthogonal rows in this form. Make the
+first row and column positive by sign changes. The remaining
+rows have one further positive entry apiece, in distinct
+columns. Permute the labels with their projections to put
+these entries on the diagonal. Signs of the basis vectors
+leave their projections unchanged.
+
+Write $\pr v=vv\T$ for a real unit vector. At the endpoints,
+$\Pi_L,\Pi_R$ project the referee address and the corresponding
+player's address onto $\frac12\sum_i e_i\otimes e_i$.
+The two mixed projections are
+\[
+ \Pi_X=\sum_i\pr{e_i}\otimes P_i\otimes\ph_i,\qquad
+ \Pi_Y=\sum_j\pr{f_j}\otimes\qh_j\otimes Q_j .
+\]
+Each of $P,\ph,\qh,Q$ is a projective measurement with four
+labels, allowing zero projections. For example, at $X$, the three
+measurements must give the same label $i$. The projections with
+hats are the ones left free in the first theorem.
+
+For positive $p_0,q_0$ with $p_0+q_0=1/2$ put
+\[
+ \cW(p_0,q_0)=\norm{p_0(\Pi_L+\Pi_R)+q_0(\Pi_X+\Pi_Y)}_{\op}.
+\]
+Peng's identity says that
+$\omega_2=\sup \cW(1/4,1/4)$ over all these data.
+This is an equivalence of the optimized values. Our hypotheses
+and the weighted statements refer to this representation.
+
+On each player let $I_i$ and $J_j$ insert the address $e_i$
+and $f_j$, respectively, before the private coordinate.
+Write $E_i=I_iI_i\T$, $F_j=J_jJ_j\T$, so
+$I_i\T J_j=c_{ij}\Id/2$. The crossed condition is
+\begin{equation}\label{support}
+           P_i E_i=E_i P_i,\qquad Q_j F_j=F_jQ_j
+                      \quad\text{for all }i,j .
+\end{equation}
+For Alice at $X$, for example, the address projection onto
+$e_i$ must carry label space $i$ into itself. No condition
+on $E_k$ for $k\ne i$ is imposed on this space.
+
+\begin{theorem}\label{main}
+For $s\ge103/20$ set
+\begin{equation}\label{param}
+ \begin{gathered}
+ t=2/s,\qquad d=(s-2)(s+1)/(2s),\qquad e=1+8/d,\\
+ p_0=\frac{4+s}{2(8+s+e)},\qquad q_0=\frac12-p_0,\qquad
+ w=\frac{(4+s)q_0}{4}=\frac{(4+e)p_0}{4}.
+ \end{gathered}
+\end{equation}
+Under~\eqref{support} the maximum of $\cW(p_0,q_0)$ is $w$.
+In particular, the uniform maximum is $\tau/16$. The same
+statements hold upon exchanging players.
+\end{theorem}
+
+Indeed $s=\tau-4$ satisfies $s^3-2s^2-17s+2=0$ and
+$5.197<s<5.198$, by substitution and monotonicity above $5$.
+Thus $s=e$ and $p_0=q_0=1/4$.
+Peng~\cite[Note 14]{Peng} proved the uniform result with
+invariance on both players in both tests. Under those four
+conditions~\cite{Weights} gives the full transition in the
+weights. Theorem~\ref{main} removes two of the conditions in
+the range indicated. A result for two labels per mixed
+test~\cite{Two} permits arbitrary address supports there.
+Here all four labels may be used in either test.
+
+\subsection{A condition on angles}
+For each of the four measurements in Figure~\ref{fig:map}
+pair each label projection $P$ with its own address projection
+$E$. Thus the four pairs on their respective spaces are
+\[
+  (P_i,E_i),\quad(\ph_i,E_i),\quad
+  (\qh_j,F_j),\quad(Q_j,F_j).
+\]
+The eigenvalues of $PEP$ on the range of $P$ are the
+squared principal cosines. The eigenspace for one is exactly
+the intersection of the two ranges, since equality
+$\norm{Ev}=\norm v$ forces $Ev=v$.
+
+\begin{theorem}\label{cosmain}
+Suppose all these pairs satisfy
+\begin{equation}\label{coscondition}
+          \spec(PEP|_{\ran P})\ \subseteq\ [0,1/4]\cup\{1\}.
+\end{equation}
+The maximum of $\cW(1/4,1/4)$ is $\tau/16$.
+\end{theorem}
+
+Geometrically the nonzero principal angles are at least
+$60^\circ$. On two coordinates one can take the two label
+directions to be rotations of the two address directions
+through $60^\circ$. Apply this in each of the planes spanned
+by addresses $0,1$ and $2,3$, in the relevant basis for each
+measurement. This satisfies~\eqref{coscondition} with no
+matching pair commuting. Conversely, the free measurements in
+Theorem~\ref{main} may have angles of $45^\circ$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={figuretext}]
+\begin{scope}[shift={(0,0)}]
+ \fill[Sea!12] (0,0)--(60:1.85) arc (60:90:1.85)--cycle;
+ \draw[thinrule] (0,0)--(0,2.1);
+ \draw[draw=Ink,line width=1.0pt,->] (0,0)--(2.54,0);
+ \draw[accent,->] (0,0)--(60:2.24);
+ \draw[draw=Sea,dashed] (60:2.24)--(1.12,0);
+ \draw[draw=Ink] (.62,0) arc (0:60:.62);
+ \node at (.81,.39) {\footnotesize $60^\circ$};
+ \node[anchor=west] at (1.15,1.9) {label};
+ \node[anchor=north] at (1.96,-.1) {address};
+\end{scope}
+\begin{scope}[shift={(3.96,.28)}]
+ \draw[thinrule] (0,.54)--(6.2,.54);
+ \draw[draw=Sea,line width=3pt] (0,.54)--(1.55,.54);
+ \fill[Sea] (0,.54) circle (2pt);
+ \fill[Sea] (1.55,.54) circle (2pt);
+ \fill[Ink] (6.2,.54) circle (3pt);
+ \foreach \x/\a in {0/0,1.55/{1/4},6.2/1} \node at (\x,.13) {$\a$};
+ \node[text=Sea] at (.78,1.05) {allowed};
+ \node[text=LineGrey] at (3.72,1.05) {excluded};
+ \node at (6.08,1.05) {common};
+ \node[font=\small\sffamily\bfseries] at (3.1,1.73) {Squared cosine};
+\end{scope}
+\end{tikzpicture}
+\caption{After the common directions are removed, the norm of
+the address projection on the remaining label space is at most
+$1/2$. Squaring gives the interval on the right.}
+\label{fig:cos}
+\end{figure}
+
+\paragraph{Guide to the proofs.}
+Both arguments first eliminate the endpoints. For the crossed
+case we split the mixed overlap into four cells and compare
+two triples of endpoint contributions. The angle argument
+further separates each label into common and residual parts.
+Its key step is to project the private coordinate as well
+as the address. The two projections are related by a
+four-term Fourier transform. The last step of this second
+proof is a finite calculation with matrices of order at most
+23. We give its coefficients and two exact verifications.
+
+\section{Records and the loss in the score}\label{records}
+Write a vector of the two players as a real matrix from right to
+left, with its Hilbert--Schmidt norm. The two mixed vectors are
+$\sum_i e_i\otimes X_i$ and $\sum_j f_j\otimes Y_j$, where
+\begin{equation}\label{rec}
+       X_i=P_i X_i\ph_i,\qquad Y_j=\qh_j Y_j Q_j .
+\end{equation}
+We call the matrices records. Within each list they have mutually
+orthogonal ranges on both sides. For a projection $A$, let
+$A^0=A$ and $A^1=\bar A=\Id-A$ when indexing blocks. Put
+\[
+ X_i^{a\alpha}=E_i^a X_i E_i^\alpha,\qquad
+ Y_j^{\beta b}=F_j^\beta Y_j F_j^b,\qquad a,\alpha,\beta,b\in\sgnset .
+\]
+Thus $0$ denotes a matching address, $1$ the complementary
+subspace. Define the mass with exactly one mismatch by
+\[
+ \begin{aligned}
+ \eta_X&=\sum_i\big(\norm{X_i^{01}}^2+\norm{X_i^{10}}^2\big),\\
+ \eta_Y&=\sum_j\big(\norm{Y_j^{01}}^2+\norm{Y_j^{10}}^2\big),
+ &\eta&=\eta_X+\eta_Y .
+ \end{aligned}
+\]
+Our error in invariance measures how much leaves the chosen
+label supports. Define
+\begin{equation}\label{error}
+ \begin{gathered}
+ u_i=\bar P_i E_i X_i,\qquad v_j=Y_j F_j\bar Q_j,\\
+ \delta_X=\sum_i\norm{u_i}^2,\qquad
+ \delta_Y=\sum_j\norm{v_j}^2,\qquad
+ \delta=\delta_X+\delta_Y .
+ \end{gathered}
+\end{equation}
+Condition~\eqref{support} gives $\delta=0$ on every such pair
+of records. In general $\delta\le\eta$. Indeed
+$u_i=\bar P_i(X_i^{01}-X_i^{10})$, and the corresponding
+formula on the right follows by transposition.
+
+When contracting one address, keep the other address first,
+then the private factors in left-to-right order. The contractions
+of the doubly matched blocks and of all the records are
+\begin{align*}
+ U&=\sum_i I_i\T X_i^{00}=\sum_i X_i^{00}I_i,&
+ U'&=\sum_j J_j\T Y_j^{00}=\sum_j Y_j^{00}J_j,\\
+ z_L&=\sum_i I_i\T X_i+\sum_j J_j\T Y_j,&
+ z_R&=\sum_i X_i I_i+\sum_j Y_j J_j .
+\end{align*}
+The two expressions for $U$ agree because both addresses there
+are $e_i$, and likewise for $U'$. Set
+\[
+ \begin{gathered}
+ \Delta=\eta+\norm{U-U'}^2,\\
+ N=\sum_i\norm{X_i}^2+\sum_j\norm{Y_j}^2,\qquad
+ r=\sum_{ij}c_{ij}\ip{X_i}{Y_j}.
+ \end{gathered}
+\]
+Define the cost by
+\begin{equation}\label{cost}
+ \cL=sN-4r-\frac d2\big(\norm{z_L}^2+\norm{z_R}^2\big)
+                +\frac{d}{2(e+1)}\norm{z_L-z_R}^2 .
+\end{equation}
+
+\begin{theorem}\label{robust}
+For arbitrary records~\eqref{rec} and parameters~\eqref{param},
+\begin{align}
+ \delta=0\quad&\Longrightarrow\quad \cL\ge\Delta/400,
+                                                      \label{zero}\\
+ 103/20\le s\le6\quad&\Longrightarrow\quad
+        \cL\ge \Delta/800-4\cdot10^8\delta .            \label{noisy}
+\end{align}
+In particular the comparison is nonnegative for these latter
+weights when $32\cdot10^{10}\delta\le\Delta$.
+\end{theorem}
+
+The constant in~\eqref{noisy} is large. The point is the
+dependence on the squared norm in~\eqref{error}, without any
+lower bound on a nonzero singular value of a record. Section~\ref{use}
+gives a test on measurements alone allowing positive $\delta$.
+
+\subsection{How the comparison gives the score}
+We recall the calculation from~\cite{Two,Weights}.
+For free inputs $h_L,h_R$ at the endpoints let $W$ be the squared
+norm of the sum of the four accepted vectors divided by
+\[
+             B_*=(\norm{h_L}^2+\norm{h_R}^2)/p_0+N/q_0>0 .
+\]
+The endpoint vectors are the insertions of the two normalized
+Bell vectors. The supremum of $W$ is $\cW$ by taking the two
+products of the weighted row of range isometries and its adjoint.
+The endpoint overlap is $\ip{h_L}{h_R}/4$. Their insertion
+adjoints on the mixed sum give $z_L/2,z_R/2$, and the mixed
+overlap is $r/2$. Thus $4B_*(w-W)$ has the following quadratic expression,
+which also makes sense when the tuple is zero,
+\[
+ sN-4r+ e(\norm{h_L}^2+\norm{h_R}^2)
+       -2\ip{h_L}{h_R}-4\ip{h_L}{z_L}-4\ip{h_R}{z_R}.
+\]
+If $N=0$, the remaining endpoint form is nonnegative since
+$e>1$. For $N>0$, minimizing over $h_L,h_R$ gives~\eqref{cost} by inverting the
+matrix with diagonal $e$ and off-diagonal $-1$. Hence~\eqref{zero}
+proves the upper bound of Theorem~\ref{main}.
+
+\subsection{An attaining example}\label{attaining}
+For attainment use Peng's construction~\cite[Note 09]{Peng}.
+With orthonormal $a,b,c,g$ in $D$ take $e_0,e_1=(a\pm b)/\sqrt2$
+and $f_0,f_1=(a\pm c)/\sqrt2$, completing the bases by
+$(c\pm g)/\sqrt2$ and $(b\pm g)/\sqrt2$, respectively. With
+one-dimensional private factors use
+\[
+  X_0=\pr{e_0}+t\pr c,\quad X_1=\pr{e_1},\qquad
+  Y_0=\pr{f_0}+t\pr b,\quad Y_1=\pr{f_1}.
+\]
+All other slots vanish. On both sides take the label-one projection
+onto its indicated direction and the label-zero projection onto
+the complement. These measurements satisfy~\eqref{support}.
+Now $N=4+2t^2$, $r=1+2t$ and $z_L=z_R=2\sqrt2\,a$.
+They give $\cL=0$, so the minimizing endpoints attain $w$. For the second theorem, the
+same measurement projections commute with all four relevant
+matching addresses.
+
+\section{The cell comparison}\label{cells}
+
+The proof of~\eqref{zero} uses two estimates. We compare
+overlaps in four groups of blocks, called cells, according to
+the two addresses selected in~\eqref{support}. Next we keep track
+of how the other two addresses affect the endpoint contractions.
+The second step uses their squared difference in~\eqref{cost}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={figuretext}]
+\foreach \x/\txt in {2.3/{Bob matches},6.4/{Bob misses}}
+    \node[font=\small\sffamily\bfseries] at (\x,1.69) {\txt};
+\foreach \y/\txt in {.89/{Alice matches},-.34/{Alice misses}}
+    \node[anchor=east] at (.29,\y) {\txt};
+\foreach \x/\y/\col/\lbl/\sub in
+ {2.3/.89/Sea/{00}/{difference of pairs},
+  6.4/.89/Ink/{01}/{one completed square},
+  2.3/-.34/Ink/{10}/{reverse of 01},
+  6.4/-.34/Brick/{11}/{penalty on both tails}}{
+   \draw[draw=\col,fill=\col!5,rounded corners=2pt] (\x-1.96,\y-.54)
+       rectangle (\x+1.96,\y+.54);
+   \node[font=\small\sffamily\bfseries,text=\col] at (\x,\y+.23) {\lbl};
+   \node at (\x,\y-.19) {\sub};
+}
+\end{tikzpicture}
+\caption{The four cells of Lemma~\ref{cel} use the two outer
+addresses. The two inner indices still range over both values
+in every cell. In cell $11$ the tails are $L_1$ and $R_1$.}
+\label{fig:cells}
+\end{figure}
+
+For scalar expressions write $\operatorname{av}$ for the average
+with the expression obtained by simultaneously exchanging the
+two lists and transposing every record. Use $Y_j\T$ for the
+first list, $X_i\T$ for the second and exchange the bases.
+The sign matrix is transposed. This operation preserves
+$\delta,\eta,\Delta$ and $\cL$. Define
+\[
+ n_{a\alpha}=\operatorname{av}\sum_i\norm{X_i^{a\alpha}}^2,\qquad
+ K_{ab}^{\alpha\beta}=\operatorname{av}\sum_{ij}
+ c_{ij}\ip{X_i^{a\alpha}}{Y_j^{\beta b}}.
+\]
+Thus $n_{a\alpha}$ is the mean of the indicated sum and
+$\sum_j\norm{Y_j^{\alpha a}}^2$. Also
+$K_{ab}^{\alpha\beta}=K_{ba}^{\beta\alpha}$. We do not assume
+a symmetry under transposition alone. Write
+\[
+ \begin{gathered}
+ (n,p,h,z)=(n_{00},n_{01},n_{10},n_{11}),\\
+ N=2(n+p+h+z),\quad \eta=2(p+h),\quad
+ r=\sum_{a,b,\alpha,\beta}K_{ab}^{\alpha\beta}.
+ \end{gathered}
+\]
+
+Put $x=2t=4/s$, $\xi=-1/20$ and
+\begin{equation}\label{mat}
+ \begin{gathered}
+ M_0=C_{00}=\begin{pmatrix}x&x\\x&2\end{pmatrix},
+ \qquad M_1=\begin{pmatrix}2&2\\2&s\end{pmatrix},\\
+ C_{01}=C_{10}\T=\begin{pmatrix}x&2\\\xi&2\end{pmatrix},
+ \qquad C_{11}=\begin{pmatrix}2&2\\2&2\end{pmatrix}.
+ \end{gathered}
+\end{equation}
+The expression we will compare is
+\begin{equation}\label{D}
+ \cD=2(xn+2p+2h+sz)
+       -2\sum_{a,b,\alpha,\beta}(C_{ab})_{\alpha\beta}K_{ab}^{\alpha\beta}.
+\end{equation}
+
+\begin{lemma}\label{cel}
+For two pairs of vectors $L=(L_0,L_1)$, $R=(R_0,R_1)$
+let $\Phi_{ab}(L,R)$ be the quadratic form with matrix
+\[
+       \begin{pmatrix}M_a&-C_{ab}\\-C_{ab}\T&M_b\end{pmatrix}
+\]
+using inner products. These forms are positive semidefinite.
+For each $i,j,a,b$ evaluate them on
+\begin{equation}\label{LR}
+ L_\alpha=X_i^{a\alpha}Q_j F_j^b,\qquad
+ R_\beta=c_{ij} E_i^a P_iY_j^{\beta b}.
+\end{equation}
+Let $\cR$ be the sum of these values. Its diagonal part is
+$2(xn+2p+2h+sz)$. If $\delta=0$, then $\cD=\cR\ge0$.
+\end{lemma}
+
+\begin{proof}
+In cell $00$ the form uses $M_0$ on $L-R$. In cell $11$ it is
+\[
+ 2\norm{L_0+L_1-R_0-R_1}^2+(s-2)(\norm{L_1}^2+\norm{R_1}^2).
+\]
+In cell $01$ it equals
+\begin{equation}\label{square}
+ \begin{split}
+ s\norm{R_1+t(R_0-L_0-L_1)}^2
+    &+(2-x)(\norm{L_1}^2+\norm{R_0}^2)\\
+    &+2(x-\xi)\ip{L_1}{R_0}.
+ \end{split}
+\end{equation}
+Here $2-x>|x-\xi|$. Interchange $L,R$ for cell $10$.
+
+For the diagonal terms in $L$, summing first over $b$ removes
+the projections $F_j^b$. Summing over $j$ then removes $Q_j$.
+The remaining $X_i^{a0},X_i^{a1}$ are orthogonal. The other
+diagonal terms use the sum over $a$ followed by $i$.
+This proves the stated formula with no commutations. For the cross
+terms observe that
+\begin{align}
+ \ip{L_\alpha}{R_\beta}
+    &=c_{ij}\ip{P_i X_i^{a\alpha}}{Y_j^{\beta b} Q_j},
+                                                          \label{project}\\
+ P_i X_i^{a\alpha}&=X_i^{a\alpha}-(-1)^a u_i E_i^\alpha,\notag\\
+ Y_j^{\beta b}Q_j&=Y_j^{\beta b}-(-1)^b F_j^\beta v_j .
+                                                          \label{leak}
+\end{align}
+The last two lines follow from~\eqref{rec}. For $\delta=0$
+both corrections vanish, and averaging leaves the total unchanged
+since $C_{ab}=C_{ba}\T$.
+\end{proof}
+
+The order of the projections in~\eqref{LR} is useful when the
+supports do not commute with their matching address projections.
+In particular, $\cR$ is still a sum of nonnegative terms then.
+
+\section{The endpoint contractions}\label{grams}
+
+Define the remaining contributions by
+\[
+ \begin{array}{ll}
+ V=\sum_i I_i\T X_i^{01},&T=\sum_i X_i^{10}I_i,\\
+ V'=\sum_j Y_j^{10}J_j,&T'=\sum_j J_j\T Y_j^{01}.
+ \end{array}
+\]
+Then $z_L=U+V+U'+T'$ and $z_R=U+T+U'+V'$.
+Write $Z=(U,V,T)$ and $Z'=(U',V',T')$. For indices $a,b$ from
+$1$ to $3$ let
+\[
+ G_{ab}=\operatorname{av}\ip{Z_a}{Z_b},\qquad
+ H_{ab}=\operatorname{av}\ip{Z_a}{Z'_b}.
+\]
+The exchange in the average swaps the two triples up to a common
+permutation of the private factors. Thus $G\pm H$ are half
+the Gram matrices of $Z\pm Z'$.
+
+\begin{lemma}\label{gram}
+Write $v=G_{22}, u=G_{33}, m=G_{23}, b_1=H_{22}, b_2=H_{33}$.
+Then $v\le3p$ and
+\begin{equation}\label{GH}
+ \begin{split}
+ G&=\begin{pmatrix}
+ n&(p-v)/2&(h-u)/2\\ (p-v)/2&v&m\\ (h-u)/2&m&u
+ \end{pmatrix},\\
+ H&=\begin{pmatrix}
+ 2K_{00}^{00}&2K_{00}^{10}&2K_{01}^{00}\\
+ 2K_{00}^{10}&b_1&2K_{01}^{10}\\
+ 2K_{01}^{00}&2K_{01}^{10}&b_2
+ \end{pmatrix}.
+ \end{split}
+\end{equation}
+Also $|u-h|\le(7/2)\sqrt{\delta\eta}$.
+\end{lemma}
+
+\begin{proof}
+The summands of $U$ lie in distinct address directions. The
+summands of $U+V$ have orthogonal right supports, and those
+of $U+T$ have orthogonal left supports. Their averaged squared
+norms are therefore $n,n+p,n+h$, respectively. This gives
+the first row of $G$. The entries displayed for $H$ use
+$I_i\T J_j=c_{ij}\Id/2$. For example
+\[
+ \ip{V}{T'}=2\sum_{ij}c_{ij}\ip{X_i^{01}}{Y_j^{01}}.
+\]
+The right-hand sides are then averaged. For the bound on $v$,
+in coordinate $e_k$ the $i=k$ summand of $V$ is zero.
+Apply Cauchy--Schwarz to the other three summands and sum over
+$k$. Apply the same argument in the other basis to $V'$.
+
+Write $T_i=X_i^{10} I_i$. Then
+$\bar P_i T_i=-u_i I_i$ by~\eqref{rec}.
+In the decomposition $T=\sum_i P_i T_i+\sum_i\bar P_i T_i$
+the first sum has squared norm
+$\sum_i\norm{T_i}^2-\sum_i\norm{\bar P_i T_i}^2$.
+The second sum has squared norm at most
+$4\sum_i\norm{\bar P_i T_i}^2\le4\delta_X$.
+It follows that
+\[
+ \left|\norm T^2-\sum_i\norm{X_i^{10}}^2\right|
+       \le4\sqrt{\delta_X\eta_X}+3\delta_X .
+\]
+Average with the estimate for $T'$ and use $\delta\le\eta$.
+\end{proof}
+
+The distinction between $p$ and $v$ is essential. The supports
+of the summands of $U+V$ on the right need not stay orthogonal
+after selecting the right address mismatch in $V$.
+By~\eqref{GH},
+\begin{equation}\label{norms}
+ \begin{aligned}
+ \tfrac12(\norm{z_L}^2+\norm{z_R}^2)
+     &=2n+p+h+4\sum_{\alpha,b}K_{0b}^{\alpha0},\\
+ \norm{z_L-z_R}^2
+     &=2(v+u-2m-b_1-b_2+4K_{01}^{10}).
+ \end{aligned}
+\end{equation}
+
+\subsection{An identity for the cost}
+Take $\kappa=3/20$ and put
+\[
+ \begin{gathered}
+ A=\frac{(s-2)(s+3)}s,\qquad B=\frac{(s-2)(s+5)}{2s},\qquad
+ \rho=\frac{(s-2)(s-3)}{3s},\\
+ L_*=\frac{(s-2)(5s+9)}{12s},\qquad M_*=\frac{(s-2)(3s-1)}{4s},
+ \qquad D_*=\frac{2+d-\xi}{2},\\
+ Z_-=\begin{pmatrix}
+ A&B&B\\ B&L_*+2\kappa&D_*-2\kappa\\ B&D_*-2\kappa&M_*+2\kappa
+ \end{pmatrix},
+ \qquad Z_+=\begin{pmatrix}L_*&-D_*\\-D_*&M_*\end{pmatrix}.
+ \end{gathered}
+\]
+Write $(G+H)_*$ for the lower $2$ by $2$ principal submatrix.
+
+\begin{proposition}\label{identity}
+With the matrix inner product,
+\begin{equation}\label{sum}
+ \begin{split}
+ \cL={}&\cD+\ip{Z_-}{G-H}+\ip{Z_+}{(G+H)_*}+\rho(3p-v)\\
+       &+\left(\frac{d^2}{4(d+4)}-\kappa\right)\norm{z_L-z_R}^2
+                -3\rho(u-h).
+ \end{split}
+\end{equation}
+In particular, for all records,
+\begin{equation}\label{lower}
+ \cL\ge\cD+\Delta/400-(3\rho+1/100)|u-h|.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+To check~\eqref{sum}, substitute~\eqref{GH} and~\eqref{norms}
+in the right side. The identities
+\[
+ A=2(s-x-d),\quad 2B=4+2d-2x,\quad
+ 2L_*=B+\rho,\quad M_*=L_*+\rho
+\]
+give the coefficients in~\eqref{cost}. In particular the
+coefficient of $u-h$ from the two Gram terms before the last
+correction is $2M_*-B+2\kappa=3\rho+2\kappa$.
+
+For positivity one has
+\[
+ \frac{d^2}{4(d+4)}\ge\kappa,\quad \rho\ge1/200,\qquad
+ Z_-\succeq\Id/200,\quad Z_+\succeq\Id/200 .
+\]
+Here is a short exact way to verify all four tests. Replace
+$s$ by $103/20+y$. Expand $s^2(5d^2-3d-12)$, $s(\rho-1/200)$
+and the leading principal minors of $s(Z_\pm-\Id/200)$.
+For the seven polynomials in this order, taking the minus sign
+first, the degrees are $4,2,2,4,6,2,4$. Their least coefficients
+are respectively
+\[
+ \frac{152913}{128000},\quad\frac13,\quad1,\quad
+ \frac16,\quad\frac1{12},\quad\frac5{12},\quad\frac14 .
+\]
+All coefficients are positive. The two matrices are therefore positive
+definite after the indicated shift.
+
+Taking the traces of $G-H$ and $(G+H)_*$ gives the sum
+$\norm{U-U'}^2/2+2v+2u$. Adding $3p-v$ gives at least
+$\Delta/2-2|u-h|$. This proves~\eqref{lower}.
+\end{proof}
+
+When $\delta=0$, Lemma~\ref{gram} gives $u=h$ and
+Lemma~\ref{cel} gives $\cD\ge0$. This proves~\eqref{zero}
+and completes the proof of Theorem~\ref{main}.
+
+\section{Splitting a label by its address}\label{splitcos}
+
+We now prove Theorem~\ref{cosmain}. Until
+Section~\ref{transfer} the weights are uniform,
+$s=\tau-4$, $e=s$ and $d=8/(s-1)$. Our goal for the
+records is
+\begin{equation}\label{cosgoal}
+                  \cL\ge \Delta/2000 .
+\end{equation}
+In particular, the loss on the right of this comparison
+vanishes only if each record has no singly mismatched part
+and $U=U'$. Thus $W\le \tau/16-\Delta/(8000B_*)$.
+The example of Section~\ref{attaining} gives equality, with all squared principal cosines zero or one.
+
+\subsection{Common and residual directions}
+
+Write $P_{i,0}$ for the orthogonal projection onto
+$\ran P_i\cap\ran E_i$ and $P_{i,1}=P_i-P_{i,0}$.
+Make the same split for $\ph_i,\qh_j,Q_j$, using the
+matching address in each case. The spectral condition gives
+\begin{equation}\label{psplit}
+ P_{i,0}\le E_i,\qquad P_{i,1}E_iP_{i,1}\preceq P_{i,1}/4 ,
+\end{equation}
+and the three companion inequalities. The first part is
+called common, the second residual. They are orthogonal
+and $P_{i,0}E_iP_{i,1}=0$. We will distinguish this split
+of the \emph{label} from the earlier match or mismatch of
+the \emph{address}.
+
+Write $\ell=(x,\lambda)$ and $m=(y,\mu)$ with all entries
+in $\{0,1\}$. Put
+\[
+ X_{i,\ell}=P_{i,x}X_i\ph_{i,\lambda},\qquad
+ Y_{j,m}=\qh_{j,\mu}Y_j Q_{j,y}.
+\]
+The first bit is on Alice for $X$ and Bob for $Y$.
+Use the same superscripts $a,\alpha,\beta,b$ for address
+blocks as before. Thus
+$X_{i,\ell}^{a\alpha}=E_i^a X_{i,\ell}E_i^\alpha$ and
+$Y_{j,m}^{\beta b}=F_j^\beta Y_{j,m}F_j^b$.
+A common part requires a matching address in this notation.
+For example, $X_{i,\ell}^{a\alpha}$ can be nonzero only
+if $a\le x$ and $\alpha\le\lambda$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={figuretext}]
+\node[anchor=east] at (1.16,1.70) {record};
+\node[anchor=east] at (1.16,.78) {label part};
+\node[anchor=east] at (1.16,-.34) {address};
+\node[draw=Ink,rounded corners=2pt,minimum width=15mm,minimum height=5mm] (X) at (5.66,1.70) {$X_i$};
+\node[draw=Sea,fill=Sea!7,rounded corners=2pt,minimum width=30mm,minimum height=5.5mm] (A)
+at (3.16,.78) {common $x=0$};
+\node[draw=Brick,fill=Brick!4,rounded corners=2pt,minimum width=30mm,minimum height=5.5mm] (B)
+at (7.34,.78) {residual $x=1$};
+\draw[thinrule] (X.south)--(A.north) (X.south)--(B.north);
+\node[minimum width=26mm,draw=Sea,rounded corners=2pt,minimum height=5.5mm] (C)
+ at (3.16,-.34) {match $a=0$};
+\node[minimum width=26mm,draw=Ink,rounded corners=2pt,minimum height=5.5mm] (D)
+ at (5.95,-.34) {match $a=0$};
+\node[minimum width=30mm,draw=Ink,rounded corners=2pt,minimum height=5.5mm] (E)
+ at (9.01,-.34) {mismatch $a=1$};
+\draw[thinrule] (A.south)--(C.north) (B.south)--(D.north) (B.south)--(E.north);
+\end{tikzpicture}
+\caption{On Alice's side there are three possible combinations
+$(x,a)$ for $X_i$. In the residual part the squared norm
+reaching the middle box on the bottom row is at most a
+quarter of the incoming squared norm. The same three cases apply
+on Bob's side.}
+\label{fig:split}
+\end{figure}
+
+\subsection{Symmetries and masses}
+
+In this proof average scalar quantities over the following
+operations. First take the exchange of the two lists with
+transposition from Section~\ref{cells}. Also take
+transposition alone, exchanging players. Finally, apply
+the same permutation of $1,2,3$ to the two bases and
+their labels, keeping $0$ fixed. Each operation preserves the
+hypotheses and the cost. They preserve the loss $\Delta$ as
+well, since the two addresses agree in each doubly matched
+term. The average is over all choices of these operations.
+Positive semidefiniteness survives the average. All inner
+products and squared norms in the tables below are understood
+with this average.
+
+For later use, put
+\[
+ M_{\ell}^{a\alpha}=\sum_i\norm{X_{i,\ell}^{a\alpha}}^2,
+ \qquad M_{x\lambda}^{a\alpha}=M_{\lambda x}^{\alpha a}.
+\]
+The second relation follows by transposition.
+The corresponding masses from $Y$ are the same, with the
+outer index now on Bob. Terms with forbidden address
+indices are zero. For $\ell\ne \ell'$,
+\begin{equation}\label{cosorth}
+       \sum_i\ip{X_{i,\ell}^{a\alpha}}{X_{i,\ell'}^{a\alpha}}=0 .
+\end{equation}
+Indeed, at least one side pairs a common part with a residual
+one after the address projection, and the compressed cross
+term there vanishes. Hence
+$n_{a\alpha}=\sum_\ell M_\ell^{a\alpha}$.
+Applying~\eqref{psplit} to the columns of
+$X_{i,(1,\lambda)}E_i^\alpha$ gives three scalar inequalities,
+one for each $(\lambda,\alpha)=(0,0),(1,0),(1,1)$,
+\begin{equation}\label{massineq}
+  \tfrac14 M_{1\lambda}^{1\alpha}
+              -\tfrac34 M_{1\lambda}^{0\alpha}\ \ge\ 0 .
+\end{equation}
+
+\subsection{Two ways to compute an overlap}
+
+The proof keeps the parts separate in
+\begin{equation}\label{partK}
+ K_{ab}^{\alpha\beta}(\ell,m)
+  =\sum_{ij}c_{ij}\ip{X_{i,\ell}^{a\alpha}}{Y_{j,m}^{\beta b}} .
+\end{equation}
+Summing over $\ell,m$ recovers $K_{ab}^{\alpha\beta}$.
+One calculation of~\eqref{partK} uses address coordinates
+and a Fourier transform. The second uses projections acting
+on the other player's record. The two calculations give
+Gram matrices with different rows. Section~\ref{private}
+gives a further identity relating these matrices.
+
+\section{The address coordinates}\label{coord}
+
+Use $G_0=\mathbb F_2^2$ for the label set, in binary order.
+In this section additions of addresses are in $G_0$.
+Then
+\[
+ \chi(i,j)=c_{ij}=(-1)^{i_1j_2+i_2j_1},\qquad
+ \epsilon(r)=\begin{cases}0&r=0,\\1&r\ne0.\end{cases}
+\]
+Use offsets $r,s'$ on $X$, and $p,q$ on $Y$. To keep the
+outer index first, the two offsets on $Y$ are in Bob--Alice
+order. Define the private matrices
+\begin{equation}\label{rawxy}
+ \begin{aligned}
+ X^\circ_{u;\ell,r,s'}&=I_{i+r}\T X_{i,\ell} I_{i+s'},
+      & i&=u+r+s',\\
+ Y^\circ_{v;m,p,q}&=J_{j+q}\T Y_{j,m} J_{j+p},
+      & j&=v+p+q .
+ \end{aligned}
+\end{equation}
+In both lines the matrix still maps Bob's private space to
+Alice's. The offsets are zero on the corresponding common
+parts. Use the transform
+\[
+  \widehat X_{v;\ell,r,s'}
+       =\tfrac12\sum_{u\in G_0}\chi(u,v) X^\circ_{u;\ell,r,s'}.
+\]
+The row labels $A=(\ell,r,s')$ and $B=(m,p,q)$ have 25
+possibilities each, since a common part permits one offset
+and a residual part permits four. Define
+\begin{equation}\label{DB}
+ \begin{aligned}
+ \mathsf D_{AB}
+   &=\sum_v\ip{\widehat X_{v;A}}{\widehat X_{v;B}}
+     =\sum_v\ip{Y^\circ_{v;A}}{Y^\circ_{v;B}},\\
+ \mathsf B_{AB}&=\sum_v\ip{\widehat X_{v;A}}{Y^\circ_{v;B}} .
+ \end{aligned}
+\end{equation}
+The transform is orthogonal. Exchanging the lists with
+transposition proves the second equality for $\mathsf D$ and
+symmetry of $\mathsf B$, since $\chi$ is symmetric. Thus
+$\mathsf D\pm\mathsf B$ are positive semidefinite, being half
+the Gram matrices of the sums and differences of the two
+families. Both matrices are invariant under reversing the
+two bits and two offsets in each row label simultaneously.
+They also have the simultaneous symmetry of the three
+nonzero offsets.
+
+\begin{lemma}\label{offsetlemma}
+The matrices in~\eqref{DB} satisfy
+\begin{align}
+ \sum_{\epsilon(r)=a,\ \epsilon(s')=\alpha}
+       \mathsf D_{(\ell,r,s'),(\ell',r,s')}
+    &=\mathbf 1_{\ell=\ell'} M_\ell^{a\alpha},\label{Ddiag}\\
+ \sum_r \mathsf D_{(\ell,r,s'),(\ell',r+k,s')}&=0
+                       \quad(k\ne0),\label{Dz}\\
+ K_{ab}^{\alpha\beta}(\ell,m)&=
+    \tfrac12\sum \chi(r,p)\chi(s',q)
+       \mathsf B_{(\ell,r,s'),(m,p,q)} .\label{crossformula}
+\end{align}
+The last sum uses the four flags
+$(\epsilon(r),\epsilon(s'),\epsilon(p),\epsilon(q))
+=(a,\alpha,b,\beta)$.
+\end{lemma}
+\begin{proof}
+Undo the transform in the two formulas involving
+$\mathsf D$. The first follows from~\eqref{cosorth}.
+For the second, the paired labels are now $i,i+k$ and
+the left address in both records is $i+r$. For fixed $i$,
+summing over $r$ gives the identity at that address.
+The product $X_{i,\ell}\T X_{i+k,\ell'}$ is zero by
+orthogonality of the left label spaces.
+
+In~\eqref{partK}, changing basis on both players contributes
+two factors of $1/2$. The three signs obey
+\[
+ \chi(i,j)\chi(i+r,j+q)\chi(i+s',j+p)
+     = \chi(u,v)\chi(r,p)\chi(s',q).
+\]
+This follows by expanding each factor with the character
+law. The sum over $u$ accounts for the factor of two in
+the transform, giving~\eqref{crossformula}.
+\end{proof}
+
+\subsection{Endpoint entries}
+To read the lower right corners of~\eqref{GH} from the same
+table, let $\mathcal V$ consist of rows $(\ell,0,s')$ with
+$s'\ne0$ and $\mathcal T$ of rows $(\ell,r,0)$ with $r\ne0$.
+Include all $\ell$. Write $D(\mathcal A,\mathcal B)$ for the
+sum of entries of $\mathsf D$ over these two row sets, and
+similarly $B(\mathcal A,\mathcal B)$ for $\mathsf B$.
+Then
+\begin{equation}\label{corners}
+\begin{aligned}
+ v&=D(\mathcal V,\mathcal V),&
+ u&=D(\mathcal T,\mathcal T),&
+ m_0&=D(\mathcal V,\mathcal T),\\
+ b_1&=B(\mathcal V,\mathcal V),&
+ b_2&=B(\mathcal T,\mathcal T).
+\end{aligned}
+\end{equation}
+Here $m_0$ denotes the entry called $m$ in Lemma~\ref{gram}.
+For instance the $e_u$ coordinate of $V$ is
+$\sum_{\ell,s'\ne0}X^\circ_{u;\ell,0,s'}$.
+The $f_v$ coordinate of $V'$ has the corresponding expression
+with $Y^\circ$. Their inner product uses
+$\ip{e_u}{f_v}=\chi(u,v)/2$, which gives $b_1$.
+The same argument with the other offsets gives all of
+\eqref{corners}.
+
+\section{The two projections in a cell}\label{covcell}
+
+We next evaluate~\eqref{partK} before the change of address.
+The distinction between powers and indices matters here.
+For a projection $A$ put $A^{[0]}=\Id$ and $A^{[1]}=A$.
+As before, $A^0=A$ and $A^1=\Id-A$ select a match and a
+mismatch. Define
+\[
+ \mathcal I=\{(0,0),(1,0),(1,1)\},\qquad
+ \mathcal H_x=\begin{cases}\{0\}&x=0,\\\{0,1\}&x=1.\end{cases}
+\]
+In cell $(x,y)$, use the Gram matrix $W_{xy}$ of the following
+two groups of rows. Each row is a list of matrices over all $i,j$,
+with the sum inner product.
+\begin{equation}\label{cellrows}
+ \begin{aligned}
+ L_{\lambda,\alpha,t'}(i,j)
+    &=X_{i,(x,\lambda)} E_i^\alpha F_j^{[t']} Q_{j,y},
+       &&(\lambda,\alpha)\in\mathcal I,\quad t'\in\mathcal H_y,\\
+ R_{\mu,\beta,r'}(i,j)
+    &=c_{ij} P_{i,x} E_i^{[r']} F_j^\beta Y_{j,(y,\mu)},
+       &&(\mu,\beta)\in\mathcal I,\quad r'\in\mathcal H_x.
+ \end{aligned}
+\end{equation}
+Exchanging lists with transposition interchanges $x,y$ and the
+two groups, up to transposition of each entry and the same sign
+$c_{ij}$ on both. Hence $W_{01}$ follows from $W_{10}$ and
+$W_{00},W_{11}$ have a symmetry exchanging their two groups.
+
+To extract one overlap put
+\[
+ A_0(0)=(1),\qquad A_1(0)=(0,1),\qquad A_1(1)=(1,-1).
+\]
+For $A_x(a)$ the entries are indexed by $\mathcal H_x$ in
+increasing order. For allowed addresses we have
+\begin{equation}\label{cellread}
+ K_{ab}^{\alpha\beta}(\ell,m)=
+ \sum_{r',t'} A_x(a)_{r'} A_y(b)_{t'}
+    \ip{L_{\lambda,\alpha,t'}}{R_{\mu,\beta,r'}} .
+\end{equation}
+Indeed the inner product in~\eqref{cellrows} allows us to move
+$P_{i,x}$ onto $X_{i,\ell}$ and $Q_{j,y}$ onto $Y_{j,m}$.
+Both then disappear. For $x=1$ the indicated linear combination
+now inserts $E_i$ or $\Id-E_i$ on the left. For $x=0$ a match is
+automatic. The argument for $F_j$ on the right is identical.
+It is important to move the support projections first.
+
+For $\gamma=(\lambda,\alpha)$ and $\gamma'$ in $\mathcal I$ let
+$H_{xy}^{t'}(\gamma,\gamma')$ be the inner product of the
+corresponding two left rows with common last index $t'$.
+These matrices satisfy
+\begin{align}
+ H_{x0}^0(\gamma,\gamma')+H_{x1}^0(\gamma,\gamma')
+     &=\mathbf 1_{\gamma=\gamma'}\sum_a M_{x\lambda}^{a\alpha},
+                                                       \label{celltotal}\\
+ \tfrac14 H_{x1}^0-H_{x1}^1&\succeq0 .
+                                                       \label{cellbound}
+\end{align}
+For the first equation sum $Q_{j,y}$ over $j,y$. Different
+address flags are then orthogonal. At a fixed address flag
+the common and residual parts are orthogonal after the address
+projection, as in~\eqref{cosorth}.
+
+For the second, $F_j Q_{j,1} F_j$ has range in
+$\ran(F_j-Q_{j,0})$. Its norm is that of $Q_{j,1}F_jQ_{j,1}$
+by taking the two products of $F_jQ_{j,1}$ with its transpose.
+By the spectral hypothesis,
+\[
+   \sum_j F_j Q_{j,1}F_j
+    \preceq \tfrac14\sum_j(F_j-Q_{j,0})
+     = \tfrac14\sum_j Q_{j,1}.
+\]
+Evaluate this on the right of an arbitrary linear combination of
+the three matrices $X_{i,(x,\lambda)}E_i^\alpha$ and sum over $i$.
+This proves~\eqref{cellbound}. Equations~\eqref{massineq}
+and~\eqref{cellbound}, with the symmetries used in the average,
+are the only inequalities using the cutoff $1/4$.
+
+\section{A projection on the private space}\label{private}
+
+The remaining link concerns the $y=0$ cells of the last section.
+Since $Q_{j,0}\le F_j$, there is an orthogonal projection
+$\Theta_j$ on Bob's private space such that
+\[
+                  Q_{j,0}=J_j\Theta_j J_j\T .
+\]
+The four private projections need not commute or be pairwise
+orthogonal. We will use exactly one in each component $j$ of
+a list. Figure~\ref{fig:private} shows the order of the maps.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={figuretext}]
+\tikzset{box/.style={draw=Ink,rounded corners=2pt,fill=Mist!35,
+   minimum height=.77cm,minimum width=2.7cm,align=center},
+   pathlabel/.style={font=\footnotesize\sffamily,fill=white,inner sep=2pt}}
+\node[box] (u) at (1.35,2) {$X_{i,\ell}E_i^\alpha$};
+\node[box] (p) at (8.7,2) {$X_{i,\ell}E_i^\alpha Q_{j,0}$};
+\node[box] (q) at (1.35,0) {$Z_{v;\ell,r,\alpha}(j)$};
+\node[box,draw=Sea,fill=Sea!7,minimum width=3.1cm] (r) at (8.7,0)
+   {$Z_{v;\ell,r,\alpha}(j)\Theta_j$};
+\draw[thinrule,->] (u)--node[above,pathlabel]{project on Bob's side} (p);
+\draw[draw=Sea,line width=.9pt,->] (q)--node[above,pathlabel]{project on the private space} (r);
+\draw[thinrule,->] (u)--node[pathlabel,align=center]{read $e_{i+r},f_j$\\transform in $i$} (q);
+\draw[thinrule,->] (p)--node[pathlabel,align=center]{read $e_{i+r},f_j$\\transform in $i$} (r);
+\end{tikzpicture}
+\caption{The lower entries are shown before the common scalar
+$\chi(r,v+j)/2$ is applied. Its square is the factor $1/4$ in
+the Gram identity~\eqref{privateidentity}.}
+\label{fig:private}
+\end{figure}
+
+For a fixed $v\in G_0$ take the following vectors in the direct
+sum of the private matrix spaces over $j$.
+\begin{align}
+ Z_{v;\ell,r,\alpha}(j)
+     &=\sum_{\epsilon(s')=\alpha}
+                  \chi(s',v)\widehat X_{j+v;\ell,r,s'},\label{zraw}\\
+ B_{v;m,p}(j)&=Y^\circ_{j+v;m,p,v} .\label{yraw}
+\end{align}
+There are 15 rows $Z$, since $x,r$ allow five choices
+and $\lambda,\alpha$ allow three. For $B$ the offset $v$
+must be allowed in the inner part $\mu$.
+All unprojected inner products in these lists are entries of
+\eqref{DB} or their linear combinations. This follows by
+changing $j$ to $j+v$ in the sum.
+
+Write $\Theta$ for the projection on the direct sum acting by
+right multiplication by $\Theta_j$ at $j$.
+If $y=0$ in the row~\eqref{yraw}, then $\Theta B=B$.
+For $y=1$ we have $\Theta B=0$. To see this, the label in
+\eqref{rawxy} is now $j+p$, while Bob's physical address is
+always $f_j$. When $y=0$ we must have $p=0$.
+When $y=1$, the label part $Q_{j+p,1}$ is orthogonal to
+$Q_{j,0}$ even for $p=0$. Hence the two assertions follow.
+
+\subsection{Four Gram matrices}
+
+Let $\mathsf C(v)$ be the Gram matrix of the 15 rows
+$\Theta Z$ and let $\mathsf A(v)$ be the Gram matrix of
+the original $Z$. Use the following two positive semidefinite
+matrices for each $v$.
+\begin{itemize}
+\item Pair $(\Id-\Theta)Z$ with all $B$ of type $y=1$.
+The first diagonal block is $\mathsf A(v)-\mathsf C(v)$.
+\item Pair $\Theta Z$ with all $B$ of type $y=0$.
+The first diagonal block is $\mathsf C(v)$.
+\end{itemize}
+Both use the original inner products for the cross block
+and the $B$ block, by the projection rule just proved.
+It suffices to use $v=0$ and $v=1$ by the symmetry of
+the three nonzero addresses. The orders are $23,17,19,16$,
+respectively.
+
+\begin{lemma}\label{privatelemma}
+For every $x$ and $\gamma=(\lambda,\alpha)$,
+$\gamma'=(\lambda',\alpha')$ in $\mathcal I$,
+\begin{equation}\label{privateidentity}
+ H_{x0}^0(\gamma,\gamma')=
+  \tfrac14\sum_{v,r}
+   \mathsf C(v)_{((x,\lambda),r,\alpha),((x,\lambda'),r,\alpha')}.
+\end{equation}
+Here $r$ ranges over the offsets allowed by $x$.
+\end{lemma}
+
+\begin{proof}
+At fixed $i,j$, take the left row in~\eqref{cellrows}
+with $y=t'=0$. Read its left coordinate $e_{i+r}$ and
+right coordinate $f_j$. Before applying $\Theta_j$ the
+private matrix at these coordinates is
+\[
+  D_i=I_{i+r}\T X_{i,\ell}E_i^\alpha J_j
+    =\tfrac12 \sum_{\epsilon(s')=\alpha}
+       \chi(i+s',j) X^\circ_{i+r+s';\ell,r,s'} .
+\]
+This $D_i$ is local to the proof. Fix $r,j$ and take the
+Fourier transform in $i$. Then
+\[
+ \begin{aligned}
+ \tfrac12\sum_i\chi(i,v) D_i
+ &=\tfrac14\sum_{s',u}
+       \chi(u+r+s',v)\chi(u+r,j)X^\circ_{u;\ell,r,s'}\\
+ &=\tfrac12\chi(r,v+j)\,Z_{v;\ell,r,\alpha}(j),
+ \end{aligned}
+\]
+where $u=i+r+s'$ and the same restriction on $s'$ is retained.
+Right multiplication by $\Theta_j$ commutes with this transform.
+Orthogonality preserves the sum inner product over $i$.
+The factor on the last line has square $1/4$ and is common to
+both rows. Summing over $j,r$ proves~\eqref{privateidentity}.
+\end{proof}
+
+\section{An identity over the cubic field}\label{cosproof}
+
+We now have two computations of each overlap and two ways to
+measure the common part of a cell. All the comparisons needed to
+derive~\eqref{cosgoal} are linear in the entries of the Gram
+matrices. We give the verification here to separate the finite
+arithmetic from the dimension-independent steps.
+
+\subsection{Scalar expression}
+To avoid a collision of notation, write $r_*$ for the full
+signed overlap $r$ of Section~\ref{records}. Put
+\[
+\begin{aligned}
+ A_*&=2n+p+h+4\sum_{\alpha,b}K_{0b}^{\alpha0},\\
+ D_*'&=2(v+u-2m_0-b_1-b_2+4K_{01}^{10}),\\
+ \Delta&=2(p+h+n-2K_{00}^{00}).
+\end{aligned}
+\]
+The first two lines are~\eqref{norms}. The third uses
+$\ip{U}{U'}=2K_{00}^{00}$ after averaging.
+The linear form to be proved nonnegative is
+\begin{equation}\label{fieldgoal}
+   sN-4r_*-d A_*+\frac{d}{2(s+1)}D_*'-\Delta/2000.
+\end{equation}
+Here $N=2(n+p+h+z)$ and $r_*$ is the sum of all sixteen
+$K_{ab}^{\alpha\beta}$.
+
+\subsection{The positive terms}
+Write $G_i$ for the matrices in the next table in the
+specified order. All scalar inequalities are matrices of
+order one.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Matrices & Source & Orders\\
+\midrule
+$1$--$6$ & $\mathsf D-\mathsf B$, then $\mathsf D+\mathsf B$
+   & $10,7,1,10,7,1$\\
+$7$--$9$ & \eqref{massineq} in order $\mathcal I$ & $1,1,1$\\
+$10$--$11$ & $W_{00}$, \eqref{cellbound} at $x=0$ & $6,3$\\
+$12$--$14$ & $W_{10},W_{11}$, \eqref{cellbound} at $x=1$ & $9,12,3$\\
+$15$--$18$ & Private projections in Section~\ref{private} & $23,17,19,16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first six matrices use three lists of linear combinations
+for each sign. In order, take the following sets of offset
+pairs $(r,s')$.
+\[
+ \{(0,0)\},\quad \{(a,0)\},\quad\{(0,a)\},\quad
+ \{(a,a)\},\quad\{(a,b):a\ne b\}
+\]
+where $a,b$ range over $1,2,3$. Use a set for a type $\ell$
+only if the offsets are allowed. The three lists are as follows.
+\begin{enumerate}
+\item Use the sum on each set.
+\item Let $f(1)=2$, $f(2)=f(3)=-1$.
+Use the sums weighted by $f(a)$ on the middle three sets.
+On the last set use $f(b)$ and then $f(a)$.
+\item On the last set weight by $+1$ for
+$(1,2),(2,3),(3,1)$ and by $-1$ for their reversals.
+\end{enumerate}
+Each list is ordered by $\ell$ first. These are compressions
+by explicit matrices, so each test is positive semidefinite.
+No claim that the lists span all directions is needed.
+
+For $W_{xy}$ take the left rows first and use lexicographic
+order on the displayed indices in each group. In the private
+tests take the $Z$ rows before the $B$ rows, also in
+lexicographic order. For each $v=0,1$ the complement comes
+first. All lexicographic orders start with zero.
+
+\subsection{The equality terms}
+Let $h_j$ denote the scalar equations below, moving the right
+side to the left, in the following order. Write each pair or
+tuple in lexicographic order and omit an identically empty
+sum when both sides have no allowed terms.
+\begin{enumerate}
+\item For each $\ell\le\ell'$, use~\eqref{Ddiag} in order
+$(a,\alpha)$, followed by~\eqref{Dz} with
+$(s',k)=(0,1),(1,1),(1,2)$.
+\item Use~\eqref{corners} in order $v,m_0,u,b_1,b_2$.
+\item Use~\eqref{celltotal} in order
+$(x,\gamma,\gamma')$ with $\gamma\le\gamma'$.
+\item For each $(a,\alpha,b,\beta)$ use the cell expression
+\eqref{cellread} minus the address expression~\eqref{crossformula},
+in order $(\ell,m)$, for allowed
+$(\ell,a,\alpha)\le(m,b,\beta)$. After this group, if
+$(a,\alpha)\le(b,\beta)$, use $K_{ab}^{\alpha\beta}$ minus the
+sum of~\eqref{crossformula} over all allowed $\ell,m$.
+\item Use the right side of~\eqref{privateidentity} minus the
+left side, in order $(x,\gamma,\gamma')$ with
+$\gamma\le\gamma'$.
+\end{enumerate}
+This gives 112 scalar equations. Symmetry is imposed by
+identifying entries under the operations specified above.
+In particular the two player orders in~\eqref{DB} are identified,
+whereas $W_{xy}$ uses the exchange of its two groups with
+$x,y$ interchanged.
+
+\begin{proposition}\label{finitecheck}
+For the multipliers $B_i$ and $a_j$ of~\cite{Tables}, the
+matrices $B_i$ are positive semidefinite and satisfy the
+coefficient identity
+\begin{equation}\label{exactformula}
+ sN-4r_*-d A_*+\frac{d}{2(s+1)}D_*'-\Delta/2000
+       =\sum_{i=1}^{18}\tr(B_i G_i)+\sum_{j=1}^{112}a_j h_j .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Exact finite verification]
+The numerical data are also included in the \LaTeX\ source
+under the marker \texttt{COSINE-DATA}. They have 19 lines.
+A line starts with a positive integer denominator $b$.
+Each following triple $(a_0,a_1,a_2)$ means
+$(a_0+a_1t+a_2t^2)/b$. The first eighteen lines give the lower
+triangles of $B_i$ in row order including the diagonal.
+The last line gives $(a_j)$. Use
+\[
+ t^3=17t^2+4t-4,\qquad
+ s=2+\tfrac{17}{2}t-\tfrac12 t^2,\qquad
+ d=(s-1-t)/2 .
+\]
+These identities follow from $st=2$ and the cubic for $s$.
+
+Start a coefficient list with~\eqref{fieldgoal}. For each
+$i$ and each position $(k,l)$ of its lower triangle subtract
+\[
+       (2-\mathbf 1_{k=l})(B_i)_{kl}(G_i)_{kl}.
+\]
+Next subtract $a_j h_j$ for every $j$. Reducing after each
+product by the monic cubic leaves the triple $(0,0,0)$
+for each of the 357 scalar entries.
+
+For the signs, eliminate the first row and column of each $B_i$
+in succession. At a nonzero diagonal entry $a$ check $a>0$
+and subtract $v v\T/a$ from the remaining square, where $v$
+is the column below the entry. At a zero diagonal entry the
+whole remaining row is zero. All operations on coefficients
+are rational. For the sign check halve the interval
+$[38/100,39/100]$ 140 times, keeping the sign change of
+$t^3-17t^2-4t+4$. The polynomial is decreasing there.
+In each nonzero pivot evaluate each monomial at the endpoint
+giving the smaller value, according to the sign of its
+coefficient. The sums of these lower bounds are positive.
+The numbers of positive pivots by matrix are
+\[
+        8,4,0,\ 7,4,0,\ 1,1,0,\ 5,2,\ 7,12,3,\ 23,13,16,12 .
+\]
+There are 118 positive pivots and 29 zero rows.
+
+The files \texttt{blocks.py} and \texttt{check.py}
+in~\cite{Tables} implement these steps. A separate integer
+verification, \texttt{replay.mjs}, enumerates the entries
+again using $t=17+2s-s^2$. It compares the coefficients
+after clearing denominators modulo $s^3-2s^2-17s+2$.
+For each matrix $M$ obtained by clearing a positive
+denominator of $B_i$ it checks that all coefficients of
+$\det(\Id+zM)$ are nonnegative. This is sufficient because
+a negative eigenvalue of the real symmetric matrix would give
+a positive real root. The degrees agree with the ranks above.
+\end{proof}
+
+Every $h_j$ vanishes on the records. The trace of the product
+of two positive semidefinite matrices is nonnegative.
+Equation~\eqref{exactformula} proves~\eqref{cosgoal} and
+therefore Theorem~\ref{cosmain}.
+
+\subsection{The remaining obstruction}
+The certificate gives a quantitative statement even without
+the angle hypothesis. Form the same common and residual
+spaces and let
+\[
+          \mathcal E=\sum_{i\in\{7,8,9,11,14\}}\tr(B_iG_i).
+\]
+For arbitrary records we still have
+\begin{equation}\label{obstruction}
+                \cL\ge\Delta/2000+\mathcal E .
+\end{equation}
+Indeed only these five terms use~\eqref{psplit} or its
+companions to obtain a sign. Thus any strict improvement
+requires $\mathcal E<-\Delta/2000$.
+An individual negative term does not give an improvement,
+since the other positive terms in~\eqref{exactformula} remain.
+For example, if the residual label is a line at $45^\circ$
+to the address, its squared overlap is $1/2$, twice the
+allowance in~\eqref{psplit}. A general proof still has
+to cover these intermediate angles.
+
+\section{A comparison using both orientations}\label{transfer}
+
+Assume for the rest of the proof that $103/20\le s\le6$.
+Let $\reverseR$ be the sum of the cell forms on $X_i\T,Y_j\T$,
+with left and right measurements interchanged and the two
+lists kept in their original order. Use $\reverseDelta$ for the corresponding
+error. The parameters $\eta,\Delta,\cL$ are unchanged.
+We will bound the difference between $\cD$ and $\cR$.
+A direct estimate of the terms in~\eqref{leak} would cost
+a multiple of $\sqrt{\delta N}$. The key step below replaces
+$N$ in that estimate by quantities that vanish at equality.
+
+Set
+\[
+ A_i=X_i^{00},\qquad B_j=Y_j^{00},\qquad
+ D_i=X_i^{11},\qquad D'_j=Y_j^{11},\qquad
+ S_i=\sum_j c_{ij}B_j .
+\]
+For an array use $\norm{(T_a)_a}_2^2=\sum_a\norm{T_a}^2$,
+also with more than one index. Bars still denote complementary
+projections.
+
+\begin{lemma}\label{pass}
+The self-adjoint contractions
+\[
+             W_{ik}=\sum_j c_{ij}c_{kj} Q_j\bar F_j Q_j
+\]
+satisfy $W_{ik}=W_{ki}$. Moreover
+\begin{equation}\label{passbound}
+ \begin{split}
+ &\norm{\left(S_i\ph_i-A_i-t^{-1}D_i
+                 +\sum_k A_k W_{ik}\ph_i E_i\right)_i}_2\\
+ &\hspace{18mm}\le \frac{16}3\sqrt{\reverseR}
+             +\sqrt{\frac{1024}9\cR+36\eta_Y}.
+ \end{split}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each $Q_j\bar F_jQ_j$ lies between $0$ and $Q_j$, giving
+the contraction and symmetry claims.
+
+First we extract four estimates from the cell forms.
+For fixed $i,j$, write $\Phi_{ab}$ for the value at~\eqref{LR}.
+In cell $00$,
+$\norm{L_0-R_0}^2\le 3\Phi_{00}$ since $M_0\succeq\Id/3$
+for $2/3\le x\le80/103$. In cell $11$ the sum of
+$\norm{L_1}^2,\norm{R_1}^2$ is at most $\Phi_{11}/(s-2)$.
+In cell $01$, formula~\eqref{square} gives
+\begin{equation}\label{mixbound}
+ \norm{L_0-t^{-1}R_1}^2
+   \le \left(\frac{s}{4}+\frac2{2-2x+\xi}\right)\Phi_{01}
+   \le \frac{64}9\Phi_{01}.
+\end{equation}
+Indeed the last two terms of~\eqref{square} dominate
+$(2-2x+\xi)\norm{L_1-R_0}^2/2$.
+Use weighted Cauchy--Schwarz to combine this difference with
+the first square. The numerical bound follows from $s\le6$ and
+$x\le80/103$. The interchanged estimate holds in cell $10$.
+Also $t^{-2}/(s-2)\le 9/4$ in this range.
+
+Apply these bounds first to the transposed records. Write
+$\widehat\Phi_{ab}$ for their cell values. In the original
+matrix order the four errors below, with $c=c_{ij}$, have
+squared norms at most $64\widehat\Phi_{ab}/9$ in the respective
+cells, as seen directly from~\eqref{LR}.
+\begin{equation}\label{four}
+ \begin{array}{c|l}
+ 00&B_j\ph_i E_i-cF_j\qh_j A_i\\
+ 01&-c\bar F_j\qh_j A_i+t^{-1}D'_j\ph_i E_i\\
+ 10&B_j\ph_i\bar E_i-t^{-1}cF_j\qh_jD_i\\
+ 11&-t^{-1}c\bar F_j\qh_jD_i .
+ \end{array}
+\end{equation}
+For example, in cell $01$ the transpose of $L_0$ is
+$\bar F_j\qh_j A_i$ and that of $R_1$ is $c D'_j\ph_i E_i$.
+These four errors lie in mutually orthogonal blocks, determined
+by $F_j$ on the left and $E_i$ on the right. Add them,
+multiply by $c_{ij}$ and sum over $j$. Since $\sum_j\qh_j=\Id$,
+Cauchy--Schwarz on four terms gives
+\begin{equation}\label{firstpass}
+ \norm{\left(S_i\ph_i-A_i-t^{-1}D_i+
+           t^{-1}\sum_j c_{ij}D'_j\ph_i E_i\right)_i}_2
+             \le\frac{16}3\sqrt{\reverseR}.
+\end{equation}
+
+Now use the original orientation, in cells $01$ and $11$.
+The two parts in $E_k$ and $\bar E_k$ of
+$A_k Q_j\bar F_j-t^{-1}c_{kj}P_kD'_j$ are the difference
+from~\eqref{mixbound} and $-t^{-1}R_1$ from cell $11$,
+respectively. Hence
+\[
+ \norm{\left(A_k Q_j\bar F_j-t^{-1}c_{kj}P_kD'_j\right)_{kj}}_2^2
+                \le \tfrac{64}9\cR.
+\]
+Multiply by $c_{kj}$ and sum over $k$. This multiplies
+the squared bound by at most four and replaces $\sum_k P_k$
+by $\Id$. Postmultiply by $Q_j$ and add the orthogonal
+part $t^{-1}D'_j\bar Q_j$. Since
+$D'_j\bar Q_j=-Y_j^{10}\bar Q_j$, we obtain
+\[
+ \norm{\left(t^{-1}D'_j-
+       \sum_k c_{kj}A_k Q_j\bar F_j Q_j\right)_j}_2^2
+       \le \tfrac{256}9\cR+9\eta_Y.
+\]
+Apply the sign matrix, of norm $2$, to this array and
+postmultiply entry $i$ by the contraction $\ph_i E_i$.
+The triangle inequality with~\eqref{firstpass} proves~\eqref{passbound}.
+\end{proof}
+
+\subsection{Cancellation between labels}
+The potentially large error from the first list involves
+the doubly matched blocks of the second. It is
+\[
+             B_X=\sum_i\ip{u_i\bar E_i}{S_i}.
+\]
+We need a lower bound on $B_X$ because its coefficient in
+$\cD-\cR$ is positive.
+
+\begin{lemma}\label{cancel}
+One has
+\begin{equation}\label{Bbound}
+ \begin{split}
+ B_X\ \ge\ &-3\delta_X
+  -\sqrt{\delta_X}\left(\norm{U-U'}+\sqrt{8\eta_X}\right.\\
+   &\hspace{23mm}\left.+\frac{16}3\sqrt{\reverseR}
+             +\sqrt{\frac{1024}9\cR+36\eta_Y}\right).
+ \end{split}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $U_i=A_i I_i$ and $G_0=\sum_i\bar P_i U_i$, viewed as
+matrices from the right private space to the left player.
+Use the same identification for $U,U'$ in this proof.
+Since $u_i\ph_i=u_i$ and $S_i E_i=U'I_i\T/2$,
+\begin{equation}\label{sub}
+ B_X=\sum_i\ip{u_i}{S_i\ph_i}-\tfrac12\ip{G_0}{U'} .
+\end{equation}
+Let $\delta_0=\sum_i\norm{\bar P_i A_i}^2
+=\sum_i\norm{\bar P_i U_i}^2$ and $\delta_1=\delta_X-\delta_0$.
+The summands of $U$ are orthogonal, as are those of
+$U-G_0=\sum_iP_iU_i$. Thus
+\[
+ 2\ip{G_0}U=\norm{G_0}^2+\delta_0,\qquad
+ \norm{G_0}\le2\sqrt{\delta_0}.
+\]
+The last term in~\eqref{sub} is consequently at least
+$-5\delta_0/4-\sqrt{\delta_X}\norm{U-U'}$.
+
+Substitute~\eqref{passbound} in the first term of~\eqref{sub}.
+The direct terms give
+\[
+ \sum_i\ip{u_i}{A_i+t^{-1}D_i}=\delta_0-t^{-1}\delta_1,
+\]
+because $u_i E_i=\bar P_i A_i$ and
+$u_i\bar E_i=-\bar P_i D_i$.
+The term to be subtracted is
+\begin{equation}\label{transferterm}
+ \sum_{i,k}\ip{u_i}{A_k W_{ik}\ph_i E_i}
+       =\sum_{i,k}\tr\big(N_{ik}W_{ik}\ph_i\big),
+\end{equation}
+where $N_{ik}=A_i\T\bar P_i A_k$.
+We first remove the last $\ph_i$ in this trace.
+For $i\ne k$, the ranges of $A_i,A_k$ are orthogonal,
+so $N_{ik}=-A_i\T P_i A_k$. Also
+$\sum_i\norm{A_i\bar{\ph}_i}^2\le\eta_X$ since
+$A_i\bar{\ph}_i=-X_i^{01}\bar{\ph}_i$.
+The sum of the squared norms of the remaining second factors
+is
+\[
+ \sum_i\norm{\bar P_i A_i}^2+
+     \sum_{k}\sum_{i\ne k}\norm{P_i A_k}^2=2\delta_0.
+\]
+Cauchy--Schwarz, with the first factor repeated four times,
+bounds the absolute change by $\sqrt{8\eta_X\delta_0}$.
+
+For the remaining sum, $W_{ik}=W_{ki}=W_{ik}\T$ allows
+replacement of $N_{ik}$ by $(N_{ik}+N_{ki}\T)/2$.
+For distinct labels the two orders give the exact cancellation
+\[
+ N_{ik}+N_{ki}\T=A_i\T\bar P_i\bar P_k A_k
+                         \qquad(i\ne k).
+\]
+Indeed $P_iP_k=0$ and $A_i\T A_k=0$. Each surviving
+product has two factors measured by $\delta_0$. Including
+the diagonal and using $\norm{W_{ik}}_{\op}\le1$ gives
+\[
+ \left|\sum_{i,k}\tr(N_{ik}W_{ik})\right|
+  \le\tfrac12\left[\left(\sum_i\norm{\bar P_i A_i}\right)^2
+                     +\delta_0\right]\le\tfrac52\delta_0.
+\]
+The terms involving only $\delta_0,\delta_1$ now have sum
+at least $-11\delta_0/4-t^{-1}\delta_1\ge-3\delta_X$.
+Cauchy--Schwarz on the error in~\eqref{passbound} proves
+the lemma.
+\end{proof}
+
+\section{Proof of the error bound}
+
+Expand~\eqref{project} by~\eqref{leak}. The difference is
+\[
+             \cD-\cR=-2(\mathcal E_X+\mathcal E_Y-\mathcal E_{XY}),
+\]
+where
+\[
+ \mathcal E_X=\sum_{ij,b,\alpha,\beta}
+ c_{ij}(C_{0b}-C_{1b})_{\alpha\beta}
+          \ip{u_i E_i^\alpha}{Y_j^{\beta b}} .
+\]
+The term $\mathcal E_Y$ is the same expression after exchanging
+lists and players together. The term $\mathcal E_{XY}$ uses
+$\ip{u_i E_i^\alpha}{F_j^\beta v_j}$ with coefficient matrix
+$C_{00}-C_{10}-C_{01}+C_{11}$ and signs $c_{ij}$.
+The full sums are unchanged by the average in the definition of
+$K$.
+
+To see which terms require Lemma~\ref{cancel}, compute
+\[
+ C_{00}-C_{10}=\begin{pmatrix}0&x-\xi\\x-2&0\end{pmatrix},
+ \qquad C_{01}-C_{11}=\begin{pmatrix}x-2&0\\\xi-2&0\end{pmatrix}.
+\]
+Only the coefficient $x-2$ of $B_X$ multiplies a doubly matched
+block in the second list. The other entries involve $Y_j^{10}$ or $Y_j^{01}$.
+The sign matrix has norm $2$, so Cauchy--Schwarz gives
+\begin{align*}
+ |\mathcal E_X-(x-2) B_X|
+ &\le 2\sqrt{(x-\xi)^2+(x-2)^2+(\xi-2)^2}\sqrt{\delta_X\eta_Y}
+    \\&\le \tfrac{26}5\sqrt{\delta_X\eta_Y},\\
+ |\mathcal E_{XY}|
+ &\le 2\sqrt{(2-x)^2+2(x-\xi)^2}\sqrt{\delta_X\delta_Y}
+    \le \tfrac95 \delta.
+\end{align*}
+For example in the first estimate one can use the two lists
+$(u_i E_i,u_i\bar E_i)$ and $(Y_j^{10},Y_j^{01})$ and bound
+the two-by-two coefficient matrix by its Hilbert--Schmidt norm.
+Both numerical bounds follow from $2/3\le x\le80/103$.
+
+Since $0<2-x\le4/3$, applying~\eqref{Bbound} in both orders gives
+\begin{equation}\label{Rbound}
+ \cD\ge\cR-\sqrt\delta\,
+   \big(41\sqrt{\cR}+21\sqrt{\reverseR}+50\sqrt\Delta\big).
+\end{equation}
+To verify the coefficients, use
+$\sqrt{\delta_X}+\sqrt{\delta_Y}\le\sqrt{2\delta}$ and
+$\sqrt{\delta_X\eta_Y}+\sqrt{\delta_Y\eta_X}\le\sqrt{\delta\eta}$,
+also with the $\eta$ subscripts interchanged. The coefficients
+before rounding up can be taken as
+\[
+ \frac83\,\frac{32\sqrt2}3,\qquad
+ \frac83\,\frac{16\sqrt2}3,\qquad
+ \frac83(3+\sqrt2+\sqrt8+6)+\frac{52}5+\frac{18}5 ,
+\]
+respectively, using $\delta\le\eta\le\Delta$.
+
+Now $3\rho\le2$ for $s\le6$. Combining~\eqref{lower},
+Lemma~\ref{gram} and~\eqref{Rbound} yields
+\begin{equation}\label{forward}
+ \cL\ge\cR+\Delta/400-\sqrt\delta\,
+              \big(41\sqrt{\cR}+21\sqrt{\reverseR}+58\sqrt\Delta\big).
+\end{equation}
+Transposition gives the same inequality with $\cR,\reverseR$
+interchanged and $\delta$ replaced by $\reverseDelta$.
+
+If $\cL\ge\Delta/800$ there is nothing to prove. Otherwise
+let $M=\max\{\sqrt{\cR},\sqrt{\reverseR}\}$. Since both errors
+are at most $\Delta$, applying the inequality in the direction
+of the larger cell sum gives
+\[
+          M^2\le62 M\sqrt\Delta+58\Delta,\qquad
+          M\le63\sqrt\Delta .
+\]
+The second assertion follows from $63^2>62\cdot63+58$.
+In~\eqref{forward} complete the square in $\sqrt{\cR}$
+and use the preceding bound for $\sqrt{\reverseR}$. It follows that
+\[
+ \begin{aligned}
+ \cL&\ge\Delta/400-421\delta-1381\sqrt{\delta\Delta}\\
+ &\ge\Delta/800-(421+200\cdot1381^2)\delta
+   \ \ge\ \Delta/800-4\cdot10^8\delta .
+ \end{aligned}
+\]
+This proves~\eqref{noisy}.
+
+\section{Applications and limits}\label{use}
+
+\subsection{Checking the supports without a state}
+The following condition is sufficient for the upper bound on
+the entire measurement instance. Compressions are understood
+on the indicated projection ranges, so empty ranges impose
+no test.
+
+\begin{corollary}
+For each first label $i$, take any
+$\lambda\in\spec(P_i E_i P_i)$ and
+$\mu\in\spec(\ph_i E_i\ph_i)$. Suppose that all these pairs satisfy
+\begin{equation}\label{angle}
+  32\cdot10^{10}\lambda(1-\lambda)
+          \le \lambda(1-\mu)+(1-\lambda)\mu .
+\end{equation}
+For each second label $j$ impose the same test with
+$\lambda\in\spec(Q_j F_j Q_j)$ and
+$\mu\in\spec(\qh_j F_j\qh_j)$.
+Then $\cW(p_0,q_0)\le w$ for $103/20\le s\le6$. The maximum
+subject to these tests is $w$.
+\end{corollary}
+
+\begin{proof}
+Use eigenbases of the two compressions at each label.
+In the squared norm of $u_i$, the contribution from an entry of
+$X_i$ is its squared modulus times $\lambda(1-\lambda)$.
+Indeed $P_iE_i\bar P_i E_i P_i=P_iE_iP_i-(P_iE_iP_i)^2$.
+In $\eta_X$ the coefficient of that same squared modulus is
+$\lambda(1-\mu)+(1-\lambda)\mu$, by expanding the two
+orthogonal mismatch projections. The second list is treated
+after transposition. Summing gives $32\cdot10^{10}\delta\le
+\eta\le\Delta$. Apply Theorem~\ref{robust}. The attaining
+construction of Theorem~\ref{main} has only zero or one for
+$\lambda$ and satisfies~\eqref{angle}.
+\end{proof}
+
+\subsection{Examples}
+For private dimensions one, let
+\[
+ X_0=e_0(e_0+e_1)\T/\sqrt2,\qquad
+ X_1=e_1(e_0-e_1)\T/\sqrt2 .
+\]
+Use the transposed example in the $f$ basis for $Y$.
+Set the other records to zero. Take rank-one projections onto
+the respective left and right ranges for the two active labels,
+and complete on the unused directions with the corresponding
+address basis. The crossed hypotheses hold. Yet
+$X_1 E_0 X_0\T\ne0$. Orthogonal right supports for $X_0,X_1$
+invariant under their own address projections would make this
+product zero. The same obstruction holds on the left for $Y$.
+
+Rotate the first two left directions of $X$ through $10^{-6}$
+radians in their plane, rotating the two projections with them.
+Do the same on the right for $Y$ in the other basis.
+The active labels now have $\mu=1/2$ and
+$0<\lambda(1-\lambda)<10^{-12}$, so~\eqref{angle} holds
+with nonzero error. This gives a measurement example in which
+none of the four measurements satisfies all its own invariances.
+It illustrates the scope of the upper bound. The attaining
+example is the one in Section~\ref{attaining}.
+
+For comparison, a rotation through $\pi/4$ in the preceding
+example gives $\lambda=\mu=1/2$ at the active labels.
+Inequality~\eqref{angle} then fails. More generally,
+$\delta\le\eta$ alone is far too weak to conclude
+nonnegativity from~\eqref{noisy}. A dimension-independent
+argument covering arbitrary positive errors or a strategy
+exceeding the cubic score is still needed.
+
+\subsection{Verification and scope}
+The exact checks in~\cite{Tables} are separate from the
+numerical examples. For the crossed estimate they check 19
+polynomial identities and the inequalities for the constants.
+The numerical tests use four attaining examples and 128
+crossed cases. A further 192 cases in both orientations
+include 48 zero-rotation controls. The other 144 rotate
+the two designated measurements. The free measurements are
+sampled independently. For the angle comparison we evaluated
+the Bell projections, the two computations of the overlap and
+the private projection identity on 21 pairs of records in four
+orientations, including unequal private dimensions.
+
+The first proof allows arbitrary angles for the two free
+measurements. The second replaces exact invariance by a gap
+in the allowed angles on all four measurements. Neither
+property follows from the four-projection formulation.
+For the unrestricted game one needs a comparison that also
+covers intermediate angles, or a better strategy.
+
+\subsection{Checking the data}
+The file \texttt{multipliers.txt} is available in~\cite{Tables}
+and in the source of this paper. To recover it from the source,
+take the 19 comment lines after the data marker and remove the
+initial percent sign and space on each line. The programs
+\texttt{check.py} and \texttt{replay.mjs} accept this file
+as their argument. The first uses the companion
+\texttt{blocks.py}. Neither verification requires optimization
+software. As negative controls one can increase a diagonal
+entry of each multiplier by one, one matrix at a time.
+This preserves positive semidefiniteness. Each change breaks
+the corresponding coefficient calculation.
+
+The Lean formalization accompanying this project checks
+the finite character law, the change of private coordinates
+in Lemma~\ref{privatelemma}, a dual projection estimate
+and scalar steps in the two comparisons. The construction of
+the records, the matrix certificate and the full inference
+from the unrestricted game to these conditional results
+are outside that formalization.
+
+\section*{Acknowledgments}
+Liuning Peng gave the four-projection formulation and the
+original invariant-support comparison. The crossed argument
+uses the two internal indices of the calculation in~\cite{Weights}.
+The author used OpenAI Codex for exploration, derivations,
+implementation, verification and editing. Separate Codex reviews checked the two comparisons.
+
+\clearpage
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{Weights}
+N.~Abdul-Hadi, \emph{A transition between two optimal strategies
+for weighted two-copy cloning}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/e73dd9f715d956410bbb2043d571e12aa7753653/problems/two-copy-cloning/paper/supportweights.pdf}{Revision e73dd9f}.
+
+\bibitem{Sharp}
+N.~Abdul-Hadi, \emph{A tighter upper bound for two-copy quantum
+cloning}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/e5053b3dec2bc1a58fcc911fc7193903976db16e/problems/two-copy-cloning/paper/retained.pdf}{Revision e5053b3}.
+
+\bibitem{Nbh}
+N.~Abdul-Hadi, \emph{A uniform neighborhood for orthogonal records
+in two-copy quantum cloning}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/72147211f4b96def4868bac3321c2557420ee87a/problems/two-copy-cloning/paper/neighborhood.pdf}{Revision 7214721}.
+
+\bibitem{Tables}
+N.~Abdul-Hadi, \emph{Address measurements in two-copy quantum
+cloning, exact coefficients and checks}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/tree/085197576f2c50bd6a720487d976d1712f47c1c8/problems/two-copy-cloning/checks/cosines}{Verification archive, revision 0851975}.
+
+\bibitem{Two}
+N.~Abdul-Hadi, \emph{Two labels and a matrix inequality for
+two-copy quantum cloning}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/39ebf19ddb5436dd55cdca9205c6c52c8a1668d2/problems/two-copy-cloning/paper/twolabels.pdf}{Revision 39ebf19}.
+
+\bibitem{CES}
+L.~Colisson Palais, L.~Escol\`a-Farr\`as and F.~Speelman,
+\emph{A quantum cloning game with applications to quantum position
+verification}, 20th Conference on the Theory of Quantum Computation,
+Communication and Cryptography, LIPIcs \textbf{350} (2025),
+2:1--2:17. \href{https://doi.org/10.4230/LIPIcs.TQC.2025.2}{doi:10.4230/LIPIcs.TQC.2025.2}.
+
+\bibitem{NF}
+E.~C.~Naig and S.~A.~Fenner,
+\emph{Parallel repetition in the two-player quantum cloning game},
+2026. \href{https://arxiv.org/abs/2608.00930v1}{arXiv:2608.00930v1}.
+
+\bibitem{Patel}
+R.~Patel, \emph{Sharp certified bounds for the unrestricted two-copy
+quantum cloning game}, December 2026.
+\href{https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21}{Manuscript and verification archive, revision 36b65a8}.
+
+\bibitem{Peng}
+L.~Peng, \emph{Two-copy quantum cloning: orthogonal records,
+finite column extraction and common readout bounds}, working
+notes in Chinese, 15 December 2026.
+\href{https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1}{Revision 436806d}, especially Notes 07, 09, 14 and 16.
+
+\bibitem{Binary}
+L.~Peng, \emph{Two-copy quantum cloning with a binary readout on
+just one occupied player space}, December 2026.
+\href{https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf}{Note and attribution, revision b6681c4}.
+
+\bibitem{Xiang}
+C.~Xiang, \emph{Tight zero-float rational bounds and emergent Bell
+commutation for the unrestricted two-copy quantum cloning game},
+December 2026.
+\href{https://doi.org/10.5281/zenodo.25004547}{doi:10.5281/zenodo.25004547}.
+\href{https://github.com/xccElephant/two-copy-cloning-game-bounds/tree/3541eb8b5284453a513f0458ed928123c3b41729}{Archive, revision 3541eb8}.
+\end{thebibliography}
+
+% COSINE-DATA
+% 1440000000000 5979093633504 0 0 6190997376384 0 0 6413456398320 0 0 3608729868480 -15296073816 0 1717898024454 5400000000000 -360000000000 2792015246403 -1440000000000 0 6190997382432 0 0 4383684556470 5400000000000 -360000000000 3718703860704 0 0 6413456394000 0 0 3602843417664 0 0 1693913925006 5400000000000 -360000000000 815226843206 3420000000000 -180000000000 3742687954800 0 0 2237853914928 0 0 6231617077824 0 0 6452678041920 0 0 1730338304616 5400000000000 -360000000000 2403098175366 10800000000000 -720000000000 3755128235760 0 0 6495206998032 0 0 3116462937912 0 0 1194366109269 5400000000000 -360000000000 -744466728424 6840000000000 -360000000000 1210087293918 5400000000000 -360000000000 2475593559016 -1440000000000 0 1223399441268 5400000000000 -360000000000 1653118935840 0 0 3116462939568 0 0 3234877225344 0 0 1921432225824 0 0 3219156041184 0 0 1834484537952 0 0 3248189372736 0 0 306469369408 3420000000000 -180000000000 2207280267968 -1440000000000 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+% 360000000000 14383710996 0 0 14600 0 0 14383710972 0 0 2 0 0 1933534 0 0 48088418 0 0 1933560 0 0 0 0 0 1 0 0 48088440 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+% 1 0 0 0
+% 1440000000000 0 0 0 0 0 0 249745714848 0 0 0 0 0 2510344421274 -5400000000000 360000000000 2024865504576 0 0 0 0 0 1871616251826 -5400000000000 360000000000 1460229637386 -5400000000000 360000000000 249745714848 0 0 0 0 0 -564560295552 0 0 -931145248806 -2700000000000 180000000000 485554488480 0 0 2024865504931 0 0 0 0 0 4091295588426 -10800000000000 720000000000 2010854876184 -5400000000000 360000000000 41715722592 0 0 -13935056688 0 0 103485153600 0 0 0 0 0 1605062855949 -5400000000000 360000000000 426162705064 -5400000000000 360000000000 2439593113074 -5400000000000 360000000000 1600263774504 0 0 2018681397408 -5400000000000 360000000000 1290554470784 0 0 0 0 0 414803180160 0 0 1600263774720 0 0 -419727077136 0 0 -1598627227680 0 0 -6108535584 0 0 -277244654848 -2700000000000 180000000000 1290554470656 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+% 360000000000 68140300 0 0 120 0 0 68140332 0 0 -2 0 0 -1188 0 0 48087998 0 0 -1188 0 0 0 0 0 -1 0 0 48087972 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+% 1 0 0 0
+% 1000000000 2274868549 0 0
+% 60000000000 11276300663 0 0
+% 1 0 0 0
+% 60000000000 0 120000000000 0 -60413050686 313969191920 0 79967032212 0 0 -93438963048 485606262058 0 120498549390 0 0 224309680230 0 0 0 -120000000000 0 60413050686 -313969191920 0 93438963048 -485606262058 0 0 120000000000 0 -60413050686 0 0 -78344892234 0 0 -120534374151 0 0 60413050686 0 0 79967032212 0 0 -93438963048 0 0 -120534374154 0 0 -224291340861 0 0 93438963048 0 0 120498549387 0 0 224309680230 0 0
+% 5000000000 0 0 0 0 0 0 49742763 0 0 0 0 0 31926004 0 0 119184773 0 0
+% 240000000000 -2316895714208 6360000000000 -360000000000 60073084212 0 0 -666204936339 2280000000000 -120000000000 215959217388 0 0 694514542296 0 0 959520748988 4080000000000 -240000000000 0 -215959217388 0 0 -694514542296 0 -960000000000 479251012 0 0 960000000000 -479251012 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -127714535160 0 0 -349578933768 0 0 -1255365146604 0 0 0 1255365146604 0 0 0 0 1313920423968 -1800000000000 120000000000 -1773437580 0 0 754104 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2387652624 0 0 -150714522396 0 0 -543803474856 0 0 -1952622430776 0 0 0 1952622430776 0 0 0 0 976336756932 0 0 0 0 0 1535379275064 0 0 -5753850720 0 0 1691568 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1532448192 0 0 0 0 0 5720869104 0 0
+% 240000000000 57427533384 0 0 0 0 0 86884740144 0 0 34279309476 0 0 0 0 0 87524765280 0 0 0 0 0 118124824848 0 0 0 0 0 162590612160 0 0 163250316 0 0 0 0 0 190696679520 0 0 0 0 0 -992344400058 4080000000000 -240000000000 0 0 0 429483023304 0 0 0 0 0 614888823576 0 0 0 0 0 2774738858136 0 0 9875989356 0 0 -35956716600 0 0 8479974048 0 0 -56288787480 0 0 7322280960 0 0 -340113314736 0 0 -2336803288320 6360000000000 -360000000000 -35956716600 0 0 50677066188 0 0 -52765802040 0 0 63917595756 0 0 -89001785088 0 0 137533707024 0 0 0 0 0 86884740144 0 0 8479974072 0 0 -52765802040 0 0 -52717197624 0 0 -74354278824 0 0 -164362996300 0 0 -313999859264 0 0 34279309464 0 0 0 0 0 -772125656717 2280000000000 -120000000000 -56288787456 0 0 63917595720 0 0 -74354278824 0 0 80612823264 0 0 -115955461964 0 0 166646865740 0 0 0 0 0 118124824848 0 0 0 0 0 162590612136 0 0 7322280984 0 0 -89001785088 0 0 -164362996344 0 0 -115955461968 0 0 -480000000000 0 0 -315828356100 0 0 163250304 0 0 0 0 0 190696679514 0 0 0 0 0 542235999600 0 0 -340113314712 0 0 137533707024 0 0 -313999859256 0 0 166646865720 0 0 -315828356064 0 0 204655408236 0 0 0 0 0 429483023304 0 0 0 0 0 614888823552 0 0 0 0 0 2774738858112 0 0
+% 10000000000 7240395012 0 0 9843735404 0 0 13549217679 0 0 35790251942 0 0 51240735297 0 0 231228238177 0 0
+% 240000000000 -138377802792 660000000000 -59880187247 129260775648 -383715807 0 3270389439 450000000000 -30000000000 110665534632 0 0 130144358904 0 0 257515084431 0 0 99833997744 0 0 113640197088 0 0 72262526592 0 0 114610205032 0 0 6352590048 0 0 6678482712 0 0 -100797027192 0 0 51691718352 0 0 177379891008 0 0 6357226440 0 0 6682047432 0 0 -100861485240 0 0 51719626368 0 0 133241962656 0 0 177562539936 0 0 6355949688 0 0 6680827272 0 0 -100854804360 0 0 51716218872 0 0 133231547952 0 0 133324113912 0 0 177545684400 0 0 107117354412 0 0 135671468592 0 0 104151983232 0 0 104830703580 0 0 14340588360 0 0 14337394896 0 0 14337356904 0 0 119028551072 0 0 99088210224 0 0 117304317960 0 0 204637391688 0 0 49158255696 0 0 -138465046656 0 0 -138548475096 0 0 -138541141920 0 0 89515350192 0 0 234612455816 0 0 12625680024 0 0 17114922240 0 0 -86913813672 0 0 53106978816 0 0 138751608276 0 0 138778069224 0 0 138769590072 0 0 20866597416 0 0 -124077837720 0 0 131520013488 0 0 -5397192 0 0 -2527320 0 0 61318872 0 0 -28697736 0 0 114631845 0 0 -94570800 0 0 -94240008 0 0 10182384 0 0 89531184 0 0 1327226202 0 0 5570142024 0 0 12628112592 0 0 17116215816 0 0 -86939557176 0 0 53119250856 0 0 138731935848 0 0 138883082904 0 0 138809016984 0 0 20862683256 0 0 -124115305752 0 0 131162853984 0 0 -93037488 0 0 131597872296 0 0 4083600 0 0 2513712 0 0 -39010368 0 0 19131192 0 0 61032120 0 0 291644808 0 0 59421408 0 0 -5075280 0 0 -56498760 0 0 59771592 0 0 1030728 0 0 1477864704 0 0 5561669544 0 0 12627401928 0 0 17115574392 0 0 -86935272312 0 0 53116797096 0 0 138725296440 0 0 138810855192 0 0 138866946912 0 0 20862675096 0 0 -124109285784 0 0 131156297496 0 0 -92882592 0 0 131195221896 0 0 58823400 0 0 131584765680 0 0 1313592 0 0 13608 0 0 -22308504 0 0 9566544 0 0 35152440 0 0 33204840 0 0 262127184 0 0 -5107104 0 0 -33032424 0 0 34214088 0 0 1634328 0 0 33111000 0 0 -2665056 0 0 1452487704 0 0 5562978720 0 0 941867941896 -2864593628542 240000000000 -159002175624 0 0 -130609300992 0 0 560701201392 -1800000000000 120000000000 -22395308760 0 0 -22410839232 0 0 -22408668048 0 0 -124674142848 0 0 -98908816200 0 0 -30605586216 0 0 753744432 0 0 -30615899784 0 0 713544648 0 0 -30613996560 0 0 720963696 0 0 159369021192 0 0 638184445344 -2162423601570 360000000000 -174599167920 0 0 -112202924352 0 0 -135253721952 0 0 -55483078320 0 0 -11786359848 0 0 -11779419312 0 0 -144024200304 0 0 -113315390328 0 0 -32840210616 0 0 3916162080 0 0 -34837566696 0 0 -3893849304 0 0 -34836415944 0 0 -3889366464 0 0 163929159144 0 0 232480301448 0 0 -140666339136 0 0 -174595637736 0 0 -112282804776 0 0 -135212813784 0 0 -11623677456 0 0 -55349326992 0 0 -11650767120 0 0 -144042903600 0 0 -113442495648 0 0 -34700997240 0 0 -3883836144 0 0 -32717355312 0 0 3872725920 0 0 -34703500992 0 0 -3893582832 0 0 163887061440 0 0 177462477816 0 0 232432810272 0 0 -140669093064 0 0 -174598068000 0 0 -112265241360 0 0 -135223319088 0 0 -11650904832 0 0 -11684943960 0 0 -55379341176 0 0 -144042938328 0 0 -113415700512 0 0 -34729686528 0 0 -3883294080 0 0 -34733342712 0 0 -3897530040 0 0 -32743845936 0 0 3881841432 0 0 163895688240 0 0 177462081600 0 0 177475908648 0 0 232447637448 0 0 425960200716 -1452742728852 120000000000 -133473745056 0 0 -126514076880 0 0 -103303446840 0 0 951598608 0 0 932939328 0 0 936444816 0 0 233169953040 -900000000000 60000000000 -116957510088 0 0 -5952709032 0 0 -1617993510 0 0 -5960745720 0 0 -1649314416 0 0 -5959414248 0 0 -1644125328 0 0 135234122184 0 0 150366685728 0 0 150340633680 0 0 150344665320 0 0 137614110336 0 0 1513123049700 -4358228186556 360000000000 -134720273688 0 0 -114176280408 0 0 -103941585192 0 0 -6821066424 0 0 -6825510648 0 0 -6824308344 0 0 -112479479784 0 0 -102397400736 0 0 -13372061904 0 0 91116372 0 0 -13418656944 0 0 -90541824 0 0 -13418038824 0 0 -88132584 0 0 129455488152 0 0 146557597656 0 0 146299492680 0 0 146301799608 0 0 118427700624 0 0 115145077176 0 0 -110757099000 0 0 -134720114352 0 0 -114179457624 0 0 -103940070456 0 0 -6816806472 0 0 -6819234264 0 0 -6819441984 0 0 -112479963888 0 0 -102402026304 0 0 -13412301576 0 0 -84637320 0 0 -13368806400 0 0 84940176 0 0 -13413233544 0 0 -88268832 0 0 129454214256 0 0 146303747496 0 0 146551650192 0 0 146301352416 0 0 118426708968 0 0 115107244896 0 0 115144694952 0 0 -110757186744 0 0 -134720193576 0 0 -114178928400 0 0 -103940373624 0 0 -6817626528 0 0 -6821464560 0 0 -6818978568 0 0 -112479964896 0 0 -102401282424 0 0 -13413111696 0 0 -84618216 0 0 -13414661784 0 0 -90658944 0 0 -13368997440 0 0 87372312 0 0 129454449456 0 0 146303888832 0 0 146299187040 0 0 146554229568 0 0 118426873224 0 0 115107321240 0 0 115107130152 0 0 115144847736 0 0
+% 240000000000 -138377802792 660000000000 -60000000000 129260775648 -511621076 0 171965659296 0 0 110665534632 2549345636 0 133327227372 0 0 193098097056 0 0 99833997744 0 0 113640197088 0 0 72262526592 0 0 134850787368 0 0 6355255392 0 0 6680452464 0 0 -100837772280 0 0 51709187856 0 0 197736620784 0 0 6355255392 0 0 6680452488 0 0 -100837772256 0 0 51709187880 0 0 133265874840 0 0 197736620784 0 0 6355255392 0 0 6680452464 0 0 -100837772256 0 0 51709187856 0 0 133265874840 0 0 133265874840 0 0 197736620784 0 0 107117354412 0 0 135671468592 0 0 104151983232 0 0 121717690368 0 0 14338446720 0 0 14338446720 0 0 14338446720 0 0 134753388816 0 0 99088210224 0 0 117304317960 0 0 204637391688 0 0 48935454417 0 0 -138518221224 0 0 -138518221224 0 0 -138518221224 0 0 88096157322 0 0 229047525720 0 0 12627064848 0 0 17115570816 0 0 -86929547712 0 0 53114342256 0 0 155720866152 0 0 138770793960 0 0 138770793960 0 0 20863985256 0 0 -124100809752 0 0 147292388232 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12627064848 0 0 17115570816 0 0 -86929547736 0 0 53114342256 0 0 138770793960 0 0 155720866152 0 0 138770793960 0 0 20863985256 0 0 -124100809752 0 0 131171457792 0 0 0 0 0 147292388232 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12627064848 0 0 17115570816 0 0 -86929547712 0 0 53114342256 0 0 138770793960 0 0 138770793960 0 0 155720866152 0 0 20863985256 0 0 -124100809752 0 0 131171457792 0 0 0 0 0 131171457792 0 0 0 0 0 147292388232 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 138377802792 -660000000000 60000000000 -129260775648 511621076 0 -110665534632 -2549345636 0 -99833997744 0 0 -6355255392 0 0 -6355255392 0 0 -6355255392 0 0 -107117354412 0 0 -99088210224 0 0 -12627064848 0 0 0 0 0 -12627064848 0 0 0 0 0 -12627064848 0 0 0 0 0 -138377802792 660000000000 -60000000000 -88627375368 0 0 -90806114544 0 0 -123385920408 0 0 -77335787232 0 0 35248734264 0 0 35248734264 0 0 35248734288 0 0 -79495071336 0 0 -124560250800 0 0 30698882616 0 0 0 0 0 30698882616 0 0 0 0 0 30698882616 0 0 0 0 0 88627375368 0 0 102401827176 0 0
+% 240000000000 0 0 359438259 0 383715807 0 169423275665 -450000000000 30000000000 0 -7648036908 0 -9598297752 0 0 193560447384 0 0 0 0 0 1717032 0 0 193503384 0 0 270297720 0 0 0 0 0 -1851576 0 0 -472549032 0 0 -187376856 0 0 673863528 0 0 12 0 0 -1851336 0 0 -472503912 0 0 -187372344 0 0 458532840 0 0 673830264 0 0 -12 0 0 -1851528 0 0 -472505832 0 0 -187372848 0 0 458533560 0 0 458524224 0 0 673858344 0 0 0 0 0 -4752 0 0 -121560 0 0 -163826892 0 0 389632776 0 0 389632464 0 0 389633088 0 0 469800672 0 0 0 0 0 -11544 0 0 59304 0 0 -1022943435 0 0 2432997144 0 0 2432995248 0 0 2432999040 0 0 2733700314 0 0 17104376376 0 0 0 0 0 -1080 0 0 339480 0 0 -138358632 0 0 499890780 0 0 329101560 0 0 329101896 0 0 369874776 0 0 2309928024 0 0 1432482432 0 0 0 0 0 0 0 0 0 0 0 0 0 0 668403837 0 0 264 0 0 -264 0 0 0 0 0 0 0 0 4257578610 0 0 16694790288 0 0 168 0 0 1848 0 0 350424 0 0 -138350088 0 0 329084832 0 0 499868760 0 0 329084928 0 0 369861456 0 0 2309845008 0 0 312531360 0 0 5616 0 0 1433673744 0 0 648 0 0 11424 0 0 42912 0 0 33456 0 0 -66048 0 0 668318682 0 0 -66600 0 0 -52104 0 0 -324960 0 0 -38256 0 0 21960 0 0 4262285412 0 0 16713385008 0 0 -168 0 0 -4008 0 0 328536 0 0 -138367176 0 0 329118576 0 0 329118480 0 0 499912800 0 0 369888096 0 0 2310011040 0 0 312550896 0 0 -5616 0 0 312541128 0 0 -43848 0 0 1431291120 0 0 -648 0 0 -11424 0 0 -42912 0 0 -33456 0 0 66048 0 0 66600 0 0 668488992 0 0 52104 0 0 324960 0 0 38256 0 0 -21960 0 0 43848 0 0 0 0 0 4252871808 0 0 16676195568 0 0 0 -718876518 0 -903462624 0 0 18006847128 0 0 29304288 0 0 -57270384 0 0 -57270768 0 0 -57270000 0 0 -78431280 0 0 -489814560 0 0 13096464 0 0 310628352 0 0 13186488 0 0 310980744 0 0 13006416 0 0 310275960 0 0 1756069152 0 0 0 -718876518 0 -767431614 0 0 15296073816 0 0 0 0 0 0 0 0 -24 -102 6 24 102 -6 0 0 0 0 0 0 0 0 0 0 0 0 -336 -1428 84 -1296 -5508 324 336 1428 -84 1296 5508 -324 1437753036 0 0 1437753036 0 0 0 -718876518 0 -767431614 0 0 15296073816 0 0 0 0 0 0 0 0 -24 -102 6 24 102 -6 0 0 0 0 0 0 0 0 0 0 0 0 -336 -1428 84 -1296 -5508 324 336 1428 -84 1296 5508 -324 1437753036 0 0 1437753036 0 0 1437753036 0 0 0 -718876518 0 -767431614 0 0 15296073816 0 0 0 0 0 0 0 0 -24 -102 6 24 102 -6 0 0 0 0 0 0 0 0 0 0 0 0 -336 -1428 84 -1296 -5508 324 336 1428 -84 1296 5508 -324 1437753036 0 0 1437753036 0 0 1437753036 0 0 1437753036 0 0
+% 240000000000 0 0 0 0 0 0 675509085236 -1800000000000 120000000000 0 0 0 -49692348 0 0 309485259 0 0 0 0 0 1717032 0 0 193503384 0 0 60992044728 0 0 0 0 0 -1851576 0 0 -472549032 0 0 -187376856 0 0 61395610536 0 0 0 0 0 -1851432 0 0 -472504872 0 0 -187372584 0 0 458533200 0 0 61395591312 0 0 0 0 0 -1851432 0 0 -472504872 0 0 -187372608 0 0 458533200 0 0 458524224 0 0 61395591312 0 0 0 0 0 -4752 0 0 -121560 0 0 50497133472 0 0 389632776 0 0 389632776 0 0 389632776 0 0 47644313904 0 0 0 0 0 -11544 0 0 59304 0 0 -1691347272 0 0 2432997144 0 0 2432997144 0 0 2432997144 0 0 -1523878296 0 0 409586088 0 0 0 0 0 -1080 0 0 339480 0 0 -138358632 0 0 51160851144 0 0 329101728 0 0 329101728 0 0 369874776 0 0 2309928024 0 0 48606995664 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1080 0 0 339480 0 0 -138358632 0 0 329101704 0 0 51160851144 0 0 329101704 0 0 369874776 0 0 2309928024 0 0 312541128 0 0 0 0 0 48606995664 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1080 0 0 339480 0 0 -138358632 0 0 329101704 0 0 329101704 0 0 51160851144 0 0 369874776 0 0 2309928024 0 0 312541128 0 0 0 0 0 312541128 0 0 0 0 0 48606995664 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 60638400 0 0 -557371752 0 0 -105376841832 0 0 -3991141992 0 0 -3991228872 0 0 -3991228872 0 0 -98335190568 0 0 2512163664 0 0 -5249585976 0 0 0 0 0 -5249586000 0 0 0 0 0 -5249586000 0 0 0 0 0 205943430840 0 0
+% 240000000000 -719760000000 -1320000000000 119520748988 -2381387941896 0 0 -2381387941896 0 0 -7913698026288 0 0 -2291440401432 0 0 -6903217527912 0 0 -1385206193280 0 0 -1121075889792 0 0 -2312384097672 0 0 -6781546886280 0 0 -2540370384096 0 0 -1516789755576 0 0 -5998546768728 0 0 0 0 0 0 0 0 -1385206193280 0 0 -1121075889792 0 0 -5274551169336 0 0 -2540370384096 0 0 -1516789755576 0 0 -9097770948816 0 0 -1356894487352 0 0 -667144128048 0 0 -667144128048 0 0 -22738971396 0 0 -3926876051088 0 0 -1437753036 0 0 -2875506072 0 0 120000000000 -120000000000 0 -240000000000 240000000000 0 120000000000 -120000000000 0 -120000000000 120000000000 0 -120000000000 120000000000 0 0 -960000000000 479251012 0 -2510730293208 0 0 -3905244861552 0 -1314517337124 1800000000000 -120000000000 -1953439737960 0 0 -1536809492340 0 0 2235933384864 -6360000000000 360000000000 -255242062728 0 0 -430136024544 0 0 603305585363 -2280000000000 120000000000 -1377675541632 0 0 -937261028604 -4080000000000 240000000000 0 960000000000 0 0 2511753535360 0 0 431918434776 0 0 1389029084592 0 626759137872 0 0 258975945480 0 0 699156359328 0 0 22720755312 0 0 146628078840 0 0 241625864016 0 0 -1439520000000 -3600000000000 240000000000 0 3884850096464 0 1920000000000 -958502024 0 1928549986440 0 0 2510730293208 0 0 1137036447264 0 0 1710685807272 0 0 -2400000000000 -3600000000000 240000000000 0 431918434776 0 0 1389029084592 0 255429070320 0 0 699157867536 0 0 104322908976 0 0 191235253632 0 0 508285905792 0 0 -2400000000000 -3600000000000 240000000000 1920000000000 -958502024 0 2510730293208 0 0 1331164135008 0 0 1913451422328 0 0 -1920000000000 0 0 312936746232 0 0 1087603566576 0 0 1794330726888 0 0 3905244861552 0 0 1814002607856 0 0 -960000000000 0 0 301429044792 0 0 1087606949712 0 0 1121273833152 0 0 -1920000000000 -4080000000000 240000000000 3905244861552 0 0 3183313424328 0 0 -1920000000000 0 0 177143311920 0 0 326718016464 0 0 -19751978712 0 0 -33919896240 0 0 105434395248 0 0 -960000000000 0 0 -29289123888 0 0 657451985288 0 0 -1920000000000 0 0 960000000000 0 0 -960000000000 0 0 0 0 479251012 0 1023242152 0 0 -20394765088 0 -674781079428 1800000000000 -120000000000 -25462947744 0 0 257667949500 0 0 -80962329344 0 0 -135095894304 0 0 1782410232 0 0 -62899350976 0 0 11353542960 0 0 22259720384 0 0
+% END-COSINE-DATA
+\end{document}

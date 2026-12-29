@@ -1,0 +1,168 @@
+\section{What the programs certify}\label{sec:practice}
+
+\subsection{The arithmetic model}
+
+For the ordinary input, give the real part of each site and
+either its imaginary part or its squared height as rational
+numbers. The multiplicities, $k$ and $q$ are binary integers.
+An exact comparison can involve algebraic maxima, even for
+rational real sites. Theorem~\ref{thm:bit-sign} in the appendix
+gives a deterministic polynomial bit bound by separating
+nonzero linear forms in a fixed number of logarithms.
+For the specific four-row exchanges the column sums reduce
+the number of logarithms from twelve to seven.
+Together with the search, this proves the bit assertion of
+Theorem~\ref{thm:result}. The bound on precision has a very
+large constant. It is a termination argument for an exact
+decision procedure.
+
+The programs take another approach. The command line supports
+the common radius and unconstrained counts. The column-specific
+intervals and general polygon are mathematical extensions. The producer and reader
+agree on the requested tolerance, the input and the arithmetic
+for the continuous norms. The producer can stop at an inconclusive
+comparison as in Section~\ref{sec:conservative}. The reader
+does not import the search. It checks the counts and determinant,
+recomputes multiplicities, encloses the required norms and checks
+the local tests. Thus an error in a jump need not compromise
+verification. A common arithmetic error could affect both programs.
+We therefore include a separate small-degree check below.
+
+The output records at most three integer points. All other numbers
+in the report can be recomputed from them and the input. With
+$t_0$ requested bits, the checker gives
+\[
+            l\le\min\log K\le \log K_{\rm chosen}\le h,\qquad
+                          h-l\le 2^{-t_0}.
+\]
+An exact decision certifies equality of the middle two quantities.
+It need not identify their real value by a finite decimal.
+The proof of the enclosure in Section~\ref{sec:bit-interval}
+completes Theorem~\ref{thm:result}.
+
+\subsection{Checking small instances independently}
+
+A second program expands the full squared polynomial and all
+attainable row polynomials with rational coefficients.
+It bounds a continuous maximum on each subinterval between
+the larger endpoint value and the largest Bernstein coefficient.
+Exact midpoint subdivision refines these bounds. It enumerates
+all unordered tables, compares the products using rational
+intervals and cancels exact ties when possible. An independent
+integer convolution checks the number of ordered tables.
+A separate logarithm expansion tests containment of the norm
+and cost intervals. None of this calculation uses the stationary
+equations of the production arithmetic.
+
+For a fixed seed the study uses 512 inputs with
+$2\le k\le5$, $1\le q\le5$ and $n=kq$. Of these,
+487 have three sites and 25 have two. We specified a radius on
+341 inputs. The reference enumerated 5,353 unordered tables
+representing 223,927 ordered tables. Eight extra runs start
+from saved records, giving 520 reports in all.
+The reader established 305 unit costs, 7 cases on forced faces
+and 208 optima by the remaining triangle tests. The independent
+comparison verified all 520 choices, all 1,254 reported row
+enclosures and the full and normalized enclosures. Fifteen
+ties in ten reports needed cancellation. At most six distinct
+row norms were checked per report in addition to the full norm.
+The generator, seed and exact rules are in the source archive.
+These results describe that finite test set. The near tie
+in Section~\ref{sec:bit-interval} shows why an interval
+report must be distinguished from a proved choice.
+
+\clearpage
+\subsection{Large multiplicities}
+
+The solver and reader store each root once, with its count.
+Table~\ref{tab:cost} compares search and verification for
+two families. The first, for even $k=q$, uses
+\begin{equation}\label{eq:reloc}
+ \begin{array}{c|ccc}
+       \text{Root} &0&1/q&-1\\
+       \text{Copies}&q^2/2&q(q-1)/2&q/2 .
+ \end{array}
+\end{equation}
+The second family uses $k=2$. We give the real part and
+the squared imaginary part at each site. The triples of data
+$(\Re z,(\Im z)^2,m)$ are
+\[
+   (1/4,1/7,q),\qquad (-1/5,1/2,q-1),\qquad (-1,0,1).
+\]
+
+\begin{table}[!htbp]
+\caption{The 48-bit runs. The first three rows use
+\eqref{eq:reloc}. The last three use the complex family.
+Tests count sign requests. The two row counts omit the full norm. The reader starts
+from the certificate without access to the producer's cache.
+Bytes count the entire compact JSON proof, including the input.}
+\label{tab:cost}
+\centering\small
+\begin{tabular}{@{}lccrrrl@{}}
+\toprule
+Input & $q$ & Tests & Search rows & Reader rows & Bytes & $\log K$\\
+\midrule
+Radius $1$ & $10^{128}$ & 2&4&4&1920&$\sim q/2$\\
+Radius $q/4$ & $10^{128}$ & 5&10&4&2047&$\sim q/4$\\
+No radius & $10^{128}$ & 5&10&2&1529&$0$\\
+\midrule
+Complex & $10^3$  &22&57&5&168&$0.688060\ldots$\\
+Complex & $10^{12}$ &82&297&5&249&$0.687757\ldots$\\
+Complex & $10^{32}$ &216&833&5&429&$0.687757\ldots$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the first family a short calculation gives an independent
+check at every integer $q\ge2$. In fact take any even $k$ and
+replace the three counts by $kq/2,k(q-1)/2,k/2$.
+For radius $D\ge1/2$ put $l=\max(0,\lceil q/2-D\rceil)$.
+An absent radius means $l=0$. Then
+\begin{equation}\label{eq:forced}
+       \min\log K=\frac{kl}{2}\log\frac{q+1}{q-1}.
+\end{equation}
+To prove this set $a=1/q$. A row with one copy of $-1$ and
+$y$ copies of $a$ has its largest modulus at $1$. The
+nonnegative half is immediate. At $-t$, $0\le t\le1$, divide
+by the value at $1$ and bound the ratio by
+\[
+  \frac{1-t}{2}\left(\frac{t+a}{1-a}\right)^{q-1}
+  \le \frac{(1+a)^q}{2q}<1.
+\]
+The fraction is largest at $t=(q-1-a)/q$. A pure power
+of the variable also peaks at $1$. Combining those two types, with $y=q-1$
+in the first, shows that the full polynomial peaks at $1$.
+Every row without $-1$ has its maximum at $-1$ and incurs
+a factor $((1+a)/(1-a))^y$ relative to its value at $1$.
+At least $k/2$ rows have no $-1$, and each such row has
+$y\ge l$ by the bound on its zero count. Equality is attained
+using $k/2$ copies of each of
+\[
+                  (q-l,l,0),\qquad(l,q-1-l,1).
+\]
+Their absolute deviations in the three columns are
+$q/2-l$, $|(q-1)/2-l|$ and $1/2$. All are at most $D$,
+since $0\le l\le q/2$ and $q/2-l\le D$.
+This proves \eqref{eq:forced}. In particular, forcing each
+count to remain near its mean can be exponentially worse
+than the optimum. The sizes in Table~\ref{tab:cost} test
+compressed classical certificates. They do not model
+executable circuits at those widths.
+
+\subsection{Formal coverage}
+
+The files \texttt{Triangle.lean} and \texttt{TriangleWalk.lean}
+contain 251 theorem declarations checked with Lean~4.19.0 and
+the corresponding mathlib release. They include an independent
+existence proof by descent on denominators of rational mixtures,
+the three-reflection criterion and its polynomial specialization,
+the $kq^2\eta$ error bound, forced faces and the final dyadic
+interval calculation under its stated hypotheses. The code also
+proves several ingredients of the search, including slope order,
+uniqueness of an improving edge, and two-step growth.
+The analytic specialization is for three physical sites at full
+capacity. The padding argument, the sharper linear error estimate,
+the entire search and its comparison count, continuous peak
+arithmetic, Python implementation and lower-bound family are
+outside this formal coverage. The archive lists theorem names,
+replay commands and the dependency audit.

@@ -1,0 +1,231 @@
+\section{The price of using no comparisons}\label{sec:risk}
+
+We prove Theorem~\ref{thm:zero}. We may assume $q$ exceeds a
+large absolute constant. Indeed the average bound
+\eqref{eq:average} over the full interval shows that every
+table has $\log K=O(kq)$, which is $O(k)$ on any fixed
+bounded range of $q$.
+
+\subsection{Two placements that force a choice}
+We derive lower bounds before deciding how to round.
+All sites constructed here are distinct and real in $(-1,1)$.
+Parameterize a site by $z=-\tanh(d/2)$, so its log distance
+difference between $+1$ and $-1$ is $d$. For an allocation
+$T$ write
+\[
+      C_z(T)=\sum_{u\in T}\log\norm{P_u}-\log|P(-1)|.
+\]
+This is nonnegative, and its excess over the minimum is
+exactly $\Gap(T)$. A row with minority counts $x,y$
+contributes at least the positive part of
+\begin{equation}\label{eq:endgain}
+        qd_0+x(d_1-d_0)+y(d_2-d_0).
+\end{equation}
+We shall attain this bound on particular comparison tables
+by controlling the full interval.
+
+\paragraph{A fixed number of minority copies per row.}
+Take $r=\fl{k/2}$ copies of each minority in total, with the
+remaining column filling all rows to $q$. Let $C=L-10$.
+Use the two placements
+\[
+   (d_0,d_1,d_2)=(0,C,-C),\qquad
+   (-C/q,\ C-C/q,\ C-1-C/q).
+\]
+On the first, pair the two minority copies in each of $r$
+rows. On the second, put each of the $2r$ minority copies
+in a separate row. In both cases the differences
+\eqref{eq:endgain} are nonpositive and the entire row norm
+is attained at $-1$. To check this last assertion, the filler
+has $|z_0|\le1/8$. At distance $w\le1$ from either endpoint
+its distance ratio relative to that endpoint is at most
+$1-w/2$ by convex interpolation to the center.
+The minority sites have distance at least $100/q$ to either
+endpoint because $2/(1+\ee^{|d_i|})\ge\ee^{-|d_i|}$.
+Each of the at most two minority ratios is at most
+$1+qw/100$. The product of all ratios is at most one.
+Thus the minimum of $C_z$ is zero on each placement.
+
+For any fixed table, the two regrets are bounded below,
+respectively, by
+\[
+   C\sum_{\rm rows}(x-y)_+
+   \qquad\text{and}\qquad
+   C\sum_{\rm rows}(x+y-1)_+-r .
+\]
+The first integer sum is $r-\sum\min(x,y)$, while the second
+is at least $\sum\min(x,y)$. Therefore one placement forces
+regret at least $CZ-r$. For a distribution on tables and
+$k=2$, the two expected penalties have sum at least $C-1$,
+so one expected regret is at least $L/2-O(1)$.
+
+\paragraph{Minority means of order $\log q$.}
+Choose any normalized residues $a,b$ from
+Section~\ref{sec:overlap}. Use means
+\[
+       \mu_1=\ceil{4L}+a/k,\qquad
+       \mu_2=\ceil{4L}+b/k,\qquad
+       \mu_0=q-\mu_1-\mu_2.
+\]
+Set $P_0=L-J-10$, $Q_0=P_0-1>0$. For signs
+$\tau\in\{1,-1\}$ choose
+\[
+       d_0=-(P_0\mu_1+\tau Q_0\mu_2)/q,\qquad
+       d_1=d_0+P_0,\qquad d_2=d_0+\tau Q_0.
+\]
+For this placement there is a table with $C_z\le k$.
+Choose $N=x+\tau y$ in each row at the two neighboring integers
+of $\mu_1+\tau\mu_2$, preserving its total.
+The real choices
+\[
+       x^*=\mu_1-\frac{Q_0(N-\mu_1-\tau\mu_2)}{P_0-Q_0}
+\]
+have sum $k\mu_1$ and make the difference \eqref{eq:endgain}
+zero when $y=\tau(N-x^*)$. Round $x^*$ to neighboring integers
+$x$ preserving that sum, and take $y=\tau(N-x)$.
+The imbalance per row is at most one. Both counts are in
+$[0,7L]$ since the original adjustment is at most $Q_0$.
+Also $|d_0|=O(L^2/q)$, so the filler estimate above applies.
+Now both minority endpoint distances are at least
+$\ee^9 L/(2q)>100 L/q$. The log of the product of ratios at
+depth $w$ on either half-interval is at most
+$-(q-14L)w/2+14qw/100\le0$. This proves $C_z\le k$.
+
+For an arbitrary table let $u,v$ be its two vectors of
+minority count deviations. Put $w_\pm=P_0u\pm Q_0v$ and
+$C_\pm=\norm{w_\pm}_1/2$. Since these vectors sum to zero
+in each sign, testing the endpoints gives $C_z(T)\ge C_\pm$
+on the corresponding placement. With
+$\lambda=(P_0+Q_0)/(2P_0)$ the exact identities
+\[
+              Q_0(u\pm v)=\lambda w_\pm-(1-\lambda)w_\mp
+\]
+therefore give two inequalities
+\begin{equation}\label{eq:two}
+       Q_0 S_\pm\le\lambda C_\pm+(1-\lambda)C_\mp .
+\end{equation}
+The $S_\pm$ on the left may be replaced by the smaller prices
+obtained by Lemma~\ref{lem:parity}.
+
+For deterministic outputs take the extremizing residues in
+Proposition~\ref{prop:E}. By \eqref{eq:two} one of two fixed
+placements forces regret at least $Q_0 E-k$.
+For expected regret first take expectations in each inequality,
+then take the larger of the two. With $a=\ceil{k/2}$,
+$b=b_*$, Proposition~\ref{prop:bar} gives
+$\max\{\EE C_+,\EE C_-\}\ge Q_0\Ebar$.
+Thus there is one fixed placement with expected regret at
+least $Q_0\Ebar-k$, independently of the random draw.
+Using only a pointwise maximum before averaging would not
+justify this conclusion.
+
+Finally, if a random table succeeds with probability \emph{strictly}
+greater than $1/2$ on each of two placements with the same
+inventory, some table succeeds on both. Apply this to the two
+pairs of placements separately. The resulting lower bounds are
+$\max\{E(L-J),ZL\}-O(k)$ for $p>1/2$, and
+$\Ebar(L-J)-O(k)$ in expectation, improved to $\Ebar L-O(1)$
+in expectation at $k=2$.
+
+\subsection{Recovering the logarithmic saving}
+To see why a $\log L$ term appears, consider either sign in
+Proposition~\ref{prop:both}. Let $M_*$ be an upper target for
+its price, with $M_*\le k$ and $M_*-h\ge c_* k$ for a fixed
+$c_*>0$. Put
+\[
+                   W=\big(\log(L/m)\big)_+ .
+\]
+If, for some fixed $c'>0$,
+\begin{equation}\label{eq:savehyp}
+       S_\tau\le M_*+ M_* W/U,\qquad H_\tau\le M_*-c'k,
+\end{equation}
+then
+\begin{equation}\label{eq:save}
+              \Gap\le M_*(L-J)+O(k).
+\end{equation}
+This statement includes the expected version, with prices,
+transfer counts and regret all replaced by their expectations.
+
+Indeed in the case $\sigma\le C_0 M$ the upper bound $hU+O(k)$
+suffices by the fixed gap $M_*-h$. Otherwise
+\eqref{eq:transfer} gives~\eqref{eq:save} if $mV\le c_2 L$
+for a sufficiently small fixed $c_2\in(0,1)$.
+The saving is then a fixed multiple of $kL$, enough to absorb
+$M_* J$ up to $O(k)$. When $mV>c_2 L$ we have
+$W\le\log(V/c_2)$. Since $U\le L-J+W$, \eqref{eq:raw} gives
+\[
+ \Gap\le
+    M_*(L-J)+2M_*\log(V/c_2)-(M_*-h)(V-1)+O(k).
+\]
+The extra terms are bounded above by $O(k)$ uniformly in
+$V\ge1$, proving \eqref{eq:save}. In particular the constants
+stay bounded as $k$ varies.
+
+\paragraph{Deterministic upper bound.}
+Choose the overlap \eqref{eq:direct}. For $k\notin\{2,3,6\}$
+apply \eqref{eq:save} with $M_*=E$ and $c'=1/50$ by
+Proposition~\ref{prop:E}. For $k=2,3,6$ we have $E=Z$,
+and \eqref{eq:raw} or the low-$\sigma$ bound gives
+$\Gap\le E L+O(k)$. This proves \eqref{eq:risk-d}, including
+the equivalent form since $ZL-E(L-J)\le E J-kL/50=O(k)$
+as an upper bound outside the exceptional widths.
+
+\paragraph{Expected upper bound.}
+Mix the two neighboring overlaps of the clipped crossing
+\eqref{eq:cross}, except for one adjustment at $k=3$.
+For $k\ge4$ we may take $M_*=\Ebar$ and $c'=1/400$
+in \eqref{eq:save} by Proposition~\ref{prop:bar}.
+At $k=2$ the expected prices are at most $\Ebar=h=1/2$
+and \eqref{eq:raw} suffices. At $k=3$, $b=0$ the prices
+are at most $h$, again sufficient.
+
+At $k=3$ with $b=1$, one sign has both transfer count and price
+equal to $\Ebar=4/5$ at the crossing. This is the plus sign
+if $a=2$ and the minus sign if $a=1$. Reduce that transfer
+count by
+\[
+                  \Delta_*=\Ebar W/U .
+\]
+This chooses a real overlap using the public inventory only.
+For $W>0$, $U=L-J+W$ and $W\le J$, so
+$\Delta_*\le \Ebar-h$ for all sufficiently large $q$.
+The adjusted sign has price exactly $\Ebar-\Delta_*$,
+since its price and transfer count agree throughout the
+interval. Its bound from \eqref{eq:raw} is at most
+$(\Ebar-\Delta_*)U+O(k)\le\Ebar(L-J)+O(k)$.
+On the other sign the transfer count is at most $1/3$
+and the price is at most $\Ebar+\Delta_*$. Thus
+\eqref{eq:save} applies to that sign.
+When $\sigma\le C_0 M$ the estimate $hU+O(k)$ suffices
+for both. This proves \eqref{eq:risk-av}.
+
+The adjustment is relevant even though $\Delta_*$ tends
+to zero. With three rows, minority totals $2,1$ and the
+second placement of the first lower bound, the unadjusted
+overlap pairs the copies with probability $4/5$. A paired
+row contributes at least $L-11$ and the optimum has zero
+gain over evaluation at $-1$. Thus the unadjusted rule can
+miss \eqref{eq:risk-av} by an unbounded amount.
+
+\subsection{Probability at most one half}
+Choose a fair coin between $e=0$ and $e=b$. Then one choice
+has $S_+\le h$ and the other $S_-\le h$ by \eqref{eq:prices}.
+For every placement at least one has regret at most
+$hL+O(k)$ by Proposition~\ref{prop:both}. For $q<12$ one may
+use any feasible split, since every regret is $O(k)$ there.
+
+For the matching lower bound at fixed $0<p\le1/2$, use the
+second family of Section~\ref{sec:packing} with
+$\alpha=q^{-c_p}$ for sufficiently small fixed $c_p>0$.
+There are more than $1/p$ offsets for large $q$. For example
+with $j=\fl{1/p}$ and $c_p=1/(4j)$, $j$ successive
+multiplications by $\ceil{4q^{c_p}}$ starting at
+$\ceil{q^{1/3}}$ still stay below $q/12$ eventually.
+The bands are disjoint. A single draw from the inventory-based
+distribution succeeds on at most one such input at tolerance
+$(1-\alpha)hD$, while a guarantee of probability $p$ per
+input requires the expected number of successes to exceed one.
+Consequently $\RRisk_p\ge hD-o_p(k)$ as $q\to\infty$.
+Together with nonnegativity on the bounded remaining range
+this proves~\eqref{eq:risk-p} and finishes
+Theorem~\ref{thm:zero}.

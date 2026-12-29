@@ -70,6 +70,20 @@ Another way to summarize the roots is to expand the logarithm of the magnitude o
 
 For a different question about changing a factor's degree, the [seven-root calculation](shifts/README.md) compares adding one root with removing one and adding two. It controls the variation of the ratio between old and new magnitudes. This can matter in a rounding proof even if another assignment is much cheaper.
 
+## How can six norms decide among 149 tables?
+
+Take eight copies each of $-1/4$ and $3/2+i/\sqrt5$, and four copies of $-3/2$. There are 149 ways to distribute these roots among five factors of degree four, ignoring factor order. An optimum uses only three different rows.
+
+| First root | Second root | Third root | Slots using this row |
+| ---: | ---: | ---: | ---: |
+| 1 | 2 | 1 | 3 |
+| 2 | 1 | 1 | 1 |
+| 3 | 1 | 0 | 1 |
+
+For each pair, replace one row by the third and give the other row the remaining roots. All three changes increase the log cost. The original rows make a triangle of area one half on the count grid. That fact and convexity turn the three checks into a proof against every other table. [Figure 1](triangles/triangles.pdf#page=2) shows the six points. [Reproduce it](triangles/README.md) with a second calculation that enumerates all 149 tables.
+
+A single unused place can force four rows, even with three roots. In the worst case at a given degree cap, a fourth root location can also change the exponent. For a slot holding $14/15$ of the amplitude degree up to integer rounding, the three-location exponent is $1/15$ and the four-location exponent is $4/31$. The [two curves](caps/caps.pdf#page=2) show how the maximizing integer changes as the cap moves.
+
 ## Where does the signal go at degree eight?
 
 With two slots of degree two, a degree-eight response has four root objects. There are only three ways to group them into pairs. Taking the cheapest grouping for each input, then the worst input, gives exactly $W(2,2)=6.639239662064\ldots$. The extremizer has three copies of one root and one of another. All three groupings cost the same. The [17-page paper](quadratic/two.pdf) shows why no real or complex list can do worse. [Figure 1](quadratic/two.pdf#page=2) shows where the signal goes.
