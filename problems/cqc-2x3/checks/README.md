@@ -2,6 +2,26 @@
 
 For the unrestricted theorem, see the [replay guide for *Complementary quantum correlations on a qubit and a qutrit*](cover/README.md). It explains the complete archive, independently checked parts and remaining formalization work.
 
+For [*A three-column estimate for complementary quantum correlations*](../paper/columns.pdf), see the [formal coverage and replay](../lean/Columns.md). From this directory run
+
+~~~sh
+out=$(mktemp -d)
+tar -xzf ../paper/arxiv/columns.tar.gz -C "$out"
+(
+  cd "$out"
+  python3 -IB anc/algebra.py
+  python3 -IB anc/verify.py
+  python3 -IB anc/diagnostics.py
+  for pass in 1 2 3
+  do
+    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode columns.tex
+  done
+)
+python3 -IB columns_costs.py
+~~~
+
+The first two Python programs use exact arithmetic. They check the sharp examples, the coefficients, all 130 curve samples in Figure 2 and the ten rounded entries of Table 1. The numerical programs require NumPy. The bundled diagnostic exercises the column argument and 289 singular inputs. The [separate test of the loss bounds](columns_costs.py) integrates in matrix eigenbases on 128 positive definite states, including 16 products. It uses both measurement orders and two further choices of bases for the steps that allow them. At a product state it checks factorization directly, since subtracting entropies can produce a tiny negative value from roundoff. These diagnostics supplement the proof.
+
 This page covers *Complementary correlations at a fixed qubit marginal*. For *Sharp information exclusion for two qutrit bases*, see the [separate archive, certificates and checks](exclusion/README.md).
 
 For *Hellinger distance and an entropy remainder for two qutrit measurements*, see the [two independent integer checks and example](roots/README.md).

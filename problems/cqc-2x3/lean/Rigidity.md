@@ -35,12 +35,12 @@ Set $x=\mathbb E X$ and $z=\mathbb E Z$ with qubit scores $\pm1$. Write $a^2,b^2
 | [Weights](certificates/CQC/RigidWeights.lean) | The direct estimate (31). In particular the coefficient $2\cdot10^{-16}$ is proved unconditionally when $10^{-6}\le\max(|x|,|z|)\le1/5$. |
 | [Center](certificates/CQC/RigidCenter.lean) | A bound from the observed tables alone if both means are small and $a^2 b^2\le4000^2 r$. A separate theorem passes the central variance estimate from positive definite inputs to every rank. |
 
-The [combined product theorem](certificates/CQC/RigidCenter.lean) has two explicit hypotheses.
+The [original combined product theorem](certificates/CQC/RigidCenter.lean) had two explicit hypotheses. The [three-column proof](Columns.md) has since discharged the second.
 
 1. The [finite table](Table.md) passes. The unrestricted sign theorem in Lean has this same hypothesis. The independent integer programs checked every entry. After seven rows, 1,746 addresses still need kernel proofs.
-2. For positive definite states with $\max(|x|,|z|)\le10^{-6}$, we have $a^2 b^2\le4000^2(g+r)$. Proposition 9 proves this on a larger square. The matrix estimates connecting the two loss bounds to the three-dimensional column argument are not fully formalized.
+2. For positive definite states with $\max(|x|,|z|)\le10^{-6}$, we have $a^2 b^2\le4000^2(g+r)$. Proposition 9 proves this on a larger square. The [new proof](certificates/CQC/RigidClose.lean) verifies this estimate with the smaller constant 1200 on the full square of radius $1/5$.
 
-The second hypothesis concerns the **stronger product estimate only**. Lean already proves the original sign and equality classification on the full closed square. The distance theorem also needs the operator bounds behind the product and record constructions in Lemma 10. No external computation is imported as a Lean theorem.
+The [updated product theorem](certificates/CQC/RigidClose.lean) has only the first hypothesis. On the full closed square Lean proves the sign, the equality classification and the product bound without assumptions on any numerical check. The distance theorem also needs the operator bounds behind the product and record constructions in Lemma 10. No external computation is imported as a Lean theorem.
 
 ## Replay
 
