@@ -1,0 +1,368 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.88in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\definecolor{pInk}{RGB}{20,42,63}
+\definecolor{pTeal}{RGB}{0,98,105}
+\definecolor{pRust}{RGB}{164,61,21}
+\definecolor{pRule}{RGB}{137,146,150}
+\definecolor{pGrid}{RGB}{214,220,222}
+\tikzset{
+  pFigure/.style={x=1cm,y=1cm,font=\footnotesize,
+    every node/.style={inner sep=1.4pt,text=pInk}},
+  pHeader/.style={font=\small\bfseries},
+  pGuide/.style={draw=pGrid,line width=.38pt},
+  pAxis/.style={draw=pRule,line width=.48pt},
+  pCurve/.style={draw=pTeal,line width=1.08pt,line join=round,line cap=round},
+  pDash/.style={draw=pRust,line width=1.0pt,dash pattern=on 3pt off 1.6pt,
+    line join=round,line cap=round}
+}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={Balancing polynomial factors at moving root locations}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareMathOperator{\osc}{osc}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\title[Balancing polynomial factors]{Balancing polynomial factors\\ at moving root locations}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Norms of polynomial factors, multiplicities, logarithmic potential,
+discrepancy, parallel quantum signal processing}
+
+\begin{document}
+\begin{abstract}
+Given a monic complex polynomial of degree $kq$, choose $k$ monic factors
+of degree $q$ to minimize the product of their uniform norms on
+$[-1,1]$ relative to the norm of the input. Two distinct
+roots can force a ratio of at least $(2q)^h$, where
+$h=\fl{k^2/4}/k$. We give upper bounds uniform in both the number
+of factors and the number of root locations. With a fixed bound
+on the latter, the ratio is at most $C^k q^h$ if all but
+$O(kq^{14/23})$ copies occur at one root. For fixed $k$ and at
+most six locations the bound is $O_k(q^h)$ even with
+$O(kq^{2/3})$ exceptional copies.
+We also obtain the sharp power $q^{(1+o(1))h}$ at five or six
+locations when all but the two least frequent roots are real
+or sufficiently close to the real line, uniformly in $k$.
+We compare the losses at different distance scales and
+choose an order for distributing the copies near each endpoint.
+For the resulting optimization on two lists of losses,
+the optimal threshold is $23h/14-3/28+O(1/k)$ as $k$ grows.
+\end{abstract}
+\maketitle
+
+\section{How multiplicities affect the best split}\label{sec:main}
+
+A polynomial can be small on an interval even when its factors
+are large at different points. If each factor is divided by
+its own maximum modulus, how much is lost in the product?
+How much can we save by deciding which roots go together?
+
+\subsection{The ratio and a lower bound}
+All norms are uniform on $I=[-1,1]$. Let $k\ge2$, $q\ge1$ be
+integers and $n=kq$. For a monic complex polynomial $P$ of
+degree $n$ put
+\begin{equation}\label{eq:ratio}
+ K=\frac{\prod_{j=1}^k\norm{P_j}}{\norm P},\qquad
+ \mathcal K(P)=\min_{P=P_1\cdots P_k}K,\qquad
+ h=h_k=\frac{\fl{k^2/4}}k .
+\end{equation}
+Each $P_j$ is monic of degree $q$. We call its place in the
+allocation a \emph{slot}, and a distinct root of $P$ a \emph{site}.
+The width $k$ counts the slots. A site of multiplicity $m_i$
+supplies $m_i$ identical copies to distribute. The quantity
+$\mu_i=m_i/k$ is its \emph{mass}, the mean count per slot.
+We have $K\ge1$, with equality precisely when all the factors
+share a maximizing point.
+
+Even with just two sites the loss can grow as a power of $q$.
+For the example of \cite{Note,Tradeoffs}, put
+\[
+ a=\fl{k/2},\qquad b=(n/a)^{a/(n-a)},\qquad
+ u=(b-1)/(b+1),\qquad P(x)=(x-1)^a(x+u)^{n-a}.
+\]
+The modulus decreases on $[-1,-u]$, and differentiation gives
+\[
+ \frac{\max_{[-u,1]}|P|}{|P(-1)|}
+     =\left(\frac{1+u}{2}\right)^a(1-a/n)^{n-a}\le1 .
+\]
+Thus the full norm is attained at $-1$. At least $k-a$ slots
+lack a copy of $1$. Evaluating them at $1$ instead of $-1$
+gains a factor $b^q$ each. Testing the other slots at $-1$ gives
+\begin{equation}\label{real:lower}
+             \mathcal K(P)\ge b^{q(k-a)}
+             =(n/a)^{h n/(n-a)}\ge(2q)^h .
+\end{equation}
+The mean number of exceptional copies per slot is at most $1/2$. At any sufficiently large degree we can split the
+larger multiplicity among a prescribed fixed number of nearby
+real sites at a loss of at most a factor two. Indeed the minimum
+of the finitely many continuous ratios for partitions of the
+labeled copies is continuous.
+
+\subsection{Bounds with a distinguished site}
+Suppose $P$ has at most $r$ sites, $r\ge2$. Write
+\[
+ P(x)=\prod_{i=0}^{r'-1}(x-z_i)^{m_i},\qquad r'\le r,
+ \qquad G_i=\max_{x\in I}|x-z_i|.
+\]
+Combine coincident sites. The $m_i$ are positive integers.
+Select a site $z_0$ and assign the others to their nearer
+endpoint of $I$, breaking ties arbitrarily. Put
+\[
+     M=n-m_0,\qquad W=M/k,\qquad W_*=m_*/k ,
+\]
+where $m_*$ is the smaller of the two assigned totals in copies.
+Define
+\begin{equation}\label{eq:many-slope}
+     \Sigma=1+\frac{q(1+2|\Re z_0|)}{G_0^2},\qquad T=\log\Sigma.
+\end{equation}
+If $M\le n/2$, then $\Sigma-1$ is comparable to the slope
+of $\mu_0\log|x-z_0|$ toward the more distant endpoint.
+A distant site can have a large multiplicity but a small slope.
+
+The following constants describe two allocation problems.
+With $u_k=\fl{(k+2)/4}$, let
+\begin{equation}\label{eq:constants}
+ \begin{aligned}
+ \gamma_k&=\frac{k(k-1)+2u_k(2k+1-4u_k)}{4k},\\
+ \theta_k&=\frac{23}{14}
+          -\frac1h\max\left\{\frac1{1000},\frac3{28}-\frac2k\right\}.
+ \end{aligned}
+\end{equation}
+We will show that $\gamma_k\le3h/2$ and $\gamma_2=h_2$.
+We use $\theta_k$ only for $k=5$ or $k\ge7$.
+
+\begin{thm}\label{thm:many}
+There is an absolute constant $C$ such that, uniformly in
+$k,q,r$, the locations and the multiplicities,
+\begin{equation}\label{eq:many-width-general}
+          \log\mathcal K(P)\le\gamma_k\log(1+q)+Ckr^2\log(2r).
+\end{equation}
+If $M\le n/2$, then with $T$ as in \eqref{eq:many-slope},
+\begin{equation}\label{eq:many-bound}
+ \log\mathcal K(P)\le
+ h\max\{T,\tfrac32\log(1+W),\theta_k\log(1+W_*)\}
+                     +Ckr^2\log(2r).
+\end{equation}
+For $k=2,3,4,6$ omit the last term of the maximum.
+\end{thm}
+
+\begin{thm}\label{thm:many-few}
+Fix $k,r$ and assume $M\le n/2$. Suppose the numbers of sites
+assigned to the two endpoints, excluding $z_0$, are both at
+most three or one is at most one. Then
+\begin{equation}\label{eq:few-target}
+       \log\mathcal K(P)
+       \le h\max\{T,\tfrac32\log(1+W)\}+O_{k,r}(1).
+\end{equation}
+In particular this holds at up to six sites in total.
+\end{thm}
+
+\begin{cor}\label{cor:many-power}
+For fixed $r$, the bound $\mathcal K(P)\le C_r^k q^h$ holds
+uniformly in $k$ if $W=O(q^{14/23})$. It also holds under
+$W=O(q^{2/3})$ with $W_*=O(q^{1/\theta_k})$ at widths $k=5$
+or $k\ge7$, and with no condition on $W_*$ at the other widths.
+The constants may depend on the constants in the mass bounds.
+For $k=2$ no mass bound is needed.
+If $r^2\log(2r)=o(\log q)$, the respective hypotheses give
+$\mathcal K(P)\le q^{(1+o(1))h}$ uniformly in $k$.
+For fixed $k,r$ in Theorem~\ref{thm:many-few}, $W=O(q^{2/3})$
+alone gives $\mathcal K(P)=O_{k,r}(q^h)$, allowing the same
+dependence on the mass bound.
+\end{cor}
+
+\begin{proof}
+Use $\Sigma\le1+q$, $W_*\le W$, $\theta_k\le23/14$ and
+$h\ge2k/9$. In each sublinear regime $M\le n/2$ once $q$
+exceeds a bound depending only on the mass constant. Use
+\eqref{eq:many-width-general} at the remaining degrees.
+The example \eqref{real:lower} has $W=a/k\le1/2$ and $W_*=0$,
+so the power $h$ is sharp in these classes.
+\end{proof}
+
+\input{region}
+
+\subsection{When the most frequent sites are almost real}
+The next bound places no restriction on the mass away from
+a distinguished site. The leading sites may coalesce at
+different rates or go to infinity. Index them now in order
+of multiplicity, breaking ties in favor of the required
+conditions and padding by zero multiplicities if necessary.
+
+\begin{thm}\label{thm:vary}
+Let $r=5$ or $6$, $k\ge2$, $n=kq$, and
+\[
+      P(x)=\prod_{i=1}^r (x-z_i)^{m_i},\qquad
+      m_1\ge\cdots\ge m_r\ge0,\qquad \sum_i m_i=n.
+\]
+For some fixed $\epsilon_0>0$ suppose
+\begin{equation}\label{vary:imag}
+                |\Im z_i|\le q^{-\epsilon_0}\frac{m_i}{n}
+                             \qquad(1\le i\le r-2).
+\end{equation}
+The last two sites are unrestricted.  As $q\to\infty$,
+\begin{equation}\label{vary:power}
+                    \log\mathcal K(P)\le(1+o(1))h_k\log q
+\end{equation}
+uniformly in $k$, the locations and the multiplicities for
+the given $\epsilon_0$.  In particular the conclusion holds with
+$r-2$ leading real sites.  The leading coefficient is sharp.
+\end{thm}
+
+For fixed site count one can also allow up to four such sites
+and arbitrarily placed remaining sites of total mass $q^{o(1)}$
+or smaller (Corollary~\ref{cor:varysmall}). The asymptotic
+bound \eqref{vary:power} gives the leading power. The proof
+does not supply a bounded prefactor at fixed $k$ or a numerical
+degree threshold.
+
+\subsection{Context and proof outline}
+Classical inequalities on norms of factors bound the loss
+for prescribed or extremal divisors \cite{Borwein,Pritsker}.
+In \eqref{eq:ratio} the input polynomial comes first and the
+allocation can respond to it. This choice occurs in parallel
+quantum signal processing \cite[Section~3]{Martyn}. At a common
+scalar input $x$, separate normalization gives
+\[
+  \prod_j\frac{|P_j(x)|^2}{\norm{P_j}^2}
+       =\frac1{K^2}\frac{|P(x)|^2}{\norm P^2}.
+\]
+We study the amplitude ratio $K$. A claim about measurement cost
+would also require a specified estimator and access model.
+
+For at most three arbitrary sites two cyclic rules suffice for
+an upper bound $C^k q^h$ \cite[Theorem~2.1]{Rates}. A companion
+manuscript \cite[Theorem~2.1]{Clusters} gives that bound for
+four complex sites using exchanges. For general $r$, the cluster
+construction in \cite[Section~9]{Quantitative} gives a power
+$(k-1)/2$ of $n$, improved on the interval to $\gamma_k$ in
+\cite[Theorem~6.1]{Tradeoffs}. The latter prefactor is
+$\exp(O(kr^2\log(2kr)))$. In \eqref{eq:many-width-general} we
+measure multiplicities per slot and replace $n$ by $1+q$
+and $\log(2kr)$ by $\log(2r)$.
+
+We recall the interpolation estimates for clusters in
+Appendix~\ref{app:interpolation}.
+
+The proofs start from a common fact. At a point near the
+maximum of one slot, a shortage of copies of a nearby root can
+be expensive. A surplus can help. We retain the signs and seek
+an allocation that controls the sum over the slots.
+\begin{itemize}
+\item Sections~\ref{sec:many}--\ref{sec:ends} bound the losses
+near each endpoint by a list indexed by the slot order. Only the
+number of copies and the relative distance scales enter the list.
+\item Sections~\ref{sec:many-transfers}--\ref{sec:second}
+choose the two orders and the totals transferred. We determine
+the optimal threshold in the resulting two-list problem to
+within $2/k$ for $k\ge19$ (Proposition~\ref{prop:many-second}).
+The lower bound here concerns the lists. Their simultaneous
+realization by a polynomial is not assumed.
+\item Section~\ref{sec:many-few} distinguishes a maximum at an
+endpoint from one just inside it. This refinement uses signed
+entries even in the local lists.
+\item Sections~\ref{sec:real}--\ref{sec:vary} compare several
+gaps between frequent roots. The price of moving a copy is a
+difference of log distances. We keep that price at the actual
+competing maxima, including those seen only after changing
+scale.
+\end{itemize}
+
+\input{orders}
+\input{tree}
+\input{ends}
+\input{transfers}
+\input{mix}
+\input{short}
+\input{few}
+\input{real}
+\input{six}
+\input{vary}
+\input{checks}
+\appendix
+\input{interpolation}
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{Quantitative}
+N.~Abdul-Hadi, \href{https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/paper/quantitative.pdf}{\emph{Quantitative bounds for direct polynomial
+factorization in parallel quantum signal processing}}, preprint, 2026.
+
+\bibitem{Tradeoffs}
+N.~Abdul-Hadi, \href{https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/paper/tradeoffs.pdf}{\emph{Polynomial factorization and measurement
+tradeoffs in parallel quantum signal processing}}, preprint, 2026.
+
+\bibitem{Rates}
+N.~Abdul-Hadi, \href{https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/rates/rates.pdf}{\emph{Three root locations and exponential rates in
+parallel quantum signal processing}}, preprint, 2026.
+
+\bibitem{Clusters}
+N.~Abdul-Hadi, \href{https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/clusters/clusters.pdf}{\emph{Optimal polynomial factorization at four root
+locations}}, preprint, 2026.
+
+\bibitem{Borwein}
+P.~B.~Borwein, \emph{Exact inequalities for the norms of factors
+of polynomials}, Canad. J. Math. \textbf{46} (1994), 687--698.
+\doi{10.4153/CJM-1994-038-8}.
+
+\bibitem{BrualdiNewman}
+R.~A.~Brualdi and M.~Newman,
+\href{https://nvlpubs.nist.gov/nistpubs/jres/74B/jresv74Bn1p37_A1b.pdf}{%
+\emph{An enumeration problem for a congruence equation}},
+J. Res. Nat. Bur. Standards Sect.~B \textbf{74} (1970), 37--40.
+
+\bibitem{Hall}
+M.~Hall, Jr., \emph{A combinatorial problem on abelian groups},
+Proc. Amer. Math. Soc. \textbf{3} (1952), 584--587.
+\doi{10.1090/S0002-9939-1952-0050579-7}.
+
+\bibitem{Markov}
+S.~Kalmykov, B.~Nagy and V.~Totik,
+\emph{Bernstein- and Markov-type inequalities}, 2021.
+\arx{2104.02348v2}.
+
+\bibitem{Martyn}
+J.~M.~Martyn, Z.~M.~Rossi, K.~Z.~Cheng, Y.~Liu and I.~L.~Chuang,
+\emph{Parallel quantum signal processing via polynomial factorization},
+Quantum \textbf{9} (2025), 1834. \doi{10.22331/q-2025-08-27-1834}.
+
+\bibitem{Note}
+\emph{Parallel QSP at exact balanced degree}, unpublished research
+note, 21 December 2026. See the discussion in \cite{Tradeoffs}.
+
+\bibitem{Pritsker}
+I.~E.~Pritsker, \emph{Norms of products and factors of polynomials},
+in \emph{Number Theory for the Millennium III}, A K Peters,
+Natick, 2002, 173--189. \arx{math/0101164}.
+\end{thebibliography}
+\end{document}

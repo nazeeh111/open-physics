@@ -1,0 +1,171 @@
+\section{A single inventory forces two searches}\label{sec:packing}
+
+We prove the lower bound of Theorem~\ref{thm:queries}.
+The key is to infer an approximate scalar from \emph{any} successful
+output. Moving two sites close to the origin lets us control its
+precision. Placing the third near an endpoint determines how
+far the search must extend. All estimates below are uniform in
+$k$ for sufficiently large $q$.
+
+\subsection{A family indexed by an offset}
+Use the same column totals in every input of the family,
+\[
+       (r(q-1)+m,\ m(q-1),\ r),\qquad m=k-r.
+\]
+Call the last site special. Every output has at least $m$
+\emph{ordinary} rows without a special copy. Write any such
+row as $(y+1,q-1-y,0)$, allowing $y=-1$.
+
+For an integer offset $n$ put
+\[
+ q^{1/3}\le n\le q/12,\qquad
+       j=\fl{(q-1)r/k}+n,\qquad w=mj/r .
+\]
+The proposed competing table uses $m$ ordinary rows of label
+$j$ and $r$ rows $(q-1-b,b,1)$, with $b$ rounded to the two
+neighbors of $w$ preserving its sum $mj$. This is possible
+since the distance from $(q-1)r/k$ to $r(q-1)/m$ equals
+$(q-1)r^2/(km)\ge(q-1)/6$. Define
+\begin{equation}\label{eq:tau}
+ \begin{aligned}
+ C&=w-(q-1)(q-1-j)/q\\
+  &=(k/r)\big(j-(q-1)r/k\big)+1-(j+1)/q,\qquad
+ \tau=D/C .
+ \end{aligned}
+\end{equation}
+Thus $(k/r)(n-1)\le C\le(k/r)(n+1)$ and
+$\tau=O(L/q^{1/3})$. Choose the sites
+\[
+ \left(-\tanh\frac{d_0}2,\ -\tanh\frac{d_1}2,\ -1+\frac tq\right),
+ \qquad d_0=\frac{q-1-j}{q}\tau,\quad d_1=-\frac{j+1}{q}\tau ,
+\]
+then round each to a nearest multiple of $q^{-6}$. In this
+display $d_0,d_1$ denote log ratios. The first two sites are
+$O(\tau)$ with separation comparable to $\tau$, while the
+third is at distance comparable to $1/q$ from $-1$.
+Consequently they remain distinct and interior after rounding,
+with bit length $O(\log(2q))$.
+
+\subsection{Endpoint evaluations and an interior maximum}
+Work temporarily with unnormalized log distances.
+Use as reference values the endpoint logs at the unrounded
+first two sites. For the special site use $\log2,\log(t/q)$
+at $+1,-1$, respectively. Their signed differences are precisely
+$d_0,d_1,D$. For a row $u$ let $B_u$ and $E_u$ denote the mean
+and difference of its two reference evaluations.
+
+For the ordinary row of label $y$ and the competing special row
+with second count $b$, respectively, substitution gives
+\begin{equation}\label{eq:signed}
+             E_u=\tau(y-j),\qquad E_u=\tau(w-b).
+\end{equation}
+The differences therefore sum to zero on the competing table,
+and hence on \emph{every} table since the sums depend only on
+the inventory. The sum of the $B_u$ is likewise fixed. By
+testing the endpoints, every table has cost at least
+\begin{equation}\label{eq:packlow}
+ \sum_{u\in T}\log\norm{P_u}
+  \ge \sum_{u\in T} B_u+\tfrac12\sum_{u\in T}|E_u|-O(k/q).
+\end{equation}
+Indeed, each ordinary copy contributes $O(q^{-6})$ in endpoint
+log error. Each special copy contributes $O(1/q)$ including
+the replacement of $\log(2-t/q)$ by $\log2$, and there are
+only $r$ such copies altogether.
+
+We need an upper bound on the competing table. On either
+half-interval the ordinary distances are largest at its outer
+endpoint. The same holds on the right for the special distance.
+On the left, put $x=-1+z/q$, $0\le z\le q$. By convex
+interpolation between the endpoint and zero, each ordinary
+distance divided by its left endpoint value is bounded by
+$1-(1-O(\tau))z/q$. The product of the $q-1$ ordinary
+ratios in a special row times the actual special distance
+is therefore at most
+\[
+  q^{-1}\ee^{-\beta z}(|z-t|+q^{-5}),\qquad
+               \beta=(1-1/q)(1-O(\tau)).
+\]
+For $\beta>0$, direct differentiation yields
+\begin{equation}\label{eq:tent}
+ \max_{z\ge0}\ee^{-\beta z}|z-t|
+            =\max\{t,\beta^{-1}\ee^{-1-\beta t}\}.
+\end{equation}
+The two candidates tie at $\beta=1$ precisely because
+$t=\ee^{-1-t}$, as Figure~\ref{fig:tent} illustrates.
+For the $\beta$ above the maximum is $t(1+O(\tau+1/q))$.
+Since $|E_u|\le\tau$ on the competing table, its log cost
+is at most $\sum B_u+O(k(\tau+1/q))$.
+\input{tent}
+
+\subsection{Counting the necessary answers}
+From any answer select $m$ ordinary rows by a fixed public
+rule and let $\bar y$ be their mean label. The zero sum in
+\eqref{eq:signed} implies that half the total absolute
+difference in \eqref{eq:packlow} bounds the absolute sum over
+this selection. Thus every $\delta$-good table satisfies
+\begin{align}
+      m\tau|\bar y-j|&\le\delta+O(k(\tau+1/q)),\label{eq:band}\\
+      |\bar y-j|&\le (1-\alpha)(n+1)+O(1).\label{eq:band2}
+\end{align}
+Use $q\tau\gtrsim L$, $h/m=r/k$ and \eqref{eq:tau} for
+the last line. The coefficient one of $n$ in that line is
+important. Using just the absolute values on the selected
+rows would lose a factor of two.
+
+For the first family take every integer $n$ between $q/24$
+and $q/12$. Now $\tau\asymp L/q$. By \eqref{eq:band} each
+answer serves at most $O(1+\delta q/(kL))$ of these
+$\asymp q$ inputs. For the second family assume $\alpha>0$.
+Start at $\ceil{q^{1/3}}$ and repeatedly multiply by
+$\ceil{4/\alpha}$ while staying at most $q/12$. For consecutive
+offsets $n<n'$,
+\[
+       \alpha n'-(2-\alpha)n\ge 2n.
+\]
+Thus the permitted intervals for $\bar y$ in \eqref{eq:band2}
+are pairwise disjoint for large $q$. There are
+$\asymp1+L/\log(4/\alpha)$ offsets, including the case
+when just the first one fits.
+
+For a family of size $M$ on which an answer serves at most $b$
+inputs, a tree of depth $s$ and three answers per query serves
+at most $3^s b$ inputs. Averaging over random seeds must serve
+at least $2M/3$. The first family gives the first logarithm in
+\eqref{eq:main}, the second gives $B_q(\alpha)$.
+The maximum of the two bounds controls their sum to within
+a factor two. The added one absorbs bounded terms and the
+remaining bounded range of $q$.
+
+\subsection{The first split can miss the threshold}
+The constant $t$ also explains a possible pitfall in the upper
+bound. For $k=2$, take $q$ divisible by twelve and $n=q/12$
+in the same family. At the true mean the elementary split has
+ordinary label $j_0=q/2-1$ and second count $j_0$ on the special
+row. Indeed the mean $(q/2,(q-1)/2,1/2)$ is on the elementary
+edge joining these two rows. Its log cost by~\eqref{eq:packlow}
+is at least $\sum B_u+n\tau-O(1/q)$.
+
+The competing table has both differences zero and
+$C=2n-7/12$ in \eqref{eq:tau}. In its special row, with
+ordinary counts $u_a$ and rounded roots $z_a$, the left
+ordinary distance ratios on $0\le z\le q/2$ are exactly
+$1-z/(q(1+z_a))$. Their product is bounded by
+$\ee^{-\beta z}$ with
+\[
+ \beta=\sum_{a=0,1}\frac{u_a}{q(1+z_a)}
+      =1-\frac1q-\frac D{2q}+O(\tau^2)
+      =1-\frac{\tau}{12}+o(\tau).
+\]
+Here $(1+z_a)^{-1}=1+d_a/2+O(\tau^2)$ and $\sum u_a d_a=-D$.
+Beyond $q/2$ the earlier interpolation bound is exponentially
+small. Equation~\eqref{eq:tent} bounds the extra log cost over
+the left reference by
+$-\log\beta+t(1-\beta)+o(\tau)=A\tau/12+o(\tau)$.
+All remaining errors are $o(\tau)$. Using $D=C\tau$, the
+elementary split thus has regret at least
+\[
+       \frac D2+\left(\frac7{24}-\frac{A}{12}\right)\tau+o(\tau)
+       >\frac D2=hD .
+\]
+This is a small but strictly positive excess for all sufficiently
+large multiples of twelve.

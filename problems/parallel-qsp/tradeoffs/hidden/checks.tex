@@ -1,0 +1,109 @@
+\section{From comparisons to a verifiable calculation}\label{sec:checks}
+
+\subsection{An instance with a known optimum}
+It is possible to test the sign algorithm at very large degrees
+using genuine polynomial norms and integer arithmetic alone.
+Take $q=2^d$ with $d\ge20$, $k=2$, and counts $(q,q-1,1)$.
+Require the last count in each row to be at most one. Put
+\[
+\begin{gathered}
+ j=\fl{q/7},\qquad
+ a=(q-1-j,-1-j,j(j+1)-(q-1-j)^2),\\
+ B_*=(q/64)^{1/|a_2|},\qquad
+ z_i=\frac{1-B_*^{a_i}}{1+B_*^{a_i}}\quad(0\le i\le2).
+\end{gathered}
+\]
+The two ordinary sites have magnitude at most $1/8$, since
+$|a_2|>4qd$ and $\log(q/64)<d$. The special site's distance
+from either endpoint is at least $64/q$. On each half-interval
+the ratio to an outer endpoint value at depth $w$ is bounded by
+$(1-w/2)^{q-1}(1+qw/64)\le1$ for a row with a special copy.
+The ordinary row also peaks at an endpoint. The signed difference
+of the endpoint evaluations in log units is $(a\cdot u)\log B_*$
+on row $u$. Thus the sign callback need use only the integer
+scores $(a\cdot u)_+$, as the common linear term cancels.
+
+Let $y+1$ be the first count of the ordinary row. Its score
+before taking the positive part is $q(y-j)$ and that of the
+other row is $-q(y-j)$. At $y=j$ both factors share a maximizing
+endpoint, giving $K=1$. Every answer has exact regret
+$q|y-j|\log B_*$. The algorithm sees the counts, tolerance and
+signs alone. We use the formula afterwards to check its answer.
+
+\begin{table}[htbp]
+\centering
+\caption{Signs used at degree $q=2^d$ per factor. The final
+column bounds the actual normalized regret at $d=4096$, rounded
+upwards. These are costs on one family with a known optimum.}
+\label{tab:example}
+\smallskip
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$\delta/(hD)$ & $d=96$ & $d=512$ & $d=4096$ & $\Gap/(hD)$ bound\\
+\midrule
+$0$      &196&1028&8196&0\\
+$1/32$   &26&29&31&0.000010\\
+$1/2$    &23&25&28&0.000074\\
+$99/100$ &8&12&14&0.913941\\
+$1$      &3&3&3&0.998292\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:example} uses the elementary inequality
+\[
+ \frac{\Gap}{hD}\le
+       \frac{2q|y-j|(d-6)}{|a_2|(d+1)}
+\]
+to bound each outcome using a rational number. The last two
+lines permit large multiplicative losses. A constant sign budget
+at this scale need not give a normalization near one.
+
+\subsection{The information used by the implementation}
+The program \texttt{hidden.py} supplies \texttt{allocate} for
+exact signs with counts and interval bounds. It takes the tolerance
+as a nonnegative rational multiple of $hD$. The returned table
+uses row types with their repetitions. The callback must return
+correct signs even at equality. There is no promise that a
+floating-point comparison has this property. The program counts
+calls, including repeated calls, and does no numerical peak
+search of its own.
+
+With only the inventory, \texttt{blind} returns a distribution.
+At $k=3$ let $b_q=1+\fl{\log_2 q}$ and $v=\fl{\log_2 m}$,
+where $m=1+\mu_2$. For the adjustment the program replaces
+$W/U$ by $(\fl{\log_2 b_q}-v)_+/(b_q+1-v)$ and caps
+the correction at $2/15$. The numerator and denominator
+times $\log2$ approximate $W,U$ within absolute constants.
+If either numerator is positive, $m=O(L)$, so both denominators
+have order $L$. The cap is inactive for large $q$. Thus the
+probability changes by $O(1/L)$, costing $O(k)$ since both
+tables have regret $O(kL)$ by Proposition~\ref{prop:both}.
+For $q<12$ the program deals the copies cyclically.
+
+\subsection{Reproduction and limits}
+From \texttt{anc/} in the archive, using CPython 3.12 and
+its standard library, run
+\begin{verbatim}
+python3 -BSO software/example.py
+python3 -BSO software/tests.py
+\end{verbatim}
+The first program reproduces Table~\ref{tab:example}. The
+second compares 640 exact answers with dynamic programming
+and tests all stopping rules and 3,750 distributions.
+Of 1,000 additional runs at $\delta=hD$, 452 used all five
+signs. This tests the implementation. It does not prove that
+five signs are necessary. Further checks cover continuous
+maxima, lattice couplings and the integer optimization.
+
+The Lean 4 file \texttt{Blind.lean} proves the integer values
+$E,Z$, joint feasibility, the exceptions in
+Proposition~\ref{prop:E} and the rounding of physical counts.
+It includes signed tests and implications of specified probe
+bounds. The audit checks 126 theorem dependency lists, including
+auxiliary lemmas. The analytic estimates, expected regret law
+and search algorithm rely on the proofs above.
+
+How many signs are necessary at $\delta=hD$? Can one determine
+the least tolerance admitting no comparisons beyond the $O(k)$
+remainder in Theorem~\ref{thm:zero}?

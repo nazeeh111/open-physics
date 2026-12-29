@@ -1,0 +1,67 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[pFigure]
+\node[pHeader] at (3.62,4.85) {Separate peaks};
+\node[pHeader] at (11.52,4.85) {Three test intervals};
+
+\begin{scope}[shift={(3.64,1.10)},x=2.90cm,y=3.25cm]
+\def\rootshift{0.1474485}
+\foreach \i in {0.5,1} {
+  \draw[pGuide] (-1,\i) -- (1,\i);
+  \node[left=3pt] at (-1,\i) {$\i$};
+}
+\draw[pAxis] (-1,1.03)--(-1,0)--(1.045,0);
+\node[left=3pt] at (-1,0) {$0$};
+\foreach \j in {-1,0,1} {\node[below=3pt] at (\j,0) {$\j$};}
+\node[right] at (1.05,0) {$x$};
+\draw[pGuide] (\rootshift,0)--(\rootshift,1);
+\draw[pCurve] plot[variable=\t,domain=-1:1,samples=129]
+    ({\t},{(1+\t)/2*(abs(\t-\rootshift)/(1-\rootshift))^3});
+\draw[pDash] plot[variable=\t,domain=-1:1,samples=129]
+    ({\t},{(abs(\t-\rootshift)/(1+\rootshift))^4});
+\fill[pRust] (-1,1) circle[radius=2.45pt];
+\fill[pTeal] (1,1) circle[radius=2.45pt];
+\fill[pInk] (\rootshift,0) circle[radius=1.8pt];
+\node[above=3pt] at (\rootshift,0) {$a$};
+\end{scope}
+
+\draw[pCurve] (1.18,.15)--(1.96,.15);
+\node[anchor=west] at (2.04,.15) {$|Q_4|/\norm{Q_4}$};
+\draw[pDash] (3.86,.15)--(4.64,.15);
+\node[anchor=west] at (4.72,.15) {$|x-a|^4/(1+a)^4$};
+
+\begin{scope}[shift={(11.67,1.10)},x=2.85cm,y=1cm]
+  \draw[pAxis] (-1,0)--(1,0);
+  \draw[pGuide] (0,0)--(0,3.26);
+  \foreach \pos/\lab in {-1/{-1},0/0,1/1}
+      {\node[below=4pt] at (\pos,0) {$\lab$};}
+  \foreach \pos in {-1,.1474485}{
+    \draw[pTeal, densely dashed, line width=.8pt] (\pos,0)--(\pos,3.26);
+    \fill[pTeal] (\pos,0) ++(-2.5pt,-2.5pt) rectangle ++(5pt,5pt);
+  }
+  \node[below=4pt] at (.1474485,0) {$a$};
+  \foreach \a/\b/\x/\y in {-1/-.5705205/-1/3, -1/1/0/1.81, .0204895/1/1/.62} {
+     \draw[pInk,line width=1.25pt] (\a,\y)--(\b,\y);
+     \foreach \p in {\a,\b}
+        {\draw[pInk] (\p,\y-.11)--(\p,\y+.11);}
+     \fill[pRust] (\x,\y) circle[radius=2.5pt];
+  }
+  \node[right=4pt] at (-.57,3) {$I_{-1}$};
+  \node[above=1.5pt] at (-.45,1.81) {$I_{0}$};
+  \node[left=4pt] at (.02,.62) {$I_{1}$};
+\end{scope}
+\fill[pRust] (9.61,.15) circle[radius=2.5pt];
+\node[anchor=west] at (9.80,.15) {Test point};
+\fill[pTeal] (12.18,.15) ++(-2.5pt,-2.5pt) rectangle ++(5pt,5pt);
+\node[anchor=west] at (12.37,.15) {Marker};
+\end{tikzpicture}
+\caption{A degree-eight split at the two locations in
+\eqref{eq:example}.
+Each factor on the left is normalized by its own maximum.
+These maxima occur at opposite ends, and the cost lies between
+\(3.281341\) and \(3.281342\). On the right, the outer tests
+give disjoint intervals. The markers \(-1,a\) meet every test
+interval. The program in the appendix certifies the values
+used for the test endpoints.}
+\label{fig:peaks}
+\end{figure}

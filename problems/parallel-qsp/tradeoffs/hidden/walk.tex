@@ -1,0 +1,214 @@
+\section{Following a single triangle}\label{sec:walk}
+
+Normalize each distance by its own maximum on $I=[-1,1]$.
+For ordinary sites write
+\[
+ d_i(x)=|x-z_i|,\qquad G_i=\max_I d_i\ge1,\qquad
+ \ell_i(x)=\log(d_i(x)/G_i)\le0.
+\]
+For an unused degree set $d_i=G_i=1$.
+A real row $u$ has nonnegative entries summing to $q$.
+Its normalized log norm is
+\begin{equation}\label{eq:log}
+     F(u)=\max_{x\in I} \sum_i u_i\ell_i(x).
+\end{equation}
+Omit terms of weight zero, and use $\log0=-\infty$ with
+positive weight. Equivalently take the supremum over points
+avoiding all sites. This writes $F$ as a supremum of affine
+functions, so it is finite and convex. The normalization changes
+individual log norms by a linear function of the counts.
+It cancels in every comparison and gives
+\begin{equation}\label{eq:full}
+     \log K(T)=\sum_{u\in T}F(u)-k F(\mu).
+\end{equation}
+In particular $\log K(T)\ge0$ by convexity.
+
+\subsection{From rows to points}
+Work in the first two coordinates of a row. The third is $q$
+minus their sum. The public polygon $\mathcal P\subset[0,q]^2$
+has integral lower and upper bounds on the two coordinates
+and their sum. On a boundary face containing $\mu$, all rows of
+any feasible table must lie in that face. A segment has consecutive
+lattice points in steps of one along a varying coordinate.
+Convexity gives an optimum using the neighbors of $\mu$, repeated
+according to the mean. A point requires no choice either.
+This covers lower-dimensional polygons. When $\mu$ itself is a lattice
+row, repeat it $k$ times for an immediate optimum by convexity.
+
+In the interior use the public perturbation
+\[
+ \mu'=\mu+(\varepsilon,\varepsilon^2),\qquad
+           \varepsilon=1/(10k(q+1)).
+\]
+Every lattice line through two distinct rows has an integer
+equation whose linear coefficients have magnitude at most $q$.
+A nonzero value at $\mu$ has magnitude at least $1/k$, so
+its sign is preserved. A line through $\mu$ misses $\mu'$,
+since the first nonzero coefficient determines the new sign.
+The same argument keeps $\mu'$ in the polygon. Any lattice
+triangle containing $\mu'$ contains $\mu$ in its closure.
+
+An \emph{elementary} triangle is cut out by consecutive integer
+levels of the two coordinates and their sum. Start with the one
+containing $\mu'$. Its vertices satisfy the interval bounds.
+This triangle has determinant of magnitude one, or equivalently
+area $1/2$. Such a triangle is called unimodular. The affine
+coordinates of any lattice point in its basis are integers.
+Hence the barycentric weights of $\mu$, multiplied by $k$,
+are nonnegative integers giving the row repetitions. This is
+the table of the triangle. The same rule works at every later
+unimodular triangle. A vertex may have zero repetitions.
+For all costs use $\mu$, reserving $\mu'$ for geometric decisions.
+
+\subsection{Changing a diagonal}
+Let the current triangle have vertices $X,Z,Y$.
+Across $XZ$ the candidate fourth vertex is $W=X+Z-Y$.
+If $W\in\mathcal P$ and
+\begin{equation}\label{eq:negative}
+     F(Y)+F(W)-F(X)-F(Z)<0,
+\end{equation}
+we call $XZ$ a negative edge. A missing reflection or a tie does
+not give a negative edge. At most one edge is negative.
+For instance, two negative edges meeting at $X$ would give,
+on adding, a sum of values at two points of midpoint $X$
+strictly below $2F(X)$.
+
+\begin{lem}\label{lem:local}
+A triangle with no negative edge gives an optimal table.
+If an edge is negative, replace that diagonal by $YW$ and take
+the new triangle containing $\mu'$. The new table has no larger
+cost. Continuing this rule gives an optimum in finitely many steps.
+\end{lem}
+
+\begin{proof}
+Subtract from $F$ the affine interpolant on the current triangle,
+leaving a convex function $f$ vanishing on its vertices.
+If no edge is negative, every feasible reflected vertex has
+$f\ge0$. Take any lattice row. Its integer affine coordinates
+sum to one. With just one positive coordinate a vertex is a
+convex combination of the row and the two other vertices,
+with strictly positive weight on the row. This gives $f\ge0$
+there. Otherwise name the vertices so the row is
+$u=aX+bZ-cY$, with $a,b\ge1$ and $c=a+b-1$. Then
+\[
+                  cW=u+(b-1)X+(a-1)Z.
+\]
+Thus $W$ is feasible and $f(u)\ge c f(W)\ge0$.
+Summing the affine bound proves optimality.
+
+The two new triangles are again unimodular. For the perturbed
+weights a change of diagonal, or \emph{flip}, transfers the
+smaller of the weights at $X,Z$ from each to each of $Y,W$.
+This keeps the mean fixed since $X+Z=Y+W$. The same holds for
+the true weights by continuity. Thus a strict sign reduces the
+interpolated value at $\mu'$ strictly and at $\mu$ weakly.
+In particular there are no cycles even when the true transfer
+vanishes. The number of triangles is finite.
+\end{proof}
+
+\subsection{How to skip a run of flips}\label{sec:strip}
+At a negative edge write $C=X-Y$ and $S=Z-Y$, ordering the
+two projected vectors so that $|C|\ge|S|$ in the Euclidean
+norm of the first two counts. Keep all three components for
+sign arguments. On the elementary triangle the two vectors
+are unit exchanges between coordinates, sharing a nonzero
+component of the same sign. After a flip, the reversed diagonal
+cannot be negative. If there is a next flip, its pair of vectors
+is therefore $C+S$ and one of $C,S$, up to simultaneous negation.
+This follows by inspecting the two possible new triangles.
+We may record orientations consistently by using additions
+only. Each component of a pair then keeps the same weak sign
+throughout. In particular $C\cdot S\ge0$ in the two projected
+coordinates, at every step.
+
+Consider the adjacent lines of lattice points
+\[
+             U_j=Y+jS,\qquad V_i=Y+C+iS .
+\]
+Feasible indices form integer intervals. Initially we have
+$U_0,U_1,V_0$, and $V_1$ is feasible. Write
+$\mu'=Y+dC+bS$, where $d,b>0$, $d+b<1$.
+Hold weight $d$ on the $V$ line and write $w=1-d$. Move the
+mean index $v$ on that line upwards from zero, adjusting the
+mean index $u$ on the other line by
+\begin{equation}\label{eq:stripline}
+             d v+w u=b .
+\end{equation}
+Both mean indices must stay in their feasible intervals.
+At any such pair the least cost on the two lines, with real
+weights, is
+\[
+ \Phi(v)=d F_V(v)+w F_U(u),
+\]
+where $F_V,F_U$ interpolate the values linearly between
+successive lattice points. This follows from convexity of
+both interpolants. In particular $\Phi$ is convex.
+
+An event occurs when $v$ or $u$ reaches an integer. Simultaneous
+events would put $\mu'$ on the line joining two lattice rows.
+On an open piece between events put $i=\fl v$, $j=\fl u$.
+The index $a=i-j$ starts at zero and increases by one at each
+event. Its advantage is direct access to the sign at any piece.
+Indeed $0< b+wa-i<1$ by \eqref{eq:stripline}, so
+\begin{equation}\label{eq:access}
+ i=\fl{b+wa},\qquad j=i-a,\qquad z=b+wa-i .
+\end{equation}
+The four rows $V_i,V_{i+1},U_j,U_{j+1}$ must be feasible.
+These tests suffice since $i$ is nondecreasing, $j$ is
+nonincreasing and the indices start at zero. With consecutive
+indices on both lines feasible, the forbidden equality $z=0$
+would put $\mu'$ on a lattice line. Conversely $0<z<1$ means
+the open unit rectangle of these indices meets \eqref{eq:stripline}.
+Every feasible piece has $0\le a\le2q-1$, since each line
+has a nonzero integer increment in at least one stored count.
+
+The slope on this piece divided by $d$ is
+\begin{equation}\label{eq:stripquery}
+      F(V_{i+1})+F(U_j)-F(V_i)-F(U_{j+1}).
+\end{equation}
+Its sign costs one query. A strictly negative slope means
+a flip from the diagonal $V_i,U_{j+1}$ to $V_{i+1},U_j$.
+At the left event the third vertex can be either of the new
+diagonal's endpoints. The right event determines which triangle
+to keep. For $z>d$ the $V$ index reaches $i+1$ first, giving
+$(V_{i+1},U_j,U_{j+1})$. For $z<d$ the $U$ index reaches
+$j$ first, giving $(U_j,V_i,V_{i+1})$. Equality is excluded.
+In both cases the weights interpolate the two line means
+at that event. This also proves the step description inductively
+for any run of negative pieces.
+\input{stripfig}
+
+Treating a missing piece as nonnegative, the negative pieces
+form a prefix by convexity. Suppose its length is $R\ge1$.
+The right endpoint of piece $R-1$ is a minimum on the strip.
+No edge joining the lines can be negative there. Otherwise its
+flip would preserve both line weights and beat the minimum,
+since interpolation on those lines is at least as good as any
+such distribution. Only the edge parallel to $S$ can be negative.
+In that case the next direction pair, up to sign, is
+\begin{equation}\label{eq:update}
+       C'=C+RS,\qquad S'=C+(R-1)S .
+\end{equation}
+The same two cross-edge vectors are present at termination.
+Call the search through the entire negative prefix one
+\emph{phase}.
+
+\begin{prop}\label{prop:exact}
+The exact procedure uses $O(\log(2q))$ comparisons,
+uniformly in the number of factors.
+\end{prop}
+\begin{proof}
+After finding a negative edge, search successive powers of two
+and bisect the first interval containing the end of the negative
+prefix. This uses $O(\log(2+R))$ queries in the phase including
+edge detection. In \eqref{eq:update} we have
+$|S'|\ge|C|$, $|C'|\ge R|S|$ and $|C'|\ge |C|$.
+In two phases the long length at least doubles, since the
+next sum $C'+S'$ has length at least $2|C|$.
+All lengths are between one and $\sqrt2 q$. Thus there are
+$O(\log(2q))$ phases. For successive phases,
+$|C_{a+1}|\ge R_a |C_{a-1}|$ for $a\ge2$ and
+$|C_2|\ge R_1$. Include the terminal cross edges as the last
+update. Multiplying gives $\prod_a R_a\le 2q^2$, so the total
+query count has the asserted order.
+\end{proof}

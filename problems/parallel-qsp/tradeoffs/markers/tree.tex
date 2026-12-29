@@ -1,0 +1,209 @@
+\section{A tree of intervals}\label{sec:tree}
+
+We build the tree before assigning any signs. A small interval
+becomes a child only when some projecting root lies much closer
+to a test than to the ends of the interval.
+The first intervals carry endpoint costs. All descendants have
+enough room to use the interior estimates of
+Lemma~\ref{lem:growth}. Their centers will be chosen to halve
+the marker count along any descending path.
+
+
+Use \(T,D\) from Theorem~\ref{thm:adaptive}.  Fix
+\[
+    B=B_0(1+T/D),\quad \tau=\delta=B^{-1},\quad
+    \lambda=B^{-100},\quad Z=B^{200}
+\]
+with a sufficiently large absolute \(B_0\).
+The number \(\tau\) is used in a population test and
+\(\delta\) in choosing widths.  The large powers give room
+for the selection of copies.  All constants below are
+absolute unless a dependence is stated.
+
+A node is an interval \(J\) of length \(W\), with a real
+center \(c\in J\cap I\).  Its list consists of the bounded
+roots with projection in \(J\) and imaginary part at most \(W\).
+Boundary ties for roots may be avoided by the choices of cuts
+below.  Use the notation \(P_c(s)\) for a growth sum,
+separate from the polynomial, and \(\gamma\) for an exponent.
+The following choices will be used.
+Take two initial intervals obtained by cutting \([-5,5]\)
+at a point \(\xi\in(-1/4,1/4)\) with
+\(\dist(\xi,\mathcal M)\gtrsim1/m\).
+Choose \(\xi\) away from all root projections.
+Use the corresponding endpoint \(c=-1\) or \(1\)
+with \(P_c=A_c\), \(\gamma=1\).
+At every proper descendant choose \(c\) to be a median
+of the markers in \(J\), using an actual marker, and
+set \(P_c=F_c,\ \gamma=1/2\).  This center need not
+be a root projection.  Every proper descendant satisfies
+\(1-|c|\ge 10W\), as verified below.
+
+\subsection{Dividing the two sides of the center}
+
+Write \(B(y,u)=[y-u,y+u]\) for intervals on the real line
+and \(\mu_J\) for \(\mu\) restricted to \(J\).  A side of \(c\)
+of length \(b>0\) is divided into intervals at nominal radii
+\(s=b2^{-j}\), \(j\ge0\).  The first outer boundary is the
+end of that side.  Every internal boundary is chosen at
+radius between \(0.99s\) and \(1.01s\).  At the chosen
+coordinate \(a\) require
+\begin{equation}\label{eq:cut}
+       \mu_J(B(a,l))\lesssim(l/s)\mu_J(B(c,4s))
+                           \qquad(0<l\le s).
+\end{equation}
+Such a choice is possible by the elementary weak estimate
+for the maximal function of a measure.  Indeed for intervals
+violating this bound, with sufficiently large constant, choose
+a disjoint subfamily whose fivefold enlargements cover the bad
+centers.  Their total enlarged length is less than \(0.01s\)
+by summing the marker counts.  One can use the finite argument
+on compact subsets and enlarge the violating intervals slightly.
+The construction uses strict slack, so we may avoid finitely many
+specified coordinates as well.  In particular no chosen boundary
+is a marker or a root projection.
+The band of nominal scale \(s\) thus has distances from \(c\)
+between \(0.49s\) and \(1.01s\).
+
+Set \(N_s=\mu_J(B(c,4s))\), which is positive since \(c\)
+is a marker.  Subdivide the band by the following rule.
+For an interval \(Q\) stop if it has no markers or if
+\begin{equation}\label{eq:stop}
+                  |Q|\le\delta s(\mu_J(Q)/N_s)^4.
+\end{equation}
+Otherwise cut in its middle fifth, avoiding markers and
+root projections, at a coordinate \(a\) with
+\[
+      \mu_J(B(a,l))\lesssim (l/|Q|)\mu_J(Q)
+                              \qquad(0<l\le |Q|/4).
+\]
+Use the same weak estimate, since the short intervals fit
+in \(Q\).  This process on a band is finite by its fixed
+positive minimum marker mass.  The open sides of \(c\)
+are covered, with endpoints counted only once.  Only a finite
+number of bands are relevant to the locations or markers.
+Locations projecting at \(c\) are treated at this node directly.
+
+A terminal interval \(Q\), of length \(l\), becomes a child
+if some location \(p\) in the node satisfies
+\begin{equation}\label{eq:active}
+   t_p=\Re p\in Q,\qquad d(p)\le\lambda\dist(t_p,\partial Q).
+\end{equation}
+A representative satisfying this condition will be
+chosen below for each child.  It belongs to
+the child's list, and \(Q\) contains a marker by
+\eqref{eq:active}, so it satisfies \eqref{eq:stop}.
+A child takes all locations with projection in \(Q\)
+and height at most \(l\).  All remaining locations are
+called free at the current node.  Every location is free
+at exactly one node, called its owner.  This designation
+is made on the original lists before any copies are put aside.
+
+At a median step every child contains at most half the markers
+of its parent.  Thus the depth is \(O(1+\log m)\), and
+all sums over children use finite lists.  At a child of an
+end node the representative has projection within
+\(2\lambda l\) of \(I\) and at distance comparable to \(s\)
+from the chosen end.  The split at \(\xi\) therefore puts
+the median at distance \(\gtrsim s\) from either end.
+This gives \(1-|c'|\ge10l\) for that child.  The inequality
+persists in later descendants by \(l\le\delta W\).
+
+The median count and the role of persistent boundaries are
+illustrated in Figure~\ref{fig:tree}.
+
+\input{cut}
+\subsection{Consequences of the cutting rule}
+Call a boundary in the interior of \(J\) made in this step
+a new cut.  We count \(c\) separately.  The following facts
+will be used several times.
+\begin{lemma}\label{lem:geometry}
+The following bounds are uniform over the tree.
+\begin{enumerate}
+\item The children from a band of scale \(s\) have
+\(\sum |Q|^{1/4}\le(\delta s)^{1/4}\), and in particular
+\(\sum|Q|\le\delta s\).  At a new cut \(a\) in or bordering
+that band,
+\begin{equation}\label{eq:boundary}
+    \mu_J(B(a,u))\lesssim (u/(\delta s))^{1/4}N_s
+                      \qquad(0<u\le s).
+\end{equation}
+The same estimate holds at any point of a terminal interval
+of length \(l\) in the band when \(l\le u\le s\).
+An outer side boundary inherited from \(J\) is excluded from
+the first assertion about new cuts.
+\item Fix \(A\ge1\), \(R>0\) and \(x\in\mathbb R\).
+Only \(O_A(1)\) nodes of length at least \(R\) have their
+center or a new cut within \(A R\) of \(x\).
+\item The sum of \(|J|^{1/4}\) over all nodes of length at
+most \(R\) meeting \(B(x,A R)\) is \(O_A(R^{1/4})\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the sum in part 1 apply \eqref{eq:stop} and disjointness.
+Any interval of length \(w\) occurring during the subdivision
+of a band has mass at most \(C(w/(\delta s))^{1/4}N_s\).
+Indeed its parent did not stop, the length ratio is bounded,
+and the assertion for the original band is immediate.
+For a point in a terminal cell of length at most \(u\), pass
+up to an ancestor of length between \(8u\) and \(20u\),
+using the whole band if shorter.  A radius-\(u\) interval about
+the point meets that ancestor and can go outside it only
+through its boundaries.  A cut creating such a boundary had
+parent length at least the ancestor length, and the short
+interval bound there applies through radius \(2u\).
+For a radial boundary use \eqref{eq:cut}, and through an
+inherited boundary there is no further mass of \(\mu_J\).
+If the band is shorter than \(8u\), use the bound by \(N_s\)
+directly.  This proves the terminal assertion.
+At a new subdivision cut and for \(u\) smaller than a fixed
+fraction of the length at creation, use the short interval
+estimate directly and the mass bound at that length.
+For larger \(u\) the ancestor argument just given applies,
+starting from the interval that was split.  This proves
+\eqref{eq:boundary}.  Numerical constants in the scale or radius
+on the right can be enlarged by fixed factors, using the
+correspondingly enlarged neighborhood in \(N_s\) if necessary.
+
+For part 2 put \(U=B(x,A R)\).  Every child has length
+\(\le\delta W\), and a child meeting \(U\) when its parent's
+center is in \(U\) has length \(O_A(R)\).
+A new cut \(a\) on the boundary of a child of length \(l\)
+is separated from both endpoints of its parent node \(J\)
+by at least \(c_2 l\) for an absolute \(c_2>0\).  This follows
+from the middle-fifth rule or, for a radial cut, from its
+position on its side of the center.
+Suppose a node has an inherited endpoint in \(U\).
+If it has a child of length much larger than \(A R\)
+meeting \(U\), this child has to start at the inherited
+endpoint.  Otherwise its nearer boundary would be a new cut
+in \(U\) contradicting the separation just proved.
+Such a child covers \(J\cap U\), so there is no event
+(center or new cut in \(U\)) in this node.
+In any chain of nodes of length much larger than \(A R\)
+meeting \(U\), one event puts an endpoint in \(U\) at the
+next node.  This property persists along the chain until
+it ends.  Thus there are at most two events on the chain.
+At most two of these long nodes can be incomparable, since
+their interiors are disjoint and meet \(U\).
+The remaining length range \(R\) to a fixed multiple of
+\(A R\) has bounded depth and boundedly many disjoint
+intervals meeting \(U\).  This proves part 2.
+
+For part 3 take maximal nodes of length at most \(R\)
+meeting \(U\).  Apart from possible root nodes their parents
+are longer than \(R\) and have a new cut within \((A+1)R\)
+of \(x\), by the child width.  By part 2 there are boundedly
+many such parents.  In a parent, the sum over bands of
+scales \(s\lesssim_A R\) is bounded by a geometric series.
+For the larger scales touching \(U\) there are only boundedly
+many bands.  Within each, the children in question have
+total marker count \(O_A((R/(\delta s))^{1/4}N_s)\) by
+part 1 at any of their points, using an enlarged radius
+covering all of them.  Sum \eqref{eq:stop} in fourth roots, which cancels
+the factor \(\delta^{-1/4}\).
+Finally, over the whole family of children of a node
+the sum of the fourth roots of lengths is at most
+\(C\delta^{1/4}W^{1/4}\) by the geometric series over bands.
+Take \(\delta\) sufficiently small and sum over descendants.
+\end{proof}

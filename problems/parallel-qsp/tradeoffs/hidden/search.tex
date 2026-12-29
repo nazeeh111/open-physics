@@ -1,0 +1,121 @@
+\section{Stopping at any requested tolerance}\label{sec:search}
+
+We complete the proof of Theorem~\ref{thm:queries}. All searches
+below use the public number $\beta=\delta/(hD)$ and integer data.
+Their purpose is to determine how many exchanges to take, without
+learning individual costs.
+
+\subsection{Measuring progress without measuring costs}
+Consider a phase with $R$ strictly negative pieces.
+At the right endpoint of piece $a$,
+\begin{equation}\label{eq:progress}
+           a< v-u<a+1,\qquad
+           \frac vw=v-u+\frac bw\in(a,a+2)
+\end{equation}
+by \eqref{eq:stripline}--\eqref{eq:access}, since just one index
+reaches an integer and $0<b<w$. At any such event the value
+of $\Phi$ equals that of the corresponding triangle at the
+perturbed mean. By convexity, reaching a fraction $\theta$ of
+the final index $v$ at the end of piece $R-1$ gives at least
+that fraction of the improvement in the phase. This holds
+also for a lower bound on $\theta$, because the pieces used
+are decreasing.
+
+The same conclusion holds for the true gaps if the lower
+bound on progress is uniform as $\varepsilon$ decreases to
+zero. All geometric decisions are fixed by sides of lattice
+lines. These sides do not change as the perturbation decreases.
+The affine values at the selected triangles converge to their
+true values. Pass to the limit in the resulting inequality
+on costs. This order of operations avoids dividing by a
+possibly vanishing true layer weight.
+
+\subsection{A general truncation rule}
+At $\delta=0$ use Proposition~\ref{prop:exact}. For
+$0<\beta<15/16$ put
+\[
+           N=\ceil{\frac{576k}{h\beta}}.
+\]
+Since $B=2\log q+17\le9D$, we have
+$N\ge64kB/\delta$ and $N\asymp 1+kL/\delta$.
+If $N\ge q$ use exact search. Otherwise, at the start of each
+phase stop if $|S|\ge N$, by Lemma~\ref{lem:truncate}.
+When $|S|<N$, test whether $R>N$ by asking for the sign on
+piece $N$. If $R\le N$, complete the phase by doubling and
+bisection as in Proposition~\ref{prop:exact} and continue.
+
+These completed phases together cost $O(\log(2N))$ signs.
+Indeed $|S_{a+1}|\ge|C_a|$ while $|S_a|<N$ at every such
+start. All but the last two long lengths, including the last
+update, are therefore below $N$. Each of the last two increases
+by at most a factor $1+N$. The doubling and product estimates
+of Proposition~\ref{prop:exact} now give the claim, including
+the one extra test per phase.
+
+If $R>N$, the end of this phase has regret at most
+$k(10B/N+1/q)$ by Lemma~\ref{lem:truncate}, because the next
+short length is at least $R-1$, or the solution is exact.
+Instead of completing this phase, search the integer grid
+\[
+          2^a(N+j),\qquad a=0,1,\ldots,\quad 0\le j<N
+\]
+through the first index above $2q$. Binary search finds
+the largest grid index $b'$ with strictly negative slope.
+The next grid value is at most $b'(1+1/N)$, so
+$R-1-b'\le(R-1)/N$. At the right endpoint of piece $b'$,
+\eqref{eq:progress} bounds the fraction still to travel by
+\[
+    \frac{R-1-b'+1}{R-1}\le\frac2N .
+\]
+For this estimate subtract the two values of $v-u$ so that
+$b/w$ cancels. Return that triangle. Its regret is bounded by
+the gap at the end of the phase plus $2/N$ times the entire
+phase improvement. The latter improvement is at most the
+elementary gap, so the returned regret is at most
+\[
+ k\left(\frac{10B}N+\frac1q+\frac2N(4B+1/q)\right)\le\delta,
+\]
+where $N<q$. The grid search uses
+$O(\log(2N)+\log\log(4q))$ signs. In this range
+$\alpha>1/16$, so $1+B_q(\alpha)\asymp1+\log\log(4q)$.
+This gives \eqref{eq:main} including the exact branch.
+
+\subsection{The narrow region near the threshold}
+For $\beta\ge15/16$ the first logarithm of \eqref{eq:main}
+is bounded. If $\log q<64$, exact search has bounded cost.
+Otherwise start with the table and triangle of
+Theorem~\ref{thm:five}. At $\alpha\le0$ they already suffice.
+For $0<\alpha\le1/16$ every later regret is at most $hD$.
+Restart the phase procedure there with a fixed cutoff
+$N_0=1024$. When $|S|\ge N_0$, return the triangle since
+\[
+              10B/N_0+1/q\le HD/2 .
+\]
+Complete phases of length at most $N_0$ exactly until the
+cutoff, termination or a longer phase is reached. Only a
+bounded number of signs have been used so far.
+
+At the first longer phase, its exact end has regret at most
+$hD/2$. Set $g=\fl{1/(4\alpha)}\ge4$. Binary search the
+indices $N_0g^a$ for $a=0,1,\ldots$ through the first beyond
+$2q$. Values beyond $2q$ can always be capped at $2q+1$.
+The largest strictly negative grid index $b'$ satisfies
+$R\le g b'$. At its right endpoint the fraction of progress
+is at least
+\[
+             \frac{b'}{R+1}\ge\frac1{g+1}\ge2\alpha .
+\]
+Return that triangle. The regret is bounded by
+$(1-2\alpha)hD+2\alpha(hD/2)=\delta$. The additional search
+costs $O(1+B_q(\alpha))$ since $\log g\asymp\log(4/\alpha)$.
+This proves the upper bound in Theorem~\ref{thm:queries}.
+
+The description uses exact public arithmetic and exact signs.
+One convenient interface supplies the tolerance as a rational
+multiple $\beta$ of $hD$. If instead $\delta>0$ is given
+directly, in the general rule one may round $N$ upwards within
+a factor two. In the narrow region one may increase $\alpha$
+by at most $q^{-2}$, clipping it below at $q^{-2}$ if necessary.
+Use the general rule if this crosses $1/16$. The cost changes
+by at most absolute factors in \eqref{eq:main}. Indeed the last
+term stays bounded for $\alpha\le2q^{-2}$.
