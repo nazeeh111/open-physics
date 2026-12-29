@@ -7,6 +7,7 @@
 - **See the problem in one graph.** On [page 2 of the Chebyshev paper](paper/powers.pdf#page=2), five samples suggest a cost near 5.04. The actual peak between them is 16.26. The [four-root example](powers/) shows how the optimum switches at power 17.
 - **Check the general result.** The [first paper](paper/direct.pdf) gives the constructive polynomial bound. The [quantitative paper](paper/quantitative.pdf) gives the strongest unrestricted two-thread upper bound in this series. The [interval count paper](paper/spread.pdf) improves the exponent when a small set of points covers the important regions.
 - **Compare measurement budgets.** The [Gaussian filter](reflection/) favors a direct product over signed Chebyshev products. At the original two-thread cap the [Chebyshev comparison](mismatch/) favors the direct product at order three and power one. Even powers and order one tie. The signed product dictionary wins on the remaining Chebyshev powers. Both comparisons use sufficient ideal trial bounds. A broader measurement model can change the winner.
+- **Compare the same two strategies on different targets.** The [Gaussian filter](combs/) is cheap as a single product. A mixture using a serial term is cheaper still. For the [cosine filter](tones/), two identical factors beat every such mixture at a specified trace tolerance. The comparison includes products of arbitrary degree, cancellation and both serial parities.
 
 ## Papers and source packages
 
@@ -26,9 +27,13 @@
 
 [Unequal degrees](paper/mismatch.pdf) · [LaTeX](paper/mismatch.tex) · [arXiv package](paper/arxiv/mismatch.tar.gz) · [Prescribed degrees](mismatch/) · [Nine-root proof](checks/nine/)
 
+[Sparse angular meshes](paper/mesh.pdf) · [LaTeX](paper/mesh.tex) · [arXiv package](paper/arxiv/mesh.tar.gz) · [Choose a sublist](meshes/) · [Gaussian comparisons](combs/)
+
+[When one product beats a mixture](paper/waves.pdf) · [LaTeX](paper/waves.tex) · [arXiv package](paper/arxiv/waves.tar.gz) · [Cosine comparisons](tones/)
+
 [Interval count bound](paper/spread.pdf) · [LaTeX](paper/spread.tex) · [arXiv package](paper/arxiv/spread.tar.gz) · [Finite marker counts](markers/) · [Limiting fractions](orbits/)
 
-**If you can choose the approximation, the cost can be bounded independently of degree.** The [fifth paper](paper/stability.pdf) keeps the degree fixed and the polynomial nonnegative on the whole real line. For an allowed uniform change $\delta$, write $L=1+\log(1/\delta)$. Some inputs force at least $c\sqrt L$ even after this change. For every input and every fixed $\eta>0$ we can achieve cost at most $C_\eta L^{1+\eta}$. These are worst-case bounds over all degrees.
+**If you can choose the approximation, the cost can be bounded independently of degree.** The [fifth paper](paper/stability.pdf) keeps the degree fixed and the polynomial nonnegative on the whole real line. For an allowed uniform change $\delta$, write $L=1+\log(1/\delta)$. Some inputs force at least $c\sqrt L$ even after this change. The [mesh theorem](paper/mesh.pdf) and the perturbation in the fifth paper give $CL\log^C(10L)$ for two threads, and $C_k L^{k-1}\log^{C_k}(10L)$ for every fixed $k$. These are worst-case bounds over all degrees.
 
 **Why it matters.** The [worked example](rings/) compares two degree-16,386 filters. Their values differ by at most $2^{-83\,609}$ on the entire interval. Both estimate the same high power of a density matrix with bias below 0.000567. Their best direct splits give 75,549,672 and 73,780 trials under the same ideal confidence rule. That is a change of about a thousandfold in the guarantee. No hardware performance is inferred.
 
@@ -65,6 +70,8 @@ The [companion on approximation and measurement](tradeoffs/README.md) makes the 
 - **Precision.** Theorem 2.1 proves a sharp worst-case change of order $\min\{\log D,D\delta^{1/(2D)}\}$ in the log of the optimal two-thread cost for a uniform input error $\delta$. Controlling the optimum to a fixed factor by uniform accuracy alone takes $2D\log_2 D+O(D)$ bits in the worst case. This statement allows an adverse perturbation. In Theorems 8.1 and 9.1 the algorithm chooses the nearby polynomial.
 - **Very fine meshes.** Under the lower count hypothesis above, Theorem 9.1 gives $K_2\le C_{c,\eta}(Dg)^{1+\eta}$ for every fixed $\eta>0$ uniformly over $1/D\le g\le1$. The exponent now applies even if $Dg$ grows more slowly than any power of $D$.
 - **Repeated Chebyshev roots.** For even $m$ and odd $p$ the optimum for $T_m^{2p}$ is $4.789267949\ldots+\Theta(m^{-2}+p^{-1/2})$. The [proof](paper/powers.pdf) gives an exact grid optimizer once $p\ge m-1$. The same list wins on the full interval for odd $p\ge36m^4$ and loses for $m-1\le p\le c m^4$ with a small absolute $c>0$. The trial comparison has a different threshold. At every odd power from 15 onward the best signed word sum at cap $mp/2$ costs 73,781 trials under the stated rule.
+- **A few roots cover the angle range.** Write the $D$ representative roots as $\cos(\phi+i b)$ with $0\le\phi\le\pi$. Look for a sublist with $|b|\le g$ and all angular gaps at most $g$, including the two end gaps. The [mesh theorem](paper/mesh.pdf) bounds $K_k$ by $C_k(Dg)^{k-1}\log^{C_k}(10Dg)$ if $1/D\le g\le1$. The other roots may be arbitrary. With two threads, $g=O(D^{-1/2})$ gives a square-root bound up to logarithms. Without a fine mesh the unrestricted question remains.
+- **Direct versus biased mixtures.** For even polynomial targets, the [cosine study](paper/waves.pdf) proves a sharp order-$D$ largest advantage in the squared outcome bound and the weighted cost. The theorem fixes $k$, the limiting ratio of serial to per-thread degree in $(0,2k)$ and a bias below the corresponding threshold. It concerns these two prices, with parallel products of squared Chebyshev polynomials and real serial contractions as the competing terms.
 - **Unequal degrees.** For $T_m^{2p}$, let $d$ be the difference of the two prescribed degrees. For $1\le d=o(m)$, the optimum tends to $4.789267949\ldots$ as both $m$ and $p$ grow. This includes the closest degrees at odd $mp$. At the opposite extreme, when the smaller degree $l$ is tiny compared with $m$, the [ninth paper](paper/mismatch.pdf) gives a sharp equivalent proportional to $m/l$. For any fixed number of prescribed positive degrees the order is $\max(1,m/l)$ with $l$ the smallest degree.
 - **Wider range of counts.** If $r=D^{o(1)}$, the [revised bound](paper/spread.pdf#page=3) gives $K_2\le D^{5/6+o(1)}$. This includes every fixed power of $\log D$. If the roots also stay a fixed distance from both ends, the upper exponent drops to $1/2+o(1)$. Here $r$ counts points meeting the test intervals. One may instead use the number of distinct roots, with a minimum of two. Without either restriction the sharp exponent remains open.
 - **What a marker count measures.** Even with the best split, the two factors can attain their largest magnitudes at different inputs. The test intervals indicate where an individual root is close enough to matter in the proof. For $T_m^2$ the smallest count is $(372/439)m+O(1)$. For $T_m^4$ it is exactly $m$, yet two identical factors give cost one. See the [proof of the fraction](orbits/) and the [34 finite examples](markers/). The local $\log\log D$ obstruction in the paper concerns a prescribed test set.
@@ -92,6 +99,8 @@ For a raw input the direct outcome scale is $A=\|R\|_\infty K_k^2$ after normali
 
 | Case | Verified comparison |
 | --- | --- |
+| [Gaussian weight with oscillations](combs/), $m=64$, $p=256$ | 73,780 trials for an optimal product, 8,182,269 for dividing the oscillating roots equally and 295,120 for the best signed sum of squared Chebyshev products. Adding bounded odd serial polynomials cuts the optimum to 52. All estimates are unbiased for the same polynomial trace. |
+| [Cosine filter](tones/), frequency 4096 | Two direct filters of degree 4300 need 73,780 trials under the rule. Even with trace bias 0.001 allowed, every mixture of squared Chebyshev products and bounded real serial polynomials through degree 4300 needs at least 28,881,610 under the rule. At twice the serial cap the lower bound is 2,972,116. The direct trace bias is below 0.000002. |
 | $T_9^{202}$, two threads | Raising the larger degree from 455 to 456 reduces the [optimal direct trial bound](mismatch/) from 11,593,180 to 1,196,151. The second split requires a higher degree cap. |
 | $T_9^{5970}$, two threads | The new [optimal list](checks/nine/) saves three direct trials at the switch. A signed sum at the same cap needs 73,781 trials by the same rule. For an angular Gaussian target, the bias budget instead allows two identical filters at a total of 75,670 trials. |
 | $T_{2m}^2$, two threads | The split by sign can cost exponentially much. The minimum is exactly $3+2\sqrt2$. A signed expansion can be cheaper still. |
@@ -121,6 +130,9 @@ Theorem 9.2 of the first paper gives a growing-width separation even for a large
 | [Quartic filters](quartic/) · [certified comparisons](quartic/certified.csv) | Thirteen symbolic solutions with exact direct factors, continuous norms, optimal signed expansions, trial and query comparisons. Nine have additional power-basis and dictionary checks. |
 | [Reflected search](reflection/certified.csv) · [Marker counts](markers/certified.csv) | Eleven Gaussian optimizers with continuous norms, approximation errors and resource prices. Matching cover and disjointness certificates on 34 inputs. |
 | [Chebyshev powers](powers/README.md) · [direct](powers/certified.csv) · [signed](powers/pricing/certified.csv) | 53 continuous-norm certificates and 27 linear programs. Separate readers also check the large-power construction and the [four-root transition](checks/powers/). |
+| [Mesh certificates](meshes/) · [636 brackets](meshes/certified.csv) | A path and a distance bound optimize the angular spacing for every budget on 34 inputs. |
+| [Gaussian weighting](combs/) · [counts](combs/certified.csv) · [resources](combs/resources.csv) | Optimal direct, signed and mixed trial prescriptions in 21 examples at two tolerances. Independent checks of the continuous maxima and exact expansions. |
+| [Cosine filters](tones/) · [bounds](tones/certified.csv) | Eleven continuous error proofs and lower bounds on all mixtures at two serial caps. A separate real cosine calculation checks the largest lower certificates. |
 | [Unequal degrees](mismatch/) · [direct](mismatch/direct/certified.csv) · [loads](mismatch/loads/certified.csv) · [signed](mismatch/pricing/certified.csv) | 113 optimal splits, 19 allocations and 32 rational linear programs. Two independent calculations check the change at nine roots. |
 | [Chebyshev marker limits](orbits/certified.csv) · [Proofs and method](orbits/) | Eleven ranges with constant limiting fraction. The two chains at $A=e$ use 744 centers. An independent reader verifies the radius bounds and both closing steps. |
 | [Software guide](software/README.md) · [audit](AUDIT.md) | Reproduction commands, resumption, assumptions, checks against altered data and limitations |
@@ -153,6 +165,12 @@ python3 -BO ../checks/nine/weights.py
 python3 -BO ../checks/nine/figures.py --check ../paper/mismatch.tex
 python3 -BOu odd_words.py ../mismatch/pricing
 python3 -BOu degree_batch.py ../mismatch
+python3 -BOu mesh_batch.py ../meshes
+python3 -BOu comb_batch.py ../combs
+python3 -BOu tone_batch.py ../tones
+python3 -BO ../tones/replay.py
+python3 -BO figures_mesh_wave.py mesh --check ../paper/mesh.tex
+python3 -BO figures_mesh_wave.py waves --check ../paper/waves.tex
 python3 -BO ../markers/figure.py --check ../paper/spread.tex
 python3 -BOu marker_orbit.py ../orbits
 python3 -BO marker_orbit_check.py ../orbits/chebyshev.json --e
@@ -185,4 +203,4 @@ All shot counts are sufficient theoretical bounds. Approximation and implementat
 
 ## Contributions and status
 
-Nazeeh Abdul-Hadi set the research objective, comparison priorities and publication requirements. OpenAI Codex developed mathematical arguments, implementations, formal proofs, experiments and manuscript drafts with fresh-context AI reviews. The repository records these as preprint results pending external review. All six TeX packages are prepared for submission. No arXiv submission is implied.
+Nazeeh Abdul-Hadi set the research objective, comparison priorities and publication requirements. OpenAI Codex developed mathematical arguments, implementations, formal proofs, experiments and manuscript drafts with fresh-context AI reviews. The repository records these as preprint results pending external review. The eleven articles listed above have standalone TeX source packages. No arXiv submission is implied.
