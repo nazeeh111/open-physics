@@ -1581,3 +1581,25 @@ example {c o x : ℝ} (hc : c ≤ (1/240 : ℝ)^2*x)
 #print axioms Cloning.Routing.polarThreshold
 #print axioms Cloning.Routing.separate
 #print axioms Cloning.Routing.equalityMass
+
+/-- The loss for the old fourth-label positions is strict at every
+relative displacement below one. -/
+example {X ell L a : ℝ} (ha : a < 1) (he : ell ≤ a*X)
+    (hl : X-ell ≤ 4*L) (hz : L = 0) (hx : 0 ≤ X) : X = 0 :=
+  Cloning.Completion.fourthLabel ha he hl hz hx
+
+#print axioms Cloning.Completion.transfer
+#print axioms Cloning.Completion.rounding
+#print axioms Cloning.Completion.clear
+#print axioms Cloning.Completion.projectionDifference
+#print axioms Cloning.Completion.recheck
+#print axioms Cloning.Completion.cost
+#print axioms Cloning.Completion.switch
+#print axioms Cloning.Completion.pivot
+#print axioms Cloning.Completion.errorPair
+#print axioms Cloning.Completion.rowBound
+#print axioms Cloning.Completion.netMargin
+#print axioms Cloning.Completion.score
+#print axioms Cloning.Completion.sharp
+#print axioms Cloning.Completion.oldPositions
+#print axioms Cloning.Completion.fourthLabel
