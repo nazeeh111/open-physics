@@ -10,6 +10,13 @@
 
 [Illustrated paper](paper/retained.pdf) · [LaTeX](paper/retained.tex) · [arXiv source bundle](paper/arxiv/retained.tar.gz) · [Exact checks](certificate/short/README.md) · [Lean coverage](lean/README.md#combining-signed-words-of-length-at-most-four)
 
+**[Test your own channels](checks/strategy/README.md).** The checker finds the best input state for fixed responses, compares its score with the cubic benchmark or a decimal, and produces a witness. A second calculation verifies the characteristic polynomial and plays the state through the channels. It accepts unequal input dimensions, complex Kraus matrices in the documented exact format and joint processing of the two outputs.
+
+```sh
+python3 -IB checks/strategy solve checks/strategy/cubic.json --json |
+  python3 -IB checks/strategy verify checks/strategy/cubic.json -
+```
+
 **How to read the proof.** Figure 1 shows the two Bell pairs tested for each question. Figure 2 enlarges the remaining interval. Figure 3 shows the share of long words in each class of error terms. Figure 4 explains why four rational inequalities cover every possible value in the range being excluded. The three-cycle strategy could already be optimal.
 
 Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The commuting value is $\omega_{\rm c}$. As of 29 December 2026,
