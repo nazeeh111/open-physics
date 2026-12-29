@@ -1,0 +1,99 @@
+\definecolor{ink}{HTML}{203047}
+\definecolor{sea}{HTML}{006864}
+\definecolor{rust}{HTML}{A04419}
+\definecolor{ice}{HTML}{DAEFEB}
+\definecolor{lightgold}{HTML}{FAE5C9}
+\definecolor{chalk}{HTML}{CED7DC}
+\tikzset{fine/.style={line width=.56pt}, strong/.style={line width=1.02pt},
+  mathlabel/.style={font=\small}, guide/.style={font=\footnotesize\sffamily,
+  align=center,text=ink},pointer/.style={fine,-{Stealth[length=3.3pt,width=3.3pt]}}}
+\newcommand{\regionplot}{%
+\begin{tikzpicture}[x=1cm,y=1cm,color=ink,line join=round]
+\fill[ice] (0,0) -- plot[domain=.468405:1,samples=65,variable=\s]
+                ({11.4*(1-\s*\s)},{4.6*\s}) -- cycle;
+\fill[lightgold] (0,0)--(11.4,0)--(11.4,.60228)--cycle;
+\foreach \u in {2.85,5.7,8.55,11.4}
+ \draw[chalk,densely dotted] (\u,0)--(\u,4.62);
+\foreach \u in {1.15,2.3,3.45,4.6}
+ \draw[chalk,densely dotted] (0,\u)--(11.4,\u);
+\draw[ink,strong] plot[domain=0:1,samples=82,variable=\s] ({11.4*(1-\s*\s)},{4.6*\s});
+\draw[sea,strong] (0,0)--(11.4,2.76028);
+\draw[rust,strong,dashed] (0,0)--(11.4,.60228);
+\draw[ink,pointer] (0,0)--(11.92,0);
+\draw[ink,pointer] (0,0)--(0,4.99);
+\foreach \u/\v in {2.85/0.05,5.7/0.10,8.55/0.15,11.4/0.20}
+ {\draw[fine] (\u,0)--(\u,-.07);
+  \node[font=\footnotesize,below] at (\u,-.05) {$\v$};}
+\foreach \u/\v in {1.15/0.25,2.3/0.50,3.45/0.75,4.6/1}
+ {\draw[fine] (0,\u)--(-.07,\u);
+  \node[font=\footnotesize,left] at (-.05,\u) {$\v$};}
+\filldraw[ink] (0,0) circle(1.6pt);
+\node[below left,font=\footnotesize] at (0,0) {$0$};
+\node[guide] at (5.7,-.65) {Single-site weight $a=A_1$};
+\node[guide,anchor=west] at (.23,4.93) {Pair norm $\sqrt b=\sqrt{A_2}$};
+\node[guide,text=sea] at (3.17,2.62) {Region left open\\by these two tests};
+\node[mathlabel] at (8.4,4.02) {$5a+b=1$};
+\draw[ink,pointer] (7.35,3.95)--(6.12,3.17);
+\node[guide,text=sea] at (9.93,3.28) {Code bound};
+\draw[sea,pointer] (9.89,3.05)--(9.69,2.4);
+\node[guide,text=rust] at (5.35,.87) {Product bound};
+\draw[rust,pointer] (6.56,.78)--(7.26,.405);
+\end{tikzpicture}}
+
+\newcommand{\patternpicture}{%
+\begin{tikzpicture}[x=1cm,y=1cm,color=ink]
+\tikzset{axisA/.style={circle,draw=sea,fill=sea,inner sep=0pt,minimum size=5.4pt},
+axisB/.style={draw=rust,fill=lightgold,inner sep=0pt,minimum size=6.2pt},
+axisC/.style={draw=ink,fill=white,rotate=45,inner sep=0pt,minimum size=5.6pt}}
+\foreach \x/\title in {0/{Triangle $w$},4.2/{Determinant $z$},8.4/{Product $u$}}{
+ \node[guide] at (\x+1.55,1.91) {\title};
+ \foreach \j in {0,1,2}
+  {\draw[chalk,fine] (\x+.47,.56*\j)--(\x+2.68,.56*\j);}
+}
+\foreach \x in {0,8.4}{
+ \foreach \j/\site in {0/i,1/j,2/k}
+ {\node[font=\footnotesize] at (\x+.76+.79*\j,1.48) {$\site$};}
+}
+\foreach \x/\l in {0/{R_2},4.2/{R_2},8.4/{R_1}}{
+  \node[font=\footnotesize] at (\x+.10,1.12) {$\l$};
+  \node[font=\footnotesize] at (\x+.10,.56) {$R_2$};}
+\foreach \x in {0,4.2}{\node[font=\footnotesize] at (\x+.10,0) {$R_2$};}
+\node[font=\footnotesize] at (8.5,0) {$R_3$};
+\foreach \x/\b/\t in {.76/0/1.12,1.55/.56/1.12,2.34/0/.56,
+ 9.16/0/1.12,9.95/0/.56,10.74/0/.56}
+ {\draw[sea,strong] (\x,\b)--(\x,\t);
+ \node[axisA] at (\x,\b) {}; \node[axisA] at (\x,\t) {};}
+\foreach \x/\site in {5.36/i,6.15/j}{
+ \node[font=\footnotesize] at (\x,1.48) {$\site$};
+ \draw[fine,ink,dotted] (\x,0)--(\x,1.12);
+ \node[axisA] at (\x,1.12) {};
+ \node[axisB] at (\x,.56) {};
+ \node[axisC] at (\x,0) {};
+}
+\node[guide] at (1.55,-.48) {Three pairs};
+\node[guide] at (5.75,-.48) {One pair, three axes};
+\node[guide] at (9.95,-.48) {A site and its opposite pair};
+\end{tikzpicture}}
+
+\newcommand{\countpicture}{%
+\begin{tikzpicture}[x=1cm,y=1cm,color=ink]
+\foreach \x/\title in {0/{One shared site},6.48/{No shared sites}}{
+ \node[guide] at (\x+2.34,2.03) {\title};
+ \draw[sea,strong] (\x,1.00) to[bend left=54] (\x+.78,1.00);
+ \node[font=\footnotesize,text=sea] at (\x+.39,1.58) {$d_{ij}$};}
+\filldraw[fill=lightgold,draw=rust,rounded corners=6pt]
+ (.46,.68) rectangle (2.66,1.31);
+\filldraw[fill=lightgold,draw=rust,rounded corners=6pt]
+ (7.73,.68) rectangle (9.93,1.31);
+\foreach \x/\ls in {0/{i,j,k_1,k_2,\ell,\cdot,\cdot},6.48/{i,j,\ell,k_1,k_2,\cdot,\cdot}}{
+ \foreach \name [count=\n from 0] in \ls {
+ \node[font=\small,fill=white,circle,inner sep=.5pt,minimum size=13pt,draw=ink,fine]
+      at (\x+.78*\n,1.0) {$\name$};}}
+\node[font=\footnotesize,text=rust] at (1.56,.41) {$h_{\{j\}\cup K}$};
+\node[font=\footnotesize,text=rust] at (8.82,.41) {$h_{\{\ell\}\cup K}$};
+\draw[ink,fine] (2.92,.59)--(2.92,.49)--(4.89,.49)--(4.89,.59);
+\node[guide] at (3.91,.15) {$3$ choices for $\ell$};
+\node[guide] at (2.34,-.48) {$V\le 3L_1$};
+\node[guide] at (8.82,-.04) {$2$ edge orders $\times$ $3$ choices for $\ell$};
+\node[guide] at (8.82,-.48) {$V\le 6L_0$};
+\end{tikzpicture}}

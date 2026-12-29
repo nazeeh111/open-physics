@@ -22,6 +22,14 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## Correlations of pairs
+
+For a code with nonzero single-site Pauli mean, the pair norm exceeds three times the sum of the squared single-site means. A pair norm of zero forces every single-site mean to vanish. That implication does not follow merely from the classical relationship between a joint distribution and its marginals.
+
+The [proof](correlations/correlations.pdf) uses a parameter $t$ at least as large as the pair norm. It bounds contractions of the Pauli coefficients on one, two and three sites. In one contraction, two triples can change a site or share all three sites and change two axes. Controlling those contributions together gives a stronger bound than the two separate estimates.
+
+The code supplies 56 averaged moments from three copies. Averaging is justified on the entire subspace, with the same image in each factor. A [list of 29 directions](correlations/directions.tex) and seven scalar tests determines the certificate. Substituting $t=10000 A_1/3333$ on the putative violating side makes the final expression negative, including at $A_2=0$. The [exact comparison](correlations/checks/README.md) uses independent Pauli and swap expansions. The proof imposes no symmetry or purity hypothesis.
+
 ## Four outcomes in an entangled basis
 
 A word with four outcomes in a complete stabilizer basis would give either a binary plane or four affinely independent strings. The [five-check theorem](nullity/nullity.pdf) already excludes the plane for any code. The [five-outcome theorem](outcomes/outcomes.pdf) excludes the second possibility under purity. The assumption is on the chosen word. Neither companion is required to have small support.

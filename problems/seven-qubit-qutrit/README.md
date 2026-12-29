@@ -24,11 +24,15 @@
 
 [Stabilizer measurements on pure seven-qubit qutrit codes require at least five outcomes](outcomes/outcomes.pdf) · [LaTeX](outcomes/outcomes.tex) · [Source and verification programs](outcomes/arxiv/outcomes.tar.gz) · [Illustrated guide](outcomes/README.md)
 
+[Pair correlations required to encode a qutrit in seven qubits](correlations/correlations.pdf) · [LaTeX](correlations/correlations.tex) · [Source with exact checks](correlations/arxiv/correlations.tar.gz) · [Illustrated guide](correlations/README.md)
+
 ## A quick way into the results
 
 Start with the [illustrated reading guide](nullity/README.md#a-short-route-through-the-paper) for a restriction that applies to **each** encoded state. The question is whether three states can meet all 210 error tests at once. [Page 2](nullity/nullity.pdf#page=2) shows those tests as a single three-by-three matrix. [Page 24](nullity/nullity.pdf#page=24) explains the remaining gap.
 
 For a pure code, [Figure 1](outcomes/outcomes.pdf#page=2) shows what changes when the measurement basis is entangled. The [worked example](outcomes/outcomes.pdf#page=13) shows how three equations force a two-by-two determinant to vanish.
+
+The [correlation plot](correlations/correlations.pdf#page=2) applies even when the error averages are nonzero. It shows why independent statistics on every pair would force all 210 averages to vanish.
 
 ## The problem
 
@@ -40,6 +44,16 @@ $$
 $$
 
 The last equality is required for all 21 weight-one and 189 weight-two Paulis. The scalar may depend on the Pauli. No assumption about reality, purity, stabilizers or permutation symmetry is part of the problem.
+
+## How large must the pair correlations be?
+
+Let $A_1$ be the sum of the squares of the 21 single-qubit Pauli expectations, and $A_2$ the corresponding sum for the 189 pairs of axes at distinct sites. Every unit codeword has the same two lists. The [new bound](correlations/correlations.pdf#page=1) gives
+
+$$
+\sqrt{A_2}\ \ge\ \frac{10000}{3333}A_1 .
+$$
+
+A product of the single-qubit marginals on every pair would give $\sqrt{A_2}\le\sqrt{3/7}\,A_1$. Both can hold only when $A_1=A_2=0$. The [proof](correlations/README.md) permits arbitrary complex subspaces and prints all 36 directions needed to reconstruct its rational certificate. It leaves the pure case and part of the impure case open.
 
 ## What would a single error do?
 
@@ -79,7 +93,7 @@ See the [general support bound](support/support.pdf), the [guide to the stronger
 
 This also limits measurements in an entangled basis. Measure seven commuting, independent Pauli checks. At least four strings of answers must remain possible on every input. If there are exactly four, their bitwise exclusive-or must be nonzero. See the [guide](nullity/README.md) for why this leaves the existence question open.
 
-**In a pure code at least five strings must remain possible.** The [new paper](outcomes/outcomes.pdf) rules out the last four-string configuration. The proof tests whether a state with these four outcomes can be accompanied by two more independent columns. It allows an entangled stabilizer basis, arbitrary local rotations and arbitrary complex amplitudes. The [guide](outcomes/README.md) compares the four bounds for separate and joint measurements. The case of four outcomes with nonzero local Pauli averages remains open.
+**In a pure code at least five strings must remain possible.** The [five-outcome paper](outcomes/outcomes.pdf) rules out the last four-string configuration. The proof tests whether a state with these four outcomes can be accompanied by two more independent columns. It allows an entangled stabilizer basis, arbitrary local rotations and arbitrary complex amplitudes. The [guide](outcomes/README.md) compares the four bounds for separate and joint measurements. The case of four outcomes with nonzero local Pauli averages remains open.
 
 ## Which products of one-qubit gates could preserve the code?
 
@@ -162,7 +176,7 @@ python3 -I -B checks/paper.py --replay
 
 The last command rebuilds the main paper and also needs pdfLaTeX. It unpacks the source bundle in a temporary directory, checks every member, compiles the paper and runs the proofs from the extracted files. See the [verification instructions](checks/README.md) for individual checks and the [Lean instructions](lean/README.md) for formal coverage.
 
-Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction), [spectra and symmetries](axes/README.md#reproduction), [transversal groups](orders/README.md#reproduction), [individual codewords](support/README.md#reproduction), [classical distance](separation/README.md#reproduction), [product probabilities](probability/README.md#reproduction), [pure-code support and nullity](sparse/README.md#reproduction), [five checks on one word](nullity/README.md#reproduction) and [stabilizer measurements](outcomes/README.md#reproduction).
+Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction), [spectra and symmetries](axes/README.md#reproduction), [transversal groups](orders/README.md#reproduction), [individual codewords](support/README.md#reproduction), [classical distance](separation/README.md#reproduction), [product probabilities](probability/README.md#reproduction), [pure-code support and nullity](sparse/README.md#reproduction), [five checks on one word](nullity/README.md#reproduction), [stabilizer measurements](outcomes/README.md#reproduction) and [pair correlations](correlations/README.md#reproduction).
 
 [One missing single-site test](checks/one.txt) and [one missing pair test](checks/two.txt) are explicit $128\times 3$ sign tables. Divide by $\sqrt{128}$. They are negative controls for the full problem. The required failures are `IIIIIIX` and `IXXIIII` respectively. The leftmost letter acts on bit zero of a row number. The [direct checker](checks/candidate.py) also accepts a new matrix in the documented Gaussian-integer format.
 
