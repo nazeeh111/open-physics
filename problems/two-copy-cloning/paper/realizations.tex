@@ -1,0 +1,1460 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,hmargin=1.30in,vmargin=1.15in,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{17364D}
+\definecolor{Sea}{HTML}{00675E}
+\definecolor{Brick}{HTML}{9F411D}
+\definecolor{GreyLine}{HTML}{70828C}
+\tikzset{tag/.style={font=\small\sffamily,text=Ink,inner sep=1.5pt},
+  stepdir/.style={->,draw=GreyLine,line width=.65pt},
+  edgeline/.style={draw=Ink,line width=.75pt},
+  keyline/.style={draw=Sea,line width=1.15pt}}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Which channels admit compatible readouts in two-copy quantum cloning?}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Id}{I}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\title[Compatible readouts in two-copy cloning]{Which channels admit compatible readouts\\in two-copy quantum cloning?}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Quantum cloning game, joint measurability, unitary dilation,
+positive semidefinite completion, diamond norm}
+\begin{document}
+
+\begin{abstract}
+In two-copy quantum cloning a sharp score bound applies when
+the tested bits commute and certain pairs of projections satisfy
+an angle condition. Given only the local channels, we determine
+whether any common unitary realization has these properties.
+The criterion is a semidefinite feasibility test. Three overlapping positive matrices
+of order $3n$ suffice for the angle part of each test on an
+$n$-dimensional input. Every feasible tuple has a common realization
+of total dimension $16n$, optimal in the worst case.
+For a closed set of allowed angles containing both endpoints, the
+largest missing interval determines the exact worst-case cost of
+imposing the constraint while keeping the endpoint channel fixed.
+For the cloning cutoff this cost in diamond norm is
+$1-\sqrt{7/8}$ in every input dimension at least two.
+We determine the sharp tradeoff when the endpoint can change
+as well. A qubit family gives equality and an exact noise
+threshold. The unrestricted cloning value remains open.
+\end{abstract}
+\maketitle
+
+\section{From a strategy to a local question}\label{sec:start}
+
+Suppose the six relevant channels of a two-copy cloning strategy
+are specified by Kraus matrices. Can the sharp bound for compatible
+readouts be used? The bound refers to four bits measured on a
+larger space, and even to the action of an output flip on that
+space. A particular choice of extra registers may fail the test.
+We characterize exactly when some choice works. The input to the
+decision is a triple of channels for each player. Neither the
+initial state nor a proposed unitary extension is required.
+
+\subsection{The game}
+The referee holds qubits $R_1,R_2$ of an arbitrary state shared
+with Alice and Bob. Independently of this state the referee draws
+a uniform two-bit string and sends it to both players. Without
+communication, each player applies a local channel depending
+on the pair and returns two qubits. At each position the referee
+tests the corresponding output of Alice for a zero and of Bob
+for a one, together with the referee qubit at that position.
+Both projections onto $(\ket{00}+\ket{11})/\sqrt2$ must succeed.
+All private dimensions are finite and the channels may couple
+the two positions.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[every node/.style={tag}]
+\node[anchor=east] at (0,1.54) {Question};
+\node[anchor=east] at (0,.78) {Alice};
+\node[anchor=east] at (0,0) {Bob};
+\foreach \i/\q in {0/00,1/01,2/10,3/11}{
+ \node[font=\small\sffamily\bfseries] at (1.35+2.4*\i,1.54) {\q};
+}
+\foreach \i/\y/\z in {0/.78/{Both},1/.78/{First},2/.78/{Second},
+ 1/0/{Second},2/0/{First},3/0/{Both}}{
+ \node[draw=Sea,fill=Sea!5,minimum width=20mm,minimum height=5.6mm,rounded corners=2pt] at
+ (1.35+2.4*\i,\y) {\z};}
+\node at (1.35,0) {Unused};
+\node at (8.55,.78) {Unused};
+\draw[draw=Brick,line width=.8pt] (2.61,-.43)--(2.61,-.56)--(7.29,-.56)--(7.29,-.43);
+\node[text=Brick] at (4.95,-.88) {Mixed questions};
+\end{tikzpicture}
+\caption{Outputs tested in the four questions. Each player
+supplies one two-qubit channel and two one-qubit marginals.
+Discarding the other outputs leaves all winning probabilities
+unchanged.}
+\label{fig:questions}
+\end{figure}
+
+Colisson Palais, Escol\`a-Farr\`as and Speelman~\cite{CES} introduced
+the game. Naig and Fenner~\cite{NF} proved the bounds
+\mbox{$(5+\sqrt{17})/16\le\omega_2\le(11+\sqrt{65})/32$}
+for its unrestricted two-copy value. Write
+\[
+ \omega_*=\tau/16=0.5748151562\ldots,\qquad
+ \tau^3-14\tau^2+47\tau-26=0,\quad 9<\tau<10.
+\]
+The strategy of Xiang and Patel~\cite{Xiang,Patel} attains
+$\omega_*$. Peng~\cite{Binary} credits skippyssk with the earlier
+three-cycle construction. The bound
+\mbox{$\omega_2<0.57488966429732551$} is proved in~\cite{Sharp}.
+
+\subsection{The local data}
+Fix one player with input $\HH=\C^n$, $n\ge1$. Write $\EE$
+for the channel returning both qubits when this player alone
+is tested. We call this question an \emph{endpoint}.
+Write $\BB_k$ for the channel to output qubit $k$ at the mixed
+question testing this player there. Thus $\BB_1$ is at 01 for
+Alice and 10 for Bob. For $\BB_2$ the assignments are exchanged.
+Our data are exactly $(\EE,\BB_1,\BB_2)$. We put no requirements
+on correlations with outputs that are discarded in Figure~\ref{fig:questions}.
+
+A common realization consists of an isometry
+$V:\HH\to\KK=\C^2\otimes\C^2\otimes\LL$ and a unitary on $\KK$
+for each of the three settings. Apply $V$, apply the unitary
+for that setting, and trace out all but the specified outputs.
+This must give the supplied channels on every input. In
+particular, the entire endpoint channel is fixed, including
+its off-diagonal matrix elements.
+
+An output bit denotes the projection onto outcome one pulled
+back by its setting's unitary to $\KK$, before compression by $V$.
+Denote the two endpoint bits by $P_1,P_2$ and the two mixed
+bits by $Q_1,Q_2$. Write $T_k$ for the Pauli $X$ flip pulled
+back by the mixed unitary at $k$. We ask for
+\begin{enumerate}
+\item pairwise commutation of $P_1,P_2,Q_1,Q_2$, and
+\item for each $k$, with $Z=I-2P_{3-k}$ and $Z'=T_kZT_k$,
+\begin{equation}\label{eq:cut}
+ \spec\big((ZZ'+Z'Z)/2\big)\ \subseteq\ [-1,h_k]\cup\{1\},
+       \qquad -1\le h_k\le1 .
+\end{equation}
+\end{enumerate}
+We refer to these as the readout conditions. A Hermitian unitary
+is called a reflection. On a principal plane for the projections
+$(I-Z)/2,(I-Z')/2$ at angle $\theta$, the scalar in
+\eqref{eq:cut} is $\cos(2\theta)$. See Section~\ref{sec:planes}
+for a direct decomposition. The choice $h_k=1$ leaves that
+flip unrestricted. At $h_k=1/8$, the allowed squared principal
+cosines are at most $9/16$ or exactly one.
+
+\begin{theorem}\label{th:main}
+The local data have a realization satisfying the readout
+conditions if and only if the semidefinite test of
+Section~\ref{sec:test} is feasible. For rational $h_k$ its
+coefficients are rational in the real and imaginary parts
+of the channel data. One can always take
+\[
+             \dim\LL=4n,\qquad \dim\KK=16n .
+\]
+These dimensions are necessary in the worst case, even when
+$h_1=h_2=-1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:game}
+For each mixed question designate either Alice or Bob.
+For that question use $h_k=1/8$ on the designated player at
+the tested position $k$ and use $1$ on the other player.
+If both local tests are feasible for any of the four choices
+of designations, then the winning probability is at most
+$\omega_*$ for every initial state. The maximum over this
+class of strategies is $\omega_*$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:main} separately to the two players.
+Local isometries preserve the initial state's referee marginal.
+Equality of the tested channels preserves its score.
+The hypotheses are now those of the angle theorem
+in~\cite[Theorem 1.2]{Read}. Its upper bound applies,
+and the attaining permutation strategy has commuting bits
+and commuting conjugate bits, so every designation works.
+\end{proof}
+
+\subsection{Scope and prior work}
+Zhang and Cui~\cite{ZC} proved the sharp bound when the original
+bits commute and each of two additional conjugated bits per player
+commutes with all four originals. The angle comparison
+in~\cite{Read} uses the same original bits and restricts just
+one pair per mixed question. Our contribution is to characterize
+the tested channels covered by the latter hypothesis and to
+measure the cost of imposing it. Failure for every designation
+makes no assertion about the score of the proposed strategy.
+
+Joint measurability of positive operator valued measures
+can be expressed using commuting projective dilations
+\cite{MGM,PDU}. We use this fact in an explicit form. The
+angle requirement also depends on a mixed output coherence,
+which joint measurability of the computational outcomes alone
+cannot determine. The construction uses positive matrix
+completion on a triangulated cycle, a special case of the
+theory in~\cite{GJSW,Dancis}. We include the short completion
+proof to track dimensions and singular cases.
+
+\section{The semidefinite test}\label{sec:test}
+
+All matrices below act on $\HH$ unless several copies are shown.
+The symbol $\succeq0$ means positive semidefinite. For an
+operator $D$ put $\Rea D=(D+D^*)/2$. Write $\Phi^*$ for
+the trace adjoint of a channel $\Phi$. Form the effects and
+coherences
+\begin{equation}\label{eq:data}
+ E_u=\EE^*(\ket u\bra u),\qquad
+ F_{ks}=\BB_k^*(\ket s\bra s),\qquad
+ C_k=\BB_k^*(\ket0\bra1).
+\end{equation}
+Here $u$ is a bit pair and $s$ a bit. In particular
+$\mat{F_{k0}}{C_k}{C_k^*}{F_{k1}}\succeq0$.
+With Kraus matrices $L_j$ the rule for forming each entry is
+$\Phi^*(M)=\sum_j L_j^* M L_j$.
+
+\subsection{One common measurement}
+Find sixteen positive semidefinite matrices $D_{u,b}$ with $u,b\in\{0,1\}^2$
+such that
+\begin{equation}\label{eq:joint}
+ \sum_b D_{u,b}=E_u,\qquad
+ \sum_{u,b:\ b_k=s}D_{u,b}=F_{ks}\quad(k=1,2).
+\end{equation}
+Both mixed tests must use \emph{the same} $D$. Its sum is $I$.
+For a fixed $k$ write
+\begin{equation}\label{eq:marg}
+ R_{st}=\sum_{u,b:\ b_k=s,\ u_{3-k}=t}D_{u,b}.
+\end{equation}
+The first index records the mixed bit. The second records the
+endpoint bit on the other wire. In the rest of this section apply
+the following test once for each $k$, using $h=h_k$.
+
+\subsection{Separate the part where the two reflections agree}
+Choose
+\begin{equation}\label{eq:common}
+ K_t=\mat{A_t}{J_t}{J_t^*}{B_t}\succeq0,\qquad
+ a_t=R_{0t}-A_t\succeq0,\quad b_t=R_{1t}-B_t\succeq0
+ \quad(t=0,1).
+\end{equation}
+Put
+\[
+          a=a_0+a_1,\quad b=b_0+b_1,\quad C=C_k-J_0-J_1 .
+\]
+The matrices $K_t$ account for the isolated point $1$
+of~\eqref{eq:cut}. When $h=1$ that point also belongs to
+the interval.
+
+\subsection{Complete three triangles}
+Use five names $u,v,z,y,x$ for block indices, local to this
+step. Denote a block by $[r,s]$ with $[s,r]=[r,s]^*$.
+Fix the following entries and Hermitian parts.
+\begin{align}
+ [u,u]=[x,x]&=a,& [v,v]=[y,y]=[z,z]&=b,\label{eq:diag}\\
+ [u,v]=[x,y]&=C,& \Rea[y,z]&\preceq h b,\label{eq:edge}\\
+ \Rea[u,x]&=a_0-a_1,&\Rea[v,z]&=b_0-b_1 .\label{eq:edge2}
+\end{align}
+For a list $L$ let $G_L=([r,s])_{r,s\in L}$. Require
+\begin{equation}\label{eq:tris}
+          G_{xuv}\succeq0,\qquad G_{xvz}\succeq0,\qquad G_{xzy}\succeq0.
+\end{equation}
+The shared entries $[x,v]$ and $[x,z]$ are free and must
+agree in the two matrices in which each occurs. The entries
+are variables, so \eqref{eq:diag}--\eqref{eq:tris} are affine
+matrix constraints. No factorization variables are used in the test.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[every node/.style={tag},scale=.96]
+\coordinate (x) at (0,0);
+\coordinate (u) at (2.4,1.4);
+\coordinate (v) at (4.75,.86);
+\coordinate (z) at (4.75,-.86);
+\coordinate (y) at (2.4,-1.4);
+\fill[Sea!8] (x)--(u)--(v)--cycle;
+\fill[Ink!8] (x)--(v)--(z)--cycle;
+\fill[Brick!8] (x)--(z)--(y)--cycle;
+\draw[edgeline] (x)--(u)--(v)--(z)--(y)--cycle;
+\draw[dashed,draw=Sea,line width=1pt] (v)--(x)--(z);
+\foreach \r/\p in {x/left,u/above,v/right,z/right,y/below}
+ {\fill[Ink] (\r) circle (1.9pt);\node[\p=3pt] at (\r) {$\r$};}
+\node[text=Sea] at (2.2,.74) {1};
+\node at (3.31,0) {2};
+\node[text=Brick] at (2.2,-.74) {3};
+\node[anchor=west,text=Sea] at (5.92,.85) {1\quad $x,u,v$};
+\node[anchor=west] at (5.92,0) {2\quad $x,v,z$};
+\node[anchor=west,text=Brick] at (5.92,-.85) {3\quad $x,z,y$};
+\end{tikzpicture}
+\caption{The five outer edges carry the overlap, the two bit
+differences and the angle bound. Each dashed chord is shared.
+Factoring one triangle at a time keeps the target space at
+dimension $3n$.}
+\label{fig:tri}
+\end{figure}
+
+The inequalities $a_t,b_t\succeq0$ already follow by evaluating
+the two corresponding edge blocks on pairs $(\xi,\pm\xi)$.
+If $h=1$ one may omit \eqref{eq:common}--\eqref{eq:tris} for that
+$k$. We justify the omission at the end of Section~\ref{sec:proof}.
+
+\section{Extending a partial unitary with an angle bound}\label{sec:ext}
+
+\begin{lemma}\label{lem:unit}
+Let $y,z:\HH\to\mathcal R$ be linear maps into a finite-dimensional
+complex Hilbert space $\mathcal R$. Suppose $y^*y=z^*z=b$ and
+$\Rea(y^* z)\preceq h b$, where $-1\le h\le1$.
+There is a unitary $U$ on this same target space with
+\begin{equation}\label{eq:unit}
+                    Uy=z,\qquad \Rea U\preceq hI.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $h=1$ the first equality follows by extending the isometry
+$y\xi\mapsto z\xi$. For $h=-1$ we have $y+z=0$ by
+squaring its norm, and take $U=-I$.
+Suppose $-1<h<1$. Set
+\[
+ X=y-z,\qquad Y=y+z,\qquad q=\sqrt{(1+h)/(1-h)} .
+\]
+Then $X^*Y+Y^*X=0$ and $Y^*Y\preceq q^2 X^*X$.
+Indeed the two squared norms are the forms of
+$2b-2\Rea(y^*z)$ and $2b+2\Rea(y^*z)$.
+Thus $X\xi\mapsto Y\xi/q$ is a well-defined contraction
+on $\ran X$ into the target. In the decomposition
+$\ran X\oplus(\ran X)^\perp$ write this column as
+$\binom{J}{B}$. We have $J^*=-J$ and
+$B^*B\preceq I+J^2$.
+
+Set $D=(I+J^2)^{1/2}$, which commutes with $J$.
+The assignment $D\xi\mapsto B\xi$ extends by zero
+on the orthogonal complement of $\ran D$ to a contraction
+$L$ from $\ran X$ to $(\ran X)^\perp$. The skew-adjoint matrix
+$\mat{J}{-D}{D}{-J}$ squares to $-I$. Hence
+\begin{equation}\label{eq:skew}
+ K=q\,\mat{I}{0}{0}{L}\mat{J}{-D}{D}{-J}
+                       \mat{I}{0}{0}{L^*}
+\end{equation}
+is skew-adjoint, has norm at most $q$ and satisfies $KX=Y$.
+The middle matrix acts on two copies of $\ran X$.
+
+Take $U=(K+I)^{-1}(K-I)$. Skew-adjointness gives
+$\norm{(K\pm I)w}^2=\norm{Kw}^2+\norm w^2$,
+so both factors are invertible and $U$ is unitary.
+The identity $K(y-z)=y+z$ gives $Uy=z$. Finally,
+\[
+ \Rea\ip{(K+I)w}{(K-I)w}=\norm{Kw}^2-\norm w^2
+          \le h(\norm{Kw}^2+\norm w^2).
+\]
+This is the second condition of~\eqref{eq:unit}.
+\end{proof}
+
+\section{Building the common realization}\label{sec:proof}
+
+\subsection{Reading the five maps from a realization}
+The four commuting projections have sixteen joint sectors.
+Compress their projections by the input isometry to obtain
+\eqref{eq:joint}. For one mixed setting use output coordinates,
+with the tested bit first. The endpoint reflection $Z$ commutes
+with the tested bit, so it becomes $\diag(S,T)$ for reflections
+on the residual space $\mathcal R$. The mixed flip swaps the
+two copies of $\mathcal R$, giving
+\[
+ Z'=\diag(T,S),\qquad
+ (ZZ'+Z'Z)/2=\diag(G,G),\qquad G=(ST+TS)/2 .
+\]
+The input isometry in these coordinates stacks two maps
+$V_s:\HH\to\mathcal R$, $s=0,1$. Their Grams satisfy
+\begin{align}
+ V_s^*V_s&=F_{ks},\qquad V_0^*V_1=C_k,\label{eq:V}\\
+ V_0^*\frac{I+(-1)^t S}2 V_0&=R_{0t},&
+ V_1^*\frac{I+(-1)^t T}2 V_1&=R_{1t}.\label{eq:Vtest}
+\end{align}
+This follows by inserting the matrix units of the tested qubit
+and the two endpoint spectral projections, respectively.
+
+Both $S$ and $T$ commute with $G$. On $\ker(I-G)$ they agree
+by $(S-T)^2=2(I-G)$. On each common eigenspace of sign
+$(-1)^t$ in this kernel take the joint Gram of the two
+components of $V_0,V_1$ as $K_t$.
+On the orthogonal complement use the same names $V_s$ for
+the remaining maps. Set
+\begin{equation}\label{eq:five}
+          u=V_0,\quad v=V_1,\quad x=SV_0,\quad
+          y=SV_1,\quad z=TV_1 .
+\end{equation}
+Their Gram blocks $[r,s]=r^*s$ satisfy
+\eqref{eq:diag}--\eqref{eq:tris}. In particular,
+$\Rea(y^*z)=V_1^*G V_1\preceq h b$ by~\eqref{eq:cut}.
+This proves necessity.
+
+\subsection{Removing excess rank from the common part}
+For the converse, the test initially allows $\rank K_t\le 2n$.
+We can arrange
+\begin{equation}\label{eq:rank}
+                            \rank K_t\le n
+\end{equation}
+without changing the data. Factor $K_t$ as the Gram of maps
+$L_t,M_t$. Replace $M_t$ by $\Pi_t M_t$, where $\Pi_t$
+projects onto $\ran L_t$. The overlap $L_t^* M_t$ is unchanged.
+The new Gram satisfies~\eqref{eq:rank}. Only its lower diagonal
+block decreases, by $D=M_t^*(I-\Pi_t)M_t\succeq0$.
+
+Transfer this quantity to $b_t$. To preserve feasibility add
+to the three matrices the corresponding Gram blocks of
+\begin{equation}\label{eq:transfer}
+       u=x=0,\qquad v=\sqrt D,\qquad z=(-1)^t v,\qquad y=-z .
+\end{equation}
+The extra contribution to $\Rea(y^*z)$ is $-D\preceq hD$.
+The one to $\Rea(v^*z)$ is $(-1)^tD$. All other requirements
+follow by inspection. This transfer takes place \emph{before}
+the triangles are factored. It costs no further dimension.
+
+\subsection{The interval part}
+Each matrix in~\eqref{eq:tris} has order $3n$, so factor
+the first as a Gram of maps into $\mathcal R_0=\C^{3n}$.
+Factor the second into the same space. Its two shared maps
+$x,v$ have the same joint Gram as the previous ones.
+Whenever $L^*L=M^*M$ for maps into the same finite space,
+$L\xi\mapsto M\xi$ is well defined and isometric on the ranges
+and extends to a unitary. Apply this to the horizontal
+concatenations of the two maps. Rotate the second factorization
+to agree on $x,v$, then the third to agree on $x,z$.
+No inverse Gram matrix is needed.
+
+Apply Lemma~\ref{lem:unit} to $y,z$ and define on
+$\mathcal R_0\oplus\mathcal R_0$
+\begin{equation}\label{eq:swap}
+ S=\mat{0}{I}{I}{0},\quad
+ T=\mat{0}{U}{U^*}{0},\qquad
+ V_0=\frac1{\sqrt2}\binom ux,\qquad
+ V_1=\frac1{\sqrt2}\binom vy .
+\end{equation}
+Here $S,T$ are reflections, each with $3n$ dimensions of each
+sign. The operator $G$ is $\diag(\Rea U,\Rea U)$, so $G\preceq hI$.
+The diagonal Grams of the maps are $a,b$, and
+\[
+ \begin{aligned}
+ V_0^*V_1&=(u^*v+x^*y)/2=C,\\
+ V_0^*S V_0&=\Rea(u^*x)=a_0-a_1,\\
+ V_1^*T V_1&=\Rea(v^*Uy)=\Rea(v^*z)=b_0-b_1.
+ \end{aligned}
+\]
+Now add two orthogonal summands of dimension $n$, one per $t$,
+using $S=T=(-1)^tI$ and maps factoring the reduced $K_t$.
+This is possible by~\eqref{eq:rank}. The result satisfies
+\eqref{eq:V}--\eqref{eq:Vtest}, with exactly $4n$ dimensions
+per sign for each reflection.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[every node/.style={tag}]
+\node[anchor=east] at (1.36,1.94) {Input};
+\draw[keyline] (1.58,1.67) rectangle (3.18,2.21);
+\node at (2.38,1.94) {$\HH$};
+\draw[stepdir] (3.25,1.94)--(4.38,1.94);
+\foreach \i in {0,1,2,3}{
+ \foreach \j in {0,1,2,3}{
+  \filldraw[draw=white,fill=Ink!14] (4.5+.37*\i,1.20+.37*\j)
+        rectangle (4.87+.37*\i,1.57+.37*\j);}}
+\draw[draw=Ink] (4.5,1.2) rectangle (5.98,2.68);
+\draw[draw=Sea,line width=1pt] (4.5,1.57) rectangle (5.24,2.31);
+\node[align=left,anchor=west] at (6.28,1.94)
+ {Sixteen joint sectors\\of dimension $n$ each};
+\node[anchor=east] at (2.86,.45) {One sign space};
+\draw[fill=Sea!8,draw=Sea] (3.14,.10) rectangle (7.82,.8);
+\draw[fill=Brick!6,draw=Brick] (7.82,.10) rectangle (9.38,.8);
+\node[text=Sea] at (5.48,.45) {$3n$ from the triangles};
+\node[text=Brick] at (8.6,.45) {$n$};
+\draw[stepdir] (4.86,1.53)--(4.86,.88);
+\node[anchor=north,align=center] at (6.26,-.03)
+ {Four sign spaces for the four pairs $(s,t)$};
+\end{tikzpicture}
+\caption{One group of four sectors has dimension $4n$.
+It fits the interval part and one common eigenspace.
+The grouping depends on the tested position. The input embedding
+is shared by every setting.}
+\label{fig:slots}
+\end{figure}
+
+\subsection{One embedding for all three channels}
+Let $\KK$ be the direct sum of sixteen copies of $\HH$,
+indexed by $(u,b)$. Stack $D_{u,b}^{1/2}$ to form the input
+isometry. For the mixed question at $k$, group the summands
+by $(s,t)=(b_k,u_{3-k})$. Each group has dimension $4n$ and
+its component of the isometry has Gram $R_{st}$.
+On the output side take tested bit $s$ and the sign $(-1)^t$
+space of $S$ if $s=0$, of $T$ if $s=1$. Match the component
+of the isometry to the corresponding part of $V_s$ by a unitary
+between the two groups. This is possible by~\eqref{eq:Vtest}
+and the equal-Gram argument. The four maps together give
+a unitary. Its residual space of dimension $8n$ is the discarded
+qubit tensored with $\LL=\C^{4n}$. The prescribed flip is the
+ordinary interchange of the tested bit in these coordinates.
+Equation~\eqref{eq:V} recovers the entire mixed marginal.
+
+At the endpoint group the original sixteen sectors by $u$.
+Factor the positive matrix
+\[
+             \big[\EE^*(\ket u\bra{u'})\big]_{u,u'}
+\]
+as a Gram of four maps into $\C^{4n}$. Its positivity follows
+by stacking the Kraus rows. Each map has Gram $E_u$, so the
+unitary for group $u$ can send the embedded component to this map
+in output slot $u$. All off-diagonal blocks are thus realized.
+In all three constructions the pulled-back bits are exactly the
+appropriate sector labels. This proves sufficiency and the
+dimension bound.
+
+If $h=1$, we can start directly from a factorization of
+$\mat{F_{k0}}{C_k}{C_k^*}{F_{k1}}$ as the Gram of $V_0,V_1$
+into dimension $8n$. For each $s$ rotate $V_s$ to the stacked
+square roots of $R_{s0},R_{s1}$ padded to $4n$ slots each,
+using equality of Grams. Pull back the corresponding sign
+decomposition by that rotation. The two decompositions of
+the residual space may be chosen independently. This yields
+\eqref{eq:Vtest} and proves the claimed omission.
+
+Finally take the endpoint $\rho\mapsto(\Tr\rho)I_4/4$ with
+both mixed channels preparing $\ket0$. Choose
+$D_{u,00}=I/4$ and all other joint effects zero.
+At each mixed question set $K_t=\diag(I/2,0)$ and the
+three triangles to zero. Feasibility holds at every cutoff.
+The endpoint block Gram is $I_{4n}/4$. Its rank forces
+environment dimension at least $4n$ in every implementation
+by an isometry, since the maps into that environment must
+factor the Gram. This proves Theorem~\ref{th:main}.
+
+\section{Two direct tests}\label{sec:sharp}
+
+The local test can sometimes be decided without any search.
+Two effects from different measurements of~\eqref{eq:joint}
+must commute if one is a projection. Indeed, the joint effects
+dominated by that projection are supported inside it, and the
+others are supported in its complement. Thus a sharp bit that
+fails to commute with an effect from another setting rules out
+the test even at $h_1=h_2=1$.
+
+Suppose instead that the three measurements in~\eqref{eq:joint}
+commute across settings. The four effects within the first
+measurement may be noncommuting. Use
+\[
+                 D_{u,b}=E_u F_{1,b_1}F_{2,b_2}.
+\]
+Each product is positive and the margins are correct. Let
+$P=\sum_{u:\,u_{3-k}=1} E_u$. If $P$ commutes with $C_k$, it
+commutes with every block of the mixed Gram. Multiply that Gram
+by $I_2\otimes(I-P)$ and $I_2\otimes P$ to obtain $K_0,K_1$,
+respectively. Both are positive and the triangles can be zero.
+This proves feasibility for that setting at every cutoff.
+
+\begin{proposition}\label{prop:sharp}
+Suppose the three measurements commute across settings, and
+at a given mixed setting $P$ and $F_{k1}$ are projections and
+$X=C_k+C_k^*$ is a unitary. Put
+\[
+ Z=I-2P,\quad Z'=XZX,\quad W=(ZZ'+Z'Z)/2 .
+\]
+For the product choice of $D$ above, that setting passes
+precisely when
+\begin{equation}\label{eq:polynomial}
+                    (I-W)(h_k I-W)\succeq0 .
+\end{equation}
+Failure of this inequality excludes every choice of $D$.
+\end{proposition}
+
+\begin{proof}
+If an isometry compresses a unitary to a unitary, the embedded
+space is invariant. This follows by equality of the norm
+of each image and its orthogonal projection. Apply this to the
+endpoint reflection and the mixed flip in any realization.
+Thus $W$ on the input is the restriction of the full angle
+operator. Its spectrum lies in $[-1,1]$, and the polynomial in
+\eqref{eq:polynomial} is negative exactly on $(h_k,1)$ there.
+
+Conversely take any isometric implementation of $\BB_k$.
+The embedded space reduces both the tested bit and its flip,
+by the same norm argument applied also to the tested bit
+reflection. On that space use $Z$ as the other endpoint
+reflection and on its complement use $I$. This commutes with
+the tested bit and meets the angle test since the complement
+is invariant under the flip. The resulting joint effects
+$R_{st}$ are the products of the two input effects, as required.
+The necessity construction~\eqref{eq:five} gives feasible
+triangles for this setting.
+\end{proof}
+
+For example, when $n=1$ all effects commute, and the common-part
+construction works for both settings. Every channel then
+prepares a state. The worst-case distance in the next
+section is zero for $n=1$.
+
+\section{The cost of restricting the angles}\label{sec:planes}
+
+We now allow \emph{any} closed set
+$\Theta\subseteq[0,\pi/2]$ containing $0$ and $\pi/2$.
+Replace the right side of~\eqref{eq:cut} for one mixed setting
+by $\{\cos(2\theta):\theta\in\Theta\}$. Keep the original bit
+commutations. Initially there is no angle condition on either
+setting. Write $\delta$ for the largest length of a component
+of $[0,\pi/2]\setminus\Theta$, with $\delta=0$ for the full
+interval. If the complement is nonempty the maximum exists,
+since only finitely many disjoint gaps can exceed any fixed
+positive length.
+
+For a difference $\Phi$ of channels use the full diamond norm
+\[
+ \norm{\Phi}_\diamond=
+ \sup_{m\ge1}\ \sup_{\norm{L}_1=1}
+       \norm{(\Phi\otimes\mathrm{id}_m)(L)}_1 ,
+\]
+where $\norm\cdot_1$ is trace norm. A channel has
+diamond norm one~\cite[Chapter 3]{Watrous}. Equivalently, this
+follows from its isometric implementation and trace-norm
+contractivity of partial trace by duality.
+
+\begin{theorem}\label{th:distance}
+Fix $n\ge2$. Permit diamond-norm changes at most $\epsilon$
+in the endpoint and $\zeta$ in the chosen mixed channel, with
+$\epsilon,\zeta\in[0,1]$. Leave the other mixed channel fixed.
+Every local triple admitting commuting original bits can be
+changed within these budgets to one satisfying $\Theta$ if
+and only if
+\begin{equation}\label{eq:budget}
+        \arccos(1-\epsilon)+\arccos(1-\zeta)\ \ge\ \delta/2 .
+\end{equation}
+For simultaneous requirements $\Theta_k$ at both mixed settings,
+use this test separately with $(\epsilon,\zeta_k,\delta_k)$.
+The same endpoint budget $\epsilon$ suffices for both.
+\end{theorem}
+
+In particular the sharp worst-case cost with endpoint fixed is
+$1-\cos(\delta/2)$. If the two changes have the same budget
+the cost drops to $1-\cos(\delta/4)$. For $h=1/8$ the allowed
+angles are $\{0\}\cup[\arccos(3/4),\pi/2]$. The two costs are
+\begin{equation}\label{eq:costs}
+  1-\sqrt{7/8}\quad\text{and}\quad
+  1-\sqrt{(1+\sqrt{7/8})/2},
+\end{equation}
+respectively. These are distances to classes of channels.
+They are not increases in the cloning probability.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={tag}]
+\fill[Sea!7] (0,3.5)--(4.2,3.5)--(4.2,0)
+  -- plot[domain=20.704811:0,samples=65] ({60*(1-cos(\x))},{50*(1-cos(20.704811-\x))})--cycle;
+\draw[stepdir] (0,0)--(4.53,0) node[right] {$\epsilon$};
+\draw[stepdir] (0,0)--(0,3.90) node[above] {$\zeta$};
+\foreach \n in {2,4,6}{
+ \draw[draw=GreyLine] (.6*\n,.07)--(.6*\n,-.07);
+ \node[below] at (.6*\n,-.09) {$0.0\n$};
+ \draw[draw=GreyLine] (.07,.5*\n)--(-.07,.5*\n);
+ \node[left] at (-.09,.5*\n) {$0.0\n$};}
+\draw[draw=GreyLine,dashed] (0,0)--(4.2,3.5);
+\draw[keyline] plot[domain=0:20.704811,samples=65]
+ ({60*(1-cos(\x))},{50*(1-cos(20.704811-\x))});
+\fill[Brick] ({60*(1-cos(10.3524055))},{50*(1-cos(10.3524055))}) circle (2pt);
+\node[text=Sea,align=center] at (1.51,2.38) {Uniformly\\sufficient};
+\draw[draw=Brick,line width=.65pt] (.977,.815)--(4.85,1.36)--(5.24,1.36);
+\node[anchor=west,text=Brick] at (5.33,1.36) {Equal budgets};
+\draw[draw=Ink,line width=.65pt] (0,3.229)--(4.86,3.42)--(5.24,3.42);
+\node[anchor=west] at (5.33,3.42) {Endpoint fixed};
+\node[anchor=west] at (5.33,2.92) {$\zeta=1-\sqrt{7/8}$};
+\node[anchor=west] at (5.33,.85) {$\epsilon=\zeta\approx0.01628$};
+\end{tikzpicture}
+\caption{Sharp perturbation budgets at the cloning cutoff.
+The vertical axis measures the mixed output change. Below
+the curve an explicit qubit example prevents a universal
+guarantee. The dashed line gives equal budgets.}
+\label{fig:cost}
+\end{figure}
+
+\subsection{A single plane}
+Write $\mathrm e(t)=\exp(\mathrm i t)$. We describe the four matrices $R_{st}$ and the coherence
+in one mixed setting. In the output coordinates of
+Section~\ref{sec:proof} the residual space has two orthogonal
+decompositions, the sign spaces of $S$ and of $T$.
+The two decompositions split into common lines and planes
+where the change of ordered basis is
+\begin{equation}\label{eq:plane}
+       O(\mathrm e(\theta))=\mat{\cos\theta}{\sin\theta}
+                          {\sin\theta}{-\cos\theta}.
+\end{equation}
+For clarity, let $P,Q$ be the two positive-sign projections.
+Diagonalize $QPQ$ on $\ran Q$. For each eigenvector with
+eigenvalue strictly between zero and one, project it onto
+$\ran P$ and $\ker P$ and normalize both components.
+They span an invariant plane. Indeed applying $Q$ to either
+component gives a multiple of the eigenvector. The remaining
+basis vector of the plane in $\ker Q$ can be chosen to give
+\eqref{eq:plane}. Different eigenvectors give orthogonal
+planes by the compression identity. Eigenvalues zero and one
+give common lines. On the unused orthogonal complement $Q=0$
+and $P$ can be diagonalized there. On a plane
+$(ST+TS)/2=\cos(2\theta)I$. Common lines may be paired with
+an empty coordinate at $0$ or $\pi/2$, absorbing a sign
+in a basis choice.
+
+Use the $S$ basis for $V_0$ and the $T$ basis for $V_1$.
+On one plane let $G$ be the Gram of their four coordinate
+maps in order
+\[
+                    a=00,\quad b=01,\quad c=10,\quad d=11 .
+\]
+Here the symbols refer to the pairs $(s,t)$.
+One can group several planes with the same angle, using a
+multiplicity space. This contributes the four diagonal
+blocks of $G$ to the four $R_{st}$ and contributes
+\begin{equation}\label{eq:planeformula}
+       \cos\theta\,(G_{ac}-G_{bd})
+       +\sin\theta\,(G_{ad}+G_{bc})
+\end{equation}
+to $C_k$. Conversely every $G\succeq0$ gives such maps by
+factorization. Sums of contributions use orthogonal direct sums.
+
+There is no dimension issue for a closed set of angles.
+The total trace of the contributing Grams is
+$\Tr\sum_{s,t}R_{st}=n$. Thus the feasible data for this
+setting are obtained by intersecting the following constraints.
+\begin{enumerate}
+\item $n$ times the convex hull of the images in
+\eqref{eq:planeformula} and the four diagonal blocks, for
+$\theta\in\Theta$ and positive Grams of trace one, and
+\item the normalization $\sum_{s,t}R_{st}=I$ and the required
+marginal constraints, including the common $D$ in
+\eqref{eq:joint}--\eqref{eq:marg}.
+\end{enumerate}
+For the converse, any such finite combination can be padded
+by unused planes at angle zero. Use a sufficiently large common
+dimension for each of the sixteen sectors. Each sign space
+can then be taken to have four times this dimension, so the
+same unitary matching argument works at both mixed settings
+and the endpoint. A convex hull of a compact set in a
+finite-dimensional space is compact. The joint effects
+are bounded between zero and $I$, so keeping the common
+marginal constraints and projecting to the channels preserves
+compactness. In particular the minimum in
+Theorem~\ref{th:distance} exists.
+
+\subsection{Two complex coordinates}
+For $w\in\C$ define the real matrix
+\[
+         O(w)=\mat{\Rea w}{\operatorname{Im} w}{\operatorname{Im} w}{-\Rea w}.
+\]
+Let $R(t)$ denote
+planar rotation through $t$. Then
+$O(\mathrm e(t))=R(t)Z_{\rm P}$ with $Z_{\rm P}=\diag(1,-1)$.
+Define
+\begin{equation}\label{eq:hull}
+ \Gamma=\{\pm \mathrm e(\pm\theta):\theta\in\Theta\},
+ \qquad
+ \mathcal P=\conv\{(z,z g): |z|=1,\ g\in\Gamma\}\subseteq\C^2 .
+\end{equation}
+In particular the slice at first coordinate one has second
+coordinate in $\conv\Gamma$. Indeed an average of unit complex
+numbers can equal one only if every term of positive weight
+is one. Figure~\ref{fig:arc} shows this slice.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=4.4cm,y=4.4cm,every node/.style={tag}]
+\fill[Sea!7] (0,0)--(1,0)--(.75,.661438) arc[start angle=41.409622,end angle=90,radius=1]--cycle;
+\draw[stepdir] (-.035,0)--(1.115,0) node[right] {$x$};
+\draw[stepdir] (0,-.035)--(0,1.105) node[above] {$y$};
+\draw[draw=GreyLine,dashed] (1,0) arc[start angle=0,end angle=41.409622,radius=1];
+\draw[keyline] (.75,.661438) arc[start angle=41.409622,end angle=90,radius=1];
+\draw[draw=Brick,line width=1.1pt] (1,0)--(.75,.661438);
+\draw[draw=Ink,densely dashed] (0,0)--(.935414,.353553);
+\draw[draw=Ink,line width=.7pt] (.935414,0) arc[start angle=0,end angle=90,radius=.935414];
+\fill[Ink] (.875,.330719) circle[radius=.012];
+\fill[Brick] (.935414,.353553) circle[radius=.012];
+\fill[Sea] (1,0) circle[radius=.012];
+\fill[Sea] (.75,.661438) circle[radius=.012];
+\node at (.46,.105) {$r$};
+\node[text=Sea] at (.30,.52) {$\conv\Gamma$};
+\node[anchor=west] at (1.38,1.00) {The cloning cutoff};
+\draw[keyline] (1.39,.82)--(1.55,.82);
+\node[anchor=west] at (1.60,.82) {Allowed arc};
+\draw[draw=Brick,line width=1.1pt] (1.39,.66)--(1.55,.66);
+\node[anchor=west] at (1.60,.66) {Chord across the gap};
+\draw[edgeline] (1.39,.50)--(1.55,.50);
+\node[anchor=west] at (1.60,.50) {Disk of radius $\sqrt{7/8}$};
+\draw[stepdir] (1.63,.30)--(1.33,.30)--(.961,.353553);
+\node[anchor=west,text=Brick] at (1.64,.30) {Worst input direction};
+\node[anchor=west] at (1.37,.095) {$x+y/\sqrt7=1$ on the chord};
+\end{tikzpicture}
+\caption{First quadrant of the signed convex hull for $h=1/8$.
+The dashed circular arc represents excluded angles.
+The inner circle touches the chord at the projection of
+the worst direction, at distance \mbox{$1-\sqrt{7/8}$} from it.}
+\label{fig:arc}
+\end{figure}
+
+For $a,b\ge0$ the maximum over $\mathcal P$ of
+\[
+ a\Rea(\mathrm e(-\alpha)p)+b\Rea(\mathrm e(-\beta)q)
+\]
+at a pair $(p,q)$ is
+\begin{equation}\label{eq:support}
+ \sqrt{a^2+b^2+2ab\,c(\beta-\alpha)},\qquad
+ c(t)=\max_{g\in\Gamma}\Rea(\mathrm e(t)\bar g).
+\end{equation}
+This follows by first maximizing over $z$ in~\eqref{eq:hull}.
+Every unit direction lies within angle $\delta/2$ of $\Gamma$.
+A midpoint of a largest gap gives equality when $\delta>0$.
+Hence $\min_t c(t)=\cos(\delta/2)$, also for $\delta=0$.
+
+\begin{lemma}\label{lem:disk}
+For $u,v\in[0,1]$ the product of disks
+$\{(p,q):|p|\le u,\ |q|\le v\}$ lies in $\mathcal P$ precisely
+when $\arccos u+\arccos v\ge\delta/2$.
+\end{lemma}
+\begin{proof}
+By separation of compact convex sets and~\eqref{eq:support}
+the required condition is
+\begin{equation}\label{eq:ab}
+       au+bv\le\sqrt{a^2+b^2+2ab\cos(\delta/2)}
+                    \qquad(a,b\ge0).
+\end{equation}
+Squaring and collecting terms gives
+\[
+  2ab\big(uv-\cos(\delta/2)\big)\le a^2(1-u^2)+b^2(1-v^2).
+\]
+For positive $a,b$ the infimum of the right side divided
+by $2ab$ is $\sqrt{(1-u^2)(1-v^2)}$, including zero by a
+limit. The result follows from the cosine addition formula
+and monotonicity on $[0,\pi]$.
+\end{proof}
+
+\subsection{Changing a plane}
+We give a simultaneous construction for both channels.
+For a generator $(z,z g)$ of $\mathcal P$, write
+$z=\mathrm e(\alpha)$, $g=\mathrm e(\gamma)$ and set
+\begin{equation}\label{eq:rotate}
+ S'=Z_{\rm P},\quad T'=O(g^2),\qquad
+ L=R(-\alpha/2),\quad M=L O(zg).
+\end{equation}
+By conjugation of the two reflections,
+\begin{equation}\label{eq:both}
+              L^*S'L=M^*T'M=O(z),\qquad L^*M=O(zg).
+\end{equation}
+Indeed $R(t)^*O(\mathrm e(s))R(t)=O(\mathrm e(s-2t))$,
+and conjugating by $O(\mathrm e(r))$ sends $s$ to $2r-s$.
+The anticommutator divided by two for $S',T'$ is
+$\Rea(g^2) I$, so its angle is allowed.
+
+Consider an original plane at angle $\theta$,
+with coordinate maps $L_0,M_0:\HH\to\C^2$ for $V_0,V_1$
+in their respective sign bases. The two differences in
+endpoint effects on this plane and its mixed coherence are
+\[
+     L_0^* Z_{\rm P} L_0,\qquad M_0^* Z_{\rm P} M_0,\qquad
+     L_0^*O(\mathrm e(\theta))M_0 .
+\]
+For the generator just chosen replace the two maps by
+$L L_0,M M_0$ in the new plane with reflections $S',T'$.
+By~\eqref{eq:both} the three matrices inside the products
+become $O(z),O(z),O(zg)$. Both diagonal Gram matrices are unchanged.
+To implement any $(p,q)\in\mathcal P$, take a convex combination
+of generators and put the new maps in direct sum multiplied
+by square roots of the weights. The three matrices inside the
+products then become $O(p),O(p),O(q)$.
+
+Take $u=1-\epsilon$, $v=1-\zeta$.
+When~\eqref{eq:budget} holds, Lemma~\ref{lem:disk} allows
+$(p,q)=(u,v\mathrm e(\theta))$ on every original plane.
+Thus the two differences $R_{s0}-R_{s1}$ are multiplied by $u$,
+the sums stay fixed and $C_k$ is multiplied by $v$.
+
+These changes have a direct implementation at the channel
+level. Flip the other endpoint output bit with probability
+$\epsilon/2$ by applying $X_{\rm P}=\mat0110$ and apply
+$Z_{\rm P}$ on the mixed output with probability $\zeta/2$.
+The diamond distances are at most $\epsilon,\zeta$, respectively.
+Relabel the corresponding endpoint bit of $D$ with the same
+flip probability. Its new margins are exactly the ones just
+computed, and those for the other mixed setting are unchanged.
+The gluing argument of Section~\ref{sec:proof} realizes the
+full new endpoint channel including all its coherences.
+
+For two angle requirements, make a \emph{single} random
+endpoint change. With probability $\epsilon/2$ flip both
+endpoint wires together. The new joint effects are
+\[
+      (1-\epsilon/2)D_{u',b}+(\epsilon/2)D_{\bar u',b},
+\]
+where $\bar u'$ complements both bits of $u'$.
+Each mixed setting sees the required change of its own
+other endpoint bit. The mixed channels can be dephased
+separately. This proves sufficiency, with the same endpoint
+budget for both.
+
+\subsection{A two-dimensional input forces the whole boundary}
+Take a qubit input. For an arbitrary triple let
+$H_0=\EE^*(Z_{\rm P}\text{ on wire }3-k)$ and $C=C_k$.
+Use the two coordinates
+\begin{equation}\label{eq:coordinates}
+ \begin{aligned}
+    p&=\big(\Tr(Z_{\rm P}H_0)+\mathrm i\Tr(X_{\rm P}H_0)\big)/2,\\
+    q&=\Rea\Tr(Z_{\rm P}C)+\mathrm i\Rea\Tr(X_{\rm P}C).
+ \end{aligned}
+\end{equation}
+Changing the endpoint by diamond distance $\epsilon$ changes
+$p$ by at most $\epsilon$. Indeed the operator norm of the
+change in $H_0$ is at most $\epsilon$, and testing against
+$O(z)/2$, $|z|=1$, extracts every real direction of $p$.
+
+Changing the mixed channel by distance $\zeta$ changes $q$
+by at most $\zeta$. Apply the channel to half of a normalized
+Bell pair, placing the output first. The upper and lower
+off-diagonal blocks of the resulting state are
+$(C^*)^{\mathsf T}/2$ and $C^{\mathsf T}/2$.
+The Hermitian unitary $\mat0{O(z)}{O(z)}0$ has expectation
+$\Rea(\bar z q)$ for $|z|=1$. Trace-norm duality gives the
+assertion.
+
+\begin{lemma}\label{lem:necessary}
+Every admissible qubit triple has $(p,q)\in\mathcal P$.
+\end{lemma}
+\begin{proof}
+In a realization,
+$H_0=V_0^* S V_0+V_1^* T V_1$ and $C=V_0^*V_1$.
+Stack the vectorizations of $V_0,V_1$ and divide by $\sqrt2$,
+putting the input index last. The resulting vector has norm
+one since $\Tr(F_{k0}+F_{k1})=2$. On this vector use the
+reflections
+\[
+ A=\diag(S,T)\otimes O(\mathrm e(\alpha)),\qquad
+ B=\mat{0}{I}{I}{0}\otimes O(\mathrm e(\beta)).
+\]
+The expectation of $aA+bB$ is the linear functional in
+\eqref{eq:support}. In fact the two real symmetric matrices
+on the last factor are unchanged by transposition. We have
+\[
+  (AB)^2=\diag(ST,TS)\otimes R(2\alpha-2\beta).
+\]
+The eigenvalues of $ST,TS$ have the form
+$\mathrm e(\pm2\theta)$ with $\theta\in\Theta$.
+Taking both square roots shows that the real part of each
+eigenvalue of $AB$ is at most $c(\beta-\alpha)$.
+Since $AB$ is unitary, squaring $aA+bB$ gives the upper
+bound~\eqref{eq:support} on $\norm{aA+bB}_{\op}$. Separation gives
+the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:planar}
+Every pair $(p,q)$ in the unit bidisk is realized by a qubit
+triple with commuting original bits. There is a choice of these
+triples for which the exact feasibility criterion for changes
+of sizes $\epsilon,\zeta$ is
+\begin{equation}\label{eq:meet}
+  \mathcal P\cap\{(p',q'): |p-p'|\le\epsilon,\ |q-q'|\le\zeta\}
+    \ne\varnothing .
+\end{equation}
+Here the competing channels may be arbitrary. In particular,
+for $p=1$ with this endpoint fixed the minimum mixed-channel
+distance is $\dist(q,\conv\Gamma)$.
+\end{proposition}
+\begin{proof}
+Measure the input with effects $(I\pm O(p))/2$ and return
+the classical outcome on endpoint wire $3-k$, with a fixed
+zero on $k$. Use a constant zero output for the other mixed
+channel. At $k$ set
+\[
+             F_{k0}=F_{k1}=I/2,\qquad C=O(q)/2 .
+\]
+This is a channel because $O(q)^2=|q|^2 I$.
+The product of the effects gives~\eqref{eq:joint}.
+The triple has coordinates~\eqref{eq:coordinates}.
+If $(p,q)=(z,z g)$ as in~\eqref{eq:hull}, take the
+maps $L/\sqrt2,M/\sqrt2$ of~\eqref{eq:rotate} to realize
+the corresponding $R_{st}$ and $C$. Mixtures work by direct
+sums. The other setting has zero coherence. Hence the triple
+is admissible at every point of $\mathcal P$.
+
+Within this family, changing one coordinate by $w$ changes
+the associated channel by exactly $|w|$ in diamond norm.
+The difference map is of the form
+$\rho\mapsto\Tr(O(w)\rho)Z_{\rm P}/2$ or the same with
+$X_{\rm P}/2$, possibly appending a constant output.
+The norm is bounded by $\norm{O(w)}_{\op}=|w|$ by partial
+trace after multiplication by $O(w)$ on the input.
+An eigenstate attains the bound.
+This proves sufficiency in~\eqref{eq:meet}. Necessity follows
+from Lemma~\ref{lem:necessary} and the two distance bounds
+after~\eqref{eq:coordinates}. The last claim uses the slice
+of $\mathcal P$ at $p=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:membership}
+For $|p|,|q|\le1$ a scalar membership test is
+\begin{equation}\label{eq:disk}
+  (p,q)\in\mathcal P
+    \quad\Longleftrightarrow\quad
+  \dist(\bar p q,\conv\Gamma)^2\le(1-|p|^2)(1-|q|^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a generator the matrix below is a rank-one Gram. By
+convexity, membership implies the existence of $g\in\conv\Gamma$
+such that
+\[
+                     \begin{pmatrix}
+                        1&p&q\\
+                        \bar p&1&g\\
+                        \bar q&\bar g&1
+                     \end{pmatrix}\succeq0 .
+\]
+The Schur complement at the first entry gives the distance
+inequality. Conversely the distance inequality gives such a
+matrix by taking a nearest point $g$. Factor it as the Gram
+of three unit vectors, with inner product linear on the
+right. Against the first vector, evaluate the linear
+combination of the other two with coefficients
+$a\mathrm e(-\alpha),b\mathrm e(-\beta)$.
+The real part is the required linear functional at $(p,q)$.
+The squared norm of that combination is
+$a^2+b^2+2ab\Rea(\mathrm e(\alpha-\beta)g)$.
+This gives every bound~\eqref{eq:support}, proving membership.
+\end{proof}
+
+For the interval of~\eqref{eq:cut} plus the isolated point,
+write $m=\tfrac14\arccos h$. The missing arcs on the signed
+circle have half-length $m$. For $w=\bar p q$ the distance
+in~\eqref{eq:disk} is
+\begin{equation}\label{eq:scalar}
+ \max\{0,\ |\operatorname{Im} w|\sin m-(1-|\Rea w|)\cos m\}.
+\end{equation}
+Indeed the convex hull is the disk with the open circular
+segments beyond the missing chords removed. The foot of a
+perpendicular from a point of such a segment to its chord
+lies on that chord, since the point is in the disk.
+Reflection in the axes gives the absolute values.
+
+For admissible data the test is necessary on every two-dimensional input
+subspace of a larger strategy. Restrict the common isometry
+to that subspace and use Lemma~\ref{lem:necessary}.
+Any choice of input qubit basis is possible. A phase change
+on the mixed output is allowed as well. Its pulled-back
+diagonal unitary commutes with the original bits, so the
+conjugated reflection and the operator in~\eqref{eq:cut}
+change by unitary conjugation. These observations give
+several inexpensive ways to disprove feasibility before
+searching for the triangle matrices.
+
+\begin{corollary}\label{cor:forward}
+The distance test~\eqref{eq:meet} also holds for the qubit
+example at $p=1$ if the endpoint transmits the input qubit
+coherently on wire $3-k$ and prepares zero on the other wire.
+\end{corollary}
+\begin{proof}
+For each $p'$ in the disk choose a convex decomposition
+$p'=\sum_j a_j \mathrm e(t_j)$ and rotate the transmitted
+qubit by $R(-t_j/2)$ with probability $a_j$. The adjoint sends
+$Z_{\rm P}$ to $O(p')$. In the eigenbasis of the Pauli $Y$
+the rotation channel preserves diagonal entries and multiplies
+the two off-diagonal entries by $p'$ and $\bar p'$ in some order.
+Subtracting the identity channel therefore gives
+$|1-p'|$ times the operation that deletes the diagonal,
+followed by conjugation by a diagonal unitary (or zero if
+$p'=1$). The deletion is half the difference of the identity
+and conjugation by $\diag(1,-1)$ in this basis. Its diamond
+norm is at most one. Thus the endpoint can move by the required
+amount, and its effects are the ones used in the proof of
+Proposition~\ref{prop:planar}. The endpoint gluing preserves
+its new coherences. Necessity is unchanged.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:distance}]
+If there is a gap take its largest length and let $m$ be the
+midpoint of such a gap. Use Proposition~\ref{prop:planar}
+at $(1,\mathrm e(m))$. Every feasible perturbation has
+support in direction $(a,b\mathrm e(m))$ at least
+$a(1-\epsilon)+b(1-\zeta)$ for all $a,b\ge0$.
+Combining this with~\eqref{eq:support} gives~\eqref{eq:ab},
+and hence~\eqref{eq:budget}. When $\delta=0$ the original
+triple already suffices. For $n>2$ first measure membership
+in a fixed qubit subspace, using the qubit data there and
+constant computational states on the orthogonal complement.
+The joint measurement can be taken in direct sum.
+Restricting a competing realization to the qubit input space
+cannot increase the distances. For two simultaneous requirements apply
+the obstruction separately at each setting. It uses only the
+endpoint observable and the chosen mixed coherence. Even
+changing the other mixed channel cannot affect these quantities.
+\end{proof}
+
+\section{Certifying a numerical answer}\label{sec:cert}
+
+Theorem~\ref{th:main} is an exact feasibility criterion.
+A numerical test can be ambiguous when a Gram matrix is singular.
+We give a way to check bounds without assuming that any numerical
+equality holds exactly.
+
+\subsection{Visibility}
+Mix each supplied local channel with the channel having the same
+output dimension $d$ and constant output $I_d/d$.
+Use the same weight $\lambda\in[0,1]$ on the original data
+in all three settings. Call the maximum feasible $\lambda$ the
+\emph{visibility}. Here the same mixing parameter is used for every output,
+including the endpoint. At zero the data are
+feasible, and convexity gives an interval of feasible weights.
+The fixed dimension in Theorem~\ref{th:main} gives compactness,
+so visibility one is equivalent to feasibility of the original
+data.
+
+Write all constraints as affine Hermitian pencils
+\begin{equation}\label{eq:pencil}
+           L_j=L_{j0}+\lambda L_{j1}+\sum_{i=2}^m w_i L_{ji}
+                    \succeq0 .
+\end{equation}
+For rational data the matrices can be taken real rational
+by representing $R+\mathrm i S$ as $\mat{R}{-S}{S}{R}$.
+Here are details of an elimination with $|w_i|\le2$ on the
+feasible set.
+\begin{enumerate}
+\item Use as free joint effects the ten except the four
+$D_{u,00}$ and the two $D_{00,10},D_{00,01}$.
+Recover the latter two from the mixed one-outcome margins,
+then the four from the endpoint margins.
+\item Use the entries of $K_t$, the two free chords, and the
+skew-Hermitian parts of the three edges in~\eqref{eq:edge}
+and~\eqref{eq:edge2} whose Hermitian parts are constrained.
+Set $\Rea[y,z]=h b-W$ with $W\succeq0$. Use its entries too.
+For real data one can restrict to real entries by averaging
+with the complex conjugate.
+\item Each diagonal block of a Gram matrix lies between $0$
+and $I$. Cauchy--Schwarz for that Gram bounds each entry
+of every off-diagonal block by one in modulus.
+Also $0\preceq W\preceq(1+h)b\preceq 2I$, by evaluating the
+$y,z$ edge on equal vectors. This gives the claimed bound
+on the free real coordinates.
+\end{enumerate}
+
+At $h=-1$ the $y,z$ maps satisfy $y=-z$.
+Equivalently the interval part has $S=-T$.
+One can then replace the three triangles by two positive
+matrices
+\[
+             \mat{a_0}{J}{J^*}{b_1},\qquad
+             \mat{a_1}{C-J}{(C-J)^*}{b_0}.
+\]
+Indeed the two opposite-sign spaces give these Grams, and
+factoring them realizes the interval part. This uses only the
+same entry bound. At $h=1$ omit the angle constraints as above.
+
+A rational feasible point of~\eqref{eq:pencil} gives a rigorous
+lower bound. For a convenient point at $\lambda=0$, take
+all joint effects $I/16$ and $K_t=I_{2n}/8$. Set the free
+chords and skew parts to zero and $W=(1+h)I/8$ for $-1<h<1$.
+Then $a=b=I/4$ and the $z,y$ edge is $(h-1)I/8$.
+Every matrix other than the lower limit on $\lambda$ is strictly
+positive. At $h=-1$ use $J=0$ in the replacement just described.
+Thus a rounded near-solution can be moved toward this point
+and checked by rational elimination.
+
+\begin{proposition}\label{prop:dual}
+For each real pencil choose any integral matrix $B_j$ with
+the right number of rows. Define
+\[
+         d_i=\sum_j\Tr(B_jB_j^{\mathsf T} L_{ji}) .
+\]
+If $d_1<0$, then every feasible weight satisfies
+\begin{equation}\label{eq:price}
+              \lambda\le\frac{d_0+2\sum_{i=2}^m |d_i|}{-d_1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Taking the sum of the trace products of~\eqref{eq:pencil}
+with $B_jB_j^{\mathsf T}$ gives
+$0\le d_0+\lambda d_1+\sum_{i=2}^m w_i d_i$.
+Use the coordinate bound and divide by $-d_1$.
+\end{proof}
+
+A numerical dual solution suggests square roots of multipliers.
+Rounding those roots after a common rescaling gives the $B_j$.
+The term with absolute values pays for all remaining linear
+errors. If the lower bound is less than one and the upper bound
+is at least one, these two certificates leave feasibility of
+the original data undecided.
+
+\subsection{An exact visibility curve}\label{sec:visibility}
+Use the qubit family of Proposition~\ref{prop:planar} at
+$(p,q)=(1,\mathrm e(\phi))$, $0\le\phi\le\pi/2$.
+One may also transmit the input qubit coherently on endpoint
+wire $3-k$ with zero on the other wire. This has the same
+computational effects. In either case white noise gives
+coordinates $(\lambda,\lambda\mathrm e(\phi))$.
+The other mixed channel becomes a constant diagonal channel.
+Feasibility is equivalent to membership of this point in
+$\mathcal P$. Indeed necessity is Lemma~\ref{lem:necessary}.
+For sufficiency the product joint measurement gives the same
+$R_{st}$ for setting $k$ as in the proof of
+Proposition~\ref{prop:planar}, since the other endpoint
+observable is now $\lambda Z_{\rm P}$. At the remaining
+setting its zero coherence suffices. The endpoint coherences
+are recovered by the common realization.
+
+\begin{corollary}\label{cor:vis}
+If $\phi\in\Theta$ the visibility is one.
+For $\phi$ in a gap $(l,r)$ with midpoint $m=(l+r)/2$,
+the visibility is
+\begin{equation}\label{eq:visibility}
+              \lambda_*=\frac{\cos((r-l)/4)}{\cos((\phi-m)/2)} .
+\end{equation}
+\end{corollary}
+\begin{proof}
+The first assertion follows from~\eqref{eq:hull}. For a gap
+apply~\eqref{eq:support} with $a=b=1$,
+$\alpha=(\phi-m)/2$ and $\beta=(\phi+m)/2$.
+The right side is $2\cos((r-l)/4)$ and the functional is
+$2\lambda\cos((\phi-m)/2)$. Equality is possible.
+For $\theta=l,r$ take the generators
+\[
+     \big(\mathrm e((\phi-\theta)/2),\mathrm e((\phi+\theta)/2)\big).
+\]
+Both give equality for this functional. Mix them to make
+the first coordinate real and positive, possible because the
+two phases have opposite signs. The second coordinate is
+$\mathrm e(\phi)$ times the conjugate of the first,
+so the desired point lies in $\mathcal P$.
+\end{proof}
+
+For a rational example take $h=1/8$, $k=1$ and
+$\mathrm e(\phi)=(4+3\mathrm i)/5$.
+Two Kraus matrices for the tested qubit are
+\[
+                \frac1{\sqrt{50}}\mat5043,\qquad
+                \frac1{\sqrt{50}}\mat053{-4}.
+\]
+They have the required diagonal effects and coherence.
+The first-quadrant slice of $\conv\Gamma$ is the unit
+quarter disk cut by $x+y/\sqrt7\le1$. Here
+$4/5+3/(5\sqrt7)>1$, so the original bits are compatible
+but the angle test fails. Mixing each local channel with
+white noise gives visibility $0.9935908792\ldots$ by
+\eqref{eq:visibility}. Keeping the endpoint fixed and only
+multiplying the coherence by $\eta\in[0,1]$ gives instead
+the criterion $\eta(4/5+3/(5\sqrt7))\le1$.
+
+\begin{proposition}\label{prop:generalvis}
+For the planar qubit family of Proposition~\ref{prop:planar}
+at an arbitrary point $(p,q)$ of the unit bidisk, let
+$P=|p|^2$, $Q=|q|^2$ and $w=\bar p q$. If~\eqref{eq:disk}
+holds then visibility is one. Otherwise there is a unique
+missing chord of $\conv\Gamma$ separating $w$ from this hull.
+Write $\xi$ for its unit outward normal, $c$ for its distance
+to zero and $A=\Rea(\bar\xi w)$. The squared visibility is
+the unique root in $(c/A,1)$ of
+\[
+       (A^2-PQ)x^2+(P+Q-2cA)x+c^2-1=0 .
+\]
+\end{proposition}
+\begin{proof}
+As before, the other mixed output remains a constant diagonal
+state. The effects of the endpoint produce observable
+$O(\lambda p)$, so product margins and the construction of
+Proposition~\ref{prop:planar} reduce the test to
+$(\lambda p,\lambda q)\in\mathcal P$. Set $x=\lambda^2$.
+The open segments cut from the disk by different missing
+chords are disjoint. If $w$ lies in one, then as $x$ runs
+from zero to one the distance of $xw$ to the hull is
+$\max(0,xA-c)$, by perpendicular projection onto that chord.
+If~\eqref{eq:disk} fails then $w$ must lie in such a segment.
+On $[c/A,1]$ the square of this distance increases strictly
+from zero while $(1-Px)(1-Qx)$ decreases weakly from a
+positive number. The two cross before one. Equating them
+gives the stated quadratic, allowing a zero leading coefficient.
+\end{proof}
+
+\subsection{An incompatible pair with visibility two thirds}
+Keep the transmitting endpoint and the constant spectator
+of the rational example. In place of the channel at $k=1$,
+apply the Hadamard unitary to the input, returning its output
+on the tested wire. With no angular constraint the exact
+visibility is $2/3$. This example distinguishes white noise
+on the four-dimensional endpoint from white noise on a
+single measured bit.
+
+Indeed after mixing the endpoint effects are
+\[
+ E_{00},E_{01}=\frac{(1+\lambda)I\pm 2\lambda Z_{\rm P}}4,
+ \qquad E_{10}=E_{11}=\frac{1-\lambda}4 I .
+\]
+The mixed binary effects are $(I\pm\lambda X_{\rm P})/2$.
+Joint measurability is equivalent to the existence of Hermitian
+$D_u$ with $-E_u\preceq D_u\preceq E_u$ and
+$\sum_u D_u=\lambda X_{\rm P}$. In fact the joint effects for
+the two outcomes are $(E_u\pm D_u)/2$ and the spectator has
+scalar effects.
+
+For $E_u=\diag(x,y)$ the largest possible real part of the
+off-diagonal entry of $D_u$ is $\sqrt{xy}$. To see this, average
+$D_u$ with $-Z_{\rm P}D_u Z_{\rm P}$, preserving that entry
+and removing both diagonal entries. Positivity gives the bound
+and $D_u=\sqrt{xy}\,X_{\rm P}$ attains it.
+Scaling these choices by a common factor realizes every smaller
+nonnegative sum. Thus the test is
+\[
+  2\lambda\le\sqrt{(1+\lambda)^2-4\lambda^2}+1-\lambda .
+\]
+For $\lambda\le1/3$ it holds. Above $1/3$ squaring gives
+$12\lambda^2\le8\lambda$, proving the claim.
+
+\subsection{Numerical cross-checks and verification}
+As a check on the input convention, the two examples give
+the following independently replayed rational enclosures,
+shown with outward rounding.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Input and cutoff & Lower bound & Upper bound\\
+\midrule
+Rational plane, $(1/8,1)$ & 0.9935908702 & 0.9935908987\\
+Hadamard, $(1,1)$ & 0.6666666597 & 0.6666666750\\
+\bottomrule
+\end{tabular}
+\end{center}
+The archive~\cite{Code} contains the channel tables and
+integer certificates. A log-determinant search supplies
+candidates. The first
+check uses integer Schur complements for the feasible point
+and~\eqref{eq:price} for the upper bound.
+A second check constructs the matrices from the qubit formulas,
+tests positivity by the coefficients of $\det(tI+L_j)$,
+and evaluates the dual functional at zero and the coordinate
+vectors. The determinant criterion holds because the matrix
+is real symmetric and a negative eigenvalue would give
+a positive root. The analytic formulas above do not depend
+on the numerical search. The two saved examples can be checked
+with Python 3.10 or later by running \texttt{example\_replay.py}
+in the archive. The program requires only the standard library.
+
+\subsection{Consequences and limitations}
+The visibility test can exclude an entire class of realizations
+without searching over initial states. Conversely, a compatible
+realization can bound all initial states without computing an
+eigenvector. Neither direction implies that an arbitrary local
+strategy has a compatible realization. Even one endpoint bit
+and one mixed bit can be sharp projections onto different,
+nonorthogonal qubit lines. The rational example in
+Section~\ref{sec:visibility} separates ordinary joint measurability
+from the angle requirement. The unrestricted question still
+requires an argument covering the remaining channels or a
+strategy attaining a matching upper bound.
+
+\section*{Acknowledgments}
+The application to cloning uses the compatible bit formulation
+of Zhang and Cui and the subsequent angle comparison cited above.
+OpenAI Codex assisted with the dilation argument, examples,
+independent checks and preparation of the manuscript.
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Read}
+N.~Abdul-Hadi, \emph{Two-copy quantum cloning with commuting
+computational readouts}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/530768b532c76cbf8544586790db7f69ae44d166/problems/two-copy-cloning/paper/readouts.pdf}{Revision 530768b}.
+
+\bibitem{Sharp}
+N.~Abdul-Hadi, \emph{A tighter upper bound for two-copy quantum
+cloning}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/e5053b3dec2bc1a58fcc911fc7193903976db16e/problems/two-copy-cloning/paper/retained.pdf}{Revision e5053b3}.
+
+\bibitem{Code}
+N.~Abdul-Hadi, \emph{Channel realization tests for two-copy
+quantum cloning}, software and verification examples, December 2026.
+\href{https://github.com/nazeeh111/open-physics/tree/main/problems/two-copy-cloning/checks/dilation}{Source and certificates}.
+
+\bibitem{Dancis}
+J.~Dancis, \emph{Positive semidefinite completions of partial
+Hermitian matrices}, Linear Algebra Appl. \textbf{175} (1992), 97--114.
+\href{https://doi.org/10.1016/0024-3795(92)90304-S}{doi:10.1016/0024-3795(92)90304-S}.
+
+\bibitem{GJSW}
+R.~Grone, C.~R.~Johnson, E.~M.~S\'a and H.~Wolkowicz,
+\emph{Positive definite completions of partial Hermitian matrices},
+Linear Algebra Appl. \textbf{58} (1984), 109--124.
+\href{https://doi.org/10.1016/0024-3795(84)90207-6}{doi:10.1016/0024-3795(84)90207-6}.
+
+\bibitem{MGM}
+A.~Mitra, S.~Ghosh and P.~Mandayam, \emph{Characterizing
+incompatibility of quantum measurements via their Naimark
+extensions}, 2021.
+\href{https://arxiv.org/abs/2011.11364v2}{arXiv:2011.11364v2}.
+
+\bibitem{PDU}
+J.-P.~Pellonp\"a\"a, S.~Designolle and R.~Uola, \emph{Naimark
+dilations of qubit POVMs and joint measurements}, 2022.
+\href{https://arxiv.org/abs/2208.13588}{arXiv:2208.13588}.
+
+\bibitem{Watrous}
+J.~Watrous, \emph{The Theory of Quantum Information}, Cambridge
+University Press, 2018.
+\href{https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf}{Chapter 2}
+and \href{https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf}{Chapter 3}.
+
+\bibitem{CES}
+L.~Colisson Palais, L.~Escol\`a-Farr\`as and F.~Speelman,
+\emph{A quantum cloning game with applications to quantum position
+verification}, 20th Conference on the Theory of Quantum Computation,
+Communication and Cryptography, LIPIcs \textbf{350} (2025),
+2:1--2:17. \href{https://doi.org/10.4230/LIPIcs.TQC.2025.2}{doi:10.4230/LIPIcs.TQC.2025.2}.
+
+\bibitem{NF}
+E.~C.~Naig and S.~A.~Fenner,
+\emph{Parallel repetition in the two-player quantum cloning game},
+2026. \href{https://arxiv.org/abs/2608.00930v1}{arXiv:2608.00930v1}.
+
+\bibitem{Patel}
+R.~Patel, \emph{Sharp certified bounds for the unrestricted two-copy
+quantum cloning game}, December 2026.
+\href{https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21}{Manuscript and verification archive, revision 36b65a8}.
+
+\bibitem{Binary}
+L.~Peng, \emph{Two-copy quantum cloning with a binary readout on
+just one occupied player space}, December 2026.
+\href{https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf}{Note and attribution, revision b6681c4}.
+
+\bibitem{Xiang}
+C.~Xiang, \emph{Tight zero-float rational bounds and emergent Bell
+commutation for the unrestricted two-copy quantum cloning game},
+December 2026.
+\href{https://doi.org/10.5281/zenodo.25004547}{doi:10.5281/zenodo.25004547}.
+\href{https://github.com/xccElephant/two-copy-cloning-game-bounds/tree/3541eb8b5284453a513f0458ed928123c3b41729}{Archive, revision 3541eb8}.
+
+\bibitem{ZC}
+X.~Zhang and Z.~Cui, \emph{The exact two-copy quantum cloning score
+for compatible bit readouts}, Physics Commons PC-90170, December 2026.
+\href{https://github.com/DelicateNorman/pc-90170/blob/a8270b36443f5cba2f67632bb81d498561dabe1e/proof.md}{Proof and checks, revision a8270b3}.
+\end{thebibliography}
+\end{document}

@@ -1288,3 +1288,182 @@ example {g : ℝ} (h : 7 < g) (x t : ℝ) (hg : g = 6*x-2+72*t)
 
 example {E T : ℝ} (h : 0 < T) (hE : (1/250000000)*T ≤ E) : 0 < E :=
   Q733.PairMarginals.no_ground_word h hE
+#check Q733.PairSpectrum.local_action
+#print axioms Q733.PairSpectrum.local_action
+#check Q733.PairSpectrum.row_unique
+#print axioms Q733.PairSpectrum.row_unique
+#check Q733.PairSpectrum.minors
+#print axioms Q733.PairSpectrum.minors
+#check Q733.PairSpectrum.proportional
+#print axioms Q733.PairSpectrum.proportional
+#check Q733.PairSpectrum.distinct12
+#print axioms Q733.PairSpectrum.distinct12
+#check Q733.PairSpectrum.distinct13
+#print axioms Q733.PairSpectrum.distinct13
+#check Q733.PairSpectrum.distinct23
+#print axioms Q733.PairSpectrum.distinct23
+#check Q733.PairSpectrum.tensor_line
+#print axioms Q733.PairSpectrum.tensor_line
+#check Q733.PairSpectrum.line_energy
+#print axioms Q733.PairSpectrum.line_energy
+#check Q733.PairSpectrum.kernel_pairs
+#print axioms Q733.PairSpectrum.kernel_pairs
+#check Q733.PairSpectrum.paired_gap
+#print axioms Q733.PairSpectrum.paired_gap
+#check Q733.PairSpectrum.zero_pair_gap
+#print axioms Q733.PairSpectrum.zero_pair_gap
+#check Q733.PairSpectrum.small_singular_values
+#print axioms Q733.PairSpectrum.small_singular_values
+#check Q733.PairSpectrum.outside_pairs
+#print axioms Q733.PairSpectrum.outside_pairs
+#check Q733.PairSpectrum.product_separation
+#print axioms Q733.PairSpectrum.product_separation
+#check Q733.PairSpectrum.triple_exclusion
+#print axioms Q733.PairSpectrum.triple_exclusion
+#check Q733.PairSpectrum.residual_bound
+#print axioms Q733.PairSpectrum.residual_bound
+#check Q733.PairSpectrum.determinant_budget
+#print axioms Q733.PairSpectrum.determinant_budget
+#check Q733.PairSpectrum.outer_magnetization
+#print axioms Q733.PairSpectrum.outer_magnetization
+
+/- Five uses from outside the spectrum module. -/
+open Q733.PairSpectrum in
+example {ι : Type} (h u v : Tensor ι) (hu : u ≠ 0)
+    (a : full h) (b : full (second h)) (c : full (third h))
+    (s : symmetric h u) (t : symmetric h v)
+    (s' : symmetric (third h) (third u)) (t' : symmetric (second h) (second v)) :
+    ∃ z : ℂ, v = z • u := tensor_line h u v hu a b c s t s' t'
+
+example {b c : ℝ} (h : (271:ℝ)/1000 < 192+100*c+7*b) (hz : 3+c = 0) :
+    (773:ℝ)/50 < b := Q733.PairSpectrum.kernel_pairs h hz
+
+example {a b c : ℝ} (hc : (62:ℝ)/1000 < 47+16*c)
+    (h : a+b = 2*(3+c)) (hz : a=0) : 1/8 < b :=
+  Q733.PairSpectrum.zero_pair_gap hc h hz
+
+example (r t : Fin 162 → ℝ) (d : ℝ)
+    (ht : ∑ i, (t i)^2 ≤ 18-4*d/3)
+    (hr : 243*(∑ i, (r i)^2)-4*d < 53) : ∑ i, r i*t i ≠ -2 :=
+  Q733.PairSpectrum.triple_exclusion r t d ht hr
+
+example (r m : Fin 344 → ℝ) {q b d k p : ℝ}
+    (hq : 0 < q) (hp : 0 ≤ p) (hm : ∀ i, |m i| ≤ 1)
+    (hi : q*(243*b-4*d) + p = k + ∑ i, r i*m i)
+    (hc : k + ∑ i, |r i| < 53*q) : 243*b-4*d < 53 :=
+  Q733.PairSpectrum.residual_bound r m hq hp hm hi hc
+#check Q733.FanoLines.null_sum
+#print axioms Q733.FanoLines.null_sum
+#check Q733.FanoLines.polar_sum
+#print axioms Q733.FanoLines.polar_sum
+#check Q733.FanoLines.no_opposite
+#print axioms Q733.FanoLines.no_opposite
+#check Q733.FanoLines.paired_null
+#print axioms Q733.FanoLines.paired_null
+#check Q733.FanoLines.spinor_alignment
+#print axioms Q733.FanoLines.spinor_alignment
+#check Q733.FanoLines.circle_product
+#print axioms Q733.FanoLines.circle_product
+#check Q733.FanoLines.repeated_point
+#print axioms Q733.FanoLines.repeated_point
+#check Q733.FanoLines.independent_chart
+#print axioms Q733.FanoLines.independent_chart
+#check Q733.FanoLines.aligned_chart
+#print axioms Q733.FanoLines.aligned_chart
+#check Q733.FanoLines.axis_masses
+#print axioms Q733.FanoLines.axis_masses
+#check Q733.FanoLines.phase_from_mass
+#print axioms Q733.FanoLines.phase_from_mass
+#check Q733.FanoLines.reciprocal_weights
+#print axioms Q733.FanoLines.reciprocal_weights
+#check Q733.FanoLines.extra_companions
+#print axioms Q733.FanoLines.extra_companions
+
+/- Five uses from outside the Fano module. -/
+open Q733.FanoLines in
+example (a b c d x y t : ℂ) (hn : t ≠ 0)
+    (hs : Complex.normSq (6*x+y) = Complex.normSq (2*x+5*y))
+    (hx : t*(c^2-d^2)=(8*x-y)*(a^2-b^2))
+    (hy : t*(-Complex.I*(c^2+d^2))=(8*x-y)*(-Complex.I*(a^2+b^2)))
+    (hz : t*(-2*c*d)=(9*y-2*x)*(-2*a*b)) : a*d=b*c :=
+  spinor_alignment a b c d x y t hn hs hx hy hz
+
+example {a b c d z : ℂ} (h : a*d ≠ b*c)
+    (e : (a*d-b*c)^3*z=0) : z=0 :=
+  Q733.FanoLines.independent_chart a b c d z h e
+
+example {u t : ℂ} (n : t ≠ 0) (h : t-2*t^2+t^3=0) (g : t*(u^5-u)=0) :
+    t=1 ∧ (u=0 ∨ u^4=1) :=
+  Q733.FanoLines.aligned_chart u t n h g
+
+example {x y : ℝ} (a : 8*x-1=1-8*y) (b : 48*x+1=48*y+1) : x=1/8 ∧ y=1/8 :=
+  Q733.FanoLines.axis_masses x y a b
+
+example {q : ℝ} (hp : 0 < q)
+    (h : (21*60+6*140*q)/(60+140*q) = (21*60*q+6*140)/(60*q+140)) : q=1 :=
+  Q733.FanoLines.reciprocal_weights q hp h
+#check Q733.LocalSpans.four_difference
+#print axioms Q733.LocalSpans.four_difference
+#check Q733.LocalSpans.recover_entry
+#print axioms Q733.LocalSpans.recover_entry
+#check Q733.LocalSpans.inverse_jump
+#print axioms Q733.LocalSpans.inverse_jump
+#check Q733.LocalSpans.variance_step
+#print axioms Q733.LocalSpans.variance_step
+#check Q733.LocalSpans.delete_one
+#print axioms Q733.LocalSpans.delete_one
+#check Q733.LocalSpans.flag_rank
+#print axioms Q733.LocalSpans.flag_rank
+#check Q733.LocalSpans.four_lines
+#print axioms Q733.LocalSpans.four_lines
+#check Q733.LocalSpans.four_maps
+#print axioms Q733.LocalSpans.four_maps
+#check Q733.LocalSpans.repeated_lines
+#print axioms Q733.LocalSpans.repeated_lines
+#check Q733.LocalSpans.two_forms
+#print axioms Q733.LocalSpans.two_forms
+#check Q733.LocalSpans.scalar_pair
+#print axioms Q733.LocalSpans.scalar_pair
+#check Q733.LocalSpans.three_columns
+#print axioms Q733.LocalSpans.three_columns
+#check Q733.LocalSpans.low_rank_scalar
+#print axioms Q733.LocalSpans.low_rank_scalar
+#check Q733.LocalSpans.field_gap
+#print axioms Q733.LocalSpans.field_gap
+#check Q733.LocalSpans.opposite_strings
+#print axioms Q733.LocalSpans.opposite_strings
+#check Q733.LocalSpans.dimension_gap
+#print axioms Q733.LocalSpans.dimension_gap
+
+/- Consumer examples for local spans. -/
+open Q733.LocalSpans in
+example {ι : Type} (U : Finset ι) (a : ι → ℂ) (n p q : ℂ)
+    (size : (U.card : ℂ) = n) (A : ∑ i ∈ U, (a i)^2 = p)
+    (B : ∑ i ∈ U, a i = q) (large : n-2 ≠ 0)
+    (test : ∀ i ∈ U, (n-1)*(p-(a i)^2)-(q-a i)^2=0) :
+    ∀ i ∈ U, n*a i=q :=
+  delete_one U a n p q size A B large test
+
+example (s t a b c d e f g h : ℂ)
+    (h12 : d-a=0) (h13 : f+b-s*a=0) (h14 : h+b-t*a=0)
+    (h23 : -e+d-s*c=0) (h24 : -g+d-t*c=0)
+    (h34 : h-s*g+f-t*e=0) : b=s*t*c :=
+  (Q733.LocalSpans.four_lines s t a b c d e f g h h12 h13 h14 h23 h24 h34).2.2.2.2.2
+
+example (s t a b c d : ℂ) (nz : s*t ≠ 0) (sep : s-t ≠ 0)
+    (x : a+c+d=0) (y : s*t*a-s*t*c-s*t*d=0)
+    (z : b-s*c-t*d=0) (w : b+s*c+t*d=0) :
+    a=0 ∧ b=0 ∧ c=0 ∧ d=0 :=
+  Q733.LocalSpans.four_maps s t a b c d nz sep x y z w
+
+example (r : ℂ) (h : Q733.LocalSpans.det3 r 0 0 0 r 0 0 0 r=0) : r=0 :=
+  Q733.LocalSpans.scalar_pair r h
+
+example (a b c t r s d : ℝ)
+    (u : r^2+s^2=1) (p : t^2+s^2*(1+t)^2/2 ≤ a)
+    (x : d ≤ 2*b) (y : 2/5 ≤ c) (z : 2*(a+b+c) < 1411/1000) :
+    d < r^2*(1+t)^2 :=
+  Q733.LocalSpans.field_gap a b c t r s d u p x y z
+
+example (n k : ℕ) (a : 11 ≤ n) (b : 12 ≤ k) (e : 2*n+k ≤ 32) : False :=
+  Q733.LocalSpans.dimension_gap n k a b e

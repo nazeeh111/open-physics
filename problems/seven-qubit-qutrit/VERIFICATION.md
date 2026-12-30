@@ -4,6 +4,53 @@ The manuscript and the exact proof data travel together in [qutrit.tar.gz](paper
 
 The [companion verification record](leakage/README.md#reproduction) covers a second paper and its six certificates. Its independent calculation checks all 2,880 lower coefficients and 166 upper coefficients. The original paper and the archive listed below are unchanged.
 
+## Small spans of local errors
+
+The [paper](reach/reach.pdf) characterizes equality in the minimum error-span bound for genuine states and classifies the three smallest possible dimensions on five qubits at order two. Its application excludes a two-versus-five product in the kernel of the seven-qubit pair operator. The question of existence remains open.
+
+* The [18-member archive](reach/arxiv/reach.tar.gz) reproduced the PDF byte for byte. All 20 pages were inspected, including seven vector figures, one table and nine references. The PDF embeds 27 fonts.
+* The [classification controls](reach/checks/controls.py) and [independent tensor expansion](reach/audit/verify.py) checked all 120 permutations of each of six representatives. They also exercised dense complex inputs, W states on 3 through 10 qubits and the projective coordinate. All 22 deliberate failures were rejected. With the original files supplied separately the command line verified equivalent and inequivalent comparisons and detected two mismatched sources.
+* The [bilinear calculation](reach/audit/slices.py) compared the slice equations with all 106 Pauli tests on 1,024 coordinates. Both systems and their union have rank 106. Dropping the nine triple singletons gives rank 97 and changes the example on page 19 from nullity three to four. All 60 choices of representative and split have the predicted full nullity.
+* The [identity checks](reach/audit/identities.py) cover 32,768 basis triples, all 1,024 five-site and 16,384 seven-site Pauli multipliers and the strict gap $167/6000$. The finite inclusion checks illustrate the general argument in the paper.
+* The [16 additional Lean theorems](lean/README.md#small-spans-of-local-errors) have six typed applications in the acceptance file. All 616 declarations across 96 modules were checked with only the three standard axioms. A changed fourth-point coefficient failed the type check. Lean covers selected algebraic steps.
+
+| Item | SHA-256 |
+| --- | --- |
+| [Paper](reach/reach.pdf) | `e3cf27902e8195d4ce34c58212bd12b60d7361332de60c1773762414583895d9` |
+| [Source and checks](reach/arxiv/reach.tar.gz) | `1bc63def3e6d3bf054ecb195dd4f81f7ced8b00d230b080789b8da71501f9ec4` |
+
+## Completing a codeword
+
+The [17-page paper](fano/fano.pdf) classifies all possible second logical lines for a first word in the complex span of Teixeira's circle of codes. The exclusion for a third dimension extends to arbitrary invertible local filters. It leaves the existence question open outside the excluded families.
+
+* The [20-member archive](fano/arxiv/fano.tar.gz) reproduced the PDF byte for byte. The checks below ran from the extracted archive. All 17 pages were inspected, including six vector figures, two numbered tables and the bibliography. The document embeds 27 fonts and has nine external literature targets.
+* [Integer elimination](fano/checks/orbit.py) and [dual spaces](fano/audit/dual.py) agree on ranks 140, 940 and 382. All 36 target residuals vanish. The second method checks 816 and 912 pairings. The translated rank is 118. The Steane endpoint gives rank 120 and eight coordinate selectors.
+* [Collective spin](fano/checks/collective.py) and the [independent weight calculation](fano/audit/spin.py) check the identities used for alignment. Three phase values give 630 exact zero compressions of two-column matrices. The [binary calculation](fano/audit/packed.py) confirms rank 7168 in a separate basis and matrix orientation for the unrelated four-column example.
+* The [controls](fano/checks/controls.py) check the degree-four bound 628 and the six remaining directions. The [erasure verifier](fano/audit/witness.py) checks positive outputs, including a code with nonzero means. Twenty intentionally invalid cases were rejected. The [two one-test failures](checks/README.md) gave the same sole failing Pauli and all nine complex matrix entries in two implementations. A new permuted complex example with nonorthogonal inputs passed all 210 tests and all 21 erasures.
+* The [13 new Lean theorems](lean/README.md#completing-a-codeword) have five independent applications in the acceptance file. All 600 declarations across 95 modules passed with only the three standard axioms. Substituting $1/7$ for the required probability $1/8$ failed the type check. The Lean portion covers selected algebraic steps.
+
+| Item | SHA-256 |
+| --- | --- |
+| [Paper](fano/fano.pdf) | `8b750948d7f7242db74039fcb10efacdc593d3b273070698f0f7fe0556cb6f7b` |
+| [Source and checks](fano/arxiv/fano.tar.gz) | `1bb2e36b2424bdbbfa9d78b6292fb57333dedb0e10027d7eed6b5f2bcb5ce450` |
+
+## The pair spectrum
+
+The [18-page paper](spectrum/spectrum.pdf) proves a rank and eigenvalue bound for the operator formed from a proposed code's pair means. It also restricts individual vectors in its kernel. It leaves the existence of a three-dimensional code open.
+
+* Rebuilding the [17-member archive](spectrum/arxiv/spectrum.tar.gz) reproduced the PDF byte for byte. The programs ran from the extracted source. All 18 pages were inspected, including the four vector figures, two tables and bibliography. The PDF embeds 27 fonts and has 10 external reference targets.
+* [Determinants](spectrum/checks/verify.py) and an independent [signed Pauli calculation](spectrum/audit/pauli.py) gave matching coefficient digests, equation ranks and residuals. The rank-two and rank-four inequalities used 88 and 102 directions, with zero residuals after integer elimination. The split used 135 directions and 304 supplied relations. The exact absolute remainder divided by the scale is below 0.00001. See the [verification guide](spectrum/checks/README.md).
+* The [controls](spectrum/checks/controls.py) compare exchange conventions, test the spin and logical identities and recover the four support types. The two-column example passes every Pauli test. The three-column example fails 18 pair tests. The controls reject all 15 intentionally invalid inputs or operations.
+* The [19 new Lean theorems](lean/README.md#pair-spectrum) address tensor dependence from the local slice equations and inequalities derived from the certificate bounds. Five examples in a separate file apply them. All 587 declarations across 94 modules passed the pinned acceptance check with only the three standard axioms. The finite calculations and remaining quantum arguments are separate.
+
+| Item | SHA-256 |
+| --- | --- |
+| [Paper](spectrum/spectrum.pdf) | `209500174dd724ad5daa6c1fa5e6a8885bf6e5bd4769bffd5f26dacf5b2be31e` |
+| [Source and checks](spectrum/arxiv/spectrum.tar.gz) | `32f8fd713d125e6f1f7978cc35b7d71bd5dce48d155f2889b1f0e42726e69682` |
+| [rank2](spectrum/data/rank2.txt) | `e588c9b30a2abb34111488f556ea6ddf5b87d863bbd568b85e6b495e9f36d79c` |
+| [rank4](spectrum/data/rank4.txt) | `7785b0b386beefd5b486ac1354e93d3f78dde00c73aadb0871c85ce0cbe2e2e0` |
+| [triple](spectrum/data/triple.txt) | `00e1e4a015026f4bc9b902ff0cb553dffaa63237ec525f305604e830182e68ab` |
+
 ## Pair marginals and commuting Hamiltonians
 
 The [16-page paper](marginals/marginals.pdf) proves a necessary condition on the joint realization of pair histograms. It gives an energy gap for commuting two-local Hamiltonians. Existence remains open.

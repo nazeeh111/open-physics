@@ -1,0 +1,95 @@
+\section{Reproduction and scope}\label{sec:replay}
+
+The source archive includes the verification programs under
+\texttt{anc}. In that directory the following commands require
+Python 3.10 or later and its standard library.
+\begin{verbatim}
+python3 -IB checks/orbit.py
+python3 -IB audit/dual.py
+python3 -IB checks/collective.py
+python3 -IB audit/spin.py
+python3 -IB audit/packed.py
+python3 -IB checks/controls.py
+\end{verbatim}
+The first two programs reconstruct all three blocks, the
+polynomial ranks and the endpoint calculations from the
+definitions. The next two verify spin identities in the full
+computational basis and on symmetric weight coordinates,
+respectively. The first spin program uses Gaussian integers
+in the two real components of a complex number. Every
+recorded vector component has absolute real and imaginary parts
+below $10^6$. The elementary spin actions sum at most seven
+terms, and the dot products have intermediate components bounded
+by $256\cdot10^{12}<2^{53}$. All those integer operations are
+therefore exact. The second uses pairs of ordinary integers.
+
+The last two programs check the unrelated four-column example
+using opposite matrix orientations. The controls also test
+positive completions by an independent computation of all
+erasure marginals. The latter program accepts finite sums of
+Gaussian rationals times square roots of nonnegative rationals.
+It compares terms by rational square class. Distinct positive
+square classes have linearly independent square roots over
+$\mathbb Q$. To see this, successively adjoin square roots of
+independent classes. If the next root were already in the
+field, each independent sign change would act on it by a sign.
+In the basis of square-free products, all simultaneous
+eigenspaces are individual product lines. This would make the
+new class dependent. Induction gives the basis, and real and
+imaginary parts can be checked separately.
+
+For a subset $A$ of $d-1$ qubits and proposed orthogonal columns
+$v_j$ the independent check requires
+\[
+ \tr_{A^c}\ket{v_i}\bra{v_j}=0\quad(i\ne j),\qquad
+ \frac{\tr_{A^c}\ket{v_i}\bra{v_i}}{\norm{v_i}^2}
+     =\frac{\tr_{A^c}\ket{v_1}\bra{v_1}}{\norm{v_1}^2}.
+\]
+This is equivalent to~\eqref{eq:kl} by taking every matrix
+unit on $A$. If the original input is supplied, its span is
+also checked against the returned input frame. The programs
+accept independent generators even if they have not been
+orthogonalized. Indeed $V^\dagger E V=r_E V^\dagger V$
+is the correct form in an arbitrary basis.
+
+The accompanying Lean~4 development checks parts of the
+polynomial argument, the circle identity, the null-vector
+calculation, the spinor alignment and the final scalar
+comparisons. The quantum identities and finite rank calculations
+are supplied separately. We make no claim of a formalization
+of the full classification.
+
+\subsection{Reading a certificate}
+For a concrete test, run the following pipeline in \texttt{anc}.
+It starts with the single word $\Up_0+\ii\Qp_0$.
+\begin{verbatim}
+python3 -IB checks/examples.py axis |
+  python3 -IB checks/family.py - -K 2 --json |
+  python3 -IB audit/witness.py - -K 2 -d 3
+\end{verbatim}
+The first word has two available directions for a companion.
+The middle program constructs one companion and the last
+verifies all $21$ pair erasures of the resulting two-plane.
+The option \texttt{-K} sets a minimum dimension. A larger
+valid input span is retained in full. For new inputs one can
+pass the original file of generators as the second argument to
+the verifier to check containment. For instance, take columns
+$v_0,v_1$ from~\eqref{eq:family} with $z=(3+4\ii)/5$ and
+supply $v_0,v_0+\ii v_1$. The fixed tests then all pass, but
+Theorem~\ref{thm:filter} still forbids a third dimension.
+
+\subsection{The remaining question}
+Every excluded vector family is specified independently of the
+unknown code. There is no argument here that an arbitrary
+three-plane must meet one of these families. Also, failure of
+a rank test to exclude a word does not supply a completion.
+The existence problem still requires an isometry satisfying
+all $210$ scalar compressions, or a proof covering every possible
+complex three-plane.
+
+\smallskip\noindent\textit{Acknowledgments.}
+Teixeira's invariant family and the Fake Steane example he
+attributes to Kubischta motivate the classification. QIQCOP
+records the underlying seven-qubit question. The author used
+OpenAI Codex for derivations, implementation, independent
+calculations, Lean proofs, review and manuscript preparation.

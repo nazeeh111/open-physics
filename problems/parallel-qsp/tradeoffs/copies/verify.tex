@@ -1,0 +1,125 @@
+\subsection{The continuous certificate}\label{sec:row-check}
+Write $I=[0.975n,0.99n]$. Divide $I$ into cells of length
+three with the last one shortened. There are 8,467 cells.
+The file \texttt{thresholds.json} gives two integers per vertex.
+Divide them by $2^{20}$ to obtain $a,b$ and join each sequence
+linearly in $s$ between vertices. They specify a sufficient
+acceptance interval $[a(s),b(s)]$ for $L+U$.
+They are used to check the estimator. It does not need the
+true value of $s$.
+
+\paragraph{\textbf{Accuracy on the acceptance interval.}}
+The exact tests at each vertex are
+\begin{gather}
+ 0.974n<a<b<0.991n,\qquad b\ge s+2,\label{eq:row-bracket}\\
+ G(a/n)-f(s/n),\quad f(s/n)-G(b/n)
+                         \ \le\ 0.01-6\cdot10^{-8}.\nonumber
+\end{gather}
+For clarity, both quantities on the second line must satisfy
+the displayed bound. The slopes $\alpha,\omega$ of $a,b$ on
+every cell lie in $[4/5,6/5]$. Equation~\eqref{eq:rowmap}
+gives $|H'-1|\le1/4$ and $|H''|\le20$ on each smooth piece,
+with $H'$ continuous. On $[0.974,0.991]$ the response $G$
+decreases, with $G'$ continuous, $|G'|\le68$ and
+$|G''|\le70000$ on the smooth pieces by
+\eqref{eq:row-slopes}. Each error at a moving endpoint
+therefore exceeds its linear interpolant by at most
+\[
+ \frac{3^2}{8n^2}\big(8000+70000(6/5)^2\big).
+\]
+Here we used the bound $h^2 M/8$ for interpolation over
+an interval of length $h$ when the derivative is $M$-Lipschitz.
+It follows by integrating the derivative or by comparison with
+the quadratic of second derivative $-M$. The charge above,
+plus $68/(2^{24}n)$ for rounding the uniforms,
+$10^{-80}$ for all other eigenvalues and $10^{-18}$ for
+display rounding, is strictly less than $6\cdot10^{-8}$.
+The Lipschitz estimate for rounding also holds just outside
+the interval since the rational endpoints in \eqref{eq:row-bracket}
+are more than $2^{-24}$ count units inside it. Indeed $0.974n$
+and $0.991n$ have denominator dividing ten, so a positive gap
+from a vertex threshold is at least $2^{-20}/5$.
+Monotonicity proves accuracy for every accepted point.
+
+\paragraph{\textbf{Probability of leaving the interval.}}
+On a cell $[s_0,s_1]$ replace $\beta(x)$ in \eqref{eq:row-risk}
+by $\beta(s_0/n)$. This dominates the true value on the
+whole cell. Bound the resulting expression at each endpoint,
+using the even more conservative multiplier
+$\beta(\max(0.975,(s-3)/n))$ there. Add to the larger bound
+\begin{equation}\label{eq:row-charge}
+ \frac{(s_1-s_0)^2}{8}
+      \big(\mathcal C(\alpha)+\mathcal C(\omega)\big).
+\end{equation}
+Indeed the second and third tails have the same threshold
+slope and enter in a convex combination with constant weights
+on this cell. Lemma~\ref{lem:row-curvature} and the same
+interpolation argument thus apply. The following upper
+bounds result from the integer checks,
+\[
+\begin{array}{lr}
+ \text{largest interpolation charge}&0.000002549664\\
+ \text{largest failure bound including the charge}&0.049994111348.
+\end{array}
+\]
+Together with Section~\ref{sec:row-outer}, this proves the
+upper bound of Theorem~\ref{thm:row}.
+
+\subsection{How to reproduce the comparisons}
+The following details specify the finite calculations.
+For a binomial mass $P_j$ with success probability $p$,
+start at $m=\lfloor(n+1)p\rfloor$ with weight one.
+In \texttt{row\_mass.py} multiply weights on the right
+by $(n-j)p/((j+1)(1-p))$ when moving from $j$ to $j+1$.
+Use the reciprocal transition for a step to the left.
+Keep lower and upper weights in units of $2^{-88}$ with
+integer division directed outwards at every step.
+The weights outside the retained range are bounded by
+the nearest endpoint weight because they decrease away from
+the mode. Thus a lower bound on the normalizer is the sum
+of the retained lower weights. An upper bound is the sum of
+the upper weights plus the two omitted counts times their
+respective endpoint bounds.
+
+For \eqref{eq:row-chain}, \texttt{row\_lower.py} uses radius
+$2300$, divides lower weights by the upper normalizer and drops
+omitted terms. It rounds the weighted probabilities down to
+multiples of $2^{-88}$ before taking each minimum.
+For the upper bound, \texttt{row\_upper.py} uses radius $1900$
+and the opposite directions. At $t=j+u$ with $0\le u<1$,
+\[
+ B(s,t)=\sum_{i<j} P_i+
+     \big(1-(1-u)^2/2\big)P_j+(u^2/2)P_{j+1},
+\]
+where $P_i=\Pr\{X=i\}$. Use the complementary coefficients for
+an upper tail. The two central indices are always in the
+retained range. The script adds the entire omitted weight
+bound once per tail before dividing by the lower normalizer.
+All multipliers in this calculation are nonnegative when
+the two upper tails are combined as above.
+
+For \eqref{eq:row-bracket} the verifier rounds $f$ down
+to multiples of $10^{-18}$ by integer powers and division,
+evaluates $H$ exactly there and rounds the result down
+on the same mesh. It adds five units of that mesh to each
+one-sided difference, sufficient since $|H'|\le5/4$.
+No search accuracy is assumed. Only the optional search
+for new vertex thresholds uses floating point.
+
+Finally, \texttt{row\_bounds.py} verifies \eqref{eq:row-slopes}
+on intervals of length $10^{-5}$ by bounding each factor in
+\[
+\begin{aligned}
+ f'(x)&=c x^{123}(1-z)^3(124-132z),\\
+ f''(x)&=c x^{122}(1-z)^2
+           \big((123-129z)(124-132z)-264z(1-z)\big),
+                   \qquad z=x^2 .
+\end{aligned}
+\]
+The last quadratic increases on the interval where it is
+needed. The derivative factors of $(1-u^8)^2$ on $[-1,1]$
+are bounded by $16$ and $240$ in orders one and two, giving
+the stated bounds on $H$. The normal tail at two follows
+by integrating the degree-eleven lower Taylor polynomial
+of $\exp(-z)$ at $z=t^2/2$ from $t=0$ to $2$ and using
+$1/\sqrt{2\pi}>0.3988$.

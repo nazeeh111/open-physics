@@ -1,0 +1,88 @@
+\section{Choosing the block length}\label{sec:optimum}
+
+For every fixed $\varepsilon>0$, blocks with at least
+$(1+\varepsilon)N$ copies have $B_n=O_\varepsilon(\tau)$
+for $q\ge9$ by Theorem~\ref{thm:sharp-range} and
+\eqref{eq:bw-mode}. In the joint limit $k,q\to\infty$,
+Theorem~\ref{thm:sharp-range} gives $B_n/A_n\to1$
+uniformly over $n\ge N$. Lemma~\ref{lem:bw-bin} gives
+the limits in Theorem~\ref{thm:bw} at every finite limiting
+ratio $n/N$. At infinity use \eqref{eq:bw-mode} and
+$A_n\ge\tau$. Thus $nB_n^2/(N\tau^2)$ tends to
+$c^2/(c-1)$ at every finite $c>1$ and diverges at either
+end. For each fixed pair $k,q$ a minimum exists because
+$B_n\ge\tau>0$. Since $c^2/(c-1)$ has its unique minimum
+four at $c=2$, taking subsequences of $n/N$ proves
+Theorem~\ref{thm:bw}.
+
+\subsection{An exact block optimum at four slots}\label{sec:bw-finite}
+
+For $k=4$, $q=16$, formula \eqref{eq:two-row-optimal} already applies
+through $n=661$. We also give an independent certificate
+using only the prefix estimates below. These estimates will
+reappear in the variance calculation.
+At $N=132$, the unique minimizer of
+$n B_n^2$ is $n=260$. The two-row partition $(252,8)$ and its transpose
+attain the largest absolute score, namely
+\[
+ B_{260}=\frac{c_8-c_7}{p^4(\binom{260}8-\binom{260}7)}
+            \ \in\ (1.23263715,1.23263716),
+ \qquad c_j=[z^j](1+z)^{128}(2z+z^2)^4 .
+\]
+Thus at error $1/100$ and failure probability $1/20$ the
+bounded-score guarantee uses $112\,098$ blocks, or
+$29\,145\,480$ copies. This comparison charges the input copies
+of a joint measurement, without access to a block encoding or
+a claim about its gate cost. The optimum above minimizes the
+continuous charge $nB_n^2$ before rounding the number of blocks.
+
+The program \texttt{block\_check.py} uses only integers and fractions. We show how it
+rules out every other block length without listing partitions
+of 260. First, in the notation of \eqref{eq:bw-jt},
+\[
+ f^\lambda=\sum_{i=0}^r(-1)^i f^{\nu/(1^i)}\binom n{r-i}
+\]
+by the identity character in the same determinant expansion.
+For $r\ge1$ the numbers $f^{\nu/(1^i)}/f^\nu$ start with two
+ones and decrease weakly. They are the probabilities that the
+first $i$ cells of a uniform standard tableau form a column.
+Their successive drops represent these weights as a convex
+combination of prefixes $0\le i\le h$ with $1\le h\le r$.
+When $r<n/2$ every denominator prefix is positive by alternating
+strictly decreasing terms. Consequently for $1\le r<L_k=N-2k$
+and $r<n/2$,
+\begin{equation}\label{eq:bw-prefix}
+ |Y_n(\lambda)|\le
+    \max_{1\le h\le r}
+    \frac{|\sum_{i=0}^h(-1)^i c_{r-i}|}
+         {p^k\sum_{i=0}^h(-1)^i\binom n{r-i}}.
+\end{equation}
+The first prefix is the exact value in absolute terms for
+$\lambda=(n-r,r)$. The row $r=0$ has zero score here.
+
+Let the deficit be $n-\max(\lambda_1,\lambda_1')$.
+For any $n>N$ the score of a diagram averages those of its
+one-box predecessors, with weights $f^\mu/f^\lambda$.
+This is the branching rule for characters restricted to the
+permutations fixing the last point. Equivalently apply the
+one-box Pieri rule to $P_1$ times the power-sum expansion on
+$n-1$ letters \cite[Chapter~I, Sections~5 and~7]{win-mac}.
+The deficit decreases by at most one when a box is removed.
+At $n=N$, \eqref{eq:bw-middle} bounds the score for deficit
+at least 24 by $1/1000$. The prefix bound for deficit 23 is below
+$3/1000$ for $132\le n\le260$. Induction therefore bounds all
+deficits at least 24 throughout this range by $3/1000$.
+For the remaining deficits at $260$, the maximum in
+\eqref{eq:bw-prefix} occurs at $(r,h)=(8,1)$, proving the formula.
+
+For every $132\le n\le509$ other than 260, just the two-row
+lower bounds with $4\le r\le23$ give $n B_n^2>396$.
+For $n\ge510$, use $510\tau^2>395.04$ and, more precisely,
+$510\tau^2>260 B_{260}^2$. The latter comparison uses the
+rational number $\tau^2$. This proves strict optimality. It also proves the optimum
+after rounding for the stated $(\eta,\delta)$. Indeed,
+$20000\min(396,510\tau^2)\log 40>29\,145\,480$.
+The code bounds $\log 40=5\log2+\log(5/4)$ via
+$\log x=2\sum_{j\ge0}z^{2j+1}/(2j+1)$ with
+$z=(x-1)/(x+1)$. After 16 terms, the remaining positive
+tail is at most $2z^{33}/(33(1-z^2))$.

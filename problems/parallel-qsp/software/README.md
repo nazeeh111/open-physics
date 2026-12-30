@@ -4,6 +4,7 @@ Run the commands here from `problems/parallel-qsp/software/`. The programs use t
 
 ## Choose a method
 
+- For two full bins with three groups of roots, try the [short optimality test](../packets/). The verifier uses the original positions within each group. Require `--exact` to certify the proposed assignment. For more bins, the same guide describes the constructive bound for groups near the two ends.
 - For arbitrary roots or several threads, use the general solver below.
 - For an even response with a sharp maximum at zero and simple quartets off the axes, try the [reflected-pair optimizer](../reflection/). Its reader can certify an exact minimizing split even when the excess in squared cost is smaller than machine precision.
 - For repeated quadratics given by large multiplicities, use the [count search](../countcuts/).
@@ -162,10 +163,26 @@ Each gate tuple `[a,b,c,d,q]` represents an exact special unitary with first col
 
 The query model assumes a Hermitian involutory block encoding \(U\) of the state, signal projection \(\Pi\), and \(W=(2\Pi-I)U\). Both the selector and the signal projection must succeed. A failure contributes a zero on that run. See the paper for the cycle test, the recovery scale and the sharp distinction between statistical error and deterministic bias. These gates describe ideal selectors and exact rational rotations. No native hardware operation, noise model or measured runtime is inferred.
 
+## Check root coverage and filter comparisons
+
+Three verifiers serve different purposes.
+
+- [Mesh selection](../meshes/) gives an optimal spacing interval for each allowed sublist size. The input remains the full polynomial. Use the allocation optimizer to minimize the product of the factor norms.
+- [Gaussian weighting](../combs/) certifies the factor identity, the continuous maxima, the best signed price and an interval for the best mixed price. The integer trial prescription is settled in all 21 saved cases at both sampling tolerances.
+- [Cosine filtering](../tones/) certifies a direct product with controlled trace error. It gives lower bounds against biased mixtures, upper bounds from two feasible signed expansions and a separate replay at the largest frequency. The gaps between the lower and upper bounds are not claimed to vanish.
+
+The batch commands below recheck saved files. To produce new cases, pass a fresh output directory and add `--build` to the corresponding batch command. The linked guides give single-input examples.
+
 ## Reproduce the study
 
 ~~~sh
 python3 -BOm unittest -v
+python3 -BOu mesh_batch.py ../meshes
+python3 -BOu comb_batch.py ../combs
+python3 -BOu tone_batch.py ../tones
+python3 -BO ../tones/replay.py
+python3 -BO figures_mesh_wave.py mesh --check ../paper/mesh.tex
+python3 -BO figures_mesh_wave.py waves --check ../paper/waves.tex
 python3 -BO amplification.py
 python3 -BO notch.py
 python3 -BO mixed.py

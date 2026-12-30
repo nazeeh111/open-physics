@@ -1,0 +1,151 @@
+\section{One window, two measurement budgets}\label{sec:intro}
+
+Divide sixty roots at zero, two at $+1$ and two at $-1$ among four
+parallel slots of size sixteen. Give every slot an endpoint root,
+or put opposite roots together and leave two slots with zeros
+only. Both choices give the same normalized response. How much
+can the placement affect the accuracy of a trace measurement?
+
+The corresponding worst second moments are about $710$ million
+and $16.1$. At error $0.01$ and failure probability $0.05$ a
+single concentration bound gives sufficient budgets of
+\[
+ \begin{array}{r@{\quad}l}
+ 52\,383\,689\,825\,805 & \text{trials with separate endpoint roots},\\
+ 1\,188\,015 & \text{trials with paired endpoint roots}.
+ \end{array}
+\]
+Section~\ref{sec:beta-benchmark} gives exact certificates.
+Can a different root placement, randomizing the placement, or a
+different use of the outcomes further reduce the worst variance
+in a single trial?
+
+\subsection{The spectral window}
+
+For integers $m\ge1$, $q\ge2$ set $k=2m$, $I=[-1,1]$ and
+\begin{equation}\label{eq:response}
+ p=\frac{(1-1/q)^{q-1}}{q},\qquad
+ R(t)=\left(\frac{t^{2q-2}(1-t^2)}p\right)^k,\qquad
+ T(\rho)=\tr\big(\rho^k R(\rho)\big).
+\end{equation}
+We call $R$ a spectral window because on $[0,1]$ it selects
+eigenvalues close to $x_0=\sqrt{1-1/q}$.
+Indeed $u^{q-1}(1-u)$ peaks at $u=1-1/q$, so $R(x_0)=1$ and $R(0)=R(1)=0$.
+A density matrix $\rho$ has nonnegative eigenvalues $\lambda_i$
+summing to one. We have $0\le T(\rho)\le1$. The spectrum
+$(x_0,1-x_0)$ gives $T\ge(1-1/q)^m$, whereas a pure state gives
+zero. Varying $q$ or $k$ changes the observable.
+
+\input{window}
+
+\subsection{The direct experiment and its optimum}
+
+Factor $R$ on the real line as $\prod_{j=1}^k |F_j|^2$ with
+complex polynomials of degree at most $q$. Write
+\[
+  K=\prod_{j=1}^k \norm{F_j}_{I},\qquad A=K^2,\qquad
+  \norm{F}_I=\max_{t\in I}|F(t)|.
+\]
+A table $C$ records the multiplicities of the three roots in each
+slot, ignoring the order of slots. Write $A_C$ for its multiplier. The direct cycle experiment with $k$ copies of $\rho$
+uses one local binary measurement per slot, with success effect
+$|F_j(\rho)|^2/\norm{F_j}_I^2$. It returns a bit $J$ indicating
+success of all slots and a cycle sign $\sigma\in\{-1,1\}$. The
+usual score $X_C=A_CJ\sigma$ has mean $T(\rho)$.
+Section~\ref{sec:law} specifies the order of operations and
+derives the law, including the sign on failure.
+
+Here are the two tables from the example. Each displayed factor
+occurs $m$ times. The common amplitude normalization $p^{-k/2}$
+is to be distributed among the factors. Set
+$d=(1-2/q)^{q-2}(2/q)^2$ with $0^0=1$.
+\begin{equation}\label{eq:tables}
+\begin{array}{lccc}
+ \toprule
+  \text{Table} & \text{First factor} & \text{Second factor}
+                 & A\\
+ \midrule
+ \text{Separate }(\Sgroup)&t^{q-1}(1+t)&t^{q-1}(1-t)&(4/p)^k\\
+ \text{Paired }(\Bgroup)&t^q&t^{q-2}(1-t^2)&d^m/p^k\\
+ \bottomrule
+\end{array}
+\end{equation}
+
+Fix an integer rank bound $n\ge2$, or set $n=\infty$ to allow every
+finite dimension. Each rule must work on the entire class $\mathcal D_n$
+of finite density matrices of rank at most $n$. It may use the
+bound $n$. The actual rank, dimension and state are hidden.
+A rule draws a table and any implementation seed independently
+of the state. Given those choices the data follow the law in
+Section~\ref{sec:law}, which depends only on the table and the
+state. A real score $Y$ may use the choices, $J$, $\sigma$ and
+private randomness. Require
+\[
+       \EE_\rho Y=T(\rho),\qquad \EE_\rho Y^2<\infty
+                  \qquad(\rho\in\mathcal D_n).
+\]
+
+\begin{thm}[One-trial optimum]\label{thm:main}
+For all $k,q,n$ above, $\Bgroup$ uniquely minimizes $K$. Using
+$\Bgroup$ and reporting $A_{\Bgroup}J\sigma$ uniquely minimizes both
+\[
+      \sup_{\rho\in\mathcal D_n}\EE_\rho Y^2,\qquad
+      \sup_{\rho\in\mathcal D_n}\Var_\rho(Y).
+\]
+Uniqueness concerns the table and score up to null events.
+Factor phases, redistribution of scalar multipliers and slot
+permutations have no effect.
+\end{thm}
+
+There is also a sharp answer with count restrictions. A
+\emph{radius} $D$ requires the count of each root in each slot to
+differ from its own per-slot average by at most $D$. The averages
+are $q-1$ for zero and $1/2$ for each endpoint.
+
+\begin{cor}\label{cor:radius}
+For $D\ge1$ Theorem~\ref{thm:main} is unchanged.
+For $1/2\le D<1$ replace $\Bgroup$ by $\Sgroup$ throughout.
+For $D<1/2$ no table is feasible.
+\end{cor}
+
+Theorem~\ref{thm:spectra} computes the optimal risks by maximizing
+one-variable functions. For $q\ge3$ two eigenvalues suffice.
+At $q=2$ the paired maximum depends on the rank bound. One
+eigenvalue is large and all the others are equal. This is
+the only case in which an unbounded rank changes the answer
+from every finite-rank maximum.
+
+\subsection{Context and scope}
+
+Martyn, Rossi, Cheng, Liu and Chuang
+\cite[Theorem~3.2 and Eq.~(32)]{Martyn} introduced the factorization
+cost and its fourth-power sufficient measurement budget in
+parallel quantum signal processing. Muramatsu, Senda and Kawachi
+\cite{Muramatsu} compare sampled cost proxies for an entropy
+approximation. The four-slot example with $q=12$ in
+\cite[Section~1.1]{Rates} compares the two allocations
+in \eqref{eq:tables}. We use the direct cycle law and
+second-moment estimator of \cite{Tradeoffs}. Those works motivate
+the distinction between bounding the score range and optimizing
+its actual fluctuations.
+
+Theorem~\ref{thm:main} concerns a specific experiment. It even
+allows the sign to be recorded on failure, though the optimal
+score ignores it there. The theorem implies the same optimum when
+only successful signs are available. It does not cover access to
+individual slot outcomes, additional probes, approximate response
+polynomials, biased estimators or joint processing of many
+trials. The sufficient budgets above use such postprocessing.
+We make no claim about the minimum number of trials for a
+specified estimation error or the complexity of general quantum
+algorithms.
+
+The proof first locates the worst states for the two direct scores.
+At a paired worst state each missing pair costs at least a
+factor four in the corresponding risk for the direct score
+(Theorem~\ref{thm:missing}).
+An arbitrary unbiased score has additional freedoms. We restrict
+them using polynomial identities on two-level states, then prove
+a second-moment inequality for each sign. Degree two needs an
+additional covariance argument. Sections~\ref{sec:growth}
+and~\ref{sec:beta-benchmark} give the asymptotics and certificates.

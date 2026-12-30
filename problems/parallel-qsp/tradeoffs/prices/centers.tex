@@ -1,0 +1,270 @@
+\section{Choosing the next count table deterministically}
+\label{sec:depth}
+
+We now bound the number of inspections of the polynomial, with
+the remaining integer computations charged separately. The algorithm
+in this section is theoretical. Its dependence on the dimension in
+ordinary bit operations can be much greater than that of the
+implementation.
+
+Fix $r\ge1$. For a nonempty finite set $S\subset\mathbb Z^r$ put
+\[
+ D_S(x)=\min_{H\ni x}\frac{|S\cap H|}{|S|},\qquad
+ D_S^*=\max_{x\in\mathbb Z^r} D_S(x),
+\]
+where $H$ ranges over closed affine halfspaces in $\mathbb R^r$.
+A point of large depth is useful because every linear test that
+discards it removes a large fraction of the surviving candidates.
+The integer centerpoint method of Basu and Oertel
+\cite{BasuOertel} gives the bound $D_S^*\ge2^{-r}$ by the integer
+Helly theorem \cite{Doignon,DBS}. Its proof applies to any finitely
+supported probability measure on the lattice. The issue is how to
+find a deep point when we know $S$ only by a short list of
+inequalities.
+
+\begin{thm}\label{thm:depth}
+Let $P\subset\mathbb R^r$ be a bounded rational polytope of
+affine dimension $d$, $S=P\cap\mathbb Z^r\ne\varnothing$,
+and $0<\epsilon<1$ rational. In deterministic time polynomial
+in the binary input length and $\epsilon^{-1}$ at fixed $r$
+one can compute the following.
+\begin{enumerate}
+\item A probability measure $\nu$ on $O_r(\epsilon^{-d})$
+points of $S$ with
+\[
+ \left|\nu(H)-|S\cap H|/|S|\right|\le\epsilon
+                   \qquad\text{for every closed halfspace }H.
+\]
+The weights are nonnegative integer multiples of $1/|S|$.
+\item An $x\in S$ satisfying
+$D_S(x)\ge\max\{2^{-r}-\epsilon,D_S^*-2\epsilon\}$.
+\end{enumerate}
+\end{thm}
+
+The point is selected after pooling all the parts of the
+distribution. Selecting a point recursively inside each slice
+and then taking another centerpoint of the chosen points can lose
+one depth factor per dimension.
+
+\subsection{Representatives for all halfspace tests}
+
+Use Barvinok's counting algorithm \cite{Barvinok} for lattice
+points of bounded rational polytopes in fixed dimension. It detects
+an empty integer set and also supplies a representative of a
+nonempty one by binary search on the coordinates. For this purpose
+the coordinate ranges follow from the vertices. Strict inequalities
+on integer points can be turned into non-strict ones by clearing
+denominators and subtracting one from the right side.
+We may shift by an integral vector to the nonnegative orthant.
+The affine hull and all vertices can be found in polynomial time
+at fixed $r$ by testing intersections of $r$ bounding hyperplanes
+with independent normals. Recompute the hull after a split and
+discard parts of zero lattice count.
+
+Work first with a polytope of positive affine dimension $d$
+and integer count $N>0$. A zero-dimensional polytope of positive
+count represents itself. Choose a largest-volume simplex in it
+by enumerating all $(d+1)$-tuples of vertices. This suffices
+since the oriented volume is affine in each argument separately.
+In its rational coordinates $t$ we have
+\[
+     \operatorname{conv}(0,e_1,\ldots,e_d)
+                    \subseteq P \subseteq [-1,1]^d .
+\]
+Indeed replacing vertex $i$ by a point of coordinates $t$ multiplies
+the volume by $|t_i|$ for $i\ge1$. Here and throughout this proof
+a count means the number of points of the original integer lattice,
+even when plotted in $t$-coordinates. A tuple of $t$-coordinates
+need not be integral.
+
+Choose a positive integer $M$, to be fixed below, and set
+$\gamma=1/(4dM)$. Consider the $M^d$ closed boxes
+\begin{equation}\label{eq:innerboxes}
+      B_i=\gamma\prod_{j=1}^d[4i_j+1,4i_j+2],
+               \qquad i_j\in\{0,\ldots,M-1\}.
+\end{equation}
+Even after expansion by $\gamma$ in each direction they are
+pairwise disjoint subsets of the simplex. The expanded boxes
+have nonnegative coordinates and the coordinate sum is at most
+$d(4M-1)\gamma<1$.
+
+\input{depth-figure}
+Figure~\ref{fig:depth} illustrates the next decision.
+\paragraph{\emph{If one box is empty of lattice points, split.}}
+For $d\ge2$ apply Proposition~\ref{prop:deep-levels} to this
+box in the original coordinates, taking as equations just those
+of the affine hull and as feasible real point the center of the
+box. It cannot supply an integer point. Thus it supplies an integer
+form whose range on the box contains at most $B_d$ integers.
+This form is nonconstant on the hull even if the list of levels
+is empty. In fact the hull contains an integer point, so every
+constant integer form on it takes an integer value. Here a constant
+form means one whose restriction to the hull is constant.
+For $d=1$ the integer points in the affine hull form a translate
+of the multiples of a primitive integer vector. An integer form
+taking value one on this vector exists by B\'ezout and its range
+on the empty interval has length less than one. We use $B_1=1$.
+
+Any affine form on $[-1,1]^d$ has range length exactly
+$2/\gamma$ times its range length on $B_i$.
+Consequently the form on $P$ takes no more than
+\[
+       1+(2/\gamma)(B_d+1)=O_r(M)
+\]
+integer levels. Split the count by these levels and recurse on
+the slices. Their affine dimensions are at most $d-1$.
+Use a single representative at dimension zero.
+
+\paragraph{\emph{If every box is occupied, compress.}}
+Partition $[-1,1]^d$ into $(8dM)^d$ equal boxes of side
+$\gamma$, assigning boundary points unambiguously.
+In each nonempty cell intersected with $P$, put its exact
+lattice count on one representative lattice point of that cell.
+
+No such cell can contain more than $N/M^d$ lattice points.
+Indeed take a point $v$ among those in the cell and translate
+all of them by $w_i-v$, where $w_i$ is a lattice point in $B_i$.
+Every image lies in the corresponding expanded $B_i$, since the
+displacements from $v$ have coordinate magnitudes at most $\gamma$.
+These are translations by integer vectors in the original coordinates.
+All $M^d$ copies are disjoint and lie in $P$.
+
+A halfspace which is constant on the affine hull causes no error.
+Otherwise choose a coordinate with largest absolute coefficient
+in the equation of its boundary in the $t$-coordinates.
+Over each fixed grid box in the other $d-1$ coordinates,
+this boundary varies along the chosen coordinate by at most
+$(d-1)\gamma$. It therefore intersects the closures of at most
+$d+1$ cells over that grid box. Only intersected cells can give
+an error. By the count bound just proved, the total absolute
+error in the count is at most
+\[
+            (d+1)(8dM)^{d-1} N/M^d .
+\]
+Choose $M=\lceil (r+1)(8r)^{r-1}/\epsilon\rceil$ for $r\ge1$,
+the same at every recursion depth. The bound is at most
+$\epsilon N$. The sum of the local bounds is at most
+$\epsilon|S|$ because the slices partition the lattice points.
+Divide the pooled weights by $|S|$.
+
+The number of representatives and the number of boxes processed
+are $O_r(M^d)$ by induction. A split makes at most $O_r(M)$
+calls one dimension lower. A compression ends that branch
+with $O_r(M^d)$ boxes, and testing \eqref{eq:innerboxes}
+costs at most $M^d$ boxes either way. The bit lengths remain
+polynomial at fixed $r$. The simplex maps use ratios of determinants
+and each level split has polynomial bit length by the proposition.
+At most $r$ successive splits are needed on a path.
+
+\subsection{Extracting a point from the pooled measure}
+
+Write $T$ for the finite set of representatives, with positive
+integer weights of total $|S|$. For $1\le m\le |S|$ the points
+of weighted depth at least $m/|S|$ form
+\begin{equation}\label{eq:depthsets}
+  \bigcap_{\substack{U\subseteq T\\w(U)>|S|-m}}\operatorname{conv}U.
+\end{equation}
+Indeed a point outside one such hull is strictly separated
+from it, and conversely a halfspace of weight below $m$
+through the point leaves such a set $U$ on the other side.
+For $m=\lceil |S|/2^r\rceil$ any at most $2^r$ hulls in this
+intersection contain a common representative, since the
+omitted total weight is less than $|S|$. The integer Helly
+theorem gives an integer point of the intersection.
+
+There is no need to enumerate all subsets to compute
+\eqref{eq:depthsets}. For each $p\in T$ take every choice
+of $r-1$ independent vectors from
+\[
+       \{v-p:v\in T\}\ \cup\ \{e_1,\ldots,e_r\}.
+\]
+Use both closed halfspaces through $p$ orthogonal to a common
+normal of those vectors. Keep a halfspace when it has weight
+greater than $|S|-m$. The intersection of the retained halfspaces
+is precisely \eqref{eq:depthsets}. Each retained halfspace
+contains a required hull. In the other direction take any
+required hull of dimension $j$. Its affine hull is imposed
+by choosing a basis of $j$ differences at one of its vertices,
+extending by coordinate vectors to a basis of $\mathbb R^r$
+and omitting each added vector in turn. Use both signs
+for these equations. For $j>0$ each facet within the affine
+hull is imposed by choosing $j-1$ differences spanning that
+facet at one of its vertices and adding the same $r-j$
+coordinate vectors complementary to the direction space of
+the hull. The hyperplane thus obtained cuts the affine hull
+in the facet hyperplane. The side containing the hull is
+retained. This proves equality, including for a point hull.
+
+The construction is polynomial in $|T|$ and the bit lengths
+at fixed $r$. Binary search on $m$ with integer feasibility
+in these bounded intersections gives a point of maximum
+integer depth for $\nu$. Since the hull of $T$ is contained
+in $P$, this point belongs to $S$. For every point the two
+depths differ by at most $\epsilon$ by the halfspace estimate.
+These facts prove Theorem~\ref{thm:depth}.
+
+\subsection{An application to the number of norm inspections}
+
+\begin{cor}\label{cor:depthcuts}
+Write $r=s(k-1)$ and let $N$ count the feasible tables after
+the symmetry restriction. In interval mode at most
+\[
+             1+\lceil 2^{r+1}\log N\rceil
+\]
+table evaluations suffice to return an incumbent with a certified
+logarithmic gap of at most $2^{-p}$. The algorithm is deterministic
+and takes polynomial bit time at fixed $r$. It can retain at most
+$2^r$ probe tuples in the proof.
+\end{cor}
+
+\begin{proof}
+Start without an incumbent or prices. Here $N\ge1$ counts
+integer tables satisfying the basic domain and ordering rules.
+The first table evaluated supplies the initial upper bound.
+At each step consider the polytope of all remaining possibilities
+under the linear count and price constraints. Check integer
+feasibility. When nonempty choose the point of
+Theorem~\ref{thm:depth} with $\epsilon=2^{-r-1}$. Evaluate
+its $k$ row norms, update the best upper bound and add its
+probe tuple. The new linear test strictly excludes this point
+by Lemma~\ref{lem:price} with $\Delta=4\min(k,n)$. This open discarded
+side contains the closed parallel halfspace through the
+sampled point on the same side, and consequently
+holds at least $2^{-r-1}$ of the surviving integer tables.
+Earlier tests can only tighten. The number remaining after
+$j$ steps is at most $N\exp(-j/2^{r+1})$.
+The stated count makes this less than one.
+
+At the final threshold, delete redundant probe inequalities by
+integer feasibility tests, one by one. An irredundant list
+relative to the domain has at most $2^r$ members by the integer
+Helly theorem. This use of Helly parallels
+the two-slot test reduction in \cite[Section~10]{Quantitative}.
+Obtain an integer infeasibility proof for the remaining linear
+system by the level procedure of Proposition~\ref{prop:deep-levels}.
+It can never return an integer point. On a line take the integer
+levels in a B\'ezout coordinate, whose range is empty of
+integers. If the affine hull of that line itself misses the lattice,
+a fixed nonintegral form from the integer coordinate construction
+gives an empty split instead. At a singleton with no lattice point,
+split on a fractional coordinate. The empty real leaves use
+linear infeasibility multipliers. No extra polynomial queries are
+needed. The usual lower bound from the margin and the final upper
+bound give the required log gap, with one further full norm
+enclosure used for normalization.
+
+For bit complexity, $\log N\le r\log(1+n)$. Every added probe
+comes from an original feasible integer count table, so the
+oracle's bound on its encoding length applies independently of
+all preceding inequalities. The bit lengths in the inequality
+list therefore remain polynomial in the original data length
+and $p$ at fixed $r$. The same holds for the terminal tree by
+its bounded depth at fixed $r$.
+\end{proof}
+
+In row units the count is at most $k(1+\lceil 2^{r+1}\log N\rceil)+1$,
+including the full normalization. Each row evaluation includes
+its witness and the lower coefficients at that witness.
+Reusing these coefficients during the search proves
+Theorem~\ref{thm:main}(1). Verification recomputes its own
+bounds.

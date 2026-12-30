@@ -1,0 +1,496 @@
+\section{A finite search on indexed rational roots}\label{sec:search}
+\begin{thm}\label{thm:search}
+For indexed Gaussian rational roots, there is a deterministic
+algorithm using a number of bit operations polynomial in the
+input length that achieves the bounds in
+Theorems~\ref{thm:proportions} and~\ref{thm:skew},
+allowing a decrease of the absolute power savings.
+\end{thm}
+
+The algorithm is for the existence of a polynomial search.
+Its constants, the size of the grids and the precision in
+the signed unit construction rule out a useful running-time
+prediction. It does not compute the minimum. We detail the
+parts going beyond the finite search in \cite[Section~8]{QF}.
+They are the selection of the active intervals without
+semicircle integration, and the replacement of the global
+energy minimum by a finite sequence of discrete exchanges
+and ordinary linear solves.
+
+\begin{proof}
+It suffices to give one binary algorithm on $n$ supplied
+roots and an integer load $h$, returning some split on
+every input. On every sequence with
+$\mu=\min(h,n-h)/n=n^{-o(1)}$ it will attain a common
+strict asymptotic saving. The diagonal argument of
+Section~\ref{sec:skew} then applies to the returned
+ratio, and the binary tree proves the uniform statement.
+For $\mu=0$ use the trivial split. Keep $T=\log n$ for
+analysis, and in all auxiliary cutoffs use
+\[
+            Z=\max(\lceil\log_2(10n)\rceil,\lceil1/\mu\rceil).
+\]
+The ceiling of a base-two log at an integer can be
+computed from its binary representation. The penalty
+$\sqrt{T\log Z}$ may be replaced by the ceiling of
+the square root of
+$\lceil\log_2(10n)\rceil\lceil\log_2(2Z)\rceil$.
+All preceding bounds on this quantity and its inverse
+hold up to absolute factors.
+
+\subsection{Approximating the original clearances}
+Use a uniform rational grid on $I$ of spacing at most
+$n^{-24}$. The maximum of any degree at most $n$
+polynomial there is at least $1-n^{-22}$ times its norm
+by Markov's inequality applied to real projections.
+Approximate $M^2=\norm P^2$ with the largest squared
+value on this grid. Use a rational approximation to
+$\ee^2$ of relative error $n^{-23}$. At each grid
+abscissa solve the monotone squared-product equation
+for $h$ up to absolute error $n^{-22}$, with the cap
+at one, by bisection. These are rational calculations
+with polynomial bit length.
+
+Here is the required stability. On the uncapped curve
+write $L=\sum_z D_x(z)^{-2}$. Then $h(x)^2L\ge1/2$.
+If any $|x-z|\le h(x)$ this is immediate. Otherwise
+use the log difference between height zero and $h(x)$,
+which is at least one, and $\log(1+t)\le t$.
+The same lower bound up to an absolute factor holds
+throughout any curve with log excess in $[1/2,2]$.
+Thus changing the log threshold by $O(n^{-22})$
+changes the capped height by $O(n^{-22})$, since
+$\partial_h U=h L$. Implicit differentiation and
+Cauchy--Schwarz also give $|h'(x)|\le\sqrt{n/L}/h(x)
+\le C\sqrt n$ on the uncapped portion. The cap
+preserves the Lipschitz estimate.
+
+Take minima of distances to these grid probes,
+including the cutoff at one, with square roots
+approximated to absolute error $n^{-22}$. The resulting
+rational clearances differ from $d$ by $O(n^{-21})$,
+so their relative errors are $o(1)$ since
+$d\gtrsim n^{-2}$. Retain the minimizing abscissa
+for each point. When a small-clearance witness is
+needed, the true probe at this abscissa witnesses it.
+All proofs of supply use these true probes. The
+algorithm uses only the approximations. For example
+an upper cutoff $d\le w$ can be tested at $2w$
+and the conclusion used with $3w$, or a lower
+cutoff at $w/2$ with conclusion $w/3$. Equivalently
+a branching test may use the given cutoff on the
+approximation, treating retained and excluded points
+with factors two in the corresponding inequalities.
+The chord comparisons tolerate these factors since they have
+$g\ge10^5\lambda r$, the cell clearance ratio has
+a factor $Z^{-20}$ to spare, and every separation
+uses fixed dilations or a strict power gap. For tests
+of relevance include all relevant roots, allowing
+a factor two in both distance thresholds. This adds
+only $O(1)$ to the pressure budget on any such witness.
+For $\gamma_0$ and $\gamma_0^2$ proximity tests one
+may use the approximate clearances with the displayed
+thresholds. The resulting comparisons differ by
+factors $1+o(1)$.
+
+\subsection{Choosing actual controls}
+Take $B$ a power of two, and choose rational exponents
+$\theta,\tau$ and integer $L$ so $B^\theta$,
+$B^L$ and $B^{L(1+\tau)}$ are integers. Use integer
+$P_*$ and rational grid constants. Thus the scales
+$R=B^{-jL^2}$ and the mesh sizes can be rational.
+The parameter $a$ may be taken rational within a
+factor two below its stated value. Rational powers
+in comparisons are tested by raising to a common
+integer power.
+
+At each scale consider every interval containing a
+selected witness. In the prescribed order attempt to
+build its full grids, including both fine patches,
+using the previous avoidance condition. Try each
+permitted patch placement on the coarse cells, taking
+the first successful pair. The available top locations
+are obtained by excluding explicit intervals. One may
+use a rational point in an allowed gap. For each
+proposed top, build the prescribed tree and check its
+terminal supplies as follows.
+\begin{itemize}
+\item For a square terminal use the count of roots above
+the clearance threshold and find the required occupied
+square by a rational grid. All disks under consideration
+have rational radii and centers.
+\item For a remaining cutoff take the copies below the
+low-clearance threshold in its disk, let $N_0$ be their
+number, and require $N_0\ge Z^{5000}$. Check that this
+population has count at most $C_4N_0w/r$ in smoothed
+distance $w$, with a fixed sufficiently large constant,
+allowing fixed factors. This can be checked at the
+approximate probes at the minimizing abscissas of its
+members and dyadic radii from $n^{-4}$ to $16r$.
+Indeed, for a true probe seeing a nonempty group within
+$w\le r$, any member has clearance at most $w$.
+Its chosen probe sees that entire group within $4w$
+by triangle inequality, up to the approximation
+tolerance. Rounding the test size up to a dyadic
+radius gives the claim with an absolute factor.
+For larger radii use the population itself.
+On the guaranteed cutoffs the test passes by
+Lemma~\ref{lem:curvature}, using $N_0\gtrsim m_y(r)$.
+The verified condition suffices for choosing the
+cell patches, the cell lemma and all subsequent uses
+of the population. Indeed $N_0 Z^{-20}$ is well above
+the required minimum. The value of $m_y(r)$ need not
+be estimated on other cutoffs.
+\end{itemize}
+If no placement succeeds omit this interval. In particular
+there is no test of the actual pressure $k_x$. Every
+interval required by \eqref{eq:good} succeeds by the
+selection proof, which applies to every top choice
+respecting the separation. Extra successful intervals
+are harmless because they are close to selected witnesses,
+their geometry and supplies meet precisely the later
+requirements, and the overlap argument is unchanged.
+Ties at lattice boundaries may be resolved consistently
+by half-open conventions.
+
+Even at an extra interval the upper clearance bound for square sites
+still holds. A non-top square terminal of radius $r$ contains at
+least $Z^{4000}$ occurrences. Its parent of radius $Br$ failed
+the same count at clearance $\lambda Br$. One of the child
+occurrences therefore has true clearance at most $2\lambda Br$.
+By the Lipschitz bound the chosen representative has clearance
+at most $(2+2\lambda B)r$. At the top use the requesting witness.
+Choose the signed unit constants for grid cutoffs independently
+of the constants for the finite end lists and the reference.
+Only the former contribute to the coefficient of $T/P_*$.
+
+At the ends enumerate the finite choices in the proof.
+There are $O(\log n)$ possible dyadic radii down to $n^{-4}$.
+At each shell a fixed rational covering by small disks,
+projected to the line when necessary, suffices. Try
+also the choices of which consecutive contacts to join.
+No decision about the limiting profile is required.
+On any subsequence used in the proof one of the enumerated
+lists works, with a fixed bound on its length and fixed
+constants of supply along that subsequence. The number
+of choices per shell can be fixed in advance by using
+one absolute covering, since the shell radii and the
+distances to the end are comparable. One may alternatively
+try lists up to any prescribed fixed length and increase
+the allowed length slowly as described below.
+The reference-pool choice and the selection of physical
+groups or cells use the same rational tests of counts,
+small squares and clearances. The constants of lower or
+upper population bounds at the ends and reference may
+be fixed along the subsequence.
+
+Every color requirement is a lower count for one color
+on a known list of occurrences, or the size of the
+reference pool. Give probability $1/2$ to the reference pool
+and split the rest uniformly over the other colors,
+using a dummy color if the palette is empty. The
+method of conditional expectations finds the colors
+by fixing each occurrence so the sum of conditional
+probabilities of failed requirements does not increase. These probabilities are binomial
+tails with rational parameters and can be computed
+exactly. The initial sum is below one on the guaranteed
+choices. The reference is selected from its pool after
+this assignment, as in the existence argument.
+Cell sites can be placed on a fine rational lattice in
+their permitted disks by running the same area bound with
+twice the exclusion radii and then taking mesh
+$n^{-10}$ for sufficiently large $n$. More explicitly,
+the original displacements have scale comparable to
+$\gamma_0 d'$ with $d'\gtrsim n^{-2}$ at these sites,
+the clearance separations have factors at least
+$Z^{-80}$ and $Z=n^{o(1)}$. The margin of the
+doubled exclusions exceeds the mesh. One may work
+inside half the displacement radius.
+
+Use the finite signed unit procedure of
+\cite[Section~8]{QF} in the available-copy cell lemma.
+We recall why its numerical precision still suffices.
+In normalized cell units the disjoint auxiliary radii
+are rational dyadic-clearance multiples $Z^{16}u_i$.
+They are at least $c/n$ since the tested counts give
+a clearance lower bound $c/N_{\rm cell}$ and the local
+population $N_{\rm cell}$ is at most $n$. The search
+for the center, shells, blocks and their geometric
+pruning uses rational comparisons. The block-density
+integrals in the signed unit proof need absolute
+accuracy $n^{-12}$ only. Indeed, there are at most
+$n$ blocks and a qualifying length is at least $c/n$,
+so the prescribed primitive errors survive this
+accuracy. The quadrature in \cite[Section~8]{QF}
+uses the real product of endpoint ratios on a
+trimmed interval, the identity
+$\operatorname{sech}(\frac12\log v)=2\sqrt v/(1+v)$ and rational
+mesh $n^{-40}$, omitting strips of width $n^{-20}$
+at endpoints. Its derivative bound $O(n^{21})$
+uses only the number of endpoints and their trimmed
+distances. The normalization denominator is bounded
+away from zero on successful selections. The change
+from $\log(10n)$ to $Z$ in the auxiliary geometry
+only decreases the ratio of the number of ranges
+to the parameter. The estimates of Section~\ref{sec:skew}
+therefore apply with the same precision.
+
+Explicitly, let $a_0$ be the selected real center of a
+shell and $[p_i,q_i]$ the intervals forming the support
+of the density for the signed unit in
+\cite[Section~8]{QF}. Put
+\[
+        R_0=\prod_i\left|\frac{q_i-a_0}{p_i-a_0}\right|,
+        \qquad f(a_0)=\frac{\sqrt{R_0}-1}{\sqrt{R_0}+1}.
+\]
+Requiring $|f(a_0)|\ge1/n$ is the rational test
+$\max(R_0,1/R_0)\ge((n+1)/(n-1))^2$.
+The true successful choices survive this test. For a positive
+endpoint product $v$ evaluate the hyperbolic secant using
+$\min(v,1/v)$ before taking the square root, which avoids
+loss of absolute accuracy for large products.
+
+The smooth and short-group moment procedures use
+ordinary rational null vectors for the equations
+on each current face. The matrices of monomial values,
+including degrees up to $n$, have polynomial bit
+length. Clear denominators and choose integer null
+vectors of polynomial bit length by minors. Moving
+until one more coordinate becomes integral multiplies
+a common denominator of the label vector by at most
+the absolute value of a pivot coordinate. There are
+at most $n$ such steps in a rounding, so the total
+bit length is polynomial.
+
+\subsection{Descent for the energy}
+Let $N$ be the number of load coordinates, with all
+uses of a shared physical site counted separately.
+We may impose $N\le n^5$ for sufficiently large $n$.
+Indeed the number of terminal disks of a scale is at
+most a constant times the reciprocal of the least
+radius there, which is $\ge n^{-1/2}$ eventually,
+and each contributes at most $O(Z^{10})$ sites.
+End and reference lists obey the same coarse polynomial
+bound. Use the approximate clearances for the circle
+radii. Fix these rational radii and the integer
+penalties first. In this subsection $Q$ is the exact
+matrix for \emph{these} choices. The estimates above
+tolerate the negligible relative changes in the radii.
+Each shared site has a single radius. Apart from identical circles all disks are
+disjoint. Thus the Gram matrix $Q$ of the energy and
+penalty uses just logarithms of rational radii or
+of center distances and rational penalties.
+On a shared circle use minus the log of its radius.
+Approximate the symmetric matrix entrywise to
+$n^{-300}$ and add $n^{-200}$ times the identity,
+calling the resulting rational matrix $\widetilde Q$.
+On the zero-total space $\widetilde Q$ dominates
+$Q$ and is positive definite since $N\le n^5$.
+The approximations require only polynomial bit length,
+by scaling and the log series.
+
+A discrete state specifies each base label and each
+class total in its required residue modulo two. Start
+with arbitrary base choices and bounded representatives
+for all nonreference class totals, using the reference
+to balance. For a fixed state solve the continuous
+minimum of $\widetilde Q$ over the site loads with those
+totals. This requires just a rational linear system.
+For every ordered pair consisting of an upper index
+and a lower index try the discrete change of adding
+two at the first and subtracting two at the second.
+The sign change at a base is prescribed, while at
+contacts only the class totals matter. Reoptimize
+the continuous loads for every proposed state.
+Accept a change if its reoptimized objective is smaller
+by at least one. Stop when none qualifies.
+
+The initial objective is at most $n^{20}$ on the
+guaranteed choices. For instance distribute one
+bounded class total on a single contact using its
+weights, and use a balancing reference total $O(N)$.
+Absolute kernel entries are $O(\log n)$ and the
+largest diagonal penalty is $O(T Z^{10})$. The
+objective is nonnegative. Thus at most $n^{20}$
+improvements occur. Every accepted optimum has
+Euclidean norm at most $2n^{10}$ since the true
+energy is nonnegative and the nonbase penalty
+weights are at least one, while each base load
+has modulus at most two. Class totals change by
+integers with fixed denominators from the initial
+residues, so all state and solution bit lengths
+are polynomial. Each new minimization starts from
+these totals, without carrying forward the previous
+linear solve's denominators.
+
+The remaining point is that discrete descent retains the
+projected exchange inequality. The projection is only
+needed in the proof. Let $D=\widetilde Q-Q$. Its operator norm is at most
+$n^{-200}+Nn^{-300}\le2n^{-200}$.
+Use the adjusted means $\widetilde V= -\widetilde Q\alpha$,
+which are exactly constant within each class by stationarity.
+At individual coordinates they differ from the true adjusted
+means by at most $4n^{-190}$. For the same $w$ as in
+\eqref{eq:orth} set $v=w-\Pi w$ with the \emph{true} projection.
+The joined end corrections and $\Pi w$ preserve all discrete
+constraints and are continuous variations, so
+$\alpha^\top\widetilde Qv=-(\widetilde V_i-\widetilde V_j)$.
+At termination the candidate $\alpha+2v$ cannot improve the
+objective by one. Expanding gives
+\[
+ \widetilde V_i-\widetilde V_j
+ <v^\top\widetilde Qv+\tfrac14
+ =\langle w,w\rangle-\langle\Pi w,\Pi w\rangle
+     +\tfrac14+o(1).
+\]
+Indeed $w$ has bounded Euclidean norm for a fixed end list,
+and $\|\Pi w\|_2^2\le\langle\Pi w,\Pi w\rangle\le O(T)$
+by the penalty on the activated variation space.
+Division by $T$ recovers \eqref{eq:orth} up to $O(1/T)$.
+
+To see the role of the discrete states explicitly,
+the two-index change determines the new class totals
+and base labels. The vector $\alpha+2v$ has exactly
+those same totals and labels. Its value is at least
+the value of the reoptimized trial state, which in turn
+is greater than the current value minus one. The same
+argument applies to the unprojected preliminary comparisons
+with the reference.
+
+The real loads obtained are rational. The horizontal
+rounding uses their cumulative residues and rational
+centroids. For the two corrective pairs one may
+enumerate the positions in the indicated patches
+for each required weak sign of the first moment,
+minimizing $|M^{(1)}|/R+|M^{(2)}|/R^2$ subject to that
+sign. These moments are rational by the circle formula
+for harmonic polynomials. A successful choice exists
+by the two-moment proof. Use the prescribed prefix
+rule to choose the sign per class. For the final
+end change try each eligible base and end contact
+as a possible maximizing index and both directions,
+including no change. Enumerate the prefix of completed
+edges used in the exchange as well. This avoids deciding
+ties between the depth of a site and a limiting depth.
+Retain only valid changes. Round the end totals as before.
+The depths of selected shells use their dyadic
+exponents, with a common positive scaling, so no
+logarithm comparison is needed there. All remaining
+choices of actual copies use integer counts.
+
+\subsection{One algorithm without hard-coded asymptotic thresholds}
+The preceding successful constructions use a finite
+number of fixed integer or rational parameters. The
+other choices of the end lists themselves range over
+dyadic sublists. Try all parameter descriptions of
+binary length at most
+$\lfloor\log_2\log_2(10n)\rfloor$, encoding rationals
+by numerator and denominator. In particular include
+bounds on the lengths of the two end lists, the fixed
+geometric supply constants and the signed unit constants.
+Allow at most $n^3$ candidate end lists per description.
+Any fixed list-length bound needs only
+$(C\log n)^{O(1)}$ candidates, and hence eventually
+satisfies this restriction.
+
+Skip malformed descriptions, failed selections and
+objects exceeding polynomial bounds. To make the
+uniformity explicit, one can cap each geometric grid,
+each finite list and each discrete search prior to
+the energy step at $n^{100}$ entries, each exponent
+in an integer-power comparison at $n$, and the
+energy procedure at $N\le n^5$ and $n^{20}$ improvements.
+These cutoffs hold for all sufficiently large $n$
+for every fixed successful parameter choice, by the
+bounds above and $Z=n^{o(1)}$. The loops over patches,
+positions, moments and fixed-dimensional grids have
+fixed nesting depth, apart from tree traversals
+linear in their displayed lists. Use binary arithmetic
+and skip a proposed auxiliary power when it exceeds
+the applicable size cutoff. All rational comparisons,
+log approximations, binomial tails and numerical
+integrals above have polynomial bit length in the
+original input and $n$. We detail the worst-case limits next.
+
+To avoid assumptions on unsuccessful parameter choices, run the
+search with a polynomial limit on the number and size of its
+arithmetic operations. The following bounds show that
+fixed successful descriptions survive. Let $S$ be the input
+length plus $n$. Geometric choices can use dyadic locations
+of polynomial bit length. For a top location the permitted
+set has length comparable to $u$ and at most $O(n^5)$ gaps
+to inspect, so a mesh of step $n^{-10}$ suffices eventually.
+Choose a common dyadic precision for the approximate matrix.
+Its entries then have a common denominator of $O(\log n)$ bits,
+including the ridge, since a reciprocal site weight is an integer.
+For each class eliminate one coordinate by its total. The free
+directions are differences of unit vectors, and the reduced
+matrix is positive definite. Its minors have $O(n^5\log n)$
+bits after clearing the common denominator. One common denominator
+also suffices for the base loads and initial total residues.
+It is unchanged throughout descent. The bit lengths of all reoptimized
+solutions are bounded by the lengths of these denominators and
+the minor bounds, up to polynomial factors. The count of proposals
+is at most $(1+n^{20})N^2$. There is no accumulated rounding of
+site loads during descent.
+
+Reject a trial whenever a box or list
+passes its stated size limit, a shared center receives
+inconsistent radii, a required contact fails its supply
+tests, the weights fail to be positive with the required
+sum, or a matrix solve fails. Reject a trial also if
+an intermediate integer has bit length greater than
+$S^{100}$, using reduced fractions and fraction-free
+linear solves. This does not affect the successful
+choices. Geometric coordinates start with $O(S)$ bits
+and the bounded number of rounding passes on groups
+use $O(S^2)$-bit point coordinates. Clearing a common
+denominator and evaluating monomials through degree $n$
+costs $O(S^4)$ bits per entry. The corresponding minors
+use $O(S^5)$ bits. At most $O(n)$ boundary steps therefore
+give a common residue denominator of $O(S^6)$ bits.
+For the quadrature, products of at most $n$ endpoint
+ratios have polynomial bit length below this cutoff.
+Round each integral to a common dyadic precision before
+summing. Computations with the prescribed grids and
+fixed powers use integer exponents at most $n$ eventually.
+These bounds and the minor estimates above also bound
+the integer sizes in the linear solves by $S^{100}$
+for sufficiently large $n$ on each fixed successful
+description. For the subsequent tree rounding the
+child counts in a path multiply to at most a fixed
+power of $Z$ times a constant depending on the chosen
+parameters, by the depth bound and fixed branching.
+A common denominator over all the polynomially many
+centroids therefore remains within the same bit cutoff.
+One can also stop each parameter and end-list trial
+after $S^{1000}$ elementary integer or rational operations.
+For the successful descriptions there are $O(n^{24})$
+norm probes and $O(n^{40})$ quadrature points per
+bounded trimmed interval. The occupied grids, geometric
+lists and contact lists each have at most $n^5$ entries
+eventually. Enumerating the two patch placements or
+the four correction positions has fixed nesting depth.
+Each linear solve uses at most a cubic number of
+elimination operations in the matrix dimension.
+Even with a fresh rank computation at every moment
+step and a fresh objective comparison at each state,
+these counts lie within the stated operation cap.
+No step uses an exact real arithmetic oracle.
+
+Keep only valid outputs with the prescribed counts,
+including any fixed fallback split. Choose the least
+product of grid norms among them, comparing squared
+values rationally. On any purported violating sequence
+with $\mu=n^{-o(1)}$, pass to a subsequence with
+limiting end profiles and choose the finite controls
+as in the proof. The corresponding fixed parameters
+and the needed end lists are eventually tried. The
+estimates above then give at least one split with
+the claimed saving, a contradiction since using grid
+norms costs a factor $1+o(1)$. Bounded degrees can be
+absorbed into the constant. Applying this algorithm
+at the $k-1$ internal nodes of the binary tree preserves
+polynomial bit complexity, as each sublist uses the
+same original indexed roots.
+\end{proof}

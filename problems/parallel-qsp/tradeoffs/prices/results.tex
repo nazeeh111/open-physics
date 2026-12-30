@@ -1,0 +1,228 @@
+\section{What the certificates establish}\label{sec:evidence}
+
+The supplementary programs use integer arithmetic and rational
+numbers. We used CPython 3.12. The finite data below concern
+the indicated inputs. They give no average performance claim.
+Here $p$ again means the requested bits of log accuracy,
+independently of the number of displayed decimals.
+
+\subsection{The input behind Figure~\ref{fig:degree}}
+
+For the degree $n=10^{12}$ real example, the following decimal
+strings are exact root locations. The last two columns give
+the minimizing counts with freely chosen degrees and cap
+$933\,333\,333\,334$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Root & First factor & Second factor\\
+\midrule
+$-0.000000000015805935991534431$ & $395\,746\,666\,104$ & $604\,251\,333\,894$\\
+$\phantom{-}0.999999721531612657131801200$ & $395\,750$ & $604\,251$\\
+$-0.999999721534900308169891031$ & $395\,749$ & $604\,251$\\
+$\phantom{-}1$ & $0$ & $1$\\
+\midrule
+Degree & $395\,747\,457\,603$ & $604\,252\,542\,397$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Summing entries across each row of this display gives the input
+multiplicities. In particular one root occurs only once.
+Removing the extra requirement that the two degrees agree
+reduces the sufficient count in Figure~\ref{fig:degree} from
+$228\,815\,743\,100\,298$ to $3\,135\,295$. The ratio of
+these budgets exceeds $72$ million, at the cost of raising
+the largest degree from $500\,000\,000\,000$ to
+$604\,252\,542\,397$. Requiring a factor to reach the
+cap gives $1\,259\,964\,907$ trials.
+
+\input{stress-table}
+
+Table~\ref{tab:stress} changes the degree or introduces a
+nonreal site. The generator \texttt{examples.py} specifies
+a finite rational polynomial in each case. It places many
+roots near zero, two groups of order $\sqrt n$ near
+the ends, and one root at $1$. It uses decimal arithmetic
+to choose the sites. The input of each checked proof contains
+the resulting strings, with no dependence on the accuracy
+of the preliminary root placement. For the mixed case at
+$n=10^{12}$ with free degrees, rounding the optimal cost to
+$18$ digits would suggest one. The enclosure at higher display
+precision gives
+\[
+                4.14252\cdot10^{-21}<K-1<4.14253\cdot10^{-21}.
+\]
+
+\subsection{A four-wire spectral window}
+
+Take $Q(x)=x^{60}(1-x^2)^2$ with $k=4$ and $q=16$.
+This is the analogue at degree $64$ of the window in
+\cite{Rates}.
+Set $p_0=(15/16)^{15}/16$. Maximizing with respect to
+$x^2$ gives $\|Q\|^2=p_0^4$. On a pure state the target
+\eqref{eq:resource-target} is zero, and at the two equal
+eigenvalues it is less than $10^{-31}$. At the spectrum
+$x,\ 1-x$ with $x=\sqrt{15/16}$ it is at least
+$x^4=225/256$ from the first eigenvalue alone.
+
+A split with one endpoint root on each wire uses two copies
+each of $x^{15}(x-1)$ and $x^{15}(x+1)$. Every norm is two,
+giving $K=(4/p_0)^2$. The optimum, proved by
+\texttt{window.json}, instead uses two copies of $x^{16}$
+and two of $x^{14}(1-x^2)$ up to sign.
+The latter squared norm is $a_0=(7/8)^{14}/64$,
+so $K=a_0/p_0^2$. This reduces $K$ from about $28\,394$
+to $4.276$ without changing the degree on any wire.
+With exact divisors, error $1/40$ and risk $1/20$, the two
+ceilings in \eqref{eq:resource-runs} are respectively
+$7\,672\,396\,980\,117\,981\,507\,093$ and $3\,946\,229$.
+The script \texttt{study.py} checks each ceiling with rational
+log bounds. A different estimator can have quite different
+performance even on this same response.
+
+\subsection{Comparison with box certificates}
+
+We used the two-slot search and checker in
+\cite[Section~12]{Quantitative} with their thirteen published
+inputs and four additional stress cases. We prescribed degrees
+$\lfloor n/2\rfloor,\lceil n/2\rceil$ for both algorithms
+and matched the order of the input sites. Each box proof
+encloses $\log_2(K^2)$ to absolute width at most $2^{-48}$.
+Each price proof encloses $\log K$ to the same absolute width.
+Converting the former by $\log(2)/2$ with directed rational
+bounds confirmed overlap and agreement to twelve decimal
+places on every case. Each pair of checked choices agreed
+up to exchange of slots, and each checker proved optimality.
+
+The price proof had fewer stored instructions on 12 of 17
+inputs and fewer uncompressed bytes on 9 of 17.
+The box checker used fewer distinct norm rows on all 17 inputs.
+For the real $10^{12}$ example at equal degrees, the respective
+instruction counts were 6 and 59, the numbers of norm rows
+were 7 and 5, and the byte counts were 2,022 and 4,451.
+In the six-site control the price proof used 24 instructions
+against 45, but occupied 2,231 bytes against 1,582.
+
+One price node may use several inequalities or settle a whole
+line. A box instruction may split a box or reject it by one
+inequality.
+The row counts measure calls with distinct ordered
+multiplicity vectors to each reader's norm routine, including
+the full norm. They omit the search, coefficient evaluations
+and separate endpoint checks. All bytes refer to canonical
+compact JSON with an embedded input and a final newline.
+The three measures address different aspects of verification.
+None is an estimate of execution time.
+
+\subsection{Testing the distinction between cost and choice}
+
+The extended test suite enumerates 913 labeled feasible tables
+on 53 small inputs. It runs both modes, including restarts, and
+uses rational squared norm evaluations independent of the price
+reader. Across 106 reports there were 91 exact choices and
+15 interval reports. Every exact choice agreed with enumeration.
+Replacing the proposed table by each surviving candidate,
+including the original, produced 704 tests. The checker gave
+275 exact, 23 interval and 6 partial reports, and rejected
+the remaining 400. Each returned bound was checked against
+the corresponding true cost and minimum. Substitution can
+remain valid when the choice is a tied optimum, or when the
+tree still supplies a lower bound for the substituted choice.
+
+A separate dynamic program over multiplicities expands the
+squared polynomials and uses rational Bernstein subdivision
+on the whole interval. On 24 seeded small inputs with
+2,032 labeled tables, it proved optimality for every table
+chosen by the two modes. Of those 48 solver reports, 45 gave
+exact optimality and three gave intervals only. All 96
+reported ranges for chosen and minimum squared costs contained
+the respective independent enclosures.
+
+An interval certificate can also select strictly worse rows.
+Take two roots $-\alpha,\alpha$ with
+$\alpha=10^{-25}$, multiplicities $1,2$ and prescribed degrees
+$0,1,2$. At $p=48$ the strict search chooses
+\[
+             (0,0),\quad (1,0),\quad (0,2).
+\]
+All three root copies attain their individual norms within
+these rows, giving $K=(1+\alpha)/(1-\alpha)>1$. The report
+encloses the minimum but declines exactness.
+At $p=96$ the search returns
+$(0,0),(0,1),(1,1)$. The last row peaks at both endpoints,
+and the middle row peaks at $-1$. The common maximum certifies
+$K=1$ and exact optimality.
+
+\subsection{Reproduction and formal scope}
+
+From the supplement, the following commands replay the
+certificates and compare the resulting summaries.
+\begin{verbatim}
+python3 -BSO software/large.py
+python3 -BSO software/compare.py
+python3 -BSO software/study.py
+python3 -BSO software/price_tests.py --extended
+python3 -BSO software/crosscheck.py
+\end{verbatim}
+Further tests cover the peak bounds, the rational simplex,
+lattice reduction, resource rounding and interrupted searches.
+The file \texttt{depth\_tests.py} checks examples of halfspace
+approximation and the depth intersection formula. It does
+not implement the counting algorithm of
+Theorem~\ref{thm:depth}. The supplied search implements
+Section~\ref{sec:search} with $2\le k\le256$ and
+$8\le p\le4096$. A finite step budget may leave open branches.
+The implementation also depends on memory and integer conversion
+limits, so its numerical input range is smaller than that of
+the mathematical construction.
+
+The accompanying \texttt{Prices.lean} proves the mathematical
+inference rules for the certificates in Lean~4.19 with Mathlib.
+Among the formal results are the table reconstruction and sorting
+rules, the weighted contradiction, integer split coverage, the
+two-sided secant estimate and the error and optimality consequences.
+The declarations
+\texttt{table\_floor}, \texttt{table\_optimal},
+\texttt{table\_report} and \texttt{table\_bits} illustrate the
+scope. The 183 recorded dependency checks use only standard
+axioms. The development assumes correct numerical enclosures,
+witnesses and equation data where invoked. It does not verify
+the parser, the entire norm routine, the search complexity or the
+physical experiment. These are separate from the finite
+certificate implications.
+
+\subsection{Reading a certificate in the source}
+
+The table lists a few entry points for checking one implication
+at a time. Python names refer to \texttt{price\_check.py} unless
+a different module is specified. The formal names refer to
+the \texttt{Prices} namespace and cover the corresponding
+mathematical statements, subject to the hypotheses above.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Question & Reader or search routine & Lean statement\\
+\midrule
+Is the last row fixed? & \texttt{Model.rows} & \texttt{unpack\_sum}\\
+Does sorting lose a choice? & \texttt{Model.row} & \texttt{reduce\_table}\\
+How is a test flattened? & \texttt{Model.plane} & \texttt{flat\_identity}\\
+Why is a sum impossible? & \texttt{contradiction} & \texttt{discounted\_refutation}\\
+Can all line points be reached? & \texttt{line} & \texttt{line\_coverage}\\
+What do two neighbors prove? & \texttt{secant} & \texttt{whole\_line}\\
+Are two products tied? & \texttt{Model.tied} & \texttt{signature\_tie}\\
+Does the tree cover every case? & \texttt{verify} & \texttt{tree\_sound}\\
+Is the final precision enough? & \texttt{verify} & \texttt{table\_bits}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, to check a claim about the minimum, use
+\texttt{price\_check.py} with the original problem and the saved
+proof supplied separately. The flag \verb|--bits| sets a
+lower bound on the proof precision. Combine it with
+\verb|--complete| to require a log interval, or with
+\verb|--exact| to require a minimizing allocation.
+An input encoded in a proof alone does not identify which
+problem the reader intended to check.

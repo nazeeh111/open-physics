@@ -1,0 +1,3231 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.8in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{282F3A}
+\definecolor{ember}{HTML}{B33C19}
+\definecolor{ocean}{HTML}{235C77}
+\definecolor{stone}{HTML}{5A6471}
+\definecolor{rulegray}{HTML}{CBD0D5}
+\tikzset{hot/.style={draw=ember,line width=1.5pt},
+  other/.style={draw=ocean,line width=1pt,dash pattern=on 5pt off 3pt},
+  guide/.style={draw=rulegray,line width=.4pt},
+  leader/.style={draw=stone,line width=.5pt}}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Sparse angular meshes for polynomial factorization in parallel quantum signal processing}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cheb}{\mathcal C}
+\newcommand{\cost}{\mathcal K}
+\newcommand{\As}{\mathcal A}
+\newcommand{\Wgt}{\mathcal W}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arsh}{\operatorname{arsinh}}
+\DeclareMathOperator{\sech}{sech}
+\numberwithin{equation}{section}
+\raggedbottom
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.8}
+\renewcommand{\textfraction}{.16}
+\DeclareMathOperator{\arctanh}{arctanh}
+\setlength{\emergencystretch}{1.5em}
+
+\title[Sparse angular meshes for parallel QSP]{Sparse angular meshes for polynomial factorization\\
+in parallel quantum signal processing}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Polynomial factors, uniform norm, logarithmic potentials,
+discrepancy, quantum signal processing}
+\begin{document}
+
+\begin{abstract}
+A polynomial of degree $2n$ that is nonnegative on the line
+can be written as a product of squared moduli. How small
+can the product of the factor norms be when the degrees
+must be nearly equal?
+Write the $n$ representative roots as $\cos(\phi+\mathrm i b)$.
+Suppose just a sublist has $|b|\le g$ and angular gaps
+at most $g$, including the gaps at the ends.
+At each fixed number $k$ of factors, we bound the cost by
+$C_k(ng)^{k-1}\log^{C_k}(10ng)$ on the interval
+$[-1,1]$, relative to the square root of the input norm.
+All other roots are arbitrary. The proof constructs local
+changes of the root counts from a radial average of the
+logarithm and preserves a mesh in both parts of a split.
+We give checkable upper and lower bounds on the best spacing
+for every sublist budget. For a family of Gaussian spectral
+filters we also determine the exact signed price and
+the first correction to the optimal mixed price.
+\end{abstract}
+\maketitle
+
+\section{How much of a root list has to be regular?}\label{sec:start}
+
+Two factors may be large at different points, even when their
+product stays small everywhere on an interval. In parallel
+quantum signal processing each factor must be rescaled
+\emph{separately}. The product of their individual maxima
+then determines a sufficient number of measurements.
+We study the freedom to move roots between the factors
+before doing this rescaling.
+
+Write $I=[-1,1]$ and $\|f\|_I=\max_{x\in I}|f(x)|$.
+Suppose that $R\in\mathbb R[x]$ has degree $2n\ge2$,
+is nonnegative on the whole real line, and $\|R\|_I=1$.
+For an integer $k\ge2$ set
+\begin{equation}\label{def}
+ K_k(R)=\min\left\{\prod_{j=1}^k\|F_j\|_I:
+    R=\prod_{j=1}^k|F_j|^2\ \text{on }\mathbb R,\
+    F_j\in\mathbb C[x],\ \deg F_j\le\lceil n/k\rceil\right\}.
+\end{equation}
+The degree cap allows empty bins. A normalized constant
+has cost one.
+
+Take the upper member of every nonreal conjugate pair
+and half of each real multiplicity. List these $n$
+representatives with repetition. For their monic product
+$P$ we have $R=|P|^2/\|P\|_I^2$. The cost of a partition
+of the list is the product of the monic bin norms divided
+by $\|P\|_I$. Conversely, compare multiplicities in
+$R=\prod_j F_jF_j^*$ where $F_j^*(z)=\overline{F_j(\bar z)}$.
+Conjugating any one root leaves the real-axis modulus
+unchanged, and the product of the absolute leading
+coefficients is fixed. Thus minimizing over partitions
+with the given cap gives exactly \eqref{def}. This also
+proves attainment. Evaluation at a maximizer gives
+$K_k(R)\ge1$.
+
+\subsection{The mesh bound}
+Write a representative as
+\[
+              z=\cos(\phi+\ii b),\qquad 0\le\phi\le\pi.
+\]
+Its angle is $\phi$ and its angular height is $|b|$.
+To form an angular mesh of size $g$, select roots of
+height at most $g$. Require every gap between consecutive
+angles in the sorted list, including $0,\pi$, to be at most $g$.
+
+Equivalently, each closed interval of length $g$ in $[0,\pi]$
+must contain an eligible angle. Repetitions are allowed.
+
+\begin{theorem}\label{main}
+Suppose $1/n\le g\le1$ and some sublist forms an angular
+mesh of size $g$. Put $Q=ng$. Then
+\begin{equation}\label{main2}
+                  K_2(R)\le C Q\,(\log(10Q))^C
+\end{equation}
+with an absolute constant $C$. More generally, for every
+fixed $k\ge2$,
+\begin{equation}\label{maink}
+              K_k(R)\le C_k Q^{k-1}(\log(10Q))^{C_k}.
+\end{equation}
+The constants are independent of the number, positions
+and multiplicities of the remaining roots.
+\end{theorem}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,
+    text=ink,line cap=round,line join=round]
+\node[anchor=west] at (3.00,175.00) {\bfseries A mesh for an entropy polynomial};
+\fill[stone] (234.00,175.00) circle (2.20);
+\node[anchor=west] at (239.00,175.00) {Other roots};
+\fill[ember] (311.40,172.40) rectangle (316.60,177.60);
+\node[anchor=west] at (319.00,175.00) {Selected four};
+\fill[ocean!5] (31.00,42.00) rectangle (385.00,130.44);
+\draw[guide] (31.00,42.00)--(385.00,42.00);
+\node[anchor=east] at (26.00,42.00) {$0$};
+\draw[guide] (31.00,95.50)--(385.00,95.50);
+\node[anchor=east] at (26.00,95.50) {$0.5$};
+\draw[guide] (31.00,149.00)--(385.00,149.00);
+\node[anchor=east] at (26.00,149.00) {$1$};
+\draw[ocean,dashed] (31.00,130.44)--(385.00,130.44);
+\node[anchor=west,text=ocean] at (389.00,130.44) {$g$};
+\node[rotate=90] at (5.00,95.00) {Height $|b|$};
+\draw[leader] (31.00,42.00)--(385.00,42.00);
+\fill[stone] (380.39,147.64) circle (1.95);
+\fill[stone] (371.16,147.20) circle (1.95);
+\fill[stone] (361.89,146.33) circle (1.95);
+\fill[stone] (352.54,145.01) circle (1.95);
+\fill[stone] (343.07,143.23) circle (1.95);
+\fill[stone] (333.44,140.94) circle (1.95);
+\fill[stone] (323.59,138.12) circle (1.95);
+\fill[stone] (313.45,134.70) circle (1.95);
+\fill[stone] (302.92,130.62) circle (1.95);
+\draw[ember!68,densely dashed] (291.87,42.00)--(291.87,125.76);
+\fill[ember] (289.27,123.16) rectangle (294.47,128.36);
+\fill[ember] (289.97,40.10) rectangle (293.77,43.90);
+\fill[stone] (280.05,119.95) circle (1.95);
+\draw[ember!68,densely dashed] (267.09,42.00)--(267.09,112.90);
+\fill[ember] (264.49,110.30) rectangle (269.69,115.50);
+\fill[ember] (265.19,40.10) rectangle (268.99,43.90);
+\fill[stone] (252.18,104.09) circle (1.95);
+\fill[stone] (233.08,92.10) circle (1.95);
+\draw[ember!68,densely dashed] (182.92,42.00)--(182.92,92.10);
+\fill[ember] (180.32,89.50) rectangle (185.52,94.70);
+\fill[ember] (181.02,40.10) rectangle (184.82,43.90);
+\fill[stone] (163.82,104.09) circle (1.95);
+\fill[stone] (148.91,112.90) circle (1.95);
+\fill[stone] (135.95,119.95) circle (1.95);
+\draw[ember!68,densely dashed] (124.13,42.00)--(124.13,125.76);
+\fill[ember] (121.53,123.16) rectangle (126.73,128.36);
+\fill[ember] (122.23,40.10) rectangle (126.03,43.90);
+\fill[stone] (113.08,130.62) circle (1.95);
+\fill[stone] (102.55,134.70) circle (1.95);
+\fill[stone] (92.41,138.12) circle (1.95);
+\fill[stone] (82.56,140.94) circle (1.95);
+\fill[stone] (72.93,143.23) circle (1.95);
+\fill[stone] (63.46,145.01) circle (1.95);
+\fill[stone] (54.11,146.33) circle (1.95);
+\fill[stone] (44.84,147.20) circle (1.95);
+\fill[stone] (35.61,147.64) circle (1.95);
+\draw[leader] (31.00,42.00)--(31.00,39.00);
+\node[] at (31.00,32.00) {$0$};
+\draw[leader] (119.50,42.00)--(119.50,39.00);
+\node[] at (119.50,32.00) {$\pi/4$};
+\draw[leader] (208.00,42.00)--(208.00,39.00);
+\node[] at (208.00,32.00) {$\pi/2$};
+\draw[leader] (296.50,42.00)--(296.50,39.00);
+\node[] at (296.50,32.00) {$3\pi/4$};
+\draw[leader] (385.00,42.00)--(385.00,39.00);
+\node[] at (385.00,32.00) {$\pi$};
+\draw[leader] (31.00,19.00)--(31.00,12.00);
+\draw[hot] (31.00,15.50)--(124.13,15.50);
+\draw[leader] (124.13,19.00)--(124.13,12.00);
+\draw[leader] (124.13,15.50)--(182.92,15.50);
+\draw[leader] (182.92,19.00)--(182.92,12.00);
+\draw[leader] (182.92,15.50)--(267.09,15.50);
+\draw[leader] (267.09,19.00)--(267.09,12.00);
+\draw[leader] (267.09,15.50)--(291.87,15.50);
+\draw[leader] (291.87,19.00)--(291.87,12.00);
+\draw[hot] (291.87,15.50)--(385.00,15.50);
+\draw[leader] (385.00,19.00)--(385.00,12.00);
+\node[text=ember] at (77.57,6.00) {$g=0.8265\ldots$};
+\node[] at (208.00,6.00) {Angle $\phi$};
+\node[text=ember] at (338.43,6.00) {Same gap};
+\end{tikzpicture}
+\caption{Just four of the $28$ root representatives already give
+the best spacing to the displayed precision. Height and gap
+are measured in radians. The two outside gaps determine
+the maximum in the displayed path. The remaining roots
+still enter the factorization.}
+\label{fig:angular}
+\end{figure}
+
+For instance, if $g\le C_0/n$ the cost stays bounded
+at fixed width. If $g\le C_0/\sqrt n$, the two-factor
+cost is at most a constant times $\sqrt n$ times a power
+of $\log(10n)$. A mesh finer by a sufficiently large
+power of the logarithm gives $O(\sqrt n)$.
+These implications concern the optimal value. The proof
+uses very large absolute constants. For a particular
+polynomial a certified search over allocations can give
+a much smaller numerical bound.
+
+Figure~\ref{fig:angular} uses a degree-$56$ polynomial from
+the entropy examples of \cite{E}. At a budget of three
+representatives the best mesh has size $0.93137\ldots$.
+At four the size drops to $0.82651\ldots$.
+Section~\ref{sec:curves} shows how to check that allowing
+all $28$ representatives cannot lower it by even $2^{-30}$.
+
+\subsection{What improves}
+Martyn, Rossi, Cheng, Liu and Chuang \cite[Section~3]{M}
+introduced the cost of a direct product. Their polynomial
+measurement guarantees from sums of products \cite[Section~4]{M}
+allow several terms. Muramatsu, Senda and Kawachi \cite{MSK}
+report smaller proxies from sampled factorizations of an
+entropy polynomial. The public meeting abstract
+does not supply the coefficients needed to replay the
+search or certify its best sampled value. Each polynomial here has one scalar
+variable, shared by all the factors. Multivariable QSP
+\cite{RC} has different synthesis constraints.
+
+Classical factor-norm inequalities \cite{B,PR} hold for
+prescribed factors. Here one first takes the best allocation.
+For unrestricted roots we know the bounds
+\begin{equation}\label{open}
+ (3.68343057\ldots+o(1))\sqrt n\le\sup_R K_2(R)
+           \le C n(\log(10n))^C
+\end{equation}
+from \cite{E,Q}. A fixed number of distinct root locations
+suffices for square-root order \cite{D}. See also \cite{Clusters}
+for sharp results with up to four locations at larger width.
+A mesh is a different way to restrict the input.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Two-factor hypothesis & Upper bound, up to constants\\
+\midrule
+One eligible angle per interval \cite[Thm.~13.1]{E}
+     & $Q^2\log^2(2Q)$\\
+At least $c Q$ per interval \cite[Thm.~9.1]{Stability}
+     & $Q^{1+\eta}$ for fixed $c,\eta>0$\\
+One eligible angle per interval, Theorem~\ref{main}
+     & $Q\log^C(10Q)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The change is important when $Q$ is large and a
+dense set of angles has small multiplicity. The earlier
+energy argument \cite{Energy} used a lower count to get
+a stable adjustment at each location. Here the nearby
+roots may be sparse compared with the rest of the
+polynomial. A harmonic estimate detects where the
+local population can still absorb an adjustment.
+
+\begin{cor}\label{approx}
+For $0<\delta\le1$ put $\Lambda=1+\log(1/\delta)$.
+There is a normalized polynomial $\widetilde R$ of the same
+degree, globally nonnegative and within $\delta$ of $R$
+uniformly on $I$, with
+\[
+        K_k(\widetilde R)\le C_k\Lambda^{k-1}
+                                \log^{C_k}(10\Lambda).
+\]
+One can preserve evenness.
+\end{cor}
+\begin{proof}
+For $n\ge C\Lambda$, Section~8.1 of \cite{Stability}
+constructs such a perturbation with $g=C_0\Lambda/n$,
+where $C$ may be taken at least $C_0$. Apply
+Theorem~\ref{main}. At smaller degrees use $R$ itself and
+\cite[Theorem~1.1]{Q}.
+\end{proof}
+
+\subsection{How the proof works}
+A signing assigns a plus or minus sign to each root.
+If $f_x(z)$ is a smoothed version of $\log|x-z|$,
+we control the variation over $x$ of the signed sum
+$S(x)=\sum_i\sigma_i f_x(z_i)$. The unsigned sum must
+stay below $\log\|P\|_I+1$, and each smoothed term
+must dominate the true logarithm. Then the log cost
+is at most $1+\tfrac12(\max S-\min S)$.
+The two extrema can occur at different inputs.
+
+\begin{enumerate}
+\item Sections~\ref{sec:gauge} and~\ref{sec:places} average
+over disks and find groups whose counts can be adjusted.
+Sampling the real exterior field at many nearby tests replaces
+the missing count hypothesis.
+\item Sections~\ref{sec:ends}--\ref{sec:energy} reserve
+additional groups near the ends. First allow real charges
+and minimize an energy. Then move two units at a time
+between chosen groups to correct the endpoint errors.
+\item Section~\ref{sec:pairs} distributes the effect of
+the high roots over the angular coordinate and converts
+the real charges to signs. Section~\ref{sec:many} shows
+how to divide into unequal parts without losing coverage.
+\end{enumerate}
+
+Readers interested in computing the mesh or comparing
+measurement budgets can go directly to
+Sections~\ref{sec:curves} and~\ref{sec:gauss}.
+
+\paragraph{Cutoffs in the proof of \eqref{main2}.}
+For bounded $Q$ use \cite[Theorem~13.1]{E}.
+If $G=g(\log(10Q))^{20000}\ge10^{-10}$, then
+$n\le10^{10} Q(\log(10Q))^{20000}$, and
+\cite[Theorem~1.1]{Q} gives \eqref{main2}.
+The remaining case allows a uniform argument with all
+logarithmic errors measured in terms of $Q$.
+
+\section{Where to measure a large value}\label{sec:gauge}
+
+In this proof $n$ is the number of roots, counted with multiplicity.
+Conjugate roots below the real line so that all representatives
+have nonnegative imaginary parts. Write
+\[
+ I=[-1,1],\qquad P(t)=\prod_{i=1}^n(t-z_i),\qquad
+ M=\max_I|P|.
+\]
+All logarithms are natural. The notation $X\lesssim Y$ means
+$X\le C Y$ for an absolute constant. We write $X\asymp Y$
+for the two inequalities together.
+
+Suppose $1/n\le g\le 1$, and every subinterval of $[0,\pi]$
+of length $g$ contains an angle $\phi_i$ with
+$z_i=\cos(\phi_i+\ii b_i)$ and $|b_i|\le g$.
+Use the parameters
+\[
+ Q=ng,\qquad G=g(\log(10Q))^{20000},\qquad
+ T=\log(nG),\qquad \ell(x)=G(\sqrt{1-|x|}+G).
+\]
+We consider $Q$ sufficiently large and $G\le10^{-10}$.
+We will bound the log cost by $T+O(\log T)$.
+Throughout the proof an estimate by a fixed power of $T$
+is inexpensive on taking logarithms. The choice $20000$ allows
+room for the successive subdivisions. No constant has been
+optimized. A root is called low if $|b_i|\le G$. Other roots
+are called high.
+
+\subsection{A local averaging rule}
+We will increase the logarithms of small distances without
+altering the large ones. Take a fixed rotationally symmetric
+smooth probability density $\chi$ on the unit disk, positive
+in its interior and zero outside. For real $x$ put
+\[
+ F_{x,h}(z)=\int\log|x+hw-z|\chi(w)\,dA(w).
+\]
+Here $dA$ denotes plane area. By circular averaging of the logarithm
+this also equals the average of
+$\log\max(|x-z|,h|w|)$ against the same density.
+It is nondecreasing in $h$, agrees with $\log|x-z|$ if
+$|x-z|\ge h$, and obeys, with $D=(|x-z|^2+h^2)^{1/2}$,
+\begin{equation}\label{smooth}
+    F_{x,h}(z)=\log D+O(1),\qquad
+    |\nabla^j F_{x,h}(z)|\lesssim_j D^{-j}\quad(j\ge1).
+\end{equation}
+The estimates on the disk of radius $2h$ follow by scaling
+and differentiating the convolution on the smooth factor.
+The vertical derivative vanishes on the real line.
+
+Use the largest $h=h(x)\le \ell(x)/1000$ for which
+\[
+ \sum_i F_{x,h}(z_i)
+       =\int\log|P(x+hw)|\chi(w)\,dA(w)\le\log M+1.
+\]
+This height is positive, including at a root. Equality holds
+unless the cap is reached. Write $D_x(z)=(|x-z|^2+h(x)^2)^{1/2}$,
+$f_x=F_{x,h(x)}$, and call
+\[
+                     d(z)=\inf_{x\in I} D_x(z)
+\]
+the clearance. It is $1$-Lipschitz. If $z=\cos(\phi+\ii b)$
+is high, then $|x-z|\ge c\ell(x)$ with $c>1/1000$.
+Indeed write $x=\cos\theta$ and factor the difference of the
+cosines into two sines. Both sines have modulus at least
+$|b|/2$, and at least one has modulus at least
+$\sin\theta/2$ by the addition law for the real parts of
+their arguments. Consequently $f_x(z)=\log|x-z|$ at high roots.
+
+\paragraph{Ordinary lower probes.}
+Let $s_0(x)=x-\ii h_0(x)$, where $h_0$ is the first height
+at which $|P(x-\ii h_0)|=\ee M$, capped at one.
+For upper representatives $F_{x,h}(z)\le\log|x-\ii h-z|$.
+Thus $h(x)\ge\min(h_0(x),\ell(x)/1000)$.
+For an end $e=\pm1$ write
+\[
+   r_*=\min(1,\inf_x|s_0(x)-e|),\qquad
+   A(r)=n+\sum_i(r+|z_i-e|)^{-1},\qquad
+   m(r)=\sum_i\frac{r^2}{(r+|z_i-e|)^2}.
+\]
+These functions and $r_*$ refer to one end at a time.
+We use the initial probe estimates of \cite[Section~3]{Q}.
+For $r_*\le r\le1$,
+\begin{equation}\label{coarse}
+  h_0(x)\gtrsim n^{-2},\qquad
+  A(r)\lesssim n/\sqrt r,\qquad
+  r A(r)\gtrsim \sqrt{r/r_*}.
+\end{equation}
+If $x$ is on the side of $e$ and $|s_0(x)-e|\asymp r$,
+then $1/h_0(x)\lesssim A(r)$ and for $v\le c r$ at
+most $C A(r)v$ roots lie within distance $v$ of $s_0(x)$.
+Here $c$ is a sufficiently small absolute constant.
+At distances comparable with one the bounds are $O(n)$ and
+$O(nv)$, respectively. In particular $d(z)\gtrsim n^{-2}$.
+When $h(x)<\ell(x)/1000$ and $D_x(z)\le v$, the ordinary
+probe sees the same root within $\sqrt2 v$.
+
+\subsection{A local count that discards distant curvature}
+
+The use of the radial average is most important in the next
+estimate. A radial average of a harmonic function leaves it
+unchanged. This allows the curvature bound to be applied to
+the sum of distant logarithms, even if their individual
+curvatures are large.
+
+Figure~\ref{fig:disk} illustrates the two scales in the
+next estimate and the construction that follows.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,
+    text=ink,line cap=round,line join=round]
+\node[anchor=west] at (0.00,156.00) {\bfseries A\quad Average near the test};
+\node[anchor=west] at (214.00,156.00) {\bfseries B\quad Find a cell with enough roots};
+\fill[ocean!7] (86,78) circle (44);
+\draw[ocean,dashed] (86,78) circle (44);
+\draw[leader] (8.00,78.00)--(189.00,78.00);
+\draw[ocean,->] (86.00,78.00)--(119.00,107.00);
+\node[text=ocean] at (97.00,100.00) {$h$};
+\fill[ink] (86.00,78.00) circle (2.20);
+\node[] at (86.00,67.00) {$x$};
+\fill[ember] (67.00,105.00) circle (2.20);
+\fill[ember] (76.00,92.00) circle (2.20);
+\fill[ember] (103.00,112.00) circle (2.20);
+\fill[ember] (51.00,87.00) circle (2.20);
+\fill[ember] (119.00,83.00) circle (2.20);
+\draw[leader] (65.00,107.00)--(40.00,124.00);
+\node[text=ember] at (39.00,131.00) {Averaged};
+\fill[stone] (147.00,123.00) circle (2.20);
+\fill[stone] (166.00,89.00) circle (2.20);
+\fill[stone] (154.00,81.00) circle (2.20);
+\fill[stone] (42.00,117.00) circle (2.20);
+\fill[stone] (20.00,98.00) circle (2.20);
+\draw[leader] (148.00,124.00)--(157.00,131.00);
+\node[text=stone] at (162.00,138.00) {Unchanged};
+\draw[guide] (203.00,13.00)--(203.00,140.00);
+\node[] at (98.00,13.00) {Only roots inside can change.};
+\draw[leader] (218.00,87.00)--(409.00,87.00);
+\fill[ocean] (251.00,86.00) rectangle (377.00,88.00);
+\fill[ember] (288.00,84.00) rectangle (326.00,90.00);
+\draw[guide] (288.00,90.00)--(239.00,55.00);
+\draw[guide] (326.00,90.00)--(392.00,55.00);
+\fill[stone] (234.00,94.00) circle (1.90);
+\fill[stone] (244.00,89.00) circle (1.90);
+\fill[stone] (271.00,90.00) circle (1.90);
+\fill[ember] (297.00,91.00) circle (1.90);
+\fill[ember] (312.00,89.00) circle (1.90);
+\fill[ember] (322.00,91.00) circle (1.90);
+\fill[stone] (356.00,92.00) circle (1.90);
+\fill[stone] (366.00,90.00) circle (1.90);
+\fill[stone] (397.00,94.00) circle (1.90);
+\draw[ocean,dashed] (313,87) ++(-63,0) arc[start angle=180,end angle=0,x radius=63,y radius=51];
+\node[] at (313.00,114.00) {Control the exterior};
+\node[] at (313.00,103.00) {by a polynomial.};
+\fill[ocean!6] (239.00,35.00) rectangle (392.00,55.00);
+\fill[ember!20] (290.00,35.00) rectangle (307.00,55.00);
+\draw[guide] (239.00,35.00)--(239.00,55.00);
+\draw[guide] (256.00,35.00)--(256.00,55.00);
+\draw[guide] (273.00,35.00)--(273.00,55.00);
+\draw[leader] (290.00,35.00)--(290.00,55.00);
+\draw[leader] (307.00,35.00)--(307.00,55.00);
+\draw[guide] (324.00,35.00)--(324.00,55.00);
+\draw[guide] (341.00,35.00)--(341.00,55.00);
+\draw[guide] (358.00,35.00)--(358.00,55.00);
+\draw[guide] (375.00,35.00)--(375.00,55.00);
+\draw[guide] (392.00,35.00)--(392.00,55.00);
+\fill[stone] (248.00,42.00) circle (1.80);
+\fill[stone] (267.00,46.00) circle (1.80);
+\fill[stone] (277.00,50.00) circle (1.80);
+\fill[ember] (293.00,41.00) circle (1.80);
+\fill[ember] (296.00,49.00) circle (1.80);
+\fill[ember] (299.00,44.00) circle (1.80);
+\fill[ember] (303.00,51.00) circle (1.80);
+\fill[stone] (312.00,45.00) circle (1.80);
+\fill[stone] (341.00,46.00) circle (1.80);
+\fill[stone] (347.00,42.00) circle (1.80);
+\fill[stone] (389.00,44.00) circle (1.80);
+\node[] at (312.00,13.00) {Compare count with local curvature.};
+\draw[leader] (297.00,34.00)--(286.00,26.00);
+\end{tikzpicture}
+\caption{Two uses of locality, shown schematically.
+A radial average preserves the exterior harmonic field.
+The small cells are chosen where the number of available
+roots also controls the effect of more distant roots.}
+\label{fig:disk}
+\end{figure}
+
+\begin{lemma}\label{local}
+Let $c$ be real with $[c-40a,c+40a]\subset I$. Suppose that
+on the complex disk of radius $40a$ about $c$ we have
+\[
+ \log|P(z)|-\log M
+      =\Re L(z)+\sum_{j\in J}\log(|z-z_j|/a).
+\]
+Here $|z_j-c|\le 100a$ on $J$, $L$ is holomorphic and we use
+$L_s(z)=(L(z)+\overline{L(\bar z)})/2$.
+Suppose $|J|+a^2\sup|L_s''|\le B$, with $B\ge1$.
+For $|x-c|\le 3a$, $h(x)\le v\le a$ and $h(x)<\ell(x)/1000$,
+\[
+                \#\{i:D_x(z_i)\le v\}\lesssim Bv/a .
+\]
+\end{lemma}
+
+\begin{proof}
+The linear part of $\Re L$ on the real diameter has the
+form $b+p(t-x)$, with error $O(B)$, where $b=\Re L(x)$.
+Integrate the full expression over each of the two segments
+$10a\le|t-x|\le11a$, separately. Each scaled near logarithm
+has mean bounded below by an absolute constant, by integration
+of $\log|u|$. Hence $b+10a|p|\lesssim B$. The equality at
+the test gives $1\le b+O(B)$, since the mean of $\Re L$
+is $b$. For a bound at nonreal arguments use the subharmonic
+function
+\[
+ V(z)=\tfrac12\log|P(z)P(\bar z)|-\log M .
+\]
+The exterior contribution is $\Re L_s$ and its affine term
+normal to the real diameter vanishes. Thus
+$V\lesssim B$ on the disk of radius $20a$ about $x$.
+It is nonpositive on the diameter. The half-disk comparison
+with constant upper data on the semicircle and zero on the
+diameter gives $V(z)\lesssim B|\Im z|/a$ for $|z-x|\le5a$,
+on both sides. For example take the odd harmonic extension
+of the signed constant boundary data and use its interior
+gradient estimate.
+
+The circular mean of $V$ at radius $4v$ is therefore $O(Bv/a)$.
+The average against the chosen probability at radius $h(x)$
+equals one. Subtracting, each term gives a nonnegative
+difference. A root at distance at most $v$ contributes at
+least $\log 4$ by the circular mean identity, including both
+reflections with weight one half. This proves the estimate.
+\end{proof}
+
+\section{Finding many places to adjust the split}\label{sec:places}
+
+Choose equal angular intervals of length $H\asymp10^6 G$ with
+midpoints $\theta_j$. More precisely use
+$\lfloor\pi/(10^6G)\rfloor$ intervals, so
+$10^6 G\le H\le 1.001\cdot10^6G$.
+Write
+\[
+                c_j=\cos\theta_j,\qquad R_j=G\sin\theta_j.
+\]
+The distances between successive centers are comparable with
+the larger radius and exceed $10^4$ times that radius.
+The distance to the nearer endpoint is comparable with
+$\sin^2\theta_j$, and is at least $10^5 R_j$.
+We will use one group of roots at each center.
+These will be called the primary groups.
+
+\paragraph{Two forms of a group.}
+With center $c$ and scale $R$, write $J_0=\lceil T^{12}\rceil$.
+A group has one of the following forms.
+\begin{enumerate}
+\item A square of diameter at most $R T^{-260}$ containing
+$2\lceil T^4\rceil$ roots of clearance at least $RT^{-200}$.
+Their arithmetic mean is the site.
+\item $J_0$ cells of the same length $a$ between $R T^{-54}$
+and $R T^{-50}$, with midpoints separated by at least $C_1a$
+where $C_1$ is a sufficiently large fixed constant. The whole
+list lies in an interval of length $R T^{-10}$. In each cell
+there is a population $B$ between $T^{100}$ and $\exp(CT)$
+of roots with real parts in the cell, clearance $\le aT^{-60}$
+and
+\begin{equation}\label{packing}
+   \#\{z\text{ in that population}:D_x(z)\le w\}
+                          \lesssim B w/a
+           \qquad(x\in I,\ 0<w\le a).
+\end{equation}
+\end{enumerate}
+All roots used here are low. The data will allow us to
+change the total of the group in steps of two. The second
+form gives room to spread that change over many sites.
+
+\begin{prop}\label{primary}
+There is such a group in $|z-c_j|\le R_j/2$ for every $j$.
+\end{prop}
+\begin{proof}
+Fix $c_0=c_j$, $R=R_j$. Every root in this disk is low
+by the sine identity, since one sine has modulus at least
+$\sin\theta_j/2$. If there are at least $T^{1000}$ roots
+of clearance at least $R T^{-200}$ there, subdivision into
+$O(T^{520})$ squares gives the first form. Call the remaining
+case the thin case, and call roots of smaller clearance thin.
+Their heights above the real line are at most $R T^{-200}$.
+
+Every real interval of length $R T^{-20}$ in
+$[c_0-R/3,c_0+R/3]$ contains the real parts of at least
+$T^{19000}$ thin roots from the disk. Indeed take the middle
+half and pull it back by the real cosine. Its angular length
+is $\gtrsim G T^{-20}$ by comparability of the sines.
+There are $\gtrsim G T^{-20}/g$ disjoint closed subintervals
+of length $g$ inside. Each supplies a root. The complex
+displacement is $O(g\sin\theta_j+g^2)=o(RT^{-20})$, and
+at most $T^{1000}$ exceptional roots were allowed.
+Here we used $T\sim\log Q$ as $Q\to\infty$.
+For each thin root there is a test within $2RT^{-200}$
+in smoothed distance. Its $h$ is below the cap, so equality
+holds at that test.
+
+\subsection*{A disk on which the population doubles slowly}
+Put $r=R T^{-3}$ and $N_c(s)=\#\{i:|z_i-c|\le s\}$.
+There is $c$ within $R/10$ of $c_0$ such that, with $N=N_c(r)$,
+\begin{equation}\label{double}
+          T^{18000}\le N,\qquad N_c(100r)\lesssim N .
+\end{equation}
+In fact at $y$ within $R/10$ of $c_0$ take an ordinary
+probe $s$ with $|s-y|=O(RT^{-20})$, supplied by the
+thin roots. Put $v=1-|y|$. Then
+\begin{equation}\label{diskupper}
+             N_y(u)\lesssim nu/\sqrt v
+                         \qquad (u\ge |s-y|).
+\end{equation}
+For $u\le c' v$ this is the ordinary probe count.
+When $c'v\le u\le1$ use the nearer endpoint and
+$\lambda=\min(1,\max(2v,u))$. Then $\lambda\asymp u$
+and $r_*\le\lambda$. Hence
+$N_y(u)\le(\lambda+v+u)A(\lambda)\lesssim
+n\sqrt u\lesssim nu/\sqrt v$. For $u>1$ use the degree.
+In particular $N_{c_0}(R/2)\lesssim nG$.
+
+Start at $c_0$. While $N_c(100r)>2000N_c(r)$,
+discard the exceptional roots and cover the thin ones in
+this disk by at most $500$ disks of radius $r$ with real
+centers within $101r$. One of these at least doubles $N_c(r)$.
+Move to it. There can be only $O(T)$ such moves by the
+population bound, and they stay within $R/10$.
+
+\subsection*{The field from outside the disk}
+Let $J=\{i:|z_i-c|\le100r\}$ and write, on $|z-c|\le 10r$,
+\[
+ \log|P(z)|-\log M=\Re L(z)+
+                         \sum_{i\in J}\log(|z-z_i|/r).
+\]
+The complex Taylor series for $L(c+r t)$ has tail $O(1)$
+on $|t|\le8$ after $m=\lceil C T\rceil$ terms.
+To see why the truncation length does not depend on $\log n$,
+use an ordinary probe $s_0$ near $c$ with $|s_0-c|=o(r)$,
+and put $v=1-|c|$. Then
+\[
+  \sum_{i\notin J}\frac{r^2}{|z_i-c|^2}\lesssim nG .
+\]
+Indeed summing \eqref{diskupper} at $y=c$ on dyadic
+rings above $100r$ gives $O(nr/\sqrt v)=O(nG)$.
+The log series now gives the assertion by geometric decay.
+
+On the real interval $[-4,4]$ in the $t$ coordinate, let $B$
+be the real part of this Taylor polynomial. We have
+\[
+             \int_{-4}^4 B_+(t)\,dt\lesssim N.
+\]
+Indeed, use $|P|\le M$ and the bounded integral of the
+negative part of each near logarithm. At points spaced by
+$O(T^{-17})$ or less, $B\ge-C N$ by the thin-root tests,
+since the near logs have bounded upper values on this
+scale and the circular average leaves $\Re L$ unchanged.
+Include such points at the same distance from either boundary
+on the inside. By Markov's inequality for a polynomial,
+$|B'|\lesssim T^2\|B\|_{[-4,4]}$. If the absolute maximum
+is attained at a negative value, a nearby test bounds it
+by $O(N)$. Otherwise the positive integral bounds the maximum
+by $O(T^2N)$, by looking on a one-sided interval of
+length comparable with $T^{-2}$.
+
+We need the curvature of the real exterior field in the
+complex neighborhood. Put $L_s(z)=(L(z)+\overline{L(\bar z)})/2$.
+Its Taylor polynomial in $t$ is precisely $B$. Hence
+\begin{equation}\label{curv}
+  |L_s''(c+r t)|\lesssim T^6 N/r^2
+       \qquad (|\Re t|\le 3,\ |\Im t|\le T^{-3}).
+\end{equation}
+For example on each disk of radius $T^{-2}$ about a real
+point of $[-3,3]$, Taylor expansion with repeated Markov
+bounds gives $\sup |B|\lesssim T^2 N$. Use Cauchy's
+estimate on smaller disks, and the bounded analytic tail.
+In applying Lemma~\ref{local} we may use this symmetrized
+bound alone. Its proof uses only the real restriction
+and the even part of the complex log modulus.
+
+For a thin root in $|z-c|\le r$, a test within twice its
+clearance sees at most $C T^6 N w/r$ roots at radius
+$w\le r$. Indeed at $w\le b=r T^{-5}$ use the local
+lemma at scale $b$, putting the roots within $100b$ into
+the near part. The others in $J$ cost $O(N/b^2)$ in the
+second derivative, and \eqref{curv} suffices for the rest.
+At $w>b$ the bound follows by counting the whole disk.
+The same argument applies at any test within $2r$ of $c$
+and off the cap.
+
+\subsection*{Cells with a fixed packing constant}
+Divide the real line into intervals of length $a=r T^{-50}$.
+In the intervals meeting $[c-r,c+r]$ count the thin roots
+of $|z-c|\le r$ by real part. For a midpoint $t$, denote
+this count by $B_t$ and put
+\[
+     M_t=N a/r+\sum_{i\in J}\frac{a^2}{a^2+|z_i-t|^2}.
+\]
+We have $\sum_t M_t\lesssim N$ by spacing, and
+$\sum_t B_t\ge N-T^{1000}$. Keep the cells with
+$B_t\ge c' M_t$ for a sufficiently small absolute $c'>0$.
+They contain $\gtrsim N$ roots. Each has $B_t\ge c' N a/r$
+and $B_t\lesssim T^6 N a/r$ by using one member's
+nearby test at radius $2a$. There are $\gtrsim T^{44}$
+kept cells.
+
+For any test counting a member at radius $w\le a$, we have
+$|x-t|\le 2a$ and $h(x)<\ell(x)/1000$. Apply the local
+lemma at $t$ with radius $a$. The count of near roots
+and the exterior curvature in units $a^2$ are bounded by
+$C M_t$. Indeed the members of $J$ outside the new disk
+contribute at most $C M_t$ by the sum in its definition,
+and \eqref{curv} contributes $O(T^6 N a^2/r^2)\lesssim M_t$.
+Thus \eqref{packing} holds with $B=B_t$ and an absolute
+constant. Among intervals of length $RT^{-10}$ some
+one contains enough of the cells to select $J_0$ at the
+required separation. We may use the middle of such an interval
+or shorten it first by a fixed factor. This proves
+Proposition~\ref{primary}.
+\end{proof}
+
+\section{Additional groups at the two ends}\label{sec:ends}
+
+The spatial width of an angular mesh interval is of order
+$G^2$ at either end. Inside this width there can be a
+further increase in root density. We need to adjust the
+split only where the following function grows appreciably.
+Fix an end $e$ and use its $r_*,A,m$ from \eqref{coarse}.
+Put
+\[
+ w=\log^+(G^2/r_*),\quad r(t)=G^2\ee^{-t},\quad
+ P_e(t)=\log^+\big(G A(r(t))/n\big)\qquad(0\le t\le w),
+\]
+where $\log^+ x=\max(0,\log x)$. We have
+\begin{equation}\label{ep-bound}
+ 0\le w\le 2T+O(1),\quad
+ 0\le P_e(t)\le t/2+O(1),\quad
+ t-P_e(t)\le T+(t-w)/2+O(1).
+\end{equation}
+The profile is nondecreasing and $1$-Lipschitz.
+For $w>0$ these estimates follow from \eqref{coarse} and
+$r(t)A(r(t))\gtrsim\ee^{(w-t)/2}$. If $w=0$ take
+$P_e(0)=0$ by convention, and use no additional groups.
+
+\subsection{Which shells contain enough roots?}
+For $t_j=j\log2$ use $r_j=r(t_j)$ and let $N_j$ count
+$r_j/2<|z_i-e|\le r_j$. We use only depths in
+\[
+              C_0\log T\le t_j\le w-C_0\log T ,
+              \qquad C_0=10^5 .
+\]
+Call a depth available if, with $c_0>0$ a sufficiently
+small absolute constant,
+\begin{equation}\label{avail}
+    N_j\ge c_0 m(r_j),\qquad
+    N_j\ge r_j A(r_j)/T^2,\qquad N_j\ge T^{4000}.
+\end{equation}
+
+\begin{lemma}\label{supply-ends}
+Across an interval of these indices without an available
+one the increase of $P_e$ is bounded by an absolute constant.
+At every available depth one can make a group of either
+form of Section~\ref{sec:places}, taking $R=r_j$ and using
+only roots in its shell.
+\end{lemma}
+\begin{proof}
+For $a\le b$ in the indicated index range,
+\begin{align}
+ A(r_b)&\lesssim A(r_a)+\sum_{j=a}^b N_j/r_j,\label{many-1}\\
+ \sum_{j=a}^b m(r_j)/r_j&\lesssim A(r_b).\label{many-2}
+\end{align}
+These are the shell inequalities of \cite[Section~4]{Q}.
+For the first compare an ordinary probe within $2r_*$ of $e$
+with the average on the real segment at distances
+$5r_b$ through $6r_b$ from $e$. The probe has modulus
+$\ee M$. Each root within $r_b/2$ gains at least an
+absolute positive constant in its log distance. Up to
+distance $12r_b$ the other losses are bounded on average
+by integrability of the logarithm. A farther root at
+distance $v$ loses $O(r_b/v)$. Separate distances above
+$r_a$ to get \eqref{many-1}. The second estimate follows
+by summing $r_j/(v+r_j)^2$ for each root, splitting at $v$.
+
+On an interval without an available depth, the indices
+failing the first requirement contribute $O(c_0)A(r_b)$
+to the sum in \eqref{many-1}. Those failing the second
+contribute $O(A(r_b)/T)$ since there are $O(T)$ terms.
+The third failure costs $O(T^{4000}/r_b)=o(A(r_b))$.
+Absorb the sum, with $c_0$ sufficiently small. This proves
+the first assertion.
+
+Every shell used here has only low roots, by the cosine
+difference identity and $r_j=o(G^2)$. Write $R=r_j$ and
+$N=N_j$. At least $T^{1000}$ roots of clearance
+$\ge R T^{-200}$ give the first form by subdivision, so
+we may discard all such roots in the other case. The thin
+ones have real parts inside $I$, at distance comparable with
+$R$ from $e$, since the tests are over $I$. Use cells of length
+$a=RT^{-50}$ as before, counting the thin shell roots.
+For the $O(R/a)$ cells meeting their real projections set
+\[
+       M_t=Na/R+\sum_i \frac{a^2}{a^2+|z_i-t|^2}
+\]
+at the midpoint $t$, this time summing over the full list.
+We have $\sum_t M_t\lesssim N$. Indeed the $O(m(R))$
+roots within $5R$ cost $O(1)$ each by spacing. The others
+together cost $O((a/R)m(R))$. Now use \eqref{avail}.
+
+As in the primary construction, cells with
+$B_t\ge c' M_t$ contain $\gtrsim N$ roots. Each of them
+has $B_t\lesssim a A(R)\le T^2 N a/R$ by the ordinary
+probe near any member. Conversely, at any test counting
+a member at $v\le a$, we have $h(x)<\ell(x)/1000$, since
+$\ell(x)\ge G^2$. Apply Lemma~\ref{local} on scale $a$.
+Both the count within $100a$ and $a^2$ times the curvature
+of the more distant terms on the smaller disk are $O(M_t)$.
+This gives \eqref{packing}. Since $T^{4000}\le N\lesssim
+R A(R)\lesssim nG$, the size bounds follow as well.
+There are $\gtrsim T^{48}$ kept cells, more than enough
+to choose $J_0$ separated ones in length $RT^{-10}$.
+\end{proof}
+
+\subsection{Intervals on which to move two units}
+Keep the first available depth and then the next at distance
+at least $B_0$, continuing in this way, where $B_0$ is a large
+absolute constant. At each retained depth reserve a group
+as above. The shells for distinct retained depths are
+disjoint and separated, as are the reservations for the two
+ends and the primary groups.
+
+Use the interval between successive retained depths $a,b$
+only when $b-a\le a/100$. On the used intervals set
+$p'=P_e'$, put $p'=0$ elsewhere, and take $p(0)=0$.
+Thus $p$ is nondecreasing, absolutely continuous and
+$1$-Lipschitz. We have
+\begin{equation}\label{usablep}
+                 0\le P_e(t)-p(t)\lesssim\log T .
+\end{equation}
+Indeed each retained gap costs $O(1)$ in increase by
+Lemma~\ref{supply-ends} and the minimum spacing rule.
+The discarded internal gaps number $O(\log T)$ since each
+increases the starting depth by a factor greater than $1.01$.
+The initial and final pieces cost $O(\log T)$ in total,
+also if there are fewer than two retained depths.
+
+The next elementary fact explains the need for the integer
+two. Changing one assignment alters the difference of
+the bin counts by two. Figure~\ref{fig:move} shows the
+choice of direction used in the proof.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,
+    text=ink,line cap=round,line join=round]
+\node[anchor=west] at (2.00,169.00) {\bfseries Moving the signed count by two};
+\draw[hot] (200.00,170.00)--(220.00,170.00);
+\node[anchor=west] at (222.00,169.00) {Chosen path};
+\fill[ocean!17] (314.00,165.00) rectangle (332.00,174.00);
+\node[anchor=west] at (335.00,169.00) {Allowed values};
+\fill[ocean!14] (35,39)--(70,42)--(105,45)--(140,48)--(175,51)--(210,51)--(245,54)--(280,57)--(315,60)--(350,63)--(385,66)--(385,118)--(350,121)--(315,124)--(280,127)--(245,130)--(210,133)--(175,133)--(140,136)--(105,139)--(70,142)--(35,145)--cycle;
+\draw[ocean] plot coordinates {
+(35.000,39.000) (70.000,42.000) (105.000,45.000) (140.000,48.000) (175.000,51.000)
+(210.000,51.000) (245.000,54.000) (280.000,57.000) (315.000,60.000) (350.000,63.000)
+(385.000,66.000)};
+\draw[ocean] plot coordinates {
+(35.000,145.000) (70.000,142.000) (105.000,139.000) (140.000,136.000) (175.000,133.000)
+(210.000,133.000) (245.000,130.000) (280.000,127.000) (315.000,124.000) (350.000,121.000)
+(385.000,118.000)};
+\draw[guide] (35.00,27.00)--(35.00,150.00);
+\node[] at (35.00,19.00) {0};
+\draw[guide] (70.00,27.00)--(70.00,150.00);
+\node[] at (70.00,19.00) {1};
+\draw[guide] (105.00,27.00)--(105.00,150.00);
+\node[] at (105.00,19.00) {2};
+\draw[guide] (140.00,27.00)--(140.00,150.00);
+\node[] at (140.00,19.00) {3};
+\draw[guide] (175.00,27.00)--(175.00,150.00);
+\node[] at (175.00,19.00) {4};
+\draw[guide] (210.00,27.00)--(210.00,150.00);
+\node[] at (210.00,19.00) {5};
+\draw[guide] (245.00,27.00)--(245.00,150.00);
+\node[] at (245.00,19.00) {6};
+\draw[guide] (280.00,27.00)--(280.00,150.00);
+\node[] at (280.00,19.00) {7};
+\draw[guide] (315.00,27.00)--(315.00,150.00);
+\node[] at (315.00,19.00) {8};
+\draw[guide] (350.00,27.00)--(350.00,150.00);
+\node[] at (350.00,19.00) {9};
+\draw[guide] (385.00,27.00)--(385.00,150.00);
+\node[] at (385.00,19.00) {10};
+\draw[hot] (35.00,92.00)--(70.00,104.00);
+\draw[hot] (70.00,104.00)--(105.00,92.00);
+\draw[hot] (105.00,92.00)--(140.00,80.00);
+\draw[hot] (140.00,80.00)--(175.00,92.00);
+\draw[hot] (175.00,92.00)--(210.00,92.00);
+\draw[hot] (210.00,92.00)--(245.00,104.00);
+\draw[hot] (245.00,104.00)--(280.00,92.00);
+\draw[hot] (280.00,92.00)--(315.00,104.00);
+\draw[hot] (315.00,104.00)--(350.00,92.00);
+\draw[hot] (350.00,92.00)--(385.00,80.00);
+\fill[ember] (35.00,92.00) circle (2.40);
+\fill[ember] (70.00,104.00) circle (2.40);
+\fill[ember] (105.00,92.00) circle (2.40);
+\fill[ember] (140.00,80.00) circle (2.40);
+\fill[ember] (175.00,92.00) circle (2.40);
+\fill[ember] (210.00,92.00) circle (2.40);
+\fill[ember] (245.00,104.00) circle (2.40);
+\fill[ember] (280.00,92.00) circle (2.40);
+\fill[ember] (315.00,104.00) circle (2.40);
+\fill[ember] (350.00,92.00) circle (2.40);
+\fill[ember] (385.00,80.00) circle (2.40);
+\node[] at (209.00,4.00) {Depth, in equal steps};
+\node[rotate=90] at (16.00,92.00) {Correction};
+\end{tikzpicture}
+\caption{How a correction can stay inside a moving interval.
+The sloping pieces represent the two choices of direction.
+The horizontal piece illustrates an unused step.
+The interval is schematic. Both boundaries are fixed during the unused step.}
+\label{fig:move}
+\end{figure}
+
+\begin{lemma}\label{interval}
+Suppose at each depth $d_i\in[0,w]$ we impose an upper
+or lower condition, or both, on a real value $v_i$.
+Suppose
+\begin{align*}
+ v_i&\le W+p(d_i) &&\text{at upper indices},\\
+ v_j&\ge -W-p(d_j) &&\text{at lower indices},\\
+ v_i-v_j&\le 2W+p(d_i)+p(d_j)-2\min(d_i,d_j)
+                         &&\text{for every such pair}.
+\end{align*}
+On each used interval $[a,b]$ let a step $J_{a,b}$ be
+given with $b-a\le J_{a,b}\le3(b-a)$.
+Then there is a continuous function $C$, initially zero,
+flat outside the used intervals and linear with increment
+$\pm J_{a,b}$ on each such interval, for which
+\[
+ v_i-C(d_i)\le W\quad\text{at upper indices},\qquad
+ v_j-C(d_j)\ge-W\quad\text{at lower indices}.
+\]
+\end{lemma}
+\begin{proof}
+At depth $t$ use the interval
+\[
+ \left[
+ p(t)+\sup_{d_i\ge t}\big(v_i-W-p(d_i)\big),\
+ -p(t)+\inf_{d_j\ge t}\big(v_j+W+p(d_j)\big)
+ \right],
+\]
+taking the supremum over upper indices and the infimum
+over lower ones. Missing bounds are infinite in the
+appropriate direction. The interval contains zero at the
+start, has width at least $2t-2p(t)\ge t-O(1)$ by
+\eqref{ep-bound}, and each boundary can approach its
+interior at speed at most one. Removing indices only
+expands it. On a used interval start toward the farther
+boundary, choosing either direction if there is no bound.
+The step moves at speed at least one, and the farther
+boundary cannot be reached since the initial width is
+greater than $2(J_{a,b}+b-a)$. When $p$ is constant the
+interval can only expand. This keeps $C$ in the interval
+at every depth, which gives the conclusions at each $d_i$.
+\end{proof}
+
+\section{Changing an integer count locally}\label{sec:localchange}
+
+Here and below a signing of a list means one sign $\pm1$ per
+occurrence. Its load is the sum of its signs. Its field is the
+sum of the signed functions $f_x$ at those occurrences.
+In a square group reserve all the specified copies. In a
+cell group reserve the following sublists, one per cell.
+
+\begin{lemma}\label{trit}
+In a cell with midpoint $t$, we can reserve an even list
+admitting signings of loads $l=0,\pm2$ whose fields $J_l$
+satisfy
+\[
+      J_l(x)=l\log\max(a,D_x(t))+O(\log T).
+\]
+For any of the three choices, application to a smooth
+function on the disk of radius $3a$ about $t$ differs
+from evaluation at $t$ times the load by at most
+$C a\sup|\nabla f|$. This last assertion concerns the
+signed sum on the list with the same signs.
+\end{lemma}
+\begin{proof}
+We use the signed unit construction of
+\cite[Section~2]{Q} as applied to pairs in
+\cite[Section~4]{Spread}. We explain the change of kernel,
+including the locality property of the selection used here.
+Rescale the length $a$ to one. Every occurrence in the cell
+has clearance $\gtrsim 1/B$ by \eqref{packing} and at
+most $T^{-60}$. Group clearances in dyadic ranges $[u,2u)$,
+then by real parts in intervals of length $T^8u$. Discard
+singleton boxes, losing
+$O(\sum_u(1+T^{-8}/u))=o(B)$ roots. Take a pair from each
+surviving box. About the real part of its first member take
+an interval of radius $D_i=T^{16}u$.
+Keep disjoint intervals greedily in decreasing radius.
+A kept interval accounts for $O(BD_i)$ original roots,
+by counting at a test witnessing its first member's clearance.
+Hence the sum of the kept radii is bounded below.
+The two members differ by $O(T^{-8}D_i)$.
+
+Apply the signed unit selection on the first members starting
+at the choice of center in \cite[Section~2]{Q}.
+For the logarithms of distances to $s=x-\ii h(x)$ it
+gives a sublist with signed total one and log potential
+$\log\max(1,|s|)+O(\log T)$, in coordinates centered at
+the midpoint. The real-coordinate intervals of radii $D_i$
+are the geometric intervals in that proof. They dominate
+the heights and occupy $O(T)$ dyadic ranges since
+$\log B=O(T)$. The actual clearance from $s$ is at least
+$D_i T^{-16}$. In the cited argument it is needed at the
+stopping point and the possible exceptional block, where
+the respective lower bounds in units of stopping radius
+and block length become $T^{-28}$ and $T^{-19}$ up to
+constants, exactly as in \cite[Section~4]{Spread}.
+A fixed dilation fits the unit disk of the cited selection.
+
+The selected unit consists of a singleton and opposite
+pairs in blocks. The horizontal spans of these pairs have
+bounded overlap and each pair's diameter is bounded by a
+constant times its horizontal span. Indeed the blocks are
+in disjoint shells, their dilates within a shell are disjoint,
+and a bounded number of pairs join the opposite outer quarters
+of each block. The heights are bounded by the block lengths.
+Consequently their total length is bounded. For the new
+kernel put $h=h(x)$ and, for $z$ in the upper half-plane,
+\[
+          A(z)= F_{x,h}(z)-\log|x-\ii h-z|.
+\]
+We have $|A|\lesssim1$ and
+$|\nabla A(z)|\lesssim h/(h+|x-\Re z|)^2$.
+This follows from \eqref{smooth} near $x$ and the
+ordinary log derivative away from $x$.
+Enlarge each block by a factor of five.
+Only a bounded number of these enlarged blocks contain
+$x$, since the blocks in a shell have disjoint tenfold
+dilates and block lengths are $O(T^{-9})$ times the shell
+radius. The latter fact also limits the relevant shells
+to a bounded number, using the fixed ratio of successive
+shell radii. On these blocks use the bounded values of $A$.
+On the others the gradient bound times the span sums to
+$O(1)$ by the integral of $h/(h+|x-u|)^2$ along the line.
+This proves the same signed unit estimate for $F_{x,h}$.
+
+Restore the pair at every selected first member. To get
+$+2$ give both its unit sign, for $-2$ reverse both, and
+for zero split each pair. At most one geometric interval
+contains $x$ in its interior. The replacement there costs
+$O(\log T)$ from the clearance and pair diameter.
+On the other intervals it costs at most
+$C T^{-8}D_i/(|x-\Re z_i|+h)$ for the first member $z_i$.
+The sum is $O(T^{-7})$ by disjointness and the $O(T)$
+relevant dyadic rings. The total replacement length is
+$O(T^{-8})$. The estimates on smooth functions follow
+by adding the opposite-pair lengths and the distance of the
+singleton from the midpoint. Restore the scale to finish.
+\end{proof}
+
+\subsection{Sites and their integer loads}
+
+The group in a disk or shell of scale $R$ will be represented
+by $J$ sites, with $J=1$ in the square case and $J=J_0$
+in the cell case. Use the mean of the square group for its
+single site, as before. For a cell use an auxiliary site
+$p_l$ within $a/10$ of $t_l+2\ii a$, allowing freedom to
+avoid the remaining roots. The clearance of this site is
+comparable with $a$ by its imaginary part and a nearby
+test. The sites of a cell group all lie within $C R T^{-10}$
+of one another. Choose their horizontal ordering.
+
+Given an even target total $q$, let $b_l$ be desired real
+loads summing to $q$ with $|b_l|\le T^2/J$. We compare the
+integer realization with $\sum_l b_l f_x(p_l)$.
+For an end group the enclosing disk of radius
+$10RT^{-10}$ lies in $R/5\le|z-e|\le 5R$ by the
+shell $R/2<|z-e|\le R$ in Lemma~\ref{supply-ends}.
+Thus $D_x(z)\ge R/10$ if $D_x(e)<R/10$, and
+$D_x(z)\ge D_x(e)/2$ if $D_x(e)>10R$.
+The following two properties will be used.
+\begin{enumerate}
+\item The error is $O(\log T)$ on all tests.
+\item At distances $D=D_x(c)$ larger than a sufficiently
+large constant times $R$ from a group center $c$ it equals
+\[
+ v\,\partial_t f_x(c)+O(R^2/D^2),\qquad |v|\lesssim R
+                                                        \tag{*}
+\]
+for a primary group, with either weak sign of $v$ available.
+Here $c$ is real and $\partial_t$ denotes horizontal
+differentiation. For an end group at scale $R$ the absolute
+error is $O(T^{-5})$ when $D_x(e)<R/10$, and
+$O(T^{-5} R/D_x(e))$ for $D_x(e)>10R$.
+\end{enumerate}
+
+For a square any assignment of the prescribed total works.
+The diameter and the clearance give a total change
+$O(T^4 T^{-260}T^{200})$ locally. The sum of signed first
+moments about the mean, projected horizontally, has either
+weak sign available since its average over assignments is zero.
+Far from a primary group the Taylor remainder after subtracting
+the linear part has gradient $O(R/D^2)$ on the group and its
+site. Use the vertical derivative zero at $c$, and apply the
+gradient estimate to the displacements from the mean. The end
+estimates follow directly from the first derivative bound.
+
+For cells choose $l_j\in2\mathbb Z$ by prescribing the
+prefix sums $e_i=\sum_{j\le i}(l_j-b_j)$.
+Set $e_0=e_J=0$. Each internal value can be chosen
+independently in its coset of $2\mathbb Z$. Put them all
+in $[1,3)$, or all in $(-3,-1]$. Each load $l_j$ is even
+of modulus less than four and thus has a signing from
+Lemma~\ref{trit}. For summation by parts take as common values
+\[
+     F_{x,\max(h(x),a)}(t_j).
+\]
+They are monotone on either side of $x$ by radial
+averaging. Their range on this group is
+$O(1+\log(R/a))$ by \eqref{smooth}. Thus the cost of
+the prefix errors on these common values is $O(\log T)$.
+If $D_x(t_j)\ge10a$ changing $h(x)$
+to $\max(h(x),a)$ has no effect when $h(x)<a$.
+Changes to actual signings and sites now cost
+$O(a/D_x(t_j))$ each by Lemma~\ref{trit} and the gradient
+estimate. They sum to $O(\log T)$ by spacing.
+There is at most one exceptional midpoint, where
+Lemma~\ref{trit} and \eqref{smooth} give the same bound.
+This proves the first property.
+
+For any smooth function on a disk of radius $10 R T^{-10}$
+containing the group,
+the difference of the actual and desired sums is bounded by
+$C R T^{-10}$ times its maximum gradient there. Indeed the
+prefix errors cost at most three times the horizontal span
+times that gradient. Moving from midpoints to signings and
+sites costs $O(Ja)$ times the gradient, including the disks
+used in Lemma~\ref{trit}. This gives the end estimates.
+For primary groups apply the bound to the Taylor remainder.
+The horizontal moment equals
+\[
+            -\sum_{j<J} e_j(t_{j+1}-t_j)+O(Ja).
+\]
+The two choices give opposite signs since the spacing
+constant $C_1$ was taken large enough compared with the
+absolute constant in the error. This proves (*).
+
+\section{A signing before rounding}\label{sec:energy}
+
+This section uses only the low roots in the energy
+minimization, pair removal, attachments and base selection.
+All tests, clearances and profiles continue to use the full
+polynomial. The high roots will enter through a separate
+integral in Section~\ref{sec:pairs}.
+We assign a real variable to each site. The total for
+each additional group at an end must be an integer.
+The primary groups can exchange real amounts freely.
+
+\subsection{Separation and radii}
+
+Put $\ell_0(z)=\min_j(|z-c_j|+R_j)$ over the primary
+centers. Use
+\[
+  r_e(z)=\max(|z-e|,r_{*,e}),\qquad
+  q(z)=\min(d(z),\ell_0(z),r_{-1}(z),r_{1}(z)),
+\]
+where $r_{*,e}$ is $r_*$ at end $e$. All five functions
+are $1$-Lipschitz. Group each low root by a nearest
+primary center to its projection $y$ on $I$. Then
+\begin{equation}\label{qbound}
+ |z-c_j|\lesssim R_j\asymp\ell(y),\qquad
+ q(z)\gtrsim R_j\exp(-2T).
+\end{equation}
+In fact the complex displacement from $\cos\phi$ is
+$O(G\sin\phi+G^2)$ by the cosine formula. Changing the
+angle by $O(G)$ to a primary midpoint costs the same
+order. These estimates and the cosine spacing imply the
+first bound and $\ell_0(z)\asymp R_j$. For instance, at
+any two real points distance $v$ apart the values of
+$\ell$ differ by at most $G\sqrt v$. If $v\lesssim\ell$
+at one of them, the two values are comparable, using
+$\ell\ge G^2$.
+
+When $1-|y|\gg G^2$ with a sufficiently large constant, the
+height lower bound from \eqref{coarse} at nearby probes
+gives the stronger estimate
+$q(z)\gtrsim R_j\exp(-T)$. Indeed such probes at distance
+below a small multiple of $1-|y|$ have ordinary height
+at least $c\sqrt{1-|y|}/n$, or have already been capped
+at a larger height in our test. For $1-|y|=O(G^2)$ we
+have $R_j\asymp G^2$ and $q(z)\gtrsim n^{-2}$, giving
+\eqref{qbound}.
+
+At an end put $t_e(z)=\log^+(G^2/r_e(z))\le w$.
+For any low root with $|z-e|\le C G^2$, $C$ fixed,
+\begin{equation}\label{qend}
+             \log(G^2/q(z))\le T+P_e(t_e(z))+O(1).
+\end{equation}
+For clarity, if $r_*\ge G^2$, an ordinary probe is at
+least $G^2$ from $e$. A modified test can be closer due
+to its cap, but this cap is at least $G^2/1000$.
+For $r=r_e(z)\ge G^2$ and $|z-e|\le C G^2$ a value
+$d(z)\ll G^2$ would thus require an ordinary probe at
+distance comparable with $G^2$ from $e$, giving
+$d(z)\gtrsim G/n$. For $r<G^2$ use
+$1/A(r)\lesssim r$ by \eqref{coarse}. If $d(z)\ll r$,
+the same ordinary probe argument gives $1/d(z)\lesssim A(r)$,
+since a probe this close is at distance comparable with $r$
+from $e$. Other terms of the minimum respect this bound.
+This proves \eqref{qend}.
+
+Remove the reserved lists, then remove pairs greedily
+at separation less than $T^{-12}$ times the larger $q$.
+The pairs will have opposite signs. Their total error is
+handled in Section~\ref{sec:pairs}.
+Of the remaining roots attach to each square group a root
+within $q T^{-12}/10$ of its mean, if present, using $q$
+of the mean. There is at most one by separation and the
+Lipschitz property. A root cannot qualify for two groups.
+Use the mean of the enlarged group as the new site.
+This also allows odd loads on such a group.
+The movement is at most $O(q T^{-16})$. The estimates of
+Section~\ref{sec:localchange} still hold, since the extra
+occurrence is within $O(q T^{-12})$ and $q\le d$,
+with $q\lesssim R$ at the sites. The sum of displacements
+about the new mean is at most twice the old sum plus
+twice the attachment distance. Averaging the signed moment
+over assignments still gives zero.
+
+The leftover low roots are the base points. Place each cell site
+within the allowed disk, avoiding a distance $T^{-30}$
+times the larger $q$ from any base point. This is possible.
+At its initial position $t+2\ii a$, $q\asymp a$, by the
+nearby thin occurrence and separation from the relevant
+end and primary centers on this scale. The same holds in
+the displacement disk. At most $O(T^{24})$ base points
+can exclude a position, by local packing at spacing
+$\gtrsim aT^{-12}$, and each excludes area $O(a^2T^{-60})$.
+The separation within a cell group and between groups
+is sufficient without a further change. Thus all remaining
+points and sites have pairwise distances at least
+$c T^{-30}$ times the larger $q$. At each point $z$ use
+normalized arclength $\beta_z$ on the circle of radius
+\[
+                         s_z=T^{-100}q(z).
+\]
+Their concentric $T^{20}$-fold enlarged disks are disjoint.
+At a group of scale $R$, the radii are between
+$c R T^{-300}$ and $C R$. These statements at an end
+use the restriction $R\gg r_*$ on retained shells.
+
+\subsection{The energy and an exchange}
+
+Write $L\mu(v)=\int\log|v-z|\,d\mu(z)$.
+An index $i$ is either a base point or a group. Give the
+group's $J_i$ sites real loads $\alpha_{il}$ and a base
+point a single sign $\sigma_i=\alpha_{i1}$. A group's
+measure $\mu_i$ is the unweighted average of its circle
+probabilities. At a base use its one circle. Let $\nu$ be
+the sum of the individual circle measures multiplied by
+their loads and write $S=L\nu$.
+Minimize
+\begin{equation}\label{en}
+        -\int S\,d\nu+\sum_{i\ {\rm group}}J_i
+                                \sum_{l=1}^{J_i}\alpha_{il}^2 .
+\end{equation}
+Require zero total. At each additional group at an end
+require an integer total of the parity of its reserved
+population, including the possible attachment. There is no
+separate constraint on a primary group. Feasibility follows
+from the primary groups. The log energy is nonnegative on
+measures of total zero by the Dirichlet integral, first
+for smooth measures and then by convolution, using
+continuity of these circle potentials. Coercivity of
+the penalty and closedness now give a minimum.
+
+At a base take $V_i=\int S\,d\beta_z$ and at a group use
+\[
+       V_i=\int S\,d\beta_{il}-J_i\alpha_{il},
+\]
+where $\beta_{il}$ denotes the circle at site $l$.
+These adjusted values agree within each group and across
+the primary groups, by stationarity for real transfers.
+Let $a_0$ be the common primary value. An upper index is
+a negative base or a group. A lower index is a positive
+base or a group.
+For upper $i$, lower $j$, add $2(\mu_i-\mu_j)$ to the
+measure. This flips participating base signs and respects
+all end parities. For distinct indices, expanding
+\eqref{en} gives
+\begin{equation}\label{exchange}
+          V_i-V_j\le
+  -\int L(\mu_i-\mu_j)\,d(\mu_i-\mu_j)+2 .
+\end{equation}
+Each participating group adds exactly four to the quadratic
+part of the change, while the linear part is $-4(V_i-V_j)$.
+
+Set $b_i=q(z_i)$ at a base point and $b_i=R$ at a
+group of scale $R$. Use $z_i=c_j$ for a primary group
+and any one of its sites for an end group.
+A circle potential is $\log\max(s_z,|v-z|)$, so the
+self-energy at index $i$ is at most
+$\log(1/b_i)+O(\log T)$. The cross term is bounded by
+the logarithm of the maximum separation. Thus
+\begin{equation}\label{exchangeb}
+ V_i-V_j\le
+ \log\frac{(|z_i-z_j|+b_i+b_j)^2}{b_i b_j}+O(\log T).
+\end{equation}
+For the same index use the trivial comparison.
+
+\subsection{Two estimates in each direction}
+
+Give primary groups depth zero. Give an end group its
+retained depth. A base within $G^2$ of $e$ uses $t_e(z)$.
+Assign other bases to the nearer end with depth zero.
+At every upper index, with $v_i=V_i-a_0$, we have
+\begin{equation}\label{single}
+             v_i\le W+p(d_i),\qquad W=T+C_2\log T ,
+\end{equation}
+where $d_i$ is its depth and $p$ is the profile from
+\eqref{usablep} at that end. At lower indices
+$v_i\ge-W-p(d_i)$. Here $C_2$ is an absolute constant
+chosen sufficiently large. For bases compare to the
+nearest primary group by \eqref{exchangeb}. Use
+\eqref{qbound} with the stronger estimate away from the
+immediate ends, and \eqref{qend} at the ends. For an
+end group compare to the first primary group on that side,
+at cost $d_i+O(\log T)$. Apply \eqref{ep-bound} and
+\eqref{usablep}.
+
+On the same side upper $i$ and lower $j$ obey
+\begin{equation}\label{pair}
+       v_i-v_j\le 2W+p(d_i)+p(d_j)-2\min(d_i,d_j).
+\end{equation}
+If one depth is zero this follows from \eqref{single}.
+Otherwise the centers and both sizes in \eqref{exchangeb}
+are within $C G^2\exp(-\min(d_i,d_j))$ of the end
+or bounded by that length. Also
+$\log(G^2/b_i)\le W+p(d_i)$ with room for the error,
+and similarly for $j$. This proves \eqref{pair},
+including at equal indices since $W+p(d_i)\ge d_i$.
+
+\subsection{Using the comparisons after a change of loads}
+
+We give a bound that also applies after changing loads,
+when adjusted means of different sites need no longer agree.
+If each negative charge has circle mean at most $a_0+B$
+and each positive charge has circle mean at least $a_0-B$,
+then
+\begin{equation}\label{max}
+              \sup_{\C}|S-a_0|\le (1+O(T^{-20}))B .
+\end{equation}
+Here assume first that some charge is nonzero. The function
+is harmonic at infinity. Its maximum can be taken on a
+negative circle by subharmonicity elsewhere, and its minimum
+on a positive circle. On each circle the oscillation is at
+most $O(T^{-20})$ times the supremum in \eqref{max}.
+Indeed on the $T^{20}$-fold disk remove the potential of
+that charge, adding a constant to match the old boundary
+values. The resulting function is harmonic there and
+unchanged up to a constant on the inner circle. Apply the
+interior gradient bound to it. Absorb the error.
+If all charges vanish, $a_0=0$ at the initial minimum.
+After the changes below a zero field still has zero range,
+which is all that is needed then.
+
+At the initial minimum \eqref{single} gives $B=O(T)$,
+since whenever a group load is negative its true mean
+is below the adjusted mean, with the reverse for a positive
+load. It follows by subtraction of the adjusted means that
+\[
+                    |\alpha_{il}|\lesssim T/J_i .
+\]
+This remains true after a bounded number of changes by
+$2/J_i$ per site.
+
+\subsection{Removing the endpoint excess}
+
+For a retained group at depth $a$ on side $e$ put
+$U_a=L\mu_a$. For a used interval $[a,b]$ put
+\[
+       J_{a,b}=2(U_a(e)-U_b(e))=2(b-a)+O(1).
+\]
+The error is absolute since the sites are in or very close to
+the specified shell. Choose $B_0$ large enough that
+$b-a\le J_{a,b}\le 3(b-a)$. Apply Lemma~\ref{interval}
+using \eqref{single} and \eqref{pair}, independently for each
+end. If the chosen increment is $\epsilon J_{a,b}$ with
+$\epsilon=\pm1$, add $-2\epsilon(\mu_a-\mu_b)$.
+The new totals have the same parities and a site participates
+at most twice.
+
+At any index of depth $d$ on this side the change in each
+adjusted mean is
+\begin{equation}\label{endmove}
+                           -C(d)+O(\log T) .
+\end{equation}
+Here are the details needed for uniformity. At a circle
+of center $z$ use $r=G^2\exp(-a)$ for the scale of the
+moving group. For $|z-e|<r/10$, replacing its mean
+potential by $U_a(e)$ costs $O((|z-e|+s_z)/r)$.
+For $|z-e|>10r$, replacing it by the mean potential of
+a point at the end costs $O(r/|z-e|)$, since the circle
+radius is negligible compared with this separation.
+For a base this follows from $q\le r_e$ and $r_*\ll r$.
+For a primary site use its separation from the end, and for
+another end site use its own shell radius. In the transition
+range the difference from $\log r$ is $O(\log T)$ by the
+group circle radii. The first two errors sum geometrically,
+the last occurs only a bounded number of times.
+Each completed interval therefore gives its full increment
+with the chosen sign reversed. Each unstarted interval
+contributes zero up to these errors. After these replacements, on the single
+intermediate interval the expression is linear in
+$\log(G^2/|z-e|)$ up to $O(1)$, because the two endpoint
+offsets from $\log r$ are bounded. Clipping the depth
+at $0,w$ or replacing a group site's depth by that of its
+group changes this conclusion by $O(1)$. A circle at
+the end uses the completed-interval rule. Changes on the
+opposite side cost $O(1)$ in total. The penalty term
+in a participating site's adjusted mean changes by at
+most four. This proves \eqref{endmove}.
+
+By \eqref{max} the new field has range at most
+$2T+O(\log T)$. The same bound holds for its radial
+averages, and we can replace each circle by its center
+in those averages at total cost $O(1)$.
+Indeed if $|z-x|>h(x)+s_z$ the circle gives the exact
+value by harmonicity. Otherwise $q(z)\le d(z)\lesssim h(x)$
+and $s_z\ll h(x)$. By \eqref{smooth} the mean replacement
+costs $O(s_z^2/h(x)^2)$ per unit charge. The $T^{20}$-fold
+disks are disjoint and those under consideration lie in
+a disk of radius $O(h(x))$. Thus the sum of these bounds
+is $O(T^{-40})$ before multiplying by the largest absolute
+charge, which is $O(T)$. We have proved that the range
+of the new signed sum of $f_x$ at the centers is at most
+$2T+O(\log T)$.
+
+\section{Putting the signs together}\label{sec:pairs}
+
+We have yet to account for the high roots, the close pairs
+and the integrality of the primary groups. The number of
+primary groups can be arbitrarily large compared with $nG$.
+We give details of the sums to keep their bounds independent
+of that number.
+
+\subsection{Summation over the angular mesh}
+
+At a real test $x$, a bounded number of centers satisfy
+$|c_j-x|\le C_3\ell(x)$ for any fixed $C_3$. Their
+$R_j$ are comparable with $\ell(x)$. For a dyadic ring
+$D\le|x-c_j|\le2D$, $D\ge C_3\ell(x)$, we have
+\begin{equation}\label{ring}
+     \max R_j\lesssim \ell(x)+G\sqrt D,\qquad
+     \sum R_j\lesssim D,\qquad
+     \sum_{D\ge C_3\ell(x)}
+          \frac{\ell(x)+G\sqrt D}{D}\lesssim1 .
+\end{equation}
+The first two bounds follow from the square-root variation
+of $\ell$ and the spacing. The last sum is over dyadic
+rings and uses $\ell(x)\ge G^2$.
+Take $C_3$ sufficiently large to make the near region
+contain any fixed enlargement of the group's disk that
+is needed in a Taylor estimate.
+
+Suppose each group gives an error $O(\log T)$ locally
+and has exterior error
+\[
+                \frac{v_j}{c_j-x}+O(R_j^2/D^2),
+              \qquad |v_j|\lesssim R_j ,
+\]
+with either weak sign of $v_j$ available independently.
+Order the centers from the two ends to the middle and
+choose the sign opposing the running sum on each half.
+As $R_j$ increases on each half, the sum of $v_j$ on any
+consecutive string is bounded in absolute value by a constant
+times its largest $R_j$. Summation by parts on each side
+of a ring now costs $O(\max R_j/D)$. The quadratic
+errors have the same bound by \eqref{ring}. Thus the total
+is $O(\log T)$. Outside the near region $\partial_t f_x(c_j)
+=1/(c_j-x)$, so this applies to the realizations in
+Section~\ref{sec:localchange}.
+
+\subsection{Close pairs}
+
+Pair removal used $\epsilon=T^{-12}$. Assign each pair to
+the primary group of its first member. In a group of scale
+$R$, sort by ranges $u\le\max(q(a),q(b))<2u$ for pairs
+$(a,b)$, with $u$ dyadic. By \eqref{qbound} there are
+$O(T)$ ranges, $u\lesssim R$, and for every test
+\[
+       |a-b|\le 2\epsilon u,\qquad D_x(a)\ge u/2 .
+\]
+In each range one can give the pairs opposite signs
+with total field $O(\epsilon)$. The exterior bound for
+the group after summing the ranges has the form just
+treated, with the sign choice supplied by reversal.
+We prove these assertions for the smooth radial kernels.
+
+\paragraph{Moving coefficients to signs.}
+We use the following elementary elimination. For a fixed
+list of $m$ real linear constraints on coefficients in
+$[-1,1]$, start at zero and move along null vectors on
+the unfixed coefficients until at most $m$ remain interior.
+Never change an endpoint again. On a tree of boxes work
+from the leaves up, preserving the sums of prescribed
+polynomials in each box. If the tests for a parent are
+in the span of the child tests, their totals before and after
+the parent step are zero. At the root choose signs for the
+remaining coefficients. In any box the final sum against
+a preserved test is bounded by twice the number of
+constraints times its supremum there, since only that many
+coefficients can change after its step. The same estimate
+holds at a leaf of bounded population without elimination.
+
+\paragraph{Two scales of boxes.}
+In the plane use a square of side $C R$ containing the
+first members and subdivide into quarters down to side
+between $u/256$ and $u/128$. Enlarge the initial square
+by a fixed factor if needed. In this part of the tree
+preserve differences $H(a)-H(b)$ for all real polynomials
+of degree at most two. Within each bottom square use the
+four real coordinates
+\[
+                         (a,(b-a)/\epsilon)
+\]
+and subdivide cubes from side comparable with $u$ down to
+the first level separating the distinct pairs. Preserve all
+polynomials of degree at most five in these coordinates.
+Identical pairs can first be canceled in twos.
+One may start the four-dimensional subdivision in a box
+with sides of different lengths comparable with $u$,
+keeping the first two coordinates in the given square.
+These finer tests contain the coarser ones.
+
+Here are the error bounds. In a planar square of side $s$
+and center $y$, use the quadratic Taylor polynomial of $f_x$
+if $D_x(y)\ge 20s$, and zero otherwise. At a nonzero
+square all children also qualify. On a child of side $s$
+whose test is nonzero, the change from the parent test
+has gradient $O(s^2/D_x(y)^3)$ on the pairs in the child,
+now using its center $y$. This includes a zero parent,
+since then $D_x(y)\lesssim s$.
+By elimination the charge against the difference of tests
+costs $O(\epsilon u s^2/D_x(y)^3)$ there. Grouping by
+dyadic distances $v\gtrsim s$ to the test gives at most
+$O((v/s)^2)$ squares per ring. The sum at this level is
+$O(\epsilon u/s)$, summable up to $O(\epsilon)$.
+A nonzero initial test costs $O(\epsilon u/R)$.
+All occupied bottom squares have nonzero tests.
+
+Fix one bottom square and let $v=D_x(y)\gtrsim u$.
+On it the derivatives of orders $j\le6$ of
+\[
+                 (z,w)\longmapsto f_x(z)-f_x(z+\epsilon w)
+\]
+are $O_j(\epsilon v^{-j})$ for $|w|\lesssim u$.
+For derivatives in $z$ alone use a first difference and
+\eqref{smooth}. For the other derivatives use the factor
+$\epsilon$ from the chain rule.
+The first Taylor test in four dimensions of degree five
+differs from the planar difference test by
+$O(\epsilon(u/v)^3)$ on the box, by the gradient remainder
+for the planar quadratic and the sixth-order remainder in
+four dimensions. At side $s\lesssim u$ the further changes
+cost $O(\epsilon(s/v)^6)$ per box. There are $O((u/s)^4)$
+boxes. Include the last Taylor remainders on the separated
+pairs with the same bound. The resulting
+$O(\epsilon(u/v)^3)$ per bottom square sums to
+$O(\epsilon)$ by planar rings. This proves the local estimate.
+
+At exterior distance $D\gg R$ subtract the affine Taylor
+part at the primary center first. Its signed first
+moment is $O(\epsilon u)$ by the root constraints.
+The remaining initial test costs $O(\epsilon u R/D^2)$.
+At each planar level the changes over all its squares cost
+$O(\epsilon u R^2/D^3)$, as do the total finer errors,
+by the same counts. There are $O(T)$ planar levels.
+Sum over ranges using $\sum u\lesssim R$.
+Since the vertical derivative vanishes at the primary center
+and $\epsilon T\le 1$, the required exterior error follows.
+This proves a uniform $O(1)$ bound after the sign choices
+over all the primary groups.
+
+\subsection{Replacing high roots by a real density}
+
+We give the argument of \cite[Section~9]{Stability} for
+this step to specify the approximation error.
+For a high root write $\zeta=\exp(-|b|+\ii\phi)$, so
+$|\zeta|\le\exp(-G)$. One can give the high list signs
+of total zero or $-1$ according to parity, with signed sum
+of its Poisson densities bounded by $C/G$ on the circle.
+Here the density of a point is
+\[
+         P_\zeta(t)=\frac{1-|\zeta|^2}{2\pi|\ee^{\ii t}-\zeta|^2}.
+\]
+Indeed use the planar elimination above with individual
+point tests through degree two, including constants, down
+to singletons after canceling identical pairs. At the
+root choose the remaining signs for the prescribed total,
+possible since the remaining coefficients sum to the
+negative of the fixed sign sum. If $r>0$ remain, the
+fixed sum has modulus strictly less than $r$, so the
+target is within reach and has the correct parity.
+If none remain the total is already zero.
+
+For completeness, for each $t$ use Taylor tests of degree
+two on squares where the center is at distance at least
+twenty side lengths from $\ee^{\ii t}$, zero elsewhere.
+At a qualifying child at distance $v$ and side $s$ the
+change costs $O(s^3/v^4)$ by the derivatives of the Poisson
+kernel, also for a zero parent. All occupied qualifying
+squares have $v\gtrsim G$. The sum is
+$O(\sum_{v\gtrsim G}\sum_{s\lesssim v}s/v^2)=O(1/G)$
+over dyadic scales, since there are $O((v/s)^2)$ squares.
+Continue leaves down to side $\ll G$ as needed and include
+the final remainders. This estimate holds simultaneously
+for all $t$.
+
+The Poisson formula for the two factors of the cosine
+difference now represents the signed log on the high list,
+up to a constant independent of $x$, as
+\[
+                \int_0^\pi \log|x-\cos t|\,p(t)\,dt ,
+              \qquad \|p\|_\infty\lesssim 1/G.
+\]
+Specifically each point gives $P_\zeta(t)+P_\zeta(-t)$
+on $[0,\pi]$. The formula follows by integrating the logs
+of $|1-\ee^{\ii(t\pm\theta)}|$ at $x=\cos\theta$,
+or by taking radial limits of their power series.
+Adding a constant to $p$ changes the answer only by a
+constant since $\int_0^\pi\log|x-\cos t|\,dt=-\pi\log2$.
+Choose this addition so $\int p=-\lambda$, where
+$\lambda\in\{0,1\}$ is the parity of the low count.
+We write $p(t)$ here only for the angular density,
+separate from the earlier endpoint profiles.
+
+\subsection{Interpolation and the last rounding}
+
+For each primary group use
+\[
+ y_j=\frac1{J_j}\sum_l \Re p_{jl},\qquad
+ H_j(x)=\frac1{J_j}\sum_l f_x(p_{jl}).
+\]
+These mean real positions have the same spacing estimates
+as the original centers. Interpolate linearly in the real
+coordinate at the $y_j$ in order, extending the first and
+last pieces to the two endpoints. If $B_j$ are the resulting
+basis functions put
+\[
+          u_j=\int_0^\pi B_j(\cos t)\,p(t)\,dt.
+\]
+The functions are bounded, with supports of angular length
+$O(G)$, so $|u_j|\lesssim1$ and $\sum u_j=-\lambda$.
+Uniformly on $I$,
+\begin{equation}\label{interp}
+       \int_0^\pi \log|x-\cos t|\,p(t)\,dt
+                    =\sum_j u_j H_j(x)+O(\log T).
+\end{equation}
+For terms near $x$, the site clearances are at least
+$c R_j T^{-200}$ and $R_j\asymp\ell(x)$, so
+$H_j(x)=\log\ell(x)+O(\log T)$. The angular length where
+$|\cos t-x|\le v\ell(x)$ is $O(G\sqrt v)$ for $0<v\le1$
+by the cosine difference formula, separating
+$1-|x|\le4G^2$ and its complement. This gives the local
+integral estimate by integrating in $dv/v$. Use reproduction
+of constants to subtract $\log\ell(x)$ before estimating.
+Farther away, the interpolant reproduces linear terms in the
+real coordinate. The vertical derivative at a real point
+vanishes, so the error on a piece at distance $D$ is
+$O(\max R_j^2/D^2)$ using its participating centers. The
+integral of $|p|$ on each piece is bounded. Summing as in
+\eqref{ring} proves \eqref{interp}.
+
+Write $m_j$ for the primary group totals after the changes
+in Section~\ref{sec:energy}. Round $m_j-u_j$ to integers
+of the required group parities, preserving the sum.
+Indeed let $A$ be the sum of the base and end loads,
+integers of their respective parities. Since the
+auxiliary total is zero,
+$\sum_j(m_j-u_j)=\lambda-A$.
+This has the required parity, as close pairs account
+for an even population.
+
+We detail how to make the errors $\delta_j$ of this
+rounding satisfy
+\begin{equation}\label{last}
+              |\delta_j|\le4,\qquad
+                 \left|\sum_j\delta_j H_j(x)\right|
+                                           \lesssim\log T .
+\end{equation}
+Order the $y_j$ increasingly. For a gap of length
+$L_j=y_{j+1}-y_j$ choose the prefix error
+$e_j=\sum_{i\le j}\delta_i$ in the required coset modulo
+two, with either sign and modulus at most two.
+The final and initial errors are zero. Separately for
+each length class $L\le L_j<2L$ keep the running sum
+of $e_j L_j$ in $[-4L,4L]$ by opposing its current sign.
+This is the horizontal rule of \cite[Section~3]{Energy}.
+
+Replace $H_j$ in this error by
+$\log\max(\ell(x),|x-y_j|)$. The boundedly many near terms
+cost $O(\log T)$ in total. On a distant ring the first
+horizontal moments agree and the vertical derivative at the
+real point is zero, so the replacement costs
+$O(\sum R_j^2/D^2)$, summable by \eqref{ring}.
+By summation by parts the new sum is, up to sign, the
+integral of the step function equal to $e_j$ on each gap
+against the derivative of the clipped log. On the near
+interval this costs $O(1)$. On a ring of radius $D$ the
+primitive of this step function has oscillation at most
+$C(\ell(x)+G\sqrt D)$ by summing the geometric length
+classes, including partial gaps. Another integration by
+parts costs $O((\ell(x)+G\sqrt D)/D)$. This proves
+\eqref{last}.
+
+Divide $-u_j+\delta_j$ equally over the sites of group $j$,
+adding to their loads. By \eqref{interp} and \eqref{last}
+the high roots restore the subtracted field up to
+$O(\log T)$ and an additive constant. All primary and end
+groups now have compatible totals and individual loads
+of modulus at most $T^2/J_i$. Implement the groups by
+Section~\ref{sec:localchange}. The sum of primary realization
+errors is $O(\log T)$ by the choice of horizontal moments.
+At each end the same bound holds since only a bounded
+number of groups are at transition distance and there
+are $O(T)$ other groups. Restore the close pairs.
+The difference of the two bin counts is zero or $\pm1$,
+and the signed field $S_*(x)$ of the actual assignment
+has range at most $2T+O(\log T)$.
+
+Finally let $P_+,P_-$ be the monic bin products. Since
+$f_x(z)\ge\log|x-z|$ and $\sum f_x(z_i)\le\log M+1$,
+\[
+       2\log|P_\pm(x)|\le\log M+1\pm S_*(x).
+\]
+Take the two suprema separately. This gives
+\[
+        \log\frac{\|P_+\|_I\|P_-\|_I}{M}
+                        \le 1+\tfrac12\operatorname{osc} S_*
+                        \le \log(nG)+O(\log T).
+\]
+The definition of $G$ proves the claimed bound.
+
+\section{A fixed number of threads}\label{sec:many}
+
+After the first split, the remaining roots must still
+cover the angular interval. Dividing repeatedly into halves
+would also place a restriction on the number of threads.
+Instead we take a prescribed fraction at each step.
+
+\begin{prop}\label{prop:fraction}
+Fix integers $1\le a<r$ and put $\alpha=a/r$.
+Under the large-$Q$, small-$G$ assumptions of
+Section~\ref{sec:gauge}, prescribe an integer
+$0\le m\le n$ with $|m-\alpha n|\le1$.
+There is a partition into lists of sizes $m,n-m$ for which
+\[
+       \log\frac{\|P_1\|_I\|P_2\|_I}{M}\le T+O_r(\log T).
+\]
+Each list has a sublist of heights at most $G$ and largest
+angular gap at most $C G$, with $C$ absolute.
+The lower cutoff for $Q$ may depend on $r$.
+\end{prop}
+
+\begin{proof}
+We describe all changes to the preceding proof.
+Give each root the centered coefficient
+$\mathbf1_{\{i\ {\rm in\ first\ list}\}}-\alpha$.
+A collection of $h$ roots has load in $\mathbb Z-\alpha h$.
+A transfer now changes a load by one. All constants in this
+proof may depend on $r$.
+
+\paragraph{The reserved choices.}
+Use the same centers and scales. For the square form take
+$r\lceil T^4\rceil$ roots, possible by the same pigeonhole
+estimate. For each cell use Lemma~\ref{trit} with $r$-tuples
+in place of pairs. Discarding boxes of fewer than $r$ roots
+multiplies the loss by at most $r$. In each surviving box
+choose one tuple and use the same signed unit on its first
+members, as in \cite[Section~6]{Q}. If a first member has
+unit sign $\sigma$, put $a+\sigma$, $a-\sigma$ or $a$
+of the tuple in the first list for the three respective
+choices. These numbers lie between zero and $r$.
+Replacing tuple members by the first has the same error
+bounds with a factor $O_r(1)$. The reserved lists therefore
+give loads $1,-1,0$. They have sizes divisible by $r$.
+
+In realizing a cell group use the prefix choices
+$[1/2,3/2)$ and $(-3/2,-1/2]$ modulo one with zero
+boundary errors. Differences now give integer loads of
+modulus less than two. As before, a sufficiently large
+spacing constant $C_1$, now depending on $r$, makes
+either weak sign of the first moment possible. The estimates
+for the error of a group are unchanged.
+
+\paragraph{The remaining low roots.}
+Set $\epsilon=T^{-12}$, $\eta=T^{-50}$. Repeatedly remove
+any $r$ remaining occurrences of diameter less than $\epsilon$
+times their largest $q$. These form tuples of load zero.
+There may still be very close points, too few to complete
+a tuple. We keep their \emph{counts} as variables.
+
+Start with each remaining occurrence a singleton cluster.
+Include each reserved square as one special cluster,
+with its full population. The cell groups stay separate
+and take no part in this operation. Whenever two centers
+of mass are closer than $\eta$ times the larger value of
+$q$ at the centers, merge their clusters. At termination
+each ordinary cluster has fewer than $r$ members, and each
+special cluster has gained fewer than $r$ members.
+
+Here is the justification. Stop provisionally at the first
+violation, also treating a merger of two special clusters
+as a violation. Until then and at that step there are at
+most $2r$ ordinary members in the cluster in question.
+There are at most $2r+1$ starting clusters within it,
+each special cluster counted as one. Each merger moves
+a center by at most the merger distance and $q$ is
+$1$-Lipschitz. Consequently the initial centers all lie within
+$O_r(\eta q)$ of the new center, with comparable $q$.
+Distinct square centers obey a separation by a fixed
+multiple of the larger $q$ from the placement of the
+groups. Thus they cannot have merged. Any $r$ ordinary
+members in this provisional cluster would have formed
+a removable tuple, a contradiction.
+
+A special cluster's final center moves by at most
+$O_r(\eta T^{-4}q)$. The original estimates for a square
+apply, as the sum of displacements increases by at most
+$O_r(\eta q)$ and a load of the new coset of size at most
+$T^2$ is still feasible. Move cell sites as in
+Section~\ref{sec:energy}, avoiding distances $T^{-70}$
+times the larger $q$ from other clusters. The number
+of relevant exclusions is $O_r(T^{100})$ by the new
+separation, and their total area is negligible in the
+displacement disk. The circles of radii $T^{-100}q$
+again have disjoint $T^{20}$-fold enlargements.
+
+\paragraph{Energy.}
+At an ordinary cluster of size $h$ use a base circle
+at its center with load $l-\alpha h$ for some
+$l\in\{0,\ldots,h\}$. Use the energy \eqref{en} and zero
+total, keeping each end total in its required coset.
+Primary totals are free. This is feasible and a minimum
+exists as before. A negative base load can be increased
+by one, a positive load decreased by one. Thus the same
+upper and lower comparisons hold at those respective bases
+and at every group. A transfer of $\mu_i-\mu_j$ gives
+\[
+    V_i-V_j\le \tfrac12\left(
+         -\int L(\mu_i-\mu_j)\,d(\mu_i-\mu_j)+2\right).
+\]
+Apply the comparisons and moving intervals to $2V_i$,
+with reference $2a_0$. The geometry estimates at cluster
+centers follow from their $O_r(\eta q)$ displacement
+from an ordinary occurrence or a square center. For example
+the minimum $q$ changes by a relative $O_r(\eta)$ and
+the clipped end depths by $O_r(\eta)$. At exact equality
+of a base load to zero it is enough to omit that base
+from both comparisons. Each change on a used interval
+is now $-\epsilon_{a,b}(\mu_a-\mu_b)$ for the chosen
+direction $\epsilon_{a,b}\in\{-1,1\}$.
+This gives the original increments in doubled units.
+The maximum principle, averaging and load bounds of
+Section~\ref{sec:energy} now give range $T+O_r(\log T)$
+in the original centered units and the same $O_r(T/J_i)$
+individual group load bounds.
+
+\paragraph{Implementing small clusters.}
+Consider a cluster of $h<r$ ordinary members
+$z_1,\ldots,z_h$ with center $c$ and prescribed count $l$.
+The difference between using its center and using the
+mean of its members has no linear term. On a test it costs
+\[
+                     O_r\big(\eta^2 q(c)^2/D_x(c)^2\big)
+\]
+including the bounded base load.
+In each primary region group these centers by
+$u\le q(c)<2u$. At distance comparable with $v\gtrsim u$
+in $D_x$, the number in this range is
+$O_r((v/(\epsilon u))^2)$. Indeed the original roots left
+after tuple removal have fewer than $r$ occurrences in every
+disk of radius $\epsilon u/10$ in this range, using
+$q(z_j)\ge u/2$. Each center is within $O_r(\eta u)$
+of such an occurrence. Thus the error is
+$O_r(T^2(\eta/\epsilon)^2)$ locally after the two dyadic
+sums. For $D=D_x(c_j)\gg R_j$ the same packing in the
+whole region gives the bound
+$O_r(T(\eta/\epsilon)^2 R_j^2/D^2)$.
+Both estimates sum by \eqref{ring}. Centers of clusters are
+assigned to the region of one member. All its size bounds
+hold up to fixed factors.
+
+We must also replace equal fractions $l/h$ on the members
+by an actual choice of $l$ members. Exactly the same task
+is required for the removed tuples with $(h,l)=(r,a)$.
+For clarity, in each primary region and each fixed $(h,l)$
+we use the close-pair estimate of Section~\ref{sec:pairs}
+with the following changes. Use the original tuple ranges
+$u\le\max q<2u$, similarly for small clusters.
+For a tuple keep a probability distribution on its
+$l$-element subsets, initially uniform. The error for
+a choice $A$ is the functional
+\[
+         H\longmapsto
+         \sum_{\nu=1}^h(\mathbf1_{\{\nu\in A\}}-l/h)H(z_\nu).
+\]
+It starts at zero in expectation. Preserve each probability
+sum and the totals of the test functions on a box. If the
+sum of the support sizes less the number of tuples exceeds the number
+of tests, move by a null direction until a positive coordinate
+vanishes. Never restore it. At the root choose one remaining
+subset per tuple. Thus after the step at a box only $O_r(1)$
+tuples there can change, proving the same test bound. For the
+root's first horizontal moment, the final choices can have
+either weak error sign by averaging over the remaining
+distributions. This permits the running moment correction.
+
+The planar stage uses the same quadratics. In the finer
+stage use the $2h$ coordinates
+\[
+          z_1,\ (z_2-z_1)/\epsilon,\ldots,(z_h-z_1)/\epsilon .
+\]
+For each possible subset preserve the moments of its
+probabilities through degree $2h+1$ in these coordinates.
+The discrepancies of these moments are measured from the
+initial uniform probabilities.
+Identical tuples may stay together in a leaf, where these
+constraints include constants for each subset. The Taylor
+remainder per box of side $s$ is $O_r(\epsilon(s/v)^{2h+2})$,
+since the functional kills constants and any differentiation
+in a displacement coordinate introduces $\epsilon$.
+The number of boxes inside one planar bottom square
+at this scale is $O_r((u/s)^{2h})$.
+Consequently both the local $O_r(\epsilon)$ and the
+exterior estimates follow by the same convergent series
+as in Section~\ref{sec:pairs}. This proves the required
+replacement for any fixed $r$.
+
+\paragraph{High roots and counts.}
+If there are $n_H$ high occurrences, assign
+$\lfloor\alpha n_H\rfloor$ of them to the first list.
+The Poisson bound holds with coefficients in
+$\{-\alpha,1-\alpha\}$ by starting at zero in their convex
+hull and preserving the same tests, down to distinct points.
+At coincident leaves preserve the count and leave at most
+one fraction free. At the root round the remaining selection
+fractions so the total is its floor. This is possible
+since fixed selections already give an integer and the
+total was preserved. The error on each test polynomial
+is bounded as before.
+
+Write $n_L=n-n_H$ and put
+$\lambda=m-\lfloor\alpha n_H\rfloor-\alpha n_L$.
+It has modulus at most two. Add a constant to the signed
+Poisson density so that its integral is $-\lambda$.
+For the low roots the total of the primary loads after
+subtracting the interpolated density now has precisely
+the sum of the required cosets modulo one. Indeed all
+other low loads are compatible and the new low total
+is $\lambda$. Use the same horizontal rule with prefix
+errors in cosets modulo one. All local choices are feasible
+and their summed error is $O_r(\log T)$. If $S_*$ is the
+resulting centered field, then
+\[
+ \log|P_1(x)|\le\alpha(\log M+1)+S_*(x),\qquad
+ \log|P_2(x)|\le(1-\alpha)(\log M+1)-S_*(x).
+\]
+The range bound gives the stated cost.
+
+Both colors occur in each primary group. Its population is
+at least $r\lceil T^4\rceil$ in a square, or at least
+$r J_0$ in the cell case, and its total load is at most
+$T^2$ in modulus. Each member is low and within $O(R_j)$
+of $c_j$. Its angle differs from $\theta_j$ by $O(G)$.
+For example, factoring the difference of cosines gives
+$|z-c_j|\gtrsim\sin\theta_j\,|\phi-\theta_j|$.
+The spacing of the primary centers, including the distances
+to the two ends, gives the new gap bound.
+\end{proof}
+
+\begin{cor}\label{many}
+For each fixed integer $k\ge2$ the mesh hypothesis gives
+\[
+                        K_k(R)\le C_k Q^{k-1}
+                                    (\log(10Q))^{C_k}.
+\]
+\end{cor}
+\begin{proof}
+Increase $Q$ to a sufficiently large fixed minimum depending
+on $k$, increasing $g$ correspondingly, unless the degree
+is already bounded. As long as the mesh argument applies, take
+$\lfloor n/k\rfloor$ first, then the analogous floor with
+the remaining count and number of bins, and so on.
+The resulting sequence of floor loads differs by at most one
+by Euclidean division.
+At a step with $r$ bins remaining apply
+Proposition~\ref{prop:fraction} with $\alpha=1/r$ and
+the current list. The next mesh parameter can be taken
+to be $C G$ or the reciprocal of the remaining degree,
+whichever is larger. Thus the next value of degree times
+mesh size is at most $C Q(\log(10Q))^{20000}+1$
+in the current parameters. A fixed number of iterations
+therefore increases the initial $Q$ by at most a fixed
+power of $\log(10Q)$ times a constant depending on $k$.
+If a step would have $g>1$ or $G>10^{-10}$, the degree
+at that step is already at most $C_k Q(\log(10Q))^{C_k}$
+in the initial parameters. Use \cite[Theorem~1.1]{Q}
+on the remaining list. Its degree cap is the ceiling of the
+current average and still equals the initial ceiling. The
+remaining sizes need not differ by at most one. Bounded degrees are covered by \cite{D}.
+The successive cost ratios multiply, and there are
+$k-1$ factors of the indicated size, counting the power
+from any final unrestricted step.
+\end{proof}
+
+\section{How few roots suffice?}\label{sec:curves}
+The hypothesis can be certified without trying all sublists.
+For $0\le j\le n$ let
+\[
+ g_j=\min_{|S|\le j}\max\left\{
+     \text{largest gap in }\{0,\pi\}\cup\{\phi_i:i\in S\},\
+                        \max_{i\in S}|b_i|\right\},
+\]
+with the inner maximum on the empty set taken as zero.
+Thus $g_0=\pi$ and $g_j\ge\pi/(j+1)>1/n$.
+When $g_j\le1$ the theorem applies with $g=g_j$.
+The spacing problem has a simpler structure than finding
+the least expensive split.
+
+\paragraph{Optimization.}
+Order the points by angle, including the two ends of height
+zero. If a path last reached angle $\alpha$ at cost $c$,
+the cost to append a later point $(\beta,h)$ is
+$\max(c,\beta-\alpha,h)$. For each budget and possible
+last point minimize this over the preceding points at
+the previous budget. Keep either an empty path from the
+left or a path with fewer points when it is better.
+By conditioning on the predecessor this computes all the
+optima with $O(n^3)$ comparisons and arithmetic operations
+on exact angular data. One may store a predecessor per state.
+The implementation uses numerical proposals. Its reader
+uses an independent test.
+
+\paragraph{A path at one threshold, a cut at another.}
+With threshold $u$ include points of height at most $u$
+and connect points whose angular distance is at most $u$.
+A path from $0$ to $\pi$ with at most $j$ intermediate
+vertices exists if and only if $g_j\le u$. Sorting a path
+cannot increase its largest gap, since the original path
+had to cross every gap. This equivalence allows generous
+error bounds in a lower certificate. Include \emph{every}
+vertex and edge that could fit at the lower endpoint of
+a proposed bracket. Breadth-first search in this larger graph
+must still fail within the budget. At the upper endpoint
+one exhibited path has to pass every comparison with room
+for all uncertainties. One pair of checks may certify a
+whole interval of budgets by monotonicity.
+
+\paragraph{Exact comparisons with error bounds.}
+Starting with rational coefficients, the disk verifier of
+\cite{D} reconstructs all multiplicities by polynomial
+multiplication and verifies disjoint root disks by
+Rouch\'e's theorem. For each representative $z$ use
+\[
+ \cos\phi=\tfrac12(|z+1|-|z-1|),\qquad
+ \cosh b=\tfrac12(|z+1|+|z-1|).
+\]
+Thus the cosine of a difference is the dot product
+of two vectors $(\cos\phi,\sqrt{1-\cos^2\phi})$.
+Bound distances by integer square roots and the disk
+radius. Compare the dot product with $\cos(\min(u,\pi))$
+and the height coordinate with $\cosh u$.
+For $0\le u\le4$ the even series through degree $96$
+have absolute tails below $2\cdot4^{98}/98!<2^{-200}$.
+The verifier rounds each term outwards at scale $2^{200}$
+and uses alternating series bounds in
+$\pi=16\arctan(1/5)-4\arctan(1/239)$.
+It can reject a proof that needs more accurate root disks.
+There is no assumption on numerical conditioning.
+
+We reused the $34$ rational inputs of \cite{E,Windows}
+without a new selection step. All $636$ budget intervals
+have width less than $2^{-30}$ radians. For $20$ inputs
+$g_n<1$. For the other $14$ the mesh estimate does not
+apply. These counts make no assertion about optimal costs
+or the numerical size of the implicit constant.
+
+\section{A spectral filter with a sparse angular mesh}\label{sec:gauss}
+
+Many algorithms specify a response to some tolerance.
+The theorem concerns an exact polynomial. We now compare
+exact implementations of a filter, then allow for its
+difference from a prescribed response.
+
+Let $m$ be a positive multiple of four, $p$ even,
+$p\ge32$ and $m\le p/4$. Set $n=2p+m$, $b=n/2$ and
+\begin{equation}\label{filter}
+ V(x)=1-x^2/2,\qquad
+ B(x)=\frac{1+4T_m(x)^2}{5},\qquad R(x)=V(x)^{2p}B(x).
+\end{equation}
+Here $T_j(\cos\theta)=\cos(j\theta)$. The Gaussian
+response $\exp(-p x^2)B(x)$ concentrates on small eigenvalues
+and weights several disjoint bands differently when $m$
+is large. The factor $B$ varies between $1/5$ and one.
+Since $V^{2p}\ge0$ everywhere and $R(0)=1$,
+$R$ satisfies all the normalization conditions.
+The $m$ nonreal upper representatives from $B$ have angles
+$(j+1/2)\pi/m$ and absolute angular height
+$\operatorname{arsinh}(1/2)/m$. The $2p$ remaining
+representatives are equally split between $\pm\sqrt2$.
+Thus $g=\pi/m$ works and is minimal in the largest-gap
+convention. There is just one root per typical mesh cell,
+even if $p/m$ tends to infinity.
+
+\subsection{Budgets}
+
+We compare the same trace
+$\operatorname{tr}(\rho^2 R(\rho))$ for a density matrix $\rho$.
+The model is the independent-trial model of \cite{M,D,Windows}.
+One direct product has outcome bound $A=K^2$.
+Each of two copies undergoes its normalized filter.
+Return zero on failure and the swap-test sign on joint
+success, then multiply by $A$. The expectation including
+failures is the trace of the product of the two
+subnormalized filtered states times $A$.
+For a signed expansion the outcome bound is the sum of
+absolute coefficients. Sample in proportion to those
+absolute values and multiply the bounded observation by
+the sum and the chosen sign.
+
+A word is a product of $W_j=T_j^2$ with positive integer
+letters, including the empty product. It fits the cap $b$
+if its letters can be packed in two bins each of sum at
+most $b$. Its depth is the least possible larger bin sum.
+A signed expansion of $R$ in these words uses two copies.
+A mixed expansion represents $xR(x)$ by $x$ times fitting
+words and by odd real polynomials of norm at most one
+and degree at most $b$. Such a serial polynomial $q$
+uses one copy, estimating $\operatorname{tr}(\rho q(\rho))$.
+We charge its degree. These are polynomial identities.
+We use the controlled-involution query convention of
+\cite{D,E}, with one walk query per degree for a filter
+of definite parity and twice the degree otherwise.
+
+Write $\mathcal A$ for the infimum of $A$ in the indicated
+class. A second quantity \cite{CAS,D} is the infimum
+\[
+      \mathcal W=\inf\left(\sum_j|\lambda_j|
+                               \sqrt{1+d_j}\right)^2
+\]
+for coefficients $\lambda_j$ and term depths $d_j$.
+This is the best product of a second-moment upper bound
+and mean charge under importance sampling, counting one
+unit in addition to the depth. Indeed, with probabilities
+$\pi_j$ and bounded unit observations, apply Cauchy--Schwarz
+to $\sum\lambda_j^2/\pi_j$ and $\sum\pi_j(1+d_j)$.
+The two optimizations need not select the same expansion.
+
+\begin{theorem}\label{filterthm}
+For \eqref{filter} the following estimates hold with
+absolute constants. In the table $L=m+\sqrt p$ and
+$S=\|xR(x)\|_I\asymp 1/\sqrt p$.
+\[
+\begin{array}{lcc}
+\toprule
+ \text{Representation}&\mathcal A&\mathcal W\\\midrule
+ \text{Direct}&1&1+b\\
+ \text{Signed words}&2-4^{-p}&\asymp L\\
+ \text{Mixed}&S+O(\ee^{-c p})&\asymp L/p\\
+\bottomrule
+\end{array}
+\]
+The signed amplitude is unchanged even with no cap.
+The lower bound $S$ on mixed amplitude still holds for
+any larger dictionary of contractions representing $xR$.
+\end{theorem}
+
+\paragraph{Direct product.}
+Take
+\[
+ F=V^{p/2-m/4}(2T_m+\ii)/\sqrt5,\qquad
+ G=V^{p/2+m/4}.
+\]
+Both have degree $b$, both are even and both attain their
+unit norm at zero. We have $R=|F|^2|G|^2$. This proves both
+direct optima since the cost is at least one and at least
+one thread must have degree $b$.
+
+Here is a split at the same depth that can be much worse.
+Put $c^2=(1-\ii/2)/2$, $\Re c>0$. Use the two factors
+$V^{p/2}(T_{m/2}\pm c)$, scaling the product by $4/\sqrt5$.
+It has the same squared modulus by $T_m=2T_{m/2}^2-1$.
+One factor peaks at zero and the other can be tested at
+$\sin(2\pi/m)$, where $T_{m/2}$ changes from one extremal
+value to the other. Thus the cost of this split lies in
+\begin{equation}\label{splitbounds}
+   \left[\kappa V(\sin(2\pi/m))^{p/2},\,\kappa\right],
+       \qquad
+   \kappa=\frac{|1+c|}{|1-c|}.
+\end{equation}
+The upper bound follows by maximizing the two affine
+magnitudes on $[-1,1]$. The interval shrinks to $\kappa$
+when $m/\sqrt p\to\infty$.
+
+Figure~\ref{fig:filter} shows the loss from separating
+the two maxima. The optimal split keeps all oscillating
+roots together and balances the degrees with exterior roots.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,
+    text=ink,line cap=round,line join=round]
+\node[anchor=west] at (0.00,226.00) {\bfseries A\quad Gaussian weight and spectral response};
+\node[anchor=west] at (0.00,112.00) {\bfseries B\quad Why the equal division costs more};
+\draw[guide] (29.00,17.00)--(393.00,17.00);
+\node[anchor=east] at (25.00,17.00) {$0$};
+\draw[guide] (29.00,56.00)--(393.00,56.00);
+\node[anchor=east] at (25.00,56.00) {$0.5$};
+\draw[guide] (29.00,95.00)--(393.00,95.00);
+\node[anchor=east] at (25.00,95.00) {$1$};
+\draw[guide] (29.00,17.00)--(29.00,95.00);
+\node[] at (29.00,8.00) {$0$};
+\draw[guide] (120.00,17.00)--(120.00,95.00);
+\node[] at (120.00,8.00) {$0.05$};
+\draw[guide] (211.00,17.00)--(211.00,95.00);
+\node[] at (211.00,8.00) {$0.10$};
+\draw[guide] (302.00,17.00)--(302.00,95.00);
+\node[] at (302.00,8.00) {$0.15$};
+\draw[guide] (393.00,17.00)--(393.00,95.00);
+\node[] at (393.00,8.00) {$0.20$};
+\draw[guide] (29.00,132.00)--(393.00,132.00);
+\node[anchor=east] at (25.00,132.00) {$0$};
+\draw[guide] (29.00,171.00)--(393.00,171.00);
+\node[anchor=east] at (25.00,171.00) {$0.5$};
+\draw[guide] (29.00,210.00)--(393.00,210.00);
+\node[anchor=east] at (25.00,210.00) {$1$};
+\draw[guide] (29.00,132.00)--(29.00,210.00);
+\node[] at (29.00,123.00) {$0$};
+\draw[guide] (120.00,132.00)--(120.00,210.00);
+\node[] at (120.00,123.00) {$0.05$};
+\draw[guide] (211.00,132.00)--(211.00,210.00);
+\node[] at (211.00,123.00) {$0.10$};
+\draw[guide] (302.00,132.00)--(302.00,210.00);
+\node[] at (302.00,123.00) {$0.15$};
+\draw[guide] (393.00,132.00)--(393.00,210.00);
+\node[] at (393.00,123.00) {$0.20$};
+\draw[other] plot coordinates {
+(29.000,210.000) (29.758,209.997) (30.517,209.986) (31.275,209.969) (32.033,209.945)
+(32.792,209.913) (33.550,209.875) (34.308,209.830) (35.067,209.778) (35.825,209.720)
+(36.583,209.654) (37.342,209.582) (38.100,209.502) (38.858,209.416) (39.617,209.323)
+(40.375,209.224) (41.133,209.118) (41.892,209.005) (42.650,208.885) (43.408,208.759)
+(44.167,208.626) (44.925,208.486) (45.683,208.340) (46.442,208.187) (47.200,208.028)
+(47.958,207.863) (48.717,207.691) (49.475,207.513) (50.233,207.329) (50.992,207.138)
+(51.750,206.941) (52.508,206.739) (53.267,206.530) (54.025,206.315) (54.783,206.094)
+(55.542,205.867) (56.300,205.634) (57.058,205.395) (57.817,205.151) (58.575,204.901)
+(59.333,204.646) (60.092,204.385) (60.850,204.118) (61.608,203.846) (62.367,203.569)
+(63.125,203.286) (63.883,202.998) (64.642,202.705) (65.400,202.407) (66.158,202.104)
+(66.917,201.797) (67.675,201.484) (68.433,201.167) (69.192,200.844) (69.950,200.518)
+(70.708,200.187) (71.467,199.851) (72.225,199.511) (72.983,199.167) (73.742,198.818)
+(74.500,198.466) (75.258,198.109) (76.017,197.748) (76.775,197.384) (77.533,197.016)
+(78.292,196.644) (79.050,196.269) (79.808,195.890) (80.567,195.507) (81.325,195.122)
+(82.083,194.733) (82.842,194.341) (83.600,193.946) (84.358,193.548) (85.117,193.147)
+(85.875,192.743) (86.633,192.336) (87.392,191.927) (88.150,191.516) (88.908,191.101)
+(89.667,190.685) (90.425,190.266) (91.183,189.846) (91.942,189.423) (92.700,188.998)
+(93.458,188.571) (94.217,188.142) (94.975,187.712) (95.733,187.280) (96.492,186.847)
+(97.250,186.412) (98.008,185.976) (98.767,185.538) (99.525,185.099) (100.283,184.660)
+(101.042,184.219) (101.800,183.777) (102.558,183.334) (103.317,182.891) (104.075,182.447)
+(104.833,182.002) (105.592,181.557) (106.350,181.112) (107.108,180.666) (107.867,180.220)
+(108.625,179.774) (109.383,179.327) (110.142,178.881) (110.900,178.435) (111.658,177.989)
+(112.417,177.543) (113.175,177.097) (113.933,176.652) (114.692,176.207) (115.450,175.763)
+(116.208,175.319) (116.967,174.876) (117.725,174.434) (118.483,173.992) (119.242,173.552)
+(120.000,173.112) (120.758,172.674) (121.517,172.236) (122.275,171.800) (123.033,171.365)
+(123.792,170.931) (124.550,170.499) (125.308,170.068) (126.067,169.638) (126.825,169.210)
+(127.583,168.783) (128.342,168.359) (129.100,167.935) (129.858,167.514) (130.617,167.094)
+(131.375,166.677) (132.133,166.261) (132.892,165.847) (133.650,165.435) (134.408,165.025)
+(135.167,164.618) (135.925,164.212) (136.683,163.809) (137.442,163.408) (138.200,163.009)
+(138.958,162.613) (139.717,162.218) (140.475,161.827) (141.233,161.438) (141.992,161.051)
+(142.750,160.667) (143.508,160.285) (144.267,159.906) (145.025,159.529) (145.783,159.155)
+(146.542,158.784) (147.300,158.416) (148.058,158.050) (148.817,157.687) (149.575,157.327)
+(150.333,156.970) (151.092,156.615) (151.850,156.264) (152.608,155.915) (153.367,155.569)
+(154.125,155.226) (154.883,154.886) (155.642,154.549) (156.400,154.215) (157.158,153.884)
+(157.917,153.556) (158.675,153.231) (159.433,152.909) (160.192,152.590) (160.950,152.274)
+(161.708,151.961) (162.467,151.651) (163.225,151.345) (163.983,151.041) (164.742,150.740)
+(165.500,150.443) (166.258,150.149) (167.017,149.857) (167.775,149.569) (168.533,149.284)
+(169.292,149.002) (170.050,148.723) (170.808,148.447) (171.567,148.175) (172.325,147.905)
+(173.083,147.639) (173.842,147.375) (174.600,147.115) (175.358,146.858) (176.117,146.603)
+(176.875,146.352) (177.633,146.104) (178.392,145.859) (179.150,145.617) (179.908,145.378)
+(180.667,145.142) (181.425,144.909) (182.183,144.679) (182.942,144.452) (183.700,144.228)
+(184.458,144.007) (185.217,143.789) (185.975,143.574) (186.733,143.362) (187.492,143.152)
+(188.250,142.946) (189.008,142.742) (189.767,142.541) (190.525,142.343) (191.283,142.148)
+(192.042,141.956) (192.800,141.766) (193.558,141.579) (194.317,141.395) (195.075,141.213)
+(195.833,141.035) (196.592,140.859) (197.350,140.685) (198.108,140.514) (198.867,140.346)
+(199.625,140.180) (200.383,140.017) (201.142,139.857) (201.900,139.699) (202.658,139.543)
+(203.417,139.390) (204.175,139.240) (204.933,139.092) (205.692,138.946) (206.450,138.803)
+(207.208,138.662) (207.967,138.523) (208.725,138.387) (209.483,138.253) (210.242,138.121)
+(211.000,137.991) (211.758,137.864) (212.517,137.739) (213.275,137.616) (214.033,137.495)
+(214.792,137.376) (215.550,137.259) (216.308,137.145) (217.067,137.032) (217.825,136.922)
+(218.583,136.813) (219.342,136.707) (220.100,136.602) (220.858,136.499) (221.617,136.399)
+(222.375,136.300) (223.133,136.203) (223.892,136.107) (224.650,136.014) (225.408,135.922)
+(226.167,135.832) (226.925,135.744) (227.683,135.657) (228.442,135.572) (229.200,135.489)
+(229.958,135.408) (230.717,135.328) (231.475,135.249) (232.233,135.173) (232.992,135.097)
+(233.750,135.023) (234.508,134.951) (235.267,134.880) (236.025,134.811) (236.783,134.743)
+(237.542,134.677) (238.300,134.611) (239.058,134.548) (239.817,134.485) (240.575,134.424)
+(241.333,134.364) (242.092,134.305) (242.850,134.248) (243.608,134.192) (244.367,134.137)
+(245.125,134.083) (245.883,134.031) (246.642,133.979) (247.400,133.929) (248.158,133.880)
+(248.917,133.832) (249.675,133.785) (250.433,133.739) (251.192,133.694) (251.950,133.650)
+(252.708,133.607) (253.467,133.565) (254.225,133.524) (254.983,133.484) (255.742,133.445)
+(256.500,133.406) (257.258,133.369) (258.017,133.333) (258.775,133.297) (259.533,133.262)
+(260.292,133.228) (261.050,133.195) (261.808,133.163) (262.567,133.131) (263.325,133.100)
+(264.083,133.070) (264.842,133.041) (265.600,133.012) (266.358,132.984) (267.117,132.957)
+(267.875,132.930) (268.633,132.904) (269.392,132.879) (270.150,132.854) (270.908,132.830)
+(271.667,132.807) (272.425,132.784) (273.183,132.762) (273.942,132.740) (274.700,132.719)
+(275.458,132.698) (276.217,132.678) (276.975,132.658) (277.733,132.639) (278.492,132.621)
+(279.250,132.603) (280.008,132.585) (280.767,132.568) (281.525,132.551) (282.283,132.535)
+(283.042,132.519) (283.800,132.504) (284.558,132.489) (285.317,132.474) (286.075,132.460)
+(286.833,132.446) (287.592,132.433) (288.350,132.420) (289.108,132.407) (289.867,132.395)
+(290.625,132.383) (291.383,132.371) (292.142,132.360) (292.900,132.348) (293.658,132.338)
+(294.417,132.327) (295.175,132.317) (295.933,132.307) (296.692,132.298) (297.450,132.288)
+(298.208,132.279) (298.967,132.271) (299.725,132.262) (300.483,132.254) (301.242,132.246)
+(302.000,132.238) (302.758,132.230) (303.517,132.223) (304.275,132.216) (305.033,132.209)
+(305.792,132.202) (306.550,132.196) (307.308,132.189) (308.067,132.183) (308.825,132.177)
+(309.583,132.171) (310.342,132.166) (311.100,132.160) (311.858,132.155) (312.617,132.150)
+(313.375,132.145) (314.133,132.140) (314.892,132.135) (315.650,132.131) (316.408,132.127)
+(317.167,132.122) (317.925,132.118) (318.683,132.114) (319.442,132.110) (320.200,132.107)
+(320.958,132.103) (321.717,132.099) (322.475,132.096) (323.233,132.093) (323.992,132.090)
+(324.750,132.086) (325.508,132.083) (326.267,132.081) (327.025,132.078) (327.783,132.075)
+(328.542,132.072) (329.300,132.070) (330.058,132.067) (330.817,132.065) (331.575,132.063)
+(332.333,132.061) (333.092,132.058) (333.850,132.056) (334.608,132.054) (335.367,132.052)
+(336.125,132.051) (336.883,132.049) (337.642,132.047) (338.400,132.045) (339.158,132.044)
+(339.917,132.042) (340.675,132.040) (341.433,132.039) (342.192,132.038) (342.950,132.036)
+(343.708,132.035) (344.467,132.034) (345.225,132.032) (345.983,132.031) (346.742,132.030)
+(347.500,132.029) (348.258,132.028) (349.017,132.027) (349.775,132.026) (350.533,132.025)
+(351.292,132.024) (352.050,132.023) (352.808,132.022) (353.567,132.021) (354.325,132.020)
+(355.083,132.020) (355.842,132.019) (356.600,132.018) (357.358,132.018) (358.117,132.017)
+(358.875,132.016) (359.633,132.016) (360.392,132.015) (361.150,132.014) (361.908,132.014)
+(362.667,132.013) (363.425,132.013) (364.183,132.012) (364.942,132.012) (365.700,132.011)
+(366.458,132.011) (367.217,132.010) (367.975,132.010) (368.733,132.010) (369.492,132.009)
+(370.250,132.009) (371.008,132.009) (371.767,132.008) (372.525,132.008) (373.283,132.008)
+(374.042,132.007) (374.800,132.007) (375.558,132.007) (376.317,132.006) (377.075,132.006)
+(377.833,132.006) (378.592,132.006) (379.350,132.005) (380.108,132.005) (380.867,132.005)
+(381.625,132.005) (382.383,132.005) (383.142,132.004) (383.900,132.004) (384.658,132.004)
+(385.417,132.004) (386.175,132.004) (386.933,132.004) (387.692,132.003) (388.450,132.003)
+(389.208,132.003) (389.967,132.003) (390.725,132.003) (391.483,132.003) (392.242,132.003)
+(393.000,132.003)};
+\draw[hot] plot coordinates {
+(29.000,210.000) (29.758,209.952) (30.517,209.809) (31.275,209.570) (32.033,209.238)
+(32.792,208.812) (33.550,208.294) (34.308,207.686) (35.067,206.989) (35.825,206.207)
+(36.583,205.340) (37.342,204.393) (38.100,203.367) (38.858,202.267) (39.617,201.095)
+(40.375,199.855) (41.133,198.552) (41.892,197.188) (42.650,195.769) (43.408,194.298)
+(44.167,192.780) (44.925,191.221) (45.683,189.623) (46.442,187.994) (47.200,186.336)
+(47.958,184.655) (48.717,182.957) (49.475,181.247) (50.233,179.528) (50.992,177.807)
+(51.750,176.088) (52.508,174.377) (53.267,172.678) (54.025,170.996) (54.783,169.336)
+(55.542,167.703) (56.300,166.101) (57.058,164.534) (57.817,163.007) (58.575,161.523)
+(59.333,160.087) (60.092,158.702) (60.850,157.372) (61.608,156.101) (62.367,154.890)
+(63.125,153.743) (63.883,152.662) (64.642,151.650) (65.400,150.709) (66.158,149.841)
+(66.917,149.047) (67.675,148.328) (68.433,147.686) (69.192,147.121) (69.950,146.634)
+(70.708,146.225) (71.467,145.894) (72.225,145.641) (72.983,145.464) (73.742,145.364)
+(74.500,145.339) (75.258,145.388) (76.017,145.509) (76.775,145.700) (77.533,145.960)
+(78.292,146.287) (79.050,146.677) (79.808,147.128) (80.567,147.638) (81.325,148.203)
+(82.083,148.821) (82.842,149.487) (83.600,150.200) (84.358,150.954) (85.117,151.748)
+(85.875,152.576) (86.633,153.435) (87.392,154.322) (88.150,155.233) (88.908,156.162)
+(89.667,157.108) (90.425,158.065) (91.183,159.030) (91.942,159.999) (92.700,160.968)
+(93.458,161.934) (94.217,162.891) (94.975,163.838) (95.733,164.770) (96.492,165.684)
+(97.250,166.576) (98.008,167.443) (98.767,168.282) (99.525,169.091) (100.283,169.865)
+(101.042,170.603) (101.800,171.302) (102.558,171.960) (103.317,172.574) (104.075,173.142)
+(104.833,173.663) (105.592,174.135) (106.350,174.557) (107.108,174.926) (107.867,175.243)
+(108.625,175.506) (109.383,175.715) (110.142,175.869) (110.900,175.968) (111.658,176.012)
+(112.417,176.000) (113.175,175.934) (113.933,175.813) (114.692,175.638) (115.450,175.411)
+(116.208,175.131) (116.967,174.800) (117.725,174.420) (118.483,173.991) (119.242,173.516)
+(120.000,172.995) (120.758,172.431) (121.517,171.826) (122.275,171.181) (123.033,170.499)
+(123.792,169.782) (124.550,169.032) (125.308,168.252) (126.067,167.443) (126.825,166.609)
+(127.583,165.751) (128.342,164.873) (129.100,163.976) (129.858,163.064) (130.617,162.139)
+(131.375,161.202) (132.133,160.258) (132.892,159.308) (133.650,158.354) (134.408,157.400)
+(135.167,156.447) (135.925,155.498) (136.683,154.555) (137.442,153.621) (138.200,152.696)
+(138.958,151.784) (139.717,150.886) (140.475,150.004) (141.233,149.140) (141.992,148.296)
+(142.750,147.472) (143.508,146.671) (144.267,145.894) (145.025,145.142) (145.783,144.416)
+(146.542,143.717) (147.300,143.046) (148.058,142.404) (148.817,141.792) (149.575,141.209)
+(150.333,140.657) (151.092,140.136) (151.850,139.646) (152.608,139.187) (153.367,138.759)
+(154.125,138.363) (154.883,137.997) (155.642,137.662) (156.400,137.357) (157.158,137.081)
+(157.917,136.835) (158.675,136.618) (159.433,136.429) (160.192,136.266) (160.950,136.130)
+(161.708,136.020) (162.467,135.934) (163.225,135.871) (163.983,135.831) (164.742,135.812)
+(165.500,135.813) (166.258,135.834) (167.017,135.872) (167.775,135.927) (168.533,135.998)
+(169.292,136.082) (170.050,136.180) (170.808,136.290) (171.567,136.410) (172.325,136.539)
+(173.083,136.677) (173.842,136.821) (174.600,136.972) (175.358,137.127) (176.117,137.285)
+(176.875,137.446) (177.633,137.608) (178.392,137.770) (179.150,137.932) (179.908,138.092)
+(180.667,138.249) (181.425,138.403) (182.183,138.553) (182.942,138.698) (183.700,138.837)
+(184.458,138.970) (185.217,139.095) (185.975,139.213) (186.733,139.324) (187.492,139.425)
+(188.250,139.518) (189.008,139.601) (189.767,139.674) (190.525,139.738) (191.283,139.792)
+(192.042,139.835) (192.800,139.868) (193.558,139.891) (194.317,139.903) (195.075,139.904)
+(195.833,139.895) (196.592,139.876) (197.350,139.847) (198.108,139.808) (198.867,139.759)
+(199.625,139.700) (200.383,139.632) (201.142,139.555) (201.900,139.470) (202.658,139.376)
+(203.417,139.275) (204.175,139.165) (204.933,139.049) (205.692,138.926) (206.450,138.797)
+(207.208,138.661) (207.967,138.521) (208.725,138.375) (209.483,138.225) (210.242,138.071)
+(211.000,137.914) (211.758,137.753) (212.517,137.590) (213.275,137.424) (214.033,137.257)
+(214.792,137.089) (215.550,136.919) (216.308,136.749) (217.067,136.580) (217.825,136.410)
+(218.583,136.241) (219.342,136.074) (220.100,135.908) (220.858,135.743) (221.617,135.581)
+(222.375,135.422) (223.133,135.264) (223.892,135.110) (224.650,134.960) (225.408,134.812)
+(226.167,134.668) (226.925,134.529) (227.683,134.393) (228.442,134.261) (229.200,134.134)
+(229.958,134.011) (230.717,133.892) (231.475,133.778) (232.233,133.669) (232.992,133.564)
+(233.750,133.464) (234.508,133.369) (235.267,133.279) (236.025,133.193) (236.783,133.112)
+(237.542,133.036) (238.300,132.964) (239.058,132.896) (239.817,132.833) (240.575,132.775)
+(241.333,132.720) (242.092,132.670) (242.850,132.624) (243.608,132.581) (244.367,132.543)
+(245.125,132.508) (245.883,132.476) (246.642,132.448) (247.400,132.423) (248.158,132.401)
+(248.917,132.381) (249.675,132.365) (250.433,132.351) (251.192,132.339) (251.950,132.330)
+(252.708,132.323) (253.467,132.317) (254.225,132.314) (254.983,132.312) (255.742,132.311)
+(256.500,132.312) (257.258,132.314) (258.017,132.318) (258.775,132.322) (259.533,132.327)
+(260.292,132.332) (261.050,132.338) (261.808,132.345) (262.567,132.352) (263.325,132.359)
+(264.083,132.367) (264.842,132.374) (265.600,132.381) (266.358,132.389) (267.117,132.396)
+(267.875,132.403) (268.633,132.410) (269.392,132.416) (270.150,132.422) (270.908,132.427)
+(271.667,132.432) (272.425,132.437) (273.183,132.441) (273.942,132.444) (274.700,132.447)
+(275.458,132.449) (276.217,132.451) (276.975,132.451) (277.733,132.452) (278.492,132.451)
+(279.250,132.450) (280.008,132.449) (280.767,132.447) (281.525,132.444) (282.283,132.441)
+(283.042,132.437) (283.800,132.432) (284.558,132.427) (285.317,132.422) (286.075,132.416)
+(286.833,132.409) (287.592,132.402) (288.350,132.395) (289.108,132.388) (289.867,132.380)
+(290.625,132.371) (291.383,132.363) (292.142,132.354) (292.900,132.345) (293.658,132.336)
+(294.417,132.326) (295.175,132.317) (295.933,132.307) (296.692,132.298) (297.450,132.288)
+(298.208,132.278) (298.967,132.268) (299.725,132.258) (300.483,132.249) (301.242,132.239)
+(302.000,132.229) (302.758,132.220) (303.517,132.211) (304.275,132.201) (305.033,132.192)
+(305.792,132.183) (306.550,132.175) (307.308,132.166) (308.067,132.158) (308.825,132.150)
+(309.583,132.142) (310.342,132.134) (311.100,132.127) (311.858,132.120) (312.617,132.113)
+(313.375,132.106) (314.133,132.100) (314.892,132.094) (315.650,132.088) (316.408,132.082)
+(317.167,132.077) (317.925,132.072) (318.683,132.067) (319.442,132.062) (320.200,132.058)
+(320.958,132.053) (321.717,132.050) (322.475,132.046) (323.233,132.042) (323.992,132.039)
+(324.750,132.036) (325.508,132.033) (326.267,132.031) (327.025,132.028) (327.783,132.026)
+(328.542,132.024) (329.300,132.022) (330.058,132.020) (330.817,132.019) (331.575,132.017)
+(332.333,132.016) (333.092,132.015) (333.850,132.014) (334.608,132.013) (335.367,132.012)
+(336.125,132.011) (336.883,132.010) (337.642,132.010) (338.400,132.009) (339.158,132.009)
+(339.917,132.008) (340.675,132.008) (341.433,132.008) (342.192,132.008) (342.950,132.008)
+(343.708,132.007) (344.467,132.007) (345.225,132.007) (345.983,132.007) (346.742,132.007)
+(347.500,132.007) (348.258,132.007) (349.017,132.007) (349.775,132.007) (350.533,132.008)
+(351.292,132.008) (352.050,132.008) (352.808,132.008) (353.567,132.008) (354.325,132.008)
+(355.083,132.008) (355.842,132.008) (356.600,132.008) (357.358,132.008) (358.117,132.008)
+(358.875,132.008) (359.633,132.008) (360.392,132.008) (361.150,132.008) (361.908,132.008)
+(362.667,132.008) (363.425,132.008) (364.183,132.008) (364.942,132.008) (365.700,132.008)
+(366.458,132.008) (367.217,132.008) (367.975,132.008) (368.733,132.008) (369.492,132.007)
+(370.250,132.007) (371.008,132.007) (371.767,132.007) (372.525,132.007) (373.283,132.007)
+(374.042,132.007) (374.800,132.006) (375.558,132.006) (376.317,132.006) (377.075,132.006)
+(377.833,132.006) (378.592,132.005) (379.350,132.005) (380.108,132.005) (380.867,132.005)
+(381.625,132.005) (382.383,132.005) (383.142,132.004) (383.900,132.004) (384.658,132.004)
+(385.417,132.004) (386.175,132.004) (386.933,132.004) (387.692,132.003) (388.450,132.003)
+(389.208,132.003) (389.967,132.003) (390.725,132.003) (391.483,132.003) (392.242,132.002)
+(393.000,132.002)};
+\draw[other] plot coordinates {
+(29.000,95.000) (29.758,94.990) (30.517,94.961) (31.275,94.913) (32.033,94.845)
+(32.792,94.758) (33.550,94.652) (34.308,94.527) (35.067,94.383) (35.825,94.219)
+(36.583,94.037) (37.342,93.836) (38.100,93.617) (38.858,93.379) (39.617,93.122)
+(40.375,92.848) (41.133,92.555) (41.892,92.245) (42.650,91.917) (43.408,91.572)
+(44.167,91.209) (44.925,90.830) (45.683,90.434) (46.442,90.021) (47.200,89.592)
+(47.958,89.148) (48.717,88.687) (49.475,88.212) (50.233,87.721) (50.992,87.215)
+(51.750,86.695) (52.508,86.161) (53.267,85.613) (54.025,85.051) (54.783,84.476)
+(55.542,83.889) (56.300,83.289) (57.058,82.677) (57.817,82.053) (58.575,81.418)
+(59.333,80.772) (60.092,80.115) (60.850,79.449) (61.608,78.772) (62.367,78.086)
+(63.125,77.391) (63.883,76.687) (64.642,75.976) (65.400,75.256) (66.158,74.529)
+(66.917,73.795) (67.675,73.054) (68.433,72.308) (69.192,71.555) (69.950,70.798)
+(70.708,70.035) (71.467,69.268) (72.225,68.497) (72.983,67.722) (73.742,66.944)
+(74.500,66.163) (75.258,65.379) (76.017,64.594) (76.775,63.807) (77.533,63.019)
+(78.292,62.230) (79.050,61.440) (79.808,60.651) (80.567,59.862) (81.325,59.073)
+(82.083,58.286) (82.842,57.500) (83.600,56.716) (84.358,55.934) (85.117,55.155)
+(85.875,54.379) (86.633,53.606) (87.392,52.837) (88.150,52.071) (88.908,51.310)
+(89.667,50.553) (90.425,49.802) (91.183,49.055) (91.942,48.314) (92.700,47.579)
+(93.458,46.850) (94.217,46.127) (94.975,45.411) (95.733,44.701) (96.492,43.999)
+(97.250,43.304) (98.008,42.617) (98.767,41.937) (99.525,41.266) (100.283,40.603)
+(101.042,39.948) (101.800,39.302) (102.558,38.664) (103.317,38.036) (104.075,37.416)
+(104.833,36.806) (105.592,36.205) (106.350,35.614) (107.108,35.033) (107.867,34.461)
+(108.625,33.899) (109.383,33.347) (110.142,32.805) (110.900,32.274) (111.658,31.752)
+(112.417,31.241) (113.175,30.740) (113.933,30.250) (114.692,29.770) (115.450,29.300)
+(116.208,28.841) (116.967,28.392) (117.725,27.954) (118.483,27.526) (119.242,27.109)
+(120.000,26.702) (120.758,26.305) (121.517,25.919) (122.275,25.544) (123.033,25.178)
+(123.792,24.823) (124.550,24.478) (125.308,24.143) (126.067,23.818) (126.825,23.502)
+(127.583,23.197) (128.342,22.902) (129.100,22.616) (129.858,22.339) (130.617,22.072)
+(131.375,21.815) (132.133,21.566) (132.892,21.327) (133.650,21.096) (134.408,20.874)
+(135.167,20.661) (135.925,20.457) (136.683,20.261) (137.442,20.073) (138.200,19.893)
+(138.958,19.721) (139.717,19.556) (140.475,19.400) (141.233,19.251) (141.992,19.109)
+(142.750,18.974) (143.508,18.846) (144.267,18.725) (145.025,18.610) (145.783,18.502)
+(146.542,18.400) (147.300,18.304) (148.058,18.214) (148.817,18.130) (149.575,18.051)
+(150.333,17.977) (151.092,17.909) (151.850,17.846) (152.608,17.788) (153.367,17.734)
+(154.125,17.685) (154.883,17.640) (155.642,17.599) (156.400,17.562) (157.158,17.529)
+(157.917,17.500) (158.675,17.474) (159.433,17.452) (160.192,17.432) (160.950,17.416)
+(161.708,17.403) (162.467,17.392) (163.225,17.384) (163.983,17.378) (164.742,17.374)
+(165.500,17.373) (166.258,17.373) (167.017,17.376) (167.775,17.380) (168.533,17.385)
+(169.292,17.393) (170.050,17.401) (170.808,17.411) (171.567,17.421) (172.325,17.433)
+(173.083,17.445) (173.842,17.459) (174.600,17.472) (175.358,17.487) (176.117,17.502)
+(176.875,17.517) (177.633,17.533) (178.392,17.548) (179.150,17.564) (179.908,17.580)
+(180.667,17.596) (181.425,17.612) (182.183,17.627) (182.942,17.642) (183.700,17.657)
+(184.458,17.672) (185.217,17.686) (185.975,17.700) (186.733,17.713) (187.492,17.725)
+(188.250,17.737) (189.008,17.749) (189.767,17.759) (190.525,17.769) (191.283,17.778)
+(192.042,17.787) (192.800,17.795) (193.558,17.801) (194.317,17.808) (195.075,17.813)
+(195.833,17.817) (196.592,17.821) (197.350,17.824) (198.108,17.825) (198.867,17.826)
+(199.625,17.827) (200.383,17.826) (201.142,17.824) (201.900,17.822) (202.658,17.819)
+(203.417,17.815) (204.175,17.810) (204.933,17.805) (205.692,17.799) (206.450,17.792)
+(207.208,17.784) (207.967,17.776) (208.725,17.766) (209.483,17.757) (210.242,17.746)
+(211.000,17.736) (211.758,17.724) (212.517,17.712) (213.275,17.700) (214.033,17.687)
+(214.792,17.673) (215.550,17.659) (216.308,17.645) (217.067,17.631) (217.825,17.616)
+(218.583,17.601) (219.342,17.585) (220.100,17.570) (220.858,17.554) (221.617,17.538)
+(222.375,17.522) (223.133,17.506) (223.892,17.490) (224.650,17.473) (225.408,17.457)
+(226.167,17.441) (226.925,17.425) (227.683,17.409) (228.442,17.394) (229.200,17.378)
+(229.958,17.363) (230.717,17.348) (231.475,17.333) (232.233,17.318) (232.992,17.304)
+(233.750,17.290) (234.508,17.277) (235.267,17.264) (236.025,17.251) (236.783,17.239)
+(237.542,17.227) (238.300,17.216) (239.058,17.205) (239.817,17.195) (240.575,17.185)
+(241.333,17.176) (242.092,17.167) (242.850,17.159) (243.608,17.152) (244.367,17.145)
+(245.125,17.139) (245.883,17.133) (246.642,17.129) (247.400,17.124) (248.158,17.121)
+(248.917,17.118) (249.675,17.116) (250.433,17.114) (251.192,17.113) (251.950,17.113)
+(252.708,17.113) (253.467,17.115) (254.225,17.116) (254.983,17.119) (255.742,17.122)
+(256.500,17.126) (257.258,17.130) (258.017,17.136) (258.775,17.141) (259.533,17.148)
+(260.292,17.155) (261.050,17.162) (261.808,17.171) (262.567,17.180) (263.325,17.189)
+(264.083,17.199) (264.842,17.210) (265.600,17.221) (266.358,17.232) (267.117,17.245)
+(267.875,17.257) (268.633,17.270) (269.392,17.284) (270.150,17.298) (270.908,17.313)
+(271.667,17.327) (272.425,17.343) (273.183,17.358) (273.942,17.374) (274.700,17.391)
+(275.458,17.407) (276.217,17.424) (276.975,17.442) (277.733,17.459) (278.492,17.477)
+(279.250,17.495) (280.008,17.513) (280.767,17.531) (281.525,17.550) (282.283,17.568)
+(283.042,17.587) (283.800,17.606) (284.558,17.625) (285.317,17.644) (286.075,17.663)
+(286.833,17.682) (287.592,17.701) (288.350,17.720) (289.108,17.738) (289.867,17.757)
+(290.625,17.776) (291.383,17.795) (292.142,17.813) (292.900,17.831) (293.658,17.850)
+(294.417,17.868) (295.175,17.885) (295.933,17.903) (296.692,17.920) (297.450,17.938)
+(298.208,17.954) (298.967,17.971) (299.725,17.987) (300.483,18.003) (301.242,18.019)
+(302.000,18.034) (302.758,18.049) (303.517,18.064) (304.275,18.078) (305.033,18.092)
+(305.792,18.106) (306.550,18.119) (307.308,18.132) (308.067,18.144) (308.825,18.156)
+(309.583,18.168) (310.342,18.179) (311.100,18.189) (311.858,18.199) (312.617,18.209)
+(313.375,18.218) (314.133,18.227) (314.892,18.236) (315.650,18.243) (316.408,18.251)
+(317.167,18.258) (317.925,18.264) (318.683,18.270) (319.442,18.275) (320.200,18.280)
+(320.958,18.285) (321.717,18.289) (322.475,18.292) (323.233,18.296) (323.992,18.298)
+(324.750,18.300) (325.508,18.302) (326.267,18.303) (327.025,18.304) (327.783,18.304)
+(328.542,18.304) (329.300,18.303) (330.058,18.302) (330.817,18.300) (331.575,18.298)
+(332.333,18.296) (333.092,18.293) (333.850,18.290) (334.608,18.286) (335.367,18.282)
+(336.125,18.277) (336.883,18.272) (337.642,18.267) (338.400,18.262) (339.158,18.255)
+(339.917,18.249) (340.675,18.242) (341.433,18.235) (342.192,18.228) (342.950,18.220)
+(343.708,18.212) (344.467,18.204) (345.225,18.195) (345.983,18.186) (346.742,18.177)
+(347.500,18.167) (348.258,18.158) (349.017,18.147) (349.775,18.137) (350.533,18.127)
+(351.292,18.116) (352.050,18.105) (352.808,18.094) (353.567,18.083) (354.325,18.071)
+(355.083,18.059) (355.842,18.048) (356.600,18.036) (357.358,18.023) (358.117,18.011)
+(358.875,17.999) (359.633,17.986) (360.392,17.974) (361.150,17.961) (361.908,17.948)
+(362.667,17.935) (363.425,17.922) (364.183,17.909) (364.942,17.896) (365.700,17.883)
+(366.458,17.870) (367.217,17.857) (367.975,17.843) (368.733,17.830) (369.492,17.817)
+(370.250,17.804) (371.008,17.790) (371.767,17.777) (372.525,17.764) (373.283,17.751)
+(374.042,17.738) (374.800,17.725) (375.558,17.712) (376.317,17.699) (377.075,17.686)
+(377.833,17.673) (378.592,17.660) (379.350,17.647) (380.108,17.635) (380.867,17.622)
+(381.625,17.610) (382.383,17.597) (383.142,17.585) (383.900,17.573) (384.658,17.561)
+(385.417,17.549) (386.175,17.537) (386.933,17.525) (387.692,17.514) (388.450,17.502)
+(389.208,17.491) (389.967,17.480) (390.725,17.468) (391.483,17.458) (392.242,17.447)
+(393.000,17.436)};
+\draw[hot] plot coordinates {
+(29.000,24.407) (29.758,24.403) (30.517,24.392) (31.275,24.374) (32.033,24.349)
+(32.792,24.317) (33.550,24.277) (34.308,24.231) (35.067,24.178) (35.825,24.118)
+(36.583,24.051) (37.342,23.978) (38.100,23.899) (38.858,23.814) (39.617,23.723)
+(40.375,23.626) (41.133,23.524) (41.892,23.417) (42.650,23.305) (43.408,23.188)
+(44.167,23.066) (44.925,22.941) (45.683,22.812) (46.442,22.680) (47.200,22.544)
+(47.958,22.406) (48.717,22.265) (49.475,22.122) (50.233,21.978) (50.992,21.832)
+(51.750,21.685) (52.508,21.538) (53.267,21.391) (54.025,21.244) (54.783,21.098)
+(55.542,20.953) (56.300,20.810) (57.058,20.669) (57.817,20.530) (58.575,20.395)
+(59.333,20.262) (60.092,20.134) (60.850,20.009) (61.608,19.890) (62.367,19.775)
+(63.125,19.667) (63.883,19.564) (64.642,19.468) (65.400,19.379) (66.158,19.297)
+(66.917,19.223) (67.675,19.158) (68.433,19.101) (69.192,19.053) (69.950,19.015)
+(70.708,18.987) (71.467,18.969) (72.225,18.962) (72.983,18.966) (73.742,18.982)
+(74.500,19.010) (75.258,19.050) (76.017,19.102) (76.775,19.168) (77.533,19.247)
+(78.292,19.340) (79.050,19.446) (79.808,19.567) (80.567,19.702) (81.325,19.852)
+(82.083,20.018) (82.842,20.198) (83.600,20.394) (84.358,20.606) (85.117,20.833)
+(85.875,21.077) (86.633,21.337) (87.392,21.614) (88.150,21.907) (88.908,22.216)
+(89.667,22.542) (90.425,22.886) (91.183,23.246) (91.942,23.623) (92.700,24.017)
+(93.458,24.428) (94.217,24.855) (94.975,25.300) (95.733,25.762) (96.492,26.241)
+(97.250,26.736) (98.008,27.248) (98.767,27.776) (99.525,28.321) (100.283,28.882)
+(101.042,29.460) (101.800,30.053) (102.558,30.662) (103.317,31.286) (104.075,31.926)
+(104.833,32.581) (105.592,33.250) (106.350,33.934) (107.108,34.632) (107.867,35.343)
+(108.625,36.069) (109.383,36.807) (110.142,37.558) (110.900,38.322) (111.658,39.097)
+(112.417,39.885) (113.175,40.683) (113.933,41.492) (114.692,42.312) (115.450,43.141)
+(116.208,43.980) (116.967,44.827) (117.725,45.683) (118.483,46.547) (119.242,47.418)
+(120.000,48.297) (120.758,49.181) (121.517,50.072) (122.275,50.968) (123.033,51.868)
+(123.792,52.773) (124.550,53.681) (125.308,54.593) (126.067,55.506) (126.825,56.422)
+(127.583,57.339) (128.342,58.257) (129.100,59.175) (129.858,60.093) (130.617,61.010)
+(131.375,61.925) (132.133,62.838) (132.892,63.748) (133.650,64.654) (134.408,65.557)
+(135.167,66.455) (135.925,67.349) (136.683,68.236) (137.442,69.117) (138.200,69.991)
+(138.958,70.858) (139.717,71.717) (140.475,72.568) (141.233,73.409) (141.992,74.241)
+(142.750,75.062) (143.508,75.873) (144.267,76.673) (145.025,77.461) (145.783,78.237)
+(146.542,79.000) (147.300,79.750) (148.058,80.486) (148.817,81.208) (149.575,81.916)
+(150.333,82.608) (151.092,83.285) (151.850,83.947) (152.608,84.592) (153.367,85.220)
+(154.125,85.831) (154.883,86.425) (155.642,87.002) (156.400,87.560) (157.158,88.100)
+(157.917,88.621) (158.675,89.123) (159.433,89.606) (160.192,90.069) (160.950,90.513)
+(161.708,90.937) (162.467,91.340) (163.225,91.723) (163.983,92.086) (164.742,92.428)
+(165.500,92.749) (166.258,93.048) (167.017,93.327) (167.775,93.584) (168.533,93.820)
+(169.292,94.035) (170.050,94.228) (170.808,94.400) (171.567,94.550) (172.325,94.678)
+(173.083,94.785) (173.842,94.870) (174.600,94.934) (175.358,94.977) (176.117,94.998)
+(176.875,94.997) (177.633,94.976) (178.392,94.933) (179.150,94.869) (179.908,94.784)
+(180.667,94.679) (181.425,94.553) (182.183,94.407) (182.942,94.241) (183.700,94.054)
+(184.458,93.848) (185.217,93.622) (185.975,93.377) (186.733,93.113) (187.492,92.830)
+(188.250,92.529) (189.008,92.209) (189.767,91.871) (190.525,91.516) (191.283,91.143)
+(192.042,90.754) (192.800,90.347) (193.558,89.924) (194.317,89.486) (195.075,89.031)
+(195.833,88.561) (196.592,88.077) (197.350,87.577) (198.108,87.064) (198.867,86.536)
+(199.625,85.996) (200.383,85.442) (201.142,84.875) (201.900,84.297) (202.658,83.706)
+(203.417,83.104) (204.175,82.491) (204.933,81.867) (205.692,81.234) (206.450,80.590)
+(207.208,79.937) (207.967,79.276) (208.725,78.605) (209.483,77.927) (210.242,77.241)
+(211.000,76.548) (211.758,75.848) (212.517,75.141) (213.275,74.429) (214.033,73.711)
+(214.792,72.988) (215.550,72.260) (216.308,71.528) (217.067,70.792) (217.825,70.052)
+(218.583,69.309) (219.342,68.564) (220.100,67.816) (220.858,67.066) (221.617,66.315)
+(222.375,65.563) (223.133,64.810) (223.892,64.056) (224.650,63.302) (225.408,62.549)
+(226.167,61.796) (226.925,61.045) (227.683,60.294) (228.442,59.546) (229.200,58.799)
+(229.958,58.054) (230.717,57.313) (231.475,56.574) (232.233,55.838) (232.992,55.106)
+(233.750,54.377) (234.508,53.653) (235.267,52.933) (236.025,52.218) (236.783,51.507)
+(237.542,50.802) (238.300,50.102) (239.058,49.408) (239.817,48.719) (240.575,48.036)
+(241.333,47.360) (242.092,46.690) (242.850,46.026) (243.608,45.369) (244.367,44.719)
+(245.125,44.077) (245.883,43.441) (246.642,42.813) (247.400,42.193) (248.158,41.580)
+(248.917,40.975) (249.675,40.378) (250.433,39.789) (251.192,39.208) (251.950,38.636)
+(252.708,38.071) (253.467,37.515) (254.225,36.968) (254.983,36.429) (255.742,35.899)
+(256.500,35.377) (257.258,34.864) (258.017,34.360) (258.775,33.864) (259.533,33.377)
+(260.292,32.899) (261.050,32.430) (261.808,31.970) (262.567,31.518) (263.325,31.075)
+(264.083,30.641) (264.842,30.216) (265.600,29.800) (266.358,29.392) (267.117,28.993)
+(267.875,28.602) (268.633,28.220) (269.392,27.847) (270.150,27.482) (270.908,27.126)
+(271.667,26.778) (272.425,26.438) (273.183,26.106) (273.942,25.783) (274.700,25.468)
+(275.458,25.160) (276.217,24.861) (276.975,24.569) (277.733,24.286) (278.492,24.009)
+(279.250,23.741) (280.008,23.480) (280.767,23.226) (281.525,22.979) (282.283,22.740)
+(283.042,22.507) (283.800,22.282) (284.558,22.063) (285.317,21.851) (286.075,21.645)
+(286.833,21.446) (287.592,21.254) (288.350,21.067) (289.108,20.887) (289.867,20.713)
+(290.625,20.544) (291.383,20.382) (292.142,20.225) (292.900,20.073) (293.658,19.927)
+(294.417,19.786) (295.175,19.651) (295.933,19.520) (296.692,19.395) (297.450,19.274)
+(298.208,19.158) (298.967,19.046) (299.725,18.939) (300.483,18.836) (301.242,18.738)
+(302.000,18.643) (302.758,18.553) (303.517,18.466) (304.275,18.383) (305.033,18.304)
+(305.792,18.229) (306.550,18.157) (307.308,18.088) (308.067,18.022) (308.825,17.960)
+(309.583,17.900) (310.342,17.844) (311.100,17.790) (311.858,17.739) (312.617,17.691)
+(313.375,17.645) (314.133,17.602) (314.892,17.561) (315.650,17.522) (316.408,17.486)
+(317.167,17.452) (317.925,17.419) (318.683,17.389) (319.442,17.360) (320.200,17.333)
+(320.958,17.308) (321.717,17.285) (322.475,17.263) (323.233,17.243) (323.992,17.223)
+(324.750,17.206) (325.508,17.189) (326.267,17.174) (327.025,17.160) (327.783,17.147)
+(328.542,17.136) (329.300,17.125) (330.058,17.115) (330.817,17.106) (331.575,17.098)
+(332.333,17.090) (333.092,17.084) (333.850,17.078) (334.608,17.072) (335.367,17.068)
+(336.125,17.063) (336.883,17.060) (337.642,17.057) (338.400,17.054) (339.158,17.052)
+(339.917,17.050) (340.675,17.048) (341.433,17.047) (342.192,17.046) (342.950,17.046)
+(343.708,17.045) (344.467,17.045) (345.225,17.045) (345.983,17.046) (346.742,17.046)
+(347.500,17.047) (348.258,17.047) (349.017,17.048) (349.775,17.049) (350.533,17.050)
+(351.292,17.051) (352.050,17.052) (352.808,17.053) (353.567,17.054) (354.325,17.055)
+(355.083,17.056) (355.842,17.057) (356.600,17.058) (357.358,17.059) (358.117,17.060)
+(358.875,17.061) (359.633,17.062) (360.392,17.063) (361.150,17.063) (361.908,17.064)
+(362.667,17.065) (363.425,17.065) (364.183,17.066) (364.942,17.066) (365.700,17.067)
+(366.458,17.067) (367.217,17.067) (367.975,17.067) (368.733,17.067) (369.492,17.067)
+(370.250,17.067) (371.008,17.067) (371.767,17.067) (372.525,17.066) (373.283,17.066)
+(374.042,17.066) (374.800,17.065) (375.558,17.064) (376.317,17.064) (377.075,17.063)
+(377.833,17.062) (378.592,17.061) (379.350,17.061) (380.108,17.060) (380.867,17.059)
+(381.625,17.058) (382.383,17.057) (383.142,17.056) (383.900,17.054) (384.658,17.053)
+(385.417,17.052) (386.175,17.051) (386.933,17.050) (387.692,17.048) (388.450,17.047)
+(389.208,17.046) (389.967,17.044) (390.725,17.043) (391.483,17.042) (392.242,17.041)
+(393.000,17.039)};
+\draw[other] (263.00,197.00)--(284.00,197.00);
+\node[anchor=west,fill=white,inner sep=2pt] at (289.00,197.00) {$V^{2p}$};
+\draw[hot] (263.00,182.00)--(284.00,182.00);
+\node[anchor=west,fill=white,inner sep=2pt] at (289.00,182.00) {$R$};
+\draw[other] (263.00,82.00)--(284.00,82.00);
+\node[anchor=west,fill=white,inner sep=2pt] at (289.00,82.00) {Peaks at $0$};
+\draw[hot] (263.00,67.00)--(284.00,67.00);
+\node[anchor=west,fill=white,inner sep=2pt] at (289.00,67.00) {Peaks near $ 0.081$};
+\fill[ocean] (29.00,95.00) circle (2.20);
+\fill[ember] (173.88,92.40) rectangle (179.08,97.60);
+\node[] at (407.00,8.00) {$x$};
+\end{tikzpicture}
+\caption{The filter at $m=64$, $p=256$. Panel B shows
+squared magnitudes divided by their respective maxima for
+the equal division in \eqref{splitbounds}. The two peaks occur at different arguments. Both factors of the optimal split peak at zero.
+Only nonnegative inputs near zero are shown.}
+\label{fig:filter}
+\end{figure}
+
+\subsection{A signed optimum at the original cap}
+
+The two values $R(0)=1$ and $R(1)=4^{-p}$ imply an
+amplitude of at least $2-4^{-p}$ for every word expansion
+\cite{D}. The functional $2f(0)-f(1)$ has absolute value
+one on every word. To achieve equality positive coefficients
+must go on words having only even letters, and negative ones
+on words with an odd letter.
+
+Set $C_j=T_{2j}$. Let $a_j$ be the symmetric probability
+mass on the integers given by
+\[
+    \sum_j a_j z^j=\left(\frac{z^{-1}+6+z}{8}\right)^{2p},
+ \qquad d_j=\frac{3a_j+a_{j-m}+a_{j+m}}5 .
+\]
+The cosine expansion is
+\begin{equation}\label{fourier}
+ R=\sum_{j=0}^{2b}(-1)^j c_j C_j,\qquad c_0=d_0,\quad
+             c_j=2d_j\quad(j\ge1).
+\end{equation}
+Its unsigned mass is one. The $a_j$ decrease weakly
+for $j\ge0$, with
+\begin{equation}\label{decay}
+       a_{j+1}\le\frac{2p-j}{2p+j+1}a_j
+                         \quad(0\le j\le 2p).
+\end{equation}
+Indeed each step is the equal mixture of zero and the
+symmetric step with probabilities $1/4,1/2,1/4$.
+Conditionally on $h$ steps of the second kind the
+masses are $4^{-h}\binom{2h}{h+j}$. Take the ratio
+and use $h\le2p$.
+
+For $1\le j<b$, $c_j\ge c_{b-1}$ by the three shifts
+and $|j-m|\le b-1-m$. For $j\ge b-1$ we have
+$c_{j+1}\le c_j/2$ by \eqref{decay}, since
+$b-1-m\ge2p/3$. Use $C_j=2W_j-1$ through $j=b$,
+keeping $C_0=1$. For $b<j\le2b$ use
+\begin{equation}\label{fold}
+ C_j=8W_bW_{j-b}-4W_b-4W_{j-b}-2W_{2b-j}+3,
+                 \qquad W_0=1 .
+\end{equation}
+This is the reflection identity from \cite{D,Windows}.
+It gives two-letter coefficients of the required sign
+since $b$ is even. At a single letter $1\le k<b$,
+multiplication of the coefficient by $(-1)^k$ gives
+$2(c_k-2c_{b+k}-c_{2b-k})\ge0$. At $b$ the coefficient is
+\[
+       2c_b-4\sum_{j>b}(-1)^j c_j-4c_{2b}\ge0
+\]
+by alternating decrease. The constant coefficient is
+\[
+       2c_0-4^{-p}+4\sum_{j>b}(-1)^j c_j-2c_{2b}.
+\]
+It is positive. In fact $a_0\ge1/(4p+1)$,
+$c_0\ge3a_0/5$ and $c_{b+1}\le a_0/32$.
+For the last inequality the smallest shifted index is
+$p-m/2+1\ge3p/4+1$. Use at least $p/4+1$ ratios bounded
+by $3/5$ from $p/2$ onwards in \eqref{decay}.
+This proves the exact signed optimum.
+
+\subsection{Allowing serial terms}
+
+Put $s=b/2$ and $\Delta=\sum_{j\ge s} c_j$. This tail
+is exponentially small in $p$. For example, in the probability
+law of \eqref{fourier} the shift is at most $m$ and
+$s-m\ge p/4$. Apply Hoeffding's inequality to the
+$2p$ independent steps in $[-1,1]$. Use the serial term
+\[
+              q(x)=x\sum_{j<s}(-1)^j c_j C_j(x).
+\]
+It has degree at most $b-1$ and norm at most $S+\Delta$.
+Divide it by that bound. Use parallel words for the rest,
+with \eqref{fold} above $b$. Each omitted cosine costs at
+most $21$ in absolute coefficient sum, since the displayed
+coefficients of \eqref{fold} have that sum. Consequently
+\begin{equation}\label{mixed}
+           S\le\mathcal A_{\rm mix}\le S+22\Delta .
+\end{equation}
+The first inequality is the triangle inequality evaluated
+at a maximizing point. We have $S\asymp p^{-1/2}$ by
+$V^{2p}\le\exp(-p x^2)$ and evaluation at $1/\sqrt p$
+using $B\ge1/5$.
+
+\subsection{Charging for depth}
+
+For the signed expansion above, reflecting or converting
+a frequency $j$ costs at most $21\sqrt{1+j}$ before
+weighting by $c_j$. Since the expected absolute step sum
+before the shift is $O(\sqrt p)$ by its variance, this
+gives $\mathcal W_{\rm word}\lesssim L$.
+
+For the mixed upper bound expand $xR$ in odd Chebyshev
+polynomials. The coefficient at degree $2j+1$ is
+$(-1)^j(d_j-d_{j+1})$. For the serial choices expand $q$ in these odd Chebyshev
+polynomials. This retains the displayed coefficients for
+$j<s-1$ and uses $(-1)^{s-1}d_{s-1}$ at degree $b-1$.
+The parallel tail contributes $(-1)^s d_s$ at that same
+degree. It is essential to truncate $R$ before multiplying
+by $x$. This boundary correction costs at most
+$\sqrt{b}\,\Delta$ before squaring. We have
+\begin{equation}\label{variation}
+  \sum_{j\ge0}\sqrt{1+j}\,|d_j-d_{j+1}|
+                              \lesssim \sqrt{L/p}.
+\end{equation}
+Indeed $a_0\lesssim p^{-1/2}$ by integrating
+$(3/4+\cos t/4)^{2p}$ on the circle, since on $[-\pi,\pi]$
+the integrand is at most $\exp(-c p t^2)$.
+Over the full integers the differences of $a_j$
+have absolute sum $2a_0$ and first absolute moment
+$\sum |j|\,|a_j-a_{j+1}|=O(1)$ by telescoping on the
+two half-lines. The shifted mixture therefore has total
+variation $O(p^{-1/2})$ and first absolute moment
+$O(1+m/\sqrt p)$. Cauchy--Schwarz gives
+\eqref{variation} and $\mathcal W_{\rm mix}\lesssim L/p$.
+
+For the two lower bounds let $f$ stand for $R$ or $xR$
+respectively. A term of depth $d$ has norm at most one
+and degree at most $4d+1$. On $[0,1/2]$ its variation
+between two points at distance $h$ is
+$O(\min(1,(d+1)h))$ by the trigonometric Bernstein
+inequality, hence $O(\sqrt{(1+d)h})$.
+Thus $\mathcal W\gtrsim |f(x)-f(y)|^2/|x-y|$ there.
+Compare zero and $1/\sqrt p$ to get
+$\mathcal W_{\rm word}\gtrsim\sqrt p$ and
+$\mathcal W_{\rm mix}\gtrsim1/\sqrt p$.
+For $m\ge C\sqrt p$ take adjacent extrema of $T_{2m}$
+in $[1/(2\sqrt p),1/\sqrt p]$, separated by $O(1/m)$.
+They exist for large absolute $C$ by cosine spacing.
+The factors $V^{2p}$ and $xV^{2p}$ there have sizes
+$\asymp1$ and $\asymp p^{-1/2}$ respectively, with
+derivatives $O(\sqrt p)$ and $O(1)$. Taking $C$ sufficiently
+large gives variation at least a constant times the
+corresponding size when $B$ changes from $1$ to $1/5$.
+This gives the missing $m$ and $m/p$ bounds.
+It proves Theorem~\ref{filterthm}.
+
+\subsection{The first nonzero correction for a mixed expansion}\label{sec:lift}
+
+The estimate in \eqref{mixed} places the two answers very
+close together. Nevertheless the tail has an unavoidable
+cost. As $p\to\infty$, uniformly in the allowed $m$,
+\begin{equation}\label{lift}
+  \mathcal A_{\rm mix} = S+2\Delta\big(1+O(p^{-1/2})\big).
+\end{equation}
+This holds even if the words have unbounded degree and
+the serial polynomials of degree at most $b$ need not be odd.
+For the latter assertion take odd parts first. The estimate
+concerns an exact identity on $I$.
+
+\paragraph{A linear lower certificate.}
+For an odd polynomial $xU(x)$ let $e_j$ be the coefficients
+of $U$ in the basis $C_j$. For a fixed $y\in[0,1]$ use
+\[
+  L_y(xU)=y U(y)+\sum_{s\le j<b}h_j e_j,\qquad
+  h_j=
+  \begin{cases}
+   2-y(1+C_j(y)), & j\text{ even},\\
+   -2(1+y C_j(y)), & j\text{ odd}.
+  \end{cases}
+\]
+A serial odd polynomial of degree at most $b$ has no
+coefficients in the displayed band after division by $x$.
+Its price under $L_y$ is at most one in absolute value
+if it is a contraction.
+
+For a word $U$ the numbers $e_j$ are nonnegative, of sum one.
+In fact $e_j$ is the probability of $|X-X'|=j$, with $X,X'$
+independent sums of random sublists of its letters, each
+letter included independently with probability $1/2$
+\cite{D,E}. This follows from the Laurent expansion of
+$W_i=(2+z^i+z^{-i})/4$ with $z=\ee^{2\ii\theta}$, $x=\cos\theta$.
+For any subset of $[s,2s)$ the corresponding probability
+is at most $1/2$. Connect two possible sums when their
+distance is in the subset. The graph has no triangles, so
+the neighbor probabilities of adjacent vertices sum to
+at most one. If $Z$ is the neighbor probability of $X$,
+averaging on ordered edges gives $2\mathbb E Z^2\le\mathbb E Z$,
+as required.
+
+Write $E,O$ for the even and odd parts of the band and
+$p_J=\sum_{j\in J}e_j$. Since the odd multipliers are
+nonpositive,
+\[
+     L_y(xU)\le 2p_E+y\left(\sum_{j\notin E} e_j C_j(y)-p_E\right)
+                \le 2p_E+y(1-2p_E)\le 1.
+\]
+In the other direction,
+$U(\sqrt{1-y^2})=\sum_j(-1)^j e_j C_j(y)\ge0$.
+The total odd mass is at most $1/2$ by $U(0)\ge0$.
+Removing the odd indices outside $O$ thus gives
+\[
+ U(y)-2\sum_{j\in O}e_j C_j(y)\ge -(1-2p_O).
+\]
+The even multipliers are nonnegative, hence
+$L_y(xU)\ge-2p_O-y(1-2p_O)\ge-1$.
+We conclude that $\mathcal A_{\rm mix}\ge L_y(xR)$
+for every $y$.
+
+\paragraph{Matching the coefficient two.}
+For $j\ge s$ every shift in \eqref{fourier} is at least
+$s-m\ge5p/16$. Thus by \eqref{decay} the ratios $c_{j+1}/c_j$
+are bounded by an absolute constant below one wherever
+defined. In particular $\sum_{j\ge b} c_j\le C\ee^{-c p}\Delta$.
+Take $y$ maximizing $xR(x)$ on $[0,1]$. We have
+$y\lesssim 1/\sqrt p$ from $S\gtrsim1/\sqrt p$ and
+$S\le y\exp(-p y^2)$. Since $(-1)^jh_j=2+O(y)$,
+this proves the lower estimate in \eqref{lift}.
+
+For the upper estimate use the signed construction of
+\eqref{fold}. Retain as parallel terms only the words
+of total letter sum at least $s$. Call their sum $H$.
+Their absolute coefficient sum is at most
+$2\Delta+O(\ee^{-c p}\Delta)$, since up to frequency $b$
+each positive index contributes one possible singleton
+with coefficient of magnitude $2c_j$, and larger indices
+cost at most $21c_j$. Use $q_*(x)=x(R(x)-H(x))$ as one
+serial choice after normalization. Its degree is at most
+$b-1$. On $0\le x\le C_0/\sqrt p$ its absolute value is at most
+$S+O(\Delta/\sqrt p)$. For $x$ above this range we have
+$xR(x)\le S/2$ with $C_0$ large enough, and
+$|xH(x)|\le O(\Delta)=o(S)$. Oddness covers negative inputs.
+This proves \eqref{lift}.
+
+\subsection{From a polynomial to a measurement budget}\label{sec:budgets}
+
+For $\rho$ positive semidefinite of trace one, all eigenvalues
+are in $[0,1]$. The uniform error when using \eqref{filter}
+in place of $\ee^{-p x^2}B(x)$ is at most $3/(10p)$.
+The error in $\operatorname{tr}(\rho^2 R(\rho))$ is at most
+$1/(2p^{3/2})$. In fact for $0\le x\le1$, the logarithm
+series and $1-\ee^{-v}\le v$ for $v\ge0$ give
+\[
+   0\le \ee^{-p x^2}-V(x)^{2p}
+             \le \tfrac12 p x^4\ee^{-p x^2}.
+\]
+Maximize the last function, and then its product with $x$,
+using $\operatorname{tr}\rho=1$ for the second bound.
+
+We use the sufficient trial count
+$\lceil73780 A^2\rceil$ for sampling error $0.01$ and
+confidence at least $95\%$. This rounds
+$2\log(40)/(0.01)^2$ up to the next multiple of ten before multiplication, as in
+\cite{D}. It follows from Hoeffding's inequality \cite{Hoeffding}
+for independent observations bounded by $A$ in modulus.
+Add any approximation bias separately. We use the same
+rounding rule for every method.
+The smallest count under this rule need not be the actual
+sample complexity.
+
+\paragraph{Certifying the full interval.}
+For the equal division of the $m$ mesh roots in
+\eqref{splitbounds}, put $\beta=\sqrt5/4$,
+$\alpha=\sqrt{1+2\beta}$ and $H(t)=t^2-\alpha t+\beta$.
+The two continuous maxima to verify on $[0,1]$ are
+\begin{equation}\label{normproblems}
+   xR(x),\qquad V(x)^p\, H(t)/H(1),
+          \qquad t=(-1)^{m/4}T_{m/2}(x).
+\end{equation}
+The second maximum is the \emph{squared} cost, since
+the other normalized factor peaks at zero.
+For $x\ge1/2$ use $(7/8)^{2p}$ and $30(7/8)^p$ as upper
+bounds. For $x\le1/m$ the second function is at most one
+since $t=\cos((m/2)\arcsin x)\ge \cos(\pi/4)>\alpha-1$
+and $H(t)-H(1)=(1-t)(\alpha-1-t)$.
+
+On $[0,1/2]$ we use the following bounds for the absolute
+second derivatives, in the same order,
+\[
+ 128(\sqrt p+m^2/\sqrt p),\qquad 1024(p+m^2).
+\]
+To verify them, use $|T_j'|\le2j$, $|T_j''|\le4j^2$
+there, by differentiating the cosine.
+This gives $|B'|\le4m$, $|B''|\le13m^2$.
+For $v=xV^{2p}$, differentiation gives
+$\|v\|\le1/\sqrt p$, $\|v'\|\le5$ and $\|v''\|\le 44\sqrt p$,
+using $x^j V^{2p-2}\le x^j\exp(-p x^2/2)$ for $j\le3$.
+For $V^p$ the corresponding bounds are $1,2\sqrt p,5p$,
+using $V^{p-2}\le\exp(-p x^2/4)$.
+For $H/H(1)$ they are $30,34,20$ on $[-1,1]$.
+Product and chain rules give the stated bounds.
+
+The reader encloses endpoint values by integer arithmetic
+at scale $2^{144}$ and adds the linear interpolation error
+$M h^2/8$ for interval width $h$ and derivative bound $M$.
+It bisects until every interval is certified. Lower values
+come from two proposed points. The point used for the
+mixed lower bound may be different.
+The signed coefficients have common denominator $5\cdot8^{2p}$.
+The producer differentiates the generating function for the
+walk, and the reader multiplies its Laurent factors. The
+reader verifies the expansions frequency by frequency,
+including the boundary at $b-1$ in the mixed calculation.
+For the original decomposition in \cite[Appendix~E]{M}
+we use its descending recurrence at width two, collecting
+equal words. Multiplying out each schedule checks that all
+these comparisons use the same polynomial.
+
+For the first mixed schedule the normalizer is the
+upper bound on $S$ plus $\Delta$. In this cohort, where that estimate
+leaves different trial counts under either error budget we use $q_*$
+and $L_y$. The reader converts $q_*$ to integer power
+coefficients with the same denominator as the words.
+On each subinterval affinely rescaled to $[-1,1]$ the
+sum of absolute power coefficients bounds the absolute
+value throughout. Bisection proves the proposed upper
+bound. A rational evaluation of $L_y$ proves the matching
+lower \emph{trial count}.
+
+To check the effect of demanding an accuracy on the scale
+of the observable, we also use sampling error $1/(40\sqrt p)$
+and the sufficient count $\lceil11805\,p A^2\rceil$.
+Here the maximum trace signal exceeds twice the sampling
+error. For example at rank $r=\lceil\sqrt p\rceil$ the
+maximally mixed state gives $R(1/r)/r$. Use
+$V(1/r)^{2p}\ge (1-1/(2p))^{2p}>1/3$ and
+$1/r\ge (5/6)/\sqrt p$.
+The second error budget uses the same schedules and
+the same tests for their amplitudes.
+
+The resource table also encloses $W$ for particular
+expansions. The lower endpoints in these columns concern
+the specified expansion only. An optimum over all expansions
+may be lower. Mixed trial counts and mean query charges
+use the entire serial polynomial as one term. The mixed
+weighted calculation instead samples the odd Chebyshev
+terms separately. All trial counts concern the sufficient
+Hoeffding prescription for sampling error alone.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Independent trials for the Gaussian filter at $95\%$
+confidence. With sampling error $0.01$, the optimal direct
+product always takes $73\,780$ and the optimal signed sum
+$295\,120$ under this rule. The next columns compare equal
+division of the oscillating roots, the recurrence of
+\cite[Appendix~E]{M}, and the optimal mixed count at that error.
+Only the last column uses error $1/(40\sqrt p)$.}
+\label{tab:comb}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Sampling error $0.01$}&Scaled error\\
+\cmidrule(lr){4-6}\cmidrule(l){7-7}
+$m$ & $p$ & Depth $b$ & Equal split & Appendix E & Mixed & Mixed\\
+\midrule
+4 & 32 & 34 & 73\,780 & 60\,010\,787 & 309 & 1\,582\\
+16 & 64 & 72 & 244\,298 & 71\,936\,759 & 51 & 516\\
+32 & 128 & 144 & 1\,913\,550 & 75\,892\,268 & 68 & 1\,379\\
+64 & 256 & 288 & 8\,182\,269 & 78\,610\,681 & 52 & 2\,126\\
+128 & 512 & 576 & 20\,498\,515 & 80\,546\,247 & 25 & 1\,982\\
+64 & 1\,024 & 1\,056 & 240\,687 & 81\,883\,725 & 4 & 507\\
+256 & 1\,024 & 1\,152 & 34\,751\,099 & 81\,924\,176 & 13 & 2\,123\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In all $21$ cases, the lower and upper bounds give the
+same integer mixed count at each of the two tolerances.
+The two bounds on amplitude need not agree.
+Table~\ref{tab:comb} shows a selection.
+For $(m,p)=(64,256)$, moving the oscillating roots to
+one factor reduces the prescription from $8\,182\,269$
+to $73\,780$ trials. The best signed sum still needs
+$295\,120$ under the rule. Including one bounded serial
+polynomial in the expansion brings it down to $52$.
+
+At $(m,p)=(64,1024)$, for example, $S<0.006472$
+and the trace approximation bound is below $0.000016$.
+Returning zero for every state already estimates the
+Gaussian trace to within $0.01$. The four mixed trials
+in Table~\ref{tab:comb} therefore have a meaning only under
+the stated rule for an exactly unbiased polynomial estimator.
+
+For a new input the reader returns a bracket. The producer
+tries the more expensive tightening if either budget gives
+distinct integer counts and $p\le160$. The two endpoints
+need not coincide on a new case.
+
+\section{Scope and reproducibility}
+
+Theorem~\ref{main} only needs one well-placed sublist.
+It gives no improvement on \eqref{open} when there is a
+large angular gap. A possible next step is to replace global
+coverage by coverage just where one factor might attain a
+large value. This requires controlling a change in the
+maximizer as roots are reassigned. The unrestricted
+two-factor exponent remains open.
+
+For a specified input, Section~\ref{sec:curves} optimizes
+the mesh parameter. To optimize the actual factor cost,
+one can instead use the allocation certificates of
+\cite{D,Windows}. In the filter example the explicit
+factorization attains the universal lower bound of one.
+The mixed comparison shows why optimal direct cost alone
+cannot rank all estimators. The calculations here use
+ideal independent outcomes. They do not measure gate
+counts, implementation noise or device performance.
+
+The \href{https://github.com/nazeeh111/open-physics/tree/43d527f88372364ecb34b38f392d7bad68f5f004/problems/parallel-qsp}{archived software and data}
+include the inputs, individual certificates and both tables.
+From the \texttt{software} directory run
+\begin{verbatim}
+python3 -BO mesh_batch.py ../meshes
+python3 -BO comb_batch.py ../combs
+\end{verbatim}
+These commands check all cases and rebuild the table entries
+in memory using the Python standard library. With a fresh
+output directory and \texttt{--build} they generate new
+certificates and recheck existing ones on restart.
+The figures are embedded as vector drawings. The script
+\texttt{figures\_mesh\_wave.py mesh} regenerates them.
+The Lean module \texttt{PQSP.Mesh} checks selected steps
+including the moving intervals, graph certificate, integer
+count identities and inequalities for the filter. The
+potential estimates, construction and asymptotics are
+proved here on paper.
+
+\section*{Acknowledgments}
+Martyn, Rossi, Cheng, Liu and Chuang introduced the parallel
+factorization problem and its measurement model.
+The proof builds on the energy construction of \cite{Energy}
+and the angular methods of \cite{Q,Stability,Spread}.
+Generative AI assisted with the mathematics, programming,
+figures, exposition and internal proof checks.
+This preprint has not undergone external peer review.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+
+\bibitem{D}
+N.~Abdul-Hadi, \emph{Direct factorization costs in parallel quantum
+signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/ef771431e53f2358ba0c98cc52247d560a146083/problems/parallel-qsp/paper/direct.pdf}
+{Archived version}.
+
+\bibitem{E}
+N.~Abdul-Hadi, \emph{A near-linear bound for two-thread polynomial
+factorization in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/ef771431e53f2358ba0c98cc52247d560a146083/problems/parallel-qsp/paper/endpoints.pdf}
+{Archived version}.
+
+\bibitem{Q}
+N.~Abdul-Hadi, \emph{Quantitative bounds for direct polynomial
+factorization in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/ef771431e53f2358ba0c98cc52247d560a146083/problems/parallel-qsp/paper/quantitative.pdf}
+{Archived version}.
+
+\bibitem{Energy}
+N.~Abdul-Hadi, \emph{Balancing roots and certifying optimal splits in
+parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/ef771431e53f2358ba0c98cc52247d560a146083/problems/parallel-qsp/paper/energy.pdf}
+{Archived version}.
+
+\bibitem{Stability}
+N.~Abdul-Hadi, \emph{Stability and concentration for optimal
+direct factorization in parallel quantum signal processing},
+preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/ef771431e53f2358ba0c98cc52247d560a146083/problems/parallel-qsp/paper/stability.pdf}
+{Archived version}.
+
+\bibitem{Windows}
+N.~Abdul-Hadi, \emph{Root allocation and exact optimization in
+parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/ef771431e53f2358ba0c98cc52247d560a146083/problems/parallel-qsp/paper/windows.pdf}
+{Archived version}.
+
+\bibitem{Spread}
+N.~Abdul-Hadi, \emph{An interval count bound for direct
+factorization in parallel quantum signal processing},
+preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/ef771431e53f2358ba0c98cc52247d560a146083/problems/parallel-qsp/paper/spread.pdf}
+{Archived preprint}.
+
+\bibitem{Clusters}
+N.~Abdul-Hadi, \emph{Optimal polynomial factorization at
+four root locations}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/clusters/clusters.pdf}
+{Archived version}.
+
+\bibitem{B}
+P.~B.~Borwein, \emph{Exact inequalities for the norms of factors of
+polynomials}, Canad. J. Math. \textbf{46} (1994), 687--698.
+\doi{10.4153/CJM-1994-038-8}.
+
+\bibitem{CAS}
+D.~Cugini, T.~A.~Atif and Y.~Suba\c{s}{\i},
+\emph{Resource-optimal importance sampling for randomized quantum algorithms},
+\arx{2603.13495}.
+
+\bibitem{Hoeffding}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random
+variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\doi{10.1080/01621459.1963.10500830}.
+
+\bibitem{M}
+J.~M.~Martyn, Z.~M.~Rossi, K.~Z.~Cheng, Y.~Liu and I.~L.~Chuang,
+\emph{Parallel quantum signal processing via polynomial factorization},
+Quantum \textbf{9} (2025), 1834. \doi{10.22331/q-2025-08-27-1834}.
+\arx{2409.19043}.
+
+\bibitem{MSK}
+K.~Muramatsu, R.~Senda and A.~Kawachi,
+\emph{Analysis of measurement cost via polynomial factorization in
+parallel quantum signal processing}, QIT55, poster, November 5, 2026.
+\href{https://ken.ieice.org/ken/paper/20261105y2a6/eng/}{IEICE meeting abstract}.
+
+\bibitem{PR}
+I.~E.~Pritsker and S.~Ruscheweyh, \emph{Inequalities for products of
+polynomials I}, Math. Scand. \textbf{104} (2009), 147--160.
+\arx{1307.5455}.
+
+\bibitem{RC}
+Z.~M.~Rossi and I.~L.~Chuang, \emph{Multivariable quantum signal
+processing (M-QSP): prophecies of the two-headed oracle},
+Quantum \textbf{6} (2022), 811. \doi{10.22331/q-2022-09-20-811}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,179 @@
+\section{A bound that uses the distribution of the roots}\label{intro}
+
+For a polynomial $P$ on $I=[-1,1]$, let $\norm P$ denote its
+uniform norm. A product of polynomials can be small even
+if some factors are large. When the factors are implemented
+in separate circuits, each has to be rescaled using its
+own maximum. The question here is how small one can make
+the product of these maxima by choosing which roots go
+into each factor.
+
+Write a root as $z=\cos(\phi+\ii b)$ with $0\le\phi\le\pi$.
+We call $\phi$ its angle and $|b|$ its angular height.
+Each occurrence counts separately. Conjugating a root
+changes neither quantity nor its distance from any point
+of $I$. Thus we may work with upper half-plane
+representatives and conjugate individual roots back after
+the split. We use natural logarithms.
+
+\begin{theorem}[Angular count]\label{thm:uniform}
+Let $P$ be a monic polynomial of degree $n\ge1$, and
+let $k\ge2$ be an integer. Suppose that for some
+$1/n\le g\le1$ and integer $m\ge1$, every closed interval
+of length $g$ in $[0,\pi]$ contains the angles of at least
+$m$ roots of angular height at most $g$. Put
+\[
+                   D=\frac{ng}{\min(k,m)} .
+\]
+Then $P$ factors into $k$ monic polynomials of degree at
+most $\lceil n/k\rceil$ with
+\begin{equation}\label{uniform}
+        \prod_{i=1}^{k}\norm{P_i}\le (C D^{1-a})^{k-1}\norm P
+\end{equation}
+for absolute constants $C$ and $a>0$.
+\end{theorem}
+
+One eligible root per interval gives $D=ng$. Once there
+are $k$ per interval, $D=ng/k$. No upper bound is assumed
+on the local count, and all remaining roots can be arbitrary.
+Integrating the count over left endpoints gives
+$(\pi-g)m\le ng$. In particular $D>1$.
+Figure~\ref{fig:angles} illustrates the two roles of $g$.
+
+\input{angles}
+
+\subsection{Globally nonnegative responses}
+Let $R$ be real of degree $2n$, nonnegative on the real
+line and normalized by $\norm R=1$. Take one upper
+representative from each conjugate pair and half of each
+real multiplicity. Their monic product $P$ satisfies
+$R=|P|^2/\norm P^2$. For these responses write
+\[
+ K_k(R)=\min\left\{\prod_{i=1}^k\norm{F_i}: R=\prod_{i=1}^k|F_i|^2\text{ on }\R,\quad
+ F_i\in\C[x],\quad \deg F_i\le\lceil n/k\rceil\right\}.
+\]
+Comparing zero multiplicities and the leading coefficients
+shows that this is exactly the least ratio
+$\prod_i\norm{P_i}/\norm P$ for a partition of the list
+under the degree cap \cite[Section~1]{Direct}.
+Conjugating any chosen occurrence has no effect on the norms.
+
+\begin{theorem}[Approximation at the original degree]\label{thm:approx}
+Let $R$ be any such response, $0<\delta\le1$, and
+$\Lambda=1+\log(1/\delta)$. There is a normalized,
+globally nonnegative real polynomial $\widetilde R$
+of degree exactly $2n$ with
+\begin{equation}\label{approxbound}
+  \norm{\widetilde R-R}\le\delta,\qquad
+  K_k(\widetilde R)\le
+        \left[C(1+\Lambda/k)^{1-a}\right]^{k-1}.
+\end{equation}
+The constants are absolute. Evenness can be preserved.
+\end{theorem}
+
+For example, when $k$ is of order $\Lambda$ or larger,
+the base of the upper bound in \eqref{approxbound} stays
+bounded. The constants obtained in the proof are large.
+The result describes growth rates and gives no useful
+numerical cutoff for a particular factorization.
+
+\subsection{What is being bounded}
+Martyn, Rossi, Cheng, Liu and Chuang \cite[Section~3]{Martyn}
+introduced the direct factorization cost in parallel
+quantum signal processing. Muramatsu, Senda and Kawachi
+\cite{MSK} compare measurement proxies from sampled
+factorizations of an entropy polynomial. We study
+the minimum over all partitions of one list.
+In an ideal direct experiment that implements
+$|F_i(x)|^2/\norm{F_i}^2$ at each slot, their product
+is the response divided by $K^2$, where
+$K=\prod_i\norm{F_i}$. If a bounded shot in $[-1,1]$
+estimates the divided signal, independent averaging to
+additive error $\eta$ after rescaling has the sufficient
+upper bound $K^4/(M\eta^2)$ on the probability of
+error at least $\eta$ with $M$ shots. This follows from
+Chebyshev's inequality. For a density matrix $\rho$ the
+change of the observable $\operatorname{tr}(\rho^k R(\rho))$
+under the perturbation is at most $\delta$ by diagonalization.
+There is no claim of a necessary measurement count or a
+computational lower bound for a different estimator.
+
+Theorem~\ref{thm:uniform} improves the first power of $ng$
+up to logarithms for a sparse mesh in
+\cite[Theorem~1.1]{M}. That result gives
+$C_k(ng)^{k-1}\log^{C_k}(10ng)$ for fixed $k$.
+The unrestricted result of \cite[Theorem~8.1]{F} gives
+an absolute power saving on the scale $\lceil n/k\rceil$
+without a count condition. Combining the estimates by
+taking their minimum would still leave the old mesh
+power when $n$ is very large relative to $ng$.
+Here the saving is on $D$ and the base constant is
+independent of the number of factors.
+
+The logarithmic order in precision and width was already
+determined in \cite[Section~1, equation~(7)]{Trade}. Specifically, for $n=kq$, $0<\delta\le1/8$,
+the log of one plus the worst minimum there is of order
+\[
+                k\log\big(2+\min(q,k^{-1}\log(1/\delta))\big).
+\]
+That formulation permits any approximating product under
+the degree cap, with no normalization or exact-degree
+requirement on the output. Its lower bounds therefore
+also apply here. We prove the strict power in
+\eqref{approxbound} under both requirements.
+In Section~\ref{precision} we compare it with a lower
+power having constants uniform in $k$. The sharp power
+remains open even for two factors.
+
+\subsection{A split with prescribed degrees}
+A list has a mesh of size $g$ if it satisfies the count
+hypothesis with $m=1$. We first prove a two-part statement.
+The two degrees need not be equal.
+
+\begin{theorem}\label{thm:split}
+There are absolute constants $a>0$, $C$ and $Q_0$ with the
+following properties. Let $P$ be a monic polynomial of degree
+$n\ge2$ whose roots have a mesh of size $1/n\le g\le1$.
+Write $Q=ng$. For every integer $n/3\le h\le 2n/3$ there is a
+split $P=P_1P_2$ with degrees $h,n-h$ and
+\[
+                 \norm{P_1}\norm{P_2}\le C Q^{1-a}\norm P .
+\]
+If $Q\ge Q_0$ and $G=g(\log(10Q))^{20000}\le10^{-10}$,
+each part contains roots of heights at most $G$ with angular
+gaps at most $C G$, including the gaps to $0,\pi$.
+\end{theorem}
+
+\subsection{Plan of the proof}
+The starting points are the averaging rule and primary
+groups from \cite{M}, and the comparison of a local
+energy decrease with a rounding error from \cite{F}.
+For ease of reference, the sections of \cite{F} used
+here are Section~2 on groups at several scales, Section~3
+on root assignments, Section~4 on energy comparisons,
+Sections~5--6 on grid rounding and the energy saved at
+a base, and Section~7 on the change at one end.
+Here a \emph{base} means one residual root whose label is
+chosen in the energy minimization.
+
+Many roots can be much higher than the mesh
+and can lie at arbitrarily many angles. They are treated by
+the same continuous angular density as in \cite{M}. Only the
+low roots are used to minimize the energy. At the scale of
+each primary mesh cell one can trade real amounts with the other
+primary cells. This gives a common potential level. Close to
+a root a large potential is controlled by variations supported
+in one primary cell. We have to compare the control gained in
+that cell with the cost of rounding throughout the entire
+interval. Absolute summation of first moments here would
+erroneously introduce a factor depending on $\log n$.
+
+Sections~\ref{coordinates}--\ref{finalsplit} prove
+Theorem~\ref{thm:split}. Simply repeating that theorem
+would enlarge the mesh at each generation. Instead,
+Section~\ref{uniformsec} chooses one set of tests on the
+full polynomial and keeps them throughout the splitting
+tree. We control the discrepancy of the assigned roots
+against smooth functions to show that the required local
+groups can always be found again. The signed test errors
+then add over the tree, with no cost for changing tests.

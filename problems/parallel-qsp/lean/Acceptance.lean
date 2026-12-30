@@ -195,3 +195,74 @@ example : ⌈73780 * (3758112881/(3758096384:ℝ))^2⌉₊ = 73781 :=
 #print axioms PQSP.Mismatch.block
 #print axioms PQSP.Mismatch.final_interval
 #print axioms PQSP.Mismatch.transition
+#print axioms PQSP.Mesh.move
+#print axioms PQSP.Mesh.path
+#print axioms PQSP.Mesh.width
+#print axioms PQSP.Mesh.cut
+#print axioms PQSP.Mesh.crossing
+#print axioms PQSP.Mesh.fold
+#print axioms PQSP.Mesh.odd_bound
+#print axioms PQSP.Mesh.word_dual
+#print axioms PQSP.Mesh.singleton
+#print axioms PQSP.Mesh.unit
+#print axioms PQSP.Mesh.preserve
+#print axioms PQSP.Mesh.tuple
+#print axioms PQSP.Mesh.counts
+#print axioms PQSP.Mesh.centered
+#print axioms PQSP.Wave.damp
+#print axioms PQSP.Wave.average
+#print axioms PQSP.Wave.reflected
+#print axioms PQSP.Wave.three
+#print axioms PQSP.Wave.fee
+#print axioms PQSP.Wave.symmetry
+#print axioms PQSP.Wave.no_triangle
+#print axioms PQSP.Wave.half
+#print axioms PQSP.Wave.band
+#print axioms PQSP.Wave.contrast
+#print axioms PQSP.Wave.mixture
+
+#check PQSP.Packets.feasible
+#print axioms PQSP.Packets.feasible
+#check PQSP.Packets.ordered
+#print axioms PQSP.Packets.ordered
+#check PQSP.Packets.spread
+#print axioms PQSP.Packets.spread
+#check PQSP.Packets.gain
+#print axioms PQSP.Packets.gain
+#check PQSP.Packets.separate
+#print axioms PQSP.Packets.separate
+#check PQSP.Packets.secant
+#print axioms PQSP.Packets.secant
+#check PQSP.Packets.deficit
+#print axioms PQSP.Packets.deficit
+#check PQSP.Packets.choose
+#print axioms PQSP.Packets.choose
+#check PQSP.Packets.singletons
+#print axioms PQSP.Packets.singletons
+
+#check PQSP.Lines.nearest
+#print axioms PQSP.Lines.nearest
+#check PQSP.Lines.directed
+#print axioms PQSP.Lines.directed
+#check PQSP.Lines.slab
+#print axioms PQSP.Lines.slab
+#check PQSP.Lines.first_jump
+#print axioms PQSP.Lines.first_jump
+#check PQSP.Lines.diagonal
+#print axioms PQSP.Lines.diagonal
+#check PQSP.Lines.second_jump
+#print axioms PQSP.Lines.second_jump
+#check PQSP.Lines.halves
+#print axioms PQSP.Lines.halves
+#check PQSP.Lines.base
+#print axioms PQSP.Lines.base
+#check PQSP.Lines.ray
+#print axioms PQSP.Lines.ray
+#check PQSP.Lines.balance
+#print axioms PQSP.Lines.balance
+#check PQSP.Lines.parabola
+#print axioms PQSP.Lines.parabola
+#check PQSP.Lines.intersection
+#print axioms PQSP.Lines.intersection
+#check PQSP.Lines.large_norm
+#print axioms PQSP.Lines.large_norm

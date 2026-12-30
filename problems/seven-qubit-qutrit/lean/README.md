@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 568 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 616 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,34 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Small spans of local errors
+
+[LocalSpans](Q733/LocalSpans.lean) adds 16 theorems for the [local error span paper](../reach/reach.pdf).
+
+* The algebra of the minimum includes recovery of a pair entry, the inverse jump, and the implication from all one-point deletions with complex bilinear squares. The latter does not take positivity of those squares for granted.
+* The four-line equations and independence of the four excitation maps appear with their nonzero and distinctness assumptions. The two-pair equations are separate.
+* The seven-site application includes the determinant of the pairing built from two linear forms, the zero scalar conclusion on three columns, the strict field gap and the last dimension inequality.
+* Six applications in [Acceptance.lean](Acceptance.lean) check the public types. The general rank and orbit theorems, the derivation of the tensor and operator identities and the interpretations of the scalar hypotheses are proved separately in the paper. See [independent checks](../reach/README.md#reproduction).
+
+## Completing a codeword
+
+[FanoLines](Q733/FanoLines.lean) adds 13 theorems for the [completion paper](../fano/fano.pdf).
+
+* The two polynomial cases use the cubed determinant and the simultaneous zeros on the proportional chart. The circle calculation forces a repeated point under the stated equalities.
+* The spinor calculation uses the bilinear null identity and its polarization to prove a zero determinant from the first moments. It includes the exceptional case of opposite coefficients.
+* The final scalar equations force the two endpoint probabilities to equal $1/8$ and the relative amplitude to have unit modulus. The last lemma checks the numerical obstruction from an upper bound on the extra directions.
+* [Acceptance.lean](Acceptance.lean) applies five of these results from outside the module. The orbit and rank calculations, quantum identities, interpretation of the scalar hypotheses and classification of companions are checked separately in the [paper and programs](../fano/README.md#reproduction).
+
+## Pair spectrum
+
+[PairSpectrum](Q733/PairSpectrum.lean) adds 19 theorems for the [pair spectrum paper](../spectrum/spectrum.pdf).
+
+* Given the local swap equations and three independent pairs of slices, any two solutions of the tensor equations are proportional if the first is nonzero. The proof writes the solution as a traceless matrix acting at one site, then uses the other two sites to deduce commutation.
+* The scalar and finite-sum statements include both spectral thresholds, the inequality on three determinants from bounds on singular values, the sum of absolute residuals and the strict contradiction in the outside-pair comparison.
+* Five independent consumer statements in [Acceptance.lean](Acceptance.lean) check the expected types. The kernel verifies these applications without additional axioms.
+
+The spin identities, the derivation of the slice equations, the quantum interpretation of the inequalities, the integer certificate files and the Pauli-check cases have separate arguments in the [paper](../spectrum/spectrum.pdf) and [verification programs](../spectrum/checks/README.md).
 
 ## Pair marginals and commuting observables
 

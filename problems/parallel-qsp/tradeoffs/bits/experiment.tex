@@ -1,0 +1,170 @@
+\section{The statistical experiment}\label{sec:experiment}
+
+Let $\lambda=(\lambda_1,\lambda_2,\ldots)$ be the eigenvalues
+of $\rho$ in decreasing order, padded with zeros.
+The positive entries sum to one. They are finite in number,
+and that number is the rank. We assume a known upper bound
+$2\le d\le\infty$, with $d=\infty$ permitting all finite ranks.
+The estimator receives no extra information about the dimension.
+Even when an ambient dimension is fixed, zero padding allows
+comparisons of any two ranks within that dimension.
+
+Each round uses $k$ fresh copies of $\rho$. For slot $i$ we
+choose an amplitude $F_i$ of degree at most $q$ such that
+$\prod_i |F_i(t)|^2=R(t)$ on the real line. The probability
+of local success on an eigenvector is
+$|F_i(t)|^2/\norm{F_i}^2$ at its eigenvalue $t$.
+We assume access to these effects evaluated at $\rho$ as in
+\cite[Section~21]{Tradeoffs}. Implementing a signal oracle and
+synthesizing a circuit for an effect are separate costs. In
+particular we place no extra parity condition on the amplitudes.
+We count trials with these fixed effects, so $N$ trials consume
+$kN$ input copies in addition to any resources for the oracle.
+
+\subsection{Every exact assignment}
+
+The degree of $R$ is $2kq$ and all its zeros are real. Thus
+each slot must have degree $q$, and comparison of zeros shows
+that, up to nonzero constants, its amplitude is
+\begin{align}
+ Q_{ab}(t)&=t^{q-a-b}(1-t)^a(1+t)^b,
+ \qquad a,b\ge0,\quad a+b\le q,\label{eq:row}\\
+ C&=((a_i,b_i))_{i=1}^k,\qquad \sum_i a_i=\sum_i b_i=m=k/2.\notag
+\end{align}
+The nonnegative counts are integers. Call $(a_i,b_i)$ a
+\emph{row} and $C$ an \emph{allocation}. The success effects
+and the normalization factor are
+\begin{equation}\label{eq:payoff}
+ w_{ab}(t)=\frac{|Q_{ab}(t)|^2}{\norm{Q_{ab}}^2},
+ \qquad A_C=\prod_{i=1}^k\norm{F_i}^2
+       =p^{-k}\prod_{i=1}^k\norm{Q_{a_i b_i}}^2 .
+\end{equation}
+The example in \cite[Section~1.2]{Rates} uses $k=4$ and $q=12$
+in this family to compare two choices of the endpoint factors.
+As a function of $t^2$, the filter is proportional to a Bernstein
+basis polynomial. This beta shape occurs also in a different
+application, spectral graph filters \cite[Section~3.2]{Tang}.
+The separated allocation uses $m$ copies of each of $(1,0)$
+and $(0,1)$. For example, it is forced when every slot's count
+of each of the three types of root must differ from the mean by
+at most $D$ with $1/2\le D<1$. The mean count of zero roots
+is $q-1$ and the two other means are $1/2$ each.
+
+For later use the extreme normalizations, with no count
+restriction, are
+\begin{equation}\label{bs:extremes}
+ \min_C A_C=\left(\frac{B}{p}\right)^k,\quad
+ B=\frac2q(1-2/q)^{(q-2)/2},\qquad
+ \max_C A_C=(4/p)^k ,
+\end{equation}
+with $0^0=1$. To see this write $j=\min(a,b)$, $s=|a-b|$.
+At the better of the two points $\pm t$, $0<t<1$, the modulus
+is
+\[
+         t^{q-2j}(1-t^2)^j\big((1+t)/t\big)^s .
+\]
+The log supremum of the first two terms is convex in $j$,
+as a supremum of affine functions, with values $0,\log B$ at
+$0,1$. For integer $j$ this gives $\norm{Q_{ab}}\ge 2^s B^j$.
+Since $\sum_i(a_i+b_i)=k$ and $B\le1$, the minimum in
+\eqref{bs:extremes} follows, attained by $m$ copies each
+of $(0,0)$ and $(1,1)$. The upper bound
+$\norm{Q_{ab}}\le2^{a+b}$ is attained row by row in the
+separated allocation. In particular $\min_C A_C\to2^k$
+at fixed $k$.
+
+\subsection{What one trial reveals}
+
+Conditional on the chosen allocation $C$, the retained bit
+$J_{\rm s}$ is Bernoulli with mean
+\begin{equation}\label{eq:joint}
+       S_C=\prod_{i=1}^k
+               \left(\sum_j \lambda_j w_{a_i b_i}(\lambda_j)\right).
+\end{equation}
+This follows by independence on $\rho^{\otimes k}$. In the
+controlled cyclic permutation implementation the same
+formula holds after summing over the control sign $\sigma$.
+Put the cycle before the local tests
+as in \cite[(170)]{Tradeoffs}. If $V_k$ cycles the inputs,
+the two branches use
+the identity and $V_k$. Their diagonal blocks agree by
+permutation invariance. The off-diagonal trace contracts all
+the eigenvector indices around the cycle \cite{Quek,Tradeoffs}.
+Writing $T=\sum_j \lambda_j^k R(\lambda_j)$, we get
+\[
+ \Pr(J_{\rm s}=1,\sigma=s)=
+       \tfrac12(S_C+s\,T/A_C),\qquad s\in\{-1,1\}.
+\]
+Thus the signed variable $A_C J_{\rm s}\sigma$ is unbiased for $T$.
+Once the sign is discarded, the controlled permutation can be
+omitted altogether without changing the law of the bit.
+
+Expanding the product in \eqref{eq:joint}, constant tuples of
+indices contribute exactly $T/A_C$. Equal eigenvalues
+at distinct indices still give different labels in this
+expansion. Call the remaining contribution $E_C$.
+At fixed $k$ there is $c>0$ such that
+\begin{equation}\label{bs:rare}
+                  0\le E_C=S_C-T/A_C\lesssim_k \exp(-c q)
+\end{equation}
+uniformly over the allocations and rank bounds.
+Indeed every nonconstant tuple uses at least one eigenvalue
+at most $1/2$. On $[0,1/2]$ the local effects are
+$O_k(\exp(-cq))$ since $a+b\le k$ and $\norm{Q_{ab}}\gtrsim_k
+q^{-k}$ by evaluating at $1-1/q$. Sum the product of label
+masses and use the other effects' upper bound of one.
+As $0\le T\le1$, \eqref{bs:extremes} and \eqref{bs:rare}
+give $S_C\le 1/2$ for sufficiently large $q$ at fixed $k$.
+Here $u\lesssim_k v$ means $u\le C_k v$ with $C_k$ depending
+only on $k$, and $\asymp_k$ denotes bounds in both directions.
+Unmarked logarithms are natural.
+
+\subsection{Accuracy and testing}\label{sec:testing}
+
+At each step $C$ may depend on earlier bits, previous allocations
+and private randomness. No other data are available. We allow
+arbitrary classical postprocessing. For
+\[
+             0<\eta\le1/48,\qquad 0<\delta\le1/16
+\]
+the minimax trial count is the least fixed $N$ permitting
+absolute error at most $\eta$ with probability at least
+$1-\delta$ for every admissible state. We assign value infinity
+when no such $N$ exists.
+
+We record the elementary form of a familiar connection between
+statistical accuracy and separation in Hellinger distance
+\cite{DL}. For two success probabilities $s,s'\le1/2$ write
+$\gamma=\sqrt{ss'}+\sqrt{(1-s)(1-s')}$ for their affinity. Then
+$\gamma\ge1/2$ and
+\[
+  (\sqrt s-\sqrt{s'})^2\le2(1-\gamma)
+                    \le2(\sqrt s-\sqrt{s'})^2 .
+\]
+For the upper bound, the absolute difference of the square
+roots of the two failure probabilities is no larger than that
+for success. If $|\sqrt{S_C}-\sqrt{S_C'}|\le h$ for every
+permitted allocation, the conditional affinity at any
+common history is at least $\exp(-2h^2)$. To include
+randomization we can expose the random seed, whose law is
+the same for both states. Summing from the last bit backwards
+gives transcript affinity at least $\exp(-2Nh^2)$.
+If $|T-T'|>2\eta$, accurate estimation separates the states
+with both errors at most $\delta$. Cauchy--Schwarz on the two
+decision regions bounds that affinity by $2\sqrt{\delta}$.
+Consequently any valid budget must satisfy
+\begin{equation}\label{eq:test}
+             Nh^2\gtrsim\log(1/\delta).
+\end{equation}
+
+Conversely, for a fixed allocation with success probability $s$
+and empirical frequency $\widehat s$ from $N$ trials,
+\begin{equation}\label{eq:root}
+ \Pr\{|\sqrt{\widehat s}-\sqrt{s}|>u\}
+                     \le 2\exp(-Nu^2),\qquad u>0.
+\end{equation}
+Indeed the Chernoff bound for either binomial tail at $v$ uses
+the relative entropy from $v$ to $s$. By Jensen's inequality
+this is at least $-2\log(\sqrt{vs}+\sqrt{(1-v)(1-s)})$
+and hence at least $(\sqrt v-\sqrt s)^2$, including endpoints
+by limits.

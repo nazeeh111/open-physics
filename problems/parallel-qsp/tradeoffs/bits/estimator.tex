@@ -1,0 +1,114 @@
+\subsection{An estimator from the count}
+An upper confidence bound on the success probability gives
+an upper estimate of the target. Near the threshold we can
+sharpen it by subtracting the smallest compatible mixed
+contribution. A scalar bisection suffices. The ambiguity enters
+the budget guarantee but is unnecessary for evaluating the estimator.
+
+Take $a=\lceil\log_2(2/\delta)\rceil$, $t=\sqrt{a/N}$,
+and let $J$ be the number of successes. Use the rational upper
+confidence endpoint
+\[
+       v=\min\{1,(J+a+2\lceil\sqrt{Ja}\rceil)/N\}.
+\]
+The Bernoulli estimate \eqref{eq:root} gives
+$|\sqrt{J/N}-\sqrt S|\le t$ except with probability $\delta$.
+On this event, since $a\ge5$,
+\begin{equation}\label{pb:upper-endpoint}
+           S\le v\le S+4t\sqrt S+5t^2 .
+\end{equation}
+
+For a cutoff take $v_0=2^{-\lceil n/3\rceil}$.
+In \eqref{pb:upperbranch} we can use $c=(\log 2)/3$,
+since for $x\le1-1/(2k)$ the bound in \eqref{pb:basic} gives
+$S\le\exp(-(n-1)/2)$ and the localization in
+\eqref{pb:half} forces this restriction on $x$ for large $n$.
+Thus for
+\[
+          F(v)=
+          \begin{cases}
+              v-e(v),&v\le v_0,\\
+              v,&v>v_0
+          \end{cases}
+\]
+we have $T/A\le F(v)\le v$ on the same event.
+Indeed $F$ is increasing, with a possible upward jump.
+Compute any $F(v)\le B\le F(v)+t^2$ by the procedure below and
+output $AB-\eta$, clipped to $[0,1]$.
+
+Suppose $\eta>b^\circ$ and take $N$ as in \eqref{pb:rate}
+with a sufficiently large multiplier, so that
+\[
+ t\le c_6\min\left\{\frac{\eta}{\sqrt A},
+                    \frac{\eta-b^\circ}{A\sqrt{S_*}}\right\}
+\]
+for a small constant $c_6>0$ depending on $k$.
+We check $0\le AB-T\le2\eta$ on the confidence event.
+
+\begin{itemize}
+\item If $E<M/2$ or $\eta\ge2b^\circ$, then
+$AE\le(1+o_k(1))\eta$ by \eqref{pb:matched} and $S\lesssim_k1/A$.
+Therefore
+\[
+        AB-T\le AE+A(4t\sqrt S+6t^2)
+                    \le(1+o_k(1)+O_k(c_6))\eta .
+\]
+\item In the remaining cases, $\eta\asymp_k A H^n$ and
+$S\le\exp(-cn)$ by \eqref{pb:half}.
+If $E<(1-1/n)M$, then $AE\le(2-1/n)b^\circ$
+by \eqref{pb:max} and \eqref{pb:matched}, for large $n$.
+The sampling term $A(4t\sqrt S+6t^2)$ is
+$O_k(\eta(\sqrt{AS}+\eta))=o_k(\eta/n)$.
+\item Finally suppose $E\ge(1-1/n)M$ and $\eta<2b^\circ$.
+Then $S\asymp_k S_*$ by \eqref{pb:close}.
+Since $H\le\xi^k$, we have $t=O_k(\sqrt A H^n)=o_k(\sqrt{S_*})$.
+Hence $v\le v_0$ by \eqref{pb:upper-endpoint}.
+At success probability $S$ the supremum of the target is $A F(S)$,
+so $A F(S)-T\le2b^\circ$ even without attainment.
+As $0<F'<2$ below $v_0$,
+\[
+     AB-T\le 2b^\circ+A(8t\sqrt S+11t^2)
+           \le 2b^\circ+O_k(c_6)(\eta-b^\circ).
+\]
+\end{itemize}
+This proves the upper estimate in Theorem~\ref{thm:plainbit}.
+
+For $v>v_0$ or $d=\infty$ simply use $B=v$. Otherwise bisect
+$S_0(s)$ on $[0,n^{-2}]$ to find $s$ with
+$0\le v-S_0(s)\le t^2/4$. Set
+\[
+        B=\frac1N\left\lceil N\big(h(1-s)+l h(s/l)\big)+a/2\right\rceil .
+\]
+Here $h(1-s)+l h(s/l)=F(S_0(s))$.
+The derivative bound on the small branch and
+$t^2/2+1/N\le t^2$ prove the required one-sided accuracy. Bisection terminates by continuity and strict
+increase, since $S_0(n^{-2})\asymp_k n^{-2k}>v_0$ for large $n$.
+All steps use rational arithmetic for rational inputs.
+
+\subsection{An explicit budget at every degree}
+For any $q\ge2$, also compute
+\[
+ u=\begin{cases}0,&J\le a,\\
+ \max\{0,(J+a-2\lceil\sqrt{Ja}\rceil)/N\},&J>a.
+ \end{cases}
+\]
+By \eqref{pb:basic}, the interval
+\[
+    [L,U]=\big[\max\{0,A(u-H^{n-1})\},\min\{1,Av\}\big]
+\]
+contains $T$ on the confidence event. Replace an empty interval
+by $[0,1]$. Whenever $U-L\le2\eta$ the midpoint can replace the
+estimate. The probability of both reporting such an interval and
+missing the target by more than $\eta$ is at most $\delta$.
+
+For an a priori finite budget put $g=2\eta-AH^{n-1}$ and
+$s_{\max}=\min\{1,1/A+H^{n-1}\}$. If $g>0$, take
+\[
+ N\ge a\max\{64A^2 s_{\max}/g^2,10 A/g\}.
+\]
+Indeed, for $J>a$ we have
+$v-u\le4t\sqrt{J/N}+4/N\le 4t\sqrt S+5t^2$ on the confidence
+event, and for $J\le a$ the same bound follows from
+$v\le4t^2+2/N$. Since $S\le s_{\max}$, the interval then has
+width at most $2\eta$ on this event. These finite checks can be
+conservative near the transition.

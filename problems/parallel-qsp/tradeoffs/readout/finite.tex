@@ -1,0 +1,151 @@
+\section{A finite comparison at four slots}\label{sec:finite}
+
+We prove the numerical bounds of Theorem~\ref{thm:finite}.
+All computations use $k=4$, $q=16$, $\eta=1/100$ and
+$\delta=1/20$. The short program \texttt{finite.py} evaluates
+the inequalities below with rational arithmetic. In particular
+these counts do not depend on how large $q$ must be in the
+asymptotic results.
+
+\input{budget}
+
+\subsection{Lower bounds}
+Use the binary states $(x,1-x)$ and $(x',1-x')$.
+In every row of the following display the two targets differ
+by more than $2\eta$, by direct substitution in \eqref{eq:obs}.
+\[
+\begin{array}{lrr}
+\toprule
+ \text{Test}&10^7 x&10^7 x'\\ \midrule
+ \text{Erased, either menu}&9707000&9726742\\
+ \text{Full, separate only, or signs alone}&9824000&9827890\\
+ \text{Full, all tables}&9560000&9567553\\
+\bottomrule
+\end{array}
+\]
+For each permitted table compute the two laws with the
+\emph{lower bound} \eqref{eq:extrarow} substituted for every
+$M_{ab}$. This can enlarge success. The resulting vectors are
+checked to have strictly positive entries summing to one at
+both states. No validity of the enlarged experiment elsewhere
+is needed. The actual law follows by retaining each success
+with probability $\prod_C(M_{ab}^{\rm low}/M_{ab})$ and
+converting it to failure otherwise. In the full observation
+keep its sign. Signs alone have unchanged law.
+This map is common to the hypotheses, so relative entropy
+for the actual experiment is no larger.
+
+Let $I$ be the largest sum of the right sides of
+\eqref{eq:quadratic} over coordinates of the enlarged laws.
+There is one forced table. For the unrestricted menu enumerate
+the nine multisets of four rows in $\{0,1,2\}^2$ having both
+column sums equal to two. Equation~\eqref{eq:stopt} gives
+$N^{\rm seq}\ge(9/10)\log(19)/I$. We round down the lower
+bound to the integer displayed in Table~\ref{tab:finite}.
+
+\subsection{Upper bounds using successful signs}
+Use $\Srow$ or $\Brow$ from \eqref{eq:two}. For their two row
+types $U,W$, each $w$ increases on $[0,1/2]$ by differentiation.
+If every eigenvalue is at most $1/2$, two equal eigenvalues
+bound both marginal expectations from above. Otherwise keep
+the largest $x$ and merge the others into one eigenvalue $1-x$.
+Again neither expectation decreases. Thus for $A$ from
+\eqref{eq:two}, with $L_xw=xw(x)+(1-x)w(1-x)$, the exact
+worst raw second moment is
+\begin{equation}\label{eq:finitescalar}
+ \frac{A}{p^4}\max_{1/2\le x\le1}
+              \big(L_x w_U L_x w_W\big)^2 .
+\end{equation}
+
+The product before squaring is a polynomial $U_0(z)$ in
+$z=(2x-1)^2$. To obtain $2^{33}L_xw_{ab}$, double the even
+part of
+$(1+t)^{33-2a-2b}(1-t)^{2a}(3+t)^{2b}$ with $t^2=z$.
+If $n_0=\deg U_0'$, the script verifies that
+$(1+t)^{n_0}U_0'(t/(1+t))$ has positive coefficients followed
+by negative ones in increasing degree, ignoring zeros. Divide
+by the highest power with a positive coefficient. The result
+is strictly decreasing on $t>0$ and changes sign once. This
+proves global optimality of the interior critical point.
+After 180 bisections of the derivative in $z$, evaluate $U_0$
+at the left endpoint for a lower bound. For an upper bound take
+each monomial at the endpoint giving its larger value.
+Both enclosures in \eqref{eq:finitescalar} give the same
+integer ceiling in \eqref{eq:soft}, including the bounds on
+the logarithm specified below.
+
+\subsection{An estimator that needs only signs}
+We avoid inversion of a high-degree polynomial in this example.
+Define $g(P)=f_q(P^{1/4})=P^{31}(1-\sqrt P)^4/p^4$.
+Two explicit inequalities suffice,
+\begin{equation}\label{eq:finitebias}
+ |T-g(P)|\le10^{-4},\qquad
+     \left|\frac{d}{d\sqrt{1-P}}g(P)\right|^2\le 50 .
+\end{equation}
+For the first, let $x$ be the largest eigenvalue. At $x\le1/2$
+we have $P\le1/8$ and
+$0\le T\le2 f_q(1/2)$ since $f_q(v)/v$ is increasing on
+$[0,1/2]$. Also $0\le g(P)\le f_q(3/4)$.
+Cover $[1/2,1]$ by 256 equal closed cells $[l,h]$.
+Within a cell put
+\[
+ y=1-l,\qquad \epsilon=y^4/(4l^3),\qquad u=\min(1,h+\epsilon).
+\]
+Then $x\le P^{1/4}\le x+\epsilon$ by concavity and
+$P\le x^4+(1-x)^4$. The summed tail contribution is at most
+$f_q(y)$ by the same monotonicity. A bound on the derivative
+over $[l,u]$ gives
+\[
+ |T-g(P)|\le f_q(y)+\epsilon\,\frac{4u^{123}(1-l^2)^3}{p^4}
+                    \max_{t\in\{l,u\}}|31-33t^2| .
+\]
+The program checks the required bound in every cell.
+For the second inequality set $t=\sqrt P$. The squared derivative is
+\[
+     4(1+t)t^{120}(1-t)^7(31-33t)^2/p^8 .
+\]
+Its log derivative decreases strictly from positive to negative
+in each of $(0,31/33)$ and $(31/33,1)$. For both maxima, 40
+bisections and upper bounds on the individual factors certify
+\eqref{eq:finitebias}.
+
+Write $\pi=(1-P)/2$ for the probability of a negative sign,
+and $v$ for its empirical frequency clipped to $[0,1/2]$.
+Output $g(1-2v)$. Allow $10^{-11}$ for displaying the result. If the
+error before rounding exceeds $\eta-10^{-11}$, we claim
+\begin{equation}\label{eq:klbudget}
+ \operatorname{kl}(v,\pi)\ge \omega,\qquad
+       \omega=\frac{19}{10}\left(\frac{\eta-10^{-4}-10^{-11}}{10}\right)^2 ,
+\end{equation}
+where $\operatorname{kl}$ is binary relative entropy. Indeed
+put $a=|\sqrt v-\sqrt\pi|$. Jensen's inequality gives
+$\operatorname{kl}(v,\pi)\ge a^2$ by taking minus twice the log
+of the affinity. Hence we are done if $a\ge0.0015$.
+If $a<0.0015$ and $\min(v,\pi)<0.001$, then both are below
+$0.002$. In this case $g$ at either argument belongs to
+$[0,f_q(0.996)]$ with $f_q(0.996)<\eta-10^{-4}-10^{-11}$, so the
+error cannot exceed $\eta$. Otherwise
+$\sqrt{\min(v,\pi)/\max(v,\pi)}>0.95$. Taylor's formula for
+binary relative entropy in its first argument gives
+\[
+ \operatorname{kl}(v,\pi)\ge
+         \frac{(v-\pi)^2}{2\max(v,\pi)}\ge1.9 a^2 .
+\]
+By \eqref{eq:finitebias} an error requires
+$10a>\eta-10^{-4}-10^{-11}$, proving \eqref{eq:klbudget}.
+
+Clipping can only decrease relative entropy to $\pi$. Each
+of its two tails for the unmodified binomial frequency is
+bounded by $\exp(-N\omega)$ by the Chernoff bound. Thus
+$\lceil\log(40)/\omega\rceil=1\,980\,937$ signs suffice.
+The script accepts the count of negative signs. For instance,
+$118\,000$ negatives in this batch give an estimate in
+$[0.880334971372,0.880334971373]$. This histogram is illustrative. A 128-bit dyadic root
+bracket and rounding each endpoint outward give total interval
+width at most $4\cdot2^{-128}/p^4+2\cdot10^{-12}<10^{-11}$.
+Either endpoint can therefore be reported.
+
+For all counts in this section reduce logarithms by powers of
+two and use $\log u=2\sum_{j\ge0}t^{2j+1}/(2j+1)$,
+$t=(u-1)/(u+1)$, $1\le u\le2$. The omitted tail after 60
+terms is at most $2t^{121}/(121(1-t^2))$.

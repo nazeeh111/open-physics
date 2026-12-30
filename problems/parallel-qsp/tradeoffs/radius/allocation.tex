@@ -1,0 +1,40 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[pFigure]
+\tikzset{aRoot/.style={draw=pTeal,fill=pTeal,line width=.36pt},
+   aZero/.style={draw=pInk,fill=white,line width=.55pt},
+   aEnd/.style={draw=pRust,fill=pRust,line width=.48pt}}
+\newcommand{\zeroicon}[2]{\draw[aZero] (#1,#2) circle(2.2pt);}
+\newcommand{\posicon}[2]{\filldraw[aRoot]
+    ({#1-.078},{#2-.078}) rectangle ({#1+.078},{#2+.078});}
+\newcommand{\epicon}[2]{\draw[aEnd]
+    (#1,{#2+.113})--({#1+.113},#2)--(#1,{#2-.113})--({#1-.113},#2)--cycle;}
+\zeroicon{2.35}{2.95}\node[right] at (2.54,2.95){$8$ copies of $0$};
+\posicon{6.52}{2.95}\node[right] at (6.71,2.95){$21$ copies of $a$};
+\epicon{10.59}{2.95}\node[right] at (10.78,2.95){$3$ copies of $-1$};
+\foreach \h/\price/\z/\limit in {0/{16^{6/7}}/0/{3/4},1/{16^{5/7}}/1/1,2/1/6/6}{
+ \begin{scope}[shift={({4.8*\h},0)}]
+ \node[pHeader] at (2,2.25){$D=\limit$};
+ \draw[draw=pRule,fill=pGrid!16,rounded corners=2pt] (.3,.04) rectangle (3.7,1.88);
+ \foreach \j in {1,...,4}{
+   \pgfmathtruncatemacro{\bz}{\j==1?2+\z:(\h==2?0:(\h==1 && \j==4?1:2))}
+   \foreach \i in {1,...,8}{
+    \pgfmathsetmacro{\X}{.2+.4*\i}
+    \pgfmathsetmacro{\Y}{2.06-.44*\j}
+    \ifnum\i>\bz
+     \ifnum\i=8
+      \ifnum\j>1\epicon{\X}{\Y}\else\posicon{\X}{\Y}\fi
+     \else\posicon{\X}{\Y}\fi
+    \else\zeroicon{\X}{\Y}\fi
+   }
+ }
+ \node at (2,-.4){$K=\price$};
+ \end{scope}}
+\end{tikzpicture}
+\caption{Each row is one factor of degree eight. The top row
+has no root at $-1$. To lower the product of norms, move zeros
+into this row and send copies of $a$ back. The two sets on the
+left differ by just one such exchange. In the last allocation
+all four factors attain their norms at $1$.}
+\label{fig:allocation}
+\end{figure}

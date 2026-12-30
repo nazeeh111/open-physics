@@ -1662,3 +1662,32 @@ example {h d L : ℝ} (small : 320000000000*d ≤ h)
 #print axioms Cloning.Cosines.mismatch
 #print axioms Cloning.Cosines.table
 #print axioms Cloning.Cosines.passToScore
+
+/-- The problematic qubit channel lies beyond the allowed chord. -/
+example {r : ℝ} (hr : r^2 = 7) (hp : 0 < r) : 1 < 4/5+3/(5*r) :=
+  Cloning.ReadoutDilation.thresholdExample hr hp
+
+#print axioms Cloning.ReadoutDilation.columnOrthogonal
+#print axioms Cloning.ReadoutDilation.columnBound
+#print axioms Cloning.ReadoutDilation.equalNorm
+#print axioms Cloning.ReadoutDilation.cayleyBound
+#print axioms Cloning.ReadoutDilation.blockNorm
+#print axioms Cloning.ReadoutDilation.blockContraction
+#print axioms Cloning.ReadoutDilation.blockSkew
+#print axioms Cloning.ReadoutDilation.blockColumn
+#print axioms Cloning.ReadoutDilation.plusBijective
+#print axioms Cloning.ReadoutDilation.cayley
+#print axioms Cloning.ReadoutDilation.swapU
+#print axioms Cloning.ReadoutDilation.swapU_involution
+#print axioms Cloning.ReadoutDilation.pair
+#print axioms Cloning.ReadoutDilation.inverseIdentity
+#print axioms Cloning.ReadoutDilation.reflectionBound
+#print axioms Cloning.ReadoutDilation.firstCompression
+#print axioms Cloning.ReadoutDilation.secondCompression
+#print axioms Cloning.ReadoutDilation.sameOverlap
+#print axioms Cloning.ReadoutDilation.spareColumn
+#print axioms Cloning.ReadoutDilation.planeBudget
+#print axioms Cloning.ReadoutDilation.halfGap
+#print axioms Cloning.ReadoutDilation.witnessLimit
+#print axioms Cloning.ReadoutDilation.thresholdExample
+#print axioms Cloning.ReadoutDilation.countSlots

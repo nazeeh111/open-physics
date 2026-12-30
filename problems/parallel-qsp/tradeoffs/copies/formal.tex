@@ -1,0 +1,60 @@
+\subsection{A second certificate checked in Lean}\label{sec:copies-lean}
+
+The formal proof of the lower endpoint uses the same seventeen
+qubits and the same weights. It verifies the target separations by
+direct integer substitution. It computes an independent lower bound
+on the overlap by summing ratios backwards from a finite cutoff.
+Only the certificate search uses Python. The listed integers are
+checked again inside Lean.
+
+To describe the computation, fix one adjacent pair with success
+probabilities $p\le p'$ and write $p=a/(a+c)$. For a binomial law
+$P$ the successive ratio at $j<n$ is
+\[
+        r_j(p)=\frac{(n-j)a}{(j+1)c}.
+\]
+The reverse ratio at complementary count $n-j$ uses $1-p$.
+Let $U=2^{88}$. For an integer depth $s$ define
+\begin{align*}
+ D_0(j,p)&=0, &
+ D_{s+1}(j,p)&=U+\lfloor r_j(p)D_s(j+1,p)\rfloor,\\
+ H_0(j,p)&=U(n+1), &
+ H_{s+1}(j,p)&=U+\lceil r_j(p)H_s(j+1,p)\rceil .
+\end{align*}
+Here $j+s\le n$ for a call of depth $s$. The tail beginning at $j$,
+multiplied by $U$, lies between $P_jD_s(j,p)$ and $P_jH_s(j,p)$
+if $j+s$ reaches or passes a mode. For the lower bound one drops
+the terminal tail entirely. For the upper bound every remaining
+term is bounded by the terminal mass. Induct backwards using the
+displayed recurrence. More generally the lower bound applies to any
+nonnegative sequence $g$ with $g_{j+1}\ge r_j(p)g_j$.
+
+Take $s=1792$. At a stored pivot $j$ the two upper bounds give
+\[
+ Z(p)=H_s(j,p)+H_s(n-j,1-p)-U,\qquad P_j\ge U/Z(p).
+\]
+The subtraction removes one duplicated pivot. Compute the analogous
+number for $p'$. For a hypothesis of weight $w$, use the two integers
+\[
+ \left\lfloor\frac{wU^2}{Z(p)}\right\rfloor,\qquad
+ \left\lfloor\frac{wU^2r_j(p)}{Z(p)}\right\rfloor
+\]
+as lower bounds on $UwP_j$ and $UwP_{j+1}$. Let $X,Y$ be their
+respective minima over this pair of hypotheses. Both likelihoods
+grow by ratios at least $r_\ell(p)$ to the right, and at least
+$r_{n-\ell}(1-p')$ to the left, so their pointwise minimum obeys
+the same inequalities. Hence this edge contributes at least
+\[
+ U^{-2}\{X D_s(n-j,1-p') + Y D_s(j+1,p)\}.
+\]
+No optimal crossing assumption is required. The pivot choices merely
+influence the tightness of the certificates.
+
+After normalization by the total prior weight, the resulting
+lower bound exceeds $0.050003882227605$.
+The theorem \texttt{joint\_exclusion} in \texttt{CopyBound.lean}
+uses complex positive semidefinite effects for Borel sets of real
+answers, normalized and finitely additive on disjoint sets. It proves
+the exclusion for every $n\le1\,692\,800$, directly from the diagonal
+tensor entries and the trace formula. It allows effects that are
+not diagonal. The formal proof concerns the lower endpoint only.
