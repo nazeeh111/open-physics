@@ -8,7 +8,17 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 931 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 962 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+## Address measurements and the quarter bound
+
+[Cosines.lean](Cloning/Cosines.lean) adds 26 theorems, four definitions and the address type abbreviation for [Address measurements in two-copy quantum cloning](../paper/cosines.pdf).
+
+* `phases` proves the sign identity in the mixed overlap. `walshNorm`, `walshShift`, `privateChange` and `privateSquares` give the four-address transform, including the factor $1/4$ in the sum of squared norms in Lemma 8.1.
+* `reverseBound`, `contribution` and `leakage` prove the Hilbert-space estimates used to control the angle and the mass outside a label. The operator identities and initial norm bound are hypotheses.
+* `crossedSquare`, `mixedPositive` and `diagonalEleven` give scalar cell inequalities. `larger` and `robust` prove the last error estimate given the two oriented bounds. `table` and `passToScore` are conditional implications from a positive decomposition to a score bound.
+
+The record construction, the two oriented estimates and the concrete 18-matrix certificate remain outside this Lean proof. The [exact checks](../checks/cosines/README.md) include a separate verification of every coefficient over the cubic field.
 
 ## Mixing two labels at question 01
 

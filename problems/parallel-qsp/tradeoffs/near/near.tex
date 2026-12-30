@@ -1,0 +1,199 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.88in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\definecolor{pInk}{RGB}{20,42,63}
+\definecolor{pTeal}{RGB}{0,98,105}
+\definecolor{pRust}{RGB}{164,61,21}
+\definecolor{pRule}{RGB}{137,146,150}
+\definecolor{pGrid}{RGB}{214,220,222}
+\tikzset{
+  pFigure/.style={x=1cm,y=1cm,font=\footnotesize,
+    every node/.style={inner sep=1.4pt,text=pInk}},
+  pHeader/.style={font=\small\bfseries},
+  pGuide/.style={draw=pGrid,line width=.38pt},
+  pAxis/.style={draw=pRule,line width=.48pt},
+  pCurve/.style={draw=pTeal,line width=1.08pt,line join=round,line cap=round},
+  pDash/.style={draw=pRust,line width=1.0pt,dash pattern=on 3pt off 1.6pt,
+    line join=round,line cap=round}
+}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={Optimal polynomial factorization at two sites and the cost of a third}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareMathOperator{\osc}{osc}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\title[Optimal factorization at two and three sites]{Optimal polynomial factorization at two sites\\ and the cost of a third}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Polynomial factorization, uniform norm, integer allocation,
+multiplicities, parallel quantum signal processing}
+
+\begin{document}
+\begin{abstract}
+Divide the roots of a degree-$n$ polynomial among $k$ factors of
+degree at most $q$. Minimize the product of their uniform norms on
+$[-1,1]$ relative to the norm of the input. For two distinct
+roots there is one allocation that works for every choice of
+their complex locations. It uses at most three factor types and
+takes $O(\log(2q))$ integer operations. We give the exact worst
+optimized ratio for every feasible degree cap. At three ordered
+sites a universal split can fail. With full slots and two singletons
+we determine the minimax cost of choosing from counts alone
+and how it changes when the order is known.
+A third root location also changes how fast the cost approaches
+one. For $q=n-r$ and fixed $r\ge1$ the worst logarithmic cost
+changes from $r(\log n)/n$ to $c_r\sqrt{r}\,(\log n)/(2\sqrt n)$
+to leading order. Here $c_1=2/\sqrt3$ and $c_r=1$ for $r\ge2$.
+We prove a uniform estimate with a correction term throughout
+$r=o(n/\log n)$. Three equal peaks give sharp examples with
+real roots. The proofs include continuous norm checks and
+certificates of optimality for individual inputs.
+\end{abstract}
+\maketitle
+
+\section{The allocation problem}
+
+A polynomial of degree $72$ has $28$ copies of one root and $44$ of another. We have ten slots and can
+place at most nine zeros in each. The following split minimizes
+the product of the ten factor norms, wherever the two roots lie
+in the complex plane.
+\[
+\begin{array}{rccc}
+\toprule
+ \text{Slots}&\text{First root}&\text{Second root}&\text{Degree}\\
+\midrule
+6&3&5&8\\
+2&3&4&7\\
+2&2&3&5\\
+\bottomrule
+\end{array}
+\]
+Why leave space unused? A slot of degree eight can put
+$3/8$ of its mass at the first root, close to the required
+fraction $28/72$. By varying the degrees we can adjust the
+fractions while keeping the inventories exact. A triangle of integer pairs certifies that no other combination of degrees
+has lower cost.
+
+\subsection{Norms and counts}
+For a monic polynomial $P$ of degree $n\ge1$, an allocation
+gives monic factors $P_j$ with $\prod_j P_j=P$.
+A slot may be empty, in which case $P_j=1$.
+Let $k,q$ be positive integers with $n\le kq$. Write
+\[
+ \norm{P}=\max_{-1\le t\le1}|P(t)|,\qquad
+ K=\frac{\prod_{j=1}^k\norm{P_j}}{\norm{P}},\qquad
+ \mathcal K_{k,q}(P)=\min_{\deg P_j\le q} K.
+\]
+We call a distinct root location a \emph{site}. Define
+\[
+ W_s=W_s(n,k,q)=
+ \sup_{\substack{\deg P=n\\ \text{at most }s\text{ sites}}}
+                         \log\mathcal K_{k,q}(P).
+\]
+All logarithms are natural. Thus $W_s$ measures the worst
+optimized \emph{logarithmic} cost. The factor norm inequality
+$\norm{P}\le\prod_j\norm{P_j}$ gives $K\ge1$.
+For $n\le q$ one slot suffices and $W_s=0$.
+
+\subsection{Three conclusions}
+\begin{enumerate}
+\item \emph{A split independent of the two locations.}
+Section~\ref{sec:universal-split} finds one optimal allocation
+using only the counts, $k$ and $q$. The proof applies to
+every convex function of the first-root fraction when each
+slot is weighted by its degree.
+\item \emph{An exact extremum.}
+Theorem~\ref{two:worst} gives $W_2$ for every cap. If
+$q<n\le3q$, a single copy of the minority root can be worst.
+Extra slots do not change $W_2$, although they can reduce
+the minimum for an individual polynomial.
+\item \emph{The cost of one more site.}
+With full slots, Section~\ref{sec:ordered} compares optimal
+decisions with and without ordering information.
+When one slot can hold almost every root, we return to the
+worst optimized log ratio with the actual sites available.
+Theorem~\ref{thm:near-uniform} gives a sharp expansion for
+$W_3$ as $(n-q)\log n/n$ tends to zero from above. For example,
+when $q=n-1$,
+\[
+       W_2\sim\frac{\log n}{n},
+ \qquad W_3\sim\frac{\log n}{\sqrt{3n}}.
+\]
+The distinction comes from rounding two small counts at once.
+A hexagonal region of allowed errors explains the factor $1/\sqrt3$.
+\end{enumerate}
+
+\subsection{Context and scope}
+In direct parallel quantum signal processing \cite{Martyn},
+a globally nonnegative degree-$2n$ response of interval maximum
+one has the form $R=|P|^2/\norm P^2$ on the real line.
+Take half the copies of each real zero and one root from each
+nonreal conjugate pair with repetition. Replacing a root by
+its conjugate preserves real-line norms. Matching zeros and
+leading coefficients identifies factorizations of $R$ into
+squared moduli with allocations up to conjugations and scalars.
+Normalizing the factors divides $R$ by $K^2$.
+Muramatsu, Senda and Kawachi \cite{Poster} report sampled costs
+for an entropy approximation. Section~\ref{sec:filter}
+gives an exact example for a fixed response and readout.
+
+The two-site obstruction in the starting note \cite{Note}
+is developed in \cite{Direct,Tradeoffs}.
+For $q=\ceil{n/k}$, \cite[Section~4]{Direct} gives a pair
+maximizing every allocation ratio at fixed counts, a dynamic
+program and a sharp fixed-width equivalent.
+At that cap an exact polynomial bit bound holds for any fixed
+number of rational squared-distance functions, even for binary
+$k$ and counts \cite[Section~10]{Quantitative}. We use the
+extremal pair to compare counts under any feasible cap.
+
+For two sites with slack or three with full slots, \cite{Triangles}
+finds an optimum using $O(\log(2q))$ signs of row norm comparisons.
+Its three-site lower bound already rules out a universal choice,
+even at a fixed order. We quantify a loss from missing location
+data and avoid norm comparisons at two sites.
+
+For $W_3$, \cite{Rates} treats $n=kq$ and
+\cite[Theorem~3.1]{Caps} gives $W_3=(1-q/n)\log q+O(1)$
+for $q<n\le2q$. The bounded error can exceed the entire
+cost studied here. We obtain a vanishing error and sharp examples.
+These results for exact products give no general lower bound on
+quantum measurements.
+
+\input{universal}
+\input{two}
+\input{boundary}
+\input{refined}
+\input{finite}
+\input{example}
+\input{references}
+\end{document}

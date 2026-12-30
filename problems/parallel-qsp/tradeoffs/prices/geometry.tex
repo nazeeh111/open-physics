@@ -1,0 +1,302 @@
+\section{An integer sample or a short list of levels}
+\label{sec:integer-geometry}
+
+A relaxation with many feasible real points may still be thin
+in an integer direction. We use the fixed-dimensional
+integer programming method of Lenstra~\cite{Lenstra}, with
+basis reduction as in~\cite{LLL}. For the application to
+successive cuts, the sample must satisfy two requirements.
+A cut through it should remove a definite fraction of the
+current volume. Also, the volume before such a cut must be
+bounded below independently of all denominators.
+
+We use the notation of Proposition~\ref{prop:deep-levels}.
+The list of equations specifies an affine space $H$ of
+dimension $d$ in $\mathbb R^r$ containing $P$, and $p\in P$
+is the initial rational point.
+
+\subsection{Integer coordinates on the affine space}
+Choose rational coordinates on the kernel of $E$ by
+elimination, then clear denominators. This gives an
+$r$-by-$d$ integer matrix $N$ whose columns span the kernel
+over the reals. On the $d$ free indices its rows form $D I_d$
+for some positive integer $D$.
+
+Initially the coordinate forms are the $r$ unit rows, whose
+restrictions to the direction space are the rows of $N$.
+Put the free rows first. Incorporate each remaining row
+into the first $d$ rows, maintaining an upper triangular
+block with positive diagonal. At step $j$ let $a>0$ be
+its $j$th pivot and $b$ the incoming entry in column $j$.
+If $b\ne0$, choose integers $s,t$ with $sa+tb=g=\gcd(a,b)$.
+On the pivot and incoming rows use the transformation
+\[
+            \begin{pmatrix}s&t\\-b/g&a/g\end{pmatrix}.
+\]
+It has determinant one and replaces the column entries by
+$g,0$. Apply the same operations to the ambient coordinate
+forms. After each insertion reduce entries above each pivot
+to the interval from zero to the pivot, excluding the upper
+end, by integer row subtractions in increasing column order.
+
+The resulting ambient forms constitute a unimodular matrix,
+that is, an integer matrix with integer inverse. Exactly
+$r-d$ rows vanish on the direction space. Their values on
+$H$ are fixed, and if one is nonintegral at $p$, that row
+gives an empty range. Otherwise the other $d$ forms give
+coordinates $y$ on $H$ in which $x$ is integral precisely
+when $y$ is integral. The inverse map from these coordinates
+has an integer linear part of rank $d$. It multiplies
+$d$-volume by a factor at least one, since by Cauchy--Binet
+the square of this factor is a sum of squares of integer
+minors, some nonzero. Volume fractions are unchanged.
+
+\subsection{An initial simplex}
+Work in the free coordinates, using the same names for
+points and their images. Begin with $v_0=p$. At step $j$,
+choose any primitive integer form $a_j$ annihilating
+$v_i-p$ for $1\le i<j$. Solve the two linear programs for
+its minimum and maximum on $P$. The form is lifted to
+the original coordinates by the free rows. Return it
+immediately if there is at most one integer level. Otherwise
+let $v_j$ be an extremizer maximizing
+$|a_j\cdot(v_j-p)|$. This quantity is positive, so the new
+edge is independent of the previous ones. This also explains
+why a polytope of dimension below $d$ must produce levels.
+
+If all steps succeed, the matrix
+$V=[v_1-p,\ldots,v_d-p]$ is invertible. In $x=p+Vt$ define
+\[
+ T_{ji}=\frac{a_j\cdot(v_i-p)}{a_j\cdot(v_j-p)} .
+\]
+The matrix $T$ is upper triangular with diagonal one, and
+$\|Tt\|_\infty\le1$ for $x\in P$. In particular the volume
+in $t$-coordinates is at most $2^d$. The initial simplex
+$\mathcal S=\operatorname{conv}(v_0,\ldots,v_d)$ thus satisfies
+\begin{equation}\label{eq:initial-simplex}
+       \operatorname{vol}_d(P)\le 2^d d!\,
+                         \operatorname{vol}_d(\mathcal S).
+\end{equation}
+The estimate persists whenever a vertex is replaced so as
+to increase the simplex volume.
+
+\subsection{Reduction in barycentric coordinates}
+For the current simplex put $h=d+1$, write $X$ for the
+$d$-by-$h$ matrix of its free coordinate columns, and let
+$C=I_h-\mathbf1\mathbf1^{\mathsf T}/h$. The rows of $XC$
+are the coordinate values at the vertices with their means
+subtracted. They span the hyperplane of vectors with sum
+zero. A unimodular row change $U$ gives another integer
+coordinate system. Write $b_i$ for row $i$ of $UXC$, and
+$\bar y_i$ for the mean of row $i$ of $UX$. At barycentric
+weights $\lambda$ of sum one the corresponding coordinate
+is $\bar y_i+b_i\cdot\lambda$.
+
+Apply LLL reduction with parameter $11/12$ to these rows,
+starting at $U=I_d$ relative to the current chart. A restart
+after a change of vertices may keep the chart already found.
+In the Gram--Schmidt expansion
+\[
+ b_i=b_i^*+\sum_{j<i}\mu_{ij}b_j^*,\qquad q_i=\|b_i^*\|_2^2 ,
+\]
+the reduced basis satisfies
+\[
+ |\mu_{ij}|\le \tfrac12,\qquad
+ q_{i+1}+\mu_{i+1,i}^2 q_i\ge\tfrac{11}{12}q_i .
+\]
+In particular $q_{i+1}\ge(2/3)q_i$. All quantities needed in
+the tests are rational.
+
+\subsection{When to return a sample}
+Require
+\begin{equation}\label{eq:sample-threshold}
+                  q_1\ge d(d+1) S_d .
+\end{equation}
+Begin at the barycenter $\lambda=\mathbf1/h$. For each
+$i=1,\ldots,d$ in order, let $e_i$ be the nearest integer to
+$\bar y_i+b_i\cdot\lambda$ minus that value. Update
+\[
+                  \lambda\ \longleftarrow\
+                  \lambda+\frac{e_i}{q_i}b_i^* .
+\]
+This sets the $i$th coordinate to an integer. The sum of the
+weights and all preceding coordinates are unchanged.
+Orthogonality gives
+\[
+ \left\|\lambda-\frac{\mathbf1}{h}\right\|_2^2
+   =\sum_i\frac{e_i^2}{q_i}
+   \le\frac{S_d}{4q_1}\le\frac1{4d(d+1)} .
+\]
+The projection of a coordinate unit vector onto the
+zero-sum hyperplane has length $\sqrt{d/(d+1)}$.
+Consequently every weight is at least $1/(2h)$.
+The resulting point belongs to the simplex and has an
+integral lift to $H$.
+
+For the volume bound, now take $V$ to be the edge matrix of
+the current simplex based at its first vertex. Centering
+removes translations. Since $U$ is unimodular,
+\[
+ \prod_i q_i
+ =\det(XCX^{\mathsf T})
+ =\det(V)^2\det(I_d-\mathbf1\mathbf1^{\mathsf T}/h)
+ =\frac{\det(V)^2}{h}.
+\]
+By \eqref{eq:sample-threshold}, every $q_i$ is at least
+$d(d+1)$, since $S_d\ge(3/2)^{d-1}$. Dividing $|\det V|$
+by $d!$ and lifting from the free coordinates proves the
+first inequality of \eqref{eq:center-volume} for the simplex
+itself. This is why the length test is retained even when an
+earlier rounding would happen to lie inside the simplex.
+
+For the second inequality put $a=1/(2h)$. In the last $d$
+barycentric coordinates we may add any displacement $w$ in
+\[
+      [-a,a]^d\ \cap\ \left\{\left|\sum_i w_i\right|\le a\right\}.
+\]
+The first coordinate absorbs the negative of the sum.
+This centrally symmetric region has volume at least
+$(2a)^d/d$. Indeed the sum of $d$ independent uniforms on
+$[-a,a]$ has an even density nonincreasing on the positive
+axis. This property holds for one uniform and persists under
+convolution with another, since the moving interval of
+integration loses mass as its center moves away from zero.
+The central interval $[-a,a]$ therefore has at least $1/d$
+of the mass on $[-da,da]$. Every halfspace containing the
+sample captures at least half of this symmetric region.
+By \eqref{eq:initial-simplex} the polytope in the same
+coordinates has volume at most $2^d$. This proves the stated
+fraction.
+
+\subsection{When to return levels}
+If \eqref{eq:sample-threshold} fails, use the first form of
+the reduced system. Its lift is primitive and independent
+of the equations, being one of the free rows of a unimodular
+matrix. Solve for its two extremes on $P$. If the integer
+range meets \eqref{eq:level-bound}, return that range.
+Otherwise the width is at least $B_d$. Choose the extremizer
+farther from the mean $\bar y_1$, and let $\lambda$ be its
+barycentric coordinates, which may have either sign. Then
+\[
+ \frac{B_d}{2}\le |b_1\cdot\lambda|
+      \le\sqrt{q_1}\,\|\lambda\|_2,\qquad
+              \|\lambda\|_2>\tfrac32\sqrt{d+1}.
+\]
+Some $|\lambda_j|$ exceeds $3/2$. Replace vertex $j$ by this
+extremizer and repeat the reduction. By multilinearity of
+the affine determinant the new volume is $|\lambda_j|$
+times the old one. All vertices still lie in $P$, so
+\eqref{eq:initial-simplex} allows fewer than
+$\log(2^d d!)/\log(3/2)$ replacements. This proves the
+bound on linear optimizations and ensures termination once
+each reduction is finite.
+
+\subsection{Exact arithmetic and bit lengths}
+We give the arithmetic details because the vertices returned
+by different linear programs can have unrelated denominators.
+For the coordinate columns of $X$ let $m_j$ be positive common
+denominators, one per vertex. Put
+\[
+ M=\frac{\prod_{j=0}^d m_j}{\gcd(m_0,\ldots,m_d)},\qquad
+                         \Omega=hM^2.
+\]
+Every minor of $X$ has denominator dividing $M$. In fact its
+column denominator product divides the product omitting some
+one column, and $M$ is the least common multiple of those
+products. The same holds after integer row operations.
+Every minor of $C$ has denominator dividing $h$ because the
+correction to the identity has rank one. By Cauchy--Binet,
+all minors of the centered Gram matrix have denominators
+dividing $\Omega$.
+
+The implementation stores $D_0=\Omega$ and $D_i$ equal to
+$\Omega$ times the leading Gram determinant of order $i$.
+It also stores $L_{ij}=D_j\mu_{ij}$ for $j<i$, a scaled
+minor using row $i$ in place of row $j$ in the leading
+minor of order $j$. Thus $q_i=D_i/D_{i-1}$. Ordinary
+elimination gives the integer updates. More explicitly, a
+remaining entry after $j$ pivots is the determinant bordered
+by its row and column, scaled by $\Omega$. If its previous
+value was $v$, its new value is
+\[
+                 (D_j v-L_{ij} L_{kj})/D_{j-1}
+\]
+for row $i$ and column $k$ beyond $j$, by the Schur complement.
+This identity proves exact divisibility.
+
+Reduce row $i$ by earlier rows in reverse order, subtracting
+the nearest integer multiple specified by $\mu_{ij}$. If
+the adjacent length test fails, interchange rows $i-1,i$
+and go back one position. For $A=D_{i-2}$, $B=D_{i-1}$,
+$F=D_i$ and $z=L_{i,i-1}$, the swap replaces $B$ by
+$(AF+z^2)/B$. The two rows exchange their entries in
+columns before $i-1$, and $z$ is unchanged. For a later
+row the pair $(x,y)$ in columns $i-1,i$ becomes
+\[
+                     \big((Ay+zx)/B,\ (Fx-zy)/B\big).
+\]
+These formulas follow by orthogonalizing the two swapped
+vectors in their plane after projection off the earlier
+rows. They retain the scaled minors above. The positive
+integer $\prod_{i=1}^{d-1}D_i$ is unchanged by size reduction
+and decreases by a factor less than $11/12$ at every swap.
+This proves termination and bounds the number of swaps by
+a constant times the initial bit length of that product.
+
+For rounding, after earlier coordinates $y_j$ have been
+fixed the next value is $\bar y_i+\sum_{j<i}\mu_{ij}e_j$.
+The same elimination computes its negative times $D_{i-1}$.
+Start with $-\Omega\bar y_i$, and at step $j<i$ replace
+the running value $v$ by
+$(D_j v-L_{ij}D_{j-1}e_j)/D_{j-1}$. After rounding, adding
+$D_{i-1}y_i$ gives $D_{i-1}e_i$. These divisions are exact
+as well. With $Y=UX$ and any integer target vector $y$,
+the relevant bordered columns belong to
+\[
+ [\,YCY^{\mathsf T}\mid y-Y\mathbf1/h\,]
+ =
+ [\,Y\mid y\,]
+ \begin{pmatrix} C&-\mathbf1/h\\ 0&1\end{pmatrix}
+ \begin{pmatrix}Y^{\mathsf T}&0\\0&1\end{pmatrix}.
+\]
+The middle matrix is again a rank-one change of the identity,
+so its minors clear with $h$ and the product minors clear
+with $\Omega$. Use target zero for the coordinate currently
+being rounded. The final barycentric weights follow by
+solving the affine linear system $Y\lambda=y$,
+$\mathbf1^{\mathsf T}\lambda=1$.
+
+For completeness, the polynomial bit bound uses the following
+facts. Elimination for the kernel can divide each new row by
+its integer content. Each primitive row is proportional to
+a row of minors of the input, by solving for the eliminated
+columns. A common denominator for back substitution is the
+product of the pivots. In the integer coordinate construction
+the triangular pivots start at $D$ and can only decrease.
+Between insertions all entries of the reduced triangular
+block have magnitude at most $D$. Each new incoming
+restriction is an original kernel row of polynomial bit length.
+Each insertion uses a bounded number of extended gcd and row
+operations at fixed $d$, with polynomial bit lengths. These
+operations depend only on the restricted rows. Applying them
+to the ambient forms adds at most polynomially many bits per
+insertion.
+
+Linear program vertices have polynomial bit length by the
+determinant formula for a basic solution. All later vertices
+are either such points or the initial $p$. For each reduction
+the initial minors therefore have polynomial bit length.
+The integer potential bounds every $D_i$ except $D_0,D_d$,
+which stay fixed. Thus all squared orthogonal lengths and
+their reciprocals have polynomial bit length. Completed
+size reductions give row norms bounded in terms of those
+lengths, since the coefficients are at most one half in
+modulus. Incomplete reductions use at most $d-1$ successive
+subtractions per row, with multipliers bounded by the current
+row norm divided by an orthogonal length, plus one. The
+integer forms can be recovered from their centered rows
+by inversion on any nonsingular minor of the initial
+centered matrix. Consequently these forms, too, have
+polynomial bit length. At fixed $d$ there are only a bounded
+number of simplex replacements. This completes the proof of
+Proposition~\ref{prop:deep-levels}.

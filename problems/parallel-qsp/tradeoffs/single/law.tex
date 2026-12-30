@@ -1,0 +1,137 @@
+\section{The observable data}\label{sec:law}
+
+\subsection{Rows and normalization}
+
+The degree $2kq$ forces every factor in the squared product to
+have degree $q$. Indeed $|F(t)|^2$ on the real line is the
+restriction of $F(t)\overline{F(\bar t)}$. A polynomial identity
+therefore fixes the entire root multiset, and all roots are
+real. Before squaring there are $k(q-1)$ copies of zero and
+$m$ of each endpoint.
+
+Write $ab$ for the row with $a$ roots at $+1$, $b$ at $-1$ and
+$q-a-b$ at zero. When needed we write the pair as $(a,b)$.
+Define
+\[
+     w_{ab}(t)=t^{2(q-a-b)}(1-t)^{2a}(1+t)^{2b},\qquad
+     M_{ab}=\max_{t\in I} w_{ab}(t).
+\]
+These are the unscaled squared modulus and its maximum.
+The product of the squared constants in the factors is
+$p^{-k}$. Hence
+\begin{equation}\label{eq:scale}
+                A_C=p^{-k}\prod_{ab\in C}M_{ab}.
+\end{equation}
+Products over $C$ always include repetitions. The intrinsic
+normalization is on $[-1,1]$, even though density matrices have
+spectra in $[0,1]$. For example, $M_{10}=M_{01}=4$, with
+the two maxima at opposite ends. The row $00$ has $M_{00}=1$.
+The row $11$ has $M_{11}=d$, by maximizing $u^{q-2}(1-u)^2$
+on $0\le u\le1$. This proves \eqref{eq:tables}.
+
+A radius below $1/2$ is impossible by integrality. Below one,
+the zero count must be $q-1$ in every slot, forcing $\Sgroup$.
+At one, $\Bgroup$ becomes feasible. It suffices to prove
+Theorem~\ref{thm:main} without count restrictions and verify
+the score claim when the table is forced.
+
+\subsection{A cycle and a success bit}
+
+For a function $w$ write
+$L_\rho w=\tr(\rho w(\rho))=\sum_i\lambda_iw(\lambda_i)$.
+Let $E_j=w_{ab}(\rho)/M_{ab}$ for the row in slot $j$.
+Start with the inputs $\rho^{\otimes k}$ and a control qubit in
+$|+\rangle$. Apply a cyclic permutation of the \emph{inputs}
+controlled on one. Then measure the binary effects $E_j$ locally
+and read the control in the $X$ basis. Keep the sign $\sigma$
+and the indicator $J$ that every local outcome succeeded.
+In addition to the $k$ input registers we assume access to
+a signal encoding of the unknown $\rho$ that allows these
+effects to be implemented exactly. A construction using a
+controlled walk is given in \cite[Section~21]{Tradeoffs}.
+The experiment does not count the cost of building or
+querying the encoding.
+
+Put
+\begin{equation}\label{eq:marginal}
+ \Pi=\tr\rho^k,\qquad
+ N_C=p^{-k}\prod_{ab\in C} L_\rho w_{ab}.
+\end{equation}
+The full data law is determined by
+\begin{equation}\label{eq:law}
+ \prob_\rho(\sigma=s\mid C)=\frac{1+s\Pi}{2},\qquad
+ \prob_\rho(J=1,\sigma=s\mid C)=\frac{N_C+sT}{2A_C}.
+\end{equation}
+To see this directly, draw $k$ independent eigenvector
+\emph{indices}, with label $i$ occurring with probability
+$\lambda_i$. Conditional on the word of indices, the control
+branches correspond to this word and its shift. The local
+effects are diagonal in the eigenbasis. A word unequal to its
+shift has zero off-diagonal matrix element, so the sign is
+fair. The two diagonal terms, averaged over words, agree by
+permutation invariance. A word equal to its shift has all
+indices identical and gives sign $+1$. Its contribution to the
+signed success probability for label $i$ is
+$\lambda_i^k\prod_j E_j(\lambda_i)=\lambda_i^kR(\lambda_i)/A_C$,
+where $E_j(\lambda_i)$ denotes the corresponding eigenvalue.
+This is the trace contraction for a permutation
+\cite{Quek,Tradeoffs}. It gives \eqref{eq:law} by summation.
+Equivalently one may simulate the data by passing the slots
+independently at their respective drawn indices, then taking a
+positive sign on a constant word and an independent fair sign
+otherwise. The indices themselves are hidden. Repeated numerical
+eigenvalues can have different indices.
+
+The direct score $X_C=A_CJ\sigma$ consequently satisfies
+\begin{equation}\label{eq:risks}
+ \EE_\rho X_C=T,\qquad
+ W_C:=\EE_\rho X_C^2=A_C N_C,\qquad
+ v_C:=\Var_\rho X_C=W_C-T^2 .
+\end{equation}
+In particular $0\le T\le N_C$ and $W_C\le A_C^2=K^4$.
+Only the signed signal $T$ uses a common eigenvalue across
+the slots. The ordinary success probability $N_C/A_C$ uses a
+product of marginal means.
+
+\subsection{The two risks as scalar maxima}
+
+Write $V_C=\sup_{\mathcal D_n}W_C$ and
+$v_C^*=\sup_{\mathcal D_n}v_C$, with the rank bound understood.
+For either table in \eqref{eq:tables}, let $i,j$ be its two row
+types and define
+\[
+ H_C(x)=L_x w_i\,L_x w_j,\qquad
+ T_2(x)=x^kR(x)+(1-x)^kR(1-x).
+\]
+Here $L_x w=x w(x)+(1-x)w(1-x)$ is the expectation for the
+binary spectrum $(x,1-x)$.
+
+\begin{thm}[Worst spectra]\label{thm:spectra}
+For $C\in\{\Sgroup,\Bgroup\}$, except when $C=\Bgroup$ and $q=2$,
+\begin{align}
+ V_C&=\max_{1/2\le x\le1}\frac{A_C}{p^k}H_C(x)^m,
+ \label{eq:scalarW}\\
+ v_C^*&=\max_{1/2\le x\le1}
+              \left\{\frac{A_C}{p^k}H_C(x)^m-T_2(x)^2\right\}.
+ \label{eq:scalarv}
+\end{align}
+In the exceptional case put $N=n-1$, $y=1-x$ and use the
+spectrum consisting of $x$ followed by $N$ copies of $y/N$.
+Interpret $N=\infty$ by limits. Replace $H_C,T_2$ in
+\eqref{eq:scalarW}--\eqref{eq:scalarv} by
+\begin{align}
+  D_N(x)&=(x^5+y^5/N^4)(1-2x^3+x^5-2y^3/N^2+y^5/N^4),
+  \label{eq:rankproduct}\\
+  T_N^{\rm tail}(x)&=x^kR(x)+N(y/N)^kR(y/N).
+  \label{eq:ranktarget}
+\end{align}
+Both maximizing arguments lie in $(7/10,7/8)$ in this case.
+Both risks increase strictly with the rank bound here, with
+unattained suprema at $n=\infty$. In every other case two
+eigenvalues suffice and the rank bound makes no difference.
+\end{thm}
+
+Note that $T_\infty^{\rm tail}(x)=x^k R(x)$. The maximizing
+arguments for the two risks need not coincide. In particular
+one must subtract the square of the target \emph{inside}
+the maximum to obtain the worst variance.

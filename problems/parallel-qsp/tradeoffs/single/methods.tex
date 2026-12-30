@@ -1,0 +1,148 @@
+\section{From a single trial to certified budgets}
+\label{sec:beta-benchmark}
+
+We illustrate two sufficient guarantees on independent trials.
+The same ideal measurement and raw score can be used for either.
+The second guarantee changes the postprocessing and can introduce
+bias, so its estimator is outside the unbiased one-trial optimization.
+
+\subsection{Certifying the continuous maximum}
+
+For the two tables in \eqref{eq:tables}, with no rank bound,
+use Theorem~\ref{thm:spectra}. Write $H$ for the product
+$H_C$ in \eqref{eq:scalarW} or $D_\infty$ at degree two in
+the paired case. In the latter case we may maximize over
+$[0,1]$ by the proof of the theorem. A certificate must enclose
+$V=(A/p^k)(\max H)^m$ on the whole domain.
+
+The generator locates a derivative zero by bisection using the
+factored expression.
+The checker independently expands the polynomial.
+For two eigenvalues use $t=(2x-1)^2$ and the power sums
+$S_j=2^j(x^j+(1-x)^j)$. These satisfy
+\[
+ S_0=S_1=2,\qquad S_{j+1}=2S_j-(1-t)S_{j-1}.
+\]
+For the exception use $t=x$. Write $P(t)$ for the resulting
+polynomial after clearing a positive denominator.
+With $D=\deg P'$ the checker forms
+\[
+             (1+z)^D P'\big(z/(1+z)\big).
+\]
+In order of increasing powers it requires both signs and all
+positive coefficients before all negative ones, ignoring zeros.
+Dividing by the highest power with a positive coefficient then
+gives a strictly decreasing function on $z>0$ with exactly
+one zero. This proves that a cell with the checked derivative
+signs contains the global maximum. The sign test is performed
+for each case.
+
+The value at the left edge of the cell is a lower bound.
+For an atom in $[l,h]$ bound a term
+$u^i(1-u)^j(1+u)^s$ by $h^i(1-l)^j(1+h)^s$.
+In the exceptional case use $h^5(1-2l^3+h^5)$.
+The checker raises these bounds to the required power and
+rounds outwards on a dyadic grid to get $[V_-,V_+]$.
+The supplied moment intervals have width at most $2^{-95}$.
+
+\subsection{Turning the bounds into rounds}
+
+For independent identical rounds the range guarantee follows
+from Hoeffding's inequality \cite{Hoeffding} applied to the
+sample mean with $|X|\le A$. For the raw moment guarantee we
+use the rational statistic of \cite{Tradeoffs}, based on the
+exponential inequalities of \cite{Catoni,WR}. Put $t_0=\eta/V_+$ and average $6X/(6+(t_0 X)^2)$.
+Since $X$ takes values $0,\pm A$, this amounts to multiplying
+the sample mean by $6/(6+(t_0 A)^2)$.
+The guarantee holds for the original trace. Indeed $\exp(\pm6y/(6+y^2))\le1\pm y+y^2/2$.
+For the plus sign the derivative of
+$\log(1+y+y^2/2)-6y/(6+y^2)$ has the sign of $y^3$.
+Its numerator after clearing positive
+denominators is $y^3((y+2)^2+14)$. The minus sign follows by reflection. Write $g(y)=6y/(6+y^2)$. Taking expectations
+at $y=t_0 X$ and using $1+u\le\exp u$ gives
+\[
+ \EE\exp\big(\pm(g(t_0X)-t_0 T)\big)
+                      \le\exp(t_0^2 V_+/2).
+\]
+Independence and the exponential Markov inequality now give
+the two-sided failure bound $2\exp(-N\eta^2/(2V_+))$ after
+$N$ trials.
+The two sufficient counts at absolute error $\eta$ and failure
+probability $\delta$ are therefore
+\[
+ N_{\rm range}=\left\lceil 2A^2\log(2/\delta)/\eta^2\right\rceil,
+ \qquad
+ N_{\rm raw}=\left\lceil 2V_+\log(2/\delta)/\eta^2\right\rceil .
+\]
+\input{beta_plot}
+
+Each trial count in Table~\ref{tab:beta-rounds} is checked using
+rational bounds on the logarithm. After removing powers of two,
+use $\log u=2\operatorname{atanh}((u-1)/(u+1))$ for $1\le u\le2$.
+At $z=(u-1)/(u+1)$ the tail after $l$ terms is at most
+$2z^{2l+1}/((2l+1)(1-z^2))$. The lower and upper endpoints,
+including both moment endpoints, give identical ceilings.
+For $k=4$, $q=16$, keeping the factors paired and using
+the raw moment reduces the sufficient round count by a factor
+above twenty. Keeping the raw moment guarantee and changing
+from separate to paired roots reduces it by a factor above
+$44$ million. These are sufficient counts for the stated procedures.
+They give no lower bound on measurements by other methods.
+
+\begin{table}[tbp]
+\centering
+\caption{Independent rounds for $k=4$, $\eta=1/100$ and
+$\delta=1/20$. Moments are rounded for display. The two count
+columns show the full integers.}\label{tab:beta-rounds}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rcrrr}
+\toprule
+$q$ & Split & $V$ & $N_{\rm range}$ & $N_{\rm raw}$\\
+\midrule
+ 2 & $\Sgroup$ & $36238$ & $316\,872\,332\,286\,114$ & $2\,673\,556\,578$\\
+ 2 & $\Bgroup$ & $650.87$ & $4\,835\,088\,079$ & $48\,019\,521$\\
+ 3 & $\Sgroup$ & $2.5740\cdot10^5$ & $20\,836\,970\,287\,193\,667$ & $18\,990\,313\,409$\\
+ 3 & $\Bgroup$ & $25.166$ & $153\,157\,953$ & $1\,856\,692$\\
+12 & $\Sgroup$ & $2.0591\cdot10^8$ & $4\,397\,923\,962\,942\,109\,759\,169$ & $15\,191\,748\,323\,854$\\
+12 & $\Bgroup$ & $16.189$ & $27\,183\,661$ & $1\,194\,368$\\
+16 & $\Sgroup$ & $7.1002\cdot10^8$ & $47\,952\,481\,125\,737\,384\,419\,328$ & $52\,383\,689\,825\,805$\\
+16 & $\Bgroup$ & $16.103$ & $24\,663\,927$ & $1\,188\,015$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Three state checks and an example histogram}
+A pure state has zero target and second moment.
+For the equal mixture on two levels put
+$G=R(1/2)=(3/(4^q p))^k$.
+Its trace target is $2^{1-k}G$ and its second moment is $AG$.
+At the two eigenvalues $x_0=\sqrt{1-1/q}$ and $1-x_0$,
+the first eigenvalue alone gives $(1-1/q)^{k/2}$ to the trace.
+The second contributes at most $2^{-k}G$ by monotonicity
+of the response up to $1/2$. Thus at $k=4,q=16$ the target
+is at least $225/256$, while the equal mixture gives less than
+$10^{-31}$. Each ideal round uses $k$ input registers in
+addition to signal access.
+The paired raw guarantee in the opening example takes
+$4\,752\,060$ copies, compared with $209\,534\,759\,303\,220$
+for separate rows. The counts omit preparation, circuit synthesis
+and readout errors.
+
+\paragraph{\emph{Why the budgets differ.}}
+At $(31/32,1/32)$ the target lies in $[0.8802751493,0.8802751494]$.
+Positive success has probability about $1.09\cdot10^{-9}$ for
+$\Sgroup$ and $0.0481$ for $\Bgroup$. Both negative success
+probabilities are below $10^{-42}$.
+
+Separate rows produce large positive scores very rarely. Paired
+rows produce smaller scores regularly. The script \texttt{trial.py}
+sums all sixteen index words in exact rational arithmetic and
+checks the same probabilities by \eqref{eq:law}.
+
+\par\begingroup\interlinepenalty=10000
+For a hypothetical histogram, take $1\,188\,015$ paired trials with
+$57\,000$ positive successes, no negative successes and failures
+in the remaining trials. The transformed estimate lies in
+$[0.877227995,0.877227996]$.
+\par\endgroup

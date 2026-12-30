@@ -1,0 +1,122 @@
+\section{Why the three local tests suffice}\label{sec:support}
+
+Write $u=(x,y)$, retaining the convention that the third
+count is $q-x-y$. The count intervals cut out a polygon $P_0$
+in $[0,q]^2$. Its sides have normals $(1,0),(0,1),(1,1)$
+up to sign. Any two independent normals have determinant
+$\pm1$, so all vertices are integral. The row objective extends
+to a finite convex function on $P_0$ by the formula
+\begin{equation}\label{eq:logrow}
+ f(u)=\sup_{t\in I\setminus\{z_1,\dots,z_s\}}
+             \sum_{i=1}^s u_i\log|t-z_i|.
+\end{equation}
+This is a supremum of affine functions of the two stored counts.
+Deleting finitely many arguments does not change the supremum
+for any integer row, even if a site has zero count.
+
+For the rest of this section allow any convex lattice polygon
+$P_0\subset[0,q]^2$ and finite convex function $f$ on $P_0$.
+A \emph{row} is a point of $\mathcal U=P_0\cap\ZZ^2$.
+Given $\mu\in P_0$ with $k\mu\in\ZZ^2$, minimize
+$\sum_{j=1}^k f(u_j)$ over rows averaging to $\mu$.
+We call a triangle of rows \emph{unimodular} when the determinant
+of two sides from a vertex is $\pm1$. Its area is $1/2$.
+
+\begin{thm}[Support from three reflections]\label{thm:six}
+Let $A,B,C$ be the vertices of a unimodular triangle, and let
+$p$ be the affine function interpolating $f$ at those vertices.
+Then $p\le f$ on $\mathcal U$ if and only if
+\begin{equation}\label{eq:local}
+ f(A)+f(B)\le f(C)+f(A+B-C)
+     \qquad\text{whenever } A+B-C\in\mathcal U
+\end{equation}
+and the two cyclic variants hold.
+If each test has additive violation at most $\eta\ge0$, then
+$p\le f+q^2\eta$ on $\mathcal U$.
+\end{thm}
+
+\begin{proof}
+Necessity follows by evaluating $p$ at the reflected row.
+For sufficiency put $H=f-p$. Then $H$ is convex, vanishes at
+the vertices and is at least $-\eta$ at each available reflection.
+Every row $u$ has integral barycentric coordinates with sum one,
+since the inverse side matrix has integer entries.
+
+If only one coordinate is positive, relabel so that
+$u=(1+b+c)A-bB-cC$ for $b,c\ge0$.
+Solving for $A$ expresses it as a convex combination of
+$u,B,C$, so $H(u)\ge0$.
+Otherwise write $u=aA+bB-cC$ with $a,b\ge1$ and
+$c=a+b-1\ge1$. The identity
+\[
+           c(A+B-C)=u+(b-1)A+(a-1)B
+\]
+puts the reflection in $P_0$ automatically. Convexity gives
+$H(u)\ge c H(A+B-C)\ge-c\eta$. Here
+$c=|\det(B-A,u-A)|\le q^2$, because the maximum absolute
+determinant in the square is attained with each point at a
+corner. This follows by maximizing successively in the three
+points. The bound includes the case $\eta=0$.
+\end{proof}
+
+\begin{cor}\label{cor:check}
+Suppose the triangle contains $\mu$. Multiplying the barycentric
+coordinates of $\mu$ by $k$ gives nonnegative integer repetitions
+for a feasible table. Its total cost exceeds the minimum by
+at most $kq^2\eta$. In particular all three tests with $\eta=0$
+certify optimality. If all repetitions are positive, the exact
+tests are also necessary for optimality.
+\end{cor}
+
+\begin{proof}
+The integrality again follows from the inverse side matrix and
+$k\mu\in\ZZ^2$. Every feasible table has sum of interpolated
+values $kp(\mu)$. The proposed table achieves this value with
+the true costs. Apply Theorem~\ref{thm:six}. A strict failure
+of \eqref{eq:local} allows the exchange of one copy each of
+$A,B$ for $C,A+B-C$ when the first two rows occur.
+\end{proof}
+
+With a zero repetition a proposed table can be optimal even
+when the interpolating plane for a particular choice of its
+unused vertex fails. It is enough to find one supporting
+triangle. The search in the next section does this directly.
+
+\subsection{Why six sampled values can be necessary}
+
+For general convex objectives the six-value certificate is sharp
+in the model that queries individual values at feasible lattice
+rows. This holds even for strongly convex quadratics on a fixed
+triangle. The example concerns the sampled-value model. It imposes
+no lower bound on a procedure given the three root locations.
+
+Take $k=3$, $q=2$ and use triples $u=(x,y,2-x-y)$ of nonnegative
+coordinates. Prescribe column sums $(2,2,2)$. There are exactly
+six lattice rows, the vertices $2e_i$ and the edge midpoints
+$e_i+e_j$. The function
+\[
+                      f_0(u)=(\|u\|^2-2)/2
+\]
+has value one on the vertices and zero on the midpoints.
+The three midpoints give the unique minimizing table up to row
+permutation. Indeed, avoiding vertices forces each midpoint
+to be used once.
+
+Suppose a vertex $2e_i$ is unqueried. Replace $f_0$ by
+$f_0-\frac58 u_i(u_i-1)$, changing just that value to $-1/4$.
+Suppose instead a midpoint $e_i+e_j$ is unqueried. Replace
+$f_0$ by $f_0-2u_i u_j$, changing just that value to $-2$.
+Both quadratics are strongly convex on the affine plane.
+In a tangent direction $v$, the condition $\sum v_i=0$
+implies $v_i^2\le 2\|v\|^2/3$ and $6v_i v_j\le\|v\|^2$.
+Thus the directional second derivatives are at least
+$\|v\|^2/6$ and $\|v\|^2/3$, respectively.
+
+In either case the three-midpoint table ceases to be optimal.
+Take two copies of the midpoint opposite the changed vertex,
+or two copies of the changed midpoint, and one copy of its
+opposite vertex. The cost is respectively $-1/4$ instead of
+zero, or $-3$ instead of $-2$. A deterministic optimizer or
+verifier that always accepts this optimal table on $f_0$
+must therefore query all six values there. The same proof
+applies at any additive tolerance strictly below $1/4$.

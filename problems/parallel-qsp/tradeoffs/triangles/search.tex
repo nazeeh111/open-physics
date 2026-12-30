@@ -1,0 +1,288 @@
+\section{Finding the triangle}\label{sec:walk}
+
+Theorem~\ref{thm:six} tells us how to check a triangle. It also
+tells us which way to move if the check fails. A sequence of
+single exchanges can be long. We group them by the two parallel
+lines on which they take place. Only their positions along the
+lines are unknown.
+
+\subsection{Starting with just three rows}
+
+If $\mu$ is integral, use $k$ copies of it by convexity.
+If it belongs to a proper face, every row of a feasible table
+lies on the same face, by equality in a supporting inequality.
+Along a segment use the integer coordinate measured in steps of
+a primitive direction. This coordinate is the restriction of an
+integer affine function, by B\'ezout's identity. Consequently
+$k$ times the mean coordinate is integral. Rounding to the two
+neighboring integers in the unique proportions that preserve the
+mean gives a feasible optimum by convexity along the line.
+The same reasoning covers a segment domain, and a vertex is immediate.
+
+Suppose then that the mean is interior to a two-dimensional polygon.
+The search is simpler if the query avoids all possible sides. Set
+\[
+ e=\frac1{10k(q+1)},\qquad
+ \mu'=\mu+(e,e^2),\qquad K_0=e^{-2}.
+\]
+A line through two distinct rows has an integral equation with
+both linear coefficients bounded by $q$ in magnitude. If the
+left side at $\mu$ is nonzero its absolute value is at least
+$1/k$ and its sign is unchanged. If it is zero, $1/e>q$
+ensures the shift is nonzero. Thus $\mu'$ lies strictly inside
+the domain and on no such line. Every lattice triangle in the
+domain containing $\mu'$ also contains $\mu$. Barycentric weights of
+$\mu'$ at unimodular search triangles are multiples of $1/K_0$. The output counts always use $\mu$.
+
+For bounds on $x,y,x+y$, cut the grid into right triangles by
+the lines $x+y\in\ZZ$. The open triangle containing $\mu'$
+has feasible vertices because each of the three integer forms
+there is rounded up or down. The triangle is unimodular.
+We return to other polygons in Section~\ref{sec:polygon}.
+
+\subsection{One exchange and a whole run of exchanges}
+
+Test the three edges in turn. When a reflection is feasible, call
+the edge \emph{improving} if replacing its two ends by the
+opposite vertex and the reflection strictly reduces their total
+cost. At most one edge improves, as two negative reflections for
+$f-p$ would have midpoint a vertex. If none improves, stop.
+Otherwise write $X,Z$ for the ends of the improving edge and
+$Y$ for the opposite vertex. Order them so that
+\[
+     L=X-Y,\qquad S=Z-Y,\qquad \norm L\ge\norm S
+\]
+in Euclidean length. A tie can be settled either way. Work on
+two adjacent lattice lines with rows
+\[
+     U_j=Y+jS,\qquad V_i=Y+L+iS .
+\]
+The present triangle consists of $U_0,U_1,V_0$. The reflection
+$V_1$ is feasible. Figure~\ref{fig:strip} illustrates the move.
+
+\input{walk-figure}
+
+Write $d/K_0$ for the weight of $V_0$ in $\mu'$ and $b/K_0$
+for the weight of $U_1$. Put $h=K_0-d$. Then $0<b<h$.
+Every representation of $\mu'$ on the two lines has the same
+total weight on each, $d/K_0$ on $V$ and $h/K_0$ on $U$.
+Let $t$ be the mean index on $V$, and $u$ the mean index on $U$.
+The remaining condition and the cheapest cost for fixed $t,u$ are
+\begin{equation}\label{eq:strip}
+ dt+hu=b,\qquad
+ \Phi(t)=\frac{d\,f_V(t)+h\,f_U(u)}{K_0},
+\end{equation}
+where $f_V,f_U$ interpolate the lattice costs linearly between
+adjacent indices. Convexity of the costs on each line proves
+this conditional minimum and makes $\Phi$ convex.
+
+On a piece between successive integer events put
+$i=\lfloor t\rfloor$ and $j=\lfloor u\rfloor$. The slope has
+the sign of
+\begin{equation}\label{eq:sign}
+        f(V_{i+1})+f(U_j)-f(V_i)-f(U_{j+1}).
+\end{equation}
+The first piece to the right of $t=0$ has $i=j=0$ and
+negative slope, exactly the initial improving test.
+Thus it suffices to search to the right. We move $t$ up and
+$u$ down until $t$ reaches the greatest permitted index $r_V$
+on $V$ or $u$ reaches the smallest index $-\ell_U$ on $U$.
+These bounds exist by convexity and boundedness of the polygon.
+They satisfy $r_V\ge1$ and $\ell_U\ge0$.
+
+\paragraph{Direct access to a piece.}
+The two indices never reach integers simultaneously, since then
+$\mu'$ would lie on the line through two lattice points. Each
+event increases $r=i-j$ by one. On the open piece numbered $r$,
+\[
+ i=\left\lfloor\frac{b+hr}{K_0}\right\rfloor,\quad
+ j=i-r,\quad w=b+hr-K_0i,\quad 0<w<K_0 .
+\]
+Indeed $w=d(t-i)+h(u-j)$. Conversely every such pair of indices
+with $i<r_V$ and $j\ge-\ell_U$ occurs, since
+$0<w<K_0$ makes the line meet the open cell. Therefore the
+pieces are exactly $0,\ldots,M$ with
+\begin{equation}\label{eq:last}
+ M=\min\left\{
+ \left\lfloor\frac{K_0r_V-b-1}{h}\right\rfloor,
+ \left\lfloor\frac{b+K_0\ell_U}{d}\right\rfloor\right\}.
+\end{equation}
+The subtraction of one enforces the strict upper bound on $i$.
+For indices in this range $w=0$ would put the query on the line
+through $V_i,U_j$ and is impossible.
+
+\paragraph{Jump to the first minimum.}
+The strictly negative signs in \eqref{eq:sign} form a nonempty
+prefix. Check the last piece first. If it is not negative,
+try $1,2,4,\ldots$, capping at $M$, until a nonnegative
+answer. Bisect the bracket to find the last negative piece,
+say $r=R-1$. If the last piece is negative take $R=M+1$.
+Computing $R$ uses $O(\log(2+R))$ signs, including the initial
+tests. The right endpoint of that piece is the first minimum
+of $\Phi$. The new triangle is
+\begin{equation}\label{eq:jump}
+ \begin{cases}
+   (V_{i+1},U_j,U_{j+1}), & w>d,\\
+   (U_j,V_i,V_{i+1}), & w<d .
+ \end{cases}
+\end{equation}
+In the first case $t$ reaches $i+1$ first. In the second $u$
+reaches $j$ first. Equality would put $\mu'$ on the line through
+$V_{i+1},U_j$. In each case the weights are strictly positive
+at $\mu'$ and the new triangle is unimodular, since the two
+rows on the same line are consecutive and $|\det(L,S)|=1$.
+
+No edge joining the two lines in this triangle can improve.
+The reflection across such an edge would lie on one of the
+same two lines. If it were feasible and gave a strict decrease,
+move a small equal mass away from both ends of the edge to the
+other two corners. This preserves the mean and would beat the
+minimum in \eqref{eq:strip}. Thus the only possible next
+improvement is across the edge parallel to $S$. One such
+search and jump is called a phase.
+
+\subsection{The logarithmic total}\label{sec:total}
+
+The two new sides issuing from the lone point on its line,
+up to simultaneous sign and interchange, are
+\[
+                   L+RS,\qquad L+(R-1)S .
+\]
+If there is another phase, these are its two directions. Keep
+the last such pair in the length calculation even if the search
+stops. The right triangle at initialization has nonnegative dot
+product at every corner. Nonnegative dot product is preserved,
+the first displayed vector is the longer, and both new lengths
+are at least $\norm L$. In two phases the longer length at
+least doubles. Indeed, after resolving the common signs, the
+new longest vector is a nonnegative combination of $L,S$ with
+coefficient at least two on $L$. No length exceeds $\sqrt2 q$,
+so there are $O(\log(2q))$ phases.
+
+The sum of the comparison costs is smaller than the product of
+the two separate worst-case bounds would suggest. Number the
+phases from $1$ to $m$, and put $l_i=\norm{L_i}$, $l_0=1$.
+Then $\norm{S_i}\ge l_{i-1}$ and $l_{i+1}\ge R_i l_{i-1}$.
+Consequently
+\[
+  \prod_{i=1}^m R_i\le\frac{l_m l_{m+1}}{l_0 l_1}\le 2q^2,
+    \qquad \sum_{i=1}^m \log(2+R_i)=O(\log(2q)).
+\]
+This includes the large jumps. The remaining work on count
+intervals per tested sign consists of a bounded number of
+arithmetic operations on $O(\log(2kq))$-bit integers.
+Theorem~\ref{thm:six} and Corollary~\ref{cor:check} now prove the
+first two assertions of Theorem~\ref{thm:result} for count
+intervals.
+
+\subsection{What if a sign cannot be decided?}\label{sec:conservative}
+
+In a practical implementation, authorize an improvement only
+when disjoint rigorous intervals prove it. An overlapping test
+is treated as a stop for that edge. The resulting answers need
+not be monotone in the piece index, even when the true slopes
+are monotone. The same logarithmic bound and an error certificate
+still hold.
+
+Use a reproducible answer for each ordered comparison,
+unchanged on reordering either pair. When the last piece
+does not prove a decrease, doubling and bisection maintain a
+certified decrease on the left and an unconfirmed comparison
+on the right. They finish with adjacent indices. No claim
+about all the answers beyond this bracket is needed.
+Every piece up to the certified one truly decreases by convexity.
+Write $R$ for the index of the certified piece plus one as
+before. The work is still $O(\log(2+R))$, since the last
+doubling probe has index at most $2R$ unless it is just the
+preliminary test at $M$.
+
+At the triangle in \eqref{eq:jump}, one crossing edge would
+undo the last strict improvement. The other would make precisely
+the unconfirmed comparison, or step outside the allowed rows on
+that line. For example, when $w>d$ the shared diagonal
+$(U_j,V_{i+1})$ has just replaced $(U_{j+1},V_i)$, and the
+other crossing edge $(U_{j+1},V_{i+1})$ tests the next piece
+with indices $i+1,j$. When $w<d$ the same shared diagonal is
+new and $(U_j,V_i)$ tests the piece with indices $i,j-1$.
+Thus only the parallel edge can give a certified move.
+This proves the length recurrence again. At termination we
+only need the final three local bounds. There is no accumulation
+of error over the phases. Appendix~\ref{sec:bit-arithmetic}
+checks the actual guard bits used by the programs.
+
+\subsection{Starting from an arbitrary lattice polygon}\label{sec:polygon}
+
+The restriction to interval bounds on $x,y,x+y$ makes the
+initial triangle particularly easy to find. The same logarithmic
+bound on comparisons holds for any convex lattice polygon
+$P_0\subset[0,q]^2$, with its vertices given in cyclic order.
+The comparison bound is independent of the number of vertices.
+The work on the domain alone is polynomial in its encoding length
+and $\log(k+1)$. No values of the objective outside $P_0$ are needed.
+
+If the mean belongs to a proper face, the supporting line forces
+all rows onto that face. The answer at a vertex is immediate.
+On a segment use primitive lattice coordinates and round the mean
+to neighboring integers in that coordinate, preserving the sum.
+The same rule applies to a segment domain. Suppose the mean is
+interior. Use the same perturbation $\mu'$ as before. Every edge
+of the polygon lies on a line through two lattice points of the
+square, so $\mu'$ stays in the interior.
+
+\paragraph{Obtaining a unimodular starting triangle.}
+Triangulate the polygon from a vertex, omitting degenerate
+triangles. Select the unique triangle containing $\mu'$.
+If its vertices are $A,A+u,A+v$ with $|\det(u,v)|>1$, write
+one of the coordinate vectors in the basis $u,v$ with a
+nonintegral coefficient. Such a vector exists since the inverse
+matrix has nonintegral determinant. Taking fractional parts gives
+a nonzero lattice point $\alpha u+\beta v$ with both coefficients
+in $[0,1)$. If $\alpha+\beta>1$, replace both by their complements.
+Adding $A$ now gives a lattice point $p$ of the triangle other
+than its vertices.
+
+We may arrange that all barycentric coordinates of $p$ are at
+most $2/3$. Indeed if the coordinate at a vertex $W$ is $1-t>2/3$,
+replace $p$ by $W+\lceil1/(3t)\rceil(p-W)$. The sum of its other
+two coordinates is now in $[1/3,2/3]$. Subdivide from this point,
+omitting degenerate pieces, and keep the triangle containing
+$\mu'$. Its absolute determinant is at most two thirds of the
+old one. Thus $O(\log(2q))$ such steps suffice. Every vertex
+used is integral in the original square, so the perturbation
+guarantees strict containment of $\mu'$ and weak containment
+of the original mean throughout.
+
+\paragraph{The possible initial decrease.}
+The two-line minimization and the argument excluding the two
+crossing edges also work when the angle at the opposite vertex
+is obtuse. For a violated edge write $L,S$ as before,
+with $\|L\|\ge\|S\|$, allowing $L\cdot S<0$. If another phase
+occurs, its two vectors, up to a simultaneous sign and interchange,
+are
+\[
+                 A=L+RS,\qquad B=L+(R-1)S .
+\]
+When $L\cdot S\ge0$ the original growth argument applies
+unchanged, and all later pairs have positive dot product.
+It remains to count an initial run of negative dot products.
+
+If $A\cdot B<0$, then $\|S\|^2=\|A-B\|^2$ exceeds
+$\max(\|A\|^2,\|B\|^2)$. In fact the next shorter length
+is at most $\|S\|/2$. To see this, put
+$w=\min(\|A\|^2,\|B\|^2)$, a positive integer. Unimodularity gives
+\[
+          (A\cdot B)^2=\|A\|^2\|B\|^2-1\ge w^2-1 .
+\]
+The negative integer $A\cdot B$ is therefore at most $-w$,
+also when $w=1$. Thus $\|A-B\|^2\ge4w$. These steps number
+$O(\log(2q))$. Also
+$\|B\|^2+B\cdot S=A\cdot B<0$, so $R-1<\|L\|/\|S\|$.
+Writing $L'$ for the next longer vector gives
+\[
+          R\le 2\|L\|/\|L'\|.
+\]
+Consequently the sum of $\log(2+R)$ telescopes up to a constant
+per such step. The single phase leaving this run, or terminating
+the search, costs at most $O(\log(2q))$ by the ordinary bound on
+the number of pieces. Together with the growing run this proves
+the claimed logarithmic complexity for arbitrary lattice polygons.

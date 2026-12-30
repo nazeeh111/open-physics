@@ -1,0 +1,344 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.88in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\definecolor{pInk}{RGB}{20,42,63}
+\definecolor{pTeal}{RGB}{0,98,105}
+\definecolor{pRust}{RGB}{164,61,21}
+\definecolor{pRule}{RGB}{137,146,150}
+\definecolor{pGrid}{RGB}{214,220,222}
+\tikzset{
+  pFigure/.style={x=1cm,y=1cm,font=\footnotesize,
+    every node/.style={inner sep=1.4pt,text=pInk}},
+  pHeader/.style={font=\small\bfseries},
+  pGuide/.style={draw=pGrid,line width=.38pt},
+  pAxis/.style={draw=pRule,line width=.48pt},
+  pCurve/.style={draw=pTeal,line width=1.08pt,line join=round,line cap=round},
+  pDash/.style={draw=pRust,line width=1.0pt,dash pattern=on 3pt off 1.6pt,
+    line join=round,line cap=round}
+}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={Choosing polynomial factors with hidden root locations}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareMathOperator{\osc}{osc}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[2]
+
+\newcommand{\signcount}{five}
+\newcommand{\Ebar}{\overline E}
+\newcommand{\RRisk}{\mathcal R}
+\newcommand{\RRav}{\mathcal R_{\rm av}}
+\newcommand{\logp}{\log^+}
+\newcommand{\Gap}{\mathcal G}
+\newcommand{\pos}[1]{(#1)_+}
+\DeclareMathOperator{\sgn}{sgn}
+\title[Polynomial factors with hidden root locations]{Choosing polynomial factors\\ with hidden root locations}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Norms of polynomial factors, parallel quantum signal processing,
+comparison complexity, lattice triangles, randomized rounding}
+\begin{document}
+\begin{abstract}
+A degree-$kq$ polynomial has roots at three unknown points.
+Their multiplicities are public. We seek $k$ factors of degree
+$q$ whose product of uniform norms on $[-1,1]$ is nearly minimal.
+One comparison tests whether exchanging roots between two factors
+improves the product. We determine the worst number of comparisons,
+up to absolute factors after adding one, at every additive tolerance
+in the logarithm of the cost. Exact allocation takes order $\log q$
+comparisons. The order drops to $\log\log q$ at any fixed fraction
+of a transition value and stays bounded at the transition itself.
+We also determine the loss from using no comparisons to within
+an additive constant per factor. Its leading coefficient can depend
+on whether the criterion is worst loss or expected loss. A correction
+of order $k\log\log q$ in the worst loss disappears precisely at
+$k=2,3,6$. Lower bounds already hold for three real roots.
+The information restriction concerns the classical allocation of roots.
+\end{abstract}
+\maketitle
+
+\section{How much do the positions matter?}
+
+Suppose a polynomial has twelve roots. Ten coincide and the other
+two are distinct. We must make two factors of degree six. There are
+just two choices up to permutation. We can put the two exceptional
+roots together or separate them. Either can be better.
+
+To see the reversal in Figure~\ref{fig:example}, write $z_0$ for
+the repeated root and $z_1,z_2$ for the others. On either half of
+$[-1,1]$ the distance to a real point in $[-1/2,1/2]$ is largest
+at the outer endpoint, possibly with a tie. Thus two endpoint
+evaluations determine every norm in the example.
+\input{example}
+The two placements have exactly the same multiplicities.
+One comparison suffices to distinguish the preferred allocations.
+If the locations are completely hidden, even a randomized choice
+cannot guarantee the better allocation with probability greater
+than one half on both inputs.
+
+\subsection{Information and loss}
+Fix integers $k\ge2$, $q\ge1$. The public data give three labeled
+multiplicities $m_i\ge0$ summing to $kq$. The corresponding complex
+root locations $z_i$, called \emph{sites}, are hidden. Labels give
+no order or other geometric information. An allocation is a
+nonnegative integer table with $k$ rows of sum $q$ and column sums
+$m_i$. Write $u$ for a row and $\mu=(m_i/k)_i$ for the common mean.
+Rows may repeat. With $\norm{\cdot}$ the uniform norm on $[-1,1]$ put
+\begin{equation}\label{eq:definition}
+ P(x)=\prod_i (x-z_i)^{m_i},\qquad
+ P_u(x)=\prod_i (x-z_i)^{u_i},\qquad
+ K(T)=\frac{\prod_{u\in T}\norm{P_u}}{\norm P}.
+\end{equation}
+Products and sums over the table $T$ include repetitions. We use
+natural logarithms. Our loss, or \emph{regret}, is
+\begin{equation}\label{eq:gap}
+ \Gap(T)=\log K(T)-\min_{T'}\log K(T') .
+\end{equation}
+A tolerance $\delta$ allows a factor $\ee^\delta$ above the
+minimum. We return the counts. The task does not ask for a value
+of $K(T)$, root coordinates or polynomial coefficients.
+
+In the comparison problem we also allow public interval constraints
+on each count, the same in every row. Round these bounds inward
+to integers and assume $\mu$ belongs to the resulting polygon of
+real rows. Section~\ref{sec:walk} constructs a feasible table.
+For instance $|u_i-\mu_i|\le b$ limits the number of copies moved
+away from proportional allocation. One column can represent unused
+degree, with its factor identically one. This covers up to two
+genuine sites with total multiplicity at most $kq$.
+A query on feasible integer rows $X,Z,Y,W$ with $X+Z=Y+W$ returns
+the sign of
+\begin{equation}\label{eq:query}
+       \norm{P_X}\norm{P_Z}-\norm{P_Y}\norm{P_W}.
+\end{equation}
+The rows need only satisfy the individual count constraints.
+The algorithm can compare hypothetical pairs even if a current
+table lacks them. The upper bounds use four vertices of a lattice
+parallelogram of area one in the first two counts.
+
+Let $Q(k,q,\delta)$ be the minimum worst-case number of comparisons
+at tolerance $\delta\ge0$. The worst case includes the public data.
+We allow internal randomness, count the maximum depth over all coin
+outcomes and require success probability at least $2/3$ on each input.
+Arithmetic on public data is free in this model.
+
+\subsection{The comparison law}
+Define
+\begin{equation}\label{eq:parameters}
+ \begin{gathered}
+ r=\fl{k/2},\qquad h=\frac{r(k-r)}k,\qquad H=\frac hk,\qquad
+ L=\log(2q),\\
+ t=\ee^{-1-t}>0,\qquad A=1+t,\qquad
+ D=L+A=\log(2q/t).
+ \end{gathered}
+\end{equation}
+The equation for $t$ has a unique positive solution,
+approximately $0.27846$. The coefficient $H$ is the maximum of
+$p(1-p)$ over fractions $p$ with denominator $k$, so
+$2/9\le H\le1/4$. The degree scale $D$ and the width scale $h$
+have different origins. Their product is the comparison threshold
+in the following sense.
+
+\begin{thm}\label{thm:queries}
+Put $\alpha=1-\delta/(hD)$ and
+\[
+  B_q(\alpha)=
+ \begin{cases}
+   \log(1+L/\log(4/\alpha)),&\alpha>0,\\
+   0,&\alpha\le0 .
+ \end{cases}
+\]
+With absolute comparison constants,
+\begin{equation}\label{eq:main}
+ 1+Q(k,q,\delta)\asymp
+ 1+\log\big(1+\min\{q,kL/\delta\}\big)+ B_q(\alpha).
+\end{equation}
+The minimum inside the logarithm is $q$ at $\delta=0$.
+The upper bound is deterministic. The lower bound allows
+arbitrary queries with three possible answers, and already holds
+without interval restrictions for three distinct rational sites
+inside $(-1,1)$ of bit length $O(\log(2q))$, for large $q$.
+\end{thm}
+
+Here $f\asymp g$ means that each is at most a constant multiple
+of the other. We also write $\lesssim$ for just the upper bound.
+Constants are absolute unless a dependence is indicated.
+For $q\to\infty$, uniformly in $k$, some consequences are
+\[
+\begin{array}{@{}ll@{}}
+\toprule
+\text{Allowed excess in the log cost}&\text{Number of comparisons}\\
+\midrule
+0\ \text{or at most }kL/q&\Theta(\log q)\\
+k&\Theta(\log\log q)\\
+c hD,\quad 0<c<1\text{ fixed}&\Theta_c(\log\log q)\\
+(1-\ee^{-\sqrt L})hD&\Theta(\log L)\\
+(1-q^{-c})hD,\quad c>0\text{ fixed}&O_c(1)\\
+hD& O(1)\\
+\bottomrule
+\end{array}
+\]
+For instance, if $\alpha=\exp(-L/\log L)$, only order
+$\log\log L$ comparisons are needed and this order is necessary.
+For $\delta=hD$ we give a bound of \signcount{} comparisons
+when $\log q\ge64$. We make no claim that this particular
+constant is best. The added one in \eqref{eq:main} matters because
+sufficiently large tolerances require no queries.
+
+\subsection{No comparisons}
+We now use three genuine sites with unrestricted counts in each row
+apart from the fixed row and column sums. Consider an allocation
+chosen from multiplicities alone. Define $\RRisk_p(k,q)$ as the
+infimum of tolerances attainable with success probability at least
+$p$ on every input without making a query. Define $\RRav(k,q)$ as
+the infimum worst-case \emph{expected} regret under the same
+information restriction. In both definitions the algorithm may
+choose a distribution depending on the public counts. Its adversary
+can use this distribution but must fix the sites before the random
+draw. For deterministic worst-case regret one may take $p=1$,
+since the set of tables at a fixed inventory is finite.
+
+\begin{thm}\label{thm:zero}
+Let $J=\log L$, $n=\fl{3k/2}$ and $b_*=\fl{(k+1)/4}$. Put
+\begin{equation}\label{eq:constants}
+ E=\frac1k\fl{\frac{(n+1)^2}{8}},\qquad
+ Z=\ceil{\frac r2},\qquad
+ \Ebar=\frac{k-b_*}{4k}\left(k+2b_*-\frac{k\bmod2}{k+2b_*}\right).
+\end{equation}
+Then
+\begin{align}
+ \RRisk_p(k,q)
+   &=\max\{E(L-J),\,ZL\}+O(k) &&(1/2<p\le1),\label{eq:risk-d}\\
+ \RRisk_p(k,q)
+   &=hL+O_p(k) &&(0<p\le1/2),\label{eq:risk-p}\\
+ \RRav(k,q)
+   &=\Ebar\left(L-\mathbf1_{\{k\ge3\}}J\right)+O(k).
+      \label{eq:risk-av}
+\end{align}
+In \eqref{eq:risk-d} the constant is independent of $p$.
+The same bounds hold if the hidden sites must be distinct and
+real in $(-1,1)$. In \eqref{eq:risk-d} the main term can also
+be written, up to $O(k)$, as
+\[
+       E\left(L-\mathbf1_{\{k\notin\{2,3,6\}\}}J\right).
+\]
+\end{thm}
+
+For example, with $k=3$ the leading term is $L$ for a strict
+majority guarantee, $2L/3$ for success probability one half,
+and $(4/5)(L-J)$ for expected regret. Lower expected loss
+does not require every table in the mixture to perform well.
+
+The distinction at probability one half comes from two incompatible
+placements of the same labeled counts, as in Figure~\ref{fig:example}.
+The integer rounding decisions that cause the exceptions $2,3,6$
+appear in Section~\ref{sec:overlap}. As $k$ grows, both $E/k$
+and $\Ebar/k$ tend to $9/32$, whereas $h/k$ tends to $1/4$.
+In fact $E-h\ge k/32$. Thus for sufficiently large $q$, uniformly
+in $k$, at least one query is needed throughout $\delta\le hD$.
+We may replace $1+Q$ in \eqref{eq:main} by $Q$ in that range.
+The transition to bounded comparison cost and the transition to
+zero cost are distinct.
+
+\subsection{Relation to parallel quantum signal processing}
+For the normalized response $R=|P|^2/\norm P^2$, normalizing
+each factor in \eqref{eq:definition} separately realizes
+$R/K(T)^2$. Thus a loss $\delta$ in \eqref{eq:gap} multiplies
+the amplitude normalization by at most $\ee^\delta$ and the
+fourth-power term in a range-based measurement guarantee by
+at most $\ee^{4\delta}$. Martyn et al.~\cite[Theorem~3.2 of v2]{Martyn}
+analyze this factorization cost. Muramatsu, Senda and Kawachi
+\cite{MSK} compare sampled decompositions in a study motivated
+by entropy estimation. The distinction between normalization and
+actual estimation costs is studied further in \cite{Tradeoffs}.
+
+Our lower bounds concern classical decisions with a specified
+source of information. If one has the polynomial coefficients,
+explicit coordinates or arbitrary real norm values, the
+three-answer restriction can fail. No lower bound on quantum
+measurements, queries to a quantum input or bit operations
+follows from the comparison count. The error $\delta$ measures
+suboptimality of an allocation. The product identity for $R$
+remains exact.
+
+The underlying planar search is the exact method of the companion
+study \cite{Triangles}. We recall the arguments needed for the
+approximate search in Section~\ref{sec:walk}. Parallelogram tests
+for triangulations of a convex lifting occur in Mirebeau
+\cite[Lemma~4.10 and Proposition~4.11]{Mirebeau}.
+Veselov et al.~\cite[Theorem~1]{VGZC} obtain logarithmic
+dependence on the search radius in a fixed dimension. For fixed $k$, eliminating the last row here gives
+a convex objective in dimension $2(k-1)$ with a comparison of
+entire tables. One can rank infeasible points by maximum positive
+linear constraint violation, above the feasible points. This order
+has their discrete convic property by convexity of the violation
+function and of the feasible objective. Our planar formulation
+keeps the constants uniform in $k$. Each query uses just two
+pairs of rows. For information bounds with partial first-order
+oracles in mixed-integer optimization see Basu et al.~\cite{BJKM}.
+
+The three-site theorem in \cite[Section~2]{Rates} controls
+$\log K$ by $hL+O(k)$ using which endpoint is nearer each
+minority site. We use its localization estimates and give the
+needed arguments below. When no locations are known, the
+algorithm must cope with both possible endpoint patterns.
+An additional issue is the subtraction in \eqref{eq:gap}.
+To capture the $\log\log q$ term one must use a lower bound
+on the optimum for the very same input.
+
+\subsection{Route through the proofs}
+A table using three distinct rows can be represented by a triangle.
+Exchanging a diagonal can improve the cost. Consecutive moves
+between the same two parallel lines can be searched together.
+Section~\ref{sec:packing} builds two families of placements that
+force a search for a location and for its scale.
+Section~\ref{sec:stop} controls the cost left to gain after
+stopping early. The crucial estimate in Section~\ref{sec:prefix}
+brings the regret down to exactly the threshold $hD$ or below.
+Even an extra constant per factor at this step would obscure
+the last logarithm in \eqref{eq:main}.
+
+The proof with no comparisons begins independently in
+Section~\ref{sec:overlap}. There a single integer measures how
+often two columns round upwards together. We first solve a finite
+problem for this integer. We then show how close it comes to the
+continuous polynomial problem, with matching adversarial examples.
+\input{walk}
+\input{packing}
+\input{stop}
+\input{prefix}
+\input{search}
+\input{overlap}
+\input{probes}
+\input{risk}
+\input{checks}
+\input{references}
+\end{document}

@@ -1,0 +1,551 @@
+\section{Arithmetic for the triangle certificate}\label{sec:bit-arithmetic}
+
+A comparison in the search involves only a few rows, but a
+single count can be exponentially large in its encoding length.
+We describe the arithmetic of the supplied programs and then
+give a separate polynomial-time procedure for exact signs.
+The latter uses a much larger precision bound.
+
+\subsection{Squared distances and unused capacity}\label{sec:bit-data}
+
+For $1\le s\le3$ write
+\[
+ Q_i(x)=(x-a_i)^2+h_i,\qquad a_i,h_i\in\mathbb Q,\quad h_i\ge0 .
+\]
+These are the squared distances to $a_i+\mathrm i\sqrt{h_i}$
+on $I=[-1,1]$. The input key \texttt{quadratics} supplies $h_i$
+directly. The key \texttt{sites} supplies a rational imaginary
+part whose square is $h_i$. An omitted height is zero.
+Coincident quadratics, including those from conjugate roots,
+must be combined before imposing count constraints.
+
+For a row $u$ of nonnegative integers put
+\[
+ S_u(x)=\prod_{i:u_i>0} Q_i(x)^{u_i},\qquad
+ N(u)=\sqrt{\max_I S_u},\qquad f(u)=\log N(u).
+\]
+All logarithms of norms here are natural and refer to the
+\emph{unsquared} norm. Set $L_i(x)=\tfrac12\log Q_i(x)$ away
+from the sites. Then $f(u)=\sup_x\sum_i u_iL_i(x)$, where
+we omit even the inactive real sites from $I$. This follows
+by continuity of $S_u$ and density of the remaining points.
+The supremum also defines a finite convex function on all
+nonnegative real rows.
+
+Take positive integer multiplicities $m_i$ and integers
+$k\ge2$, $q\ge1$ for the number of slots and degree cap.
+The unused capacity is $kq-\sum_i m_i\ge0$. For $s<3$ append
+this count and then zeros to obtain three coordinates.
+A positive unused capacity requires $s\le2$ in this model.
+The added coordinates contribute zero to the log and are
+exempt from any radius restriction. Each slot now has row
+$(x,y,q-x-y)$. Indeed a slot of degree $d$ takes precisely
+$q-d$ units of unused capacity. Erasing the padding recovers
+the original allocation and leaves its cost unchanged.
+We use $f$ and $N$ also on these padded rows, ignoring the
+added entries. An empty slot has $N=1$ and $f=0$.
+The objective for rows $u^{(1)},\ldots,u^{(k)}$ summing
+to $m$ is
+\[
+                 \log K=\sum_{j=1}^k f(u^{(j)})-f(m).
+\]
+Each count lies between zero and $\min(q,m_i)$, with
+$|u_i-m_i/k|\le R$ on original sites if a nonnegative
+rational radius $R$ is specified. Round these bounds inward to integers.
+Feasibility requires the mean to lie in each resulting
+interval. This suffices, since distributing consecutive
+blocks of $m_i$ copies cyclically over the slots gives
+only floors and ceilings and fills every slot to $q$
+including the padding.
+
+\subsection{Computing a continuous maximum}\label{sec:bit-peak}
+
+The following version of the Bernstein subdivision and Markov
+estimate of \cite[Section~10]{bit-quant} uses the vanishing
+first derivative at interior maxima to reduce the grid depth.
+Write $\operatorname{bl}(n)=\lfloor\log_2 n\rfloor+1$ for $n>0$.
+
+\begin{prop}\label{prop:bit-peak}
+For an integer precision $p\ge0$, \texttt{Peak.row} returns
+integers $\ell,U$ and a rational probe $x\in I$ avoiding
+all sites, with
+\begin{equation}\label{eq:bit-row}
+   \ell\le 2^p\sum_i u_i L_i(x)\le 2^p f(u)\le U,
+                       \qquad U-\ell\le2 .
+\end{equation}
+The list from \texttt{Peak.probes} contains $x$ and at
+most $s+1$ points in total. The work in bit operations
+is polynomial in $p$ and the binary input length, including
+the counts.
+\end{prop}
+
+\begin{proof}
+Let $D$ clear all real sites in $I$, including inactive ones,
+using the least common denominator or one for the empty list.
+Write $n$ for the sum of the unpadded counts. At $n=0$ return
+the exact interval $[0,0]$, with probe zero or, if zero is
+excluded, $1/(2D)$. Suppose $n>0$.
+
+\paragraph{\emph{Locating the peaks.}}
+Use only active sites. The derivative of $\tfrac12\log S_u$
+is $H/\prod_i D_i$, where
+\[
+ (N_i,D_i)=
+ \begin{cases}
+   (1,x-a_i),& h_i=0,\\
+   (x-a_i,Q_i),& h_i>0,
+ \end{cases}
+ \qquad H=\sum_i u_i N_i\prod_{j\ne i}D_j .
+\]
+Thus $H$ has degree $d=\sum_i\deg D_i-1\le5$ and leading
+coefficient $n$. Cut at the active real zeros inside $I$.
+On each gap, multiply $H$ by the sign of its denominator
+and clear coefficients by a positive multiplier. The sign
+of this polynomial gives the direction of change. With
+only real sites the log derivative is strictly decreasing
+on each gap, so endpoint signs suffice to select a boundary
+maximum or to bracket the unique interior crossing.
+
+If a nonreal site is active, use Bernstein coefficients on
+each gap. After rescaling to $[0,1]$, the power $y^j$
+has Bernstein coefficient $\binom ij/\binom dj$ in
+position $i\ge j$ and zero elsewhere.
+Ignoring zeros, the first and last signs give the signs
+just inside the ends. Keep a domain endpoint with decreasing
+product in the inward direction. The active real zeros
+cannot maximize. A list with no variation has constant
+sign inside. With one variation there is one interior
+crossing. Indeed $y=w/(1+w)$, followed by multiplication
+by $(1+w)^d$, gives the same signs in increasing powers
+of $w$. Dividing by the first power with the second sign gives
+a strictly monotone function with opposite signs near zero
+and infinity. Keep a crossing from positive to negative.
+
+For more variations bisect, keeping a split point that is
+a zero with this same pair of one-sided signs. The two
+child lists joined at the split are obtained by successive
+neighbor averages, retaining the two outer entries at each
+stage. Inserting averages between parents and deleting
+interior entries never increases variation. This works
+also for the initial cuts with weighted averages, before
+the separate sign corrections. Thus at most $d$ cells per level need splitting, since each
+has variations even before the sign correction within its gap.
+
+For a sharper probe count, concatenate the final Bernstein lists
+of all the cells, including discarded cells and those where we
+switch to the single-crossing routine. Before correcting signs
+the total variation is at most $d$, counting sign changes and
+ignoring zeros. Let $t$ be the number of active real sites.
+Correcting signs on the gaps adds at most $t$ changes. Add a
+positive sign before the whole list and a negative sign after it.
+The resulting variation is at most $d+t+2\le2s+1$ and the signs
+now start positive and end negative. Hence there are at most
+$s+1$ changes from positive to negative. Every domain endpoint
+probe uses an outer change. At an active interior real zero $a$
+the log slope behaves as $u_a/(x-a)+O(1)$, so its signs are
+negative on the left and positive on the right. It cannot
+trigger an endpoint test. Each interior maximum retained at a
+split uses a change between adjacent lists, and a single-crossing
+probe uses one within its own list. An unresolved terminal cell
+has at least two changes, so also contains a change from positive
+to negative. These charges are disjoint. This proves the bound
+of $s+1$ probes in the mixed case. The all-real case has at most
+$s+1$ gaps and uses one probe per gap.
+
+\paragraph{\emph{Resolution.}}
+Put $\beta=\operatorname{bl}(n)$,
+$j=\lceil p/2\rceil+2\beta+4$ and $G=D2^j$.
+In the integer coordinate $Gx$, refine a unique crossing
+by exact signs to an exact zero or a bracket of length one.
+The program tests a limited number of Newton proposals
+inside the bracket before bisection. Stop splitting any
+remaining mixed cell at length at most $2D$, reached
+within $j$ levels since the original integer lengths
+are multiples of $2^j$ and at most $2G$.
+Use the midpoints of the final brackets and cells.
+
+Each proposed probe is a multiple of $1/(2G)$. If it is
+a real site, move it right by $G^{-2}$, or left by that
+amount at $1$. This stays in $I$ and avoids all sites,
+since the excluded points are multiples of $1/D$.
+Every interior maximum has a probe at distance less than
+$2^{1-j}$, even if several maxima share a cell.
+An endpoint maximum moves by at most $G^{-2}$.
+
+Let $M=\max_I S_u$. Applying Markov's inequality
+\cite[Eq.~(3)]{bit-markov} twice gives
+$\max_I |S_u'|\le4n^2M$ and $\max_I |S_u''|\le16n^4M$.
+For a probe $y$ representing a \emph{global} maximum,
+Taylor's formula in the interior or the first derivative
+bound at an endpoint gives
+\[
+  1-S_u(y)/M\le\max\{8n^4\,2^{2-2j},\,4n^2/G^2\}<2^{-p-3}.
+\]
+Thus its log loss is at most $2^{-p-3}$, using
+$-\tfrac12\log(1-v)\le v$ for $0\le v\le1/2$.
+
+\paragraph{\emph{Certified logarithms.}}
+At precision $t$, \texttt{values} gives integers $c_i$
+with $c_i\le2^t L_i(x)\le c_i+2$. To see this, write a
+positive squared distance as $2^e y$ with $1\le y<2$ and
+let $a=\lfloor128y\rfloor$. The half logarithms of
+$2,a/128,128y/a$ have multipliers $e,1,1$. For each
+argument $v$ use
+\[
+ \tfrac12\log v=\sum_{i=0}^{m-1}\frac{z^{2i+1}}{2i+1}+R_m,
+ \quad z=\frac{v-1}{v+1},\qquad
+ 0\le R_m\le\frac{z^{2m+1}}{(2m+1)(1-z^2)} .
+\]
+At working precision $P=t+g$ take $m=\lceil P/3\rceil$
+for the first two arguments and $m=\lceil P/16\rceil$
+for the last. The bounds $z\le1/3$ and $z<1/257$,
+respectively, make the tail smaller than one working unit.
+
+Round $z$, its square, each odd-power update and each
+summand down. In units of $2^{-P}$ the square error is
+at most $1+2/3$. An odd-power error $w$ leads to error at
+most $1+w/9+(1+2/3)/3$, hence stays below three.
+Each sum is low by at most $4m+1$ units including the tail.
+For negative $e$ use the upper bound on the first sum to
+obtain a lower bound on the combined result. Double the guard
+length $g$ as needed until the combined error with absolute
+multipliers is at most $2^g$ working units. The error grows
+only as $O((1+|e|)(1+P))$. A final floor to $t$ bits gives
+the stated two-unit bound.
+
+\paragraph{\emph{Combining the errors.}}
+Take $b_0=\beta+2$, $t=p+b_0$. Let $A_*$
+be the largest score $A(y)=\sum_i u_i c_i(y)$ among the probes.
+Return a maximizing probe and
+\begin{equation}\label{eq:bit-allow}
+ \ell=\left\lfloor\frac{A_*}{2^{b_0}}\right\rfloor,\qquad
+ U=\left\lceil\frac{A_*+E}{2^{b_0}}\right\rceil,\qquad
+ E=2n+2^{b_0-3}.
+\end{equation}
+The two terms of $E$ cover evaluation and displacement.
+Since $E/2^{b_0}<1/2+1/8$, this proves \eqref{eq:bit-row}.
+
+The grid and initial integer coefficients have polynomial
+bit length. Each midpoint subdivision clears a common
+denominator $2^d$, adding at most $O(d)$ bits.
+The depth is at most $j$ and a unique crossing takes
+$O(1+\log G)$ sign evaluations, including the limited
+Newton steps. The series and guard calculations also use
+polynomial bit time.
+\end{proof}
+
+The count is sharp even at three nonreal sites.
+Take the rational squared distances
+\[
+ (x-\tfrac78)^2+\tfrac1{192},\quad
+ x^2+\tfrac1{48},\quad
+ (x+\tfrac78)^2+\tfrac1{192}.
+\]
+Their product equals
+$(4x^3-3x)^2/16+1369/110592$, so for equal positive counts
+the maximum is attained at all four points
+$-1,-1/2,1/2,1$. The first subdivision is at zero.
+Each open half has two distinct critical points and is longer
+than the resolution cutoff. Both halves therefore split again,
+at $-1/2$ and $1/2$. Those two points and the two endpoints
+are all retained.
+
+\subsection{When the checker can prove equality}\label{sec:bit-equality}
+
+\begin{lem}\label{lem:bit-endpoints}
+Every endpoint reported by the checker's \texttt{ends}
+routine attains the true row norm. The returned set may
+omit maximizers.
+\end{lem}
+
+\begin{proof}
+An endpoint $e\in\{-1,1\}$ with $ea_i\le0$ for all active
+sites maximizes each distance separately. This includes
+both endpoints for an empty slot.
+
+Otherwise \texttt{Peak.endpoint} skips any active zero.
+It tests $e$ only if the probe list contains its marker,
+namely $e$ or $e(1-G^{-2})$ when $e$ is an inactive site.
+Evaluate the lower score at the original endpoint using
+only active terms. The test requires $A(e)>A(y)+E$ for
+every probe except that marker, with $E$ from
+\eqref{eq:bit-allow}. An interior maximum has a representative
+initially at least $1/(2G)$ from either endpoint, even in a
+cell abutting it. After displacement its distance is at least
+$1/(2G)-G^{-2}>G^{-2}$, since $G\ge64$. Therefore a different
+global maximum would give a remaining probe with
+$2^t f(u)\le A(y)+E<A(e)$, a contradiction.
+
+There is also a two-endpoint test. Exclude active endpoint
+zeros, and discard inactive sites if one blocks endpoint
+evaluation. Recompute probes and scores for this reduced
+list when needed. First require the exact identity
+\begin{equation}\label{eq:bit-rational-tie}
+       \prod_{i:u_i>0}\left(\frac{Q_i(-1)}{Q_i(1)}\right)^{u_i}=1 .
+\end{equation}
+If $A(y)+E\le A(1)$ for all interior probes, no interior
+maximum can exceed the tied value, by the same coverage
+argument. Thus both endpoints can be returned.
+\end{proof}
+
+\paragraph{\emph{Products of powers.}}
+For \eqref{eq:bit-rational-tie} collect integer numerator
+and denominator bases with signed exponents. Add exponents
+at equal bases and omit zeros and bases one. The routine
+\texttt{equal\_product} uses gcd cancellation as in
+\cite[Prop.~2.1]{bit-esy}. Pick a positive exponent $i$
+at $a$ and a negative exponent $j$ at $b$ with
+$g=\gcd(a,b)>1$. Replace their terms by
+\[
+                 (a/g)^i (b/g)^j g^{i+j}.
+\]
+If no positive exponent remains, equality to one requires
+an empty list. If the chosen $a$ is coprime to all negative
+bases, equality is impossible. Otherwise the replacement
+divides the product of all stored bases, counted once each,
+by at least two. The number of steps is thus linear in
+the initial aggregate bit length of the bases. The largest
+exponent magnitude grows by at most a constant factor per
+step, so its bit length stays polynomial.
+
+\paragraph{\emph{The exchange test.}}
+For rows $A+B=C+D$ the required inequality is
+$f(A)+f(B)\le f(C)+f(D)$. Disjoint or touching enclosures
+in this order suffice. A common maximizing endpoint for
+$A,B$ also suffices, since
+\[
+ N(A)N(B)=N(A+B)=N(C+D)\le N(C)N(D).
+\]
+For an equality test, represent a row with a certified
+endpoint by the rational powers giving $N(u)^2$ there.
+For any remaining row discard the padding and put
+$g=\gcd_{1\le i\le s}u_i>0$. Its squared norm is the
+$g$th power of the squared norm for $u/g$.
+Sort the active triples $(a_i,h_i,u_i/g)$, identifying the
+result with its simultaneous reflection $a_i\mapsto-a_i$,
+which preserves the norm on $I$. Cancel equal such lists
+with signed multiplicities $g$. If none remains and the
+rational powers cancel by the gcd test, the two products
+are equal. Failure of this sufficient test leaves the
+comparison open.
+
+\subsection{What the reported interval proves}\label{sec:bit-interval}
+
+The producer \texttt{triangle.py} uses only strict comparisons
+of separated intervals to authorize improving moves.
+For a requested $t_0$ bits the common scale in
+\texttt{triangle\_check.py} is $2^p$, with
+\[
+           p=t_0+\operatorname{bl}(k)+2\operatorname{bl}(q)+4 .
+\]
+The checker recomputes the row bounds $[\ell_u,U_u]$
+at this scale. It requires the mean row if integral, or
+the adjacent integer rows if a tight count bound forces
+a line. These choices are optimal by convexity. Otherwise
+it requires a triangle of doubled area one whose nonnegative
+integer vertex multiplicities realize the inventory in $k$
+slots. One distinct row, or a common certified endpoint
+for all used rows, proves $K=1$ directly by multiplication.
+For a triangle without this shortcut the checker tests
+the feasible exchanges $A+B=C+D$ for all three edges,
+including edges at vertices of multiplicity zero.
+Proving every required inequality certifies optimality.
+The flag \verb|--exact| requires a proved optimal choice.
+The corresponding log cost may still be given by an interval.
+
+To record the error budget, let $e$ be the maximum of zero
+and $U_A+U_B-\ell_C-\ell_D$ over unresolved feasible tests.
+At a stop of the producer $\ell_A+\ell_B\le U_C+U_D$,
+so \eqref{eq:bit-row} gives $e\le8$.
+
+Corollary~\ref{cor:check} bounds the excess by $kq^2 e$
+scaled units. The reader uses this simpler bound even when
+Proposition~\ref{prop:linear} is stronger.
+Subtracting the interval for $f(m)$ from the
+weighted sum of the row intervals and lowering the left
+end by $kq^2e$ gives an interval for the optimum.
+Intersect with $[0,\infty)$ since $K\ge1$. Its width
+is at most $2k+2+8kq^2$ scaled units.
+
+The checker also accepts support for the auxiliary values
+$g(u)=U_u+4(x^2+y^2)$ in the first two count coordinates.
+These obey Jensen's inequality at lattice barycenters.
+This is immediate if all rows coincide. Otherwise, after
+removing any copies of the center and
+renormalizing, the mean squared distance from it is at
+least one. The quadratic gain of four exceeds the error
+of at most two at the center. Thus the same support test
+applies to $g$. Since
+\[
+       0\le g(u)-2^p f(u)\le 4q^2+2
+\]
+by $x+y\le q$, the supported sum gives the lower bound
+\[
+       \sum_{j=1}^k g(u^{(j)})-k(4q^2+2)-U_m
+\]
+for the scaled optimal log ratio.
+Taking the stronger available lower bound gives width
+at most $k(4q^2+2)+2$ in this case, even if $e>8$.
+Both width bounds are below $2^{p-t_0}$.
+
+For example, at $k=q=2$ take multiplicities $1,2,1$ in
+that order at $-\delta,0,\delta$ with $\delta=10^{-20}$.
+At $t_0=48$ the supplied producer pairs each outer root
+with a zero. Each row has norm $1+\delta$, and the full
+norm is $1-\delta^2$. The choice therefore has
+$K=(1+\delta)/(1-\delta)>1$. The checker returns an interval
+and declines exact certification. At $t_0=96$ the producer
+pairs the zeros together, giving a certified $K=1$.
+
+\subsection{A polynomial bit bound for exact signs}\label{sec:bit-sign}
+
+When the input sites are available, one can prescribe
+sufficient precision even for equality. We give the bound
+to distinguish this theoretical oracle from the preceding
+finite tests. As in \cite[Section~10]{bit-quant}, the key
+fact is that the arguments at which the maxima occur have
+bounded algebraic degree. Even $x(x^2-1)$ has irrational
+maximizers $\pm1/\sqrt3$ for its modulus, with irrational
+squared distances to the outer sites. A comparison theorem
+restricted to integer bases, such as
+\cite[Prop.~3.7(2)]{bit-esy}, would not by itself justify
+the step below.
+
+\begin{thm}\label{thm:bit-sign}
+Fix $r\ge1$. Given at most three rational squared-distance
+quadratics as above, $r$ nonnegative integer rows $u^{(v)}$
+and rational coefficients $\lambda_v$, the sign, including
+zero, of
+\[
+                    \sum_{v=1}^r\lambda_v f(u^{(v)})
+\]
+is decidable in deterministic time polynomial in the binary
+input length. In particular $r=4$ suffices for the exchange
+comparisons. The rows and coefficients may vary with the
+input.
+\end{thm}
+
+\begin{proof}
+Clear the $\lambda_v$ by a common positive denominator,
+giving integers $b_v$. Omit zero coefficients and empty rows.
+If none remains the answer is zero. For each other row
+let $\xi_v$ be any maximizing point. It is an endpoint
+or a root of the corresponding $H$ above. No active distance
+vanishes there. Twice the cleared sum is
+\[
+ \Lambda=\sum_{v,i:\,u_i^{(v)}>0}
+        b_v u_i^{(v)}\log Q_i(\xi_v).
+\]
+There are at most $m_0=3r$ terms. All bases lie in one
+number field in $\mathbb R$ of degree at most $D_0=5^r$,
+since one argument of degree at most five suffices per row.
+We need no algorithm for choosing the maximizing roots.
+
+\paragraph{\emph{Uniform heights.}}
+For each possible argument polynomial $R$, namely $X\pm1$
+or a nonconstant cleared $H$, form
+\[
+        \operatorname{Res}_X\big(R(X),c_i(Q_i(X)-Y)\big)
+            \in\mathbb Z[Y],
+\]
+where $c_i$ clears the quadratic's denominators.
+This polynomial is nonzero of degree $\deg R$ in $Y$,
+by the product over the roots of $R$. It vanishes at
+the corresponding distance values. A determinant of bounded
+size computes its coefficients. Let $L\ge1$ bound their
+bit lengths for all rows and sites. One can take $L$
+linear in the input length.
+
+For every positive base $\alpha$ the root bound applied
+in both directions, after removing any powers of $Y$,
+gives $|\log\alpha|\le(L+1)\log 2$. Every conjugate has
+modulus at most $1+2^L$, and the leading coefficient $a$
+of the primitive minimal polynomial is at most $2^L$
+in magnitude by Gauss's lemma. Hence its absolute
+logarithmic height satisfies
+\[
+ h(\alpha)=
+ \frac{\log|a|+\sum_{\alpha'}\log\max(1,|\alpha'|)}
+      {[\mathbb Q(\alpha):\mathbb Q]}
+             \le (2L+1)\log 2 ,
+\]
+where the sum includes all conjugates.
+
+\paragraph{\emph{Separation.}}
+We use the following weaker form of Matveev's bound
+\cite[Cor.~2.3, p.~1219, Eqs.~(2.4) and (2.6)]{bit-matveev}.
+For $m$ positive algebraic numbers $\alpha_j\ne1$ in a
+number field in $\mathbb R$ of degree $D$, integer coefficients
+of magnitude at most $B\ge1$, and common
+$A\ge\max_j\{D h(\alpha_j),|\log\alpha_j|,0.16\}$,
+a nonzero linear form in their real logarithms satisfies
+\begin{equation}\label{eq:bit-matveev}
+ \log|\Lambda|>
+ -2^{6m+20}D^2 A^m\log(\mathrm e D)\log(\mathrm e B).
+\end{equation}
+This uses the second choice in the minimum in (2.6) and
+the coefficient maximum (1.4). No independence of the
+logarithms is required.
+
+Omit any terms with base one in applying the bound.
+Take $A=2D_0(L+1)$, $B=\max(1,\max_{v,i}|b_v|u_i^{(v)})$
+and the integer
+\[
+ J=2^{6m_0+21}D_0^2 A^{m_0}
+       (1+\operatorname{bl}(D_0))(1+\operatorname{bl}(B)).
+\]
+Since $\log2>1/2$, a nonzero $\Lambda$ has magnitude
+greater than $2^{-J}$. This bound is uniform over all
+choices of maximizing arguments.
+
+Finally take $p=J+2+\operatorname{bl}(\sum_v|b_v|)$ in
+Proposition~\ref{prop:bit-peak}. Combine the intervals with
+multipliers $2b_v$, reversing ends for negative multipliers.
+The resulting width is at most
+$4\,2^{-p}\sum_v|b_v|<2^{-J}$. An interval containing zero
+therefore certifies equality. Otherwise its sign decides
+the comparison. For binary input length $b$ the precision
+$p$ is $O_r((b+1)^{3r+1})$, proving the claim.
+\end{proof}
+
+The bound is large even at four rows. The supplied checker
+uses the requested accuracy and its extra bits for the cost
+interval, with $8\le t_0\le4096$. It does not invoke
+\eqref{eq:bit-matveev}. The theorem assumes access to the
+rational data and makes no bit complexity claim for hidden
+sites or for a growing number of rows in one comparison.
+
+\paragraph{\emph{Seven logarithms for a four-row exchange.}}
+For the actual exchanges one can reduce the sufficient precision
+from $O((b+1)^{13})$ to $O((b+1)^8)$ bits.
+The reduction uses two constraints. Each site has the same
+total on the two sides and all four padded rows have degree $q$.
+It makes no claim about the minimum precision required.
+
+Index the four rows by $v=1,\ldots,4$, with signs
+$\sigma=(1,1,-1,-1)$. Put $\alpha_{vi}=Q_i(\xi_v)$ on active
+sites and $\alpha_{vi}=1$ on inactive or dummy coordinates.
+The latter convention avoids taking the logarithm of a possibly
+zero distance at an unused site. For an empty row take $\xi_v=1$.
+Let $\rho_{vi}=\alpha_{vi}/\alpha_{v3}$ for $i=1,2$.
+The doubled comparison is
+\[
+ \Lambda=q\log\prod_{v=1}^4 \alpha_{v3}^{\sigma_v}
+       +\sum_{v=1}^3\sum_{i=1}^2\sigma_v u^{(v)}_i
+                           \log\frac{\rho_{vi}}{\rho_{4i}} .
+\]
+Indeed the row sums yield the first term and the zero signed
+column sums eliminate the two coefficients from the fourth row.
+
+Each of the seven bases is a product of at most four original
+values or their inverses, in the same field. Thus
+$h\le4(2L+1)\log 2$ and the absolute real logarithm is at most
+$4(L+1)\log 2$. For the height bound use
+$h(xy)\le h(x)+h(y)$ and $h(1/x)=h(x)$, immediate from
+the absolute-value formula for height in
+\cite[\S5, p.~1226]{bit-matveev}. In the bound for $J$ one may
+therefore take $m_0=7$, $D_0=5^4$, $A=8D_0(L+1)$ and $B=q$.
+The same row intervals at precision $J+5$ decide the sign, since
+their combined width for $\Lambda$ is at most $16\cdot2^{-J-5}$.
+This reduces the theoretical exponent while leaving a very large
+constant.

@@ -1,0 +1,460 @@
+\section{Five comparisons at the transition}\label{sec:prefix}
+
+The rough width bound in Lemma~\ref{lem:truncate} does not give
+the correct coefficient near $\delta=hD$. We next prove an
+estimate with no additive remainder. That precision matters
+because the required gap can be arbitrarily close to the threshold.
+
+\begin{thm}\label{thm:five}
+For $\log q\ge64$, at most five signs suffice to produce a
+table with total log cost at most $hD$ above optimum.
+\end{thm}
+
+We give the search first. Its main simplification is to ask one
+question about each of two possible continuations. If the third
+flip along a continuation would improve the perturbed solution,
+take three flips. Otherwise no flips are needed along it.
+
+\subsection{The search}
+
+Use Lemma~\ref{lem:local}, including the perturbation and
+the elementary starting triangle of Section~\ref{sec:walk}.
+We index a candidate flip by the apex $Y$ opposite its tested edge.
+For directions $P,Q$ at this apex the decreasing sign is
+\[
+      F(Y)+F(Y+P+Q)<F(Y+P)+F(Y+Q).
+\]
+As before the next pair consists, up to simultaneous reversal,
+of $P+Q$ and one of $P,Q$. Each component has the same weak
+sign in both directions in consistent orientations.
+
+Choose an anchor $c$ of largest mean. For each initial apex
+the sum of the two directions has one doubled coordinate $e$,
+and the three choices give distinct $e$. Start by checking
+the apex with $e=c$. A missing reflection counts as a
+nonimprovement without a sign. Stop whenever optimality is known.
+
+\begin{enumerate}
+\item If that first test is negative in the sense of a decreasing
+flip, perform the flip. Locate the next violation with at most
+two further tests and perform that flip if it exists.
+Its pair was a unit exchange and the first sum. Let $\iota$ be
+the coordinate other than $c$ used by this exchange. Then $\iota\ne c$
+and both directions had $\iota$-magnitude one.
+\item Otherwise locate the initial violation, if any, with at
+most two more tests. Perform its flip and put $\iota=e\ne c$.
+\end{enumerate}
+
+In either case at most three signs have been spent. Call the
+resulting triangle $T_0$. Only two edges can still violate.
+For each such candidate the directions at its opposite apex
+can be written $S,L$ with $|S_\iota|=1$, $|L_\iota|=2$ and the same sign.
+Call the continuation keeping $S$ the strip. The pairs along
+its successive flips, up to reversal, are
+\[
+                    S,\ L+mS,\qquad m=0,1,2,\ldots .
+\]
+The candidate at each step is specified geometrically,
+even before its sign is known.
+
+\paragraph{One question about a strip.}
+Write the two starting directions as $S,L$ with $L$ taking
+the role of the long direction in Section~\ref{sec:strip}.
+This temporary use of $L$ for a vector ends with this section.
+The
+algorithm there puts the initial reflection at piece zero.
+It locates any later piece by~\eqref{eq:access}, whether or
+not we have tested piece zero. Missing pieces count as nonnegative.
+
+For each of the at most two candidates ask \emph{only} whether
+piece two has strictly negative slope. By monotonicity of the
+strip slopes and uniqueness of each violation, this holds
+exactly when the first three flips from $T_0$ follow this strip.
+If a candidate passes, return the triangle $T_3$ after those
+three flips. If neither passes, return $T_0$. These two further
+signs bring the budget to five.
+\input{branch}
+
+\subsection{A consequence of a large gap}\label{sec:five-probe}
+
+Write $\Gap$ for the gap of the triangle to be returned, and
+suppose $\Gap>hD$. Continue the actual path to termination.
+Couple the true masses of the returned and terminal triangles
+preserving coordinate $\iota$ as in Section~\ref{sec:stop}.
+The component signs of all subsequent pairs ensure that
+both moving vertices lie between the projected extremes.
+
+Let $v_u$ be the final conditional mean starting at $u$, and
+$\xi_u$ its displacement in the third coordinate other than
+$c,\iota$. The displacement at $c$ is $-\xi_u$. Write
+$X=\mathbb E[(\xi_u)_+]$ for the average over starting
+vertices of positive mass. For any such coupling,
+\begin{equation}\label{eq:five-tight}
+                  X/H>7/9 .
+\end{equation}
+To prove this, the count at $c$ is at least $q/4$ on the
+returned triangle. Indeed it contains $\mu$ with $\mu_c\ge q/3$
+and follows at most five additions of the original unit
+directions, so every coordinate width is at most $32$.
+
+Use the second probe of Lemma~\ref{lem:probes} at each
+starting vertex.
+Evaluating each conditional final row at this probe gives
+\[
+ HD<\Gap/k\le1/10+X(\log q+20).
+\]
+Indeed the positive displacements cost at most $\log q+13$
+per unit, and the negative ones cost at most seven per unit.
+They have equal total magnitude by conservation of the mean.
+Consequently
+\[
+ X/H>\frac{\log q+1.9-0.1(9/2)}{\log q+20}
+      \ge\frac{65.45}{84}>\frac79 ,
+\]
+as asserted. Conversely every centered function of the starting
+vertices of range $w$ has positive-part mean at most $Hw$.
+This follows by conditioning on its positive set of mass
+$p\in\{0,1/k,\ldots,1\}$ and using $p(1-p)\le H$.
+
+\subsection{Why returning the starting triangle is safe}
+
+Suppose the algorithm returns $T_0$. If a violation exists,
+follow its strip for $R$ flips. Then $R=1$ or $2$.
+Use affine lattice coordinates $(z,w)$ on the count plane
+with origin at the initial apex for that violation, in which
+\[
+ S=(1,0),\qquad L=(2,1).
+\]
+Here $z$ is coordinate $\iota$ after translation and possibly
+a sign change. The other coordinate $w$ exists since the
+directions form a unimodular pair. For a displacement preserving
+$z$, its change in $w$ equals $\xi$ up to fixed sign.
+We can use $w$-displacements in computing $X$ because their
+expectation is zero. Indeed the two coordinate systems with
+first coordinate $z$ are related by an integer affine change of
+determinant $\pm1$.
+
+\paragraph{If the path leaves the strip.}
+The two directions at the next flip are $L+(R-1)S,L+RS$
+up to reversal. All later directions are nonnegative sums
+in consistent orientation. Thus every terminal edge, when
+oriented to increase $z$, has slope in $[1/4,1/2]$ in the
+$(z,w)$ plane, since the two initial slopes after departure
+are $1/(R+1),1/(R+2)$.
+
+Use a coupling in which the conditional final $z$ is
+stochastically nondecreasing in the starting $z$. Here is
+a direct construction. Each flip has two projected extremes
+and two distinct projected middle points. Split the disappearing
+middle point between its two adjacent remaining levels to
+preserve its mean, leaving all other points in place.
+The mass at the surviving middle point is now at least the
+required mass, which is the original mass there less the
+transfer. Split the excess between the two extremes, preserving
+its mean again. Conservation of total mass and first moment
+forces the correct extreme masses. Each operation is ordered
+because the new distribution at the point being split is
+supported between its adjacent levels. Compositions preserve
+order. The same argument applies through all subsequent flips
+because each projected pair has distinct positive magnitudes
+in the consistent orientation. Initially they are one and two. Each update retains one of them and also takes their sum.
+
+On the terminal vertices both $w-z/4$ and $z/2-w$ increase
+weakly with $z$. Thus conditional means of $w$ at two starting
+points with $z$ difference $\Delta>0$ differ by between
+$\Delta/4$ and $\Delta/2$. At the three starting levels
+$0,1,2$ the initial $w$ values are $0,0,1$. For each pair
+the corresponding displacement difference is at most $3/4$
+in absolute value. Hence $X/H\le3/4$, contrary
+to~\eqref{eq:five-tight}.
+
+\paragraph{If the strip ends at the optimum.}
+Use the simple extreme splits instead. Let $p$ be the first
+transfer mass and $b$ the second, setting $b=0$ if absent.
+The first middle atoms $S,L$ send fractions $1/3,2/3$ of
+their transferred masses to $S+L$. Their contributions to
+the expected $w$-displacement are $p/3,-p/3$.
+At the next flip the contributions are $\pm b/4$.
+If $S$ survived, it moves positively and $S+L$ negatively.
+The latter contains $p/3$ from $S$. Use this mass first
+in making the second transfer, cancelling at least
+$\min(b,p/3)/4$ of the positive part. If $L$ survived it
+moves negatively and the original apex positively. The apex
+contains $p/3$ from $L$, so use this mass first for the
+same cancellation. To see the coefficient $1/4$, project
+the two middle levels between extremes at distance four.
+The expected $w$-change has magnitude $1/4$ at each middle
+level by unimodularity. Thus
+\[
+ X\le p/3+b/4-\min(b,p/3)/4
+     =\max\{p/3,(p+b)/4\}.
+\]
+We have $p\le1/2$, $b\le1-2p$ since one departing mass
+is the leftover middle mass, and $2b\le1-p$ since an
+extreme of mass at least $p$ is untouched.
+Taking the smaller of $1-p$ and $(1+p)/2$ therefore
+gives $p+b\le2/3$ and $X\le1/6\le3H/4$, again impossible.
+
+\subsection{What a large gap after three strip flips would force}
+
+Now suppose we return $T_3$. Continue the strip until it ends
+after $R\ge3$ flips, then continue to the exact optimum.
+Choose the orientations consistently. The final summed
+direction $W$ is a terminal edge. Write
+\[
+                     W=aS+b(L+2S),\qquad a,b\ge1 .
+\]
+Then $|W_\iota|=a+4b$ and $a/b\le R-2$. If the strip ends at
+the optimum then $W=L+RS$. If it does not, $W$ is a positive
+integer combination of $L+(R-1)S,L+RS$.
+
+Work in the two coordinates $\iota$ and the site of displacement
+$\xi$. On $T_3$ the determinant relative to $S$ uses two
+adjacent integer levels. Denote their masses by $d,1-d$.
+The determinant relative to $L+2S$ has width one there,
+since $T_3$ is the triangle after the flip with directions
+$S,L+2S$. Since $\det(W,\cdot)$ has width one on the
+terminal triangle, the identity
+\[
+ W_\iota \xi_u=\det(W,v_u-\mu)
+           + a\det(S,\mu-u)+b\det(L+2S,\mu-u)
+\]
+and the positive-part inequality give
+\[
+ (a+4b)X\le a d(1-d)+(b+1)H .
+\]
+The middle term has positive-part mean exactly $ad(1-d)$.
+This argument also holds if the left side is negated.
+By~\eqref{eq:five-tight} we deduce
+\[
+ \frac{d(1-d)}H>\frac79+\frac{19b-9}{9a}>\frac79,
+ \qquad a/b>5,\qquad R\ge8 .
+\]
+In particular $1/4<d<3/4$. Indeed for $k\ge6$ we have
+$H\ge12/49$ and $7H/9>3/16$. For $k=2,3,4,5$ check the
+available multiples of $1/k$ directly.
+
+\paragraph{Two integer layers.}
+Permute the sites as $i,j,l$ and reverse both directions
+if needed so
+\[
+ S=(\varepsilon,1,-1-\varepsilon),\qquad
+ m(u)=u_i-\varepsilon u_j,\qquad
+ m(L)=1,\quad L_j\ge1,\qquad \varepsilon\in\{0,1\}.
+\]
+If $S$ is a unit exchange then $L=(1,1,-2)$ or $(1,2,-3)$
+in the orientation $S=(0,1,-1)$. If $S$ is the first sum
+then $e=c$, the anchor is $l$, and $L=(2,1,-3)$ in the
+orientation $S=(1,1,-2)$, choosing $i$ to be the site other than $c$
+used by the unit exchange in the second flip.
+In particular $\mu_i\le q/2$ when $\varepsilon=1$.
+
+The two layers in $m$ are $s,s+1$, since $m$ agrees with
+the determinant coordinate up to sign and translation.
+Let $d$ denote the upper mass. They stay the same through the
+strip since $s<m(\mu)<s+1$. At post-flip $v$ in this strip,
+every difference directed from the lower to the upper layer
+is $L+(v-1)S$ or $L+vS$. These are the two cross differences
+up to sign, and the $m$ increment fixes the sign.
+Consequently at $T_3$ the $j$ indices in the upper layer
+exceed those in the lower by at least three.
+From $T_3$ to $T_8$ the separation of conditional mean counts
+in each coordinate used by $S$ increases by at least four
+times the absolute value of its component of $S$. Each
+mean moves outwards by more than one such width because
+both masses exceed $1/4$. Every count in those coordinates
+is therefore positive on $T_3$, by nonnegativity at $T_8$
+and the bound of one width within a group.
+
+Write $a_0,a_0+1$ and $b_0,b_0+1$ for the lower and upper
+$j$ indices of the eighth parallelogram. The departing pair
+is at $a_0+1,b_0$, by the orientation just proved.
+The new extremes $a_0,b_0+1$ are in $T_8$.
+The lower mean there is strictly below every earlier
+lower index in $T_3$, so $a_0+1$ is at most each of
+those indices by integrality.
+Similarly $b_0$ is at least every earlier upper index.
+The negative eighth sign thus orders every choice of
+supporting slopes at $T_3$. Each lower slope exceeds every
+upper slope because the lower backward difference at
+$a_0+1$ strictly exceeds the upper forward difference at
+$b_0$, and slopes on each line are nondecreasing.
+Zero-weight extremes and ties among maximizers do not
+change the argument.
+
+\subsection{Charging the three units of separation}
+
+Take a lower row $u$ and an upper row $v$ in $T_3$, with
+maximizers $x,y$ chosen once for each vertex.
+In coordinates $(j,m)$ the supporting log form is
+\[
+ q\ell_l+jg+mp,\qquad
+ p=\ell_i-\ell_l,\qquad g=\ell_j-\ell_l+\varepsilon p.
+\]
+If $u_i=0$ then $\varepsilon=0$, and $g_x$ means simply
+$\ell_j(x)-\ell_l(x)$. Below we give a finite choice of
+the entry $\ell_i(x)$ supporting all integer rows, without
+changing $g_x$. The correction can depend on the pair.
+
+Set $\rho=g_x-g_y>0$, $C=p_y-p_x$ and
+$\Delta_a=\ell_a(x)-\ell_a(y)\ (a=i,j,l)$. Testing each supporting
+form on the other vertex gives
+\begin{align}
+ sC&\le q\Delta_l+u_j\rho,\qquad
+ q\Delta_l+v_j\rho\le(s+1)C,\label{eq:five-tests}\\
+ C&\ge(v_j-u_j)\rho\ge3\rho,\qquad
+ \Delta_j-\Delta_l=\rho+\varepsilon C>0.\label{eq:five-contrasts}
+\end{align}
+When a correction is needed, the last strict inequality follows
+directly from $\rho>0$ without using that correction.
+
+Bars average independent draws from the two layers.
+In the layer with two vertices let $\lambda$ denote its mass
+and $\omega$ the largest distance of an occupied $j$ index
+from that layer's mean. We claim
+\begin{align}
+ \bar\rho&\ge\frac{4\Gap}{k(q+1)},\label{eq:five-slope}\\
+ \Gap/k&\le d(1-d)
+          \left[\bar C-
+            \left(3-\frac{\lambda\omega}{1-\lambda}\right)\bar\rho\right].
+          \label{eq:five-charge}
+\end{align}
+
+For~\eqref{eq:five-slope} consider the plane through the
+two row values with $j$ slope
+\[
+       g_*=\frac{u_jg_x+(q-v_j)g_y}{u_j+q-v_j}.
+\]
+Its $m$ slope lies between $p_x$ and $p_y$, by testing the
+supports at the opposite rows and using $v_j>u_j$. The denominator
+is positive since $u_j>0$ and $v_l>0$. Above a feasible integer
+row on $m\le s$ its excess over the lower support is at most
+$u_j(g_x-g_*)$. Above $m\ge s+1$ use the upper support
+and the bound $(q-v_j)(g_*-g_y)$. The two bounds coincide
+and are at most
+\[
+           \frac{u_j(q-v_j)}{u_j+q-v_j}\rho
+             \le \frac{q-(v_j-u_j)}4\,\rho
+             \le \frac{q-3}4\,\rho.
+\]
+These cover every integer row. At the true mean the plane
+equals $(1-d)F(u)+dF(v)$ plus
+$g_*(\mu_j-(1-d)u_j-dv_j)$. Replacing $g_*$ in this correction
+by the singleton slope would give mean zero. Their difference
+has magnitude at most $\rho$, and the other factor has
+magnitude at most one. Testing the plane on an optimum and
+averaging therefore proves~\eqref{eq:five-slope}.
+
+For~\eqref{eq:five-charge}, evaluate each incumbent support
+on an optimum and average with the incumbent masses.
+The $m$ contributions to the gap give $d(1-d)\bar C$.
+Subtract the singleton slope from both $j$ slopes, with
+no change in the averaged gap. When the lower layer has
+two vertices, the remaining $j$ term is
+\[
+ (1-d)\mathbb E[(u_j-\mu_j)\rho],
+ \qquad u_j-\mu_j=d(u_j-v_j)+(1-d)(u_j-\bar u_j).
+\]
+When the upper layer has two vertices it is
+$d\,\mathbb E[(\mu_j-v_j)\rho]$ with
+$\mu_j-v_j=(1-d)(u_j-v_j)+d(\bar v_j-v_j)$.
+This proves~\eqref{eq:five-charge}.
+
+\paragraph{Uniform contrast estimate.}
+We claim
+\begin{equation}\label{eq:five-C}
+                   C\le D+\frac{21D}{20q}.
+\end{equation}
+First take $1\le B\le q/2$ and $0\le\eta\le |x-y|/q$.
+At a maximizing point $x$ no group of at least $B$ copies
+can have every distance strictly below $Bt\eta$ while every
+genuine complementary copy has distance at least $q\eta$.
+Indeed, move toward $y$ by $BA\eta$, which stays on the segment.
+All the small distances become at least $B\eta$, gaining
+strictly more than $A$ per copy in log. A dummy cannot be
+small because $Bt\eta\le t$. The total loss from the complement
+is at most
+\[
+ -(q-B)\log(1-BA/q)\le BA ,
+\]
+by $-\log(1-w)\le w+w^2/(2(1-w))$ and $A(1+B/q)\le2$.
+This would contradict maximality.
+
+Use $\eta=|x-y|/[q(1+\exp(-\Delta_l))]$.
+Both genuine $j,l$ distances at $x$ are at least $q\eta$,
+by~\eqref{eq:five-contrasts} and the triangle inequality.
+When $u_i=0$ replace $d_i(x)$ by $\max(d_i(x),t\eta)$
+in the supporting log form. It stays exact at $u$, and a row
+using the raised entry has at least one copy of $i$.
+The same move with $B=1$ earns at least $A$ per such copy
+over the raised value, covering any losses of the other copies.
+Thus this is a lower bound on every integer row. The strict
+slope order excludes $x=y$.
+
+If $s\le q/2$ let $B=\max(1,s)$. When $u_i>0$ we have
+$u_i=s+\varepsilon u_j\ge B$, hence $d_i(x)\ge Bt\eta$.
+The correction gives this also for $u_i=0$. By~\eqref{eq:five-tests}
+and the triangle inequality,
+\begin{align}
+ e^C &\le e^{\Delta_l}+\frac{q}{Bt}(1+e^{\Delta_l}),
+       \label{eq:five-shift}\\
+ C&\le D-\log B+\frac{Bt}{2q}+\frac{(B+1)C}{q}.
+       \label{eq:five-direct}
+\end{align}
+
+If $s>q/2$ then $\varepsilon=0$, since otherwise $s\le\mu_i\le q/2$.
+Put $B=q-s-1=v_j+v_l\ge2$.
+At $y$ use the reverse move toward $x$ with
+$\eta'=|x-y|/[q(1+\exp(\Delta_i))]$. The genuine complement
+at $i$ has distance at least $q\eta'$ at $y$. Thus some $j$
+or $l$ distance there is at least $Bt\eta'$.
+Since $\Delta_j\ge\Delta_l$, this gives
+\[
+ e^{\Delta_l}\le1+\frac q{Bt}(1+e^{\Delta_i}).
+\]
+Here $C=\Delta_l-\Delta_i$. By~\eqref{eq:five-tests},
+$u_j\le B+1$ and $\rho\le C/3$ give
+$-\Delta_i\le(B+1)(C+\rho)/q\le4(B+1)C/(3q)$.
+Multiplication by $e^{-\Delta_i}$ in the last exponential
+bound, or~\eqref{eq:five-direct} in the first case,
+then gives
+\[
+ C\le D-\log B+\frac{Bt}{2q}+\frac{4(B+1)C}{3q}.
+\]
+For $2\le B\le q/2$, the coefficient of $C$ is below one and
+$\log B-Bt/(2q)-4(B+1)D/(3q)$ is concave and positive at both
+endpoints. At $B=2$ the subtracted terms are at most $1/(3q)+4D/q$.
+At $B=q/2$ the expression is at least
+$(\log q)/3-0.7-1/12-4/3-4D/(3q)>0$, using
+$D<\log q+2$, $\log q\ge64$ and $t<1/3$.
+Hence $C\le D$ throughout this range.
+
+For $B=1$ first isolate $C$ in~\eqref{eq:five-direct} to get
+$C-D\le(2D+t/2)/(q-2)\le9D/(4q)$. Then use
+$z=(\Delta_l)_+\le2C/q$ and
+$\log((1+e^z)/2)\le z/2+z^2/8$ in~\eqref{eq:five-shift}.
+This gives
+\[
+ C-D\le z/2+z^2/8+t/q\le 21D/(20q)
+\]
+since $D/q<10^{-3}$, $D\ge64$ and $q>10^6$.
+This proves~\eqref{eq:five-C}.
+
+\paragraph{Conclusion.}
+First use $\omega\le1$ and $\lambda<3/4$.
+Then~\eqref{eq:five-charge} and~\eqref{eq:five-C}
+give $d(1-d)>H/(1+21/(20q))$.
+For $k\ge4$ we have $H\ge6/25$,
+so $d(1-d)>0.239$ and $0.39<d<0.61$.
+For $k=3$ the mixed layer has at most two occupied rows,
+and if both occur their equal masses allow $\omega=1/2$.
+For $k=2$ both layers have just one occupied row.
+In the last two cases a single occupied index has $\omega=0$.
+Thus in all cases $3-\lambda\omega/(1-\lambda)\ge7/5$.
+But~\eqref{eq:five-slope} now gives
+\[
+ \frac75\bar\rho>\frac{28HD}{5(q+1)}
+                   >\frac{21D}{20q}.
+\]
+Substitution in~\eqref{eq:five-charge} yields $\Gap/k\le HD$,
+a contradiction. This proves Theorem~\ref{thm:five}.

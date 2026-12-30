@@ -70,6 +70,36 @@ Another way to summarize the roots is to expand the logarithm of the magnitude o
 
 For a different question about changing a factor's degree, the [seven-root calculation](shifts/README.md) compares adding one root with removing one and adding two. It controls the variation of the ratio between old and new magnitudes. This can matter in a rounding proof even if another assignment is much cheaper.
 
+## How can six norms decide among 149 tables?
+
+Take eight copies each of $-1/4$ and $3/2+i/\sqrt5$, and four copies of $-3/2$. There are 149 ways to distribute these roots among five factors of degree four, ignoring factor order. An optimum uses only three different rows.
+
+| First root | Second root | Third root | Slots using this row |
+| ---: | ---: | ---: | ---: |
+| 1 | 2 | 1 | 3 |
+| 2 | 1 | 1 | 1 |
+| 3 | 1 | 0 | 1 |
+
+For each pair, replace one row by the third and give the other row the remaining roots. All three changes increase the log cost. The original rows make a triangle of area one half on the count grid. That fact and convexity turn the three checks into a proof against every other table. [Figure 1](triangles/triangles.pdf#page=2) shows the six points. [Reproduce it](triangles/README.md) with a second calculation that enumerates all 149 tables.
+
+A single unused place can force four rows, even with three roots. In the worst case at a given degree cap, a fourth root location can also change the exponent. For a slot holding $14/15$ of the amplitude degree up to integer rounding, the three-location exponent is $1/15$ and the four-location exponent is $4/31$. The [two curves](caps/caps.pdf#page=2) show how the maximizing integer changes as the cap moves.
+
+## What do we gain by keeping the sign?
+
+Take sixty roots at zero, two at $-1$ and two at $1$. Use four slots of degree sixteen. Write $p=(15/16)^{15}/16$. The target is $\operatorname{Tr}f(\rho)$ with $f(x)=x^{124}(1-x^2)^4/p^4$. Each trial consumes four copies. The local filters, when used, assume access to the signal encoding.
+
+A separate placement puts one endpoint in each slot. A paired placement puts opposite endpoints together. A cycle test gives a sign. The controller can keep that sign even when a local filter fails.
+
+| What is observed | Allowed placement | Necessary in worst expected trials | Sufficient fixed trials |
+|---|---|---:|---:|
+| Success and sign on success | Separate | 9,147,605,078,190 | 52,383,689,825,805 |
+| Success and sign on success | Any | 197,731 | 1,188,015 |
+| Every sign, ignoring success | Either | 315,394 | 1,980,937 |
+
+These are [proved bounds](readout/readout.pdf) at absolute error $0.01$ and failure probability $0.05$. Compare the first lower bound with the last upper bound. Even an adaptive stopping rule with only successful signs needs more than 4.6 million times the trials of one sign-only estimator when the endpoints must be separate. The sign-only estimator can omit the local filters. [Check a histogram](readout/README.md). Neither column predicts gate counts.
+
+In the [success-only model](bits/bits.pdf) the sign is never observed. At width and cap two, two qubit spectra give exactly the same success probability $9/4096$ for the separate assignment. Their target values differ by more than $0.18$. Repeating this one experiment cannot resolve the ambiguity. Switching to the paired assignment distinguishes those two states.
+
 ## Where does the signal go at degree eight?
 
 With two slots of degree two, a degree-eight response has four root objects. There are only three ways to group them into pairs. Taking the cheapest grouping for each input, then the worst input, gives exactly $W(2,2)=6.639239662064\ldots$. The extremizer has three copies of one root and one of another. All three groupings cost the same. The [17-page paper](quadratic/two.pdf) shows why no real or complex list can do worse. [Figure 1](quadratic/two.pdf#page=2) shows where the signal goes.

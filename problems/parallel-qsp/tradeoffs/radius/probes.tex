@@ -1,0 +1,269 @@
+\section{From counts to evaluation points}\label{sec:point}
+
+We collect the estimates used for the upper bounds. The cyclic
+rules and their proof follow \cite[Section~2]{Rates}. We give
+details since later we use the same evaluation points to compare
+two different allocations.
+
+\subsection{Normalized log norms and a distance estimate}
+
+For each site put
+\[
+ G_i=\max_{x\in I}|x-z_i|,\quad
+ \ell_i(x)=\log\frac{G_i}{|x-z_i|},\quad
+ F_x(u)=-\sum_i u_i\ell_i(x),\quad F(u)=\sup_{x\in I}F_x(u).
+\]
+We omit the finitely many sites from the supremum, which leaves
+the maximum modulus unchanged by continuity. We allow nonnegative
+real counts. Each $\ell_i$ is nonnegative, and $F$ is convex
+and positively homogeneous. Write $u_j$ for the count vector in
+slot $j$ and $\mu$ for the vector of means. Then
+\[
+            \log K=\sum_{j=1}^k F(u_j)-kF(\mu).
+\]
+All normalizers cancel. Thus mixing rows by a doubly stochastic
+matrix, a nonnegative matrix with every row and column summing
+to one, cannot increase the cost. We must still recover integers.
+
+If an interval $J_0$ has length $s>0$ and endpoint $c$, then
+\begin{equation}\label{four:mean}
+ \frac1s\int_{J_0}\log|x-z|\,\dd x
+            \ge\log\max(s,|c-z|)-(2+\log 2).
+\end{equation}
+For $|c-z|\ge2s$ use the triangle inequality. Otherwise rescale
+to length one, project $z$ onto the real line and integrate the
+negative part of the logarithm on $[-1,1]$.
+On the full interval this gives $\log K=O(kq)$ for every
+allocation, since $G_i\le |c-z_i|+2$. Hence bounded values of
+$q$ only cost $O(k)$ in our uniform estimates.
+
+\begin{lem}\label{lem:ra-probe}
+Suppose $u$ has at most three entries, sums to $q$ and has
+every positive entry at least one. There is a point $x\in I$,
+called a probe, such that
+\begin{equation}\label{ra:probe}
+ F_x(u)\ge F(u)-1,\qquad
+ \ell_i(x)\le\log\frac q{1+u_i}+O(1)\quad\text{for every site}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Start at a maximizer $c$ of the continuous product of distances
+raised to the counts. It may coincide with an absent site.
+Order the positive counts $w_1\ge w_2\ge w_3$, stopping at
+the last present one and reindexing the sites accordingly.
+We claim that $|c-z_j|\ge \delta_j w_j/q$, where
+$c_1=1$, $\delta_j=c_j\ee^{-9}$ and $c_{j+1}=\delta_j/6$.
+
+At step $j$ take an interval in $I$ of length $c_j w_j/q$
+starting at $c$. Earlier distances retain at least half
+their lower bounds. By the log derivative, their total
+weighted log variation is at most $2w_j/3$ since there
+are at most two earlier sites. Average the remaining terms
+using \eqref{four:mean}. Since their counts sum to at most
+$3w_j$, maximality at $c$ gives
+\[
+    \log\frac{c_jw_j}{q|c-z_j|}
+               \le 3(2+\log 2)+2/3<9 .
+\]
+This proves the claim. Moving within $\delta_3/(12q)$ costs
+at most one log unit by the same derivative bound. Exclude
+intervals of radius $\delta_3/(100q)$ about all three real
+projections. A point remains, with each distance at least
+$\delta_3(1+u_i)/(100q)$. Use $G_i\le 2+|x-z_i|$.
+\end{proof}
+
+\subsection{The two cyclic rules}
+
+Order $m_0\ge m_1\ge m_2$, padding by zero counts if needed.
+Call $z_0$ the filling site and $z_1,z_2$ the minority sites.
+For each $i=1,2$ choose a nearer endpoint $e_i$, breaking ties
+arbitrarily. Deal the copies of the two minority sites to slots
+$1,\ldots,k$ cyclically, then fill to degree $q$ at $z_0$.
+There are two ways to deal.
+\begin{itemize}
+\item \emph{Concatenate} the two lists and continue the cycle
+through the join. This balances both lists and their sum.
+\item \emph{Align} the lists by starting both cycles at slot 1.
+This puts the two vectors of counts in the same order.
+\end{itemize}
+Each minority count is a floor or ceiling of its mean, so
+the filling count differs from its mean by less than two.
+For $q\ge12$ it is at least $q/6$. Concatenation always works.
+
+\begin{prop}[\protect{\cite[Section~2]{Rates}}]\label{prop:cycle}
+Use concatenation for $e_1=e_2$ or $q<12$, and alignment
+otherwise. The resulting allocation satisfies
+\[
+                   \mathcal D<2,\qquad \log K\le h_k L+O(k).
+\]
+\end{prop}
+
+Assume $q\ge12$. With $a=\Re z_0$ and $\mu_i=m_i/k$, put
+\[
+ \sigma=\frac{q(1+2|a|)}{G_0^2}\le q,\quad
+ T=1+\mu_1+\mu_2,\quad R_0=\frac{T}{\sigma+T},\quad
+ R_i=\frac{1+\mu_i}{\sigma+1+\mu_i}\quad(i=1,2).
+\]
+The slope scale $\sigma$ controls the derivative of the
+filling contribution where its distance is comparable with
+$G_0$. The following estimates hold for either rule.
+
+\begin{lem}\label{lem:cyclicpoint}
+Each row has a probe $x$ within one log unit of its maximum
+such that
+\[
+ |x-z_0|\gtrsim G_0,\qquad |x-z_1|\gtrsim R_0,\qquad
+ |x-z_2|\gtrsim R_0/T .
+\]
+If $\sigma>C_0T$ for a sufficiently large absolute $C_0$,
+then $|x-e|\lesssim R_0$ and $|x-e|<1/8$ for an endpoint $e$.
+If also $e=e_i\ne e_{3-i}$, then
+\begin{equation}\label{ra:side}
+            |x-z_i|\asymp\max\{R_i, |e_i-z_i|\}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Write the counts of this row as $u_0,u_1,u_2$, and start at
+a true maximizing point $c$. By the full interval average,
+$u_0\ell_0(c)=O(q)$, so $|c-z_0|\gtrsim G_0$ since $u_0\ge q/6$.
+In a fixed small neighborhood in $I$,
+\[
+ \left|\frac{\dd}{\dd x}u_0\log|x-z_0|\right|
+     =\frac{u_0 |x-a|}{|x-z_0|^2}\lesssim\sigma.
+\]
+Average on a sufficiently small multiple of $R_0$ from $c$.
+The filling term changes by $O(T)$ and $u_1+u_2\le2T$.
+Thus \eqref{four:mean} and maximality give
+$\sum_{i=1}^2 u_i\log^+(R_0/|c-z_i|)\lesssim T$,
+where $\log^+v=\max(0,\log v)$.
+For $u_1>0$, $T\le3+2u_1\le5u_1$ and $|c-z_1|\gtrsim R_0$.
+
+Thus the first two terms have total derivative $O(T/R_0)$
+within a small multiple of $R_0$ of $c$, also when $u_1=0$.
+For $u_2>0$ repeat the comparison over a small multiple of
+$u_2R_0/T$, costing $O(u_2)$ from these two terms. This gives
+$|c-z_2|\gtrsim u_2R_0/T$. Now the whole log modulus has
+derivative $O(T/R_0)$ sufficiently close to $c$.
+As in Lemma~\ref{lem:ra-probe}, take a small interval of length
+comparable with $R_0/T$ and avoid the real projections of
+absent sites. The log loss can be kept below one and the
+distance estimates hold, since $u_1=0$ implies $T<3$.
+
+\paragraph{Localization.}
+Suppose $\sigma>C_0T$. We have
+\[
+      G_0^2-|x-z_0|^2=1-x^2+2|a|+2ax .
+\]
+If $|x|\le3/4$, or if $ax>0$ and $|a|>1/2$, the right side
+is at least a constant times $1+2|a|$. Thus
+$u_0\ell_0(x)\gtrsim\sigma$.
+But averaging on length $R_0$ from the endpoint attaining
+$G_0$ and using \eqref{four:mean} gives
+\[
+ \sum_i u_i\ell_i(x)\le1+CT(1+\log(1+\sigma/T)).
+\]
+Indeed the filling loss there is $O(\sigma R_0)$ by the
+derivative formula, and the average loss per minority copy
+is at most $O(1)+\log(1/R_0)$. This rules out both cases.
+
+Let $e$ be the sign of $x$ and $s=|x-e|$. Throughout $ev\ge3/4$
+in $I$ we have $e(v-a)\asymp1+2|a|$ and $|v-z_0|\asymp G_0$,
+so the filling term increases toward $e$ at a rate comparable
+with $\sigma$. Average on length $R_0$ at $e$, with
+$d_i=|e-z_i|$. The probe property gives
+\[
+ c_1\sigma s+\sum_{i=1}^2 u_i
+       \log\frac{\max(R_0,d_i)}{|x-z_i|}\le C T .
+\]
+Each log is at least $-\log(1+s/R_0)$, and
+$\sigma R_0\ge T/2$, so $s\le C_1 R_0$. Increasing $C_0$ if
+necessary gives $C_1 R_0<1/8$.
+
+If $e=e_i\ne e_{3-i}$ then $d_{3-i}=G_{3-i}\ge1$.
+The opposite site contributes derivative $O(T)$ on $ev\ge3/4$,
+so adding it to the filling term preserves the two slope bounds.
+Repeating the last comparison on length $R_i$ gives
+\[
+ c_2\sigma s+u_i\log\frac{\max(R_i,d_i)}{|x-z_i|}
+                      \le C(1+\mu_i).
+\]
+Hence $s\lesssim R_i$, and \eqref{ra:side} follows directly
+if $u_i>0$ because $1+\mu_i\le 3u_i$. Otherwise
+$\mu_i<1$, and the first distance bounds give
+$|x-z_i|\gtrsim R_0/T\asymp R_i$. Use $d_i\le s+|x-z_i|$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cycle}]
+The full-interval average covers $q<12$. Otherwise take the
+probes $x_j$ of Lemma~\ref{lem:cyclicpoint}.
+Since $G_i\le2+|x_j-z_i|$ and $T/R_0\le 2q+1$, all losses
+are at most $L+O(1)$ and the filling loss is bounded.
+Comparing with the mean row at each probe gives
+\[
+ \log K\le O(k)+\sum_j
+   (v_{1j}\ell_1(x_j)+v_{2j}\ell_2(x_j)),\qquad
+ v_{ij}=\mu_i-u_{ij}.
+\]
+For a zero-sum list of range $b$, its positive entries sum to
+at most $h_k b$. Indeed if there are $r$ positive entries of
+sum $s>0$, the difference between their mean and the remaining
+mean is $ks/(r(k-r))\le b$. Each list $v_1,v_2$ has range at
+most one. For $\sigma\le C_0T$ the loss at $z_1$ is bounded,
+so the result follows by using only the positive part of $v_2$.
+
+Take $\sigma>C_0T$. The loss at a site whose nearer endpoint
+is opposite to a probe is bounded. For $e_1\ne e_2$, put
+$B_i=\log(G_i/\max(R_i,|e_i-z_i|))\in[0,L+O(1)]$.
+By \eqref{ra:side} the summand is at most
+$\max(B_1 v_{1j},B_2 v_{2j})+O(1)$.
+Alignment makes both lists nondecreasing. Thus
+$B_1 v_1-B_2 v_2$ has range at most $\max(B_1,B_2)$,
+since each increment between ordered slots lies in
+$[-B_2,B_1]$. The sum of the maxima equals the sum of
+the positive parts of this difference and is at most
+$h_k\max(B_1,B_2)$.
+
+For $e_1=e_2=e$, concatenation gives range at most one
+also for $v_1+v_2$. Near $e$ we have
+$\ell_1(x_j)=B_1+O(1)$ with
+$B_1=\log(G_1/\max(R_0,|e-z_1|))\le\log(1/R_0)+O(1)$.
+Indeed $|x_j-z_1|\gtrsim R_0$ and $|x_j-e|\le C_1 R_0$.
+If $|e-z_2|\ge 2C_1 R_0$ then also
+$\ell_2(x_j)=B_2+O(1)$ with $B_2=\log(G_2/|e-z_2|)\le L+O(1)$.
+Use
+\[
+ B_1v_1+B_2v_2=
+ \min(B_1,B_2)(v_1+v_2)+(B_1-B_2)_+v_1+(B_2-B_1)_+v_2 .
+\]
+Taking positive parts and summing costs at most
+$h_k\max(B_1,B_2)$, covering both endpoints up to $O(k)$.
+Otherwise $\ell_2(x_j)\ge\log(1/R_0)-O(1)\ge B_1-O(1)$
+near $e$, so at either endpoint the summand is at most
+\[
+          B_1(v_{1j}+v_{2j})_+ +(L-B_1)_+(v_{2j})_++O(1).
+\]
+The same range argument completes the proof.
+\end{proof}
+
+\paragraph{The absolute cost for $D\ge2$.}
+Proposition~\ref{prop:cycle} gives the upper bound. For the
+matching lower bound recall the two-site example
+\cite{Note,Tradeoffs}. With $r=\fl{k/2}$ take
+\[
+ u=(n/r)^{r/(n-r)},\qquad z=(u-1)/(u+1),\qquad
+ P=(x-1)^r(x+z)^{n-r}.
+\]
+Its modulus decreases from $-1$ to $-z$. Differentiation gives
+\[
+ \frac{\max_{[-z,1]}|P|}{|P(-1)|}
+ =\left(\frac{1+z}{2}\right)^r (1-r/n)^{n-r}\le1.
+\]
+At least $k-r$ slots have only copies of $-z$. Evaluating these
+at $1$, and the rest at $-1$, gives
+\[
+       K\ge u^{q(k-r)}
+          =(n/r)^{h_k n/(n-r)}\ge (2q)^{h_k}.
+\]
+This bound holds for every allocation of that input.

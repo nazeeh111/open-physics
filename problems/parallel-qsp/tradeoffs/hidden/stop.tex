@@ -1,0 +1,142 @@
+\section{How much can later flips save?}\label{sec:stop}
+
+The exact search may run for many steps after reaching a good
+table. A comparison bound for early stopping needs an estimate
+on all the remaining savings together. We first show that one
+can always evaluate a row near its maximum without hitting a
+missing root. We then average such evaluations over a coupling
+of the present and final tables.
+
+\subsection{Probes near the largest modulus}\label{sec:disks}
+
+An evaluation point $x$ is called a \emph{probe} for row $u$
+with loss $\eta$ if all its logs are finite and
+$\sum u_i\ell_i(x)\ge F(u)-\eta$.
+We use $1/4<t<7/25$ and $1.9<D-\log q<2$,
+by substitution in \eqref{eq:parameters} and
+$2/3<\log2<0.7$.
+
+\begin{lem}\label{lem:probes}
+For every integer row there is a probe with loss $1/q$ and
+$\ell_i\ge-B$ at all sites, where $B=2\log q+17$.
+There is also a probe with loss $1/10$ and
+$\ell_i\ge-\log q-13$ at all sites, with $\ell_c\ge-7$
+whenever $u_c\ge q/4$.
+\end{lem}
+\begin{proof}
+For any genuine site, the average of its log distance over a
+one-sided interval of length $a$ in $I$ is at least
+$\log a-1-\log2$. Projecting to the line can only reduce the
+distance, and the minimum integral occurs at the midpoint.
+Starting from distance $ab>0$, the average loss relative to
+the starting log distance is at most
+\[
+ \int_0^1-\log|1-s/b|\,\dd s
+ \le A.
+\]
+Here the reverse triangle inequality gives the integrand.
+For $b\ge1$ the integral is at most one. For $0<b<1$ it is
+$1-(1-b)\log((1-b)/b)$, maximized at $(1-b)/b=t$.
+All singularities are integrable.
+
+Take a maximizer and rank the genuine sites of positive count in
+decreasing order of count. For rank one, averaging over a unit
+length on the side that fits gives distance at least
+$\exp(-1-\log2-2A)>1/80$. Indeed the other two sites have
+combined weight at most twice that count and the total log
+norm cannot increase on averaging. Similarly a genuine site
+with $u_c\ge q/4$ has distance at least
+$\exp(-1-\log2-3A)$.
+
+For rank two of count $u_i$, take $a=u_i/(160q)$.
+If the first distance is $d$, then $a/d\le1/2$.
+Integrating $-\log(1-sa/d)\le 2sa/d$ bounds the weighted
+loss at the first site by $u_i/2$. Any third site costs
+at most $A u_i$. Thus the second distance is at least
+$a\exp(-1-\log2-1/2-A)>u_i/(6000q)$.
+For rank three take $a=u_i/(12000q)$. The preceding
+losses are at most $u_i/150$ and $u_i/2$ by the same
+argument, giving distance greater than $u_i/(120000q)$.
+
+To obtain the first probe, shift by at most $10^{-6}/q^2$
+on a one-sided interval, avoiding disks of radius
+$10^{-7}/q^2$ at all sites. The real traces have smaller
+combined length than the interval. Each active relative
+distance change is at most $0.12/(q u_i)$, so the combined
+log loss is at most $0.72/q$. Since $G_i\le d_i(x)+2$,
+the stated lower bound on every log follows.
+
+For the second probe take the maximizer itself when all counts
+are positive, using $\log(1+240000q)<\log q+13$.
+If any count vanishes, there are at most two active genuine
+sites. With just one further site to pay for, the first distance
+is at least $\exp(-1-\log2-A)>1/22$. For the second we may
+now take $a=u_i/(44q)$, with no third loss. The distance
+is at least $a\exp(-1-\log2-1/2)>u_i/(400q)$.
+A shift of at most $1/(10000q)$ avoids open disks of radius
+$1/(50000q)$ at the at most two absent sites. The weighted log
+loss per active genuine site is at most $1/24$ since the
+relative change is at most $1/(25u_i)$. The shifted distances
+give $\ell_i\ge-\log q-13$, and the lower bound at any count
+at least $q/4$ implies $\ell_c\ge-7$ even after the shift.
+A dummy always has log zero.
+\end{proof}
+
+\subsection{Preserving a projected mean}
+Regard the true barycentric weights as probabilities.
+Let a linear projection to the line place both moving points
+of each flip between the two receiving points. We can couple
+the starting and terminal tables while preserving each starting
+point's projected coordinate in conditional expectation.
+In a single flip, leave the stationary mass in place. Split
+each departing mass between the two extremes to preserve its
+projected mean. The two splitting fractions toward the same
+extreme sum to one by the midpoint identity, so the arrivals
+are correct. If both extremes project to the same point, any
+matching works. Compose the couplings, using the identity when
+the transfer is zero.
+
+For a starting vertex $u$ of positive mass, write $v_u$ for
+the conditional mean of its terminal rows. The mean displacement,
+averaged over $u$, is zero. Evaluating all the corresponding
+terminal rows at one probe $x_u$ for $u$ of loss $\eta$ gives
+\begin{equation}\label{eq:couple}
+     \Gap/k\le\eta+\EE_u\sum_i(u_i-v_{u,i})\ell_i(x_u),
+\end{equation}
+where $\Gap$ is the current triangle's regret. This follows
+by linearity of evaluation in the counts and optimality of
+the terminal triangle. We do not round the conditional means.
+
+\begin{lem}\label{lem:truncate}
+The elementary triangle has regret at most $k(4B+1/q)$.
+At the start of a phase with short direction $S$, the regret
+is at most $k(10B/|S|+1/q)$. The latter bound holds also
+on restarting partway through a phase.
+\end{lem}
+\begin{proof}
+For the first claim use the first probes of Lemma~\ref{lem:probes}
+and compare each row with the mean in \eqref{eq:full}.
+The first two count differences have magnitude at most one
+each, so the three absolute differences sum to at most four.
+
+For the second, project onto the terminal summed direction
+$W$, the new diagonal of the last flip. The consistent
+component signs ensure the condition of the coupling at all
+later steps. In the two stored coordinates write $W=aC+bS$
+in the current directions, up to simultaneous sign, with
+$a,b\ge1$. Since $C\cdot S\ge0$,
+\[
+       a/|W|\le1/|C|,\qquad b/|W|\le1/|S|.
+\]
+The heights of the current triangle normal to $W$ relative
+to the apex are $0,a/|W|,-b/|W|$ up to reordering and
+reflection, by unimodularity. Its width is at most $2/|S|$.
+The final triangle has width $1/|W|\le1/|S|$.
+Both contain $\mu$. Thus $u,v_u$ with the same projection
+differ by at most $3/|S|$ in Euclidean distance. The sum of
+absolute differences of the three counts is at most
+$6\sqrt2/|S|$, since the last difference is minus the sum
+of the first two. Apply \eqref{eq:couple} with the first
+probes. All direction and width statements remain valid
+when we restart at any intermediate triangle.
+\end{proof}

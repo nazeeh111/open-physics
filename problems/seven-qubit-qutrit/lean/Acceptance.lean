@@ -1288,3 +1288,67 @@ example {g : ℝ} (h : 7 < g) (x t : ℝ) (hg : g = 6*x-2+72*t)
 
 example {E T : ℝ} (h : 0 < T) (hE : (1/250000000)*T ≤ E) : 0 < E :=
   Q733.PairMarginals.no_ground_word h hE
+#check Q733.PairSpectrum.local_action
+#print axioms Q733.PairSpectrum.local_action
+#check Q733.PairSpectrum.row_unique
+#print axioms Q733.PairSpectrum.row_unique
+#check Q733.PairSpectrum.minors
+#print axioms Q733.PairSpectrum.minors
+#check Q733.PairSpectrum.proportional
+#print axioms Q733.PairSpectrum.proportional
+#check Q733.PairSpectrum.distinct12
+#print axioms Q733.PairSpectrum.distinct12
+#check Q733.PairSpectrum.distinct13
+#print axioms Q733.PairSpectrum.distinct13
+#check Q733.PairSpectrum.distinct23
+#print axioms Q733.PairSpectrum.distinct23
+#check Q733.PairSpectrum.tensor_line
+#print axioms Q733.PairSpectrum.tensor_line
+#check Q733.PairSpectrum.line_energy
+#print axioms Q733.PairSpectrum.line_energy
+#check Q733.PairSpectrum.kernel_pairs
+#print axioms Q733.PairSpectrum.kernel_pairs
+#check Q733.PairSpectrum.paired_gap
+#print axioms Q733.PairSpectrum.paired_gap
+#check Q733.PairSpectrum.zero_pair_gap
+#print axioms Q733.PairSpectrum.zero_pair_gap
+#check Q733.PairSpectrum.small_singular_values
+#print axioms Q733.PairSpectrum.small_singular_values
+#check Q733.PairSpectrum.outside_pairs
+#print axioms Q733.PairSpectrum.outside_pairs
+#check Q733.PairSpectrum.product_separation
+#print axioms Q733.PairSpectrum.product_separation
+#check Q733.PairSpectrum.triple_exclusion
+#print axioms Q733.PairSpectrum.triple_exclusion
+#check Q733.PairSpectrum.residual_bound
+#print axioms Q733.PairSpectrum.residual_bound
+#check Q733.PairSpectrum.determinant_budget
+#print axioms Q733.PairSpectrum.determinant_budget
+#check Q733.PairSpectrum.outer_magnetization
+#print axioms Q733.PairSpectrum.outer_magnetization
+
+/- Five uses from outside the spectrum module. -/
+open Q733.PairSpectrum in
+example {ι : Type} (h u v : Tensor ι) (hu : u ≠ 0)
+    (a : full h) (b : full (second h)) (c : full (third h))
+    (s : symmetric h u) (t : symmetric h v)
+    (s' : symmetric (third h) (third u)) (t' : symmetric (second h) (second v)) :
+    ∃ z : ℂ, v = z • u := tensor_line h u v hu a b c s t s' t'
+
+example {b c : ℝ} (h : (271:ℝ)/1000 < 192+100*c+7*b) (hz : 3+c = 0) :
+    (773:ℝ)/50 < b := Q733.PairSpectrum.kernel_pairs h hz
+
+example {a b c : ℝ} (hc : (62:ℝ)/1000 < 47+16*c)
+    (h : a+b = 2*(3+c)) (hz : a=0) : 1/8 < b :=
+  Q733.PairSpectrum.zero_pair_gap hc h hz
+
+example (r t : Fin 162 → ℝ) (d : ℝ)
+    (ht : ∑ i, (t i)^2 ≤ 18-4*d/3)
+    (hr : 243*(∑ i, (r i)^2)-4*d < 53) : ∑ i, r i*t i ≠ -2 :=
+  Q733.PairSpectrum.triple_exclusion r t d ht hr
+
+example (r m : Fin 344 → ℝ) {q b d k p : ℝ}
+    (hq : 0 < q) (hp : 0 ≤ p) (hm : ∀ i, |m i| ≤ 1)
+    (hi : q*(243*b-4*d) + p = k + ∑ i, r i*m i)
+    (hc : k + ∑ i, |r i| < 53*q) : 243*b-4*d < 53 :=
+  Q733.PairSpectrum.residual_bound r m hq hp hm hi hc

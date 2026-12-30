@@ -1,0 +1,272 @@
+\begin{abstract}
+Split a degree-$kq$ polynomial into $k$ factors of degree $q$.
+How much does the product of their uniform norms on $[-1,1]$
+increase if each factor must take nearly its share of every root?
+For two distinct roots the increase can always be avoided.
+At three roots, every optimum can require the largest possible
+count deviation, even when the factor norms multiply to the
+norm of the polynomial. We determine the worst loss at every
+allowed deviation $D$ up to a factor $C^k$, uniformly over
+complex root positions, multiplicities, width $k$ and degree $q$.
+For $D\ge2$ the power of $2q$ in the relative loss is the maximum
+of $r(1-r/k-D/q)$ over integers $0\le r\le k/2$.
+Below two copies a rounding constraint can double the power.
+The worst constrained cost and the worst increase on the same
+input can then differ by a power of $\log(2q)$.
+When this rounding effect dominates, we give an exact formula
+for the worst constrained cost at sufficiently large degree.
+It is attained by a real polynomial with four equal peaks.
+We also quantify the effects of root motion and uniform error.
+\end{abstract}
+\maketitle
+
+\section{What does a balanced split cost?}\label{sec:main}
+
+Suppose one factor peaks at the left endpoint of an interval
+and another at the right. Their product may be small everywhere.
+To reduce the loss in scaling each factor to norm one, it helps
+to make the peaks coincide. A natural rule divides every multiple
+root as evenly as possible. Even when this rule gives a good
+worst-case bound, it can be far from optimal on a given polynomial.
+
+Let $I=[-1,1]$, $\norm f=\max_{x\in I}|f(x)|$, and let $P$
+be a monic complex polynomial of degree $n=kq$, with integers
+$k,q\ge2$. For a factorization $P=P_1\cdots P_k$ into monic
+factors of degree $q$ define
+\begin{equation}\label{eq:ratio}
+ K=\frac{\prod_{j=1}^k\norm{P_j}}{\norm P},\qquad
+ \mathcal K(P)=\min K,\qquad
+ \mathcal K_D^{\rm rad}(P)=\min_{\mathcal D\le D}K .
+\end{equation}
+Each factor occupies a \emph{slot}. A \emph{site} is a distinct
+root location $z_i$. From the $m_i$ copies there, give $u_{ij}$
+to slot $j$. The \emph{radius} of this allocation is
+\[
+      \mathcal D=\max_{i,j}|u_{ij}-m_i/k|.
+\]
+A radius limit $D$ is a nonnegative real number, measured in copies.
+We retain the exact inequality at a nonintegral limit. We call $P$
+feasible if at least one allocation satisfies it.
+Since the set of allocations is finite, every feasible minimum
+is attained. We have $K\ge1$, with equality precisely when the
+factors have a common maximizing point.
+For $q=1$ each slot holds just one root, so the objective
+is independent of the assignment. We study $q\ge2$.
+
+\subsection{An example with 32 roots}
+
+For $k=4$, $q=8$, put
+\[
+       P=x^8(x-a)^{21}(x+1)^3,\qquad
+                 (1+a)/(1-a)=16^{1/7}.
+\]
+A slot with a copy of $-1$ peaks at $1$. Without that copy it
+peaks at $-1$ and gains a factor $16^{1/7}$ over its value at
+$1$ for each copy of $a$ it contains. Section~\ref{sec:radius}
+proves these assertions. The full product peaks at $1$ since
+one can use $x^8$ and three copies of $(x-a)^7(x+1)$.
+
+\input{allocation}
+
+The mean zero count is two. At $D=1$ a slot can receive at most
+three zeros, so at least five copies of $a$ must appear in a
+slot without $-1$. At $D=6$ the entire loss disappears.
+Figure~\ref{fig:allocation} gives three exact optima, including
+the most even possible allocation.
+
+\subsection{Absolute cost and relative price}
+
+Over feasible $P$ with at most three sites, put
+\begin{equation}\label{eq:two}
+ \mathfrak A_{k,q}(D)=\sup_P\log\mathcal K_D^{\rm rad}(P),
+ \qquad
+ \mathfrak B_{k,q}(D)=\sup_P\log
+         \frac{\mathcal K_D^{\rm rad}(P)}{\mathcal K(P)} .
+\end{equation}
+The first quantity asks for an absolute guarantee after imposing
+the limit. The second measures how much the limit can cost on
+the \emph{same input}. We call these the absolute cost and
+the relative price, both in natural log units.
+
+To read the answer one needs only a few integers. Put
+\[
+ D_0=\frac{\ceil{k/2}}k,\qquad
+ L=\log(2q),\qquad J=\log L,\qquad
+ h_k=\frac{\fl{k^2/4}}k .
+\]
+Define the upper envelope
+\begin{equation}\label{ra:envelope}
+      G_k(d)=\max_{r\in\ZZ,\ 0\le r\le\fl{k/2}} r(1-r/k-d).
+\end{equation}
+One rounds $k(1-d)/2$ to a nearest allowed integer, clipping to the interval if needed.
+Thus $G_k(0)=h_k$ and $G_k(d)=0$ when $d\ge1-1/k$.
+For $0\le D<2$
+use a bound $m$ on the sum of two rounding counts. Each
+jump occurs at a radius where a new choice becomes feasible. Its
+precise role will be proved in Section~\ref{sec:smallproof}.
+Explicitly, set
+\[
+ m=\max\{0,\min(k,\ceil{k(2-D)}-1)\},\qquad
+ E=\fl{m/2}.
+\]
+For $m\le2$ put $U_{\ne}=0$. Otherwise let $r$ be a nearest
+integer to $(k+m)/4$ in $[\fl{m/2}+1,m-1]$, and put
+\[
+                     U_{\ne}=r(k+m-2r)/k .
+\]
+These last two coefficients come from rounding up equal
+or unequal fractions of the slots at two different sites.
+
+\begin{thm}\label{thm:main}
+For $D<D_0$ both answers are zero. For $D\ge D_0$ the
+following table gives them to within an additive $O(k)$ with
+an absolute constant.
+\begin{equation}\label{eq:sheet}
+\begin{array}{@{}c@{\qquad}cc@{}}
+\toprule
+&\mathfrak A_{k,q}(D)&\mathfrak B_{k,q}(D)\\
+\midrule
+D<2 &
+   \max\{h_k L,EL,U_{\ne}L\}
+   &\max\{h_kL,EL,U_{\ne}(L-J)\}\\
+D\ge2 & h_kL & G_k(D/q)L\\
+\bottomrule
+\end{array}
+\end{equation}
+Both estimates remain true for real sites in $[-1,1]$.
+For the relative price one can further restrict to inputs
+with $\mathcal K(P)=1$.
+For $D\ge(1-1/k)q$ the relative price vanishes exactly.
+\end{thm}
+
+When $D\ge D_0$ the first row separates three possibilities.
+The baseline $h_kL$ remains when the count restrictions allow
+a good cyclic split. The term $EL$ accounts for equal numbers
+of high counts at the two minority sites. The last term comes
+from unequal numbers, and only this one incurs the subtraction
+of $J$ from $L$ in the relative price.
+
+The relative estimate is sharp to a factor $C^k$
+on the original scale, including when both width and degree
+grow. The distinction in \eqref{eq:sheet} matters at fixed
+width. For instance, when $k=3$ and $2/3\le D<1$ the worst
+absolute cost grows as $q^{4/3}$ up to constants. The largest
+increase over the optimum grows as $(q/\log q)^{4/3}$.
+
+\input{scales}
+
+\paragraph{The two scales of the radius.}
+At $D\ge 3-\sqrt2$ the equal and unequal terms in the
+first row cannot exceed $h_k L$. Indeed, when $D<2$,
+$m\le(\sqrt2-1)k$ implies $kU_{\ne}\le(k+m)^2/8\le k^2/4$.
+The left side is integral, and $E\le(\sqrt2-1)k/2\le h_k$.
+Thus from this point on both estimates in the second row
+hold, since $0\le h_k-G_k(D/q)\le kD/(2q)$.
+
+For fixed $D>1/2$, as $k,q\to\infty$ both answers divided by
+$kL$ tend to
+\[
+  \begin{cases}
+   1/2,& D<1,\\
+   \max\{1/4,(3-D)^2/8\},&1\le D<2,\\
+   1/4,&D\ge2.
+  \end{cases}
+\]
+To see the middle line below $3-\sqrt2$, put $p=2-D$.
+The limiting vertex $(1+p)/4$ is in $[p/2,p]$ and the value
+$(1+p)^2/8$ is at least $p/2$. For $D<1$ use $m=k$.
+By contrast, if $D/q\to d>0$, the relative price divided by
+$kL$ tends to $(1-d)_+^2/4$ while the absolute cost divided
+by $kL$ tends to $1/4$. Here $x_+=\max(x,0)$.
+Figure~\ref{fig:scales} separates the two effects.
+
+\subsection{Scope and related work}
+
+Classical inequalities of Borwein and Pritsker
+\cite{Borwein,Pritsker} control factor norms with prescribed
+factors. In \eqref{eq:two} one first chooses the factors,
+then takes the worst polynomial. The order of those operations
+is essential.
+
+The ratio in \eqref{eq:ratio} occurs in parallel quantum signal
+processing \cite{Martyn}. Normalizing each factor separately
+replaces $|P|^2/\norm P^2$ on the real line by that response
+divided by $K^2$. In a direct estimator with a signed payoff
+bounded by $K^2$, a range-based sufficient trial count thus
+contains $K^4$. A bound on $K$ alone does not determine the
+required number of measurements. It does not exclude alternative
+readouts or signed combinations of responses.
+Muramatsu, Senda and Kawachi \cite{Muramatsu} report a numerical
+comparison of cost proxies for factorizations of an entropy
+approximation. Here we impose count restrictions and prove
+worst-case estimates.
+
+For a normalized real polynomial $R$ of degree $2kq$ nonnegative
+on the entire real line, real roots have even multiplicities
+and nonreal roots pair under conjugation. Use half of each real
+multiplicity and one representative from each conjugate pair
+to form $P$. Then $R=|P|^2/\norm P^2$. In a representation
+$R=\prod_j|F_j|^2$ with $\deg F_j\le q$, saturation forces
+every degree to equal $q$. Factoring the polynomial identity,
+and conjugating individual nonreal roots if necessary, recovers
+an allocation with $\prod_j\norm{F_j}=K$.
+Here the sites count representatives, so conjugates belong to
+the same type of squared distance. Our upper estimates also
+allow distinct labels to specify separate counts at the same
+distance function.
+
+Earlier work in this project \cite{Tradeoffs,Quantitative}
+studied the unconstrained problem and direct search with high
+multiplicities. The two cyclic allocations, the localization
+at row maxima and the sharp unrestricted three-site power
+are from \cite[Section~2]{Rates}. We include the needed
+estimates with proofs in Section~\ref{sec:point}.
+For example, \cite[Section~1.1]{Rates} contrasts two allocations
+of $x^{44}(1-x^2)^2$, and \cite[Section~11]{Quantitative}
+treats a three-site filter. Here the radius can exclude an
+entire class of allocations. We optimize subject to that limit,
+and compare with the unrestricted optimum on the same polynomial.
+
+The polynomial with four equal peaks in
+Theorem~\ref{thm:exactfour} belongs to a familiar extremal
+family. For prescribed ordered positive integer multiplicities,
+Bojanov's theorem \cite{Bojanov}, restated in
+\cite[Theorem~1.1]{FNR}, characterizes the unique real
+monic product of smallest norm by equality of the successive
+peak magnitudes. Our quotient also depends on the separate
+factor norms. We prove that these same polynomials with
+suitable multiplicities give the largest constrained
+\emph{ratio}, even in comparison with complex roots.
+
+\subsection{How to read the proofs}
+
+\begin{itemize}
+\item Section~\ref{sec:radius} solves the example in
+Figure~\ref{fig:allocation} in arbitrary degree and width.
+It supplies both a sharp obstruction and a construction using
+at most four different rows of counts.
+\item Sections~\ref{sec:point} and~\ref{sec:relative}
+show how to mix slots of an optimizer and restore integer
+counts when $D\ge2$. The difficult case occurs when only
+a few slots violate a very large radius.
+\item Section~\ref{sec:smallproof} treats $D<2$.
+Two evaluations control the proposed allocation. A third
+evaluation, used for the unrestricted comparison, recovers
+the $\log\log(2q)$ saving on the unequal branch.
+\item Sections~\ref{sec:sharpabs} and~\ref{sec:exactpeaks}
+determine the absolute cost above the baseline. The extremal
+polynomial has four equal peaks. For even $k$ and less than
+one copy of deviation, Corollary~\ref{cor:even} gives the
+answer from a single scalar equation.
+\item Section~\ref{sec:nextprice} gives the next term of the
+relative price, where a divisibility condition affects the
+constant.
+\item Section~\ref{sec:groups} allows copies to split into
+distinct roots. The relevant restriction is then on counts
+in each original group. The final appendices study the motion
+needed to remove the loss and the uniform approximation error
+that can change a group count.
+\end{itemize}
+All asymptotic constants are absolute unless a dependence is
+indicated. We write $u\lesssim v$ for $u\le Cv$ with a constant
+$C$ and $u\asymp v$ for two-sided bounds.

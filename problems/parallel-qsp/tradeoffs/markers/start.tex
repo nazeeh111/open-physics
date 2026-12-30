@@ -1,0 +1,242 @@
+\section{A split into two factors}\label{sec:start}
+
+Suppose a polynomial has eight roots, counted with multiplicity.
+We want two factors of degree four. A split can place the maximum
+of the first factor near one end of the interval and that of the
+second factor near the other. How small can we make the product of
+the two maxima by choosing which roots go together?
+
+For a complex polynomial \(P\) of degree \(n\ge1\) put
+\(I=[-1,1]\), \(\norm P=\max_I |P|\) and
+\begin{equation}\label{eq:def}
+ K_2(P)=\min_{\substack{P=P_1P_2\\|\deg P_1-\deg P_2|\le1}}
+             \frac{\norm{P_1}\norm{P_2}}{\norm P}.
+\end{equation}
+We call a split with this degree condition \emph{balanced}.
+The ratio is at least one. Scalar multiples do not affect it.
+We take \(P\) monic and conjugate roots individually into the
+closed upper half-plane. Both operations preserve all attainable
+ratios because conjugation preserves the distance of a root from
+any real point. All root counts, products and sums use multiplicities.
+
+An input to direct parallel quantum signal processing can be written
+as \(R=|P|^2/\norm P^2\) on the real line. This covers real
+polynomials of degree \(2n\) that are nonnegative on the real line
+and have maximum one on \(I\). Take half of every real multiplicity
+and one root of each conjugate pair. Comparing roots and leading
+coefficients shows that \eqref{eq:def} gives exactly the minimum
+product of the two factor norms for a representation
+\(R=|F_1|^2|F_2|^2\) with \(\deg F_i\le\lceil n/2\rceil\).
+Dividing each factor by its own norm scales the response
+to \(R/K_2(P)^2\) at the optimum.
+In the two-thread trace estimator of Martyn et al.\
+\cite[Theorem~3.2 of the preprint]{Martyn}, this gives a
+sufficient number of trials proportional to \(K_2(P)^4\)
+at fixed accuracy and confidence. Our lower bounds are about the
+norm ratio. They do not give necessary trial counts for that
+estimator or for general quantum algorithms.
+
+\subsection{Counting the regions of the interval}
+
+We use the following tests from \cite{Windows,Spread}. For each
+\(x\in I\) let \(h(x)\) be the unique positive solution of
+\(\prod_z\sqrt{|x-z|^2+h^2}=\ee\norm P\), capped at one.
+Existence before capping follows from strict increase for
+\(h>0\) and the bound at zero. Write
+\[
+  D_x(z)=\sqrt{|x-z|^2+h(x)^2},\qquad
+  R_x=\min_z D_x(z),\qquad I_x=I\cap[x-R_x,x+R_x].
+\]
+A test means \((x,h(x))\). Its smoothed product is at most
+\(\ee\norm P\), with equality whenever \(h(x)<1\).
+A set of \emph{markers} is a finite subset of \(I\) meeting
+every \(I_x\). Write \(r(I)\) for the least cardinality, with a
+lower cutoff of two. The real parts of the roots projected onto
+\(I\) form a valid set. Thus \(r(I)\le\max(2,\#\{\text{distinct
+root locations}\})\), and the count can be much smaller.
+
+The second parameter measures the effect of imaginary parts.
+Take only \(x\in I\) and \(0<s\le2\) with \(h(x)\le s/1000\).
+Define
+\begin{equation}\label{eq:cone}
+ H=1+\sup_{x,s}
+    \sum_{\substack{z:\ \Im z\ge 10^{-5}(s+|x-z|)}}
+                      \frac{s^2}{s^2+|x-z|^2}.
+\end{equation}
+Use zero for an empty supremum. A root contributes only if its
+imaginary part is appreciable relative to the scale and distance.
+Roots much farther away than \(s\) have little weight.
+Thus \(1\le H\le1+m_+\), where \(m_+\) is the number of nonreal
+roots. In particular \(H=1\) for real roots.
+
+\begin{theorem}\label{thm:adaptive}
+Put \(D=\log(2r(I))\) and \(T=\log(10n)\).
+There is an absolute constant \(C\) such that
+\[
+     \log K_2(P)\le \tfrac12\log n+\tfrac14\log H+
+                                  C D\log(2+T/D).
+\]
+\end{theorem}
+
+All logarithms are natural. If \(\log r(I)=o(\log n)\), the
+last term is \(o(\log n)\) since \(y\log(2+1/y)\to0\) as
+\(y\downarrow0\). In this regime we obtain
+\begin{equation}\label{eq:power}
+ H\le n^{\beta+o(1)}
+ \quad\Longrightarrow\quad
+ K_2(P)\le n^{1/2+\beta/4+o(1)},\qquad 0\le\beta\le1.
+\end{equation}
+The bound with \(\beta=1\) always applies in this regime.
+The endpoint \(\beta=0\) applies to real roots, including those
+outside \(I\). It also applies to complex roots if
+\(m_+=n^{o(1)}\). For \(0<\epsilon\le1/2\) the theorem gives
+\[
+ K_2(P)\le n^{1/2+\epsilon}H^{1/4}
+                              r(I)^{C'\log(2/\epsilon)}
+\]
+with an absolute \(C'\), by maximizing
+\(C\log(2+u)-\epsilon u\) over \(u\ge0\).
+The constants in the theorem and in this consequence are implicit.
+
+\subsection{Sharpness for real roots}\label{sec:example}
+
+Here is the two-location example of \cite{Note} at two threads,
+reflected to put the single exceptional root at the left.
+For even \(n\ge2\) take
+\begin{equation}\label{eq:example}
+ B=n^{1/(n-1)},\qquad a=\frac{B-1}{B+1},\qquad
+ P(x)=(1+x)(x-a)^{n-1}.
+\end{equation}
+Then \(r(I)=2\) and \(K_2(P)=B^{n/2}\sim\sqrt n\).
+Indeed the factor carrying the exceptional root has the form
+\(Q_j=(1+x)(x-a)^{j-1}\) with \(j=n/2\). For this \(j\) and
+for \(j=n\), its maximum modulus on \([a,1]\) is
+\(2(1-a)^{j-1}\), attained at 1. The maximum modulus on
+\([-1,a]\) occurs at \(-1+(1+a)/j\). The latter maximum
+divided by the former is
+\[
+   \frac{B^j}{(1+B)j}\left(1-\frac1j\right)^{j-1}<1
+\]
+with \(0^0=1\) here.
+For \(j=n\) use \(B^n=Bn\), and for \(j=n/2\) use
+\(B^{n/2}\le n\). The second factor \((x-a)^{n/2}\) has its
+largest modulus at \(-1\). Taking the ratio gives the stated
+cost. Figure~\ref{fig:peaks} shows the case \(n=8\).
+
+\input{peaks}
+
+The same power is necessary even if every root is distinct.
+Replace the repeated root by different numbers \(t_i\) in
+\([a,a+\Delta]\), where \(\Delta=n^{-6}\), keeping \(-1\).
+We first check that \(-1,a\) still serve as markers.
+For real roots we have \(h(x)\ge n^{-2}\).
+Indeed Markov's inequality \cite[Section~1]{Markov}, applied
+successively to derivatives, gives
+\(\norm{P^{(j)}}\le n^{2j}\norm P\). The product of distances
+at height \(n^{-2}\) is exactly \(|P(x+\ii n^{-2})|\), which
+Taylor expansion bounds by \(\ee\norm P\).
+For \(x\in I\) we have
+\[
+ (x-a)^2-(x-t_i)^2\le4\Delta\le n^{-4}.
+\]
+Consequently \(a\in I_x\) whenever a nearest root is in the
+cluster, and \(-1\in I_x\) whenever \(-1\) is nearest.
+
+For \(j=n,n/2\), the maximum modulus of any degree-\(j\) monic
+factor containing \(-1\) still occurs at 1 for all even
+\(n\ge4\). On \([-1,a]\) use the envelope
+\((1+x)(a+\Delta-x)^{j-1}\). Its maximum divided by
+\(2(1-a-\Delta)^{j-1}\) is bounded by the preceding ratio times
+\(\exp(3n\Delta)\), since \(a\le1/3\) and \(1-a-\Delta\ge1/2\).
+The ratio before multiplication is at most \(2/3\).
+Use \(B\le2\) for \(j=n\), and
+\(B^{n/2}/n\le n^{-1/3}\) for \(j=n/2\). The product is
+therefore less than one. On \([a,a+\Delta]\) the modulus is
+at most \(2\Delta^{j-1}\), and beyond this interval it increases.
+Thus the cost of any split equals
+\[
+            \prod_{i\in E}\frac{1+t_i}{1-t_i}
+           =B^{n/2}\exp(O(n\Delta)),
+\]
+where \(E\) indexes the \(n/2\) roots of the factor omitting
+\(-1\). The minimum takes the \(n/2\) smallest \(t_i\).
+These distinct-root inputs therefore have \(r(I)=2\) and
+\(K_2(P)\sim\sqrt n\).
+
+\subsection{Comparison and limits of the estimate}
+
+The marker construction appears in \cite[Section~5]{Windows}.
+For the same tests, the interval count paper
+\cite[Theorem~1.1]{Spread} gives \(n^{5/6+o(1)}\) when
+\(r(I)=n^{o(1)}\). It obtains \(n^{1/2+o(1)}\) under an
+additional condition on witnesses for roots of low clearance,
+satisfied in particular when all roots stay a fixed distance
+from both ends. Theorem~\ref{thm:adaptive} improves the general
+upper power in this regime to \(3/4\), and gives \(1/2\) for
+real roots even at the endpoints. We do not know a matching
+lower power for the general complex case.
+
+The comparison changes if the number of distinct roots is
+bounded by a fixed integer \(b\). An earlier estimate gives
+\(O_b(\sqrt n)\) for arbitrary complex locations
+\cite[Section~4]{Direct}. A four-location example with real
+roots achieves \((3.68343057\ldots+o(1))\sqrt n\)
+\cite[Section~6]{Endpoints}. Our result concerns a growing
+number of locations, possibly as many as \(n\), and the marker
+count is a separate condition. For instance, a power of a
+Chebyshev polynomial may require a marker at the scale of every
+distinct root \cite[Section~2]{Spread}. The unrestricted
+exponent remains open.
+
+Neither \(H\) nor \(r(I)\) alone measures the cost of a specific
+split. Take \(P=(x-\ii)^n\) for even \(n\). Then \(K_2=1\),
+\(r(I)=2\), but \(H\ge1+2n/3\) for large \(n\). In fact
+\(h(1)^2=2(\ee^{2/n}-1)\) eventually, so \(x=1,\ s=2\)
+is admissible and every root contributes \(2/3\).
+The square \(T_j^2\) of a Chebyshev polynomial of degree \(j\)
+also has cost one even though its marker count grows linearly in
+\(j\) by \cite[Section~2]{Spread}.
+
+One can also have a small value of \(H\) when every root is
+nonreal. For instance, if the largest imaginary part is
+\(o(n^{-2})\), then \(H=1\) eventually. Indeed every admissible
+scale in \eqref{eq:cone} has \(s\ge1000h(x)\gtrsim n^{-2}\) by
+Lemma~\ref{lem:growth}. No root then meets the height threshold.
+Under the separate condition \(r(I)=n^{o(1)}\) we again obtain
+the upper power \(1/2\).
+
+\subsection{How the proof works}
+
+Assign every root a sign, according to which factor receives it.
+The signed sum of the smoothed logarithms records how much one
+factor exceeds the other at each test. Its range bounds the log
+cost as in \eqref{eq:range}. A difficulty is to balance these
+sums at all test points while keeping the two degree counts
+within one of each other.
+
+The proof starts from the growth estimates of
+\cite{Stability,Windows}, the local counts and selection of
+sites in \cite{Spread}, the floating moments in
+\cite{Note,Endpoints}, and integer transfers between radii in
+\cite{Endpoints,Quantitative}. The main changes are as follows.
+
+\begin{enumerate}
+\item A comparison of two tests forces many roots between
+them unless the height contribution in \eqref{eq:cone} is large
+(Lemma~\ref{lem:between}). The intervening roots let us keep
+the same sign on two odd groups of roots while retaining balance.
+\item We subdivide at marker medians and choose integer signs
+on the resulting tree (Sections~\ref{sec:tree}--\ref{sec:track}).
+The median rule bounds the depth. Transfers use the actual radii
+of the reserved roots, so their errors do not accumulate at
+every scale.
+\item We follow one test down this tree
+(Sections~\ref{sec:tests}--\ref{sec:follow}). We count the
+cost of approaching a cut once, even if that boundary persists
+through many generations. In Section~\ref{sec:sum} only the
+first change in orientation along the path needs a new estimate.
+This is where \(\log H\) enters the final bound.
+\end{enumerate}
+All estimates used in the proof are given below.
+The notation \(\lesssim,\gtrsim,\asymp\) uses absolute constants
+unless otherwise indicated.

@@ -10,6 +10,13 @@
 
 [Illustrated paper](paper/retained.pdf) · [LaTeX](paper/retained.tex) · [arXiv source bundle](paper/arxiv/retained.tar.gz) · [Exact checks](certificate/short/README.md) · [Lean coverage](lean/README.md#combining-signed-words-of-length-at-most-four)
 
+**[Test your own channels](checks/strategy/README.md).** The checker finds the best input state for fixed responses, compares its score with the cubic benchmark or a decimal, and produces a witness. A second calculation verifies the characteristic polynomial and plays the state through the channels. It accepts unequal input dimensions, complex Kraus matrices in the documented exact format and joint processing of the two outputs.
+
+```sh
+python3 -IB checks/strategy solve checks/strategy/cubic.json --json |
+  python3 -IB checks/strategy verify checks/strategy/cubic.json -
+```
+
 **How to read the proof.** Figure 1 shows the two Bell pairs tested for each question. Figure 2 enlarges the remaining interval. Figure 3 shows the share of long words in each class of error terms. Figure 4 explains why four rational inequalities cover every possible value in the range being excluded. The three-cycle strategy could already be optimal.
 
 Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The commuting value is $\omega_{\rm c}$. As of 29 December 2026,
@@ -30,6 +37,7 @@ A different check also gives the exact score. Take the part that passes 01 and r
 | --- | --- |
 | All finite strategies | $\tau/16\le\omega_2<0.57488966429732551$ |
 | Alice never passes alone in the two Bell rechecks | The maximum is $\tau/16$ |
+| Either [crossed invariance or the angle condition](paper/cosines.pdf#page=2) in the four-projection model | The maximum is $\tau/16$ |
 | [Two prescribed labels at 01](paper/pairs.pdf#page=2), either stated rule for mixing the other two and arbitrary responses at 10 | The maximum is $\tau/16$ |
 | The [three prescribed labels at 01](paper/completion.pdf#page=2) with arbitrary unitary completion and unrestricted responses at 10 | The maximum is $\tau/16$ |
 | Perfect parity predictions in both directions | The maximum is $\tau/16$ |
@@ -49,6 +57,8 @@ The [spectral approximation](paper/levels.pdf#page=6) gives $p_k\le\omega_2\le p
 ## Papers and results
 
 - **[A tighter upper bound for two-copy quantum cloning](paper/retained.pdf)** recovers part of thirteen sums of squares discarded in an earlier comparison. Keeping the coefficient signs until the last step gives a strict bound for every finite strategy and for the commuting model. [LaTeX](paper/retained.tex) · [Source archive](paper/arxiv/retained.tar.gz) · [Reproduction](certificate/short/README.md) · [Interval](checks/interval-short.json) · [Lean scope](lean/README.md#combining-signed-words-of-length-at-most-four)
+
+- **[Address measurements in two-copy quantum cloning](paper/cosines.pdf)** gives two cases with maximum $\tau/16$ in Peng's four-projection formulation. The [first](paper/cosines.pdf#page=2) requires the matching address to preserve each label space on Alice at one mixed test and Bob at the other. The [second](paper/cosines.pdf#page=3) allows noncommuting projections on all four measurements. After removing the common directions, the squared norm of the address projection on each remaining label space is at most $1/4$. [Equation (39)](paper/cosines.pdf#page=15) isolates five terms that can lose their sign in the unrestricted game. [LaTeX](paper/cosines.tex) · [Source with coefficient data](paper/arxiv/cosines.tar.gz) · [Exact checks](checks/cosines/README.md) · [Lean scope](lean/README.md#address-measurements-and-the-quarter-bound)
 
 - **[One-sided Bell rechecks in two-copy quantum cloning](paper/oneway.pdf)** proves the cubic maximum under a one-way implication between the two recheck outcomes. The estimate for small errors is independent of dimension. [LaTeX](paper/oneway.tex) · [Source archive](paper/arxiv/oneway.tar.gz) · [Exact checks](checks/oneway.py) · [Matrix examples](checks/oneway_numeric.py) · [Lean scope](lean/README.md#one-sided-bell-rechecks)
 
@@ -294,6 +304,12 @@ python3 -IB checks/permutations.py
 python3 -IB checks/failures.py
 python3 -IB checks/oneway.py
 python3 -IB checks/oneway_numeric.py
+python3 -IB checks/cosines/crossed.py
+python3 -IB checks/cosines/check.py
+node checks/cosines/replay.mjs
+python3 -IB checks/cosines/negative.py
+python3 -IB checks/cosines/crossed_test.py
+python3 -IB checks/cosines/physical.py
 for rule in separate joint
 do
     python3 -IB checks/pairs/check.py "$rule"
