@@ -1,0 +1,133 @@
+\section{Constructive recognition and independent checks}\label{sec:checks}
+
+The classification gives more than a way to count orbits. It
+allows one to recover a basis change for a new input, with
+no fit of continuous parameters. Here is a procedure that
+uses only arithmetic in the input field for Gaussian-rational
+amplitudes. The matrices need not be unitary. The calculation
+of the error span is in the original coordinates.
+
+\subsection{Recovering physical bases}
+Compute all pair ranks. For a rank-three pair with product
+annihilator, factor its two-by-two coefficient matrix.
+Each factor is the row of a one-site change of basis that
+reads the excited bit. For a tangent pair of rank two,
+the annihilator space itself is a tangent line, as one sees
+on $\spn(\ket{00},W_2)$. Its unique product point is a
+double root of a binary quadratic, found by a linear equation
+in an affine chart or at infinity. Thus it also supplies
+two rows. Choose any independent second row at each leaf,
+placing the excited row last. One can recognize the W orbit
+in this way for any $n\ge3$. All pairs must be tangent with
+consistent rows, and the resulting state must have just
+the vacuum and singles with every single present. One shear
+and independent diagonal changes suffice.
+
+For the small five-qubit spans the table identifies the type.
+In $S$, the two sites incident with just one rank-two pair
+form the distinguished pair. In $D$ it is the only rank-two
+pair. The mixed pair annihilators provide all five excited
+rows. The remaining coordinate changes are triangular, since
+each prescribed excited row is now fixed as a line. For $S$,
+remove the two single excitations on the distinguished pair
+by shears using its double coefficient. A shear on the triple
+removes the vacuum. Scale the four surviving terms to one.
+For $D$, scale the excited row on each triple site by the
+double coefficient of the opposite edge. Each double then
+equals their common product, which can be divided out of the
+entire vector. The three single excitations on the triple
+are removed by the same linear system as in
+Section~\ref{sec:small}. The two single excitations on the
+distinguished pair allow the vacuum to be removed. This avoids
+a square root in the normalization.
+
+For a hub type the hub is identified by the different
+annihilator lines incident with it. Use the flag rows on the
+leaves. A hub basis taking two independent vectors to coordinate
+axes, followed by diagonal scaling, sends a third distinct
+line, if present, to $\CC(1,1)^\T$. The leaf scales remove
+the four individual factors and two leaf shears cancel the
+hub ground row. For four distinct lines we record the least
+pair of real and imaginary parts in lexicographic order among
+the possible fourth coordinates. This convention chooses the
+same representative when the sites are permuted.
+
+\subsection{Example and reproduction}
+The source archive contains the following programs in
+\texttt{anc}. Use Python 3.10 or later. No external packages
+or downloaded data are needed. From \texttt{anc} run
+\begin{verbatim}
+python3 -IB checks/classify.py --example F1111 |
+  python3 -IB checks/classify.py - --json |
+  python3 -IB audit/verify.py -
+\end{verbatim}
+The example uses the four lines $0,\infty,1,2+\ii$ and the
+canonical parameter is $-1-\ii$. The first program supplies
+a state, the second computes the exact permutation and
+one-site matrices, and the third checks every output amplitude.
+To compare with a separate source, pass the original state
+file as an extra argument to the verifier.
+
+The classifier uses Pauli masks for the five-qubit rank.
+The independent checker forms the local matrix units on all
+ten pairs and clears denominators before direct integer tensor
+expansion. It also verifies the ranks of all cuts into two
+and three sites and computes the rank-three annihilators by
+cofactors. For a pair of positive classifications, equality of
+the canonical forms decides equivalence. Outside the list,
+it recognizes identical inputs, detects differing ranks
+and can leave a comparison open.
+
+One example shows why both parts of~\eqref{eq:singleB} are
+needed. With the first pair distinguished, put
+\[
+         h=\ket{00000}+\ket{11110}+\ket{11101}.
+\]
+The first two tests of~\eqref{eq:slices} and row
+orthogonality allow $z=h$, but $\br h{X_5 h}=2$.
+Omitting the nine single letters on the triple gives
+nullity four instead of three. The supplement compares the
+full slice equations with the Pauli tests as bilinear forms
+on all $32^2$ pairs of coordinates, and checks this example
+by integer elimination.
+
+\clearpage\noindent The following commands exercise the independent arithmetic.
+\begin{verbatim}
+python3 -IB checks/controls.py --permutations
+python3 -IB audit/identities.py
+python3 -IB audit/slices.py
+\end{verbatim}
+The first checks all $120$ permutations of one representative
+in each row of the table, and also a dense complex change
+of coordinates for each. It includes invalid inputs and
+deliberate changes to witnesses. The second checks the
+trilinear identity before cancellation on all $32^3$
+triples of basis vectors, using the weights $4,2,1$ for
+the two contractions after multiplying by four.
+It enumerates the Pauli multipliers in~\eqref{eq:spin7}
+and~\eqref{eq:spin5}. Finite checks of the inclusion matrices
+through nine sites and the middle inverse through eleven sites
+are tests of the formulas. The argument in
+Section~\ref{sec:min} covers all orders. The last command checks the slice equations.
+
+The accompanying Lean~4 file proves selected algebraic steps,
+including the deletion calculation for complex squares,
+the four-line equations, the rank-two determinant identity
+and the field bound. The orbit arguments, operator reductions
+and general dimension theorems have mathematical proofs in
+this paper. We do not claim a complete formalization.
+
+\subsection{What remains open}
+A missing vector for~\eqref{eq:kernel} can no longer have a
+two- or three-site factor. This leaves a possible one-versus-six
+cut and genuinely entangled vectors. More importantly,
+$H$ may be invertible. The existence problem requires either a
+$128$ by $3$ isometry passing all $210$ scalar tests or an
+obstruction valid even when there are no missing directions.
+
+\smallskip\noindent\textit{Acknowledgments.}
+The local error spaces were studied by Wu and the degeneration
+to W by Christandl, Gesmundo and Zuiddam. QIQCOP records the
+seven-qubit question. The author used OpenAI Codex for
+derivations, independent checks, programming, Lean proofs,
+review and manuscript preparation.

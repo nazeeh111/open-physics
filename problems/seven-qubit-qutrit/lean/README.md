@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 600 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 616 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,15 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Small spans of local errors
+
+[LocalSpans](Q733/LocalSpans.lean) adds 16 theorems for the [local error span paper](../reach/reach.pdf).
+
+* The algebra of the minimum includes recovery of a pair entry, the inverse jump, and the implication from all one-point deletions with complex bilinear squares. The latter does not take positivity of those squares for granted.
+* The four-line equations and independence of the four excitation maps appear with their nonzero and distinctness assumptions. The two-pair equations are separate.
+* The seven-site application includes the determinant of the pairing built from two linear forms, the zero scalar conclusion on three columns, the strict field gap and the last dimension inequality.
+* Six applications in [Acceptance.lean](Acceptance.lean) check the public types. The general rank and orbit theorems, the derivation of the tensor and operator identities and the interpretations of the scalar hypotheses are proved separately in the paper. See [independent checks](../reach/README.md#reproduction).
 
 ## Completing a codeword
 

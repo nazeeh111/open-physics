@@ -96,6 +96,12 @@ The spin identity follows from the commutation transform in [the earlier paper](
 
 The [pair spectrum paper](spectrum/README.md) uses the code and its spin reversal with weights zero and two. It bounds the eigenvalues and the kernel, rules out arbitrary three-versus-four products in that kernel and treats checks on individual missing vectors. Its single-vector conditions are distinct from the [checks on an encoded state](nullity/README.md). The finite certificates average several copies without assuming symmetry of the code.
 
+## Minimal local error spans and five-qubit states
+
+[Wu](https://arxiv.org/abs/2111.07636v7) records the increments of the local error spans in the entanglement polynomial. [Christandl, Gesmundo and Zuiddam, Theorem 1.9](https://arxiv.org/pdf/2212.01668v2#page=6) prove degeneration to the W tensor in the absence of a rank-one flattening. The lower bound on the dimensions follows from that degeneration and the W ranks. The [small spans paper](reach/README.md) gives a direct proof, characterizes equality at a single order and classifies the genuine five-qubit states at the first three possible dimensions for errors on at most two sites.
+
+The application to the qutrit problem uses the earlier [single-error and reduced-state estimates](paper/qutrit.pdf) and the [three-versus-four obstruction](spectrum/spectrum.pdf). It extends the restriction on missing directions to two-versus-five cuts, with a separate treatment when the selected pair is entangled.
+
 ## A word in the span of the Steane family
 
 [Steane](https://arxiv.org/abs/quant-ph/9601029) gave the seven-qubit code. [Teixeira, equation (6)](https://arxiv.org/pdf/2610.00865#page=3) gives the invariant states defining a circle of codes, including the Fake Steane example credited there to Kubischta. [Du and collaborators](https://arxiv.org/abs/2410.07983) study families of codes via the Knill–Laflamme coefficients. The earlier [necessary conditions](paper/qutrit.pdf) include disjointness from locally rotated stabilizer planes.

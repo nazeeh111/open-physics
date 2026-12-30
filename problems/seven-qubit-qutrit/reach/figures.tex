@@ -1,0 +1,151 @@
+% The seven figures use only the coordinates and counts in the text.
+\definecolor{ink}{HTML}{182F4C}
+\definecolor{teal}{HTML}{006D62}
+\definecolor{warm}{HTML}{9F401A}
+\definecolor{berry}{HTML}{704788}
+\definecolor{ocean}{HTML}{23629E}
+\definecolor{fog}{HTML}{EAF0F5}
+\definecolor{mint}{HTML}{D7EDE8}
+\definecolor{sand}{HTML}{F8E6D5}
+\definecolor{guide}{HTML}{879FB5}
+\tikzset{
+txt/.style={text=ink,font=\sffamily\footnotesize,inner sep=2pt,align=center},
+hd/.style={text=ink,font=\sffamily\bfseries\small,align=center,inner sep=2pt},
+dot/.style={circle,inner sep=0pt,minimum size=.55cm,text=white,
+font=\sffamily\bfseries\footnotesize,fill=ink},
+line/.style={ink,line width=.83pt},
+guide line/.style={guide,line width=.5pt},
+flow/.style={ink,line width=.8pt,-{Stealth[length=2mm]}},
+tag/.style={txt,rounded corners=3pt,fill=fog,minimum height=.7cm,minimum width=2.3cm},
+}
+\newcommand{\layerpicture}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[hd,anchor=east] at (-.24,.68) {Errors};
+\node[hd] at (4.78,.68) {Dimensions reached};
+\node[hd,anchor=west] at (9.83,.68) {Total};
+\foreach \t/\past/\now in {0/0/1,1/1/11,2/11/26,3/26/32}{
+  \node[txt,anchor=east] at (-.24,-.53*\t) {$t=\t$};
+  \node[hd,anchor=west] at (9.83,-.53*\t) {\now};
+  \foreach \j in {1,...,32}{
+    \def\shadecell{fog}
+    \ifnum\j>\now\else\def\shadecell{teal}\fi
+    \ifnum\j>\past\else\def\shadecell{guide}\fi
+    \fill[\shadecell,rounded corners=.45pt] (.30*\j-.30,-.53*\t-.176) rectangle ++(.259,.352);
+  }
+}
+\foreach \x/\col/\s in {.0/guide/Earlier,3.6/teal/New at this step,8/fog/Missing}{
+  \fill[\col] (\x,-2.49) rectangle ++(.28,.28);
+  \node[txt,anchor=west] at (\x+.36,-2.35) {\s};
+}
+\end{tikzpicture}}
+\newcommand{\hubpicture}{%
+\begin{tikzpicture}
+\foreach \x/\kind/\C/\D/\L/\M/\N in
+{0/22/A/B/B/teal/warm,4.4/211/A/B/C/teal/berry,8.8/1111/B/C/D/warm/ocean}{
+  \begin{scope}[xshift=\x cm]
+  \node[hd] at (0,1.4) {$F_{\kind}$};
+  \foreach \u/\v in {-1.32/.73,1.32/.73,-1.32/-.73,1.32/-.73}{
+    \draw[guide line] (0,0) -- (\u,\v);
+  }
+  \node[dot,minimum size=.8cm] at (0,0) {hub};
+  \node[dot,fill=teal] at (-1.32,.73) {A};
+  \node[dot,fill=\M] at (1.32,.73) {\C};
+  \ifnum\kind=1111
+    \node[dot,fill=berry] at (-1.32,-.73) {\D};
+  \else
+    \node[dot,fill=warm] at (-1.32,-.73) {\D};
+  \fi
+  \node[dot,fill=\N] at (1.32,-.73) {\L};
+  \end{scope}
+}
+\end{tikzpicture}}
+\newcommand{\regimepicture}{%
+\begin{tikzpicture}
+\foreach \x/\n/\m/\txtop/\msg/\col in
+ {0/3/5/{n\ge 2t+2}/{Restrict the image}/teal,
+  4.65/5/3/{n\le 2t}/{Use the kernel}/warm,
+  9.30/4/4/{n=2t+1}/{Invert the map}/ocean}{
+ \begin{scope}[xshift=\x cm]
+ \node[hd] at (0,1.52) {$\txtop$};
+ \foreach \a in {1,...,\n}{
+   \foreach \b in {1,...,\m}{
+     \fill[\col,opacity=.17] (.4*\a-.2*\n-.37,.41*\b-.205*\m-.37) rectangle ++(.33,.33);
+     \ifnum\a=\b
+       \fill[\col] (.4*\a-.2*\n-.37,.41*\b-.205*\m-.37) rectangle ++(.33,.33);
+     \fi
+   }
+ }
+ \node[txt] at (0,-1.44) {\msg};
+ \end{scope}
+}
+\end{tikzpicture}}
+\newcommand{\splitpicture}{%
+\begin{tikzpicture}
+\node[hd] at (0,1.1) {Pair};
+\node[hd] at (2.3,1.1) {Rows of $h$};
+\node[hd] at (10.3,1.1) {Rows of $z$};
+\foreach \j in {1,...,4}{
+ \node[txt] at (0,1.04-.59*\j) {$e_{\j}$};
+ \node[txt,rounded corners=1.6pt,fill=mint,minimum width=2.9cm,minimum height=.5cm]
+ at (2.3,1.04-.59*\j) {$u_{\j}$};
+ \node[txt,rounded corners=1.6pt,fill=fog,minimum width=2.9cm,minimum height=.5cm]
+ at (10.3,1.04-.59*\j) {$z_{\j}$};
+}
+\draw[flow] (4.02,.45) -- (8.61,-.14);
+\draw[flow] (4.02,-.14) -- (8.61,.45);
+\node[txt] at (6.3,.71) {Mixed tests};
+\node[txt] at (6.3,-.62) {$S(u_1,z_2)=S(u_2,z_1)$};
+\node[txt,text=teal] at (6.3,-1.37) {For $\cT$, also test both parts of~\eqref{eq:singleB}};
+\end{tikzpicture}}
+\newcommand{\pairpicture}{%
+\begin{tikzpicture}
+\foreach \x/\type in {0/Secant,6.9/Tangent}{
+  \begin{scope}[xshift=\x cm]
+  \node[hd] at (0,2.04) {\type};
+  \draw[teal,line width=1.05pt] plot[domain=-1.83:1.83,samples=51] (\x,{.46*\x*\x});
+  \end{scope}
+}
+\draw[line] (-2.17,.80)--(2.17,.80);
+\foreach \i in {-1,1}{\fill[warm] (1.319*\i,.80) circle (.088);}
+\draw[line] (4.73,0)--(9.07,0);
+\draw[warm,fill=white,line width=1.1pt] (6.9,0) circle (.115);
+\fill[warm] (6.9,0) circle (.053);
+\node[txt] at (0,-.55) {$\lambda\ket{00}+\mu\ket{11}$};
+\node[txt] at (6.9,-.55) {$\lambda\ket{00}+\mu W_2$};
+\node[txt,text=warm] at (0,-1.04) {Two roots \quad $\lambda\mu=0$};
+\node[txt,text=warm] at (6.9,-1.04) {Double root \quad $-\mu^2=0$};
+\end{tikzpicture}}
+\newcommand{\mapspicture}{%
+\begin{tikzpicture}
+\foreach \n/\x in {i/0,j/1.46,k/2.92,l/4.38}{
+ \node[hd] at (\x,1.47) {$\n$};
+}
+\foreach \j/\a/\b in {0/h/z,1/z/h}{
+  \node[dot,fill=teal] at (0,.70-.97*\j) {$\a$};
+  \node[dot,fill=teal] at (1.46,.70-.97*\j) {$\b$};
+  \foreach \x in {2.92,4.38}{\node[dot,fill=warm] at (\x,.70-.97*\j) {$E$};}
+}
+\draw[flow] (4.98,.70)--(6.2,.70);
+\draw[flow] (4.98,-.27)--(6.2,-.27);
+\node[tag] at (7.79,.70) {$[\chi_i,\eta_j]$};
+\node[tag] at (7.79,-.27) {$[\chi_j,\eta_i]$};
+\draw[guide line] (9.14,.70)--(9.45,.70)--(9.45,-.27)--(9.14,-.27);
+\node[txt,anchor=west] at (9.63,.22) {Sum zero};
+\end{tikzpicture}}
+\newcommand{\fieldpicture}{%
+\begin{tikzpicture}
+\node[hd] at (5.2,1.4) {Squared pair correlations};
+\node[txt,anchor=east] at (0,.76) {Available};
+\node[txt,anchor=east] at (0,-.03) {Required};
+\fill[fog] (.14,.53) rectangle (8.606,.99);
+\draw[teal,line width=1pt] (.14,.53) rectangle (8.606,.99);
+\node[txt] at (4.38,.76) {Less than $1411/2000$};
+\fill[mint] (.14,-.26) rectangle (4.14,.20);
+\fill[sand] (4.15,-.26) rectangle (8.94,.20);
+\node[txt] at (2.14,-.03) {Pair and crossings $\ge1/3$};
+\node[txt] at (6.54,-.03) {Other five sites $\ge2/5$};
+\draw[guide line,dashed] (8.606,.47)--(8.606,-.78);
+\draw[guide line] (8.94,.20)--(8.94,-.78);
+\draw[warm,line width=1pt] (8.606,-.72)--(8.94,-.72);
+\node[txt,text=warm,anchor=east] at (8.42,-.73) {Gap $167/6000$};
+\end{tikzpicture}}

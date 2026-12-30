@@ -4,6 +4,21 @@ The manuscript and the exact proof data travel together in [qutrit.tar.gz](paper
 
 The [companion verification record](leakage/README.md#reproduction) covers a second paper and its six certificates. Its independent calculation checks all 2,880 lower coefficients and 166 upper coefficients. The original paper and the archive listed below are unchanged.
 
+## Small spans of local errors
+
+The [paper](reach/reach.pdf) characterizes equality in the minimum error-span bound for genuine states and classifies the three smallest possible dimensions on five qubits at order two. Its application excludes a two-versus-five product in the kernel of the seven-qubit pair operator. The question of existence remains open.
+
+* The [18-member archive](reach/arxiv/reach.tar.gz) reproduced the PDF byte for byte. All 20 pages were inspected, including seven vector figures, one table and nine references. The PDF embeds 27 fonts.
+* The [classification controls](reach/checks/controls.py) and [independent tensor expansion](reach/audit/verify.py) checked all 120 permutations of each of six representatives. They also exercised dense complex inputs, W states on 3 through 10 qubits and the projective coordinate. All 22 deliberate failures were rejected. With the original files supplied separately the command line verified equivalent and inequivalent comparisons and detected two mismatched sources.
+* The [bilinear calculation](reach/audit/slices.py) compared the slice equations with all 106 Pauli tests on 1,024 coordinates. Both systems and their union have rank 106. Dropping the nine triple singletons gives rank 97 and changes the example on page 19 from nullity three to four. All 60 choices of representative and split have the predicted full nullity.
+* The [identity checks](reach/audit/identities.py) cover 32,768 basis triples, all 1,024 five-site and 16,384 seven-site Pauli multipliers and the strict gap $167/6000$. The finite inclusion checks illustrate the general argument in the paper.
+* The [16 additional Lean theorems](lean/README.md#small-spans-of-local-errors) have six typed applications in the acceptance file. All 616 declarations across 96 modules were checked with only the three standard axioms. A changed fourth-point coefficient failed the type check. Lean covers selected algebraic steps.
+
+| Item | SHA-256 |
+| --- | --- |
+| [Paper](reach/reach.pdf) | `e3cf27902e8195d4ce34c58212bd12b60d7361332de60c1773762414583895d9` |
+| [Source and checks](reach/arxiv/reach.tar.gz) | `1bc63def3e6d3bf054ecb195dd4f81f7ced8b00d230b080789b8da71501f9ec4` |
+
 ## Completing a codeword
 
 The [17-page paper](fano/fano.pdf) classifies all possible second logical lines for a first word in the complex span of Teixeira's circle of codes. The exclusion for a third dimension extends to arbitrary invertible local filters. It leaves the existence question open outside the excluded families.
