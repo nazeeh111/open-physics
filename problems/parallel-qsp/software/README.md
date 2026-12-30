@@ -4,6 +4,7 @@ Run the commands here from `problems/parallel-qsp/software/`. The programs use t
 
 ## Choose a method
 
+- For two full bins with three groups of roots, try the [short optimality test](../packets/). The verifier uses the original positions within each group. Require `--exact` to certify the proposed assignment. For more bins, the same guide describes the constructive bound for groups near the two ends.
 - For arbitrary roots or several threads, use the general solver below.
 - For an even response with a sharp maximum at zero and simple quartets off the axes, try the [reflected-pair optimizer](../reflection/). Its reader can certify an exact minimizing split even when the excess in squared cost is smaller than machine precision.
 - For repeated quadratics given by large multiplicities, use the [count search](../countcuts/).

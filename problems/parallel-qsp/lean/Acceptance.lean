@@ -220,3 +220,49 @@ example : ⌈73780 * (3758112881/(3758096384:ℝ))^2⌉₊ = 73781 :=
 #print axioms PQSP.Wave.band
 #print axioms PQSP.Wave.contrast
 #print axioms PQSP.Wave.mixture
+
+#check PQSP.Packets.feasible
+#print axioms PQSP.Packets.feasible
+#check PQSP.Packets.ordered
+#print axioms PQSP.Packets.ordered
+#check PQSP.Packets.spread
+#print axioms PQSP.Packets.spread
+#check PQSP.Packets.gain
+#print axioms PQSP.Packets.gain
+#check PQSP.Packets.separate
+#print axioms PQSP.Packets.separate
+#check PQSP.Packets.secant
+#print axioms PQSP.Packets.secant
+#check PQSP.Packets.deficit
+#print axioms PQSP.Packets.deficit
+#check PQSP.Packets.choose
+#print axioms PQSP.Packets.choose
+#check PQSP.Packets.singletons
+#print axioms PQSP.Packets.singletons
+
+#check PQSP.Lines.nearest
+#print axioms PQSP.Lines.nearest
+#check PQSP.Lines.directed
+#print axioms PQSP.Lines.directed
+#check PQSP.Lines.slab
+#print axioms PQSP.Lines.slab
+#check PQSP.Lines.first_jump
+#print axioms PQSP.Lines.first_jump
+#check PQSP.Lines.diagonal
+#print axioms PQSP.Lines.diagonal
+#check PQSP.Lines.second_jump
+#print axioms PQSP.Lines.second_jump
+#check PQSP.Lines.halves
+#print axioms PQSP.Lines.halves
+#check PQSP.Lines.base
+#print axioms PQSP.Lines.base
+#check PQSP.Lines.ray
+#print axioms PQSP.Lines.ray
+#check PQSP.Lines.balance
+#print axioms PQSP.Lines.balance
+#check PQSP.Lines.parabola
+#print axioms PQSP.Lines.parabola
+#check PQSP.Lines.intersection
+#print axioms PQSP.Lines.intersection
+#check PQSP.Lines.large_norm
+#print axioms PQSP.Lines.large_norm

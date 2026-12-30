@@ -1,15 +1,18 @@
 # Direct factorization costs in parallel quantum signal processing
 
-**One exact product always has polynomial cost for a fixed number of threads.** The open question is how fast that cost grows. For two threads, some inputs force about $3.68343\sqrt D$ even with the best split. The strongest general upper bound proved here is $D(\log(10D))^C$. We have not proved a constant times $\sqrt D$ for arbitrary roots.
+**A single exact product always has polynomial cost for a fixed number of threads.** For two threads, the best known bounds on the worst minimum are $(3.68343057\ldots+o(1))\sqrt D$ and $C D^{1-a}$ for an absolute $a>0$. The exponent for arbitrary roots remains open. The lower asymptotic is sharp when at most five of the $D$ roots of the amplitude lie outside $|\Re z|\le 1/\sqrt2$.
 
 ## Where to start
 
 - **See the problem in one graph.** On [page 2 of the Chebyshev paper](paper/powers.pdf#page=2), five samples suggest a cost near 5.04. The actual peak between them is 16.26. The [four-root example](powers/) shows how the optimum switches at power 17.
-- **Check the general result.** The [first paper](paper/direct.pdf) gives the constructive polynomial bound. The [quantitative paper](paper/quantitative.pdf) gives the strongest unrestricted two-thread upper bound in this series. The [interval count paper](paper/spread.pdf) improves the exponent when a small set of points covers the important regions.
+- **Check the general result.** The [first paper](paper/direct.pdf) proves a constructive polynomial bound. The [unrestricted power saving](tradeoffs/saving/saving.pdf) improves the [earlier near-linear estimate](paper/quantitative.pdf). The [interval count paper](paper/spread.pdf) gives an explicit power under its marker hypothesis.
+- **Check a split with many locations.** The [new paper](paper/packets.pdf) gives the sharp constant with up to five exceptions, an asymptotic formula for three growing populations and a four-pair test for optimality. The [worked example](packets/) checks 42 locations with three pairs of evaluation points.
 - **Compare measurement budgets.** The [Gaussian filter](reflection/) favors a direct product over signed Chebyshev products. At the original two-thread cap the [Chebyshev comparison](mismatch/) favors the direct product at order three and power one. Even powers and order one tie. The signed product dictionary wins on the remaining Chebyshev powers. Both comparisons use sufficient ideal trial bounds. A broader measurement model can change the winner.
 - **Compare the same two strategies on different targets.** The [Gaussian filter](combs/) is cheap as a single product. A mixture using a serial term is cheaper still. For the [cosine filter](tones/), two identical factors beat every such mixture at a specified trace tolerance. The comparison includes products of arbitrary degree, cancellation and both serial parities.
 
 ## Papers and source packages
+
+[Sharp costs and short optimality certificates](paper/packets.pdf) · [LaTeX](paper/packets.tex) · [arXiv package](paper/arxiv/packets.tar.gz) · [61 certified optima](packets/lines/certified.csv) · [Reproduce](packets/)
 
 [First paper](paper/direct.pdf) · [Source](paper/arxiv/direct.tar.gz) · [LaTeX](paper/direct.tex) · [Optimizer](software/README.md) · [Lean 4](lean/README.md) · [Prior work](PRIOR.md) · [Verification record](AUDIT.md)
 
@@ -33,7 +36,7 @@
 
 [Interval count bound](paper/spread.pdf) · [LaTeX](paper/spread.tex) · [arXiv package](paper/arxiv/spread.tar.gz) · [Finite marker counts](markers/) · [Limiting fractions](orbits/)
 
-**If you can choose the approximation, the cost can be bounded independently of degree.** The [fifth paper](paper/stability.pdf) keeps the degree fixed and the polynomial nonnegative on the whole real line. For an allowed uniform change $\delta$, write $L=1+\log(1/\delta)$. Some inputs force at least $c\sqrt L$ even after this change. The [mesh theorem](paper/mesh.pdf) and the perturbation in the fifth paper give $CL\log^C(10L)$ for two threads, and $C_k L^{k-1}\log^{C_k}(10L)$ for every fixed $k$. These are worst-case bounds over all degrees.
+**If you can choose the approximation, the cost can be bounded independently of degree.** The [fifth paper](paper/stability.pdf) keeps the degree fixed and the polynomial nonnegative on the whole real line. For an allowed uniform change $\delta$, write $L=1+\log(1/\delta)$. Some inputs force at least $c\sqrt L$ even after this change. The [mesh theorem](paper/mesh.pdf) and the perturbation in the fifth paper give $CL\log^C(10L)$ for two threads, and $C_k L^{k-1}\log^{C_k}(10L)$ for every fixed $k$. The [angular count theorem](tradeoffs/scales/scales.pdf) improves this to $[C(1+L/k)^{1-a}]^{k-1}$ with absolute constants $a>0$ and $C$. These are worst-case bounds over all degrees.
 
 **Why it matters.** The [worked example](rings/) compares two degree-16,386 filters. Their values differ by at most $2^{-83\,609}$ on the entire interval. Both estimate the same high power of a density matrix with bias below 0.000567. Their best direct splits give 75,549,672 and 73,780 trials under the same ideal confidence rule. That is a change of about a thousandfold in the guarantee. No hardware performance is inferred.
 
@@ -64,6 +67,8 @@ The [companion on approximation and measurement](tradeoffs/README.md) makes the 
 ## What is proved
 
 - **All widths.** Uniformly for $D,k\ge2$, $\log\mathcal K_{D,k}=\Theta(k\log(1+D/k))$. For $2\le k\le D$, the exchange algorithm gives $\mathcal K_{D,k}\le (400M^2)^{k-1}$. A second construction allows prescribed loads. For $k\ge D$, a classical theorem of Borwein gives the exact singleton answer. The cases $D\le1$ and $k=1$ cost one.
+- **Unrestricted power saving.** The [balanced factor theorem](tradeoffs/saving/saving.pdf) gives $(Cq^{1-a})^{k-1}$ for $D=kq$ and absolute $a>0$, $C$. At the minimal cap $q=\lceil D/k\rceil$, fill vacancies with roots tending to infinity and delete them after splitting. The proof has no useful numerical threshold for the saving.
+- **Sharp strip constants.** With at most $r$ exceptions outside $|\Re z|\le1/\sqrt2$ and fixed $r$, [Theorem 5.1](paper/packets.pdf#page=11) reduces the exact limiting coefficient of $\sqrt D$ to a weighted optimization on lists of at most $r$ points. It is $2.67997070\ldots$ for $r=1,2$ and $3.68343057\ldots$ for $r=3,4,5$. The case $r=5$ uses a computer-assisted inequality. All positions can move and the roots may all be distinct.
 - **Fixed width.** The [third paper, Theorem 1.1](paper/quantitative.pdf) gives $D^{k-1}(\log(10D))^{C_k}$ for each fixed $k\ge2$. This replaces the $D^\varepsilon$ loss of the second paper. It gives a polynomial bit search on indexed Gaussian rational roots at each fixed width. The degree of this running-time bound is too large for the search to be practical.
 - **Root locations.** For roots at distance at least $h\in(0,1]$ from the interval, the separate bound $C_k h^{1-k}$ is independent of degree. Mutual separation is unnecessary. For two threads this gives $O(\sqrt D)$ when $h\ge D^{-1/2}$. A dense subset on the angular interval can give a constant cost even when all other roots are unrestricted.
 - **Two threads.** The sharp equivalent for at most two distinct types is $\sqrt{2D/\omega}$ where $\omega e^\omega=e^{-1}$. Four types give a strictly larger asymptotic coefficient. For any fixed limit $r\ge2$ on the number of types, the sharp order is $\Theta_r(\sqrt D)$, uniformly even as complex locations coalesce. Theorem 9.1 of the third paper bounds the cost by $\sqrt D\exp(C r^2\log(2r))$ for $r\ge2$.
@@ -103,6 +108,7 @@ For a raw input the direct outcome scale is $A=\|R\|_\infty K_k^2$ after normali
 
 | Case | Verified comparison |
 | --- | --- |
+| [Near-purity window](packets/window.json), $D=2^{21}$ | For the fixed polynomial the optimal assignment gives 2,596,350 sufficient trials. The separate-cycle assignment gives a prescription above $9.54\cdot10^{18}$. If the polynomial may change at trace bias $1/50\,000$, the shifted-center product gives 1,180,484 and a degree-24,003 serial approximation gives 73,780. |
 | [Gaussian weight with oscillations](combs/), $m=64$, $p=256$ | 73,780 trials for an optimal product, 8,182,269 for dividing the oscillating roots equally and 295,120 for the best signed sum of squared Chebyshev products. Adding bounded odd serial polynomials cuts the optimum to 52. All estimates are unbiased for the same polynomial trace. |
 | [Cosine filter](tones/), frequency 4096 | Two direct filters of degree 4300 need 73,780 trials under the rule. Even with trace bias 0.001 allowed, every mixture of squared Chebyshev products and bounded real serial polynomials through degree 4300 needs at least 28,881,610 under the rule. At twice the serial cap the lower bound is 2,972,116. The direct trace bias is below 0.000002. |
 | $T_9^{202}$, two threads | Raising the larger degree from 455 to 456 reduces the [optimal direct trial bound](mismatch/) from 11,593,180 to 1,196,151. The second split requires a higher degree cap. |
@@ -134,6 +140,7 @@ Theorem 9.2 of the first paper gives a growing-width separation even for a large
 | [Quartic filters](quartic/) · [certified comparisons](quartic/certified.csv) | Thirteen symbolic solutions with exact direct factors, continuous norms, optimal signed expansions, trial and query comparisons. Nine have additional power-basis and dictionary checks. |
 | [Reflected search](reflection/certified.csv) · [Marker counts](markers/certified.csv) | Eleven Gaussian optimizers with continuous norms, approximation errors and resource prices. Matching cover and disjointness certificates on 34 inputs. |
 | [Chebyshev powers](powers/README.md) · [direct](powers/certified.csv) · [signed](powers/pricing/certified.csv) | 53 continuous-norm certificates and 27 linear programs. Separate readers also check the large-power construction and the [four-root transition](checks/powers/). |
+| [Endpoint groups](packets/) · [costs](packets/prices/certified.csv) · [optima](packets/lines/certified.csv) | Uniform bounds for tight growing groups, 1,226 checked boxes in the five-root proof and global four-pair checks through 2,048 distinct nonreal locations. |
 | [Mesh certificates](meshes/) · [636 brackets](meshes/certified.csv) | A path and a distance bound optimize the angular spacing for every budget on 34 inputs. |
 | [Gaussian weighting](combs/) · [counts](combs/certified.csv) · [resources](combs/resources.csv) | Optimal direct, signed and mixed trial prescriptions in 21 examples at two tolerances. Independent checks of the continuous maxima and exact expansions. |
 | [Cosine filters](tones/) · [bounds](tones/certified.csv) | Eleven continuous error proofs and lower bounds on all mixtures at two serial caps. A separate real cosine calculation checks the largest lower certificates. |
@@ -169,6 +176,8 @@ python3 -BO ../checks/nine/weights.py
 python3 -BO ../checks/nine/figures.py --check ../paper/mismatch.tex
 python3 -BOu odd_words.py ../mismatch/pricing
 python3 -BOu degree_batch.py ../mismatch
+python3 -BO packet_check.py ../packets
+python3 -BO packet_window.py ../packets
 python3 -BOu mesh_batch.py ../meshes
 python3 -BOu comb_batch.py ../combs
 python3 -BOu tone_batch.py ../tones
@@ -207,4 +216,4 @@ All shot counts are sufficient theoretical bounds. Approximation and implementat
 
 ## Contributions and status
 
-Nazeeh Abdul-Hadi set the research objective, comparison priorities and publication requirements. OpenAI Codex developed mathematical arguments, implementations, formal proofs, experiments and manuscript drafts with fresh-context AI reviews. The repository records these as preprint results pending external review. The eleven articles listed above have standalone TeX source packages. No arXiv submission is implied.
+Nazeeh Abdul-Hadi set the research objective, comparison priorities and publication requirements. OpenAI Codex developed mathematical arguments, implementations, formal proofs, experiments and manuscript drafts with fresh-context AI reviews. The repository records these as preprint results pending external review. The twelve articles listed above have standalone TeX source packages. No arXiv submission is implied.

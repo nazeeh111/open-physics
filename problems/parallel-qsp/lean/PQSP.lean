@@ -1,3 +1,5 @@
+import PQSP.Lines
+import PQSP.Packets
 import PQSP.Wave
 import PQSP.Mesh
 import PQSP.Mismatch
