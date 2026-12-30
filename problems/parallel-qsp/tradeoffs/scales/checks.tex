@@ -1,0 +1,105 @@
+\section{Choosing a mesh from angle bounds}\label{checks}
+
+Given enclosures for the angles, we can minimize the
+certified value of $D$ in Theorem~\ref{thm:uniform} without
+testing a grid of trial windows. This is useful even when
+only one count per window was sought.
+
+Measure angles and heights in units of $\pi$. For occurrence
+$i$ let $[l_i,u_i]\subset[0,1]$ contain its scaled angle and
+let $b_i$ be an upper bound on its scaled angular height.
+Require a guarantee for every independent choice within
+these boxes. At width $w=g/\pi$ use the rows with $b_i\le w$.
+A particular window $[t,t+w]$ can count row $i$ with certainty
+exactly when
+\[
+                     t\le l_i,\qquad u_i\le t+w
+\]
+in this list. The remaining rows can all fail simultaneously
+for that window.
+
+Fix for now a set of rows eligible by height. For a sublist
+$E$ write $U_m(E)$ for its $m$th smallest right endpoint,
+using one if $|E|<m$. Let $E_0$ be the entire eligible
+list. Its least possible width for count $m$, disregarding
+the height condition until the end, is
+\begin{equation}\label{box}
+ W_m=\max\left(U_m(E_0),
+   \max_{l\in\{l_i:i\in E_0\}}
+       \left[U_m(\{i\in E_0:l_i>l\})-l\right]\right),
+\end{equation}
+with an empty inner maximum omitted. We only need widths
+less than one. A value of one indicates no such width.
+Indeed first check the window starting at zero. As $t$
+increases, a row can be lost only on passing its left
+endpoint $l$. Immediately afterwards one must have
+$U_m(\{i\in E_0:l_i>l\})\le l+w$, unless $l\ge1-w$
+and there is no window afterwards. In this last case
+the inequality holds automatically by the convention
+at one. At a point of equality $t=l$, all rows with that
+left endpoint are still allowed. This proves both directions,
+including repeated angles and ties at the ends.
+
+For each distinct height bound $b$ take the list $b_i\le b$
+and try $\max(b,W_m)$ for $1\le m\le\min(k,n)$.
+Additional eligible rows can only help. Conversely every
+feasible width has a largest eligible height and occurs in
+one of these comparisons. Counts above $k$ cannot improve
+$D$. The lower cutoff $1/n$ on $g$ holds automatically
+since even a single count requires $g\ge\pi/(n+1)$.
+Discard candidates with $\pi w>1$ and minimize
+$n w/m$ among the rest to obtain $D/\pi$.
+
+The program \texttt{software/mesh.py} takes rational boxes
+and makes these comparisons exactly. Sweep left endpoints
+in decreasing order and retain the $\min(k,n)$ smallest
+right endpoints. Evaluate the strict sublist in \eqref{box}
+before adding an entire tied group. All the widths for one
+height threshold thus take $O(n\min(k,n))$ rational
+operations after sorting. The search over at most $n$
+thresholds takes $O(n^2\min(k,n))$ such operations.
+For the additional comparison with $1/\pi$ the program
+uses converging rational bounds from the alternating
+arctangent series in Machin's identity. This is separate
+from the rational-operation count.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrcccc@{}}
+\toprule
+List & $n$ & $k$ & $m=1$ & $m=2$ & $m=3$ & Best $D/\pi$\\
+\midrule
+Figure~\ref{fig:angles} & 30 & 3 & $3/40$ & $1/10$ & $33/200$ & $3/2$\\
+With angle uncertainty &30 &3& $3/40$ & $51/500$ & $33/200$ & $153/100$\\
+$P=T_{12}$ &12&2& $1/12$ & $1/6$ & --- & $1$\\
+$P=T_{12}^2$ &24&2& $1/12$ & $1/12$ & --- & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The three count columns give the least $g/\pi$ for each
+count. In the second row every angle of the first row can
+move independently by up to $\pi/1000$, with unchanged
+height bounds. The last two rows have the same best scale
+but different optimal splits. The first has two-factor
+cost $3+2\sqrt2$ by \cite[Section~5]{Direct}, whereas
+the second has cost one by taking one copy in each part.
+
+\paragraph{Independent finite checks.}
+The source archive includes \texttt{software/check.py}.
+It compares 512 lists on a rational lattice against direct
+testing of all window events and the pieces between them.
+It checks 34,889 ordered pairs of vertices from
+Section~\ref{sg}, including 12,204 that require a triple,
+and all 108,289 resulting orientations. It also checks
+the numerical power margins, the contraction of the
+discrepancy allowance and 208 rational brackets for
+the horizontal root positions in Section~\ref{precision}.
+A separate floating-point calculation illustrates the
+importance of summing first moments with their signs
+in \eqref{ring}. These checks test finite steps of
+the argument. They do not implement the full asymptotic
+construction or certify the optimal split on arbitrary
+input. Determining the sharp exponent in
+\eqref{uniform} or \eqref{approxbound} remains open.
+\par

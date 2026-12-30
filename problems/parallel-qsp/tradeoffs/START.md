@@ -20,6 +20,8 @@ Take $B=6^{1/5}$, $a=(B-1)/(B+1)$ and $P(x)=(1+x)^2(x-a)^{10}$. The response is 
 
 In a group containing only $a$, the amplitude grows by a factor $B$ per root when we move from $1$ to $-1$. At most two groups can receive a copy of $-1$. With four groups of degree three, those two groups can take at most four copies of $a$. That leaves at least six unprotected copies. Giving each special group two ordinary roots attains the bound, since $(1+x)(x-a)^2$ peaks in absolute value at $1$. The other two groups each take three copies of $a$.
 
+![Four slots receive three roots each at cap three. Two can take five roots each at cap five.](allocation.svg)
+
 | Available slots | Maximum amplitude degree | Degrees actually used | Minimum amplitude cost $K$ | Multiplier $A=K^2$ |
 | ---: | ---: | --- | ---: | ---: |
 | 2 | 6 | 6, 6 | 1 | 1 |
@@ -41,10 +43,10 @@ At full capacity $D=kq$, let $W(k,q)$ be the largest possible cost after choosin
 
 $$
 (2q)^{\lfloor k^2/4\rfloor/k}\le W(k,q)
-\le \big[q(\log(4q))^C\big]^{k-1}.
+\le (Cq^{1-a})^{k-1}.
 $$
 
-Here $C$ is independent of both parameters. The notation $\lfloor t\rfloor$ means rounding $t$ down to an integer, and $\log$ is the natural logarithm. In words, the two bounds put the logarithm of $W$ between two constant multiples of $k\log(2q)$. This is the meaning of $(2q)^{\Theta(k)}$. For fixed $k$ the growth is at most polynomial in $q$. For fixed $q$ it is exponential in $k$. The starting note and the [earlier work](PRIOR.md) already contain the order result. A contribution here is the bound with a uniform power of the logarithm, even when both $k$ and $q$ grow. The exact power of $q$ remains open. For example, at two slots there is a square-root lower bound and an upper bound of $q$ times a power of its logarithm.
+Here $a>0$ and $C$ are absolute constants. The notation $\lfloor t\rfloor$ means rounding $t$ down to an integer, and $\log$ is the natural logarithm. In words, the two bounds put the logarithm of $W$ between two constant multiples of $k\log(2q)$. This is the meaning of $(2q)^{\Theta(k)}$. For fixed $k$ the growth is at most polynomial in $q$. For fixed $q$ it is exponential in $k$. The starting note and the [earlier work](PRIOR.md) already contain the order result. The [power saving](saving/saving.pdf) improves an earlier $q$ times a power of its logarithm per split, even when both $k$ and $q$ grow. The exact power of $q$ remains open. At two slots the exponent is at least $1/2$ and at most $1-a$. The proof establishes existence of the improvement. Use a certificate on your input to get an actual multiplier.
 
 | If the design allows… | What happens in the worst case |
 | --- | --- |
@@ -56,6 +58,12 @@ Here $C$ is independent of both parameters. The notation $\lfloor t\rfloor$ mean
 | Scoring all observed outcomes | The worst score bound has order $2^k$ in the paper's model at full capacity. |
 
 The [formal proof](bridge/README.md) covers the balanced order with explicit, weaker upper bounds. The [verification record](AUDIT.md) distinguishes formal proofs, paper arguments, numerical searches and exact finite certificates.
+
+### Three ways to change the problem
+
+1. **Keep the same degree and allow an additive error.** With error $\delta\le1/4$, one can preserve global nonnegativity, degree and norm one. The [uniform approximation bound](scales/scales.pdf) replaces $q$ in the upper estimate by $1+(1+\log(1/\delta))/k$ up to an absolute constant. This works even if the input degree is far larger than the required precision would suggest.
+2. **Use only linear factors.** Allow the norm of the output to change and take $q=1$. The [exact solution](linear/linear.pdf) for the worst input $T_k^2$ raises its valleys by $\delta$ and lowers its peaks by $\delta$ for $0\le\delta<1/2$. At error $1/2$ a constant suffices.
+3. **Insist on the same factor in two slots.** For almost coincident pairs off the interval, a [shared polynomial](weight/weight.pdf) can force a growing normalization loss. There are examples where freely reassigning its roots gives cost exactly one. Keeping a block intact is an additional design constraint.
 
 ## Does root geometry help?
 
@@ -99,6 +107,18 @@ A separate placement puts one endpoint in each slot. A paired placement puts opp
 These are [proved bounds](readout/readout.pdf) at absolute error $0.01$ and failure probability $0.05$. Compare the first lower bound with the last upper bound. Even an adaptive stopping rule with only successful signs needs more than 4.6 million times the trials of one sign-only estimator when the endpoints must be separate. The sign-only estimator can omit the local filters. [Check a histogram](readout/README.md). Neither column predicts gate counts.
 
 In the [success-only model](bits/bits.pdf) the sign is never observed. At width and cap two, two qubit spectra give exactly the same success probability $9/4096$ for the separate assignment. Their target values differ by more than $0.18$. Repeating this one experiment cannot resolve the ambiguity. Switching to the paired assignment distinguishes those two states.
+
+## If only copies of the state are available
+
+Consider the same degree-132 window from the trial comparison. Replace the signal circuit by a joint measurement on independent copies of the state. Keep the tolerance at 0.01 and the confidence at 95%. The table counts copies only.
+
+| Measurement and score | Copies in one block | Blocks | Copies sufficient |
+| --- | ---: | ---: | ---: |
+| [Unbiased bounded score and averaging](blocks/README.md) | 260 | 112,098 | 29,145,480 |
+| [Variance bound and nonlinear aggregation](blocks/README.md) | 1,200 | 2,829 | 3,394,800 |
+| [One partition, using its longest row](copies/README.md) | 1,693,300 | 1 | 1,693,300 |
+
+The first row optimizes a specific range bound. Allowing biased scores and changing the measurement size improves what can be guaranteed. The [lower certificate](copies/lean/README.md) applies to every joint measurement on copies. No single procedure works for all 17 diagonal qubit states in the test with 1,692,800 copies or fewer. The final row therefore leaves only 500 possible integers for the minimum. A procedure with an extra oracle for the state lies outside this model. Processing a block coherently may require considerable memory and circuit depth.
 
 ## Where does the signal go at degree eight?
 

@@ -8,6 +8,20 @@ The [companion study](../README.md) treats the direct problem, its complexity an
 
 For a shorter entry point, [Two quadratic amplitudes in parallel quantum signal processing](quadratic/two.pdf) determines the unrestricted maxima at degrees six and eight. In particular $W(2,2)=6.639239662064\ldots$. It also identifies the worst inputs when a small uniform change is allowed. The [worked example and checker](quadratic/README.md) and [standalone source bundle](quadratic/arxiv/two.tar.gz) are separate from the longer paper.
 
+## What the best split can cost
+
+For $k$ slots of degree $q$, put $h_k=\lfloor k^2/4\rfloor/k$. With absolute constants $a>0$ and $C$,
+
+$$
+ (2q)^{h_k}\ \le\ W(k,q)\ \le\ (Cq^{1-a})^{k-1}.
+$$
+
+The [lower example](PROOF.md) uses just two root locations. The [upper bound](saving/saving.pdf) works for every complex root list and saves a fixed power of $q$ in each of the $k-1$ splitting steps. The proof gives no useful numerical value for $a$. Even at $k=2$ the lower power $1/2$ and the upper power $1-a$ leave a gap.
+
+[![Two allocations of the same twelve roots. At degree three the multiplier is 73.72. At degree five it falls to 4.19.](allocation.svg)](START.md#a-calculation-you-can-check-by-hand)
+
+In this [worked example](START.md#a-calculation-you-can-check-by-hand), the four slots have the same scalar target in both rows. Raising the cap lets two slots take four extra roots without moving their peaks. The multiplier is the reciprocal of the maximum joint success probability. A measurement budget also depends on which outcomes are retained.
+
 ## Two ways to try it
 
 - **Start with roots.** [Run one command](factor/README.md) on the five-location example. The certified minimum under the count restriction is about **4.31414**. A cyclic assignment at the same degree costs about **10,312.97**. [Check both values by a second calculation](factor/WINDOW.md).
@@ -19,6 +33,12 @@ Start with the [seven-page illustrated guide](guide/guide.pdf). It follows the s
 
 | Question | Result | Check it |
 | --- | --- | --- |
+| What can be guaranteed for any roots? | [A power saving](saving/saving.pdf) gives the right logarithmic order and an upper exponent strictly below one per split. | [Proof guide and tests](saving/README.md) · [Source](saving/arxiv/saving.tar.gz) |
+| What does a uniform error buy? | [The angular count bound](scales/scales.pdf) preserves degree and normalization. The base now involves the logarithm of the precision divided by the width. | [Exact mesh optimizer](scales/README.md) · [Source](scales/arxiv/scales.tar.gz) |
+| Which response is hardest with linear factors? | [The square of a Chebyshev polynomial](linear/linear.pdf) is the unique worst target below error $1/2$. An affine change in its values is optimal. | [Build rounded factors](linear/README.md) · [Source](linear/arxiv/linear.tar.gz) |
+| Can we safely prescribe an identical part in two slots? | [The cost of that constraint](weight/weight.pdf) can grow with the number of nearby pairs. Releasing it can bring the optimum down to one on the same input. | [Exact checks](weight/README.md) · [Source](weight/arxiv/weight.tar.gz) |
+| How large should a joint measurement be? | [Block size 260](blocks/blocks.pdf) uniquely minimizes a range criterion for a degree-132 filter. A variance guarantee uses 1,200 copies per block. | [Block calculations](blocks/README.md) · [Source](blocks/arxiv/blocks.tar.gz) |
+| How many copies must any joint measurement use? | At error 0.01 and 95% confidence the minimum for that filter lies in [500 consecutive integers](copies/copies.pdf). | [Estimator and checks](copies/README.md) · [Lean](copies/lean/README.md) · [Source](copies/arxiv/copies.tar.gz) |
 | Can counts alone determine the best assignment? | [Two locations](near/near.pdf) admit a common optimal split at every feasible cap. Two singleton sites beside a repeated root can change the decision. | [Try 72 roots](near/README.md) · [Source](near/arxiv/near.tar.gz) |
 | Is it safe to keep every count near its mean? | [Balancing repeated roots](radius/radius.pdf) can rule out every low-cost split. | [Compute a radius](radius/README.md) · [Source](radius/arxiv/radius.tar.gz) |
 | How can I optimize when multiplicities are huge? | [Certified root allocation](prices/prices.pdf) uses linear programming and lattice reduction. | [Run the verifier](prices/README.md) · [Source](prices/arxiv/prices.tar.gz) |
@@ -60,7 +80,7 @@ $$
  (2q)^{2k/9}\le (2q)^{h_k}\le W(k,q)\le(400q^2)^{k-1}.
 $$
 
-The [bound using peak locations](paper/inflation.tex) improves this to
+The [earlier bound using peak locations](paper/inflation.tex) improves this to
 
 $$
  W(k,q)\le\min\left\{\left(\frac{\mathrm e kq}{k-1}\right)^{2(k-1)},\ (C\log(2q))^{k-1}q^{e_k}\right\},
@@ -78,13 +98,13 @@ The [fourth companion paper](https://github.com/nazeeh111/open-physics/blob/f4c7
 
 The [fifth companion paper](https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/paper/stability.pdf) bounds the change in the two-thread cost under perturbations. Its approximation results include a two-thread upper bound of $C_\xi(1+\log(1/\delta))^{1+\xi}$ for every fixed $\xi>0$ at unchanged degree and error $\delta$. Our comparison keeps the width, degree cap and two error criteria as separate parameters.
 
-**For unrestricted roots and all widths**, a [finite version of the endpoint correction](paper/records.tex) gives
+**Earlier estimate for unrestricted roots and all widths.** A [finite version of the endpoint correction](paper/records.tex) gives
 
 $$
  W(k,q)\le \left(q(\log(4q))^C\right)^{k-1}.
 $$
 
-The constant is absolute. The proof counts roots in distance rings around each endpoint. If several rings offer too few roots, the change required across them is bounded. The error budget for rounding grows with their distance in scale. This keeps the total loss per bin to $O(\log\log(4q))$ above the $\log q$ term. This also bounds the exponential base with $k$ growing first by $q^{1+o(1)}$ as $q$ grows. It gives a single deterministic polynomial-bit algorithm from indexed root approximations. Root finding, normalized coefficient output and comparison to an individual optimum are separate questions. The software uses smaller practical searches. The unrestricted sharp power at two threads still lies between $1/2$ and $1$ in the sense of lower and upper limits.
+The constant is absolute. The proof counts roots in distance rings around each endpoint. If several rings offer too few roots, the change required across them is bounded. The error budget for rounding grows with their distance in scale. This keeps the total loss per bin to $O(\log\log(4q))$ above the $\log q$ term. This also bounds the exponential base with $k$ growing first by $q^{1+o(1)}$ as $q$ grows. It gives a single deterministic polynomial-bit algorithm from indexed root approximations. Root finding, normalized coefficient output and comparison to an individual optimum are separate questions. The software uses smaller practical searches. The [later bound](saving/saving.pdf) uses pressure estimates over many distances to turn the logarithmic loss into a strict power saving. It gives an upper limit strictly below one for the two-slot exponent.
 
 **Few locations.** With at most $r$ distinct complex sites, the [Hermite argument](paper/sparse.tex) gives the upper bound $D^{\gamma_k}\exp(Ckr^2\log(2kr))$, where $\gamma_k\le3k/8$. This improves the third companion's power $(k-1)/2$ when $k\ge4$. If both endpoints stay a fixed positive distance from every root, the upper power drops to $(k-1)/4$. The paper quantifies each endpoint separately. On the full unit circle, for analytic polynomial products without a pairing constraint, $(k-1)/4$ holds without endpoint conditions. For two bins the worst cost there has sharp order $D^{1/4}$ at every fixed $r\ge3$. Substitution of a cosine into the interval problem forces pairs of circular factors to stay together, so this exponent does not transfer back.
 

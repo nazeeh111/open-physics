@@ -1,0 +1,72 @@
+\subsection{A rank-free bound for the longest row}\label{sec:row-law}
+From here on take $n=1\,693\,300$. Write $x$ for the largest
+eigenvalue. Let $L$ be the first row length returned by weak
+Schur sampling. In the standard word representation, take an
+independent word of length $n$ with letter probabilities given
+by the eigenvalues and put a letter of mass $x$ first in the
+alphabet. Then $L$ has the law of the length of the longest
+weakly increasing subsequence. This follows from the
+Schur--Weyl and Robinson--Schensted--Knuth correspondence and
+the first-row case of Greene's theorem
+\cite[Secs.~2.5--2.6]{row-spectrum}, \cite[pp.~5--6]{row-tomography}.
+The word is a device for analysis. It is never observed.
+
+Let $X$ be the number of occurrences of the first letter in
+this coupling. Thus $X\sim\operatorname{Bin}(n,x)$ and $L\ge X$.
+The following refinement of the comparison is useful because
+a whole extra count would matter at our precision.
+
+\begin{lem}\label{lem:row-count}
+For $x>1/2$, put $\beta(x)=(1-x)/(2x-1)$. For every integer $j$,
+\[
+ \Pr\{L\ge j\}\le \Pr\{X\ge j\}+\beta(x)\Pr\{X=j\}.
+\]
+Also $\Pr\{L-X\ge r\}\le ((1-x)/x)^r$ for positive integers $r$.
+\end{lem}
+\begin{proof}
+Merge all other letters into one larger letter. This can only
+increase the length. The binary length is $X$ plus the maximum
+over all suffixes of the excess of other letters over first
+letters, by cutting between the two constant runs of a
+subsequence. Reading backwards, this excess is a walk with
+up probability $1-x$. For $x<1$, raising $x/(1-x)$ to the
+walk height gives a nonnegative martingale starting at one.
+Stop on first hitting $r$ or after $n$ steps for the last
+assertion. The case $x=1$ is immediate.
+
+For the first assertion consider $0\le j\le n$ and words with
+$X=i<j$. The walk ends at $n-2i$ and must reach $j-i$.
+If the endpoint is below that level, reflection after the
+first hit gives a path ending at $2j-n$, so at most
+$\binom nj$ such binary words occur. Otherwise $i\le n-j$ and
+$\binom ni\le\binom nj$ also suffices. The contribution
+for this $i$ is at most
+$\Pr\{X=j\}((1-x)/x)^{j-i}$. Sum the geometric series.
+\end{proof}
+
+\subsection{The score}
+Define $u=(100t-50)/29$ and
+\begin{align}
+ H(t)&=t+10^{-6}(1-u^8)_+^2(26-3734u-190u^2-92u^3),\label{eq:rowmap}\\
+ G(y)&=\begin{cases}
+  0,&y\notin (0,1),\\
+  f(y),&0<y<0.97,\\
+  H(f(y)),&0.97\le y<1 .
+ \end{cases}\nonumber
+\end{align}
+Here $z_+=\max(z,0)$. Draw two independent uniform integers
+$A,B$ in $\{0,\ldots,2^{24}-1\}$. Report
+\begin{equation}\label{eq:row-estimator}
+     G\left(\frac{L+J}{n}\right),\qquad
+     J=\frac{A+B+1}{2^{24}}-1 .
+\end{equation}
+This is a rational evaluation with a branch test.
+For the proof let $U$ be the sum of two independent continuous
+uniform variables on $[-1/2,1/2]$, independent of the word.
+Obtain $J$ by rounding each uniform to its bin midpoint.
+Thus $|U-J|\le 2^{-24}$.
+The resulting continuous distribution smooths the cutoffs
+enough to certify the risk between consecutive grid points.
+Only the integer version is used for the estimate.
+
+\input{shrink-figure}

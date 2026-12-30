@@ -1,0 +1,142 @@
+\section{What a measurement must resolve}
+
+A polynomial filter can be close to zero on most of the
+spectrum and vary rapidly near one. Consider a concrete case,
+\begin{equation}\label{eq:start}
+          f(x)=\frac{16^{64}}{15^{60}}\,x^{124}(1-x^2)^4 .
+\end{equation}
+An eigenvalue close to $0.969$ can contribute nearly $0.881$
+to the answer. At $0.983$ the contribution has fallen to
+less than $0.49$. How many copies of an unknown state let us
+estimate the sum of these contributions to within $0.01$?
+
+One source of this question is parallel quantum signal
+processing \cite{win-martyn}. Put $p=(15/16)^{15}/16$ and
+$R(x)=[x^{30}(1-x^2)/p]^4$. The response $R$ has maximum
+one on $[-1,1]$ and $f(x)=x^4R(x)$. The amplitude roots
+are sixty copies of zero and two copies of each endpoint.
+There are many ways to divide them into four polynomials of
+degree sixteen. The cost of normalizing each polynomial is
+sensitive to that choice. The number of trials is also
+sensitive to the data retained on a failed test
+\cite{win-tradeoffs,win-single,win-readout}.
+
+Here the statistician is given independent copies of $\rho$,
+may jointly measure them, and may use any estimator including
+a biased one. No signal unitary for $\rho$ is supplied.
+The design problem becomes one of finding a measurement and
+a score that work in every finite dimension. In particular,
+we need a lower bound that applies even to methods with
+no polynomial factorization.
+
+\input{profile-figure}
+
+\subsection{Three answers at different scales}
+Let $\tau$ be the peak of $f$ on $[0,1]$. For a spectrum
+$\lambda$, draw index $i$ with probability $\lambda_i$ and
+evaluate $f'(\lambda_i)$. Let $V_*$ be the supremum of the
+variance of this random variable over all finite spectra.
+This experiment defines a number and requires no knowledge
+of the eigenbasis for the actual estimator.
+
+\begin{enumerate}
+\item \emph{Varying degree and confidence.}
+For the windows in \eqref{eq:windows}, the minimum number
+of copies for error $\eta$ and failure probability $\delta$ is
+\[
+                (1+o(1))\,z_\delta^2 V_*/\eta^2
+\]
+as $\eta/\tau\to0$. Here $z_\delta$ is the two-sided normal
+quantile. The estimate is uniform in the degree, the shape
+parameters of the window, and $0<\delta\le\delta_0<1$.
+For degree $m$ we have $V_*\asymp m\tau^2$. Under a further
+condition on the exponents, a single scalar maximization
+gives $V_*$ (Theorem~\ref{thm:tworisk}).
+\item \emph{Given degree and accuracy.}
+For \eqref{eq:start} with $\eta=0.01$ and confidence $95\%$,
+the minimum lies in a set of 500 consecutive integers.
+Section~\ref{sec:row} exhibits the estimator and the two
+integer certificates. It can be read independently of the
+asymptotic arguments.
+\item \emph{Fixed response, increasing accuracy.}
+Under the hypotheses in Section~\ref{sec:second}, the
+variance drops quadratically as the target moves away from
+its hardest value. The curvature determines a negative
+correction of order $1/\eta$ to the leading expression.
+The remaining error in the copy count is bounded.
+The response in \eqref{eq:start} satisfies these hypotheses.
+\end{enumerate}
+
+\subsection{What changes with access to the state?}
+A cyclic permutation of independent inputs measures a power
+sum \cite{win-ekert,win-quek}. By adding local signal
+transformations one can estimate
+$\operatorname{Tr}(\rho^kR(\rho))$ for a polynomial $R$.
+In a direct parallel factorization $R=\prod_j|F_j|^2$,
+the product of the factor norms enters the normalization
+of the postselected signal \cite[Section~3]{win-martyn}.
+The paired and separated root placements already occur in
+\cite[Section~1.1]{win-rates}. The best placement can
+substantially improve this signal. Sampling different
+factorizations of an entropy polynomial was also considered
+in \cite{win-ieice}.
+
+For \eqref{eq:start} the direct test with paired endpoints
+admits a sufficient bound of $1\,188\,015$ four-copy trials
+at the indicated precision \cite{win-single,win-readout}.
+That test also needs a signal encoding. Retaining only
+the sign of a four-cycle needs no such encoding and
+$1\,980\,937$ trials suffice \cite{win-readout}.
+One can instead measure blocks of $1\,200$ copies by weak
+Schur sampling. A variance calculation and robust aggregation
+give a sufficient count of $3\,394\,800$ copies \cite{blocks}.
+The upper endpoint in this paper uses one much larger
+measurement. Its lower copy count comes with a different
+experimental requirement. None of these comparisons prices
+the gates or memory for the joint measurement.
+
+\subsection{Previous estimators and the role of cancellation}
+A normalized character of the measured partition estimates
+a power sum \cite[Proposition~2.34]{row-spectrum}. Its
+symmetrization is a quantum $U$-statistic. The quantum
+Hoeffding decomposition of Gu\c{t}\u{a} and Butucea
+\cite[Theorem~5.6 and Lemma~6.4]{win-gb} separates contributions
+according to the number of centered registers.
+Dasgupta, Warsi and Chatterjee \cite{win-dwc} study the
+optimality of symmetric unbiased observables, their concentration
+and moderate deviations. For fixed kernels their gradient
+formula gives variance $V(\lambda)/n+O(n^{-2})$ here, with
+$V(\lambda)$ defined in \eqref{eq:vstar}. We allow biased
+estimators and track the error as the degree and shape
+of the filter vary with accuracy.
+
+One can expand a polynomial and estimate all its moments
+\cite{win-chen,win-shi}. In our example the sum of the absolute
+monomial coefficients is $16/p^4$ whereas the peak is below
+one. This difference grows rapidly for larger powers of a
+window. A bound using the coefficient sum alone may lose
+most of the cancellation. Bakshi, Singh and Tan
+\cite[Section~7.1.2, Lemmas~7.6, 7.7 and 7.9]{BSTcycles}
+identify the centered operators by traceless perturbations
+and use tensor cycles to bound them. We retain the centering
+on repeated occurrences of the largest eigenvalue.
+The resulting square-root factor in
+\eqref{eq:weightedcycle} matters precisely when this eigenvalue
+is close to one. We combine it with a contour chosen separately
+for each derivative order.
+
+The finite calculation uses the classical binomial subproblem
+and the word representation of the Schur outcome
+\cite{row-spectrum,row-tomography}. Minimax confidence intervals
+for a binomial parameter are studied in \cite{Lutsenko}.
+Second-order minimax improvements for estimation of means are
+studied in \cite{Landsman}. Here the fixed-width loss concerns
+a nonlinear function of an entire spectrum. We need a lower
+bound against every joint measurement and an upper bound that
+remains valid when the small eigenvalues divide into
+arbitrarily many parts.
+
+We write $\EE_\rho$ for expectation in the product input state
+or the law of the indicated measurement. The degree of the
+response is $m$ and $n$ counts input copies. All logarithms
+are natural unless specified otherwise.

@@ -1,0 +1,104 @@
+\section{A finite copy budget}\label{sec:row}
+
+The response in our example arises from a factorization with four
+parallel slots and room for sixteen roots per slot. We ask how many
+copies of the state would be needed if one were free to replace
+the parallel circuit by an arbitrary measurement. Put
+\begin{equation}\label{eq:rowgoal}
+ c=\frac{16^{64}}{15^{60}},\qquad
+ f(x)=c x^{124}(1-x^2)^4,\qquad T(\rho)=\operatorname{Tr} f(\rho).
+\end{equation}
+Write $N_*$ for the fewest independent copies of an unknown
+finite-dimensional density matrix $\rho$ that suffice to estimate
+$T(\rho)$ within $1/100$ with probability at least $19/20$, uniformly
+over all dimensions and all states. The measurement may depend on
+the dimension, may act jointly on all registers and may use private
+randomness. We grant no oracle for preparing or reflecting about
+the state.
+
+\begin{thm}\label{thm:row}
+The minimax copy count satisfies
+\[
+                 1\,692\,800<N_*\le 1\,693\,300 .
+\]
+The upper endpoint needs only the longest row of the outcome of
+one weak Schur measurement and 48 independent random bits.
+The lower endpoint holds already for commuting qubits.
+\end{thm}
+
+The bracket has relative width below $0.03\%$.
+This is a computer-assisted finite bound. We give the interval
+certificate and the exact comparisons below. The upper bound
+leaves the implementation cost of the collective measurement open.
+
+\subsection{Why these states and this estimator?}
+For a state with a large eigenvalue $x$, smaller eigenvalues
+have very little effect on the target due to the power $124$.
+In a known eigenbasis an empirical frequency of that eigenvalue
+would have standard deviation $\sqrt{x(1-x)/n}$ on $n$ copies.
+The corresponding local scale for estimating $f(x)$ is
+$|f'(x)|\sqrt{x(1-x)/n}$. This is large in a narrow region
+on the descending side of the peak. At $x$ close to $0.98268$,
+the function value is near $1/2$.
+
+Two ideas exploit this observation. For a lower bound we choose
+a sequence of states across that region with targets just over
+twice the error tolerance apart. For the upper bound we
+slightly shrink the response towards the middle of its difficult
+range. The change reduces the slope there and spends some of
+the available accuracy on a small bias on either side.
+The coefficients were chosen numerically. The proof uses only
+their displayed integer values.
+
+\subsection{A weighted chain of qubits}\label{sec:row-lower}
+Fix $n=1\,692\,800$. Let $x_i$ be the larger eigenvalues of
+seventeen diagonal qubits in one fixed basis, indexed by
+$i=0,\ldots,16$. Put $p_i=1-x_i$, $t_i=f(x_i)+f(p_i)$.
+For each $i$ start with the interval $[0.97,0.99]$ on a mesh
+of step $10^{-15}$. Bisect at the middle mesh point $z$, rounding
+down. Replace the lower endpoint by $z$ if
+\[
+        f(z)+f(1-z)\ge 0.502+(i-8)(0.02+10^{-10})
+\]
+and otherwise replace the upper endpoint. Stop at neighboring
+mesh points and use the lower one. Direct rational substitution
+gives $t_{i+1}-t_i>0.0200000000999$ for every $i$. This last
+test is sufficient regardless of the search. Use positive
+weights in the following order,
+\[
+\begin{gathered}
+ 1192232,\ 7393046,\ 29627739,\ 90528578,\ 219669318,\\
+ 431211891,\ 692373701,\ 915443824,\ 1000000000,\\
+ 902673252,\ 671357543,\ 408823186,\ 201758042,\\
+ 79465395,\ 24398822,\ 5586067,\ 814371 .
+\end{gathered}
+\]
+Write $w_i$ for these weights and
+$P_i(j)=\Pr\{\operatorname{Bin}(n,p_i)=j\}$.
+
+\begin{lem}\label{lem:row-chain}
+For every estimator, the worst failure probability on these
+states is at least
+\begin{equation}\label{eq:row-chain}
+  \frac{1}{\sum_i w_i}
+   \sum_{j=0}^{n}\sum_{i=0}^{15}
+     \min\{w_iP_i(j),\,w_{i+1}P_{i+1}(j)\}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Given the count $j$ of the second letter, the input is the same
+uniform mixture of computational basis vectors under every
+hypothesis. Thus every joint quantum measurement followed by
+any processing gives a common conditional law of the answer.
+For a fixed answer at most one target succeeds. Orient each
+edge of the index path away from that target, or away from
+zero if all fail. Charge the minimum on the edge to its
+receiving vertex. Each receiving vertex fails and is charged
+at most its weight times its count probability. Integrate over
+the common law, sum over counts and use that a weighted mean
+of risks is at most their maximum.
+\end{proof}
+
+The integer lower certificate in Section~\ref{sec:row-check}
+gives \eqref{eq:row-chain} $>0.05000388$. Fewer copies cannot
+improve the worst risk since unused copies may be discarded.

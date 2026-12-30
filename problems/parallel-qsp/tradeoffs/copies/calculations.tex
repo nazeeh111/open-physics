@@ -1,0 +1,81 @@
+\section{What the numerical certificates establish}\label{sec:calculations}
+
+Three quantities in this paper play different roles. The scalar
+maximum $V_*$ controls the leading asymptotic term. A local
+calculation at its maximizer gives the correction in
+\eqref{eq:second}. The finite coverage proof uses an estimator
+and an independent chain of qubits. It does not substitute
+either asymptotic expression for a guarantee.
+
+\subsection{Two scalar maxima for a rational input}
+The reader \texttt{envelope\_read.py} accepts the exponents in
+\eqref{eq:windows} and a positive rational $c_0$. It checks the
+hypotheses of \eqref{eq:tworisk}. For the first maximum use the
+coefficients of $f$. For the second put
+\[
+     2^m f((1+r)/2)/c_0=\sum_{j=0}^m a_j r^j,\qquad
+     B(t)=\sum_{j\ge1} 2j a_{2j}t^{j-1}.
+\]
+All $a_j$ are integers. The binary variance at $x=(1+r)/2$ is
+\[
+             \frac{c_0^2}{4^{m-1}}\,t(1-t)B(t)^2,\qquad t=r^2 .
+\]
+This follows by taking the difference of derivatives at $r$ and
+$-r$. Maximizing over $0\le t\le1$ is valid because every
+binary variance is admissible and a binary spectrum attains
+$V_*$. The generator \texttt{envelope\_make.py} uses a separate
+polynomial expansion.
+
+Each proof contains two trees. A one instructs the reader to
+bisect an interval, a zero to retain it as a leaf. The reader
+consumes the bits in preorder, visiting the left child first.
+It starts with Bernstein coefficients of an integer polynomial
+$\sum_{j=0}^d b_j t^j$ on $[0,1]$. Coefficient $i$ multiplied
+by $d!$ equals
+$\sum_{j=0}^i\binom ij j!(d-j)! b_j$.
+At each split midpoint averaging gives both restricted rows,
+with an extra common denominator $2^d$. The endpoint values
+give attainable lower bounds, and each leaf maximum is at most
+the largest coefficient in its row. A complete traversal thus
+certifies the entire interval. The reader checks that each
+reported positive enclosure $[l,u]$ has $(u-l)/l\le 2^{-b}$
+for the claimed bit count $b$, including after division by
+$\tau^2$ or $m\tau^2$.
+
+\input{controls}
+
+\subsection{What the second term predicts}
+For \eqref{eq:start}, the sign test in Section~\ref{sec:sharp-examples}
+and 88 bisections in \texttt{curvature.py} give
+\[
+ \begin{aligned}
+ 0.501962977310 &< T_0 <0.501962977311,\\
+ 45.236382331421 &< V_* <45.236382331422,\\
+ 6.516711719116 &< \kappa <6.516711719117.
+ \end{aligned}
+\]
+To check the normal quantile, the program encloses $\pi$
+using the alternating series for the two arctangents in
+$\pi=16\arctan(1/5)-4\arctan(1/239)$.
+It integrates the even and odd Taylor bounds for
+$\exp(-t^2/2)$ and compares squares, obtaining
+$1.9599639845400<z_{0.05}<1.9599639845401$.
+
+\input{copies-figure}
+
+With $\eta=0.01$ the leading formula predicts about
+$1\,737\,737$ copies. The correction subtracts about
+$45\,267$. The sum of the first two terms is strictly
+between $1\,692\,470$ and $1\,692\,471$.
+This is \emph{below} the proved lower endpoint.
+The discrepancy is between $330$ and $830$ copies.
+Theorem~\ref{thm:second} permits a bounded error for the
+fixed window and confidence level. An estimate of the hidden
+constant for general windows remains open.
+
+\subsection{Limitations}
+Integer inequalities certify the upper endpoint and a Lean
+proof certifies the lower one. Neither computation verifies
+the asymptotic formulas. The score in \eqref{eq:row-estimator}
+is inexpensive given the partition. Implementing the collective
+measurement on a million registers remains a separate problem.

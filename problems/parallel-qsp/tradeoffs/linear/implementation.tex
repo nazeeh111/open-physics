@@ -1,0 +1,119 @@
+\section{Linear factors with a checkable error guarantee}
+\label{sec:implementation}
+
+We now construct factors for the worst target. An exact formula
+gives algebraic coefficients at rational errors. Simply rounding
+these coefficients need not preserve either the local norm bounds
+or the requested tolerance. We give a rounding rule that preserves
+both at any positive tolerance, and a direct check of the result.
+
+\subsection{A bounded formula}
+For $0\le\delta<1/2$ let $u=\exp(-\beta)$ with
+$\beta$ from \eqref{eq:parameters}. This is the unique solution
+in $[0,1]$ of $c(1+u^{4k})=2u^{2k}$. Write
+$t_j=\cos\theta_j$, $s_j=\sqrt{1-t_j^2}$ and put
+\begin{equation}\label{eq:stable}
+ \begin{aligned}
+ D_j&=1+u^2+2u|t_j|,&
+ A&=\frac{\prod_{j=1}^k D_j^2}{2(1+u^{4k})},\\
+ Q_j(x)&=\frac{2ux-(1+u^2)t_j+\ii(1-u^2)s_j}{D_j}.
+ \end{aligned}
+\end{equation}
+The roots found in Section~\ref{sec:scale} and their endpoint
+distances give
+\[
+  \norm{Q_j}=1,\qquad A=\mathcal K_\delta(k)^2,\qquad
+                S_0=A\prod_j |Q_j|^2 .
+\]
+These formulas avoid the diverging root coordinates as
+$\delta$ approaches $1/2$. The scalar $A$ is a gain applied
+after the local probabilities. To use the convention
+\eqref{eq:response}, multiply one factor by $\sqrt A$.
+
+\begin{prop}[Rational local probabilities]\label{prop:round}
+Let $0<\delta<1/2$ be rational, $0<\epsilon\le1$ dyadic
+and $\lambda=\min(\delta,1-2\delta)$. For any dyadic grid spacing
+$h=2^{-r}$ satisfying
+\begin{equation}\label{eq:bits}
+                   h\le\frac{\epsilon\lambda}{2^{15} k^2 16^k},
+\end{equation}
+there is a constructive choice of nonnegative gain $G$
+and complex linear factors $P_j$, with $G$ and both parts
+of all coefficients multiples of $h$, such that
+\begin{equation}\label{eq:round}
+ \norm{P_j}\le1,\quad
+ \left\|G\prod_j |P_j|^2-T_k^2\right\|\le\delta,\quad
+ G\le(1+\epsilon)\mathcal K_\delta(k)^2 .
+\end{equation}
+Thus the actual squared factor cost lies between
+$\mathcal K_\delta(k)^2$ and $G$.
+\end{prop}
+
+\begin{proof}
+Set $\delta_0=\delta-\epsilon\lambda/16$.
+Use \eqref{eq:stable} at $\delta_0$, with gain $A_0$.
+Round $u$ and each $|t_j|$ down to the grid, retaining the
+sign of $t_j$. Call the results $\tilde u,\tilde t_j$.
+For the sine use $\sqrt{1-\tilde t_j^2}$ rounded down.
+Use these values in \eqref{eq:stable} and round the gain down
+and every coefficient component toward zero to obtain
+$G$ and $P_j$. Before rounding the sine, the new factors
+still have norm one. In fact the maximum squared modulus of
+$a x+b+\ii d$ on $I$ is $(|a|+|b|)^2+d^2$ for real $a,b,d$.
+Each rounding operation thereafter can only decrease that
+quantity.
+
+For a polynomial $U$ put
+$\mathcal N(U)=\sum_l |u_l|$ when
+$U((z+z^{-1})/2)=\sum_l u_l z^l$. This norm bounds
+$\norm U$ and is submultiplicative by convolution.
+The five coefficients of $4|a x+b+\ii d|^2$ after substitution,
+in increasing powers from $-2$ to $2$, are
+\begin{equation}\label{eq:five}
+                 a^2,\quad4ab,\quad
+                  2a^2+4b^2+4d^2,\quad4ab,\quad a^2 .
+\end{equation}
+In particular for these squared moduli $\mathcal N$ equals
+the exact uniform norm.
+
+The change in $D_j$ is at most $6h$. Since
+$s_j\ge\sin(\pi/(2k))\ge1/k$, changing $t_j$ alters
+the sine by at most $2kh$ before rounding it.
+All denominators $D_j$ are at least one and each original
+coefficient component is at most one in absolute value.
+Subtracting the fractions and accounting for the last rounding,
+the changes in $a,b,d$ are bounded respectively by
+$9h,11h,(2k+10)h$. Thus $\mathcal N(P_j-Q_j)\le20kh$.
+Both linear factors have $\mathcal N$ at most two.
+Consequently each squared modulus changes by at most $80kh$
+in $\mathcal N$. Telescoping the product costs at most
+$80k^2 h$, using \eqref{eq:five} on the unchanged terms.
+
+For the gain, $A\le16^k$ on the whole parameter box
+$0\le u,|t_j|\le1$. The sum of absolute first derivatives of
+$\log A$ in these variables is at most $2k(4+2)+4k=16k$.
+It follows that $G\le16^k$ and
+$|G-A_0|\le17k16^k h$. The total change of the response in
+$\mathcal N$ is therefore at most $100k^2 16^k h$,
+less than $\epsilon\lambda/16$ by \eqref{eq:bits}.
+The response before rounding differs from $T_k^2$ by
+$-\delta_0 T_{2k}$, of $\mathcal N$ norm $\delta_0$.
+This proves the error guarantee, even in the stronger norm.
+
+Finally $1-2\delta_0\le(1-2\delta)(1+\epsilon/8)$ and
+the corresponding $\beta$ only decreased.
+Formula~\eqref{eq:answer} gives
+$A_0\le(1+\epsilon/8)\mathcal K_\delta(k)^2$.
+Since $\mathcal K_\delta(k)^2\ge1-\delta\ge\lambda$,
+the bound on $|G-A_0|$ proves the gain guarantee.
+\end{proof}
+
+The construction uses comparisons of real algebraic numbers.
+For example, adjacent positive Chebyshev roots differ by
+at least $4/k^2$ by the cosine subtraction formula. One may
+therefore isolate them by sign changes on a rational mesh
+with step at most $1/(8k^2)$ and then bisect. If a root is
+hit exactly, use that value. The scalar $u$ can be isolated
+by monotonicity of $2u^{2k}/(1+u^{4k})$. There is no
+positive slack argument at zero error. There one should
+use the exact root formula.

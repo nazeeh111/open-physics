@@ -1,0 +1,82 @@
+\subsection{Examples and verification}
+Table~\ref{tab:values} compares three fixed tolerances with the
+moving tolerance
+\[
+        \delta_k=\frac12-\frac{k^{-2k}}{1+k^{-4k}} .
+\]
+Here $u=1/k$, so the last column tends to
+$2^{-1/2}\exp(4/\pi)$.
+
+\begin{table}[!htb]
+\centering
+\caption{Worst cost $\mathcal K_\delta(k)$ rounded to five
+significant figures. The final column uses a different tolerance
+at every width.}
+\label{tab:values}
+\smallskip
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ $k$ & $\delta=0$ & $\delta=1/5$ & $\delta=0.49$ & $\delta=\delta_k$\\
+\midrule
+ 3 & $13.928$ & $11.169$ & $3.5047$ & $2.2399$\\
+ 4 & $56.610$ & $44.888$ & $11.967$ & $2.5834$\\
+ 5 & $153.55$ & $121.32$ & $30.560$ & $2.4124$\\
+ 8 & $5821.9$ & $4563.7$ & $1013.9$ & $2.5410$\\
+16 & $6.4559\cdot10^7$ & $5.0308\cdot10^7$ & $1.0142\cdot10^7$ & $2.5298$\\
+32 & $8.1340\cdot10^{15}$ & $6.3195\cdot10^{15}$ & $1.2126\cdot10^{15}$ & $2.5270$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $k=5$ and $\delta=1/5$, the independent checker gives
+\[
+ \begin{aligned}
+ 121.315952239820 &\le \mathcal K_{1/5}(5)\le121.315952239821,\\
+ 121.315952239822 &\le K(S_{\rm rat})\le121.315952239823 .
+ \end{aligned}
+\]
+The certified error of $S_{\rm rat}=G\prod_j |P_j|^2$ is at most $0.1999999999999887$.
+From the directory containing \texttt{software} and \texttt{cases},
+run
+\begin{verbatim}
+python3 -BSO software/verify.py cases/k05-fifth.json \
+    --width 5 --error 1/5
+python3 -BSO software/study.py cases
+\end{verbatim}
+The code uses only Python 3.12 and its standard library.
+The checker imports no generator code. It verifies the positive
+Chebyshev roots by disjoint sign brackets, symmetry and degree.
+It checks the scalar bracket by the monotone equation for $u$
+and encloses \eqref{eq:stable} by integer products. For rounded
+rows it verifies both endpoint norms, the gain against the
+certified optimum, and the sum of absolute Laurent coefficient
+errors after exact convolution of \eqref{eq:five}.
+Thus no grid of sampled responses stands in for the interval
+error. The suite covers all entries of Table~\ref{tab:values}
+and two constant-response cases. The README describes the
+limits of the implementation and further checks.
+
+\paragraph{\emph{From a norm budget to an error tolerance.}}
+Table~\ref{tab:budget} illustrates the inverse question of
+Corollary~\ref{cor:inverse}. At width 16 a unit budget
+requires error within $2.31\cdot10^{-57}$ of one half.
+Run this calculation with
+\begin{verbatim}
+python3 -BSO software/budget.py cases/k16-exact.json --budget 1
+\end{verbatim}
+\input{gaps}
+The program uses the cosine brackets of any nonconstant
+record at the chosen width. Substituting their lower and upper endpoints in the
+positive factors $D_j$ of \eqref{eq:stable} bounds the cost
+for every $u$. Both bounds are increasing by the same
+derivative comparison as in Corollary~\ref{cor:inverse}.
+Bisection of each gives a bracket for the crossing.
+Reporting the gap avoids subtraction of nearly equal numbers.
+
+The general rule $S_R=\delta+cR$ is a worst-case guarantee.
+It need not minimize the cost at an individual target.
+The certificate generator implements the extremal family
+$T_k^2$ and the constant regime. Extending the exact
+finite-width approximation law to higher local degree requires
+accounting for the grouping of the roots, a freedom absent
+for linear factors.

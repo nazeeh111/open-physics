@@ -1,0 +1,428 @@
+\section{Rounding on the grids}\label{sec:rounding}
+We first round the total of each terminal disk, keeping
+the total of each active interval unchanged. We postpone
+rounding individual cells within a terminal. At this
+stage we need an error bound where a base actually lies.
+A worst error over the whole class could be much larger.
+\subsection{The local cost to be compared with the gain}
+All bounds in this section hold uniformly for $|z|\le10$.
+The function $Q(z)$ below counts how much of the
+construction is visible from $z$. Near an active
+interval we count the logarithmic distance through the
+grids to the closest terminal. Further away we use
+a squared distance ratio. At a scale $R$ let $d_R$
+be the horizontal distance from $\Re z$ to the union
+of active intervals, infinity for the empty union.
+Use only scales for which
+\begin{equation}\label{eq:use}
+                   d(z)\le p^2 R,\qquad d_R\le n^{-1/16}.
+\end{equation}
+At such a scale put
+\[
+ Q_R(z)=
+ \begin{cases}
+ \max_C \log(R/l_C(z)),&d_R\le\sqrt p\,R,\\
+ (R/(R+d_R))^2,&d_R>\sqrt p\,R .
+ \end{cases}
+\]
+In the first line call an interval central if its horizontal
+distance is at most $\sqrt p\, R$, take the maximum over
+these intervals, and write $l_C$ for the minimum of
+$l_J$ over the grid positions of the indicated interval.
+Set $Q_R=0$ at unused scales. Put $Q(z)=\sum_R Q_R(z)$.
+There are at most two central intervals per scale.
+In a central interval $l_C(z)\le C\sqrt p\,R$ by
+the mesh and $|\Im z|\le p^2R$. At most a term
+$\log(1/{\pf})+O(\log B)$ per scale is needed in $Q_R$
+before accounting for the portion
+$\log^+(\rho u/l_J)$ in the nearest tree.
+The latter intervals in log scale are disjoint by
+\eqref{eq:interlace}. Hence
+\begin{equation}\label{eq:Q}
+  Q(z)\le C T,\qquad
+  Q(b)\gtrsim T/H\quad\text{for a relevant zero }b .
+\end{equation}
+For the second assertion a good witness's intervals
+are central and used at all its good scales since
+$|x-b|\le2d(b)\le2n^{-1+100a}$.
+
+At each terminal $i$ let $M_i$ denote its total load
+at the minimum. We shall change this to an integer of
+its prescribed parity by adding $e_i$, using the
+probability $\mu_i$. Thus the change at a site is
+$e_i\lambda_{ij}$. Define
+\[
+                         F(z)=\sum_i e_i L\mu_i(z).
+\]
+Only terminals of active intervals participate.
+
+\begin{lem}\label{lem:round}
+For arbitrarily small fixed $\epsilon>0$ we can choose the
+parameters in the indicated order to obtain, simultaneously,
+\[
+ |e_i|\le C,\qquad\sum_{i\in C}e_i=0.
+\]
+The potential satisfies
+\[
+ |F(z)|\le\epsilon Q(z)+
+                C_\epsilon {\pf}^2 T/H + C T/P_*
+                     + C\mathbf1_{\{d(z)>n^{-1/3}\}}T/H+o(T).
+\]
+In the zero-sum condition $C$ denotes each active interval.
+The coefficients of $T/P_*$ and the last displayed
+term before $o(T)$ are absolute.
+\end{lem}
+
+\subsection{Recursive transfer of the prescribed errors}
+For one class use its grid positions as the first generation.
+The smaller generations are those already constructed.
+Each vertex $v$ has a probability on its terminal descendants
+obtained by choosing a child uniformly at each step. At a
+terminal use $\mu_i$ itself. Write $x_v$ for its real centroid.
+Thus at a nonterminal $x_v$ is exactly the average of the
+children's $x$-values. These values remain ordered by
+the original grid, with gaps comparable to the corresponding
+spacings, including at patch boundaries, by separation.
+A terminal centroid is within $3r_i$ of its disk center.
+For each subtree prescribe the residue modulo two of the sum
+of terminal parities minus terminal loads. Assign error
+zero at the class root, as permitted by its total constraint.
+
+If a node has assigned error $e$ and $N$ children, begin
+by distributing $e/N$ to each child. In increasing order
+of the real centroids choose the cumulative adjustments
+$E_k$ in their required residue classes modulo two,
+with $E_0=E_N=0$. The output errors at children are
+$e/N+E_k-E_{k-1}$. On each internal gap of length $h_k$
+both weak signs of $E_k$ are available with $|E_k|\le2$.
+Indeed if $a_j$ is the prescribed error residue of child
+$j$, require $E_k\equiv\sum_{j\le k}a_j-ke/N\pmod{2}$.
+As $\sum_j a_j\equiv e\pmod{2}$ this also gives the
+desired boundary values.
+For gaps of lengths in $[h,2h)$, $h$ dyadic, choose the
+sign opposing the running sum of $E_k h_k$ on that
+size group. Each such running sum stays within $4h$
+of zero. Continue each sum from one list to the next
+in spatial order, within the class and generation.
+The lists of a generation occupy disjoint horizontal
+intervals. As in \cite[Section~3]{EN}, the primitive of the
+step function restricted to that size group has oscillation
+$O(h)$ on every interval. In particular this holds inside
+each individual list. All assigned errors have modulus
+at most six since $N\ge3$ at every branch. The final
+terminal errors have their required residues.
+
+\begin{table}[tb]
+\centering
+\caption{A single rounding step on four equally spaced children.
+The parent error is zero and all four target counts must be
+even. Negative loads are allowed.}
+\label{tab:round}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Child $k$ & $1$ & $2$ & $3$ & $4$\\
+\midrule
+Initial load & $1/2$ & $1/2$ & $1/2$ & $1/2$\\
+Cumulative adjustment $E_k$ & $3/2$ & $-1$ & $-3/2$ & $0$\\
+Change $E_k-E_{k-1}$ & $3/2$ & $-5/2$ & $-1/2$ & $3/2$\\
+Final load & $2$ & $-2$ & $0$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:round} illustrates the distinction between
+rounding the four loads separately and rounding their cumulative
+sums. Rounding each $1/2$ to the nearest even integer would
+lose two units. With the cumulative rule the final total is
+still two. For unit gaps the successive sums of $E_kh_k$
+over the three internal gaps are $3/2,1/2,-1$, with
+each step after the first opposing the current sum.
+
+There are two reasons for distributing $e/N$ each time.
+It ensures that the imposed total on a subtree does not
+produce a large error at its outermost descendants. Also,
+for smooth functions the discrepancies telescope in
+centroid coordinates. More precisely, for a twice
+differentiable real function $f$ on the interval, the
+difference between the terminal sum of errors times
+$f(x_i)$ and the class root term is the sum over vertices
+of
+\begin{equation}\label{eq:tel}
+ e\left(N^{-1}\sum f(x_k)-f(x_v)\right)
+      +\sum_{k=1}^{N-1} E_k(f(x_k)-f(x_{k+1})).
+\end{equation}
+The first term vanishes at the class root and otherwise
+costs at most $C r_v^2\sup|f''|$, by the centroid
+identity. At a fixed generation, the sum of $r_v^2$
+is $O(R\max r_v)$ by disjointness. Over generations
+the maximum radii sum to $O(pR)$.
+For the second term integrate by parts using the primitive
+bound. At the class root the total is
+$O(pR(\sup|f'|+R\sup|f''|))$ since the maximal gap
+is $O(pR)$. At later generations replace $pR$ by
+a constant times the maximum radius of their parents.
+Summing gives
+\begin{equation}\label{eq:smooth}
+ \left|\sum_i e_i f(x_i)\right|
+          \le C p R\big(\sup|f'|+R\sup|f''|\big).
+\end{equation}
+Here the argument uses continuation across the lists of
+each generation. Restricted to a single subtree of top
+radius $r_0$ the same estimate relative to its root
+term holds with $R$ replaced by $r_0$ and $p$ by one.
+For Lipschitz $f$ the subtree bound $C r_0 \sup|f'|$
+also follows directly by summing the absolute gap
+integrals and the centroid moves, since the sum of
+child radii is at most half the parent radius.
+The constants are independent of $C_1$.
+
+\subsection{Two moment corrections}
+Let $c$ be the center of the interval. With signed
+measure $\xi=\sum_i e_i\mu_i$ define
+\[
+       M^{(1)}=\Re\int(w-c)\,d\xi(w),\qquad
+       M^{(2)}=\Re\int(w-c)^2\,d\xi(w).
+\]
+They are $O(pR)$ and $O(pR^2)$ by \eqref{eq:smooth},
+since replacing site distributions by their real centroids
+costs $O(\sum r_i^2)=O(p R^2)$ in the second real moment
+and nothing in the first. Use a pair of grid positions
+in each fine patch to make the two moments respectively
+$O({\pf}R)$ and $O({\pf}R^2)$ with either weak sign available
+for the first. In detail, to add an even total $\pm2$
+at a fine position, run the recursive procedure there
+with this incoming error and zero prescribed terminal
+residues. This adds even integers to the terminal
+errors. Its two moments are, with grid position $s$,
+\[
+            \pm2(s-c)+O({\pf}R),\qquad
+            \pm2(s-c)^2+O({\pf}R^2),
+\]
+by the subtree estimates. Use opposite totals at
+a pair of positions in the same patch. A correction
+there has zero total, so it preserves the class constraint. If $s_1,s_2$
+are the two patch midpoints, displacements $d_1,d_2$
+in their respective pairs thus change the moments by
+\[
+       2(d_1+d_2)+O({\pf}R),\qquad
+       4\sum_{\nu=1}^2(s_\nu-c)d_\nu+
+                        O(({\pf}+C_1^2p^2)R^2).
+\]
+The linear part has matrix
+$\left(\begin{smallmatrix}2&2\\4(s_1-c)&4(s_2-c)\end{smallmatrix}\right)$.
+Its determinant is $8(s_2-s_1)$ with $|s_1-s_2|\gtrsim R$.
+Solving for cancellation requires displacements only
+$O(pR)$, with absolute constant. Fix $C_1$ sufficiently
+large. Target instead first residuals $\pm C_2 {\pf}R$,
+where $C_2$ dominates the rounding and position errors.
+The same displacements up to $O({\pf}R)$ suffice, and
+rounding them to the patch grids proves the assertion.
+Use no pair if its positions agree. Here $p^2=o_B({\pf})$.
+The errors remain bounded by an absolute constant.
+Finally choose among these two options in increasing
+order of intervals at the scale, opposing the running
+sum of $M^{(1)}$. Thus the sum of the first moments
+over any consecutive group is $O({\pf}R)$.
+
+\subsection{Cost near a class}
+We give the estimates used at a central interval.
+First replace each terminal kernel $L\mu_i(z)$ by
+$\log\max(r_i,|z-x_i|)$. Outside a disk of radius
+$20r_i$ at $x_i$ the error is $O(r_i/|z-x_i|)$.
+At closer distances the upper error is $O(1)$ and
+\eqref{eq:circle} gives a lower error
+$O(\log(1/(\lambda\gamma_0)))+O(\mathbf1_{\rm cutoff}\log T)$.
+We will use the distant estimates through a subtree
+at once rather than summing this bound over all rings.
+
+Take the class at any $z$. Use the reference of a node
+of radius $r$ given by its assigned error times
+$\log\max(r,|z-x_v|)$, with $R$ at the class root.
+Pass down only the child, if any, with $|z-x_k|\le 20r_k$.
+There is at most one, by the separation.
+For a different child at distance $D>20r_k$, replacing
+all its true terminal kernels by the quantity at its
+centroid with its assigned error costs $O(r_k/D)$.
+This follows by the Lipschitz subtree bound for the real
+centroids, and the total length $O(r_k)$ of descendant
+terminal radii for the true kernels. This argument also
+applies directly to a terminal.
+
+At a node below the class root, the spacing is comparable
+to $m r/B$ and the child radii are $r/B$.
+Thus the sum of the last replacement costs over the
+nonfollowed children is $O(1+(\log B)/m)$.
+The discrepancy between all child references and the
+node reference is $O(1+\log m)$. Here are details.
+The equally spread part differs from the node reference
+by $O(1)$, by summing $\log^+(r/D)$ on the grid
+with the nearest term clipped at $r/B$. If the test
+is farther than $3r$ use the direct variation bound.
+For the cumulative adjustments first use the common
+clip at the spacing $h=m r/B$. Changing from the child
+radius to this clip affects only a bounded number of
+terms at cost $O(1+\log m)$. For the clipped log the
+first derivative on the line is $O(1/h)$ and has
+total variation $O(1/h)$, by differentiation on either
+side of the clipping points. The primitive bound summed
+over all gap sizes is $O(h)$, so the last term of
+\eqref{eq:tel} is $O(1)$ after integration by parts.
+All constants here are absolute.
+
+At the class root the mesh is between constant multiples
+of ${\pf}R$ and $pR$, with at most two patch regions of
+width $C_1pR$ and all child radii equal to $\rho u$
+for their respective widths $u$. The sum of distant
+replacement costs is $O(1+\rho\log(1/{\pf}))$, by summing
+the two kinds of spacing separately. For the adjustments
+use first the clip at $pR$. The same primitive estimate
+gives $O(1)$. Returning to the common clip at
+$\rho {\pf}R/100$ costs $O(\log B+\log(p/{\pf}))$
+by ordinary partial summation, since the difference
+between two clipped logs is monotone on either side
+of $\Re z$ with that range bound. Changing to the
+prescribed clips affects only a bounded number of
+coarse positions, at cost $O(\log(p/{\pf}))$.
+This proves the root estimate without assuming a
+bounded ratio of the two meshes.
+
+The additional opposite pairs for moment corrections
+are treated by the same subtree bounds with their
+incoming errors. Their root reference differences cost
+$O(1+\log B+\log(p/{\pf}))$ by their separation
+$O(C_1pR)$ and equal clip $\rho {\pf}R/100$.
+These boundedly many procedures do not increase the
+coefficient of the estimates by more than a fixed factor.
+The number of descents in an interval $C$ is at most
+$1+\log^+(R/l_C(z))/\log B+O(1)$ since a followed
+child has a terminal descendant within a fixed multiple
+of its radius. Thus, apart from the final terminal
+replacement, the total loss in an interval is at most
+\begin{equation}\label{eq:near}
+ C\{\log B+\log(p/{\pf})+\rho\log(1/{\pf})\}+
+ C\left(\frac{1+\log m}{\log B}+\frac1m\right)
+                          \log^+(R/l_C(z)).
+\end{equation}
+This also proves the stated bound for near points outside
+the grid, where large intervening gaps could make a direct
+use of horizontal rounding on the leaves insufficient.
+
+At the final terminal at most $O(\log B)$ is needed
+in addition unless it is at cutoff or $z$ lies within
+$\lambda r_i/4$ of the actual square site. For a
+noncutoff square use the circle formula outside that
+neighborhood. Inside, $d(z)$ is comparable to the
+site clearance, which lies between $\lambda r_i/2$
+and $C B^4 {\pf}^{-1} r_i$. Hence, for fixed $B,p$,
+the corresponding $R$ lie within factors
+$O_{B,p}(T^{P_*})$ of $d(z)$ and there are only
+$O_{B,p,P_*}(\log T)$ such scales. Their additional
+cost is $o(T)$ even with the $\log(1/\gamma_0)$.
+At cutoffs the exceptional cost $O(\log T)$ is
+incurred $O(1+T/(P_*\log T))$ times by
+\eqref{eq:interlace}. These arguments account for all
+near terminal costs by $O(\log B)$ per encounter plus
+$C T/P_*+o(T)$ in aggregate. In particular at used
+central scales \eqref{eq:near} costs at most
+\[
+     C\left(\theta+\tau+1/L+\rho+1/\log B\right)Q_R(z)
+\]
+up to the aggregate additional cost. There are at
+most two central classes at any such scale.
+
+\subsection{Cost outside a class}
+Write $z=x+\ii y$. At horizontal distance $D$ between
+$\sqrt p R$ and $10R$ from the interval, the cost is
+\[
+                O(pR/D+|y|/D).
+\]
+For the real centroids, apply the primitive bound to
+the root log derivative, whose supremum and total
+variation on the interval are $O(1/D)$.
+To control all subtrees at once, in \eqref{eq:tel}
+the first term and the second term cost on a node
+of radius $r$ respectively $O(r^2/D_v^2)$ and,
+after summing primitives spatially at each generation,
+$O((\max r)/D)$ for the entire generation. Here
+$D_v$ is the horizontal distance from $x$ to that
+node's disk. At each generation $\sum r^2/D_v^2
+\lesssim(\max r)/D$ by disjointness and integration
+of the inverse square. Summing gives $O(pR/D)$.
+The added pairs satisfy the same bound by their
+separations and the Lipschitz estimates. Replacing
+the terminal centroids by the true distributions costs
+$O((r_i^2+|y|r_i)/D_i'^2)$ per terminal by the horizontal
+centroid identity, where $D'_i$ is horizontal distance
+to its disk. Summing by disjointness gives the stated
+estimate. At used scales $|y|\le p^2R$, so at most
+$O(\sqrt p)$ results for each of these boundedly many
+intervals.
+
+At horizontal distance from the center $D\ge10R$
+use the first two real moments. The contribution is
+\begin{equation}\label{eq:far}
+  - M^{(1)}\Re\frac1{z-c}
+       +O({\pf} R^2/D^2+p R^3/D^3+|y|R/D^2).
+\end{equation}
+For the terms of degree at least three of the real
+log expansion restricted to the horizontal line use
+\eqref{eq:smooth}, with first two derivatives of the
+remainder bounded by $O(R^2/D^3)$ and $O(R/D^3)$.
+The added pairs satisfy the same estimate by their
+separation and the subtree bound. In returning to the
+true terminal distributions the horizontal first
+moments vanish individually about their centroids.
+The second derivative of this remainder in the plane
+is $O(R/D^3)$ and its vertical first derivative on
+the real line is $O(|y|/D^2)$, by the log formula and
+reflection. Use $\sum r_i^2\lesssim pR^2$ and
+$\sum r_i\lesssim R$. The imaginary parts of the two
+complex moments are $O(R)$ and $O(R^2)$ respectively
+by the same length bound, giving the last term in
+\eqref{eq:far}. These estimates include all moment
+corrections.
+
+For $D_0=\max(R,d_R)$, summing \eqref{eq:far} by the
+prefix rule on $M^{(1)}$ and absolute bounds on all
+other terms gives
+\begin{equation}\label{eq:sumfar}
+         C\left({\pf}R/D_0+pR^2/D_0^2+ |y|/D_0\right).
+\end{equation}
+At used scales the vertical part sums to $O(1)$ over
+all scales by geometric spacing. When $d_R\le n^{-1/16}$
+the first two terms are bounded by
+$\epsilon Q_R(z)/4+C_\epsilon {\pf}^2$ on taking $B$
+large, by Young's inequality. The middle-distance
+cost $O(\sqrt p)$ is absorbed also. If instead
+$d_R>n^{-1/16}$ all terms cost $o(1)$ over all such
+scales with $d(z)\le p^2R$.
+
+For completeness, take $R\le d(z)/100$.
+Every point of an active interval lies within $2R$
+of a requesting witness of height $o(R)$, so $z$ is
+at distance $\ge d(z)/2$ from every such interval by
+the Lipschitz bound for clearance. Use $D=|z-c|$
+in place of the horizontal distance in \eqref{eq:far}.
+The same Taylor proof applies. The first moments sum
+to $O({\pf}R/d(z))$ by partial summation. Indeed on the
+sampled centers $c$ the function
+$\Re((z-c)^{-1})$ has absolute value $O(1/d(z))$
+and total variation $O(1/d(z))$, by splitting at
+$\Re z$ and at its at most two stationary points.
+The remaining terms cost
+$O(({\pf}+p)R/d(z)+|y|/d(z))$, using
+$\sum_c R/|z-c|^2\lesssim 1/d(z)$ by spacing.
+The last ratio is bounded by $10$ on our bounded
+region. We must therefore allow $O(1)$ at each
+such scale, since the vertical first moments need
+not cancel. These scales occur only if
+$d(z)>n^{-1/3}$, and their number is $O(T/H)$.
+This loss will only affect indices well below
+the threshold for an extremal envelope.
+The transition $R>d(z)/100$ with $d(z)>p^2R$ contains only
+$O_{B,p}(1)$ scales. Use \eqref{eq:near} at the
+bounded number of nearby intervals there and
+\eqref{eq:sumfar} elsewhere. This costs $o(T)$
+since terminal radii at the scale exceed
+$c_{B,p}RT^{-P_*}$. This proves Lemma~\ref{lem:round}
+on taking $\theta,\tau$ small, $L$ sufficiently
+large, and then $B$ sufficiently large.

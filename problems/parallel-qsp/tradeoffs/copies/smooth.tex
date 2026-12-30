@@ -1,0 +1,83 @@
+\subsection{Interpolating a binomial tail}\label{sec:row-smooth}
+On the remaining interval $0.975\le x\le0.99$ use count
+coordinates $s=nx$. Let $\Psi$ be the distribution function of
+$U$. Write
+\[
+ B(s,t)=\Pr\{X+U\le t\}=\mathbb E\Psi(t-X),
+                   \qquad X\sim\operatorname{Bin}(n,s/n).
+\]
+For $a<b$ with $b\ge s+2$, conditioning on $U$ in
+Lemma~\ref{lem:row-count} gives
+\begin{align}
+  \Pr\{L+U<a\text{ or }L+U>b\}
+  \ \le\ &B(s,a)+1-B(s,b)\nonumber\\
+    &+\beta(x)\big(B(s,b)-B(s,b-1)\big).\label{eq:row-risk}
+\end{align}
+Indeed, put $j=\lfloor b-U\rfloor+1$. The extra mass on the
+right of Lemma~\ref{lem:row-count} is at $j$. Bound it by
+the mass at $j-1$, since $j>b-U\ge s+1>(n+1)x$.
+Averaging that larger mass gives $B(s,b)-B(s,b-1)$.
+The use of the previous count ensures that replacing $\beta$
+by a constant upper bound less than one gives a convex
+combination of two upper tails.
+
+Here is a bound on interpolation error that avoids a loss of
+one count per grid point. Set $v=16000$ and
+\begin{equation}\label{eq:row-curvature}
+ \mathcal C(\alpha)=
+  ((\alpha-1)^2+1/n)\frac{2}{5v}
+      +\frac{2+2|\alpha|}{2\cdot126v}.
+\end{equation}
+
+\begin{lem}\label{lem:row-curvature}
+For an affine threshold $t=t(s)$ of slope $\alpha$, the
+derivative of $B(s,t(s))$ is Lipschitz with constant at most
+$\mathcal C(\alpha)$ throughout the stated interval.
+\end{lem}
+\begin{proof}
+For $r=0,1,2$, let $X_r\sim\operatorname{Bin}(n-r,x)$,
+and let $P_r$ be its mass function on the integers, extended
+by zero. The variance $(n-r)x(1-x)$ exceeds $v$.
+The absolute first and second differences of each mass function
+are bounded by
+\[
+                 D_1=\frac{2}{5v},\qquad D_2=\frac{1}{2\cdot126v}.
+\]
+To see this, Fourier inversion bounds the difference of
+order $h=1,2$ by
+\[
+ \frac1{2\pi}\int_{-\pi}^\pi
+    |2\sin(u/2)|^h\exp(-2v\sin^2(u/2))\,du.
+\]
+This follows by squaring the absolute value of the Bernoulli
+characteristic function. On $|u|\le\pi/3$ use
+$0.95|u|\le 2|\sin(u/2)|\le |u|$. Extending the resulting
+Gaussian integrals to the line gives at most
+$0.39/v$ and $0.49/v^{3/2}$, respectively. The remaining
+integral is at most $4\exp(-v/2)<0.01/v^{3/2}$.
+Use $\sqrt v>126$.
+
+Put $\Delta h(z)=h(z)-h(z-1)$. Differentiating the finite
+binomial sum twice along the line gives
+\begin{align*}
+ (1-1/n)\mathbb E\Delta^2\Psi(t-X_2)
+ -2\alpha\,\mathbb E\Delta\Psi'(t-X_1)
+ +\alpha^2\mathbb E\Psi''(t-X_0).
+\end{align*}
+The derivative of $\Psi$ is the triangular density
+$(1-|u|)_+$. For nonintegral $t$ and $i=\lfloor t\rfloor$,
+$\mathbb E\Psi''(t-X_0)=P_0(i+1)-P_0(i)$.
+Expand each $\Delta$ by integrating one derivative over
+a unit interval. The term with $X_r$ is an average of
+$\mathbb E\Psi''(t-w-X_r)$ over shifts $0\le w\le r$.
+Each such first difference differs from the one for $X_0$
+by at most $rD_2$ almost everywhere in $w$. Indeed
+$X_0$ has the law of $X_r$ plus an independent
+$\operatorname{Bin}(r,x)$, and both index shifts lie in
+$\{0,\ldots,r\}$. Collecting the common first difference
+leaves coefficient $(\alpha-1)^2-1/n$.
+This proves \eqref{eq:row-curvature} between knots.
+The first derivative is continuous across them. Constant
+integer thresholds follow directly from the first term or by
+continuity in the threshold.
+\end{proof}

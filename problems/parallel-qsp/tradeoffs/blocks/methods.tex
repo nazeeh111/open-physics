@@ -1,0 +1,175 @@
+\section{Computing a score from one Schur label}\label{sec:schur-compute}
+
+The classical input to \texttt{collective.py} is a partition
+$\lambda=(\lambda_1,\ldots,\lambda_h)$ returned by a weak Schur
+measurement of $n$ copies. Scoring this outcome requires no spectrum.
+Let $n\ge m$ and write the window as
+\[
+ f(x)=c_0 x^a\prod_{i=1}^k(1-x^{s_i})=c_0\sum_{j=1}^m d_jx^j,\qquad
+ m=a+\sum_i s_i .
+\]
+The integer exponents are positive with $\sum_i s_i\le a$.
+Here $d_j$ are integers, and the implementation takes $c_0$
+positive and rational. We write $Y_{n,f}$ for the general score and use $Y_n$ when $f=F$. Let $D_\lambda=f^\lambda$, $(t)_j=t(t-1)\cdots(t-j+1)$,
+$(t)_0=1$, and $b_i=\lambda_i+h-i$. The usual unbiased power-sum
+score \cite[Definition~2.32 and Proposition~2.34]{win-ow} has the
+single-cycle formula \cite[Section~2.5]{schur-lassalle}
+\begin{equation}\label{eq:schur-compute}
+ \frac{\chi^\lambda(j,1^{n-j})}{D_\lambda}
+ =\frac{M_j}{(n)_j},\qquad
+ M_j=\sum_{i:b_i\ge j}(b_i)_j
+    \prod_{\ell\ne i}\frac{b_i-b_\ell-j}{b_i-b_\ell}.
+\end{equation}
+
+To derive it, put $\Delta(x)=\prod_{i<\ell}(x_i-x_\ell)$ and
+$P_j(x)=\sum_{i=1}^h x_i^j$. In the Frobenius expansion of
+$P_jP_1^{n-j}$ multiply by $\Delta$ and take $[x^b]$. The
+alternant formula for Schur polynomials and the strict decrease
+of $b$ isolate $\chi^\lambda(j,1^{n-j})$
+\cite[Chapter~I, Sections~3 and~7]{win-mac}.
+For $u=b-je_i\ge0$, the corresponding coefficient is
+\[
+ [x^u]\Delta(x)P_1^{n-j}
+ =(n-j)!\det_{r,t}\!\left(\frac1{(u_r-h+t)!}\right)
+ =\frac{(n-j)!\Delta(u)}{\prod_r u_r!}.
+\]
+A negative factorial in the denominator means a zero entry.
+Multiplying each row by $u_r!$ gives the falling factorials
+$(u_r)_{h-t}$, monic polynomials of descending degrees.
+The identity class similarly gives
+$D_\lambda=n!\Delta(b)/\prod_i b_i!$. Division yields
+\eqref{eq:schur-compute}, including the identity case $j=1$.
+
+Even the intermediate $M_j$ are integers. Indeed
+$\sum_i(b_i)_j\Delta(b-je_i)$ is an alternating polynomial
+with integer coefficients. Each difference $b_i-b_\ell$
+divides it, so their product does too. The program clears the
+row denominators with one least common multiple and checks
+the final division exactly. It returns
+\begin{equation}\label{eq:schur-integer}
+ Y_{n,f}(\lambda)=\frac{c_0}{(n)_m}\,u_\lambda,\qquad
+ u_\lambda=\sum_j d_j(n-j)_{m-j}M_j\in\mathbb Z .
+\end{equation}
+Replacing $x^j$ by the class average of a $j$-cycle gives
+$\mathcal U_n(f)$. This average acts by its character ratio, so
+\eqref{eq:schur-integer} is the observed eigenvalue and has
+expectation $\operatorname{Tr} f(\rho)$. Large alternating
+terms cancel before any rounding. For $r$ nonzero coefficients,
+direct products use $O(rh(h+m))$ integer arithmetic operations
+per shape after preparing the weights, counting each greatest
+common divisor as one operation. Transposing a tall diagram
+can shorten the calculation. This multiplies the $j$-cycle
+character by $(-1)^{j-1}$ \cite[Chapter~I, Section~7]{win-mac}.
+For example, at $k=4$, $q=16$, $a=124$, $s_i=2$ and
+$c_0=(16^{16}/15^{15})^4$, the outcome $(252,8)$ on 260
+copies gives
+\[
+           1.23263715807726 < Y_{260}(252,8)<1.23263715807727.
+\]
+
+\subsection{Exact finite-block checks}\label{sec:schur-checks}
+
+For a separate check, supply a spectrum $p_i=w_i/W$ with
+positive integers $w_i$ and $W=\sum_i w_i$, omitting zeros.
+The probability of $\lambda$ is $D_\lambda s_\lambda(w)/W^n$
+\cite[Proposition~2.23]{win-ow}. We enumerate partitions with
+at most as many rows as positive entries. To handle repeated
+eigenvalues, use Jacobi--Trudi
+\cite[Chapter~I, Section~3]{win-mac}
+\[
+ s_\lambda(w)=\det_{i,j} H_{\lambda_i-i+j},\qquad
+ \sum_{\ell\ge0}H_\ell z^\ell=\prod_i(1-w_i z)^{-1},
+ \qquad H_\ell=0\quad(\ell<0).
+\]
+For two weights $x,y$ this reduces to
+$s_{(n-r,r)}(x,y)=\sum_{i=r}^{n-r}x^{n-i}y^i$.
+Abbreviate $Y_{n,f}$ to $Y_n$ in the moment formulas. With $L_t=\sum_\lambda D_\lambda s_\lambda(w)u_\lambda^t$
+we check $L_0=W^n$ and use
+\[
+   \mathbb E Y_n^t=\left(\frac{c_0}{(n)_m}\right)^t
+                        \frac{L_t}{W^n},\qquad t=1,2.
+\]
+For both moments $W^{\max(0,n-tm)}$ divides $L_t$.
+Indeed $(n)_m \mathcal U_n(f)/c_0$ is an integer combination of
+permutation operators, by summing cycles on ordered
+$j$-tuples and multiplying by $d_j(n-j)_{m-j}$.
+Each term of the $t$th power leaves at least $n-tm$
+registers untouched. Tracing against $\operatorname{diag}(w)^{\otimes n}$
+contributes a factor $W$ per untouched register.
+We remove these common factors by exact division.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Spectrum in percent & $n$ & Shapes & $\operatorname{Var}Y_n$ &
+ $n\operatorname{Var}Y_n$\\
+\midrule
+$(97,3)$   &132  &67    &2.904328772 &383.371397918\\
+           &260  &131   &0.134588362 & 34.992974239\\
+           &1056 &529   &0.006598768 &  6.968299306\\
+           &8448 &4225  &0.000128064 &  1.081888424\\
+$(98,2)$   &132  &67    &2.270082232 &299.650854731\\
+           &260  &131   &0.222211984 & 57.775115907\\
+           &8448 &4225  &0.004765665 & 40.260340787\\
+$(97,2,1)$ &260  &5764  &0.134554772 & 34.984240893\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\caption{One block for the same degree-132 window. Each displayed
+decimal is rounded down with error less than $10^{-9}$. Shapes
+count the supported partitions in the exact sum.}
+\label{tab:schur-controls}
+\end{table}
+
+For the two binary spectra in Table~\ref{tab:schur-controls},
+the derivative variances $V(p)$ lie in $(0.27070,0.27071)$ and
+$(40.02078,40.02079)$, respectively. The ordering of the two
+finite variances reverses between $132$ and $260$ copies.
+Even at $8448$ copies the first scaled variance exceeds
+$3.9\,V(p)$. These are pointwise comparisons.
+The code checks the mean by direct polynomial evaluation and
+verifies $n\Var Y_n\ge V$ in exact arithmetic.
+Small cases are also checked by enumerating words, ribbons
+and permutation actions. These calculations concern classical
+postprocessing. They do not price a Schur measurement or bound
+the worst finite variance over all states.
+
+\subsection{Computing the optimal range}
+
+For $q\ge9$ the program \texttt{range\_bound.py} evaluates
+\eqref{eq:bw-coeff} without a convolution for each index.
+Set $P_t=c_{k+t}$ and take $P_{-1}=0$, $P_0=2^k$.
+Logarithmic differentiation of
+$\sum_t P_t z^t=(2+z)^k(1+z)^H$ gives
+\[
+ 2(t+1)P_{t+1}
+   =(k+2H-3t)P_t+(H+k-t+1)P_{t-1}.
+\]
+This and the corresponding binomial recurrence suffice
+for $A_n$ and the exact maximum in
+\eqref{eq:two-row-optimal}. A nonpositive $z_i$ there
+has magnitude strictly below $A_n$ for $i<n/3$, so only
+indices in the support of $c_i$ need be searched.
+There are $H+k+1$ such indices, with a constant number of
+integer operations per index after initialization.
+For longer blocks the program reports the certified interval
+from the proof of Theorem~\ref{thm:sharp-range}.
+
+\subsection{Reproducing the finite comparisons}
+
+The accompanying programs use standard-library Python.
+In the \texttt{software} directory,
+\texttt{block\_check.py} proves the optimum over block sizes,
+\texttt{variance\_check.py} certifies the variance inequalities,
+and \texttt{estimate.py} verifies the finite confidence calculation.
+The independent program \texttt{variance\_test.py} uses
+\eqref{eq:schur-compute} for all 601 two-row shapes and
+differentiates their Schur probabilities at the two stated
+endpoints. It confirms the two derivative signs and variance
+bracket. The tests in \texttt{mixture\_test.py} enumerate
+small horizontal strips and recover the averaging identities
+using separate counts of skew tableaux. The plot coordinates
+are reproducible with \texttt{study.py}. The arithmetic proofs
+use unrounded values throughout.
