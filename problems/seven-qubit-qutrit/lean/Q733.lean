@@ -81,3 +81,4 @@ import Q733.OutcomeFour
 import Q733.Correlation
 import Q733.PairMarginals
 import Q733.PairSpectrum
+import Q733.FanoLines

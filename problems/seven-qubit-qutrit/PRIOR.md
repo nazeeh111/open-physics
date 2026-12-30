@@ -96,6 +96,12 @@ The spin identity follows from the commutation transform in [the earlier paper](
 
 The [pair spectrum paper](spectrum/README.md) uses the code and its spin reversal with weights zero and two. It bounds the eigenvalues and the kernel, rules out arbitrary three-versus-four products in that kernel and treats checks on individual missing vectors. Its single-vector conditions are distinct from the [checks on an encoded state](nullity/README.md). The finite certificates average several copies without assuming symmetry of the code.
 
+## A word in the span of the Steane family
+
+[Steane](https://arxiv.org/abs/quant-ph/9601029) gave the seven-qubit code. [Teixeira, equation (6)](https://arxiv.org/pdf/2610.00865#page=3) gives the invariant states defining a circle of codes, including the Fake Steane example credited there to Kubischta. [Du and collaborators](https://arxiv.org/abs/2410.07983) study families of codes via the Knill–Laflamme coefficients. The earlier [necessary conditions](paper/qutrit.pdf) include disjointness from locally rotated stabilizer planes.
+
+The [completion paper](fano/README.md) takes the full complex span of the circle as input. It proves the converse for individual words, describes every possible second line in the full physical space, and excludes the entire span and its invertible local images from intersecting a qutrit code nontrivially. The [general rank test](fano/fano.pdf#page=13) also applies to unrelated families. These results do not reduce the unrestricted question to the known circle.
+
 ## Status check
 
 The check through 27 December 2026 covered the [QIQCOP entry](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/), arXiv, public proof discussions and the nine then-visible [open-physics branches](https://github.com/nazeeh111/open-physics/branches). Matching by title and statement gives [P14, Seven-qubit code for one logical qutrit](../../RESEARCH_PLAN.md#p14). QIQCOP listed the question as unsolved. Its [progress report](https://github.com/Naixu-Guo/quantum-open-problems/issues/235) describes earlier partial results. Physics Commons [closed the intake after accepting the question](https://github.com/OpenRSI-Foundation/physics-commons/issues/1803#issuecomment-7784741678) as PC-90147. The closure records acceptance of the problem.

@@ -4,6 +4,21 @@ The manuscript and the exact proof data travel together in [qutrit.tar.gz](paper
 
 The [companion verification record](leakage/README.md#reproduction) covers a second paper and its six certificates. Its independent calculation checks all 2,880 lower coefficients and 166 upper coefficients. The original paper and the archive listed below are unchanged.
 
+## Completing a codeword
+
+The [17-page paper](fano/fano.pdf) classifies all possible second logical lines for a first word in the complex span of Teixeira's circle of codes. The exclusion for a third dimension extends to arbitrary invertible local filters. It leaves the existence question open outside the excluded families.
+
+* The [20-member archive](fano/arxiv/fano.tar.gz) reproduced the PDF byte for byte. The checks below ran from the extracted archive. All 17 pages were inspected, including six vector figures, two numbered tables and the bibliography. The document embeds 27 fonts and has nine external literature targets.
+* [Integer elimination](fano/checks/orbit.py) and [dual spaces](fano/audit/dual.py) agree on ranks 140, 940 and 382. All 36 target residuals vanish. The second method checks 816 and 912 pairings. The translated rank is 118. The Steane endpoint gives rank 120 and eight coordinate selectors.
+* [Collective spin](fano/checks/collective.py) and the [independent weight calculation](fano/audit/spin.py) check the identities used for alignment. Three phase values give 630 exact zero compressions of two-column matrices. The [binary calculation](fano/audit/packed.py) confirms rank 7168 in a separate basis and matrix orientation for the unrelated four-column example.
+* The [controls](fano/checks/controls.py) check the degree-four bound 628 and the six remaining directions. The [erasure verifier](fano/audit/witness.py) checks positive outputs, including a code with nonzero means. Twenty intentionally invalid cases were rejected. The [two one-test failures](checks/README.md) gave the same sole failing Pauli and all nine complex matrix entries in two implementations. A new permuted complex example with nonorthogonal inputs passed all 210 tests and all 21 erasures.
+* The [13 new Lean theorems](lean/README.md#completing-a-codeword) have five independent applications in the acceptance file. All 600 declarations across 95 modules passed with only the three standard axioms. Substituting $1/7$ for the required probability $1/8$ failed the type check. The Lean portion covers selected algebraic steps.
+
+| Item | SHA-256 |
+| --- | --- |
+| [Paper](fano/fano.pdf) | `8b750948d7f7242db74039fcb10efacdc593d3b273070698f0f7fe0556cb6f7b` |
+| [Source and checks](fano/arxiv/fano.tar.gz) | `1bb2e36b2424bdbbfa9d78b6292fb57333dedb0e10027d7eed6b5f2bcb5ce450` |
+
 ## The pair spectrum
 
 The [18-page paper](spectrum/spectrum.pdf) proves a rank and eigenvalue bound for the operator formed from a proposed code's pair means. It also restricts individual vectors in its kernel. It leaves the existence of a three-dimensional code open.

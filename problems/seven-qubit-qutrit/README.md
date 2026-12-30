@@ -30,6 +30,8 @@
 
 [The pair spectrum of a qutrit code on seven qubits](spectrum/spectrum.pdf) · [LaTeX](spectrum/spectrum.tex) · [Source and exact checks](spectrum/arxiv/spectrum.tar.gz) · [Illustrated guide](spectrum/README.md)
 
+[Completing a codeword in the span of the Steane family](fano/fano.pdf) · [LaTeX](fano/fano.tex) · [Source and exact checks](fano/arxiv/fano.tar.gz) · [Illustrated guide](fano/README.md)
+
 ## A quick way into the results
 
 Start with the [illustrated reading guide](nullity/README.md#a-short-route-through-the-paper) for a restriction that applies to **each** encoded state. The question is whether three states can meet all 210 error tests at once. [Page 2](nullity/nullity.pdf#page=2) shows those tests as a single three-by-three matrix. [Page 24](nullity/nullity.pdf#page=24) explains the remaining gap.
@@ -42,6 +44,8 @@ The [three-bit example](marginals/marginals.pdf#page=2) explains how positive pr
 
 The [eigenvalue diagram](spectrum/spectrum.pdf#page=2) shows how many directions can be missed after combining the code with its spin reversal and applying all two-site Pauli errors to both. The [two sides of a cut](spectrum/spectrum.pdf#page=5) explain why a missing direction cannot be the product of a triple and a four-qubit state.
 
+To [test your own words](fano/checks/README.md), give the program exact amplitudes. It checks every low-weight Pauli and can sometimes find an additional logical state or rule out all superpositions at once. A separate verifier checks proposed constructions by erasing qubits.
+
 ## The problem
 
 [QIQCOP op_4765bc6f2ac91d46](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) is [P14](../../RESEARCH_PLAN.md#p14) here. It asks whether an arbitrary error on one unknown qubit can be corrected without assistance on a three-dimensional subspace. The target over the complex numbers is
@@ -52,6 +56,12 @@ $$
 $$
 
 The last equality is required for all 21 weight-one and 189 weight-two Paulis. The scalar may depend on the Pauli. No assumption about reality, purity, stabilizers or permutation symmetry is part of the problem.
+
+## Can a known word be the start of a new code?
+
+In the four-dimensional complex span of the [Steane family](fano/README.md), the words admitting a second protected state are exactly those on the known circle of code spaces. For most starting words on that circle there is just one possible second line. On six exceptional lines there can be infinitely many choices. The [worked example](fano/fano.pdf#page=12) shows how changing the phase of one amplitude changes the second state.
+
+No third state can be added, even when the other states are sought in the full 128-dimensional space. More generally a three-dimensional code cannot contain a single nonzero word obtained from this span by applying arbitrary invertible matrices to individual qubits. A putative code could still avoid all these words.
 
 ## What can the pair operator miss?
 
@@ -196,7 +206,7 @@ python3 -I -B checks/paper.py --replay
 
 The last command rebuilds the main paper and also needs pdfLaTeX. It unpacks the source bundle in a temporary directory, checks every member, compiles the paper and runs the proofs from the extracted files. See the [verification instructions](checks/README.md) for individual checks and the [Lean instructions](lean/README.md) for formal coverage.
 
-Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction), [spectra and symmetries](axes/README.md#reproduction), [transversal groups](orders/README.md#reproduction), [individual codewords](support/README.md#reproduction), [classical distance](separation/README.md#reproduction), [product probabilities](probability/README.md#reproduction), [pure-code support and nullity](sparse/README.md#reproduction), [five checks on one word](nullity/README.md#reproduction), [stabilizer measurements](outcomes/README.md#reproduction), [pair correlations](correlations/README.md#reproduction), [pair marginals](marginals/README.md#reproduction) and [the pair spectrum](spectrum/README.md#reproduction).
+Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction), [spectra and symmetries](axes/README.md#reproduction), [transversal groups](orders/README.md#reproduction), [individual codewords](support/README.md#reproduction), [classical distance](separation/README.md#reproduction), [product probabilities](probability/README.md#reproduction), [pure-code support and nullity](sparse/README.md#reproduction), [five checks on one word](nullity/README.md#reproduction), [stabilizer measurements](outcomes/README.md#reproduction), [pair correlations](correlations/README.md#reproduction), [pair marginals](marginals/README.md#reproduction), [the pair spectrum](spectrum/README.md#reproduction) and [codeword completion](fano/README.md#reproduction).
 
 [One missing single-site test](checks/one.txt) and [one missing pair test](checks/two.txt) are explicit $128\times 3$ sign tables. Divide by $\sqrt{128}$. They are negative controls for the full problem. The required failures are `IIIIIIX` and `IXXIIII` respectively. The leftmost letter acts on bit zero of a row number. The [direct checker](checks/candidate.py) also accepts a new matrix in the documented Gaussian-integer format.
 

@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 587 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 600 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,15 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Completing a codeword
+
+[FanoLines](Q733/FanoLines.lean) adds 13 theorems for the [completion paper](../fano/fano.pdf).
+
+* The two polynomial cases use the cubed determinant and the simultaneous zeros on the proportional chart. The circle calculation forces a repeated point under the stated equalities.
+* The spinor calculation uses the bilinear null identity and its polarization to prove a zero determinant from the first moments. It includes the exceptional case of opposite coefficients.
+* The final scalar equations force the two endpoint probabilities to equal $1/8$ and the relative amplitude to have unit modulus. The last lemma checks the numerical obstruction from an upper bound on the extra directions.
+* [Acceptance.lean](Acceptance.lean) applies five of these results from outside the module. The orbit and rank calculations, quantum identities, interpretation of the scalar hypotheses and classification of companions are checked separately in the [paper and programs](../fano/README.md#reproduction).
 
 ## Pair spectrum
 

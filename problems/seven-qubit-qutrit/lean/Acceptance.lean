@@ -1352,3 +1352,53 @@ example (r m : Fin 344 → ℝ) {q b d k p : ℝ}
     (hi : q*(243*b-4*d) + p = k + ∑ i, r i*m i)
     (hc : k + ∑ i, |r i| < 53*q) : 243*b-4*d < 53 :=
   Q733.PairSpectrum.residual_bound r m hq hp hm hi hc
+#check Q733.FanoLines.null_sum
+#print axioms Q733.FanoLines.null_sum
+#check Q733.FanoLines.polar_sum
+#print axioms Q733.FanoLines.polar_sum
+#check Q733.FanoLines.no_opposite
+#print axioms Q733.FanoLines.no_opposite
+#check Q733.FanoLines.paired_null
+#print axioms Q733.FanoLines.paired_null
+#check Q733.FanoLines.spinor_alignment
+#print axioms Q733.FanoLines.spinor_alignment
+#check Q733.FanoLines.circle_product
+#print axioms Q733.FanoLines.circle_product
+#check Q733.FanoLines.repeated_point
+#print axioms Q733.FanoLines.repeated_point
+#check Q733.FanoLines.independent_chart
+#print axioms Q733.FanoLines.independent_chart
+#check Q733.FanoLines.aligned_chart
+#print axioms Q733.FanoLines.aligned_chart
+#check Q733.FanoLines.axis_masses
+#print axioms Q733.FanoLines.axis_masses
+#check Q733.FanoLines.phase_from_mass
+#print axioms Q733.FanoLines.phase_from_mass
+#check Q733.FanoLines.reciprocal_weights
+#print axioms Q733.FanoLines.reciprocal_weights
+#check Q733.FanoLines.extra_companions
+#print axioms Q733.FanoLines.extra_companions
+
+/- Five uses from outside the Fano module. -/
+open Q733.FanoLines in
+example (a b c d x y t : ℂ) (hn : t ≠ 0)
+    (hs : Complex.normSq (6*x+y) = Complex.normSq (2*x+5*y))
+    (hx : t*(c^2-d^2)=(8*x-y)*(a^2-b^2))
+    (hy : t*(-Complex.I*(c^2+d^2))=(8*x-y)*(-Complex.I*(a^2+b^2)))
+    (hz : t*(-2*c*d)=(9*y-2*x)*(-2*a*b)) : a*d=b*c :=
+  spinor_alignment a b c d x y t hn hs hx hy hz
+
+example {a b c d z : ℂ} (h : a*d ≠ b*c)
+    (e : (a*d-b*c)^3*z=0) : z=0 :=
+  Q733.FanoLines.independent_chart a b c d z h e
+
+example {u t : ℂ} (n : t ≠ 0) (h : t-2*t^2+t^3=0) (g : t*(u^5-u)=0) :
+    t=1 ∧ (u=0 ∨ u^4=1) :=
+  Q733.FanoLines.aligned_chart u t n h g
+
+example {x y : ℝ} (a : 8*x-1=1-8*y) (b : 48*x+1=48*y+1) : x=1/8 ∧ y=1/8 :=
+  Q733.FanoLines.axis_masses x y a b
+
+example {q : ℝ} (hp : 0 < q)
+    (h : (21*60+6*140*q)/(60+140*q) = (21*60*q+6*140)/(60*q+140)) : q=1 :=
+  Q733.FanoLines.reciprocal_weights q hp h

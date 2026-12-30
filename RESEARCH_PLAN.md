@@ -530,6 +530,8 @@ The [pair-marginal theorem](problems/seven-qubit-qutrit/marginals/marginals.pdf)
 
 The [pair spectrum](problems/seven-qubit-qutrit/spectrum/spectrum.pdf) bounds how many directions can be missed by a proposed code, its spin reversal and their two-site Pauli images. At least 126 of 128 dimensions must be reached. No nonzero missing vector can factor across a three-versus-four split or satisfy four independent Pauli checks. Existence remains open. [Reading guide](problems/seven-qubit-qutrit/spectrum/README.md) · [Source and exact checks](problems/seven-qubit-qutrit/spectrum/arxiv/spectrum.tar.gz)
 
+[Completing a codeword in the span of the Steane family](problems/seven-qubit-qutrit/fano/fano.pdf) classifies which words in a four-dimensional complex space can be paired with a second protected state. A qutrit code could share no nonzero word with that span, even after arbitrary invertible changes on individual qubits. The general question remains open. [Illustrated guide](problems/seven-qubit-qutrit/fano/README.md) · [Test a new family](problems/seven-qubit-qutrit/fano/checks/README.md) · [Source and exact checks](problems/seven-qubit-qutrit/fano/arxiv/fano.tar.gz)
+
 **Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
 
 <a id="p15"></a>
