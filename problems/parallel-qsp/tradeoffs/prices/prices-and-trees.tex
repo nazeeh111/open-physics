@@ -1,0 +1,286 @@
+\section{Lower bounds that travel between allocations}\label{sec:certificate}
+
+At an argument $t$ avoiding all real sites, one copy of site
+$i$ contributes the \emph{price} $L_i(t)=\log |t-z_i|$ to
+the log modulus. If a row $u$ peaks at $t$, its norm gives us a
+linear inequality for every other row $v$,
+\[
+       f(v)\ge \sum_i v_i L_i(t),\qquad
+       f(u)=\sum_i u_i L_i(t).
+\]
+Even if the peak occurs at an inactive site we can approximate it
+arbitrarily closely by avoiding that site. More generally, for
+nonnegative real $v$ define $f(v)$ as the supremum on the right
+over all such arguments. This agrees with the log norm on
+integer rows. The function is convex because it is a supremum
+of linear functions. Put $F(X)=\sum_j f(u_j)$.
+
+\subsection{Two inequalities can isolate a minimum}
+
+Take $Q(t)=(t+1)^3(t-1)^3$. Its norm is one.
+Two degree-three factors are specified by one count $j$
+of the root $-1$ in the first row. The two rows are
+$(j,3-j)$ and $(3-j,j)$. At $j=1$ the respective absolute
+maxima occur at $-1/3,1/3$, each with value $32/27$.
+Evaluating at this pair of points and then at its reversal gives
+\begin{align*}
+ F(j)&\ge 2\log(32/27)-2(j-1)\log 2,\\
+ F(j)&\ge 2\log(32/27)+2(j-2)\log 2.
+\end{align*}
+Every integer is either at most one or at least two.
+Thus the cost cannot improve on $K=(32/27)^2$.
+The two tests suffice even though their intersection lies
+strictly below the minimum. Figure~\ref{fig:prices} shows the
+importance of the integer restriction.
+
+\input{bounds-figure}
+
+\subsection{Computable coefficients}
+Write $\operatorname{bl}(v)=1+\lfloor\log_2 v\rfloor$ for a
+positive integer $v$. The working scales are
+\begin{align}
+ \nu &= \min(k,n),\qquad W=2\nu,\qquad M=4\nu, \notag\\
+ S &= 2^b,\quad
+ b=p+20+\operatorname{bl}(n)+\max\{0,\operatorname{bl}(\nu)-2\},
+ & E&=2^{\operatorname{bl}(n)+6}. \label{eq:scales}
+\end{align}
+We will need the generous guard in $b$ only when checking a
+whole integer line. These letters have local meanings in the
+following arguments.
+
+By Proposition~\ref{prop:peakoracle}, evaluating row $u_j$
+gives a safe rational witness $t_j$ and integers $\ell_j,h'_j$
+such that
+\[
+ \ell_j\le S\sum_i u_{ji}L_i(t_j)
+          \le S f(u_j)\le h'_j,\qquad h'_j-\ell_j\le2.
+\]
+For the empty row take both bounds zero. Thus
+\begin{equation}\label{eq:score}
+ L(X)=\sum_j\ell_j\le S F(X)\le H(X)=\sum_j h'_j,\qquad
+                         H(X)-L(X)\le W
+\end{equation}
+for integer allocations, since at most $\nu$ rows are nonempty.
+Write $[\ell_*,h_*]$ for the enclosure of $S f(m)$.
+
+At any tuple of safe rational points $(t_1,\ldots,t_k)$
+choose integer coefficients
+$c_{ji}\le ES L_i(t_j)\le c_{ji}+2$ using
+\eqref{eq:peakvalues}. In the stored coordinates the affine
+expression
+\begin{equation}\label{eq:plane}
+ C(X)=c_k\cdot m+\sum_{j<k}(c_j-c_k)\cdot u_j
+     =\sum_j c_j\cdot u_j
+\end{equation}
+is at most $ES F(X)$ for every allocation. Row nonnegativity
+is essential in the last expression. The differences in the
+first may have either sign.
+
+\begin{lem}[A necessary condition for improvement]\label{lem:price}
+Let $X_0$ be the current best feasible table, $H=H(X_0)$,
+and choose the allowance $\Delta=0$ or $\Delta=M$.
+Every integer table with $S F(X)<H-\Delta$ satisfies
+\begin{equation}\label{eq:cut-price}
+                 C(X)\le E(H-\Delta)-1
+\end{equation}
+for every tuple. If $\Delta=M$ and $Y$ was just evaluated,
+the tuple of its own witnesses excludes $Y$ once the best
+upper bound has been updated.
+\end{lem}
+\begin{proof}
+The first assertion follows from \eqref{eq:plane} by strict
+inequality and integrality. For the second use the witnesses
+and $H\le H(Y)$ to obtain
+\[
+ C(Y)\ge E L(Y)-2n\ge E(H-W)-2n>E(H-M),
+\]
+since $E>64n$ and $M-W=2\nu$. The estimate is valid even if
+$Y$ has just become the best table.
+\end{proof}
+
+A test point may be supplied for a row that is empty at the
+current table, since this row may be nonempty elsewhere.
+Permuting the points always gives another valid test, including
+for prescribed unequal degrees. A decrease of $H$ only
+strengthens old inequalities. If tests with $\Delta=M$ leave no
+possible table, every table has $S F(X)\ge H-M$, so
+\[
+   S \min \log K\in [H-M-h_*,H-\ell_*]
+\]
+and the chosen value is in this interval too.
+For the strict test $\Delta=0$ the necessary inequalities
+can still admit true minimizers. To prove an optimum one may
+need comparisons at the remaining integer points.
+
+\subsection{A tree a separate reader can check}
+The certificate contains the input, the mode and precision,
+one chosen table, a list of rational test tuples and a tree.
+The reader first checks the table directly.
+At every node it seeks a lower bound on $SF$ over the
+integer tables allowed by the basic domain and the branch
+conditions. Tests \eqref{eq:cut-price} are necessary conditions
+for a strict improvement past a threshold. They need not hold
+for all tables in the branch.
+
+The domain includes the nonnegative stored counts, column
+upper bounds and the capacity inequalities in \eqref{eq:counts}.
+For the last row impose
+$\sum_{j<k,i} u_{ji}\ge n-q$. For prescribed row sums,
+including the saturated case $n=kq$, fix the first $k-1$ sums
+instead. If the columns of the table are indexed by $i$ and
+the ordered site is $i_0$, ordering also gives
+\[
+                  u_{j i_0}\le
+                \big\lfloor m_{i_0}/(k-j+1)\big\rfloor
+                  \qquad (1\le j<k).
+\]
+We record zero caps and prescribed row sums as equations.
+Substituting $u_k=m-\sum_{j<k}u_j$ in the last ordering
+inequality counts $u_{k-1,i_0}$ twice on the left.
+No ordering is used for unequal demands.
+
+For an integer form $a\cdot x$ in the $r$ stored coordinates,
+a binary node separates values at most $t$ from those at
+least $t+1$. A ternary node separates values below, equal to
+and above $t$. In the middle child add $a\cdot x=t$ to
+the list of equations. These branches cover the integers
+even if a real gap is left out. The terminal rules are as follows.
+
+\paragraph{\emph{A contradiction by addition.}}
+Use a positive integer combination of domain and path inequalities
+and price inequalities with $\Delta=0$. Nonnegativity of the
+variables can be left implicit.
+Require the combined coefficients on the left to be nonnegative.
+Let $B$ be the sum of right sides with their indicated weights,
+and $m_C$ the total weight on price inequalities.
+If $B<0$ then no integer table with $SF(X)<H$ can lie here.
+If this fails but $B<EMm_C$ in interval mode, the same addition
+with $\Delta=M$ shows $SF(X)\ge H-M$ throughout the branch.
+The strict inequality on $B$ matters in both cases.
+
+\paragraph{\emph{An isolated point.}}
+If the equations have rank $r$, a feasible table satisfying
+them is the only possible table. Use its lower bound, or the
+current choice's lower bound if the two are proved tied.
+
+\paragraph{\emph{A line of possible points.}}
+Suppose the equations have rank $r-1$.
+Supply a feasible center $x$ satisfying them, and a nonzero
+integer null vector $v$ whose entries have greatest common
+divisor one. Every integer point satisfying the equations
+is $x+jv$ for some $j\in\ZZ$, by B\'ezout's identity.
+We may drop any extra branch inequalities to obtain a
+bound on the whole feasible line in the basic domain.
+In particular the supplied center need not lie in the
+narrower branch. For each of $v$ and $-v$, the largest
+feasible nonnegative step is
+\[
+ D=\min_{\substack{a\cdot x\le d\ \mathrm{in\ the\ domain}\\ a\cdot v>0}}
+      \left\lfloor\frac{d-a\cdot x}{a\cdot v}\right\rfloor ,
+\]
+including all nonnegativity rows. It is at most $n$ since
+at least one count changes by a nonzero integer.
+
+Write $G_j=S F(x+jv)$ and $[L_j,H_j]$ for its bounds.
+For $1\le j\le D$, convexity of $F$ gives
+\begin{equation}\label{eq:linebound}
+             G_j\ge jG_1-(j-1)G_0\ge jL_1-(j-1)H_0 .
+\end{equation}
+Start with $L_0$. For each nonempty ray with $L_1<H_0$,
+lower the result by taking the minimum with
+$D L_1-(D-1)H_0$, unless $G_1=G_0$ is proved. In the tie
+case $G_j\ge G_0$ follows from the first inequality.
+Thus the center minimizes the whole line whenever both
+adjacent comparisons are absent, proved ties or separated
+in its favor.
+
+\paragraph{\emph{A common maximizing argument.}}
+The chosen allocation has $K=1$ if every row has a common
+maximizing argument. The converse follows by taking a
+maximizing point of the full product, whose value is positive.
+The reader can use a separate certificate of this property,
+independently of the tree. We give its tests below.
+
+\paragraph{\emph{Combining the bounds.}}
+At a split use the smaller of the available lower bounds,
+taking all three in a ternary split. Cap the bound at the
+chosen table's lower endpoint $L(X_0)$. If the resulting
+integer is $B_0$, use
+\begin{equation}\label{eq:report}
+ \frac1S\big[\max\{0,B_0-h_*\},\,H-\ell_*\big].
+\end{equation}
+The same formula with $L(X_0)$ in place of $B_0$ bounds
+the chosen log cost. With any open branch use zero as
+the global lower endpoint. An independent proof of unit
+cost gives $[0,0]$ for both intervals.
+
+\begin{prop}[Meaning of a completed proof]\label{prop:reader}
+The bounds from these rules contain the minimum and chosen log
+costs as stated. The checker declares completion only with
+no open branch and a common enclosing interval of width
+at most $2^{-p}$. It declares the choice exact only after
+completion, if unit cost is proved or if every leaf proves
+one of the following.
+\begin{enumerate}
+\item Its lower bound is at least $H$.
+\item Its minimizing point or line center has cost equal to
+that of the choice, with local line minimality certified
+when applicable.
+\end{enumerate}
+The exact conclusion means that the displayed table attains
+the minimum. The cost itself may still be given by an interval.
+\end{prop}
+\begin{proof}
+Each leaf's assertion was proved on a superset of its branch
+or by contradiction on the branch. Induction through the
+exhaustive integer splits proves the bound on $SF$, and
+subtracting the full norm gives \eqref{eq:report}. Under either
+exact leaf condition the branch admits no strict improvement
+over the displayed choice. A certified common maximum proves
+the same conclusion directly.
+\end{proof}
+
+\subsection{Equality without exact transcendental arithmetic}
+
+The checker can prove some equalities using just the roots.
+For unit cost, if each nonempty row is proportional to the
+full count vector, then its modulus is a positive power of
+the modulus of $Q$. If all sites lie in one closed half-plane
+$\operatorname{Re}z\ge0$ or $\operatorname{Re}z\le0$, every
+row reaches its maximum at the same endpoint.
+There is a useful extension of this test.
+Two reflected sites $a+\ii\sqrt h$ and $-a+\ii\sqrt h$ have
+squared product at $y=t^2$ equal to
+\[
+                  y^2+2(h-a^2)y+(h+a^2)^2 .
+\]
+For $1+2(h-a^2)\ge0$, convexity in $y$ gives a maximum at
+$y=1$. Remove any matching pairs of this type within each
+row. If all remaining sites across the rows lie on the same
+side, unit cost follows. The program also tests for a common
+endpoint using Proposition~\ref{prop:peakendpoint}.
+
+For comparing two arbitrary allocations, permuting factors
+and reflecting all their roots preserve the product of
+norms. One can go further by removing the greatest common
+divisor of each nonempty row. If $u=g v$ then
+$\norm{P_u}^2=(\norm{P_v}^2)^g$. Canonicalize the list of
+active sites and counts of $v$ up to reflection, separately
+for each row, and cancel common powers.
+If every remaining
+primitive row has a certified maximizing endpoint, equality
+reduces to comparing two products of positive rational
+bases with integer exponents.
+
+Clear denominators symbolically. In comparing products of
+positive integers, cancel opposite powers of the same base.
+For bases $a,b$ on opposite sides with gcd $g>1$, split
+them into $a/g,b/g$ and the common base $g$, then cancel
+again. Drop ones. A base coprime to every opposite base
+precludes equality. Each split lowers the product of the
+distinct remaining bases by at least a factor two, and only
+a constant number of exponents are added or subtracted per
+step. Hence this equality test is polynomial in the bit
+length, as expected from the general results in \cite{ESY}.
+Failure to certify a tie is never used as evidence of a
+strict inequality.

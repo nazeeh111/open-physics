@@ -1,0 +1,112 @@
+\section{Reproduction and scope}\label{sec:checks}
+
+\subsection{A certificate with at most four records}
+
+The package includes a factorizer for the family \eqref{ra:family}
+with $\lambda=L/(q-1)$. This input format is exact. It specifies
+$a$ by $(1+a)/(1-a)=(2q)^{1/(q-1)}$ without first rounding
+the root. For the middle panel of Figure~\ref{fig:allocation}
+one can run the following two commands in the software directory.
+\begin{verbatim}
+python3 radius.py 4 8 1 1 > table.json
+python3 radius_check.py 4 8 1 1 table.json
+\end{verbatim}
+The four inputs are $k,q,r,D$. A rational limit may be given as
+a fraction such as \texttt{3/4}. Each record contains a count
+triple $(b,u,e)$ for $0,a,-1$ and a repetition count. The reader
+does not import the search program. It checks the exact inventory,
+integrality, degree and radius requirements. For an infeasible
+input the program returns no rows and the reader must prove
+infeasibility.
+
+To read a row as a factor of the normalized response use
+\[
+     F(x)=\frac{x^b(x-a)^u(x+1)^e}{(1-a)^u 2^e}.
+\]
+Multiplying the factors with repetitions gives $P/P(1)$
+exactly. By \eqref{ra:exact} the norm of $F$ is
+$(2q)^{u/(q-1)}$ when $e=0$ and one otherwise. The sum $M$
+of $u$ over rows with $e=0$ must attain the lower bound in
+Proposition~\ref{prop:radius-price}. The reader returns rational
+exponents of $2q$ for $K,K^2,K^4$, and an enclosing interval
+for $\log K$. The displayed commands give $M=5$ and
+$K=16^{5/7}$, with the rows of the figure up to permutation. At $k=q=10^{128}$, $r=k/2$, $D=q/4$ the
+same procedure gives $M=kq/8$ in two records.
+
+\pagebreak
+\paragraph{The log interval.}
+The calculation needs only integers.
+Write $d=\fl{\log_2(2q)}$. Compute the logarithms of $2$ and
+$2q/2^d$, each in $[1,2]$ before taking the logarithm. For an
+argument $v$ in this interval, use $z=(v-1)/(v+1)\le1/3$ and
+\[
+       \log v=2\sum_{j\ge0}\frac{z^{2j+1}}{2j+1}.
+\]
+At scale $2^p$ form $a_0=\fl{2^p z}$ and $a_{j+1}=\fl{z^2a_j}$.
+The scaled power errors are less than $9/8$ by induction.
+Summing $\fl{2a_j/(2j+1)}$ for $0\le j<p$ gives a lower bound
+for $2^p\log v$ with error at most $4p+1$, including a tail
+of at most one unit. Combine these intervals and multiply by
+$M/(q-1)\le k$, rounding outwards. For a requested $t$ bits,
+let $\operatorname{bl}$ denote binary length and take
+\[
+ n_0=t+\operatorname{bl}(k)+\operatorname{bl}(d+1),
+ \qquad p=n_0+\operatorname{bl}(n_0)+10 .
+\]
+The resulting scaled width is at most
+$k(d+1)(4p+1)+2\le2^{p-t}$, which is also checked at run time.
+The allocation and these intervals use polynomially many bit
+operations in the binary input size and $t$. This claim concerns
+the compressed factors. Expanding their coefficients or listing
+all the slots can take much longer.
+
+\subsection{Separate checks}
+
+Table~\ref{tab:tests} summarizes the finite tests. In the small
+allocation comparison, rational sites at or just below the
+canonical tuning allow an additional check. For each row
+multiply out the squared distances and subtract this polynomial
+from the claimed maximum. A nonnegative list of Bernstein
+coefficients proves the inequality on a whole interval.
+Subdivide exactly when necessary. Direct evaluation proves
+attainment. The price per copy changes with the tuning, but
+the integer being minimized is the same by \eqref{ra:exact}.
+The test enumerates all unordered tables, including those that
+give some slots several copies of the endpoint root. It
+compares the optimum at every possible radius step with the
+new factorizer and reader.
+
+\begin{table}[htbp]
+\centering
+\caption{What the accompanying programs test. Each partition
+uses labeled copies only in the two rows involving moved roots.
+The four-peak checks use outward enclosures.}
+\label{tab:tests}
+\smallskip
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+File & Quantity & Count\\
+\midrule
+\texttt{roots.py} & Unordered count tables over 135 inputs & 23,509\\
+ & Radius comparisons, including infeasibility & 2,563\\
+ & Partitions after independent movements & 35,799\\
+\texttt{circles.py} & Additional group-radius minima & 46\\
+\texttt{hinge.py} & Cyclic residue triples & 24,803\\
+\texttt{prices.py} & Pairs in the arithmetic test & 6,391\\
+ & Exact unequal examples & 203\\
+\texttt{peaks.py} & Symmetric examples, $2\le q\le1024$ & 8\\
+\texttt{four\_check.py} & Ordered four-peak values & 72\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The file \texttt{Radius.lean} proves feasibility for arbitrary
+finite lists of multiplicities. It verifies the sharp radius
+example, the whole-interval norm calculation, the reduction
+from monic complex factors to count tables and the exact
+constrained minimum in Section~\ref{sec:radius}. The file also
+treats the normalized estimate \eqref{ra:profile} and the
+finite grid for this family. The later general upper bounds,
+the fine asymptotics, the perturbation results and the software
+are outside this formal proof.

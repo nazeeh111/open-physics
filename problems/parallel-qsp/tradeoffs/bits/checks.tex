@@ -1,0 +1,144 @@
+\section{One finite budget and its certificate}\label{sec:checks}
+
+We give a second estimator for the separated allocation, with
+a different explicit sufficient budget. This one uses enclosures
+of two scalar maxima. It permits an especially close comparison
+with the estimator that retains a sign on success.
+
+\subsection{Centering the effect of mixed indices}
+
+Write $A$ for the separated multiplier. Let $b^+$ enclose
+$AM/2$ from above and $V^+$ enclose $A^2\sup S$ from above.
+For the unsigned variable $X=A J_{\rm s}$,
+\[
+        T\le\EE X\le T+2b^+,\qquad \EE X^2\le V^+.
+\]
+Thus one may estimate $\EE X$ to tolerance
+$e=\eta-b^+>0$ and subtract $b^+$.
+For a sum of $J$ successful trials out of $N$ the resulting
+estimate and a sufficient budget are
+\begin{equation}\label{eq:raw}
+ \widehat T=\frac{6 A J}{N(6+(tA)^2)}-b^+,\qquad
+ t=e/V^+,\qquad
+ N=\left\lceil\frac{2V^+\log(2/\delta)}{e^2}\right\rceil.
+\end{equation}
+
+For completeness this is the fixed-sample second moment rule of
+\cite[(172)]{Tradeoffs} using a Catoni bound
+\cite{Catoni,WR}. For $g(y)=6y/(6+y^2)$ we have
+\[
+              \exp(\pm g(y))\le 1\pm y+y^2/2.
+\]
+Indeed $\log(1+y+y^2/2)-g(y)$ vanishes at zero with derivative
+of the sign of $y^3((y+2)^2+14)$, and $g$ is odd. Therefore
+\[
+          \EE\exp(\pm(g(tX)-t\EE X))\le\exp(t^2V^+/2).
+\]
+Independence and Markov's inequality show that
+$\sum_i g(tX_i)/(Nt)$ differs from $\EE X$ by more than $e$
+with probability at most $2\exp(-Ne^2/(2V^+))$.
+Substitution gives \eqref{eq:raw}. The variable
+$A J_{\rm s}\sigma$ has the same second moment and mean
+$T$, so the same rule for signed successes uses $e=\eta$
+and no centering correction.
+
+\subsection{An example at four slots}
+
+In the separated allocation put $k=4$, $q=16$, $d=\infty$.
+The continuous calculation below yields
+\[
+  5.7763059111569740\cdot10^{-25}
+     < b^\circ < 5.7763059111569741\cdot10^{-25}.
+\]
+At $\eta=1/100$ and $\delta=1/20$ the signed and unsigned
+sufficient budgets from the preceding argument have the
+\emph{same integer ceiling}. Table~\ref{tab:budget} includes
+the more conservative interval guarantee from
+Section~\ref{sec:sample}. The counts concern independent
+trials in the specified experiment. They give upper
+guarantees. We have no finite optimality claim for the counts
+and used no hardware.
+
+\begin{table}[htbp]
+\centering
+\caption{Three sufficient budgets at the same accuracy and confidence.
+Each trial uses four fresh copies.}\label{tab:budget}
+\smallskip
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Readout and estimator & Trials & Copies\\
+\midrule
+Bit, confidence interval & $773\,952\,923\,360\,594$ & $3\,095\,811\,693\,442\,376$\\
+Bit, centered transform & $52\,383\,689\,825\,805$ & $209\,534\,759\,303\,220$\\
+Bit and success sign, transform & $52\,383\,689\,825\,805$ & $209\,534\,759\,303\,220$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As a reproducible arithmetic example, feed $J=56\,000$
+and the second trial count into the centered rule.
+The estimate lies in
+$[0.861838559256541186,0.861838559256541187]$.
+This checks how a count is processed. Its statistical guarantee
+concerns the random count from a state.
+
+\paragraph{\emph{Continuous certification.}}
+The accompanying \texttt{bit\_example.py} evaluates both maxima
+using rational Bernstein subdivision. For $S$ the largest
+eigenvalue $x\ge1/2$ and the remaining mass $1-x$ suffice,
+since the two slot effects increase on $[0,1/2]$.
+If every eigenvalue is at most $1/2$, take two equal masses.
+For $E$ use Proposition~\ref{pb:merge}.
+For each polynomial on $[a,b]$, substitute
+$x=(1-t)a+tb$, writing each factor as an affine combination in
+$1-t,t$. At total degree $D=k(n+2)$ divide the coefficients
+of $(1-t)^{D-i}t^i$ by $\binom Di$ to get Bernstein controls.
+Their maximum is an upper bound, and endpoints give lower bounds.
+Repeated midpoint subdivision of a cell with greatest upper bound
+isolates each maximum. For the ambiguity a further computation
+excludes $x\ge4/5$ as a maximizer of $E_2$. At any remaining
+maximizer
+\[
+       S_2(x)\le(4/5)^{120}
+          < \left(\frac{31}{33}\right)^{62}66^{-4}
+          =\max h .
+\]
+Thus \eqref{pb:sharpness} applies. The code computes
+$V^+$ to relative error at most $10^{-24}$ and $b^+$ to
+relative error at most $10^{-40}$.
+It bounds $\log40=5\log2+\log(5/4)$ by truncating
+$2\sum_{j\ge0}z^{2j+1}/(2j+1)$ at 24 terms for
+$z=1/3,1/9$ and using geometric tail bounds.
+
+The lower and upper endpoint products for the trial count,
+using the signed tolerance at the lower end and the reduced
+unsigned tolerance at the upper end, round up to the same
+integer. This proves the equality of ceilings without replacing
+any maximum by a grid estimate.
+
+\subsection{Reproduction and limits}
+
+The source archive contains six Python programs using only
+the standard library. From its \texttt{anc/} directory run
+\begin{verbatim}
+python3 -BSO software/spectrum.py
+python3 -BSO software/figures.py
+python3 -BSO software/bit_tests.py
+python3 -BSO software/peak_check.py
+python3 -BSO software/bit_example.py --successes 56000
+python3 -BSO software/plain_estimator.py 4 16 1/100 1/20
+\end{verbatim}
+The first program checks the span, conic, interpolation and limiting
+spectra. It tests the tangent in \eqref{ab:flow} at twelve rational
+points with smaller spacings for moderate degrees. Existence on a
+time interval is proved analytically. The next two check the
+figures, merging, confidence intervals and a matched pair near
+the threshold. The fourth independently verifies the two maxima
+using the variable $x(1-x)$ and a single sign change in each
+transformed derivative. The last two reproduce Table~\ref{tab:budget}
+and accept success counts.
+
+The exact moment equivalence leaves the conditioning of recovery
+open. Equation~\eqref{ab:stat} retains a separation problem over
+spectra. All lower bounds concern only the retained bit.
+Individual slot outcomes or a cycle sign can change the problem.

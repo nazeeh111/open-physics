@@ -1,0 +1,150 @@
+\section{One filter at twelve degree caps}\label{sec:filter}
+
+Fix the width at two and take
+\[
+ P(x)=(x-1)(x+1)^{22},\qquad
+ R(x)=P(x)^2/\norm{P}^2 .
+\]
+The response vanishes at one and peaks at $x_0=21/23$.
+For example, at the density matrix
+$\rho=\operatorname{diag}(x_0,1-x_0)$ the target
+$\operatorname{Tr}(\rho^2R(\rho))$ is at least $(21/23)^2$.
+For a pure state it vanishes. Changing $q$ leaves both
+the response and the target unchanged.
+
+For $12\le q\le23$, use factors
+$(x-1)(x+1)^{q-1}$ and $(x+1)^{23-q}$. Set
+\[
+ p_j=\frac1j(1-1/j)^{j-1}.
+\]
+The first norm is $2^q p_q$, the second is $2^{23-q}$,
+and the full norm is $2^{23}p_{23}$. Thus $K=p_q/p_{23}$.
+This is optimal since the factor containing the singleton
+must have some degree $j\le q$, giving ratio $p_j/p_{23}$,
+and $p_j$ decreases. Indeed the derivative of $\log p_j$
+for real $j>1$ is $\log(1-1/j)<0$.
+
+\input{filter-figure}
+
+\subsection{What the trial budget means}
+Suppose we can implement the two local tests whose success effects are
+\[
+                 E_i=P_i(\rho)^\dagger P_i(\rho)/\norm{P_i}^2 .
+\]
+Initialize the control in $|+\rangle$. Apply the controlled swap
+to two copies of $\rho$ before their local tests, then measure
+the control in the $X$ basis. Let
+$\sigma\in\{1,-1\}$ be the sign and $J$ the joint success
+indicator. For this order of operations
+\cite{Martyn,Tradeoffs},
+\[
+ \mathbb E[\sigma J]
+ =\Re\operatorname{Tr}\big((\rho E_1\otimes\rho E_2)
+                               \operatorname{SWAP}\big)
+ =K^{-2}\operatorname{Tr}(\rho^2 R(\rho)).
+\]
+The first equality uses the two off-diagonal control blocks.
+The second uses $\operatorname{Tr}((A\otimes B)\operatorname{SWAP})
+=\operatorname{Tr}(AB)$ and commutativity with $\rho$.
+The sample mean of $K^2\sigma J$ is unbiased.
+Its summands lie in $[-K^2,K^2]$, so Hoeffding's inequality
+\cite{Hoeffding} gives the sufficient number of independent trials
+\[
+                 N=\ceil{2K^4\log(2/\alpha)/\varepsilon^2}
+\]
+for error at most $\varepsilon$ except with probability $\alpha$.
+Each trial uses two input copies.
+For $\varepsilon=1/100$ and $\alpha=1/20$ the counts are
+\[
+\begin{array}{rrrr}
+\toprule
+ q & K\ \text{(rounded)} & N&\text{Input copies}\\
+\midrule
+ 12&1.95698&1\,082\,101&2\,164\,202\\
+ 16&1.45175&327\,708&655\,416\\
+ 20&1.15388&130\,787&261\,574\\
+ 23&1.00000&73\,778&147\,556\\
+\bottomrule
+\end{array}
+\]
+These are guarantees from a range bound. They do not assert
+necessity, nor do they include synthesis, query or state-preparation
+costs. The degree cap bounds the local amplitude degree. A
+particular circuit convention can impose further restrictions.
+
+\subsection{How to check the examples}
+
+The script \texttt{filter.py} reproduces the trial counts and norm ratios
+from rational powers, checking every ceiling by bounding
+$\log40=5\log2+\log(5/4)$ with positive series.
+The examples also pass through a separate continuous norm calculation.
+
+\paragraph{\emph{Verification for two supplied sites.}}
+Given a certificate from \texttt{universal.py}, the reader
+\texttt{norms.py} first verifies the counts using
+Theorem~\ref{thm:universal-split}. For rational real and
+imaginary parts of the two roots it can then return
+a certified interval for the optimal log ratio.
+Write $z_j=a_j+\ii b_j$, $Q_j(x)=(x-a_j)^2+b_j^2$.
+For a nonempty factor with counts $u_j$, omit zero counts
+from all sums and products. Every interior maximum of
+positive modulus is a zero of
+\[
+ H(x)=\sum_j u_j(x-a_j)\prod_{\ell\ne j}Q_\ell(x)
+\]
+by logarithmic differentiation. This nonzero polynomial
+has degree at most three. On each cell write $H$ in the
+Bernstein basis, whose functions are positive in the interior.
+Discard cells whose coefficients all have one weak sign.
+Bisect the others with exact arithmetic, recording zeros at
+split points and retaining the two original endpoints. At
+the chosen depth keep every unresolved cell.
+
+A sample at the midpoint gives a lower bound on the cell
+maximum. An upper bound uses the larger endpoint value
+of each quadratic separately. For singleton cells take the
+point itself. Ignore zero samples in logarithmic lower bounds
+and omit singleton cells of zero modulus. These enclosures
+converge to the log norm as the depth increases and arithmetic
+precision increases. Indeed each retained interval at the
+final depth has length tending uniformly to zero. The products of
+component maxima differ from the sampled products by an amount
+tending uniformly to zero, by continuity for the given input.
+The global maximum is positive.
+
+For a requested $b$ bits let
+$p=b+\lfloor\log_2 n\rfloor+4$. At scale $2^p$ the reader
+encloses each half logarithm within two integer units.
+For any positive rational input remove a power of two, then use
+\[
+             \log\frac{1+z}{1-z}
+                   =2\sum_{i\ge0}\frac{z^{2i+1}}{2i+1},
+                  \qquad 0\le z\le1/3 .
+\]
+The omitted tail starting at $z^h$ is at most $3z^h$.
+Outward integer arithmetic with successively more guard bits
+achieves the precision since the power recurrence has ratio
+at most $1/9$, and rounding errors in the sum grow at most
+linearly in the number of terms.
+For a factor of degree $d$ double the subdivision depth
+until the interval has width at most $4d$ units. This terminates.
+At fixed $p,d$ the exact gap between the global upper and lower
+log bounds tends to zero with the mesh. The two outward rounding
+errors contribute at most $4d$ units in total, so eventually
+the integer width is less than $4d+1$.
+Thus adding the log norms with repetitions and subtracting the full
+log norm gives an interval of width at most $8n\,2^{-p}\le2^{-b}$.
+The count search uses no such subdivision.
+
+\paragraph{\emph{Independent finite tests.}}
+At a fixed cap there are finitely many possible positive-degree
+fractions $i/d$. On these fractions every convex function agrees
+with a piecewise linear convex interpolant. Subtracting an affine
+function leaves a nonnegative combination of the hinges
+$(v-t)_+$ at the interior knots. This reduces simultaneous
+optimality on a fixed grid to a finite calculation. The supplied
+tests compare the returned counts with 166,705 independently
+optimized hinge objectives and enumerate 84,775 unordered
+tables in a second check. Separate norm tests expand the full
+squared polynomial on 188 small inputs. These checks supplement
+the proofs and do not determine the asymptotics.

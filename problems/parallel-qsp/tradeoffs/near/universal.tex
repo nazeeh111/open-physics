@@ -1,0 +1,274 @@
+\section{An optimal split independent of the two locations}
+\label{sec:universal-split}
+
+For two distinct roots there is one choice of the counts that
+works for \emph{every} pair of locations. No numerical comparisons
+between polynomial norms are needed to find it. The factors may
+have unequal degrees, and increasing the number of slots can help
+a particular input.
+
+Represent a slot by the integer pair $p=(d,i)$, where $d$ is
+its degree and $i$ counts copies of the first root. Write $d_p=d$.
+The admissible pairs are
+\[
+            \mathcal D_q=\{(d,i)\in\mathbb Z^2:0\le i\le d\le q\}.
+\]
+The polygon underlying these pairs is defined by a totally
+unimodular matrix, since its three constraint normals have entries
+in $\{0,\pm1\}$ and pairwise determinants $\pm1$.
+The integer Carath\'eodory property
+\cite[Theorem~6]{Caratheodory} already supplies feasible
+allocations on at most three pairs. We need to choose three
+pairs that also minimize a whole family of objectives.
+
+For a real convex function $f$ on $[0,1]$ define
+$C(d,i)=d f(i/d)$ if $d>0$, and $C(0,0)=0$.
+This function is positively homogeneous and subadditive on
+the entire cone $0\le i\le d$. For roots $z_1,z_2$, take
+\[
+ f(v)=\sup_{\substack{x\in[-1,1]\\x\ne z_1,z_2}}
+               \big(v\log|x-z_1|+(1-v)\log|x-z_2|\big).
+\]
+Then $C(d,i)$ is the log norm of the corresponding monic factor.
+The deleted points do not change the supremum by continuity of
+the modulus, even when one count is zero.
+
+\begin{thm}\label{thm:universal-split}
+For integers $0\le m\le n\le kq$ with $n,k,q$ positive,
+one can choose $k$ pairs of total $(n,m)$ in $\mathcal D_q$
+which simultaneously minimize the sum of $C$ for all convex $f$.
+At most three distinct pairs are used, including any empty pair.
+The algorithm takes $O(\log(2q))$ integer arithmetic operations,
+including divisions, on $O(\log(2kq))$-bit numbers.
+A certificate consists of three pairs of integers which
+may be the rows themselves. Given the compressed allocation,
+it takes a constant number of integer operations to check.
+\end{thm}
+
+\paragraph{\emph{The seventy-two roots revisited.}}
+For $n=72,m=28,q=9$, put
+$p=(8,3),\ t=(7,3),\ r=(5,2)$.
+Figure~\ref{fig:univ-example} shows how the same three pairs
+give optimal choices at three different widths.
+The last column shows $E=\sum(i-md/n)_+$, summed over all
+slots, where $u_+=\max(0,u)$. This is the sum of $C$ for the
+convex function $f(v)=(v-m/n)_+$. Section~\ref{sec:cap-exact-two}
+connects $E$ to the worst norm ratio at fixed counts.
+\[
+ \begin{array}{ccccr}
+ \toprule
+ k&\text{Copies of }p&\text{Copies of }t&\text{Copies of }r&E\\
+ \midrule
+ 10&6&2&2&2/3\\
+ 11&5&1&5&5/9\\
+ 12&4&0&8&4/9\\
+ \bottomrule
+ \end{array}
+\]
+For $k\ge12$ the last split remains optimal with added empty
+slots. The certificate below then uses $(8,3),(5,2),(0,0)$.
+At $k=8$ the cap forces degree nine in every slot and the minimum
+of $E$ is two.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=1.12cm,font=\small,
+                    every node/.style={inner sep=2pt}]
+\definecolor{univink}{RGB}{18,42,64}
+\definecolor{univteal}{RGB}{0,99,101}
+\definecolor{univred}{RGB}{170,58,24}
+\foreach \x in {4,...,9}{
+  \draw[black!13] (\x,1)--(\x,4);
+  \node[univink,below] at (\x,0.95) {\x};
+}
+\foreach \y in {1,...,4}{
+  \draw[black!13] (4,\y)--(9,\y);
+  \node[univink,left] at (3.93,\y) {\y};
+}
+\draw[univink!65] (4,4)--(4,1)--(9,1);
+\draw[univteal,fill=univteal!9,line width=1.05pt]
+  (8,3)--(7,3)--(5,2)--cycle;
+\draw[black!57,line width=.65pt,densely dashed] (4,1.55556)--(9,3.5);
+\foreach \x in {4,...,9}{
+ \foreach \y in {1,...,4}{
+   \fill[univink] (\x,\y) circle (.95pt);
+ }
+}
+\foreach \x/\y/\lab in {5/2/r,7/3/t,8/3/p}{
+ \fill[univteal] (\x,\y) circle (2.4pt);
+ \node[above=2pt,univteal!70!black,font=\small\boldmath] at (\x,\y) {$\lab$};
+}
+\foreach \x/\y/\lab in {7.2/2.8/10,6.54545/2.54545/11,6/2.33333/12}{
+ \fill[univred!90!black] (\x,\y) circle (2pt);
+ \draw[univred!85!black,line width=.55pt] (\x,\y)--++(.25,-.47)
+          node[below,font=\footnotesize\bfseries,fill=white,inner sep=.9pt] {$\lab$};
+}
+\node[univink] at (6.5,.23) {Slot degree $d$};
+\node[univink,rotate=90] at (3.26,2.5) {First count $i$};
+
+\begin{scope}[xshift=7.2cm]
+\foreach \y/\lab in {1/0,2.4/1,3.8/2}{
+ \draw[black!13] (4,\y)--(8,\y);
+ \node[univink,left] at (3.93,\y) {$\lab$};
+}
+\draw[univink!65] (4,4)--(4,1)--(8,1);
+\foreach \x/\lab in {4/8,4.8/9,5.6/10,6.4/11,7.2/12,8/13}{
+ \node[univink,below] at (\x,.95) {$\lab$};
+}
+\draw[univteal,line width=1.05pt]
+ (4,3.8)--(4.8,2.08889)--(5.6,1.93333)--(6.4,1.77778)
+       --(7.2,1.62222)--(8,1.62222);
+\foreach \x/\y in {4/3.8,4.8/2.08889,5.6/1.93333,6.4/1.77778,7.2/1.62222,8/1.62222}{
+ \fill[univred] (\x,\y) circle (1.9pt);
+}
+\node[univink] at (6,.23) {Available slots $k$};
+\node[univink,rotate=90] at (3.26,2.5) {Minimum of $E$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two root types with $72$ copies in all, of which $28$
+belong to the first type. On the left, the mean pair $(72,28)/k$
+for each marked width lies in the shaded triangle. Its vertices
+give the three slot types in the table. On the right, increasing
+the width past twelve leaves the minimum discrepancy unchanged.}
+\label{fig:univ-example}
+\end{figure}
+
+\subsection{Why three pairs certify optimality}
+
+Write $[p,t]$ for the determinant with columns $p,t$.
+The certificate is a triple $p,t,r\in\mathcal D_q$ satisfying
+\begin{equation}\label{univ:certificate}
+ \begin{gathered}
+ D=[p,t]>0,\qquad x=[r,t]\ge0,\quad y=[p,r]\ge0,\quad x+y=D-1,\\
+ d_r<\min(d_p,d_t),\qquad d_p+d_t-d_r>q .
+ \end{gathered}
+\end{equation}
+For any admissible pair $s=\alpha p+\beta t$, put
+$h=D(1-\alpha-\beta)$ and
+\[
+ G(s)=\alpha C(p)+\beta C(t)-C(s).
+\]
+We claim $G(s)\le hG(r)$. Since $h$ is affine in $s$, this is
+an affine lower bound on $C$ with equality at $p,t,r$.
+Indeed the affine price $\alpha C(p)+\beta C(t)-hG(r)$
+has the same total on every allocation, since $k,n,m$ are fixed.
+Thus any feasible allocation using just the three contacts is optimal. If $xy=0$, then $r$ lies on a bounding ray
+and $G(r)=0$. The bound is then exact on both rays through
+$p,t$, including the origin.
+
+To prove the claim, note $r=(xp+yt)/D$, so $G(r)\ge0$.
+The vectors $p-r,t-r$ have determinant $D-x-y=1$.
+Thus $h$ is integral and so are $a,b$ in
+\[
+                  s=a p+b t+h r,\qquad a+b=1-h.
+\]
+Indeed these are the affine coordinates in a triangle of
+determinant one.
+
+If $h>0$, first suppose $\alpha,\beta\ge0$. Both are less
+than one since their sum is $1-h/D$. Thus $a=\alpha-hx/D$
+and $b=\beta-hy/D$ are nonpositive integers. The relation
+$h r=s+(-a)p+(-b)t$ and subadditivity imply $G(s)\le hG(r)$.
+If either $\alpha$ or $\beta$ is negative, subadditivity after
+moving its term to the other side yields $G(s)\le0$.
+
+If $h\le0$, write $j=-h$ so $s+jr=a p+b t$.
+The integers $a,b$ cannot both be positive, since that would give
+\[
+ d_s=d_r+a(d_p-d_r)+b(d_t-d_r)\ge d_p+d_t-d_r>q .
+\]
+For example, when $a\le0$, the identity
+$s+jr+(-a)p=bt$ gives
+$C(s)+jC(r)-aC(p)\ge bC(t)$ by subadditivity.
+Rearranging proves the claim. The other case is symmetric.
+The argument uses no strict convexity or regularity assumptions.
+
+\subsection{Finding the triangle}
+
+Keep the average $v=(n,m)/k$ in the closed triangle with
+vertices $0,p,t$. Initially put
+\[
+ i=\min(q-1,\lfloor qm/n\rfloor),\qquad
+ p=(q,i),\quad t=(q,i+1),\quad r=(q-1,i).
+\]
+These satisfy \eqref{univ:certificate}, with $D=q$.
+Write
+\[
+ (n,m)=\frac{a p+b t}{D},\qquad
+ a=[(n,m),t],\quad b=[p,(n,m)],\quad z=kD-a-b.
+\]
+Here $a,b,z$ are nonnegative integers.
+
+If $x=0$ then $D r=(D-1)t$, so $t/D$ is integral.
+Moreover $a/D$ is integral since $a=[(n,m),t]$.
+Use $a/D$ copies of $p$. Spread $b$ copies of $t/D$ as
+evenly as possible among the remaining slots. They fit because
+$b\le kD-a$. At most two distinct sizes occur on this ray.
+If no slot remains, $b=0$ and there is nothing to distribute.
+The case $y=0$ is symmetric. The exactness on both rays
+proves optimality.
+
+Otherwise, if $a\ge zx$ and $b\ge zy$, use
+\[
+             \frac{a-zx}{D},\quad \frac{b-zy}{D},\quad z
+\]
+copies of $p,t,r$ respectively. They sum to $k$ and are integers
+by the determinant-one argument above. This is precisely the
+case $v\in\operatorname{conv}\{p,t,r\}$.
+
+In the remaining case $v$ belongs to at least one of the two
+inner triangles with vertices $0,p,r$ or $0,r,t$.
+Choose the first when $ay\ge bx$, the second otherwise.
+In the first case the failed stopping test implies $b<zy$.
+Substituting $t=(Dr-xp)/y$ gives
+\[
+      (n,m)=\frac{ay-bx}{Dy}p+\frac{b}{y}r.
+\]
+Both coefficients are nonnegative and their sum is
+$k-(zy-b)/(Dy)<k$, verifying containment. For the first
+triangle retain $p$, replace $t$ by $r$ and replace $r$ by
+\[
+                 r'=(c+2)r-t-cp,\qquad c=\lfloor x/y\rfloor .
+\]
+For the second interchange $p,t$ and $x,y$ in this rule,
+preserving the original order of the two rays.
+For the first choice the new determinants are
+$D'=y$, $x'=x-cy$ and $y'=y-1-x'$.
+Thus $r'$ is in the new cone. Its degree is
+$2d_r-d_t-c(d_p-d_r)<d_r$ and
+$d_p+d_r-d_{r'}\ge d_p+d_t-d_r>q$.
+The certificate conditions persist and $D$ decreases.
+The second choice follows by symmetry.
+
+\paragraph{\emph{Skipping long runs.}}
+If $x\ge y$ and the first triangle is chosen, the new
+determinant is at most $D/2$. If $x<y$, then $c=0$.
+Consecutive steps of this last kind fix $p$ and $x$.
+After $j$ such steps the other two vertices are
+\[
+       t_j=t+j(r-t),\qquad r_j=t+(j+1)(r-t),
+       \qquad y_j=y-j(x+1).
+\]
+Choose the largest integer $0\le j\le\lfloor y/(x+1)\rfloor$
+such that $v$ lies in the triangle with vertices $0,p,t_j$.
+Indeed, with $\Delta=a-[(n,m),r]$, this test amounts to
+\[
+ a_j=a-j\Delta\ge0,\qquad b_j=b\ge0,\qquad
+ z_j=z-j\big(k(x+1)-\Delta\big)\ge0 .
+\]
+Here $D_j=D-j(x+1)>0$. Thus a constant number of integer
+divisions suffices to find the last feasible $j$.
+These triangles are nested. A boundary tie may proceed into
+either adjacent triangle because both give valid certificates.
+
+If this run ends before $y_j\le x$, either the algorithm
+terminates or the next step takes the opposite side, with new
+determinant $x<D/2$. If $y_j\le x$ then either next side
+has determinant at most $x<D/2$ as well. Apply the symmetric
+rule for a run fixing $t$. Thus the determinant halves within
+at most two updates whenever there are two further updates.
+All integers have the asserted bit length, proving
+Theorem~\ref{thm:universal-split}. The program
+\texttt{universal.py} performs this search using integer divisions.
+Its verifier checks \eqref{univ:certificate}, the inventory
+and the contacts without repeating the search.

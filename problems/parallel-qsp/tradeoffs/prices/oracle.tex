@@ -1,0 +1,272 @@
+\section{Continuous norms and rational test points}\label{sec:peakoracle}
+
+The same point that certifies a large norm can give a linear
+lower bound at many other count vectors. To use it there,
+we must avoid every real site, including sites absent from the
+current product. We adapt the derivative subdivision and Markov
+estimate of \cite[Section~10]{Quantitative}. We keep the
+logarithm of the \emph{unsquared} norm and return the test points
+as well as a certified interval.
+
+Write $z_i=a_i+\mathrm i b_i$ for the distinct sites,
+$a_i,h_i=b_i^2\in\mathbb Q$, $b_i\ge0$. Only the squared
+height $h_i$ is needed in the computations. Here $n$ denotes
+the degree in this single row and $p$ the local working
+precision. For a nonnegative integer
+row $u=(u_i)_{i=1}^s$ put
+\[
+ n=\sum_i u_i,\qquad
+ P_u(x)=\prod_i(x-z_i)^{u_i},\qquad
+ f(u)=\log\max_{-1\le x\le1}|P_u(x)|.
+\]
+A zero exponent omits the factor. At a point avoiding all sites
+write $L_i(x)=\log|x-z_i|$. For a nonnegative real row $v$,
+extend $f(v)$ by the supremum of $\sum_i v_i L_i(x)$ over
+such points in the interval. This agrees with the definition
+at integer rows by continuity of the product.
+
+\begin{prop}\label{prop:peakoracle}
+For any integer $p\ge0$ the routine \texttt{row} returns integers
+$\ell,h$ and a rational point $x\in[-1,1]$ avoiding every site,
+with
+\begin{equation}\label{eq:peakwidth}
+ \ell\le 2^p\sum_i u_iL_i(x)\le 2^p f(u)\le h,\qquad h-\ell\le2.
+\end{equation}
+The routine \texttt{probes} returns at most $s+1$ rational
+points in the interval avoiding all sites, including the
+witness $x$. For any rational $x$ in the interval avoiding
+the sites and any integer $t\ge0$, \texttt{values} returns integers
+$c_i$ with
+\begin{equation}\label{eq:peakvalues}
+              c_i\le 2^t L_i(x)\le c_i+2 .
+\end{equation}
+The bit cost is polynomial in the binary input length and the
+requested precisions. In particular, $2^{-t}\sum_i v_i c_i$
+is a lower bound on $f(v)$ for \emph{every} nonnegative row $v$.
+\end{prop}
+
+\begin{proof}
+The empty product has log norm zero. Use zero as the point
+unless it is a real site, in which case use $1/(2D)$, where
+$D$ is the least common multiple of the denominators of all
+real sites in $[-1,1]$, or one for the empty list. In the
+rest of the norm calculation let $n>0$.
+
+\paragraph{\emph{Finding the possible maxima.}}
+Use only sites with $u_i>0$ in the logarithmic derivative.
+Write $L_i'=N_i/D_i$, where
+\[
+ (N_i,D_i)=
+ \begin{cases}
+ (1,x-a_i),&b_i=0,\\
+ (x-a_i,(x-a_i)^2+b_i^2),&b_i>0 .
+ \end{cases}
+\]
+The derivative of the log modulus has numerator
+\[
+             H=\sum_i u_i N_i\prod_{j\ne i}D_j
+\]
+over the product of the active denominators. If $r$ active
+sites are real and $c$ nonreal, the leading coefficient of
+$H$ is $n$ and its degree is $d=r+2c-1$. The implementation
+clears denominators by positive factors.
+
+Cut the interval at the interior active real sites. These
+are zeros of the product. On each open gap multiply $H$ by
+the sign of the common denominator. Call the resulting
+polynomial $A$. Its sign gives the direction of change.
+If all active sites are real, the logarithmic derivative
+is strictly decreasing on each gap since its derivative is
+$-\sum_i u_i/(x-a_i)^2$. Thus each gap needs only its
+maximizing endpoint or its unique interior crossing from
+positive to negative.
+
+Otherwise write $A$ in the Bernstein basis of degree $d$ on
+each gap. After mapping the gap to $[0,1]$, the power term
+$y^j$ has Bernstein coefficient $\binom ij/\binom dj$ at
+$i\ge j$ and zero elsewhere. Drop zero coefficients when
+reading signs. The first and last signs are the signs just
+inside the ends. Include a domain endpoint when the product
+decreases into the interval there. Active real zeros cannot
+be maxima.
+
+With no sign change the open interval has no critical point.
+With one sign change there is a unique interior crossing.
+Indeed, substituting $y=w/(1+w)$ and clearing $(1+w)^d$
+gives the same coefficient signs in increasing powers of
+$w$. Dividing by the power at the first change leaves a
+strictly monotone function for $w>0$ with opposite signs
+at the two ends. Keep the crossing if it goes from positive
+to negative. For more changes bisect until one of these
+rules applies or the length threshold below is reached.
+If a bisection point is a zero of $A$, test its two one-sided
+signs and keep it when they go from positive to negative.
+This includes maxima at multiple zeros of $A$.
+
+The sum of sign variations over all simultaneous subintervals
+is at most $d$. To see this, form the two Bernstein lists
+after a split by successive weighted averages of neighbors.
+Inserting each average between its parents cannot increase
+variation, nor can deleting interior entries. Applying these
+operations to the rows of the averaging triangle, retaining
+the two ends at every step, gives the two child lists joined
+at the common endpoint. If the one-sided signs there differ,
+one variation is spent at that point. This argument applies
+also to the initial cuts, before multiplying each list by
+its own sign. A list and its negative have the same variation.
+Hence there are at most $d$ cells to split per level.
+For the total number of probes concatenate the terminal lists,
+including the discarded cells and the ones sent to the
+single-crossing routine. Before the gap sign corrections there
+are at most $d$ variations. Sign corrections add at most $r$,
+one per real cut. Add a $+$ before the list and a $-$ after it.
+There are at most $d+r+2\le 2s+1$ changes, hence at most $s+1$
+from $+$ to $-$. Domain endpoint probes consume outer changes.
+At an interior active real site $a_i$ the term $u_i/(x-a_i)$
+forces signs $-,+$, so the cut itself adds no such probe.
+A retained split point uses a change between adjacent lists.
+A single crossing uses a change within its list, and every
+unresolved cell has two or more changes and thus one downward
+change. No two probes use the same downward change.
+
+\paragraph{\emph{Precision and avoidance.}}
+Let $\beta$ be the bit length of $n$, and put
+\[
+        j=\lceil p/2\rceil+2\beta+4,\qquad G=D\,2^j .
+\]
+Work on the integer grid in the coordinate $Gx$. At a unique
+crossing maintain a bracket by exact signs. The program may
+try integer Newton steps, using a proposal only as a new test
+point inside the bracket. After a bounded number of attempts
+it uses bisection. Take an exact zero if found, otherwise
+the midpoint once the bracket has grid length one. For a
+cell with several sign changes use its midpoint once its
+grid length is at most $2D$. This occurs within $j$ levels,
+since the original gaps have length at most $2G$ and their
+grid lengths are multiples of $2^j$.
+
+All proposed points are multiples of $1/(2G)$. If one is a
+real site, displace it by $G^{-2}$ to the right, or to the
+left at $1$. Real sites in the interval are multiples of
+$1/D$, so the new point lies in the interval and avoids
+every site. Every interior local maximum is within
+$2^{-j}+G^{-2}<2^{1-j}$ of a returned point. An unresolved
+cell can represent several maxima. A maximizing domain
+endpoint moves by at most $G^{-2}$.
+
+Apply Markov's inequality \cite{Markov} to $S=|P_u|^2$ on $[-1,1]$.
+Writing $M=\max S$, we have
+\[
+ \max |S'|\le4n^2 M,\qquad \max |S''|\le16n^4 M.
+\]
+At an interior maximum the first derivative vanishes. Taylor's
+formula there, or the first derivative estimate at a domain
+endpoint, gives
+\[
+  1-\frac{\max_{\rm probes}S}{M}
+    \le\max\{8n^4\,2^{2-2j},\,4n^2/G^2\}< 2^{-p-3}.
+\]
+For $0\le v\le1/2$, $-\tfrac12\log(1-v)\le v$. Thus the
+best probe loses at most $2^{-p-3}$ in the unsquared log norm.
+This estimate is relative to the global maximum. It makes no
+relative accuracy assertion for a smaller local peak.
+
+\paragraph{\emph{Logarithms of distances.}}
+For a positive squared distance write it exactly as $2^e y$
+with $1\le y<2$ and put $k_0=\lfloor128y\rfloor$. Evaluate
+half the logarithms of $2$, $k_0/128$ and $128y/k_0$,
+with multiplier $e$ on the first term. For each argument $v$
+use
+\[
+ \tfrac12\log v=\sum_{i=0}^{m-1}\frac{z^{2i+1}}{2i+1}+R_m,
+ \qquad z=\frac{v-1}{v+1},\qquad
+ 0\le R_m\le\frac{z^{2m+1}}{(2m+1)(1-z^2)} .
+\]
+At working precision $P$ use $m=\lceil P/3\rceil$ for the
+first two arguments, since $z\le1/3$, and $m=\lceil P/16\rceil$
+for the last since $z<1/257$. In either case the tail is
+less than one unit of $2^{-P}$.
+
+Round $z$ down, square the rounded value and round down,
+and use this square to form successive odd powers, rounding
+every product and summand down. The square error is at most
+$1+2/3$ units. An odd-power error of $w$ units becomes at most
+$1+w/9+(1+2/3)/3$ units, hence stays below three.
+The sum is therefore low by at most $4m+1$ units including
+the tail. Use the upper endpoint for the logarithm of two
+when $e<0$. For $P=t+g$, increase the guard length $g$ until
+the sum of the three error bounds, with the first multiplied
+by $|e|$, is at most $2^g$. Rounding the lower endpoint down
+to $t$ bits gives \eqref{eq:peakvalues}. Doubling $g$ suffices
+since the error bound grows at most linearly in $P$ for fixed
+$e$.
+
+\paragraph{\emph{Combining the bounds.}}
+Use $t=p+b$, $b=\beta+2$. Choose a probe maximizing the
+integer score $A_*=\sum_i u_i c_i$. Return
+\[
+      \ell=\left\lfloor A_*/2^b\right\rfloor,\qquad
+      h=\left\lceil (A_*+2n+2^{b-3})/2^b\right\rceil .
+\]
+The terms added to the score cover the logarithm errors and
+the possible loss between probes. Since $2n/2^b<1/2$,
+the width after rounding is at most two. This proves
+\eqref{eq:peakwidth}.
+
+There are at most $d$ intervals needing further subdivision
+at each level. The Bernstein coefficients on either half
+come from neighboring averages with a common factor $2^d$
+clearing denominators at each step. The initial grid,
+the derivative coefficients and all later controls have
+polynomial bit lengths. Each unique crossing needs at most
+$O(1+\log G)$ sign evaluations including the limited Newton
+attempts. The logarithm series and all rational operations
+also use polynomial bit time. No list of individual root
+copies is required.
+\end{proof}
+
+\paragraph{\emph{Certifying an exact endpoint.}}
+If two rows have a common maximizing point then their product
+norm equals the product of their norms. We can certify this
+equality at a domain endpoint without deciding whether two
+logarithmic enclosures represent the same number.
+
+\begin{prop}\label{prop:peakendpoint}
+Whenever \texttt{endpoint} returns $a\in\{-1,1\}$,
+$|P_u(a)|=\max_{[-1,1]}|P_u|$. The routine may return
+\texttt{None} when a comparison is unresolved.
+\end{prop}
+\begin{proof}
+For $n=0$ return $-1$. Otherwise use $G,t,b$ from the preceding
+proof. Omit an endpoint that is an active zero. For each other
+endpoint $a$ define its marker as $a$ itself unless it is an
+inactive real site, in which case the marker is
+$a(1-G^{-2})$. Test $a$ only if its marker is in the list.
+Evaluate a lower score $A(a)$ at the \emph{original} endpoint
+using just the active terms of \eqref{eq:peakvalues}.
+For every other probe $y$ use its usual lower score $A(y)$.
+Return $a$ only when
+\begin{equation}\label{eq:peakendpoint}
+         A(a)>A(y)+2n+2^{b-3}
+           \qquad\text{for every probe $y$ except the marker.}
+\end{equation}
+
+An interior maximum always has a representative distinct from
+both endpoint markers. Indeed an exact interior crossing or a
+midpoint of a positive-length bracket or cell initially lies
+at least $1/(2G)$ from either endpoint. This includes a cell
+abutting the endpoint, even if several stationary points
+inside it have not been separated. Moving the point by at most
+$G^{-2}$ leaves distance at least $1/(2G)-G^{-2}>G^{-2}$,
+since $G\ge64$. An interior crossing arbitrarily close to
+$a$ therefore cannot be discarded with the marker of $a$.
+
+If any point other than $a$ were a global maximum, the
+preceding coverage and Markov estimates would give a probe
+$y$ distinct from the marker with
+\[
+     2^t f(u)\le A(y)+2n+2^{b-3}<A(a)\le 2^t f(u).
+\]
+This is impossible. In particular a successful test on a
+nonconstant product proves uniqueness as well as attainment.
+\end{proof}

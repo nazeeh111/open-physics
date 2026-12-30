@@ -1,0 +1,194 @@
+\section{How much can a change of degrees save?}\label{sec:intro}
+
+A normalization done independently on each wire of a parallel
+algorithm can leave very little signal. To see the reason,
+take a polynomial $Q$ with $n$ roots counted with multiplicity and
+write it as a product of $k$ factors $Q_j$. Put
+\begin{equation}\label{eq:cost}
+ \norm P=\max_{-1\le x\le1}|P(x)|,\qquad
+ K=\frac{\prod_{j=1}^k\norm{Q_j}}{\norm Q}.
+\end{equation}
+The numerator allows each factor to peak at its own argument.
+The denominator uses a common argument, so $K\ge1$.
+Dividing each factor by its own norm gives a product of
+squared magnitudes equal to
+\[
+       \prod_{j=1}^k\frac{|Q_j(x)|^2}{\norm{Q_j}^2}
+             =\frac{R(x)}{K^2},
+       \qquad R(x)=\frac{|Q(x)|^2}{\norm Q^2}.
+\]
+The direct trace experiment of Martyn et al.~\cite{Martyn}
+then involves a compensating gain of $K^2$. A sufficient
+number of trials based on the range of the score scales
+as $K^4$. This gives a reason to optimize $K$ even when the
+degrees of the factors are already small.
+
+\input{trade-figure}
+
+Figure~\ref{fig:degree} gives a finite example. Fix the roots,
+the two wires and an upper bound of $933\,333\,333\,334$ on
+either degree. If the degrees are equal, the best cost is
+about $373.13$. Giving one wire the full allowance brings it
+down to $18.08$. Optimizing the degrees as well as the root
+assignments lowers it to $4.04$, and the larger factor is
+then well below its cap. Each of these three calculations
+proves a global minimum under its own degree constraints.
+
+\subsection{Input and output}
+A \emph{site} is a root location, identifying a point with
+its complex conjugate. The input is a list of $s\ge1$ distinct
+quadratics
+\[
+ D_i(t)=(t-a_i)^2+h_i,\qquad
+ a_i,h_i\in\QQ,\qquad h_i\ge0,
+\]
+with positive integer multiplicities $m_i$ in binary.
+Take $z_i=a_i+\ii\sqrt{h_i}$,
+$n=\sum_i m_i$ and $Q(t)=\prod_i(t-z_i)^{m_i}$. Thus
+$|Q(t)|^2=\prod_i D_i(t)^{m_i}$ on the real line. Changing
+any selection of roots to their conjugates preserves all
+row norms. The representation need not use rational imaginary
+parts. It does require exact data for the squared distances.
+
+For a normalized, globally nonnegative real polynomial of
+degree $2n$, a real zero with multiplicity $2m$ contributes $m$
+copies to the list, and a conjugate pair of multiplicity $m$
+contributes $m$ copies. In any exact identity
+$R=\prod_j |F_j|^2$ on the real line, comparison of zeros
+forces those same totals. The product of the absolute leading
+coefficients of the $F_j$ is $1/\norm Q$. Hence minimization
+of $\prod_j\norm{F_j}$ reduces to \eqref{eq:cost} for monic
+factors. Our algorithms start after the sites have been
+supplied. They do not infer exact roots from noisy coefficients.
+
+Allow $k\ge2$, an integer cap $q\ge1$ and $n\le kq$. The
+variables form an integer count table $X=(u_{ji})$ with
+$k$ rows, $s$ columns and
+\begin{equation}\label{eq:counts}
+ u_{ji}\ge0,\qquad
+ \sum_j u_{ji}=m_i,\qquad
+ \sum_i u_{ji}\le q.
+\end{equation}
+One can instead prescribe any row sums $d_j\in[0,q]\cap\ZZ$
+of total $n$. Empty rows give the factor one. For a row $u$
+write
+\[
+ P_u(t)=\prod_i(t-z_i)^{u_i},\qquad f(u)=\log\norm{P_u}.
+\]
+The factors are $Q_j=P_{u_j}$ and the quantity to minimize is
+$\log K=\sum_j f(u_j)-f(m)$. All logs are natural unless a
+base is shown.
+
+The last row is determined by the others. Store the first
+$k-1$ rows in a vector of dimension $r=s(k-1)$.
+If all slots are interchangeable, order the counts of one
+least frequent site increasingly down the rows. This restriction
+preserves a minimizer. Otherwise use no ordering. Let $N$ be
+the number of integer tables in this domain. We have
+$1\le N\le(n+1)^r$, since the original margins can be
+filled successively and the stored counts belong to $[0,n]$.
+
+A \emph{table evaluation} returns enclosures for the $k$ row
+costs. It also supplies one rational argument per row witnessing
+its lower bound, and lower approximations to the log distances
+to all sites there. Section~\ref{sec:certificate} specifies
+the precision. Appendix~\ref{sec:peakoracle} proves the oracle
+bounds on the continuous interval.
+
+\begin{thm}\label{thm:main}
+Given the data above and an integer $p\ge1$, one can find a
+feasible allocation and an interval of width at most $2^{-p}$
+containing both its log cost and the minimum log cost.
+Both algorithms below are deterministic, with bit time
+polynomial in the input length and $p$ at fixed $r$.
+\begin{enumerate}
+ \item Using lattice counting, at most
+ $1+\lceil2^{r+1}\log N\rceil$ table evaluations suffice.
+ A certificate can retain at most $2^r$ tuples of test points.
+ \item Using rational linear programs and lattice reduction,
+ $2^{O(r^2)}\log(2n)$ table evaluations suffice. The final
+ tree has $2^{O(r^2)}$ nodes and needs at most $2^{O(r^2)}$
+ tuples of test points.
+\end{enumerate}
+One additional full norm evaluation provides normalization.
+Neither count includes a subsequent independent verification.
+\end{thm}
+
+The second bound is for the interval mode of the algorithm in
+Section~\ref{sec:search}. We give it first because the software
+implements it. The first bound follows separately from
+Corollary~\ref{cor:depthcuts}.
+ Its main tool is a deterministic
+additive approximation to halfspace depth for the uniform
+measure on the lattice points of a rational polytope.
+Given the inequalities and a tolerance $\epsilon>0$, we replace
+the measure by $O_r(\epsilon^{-d})$ weighted representatives
+while controlling every halfspace, where $d$ is the affine
+dimension. This result also applies outside factorization.
+
+The checker can sometimes prove that the chosen rows attain
+the exact minimum. This additional conclusion is separate
+from the interval guarantee. For example, an error of order
+$10^{-25}$ in a log cost may be invisible at the requested
+precision, even when it changes the optimizing rows.
+The practical code limits its input size and precision, and
+can be stopped and resumed. Resource bounds from its reports
+concern the stated direct readout. They give no general lower
+bound on measurement cost.
+
+\subsection{What earlier bounds already give}
+
+The parallel polynomial construction and the question of
+grouping roots are due to Martyn et al.~\cite{Martyn}.
+Muramatsu, Senda and Kawachi \cite{MSK} compare measurement-cost
+proxies for different decompositions in an entropy example.
+Here we compare true interval norms of exact products for fixed
+rational inputs. The trace experiment is one application.
+
+A previous paper \cite[Section~10]{Quantitative} already gives
+polynomial bit complexity for exact optimization with binary
+multiplicities at fixed $s$, allowing even a variable number
+of slots and using compressed output. It treats the cap
+$\lceil n/k\rceil$ and uses the integer-cone algorithm of
+Jansen, Ohnesorge and Schumacher \cite{JOS}, with separation
+of algebraic logarithms. The same formulation allows replacement
+of the generator cap by a larger common cap, clipped at $n$.
+That change does not increase the generator dimension.
+Our fixed-$r$ results have a different emphasis. We give
+bounds on the number of tests, a deterministic way to choose
+them, and replayable proofs for both a common cap and
+individually prescribed degrees.
+
+In particular, logarithmic dependence on the degree at fixed
+dimension is a familiar feature of integer convex optimization.
+Veselov et al.~\cite[Theorem~1]{VGZC} give such a comparison
+bound for discrete convic functions. To use it on an enclosing
+integer ball, rank infeasible points by the maximum violation
+of the linear constraints, with ties, and put all feasible
+points first, ranked by cost. In the discrete convic condition
+$y$ is a convex combination of $w$ and points ranked no worse
+than $y$, with positive weight on $w$. If $y$ is infeasible,
+convexity of the maximum violation precludes a better $w$.
+For feasible $y$, a better $w$ is precluded by convexity of
+the cost on the feasible domain. This gives an exact comparison
+model reduction. Our oracle supplies numerical bounds and
+locations of peaks, so these are different kinds of queries.
+
+Basu and Oertel \cite{BasuOertel} develop centerpoint cutting
+planes and prove the lattice depth guarantee underlying our
+first algorithm. For integer points of a rational polytope
+they give exact planar computation, a fixed-dimensional
+deterministic depth guarantee of $2^{-r^2}$ and a randomized
+additive approximation \cite[Theorems~29, 30 and 33]{BasuOertel}.
+Theorem~\ref{thm:depth} gives a deterministic additive result
+at fixed dimension. This setting differs both from explicit
+point lists \cite{Das} and from continuous polytopal volume
+\cite{Brandenburg}.
+
+Finally, the short two-slot lower tests, continuous peak method
+and box certificates of \cite[Sections~10 and 12]{Quantitative}
+are direct antecedents of our verification procedure.
+The present tests use witnesses safe at every site, lower
+coefficients with explicit errors, and a finite proof tree
+for arbitrary $k$. We compare the two readers on the same
+inputs in Section~\ref{sec:evidence}.

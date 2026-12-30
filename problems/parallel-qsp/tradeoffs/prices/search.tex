@@ -1,0 +1,309 @@
+\section{An implementation without lattice counting}\label{sec:search}
+
+The preceding reader has no integer optimizer. We now describe
+a search that produces its evidence. Take $\Delta=M$ for
+the interval algorithm in Theorem~\ref{thm:main}(2).
+The other choice $\Delta=0$ seeks more exact decisions, which
+can take longer. Both use the same arithmetic precision.
+
+\subsection{Starting a search}
+
+Use a fractional table dividing every site among slots in
+proportion to the degree demands, or equally if the only
+condition is the cap. If $q\ge n$ and no degrees are prescribed,
+use one slot for all roots. To round a feasible fractional table,
+add a column of unused counts in the cap case. Each row then
+sums to $q$ and the new column sums to $kq-n$.
+In either case all margins are integral. In the bipartite graph
+of nonintegral entries between rows and sites, including any
+new column, each incident vertex has degree at least two.
+On an even cycle alternately add and subtract equal amounts up
+to the first new integer entry. This preserves the margins
+and the original floor and ceiling bounds. At least one
+fractional entry disappears each time. Drop the extra column
+and sort by the designated site if allowed.
+
+For two slots it suffices to round the sum of the first row
+to a feasible integer degree, floor each count and restore the
+missing units at the largest fractional parts. The rounded sum
+lies between the sum of the floors and the sum of the ceilings,
+so this is possible. The complement then fits as well.
+When permitted, exchange the rows to restore the chosen order.
+
+Evaluate the resulting integer table. A unit test can end the
+search. Otherwise seed the price list with its witnesses.
+Additional starting tests may use several large local peaks
+of the full product. The implementation includes some cyclic
+shifts of each sampled tuple and may round an extra degree
+choice for two slots. No extra tests are needed for correctness.
+Every sampled allocation must be feasible for the original
+problem. It need not belong to the branch whose relaxation
+suggested it.
+
+\subsection{The current relaxation}
+
+At a pending node, impose the domain and path conditions over
+the reals, including $x\ge0$. Add a nonnegative variable $w$
+and maximize $w$ subject also to
+\begin{equation}\label{eq:master}
+               C(x)+w\le E(H-\Delta)-1
+                        \qquad\text{for every retained tuple}.
+\end{equation}
+There is always a price in a nontrivial search. Hence this
+program is bounded if feasible, and its projection $P$ on the
+stored counts is exactly the relaxation with $w=0$.
+If it is infeasible, use a Farkas certificate. A nonnegative
+combination with nonnegative coefficients on the count
+variables and negative right side gives the contradiction
+in Section~\ref{sec:certificate}. Any coefficient of $w$
+is automatically nonnegative.
+
+At a feasible solution, we can try rounding $x$ by the
+preceding rule. Update $H$ only on improvement and add the
+resulting test points. If the current linear optimum ceases
+to be feasible, resolve the program. Otherwise $x$ is still
+in the projection. At most eight such trials are used per
+node, with the counter stored on interruption.
+
+Let $d$ be $r$ minus the rank of the known equations, including
+the middle branches of ternary splits. For $d=0$ there is a unique count vector. If integral,
+sample it and close the leaf. If fractional, split between
+the floor and ceiling of a nonintegral coordinate. Both
+children are infeasible over the reals.
+
+\subsection{Finishing a line}\label{sec:finishline}
+
+When $d=1$, compute a primitive integer direction $v$ from
+the homogeneous equations. For example set the one free
+coordinate to one, solve for all others, then clear the least
+common denominator. A prime dividing the resulting vector
+would contradict minimality of that denominator. Compute
+an integer form $a$ with $a\cdot v=1$. With $x$ any feasible
+real point of the relaxation put $x_0=x-(a\cdot x)v$.
+A nonintegral coordinate of $x_0$ is the fixed nonintegral
+value of the form $e_i-v_i a$ on the line. Splitting on
+this value gives two infeasible children. Otherwise every
+integer point is $x_0+jv$ with $j\in\ZZ$. Intersect the
+basic domain with this line. If its real interval contains
+no integer parameter, splitting on $a\cdot x$ at the floor
+of its current value again gives two infeasible children.
+
+The remaining interval has at most $n+1$ integer parameters.
+We describe how to get a useful secant bound with
+$O(\log(2n))$ evaluations even when adjacent comparisons
+are inconclusive. Use the notation $G_j,L_j,H_j$ from
+\eqref{eq:linebound} with the origin translated as needed.
+For adjacent integers $j,j+1$ in the middle of a search
+interval, keep the part through $j$ on the left if
+$H_j\le L_{j+1}$, and the part from $j+1$ on the right
+if $H_{j+1}\le L_j$. Either choice retains a minimizer
+by monotonicity of the first differences of $G$. If neither
+comparison succeeds, stop at $j$.
+
+\begin{lem}\label{lem:line}
+At this stop, or at a single remaining index, the lower
+bound on the whole feasible line is at least $H_j-2Mn$.
+\end{lem}
+\begin{proof}
+At overlap $H_j-L_{j+1}\le2W=M$. If a neighbor in the
+other direction exists, convexity and the interval widths give
+\[
+ H_j-L_{j-1}\le H_{j+1}-L_j+2W\le4W=2M .
+\]
+Indeed $G_{j-1}\ge 2G_j-G_{j+1}$, and
+$H_j-G_j,G_{j-1}-L_{j-1}$ each cost at most $W$.
+At a true minimizer each deficit is at most $2W$.
+Use \eqref{eq:linebound} with $D\le n$.
+\end{proof}
+
+The program also tries the adjacent indices near the linear
+optimum and, in strict mode, checks whether the current best
+table directly minimizes this line. It samples a center before
+accepting the bound, allowing a conservative deficit $4Mn$
+from the updated $H$. In particular the stopping rule above
+must succeed. A center proved to minimize the line can instead
+be used immediately, since its own interval has width at most $W$.
+
+\subsection{Progress in higher dimension}
+
+For $d\ge2$ use the following variant of Lenstra's
+algorithm \cite{Lenstra}, proved in Appendix~\ref{sec:integer-geometry}.
+
+\input{level-statement}
+
+When the procedure gives levels, create the ternary splits
+in order of successive middle values in the level list.
+Every equality fixes one new independent form. The outermost
+children and any gaps between adjacent levels are infeasible
+over the reals. In fact each gap imposes the two incompatible
+integer-rounded bounds on the same form. The list can be
+empty, in which case one binary split suffices.
+An outcome with $m>0$ levels therefore creates $m$ equality
+children of lower dimension, $m$ split nodes and $m+1$
+infeasible children.
+
+When the procedure gives a point, sample it. By
+Lemma~\ref{lem:price}, in interval mode it is strictly
+excluded after the update. Since the previous body contained
+it, the portion discarded contains a closed halfspace through
+it intersected with the body. Thus the next $d$-volume is
+at most $(1-\eta_d)$ times the previous one. All other price
+updates can only decrease the body. Its initial $d$-volume
+is at most $(2n)^d$ since the nonnegative counts have sum
+at most $n$. Each integer sample from the proposition requires
+volume greater than one. Hence for this fixed list of equations
+the number of such rounds before termination or the next
+split is at most
+\[
+        1+\frac{d\log(2n)}{-\log(1-\eta_d)} .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+In dimensions zero and one the tree size is bounded by an
+absolute constant. For larger $d$, up to $O(B_d)$ extra nodes,
+the tree consists of at most $B_d$ trees in one lower dimension.
+Since $B_d=2^{O(d)}$, there are at most $2^{O(r^2)}$ nodes.
+Each higher-dimensional stage costs at most eight rounding
+trials and $O((1+d/\eta_d)\log(2n))$ sampling rounds.
+As $1/\eta_d=2^{O(d\log(d+1))}$, the desired total follows
+by adding the initial samples, the lower-dimensional cases
+and the line searches. Computing the initial full norm also
+provides its list of probes. All additional tuple coefficients
+can be obtained from previously computed row probes. In the
+table count, an adjacent comparison can always be implemented
+by a bounded number of table evaluations. Additional arithmetic
+on the supplied root data, including the equality tests, is
+charged in bit time.
+
+A Farkas certificate can use a basic dual solution, so the
+number of retained tuples per infeasible leaf is at most
+$r+2$. In the implemented two-phase simplex this follows
+also from the number of nonbasic variables, as detailed below.
+The reader needs no tuples for the other leaves.
+After discarding unused tests the bound on retained tuples
+follows.
+
+Every leaf supports at least $H_{\rm final}-4Mn$ in the
+scaled objective. For a contradiction this follows from
+the threshold. For an isolated point the sample updates
+the best upper bound, and its own width is at most $W$.
+For a line use Lemma~\ref{lem:line} and the rule for early
+acceptance. Later decreases of $H$ only help, and an exact
+unit test can finish the whole search. Thus
+\eqref{eq:report} has width at most
+\[
+       \frac{4Mn+2}{S}=\frac{16\nu n+2}{S}\le2^{-p}
+\]
+by \eqref{eq:scales}.
+
+At fixed $r$ the price inequalities have polynomial bit
+length in the original input and $p$ by
+Proposition~\ref{prop:peakoracle}, independently of the
+previous systems. Rounding the $O_r(1)$ table entries
+and eliminating for a primitive line take polynomial bit
+time. Between rank increases, simplex solutions are vertices
+of systems using only the preceding branch conditions and
+these new prices. In particular there is no chain of
+precision losses passing through the successive linear
+optima. Each new level direction has polynomial bit length
+by Proposition~\ref{prop:deep-levels}, applied with the current
+vertex. There are only a bounded number of successive changes
+of equations at fixed $r$. The polynomial bound for linear
+programs below finishes the bit argument. This proof describes
+a fresh run in exact rational arithmetic without a cutoff on
+steps, time, memory or integer conversion.
+\end{proof}
+
+\subsection{Exact linear programs with few variables}
+
+For clarity we describe the algorithm used for the linear
+programs. For $l$ nonnegative variables $x$ and $m$ inequalities
+$Ax\le b$ clear row denominators by positive factors and
+divide out common contents. Add a nonnegative artificial
+variable $z$ to obtain the slacks $s_i=b_i+z-A_i x$ in
+these scaled units. If the origin is infeasible, exchange
+$z$ with a slack having least right side to obtain the
+feasible basis $x=0$, $z=-\min_i b_i$. Maximize $-z$.
+A strictly negative optimum gives the nonnegative combination
+needed for infeasibility. At zero freeze $z=0$ and optimize
+the original objective. If the initial origin is feasible,
+skip the first phase.
+
+For each feasible phase choose the least-index improving
+variable and break minimum ratio ties by the least index, in
+order $z$, the variables $x$, then the slacks. This is
+Bland's finite rule \cite{Bland}. The artificial variable
+starts positive in the first phase and wins the tie that
+brings it to zero, so it is then nonbasic.
+
+The objective at a finite optimum is its constant value minus
+a nonnegative combination of nonbasic variables, ignoring
+any frozen variable. In the first phase with positive optimal
+$z$, write this identity
+\[
+              -z=\beta-c\cdot x-y\cdot s,\qquad
+               \beta<0,\quad c,y\ge0 .
+\]
+Substitution of the slacks gives $y^\mathsf TA=c^\mathsf T$
+and $y\cdot b=\beta$. Undoing the row scaling gives a
+contradiction in the original units. Its support is at most
+$l+1$, the size of the nonbasic set. Here $l=r+1$ in
+\eqref{eq:master}. There are at most
+$\binom{m+l+1}{l+1}$ bases in each phase. At fixed $l$
+this is polynomial in $m$.
+
+For the arithmetic, the $l+1$ nonbasic variables have
+the form $u=Cv+\delta$, with $v=(z,x)$ and $C$ an
+invertible integer matrix of coordinate and slack rows.
+Store $v=(h+\sum_i d_i u_i)/D$ with $D=|\det C|$.
+If $u_j$ enters and the leaving variable is
+$(H-\sum_i G_i u_i)/D$, put $a=G_j$ and $\sigma=\operatorname{sign}a$.
+Substitution gives
+\[
+ \begin{gathered}
+ D'=|a|,\qquad h'=\sigma(ah+H d_j)/D,\qquad d'_j=-\sigma d_j,\\
+ d'_i=\sigma(a d_i-G_i d_j)/D\quad (i\ne j).
+ \end{gathered}
+\]
+The determinant of the new matrix is the old one times
+$-a/D$, by replacing row $j$. The adjugate formula proves
+both exactness of division and polynomial bit length.
+The proof reader needs only the final integer combinations,
+which do not refer to a choice of pivots.
+
+\subsection{Strict search and interruptions}
+
+With $\Delta=0$, the program first tries a bounded number
+of inexpensive splits, for example on the difference of
+two counts. At larger nodes it again uses the geometric
+procedure. A sampled integer may now survive its own test,
+even if it strictly improves the best upper bound.
+If it survives without improvement, isolate its level
+along a form independent of the equations.
+The available forms span the coordinate space. Within a
+row one can replace the second of three coordinates by
+the second minus the third while retaining the third.
+
+This gives termination without a quantitative tree bound
+for strict mode. Along a path, strict improvements of $H$
+and permanent exclusions of feasible integers occur only
+finitely often since the set of integer tables is finite.
+Each integer level isolated removes a value on each outer
+branch and raises the rank on the middle branch. A split at
+a fractional value separates two consecutive integers and
+cannot recur at the same threshold on that path.
+The inexpensive forms belong to one fixed finite list,
+and the geometric level lists have only lower-dimensional
+or infeasible descendants. The same line guard ensures a
+certified interval, even when exactness remains undecided.
+
+A checkpoint stores the best table, the current tuples and
+the tree, with pending leaves marked. A resume first verifies
+the certificate against the same problem, precision and mode.
+An imported proof can be valid but have a weak secant bound.
+If the frontier closes with insufficient precision, a positive
+remaining budget permits one restart from the root using the
+incumbent and verified tests. A zero-step resume keeps the
+existing bound. Incomplete files offer a feasible choice and
+possibly only the trivial global lower bound $K\ge1$.
+The reader recomputes the status at each invocation.

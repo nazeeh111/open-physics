@@ -1,0 +1,152 @@
+\section{How far can an optimizer be from equal counts?}
+\label{sec:radius}
+
+It is easy to bound the radius of an allocation. It is less
+obvious that an optimizer can be forced all the way to this bound.
+Every count lies in $[0,q]$, so its deviation from the site mean
+is at most $(1-1/k)q$. Indeed this deviation is $1-1/k$ times
+its deviation from the mean of all other counts at the same site.
+
+\begin{thm}\label{thm:radius}
+For every $k\ge2$, $q\ge2$ there is a polynomial with just
+three real sites in $[-1,1]$ and $\mathcal K(P)=1$ for which
+every allocation satisfies
+\begin{equation}\label{ra:bound}
+       \log K\ \ge\
+       \frac{(1-1/k)q-\mathcal D}{q-1}\log(2q).
+\end{equation}
+In particular every optimum has radius $(1-1/k)q$.
+Even a cost $(2q)^{o(1)}$ requires this radius up to $o(q)$
+as $q\to\infty$, uniformly in $k$.
+\end{thm}
+
+Two sites cannot have this property at large degree. The log
+norm of a degree-$q$ factor supported on two sites is a convex
+function of its first count, since it is a supremum of affine
+functions obtained by evaluating away from the sites. Bringing
+two counts that differ by at least two one unit closer to
+each other cannot increase the sum. Repeating gives an optimum
+using only floors and ceilings of the mean.
+
+\subsection{One endpoint copy suffices}
+
+Take $1\le r<k$ and $0<a<1$. Write
+$\lambda=\log((1+a)/(1-a))$ and suppose
+\begin{equation}\label{ra:admissible}
+       \frac{1+a}{2q}(1-1/q)^{q-1}\exp((q-1)\lambda)\le1.
+\end{equation}
+In particular we may take $\lambda=\log(2q)/(q-1)$, since
+$(1-1/q)^{q-1}\le1/2$ by the binomial theorem.
+Use
+\begin{equation}\label{ra:family}
+            P(x)=x^{rq}(x-a)^{(k-r)(q-1)}(x+1)^{k-r}.
+\end{equation}
+Call a slot covered if it holds at least one copy of the site
+$-1$. Then
+\begin{equation}\label{ra:exact}
+          \log K=\lambda\sum_{j\ \mathrm{uncovered}}(q-b_j),
+          \qquad b_j=\#\{\text{copies of }0\text{ in slot }j\}.
+\end{equation}
+
+To see this, the factor $(x+1)(x-a)^{q-1}$ attains its norm
+at $1$. It is increasing in modulus to the right of $a$.
+On $[-1,a]$ the maximum occurs at $-1+(1+a)/q$ and its
+ratio to the value at $1$ is the left side of
+\eqref{ra:admissible}. This proves the same maximum property
+for $(x+1)(x-a)^i$, $0\le i\le q-1$. Indeed, if
+$|x-a|/(1-a)\le1$ the claim is immediate, and otherwise
+the ratio is largest at $i=q-1$. All remaining copies of
+$x$ and $x+1$ attain their norms at $1$ as well.
+Consequently every covered slot attains its norm at $1$.
+An uncovered slot attains it at $-1$, gaining the factor
+$\exp((q-b_j)\lambda)$ over evaluation at $1$.
+
+Put all $rq$ zero roots in $r$ slots and use
+$(x+1)(x-a)^{q-1}$ in each remaining slot. This proves
+$\norm P=|P(1)|$ and $\mathcal K(P)=1$, hence \eqref{ra:exact}
+for every allocation. In fact this optimum is unique up to
+permuting the slots. At least $r$ slots are uncovered and
+equality requires $q$ zero roots in every one of them.
+The others must then each take exactly one copy of $-1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:radius}]
+Take $r=1$ and $\lambda=\log(2q)/(q-1)$. There must be an
+uncovered slot, and it has $b_j\le q/k+\mathcal D$. Substitution
+in \eqref{ra:exact} proves \eqref{ra:bound}.
+\end{proof}
+
+\subsection{The exact price of every feasible radius}
+
+For a nonnegative real $D$ write $\mathcal K^{\rm rad}_D(P)$
+for the minimum cost when $\mathcal D\le D$. With
+$f_i=m_i/k-\fl{m_i/k}$ define
+\[
+      D_{\min}=\max_{i:f_i>0}\max\{f_i,1-f_i\},
+\]
+using zero for an empty maximum. The constraint is feasible
+exactly when $D\ge D_{\min}$. A nonintegral mean forces counts
+on both sides. Conversely, list all the copies site by site and
+deal them cyclically among the slots. Each slot receives $q$
+copies and every site count is a floor or ceiling of its mean.
+
+\begin{prop}\label{prop:radius-price}
+For \eqref{ra:family}, set $\mu=rq/k$ and
+\[
+       H_z=\min(q,\fl{\mu+D}),\qquad L_z=\max(0,\ceil{\mu-D}).
+\]
+For every $D\ge D_{\min}$ one has
+\begin{equation}\label{ra:price}
+       \log\mathcal K^{\rm rad}_D(P)
+                   = \lambda\max\{r(q-H_z),(k-r)L_z\}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Select any $r$ uncovered slots. Their sum of $q-b_j$ is
+at least $r(q-H_z)$. It also equals the number of zero roots
+in the other $k-r$ slots, at least $(k-r)L_z$.
+This proves the lower bound.
+
+Start with the cyclic allocation. There are exactly $r$
+uncovered slots and every other slot holds one copy of $-1$.
+While possible, exchange a copy of $a$ in an uncovered slot
+with $b_j<H_z$ for a zero in a covered slot with $b_j>L_z$.
+The radius stays feasible. Indeed the count at $a$ has mean
+$\nu=q-\mu-(1-r/k)$. In the uncovered slot the new count
+is at least $q-H_z\ge\nu-D$. In the covered slot it is at most
+$q-1-L_z\le\nu+D$. The process stops when either all uncovered
+slots have $H_z$ zeros or all covered slots have $L_z$. One of the
+lower bounds is attained and \eqref{ra:exact} gives equality.
+\end{proof}
+
+The exchange proof also yields the following direct algorithm.
+Let $M=\max\{r(q-H_z),(k-r)L_z\}$, with $L_z$ the lower count in
+Proposition~\ref{prop:radius-price}. In the $r$ uncovered slots
+distribute $M$ copies of $a$ as equally as possible, filling
+with zeros. In the other $k-r$ slots distribute $M$ zeros as
+equally as possible, use one copy of $-1$ in each and fill with
+copies of $a$. The entries in either class satisfy integer
+interval constraints. Since the class totals were attained in
+the proof, the floor and ceiling divisions satisfy them too.
+Thus at most four different rows and their repetition counts
+suffice, without listing all $kq$ roots.
+
+With $\lambda=\log(2q)/(q-1)$, $\alpha=r/k$ and $D=dq$,
+\eqref{ra:price} simplifies to
+\begin{equation}\label{ra:profile}
+ \frac{\log\mathcal K^{\rm rad}_D(P)}{k\log(2q)}
+   =\min(\alpha,1-\alpha)\big(\max(\alpha,1-\alpha)-d\big)_+
+       +O(1/q).
+\end{equation}
+The error lies in $[0,2/(q-1)]$ uniformly in the feasible
+parameters. Indeed the maximum defining $M$ differs by at most
+$k$ from the maximum before rounding, and the latter equals
+$kq$ times the displayed main term. A bounded
+radius and $r$ nearest to $k/2$ give $h_k/k+O(1/q)$.
+At any common $D\ge1$ the worst value in the family is
+\[
+            \frac{(1-d)_+^2}{4}+O(1/k^2+1/q).
+\]
+Indeed it suffices to maximize $\alpha(1-d-\alpha)_+$ on the
+grid in $[0,1/2]$. Round the vertex to a nearest grid point,
+using nonnegativity if that point is zero.

@@ -1,0 +1,231 @@
+\section{From a verified allocation to a trace estimate}\label{sec:trace-budget}
+
+Fix the returned rows $u_1,\ldots,u_k$ and write
+\[
+ Q_j=P_{u_j},\qquad Q=\prod_j Q_j,\qquad M=\|Q\|,\qquad
+ R(x)=\frac{|Q(x)|^2}{M^2},\qquad
+ K=\frac{\prod_j\|Q_j\|}{M}.
+\]
+All norms are on $[-1,1]$. The response $R$ is nonnegative on
+the whole real axis and has maximum one on the interval.
+For a density matrix $\rho$ our target is
+\begin{equation}\label{eq:resource-target}
+       z=\operatorname{Tr}(\rho^k R(\rho)),\qquad 0\le z\le1.
+\end{equation}
+The last bound follows by summing over eigenvalues. Even a slot
+with constant polynomial one contributes a copy of $\rho$.
+Changing the number of slots generally changes the target.
+
+\subsection{The experiment and the normalization}
+We use the access model of Martyn et al.\
+\cite[Theorems~3.1 and~3.2]{Martyn}. Each run has $k$ fresh
+copies of $\rho$, access to a block encoding of $\rho$ and ideal
+block encodings of the scaled factors below. Write $n=\deg Q$,
+$d_j=\deg Q_j$ and $r=\max_j d_j$. For $k\le 2n$ and
+$r\le\lceil n/k\rceil$ this is the degree regime of their
+Lemma~3.1 and Theorem~3.2 with response degree $2n$.
+The same experiment works for other feasible allocations by
+their Theorem~3.1. In its query model use depth at most $2r$
+and width $O(k)$. The bound uses the actual degrees.
+It excludes state preparation, constructing the signal oracle,
+gate synthesis and device errors.
+
+More precisely count controlled calls to a unitary walk $V$
+or its inverse, allowing simultaneous calls on disjoint
+registers. Assume an isometry $J$ with
+$J^\dagger V^l J=T_{|l|}(\rho)$ for every integer $l$, where
+$T_j(\cos\theta)=\cos(j\theta)$ \cite{Tradeoffs}.
+For a complex polynomial $G$ of degree $d$ with $\|G\|\le1$,
+$z^dG((z+z^{-1})/2)$ is an ordinary polynomial of degree
+at most $2d$ bounded by one on the unit circle.
+Generalized quantum signal processing \cite[Theorems~3, 4 and 6]{GQSP}
+implements the Laurent polynomial
+$G((V+V^{-1})/2)$ with at most $2d$ controlled calls.
+Indeed, after padding to $2d$ calls, changing $d$ forward
+controls to inverse calls on the complementary control values
+supplies the factor $V^{-d}$. Compression by $J$ gives $G(\rho)$
+by the Chebyshev expansion. This argument also handles mixed
+parities and complex coefficients. Width counts systems with
+their work registers for a fixed encoding. The total number of
+controlled walk calls is at most $2n$ per trial, and $N$ trials
+use $Nk$ input copies in addition to any needed for oracle access.
+The controlled permutation has its own gate cost.
+
+To match the factorization in \cite[Eq.~(29)]{Martyn}, multiply
+the $Q_j$ by constants whose absolute values have product $1/M$.
+The product of the new norms is $K$. For a target $U R$ with
+$U>0$ the corresponding cost would be $\sqrt U K$.
+The program uses $U=1$.
+
+Let $B_j\ge\|Q_j\|$ be positive divisors and use the blocks
+$G_j(\rho)$ for $G_j=Q_j/B_j$. Score a failed joint block
+measurement by zero. On success use the sign of a Hadamard
+test of the cyclic shift, with $+1$ for the zero outcome.
+Call this variable $Y$. The joint success probability times
+the conditional sign expectation gives
+\begin{equation}\label{eq:resource-gain}
+ \mathbb E Y
+ =\operatorname{Re}\operatorname{Tr}
+   \left(\prod_j G_j(\rho)\rho G_j(\rho)^\dagger\right)
+ =\frac{z}{C},\qquad
+ C=\left(\frac{\prod_j B_j}{M}\right)^2 .
+\end{equation}
+Indeed the unnormalized local success states are the matrices
+inside the product. The cyclic shift contracts their indices
+to the trace of the product, and the matrices commute.
+If joint success has probability zero, both sides vanish.
+This is the signed success readout of
+\cite[Eqs.~(18)--(23)]{Martyn}, also used in \cite{Tradeoffs}.
+Count every attempted run, including those in which a block
+measurement fails.
+
+\subsection{Two budgets from one certificate}
+In this section $p$ denotes the number of significant decimal
+digits for resource calculations, independently of the search
+precision in \eqref{eq:scales}.
+The file \texttt{resources.py} uses the verifier's natural log
+intervals, dividing each integer endpoint by the indicated power
+of two. For either the chosen or minimum log cost interval
+$[a,b]$ it reports
+\[
+            [\,\downarrow\!\exp(ja),\ \uparrow\!\exp(jb)\,],
+                  \qquad j=1,2,4 .
+\]
+The arrows give certified decimal bounds in the indicated
+directions. Only the chosen allocation enters the run counts.
+Optimality of a choice need not give its exact norms.
+
+With \emph{exact} factor norms as divisors, the exact compensating
+gain is $C=K^2$. In that case use the score $A Y$ with $A=K^2$
+and compensation bias $\beta=0$. The upper bound on $K^4$ suffices
+in the run count. Replacing the score by a rounded upper bound
+can change the mean.
+
+For a plan using \emph{certified upper bounds}, write
+\[
+ \log\|Q_j\|\in[\ell_j,h_j],\qquad
+ \log M\in[\ell,h],\qquad H=\sum_j h_j.
+\]
+Thus the product field in the norm report concerns $Q$, whereas
+the sum $H$ concerns the separate factors. In particular
+\[
+ \max\Big\{0,\sum_j\ell_j-h\Big\}\le\log K\le H-\ell .
+\]
+Use $U_j=\uparrow\!\exp(h_j)$ as the finite factor divisors.
+The following choice also works for any $B_j$ between
+$\exp(h_j)$ and $U_j$, including the exact exponential.
+Let $M_-=\downarrow\!\exp(\ell)>0$ and put
+\begin{equation}\label{eq:resource-rounding}
+ A=\downarrow\!\exp(2\max\{0,H-h\}),\qquad
+ C^+=\uparrow\!\left(\frac{\prod_j U_j}{M_-}\right)^2.
+\end{equation}
+Then $A\le C\le C^+$ by \eqref{eq:resource-gain} and
+$C\ge K^2\ge1$. Use the displayed lower number $A$ itself as
+the magnitude of the score. Its bias is bounded by
+\[
+        0\le z-\mathbb E[AY]=(1-A/C)z\le 1-A/C^+\le\beta,
+\]
+where $\beta$ rounds $1-A/C^+$ up to $p+4$ decimal places for
+$p$ requested significant digits. This argument covers a
+symbolic certificate $K=1$ even when the upper divisors introduce
+a small loss.
+
+\begin{prop}[Sufficient independent runs]\label{prop:resource-runs}
+Let $\eta>0$ be the total absolute error and $0<\delta<1$
+the failure probability. Allow a separately justified additional
+error $\tau\ge0$ in the final mean. In either plan above,
+if $\eta>\beta+\tau$, it suffices to average $A Y$ over
+an integer number of independent runs satisfying
+\begin{equation}\label{eq:resource-runs}
+        N\ \ge\ \frac{2 A^2\log(2/\delta)}
+                              {(\eta-\beta-\tau)^2}.
+\end{equation}
+The probability of error greater than $\eta$ is at most $\delta$.
+\end{prop}
+\begin{proof}
+Each score belongs to $[-A,A]$. Hoeffding's inequality
+\cite{Hoeffding} bounds the probability of a deviation from
+the mean by more than $v=\eta-\beta-\tau$ by
+$2\exp(-Nv^2/(2A^2))$. Apply the triangle inequality.
+\end{proof}
+
+For example, $Q=x(x-1)(x+1)$ in three linear slots has
+$M^2=4/27$ and separate norms $1,2,2$. Thus $K^2=108$.
+With exact norms, $\eta=1/40$, $\delta=1/20$ and $\tau=0$,
+equation~\eqref{eq:resource-runs} gives $137\,686\,688$
+sufficient runs. This bound uses only the range. It gives
+no lower bound on the samples required by a trace estimator.
+For the rescaled target $U R$, multiply both $A$ and $\beta$
+by $U$ before using the bound.
+
+\subsection{Outward arithmetic at large multiplicities}
+The program stores a positive decimal as $m\,10^e$ with an
+integer mantissa and a signed integer exponent. Multiplication
+and division combine the exponents separately. For instance,
+in \eqref{eq:resource-rounding} the numerator before squaring
+uses at most $kp$ mantissa digits. Ratios close to one subtract
+the exponents before any decimal alignment. The program rounds
+an upper enclosure of the right side of \eqref{eq:resource-runs}
+up to $p$ significant digits and then up to an integer.
+This can exceed the least integer satisfying the inequality. A large integer count is
+specified exactly by its leading integer and number of trailing
+zeros.
+
+Here are details certifying the two transcendental calculations.
+For a nonzero dyadic log endpoint $x$, choose $s\ge0$ with
+$u=|x|/2^s<1$ and set
+\[
+ P=p+\lceil s/3\rceil+\operatorname{bitlength}(p+s+1)+8,
+                   \qquad W=10^{P-1}.
+\]
+Start at $t_0=W$ and form $t_j=\lfloor u t_{j-1}/j\rfloor$
+through the first zero $t_J$. The error in $t_j$ as a lower
+bound for $Wu^j/j!$ is less than two units by induction.
+The omitted tail from $J$ on is less than four units, since
+the subsequent ratios are at most $1/2$. Thus $\sum_j t_j$
+and $\sum_j t_j+2J+4$ enclose $W\exp(u)$. Divide by $W$,
+square $s$ times with outward rounding to $P$ digits, and for
+negative $x$ take reciprocals in reverse order.
+Finally round out to $p$ digits. Zero is handled exactly.
+
+To see why the guard suffices, $J\le4P$ by $j!\ge2^{j-1}$.
+Each directed rounding at $P$ digits changes a positive
+endpoint by a factor at most $1+1/W$ in the outward direction.
+If $w$ is the log of the ratio of the endpoints, one squaring
+and rounding gives a new value at most $2w+2/W$. Before final
+rounding this gives $w\le2^s(8P+6)/W<10^{-p-5}$
+since $10^{\lceil s/3\rceil}\ge2^s$.
+
+For the risk logarithm, write $2/\delta=2^a y$ with
+$1\le y<2$. For each of $v=2,y$, sum the first $t=4p+24$
+terms of $\sum_{j\ge1}(1-1/v)^j/j$ in units of $2^{-t}$.
+Rounding each successive power down loses less than two units
+since $1-1/v\le1/2$. Division and rounding cost less than
+one more unit per term. The tail is at most one unit.
+Adding $3t+1$ units to each sum before combination with weights
+$a,1$ gives an upper bound. Use zero exactly for $v=1$.
+The integer sizes in these procedures
+are polynomial in the input bit lengths and the precision
+parameters, even when the indicated number of runs would have
+exponentially many digits in ordinary notation.
+
+\paragraph{\emph{A bias bound uniform in the multiplicities.}}
+Let $b$ be the binary scale exponent for the log norm bounds,
+and put $\omega=10^{1-p}+10^{-p-5}$. By the preceding estimate,
+including final rounding, each exponential endpoint is within
+$\omega$ of its argument in log scale. The last quotient rounding
+in \eqref{eq:resource-rounding} contributes at most $10^{1-p}$
+to its log. Therefore
+\[
+ \log(C^+/A)\le
+ 2(H-\ell)-2\max\{0,H-h\}+(2k+4)\omega
+              \le 2(h-\ell)+(2k+4)\omega .
+\]
+Since $1-A/C^+\le\log(C^+/A)$, the two-unit full norm
+enclosure gives
+\[
+                0\le\beta<4\cdot2^{-b}+(2k+4)\omega+10^{-p-4}.
+\]
+For instance $b\ge29$, $k\le256$ and $p\ge6$ imply
+$\beta<0.005161$, leaving positive margin at error $1/40$
+if no external error is charged.
