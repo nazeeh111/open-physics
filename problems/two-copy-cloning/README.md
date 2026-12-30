@@ -17,9 +17,16 @@ python3 -IB checks/strategy solve checks/strategy/cubic.json --json |
   python3 -IB checks/strategy verify checks/strategy/cubic.json -
 ```
 
+**[Can the channels meet the angle condition?](checks/dilation/README.md)** This is a different question from optimizing the state. The test asks whether *some* choice of private systems and unitary implementations puts the channels in a class where the cubic bound holds. For each mixed question either player may supply the required angle bound. A negative answer excludes this proof for that choice of players. It says nothing about whether the channels beat the benchmark.
+
+```sh
+python3 -IB checks/dilation pair checks/strategy/cubic.json
+python3 -IB checks/dilation verify checks/dilation/plane.json checks/dilation/plane-bounds.json --player alice --wires 1
+```
+
 **How to read the proof.** Figure 1 shows the two Bell pairs tested for each question. Figure 2 enlarges the remaining interval. Figure 3 shows the share of long words in each class of error terms. Figure 4 explains why four rational inequalities cover every possible value in the range being excluded. The three-cycle strategy could already be optimal.
 
-Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The commuting value is $\omega_{\rm c}$. As of 29 December 2026,
+Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The commuting value is $\omega_{\rm c}$. As of 30 December 2026,
 
 ```math
 \frac{\tau}{16}\le\omega_2\le\omega_{\rm c}< U=0.57488966429732551.
@@ -57,6 +64,8 @@ The [spectral approximation](paper/levels.pdf#page=6) gives $p_k\le\omega_2\le p
 ## Papers and results
 
 - **[A tighter upper bound for two-copy quantum cloning](paper/retained.pdf)** recovers part of thirteen sums of squares discarded in an earlier comparison. Keeping the coefficient signs until the last step gives a strict bound for every finite strategy and for the commuting model. [LaTeX](paper/retained.tex) · [Source archive](paper/arxiv/retained.tar.gz) · [Reproduction](certificate/short/README.md) · [Interval](checks/interval-short.json) · [Lean scope](lean/README.md#combining-signed-words-of-length-at-most-four)
+
+- **[Which channels admit compatible readouts in two-copy quantum cloning?](paper/realizations.pdf)** gives a necessary and sufficient test on the channels themselves. It keeps each player's full two-qubit endpoint channel and the tested qubit of each mixed channel. For an input of dimension $n$, three overlapping positive matrices of order $3n$ suffice for each chosen angle constraint. A common realization of total dimension $16n$ always suffices when feasible, and some inputs require it. The paper also finds the exact tradeoff between changes to the endpoint and mixed channels. [LaTeX](paper/realizations.tex) · [Source archive](paper/arxiv/realizations.tar.gz) · [Test and verify](checks/dilation/README.md) · [Lean scope](lean/README.md#recognizing-compatible-channels)
 
 - **[Address measurements in two-copy quantum cloning](paper/cosines.pdf)** gives two cases with maximum $\tau/16$ in Peng's four-projection formulation. The [first](paper/cosines.pdf#page=2) requires the matching address to preserve each label space on Alice at one mixed test and Bob at the other. The [second](paper/cosines.pdf#page=3) allows noncommuting projections on all four measurements. After removing the common directions, the squared norm of the address projection on each remaining label space is at most $1/4$. [Equation (39)](paper/cosines.pdf#page=15) isolates five terms that can lose their sign in the unrestricted game. [LaTeX](paper/cosines.tex) · [Source with coefficient data](paper/arxiv/cosines.tar.gz) · [Exact checks](checks/cosines/README.md) · [Lean scope](lean/README.md#address-measurements-and-the-quarter-bound)
 
@@ -480,7 +489,7 @@ The [channel test](checks/channels.py) compares every output entry on a mixed st
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles moments bellwords rounding levels increments supportweights readouts parity retained oneway routing completion pairs` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles moments bellwords rounding levels increments supportweights readouts parity retained oneway routing completion pairs cosines realizations` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 

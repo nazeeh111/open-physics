@@ -8,7 +8,17 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 962 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 986 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+## Recognizing compatible channels
+
+[ReadoutDilation.lean](Cloning/ReadoutDilation.lean) contributes 22 theorems and two definitions to the proof in [Which channels admit compatible readouts in two-copy quantum cloning?](../paper/realizations.pdf).
+
+* For a pair of columns of equal length, the sum and difference are orthogonal. The angle controls the ratio of their lengths. The block lemmas check the contraction, skew symmetry and action of the proposed extension given its factors.
+* The Cayley transform of a skew contraction gives the required isometry and angle estimate under the stated hypotheses. The swap lemmas compute the two compressions.
+* The final lemmas verify scalar identities for the perturbation bound and the example, and the dimension count.
+
+These are real inner product space and scalar calculations. The complex matrix completion, existence of the factors, full channel equivalence, optimality of the dimension bound and diamond norm tradeoff are proved in the paper. The [rational certificate checker](../checks/dilation/README.md) runs separately.
 
 ## Address measurements and the quarter bound
 
