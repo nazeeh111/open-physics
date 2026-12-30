@@ -1,0 +1,150 @@
+\section{What does a common factor cost?}\label{sec:intro}
+
+Write \(I=[-1,1]\) and \(\|F\|=\max_{x\in I}|F(x)|\).
+For a factorization \(P=F_1\cdots F_k\) of a nonzero complex
+polynomial, define the cost
+\[
+                 \kappa(F_1,\ldots,F_k)
+                    =\frac{\prod_{j=1}^k\|F_j\|}{\|P\|}.
+\]
+It is at least one, with equality precisely when some point of
+\(I\) maximizes all \(k\) moduli. We ask for small cost at equal
+degrees. Scaling individual factors has no effect, so the choice
+amounts to distributing roots, counted with multiplicity. We call
+each factor a row.
+
+Suppose \(P=B^2Q\), where \(\deg Q=2M\). One natural rule puts a
+copy of \(B\) in each of two rows and divides the roots of \(Q\)
+equally between them. To relax this rule, label the occurrences
+in the two copies of \(B\) by their initial rows. Each occurrence
+sent to the opposite row costs one \emph{move}. Roots of \(Q\)
+are always free to go to either row. We minimize over all assignments
+of these labeled occurrences, including all ways of matching equal
+roots. For an integer \(E\ge0\), let
+\[
+ K_E(B,Q)=
+   \min\big\{\kappa(F_1,F_2):
+     F_1F_2=B^2Q,\ \deg F_j=M+\deg B,\ \text{at most \(E\) moves}\big\}.
+\]
+The minimum is over a finite set of root assignments. Thus \(K_0\)
+measures the price of prescribing \(B\), and \(K_{2\deg B}\)
+allows every split.
+
+For example, take \(B=x+3\) and \(Q=(x+1)(x-1/2)\).
+With the common factor prescribed, the norms are \(8\) and \(3\),
+while \(\|B^2Q\|=16\). Moving one occurrence of \(-3\) permits
+the rows \(B^2,Q\). Both peak at \(1\), so \(K_0=3/2\) and \(K_1=1\).
+Figure~\ref{fig:example} shows why this helps. The example illustrates
+the definition. The next result concerns pairs off the interval.
+
+\input{example-plot}
+
+\subsection{A single input for every budget}
+Throughout, \(M\ge1\) is an integer and \(0<\eta\le10^{-6}\).
+Use natural logarithms unless a base is shown, and put
+\[
+ L=\lfloor\log_2(M+1)\rfloor,\qquad N=2^L,\qquad
+ \log_2^+ t=\max(0,\log_2 t).
+\]
+Our two constructions use root lists satisfying
+\begin{equation}\label{eq:near}
+ Q_1=\prod_{i=1}^M(x-a_i),\qquad Q_2=\prod_{i=1}^M(x-b_i),\qquad
+ |a_i-b_i|\le\eta\,\dist(a_i,I),\qquad a_i\notin I.
+\end{equation}
+
+\begin{thm}\label{thm:moves}
+For every \(M,\eta\) there are lists \eqref{eq:near} and a real
+polynomial \(B>0\) on \(I\), with \(q=M+\deg B\le2^{32}M^{17}\),
+such that \(Q=Q_1Q_2\) satisfies, simultaneously for every \(E\ge0\),
+\begin{align}
+ \log K_0(B,Q)&\ge 0.3\eta L, \qquad K_{12M}(B,Q)=1,
+                                                  \label{eq:ends}\\
+ \eta\left(\frac1{20}\log_2^+\frac M{E+1}-\frac43\right)
+  &\le \log K_E(B,Q)\le
+  5\eta\left(1+\log_2^+\frac M{E+1}\right).       \label{eq:profile}
+\end{align}
+For rational \(\eta\) the \(a_i,b_i\) can be taken in
+\(\mathbb Q(\ii)\) and \(B\) in \(\mathbb Q[x]\).
+\end{thm}
+
+In particular, as \(M/(E+1)\to\infty\) the optimal log cost
+has order \(\eta\log(M/(E+1))\), even if \(\eta\to0\).
+Cost one needs order \(M\) moves. Indeed it requires \(E\ge1\)
+and \(2E\ge E+1\ge2^{-80/3}M\). The constants leave a wide gap for
+budgets proportional to \(M\). The construction counts \(M\)
+pairs in \(Q\). The shared polynomial can have much larger degree.
+
+\subsection{Any number of rows}
+For \(k\ge2\) let \(\mathcal K_{g,k}(P)\) denote the least value of
+\[
+            \frac{\prod_{j=1}^k\|e^{g/k}P_j\|}{\|e^gP\|},
+ \qquad \prod_{j=1}^kP_j=P,\qquad
+         \deg P_j\le\lceil\deg P/k\rceil,
+\]
+where \(g\) is a continuous real function on \(I\).
+When \(g=k\log B\) with \(B>0\), this is the cost for \(B^kP\)
+with one \(B\) prescribed in every row. Write \(\mathcal K_{0,k}\)
+for the unrestricted minimum.
+
+\begin{thm}\label{thm:width}
+Let \(Q\) be monic with \(M\) groups of \(k\) roots, the
+\(i\)-th group lying within \(\eta\dist(a_i,I)\) of a center
+\(a_i\notin I\). For any nonzero polynomial \(P\),
+\begin{equation}\label{eq:widthupper}
+  \log\mathcal K_{g,k}(PQ)
+    \le\log\mathcal K_{g+\log|Q|,k}(P)+C k\eta\log(2M)
+\end{equation}
+with an absolute constant \(C\). One assignment of one root per group
+to each row suffices for every \(P,g\).
+
+The order of the added term is sharp. For each \(M,\eta\) there
+are lists \eqref{eq:near} and \(B\) as in the degree and rationality
+bounds of Theorem~\ref{thm:moves}, working simultaneously for all
+\(k\ge2\). Put \(s=\lceil k/2\rceil,\ t=\lfloor k/2\rfloor\) and
+\(Q=Q_1^s Q_2^t\). Then
+\begin{equation}\label{eq:widthlower}
+ 0.09 k\eta L\le\log\mathcal K_{k\log B,k}(Q)\le0.51 k\eta L,
+ \qquad \mathcal K_{0,k}(B^kQ)=1 .
+\end{equation}
+\end{thm}
+
+To see why the additive term is necessary, set \(P=1\) and
+\(g=k\log B\) in \eqref{eq:widthupper}. Then
+\(\mathcal K_{g+\log|Q|,k}(1)=1\).
+Each group has \(s\) copies of \(a_i\) and \(t\) of \(b_i\).
+The lower bound allows arbitrary assignments, including ones
+that distribute the groups unevenly. The examples in the two
+theorems are different. Section~\ref{sec:repair} shows how to
+reach every sufficiently large prescribed degree \(q\) in both.
+
+\subsection{Scope and method}
+Classical inequalities compare products of norms with norms of products
+and study the corresponding logarithmic potentials \cite{PS}.
+In parallel quantum signal processing, this ratio enters a
+measurement guarantee \cite{Martyn}. Normalize the target to
+\(R=|P|^2/\|P\|^2\) on the real line. The product of amplitude
+norms for the corresponding factorization of \(R\) is \(\kappa\).
+Conjugating a root preserves its distances on the real line,
+so using the root list of \(P\) accounts for all possible moduli.
+The fourth power of the cost enters the standard sufficient sample
+bound. A large cost with prescribed roots alone cannot lower-bound
+the unrestricted optimum, still less the number of observations
+required by an arbitrary quantum algorithm. Our examples have
+unrestricted cost one.
+
+The two-row comparison with a prescribed common factor was proved
+in \cite[Section~7]{Weight}. That paper supplies three ingredients
+used here, a rounding argument on disks, a binary tree of pairs and
+a polynomial with prescribed points of near equality. We give their
+proofs with the changes needed here. Section~\ref{sec:assignment}
+keeps each group size exact throughout recursive rounding.
+Sections~\ref{sec:tree}--\ref{sec:width} handle unbounded row
+multiplicities and a common maximum at odd widths.
+For Theorem~\ref{thm:moves} we need a further step. A root
+arbitrarily close to a test can dominate every small contribution
+at that point. To handle such moves, Section~\ref{sec:movement}
+bounds the number of pairs that can stay together if the cost
+is small. Section~\ref{sec:stationary} shows that canceling the
+effect of the split pairs would require too many stationary points.
+Section~\ref{sec:repair} constructs the common polynomial so that
+moving selected roots cancels successive levels.

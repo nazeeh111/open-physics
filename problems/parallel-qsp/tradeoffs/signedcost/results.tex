@@ -1,0 +1,115 @@
+\section{Reproducible examples}
+
+\subsection{What the checker proves}
+
+The companion software takes rational power coefficients and a
+rational tolerance. The prescribed response is
+$S_R=\delta+(1-2\delta)R$ for $\delta<1/2$ and $1-\delta$
+otherwise. The program first checks global nonnegativity and
+the exact maximum on the interval. It uses square-free
+factorization and Sturm counts to exclude all roots of odd
+multiplicity in the relevant open domains for $R$ and $1-R$.
+A sign test and the endpoints settle nonnegativity.
+A zero of $1-R$ on $I$ certifies normalization.
+
+For an even response, the even monomials give the exact cost
+$L(S_R)$. Otherwise a logarithmic barrier calculation proposes
+a split and a dual vector. The solver rounds the split and uses
+the rational construction of Section~\ref{sec:algorithm}.
+An independent checker verifies all local endpoint norms, adds
+the words coefficient by coefficient, and tests the dual vector
+by \eqref{eq:moment-test}. If $U$ is the achieved weight and $V$
+the dual value, an accepted record satisfies
+\[
+              V\le B_{\rm r}(S_R)\le U\le(1+2^{-40})V .
+\]
+The exact polynomial identity and $0\le R\le1$ give the error
+guarantee on the whole interval. The numerical search may stop
+without a certificate. Its iterates do not enter the proof.
+The checker separately reports bounds for the full model,
+distinguishing the cost at $S_R$ from the optimum over all
+admissible responses.
+For instance the lower witness $\lambda$ of Section~2 has
+operator norm $A_n-1+(-1)^k$ for the interval norm, by
+interpolation with its strict signs. Hence
+\[
+ B_\delta(R)\ge |\lambda(R)|
+                     -\delta\bigl(A_n-1+(-1)^k\bigr).
+\]
+For $R=T_k^2$ this gives equality throughout $0\le\delta\le1/2$.
+
+\subsection{Comparison at width eight}
+
+Table~\ref{tab:costs} compares the restricted optimization with
+polarizing each odd monomial separately. The examples in order are
+\begin{align*}
+ \text{Cheb}\quad &T_k^2,
+ &\text{Power}\quad &((1+x)/2)^{2k},\\
+ \text{Window}\quad &x^{2k-4}(1-x^2)^2/M_k,
+ &\text{Tilt}\quad &T_{k-1}(x)^2((2x+1)/3)^2,\\
+ \text{Shift}\quad &T_k((4x+1)/5)^2,
+ &M_k&=((k-2)/k)^{k-2}(2/k)^2 .
+\end{align*}
+Here the formula for Window is used for $k>2$.
+All examples have norm one.
+\begin{table}[ht]
+\centering
+\caption{Zero error and $k=8$. The first two numbers on each row
+are rounded to the nearest $0.001$. The final column is a lower
+bound on the unrestricted optimum, rounded down.}\label{tab:costs}
+\begin{tabular}{lrrr}
+\toprule
+Target & Polarization & Restricted optimum & Full lower bound\\
+\midrule
+Cheb & 332929.000 & 332929.000 & 332929.000 \\
+Power & 1.500 & 1.008 & 1.000 \\
+Window & 359.594 & 359.594 & 359.593 \\
+Tilt & 70304.556 & 57121.000 & 57121.000 \\
+Shift & 70713.175 & 56324.661 & 55806.317 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The full lower bound uses the larger of $L(R)$ and
+\eqref{eq:complex-test}. It is sharp on the first four families.
+The unrestricted optimum for Shift is only bracketed here.
+Power is already a single word, illustrating the distinction
+between the two models. The derivative of $y^{k-2}(1-y)^2$
+locates the peak of Window at $y=x^2=(k-2)/k$.
+In a trace experiment this filter weights the eigenvalues by
+$\lambda^k R(\lambda)$. Its three monomials cost $4/M_k$ in
+total, which is optimal by coefficient length. The single-product
+multiplier is $16/M_k$, since the two endpoint roots each
+contribute a squared norm of four and the other roots are zero.
+
+\subsection{What a range bound would guarantee}
+
+For a concrete resource comparison, suppose independent trials
+use the bounded word statistic of Section~1.3. At zero polynomial
+error and weight $B$, Hoeffding's inequality
+\cite[Theorem~2]{Hoeffding} gives a sufficient trial count
+\[
+          \left\lceil 2 B^2 \varepsilon^{-2}\log(2/p)\right\rceil
+\]
+for absolute statistical error $\varepsilon$ and failure
+probability at most $p$. At width eight, Window has
+$B=262144/729$ with a signed sum and $B=1048576/729$ with a
+single product. At $\varepsilon=0.01$ and $p=0.05$ the two
+sufficient counts are $9\,540\,019\,150$ and $152\,640\,306\,385$.
+The factor of sixteen before rounding comes from the squared
+range. Both bounds are large. Actual variances and other
+readouts may give much smaller estimates.
+
+\subsection{Reproduction}
+
+The examples include 33 certificates at widths from two through
+64. From the directory containing \texttt{software} and
+\texttt{cases}, these commands check one record and then the
+entire comparison.
+\begin{verbatim}
+python3 -BSO software/verify.py cases/shift-08.json
+python3 -BSO software/study.py cases
+\end{verbatim}
+The software uses only the Python 3.12 standard library.
+The README describes new inputs, the size limits, the
+independent checks of the figures, and how to resume the study.

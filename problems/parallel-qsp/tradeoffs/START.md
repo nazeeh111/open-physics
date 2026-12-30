@@ -65,6 +65,14 @@ The [formal proof](bridge/README.md) covers the balanced order with explicit, we
 2. **Use only linear factors.** Allow the norm of the output to change and take $q=1$. The [exact solution](linear/linear.pdf) for the worst input $T_k^2$ raises its valleys by $\delta$ and lowers its peaks by $\delta$ for $0\le\delta<1/2$. At error $1/2$ a constant suffices.
 3. **Insist on the same factor in two slots.** For almost coincident pairs off the interval, a [shared polynomial](weight/weight.pdf) can force a growing normalization loss. There are examples where freely reassigning its roots gives cost exactly one. Keeping a block intact is an additional design constraint.
 
+## One quartic with four answers
+
+For $(2x^2-1)^2$ the direct multiplier is $K^2$. A sum of normalized products uses total absolute weight instead. Each slot holds one squared affine polynomial. How far can we lower this weight if we tolerate the same uniform error in every comparison?
+
+[![The four weights at error one quarter are 19.269, 16.833, 4.750 and 3.493.](comparison/quartic.svg)](comparison/README.md)
+
+The first three rows can all return exactly the same approximating polynomial. In the fourth, admitting a term of degree six lets the response change inside the error band. The [formulas and short proof](comparison/README.md) show that each improvement is strict throughout $0<\delta<1/2$. A smaller weight can reduce a sufficient sampling budget. An extra slot may require another copy per trial.
+
 ## Does root geometry help?
 
 Yes. The number and location of the roots both matter.

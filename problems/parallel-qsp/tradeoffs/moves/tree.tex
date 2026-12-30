@@ -1,0 +1,188 @@
+\section{A large value on a binary tree}\label{sec:tree}
+
+We now build examples in which each level of a binary tree
+adds a fixed multiple of \(\eta\) to one row's log modulus.
+When two rows divide the pairs equally, a root has sign \(1\)
+or \(-1\). For many rows we compare a single row with a
+reference list. The coefficients become odd integers, possibly
+large, but each is still at least \(-1\).
+
+Use a full binary tree with \(L\) levels of internal vertices
+and \(N=2^L\) leaves. A vertex \(v=(c_v,r_v)\) has real center
+\(c_v\) and radius \(r_v>0\). With \(R=2^{16}\), the children
+of \((c,r)\) are
+\[
+              (c-r,r/R),\qquad(c+r,r/R).
+\]
+Write \(r_d=r_0R^{-d}\) for the radius at depth \(d\), starting
+at depth zero. At each internal vertex place the pair
+\[
+                a_v=c_v+\ii r_v,\qquad b_v=a_v+\eta r_v .
+\]
+The remaining \(M-N+1\) pairs will go to leaves, with both
+roots at \(a_v=c_v+\ii r_v\). Each leaf supplies a test at
+its center. We also permit the rightmost leaf, if empty,
+to move its test to the left by \(r_L/2\).
+Every test in a given child of \((c,r)\) is within
+\(r/(R-1)\) of that child's center, by the geometric sum.
+The optional shift satisfies this too, since it shortens
+the final rightward step.
+
+A split pair with positive sign on \(a_v\) contributes
+\(f((x-c_v)/r_v)\) to the signed log, where
+\begin{equation}\label{eq:f}
+ f(u)=\frac12\log\frac{1+u^2}{1+(u-\eta)^2}
+     =\int_0^\eta \frac{u-z}{1+(u-z)^2}\,dz .
+\end{equation}
+In particular, \(|f|\le\eta/2\). The contribution is positive
+at every test in the right child and negative in the left.
+Reversing the signs exchanges these choices.
+Figure~\ref{fig:tree} illustrates the case when all pairs split.
+
+\input{tree-plot}
+
+\paragraph{\emph{Separation on one level.}}
+Two centers of the same depth with common ancestor \(d\ge1\)
+edges above them have distance at least
+\((2-2/(R-1))R^d r\), where \(r\) is their radius.
+For a real \(x\), choose the closest center at that depth.
+Every other center whose common ancestor with it is \(d\)
+steps higher is at distance at least \(0.9R^d r\) from \(x\),
+by halving the separation. There are \(2^{d-1}\) of them.
+Hence on any internal level
+\begin{equation}\label{eq:level}
+ \sum_v |f((x-c_v)/r)|\le0.51\eta,\qquad
+ \sum_v\frac{r}{\sqrt{(x-c_v)^2+r^2}}\le2.
+\end{equation}
+For the first sum the nonclosest terms cost at most
+\(2\eta\sum_{d\ge1}2^{d-1}R^{-d}=2\eta/(R-2)\)
+by \eqref{eq:f}. The same estimate without \(\eta\)
+bounds the tail in the second sum.
+
+\subsection{Allowing many copies in a row}
+At an internal vertex assign coefficients \(\alpha_v,\beta_v\)
+to the log distances to \(a_v,b_v\), respectively. They may be
+any odd integers at least \(-1\). Let \(A_v=\alpha_v+\beta_v\)
+be the charge placed there. At a leaf allow any even charge
+\(A_v\) at \(a_v\), zero for an empty leaf. Write \(S_v(x)\)
+for the sum of all these weighted log distances in the subtree
+rooted at \(v\), and \(T_v\) for the sum of the charges there.
+Define
+\[
+ H_v=\max_{w\ \text{in the subtree of }v}64^{-d(v,w)}|T_w|,
+ \qquad W_v(x)=S_v(x)-T_v\log(2r_v),
+\]
+where \(d(v,w)\) counts edges. Thus \(H_v\) records the largest
+imbalance, discounted by depth. For children \(i,j\) of \(v\)
+it equals \(\max(|T_v|,H_i/64,H_j/64)\).
+
+\begin{lem}\label{lem:path}
+If \(v\) has \(h\) levels left and \(H_v\ge64T_v\), some
+leaf test \(x\) below or at \(v\) satisfies
+\[
+                    W_v(x)\ge 0.4\eta h+H_v/5.
+\]
+\end{lem}
+
+\begin{proof}
+Call vertices satisfying the hypothesis admissible. Every
+nonpositive total is admissible. At an admissible leaf,
+\(T_v\le0\) and \(W_v(c_v)=-T_v\log 2\), which suffices.
+The shifted empty leaf has zero contribution.
+
+Consider \(v=(c,r)\) with children \(i,j\) and a test \(x\)
+in child \(i\). Decompose
+\begin{equation}\label{eq:branch}
+       W_v(x)=W_i(x)-T_i\log R+D_v(x)+J_j(x),
+\end{equation}
+where \(D_v\) comes from the pair at \(v\), and \(J_j\)
+from the sibling subtree, both using distances divided by \(2r\).
+
+\paragraph{\emph{The sibling subtree.}}
+We claim
+\begin{equation}\label{eq:sibling}
+                       |J_j(x)|\le132(H_j+\eta)/R .
+\end{equation}
+Use the function \(g(z)=\log(|x-z|/(2r))\). On the short
+pair segments in that subtree and the edges joining successive
+\(a_w\)'s, the horizontal distance to \(x\) is at least
+\((2-2/(R-1)-\eta/R)r>3r/2\). Thus \(|\nabla g|\le2/(3r)\).
+At an internal \(w\) we have
+\[
+   |\beta_w|\le1+|A_w|\le 1+129H_w,
+\]
+using the lower bound \(-1\) on both coefficients and
+\(A_w=T_w-\sum_{\text{children }u}T_u\).
+Collapse each \(b_w\) onto \(a_w\). Since
+\(H_w\le64^{d(j,w)}H_j\), this changes the sum by at most
+\[
+       \frac{2\eta}{3R}\left(\frac1{1-2/R}
+                        +\frac{129H_j}{1-128/R}\right).
+\]
+The collapsed sum is
+\begin{equation}\label{eq:telescope}
+ T_jg(a_j)+\sum_{w\ne j} T_w\big(g(a_w)-g(a_{\mathrm{par}(w)})\big)
+\end{equation}
+over this subtree, where \(\mathrm{par}(w)\) denotes the parent.
+The identity follows by collecting coefficients.
+The first term costs at most \(2H_j/R\), since \(x\)
+is within \(r/(R-1)\) of \(c_i\) and \(|a_j-c_j|=r/R\).
+At depth \(d\ge1\) below \(j\) there are \(2^d\) edges
+of length at most \(3r/(2R^d)\) with charge at most
+\(64^dH_j\) in magnitude. Summation costs at most
+\(128H_j/(R-128)\), proving \eqref{eq:sibling}.
+
+\paragraph{\emph{The current pair.}}
+The two log distances in units of \(2r\) lie in
+\([-0.35,-0.34]\). Indeed \((x-c)/r\) is within \(1/(R-1)\)
+of \(\pm1\), and \(\frac12\log(1+u^2)-\log 2\) has derivative
+bounded by \(1/2\) in absolute value. If \(A_v=-2\) both
+coefficients are \(-1\), giving \(D_v\ge0.68\).
+If \(A_v>0\), at most one coefficient is negative and then it
+is \(-1\), giving \(D_v\ge-0.35 A_v-\eta\).
+If \(A_v=0\), the pair is split, \(D_v\ge-\eta\), and in
+the preferred child centered at \(c+\alpha_v r\) equation
+\eqref{eq:f} gives \(D_v\ge0.45\eta\).
+
+\paragraph{\emph{Choosing a child.}}
+Put \(D=\max(H_i,H_j)\) and \(b=\max(2,|T_v|,A_v)\).
+By induction and \eqref{eq:branch}, we need an admissible
+child \(i\) with
+\begin{equation}\label{eq:step}
+ H_i/5-T_i\log R+D_v(x)-132(D+\eta)/R
+                      \ge H_v/5+0.4\eta
+\end{equation}
+at all its tests. Use \(11<\log R<11.2\).
+
+If \(D>64b\), then \(H_v=D/64\). Try the child with \(H_i=D\).
+If admissible, it gives \(H_i/5-T_i\log R\ge D/40\).
+Otherwise \(T_i>D/64>2\), so \(T_i\ge4\). Now
+\(T_j=T_v-A_v-T_i\le-T_i/2\). For \(T_v\le0\) this follows
+from \(A_v\ge-2\). For \(T_v>0\) use
+\(2\le T_v\le D/4096\), so \(T_v-A_v\le2T_v<T_i/2\).
+Choose \(j\) in this case. Its gain is at least
+\(D\log R/128>D/40\). Either choice works because \(D>128\)
+and
+\[
+  D/40-0.35b-\eta-132(D+\eta)/R\ge D/320+0.4\eta.
+\]
+
+Suppose \(D\le64b\). Then \(H_v\le b\). Choose a child with
+smaller total. This total is nonpositive. Indeed, if \(T_v>0\)
+then \(b\ge64T_v\), forcing \(b=A_v\), and the child totals
+sum to \(T_v-A_v<0\). Otherwise they are even and sum to at most
+two. If \(T_i<0\), then \(-T_i\ge b/4\). This follows by
+averaging when \(b=A_v\ge4\) or \(b=|T_v|\ge4\), using
+\(A_v\ge-2\) in the latter case. When \(b=2\) use parity.
+Thus the gain is at least \(11b/4\), which covers \(0.35b+\eta\),
+the sibling error \(<0.13b\) and \(H_v/5+0.4\eta\).
+If \(T_i=0\) and \(A_v=-2\), then \(b=2\) and
+\(0.68-0.26>2/5+0.4\eta\).
+
+This leaves \(A_v=T_v=T_i=T_j=0\) and \(H_v=D/64\).
+When \(D\ge8\eta\) choose \(H_i=D\) and use
+\(D/5-\eta-132(D+\eta)/R\ge D/320+0.4\eta\).
+When \(D<8\eta\) choose the preferred child and use
+\(0.45-132\cdot9/R>8/320+0.4\).
+This proves \eqref{eq:step} and completes the induction.
+\end{proof}

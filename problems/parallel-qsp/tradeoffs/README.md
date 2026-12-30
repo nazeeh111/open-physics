@@ -33,6 +33,12 @@ Start with the [seven-page illustrated guide](guide/guide.pdf). It follows the s
 
 | Question | Result | Check it |
 | --- | --- | --- |
+| Which multiplicities are hardest with two root locations? | [The worst two-site split](twosites/twosites.pdf) can be certified with at most four scalar brackets. Ten slots of degree four give a 4 to 36 split. | [Search and Lean proofs](twosites/README.md) · [Source](twosites/arxiv/twosites.tar.gz) |
+| What if most roots stay away from the interval? | [Sparse nearby roots](duality/duality.pdf) give sharp powers $1/2$ or $1/4$ for two factors, depending on endpoint clearance. | [Examples and verifier](duality/README.md) · [Source](duality/arxiv/duality.tar.gz) |
+| How many prescribed roots must move? | [A family of examples](moves/moves.pdf) with $M$ nearby pairs requires order $M$ moves to recover cost one. | [Move calculator](moves/README.md) · [Source](moves/arxiv/moves.tar.gz) |
+| What if a trial chooses a product at random? | [Positive mixtures](positive/positive.pdf) can save an unbounded factor at fixed positive error below $1/2$ while retaining the same exponential base. | [Continuous certificates](positive/README.md) · [Source](positive/arxiv/positive.tar.gz) |
+| How much can signs help? | [Signed weights](signedcost/signedcost.pdf) have an exact worst value for every number of affine slots and every tolerance. | [Restricted solver](signedcost/README.md) · [Source](signedcost/arxiv/signedcost.tar.gz) |
+| What does one more slot buy? | [Spare slots](spares/spares.pdf) create a sequence of thresholds. See [one signal and four answers](comparison/README.md). | [Numerical bounds](spares/README.md) · [Source](spares/arxiv/spares.tar.gz) |
 | What can be guaranteed for any roots? | [A power saving](saving/saving.pdf) gives the right logarithmic order and an upper exponent strictly below one per split. | [Proof guide and tests](saving/README.md) · [Source](saving/arxiv/saving.tar.gz) |
 | What does a uniform error buy? | [The angular count bound](scales/scales.pdf) preserves degree and normalization. The base now involves the logarithm of the precision divided by the width. | [Exact mesh optimizer](scales/README.md) · [Source](scales/arxiv/scales.tar.gz) |
 | Which response is hardest with linear factors? | [The square of a Chebyshev polynomial](linear/linear.pdf) is the unique worst target below error $1/2$. An affine change in its values is optimal. | [Build rounded factors](linear/README.md) · [Source](linear/arxiv/linear.tar.gz) |

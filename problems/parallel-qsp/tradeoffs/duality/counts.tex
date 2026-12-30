@@ -1,0 +1,156 @@
+\section{Keeping the color counts in order}\label{sec:counts}
+For a vector of counts define its range as its largest
+minus its smallest entry. We will keep each completed
+vector nonincreasing in the color order. Its range is
+then the difference between its first and last entries,
+so adding such vectors adds their ranges exactly.
+
+A separated group has range zero or one by the cycle
+starting at color 1. If a vector $v$ is already nonincreasing,
+start a new cycle at the smallest index attaining $\min v$.
+At every partial step the vector stays nonincreasing and
+its range is at most
+\begin{equation}\label{cycle}
+                 \max(1,\max v-\min v).
+\end{equation}
+Indeed first add to the suffix of minimal entries in increasing
+order, then to the earlier prefix in increasing order, and
+repeat. Adding any number of complete cycles has no effect on
+the range. Figure~\ref{fig:cycle} shows both parts of the rule.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[pFigure]
+\foreach \j/\a/\bbb/\ccc/\d/\hi/\labelx in {
+0/4/3/2/2/0/{Start},1/4/3/3/2/3/{Add to 3},
+2/4/3/3/3/4/{Add to 4},3/5/3/3/3/1/{Add to 1},4/5/4/3/3/2/{Add to 2}}{
+ \begin{scope}[shift={({2.96*\j},0)}]
+  \node[pHeader] at (1.08,2.88) {\labelx};
+  \draw[pAxis] (0,0)--(2.15,0);
+  \foreach \i/\y in {1/\a,2/\bbb,3/\ccc,4/\d}{
+   \pgfmathsetmacro{\xx}{.29+.525*(\i-1)}
+   \fill[pGrid] (\xx-.185,.012) rectangle (\xx+.185,.41*\y);
+   \ifnum\i=\hi
+    \fill[pTeal] (\xx-.185,.41*\y-.4) rectangle (\xx+.185,.41*\y);
+   \fi
+   \node[anchor=south] at (\xx,.41*\y+.025) {$\y$};
+   \node[anchor=north] at (\xx,-.02) {\scriptsize$\i$};
+  }
+  \pgfmathtruncatemacro{\ran}{\a-\d}
+  \node at (1.08,-.7) {Range $\ran$};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{A cycle starting at the first minimum.
+The four bars in each group are the color counts.
+The dark increment changes one count at a time.
+A complete cycle restores every pairwise difference.}
+\label{fig:cycle}
+\end{figure}
+
+\subsection{The assignment at the active sites}
+If there are no active sites, each separated group is
+independent and this subsection is unnecessary.
+Otherwise associate a separated group $i$ to a closest
+active site $\beta$ to $t_i$, at distance $D_i^*$.
+Assign it to a band or a gap by $D_i^*$ using the same
+rule as for the attached groups. This is possible because
+$d_\beta\le D_i^*$ by the separated witness at $t_i$.
+Make this assignment only when $D_i^*\le G^6 S_{\rm top}$
+for the chosen top cluster, where $S_{\rm top}$ is its
+largest band scale. Leave all others independent.
+At a band or gap this group brings its fixed vector
+of counts and its component disk. Every assigned group
+is within $o(r)$ of an active site, so there are $O(b)$
+assigned groups per top cluster.
+
+Process each top cluster in increasing order of bands.
+At a band a node $C$ receives the totals of its children
+after the preceding gap and the counts of separated groups
+assigned there. Children are the nodes of the immediately
+preceding band contained in $C$. Start the initial band at zero.
+There are two cases.
+
+\begin{itemize}
+\item If one or more heavy sites are newly activated in $C$,
+start the attached band group at color 1 and give each new
+site except one its balanced cyclic vector with the extra
+copies in the first colors. Use the remaining site to
+\emph{reset} the total. This means making the whole vector
+the balanced cyclic one for the total number of occurrences
+so far.
+\item If there is no new activation, use \eqref{cycle} to
+choose the starting point for the attached band group
+based on the incoming vector.
+\end{itemize}
+Write $q_C$ for the resulting range. On the following gap
+use \eqref{cycle} again for the attached group, now starting
+from this completed vector. At any partial radius of this
+group the range stays at most $\max(1,q_C)$.
+Add the separated groups assigned in this gap at its end.
+This is the outgoing vector for the next band or the final
+vector in the last gap.
+
+The total number of nodes and attached groups in a top
+cluster is $O(b^3)$, and there are $O(b)$ assigned separated
+groups. Each operation increases the sum of ranges of
+the current disjoint vectors by at most one. Thus every range
+is $O(b^3)$. In a reset the required count vector at the
+correcting site has integer entries summing to its multiplicity
+and range $O(b^3)$, since it is the difference of two vectors
+of that range. Its mean exceeds $U^{89}$ by the multiplicity
+choice and $k\le U$. So all entries are nonnegative and
+the reset is feasible. Each active site now has pairwise
+differences of size $O(b^3)$.
+
+\subsection{Matching disks to the counts}
+The assignments are fixed for the rest of the proof.
+For every allowed choice of deletions and $\theta$, we
+now associate disks to the count vectors.
+\begin{lemma}\label{lem:match}
+At the top of each band, for a node $C$ we may retain
+at least $\max(1,q_C)$ disjoint disks satisfying
+\eqref{surplus}. They contain all the poles of $C$,
+and no others. Each is within $2G^7 S$ of a site of $C$.
+After the last gap the number retained is at least
+the final range of that top cluster.
+The final collections, together with the component disks
+of all independent groups, are disjoint.
+\end{lemma}
+\begin{proof}
+On a reset, or whenever just one disk is needed, use the
+disk of Lemma~\ref{lem:surplus} and discard the earlier
+collection. Otherwise there are no new poles. Take the
+union of the child collections and add the component disks
+of the separated groups arriving in the gap and band.
+The asserted lower bound on the number follows by additivity
+of the ranges and \eqref{cycle}.
+We keep the entire child collections in this case,
+so all the required poles remain covered.
+
+Distinct children have disjoint disk neighborhoods by
+the gaps between bands. A new component disk cannot
+meet a previously used disk from Lemma~\ref{lem:surplus}.
+The latter lies within $3G^3 S'$ of an active site,
+where $S'$ is the preceding band top. The new component
+disk has distance at least $D_i^*/2$ from every active
+site by \eqref{length} and \eqref{sep-scale}, with
+$D_i^*>G^6 S'$ for a group arriving in the gap.
+For a group in the next band this last inequality
+follows from the $G^{30}$ gap. All other inherited disks
+are distinct component disks, chosen disjointly.
+The $2G^7 S$ bound follows from the $G^6 S$ assignment
+threshold, the diameter of $C$ and \eqref{length}.
+
+Only the attached group can change the range in the last
+gap, with the indicated bound. The final neighborhoods
+are disjoint by top cluster separation.
+A component disk meeting a final disk from
+Lemma~\ref{lem:surplus} would have its nearest site
+in that cluster and $D_i^*\le G^6 S_{\rm top}$, so
+it cannot be independent. This proves the lemma.
+\end{proof}
+
+Keeping a disk that is later discarded in a reset is legitimate
+for an earlier radius. We use the disjointness within one
+comparison at a time.

@@ -1,0 +1,97 @@
+\section{Optimization and certificates}\label{sec:algorithm}
+
+\subsection{From a split of the even coefficients to a cost}
+
+The upper bound leads to an algorithm for an individual polynomial.
+It computes the exact minimum for the restricted words
+\eqref{eq:restricted} as a small convex program. We give both the
+program and a conversion of approximate solutions into exact
+rational identities.
+
+For $S=\sum_{j=0}^{2k} r_j x^j$, split the even coefficients
+between adjacent blocks, writing
+\begin{align}
+ S(x)&=\sum_{m=1}^k x^{2m-2}(u_m+b_m x+v_m x^2),
+                  \qquad b_m=r_{2m-1},\label{eq:split}\\
+ u_1&=r_0,\qquad v_k=r_{2k},\qquad
+                  v_m+u_{m+1}=r_{2m}\quad(1\le m<k).\notag
+\end{align}
+The cost is
+\begin{equation}\label{eq:socp}
+ B_{\rm r}(S)=\min_{\text{splits}}\sum_{m=1}^k
+  \left(|b_m|+\max\{|u_m+v_m|,
+                 \sqrt{(u_m-v_m)^2+b_m^2}\}\right).
+\end{equation}
+There are $k-1$ free split variables. Introducing a bound for
+each maximum gives a second-order cone program.
+
+To prove \eqref{eq:socp}, consider one block and omit its index.
+A normalized square corresponds to a positive rank-one matrix
+acting on $(1,x)^{\mathsf T}$. Its weight before normalization
+is its trace plus twice the absolute off-diagonal entry.
+A signed representation of the symmetric matrix
+\[
+                 H=\begin{pmatrix}u&b/2\\b/2&v\end{pmatrix}
+\]
+therefore costs at least the sum of its absolute eigenvalues
+plus $|b|$, by the triangle inequality for the nuclear norm.
+The sum of absolute eigenvalues equals the maximum in
+\eqref{eq:socp}. Conversely let $L$ be any upper bound for that
+maximum and write $t=u+v$. For $L>0$ set
+\[
+  P_\pm=\tfrac12\left(I\pm
+            \frac{1}{L}\begin{pmatrix}u-v&b\\b&v-u\end{pmatrix}\right),
+ \qquad
+  H=\frac{t+L}{2}P_+-\frac{L-t}{2}P_- .
+\]
+Both matrices are positive semidefinite with trace one.
+Their signed contributions to the off-diagonal entry agree
+in sign. Each splits into at most two positive rank-one matrices
+with no cancellation of that entry. For a matrix with first row
+$(a,c)$ and $a>0$ subtract $a(1,c/a)^{\mathsf T}(1,c/a)$, leaving
+only a nonnegative lower diagonal entry. If $a=0$ the matrix was
+already diagonal. Writing each real linear form as a normalized
+form times its endpoint norm gives a total weight of exactly
+$L+|b|$. When $L=0$ the block vanishes. Grouping any signed
+representation by its index $m$ proves the minimum formula.
+
+For rational inputs and a rational split, rational upper bounds
+on the radicals thus give rational normalized words and weights
+with the identity exact. The number of terms is at most $4k$.
+Rounding each radical up by at most $h$ adds at most $kh$ to
+the weight of that split. Rounding each of the $k-1$ free
+variables by at most $h$ changes the optimum by at most
+$2(k-1)h$ if we start with an optimal split, since each of
+the two affected summands is $1$-Lipschitz in the variable.
+The other half of a certificate is a linear functional bounded
+by one on the restricted words. Conditions
+\eqref{eq:moment-test} are necessary and sufficient
+for that bound.
+
+\subsection{What can the restricted family miss?}
+
+For $S=(1+x)^4/16$ at width two, the full cost is one.
+It is itself a word with value one at $x=1$.
+But $B_{\rm r}(S)=1/2+\sqrt5/4$.
+Indeed a symmetric split with the two middle diagonal
+contributions both $3/16$ attains this value by
+\eqref{eq:socp}. Reflecting a split by reversing the coefficient
+list leaves the objective unchanged, and averaging yields the
+symmetric split by convexity. Thus the restricted family can
+have a genuine gap on individual targets.
+
+There is also a useful class on which one can check both optima
+exactly. For a complex number $z$ put $f(z)=|z|+|\Im z|$.
+This is a submultiplicative norm over the real scalars, since
+$|\Im(zw)|\le |z|\,|\Im w|+|w|\,|\Im z|$.
+One normalized square $q$ has $f(q(i))\le1$ by the formula for
+its coefficients. Equality holds for real linear factors.
+Consequently
+\begin{equation}\label{eq:complex-test}
+                   B(S)\ge f(S(i)).
+\end{equation}
+For example take $S=T_{k-1}(x)^2(ax+b)^2$,
+$a,b\ge0$, $a+b=1$.
+The monomials of $T_{k-1}^2$ give a restricted expansion with
+weight $|T_{k-1}^2(i)|$, and \eqref{eq:complex-test}
+is an equality because $T_{k-1}^2(i)$ is real.

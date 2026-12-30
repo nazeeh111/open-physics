@@ -1,0 +1,135 @@
+\section{Finite examples and proof checks}\label{sec:checks}
+The accompanying files use integer and rational arithmetic.
+The examples test the sizes of the losses and exact optima.
+The smaller algebraic tests isolate specific steps in the proof.
+Neither task estimates the asymptotic threshold in the theorem.
+
+\subsection{Optimal costs on the whole interval}
+We use the first examples in
+Section~\ref{sec:examples}, with the exceptional root at
+$1$ or $0$ and the interior height $h_0=1/5$.
+The program \texttt{examples.py} chooses $a$ on the grid
+$2^{-48}\mathbb Z$ by bracketing the specified power ratio.
+It takes the lower of two consecutive grid values for which
+the defining power ratio is respectively at most and greater
+than the target. Table~\ref{tab:examples} reports the results.
+\begin{table}[ht]
+\caption{Optimal product of the two norms divided by the input
+norm, rounded to six decimals. The last column counts all
+interior allocations after naming the factor omitting zero.
+There is only one endpoint allocation up to exchange.}
+\label{tab:examples}
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Degree & Endpoint & Interior & Allocations\\
+\midrule
+16  &  4.387300 & 2.208179 & 15\\
+32  &  5.982072 & 2.519842 & 31\\
+64  &  8.268462 & 2.924900 & 63\\
+128 & 11.531906 & 3.428976 & 127\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The certificate for each squared norm is an attained value $B$
+and a polynomial upper bound on a real interval.
+Use an affine coordinate $t$ from zero to one on that interval.
+If the squared modulus is
+$\sum_{j=0}^d c_j t^j(1-t)^{d-j}$, the inequalities
+$c_j\le B\binom dj$ prove the upper bound by the binomial
+theorem. The program multiplies these coefficient lists
+exactly, subdividing if needed. Each reported comparison
+succeeds on its initial interval.
+
+For clarity, in the interior data set $m_0=n/2$ is even
+and $l=m_0-1$. With $Z(x)=(x-z)(x+\bar z)$,
+the candidate split is
+\[
+                G=Z^{m_0/2},\qquad
+                P/G=x(x-\ii)Z^{m_0/2-1}.
+\]
+The input and second factor have equal endpoint maxima,
+certified as above in the coordinate $s=x^2$ on $[0,1]$.
+The maximum of $|G|$ occurs at zero by convexity of $Q$.
+Write $D_0=Q(0)/Q(1)$,
+$D_1=|1+\bar z|^2/|1-z|^2$.
+This gives $K^4=D_0^{m_0}$ for the candidate.
+
+In any split let the factor omitting zero contain $a_1,a_2$
+copies of $z,-\bar z$ and $j\in\{0,1\}$ copies of $\ii$.
+Thus $a_1+a_2+j=m_0$.
+Use zero for that factor and the better endpoint for
+its complement. The fourth power of the ratio is at least
+\[
+                  D_0^{a_1+a_2} D_1^{|a_1-a_2|}/4^j.
+\]
+Indeed the geometric mean of endpoint values gives the
+first and last terms, and choosing the better endpoint
+gives the middle term. All these lower bounds are checked
+against the attainable value. The 240 allocations in the
+two families together yield eight certified optima.
+Figure~\ref{fig:profiles} uses samples for display only.
+
+\subsection{A change of degree cap}
+The program \texttt{cap.py} uses the translated endpoint
+example in Section~\ref{sec:examples} for $n\ge16$,
+$r_0\le k$ and rational $0\le d\le n^{-1/2}$.
+It takes the lower grid value of $a$ as above.
+The proof uses only $B^{n-1}\le A$ and
+$4n/(\ee(n-1))<2-d$, so this rounding preserves the
+formula $K=B^{n-q}$ for the exact optimum on the given input.
+For $n=64$, $d=1/32$ and $k=4$ the two records give
+\[
+\begin{array}{rcl}
+ q=16&\qquad&14.021062843\le K<14.021062844,\\
+ q=24&\qquad&\phantom{1}9.029231330\le K<\phantom{1}9.029231331 .
+\end{array}
+\]
+With a normalized response, additive error $1/100$ and
+confidence $95\%$, a sufficient number of bounded independent
+trials as in Section~\ref{sec:intro} is
+$\lceil80\,000 K^4\rceil$. Indeed if the trial values lie
+in $[-1,1]$ before rescaling, Hoeffding's inequality \cite{Hoeffding} gives
+failure probability at most $2\exp(-4)<1/20$.
+The sufficient budgets are $3\,091\,816\,642$ and
+$531\,732\,379$ trials, respectively.
+The program \texttt{cap\_checks.py} also compares the formula
+to all $46\,978$ assignments in 142 smaller cases after
+naming the factor carrying $1-d$.
+
+\subsection{Checks on the proof}
+The separate program \texttt{invariants.py}
+checks $50{,}040$ cyclic prefixes, $21{,}844$ patterns of
+real end signs and $23{,}490$ shell integrals with dyadic
+radii. It also tests the quadratic majorant used in the
+random moment argument for 320 moves on seven points and
+counts zeros and poles in 96 rational examples.
+In particular it checks cancellation at an endpoint.
+
+A test of the sign in \eqref{green} uses two point
+sources $a,b$ and
+$F(v)=\log|(v-a)/(v-b)|$. For $0<s<1$ the transition
+measure of $(\log s-F)_+$ is uniform in the argument
+of $(v-a)/(v-b)$ on its circle of radius $s$.
+This follows by changing coordinates and taking the radial
+derivative jump of the positive part. Jensen's formula
+reduces the resulting identity for a real rational divisor
+to an equality of products of rational numbers.
+The program checks 882 such identities.
+On 417 contours separated from the zeros and poles
+it also multiplies the 128 equally spaced samples exactly
+using the factorization of $w^{128}-s^{128}$.
+The products agree to relative error less than $10^{-12}$
+with the exponentiated mean raised to power 128.
+
+\subsection{Scope}
+The proof establishes existence. It uses a minimax argument
+on a continuum of tests and small fractional adjustments,
+without a moderate-degree efficiency guarantee.
+The accompanying programs certify the stated examples
+and finite identities. They are not a general implementation
+of the asymptotic construction. The main unresolved case is
+a polynomial with many distinct roots very close to the
+interval, including configurations concentrated on several
+scales near a test.

@@ -1,0 +1,161 @@
+\section{Rounding the reserve}\label{sec:reserve}
+The fractions $a_{zp}$ in Section~\ref{sec:reduction}
+are all very close to $1/k$. Rounding a split of the
+colors in half is easy by moments. The issue is that
+after choosing one half of the rows we must still meet
+all the individual color totals and log tests deeper
+in the tree. We use random moment moves to control
+the small deviations from equal fractions.
+
+\begin{lemma}\label{near}
+On a reserve list of at most $n$ rows let $a_{zp}\ge0$,
+$1\le p\le k$, have row sums one and integer column sums.
+Suppose
+\[
+ |k a_{zp}-1|\le J^{-150},\qquad
+             \sum_z |a_{zp}-1/k|\le J^{25}
+                   \quad(1\le p\le k).
+\]
+There is an assignment of one color per row preserving the
+column sums such that for every color $p$ the function
+\[
+        x\longmapsto\sum_z
+        ({\bf1}_{z\text{ given }p}-a_{zp})g_x(z)
+\]
+has oscillation $O(V)$ on $I$.
+\end{lemma}
+
+\paragraph{\textbf{A randomized version of the moment move.}}
+We recall the elementary rounding of
+Lemma~\ref{lem:moment}, now for arbitrary initial fractions with
+an integer total. Each move pushes at most seven fractional
+entries along a null vector of the six moments through degree
+two until a boundary is reached. Choose the direction with
+probabilities preserving the conditional mean. This does
+not change the deterministic smooth-test bound.
+For the final total-preserving moves use two entries at a time.
+On the reserve use the two coordinate charts $z$ for
+$|z|\le2$ and $1/z$ for $|z|>2$. Run the moment procedure
+separately in both charts through the last six fractional
+entries, then round the remaining at most twelve preserving
+the total. The bound on the oscillation is $O(V)$ for
+one such rounding, by the derivative estimates for the
+first chart and the smooth test $\log|1-x/z|$ in the second.
+The last step costs $O(V)$ since $|g_x(z)|\lesssim V$
+and constants independent of $x$ do not affect oscillation.
+
+For later use, if $X_i$ are the final indicators for
+initial weights $p_i$ under these moves and $c_i$ are real
+coefficients, then
+\begin{equation}\label{tail}
+ \Pr\left\{\left|\sum_i c_i(X_i-p_i)\right|>t\right\}
+ \le 2\exp\left(-\lambda t+C\lambda^2\sum_i c_i^2\right)
+ \quad\hbox{when }\lambda\max_i|c_i|\le c_0,
+\end{equation}
+for $\lambda>0$ and absolute $c_0>0$, $C<\infty$.
+Indeed for the current entries $p_i'$ consider the exponential
+with exponent
+\[
+ \lambda\sum_i c_i(p_i'-p_i)
+             +C\lambda^2\sum_i c_i^2 p_i'(1-p_i').
+\]
+For a move $\Delta_i$ with at most seven nonzero coordinates
+the exponent changes by
+\[
+ A=\sum_i \left(\lambda c_i+
+           C\lambda^2c_i^2(1-2p_i')\right)\Delta_i
+               -C\lambda^2\sum_i c_i^2\Delta_i^2 .
+\]
+Choose $C$ large and then $c_0$ sufficiently small.
+We have $|A|\le1$ and $A^2\le C\lambda^2\sum_i c_i^2\Delta_i^2$
+by the support bound and Cauchy--Schwarz. The linear part
+has conditional mean zero, so $e^A\le1+A+A^2$ proves
+the supermartingale property. Each step fixes at least one entry,
+so the process stops after finitely many steps. Markov's inequality
+and the same calculation for $-c_i$ give \eqref{tail}.
+
+\begin{proof}[Proof of Lemma~\ref{near}]
+Split the color set recursively into two parts as equal
+in cardinality as possible, until singletons. For a tree
+set $C$ write $A_z(C)=\sum_{p\in C}a_{zp}$.
+The rows received by $C$ form a list $Z_C$.
+At the root these are all rows. Every node receives
+exactly $N_C=\sum_z A_z(C)$ rows.
+At a split of $C$ into $D$ and its sibling, use initial
+probabilities $p_z=A_z(D)/A_z(C)$ on $Z_C$. Correct them
+monotonically within $[0,1]$ to have total $N_D$, and use
+the randomized moment procedure. This automatically
+gives the complementary assignment and its moment bound
+for the sibling. The correction size in total variation
+will be shown to be at most one.
+
+For any $B\subseteq D$ that is a descendant in the tree,
+including a singleton, write
+\[
+ \frac{A_z(B)}{A_z(D)}=\frac{|B|}{|D|}+\eta_z(B,D).
+\]
+The hypotheses give
+$\max_z|\eta_z|\le C J^{-150}$ and
+$\sum_z |\eta_z|\le C J^{26}$.
+For the sum, use $A_z(D)\ge |D|/(2k)$ and sum the
+errors of the columns in $D$ and $B$. We require the
+moment move at this split to have discrepancy less than
+$J^{-8}$ on $\eta_z$ and on $\eta_z g_x(z)$ for
+all such descendants, all tests $x$ and both children.
+These are additional probabilistic conditions that
+leave the nullspace of the moment move unchanged.
+
+To see their simultaneous availability, first let the
+test height vary independently between $c n^{-2}$ and
+one, and use a rectangular mesh in $(x,h)$ of step
+$n^{-8}$. The height bound of Lemma~\ref{lem:slit}
+places every required test in this rectangle. All such
+$g_{x,h}$ have magnitude $O(T)$ and derivatives in $x,h$
+bounded by $O(n^2)$ by scaling. Mesh interpolation in the
+discrepancy costs $O(n^{-5})=o(J^{-8})$.
+Each vector of test coefficients for \eqref{tail} has
+maximum at most $C J^{-149}$ and sum of squares at most
+$C J^{-122}$. Taking $\lambda=J^{15}$ and $t=J^{-8}/2$
+gives a failure probability at most $2\exp(-cJ^7)$.
+This beats the polynomial number in $n$ of mesh tests
+and descendants since $J\ge T$. Choose a successful
+outcome at this split. The sibling uses the complementary
+indicators, so the same estimate applies to it.
+
+For rigor, define
+\[
+ \Delta(B,C)=\sum_{z\in Z_C}\frac{A_z(B)}{A_z(C)}-N_B .
+\]
+At each completed cut $C'\to D'$ with correction size
+at most one we have
+\begin{equation}\label{delta}
+ \Delta(B,D')=\Delta(B,C')-\frac{|B|}{|D'|}
+                        \Delta(D',C')+O(J^{-8})
+       \qquad(B\subseteq D').
+\end{equation}
+Indeed the difference is the sum of the indicator
+minus the uncorrected probability, times $A_z(B)/A_z(D')$.
+The error on its $\eta$ term includes $O(J^{-150})$
+for the correction. Starting with zero at the root,
+the triangle inequality in \eqref{delta} bounds the
+maximum error at depth $l$ by $C 2^l J^{-8}$.
+The height is at most $\lceil\log_2 k\rceil$,
+so this is $O(J^{-7})$. Since the next correction
+has size $|\Delta(D,C)|$, induction proves the claim.
+
+For a single color $p$, telescope instead with
+$g_x(z)$ inserted in the path sums. At a cut into $D'$,
+the constant part $1/|D'|$ costs $O(V/|D'|)$
+in oscillation by the moment bound and the correction.
+The $\eta$ part costs $O(J^{-8})$ by construction and
+the negligible correction. Since the reciprocals of
+the subtree sizes sum to $O(1)$ along any path, this
+proves the lemma.
+\end{proof}
+
+
+The weights constructed after Proposition~\ref{prop:pair}
+satisfy the two hypotheses of Lemma~\ref{near} by \eqref{weights}
+and $k\le J$. The calculation in
+Section~\ref{sec:reduction} now completes the proof
+of Theorem~\ref{thm:main}. \qed

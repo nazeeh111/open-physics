@@ -1,0 +1,131 @@
+\section{One root from every group}\label{sec:assignment}
+
+A single assignment can balance all rows as functions of the
+evaluation point. The error for an individual row is independent
+of \(k\). We prove this for the two-dimensional tests used in
+\cite{Weight} so the assertion also applies to smoothed distances.
+
+\begin{lem}\label{lem:groups}
+For \(1\le i\le M\) suppose \(r_i>0\) and the \(k\) entries
+\(z_{i,l}\) of group \(i\) lie within \(\eta r_i\) of \(a_i\).
+Write \(D_w(z)=\sqrt{|x-z|^2+y^2}\) for \(w=(x,y)\in\RR^2\).
+There are permutations \(\pi_i\) of \(\{1,\ldots,k\}\)
+such that, for every row \(j\) and every \(w\) satisfying
+\(D_w(a_i)\ge r_i\) for all \(i\),
+\[
+ \left|\sum_i \log D_w(z_{i,\pi_i(j)})
+          -\frac1k\sum_{i,l}\log D_w(z_{i,l})\right|
+                    \le C\eta\log(2M).
+\]
+\end{lem}
+
+\begin{proof}
+Work first with a finite nonempty set of allowed tests.
+We use floating variables \cite{Beck} and split a many-color
+problem into two smaller ones, as in multicolor discrepancy
+\cite{DS}. The constraints keeping every group balanced will
+be imposed exactly.
+
+\paragraph{\emph{Controlling changes on one disk.}}
+Choose a smooth function \(\psi\) constant on \([0,1/2]\) and
+equal to \(\log t\) for \(t\ge3/4\). Put
+\[
+ f_{i,l}(w)=\psi(D_w(z_{i,l})/r_i)-\psi(D_w(a_i)/r_i).
+\]
+At allowed tests these are log differences of size \(O(\eta)\).
+For the operator norm of the Hessian in \(w\),
+\begin{equation}\label{eq:mass}
+ \|Hf_{i,l}(w)\|\le \frac{C\eta r_i}{(r_i+D_w(a_i))^3},
+ \qquad \int_{\RR^2}\|Hf_{i,l}(w)\|\,dw\le C_0\eta .
+\end{equation}
+Indeed, \(D_w(z)\) is the length of
+\((x-\Re z,y,\Im z)\). The third derivatives of
+\(\psi(|v|/r_i)\) are \(O((r_i+|v|)^{-3})\), by scaling
+in the transition region and direct differentiation outside.
+Integrate along the short source segment from \(a_i\) to
+\(z_{i,l}\), on which \(r_i+D_w(z)\) stays comparable to
+\(r_i+D_w(a_i)\). Polar integration about \((\Re a_i,0)\)
+gives the second bound.
+
+On a disk \(U\) of radius \(b>0\), let \(T_U F\) average
+\(F(y)+\nabla F(y)\cdot(w-y)\) over \(y\in U\). For smooth
+\(F\) the result is affine in \(w\), with
+\begin{equation}\label{eq:taylor}
+ |F(w)-T_U F(w)|\le (2/\pi)\int_U \|HF(z)\|\,dz
+                     \qquad (w\in U).
+\end{equation}
+The integral Taylor remainder is bounded by the integral
+of \(u|w-y|^2\|HF(w+u(y-w))\|\) for \(0\le u\le1\).
+In the average substitute \(z=w+u(y-w)\). The coefficient
+of \(\|HF(z)\|\) is at most
+\[
+       \frac{|w-z|^2}{\pi b^2}
+          \int_{|w-z|/(2b)}^1 u^{-3}\,du\le 2/\pi
+\]
+for almost every \(z\), proving \eqref{eq:taylor}.
+
+\paragraph{\emph{One division.}}
+Suppose the current list has \(p\ge2\) entries per group.
+We select \(u=\lfloor p/2\rfloor\) per group for one child.
+Give each entry a variable in \([0,1]\), starting at \(u/p\).
+Keep group sums fixed and freeze variables reaching either endpoint.
+
+At a stage with \(m\ge100\) fractional variables, sum the
+Hessian norms of their functions to form a density. By
+\eqref{eq:mass} its total mass is at most \(m C_0\eta\).
+Cover all tests with at most \(6m/100\) closed disks of mass
+at most \(100 C_0\eta\). If one disk containing all tests
+suffices, take it. Otherwise center a disk of mass \(100 C_0\eta\)
+at each test, using continuity. Process them in decreasing
+order of radius, retaining a disk only if its center is still
+uncovered. Any two retained centers have distance greater than
+the larger radius. Thus at any point of overlap their directions
+make angles greater than \(60\) degrees. A retained center
+belongs to no other retained disk. This bounds the overlap by
+six, giving the claimed count by integration.
+
+For the change \(F=\sum_{i,l}\delta_{i,l} f_{i,l}\) over the stage,
+impose \(T_U F=0\) on each retained disk, at most three linear
+constraints apiece. At most \(m/2\) groups have fractional
+variables, since their sums are integers. Including the group
+sums uses at most \(0.68m\) constraints. While more than \(3m/4\)
+variables remain free, a nonzero null direction on them exists.
+Move along it to the first new endpoint. Repeat, keeping the same
+constraints throughout the stage. Since each net change satisfies
+\(|\delta_{i,l}|\le1\), equation~\eqref{eq:taylor} gives a change
+\(O(\eta)\) at every test. The center terms cancel by the group
+constraints.
+
+Start a new stage with the remaining variables. Once fewer than
+\(100\) remain, finish each group arbitrarily with its prescribed
+sum, at cost \(O(\eta)\). Over \(O(\log(2Mp))\) stages, the
+selected log sum differs from \(u/p\) times the original log sum
+by at most \(C\eta\log(2Mp)\). The complementary child has the
+opposite error.
+
+\paragraph{\emph{Following a row.}}
+Recurse to singleton rows. In a split from \(p\) to a child
+of size \(v\), the error passed to one final row is divided by
+\(v\), since later fractions telescope. Read the path backwards.
+The child sizes start at one and grow by factors of at least
+\(3/2\), while \(p\le3v\). Thus
+\[
+     \sum_{\rm path}\frac{\log(2Mp)}v
+         \le C\log(2M)\sum_{\rm path}v^{-1/2}
+         \le C'\log(2M).
+\]
+Finally, only finitely many assignments exist. If none worked
+for all tests, choosing one failing test per assignment would
+contradict the finite result.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:widthupper}]
+Use Lemma~\ref{lem:groups} with \(r_i=\dist(a_i,I)\)
+and \(w=(x,0)\) for \(x\in I\). Write \(U_j\) for the
+product of the monic linear factors assigned to row \(j\).
+Then \(|U_j|\le |Q|^{1/k}\exp(C\eta\log(2M))\) on \(I\).
+Take an optimal split for \(P\) with log weight \(g+\log|Q|\)
+and append \(U_j\) to row \(j\). The cap increases by exactly
+\(M\), the denominator stays fixed and the \(k\) numerator
+penalties give \eqref{eq:widthupper}.
+\end{proof}

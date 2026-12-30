@@ -1,0 +1,130 @@
+\section{Computing and checking a signed approximation}
+\label{sec:computations}
+
+\subsection{An optimization for even targets}
+For a specified target $R(x)=P(x^2)$, average the answer at
+$x$ and $-x$. Reflection preserves both word families and the
+error bound. Since even powers have unit cost, the exact problem
+is therefore
+\[
+ \min_{c\in\RR^{k+s+1}}\sum_{j=0}^{k+s}|c_j|
+ \qquad\text{subject to}\qquad
+  \left|P(y)-\sum_{j=0}^{k+s} c_jy^j\right|\le\delta
+                     \quad(0\le y\le1).
+\]
+This reduction does not require global nonnegativity.
+Any finite set of points $y_i\in[0,1]$ and signed masses $w_i$
+with
+\[
+ \left|\sum_i w_i y_i^j\right|\le 1\qquad(0\le j\le k+s)
+\]
+gives a lower bound on the full optimum, namely
+$\sum_i(w_i P(y_i)-\delta|w_i|)$. To see this subtract the
+weighted errors and apply the moment inequalities to each
+coefficient. Multiple masses at a repeated node can
+be combined without decreasing that lower bound.
+
+The program \texttt{solve.py} uses simplex pivots on the masses,
+starting with zero masses and slack variables for the two
+moment bounds at each degree. Each step prices a possible new
+signed mass. The dual prices of the two inequalities
+give nonnegative variables $c_j^+$ and $c_j^-$ at optimality.
+A mass of sign $\sigma$ at $y$ has reduced cost
+\[
+ \sigma\left(P(y)-\sum_j(c_j^+-c_j^-)y^j\right)-\delta .
+\]
+A negative price first gives an improving slack column.
+Otherwise search for a positive reduced cost by bounding the
+absolute residual with Bernstein coefficients on subintervals.
+A pivot may have zero step length at a degenerate basis.
+The search can stop without an answer at a cycle or a
+resource limit. We make no claim of polynomial running time.
+
+To turn a candidate $U$ into a certified response, let $b$ bound
+$\|P-U\|_{[0,1]}$. If $b>\delta$, replace $U$ by
+$P+(\delta/b)(U-P)$. Only the last small violation is repaired
+this way. The lower certificate uses the current feasible masses.
+A separate program, \texttt{verify.py}, reads only rational
+numbers and recomputes both bounds for the requested input and
+tolerance. For an error polynomial $\sum_{j=0}^D a_j y^j$ of
+degree at most $D=k+s$, its Bernstein coefficients are
+\[
+ b_i=\sum_{j=0}^i a_j\binom ij\big/\binom Dj
+       \qquad(0\le i\le D).
+\]
+Indeed, for a binomial random variable $i$ with parameters $D,y$
+the expectation of $\binom ij$ is $\binom Dj y^j$. Thus each
+polynomial value is a convex combination of the $b_i$.
+Repeated midpoint averaging gives the coefficients on each
+half by the binomial theorem. Subdivide until every coefficient
+is in $[-\delta,\delta]$ on each piece, or reject if this cannot
+be shown within the limits. Every accepted result holds on the
+whole interval.
+
+\begin{table}[tbp]
+\centering
+\caption{Minimum weight for a specified target. The first three
+rows use tolerance $1/5$. The window $16x^4(1-x^2)^2$ and
+the filter $(1-x^2/8)^8$ use tolerance $1/100$.
+Both ends of each certified interval round to the entry shown.}
+\label{tab:results}
+\smallskip
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Target & $s=0$ & $s=1$ & $s=2$ & $s=3$\\
+\midrule
+\spExamples
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How the data were generated}
+The software provides 42 primal and dual records, including
+34 Chebyshev examples. Each interval has width at most $2^{-30}$
+times its lower endpoint. Table~\ref{tab:results} shows selected
+cases. For the window the target has fixed degree eight and
+error $0.01$. The first spare slot reduces the minimum weight
+from about $58.89$ to about $41.63$. In a sampling rule with
+a fixed bound of one per word, the corresponding sufficient
+variance bound falls to about half its original value.
+For the other filter all four intervals overlap. They allow
+very little improvement in this particular cost even with
+three extra slots.
+
+The program \texttt{threshold.py} uses
+the Toeplitz matrices of Section~\ref{sec:disk}.
+For the matrix $C$ through order $s$, test the leading principal
+minors of $\delta^2 I-CC^{\mathsf T}$ in order.
+Positive minors mean strict inequality at the corresponding
+thresholds. At the first nonpositive minor all preceding pivots
+are positive. The pivot under test is zero exactly at equality
+and negative strictly below that threshold.
+This gives an exact comparison over $\mathbb Q(\sqrt2)$
+for rational $\delta$. The left panel of Figure~\ref{fig:motion}
+uses intervals of length at most $2^{-45}$.
+For the right panel \texttt{first.py} applies the integer rule
+\eqref{eq:first-exact} to tolerances rounded down to multiples
+of $2^{-60}$ at the displayed nominal $\lambda$.
+Only the drawing coordinates are rounded further.
+
+\subsection{Reproducing a bound}
+For example, \texttt{cases/k2-s1-1-20.json} records
+$U(y)=19/20-(31/10)y+(8/5)y^2+(8/5)y^3$.
+The masses at $0,1/4,3/4,1$ are $38/3,-16,16/3,-1$.
+Their four moments are $1,-1,1,1$, and the upper and lower
+tests both give $29/4$. The independent reader accepts the
+file in four Bernstein subintervals. In the unpacked
+\texttt{anc} directory, run
+\begin{verbatim}
+python3 -BSO software/verify.py cases/k2-s1-1-20.json \
+    --k 2 --spares 1 --error 1/20 --relative 0
+python3 -BSO software/study.py
+\end{verbatim}
+For custom coefficient lists the program verifies the
+approximation and signed weight bounds without assuming
+a supplied normalization or global sign.
+
+The programs check finite quantities. The transition and
+asymptotic statements rely on the proofs above.
+The finite exact answer for the \emph{worst} target at general
+$(k,s,\delta)$ with $s>0$ is still unknown.
