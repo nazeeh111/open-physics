@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=0.95in,bottom=0.98in,
+  headheight=15pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr,tikz}
+\definecolor{ink}{RGB}{20,47,69}
+\definecolor{sea}{RGB}{0,89,93}
+\definecolor{ash}{RGB}{69,83,97}
+\definecolor{rust}{RGB}{151,58,24}
+\definecolor{fog}{RGB}{235,245,244}
+\definecolor{mainfill}{RGB}{181,223,210}
+\definecolor{line}{RGB}{158,182,185}
+\definecolor{sand}{RGB}{251,236,219}
+\definecolor{navywash}{RGB}{225,236,247}
+\definecolor{darksea}{RGB}{17,91,98}
+\definecolor{grayshade}{RGB}{239,241,244}
+\usepackage[colorlinks=true,allcolors=sea,pdfauthor={Nazeeh Abdul-Hadi},
+  pdftitle={Checking complementary correlations on a qubit and a qutrit}]{hyperref}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\Iq}{I_{\!AB}}
+\newcommand{\Icl}{I_Q+I_R}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\paper}{https://github.com/nazeeh111/open-physics/blob/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/paper/cover.pdf}
+\newcommand{\repo}{https://github.com/nazeeh111/open-physics/tree/3b7e73ca9ba500b8d1a2c0a1a7ce57f1de346d4b/problems/cqc-2x3/lean}
+\newcommand{\proofdir}{https://github.com/nazeeh111/open-physics/blob/3b7e73ca9ba500b8d1a2c0a1a7ce57f1de346d4b/problems/cqc-2x3/lean/certificates/CQC}
+\newcommand{\heading}[1]{\par\medskip{\sffamily\bfseries\color{ink}\large #1\par}\nobreak}
+\newcommand{\pagehead}[2]{\newpage\pdfbookmark[1]{#2}{#1}%
+  {\sffamily\bfseries\color{ink}\fontsize{20}{23}\selectfont #2\par}\smallskip}
+\newcommand{\figtext}[2]{{\small\textsf{\color{sea}\bfseries Figure #1.}\enspace #2\par}}
+\newcommand{\highlight}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}%
+  \noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ash}Complementary correlations}
+\fancyhead[R]{\small\sffamily\color{ash}Verification in dimensions two and three}
+\fancyfoot[L]{\small\sffamily\color{sea}\href{\paper}{Mathematical proof}\enspace
+  $\cdot$\enspace\href{\repo}{Lean sources}\enspace$\cdot$\enspace\hyperlink{refs}{References}}
+\fancyfoot[R]{\small\sffamily\color{ash}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{Checking complementary correlations}{start}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont
+Checking complementary correlations\\on a qubit and a qutrit\par}
+\vspace{3pt}
+{\sffamily\color{sea}Nazeeh Abdul-Hadi\qquad Verification note\par}
+
+\textbf{Abstract.}
+Can two complementary pairs of measurements reveal, in total, more than
+the quantum mutual information? The computer-assisted answer for a
+qubit and a qutrit is no. We explain how a finite calculation certifies
+a continuum of states. A rank-two example has a strictly positive gap,
+yet changing only the measurement bases makes that gap zero.
+Lean~4 verifies the inequality for all ranks when $0\le x\le \tfrac{1}{25}$ and $\tfrac{21}{80}\le z\le \tfrac{3}{10}$, where $x,z$ are the ordered absolute means of Alice's binary readouts.
+The formal proof for the entire state space still requires a finite table test.
+
+\heading{The experiment}
+Let $\rho$ be any positive semidefinite matrix of trace one on
+$\mathbb C^2\otimes\mathbb C^3$. On separate copies, Alice and Bob both
+measure in setting $Q$ or both measure in setting $R$. For either party
+of dimension $d$, the two orthonormal bases obey
+$|\langle q_i,r_j\rangle|^2=1/d$ for every $i,j$. Each outcome
+corresponds to projection onto a single basis vector.
+
+The observed probabilities in setting $Q$ form a two-by-three table.
+Writing $\ket{q_i,q'_j}$ for the product of Alice's and Bob's basis vectors,
+\[
+  p^Q_{ij}=\langle q_i,q'_j|\rho|q_i,q'_j\rangle,\qquad
+  i\in\{0,1\},\quad j\in\{0,1,2\}.
+\]
+Changing both bases gives the table $p^R$.
+
+Write $I_Q$ and $I_R$ for the classical mutual informations of the two
+joint outcome tables. The quantum mutual information is
+$\Iq=S(\rho_A)+S(\rho_B)-S(\rho)$, where $\rho_A,\rho_B$ are the
+partial traces. Define the gap $G$ in bits by
+\[
+   G=\Iq-(\Icl).
+\]
+\highlight{\textbf{The bound in~\cite{main}.}\enspace
+$G\ge 0$ for all such states and all such basis pairs.
+The result includes mixed states of every rank. Zhang and Qian~\cite[Theorem VI.1]{zq} proved the
+case where at least one qubit measurement gives a fair bit, even
+allowing arbitrary finite measurements on Bob's side.}
+
+\heading{What a zero contributes}
+For a table $p$ with row sums $a_i$ and column sums $b_j$, and for a
+density matrix with eigenvalues $\lambda_k$, the definitions are
+\[
+ I(p)=\sum_{p_{ij}>0} p_{ij}\log_2\frac{p_{ij}}{a_i b_j},
+ \qquad S(\rho)=-\sum_{\lambda_k>0}\lambda_k\log_2\lambda_k .
+\]
+Each positive cell has two positive marginals. An empty column needs no
+conditional distribution. The convention at a zero eigenvalue follows
+from $-t\log_2t=s2^{-s}\to0$ as $t=2^{-s}\downarrow0$.
+These support restrictions appear explicitly in the Lean statements
+\texttt{measured} and \texttt{spectral}~\cite{formal}.
+
+\pagehead{example}{A rank-two example by hand}
+In the standard qubit basis put
+\[
+ u_0=\frac{20\ket0+\ket1}{\sqrt{401}},\qquad
+ u_1=\frac{-\ket0+20\ket1}{\sqrt{401}},\qquad
+ \rho=\tfrac23\proj{u_0,0}+\tfrac13\proj{u_1,1}.
+\]
+Here $\ket{u_j,j}=u_j\otimes\ket j$. The qubit vectors are orthonormal. Both systems carry the same
+classical label, with probabilities $2/3$ and $1/3$. The joint state is
+positive and has eigenvalues $(2/3,1/3,0,0,0,0)$. Each marginal has the
+same two nonzero eigenvalues. Thus $\Iq=h(2/3)$, where $h$ is binary
+entropy in bits.
+
+Use the standard bases for $Q$. For $R$ take the Hadamard basis
+$(\ket0\pm\ket1)/\sqrt2$ and the Fourier basis
+$3^{-1/2}\sum_{k=0}^2\omega^{jk}\ket k$ for $0\le j<3$, with
+$\omega=e^{2\pi i/3}$. The identity $1+\omega+\omega^2=0$ gives
+orthogonality. Entry moduli give the required squared overlaps.
+For instance the probability of Alice's plus outcome in $R$ is
+$\tfrac23\tfrac{441}{802}+\tfrac13\tfrac{361}{802}=\tfrac{1243}{2406}$.
+Bob's Fourier outcome is uniform for either label.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]
+\foreach \shift/\name/\scale in {0/Q/1203,7.9/R/7218}{
+\begin{scope}[xshift=\shift cm]
+\node[anchor=west,font=\bfseries\sffamily,color=ink] at (0,2.75)
+  {Setting $\name$\quad\small\mdseries Divide by $\scale$};
+\foreach \x/\lab in {1.6/0,3.3/1,5.0/2}
+  \node[color=ash,font=\small\sffamily] at (\x,2.13) {Bob \lab};
+\foreach \y/\lab in {1.4/0,0.55/1}
+  \node[anchor=east,color=ash,font=\small\sffamily] at (0.6,\y) {\lab};
+\end{scope}}
+\foreach \x/\y/\val/\col in {1.6/1.4/800/navywash,3.3/1.4/1/sand,5.0/1.4/0/grayshade,
+  1.6/0.55/2/sand,3.3/0.55/400/navywash,5.0/0.55/0/grayshade,
+  9.5/1.4/1243/fog,11.2/1.4/1243/fog,12.9/1.4/1243/fog,
+  9.5/0.55/1163/fog,11.2/0.55/1163/fog,12.9/0.55/1163/fog}{
+  \fill[\col] (\x-0.82,\y-0.395) rectangle (\x+0.82,\y+0.395);
+  \node[text=ink] at (\x,\y) {$\val$};}
+\draw[line] (6.87,0.15)--(6.87,2.92);
+\end{tikzpicture}
+\end{center}
+\figtext{1}{Alice indexes rows. In $Q$, entries $1$ and $2$ record
+mistakes in reading Bob's label. His third outcome never occurs.
+In $R$ each row is constant, so $I_R=0$.}
+
+\heading{How much information is missed?}
+In $Q$, Bob reads the label exactly. The gap is therefore the entropy of
+the label conditional on Alice's outcome. Reading across each row gives
+\[
+ G=\frac{801}{1203}\,h\!\left(\frac1{801}\right)
+   +\frac{402}{1203}\,h\!\left(\frac1{201}\right).
+\]
+Since $h(1/d)>(\log_2 d)/d$ for $d>1$, the inequalities $801>2^9$ and
+$201>2^7$ give
+\[
+ G>\frac{9+2\cdot7}{1203}=\frac{23}{1203}\quad\text{bits}.
+\]
+Rational bounds give $0.024328974633114<G<0.024328974633115$.
+
+\heading{The same state can attain equality}
+Keep $\rho$ fixed and let Alice use $u_0,u_1$ for $Q$ and
+$(u_0\pm u_1)/\sqrt2$ for $R$. Bob keeps his bases. Now Alice also
+reads the label perfectly in $Q$, while $R$ gives the uniform table.
+Thus $G=0$. Both examples belong to the classical-record case of~\cite{mxym}.
+
+\pagehead{estimate}{From conditional means to an entropy gap}
+Give Alice's outcomes the values $+1,-1$. For each setting $S$ write
+$m_S=\Pr_S(+1)-\Pr_S(-1)$. Order the absolute values as $x\le z$.
+For example, the two row sums in Figure~1 give
+\[
+  x=\frac{40}{1203},\qquad z=\frac{133}{401}.
+\]
+In the setting with absolute mean $x$, let $a^2$ be the variance, over
+Bob's outcomes, of Alice's conditional mean. Write $b^2$ for the
+corresponding variance in the other setting. Either order works at a tie.
+For a setting with mean $m$, this variance is
+\[
+ \sum_{j:\,p_{0j}+p_{1j}>0}
+ \frac{(p_{0j}-p_{1j})^2}{p_{0j}+p_{1j}}-m^2 .
+\]
+Each summand is at most $p_{0j}+p_{1j}$ and extends continuously by zero.
+
+\heading{The estimate supplied by a verified rectangle}
+The matrix and disk tests of~\cite[Sections 5--8]{main} give, on the
+rectangle they certify,
+\begin{equation}\label{eq:variance}
+  (\ln 2)\,G\ \ge\ k\,(z^2a^2+x^2b^2),
+  \qquad k=\frac{1}{400\,000\,000}.
+\end{equation}
+The unrestricted theorem uses the smaller constant $10^{-14}$.
+Here $z<1$, so both marginal probabilities are positive for each
+binary readout. Write $P_A$ for its law, $P_{A\mid j}$ for the law given
+Bob's outcome $j$ and $m,m_j$ for their means. Write $D$ for relative
+entropy in natural units. By $\ln t\le t-1$,
+\[
+ D(P_{A\mid j}\Vert P_A)
+ \le\sum_i\frac{(P_{A\mid j}(i)-P_A(i))^2}{P_A(i)}
+ =\frac{(m_j-m)^2}{1-m^2}.
+\]
+Use the logarithm bound only on positive conditional masses.
+The two differences are $\pm(m_j-m)/2$. Averaging $D$ with weights
+$\Pr(B=j)$ gives the mutual information in natural units.
+Adding the estimates for the two settings gives
+\[
+ (\ln 2)(\Icl)\le\frac{a^2}{1-x^2}+\frac{b^2}{1-z^2}.
+\]
+Multiply by $x^2(1-z^2)$ and use $x^2(1-z^2)\le z^2(1-x^2)$ to obtain
+\[
+ (\ln 2)\, x^2(1-z^2)(\Icl)\ \le\ z^2a^2+x^2b^2 .
+\]
+With $r=k x^2(1-z^2)$, inequality~\eqref{eq:variance} now yields
+\[
+ G\ge r(\Icl)=r(\Iq-G),
+ \qquad\boxed{\displaystyle G\ge\frac{r}{1+r}\,\Iq.}
+\]
+No division by $\Iq$ is needed. For $x>0$, equality $G=0$ forces
+$\Iq=0$, hence a product state. Conversely every product has zero gap.
+At $x=0$ the aligned example on the previous page shows why this
+conclusion can fail. The full equality classification is in~\cite[Section 9]{main}.
+
+\pagehead{band}{How the closed rectangles fit together}
+Alice's two probabilities locate the state in the plane of $(x,z)$.
+A single rectangle covers every physical state with those two means,
+regardless of Bob's marginal or the rank of the joint state.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\path[use as bounding box] (-1.15,-.98) rectangle (14.58,5.86);
+\node[color=ink,anchor=west,font=\sffamily\small] at (-.13,5.65) {Larger absolute mean $z$};
+\filldraw[fill=navywash,draw=line,line width=0.38pt] (0,4.18791667) rectangle (1.04375,4.40833333);
+\filldraw[fill=navywash,draw=line,line width=0.38pt] (0,0) rectangle (2.0875,0.44083333);
+\node[color=ink,font=\sffamily\scriptsize] at (1.04375,0.22041667) {1273};
+\filldraw[fill=navywash,draw=line,line width=0.38pt] (0,3.9675) rectangle (2.0875,4.18791667);
+\filldraw[fill=mainfill,draw=line,line width=0.38pt] (0,0.44083333) rectangle (4.175,0.88166667);
+\node[color=ink,font=\sffamily\scriptsize] at (2.0875,0.66125) {1275};
+\filldraw[fill=mainfill,draw=line,line width=0.38pt] (0,0.88166667) rectangle (4.175,1.3225);
+\node[color=ink,font=\sffamily\scriptsize] at (2.0875,1.10208333) {1276};
+\filldraw[fill=mainfill,draw=line,line width=0.38pt] (0,1.3225) rectangle (4.175,1.76333333);
+\node[color=ink,font=\sffamily\scriptsize] at (2.0875,1.54291667) {1277};
+\filldraw[fill=white,draw=line,line width=0.38pt] (0,1.76333333) rectangle (4.175,2.20416667);
+\filldraw[fill=white,draw=line,line width=0.38pt] (0,2.20416667) rectangle (4.175,2.645);
+\filldraw[fill=white,draw=line,line width=0.38pt] (0,2.645) rectangle (4.175,3.52666667);
+\node[color=ink,font=\sffamily\scriptsize] at (1.39166667,3.08583333) {1280};
+\filldraw[fill=white,draw=line,line width=0.38pt] (0,3.52666667) rectangle (4.175,3.9675);
+\filldraw[fill=navywash,draw=line,line width=0.38pt] (0,4.40833333) rectangle (4.175,5.29);
+\node[color=ink,font=\sffamily\scriptsize] at (2.0875,4.84916667) {1282};
+\filldraw[fill=navywash,draw=line,line width=0.38pt] (1.04375,4.18791667) rectangle (2.0875,4.40833333);
+\filldraw[fill=white,draw=line,line width=0.38pt] (2.0875,0) rectangle (4.175,0.44083333);
+\filldraw[fill=white,draw=line,line width=0.38pt] (2.0875,3.9675) rectangle (4.175,4.40833333);
+\filldraw[fill=white,draw=line,line width=0.38pt] (4.175,0) rectangle (8.35,0.44083333);
+\filldraw[fill=white,draw=line,line width=0.38pt] (4.175,0.44083333) rectangle (8.35,0.88166667);
+\filldraw[fill=white,draw=line,line width=0.38pt] (4.175,0.88166667) rectangle (8.35,1.3225);
+\filldraw[fill=white,draw=line,line width=0.38pt] (4.175,1.3225) rectangle (8.35,1.76333333);
+\filldraw[fill=white,draw=line,line width=0.38pt] (4.175,1.76333333) rectangle (8.35,2.645);
+\filldraw[fill=white,draw=line,line width=0.38pt] (4.175,2.645) rectangle (8.35,3.52666667);
+\filldraw[fill=navywash,draw=line,line width=0.38pt] (4.175,3.52666667) rectangle (8.35,4.40833333);
+\node[color=ink,font=\sffamily\scriptsize] at (6.2625,3.9675) {1297};
+\filldraw[fill=navywash,draw=line,line width=0.38pt] (4.175,4.40833333) rectangle (8.35,5.29);
+\node[color=ink,font=\sffamily\scriptsize] at (6.2625,4.84916667) {1298};
+\draw[ink,line width=.67pt] (0,0) rectangle (8.35,5.29);
+\draw[sea,line width=1.08pt] (0,0.44083333) rectangle (4.175,1.76333333);
+\draw[ink] (0,0) -- +(0,-.095) node[below,font=\footnotesize] {$0$};
+\draw[ink] (2.0875,0) -- +(0,-.095) node[below,font=\footnotesize] {$0.02$};
+\draw[ink] (4.175,0) -- +(0,-.095) node[below,font=\footnotesize] {$0.04$};
+\draw[ink] (6.2625,0) -- +(0,-.095) node[below,font=\footnotesize] {$0.06$};
+\draw[ink] (8.35,0) -- +(0,-.095) node[below,font=\footnotesize] {$0.08$};
+\draw[ink] (0,0) -- +(-.095,0) node[left,font=\footnotesize] {$0.25$};
+\draw[ink] (0,0.88166667) -- +(-.095,0) node[left,font=\footnotesize] {$0.275$};
+\draw[ink] (0,1.76333333) -- +(-.095,0) node[left,font=\footnotesize] {$0.3$};
+\draw[ink] (0,2.645) -- +(-.095,0) node[left,font=\footnotesize] {$0.325$};
+\draw[ink] (0,3.52666667) -- +(-.095,0) node[left,font=\footnotesize] {$0.35$};
+\draw[ink] (0,4.40833333) -- +(-.095,0) node[left,font=\footnotesize] {$0.375$};
+\draw[ink] (0,5.29) -- +(-.095,0) node[left,font=\footnotesize] {$0.4$};
+\filldraw[fill=rust,draw=white,line width=.48pt] (3.47049044,2.88025769) circle (2.7pt);
+\filldraw[fill=white,draw=rust,line width=.95pt] (0,2.93888889) circle (2.7pt);
+\node[color=ink] at (4.175,-.76) {Smaller absolute mean $x$};
+\node[color=sea,anchor=west,font=\sffamily\bfseries] at (8.79,5.09) {Closed region};
+\node[color=ink,anchor=west] at (8.79,4.52) {$0\le x\le \tfrac{1}{25},\quad \tfrac{21}{80}\le z\le \tfrac{3}{10}$};
+\draw[line] (8.92,4.07)--(14.38,4.07);
+\filldraw[fill=mainfill,draw=sea] (9.04,3.57) ++(0,-.155) rectangle ++(.42,.31);
+\node[color=ink,anchor=west,font=\sffamily\footnotesize] at (9.61,3.57) {Region above};
+\filldraw[fill=navywash,draw=ink] (9.04,2.98) ++(0,-.155) rectangle ++(.42,.31);
+\node[color=ink,anchor=west,font=\sffamily\footnotesize] at (9.61,2.98) {Other proved rectangles};
+\filldraw[fill=white,draw=line] (9.04,2.39) ++(0,-.155) rectangle ++(.42,.31);
+\node[color=ink,anchor=west,font=\sffamily\footnotesize] at (9.61,2.39) {Other archive entries};
+\draw[line] (8.92,1.96)--(14.38,1.96);
+\fill[rust] (9.235,1.47) circle (2.7pt);
+\node[anchor=west,color=ink,font=\sffamily\footnotesize] at (9.61,1.47) {Tilted readout, $G>0$};
+\draw[rust,fill=white,line width=.95pt] (9.235,.84) circle (2.7pt);
+\node[anchor=west,color=ink,font=\sffamily\footnotesize] at (9.61,.84) {Aligned readout, $G=0$};
+\end{tikzpicture}
+\end{center}
+\figtext{2}{The green outline encloses addresses 1275--1277. Both examples on page 2 lie in rectangle 1280. White cells are outside this set of completed Lean checks. The computer-assisted proof covers them too.}
+
+\heading{Reading the map}
+If the probabilities of Alice's first outcomes are $0.51$ and $0.64$,
+then $(x,z)=(0.02,0.28)$. This lies in rectangle 1276, so
+the \href{\proofdir/MeasurementStatement.lean}{regional theorem} applies
+without knowing Bob's probabilities. The two marked points have
+$0.325\le z\le0.35$. Their proofs use the actual state and tables.
+They do not require the matrix test for the whole of rectangle 1280.
+
+\heading{Why the edges are included}
+The mean coordinates in the archive are integers times $10^{-8}$.
+For a horizontal join along $x=c$, every point satisfies $x\le c$ or
+$c\le x$. Both proofs include $c$. The same argument with $z$ handles a
+vertical join. Lean checks the endpoints in the type of each join.
+
+For $x>0$ and $x^2+z^2<1$, let $A_Q,A_R$ be Alice's signed observables.
+A full-rank state with the same signed means is
+\[
+ \sigma=\tfrac12(\mathbf 1_2+m_Q A_Q+m_R A_R)\otimes\tfrac13\mathbf 1_3 .
+\]
+To check this claim, use the eigenbasis of $A_Q$. Unbiasedness makes
+both diagonal entries of $A_R$ zero. Hence $A_QA_R+A_RA_Q=0$.
+The qubit factor of $\sigma$ has eigenvalues
+$(1\pm\sqrt{x^2+z^2})/2$, both positive. Tracing against either observable
+recovers its specified mean.
+
+Mixing $\rho$ with $\sigma$ preserves both means, so every positive
+mixing weight gives a full-rank state in the same rectangle.
+At $x=0$, replace the zero mean in $\sigma$ by any
+$0<\delta<\min\{1/25,z,\sqrt{1-z^2}\}$. For a mixing weight
+$\varepsilon\in(0,1)$ the new point is $(\varepsilon\delta,z)$,
+still in the green rectangle. As $\varepsilon\downarrow0$, continuity
+of entropy and of the column variance gives~\eqref{eq:variance} on
+the edge~\cite{formal}.
+
+\pagehead{audit}{What has been checked}
+\heading{The computer-assisted proof}
+The proof in~\cite{main} bounds the information lost in each order
+of measurement. To combine the bounds on a rectangle, one test proves
+positivity of matrix polynomials there. A second test controls scalar
+terms for every possible pair of conditional qubit means in the unit disk.
+Both tests must use the parameters stored in \emph{the same row} of the
+archive. We call its index an address. Independent integer programs
+checked all 1,753 addresses. A separate geometric check uses 250
+horizontal strips to verify coverage.
+
+\heading{The formal proof}
+Lean checks all 77 fixed qutrit comparisons. The version of
+\href{\proofdir/VerifiedStrip.lean}{\texttt{VerifiedStrip}} in~\cite{formal} proves both tests at
+12 addresses, including the seven earlier ones. This particular
+reduction leaves 1,741 matrix tests and 1,735
+disk tests across 1,741 addresses.
+Lean also checks both examples on page 2, using the signal basis for Alice's coordinates.
+An interval $[i,j)$ of addresses excludes $j$. The physical rectangles
+include all four sides. To obtain the unrestricted theorem by this route,
+Lean must check both tests throughout $[0,1753)$. The external
+calculation supplies no assumption to the proof on the green rectangle.
+
+\heading{Checking Figure 1 independently}
+Run \texttt{python3 -IB anc/verification\_example.py} from the unpacked
+source. It checks the complete eigenbases, both marginals and both
+outcome tables. To enclose logarithms, reduce by powers of two to
+$1\le y\le2$ and set $v=(y-1)/(y+1)$. The geometric series gives
+\[
+ 0\le\ln y-2\sum_{k=0}^{21}\frac{v^{2k+1}}{2k+1}
+ \le\frac{2v^{45}}{45(1-v^2)}.
+\]
+The same bounds enclose $\ln 2$. All endpoints are rational.
+
+\hypertarget{refs}{}
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{main} N.~Abdul-Hadi,
+\href{\paper}{\emph{Complementary quantum correlations on a qubit and a qutrit}},
+preprint (2026). Sections 7--9 and ancillary verification programs.
+\bibitem{formal} N.~Abdul-Hadi, \href{\repo}{\emph{Lean 4 proofs for
+complementary correlations}}, version checked with Lean 4.19.0 (2026).
+\bibitem{zq} T.~Zhang and L.~Qian,
+\href{https://arxiv.org/abs/2608.14806v4}{\emph{The complementary quantum
+correlations conjecture: Counterexamples and sufficient conditions}},
+arXiv:2608.14806v4 (2026).
+\bibitem{mxym} \texttt{mxym}, \href{https://github.com/mxym/math/blob/cd190998fad4e271664234baaafa040c02666a30/research/cqc-five-dimensional-threshold-qubit-qutrit-discord/THREE.md}{\emph{One-sided classicality rules out a qubit--qutrit CQC violation}},
+\texttt{mxym/math}, pull request 48, \texttt{THREE.md} (2026).
+\end{thebibliography}
+Nazeeh Abdul-Hadi directed the project. OpenAI Codex developed the arguments,
+implemented the computations and formal proofs, and prepared the exposition.
+}
+\end{document}
