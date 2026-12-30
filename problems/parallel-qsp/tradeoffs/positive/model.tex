@@ -1,0 +1,93 @@
+\section{What the weights measure}\label{sec:positive-model}
+
+\subsection{A range guarantee for one experiment}
+Parallel quantum signal processing uses products of lower-degree
+polynomials to reduce the depth of a spectral transformation
+\cite[Theorem~3.2]{Martyn}. We study the case of degree at most
+one in every slot. Muramatsu, Senda and Kawachi \cite{MSK}
+compare measurement-cost proxies for different decompositions
+of an entropy approximation. Our objective is a uniform
+normalization bound over all choices of positive terms.
+
+For a density matrix $\rho$, consider the target
+$\operatorname{Tr}(\rho^k R(\rho))$.
+Assume that each trial has $k$ fresh copies of $\rho$,
+access to the normalized filters in \eqref{eq:dictionary}
+and a controlled cyclic permutation.
+Let $A=\sum_j w_j>0$. Select term $j$ with probability
+$w_j/A$. On joint filter success, return $A$ times the
+sign of a Hadamard test of the cycle. Return zero on failure.
+The unnormalized success states on the separate registers are
+$L_{j\ell}(\rho)\rho L_{j\ell}(\rho)^\dagger$.
+The cyclic permutation contracts their tensor product to the
+trace of their product. These matrices commute, so the score
+has expectation
+\[
+ \sum_j w_j\operatorname{Tr}\left(
+       \rho^k\prod_{\ell=1}^k |L_{j\ell}|^2(\rho)\right)
+            =\operatorname{Tr}(\rho^k S(\rho)).
+\]
+The bias is at most $\delta\operatorname{Tr}(\rho^k)\le\delta$.
+For total absolute error $\eta>\delta$ and failure probability
+$0<\alpha<1$, Hoeffding's inequality \cite{Hoeffding} gives
+the sufficient number of independent trials
+\begin{equation}\label{eq:budget}
+           \left\lceil
+           \frac{2 A^2\log(2/\alpha)}{(\eta-\delta)^2}
+           \right\rceil .
+\end{equation}
+Each trial counts, including a failure. For $A=0$ the
+approximate response is zero and needs no samples.
+The formula assumes ideal filters and excludes the cost of
+obtaining the signal encoding and compiling the circuit.
+
+The lower bounds here concern the coefficient sum in
+\eqref{eq:dictionary}. They do not bound the samples required
+by an estimator using a variance guarantee, signed weights,
+a different response class, or a general quantum algorithm.
+For example, signed combinations of squared affine products
+have the smaller worst-case exponential base $3+2\sqrt2$
+for the absolute weight at fixed error below $1/2$
+\cite[Section~16.4]{Tradeoffs}. Also, uniform approximation of
+the response on $[-1,1]$ can be more demanding than estimating
+the trace on the positive spectrum of a density matrix.
+
+\subsection{Real roots and finite mixtures}\label{sec:positive-lower}
+
+We can refine the representation before proving a lower bound.
+For real $x$ split each complex-root factor as
+\[
+ |x-z|^2=(x-\Re z)^2+(\Im z)^2 .
+\]
+The two terms have total cost
+$(1+|\Re z|)^2+(\Im z)^2=\max(|1-z|^2,|1+z|^2)$.
+Expanding the products therefore preserves the response, the
+degree bound and the total cost. In lower bounds we may thus take the $p_j$
+to be nonzero real polynomials with only real roots.
+This may increase the number of terms.
+
+The minimum in \eqref{eq:mixture} is attained. Indeed,
+normalize each nonzero term by $K$ and pad with constants
+to $k$ factors. The affine factors $ax+b$ with
+$\max(|b+a|,|b-a|)=1$ form a compact set. So do their
+squared products in the real coefficient space of
+dimension $2k+1$. If the total cost is positive and finite,
+the response divided by the cost belongs to the convex hull
+of this set. By Carath\'eodory's theorem at most $2k+2$ terms
+suffice, including for an integral mixture. The hull is compact.
+We may bound the total cost by $Z_k$ using the exact
+representation, so a minimizing sequence has a convergent
+subsequence after this normalization. If the limit cost
+vanishes, the zero response suffices. We use finite sums
+throughout. Statements about each summand of an optimal mixture
+then extend to almost every term of an integral mixture when
+proved by a pointwise inequality with nonnegative slack.
+
+For comparison, the normalization in quantum channel polynomial
+processing \cite[Eq.~(12)]{Liu} replaces each root factor in
+\eqref{eq:affine} by $|\Re z|+\sqrt{1+(\Im z)^2}$.
+It is at least our root factor, with equality for real roots.
+The refinement above thus gives the same optimum for scalar
+mixtures if the number of terms is free. Equality of the scalar
+response alone does not preserve the action of a polynomial
+channel on off-diagonal matrix entries.

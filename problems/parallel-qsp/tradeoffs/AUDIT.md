@@ -100,6 +100,18 @@ The [formal file](copies/lean/README.md) proves the lower exclusion on a finite 
 
 For all six studies the archive contents were compared against the source files. The PDFs were compiled in clean directories, visually inspected on every page and reproduced byte for byte on the same TeX installation. The finite checks do not prove limiting arguments. External peer review remains a separate step.
 
+### Multiplicities, sparse roots and common factors
+
+- The [two-site search](twosites/README.md) checks the scalar brackets using directed integer arithmetic. The count at degree $10^{24}$ is 484,386,764,246,457,792. Strict concavity, the size analysis and the reduction to the count list are analytic inputs. Two Lean 4.19 runs checked matching dependency lists for 236 theorems including seven acceptance checks, plus 60 definitions and structures. Only the usual axioms of Mathlib occurred. A false nearby value was rejected. See the [formal boundary](twosites/lean/README.md).
+- The [sparse-root paper](duality/README.md) separates a local occurrence hypothesis from the special case of one nearby root. The review covered the minimax and complex analysis steps, the degree cap and the fixed-radius estimates. The archive replay checked 142 cap optima over 46,978 assignments. One equality check was tightened for large degrees and retested.
+- The [reassignment bounds](moves/README.md) concern limits on how many roots may move. The many-slot lower result prescribes part of each factor. The unrestricted optimum on its examples is one. The programs check 94,030 rows in the finite study. The largest constructions in the proof are existence results.
+
+### Weighted sums of products
+
+[Positive weights](positive/README.md) and [signed weights](signedcost/README.md) use different feasible representations. The former include 128 pairs with continuous polynomial-error certificates. The signed solver certifies 33 examples. Its tight intervals optimize the chosen response in the specified restricted family. They need not determine the cheapest signed sum for an individual target. The [spare-slot results](spares/README.md) have 42 certificates with independent continuous upper and rational lower bounds. Their review included tolerances tending to one half. The [quartic calculation](comparison/README.md) derives a strict comparison on the open tolerance interval and checks the four formulas at 133 plotted tolerances.
+
+The six source archives matched the distributed sources and rebuilt the same PDFs with the same TeX installation. All 106 pages were visually inspected and the archived programs were replayed. These are internal checks. Neither the numerical examples nor the proofs about representation weights establish a general quantum sample lower bound.
+
 ## Formal proofs
 
 The [local library](lean/README.md) and the [bridge to the pinned direct study](bridge/README.md) specify the precise propositions. The proof of the real supremum uses bounded products evaluated at independent choices of arguments. A real polynomial of exact degree $2kq$ must be nonnegative on the entire line, bounded above by one on the closed interval and attain one. The object decomposition follows from the fundamental theorem of algebra in the imported development.

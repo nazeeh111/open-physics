@@ -8,6 +8,12 @@ $$
 (2q)^{2k/9}\ \le\ W(k,q)\ \le\ (2q)^{4k}.
 $$
 
+### Where the gap closes
+
+The elementary lower bound already has the correct exponent on several restricted families. At two locations we can also ask which integer multiplicities do the most damage. [The exact search](twosites/README.md) compares neighboring counts after reducing the range by the earlier two-site theorem. One needs a count calculation even when the total degree is fixed. For ten slots of degree four the strongest pair has multiplicities 4 and 36.
+
+A different restriction allows any number of distant locations. For two slots and amplitude degree $n=2q$, suppose only $n^{o(1)}$ root occurrences are within distance $n^{-o(1)}$ of the interval. Then the worst power is [exactly $1/2$](duality/duality.pdf). Keeping every root at least $n^{-o(1)}$ away from both endpoints reduces it to $1/4$. These powers concern $K$, before squaring to form a multiplier.
+
 ## Turn the problem into a choice of partners
 
 Global nonnegativity forces real roots to have even multiplicity. Take one copy for each two. From each pair of nonreal conjugate roots take the one in the upper half-plane, again counting multiplicity. Call the resulting list of $D$ roots the objects and let $P$ be the monic polynomial with these roots. Then $R=|P|^2/\|P\|^2$ on the real line.

@@ -1,0 +1,176 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.88in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\definecolor{pInk}{RGB}{20,42,63}
+\definecolor{pTeal}{RGB}{0,98,105}
+\definecolor{pRust}{RGB}{164,61,21}
+\definecolor{pRule}{RGB}{137,146,150}
+\definecolor{pGrid}{RGB}{214,220,222}
+\tikzset{
+  pFigure/.style={x=1cm,y=1cm,font=\footnotesize,
+    every node/.style={inner sep=1.4pt,text=pInk}},
+  pHeader/.style={font=\small\bfseries},
+  pGuide/.style={draw=pGrid,line width=.38pt},
+  pAxis/.style={draw=pRule,line width=.48pt},
+  pCurve/.style={draw=pTeal,line width=1.08pt,line join=round,line cap=round},
+  pDash/.style={draw=pRust,line width=1.0pt,dash pattern=on 3pt off 1.6pt,
+    line join=round,line cap=round}
+}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={Which multiplicities make two-site polynomial factorization hardest?}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{rem}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareMathOperator{\osc}{osc}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\title[Multiplicity in two-site factorization]{Which multiplicities make two-site\\ polynomial factorization hardest?}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Uniform norm, polynomial factors, multiplicities,
+parallel quantum signal processing, certified computation}
+
+\begin{document}
+\begin{abstract}
+Split a polynomial into factors of bounded degree, minimizing the
+product of their uniform norms on $[-1,1]$. When there are two
+distinct roots, a known formula for the worst optimized ratio
+still requires a maximum over integer multiplicities. We prove
+strict concavity of the continuous objective on the reduced
+range. At most two neighboring counts need be considered once
+its continuous maximizer is known. A certificate using at most
+four scalar brackets identifies the worst value to a prescribed
+relative precision, even for multiplicities given in binary.
+We give a strict finite correction to the leading scale,
+derive a parity rule for the maximizing counts, and obtain
+an explicit lower bound for the unrestricted problem. A Lean~4
+development covers the two-site formula at saturation, the
+fixed-count problem with spare degree, and the finite estimates.
+\end{abstract}
+\maketitle
+
+\section{The cost of splitting a polynomial}\label{sec:intro}
+
+Consider a degree-$40$ polynomial with just two root locations.
+There are ten slots, each holding four roots. If the first root
+has multiplicity five, half the slots can receive a copy.
+This maximizes a natural integer measure of how uneven the
+allocation must be. But a different multiplicity gives the largest
+cost. Four copies force a cost above $45\,346$ for suitably chosen
+locations, whereas five copies can never force as much as $44\,851$.
+
+To make the question precise, write
+$\norm P=\max_{t\in[-1,1]}|P(t)|$. For integers $k\ge2$ and $q\ge1$,
+let $P$ be a complex polynomial of degree $n\le kq$, and put
+\[
+ \mathcal K_{k,q}(P)=
+ \min_{\substack{P=F_1\cdots F_k\\\deg F_i\le q}}
+         \frac{\prod_{i=1}^k\norm{F_i}}{\norm P}.
+\]
+We allow constant factors. The only choices affecting the ratio
+are groupings of the roots with repetition. The minimum is thus
+attained. Write $\mathcal W_2(n,k,q)$ for the supremum of this
+minimum over degree-$n$ polynomials with at most two distinct roots.
+For $n\le q$ it is one. We focus on $q<n\le kq$.
+
+\input{opening-figure}
+
+\subsection{What was known}
+The extremal root locations at fixed counts are given in
+\cite[Theorem~4.1]{Direct}. The same pair makes every allocation
+as expensive as possible. The reduction over all counts, including
+spare degree, is due to \cite[Theorem~3.1]{Near}.
+It gives, with $b=\lfloor\lceil n/q\rceil/2\rfloor$,
+\begin{equation}\label{eq:envelope}
+ \log\mathcal W_2(n,k,q)=
+ \max_{1\le m\le b}
+       m\left(1-\frac{mq}{n}\right)L(m/n).
+\end{equation}
+Here $m$ is an integer and $L$ is a strictly decreasing function
+defined in Section~\ref{sec:sites}. All logarithms are natural.
+The reduced range in \eqref{eq:envelope} is important. Other
+multiplicities can have quite different rounding behavior.
+For example, if $n=kq$, a multiplicity divisible by $k$
+permits identical slots and costs one. The result concerns
+maximization over the input. Choosing the optimum split for
+two \emph{given} counts is a different problem. In that case
+the universal allocation in \cite[Section~2]{Near} works for
+every choice of the two locations.
+
+\subsection{Results}
+The two terms in the objective of \eqref{eq:envelope} pull in
+opposite directions. The coefficient of $L$ favors large $m$
+on the integer grid, whereas the root geometry favors small $m$.
+We prove that the objective is strictly concave in the real
+variable $m$. Three consequences follow.
+\begin{enumerate}
+\item The continuous peak determines a pair of adjacent
+candidates after clipping to the grid. One can also search
+by differences, without finding the continuous peak.
+\item At $n=kq$ a quadratic approximation localizes the winner
+and explains when $m=\lfloor k/2\rfloor$ ceases to maximize
+the cost. Its accuracy uses a finite, two-sided estimate for $L$.
+\item To certify a count and a cost interval, it suffices to
+prove local comparisons with the neighboring counts. The
+arithmetic can avoid numbers with a number of digits proportional
+to $n$.
+\end{enumerate}
+
+\subsection{Connection to parallel signal processing}
+In the direct construction of \cite{Martyn}, a normalized
+globally nonnegative response $R$ of degree $2n$ is represented
+by $|P|^2/\norm P^2$ on the real line. Each double real root
+and each nonreal conjugate pair supplies one root of $P$.
+Conjugating any root preserves all real-line magnitudes.
+Matching roots and the overall scale identifies the optimum
+amplitude cost with $\mathcal K_{k,q}(P)$. In this language
+two sites refer to the amplitude representatives.
+At $n=kq$ let $W(k,q)$ be the analogous worst cost without
+a restriction on the number of sites. Theorem~\ref{thm:finite-correction}
+gives a lower bound on $W(k,q)$.
+
+The usual normalization divides the response by
+$\mathcal K_{k,q}(P)^2$. For a bounded score rescaled by this
+quantity, a sufficient independent-trial estimate contains its
+square. The estimate depends on the measurement. The present
+lower bound is about the factorization alone.
+For practical comparisons using sampled assignments see
+\cite{Poster}. For the balanced order, the earlier two-root
+example and alternative readouts see \cite{Tradeoffs}.
+
+\input{sites}
+\input{correction}
+\input{monotone}
+\input{concavity}
+\input{lattice}
+\input{search}
+\input{coverage}
+\input{references}
+\end{document}

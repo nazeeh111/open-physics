@@ -1,0 +1,85 @@
+\subsection{Checks on small and large inputs}
+The count search in \texttt{envelope.py} takes $n,k,q$ and
+a requested relative accuracy. Its reader \texttt{envelope\_read.py}
+performs no optimization. It checks the strict bracket signs
+and neighboring comparisons by integer arithmetic, as above.
+The demonstrations allow inputs and requested precisions
+up to 256 bits. The mathematical argument has no such restriction.
+
+\begin{center}\small
+\begin{tabular}{rrrl}
+\toprule
+$n$ & $k$ & $q$ & Maximizing $m$\\
+\midrule
+40 & 10 & 4 & $4$\\
+72 & 10 & 9 & $4$\\
+$2^{42}$ & $2^{40}$ & 4 & $492\,840\,480\,126$\\
+$10^{24}$ & $10^{18}$ & $10^6$ & $484\,386\,764\,246\,457\,792$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four maxima are unique in the reduced list. The last cost
+is enclosed by
+\[
+ [5\,845\,807\,494\,197\,788,\ 5\,845\,807\,494\,197\,789]\,
+          2^{5\,949\,637\,164\,771\,434\,558}.
+\]
+This representation stores the exponent as an integer, without
+expanding the power. The checker compared all 435 pairs $q<n\le30$
+with a full scan using rational arithmetic. It checked 273 second
+differences and rejected 16 altered certificates.
+These examples concern a whole family of input polynomials
+at each $(n,k,q)$. Their construction does not require storing a
+coefficient list of length proportional to $n$.
+
+\input{example}
+
+\clearpage
+\section{Formal coverage and limitations}
+The Lean~4.19 development \texttt{TwoSites.lean} uses the original
+definitions of normalization, feasible cost and the supremum $W$.
+For fixed positive counts it proves an attained worst optimum over
+complex sites, an explicit real extremizer, the full set of products
+attainable on that extremizer, and the dynamic program for every
+feasible cap. Polynomial sign tests enclose the resulting continuous
+cost. The proof includes strict monotonicity of the logarithmic scale,
+the finite correction and its lower bound for $W(k,q)$, the full-cap
+reduction over all two-site counts, and $W(2,1)=3+2\sqrt2$.
+The relative-error statement is for saturation. The formal proof
+covers fixed counts in the presence of slack. The file
+\texttt{CountSelection.lean} also proves the finite cubic bounds
+and the necessary grid test in Theorem~\ref{thm:two-select}.
+The axiom audit covers 296 declarations, including seven
+independent statement checks. It allows only propositional
+extensionality, classical choice and quotient soundness.
+
+The concavity proof, the asymptotic conclusions, the all-count
+reduction with spare degree, and the compressed arithmetic lie
+outside this formalization. The proof tests the witness at an
+independent interval point for each factor. A single common
+point would only see the normalized product.
+
+More explicitly, if $D_*(r,s)$ is the minimum loss under a fixed
+cap and slot count, the formal recurrence starts at
+$T_0(0,0)=0$ and on feasible states uses
+\[
+ T_j(a,b)=\min_{u,v}
+       \big((su-rv)_++T_{j-1}(a-u,b-v)\big).
+\]
+The nonnegative integer choices satisfy $u\le a$, $v\le b$,
+$u+v\le q$ and $a+b-u-v\le(j-1)q$. Then $D_*(r,s)=T_k(r,s)$.
+The original multiplicities remain fixed throughout.
+A separate Python check compares 66\,990 ordered plans
+spanning 390 positive-count instances against the recurrence.
+
+For pointwise relative error at saturation, the formal
+obstruction is at least $\sqrt{1-\varepsilon}\,z^{-D_*}$
+for $0\le\varepsilon<1$. In this case the normalized real
+witness has two zeros on the interval. The relative inequalities
+force the same orders of vanishing there. Since all available
+degree is used, only an overall scale can change. No analogous
+conclusion is asserted for additive error.
+
+The two-site maximum gives a lower bound for unrestricted
+factorization. A matching upper bound over additional root
+locations remains open.

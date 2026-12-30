@@ -1,0 +1,120 @@
+\section{A short certificate for very large multiplicities}\label{sec:cert}
+
+The root equation is algebraic but direct integer powers can have
+billions of digits. We give a verification procedure that works with
+the binary lengths of the multiplicities. A calculation
+with $n=10^{24}$ follows below.
+
+\begin{theorem}\label{thm:compressed}
+For $q<n\le kq$ and precision $p\ge1$, put
+$s=\lceil \log_2(n+1)\rceil$ and $h=p+s$.
+The worst two-site amplitude cost has a multiplicative enclosure
+of relative width at most $2^{-p}$. All maximizing minority counts
+in the reduced list lie in a certified set of at most two neighbors.
+A certificate uses $O(h)$ bits in addition to the request, and
+verification takes $O(s)$ arithmetic operations on $O(h)$-bit
+integers. The integer search takes $O(hs^2)$ such operations.
+The feasibility check on $k$ is separate. One can replace $k$
+by $\min(k,n)$ before the search.
+\end{theorem}
+
+\begin{proof}
+We first quantify the strict concavity proof.
+The second derivative there along the tangent satisfies
+\[
+ D^2_{\rm tan} S \ge (1-13/72)/(xy),\qquad
+ \frac{S_L}{xy}\le 1+\frac12+\frac{9}{16}+\frac13<\frac{12}{5}.
+\]
+For the second bound use $b(U)\le1/2$, $b(V)\le9x/16$
+and $c\le x/6$. Thus $-M''(x)\ge1/(3xy)$.
+When $b=\lfloor\lceil n/q\rceil/2\rfloor\ge2$ we have
+$bq/n\le2/3$, since $n/q>2b-1$. Hence $(1-qx)/y\ge1/3$
+for $1/n\le x\le b/n$ and
+\[
+ -\big(G_q^{\rm site}\big)''(x)\ge\frac1{9xy}\ge\frac q9.
+\]
+It follows by integrating over adjacent unit cells that for
+$g_m=nG_q^{\rm site}(m/n)$ the forward differences drop by
+at least $q/(9n)$ per step.
+
+\paragraph{\emph{Certifying a root.}}
+Use integers $P=p+3s+20$, $W=2P+2s+20$ and $D=2^P$.
+Each tested count $m$ has a bracket for its tuning root $z$
+with endpoints on the mesh $1/D$, at most four units apart.
+Check strict opposite signs in
+\[
+ n^n z^{m(n-m)}(1+z^m)^m (1+z^{n-m})^{n-m}
+       \quad\text{versus}\quad
+ m^m(n-m)^{n-m}(1-z^n)^n .
+\]
+For the three inner powers $z^j$ appearing next to $1$ use
+repeated squaring with directed rounding on the mesh $2^{-W}$.
+Each directed value is in $[0,1]$ and differs from the exact
+power by at most $(j-1)2^{-W}$, by induction on products.
+At any interior mesh point $1-z^n\ge1/D$.
+The three resulting bases therefore have log errors at most
+$2nD\,2^{-W}$ each, using $|\log(1+v)|\le2|v|$ for $|v|\le1/2$.
+
+For other products store a positive integer times a power of two
+and round the mantissa outwards to $W$ leading bits, allowing
+one carry bit. The log error per product is at most $4\,2^{-W}$.
+Inductively a $j$th power costs at most $j$ such errors.
+The repeated squares and products need at most $j-1$ when counted
+with multiplicity in the product tree. The implementation also
+multiplies the first selected power by one, which can round
+an initial mantissa longer than $W$ bits. Combining both sides of
+the comparison, each directed log ratio differs from its true
+value by at most $64 n^2 D\,2^{-W}<1/(4D)$.
+The exponents have $O(h)$ bits, and one compares numbers by
+aligning mantissas only if their leading binary positions agree.
+
+As a function of $z$, the exact log ratio has derivative at least
+$m(n-m)/z\ge1$. At a midpoint whose rounded comparisons
+do not determine the sign, the actual root is within $1/(4D)$.
+Use endpoints two units away for strict signs. Otherwise ordinary
+integer bisection gives the bracket. The endpoints can be kept
+interior since the finite estimates give
+\[
+ z\ge(8n)^{-2/n}\ge1/16,\qquad
+ 1-z\ge1-e^{-3/n}\ge3/(n+3).
+\]
+Only $O(h)$ bisections are required. The implementation can
+also propose a bracket by decimal Newton iteration before
+falling back to bisection. The reader always checks both signs.
+
+\paragraph{\emph{Certifying the count.}}
+Raise the reciprocal endpoints to the power $m(n-mq)$, with
+outward rounding. The reciprocal uses $W$ fractional bits
+and the powers again use $W$ leading bits.
+Since each endpoint exceeds $1/32$, the resulting natural
+log interval has width at most
+\[
+ 128n^2/D+12n^2 2^{-W}<2^{-p}/(100n).
+\]
+Use these intervals to compare neighboring costs during binary
+search. If two intervals overlap, then their true log costs
+differ by at most $2^{-p}/(50n)$. The drop of at least $q/(9n)$
+in consecutive differences implies that the two outside
+neighbors, whenever present, are each strictly worse than
+the adjacent inside neighbor, even allowing for the interval
+widths. Stop with that pair. Otherwise binary search terminates
+with a single maximizing index. This also covers a singleton
+list without any comparison.
+
+The reader needs only the final one or two indices and the
+root brackets there and at both outside neighbors when present.
+It checks both strict outside comparisons, and takes the
+maximum of the inner lower and upper endpoints separately.
+It retains both counts only when their intervals overlap.
+Rounding the final mantissas outwards to $p+5$ leading bits
+leaves relative width less than $2^{-p}$. Indeed each extra
+log error is at most $4\,2^{-p-5}$ and
+$e^v-1\le2v$ for $0\le v\le1$.
+The implementation also checks the relative width directly.
+
+There are at most four root brackets. Each sign test and cost
+evaluation takes $O(s)$ products by repeated squaring, with
+one integer division per reciprocal. The search makes
+$O(s)$ count comparisons. Multiplying these bounds gives
+the claimed costs for the integer algorithm.
+\end{proof}

@@ -1,0 +1,161 @@
+\section{What is gained by combining products?}
+
+A simple example shows why signs matter. Consider
+\[
+              (2x^2-1)^2=4x^4-4x^2+1.
+\]
+There are two natural ways to implement this response using
+two slots. Each slot takes the squared modulus of an affine
+polynomial bounded by one on $I=[-1,1]$.
+A single product must use the zeros at $\pm1/\sqrt2$, one in
+each slot. After normalizing the factors, it needs an external
+multiplier $4(1+1/\sqrt2)^4=17+12\sqrt2$.
+A signed sum uses the three monomials on the right, each
+already normalized, with total absolute weight $9$.
+Can any signed sum do better? Can another target need more?
+
+The answers at zero error are both negative. We give the exact
+worst weight at every width and every uniform error. We also
+show that one mixed factor per product suffices for the bound.
+This gives a convex optimization problem with only $2\times2$
+matrix constraints.
+
+\subsection{The model}
+
+Write $\|f\|=\max_I |f|$. A \emph{word} of width $k$ is a product
+\[
+  W(x)=\prod_{j=1}^k |a_j x+b_j|^2,\qquad
+  a_j,b_j\in\CC,\qquad \|a_j x+b_j\|=1 .
+\]
+Constants are allowed. Only the polynomial on the real axis is
+specified. Evaluating it at a complex argument always means
+evaluating the polynomial extension.
+The signed cost of a real polynomial $S$ of degree at most $2k$ is
+\[
+ B(S)=\inf\left\{\sum_l |t_l|:
+      S=\sum_l t_l W_l,\quad t_l\in\RR\right\}
+\]
+over finite sums. Let $B_{\rm r}(S)$ be the corresponding cost
+using only the restricted real words
+\begin{equation}\label{eq:restricted}
+             x^{2m-2}(ax+b)^2,\qquad 1\le m\le k,\qquad
+             a,b\in\RR,\qquad |a|+|b|=1 .
+\end{equation}
+All even powers through degree $2k$ are available.
+An odd power costs at most two, since
+$x=((1+x)/2)^2-((1-x)/2)^2$. Both costs are norms. Their
+unit balls are the compact convex hulls of the respective words
+and their negatives. In particular the infima are attained.
+
+The target $R$ has degree $2k$, is nonnegative on the whole real
+line, and has norm one. We allow any signed response $S$ of degree
+at most $2k$ with $\|S-R\|\le\delta$, where $0\le\delta\le1$.
+Write $B_\delta(R)$ for the minimum of $B(S)$ over these responses.
+There is no sign or normalization constraint on $S$ itself.
+
+\subsection{Exact answer}
+
+Define $T_l(\cos\theta)=\cos(l\theta)$.
+For $n=2k$ put
+\[
+      A_n=T_k(3)=\frac{(3+2\sqrt2)^k+(3-2\sqrt2)^k}{2}.
+\]
+\begin{thm}[Exact signed cost]\label{th:signed-one}
+For $k\ge2$ and $0\le\delta<1/2$ the unique worst target
+is $T_k^2$. Its unique optimal response polynomial is
+$S_0=\delta+(1-2\delta)T_k^2$. The value is
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+ \max_R B_\delta(R)=
+ \delta+(1-2\delta)\frac{A_n+(-1)^k}{2}.}
+\end{equation}
+For every target the restricted cost of
+$S_R=\delta+(1-2\delta)R$ is at most the right side.
+The value and both uniqueness statements also hold with
+restricted words throughout.
+\end{thm}
+
+At each fixed $\delta<1/2$ the leading equivalent is
+$(1-2\delta)(3+2\sqrt2)^k/4$. At $k=1$ all targets have
+cost $1-\delta$, by scaling a single square and testing at a
+maximizer. For $1/2\le\delta\le1$ the constant $1-\delta$
+attains this value for every width.
+
+The coefficient length of a polynomial $P$ is
+$L(P)=\sum_j|[x^j]P|$.
+The theorem is closely related to the following norm inequality.
+\begin{thm}[A signed version of the coefficient inequality]\label{th:length}
+For any real polynomial $P$ of degree at most $n=2k$, $k\ge2$,
+with $\|P\|\le1$,
+\[
+        L(P)\le B(P)\le B_{\rm r}(P)\le L(T_n)=A_n.
+\]
+Equality at the upper endpoint for $B_{\rm r}$ occurs precisely at
+$P=\pm T_n$.
+\end{thm}
+The first inequality follows from the endpoint calculation
+\[
+       L(|ax+b|^2)=|a|^2+|b|^2+2|\Re(a\bar b)|
+                        =\|ax+b\|^2
+\]
+and submultiplicativity. The cost can be strictly greater than
+coefficient length. For example $B(x)=2$, since
+$|W(1)-W(-1)|\le1$ for every word, whereas $L(x)=1$.
+For even $k$ the upper estimate in Theorem~\ref{th:signed-one}
+follows by applying Theorem~\ref{th:length} to $P=2R-1$.
+For odd $k$ the leading coefficient of $P$ matters, and an
+extra argument saves one unit of weight for $R$.
+
+For comparison, the distinct zeros of $T_k$ force the
+multiplier for a single product at $T_k^2$ to equal
+\begin{equation}\label{eq:one-product}
+  4^{k-1}\prod_{j=1}^k
+      \left(1+\left|\cos\frac{(2j-1)\pi}{2k}\right|\right)^2 .
+\end{equation}
+Indeed each zero must appear in exactly one slot, and the
+leading coefficient of $T_k^2$ is $4^{k-1}$.
+Figure~\ref{fig:costs} compares the two costs.
+\input{comparison}
+
+\subsection{Context and interpretation}
+
+For even polynomials the coefficient-length inequality follows
+from Milovanovi\'c and To\v si\'c \cite[Theorem~2.1]{Milo}.
+They found the sharp length on $[0,1]$ for degree $k$.
+Substitution of $x^2$ gives the value $T_k(3)$ on $I$.
+Osipov and Sazhin \cite[Theorem 2.2]{Osipov} proved the
+sharp coefficient-length bound $L(P)\le L(T_n)$ and its
+equality statement for every degree $n>1$. Their proof pairs
+values at opposite Chebyshev extrema and controls adjacent
+coefficients by Lagrange interpolation. We use that same
+relationship between neighboring coefficients. An odd
+coefficient can cost twice its absolute value in the signed
+model. Controlling the extra cost requires a second interpolation
+formula, this time for the derivative, and a way of assigning
+its weights to adjacent even coefficients.
+
+Parallel quantum signal processing via polynomial factorization
+was studied by Martyn et al.~\cite[Theorem 3.2 and Appendix C]{Martyn}.
+Muramatsu, Senda and Kawachi \cite{Muramatsu} compare numerical
+cost estimates for an entropy approximation.
+The signed-products theorem of \cite{Tradeoffs} gives the
+base $3+2\sqrt2$ at linear degree and full utilization of the slots.
+Its proof uses the coefficient bound on words, extrapolation to
+$i$, and a signed construction. The present argument uses those
+ideas for the lower bound and determines the exact weight for
+the entire error range.
+
+To interpret the weight, suppose each word has an available
+statistic bounded by one in absolute value, with expectation
+equal to the desired linear functional of that word. Choose
+the $l$th term with probability $|t_l|/B$ for nonzero
+$t_l$, where $B=\sum_l |t_l|>0$. Multiply its statistic by
+$B\operatorname{sgn}(t_l)$. The result has the desired expectation
+for $S$ and is bounded by $B$ in absolute value. In particular,
+for a density matrix $\sigma$ and the functional
+$\Tr(\sigma^k S(\sigma))$ the deterministic approximation error
+is at most $\delta\Tr(\sigma^k)\le\delta$. The variance bound $B^2$
+is a sufficient guarantee for this sampling rule. The theorems
+concern the algebraic weight. They supply no lower bound on the
+number of measurements or queries, and assume no implementation
+of arbitrary affine factors by a particular quantum circuit.
