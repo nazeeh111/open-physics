@@ -13,12 +13,12 @@ be replayed separately. The Lean proof covers the following steps.
 | [Fair and supporting-plane regions](Sector.md) | The sign and the equality classification hold at every rank under the stated conditions on the means. |
 | [Small square and cap](Regions.md) | The sign and classification also hold if the larger absolute qubit mean is at most $1/5$ or at least $1999/2000$. This uses [ten square comparisons](SquareProof.md) and [two endpoint inequalities](CapProof.md). |
 | [Fixed comparisons](FixedComparisons.md) | All 77 qutrit matrix inequalities needed for the rectangle argument hold. Those proofs can be reused wherever a rectangle calls for the same comparison. |
-| [Seven closed rectangles](SevenRegions.md) | The sign, equality cases and variance estimate hold on the [first six](six-regions.svg) and the [new region near a large bias](tail-cells.svg). Three have a uniform positive gap relative to the quantum mutual information. |
+| [21 closed rectangles](Combined.md) | The sign, equality cases and product bound hold on the [colored region](combined-regions.svg). The [first seven](SevenRegions.md) and the [band](Band.md) are included. |
 | [Three orthogonal pairs](Trine.md) | A separate bound in terms of three complex matrix elements allows any two qubit projective bases. |
 
 Here $x\le z$ are the absolute means of the two qubit scores, each with outcomes $+1$ and $-1$.
 
-**What remains in Lean.** The [explicit theorem in bits](certificates/CQC/GlobalRelease.lean) takes one finite hypothesis in addition to the state and basis assumptions. Its name is `Concrete.passed = true`. The [table proof](Table.md) explains how the two numerical tests on every entry imply the estimates throughout the cover. The [matrix replay](MatrixArchive.md) and the [disk replay](DiskArchive.md) passed on all 1,753 entries using independent integer programs. The [seven proved rows](certificates/CQC/SevenRows.lean) reduce the test to 1,746 addresses.
+**What remains in Lean.** The [explicit theorem in bits](certificates/CQC/GlobalRelease.lean) takes one finite hypothesis in addition to the state and basis assumptions. Its name is `Concrete.passed = true`. The [table proof](Table.md) explains how the two numerical tests on every entry imply the estimates throughout the cover. The [matrix replay](MatrixArchive.md) and the [disk replay](DiskArchive.md) passed on all 1,753 entries using independent integer programs. The [joint theorem](certificates/CQC/StripUnion.lean) reduces the test to 1,732 addresses. Its [statement in measurement probabilities](Combined.md#the-statement-in-bits) has no finite hypothesis on the specified regions.
 
 [Read the statements and reproduce the applications](PhysicalReplay.md) · [Local dependencies](certificates/three-axioms.txt) · [Global dependencies](certificates/physical-table-axioms.txt)
 

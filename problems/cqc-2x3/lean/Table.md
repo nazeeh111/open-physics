@@ -4,6 +4,8 @@
 
 The input is a fixed collection of integers and subdivision trees. The test takes no state, no basis and no continuous parameter. Lean proves that a successful result supplies the rectangle estimates used in the proof. **Certifying that result inside Lean is a separate task.**
 
+**Current kernel coverage.** The [two developments together](Combined.md) prove both tests on 21 distinct addresses. The [equivalence `Combined.remaining`](certificates/CQC/StripUnion.lean) and [cardinality theorem](certificates/CQC/StripAtlas.lean) leave exactly 1,732. The [combined replay](Combined.md#continuing-the-finite-proof) can request a half-open interval while reusing all completed rows.
+
 ## What one row means
 
 The two coordinates of a rectangle are the absolute means of the two qubit measurements, using scores $+1$ and $-1$ and putting the smaller mean first. These are means before conditioning on the qutrit. A single pair of means can come from many different states. The row therefore has to work for an entire family of conditional distributions.
@@ -32,7 +34,7 @@ The theorem `all_rows` says this is equivalent to success of `row i` for every $
 | [Independent matrix calculation](MatrixArchive.md) | All 100,944 controls pass using unbounded integers. |
 | [Independent disk calculation](DiskArchive.md) | All 3,226 directions pass on 516,698 leaves using checked integer arithmetic. |
 
-The two independent calculations are external to the Lean kernel. None of their return values is introduced into Lean as an axiom. The paper has its own [finite verification](../checks/cover/README.md). Its subdivision counts differ because the Lean tests use different enclosures and subdivisions.
+In a separate numerical run, the [compiled Lean disk checks](DiskArchive.md#compiled-direction-checks) accepted all 3,226 directions. Both independent calculations and the compiled execution are external to the Lean kernel. None of their return values is introduced into Lean as an axiom. The paper has its own [finite verification](../checks/cover/README.md). Its subdivision counts differ because the Lean tests use different enclosures and subdivisions.
 
 ## Proofs at actual table addresses
 
@@ -44,7 +46,7 @@ The [interval proof](certificates/interval_replay.py) verifies address 1,273 as 
 
 The [next three calculations](SixRegions.md) add a bounded row and two adjoining rows. The [six-row theorem](certificates/CQC/SixRows.lean) combines them with the first three. Each calculation uses the actual packed entry and the recorded disk directions. The [generator](certificates/six_replay.py) includes a separate mode for the consequences for density operators.
 
-At address 1,023, record `T02_0008`, the [matrix proof](certificates/CQC/MatrixT02At0008.lean) and its [link to the table](certificates/CQC/AddressT02At0008.lean) establish the matrix part. The [reports](certificates/ordered-rows-axioms.txt) list the dependencies of these deductions. The [split disk proof](SevenRegions.md) now supplies the other calculation. Its [combination with the earlier rows](certificates/CQC/SevenRows.lean) leaves **1,746 addresses**.
+At address 1,023, record `T02_0008`, the [matrix proof](certificates/CQC/MatrixT02At0008.lean) and its [link to the table](certificates/CQC/AddressT02At0008.lean) establish the matrix part. The [reports](certificates/ordered-rows-axioms.txt) list the dependencies of these deductions. The [split disk proof](SevenRegions.md) now supplies the other calculation. This [earlier combination](certificates/CQC/SevenRows.lean) certifies seven addresses.
 
 The [replay program](certificates/ordered_rows.py) regenerates all three matrix proof sources from the ordered data and compares them before compiling. After the setup in the next section, run the following command with a new directory.
 

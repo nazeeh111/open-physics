@@ -187,6 +187,24 @@ The test text, the order of the two directions and the choice of
 precision all enter the calculation. A different subdivision with
 the same number of leaves would require a fresh check.
 
+## Compiled direction checks
+
+We also ran the Lean disk code on the actual input trees in 18 disjoint logs. The [sorted transcript](certificates/direction-execution.txt) records 1,984 bounded, 962 unrestricted and 280 tail directions. Its [reader](certificates/direction_log.py) compares the names, precision choices, direction counts and reported results with the three original archives. It rejects repeated and missing directions. Reading a log does not repeat the arithmetic.
+
+To read the transcript, then reproduce the evaluations using the Lean interpreter, run the following after the ordinary build. The arithmetic can take substantial time.
+
+~~~sh
+python3 -IB certificates/direction_log.py
+out=$(mktemp -d)
+for family in B U T
+do
+  lake env python3 -IB certificates/disk_archive.py "$out/$family" --family "$family" --mode lean || exit 1
+done
+python3 -IB certificates/direction_log.py "$out/B/evaluation.txt" "$out/U/evaluation.txt" "$out/T/evaluation.txt"
+~~~
+
+Neither numerical route is a kernel reduction. See the [combined proof](Combined.md) for the separately certified addresses.
+
 ## A bounded example and the ordered table
 
 For the bounded record `B01_0073` the smaller and larger absolute

@@ -20,6 +20,8 @@ The title [Complementary correlations near a pure marginal](https://hexagonmath.
 
 By 28 December the [Lean application](lean/PhysicalReplay.md) had discharged the 77 fixed comparisons and reduced the unrestricted claim to one calculation on the [archived tables](lean/Table.md). The independent integer checks passed. The unrestricted Lean result still has that calculation as a hypothesis. The catalogue review above predates these Lean proofs.
 
+The [combined formalization](lean/Combined.md) now proves both tests on 21 distinct rows. It reuses the seven earlier proofs and the [band proof](lean/Band.md). The two parallel developments overlap. The remaining 1,732 rows are explicit premises for the unrestricted Lean application. These figures concern the current table proof and leave the scope of the paper unchanged.
+
 ## What the cited results establish
 
 - Schneeloch, Broadbent and Howell posed the [mutual information inequality](https://arxiv.org/abs/1404.6496v4). The von Neumann mutual information refers to the state before measurement. Each classical mutual information uses its own joint measurement distribution.

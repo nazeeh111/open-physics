@@ -6,7 +6,7 @@ All statements start with the same experiment. The state is a positive semidefin
 
 The [positive-support formulation](Support.md) measures information in bits. It sums over occupied cells and positive eigenvalues. A positive cell makes both its marginals positive. A zero eigenvalue contributes zero by continuity. No eigenvalue threshold or full-rank assumption occurs in the statements.
 
-The [seven-rectangle theorem](SevenRegions.md) extends the first three results below. Three of the additional rectangles have a uniform positive relative gap. The seventh includes a fair readout on its left edge.
+The [combined theorem](Combined.md) covers 21 rectangles. The [seven-rectangle theorem](SevenRegions.md) extends the first three results below. Three of the additional rectangles have a uniform positive relative gap. The seventh includes a fair readout on its left edge.
 
 ## Reading the first three rectangles
 
@@ -83,7 +83,7 @@ CQC.Cover.Boxes.Recorded.Concrete.passed = true
 
 The Boolean on the left has no arguments. It refers to particular stored integers and strings through the definitions in [ArchiveTable](certificates/CQC/ArchiveTable.lean). The [reduction](Table.md) accounts for all 1,753 rectangles. Success on a single row also gives a theorem for every state in the corresponding rectangle. The theorem for the whole state space uses the other proof regions as well.
 
-**The remaining Lean task is to prove that equality.** The [theorem `Concrete.outside_seven`](certificates/CQC/SevenRows.lean) reduces it to the other 1,746 addresses. It removes exactly 72, 1023, 1272, 1273, 1282, 1297 and 1298. The [matrix calculations](MatrixArchive.md) and [disk calculations](DiskArchive.md) have passed using independent integer programs. A successful program execution does not give a Lean proof of its return value. The [global audit](certificates/physical-table-axioms.txt) checks the implication. The hypothesis is visible in the theorem statement. It is never introduced as an axiom.
+**The remaining Lean task is to prove that equality.** The [earlier theorem `Concrete.outside_seven`](certificates/CQC/SevenRows.lean) removes 72, 1023, 1272, 1273, 1282, 1297 and 1298. The [combined proof](Combined.md) removes those seven together with 14 more, leaving 1,732 addresses. The [matrix calculations](MatrixArchive.md) and [disk calculations](DiskArchive.md) have passed using independent integer programs. A successful program execution does not give a Lean proof of its return value. The [global audit](certificates/physical-table-axioms.txt) checks the implication. The hypothesis is visible in the theorem statement. It is never introduced as an axiom.
 
 ## Reproduction
 

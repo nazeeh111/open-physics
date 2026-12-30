@@ -4,6 +4,8 @@
 
 **Two complementary measurements together reveal at most the quantum mutual information.** The preprint gives a computer-assisted proof on the full state space. The Lean proof is partial. The regional result and both examples below have no assumption about the remaining table entries.
 
+The counts below refer to `VerifiedStrip` alone. The [combined proof](Combined.md) now includes 21 distinct addresses, with 1,732 remaining.
+
 ## A whole region from two probabilities
 
 For Alice's two bases, let $p$ and $q$ be the probabilities of her first outcome. Set
