@@ -2,6 +2,25 @@
 
 For the unrestricted theorem, see the [replay guide for *Complementary quantum correlations on a qubit and a qutrit*](cover/README.md). It explains the complete archive, independently checked parts and remaining formalization work.
 
+For [*A sharp bound for the more biased of two complementary qubit readouts*](../paper/readout.pdf), run the following commands from this directory. The two exact checks require Python 3.10 or newer and only its standard library.
+
+~~~sh
+tiles="$PWD/cover/tiles"
+out=$(mktemp -d)
+tar -xzf ../paper/arxiv/readout.tar.gz -C "$out"
+(
+  cd "$out"
+  python3 -IB anc/verify.py --tiles "$tiles"
+  python3 -IB anc/example.py
+  for pass in 1 2 3
+  do
+    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode readout.tex
+  done
+)
+~~~
+
+The first program checks both thresholds, all 293 graph coordinates and the squared-radius cutoff against 1,753 original rectangles in 26 archives. The second reconstructs the rank-two example and bounds its information gap by rational intervals. Omitting the `--tiles` option uses the bundled slab endpoints. To reproduce the optional comparisons, run `python3 -IB "$out/anc/samples.py"` with NumPy. That program checks decimal evaluations, the two endpoint constructions and random complex matrices of every rank. The [formal proof guide](../lean/Readout.md) distinguishes the analytic optimum from the global gap reduction.
+
 For [*Sharp information bounds for qubit measurements and a qubit–qutrit application*](../paper/measurement.pdf) the [Lean guide](../lean/POVM.md) gives the exact statements about arbitrary finite qubit measurements. To check the bundled derivations and examples from this directory, run
 
 ~~~sh

@@ -14,6 +14,8 @@ All three statements use complex density matrices and the two local pairs of mut
 
 The third row is a conditional theorem in Lean. The [computer-assisted proof](../paper/cover.pdf) and independent integer verifiers cover all 1,753 entries. Lean proves all 77 fixed comparisons and both tests for [seven entries](SevenRegions.md). The 1,746 other entries still need kernel proofs. The product inequality now has the same remaining calculation as the original sign theorem. The previous additional hypothesis [CentralEstimate](certificates/CQC/RigidCenter.lean) is [proved here](certificates/CQC/RigidClose.lean).
 
+**Improved bounds.** The later [sharp readout result](Readout.md) raises the global coefficient to $3.64\cdot10^{-14}$ and gives $10^{-10}$ throughout $x^2+z^2<0.851$. The two Lean implications use the same finite hypothesis. The unconditional small-square proof above remains the input for the new argument.
+
 ## The mechanism
 
 Write $a^2,b^2$ for the variances of Alice's conditional means given Bob's result in the two settings. For example, $a^2$ is the average squared change in the predicted score for $X$ after observing the qutrit outcome. Define $g=(\ln 2)G_2$ and $r=z^2a^2+x^2b^2$.

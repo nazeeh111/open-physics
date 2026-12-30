@@ -4,6 +4,8 @@ The [unrestricted preprint](../paper/cover.pdf) has a [partial formalization](Co
 
 The [seven proved rectangles](SevenRegions.md) include a separate region where the gap is at least one part in 6.4 billion of the quantum mutual information. Two separate proofs give [stability at a fair readout](FairStability.md) and [a sharp coherence bound for three orthogonal pairs](Trine.md).
 
+The [sharp readout proof](Readout.md) gives the exact maximum at fixed squared radius and constructs maximizing density matrices, with arbitrary local frames on Bob. The twenty files include 95 declaration reports. The all-rank implications in [StripComplete](certificates/CQC/StripComplete.lean) and [StripRelease](certificates/CQC/StripRelease.lean) use one explicit finite hypothesis. The analytic maximum needs no table checks.
+
 The [qubit measurement proof](POVM.md) establishes the optimal uniform coefficient for relative entropy and measured information. Its 29 modules and 141 declarations use no qutrit certificate. The new qutrit bounds in [Sections 6 and 7](../paper/measurement.pdf) have analytic proofs. They require a common isolated ray only for the conditional states.
 
 The [three-column proofs](Columns.md) complete the product estimate on the whole closed small square, including the origin and every rank. This removes the extra central hypothesis for the unrestricted product estimate in bits. The finite table remains. The earlier [near-equality proofs](Rigidity.md) also give product estimates on the whole closed cap and the seven rectangles. The six-cycle estimate includes zero inputs. The global distance bound and the sharp trace-exponential argument have partial formal coverage.
