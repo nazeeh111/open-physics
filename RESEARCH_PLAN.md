@@ -536,6 +536,8 @@ The [pair spectrum](problems/seven-qubit-qutrit/spectrum/spectrum.pdf) bounds ho
 
 [Completing a codeword in the span of the Steane family](problems/seven-qubit-qutrit/fano/fano.pdf) classifies which words in a four-dimensional complex space can be paired with a second protected state. A qutrit code could share no nonzero word with that span, even after arbitrary invertible changes on individual qubits. The general question remains open. [Illustrated guide](problems/seven-qubit-qutrit/fano/README.md) · [Test a new family](problems/seven-qubit-qutrit/fano/checks/README.md) · [Source and exact checks](problems/seven-qubit-qutrit/fano/arxiv/fano.tar.gz)
 
+[Small spans of local errors and a seven-qubit obstruction](problems/seven-qubit-qutrit/reach/reach.pdf) characterizes the W state by a minimum at one error weight and classifies five-qubit states close to that minimum. In the seven-qubit problem, any direction missed by the code, its spin reversal and their weight-two error images must be entangled across all 21 two-versus-five splits. Existence remains open. [Illustrated guide](problems/seven-qubit-qutrit/reach/README.md) · [Exact classifier](problems/seven-qubit-qutrit/reach/checks/README.md) · [Source and checks](problems/seven-qubit-qutrit/reach/arxiv/reach.tar.gz)
+
 **Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
 
 <a id="p15"></a>

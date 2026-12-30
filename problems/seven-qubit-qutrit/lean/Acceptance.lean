@@ -1402,3 +1402,68 @@ example {x y : ℝ} (a : 8*x-1=1-8*y) (b : 48*x+1=48*y+1) : x=1/8 ∧ y=1/8 :=
 example {q : ℝ} (hp : 0 < q)
     (h : (21*60+6*140*q)/(60+140*q) = (21*60*q+6*140)/(60*q+140)) : q=1 :=
   Q733.FanoLines.reciprocal_weights q hp h
+#check Q733.LocalSpans.four_difference
+#print axioms Q733.LocalSpans.four_difference
+#check Q733.LocalSpans.recover_entry
+#print axioms Q733.LocalSpans.recover_entry
+#check Q733.LocalSpans.inverse_jump
+#print axioms Q733.LocalSpans.inverse_jump
+#check Q733.LocalSpans.variance_step
+#print axioms Q733.LocalSpans.variance_step
+#check Q733.LocalSpans.delete_one
+#print axioms Q733.LocalSpans.delete_one
+#check Q733.LocalSpans.flag_rank
+#print axioms Q733.LocalSpans.flag_rank
+#check Q733.LocalSpans.four_lines
+#print axioms Q733.LocalSpans.four_lines
+#check Q733.LocalSpans.four_maps
+#print axioms Q733.LocalSpans.four_maps
+#check Q733.LocalSpans.repeated_lines
+#print axioms Q733.LocalSpans.repeated_lines
+#check Q733.LocalSpans.two_forms
+#print axioms Q733.LocalSpans.two_forms
+#check Q733.LocalSpans.scalar_pair
+#print axioms Q733.LocalSpans.scalar_pair
+#check Q733.LocalSpans.three_columns
+#print axioms Q733.LocalSpans.three_columns
+#check Q733.LocalSpans.low_rank_scalar
+#print axioms Q733.LocalSpans.low_rank_scalar
+#check Q733.LocalSpans.field_gap
+#print axioms Q733.LocalSpans.field_gap
+#check Q733.LocalSpans.opposite_strings
+#print axioms Q733.LocalSpans.opposite_strings
+#check Q733.LocalSpans.dimension_gap
+#print axioms Q733.LocalSpans.dimension_gap
+
+/- Consumer examples for local spans. -/
+open Q733.LocalSpans in
+example {ι : Type} (U : Finset ι) (a : ι → ℂ) (n p q : ℂ)
+    (size : (U.card : ℂ) = n) (A : ∑ i ∈ U, (a i)^2 = p)
+    (B : ∑ i ∈ U, a i = q) (large : n-2 ≠ 0)
+    (test : ∀ i ∈ U, (n-1)*(p-(a i)^2)-(q-a i)^2=0) :
+    ∀ i ∈ U, n*a i=q :=
+  delete_one U a n p q size A B large test
+
+example (s t a b c d e f g h : ℂ)
+    (h12 : d-a=0) (h13 : f+b-s*a=0) (h14 : h+b-t*a=0)
+    (h23 : -e+d-s*c=0) (h24 : -g+d-t*c=0)
+    (h34 : h-s*g+f-t*e=0) : b=s*t*c :=
+  (Q733.LocalSpans.four_lines s t a b c d e f g h h12 h13 h14 h23 h24 h34).2.2.2.2.2
+
+example (s t a b c d : ℂ) (nz : s*t ≠ 0) (sep : s-t ≠ 0)
+    (x : a+c+d=0) (y : s*t*a-s*t*c-s*t*d=0)
+    (z : b-s*c-t*d=0) (w : b+s*c+t*d=0) :
+    a=0 ∧ b=0 ∧ c=0 ∧ d=0 :=
+  Q733.LocalSpans.four_maps s t a b c d nz sep x y z w
+
+example (r : ℂ) (h : Q733.LocalSpans.det3 r 0 0 0 r 0 0 0 r=0) : r=0 :=
+  Q733.LocalSpans.scalar_pair r h
+
+example (a b c t r s d : ℝ)
+    (u : r^2+s^2=1) (p : t^2+s^2*(1+t)^2/2 ≤ a)
+    (x : d ≤ 2*b) (y : 2/5 ≤ c) (z : 2*(a+b+c) < 1411/1000) :
+    d < r^2*(1+t)^2 :=
+  Q733.LocalSpans.field_gap a b c t r s d u p x y z
+
+example (n k : ℕ) (a : 11 ≤ n) (b : 12 ≤ k) (e : 2*n+k ≤ 32) : False :=
+  Q733.LocalSpans.dimension_gap n k a b e
