@@ -68,6 +68,18 @@ Section 5 bounds the total squared hyperbolic tangent of the responses by a ther
 * On the alternative patch route, keep track of static components. A universal refresh estimate can fail in the [magnetic example](output/pdf/flux.pdf).
 * A model with the same finite readings and a hidden massless sector invalidates any inference lacking a total set of physical vectors. The [information note](investigations/information.md) gives a second test using a whole finite set of observation times.
 
+### Three unnormalized integrals
+
+For the same coupling and mesh on a spatial cube of side $P$, let $f(u)$ be log partition function at temporal length $u$. Choose $t$ an even integer with $t/\log P\to c>0$ in the reference length unit. Take the nonnegative difference
+
+$$
+X=f(t)-(2-t/P)f(P)+(1-t/P)f(2P).
+$$
+
+First take the lower limit in the finest index at fixed $P$, and write it as $X_P$. Can one obtain a bound $X_P\le P^{3-\delta}$ on unbounded selected periods for any fixed $\delta>0$? The [volume exponent theorem](output/pdf/cooling.pdf) gives the lower energy bound $\delta/c$ under its stated hypotheses. The same finite-period locality, ordered real moments and common matching must be justified for the Wilson trajectory.
+
+The sign of $X$ alone follows from convexity in the time length. An estimate $X_P=O(P^3/(\log P)^q)$ with fixed $q>0$ would leave the exponent undetermined. A free massive field gives exponent $3-cm$ and tests the coefficient in the conclusion. A gapless field can have a thermal contribution going to zero per volume at every logarithmically decreasing temperature.
+
 ## 4. The common physical theory
 
 For each group, identify one construction with the required local field content, covariance, positive energy, locality, vacuum, nontriviality and short-distance physics. Prove the reflection and analytic continuation statements, field normalizations and degree filtrations on the same hierarchy on which any infrared estimates are used. Match the observable words at fixed physical lags and show their span is dense. Specify which assertions use phase averages and why any selected phase inherits them. Prove finite positive spectral content by a nonconstant heat orbit or an equally strong argument.

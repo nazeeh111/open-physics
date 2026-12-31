@@ -349,3 +349,55 @@ Concatenate real matrix coordinates over all measured links. Positive \(\beta\) 
 **Checks.** At 178–294 the outside strips each lie \(d_P\) beyond the middle planes, and both progressions give displacement \(-P/2+(n-i)d_P\). Their errors total at most \((64n+16)M^2\delta\). At 362–502 positive mixing controls denominators uniformly even at rare prefixes. At 514–717 the half-log ratio gives exactly \(\tanh A\), and the layer allocation minimizes the stated excess. At 743–872 the chain rule gives \(4I(X:Y\mid D)\), then product domination gives \(8\log Z_\sigma\). The \(V^3 2^{-l}\) cost is consistent. At 937–1119 both schedules yield \(\log M=o(n)\), \(n=o(R)\), and the exponent divides by \(2d\) as required.
 
 I treated cited results as inputs. I did not independently establish the additive-action truncation, pressure estimate or reconstruction. No edits.
+
+## Thermal interpolation and increasing lists
+
+The two fresh readers used the same Stack+ snapshot. The following are their returns.
+
+### review_complex
+
+Packet `7dd5ad0c19739e4f5102d0bd037d03b90eb8804a27b77c543a6a283402eb4b09` verified current. I read `REQUIREMENTS.md`, `paper/complex.tex`, `checks/complex.py` and `tmp/complex-check.log`.
+
+**Verdict — conditional pass.** No consequential defect found in the stated interpolation theorem, binomial obstruction or spectral extraction.
+
+**Low severity — make the spacing convention explicit in §2.** The crude lemma needs the theorem’s \(0<\delta\le1\) convention. Read independently with unrestricted \(\delta\), it fails. Take a one-dimensional \(H=0\), \(A_P=\exp(\exp\sqrt{\log(2+\log P)})\). Every real word satisfies the grid hypothesis, yet \(m=1,\delta=P\) makes the crude bound constant while \(\log F\) diverges. A standing convention before the lemmas resolves this. All actual uses respect it.
+
+**Discriminating checks**
+
+- With padding \(v/2\) on both sides, the Schatten exponents contribute \(mv/P+\sum_i(\Re z_i-v)/P=1\), cancelling exactly one \(Z_P\). Heat remaining on every gap gives locally uniform holomorphic truncations.
+- The second real interpolation legitimately cuts away the only varying complex gap. Its children have at most \(2m\) factors and interior widths in \([\delta/2,2R]\). Both polynomial choices of degree dominate the logarithmic error costs.
+- On horizontal edges \(2PS'/\kappa=32mS^2e^{4V}/\kappa\). For \(X\ge D\), the induction increment is at least \(2Da/(1+\sqrt2)\), sufficient for the harmonic majorant.
+- Two real cross entries cost at most \(4^{-P}\). The imaginary shifts give log trace \(L_P-3+O(P^{-1})\), despite a unit spectral gap.
+- At fixed \(P\), padding \(v<\delta/4\) leaves enough heat for the stated \(e^{-\delta E/4}\operatorname{Tr}e^{-\delta H_N/4}\) tail. Choosing each band’s grid before taking the cutoff limit avoids requiring a uniform cutoff estimate at arbitrarily high energy.
+
+I treated §5 and the fixed-period heat-trace estimate as inputs. The packet’s finite checks support selected identities. I did not rerun them or verify upstream proofs. The physical representation and dynamical matrix sign remain open.
+
+### review_stopping
+
+Packet `7dd5ad0c19739e4f5102d0bd037d03b90eb8804a27b77c543a6a283402eb4b09` verified current. I read `REQUIREMENTS.md`, `paper/complex.tex` lines 1–159 and 459–851, and `paper/probes.tex` lines 309–879 and 1046–1282.
+
+**Verdict.** The growing-list estimate follows conditionally after a small repair to the chessboard proof. I found no further consequential divergence.
+
+**Moderate — insufficient cell margins.** `complex.tex` lines 705–707 and `probes.tex` lines 477–493 infer \((h_i+2)/L_{i-1}\to0\) from \(h_i/L_{i-1}\to0\). The stated numerical hypotheses allow \(L_i=3,\ h_i=0\), so a cell three steps wide cannot provide the required four-step margin. This tests the inference, without providing a counterexample to the theorem. The cited schedule in `probes.tex` lines 1091–1105 gives \(L_{i-1}\to\infty\), resolving the issue for that application. To retain the abstract hypotheses, tile at \(a_{i-d}\) for sufficiently large fixed \(d\). The width in level-\(i\) steps lies between \(3^d\) and \((C\log b_i)^d\). The excluded fraction can then be made less than half, the width remains negligible against \(q_i\), and the volume cost stays \(H_i^{o(1)}\). Selected levels are sufficiently far apart for the seams to remain aligned.
+
+**Dependence checks.** The first grid tiling isolates distinct centers. Each later chessboard root cancels the number of preceding reflected copies. Simultaneous repairs remove all targeted flags while preserving unaffected short sums. Conditioning pays the likelihood cost for the union of changed prediction neighborhoods. The common subset expansion permits peeling random sublists through the Markov tower. The geometric mean bound on three causes remains valid under complete dependence, and one global failure at the largest assigned scale pays the stated aggregate cost.
+
+I treated the upstream uniform marked expansion and history as conditional inputs. I did not replay the upstream construction or inspect numerical checks. This review establishes no physical mass gap. No files changed.
+
+## Thermal volume exponent
+
+The initial review_cooling reading was interrupted before a return was recorded. It is incomplete. A fresh reader, cooling_new, received the same verified packet. The following is the return.
+
+**Decision — accept the conditional volume exponent criterion.** I found no consequential mathematical divergence. The Yang–Mills construction and dynamical estimate remain open.
+
+Packet `985a1d6cb886d49660919d015ec62628458870cb097c93dd8cab55de6b99389c` verified current with no stale members. I read the manifest, `REQUIREMENTS.md`, `paper/cooling.tex`, `paper/complex.tex`, `checks/cooling.py`, and `tmp/cool-check.log`.
+
+- **Sections 2–3.** The polynomial minorant stays nonpositive on negative transfers after exponentiation. Full support and continuity transfer one phase’s signal to the average. Smearing and successive truncation cost \(\exp(O((1+L)^5))=P^{o(1)}\) for fixed word length. The common invariant domain is essential.
+- **Sections 4–5.** With \(W\ge P^{-o(1)}\), the false-positive ratio \(q_0/(p q_1)\) is \(O((e^{-Pa'/2}+P^{-J})^2p^{-1}W^{-4})=o(1)\). Retaining the initial Gibbs entropy gives precisely \(D_P(t)\). The binary error retains \(p q_1\), so each site contributes at least a constant times \(ptW^3\). Independent arithmetic reproduced the 60 rare-response inequalities and the coherent information/Holevo pair \(0.000154769<0.000540681\).
+- **Locality and sharpness.** The differentiated cutoff kernel keeps the energy increment in the enlarged algebra. The stride fits order \(P^3/(\log P)^6\) commuting sites. The massive free example gives the stated Gaussian prefactor and exponent \(3-cm\). Its Weyl operator has positive limiting one-particle weight near \(m\).
+
+**Low severity, evidence reproducibility.** `checks/cooling.py`, function `wilson()`, loads `checks/prediction.py` via `runpy`. The manifest omits it. The recorded Wilson figures cannot be independently replayed from this packet alone. Including that dependency and reproducing the four costs would resolve this.
+
+**Low severity, document identification.** `paper/cooling.tex` sets `pdftitle` to the companion paper’s title. A rendered PDF whose metadata matches the volume exponent title would resolve this.
+
+I treated Wilson analytic continuation, finite-period commutation, matching, and phase identification as conditional inputs. The review does not establish those inputs or the power saving in Section 6. No edits made.

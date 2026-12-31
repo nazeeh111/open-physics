@@ -66,3 +66,11 @@ Two fresh-context Codex readers assessed the same probes packet on different que
 
 * W1, review_cuts. The proof in Section 5 now derives invariance of the joint law of the predicted link matrices from invariance of the output law. Integrating the difference against itself after applying the positive exponential kernel gives a sum of squared tensor moments. Density of polynomials on the compact product proves injectivity. This establishes the use of a rooted forest before the normalized discrete draws.
 * W2, review_cuts. The quadratic entropy bound uses the extensive pressure estimate only for its stated volume consequence. That bound cannot imply the stronger tail hypothesis, as the independent noisy signs in Section 6 demonstrate. The finite example uses the order-two gauge group. The SU(2) quadrature is an independent numerical illustration of the rule on a mixture.
+
+## Complex times and thermal volume growth
+
+* J1, review_complex. The real interpolation lemmas specify the unit upper limit on the smallest allowed gap. The large-gap counterexample is excluded by that hypothesis.
+* J2, review_stopping. The abstract hypotheses in [probes](../paper/probes.tex) and [complex](../paper/complex.tex) now state the required margin $(h_i+2)/L_{i-1}\to0$. This corrects the abstract statement even for zero locality radius. For the actual schedule, equation (9.1) of the probes paper bounds $\log L_{i-1}$ from below by $J_i^2\log 2$, with $J_i\to\infty$. Thus the additional two steps fit. The growing-list proof still relies on the simultaneous marked coefficient estimate at the stated sizes.
+* V1, cooling_new. The Wilson example calls the exact order-two transfer in [prediction.py](../checks/prediction.py). The revised packets for cooling, cuts and probes include it. The replay returns the four values in the [test log](../evidence/tests/cooling.log).
+* V2, cooling_new. The PDF checker now compares the actual rendered PDF title to the TeX heading, including line breaks and an optional short heading. It rejected the old PDF with the title of its companion. Rebuilding the corrected source and checking the archive and all page rasters resolved the discrepancy.
+* V3. The volume estimate is conditional. In particular no limit of the power-saving expression in [equation (6.2)](../paper/cooling.tex) is established for the interacting theory here.

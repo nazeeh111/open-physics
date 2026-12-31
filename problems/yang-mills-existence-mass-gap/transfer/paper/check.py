@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 from zipfile import ZipFile
 from pypdf import PdfReader
@@ -36,7 +37,11 @@ def check(src,folder):
         need(z.namelist()==[src.name] and z.testzip() is None and z.read(src.name)==src.read_bytes(),n)
     file=PdfReader(pdf,strict=True)
     title=file.metadata.title
-    need(bool(title) and title in src.read_text(),(n,title))
+    heading=re.search(r'\\title(?:\[[^\]]*?\])?\{([^}]+)\}',src.read_text())
+    need(heading is not None,n)
+    expected=' '.join(heading[1].replace(r'\\',' ').split())
+    need(bool(title) and expected==title,(n,expected,title))
+    need(file.metadata.author=='Nazeeh Abdul-Hadi',(n,file.metadata.author))
     need(len(file.pages)==stamp['pages'] and not stamp['overfull_boxes'],n)
     links=0
     for page in file.pages:
