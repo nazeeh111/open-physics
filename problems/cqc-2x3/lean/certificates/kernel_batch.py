@@ -197,7 +197,7 @@ def run_one(root, dest, i, entry, trace, timeout):
             stream.write(body)
         start = time.monotonic()
         print("START", n, flush=True)
-        cmd = ["lean", "-j1", "-s131072", "-M4500", "-DwarningAsError=true",
+        cmd = ["lean", "-j1", "-s131072", "-DwarningAsError=true",
                "--root="+str(dest), "-o", str(obj), str(file)]
         try:
             with log.open("xb") as out:

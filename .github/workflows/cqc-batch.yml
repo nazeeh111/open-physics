@@ -42,7 +42,7 @@ jobs:
           path: ${{ runner.temp }}/library
           key: cqc-lean-4.19.0-bb1821930bd4bce9d8e05009f8454e54f750e665
           fail-on-cache-miss: true
-      - name: Check exactly the assigned decision proofs
+      - name: Compile the assigned kernel decisions
         run: |
           set -euo pipefail
           cd problems/cqc-2x3/lean
@@ -51,15 +51,17 @@ jobs:
           python3 -IBu certificates/kernel_batch.py certificates/batches/sample.json \
             "$RUNNER_TEMP/library" "$RUNNER_TEMP/verified" "$BID"
       - name: Preserve completed proof modules from this job
+        id: pack
         if: always() && !cancelled()
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
           if test -s verified/accepted.jsonl; then
             python3 -IBu "$GITHUB_WORKSPACE/problems/cqc-2x3/lean/certificates/collect_batch.py" verified export
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Save checked modules and their reports
-        if: always() && !cancelled()
+        if: always() && !cancelled() && steps.pack.outputs.ready == 'true'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ${{ runner.temp }}/export
