@@ -287,7 +287,7 @@ def normalized(text):
     return re.sub(r",\n +(?=Classical\.choice,|Quot\.sound\])", ", ", text)
 
 
-def run_one(root, dest, i, entry, trace, timeout, subset="MD"):
+def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None):
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(dest), str(root)]))
     ok = True
     failed_stage = None
@@ -304,6 +304,12 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD"):
         file = dest/"CQC"/(n+".lean")
         obj = file.with_suffix(".olean")
         log = file.with_suffix(".txt")
+        if previous and n in previous:
+            item = previous[n]
+            require("Part" in n and item["source"] == body, n)
+            require(obj.is_symlink() and kernel_library.digest(obj) == item["artifact"], n)
+            print("REUSE", n, item["artifact"], flush=True)
+            continue
         require(not any(f.exists() or f.is_symlink() for f in (file, obj, log)), n)
         with file.open("x") as stream:
             stream.write(body)
