@@ -45,7 +45,8 @@ def inspect():
         lines = rec["report"].splitlines()
         check(len(expected) == len(lines) > 0, name)
         for n, line in zip(expected, lines, strict=True):
-            check(re.fullmatch(re.escape("'"+n+"' depends on axioms: ")+
+            check(line == f"'{n}' does not depend on any axioms" or
+                  re.fullmatch(re.escape("'"+n+"' depends on axioms: ")+
                                r"\[propext(?:, Classical.choice)?(?:, Quot.sound)?\]", line), n)
         for imp in re.findall(r"^import CQC\.(\w+)$", body, re.M):
             check(imp in {"RowIntervals", "RowParts", "ActiveMatrix", "SplitBlocks"} or imp in entries, imp)
