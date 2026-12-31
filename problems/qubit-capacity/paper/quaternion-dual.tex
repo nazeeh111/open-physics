@@ -1,0 +1,206 @@
+\subsection{The two possible values of the inverse test}
+\label{sec:quat-dual}
+
+Take the infimum of the least eigenvalue on the left of
+\eqref{eq:quat-test}, over all odd lengths and admissible $M$, and
+denote it by $d(t)$. The threshold in that inequality is sharp even
+if the channel is strictly inside the antidegradable region.
+
+\begin{corollary}\label{cor:quat-dichotomy}
+For $0<t\leq1$,
+\[
+ d(t)=
+ \begin{cases}
+  1 & Q(D_q)>0,\\
+  2 & Q(D_q)=0 .
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+By~\eqref{eq:quat-inverse}, $d(t)=4\inf_{n,u}p_E$. At positive
+capacity the complementary probability can approach $1/4$, and a
+uniform guess always attains $1/4$. At zero capacity
+\eqref{eq:quat-test} gives $d(t)\geq2$.
+
+For the matching upper bound take $u=|0^n\rangle$. Let $P$ be the
+projection onto the computational words with a strict majority of
+zeros, in both copies of the real coordinates. Multiplication by
+$i$ preserves $P$, and $J_n$ interchanges it with $I-P$. Thus
+$M=aP+b(I-P)$ is admissible for any $a,b>0$ with $a+b=1/2$.
+For $\epsilon=\operatorname{Tr}((I-P)C_u)$,
+\[
+ \inf_{a+b=1/2}\operatorname{Tr}(C_u M^{-1})
+   =\inf_{a+b=1/2}\left(\frac{1-\epsilon}{a}
+                    +\frac{\epsilon}{b}\right)
+   =2(\sqrt{1-\epsilon}+\sqrt\epsilon)^2 .
+\]
+The error $\epsilon$ is the upper half tail of the binomial law
+with parameters $n,(1-t)/2$, so it tends to zero.
+\end{proof}
+
+\subsection{Predicting two parity bits with a real probe}
+\label{sec:quat-parity}
+
+One can also fix the logical Pauli operators in advance. This gives
+a discrimination problem on $n-1$ qubits. Its hidden label consists
+of the parities of all bit flips and all phase flips. The probe sees
+only the remaining Pauli error.
+
+Use the additive label group $G=\mathbb F_2^2$ with
+$P_{(x,z)}=i^{xz}X^x Z^z$. For odd $n$ let
+\[
+ L(g)=\sum_{i=1}^n g_i,\qquad
+ H=\ker L,\qquad h(g)=g+L(g)\mathbf1 ,
+\]
+where $a\mathbf1$ is the constant word with letter $a$. Then
+$h(g)\in H$, since $n$ is odd. The permutation unitary
+\[
+ B_n|s\rangle|w\rangle=
+ \left|w_1+s,\ldots,w_{n-1}+s,\ \sum_{i<n}w_i+s\right\rangle
+\]
+uses binary addition. The parity of its output bits is $s$.
+It identifies $X^{\otimes n},Z^{\otimes n}$ with $X,Z$ on the first
+qubit. Each $P_h$ for $h\in H$ commutes with these two operators.
+Hence there are Hermitian Pauli matrices $Q_h$ on the $n-1$ other
+qubits, including their possible signs, such that
+\begin{equation}\label{eq:quat-split}
+ B_n^*P_h B_n=I\otimes Q_h,\qquad
+ B_n^*P_g B_n=P_{L(g)}\otimes Q_{h(g)}
+                   \quad\text{up to phase}.
+\end{equation}
+Indeed $B_n$ is an invertible binary linear change of basis, so
+conjugation takes Pauli words to Pauli words. The $4^{n-1}$
+matrices $Q_h$ are trace orthogonal and span the matrix algebra.
+
+For a real unit vector $\phi$ on those $n-1$ qubits let
+\[
+       \tau_l=\sum_{g:\, L(g)=l} p_g Q_{h(g)}\phi\phi^*Q_{h(g)}
+                         \qquad(l\in G).
+\]
+These are subnormalized states. Their traces include the prior
+probabilities of the four labels. Write $P_{\rm par}(n,\phi)$
+for the best probability of identifying $l$ by a measurement.
+
+\begin{theorem}\label{thm:quat-parity}
+The channel $D_q$ with $0<t\leq1$ has positive quantum capacity
+if and only if $\sup_{n,\phi}P_{\rm par}(n,\phi)=1$, over odd
+lengths and real unit vectors. For the code
+$|s\rangle\mapsto B_n(|s\rangle\otimes\phi)$ the optimal decoding
+fidelity is exactly $P_{\rm par}(n,\phi)$. Its coherent information
+at the maximally mixed logical input is $1-H(L\mid B')$, where
+$B'$ is the probe output and the classical--quantum state is
+$\sum_l|l\rangle\langle l|\otimes\tau_l$.
+\end{theorem}
+
+\begin{proof}
+Since $J_n=(XZ)^{\otimes n}K$ and $B_n$ is real, the two encoding
+columns for real $\phi$ are $u,J_nu$ with $u=B_n(|0\rangle\otimes\phi)$.
+After undoing $B_n$, the joint output with a Bell reference $A$ is
+$\sum_l \Phi_l\otimes \tau_l$, where $\Phi_l$ is the Bell projector
+obtained by applying $P_l$ to the second half of $|\Phi^+\rangle$.
+Orthogonality of the four Bell vectors gives the stated conditional
+entropy formula since the receiver marginal is
+$I/2\otimes\sum_l\tau_l$. Measuring the probe and correcting by
+the guessed Pauli achieves the guessing probability as fidelity.
+Conversely, for a decoder $\mathcal D$ take
+$F=(\mathrm{id}_A\otimes\mathcal D^*)(\Phi_0)$ and compress it to
+each Bell vector on the reference and first output qubit. The four
+compressions are a measurement on $B'$ since their sum is the
+partial trace over those qubits, equal to $I_{B'}$ by unitality.
+Their guessing score is exactly the fidelity. Thus scores approaching
+one suffice for positive capacity by the qubit continuity argument
+in Theorem~\ref{thm:quaternion}.
+
+For necessity, start with a sequence of isometric qubit codes of
+fidelity tending to one as in that theorem. Two symmetrizations
+put them into the indicated form. First, for an encoding $V$ use
+\[
+        2^{-1/2}\left(V\otimes |{+i}\rangle^{\otimes m}
+                  +\bar V\otimes |{-i}\rangle^{\otimes m}\right),
+       \qquad |{\pm i}\rangle=(|0\rangle\pm i|1\rangle)/\sqrt2 .
+\]
+This is an entrywise real isometry. Measuring the appended sites
+in the $Y$ basis removes the cross terms and majority voting
+identifies the branch with error tending to zero. The conjugate
+decoder on the conjugate branch has the same fidelity. Choose the
+length $l$ after this step odd, and denote the new real encoding
+by $V_0$.
+
+For $a=(x,z)\in G$ write $S_j(a)=(X^x Z^z)^{\otimes j}$.
+Use two more blocks of even length $m'$ with flag vectors
+\[
+ F_a=|x\rangle^{\otimes m'}\otimes
+       \left((|0\rangle+(-1)^z|1\rangle)/\sqrt2\right)^{\otimes m'} .
+\]
+Then $S_{2m'}(b)F_a=F_{a+b}$ exactly, since any signs are raised
+to an even power. Define the real isometry on $n=l+2m'$ sites by
+\[
+             V_1=\tfrac12\sum_{a\in G}
+                     S_l(a)V_0 S_1(a)^*\otimes F_a .
+\]
+The flags are orthogonal. Measuring their two blocks in the
+computational and $X$ bases removes all cross terms. The two majority
+votes have vanishing error. Given the correct label, undo $S_l(a)$
+on the physical output, decode, and apply $S_1(a)$ to the resulting
+qubit. Pauli covariance gives the original fidelity on each correctly
+identified branch.
+
+For any $b$, $S_n(b)V_1 S_1(b)^*=V_1$. Indeed the multiplication
+signs of $S_l$ and $S_1$ agree because $l$ is odd, and the flag
+translates by $b$. Thus $B_n^*V_1$ intertwines both $X$ and $Z$
+on the first qubit. The $Z$ relation places the two columns in the
+corresponding computational sectors, and the $X$ relation forces
+their remaining factors to be identical. The common vector $\phi$
+is real. This proves necessity.
+\end{proof}
+
+\paragraph{Two trace norms suffice.}
+Write $[a,b]=a_x b_z+a_z b_x$ in $\mathbb F_2$ and define
+\[
+ \mathcal T_a(U)=\sum_g p_g(-1)^{[a,L(g)]}Q_{h(g)}UQ_{h(g)} .
+\]
+For $a\ne0$, the optimal probability of error in guessing the one
+bit $[a,L]$ is
+$e_a=(1-\|\mathcal T_a(\phi\phi^*)\|_1)/2$, by the binary
+measurement formula. For any two different nonzero $a,b$ we have
+\[
+ 1-e_b-2\sqrt{e_a}\ \leq\ P_{\rm par}(n,\phi)
+                        \ \leq\ 1-\max(e_a,e_b).
+\]
+For the lower bound perform the two optimal projective binary tests
+in order. If $\Pi_l$ denotes the correct first projection for label
+$l$, replacing $\tau_l$ by $\Pi_l\tau_l\Pi_l$ changes the score of
+the second test by at most
+$2\sqrt{\operatorname{Tr}\tau_l\operatorname{Tr}((I-\Pi_l)\tau_l)}$.
+This follows by factoring $\tau_l$ into square roots in the two
+terms of the difference and applying Hilbert--Schmidt
+Cauchy--Schwarz. Sum over $l$ and use Cauchy--Schwarz once more.
+The two bits uniquely determine the label. Thus positive capacity
+is equivalent to making the two trace norms approach one on the
+same sequence of real probes.
+
+These four maps are simultaneously diagonal. Pauli commutation and
+independence give
+\begin{equation}\label{eq:quat-shift}
+             \mathcal T_a(Q_k)=t^{|k+a\mathbf1|}Q_k
+                                 \qquad (k\in H).
+\end{equation}
+In fact $\sum_i[h(g)_i,k_i]=\sum_i[g_i,k_i]$ since $k\in H$,
+and including the label sign replaces $k$ by $k+a\mathbf1$.
+It follows that the product of all four maps is $t^{3n}$ times
+the identity map. There is also a bound for each distinct pair,
+\[
+          \|\mathcal T_a\mathcal T_b(U)\|_p\leq t^n\|U\|_p
+                    \qquad(1\leq p\leq\infty),
+\]
+with Schatten norms. To see it put $c=a+b$ and $s=(-1)^{[c,a]}$.
+After removing $t^n$, the multiplier of the product is $t$ at
+each position whose letter is outside $\{a,b\}$ and one elsewhere.
+This is the restriction under~\eqref{eq:quat-split} of the tensor
+power of
+$U\mapsto (1+t)U/2+s(1-t)P_c U P_c/2$.
+It is contractive by expanding in unitary conjugations with absolute
+coefficients summing to one. The embedding $U\mapsto I\otimes U$
+changes both norms by the same factor. The remaining question is
+whether the two maps can separately preserve almost all of the
+trace norm on the same real probe.

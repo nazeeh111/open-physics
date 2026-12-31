@@ -1,0 +1,256 @@
+\section{Fixing the error weight}
+\label{sec:shells}
+
+Write $W_{n,k}$ for the uniform mixture of conjugations by the
+$3^k\binom nk$ Pauli words of weight $k$. For a fixed input, with an
+arbitrary purification on a reference $R$, put
+\[
+ I_k=I_c(\rho,W_{n,k}),\qquad I_{\rm iid}=I_c(\rho,D_q^{\otimes n}).
+\]
+Use nats throughout the quantitative bounds in this subsection.
+Khodaiemehr and Feng~\cite[Theorem VIII.1]{KF} prove a uniform
+$O(\sqrt n\log n)$ comparison. We obtain the sharp order by counting
+how much information the label of a changed site can reveal.
+
+\begin{theorem}\label{thm:shell}
+For $n\geq1$, $0\leq q\leq1$ and $m=\lfloor nq\rfloor$,
+\begin{equation}\label{eq:shell}
+ |I_{\rm iid}-I_m|\ \leq\
+ \frac4e\sqrt n+\ln(3n)+\ln(n+1)\ \leq\ 4\sqrt n .
+\end{equation}
+The estimate is uniform over all inputs. For any fixed
+$4/17\leq q\leq1/4$ the order $\sqrt n$ cannot be decreased.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bound]
+Coherent information is $-S(R\mid B)$, where $B$ is the received
+system. Revealing a classical label $T$ to the receiver increases it
+by $I(T:R\mid B)$. If $T$ is coupled to the Pauli error $E$ and the
+prepared state on $RB$ depends only on $E$, then
+\begin{equation}\label{eq:label-cost}
+ 0\leq I(T:R\mid B)\leq I(T:RB)\leq I(T:E).
+\end{equation}
+This is strong subadditivity, the chain rule and data processing.
+In this argument $E$ is a classical word, distinct from a quantum
+environment.
+
+Start with a uniform weight-$k$ word $E$, $k<n$. Choose uniformly
+one of its $n-k$ empty positions and a nonidentity letter at that
+position, independently and uniformly. Record the pair as $T$.
+The new word $E'$ is uniform at weight $k+1$, because it has exactly
+$k+1$ predecessors. Given the new word the label is uniform on those
+$k+1$ choices. The unconditional label is uniform on $3n$ choices.
+With the label retained, the two experiments have identical
+coherent information by a controlled unitary on the receiver.
+Subtracting the two costs in \eqref{eq:label-cost} gives
+\begin{equation}\label{eq:adjacent}
+ -\ln\frac{3n}{k+1}\ \leq\ I_{k+1}-I_k\
+                 \leq\ \ln\frac n{n-k}.
+\end{equation}
+Keeping the direction of the two inequalities improves the constant.
+
+Let $K$ be binomial with mean $\mu=nq$ and variance
+$\sigma^2=nq(1-q)$. Revealing only $K$ costs at most $\ln(n+1)$, so
+\[
+       0\leq\mathbb E I_K-I_{\rm iid}\leq\ln(n+1).
+\]
+The endpoints $q=0,1$ are immediate. For $q$ interior use
+$\ln x\leq(2/e)\sqrt x$ and
+$\sum_{j=l+1}^h j^{-1/2}\leq2(\sqrt h-\sqrt l)$.
+When $K>m$ charge the first step from $m$ to $m+1$ separately,
+at cost at most $\ln(3n)$ in either direction. The remaining
+telescoping sums and those for $K<m$ give
+\begin{align*}
+ I_K-I_m &\leq \ln(3n)+\frac{4\sqrt n}{e}
+   \left(\frac{(K-\mu)_+}{\sqrt{n-\mu}}
+          +\sqrt3\,\frac{(\mu-K)_+}{\sqrt\mu}\right),\\
+ I_m-I_K &\leq \ln(3n)+\frac{4\sqrt n}{e}
+   \left(\sqrt3\,\frac{(K-\mu)_+}{\sqrt\mu}
+          +\frac{(\mu-K)_+}{\sqrt{n-\mu}}\right).
+\end{align*}
+For instance on $K>m$ the upper increment uses
+$\sqrt{n-m-1}-\sqrt{n-K}\leq(K-\mu)/\sqrt{n-\mu}$.
+Both expected positive parts are $\mathbb E|K-\mu|/2\leq\sigma/2$.
+Now $\sqrt q+\sqrt{3(1-q)}\leq2$ by Cauchy--Schwarz.
+This proves the first bound. The second follows from the same
+logarithm bound and $(4+2\sqrt3+2\sqrt2)/e<4$.
+\end{proof}
+
+The argument for \eqref{eq:adjacent} applies verbatim to a uniform
+choice among $b$ labelled unitaries at each changed site with $3$
+replaced by $b$. It does not require the labels to be distinguishable
+from the received quantum state. A rank-one input has coherent
+information zero through every channel, so the approximation cannot
+give a strict uniform sign.
+
+\begin{corollary}\label{cor:shell}
+In nats per use,
+\[
+ Q(D_q)=\lim_{n\to\infty}\frac1n
+             \max_\rho I_c(\rho,W_{n,\lfloor nq\rfloor}).
+\]
+It is positive if and only if for some $n,\rho$ the numerator at
+that input exceeds $4\sqrt n$ nats.
+\end{corollary}
+\begin{proof}
+The regularized coding theorem and superadditivity give the limit
+for the independent channel. The uniform difference divided by $n$
+tends to zero. For the last assertion, a positive independent
+witness can be repeated until its linear gain exceeds $8\sqrt n$.
+Conversely use \eqref{eq:shell} at the specified length.
+\end{proof}
+
+\subsection{A finite lower bound by random stabilizers}
+
+We give a proof with explicit constants and no limit theorem.
+Use bits in this subsection until the conversion in the last display.
+Take $n$ a positive multiple of $17$ and $q\in[4/17,1/4]$. Write
+\[
+ L_k=\log_2\bigl(3^k\binom nk\bigr),\qquad
+ D=\lfloor L_m\rfloor,\qquad c=2n-D .
+\]
+Here $0\leq c\leq n$. In fact $L_m\geq1.03n$ by counting words
+with four errors in each successive block of length $17$, since
+$3^4\binom{17}4=192780>2^{17(1.03)}$ and the shell size increases
+up to $m$.
+
+In the binary symplectic space of Pauli labels choose a uniform
+totally isotropic subspace $C$ of dimension $c$, and let $\rho_C$
+be the normalized projector on a joint eigenspace of the associated
+commuting Paulis. Choose consistent signs by fixing independent
+generators. For any error law on words $G$, the coherent information is
+\begin{equation}\label{eq:cosets}
+ I_c=n-c+H(G+C^\perp)-H(G+C).
+\end{equation}
+The output is uniform within each syndrome subspace, and syndromes
+are precisely the cosets of $C^\perp$. On a purification, two errors
+give the same ray if they differ by an element of $C$, and orthogonal
+vectors otherwise. This follows from the expansion of the code
+projector as the signed stabilizer average and orthogonality of
+Pauli matrices.
+
+For either quotient, let $d$ denote its dimension, $c$ or $D$.
+Distinct words collide with probability
+$(2^{2n-d}-1)/(2^{2n}-1)\leq2^{-d}$. This follows by transitivity
+of the symplectic group on nonzero vectors, since a nonzero vector
+can be extended to a symplectic basis. For a uniform shell the
+expected sum of squared cell masses is at most $2^{-L_k}+2^{-d}$.
+Shannon entropy dominates minus the logarithm of this sum by Jensen.
+A second application of Jensen and the support bound put the mean
+quotient entropy in
+\[
+                  [\min(d,L_k)-1,\ \min(d,L_k)] .
+\]
+Consequently $\mathbb E_C I_k$ differs from $n-c+g(L_k)$ by at
+most one bit, where $g(x)=\min(c,x)-\min(D,x)$.
+
+The value $g(L_m)$ is a global minimum. For $k\leq m$, each
+downward step from $m$ costs at least $\log_2 9$ in log shell size,
+since $3(n-j+1)/j\geq9$ for $1\leq j\leq m$. Hence
+\[
+ g(L_k)-g(L_m)\geq
+ \min(D-c,\,(\log_2 9)(m-k)-1)
+ \geq 0.06(m-k)-2.
+\]
+The last bound with $(m-k)_+$ holds for all $k$. The elementary
+fourth moment
+$\mathbb E(K-\mu)^4=3\sigma^4+\sigma^2(1-6q(1-q))\leq4\sigma^4$
+uses $\sigma^2\geq1$. Interpolating the first and fourth absolute
+moments to the second gives $\mathbb E|K-\mu|\geq\sigma/2$.
+Thus $\mathbb E(m-K)_+\geq \sigma/4-1$.
+Subtract at most two bits for the two mean entropy estimates and
+$\log_2(n+1)$ for hiding the shell index. Some code therefore gives,
+in nats,
+\begin{equation}\label{eq:lower}
+ I_{\rm iid}-I_m\ \geq\
+        \left(\frac{3}{200}\sqrt{nq(1-q)}-\frac{203}{50}\right)\ln 2
+                            -\ln(n+1).
+\end{equation}
+This proves the order assertion of Theorem~\ref{thm:shell}.
+Even if we require both coherent informations to be negative, the
+order of the difference is unchanged. To see this, work in bits
+and put $A=D-n\geq0.03n-1$. The quantity $I_m+A$ is nonnegative
+by the input entropy bound and has mean at most one by the preceding
+estimates. If either coherent information is nonnegative, then
+$I_m+A\geq A-4\sqrt n/\ln2$. By Markov's inequality this event
+has probability $O(1/n)$ and contributes only $O(n^{-1/2})$ to the
+mean difference.
+
+\section{What the weight constraint changes}
+\label{sec:shellcloning}
+
+The fixed-weight substitution preserves a rate but changes exact
+extendibility. The following calculation identifies the difference.
+
+\begin{theorem}\label{thm:ad-shell}
+For $0\leq k\leq n$, the channel $W_{n,k}$ is antidegradable if and
+only if $2k\geq n$. For $k/n<1/4$ its diamond-norm distance to the
+antidegradable set is bounded below by
+\[
+ 1-\exp[-n\,\mathcal I(k/n)],\qquad
+ \mathcal I(x)=\sup_{z\geq0}
+       \bigl[(1-2x)z-\operatorname{arsinh}(\sinh(z)/2)\bigr]>0 .
+\]
+The norm here is the full diamond norm, without a factor $1/2$.
+\end{theorem}
+\begin{proof}
+In the Choi extension space with qubits $A_i,B_i,C_i$ let $P_i$
+project onto the standard Bell state on $A_iB_i$ and $Q_i$ onto
+the same state on $A_iC_i$. Suppress tensor identities. Then
+$P_iQ_iP_i=P_i/4$ and $Q_iP_iQ_i=Q_i/4$, by contracting Bell vectors.
+Thus at each site there are two mutually orthogonal active planes
+and a joint kernel. On each plane $P_i,Q_i$ are rank-one projections
+onto $(1,0)$ and $(1/2,\sqrt3/2)$ in a suitable basis.
+Indeed start with an orthonormal basis for $\operatorname{ran}P_i$
+and take the corresponding normalized $Q_i$ images, whose overlaps
+with the starting basis are $\delta_{ab}/2$. Let $D_i$ project
+onto the sum of the two planes. The two-dimensional matrices give
+\[
+ [P_i,[P_i,Q_i]]=Q_i+\tfrac12 P_i-\tfrac34 D_i .
+\]
+
+Write $P=\sum P_i$, $Q=\sum Q_i$ and $s=n-k$. An extension must
+be supported in the common eigenspace of $P,Q$ with eigenvalue $s$.
+Indeed both marginals have exactly $s$ Bell successes. The expectation
+of $[P,[P,Q]]$ vanishes there. Summing the local identity yields
+$\sum_i\langle D_i\rangle=2s\leq n$.
+Conversely if $2s\leq n$, take a singlet of two active planes on
+each of $s$ disjoint pairs of sites. The sum of either local
+projection on a pair is one on its singlet.
+Use any joint-kernel vector at every remaining site. Twirl by
+independent $\overline U_i\otimes U_i\otimes U_i$, by site
+permutations and by exchange of $B,C$. Each marginal becomes the
+uniform mixture on the shell. Indeed the local Bell line and its
+orthogonal triplet are the two irreducible summands, and permutations
+are transitive on success patterns of a given size. This gives an
+extension with the required input marginal.
+
+More precisely let $\Pi_P,\Pi_Q$ be the spectral projections at $s$.
+The exact distance to the antidegradable set is
+\begin{equation}\label{eq:ad-distance}
+                     1-\|\Pi_P\Pi_Q\| .
+\end{equation}
+In an extension the average success probability of the two shell
+tests is at most $(1+\|\Pi_P\Pi_Q\|)/2$ by the norm of the sum of two
+projections. The trace distance on a maximally entangled input gives
+the lower bound. Twirling a top eigenvector of $\Pi_P+\Pi_Q$ as
+above attains it, since the resulting channel is uniform within
+each shell. Its distance from the chosen shell is the $\ell^1$
+distance of the two Pauli laws by the triangle inequality and the
+orthogonal Bell outputs on a maximally entangled input.
+
+Finally
+\[
+ \|\Pi_P\Pi_Q\|\leq e^{-2sz}\|e^{zP}e^{zQ}\|
+ =\exp\{n[z+\operatorname{arsinh}(\sinh z/2)]-2sz\}.
+\]
+For the equality, on a local active plane the squared singular
+values after division of the product by $e^z$ have product one and
+sum $2+\sinh^2 z$. The kernel has unscaled norm one.
+The derivative of the objective defining $\mathcal I$ at zero
+is $1/2-2x$, positive for $x<1/4$.
+\end{proof}
+
+For example, $1/4\leq q<1/2$ gives zero independent capacity and
+nonextendible central shells. This precludes inferring a nonzero
+rate merely from failure of extendibility of those shells.

@@ -2,6 +2,18 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+## Can two zero-capacity qubit channels transmit together?
+
+**[The qubit superactivation problem](problems/qubit-capacity/)** · Exact threshold for a fixed pair · General case open
+
+[![The depolarizing channel with half damping has positive capacity below 25 percent total Pauli error. The depolarizing channel's solo sign at 24.365 percent is open.](problems/qubit-capacity/paper/threshold-map.png)](problems/qubit-capacity/)
+
+At **24.365% total Pauli error**, the depolarizing link can transmit quantum information when paired with half-amplitude damping. The damping link has zero capacity alone. If the depolarizing link does too, this pair answers the question. [Lean verifies the joint threshold](problems/qubit-capacity/checks/goel/Threshold.lean) and isolates the missing solo inequality.
+
+[Research paper](problems/qubit-capacity/paper/capacity.pdf) · [Reproduce the two tests](problems/qubit-capacity/checks/README.md) · [Formal coverage](problems/qubit-capacity/lean/README.md) · [Literature audit](problems/qubit-capacity/PRIOR.md)
+
+---
+
 **[Yang–Mills spectra from Euclidean measurements](problems/yang-mills-existence-mass-gap/transfer/README.md)** · How much can an entire time slice remember when every pair of links looks nearly independent? A [sharp correlation theorem](problems/yang-mills-existence-mass-gap/transfer/output/pdf/angles.pdf) gives the exact answer for ordered lists and a [gapless example](problems/yang-mills-existence-mass-gap/transfer/checks/angles.py) shows why individual measurements can mislead. The [lattice paper](problems/yang-mills-existence-mass-gap/transfer/output/pdf/band.pdf) computes the first physical band at strong coupling. The four-dimensional continuum mass gap remains open.
 
 **How much correlation can two complementary measurements reveal?** For a qubit and a qutrit, their two classical mutual informations sum to at most the quantum mutual information. The [computer-assisted preprint](problems/cqc-2x3/paper/cover.pdf) proves this for every rank and characterizes equality. [Six-page guide](problems/cqc-2x3/paper/reader.pdf) · [Check an example](problems/cqc-2x3/README.md#check-all-six-ranks) · [Proof and formal status](problems/cqc-2x3/README.md)
@@ -216,6 +228,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
+- [`problems/qubit-capacity/`](problems/qubit-capacity/) covers qubit superactivation, fixed error weights, the exact damping-pair threshold and the remaining solo question.
 - `problems/parallel-qsp/` holds the direct factorization study and the [accuracy and measurement tradeoffs](problems/parallel-qsp/tradeoffs/README.md), with optimizers, certificates and Lean proofs.
 - `problems/multivariable-qsp/` holds the single-entry synthesis theorem, Lean proof and executable certificates.
 - `problems/cqc-2x3/` holds the all-rank complementary correlations proof, earlier papers and executable certificates.

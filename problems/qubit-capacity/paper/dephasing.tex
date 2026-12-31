@@ -1,0 +1,462 @@
+\section{How long can positive coherent information take to appear?}
+\label{sec:dephasing}
+
+The answer can grow in inverse proportion to the probability of a bit
+flip, even for channels with a qubit at each end.  We prove both
+directions for one explicit family.  The upper bound uses two product
+signals.  The lower bound allows every input, including entanglement
+across the whole block.
+
+In this section $q$ denotes a \emph{bit-flip probability}, $p=1-q$,
+and the logarithms and entropies are in natural units.  For
+$0<q<1/2$ and $0\le b<p$ consider
+\[
+ \mathcal D_{q,b}
+ \begin{pmatrix}u&v\\w&z\end{pmatrix}
+ =\begin{pmatrix}pu+qz&bv\\bw&qu+pz\end{pmatrix}.
+\]
+This is a Pauli channel with probabilities
+$(p+b,q,q,p-b)/2$ in the order $I,X,Y,Z$.  Write $\ell(q,b)$ for the
+least number of uses admitting strictly positive coherent information,
+or $\infty$ if there is no such number.
+
+\begin{theorem}\label{thm:dephasing}
+For every $K\ge1$, if $b^2\le Kq$, then
+\begin{equation}\label{eq:dephasing-lower}
+ \ell(q,b)>\frac{p}{q}\exp(-8K-8).
+\end{equation}
+For all sufficiently small $q>0$,
+\begin{equation}\label{eq:dephasing-upper}
+ \ell(q,8\sqrt q)\le 2\lceil 3/q\rceil .
+\end{equation}
+Thus $\ell(q,8\sqrt q)=\Theta(1/q)$ as $q$ decreases to zero.
+\end{theorem}
+
+The constants in the lower bound are conservative.  We first give the
+argument for the upper bound.  The key is to retain the same factor
+$m^{-1/2}$ in the two estimates for $2m$ uses.
+
+\subsection{Two product signals}
+
+\begin{proof}[Proof of \eqref{eq:dephasing-upper}]
+Put $a=1-2q$, $c=4/5$, $s=3/5$, $b=8\sqrt q$.  Take pure inputs
+$u_+,u_-$ with Bloch vectors $(c,0,\pm s)$.  Their absolute overlap is
+$c$.  With equal probabilities send
+$(u_+\otimes u_-)^{\otimes m}$ or $(u_-\otimes u_+)^{\otimes m}$.
+For the binary label $L$ the coherent information of this mixture is
+$H(L\mid E)-H(L\mid B)$, since each individual word has equal receiver
+and environment entropies.
+
+Measuring $B$ in the computational basis and reversing the bits at even
+positions gives two product laws with single-bit probabilities
+$t=(1+as)/2$ and $1-t$.  Put $R=t/(1-t)$ and
+$\beta=2\sqrt{t(1-t)}$.  For small $q$, $2\le R\le4$.  Data processing
+and the binomial formula give
+\begin{align*}
+ H(L\mid B)
+ &\le [t(1-t)]^m\sum_{j=-m}^m \binom{2m}{m+j}
+          R^j\log(1+R^{-2j})\\
+ &\le 8\,\beta^{2m}/\sqrt m .
+\end{align*}
+Indeed $\binom{2m}{m}\le4^m/\sqrt{m+1}$ by induction, and the sum
+without the binomial coefficients is at most
+$\log2+\sum_{j\ge1}2^{-j}(1+\log2+2j\log4)<8$.
+
+Let $\alpha_B,\alpha_E$ be the single-letter affinities
+$\operatorname{Tr}\sqrt{\rho_+}\sqrt{\rho_-}$ on the two outputs.
+Schmidt expansion of the two isometric images and Cauchy--Schwarz
+give $c^2\le\alpha_B\alpha_E$.  In fact the inner product is a sum
+of products of the two local overlaps with weights
+$\sqrt{\lambda_i\lambda_j}$, where the nonzero eigenvalues
+$\lambda_0,\lambda_1$ are the same for both signs.  Squaring the
+absolute values of the respective local overlaps in this sum gives
+the two affinities.
+
+Here is the lower bound on the environment's uncertainty.  For any two
+states with eigenpairs $(l_i,e_i),(r_j,f_j)$ and equal priors, their
+optimal decision error $P_{\rm err}$ obeys
+\[
+  4P_{\rm err}\ \ge\ \sum_{ij}\min(l_i,r_j)
+                            |\langle e_i,f_j\rangle|^2 .
+\]
+Insert the two complementary optimal decision projections in the inner
+product, use $|v+w|^2\le2(|v|^2+|w|^2)$, and bound the minimum in each
+term by the eigenvalue on the side where the projection is an error.
+Summing proves the estimate.  Also $H(L\mid E)\ge-\log(1-P_{\rm err})$.
+Indeed, for the two states $\rho,\sigma$ the matrix
+$D=(\rho+\sigma+|\rho-\sigma|)/4$ dominates each half-state and has
+trace $1-P_{\rm err}$.  Use operator monotonicity of the logarithm in
+the bound of the joint state by $I_L\otimes D$, followed by
+nonnegativity of the relative entropy of the marginal to
+$D/\operatorname{Tr}D$ on its support. If either matrix is
+singular, first add $\varepsilon I$ to both matrices in the logarithm
+inequality and take the limit on the occupied support.
+
+For the single environment signals take eigenvectors $e_i,f_j$ and
+draw $(i,j)$ with probabilities
+$\sqrt{\lambda_i\lambda_j}|\langle e_i,f_j\rangle|^2/\alpha_E$,
+using just the nonzero spectra.  The log eigenvalue ratio is
+$(j-i)\log(\lambda_0/\lambda_1)$.  For the two swapped words the
+normalized geometric-mean weights are products of these laws with the
+two roles exchanged on alternate sites.  The eigenvalues of the words
+are equal whenever two independent sums of $m$ copies of $j-i$
+coincide.  Each sum has variance at most $m$.  An interval of radius
+$2\sqrt m$ about its mean contains probability at least $3/4$ on
+at most $5\sqrt m$ integers.  By Cauchy--Schwarz the collision
+probability is at least $9/(80\sqrt m)$.  Keeping just these terms
+in the decision bound gives
+\[
+  H(L\mid E)\ \ge\ P_{\rm err}\ \ge\
+       \frac{9}{320\sqrt m}\,\alpha_E^{2m}.
+\]
+
+Taking the square roots of the two receiver states gives
+\[
+ \alpha_B=1-\frac{a^2s^2}{1+\sqrt{1-a^2s^2-b^2c^2}},
+ \qquad \beta=\sqrt{1-a^2s^2}.
+\]
+At $q=0$ both equal $c$.  Differentiating,
+\[
+ \left.\frac{d}{dq}\log\frac{c^2}{\alpha_B\beta}\right|_{q=0}
+ =\frac{64s^2}{2(1+c)^2}-\frac{4s^2}{c^2}
+ =\frac{47}{36}>1 .
+\]
+Consequently $\alpha_E/\beta\ge e^q$ for sufficiently small positive
+$q$.  At $m=\lceil3/q\rceil$, the factor $e^6>2560/9$ gives
+$H(L\mid E)>H(L\mid B)$.
+\end{proof}
+
+\subsection{The cost of discarding the off-diagonal blocks}
+
+For the lower bound, purify any input on a reference $R$ as
+\[
+       \sum_{x\in\{0,1\}^n}\sqrt{r_x}\,e_x\otimes |x\rangle ,
+       \qquad P_x=e_xe_x^* ,
+\]
+where $r$ is a probability law and the $e_x$ are unit vectors.  Take
+$R$ to be the span of the positive-weight vectors.  Let $A$ be the
+joint output on $RB$, $B_0=\operatorname{Tr}_R A$ the receiver state,
+and $\Delta$ dephasing in the receiver's computational basis.  With
+$d(x,y)$ the Hamming distance,
+\begin{equation}\label{eq:dephasing-blocks}
+ A_{xx}=A_x=d_x\sigma_x
+  =\sum_z p^{n-d(x,z)}q^{d(x,z)}r_zP_z,\qquad
+ d_x=\operatorname{Tr} A_x,\quad J=\sum_x d_x S(\sigma_x).
+\end{equation}
+Each $A_x$ is positive definite.  Dephasing gives coherent information
+$-J$.  We bound the possible increase on restoring the coherences by a
+fraction of $J$.
+
+For $u,v>0$ introduce
+\[
+ L(u,v)=\int_0^1\frac{dt}{(1-t)u+tv}
+       =\frac{\log u-\log v}{u-v},\qquad W(u,v)=uv L(u,v),
+\]
+using the continuous value for equal arguments and extending $W$ by
+zero if either argument is zero.  It is increasing in each argument,
+homogeneous of degree one, and $W(u,v)\le\sqrt{uv}$, the last fact
+following from $\sinh t\ge t$ for $t\ge0$.
+
+For $x\ne y$ take eigenpairs $(a_i,u_i)$ of $A_x$ and $(c_j,v_j)$ of
+$A_y$.  With $H=A_{xy}$ define
+\[
+ D_{xy}=\sum_{ij}L(a_i,c_j)|\langle u_i,Hv_j\rangle|^2
+             -L(d_x,d_y)|\operatorname{Tr}H|^2 .
+\]
+This is the difference of the two entropy curvature terms for the
+block $xy$.  The subtraction will be essential when reference vectors
+almost coincide.
+
+\begin{lemma}\label{lem:dephasing-resolvent}
+Put $\lambda=b/p$.  The coherent information satisfies
+\[
+ S(B_0)-S(A)+J\ \le\
+ \frac12\left(\frac{1+\lambda^2}{1-\lambda^2}\right)^n
+              \sum_{x\ne y} 2^{d(x,y)}D_{xy}.
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume $b>0$.  Write $B=I_R\otimes B_0$.  The left side is
+$D(A\Vert B)-D(\Delta A\Vert\Delta B)$ for
+$D(U\Vert V)=\operatorname{Tr}U(\log U-\log V)$.
+Use Hilbert--Schmidt inner products and the positive operator
+$M=M_t$ acting on matrices by $MZ=BZ+tZA$, $t>0$.
+Let $M_0$ denote the same operator with both arguments dephased,
+at the same $t$.  The integral identity
+\[
+ D(A\Vert B)=\int_0^\infty
+    \left(\langle A,M^{-1}A\rangle-\frac{\operatorname{Tr}A}{1+t}\right)dt
+\]
+follows by expanding between the eigenbases of $B$ and $A$.
+All inverses exist, since
+$A\succeq(1-\lambda)^n\Delta A$ and likewise for $B$.
+For one site the difference of the channel and $1-\lambda$ times
+the dephased channel is $\lambda\mathcal D_{q,p}$, a completely
+positive map, and the tensor expansion gives this order.
+
+Set $Z_0=M_0^{-1}\Delta A$ and $\psi=A-MZ_0$.
+The matrix $Z_0$ is block diagonal.  Completing the square shows the
+difference of the two integrands is $\langle\psi,M^{-1}\psi\rangle$,
+since the off-diagonal blocks have zero pairing with $Z_0$.
+
+Group matrix entries into sectors indexed by sets $S$ of sites, placing
+the block $xy$ in the sector where the two strings differ exactly on
+$S$.  Then $M_0$ is the block diagonal of $M$ in these sectors.
+Let $M'$ be the operator made from the same input with $b$ replaced
+by $p$.  It is positive semidefinite, with the same block diagonal.
+The block from sector $T$ to sector $S$ is
+\[
+        M_{ST}=\lambda^{|S\mathbin{\triangle}T|} M'_{ST}.
+\]
+Indeed, left multiplication changes only the row string and right
+multiplication only the column string.  Each changed bit contributes a
+factor $\lambda$ compared with the channel at $b=p$.
+
+Factor the positive matrix $M_0^{-1/2}M'M_0^{-1/2}$ into blocks
+$V_S^*V_T$.  Its diagonal blocks are identities, so the $V_S$ are
+isometries into a common space.  Consequently $M_0^{-1/2}MM_0^{-1/2}$
+is the compression of $K_\lambda\otimes I$ by the isometry sending
+a vector $z$ in sector $S$ to $|S\rangle\otimes V_S z$, where
+\[
+ K_\lambda=\begin{pmatrix}1&\lambda\\\lambda&1\end{pmatrix}^{\otimes n}.
+\]
+The inverse of a compression is bounded above by the compression of
+the inverse, by the Schur complement.  With
+$z_S=\|(M_0^{-1/2}\psi)_S\|_2$, where $\|\cdot\|_2$ is the
+Hilbert--Schmidt norm, this gives
+\begin{align*}
+ \langle\psi,M^{-1}\psi\rangle
+ &\le (1-\lambda^2)^{-n}
+             \sum_{S,T}\lambda^{|S\mathbin{\triangle}T|}z_S z_T\\
+ &\le (1-\lambda^2)^{-n}
+             \sum_S (1+\lambda^2)^{n-|S|}2^{|S|}z_S^2 .
+\end{align*}
+The second inequality uses $2z_S z_T\le
+\lambda^{|T|-|S|}z_S^2+\lambda^{|S|-|T|}z_T^2$.
+
+Finally $\int_0^\infty z_S^2\,dt$ is half the sum of $D_{xy}$ for
+the ordered blocks in sector $S$.  To see this, start at the dephased
+matrices and turn on only the blocks in $S$ with multiplier $h$.
+For $S\ne\varnothing$ the residual in the completed square is exactly
+$h\psi_S$.  Divide the entropy increase by $h^2$ and let $h$ tend to
+zero.  The inverse in the integral converges to $M_0^{-1}$ and is
+bounded between $(1\pm C|h|)^{-1}M_0^{-1}$ for small $h$, uniformly
+in $t$, by finite-dimensional positivity of the dephased matrices.
+The second derivative of $\operatorname{Tr}U\log U$ in a Hermitian
+direction $F$ is $\sum_{ij} L(u_i,u_j)|F_{ij}|^2$ in an eigenbasis
+with eigenvalues $u_i$, by differentiating the integral for $\log U$.
+Applying it to both entropies proves the identity.  The empty sector
+has zero residual.  Summing proves the claim.
+\end{proof}
+
+\subsection{A bound that vanishes for identical reference vectors}
+
+Write $xT$ for the string obtained by flipping the bits of $x$ in
+$T$, and set $\delta_{az}=1-|\langle e_a,e_z\rangle|^2$.
+For a pair $x,y$ differing on $S$, $k=|S|$, the off-diagonal block is
+\[
+ H=A_{xy}= b^k\sum_{T\subseteq S^c} w_T\sqrt{r_{xT}r_{yT}}\,
+                      e_{xT}e_{yT}^* ,
+ \qquad w_T=p^{n-k-|T|}q^{|T|}.
+\]
+Only the common positions can undergo bit flips in this formula.
+
+\begin{lemma}\label{lem:dephasing-pair}
+For $x\ne y$,
+\begin{align*}
+ D_{xy}\ \le\ &
+ 10\lambda^{2k}\bigl(d_xS(\sigma_x)+d_yS(\sigma_y)\bigr)\\
+ &+4(b^2/p)^k\sum_{T\subseteq S^c}w_T
+             W(r_{xT},r_{yT})\delta_{xT,yT}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Swap the two labels if necessary so $d=d_x\le e=d_y$.
+Write $A_x=dU$, $A_y=eV$, with eigenvalues $l_i,m_j$ of the states
+$U,V$ in decreasing order, and leading unit eigenvectors $u,v$.
+Put $P=uu^*$, $Q=vv^*$ and $\tau=1-l_1$, $\nu=1-m_1$.
+We have $\tau\le S(U)$ and $\nu\le S(V)$.
+The block $H$ has the form $\sqrt{dU}\,C\sqrt{eV}$ with
+$\|C\|\le\eta=\lambda^k$.  Indeed at $b=p$ the two-by-two block of
+the joint state is positive, and only its off-diagonal block is scaled
+by $\eta$ on changing $p$ back to $b$.
+
+In the first sum in $D_{xy}$ the terms are
+$W(dl_i,em_j)|C_{ij}|^2$.  Those with $j>1$ sum to at most
+$2\eta^2 eS(V)$, since
+$W(dl_i,em_j)\le em_j(1+\log(1/m_j))$ and each column of $C$ has
+squared norm at most $\eta^2$.  For $j=1$ we use
+\[
+ W(dl_i,em_1)
+ \le l_i m_1 W(d,e)
+       +l_i\nu W(d,e)+d l_i\log(1/l_i).
+\]
+Indeed $W(dl_i,em_1)\le W(dl_i,e)$, and
+$L(dl_i,e)-L(d,e)\le e^{-1}\log(1/l_i)$.
+The latter inequality follows by differentiating
+$\log(1/z)/(1-z)$ with respect to $-\log z$ on $0<z\le1$,
+where the derivative is at most one.
+Thus the terms left after these estimates, including the trace
+subtraction, give
+\[
+ D_{xy}\le \eta^2(dS(U)+3eS(V))+
+       L(d,e)\bigl(\|Hv\|^2-|\operatorname{Tr}H|^2\bigr).
+\]
+
+Let $w=(I-Q)Hv$, $a=|v^*Hv|$ and
+$\gamma=1-|\langle u,v\rangle|^2$.  Cauchy--Schwarz gives
+\[
+ |\operatorname{Tr}((I-Q)H)|
+ \le \eta\sqrt{de}\sqrt{\nu(\tau+\gamma)},\qquad
+ a\sqrt\gamma\le \eta\sqrt{de\tau}+\|w\|.
+\]
+For the first estimate use $\operatorname{Tr}((I-Q)U)\le\tau+\gamma$.
+For the second project $Hv$ onto $I-P$.
+Since $a\le\eta\sqrt{de}$, expanding the trace term gives
+\[
+ \|Hv\|^2-|\operatorname{Tr}H|^2
+ \le 2\|w\|^2+\eta^2 de\bigl(4\sqrt{\tau\nu}+\nu\bigr).
+\]
+After multiplication by $L(d,e)$ the last term is bounded by
+$\eta^2(2dS(U)+3eS(V))$ using $W(d,e)\le\sqrt{de}\le e$.
+
+For $i=xT$, $j=yT$ the triangle inequality for the
+Hilbert--Schmidt distance of rank-one projectors gives
+$\|(I-Q)e_i\|\le\sqrt{\delta_{ij}}+\|(I-Q)e_j\|$.
+Apply this to the formula for $H$.  The part of the bound on $\|w\|$
+from the second summand is at most $\eta\sqrt{de\nu}$ by
+Cauchy--Schwarz, since
+\[
+ A_x\succeq p^k\sum_T w_T r_i P_i,\qquad
+ A_y\succeq p^k\sum_T w_T r_j P_j.
+\]
+For the first summand use the integral for $L$ and Cauchy--Schwarz
+with weights $w_T((1-t)r_i+tr_j)$ to get
+\[
+ L(d,e)\left(b^k\sum_T w_T\sqrt{r_i r_j\delta_{ij}}\right)^2
+ \le (b^2/p)^k\sum_T w_T W(r_i,r_j)\delta_{ij}.
+\]
+Here indices $i,j$ inside the sums depend on $T$.  Zero terms are
+omitted.  Combining the two estimates with $(a_1+a_2)^2\le
+2(a_1^2+a_2^2)$ proves the stated constants.
+\end{proof}
+
+\subsection{Paying for pairs with classical uncertainty}
+
+Put
+\[
+ I_k=\sum_{d(x,y)=k}W(r_x,r_y)\delta_{xy},\qquad h=nq/p ,
+\]
+where the sum counts ordered pairs.  For $h<1$ we claim
+\begin{align}
+ I_1&\le \frac{n}{p^n W(1,h)}J,\label{eq:dephasing-single}\\
+ I_k&\le 2p^{g-n}n^f q^{-g}J,\quad
+ f=\lfloor k/2\rfloor,\quad g=\lceil k/2\rceil,\qquad k\ge2 .
+ \label{eq:dephasing-multiple}
+\end{align}
+Define $\mathcal H(M)=(\operatorname{Tr}M)S(M/\operatorname{Tr}M)$,
+extended by zero at zero.  Entropy concavity makes it superadditive
+and hence increasing in the positive semidefinite order.  For two
+rank-one projectors one has
+\[
+       \mathcal H(uP_x+vP_y)\ge W(u,v)\delta_{xy}.
+\]
+Indeed the two eigenvalues have sum $u+v$ and product $uv\delta_{xy}$.
+For $u,v>0$ and $0<\delta_{xy}<1$ the derivative of $\mathcal H$
+in $\delta_{xy}$ is $uv$ times $L$ of
+the two eigenvalues.  At fixed sum $L$ increases with their absolute
+difference, by pairing $t$ with $1-t$ in its integral.  The derivative
+is therefore at least $W(u,v)$. Integrate from zero and use
+continuity for the endpoints and zero weights.
+
+For \eqref{eq:dephasing-multiple}, assign a pair differing on $S$ to
+the string $z$ obtained from $x$ by flipping the first $f$ positions
+of $S$ in the natural order.  At that output $x$ is $f$ flips away
+and $y$ is $g$ flips away.  For fixed $z$ and $x$ there are at most
+$n^g$ possibilities for $y$, and for fixed $z$ and $y$ there are at
+most $n^f$ for $x$.  In the mixture \eqref{eq:dephasing-blocks}
+allocate to this pair
+\[
+        \frac{p^{n-f}q^f}{2n^g}r_x P_x+
+        \frac{p^{n-g}q^g}{2n^f}r_y P_y .
+\]
+The halves allow each string to serve in both roles.  The first
+coefficient is at least the second since $h<1$.  Sum the two-projector
+estimate over all pairs, using superadditivity at each $z$.
+
+For \eqref{eq:dephasing-single}, at output $x$ split the clean term
+$p^n r_xP_x$ equally between its $n$ neighbors and pair each piece
+with the corresponding one-flip term.  Adding both orientations uses
+\[
+ W(r,hs)+W(s,hr)\ \ge\ 2W(1,h)W(r,s).
+\]
+To verify this, substitute $u=ht/(1-t+ht)$ in the integral for each
+term on the left.  The sum is $hrs$ times the integral on $[0,1]$ of
+\[
+ \left(\frac1{(1-u)r+us}+\frac1{(1-u)s+ur}\right)
+                       \frac1{h+(1-h)u}.
+\]
+Replace the last factor by its average at $u$ and $1-u$.
+Both factors now increase with $|u-1/2|$, so the integral of their
+product is at least the product of their integrals, as seen by
+integrating the product of their differences at two independent
+uniform points.  This proves the claimed inequality and the estimate
+for $I_1$.
+
+\begin{proof}[Proof of \eqref{eq:dephasing-lower}]
+In summing Lemma~\ref{lem:dephasing-pair}, for each fixed difference
+set and common error mask the map $(x,y)\mapsto(xT,yT)$ permutes
+the pairs with that difference set.  The mask weights sum to one.
+Lemma~\ref{lem:dephasing-resolvent} now gives
+\begin{align*}
+ S(B_0)-S(A)+J
+ &\le \left(\frac{1+\lambda^2}{1-\lambda^2}\right)^n
+  \left[10\bigl((1+2\lambda^2)^n-1\bigr)J
+           +2\sum_{k=1}^n (2b^2/p)^k I_k\right].
+\end{align*}
+For $4K^2 h<1$ insert \eqref{eq:dephasing-single}
+and \eqref{eq:dephasing-multiple}.  The $k=1$ term uses
+$W(1,h)=h\log(1/h)/(1-h)$.  For $k\ge2$ the coefficient of $J$
+inside the brackets is at most
+$4p^{-n}(2K)^k h^{\lfloor k/2\rfloor}$.
+Summing even and odd indices gives
+\begin{align}
+ S(B_0)-S(A)+J
+ &\le J\left(\frac{1+\lambda^2}{1-\lambda^2}\right)^n
+ \left[10\bigl((1+2\lambda^2)^n-1\bigr)\right.\notag\\
+ &\hspace{22mm}\left.{}+p^{-n}
+ \left(\frac{4K(1-h)}{\log(1/h)}
+      +\frac{16K^2(1+2K)h}{1-4K^2h}\right)\right].
+ \label{eq:dephasing-explicit}
+\end{align}
+If $h\le\exp(-8K-8)$, then $K^j h\le e^{-16}<10^{-6}$ for
+$0\le j\le3$, $n\lambda^2\le2Kh$ and $p^{-n}\le e^h$.
+The two exponential multipliers are each below $1.001$, the
+logarithmic fraction is below $1/2$, and the other two summands
+inside the brackets, before multiplication by $p^{-n}$ where
+applicable, are each below $0.001$.  The right side is at most
+$J$.  This gives nonpositive coherent information for every input,
+with maximum zero because pure inputs give zero.
+\end{proof}
+
+\paragraph{Checks and scope.}
+As numerical checks, direct diagonalization on 42 real purifications
+of one to four qubits tested the curvature estimate, all 3,708 ordered
+off-diagonal block estimates, and both pair sums.  The reference
+dimensions were two and three, bounded by the input dimension.
+We used $q=10^{-4},0.02,0.15$ and $b=\min(0.85p,4\sqrt q)$.
+For the two product signals with $b=8\sqrt q$, the lower bound
+$2\lceil3/q\rceil\log(c^2/(\alpha_B\beta))-\log(2560/9)$
+on the log ratio of the two entropy estimates exceeded $2.23$
+at $q=10^{-4},10^{-3},10^{-2}$.
+These are floating-point checks.  The uniform bounds rely on the
+inequalities above.
+
+The bounds compare the first block with positive coherent information
+to the inverse bit-flip probability.  They do not determine its
+leading constant or the capacity as a rate.  In particular the family
+in \eqref{eq:dephasing-upper} has positive capacity.  A long interval
+of vanishing block maxima in this family cannot certify a zero-capacity
+partner.
