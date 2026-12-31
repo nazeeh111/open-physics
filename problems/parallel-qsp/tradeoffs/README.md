@@ -24,9 +24,18 @@ The [lower example](PROOF.md) uses just two root locations. The [upper bound](sa
 
 In this [worked example](START.md#a-calculation-you-can-check-by-hand), the four slots have the same scalar target in both rows. Raising the cap lets two slots take four extra roots without moving their peaks. The multiplier is the reciprocal of the maximum joint success probability. A measurement budget also depends on which outcomes are retained.
 
-## Two ways to try it
+**For many factors with real roots**, let $W_{\mathbb R}$ denote the same worst case restricted to real amplitude roots, so all zeros of the response have to be real. As both $k$ and $q$ tend to infinity at any relative rate,
+
+$$
+ \frac14-o(1)\le \frac{\log W_{\mathbb R}(k,q)}{k\log q}\le\frac13+o(1).
+$$
+
+The [many-factor proof](manyreal/README.md) also covers degrees between multiples of $k$ with the two adjacent group sizes. For unrestricted $W$, the [lower construction](game/README.md) improves the factor accompanying $q^{h_k}$ to $(66.43)^{k/4}\exp(-O(1+k\log(q)/q))$ for $q\ge6$. The upper bracket of 68 in that paper concerns one family.
+
+## Three ways to try it
 
 - **Start with roots.** [Run one command](factor/README.md) on the five-location example. The certified minimum under the count restriction is about **4.31414**. A cyclic assignment at the same degree costs about **10,312.97**. [Check both values by a second calculation](factor/WINDOW.md).
+- **Try 1,024 locations.** [Improve a cyclic sweep](factor/POLISH.md) and [verify the assignment](factor/polish/mixed1024.proof.json) whose cost is exactly one. The heuristic found 58 of 60 small optima. When a proposed change passes the independent check, its improvement holds over the full interval.
 - **Start with a measurement.** For a different window, four slots of degree sixteen, two endpoint placements and three possible observations give very different trial counts. [Read the comparison](START.md#what-do-we-gain-by-keeping-the-sign) or [verify the bounds](readout/README.md).
 
 ## Which paper should I read?
@@ -35,6 +44,12 @@ Start with the [seven-page illustrated guide](guide/guide.pdf). It follows the s
 
 | Question | Result | Check it |
 | --- | --- | --- |
+| What happens to the exponent with many slots? | [Many real factors](manyreal/manyreal.pdf) give upper coefficient $1/3$ at growing width and degree. The lower coefficient is $1/4$. | [Finite assignments](manyreal/README.md) · [Source](manyreal/arxiv/manyreal.tar.gz) |
+| How large can the lower bound be? | [A weighted potential game](game/game.pdf) increases the unrestricted lower base from 64 to 66.43. | [Interval checks](game/README.md) · [Source](game/arxiv/game.tar.gz) |
+| How much does distance help? | [One exceptional root](distance/distance.pdf) gives two scales. A different exact sorting rule works for several roots near an endpoint. | [Sorting and Lean](distance/README.md) · [Source](distance/arxiv/distance.tar.gz) |
+| How does the leading term depend on support? | [Endpoint profiles](profiles/profiles.pdf) bound the coefficient for fixed support. [Length and location cutoffs](cutoff/cutoff.pdf) bound both parameters at every positive threshold. | [Calculator](profiles/README.md) · [Checks](cutoff/README.md) · [Profiles source](profiles/arxiv/profiles.tar.gz) · [Cutoff source](cutoff/arxiv/cutoff.tar.gz) |
+| How does a better split affect a real estimate? | [A Gaussian purity window](factor/purity/purity.pdf) has two extremal spectra of rank four. A fixed correction gives 12,043 sufficient ideal trials on a unit split. | [Experiment and proof](factor/purity/README.md) · [Source](factor/purity/arxiv/purity.tar.gz) |
+| Which sign changes have a formal proof? | [Integer transfers](realformal/supplement.pdf) control both near ranges. A signed comparison implies a bound at separate maxima. | [Lean](realformal/README.md) · [Source](realformal/arxiv/supplement.tar.gz) |
 | How hard are real roots? | [Real zeros](realroots/realroots.pdf) give sharp power $1/2$ for a balanced split into two. One split works on many compact sets at once. | [Proof guide](realroots/README.md) · [Source](realroots/arxiv/realroots.tar.gz) |
 | Can we determine the leading constant? | [Four moving locations](leading/leading.pdf) increase the limiting coefficient from $2.67997$ to $3.68343$. | [Tables and exact checks](leading/README.md) · [Source](leading/arxiv/leading.tar.gz) |
 | What if the roots are above the interval? | [Separated centers](cones/cones.pdf) allow arbitrary populations and multiple heights in a cluster. The two-factor power is $1/2$. | [Cluster checks](cones/README.md) · [Source](cones/arxiv/cones.tar.gz) |

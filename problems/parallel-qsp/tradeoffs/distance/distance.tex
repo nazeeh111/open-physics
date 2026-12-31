@@ -1,0 +1,137 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.88in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\definecolor{pInk}{RGB}{20,42,63}
+\definecolor{pTeal}{RGB}{0,88,95}
+\definecolor{pRust}{RGB}{150,54,18}
+\definecolor{pRule}{RGB}{125,136,140}
+\definecolor{pGrid}{RGB}{209,218,221}
+\tikzset{
+  pFigure/.style={x=1cm,y=1cm,font=\footnotesize,
+    every node/.style={inner sep=1.4pt,text=pInk}},
+  pHeader/.style={font=\small\bfseries},
+  pGuide/.style={draw=pGrid,line width=.38pt},
+  pAxis/.style={draw=pRule,line width=.48pt},
+  pCurve/.style={draw=pTeal,line width=1.08pt,line join=round,line cap=round},
+  pDash/.style={draw=pRust,line width=1.0pt,dash pattern=on 3pt off 1.6pt,
+    line join=round,line cap=round}
+}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Balanced factors with one exceptional root and a distant background},
+ pdfkeywords={Uniform norms, root allocation, polynomial factorization, parallel quantum signal processing}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\lp}{\log^+}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Os}{O_{*}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Req}{\mathcal R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\len}{\operatorname{len}}
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}\z@
+  {.52\baselineskip plus .1\baselineskip}{-.6em}{\normalfont\small\bfseries}}
+\makeatother
+\raggedbottom
+\allowdisplaybreaks[2]
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.82}
+\renewcommand{\textfraction}{.14}
+\title[Balanced factors with a distant background]{Balanced factors with one exceptional root\\
+and a distant background}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Polynomial factors, uniform norms, logarithmic potentials,
+root allocation, parallel quantum signal processing}
+\begin{document}
+\begin{abstract}
+Let one zero of a degree-$n$ polynomial have distance at least
+$d\in[0,1]$ from both endpoints of $[-1,1]$. Let every other
+zero have distance at least $H\ge1$ from the interval. Among
+splits into two factors of degrees differing by at most one,
+minimize the product of the uniform norms divided by the norm
+of the polynomial. The worst minimum is comparable, with
+absolute constants, to the larger of
+$\min(1+n/H^2,1/d)^{1/2}$ and $(1+n/H^4)^{1/4}$.
+We give bounds uniform in the number of factors and in a
+common degree cap, with matching order for the logarithm
+after adding one. A correction to the fractional root counts
+controls a second maximum near an endpoint. In one family
+proportional counts give unbounded cost, yet an interval of
+integer transfers gives cost exactly one. For a separate class
+with several zeros near an endpoint we determine the exact
+minimum by sorting ratios of endpoint distances.
+\end{abstract}
+\maketitle
+\input{statement}
+\input{rounding}
+\input{upper}
+\input{lower}
+\input{calibration}
+\input{secondary}
+\input{sorting}
+\begingroup
+\relpenalty=10000
+\input{sortchecks}
+\endgroup
+\newpage
+\input{method}
+
+The two root lists are preserved up to permutation, one list
+for the markers and one for the ordinary roots. This condition
+keeps track of multiplicities even when distinct ordinary roots
+have the same gain.
+
+Here is a direct way to see the polynomial comparisons.
+Put $V=(1+a)^2+b^2$. The squared ratio in question is
+$L(y)=1-y(2+2a-y)/V$. On the first piece it suffices to note
+\[
+        3(2+2a-y)-2V\ge 2(1-b^2+a-a^2)\ge0 .
+\]
+On the second piece $L$ is convex, with $L(2/3)\le5/9$ and
+$L(1)\le1/2$. Its secant is thus bounded above by
+$2/3-y/6\le 5/6-y/3$. This last line lies below the tangent
+at one since $\exp(-2/3)>1/2$.
+
+\paragraph{A check of the allocation step.}
+The counting argument applies to abstract weights at least one.
+Consider capacities $3,2,1$, one marker and the five weights
+$2,3,5,7,11$. Place the marker in the first slot with $7$
+and $11$. This protects the two largest weights. No arrangement
+can protect a third. The minimum product outside
+the marked slot is $2\cdot3\cdot5=30$. These are test weights
+for the allocation lemma alone, outside the geometric range
+\eqref{eq:ordinary}.
+
+The \texttt{lean} directory includes eight modules, their
+dependency versions and a verification record. The audit rebuilds
+the modules, lists the axiom dependencies of 107 declarations
+including 81 theorems, and checks that replacing $30$ by $31$
+is rejected. The formal result is confined to the sorting
+model. The distance estimates and the secondary maximum analysis
+in Sections~1--6 are mathematical proofs.
+\section*{Acknowledgment}
+Independent review identified the need for the restriction
+$\eta\le1/2$ in the endpoint comparison \eqref{eq:convex}.
+\input{references}
+\end{document}

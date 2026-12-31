@@ -1,0 +1,435 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,textwidth=6.18in,textheight=8.93in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{RGB}{24,47,69}
+\definecolor{teal}{RGB}{0,92,90}
+\definecolor{rust}{RGB}{159,61,12}
+\definecolor{grid}{RGB}{200,212,219}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\title[Sharp bias for a Gaussian purity window]{Sharp bias for a Gaussian purity window\\
+in parallel quantum signal processing}
+\author{Nazeeh Abdul-Hadi}
+\date{}
+\begin{document}
+\begin{abstract}
+We calculate the worst signed bias of a fixed polynomial approximation
+to a Gaussian function in a two-copy purity measurement. Both extrema
+over all density operators occur at rank four, with different
+multiplicity patterns. An exact interval calculation and a reduction
+to finite support give a minimax additive correction.
+With the same two amplitude polynomials, this reduces a sufficient
+range-based trial count from 17,363 to 12,043.
+\end{abstract}
+\maketitle
+
+\section{Two extremal spectra}
+
+Let $c=1/4$, $\tau=8.6371$ and $G(t)=\exp(-\tau(t-c)^2)$.
+We approximate $\tr(\rho^2 G(\rho))$ by $\tr(\rho^2 R(\rho))$
+for a density operator $\rho$. The response $R$ is the degree-512
+polynomial specified in Section~2. For its eigenvalue calculations put
+\[
+ d(t)=G(t)-R(t),\qquad g(t)=t\,d(t),\qquad f(t)=t^2d(t).
+\]
+Writing $t_i$ for the eigenvalues of $\rho$, the signed bias before
+any correction is $B(\rho)=\sum_i f(t_i)$.
+
+\begin{theorem}\label{main}
+Up to ordering and zero eigenvalues the maximizing spectrum is
+$(x,y,y,y)$ with $y=(1-x)/3$, where
+\[
+ .8077437637185500\le x\le .8077437637185502,\qquad f'(x)=f'(y).
+\]
+The minimizing spectrum consists of two copies each of $c-u,c+u$, where
+\[
+ .0122216910016731\le u\le .0122216910016733,\qquad f'(c-u)=f'(c+u).
+\]
+Both spectra are unique in this sense. The extremal values satisfy
+\[
+ \begin{aligned}
+ .00049639327394555&\le B_{\max}\le .00049639327394556,\\
+ 6.405048393296\cdot10^{-10}&\le -B_{\min}\le 6.405048393297\cdot10^{-10}.
+ \end{aligned}
+\]
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \node[anchor=east,text=ink] at (2.05,1.29) {Maximum};
+ \node[anchor=east,text=ink] at (2.05,.61) {Minimum};
+ \begin{scope}[shift={(2.16,0)},x=11cm]
+ \fill[teal] (0,1.07) rectangle (.807743764,1.51);
+ \fill[teal!21] (.807743764,1.07) rectangle (1,1.51);
+ \foreach \x in {.807743764,.871829176,.935914588}{
+   \draw[white,line width=.8pt] (\x,1.07)--(\x,1.51);
+ }
+ \node[white] at (.403871882,1.29) {$x$};
+ \foreach \x in {.83978647,.903871882,.967957294}{
+   \node[text=ink] at (\x,1.29) {$y$};
+ }
+ \fill[rust] (0,.39) rectangle (.475556618,.83);
+ \fill[rust!21] (.475556618,.39) rectangle (1,.83);
+ \foreach \x in {.237778309,.475556618,.737778309}{
+   \draw[white,line width=.8pt] (\x,.39)--(\x,.83);
+ }
+ \foreach \x in {.118889154,.356667463}{\node[white] at (\x,.61) {$c-u$};}
+ \foreach \x in {.606667463,.868889154}{\node[text=ink] at (\x,.61) {$c+u$};}
+ \draw[ink!70] (0,.15)--(1,.15);
+ \foreach \x/\lab in {0/0,.25/0.25,.5/0.5,.75/0.75,1/1}{
+  \draw[ink!70] (\x,.10)--(\x,.20);
+  \node[below,text=ink,font=\footnotesize] at (\x,.11) {\lab};
+ }
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent
+Each bar has total mass one. The widths give the four positive
+eigenvalues. The positive and negative errors differ by almost six
+orders of magnitude. A fixed correction can therefore recover nearly
+half the bias allowance.
+
+\newpage
+\section{The fixed response and its two factors}
+
+There are 128 pairs of roots. For $0\le j<128$ let
+\[
+ r_j=4+j/128,\qquad
+ h_j=\begin{cases}
+  0&j\text{ even},\\
+  3r_j/5&j\text{ odd}.
+ \end{cases}
+\]
+The monic amplitude $P$ has the two roots $c\pm r_j+\ii h_j$
+from each pair. With the norm on $[-1,1]$, take
+$R=|P|^2/\norm P^2$. This is a particular approximation for which
+both the spectrum and the root assignment can be studied exactly.
+We make no claim of a minimal approximation degree.
+
+Put $Y=(t-c)^2$ and $D=25/16$. For each pair the squared modulus
+divided by its value at $c$ is
+\[
+ 1-\gamma_jY+\sigma_jY^2,\qquad
+ \gamma_j=\frac{2(r_j^2-h_j^2)}{(r_j^2+h_j^2)^2},\qquad
+ \sigma_j=\frac1{(r_j^2+h_j^2)^2}.
+\]
+Since $0\le \sigma_j D\le\gamma_j$ and $\gamma_j D<1$,
+the value lies in $(0,1]$ throughout $0\le Y\le D$ and is one at
+zero. Thus $R$ is the product of the displayed expressions.
+
+Split $P=P_1P_2$ into degree-128 factors. Keeping the pairs whole,
+for instance with the even indices in one group, gives the minimum
+\[
+          K=\frac{\norm{P_1}\norm{P_2}}{\norm P}=1
+\]
+by the common maximum at $c$ and submultiplicativity. For comparison,
+sorting all roots by real part and alternating gives
+\[
+ 1390.8568365405395104\le K_{\rm cyclic}^2\le1390.8568365405395105.
+\]
+The last interval is checked using concavity as described in Section~5.
+
+\subsection*{Two scalar estimates}
+Write $\Gamma=\sum_j\gamma_j$. The original elementary estimate uses
+\[
+ B_0=\sum_j\max\left(\sigma_j,
+         \frac{\gamma_j^2}{2(1-\gamma_jD)}\right),\qquad
+ \lambda=\Gamma-B_0 D>0 .
+\]
+For $z=\gamma_jY-\sigma_jY^2$ use
+$0\le-\log(1-z)-z\le z^2/(2(1-z))$ to get
+$|\log R+\Gamma Y|\le B_0Y^2$.
+Both logarithms $\log R$ and $-\Gamma Y$ are at most $-\lambda Y$.
+The mean value theorem and $4/\ee^2<9/16$ give
+\[
+ \norm d\le\frac{9B_0}{16\lambda^2}+D|\Gamma-\tau|
+                      \le0.004386 .
+\]
+Retaining one more term yields the smaller allowance 0.000851.
+Indeed put $C=\sum_j(\gamma_j^2/2-\sigma_j)$, $L=\sum_j\gamma_j\sigma_j$ and
+\[
+ V=\sum_j\left(\frac{\gamma_j^3}{3(1-\gamma_jD)}
+                      +\frac{\sigma_j^2D}{2}-\gamma_j\sigma_j\right).
+\]
+The remainder after $z+z^2/2$ lies in $[0,z^3/(3(1-z))]$.
+Hence $0\le(C-LD)Y^2\le-\log R-\Gamma Y\le CY^2+VY^3$.
+As $V\ge0$ and $\tau\ge\Gamma$, multiply the larger of this last
+upper bound and $(\tau-\Gamma)Y$ by $\exp(-\Gamma Y)$ and maximize
+each monomial. These scalar bounds also bound $|B|$ since
+$\sum_i t_i^2\le1$.
+
+\newpage
+\section{Finding the largest absolute bias}
+
+All decimal endpoints are rational. Section~5 explains how the
+ancillary program verifies the function inequalities used here and in
+Section~4 on the entire indicated intervals. Put
+\[
+ \ell=.000496393,\quad U=.000496407,\quad
+ b=.00000654,\quad a=.0000009,\quad J=[.806,.810].
+\]
+At $x=.807744$ the rank-four spectrum $(x,(1-x)/3,(1-x)/3,(1-x)/3)$
+gives signed error greater than $\ell$. We need consider only spectra
+with $|B|>\ell$.
+
+\subsection*{Locate the largest coordinate}
+On $[0,.5]$ one has $|g|\le .000131$. If every entry is in this
+interval, then $\sum_i t_i|g(t_i)|\le .000131$. Otherwise there is a
+unique largest eigenvalue $x>.5$. If $|g|\le v$ on $[0,1-x]$, then
+\[
+                     |B|\le |f(x)|+(1-x)v .
+\]
+The following inequalities are certified. The last two rows use the
+bound $|g|\le b$ on $[0,.3]$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Range of $x$ & $v$ & Upper bound on $|f(x)|+(1-x)v$ \\
+\midrule
+$[.5,.7]$ & $.000131$ & $\ell$\\
+$[.7,.806]\cup[.810,1]$ & $b$ & $\ell$\\
+$[.806,.810]$ & $b$ & $U$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $x\in J$ and the remaining mass is between .190 and .194.
+
+\subsection*{Account for the remaining mass}
+The sum of the nonnegative losses $bt-|f(t)|$ on all remaining
+entries must be strictly less than $U-\ell=14\cdot10^{-9}$.
+The checker proves
+\[
+ bt-|f(t)|\ge U-\ell
+ \qquad\big(t\in[.003,.040]\cup[.071,.194]\big).
+\]
+Each positive remaining entry is therefore below .003 or in
+$(.040,.071)$. On $[0,.003]$ we have $|g|\le a$. The total mass $s$
+of these smaller entries is less than $(U-\ell)/(b-a)<.0025$.
+The number $m$ in the intermediate interval must be three or four
+since $2\cdot.071+.0025<.190$ and $5\cdot.040>.194$.
+
+On $[.040,.074]$ one has $f>0$, $f'>a$ and $f''<0$. On $J$ one has
+$f>0$ and $f''<0$. Absorb the mass $s$ into a single intermediate
+entry. It stays below .074. The gain in $f$ strictly exceeds $as$
+if $s>0$, covering all discarded absolute contributions. By strict
+concavity,
+\[
+    |B|\le\Phi_m(x)=f(x)+m f((1-x)/m),\qquad m\in\{3,4\}.
+\]
+Equality requires $s=0$ and $m$ equal remaining entries. Each such
+spectrum is allowed. The inequality also covers countably many
+positive eigenvalues by absolute summability. Both $\Phi_m$ have
+negative second derivative on $J$. Their first derivatives change
+from positive to negative there. Bisection gives the maximum in
+Theorem~\ref{main} at $m=3$. At $m=4$ the maximum lies in
+$[.00049638204602786,.00049638204602788]$, strictly smaller.
+
+\newpage
+\section{The negative extreme and the best constant correction}
+
+The state with eigenvalues $c\pm .0122$ twice each has error less
+than $-6.40p$ with $p=10^{-10}$. Consider any spectrum beating this
+threshold. We use the following bounds.
+\[
+\begin{array}{lll}
+ d(t)>0 & \text{for}&0\le t\le .2,\\
+ f(t)>-1.76p &&0\le t\le1,\\
+ f(t)>-1.45p &&.2\le t\le c,\\
+ f(t)>-1.12p && t\in[.2,.234]\cup[.2425,.2575]\cup[.266,1].
+\end{array}
+\]
+Each negative term requires an eigenvalue exceeding .2 and there
+can be at most four. Three do not suffice since $3\cdot1.76<6.40$.
+The four negative entries must all lie in
+\[
+                   I_-=[.234,.2425],\qquad I_+=[.2575,.266].
+\]
+Otherwise $1.12+3\cdot1.76=6.40$ rules out the proposed improvement.
+There must be at least two in $I_+$ because $1.76+3\cdot1.45<6.40$.
+There are at most two since $3\cdot.2575+.234>1$.
+
+The checker verifies $f''>0$ on both intervals. The function
+\[
+   \Psi(u)=2(f(c-u)+f(c+u)),\qquad .0075\le u\le .016,
+\]
+has negative derivative at the left endpoint and positive derivative
+at the right. The unique stationary point is the $u$ in
+Theorem~\ref{main}. Its two locations have the same tangent slope
+$v=f'(c-u)=f'(c+u)<0$. One can see the sign directly from the
+reflection symmetry of $d$, since
+\[
+ v\left(\frac{1}{(c-u)^2}+\frac{1}{(c+u)^2}\right)
+ =2d(c+u)\left(\frac{1}{c-u}+\frac{1}{c+u}\right)<0 .
+\]
+Here $\Psi(u)<0$ gives $d(c+u)<0$.
+
+Now use the two supporting tangent lines on their respective
+intervals. If the four negative entries have total mass $s\le1$,
+their sum of $f$ values is at least $\Psi(u)+v(s-1)\ge\Psi(u)$.
+The other entries contribute nonnegatively. Strict convexity and
+$v<0$ force equality only for the four stated entries exhausting
+the mass. This completes the proof of Theorem~\ref{main}.
+
+\subsection*{An adjustment to the reported value}
+For an unbiased estimate of $\tr(\rho^2R(\rho))$ plus a constant $z$,
+the worst absolute bias for the target is
+$\max(B_{\max}-z,z-B_{\min})$. The unique optimal correction and
+the resulting allowance are
+\[
+ z_*=(B_{\max}+B_{\min})/2,\qquad
+ b_*=(B_{\max}-B_{\min})/2 .
+\]
+Round both endpoints outwards to 17 decimal places before taking
+the midpoint. This gives an explicit rule valid without knowing
+the state. Add $0.00024819631672036$ to the sample mean and use
+bias allowance $0.00024819695722520$. The contribution of this
+shift to the range length of a single score is zero.
+
+\newpage
+\section{Proof by rational enclosures}
+
+\subsection*{Logarithms and derivatives}
+The pair polynomial is $(1-\alpha Y)(1-\overline\alpha Y)$
+with $\alpha=(r_j+\ii h_j)^{-2}$ and $|\alpha|\le1/16$.
+Write $A(Y)=-\log R-\tau Y$. Its coefficient of $Y^m$ is the sum of
+$(\alpha^m+\overline\alpha^m)/m$ over the pairs, subtracting $\tau$
+when $m=1$. For each pair the power sums satisfy $p_0=2$,
+$p_1=\gamma_j$, $p_m=\gamma_jp_{m-1}-\sigma_jp_{m-2}$.
+Keeping degree $p=24$, put $q=D/16$. The absolute remainders for
+$A,A',A''$ are respectively bounded by
+\[
+  \frac{256q^{p+1}}{(p+1)(1-q)},\quad
+  \frac{16q^p}{1-q},\quad
+  q^{p-1}\left(\frac p{1-q}+\frac q{(1-q)^2}\right).
+\]
+These are geometric bounds on the tail and its two derivatives
+in $Y$. For a stable expression compute
+\[
+ \begin{aligned}
+   R&=G\ee^{-A},\qquad d=G(1-\ee^{-A}),\\
+   d_Y&=-\tau d+RA',\\
+   d_{YY}&=\tau^2d+R(A''-2\tau A'-(A')^2).
+ \end{aligned}
+\]
+Then $d'=2(t-c)d_Y$ and $d''=2d_Y+4Yd_{YY}$. Use the product rule
+for $g,f$ and their derivatives.
+
+\subsection*{Covering whole intervals}
+The checker rounds all lower and upper bounds outward to integers
+in units of $10^{-30}$. For an exponential evaluate both endpoints.
+Divide the argument by 32 to have modulus at most $1/2$, checked at
+every call. Apply Taylor's polynomial of degree 26 and allow one
+extra unit on either side, since $2/(2^{27}27!)<10^{-30}$. Square
+the enclosure five times.
+
+For a value bound on an interval $I$ of midpoint $m$, use
+$h(m)+(I-m)h'(I)$, testing both signs for absolute values.
+For a derivative bound use direct interval evaluation. Bisect a
+cell until all requested inequalities hold. An unresolved comparison
+fails the check. The run visits 528 cells including internal nodes.
+The critical points in Sections 3 and 4 use 47 sign-certified
+bisections each.
+
+For the uniform error, symmetry reduces $[-1,1]$ to $[-1,c]$.
+Outside $[-.24,-.22]$ the checker proves $|d|\le.000835480$.
+Inside, $d>0$ and $d''<0$ with a change of sign in $d'$. After 51
+bisections the two symmetric maxima have common value
+\[
+  \max_{[-1,1]}|d|\in[.00083548004431622,.00083548004431623].
+\]
+
+\subsection*{The cyclic cost}
+For every site $a+\ii h$ one has $|a|-1>|h|$. Hence a row squared
+modulus $F$ has strictly concave log. Use an endpoint sign or 72
+bisections of its log derivative with exact rational arithmetic.
+At a test with log derivative $s$, its tangent bounds the row
+maximum by $F/(1-2|s|)$ if $2|s|<1$. The bound follows from
+$\exp(v)\le1/(1-v)$ and the interval length two.
+
+\newpage
+\section{Consequences for the ideal experiment}
+
+In the two-thread experiment of Martyn et al.~\cite[Theorem 3.2
+and (32)]{M}, separate normalization divides the desired polynomial
+expectation by $K^2$. For the direct signed score $Z$ after rescaling,
+assume independent trials with
+\[
+             \mathbb E Z=\tr(\rho^2 R(\rho)),\qquad |Z|\le K^2 .
+\]
+The log moment generating function of $Z-\mathbb E Z$ has second
+derivative bounded by $K^4$, since this derivative is a variance
+under exponential tilting on the same interval. Integrating twice
+and applying the exponential tail inequality on both sides gives
+$\Pr(|\overline Z-\mathbb E Z|>s)\le2\exp(-Ns^2/(2K^4))$
+for the average of $N$ trials. Thus, at total error $\eta=1/40$ and
+failure probability $1/20$, a bias allowance $b_0<\eta$ gives the
+sufficient count
+\[
+                N(K,b_0)=
+                \left\lceil\frac{2K^4\log40}{(\eta-b_0)^2}\right\rceil.
+\]
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Allowance & Cyclic trials & Whole-pair trials\\
+\midrule
+Original log estimate & 33,586,502,000 & 17,363\\
+Quadratic log estimate & 24,473,214,422 & 12,652\\
+Uniform polynomial error & 24,441,788,080 & 12,635\\
+Worst spectrum & 23,770,005,988 & 12,288\\
+\textbf{Fixed adjustment} & \textbf{23,295,693,151} & \textbf{12,043}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last row uses $\overline Z+z$ with the printed offset of
+Section~4. Using its reserve alone, without the offset, would be
+invalid. The checker verifies that both exact minimax and printed
+allowances give the same integer in each column. Thus each last
+entry is the least integer returned by this formula for that split
+over all constant corrections. The ceiling check uses
+$\log40=5\log2+\log(5/4)$ with 42 terms of the positive
+$\operatorname{arctanh}$ series for each log and a geometric upper
+bound on the remainder.
+
+With two copies and parallel query depth at most 256 per trial,
+the corrected whole-pair budget uses 24,086 copies and at most
+6,166,016 walk calls. The calculation uses ideal normalization.
+Finite divisors and synthesis errors need their own bias bounds.
+There is no lower bound here for other readouts or for actual
+sample complexity.
+
+\subsection*{Reproduction}
+From \texttt{anc/purity} in the source archive, use Python 3 with its
+standard library to run both scripts.
+\begin{quote}\ttfamily
+python3 -BSO check.py\\
+python3 -BSO challenge.py
+\end{quote}
+The challenge evaluates the original root product directly at
+explicit spectra. It does not use the log expansion.
+The files \texttt{anc/polish/purity.json} and
+\texttt{purity.proof.json} specify the fixed input and assignment.
+The proof concerns this particular filter.
+
+\begin{thebibliography}{1}
+\small
+\bibitem{M} J.~M.~Martyn, Z.~M.~Rossi, K.~Z.~Cheng, Y.~Liu and
+I.~L.~Chuang, \emph{Parallel quantum signal processing via polynomial
+factorization}, Quantum \textbf{9} (2025), 1834.
+\href{https://doi.org/10.22331/q-2025-08-27-1834}{doi:10.22331/q-2025-08-27-1834}.
+Numbering from \href{https://arxiv.org/abs/2409.19043v2}{arXiv:2409.19043v2}.
+\end{thebibliography}
+\end{document}

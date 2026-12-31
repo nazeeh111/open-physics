@@ -120,7 +120,7 @@ def resolve(opts, data, pool):
             data, pool, opts["search"], opts["moving"], opts["interval"], opts["row_limit"]
         )
     insist(not opts["interval"] or name == "prices", "--interval applies to prices only")
-    insist(not opts["moving"] or name in RESUMABLE, "--steps applies to triangle or prices")
+    insist(not opts["moving"] or name in RESUMABLE, "--steps applies to triangle, prices or polish")
     insist(name in COUNT_MODES or opts["bits"] == 48, "spurious precision")
     compatible(data, pool, name)
     return name, why
@@ -140,7 +140,7 @@ def bound_record(data, raw):
 def apply(args, opts, method):
     """Resume with saved semantics. Verification can strengthen a demand."""
     insist(args.backend in ("auto", method), "different backend")
-    insist(args.steps is None or method in RESUMABLE, "--steps applies to triangle or prices")
+    insist(args.steps is None or method in RESUMABLE, "--steps applies to triangle, prices or polish")
     if args.bits is not None:
         insist(
             method in COUNT_MODES and 8 <= args.bits <= 4096,
@@ -298,7 +298,7 @@ def execute(args):
     method, why = resolve(opts, data, pool)
     insist(
         not args.probes or method in COUNT_MODES,
-        "--probes applies to triangle, prices, rows or cyclic",
+        "--probes applies to triangle, prices, rows, cyclic or polish",
     )
     if loaded and not args.native:
         insist(saved["backend"] == method, "conflicting backend")
@@ -350,8 +350,12 @@ def execute(args):
         report = proofs.checked(target, pool, record, method, opts, params)
         if "budget" in report:
             totals(report["budget"], data["k"])
+        probes = report.pop("_probes", None)
         if args.probes:
-            proofs.witnesses(report, pool)
+            if probes is None:
+                proofs.witnesses(report, pool)
+            else:
+                report["probes"] = probes
         return report
 
     if loaded:
@@ -462,6 +466,11 @@ def display(r, rc):
         print(
             f"Selected K lies in {cost_text(r['chosen']['K'])} and K^2 in {cost_text(r['chosen']['K2'])}."
         )
+        if method == "polish":
+            comp = r["comparison"]
+            print(f"Continuous comparison with cyclic ({cost_text(comp['chosen']['K'])})"
+                  f" gives {comp['result']}.")
+            print(f"Recorded polish stage {r['stage']} of {r['stages']}.")
         if r["exact_choice"]:
             test = {
                 "exact": "the neighboring row inequalities",
@@ -512,7 +521,7 @@ def display(r, rc):
                     "  Site columns (real part, squared height)",
                     " ".join(f"({x}, {h})" for x, h, _ in r["inventory"]),
                 )
-            if len(rows) <= 8:
+            if len(rows) <= 8 and (method != "polish" or len(r["inventory"]) <= 12):
                 for row in rows:
                     if type(row) is dict:
                         print(f"  {row['times']} x {row['counts']}")
@@ -525,9 +534,12 @@ def display(r, rc):
             print("Rational lower witnesses for the continuous norms")
             print("  Full product at", p["full"]["lower_at"])
             for i, row in enumerate(p["rows"][:8], 1):
-                print(
-                    f"  Row {i} at {row['lower_at']} from {len(row['candidates'])} candidate(s)"
-                )
+                if "cells" in row:
+                    print(f"  Row {i} at {row['lower_at']} with {row['cells']} cells checked")
+                else:
+                    print(
+                        f"  Row {i} at {row['lower_at']} from {len(row['candidates'])} candidate(s)"
+                    )
             print("Use --json --probes for all probe locations. They need not be exact maxima.")
         print_budget(r)
     if rc == 3:
@@ -568,7 +580,7 @@ def main(argv=None):
         "--resume", action="store_true", help="verify a solve before continuing or reusing it"
     )
     cli.add_argument(
-        "--steps", type=int, help="limit triangle phases or price iterations on this invocation"
+        "--steps", type=int, help="limit triangle phases, price iterations or polish passes on this invocation"
     )
     cli.add_argument("--interval", action="store_true", help="allow relaxed cuts in prices")
     cli.add_argument(
@@ -585,7 +597,7 @@ def main(argv=None):
     cli.add_argument(
         "--probes",
         action="store_true",
-        help="show rational lower witnesses for triangle, prices, rows and cyclic norms",
+        help="show rational lower witnesses for count methods",
     )
     cli.add_argument("--eta", type=Q, help="total additive error, default 1/40")
     cli.add_argument("--delta", type=Q, help="failure probability, default 1/20")

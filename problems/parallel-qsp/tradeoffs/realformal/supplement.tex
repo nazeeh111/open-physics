@@ -1,0 +1,163 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.9in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{RGB}{22,52,72}
+\definecolor{teal}{RGB}{0,95,92}
+\definecolor{rust}{RGB}{151,61,18}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\title[Finite estimates for real roots]{Integer transfers and separate maxima\\
+for polynomial factors with real zeros}
+\author{Nazeeh Abdul-Hadi}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+This supplement verifies two finite steps of \emph{Sharp balanced
+factorization on an interval for polynomials with real zeros} in Lean.
+Section 7 of that paper moves signed counts across a gap. Section 2
+uses a signed estimate at complex test points to bound the product of
+two norms. We give the precise guarantees and the boundary cases here.
+
+\section{One choice of counts on both sides of a gap}
+
+Take a source at zero and receivers at $-a$ and $b$. For a length
+scale $R>0$ suppose $cR/2\le a,b\le LR$ and $0<\tau\le c$.
+Fix a required decrease $G\ge0$ out to distance $CR$. Put
+\[
+ N=\left\lceil\frac{4(G+1)(C+L)^2}{c^2}\right\rceil,\qquad
+ Q=\lceil100L/\tau\rceil,\qquad m=N+\lceil8L/c\rceil .
+\]
+There are positive integers $j,k$ with
+$N\le j+k\le Qm$ and $|kb-ja|\le\tau R/20$.
+Transfer $2j$ signed units to the left and $2k$ to the right.
+At $-D$ with $D\ge a$, the corresponding ratio satisfies
+\begin{equation}\label{gain}
+ \left(\frac{D-a}{D}\right)^{2j}
+ \left(\frac{D+b}{D}\right)^{2k}
+ \le \exp\left(\frac{\tau R}{10D}
+                 -\frac{ja^2+kb^2}{(D+LR)^2}\right).
+\end{equation}
+For $D\le CR$ this is at most $\ee^{-G}$. The same counts work on
+the right for $D\ge b$, with $(a,j)$ and $(b,k)$ interchanged.
+
+\begin{proof}
+Let $p=b/(a+b)$. Two of the fractional parts of $\ell mp$,
+$0\le\ell\le Q$, lie in the same one of $Q$ equal bins.
+Their index difference $d>0$ gives an integer $j$ within $1/Q$
+of $dmp$. Set $k=dm-j$. Both counts are positive since
+$m\min(p,1-p)\ge2$. Multiplication of the approximation error by
+$a+b\le2LR$ gives the stated moment bound.
+
+For $0\le u<1$ and $v\ge0$ use
+\[
+ 2\log(1-u)\le-2u-u^2,\qquad
+ 2\log(1+v)\le2v-\frac{v^2}{1+v}.
+\]
+For the first inequality, the difference between the left and right
+sides vanishes at zero and has derivative $-2u^2/(1-u)$.
+For the second, put $w=1+v$. The difference
+$w-w^{-1}-2\log w$ vanishes at one and has derivative
+$(w-1)^2/w^2\ge0$.
+
+Apply the first with $u=a/D$ and the second with $v=b/D$.
+The quadratic denominators $D^2$ and $D(D+b)$ are at most
+$(D+LR)^2$. The linear part is $2(kb-ja)/D$. This proves
+\eqref{gain} when $D>a$. At $D=a$ the left side is zero.
+For $D\le CR$, the positive term is at most one and the
+subtracted term is at least $G+1$ by the definition of $N$.
+\end{proof}
+
+\newpage
+\noindent
+\textbf{A finite test.}
+Take $a=1$, $b=2$, $c=R=\tau=1$, $L=2$ and $C=G=3$.
+Then $N=400$ and $Qm=83200$. The pair $(268,134)$ has total
+402 and zero first moment. The Lean examples verify both shaded
+ranges, including the two receiver locations.
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1cm,font=\small]
+  \draw[ink!60] (-3.42,0)--(3.42,0);
+  \draw[line width=5pt,teal] (-3,0)--(-1,0) (2,0)--(3,0);
+  \draw[->,rust,thick] (-.07,.09) to[bend right=44]
+    node[above] {$536$} (-.95,.10);
+  \draw[->,rust,thick] (.07,.09) to[bend left=29]
+    node[above] {$268$} (1.95,.10);
+  \foreach \x in {-3,-1,0,2,3}{
+    \fill[ink] (\x,0) circle (1.7pt);
+    \node[below] at (\x,-.03) {$\x$};
+  }
+  \node[teal] at (-2,.32) {left tests};
+  \node[teal] at (2.6,.32) {right tests};
+  \node[ink] at (0,-.65) {source};
+\end{tikzpicture}
+\end{center}
+Small moment error alone cannot ensure a decrease on the entire ray.
+For $a=1$, $b=1.01$ and $j=k=1$, the ratio at $D=200$ is
+$(1-1/200)^2(1+1.01/200)^2>1$. The rational example checks the
+effect of a residual moment, independently of the count threshold.
+
+\section{Why half the signed range suffices}
+
+For two finite lists of real roots write $A(z)$ and $B(z)$ for the
+products of distances to the corresponding roots. Let $E$ be compact
+with real projection $I=[-1,1]$ and $|\Im z|\le1$. Suppose
+$M=A(x_0)B(x_0)>0$ for some $x_0\in I$. For $x\in I$ assume
+$0<H(x)\le1$ and
+\[
+ A(x+\ii H(x))B(x+\ii H(x))\le\ee M.
+\]
+Suppose $V\le\log A(z)-\log B(z)\le U$ at every
+$z=x+\ii v$ with $x\in I$ and $H(x)\le v\le1$. Then
+\[
+ \norm A_E\norm B_E\le
+     \exp(1+(U-V)/2)\norm{AB}_E .
+\]
+
+Indeed $\norm{AB}_E\ge M$ by projection and monotonicity in absolute
+height. At a maximum of either amplitude replace the height by
+$\max(H(x),|\Im z|)$. The amplitude cannot decrease. If this lift
+increases the absolute height, use the bound at $H(x)$. Otherwise
+the full product is unchanged. Thus each lifted product is at most
+$\ee\norm{AB}_E$. Add the two separate log estimates, using the upper
+signed bound at the first lift and the lower signed bound at the second.
+
+
+\medskip
+\noindent
+\textbf{Formal scope.}
+The declarations \texttt{RealSplit.two\_rays} and
+\texttt{RealSplit.strip\_to\_peaks} establish these implications.
+The file \texttt{Acceptance.lean} also checks the squared cost bound
+$\ee^{2+2\delta}n$ when the signed range is $\log n+2\delta$.
+The pressure estimates, availability of movable signs, construction
+of the global signing and asymptotic theorem remain analytic inputs.
+The accompanying README explains how to run the checks with Lean
+4.19.0 and mathlib.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Executable check & Cases\\
+\midrule
+Rational choices of spacings and tolerances & 6348\\
+Rational products on the two closed ranges & 202\\
+Named declarations with an axiom report & 41\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The first two rows count finite diagnostics. The Lean checks on
+the shaded ranges apply to every real test in them.
+\end{document}

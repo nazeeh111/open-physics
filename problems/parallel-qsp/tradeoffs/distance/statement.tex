@@ -1,0 +1,136 @@
+\section{Separate maxima}\label{sec:statement}
+
+A single zero can suppress the largest peak of a polynomial.
+In a factorization, only one factor receives that zero. The others
+may still have a large peak where the original polynomial is small.
+How large can the loss be if all the other zeros are far from
+the interval?
+
+For a complex polynomial $P$ write
+\[
+ I=[-1,1],\qquad \norm{P}=\max_{x\in I}|P(x)|,\qquad
+ K(P_1,\ldots,P_k)=\frac{\prod_{j=1}^k\norm{P_j}}{\norm{P}},
+ \quad P=\prod_{j=1}^k P_j .
+\]
+The cost $K$ is at least one. It is one precisely when all factors
+attain their maxima at a common point. Multiplying the factors
+by nonzero constants has no effect on the ratio. By unique
+factorization over $\C$, the optimization is over assignments of
+the zeros to the factors. We count each occurrence separately,
+even at a repeated zero. A \emph{slot} specifies one factor and
+its allowed degree.
+
+\subsection{One exceptional occurrence}
+Fix $n=m+1\ge2$, $H\ge1$ and $0\le d\le1$. The designated zero
+$z$ and the $m$ ordinary zeros $z_i$ must satisfy
+\begin{equation}\label{eq:class}
+        \min(|z-1|,|z+1|)\ge d,\qquad
+        \dist(z_i,I)\ge H\quad(1\le i\le m).
+\end{equation}
+The designated zero may be inside $I$, or as distant as the others.
+Call its slot the marked slot. We minimize $K$ under either of
+two degree rules.
+\begin{itemize}
+\item For \emph{balance}, $2\le k\le n$ and the degrees differ
+by at most one. Put $t=\lceil n/k\rceil$ and $s=k$.
+\item For a \emph{common cap}, use $k$ slots of degree at most
+$t$, where $1\le t\le n$ and $kt\ge n$. Constants are allowed.
+Put $s=\lceil n/t\rceil$.
+\end{itemize}
+All counts are integers. In either case $s$ slots suffice and
+$n/t\le s\le2n/t$. Write $W$ for the supremum of the minimum
+cost over polynomials satisfying \eqref{eq:class}, with the rule
+and parameters fixed. Define
+\[
+ p=\frac{t-1}{m},\qquad \gamma=1-p=\frac{n-t}{m},
+ \qquad E_j=1+\frac{m}{H^j}.
+\]
+At most a proportion $p$ of the ordinary zeros can share the
+marked slot. Logarithms are natural and division by zero in
+an upper cutoff means $+\infty$.
+
+\begin{theorem}\label{thm:main}
+For both degree rules let
+\begin{align}
+ U_1&=\min(E_2,1/d),&
+ U_2&=\sqrt{E_4},\notag\\
+ U_3&=\min(\sqrt{E_2},1/\sqrt p),&
+ U_4&=\min(E_1,1/d,1/p).\label{eq:scales}
+\end{align}
+Put $A=\max_{1\le j\le4} U_j$. Then
+\begin{equation}\label{eq:main}
+ \frac{A^\gamma}{512}\le W\le 1024 A^\gamma\exp(34s/H).
+\end{equation}
+In particular, uniformly in all parameters,
+\begin{equation}\label{eq:log}
+    1+\log W\asymp 1+s/H+\gamma\log A .
+\end{equation}
+The comparison constants are absolute.
+\end{theorem}
+
+The numerical constants in \eqref{eq:main} are convenient bounds.
+The four terms reflect two possible locations of the maximum of
+the ordinary product. A maximum at an endpoint leads to $U_1$
+or $U_4$. An interior maximum can depend on the fourth derivative,
+giving $U_2$. The remaining term $U_3$ accounts for a narrow
+interior peak when the marked slot can take few zeros. The
+examples in Section~\ref{sec:lower} realize each term separately.
+
+\begin{corollary}\label{cor:two}
+With two balanced factors,
+\begin{equation}\label{eq:two}
+ W\asymp\max\left\{
+ \min(1+n/H^2,1/d)^{1/2},\ (1+n/H^4)^{1/4}\right\}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For $n\ge3$, $p\ge1/3$, so $U_3,U_4$ are bounded.
+Also $|\gamma-1/2|\le1/(2m)$ and $A\le1+m$. Hence
+$A^\gamma\asymp\sqrt A$. Replacing $m$ by $n$ in $E_j$
+changes it by a factor at most two. At $n=2$ all terms
+are bounded.
+\end{proof}
+
+For instance, with $d=1$ the worst cost stays bounded as soon as
+$H\ge n^{1/4}$. If $d=0$, the corresponding distance is
+$n^{1/2}$. More generally, write $H=n^u$, $d=n^{-v}$ with
+$u,v\ge0$ and use $a_+=\max(a,0)$. Then $W\asymp n^{\alpha}$
+with
+\begin{equation}\label{eq:profiles}
+ \alpha=\max\left\{\tfrac12\min((1-2u)_+,v),
+                            \tfrac14(1-4u)_+\right\}.
+\end{equation}
+Figure~\ref{fig:powers} shows both transitions.
+
+\input{powers-figure}
+
+\subsection{Previous bounds and scope}
+The cost of optimizing a partition differs from the reverse
+inequalities for prescribed factors considered, for example,
+in \cite{PS}. Direct polynomial factorization arises in parallel
+quantum signal processing \cite{Martyn,Direct}. Normalizing each
+factor separately replaces the scalar response
+$|P|^2/\norm P^2$ by $K^{-2}|P|^2/\norm P^2$. Our results concern
+that normalization. They give no measurement lower bound for
+other procedures.
+
+The closest earlier estimate is \cite[Theorem~1.3]{Duality}.
+It allows at most one occurrence at distance less than
+$R$, where $0<R\le1/10$, and imposes endpoint clearance $d$.
+In particular \eqref{eq:class} at $H=1$ defines a subclass
+for every such $R$. The earlier theorem does not allow the
+substitution $R=1$. At $H=1$ our quantity $A$ reduces to
+$\max\{\sqrt n,\min(n,1/d)\}$. For balance, the difference
+between our $\gamma$ and $1-1/k$ is at most $1/m$, which
+changes the power of $A$ by a bounded factor. At fixed $R$ the
+earlier theorem gives a multiplicative comparison even for
+$s\le c_R\log n$. Here we track the decrease of the loss
+as $H$ grows. We give a multiplicative comparison whenever
+$s/H$ is bounded and the logarithmic order for all widths.
+
+Sections~\ref{sec:rounding} and \ref{sec:upper} construct a split.
+Section~\ref{sec:secondary} gives a family on which the choice
+of fractional counts is decisive. Section~\ref{sec:sorting} treats
+a different class with several zeros near an endpoint. There the
+cost is exactly the product of the smallest endpoint ratios
+that must remain outside the marked slots.

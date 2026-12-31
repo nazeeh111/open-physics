@@ -33,6 +33,29 @@ You can verify the stated peaks with one derivative. Put $t=(1+x)/2$ and $z=|(1+
 
 This is [page 2 of the paper](paper/tradeoffs.pdf#page=2). The same target can be cheap, expensive, or cheap again depending on the local degree cap. The table concerns a fixed scalar response. For a quantity such as $\operatorname{Tr}(\rho^k R(\rho))$, changing $k$ can also change the question.
 
+## Try the same measurement with a better split
+
+Consider a density matrix with eigenvalues $\lambda_i$. A Gaussian window emphasizes eigenvalues close to $1/4$. The quantity of interest is
+
+$$
+       \sum_i \lambda_i^2 \exp\big(-8.6371(\lambda_i-1/4)^2\big).
+$$
+
+The [example](factor/POLISH.md#a-windowed-purity-measurement) uses a fixed polynomial and two simultaneous slots of degree 128. It pairs roots reflected about $1/4$. Splitting each pair across the slots makes the two factors peak at different places. Giving each pair to just one slot makes every pair peak at the center. Both slots have the same peak, so the cost is one, the smallest possible.
+
+The table gives sufficient ideal trials at absolute error $1/40$ and failure probability $1/20$. Each trial uses two copies. Read across a row to see the effect of changing the split. Read down a column to see the effect of changing how the approximation error is bounded.
+
+| Error allowance used in the calculation | Cyclic assignment | Keep pairs together |
+|---|---:|---:|
+| Elementary uniform bound | 33,586,502,000 | 17,363 |
+| Sharp uniform response bound | 24,441,788,080 | 12,635 |
+| Worst trace error over spectra | 23,770,005,988 | 12,288 |
+| Worst trace error after a constant correction | 23,295,693,151 | 12,043 |
+
+The [trace calculation](factor/purity/README.md) uses nonnegative eigenvalues summing to one. The largest positive error occurs with a largest eigenvalue near 0.807744 and three equal smaller ones. The most negative error occurs with two pairs of eigenvalues around $1/4$. This asymmetry makes a fixed correction useful. **Only for the last row**, add $0.00024819631672036$ to the final measurement average and use reserve $0.00024819695722520$. The allocation verifier accepts a reserve as input. The [interval proof](factor/purity/check.py) establishes it for this polynomial.
+
+These are sufficient independent-trial counts from a range inequality. They do not assert a minimum degree, a minimum measurement count or a gate cost. A better estimator or a different polynomial may give smaller numbers.
+
 ## What is proved for all inputs?
 
 Let $k\ge2$ and $q\ge1$ be integers. Take a polynomial $R$ of degree $2D$ that is nonnegative for every real input and has maximum one on $[-1,1]$. Choose $k$ complex polynomials $F_j$ of degree at most $q$. Their squared magnitudes must multiply to $R$ for every real input. The total number of linear factors to allocate is $D$. Each conjugate pair of nonreal zeros supplies one, and each double real zero supplies one. Count repetitions.
@@ -96,6 +119,14 @@ $$
 $$
 
 The [exterior-sector theorem](exterior/README.md) then gives the sharp worst power $h_k=\lfloor k^2/4\rfloor/k$ of $q$ at each fixed width $k$. If $k$ and $q$ grow together, the ratio of the worst log cost to $k\log q$ tends to $1/4$ at any relative rate. The theorem allows degree $kq+j$ with $0\le j<k$ and sizes $q$ and $q+1$. Requiring all those sizes is stronger than just setting a common cap when $j>0$.
+
+### More than two real factors
+
+The fixed-width bounds for real roots have different powers from the joint limit. For example, when the number of factors is three the current lower and upper powers of the total degree are $2/3$ and $5/6$. At four they are $1$ and $9/8$. The [proof and checker](manyreal/README.md) give the formula for every width and a five-factor example with 20,028,399 count allocations before reuse. Its optimum is about 2.132026.
+
+### A case where sorting is enough
+
+The [sorting theorem](distance/README.md#several-markers-near-one-endpoint) checks a precise range of positions for a few roots close to the left end and bounds on every other root. In one example, eleven ordinary roots share the same ratio $9/7$ of endpoint distances, and two roots close to the left end can suppress that larger value. Three slots of cap six force one ordinary root to remain outside those two slots. The least cost is $9/7$. Raise the cap to seven and the cost falls to one. The paper gives counterexamples outside the assumptions.
 
 ## Does root geometry help?
 
