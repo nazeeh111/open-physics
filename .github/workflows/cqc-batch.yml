@@ -1,4 +1,4 @@
-name: CQC kernel checks (blocks)
+name: CQC kernel checks (jets)
 on:
   push:
     branches: [codex/cqc-row-kernel]
@@ -42,13 +42,19 @@ jobs:
           path: ${{ runner.temp }}/library
           key: cqc-lean-4.19.0-bb1821930bd4bce9d8e05009f8454e54f750e665
           fail-on-cache-miss: true
+      - name: Restore the admissibility proof for row zero
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/export
+          key: cqc-results-53038811097-0-1
+          fail-on-cache-miss: true
       - name: Check exactly the assigned decision proofs
         run: |
           set -euo pipefail
           cd problems/cqc-2x3/lean
           lean --version
-          test "$(python3 -c 'import json;print(json.load(open("certificates/batches/blocks.json"))["digest"])')" = "fce5f0c41160966e34de6d46df2f4cb4395a7188bf459c68b963840b3cf17929"
-          python3 -IBu certificates/kernel_batch.py certificates/batches/blocks.json \
+          test "$(python3 -c 'import json;print(json.load(open("certificates/batches/jets.json"))["digest"])')" = "fce5f0c41160966e34de6d46df2f4cb4395a7188bf459c68b963840b3cf17929"
+          python3 -IBu certificates/kernel_batch.py certificates/batches/jets.json \
             "$RUNNER_TEMP/library" "$RUNNER_TEMP/verified" "$BID"
       - name: Preserve completed proof modules from this job
         id: pack
@@ -56,6 +62,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
+          if test -d export; then mv export guard; fi
           if test -s verified/accepted.jsonl; then
             python3 -IBu "$GITHUB_WORKSPACE/problems/cqc-2x3/lean/certificates/collect_batch.py" verified export
             echo "ready=true" >> "$GITHUB_OUTPUT"

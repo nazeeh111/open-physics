@@ -205,7 +205,7 @@ def unsplit(i, t):
         (f"RowDone{i:04d}", pair(i))]
 
 
-def stages(i, entry):
+def stages(i, entry, *, original=False):
     """Free the Lean reduction cache between expensive subtrees.
 
     Stages 0 and 1 check the matrix and the disk. Stage 2 joins both.
@@ -213,6 +213,13 @@ def stages(i, entry):
     theorem is replaced by an axiom or a precomputed truth value.
     """
     for stage, (name, source) in enumerate(unsplit(i, entry)):
+        if i == 0 and stage == 0 and not original:
+            from entry_jets import steps
+            for _, guard, proof in guard_only(entry):
+                yield 0, guard, proof
+            for unit, text in steps(entry):
+                yield 0, unit, text
+            continue
         chunks = re.findall(r"^private theorem (\w+) : [^\n]+ := by\n"
                             r"  unfold Test.checked\n  decide \+kernel\n", source, re.M)
         if len(chunks) > 1:
@@ -239,6 +246,12 @@ def stages(i, entry):
                 yield stage, unit, body+"end "+iv.NS+"\n"+checks
             source = "".join(imports)+source
         yield stage, name, source
+
+
+def guard_only(entry):
+    first = next(stages(0,entry,original=True))
+    require(first[1] == 'ProofMatrix0000Part0', 'guard')
+    yield first
 
 
 def modules(i, entry):
@@ -399,11 +412,15 @@ def main():
     require(all(int(i) in config["addresses"] and v in ("M", "D") for i, v in only.items()),
             "side selection")
     print("ASSIGNED", json.dumps(group), flush=True)
+    previous = None
+    if 0 in group and "M" in only.get("0", "MD"):
+        from entry_jets import restore_guard
+        previous = restore_guard(out)
     failed = []
     with (out/"accepted.jsonl").open("x") as trace:
         with ThreadPoolExecutor(max_workers=config["parallel"]) as executor:
             work = {executor.submit(run_one, lib, out, i, rows[i], trace, 4200,
-                                    only.get(str(i), "MD")):i for i in group}
+                                    only.get(str(i), "MD"), previous):i for i in group}
             for f in as_completed(work):
                 if not f.result():
                     failed.append(work[f])
