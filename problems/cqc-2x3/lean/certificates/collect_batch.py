@@ -19,7 +19,7 @@ def collect(root, dest):
     for line in (root/"accepted.jsonl").read_text().splitlines():
         item = json.loads(line)
         n = item["name"]
-        match = re.fullmatch(r"(ProofMatrix|ProofDisk|RowDone)(\d{4})", n)
+        match = re.fullmatch(r"(ProofMatrix|ProofDisk|RowDone)(\d{4})(?:Part\d+)?", n)
         require(match and int(match[2]) == item["address"] and n not in records, n)
         paths = [root/"CQC"/(n+s) for s in (".lean", ".olean", ".txt")]
         require(all(p.is_file() and not p.is_symlink() for p in paths), n)

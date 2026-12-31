@@ -194,9 +194,49 @@ end {PROOF_NS}.Kernel
 """
 
 
-def modules(i, t):
+def unsplit(i, t):
     return [(iv.named(i, side), decision(i, t, side)) for side in SIDES] + [
         (f"RowDone{i:04d}", pair(i))]
+
+
+def stages(i, entry):
+    """Free the Lean reduction cache between expensive subtrees.
+
+    Stages 0 and 1 check the matrix and the disk. Stage 2 joins both.
+    The split points come from the original Lean source. No accepted
+    theorem is replaced by an axiom or a precomputed truth value.
+    """
+    for stage, (name, source) in enumerate(unsplit(i, entry)):
+        chunks = re.findall(r"^private theorem (\w+) : [^\n]+ := by\n"
+                            r"  unfold Test.checked\n  decide \+kernel\n", source, re.M)
+        if len(chunks) > 1:
+            prefix = source.split("private theorem", 1)[0]
+            require(prefix.startswith("import CQC.") and "namespace "+iv.NS+"\n" in prefix, name)
+            imports = []
+            # Each decision on a matrix cut gets an independent kernel.
+            # Group at most three disk reductions in the same process.
+            size = 1 if stage == 0 else 3
+            if len(chunks) <= size:
+                yield stage, name, source
+                continue
+            for start in range(0, len(chunks), size):
+                unit = name+"Part"+str(start//size)
+                imports.append("import CQC."+unit+"\n")
+                body = prefix
+                checks = ""
+                for declaration in chunks[start:start+size]:
+                    a = source.index("private theorem "+declaration+" : ")
+                    b = source.index("  decide +kernel\n", a)+len("  decide +kernel\n")
+                    body += source[a+8:b]+"\n"
+                    source = source[:a]+source[b+1:]
+                    checks += "#print axioms "+iv.NS+"."+declaration+"\n"
+                yield stage, unit, body+"end "+iv.NS+"\n"+checks
+            source = "".join(imports)+source
+        yield stage, name, source
+
+
+def modules(i, entry):
+    return [(n, s) for _, n, s in stages(i, entry)]
 
 
 def limits():
@@ -245,7 +285,10 @@ def compile_module(cmd, env, out, timeout, n):
 def run_one(root, dest, i, entry, trace, timeout, subset="MD"):
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(dest), str(root)]))
     ok = True
-    for j, (n, body) in enumerate(modules(i, entry)):
+    failed_stage = None
+    for j, n, body in stages(i, entry):
+        if j == failed_stage:
+            continue
         if j < 2 and "MD"[j] not in subset or j == 2 and subset != "MD":
             continue
         if time.monotonic() > END:
@@ -261,18 +304,19 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD"):
             stream.write(body)
         start = time.monotonic()
         print("START", n, flush=True)
-        cmd = ["lean", "-j1", "-s131072", "-DwarningAsError=true",
+        cmd = ["lean", "-DElab.async=false", "-j1", "-s131072", "-DwarningAsError=true",
                "--root="+str(dest), "-o", str(obj), str(file)]
         try:
             with log.open("xb") as out:
                 code = compile_module(cmd, env, out, timeout, n)
             content = log.read_text()
             require(code == 0 and obj.is_file() and obj.stat().st_size > 0, (n, code))
-            require(file.read_text() == body and len(content.splitlines()) == 1, n)
+            require(file.read_text() == body and len(content.splitlines()) == body.count('#print axioms '), n)
             cap_replay.validate_report(file, content)
         except (ValueError, RuntimeError, subprocess.TimeoutExpired) as e:
             print("REJECT", n, str(e)[:130], log.read_text(errors="replace")[:600], flush=True)
             ok = False
+            failed_stage = j
             continue
         item = dict(name=n, address=i, label=entry[0], source=kernel_library.digest(file),
                     artifact=kernel_library.digest(obj), report=content.strip(),
