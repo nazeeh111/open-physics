@@ -48,7 +48,7 @@ def inspect():
             check(re.fullmatch(re.escape("'"+n+"' depends on axioms: ")+
                                r"\[propext(?:, Classical.choice)?(?:, Quot.sound)?\]", line), n)
         for imp in re.findall(r"^import CQC\.(\w+)$", body, re.M):
-            check(imp in {"RowIntervals", "RowParts", "ActiveMatrix"} or imp in entries, imp)
+            check(imp in {"RowIntervals", "RowParts", "ActiveMatrix", "SplitBlocks"} or imp in entries, imp)
         if m[3] or m[1] == "RowDone":
             continue
         side = m[1][5:]
@@ -128,7 +128,7 @@ def render(data, saved, dest):
         f = dest/(name+".lean")
         write(f, entry["source"])
         validate_report(f, entry["report"])
-    for n in ("RowParts", "ActiveMatrix"):
+    for n in ("RowParts", "ActiveMatrix", "SplitBlocks"):
         write(dest/(n+".lean"), (HERE/"CQC"/(n+".lean")).read_text())
     write(dest/"CachedRows.lean", joined(saved, "CachedRows"))
     write(dest/"AllReportedRows.lean", joined(data["pairs"], "AllReportedRows"))
@@ -164,6 +164,9 @@ def restore(data, saved, lib, storage, out):
             (package/obj.name).symlink_to(obj)
         print("Restored",c["key"],len(records))
     check(all(f"Proof{s}{i:04d}" in loaded for i in saved for s in ("Matrix","Disk")), "input")
+    if any("import CQC.SplitBlocks" in data["proofs"][n]["source"] for n in loaded):
+        from kernel_batch import load_blocks
+        load_blocks(out,lib)
     target = package/"CachedRows.lean"
     write(target, joined(saved, "CachedRows"))
     cmd = ["lean","-j1","-s131072","-DElab.async=false",

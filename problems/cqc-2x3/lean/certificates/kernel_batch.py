@@ -133,8 +133,14 @@ def parts(i, t, side, size):
     statement = active+str(i)
     node = "work ("+str(i)+" : Address)"
     if sparse:
-        lines[0] = "import CQC.ActiveMatrix"
-        node = f"boundedTree {label} (Enclose.Words.Archive.input {i})"
+        def split_guards(t):
+            if t is None:
+                return None, (None, None)
+            return split_guards(t[0]), split_guards(t[1])
+
+        tree = split_guards(tree)
+        lines[0] = "import CQC.SplitBlocks"
+        node = f"blocks {label} (Enclose.Words.Archive.input {i})"
         root = ""
 
     def visit(t, bits):
@@ -152,7 +158,7 @@ def parts(i, t, side, size):
     proof = visit(tree, root)
     if sparse:
         lines += [f"theorem {statement} : {goal} = true :=",
-                  f"  of_bounded ({i} : Address) rfl {proof}", "", "end "+iv.NS,
+                  f"  of_blocks ({i} : Address) rfl {proof}", "", "end "+iv.NS,
                   "#print axioms "+iv.NS+"."+statement]
         return "\n".join(lines)+"\n"
     lines += [f"theorem {statement} : {goal} = true := by", f"  have h := {proof}",
@@ -343,6 +349,22 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None):
     return ok
 
 
+def load_blocks(out, lib):
+    """Check the two identities before importing their numeric consequences."""
+    for name, receipt in (("ActiveMatrix", "active-axioms.txt"),
+                          ("SplitBlocks", "blocks-axioms.txt")):
+        local = out/"CQC"/(name+".lean")
+        require(not local.exists() and not local.with_suffix(".olean").exists(), name)
+        local.write_bytes((HERE/"CQC"/local.name).read_bytes())
+        env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(out), str(lib)]))
+        proc = subprocess.run(["lean", "-j1", "-s131072", "-DwarningAsError=true",
+                               "--root="+str(out), "-o", str(local.with_suffix(".olean")), str(local)],
+                              env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        print(proc.stdout.decode(), flush=True)
+        require(proc.returncode == 0 and proc.stdout == (HERE/receipt).read_bytes(), name)
+        cap_replay.validate_report(local, proc.stdout.decode())
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("request", type=Path)
@@ -362,17 +384,9 @@ def main():
     # Expose its pinned imports together with the new modules in one directory.
     for obj in (lib/"CQC").glob("*.olean"):
         (out/"CQC"/obj.name).symlink_to(obj)
-    if any(i < 992 for i in config["addresses"]):
-        # Compile the equivalence before checking any of its applications.
-        local = out/"CQC"/"ActiveMatrix.lean"
-        local.write_bytes((HERE/"CQC"/local.name).read_bytes())
-        env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(out), str(lib)]))
-        proc = subprocess.run(["lean", "-j1", "-s131072", "-DwarningAsError=true",
-                               "--root="+str(out), "-o", str(local.with_suffix(".olean")), str(local)],
-                              env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        print(proc.stdout.decode(), flush=True)
-        require(proc.returncode == 0 and proc.stdout == (HERE/"active-axioms.txt").read_bytes(),
-                "sparse sum equivalence")
+    if any(i < 992 and "M" in config.get("only", {}).get(str(i), "MD")
+           for i in config["addresses"]):
+        load_blocks(out, lib)
     stage = out.parent/("inputs-"+str(args.index))
     stage.mkdir()
     run_table.generate(stage)
