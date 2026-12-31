@@ -1,0 +1,270 @@
+"""Bounded, disjoint Lean 4 builds of concrete archive decisions.
+
+Each compilation receives the actual data through RowIntervals. A partition
+is only a scheduling device. It cannot establish a theorem, even when its
+reported counts and all file hashes agree.
+"""
+import argparse
+from threading import Lock
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import gzip
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import cap_replay
+import direction_archive
+import interval_replay as iv
+import kernel_library
+import matrix_table
+import remaining_rows
+import run_table
+from record_replay import require
+
+PARTNER = frozenset(range(1292, 1297))
+LOCAL = frozenset(range(1299, 1302))
+FIRST = frozenset(range(1307, 1315))
+RESERVED = remaining_rows.DONE | PARTNER | LOCAL | FIRST
+PROOF_NS = "CQC.Cover.Boxes.Recorded.Concrete"
+SIDES = ("Matrix", "Disk")
+REPORT = Lock()
+
+
+def archive(root):
+    """Use exact record names and bounds in visit order. Never infer a pass from them."""
+    rows = matrix_table.load(root/"plans", root/"CQC")
+    require(len(rows) == iv.WIDTH, "archive length")
+    directions = {}
+    for f in direction_archive.files():
+        with gzip.open(f, "rt") as stream:
+            data = json.load(stream)
+        for label, back, _, ticket in data:
+            key = ("r"+label, back)
+            require(key not in directions, "duplicate disk direction")
+            directions[key] = ticket
+    require(len(directions) == 3226, "direction count")
+    return [(name, record, directions[name, 1], directions.get((name, 0))) for name, record in rows]
+
+
+def cells(s):
+    return s.count("p ") if s is not None else 0
+
+
+def weight(t):
+    _, r, back, front = t
+    # A cost estimate affects only the queue order.
+    return (110 + sum(r["terms"]))*r["leaves"] + 3*(cells(back)+cells(front))
+
+
+def partition(rows, chosen, bins):
+    require(type(bins) is int and 1 <= bins <= len(chosen), "worker count")
+    require(all(type(i) is int and 0 <= i < iv.WIDTH for i in chosen), "address range")
+    require(len(set(chosen)) == len(chosen) and RESERVED.isdisjoint(chosen), "overlap")
+    costs = [0]*bins
+    groups = [[] for _ in costs]
+    for i in sorted(chosen, key=lambda n: (-weight(rows[n]), n)):
+        j = min(range(bins), key=lambda k: (costs[k], k))
+        groups[j].append(i)
+        costs[j] += weight(rows[i])
+    require(sorted(sum(groups, [])) == sorted(chosen), "lost address")
+    return groups
+
+
+def read_tree(text):
+    lines = iter(text.splitlines())
+
+    def read():
+        line = next(lines, None)
+        require(line is not None, "missing child")
+        if line.startswith("p "):
+            return None
+        require(line in ("x", "z", "u"), "invalid cut")
+        return read(), read()
+
+    result = read()
+    require(next(lines, None) is None, "trailing subtree")
+    return result
+
+
+def matrix_tree(t):
+    if len(t) == 2:
+        return None
+    require(len(t) == 3 and t[0] in ("first", "second"), "invalid matrix cut")
+    return matrix_tree(t[1]), matrix_tree(t[2])
+
+
+def count(tree):
+    return 1 if tree is None else count(tree[0])+count(tree[1])
+
+
+def path(bits):
+    return "["+",".join("true" if b == "1" else "false" for b in bits)+"]"
+
+
+def parts(i, t, side, size):
+    """Split only at existing cuts. The Lean proof rejoins the same tree."""
+    _, r, back, front = t
+    if side == "Matrix":
+        root = "0"
+        tree = matrix_tree(r["tree"])
+        require(count(tree) == r["leaves"], "matrix leaf count")
+        active = "matrix"
+        goal = f"MatrixExecution.run ({i} : Address)"
+        eq = "matrix_eq"
+    else:
+        root = "1"
+        tree = (read_tree(back), read_tree(front) if front else None)
+        require(count(tree) == cells(back)+max(1, cells(front)), "disk leaf count")
+        active = "disk"
+        goal = f"RowChecks.disk directions ({i} : Address)"
+        eq = "disk_eq"
+    require(side in SIDES and size >= 1, "partition size")
+    lines = ["import CQC.RowParts", "", "namespace "+iv.NS,
+             "open Fragments", "set_option maxRecDepth 131072",
+             "set_option maxHeartbeats 1600000000", ""]
+    statement = active+str(i)
+    node = "work ("+str(i)+" : Address)"
+
+    def visit(t, bits):
+        name = statement+"at"+bits
+        if count(t) <= size:
+            proof = "by\n  unfold Test.checked\n  decide +kernel"
+        else:
+            left = visit(t[0], bits+"0")
+            right = visit(t[1], bits+"1")
+            proof = f"\n  Test.join ({node}) {path(bits)} {left} {right}"
+        lines.append(f"private theorem {name} : ({node}).checked {path(bits)} :="
+                     + ("" if proof.startswith("\n") else " ")+proof+"\n")
+        return name
+
+    proof = visit(tree, root)
+    lines += [f"theorem {statement} : {goal} = true := by", f"  have h := {proof}",
+              "  change "+("((Fragments.matrix (Index.entry "+str(i)+") "
+                            "(Enclose.Words.Archive.input "+str(i)+")).run = true)" if root == "0"
+                           else "((Fragments.disk (Index.entry "+str(i)+") "
+                           "(directions "+str(i)+")).run = true)")+" at h",
+              "  rw ["+eq+"] at h", "  exact h", "", "end "+iv.NS,
+              "#print axioms "+iv.NS+"."+statement]
+    return "\n".join(lines)+"\n"
+
+
+def decision(i, t, side):
+    label, r, back, front = t
+    if side == "Matrix" and (r["leaves"] > 2 or sum(r["terms"]) > 250):
+        return parts(i, t, side, 2)
+    if side == "Disk" and cells(back)+cells(front) > 95:
+        return parts(i, t, side, 80)
+    return iv.decision(i, label, side)
+
+
+def pair(i):
+    m, d = (iv.named(i, side) for side in SIDES)
+    return f"""import CQC.{m}
+import CQC.{d}
+
+namespace {PROOF_NS}.Kernel
+theorem verified{i} : row ({i} : Address) = true := by
+  rw [row, RowChecks.test, Bool.and_eq_true]
+  exact ⟨Checked.matrix{i}, Checked.disk{i}⟩
+
+end {PROOF_NS}.Kernel
+#print axioms {PROOF_NS}.Kernel.verified{i}
+"""
+
+
+def modules(i, t):
+    return [(iv.named(i, side), decision(i, t, side)) for side in SIDES] + [
+        (f"RowDone{i:04d}", pair(i))]
+
+
+def run_one(root, dest, i, entry, trace, timeout):
+    env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(dest), str(root)]))
+    ok = True
+    for j, (n, body) in enumerate(modules(i, entry)):
+        if j == 2 and not ok:
+            break
+        file = dest/"CQC"/(n+".lean")
+        obj = file.with_suffix(".olean")
+        log = file.with_suffix(".txt")
+        require(not any(f.exists() or f.is_symlink() for f in (file, obj, log)), n)
+        with file.open("x") as stream:
+            stream.write(body)
+        start = time.monotonic()
+        print("START", n, flush=True)
+        cmd = ["lean", "-j1", "-s131072", "-M4500", "-DwarningAsError=true",
+               "--root="+str(dest), "-o", str(obj), str(file)]
+        try:
+            with log.open("xb") as out:
+                code = subprocess.run(cmd, env=env, stdout=out, stderr=subprocess.STDOUT,
+                                      timeout=timeout).returncode
+            content = log.read_text()
+            require(code == 0 and obj.is_file() and obj.stat().st_size > 0, (n, code))
+            require(file.read_text() == body and len(content.splitlines()) == 1, n)
+            cap_replay.validate_report(file, content)
+        except (ValueError, RuntimeError, subprocess.TimeoutExpired) as e:
+            print("REJECT", n, str(e)[:130], log.read_text(errors="replace")[:600], flush=True)
+            ok = False
+            continue
+        item = dict(name=n, address=i, label=entry[0], source=kernel_library.digest(file),
+                    artifact=kernel_library.digest(obj), report=content.strip(),
+                    seconds=round(time.monotonic()-start, 2))
+        line = json.dumps(item, ensure_ascii=True, sort_keys=True)
+        with REPORT:
+            print("ACCEPT "+line, flush=True)
+            trace.write(line+"\n")
+            trace.flush()
+    return ok
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("request", type=Path)
+    p.add_argument("library", type=Path)
+    p.add_argument("output", type=Path)
+    p.add_argument("index", type=int)
+    args = p.parse_args()
+    config = json.loads(args.request.read_bytes())
+    lib, out = args.library.resolve(), args.output.resolve()
+    kernel_library.verify(lib, config["revision"], config["digest"])
+    version = subprocess.check_output(["lean", "--version"], text=True).strip()
+    require("version 4.19.0," in version, version)
+    print(version, flush=True)
+    out.mkdir(parents=True, exist_ok=False)
+    (out/"CQC").mkdir()
+    # Lean resolves a package at the first search root containing it.
+    # Expose its pinned imports together with the new modules in one directory.
+    for obj in (lib/"CQC").glob("*.olean"):
+        (out/"CQC"/obj.name).symlink_to(obj)
+    stage = out.parent/("inputs-"+str(args.index))
+    stage.mkdir()
+    run_table.generate(stage)
+    rows = archive(stage)
+    schedule = partition(rows, config["addresses"], config["bins"])
+    require(0 <= args.index < len(schedule), "job number")
+    group = schedule[args.index]
+    require(1 <= config["parallel"] <= 3, "concurrency")
+    print("ASSIGNED", json.dumps(group), flush=True)
+    failed = []
+    with (out/"accepted.jsonl").open("x") as trace:
+        with ThreadPoolExecutor(max_workers=config["parallel"]) as executor:
+            work = {executor.submit(run_one, lib, out, i, rows[i], trace, 1600):i for i in group}
+            for f in as_completed(work):
+                if not f.result():
+                    failed.append(work[f])
+    for obj in (lib/"CQC").glob("*.olean"):
+        link = out/"CQC"/obj.name
+        require(link.is_symlink() and link.resolve() == obj, link)
+        link.unlink()
+    print("INCOMPLETE", sorted(failed), flush=True)
+    require(not failed, "at least one row is missing a proof")
+    print("All", len(group), "assigned rows passed in Lean.", flush=True)
+
+
+if __name__ == "__main__":
+    main()
