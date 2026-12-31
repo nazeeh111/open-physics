@@ -156,6 +156,8 @@ I(Q_A:Q_B)+I(R_A:R_B)
 
 **What remains.** The [unrestricted Lean theorem](problems/cqc-2x3/lean/certificates/CQC/GlobalRelease.lean) assumes that [one finite test](problems/cqc-2x3/lean/Table.md) succeeds. The test takes no state or basis as input. Independent integer calculations passed all [100,944 matrix controls](problems/cqc-2x3/lean/MatrixArchive.md) and [3,226 disk directions](problems/cqc-2x3/lean/DiskArchive.md). The [combined theorem](problems/cqc-2x3/lean/certificates/CQC/StripUnion.lean) reduces the test to 1,732 remaining rows. Each needs a matrix proof and a disk proof. The [proof map](problems/cqc-2x3/lean/Cover.md) gives the statements and replay commands.
 
+**Holding both tables fixed.** The [two-signal theorem](problems/cqc-2x3/lean/Preparation.md) gives the full interval of compatible gaps when the qutrit labels are fixed as the first vectors of Bob's two bases. A [formal example](problems/cqc-2x3/lean/certificates/CQC/SignalExample.lean) changes the gap by more than one fifth of a bit without changing a single measured probability.
+
 **One state, two choices of basis.** The [verification note](problems/cqc-2x3/paper/verification.pdf) gives a rank-two example with gap greater than $23/1203$ bit or exactly zero. [Lean proofs](problems/cqc-2x3/lean/Band.md) · [LaTeX and exact check](problems/cqc-2x3/paper/arxiv/verification.tar.gz)
 
 #### Earlier results on P2
