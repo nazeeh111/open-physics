@@ -7,9 +7,10 @@ Run from the directory containing this file. With the repository checked out, th
 ```sh
 python3 -IB checks/angles.py
 python3 -IB checks/collars.py
+python3 -IB checks/cuts.py
 ```
 
-Use Python 3.11 or later. The first script checks the Gaussian extremizers by exact rational Gram–Schmidt calculations, exercises a set of finite laws, and compares both spatial orders numerically. The second uses integer weights to bound a noisy prediction on a time circle. It should report a **negative** determinant near −0.058594 for the coarse two-by-two reflection matrix. This deliberate failure illustrates the need for two different cuts. The [original Wilson check](checks/probes.py) is separate.
+Use Python 3.11 or later. The first script checks the Gaussian extremizers by exact rational Gram–Schmidt calculations, exercises a set of finite laws, and compares both spatial orders numerically. The second uses integer weights to bound a noisy prediction on a time circle. It should report a **negative** determinant near −0.058594 for the coarse two-by-two reflection matrix. This deliberate failure illustrates the need for two different cuts. The third script reuses the integrated four-dimensional order-two transfer and tests a non-symmetric mark in both directions. It also includes a separate SU(2) quadrature example. The [original Wilson check](checks/probes.py) is separate.
 
 ## Run the calculation suite
 
@@ -35,7 +36,7 @@ lake exe cache get
 lake env python3 -IB verify.py > replay.json
 ```
 
-The initial replay covered 16 modules and 89 theorem reports, including the negative control. The three modules for ordered correlations have [separate compilation records](evidence/ordered.json) for 15 more declarations. The current verifier requests a fresh build of all 19 modules together.
+The joint replay covered all **19 modules and 104 theorem reports**, including the ordered-strip conclusion. The verifier rejected a deliberate change of sign in the first coefficient of the matrix test. The [earlier separate records](evidence/ordered.json) for the last three modules agree with the joint run.
 
 The verifier rebuilds the local modules into a fresh directory and checks the proof dependency reports. The false sign replacement in the raw matrix must fail. The [record](evidence/lean.json) gives the versions, source hashes and theorem reports. No upstream Yang–Mills development is imported into these modules. For proof checking the much larger external packages see [their separate instructions](sources/README.md).
 

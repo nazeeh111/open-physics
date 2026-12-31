@@ -329,3 +329,23 @@ Packet `5e05e7daf893ca43c69a58d8d1af0ea0c45c06b016b6ba038433de998db44c9a` passed
 
 The limits are in the required order. At fixed period only finitely many tables enter. Their errors vanish along the chosen finest-index sequence before the growing-period estimate takes roots. Finite-cutoff second differences retain transfer ratios above one. Log convexity then passes the moving bound to fixed lags, where matching applies. I did not verify external constructions, run scripts or replay Lean.
 
+
+## Boundary responses and finite integration
+
+Fresh reader review_cuts, using a Stack+ packet and a separate context. The following is the returned review.
+
+Packet `a1061efb46511d803c4fe9327c133242df056402be6f2f1a13c939a7b6bf86b5` verified current. I read `REQUIREMENTS.md`, `paper/cuts.tex` and selected passages of `paper/probes.tex`, `paper/angles.tex`, `paper/collars.tex` and `investigations/pressure.md`.
+
+**No material divergence found in the conditional reduction.** Its goal is to convert a uniform exceptional-tail estimate on selected three-strip laws into spectral exclusion in every supported phase. The infrared estimate and common physical reconstruction remain open.
+
+**Low severity, proof clarification.** `cuts.tex` 813–829 uses gauge invariance of the joint predicted matrices before the last noise. `probes.tex` 334–348 explicitly gives covariance of the chain and locality of predictions. The intermediate invariance follows even if only the output law is known invariant. For the difference \(\xi\) of the predicted law and its gauge transform, equality of output densities implies
+\[
+0=\iint e^{(\beta/q)\langle v,Q\rangle_{\mathbb R}}\,d\xi(v)d\xi(Q)
+=\sum_{k\ge0}\frac{(\beta/q)^k}{k!}
+\left\|\int Q^{\otimes k}d\xi(Q)\right\|^2 .
+\]
+Concatenate real matrix coordinates over all measured links. Positive \(\beta\) forces equality of polynomial moments, hence equality of laws on the compact support. An explicit covariance hypothesis on the predictions or this calculation resolves the issue. The rooted forest Haar change itself is valid.
+
+**Checks.** At 178–294 the outside strips each lie \(d_P\) beyond the middle planes, and both progressions give displacement \(-P/2+(n-i)d_P\). Their errors total at most \((64n+16)M^2\delta\). At 362–502 positive mixing controls denominators uniformly even at rare prefixes. At 514–717 the half-log ratio gives exactly \(\tanh A\), and the layer allocation minimizes the stated excess. At 743–872 the chain rule gives \(4I(X:Y\mid D)\), then product domination gives \(8\log Z_\sigma\). The \(V^3 2^{-l}\) cost is consistent. At 937–1119 both schedules yield \(\log M=o(n)\), \(n=o(R)\), and the exponent divides by \(2d\) as required.
+
+I treated cited results as inputs. I did not independently establish the additive-action truncation, pressure estimate or reconstruction. No edits.

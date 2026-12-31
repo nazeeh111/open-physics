@@ -61,3 +61,8 @@ Two fresh-context Codex readers assessed the same probes packet on different que
 * C2, review_collars. The infrared estimate, the common choice of trajectory, matching and totality remain explicit assumptions. The counterexample using a hidden factor is retained. No dynamical proof for the tuned family is claimed.
 * The probability computations exercise signed rational Gaussian partials, non-Gaussian conditional regressions, both spatial orders, parity, rare rows and a gapless limit. The strip checks bound a noisy binary example independently. The main results in these notes still require their paper proofs.
 
+
+## Response to Wilson link sources
+
+* W1, review_cuts. The proof in Section 5 now derives invariance of the joint law of the predicted link matrices from invariance of the output law. Integrating the difference against itself after applying the positive exponential kernel gives a sum of squared tensor moments. Density of polynomials on the compact product proves injectivity. This establishes the use of a rooted forest before the normalized discrete draws.
+* W2, review_cuts. The quadratic entropy bound uses the extensive pressure estimate only for its stated volume consequence. That bound cannot imply the stronger tail hypothesis, as the independent noisy signs in Section 6 demonstrate. The finite example uses the order-two gauge group. The SU(2) quadrature is an independent numerical illustration of the rule on a mixture.

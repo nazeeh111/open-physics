@@ -74,10 +74,9 @@ def main():
     need(set(a['modules'])=={Path(f).stem for f in verified},'Lean module list')
     need('Challenge.growing_windows' in reports,'finite windows')
     print('Full fresh replay record covers',len(verified),'modules and',len(reports),'reports.')
-    if 'Challenge.ordered_strips' not in reports:
-        extra=record('evidence/ordered.json')
-        reports.update(report_sources(extra,verified))
-        print('Additional individual compilations cover',len(extra['sources']),'modules.')
+    extra=record('evidence/ordered.json')
+    for field in ('sources','theorems'):
+        need(all(a[field].get(k)==v for k,v in extra[field].items()),field)
     need('Challenge.ordered_strips' in reports,'ordered strips')
     need(verified=={p.name for p in (root/'formal').glob('*.lean')},'Lean file coverage')
     review=record('review/packets.json')
