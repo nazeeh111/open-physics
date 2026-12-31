@@ -1,0 +1,55 @@
+# Kelvin Atlas
+
+**Can a wave through thousands of cells reduce the surface area of the Weaire–Phelan foam?**
+
+[![Kelvin Atlas. Six turquoise fourteen-faced cells and two gold twelve-faced cells, separated to expose their shared walls.](visual/kelvin-atlas.png)](https://nazeeh111.github.io/open-physics/)
+
+**[Open Kelvin Atlas](https://nazeeh111.github.io/open-physics/)** · [Offline atlas](https://github.com/nazeeh111/open-physics/raw/refs/heads/main/problems/kelvin/output/Kelvin-Atlas.zip) · [Mathematical proofs](proofs) · [Two area calculations](checks/area.md) · [Download the research files](https://github.com/nazeeh111/open-physics/raw/refs/heads/main/problems/kelvin/output/Kelvin-research.zip)
+
+Kelvin asked how to divide space into regions of equal volume using the least wall area. The [Weaire–Phelan construction](https://doi.org/10.1080/09500839408241577) repeats a cube with eight cells. A deformation that repeats in that cube can miss a wave that returns to its starting point only after a thousand cubes.
+
+**Our conditional result rules out an infinitesimal instability at every wavelength.** The calculation treats the continuum of frequencies, including waves that never repeat. It assumes the smooth reference geometry, regularity and local estimates specified in the [source audit](references/jeong.md) and [proof](proofs/directions.md). We have not independently rebuilt the external existence proof or all its interval bounds.
+
+**Kelvin’s problem remains open.** Two differently implemented verifiers enclose the same explicit curved partition. The [second calculation](checks/area.md) bounds the mean full surface area of a unit-volume cell between **5.288338993419209395656788** and **5.288338993419209395656789**. It misses 5.28833 by about nine millionths. This is an enclosure for one construction. It establishes neither a new optimal foam nor a lower bound on the unknown minimum.
+
+## Explore the geometry
+
+For offline use, unzip the [atlas](https://github.com/nazeeh111/open-physics/raw/refs/heads/main/problems/kelvin/output/Kelvin-Atlas.zip) and open `Kelvin-Atlas.html` in a browser. It runs offline with no server or installation. A [single HTML file](visual/Kelvin-Atlas.html) is also included in the source tree.
+
+| In the atlas | Try this |
+| --- | --- |
+| **Geometry** | Separate the eight cells, rotate the block, then select a gold cell. Locate a wall shared with a turquoise neighbor. |
+| **Waves** | Lengthen the wave. Nearby blocks move almost together. Watch how little one block changes relative to the next. Motion is exaggerated. |
+| **Stacks and Layers** | Exchange layers and watch the area change. Compare a promising local arrangement with the cost of joining it into a repeating stack. |
+| **Bounds** | Move the frequency away from a symmetry line. Inspect the finite tests and the allowance needed between them. |
+
+## What changes when the period grows?
+
+Translating the entire foam costs nothing. A long wave resembles such a translation in every small region, so a fixed positive bound on the cost of the displacement itself would fail. The quantity that survives is the **change of displacement between neighbors**. On each shared wall, the two volume changes cancel before we estimate the remaining error.
+
+The [outer frequency calculation](proofs/zone.md) keeps three measurements per edge and checks 129 nodes. The [inner calculation](proofs/directions.md) separates the three translations before they become singular and checks 79,439 direction–radius pairs. Analytic inequalities control the gaps. A positive sample at each node alone would leave infinitely many possible instabilities.
+
+| Question | Result | Scope |
+| --- | --- | --- |
+| Can arbitrarily large repeats help? | [The spectral comparison](proofs/directions.md) and [nonlinear estimate](proofs/strain_uniform.md) give positive constrained second variation at nonzero frequency and a nonlinear neighborhood independent of period. | Conditional on the smooth inputs. The zero modes at frequency zero are translations. |
+| Can cells change neighbors? | [Selection](proofs/selection.md) and [lattice changes](proofs/affine.md) permit local topology changes, small shears and even unbounded slow drift. | Conditional. After a small deformation, labelled volume disagreement must be small in **every unit ball**. This excludes distant competitors. |
+| What can be checked without the smooth equilibrium? | A [rational partition](proofs/witness.md) with exact unit volumes, plus local results for [flat cells](proofs/flat.md) and [quadratic walls](proofs/quadratic.md) at every period. | Model stability applies within the specified spaces of deformations. |
+| Can a locally attractive pattern fill space? | [Two incompatible walks](proofs/assembly.md) obstruct a mixed configuration. [Infinite layer sequences](proofs/laminate.md) give an explicit cost of defects. | Restricted incidence or junction assumptions are essential. The [133 numerical trials](results/stacks.jsonl) are exploratory. |
+| What reaches arbitrary partitions? | [Contact](proofs/contact.md) and [angular transport](proofs/angular.md) give a lower bound of $(251/250)(36\pi)^{1/3}>4.8553$. The [finite reduction](proofs/finite.md) brackets the infimum to any positive tolerance in principle. | Countable, possibly disconnected unit-volume regions. Exact equality remains unresolved. The general reduction is computationally expensive. |
+
+The area normalization counts each physical wall twice, once for each adjacent cell. The stability calculations use the physical energy counting each wall once.
+
+## Check the result
+
+Extract the [research archive](https://github.com/nazeeh111/open-physics/raw/refs/heads/main/problems/kelvin/output/Kelvin-research.zip) and enter `kelvin/`, or use `problems/kelvin/` in a checkout. Start with the file identities and the outer interpolation cover.
+
+```sh
+python3 -B verify.py --hashes
+python3 -B proofs/grid_boxes.py
+```
+
+The second command should report **84 boxes, 129 distinct nodes and 6,566 terminal subcubes**. It checks the cover and its margins. The full arithmetic replay also checks the matrices at the nodes.
+
+[Reproduction guide](REPRODUCE.md) · [Verification record and corrections](reviews/README.md) · [Full replay log](results/replay.txt) · [Lean proofs](formal) · [Data provenance](references/jeong.md)
+
+This is an AI-assisted research draft from [Open Physics](https://github.com/nazeeh111/open-physics). Separate automated readings and computations are documented in the verification record. The argument has not undergone external peer review. To cite a specific calculation, include the Git commit and the relevant proof or data file.

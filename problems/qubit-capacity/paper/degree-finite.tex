@@ -1,0 +1,102 @@
+\paragraph{Why the scalar test is exact for uniform decomposability.}
+The converse to Lemma~\ref{lem:degree-dual} holds when the certificate
+is required at \emph{every} length. The following limit argument
+also explains why the scalar test need not be sharp at a specified
+short length.
+
+Fix $d,t$ and suppose decompositions exist at arbitrarily large
+lengths. By~\eqref{eq:decomp-split} on the compressed index set,
+write $M_n=L_n+\Omega_n R_n$ with $L_n,R_n\succeq0$. Use real
+parts and average under site permutations and independent permutations
+of the three nonidentity letters. Both diagonal entries at word $u$
+are at most $2(t^{-2|u|}-1)$, since their sum has this value. In
+particular the empty row and column vanish. All entries are bounded
+in terms of $d,t$.
+
+Fix two indices $u,v$ with $|u|<d$, $|v|\le d$. At every site $j$
+outside their supports add one fixed nonidentity letter to $u$,
+obtaining $u_j$. Let $x_j=e_{u_j}-e_u$ in the coefficient space.
+For distinct such $i,j$ we have
+\[
+             x_i^*(L_n+R_n)x_j=0.
+\]
+Indeed the four relevant commutation signs are positive and all
+four entries of $H_n$ equal $t^{-2|u|}$. By symmetry $e_v^* R_n x_j$
+is independent of the free site $j$. Average the $x_j$ before
+applying Cauchy--Schwarz. Their average has squared seminorm
+$O_{d,t}(1/n)$ in $L_n+R_n$, so
+$e_v^*R_n x_j=O_{d,t}(1/\sqrt n)$ uniformly.
+
+Take a convergent subsequence of the principal matrices on the
+first $d$ sites. In the limit $R_*$ is insensitive to sites where
+just one word is nonidentity. This follows by successively removing
+the letter at each such site, using the preceding estimate and
+symmetry. The same property holds for $H_d$. Hence
+$Q=H_d-R_*$ depends only on the counts $i,j$ of matching and
+distinct pairs of nonidentity letters. Its empty entry is one.
+
+The polynomials $(1+x+2y)^i(1+x-y)^j$, $i+j\leq d$, form a basis
+by an invertible affine change of variables. Assign their values
+under $\mathcal L$ to be these entries of $Q$. Then
+$\mathcal L(1)=1$ and $Q=\mathcal L(L(x,y)^{\otimes d})$.
+The two matrices
+\[
+           H_d-Q=R_*, \qquad H_d+\Omega_d Q-2J_d=L_*
+\]
+are positive. Congruence by the change of columns
+$e_a\mapsto e_a-e_0$ for $a\ne0$, $e_0\mapsto e_0$,
+sends $J,G,S$ to mutually orthogonal projections of ranks one,
+one and two. Its tensor power therefore forces every individual
+coefficient in the two tensor expansions to be nonnegative.
+These are precisely the moment inequalities of
+Lemma~\ref{lem:degree-dual}, which imply~\eqref{eq:degree-cone}
+by using $f\circ R-f(R(0,0))$ in the first list and
+$f-f(0,0)$ in the second. Consequently failure of~\eqref{eq:degree-cone}
+implies failure of decomposability at every sufficiently large
+length, with the same fixed degree cutoff.
+
+\paragraph{Exact small-degree certificates.}
+The program \texttt{checks/degree.py} isolates the sharp upper
+endpoint of the \emph{scalar condition}~\eqref{eq:degree-cone}
+for five degrees. With width $10^{-11}$, the respective open
+isolating intervals have the following lower endpoints.
+{\small
+\[
+ \begin{array}{c|ccccc}
+ d & 1&2&3&4&5\\ \hline
+ t\text{ (lower)}&.70710678118&.68166668748&.67630685824&
+                         .67535850033&.67465645596
+ \end{array}
+\]}
+In particular, at $t=10127/15000$ there is no quadratic violation
+of Pauli degree at most four at any length. In fact $D(10127/15000)=5$ by the converse above. The failure
+of decomposability at degree five gives no violating observable.
+For comparison, Aharodni~\cite{AharodniFive} gives a sharper result
+for degree two in the five-site problem.
+
+Here is the verification procedure. Index $x^i y^j$ by $10i+j$,
+and let $D_{mj}$ be the coefficient of monomial $j$ in $m\circ R$.
+Put $X_m=m(A,B)$ and $X_0=1$. The feasibility inequalities in
+Lemma~\ref{lem:degree-dual} ask for $z_j=X_j-\mathcal L(j)\geq0$
+such that for $m\ne0$,
+\[
+            \sum_{j\ne0} D_{mj}z_j\le X_m+\sum_j D_{mj} X_j .
+\]
+For each degree the listed minor in the program specifies a set
+of free variables, an equal number of tight inequalities and one
+extra row. Solve the tight equations with every other variable
+zero. For the remaining inequalities, except the extra row, the
+residuals are positive on the corresponding interval, as are all
+free variables. These assertions use rational interval bounds
+on the monomials in $A,B$, both decreasing with $t$.
+The residual of the extra row equals $f(A,B)+\bar f(A,B)$ for a
+polynomial $f$ with $f(0,0)=0$ satisfying the sign conditions of
+the lemma. Its coefficient on the extra monomial is one. Its
+remaining coefficients, on the tight rows, are the solution of
+the transposed minor system with the negative of the extra row
+on the free columns as right-hand side. The verifier checks these
+identities, every sign and the strict change of sign across the
+bracket. The residual decreases strictly, so it has just one root.
+The feasible solution at the root works at every smaller positive
+$t$, by the original moment inequalities. At every larger $t$ the
+given $f$ disproves~\eqref{eq:degree-cone}.

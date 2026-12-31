@@ -1,0 +1,68 @@
+# Replaying the Lean 4 proofs
+
+The toolchain is Lean 4.19.0. The manifest pins Mathlib to revision
+`c44e0c8ee63ca166450922a373c7409c5d26b00b`. This is an independent library.
+No Illinois project files, numerical certificates, generated theorem
+declarations or project-specific axioms are imported.
+
+With an ordinary installation of elan, Lake and Python 3.10 or newer, run
+the following from this directory. On a fresh installation the first two
+commands fetch the pinned source packages and precompiled Mathlib dependencies.
+
+~~~sh
+lake env lean --version
+lake exe cache get
+lake build Saari
+lake env lean -DwarningAsError=true Acceptance.lean
+lake env lean -DwarningAsError=true Orbit.lean
+lake env python3 -B verify.py
+~~~
+
+The last command recursively reads the project imports, concatenates their
+sources in dependency order under fresh sections, imports only the required
+Mathlib modules and asks Lean to check that single file. It also fails on a
+missing source, a nonzero Lean exit, an unexpected report count or an
+unexpected axiom list. It needs no previous build of Saari. The earlier
+build commands separately exercise the ordinary module boundaries.
+[The captured replay](axioms.txt) has 47 reports for 20 input files.
+They use propositional extensionality, classical choice and quotient soundness.
+
+## Where to start
+
+[Acceptance.lean](Acceptance.lean) states the consequences in physical
+coordinates. [Orbit.lean](Orbit.lean) constructs an exact circular orbit
+for every pair of mass fractions `a,1−a` with `0<a<1`. It also disproves
+a doubled universal separation bound by equality in the true estimate.
+
+| Entry point | Conclusion |
+|---|---|
+| `Saari.Mechanics.Acceptance.reductions` | Affine center motion, constant potential and kinetic energy, virial balance, bounded separated states and compact closure. |
+| `Saari.Mechanics.Acceptance.fixed_spatial` | Fixed distances force a single angular velocity, also through deficient rank. |
+| `Saari.Mechanics.Acceptance.detect_rigidity` | The angular momentum deficit is constant. Zero at one time is equivalent to rigid motion. |
+| `Saari.Mechanics.Acceptance.plane_spatial` | A transverse affine two-plane constraint on the **array of squared distances** suffices. This is different from physical planarity. |
+| `Saari.Mechanics.Acceptance.two_spatial` | Constant inertia suffices for two bodies. |
+| `Saari.Shell.Acceptance.physical_escape` | Four positive masses of total one, gravity one, cannot remain in the closed shell from 1 to 1.237 for the specified length of time. There is no constant-inertia assumption. |
+| `Saari.NewtonContact.Acceptance.contact_order` | For each body count, a single finite cutoff on derivatives at one time suffices for constant inertia for all masses and gravity. |
+| `Saari.NewtonContact.Acceptance.positive_change` | For a fixed body count a polynomial has positive derivative on a target inertia level exactly when inertia differs elsewhere on the interval. |
+
+[Contact.lean](Saari/Contact.lean) proves the finite-test theorem for any
+finite polynomial vector field. It closes a finite list of polynomials by
+Noetherianity and propagates the squared norm by a differential inequality
+in both time directions. [NewtonContact.lean](Saari/NewtonContact.lean)
+constructs all coordinates, verifies the lifted Newton equations and
+identifies the coefficients with any supplied tower of derivatives on the
+interval. The polynomial criterion requires no additional solution data.
+The tower version assumes the indicated derivatives exist. Analyticity
+off collisions supplies them in the mathematical application.
+
+[Detector.lean](Saari/Detector.lean) proves the polynomial derivative
+criterion by an induction that completes squares. The [mathematical
+explanation](../notes/detector.md) describes how the criterion relates to
+the unresolved step for general body counts.
+
+The proofs concern the supplied interval, including any endpoints, using
+derivatives within that interval. The extension to a complete orbit uses
+analytic ordinary differential equations outside this library. The
+numerical contact bound, the 1.28 shell, algebraic geometry, cluster limits,
+interval certificates and the unrestricted conjecture are outside this
+formalization.

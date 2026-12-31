@@ -1,0 +1,259 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.20in,vmargin=1.13in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Cool}{HTML}{ECF3F3}
+\definecolor{Pale}{HTML}{F8EFE8}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={When can two qubit channels transmit together?},
+pdfauthor={Open Physics},
+pdfkeywords={quantum information, qubit, quantum capacity, superactivation, Pauli noise, Lean 4},
+pdfsubject={Unassisted quantum capacity of finite-dimensional channels}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathcal N}
+\newcommand{\ee}{\mathrm e}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\title[Tests for qubit superactivation]{When can two qubit channels transmit together?\\
+\large Capacity tests and symmetric extensions}
+\author{Open Physics}
+\date{31 December 2026\quad$\cdot$\quad Research draft}
+\keywords{quantum capacity, antidegradability, Pauli channels, one-way distillation, coherent information}
+\begin{document}
+\begin{abstract}
+Can a pair of qubit channels transmit quantum information when
+each channel alone has zero quantum capacity?
+For the depolarizing channel with total Pauli error probability $q$,
+paired with half-amplitude damping, the joint capacity is positive
+exactly for $q<1/4$. More generally, one use of any qubit channel
+outside the antidegradable set and six damping uses suffice to
+violate the quadratic capacity test. We give a Lean proof of the
+operational threshold for the depolarizing pair.
+For arbitrary finite-dimensional channels we characterize zero
+capacity by comparisons of overlaps and by an operator inequality
+using only the receiver. We identify the dimension exponent of
+Bell fidelity with a critical conditional R\'enyi order.
+For independent Pauli errors we find the sharp leading change
+in coherent information when the error count is fixed at the
+rounded-down mean. A further reduction replaces depolarizing noise
+by a single irreducible projector at each even length.
+We give restrictions on the inputs, the number of compatible
+receivers and the Pauli degree of a successful test. These results
+leave open the solo sign at $q=4873/20000$ and the existence of
+a superactivating qubit pair.
+\end{abstract}
+\maketitle
+
+\section{The two decisions}
+\label{sec:introduction}
+
+A channel is a completely positive trace-preserving linear map.
+For a channel $T$, choose an isometry from the input to a receiver
+$B$ and an environment $E$ that realizes $T$ after $E$ is discarded.
+The output on $E$ defines the complementary channel $T^c$.
+For an input density matrix $\rho$ with purifying reference $R$,
+the coherent information is
+\[
+  I_c(\rho,T)= S(T(\rho))-S(T^c(\rho))
+              = S(B)-S(RB).
+\]
+Here $S(X)=-\operatorname{Tr}(\rho_X\log\rho_X)$ is von Neumann
+entropy. We use bits unless explicitly working in nats.
+A pure input always gives zero. The quantum coding theorem
+\cite{Devetak} gives the unassisted memoryless capacity
+\begin{equation}\label{eq:lsd}
+ Q(N)=\sup_{n\geq1}\frac1n\max_\rho I_c(\rho,N^{\otimes n}).
+\end{equation}
+A strict gain at a single length suffices. A converse must control
+all lengths and all input states, including entanglement across uses.
+Superactivation asks whether $Q(N)=Q(M)=0$ and $Q(N\otimes M)>0$
+can hold simultaneously. Examples in higher dimensions are known
+\cite{SmithYard}. We require both inputs and both outputs to be qubits.
+
+The distinction is particularly concrete for the depolarizing channel
+$D_q$, where $q$ is the total probability of a nonidentity Pauli.
+Write $A$ for the amplitude-damping channel that loses an excitation
+with probability one half. We have $Q(A)=0$. At
+$q=4873/20000=0.24365$, the following statements have different proofs
+and different logical status.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Question & Evidence\\
+\midrule
+Can the environment reproduce the receiver? & No, by \eqref{eq:extend}.\\
+Is $Q(D_q\otimes A)>0$? & Yes, by \eqref{eq:rail-cubic} and \cite{Goel}.\\
+Is $Q(D_q)=0$? & Undecided here.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two answers coincide, with opposite signs, for every qubit
+channel by Theorem~\ref{thm:six}. The third determines whether this
+particular pair superactivates. Figure~\ref{fig:interval} shows the
+separation of the relevant thresholds.
+
+\begin{figure}[ht]
+\centering
+\input{threshold-map}
+\caption{The upper bar marks Goel's three-use certificate.
+A different construction by Osman~\cite{Osman} uses many repetitions
+and reports a solo gain at $0.221448132226962043$. We reproduced
+the finite arithmetic of that bound separately. The two endpoints
+are closer than one point on the figure.
+The lower bar concerns the product with a fixed zero-capacity helper.
+The dashed line marks the proposed test.}
+\label{fig:interval}
+\end{figure}
+
+\subsection*{What is used and what is proved}
+
+Mergen~\cite{Mergen} states the universal partner and a filtered
+Pauli reduction. These turn the existence problem into the question
+whether any nonextendible two-qubit state has vanishing one-way
+distillable entanglement. We give a proof specific to the qubit case
+in Section~\ref{sec:partner} that bounds the number of damping inputs
+in Goel's quadratic test, using an explicit Fisher equality on the
+boundary~\cite{Iyer}. Section~\ref{sec:examples} gives exact matrices
+and the optimal threshold for one additional half erasure of any
+dimension. The size of a quadratic test should not be confused with
+the number of uses of a communication code.
+The single-site Gaussian construction of Ahmed et al.~\cite{Ahmed}
+gives the depolarizing range $q<3(1-1/\sqrt2)/4$. Near a capacity
+threshold, an arbitrarily large finite prefix of zero block maxima
+is consistent with positive capacity~\cite{Bhalerao}.
+
+\clearpage
+\subsection*{Reading guide}
+There are four ways to enter the argument.
+\begin{itemize}
+\item For the proposed pair, Section~\ref{sec:examples} evaluates both
+the two-use and the six-use tests. Section~\ref{sec:monogamy} gives a
+three-qubit inequality that prevents two compatible qubit channels
+from both failing the extension test.
+\item For a converse, Sections~\ref{sec:affinity} and
+\ref{sec:dimension} give all-length criteria using overlaps,
+operator norms or Bell tests. Section~\ref{sec:quaternion} reduces
+depolarization to guessing two parity bits from one real input.
+\item For the entropy approach, Sections~\ref{sec:shells}
+through~\ref{sec:partitions} replace independent noise by fixed
+counts. The error is of order $\sqrt n$ and we obtain the leading
+coefficient for the ordinary shell. Sections~\ref{sec:ranktwo}
+and~\ref{sec:orbits} explain why a constant gain on an irreducible
+projector need not lead to a positive rate.
+\item For restrictions on witnesses, compare Sections~\ref{sec:symmetric}
+and~\ref{sec:invariant}. The fully symmetric and total-spin-zero
+sectors have very different extension properties.
+Section~\ref{sec:cuts} bounds coherent information using one-qubit
+marginals of the purification. Section~\ref{sec:predictors} gives
+necessary conditions on observables, including a Pauli degree
+lower bound exponential in $1/\sqrt{1/4-q}$ near the endpoint.
+The appendix constructs a family with a diverging first positive
+block length.
+\end{itemize}
+
+\medskip
+\tableofcontents
+\clearpage
+
+\input{partner}
+\input{monogamy}
+\input{criteria}
+\input{rails}
+\input{diagonal}
+\input{affinity}
+\input{powers}
+\input{dimension}
+\input{quaternion}
+\input{quaternion-dual}
+\input{flip}
+\input{symmetric}
+\input{blocks}
+\input{large-spin}
+\input{shells}
+\input{partitions}
+\input{partition-sharp}
+\input{invariant}
+\input{ranktwo}
+\input{orbits}
+\input{cuts}
+\input{classical}
+\input{predictors}
+\input{obstruction}
+\input{degree}
+\input{degree-finite}
+\input{sos}
+
+\section{The remaining sign}
+\label{sec:remaining}
+
+For the proposed rational error probability, Section~\ref{sec:partitions}
+gives a particularly simple sequence. Take $n=60000j$ and $r=4873j$.
+The irreducible representation has four rows of lengths
+$j(45381,4873,4873,4873)$. The independent channel has zero capacity
+exactly when
+\[
+         \max_{P\ne0} I_c(P/\operatorname{Tr}P,T_{60000j,4873j})=o(j),
+\]
+where the maximum ranges over orthogonal projectors in the spin-zero
+space. This follows by restricting the established limit to that
+subsequence. The sign is a uniform entropy question on a sequence of
+known matrices. The restriction on the transpose of each one-qubit
+cut does not supply this bound. A state in the spin-zero space can
+be highly entangled across those cuts.
+
+At the boundary $q=1/4$, \eqref{eq:part-log-test} offers a test in
+the other direction. An unbounded excess over $\tfrac12\log_2 n$
+on the shell would prove positive capacity at every smaller error
+probability. Exact nonextendibility of each shell is insufficient
+for that excess. Even establishing this for depolarizing noise
+would leave the nonsymmetric Pauli distributions in
+Corollary~\ref{cor:decision}.
+
+\appendix
+\input{dephasing}
+\section*{Verification, provenance and scope}
+
+The \href{https://github.com/nazeeh111/open-physics/tree/main/problems/qubit-capacity}{project directory}
+contains the sources, exact computations and the scope of each
+formal result. The local Lean 4.19 library includes the two real
+matrix certificates, the flag coupling, finite entropy estimates
+with their stated hypotheses, and selected algebraic arguments.
+A separate Lean 4.35 check uses the operational definitions in
+Goel's development at revision \texttt{dabaf9e2cb3f}. It covers
+the physical damping map, the two-use ratio including the spectator,
+the six-use construction, the broadcast channel and both directions
+of the joint depolarizing threshold. The focused upstream compilation
+specializes Mathlib imports. The theorem bodies are unchanged.
+The source checklists specify the statements outside formal coverage.
+In particular, the proofs for arbitrary nonunital qubit channels,
+the asymptotic reductions and the analytic degree estimates here
+are mathematical arguments on paper.
+
+For the numerical statements, the finite certificates use integer
+and rational arithmetic except where an interval calculation is
+specified. The replay of the many-repetition margin is a separate
+test of the finite inequalities in that construction. The sign of
+the regularized solo capacity is not among its conclusions.
+The bibliographic notes identify related prior arguments and
+overlapping results. This research draft has not undergone external
+peer review.
+
+\input{references}
+\end{document}

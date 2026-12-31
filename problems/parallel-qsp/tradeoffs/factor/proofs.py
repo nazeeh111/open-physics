@@ -25,6 +25,10 @@ def build(target, pool, method, options, previous, steps, save):
 
         solver = Search(target, options["bits"], previous, options["interval"])
         return solver.run(500 if steps is None else steps, save=save)
+    if method == "polish":
+        from polish_search import solve
+
+        return solve(target, pool, options["bits"], previous, steps, save)
     insist(previous is None, "this method has no partial checkpoints")
     if method in ("rows", "cyclic"):
         from row_search import solve
@@ -175,6 +179,10 @@ def count_report(target, pool, proof, method, options, params):
     insist(
         type(proof.get("bits")) is int and proof["bits"] == bits, "different proof precision"
     )
+    if method == "polish":
+        from polish_check import verify
+
+        return verify(target, pool, proof, bits, params)
     if method == "triangle":
         import triangle_check
 

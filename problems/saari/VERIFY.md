@@ -1,0 +1,62 @@
+# Replaying the Saari results
+
+Run commands from `problems/saari` unless a section says otherwise. Use Python 3.10 or newer with assertions enabled. The source checks produce their own values and fail on an unmet condition. Exit status zero establishes the specific checks in the selected group. The logical passage between checks in the [mathematical proof](notes/geometry/README.md) needs a separate review.
+
+## A minimal independent experiment
+
+~~~sh
+python3 -B checks/jets/check.py
+python3 -B checks/jets/crosscheck.py
+python3 -B visualization/trajectory.py
+~~~
+
+These use only the standard library. The first encloses two exact roots, the second uses a separate dyadic implementation and the third regenerates the data in the viewer. The first 19 derivatives of inertia vanish in both examples. At order 20 the **Taylor coefficients** have opposite signs. For the increasing solution, check strict growth of inertia, strict decrease of the 1–3 distance and nonzero oriented volume for positive time through 2. Read the [proof of the enclosures](checks/jets/finite-jets.md) for the distinction between isolated roots, families and continuous-time integration.
+
+## Lean 4
+
+Use the [pinned project and replay instructions](lean/README.md). The ordinary build checks module boundaries. The final command puts the sources into one file and checks it again against Mathlib without importing compiled Saari modules. Compare the [axiom report](lean/axioms.txt). The report covers 20 project files and 47 declarations. Its three axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+The finite derivative theorem gives existence of a cutoff. The value computed by [bounds.py](checks/contact/bounds.py) comes from the separate [multiplicity argument](notes/contact.md). The algebraic exclusions in the spatial four-body proposal are outside the Lean library.
+
+## Four-body manuscript
+
+The symbolic calculations require SymPy and its dependencies. The largest projection compiles C++17 programs using `c++` or the executable named by `CXX`. Use a writable temporary directory. The original exact runs used Python 3.14 and a SymPy build identifying itself as 1.15.0.dev. Different versions can change the order of output, timings and expression formatting.
+
+~~~sh
+python3 -B verify.py --list
+python3 -B verify.py boundary curves projection
+python3 -B notes/geometry/check_units.py
+~~~
+
+Read the [case map](notes/geometry/README.md) before interpreting the outputs. The first two calculation groups check formulas and eliminations at complex boundary points. The third reconstructs a degree-1,500 resultant using 205 primes, treats the exceptional fibers and tests separation of projected shapes by their normalized mass product. The [proof of the projection](notes/geometry/rank-separation.md) explains why the modular nonvanishing tests have implications in characteristic zero. The additional units check exercises the normalization of the two inner modes.
+
+For a second calculation of parts of the largest projection, run the following in place of the projection group. It rebuilds the same input equations, adds determinant and pseudo-remainder checks and tests the slopes modulo a different prime. It does not independently derive the input equations from Newton’s law.
+
+~~~sh
+cd notes/geometry
+python3 -B crosscheck_rank.py
+~~~
+
+The [source archive](paper/saari-four-source.zip) also permits a limited replay without a clone. Extract it, change into the extracted `anc` directory and run `python3 -B verify.py boundary curves projection`. The archive contains the calculations for the technical manuscript. The viewer, other experiments, Lean project and guide are available in the repository.
+
+## Complete calculation groups
+
+From `problems/saari`, use `python3 -B verify.py` for the five standard groups, or `python3 -B verify.py all` for all six. The first run includes 41 commands and the second includes 52. Each group can be run individually, including on a machine where the most expensive run must be deferred.
+
+| Group | Commands | What to inspect |
+| --- | ---: | --- |
+| `mechanics` | 6 | Multiplicity bound, [longer shell](checks/shell/shell128.md), auxiliary identities and examples for cluster limits |
+| `jets` | 5 | Isolated initial states, mass families, independent dyadic enclosures, rejection tests and viewer data |
+| `boundary` | 13 | Higher-dimensional collision and infinity arguments, including paths, incidence and the null conic |
+| `curves` | 16 | Leading coefficients, resonances, exceptional mass and repeated-length cases |
+| `projection` | 1 | Five separation tests for the singular inner force |
+| `comparisons` | 11 | Earlier specializations and alternative calculations, included for comparison |
+
+A sampled identity test checks only the indicated inputs. A symbolic identity or an exact resultant has the scope justified by its hypotheses. Neither verifies omitted mathematical implications.
+
+## Additional checks
+
+- [Paper builds](paper/README.md) include an archive extraction, a clean TeX build and a comparison with the supplied PDF.
+- [Viewer and film](visualization/README.md) describe the frame accuracy and rendering dependencies. A floating-point DOP853 integration is a diagnostic.
+- [Discovery searches](checks/search/SEARCH.md) give the C++ and Python runs used to find candidates. The integer certificates use the stored boxes directly and have no dependency on the optimizer.
+- `python3 -B check_links.py` checks local Markdown destinations and paired math delimiters in the project.

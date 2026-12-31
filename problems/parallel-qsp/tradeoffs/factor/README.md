@@ -22,6 +22,13 @@ The [input](examples/window.json) has five root locations and 64 roots in total.
 
 The [price certificate](cases/five.json) proves this choice minimizes the product of the four norms. The amplitude cost is about **4.31414**. The [cyclic sweep](cases/sweep.json) is feasible under the same constraints and costs about **10,312.97**. Try `--backend cyclic` on a fresh output path to see the difference.
 
+For larger root inventories, [polish](POLISH.md) tries to improve the cyclic sweep and certifies any gain over the whole interval. It is an optional route. On a [1,024-site input](polish/mixed1024.json) this changes the amplitude cost from about 98.62 to an exact optimum of one.
+
+```sh
+python3 -BSO factor.py solve polish/mixed1024.json "$out/mixed.json" --backend polish --exact
+python3 -BSO factor.py verify polish/mixed1024.json "$out/mixed.json" --exact
+```
+
 ## Four ways to give the input
 
 All inputs have positive integer `k` and `q`, the number of slots and the amplitude degree cap. Root inputs require at least two slots. Use JSON integers for counts. Quote nonintegral numbers, for example `"3/7"` or `"-0.25"`. Avoid unquoted decimal numbers. Supply exactly one representation.
@@ -59,7 +66,7 @@ python3 -BSO factor.py solve examples/quota.json "$out/job.json" --resume
 python3 -BSO factor.py verify examples/quota.json "$out/job.json" --exact
 ```
 
-Each `--steps` limit counts complete strip phases for the triangle search or price iterations for the price search. Without a limit, the triangle search runs to completion and prices uses a budget of 500 iterations per invocation. Other methods can recheck completed records with `--resume` but save no intermediate search state.
+Each `--steps` limit counts complete strip phases for triangle, price iterations for prices or whole proposal passes for polish. Without a limit, triangle runs to completion, prices uses a budget of 500 iterations per invocation and polish makes at most two passes in total. Other methods can recheck completed records with `--resume` but save no intermediate search state.
 
 On resume, use the same input and output paths and a single writer. The reader first checks the old evidence. It keeps the saved solver settings and budget parameters unless you start a new output. You may change the per-invocation step limit. Verification can require a stronger certificate or recompute a different trial budget while leaving the file untouched. The input comparison ignores object-key ordering but checks array order and the spelling of rational strings.
 
@@ -74,6 +81,7 @@ The automatic policy takes one route. Override with `--backend NAME`. A request 
 | [triangle](../triangles/README.md) | At most three sites, counting unused capacity as one. Optional radius. | Up to six row norms and the full norm. Uses the supporting triangle or a boundary certificate. |
 | [rows](ROWS.md) | Few possible row types. Handles large binary counts and a radius. | A small LP produces prices and optional parity cuts. A separate reader checks every legal row. Raise `--row-limit` above its default 80 to admit larger lists. |
 | [cyclic](ROWS.md) | A fast comparison for any number of slots with a feasible radius. | Regenerates the count sweep and checks its cost. Can prove optimality in simple cases. |
+| [polish](POLISH.md) | Up to 256 slots, many real or complex sites, repeated counts, optional radius and spare capacity. | Reconstructs cyclic and verifies the selected count table. Every change strictly improves the continuous cost. Can certify an exact optimum in special cases. |
 | [prices](../prices/README.md) | Up to 256 slots, spare capacity, complex sites or prescribed degrees. | Verifies a tree of integer decisions and price cuts. `--interval` permits relaxed cuts and can speed up difficult ties. The dimension can make this expensive. |
 | [strip](../strip/README.md) | All real parts have square at most $1/2$ and all slots are full. | Exact endpoint products. Global search through 15 occurrences, or a direct optimum at cap one or two. |
 | [clusters](../clusters/README.md) | Full slots at real sites with most roots at two locations. | The complete search accepts up to 16 slots and 100,000 labeled distributions of the remaining sites before degree checks. |
@@ -83,7 +91,7 @@ The automatic policy takes one route. Override with `--backend NAME`. A request 
 | [carrier, mesh](../software/README.md) | Coefficients with a positive approximation allowance. | Checks the changed response, uniform bias, factors and compiled residual. Allocation claims concern that response. |
 | [plan](../software/plan.py) | Coefficients for a comparison of two estimators. | Checks both walk programs. Allocation claims concern the direct arm even if another arm wins on trial count. |
 
-For the first four methods `--bits t` requests an absolute log cost tolerance $2^{-t}$, with $8\le t\le4096$ and default 48. The rows method can give a wider global gap and the cyclic method generally certifies only a feasible cost. On verification `--bits` sets a minimum saved precision. Use a new file to solve at higher precision. `--probes` adds rational lower witnesses, including the full polynomial. A probe may approximate a stationary point or represent a cell left unresolved by subdivision. The norm upper bound covers the entire interval.
+For the first five methods `--bits t` requests an absolute log cost tolerance $2^{-t}$, with $8\le t\le4096$ and default 48. The rows method can give a wider global gap and the cyclic and polish methods generally certify only feasible costs. On verification `--bits` sets a minimum saved precision. Use a new file to solve at higher precision. `--probes` adds rational lower witnesses, including the full polynomial. A probe may approximate a stationary point or represent a cell left unresolved by subdivision. The norm upper bound covers the entire interval.
 
 ```sh
 python3 -BSO factor.py verify examples/near.json cases/tiny-48.json --exact
@@ -145,6 +153,8 @@ Under this assumption the [saved budgets](../planning/budgets.csv) give 4,035,15
 
 ```sh
 python3 -BSO tests.py
+python3 -BSO polish_tests.py
+python3 -BSO polish_study.py
 python3 -BSO comparison.py
 python3 -BSO row_study.py
 python3 -BSO replay.py
@@ -152,6 +162,7 @@ python3 -BO tests.py --generate
 ```
 
 * [tests.py](tests.py) checks valid, interrupted, damaged and re-priced requests. The last invocation also generates the numerical proposals.
+* [The polish study](POLISH.md#reproduction) checks ten root inventories and compares the optional route with 8,400 exact small partitions over 60 further inputs.
 * [comparison.py](comparison.py) rechecks [19 benchmark rows](cases/comparison.csv) from the saved evidence. Use `--make NEW_DIR` for a fresh run of the local searches and `--make NEW_DIR --resume` to continue. The six records from earlier studies remain read-only.
 * [row_study.py](row_study.py) independently enumerates 5,125,032 labeled allocations across 512 small inputs. It uses exact rational endpoint costs, checks 1,024 returned allocations and verifies finite divisors and sufficient budgets.
 * [replay.py](replay.py) reads 98 allocation certificates from the sibling studies and checks all 21 walk budgets across seven menus. This can take substantially longer than the first examples.

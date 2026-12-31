@@ -1,0 +1,55 @@
+\section{Checking the determinant selection}
+The finite checks concern the matrix argument in
+Section~\ref{sec:minor}. They illustrate its behavior when
+points coincide or nearly coincide, when both conjugate poles
+are selected, and when the maximizing minor is smaller than
+the full rank. They are independent of the proof of the uniform
+bound.
+
+For each matrix the program \texttt{minors.py} evaluates all
+minor sizes using the Cauchy determinant formula. After omitting
+identical duplicate rows, the squared determinant for a given
+row set $J$ and column set $I$ is
+\[
+ \frac{\prod_{l\in I}|b_l|^2
+       \prod_{j<k\in J}|\tau_j-\tau_k|^2
+       \prod_{l<h\in I}|w_l-w_h|^2}
+      {\prod_{j\in J}\eta_j^2
+       \prod_{j\in J,l\in I}|\tau_j-w_l|^2}.
+\]
+This identity follows by clearing the denominators and using
+alternation separately in the rows and columns.
+The sites and the two components of every candidate are rational.
+To enclose $|1-F(\tau_j)|$ the program uses integer square roots
+on the mesh $2^{-320}$. It requires the lower bound for the chosen
+minor to dominate the upper bounds for all competitors.
+
+The residues are computed directly by removing one pole from
+the product in \eqref{minor}. If $V=\sum_l|v_l|$ and the minor
+has order $k$, the checks require
+$|u_l|\le V+k$ and $|R(\tau_j)|\le(1+k+V)\eta_j$.
+The product and partial fractions are compared at all candidate
+points and at 35 additional complex arguments per matrix.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Cases & Matrices & Minors & Selected orders\\
+\midrule
+Empty, inactive and zero pole & 3 & 7 & $0,0,1$\\
+Nearby candidates & 4 & 60 & $1,1,1,1$\\
+Conjugate poles & 8 & 2640 & $2,2,4,4,4,4,3,3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, the nearby cases use a pole of weight $1/4$ at
+$1/4$ and the auxiliary pole at $-1$. Three candidates are
+$1/2\pm h$ and $1/2+\ii h$, for $h=2^{-j}$ with
+$j=20,40,80,140$. The fourth is $9/10$. The program checks
+$2{,}707$ minors in total and $601$ partial fraction evaluations.
+All 15 inputs are specified in the program. In the source bundle
+run \texttt{python3 -BSO anc/software/minors.py}. The determinant
+test uses Python~3.12 and only its standard library. It does not
+enumerate the possible maximizing points of arbitrary input lists.

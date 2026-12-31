@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The twentieth derivative · Four bodies under gravity</title>
+<style>
+:root{--paper:#f7f6f0;--ink:#102e30;--dim:#496568;--line:#c8d1ca;--hot:#a34220;--teal:#00665e;--base:#0c272d;--warm:#ffbc76;--aqua:#68ddd1}
+*{box-sizing:border-box}
+body{background:var(--paper);margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:var(--ink)}
+header,main,footer{width:min(1260px,92%);margin:auto}
+header{padding:32px 0 20px;display:flex;align-items:end;justify-content:space-between;gap:30px}
+.eyebrow,.badge,.fig,.axis{font:600 11px/1.5 ui-monospace,"SFMono-Regular",monospace;letter-spacing:.105em;text-transform:uppercase}
+.eyebrow{color:var(--teal);display:flex;align-items:center;gap:10px}
+.eyebrow svg{height:23px;width:26px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(36px,4.7vw,66px)/1.06 Georgia,serif;letter-spacing:-.042em;margin:12px 0 9px}
+h2{font:normal clamp(25px,2.3vw,32px)/1.12 Georgia,serif;letter-spacing:-.025em}
+p{max-width:70ch;color:var(--dim)}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,select{background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-weight:550;font-size:14px}
+button,summary,select{transition:background .15s}
+button:hover,select:hover{background:#dde8e1}
+:focus-visible{outline:3px solid #db7337;outline-offset:3px}
+.mode{display:flex;gap:2px;padding:3px;border-radius:8px;border:1px solid var(--line);white-space:nowrap;align-self:flex-end}
+.mode button{border:0}
+.mode button[aria-pressed=true]{background:var(--ink);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1.74fr) minmax(330px,1fr);align-items:stretch;border-block:1px solid var(--line);padding:22px 0;gap:clamp(20px,3vw,46px)}
+.viewport{position:relative;min-height:410px;flex:1;background:radial-gradient(ellipse at 56% 42%,#183b42,var(--base) 78%);color:#e6f1e8;overflow:hidden;border-radius:9px}
+#space{display:block;height:100%;width:100%;position:absolute;inset:0;touch-action:none;cursor:grab}
+#space:active{cursor:grabbing}
+#space:focus-visible{outline-offset:-4px}
+.left{display:flex;flex-flow:column;min-width:0}
+.row,.top,.bottom,.chartTitle,.legend,.transport,.toolbar,.toggle{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.top,.bottom{position:absolute;inset-inline:20px;pointer-events:none;color:#bed6d7}
+.top{top:17px}
+.bottom{bottom:16px;font:12px/1.3 ui-monospace,monospace;letter-spacing:0}
+.top button,.bottom button{pointer-events:auto;border-color:#547075;color:#f0f7f4;font-size:12px;padding:6px 9px}
+.viewport button:hover{background:#2e5359}
+.top button[aria-pressed=true]{color:#92eee3;border-color:#7ac5bc}
+.toolbar{gap:6px}
+.transport{margin-top:16px;gap:16px}
+#play{color:white;background:var(--teal);min-width:96px;padding:10px;font-variant-numeric:tabular-nums}
+#play:hover{background:#00544e}
+#clock{min-width:92px;font:500 15px/1.2 ui-monospace,monospace;text-align:right}
+input[type=range]{width:100%;min-width:0;margin:0;height:38px;accent-color:var(--teal)}
+.track{position:relative;display:flex;align-items:center;flex:1;min-width:0}
+.side{display:flex;flex-flow:column;gap:18px;justify-content:center}
+.chartTitle{margin-bottom:3px}
+.fig{color:var(--teal)}
+.orange{color:var(--hot)}
+.metric{font:normal clamp(27px,2.5vw,38px)/1.1 Georgia,serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap}
+sup{font-size:.62em;line-height:0}
+.value{display:flex;gap:9px;align-items:baseline;justify-content:space-between;margin-bottom:5px}
+.reading{font:500 14px/1.4 ui-monospace,monospace;color:var(--dim)}
+.plot{width:100%;height:112px;display:block;cursor:crosshair}
+.chart-block{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.chartTitle label{font:normal 17px/1.5 Georgia,serif}
+select{padding:5px 9px;font-size:13px}
+.toggle{font-size:13px;color:var(--dim);gap:5px;cursor:pointer}
+.toggle input{accent-color:var(--teal)}
+.legend{justify-content:start;flex-wrap:wrap;gap:9px 20px;color:var(--dim);font-size:13px;padding:0 0 4px}
+.legend b{color:var(--ink);font-size:14px}
+.sq{width:10px;height:10px;display:inline-block;border-radius:50%;margin-right:6px;border:1px solid #20353750}
+.footnote{font-size:14px}
+.statement{display:grid;grid-template-columns:.9fr 1.8fr;gap:40px;padding:26px 0 25px}
+.statement p{font-size:16px;color:var(--ink)}
+details{border-block:1px solid var(--line);margin-bottom:22px}
+summary{cursor:pointer;padding:14px 0;font-size:14px;font-weight:600;color:var(--teal)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:0 0 22px;font-size:14px}
+a{color:var(--teal);text-underline-offset:3px}
+footer{font-size:12px;color:var(--dim);padding-bottom:35px}
+@media(max-width:900px){header{flex-direction:column;align-items:start;gap:14px;padding-top:22px}.mode{align-self:start}.layout{grid-template-columns:1fr}.viewport{min-height:0;height:clamp(315px,68vw,470px);flex:none}.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 25px}.legend,.footnote{grid-column:1/-1}.statement{gap:22px}.metric{font-size:27px}}
+@media(max-width:590px){header,main,footer{width:92%}.layout{padding:16px 0;gap:20px}.side,.statement,.notes{display:flex;flex-direction:column;gap:15px}.viewport{height:clamp(325px,90vw,420px)}.top,.bottom{inset-inline:13px}.top{top:12px}.bottom{bottom:14px;flex-wrap:wrap;font-size:10px}.badge{font-size:10px}.mode{width:100%}.mode button{flex:1;font-size:13px}.transport{gap:9px}.toolbar{gap:4px}#clock{min-width:80px;font-size:14px}#play{min-width:76px}.plot{height:126px}.legend{gap:7px 12px}h1{font-size:36px}.statement{padding:21px 0}.reading{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="eyebrow"><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M3 20L9 3L25 12L16 23Z M9 3L16 23M3 20L25 12"/><g fill="currentColor"><circle cx="3" cy="20" r="2"/><circle cx="9" cy="3" r="2"/><circle cx="25" cy="12" r="2"/><circle cx="16" cy="23" r="2"/></g></svg> Open Physics &nbsp;/&nbsp; Four-body motion</div>
+ <h1>The twentieth derivative</h1>
+ <p>Three-dimensional Newtonian gravity can hide a change of shape from the first nineteen derivatives of the moment of inertia.</p></div>
+ <div class="mode" aria-label="Motion" role="group"><button id="change" aria-pressed="true">Changing shape</button><button id="square" aria-pressed="false">Rigid square</button></div>
+</header>
+<main>
+<section class="layout" aria-label="Interactive trajectory">
+ <div class="left">
+  <div class="viewport">
+   <canvas id="space" tabindex="0" role="img" aria-label="Orthographic view of four bodies about their center of mass. Drag or use arrow keys to rotate."></canvas>
+   <div class="top"><span id="tag" class="badge">Spatial orbit</span><div class="toolbar"><button id="paths" aria-pressed="true">Paths</button><button id="home">Reset view</button></div></div>
+   <div class="bottom"><span>⊕ Center of mass</span><span>Drag to turn the view</span></div>
+  </div>
+  <div class="transport">
+   <button id="play" aria-label="Play">▶ &nbsp;Play</button>
+   <div class="track"><input id="time" aria-label="Physical time" type="range" min="0" max="80" step="1" value="60"></div>
+   <output for="time" id="clock">t = 1.500</output>
+  </div>
+ </div>
+ <div class="side">
+  <div class="chart-block">
+   <div class="chartTitle"><span class="fig orange">01 &nbsp; Pair distance</span>
+    <select id="pair" aria-label="Highlighted pair"><option value="02">1 to 3</option><option value="01">1 to 2</option><option value="03">1 to 4</option><option value="12">2 to 3</option><option value="13">2 to 4</option><option value="23">3 to 4</option></select>
+   </div>
+   <div class="value"><div id="length" class="metric"></div><span class="reading" id="percent"></span></div>
+   <canvas id="distance" class="plot" role="img" aria-label="Selected distance over time"></canvas>
+  </div>
+  <div class="chart-block">
+   <div class="chartTitle"><span class="fig">02 &nbsp; Change in inertia</span><label class="toggle"><input id="log" type="checkbox">Log scale</label></div>
+   <div class="value"><div class="metric" id="drift"></div><span class="reading" id="i0"></span></div>
+   <canvas id="spread" class="plot" role="img" aria-label="Inertia minus initial inertia"></canvas>
+  </div>
+  <div><div class="legend" id="masses"></div><p id="about" class="footnote"></p></div>
+ </div>
+</section>
+<section class="statement">
+ <h2 id="headline"></h2>
+ <p id="story"></p>
+</section>
+<details>
+ <summary>How the positions and the tiny differences were checked</summary>
+ <div class="notes">
+ <p>For each body, square its distance to the center of mass, multiply by its mass and add the four results. This gives the scalar moment of inertia <i>I</i>. The orange segment marks a true spatial separation. Its projection can look shorter when the camera turns. Marker sizes are for visibility. The axes use the same scale and the camera uses no perspective.</p>
+ <p>The spatial example starts at a rigorously isolated root of nine equations. Time reversal cancels the odd derivatives. The first surviving term of <i>I(t) − I(0)</i> is approximately 2.09701 × 10<sup>−15</sup> <i>t</i><sup>20</sup>. Integer intervals bound all 81 frames, including the changes in inertia, before rounding for display. At zero the logarithm is undefined, so the log plot starts at 0.025.</p>
+ <p>The square uses four unit masses on a unit circle with squared angular speed 1/√2 + 1/4. Both examples set <i>G</i> to 1 and use their own mass and length units. Each switch fits the view to the chosen trajectory. Within each example the scale stays fixed over time.</p>
+ <p>Click a chart to seek, or step through the slider with the arrow keys. Open the local <a href="../checks/jets/finite-jets.md">certificate notes</a> for the starting data and <a href="trajectory.py">replay script</a> for the interval integration. This example rules out a finite test through order 19. The unrestricted conjecture requires constancy for an interval.</p>
+ </div>
+</details>
+</main>
+<footer>Saari’s conjecture &nbsp;·&nbsp; Four Newtonian point masses &nbsp;·&nbsp; Barycentric coordinates</footer>
+<script>
+"use strict";
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const palette=['#ffb463','#70e0c1','#beadff','#9ecfff'];
+const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const dt=data.dt, N=data.frames.length-1;
+const omega=Math.sqrt(1/Math.sqrt(2)+.25);
+const rigid=Array.from({length:N+1},(_,k)=>({q:palette.map((_,i)=>{
+ const a=omega*dt*k+i*Math.PI/2;return [Math.cos(a),Math.sin(a),0];}),delta:0}));
+let frame=60, mode=0, view, angle, tilt, center, radius, playing=false, last=0, start=0, paths=true, samples, deltas, lengths;
+const flat=(a,b)=>a.map((x,i)=>x-b[i]);
+const d3=(a,b)=>Math.hypot(...flat(a,b));
+const pair=()=>$('pair').value.split('').map(Number);
+function canvas(id){
+ const c=$(id), w=c.clientWidth,h=c.clientHeight,r=Math.min(3,window.devicePixelRatio||1);
+ if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){ c.width=Math.round(w*r); c.height=Math.round(h*r); }
+ const g=c.getContext('2d'); g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return [g,w,h];
+}
+function line(g,a,b,color,width=1,dashes=[]){
+ g.beginPath();g.setLineDash(dashes);g.moveTo(...a.slice(0,2));g.lineTo(...b.slice(0,2));
+ g.strokeStyle=color;g.lineWidth=width;g.stroke();g.setLineDash([]);
+}
+function disk(g,x,y,r,c){g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fillStyle=c;g.fill()}
+function paint(){
+ const [g,w,h]=canvas('space'), co=Math.cos(angle),si=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const scale=Math.min(w-66,h-106)/(radius*2);
+ const project=p=>{const [x,y,z]=flat(p,center), a=co*x+si*y, b=-si*x+co*y;
+ return [w/2+scale*a,h*.51-scale*(ct*z-st*b),ct*b+st*z];};
+ const q=samples[frame].q.map(project),o=project([0,0,0]),[i,j]=pair();
+ const step=mode?.5:1, extent=mode?2:5;
+ for(let k=-extent;k<=extent;k++){
+  for(let a of [0,1]){
+   const grid=(u)=>project([center[0]+step*(a?k:u),center[1]+step*(a?u:k),0]);
+   line(g,grid(-extent),grid(extent),'#afdcde17',.8);
+  }
+ }
+ if(paths)for(let t=1;t<=N;t++)for(let a=0;a<4;a++){
+  const col=palette[a];if(t<=frame || t%3!==0)line(g,project(samples[t-1].q[a]),project(samples[t].q[a]),col+(t<=frame?'cf':'4d'),t<=frame?1.8:1.2);
+ }
+ for(let [a,b] of edges)if(!(a===i&&b===j))line(g,q[a],q[b],'#d5ebee57',1,[4,4]);
+ line(g,q[i],q[j],'#ffb463',2.2);
+ const [x,y]=o;
+ disk(g,x,y,6,'#09252c');g.strokeStyle='#dce7e0';g.lineWidth=1;g.stroke();
+ for(let d of [1,-1])line(g,[x-3*(1+d),y-3*(1-d)],[x+3*(1+d),y+3*(1-d)],'#eef6f1');
+ const labels=[];
+ for(let a of [0,1,2,3].sort((a,b)=>q[a][2]-q[b][2])){
+  const [x,y]=q[a],size=w<450?6.3:8;
+  if(a===i||a===j){disk(g,x,y,size+4,'#0a2328');g.strokeStyle='#ffb463bc';g.stroke();}
+  const lit=g.createRadialGradient(x-size*.35,y-size*.45,size*.05,x,y,size);
+  lit.addColorStop(0,'#fffef3');lit.addColorStop(.4,palette[a]);lit.addColorStop(1,palette[a]+'a0');
+  disk(g,x,y,size,lit);
+  const offsets=[[16,-14],[-16,-14],[16,19],[-16,19],[0,-26],[0,27],[31,0],[-31,0]];
+  const score=([dx,dy])=>{
+   let v=Math.hypot(dx,dy);
+   for(let [px,py] of q.concat(labels,[o]))v+=Math.max(0,19-Math.hypot(x+dx-px,y+dy-py))*10;
+   if(x+dx<14||x+dx>w-14||y+dy<38||y+dy>h-30)v+=500;
+   return v;
+  };
+  const [dx,dy]=offsets.sort((a,b)=>score(a)-score(b))[0];
+  labels.push([x+dx,y+dy]);g.font='bold 14px ui-monospace, monospace';g.textAlign='center';g.textBaseline='middle';
+  g.lineWidth=3;g.strokeStyle='#113137';g.strokeText(a+1,x+dx,y+dy);g.fillStyle=palette[a];g.fillText(a+1,x+dx,y+dy);
+ }
+ const length=mode?.5:1; const x0=18,y0=h-52;
+ line(g,[x0,y0],[x0+length*scale,y0],'#d9eae2');
+ for(const x of [x0,x0+length*scale])line(g,[x,y0-3],[x,y0+3],'#d9eae2');
+ g.font='11px ui-monospace, monospace';g.textAlign='left';g.fillStyle='#d9eae2';g.fillText(length+' unit',x0,y0-11);
+}
+const superscript=n=>String(n).split('').map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]).join('');
+function plot(id,values,col,log=false){
+ const [g,w,h]=canvas(id), x0=51, x1=w-8,y0=10,y1=h-22;
+ const data=values.map(v=>log?(v>0?Math.log10(v):null):v), a=data.filter(v=>v!==null);
+ let low=Math.min(...a),high=Math.max(...a);
+ if(high===low){const pad=Math.max(.1,Math.abs(high)*.1);low-=pad;high+=pad;}
+ if(log){low=-50;high=-8;}
+ const xx=k=>x0+(x1-x0)*k/N, yy=v=>y1-(v-low)*(y1-y0)/(high-low);
+ g.font='11px ui-monospace, monospace';g.fillStyle='#456266';g.textAlign='right';g.textBaseline='middle';
+ for(let m=0;m<3;m++){
+  const v=low+(high-low)*m/2,y=yy(v);
+  line(g,[x0,y],[x1,y],'#ccd5ce',.9,m===1?[3,4]:[]);
+  let tick=log?'10'+superscript(v):v===0?'0':id==='spread'&&!mode?v.toExponential(1).replace('e-','e−'):v.toFixed(2);
+  g.fillText(tick,x0-6,y);
+ }
+ g.textAlign='center';for(const i of [0,N/2,N])g.fillText(String(i*dt),xx(i),h-8);
+ g.lineJoin='round';g.lineCap='round';g.beginPath();
+ for(let k=0;k<=N;k++)if(data[k]!==null)g.lineTo(xx(k),yy(data[k]));
+ g.lineWidth=2;g.strokeStyle=col;g.stroke();
+ line(g,[xx(frame),y0-3],[xx(frame),y1+3],col+'8a',1);
+ if(data[frame]!==null)disk(g,xx(frame),yy(data[frame]),4,col);
+}
+function paintAll(){
+ const val=lengths[frame],delta=deltas[frame], percent=(val/lengths[0]-1)*100;
+ $('time').value=frame;
+ $('clock').textContent='t = '+(frame*dt).toFixed(3);
+ $('length').textContent=val.toFixed(5);
+ $('percent').textContent=(percent>0?'+':'')+percent.toFixed(2)+'%';
+ const [c,e]=delta.toExponential(4).split('e');
+ $('drift').innerHTML=delta===0?'0':c+' × 10<sup>'+e.replace('-','−')+'</sup>';
+ $('i0').textContent=mode?'I₀ = 4':'I₀ ≈ '+data.inertia.toFixed(3);
+ paint();plot('distance',lengths,'#ab4b27');plot('spread',deltas,'#00665e',$('log').checked&&!mode);
+}
+function updatePair(){
+ const [i,j]=pair();
+ lengths=samples.map(p=>mode?((i-j)%2?Math.SQRT2:2):d3(p.q[i],p.q[j]));
+ paintAll();
+}
+function reset(){angle=mode?.3:.40;tilt=mode?.96:.43;paint()}
+function choose(k){
+ pause();mode=k;samples=k?rigid:data.frames;deltas=samples.map(f=>f.delta);
+ const all=samples.flatMap(f=>f.q);
+ center=[0,1,2].map(c=>{const u=all.map(p=>p[c]);return (Math.max(...u)+Math.min(...u))/2});
+ radius=Math.max(...all.map(p=>d3(p,center)));
+ $('tag').textContent=k?'Rigid rotation':'Spatial orbit';
+ $('change').setAttribute('aria-pressed',!k);$('square').setAttribute('aria-pressed',!!k);
+ $('log').disabled=!!k;
+ if(k)$('log').checked=false;
+ $('masses').innerHTML=(k?[1,1,1,1]:data.mass).map((m,i)=>'<span><i class="sq" style="background:'+palette[i]+'"></i><b>'+ (i+1) +'</b> · '+Number(m.toFixed(4))+'</span>').join('');
+ $('about').textContent=k?'Four equal masses. The square rotates uniformly, so every distance and the inertia stay fixed.':'Masses shown by body number. The drift is the absolute difference from the initial inertia, in the same units.';
+ $('headline').textContent=k?'A true relative equilibrium':'A nearly constant spread';
+ $('story').textContent=k?'The same rotation carries every body to its next position. Turn the view to see why a changing length on screen can still have a constant value in space.':'Body 3 approaches body 1 at the start. The other edges compensate so precisely that the first change in inertia appears at order twenty. By time 2, the increase is about 1.122 × 10⁻⁹. This motion fails the constant-inertia condition.';
+ reset();updatePair();
+}
+function seek(k){frame=Math.max(0,Math.min(N,Math.round(k)));paintAll()}
+function pause(){playing=false;cancelAnimationFrame(last);$('play').textContent='▶  Play';$('play').setAttribute('aria-label','Play')}
+function tick(t){if(!playing)return;const k=Math.min(N,Math.floor((t-start)/110));if(k!==frame)seek(k);if(k===N)pause();else last=requestAnimationFrame(tick)}
+$('play').onclick=()=>{
+ if(playing){pause();return}
+ if(frame===N)seek(0);playing=true;start=performance.now()-frame*110;
+ $('play').textContent='Ⅱ  Pause';$('play').setAttribute('aria-label','Pause');last=requestAnimationFrame(tick);
+};
+$('change').onclick=()=>choose(0);$('square').onclick=()=>choose(1);
+$('time').oninput=e=>{pause();seek(+e.target.value)};
+$('pair').onchange=updatePair;$('log').onchange=paintAll;
+$('paths').onclick=()=>{paths=!paths;$('paths').setAttribute('aria-pressed',paths);paint()};
+$('home').onclick=reset;
+const globe=$('space');let drag=null;
+globe.onpointerdown=e=>{globe.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt];globe.style.cursor='grabbing'};
+globe.onpointermove=e=>{if(!drag)return;angle=drag[2]-(e.clientX-drag[0])*.01;tilt=drag[3]+(e.clientY-drag[1])*.01;paint()};
+globe.onlostpointercapture=globe.onpointerup=()=>{drag=null;globe.style.cursor='grab'};
+globe.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();
+ if(e.key==='ArrowRight')angle+=.1;if(e.key==='ArrowLeft')angle-=.1;
+ if(e.key==='ArrowDown')tilt-=.1;if(e.key==='ArrowUp')tilt+=.1;paint()};
+for(const id of ['distance','spread']) $(id).onclick=e=>{pause();seek(N*(e.offsetX-51)/($(id).clientWidth-59))};
+choose(0);new ResizeObserver(paintAll).observe(document.querySelector('.layout'));
+</script>
+</body>
+</html>

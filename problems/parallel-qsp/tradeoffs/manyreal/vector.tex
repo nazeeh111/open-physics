@@ -1,0 +1,442 @@
+\section{Any fixed number of colors}\label{vector}
+We can work directly in $k$ colors for every fixed integer
+$k\ge2$, avoiding a binary restriction. Write
+\[
+ a_k=\frac{k-1}{4k},\quad
+ b_k=\frac1{k^2}\max_{0\le c<k}
+      \sum_{r=0}^{k-1}\max\{r/2,c\,\one_{\{r\ge c\}}\},\quad
+ c_k=\frac{\lfloor k(3k-1)/4\rfloor}{2k^2}.
+\]
+The maximum is over integers. The values of $b_k$ here,
+in Theorem~\ref{main} and in Section~\ref{binary} agree.
+Indeed the displayed sum cannot decrease on raising $c$
+by one when $2c<k$. One loses at most $c/2$ at $r=c$
+and gains one at each $c+1\le r\le 2c$. For $2c\ge k$
+the sum is $c(c-1)/4+c(k-c)$, with forward difference
+$k-1-3c/2$. Thus one optimizer is $\lceil 2(k-1)/3\rceil$.
+This is also the crossover of $r/2$ and $2r-k+1$, and
+$\sum_{r=c}^{k-1}(2r-k+1)=c(k-c)$.
+The limits of $a_k,b_k,c_k$ are $1/4,1/3,3/8$.
+
+\begin{theorem}\label{any}
+Fix $k\ge2$. With $\rho_{\max}\ge\rho_{\min}$ the ordered
+endpoint depth limits in \eqref{effective}, one has
+\[
+ \limsup_{n\to\infty}\frac{\log K_k(P)}{k\log n}
+ \le a_k+(b_k-a_k)\rho_{\max}+(c_k-b_k)\rho_{\min}.
+\]
+In particular
+\[
+ \log W_{\R}(n,k)
+        \le\left(\frac{\lfloor k(3k-1)/4\rfloor}{2k}+o(1)\right)\log n.
+\]
+The constructed allocation applies simultaneously on compact
+subsets of $I+\ii[-C,C]$ projecting onto $I$, for fixed $C$.
+\end{theorem}
+
+\subsection{A radial allocation by matchings}
+For a list let its discrepancy be the vector of counts minus
+the list size divided by $k$ in each coordinate. Each entry
+of color $j$ contributes the vector $e_j-\one/k$, with
+$e_j$ the $j$-th coordinate vector and $\one$ the vector of
+ones. Use the vectors
+\[
+ v_j(c)=c/k-\one_{\{j\le c\}},\quad
+   1\le j\le k,\quad 0\le c<k,\qquad
+ \mathcal V=\operatorname{conv}\{v(0),\ldots,v(k-1)\}.
+\]
+A list of size $d$ is called canonical if its discrepancy
+is $-v(d\bmod k)$. We need the description
+\begin{equation}\label{hull}
+  \mathcal V=\{w:\ \sum_j w_j=0,\quad
+                      w_1\le\cdots\le w_k\le w_1+1\}.
+\end{equation}
+Indeed the weights of $v(j)$ for $1\le j<k$ in such a vector
+are $w_{j+1}-w_j$, with the remaining weight on $v(0)$.
+In particular $-(k-j)/k\le w_j\le(j-1)/k$ throughout
+$\mathcal V$.
+
+\begin{lemma}\label{match}
+Start with an inward negative discrepancy $v(c)$, and take
+a radially ordered list on the two arms of a shell, at
+positions in an interval of log radius of length at most
+two. As the radius increases subtract the discrepancy of
+each encountered entry from the running vector $q$. For
+$\epsilon>0$ there is a coloring with the following properties.
+\begin{enumerate}
+\item After all $d$ entries the vector is
+$v((c+d)\bmod k)$. At all radii it is bounded in terms
+of $k$ alone. The partial discrepancies on each physical
+arm are $O_k(1+1/\epsilon)$.
+\item There is a function $q^*$ with values in $\mathcal V$
+such that on every subinterval of log radius the integrals
+of $q$ and $q^*$ differ by $O_k(\epsilon)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Divide the radial list into consecutive blocks of size $k$.
+Each full block uses each color once, giving the same
+entering vector $v(c)$ at the next block. The canonical order
+for a block is $c+1,\ldots,k,1,\ldots,c$. Use it for the
+final incomplete block and for every full block of log
+span greater than $\epsilon$. These blocks have the desired
+pointwise running vector.
+
+Filter the shorter full blocks by ordered type of physical
+arms, skipping all long blocks. In each filtered subsequence
+group successive blocks into batches of $k$ blocks. There are at most $2^k$ types. Give leftover
+blocks the canonical order. In each batch we will give
+each color each position exactly once. Thus a whole batch
+contributes zero discrepancy on each physical side.
+Together with the $O(1/\epsilon)$ long blocks, this gives
+the required partial bounds on the two sides. The order
+within a block also keeps the running vector bounded.
+
+Write $\ell_{i,r}$ for the log length after position $r$
+and before position $r+1$ in block $i$ of a batch,
+$1\le r<k$. Make a weighted bipartite graph from the
+blocks to the $k$ positions with weights
+\[
+                 w_{i,s}=\sum_{r=s}^{k-1}\ell_{i,r}.
+\]
+For each color, in canonical order, choose a maximum-weight
+perfect matching from the remaining edges and remove it.
+This is possible since the remaining graph is regular on
+two sides of equal size. For positive degree the neighbor
+condition follows by counting edges incident to any set
+of vertices on the left. The chosen matching places the
+current color in one position of each block.
+The scores $W_j$ of the successive matchings are nonincreasing
+in canonical order, since the set of eligible matchings
+only shrinks.
+
+Let $L$ be the sum of the log spans of these blocks.
+If $L>0$ the mean of $q_j$ over their spans is
+\begin{equation}\label{score}
+             v_j(c)+\frac1L\left(\frac1k\sum_h W_h-W_j\right).
+\end{equation}
+The discrepancy correction increases in canonical order
+and its range is at most one, since $0\le W_j\le L$.
+Thus the mean belongs to \eqref{hull}. In detail, within
+each part of the canonical order the coordinates increase,
+the jump of one at $c$ covers any decrease, and the
+range from the first to the last coordinate is at most
+one. When $c=0$ the same statement is immediate.
+
+Replace the profile on the internal spans of the batch
+by this mean. Leave the rest unchanged, ignoring all
+zero-length spans. A subinterval cuts at most two batches
+per type, and their spans total at most $2k\epsilon$ per
+type. This proves the integral claim. The construction
+allows repeated entries and tied radii.
+\end{proof}
+
+\input{matching-figure}
+
+For example, in Figure~\ref{fig:matching} the three lists of
+lengths in common units are $(4,1),(1,3),(2,2)$ and $c=1$.
+Their combined internal length is $13$. Formula~\eqref{score}
+gives the mean $(-22,8,14)/39$. The coordinates increase,
+sum to zero and have range $36/39<1$, so this vector lies
+in $\mathcal V$.
+
+\subsection{Local comparison in several colors}
+For a color $j$ let $S_{J,j}$ be its log minus $1/k$ of
+the combined log in the layer. We claim that the conclusions
+of Proposition~\ref{halved} hold with canonical totals and
+the component bounds
+\begin{equation}\label{kinterior}
+ -\frac{k-j}{2k}\log(1+m_x(D))-o(T)
+   \le S_{J,j}(x+\ii v)-B_{J,j}(x+\ii D)
+   \le \frac{j-1}{2k}\log(1+m_x(D))+o(T).
+\end{equation}
+All vector primitives and log differences have sum zero
+over colors. We detail the required modifications. Constants
+may depend on fixed $k$.
+
+Use the same isolated intervals. Require each core and
+outer interval, and the layer itself, to be canonical.
+In a shell take the core size modulo $k$ for $c$ and
+use Lemma~\ref{match}. For the free sites between maximal
+intervals in a core or layer use the following rule.
+When there is just one maximal interval, assign its
+surrounding free sites in physical order, skipping that
+interval, the continuation of the standard cycle after
+its canonical prefix. Thus for an interval with $h$ entries
+start at color $1+(h\bmod k)$. This realizes the multiset
+difference of the two canonical lists, with bounded partial
+discrepancies. With
+no such interval simply cycle. If there are two or more
+maximal intervals, each gap has many more than $4k$ free
+entries for large $n$ by the chord argument of
+Section~\ref{isolated}. Cut each gap into two parts of
+at least $2k$ entries each. The resulting consecutive
+pieces each include one maximal interval and at least
+$2k$ free entries. Give the pieces the totals prescribed
+by a single cycle through their combined lengths.
+Subtracting their included canonical totals leaves
+nonnegative counts for their free entries, each within
+two of the mean. Color those entries by whole cycles
+followed by the bounded remainder. This gives the desired
+overall canonical count with bounded primitive between
+maximal intervals.
+
+Reflect the shell entries and adjust by opposite artificial
+masses coordinatewise as in Section~\ref{isolated}. The
+primitive $D_0$ is bounded in terms of $k$, and \eqref{proxy}
+and \eqref{osc} hold componentwise with constants depending
+on $k$. In the short-short case use the integral assertion
+of Lemma~\ref{match} to place \eqref{armint} within
+$O_k(\epsilon)$ of $(\log2)\mathcal V$. The other two cases
+of Section~\ref{mirror} hold coordinatewise with the vector
+function $g$ obtained by the same interpolations. In
+particular $\sum_jg_j=0$.
+
+As before protect every second occurrence of each initial
+color in real order, now reserving these indices for the
+endpoint changes. For any two distinct colors $j,l$ the
+primitive for the difference of their counts on the
+remaining occurrences is within a bounded amount of
+$(D_{{\rm act},j}-D_{{\rm act},l})/2$. By \eqref{osc}
+the local pairing of Section~\ref{pairing} applies.
+A patch supplying $\gtrsim_* N$ original entries with
+$N\gtrsim_* T^a$ therefore supplies $\gtrsim_*N$ short
+disjoint pairs of those two colors. In the simultaneous
+selection argument count all the boundedly many color
+pairs and choices in the request multiplicity. Pairs
+from different patches or color pairs do not have to be
+disjoint before the selections. As in Section~\ref{changes}
+one deletes candidates meeting earlier selections.
+
+Swapping colors $j,l$ on a signed unit made from these
+two colors changes $S_{J,j}$ and $S_{J,l}$ by opposite
+unit potentials. No other component changes. This is half
+the effect on the signed log of a reversal in the two-color
+argument. Double the numbers of units where needed in
+the moment and transfer construction. In \eqref{moments}
+one may use the basis $e_j-e_k$, $j<k$, of the zero-sum
+space and meet the targets successively using these pairs.
+Use tolerance $\lambda/k$ per coordinate and a sufficiently
+small slot width in the first changes. The error in the
+last component is then at most $\lambda |F_Q|$.
+Consequently \eqref{better} holds with lower and upper
+leading terms respectively
+\[
+             -(k-j)L_0/k,\qquad (j-1)L_0/k.
+\]
+Both follow from the coordinate range of \eqref{hull}.
+The paid errors $C_gN_g+E$ apply as before.
+
+For the second changes prepare a transfer in each direction
+for every unordered pair at every charged request. At the
+witness compute the vector of incoming states of
+Section~\ref{changes} at height $R$. Its sum is zero.
+For each pair of strictly opposite signs, choose the
+transfer decreasing the positive component and increasing
+the negative one. Make no change for the other pairs.
+The simultaneous construction makes these disjoint changes
+feasible. When the state in color $j$ at a test exceeds
+the comparison threshold $E$, every nearby request has
+positive state in that coordinate at its witness. Thus
+all nearby changes involving $j$ use its decreasing
+direction. At the test's own charged lattice interval
+there is at least one negative component at the witness.
+Thus at least one pair involving $j$ uses this direction
+when the geometry permits a transfer. The sparse
+exceptional sizes where it does not are included in the
+thin-size bound of the same argument.
+The summed gain of \cite[Section 7]{Real} applies here.
+Indeed, its error bounds apply to arbitrary subfamilies
+of requests, and it uses a decrease exceeding $C_g+3$
+at the test's own interval, with one such request sufficient
+per charged size. The exceptional thin sizes and far errors
+can be summed over all $k-1$ possible pairs with $j$.
+Choose the individual tolerances smaller by this fixed
+factor. The reversed argument applies below the negative
+threshold. This proves the same cancellation of $C_gN_g$
+in each last excursion. Averaging the two bounds on $L_0$
+gives \eqref{kinterior}. All remaining comparisons follow
+coordinatewise from Section~\ref{changes}.
+
+\subsection{Adjustments at the endpoint contacts}
+We explain the integer adjustment needed for $k$ colors.
+Keep the same depth division as Section~\ref{profiles}.
+Apply the local comparison just proved in each ordinary
+layer, with the full list there. At a contact of depth $a$
+we can change the color counts by any prescribed bounded
+integer vector $m$ of sum zero, with vector log change
+\begin{equation}\label{contactk}
+          m\log\max(n^{-a},|z-e|)+o(T).
+\end{equation}
+At the reference the same choices have constant change
+up to $o(T)$. We now use indices protected from the interior
+operations. The use of protected indices permits these
+adjustments to the initial coloring after all local choices.
+
+To prove \eqref{contactk} take the shell at radius
+$r=n^{-a+o(1)}$ containing polynomially many entries
+as in Section~\ref{profiles}. It lies in the ordinary
+layers since $a$ is separated from the finitely many
+closed radial intervals. The shell's two physical parts
+can be considered separately. If every entry in it has
+clearance $\ge r n^{-o(1)}$, use individual entries of
+any prescribed source color, available in the protected
+part of at least one physical interval by \eqref{osc}.
+Otherwise after extraction one shell entry has clearance
+$\le r n^{-\nu}$ for fixed $\nu>0$. The chord with the
+nearest endpoint probe supplies a fixed multiple of a
+polynomially large mass $N$ in an interior interval at
+comparable endpoint distance. This interval lies in an
+ordinary layer. On the protected occurrences the difference
+of any two initial color primitives again satisfies
+\eqref{osc}. Pair as in Section~\ref{pairing} to get
+$\gtrsim_*N$ such opposite pairs at separations $O_*(r/N)$.
+The packing estimate is exactly that used in
+\cite[Section 9]{Real}. Apply the signed selection of
+\cite[Section 4]{Real} and swap the two colors on the
+selected list. Its unit log is
+$\log\max(r,|z-e|)+o(T)$ by letting the selection tolerance
+decrease sufficiently slowly. This realizes either unit
+count change $e_j-e_l$. Boundedly many such selections
+are disjoint by deleting earlier uses, since each has
+size $o(N)$ for fixed tolerance.
+
+For the reference, if every color has enough protected
+entries of clearance at least $n^{-o(1)}$, single changes
+suffice by subtracting $\log\max(1,|t|)$ at those entries.
+Otherwise after extraction some color has a positive
+fraction of all entries in the protected set at clearance
+$\le n^{-\nu}$ for fixed $\nu>0$. The removed radial
+intervals have $o(n)$ entries, by the endpoint count
+bound applied at the closest endpoint probe. Thus each
+color has $\gtrsim_k n$ protected entries in the ordinary
+layers. The same endpoint count bound leaves a positive
+fraction of the low-clearance entries in a fixed interior
+interval, as in \cite[Section 9]{Real}. Use a subinterval
+with a fixed positive fraction of the full count and
+packing $O_*(nv)$ at distance $v$ of any test. The same
+pairing and signed selections at unit scale therefore
+work for all color pairs. This reference can be kept
+disjoint from the finitely many contact shells. In the
+singleton case positive contact depths have polynomially
+small clearance by the triangle inequality and cannot
+use high-clearance reference entries.
+
+These choices can be made at arbitrarily small fixed
+interior tolerance, then by diagonalization. More precisely,
+the number of contacts and all required counts are fixed
+before letting $n$ tend to infinity. For fixed interior
+tolerance the pairing constants and selection constants
+are fixed and the selection tolerance can decrease slowly
+enough that the errors are $o(T)$, since all clearances
+are $\gtrsim n^{-2}$. Take the interior tolerance to zero
+afterwards. All selections permit the bounded local shifts
+of Section~\ref{profiles}.
+
+\subsection{The vector of endpoint profiles}
+Process each endpoint separately from greater to smaller
+depth as in Section~\ref{profiles}. Before the contact
+changes, use the comparison primitives for the ordinary
+layers and the actual primitives on radial lists. Write
+$G$ for the vector sum with constant continuations. The
+vector slope is
+\[
+      Q_e(t)=G(e-n^{-t})-G(e+n^{-t})
+                            -\sum_{a>t}m_a
+\]
+where the sum includes the integer changes at deeper
+contacts of this end. At the deeper boundary of a radial
+interval, this is minus the discrepancy of all deeper
+entries with the accumulated integer corrections. Use a
+change at the preceding contact to set it to $v(c)$,
+where $c$ is the number of deeper entries modulo $k$.
+This requires an integer vector of sum zero. If the first
+division interval is radial the entering vector is already
+correct by the canonical total of the innermost layer.
+Color the radial interval by Lemma~\ref{match} in the
+log depth variable, taken from deep to shallow with
+tolerance $\kappa^3$. The integrated replacement error
+is $O_k(\kappa^3)$ on every partial interval. The short
+margins cost the same order by bounded primitive oscillation.
+
+On each other division interval of length $l$ let $M$
+be its mean slope before the change at the deeper contact,
+and $Y$ the sum of the integrals so far on division intervals
+of this other kind only. Round $M+Y/l$ to a zero-sum
+integer vector $m$ with coordinate errors at most one.
+This is possible by rounding down and raising the required
+number of entries by one. The change $-m$ in the slope
+leaves $\|Y+l(M-m)\|_\infty\le l$. At the first interval
+without a deeper contact simply use the unadjusted slope,
+which is bounded by the innermost primitives. All full and
+partial integrals accumulated on intervals of this kind
+remain $O_k(\kappa)$. Indeed on a single such interval the
+slope has bounded oscillation because at most two ordinary
+primitives vary there. The partial integral differs by
+$O_k(l)$ from linear interpolation of the two cumulative
+end values. Although the required shifts can depend on
+the smallest positive division length, this length is
+fixed independently of $n$. Induction over the finite
+division gives a finite bound on all capacities, depending
+only on the chosen division and $k$. Finally correct the
+total counts to canonical totals at the reference.
+
+Transport the profile from each radial interval to the
+coordinate $u_e$ as in Section~\ref{profiles}, and use zero
+elsewhere. Truncate above $\rho_e$ as before. Indeed beyond
+the last root depth there are no deeper entries or contacts,
+so the original slope is zero on radial pieces there.
+The replacement estimate for partial integrals allows
+truncating the approximate profile, also in this vector
+case. The result is a function $Q_e^*:[0,1]\to\mathcal V$
+at each end. It is zero above $\rho_e$.
+
+Let $F_j$ be the log modulus of the monic factor in color
+$j$, $F$ the full log modulus. The comparison at the
+height $H$ in Section~\ref{profiles} now gives, with
+$\beta_j=(j-1)/(2k)$ and test-independent constants
+$\sum_j c_j=0$,
+\[
+      \frac{F_j(z)-F(z)/k-c_j}{T}
+       \le \int_0^u Q^*_{e,j}(a)\,\dd a
+                            +(1-u)\beta_j+o(1).
+\]
+Here \eqref{kinterior} and \eqref{interiorbudget} give
+the last term before the error. As in
+Section~\ref{binary} this is enough to bound the sum of
+the separate maxima by integrating the coordinatewise
+maximum of the two profiles and $\beta$.
+
+\subsection{The exact finite envelope}
+By convexity it suffices at each parameter value to
+maximize over the vertices $v(c),v(d)$ of \eqref{hull}.
+When both profiles vanish the mean of the coordinatewise
+maxima is $a_k$, and with one profile it is at most $b_k$.
+With two profiles write $0\le c\le d<k$ and $r=j-1$.
+Multiplying the sum over colors by $k$ gives
+\[
+         S(c,d)=\sum_{r=0}^{k-1}
+                \max\{r/2,c\one_{\{r\ge c\}},d\one_{\{r\ge d\}}\}.
+\]
+At a maximum we can assume $2c\ge d$ and $2d\ge k$.
+If $2c<d$, raising $c$ by one loses at most $c/2$ at
+$r=c$ and gains one at each $c+1\le r\le2c$. This is
+nondecreasing even for $c=0$. Likewise if $2d<k$ raise
+$d$ by one, with the analogous gains at $d+1,\ldots,2d$.
+Do the latter first and then the former.
+
+In this range,
+\begin{align*}
+ 2S(c,d)&=\frac{c(c-1)}2+2c(d-c)+2d(k-d)\\
+ &=\frac{k(3k-1)}4-(c-k/2)^2-\frac{c-k/2}2
+                          -2\left(d-\frac{k+c}2\right)^2 .
+\end{align*}
+Since $c-k/2$ is integral or half-integral, the two terms
+involving it together are nonpositive. Taking
+$c=\lfloor k/2\rfloor$ and $d=\lfloor(k+c)/2\rfloor$
+meets the range constraints and loses at most $1/2$.
+Thus the exact maximum of $2S$ is $\lfloor k(3k-1)/4\rfloor$.
+Dividing by $2k^2$ and integrating gives Theorem~\ref{any}.
+The construction of profiles at a test extends to the
+stated compact sets by the same height argument as before.
+\qed

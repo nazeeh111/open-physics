@@ -2,6 +2,46 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+## Can a wave through thousands of cells improve the Weaire–Phelan foam?
+
+**[Kelvin Atlas](https://nazeeh111.github.io/open-physics/)** · [Kelvin’s problem](problems/kelvin/README.md) · [What the proofs assume](problems/kelvin/references/jeong.md)
+
+[![Kelvin Atlas. The eight cells of a Weaire–Phelan repeat separated to show their shared walls.](problems/kelvin/visual/kelvin-atlas.png)](https://nazeeh111.github.io/open-physics/)
+
+A wave can hide from every test on a single repeating block. A [conditional stability argument](problems/kelvin/proofs/directions.md) covers every wavelength, including waves that never repeat. The [interactive atlas](https://nazeeh111.github.io/open-physics/) lets you separate the cells, change the wavelength and inspect the bounds between samples.
+
+[Two area calculations](problems/kelvin/checks/area.md) enclose a curved construction. The tighter interval gives **5.28833899341920939565678…** per unit-volume cell. A [finite approximation theorem](problems/kelvin/proofs/finite.md) also applies to nonperiodic partitions. The construction misses 5.28833 and the global minimum remains open.
+
+[Proofs and calculations](problems/kelvin/README.md) · [Verification record](problems/kelvin/reviews/README.md) · [Reproduce the results](problems/kelvin/REPRODUCE.md) · [Download the research files](https://github.com/nazeeh111/open-physics/raw/refs/heads/main/problems/kelvin/output/Kelvin-research.zip)
+
+---
+
+## Can four bodies change shape at constant inertia?
+
+**[Saari’s conjecture in space](problems/saari/README.md)** · Proposed four-body proof for arbitrary positive masses · General case open
+
+[![A Newtonian tetrahedron changes shape. One edge shortens by 12.07 percent while inertia increases by just over one billionth.](problems/saari/visualization/tetrahedron.gif)](problems/saari/visualization/README.md)
+
+The first **19 derivatives** of inertia vanish exactly at the start of this orbit. One edge shrinks by **12.07%**. The twentieth derivative gives away the change. Two independent interval calculations certify that inertia increases throughout the animation.
+
+The spatial four-body manuscript is open for review. Lean verifies the mechanical reductions, a bound on how long a tetrahedron can remain nearly regular, and a polynomial test for changing inertia. The full algebraic argument awaits independent verification.
+
+[Illustrated guide](problems/saari/paper/inertia.pdf) · [Technical paper](problems/saari/paper/saari-four.pdf) · [Proof map](problems/saari/notes/geometry/README.md) · [Lean 4](problems/saari/lean/README.md) · [Replay the checks](problems/saari/VERIFY.md)
+
+---
+
+## Can two zero-capacity qubit channels transmit together?
+
+**[The qubit superactivation problem](problems/qubit-capacity/)** · Exact threshold for a fixed pair · General case open
+
+[![The depolarizing channel with half damping has positive capacity below 25 percent total Pauli error. The depolarizing channel's solo sign at 24.365 percent is open.](problems/qubit-capacity/paper/threshold-map.png)](problems/qubit-capacity/)
+
+At **24.365% total Pauli error**, the depolarizing link can transmit quantum information when paired with half-amplitude damping. The damping link has zero capacity alone. If the depolarizing link does too, this pair answers the question. [Lean verifies the joint threshold](problems/qubit-capacity/checks/goel/Threshold.lean) and isolates the missing solo inequality.
+
+[Research paper](problems/qubit-capacity/paper/capacity.pdf) · [Reproduce the two tests](problems/qubit-capacity/checks/README.md) · [Formal coverage](problems/qubit-capacity/lean/README.md) · [Literature audit](problems/qubit-capacity/PRIOR.md)
+
+---
+
 **[Yang–Mills spectra from Euclidean measurements](problems/yang-mills-existence-mass-gap/transfer/README.md)** · How much can an entire time slice remember when every pair of links looks nearly independent? A [sharp correlation theorem](problems/yang-mills-existence-mass-gap/transfer/output/pdf/angles.pdf) gives the exact answer for ordered lists and a [gapless example](problems/yang-mills-existence-mass-gap/transfer/checks/angles.py) shows why individual measurements can mislead. The [lattice paper](problems/yang-mills-existence-mass-gap/transfer/output/pdf/band.pdf) computes the first physical band at strong coupling. The four-dimensional continuum mass gap remains open.
 
 **How much correlation can two complementary measurements reveal?** For a qubit and a qutrit, their two classical mutual informations sum to at most the quantum mutual information. The [computer-assisted preprint](problems/cqc-2x3/paper/cover.pdf) proves this for every rank and characterizes equality. [Six-page guide](problems/cqc-2x3/paper/reader.pdf) · [Check an example](problems/cqc-2x3/README.md#check-all-six-ranks) · [Proof and formal status](problems/cqc-2x3/README.md)
@@ -21,6 +61,8 @@ At three root locations, [six norm evaluations](problems/parallel-qsp/tradeoffs/
 For [arbitrary complex roots](problems/parallel-qsp/tradeoffs/saving/saving.pdf) the worst optimal product of the factor norms grows at most as $(Cq^{1-c})^{k-1}$, with absolute $c>0$ and $C$. The exact power is open. In a separate [copy estimation problem](problems/parallel-qsp/tradeoffs/copies/copies.pdf), a degree-132 spectral window requires between 1,692,801 and 1,693,300 copies at error 0.01 and 95% confidence, allowing any joint measurement.
 
 With two factors and **all roots real**, the [sharp worst power is one half](problems/parallel-qsp/tradeoffs/realroots/realroots.pdf). This includes repeated roots and roots outside the interval. For [at most four distinct locations](problems/parallel-qsp/tradeoffs/leading/leading.pdf), even if complex, the leading term is $3.68343057\ldots$ times the square root of the amplitude degree. A different [all-width theorem](problems/parallel-qsp/tradeoffs/exterior/exterior.pdf) gives the sharp degree exponent when all nearby roots lie in outward sectors.
+
+With [many factors and real roots](problems/parallel-qsp/tradeoffs/manyreal/manyreal.pdf), the worst logarithmic cost divided by $k\log q$ lies between $1/4-o(1)$ and $1/3+o(1)$ when both parameters grow. The [factorizer](problems/parallel-qsp/tradeoffs/factor/POLISH.md) now supports a resumable search with a continuous check against cyclic assignment. For a [Gaussian purity window](problems/parallel-qsp/tradeoffs/factor/purity/purity.pdf), two rank-four spectra determine the largest positive and negative trace errors.
 
 [One quartic, four exact costs](problems/parallel-qsp/tradeoffs/comparison/README.md) shows how a positive mixture, a signed sum and an extra slot reduce the weight of the same polynomial approximation task. [A short certificate](problems/parallel-qsp/tradeoffs/twosites/README.md) determines the hardest multiplicity split between two root locations at degree $10^{24}$.
 
@@ -148,6 +190,8 @@ The [pair spectrum](problems/seven-qubit-qutrit/spectrum/spectrum.pdf) bounds ho
 
 [Tensor border rank in the pair kernel of a seven-qubit code](problems/seven-qubit-qutrit/border/border.pdf) rules out any nonzero limit of sums of three product states among directions missed by the code, its spin reversal and their weight-two Pauli images. The [plane test](problems/seven-qubit-qutrit/border/checks/README.md) can exclude all complex superpositions of three specified states. Code existence remains open. [Illustrated guide](problems/seven-qubit-qutrit/border/README.md) · [Source and checks](problems/seven-qubit-qutrit/border/arxiv/border.tar.gz)
 
+[Local fields and pair constraints for a qutrit in seven qubits](problems/seven-qubit-qutrit/fields/fields.pdf) proves a lower bound after measuring one qubit and gives a graph test for states the error images could miss. The [calculator](problems/seven-qubit-qutrit/fields/checks/README.md) can exclude a whole complex span. The code question remains open. [Illustrated guide](problems/seven-qubit-qutrit/fields/README.md) · [Source and checks](problems/seven-qubit-qutrit/fields/arxiv/fields.tar.gz)
+
 [P14 · Statement](RESEARCH_PLAN.md#p14) · [Paper](problems/seven-qubit-qutrit/paper/qutrit.pdf) · [Exact checks](problems/seven-qubit-qutrit/checks/README.md) · [Lean 4 coverage](problems/seven-qubit-qutrit/lean/README.md) · [LaTeX and certificates](problems/seven-qubit-qutrit/paper/arxiv/qutrit.tar.gz)
 
 [Complementary quantum correlations on a qubit and a qutrit](problems/cqc-2x3/paper/cover.pdf) gives a **computer-assisted proof for every state and every allowed pair of bases**. The two classical mutual informations sum to at most the quantum mutual information. The preprint characterizes equality and bounds the gap from below by an explicit positive fraction of quantum mutual information when both qubit readouts are biased. The earlier bounds below remain available.
@@ -216,6 +260,9 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
+- [`problems/kelvin/`](problems/kelvin/README.md) holds Kelvin Atlas, the all-frequency comparison, finite-perimeter bounds and reproducible certificates.
+- [Saari’s conjecture](problems/saari/README.md) includes the proposed spatial four-body proof, a validated near miss, exact algebraic calculations and Lean 4 theorems.
+- [`problems/qubit-capacity/`](problems/qubit-capacity/) covers qubit superactivation, fixed error weights, the exact damping-pair threshold and the remaining solo question.
 - `problems/parallel-qsp/` holds the direct factorization study and the [accuracy and measurement tradeoffs](problems/parallel-qsp/tradeoffs/README.md), with optimizers, certificates and Lean proofs.
 - `problems/multivariable-qsp/` holds the single-entry synthesis theorem, Lean proof and executable certificates.
 - `problems/cqc-2x3/` holds the all-rank complementary correlations proof, earlier papers and executable certificates.

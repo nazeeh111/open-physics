@@ -1,0 +1,200 @@
+\subsection{Every power between zero and one}
+\label{sec:powers}
+
+The comparison has an asymmetric form with a free exponent.
+Define
+\[
+ H_s(B,D)=\operatorname{Tr} B^s D^{1-s}\qquad(0<s<1).
+\]
+For positive semidefinite $B,D$ and a rectangular matrix $X$ with
+rows supported on $B$ and columns on $D$ define
+\[
+ K_s(B,D;X)=\|B^{(s-1)/2}X D^{-s/2}\|_2^2.
+\]
+Use inverses on the respective supports and the Hilbert--Schmidt norm.
+The support convention holds automatically for a positive two-by-two
+block matrix with diagonal $B,D$ and upper right corner $X$.
+
+\begin{theorem}\label{thm:powers}
+Fix any one $s\in(0,1)$ and a finite-dimensional channel $N$.
+The following assertions are equivalent.
+\begin{enumerate}
+\item $Q(N)=0$.
+\item For every $T=N^{\otimes n}$ and pair of unit vectors $x,y$,
+\begin{equation}\label{eq:skew-aff}
+ H_s(T(xx^*),T(yy^*))\geq
+ H_s(T^c(xx^*),T^c(yy^*)).
+\end{equation}
+\item At every length, for every positive block input,
+\begin{equation}\label{eq:powers-block}
+ \begin{pmatrix}B&X\\X^*&D\end{pmatrix}\succeq0
+ \ \Longrightarrow\
+ K_s(T(B),T(D);T(X))\leq H_s(T(B),T(D)).
+\end{equation}
+\end{enumerate}
+In either inequality a factor $\exp(o(n))$ on the larger side,
+uniform over the inputs, gives the same criterion.
+\end{theorem}
+
+\begin{proof}
+We first prove necessity of~\eqref{eq:skew-aff}. Write $a_B,a_E$ for
+the two overlaps there. Suppose $a_B<a_E$. A suitable bias of the
+two prior probabilities selects the exponent $s$.
+
+For positive matrices $P,R$ write $e(P,R)$ for the minimum sum of
+the two weighted errors when the weights are already included in the
+matrices. We use the bounds
+\begin{equation}\label{eq:weighted-test}
+ \tfrac12\sum_{ij}\min(p_i,r_j)|\langle u_i,v_j\rangle|^2
+    \leq e(P,R)\leq H_s(P,R),
+\end{equation}
+where $p_i,u_i$ and $r_j,v_j$ are the respective spectral data.
+The first follows by splitting each inner product by the two
+optimal decision projections as in~\eqref{eq:affinity-tests}.
+For the second, put $C=R+(P-R)_+$, so $C\succeq P,R$.
+Using operator monotonicity of both powers gives
+\[
+ \operatorname{Tr}P-H_s(P,R)
+ \leq\operatorname{Tr}P^s(C^{1-s}-R^{1-s})
+ \leq\operatorname{Tr}C^s(C^{1-s}-R^{1-s})
+ \leq\operatorname{Tr}(P-R)_+ .
+\]
+The minimum error is $\operatorname{Tr}P-\operatorname{Tr}(P-R)_+$.
+
+Use the two unweighted environment states in~\eqref{eq:weighted-test}.
+On index pairs with $p_i r_j>0$ put probability
+$p_i^s r_j^{1-s}|\langle u_i,v_j\rangle|^2/a_E$.
+Let $d,V$ be the mean and variance of $\ln(p_i/r_j)$ under this law.
+For the pure inputs $x^{\otimes m},y^{\otimes m}$ take respective
+prior weights $e^{-md},1$, of sum $Z_m$. The optimal normalized
+receiver and environment errors then satisfy
+\[
+ p_B\leq Z_m^{-1}e^{-msd}a_B^m,\qquad
+ p_E\geq(2Z_m)^{-1}e^{-msd}a_E^m\exp(-\sqrt{mV}).
+\]
+Indeed the weighted log likelihood ratio for the product law is a
+centered sum with variance $mV$. The minimum of the two weights
+divided by their weighted geometric mean is at least the exponential
+of minus the absolute log ratio. Jensen and Cauchy--Schwarz give the
+bound, with terms off the common support discarded.
+For large $m$ we have $-\log_2(1-p_E)>h_2(p_B)$ by the strict
+exponential gap, including the case $a_B=0$. The binary conditional
+entropy bounds used above work with these priors as well, replacing
+each half-state by its weighted state. Hence the average input
+has positive coherent information.
+
+Conversely, positive capacity gives an isometric qubit code with
+decoded Bell fidelity arbitrarily close to one. The elementary
+reduction to a qubit is given below in Section~\ref{sec:quaternion}.
+The two basis vectors then give distinguishable receiver marginals,
+so $a_B$ tends to zero. One can see this without dimension-dependent
+continuity by measuring the decoded bit: the quantity $H_s$ increases
+under channels, by Lieb concavity and the partial trace argument
+of Theorem~\ref{thm:affinity}. The original environment states
+converge to one another in trace norm, since in a purification the
+Bell component on reference and decoded qubit has squared norm
+tending to one. The normalized projection onto that component is
+a product with the remaining registers. Restricting the reference
+to either basis outcome transfers the trace-norm estimate, at a
+cost of at most two. Thus $a_E$ tends to one by~\eqref{eq:weighted-test}.
+This contradicts~\eqref{eq:skew-aff}.
+
+For the block formulation first take a rank-one block generated
+by the column $(x,y)^{\mathsf T}$. In Schmidt decompositions of
+the two isometric channel images the $(i,j)$ entry of $T(xy^*)$
+between the receiver bases is the product of the two Schmidt
+coefficients times the overlap of the two environment vectors
+in reverse order. Substitution yields
+\[
+ K_s(T(xx^*),T(yy^*);T(xy^*))=H_s(T^c(xx^*),T^c(yy^*)).
+\]
+The two sides in~\eqref{eq:powers-block} scale identically under
+independent rescaling of $x,y$, so normalization is immaterial.
+For a general positive block sum its rank-one decompositions.
+The right side is jointly concave and the left jointly convex,
+both homogeneous of degree one. For the latter assertion use
+\[
+ K_s(B,D;X)=\sup_Z\left(2\operatorname{Re}\operatorname{Tr}Z^*X
+               -\operatorname{Tr}Z^* B^{1-s}Z D^s\right)
+\]
+by completing squares, and apply Lieb concavity for each fixed $Z$.
+This proves equivalence including singular blocks. Finally, any
+strict violation at a fixed length can be raised to any tensor
+power. Both sides multiply, which proves the assertion on slack.
+\end{proof}
+
+\subsection{An inequality on the receiver alone}
+\label{sec:geometric}
+
+For the next test there is no need to compute the environment,
+an auxiliary channel or even a purification. It interpolates
+between two evaluations on positive matrices. The exponent can
+be taken arbitrarily small as a fixed constant.
+
+\begin{theorem}\label{thm:geometric}
+For any fixed $0<\theta\leq1/4$, $Q(N)=0$ if and only if, for
+every $n$, $\Phi=(N^{\otimes n})^*$ satisfies
+\begin{equation}\label{eq:geometric}
+ \left\|\Phi(Y)^{-\theta}\Phi(U)
+                 \Phi(Y^{-1})^{-\theta}\right\|_\infty\leq 1
+\end{equation}
+for every positive definite $Y$ and every unitary $U$ on the output.
+A uniform $\exp(o(n))$ in place of one is equivalent. At positive
+capacity the norm for some sequence of block lengths grows
+exponentially, even if $Y$ is restricted to tensor products of a
+fixed two-eigenvalue positive matrix and $U$ to tensor products
+of a fixed unitary, each on blocks of some fixed length.
+\end{theorem}
+
+\begin{proof}
+For two pure inputs $x,y$ with receiver states $B,D$ and environment
+states $E,F$, the purification formula gives
+\[
+       |\langle x,\Phi(U)y\rangle|\leq f(E,F).
+\]
+We have $f(E,F)^2\leq H_{1/2}(E,F)$ by weighted Cauchy--Schwarz
+in eigenbases, as detailed in Section~\ref{sec:flip}.
+At zero capacity Theorem~\ref{thm:powers} thus gives
+\[
+ |\langle x,\Phi(U)y\rangle|^4\leq
+ f(B,D)^2\leq\langle x,\Phi(Y)x\rangle
+                    \langle y,\Phi(Y^{-1})y\rangle .
+\]
+The last inequality inserts $Y^{1/2}$ and $Y^{-1/2}$ in the
+purification overlap. Raising a number in $[0,1]$ to a larger
+power only decreases it.
+
+Set $A=\Phi(Y)$, $C=\Phi(Y^{-1})$, $L=\Phi(U)$. Take $m$ copies
+of this experiment. If $P,R$ are arbitrary spectral projections
+at single eigenvalues $\alpha,\beta$ of $A^{\otimes m},C^{\otimes m}$,
+the last bound applied to unit vectors in their ranges gives
+$\|P L^{\otimes m}R\|_\infty\leq(\alpha\beta)^\theta$.
+For $\alpha\beta\ge1$ use the elementary contraction of $L$.
+Each matrix has at most $(m+1)^d$ distinct eigenvalues where $d$
+is the fixed input dimension of the block. Summing the blocks
+gives
+\[
+    \|A^{-\theta}L C^{-\theta}\|_\infty^m\leq(m+1)^{2d}.
+\]
+Taking roots proves~\eqref{eq:geometric}.
+
+Conversely, on a sequence of reliable isometric qubit codes let
+$x,y$ be the physical images of the logical basis. Let $M$ be
+the pulled-back effect guessing $x$, so
+$\langle x,\Phi(M)x\rangle\to1$ and
+$\langle y,\Phi(M)y\rangle\to0$. For any fixed $0<\delta<1/2$
+let $P$ be its spectral projection on $[1/2,1]$ and take
+$Y=\delta P+\delta^{-1}(I-P)$. Since $I-P\preceq 2(I-M)$ and
+$P\preceq2M$, the expectations of $A,C$ at $x,y$, respectively,
+both tend to $\delta$. The two environment states have root
+fidelity tending to one by decoupling, so some $U$ gives
+$|\langle x,L y\rangle|\to1$. Equation~\eqref{eq:geometric}
+would yield
+\[
+ |\langle x,L y\rangle|
+ \leq \|A^\theta x\|\,\|C^\theta y\|
+ \leq (\langle x,Ax\rangle\langle y,Cy\rangle)^\theta
+\]
+by scalar Jensen. This is impossible. A single strict violation
+with these $U,Y$ amplifies by tensor products, proving all claims.
+\end{proof}

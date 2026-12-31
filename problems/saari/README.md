@@ -1,0 +1,67 @@
+# Saari’s conjecture in three dimensions
+
+**Can gravity change the shape of a system while keeping its overall spread exactly fixed?**
+
+[Illustrated guide · 26 pages](paper/inertia.pdf) · [Four-body manuscript · 160 pages](paper/saari-four.pdf) · [Proof map](notes/geometry/README.md) · [Lean 4](lean/README.md) · [Reproduce the work](VERIFY.md)
+
+[![Four unequal masses moving about their center of mass. The orange edge shortens by 12.07 percent while the change in scalar inertia rises to 1.122 times ten to the minus nine.](visualization/tetrahedron.gif)](visualization/README.md)
+
+**A near miss.** The orange edge shrinks from 3.36474 to 2.95861. The first 19 derivatives of inertia vanish exactly at the start. Yet the twentieth derivative is positive, and inertia increases strictly throughout the motion shown. The graphs use separate scales. [Explore the orbit](visualization/README.md) · [Watch the film](visualization/four-bodies.mp4) · [Check the exact initial state](checks/jets/finite-jets.md)
+
+## The four-body claim
+
+> Let four point masses of arbitrary positive mass follow Newtonian gravity in three dimensions on a collision-free time interval of positive duration. If the scalar moment of inertia about their center of mass is constant, then in the barycentric inertial frame there is one constant vector $\Omega$ such that $\dot q_i=\Omega\times q_i$ for every body throughout the interval.
+
+**Proposed proof for independent review.** The argument allows unequal masses, flattened configurations and arbitrary angular momentum. The [manuscript](paper/saari-four.pdf) combines algebraic geometry, local expansions and exact polynomial calculations. Lean verifies the mechanical reductions and several separate theorems. The algebraic argument between those reductions still requires mathematical review and has no complete Lean verification.
+
+**Five or more bodies remain open here.** No counterexample is claimed. The near miss shows why a short sequence of derivatives or a very accurate numerical integration cannot decide the general question.
+
+## Where the restriction comes from
+
+In center-of-mass coordinates $q_i$ let $r_{ij}=|q_i-q_j|$ and $M=\sum_i m_i$. Two weighted sums must stay fixed.
+
+$$
+I=\sum_i m_i|q_i|^2=\frac{1}{M}\sum_{i<j}m_i m_j r_{ij}^2,\qquad
+U=G\sum_{i<j}\frac{m_i m_j}{r_{ij}}.
+$$
+
+Inertia measures overall spread. The potential energy is $-U$. Energy conservation and the virial identity give $2T=U$ constant, where $T$ is kinetic energy. No single pair can approach collision. This leaves the harder question of how the six distances might trade against one another.
+
+The proposed proof studies **all polynomial relations** among the lengths on a real orbit. Their common zero set over the complex numbers has a dimension $d$, the number of algebraically independent distances. A single parameter, time, can generate several algebraically independent functions.
+
+| Dimension | Decisive step in the proposed proof |
+| --- | --- |
+| $4$ | Two [adjacent vanishing lengths](notes/geometry/adjacent-boundary.md) conflict with the differentiated force equations. |
+| $3$ | [Components at infinity](notes/geometry/two-zeros.md) would force a fixed disjoint pair of lengths. |
+| $2$ | [How the components meet](notes/geometry/surface-incidence.md) requires three vanishing spokes. [Four points on a conic](notes/geometry/star-line.md) exclude them. |
+| $1$ | Every varying length has a pole. The [star analysis](notes/geometry/star-rank-one.md) and [count of zeros and poles](notes/geometry/cycle-contact.md) finish the graph classification. |
+| $0$ | All distances are fixed. The [Lean proof](lean/Acceptance.lean) gives a single constant angular velocity in space. |
+
+The complex boundary records identities that would have to hold if a real orbit varied. Its points need not be physically accessible. The [proof map](notes/geometry/README.md) identifies each local case, the exceptional mass ratios and the calculations used to exclude them.
+
+## Results that can be checked separately
+
+| Result | Scope and evidence |
+| --- | --- |
+| [Escape from a nearly regular tetrahedron](lean/README.md) | Lean 4 verifies escape from $[1,h]$ in time $\pi/\omega$ for $G=M=1$, $h=1.237$ and $\omega^2=(1+h^{-2})/(1+h)$. No inertia assumption. A [longer-time argument](checks/shell/shell128.md) reaches 1.28. |
+| [A polynomial that detects change in inertia](notes/detector.md) | For each body count one polynomial works for every mass ratio. On a fixed inertia level its derivative is positive exactly when inertia differs from that level somewhere on the orbit. [Lean theorem](lean/Saari/Detector.lean). |
+| [Finite contact](notes/contact.md) | Lean proves existence of a finite derivative test, uniform in masses. The analytic upper bound uses a separate multiplicity estimate. [Two exact examples](checks/jets/README.md) rule out every cutoff below 20 for four bodies. |
+| [Shape restrictions for any finite body count](notes/two-modes.md) | Analytical arguments for two fixed real label patterns, a [reversible distance history](notes/reversal.md), [a moving line](notes/moving-line.md) and [complex continuation](notes/continuation/README.md) each have their own hypotheses. |
+| [Clusters and mass imbalance](notes/clusters/README.md) | Separate arguments treat one isolated binary, limits of four-body clusters and a [dominant primary](checks/jets/README.md). |
+
+## Start with a short replay
+
+From the repository root, the following commands use Python’s standard library.
+
+~~~sh
+cd problems/saari
+python3 -B checks/jets/check.py
+python3 -B checks/jets/crosscheck.py
+python3 -B visualization/trajectory.py
+~~~
+
+The [verification guide](VERIFY.md) covers the larger runs, including the 205-prime integer reconstruction, the independent algebra checks, the Lean replay and the validated dynamics. The [source archive](paper/saari-four-source.zip) contains the standalone [TeX manuscript](paper/saari-four.tex) and its calculation scripts.
+
+## Context and review
+
+The [literature guide](PRIOR.md) separates the Illinois planar work, the December 2026 preprints and this spatial proposal. For a focused audit, start with the [time rescaling at infinity](notes/geometry/two-zeros.md), [recovery of shapes from masses](notes/geometry/rank-separation.md) or [frequency ties](notes/geometry/cycle-tie.md). A useful correction identifies the section, the first unsupported implication and, for a calculation, the command and input that reproduce it.

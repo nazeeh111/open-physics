@@ -96,6 +96,12 @@ The spin identity follows from the commutation transform in [the earlier paper](
 
 The [pair spectrum paper](spectrum/README.md) uses the code and its spin reversal with weights zero and two. It bounds the eigenvalues and the kernel, rules out arbitrary three-versus-four products in that kernel and treats checks on individual missing vectors. Its single-vector conditions are distinct from the [checks on an encoded state](nullity/README.md). The finite certificates average several copies without assuming symmetry of the code.
 
+## Local fields and pair constraints
+
+[De Beaudrap, Ohliger, Osborne and Eisert](https://arxiv.org/pdf/1005.3781#page=3) use invertible local maps to relate two-qubit constraints to symmetric subspaces. [Marconi and Imai](https://arxiv.org/pdf/2504.01578#page=3) relate symmetric border rank to a matrix rank for qubits. The [manuscript](fields/symmetric.tex) gives the short arguments for the tree and binary forms used here.
+
+The [earlier field bounds](axes/README.md) concern an error on the original seven sites. The [new estimate](fields/fields.pdf#page=1) applies after conditioning on a qubit and reversing one outcome. The [graph obstruction](fields/fields.pdf#page=2) applies to a proposed direction in the pair kernel, including arbitrary local images of all seven-site symmetric tensors. It does not assume a symmetry of the code or imply that a missing direction exists.
+
 ## Tensor border rank of a missing vector
 
 [Buczyński and Landsberg](https://arxiv.org/abs/1111.7005) give normal forms for tensors of border rank at most three. The [seven-qubit argument](border/limits.tex) derives the needed covering by limits of local product coordinates, including configurations where the limiting points need not all coincide. The contribution here is to exclude all these forms in the pair kernel, using the [pair spectrum](spectrum/README.md), [two-versus-five exclusion](reach/README.md) and [strict sign inequalities](marginals/README.md).

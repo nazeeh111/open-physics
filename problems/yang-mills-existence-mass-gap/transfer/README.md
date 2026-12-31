@@ -4,6 +4,8 @@
 
 [Read the theorem](output/pdf/angles.pdf) · [See the lattice calculation](output/pdf/band.pdf) · [Try the counterexample](checks/angles.py) · [Check the proofs](REPLAY.md) · [Browse the collection](ARTICLES.md)
 
+The [two-sided Wilson test](output/pdf/cuts.pdf) measures the joint effect of changing two links. It bounds a sum of squared responses by eight times the log of a thermal trace, up to a controlled integration error. Running the prediction in both time directions also lets the measurement window grow in proportion to the period. Section 6 shows why the quadratic bound alone leaves the mass gap open.
+
 The **four-dimensional Yang–Mills existence and mass gap problem remains open**. This collection gives a sharp probability theorem, results for specific lattice dynamics, and a conditional route to the physical mass gap. The missing estimate concerns the full interacting field as the spatial volume grows. The [challenge statements](CHALLENGES.md) separate that estimate from the spectral arguments.
 
 ## The effect of order
@@ -29,7 +31,7 @@ The [recorded output](evidence/tests/angles.log) includes 424 exact Gaussian par
 
 * **On a fixed spatial lattice**, [The first gauge-invariant band](output/pdf/band.pdf) proves a lower bound uniform in the volume for compact connected groups with nonabelian simple Lie algebra in an explicit strong-coupling regime. For the defining representation of $\mathrm{SU}(2)$ the bottom of the band is $6-71J^2/840+O(J^4)$ in the paper's units. The infinite-volume edge has no eigenvector. The spatial continuum limit requires additional control outside this regime.
 * **On the Wilson trajectories**, [the three-strip test](output/pdf/angles.pdf#page=8) uses one distant strip and two nearby strips at a fixed physical separation. For a positive proportion of positions, one needs bounded amplification of the conditional pair estimates and a small integrated error. [Finite conditional tests](output/pdf/collars.pdf) explains how to change resolution without assuming that the blocked measure is reflection positive.
-* **On the physical Hilbert space**, the [Lean development](formal/README.md) relates positivity of a matrix at three times to the absence of spectrum in an interval above zero. It also tracks passage from finite readings to a total family of physical states. The Wilson estimates and reconstruction inputs are explicit hypotheses.
+* **On the physical Hilbert space**, the [Lean development](formal/README.md) relates positivity of a matrix at three times to the absence of spectrum in an interval above zero. It also tracks passage from finite readings to a total family of physical states. The [joint replay](evidence/lean.json) checks 104 theorem reports across 19 modules. The Wilson estimates and reconstruction inputs are explicit hypotheses.
 
 A lower bound for a resampling algorithm can be too strong. For $\mathrm{SU}(4)/\{\pm I\}$, [a magnetic twist](output/pdf/flux.pdf) defeats one proposed test over all exterior configurations. This is an obstruction to that test. The physical Hamiltonian may still have a gap.
 

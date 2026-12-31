@@ -1,0 +1,162 @@
+\section{Two exact tests for the depolarizing channel}
+\label{sec:examples}
+Let $D_q$ apply the identity with probability $1-q$ and each of the
+three nonidentity Pauli matrices with probability $q/3$. Throughout,
+\[
+ t=1-\frac{4q}{3},\qquad p=\frac{1+t}{2},\qquad r=\frac{1-t}{2}.
+\]
+We work on $0\leq q\leq3/4$. Thus $D_q$ preserves a computational
+basis bit with probability $p$, flips it with probability $r$ and
+multiplies off-diagonal matrix units by $t$.
+By \eqref{eq:cerf}, $D_q$ is antidegradable precisely for $q\geq1/4$.
+Larger $q$ on this interval can be obtained by postprocessing.
+
+\subsection{One erasure}
+
+Use two damping channels with logical basis $|01\rangle,|10\rangle$.
+Take
+\begin{equation}\label{eq:rails-pair}
+ u=(|001\rangle+|110\rangle)/\sqrt2,\qquad
+ v=(|001\rangle-|110\rangle)/\sqrt2 .
+\end{equation}
+If the logical register is lost, $\rho=I/2$ and $C=t\sigma_3/2$,
+so the ratio in that branch is $t^2/2$. When it arrives the output
+operators in the order $00,01,10,11$ are
+\[
+ \rho=\frac12\begin{pmatrix}p&0&0&t\\0&r&0&0\\0&0&r&0\\t&0&0&p\end{pmatrix},
+ \qquad
+ C=\frac12\begin{pmatrix}p&0&0&t\\0&-r&0&0\\0&0&r&0\\-t&0&0&-p\end{pmatrix}.
+\]
+A Sylvester solution has diagonal $(1,-1,1,-1)/2$ and only two
+off-diagonal entries $Z_{00,11}=-Z_{11,00}=t/(2p)$.
+This gives $(1+t^2/p)/2$ in the retained branch. Averaging yields
+\begin{equation}\label{eq:rail-cubic}
+ 2R-1=\frac{t^2+t^2/p-1}{2}
+      =\frac{32q^3-144q^2+144q-27}{18(2q-3)} .
+\end{equation}
+At $q=4873/20000$ the answer is $36723383/11307150000000>0$.
+Two uses of $D_q\otimes A$ suffice for the test. Use a fixed pure
+input on the spare depolarizing channel and the identity observable
+there. The inequality already gives positive joint capacity by
+Goel's theorem. It does not test $D_q$ in isolation.
+
+In fact increasing the dimension of a \emph{single} erasure cannot
+improve the threshold in \eqref{eq:rail-cubic}. We prove the more
+general Pauli statement. The comparison is closely related to
+observable simulation in~\cite{MergenOrders} and the Fisher
+threshold for private communication in~\cite{YuQian}.
+
+\begin{theorem}\label{thm:one-erasure}
+Let $N$ be a qubit Pauli channel of probabilities $w_0,\ldots,w_3$.
+For cyclic $(i,j,k)$ on $(1,2,3)$ put
+\[
+ \lambda_i=w_0+w_i-w_j-w_k,\qquad
+ \mu_i=\frac{4w_0w_i}{w_0+w_i}+\frac{4w_jw_k}{w_j+w_k},
+\]
+with a zero summand when its denominator vanishes.
+For any $d\geq2$, some orthonormal pair for $N\otimes\mathcal E_d$
+has $R>1/2$ if and only if $\lambda_i^2>\mu_i$ for some $i$.
+\end{theorem}
+\begin{proof}
+For a pair $u,v$ let $\eta,X$ be the partial traces of $uu^*,vu^*$
+over the $d$-dimensional input. For $M=N^c$ the complementary
+identity in Section~\ref{sec:partner} gives
+\[
+             2R-1\leq\mathcal R_N(\eta,X)-\mathcal R_M(\eta,X).
+\]
+Indeed the lost branch gives the first term, and the retained
+branch has ratio at most one minus the second term. Equality holds
+if $\eta$ is faithful, using the support of $M(I)$.
+
+Use the Pauli Kraus basis for $M$. Put $C_i=M(\sigma_i/2)$ and
+$(H_i)_{ab}=2(C_i)_{ab}/(w_a+w_b)$, again using zero for $0/0$.
+The only possible nonzero entries are real on the $0,i$ links and
+purely imaginary on the $j,k$ links. Direct multiplication gives
+\[
+ M^*(H_i)=\mu_i\sigma_i,\quad
+ M^*(H_i^2)=\mu_i I,\quad M^*(H_iH_j+H_jH_i)=0\quad(i\ne j).
+\]
+For the last identity the anticommutator is imaginary on $0,k$
+and real on $i,j$, so is orthogonal to the entire range of $M$.
+
+If all $\lambda_i^2\leq\mu_i$, lift an arbitrary observable
+$Z=z_0I+\sum_i z_i\sigma_i$, with complex coefficients, to
+$W=z_0I+\sum_i z_i(\lambda_i/\mu_i)H_i$ with the same zero convention.
+Then $M^*(W)=N^*(Z)$ and
+\begin{align*}
+ M^*(W^*W+WW^*)-N^*(Z^*Z+ZZ^*)
+     &=2\sum_i |z_i|^2(\lambda_i^2/\mu_i-1)I\preceq0 .
+\end{align*}
+The variational formula now gives $\mathcal R_N\leq\mathcal R_M$.
+Conversely take a maximally entangled pair of qubits as $u$ and
+$v=(\sigma_i\otimes I)u$. The two forms at
+$(\eta,X)=(I/2,\sigma_i/2)$ are $\lambda_i^2/2$ and $\mu_i/2$.
+This proves the criterion.
+\end{proof}
+For $D_q$, $\lambda_i=t$ and $\mu_i=1-t^2/p$. In particular the
+test stops at the unique root of $t^3+3t^2-t-1=0$ in $[2/3,1]$.
+This is a statement about one use of each channel in this test.
+Tensoring two independent erasures changes the answer.
+
+\subsection{Two erasures}
+
+Let $F$ be a qubit and $G$ a four-level system, both with
+single-excitation encodings. In the order (physical qubit, $F$, $G$)
+take
+\[
+ \sqrt8\,u=\sqrt3\,|0,0,0\rangle+|0,1,1\rangle
+              +|1,0,2\rangle+\sqrt3\,|1,1,3\rangle,\qquad
+ v=|0,0,3\rangle .
+\]
+These are the diagonal reference of~\cite[Eq.~(50)]{Iyer} and a
+single oriented transition lifted to a purification. We obtain
+\begin{equation}\label{eq:six-score}
+        2R-1=\frac{(3t-2)(2t+1)}{4(2+t)}
+             =\frac{(1-4q)(9-8q)}{4(9-4q)} .
+\end{equation}
+The margin is positive for all $q<1/4$.
+At the proposed noise level $q=4873/20000$ we obtain the exact
+value $2R-1=2238629/401270000$.
+
+Here is a seven-entry certificate. Label each output basis ket by
+$(b,s)$ where $b$ is the retained physical bit and $s$ is a mask of
+the six damping positions. The two $F$ positions have weights $1,2$
+and the four $G$ positions have weights $4,8,16,32$ in the mask.
+Write $U=\sqrt8\,u$. For $T=D_q\otimes A^{\otimes6}$ put
+$\rho=T(UU^*)$ and $C=T(vU^*)$. With
+$\alpha=t/[2(2+t)]$, $\beta=(2-t)/[6(2+t)]$ and
+$\gamma=(2+3t)/[6(2+t)]$, take the sparse matrix below.
+\[
+\begin{array}{ccc}
+\toprule
+\text{row}&\text{column}& Z_{\rm row,column}\\
+\midrule
+(0,1)&(1,2)&\sqrt3\,\alpha\\
+(0,8)&(1,4)&-\alpha\\
+(1,32)&(1,4)&\sqrt3\,\beta\\
+(0,32)&(0,4)&\sqrt3\,\gamma\\
+(0,32)&(1,16)&\alpha\\
+(0,33)&(0,5)&1/\sqrt3\\
+(1,33)&(1,5)&1/\sqrt3\\
+\bottomrule
+\end{array}
+\]
+All omitted entries vanish. To check $\rho Z+Z\rho=C$, for masks
+$S,T'$ of weight two use
+\[
+ A^{\otimes6}(|S\rangle\langle T'|)
+    =\frac14\sum_{L\subseteq S\cap T'}
+       |S\setminus L\rangle\langle T'\setminus L|,
+\]
+where the sum includes both endpoints. This is the Kraus expansion
+according to the common set of lost excitations. Substitution gives
+\[
+ \operatorname{Tr}(C^* Z)=
+     \tfrac14(1+3t\alpha+3r\beta+3p\gamma+t\alpha)
+\]
+with the contributions from the two final entries summing to $1/4$.
+Scaling the reference vector cancels from the ratio.
+The check in \texttt{checks/rails.py} expands the physical maps
+over $\mathbb Q(\sqrt3)$ and checks the matrix identity and the trace.
+It also solves the equations independently at the indicated rational
+noise level and tests perturbations of the solution.

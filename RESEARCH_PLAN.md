@@ -10,6 +10,8 @@ The listed result folders are defaults for new work. Existing folders containing
 
 ## Physics — nazeeh111/open-physics
 
+[Saari’s conjecture](#saari) is an additional celestial mechanics project with a proposed spatial four-body proof and independent checks.
+
 [P3](problems/battery-locality/README.md) has a preprint proving the requested asymptotic order. [P2](problems/cqc-2x3/README.md) has a computer-assisted proof of the unrestricted inequality in a preprint. Partial results are available for P12, [P14](problems/seven-qubit-qutrit/README.md) and P17. [P15](problems/werner-projective/README.md) has a computer-assisted proof of Bell nonlocality at the specified visibility. [External proof review](#external-proof-review) covers two earlier questions and a new full-path claim. The original statements retain their IDs.
 
 | ID | Research target | Default result folder |
@@ -28,6 +30,28 @@ The listed result folders are defaults for new work. Existing folders containing
 | [P14](#p14) | Seven-qubit code for one logical qutrit | [`problems/seven-qubit-qutrit`](problems/seven-qubit-qutrit/README.md) |
 | [P15](#p15) | Bell Threshold — two-qubit Werner locality at 69.2% | [`problems/werner-projective`](problems/werner-projective/README.md) |
 | [P17](#p17) | Exact two-copy value of the quantum cloning game | [`problems/two-copy-cloning`](problems/two-copy-cloning/README.md) |
+
+<a id="saari"></a>
+
+## Saari’s conjecture for Newtonian gravity
+
+**Question.** For every finite number of positive masses moving without collision in three dimensions, does a constant scalar moment of inertia about their center of mass force uniform rigid rotation?
+
+**Resolution criterion.** Prove the implication for every body count and mass vector, or give a nonrigid orbit and prove constancy on an interval. Equality of any prescribed short list of derivatives does not suffice without a theorem that the list is long enough.
+
+**Current work.** [The spatial four-body manuscript](problems/saari/paper/saari-four.pdf) proposes a proof for four arbitrary positive masses. Its complex boundary and pole arguments require independent review. [Lean 4](problems/saari/lean/README.md) covers the mechanical reductions, the 1.237 shell obstruction and two polynomial criteria. The unrestricted question remains open here for five or more bodies. The [validated examples](problems/saari/checks/jets/finite-jets.md) change shape and pass nineteen derivative tests before inertia changes at order twenty.
+
+[Project](problems/saari/README.md) · [Illustrated guide](problems/saari/paper/inertia.pdf) · [Prior research](problems/saari/PRIOR.md) · [Proof map](problems/saari/notes/geometry/README.md) · [Verification](problems/saari/VERIFY.md)
+
+<a id="kelvin"></a>
+
+## Kelvin’s problem and collective stability
+
+Minimize mean full boundary area over partitions of three-dimensional Euclidean space into equal volumes. Normalize each volume to one. A shared wall contributes to both cells. Include nonperiodic and disconnected competitors, using relative perimeter per volume in growing windows.
+
+The construction milestone is an independently certified upper endpoint below 5.28833 or a subsequent better benchmark. Global resolution would also require a lower bound covering all competitors. [Kelvin Atlas](https://nazeeh111.github.io/open-physics/) explores the geometry. The [research files](problems/kelvin/README.md) include a rational construction above the milestone, a lower bound, finite approximation and an all-frequency local comparison conditional on the [specified hypotheses](problems/kelvin/references/jeong.md). Global optimality remains open.
+
+The starting points are [Weaire and Phelan](https://doi.org/10.1080/09500839408241577), [Jeong on discrete repeats](https://hexagonmath.org/2612.00384v1) and [Jeong on the fixed torus](https://hexagonmath.org/2612.02396v2).
 
 <a id="parallel-qsp"></a>
 
@@ -72,6 +96,8 @@ The original paper already gave polynomial measurement bounds via sums of basis 
 **Sharp special cases and mixtures.** A [two-location optimizer](problems/parallel-qsp/tradeoffs/twosites/twosites.pdf) reduces the hardest multiplicity to neighboring counts. With [few nearby roots](problems/parallel-qsp/tradeoffs/duality/duality.pdf), two factors give sharp degree powers $1/2$ near the endpoints and $1/4$ away from them. [Moving prescribed roots](problems/parallel-qsp/tradeoffs/moves/moves.pdf) can lower the cost to one. For affine slots, compare [positive mixtures](problems/parallel-qsp/tradeoffs/positive/positive.pdf), [signed sums](problems/parallel-qsp/tradeoffs/signedcost/signedcost.pdf) and [one or more spare slots](problems/parallel-qsp/tradeoffs/spares/spares.pdf). The finite worst target with spare slots and the unrestricted complex-root exponent remain open.
 
 **Which inputs attain the lower power?** Extending the [interval result](problems/parallel-qsp/paper/angles.pdf) to the full line, the [real-zero theorem](problems/parallel-qsp/tradeoffs/realroots/realroots.pdf) closes the exponent gap for two factors with all zeros real. [Separated centers](problems/parallel-qsp/tradeoffs/cones/cones.pdf) cover certain nonreal clusters, and [the four-site calculation](problems/parallel-qsp/tradeoffs/leading/leading.pdf) identifies the exact worst family at all sufficiently large even degrees. [Exterior sectors](problems/parallel-qsp/tradeoffs/exterior/exterior.pdf) give a matching exponent at arbitrary width. Two further studies compare [both endpoints together](problems/parallel-qsp/tradeoffs/paired/paired.pdf) and identify when [movable groups of roots](problems/parallel-qsp/tradeoffs/graded/graded.pdf) reduce the rounding cost. The unrestricted two-factor power and the optimal leading constant for arbitrary real roots remain open.
+
+**What changes with many factors?** For real roots the [many-factor upper bound](problems/parallel-qsp/tradeoffs/manyreal/manyreal.pdf) reduces the coefficient of $k\log q$ to $1/3+o(1)$ as both parameters grow. A [weighted construction](problems/parallel-qsp/tradeoffs/game/game.pdf) improves the unrestricted lower base from $64$ to $66.43$, keeping the known lower power of $q$. A [fixed-support bound](problems/parallel-qsp/tradeoffs/cutoff/cutoff.pdf) limits the length and location of relevant endpoint lists. The sharp coefficient for arbitrary real roots at growing widths and the unrestricted complex power are still open.
 
 **Two quadratic slots.** The [short paper](problems/parallel-qsp/tradeoffs/quadratic/two.pdf) gives the unrestricted worst costs $3.355301397608\ldots$ and $6.639239662064\ldots$ for degrees six and eight. A single reflected pair of extremizers occurs at each degree. At degree eight the log cost of the exact maximizer drops on the scale $\eta^{1/6}$ with additive tolerance $\eta$. The worst cost after redesign drops only on the scale $\eta^{1/3}$. The [finite study](problems/parallel-qsp/tradeoffs/quadratic/README.md) checks the responses, their errors and all pairings. The sharp general power of $q$ at fixed width remains open.
 
@@ -555,6 +581,8 @@ The [pair spectrum](problems/seven-qubit-qutrit/spectrum/spectrum.pdf) bounds ho
 [Small spans of local errors and a seven-qubit obstruction](problems/seven-qubit-qutrit/reach/reach.pdf) characterizes the W state by a minimum at one error weight and classifies five-qubit states close to that minimum. In the seven-qubit problem, any direction missed by the code, its spin reversal and their weight-two error images must be entangled across all 21 two-versus-five splits. Existence remains open. [Illustrated guide](problems/seven-qubit-qutrit/reach/README.md) · [Exact classifier](problems/seven-qubit-qutrit/reach/checks/README.md) · [Source and checks](problems/seven-qubit-qutrit/reach/arxiv/reach.tar.gz)
 
 [Tensor border rank in the pair kernel of a seven-qubit code](problems/seven-qubit-qutrit/border/border.pdf) rules out any nonzero limit of sums of three product states among directions missed by the code, its spin reversal and their weight-two Pauli images. The [plane test](problems/seven-qubit-qutrit/border/checks/README.md) can exclude all complex superpositions of three specified states. Code existence remains open. [Illustrated guide](problems/seven-qubit-qutrit/border/README.md) · [Source and checks](problems/seven-qubit-qutrit/border/arxiv/border.tar.gz)
+
+[Local fields and pair constraints for a qutrit in seven qubits](problems/seven-qubit-qutrit/fields/fields.pdf) proves a lower bound after measuring one qubit and gives a graph test for states the error images could miss. The [calculator](problems/seven-qubit-qutrit/fields/checks/README.md) can exclude a whole complex span. The code question remains open. [Illustrated guide](problems/seven-qubit-qutrit/fields/README.md) · [Source and checks](problems/seven-qubit-qutrit/fields/arxiv/fields.tar.gz)
 
 **Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
 

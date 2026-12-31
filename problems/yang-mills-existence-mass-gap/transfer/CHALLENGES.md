@@ -55,6 +55,12 @@ $$
 
 The field outside the specified conditioning data is integrated out. Uniformity is needed as $P$ grows, along a common refinement for the marked observables. Under the hypotheses of [Theorem 4.1](output/pdf/angles.pdf#page=8), the conclusion is a lower energy bound $\alpha\log(1+\kappa_*^{-2})/(2d)$ in each supported phase. All constants may depend on the group. The bound comes from a time displacement $2d$ in a reflected measurement.
 
+### Alternative test using two conditional draws
+
+[The two-sided test](output/pdf/cuts.pdf) replaces a uniform bound on the conditional tables by a cost for large responses. For each prefix, draw two independent pairs of links. Compare the product of their two likelihoods to the product after exchanging their second links. Half the absolute logarithm of this ratio is the response. Section 4 specifies the weighted tail integral. A positive fraction of the strip positions must have cost at most $e^{-\tau n}$ for a fixed finite allocation and some $\tau>0$. Proving that assertion on an actual Wilson trajectory is open.
+
+Section 5 bounds the total squared hyperbolic tangent of the responses by a thermal trace via the chain rule for mutual information. The [calculation](checks/cuts.py) checks this identity on 108 conditional two-link tables from an order-two Wilson lattice. The [control with independent noisy signs](evidence/tests/cuts.log) illustrates why an extensive quadratic bound still permits almost perfect prediction.
+
 **Tests.**
 
 * Check the procedure on the massless limit in §5 of the same paper. Every single conditional coefficient is small. The constant mode and the Fourier limit obstruct the required estimate.

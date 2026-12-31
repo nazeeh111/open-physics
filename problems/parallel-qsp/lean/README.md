@@ -8,9 +8,11 @@ lake build
 lake env lean -DwarningAsError=true Acceptance.lean
 ~~~
 
-The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 147 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
+The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 162 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
 
 ## What the proofs cover
+
+- [Lift](PQSP/Lift.lean) proves 15 results. The main one, `PQSP.Lift.budget_monotone`, proves monotonicity of the squared scale budget on all positive radii for any nonempty finite list of complex roots. The proof includes the derivative formula and a sum of squares. Other declarations cover affine distance formulas, a product bound, a comparison between two assignments and a rule for complementary count cuts. The [rational examples](../lift/) are checked separately in Python. The full analytic signing argument remains a written proof.
 
 - [Angles](PQSP/Angles.lean) proves 13 steps from the [interval-root paper](../paper/angles.pdf). These include the logarithmic probe loss off a chord, the conflict inequalities for a common choice of signs, primitive rounding, the zero mass of a dilation annulus given the finite summation bounds, a telescoping logarithmic estimate and the last-excursion argument. The hypotheses linking these calculations to a polynomial use the written proofs. The analytic upper theorem and the hardness reduction have no Lean proof here.
 - [Wave](PQSP/Wave.lean) proves the three-eigenvalue inequality for a continuous function on the interval, the damping inequality, the triangle-free band estimate and the passage from a bound on each term to a bound on a mixture. The limit theorem, the derivation of the finite tests and their integer arithmetic are in the [paper](../paper/waves.pdf) and [verifiers](../tones/).

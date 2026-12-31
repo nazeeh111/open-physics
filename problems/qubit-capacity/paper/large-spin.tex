@@ -1,0 +1,488 @@
+\subsection{Exact extensions at larger sizes}
+\label{sec:large-spin}
+
+The following finite certificates complement the approximation
+result. Here the hypothesis is support in $H_n$.
+\begin{proposition}\label{prop:big-three}
+The following are sufficient for $C_n(t)$ to be antidegradable.
+\[
+\begin{array}{c|c|c|c}
+ t\text{ range}&\text{sizes checked}&
+       \text{number of columns}&\text{all sizes covered}\\ \hline
+ {}[0,69/100]&8,9&25,30&n\geq56\\
+ {}[0,139/200]&14,15&64,72&n\geq182\\
+ {}[0,7/10]&17,18&90,100&n\geq272
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+We detail the construction so that all large feasibility claims
+can be checked by rational linear algebra. For a column choose
+admissible output flags $b,c$ with $b\geq c$, an ancilla $H_d$
+and $h$ cross-pair singlets. Trace the input down to
+$m=b+c-d-2h$ sites, with $0\leq m\leq n$. Append the maximally
+mixed state on $H_d$ and the $h$ singlets. For each $u$ send
+$u$ ancilla sites to the first output, $d-u$ to the second. Send
+one member of each singlet to each and fill the remaining places
+from the retained sites. Project both outputs into their symmetric
+spaces. Take a real linear combination with coefficients $z_u$
+of the resulting maps on vectors, before applying the map to
+the density matrix. The coefficients range over
+$\max(0,d-c+h)\leq u\leq\min(d,b-h)$.
+
+The construction is covariant, so success has constant probability
+on $H_n$ by irreducibility. A common scaling makes the contraction
+physical and division by the success probability gives a channel
+whenever the column has positive mass. Supply maximally mixed
+multiplicities, and average the two receiver orders.
+For the pole input the column in the coordinates of
+Section~\ref{sec:three-blocks}, up to a common scalar, is
+\[
+ \sum_{i,j}\frac{\left(
+     \sum_{u,r} z_u(-1)^r\binom hr\binom u{i-r}
+                             \binom{d-u}{j-h+r}\right)^2}
+      {\binom b i\binom c j\binom d{i+j-h}}
+             (\mathbf e_{b,i}+\mathbf e_{c,j}).
+\]
+Use $0\leq i\leq b$, $0\leq j\leq c$, $0\leq i+j-h\leq d$
+and zero for out-of-range binomial coefficients in the numerator.
+Indeed the normalized symmetric ancilla has $i+j-h$ down spins
+in its contributing term. If $r$ singlets have their first member
+down, expansion of the antisymmetric factors gives the indicated
+sign and the numerator counts the placements. The denominator
+comes from normalizing the three symmetric vectors.
+
+The lists in \texttt{checks/spin\_columns.json} specify the
+coefficients in three forms.
+\begin{itemize}
+\item $(b,c,u,v)$ has $h=0$, $d=u+v$ and only $z_u=1$ nonzero.
+\item $(b,c,d,v,w)$ with integer $v$ has $h=0$ and
+$z_u=\binom du v^u(w-v)^{d-u}$.
+\item $(b,c,d,Z,h)$ with a list $Z$ supplies all coefficients
+in increasing order of $u$.
+\end{itemize}
+The verifier \texttt{checks/large\_spin.py} scales each column to
+integers and performs fraction-free elimination with rational back
+substitution. Every coefficient solving for $Y_{n,n}(t)$ at the
+tabulated endpoint is strictly positive. Substitution gives zero
+residual in every coordinate. Normalizing by the column masses
+thus gives a convex mixture. For smaller $t$ process the outputs
+by further depolarization. Finally every integer $n\geq a(a-1)$
+is a sum of $a$'s and $(a+1)$'s, by division with remainder.
+Tensoring extensions applies because $H_n$ lies in the tensor
+product of the indicated symmetric spaces.
+\end{proof}
+
+\subsection{The limiting number of receivers}
+\label{sec:asymspin}
+
+The thresholds above require exact copies of the channel to each
+receiver, uniformly from a specified minimum size. At large spin a
+different threshold controls approximation, even with an arbitrary
+reference. For an integer $k\geq2$ write $d_k(N)$ for the infimum
+of $\|N-M\|_\diamond$ over channels $M$ that admit a joint channel
+with $k$ identical marginals. Thus $d_2$ is distance to the
+antidegradable set. Write $d_\infty$ for distance to the
+entanglement-breaking channels. The diamond norm here has maximum
+distance two between channels.
+
+\begin{theorem}\label{thm:many-receivers}
+For finite $k\geq2$ let $s_k$ be the positive solution of
+\[
+              2k s_k^2+(k-2)s_k-k=0,
+ \qquad s_2=1/\sqrt2,\qquad s_\infty=1/2.
+\]
+For every fixed $0\leq t\leq1$, and $k$ finite or infinite, one has
+\[
+ \begin{array}{ll}
+ t<s_k & d_k(C_n(t))=O(\exp(-c n))\quad\text{for some }c>0,\\
+ t=s_k & d_k(C_n(t))=O(n^{-1/2}),\\
+ t>s_k & \inf_{n\geq1} d_k(C_n(t))>0 .
+ \end{array}
+\]
+For all these $k$, exact equality $d_k(C_n(t))=0$ at any positive
+length requires $t<s_k$.
+\end{theorem}
+
+In particular the limiting threshold for approximation by a
+two-receiver channel occurs at total error
+$3(1-1/\sqrt2)/4$. The theorem makes no assertion that proximity
+to two-receiver channels implies zero capacity at a fixed length.
+The contrast with the total-spin-zero sector will be quantified in
+Section~\ref{sec:invariant}.
+
+\paragraph{An exact random construction.}
+Suppose $0<t<1$ and $k<\infty$. Use the notation
+\[
+  p=(1+t)/2,\quad r=(1-t)/2,\quad x=r/p,\quad \delta=1-x .
+\]
+First sample the output spin flag $b$ with its exact marginal in
+$C_n(t)$, using twice the spin as in Section~\ref{sec:three-blocks}.
+This law is independent of the input by covariance and irreducibility.
+On the pole input the number $i$ of down spins in $H_b$ has law
+proportional to $x^i$, $0\leq i\leq b$. In each flag the permutation
+multiplicity is maximally mixed. We suppress it until the end. For
+$b=0$ prepare that fixed output. In the other cases put $m=kb$.
+
+Let $R_{n,b,l}$ trace $H_n$ down to $l$ qubits and apply the
+symmetric cloner from $H_l$ to $H_b$, for $0\leq l\leq b\leq n$.
+The cloner sends $Z$ to
+\[
+     \frac{l+1}{b+1}\,P_b(Z\otimes I)P_b
+\]
+on $H_b$, where $P_b$ is the symmetric projection.
+Trace preservation follows by partial trace of $P_b$ and
+irreducibility. Its pole probability at $i$ is
+\[
+                p_{b,l}(i)=
+                \binom{b-i}{l}\big/\binom{b+1}{l+1}
+\]
+by counting configurations with the first $l$ spins up.
+
+Sample two variables by the following rule.
+\begin{equation}\label{eq:virtual-K}
+ Y\sim{\rm Beta}(b+1,m-b),\qquad
+ D\mid Y\sim{\rm Bin}\left(m+1,\frac{\delta Y}{x+\delta Y}\right) .
+\end{equation}
+Condition the entire experiment on $D\geq1$, then set $K=D-1$. If we use the pole probabilities
+$p_{m,K}$ and discard all but $b$ spins, the resulting pole law
+is precisely the required one.
+
+To verify this identity, consider an intermediate law of $m$
+symmetric spins. Mix product vectors with up probability $z$,
+uniform relative phase and density
+\[
+        C (1-\delta z)^{-b-2}\,dz,\qquad
+        C=\frac{(b+1)\delta x^{b+1}}{1-x^{b+1}}
+             \quad(0<z<1).
+\]
+Their $b$-spin restriction has mass $C x^{-j-1}/(b+1)$ at $j$
+up spins, by integrating the binomial law with the substitution
+$y=xz/(1-\delta z)$. This is the desired law. At $j$ up spins
+on all $m$ sites the same integral gives
+\[
+ \frac C{m+1}\mathbb E(1-\delta Z)^{-j-1},
+      \qquad Z\sim{\rm Beta}(b+2,m-b).
+\]
+Indeed expand in nonnegative powers of $\delta$ and use the beta
+moments, interchanging the two numerator parameters $b+2,j+1$.
+Write
+\[
+ (1-\alpha)^{-j-1}=\sum_{l=0}^{j}\binom{j}{l}
+                         \frac{\alpha^l}{(1-\alpha)^{l+1}}.
+\]
+The resulting coefficient of $p_{m,l}(m-j)$ is
+\[
+ \frac C{m+1}\binom{m+1}{l+1}
+        \mathbb E\frac{(\delta Z)^l}{(1-\delta Z)^{l+1}} .
+\]
+In this expectation the same substitution $y=xz/(1-\delta z)$
+gives exactly $\Pr(D=l+1)/(1-x^{b+1})$ in~\eqref{eq:virtual-K}.
+Thus $\Pr(D=0)=x^{b+1}$ and the assertion follows.
+
+A virtual cloner with $K>n$ would need unavailable inputs.
+To avoid using one, first note that discarding a spin takes the
+law $p_{s,l}$ to a mixture of $p_{s-1,l-1}$ and $p_{s-1,l}$
+with respective weights
+\[
+                   \frac{l(l+1)}{s(s+1)},\qquad
+                   1-\frac{l(l+1)}{s(s+1)}.
+\]
+This follows by substituting the binomial coefficients into
+$((s-i)p_{s,l}(i)+(i+1)p_{s,l}(i+1))/s$.
+Terms of zero weight are omitted. Iterate this random decrement
+from $s=m$ to $s=b$, starting at label $K$ and finishing at $L$.
+
+Since $L\leq b\leq n$, the mixture of $R_{n,b,L}$ is physical.
+It equals the required conditional channel by covariance and
+spanning by the rotated pole projectors. For a joint channel use
+$K'=\min(K,n)$, trace to $K'$ qubits, clone to $m$ and give $b$
+qubits to each of $k$ receivers, supplying each its multiplicity
+register. This is a physical joint channel. Each marginal uses the
+same decrement process with initial value $K'$. We have proved
+\begin{equation}\label{eq:spin-tail}
+           d_k(C_n(t))\leq 2\Pr(K>n),
+\end{equation}
+where the probability includes the flag and the event is empty
+when $b=0$. The construction compares channels on the full input
+algebra, although only pole probabilities were used to find the
+mixtures.
+
+\paragraph{A bound for a change of one label.}
+We need a stronger estimate at the threshold. For $0\leq l<b$,
+\begin{equation}\label{eq:cloner-step}
+ \|R_{n,b,l+1}-R_{n,b,l}\|_\diamond
+ \leq 2\left[\left(1+\frac1{l+1}\right)
+                   \left(1+\frac1{n-l}\right)-1\right].
+\end{equation}
+In the normalized Choi state flip the reference by the spin
+reversal unitary, so that the maximally entangled vector becomes
+a singlet. In the product of spins $n/2,b/2$ the possible total
+spins are $(n-b)/2+h$, $0\leq h\leq b$, with multiplicity one.
+Write $(u)_{\downarrow l}=u(u-1)\cdots(u-l+1)$.
+The mass of the Choi state on sector $h$ is
+\[
+ Q_l(h)=\frac{(l+1)(n-b+2h+1)}{(n+1)(b+1)}
+       \frac{(b-h)_{\downarrow l}(n+1+h)_{\downarrow l}}
+            {(b)_{\downarrow l}(n)_{\downarrow l}}.
+\]
+In fact, up to normalization the state is the compression by
+$P_n\otimes P_b$ of $l$ cross-pair singlet projections and
+identities on the remaining sites. This follows by expanding the
+maximally entangled input inside $P_n\otimes P_n$, tracing all but
+$l$ sites of one factor and applying the cloner. The trace of
+the compression is $(n+1)(b+1)/(2^l(l+1))$ by tracing both
+symmetric projectors down to $l$ sites. Contracting with the first
+singlet preserves total spin and leaves the other two groups
+symmetric. Its squared amplitude equals
+\[
+   \frac14-\frac{J_A\cdot J_B}{nb}
+            =\frac{(b-h)(n+1+h)}{2nb}
+\]
+on that sector, by averaging over all cross pairs and evaluating
+the Casimir. Iteration gives the displayed mass.
+
+The ratio $Q_{l+1}/Q_l$ on the support is at most
+$(1+1/(l+1))(1+1/(n-l))$, attained at $h=0$, and the support
+only shrinks. Since the Choi matrices are scalar on each sector,
+$\alpha R_{n,b,l}-R_{n,b,l+1}$ is completely positive for this
+upper bound $\alpha$. Dividing the difference by $\alpha-1$
+gives a channel. The triangle inequality proves~\eqref{eq:cloner-step}.
+
+Couple the two decrement processes by the same uniforms at each step.
+Their order is preserved and the gap never increases, because the
+decrement probability increases with the label. On $K>n$, let $L'$
+be the final label starting at $n$. At each step the expectation of
+$1/(l+1)$ increases by at most $1/(s(s+1))$, directly from the
+transition probability. Hence
+\[
+        \mathbb E\bigl[1/(L'+1)\mid b,K\bigr]
+          \leq \frac1{n+1}+\frac1{b+1}.
+\]
+Thus for $\varepsilon n\leq b\leq (1-\varepsilon)n$ the expected
+diamond error conditional on $b,K$ is $O_\varepsilon((K-n)_+/n)$,
+by summing~\eqref{eq:cloner-step} from $L'$ to $L-1$.
+
+\paragraph{Concentration.}
+For fixed $0<t<1$ the flag satisfies $b/n\to t$ with exponentially
+small tails outside any fixed neighborhood, and
+$\mathbb E|b-tn|=O_t(\sqrt n)$. Indeed $b/2-i$ has the law of
+$n/2$ minus a binomial variable with parameters $n,r$ and the
+conditional law of $i$ is truncated geometric with ratio $x$.
+In~\eqref{eq:virtual-K}, for $b\geq\varepsilon n$ one has
+\[
+  \mathbb E\left[\left|K-b\,\frac{k\delta}{kx+\delta}\right|
+                         \,\middle|\,b\right]=O_{t,\varepsilon}(\sqrt n)
+\]
+and deviations larger than a fixed positive multiple of $n$
+have exponentially small probability. These estimates are uniform
+in $k\geq2$. For details, $Y$ has the law of the sum of the first
+$b+1$ out of $m+1$ independent mean-one exponentials divided by
+their total. Exponential moment bounds on both sums give the stated
+type of tails for $kY$ about one, with scale $b^{-1/2}$, and the
+beta variance gives $\mathbb E|kY-1|=O(b^{-1/2})$.
+
+The conditional mean of $D$ is a function of $kY$ with Lipschitz
+constant $O_t(b)$ and value $bk\delta/(kx+\delta)+O_t(1)$ at one.
+Its expectation is $O_t(b)$. Use the binomial variance for the
+first moment of the absolute deviation, and binomial exponential
+tails on $1/2\leq kY\leq3/2$ for the fixed fractional deviations.
+Conditioning on $D>0$ costs at most $1/(1-x)$.
+
+Consequently the limiting value of $K/n$ is
+\[
+             \frac{k t\delta}{kx+\delta}
+                   =\frac{2k t^2}{k-(k-2)t}.
+\]
+For $t<s_k$ the value is less than one, giving the exponential
+claim by~\eqref{eq:spin-tail}. At equality
+$\mathbb E(K-n)_+=O_t(\sqrt n)$, giving the second bound by
+the coupled processes. The same estimates apply uniformly over
+finite $k$ for $t<1/2$ and $t=1/2$, respectively. For fixed $n$
+one may now let $k\to\infty$. A limit point of the marginal Choi
+states has extensions to every finite number of receivers by
+compactness. It is separable by the quantum de Finetti theorem,
+hence is the Choi state of an entanglement-breaking channel.
+This proves the upper bounds for $k=\infty$. At $t=0$ the channel
+is constant.
+
+\paragraph{Necessity, robust under approximation.}
+Let $t>0$. On $H_n$ use the pole $u$ and its unit tangent $v$, the
+uniform superposition of one down spin. On the full output set
+\[
+       L=\frac1{\sqrt{nt}}\sum_{i=1}^n |0\rangle\langle1|_i .
+\]
+For $N=C_n(t)$, write $\langle W\rangle_N=\operatorname{Tr}N(uu^*)W$.
+Directly,
+\[
+ \langle u,N^*(L)v\rangle=\sqrt t,\qquad
+ \langle L^*L\rangle_N=r/t,\qquad
+ \langle LL^*\rangle_N=p/t,\qquad
+ \langle (LL^*)^2\rangle_N\leq2/t^2 .
+\]
+For the last bound at most $2n^2$ terms survive on the diagonal
+product state, as each raising must be matched to a lowering on
+the same site.
+
+If $M$ has $k$ identical marginals in a joint channel, every output
+operator $Z$ satisfies
+\[
+ |\langle u,M^*(Z)v\rangle|^2
+       \leq (1-1/k)\langle Z^*Z\rangle_M
+                + k^{-1}\langle ZZ^*\rangle_M .
+\]
+Indeed for the average $W=k^{-1}\sum_i Z_i$ over the receivers
+use Schwarz for the joint adjoint and bound
+$WW^*=W^*W+[W,W^*]$ by
+$k^{-1}\sum_i Z_i^*Z_i+k^{-2}\sum_i[Z_i,Z_i^*]$.
+Cut off the singular values of $L$ above a fixed $\Lambda$ by
+setting them to zero, obtaining $Z$. The transition matrix element
+for $N$ changes by at most $\sqrt2/(t\Lambda)$ by the fourth moment
+and Cauchy--Schwarz. Each second moment can only decrease. If
+$\|M-N\|_\diamond\leq\eta$, the last inequality gives
+\[
+       \left(\sqrt t-\frac{\sqrt2}{t\Lambda}
+                       -\Lambda\eta\right)_+^2
+             \leq r/t+1/k+\Lambda^2\eta .
+\]
+For $t>s_k$ choose $\Lambda$ large enough to force a uniform
+strictly positive lower bound on $\eta$. For $t>1/2$ some finite
+$k$ already does this, proving the remaining approximation claim.
+
+For exact marginals and finite $k$ the threshold inequality is
+strict. In the flipped Choi state let $A$ denote the vector of
+spin operators on the reference of spin $j=n/2$. Let $B_i$ be the
+collective spin vector of receiver $i$, whose spin flag is $b_i/2$.
+Then $\mathbb E A\cdot B_i=-t j(j+1)$ since the adjoint sends
+each spin component to $t$ times the input component. At fixed flags,
+angular momentum addition gives
+\[
+       A\cdot\sum_i B_i\ \succeq\
+                    -j\left(1+\sum_i b_i/2\right)I .
+\]
+The flag distribution equals the pole distribution. For $0<t<1$
+the mean down count in each finite flag is strictly less than
+$x/(1-x)=r/t$. Thus $\mathbb E b_i/2<t j+r/t$.
+Substitution gives $t<r/t+1/k$, or $t<s_k$.
+For an entanglement-breaking channel, before using the strict bound
+on the down count, we have $t\leq1/k+\mathbb E i$ for every finite $k$.
+At fixed $n$ this gives $t\leq\mathbb E i<r/t$, or $t<1/2$.
+The case $t=1$ is excluded by the preceding robust bound. This
+completes the proof of Theorem~\ref{thm:many-receivers}.
+
+\subsection{A finite-size gap for exact cloning}
+\label{sec:spin-cost}
+
+For two receivers the strict condition $t<1/\sqrt2$ has a
+quantitative correction. Write $T=1/\sqrt2$.
+\begin{proposition}\label{prop:spin-cost}
+If $C_n(t_n)$ is antidegradable for each $n$, then
+\[
+      \liminf_{n\to\infty} n(T-t_n)\ \geq\ (2-\sqrt2)/16 .
+\]
+\end{proposition}
+
+\begin{proof}
+It suffices to work along a subsequence with $n(T-t_n)$ bounded.
+Suppress the subscript on $t$. Use the flipped Choi state of a
+joint channel as above, twirled over rotations, independent
+permutations of the two outputs and their exchange. Let $A,B,C$
+be the three angular momentum vectors, with spins $j=n/2,k,l$.
+Here $k,l$ are the actual spins, so twice these values gives the
+flags of the preceding sections. Put $s=k+l$, $K=B+C$ and use
+$\mathbb E$ for the joint state including the flags. Define
+\[
+ H=A\cdot K+j(s+1),\qquad D_B=A\cdot B+jk,\qquad D_C=A\cdot C+jl.
+\]
+At coupled spin $\kappa$ of $K$, $H\geq j(s-\kappa)\geq0$.
+For $x=(1-t)/(1+t)$ and $e=(1-t)/(2t)$, the conditional
+mean down count at flag $k$ is
+\[
+       e_k=e-\frac{(2k+1)x^{2k+1}}{1-x^{2k+1}} .
+\]
+The adjoint in that flag sends $B$ to $((k-e_k)/j)A$ in the
+input representation. This follows by the multiplicity one of
+the vector representation on a spin and evaluation on the pole.
+The reference singlet then gives
+\[
+ \mathbb E[D_B\mid k]=-k+(j+1)e_k,\qquad
+ \mathbb E H=j(1/t-2t)-2j\,\mathbb E(e-e_k)=O(1).
+\]
+The last equality uses $\mathbb E k=tj+\mathbb E e_k$.
+
+Write $\mu=\mathbb E k$ and $V=\operatorname{Var}(k)$.
+By the pole law the magnetic weight $k-i$ is $j$ minus a binomial
+variable with parameters $n,(1-t)/2$. The down count $i$ has
+uniform geometric tails. Thus $\mathbb E(e-e_k)$ is exponentially
+small, $V/n\to1/8$ by Cauchy--Schwarz, and
+$\mathbb E[(k-\mu)D_B]=-V+o(n)$. The flags are within $n^{2/3}$
+of $tj$ except with probability $O(\exp(-c n^{1/3}))$. We may
+discard the exceptional flags in polynomially bounded expectations
+with negligible error.
+
+On the central flags set $W=B-(k/s)K$ and $X=A\cdot W$. Then
+$D_B=(k/s)(H-j)+X$ and $D_C=(l/s)(H-j)-X$.
+Multiply by $k-\mu,l-\mu$, respectively, and add. The coefficient
+of $H-j$ is $s/2-\mu+(k-l)^2/(2s)$, bounded by $O(n^{2/3})$.
+The first two terms have zero mean up to negligible error.
+Since $\mathbb E H=O(1)$,
+\[
+ \mathbb E[(k-l)X]=-2V+j\mathbb E[(k-l)^2/(2s)]+o(n).
+\]
+Now $\mathbb E[(k-l)^2]\leq4V$ and $s/n\to T$ uniformly on
+these flags. It follows that
+\begin{equation}\label{eq:spin-cov}
+      |\mathbb E[(k-l)X]|/n\ \geq\ (2-\sqrt2)/8+o(1).
+\end{equation}
+
+Here $s>j$. The kernel projection $P$ of $H$ has $\kappa=s$
+and total spin $s-j$ of $A+K$. On $Q=I-P$ the gap is at least
+$\min(j,s-j+1)$, using the bound at fixed $\kappa$ and then
+increasing the total spin by one. Let $P_s$ denote projection only
+onto $\kappa=s$. On that subspace $P_s W_i P_s=0$ and
+\[
+ P_s W_i W_m P_s=\frac{kl}{s^2(2s-1)}
+  \left(s^2\delta_{im}+\mathrm i s\sum_p\epsilon_{imp} K_p-K_i K_m\right).
+\]
+Indeed, realize spin $s$ on $2s$ symmetric sites.
+Write $W$ as the sum of site spins with weights $l/s$ on $2k$
+sites and $-k/s$ on $2l$ sites. The weights sum to zero and their
+squares sum to $2kl/s$. All equal-site products have the same
+compression, as do all distinct-site products. Evaluate the former
+by the Pauli product identity and subtract their sum from $K_iK_m$
+for the latter.
+
+The vector operator $W$ sends spin $s$ only to $s-1$ by the
+spin-one coupling rule and $P_s W_i P_s=0$. The scalar $X$
+preserves total spin. Thus $PXP=0$ and $H=s$ on the image of
+$XP$. Contracting the preceding formula with $A_i A_m$ gives
+\[
+ PX^2P=M^2P,\qquad
+    M^2=\frac{kl\,j(2s+1)(s-j)}{s^2(2s-1)} .
+\]
+The expression in parentheses after contraction is
+$s^2 j(j+1)-s z-z^2$ where $z=-j(s+1)$ is $A\cdot K$ on $P$.
+
+To control $QXQ$ put $\Delta=s(s+1)-K^2\leq (2s+1)H/j$.
+Direct expansion gives
+\begin{align*}
+ W^2&=kl/s+(kl/s^2)\Delta,\qquad K\cdot W=(k-l)\Delta/(2s),\\
+ (A+(j/s)K)^2&\leq j-j^2/s+(2j/s)H.
+\end{align*}
+Cauchy--Schwarz applied to $X=(A+(j/s)K)\cdot W-(j/s)K\cdot W$
+bounds both signs of $X$ by a constant times $n+H$ as quadratic
+forms. On $Q$ the gap absorbs $n$, so the $QXQ$ contribution
+to~\eqref{eq:spin-cov} vanishes in the limit.
+
+Cauchy--Schwarz on the two cross terms, using $H=s$ on the image
+of $XP$, gives
+\[
+ |\mathbb E[(k-l)X]|
+ \leq 2\sqrt{\mathbb E H\cdot\mathbb E[(k-l)^2 M^2/s]}+o(n).
+\]
+Here $M^2/(sn)\to(2-\sqrt2)/16$ uniformly on the central flags
+and $\mathbb E[(k-l)^2]/n\leq1/2+o(1)$.
+Comparing with~\eqref{eq:spin-cov} gives
+$\mathbb E H\geq(2-\sqrt2)/8+o(1)$. Finally
+$\mathbb E H=2n(T-t)+o(1)$ on the chosen subsequence.
+\end{proof}

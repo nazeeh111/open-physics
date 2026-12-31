@@ -1,0 +1,128 @@
+\section{Testing every vector of a subspace}\label{sec:test}
+
+Given columns $u_1,\ldots,u_k$ on seven qubits, form the
+\emph{common graph} by requiring a single $M$ in~\eqref{eq:edge}
+to work on every column. These edges survive every complex
+linear combination. Stack the linear equations for each pair
+and take a basis for the kernel in the four entries of $M$.
+It suffices to test the basis vectors and their pairwise sums
+for nonzero determinant, by polarization of the quadratic.
+
+\begin{corollary}\label{cor:grid}
+If the common graph is connected, the span misses $\cD$ except
+at zero. If six sites are connected, choose the remaining site
+and any one of the six. Take a basis $u_1,\ldots,u_d$ of the
+given span. If the pair rank on that cut is below four for
+all $\binom{d+3}{4}$ vectors
+\begin{equation}\label{eq:grid}
+              u_i+u_j+u_l+u_m,\qquad 1\le i\le j\le l\le m\le d ,
+\end{equation}
+then again the intersection is zero.
+\end{corollary}
+\begin{proof}
+Each four-row minor is homogeneous of degree four in the
+coefficients. The points in~\eqref{eq:grid} are the nonnegative
+integer vectors of coordinate sum four. They determine the
+polynomial on the affine hyperplane of that sum. Indeed after
+eliminating the last variable, take the products
+$\prod_{j<d}\binom{x_j}{a_j}$ for $a_j\ge0$ and
+$\sum_{j<d}a_j\le4$. These form a basis by their leading terms.
+Their evaluation matrix on the remaining grid, in increasing
+order of total degree, is triangular with diagonal one.
+Homogeneity gives vanishing when the coordinate sum is nonzero,
+and continuity handles sum zero. Apply Theorem~\ref{thm:graph}
+to every nonzero combination. A six-site tree puts the whole
+span in one transform of $\CC^2\otimes S_6$, so $d\le14$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering\gridpicture
+\caption{For three parameters, each dot is one choice of four
+indices with repetition. The 15 evaluations determine every
+quartic minor. Testing the three corners alone can miss full rank.}
+\label{fig:grid}
+\end{figure}
+
+\subsection{A family with a moving constraint}
+Consider the four generators
+\[
+      \ket0D_2,\qquad \ket0D_3,\qquad
+      \ket1D_2,\qquad \ket1D_3
+\]
+on one site followed by six. These span all images of the seven-site $D_3$
+under arbitrary matrices on its first site. Each image has
+joining rank at most three. No joining bra kills all four
+columns, since both first bits occur with $D_2$ and its two
+leaf slices are independent. Thus the common component has
+size six and all 35 tests give rank below four.
+The span contains $D_3$ on seven sites, of border rank four.
+Common invertible local changes preserve the conclusion.
+
+\begin{table}[ht]
+\caption{Examples in the supplied checks. The last column
+concerns only the possibility of a nonzero missing vector.}
+\label{tab:test}
+\centering\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Generators or span & Dimension & Grid tests & Result\\
+\midrule
+$S_7$ & 8 & 0 & excluded\\
+$\CC^2\otimes\spn(D_2,D_3)$ & 4 & 35 & excluded\\
+$\ket0 S_6+\CC\ket1 D_0$ & 8 & 330 & excluded\\
+$\ket0 D_1,\ket1 D_4$ & 2 & 2 & inconclusive\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the last row each generator has joining rank below four.
+The sum of three copies of the first and one of the second
+already has rank four. On the other five sites its four
+slices are nonzero multiples of the distinct weight sums
+$D_0,D_1,D_3,D_4$. The test stops there. A full-rank sample
+does not imply membership in $\cD$.
+
+\subsection{Independent verification}
+The two programs use only integer and rational arithmetic.
+Input coefficients are Gaussian rationals. This is a restriction
+on the file format alone. After a positive exclusion the entire
+span over $\CC$ is excluded. The program \texttt{checks/graph.py}
+uses elimination over Gaussian integers with common factors
+removed, produces explicit entangled bras and, when needed,
+evaluates the quartic grid.
+
+The verifier \texttt{audit/graph.py} checks every contraction
+directly and recomputes ranks by doubling real and imaginary
+coordinates. In rank three it uses a cofactor row. In rank two
+a plane of singular two-by-two matrices has a common left or
+right factor, since otherwise two rank-one generators would have
+an invertible sum. Its annihilator under the entrywise pairing
+has the same property, and conversely. In rank one the
+annihilator has dimension three and contains an invertible
+matrix, since a singular space has dimension at most two.
+These facts check the absence as well as the presence of edges.
+
+For a six-site component the verifier multiplies the four
+parameter-dependent rows in the exterior algebra, collecting
+all coefficients of the quartic. It first keeps a constant
+basis of the 32 columns viewed as arrays over all parameters.
+This preserves their span at every specialization. At most six
+are needed since the five other sites are in one fixed local
+image of $S_5$. Vanishing of the exterior product is exactly
+the required rank condition. This calculation does not infer
+a polynomial identity from the grid values.
+
+\subsection{Limits of the tests}
+The graph theorem allows, for example, two components of sizes
+five and two. Even a graph with a six-site component is left open
+when the remaining pairs all have rank four. The field estimate
+does not require a missing vector, but it gives no contradiction
+for zero pair means. Neither test supplies a three-column
+isometry or a proof of nonexistence.
+
+\subsection*{Acknowledgments}
+The author used OpenAI Codex for mathematical exploration,
+proof development, verification programs and manuscript
+preparation. Separate calculations of the rank and scalar
+steps and selected Lean checks accompany the project.
+The proof above specifies which earlier results it uses.

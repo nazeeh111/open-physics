@@ -1,0 +1,95 @@
+\section{Certifying an optimal assignment by sorting}
+\label{sec:sortchecks}
+
+For the marker family the optimization can be done directly on a
+compressed root list. A row $(a,h,m)$ represents $m$ copies of
+$a+i\sqrt h$. We assume rational $a,h$ and integer $m>0$.
+Conjugating individual roots has no effect on the norms.
+Reflection exchanges the two endpoints. After reflection if needed,
+take the normalizing endpoint to be $1$.
+
+\paragraph{What the certificate proves.}
+The program \texttt{sort.py} ranks the ordinary rows by the rational
+squared gain
+\[
+ v=\beta^2=1+\frac{4a}{(1-a)^2+h}.
+\]
+It places a marker in each of the largest available slots, up to the
+number of markers, then allocates any remaining markers. It fills the
+chosen slots first, taking the ordinary rows in decreasing order
+of gain. It records each slot as a list of
+row indices and counts. This specifies the factors exactly in product
+form. For $p$ rows and $k$ slots, sorting takes
+$O(p\log(2p)+k\log(2k))$ comparisons and the allocation has
+$O(p+k)$ entries. These counts exclude the bit cost of arithmetic
+and checking the hypotheses.
+
+The separate checker \texttt{check\_sort.py} verifies all row sums,
+the slot limits or prescribed degrees, and the geometric hypotheses.
+It uses the continuous marker bound on each marked slot, checking
+that the number of ordinary occurrences there is at most $n/r$
+times the number of markers. An unmarked slot peaks at $-1$.
+The checker verifies that the total number of unmarked occurrences
+attains the counting lower bound and that none has a larger gain
+than an ordinary occurrence placed with a marker. These two checks
+prove optimality without requiring one specific tie breaking rule.
+
+\paragraph{Large multiplicities.}
+The exact answer is $K^2=\prod_v v^{m_v}$, where $m_v$ counts the
+unmarked occurrences of gain squared $v$. The certificate also
+encloses $\log_2 K$ between integer multiples of $2^{-40}$ at most
+four units apart. The solver bounds binary logarithms by repeated
+squaring. The checker independently reduces a rational argument to
+$1\le x\le2$ and uses
+\[
+ \log x=2\sum_{j\ge0}\frac{z^{2j+1}}{2j+1},
+ \qquad z=\frac{x-1}{x+1}\le\frac13 .
+\]
+At scale $2^b$, rounding each successive odd power down costs less
+than $9/8$ units by geometric summation. Each summand then costs
+less than four units including division. After $\lceil b/3\rceil$
+terms the tail costs less than one unit. This gives rational
+enclosures throughout.
+
+The same interval arithmetic decides $v^{n-r}\le(n/r)^{2r}$
+by refining the logarithms. To see why this terminates, write
+$n/r=A/C$ in lowest terms. Equality would force $A$ to be an
+$L$th power, where $L=(A-C)/\gcd(A-C,2)$. Indeed, after cancelling
+the common exponent, the two remaining exponents are coprime.
+But $A\ge6C$ gives $L\ge3$ and $A\le12L/5<2^L$.
+Thus no rational $v$ lies exactly on this boundary.
+
+\paragraph{Checks independent of the sorting rule.}
+On nine small inputs we enumerated $769{,}930$ assignments of
+labeled roots to labeled slots. For every slot subset encountered,
+we expanded the squared modulus on $x=2t-1$. We subtracted it
+from the larger endpoint value and certified nonnegativity on
+$0\le t\le1$ by rational Bernstein coefficients, with subdivision
+allowed. All $5{,}130$ subset checks across the inputs succeeded and
+all nine full products had certified norm one. Every exhaustive
+minimum agreed with the certificate.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lrrrl@{}}
+\hline
+Example & $n$ & $r$ & Unmarked & Optimal $K$ or $\log_2 K$\\
+\hline
+Distinct heights & 12 & 2 & 6 & $K=\prod_{j=1}^{6}(1+j/25)$\\
+Prescribed degrees & 13 & 2 & 4 & $K=(541/461)^{3/2}$\\
+Common cap $6$ & 13 & 2 & 1 & $K=9/7$\\
+Common cap $7$ & 13 & 2 & 0 & $K=1$\\
+Distinct projections & 4096 & 16 & 2048 & $\log_2 K\approx36.966083$\\
+Compressed counts & $4q$ & 2 & $2q$ & $\log_2 K\approx40.395461$\\
+\hline
+\end{tabular}
+\end{center}
+
+The last row uses $q=10^{18}$ and five root rows. Its size measures
+the benefit of keeping repeated factors compressed. The preceding
+row has $4096$ distinct heights and real parts. Only the small
+inputs were exhaustively enumerated. The program
+\texttt{test\_sort.py} regenerates these checks, including invalid
+inputs and altered certificates. The costs refer to the polynomial
+norm ratio and give no lower bound on quantum measurements.

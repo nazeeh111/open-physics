@@ -24,6 +24,16 @@ $$
 
 on these raised tests. The difficult step is to choose balanced signs so the range of $S$ is at most $(1+o(1))\log\deg P$. The [real-root proof](realroots/realroots.pdf) orients successive pairs, moves even signed counts across gaps and keeps a separate ordering at the two ends. This argument establishes the sharp exponent and gives no numerical threshold for the small exponent error.
 
+### A stronger lower estimate with many factors
+
+The two-site argument below establishes the power $h_k=\lfloor k^2/4\rfloor/k$ in a lower bound for every $q$. A [different construction](game/game.pdf) puts groups of roots at scale $1/q$ near both endpoints. For an absolute $C$ and $k\ge2$, $q\ge6$, it gives
+
+$$
+ W(k,q)\ge q^{h_k}(66.43)^{k/4}\exp(-C-Ck\log(q)/q).
+$$
+
+The improvement over the [earlier base 64](rates/README.md) concerns the factor exponential in $k$. The sharp power in the unrestricted problem remains open. For all real roots the [many-factor construction](manyreal/README.md) gives an upper coefficient $1/3$ for $k\log q$ as $k,q$ grow. The lower estimate has coefficient $1/4$ in this limit.
+
 ## Turn the problem into a choice of partners
 
 Global nonnegativity forces real roots to have even multiplicity. Take one copy for each two. From each pair of nonreal conjugate roots take the one in the upper half-plane, again counting multiplicity. Call the resulting list of $D$ roots the objects and let $P$ be the monic polynomial with these roots. Then $R=|P|^2/\|P\|^2$ on the real line.

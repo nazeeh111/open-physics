@@ -22,6 +22,14 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## Local fields and pair constraints
+
+After measuring one qubit, spin reversal on the second outcome turns the single means into pair means on the original seven sites. For a complex field the [two squares and the commutator](fields/control.tex) all use the same budget of squared pair means. Centering the squared lengths at the seven sites gives a sufficiently sharp estimate for the [strict field bound](fields/scalar.tex).
+
+For a possible missing vector, a spanning tree of entangled bras gives symmetric coordinates by solving one invertible two-by-two system per edge. The proof uses symmetry only on this vector. On [seven symmetric sites](fields/seven.tex) the alternating pairings lead to an impossible pencil of matrices. With [one fixed site](fields/six.tex) a nonzero local field would have rank at most one on the common space of the two conditional vectors. With [one product slice](fields/slice.tex) two shifted vectors would have to fit in a single line.
+
+A [quartic test](fields/test.tex) covers every complex combination of the given generators even if the vanishing measurement on a pair changes with the combination. The graph need not contain a six-site tree. The lower bound after measurement gives no contradiction if the pair means vanish.
+
 ## Tensor border rank in the pair kernel
 
 Three specified states give three row spaces of Pauli error evaluations. Each pair contributes one alternating relation. If the three relations span all dependencies, the [determinant argument](border/plane.tex) rules out a missing vector using all three coefficients. The argument for two nonzero coefficients forces both individual states to be missing. A separate dimension count limits each missing state's own even error span to 121.

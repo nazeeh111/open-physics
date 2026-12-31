@@ -1,0 +1,155 @@
+\section{A comparison of two overlaps}
+\label{sec:affinity}
+
+For positive semidefinite matrices $B,D$ define their affinity and
+root fidelity by
+\[
+ a(B,D)=\operatorname{Tr}\sqrt B\sqrt D,\qquad
+ f(B,D)=\|\sqrt B\sqrt D\|_1 .
+\]
+Both overlaps increase under channels.  The following criterion
+compares \emph{different} overlaps before and after transmission.
+It uses only binary signal ensembles and the quantum coding theorem.
+
+\begin{theorem}\label{thm:affinity}
+For a finite-dimensional channel $\mathcal N$, the following statements
+are equivalent.
+\begin{enumerate}
+\item $Q(\mathcal N)=0$.
+\item For every $n\geq1$, with $T=\mathcal N^{\otimes n}$,
+\begin{equation}\label{eq:affinity}
+             a(T(B),T(D))\ \geq\ f(B,D)
+             \qquad (B,D\succeq0).
+\end{equation}
+\item For every $n$, the map $u\mapsto\sqrt{T(uu^*)}$ has Lipschitz
+constant one from the Euclidean norm to the Hilbert--Schmidt norm.
+\end{enumerate}
+It suffices in \eqref{eq:affinity} to test rank-one inputs.
+\end{theorem}
+
+\begin{proof}
+Affinity is jointly concave by Lieb's trace concavity theorem~\cite{Lieb}.
+Its homogeneity gives superadditivity in pairs, and averaging over
+unitaries on a discarded register gives monotonicity under partial
+trace.  Invariance under isometries then gives channel monotonicity.
+For root fidelity, the same monotonicity follows from its expression
+as the maximum absolute overlap of purifications, obtained by polar
+decomposition.
+
+To see the rank-one reduction, choose matrices $U,V$ with
+$UU^*=B$, $VV^*=D$ and $|\operatorname{Tr}U^*V|=f(B,D)$.
+Use superadditivity on the column pairs $u_i,v_i$ and the triangle
+inequality for $\sum_i\langle u_i,v_i\rangle$.  For rank-one inputs
+the right side of \eqref{eq:affinity} is $|\langle u,v\rangle|$.
+Expanding the squared distance of the two output square roots and
+choosing the phase of $v$ proves equivalence with the Lipschitz
+condition.
+
+If \eqref{eq:affinity} holds, monotonicity makes it valid after any
+encoding and decoding.  At positive capacity such coded channels
+approach the identity on a qubit.  By continuity this would give
+$r^2\geq r$ for two pure qubit inputs of absolute overlap $0<r<1$,
+which is impossible.
+
+Conversely, suppose unit vectors $u,v$ violate \eqref{eq:affinity}.
+Let $a_B,a_E$ be the affinities of their two respective receiver
+and environment states in a Stinespring isometry for $T$.  We have
+\[
+ |\langle u,v\rangle|^2\leq a_B a_E .
+\]
+Indeed, in Schmidt decompositions with probabilities
+$\lambda_i,\mu_j$, the overlap is a sum of
+$\sqrt{\lambda_i\mu_j}$ times the product of the two local overlaps
+of Schmidt vectors.  Weighted Cauchy--Schwarz gives the assertion.
+Hence $0<a_B<a_E$.
+
+Consider a uniform binary label $L$ encoded into the two pure words
+$(u\otimes v)^{\otimes m}$ and $(v\otimes u)^{\otimes m}$.  Write
+$p_B,p_E$ for the optimal receiver and environment decision errors.
+For a constant $V<\infty$ independent of $m$ we claim
+\begin{equation}\label{eq:affinity-tests}
+       p_B\leq \tfrac12 a_B^{2m},\qquad
+       p_E\geq \tfrac14 a_E^{2m}\exp(-\sqrt{mV}/2).
+\end{equation}
+For equal priors, two states $\rho,\sigma$ have optimal error
+$(2-\|\rho-\sigma\|_1)/4$, by projection on the positive part
+of their difference.  The upper estimate follows from
+$\|\rho-\sigma\|_1\geq\|\sqrt\rho-\sqrt\sigma\|_2^2$ and
+multiplicativity.  To verify this last inequality, test the trace
+norm against the sign of $\sqrt\rho-\sqrt\sigma$ and take the trace
+in an eigenbasis of that difference.
+
+For the lower estimate let $\rho,\sigma$ first be the environment
+states of the single signals $u,v$, with spectral data
+$(\lambda_i,e_i)$ and $(\mu_j,f_j)$.  Form classical laws
+\[
+ P_{ij}=\lambda_i|\langle e_i,f_j\rangle|^2,\qquad
+ R_{ij}=\mu_j|\langle e_i,f_j\rangle|^2.
+\]
+For any such pair, $\sum\min(P_{ij},R_{ij})$ is at most four times
+the optimal decision error.  Indeed split $\langle e_i,f_j\rangle$
+using the two complementary decision projections, apply
+$|x+y|^2\leq 2(|x|^2+|y|^2)$, and bound the minimum by the eigenvalue
+of the state for which that projection is an error.  Summing gives
+the assertion.
+
+For the swapped words the laws become $(P\otimes R)^{\otimes m}$
+and $(R\otimes P)^{\otimes m}$.  Normalize the geometric mean of
+$P\otimes R$ and $R\otimes P$ to a law on their common support.
+Its normalizing mass is $a_E^2$.  Under this law the natural log
+likelihood ratio has mean zero by exchange symmetry and finite
+variance $V$.  For $m$ independent draws let $S_m$ be its sum.
+The sum of the pointwise minima for the words is exactly
+$a_E^{2m}\mathbb E\exp(-|S_m|/2)$, at least
+$a_E^{2m}\exp(-\sqrt{mV}/2)$ by Jensen and Cauchy--Schwarz.
+This proves \eqref{eq:affinity-tests}.
+
+For either output $Y$ the conditional entropy in bits obeys
+\[
+           -\log_2(1-p_Y)\leq H(L\mid Y)\leq h_2(p_Y).
+\]
+The upper bound follows by making the optimal decision.  For the
+lower bound, if the two word states are $\rho,\sigma$, the matrix
+$K=(\rho+\sigma+|\rho-\sigma|)/4$ dominates each half-state
+and has trace $1-p_Y$.  The classical--quantum state is bounded by
+$I_L\otimes K$.  Apply operator monotonicity of the logarithm and
+nonnegativity of the relative entropy of the output marginal to
+$K/\operatorname{Tr}K$, restricting to its support.
+By \eqref{eq:affinity-tests} and $a_B<a_E$, eventually
+$H(L\mid E)>H(L\mid B)$.  Their difference is the coherent
+information of the ensemble average, since each signal is pure.
+The coding theorem gives $Q(\mathcal N)>0$.
+\end{proof}
+
+\paragraph{Infinitesimal form.}
+Suppose $T(uu^*)$ is positive definite for every nonzero $u$,
+as for depolarizing noise with $0<q<3/4$.  At this block length the
+Lipschitz condition is equivalent to
+\begin{equation}\label{eq:skew-variance}
+ \operatorname{Tr}(\rho Z^2)-\operatorname{Tr}(SZSZ)
+ \ \leq\
+ 2\bigl[\operatorname{Tr}(\rho Z^2)-\|T^*(Z)u\|^2\bigr],
+ \quad \rho=T(uu^*),\quad S=\sqrt\rho
+\end{equation}
+for all unit $u$ and Hermitian $Z$.  The left side is the
+Wigner--Yanase skew information, equal to
+$\tfrac12\|SZ-ZS\|_2^2$.  The expression in brackets is the
+expectation of the Schwarz defect of the adjoint channel.
+
+Indeed the real derivative $Y$ of the square root in direction $v$
+satisfies $SY+YS=T(uv^*+vu^*)$.  Pairing with $Z$ gives
+$\operatorname{Tr}((SZ+ZS)Y)=2\operatorname{Re}\langle v,T^*(Z)u\rangle$.
+Since $Z\mapsto SZ+ZS$ is invertible, the derivative has norm at
+most one exactly when
+\[
+ 4\|T^*(Z)u\|^2\leq\|SZ+ZS\|_2^2
+     =2\operatorname{Tr}(\rho Z^2)+2\operatorname{Tr}(SZSZ).
+\]
+This is \eqref{eq:skew-variance}.  Homogeneity extends the derivative
+bound to every nonzero input, and integration along line segments
+gives the global inequality, by continuity at the origin.
+For arbitrary $T$ the same characterization holds by testing the
+regularized outputs $(1-\epsilon)T(X)+\epsilon\operatorname{Tr}(X)I/d$
+for all $0<\epsilon<1$, with $d$ the output dimension.  One direction
+uses affinity monotonicity under this extra noise and the other
+takes the limit $\epsilon\downarrow0$.

@@ -4,6 +4,8 @@ Run the commands here from `problems/parallel-qsp/software/`. The programs use t
 
 ## Choose a method
 
+- For two factors and rational projections and squared heights, the [lift method](../lift/) tries two sorts before branching on counts. It proves exact minimizing allocations on 16 heat filters including one with 2,046 different quadratic factors. The independent reader can also check a sufficient geometric condition for the sharp exponent. Use `--exact` for an optimality claim. The [small window](../lift/other/window.json) exercises interior maxima and resumption.
+
 - For rational real roots just inside both endpoints, try the [slope method](../edges/) when the positive and negative slope totals cancel. It returns a certified bracket for the minimum product of norms and distinguishes slope and norm optimality. Use `--exact` for the latter. A second checker enumerates the two eight-root examples without using a logarithm.
 - For two full bins with three groups of roots, try the [short optimality test](../packets/). The verifier uses the original positions within each group. Require `--exact` to certify the proposed assignment. For more bins, the same guide describes the constructive bound for groups near the two ends.
 - For arbitrary roots or several threads, use the general solver below.

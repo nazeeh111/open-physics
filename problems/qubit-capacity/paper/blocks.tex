@@ -1,0 +1,209 @@
+\subsection{Sharp threshold when all blocks have size at least three}
+\label{sec:three-blocks}
+
+The two-site obstruction disappears if all blocks have size at least
+three. The following result gives the exact next threshold. For a
+partition $\mathcal B$ of the sites, let $\Delta_{\mathcal B}$ average
+the input over independent uniform permutations within each block.
+
+\begin{theorem}\label{thm:blocks}
+There is a real algebraic number $\tau_3$ with
+\[
+     0.682113575515474996977718 < \tau_3 <
+     0.682113575515474996977719
+\]
+such that for $0\le t\le1$ the following assertions are equivalent.
+\begin{enumerate}
+\item $C_3(t)$ is antidegradable.
+\item $C_a(t)$ is antidegradable for every $a\ge3$.
+\item $D(t)^{\otimes n}\circ\Delta_{\mathcal B}$ is antidegradable
+for every partition into blocks of size at least three.
+\item $t\le\tau_3$.
+\end{enumerate}
+Thus the sharp uniform error threshold in this class is
+$3(1-\tau_3)/4=0.23841481836339\ldots$.
+\end{theorem}
+
+We specify the number by polynomial equations and a rational
+isolating box. All arithmetic for the proof, including isolation,
+is in \texttt{checks/blocks.py}. The verifier uses integer and
+rational operations only.
+
+\paragraph{Moment coordinates.}
+Use twice the spin as label. On $n$ qubits take
+\[
+       \mathcal I_n=\{(b,j): b=n,n-2,\ldots\ge0,\quad 0\le j\le b\}
+\]
+in the order of decreasing $b$, then increasing $j$. The sector
+labelled $b$ consists of $H_b$ and its permutation multiplicity.
+After averaging the input, the spin state is arbitrary and the
+multiplicity is maximally mixed. This description follows from
+Schur--Weyl duality and also holds with a reference. To obtain the
+channel on this sector one may embed $H_b$ on $b$ sites, append
+$(n-b)/2$ singlets and average all permutations: this is an
+intertwining isometry before the average.
+
+For a covariant channel from $H_a$ to these $n$ sites, averaged
+also over output permutations, it suffices to specify the
+probabilities of $\mathcal I_n$ on input $|0^a\rangle$. Indeed
+that output is diagonal in the weight index $j$ by rotations
+around the third axis, and the collective rotations of the input
+projector span all matrices on $H_a$. One way to see spanning
+is to evaluate a matrix on $(|0\rangle+z|1\rangle)^{\otimes a}$
+for every complex $z$ and compare coefficients of $z^i\bar z^j$.
+
+The target vector $Y_{n,a}(t)$ for $a=n$ is
+\[
+ Y_{n,n}(t)_{b,j}=
+ \left(\binom nk-\binom n{k-1}\right)p^{n-k-j}r^{k+j},
+ \qquad k=(n-b)/2,
+\]
+where $p=(1+t)/2$, $r=(1-t)/2$ and $\binom n{-1}=0$. This is the spectrum per magnetic weight
+summed over copies of the spin. For $a=n-2$, adding a singlet
+after depolarization adds a singlet with probability $t^2$, and
+two maximally mixed spins otherwise. Adding the singlet preserves
+the labels. On adding one maximally mixed spin, the mass at
+$(b,j)$ splits as follows, by the spin-$1/2$ coupling coefficients:
+\[
+\begin{array}{c|cccc}
+  \text{new label}&(b+1,j)&(b+1,j+1)&(b-1,j-1)&(b-1,j)\\
+  \text{numerator}&b-j+1&j+1&j&b-j
+\end{array}
+\]
+with denominator $2(b+1)$ and zero terms omitted. These numbers
+also follow by projecting a Dicke vector tensored with one up or
+down spin onto $H_{b+1}$, leaving the other spin sector as the
+orthogonal complement.
+
+\paragraph{All possible extensions.}
+Rotate the conjugate reference to the ordinary spin representation
+by spin reversal on its basis, so that the input test contracts
+with $e_a$ on the reference. As in the preceding construction,
+we average the extension over rotations, over permutations of
+each output and over receiver exchange. These averages preserve
+the required marginals. For each pair of output labels $b\ge c$
+work in $H_a\otimes H_b\otimes H_c$. Find the total highest
+vectors of twice-spin $k$ by imposing $J_+v=0$ on words of index
+sum $(a+b+c-k)/2$. When $b=c$ also impose exchange sign
+$\epsilon=\pm1$ separately. For $b>c$ set $\epsilon=0$ and include
+exchange by averaging the two orders.
+
+For a block $l=(b,c,k,\epsilon)$ let $v$ be a highest vector,
+$v_s=J_-^s v/s!$, and put
+\begin{align}
+ E_l(v)={}&
+ \sum_{s=0}^k\sum_{i=0}^{b}\sum_{j=0}^{c}
+ \frac{(a+1)\binom bi\binom cj}{2(k+1)\binom ks}
+ |(v_s)_{aij}|^2
+ \bigl(\mathbf e_{b,i}+\mathbf e_{c,j}\bigr).
+ \label{eq:blocks-moments}
+\end{align}
+Here $\mathbf e$ is a coordinate vector in moment space.
+The formula contracts the normalized multiplet with the reference,
+multiplies by its dimension $a+1$, and averages the two receiver
+marginals. Its total mass is $\|v\|^2$. Indeed the normalized
+multiplet has invariant reference marginal. Rotation invariance
+and Schur's lemma show that the cone of such moment vectors,
+summed over $l$, describes all extensions up to normalization:
+each positive matrix on a multiplicity space is a sum of rank-one
+matrices, and the spin factor is maximally mixed. In particular
+a sum with total mass one is trace preserving by irreducibility
+on the reference. Complex vectors give the same cone as real
+vectors by splitting real and imaginary parts in~\eqref{eq:blocks-moments}.
+
+In each block use the nullspace basis given by increasing free
+columns in reduced row echelon form, with the words ordered
+lexicographically. Write $E_l(v)_i=v^{\mathsf T}M_{l,i}v$ in
+those coordinates, and $M_l(w)=\sum_i w_i M_{l,i}$. For
+$n=a=3$ there are $17$ nonempty blocks of sizes one or two.
+The three used at the threshold are
+\[
+ l_1=(3,3,3,1),\quad l_2=(3,3,3,-1),\quad l_3=(3,1,1,0).
+\]
+Their bases are exactly the successive pairs of vectors in the
+preceding three-spin table.
+
+\paragraph{Isolating the threshold.}
+Use the $13$ real variables $(t,w,x,h)$ with $w$ of length six and
+$x,h$ of length three. Put $v_j=(x_j,1)^{\mathsf T}$ and $Y=Y_{3,3}$.
+Let $G$ be the column of the following polynomials, in order:
+\begin{equation}\label{eq:triple-system}
+ \sum_i w_i-6,\qquad
+ \sum_{j=1}^3 h_j E_{l_j}(v_j)-Y(t),\qquad
+                    M_{l_j}(w)v_j\quad(1\le j\le3).
+\end{equation}
+To specify a rational center, start at the column below divided by
+$10^{15}$, reading across each row:
+\[
+\begin{array}{rrr}
+ 682113575515475 & &\\
+ -368971223001557 & 1414817082283382 & -1030912966761421\\
+ 4919890341267819 & 95025430142662 & 970151336069115\\
+ 83095345071042 & 233384721600609 & -272853340529600\\
+ 261251450134271 & 54465775988 & 204653524718243
+\end{array}
+\]
+Apply $z\mapsto z-G'(z)^{-1}G(z)$ twice, rounding each updated
+coordinate to the nearest multiple of $10^{-45}$, ties to even.
+Call the result $z_0$. Use the closed maximum-norm box of radius
+$\delta=10^{-28}$ about $z_0$.
+
+The following are rational checks. With $C=G'(z_0)^{-1}$ we have
+$\|C\|_\infty<10^8$ in the induced matrix norm and
+$\|CG(z_0)\|_\infty<\delta/4$. The whole box is in
+$\|z\|_\infty<6$. Each polynomial has degree at most three and
+sum of absolute coefficients less than $10^4$: in each of the
+three active blocks every entry of every $M_{l,i}$ has absolute
+value at most $100$, and the target entries have coefficient sum
+at most two. Every second partial derivative is thus bounded by
+$360000$. The map $z\mapsto z-CG(z)$ has Lipschitz constant
+at most $10^8\cdot13^2\cdot360000\delta<1/4$ on the box, and maps
+it into itself. There is exactly one zero of $G$ in the box,
+and the derivative is invertible there. In particular it is an
+isolated algebraic solution of the rational system.
+Its first coordinate $\tau_3$ lies in the stated interval.
+
+\begin{proof}[Proof of Theorem~\ref{thm:blocks}]
+At this solution the three $h_j$ are strictly positive, giving an
+extension at $\tau_3$. The matrices $M_l(w)$ for the other fourteen
+blocks are positive definite throughout the box. For the active blocks
+the upper left entry is positive throughout, and the last six equations
+make the matrices positive semidefinite at the solution. To reproduce
+the sign tests, evaluate each entry at the center with error at most
+$\delta\sum_i |(M_{l,i})_{uv}|$ for row $u$ and column $v$.
+For the inactive two-dimensional blocks check the product of the
+lower diagonal bounds against the square of the upper bound for
+the off-diagonal modulus. In every block the first diagonal lower
+bound is positive.
+
+Consequently $w$ has nonnegative pairing with every attainable
+moment vector and zero pairing with $Y(\tau_3)$. At the center
+$w\cdot Y'(t)<-1$ and the variation in the box is less than
+$1000\delta$ by the coefficient bounds for $Y$ on $0<t<1$.
+Thus $w\cdot Y(t)<0$ for $t$ just above $\tau_3$, holding $w$
+at the solution. If a larger $t$ were feasible, postprocessing
+both outputs by depolarization would make every smaller $t$
+feasible. This proves the first equivalence with the threshold.
+
+For the remaining sectors use the rational point $683/1000>\tau_3$.
+The explicit direction lists \texttt{COLUMNS} in
+\texttt{checks/blocks.py} have respectively $4,7,9,12$ columns for
+\[
+                (n,a)=(3,1),(4,2),(4,4),(5,5).
+\]
+For each list form~\eqref{eq:blocks-moments} and divide each column
+by its mass. Rational row reduction against $Y_{n,a}(683/1000)$
+gives strictly positive weights summing to one, with zero residual
+in every coordinate. Processing the two outputs covers $t\le\tau_3$.
+The sector $a=0$ is constant. Sectors with a further singlet are
+covered by appending its fixed noisy output separately to each
+receiver and averaging permutations. This completes every sector
+at sizes three, four and five. A channel for the averaged block
+can first read the spin label and use the corresponding extension.
+Every larger size is a sum of threes, fours and fives. Permutation
+averaging on those parts after averaging the whole block leaves the
+whole average unchanged. The tensor product of the extensions on
+the parts therefore suffices. Conversely, averaging fixes every
+state supported on the fully symmetric sector, including at size
+three. This proves all the assertions.
+\end{proof}

@@ -14,7 +14,7 @@ from check import insist, nat, rational
 
 JOB = "pqsp-factor-3"
 BUDGET = ("eta", "delta", "tail")
-RESUMABLE = ("triangle", "prices")
+RESUMABLE = ("triangle", "prices", "polish")
 APPROX = ("carrier", "mesh")
 COUNT_MODES = (*RESUMABLE, "rows", "cyclic")
 ROOT_ALGORITHMS = (*COUNT_MODES, "strip", "clusters", "three")
@@ -110,8 +110,8 @@ def compatible(data, pool, method):
         insist(method not in (*APPROX, "plan"), "provide coefficients for this method")
         n = sum(pool.values())
         insist(
-            "radius" not in data or method in ("triangle", "rows", "cyclic"),
-            "only triangle, rows and cyclic enforce the radius",
+            "radius" not in data or method in ("triangle", "rows", "cyclic", "polish"),
+            "only triangle, rows, cyclic and polish enforce the radius",
         )
         insist(
             "degrees" not in data or method == "prices",
@@ -122,8 +122,8 @@ def compatible(data, pool, method):
                 fits(n, k, q, len(pool)),
                 "triangle needs at most three sites including unused capacity",
             )
-        if method == "prices":
-            insist(k <= 256, "prices accepts at most 256 slots")
+        if method in ("prices", "polish"):
+            insist(k <= 256, f"{method} accepts at most 256 slots")
         if method in ("clusters", "strip", "three"):
             insist(n == k * q, f"{method} requires a full inventory of k*q roots")
         if method == "clusters":
@@ -150,7 +150,7 @@ def translate(data, pool, method):
         return data
     k, q = data["k"], data["q"]
     sites = data.get("sites")
-    if method in ("rows", "cyclic"):
+    if method in ("rows", "cyclic", "polish"):
         return data
     if method in RESUMABLE:
         if "roots" not in data and len(data.get("sites", data.get("quadratics"))) == len(pool):
