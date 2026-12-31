@@ -130,6 +130,8 @@ The argument uses a local analytic estimate and an integer interval certificate 
 
 ### P2. Complementary correlations for a qubit and qutrit
 
+The [print edition](problems/cqc-2x3/paper/cover.pdf) includes the all-rank theorem on page 2, the map of proof regions on page 6 and a worked slice of the finite calculation on page 27. [Check one density matrix of each rank](problems/cqc-2x3/README.md#check-all-six-ranks) with Python.
+
 [Six-page guide](problems/cqc-2x3/paper/reader.pdf) · [Results and scope](problems/cqc-2x3/README.md) · [Full proof](problems/cqc-2x3/paper/cover.pdf) · [Bundled LaTeX and certificates](problems/cqc-2x3/paper/arxiv/cover.tar.gz) · [Replay](problems/cqc-2x3/checks/cover/README.md) · [Lean 4](problems/cqc-2x3/lean/Cover.md)
 
 **Question.** For every density matrix $\rho_{AB}$ on $\mathbb C^2\otimes\mathbb C^3$, and every pair of local mutually unbiased orthonormal projective bases $Q_A,R_A$ and $Q_B,R_B$, is

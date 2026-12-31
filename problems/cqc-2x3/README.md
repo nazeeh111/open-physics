@@ -1,5 +1,7 @@
 # Complementary correlations for a qubit and a qutrit
 
+[Paper](paper/cover.pdf) · [LaTeX](paper/cover.tex) · [Source with all certificates](paper/arxiv/cover.tar.gz) · [Reproduce the proof calculations](checks/cover/README.md) · [Lean 4 scope](lean/Cover.md) · [Prior work](PRIOR.md) · [P2](../../RESEARCH_PLAN.md#p2)
+
 **Computer-assisted proof in a preprint.** For every density operator on $\mathbb C^2\otimes\mathbb C^3$, including mixed states of every rank, and every pair of locally mutually unbiased projective settings, [Theorem 1.1](paper/cover.pdf) gives
 
 ```math
@@ -13,6 +15,20 @@ The two terms on the left are classical mutual informations of separate measurem
 **New to the proof?** The [six-page illustrated guide](paper/reader.pdf) starts with two measurement tables you can check by hand. Page 3 plots the smallest gap as the coherence changes. [Move the slider in Figure 1](https://nazeeh111.github.io/research/cqc-2x3/#worked-example) to see the second table change and follow the gap in bits. Page 5 maps the proof regions and explains what happens at zero eigenvalues. [LaTeX](paper/reader.tex) · [Source and example check](paper/arxiv/reader.tar.gz)
 
 **Which states does Lean cover?** The [map of 21 rectangles](lean/Combined.md) uses just two of Alice’s outcome probabilities. The [five-page verification note](paper/verification.pdf) follows one rank-two state through a change of basis, from a strict gap to equality. [Compare both measurements](https://nazeeh111.github.io/research/cqc-2x3/#basis-choice) · [Exact Lean example](lean/Band.md) · [LaTeX](paper/verification.tex) · [Source and rational check](paper/arxiv/verification.tar.gz)
+
+**Where to look in the paper.** Figure 1 on page 3 compares both tables with the gap in bits. Figure 2 on page 6 locates the three types of rectangle. Figure 3 on page 27 enlarges a single slice and shows exactly where the supporting-plane argument takes over. The [figure check](checks/cover/recheck/figures.py) reads the same closed intervals as the proof verifier.
+
+## Check all six ranks
+
+From this directory, run one small check with Python 3.10 or later. It uses only the standard library.
+
+~~~sh
+python3 -IB checks/cover/examples.py
+~~~
+
+The [program](checks/cover/examples.py) checks the bases, probabilities and entropies for one state of each rank from 1 to 6. The first state has an empty measurement column. A final pair of states tests what changes when a zero eigenvalue becomes positive but smaller than $2^{-100}$. The last line should read `10^32 times the gap decrease in 311 312`. These examples check conventions. The [proof calculation](checks/cover/README.md) covers the continuum of states.
+
+## Further results
 
 **A test using one measured table.** The [seven-page note](paper/price.pdf) bounds the unknown second table using a dephased reference. It gives certified gaps for entangled families of every rank. [Lean proof of the bound](lean/Transport.md) · [LaTeX](paper/price.tex) · [Source and verifier](paper/arxiv/price.tar.gz)
 
@@ -31,10 +47,6 @@ For the two complementary settings, let $I_X,I_Z$ be their classical mutual info
 **A sharp gap for three orthogonal pairs.** The [illustrated paper](paper/trine.pdf) shows how three equally spaced qubit states arise from a qutrit measurement. It gives a sharp gap at fixed coherence, with entangled examples of full rank. [Proof and Lean coverage](lean/Trine.md) · [LaTeX](paper/trine.tex) · [Source and checks](paper/arxiv/trine.tar.gz)
 
 **When one qubit measurement is fair.** The [stability paper](paper/axis.pdf) derives a quantitative bound without subdividing the qubit means. It gives entangled examples of ranks five and six with the same measured tables as a separable state. [Proof and Lean coverage](lean/FairStability.md) · [LaTeX](paper/axis.tex) · [Source and checks](paper/arxiv/axis.tar.gz)
-
-[Paper](paper/cover.pdf) · [LaTeX](paper/cover.tex) · [Source with all certificates](paper/arxiv/cover.tar.gz) · [Reproduce the proof calculations](checks/cover/README.md) · [Lean 4 scope](lean/Cover.md) · [Prior work](PRIOR.md) · [P2](../../RESEARCH_PLAN.md#p2)
-
-**Where to look in the paper.** Figure 1 on page 3 compares both tables with the gap in bits. Figure 2 on page 6 locates the three types of rectangle. Figure 3 on page 27 enlarges a single slice and shows exactly where the supporting-plane argument takes over. The [figure check](checks/cover/recheck/figures.py) reads the same closed intervals as the proof verifier.
 
 ## When does equality hold?
 

@@ -2,6 +2,8 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+**How much correlation can two complementary measurements reveal?** For a qubit and a qutrit, their two classical mutual informations sum to at most the quantum mutual information. The [computer-assisted preprint](problems/cqc-2x3/paper/cover.pdf) proves this for every rank and characterizes equality. [Six-page guide](problems/cqc-2x3/paper/reader.pdf) · [Check an example](problems/cqc-2x3/README.md#check-all-six-ranks) · [Proof and formal status](problems/cqc-2x3/README.md)
+
 The [parallel QSP tradeoffs preprint](problems/parallel-qsp/tradeoffs/paper/tradeoffs.pdf) asks how parallel depth savings affect measurements. At full degree $2kq$ the worst log cost of one product has order $k\log(2q)$ for exact or fixed small relative error and order $k$ for fixed small additive error. A construction gives a uniform exact bound of $q(\log(4q))^C$ per additional thread. At fixed statistical accuracy a specified model of local polynomial measurements and cyclic tests needs order $k$ rounds.
 
 For two quadratic slots the [short paper](problems/parallel-qsp/tradeoffs/quadratic/two.pdf) gives the exact maximum $W(2,2)=6.639239662064\ldots$ and the effect of a small change in the response. The [worked guide](problems/parallel-qsp/tradeoffs/START.md) explains what the factorization cost means for a measurement.

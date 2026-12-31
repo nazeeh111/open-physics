@@ -93,8 +93,8 @@ python3 -IB checks/cover/recheck/figures.py
 ## File identity
 
 ```text
-5ec892569d053c6e6f8a9c9d65f40b27ab40ace37a4cec5307a89d88e279b3ed  paper/cover.pdf
-4ab501005cc28e0780f66ca670d018030f83877c1e87dc6367f6faab805079c9  paper/cover.tex
-45176630f05bf0a98f9f890418d84545f50e9de5705eac282e864ac432ee7511  paper/arxiv/cover.tar.gz
-d62eb5696f0db09a21c934e222bd396d83ea3228371fe2ec252291d3d41f5cd0  checks/cover/inputs.sha256
+4ea6da31ec4111851648ff85a7ea9c62d73b19fe5d16c39ff1758b0790875403  paper/cover.pdf
+cbef39fdc2a744657f2a350b0c2016e3f284a10bdeaa6967d91f925099e8b33f  paper/cover.tex
+e177a18bc7214b4d30e40fca73ab5c5b2758905772f7ace22f58ca3545bee4bf  paper/arxiv/cover.tar.gz
+88f7405c999766c9b365189d5a4925111f2ddf453e166cfe3fb553d7b4f4c698  checks/cover/inputs.sha256
 ```
