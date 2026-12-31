@@ -71,3 +71,5 @@ import Cloning.Completion
 import Cloning.Pairs
 import Cloning.Cosines
 import Cloning.ReadoutDilation
+import Cloning.TraceTransfer
+import Cloning.TraceScalar

@@ -1691,3 +1691,65 @@ example {r : ℝ} (hr : r^2 = 7) (hp : 0 < r) : 1 < 4/5+3/(5*r) :=
 #print axioms Cloning.ReadoutDilation.witnessLimit
 #print axioms Cloning.ReadoutDilation.thresholdExample
 #print axioms Cloning.ReadoutDilation.countSlots
+
+/-- The same-label estimate also covers signed amplitudes. -/
+example (x y : ℝ) : 2*x*y ≤ (1/(1+1*1)+1*0)*x^2 + (1/(1+1*0)+1*1)*y^2 :=
+  Cloning.TraceTransfer.matchLabels 1 1 0 x y (by norm_num) (by norm_num) (by norm_num)
+
+#print axioms Cloning.TraceTransfer.resolvent
+#print axioms Cloning.TraceTransfer.scalarTrial
+#print axioms Cloning.TraceTransfer.auxiliarySquare
+#print axioms Cloning.TraceTransfer.upperBranch
+#print axioms Cloning.TraceTransfer.capSquare
+#print axioms Cloning.TraceTransfer.maxSquare
+#print axioms Cloning.TraceTransfer.maxBound
+#print axioms Cloning.TraceTransfer.affineSupport
+#print axioms Cloning.TraceTransfer.derivativeNumerator
+#print axioms Cloning.TraceTransfer.chord
+#print axioms Cloning.TraceTransfer.normalization
+#print axioms Cloning.TraceTransfer.lower
+#print axioms Cloning.TraceTransfer.interval1
+#print axioms Cloning.TraceTransfer.interval2
+#print axioms Cloning.TraceTransfer.interval3
+#print axioms Cloning.TraceTransfer.largeRange
+#print axioms Cloning.TraceTransfer.supportConstants
+#print axioms Cloning.TraceTransfer.perspective
+#print axioms Cloning.TraceTransfer.bracketPositive
+#print axioms Cloning.TraceTransfer.boundedQuadratic
+#print axioms Cloning.TraceTransfer.smallParameter
+#print axioms Cloning.TraceTransfer.unboundedSquare
+#print axioms Cloning.TraceTransfer.largeParameter
+#print axioms Cloning.TraceTransfer.splitPair
+#print axioms Cloning.TraceTransfer.twoCosts
+#print axioms Cloning.TraceTransfer.separated
+#print axioms Cloning.TraceTransfer.matchingPrice
+#print axioms Cloning.TraceTransfer.pay
+#print axioms Cloning.TraceTransfer.matchLabels
+#print axioms Cloning.TraceTransfer.reversePair
+#print axioms Cloning.TraceTransfer.perturbation
+#print axioms Cloning.TraceTransfer.productError
+#print axioms Cloning.TraceTransfer.totalLoss
+#print axioms Cloning.TraceTransfer.balanceLoss
+#print axioms Cloning.TraceTransfer.distance
+
+/-- The effect bound holds for every orientation of the testing line. -/
+example (x y : ℝ) (h : x^2+y^2=1) :
+    1*(1*x^2+2*0*x*y+(1-1)*y^2)-1*y^2 ≤ 1 :=
+  Cloning.TraceScalar.planeDet 1 1 0 x y 1 1 1 1 (by norm_num) h
+    (by norm_num) (by norm_num) (by norm_num)
+
+#print axioms Cloning.TraceScalar.bounds
+#print axioms Cloning.TraceScalar.location
+#print axioms Cloning.TraceScalar.parameters
+#print axioms Cloning.TraceScalar.cap
+#print axioms Cloning.TraceScalar.slope
+#print axioms Cloning.TraceScalar.small
+#print axioms Cloning.TraceScalar.support
+#print axioms Cloning.TraceScalar.comparison
+#print axioms Cloning.TraceScalar.allTrials
+#print axioms Cloning.TraceScalar.planeTest
+#print axioms Cloning.TraceScalar.cubeRoot
+#print axioms Cloning.TraceScalar.tangent
+#print axioms Cloning.TraceScalar.interpolate
+#print axioms Cloning.TraceScalar.planeDet
+#print axioms Cloning.TraceScalar.compression
