@@ -84,3 +84,4 @@ import Q733.PairSpectrum
 import Q733.FanoLines
 import Q733.LocalSpans
 import Q733.BorderRank
+import Q733.LocalFields

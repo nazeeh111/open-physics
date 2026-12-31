@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 629 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 640 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,12 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Local fields and pair constraints
+
+[LocalFields](Q733/LocalFields.lean) proves 11 algebraic statements in the [field and graph paper](../fields/fields.pdf). The scalar results include positivity of the cleared cubic, the strict rational threshold, bounds for equal costs and the endpoint cases, and the sign needed for concavity. The complex results prove that the first three columns determine a kernel vector given its last coordinate, derive the shifted vector from the equations and force the early layers to vanish. They retain the exceptional case where the final three coefficients vanish. Six separate examples in [Acceptance.lean](Acceptance.lean) use these statements.
+
+The original estimates on seven sites, the operator and analytic reductions, the symmetric tensor arguments, the graph criterion and the verification programs remain outside this module. The current Lean proofs are partial. They do not establish or refute code existence.
 
 ## Tensor border rank
 

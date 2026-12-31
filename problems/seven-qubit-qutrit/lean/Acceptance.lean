@@ -1522,3 +1522,55 @@ example (x y z : ℂ) (a : x+y=0) (b : y+z=0) (c : z+x=0) :
 
 example (j : ℕ) (h : j=3 ∨ j=4) : ((2 : ℤ)+5-2*j)^2=1 :=
   Q733.BorderRank.weighted_layers j h
+#check Q733.LocalFields.cost_identity
+#print axioms Q733.LocalFields.cost_identity
+#check Q733.LocalFields.cost_positive
+#print axioms Q733.LocalFields.cost_positive
+#check Q733.LocalFields.curve_floor
+#print axioms Q733.LocalFields.curve_floor
+#check Q733.LocalFields.upper_endpoint
+#print axioms Q733.LocalFields.upper_endpoint
+#check Q733.LocalFields.small_endpoint
+#print axioms Q733.LocalFields.small_endpoint
+#check Q733.LocalFields.equal_moments
+#print axioms Q733.LocalFields.equal_moments
+#check Q733.LocalFields.concave_coefficient
+#print axioms Q733.LocalFields.concave_coefficient
+#check Q733.LocalFields.zero_last
+#print axioms Q733.LocalFields.zero_last
+#check Q733.LocalFields.shifted
+#print axioms Q733.LocalFields.shifted
+#check Q733.LocalFields.kernel_shift
+#print axioms Q733.LocalFields.kernel_shift
+#check Q733.LocalFields.low_layers
+#print axioms Q733.LocalFields.low_layers
+
+/- Applications in the coordinate conventions of the contraction and field calculations. -/
+open Q733.LocalFields in
+example (a b c d e f x y z t : ℂ) (hm : minor a b c d e ≠ 0)
+    (h : hit a b c d e f (2*x) (3*y) (4*z) (5*t))
+    (p : b*x+c*y+d*z+e*t=0) (q : c*x+d*y+e*z+f*t=0)
+    (r : 3*d*x+2*e*y+f*z=0) :
+    x=0 ∧ y=0 ∧ z=0 ∧ (t=0 ∨ (d=0 ∧ e=0 ∧ f=0)) :=
+  low_layers a b c d e f x y z t hm h p q r
+
+open Q733.LocalFields in
+example (x y z t : ℂ) (h : hit 0 0 1 0 0 0 (2*x) (3*y) (4*z) (5*t))
+    (g : hit 0 0 1 0 0 0 0 (3*x) (2*y) z) : x=0 ∧ y=0 ∧ z=0 :=
+  kernel_shift 0 0 1 0 0 0 x y z t (by norm_num [minor]) h g
+
+example (r : ℝ) (hr : 0 < r) (hh : r < 1) :
+    701/1000 < 243/(100*(1-r)*(5+7*r)) + 117/(1600*r) :=
+  Q733.LocalFields.curve_floor r hr hh
+
+example (r : ℝ) (a : 3/5 ≤ r) (b : r ≤ 1) :
+    701/1000*(12*r^2) < (39/40)^2*(7*r^2+10*r-5) :=
+  Q733.LocalFields.upper_endpoint r a b
+
+example (s : ℝ) (a : 1/10 ≤ s) :
+    701/1000 < 7*(1-s)^2/12+7*(s-1/40)*(1-1/40)/2 :=
+  Q733.LocalFields.small_endpoint s a
+
+example (u v : ℝ) (a : 0 < u) (b : 0 < v) (h : u+v ≤ 1+1/84) (s : ℝ) :
+    701/1000 < (1-s)^2/u + (s-1/40)^2/v :=
+  Q733.LocalFields.equal_moments u v a b h s

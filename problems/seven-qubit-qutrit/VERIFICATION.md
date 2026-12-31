@@ -4,6 +4,21 @@ The manuscript and the exact proof data travel together in [qutrit.tar.gz](paper
 
 The [companion verification record](leakage/README.md#reproduction) covers a second paper and its six certificates. Its independent calculation checks all 2,880 lower coefficients and 166 upper coefficients. The original paper and the archive listed below are unchanged.
 
+## Local fields and pair constraints
+
+The [paper](fields/fields.pdf) proves a strict $1/40$ bound on the squared response after conditioning on a qubit. It also proves that a nonzero missing vector cannot have connected pair constraints and that a six-site component requires all six joining pairs to have rank four. The original code question remains open.
+
+* The [source and checks](fields/arxiv/fields.tar.gz) contain 18 files. Rebuilding the extracted bundle reproduced all PDF bytes. Visual inspection covered all 15 pages, seven vector illustrations and one table. The PDF has 29 embedded fonts and 11 literature links.
+* The two previously published inputs were checked against the cited revision. The [three-copy calculation](checks/three.py) again gave $A_2\le0.700711676$ and the [four axis inequalities](axes/checks/axes.py) passed.
+* The [arithmetic checks](fields/audit/fields.py) verify the supporting line, all 361 ordered products on the 64 basis inputs, 630 contraction identities and ranks at two exceptional forms. The six-site rank increases from 57 to 58 on adjoining a collective raising field. Two product slices give neighborhood increments zero and one.
+* The [graph test](fields/checks/graph.py) and [polynomial verifier](fields/audit/graph.py) agree on the 14 [controls](fields/checks/controls.py), including an eight-dimensional span with 330 sums. They rejected 74 faulty inputs or records. The programs also handled a 2,201-digit component under the standard decimal limit and checked a new complex basis of eight vectors with the distinguished site at position five, counting from zero. The two 128-by-three matrices failing exactly one error test remain inconclusive under this separate graph test.
+* The [Lean module](lean/README.md#local-fields-and-pair-constraints) contributes 11 algebraic theorems and six independent applications. The full acceptance file checked 640 declarations across 98 modules, with only the three standard Lean axioms. The consumer rejected a threshold of $702/1000$ in place of $701/1000$. The operator and analytic reductions and the general graph theorem are outside the formal coverage.
+
+| Artifact | SHA256 |
+| --- | --- |
+| [Paper](fields/fields.pdf) | `c0ee037a4703bd073b72d182fc526f24c47003d1732d36ad3a315b65f5696725` |
+| [Source and checks](fields/arxiv/fields.tar.gz) | `fe7bd5d1e2de13b684a634cd1147a3cffe46337429508cfffd1588b8dbe84eb0` |
+
 ## Tensor border rank
 
 The [paper](border/border.pdf) concerns the kernel of the pair operator. It proves a lower bound of four on the border rank of any nonzero missing direction. Its plane test applies to arbitrary complex combinations of the supplied generators. The existence of the seven-qubit code remains open.
