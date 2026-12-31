@@ -1,0 +1,90 @@
+# The mixed frequency equality for two mass pairs
+
+This note closes one exceptional branch of [the counting proof](cycle-contact.md). Rescale the fast pair's two masses to one and the slow pair's to $d^3$ each, $d>0$. Consider a different-center pole whose two bounded edges are those two pairs. Suppose the frequency indices are $2,1$ and the same conserved value $U|\mathbf L|^2$ occurs for indices $2,1$ in a partition into two pairs of masses $(1,d^3)$ each. We prove that this is impossible.
+
+Put $r=\sqrt[3]2$, $\alpha=5r/2$, $\beta=2r^2$. Equality of the two values in (1) of the counting proof requires
+$$
+ P(d)=(1+d^3)(1+\alpha d^5+\beta d^{10}+d^{15})
+                  -2(2+\alpha+\beta)d^9=0.                    \tag{1}
+$$
+Indeed $\kappa_{11}^3=1/2$, $\kappa_{d^3,d^3}=d^5\kappa_{11}$ and $\kappa_{1,d^3}^3=d^9/(1+d^3)$. This monic polynomial has at most two positive roots by Descartes' rule. It vanishes at one with derivative $5(\beta-\alpha)>0$, and is positive at $499/500$, checked by exact rational bounds for $r$. Hence
+$$
+                    499/500<d\le1.
+$$
+
+## Series equations
+
+Scale the positive limiting fast length to one. The limiting slow length is $r^2 d$, so the two squares tend to $1,2rd^2$, and $\sigma^2=-1/2$, $U=1+d^5/r^2$. Put $m=d^3$. Use the formal inertial coordinates of [the four-equal analysis](equal-cycles.md), with square $2xy+h^2$. A coordinate scaling and a constant orthogonal change give the leading terms
+$$
+ u=(z^{-2},z^2/2,H z^2),\qquad
+ v=(ad/z,rd z/a,dK z),\qquad
+ w=(E,1,0)
+$$
+up to higher terms in each component, with $a\ne0$ and no restrictions on $H,K$. Here $E$ is real and positive. Indeed
+$$
+ I=(1+2rd^5)/2+4m E/(1+m),\qquad
+ I U^2\ge(1+m^2+4m)^3/(2+2m)
+$$
+by Jensen's inequality on the real orbit, and the stated interval for $d$ gives the sign.
+
+Write $D=z\partial_z$, $T_{eb}=w+(eu+bv)/2$ for $e,b=\pm1$, and let $\ell_{eb}$ be its signed length. The equations are
+$$
+ \begin{aligned}
+ D^2u&=4(u^2)^{-3/2}u+2m\sum eT_{eb}/\ell_{eb}^3,\\
+ D^2v&=(v^2/(2rd^2))^{-3/2}v+2\sum b T_{eb}/\ell_{eb}^3,\\
+ D^2w&=(1+m)\sum T_{eb}/\ell_{eb}^3 .
+ \end{aligned}                                                    \tag{2}
+$$
+Each inner negative power has base with constant one. The contribution $\ell_{eb}^{-3}$ uses the signed leading reciprocal times $z$, cubed, and the power $-3/2$ of $z^2T_{eb}^2/e$. In row order $++,+-,-+,--$, the signed leading reciprocals are, up to the pair relabelings and scalings in [the equal-mass proof](equal-cycles.md),
+$$
+ (1,1,i,i),\qquad(1,1,i,-i),\qquad(1,-1,i,-i).
+$$
+Call these A, B, C respectively. The relabelings are within the binaries.
+
+[The recurrence](binary_series.py) uses unshifted component series, multiplying by the leading component amplitudes after the two-by-two solves in the counting proof. At shifted step $j=p$ for the binary with index $p$, solve the first row and inertia instead, after solving the other binary. In relative coordinates the inertia row is proportional to $(1,1)$ whereas the first row has entries differing by $-p^2$. Retain the consistency condition of the two original rows. At steps one and two the center square coefficient is twice the corresponding minus coefficient, since the plus correction starts at three, the normal correction above one. At later steps retain the trace residual, the coefficient of
+$$
+                  (1+m)(u^2+m v^2)+4m w^2 .
+$$
+All operations are in a Laurent polynomial ring in $a,d$, with $i^2=-1,r^3=2$, and polynomial parameters $E,H,K$. The consistency condition at step one is automatic. The independent support checks in [the verification script](check_tied_cycle.py) use the actual rational coefficients before reduction.
+
+## A and B
+
+For A put $X=i a^2$. After division by $(1-i)(1+m)$ and $1+m$, respectively, the third and fourth residuals are
+$$
+        A_0+e E-hX+k/X,\qquad B_0-f E+uX-v/X .
+$$
+The script checks their complete expressions. For example $e=112d^3/45,\ h=7d^5/6,\ k=31r^2d^5/120,\ v=23r^2d^8/10-57rd^3/20$. Enclosing each monomial on the stated interval gives
+$$
+ \begin{gathered}
+ 640<A_0<700,\quad -3900<B_0<-3400,\quad
+ 12/5<e<5/2,\quad 63<f\le64,\\
+ 0<h\le7/6,\quad k>39/100,\quad u>41,\quad 0<v<7/100 .
+ \end{gathered}
+$$
+The imaginary part of the first residual forces $X$ real. If $X>0$, adding the first residual times $f$ to the second times $e$ gives a positive combination of $1,X,1/X$. If $X<0$, the first residual gives $v/|X|<(700+5E/2+7|X|/6)/5$. The second needs this quantity to exceed $3400+63E+41|X|$.
+
+For B the second consistency condition is $4id^4(6a-r/a)=0$. Hence $a$ is real. The imaginary part of the third residual divided by $1+m$ is
+$$
+      98d^2/(15a)+36ad^7+146rd^7/(45a)+122r^2ad^2/15,
+$$
+which has the strict sign of $a$.
+
+## C and an exact calculation with a variable mass ratio
+
+The second consistency condition now gives $6a^2=-ir$. This reduction is applied only after checking the unreduced condition. The coefficient field is generated by $i$ and the real number $Y=(1+i)a$ with $27Y^6=2$. This last equation is Eisenstein at 2, and adjoining $i$ has degree two over the real field. Thus reduction of the coefficient ring at 101 with $i,r,a$ mapped to $10,26,23$ respectively respects all algebraic relations. All numerical denominators and needed monomial inverses are units. **Keep $d$ as an indeterminate**, using the whole degree-eighteen relation (1).
+
+Here are the elimination details, including what happens at a vanishing determinant. Set $k=K^2$, $h=H^2$, $j=HK$. At orders $4,6,8,10$ the residuals are polynomials in $E,k,h,j$ with weights $1,1,2,2$ and weighted degree at most $1,2,3,4$ respectively. Use $j$ at most once per monomial. These bounds are checked in characteristic zero. The fourth equation gives $k$ affine in $E$. Its leading coefficient in $k$ is a unit in the reduction described below and hence in the characteristic-zero quotient by (1). The sixth and eighth equations form a linear system in $h,j$. Write its determinant and Cramer numerators as $D,A,B$. The identities $Dh=A,Dj=B$ hold even at a zero determinant. A necessary polynomial in $E$ is
+$$
+                           D A k-B^2 .
+$$
+For a second polynomial, multiply the tenth residual by $D^2$, replacing $Dh,Dj$ by $A,B$. Both have degree at most six. Indeed $\deg D\le1$, $\deg A,\deg B\le3$ and the coefficient of a term of total degree $l$ in $h,j$ in the tenth equation has degree at most $4-2l$.
+
+The script computes in
+$$
+ R=\mathbb F_{101}[d]/(1+d^3+65d^5+65d^8+91d^9+39d^{10}+39d^{13}+d^{15}+d^{18}).
+$$
+This ring need not be a field. Every division checks invertibility by an extended polynomial gcd and verifies the product with the inverse. Both final polynomials have degree six with unit leading coefficients, and Euclidean division has successive unit pivots at degrees $6,5,4,3,2,1,0$. Hence their degree-six Sylvester determinant is a unit in $R$.
+
+For clarity, a unit test here proves a characteristic-zero assertion because the angular relation is **monic**. Multiplication by any tested coefficient on the quotient with basis $1,d,\ldots,d^{17}$ has determinant nonzero after reduction, hence nonzero before reduction. Inverses can be expressed by adjugates with denominators avoiding the chosen reduction. Applying this first to the coefficient used to solve for $k$, then to the Sylvester determinant, proves that the latter vanishes at no complex root of (1). This excludes a common root in $E$ for every allowed mass ratio. No unknown solution has been assumed to admit reduction to the prime field.
+
+Run `python3 -B check_tied_cycle.py` in this directory. The recurrence, the sign bounds and both finite quotient replays use only the Python standard library. These checks certify the displayed algebra, with the geometric and differential reductions left as mathematical arguments.

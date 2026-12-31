@@ -1,0 +1,33 @@
+# A uniform collision gap for spatial four-body motions with constant inertia
+
+**Proposed theorem.** Fix a compact subset of the open mass simplex, set $G=M=I=1$ and take four positive Newtonian masses in three-dimensional space. Among **all** collision-free solutions with constant barycentric scalar inertia and masses in this subset, all six distances are bounded below by a common positive constant. Equivalently, the union of their centered phase data including masses is compact.
+
+The statement is qualitative. It does not identify that compact set with the set of relative equilibria. In the proofs, “order” means exponent of a small positive length parameter tending to zero, with nonintegral rational exponents allowed. A claim concerning a frequency at a given order refers to the corresponding coefficient, as a function of rescaled time.
+
+## Why this requires more than the virial bound
+
+Use $U=\sum_{i<j}m_i m_j/r_{ij}$ and $K=\sum m_i |v_i|^2$. On each such orbit $K=U$ is constant, $r_{ij}\ge m_i m_j/U$ and the centered velocities are bounded. These facts give compactness and analytic continuation for all real times **on each orbit**. They do not exclude a sequence with $U\to\infty$. The proposed theorem does.
+
+Suppose such a sequence exists. Pass to a subsequence with masses converging to positive limits and put $\epsilon=1/U$. Its minimum separation at every time lies between positive constant multiples of $\epsilon$. By the [single-binary theorem](single.md) the second smallest separation tends to zero uniformly over the entire real line. Otherwise choose an instant on each of a subsequence with the other five distances separated and apply that theorem.
+
+With four bodies the limiting configurations now have exactly two distinct sites. Indeed two zero distances give either a triple and a singleton or two disjoint pairs. All four at one site contradict $I=1$. All those possible partitions give disjoint compact subsets in the normalized space of centered positions and masses. Uniform approach to their union follows by compactness and contradiction. Because each real orbit is connected, a single partition persists along it for late members. After taking a subsequence use the same partition throughout.
+
+Let $R$ be the displacement of the two cluster centers and $\mu$ their reduced mass. The internal inertias tend uniformly to zero. Thus $\mu|R|^2$ tends uniformly to one. The center accelerations are bounded uniformly since only intercluster forces enter them. The center speeds are uniformly bounded too, by taking a unit-time difference and integrating the acceleration. On a common interval $[-1,1]$, after a subsequence the centers converge in position and velocity to the motion of two point masses at fixed separation. The center equations converge to the exterior two-body equation. The limiting $R$ describes a circular arc of nonzero speed. It cannot be parallel to a fixed line throughout any open subinterval.
+
+## Method for using series along an arbitrary sequence
+
+Here are the details used in both companion arguments. The set of initial data that give locally constant inertia is semialgebraic. Introduce a positive inverse length $s_{ij}$ for each pair, with $s_{ij}^2 r_{ij}^2=1$. The lifted field is polynomial, with $s_{ij}'=-s_{ij}^3(q_i-q_j)\cdot(v_i-v_j)$. Vanishing of all positive-order derivatives of inertia at an instant is a family of polynomial equations, including masses as variables. The ideal they generate has a finite generating subfamily by the Hilbert basis theorem. Analyticity and the lifted equations prove the characterization. No effective bound on this subfamily is needed.
+
+All the rescalings of positions, velocities and times below involve only real algebraic functions with signs fixed. The set of such rescaled *initial* data is semialgebraic by projection. At any limit point with positive scale tending to zero we can use the real curve selection lemma to choose an analytic arc with the same limiting data and actual solutions for all small positive arc parameters. One may first constrain all masses below by a fixed positive bound, dropping any extra restriction from the given compact set. The argument does not assume that the original sequence itself is an analytic family. The arc is only used to infer necessary conditions on the specified limits, at one initial instant at a time. In the two-pair case retain the masses, $\epsilon,R,\dot R$ with unscaled center velocity and, for each fast pair, $x_i/\epsilon,\sqrt\epsilon\,\dot x_i$. In the larger-pair chart retain also $L,\eta,Y(0),Z(0)$ from [the two-pair proof](double.md) with $\eta L=\epsilon$. These variables have finite limits on a subsequence. A selected arc need not reproduce the original rates of convergence.
+
+If the scale on this arc vanishes to order $d$, a change of parameter makes it $u^d$ with a positive real $u$ (substitute a further square root if needed). The local rescaled equations in the two companion arguments extend analytically to scale zero, with all leading internal and exterior distances nonzero in their respective charts. Solutions on a common small interval in fast time have expansions in nonnegative powers of $u$, by analytic dependence. Equivalently their exponents in the scale belong to one discrete fractional lattice. At any fixed order one solves the linearized constant-coefficient equation with lower-order forcing. Coefficients are exponential polynomials, meaning finite sums of $\tau^j\exp(\lambda\tau)$. Their representation is unique on any open interval by linear independence. Thus a constant-in-time identity forces each nonzero exponential and each nonconstant polynomial term to disappear separately at each order. Only a germ of the arc is required.
+
+## Completing the alternatives
+
+* Two pairs are ruled out by [the two-binary argument](double.md), including equal limiting circular frequencies.
+* For a triple with one distant body, a hierarchy within the triple is ruled out by [the middle-scale argument](hierarchy.md).
+* A triple with comparable sizes is treated in [the central-configuration argument](triple.md). The analysis includes the equal-mass limit and nonzero inclination.
+
+Once the divergence of $U$ is excluded, all velocities and positions have common bounds and every distance has a common positive lower bound by the first paragraph. The centered set of states, including masses in the original compact set, is closed inside these bounds by continuous dependence on a local interval and analytic continuation. This proves compactness.
+
+The [review and replay notes](README.md) distinguish the parts verified in Lean, the mathematical arguments and the finite algebra checks.

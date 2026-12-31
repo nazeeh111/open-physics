@@ -2,6 +2,20 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+## Can four bodies change shape at constant inertia?
+
+**[Saari’s conjecture in space](problems/saari/README.md)** · Proposed four-body proof for arbitrary positive masses · General case open
+
+[![A Newtonian tetrahedron changes shape. One edge shortens by 12.07 percent while inertia increases by just over one billionth.](problems/saari/visualization/tetrahedron.gif)](problems/saari/visualization/README.md)
+
+The first **19 derivatives** of inertia vanish exactly at the start of this orbit. One edge shrinks by **12.07%**. The twentieth derivative gives away the change. Two independent interval calculations certify that inertia increases throughout the animation.
+
+The spatial four-body manuscript is open for review. Lean verifies the mechanical reductions, a bound on how long a tetrahedron can remain nearly regular, and a polynomial test for changing inertia. The full algebraic argument awaits independent verification.
+
+[Illustrated guide](problems/saari/paper/inertia.pdf) · [Technical paper](problems/saari/paper/saari-four.pdf) · [Proof map](problems/saari/notes/geometry/README.md) · [Lean 4](problems/saari/lean/README.md) · [Replay the checks](problems/saari/VERIFY.md)
+
+---
+
 ## Can two zero-capacity qubit channels transmit together?
 
 **[The qubit superactivation problem](problems/qubit-capacity/)** · Exact threshold for a fixed pair · General case open
@@ -228,6 +242,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
+- [Saari’s conjecture](problems/saari/README.md) includes the proposed spatial four-body proof, a validated near miss, exact algebraic calculations and Lean 4 theorems.
 - [`problems/qubit-capacity/`](problems/qubit-capacity/) covers qubit superactivation, fixed error weights, the exact damping-pair threshold and the remaining solo question.
 - `problems/parallel-qsp/` holds the direct factorization study and the [accuracy and measurement tradeoffs](problems/parallel-qsp/tradeoffs/README.md), with optimizers, certificates and Lean proofs.
 - `problems/multivariable-qsp/` holds the single-entry synthesis theorem, Lean proof and executable certificates.

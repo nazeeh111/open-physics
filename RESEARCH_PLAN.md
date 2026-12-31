@@ -10,6 +10,8 @@ The listed result folders are defaults for new work. Existing folders containing
 
 ## Physics — nazeeh111/open-physics
 
+[Saari’s conjecture](#saari) is an additional celestial mechanics project with a proposed spatial four-body proof and independent checks.
+
 [P3](problems/battery-locality/README.md) has a preprint proving the requested asymptotic order. [P2](problems/cqc-2x3/README.md) has a computer-assisted proof of the unrestricted inequality in a preprint. Partial results are available for P12, [P14](problems/seven-qubit-qutrit/README.md) and P17. [P15](problems/werner-projective/README.md) has a computer-assisted proof of Bell nonlocality at the specified visibility. [External proof review](#external-proof-review) covers two earlier questions and a new full-path claim. The original statements retain their IDs.
 
 | ID | Research target | Default result folder |
@@ -28,6 +30,18 @@ The listed result folders are defaults for new work. Existing folders containing
 | [P14](#p14) | Seven-qubit code for one logical qutrit | [`problems/seven-qubit-qutrit`](problems/seven-qubit-qutrit/README.md) |
 | [P15](#p15) | Bell Threshold — two-qubit Werner locality at 69.2% | [`problems/werner-projective`](problems/werner-projective/README.md) |
 | [P17](#p17) | Exact two-copy value of the quantum cloning game | [`problems/two-copy-cloning`](problems/two-copy-cloning/README.md) |
+
+<a id="saari"></a>
+
+## Saari’s conjecture for Newtonian gravity
+
+**Question.** For every finite number of positive masses moving without collision in three dimensions, does a constant scalar moment of inertia about their center of mass force uniform rigid rotation?
+
+**Resolution criterion.** Prove the implication for every body count and mass vector, or give a nonrigid orbit and prove constancy on an interval. Equality of any prescribed short list of derivatives does not suffice without a theorem that the list is long enough.
+
+**Current work.** [The spatial four-body manuscript](problems/saari/paper/saari-four.pdf) proposes a proof for four arbitrary positive masses. Its complex boundary and pole arguments require independent review. [Lean 4](problems/saari/lean/README.md) covers the mechanical reductions, the 1.237 shell obstruction and two polynomial criteria. The unrestricted question remains open here for five or more bodies. The [validated examples](problems/saari/checks/jets/finite-jets.md) change shape and pass nineteen derivative tests before inertia changes at order twenty.
+
+[Project](problems/saari/README.md) · [Illustrated guide](problems/saari/paper/inertia.pdf) · [Prior research](problems/saari/PRIOR.md) · [Proof map](problems/saari/notes/geometry/README.md) · [Verification](problems/saari/VERIFY.md)
 
 <a id="parallel-qsp"></a>
 
