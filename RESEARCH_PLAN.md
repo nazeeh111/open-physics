@@ -43,6 +43,16 @@ The listed result folders are defaults for new work. Existing folders containing
 
 [Project](problems/saari/README.md) · [Illustrated guide](problems/saari/paper/inertia.pdf) · [Prior research](problems/saari/PRIOR.md) · [Proof map](problems/saari/notes/geometry/README.md) · [Verification](problems/saari/VERIFY.md)
 
+<a id="kelvin"></a>
+
+## Kelvin’s problem and collective stability
+
+Minimize mean full boundary area over partitions of three-dimensional Euclidean space into equal volumes. Normalize each volume to one. A shared wall contributes to both cells. Include nonperiodic and disconnected competitors, using relative perimeter per volume in growing windows.
+
+The construction milestone is an independently certified upper endpoint below 5.28833 or a subsequent better benchmark. Global resolution would also require a lower bound covering all competitors. [Kelvin Atlas](https://nazeeh111.github.io/open-physics/) explores the geometry. The [research files](problems/kelvin/README.md) include a rational construction above the milestone, a lower bound, finite approximation and an all-frequency local comparison conditional on the [specified hypotheses](problems/kelvin/references/jeong.md). Global optimality remains open.
+
+The starting points are [Weaire and Phelan](https://doi.org/10.1080/09500839408241577), [Jeong on discrete repeats](https://hexagonmath.org/2612.00384v1) and [Jeong on the fixed torus](https://hexagonmath.org/2612.02396v2).
+
 <a id="parallel-qsp"></a>
 
 ## Optimal direct factorization for parallel QSP

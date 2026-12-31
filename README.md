@@ -2,6 +2,20 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+## Can a wave through thousands of cells improve the Weaire–Phelan foam?
+
+**[Kelvin Atlas](https://nazeeh111.github.io/open-physics/)** · [Kelvin’s problem](problems/kelvin/README.md) · [What the proofs assume](problems/kelvin/references/jeong.md)
+
+[![Kelvin Atlas. The eight cells of a Weaire–Phelan repeat separated to show their shared walls.](problems/kelvin/visual/kelvin-atlas.png)](https://nazeeh111.github.io/open-physics/)
+
+A wave can hide from every test on a single repeating block. A [conditional stability argument](problems/kelvin/proofs/directions.md) covers every wavelength, including waves that never repeat. The [interactive atlas](https://nazeeh111.github.io/open-physics/) lets you separate the cells, change the wavelength and inspect the bounds between samples.
+
+[Two area calculations](problems/kelvin/checks/area.md) enclose a curved construction. The tighter interval gives **5.28833899341920939565678…** per unit-volume cell. A [finite approximation theorem](problems/kelvin/proofs/finite.md) also applies to nonperiodic partitions. The construction misses 5.28833 and the global minimum remains open.
+
+[Proofs and calculations](problems/kelvin/README.md) · [Verification record](problems/kelvin/reviews/README.md) · [Reproduce the results](problems/kelvin/REPRODUCE.md) · [Download the research files](https://github.com/nazeeh111/open-physics/raw/refs/heads/main/problems/kelvin/output/Kelvin-research.zip)
+
+---
+
 ## Can four bodies change shape at constant inertia?
 
 **[Saari’s conjecture in space](problems/saari/README.md)** · Proposed four-body proof for arbitrary positive masses · General case open
@@ -244,6 +258,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
+- [`problems/kelvin/`](problems/kelvin/README.md) holds Kelvin Atlas, the all-frequency comparison, finite-perimeter bounds and reproducible certificates.
 - [Saari’s conjecture](problems/saari/README.md) includes the proposed spatial four-body proof, a validated near miss, exact algebraic calculations and Lean 4 theorems.
 - [`problems/qubit-capacity/`](problems/qubit-capacity/) covers qubit superactivation, fixed error weights, the exact damping-pair threshold and the remaining solo question.
 - `problems/parallel-qsp/` holds the direct factorization study and the [accuracy and measurement tradeoffs](problems/parallel-qsp/tradeoffs/README.md), with optimizers, certificates and Lean proofs.

@@ -1,0 +1,110 @@
+# Reproducing Kelvin Atlas
+
+[Return to the investigation](README.md) · [Mathematical proofs](proofs) · [Verification record](reviews/README.md)
+
+Run from a writable extraction of the research ZIP or from `problems/kelvin/`. Keep one copy pristine. Several discovery programs deliberately overwrite data in their working copy. The replay uses the distributed coefficients and does not run a solver.
+
+## Arithmetic replay
+
+Use Python 3.11 or newer with assertions enabled and `PYTHONOPTIMIZE` unset. The reference run used CPython 3.14.7. For the smooth comparison also supply `c++` with C++17 and signed `__int128`, for example Apple Clang or GCC. Set `CXX` to an alternate compiler executable if needed. These checks use no network, external optimizer or numerical packages.
+
+```sh
+python3 -B verify.py --hashes
+python3 -B verify.py
+```
+
+The first command verifies the [manifest](MANIFEST.sha256) for the individual files. The second replays the arithmetic. The recorded [joint run](results/replay.txt) took about 3½ hours under contention. The times of independent runs will vary. The checker stops on a failed assertion, process error or unexpected reference transcript. A pivot, diagnostic or output difference between platforms needs investigation before accepting a replay.
+
+| Command after `python3 -B verify.py` | What runs |
+| --- | --- |
+| `--group data` | Simulation ledgers, sample windows, fitted cycle tests and rejection of intentionally damaged inputs |
+| `--group bounds` | Contact and angular estimates plus the two curved constructions |
+| `--group models` | Plane-faced and curved finite models, changes of lattice, assembly and layers |
+| `--group smooth` | Primitive, doubled and axial comparisons followed by the full frequency calculation |
+| `--group zone` | Only the additional outer and radial checks, assuming earlier inputs |
+
+### Follow one exact result
+
+```sh
+python3 -B proofs/curved.py results/fans64.json 8
+```
+
+The [reference transcript](results/curved64.txt) reports the volume correction, seam count, lower bounds on cone triple products and two integer numerators. Divide the endpoints by 4,000,000,000,000,000,000. This is full area, the sum over all cells divided by eight. [The proof](proofs/witness.md) explains why the corrected patches cover space. The displayed atlas mesh only approximates the exact patches.
+
+The [second integration](checks/area.md) runs separately from the joint replay. Run `python3 -B checks/box_quadrature.py` and `python3 -B checks/area_independent.py` to test the known integrals and verify the degree-six surface with a moment rule whose arithmetic error is bounded rationally. See the [independent transcript](results/area-independent.txt) and [scalar Lean lemma](formal/Reciprocal.lean).
+
+### Follow a conditional result
+
+```sh
+python3 -B proofs/grid_boxes.py
+python3 -B verify.py --group smooth
+```
+
+Read [the source audit](references/jeong.md), [doubled comparison](proofs/double.md), [long waves](proofs/acoustic.md), [axial argument](proofs/axis.md), [outer cube](proofs/zone.md) and [resolved directions](proofs/directions.md) alongside these checks. In particular the outer output concatenates [local quantities](results/grid-local.txt) with [the node transcript](results/grid.txt). The [radial output](results/radial.txt) is an integer lower-matrix calculation. The [uniform estimate](proofs/strain_uniform.md), [change of topology](proofs/selection.md) and [affine extension](proofs/affine.md) are mathematical arguments. They are outside the arithmetic replay.
+
+## Discovery experiments
+
+These sections require a separate working copy. Numerical candidates do not alter the area claim until the reconstructed input passes exact verification. Hardware, linear algebra libraries, timings, eigensolver choices and least-squares fits can change floating-point output. Use an environment with the optional packages in [requirements.txt](requirements.txt). The local discovery run used Python 3.12.16. The `run` wrapper selects single-threaded kernels, sets `PYTHONPATH` and keeps intermediate states in `.scratch`.
+
+```sh
+export KELVIN_PYTHON="$(command -v python3)"
+./run src/film.py 1,1 2,1 3,1 4,1 4,2 4,4 6,2 6,3 6,4
+./run src/emit.py 6 4 .scratch/rounded64.json
+python3 -B src/weld.py .scratch/rounded64.json .scratch/new64.json
+python3 -B proofs/curved.py .scratch/new64.json 8
+```
+
+A pair gives the polynomial degree and the number of subdivisions per fan edge. The 6,4 model has 4,416 patches. Rounding the controls separately can break a shared edge. The welding step makes common controls agree exactly, after which the verifier computes a symmetry-preserving volume correction.
+
+To regenerate local model certificates, first create the 2,1 film state above. In the working copy run
+
+```sh
+./run src/flat.py
+./run src/seed.py
+python3 -B proofs/certificate.py
+python3 -B proofs/strain.py
+./run src/fit_transfers.py
+./run src/qexport.py .scratch/t2.npz
+python3 -B proofs/equilibrium.py
+python3 -B proofs/quadratic.py
+```
+
+The wave and strip ledgers resume by key. For a fresh experiment, first move the corresponding ledgers into a backup directory within your working copy. The wave probe seed is 289. The first three commands use the relevant film states. The campaign can also use an alternate destination. The learning scripts expect `results/stacks.jsonl`.
+
+```sh
+./run src/spectrum.py 2 1 12 20
+./run src/spectrum.py 4 1 8 8
+./run src/spectrum.py 4 2
+./run src/campaign.py
+./run src/learn.py
+./run src/quotient.py
+./run src/binary.py
+```
+
+To see a conservative lower comparison fail at the axial phase, run `./run src/continuum_test.py .15 2` in a fresh working copy. Negative directions of that loose estimate say nothing decisive about the sign of the true second variation. See [the refined trace bound](proofs/double.md) for how the failure informed the next calculation. Exploratory scripts in `src` record the stages of the search. The separate `proofs` scripts decide the finite inequalities.
+
+## Lean
+
+The [formal directory](formal) pins Lean 4.35.0 and mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. With the pinned dependencies available, run `lake build` inside `formal`. See the recorded [basic](results/lean.txt) and [collective](results/lean-collective.txt) axiom lists. The formal work covers individual algebraic implications. The geometry, regularity, external theorems and full numerical certification remain outside Lean.
+
+## Atlas and cover
+
+The offline atlas includes the data, typefaces, WebGL renderer and a CPU fallback. `python3 -B visual/build.py` rebuilds the HTML file. In a separate working copy regenerate the payloads first with `./run visual/prepare.py`, `python3 -B visual/layer_data.py` and `./run visual/long.py` if desired. Use the film states above.
+
+For the optional JavaScript checks, provide Node with `@napi-rs/canvas` 0.1.100. The wide cover and page contact sheets also use `sharp` 0.35.6. Resolve them locally with Node’s standard module lookup or `NODE_PATH`. The cover renders the actual triangulated model with a C++17 program. The tests run against the built HTML with a DOM adapter and CPU rendering. They do not test an end-user browser or GPU.
+
+```sh
+mkdir -p .scratch
+python3 -B visual/build.py
+node checks/atlas.cjs
+node checks/render.cjs
+node visual/share.cjs
+```
+
+Run `python3 -B visual/site.py` after building the offline version to create the static web version in `.scratch/atlas-site`. Only the HTML, cover and static-site marker are used on GitHub Pages. No network service is required for the offline file.
+
+Run `python3 -B package.py` to build the two downloads from the explicit distribution list. The manifest covers individual files and the small atlas ZIP. It excludes itself and the enclosing research ZIP.
+
+## Provenance
+
+The [Jeong audit](references/jeong.md) identifies the pinned data and geometry assumptions. Jeong's original license notices are in `references` and the IBM Plex licenses in `visual/fonts`. The replay uses no Jeong implementation. [The verification record](reviews/README.md) distinguishes separate automated derivations from reruns of the same code. The project is an AI-assisted research draft.

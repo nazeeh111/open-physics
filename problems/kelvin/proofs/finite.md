@@ -1,0 +1,47 @@
+# Finite certificates to any prescribed accuracy
+
+## Problem and conclusion
+
+Let d≥2. Use Lebesgue volume, a countable measurable partition up to null sets, and summed BV relative perimeter per volume in growing cubes, with interfaces counted twice. Every full-space label must have volume one. Disconnected pieces are allowed, with no uniform diameter restriction. Denote the infimum of upper limits by K_d.
+
+For every rational ε>0 the following construction terminates with a finite lower certificate and a finite description of an infinite construction of unit volumes giving an upper bound within ε of the lower bound. It also computes the infimum with lower limit, or with growing balls, which has the same value. There is no assertion of an exact terminating equality test, a tractable complexity bound, or equivalence to the infimum over bounded-period, connected, or congruent foams.
+
+### A window and its price
+
+For integer L≥1 let m_L be the infimum of interior full perimeter per volume in the cube Q=(0,L)^d with label volumes at most one. Labels may be grouped into at most N=2L^d+1 labels by closing a consecutive batch when the next positive-volume piece would overflow. Two successive completed batches have mass greater than one. A final infinite batch is allowed, and lower semicontinuity preserves the perimeter inequality. Then
+
+    m_L ≤ K_d ≤ m_L + 2d/L.
+
+To get the lower bound, pack disjoint copies of the window inside any large observation region. Its volume fraction tends to one for cubes or balls. Each restriction of the global partition obeys the cap. Relative variation on the disjoint open cubes adds to at most the total. This gives the same lower bound even for the lower limit.
+
+For the upper bound repeat one fixed finite window with distinct labels in every copy, budgeting both sides of all exterior walls. If any piece is deficient, reserve entire windows along a single lattice ray for use as supply. Cut each reserved window into unit cubes, in order. List all deficient pieces in the remaining windows in increasing order of their window distance with lexicographic ties. Make their deficits into consecutive intervals of the positive half-line. Every nonzero deficit is bounded below by a positive number depending on this fixed finite window. The intervals cover the entire half-line. Use each unit interval as the first coordinate of the corresponding supply cube and give each slab to the deficient label using that interval. Every piece has exact final volume one and is bounded, though its diameter need not be uniformly bounded. Each supply cube receives only boundedly many cuts for the fixed window. The supply has perimeter cost O_L(R) in a ball or cube of radius R. This is negligible for d≥2. The idea of sparse supply is related to [Morgan's existence proof](https://arxiv.org/pdf/0711.4228). Volumes at most one, including fragments of arbitrarily dispersed labels, are the key to the lower bound. No claim about a period bound on the resulting labels is necessary.
+
+### A finite lower program
+
+Use unnormalized total interior perimeter β∈[0,2dL^d], an adequate range by the unit cubical partition. At stage n subdivide into dyadic cubes at levels j=0,…,n. Give each cube Q' at each level a probability vector a of N label fractions. Require consistency under arithmetic averaging of child fractions, and each root fraction times L^d at most one. Impose two more sets of constraints.
+
+1. At each level, with side h=L/2^j, choose one predicted label l(Q') per cube and require
+
+       Σ |Q'| (1−a_{Q',l(Q')}) ≤ d h β/4.
+
+   This holds for every genuine partition by choosing a largest fraction, since 1−max a ≤ Σ a_i(1−a_i). For a single indicator the integral of the absolute difference from its average is 2|Q'|a_i(1−a_i). On a cube, the integral of absolute deviations from the average of a BV function is at most (h/2)Σ_k |D_k u|(Q'). This follows by telescoping two points coordinate by coordinate and using the one-dimensional estimate on slices. In a segment, points on opposite sides of an infinitesimal cut at position t give weight 2t(h−t)/h≤h/2. Summation gives the claimed inequality.
+
+2. Test each label with independent face fluxes. On a level grid set the positive-axis component on each perpendicular grid face to a single real number shared between the two incident cubes, and zero on the box boundary in that direction. In each cube interpolate each component linearly between its two faces along its own coordinate. Thus divergence is constant on each cube. At every cube corner require the vector to lie in the convex hull of all multiples of 2^(-j) in the Euclidean unit ball (the grid is coordinatewise). This rational polytope lies inside the ball. The whole field is bounded by one by multilinear interpolation. For every N-tuple of these fields require
+
+       Σ_{Q',i} |Q'| a_{Q',i} div φ_i(Q') ≤ β.
+
+   It is finite to test all vertices of this bounded rational flux polytope, by elementary elimination or enumeration of active constraints. These are valid BV tests. Normal components are continuous through interior faces, so there is no singular divergence. Near the outer boundary each normal component vanishes linearly with distance. Multiply by cutoffs in each coordinate vanishing in a boundary strip of width δ and one after width 2δ. The derivative terms are uniformly bounded for each fixed field and supported on a set of vanishing volume. Mollify inside the cube with positive kernels. The tests then converge in divergence in L¹ with the norm bound preserved.
+
+Minimize β. A finite choice of labels in item 1 leaves a rational linear program. Enumerate the choices and take the smallest optimum. Equivalently, each branch has checkable rational primal and dual witnesses or a Farkas infeasibility certificate. Retaining all earlier constraints makes the result monotone.
+
+To see completeness take optimizers at increasing stages. Extract limits of all fixed-level marginals by a diagonal subsequence. They are conditional expectations of a vector f of nonnegative functions summing to one. For instance use weak-star compactness of the finest piecewise constant vectors in L∞, tested on each fixed cube. For each level the error bound in item 1 passes to the limit with the largest fractions. Dyadic differentiation and bounded convergence imply 1−max f=0 almost everywhere. The functions are therefore indicators and obey the cap. This step precludes uniform fractional mixtures of zero variation.
+
+Every compactly supported smooth field of norm at most one can first be slightly contracted. Approximate its normal components by sampling at grid face centers. Uniform continuity and strict norm slack keep every corner vector in the rational polytope for large j, since grid cubes lying inside the unit ball lie in that hull. The piecewise divergences converge uniformly to the desired divergence by the mean value theorem. Real-valued flux samples are allowed by the vertex tests. Item 2 passes to the limits at each fixed level and then to every smooth test. Hence the limiting β is at least the actual variation of the limiting partition. This proves convergence of the rational lower sequence to L^d m_L.
+
+### A finite upper program
+
+Enumerate finite rational polyhedral partitions (for instance via rational triangulations of the closed cube with simplex labels). Test exact coverage, disjoint interiors and volumes by rational linear operations. Compute full interior interface areas by summing outward-rounded square roots of rational Gram determinants. Use increasingly accurate bounds, retaining all previous candidates and the unit grid.
+
+For completeness take a finite capped partition near the infimum. [Braides, Conti and Garroni](https://arxiv.org/pdf/2105.14530) give polyhedral approximation with convergence in volume and of internal interfacial energies on the cube. Finitely many plane cuts can be triangulated compatibly by subdividing their common refinement, and vertices can be perturbed to rational coordinates preserving their box strata. In a fixed finite triangulation the affine maps with these small vertex perturbations differ from the identity by a Lipschitz map of norm less than one in the Lipschitz seminorm. They are injective and onto by degree, with determinants, volumes and areas converging. To repair slightly oversized labels, let η be the maximum excess. If positive, choose a grid of k^d cubes with k→∞ and k^d η≤1. Each oversized label has at least 1/k^d of its volume fraction in some cube, i.e. at least that much absolute volume since the label exceeds one. Relabel its entire intersection with that cube by a fresh label. Do this once per oversized label. These operations preserve rationality, all fresh volumes are at most (L/k)^d<1 eventually, and the added full area is bounded by 4dN(L/k)^(d−1), tending to zero. More than N labels may be used on this upper side. Therefore the upper sequence also converges to m_L after normalization.
+
+Choose L>4d/ε and dovetail the two finite sequences until the normalized gap plus 2d/L is less than ε. Their convergence proves termination. The work scales very poorly. For example, a seam budget of 0.000009 in dimension three by this estimate alone needs L>666666, before a single dyadic subdivision. For a small tolerance the algorithm is a computability theorem. It is not a numerical claim about having run those windows.
