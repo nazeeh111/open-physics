@@ -26,18 +26,18 @@ def literal(A):
                                      for i in range(7))+"]"
 
 
-def source(imports, body, theorem):
+def source(imports, body, theorem, ns=NS):
     return "".join("import CQC."+dep+"\n" for dep in imports)+f"""
 noncomputable section
-namespace {NS}
+namespace {ns}
 open CQC.Cover.Grid Fragments Output
 set_option maxRecDepth 131072
 set_option maxHeartbeats 1600000000
 
 {body}
 
-end {NS}
-#print axioms {NS}.{theorem}
+end {ns}
+#print axioms {ns}.{theorem}
 """
 
 
@@ -54,14 +54,19 @@ def steps(entry):
     label, row, _, _ = entry
     box,n,d = proposals()
     require(label == "rB01_0001" and row["leaves"] == 1 and row["box"] == box, label)
-    body = f"""def datum0 := rB01_0001.leaf I.zeroOne I.zeroOne
+    yield from leaf_proof(n,d,label,0,NS,PREFIX,PREFIX+"0","I.zeroOne","I.zeroOne",
+                          ".leaf s","[]","")
+
+
+def leaf_proof(n,d,label,index,ns,prefix,guard,a,b,pattern,turns,bits):
+    body = f"""def datum0 := {label}.leaf {a} {b}
 def witnessN : Table (Fin 7) := {n}
 def witnessD : Table (Fin 7) := {d}
 
 def plan0 : Enclose.Steps 5 9 :=
-  let w := Enclose.Words.Archive.input 0
+  let w := Enclose.Words.Archive.input {index}
   match Enclose.Words.cuts 5 9 w w.tree with
-  | .leaf s => s
+  | {pattern} => s
   | _ => ⟨0,0,0,0,fun _ _ => [],fun _ _ => []⟩
 
 def system0 (a b : Table (Fin 7)) :=
@@ -79,28 +84,31 @@ def high0 (a b : Table (Fin 7)) :=
 theorem shape0 :
     (let w := Enclose.Words.Archive.input 0
      Enclose.Words.cuts 5 9 w w.tree) = .leaf plan0 := by rfl"""
-    base = PREFIX+"10"
-    yield base, source(["SplitBlocks"],body,"shape0")
-    imports=[PREFIX+"0"]
+    if index != 0:
+        body = body.split("theorem shape0")[0]+f"""theorem shape0 :
+    plan0.nx = (Enclose.Words.Archive.input {index}).nx := by rfl"""
+    base = prefix+"10"
+    yield base, source(["SplitBlocks"],body,"shape0",ns)
+    imports=[guard]
     for j,side in enumerate(["low","high"]):
-        name=PREFIX+str(11+j)
+        name=prefix+str(11+j)
         imports.append(name)
         thm=side+"0Pass"
         yield name,source([base], f"""theorem {thm} : {side}0 witnessN witnessD = true := by
-  decide +kernel""",thm)
+  decide +kernel""",thm,ns)
     eqs = []
     for which,flag,offset in [("N","false",20),("D","true",30)]:
-        a = f"active rB01_0001 datum0 {flag}"
+        expr = f"active {label} datum0 {flag}"
         cases = []
         for i in range(7):
-            name=PREFIX+str(offset+i)
+            name=prefix+str(offset+i)
             imports.append(name)
             thm=f"check{which}0row{i}"
             cases.append(f"  · exact {thm} j")
             yield name,source([base],f"""theorem {thm} : ∀ j : Fin 7,
-    {a} {i} j = witness{which} {i} j := by
-  decide +kernel""",thm)
-        eqs.append(f"""theorem same{which}0 : {a} = witness{which} := by
+    {expr} {i} j = witness{which} {i} j := by
+  decide +kernel""",thm,ns)
+        eqs.append(f"""theorem same{which}0 : {expr} = witness{which} := by
   funext i j
   fin_cases i
 """+"\n".join(cases))
@@ -113,7 +121,14 @@ theorem matrix0 : MatrixExecution.run (0 : Address) = true := by
     high0 (active rB01_0001 datum0 false) (active rB01_0001 datum0 true)) = true
   rw [sameN0, sameD0]
   exact Bool.and_eq_true_iff.mpr ⟨low0Pass, high0Pass⟩"""
-    yield "ProofMatrix0000",source(imports,final,"matrix0")
+    if index == 0:
+        yield "ProofMatrix0000",source(imports,final,"matrix0")
+    else:
+        header = f"""theorem leaf0 : (blocks {label} (Enclose.Words.Archive.input {index})).checked {turns} := by
+  apply Test.join _ {turns} matrix{index}at{bits}0
+"""
+        final = final.split("theorem matrix0")[0]+header+"  change "+final.split("  change ")[1]
+        yield prefix+"99",source(imports,final.replace("rB01_0001",label),"leaf0",ns)
 
 
 def restore_guard(out):

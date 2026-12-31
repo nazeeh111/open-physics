@@ -213,6 +213,12 @@ def stages(i, entry, *, original=False):
     theorem is replaced by an axiom or a precomputed truth value.
     """
     for stage, (name, source) in enumerate(unsplit(i, entry)):
+        if 0 < i < 992 and stage == 0 and not original:
+            from cut_jets import steps
+            guards = {n:t for j,n,t in stages(i,entry,original=True) if j==0}
+            for unit, text in steps(i,entry,guards):
+                yield 0, unit, text
+            continue
         if i == 0 and stage == 0 and not original:
             from entry_jets import steps
             for _, guard, proof in guard_only(entry):
@@ -416,6 +422,9 @@ def main():
     if 0 in group and "M" in only.get("0", "MD"):
         from entry_jets import restore_guard
         previous = restore_guard(out)
+    if 8 in group and "M" in only.get("8", "MD"):
+        from cut_jets import existing
+        previous = {**(previous or {}), **existing(out)}
     failed = []
     with (out/"accepted.jsonl").open("x") as trace:
         with ThreadPoolExecutor(max_workers=config["parallel"]) as executor:
