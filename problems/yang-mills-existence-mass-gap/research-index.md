@@ -4,9 +4,11 @@
 
 The order follows the argument from the continuum target to Wilson estimates and comparison models. Successive refinements of a bound share one research objective. The list is a map of dependencies and scope, without a count of independent discoveries.
 
-This snapshot lists 245 standalone AMS articles and 4497 pages. See the [verification record](audit/README.md), [source audit](audit/sources.md) and [historical work](earlier-investigation.md).
+The [transfer collection](transfer/ARTICLES.md) adds work on ordered correlations, the first gauge-invariant band, a magnetic obstruction and the measurement of retained fields. Its [Lean proof boundaries](transfer/formal/README.md), [open inequalities](transfer/CHALLENGES.md) and [verification instructions](transfer/REPLAY.md) are tracked separately.
 
-**Investigation paused on 20 December 2026 UTC.** The [consolidated three-point paper](paper/one-triple.pdf) proves a rate criterion under explicit hypotheses. The [status and remaining estimate](audit/paused.md) distinguish the physical problem, the analytic result and the checks. The [publication record](audit/publication.md) compares the final manuscripts with the reviewed versions.
+The 20 December snapshot below lists 245 standalone AMS articles and 4497 pages. See the [verification record](audit/README.md), [source audit](audit/sources.md) and [historical work](earlier-investigation.md).
+
+**20 December 2026 snapshot.** The [consolidated three-point paper](paper/one-triple.pdf) proves a rate criterion under explicit hypotheses. The [status and remaining estimate](audit/paused.md) distinguish the physical problem, the analytic result and the checks. The [publication record](audit/publication.md) compares the final manuscripts with the reviewed versions.
 
 ## The full spectrum and the trace
 

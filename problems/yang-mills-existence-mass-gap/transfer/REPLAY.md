@@ -1,0 +1,57 @@
+# Reproduce the results
+
+Run from the directory containing this file. With the repository checked out, that directory is `problems/yang-mills-existence-mass-gap/transfer`. The papers, source archives, calculations, evidence and Lean sources are included. The three upstream repositories can be downloaded separately to repeat the external checks.
+
+## Start with the counterexample
+
+```sh
+python3 -IB checks/angles.py
+python3 -IB checks/collars.py
+```
+
+Use Python 3.11 or later. The first script checks the Gaussian extremizers by exact rational Gram–Schmidt calculations, exercises a set of finite laws, and compares both spatial orders numerically. The second uses integer weights to bound a noisy prediction on a time circle. It should report a **negative** determinant near −0.058594 for the coarse two-by-two reflection matrix. This deliberate failure illustrates the need for two different cuts. The [original Wilson check](checks/probes.py) is separate.
+
+## Run the calculation suite
+
+```sh
+python3 -IB checks/run.py
+```
+
+The local suite uses only the standard library. Individual tests distinguish exact arithmetic, enclosures, floating-point examples and source checks in the code and [logs](evidence/tests/). The default command skips the external source audit and the options that read additional repositories. To reproduce the extended checks, first follow the [source preparation instructions](sources/README.md), then run
+
+```sh
+python3 -IB checks/run.py --sources tmp --prior ../paper --out tmp/replayed
+```
+
+The `--prior` argument locates the earlier Yang–Mills papers in the parent Open Physics folder. If using the standalone archive, obtain those files from [the recorded earlier edition](https://github.com/nazeeh111/open-physics/tree/bf9f7bda9ffec41cc05c11bff28391167005a7ab/problems/yang-mills-existence-mass-gap/paper). The [extended run](evidence/tests/results.json) records the Python version and SHA-256 digests. Some diagnostic formatting and floating-point output can vary by platform. A successful run tests the listed cases. It cannot rule out an unobserved low-energy sector.
+
+## Check the Lean development
+
+Read [the proof boundaries](formal/README.md) first. In `formal/`, use the pinned Lean 4.19.0 toolchain and the supplied Lake manifest. With Git, elan and Python installed, prepare the dependency cache and run
+
+```sh
+cd formal
+lake exe cache get
+lake env python3 -IB verify.py > replay.json
+```
+
+The initial replay covered 16 modules and 89 theorem reports, including the negative control. The three modules for ordered correlations have [separate compilation records](evidence/ordered.json) for 15 more declarations. The current verifier requests a fresh build of all 19 modules together.
+
+The verifier rebuilds the local modules into a fresh directory and checks the proof dependency reports. The false sign replacement in the raw matrix must fail. The [record](evidence/lean.json) gives the versions, source hashes and theorem reports. No upstream Yang–Mills development is imported into these modules. For proof checking the much larger external packages see [their separate instructions](sources/README.md).
+
+## Rebuild and inspect the preprints
+
+All manuscripts use the AMS article class, Latin Modern fonts and standard LaTeX packages. The [archives](output/arxiv/) each contain one TeX file with its own bibliography. Extract one archive in an empty directory and run pdfLaTeX until the references settle. The following commands rebuild all papers and run the visual checks from this directory. The checker additionally needs Python packages `pypdf`, `pypdfium2` and `Pillow`.
+
+```sh
+mkdir -p tmp
+sh paper/build.sh
+python3 -IB paper/check.py --proofs tmp/contact
+python3 -IB paper/collect.py
+```
+
+Use `sh paper/build.sh angles` for a single manuscript. The builder creates a source archive and recompiles its contents with shell escape disabled. It checks for a stable PDF and references in consecutive passes. The checker verifies source bytes, ZIP membership, PDF metadata, links, monochrome rasterization, page boundaries and unresolved references. Inspect the contact sheets for typography. [Build records](evidence/papers/) specify the engine used. Other TeX distributions may produce different bytes. Compatibility with an arXiv server is untested.
+
+## Check the distribution
+
+Run `python3 -IB verify_release.py` in an unchanged release tree to verify the manifest and cross-check the records. Regenerating artifacts under a different toolchain can change their hashes. Keep the original edition for comparison.
