@@ -110,7 +110,8 @@ def path(bits):
 
 def parts(i, t, side, size):
     """Split only at existing cuts. The Lean proof rejoins the same tree."""
-    _, r, back, front = t
+    label, r, back, front = t
+    sparse = side == "Matrix" and label[1]=="B"
     if side == "Matrix":
         root = "0"
         tree = matrix_tree(r["tree"])
@@ -131,6 +132,10 @@ def parts(i, t, side, size):
              "set_option maxHeartbeats 1600000000", ""]
     statement = active+str(i)
     node = "work ("+str(i)+" : Address)"
+    if sparse:
+        lines[0] = "import CQC.ActiveMatrix"
+        node = f"boundedTree {label} (Enclose.Words.Archive.input {i})"
+        root = ""
 
     def visit(t, bits):
         name = statement+"at"+bits
@@ -145,6 +150,11 @@ def parts(i, t, side, size):
         return name
 
     proof = visit(tree, root)
+    if sparse:
+        lines += [f"theorem {statement} : {goal} = true :=",
+                  f"  of_bounded ({i} : Address) rfl {proof}", "", "end "+iv.NS,
+                  "#print axioms "+iv.NS+"."+statement]
+        return "\n".join(lines)+"\n"
     lines += [f"theorem {statement} : {goal} = true := by", f"  have h := {proof}",
               "  change "+("((Fragments.matrix (Index.entry "+str(i)+") "
                             "(Enclose.Words.Archive.input "+str(i)+")).run = true)" if root == "0"
@@ -157,13 +167,13 @@ def parts(i, t, side, size):
 
 def decision(i, t, side):
     label, r, back, front = t
-    if side == "Matrix" and r["leaves"] > 1:
+    if side == "Matrix" and (r["leaves"] > 1 or label[1] == "B"):
         return parts(i, t, side, 1)
     if side == "Disk":
         degree = max(int(l.split(" ", 2)[1]) for l in (back+(front or "")).splitlines()
                      if l.startswith("p "))
         # Limit the number of leaf reductions sharing a kernel invocation.
-        limit = 26 if degree <= 18 else 16 if degree <= 42 else 8
+        limit = 26 if degree <= 18 else 12 if degree <= 42 else 6 if degree <= 75 else 2
         if cells(back)+cells(front) > limit:
             return parts(i, t, side, limit)
     return iv.decision(i, label, side)
@@ -201,6 +211,10 @@ def limits():
 
 def compile_module(cmd, env, out, timeout, n):
     start = time.monotonic()
+    available = limits()
+    while available and available[1] < 5500 and time.monotonic()-start < 45:
+        time.sleep(2)
+        available = limits()
     peak = 0
     with subprocess.Popen(cmd, env=env, stdout=out, stderr=subprocess.STDOUT) as child:
         while child.poll() is None:
@@ -228,10 +242,12 @@ def compile_module(cmd, env, out, timeout, n):
         return child.returncode
 
 
-def run_one(root, dest, i, entry, trace, timeout):
+def run_one(root, dest, i, entry, trace, timeout, subset="MD"):
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(dest), str(root)]))
     ok = True
     for j, (n, body) in enumerate(modules(i, entry)):
+        if j < 2 and "MD"[j] not in subset or j == 2 and subset != "MD":
+            continue
         if time.monotonic() > END:
             print("DEFER", n, flush=True)
             return False
@@ -288,6 +304,17 @@ def main():
     # Expose its pinned imports together with the new modules in one directory.
     for obj in (lib/"CQC").glob("*.olean"):
         (out/"CQC"/obj.name).symlink_to(obj)
+    if any(i < 992 for i in config["addresses"]):
+        # Compile the equivalence before checking any of its applications.
+        local = out/"CQC"/"ActiveMatrix.lean"
+        local.write_bytes((HERE/"CQC"/local.name).read_bytes())
+        env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(out), str(lib)]))
+        proc = subprocess.run(["lean", "-j1", "-s131072", "-DwarningAsError=true",
+                               "--root="+str(out), "-o", str(local.with_suffix(".olean")), str(local)],
+                              env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        print(proc.stdout.decode(), flush=True)
+        require(proc.returncode == 0 and proc.stdout == (HERE/"active-axioms.txt").read_bytes(),
+                "sparse sum equivalence")
     stage = out.parent/("inputs-"+str(args.index))
     stage.mkdir()
     run_table.generate(stage)
@@ -296,11 +323,15 @@ def main():
     require(0 <= args.index < len(schedule), "job number")
     group = schedule[args.index]
     require(1 <= config["parallel"] <= 3, "concurrency")
+    only = config.get("only", {})
+    require(all(int(i) in config["addresses"] and v in ("M", "D") for i, v in only.items()),
+            "side selection")
     print("ASSIGNED", json.dumps(group), flush=True)
     failed = []
     with (out/"accepted.jsonl").open("x") as trace:
         with ThreadPoolExecutor(max_workers=config["parallel"]) as executor:
-            work = {executor.submit(run_one, lib, out, i, rows[i], trace, 1600):i for i in group}
+            work = {executor.submit(run_one, lib, out, i, rows[i], trace, 4200,
+                                    only.get(str(i), "MD")):i for i in group}
             for f in as_completed(work):
                 if not f.result():
                     failed.append(work[f])
