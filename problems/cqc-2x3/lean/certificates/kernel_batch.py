@@ -179,7 +179,7 @@ def decision(i, t, side):
         degree = max(int(l.split(" ", 2)[1]) for l in (back+(front or "")).splitlines()
                      if l.startswith("p "))
         # Limit the number of leaf reductions sharing a kernel invocation.
-        limit = 26 if degree <= 18 else 12 if degree <= 42 else 6 if degree <= 75 else 2
+        limit = 12 if degree <= 22 else 6 if degree <= 42 else 3 if degree <= 75 else 2
         if cells(back)+cells(front) > limit:
             return parts(i, t, side, limit)
     return iv.decision(i, label, side)
@@ -233,8 +233,8 @@ def stages(i, entry, *, original=False):
             require(prefix.startswith("import CQC.") and "namespace "+iv.NS+"\n" in prefix, name)
             imports = []
             # Each decision on a matrix cut gets an independent kernel.
-            # Group at most three disk reductions in the same process.
-            size = 1 if stage == 0 else 3
+            # Group at most two disk reductions in the same process.
+            size = 1 if stage == 0 else 2
             if len(chunks) <= size:
                 yield stage, name, source
                 continue
