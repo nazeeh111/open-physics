@@ -1,0 +1,9 @@
+# Yang–Mills existence and mass gap
+
+For every compact simple gauge group G construct a nontrivial quantum Yang–Mills theory on four-dimensional spacetime, in one physical representation satisfying Jaffe and Witten §§3–4 and their footnotes. In that representation, with vacuum energy set to zero, prove that the infimum of the positive spectrum is strictly positive and finite. A nonzero lower bound may depend on G. Keep distinct irreducible global forms. Do not require an isolated particle, confinement, or uniqueness across all regulators in place of the requested conclusion.
+
+At fixed positive physical times s,h and a common 0<r<1, test all finite matrices r C(s)+C(s+2h)−(1+r)C(s+h) from a dense physical span. Obtain their sign from dynamics. A rearranged gap, a fit, a statement about a single undetermined observable, or a cutoff-dependent bound without the physical limit is insufficient. Account for all transitions, contact terms, renormalization, the vacuum and phase selection, the continuum limit at fixed physical period, and the subsequent large-volume limit.
+
+Check the primary Clay statement, current yang-mills-group/YM submissions, review targets, source evidence, subsequent infrared work and the preexisting public research. Independently investigate renormalization, transfer, reflection positivity, finite-size tests, bootstrap, information, geometry and other disciplines. Attempt new representations, and test against gapless alternatives including hidden variables and rare boundary conditions. Supply a readable paper, replayable Lean proofs, independent challenges and adversarial verification. Make any theorem status and the remaining logical dependencies unambiguous. The research collection is intended for the Yang–Mills project in Open Physics. Keep verification and attribution separate from external acceptance.
+
+The research target stays open unless a full derivation survives these tests.

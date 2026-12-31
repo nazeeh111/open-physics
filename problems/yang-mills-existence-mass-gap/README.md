@@ -4,7 +4,15 @@
 
 [Research index](research-index.md) · [Group statements](audit/group-recheck.md) · [Source audit](audit/sources.md) · [Verification record](audit/README.md) · [Lean coverage](lean/README.md) · [Contributions](audit/credits.md) · [Earlier investigation](earlier-investigation.md)
 
-## Paused on 20 December 2026 UTC
+## How much can one time slice predict?
+
+Start with [Yang–Mills spectra from Euclidean measurements](transfer/README.md). The [probability theorem](transfer/output/pdf/angles.pdf) computes the most two ordered lists can reveal about one another from conditional bounds on their pairs. In the Gaussian example every individual coefficient tends to zero while the correlation of a collective mode tends to one.
+
+At fixed spatial lattice spacing, [the first physical band](transfer/output/pdf/band.pdf) has a volume-independent lower bound at strong coupling. On a different route toward the continuum, [two reflection cuts](transfer/output/pdf/collars.pdf) reduce the problem to estimates on retained fields. The [missing three-strip inequality](transfer/CHALLENGES.md) concerns the actual interacting Wilson law on the chosen trajectory.
+
+[All new papers and research notes](transfer/ARTICLES.md) · [Lean 4](transfer/formal/README.md) · [Run a check](transfer/REPLAY.md) · [Source assessment](transfer/sources/AUDIT.md) · [Contributions](transfer/CREDITS.md)
+
+## Stress criterion of 20 December 2026
 
 **[One stress three-point function and the full vacuum threshold](paper/one-triple.pdf)** · [LaTeX](paper/one-triple.tex) · [Source archive](paper/arxiv/one-triple.tar.gz) · [Independent review and replay](audit/reviews/one-triple-disposition.md)
 

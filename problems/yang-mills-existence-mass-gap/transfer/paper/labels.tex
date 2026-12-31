@@ -1,0 +1,1542 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true,
+  pdfauthor={Nazeeh Abdul-Hadi},
+  pdftitle={Finite observations of Wilson fields}]{hyperref}
+\pagestyle{plain}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalties 1 10000
+\emergencystretch=1.5em
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{problem}[thm]{Proposed condition}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\arsinh}{arsinh}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Om}{\Omega}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\todoopen}[1]{\medskip\noindent\textbf{Open.} #1\par\medskip}
+\newcommand{\actual}[1]{\medskip\noindent\textbf{Wilson input.} #1\par\medskip}
+\newcommand{\sourcefile}[2]{\href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM/#1.lean}{#2}}
+\newcommand{\prior}[2]{\href{https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/f8976df85ff181aecdc71ece081fbb017328e839/paper/#1.pdf}{#2}}
+
+\title{Finite observations of Wilson fields}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+A label on each Wilson link records a cell in the group of diameter
+of order $(1+\beta)^{-1/2}$. Inside the cells the dependence of
+one residual link on its neighbors contracts uniformly, for every
+label configuration and every exterior field. We use this to compare
+a conditional variance inequality for the labels with one for all
+square-integrable functions of the links. The price is a logarithmic
+enlargement of update regions in lattice steps. A second construction
+uses positive polynomials and pays only one layer. We give a test on
+one bounded physical region, explain the treatment of exceptional
+boundaries, and derive a three-time inequality in a periodic scaling
+limit under explicit hypotheses. A companion argument rules out
+the patch hypothesis as a universal route. In particular it fails
+for $\mathrm{SU}(4)/\{\pm I\}$ at large inverse coupling.
+The physical mass gap remains open.
+\end{abstract}
+
+\maketitle
+
+\section{The point of keeping a buffer}
+
+Imagine observing a link only up to a small cell in the gauge group.
+The other links can still carry information about the unresolved
+part of that link. In a large block even weak information spread over
+its surface could reveal a collective variable almost perfectly.
+Our first result bounds this effect for the Wilson action. A buffer
+of logarithmic thickness makes the comparison insensitive to the
+area. In physical length its thickness tends to zero.
+
+Work on a finite four-dimensional hypercubic lattice or a patch with
+arbitrarily fixed exterior. Write $I$ for its set of variable positive
+links. A reversed link is inverted. We assume that each plaquette uses
+four distinct links, as on the tori of interest. For a compact matrix
+Lie group $G\subset U(q)$ use Haar probability on each link and
+the law, for $\beta\ge0$,
+\begin{equation}\label{law}
+ \dd\mu(x)=Z^{-1}\exp\left(-\beta\sum_p W_p(x)\right)\prod_{i\in I}\dd x_i .
+\end{equation}
+Here $U_p$ is the ordered boundary product and
+$W_p=1-q^{-1}\operatorname{Re}\Tr U_p$. The normalization of $\beta$
+is part of the statement. Different faithful representations may give
+different constants. Every compact Lie group admits a faithful
+finite-dimensional unitary representation. We use the group itself,
+including its global form. Nothing in the local estimate passes to a
+covering group. Simplicity is relevant for the continuum application.
+
+For a random field $X$ and $A\subset I$, write
+\[
+ \cD^X_A(f)=\E\Var(f(X)\mid X_{I\setminus A})
+  =\inf_g \E|f(X)-g(X_{I\setminus A})|^2 .
+\]
+This is the mean squared error left after the exterior is known.
+It is also the quadratic form of the orthogonal projection
+$Q_A=1-\E[\,\cdot\mid X_{I\setminus A}]$. A larger update can only
+increase it. Complex functions are allowed throughout.
+
+Join links sharing a plaquette in a graph, using graph distances
+inside $I$. Let $A^{+l}$ add the links at distance at most $l$
+and let $s(A)$ count incidences $(i,p,j)$ from $i\in A$ to
+$j\notin A$ in a common plaquette. Every link has at most 18 such
+incidences. In particular $s(A)$ is of surface order for a cube.
+Use a finite Borel partition of $G$ into cells of positive Haar mass and of operator-norm diameter
+\begin{equation}\label{cell}
+    d\le \frac{1}{10\sqrt{1+\beta}} .
+\end{equation}
+Take, for example, Voronoi cells of a maximal $d/2$-separated set,
+with ties assigned measurably. By packing in finitely many smooth
+charts, $O_G((1+\beta)^{\dim G/2})$ labels suffice with equality
+in \eqref{cell}. Let $Y_i$ be the cell of $X_i$, and use the
+\emph{actual joint marginal} of $Y$.
+
+\begin{thm}[Uniform comparison on a patch]\label{cells}
+Fix a core $C\subset I$ and $M\ge1$ updates $A_j\subset I$. Let
+$B_j\supset A_j^{+l}$ cover $I$, with $l\in\{0,1,2,\ldots\}$. Put
+\[
+ u=\tfrac14,\qquad d_*=(1-u)/19,\qquad
+ \eps^2=\min\left\{1,\ \max_j s(A_j)\frac{u^l}{1-u}\right\}.
+\]
+Suppose the finite label matrix satisfies, for all functions $g$,
+\begin{equation}\label{finite}
+ \lambda_0\cD^Y_C(g)\le\sum_{j=1}^M\cD^Y_{A_j}(g), \qquad \lambda_0>0 .
+\end{equation}
+If $0<\lambda<d_*$ and
+\begin{equation}\label{budget}
+  \eps^2\left(1+\frac{M}{d_*-\lambda}\right)
+        \le 1-\lambda/\lambda_0 ,
+\end{equation}
+then for all $f\in L^2(\mu)$,
+\begin{equation}\label{full}
+   \lambda\cD^X_C(f)\le\sum_{j=1}^M\cD^X_{B_j}(f).
+\end{equation}
+The conclusion holds uniformly over the frozen exterior whenever
+\eqref{finite} holds there. The constants allow an update to be
+clipped by the patch boundary, using the graph of variable links.
+\end{thm}
+
+For fixed $M,\lambda_0,\lambda$ with a strict margin, $l=O(1+\log
+(1+\max s(A_j)))$ suffices. For updates of fixed physical size at
+mesh $a$ the extra physical width is $O(a\log(1/a))$, in a fixed
+unit of length. This result leaves all dependencies of the label
+law intact. It is a bound on the loss from discarding information.
+
+\section{Why the comparison works}
+
+\subsection{Inside a cell}
+Fix any cells at the variable sites, and optionally fix some of the
+links themselves. The log density at link $i$ changes when a neighbor
+$j$ changes. For two possible values at each of $i,j$, the mixed
+difference from one plaquette has absolute value at most $\beta d^2$.
+Indeed the two finite differences replace two factors in the trace
+by matrix differences. Every untouched factor has norm one and
+inversion preserves the chordal distance on unitaries. The same
+bound holds if some other links are arbitrarily far from the identity.
+
+For probability densities whose log likelihood ratio has oscillation
+$w$, total variation distance is at most $e^w-1$, using total
+variation in $[0,1]$. Write $m_{ij}$ for the number of common
+plaquettes. The symmetric influence bound
+\[
+  c_{ij}=e^{m_{ij}\beta d^2}-1,\qquad c_{ii}=0,
+ \qquad \sum_{j\ne i} c_{ij}\le 18e^{6/100}/100<1/4
+\]
+uses $m_{ij}\le6$ and is uniform in the conditioning. A pin changed
+without staying in a cell can instead cost one at a neighboring link.
+
+\begin{lem}[Conditional relaxation]\label{micro}
+For every covering by updates $B_j$,
+\[
+ \sum_j\E\Var(f\mid Y,X_{I\setminus B_j})\ \ge\ d_*\,
+     \E\Var(f\mid Y).
+\]
+\end{lem}
+\begin{proof}
+Color the link graph greedily in $k\le19$ colors. Given the cells,
+refresh one uniformly chosen color from its conditional distribution.
+Its sites are conditionally independent. Couple two copies by using
+the same color and maximal couplings link by link. The expected number
+of disagreements contracts by $1-(1-u)/k$, since the column sums are
+at most $u$. Iterating bounds the oscillation of the $t$-step average
+of a bounded function by $2|I|\norm f_\infty(1-(1-u)/k)^t$.
+The update operator is an average of orthogonal projections. Its
+spectrum on centered functions is therefore in $[0,1-(1-u)/k]$.
+Indeed any spectral mass higher up for a centered bounded vector
+would violate this power estimate, and these vectors are dense.
+Summing color forms gives at least $(1-u)$ times the conditional
+variance. Partition each color into disjoint pieces subordinate to
+the covering. The product variance inequality given the other colors
+bounds the color form by the sum of its piece forms. Enlarging each
+piece to its block costs at most $k$ uses of any one block. Integrate
+over the cells to conclude.
+\end{proof}
+
+\subsection{What a distant observer can learn}
+Fix the labels outside $A$ and condition further on $X_A=x$. The
+remainder is a constrained Gibbs law with the preceding influence
+bounds, even though two different $x$ need not lie in the same cells.
+For any such $x,x'$ the laws of the links outside $B\supset A^{+l}$
+differ in total variation by at most
+\begin{equation}\label{TV}
+       s(A)u^l/(1-u) .
+\end{equation}
+To see this, repeatedly refresh a uniformly chosen exterior link in
+two samples using a maximal coupling. Start with the two respective
+equilibrium marginals. If $p_i$ is the current disagreement probability,
+an update at $i$ replaces it by at most $b_i+\sum_j c_{ij}p_j$, where
+$b_i$ counts its incidences into $A$. The resulting affine recursion
+has limit majorant $\sum_{k\ge0} c^k b$ because $u<1$. In the far
+region the terms $k<l$ vanish. Sum the remaining column bounds and
+use a union bound. This is the elementary finite-volume version of
+the Dobrushin comparison principle \cite{rvh}.
+
+For clarity, a channel with row diameter $v$ in total variation
+contracts centered conditional means in $L^2$ by at most $\sqrt v$.
+Follow the channel by its Bayesian reverse. The resulting operator
+on inputs is positive self-adjoint, and its row diameter is at most
+$v$. It contracts oscillation by $v$ at every iteration, so its
+centered norm is at most $v$ by the bounded-vector argument of
+Lemma~\ref{micro}. Its quadratic form is the squared norm of the
+conditional mean. In particular for $h$ a function of the labels
+with $\E[h\mid Y_{I\setminus A}]=0$,
+\begin{equation}\label{leak}
+ \norm{\E[h\mid Y_{I\setminus A},X_{I\setminus B}]}_2
+       \le \eps\norm h_2 .
+\end{equation}
+This estimate remains relative even for a function carried on a
+cell of very small probability.
+
+\subsection{Paying once for the discarded directions}
+Write $g=\E[f\mid Y]$ and $v=f-g$. Let $R_j$ condition on
+$(Y_{I\setminus A_j},X_{I\setminus B_j})$. Set
+$h_j=g-\E[g\mid Y_{I\setminus A_j}]$ and $x^2=\sum_j\norm{h_j}_2^2$.
+Since $R_j$ knows the entire exterior of $B_j$,
+\begin{align*}
+ \sum_j\cD^X_{B_j}(f)
+ &\ge \sum_j\norm{(1-R_j)(h_j+v)}_2^2\\
+ &\ge (1-\eps^2)x^2+d_*\norm v_2^2-2\eps\sqrt M x\norm v_2 .
+\end{align*}
+Here $h_j\perp v$, \eqref{leak} bounds $R_jh_j$, and conditioning
+on all labels as well as the exteriors only lowers the residual
+variance, to which Lemma~\ref{micro} applies. The predictor
+$\E[g\mid Y_{I\setminus C}]$ gives
+$\cD_C^X(f)\le x^2/\lambda_0+\norm v_2^2$ by \eqref{finite}.
+Subtract $\lambda$ times this upper bound. The resulting quadratic
+form is nonnegative by \eqref{budget}, proving Theorem~\ref{cells}.
+
+\begin{cor}[Iterating a comparison]\label{iteration}
+Suppose a sequence of reductions has the projection and variance
+bounds of the last paragraph with constants $d_i,\eps_i,M_i$,
+including compatible regions at each step. Start with a retained
+constant $\lambda_0\le\inf_i d_i/2$. If
+$z_i=\eps_i^2(1+2M_i/d_i)<1$ and $\sum_i z_i<\infty$, every
+finite lift has a common lower bound $\lambda_0\prod_i(1-z_i)>0$.
+\end{cor}
+\begin{proof}
+At each step set the output to $(1-z_i)$ times the input.
+Inequality \eqref{budget} follows since $d_i-\lambda\ge d_i/2$.
+The infinite product is positive by summability.
+\end{proof}
+For a physical application, all enlarged updates must remain within
+the allotted physical regions. The cell argument proves one reduction.
+The law after projection generally involves more than plaquette
+interactions. Applying the original Wilson bound to it again without
+a proof would leave a gap in the argument.
+
+\section{A different finite law with one extra layer}\label{factorlaw}
+
+There is another way to keep track of the lost information.
+We now build a finite law made of single-link weights and
+plaquette weights. Its probabilities require only one-link
+Haar integrals. It uses more labels than Theorem~\ref{cells} but
+avoids solving a constrained interacting model to compute them.
+
+\begin{thm}[Positive finite expansion]\label{poly}
+Let $L$ count plaquettes meeting $I$. For any integer $N\ge0$ put
+\[
+  \tau=\frac1{16}, \qquad
+  \eta_N=e^{2\tau}\frac{\tau^{N+1}}{(N+1)!},\qquad
+  F_N=\left(\frac{1+\eta_N}{1-\eta_N}\right)^L.
+\]
+There is a strictly positive finite law $Z$ (after discarding
+zero-weight letters) on the same link set as $X$, with alphabet size
+per link at most
+\[
+           C_G(1+\beta)^{\dim G}(N+1)^{12q^2} .
+\]
+For updates $A_j$ covering $I$ and $0<\lambda\le1$ the following
+implications hold. Each line quantifies over all functions of the
+indicated field.
+\begin{align}
+ \sum_j\cD_{A_j}^Z\ge\lambda\cD^Z_{C^{+1}}
+   &\ \Longrightarrow\ \sum_j\cD_{A_j}^X\ge (\lambda/F_N)\cD_C^X ,
+                                                        \label{ZtoX}\\
+ \sum_j\cD_{A_j}^X\ge\lambda\cD^X_C
+   &\ \Longrightarrow\ \sum_j\cD_{A_j^{+1}}^Z\ge (\lambda/F_N)\cD_C^Z .
+                                                        \label{XtoZ}
+\end{align}
+For $C=I$ the target needs no enlargement. To have
+$F_N\le 1+\xi$ for $0<\xi<1$, it suffices to take
+$N=O(1+\log((1+L)/\xi))$. The comparison permits arbitrary exterior fields.
+\end{thm}
+
+\subsection{An explicit alphabet}
+
+Write a unitary matrix in $D=2q^2$ real coordinates. Use patches
+centered at group elements $c$ with coordinate radius
+$\alpha_G/(1+\beta)$. A disjoint Borel assignment can be made by
+a net, as in Section~1. Use the cube around the chosen center for
+evaluation, even when a corner is off the group. At such corners
+interpret an inverse by the matrix adjoint. The trace polynomial
+$u_p=1-W_p$ is affine separately in each link's coordinates.
+Choose $\alpha_G>0$ small enough that throughout each product of
+cubes
+\[
+          |v_p|:=|\beta(u_p(x)-u_p(c))|\le\tau .
+\]
+Frozen links are left unchanged. For example, if $t=\sqrt D\,\alpha_G$
+then $4t(1+t)^3\le\tau$ suffices, by telescoping four matrix factors.
+
+For each incidence of a link $i$ with a plaquette $p$, let
+$z_{ip}\in\{0,\ldots,N\}^D$. In affine coordinates $y\in[0,1]^D$
+of the assigned cube let $k_{z_{ip}}(x_i)$ be the product of the
+Bernstein basis polynomials
+$\binom{N}{j}y_r^j(1-y_r)^{N-j}$ for its $D$ entries. A link
+letter specifies its patch and all of its incidence indices.
+Set $k_{z_i}$ equal to the patch indicator times the product of
+these polynomials over its incidences. Then $\sum_{z_i}k_{z_i}=1$.
+
+Expand $\sum_{m=0}^N v_p^m/m!$ in the product Bernstein basis of
+degree $N$ separately in every coordinate. Each coefficient $b_p$
+is in $[2-e^\tau,e^\tau]$. In fact $v_p$ interpolates its corner
+values with the degree-one basis. The coefficients for its $m$th
+power are convex combinations of products of $m$ corner values,
+as one sees by conditioning $m$ independent Bernoulli trials per
+coordinate on their counts. Adding $N-m$ unused trials gives degree
+elevation by the same argument. Thus each contribution after the
+constant is bounded in modulus by $\tau^m/m!$.
+These coefficients depend only on the plaquette's patch labels
+and its own incidence indices.
+
+Use the joint unnormalized weight with product Haar and counting
+measure
+\begin{equation}\label{joint}
+    \prod_i k_{z_i}(x_i)\prod_p e^{-\beta W_p(c)} b_p(z).
+\end{equation}
+Summing the indices gives a continuous-variable marginal $X'$ with
+each Wilson factor multiplied by a number in
+$[1-\eta_N,1+\eta_N]$, by Taylor's remainder estimate. Integrating
+the links gives the finite law $Z$ with single-letter weights
+$\int k_{z_i}\dd x_i$. The cardinality bound follows from the six
+incidences per link. Given the letters the links are independent.
+Given the links the incidence indices are drawn independently
+\emph{by plaquette}. This second property is why the indices for a
+shared link have been kept separate.
+
+\subsection{Proof of both comparisons}
+
+We use one variance fact. Given a base field with a variance inequality
+of constant $\lambda\le1$, attach independent emissions at its sites
+with laws depending on the corresponding base coordinates only.
+If each update refreshes the associated emissions and the updates
+cover all sites, the inequality lifts to the expanded field.
+Indeed decompose the function into its mean given the base and a
+residual. Conditional expectation on an exterior preserves these two
+orthogonal subspaces, by independence. The base terms give the stated
+inequality for the mean. For the residual, further conditioning on
+the whole base and using the product variance inequality bounds its
+whole squared norm by the sum of update costs. This dominates the
+target cost for the residual. The same proof permits independent
+auxiliary random seeds, with each seed refreshed by any nonempty
+collection of updates and a specified subset refreshed by the target.
+
+Lift the $Z$ inequality to $Y=(X',Z)$. For $f(X')$,
+\[
+ \cD^Y_A(f)\le\cD^{X'}_A(f),\qquad
+ \cD^Y_{C^{+1}}(f)\ge\cD^{X'}_C(f).
+\]
+For the second inequality condition additionally on all $X'$ links
+outside $C$. The already known letters outside $C^{+1}$ then reveal
+nothing about $X'_C$. Their entire plaquette samples use only
+links outside $C$. This proves the first implication for $X'$.
+
+Conversely draw the labels given $X'$ using one independent uniform
+seed per plaquette. Call this enlarged system $V$. An update of $A$
+refreshes all seeds incident to $A$ and the base links of $A$.
+For a function $g(Z)$,
+\[
+       \cD^Z_A(g)\le\cD^V_A(g)\le\cD^Z_{A^{+1}}(g).
+\]
+To prove the left inequality, the predictor using the unrefreshed
+data in $V$ depends only on $X'_{I\setminus A}$ and the indices of
+plaquettes entirely outside $A$. The extra information in each seed
+is useless once its output is fixed. This predictor is measurable
+in the $Y$ exterior of $A$. For the right inequality all $Y$ data
+outside $A^{+1}$ are known to the predictor in $V$. On $g(Z)$,
+conditioning on the $Y$ exterior of any set gives the same predictor
+as conditioning on the $Z$ exterior by independence of emissions.
+This proves the inequalities. Lift the $X'$ estimate to $V$ and apply
+them to the target and updates.
+
+Finally, comparing $X$ with $X'$ by the infimum over predictors costs
+only the ratio of the largest and smallest density multipliers,
+at most $F_N$. Normalization cancels between both sides. This proves
+Theorem~\ref{poly}. In particular the comparison has no factors
+involving the minimum mass of a label, the maximum of the test
+function or a putative physical gap.
+
+\subsection{What is finite}
+
+For a strictly positive finite law $w$ and a subset $A$ the matrix
+of the update cost in ordinary coordinates is
+\[
+ D_A(x,y)=w(x)\one_{x=y}-
+  \one_{x_{A^c}=y_{A^c}}\frac{w(x)w(y)}{w_{A^c}(x_{A^c})} .
+\]
+The desired check is positive semidefiniteness of
+$\sum_j D_{A_j}-\lambda_0D_C$, with any enlarged core stated
+explicitly. Constants are always in the kernel. Other zero modes must also be allowed. A relative
+enclosure $w_{\rm low}\le w\le w_{\rm high}$ with
+$w_{\rm high}/w_{\rm low}\le t$ costs a factor at most $t$ when
+transferring a certificate from the lower weights. Exterior links
+affecting $L_\partial$ crossing plaquettes can be approximated by
+a net of chordal radius $e$, at a further cost at most
+$\exp(8\beta e L_\partial)$ for the Wilson form. These statements
+follow again by minimizing squared errors. If testing only a subset of
+exteriors one must include every net cell meeting the admissible set.
+
+At logarithmic tuning and with polynomially many links in the inverse
+mesh, both alphabets have at most polylogarithmic size per link.
+The number of joint configurations is still exponential in the number
+of links. A finite check at one mesh alone does not establish a
+uniform statement as that mesh is removed.
+
+\section{One patch, including atypical boundary fields}\label{patch}
+
+Here we give explicit constants for joining the comparison to a
+finite-size argument. They are chosen for a proof with room in the
+estimates. The very large patch is a limitation. The method combines
+weighted local squares, as in finite-size criteria for frustration-free
+Hamiltonians \cite{knabe,tl}, with a stopping rule for the actual
+boundary and a term that pays for concentration on a failed test.
+
+\subsection{Geometry and the proposed test}
+
+Use a torus with stride $b\ge 16$ fine steps. Each axis has an even
+number of strides exceeding $4(n+12)$, where $n=1024$. These conditions
+hold eventually on the referenced Wilson trajectories by taking
+$b$ equal to the mesh denominator in the original length unit.
+Write $B_i$ for links with both endpoints in
+$bi+[-3b/4,3b/4)^4$. The index $i$ is a site of the stride grid.
+Every plaquette lies inside some such block. At grid distances at
+least two in the maximum norm, no plaquette couples the two blocks.
+Their update projections commute by conditional independence.
+Use
+\[
+    Q_i=Q_{B_i},\quad L=\sum_i Q_i,\quad
+    \cE(f)=\ip f{Lf}=\sum_i\norm{Q_i f}_2^2 .
+\]
+There is no volume divisor in $L$. In finite volume the density relative
+to product Haar is bounded above and below by positive constants, so
+the common kernel consists of constants.
+
+At a grid origin $z$, use the internal links of the indicated cubes
+in an unwrapped lattice chart, with inequalities in all coordinates.
+Set $m=\lfloor b/4\rfloor$ and
+\begin{align*}
+ C_z&=[bz-b,b(z+n)+b]^4,\\
+ D_{z,l}&=[bz-2b-3l,b(z+n)+2b+3l]^4,\qquad 0\le l<m .
+\end{align*}
+Here the notation $[bz-a,b(z+n)+a]^4$ means the product of the
+four corresponding intervals. Write
+$J_z=z+\{-4,\ldots,n+4\}^4$, $M=(n+9)^4$,
+$M_s=M-(n+1)^4$. These indices cover each patch. Let $\Xi_l$
+be the plaquettes of the cube enlarged by one step that have a vertex
+outside the unenlarged cube and all their links exterior to $D_{z,l}$.
+The shells are disjoint and each meets any one block in at most
+$C_0 b^3$ such plaquettes, for a numerical $C_0$. A block meeting the
+shell is outside $z+[0,n]^4$. Choose
+$S\ge\max\{\max_l |\Xi_l|, M_s C_0 b^3\}$ of order $(nb)^3$.
+Call an exterior admissible if for every nonempty subset
+$U\subseteq\Xi_l$,
+\begin{equation}\label{admit}
+    \beta\sum_{p\in U} W_p
+      \le A_0 |U|\log(eS/|U|)+D_0\beta b^2 .
+\end{equation}
+The constants $A_0,D_0$ below are independent of $b$, the volume and
+$\beta\ge1$. At logarithmic tuning the second term per unit shell
+area tends to zero.
+
+\begin{problem}[Retained Wilson variables]\label{open}
+The proposed hypothesis at one fixed physical stride
+length is the following estimate on each patch, for almost every
+admissible exterior in the conditional law. Use $\lambda=400/n^2$ and $D=D_{z,l}$.
+\begin{equation}\label{patchtest}
+    \lambda\cD^X_{C_z}(f)\le
+    \sum_{i\in J_z}\cD^X_{B_i\cap D}(f) \qquad (f\in L^2).
+\end{equation}
+The intended application is on a single pinned Wilson trajectory,
+eventually in the stated order of mesh and volume limits.
+\end{problem}
+
+\subsection*{A magnetic obstruction}
+The local hypothesis fails at all sufficiently large $\beta$ for
+the central quotients in \cite{flux}, including
+$\mathrm{SU}(4)/\{\pm I\}$. In these cases the estimate has
+a continuous witness of failure on an open set of admissible
+ordinary exteriors. The proof uses a twist on a much larger
+torus at the same bare coupling. The comparisons and implications
+here remain valid with the hypotheses as stated. The different
+local problem in \cite{sectors} allows several invariant components.
+
+There are two finite alternatives. For Theorem~\ref{cells} take
+$\lambda_0=2\lambda$ and erode the updates inside $D$ until their
+$l'$-step expansions lie in $B_i\cap D$, with $l'$ chosen by
+\eqref{budget}. The sets $B_i\cap D$ themselves cover $D$.
+For Theorem~\ref{poly}, use those updates unchanged and enlarge
+the target core by one graph step. Use $F_N\lambda\le1$ in the finite
+test. The central question concerns collective fluctuations among the
+retained degrees of freedom. Even the latter finite test is a family
+of matrices whose orders increase without bound.
+
+\begin{thm}[Local to periodic]\label{lattice}
+For the constants in \eqref{admit} chosen in the proof and
+$\beta\ge1$, \eqref{patchtest} implies $L^2\ge\gamma L$, where
+\[
+ \gamma=\frac{\lambda\kappa(1-4M_s e^{-\beta b^3})-d_0}{\rho}
+\]
+and the constants are given by
+\begin{align*}
+ r_0 &=\cos(\pi/n),& A&=n^4/16,\\
+ \rho&=r_0(1+2r_0)^3/27,& U_0&=\cot^4(\pi/(2n)),\\
+ d_0&=(1-r_0)(1+2r_0)^3,&\kappa&=U_0^2/(AM).
+\end{align*}
+In particular $\gamma>3\cdot10^{-5}$.
+\end{thm}
+
+\subsection{A uniform estimate on the fields the test skips}
+For a block $B_j$, any subset $V$ of its internal plaquettes, and
+$\eta=1/192$, we claim
+\begin{equation}\label{chess}
+ \E\left[\exp\left(\eta\beta\sum_{p\in V}W_p\right)
+      \bigm|X_{B_j^c}\right]\le \exp(K|V|+K'\beta b^3) .
+\end{equation}
+Only constants depending on $G$ and its embedding are needed.
+We include the details because an unconditioned probability estimate
+would not suffice.
+
+Take an auxiliary periodic cube of dyadic side $a'$ between $2b$
+and $4b$. Its log partition ratio at $\beta/2$ versus $\beta$ is
+at most $C(a')^4+C\beta b^3$. Indeed, deleting the wrapping
+plaquettes changes each log partition by $O(\beta b^3)$. In the free
+cube fix a tree of links in direction $\mu$ with every earlier
+coordinate zero. Each vertex other than the origin can decrease its
+first nonzero coordinate along the tree. Under product Haar, setting
+these tree links to the identity by a gauge transformation leaves the
+other links independent Haar. For a remaining link in direction $\mu$
+at $x$, let $\nu<\mu$ be its first strictly positive coordinate.
+The plaquette against its predecessor at $x-e_\nu$ has both
+$\nu$ links fixed. These plaquettes are distinct and triangular in
+order of coordinate sum. Their holonomies are independent Haar.
+Dropping the other plaquette factors bounds the partition at
+$\beta/2$ by $(C_G\beta^{-\dim G/2})^k$, where $k$ is the number
+of remaining links. This follows by the nondegenerate quadratic
+minimum of $W$ at the identity and compactness off its chart.
+Requiring each such link to stay within $c/\sqrt\beta$ of the
+identity gives a lower bound
+$(c_G\beta^{-\dim G/2})^k e^{-C(a')^4}$ at $\beta$.
+The powers of $\beta$ cancel.
+
+Tile the auxiliary torus by cubes of side two. Begin with the
+plaquette centered at coordinates $1/2$ on its two axes and $1$ on
+the others in one tile. Reflect across tile faces to mark one
+plaquette in every tile. At each location use either the insertion
+$e^{\beta W_p/2}$ or $1$. Reflection through a tile face and its
+opposite face gives independent reflected halves given their tangent
+links. Cauchy--Schwarz bounds the expectation by the geometric
+mean for the two duplicated halves. Divide by the full pattern
+expectation raised to the marked fraction. The same inequality holds
+for this ratio. Starting at a maximizing pattern, both duplicates are
+again maximizing. Repeatedly double a run of identical adjacent
+layers until it fills an axis, and repeat on all axes. The dyadic
+tile count permits these doublings. Both homogeneous ratios are one.
+The fully marked expectation is bounded by the partition ratio above,
+hence each marked tile costs at most $C+C\beta/b$ in its logarithm.
+Along the plaquette axes the base positions are $0,3$ modulo four,
+and along the others they are odd. Sixteen translates partition each
+orientation. H\"older over the resulting $96$ classes proves the
+claim on the auxiliary torus, absorbing $C\beta |V|/b$ into the
+surface term. Embed $B_j$ there and adjoin to its pinned law an
+independent exterior weighted by the wholly exterior plaquettes.
+Replacing the crossing weights by the torus weights costs at most
+$\exp(C\beta b^3)$ including normalization. This proves \eqref{chess}.
+
+For a fixed $(z,j)$ define $Y_{l,j}$ to be the maximum of
+\[
+    \beta\sum_{p\in U} W_p-A_0 |U|\log(e C_0 b^3/|U|)
+\]
+over subsets of $\Xi_l$ wholly internal to $B_j$, including zero
+for the empty set. Choose $\eta A_0\ge K+3$, $\eta L_0\ge K'+3$
+and $D_0=6 M_s L_0$. For
+$F_{z,j}=\{\sum_l Y_{l,j}>L_0\beta b^3\}$,
+\begin{equation}\label{excep}
+    \PP(F_{z,j}\mid X_{B_j^c})\le e^{-\beta b^3}=:p_0 .
+\end{equation}
+Indeed, take a union over the maximizing subsets across the disjoint
+shells. By \eqref{chess}, the exponential Markov inequality and
+$\binom{a}{k}\le(ea/k)^k$, the sum over subset sizes costs at
+most $1+\sum_{k\ge1}e^{-2k}<2$ per shell, absorbed by the choice of
+$L_0$.
+
+Scan the patches from largest to smallest and use the first admissible
+exterior. Its indicator $e_l$ is measurable outside that patch. On
+failure $e_*$, distribute each violating subset over blocks containing
+its plaquettes. If the piece sizes are $k_j$ of sum $k$, then
+$\sum_j k_j\log(eC_0b^3/k_j)\le k\log(eS/k)$ by concavity.
+Since $m\ge b/6$, failure forces at least one $F_{z,j}$ among the
+$M_s$ potential shell blocks. Thus $e_*\le\sum_{j}\one_{F_{z,j}}$
+over those blocks. The choice of the factor six accounts for integer
+rounding of $b/4$.
+
+\subsection{Keeping the positive terms from distant updates}
+For $i-z\in\{1,\ldots,n-1\}^4$ put
+$w_{z,i}=\prod_k\sin(\pi(i_k-z_k)/n)$, otherwise zero.
+Then $\sum_z w_{z,i}=U_0$ and $\sum_z w_{z,i}^2=A$.
+The normalized overlap $K(x)=A^{-1}\sum_z w_{z,i}w_{z,i+x}$ has
+one-dimensional factors
+\[
+  R_t=\frac{(n-t)\cos(\pi t/n)+\cot(\pi/n)\sin(\pi t/n)}n
+       \quad(0\le t\le n)
+\]
+for absolute coordinate displacements, zero beyond. The formula
+follows by summing the product of sines. The factors are nonincreasing
+by decomposing the sine profile into nested interval indicators.
+Here $R_1=r_0$ and
+$R_2=1-2(1-1/n)(1-r_0^2)\le1-3(1-r_0)\le\rho$.
+
+Add the translation kernel
+\[
+ T(x)=d_0\one_{x=0}+\one_{\|x\|_\infty\le1}[\rho-K(x)] .
+\]
+Its Fourier symbol is
+$d_0+\rho\prod_i(1+2u_i)-\prod_i(1+2r_0u_i)$ with
+$u_i=\cos\theta_i$. It is affine separately in each $u_i$.
+At a vertex with $j$ negative signs, divide by $(1+2r_0)^3$ to get
+\[
+ 1-r_0+(-1)^j\{r_0 3^{1-j}-(1+2r_0)v^j\},\qquad
+ v=(2r_0-1)/(2r_0+1)\in[0,1/3].
+\]
+For $j=0,1$ this is zero. For even $j\ge2$ use
+$(1+2r_0)v\le r_0$. For $j=3$ multiply by $2(1-v)$ to get
+$8/9-28v/9+4v^3$, decreasing to zero. Hence $T$ is positive
+semidefinite.
+
+Set $H_z=\sum_i w_{z,i}Q_i$ and write
+\[
+ \mathcal C=A^{-1}\sum_z\norm{H_z f}_2^2,\qquad
+ \mathcal R=\sum_{\|i-j\|_\infty\ge2}(\rho-K(i-j))\norm{Q_jQ_i f}_2^2 .
+\]
+Pairs are ordered. Adding the quadratic form of $T$ on $(Q_i f)_i$
+equalizes all near off-diagonal coefficients at $\rho$ and sets the
+diagonal to $\rho+d_0$. For distant pairs the inner product is the
+squared norm of the product of commuting projections. Thus
+\begin{equation}\label{upper}
+       \mathcal C+\mathcal R\le \rho\norm{Lf}_2^2+d_0\cE(f).
+\end{equation}
+
+Let $c=U_0/M$. The positive-weight blocks lie inside $C_z$, so
+$Q_{C_z}H_z=H_z$. Expand
+$\norm{e_l(H_z f-\lambda c Q_{C_z}f)}_2^2\ge0$.
+The success flag commutes with the core and the positive-weight
+updates. Use \eqref{patchtest} conditioned on the exterior, and
+bound each trimmed cost by the full block cost with the flag.
+This is legitimate because the full block predictor is also
+measurable outside the smaller update, and the flag is known there.
+It follows that
+\[
+ \norm{e_lH_z f}_2^2\ge
+ \lambda\sum_{i\in J_z}(2c w_{z,i}-c^2)\norm{e_l Q_i f}_2^2 .
+\]
+Sum over the disjoint flags and $z$ to obtain
+\[
+ \mathcal C\ge\lambda(\kappa\cE(f)-\mathcal B),\qquad
+ \mathcal B=A^{-1}\sum_{z,i}(2c w_{z,i}-c^2)_+
+                   \norm{e_*Q_i f}_2^2 .
+\]
+Only $w_{z,i}>c/2$ occur. Since $c>0.15$ these indices lie at least
+$n/50$ inside all faces. For a shell index $j$ this gives
+$\rho-K(i-j)\ge\sigma=9\cdot10^{-4}$.
+Indeed $R_t\le R(t/n)$ with
+$R(u)=(1-u)\cos(\pi u)+\sin(\pi u)/\pi$ decreasing.
+Integrate $-R'(u)=\pi(1-u)\sin(\pi u)$ up to $1/50$ and use
+$1-\rho\le 3\pi^2/(2n^2)$.
+
+For $g=Q_i f$ split $g$ into its conditional mean outside $B_j$
+and $Q_jg$. By \eqref{excep},
+\[
+  \norm{\one_{F_{z,j}}g}_2^2\le 2p_0\norm{g}_2^2+2\norm{Q_jg}_2^2.
+\]
+This second term is essential for arbitrarily concentrated tests.
+Since $\sum_z(2cw_{z,i}-c^2)_+/A\le2\kappa$,
+\[
+    \mathcal B\le4\kappa M_s p_0\cE(f)+4\kappa\mathcal R/\sigma .
+\]
+Using $4\lambda\kappa\le\sigma$ in \eqref{upper} proves
+Theorem~\ref{lattice}. For example
+$0.413<\kappa\le (8/\pi^2)^4$ follows from
+$(1-x^2/2)/x\le\cot x\le1/x$ at $x=\pi/(2n)$.
+With $d_0\le 27\pi^2/(2n^2)$ these bounds give the claimed margin.
+
+\section{From patch updates to separated observables}\label{spectral}
+
+A gap for a sampler concerns artificial update time. To infer anything
+about physical time we use conditional independence in the time
+direction of the Wilson action. All statements up to the explicit
+limits below refer to the periodic measure.
+
+Let the mesh be $a$, the temporal period $P$ in physical units, and
+$ab=\ell>0$ fixed, where $b$ is the stride of Section~\ref{patch}.
+Take the same geometry in each direction. On the orthogonal complement
+of constants, $L^2\ge\gamma L$ gives $L\ge\gamma$ by spectral calculus.
+For a rate common to the regulators fix $\gamma=3\cdot10^{-5}$ from
+now on, or any common positive lower bound in place of this value.
+At most $D=3^4-1=80$ other block projections can fail to commute with
+a given projection. Put
+\[
+          u=\arsinh(\sqrt\gamma/D),\qquad \mu_0=u/\ell .
+\]
+Here $u$ is dimensionless and $\mu_0$ has units of inverse length.
+
+\begin{lem}[Alternating time planes]\label{alt}
+Let $F,G$ depend on links in disjoint parallel time bands, including
+both endpoints of each link. If their distance along either arc of
+the time circle is at least $d$ in physical units, then
+\begin{equation}\label{mix}
+   |\Cov(F,G)|\le 2e^{5u-\mu_0 d}\sqrt{\Var(F)\Var(G)} .
+\end{equation}
+There is no dependence on the number of spatial links or the
+probabilities of events determining the two functions.
+\end{lem}
+\begin{proof}
+Use $P_i=1-Q_i$ and apply all even-time $P_i$ first, then all odd-time
+ones, to form a sweep $K$. Let $f_k$ be the vector after $k$ updates
+and $d_k=f_{k-1}-f_k$. Orthogonality gives
+$\sum_k\norm{d_k}^2=\norm f^2-\norm{Kf}^2$. Immediately after its
+update $Q_i f_k=0$. A subsequent commuting update cannot increase
+this norm, and each noncommuting update increases it by at most
+$\norm{d_k}$. By Cauchy--Schwarz, charging each change at most $D$
+times,
+\[
+  \cE(Kf)\le D^2(\norm f^2-\norm{Kf}^2),\qquad
+  \norm K_{\rm cen}\le q=D/\sqrt{D^2+\gamma}.
+\]
+This is the projection argument behind the detectability lemma
+\cite{dl}. The subscript denotes restriction to mean-zero
+vectors. Let $P_E,P_O$ project onto all spatial links tangent to even
+and odd time planes of the stride grid, respectively. Each even
+update preserves the odd-plane variables and conversely, so
+$P_E P_O=P_E K P_O$. Therefore $S=P_E P_O P_E$ is a positive
+operator with centered spectrum in $[0,q^2]$.
+
+Subtract the means. For every $j$ with $(2j+2)\ell<d$,
+$\ip F{S^jG}=\ip F G$. Indeed conditioning on either collection
+of planes makes the intervening open slabs independent. The first
+projection can enlarge the support of $G$ by at most $2\ell$ in
+either direction, leaving it on the projected planes. Every further
+alternating projection enlarges it by at most $\ell$. Whenever
+the two functions share no open slab, inserting the projection
+on one side preserves their pairing. The reduced product for $S^j$
+has $2j+1$ projections for $j\ge1$. This proves the identity.
+Insert instead the polynomial
+$T_j(2S/q^2-1)/T_j(2/q^2-1)$, where $T_j$ denotes the Chebyshev
+polynomial. Its coefficients sum to one and its centered norm is at
+most $1/\cosh(2ju)$, since $2/q^2-1=\cosh(2u)$. Choose the largest
+allowed $j$, using Cauchy--Schwarz alone for small $d$.
+\end{proof}
+
+The same argument for individual link refreshes uses stride one and
+$D=18$, assigning time-directed links to either class. In this case a
+lower bound $\gamma\ge c a^2$ at small mesh is sufficient for a
+positive physical rate. It cannot be replaced by an arbitrary
+cutoff-dependent positive number.
+
+\section{Two time intervals measure a thermal variance}\label{edge}
+
+There is a difficulty with applying \eqref{mix} directly to renormalized
+fields. The ordinary lattice variance on the right can diverge even
+for a bounded separated reflection norm. We avoid the variance of
+a field at coincident arguments. Instead we use two observables of
+the unmarked transfer, one on each of two short intervals.
+Only their covariance must be small.
+
+\subsection{Transfer and a separate state-count condition}
+Let $R$ be the positive one-step transfer divided by its norm.
+For \eqref{law}, split the spatial action equally between the two
+ends of a step, integrate the time links and use product Haar on
+the spatial links. To check positivity in temporal gauge, identify
+unitaries with unit vectors by the normalized real Hilbert--Schmidt
+pairing. The kernel for one pair is
+$e^{-\beta}\exp(\beta\,x\cdot y)$, a positive kernel by its
+series of tensor powers. Products and equal end multipliers
+preserve positivity. Integrating the time links inserts the
+commuting gauge projection. In the full spatial coordinates the
+resulting kernel is continuous, symmetric and strictly positive.
+It is trace class, for instance by the same tensor expansion and
+its finite diagonal integral. Its powers give the ordinary periodic
+partition functions with a common step normalization.
+
+Let $E_i=-a^{-1}\log r_i$ for the positive eigenvalues $r_i$ of $R$,
+counting multiplicities. Zero eigenvalues are ignored in positive-time
+powers. Define
+\[
+    Z(t)=\Tr R^{t/a}=\sum_i e^{-tE_i},\quad
+    w_i=e^{-PE_i}/Z(P),\quad V_P=\Var_w(E).
+\]
+When $t$ varies the spatial regulator and the bare coupling stay
+fixed. Take $d_0'>0$ fixed with $d_0'/a$ integral, and assume
+\begin{equation}\label{heat}
+  \limsup_{a\to0}\log Z(2d_0')\le L(P),\qquad
+  L(P)\ge0,\qquad \log(1+L(P))=o(P).
+\end{equation}
+A bounded sequence of $d_0'$ converging to a positive length also
+works. This is an ultraviolet bound on the number of states.
+For instance $L(P)=C P^3$ suffices. It is consistent with a massless
+theory. The role of \eqref{heat} and its status for the specified
+trajectory are addressed below.
+
+\begin{thm}[Thermal variance from two pairs of walls]\label{scores}
+Assume \eqref{heat}. Fix a time length $t_0>d_0'$. Take
+$P>2(t_0+d_0')$ and suppose that,
+for two bands of length $t_0$ centered half a period apart,
+the maximal correlation in the mesh limit superior is at most
+$\delta(P)$. Lengths can be rounded to mesh times while keeping
+the centers opposite. Only functions of the two endpoint walls of
+each band need to be tested. Then
+\begin{equation}\label{thermal}
+ \limsup_{a\to0} V_P \le
+     \frac{C}{(t_0-d_0')^2}(1+L(P))^2\delta(P) .
+\end{equation}
+Here $C$ is numerical. In particular \eqref{mix} gives
+$\limsup_{a\to0} V_P\le \exp[-\mu_0P/2+o(P)]$ in a fixed
+energy unit.
+\end{thm}
+
+\subsection{A short proof of the heat estimate}
+We recall a slope bound for positive heat measurements
+\cite{heatnote}. Let $A$ be a bounded symmetric integral operator
+with nonnegative continuous kernel on a compact probability space and
+$A\le cI$. Write $L=A-cI$. For nonnegative $L^2$ unit vectors
+$v,w$ put $M(t)=\ip w{e^{tL}v}$. At $t>0$ with $M(t)>0$,
+\begin{equation}\label{slope}
+            |t M'(t)|\le-M(t)\log M(t).
+\end{equation}
+The same statement holds for $L$ acting on one variable of a
+product. It suffices to prove the result for bounded inputs bounded
+below by a positive number, by truncating and adding a constant,
+then normalizing and taking $L^2$ limits.
+
+Fix $t$ and for $0\le s\le t$ write $f=e^{sL}v$,
+$g=e^{(t-s)L}w$ and $\nu=fg/M(t)$. The integral of $\nu$ is
+one. Define $D(s)=\int\nu\log(f/g)$. Relative entropy of the two
+endpoint densities against $v^2$ and $w^2$ gives
+$D(0)\le-\log M$ and $D(t)\ge\log M$.
+Writing $a_{ij}=f_i g_j$, $b_{ij}=f_j g_i$, differentiation and
+symmetry give
+\[
+ D'(s)=2M'/M-\frac1{2M}\iint A_{ij}
+       (a_{ij}-b_{ij})\log(a_{ij}/b_{ij})\dd i\dd j .
+\]
+In the product case integrate also over the unchanged coordinate.
+The double integral is nonnegative. Furthermore
+\[
+ M'=\ip{\sqrt{fg}}{L\sqrt{fg}}
+      +\tfrac12\iint A_{ij}(\sqrt{a_{ij}}-\sqrt{b_{ij}})^2\dd i\dd j .
+\]
+The scalar bound $(a-b)\log(a/b)\ge4(\sqrt a-\sqrt b)^2$ follows
+by integrating $1/x$ and using Cauchy--Schwarz on $1/\sqrt x$.
+Thus $D'\le 2M'/M$ and $D'\le-2M'/M$. Integrating proves
+\eqref{slope}. Differentiation is legitimate because the
+exponential series preserves the lower bound up to $e^{-ct}$ and
+has a uniform upper bound for bounded inputs at this fixed regulator.
+
+\subsection{Proof of Theorem~\ref{scores}}
+Cut the circle into four intervals, of lengths $t_0,P/2-t_0,t_0,
+P/2-t_0$, all greater than $d_0'$ for large $P$. In this proof use
+the rounded lengths. For the moment replace each transfer power by
+the positive kernel
+\[
+ K_s=e^{s(R-I)/a}C_0,\qquad C_0=R^{d_0'/a},\qquad s=t-d_0' .
+\]
+The product around the four walls defines an auxiliary probability
+law after division by $Z'=\Tr C_0^4 e^{(P-4d_0')(R-I)/a}\ge1$.
+Positivity follows from the exponential series. For either short
+interval let $S_j=\partial_s\log K_s$ evaluated at its two endpoints.
+By differentiating the two different factors,
+\begin{equation}\label{scoresid}
+  \Cov(S_1,S_3)=\partial_{s_1}\partial_{s_3}\log Z'
+       =\Var_{w'}((1-r_i)/a),
+\end{equation}
+where
+\[
+ w'_i= r_i^{4d_0'/a}e^{-(P-4d_0')(1-r_i)/a}/Z'.
+\]
+The two lengths are varied independently for this identity.
+This is a variation of total time. Moving an endpoint with the
+total time fixed would give a different identity.
+
+For any event $A$ of probability $p>0$, integrate the other three
+edges with its indicator. The resulting nonnegative kernel $B$
+of the two endpoints is pointwise dominated by the product kernel
+of the other edges. Thus $\norm B_{\rm HS}\le\norm{C_0}_{\rm HS}$.
+Writing $Z'_A=Z'p$ at the evaluation point, we have
+$Z'_A=\ip B{e^{s(R-I)/a} C_0}_{\rm HS}$ with the exponential
+acting on the first kernel variable. By \eqref{slope},
+\[
+    |\E[\one_A S_j]|\le
+      \frac{p}{s}\log\frac{\norm B_{\rm HS}\norm{C_0}_{\rm HS}}{pZ'}
+       \le \frac p s\big(\log Z(2d_0')+\log(1/p)\big).
+\]
+Apply this separately to the upper and lower level sets of $S_j$.
+It gives $\PP\{s|S_j|>\log Z(2d_0')+v\}\le2e^{-v}$ for $v>0$.
+In particular the second and fourth moments are bounded uniformly
+as the mesh tends to zero at each fixed period.
+
+We must still justify using the real lattice correlation bound.
+For $E=-a^{-1}\log r$ and $E'=(1-e^{-aE})/a$, the estimates
+\[
+  \sup_{E\ge0}|(E')^j e^{-sE'}-E^j e^{-sE}|\le C_s a,\quad j=0,1,2,
+\]
+hold on compact positive $s$-intervals. For $aE\le1$ use
+$E'\ge E/2$, $0\le E-E'\le aE^2/2$ and the mean value theorem.
+For $aE>1$ both exponents give a bound exponentially small in
+$1/a$ up to a fixed polynomial. Multiplication by $C_0$ bounds
+the Hilbert--Schmidt errors by $C_s a\sqrt{Z(2d_0')}$.
+The absolute integral around a cycle of four kernels is at most
+the product of their Hilbert--Schmidt norms, by composition of
+absolute kernels and Cauchy--Schwarz. Telescoping therefore gives
+total variation error $o(1)$ for the two four-wall laws at fixed
+$P$, and error $o(1)$ between \eqref{scoresid} and $V_P$ by the
+same estimate with the indicated differentiated factors.
+
+Clip both scores at a fixed height $K$. They now satisfy the
+correlation bound in the original law, and their covariance and
+variances agree with those in the auxiliary law up to $o(1)$.
+First let $a\to0$, then $K\to\infty$ at fixed $P$. The uniform
+fourth moments bound all discarded terms by Cauchy--Schwarz.
+The second moment estimate gives \eqref{thermal}. This argument
+never requires pointwise positivity of a fractional transfer power,
+or convergence of a regulated score as a function of fields.
+
+\begin{cor}[A weaker observation requirement]\label{tvtest}
+If the total variation distance between the original joint law of the
+two pairs and the product of their marginal laws is at most $\alpha(P)$
+in the mesh limit superior, with $0\le\alpha(P)\le1$, then
+\eqref{thermal} holds with $\delta(P)$
+replaced by $C\alpha(P)(1+\log(1/\alpha(P)))^2$, interpreted as zero
+at zero.
+\end{cor}
+\begin{proof}
+Apply total variation to the clipped products at height
+$(1+L(P)+2\log(1/\alpha(P)))/(t_0-d_0')$, with an extra fixed factor
+to absorb rounding. The two discarded tails are bounded by integration
+of the exponential estimate and Cauchy--Schwarz. When $\alpha=0$ take
+arbitrary clipping heights and then increase them. This proves the
+claim.
+\end{proof}
+
+\section{A direct inequality for the raw matrix}\label{raw}
+
+\subsection{Separating thermal transitions from physical energy}
+
+Let $B$ denote a slab of physical width $w$ with one insertion
+consisting of a finite sum of products of fields. The slab includes
+positive empty buffers on both sides of the insertion. Use the
+same step normalization for marked and unmarked transfers. It is
+enough that each mark is bounded at each fixed regulator. There
+is no uniform bound on it in what follows. Write $K_t=R^{t/a}$,
+with unmarked positive lengths in lattice steps. In an eigenbasis on
+the nonzero transfer subspace let
+\begin{align*}
+ C_B(t)&=Z(P)^{-1}\Tr(B^*K_t B K_{P-2w-t})\\
+       &=Z(P)^{-1}\sum_{i,j}|B_{ji}|^2 e^{-(P-2w)E_i-t(E_j-E_i)},\\
+ M_B&=Z(P)^{-1}\Tr((B^*B)^2 K_{P-4w}).
+\end{align*}
+Time reversal of a slab with conjugation gives the adjoint. Hence
+$M_B$ is a return of four copies with disjoint insertion regions.
+The two positive buffers in $B$ suppress any zero eigenvalues.
+Take $P>4w$, $s>0$, $h>0$ and $s+2h<P-2w$.
+
+\begin{thm}[One-sided error for the three readings]\label{rawbound}
+For $m>0$ put $r=e^{-hm}$. At finite volume one has
+\begin{equation}\label{onesided}
+ rC_B(s)+C_B(s+2h)-(1+r)C_B(s+h)
+    \ \ge\ -h(1+e^{Pm/2})\sqrt{M_B V_P}.
+\end{equation}
+This holds for every linear combination of marks in a common slab.
+\end{thm}
+\begin{proof}
+Each transition of energy difference $x=E_j-E_i$ contributes with
+multiplier $(1-e^{-hx})(r-e^{-hx})$ at the first reading. This is
+nonnegative even for $x<0$. It vanishes at $0$ and $m$. Its negative
+part is at most $hx$ on $0<x<m$. Put
+$f_i=|E_i-\sum_k w_k E_k|$, so $x\le f_i+f_j$ there. As in the
+endpoint comparison of \cite{curvature}, set $A=B K_{(P-4w)/4}$.
+The unsigned weight, before division by $Z(P)$, has two expressions
+\[
+ |A_{ji}|^2 e^{-P E_i/2-sx}
+   = |A_{ji}|^2 e^{-P E_j/2+(P/2-s)x}.
+\]
+Use the first expression for $f_i$, the second for $f_j$. On the
+specified interval the remaining factors are bounded by one and
+$e^{Pm/2}$, respectively. Extend each resulting sum to all indices.
+By Cauchy--Schwarz, $\sum_i f_i^2e^{-PE_i}=Z(P)V_P$ pairs with
+the squared diagonal norm of $A^*A$ or $AA^*$. Both are bounded by
+\begin{align*}
+ \norm{A^*A}_{\rm HS}^2
+ &=\sum_{i,j}e^{-(P-4w)(E_i+E_j)/2}|(B^*B)_{ij}|^2\\
+ &\le\sum_{i,j}e^{-(P-4w)E_i}|(B^*B)_{ij}|^2
+   =Z(P)M_B ,
+\end{align*}
+by arithmetic--geometric mean and symmetry. The nonnegative sums
+justify the calculation also for countably many levels.
+\end{proof}
+
+The proof uses the sign of the three-time polynomial on both
+sides of $1$. Replacing the periodic state by the leading eigenvector
+would lose all transitions from excited levels. A bound on just the
+first excited eigenvalue of the transfer would leave those terms
+uncontrolled.
+
+\subsection{Statement in a reconstructed theory}
+
+We give the comparison with quantified hypotheses. The condition on
+the state count is unnecessary if the alternative bounded-probe
+approximation below is used instead. For each group use one
+construction, one choice of extraction, and its own physical units.
+Use the following data.
+
+\begin{enumerate}
+\item First remove the mesh at each fixed physical period. Then
+take the chosen sequence of periods to infinity. For a set of
+positive-time words, their finite combinations and each fixed
+positive time translation, suppose the three slab correlations
+have these ordered limits. The limits are the unselected averages
+of the raw correlations in a compact family of vacuum sectors
+with probability law $\pi$ of full support. Each single sector's
+values are continuous in its parameter. The vacuum sectors can
+also consist of a single specified phase, in which case use its
+own measurements.
+\item In a sector $\chi$ these correlations arise from word
+vectors in a Hilbert space with nonnegative self-adjoint generator
+$H_\chi$. Their span is dense in the physical space, or mapped
+onto it after completion by an isometry intertwining time. The
+same word translated by $kh/2$ gives the semigroup translate of
+its vector. The fourth returns $M_B$ for each fixed word and
+translate have $\limsup_{a\to0}M_B\le e^{o(P)}$. Bounded separated
+four-word limits suffice.
+\item Use \eqref{heat} and the local bound \eqref{patchtest} with the
+constants above along that construction. The block parameter $b$
+is chosen so that $\ell=ab$ is fixed. No test at a different bare
+coupling enters a given partition ratio.
+\end{enumerate}
+
+\begin{thm}[Conditional physical exclusion]\label{main}
+Under these three hypotheses, for every sector in the support and
+every finite family of physical vectors $f_i$, set
+$C_{ij}(t)=\ip{f_i}{e^{-t H_\chi} f_j}$ and
+$r=\exp(-h\mu_0/2)$. Then
+\[
+ r C(s)+ C(s+2h)-(1+r)C(s+h)\succeq 0 .
+\]
+The sign means that every complex quadratic form of the matrix is
+nonnegative. In particular
+$\spec H_\chi\cap(0,\mu_0/2)=\varnothing$. If the kernel is the
+vacuum line and there is a nonconstant heat orbit, the supremum
+of the possible positive spectral gaps is finite and at least
+$\mu_0/2$. There is no assumption of an isolated particle.
+\end{thm}
+
+\begin{proof}
+Take $m<\mu_0/2$ positive. By Theorems~\ref{lattice}, \ref{scores}
+and \ref{rawbound}, the negative error at each fixed reading tends
+to zero in the prescribed order. Rounding $h$ means using
+$r_a=e^{-h_a m}$ until the mesh limit. Thus the unselected scalar
+inequality holds, also for every fixed translate. The constants and
+the onset for $M_B$ may depend on that translate.
+
+Fix a word with vectors $v_\chi$. Set
+\[
+ d_\chi(k)=\ip{v_\chi}{e^{-(s+kh)H_\chi}(1-e^{-hH_\chi})v_\chi}.
+\]
+These are moments of a positive measure on $[0,1]$ at
+$x=e^{-hE}$, with weight $e^{-sE}(1-e^{-hE})$. They are
+nonnegative and log-convex. Write $d(k)=\int d_\chi(k)\dd\pi$.
+The inequality for the translated word gives
+$d(k+1)\le r d(k)$, where now $r=e^{-hm}$. Hence $d(k)\le r^k d(0)$.
+If at any $\chi,k$ a ratio exceeded $r$, then on an open neighborhood
+of positive probability one would have
+$d_\chi(k)\ge c>0$ and $d_\chi(k+1)\ge qd_\chi(k)$ with $q>r$.
+The zero-denominator case is impossible by the moment formula.
+Log-convexity propagates this lower bound, contradicting the upper
+bound on $d$. Thus no word at any supported phase has spectral mass
+in $(0,m)$, since any such mass would include a positive part where
+$x\ge q>r$. The spectral projection vanishes on a dense span, hence
+on the whole space. Increase $m$ to $\mu_0/2$. The spectral theorem
+now gives the claimed sign for all families and all positive $s,h$.
+A nonconstant orbit implies the positive spectral projection is
+nonzero. Some interval $[1/k,k]$ therefore has a nonzero projection,
+which gives a finite upper bound on the mass.
+\end{proof}
+
+\subsection{The reverse statement and a second path to the sign}
+For any nonnegative self-adjoint generator $H$, if the displayed
+matrix inequality holds for one fixed triple $(s,h,r)$ on every
+finite family in a dense span, the bounded self-adjoint operator
+\[
+ e^{-sH}(1-e^{-hH})(r-e^{-hH})
+\]
+is positive by continuity. Its spectral multiplier is strictly negative
+on $(0,-\log r/h)$. A nonzero projection onto any compact subinterval
+there would give a negative form. Exhaust the open interval by compact
+subintervals. This proves equivalence to the spectral exclusion.
+It also shows that the test is completely insensitive to the dimension
+of the zero space. The argument for Theorem~\ref{main} derived the sign
+from an update inequality, using the periodic trace. No eigenvalue
+bound on the physical generator was an input to that derivation.
+
+Alternatively, suppose each positive-time vector tested has, for each
+fixed $j$, a lattice approximant supported in a bounded time band.
+Require the ordinary $L^2$ norm to be at most $B_j$ through both
+limits and require the discrepancies at the three reflected readings
+to vanish as $j\to\infty$ after those limits. Include translations and
+reflections of the same approximant. In that case \eqref{mix} alone
+suffices and gives rate $\mu_0$.
+Indeed at fixed $j$ take a further sequence for the means and all
+integer-lag correlations, separately inside the two limits.
+Reflection positivity through the midpoint gives nonnegative centered
+moments $c_k$ and $c_{k+1}^2\le c_k c_{k+2}$. Use even mesh shifts
+to realize both midpoint parities. The bounds on $B_j$ and
+\eqref{mix} give $c_k\le C_j e^{-\mu_0kh}$. Thus
+$c_1\le r c_0$ for $r=e^{-\mu_0h}$, since a larger ratio propagates.
+For $c_0>0$ the raw combination, which cancels the mean term,
+is at least $(c_0-c_1)(r c_0-c_1)/c_0\ge0$. For $c_0=0$ one has
+$c_1=0$. Pass to the three prescribed limits and repeat the
+full-support argument. This route requires a genuine approximation
+result. A bounded reflection norm alone is insufficient.
+
+\section{Checks against the Wilson law and gapless models}\label{test}
+
+\subsection{One conclusion obtainable directly at fixed mesh}
+At $\beta>0$ one conditional link sees at most six plaquettes
+and 18 neighboring incidences. Without any cells, the mixed
+log-density difference is at most $4\beta$ per incidence. For two
+probabilities with log likelihood ratio of oscillation $b$, the
+variation distance is at most $\tanh(b/4)$. Indeed if the likelihood
+lies between $l$ and $u$ with mean one, its positive excess has
+mean at most $(1-l)(u-1)/(u-l)$ by the endpoint chord. At fixed
+$u/l$ the maximum occurs at $ul=1$. Consequently the row and column
+sums are at most $18\tanh\beta$, using subadditivity of $\tanh$ on
+the positive half-line.
+
+If $18\tanh\beta<1$ the individual-link generator has gap at
+least $\gamma=1-18\tanh\beta$. The proof of Lemma~\ref{micro}
+applies directly with each link a separate color and no final
+covering loss. By Lemma~\ref{alt} all separated local correlations
+on the torus obey \eqref{mix} with stride one. At fixed mesh and
+coupling pass to any local infinite-volume limit through the even
+tori. For bounded fixed-support functions the constants are finite,
+and the translated moment proof gives the raw matrix inequality
+for integer mesh lags, with physical rate
+\[
+         a^{-1}\arsinh(\sqrt{1-18\tanh\beta}/18).
+\]
+Here one may choose even integer shifts, sufficient for the stated
+spectral exclusion. The one-step transfer is positive, so spectral
+calculus gives the other integer shifts in the reflection space.
+The result uses the actual four-dimensional Wilson weight and all
+compact matrix groups. We do not claim an optimal strong-coupling
+interval. On the calibrated asymptotically free trajectory $\beta$
+grows and this bound ceases to apply.
+
+\subsection{Two adjoining plaquettes with continuous links}
+For an exact test of the finite expansion, use two adjoining
+$\mathrm{SU}(2)$ plaquettes with three parallel variable links
+$x,y,z$ and the transverse links fixed to the identity. Take free
+outer boundaries. Identify the fundamental unitary matrices with
+unit quaternions, with Haar law uniform on $S^3$. The density apart
+from normalization is
+\[
+                  \exp(\beta x\cdot y+\beta y\cdot z).
+\]
+This is a small open strip, not the full four-dimensional torus.
+Take the two updates $\{x,y\}$ and $\{y,z\}$. For any such chain
+the two complementary predictions are onto the two endpoints.
+On centered functions their sum has norm $1+\rho$, where $\rho$
+is the maximal correlation of the endpoints. In fact the Gram
+operator of the addition map from the two centered subspaces has
+identity diagonal blocks and cross projection of norm $\rho$.
+Testing nearly maximizing pairs gives equality. The gap of the
+update sum is therefore $1-\rho$.
+
+Replace each exponential by $1+\beta x\cdot y$, with the analogous
+second factor. At $\beta=1/32$ let each incidence label be one of
+the eight signed coordinate vectors $v$ in $\R^4$, with probability
+$(1+v\cdot x)/8$ conditional on its link before weighting.
+Use two separate incidence labels at $y$. A plaquette with labels
+$v,w$ contributes $1+16\beta v\cdot w$. Summing labels gives exactly
+the linear factors, since $\E[v\mid x]=x/4$ in the base emission.
+After integrating links, the four labels form a finite Markov chain
+with transition matrices
+\[
+ P_{16\beta},\ P_{1/4},\ P_{16\beta},\qquad
+ P_c(v,w)=(1+c\,v\cdot w)/8 .
+\]
+Each $P_c$ acts as $c/4$ on the four linear functions and as zero
+on the other centered directions. Thus the retained gap is
+$1-\beta^2$, and the true linearized gap is $1-\beta^2/16$.
+The ratio $(1+s)e^{-s}$ lies in $[1-\beta,1]$ for $|s|\le\beta$.
+The full-core implication \eqref{ZtoX} therefore certifies for the
+original strip a gap of at least
+\[
+       (1-\beta)^2(1-\beta^2)=983103/1048576 .
+\]
+Discarding one incidence would be significant. If the $y$ label
+toward $x$ is revealed, the conditional mean of $x$ is $\beta v$,
+whereas given $y$ alone it is $\beta y/4$. The additional squared
+prediction in that incidence is $15\beta^2/16$. The distinction
+between one-step enlarged and unenlarged predictors is measurable
+in this small model.
+
+An independent check uses the exact transfer. The normalized
+central kernel $e^{\beta x\cdot y}$ has eigenvalues
+$I_{j+1}(\beta)/I_1(\beta)$ for representation label $j=0,1,\ldots$,
+where
+\[
+ I_k(\beta)=\sum_{p\ge0}\frac{(\beta/2)^{2p+k}}{p!(p+k)!}.
+\]
+This follows by integrating $\sin((j+1)\theta)/\sin\theta$
+against the class measure $(2/\pi)\sin^2\theta\dd\theta$ and
+dividing by $j+1$. The ratio $I_{k+1}/I_k$ is the mean of $t$
+in the density proportional to $e^{\beta t}(1-t^2)^{k-1/2}$
+on $[-1,1]$, by the beta integral and differentiation. It lies
+strictly between zero and one. Thus the exact two-update gap is
+$1-(I_2/I_1)^2$. The accompanying rational-series enclosures give
+$0.9999389698$ at $1/32$ but only $0.0029268268$ at $1024$.
+The positivity at each coupling gives no uniform lower bound even
+in this fixed example.
+
+\subsection{An exact false positive with a simple vacuum}\label{false}
+Use $h=1$ in a fixed time unit. Let a gapped spectral vector have
+transfer probabilities $1/3$ at $1/8,1/4,3/8$. Replace those
+three probabilities respectively by
+\[
+       1/3-11/100,\qquad 1/3+25/100,\qquad 1/3-17/100
+\]
+and add mass $3/100$ uniform on $(0,1)$. On each $L^2$ space use
+multiplication by $-\log x$ as Hamiltonian and adjoin one independent
+vacuum line. The constant function in the spectral part is the
+trial vector. The second model has spectrum down to zero and no
+extra zero eigenvector. To implement strictly positive starting time
+$s=1/2$, use $x^{-1/4}$ in place of the constant, so the measure
+after the first heat weight is the one just specified. This vector
+is square integrable. Write $C(k)$ for the readings at $s+k$.
+The first three readings agree exactly. At $r=1/2$ the first
+raw combination is $19/96$ for both models. After shifting $s$
+by six time units the gapped answer is $739/8388608$ and the
+gapless answer is $-760499/8808038400$. The indicated models are
+spectral examples, not gauge theories. They explain why one
+scalar reading does not establish the all-vectors assertion.
+
+\subsection{A field-theory calibration of the scales}
+Consider the four-dimensional massive free scalar on a spatial torus
+of side $P$ at inverse temperature $P$, with mass $c/P$, $c>0$.
+Its oscillator energies are $\epsilon_k/P$ with
+$\epsilon_k=\sqrt{c^2+4\pi^2|k|^2}$, $k\in\mathbb Z^3$.
+The local correlation limit at fixed noncoincident points is massless.
+Indeed the nonzero images of the massive covariance have sum
+$O_c(P^{-2})$ by scaling and exponential decay in the image index.
+Its normalized heat trace has $\log Z(t)=O_{t,c}(P^3+\log P)$
+at fixed positive $t$, by summing the geometric series for each
+mode and comparing shells. Nevertheless
+\[
+ V_P=\frac1{P^2}\sum_{k\in\mathbb Z^3}
+       \frac{\epsilon_k^2 e^{-\epsilon_k}}{(1-e^{-\epsilon_k})^2} .
+\]
+The sum is finite and strictly positive. The exponential estimate
+in Theorem~\ref{scores} must fail. In particular an argument using
+only a polynomial bound on the log state count cannot work.
+
+For another calibration let a normalized transfer at inverse
+temperature $P$ have one eigenvalue $1$ and $4^P$ each of $1/4$
+and $3/16$, for positive integer $P$. Then
+$Z(P)=2+(3/4)^P$. The first excitation energy is $\log4$ in
+one-step units. Yet the probability of the middle energy tends to
+$1/2$ and $V_P\to(\log4)^2/4$. A positive-entry realization is
+$K=xI+(a-x)Q+(1-a)J$ with $a=1/4$, $x=3/16$, $Q$ averaging within
+$4^P$ pairs and one singleton, and $J$ averaging all coordinates.
+It is therefore essential to examine the periodic ensemble actually
+used in the limit.
+
+\section{Scope of the construction and open estimates}\label{scope}
+
+\subsection{What has to be attached}
+Jaffe and Witten \cite{jw} ask for one nontrivial theory on
+$\R^4$ for each compact simple gauge group. Positive energy, a
+Poincar\'e-invariant vacuum unique up to phase, local gauge-invariant
+fields, covariance and the full axiomatic strength of a Wightman or
+Osterwalder--Schrader theory are required. The fields must have the
+intended relation, allowing mixing by degree, to local curvature
+polynomials with covariant derivatives. The short-distance conditions
+include asymptotic freedom, perturbative renormalization, a stress
+tensor and an operator product expansion with the appropriate
+singularities. The mass, defined by the entire positive spectrum
+of the Hamiltonian, must be positive and finite. Its lower bound
+can depend on the group. The problem does not ask for a universal
+bound over all groups or for a lightest particle that is an
+eigenvector in infinite space.
+
+Footnote 2 on page 12 of \cite{jw} matters here. A compactness
+argument producing a subsequence still needs independent control of
+the limit. A proof of the axioms, physical identification and gap on
+one and the same subsequence would supply such control. Uniqueness
+of all possible infinite-volume limits is a different assertion
+from simplicity of the vacuum in a chosen phase.
+
+We distinguish three levels of evidence.
+
+\begin{enumerate}
+\item The Yang--Mills group's assessment of the October submission
+\cite{assessment} supports a four-dimensional Wilson scaling limit
+and Wightman reconstruction under the criterion it adopted. In the
+formal source, \sourcefile{Independent/ConstructionRun}{the choice
+of run} precedes \sourcefile{Nonperturbative/Continuum}{the requested
+extraction order}. The latter theorem returns the data together,
+including a hierarchy and its phase record. In
+\sourcefile{EveryPhase/Extension}{the component reconstruction},
+surjectivity, the zero-energy line, low-energy bounds and the heat
+estimate are separate entries. The bound for a fixed word on the
+energy window $(0,v]$ is of order $v^2$ with a word-dependent
+constant. The positive measure $E e^{-E}\dd E$ satisfies just such
+a bound and has no gap. The assessment explicitly leaves a mass
+gap and uniqueness across limits open.
+
+\item The November matching target has its own quantifiers \cite{november}. Given a matched run, \texttt{MatchedRun.realizes} supplies its existence statement. To use that implication for matching take the witness \texttt{WilsonProof.matchedRun} in the construction \cite{matched} together with its own refinement. In
+\texttt{MatchedRefinement}, the continuum limit, the short-distance
+measurements and the two expansions share a hierarchy. The
+\texttt{PhaseSource} entries include multilinearity and integrability
+as well as the continuation to the vacuum functional. The public
+\texttt{WilsonTrajectory} imposes logarithmic bare bands depending
+on the mesh denominator. The bare coupling may depend on the
+prescribed period too. The group review has a separate
+theorem \texttt{YMReview.November.combined\_acceptance} in
+\texttt{NovemberCombined.lean} for its independent checks.
+It expressly does not invoke the perturbative matching solution.
+We do not identify the witnesses of distinct existence theorems.
+
+The November comparison is to a particular graph prescription at
+each fixed order. The group's summary \cite{summary} leaves
+comparisons involving subtraction of overlapping divergences, finite
+terms, continuation of tensor indices, operator mixing and
+normalization of composite fields, the flow data and the reference
+operator products. The review index distinguishes the endorsed
+October assessment from later model-assisted reports with limited
+human review. Matching a supplied formal reference, interpreting it
+as the intended physical prescription and controlling long distances
+are three different steps.
+
+\item For the present argument the required measurement is a
+separated return, not a coincident moment. Use fixed lists of
+compact test functions inside the slab, with time-ordered disjoint
+supports and positive buffers. The stencils have vanishing physical
+width at a fixed label. Every term after expanding $M_B$ is then
+a fixed separated product, also at the joins. For a run with the
+specified translation and adjoint laws this gives the required
+bounded returns and the three pairings by the fixed-period limits
+and the subsequent common volume refinement. Using smeared
+positive-time words to test the full Hamiltonian requires the
+reflection completion to map onto the physical space. In the
+October formulation this is the attachment in the common
+reconstruction. The November route by continuation and density
+is spelled out for ordered point words in \cite{walls} and
+the accompanying bootstrap investigation, Section 7. One can
+use those words directly and approximate their locations by
+lattice sites, with translations and reflections from the same
+copies. With compact joint smearings one also needs passage of
+the separated readings through integration. In either route the zero-energy line and a
+nonconstant correlation of a centered trace in the selected phase
+supply the vacuum and finite-energy tests. Ohta \cite{ohta}
+explains why one must use the actual multilinear construction in
+this argument. A bare specification without the right zero-field
+and integrability properties can be too weak.
+\end{enumerate}
+
+\subsection{What remains to be proved}
+The local comparisons apply to any compact matrix Lie group.
+The intended connected compact simple groups include the distinct
+global forms, such as $\mathrm{SU}(2)$ and $\mathrm{SO}(3)$.
+Neither their orbit laws nor their spectra have been identified.
+The formal group predicate uses a closed unitary subgroup with a
+nonabelian simple real Lie algebra. Where an analytic argument needs
+connectedness it must retain this hypothesis. In particular a result
+proved only using the simply connected group is not automatically
+a result for each central quotient.
+
+Condition~\ref{open} can be tested in either finite representation.
+Theorem~\ref{lattice} gives a numerical sampler bound only where
+this condition holds. The obstruction in \cite{flux} precludes
+using it for every compact simple group. For groups outside
+that obstruction the required weak-coupling estimate is unresolved.
+Two alternative approaches retain global information. One allows
+several low transfer levels \cite{walls}. The other bounds only
+the positive part of a resampling spectrum \cite{sectors}.
+Both still require new dynamical estimates.
+
+The application also needs the weaker state-count input
+\eqref{heat}, or the bounded-field bridge above. The accompanying
+pressure investigation, Sections 1--9, gives a paper proof
+of \eqref{heat} conditional on specified represented histories.
+It locates the November matching instance via
+\texttt{E.receipts.way.paid}, with the native parameters
+copied to the public Wilson family. We have not formalized
+this analytic implication. The earlier
+short-period comparison \cite{pressure} gives a sufficient state
+count under explicit hypotheses on block choices, the represented
+densities, and the controls on atypical coarse fields. A fixed-volume
+limit for separated insertions alone does not imply these hypotheses.
+Similarly, \cite{shrinking} studies the alternative route by bounded
+local probes on the specified October history. Use of either route
+requires its own estimates on the very run used for reconstruction.
+Our proof of the two-interval implication is independent of their
+validity.
+
+Other recent results do not directly supply the needed patch input.
+In Shen's anisotropic model \cite{shen} two paired plaquette
+directions can be strongly ordered while the four remaining
+couplings must be small in that normalization. The calibrated
+isotropic trajectory does not obey this restriction. In
+\cite{spectral} a lower bound on the matching scale and estimates for
+the discarded spaces enter the conditional comparison. The tensor
+approach of \cite{trg} likewise distinguishes an exact representation
+from control of the long-distance spectrum. The group's index
+\cite{assessment} lists the Alp\"oge--Sussman assessment as work in
+progress in the revision inspected here.
+
+\subsection{Verification boundary}
+The accompanying Lean development treats the three-time criterion
+for a complex Hilbert space and a time semigroup, the corresponding
+generator specified by its graph, the variance comparison under
+projection hypotheses, and the propagation of ratios through
+positive averages. The tests include a gapless moment model.
+The coupling arguments for Wilson measures, analytic heat estimates,
+and the physical reconstruction are mathematical arguments or
+external inputs. The new Lean package does not establish the
+Yang--Mills mass gap. The pinned upstream manifests were checked
+locally. The external project build and Comparator evidence cited here
+is the group's record. Neither a file hash nor a formal proof of an
+abstract implication supplies a missing physical premise.
+
+\begin{thebibliography}{99}
+\bibitem{flux} \emph{A magnetic obstruction to local variance tests in Wilson theory}. Accompanying paper.
+\bibitem{sectors} \emph{Local resampling with translation-invariant components}. Accompanying paper.
+\bibitem{walls} \emph{Local couplings and a finite number of low transfer levels}. Accompanying paper.
+\bibitem{matched} \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/WilsonProof/Construction.lean}{Yang--Mills group, November matching construction}, revision \texttt{c1bb5a5}.
+
+\bibitem{jw} A.~Jaffe and E.~Witten.
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory}.
+Clay Mathematics Institute, pp.~5--7, 12.
+
+\bibitem{assessment} Yang--Mills group.
+\href{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/docs/assessment-1.pdf}{Validation of the OpenAI Yang--Mills construction},
+10 November 2026. See also the
+\href{https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6}{submission and verification index}
+at that revision.
+
+\bibitem{november} OpenAI.
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean}{Wilson Yang--Mills comparators},
+4 November 2026. See the
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/PerturbativeMatching.lean}{matching proposition}
+and
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/VacuumReconstruction.lean}{phase record}.
+
+\bibitem{summary} Yang--Mills group.
+\href{https://github.com/yang-mills-group/submissions/blob/923ac56b962c3981c9068f0b47ef47eb6ae3e9d7/docs/assessments/november-4-assessment.pdf}{Summary of the November matching assessment},
+25 November 2026, and
+\href{https://github.com/yang-mills-group/submissions/blob/923ac56b962c3981c9068f0b47ef47eb6ae3e9d7/reviews/openai-20261104/checks/NovemberCombined.lean}{review theorem}.
+
+\bibitem{ohta} S.~Ohta.
+\href{https://arxiv.org/abs/2612.40437}{Boundary-value clauses, integrability conventions, and the finite-mass condition in a formal statement of four-dimensional Yang--Mills theory}, 2026.
+
+\bibitem{shen} H.~Shen.
+\href{https://arxiv.org/abs/2611.39042}{Anisotropic lattice Yang--Mills. Mass gap at semi-strong couplings}, 2026.
+
+\bibitem{spectral} M.~Shabir, B.~E.~Gunara and M.~Faizal.
+\href{https://arxiv.org/abs/2612.30552}{Spectral convergence and continuum gap persistence in Yang--Mills theory}, 2026.
+
+\bibitem{trg} Y.~Meurice.
+\href{https://arxiv.org/abs/2612.06189}{Roadmap for proving the Yang--Mills gap with the tensor renormalization group}, 2026.
+
+\bibitem{rvh} P.~Rebeschini and R.~van Handel.
+\href{https://arxiv.org/abs/1308.4117}{Comparison theorems for Gibbs measures}, 2014.
+
+\bibitem{knabe} S.~Knabe.
+Energy gaps and elementary excitations for certain VBS-quantum antiferromagnets.
+\emph{J. Stat. Phys.} \textbf{52} (1988), 627--638.
+
+\bibitem{tl} H.~Tan, Q.~Zhang and Y.~Liao.
+\href{https://arxiv.org/abs/2612.35848}{Sharp high-dimensional threshold in the product-weighted Knabe spectral-gap criterion}, 2026.
+
+\bibitem{dl} A.~Anshu, I.~Arad and T.~Vidick.
+\href{https://arxiv.org/abs/1602.01210}{A simple proof of the detectability lemma and spectral gap amplification}, 2016.
+
+\bibitem{heatnote} N.~Abdul-Hadi.
+\prior{measured-heat}{A sharp differential inequality for measured heat},
+December 2026, research manuscript. The slope estimate used here
+is proved in Section~\ref{edge} above.
+
+\bibitem{curvature} N.~Abdul-Hadi.
+\prior{thermal-curvature}{A physical gap from finite-torus partition functions},
+December 2026, research manuscript.
+
+\bibitem{pressure} N.~Abdul-Hadi.
+\prior{periodic-pressure}{Shorter periods at fixed bare coupling for a Wilson trajectory},
+December 2026, research manuscript.
+
+\bibitem{shrinking} N.~Abdul-Hadi.
+\prior{shrinking-probes}{Shrinking bounded probes for calibrated Wilson correlations},
+December 2026, research manuscript.
+\end{thebibliography}
+\end{document}
