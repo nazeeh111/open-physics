@@ -34,6 +34,7 @@ RESERVED = remaining_rows.DONE | PARTNER | LOCAL | FIRST
 PROOF_NS = "CQC.Cover.Boxes.Recorded.Concrete"
 SIDES = ("Matrix", "Disk")
 REPORT = Lock()
+END = time.monotonic() + 305*60
 
 
 def archive(root):
@@ -158,8 +159,13 @@ def decision(i, t, side):
     label, r, back, front = t
     if side == "Matrix" and r["leaves"] > 1:
         return parts(i, t, side, 1)
-    if side == "Disk" and cells(back)+cells(front) > 55:
-        return parts(i, t, side, 46)
+    if side == "Disk":
+        degree = max(int(l.split(" ", 2)[1]) for l in (back+(front or "")).splitlines()
+                     if l.startswith("p "))
+        # Limit the number of leaf reductions sharing a kernel invocation.
+        limit = 26 if degree <= 18 else 16 if degree <= 42 else 8
+        if cells(back)+cells(front) > limit:
+            return parts(i, t, side, limit)
     return iv.decision(i, label, side)
 
 
@@ -226,6 +232,9 @@ def run_one(root, dest, i, entry, trace, timeout):
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(dest), str(root)]))
     ok = True
     for j, (n, body) in enumerate(modules(i, entry)):
+        if time.monotonic() > END:
+            print("DEFER", n, flush=True)
+            return False
         if j == 2 and not ok:
             break
         file = dest/"CQC"/(n+".lean")
