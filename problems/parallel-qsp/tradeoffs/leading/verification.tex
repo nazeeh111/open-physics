@@ -1,0 +1,164 @@
+\section{Finite examples and verification}\label{sec:verification}
+
+The comparisons here use the continuous norms at rational inputs.
+They illustrate the effects of the counting choices. The asymptotic
+limits are proved separately.
+
+\subsection{Three families of small support}
+
+Table~\ref{tab:sample} uses the construction in
+Section~\ref{sec:coefficient}, with the lists
+\[
+   (\{\omega\},\varnothing),\qquad
+   (\{\omega\},\{2\omega,2\omega\}),\qquad
+   (\{a_-,a_+\},\{1/5\}).
+\]
+For these finite inputs use the decimal values
+$0.278464542761074$, $0.147283932748766$, $1.472770771447129$
+for $\omega,a_-,a_+$ respectively. In the central equation use
+$2n/\omega$, $2\omega/n$ and
+$2n(0.301194211912202)/(0.216915471256167)$ on the right
+and round $c_n$ down to the mesh $2^{-48}$.
+All decimals in the input description represent exact rationals.
+
+\begin{table}[htbp]
+\centering
+\caption{Certified costs divided by $\sqrt n$ for the three rounded
+families. Entries are truncated to five decimal places.}
+\label{tab:sample}
+\begin{tabular}{rrrr}
+\toprule
+Degree & Two sites & Three sites & Four sites\\
+\midrule
+32   & 2.58086 & 2.20809 & 2.88155\\
+128  & 2.64895 & 2.52737 & 3.48668\\
+512  & 2.67097 & 2.63325 & 3.65118\\
+2048 & 2.67744 & 2.66618 & 3.67391\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a product with real roots $z_i$ of positive counts $u_i$ the log derivative
+$\sum_i u_i/(x-z_i)$ is strictly decreasing on each intervening
+interval. Test the endpoints of $[-1,1]$ and bisect the gaps
+by exact derivative signs. On a final bracket, evaluation gives
+a lower bound and replacing each distance by its larger endpoint
+value gives an upper bound. With the common denominator suppressed
+per root these are integer products. The program enumerates all
+32 allocations up to exchange across the twelve inputs.
+
+\subsection{Tuning the cubic}
+
+Use the branch in \eqref{system} with right endpoint
+$d=r/(1-1/(5n))$, and return to $[-1,1]$ by the increasing
+affine map. The program \texttt{contacts.py} uses decimal Newton
+iteration to propose the four roots and rounds each to the mesh
+$2^{-88}$. It then treats the resulting input as exact. The
+comparison uses all four allocations up to exchange with the
+integer logarithm bounds described below.
+
+\begin{table}[htbp]
+\centering
+\caption{Normalized minima at rounded contact inputs, truncated
+to seven decimal places. The last column records whether keeping
+one factor entirely at the central site is optimal on this input.}
+\label{tab:tuned}
+\begin{tabular}{rrc}
+\toprule
+Degree & Cost divided by $\sqrt n$ & Central power optimal\\
+\midrule
+32        & 3.6015116 & No\\
+128       & 3.7276276 & No\\
+512       & 3.7296403 & Yes\\
+1024      & 3.7082828 & Yes\\
+2048      & 3.6967568 & Yes\\
+1,048,576 & 3.6834729 & Yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:tuned} shows why a specific split needs checking at
+finite degrees. Even when its four contacts are almost equal, a
+different allocation may cost less. An additional dyadic input in
+the same file, with degree 106 and counts $1,1,1,103$, gives
+\[
+              3.8727015\le\K(P)/\sqrt{106}<3.8727016 .
+\]
+These are certified minima for the supplied polynomials.
+No finite threshold for Theorem~\ref{finite} is inferred.
+
+\subsection{A simultaneous transfer at degree 1,048,576}
+
+An example with five sites illustrates why Section~\ref{sec:population}
+changes both active totals. Put $n=2^{20}$, $m=2^{14}$.
+Table~\ref{tab:sites} specifies the roots in units of $1/n$.
+The two outer roots lie just outside $[-1,1]$.
+
+\begin{table}[tbp]
+\centering
+\caption{The unique optimal counts up to exchange. The first column
+is $n$ times the actual root.}
+\label{tab:sites}
+\begin{tabular}{rrrr}
+\toprule
+Scaled site & Total & $F$ & $G$\\
+\midrule
+$-n-1$                     & 1 & 0 & 1\\
+$-n+4626.8845690500$       & 16,384 & 8196 & 8188\\
+$-2.5981280393$            & 1,015,805 & 507,896 & 507,909\\
+$n-4627.1889908315$        & 16,385 & 8196 & 8189\\
+$n+1$                      & 1 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $d,b$ be the differences of the $F,G$ counts for the two
+left and two right sites respectively. Figure~\ref{fig:transfer}
+varies $d$ with $b=d-1$. At $d=1$ the best of the four choices
+of outer roots gives normalized cost in $[0.2129474,0.2129475)$.
+At $d=7$ it falls to $[0.0207719,0.0207720)$.
+
+\input{transfer-plot}
+
+Here is a global check. Fix the left outer sign $s=1$ by exchange
+and let $t=\pm1$ be the right outer sign. In the site order of
+Table~\ref{tab:sites} the imbalances are
+\[
+                       (s,d-s,-d-b,b-t,t).
+\]
+There are $2(m+1)(m+2)=536{,}969{,}220$ allocations up to exchange
+since the center can absorb every such choice of the four other
+counts. Use four probes, the interval endpoints and one point near
+each of the two interior maxima between the three middle sites
+of the full polynomial. For each ordered pair $x,y$ of probes,
+$2\log|F(x)G(y)|$ is affine in $d,b$ at fixed signs.
+Replace individual logs of distances by lower bounds before
+collecting the coefficients. Nonnegative counts make this a lower
+bound at every feasible allocation. An upper bound on
+$2\log(\norm F\norm G)$ for the candidate in the table gives
+a necessary linear inequality for every optimum.
+For each $d,t$ the program intersects the resulting bounds on $b$,
+then imposes its parity. Only the allocation in the table survives,
+with the two columns exchanged to give $s=1$.
+This use of fixed probes is related to \cite[Sections 9--11]{packets}.
+Here all ordered pairs of the four probes are available.
+
+For this larger degree the program encloses logs in units of
+$2^{-72}$. It splits off the power of two and floors each of
+the first 25 terms of the log series in Section~\ref{sec:cover}.
+The omitted tail costs less than one unit per series. A comparison
+with integer log bounds on the stated decimal endpoints certifies
+each normalized cost.
+
+\subsection{Reproduction}
+
+The source archive includes five verification programs and a plot
+check under \texttt{anc/software}. They use Python 3.12 and its
+standard library. Run each file with \texttt{python3 -BSO}.
+The files \texttt{arithmetic.py} and \texttt{cover.py} check the
+finite inequalities, the algebra of the second-order term and the
+position cover. The files \texttt{examples.py}, \texttt{contacts.py}
+and \texttt{transfer.py} check the three numerical studies. The file \texttt{plots.py} regenerates the curves and bars in
+memory and compares them with the supplied paths. The decimal curves
+in Figure~\ref{fig:profiles} illustrate the exact formulas.
+The proofs of the reduction and the limiting statements are analytic.

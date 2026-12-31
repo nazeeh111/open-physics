@@ -1,0 +1,214 @@
+\section{Three locations at one endpoint}\label{sec:cover}
+
+It remains to handle an odd list on a single side with three
+distinct values. Set $K=27/4$ and $c=1/K$. The inequality below
+has a finite integer verification. We give the reduction and all
+bounds used by \texttt{anc/software/cover.py}.
+
+\begin{lemma}\label{one-sided}
+For every list $A$ with three distinct complex entries of positive
+multiplicities and odd length $T\ge5$, one has $R_1(A)\le K$.
+\end{lemma}
+
+\begin{proof}
+Write $a_i$ for the three values and $m_i$ for their counts,
+$1\le i\le3$. Let $X_i(t)=|t-a_i|$ and $V=V(A)$.
+An integer vector $e$ is used if the numbers $m_i+e_i$ are even,
+in $[0,2m_i]$, and sum to $T-1$. It selects $(m_i+e_i)/2$
+occurrences at each site. Put
+\[
+   U_e=\max_{t\ge0}\e^{-t}\prod_i X_i(t)^{m_i+e_i}.
+\]
+Suppose that $V<cU_e$ for every selection.
+A maximizer $t_e$ lies in $[0,2(T-1)]$ by the disk calculation
+of Section~\ref{sec:three}. Comparison with the full polynomial
+at the same point gives
+\begin{equation}\label{necessary}
+     \prod_{e_i<0}X_i(t_e)^{-e_i}
+                   < c\prod_{e_i>0}X_i(t_e)^{e_i}.
+\end{equation}
+This also holds when an omitted site has zero distance, since all
+positive-exponent factors in the numerator are nonzero there.
+
+\paragraph{\emph{Bounding all three complex coordinates.}}
+
+Take $z_i=a_i/T$ and reflect individual sites into the closed upper
+half-plane. We show that, for any lower bound $T_0\ge5$ on $T$,
+all three $z_i$ lie within a common explicit distance $h$ of $[0,2]$.
+Write $\delta=c/T_0$. There are two possibilities for the parities.
+
+\paragraph{\emph{One odd count.}}
+Let $m_i$ be odd. Use the vector that decreases it by one and leaves
+the other counts unchanged. By \eqref{necessary} its maximizing point
+has $X_i<c$. For each $j\ne i$ use $e_i=1,e_j=-2$ and zero elsewhere.
+Then $X_j^2<cX_i$ at that maximizing point. The two points are at
+distance at most $2T$ from each other. Thus any $h$ satisfying
+$h^2\ge\delta(2+\delta)$ suffices in the scaled variable.
+
+\paragraph{\emph{Three odd counts.}}
+For $m_i\ge3$ take $e_i=-3$ and both other entries $+1$.
+With $j,k$ the other indices this gives $X_i^3<cX_jX_k$.
+For $m_i=1$ remove that occurrence, leaving a list $B$ with two
+odd counts. Lemma~\ref{even} gives a selection with numerator at
+most $K V(B)$ and with the required size for $R_1(A)$.
+It follows that $V(A)<V(B)$, so $X_i<1$ at any maximum for $V(B)$.
+In each case we have chosen a point $t_i\in[0,2(T-1)]$.
+Write $b=\max_i X_i(t_i)/T$. Either $b\le1/T$ or
+$b^3<\delta(2+b)^2$, by comparing any two such points.
+Thus any $h\ge1/T_0$ with $h^3\ge\delta(2+h)^2$ suffices,
+since $b^3/(2+b)^2$ increases for $b>0$.
+
+In each case the program takes the first multiple of $1/64$
+in $(0,1]$ satisfying these conditions. It uses the rectangle
+$[-h,2+h]\times[0,h]$ for each scaled site and orders the sites
+by real part. We use the one pattern with three odd counts and
+the three possible positions of the single odd count.
+
+\paragraph{\emph{The unbounded count range.}}
+
+Let $w_i=m_i/T$, $s=1/T$. In units of $T$ the full log norm is
+\[
+ H=\frac1T\log\frac{V}{T^T}
+   =\max_{x\ge0}\left(-x+\sum_i w_i\log|x-z_i|\right).
+\]
+The monic bound gives $H\ge-1-\log 2$.
+Test each odd $5\le T<25$ with its integer triples of counts,
+using the single point $w$ and $T_0=T$.
+For all $T\ge25$ at once, put $T_0=25$ and cover the simplex
+$w_i\ge0,\ \sum w_i=1$ by closed triangles of mesh $1/24$.
+For $D=24$ their ordered triples of vertices have the form
+\[
+        \left(\frac{b+\epsilon\mathbf e_i}{D}\right)_{i=1}^3,
+       \qquad \epsilon\in\{1,-1\},\quad \sum_i b_i=D-\epsilon ,
+\]
+where $\mathbf e_i$ is a coordinate unit vector. The integers
+$b_i$ are nonnegative for the plus sign and positive for the minus
+sign. Indeed the grid lines $Dw_i\in\mathbb Z$ divide the simplex
+in this way. In an open cell the sum of the three fractional parts
+is one or two, so the triple of floors or ceilings supplies $b$.
+The closed cells also cover the grid lines.
+
+Test all the selections of the one-odd case. In the three-odd case
+use $e_i=1$ and both others $-1$ for each $i$. Also use $e_i=-3$
+and both others $+1$ whenever $T_0\min w_i>1$ on the cell, since
+the corresponding odd count is then at least three. In particular,
+only assignments feasible everywhere for the actual counts are
+used. In what follows a cell can also be a single point.
+
+\paragraph{\emph{Lower bound.}}
+For a box of the three complex positions let $H_-$ be the larger
+of $-1-\log 2$ and the bounds obtained at $x=j/8$, $0\le j\le16$.
+For each test take lower log distances to the three rectangles
+and minimize their weighted sum minus $x$ over the vertices of the
+weight cell. Skip a test if a lower distance is zero. Every resulting
+bound holds simultaneously for all positions and weights in the cell.
+
+\paragraph{\emph{Excluding a maximizing point.}}
+Consider a candidate selection $e$ on a closed interval
+$[a,b]\subseteq[0,2]$ for the scaled maximizing point $x=t_e/T$.
+Take upper and lower log distances $u_i,l_i$ from the interval to
+the rectangles. It suffices to have either
+\begin{equation}\label{exclude}
+     \log\delta+\sum_{e_i>0}e_i u_i+\sum_{e_i<0}e_i l_i\le0 ,
+\end{equation}
+or the second test below. The first excludes \eqref{necessary}
+by $c/T\le\delta$ and $\sum e_i=-1$. Skip this test when a
+negative component sees a zero lower distance.
+
+For the second test put
+\[
+ g=\log\delta+\sum_i e_i u_i,\qquad
+ \beta(w)=\min_{e_i<0}\frac{w_i}{-e_i}.
+\]
+The assumption $V<cU_e$ at the maximizing point would imply
+\begin{equation}\label{second}
+ H<-a+\sum_i w_i u_i+
+            \begin{cases}
+              g/T_0 & g\ge0,\\
+              \beta(w)g & g<0 .
+            \end{cases}
+\end{equation}
+Indeed, in the scaled log comparison the extra term before
+taking upper bounds is
+\[
+              s\left(\log(c/T)+\sum_i e_i\log|x-z_i|\right).
+\]
+It has positive bracket by \eqref{necessary} when all distances
+are positive. For $g\ge0$ just take upper log distances with the
+nonnegative coefficients $w_i+s e_i$, then use $s\le1/T_0$.
+For $g<0$ first replace $s$ by $\beta(w)\ge s$ in that extra
+term. This increases the bound while preserving nonnegativity of
+every resulting coefficient $w_i+\beta(w)e_i$.
+If an omitted distance is zero, then $\beta(w)=s$ and the zero
+exponent can be dropped in the original expression.
+This proves \eqref{second} in all cases.
+
+For $g<0$, $\beta(w)g$ is the maximum of three or fewer linear
+functions. Thus the right side of \eqref{second} is convex in
+$w$ for either sign of $g$. If its value at every vertex is at most
+$H_-$, the interval is excluded. This is how the finite computation
+handles the whole range $T\ge25$.
+
+\paragraph{\emph{Finite cover and arithmetic.}}
+
+Start with the three rectangles above and impose their order of real
+parts by tightening the bounds. For each selection subdivide $[0,2]$
+by bisection to depth at most ten, stopping an interval as soon as
+one test excludes it. If one selection excludes the whole interval,
+discard the box. Otherwise bisect one of its six coordinates and
+check both closed child boxes. A depth limit or a failure to bisect
+would leave a box unresolved and stop the program.
+
+All position and test coordinates are integers in units of $2^{-17}$.
+The program bounds log distances using half the log of a squared
+distance. To enclose a logarithm, extract the power of two and
+bound the remaining mantissa in $[1,2]$ by neighboring multiples of
+$2^{-11}$. At a table entry $y$, set $v=(y-1)/(y+1)$ and use
+\[
+ 0\le\log y-2\sum_{j=0}^9\frac{v^{2j+1}}{2j+1}
+     \le\frac{2v^{21}}{21(1-v^2)}<2^{-20}.
+\]
+After flooring the partial sum in units of $2^{-20}$, adding two
+units gives an upper bound. Use the same table for $\log2$.
+Round down for lower distances and up for upper distances and
+$\log\delta$. The test \eqref{second} uses these rounded inputs
+throughout. Even if rounding changes the sign of $g$, its proof
+applies to the chosen upper bounds. After scaling by the weight
+denominator the comparisons use only integers.
+
+\begin{table}[tbp]
+\centering
+\caption{Complete one-end check. Position boxes include internal nodes
+of the bisection. Depth refers to the largest number of successive
+position splits for a weight triangle in the last range.}
+\label{tab:cover}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{$5\le T<25$} &
+    \multicolumn{2}{c}{$T\ge25$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Odd counts & Triples & Boxes & Boxes & Depth\\
+\midrule
+All three & 285 & 14,637 & 34,508 & 45\\
+First only & 220 & 1,522 & 2,424 & 7\\
+Second only & 220 & 1,952 & 3,514 & 10\\
+Third only & 220 & 2,550 & 4,696 & 13\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The check in Table~\ref{tab:cover} leaves no unresolved box.
+Each row at $T\ge25$ covers $24^2$ weight triangles.
+The assumed strict inequalities are therefore impossible, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{explicit} for four locations]
+By Theorem~\ref{main}, two nonempty endpoint lists are covered
+by Theorem~\ref{both}. A single list has at most three distinct
+sites. If there are only one or two use Lemma~\ref{weighted}.
+For three distinct sites use \cite[Theorem 6.2]{endpoints}
+at total length three and Lemma~\ref{one-sided} at larger lengths.
+The comparison $27/2<8/(\e J)$ is strict.
+Equality for the leading constant comes from the three-entry
+pair of lists in \cite[Theorem 6.2]{endpoints}.
+\end{proof}

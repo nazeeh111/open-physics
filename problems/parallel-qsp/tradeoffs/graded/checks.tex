@@ -1,0 +1,113 @@
+\section{Finite checks and limits}\label{sec:checks}
+
+\subsection{An exact test on the whole plane}
+Let $x_j=2^{-j}$, $0\le j\le m$, with circles of radii
+$r_j=x_j/2048$. Give the two extreme positions target
+loads $1,-1$ and the other positions zero, with every
+requested parity even. In decreasing spatial order the
+interior cumulative errors can all be chosen to be one.
+This gives absolute log error $m\log2$ at zero.
+Alternatively put $E_j=(-1)^j$ for $0\le j<m$ and zero
+after the final point. The successive differences give
+the individual errors $e_i$.
+
+For the latter choice the error potential is bounded
+independently of $m$. Partial summation pairs $E_j$ with
+$f_j-f_{j+1}$. At $x_j\ge4|z|$ each difference equals
+$\log2+O(|z|/x_j)$, and the alternating sum of the constants
+is bounded. At $x_j\le|z|/2$ the differences cost
+$O(x_j/|z|)$. There are boundedly many intermediate
+scales, covered by the circle clips. At zero use just
+the first formula.
+
+\begin{table}[ht]
+\centering
+\caption{Binary logarithms of bounds on the exponential of
+the absolute error. The first column of errors uses a single
+test. The second covers the whole complex plane and was
+rounded up by exact comparisons with integer powers of two.}
+\label{tab:plane}
+\begin{tabular}{@{}rcc@{}}
+\toprule
+ & Constant prefix & Alternating prefix\\
+ $m$ & Lower bound & Upper bound\\
+\midrule
+4 &4&21\\
+8 &8&21\\
+16&16&21\\
+32&32&21\\
+64&64&21\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the finite certificate in Table~\ref{tab:plane},
+on circle $j$ the own factor of the exponential of the
+signed error is $r_j^{e_j}$. For each other factor raise
+both $|x_i-x_j|-r_j$ and $|x_i-x_j|+r_j$ to power $e_i$
+and take the larger or smaller for the corresponding bound.
+Use also the reciprocal. All products are rational.
+The maximum principle applies both inside the circles
+and outside them, where the log sum tends to zero at
+infinity. The bounds are intentionally conservative on
+the shorter lists.
+
+\subsection{An insertion can change the measured response}
+The ancillary program \texttt{mesh.py} constructs a rational
+version of Section~\ref{sec:insert}. For rational projection
+$u$ it rounds $\sqrt{1-u^2}$ up to the next multiple of
+$1/(4N_0)$, using an integer square root. This increases
+the local width by at most $h/(4N_0)$, a factor at most
+$5/4$ in the stopping function. All count and coverage
+estimates remain valid. The verifier checks the exact
+stopping and parent comparisons on a proposed partition,
+its dyadic alignment and grading, and the local distance
+bound at every supplied projection.
+
+\input{case-figure}
+Consider the exact input
+\[
+              P_0(x)=\big((x-1/3)^2(x+3/5)\big)^{20000}.
+\]
+The inner cubic has modulus $32/45$ at both ends.
+Its critical points are $1/3$ and $-13/45$, with smaller
+modulus there. Thus the normalized squared response equals
+one at both ends. At $h=1/16$ the rational construction
+gives 54 locations. Insert eight copies at each, writing
+$\mathcal L$ for the distinct inserted roots.
+Both polynomials have cost exactly one by taking equal
+factors, since all multiplicities are even.
+But the new squared-modulus ratio satisfies
+\[
+      2^{390}<
+        \frac{|P(1)|^2}{|P(-1)|^2}
+        =\prod_{z\in\mathcal L}
+            \left(\frac{|1-z|^2}{|1+z|^2}\right)^8
+                    <2^{391}.
+\]
+The two strict inequalities are rational comparisons.
+The degree changes from 60000 to 60432. The new normalized
+squared response at $-1$ is below $2^{-390}$, so its
+uniform difference from the original exceeds $1-2^{-390}$.
+A bound on additional degree alone cannot control this error.
+
+\subsection{Scope}
+The ancillary files also check the tile counts for four
+middle-third constructions, six other angular refinements,
+the interval energy identities on 3000 lists, and 2000
+two-sided curvature examples with nonreal supports.
+The software provides a mesh constructor and verifies
+individual steps of the proofs. The asymptotic bounds
+do not specify small constants for the transfers and
+do not give a numerical certificate for the optimal
+split of an arbitrary input.
+
+The remaining issue for the unrestricted sharp power is
+to obtain enough accessible length for every index or to
+control the unserved scales by a different mechanism.
+In particular a gap on which there is neither an integral
+prefix available nor a suitable source is still charged
+in Theorem~\ref{thm:local}. The pressure estimate can
+detect a favorable input without first finding a graded
+mesh. It can also be inconclusive when the pressure grows
+substantially.

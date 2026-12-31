@@ -14,6 +14,16 @@ The elementary lower bound already has the correct exponent on several restricte
 
 A different restriction allows any number of distant locations. For two slots and amplitude degree $n=2q$, suppose only $n^{o(1)}$ root occurrences are within distance $n^{-o(1)}$ of the interval. Then the worst power is [exactly $1/2$](duality/duality.pdf). Keeping every root at least $n^{-o(1)}$ away from both endpoints reduces it to $1/4$. These powers concern $K$, before squaring to form a multiplier.
 
+### Why real roots admit a sharper answer
+
+For $P=AB$ with real roots, a sign on each occurrence records which side takes it. Where both factors are nonzero the signed log distance sum is $S=\log|A|-\log|B|$. One can bound the two maxima at separate points by raising each point vertically until $|P|$ reaches $e\|P\|$ or the height reaches one. This raises every distance to a real root. Adding the two resulting log estimates gives
+
+$$
+ \log\frac{\|A\|\|B\|}{\|P\|}\le 1+\tfrac12(\max S-\min S)
+$$
+
+on these raised tests. The difficult step is to choose balanced signs so the range of $S$ is at most $(1+o(1))\log\deg P$. The [real-root proof](realroots/realroots.pdf) orients successive pairs, moves even signed counts across gaps and keeps a separate ordering at the two ends. This argument establishes the sharp exponent and gives no numerical threshold for the small exponent error.
+
 ## Turn the problem into a choice of partners
 
 Global nonnegativity forces real roots to have even multiplicity. Take one copy for each two. From each pair of nonreal conjugate roots take the one in the upper half-plane, again counting multiplicity. Call the resulting list of $D$ roots the objects and let $P$ be the monic polynomial with these roots. Then $R=|P|^2/\|P\|^2$ on the real line.

@@ -16,7 +16,9 @@ $$
  (2q)^{h_k}\ \le\ W(k,q)\ \le\ (Cq^{1-a})^{k-1}.
 $$
 
-The [lower example](PROOF.md) uses just two root locations. The [upper bound](saving/saving.pdf) works for every complex root list and saves a fixed power of $q$ in each of the $k-1$ splitting steps. The proof gives no useful numerical value for $a$. Even at $k=2$ the lower power $1/2$ and the upper power $1-a$ leave a gap.
+The [lower example](PROOF.md) uses just two root locations. The [upper bound](saving/saving.pdf) works for every complex root list and saves a fixed power of $q$ in each of the $k-1$ splitting steps. The proof gives no useful numerical value for $a$. At $k=2$ the gap between the powers $1/2$ and $1-a$ remains for arbitrary complex roots.
+
+**For real roots the two-factor exponent is sharp.** With amplitude degree $n=2q$, the worst minimum is $n^{1/2+o(1)}$. The [proof](realroots/realroots.pdf) allows arbitrary positions and multiplicities. The error in the exponent tends to zero and could still conceal a growing factor. The [leading constant](leading/leading.pdf) is known with two, three or four distinct root locations. With [nearby roots in exterior sectors](exterior/exterior.pdf), the power $h_k$ is sharp at every width. See [how to check these conditions](START.md#when-is-the-power-sharp).
 
 [![Two allocations of the same twelve roots. At degree three the multiplier is 73.72. At degree five it falls to 4.19.](allocation.svg)](START.md#a-calculation-you-can-check-by-hand)
 
@@ -33,6 +35,12 @@ Start with the [seven-page illustrated guide](guide/guide.pdf). It follows the s
 
 | Question | Result | Check it |
 | --- | --- | --- |
+| How hard are real roots? | [Real zeros](realroots/realroots.pdf) give sharp power $1/2$ for a balanced split into two. One split works on many compact sets at once. | [Proof guide](realroots/README.md) · [Source](realroots/arxiv/realroots.tar.gz) |
+| Can we determine the leading constant? | [Four moving locations](leading/leading.pdf) increase the limiting coefficient from $2.67997$ to $3.68343$. | [Tables and exact checks](leading/README.md) · [Source](leading/arxiv/leading.tar.gz) |
+| What if the roots are above the interval? | [Separated centers](cones/cones.pdf) allow arbitrary populations and multiple heights in a cluster. The two-factor power is $1/2$. | [Cluster checks](cones/README.md) · [Source](cones/arxiv/cones.tar.gz) |
+| Is the lower exponent sharp at all widths? | [Exterior sectors](exterior/exterior.pdf) give the exact degree power when every root close to the interval is in one of the two sectors. | [All residues](exterior/README.md) · [Source](exterior/arxiv/exterior.tar.gz) |
+| Can two ends compete? | [A joint endpoint bound](paired/paired.pdf) reduces the upper coefficient to $1/3$ per factor under a sparse occurrence condition. | [Finite examples](paired/README.md) · [Source](paired/arxiv/paired.tar.gz) |
+| Where can we move root counts? | [Graded meshes](graded/graded.pdf) give a local criterion. Adding roots can change the target sharply. | [Mesh checker](graded/README.md) · [Source](graded/arxiv/graded.tar.gz) |
 | Which multiplicities are hardest with two root locations? | [The worst two-site split](twosites/twosites.pdf) can be certified with at most four scalar brackets. Ten slots of degree four give a 4 to 36 split. | [Search and Lean proofs](twosites/README.md) · [Source](twosites/arxiv/twosites.tar.gz) |
 | What if most roots stay away from the interval? | [Sparse nearby roots](duality/duality.pdf) give sharp powers $1/2$ or $1/4$ for two factors, depending on endpoint clearance. | [Examples and verifier](duality/README.md) · [Source](duality/arxiv/duality.tar.gz) |
 | How many prescribed roots must move? | [A family of examples](moves/moves.pdf) with $M$ nearby pairs requires order $M$ moves to recover cost one. | [Move calculator](moves/README.md) · [Source](moves/arxiv/moves.tar.gz) |

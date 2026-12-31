@@ -1,0 +1,181 @@
+\section{Rounding with prescribed parities}\label{sec:rounding}
+
+We first solve a problem about potentials. Throughout
+Sections~\ref{sec:rounding}--\ref{sec:choice}, $n$ is a scale
+parameter and $T=\log n$. No polynomial is needed.
+Take a list of real centers $-4\le x_1<\cdots<x_N\le4$
+with $n^{-A}\le r_i\le1$, $A\ge1$ fixed, satisfying
+\begin{equation}\label{eq:sep}
+              x_{i+1}-x_i\ge10^3\max(r_i,r_{i+1}).
+\end{equation}
+At each center use a probability $\mu_i$ supported in the
+closed complex disk of radius $r_i$ about $x_i$, with
+horizontal centroid $\Re\int w\,\dd\mu_i(w)=x_i$. Write
+\begin{equation}\label{eq:f}
+   f_i(z)=L\mu_i(z)=\int\log|z-w|\,\dd\mu_i(w),\qquad
+             f_i(z)\ge\log r_i-A\log T\quad(z\in\C).
+\end{equation}
+An example is a circle centered at $x_i$ with radius
+between $r_iT^{-A}$ and $r_i$. The circle potential is
+the log distance to its center clipped below at the log radius.
+
+Let $m_i$ be real numbers. A requested parity $\rho_i\in\{0,1\}$
+means the output $w_i$ must be in $2\mathbb Z+\rho_i$.
+We require $\sum_i(\rho_i-m_i)\in2\mathbb Z$.
+
+\begin{theorem}[Graded rounding]\label{thm:round}
+If the list is graded, there is a rounding with the
+prescribed parities, $\sum_i w_i=\sum_i m_i$ and
+\begin{equation}\label{eq:round}
+       \max_i|w_i-m_i|=o(T),\qquad
+       \sup_{z\in\C}\left|\sum_i(w_i-m_i)f_i(z)\right|=o(T).
+\end{equation}
+For a fixed target error $\epsilon T$ in the second estimate
+the individual changes are bounded by a constant independent
+of $n$.
+\end{theorem}
+
+Even two isolated disks show the need for a hypothesis.
+Use circles of radius $1/n$ at 0 and 1, target values
+$1,-1$ and even parities. The errors are $a,-a$ for
+an odd integer $a$. Evaluation at zero gives error
+$-a\log n$, and at one gives $a\log n$.
+Section~\ref{sec:checks} gives an example where allowing
+changes at intermediate locations removes this obstruction.
+These examples concern the rounding problem.
+
+\subsection{Only certain gaps matter}
+Call the gap $[x_j,x_{j+1}]$ \emph{active} if
+$\sum_{i\le j}(\rho_i-m_i)\notin2\mathbb Z$.
+Define
+\[
+             d_*(z)=\min_i(|z-x_i|+r_i).
+\]
+Fix $0<\epsilon<1/10$, $0<a<\epsilon$ and $C_0\ge8$.
+A \emph{source} at dyadic size $R$ is an index with
+$aR\le r_i\le C_0R$. It is nearby at $x$ if
+$|x_i-x|\le C_0R$. For real $x$ let $B(x)$ be the
+number of dyadic sizes $d_*(x)\le R\le16$ such that
+\begin{enumerate}
+\item an active gap of length at least $\epsilon R$ meets
+$R\le|t-x|\le2R$, and
+\item there is no nearby source at that size.
+\end{enumerate}
+The source can be on either side of the test.
+
+\begin{theorem}[Local criterion]\label{thm:local}
+Under \eqref{eq:sep}--\eqref{eq:f} there is a rounding
+of the required total and parities, with bounded individual
+changes, satisfying for $|z|\le10$, $x=\Re z$,
+\begin{equation}\label{eq:local}
+ \left|\sum_i(w_i-m_i)f_i(z)\right|
+         \le C B(x)+O_A(\epsilon T)+\Os(1+\log T).
+\end{equation}
+Here $C$ is absolute and a star allows dependence on the
+fixed parameters. In particular \eqref{eq:round} holds
+if for each small $\epsilon$ one can fix $a,C_0$ so that
+$\sup_x B(x)=o(T)$.
+\end{theorem}
+
+Indeed the error potential is harmonic outside $|z|\le10$
+and tends to zero at infinity. Apply the maximum principle
+and let $\epsilon$ decrease sufficiently slowly.
+For a graded list take $a<\epsilon/L$. A gap in the first
+condition has an endpoint within $3R$ of $x$, since some
+center lies within $R$. That endpoint has radius at least
+$\epsilon R/L$ by grading and at most $R$ by separation
+from the nearby center, or by its own role as that center.
+This proves Theorem~\ref{thm:round} from Theorem~\ref{thm:local}.
+
+In particular, consider any number of consecutive graded
+lists, with a common grading bound inside the lists and
+\eqref{eq:sep} throughout. If the total and parity constraints
+are consistent on each list, the gaps between lists are
+inactive. The final rounding need preserve only the total
+on the whole family. We use precisely this freedom in
+Section~\ref{sec:access}.
+
+\subsection{Initial rounding and the vertical estimate}
+Here is the strategy for Theorem~\ref{thm:local}.
+The error between two heights is a sum over sizes.
+At a given size a large active gap can contribute a constant.
+At a nearby source we can move even integers so as to
+reduce the error. We will choose the direction using the
+error already accumulated at larger sizes. A separate
+estimate will show that a test can be missed by the move
+on only a small fraction of the sizes.
+
+Start with the cumulative procedure of \cite[Section~3]{EN}.
+It gives provisional errors $e_i$, $|e_i|\le4$, with prefix
+sums $E_j$ of modulus at most two. Both boundary sums are
+zero. Each interior $E_j$ can be chosen independently in its
+residue modulo two. Take zero at the inactive gaps.
+On gaps of length in $[l,2l)$ with $l$ dyadic, choose the
+weak sign of $E_j$ opposing the running sum of $E_j$ times
+gap length in this range. Thus the step function equal to
+$E_j$ on the corresponding gaps, zero elsewhere, has a
+primitive of oscillation $O(l)$.
+
+Write $S(z)=\sum_i e_i f_i(z)$. For dyadic $s<t\le16$ and
+$d_*(z)\le s$, $x=\Re z$, let $N(x;s,t)$ count sizes
+$R\in[s,t)$ with a nearby source. Then
+\begin{equation}\label{eq:initial}
+ \begin{split}
+ |S(x+\ii s)-S(x+\ii t)|
+     &\le C_3 N(x;s,t)+ C B(x)\\
+     &\quad+O_A(\epsilon T)+\Os(1+\log T).
+ \end{split}
+\end{equation}
+Only sizes of $B(x)$ in the same range are needed.
+Here $C_3$ is an absolute constant that will set the
+required decrease per size.
+
+First replace the measures by real atoms. Partial summation
+integrates the prefix step against the kernel
+\[
+       \frac{q-x}{(q-x)^2+s^2}-\frac{q-x}{(q-x)^2+t^2}.
+\]
+Its absolute integral off the region $s\le|q-x|\le t$
+is bounded. On the ring at $R$ the supremum and total
+variation are $O(1/R)$. If all active gaps meeting
+this ring have length at most $\epsilon R$, integrate by
+parts once more, summing the primitive bounds over the
+dyadic lengths at most $\epsilon R$. The cost is
+$O(\epsilon)$. Otherwise the cost is $O(1)$ by direct
+integration and is counted in \eqref{eq:initial}.
+
+For a measure viewed at height $v\ge s$ the replacement
+error outside distance $10r_i$ is
+\begin{equation}\label{eq:taylor}
+       O\left(\frac{r_i^2+v r_i}{(x-x_i)^2+v^2}\right)
+\end{equation}
+by the centroid condition. The terms involving $vr_i$
+sum to $O(1)$ by disjointness. At most one disk is
+exceptional. Its cost is $O_A(1+\log T)$ by \eqref{eq:f}
+and the nearby center of radius at most $s$.
+For horizontal distances beyond $2t$ use the gradient
+error $O(r_i/|x-x_i|^2)$ times $t$, summable by
+disjointness. Within $2s$ the ordinary terms in
+\eqref{eq:taylor} have bounded total. In intermediate
+rings the squared-radius terms cost $O(1)$ per ring,
+or $O(a)$ if there is no nearby source. Indeed the radii
+there sum to $O(R)$ and are at most $R$ by separation
+from the center within $s$. This proves \eqref{eq:initial}.
+
+We record three comparisons. The initial value at height
+16 is bounded on bounded projections. At a common height $R$
+and horizontal distance $O_*(R)$, two values differ by
+$\Os(1+\log T)$ if a center of radius $O_*(R)$ lies within
+$O_*(R)$ of each projection. Use the prefix bound for
+the atoms and \eqref{eq:taylor} nearby, and the gradient
+bound farther away. Finally one may change a height
+$s\asymp_*d_*(z)$, $s\ge d_*(z)$, to the test $z$ for cost
+$\Os(1+\log T)$. In the inner region use the real-atom
+logs clipped at $d_*(z)$. Their difference from the logs
+at height $s$ has bounded variation. At most one center
+is within $d_*(z)/2$ of $z$, since it would have radius at
+least $d_*(z)/2$. There use \eqref{eq:f}. On the remaining
+inner region use \eqref{eq:taylor} or a bounded number of
+direct comparisons. In these arguments a ring of distances
+comparable with $s$ may be charged directly. The estimates
+allow either sign of the imaginary part of $z$.

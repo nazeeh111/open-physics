@@ -112,6 +112,16 @@ For all six studies the archive contents were compared against the source files.
 
 The six source archives matched the distributed sources and rebuilt the same PDFs with the same TeX installation. All 106 pages were visually inspected and the archived programs were replayed. These are internal checks. Neither the numerical examples nor the proofs about representation weights establish a general quantum sample lower bound.
 
+### Sharp powers on restricted inputs
+
+- [Real roots](realroots/README.md) uses the full signed comparison in Theorem 2.1. Review included the change from alternating signs to oriented pairs, transfers across gaps, endpoints, multiplicities, odd degree and fixed chord margins. The polynomial examples use floating-point diagnostics. The integer tests check individual inequalities. The proof of the uniform exponent is analytic.
+- [Leading constants](leading/README.md) requires a finite computation for the four-site upper bound. Two implementations verified the exclusion over 945 finite count triples and 2,304 triangles including parity. Independent checks covered the weighted interpolation, the cubic with equal maxima, the second-order expansion, and the allocation at degree 1,048,576. The sample at degree 106 is a lower witness. The large-degree theorem has no specified starting degree.
+- [Joint endpoints](paired/README.md) and [exterior sectors](exterior/README.md) use different assumptions on nearby roots. Checks covered the joint distribution, the changes at degrees 27 and 772 in the finite law example, the all-width reduction and the construction for all degree residues. The earlier two-factor proof in the [sparse study](duality/README.md) is an input.
+- [Nonreal clusters](cones/README.md) uses the reflected average of two log moduli in its complex continuation. Review found an error in an earlier one-sided version. The corrected proof, its moving parameters and the finite examples were rechecked. The result permits arbitrary cluster populations under the separation hypotheses.
+- [Graded meshes](graded/README.md) checks 54 inserted locations and an exact endpoint ratio in a degree-60,000 example. The uniform change in normalized squared response exceeds $1-2^{-390}$ even though the original and modified inputs both split at cost one. The geometric certificate does not establish small approximation error.
+
+For all six manuscripts the archives matched the public members, reproduced their PDFs on clean builds and passed the extracted examples. The 134 pages received visual inspection. These checks and the proof reviews are internal. They provide no external peer-review or full formalization claim.
+
 ## Formal proofs
 
 The [local library](lean/README.md) and the [bridge to the pinned direct study](bridge/README.md) specify the precise propositions. The proof of the real supremum uses bounded products evaluated at independent choices of arguments. A real polynomial of exact degree $2kq$ must be nonnegative on the entire line, bounded above by one on the closed interval and attain one. The object decomposition follows from the fundamental theorem of algebra in the imported development.

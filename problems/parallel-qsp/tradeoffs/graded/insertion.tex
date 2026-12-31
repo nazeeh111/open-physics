@@ -1,0 +1,131 @@
+\section{How many locations suffice?}\label{sec:insert}
+
+Before proving Theorem~\ref{thm:main}, we give a consequence
+where the required mesh is explicit. The operation here
+multiplies the input by another polynomial. It generally
+changes the normalized response, even if the degree increase
+is small. No approximation error is asserted.
+
+Let $P_0$ have degree $N_0$. For each root $b$ put
+$u_b=\max(-1,\min(1,\Re b))$ and
+$\theta_b=\arccos u_b$. For $1/N_0\le h=o(1)$ write $M$
+for the least number of intervals of length $h$ covering
+these angles. Use
+\[
+       J=M\left(1+\lp\frac1{Mh}\right)+1+\log(N_0h).
+\]
+The angles use the projections onto the interval. The
+imaginary parts of the roots are unrestricted.
+
+\begin{theorem}[Inserting roots]\label{thm:insert}
+There is a list of $O(J)$ locations depending only on the
+projections, $N_0$ and $h$. At each insert $2m$ copies,
+where $m\to\infty$ and $mJ\le N_0^{1+o(1)}$.
+The resulting polynomial $P$ satisfies
+\[
+                         K_2(P)\le N_0 h\,N_0^{o(1)} .
+\]
+In particular at $h=1/N_0$, if $M=o(N_0)$, one can
+insert $o(N_0)$ roots and obtain subpower cost.
+\end{theorem}
+
+\begin{proof}
+Define the positive $1$-Lipschitz function
+\[
+ w(x)=\min\left(1,\min_b\left\{
+       h\sqrt{1-u_b^2}+h/N_0+|x-u_b|\right\}\right).
+\]
+Bisect $I$ dyadically. Stop a cell of length $s$ and
+midpoint $c$ when $4s\le w(c)$. On each final cell
+\begin{equation}\label{eq:stop}
+                        3s\le w(x)\le10s .
+\end{equation}
+Use the stopping rule and failure at its parent.
+Thus $s\ge h/(10N_0)$, adjacent lengths have bounded
+ratio, and $s\le1/4$. Use center $c$, radius $r=s/5000$
+and root $c+\ii r/10$. These disks form a graded mesh
+of span at least one. Each inserted root has clearance
+at least $r/10$.
+
+At a given length $s$ the number of cells is
+\begin{equation}\label{eq:cellcount}
+                   O(\min(1/s,M,1+s/h^2)).
+\end{equation}
+The first bound is disjointness. For $s<1/10$ each midpoint
+is within $10s$ of some $u_b$ with $h\sin\theta_b\le10s$.
+In each covering angle interval the projections satisfying
+this last condition have real span $O(s)$, by the mean
+value theorem for cosine. If the covering interval crosses
+$\pi/2$, the candidate sines are bounded below by a positive
+constant, which gives the same conclusion. Thus $O(M)$
+cells suffice at this length. For $s<h$, every such cell
+is within $O(s+(s/h)^2)$ of an endpoint since
+$1-|u_b|\le\sin^2\theta_b$. This proves the last bound
+by division by $s$. For $s\ge h$ use the first bound instead.
+The few largest sizes are harmless.
+
+Sum the first two bounds of \eqref{eq:cellcount} over
+$s\ge h$, and the last two for $h^2\le s<h$.
+Each sum is $O(M(1+\lp(1/(Mh))))$ by splitting at the
+crossing of the two estimates. The remaining scales
+contribute $O(1+\log(N_0h))$. The new degree $n$ is
+therefore $N_0^{1+o(1)}$.
+For an original root set $t=\Re b$. By \eqref{eq:stop},
+\[
+              g(t)\lesssim |t-u_b|+h\sqrt{1-u_b^2}+h/N_0 .
+\]
+Apply \eqref{eq:bern} with the new degree. For the new roots
+$g(t)/d(b)\le10$ directly. Theorem~\ref{thm:main} now gives
+the result. When $h=1/N_0$ and $M=o(N_0)$, we have
+$J=o(N_0)$ because $v\log(1/v)\to0$ at zero. Take
+$m=\lceil\sqrt{N_0/J}\rceil$.
+\end{proof}
+
+For full angular occupancy the count is $O(h^{-1}+1+\log(N_0h))$.
+The earlier angular mesh theorem \cite[Theorem~1.1]{Mesh}
+already permits a global augmentation. For instance a
+uniform mesh of $O(h^{-1})$ real roots gives cost
+$O(N_0h\log^C(10N_0h))$ when $N_0 h\ge1$.
+Here the interest is in reducing the number of locations
+when only part of the interval needs them.
+
+\input{mesh-figure}
+\subsection{An example on the middle-third set}
+Consider a construction to depth $m$ on $[-1/2,1/2]$.
+It leaves $2^m$ closed intervals of length $h=3^{-m}$.
+One can build a mesh for these intervals directly.
+Keep each as one cell. In a removed gap of length $3^q h$
+use a single cell for $q=0$. For $q\ge1$ use a central
+third and tile each outer third, proceeding inward from
+the outside, with lengths
+\[
+            h,\quad 2h,\quad 2\cdot3h,\quad\ldots,\quad
+                                      2\cdot 3^{q-2}h .
+\]
+For $q=1$ only the first length occurs. Adjacent lengths
+differ by a factor at most three. The total cell count is
+\[
+             2^m+\sum_{q=0}^{m-1}(2q+1)2^{m-q-1}\le4\cdot2^m .
+\]
+Use the same centers, radii and inserted roots as in
+Theorem~\ref{thm:insert}. If all original projections are in
+the remaining intervals, then $g(\Re b)\le h$ there, and
+$d(b)\gtrsim 1/n$ by \eqref{eq:bern}. For $0\le H<1$ and
+$m=\lceil(1-H)\log_3 N_0\rceil$, inserting
+$2\lceil\log\log N_0\rceil$ copies per location gives
+\[
+ \deg P-N_0=O(N_0^{(1-H)\log_3 2}\log\log N_0),\qquad
+ K_2(P)\le N_0^{H+o(1)} .
+\]
+These conclusions also apply to a polynomial that already
+contains the indicated supplies.
+
+The earlier gap statistic in \cite[Section~3]{EN} can grow
+linearly in $m$ on these meshes. Near the left endpoint,
+at each generation there is a removed interval within
+a fixed multiple of its own length. Its central third
+contains a segment free of centers of comparable length.
+Consequently the sum of relative gap sizes over dyadic
+radii, at geometric test height $O(h)$ there, is $\gtrsim m$.
+This is an observation about the mesh statistic. The particular
+polynomial need not give such a low probe at that endpoint.

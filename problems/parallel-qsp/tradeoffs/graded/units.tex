@@ -1,0 +1,185 @@
+\section{Making one unit from smaller disks}\label{sec:units}
+
+The operation will subtract units at a source and add them
+at receivers. A single very small receiving disk can give too
+large a log change at a close test. Instead we use a signed
+combination with total one spread over a small interval.
+Different operations may reuse an index a bounded number
+of times. We give the selection details.
+
+\subsection{Requests and their overlap}
+Use dyadic sizes $n^{-A-1}\le R\le16$, with a bounded number
+of requests per source per size. Every source index occurs on
+$\Os(1)$ sizes. For any real interval of length $O_*(q)$ the
+sources centered there, of sizes $R\le q$, satisfy
+\begin{equation}\label{eq:length}
+                             \sum R=\Os(q)
+\end{equation}
+by \eqref{eq:sep}. At each size there are $O_a(1)$ sources
+in length $R$.
+
+A request $b$ of size $R=R_b$ asks for a unit in a patch
+$[v_b-\delta R,v_b+\delta R]$, within $O_*(R)$ of the source.
+Here $\delta>0$ is small. Its candidates are indices with
+centers in the patch and radii at most $\delta R$. Suppose
+\begin{equation}\label{eq:mass}
+                     \sum_{\rm candidates}r_i\ge\beta R
+\end{equation}
+for a fixed $\beta>0$. We seek
+$P_b=\sum_{i\in J_b}p_i f_i$ with $p_i=\pm1$,
+$\sum_{i\in J_b}p_i=1$. Put
+\[
+ d_b(z)=\min_{i\in J_b}(|z-x_i|+r_i),\qquad
+ \mathcal E_b(z)=\{\exists i\in J_b:\ |z-x_i|\le2r_i\}.
+\]
+
+\begin{lemma}\label{lem:unit}
+For arbitrarily small fixed $\eta>0$ one can arrange
+\begin{equation}\label{eq:unit}
+ \begin{split}
+ |P_b(z)-\log\max(l_b,|z-u_b|)|
+ &\le C_\eta+\eta\lp\frac{R_b}{d_b(z)}\\
+ &\quad+\Os(\log T)\one_{\mathcal E_b(z)}
+ \end{split}
+\end{equation}
+for a point $u_b$ of the patch and $l_b\asymp_*\delta R_b$.
+Each index is used $\Os(1)$ times. By choosing $\eta$ small
+we can ensure simultaneously for all $z$ that
+\begin{equation}\label{eq:overlap}
+ \sum_b\eta\lp\frac{R_b}{d_b(z)}\le\epsilon T,\qquad
+              \sum_b\one_{\mathcal E_b(z)}=\Os(1).
+\end{equation}
+The first tolerance can absorb fixed multipliers chosen
+in advance. Replacing the signed measure by an atom at $v_b$
+against a differentiable function $f$ costs at most
+\begin{equation}\label{eq:gradient}
+                 4\delta R_b\sup|\nabla f|
+\end{equation}
+on the disk of radius $3\delta R_b$ there.
+For a multiple-index construction the cost relative to $u_b$
+is at most $C_\eta l_b\sup|\nabla f|$, with $l_b/(\delta R_b)$
+as small as desired after $C_\eta$ is fixed. Otherwise we may
+use a single candidate with $l_b=r_i$, $u_b=x_i$.
+\end{lemma}
+
+\begin{proof}
+For each candidate in a patch count all requests of sizes
+$w\le R$ whose sources are within $C_*w$ of that candidate
+and for which the candidate radius is at most $2w$. Take
+$C_*$ larger than the fixed range from source to patch by ten.
+Include repeated requests. For one such request the total of
+the candidate radii counted is $O_*(w)$ by separation.
+All relevant sources are within $O_*(R)$ of the patch.
+Thus \eqref{eq:length} bounds the sum of incident counts
+weighted by candidate radius by $O_*(R)$. Discard candidates
+with more than $K$ incidents. For $K$ large enough the
+remaining radii still sum to at least $\beta R/2$.
+This cap precedes the choices of $\eta$ and any further
+subdivision.
+
+For any common radius in intervals $[d_b(z),R_b]$,
+take a largest request among them and an index realizing
+its minimum distance. Every other request is incident at
+this index by the triangle inequality. Hence the intervals
+have overlap at most $K+1$ and lie in $[n^{-A},16]$.
+This proves the first part of \eqref{eq:overlap} for small
+enough $\eta$. Each selected index has bounded multiplicity
+by taking its largest use. At most one center is within four
+of its radii of $z$, which proves the second part even with
+four replacing two.
+
+Divide the patch into $D_0$ equal parts of length
+$l=2\delta R/D_0$. If a retained member has radius at least
+$l$, use it alone. Then \eqref{eq:unit} and \eqref{eq:gradient}
+follow by direct comparison and \eqref{eq:f}. Otherwise one part
+has retained radii summing to at least $\beta l/(4\delta)$.
+Take its midpoint for $u_b$ and set $l_b=l$. We show the
+bounds with constants independent of $D_0$.
+
+\subsection*{The selection tree}
+Rescale this part to $[0,1]$. We use the separated-point
+lemma of \cite[Section~2]{EP}. For at least $\alpha M$ points
+of $[0,1]$ separated by $1/M$, $M\ge2$, there are labels
+in $\{-1,0,1\}$ summing to one with prefix counts $O_\alpha(1)$.
+Their signed sum of logs of distances to any complex $z$,
+clipped below at $\log(1/M)$, equals
+$\log\max(1,|z|)+O_\alpha(1)$. We recall the tree step
+of \cite[Sections~2 and 14]{EP} with the changes for our disks.
+
+In a $B$-ary subdivision, for each candidate choose the cell
+containing its center of length $w\in[r_i,Br_i)$ in rescaled
+units. Make shared-boundary choices consistently.
+Keep the maximal such cells, one representative of the assigned
+scale in each. They are disjoint up to boundaries, and their
+lengths sum to a positive constant or more, independently
+of $D_0,B$. Indeed in a maximal cell all assigned centers
+have radius at most its length. The sum of those radii is at
+most three times the length by disjointness. The maximal cells
+will be terminals.
+
+Choose a small $\gamma>0$, a large integer $m\ge20$, then a
+large multiple $B$ of $m$. There is a subtree reaching terminals
+in which at every internal node at least $q=\lceil\gamma B\rceil$
+children are available, or a single child is taken at the
+expense of a skip. Every prefix of $k$ steps uses at most
+$C_B+3\gamma k$ skips. To verify this consider the walk with
+independent Bernoulli increments of parameter $(q-1)/B$.
+At a node where selection fails, the fraction of terminal
+length below the node is at most the probability of exceeding
+the budget on continuing this walk from the current count.
+At most $q-1$ children can succeed without a skip and all fail
+with an additional skip. Use the larger inductive bound with
+the extra skip on at most $q-1$ children and the ordinary one
+on the others. An exceeded budget gives bound one. A terminal
+always succeeds within budget. At the root the probability
+is less than the available length fraction for large $C_B$,
+by summing an exponential binomial bound over $k$.
+
+At a branch keep child indices separated by at least $m$,
+at least $\gamma B/(2m)$ of them by greedy selection.
+Apply the separated-point lemma at their left endpoints
+in the parent's coordinates with $M=B/m$. Discard zero
+labels. At a skip use label one. Each retained terminal
+gets the product of labels along its path. Before applying
+the incoming label each subtree has signed mass one.
+
+For the real centers the integral of the absolute cumulative
+count in each subtree in its own coordinates is bounded by
+$C_\gamma$ independent of $m,B,D_0$. Moving each child to its
+left endpoint gives the prefix bound. Returning the children
+costs at most $(2/m)(1+\max C_{\rm child})$ in the integral,
+by the bound $2B/m$ on their number. Induct. For a differentiable
+test, using the measures instead of centers costs in addition
+the sum of terminal radii times the gradient bound. These radii
+total at most the subtree length. This proves the gradient
+comparison relative to $u_b$, and \eqref{eq:gradient} follows
+by taking $D_0$ large.
+
+\subsection*{The logarithmic test}
+At a branch descend only into the retained child, if any,
+whose cell is within $4/B$ of the test in the current coordinates.
+It is unique by spacing. All other children can be replaced
+by their endpoints. Their supports extend by at most one child
+length, so the gradient estimate and harmonic summation cost
+$O_\gamma(1+(\log B)/m)$ in total.
+In the separated-point estimate change the clip to $1/B$.
+This affects at most three terms, at cost $O(1+\log m)$.
+For the near child the surrogate clipped log rescales to
+the same problem inside the child. At a skip use the same
+near-child test. If the only child is far, substitute its
+endpoint at bounded cost and stop. The skip estimate is
+$\log B+O(1)$. At a terminal of length $w$ the radius is
+between $w/B$ and $w$, so the last error is $O_B(1)$ plus
+the exceptional term by \eqref{eq:f}.
+
+A descent by $k$ levels implies $d_b(z)\le6l B^{-k}$,
+since a selected terminal lies below the last visited cell.
+The coefficient of $\lp(R/d_b(z))$ is therefore at most
+\[
+ 3\gamma(1+O(1/\log B))+
+       O_\gamma\big((1+\log m)/\log B+1/m\big).
+\]
+Take the parameters in the indicated order to obtain
+\eqref{eq:unit}. Replacing a left endpoint by the midpoint
+in the top clipped log costs at most $\log(3/2)$.
+\end{proof}

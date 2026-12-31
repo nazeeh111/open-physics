@@ -1,0 +1,103 @@
+\section{Examples and exact checks}\label{sec:checks}
+
+\subsection{A finite calibration}
+For the first family in Section~\ref{sec:lower}, let
+$L=1+\lfloor\log_2 n\rfloor$ and $b_j=j^3/(n^3L)$.
+Take $a=k/2^{40}$ where $k$ is the largest integer in
+$[0,2^{38}]$ for which $\prod_j B_j\le n$. Each ratio
+is increasing in $a$ and decreasing in $j$ when $a>0$.
+The proof of the full norm used only this upper bound on the
+product. It applies to all entries of Table~\ref{tab:calib}
+since $3n/(4(n-1))+1/(2n)<1$ and $\e>8/3$.
+Consequently the factor $G$ omitting $z_*$ can be taken to have
+the last $\lfloor n/2\rfloor$ ordinary roots.
+
+\begin{table}[htbp]
+\caption{Certified optima for distinct heights above one projection.
+Each group of three columns gives $n$, the grid index and the lower endpoint
+$m$ of $[m,m+10^{-8})$ containing $K_2(P)/\sqrt n$.}
+\label{tab:calib}
+\centering
+\small
+\begin{tabular}{rrr@{\hspace{2.8em}}rrr}
+\toprule
+$n$ & $k$ & $m$ & $n$ & $k$ & $m$\\
+\midrule
+ 16 & 101817010970 & 1.09005053 & 17 & 97567758373 & 0.99322115\\
+ 32 & 61620968475 & 1.05113962 & 33 & 60228651121 & 0.99374459\\
+ 64 & 36379415655 & 1.02777057 & 65 & 35944858074 & 0.99429484\\
+128 & 21046552065 & 1.01404138 & 129 & 20915656850 & 0.99480863\\
+256 & 11975186031 & 1.00616548 & 257 & 11936798233 & 0.99526456\\
+512 & 6720878986 & 1.00176599 & 513 & 6709850679 & 0.99566074\\
+1024 & 3729301857 & 0.99938698 & 1025 & 3726184641 & 0.99600287\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The program \texttt{radial.py} brackets $a$ by comparing the
+squared products at $k$ and $k+1$ with $n^2$. It uses integer
+square roots on the rational value of
+$n^{-1}\prod_{j=n-\lfloor n/2\rfloor}^{n-1} B_j^2$.
+The same data produce Figure~\ref{fig:geometry}B. The plotted
+curves join samples, whereas the norm calculation covers the
+whole interval. The program also tests the extraction of long
+gaps on $6^6$ walks, an 80-step example and 1,500 shell lists
+with possible ties and clipping.
+
+\subsection{Why projections and reflection matter}
+Consider $n=2N+2\ge6$ and
+\[
+ P(x)=((x-1-\ii)(x+1-\ii))^N(x-1-\ii/n^2)(x+1-\ii/n^2).
+\]
+The only real projections are the endpoints. They are admissible
+centers in \eqref{physical} with $\kappa=1$. With $u=1-|x|$,
+the squared bulk modulus is $(x^4+4)^N\le(5-u)^N$. Hence
+\[
+ \frac{\norm P}{5^{N/2}}
+ \le3\sup_{0\le u\le1}(u+n^{-2})\exp(-Nu/10)<35/n,
+\]
+using $N\ge n/3$. At either endpoint the clipped product
+at radius $h$ is at least $2h\,5^{N/2}$. Both endpoint
+heights in \eqref{eq:hard} are therefore below $53/n$.
+Thus even when the heights are small at both ends and
+$\sum_z(1+|z|^2)^{-1}\ge n/4$, a fixed central subinterval can
+contain no projected root. A count after projection would miss
+all the mass in this example.
+
+The reflection in \eqref{sym} addresses a different issue.
+Take $n=2N+1$ and $P(w)=w((w-\ii)^2-4)^N$.
+The squared bulk modulus on $I$ is $(25-6x^2+x^4)^N$.
+The Gaussian upper bound and evaluation at $x=1/\sqrt n$
+give $M\asymp5^N/\sqrt n$, so $h^0_0=O(1/\sqrt n)$.
+The continuation of the derivative of the real bulk log is
+\[
+                 \frac{2Nw(w^2-3)}{25-6w^2+w^4}.
+\]
+Its modulus is $O(Nt)$ on $|w|\le100t$ as $t\to0$.
+But at $w=-\ii v$, $v=t/100$, the actual bulk modulus is
+$(5+2v+v^2)^N$. Its log increase from zero is at least $Nv/4$.
+For $t=n^{-o(1)}$ tending to zero this exceeds any fixed
+multiple of $1+Nt^2$. The reflected product instead uses
+$(5+2v+v^2)(5-2v+v^2)=25+6v^2+v^4$ and has no linear term.
+The program \texttt{probes.py} tests the distance and reflection
+identities and the numerical inequalities in these two examples.
+
+\subsection{A check on the contour calculation}
+The program \texttt{interpolation.py} compares 108 exact complex
+Cauchy interpolations and tests 36 buffers with all dyadic levels occupied.
+For a second check, let $X=Lv$, $D(X)=\prod_j(X-p_j)$, and
+\[
+ H_0(v)=v-u/L,\qquad
+ H(v)=H_0(v)+\sum_j\frac{1}{L^2(v-p_j/L)} .
+\]
+In this test $L$ is a scale and $p_j$ may repeat.
+The numerator after clearing denominators is proportional to
+$(X-u)D+D'$. Newton sums on this polynomial give the difference
+of the power sums of the numerator and denominator roots of
+$H/H_0$ in the $v$ coordinate. Common roots cancel. Expanding
+the log at infinity gives the same difference as
+$-j[v^{-j}]\log(H/H_0)$ for power $j$.
+The two computations agree through power ten in 48 tests,
+with up to 512 poles before cancellation. These finite
+comparisons check the algebra behind Lemma~\ref{divisor}.
+The uniform estimates come from the proof.

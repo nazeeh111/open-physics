@@ -73,6 +73,30 @@ For $(2x^2-1)^2$ the direct multiplier is $K^2$. A sum of normalized products us
 
 The first three rows can all return exactly the same approximating polynomial. In the fourth, admitting a term of degree six lets the response change inside the error band. The [formulas and short proof](comparison/README.md) show that each improvement is strict throughout $0<\delta<1/2$. A smaller weight can reduce a sufficient sampling budget. An extra slot may require another copy per trial.
 
+## When is the power sharp?
+
+Suppose two slots each receive half the roots of an amplitude of even degree $n$. Two root locations already force a cost on the scale of $\sqrt n$. Can a long list force a higher power?
+
+**For all real roots the answer is no.** The [angular theorem](../paper/angles.pdf) gives the sharp power for roots inside the interval and in a thin angular band. The [real-zero theorem](realroots/realroots.pdf) covers any number of locations, with repetitions, even outside the interval. For every $\epsilon>0$ the worst cost is at most $n^{1/2+\epsilon}$ once $n$ is sufficiently large. A multiplier $K^2$ in the direct experiment thus has upper power one. A trial prescription proportional to $K^4$ has upper power two. A different estimator can have a different cost.
+
+A power does not determine the constant. The next three rows ask for the worst case at each limit on the number of distinct locations. They even allow complex roots.
+
+| Distinct locations allowed | Limit of the worst $K/\sqrt n$ | An example |
+|---|---:|---|
+| At most two | 2.679971 | One root near an endpoint |
+| At most three | 2.679971 | Three separated real locations |
+| At most four | 3.683431 | Two roots near the left end, one near the right and a repeated root in the middle |
+
+The numbers are rounded. The [four-location paper](leading/README.md) gives more than an asymptotic formula. For every sufficiently large even degree, a real cubic and a repeated linear factor attain the exact worst cost. No explicit starting degree is known. At $n=106$ a certified example exceeds $3.8727\sqrt n$, so using the leading term as a finite upper bound would fail.
+
+**For many slots there is a different sharp case.** Fix $R\in(0,0.1]$ and $\delta\in(0,1]$. Ignore all roots at least $R$ from the interval for the purpose of this test. For every remaining root $a+ib$, check
+
+$$
+ |a|\ge1,\qquad |b|\le(1-\delta)(|a|-1).
+$$
+
+The [exterior-sector theorem](exterior/README.md) then gives the sharp worst power $h_k=\lfloor k^2/4\rfloor/k$ of $q$ at each fixed width $k$. If $k$ and $q$ grow together, the ratio of the worst log cost to $k\log q$ tends to $1/4$ at any relative rate. The theorem allows degree $kq+j$ with $0\le j<k$ and sizes $q$ and $q+1$. Requiring all those sizes is stronger than just setting a common cap when $j>0$.
+
 ## Does root geometry help?
 
 Yes. The number and location of the roots both matter.

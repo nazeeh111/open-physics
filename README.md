@@ -16,6 +16,8 @@ At three root locations, [six norm evaluations](problems/parallel-qsp/tradeoffs/
 
 For [arbitrary complex roots](problems/parallel-qsp/tradeoffs/saving/saving.pdf) the worst optimal product of the factor norms grows at most as $(Cq^{1-c})^{k-1}$, with absolute $c>0$ and $C$. The exact power is open. In a separate [copy estimation problem](problems/parallel-qsp/tradeoffs/copies/copies.pdf), a degree-132 spectral window requires between 1,692,801 and 1,693,300 copies at error 0.01 and 95% confidence, allowing any joint measurement.
 
+With two factors and **all roots real**, the [sharp worst power is one half](problems/parallel-qsp/tradeoffs/realroots/realroots.pdf). This includes repeated roots and roots outside the interval. For [at most four distinct locations](problems/parallel-qsp/tradeoffs/leading/leading.pdf), even if complex, the leading term is $3.68343057\ldots$ times the square root of the amplitude degree. A different [all-width theorem](problems/parallel-qsp/tradeoffs/exterior/exterior.pdf) gives the sharp degree exponent when all nearby roots lie in outward sectors.
+
 [One quartic, four exact costs](problems/parallel-qsp/tradeoffs/comparison/README.md) shows how a positive mixture, a signed sum and an extra slot reduce the weight of the same polynomial approximation task. [A short certificate](problems/parallel-qsp/tradeoffs/twosites/README.md) determines the hardest multiplicity split between two root locations at degree $10^{24}$.
 
 [Results and limits](problems/parallel-qsp/tradeoffs/README.md) · [Factorizer and certificates](problems/parallel-qsp/tradeoffs/software/README.md) · [Formal bounds](problems/parallel-qsp/tradeoffs/bridge/README.md) · [LaTeX and data](problems/parallel-qsp/tradeoffs/paper/arxiv/tradeoffs.tar.gz)
