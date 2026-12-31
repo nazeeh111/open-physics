@@ -67,6 +67,6 @@ The [spin-zero reduction](paper/partitions.tex) leads to a particularly concrete
 
 ## Status and credit
 
-This is a research draft in [Open Physics](../../README.md). The [audit](PRIOR.md) separates prior results, parallel calculations and independent replays, including the [many-repetition numerical check](checks/osman/README.md). Codex assisted with derivations, implementation, formalization, writing and separate checks. This draft has not undergone external peer review. The two Lean projects have distinct, documented scopes. They do not formalize the whole paper or settle the remaining all-length inequality.
+This is a research draft in [Open Physics](../../README.md). The [audit](PRIOR.md) separates prior results, parallel calculations and independent replays, including the [many-repetition numerical check](checks/osman/README.md). This draft has not undergone external peer review. The two Lean projects have distinct, documented scopes. They do not formalize the whole paper or settle the remaining all-length inequality.
 
 [Open Quantum Problems C16](https://openquantumproblems.com/p/C16) · [C11](https://openquantumproblems.com/p/C11) · [Report an issue](https://github.com/nazeeh111/open-physics/issues)
