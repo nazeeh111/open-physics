@@ -4,6 +4,20 @@ The manuscript and the exact proof data travel together in [qutrit.tar.gz](paper
 
 The [companion verification record](leakage/README.md#reproduction) covers a second paper and its six certificates. Its independent calculation checks all 2,880 lower coefficients and 166 upper coefficients. The original paper and the archive listed below are unchanged.
 
+## Tensor border rank
+
+The [paper](border/border.pdf) concerns the kernel of the pair operator. It proves a lower bound of four on the border rank of any nonzero missing direction. Its plane test applies to arbitrary complex combinations of the supplied generators. The existence of the seven-qubit code remains open.
+
+* The [source bundle](border/arxiv/border.tar.gz) contains 18 members. Rebuilding from the extracted files reproduced the PDF byte for byte. All 16 pages were inspected, with seven vector illustrations, two tables, 26 embedded fonts and ten literature links.
+* The [integer calculation](border/checks/limits.py) and [rational calculation](border/audit/ranks.py) agree on all 64 ordered records. They use different one-site matrices and test the seven exceptional containments by adjoining columns and deleting rows respectively. The seven printed rows agree with both. The ordered digest is `bc7cbea42b8827a322b12b93062c7dcb06a5159c3e0c69766e3b26575bb17ee4`.
+* The [checker](border/checks/plane.py) and [independent verifier](border/audit/plane.py) agree on the examples of [pages 6 and 7](border/border.pdf#page=6). The rank-eight flattening has minor $-34,076,568$ on its first eight columns. The controls cover nonuniform complex entries, the common factor $(2+i)^{127}$, both weaker outputs and 39 rejections. The programs also agreed on a further triple with complex rational amplitudes. The verifier rejected a different input with the same displayed values.
+* The [new Lean module](lean/README.md#tensor-border-rank) has 13 theorems and six independent applications. The acceptance run checked 629 declarations across 97 modules and found only the three standard Lean axioms. A mutation requiring the weighted square to be zero was rejected. Some analytic, operator and finite rank arguments remain outside Lean.
+
+| Artifact | SHA256 |
+| --- | --- |
+| [Paper](border/border.pdf) | `f7730065bb9402f1af9d5325a4e13985f2ec8cb08a37fcc2b8ae371264ced474` |
+| [Source and checks](border/arxiv/border.tar.gz) | `c1fbeefb3145bc4a434255a580f53c7fed0ab9cc52c4327b02c91ac4a84753e1` |
+
 ## Small spans of local errors
 
 The [paper](reach/reach.pdf) characterizes equality in the minimum error-span bound for genuine states and classifies the three smallest possible dimensions on five qubits at order two. Its application excludes a two-versus-five product in the kernel of the seven-qubit pair operator. The question of existence remains open.

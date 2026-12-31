@@ -1,0 +1,122 @@
+\section{Exact verification and limits of the result}\label{sec:verification}
+
+\subsection{How to reconstruct the finite argument}
+The finite checks use ranks of matrices with integer
+entries. They are evaluated exactly, so a complex rank is
+obtained from rational arithmetic. No search tolerance or
+approximate zero is involved.
+
+For a bit mask $a$ and sign mask $b$ use $X^a Z^b$ site by
+site. On row $k$ of an input vector its action is
+\[
+               k\longmapsto k\mathbin{\mathrm{xor}} a,\qquad
+               v_k\longmapsto(-1)^{|b\cap k|}v_k.
+\]
+For $\cA$ use masks with union of size zero or two.
+This gives $1+21\cdot9=190$ columns for each seven-site
+state. For $\cL_2$ on six sites use all union sizes up to two,
+giving $1+18+15\cdot9=154$ columns. The masks can omit Pauli
+phases and $\sqrt{d_E}$ for these ranks. All three blocks of
+the joint rank must use the \emph{same} column order and
+scalings. In the spin rows one may use
+$\epsilon^{\otimes7}$ in place of $J$, since this only
+multiplies the form by a nonzero scalar. These changes to
+columns are for ranks alone. In the positive operator identity
+we use the original Hermitian Paulis and the indicated weights.
+
+\begin{table}[ht]
+\centering
+\caption{All cases checked by both programs. $r$ is the single
+rank $\dim\cA f$ where there is one specified state $f$.
+The seven further tests are included in the row for II.}
+\label{tab:all}
+\smallskip
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Family & Cases & Required output\\
+\midrule
+Separated triples &14& Joint rank $84$, spin rank $3$\\
+Single tangent &2& $r=50$, increment $0$\\
+Product plus tangent &35& $28$ small increments, Table~\ref{tab:seven} otherwise\\
+Quadratic limit &13& Increment $0$ or $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The program \texttt{checks/limits.py} constructs all the
+matrices and reduces columns by integer operations, dividing
+out common factors. To test containment of a coordinate
+space, it adjoins the specified unit columns. For example,
+the first row of Table~\ref{tab:seven} is given by
+\[
+       f=e_{\{0,1,2\}}+e_3+e_4+e_5 .
+\]
+The rank goes from 61 to 64 on adjoining the ball about the
+vacuum, or to 65 for the ball about $e_{\{0,1,2\}}$. Removing
+site 6 and using all weights up to two gives 47. Adjoin
+every six-bit column with bits 3 and 4 both zero. The rank
+is still 47, supplying the required containment.
+
+\subsection{A different calculation}
+The program \texttt{audit/ranks.py} uses raising, lowering and
+the diagonal sign in place of the three nonidentity Pauli
+letters. It enumerates the agreements on pairs of product
+terms, generates representatives independently and computes
+row ranks by rational elimination. To check an increment, let
+$R$ be the image of a matrix $T$, let $L$ be a coordinate
+space of dimension $l$ and let $\pi$ delete its coordinates.
+Then
+\[
+        \dim(R+L)-\dim R=l+\rk(\pi T)-\rk T .
+\]
+In the preceding example the rank after deleting the 16 rows
+is 31, giving zero increment. The two programs return the same
+ordered list of 64 records. The source bundle includes both
+calculations and the command guide in \texttt{anc/checks}.
+
+\subsection{Applying the plane test to new data}
+The programs \texttt{checks/plane.py} and \texttt{audit/plane.py}
+take the original three columns as input. Each computes the
+three ranks separately, the rank of their stacked matrix, the
+rank of the alternating rows and the product cuts of the three
+states. The first uses real and imaginary coordinates over
+the rationals and the second works directly over the Gaussian
+integers after clearing denominators. For~\eqref{eq:example}
+the certificate excludes every nonzero combination, including
+ones with coefficients outside the input number field. The
+verification also uses the flattening of the sum and a
+nonunitary complex change of coordinates.
+
+For~\eqref{eq:dense} both methods also check the rank-eight
+flattening. The test scales $w$ by $2+\ii$. In the unscaled
+flattening, the minor on columns 0 to 7 is $-34\,076\,568$
+with the three low bits indexing the rows in binary order.
+The independent implementation normalizes each nonzero
+elimination row by the conjugate of a pivot, then divides
+by the integer content. This removes shared Gaussian factors.
+In particular, it handles a separate test in which the three
+columns have common factor $(2+\ii)^{127}$.
+
+If Theorem~\ref{thm:plane} applies but the cut and rank
+tests do not exclude all three states, the output records
+only the coordinate-subspace conclusion. If the hypotheses
+fail, the test makes no decision. For instance, replacing the
+first vector of~\eqref{eq:example} by $W_7$ gives ranks
+$50,29,29$ and joint rank $104$, one short of the required
+$105$. The theorem about the plane does not apply to this
+choice of generators.
+
+\subsection{Scope}
+Theorem~\ref{thm:border} constrains the kernel of an operator
+formed from the common pair averages. A proposed code need
+not have a nontrivial kernel. If it does, the theorem does
+not rule out a spin-invariant plane of tensors of higher border
+rank. We have neither constructed three orthonormal columns
+satisfying all 210 equations nor excluded arbitrary complex
+solutions of those equations.
+
+\subsection*{Acknowledgment}
+OpenAI Codex assisted with the mathematical arguments,
+exact computations, independent checks and exposition.
+The proof above and the supplied calculations specify the
+claims independently of that assistance.

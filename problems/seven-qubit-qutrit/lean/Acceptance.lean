@@ -1467,3 +1467,58 @@ example (a b c t r s d : ℝ)
 
 example (n k : ℕ) (a : 11 ≤ n) (b : 12 ≤ k) (e : 2*n+k ≤ 32) : False :=
   Q733.LocalSpans.dimension_gap n k a b e
+#check Q733.BorderRank.doubled_inertia
+#print axioms Q733.BorderRank.doubled_inertia
+#check Q733.BorderRank.cubic_line
+#print axioms Q733.BorderRank.cubic_line
+#check Q733.BorderRank.three_scaled
+#print axioms Q733.BorderRank.three_scaled
+#check Q733.BorderRank.avoid_lines
+#print axioms Q733.BorderRank.avoid_lines
+#check Q733.BorderRank.determinant_obstruction
+#print axioms Q733.BorderRank.determinant_obstruction
+#check Q733.BorderRank.pair_relations
+#print axioms Q733.BorderRank.pair_relations
+#check Q733.BorderRank.quadratic_residual
+#print axioms Q733.BorderRank.quadratic_residual
+#check Q733.BorderRank.cubic_residual
+#print axioms Q733.BorderRank.cubic_residual
+#check Q733.BorderRank.shear_removes_singles
+#print axioms Q733.BorderRank.shear_removes_singles
+#check Q733.BorderRank.exceptional
+#print axioms Q733.BorderRank.exceptional
+#check Q733.BorderRank.three_leaves
+#print axioms Q733.BorderRank.three_leaves
+#check Q733.BorderRank.distinct_lines
+#print axioms Q733.BorderRank.distinct_lines
+#check Q733.BorderRank.weighted_layers
+#print axioms Q733.BorderRank.weighted_layers
+
+/- Consumer tests for the border-rank obstruction. -/
+open Q733.BorderRank in
+example (g : Fin 3 → Fin 3 → ℂ)
+    (q r s t : ℂ) (h : three g ≠ 0) (k : q*t-r*s ≠ 0)
+    (z : ∀ i j u v : ℂ, (q*i+r*j)*u+(s*i+t*j)*v=0 →
+      three (weighted g i j u v) = 0) : False :=
+  determinant_obstruction g q r s t h k z
+
+example (a b c d : ℂ) (h : a*d-b*c ≠ 0) :
+    ∃ x y u v : ℂ, (a*x+b*y)*u+(c*x+d*y)*v=0 ∧
+      (x-y)*x*y*(u-v)*u*v ≠ 0 :=
+  Q733.BorderRank.avoid_lines a b c d h
+
+example (a b c d : ℂ) (g : a=0) (h : a+b+c+d=0)
+    (i : a-b+c-d=0) (j : a+2*b+4*c+8*d=0) :
+    a+Complex.I*b+Complex.I^2*c+Complex.I^3*d=0 :=
+  Q733.BorderRank.cubic_line a b c d g h i j Complex.I
+
+example (r s t x y z : ℂ) (hr : r ≠ 0) (hs : s ≠ 0) (ht : t ≠ 0)
+    (p : r*x+t*z=0) (q : s*x+t*y=0) (w : r*y+s*z=0) : z=0 :=
+  (Q733.BorderRank.exceptional r s t x y z hr hs ht p q w).2.2
+
+example (x y z : ℂ) (a : x+y=0) (b : y+z=0) (c : z+x=0) :
+    x=0 ∧ y=0 ∧ z=0 :=
+  Q733.BorderRank.three_leaves x y z a b c
+
+example (j : ℕ) (h : j=3 ∨ j=4) : ((2 : ℤ)+5-2*j)^2=1 :=
+  Q733.BorderRank.weighted_layers j h

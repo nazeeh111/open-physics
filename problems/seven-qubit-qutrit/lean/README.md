@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 616 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 629 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,12 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Tensor border rank
+
+[BorderRank](Q733/BorderRank.lean) proves 13 algebraic statements used in the [border-rank paper](../border/border.pdf). They include the doubled-sign count, cubic interpolation on a line, the scaled three-by-three determinant, a choice avoiding the six linear factors, and the contradiction given the complexified determinant implication. Other lemmas concern limits, shears, the exceptional three-equation system, three repeated leaves, the Vandermonde determinant and the allowed weighted layers. Six independent examples in [Acceptance.lean](Acceptance.lean) apply the declarations.
+
+The operator reduction, inertia interpretation, convergence and coverage of the four forms, and the finite rank calculations remain in the manuscript and [exact checks](../border/README.md#reproduction). The Lean file does not establish the full border-rank theorem or decide existence.
 
 ## Small spans of local errors
 

@@ -96,6 +96,12 @@ The spin identity follows from the commutation transform in [the earlier paper](
 
 The [pair spectrum paper](spectrum/README.md) uses the code and its spin reversal with weights zero and two. It bounds the eigenvalues and the kernel, rules out arbitrary three-versus-four products in that kernel and treats checks on individual missing vectors. Its single-vector conditions are distinct from the [checks on an encoded state](nullity/README.md). The finite certificates average several copies without assuming symmetry of the code.
 
+## Tensor border rank of a missing vector
+
+[Buczyński and Landsberg](https://arxiv.org/abs/1111.7005) give normal forms for tensors of border rank at most three. The [seven-qubit argument](border/limits.tex) derives the needed covering by limits of local product coordinates, including configurations where the limiting points need not all coincide. The contribution here is to exclude all these forms in the pair kernel, using the [pair spectrum](spectrum/README.md), [two-versus-five exclusion](reach/README.md) and [strict sign inequalities](marginals/README.md).
+
+The [three-state test](border/plane.tex) concerns possible directions perpendicular to the paired error images. The [codeword completion test](fano/README.md) concerns possible vectors inside the code. The two tests answer different questions. Neither gives a general construction or impossibility result.
+
 ## Minimal local error spans and five-qubit states
 
 [Wu](https://arxiv.org/abs/2111.07636v7) records the increments of the local error spans in the entanglement polynomial. [Christandl, Gesmundo and Zuiddam, Theorem 1.9](https://arxiv.org/pdf/2212.01668v2#page=6) prove degeneration to the W tensor in the absence of a rank-one flattening. The lower bound on the dimensions follows from that degeneration and the W ranks. The [small spans paper](reach/README.md) gives a direct proof, characterizes equality at a single order and classifies the genuine five-qubit states at the first three possible dimensions for errors on at most two sites.

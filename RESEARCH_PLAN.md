@@ -546,6 +546,8 @@ The [pair spectrum](problems/seven-qubit-qutrit/spectrum/spectrum.pdf) bounds ho
 
 [Small spans of local errors and a seven-qubit obstruction](problems/seven-qubit-qutrit/reach/reach.pdf) characterizes the W state by a minimum at one error weight and classifies five-qubit states close to that minimum. In the seven-qubit problem, any direction missed by the code, its spin reversal and their weight-two error images must be entangled across all 21 two-versus-five splits. Existence remains open. [Illustrated guide](problems/seven-qubit-qutrit/reach/README.md) · [Exact classifier](problems/seven-qubit-qutrit/reach/checks/README.md) · [Source and checks](problems/seven-qubit-qutrit/reach/arxiv/reach.tar.gz)
 
+[Tensor border rank in the pair kernel of a seven-qubit code](problems/seven-qubit-qutrit/border/border.pdf) rules out any nonzero limit of sums of three product states among directions missed by the code, its spin reversal and their weight-two Pauli images. The [plane test](problems/seven-qubit-qutrit/border/checks/README.md) can exclude all complex superpositions of three specified states. Code existence remains open. [Illustrated guide](problems/seven-qubit-qutrit/border/README.md) · [Source and checks](problems/seven-qubit-qutrit/border/arxiv/border.tar.gz)
+
 **Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
 
 <a id="p15"></a>

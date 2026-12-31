@@ -22,6 +22,14 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## Tensor border rank in the pair kernel
+
+Three specified states give three row spaces of Pauli error evaluations. Each pair contributes one alternating relation. If the three relations span all dependencies, the [determinant argument](border/plane.tex) rules out a missing vector using all three coefficients. The argument for two nonzero coefficients forces both individual states to be missing. A separate dimension count limits each missing state's own even error span to 121.
+
+For [three moving product terms](border/limits.tex), one must allow coefficients that grow as points come together. The proof separates the four limit forms. Invertible local maps preserve the ranks, containments and cuts used to handle the different cases. Orthogonality and the sign-polynomial inequalities are applied only in physical coordinates. The [two exact calculations](border/checks/README.md) check all 64 finite records, including the seven cases that need a test on the remaining six qubits.
+
+A pure code would have pair operator equal to three times the identity. These exclusions on the kernel cannot settle that branch.
+
 ## Local error spans and the two-versus-five cut
 
 The [minimum theorem](reach/minimum.tex) works in a local basis with zero ground amplitude and every single excitation present. The leading terms of raising operations give an inclusion matrix between adjacent layers. If the dimension is minimal, higher terms force the double coefficients to be sums of two one-site coefficients. At the middle layer a complex square sum need not be positive. Comparing all the subsets and using the five-site classification for the smallest remaining case handles this difficulty.
