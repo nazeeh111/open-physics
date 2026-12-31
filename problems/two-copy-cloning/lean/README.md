@@ -8,7 +8,16 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 986 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 1,036 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+## Trace comparisons
+
+The [paper](../paper/transfers.pdf) gives a bound for two classes of positive matrices and applies it to the game. Two files add 48 theorems and two definitions.
+
+- [TraceTransfer.lean](Cloning/TraceTransfer.lean) checks the scalar and vector squares, the three quartic comparisons at $0.975$, the payment for matching labels and the last steps of the fourth-root error estimate.
+- [TraceScalar.lean](Cloning/TraceScalar.lean) derives the bounds on the parameters from the cubic equation. Its theorem `planeTest` proves the scalar comparison for all trial values at $w=0.211$ and $\lambda=0.975$. The file also proves scalar estimates for a plane, compression and the cube-root error.
+
+The operator arguments, the connection to the game, the two orthogonal expansions, the sharp constants and the matrix rounding constructions are proved in the paper. The [rational checks](../checks/transfers/README.md#check-the-trace-inequalities) are separate from Lean. The unrestricted value remains open.
 
 ## Recognizing compatible channels
 

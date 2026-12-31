@@ -76,6 +76,8 @@ The [five-column companion](problems/werner-projective/paper/five.pdf) proves th
 
 The [two-copy quantum cloning game](problems/two-copy-cloning/README.md) remains open. The three-cycle strategy scores $0.5748151562\ldots$. The [signed upper bound](problems/two-copy-cloning/paper/retained.pdf) gives $\omega_2\le\omega_{\rm c}<0.57488966429732551$ for arbitrary coupled responses. The gap is below $0.000074509$.
 
+[A trace inequality for two-copy quantum cloning](problems/two-copy-cloning/paper/transfers.pdf) proves the best known score is optimal for a class of accepted vectors with noncommuting amplitudes. The [amplitude checker](problems/two-copy-cloning/checks/transfers/README.md) can certify every orientation of the output rows for a given input. The unrestricted value remains open.
+
 [Can a given set of channels satisfy the sharp readout bound?](problems/two-copy-cloning/paper/realizations.pdf) The new test decides whether **any** implementation satisfies the required commutations and angles. A [checker](problems/two-copy-cloning/checks/dilation/README.md) verifies rational certificates, including examples where the answer is no. A [separate tool](problems/two-copy-cloning/checks/strategy/README.md) finds the best input state for fixed channels.
 
 The [Pauli word tests](problems/two-copy-cloning/paper/bellwords.pdf) converge to the commuting-operator value $\omega_{\rm c}$. The [rank-one threshold](problems/two-copy-cloning/paper/product.pdf) in the four-setting test is $0.57038075288506\ldots$ in probability units. A [restricted family](problems/two-copy-cloning/paper/shifts.pdf) has a threshold that can be approached only at unbounded input Schmidt rank.
