@@ -156,10 +156,10 @@ def parts(i, t, side, size):
 
 def decision(i, t, side):
     label, r, back, front = t
-    if side == "Matrix" and (r["leaves"] > 2 or sum(r["terms"]) > 250):
-        return parts(i, t, side, 2)
-    if side == "Disk" and cells(back)+cells(front) > 95:
-        return parts(i, t, side, 80)
+    if side == "Matrix" and r["leaves"] > 1:
+        return parts(i, t, side, 1)
+    if side == "Disk" and cells(back)+cells(front) > 55:
+        return parts(i, t, side, 46)
     return iv.decision(i, label, side)
 
 
@@ -183,6 +183,45 @@ def modules(i, t):
         (f"RowDone{i:04d}", pair(i))]
 
 
+def limits():
+    """Keep headroom on Linux hosts. A stopped process never supplies a proof."""
+    path = Path("/proc/meminfo")
+    if not path.is_file():
+        return None
+    text = path.read_text()
+    return tuple(int(re.search(key+r":\s+(\d+)", text)[1])//1024
+                 for key in ("MemTotal", "MemAvailable"))
+
+
+def compile_module(cmd, env, out, timeout, n):
+    start = time.monotonic()
+    peak = 0
+    with subprocess.Popen(cmd, env=env, stdout=out, stderr=subprocess.STDOUT) as child:
+        while child.poll() is None:
+            mem = limits()
+            elapsed = time.monotonic()-start
+            if mem:
+                try:
+                    stat = Path(f"/proc/{child.pid}/status").read_text()
+                    peak = max(peak, int(re.search(r"VmHWM:\s+(\d+)", stat)[1])//1024)
+                except (OSError, TypeError):
+                    pass  # The compiler can exit between observations.
+            if elapsed > timeout or mem and mem[1] < max(1850, mem[0]//8):
+                child.terminate()
+                try:
+                    child.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    child.kill()
+                    child.wait()
+                raise RuntimeError(f"{n}: resource stop at {elapsed:.0f}s, peak {peak} MiB, host {mem}")
+            try:
+                child.wait(timeout=0.25 if mem and mem[1] < 5000 else 1)
+            except subprocess.TimeoutExpired:
+                pass
+        print(f"COMPILER {n} peak {peak} MiB", flush=True)
+        return child.returncode
+
+
 def run_one(root, dest, i, entry, trace, timeout):
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(dest), str(root)]))
     ok = True
@@ -201,8 +240,7 @@ def run_one(root, dest, i, entry, trace, timeout):
                "--root="+str(dest), "-o", str(obj), str(file)]
         try:
             with log.open("xb") as out:
-                code = subprocess.run(cmd, env=env, stdout=out, stderr=subprocess.STDOUT,
-                                      timeout=timeout).returncode
+                code = compile_module(cmd, env, out, timeout, n)
             content = log.read_text()
             require(code == 0 and obj.is_file() and obj.stat().st_size > 0, (n, code))
             require(file.read_text() == body and len(content.splitlines()) == 1, n)
@@ -234,7 +272,7 @@ def main():
     kernel_library.verify(lib, config["revision"], config["digest"])
     version = subprocess.check_output(["lean", "--version"], text=True).strip()
     require("version 4.19.0," in version, version)
-    print(version, flush=True)
+    print(version, "host MiB", limits(), flush=True)
     out.mkdir(parents=True, exist_ok=False)
     (out/"CQC").mkdir()
     # Lean resolves a package at the first search root containing it.
