@@ -166,12 +166,13 @@ def restore(data, saved, lib, storage, out):
     check(all(f"Proof{s}{i:04d}" in loaded for i in saved for s in ("Matrix","Disk")), "input")
     target = package/"CachedRows.lean"
     write(target, joined(saved, "CachedRows"))
-    cmd = ["lean","-j1","-s131072","-DElab.async=false","-Dpp.width=4096",
+    cmd = ["lean","-j1","-s131072","-DElab.async=false",
            "-DwarningAsError=true","--root="+str(out),"-o",str(target.with_suffix(".olean")),str(target)]
     run = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,text=True)
     print(run.stdout)
+    from kernel_batch import normalized
     check(run.returncode == 0, "Lean aggregate")
-    validate_report(target,run.stdout)
+    validate_report(target,normalized(run.stdout))
     print("Aggregate",len(saved),digest(target),digest(target.with_suffix(".olean")))
 
 

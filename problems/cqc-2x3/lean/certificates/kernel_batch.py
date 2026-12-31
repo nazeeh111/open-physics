@@ -282,6 +282,11 @@ def compile_module(cmd, env, out, timeout, n):
         return child.returncode
 
 
+def normalized(text):
+    """Lean may wrap the two standard dependencies in a long report."""
+    return re.sub(r",\n +(?=Classical\.choice,|Quot\.sound\])", ", ", text)
+
+
 def run_one(root, dest, i, entry, trace, timeout, subset="MD"):
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(dest), str(root)]))
     ok = True
@@ -304,15 +309,18 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD"):
             stream.write(body)
         start = time.monotonic()
         print("START", n, flush=True)
-        cmd = ["lean", "-Dpp.width=4096", "-DElab.async=false", "-j1", "-s131072", "-DwarningAsError=true",
+        cmd = ["lean", "-DElab.async=false", "-j1", "-s131072", "-DwarningAsError=true",
                "--root="+str(dest), "-o", str(obj), str(file)]
         try:
             with log.open("xb") as out:
                 code = compile_module(cmd, env, out, timeout, n)
-            content = log.read_text()
+            raw = log.read_text()
+            content = normalized(raw)
             require(code == 0 and obj.is_file() and obj.stat().st_size > 0, (n, code))
             require(file.read_text() == body and len(content.splitlines()) == body.count('#print axioms '), n)
             cap_replay.validate_report(file, content)
+            if content != raw:
+                log.write_text(content)
         except (ValueError, RuntimeError, subprocess.TimeoutExpired) as e:
             print("REJECT", n, str(e)[:130], log.read_text(errors="replace")[:600], flush=True)
             ok = False
