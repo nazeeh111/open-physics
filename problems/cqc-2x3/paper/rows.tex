@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,margin=1in,top=.92in,bottom=.96in,headheight=15pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,tikz,fancyhdr}
+\definecolor{ink}{RGB}{25,48,67}
+\definecolor{teal}{RGB}{0,91,89}
+\definecolor{quiet}{RGB}{69,88,103}
+\definecolor{warm}{RGB}{151,59,20}
+\definecolor{blue}{RGB}{45,87,137}
+\definecolor{mint}{RGB}{213,239,232}
+\definecolor{mist}{RGB}{237,245,249}
+\definecolor{peach}{RGB}{250,228,204}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Where complementary measurements must lose information}]{hyperref}
+\newcommand{\Iab}{I_{\!AB}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\base}{https://github.com/nazeeh111/open-physics}
+\newcommand{\mainpaper}{\base/blob/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/paper/cover.pdf}
+\newcommand{\source}{\base/tree/aacecc2c6a0da05ac7d4858248c8153f64bbd832/problems/cqc-2x3/lean/certificates}
+\newcommand{\file}[2]{\href{\base/blob/aacecc2c6a0da05ac7d4858248c8153f64bbd832/problems/cqc-2x3/lean/certificates/CQC/#1.lean}{\texttt{#2}}}
+\newcommand{\head}[1]{\par\medskip{\sffamily\bfseries\large\color{ink}#1\par}\nobreak}
+\newcommand{\nextpage}[2]{\newpage\pdfbookmark[1]{#2}{#1}{\sffamily\bfseries\color{ink}\fontsize{20}{23}\selectfont #2\par}\smallskip}
+\newcommand{\fig}[2]{{\small\textsf{\color{teal}\bfseries Figure #1.}\enspace #2\par}}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Complementary measurements}
+\fancyhead[R]{\small\sffamily\color{quiet}A qubit and a qutrit}
+\fancyfoot[L]{\small\sffamily\color{teal}\href{\mainpaper}{Full proof}\quad$\cdot$\quad\href{\source}{Verification code}\quad$\cdot$\quad\hyperlink{refs}{References}}
+\fancyfoot[R]{\small\sffamily\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\thispagestyle{plain}
+\pdfbookmark[1]{Where complementary measurements must lose information}{start}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont
+Where complementary measurements\\must lose information\par}
+\vspace{3pt}
+{\sffamily\color{teal}Nazeeh Abdul-Hadi\par}
+\medskip
+\textbf{Abstract.}
+Two local measurements on a qubit and a qutrit yield two classical
+outcome tables. How much of the original quantum mutual information
+can the two classical mutual informations account for? We give two ranges of the qubit outcome
+probabilities on which the loss is at least a fixed positive fraction
+of the quantum mutual information. The result holds at every rank.
+Nine adjacent rectangles in an existing computer-assisted proof give
+the first range. One more rectangle gives the second. We explain how
+to check the joins in Lean~4 and compute both tables for a rank-two
+state whose loss is just over $0.231$ bits. The formal verification
+of the full table remains incomplete.
+
+\head{What an experimenter needs to know}
+Let $\rho\ge0$ have trace one on $\mathbb C^2\otimes\mathbb C^3$.
+On separate copies Alice and Bob both use setting $Q$ or both use
+setting $R$. Each measurement projects onto an orthonormal basis.
+Within a party of dimension $d$, every squared overlap between the two
+bases is $1/d$. In setting $Q$ the probability of outcomes $i,j$ is
+$\langle q_i\otimes q'_j|\rho|q_i\otimes q'_j\rangle$, and likewise for $R$.
+
+For a joint law $p$ with marginals $a,b$, write
+\[
+ I(p)=\sum_{p_{ij}>0}p_{ij}\log_2\frac{p_{ij}}{a_i b_j},\qquad
+ S(\sigma)=-\sum_{\lambda_k(\sigma)>0}\lambda_k(\sigma)\log_2\lambda_k(\sigma).
+\]
+Positive cells have positive marginals. Empty columns make no contribution.
+Zero eigenvalues contribute zero since $-2^{-s}\log_2(2^{-s})=s2^{-s}\to0$.
+Write $I_Q,I_R$ for the two classical mutual informations. The loss is
+\[
+ G=\Iab-I_Q-I_R,\qquad
+ \Iab=S(\rho_A)+S(\rho_B)-S(\rho).
+\]
+Let $p,q$ be the probabilities of Alice's first outcome in the two
+settings. Sort $|2p-1|,|2q-1|$ into increasing order $x\le z$.
+Interchanging the names of the outcomes leaves both numbers unchanged.
+
+\note{\textbf{Theorem.}\enspace In each of the following closed rectangles,
+$G\ge c\,\Iab$ for every input state and every allowed pair of bases.
+\smallskip
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& Smaller bias $x$ & Larger bias $z$ & Guaranteed fraction $c$\\
+\midrule
+A & $[0.08,0.12]$ & $[0.25,0.40]$ & $21/1\,562\,500\,000\,021$\\
+B & $[0.04,0.08]$ & $[0.40,0.425]$ & $1\,311/400\,000\,000\,001\,311$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every decimal denotes an exact rational. In either rectangle $G=0$
+holds exactly for product states, by the equality case of subadditivity.}
+
+\head{Relation to earlier work}
+\href{https://arxiv.org/abs/2608.14806v4}{Zhang and Qian} treat, in particular,
+a fair qubit readout. The \href{https://github.com/mxym/math/pull/48}{proof by mxym}
+covers states classical on either side. Both biases are nonzero here,
+and the state may have arbitrary rank. We extract quantitative bounds
+from the full computer-assisted argument~\cite{cover}.
+
+\newpage
+\pdfbookmark[1]{The geometry of the bound}{map}
+{\sffamily\bfseries\color{ink}\fontsize{20}{23}\selectfont
+How ten rows cover two regions\par}
+A row of the verification table~\cite{cover} contains a closed rectangle
+and two numerical tests. Passing both tests gives an estimate at
+\emph{every} point of that rectangle, including the edges. We number rows from zero. The axes below are probabilities rescaled to biases.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\begin{scope}[xshift=.35cm,yshift=-7.584cm,x=80cm,y=32cm]
+\fill[mint] (.08,.25) rectangle (.12,.4);
+\fill[peach] (.04,.4) rectangle (.08,.425);
+\fill[mist] (.08,.25) rectangle (.12,.2625);
+\draw[quiet,->] (.031,.237)--(.134,.237) node[below] {$x$};
+\draw[quiet,->] (.031,.237)--(.031,.439) node[left] {$z$};
+\foreach \x in {.04,.08,.12}{
+ \draw[quiet] (\x,.237)--(\x,.234) node[below] {$0\x$};
+ \draw[quiet!55,densely dotted] (\x,.237)--(\x,.425);}
+\foreach \y/\t in {.25/.25,.275/.275,.30/.30,.325/.325,.35/.35,.375/.375,.40/.40,.425/.425}{
+ \draw[quiet!55,densely dotted] (.031,\y)--(.12,\y);
+ \node[anchor=east] at (.031,\y) {$0\t$};}
+\draw[teal,thick] (.08,.25) rectangle (.12,.40);
+\foreach \i/\lo/\hi in {1306/.25/.2625,1307/.2625/.275,1308/.275/.2875,1309/.2875/.30,1310/.30/.3125,1311/.3125/.325,1312/.325/.35,1313/.35/.375,1314/.375/.40}{
+ \draw[teal] (.08,\hi)--(.12,\hi);
+ \node[text=ink,font=\footnotesize\sffamily] at (.108,{(\lo+\hi)/2}) {\i};}
+\draw[warm,thick] (.04,.40) rectangle (.08,.425);
+\node[text=warm] at (.06,.4125) {\textbf{B}\quad1299};
+\fill[ink] (.08,.40) circle (1.5pt);
+\fill[warm] ({7/75},.32) circle (2.2pt);
+\draw[warm] ({7/75},.32)--(.067,.32);
+\node[anchor=east,text=warm] at (.067,.32) {Example};
+\end{scope}
+\node[anchor=west,text=teal,font=\bfseries\sffamily] at (11.9,6.27) {A};
+\node[anchor=north west,align=left,text=ink,text width=3.1cm] at (11.9,5.95)
+ {Rows 1307--1314\\extend the earlier\\row 1306 up to\\$z=0.40$.};
+\node[anchor=west,text=warm,font=\bfseries\sffamily] at (11.9,3.41) {B};
+\node[anchor=north west,align=left,text=ink,text width=3.1cm] at (11.9,3.10)
+ {Row 1299 meets\\A at the single\\point $(0.08,0.40)$.};
+\end{tikzpicture}
+\end{center}
+\fig{1}{The example falls inside row 1311. The horizontal rules show
+the actual subdivisions in A. The two axes use different scales.}
+
+\head{Proof of the theorem}
+Write $X,Z$ for the settings with biases $x,z$. Give Alice's outcomes
+values $\pm1$. Let $V_X$ be the variance over Bob's outcomes of Alice's
+conditional mean in setting $X$. Define $V_Z$ in the same way.
+The local estimate of~\cite{cover,code}, with $k=1/400\,000\,000$, is
+\[
+  (\ln 2) G\ \ge\ k(z^2 V_X+x^2 V_Z).
+\]
+For marginal mean $m$ and conditional mean $t$, the corresponding
+binary laws $P_m,P_t$ satisfy
+\[
+ D_{\rm nat}(P_t\Vert P_m)
+ \le \sum_{\pm}\frac{(P_t(\pm)-P_m(\pm))^2}{P_m(\pm)}
+ =\frac{(t-m)^2}{1-m^2}.
+\]
+Indeed $\ln u\le u-1$ on positive cells, and $|m|<1$ here.
+Average over the nonempty columns to obtain
+$V_X\ge(1-x^2)(\ln2)I_X$ and the analogous bound for $Z$.
+If $x\ge a\ge0$ and $z\le b\le1$, both weights are at least $a^2(1-b^2)$.
+Hence, with $r=ka^2(1-b^2)$,
+\[
+  G\ge r(I_X+I_Z)=r(\Iab-G),\qquad G\ge\frac{r}{1+r}\Iab .
+\]
+Insert $(a,b)=(2/25,2/5)$ or $(1/25,17/40)$. The coefficients on
+page~1 follow, even when $\Iab=0$.\hfill$\square$
+
+\nextpage{example}{Two informative settings at rank two}
+Set $u=(7,1)^{\mathsf T}/\sqrt{50}$ and
+$v=(-1,7)^{\mathsf T}/\sqrt{50}$. They are orthonormal. On the span of
+$u\otimes\ket0,v\otimes\ket1$, in that order, take
+\[
+  \rho=\begin{pmatrix}2/3&\sqrt2/6\\ \sqrt2/6&1/3\end{pmatrix}
+        \oplus 0_{4}.
+\]
+The block has trace one and determinant $1/6$. Its eigenvalues
+$1/2\pm\sqrt3/6$ are positive. The cross terms vanish under either
+partial trace, so each marginal has nonzero eigenvalues $2/3,1/3$.
+
+Use the standard bases for $Q$. In $R$, take
+$(\ket0\pm\ket1)/\sqrt2$ and
+$3^{-1/2}\sum_{\ell=0}^2\omega^{j\ell}\ket\ell$ for $j=0,1,2$,
+where $\omega=e^{2\pi i/3}$. Orthogonality follows from
+$1+\omega+\omega^2=0$. The entry moduli give the squared overlaps
+$1/2,1/3$. Bob's Fourier outcomes all have probability $1/3$.
+For Alice's plus outcome, the two amplitudes against $u,v$ are
+$4/5,3/5$. Thus the conditional probability given Bob's $j$ is
+\[
+  t_j=\frac{41}{75}+\frac{4\sqrt2}{25}\cos(2\pi j/3).
+\]
+\par\smallskip{\centering
+\begin{tikzpicture}[font=\sffamily, x=1cm,y=1cm]
+\foreach \x/\text in {0/{$Q$\quad Divide by 150},7.65/{$R$\quad Divide by 3}}{
+\node[anchor=west,text=ink,font=\bfseries\sffamily] at (\x,2.74) {\text};
+\foreach \j in {0,1,2}
+ \node[text=quiet,font=\small\sffamily] at ({\x+1.8+1.97*\j},2.13) {Bob \j};}
+\foreach \x/\y/\label in {0.32/1.42/0,0.32/.53/1,7.97/1.42/+,7.97/.53/-}
+ \node[text=quiet] at (\x,\y) {$\label$};
+\foreach \x/\y/\v/\tone in {1.8/1.42/98/mint,3.77/1.42/1/peach,5.74/1.42/0/mist,
+  1.8/.53/2/peach,3.77/.53/49/mint,5.74/.53/0/mist,
+  9.45/1.42/t_0/mint,11.42/1.42/t_1/peach,13.39/1.42/t_1/peach,
+  9.45/.53/1-t_0/peach,11.42/.53/1-t_1/mint,13.39/.53/1-t_1/mint}{
+  \fill[\tone] (\x-.95,\y-.41) rectangle (\x+.95,\y+.41);
+  \node[text=ink] at (\x,\y) {$\v$};}
+\end{tikzpicture}
+\par}\smallskip
+\fig{2}{Each column gives the joint probabilities for one Bob outcome
+after dividing by the displayed denominator. In $R$, $t_1=t_2$ while
+$t_0\ne t_1$. Both tables therefore carry information.}
+
+Alice's first-outcome probabilities are $99/150$ and $41/75$, so
+$(x,z)=(7/75,8/25)$. With $h$ the binary entropy in bits, conditioning
+on Alice for $Q$ and on Bob for $R$ gives
+\[
+\begin{aligned}
+ I_Q &= h(1/3)-\tfrac{99}{150}h(1/99)-\tfrac{51}{150}h(2/51),\\
+ I_R &= h(41/75)-\tfrac13 h(t_0)-\tfrac23 h(t_1),\\
+ \Iab &= 2h(1/3)-h(1/2+\sqrt3/6).
+\end{aligned}
+\]
+\par\smallskip{\centering
+\begin{tikzpicture}[x=13cm,y=1cm,font=\small\sffamily]
+\fill[blue] (0,0) rectangle (.783378,.65);
+\fill[teal] (.783378,0) rectangle (.861326,.65);
+\fill[peach] (.861326,0) rectangle (1.092584,.65);
+\node[white] at (.39,.32) {$I_Q\ \ 0.78338$};
+\node[white] at (.82235,.32) {$I_R$};
+\node[warm] at (.97696,.32) {$G\ \ 0.23126$};
+\draw[teal] (.82235,.65)--(.82235,.83);
+\node[above,text=teal] at (.82235,.83) {$0.07795$};
+\node[anchor=west,text=ink] at (0,1.08) {Total $\Iab\simeq 1.09258$ bits};
+\end{tikzpicture}
+\par}\smallskip
+\fig{3}{Rounded lengths. The orange segment measures the loss. We find $0.231257734543<G<0.231257734544$ bits.}
+
+\nextpage{audit}{What the formal checks establish}
+The unrestricted computer-assisted proof~\cite{cover} uses 1,753
+rectangles. Each row $i$ has a matrix test $M_i$ and a disk test $D_i$.
+The former checks polynomial bounds for qutrit observables. The latter
+controls the scalar inequality for the possible conditional qubit means.
+Both read the same row. The logical form is
+\[
+ P_i=M_i\land D_i,\qquad
+ P=\bigwedge_{i=0}^{1752} P_i.
+\]
+For any checked set $S$, the equivalence $P\iff\bigwedge_{i\notin S}P_i$
+follows by considering membership in $S$. The earlier Lean theorem
+\file{StripUnion}{Combined.complete} supplies 21 rows including 1306.
+The interval proof~\cite{run} checks both sides of rows $1307$ through
+$1314$ and joins them into one theorem about $[1307,1315)$.
+This excludes address 1315. Row 1299 has separate matrix and disk proofs. All physical edges in Figure~1 are included.
+
+\head{How smaller proofs fit together}
+A large test is a tree. A leaf holds a Boolean test, and an internal
+node succeeds when both children do. A path is a list of left or
+right turns. A turn past a leaf returns a failed test. If $C(t,p)$
+means that tree $t$ succeeds at path $p$, the only join needed is
+\[
+ \frac{C(t,p\,0)\qquad C(t,p\,1)}{C(t,p)} .
+\]
+At a leaf the hypotheses are impossible. At an internal node they
+are exactly its two conjuncts. Induction on the recorded subdivisions
+shows that the tree evaluates to the original test, with each child's
+half-interval unchanged. The Lean lemmas
+\file{RowParts}{Test.join} and \file{RowParts}{exact\_row}
+implement these two steps. Joining fragments never proves a missing leaf.
+An interrupted calculation leaves its obligation open.
+
+\head{Independent check of the example}
+The ancillary program \texttt{anc/rows\_example.py} recomputes both
+tables in $\mathbb Q(\sqrt2,\sqrt{-3})$. It brackets square roots by
+integer squaring and uses monotonicity of $h$ on either side of $1/2$.
+After rescaling a logarithm to $1\le y\le2$, put $v=(y-1)/(y+1)$.
+Integrating the geometric series for $2/(1-v^2)$ gives
+\[
+ 0\le \ln y-2\sum_{j=0}^{21}\frac{v^{2j+1}}{2j+1}
+ \le \frac{2v^{45}}{45(1-v^2)}.
+\]
+The same enclosure at $y=2$ converts the answer to bits.
+
+\hypertarget{refs}{}
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{cover} N.~Abdul-Hadi, \href{\mainpaper}{\emph{Complementary quantum
+correlations on a qubit and a qutrit}}, preprint (2026), Sections 7--9.
+\bibitem{code} N.~Abdul-Hadi, \href{\source}{\emph{Lean 4 proofs for
+complementary correlations}}, in particular \file{ClosedSubcover}{Band.information}
+and \file{UniformInformation}{Relative.uniform}, Lean 4.19.0.
+\bibitem{run} N.~Abdul-Hadi, \href{\base/actions/runs/52969315086}{\emph{Kernel
+verification of rows 1307 through 1314}}, source revision
+\href{\base/commit/a980ea4d623cdba6dd35a61033819e0b80bf006e}{\texttt{a980ea4}} (2026).
+\end{thebibliography}
+Nazeeh Abdul-Hadi directed the project. OpenAI Codex developed the
+arguments, implemented the formal and numerical checks across the
+collaborating sessions, and prepared the text and figures.\par}
+\end{document}
