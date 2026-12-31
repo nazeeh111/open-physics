@@ -293,3 +293,34 @@ example : ⌈73780 * (3758112881/(3758096384:ℝ))^2⌉₊ = 73781 :=
 #print axioms PQSP.Angles.excursion
 #check PQSP.Angles.range_bound
 #print axioms PQSP.Angles.range_bound
+
+#check PQSP.Lift.denom_pos
+#print axioms PQSP.Lift.denom_pos
+#check PQSP.Lift.vertical_pos
+#print axioms PQSP.Lift.vertical_pos
+#check PQSP.Lift.disk
+#print axioms PQSP.Lift.disk
+#check PQSP.Lift.vert_deriv
+#print axioms PQSP.Lift.vert_deriv
+#check PQSP.Lift.horiz_deriv
+#print axioms PQSP.Lift.horiz_deriv
+#check PQSP.Lift.gain
+#print axioms PQSP.Lift.gain
+#check PQSP.Lift.budget_deriv
+#print axioms PQSP.Lift.budget_deriv
+#check PQSP.Lift.budget_monotone
+#print axioms PQSP.Lift.budget_monotone
+#check PQSP.Lift.circle
+#print axioms PQSP.Lift.circle
+#check PQSP.Lift.chord
+#print axioms PQSP.Lift.chord
+#check PQSP.Lift.paired_quadratic
+#print axioms PQSP.Lift.paired_quadratic
+#check PQSP.Lift.estimate_end
+#print axioms PQSP.Lift.estimate_end
+#check PQSP.Lift.mean_bound
+#print axioms PQSP.Lift.mean_bound
+#check PQSP.Lift.split_witness
+#print axioms PQSP.Lift.split_witness
+#check PQSP.Lift.exchange
+#print axioms PQSP.Lift.exchange
