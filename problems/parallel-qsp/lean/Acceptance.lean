@@ -266,3 +266,30 @@ example : ⌈73780 * (3758112881/(3758096384:ℝ))^2⌉₊ = 73781 :=
 #print axioms PQSP.Lines.intersection
 #check PQSP.Lines.large_norm
 #print axioms PQSP.Lines.large_norm
+
+#check PQSP.Angles.chord_algebra
+#print axioms PQSP.Angles.chord_algebra
+#check PQSP.Angles.chord_log
+#print axioms PQSP.Angles.chord_log
+#check PQSP.Angles.mass_order
+#print axioms PQSP.Angles.mass_order
+#check PQSP.Angles.outer_deficit
+#print axioms PQSP.Angles.outer_deficit
+#check PQSP.Angles.gap
+#print axioms PQSP.Angles.gap
+#check PQSP.Angles.middle
+#print axioms PQSP.Angles.middle
+#check PQSP.Angles.collision
+#print axioms PQSP.Angles.collision
+#check PQSP.Angles.choose_bit
+#print axioms PQSP.Angles.choose_bit
+#check PQSP.Angles.choose_step
+#print axioms PQSP.Angles.choose_step
+#check PQSP.Angles.zero_annulus
+#print axioms PQSP.Angles.zero_annulus
+#check PQSP.Angles.log_budget
+#print axioms PQSP.Angles.log_budget
+#check PQSP.Angles.excursion
+#print axioms PQSP.Angles.excursion
+#check PQSP.Angles.range_bound
+#print axioms PQSP.Angles.range_bound

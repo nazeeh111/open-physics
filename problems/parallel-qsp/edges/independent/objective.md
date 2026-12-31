@@ -1,0 +1,1 @@
+Verify the order of all 35 splits on the fixed eight-root rational input near the ends of [-1,1]. The candidate has two rows with one-based indices, absolute slope numerator and bounds on 10^12(K-1). The sufficient trial count uses ceil(73780*4*K^4).

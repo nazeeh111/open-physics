@@ -1,0 +1,2667 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.8in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{282F3A}
+\definecolor{ember}{HTML}{B33C19}
+\definecolor{ocean}{HTML}{235C77}
+\definecolor{stone}{HTML}{5A6471}
+\definecolor{rulegray}{HTML}{CBD0D5}
+\tikzset{hot/.style={draw=ember,line width=1.5pt},
+  other/.style={draw=ocean,line width=1pt,dash pattern=on 5pt off 3pt},
+  guide/.style={draw=rulegray,line width=.4pt},
+  leader/.style={draw=stone,line width=.5pt}}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={The one-half exponent for splitting a polynomial with roots on an interval}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cheb}{\mathcal C}
+\newcommand{\cost}{\mathcal K}
+\newcommand{\As}{\mathcal A}
+\newcommand{\Wgt}{\mathcal W}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arsh}{\operatorname{arsinh}}
+\DeclareMathOperator{\sech}{sech}
+\numberwithin{equation}{section}
+\raggedbottom
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.8}
+\renewcommand{\textfraction}{.16}
+\DeclareMathOperator{\arctanh}{arctanh}
+\setlength{\emergencystretch}{2em}
+
+\title[Splitting a polynomial with roots on an interval]{The one-half exponent for splitting a polynomial\\
+with roots on an interval}
+\author{Nazeeh Abdul-Hadi}
+\date{December 2026}
+\keywords{Polynomial factorization, logarithmic potentials, discrepancy,
+uniform norms, parallel quantum signal processing}
+
+\begin{document}
+\begin{abstract}
+Given a polynomial of degree $n$, split its roots into two
+groups of sizes differing by at most one. How large can the
+product of the two factor norms on $[-1,1]$ be, relative to
+the original norm, if we choose the split optimally?
+We prove that the worst ratio for roots in the interval is
+$n^{1/2+o(1)}$. No spacing or multiplicity condition is needed.
+The exponent persists for nonreal roots of angular height
+at most $n^{-1+o(1)}$. The proof balances the difference
+of the two log magnitudes at a sequence of observation scales.
+In a separate family near the two endpoints, deciding whether
+the cost is one is NP-complete for simple rational roots
+specified by their slopes. A slope calculation gives a
+second-order relative guarantee on the log cost, and an
+eight-root example shows why a further check can be necessary.
+\end{abstract}
+\maketitle
+
+\section{When the two maxima separate}
+
+Write $\|P\|=\max_{-1\le x\le1}|P(x)|$. Two factors
+can be large in different places. The maximum of their
+product can therefore be much smaller than the product of
+their maxima. Suppose we know the product and can decide
+which roots go together. Define
+\[
+ K_2(P)=\min_{\substack{P=FG\\ |\deg F-\deg G|\le1}}
+               \frac{\|F\|\|G\|}{\|P\|},\qquad
+ W_I(n)=\sup_{\deg P=n,\ \mathrm{roots}(P)\subset[-1,1]} K_2(P).
+\]
+All polynomials may have complex coefficients. Each occurrence
+of a repeated root can be assigned separately.
+The minimum exists, since rescaling the factors inversely
+does not change the ratio and only finitely many assignments
+remain. The lower bound one follows by evaluating both
+factors at a maximum of $|P|$.
+
+\begin{theorem}\label{overview}
+For every $\xi>0$ there is a $C_\xi<\infty$ such that
+\begin{equation}\label{headline}
+          \sqrt n\le W_I(n)\le C_\xi n^{1/2+\xi}
+                               \qquad(n\ge2).
+\end{equation}
+In particular $\log W_I(n)/\log n\to 1/2$.
+\end{theorem}
+
+The distinction between an exponent and a constant matters.
+The estimate allows an unbounded factor of order $n^{o(1)}$.
+A four-location construction already gives
+$(3.68343057\ldots+o(1))\sqrt n$ \cite[Theorem~6.2]{EP}.
+Here we give a short lower example with just two locations.
+The new bound here is the upper estimate for \emph{any} list in
+the interval, including unequal spacings on arbitrarily many
+scales. The proof is asymptotic. It gives no practical
+value of $C_\xi$.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,text=ink,line cap=round,line join=round]
+\node[anchor=west] at (16.00,150.00) {\textbf{Full product}};
+\node[anchor=east,font=\footnotesize] at (18.00,22.00) {0};
+\draw[guide] (24.00,22.00) -- (191.00,22.00);
+\node[anchor=east,font=\footnotesize] at (18.00,55.00) {1};
+\draw[guide] (24.00,55.00) -- (191.00,55.00);
+\node[anchor=east,font=\footnotesize] at (18.00,88.00) {2};
+\draw[guide] (24.00,88.00) -- (191.00,88.00);
+\node[anchor=east,font=\footnotesize] at (18.00,121.00) {3};
+\draw[guide] (24.00,121.00) -- (191.00,121.00);
+\node[font=\footnotesize] at (24.00,10.00) {$-1$};
+\node[font=\footnotesize] at (107.50,10.00) {$0$};
+\node[font=\footnotesize] at (191.00,10.00) {$1$};
+\node[anchor=west] at (228.00,150.00) {\textbf{Two factors}};
+\node[anchor=east,font=\footnotesize] at (230.00,22.00) {0};
+\draw[guide] (236.00,22.00) -- (403.00,22.00);
+\node[anchor=east,font=\footnotesize] at (230.00,55.00) {1};
+\draw[guide] (236.00,55.00) -- (403.00,55.00);
+\node[anchor=east,font=\footnotesize] at (230.00,88.00) {2};
+\draw[guide] (236.00,88.00) -- (403.00,88.00);
+\node[anchor=east,font=\footnotesize] at (230.00,121.00) {3};
+\draw[guide] (236.00,121.00) -- (403.00,121.00);
+\node[font=\footnotesize] at (236.00,10.00) {$-1$};
+\node[font=\footnotesize] at (319.50,10.00) {$0$};
+\node[font=\footnotesize] at (403.00,10.00) {$1$};
+\draw[draw=ink,line width=1.4pt] plot coordinates {(24.00,22.00)(25.39,24.40)(26.78,26.20)(28.18,27.48)(29.57,28.35)
+(30.96,28.89)(32.35,29.15)(33.74,29.20)(35.13,29.09)(36.52,28.85)
+(37.92,28.52)(39.31,28.12)(40.70,27.69)(42.09,27.24)(43.48,26.77)
+(44.88,26.32)(46.27,25.88)(47.66,25.45)(49.05,25.06)(50.44,24.69)
+(51.83,24.34)(53.23,24.03)(54.62,23.75)(56.01,23.50)(57.40,23.28)
+(58.79,23.08)(60.18,22.91)(61.58,22.76)(62.97,22.63)(64.36,22.52)
+(65.75,22.42)(67.14,22.34)(68.53,22.28)(69.92,22.22)(71.32,22.17)
+(72.71,22.14)(74.10,22.11)(75.49,22.08)(76.88,22.06)(78.28,22.05)
+(79.67,22.03)(81.06,22.03)(82.45,22.02)(83.84,22.01)(85.23,22.01)
+(86.62,22.01)(88.02,22.00)(89.41,22.00)(90.80,22.00)(92.19,22.00)
+(93.58,22.00)(94.97,22.00)(96.37,22.00)(97.76,22.00)(99.15,22.00)
+(100.54,22.00)(101.93,22.00)(103.33,22.00)(104.72,22.00)(106.11,22.00)
+(107.50,22.00)(108.89,22.00)(110.28,22.00)(111.67,22.00)(113.07,22.00)
+(114.46,22.00)(115.85,22.00)(117.24,22.00)(118.63,22.00)(120.03,22.00)
+(121.42,22.00)(122.81,22.00)(124.20,22.00)(125.59,22.00)(126.98,22.00)
+(128.38,22.00)(129.77,22.00)(131.16,22.00)(132.55,22.00)(133.94,22.00)
+(135.33,22.00)(136.72,22.00)(138.12,22.00)(139.51,22.00)(140.90,22.00)
+(142.29,22.00)(143.68,22.00)(145.07,22.00)(146.47,22.00)(147.86,22.01)
+(149.25,22.01)(150.64,22.02)(152.03,22.03)(153.43,22.04)(154.82,22.05)
+(156.21,22.08)(157.60,22.11)(158.99,22.15)(160.38,22.20)(161.78,22.27)
+(163.17,22.36)(164.56,22.48)(165.95,22.63)(167.34,22.83)(168.73,23.07)
+(170.12,23.38)(171.52,23.77)(172.91,24.26)(174.30,24.85)(175.69,25.59)
+(177.08,26.49)(178.47,27.59)(179.87,28.93)(181.26,30.54)(182.65,32.49)
+(184.04,34.82)(185.43,37.60)(186.82,40.92)(188.22,44.86)(189.61,49.51)
+(191.00,55.00)};
+\draw[draw=ocean,line width=1.45pt] plot coordinates {(236.00,22.00)(237.39,22.72)(238.78,23.36)(240.18,23.91)(241.57,24.40)
+(242.96,24.81)(244.35,25.17)(245.74,25.46)(247.13,25.70)(248.53,25.89)
+(249.92,26.03)(251.31,26.14)(252.70,26.20)(254.09,26.24)(255.48,26.24)
+(256.88,26.21)(258.27,26.16)(259.66,26.09)(261.05,25.99)(262.44,25.89)
+(263.83,25.77)(265.23,25.63)(266.62,25.49)(268.01,25.34)(269.40,25.18)
+(270.79,25.02)(272.18,24.86)(273.57,24.69)(274.97,24.53)(276.36,24.36)
+(277.75,24.20)(279.14,24.04)(280.53,23.89)(281.93,23.74)(283.32,23.59)
+(284.71,23.45)(286.10,23.32)(287.49,23.19)(288.88,23.07)(290.27,22.96)
+(291.67,22.85)(293.06,22.75)(294.45,22.66)(295.84,22.58)(297.23,22.50)
+(298.62,22.43)(300.02,22.37)(301.41,22.31)(302.80,22.26)(304.19,22.22)
+(305.58,22.18)(306.98,22.14)(308.37,22.11)(309.76,22.09)(311.15,22.07)
+(312.54,22.05)(313.93,22.04)(315.32,22.03)(316.72,22.02)(318.11,22.01)
+(319.50,22.01)(320.89,22.00)(322.28,22.00)(323.68,22.00)(325.07,22.00)
+(326.46,22.00)(327.85,22.00)(329.24,22.00)(330.63,22.00)(332.02,22.00)
+(333.42,22.00)(334.81,22.00)(336.20,22.00)(337.59,22.00)(338.98,22.00)
+(340.38,22.01)(341.77,22.01)(343.16,22.02)(344.55,22.03)(345.94,22.05)
+(347.33,22.07)(348.73,22.09)(350.12,22.13)(351.51,22.17)(352.90,22.22)
+(354.29,22.28)(355.68,22.36)(357.07,22.45)(358.47,22.55)(359.86,22.68)
+(361.25,22.82)(362.64,22.99)(364.03,23.19)(365.43,23.41)(366.82,23.66)
+(368.21,23.95)(369.60,24.27)(370.99,24.64)(372.38,25.05)(373.77,25.50)
+(375.17,26.01)(376.56,26.58)(377.95,27.20)(379.34,27.89)(380.73,28.65)
+(382.12,29.49)(383.52,30.40)(384.91,31.40)(386.30,32.49)(387.69,33.67)
+(389.08,34.96)(390.48,36.36)(391.87,37.87)(393.26,39.50)(394.65,41.27)
+(396.04,43.17)(397.43,45.21)(398.82,47.41)(400.22,49.77)(401.61,52.30)
+(403.00,55.00)};
+\draw[draw=ember,line width=1.35pt,dash pattern=on 4pt off 2pt] plot coordinates {(236.00,140.60)(237.39,132.08)(238.78,124.07)(240.18,116.53)(241.57,109.44)
+(242.96,102.78)(244.35,96.53)(245.74,90.68)(247.13,85.20)(248.53,80.08)
+(249.92,75.29)(251.31,70.82)(252.70,66.66)(254.09,62.79)(255.48,59.19)
+(256.88,55.85)(258.27,52.76)(259.66,49.89)(261.05,47.24)(262.44,44.80)
+(263.83,42.55)(265.23,40.48)(266.62,38.58)(268.01,36.84)(269.40,35.25)
+(270.79,33.80)(272.18,32.48)(273.57,31.28)(274.97,30.20)(276.36,29.21)
+(277.75,28.33)(279.14,27.53)(280.53,26.81)(281.93,26.18)(283.32,25.61)
+(284.71,25.10)(286.10,24.65)(287.49,24.26)(288.88,23.92)(290.27,23.61)
+(291.67,23.35)(293.06,23.12)(294.45,22.93)(295.84,22.76)(297.23,22.62)
+(298.62,22.50)(300.02,22.40)(301.41,22.31)(302.80,22.24)(304.19,22.19)
+(305.58,22.14)(306.98,22.11)(308.37,22.08)(309.76,22.06)(311.15,22.04)
+(312.54,22.03)(313.93,22.02)(315.32,22.01)(316.72,22.01)(318.11,22.00)
+(319.50,22.00)(320.89,22.00)(322.28,22.00)(323.68,22.00)(325.07,22.00)
+(326.46,22.00)(327.85,22.00)(329.24,22.00)(330.63,22.00)(332.02,22.00)
+(333.42,22.00)(334.81,22.00)(336.20,22.00)(337.59,22.00)(338.98,22.00)
+(340.38,22.00)(341.77,22.00)(343.16,22.01)(344.55,22.01)(345.94,22.02)
+(347.33,22.02)(348.73,22.04)(350.12,22.05)(351.51,22.07)(352.90,22.10)
+(354.29,22.13)(355.68,22.18)(357.07,22.23)(358.47,22.29)(359.86,22.37)
+(361.25,22.47)(362.64,22.58)(364.03,22.72)(365.43,22.88)(366.82,23.07)
+(368.21,23.29)(369.60,23.54)(370.99,23.83)(372.38,24.16)(373.77,24.54)
+(375.17,24.98)(376.56,25.47)(377.95,26.02)(379.34,26.64)(380.73,27.33)
+(382.12,28.10)(383.52,28.97)(384.91,29.92)(386.30,30.98)(387.69,32.15)
+(389.08,33.44)(390.48,34.85)(391.87,36.41)(393.26,38.10)(394.65,39.96)
+(396.04,41.98)(397.43,44.18)(398.82,46.57)(400.22,49.16)(401.61,51.97)
+(403.00,55.00)};
+\fill[ink] (191.00,55.00) circle (2.30pt);
+\node[] at (147.00,67.00) {$\|P\|=1$};
+\fill[ember] (236.00,140.60) circle (2.50pt);
+\node[anchor=west,text=ember] at (247.00,133.00) {$\|G\|\simeq3.59$};
+\node[text=ocean] at (354.00,67.00) {$\|F\|=1$};
+\fill[ocean] (403.00,55.00) circle (2.30pt);
+\node[fill=white] at (88.00,112.00) {$P=t z^9$};
+\node[] at (88.00,94.00) {$t=(1+x)/2$};
+\node[] at (88.00,77.00) {$z=(1+b)t-b$};
+\end{tikzpicture}
+\caption{One exceptional root forces a loss. Take $b=10^{1/9}$.
+The full product has its largest magnitude at $x=1$.
+The only balanced split up to order gives $F=t z^4$
+and $G=z^5$. The dashed factor peaks at $x=-1$.
+All curves show absolute values on the same scale.}\label{fig:split}
+\end{figure}
+
+\subsection{Two further results}
+An angular height is measured in units of $\pi$ in this
+paper. Write $z=\cos(\pi(a+\mathrm i b))$ up to conjugation,
+with $0\le a\le1$, $b\ge0$. Thus zero height means a root in
+the interval. Theorem~\ref{thickening} allows all heights to
+be positive and gives
+\[
+              K_2(P)\le C_\xi n^{1/2+\xi}
+                          \max(1,nw)^C
+\]
+for heights at most $w\le1$, with absolute $C$.
+This proves the same exponent under the cap
+$w=n^{-1+o(1)}$. It leaves the sharp exponent for arbitrary
+complex roots open.
+
+For computation, Sections~\ref{sec:slope}--\ref{sec:solver}
+take an independent route. If the roots are just inside
+the two ends and the full product peaks at zero, derivatives
+at zero can be much easier to compare than maxima.
+We identify a family where the slope of one factor gives
+two-sided relative bounds on the logarithmic cost.
+We also show by a perturbation why the two minimizers can
+disagree. The accompanying programs implement this finite
+method. They do not implement the limiting construction.
+
+\subsection{The direct parallel experiment}
+Let $R$ be real of degree $2n$, nonnegative on the line and
+of norm one on the interval. Take one root from each conjugate
+pair and half of each real multiplicity to form a monic $P$.
+Then $R=|P|^2/\|P\|^2$ on the real line.
+In any identity $R=|F|^2|G|^2$, compare multiplicities in
+$R=FF^*GG^*$, where $F^*(z)=\overline{F(\bar z)}$ and
+similarly for $G$. Each conjugate pair or real double root
+must be assigned to one of the two factors. Conjugation of
+individual roots preserves real-axis magnitudes. The leading
+scales have prescribed product of moduli. Thus, under the cap
+$\lceil n/2\rceil$, the least product of the two norms is
+precisely $K_2(P)$.
+
+In the model of Martyn, Rossi, Cheng, Liu and Chuang
+\cite[Theorem~3.2]{Martyn}, suppose the two normalized
+amplitude filters are available. For a density matrix $\rho$,
+a cyclic permutation test on the two outputs gives a bounded
+observation, assigning zero to a failed attempt. Its mean is
+$\operatorname{tr}(\rho^2 R(\rho))/K^2$ when the original norm
+product is $K$. This follows by substituting $F/\|F\|$ and
+$G/\|G\|$ in the two unnormalized output states and taking the
+trace of their product. The common amplitude multiplier for
+recovering the desired trace is $K^2$, so the sufficient trial
+bound for independent observations scales as $K^4$ at fixed
+accuracy and confidence. Equation~\eqref{headline} gives worst
+multiplier $n^{2+o(1)}$ in this prescription for interval roots.
+It gives no lower bound on the variance of a particular device.
+
+The original work already has polynomial measurement guarantees
+at fixed width using sums \cite[Section~4]{Martyn}.
+We require a \emph{single} exact product throughout the
+factorization problem. The signal is one real variable.
+Multivariable signal synthesis concerns a different question.
+Muramatsu, Senda and Kawachi \cite{MSK} report numerical
+measurement-cost comparisons on an entropy approximation.
+The public abstract does not specify the coefficients needed
+to replay their comparison. We use independently defined inputs.
+
+\subsection{Earlier bounds}
+For prescribed factors the loss can be exponential even on
+an interval \cite{B,PR}. With the freedom to assign roots,
+the first polynomial bound \cite{Direct} applies without root
+restrictions. More recent bounds by the author at unrestricted
+complex roots give $C n^{1-a}$ with some absolute $a>0$
+\cite{Save}. For $k$ factors at equal degree $q$, the
+corresponding upper bound is $(Cq^{1-a})^{k-1}$.
+Even for real roots, earlier bounds using angular meshes
+or counts of intervals require additional hypotheses to give
+the exponent in \eqref{headline} \cite{EP,SP,Mesh}.
+The sharp exponents in \cite{Sparse} concern few occurrences
+near the interval, allowing many at a distance.
+Here every occurrence may be on the interval. The sharp
+constants in \cite{Packets} require a bounded number of
+exceptions to a vertical strip. Neither restriction is used
+in Theorem~\ref{overview}.
+
+\subsection{How to read the proof}
+The purpose of a sign is to choose a factor.
+The sum of the two log magnitudes is fixed, so we can work
+with their difference. Three observations drive the argument.
+
+\begin{enumerate}
+\item \textbf{Look at a sequence of radii.}
+At an observation point, move just far enough off the line
+to avoid singular logarithms. This defines the probe in
+Section~\ref{sec:probe}. A root far enough from every probe
+can sometimes be moved between the two factors in groups.
+Section~\ref{sec:feedback} makes these changes in whole
+numbers and controls their effects at other tests.
+\item \textbf{Ask what happens without such a group.}
+Between two low probes the polynomial must have many roots.
+This is the chord estimate. Under magnification the possible
+limiting sets of low probes reduce to a point, a half-line
+on either side or the whole line at almost all remaining
+scales (Section~\ref{sec:limits}).
+\item \textbf{Use the local geometry.}
+For an isolated point a signing chosen once for the entire
+root list makes the contributions have the same weak sign
+(Section~\ref{sec:oriented}). The local mass then pays for
+the change. For a line or a half-line we cancel that change
+with a smooth function (Section~\ref{sec:flux}).
+The integer construction in Section~\ref{sec:supply} realizes
+all such functions together. Section~\ref{sec:proof} adds the
+estimates, treating both parities of $n$.
+\end{enumerate}
+
+The limiting argument first fixes an error tolerance.
+Constants can be very large at that tolerance. We use
+$A\lesssim B$ for $A\le C B$ with a constant independent of
+the degree and of the root list. Subscripts indicate additional
+fixed parameters. Whenever an error is multiplied by $\log n$
+we specify the choices making its coefficient small.
+
+\section{Angular probes and a chord inequality}\label{sec:probe}
+
+Throughout the proof let $P$ be monic of degree $n$, with all its
+roots in $[-1,1]$. Write them as $\cos(\pi a_i)$, $0\le a_i\le1$,
+and let $\Lambda$ consist of the real numbers
+\[
+              2k+a_i,\quad 2k-a_i\qquad(k\in\mathbb Z).
+\]
+This is a list, with both occurrences counted at a coincidence.
+We work on the whole line with period two. Set
+$T=\log(10n)$ and use natural logarithms except for $\log_2$.
+Put
+\[
+ U(x,y)=\log|P(\cos(\pi(x+\mathrm iy)))|-\log\|P\|,\qquad
+ m_x(r)=\sum_{z\in\Lambda}\frac{r^2}{r^2+(x-z)^2}.
+\]
+By the cosine difference identity and the sine product, differences
+of $U$ are differences of sums of ordinary log distances to $\Lambda$.
+For horizontal displacements pair the positive and negative periods.
+After the linear terms all tails converge absolutely.
+The identities also hold in local integrals by integrability of
+the logarithm at each point of the list.
+
+There is a unique $h(x)>0$ with $U(x,h(x))=1$.
+Indeed $U(x,0)\le0$ and the moduli in both sine factors
+increase strictly to infinity with $y\ge0$. The function $h$ is
+continuous, even and periodic. It is bounded above by an absolute
+constant by the cosine formula and $\|P\|\le 2^n$.
+It is bounded below by $1/(\pi n)$, since
+$U(x,y)\le n\pi |y|$. For the latter bound multiply the Laurent
+polynomial in $w=\exp(\mathrm i\pi(x+\mathrm iy))$ by $w^n$
+and apply the maximum principle for $|w|\le1$, then use reflection.
+Write $D_x(t)=|x+\mathrm ih(x)-t|$ and
+\[
+                  d(t)=\min_x D_x(t).
+\]
+This clearance is even, periodic and $1$-Lipschitz.
+Its calculation on $[0,1]$ needs only $0\le x\le1$.
+
+For signs $\sigma_i=\pm1$, give all the images of $a_i$ the same
+sign. Put
+\[
+  \mathcal L(x)=-\sum_i \sigma_i
+         \log|\cos(\pi(x+\mathrm ih(x)))-\cos(\pi a_i)|.
+\]
+Group the original linear factors according to these signs.
+Both group moduli at $\cos(\pi x)$ are bounded by their
+respective values at the probe. Thus the cost of the split obeys
+\begin{equation}\label{probe-cost}
+ \log\frac{\|P_+\|\|P_-\|}{\|P\|}
+ \le 1+\tfrac12\left(\max_{[0,1]}\mathcal L-
+                            \min_{[0,1]}\mathcal L\right).
+\end{equation}
+The minus sign makes a positive excess of nearby roots give a
+positive contribution as the observation radius decreases.
+A kernel for one original occurrence is, before this minus sign,
+the sum of the three logs at $a_i,-a_i,2-a_i$, plus a smooth
+function of $a_i$. The smooth part and its first two derivatives
+are uniformly bounded for $0\le x,a_i\le1$ and the bounded heights
+above. Divide the first sine factor by $x+\mathrm ih-a_i$ and the
+second by $(x+\mathrm ih+a_i)(x+\mathrm ih+a_i-2)$.
+The quotients are nonvanishing after the removable zeros
+are filled in.
+
+\begin{lemma}\label{angular-pop}
+Uniformly for $2h(x)\le r\le 4$,
+\[
+ m_x(r)\gtrsim r/h(x),\qquad
+ m_t(w)\lesssim (w/r)m_x(r)
+ \quad (|t-x|\le r/4,\ h(t)\le w\le r/8).
+\]
+Also $m_x(4)\lesssim n$ and
+$d\log m_x(r)/d\log r\in[0,2]$.
+\end{lemma}
+\begin{proof}
+The last statements follow by summation and differentiation.
+We include the argument for the local bounds, adapted from
+the semicircle estimates of \cite[Section~5]{ST}. Write
+$V(r)=U(x,r)$. Then $V(r)\ge1+3m_x(r)/8$ by comparison with
+$h(x)$ and $-\log(1-s)\ge s$. Average $U(t,0)$ on the segment
+$r/2\le t-x\le r$ or on its reflection. For roots farther than
+$10r$ from $x$, expand the logs at $x$. Against $V(r)$, their
+sum is a horizontal linear term $B(t-x)$ with error $O(m_x(r))$.
+Choose the sign of the segment making the linear term nonnegative.
+Each nearer root loses at most a constant in the average by
+rescaling, and there are $O(m_x(r))$ of them. Since the average
+is nonpositive, $V(r)+r|B|\lesssim m_x(r)$.
+On the upper semicircle of radius $r$ the same expansion holds,
+and each near term is at most a constant above its value in $V(r)$.
+Consequently the arc values are bounded above by $C m_x(r)$.
+
+In the upper half disk compare with the harmonic function with
+this constant value on the arc and zero on the diameter.
+By odd reflection of the data and the disk Poisson formula,
+$U(t,y)\le C m_x(r)y/r$ on the concentric upper half disk of
+radius $r/2$. The corner values do not affect the bound, and real
+zeros only decrease the boundary data. Take $(x,h(x))$ for the
+first assertion and $(t,2w)$ for the second, using the preceding
+lower bound for $U(t,2w)$.
+\end{proof}
+
+\begin{lemma}[A chord between two probes]\label{chord}
+There exist absolute $c_*,c_1>0$ such that, for $0<g\le2$,
+\[
+ h(s-g),h(s+g)\le c_* g
+ \quad\Longrightarrow\quad
+ \#\{z\in\Lambda:|z-s|<0.99g\}\ge c_1 m_s(g).
+\]
+\end{lemma}
+\begin{proof}
+Compare the real mean over $[s-g/20,s+g/20]$ with the mean of
+the two probe values. The former is at most zero and the latter
+one. After rescaling set $w=(z-s)/g$ for an occurrence.
+For $|w|\ge0.99$ the real average of its log, less $\log g$,
+is at least $\log|w|-0.01/w^2$ by the Taylor series paired at
+opposite points. With $c_*=10^{-3}$ the probe average less
+$\log g$ is at most
+\[
+ \frac14\log\big((w^2-1)^2+2c_*^2(w^2+1)+c_*^4\big)
+          \le\log|w|-0.2/w^2.
+\]
+Thus these terms gain at least a constant times $1/(1+w^2)$.
+The remaining terms can each lose at most an absolute constant
+by integrability. This proves the claim.
+\end{proof}
+
+We will use another elementary comparison without comment.
+If $|t-x|\le C r$ and $0<w\le r$, comparison term by term
+gives $m_t(w)\gtrsim_C(w/r)^2 m_x(r)$. The reverse comparison
+at comparable radii holds by symmetry.
+
+\section{What remains when no large group is nearby}\label{sec:limits}
+
+In this section all hits and block counts refer to tests
+$x\in[0,1]$ and $0<r\le1$, even when we examine the periodic
+data on the whole line. Mark a finite set $\mathcal P\subset[0,1]$. Its elements will be
+positions at which a bounded even change of sign total is available.
+We need just the following hypothesis for now.
+For any fixed $0<c<C$ there are at most $O_{c,C}(T^{1000})$
+occurrences in
+\[
+       |z-x|\le Cr,\qquad c r\le d(z)\le Cr
+\]
+if there is no marked position or image within $2Cr$ of $x$
+of clearance in $[c r/2,2Cr]$. Here and below an image is taken
+in the same sense as in $\Lambda$. Call this the \emph{supply condition}.
+For tests in $[0,1]$ folding a marked image back into $[0,1]$
+does not increase the distance to the test.
+
+Write $r_i=2^{-i}$, take $J=\lceil\log_2(10n)\rceil+2$ and set
+$N_x=\#\{0\le j<J:2^{-j}\ge h(x)\}$. In applying
+Lemma~\ref{feedback} we may discard probes with $h(x)>1$ by
+using $N_x=0$ there. Their signed sums will be bounded directly.
+Use a fixed integer $H\ge1$. Consider consecutive blocks of $H$
+dyadic indices beginning at multiples of $H$, within
+$[0,N_x)$. We give a criterion for deciding which blocks
+can be paid for by hits. To be precise, an index $i$ counts as a hit if a marked
+position has clearance between $2^{-i}$ and $2^{1-i}$ (upper
+end excluded) and lies within $F 2^{-i}$ of $x$ for a fixed
+$F$. Write $H_x(i)$ for the indicator. For a block starting at
+$j$ put
+$R=2^{-j}$ and consider
+\begin{equation}\label{scene}
+                 w_j(t)=d(x+Rt)/R,\qquad t\in\mathbb R .
+\end{equation}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,text=ink,line cap=round,line join=round]
+\node[font=\footnotesize] at (52.00,100.00) {\textbf{Whole line}};
+\draw[guide] (11.00,43.00) -- (93.00,43.00);
+\draw[guide] (52.00,38.00) -- (52.00,82.00);
+\node[font=\footnotesize] at (52.00,31.00) {$0$};
+\draw[draw=ocean,line width=3pt] (11.00,43.00) -- (93.00,43.00);
+\fill[ocean] (52.00,43.00) circle (2.80pt);
+\node[font=\footnotesize,text=stone] at (52.00,11.00) {Smooth both sides};
+\node[font=\footnotesize] at (156.00,100.00) {\textbf{Right ray}};
+\draw[guide] (115.00,43.00) -- (197.00,43.00);
+\draw[guide] (156.00,38.00) -- (156.00,82.00);
+\node[font=\footnotesize] at (156.00,31.00) {$0$};
+\draw[draw=ocean,line width=3pt] (156.00,43.00) -- (197.00,43.00);
+\fill[ocean] (156.00,43.00) circle (2.80pt);
+\draw[draw=ember,line width=1.3pt] (156.00,43.00) -- (115.00,78.00);
+\node[font=\footnotesize,text=stone] at (156.00,11.00) {Correct the edge};
+\node[font=\footnotesize] at (260.00,100.00) {\textbf{Left ray}};
+\draw[guide] (219.00,43.00) -- (301.00,43.00);
+\draw[guide] (260.00,38.00) -- (260.00,82.00);
+\node[font=\footnotesize] at (260.00,31.00) {$0$};
+\draw[draw=ocean,line width=3pt] (219.00,43.00) -- (260.00,43.00);
+\fill[ocean] (260.00,43.00) circle (2.80pt);
+\draw[draw=ember,line width=1.3pt] (260.00,43.00) -- (301.00,78.00);
+\node[font=\footnotesize,text=stone] at (260.00,11.00) {Correct the edge};
+\node[font=\footnotesize] at (364.00,100.00) {\textbf{Point}};
+\draw[guide] (323.00,43.00) -- (405.00,43.00);
+\draw[guide] (364.00,38.00) -- (364.00,82.00);
+\node[font=\footnotesize] at (364.00,31.00) {$0$};
+\fill[ocean] (364.00,43.00) circle (2.80pt);
+\draw[draw=ember,line width=1.3pt] (364.00,43.00) -- (323.00,78.00);
+\draw[draw=ember,line width=1.3pt] (364.00,43.00) -- (405.00,78.00);
+\node[font=\footnotesize,text=stone] at (364.00,11.00) {Use the mass ratio};
+\end{tikzpicture}
+\caption{What the proof sees after rescaling around a test.
+Blue marks the zero set of the limiting clearance.
+The rising sides indicate positive values schematically.
+The compactness argument classifies the zero sets only.
+Other shapes can occur at exceptional scales.}\label{fig:shapes}
+\end{figure}
+
+\begin{lemma}\label{typical}
+Suppose that a designation of blocks as bad has the
+following property. Along every sequence with $n\to\infty$,
+$R\to0$, $R/h(x)\ge\exp(5\sqrt T)$, and
+\begin{equation}\label{no-mark}
+ \text{no marked image with }
+ |p-x|\le A R,\quad A^{-1} R\le d(p)\le A R
+\end{equation}
+eventually for each fixed $A>1$, take any locally uniform limit
+$w$ of \eqref{scene}. If its zero set is the line, either
+closed half-line with end zero, or just $\{0\}$, the blocks are
+eventually good along this convergent sequence.
+
+Then, for every $\eta>0$, there are fixed $F,C$ such that on
+any consecutive set of full blocks,
+\begin{equation}\label{badcount}
+ \#\{\text{bad blocks}\}\le\eta J+C\sum H_x(i)+O(1)
+\end{equation}
+where the hits \eqref{hit} are counted on the indices of those
+blocks, with this $F$. The assertion is uniform for $x\in[0,1]$.
+\end{lemma}
+\begin{proof}
+First observe that the zero set of every limit under
+\eqref{no-mark} is an interval containing zero. The containment
+follows from $d(x)\le h(x)$. A point of the zero set is
+approached in the rescaled coordinates by probes of height
+$o(R)$ in the original coordinates. Two such points with an
+open gap in the zero set between them contradict
+Lemma~\ref{chord}. Indeed use the ends of a complementary interval
+as the two points. Its closed middle $99\%$, with a small margin,
+has clearance comparable to $R$, so contains at most
+$O(T^{1000})$ occurrences by the supply condition. The required
+count is $\gtrsim m_x(R)\gtrsim\exp(5\sqrt T)$, with constants
+allowed to depend on the two points.
+
+Here are the compactness details giving the uniform conclusion.
+For a fixed integer $m$ call a block contaminated if
+\eqref{no-mark} fails for $A=2^m$. Each such block gives a hit
+with $F=2^{2m+2}$ within $m+2$ dyadic steps, apart from
+$O_m(1)$ indices at the boundaries of the set being counted.
+Thus it suffices to bound the number of bad uncontaminated
+blocks by $\eta J$ up to a fixed additive constant, for some
+$m$. If impossible, take $m\to\infty$ with $J\to\infty$
+faster, and consecutive strings having more than $\eta J$
+such blocks. Drop $o(J)$ blocks at the outer ends of the
+full scale range to ensure $j\to\infty$ and
+$R/h(x)\ge\exp(5\sqrt T)$. There remain at least
+$\eta J/2$ bad uncontaminated blocks.
+
+Take the empirical distribution of \eqref{scene} on the whole
+remaining string and pass to a weak limit. The functions are
+nonnegative and $1$-Lipschitz with value at zero at most one.
+This set is compact for local uniform convergence. The limiting
+probability is invariant under
+\[
+                     w(t)\longmapsto 2^H w(2^{-H}t)
+\]
+by shifting the string one step. One can take the space of
+all nonnegative $1$-Lipschitz functions for this continuous map.
+The limiting functions vanish at zero. In particular the end
+of the maximal zero interval extending to the right from zero
+is almost surely either zero or infinite. The end is measurable
+by continuity and is multiplied by $2^H$. The intervals
+$[2^{kH},2^{(k+1)H})$, $k\in\mathbb Z$, thus have equal
+probability, necessarily zero. The same holds on the left.
+
+Passing also to a limit of the subprobability on just the
+bad uncontaminated blocks, with the original denominator,
+gives a nonzero measure dominated by the first probability.
+Every function in its support is approached by such blocks
+along a subsequence and so has an interval as zero set.
+Almost surely this gives one of the four cases in the hypothesis.
+Taking such a point in the support contradicts the definition
+of bad. This proves \eqref{badcount}.
+\end{proof}
+
+We record three implications for sequences in the criterion.
+On a fixed compact interval in the complement of the zero set,
+there are only $O(T^{1000})$ occurrences in scaled coordinates
+by \eqref{no-mark}, the supply condition and boundedness of
+\eqref{scene}. In the interior of the zero set every fixed
+open subinterval has $\gtrsim m_x(R)$ occurrences. Use
+Lemma~\ref{chord} at two interior points as before.
+Finally, when the zero set is $\{0\}$,
+\begin{equation}\label{two-slope}
+ \frac{d\log m_x(s)}{d\log s}=2-o(1)
+                       \qquad(2^{-H}R\le s\le R).
+\end{equation}
+Indeed, with $p_z=s^2/(s^2+|z-x|^2)$, the deficit from two
+is $2\sum p_z^2/\sum p_z$. Outside $|z-x|\le A s$ this costs
+$O(A^{-2})$. The region $s/A\le|z-x|\le As$ has only
+$O_{A,H}(T^{1000})$ occurrences. Inside $s/A$ the cost is
+$O(1/A)$ by Lemma~\ref{angular-pop}. Take $A$ arbitrarily large.
+
+Also, for this last zero set there is an absolute $c_2>0$
+such that for every fixed $L>1$ eventually
+\begin{equation}\label{no-tests}
+         h(x+t)\ge c_2 |t|\qquad (R/L\le |t|\le L R).
+\end{equation}
+Otherwise the chord between $x$ and $x+t$ would require many
+roots on a compact subset away from zero. One may take
+$c_2=c_*/4$.
+
+\section{A common sign at isolated points}
+\label{sec:oriented}
+
+We now give a preliminary signing. Later changes will use
+disjoint reserved lists. Assume $n$ is even for now. Sort
+$a_i$ in $[0,1]$, with any fixed tie rule, and give at
+least the odd-indexed occurrences to the preliminary list.
+We require the preliminary count to be even. In particular,
+every open interval without a preliminary occurrence contains
+at most one of the original occurrences in its interior
+in $(0,1)$.
+
+Pair successive preliminary occurrences. In each pair choose
+one positive and one negative sign. Define $D$ to be the
+cumulative sum of the chosen signs from the left, extending
+it by odd reflection and period two. We disregard its values
+at the jumps. Then $|D|\le1$ and the distributional derivative
+has the assigned signs at the preliminary occurrences of
+$\Lambda$, including the double jumps at the reflections.
+On each nontrivial gap between successive distinct preliminary
+positions this function is either forced to be zero, or can be
+chosen to be $1$ or $-1$, independently on the gaps in
+$[0,1]$ and with all other values fixed by periodicity and reflection. Every gap with a choice
+is a translate or reflection of an interval in $[0,1]$
+between two preliminary roots. This follows by considering
+the open span of each pair. In particular a gap with a choice
+contains at most one original occurrence in its interior.
+
+\begin{lemma}\label{directed}
+There is a single choice of the pair signs with the following
+property. Let $s\in(0,1]$, $x\in\mathbb R$, and suppose
+\begin{equation}\label{isol}
+ h(x)\le c_3 s,\qquad
+        h(x+t)\ge c_2 |t|\quad (s/4\le |t|\le 1000s).
+\end{equation}
+Here $c_2$ is as in \eqref{no-tests} and $c_3>0$ is a sufficiently
+small absolute constant. Then
+\[
+                  0\le D(x+s)-D(x-s)\le2
+\]
+except on a set of $s$ of bounded logarithmic length for
+each $x$. In particular on any collection of disjoint ranges
+of radii satisfying \eqref{isol} the total negative part,
+integrated against $ds/s$, is bounded by an absolute constant.
+\end{lemma}
+\begin{proof}
+Ignore the finitely many jumps involved for each test on
+these radii. If $x+s,x-s$ are in the same gap there is
+nothing to check. Otherwise request the value $+1$ on the
+gap of $x+s$ and $-1$ on the gap of $x-s$ whenever those
+gaps allow a choice. Omit a request on a gap $I$ of length
+$g$ when $x$ lies in its interior and $g/10\le s\le g$.
+Only one gap can contain $x$, so this costs at most $\log 10$
+in logarithmic length.
+
+Suppose opposite retained requests concern the same gap
+$(a,b)$ of length $g$. Write $x+s\in(a,b)$ for the rightward
+request and $y-t\in(a,b)$ for the leftward one.
+Then $|x-a|\le s$ and $|y-b|\le t$, since the other
+point of each request is outside the gap. Further,
+$x\le a+g/10$ and $y\ge b-g/10$ by the omission rule.
+Thus $y-x\ge0.8g$ and $y-x\ge\max(s,t)/2$:
+for instance $s<b-x\le y-x+g/10$.
+If $y-x\le1000\max(s,t)$, the larger radius in
+\eqref{isol} contradicts the small height at the other
+center. Otherwise the open middle $99\%$ of $[x,y]$
+is contained in the gap. The chord requires
+more than one root there for $c_3$ small enough, using
+$m_x((y-x)/2)\gtrsim(y-x)/h(x)$ in
+Lemma~\ref{angular-pop}. The lemma applies since
+$y-x\le s+g+t\le3$.
+This is a contradiction in the remaining case as well.
+
+Requests are periodic and transform into opposite requests
+on reflection. Hence filling all requested gaps consistently
+and completing the unrequested pair signs proves the lemma.
+\end{proof}
+
+Define the preliminary functions
+\begin{equation}\label{raw}
+ B^0_j(x)=\int_{r_j}^1\{D(x+t)-D(x-t)\}\,\frac{dt}{t}.
+\end{equation}
+They have bounded increments and Lipschitz constant $O(1/r_j)$
+by translation of the two truncated kernels, which have
+total variation $O(1/r_j)$. For real $x\in[0,1]$,
+$B^0_{N_x}(x)$ differs from the contribution of this list
+to $\mathcal L(x)$ by $O(1)$. Indeed the periodic kernel for
+one image is the log modulus of
+$2\sin(\pi(x-t+\mathrm ih)/2)$. Integrate by parts over a
+period centered at $x$, using periodicity and $|D|\le1$.
+The derivative in the position at displacement $t$ is
+$t/(t^2+h^2)+O(1)$ for $|t|\le1$.
+Its difference from $\mathbf1_{\{|t|\ge r_{N_x}\}}/t$
+has bounded $L^1$ norm, since $r_{N_x}$ and $h(x)$ are
+comparable. Each sign multiplies an additive constant in
+the cosine identity, which cancels by balance.
+
+\section{Using roots with room to move}\label{sec:feedback}
+
+Here is one way of removing the cost of a whole set of scales.
+It works in one dimension and uses integer changes throughout.
+Write $X$ for a bounded set of test positions, with a positive
+height $h(x)$ assigned to each. For a real position $v$ let
+\[
+ d(v)=\inf_{x\in X}\sqrt{|v-x|^2+h(x)^2}.
+\]
+We assume the infimum of the heights is positive.
+Allow either the ordinary kernel
+$L_v(x)=\log|x+\mathrm ih(x)-v|$, or the sum of this
+kernel and its two reflections, at $-v,2b-v$, when
+$X$ and all available positions lie in $[0,b]$.
+In this case include the reflected test positions, with the
+same heights, in the definition of $d$. A sum with the two
+reflections differs from a periodic kernel by a smooth tail,
+as discussed below. The finite list $\mathcal P$ of available
+positions has no separation requirement.
+
+Let $r_j=2^{-j}$, $0\le j\le J$. At $x$ stop after
+$j<N_x$ where $0\le N_x\le J$, requiring $h(x)\le r_j$
+on the indices used and $r_{N_x}\le C'h(x)$ if $N_x<J$,
+where $C'$ is a fixed constant. Given $F\ge1$, count a hit at $j$ if
+\begin{equation}\label{hit}
+ \exists p\in\mathcal P\colon\quad r_j\le d(p)<2r_j,\qquad
+                            |p-x|\le F r_j .
+\end{equation}
+Write $H_x(j)$ for its indicator. One may also count a hit
+when the second distance uses a reflected position, since
+the direct distance is no larger.
+
+\begin{lemma}\label{feedback}
+Let $C>0$, $\epsilon>0$ and $F\ge1$ be fixed. Suppose the real
+functions $B_j$, $0\le j\le J$, on the interval containing the
+positions and tests satisfy
+\[
+ |B_0|\le C,\quad |B_{j+1}-B_j|\le C,\qquad
+        \operatorname{Lip}(B_j)\le C/r_j.
+\]
+Suppose $u_j(x),v_j(x)\ge0$ and that on every consecutive
+set $I\subset [0,N_x)$ of integer indices, with
+$\Delta_I B(x)=\sum_{j\in I}(B_{j+1}(x)-B_j(x))$,
+\begin{align*}
+  \Delta_I B(x)&\le E+\sum_{j\in I}(u_j(x)+C H_x(j)),\\
+ -\Delta_I B(x)&\le E+\sum_{j\in I}(v_j(x)+C H_x(j)).
+\end{align*}
+Here $E\ge0$. There are even integers $m_p$ of sum zero, of
+absolute value at most a constant depending only on
+$C,F,\epsilon$, such that $Y(x)=B_{N_x}(x)+\sum_p m_p L_p(x)$
+satisfies
+\begin{equation}\label{fb}
+ -\sum_{j<N_x}v_j(x)-E-\epsilon J-O(1)
+ \ \le Y(x)\le\
+ \sum_{j<N_x}u_j(x)+E+\epsilon J+O(1).
+\end{equation}
+The construction gives a sum of zero-total changes of
+bounded size, one collection per scale. Its positions in
+each change are at distance $O(r_j)$ from one another.
+All constants in $O(1)$ are independent of $J$ and $E$.
+\end{lemma}
+
+\begin{proof}
+We may take $\epsilon<1$. Use provisional logs
+$\ell_v(x)=\log\max\{d(v)/2,|x-v|\}$, adding the reflected
+terms as appropriate with the same clip. We return to the
+specified kernels at the end. We describe the choices of
+parameters in order.
+
+Fix $K\gg F$ large enough in terms of $C,F,\epsilon$.
+At a scale $r=r_j$ call a position of $\mathcal P$ fine
+if $\kappa r\le d(v)\le\delta r$, where $0<\kappa<\delta$
+will be chosen, with $\delta$ small in terms of $K$.
+For $p$ in the height band in \eqref{hit}, look on both
+sides up to distance $Kr$ for fine positions. If both sides
+have one, take the nearest on each side as $a,b'$.
+If just one side has one, use the nearest there and on
+the missing side use any position $q$ with
+$4r\le d(q)\le Kr$ and $|p-q|\le Kr/2$.
+In all cases label them so $a<p<b'$. If this is impossible
+discard $p$. All distances from $p$ to the two positions
+are between $r/2$ and $Kr$, by the Lipschitz bound for $d$.
+Take a maximal $Pr$-separated selection of the surviving
+$p$ at this scale, with $P>100K$ to be fixed below.
+
+We use a positive integer $A$, and at each selected $p$
+we add, with an overall sign to be specified, the function
+\[
+        f_p=2A\ell_p-2l\ell_a-2(A-l)\ell_{b'} .
+\]
+Put $\lambda=(b'-p)/(b'-a)$. The allowed $l$ are
+$\lfloor A\lambda\rfloor$ and $\lceil A\lambda\rceil$.
+We first estimate the version with $l=A\lambda$, called
+the exact interpolation. Bounds for an individual reflected
+kernel are obtained by using $t=-x$ or $2b-x$ in place of
+$t=x$.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,text=ink,line cap=round,line join=round]
+\draw[guide] (17.00,39.00) -- (137.00,39.00);
+\draw[guide] (278.00,39.00) -- (398.00,39.00);
+\draw[draw=stone,densely dotted,line width=.8pt] (137.00,39.00) -- (278.00,39.00);
+\node[] at (207.00,105.00) {\textbf{Three positions, one transfer}};
+\node[] at (207.00,77.00) {$p=\lambda a+(1-\lambda)b'$};
+\node[] at (65.00,58.00) {$t$};
+\fill[ink] (65.00,39.00) circle (3.00pt);
+\node[] at (137.00,57.00) {$a$};
+\node[] at (208.00,57.00) {$p$};
+\node[] at (278.00,57.00) {$b'$};
+\fill[ocean] (137.00,39.00) circle (3.70pt);
+\fill[ocean] (278.00,39.00) circle (3.70pt);
+\fill[ember] (208.00,39.00) circle (4.10pt);
+\node[text=ocean] at (137.00,21.00) {$-2\lambda$};
+\node[text=ember] at (208.00,21.00) {$+2$};
+\node[text=ocean] at (278.00,21.00) {$-2(1-\lambda)$};
+\draw[guide] (127.00,6.00) -- (288.00,6.00);
+\node[font=\footnotesize,anchor=west,text=stone] at (17.00,77.00) {test outside};
+\node[font=\footnotesize,anchor=east,text=stone] at (398.00,77.00) {total zero};
+\end{tikzpicture}
+\caption{Before integer rounding, a centered transfer has
+zero total and zero first moment. Its log contribution at an exterior
+test $t$ is positive by concavity of $\log|t-v|$ in the position $v$.
+Changing the overall sign reverses that contribution.
+This is the sign used to reduce a large accumulated error.}\label{fig:transfer}
+\end{figure}
+
+\paragraph{Sign and size.}
+Choose $\delta$ sufficiently small in terms of $K$. Suppose
+there is a fine position within $\delta r$ of $x$.
+For the direct term, $x$ lies outside $(a,b')$ or within
+$\delta r$ of an end of that interval. In fact a fine
+position in its interior would contradict the nearest
+choice or the missing side condition. The reflected
+test positions are always outside. In every case
+$|t-v|\ge d(v)-2\delta r$ for $v=p$ and for $v=q$
+when used. For reflected tests use
+$|t-v|\ge |x-v|$ and the estimate from the nearby
+fine position. These logs are not clipped.
+If $t$ lies within $2\delta r$ of a fine end, that end's
+clipped distance is at most $2\delta r$. Its coefficient
+in the interpolating average is at least $1/(4K)$, and the
+other distance is at most $4Kr$. Thus the exact interpolation
+is at least $2A$ there for $\delta$ small enough. Else
+all three logs are unclipped, and $t$ is outside $[a,b']$.
+Concavity, using the second derivative in the position,
+gives
+\[
+ \log|t-p|-\lambda\log|t-a|-(1-\lambda)\log|t-b'|
+  \ \ge\ \frac{(p-a)(b'-p)}{2(|t-p|+Kr)^2}.
+\]
+Consequently every exact term is nonnegative and the
+direct one contributes at least $c A/(P+F+K)^2$ for
+$|x-p|\le(P+F)r$. For this last range the rounded direct
+term has the same lower bound with a smaller absolute $c$,
+for sufficiently large $A$ in terms of $K,P,F,\delta$.
+Indeed the clipped endpoint case uses a coefficient at least
+$1/(8K)$ after rounding, and otherwise the log ratio in the
+rounding error is bounded by a constant depending only on
+$K,P,F,\delta$. The same lower bound applies in absolute
+distance range to any image. Without a nearby fine position
+the rounded term is still bounded below by $-C_K A$ at
+distance at most $10Kr$, since the central clip is at least
+$r/2$, both other coefficients are nonpositive, and the
+common log of $r$ cancels.
+
+\paragraph{Far sums.}
+At distance $D=|t-p|>10Kr$ the exact term has absolute
+value at most $C_1 A K^2 r^2/D^2$, by Taylor expansion.
+Once the overall signs of this scale have been set, choose $l$
+in spatial order so that the running sum of signed first
+moments of the rounding errors has absolute value at most
+$4Kr$. Indeed both weak signs are possible with this bound
+on a single increment. The rounding errors have zero mass.
+Beyond $Pr/3$, the sum of their contributions for each image
+is $O(K/P)$, also on any subinterval of positions $p$.
+To see this, sum the first derivatives $1/(p-t)$ by parts
+and use separation to sum the quadratic errors absolutely.
+There is at most one center within $Pr/3$ per image. Between
+$10Kr$ and $Pr/3$ its own rounding error is $O(1)$, and
+when a fine position is near $x$ we can instead use the
+rounded positive bound just proved. Without this condition
+the exact term here is bounded by $O(A)$. Choose $P$ so
+large that all the far rounding costs per scale sum to
+less than $\epsilon/20$. Then take $A$ sufficiently large
+for the preceding estimates and to make the exact or rounded
+direct gain at distance at most $(P+F)r$ at least $2C+2$.
+Choose $L>4(P+F)$ sufficiently large that the absolute
+sum of the exact terms beyond $Lr$, including the images,
+is less than $\epsilon/20$ at any scale. This follows
+from the tail bound and separation.
+
+\paragraph{Frequency.}
+Here are two counts, both uniform on every consecutive set
+of indices in the question. First, except for at most
+$\epsilon J/(20(C+1))+O(1)$ hit indices, a hit at $x$ has an
+earlier hit with the same side of $p-x$, at a scale factor
+between $10(F+1)$ and $K/(8(F+1))$. Use one witness per
+hit, ignoring the $O(1)$ final indices for which $h(x)>r/10$.
+For either side, if the first eligible distance in indices
+is $a_0$, the last $a_1$, each stretch of $a_1$ indices
+contains at most $a_0$ failures by comparing with its first
+hit of this side. Take $K$ large accordingly. This earlier
+position can serve as $q$, since $d(q)$ is at least the
+earlier scale and $|q-x|\ge d(q)-h(x)$. If a fine position
+is within $\delta r$ of $x$, it is on the other side of
+$p$ from $q$ and $p$ survives. There is then a selected
+center within $(P+F)r$.
+
+Second, call an index exposed at $x$ when a selected center
+is within $Lr$ or a hit occurs there. For any fixed $\eta>0$,
+at most $\eta J+O(1)$ exposed indices lack a fine position
+within $\delta r$ of $x$. Compare each with a later exposure
+at scale factor between $\kappa$ and
+$\delta/(4(L+F+1))$ times the current scale, taking $\kappa$
+small enough after $\eta,L,\delta$. The same counting argument
+in reverse applies. The later position itself supplies the
+required fine position. At the exceptional exposures the
+total possible adverse cost when all nearby changes have
+the desired overall sign is at most $C_2(K)A$ per index
+in addition to the small far sums. Indeed only one term per
+image can be near, and the preceding bound at such a term
+is independent of $\kappa$. At a distance between $Pr/3$
+and $Lr$ there is no clipping and the exact terms are
+nonnegative by concavity, without a nearby fine position.
+Choose $\eta$ sufficiently small in terms of $K,A,C,\epsilon$.
+
+\paragraph{Choice of signs.}
+Start at $B_0$ and run from coarse to fine. Just before scale
+$j$ let $Y_j$ be $B_j$ plus all earlier signed changes. Use
+the negative overall sign at $p$ if $Y_j(p)>0$, and the
+positive one otherwise. Set the roundings and pass to
+$B_{j+1}$ with the changes included. There is a fixed
+constant $M$ such that
+\[
+ \operatorname{Lip}(Y_j)\le M/r_j,\qquad |Y_{j+1}-Y_j|\le M .
+\]
+For a single layer the magnitude follows from the clips
+and the far sums. The derivative at each nearby center is
+$O_{K,A,\kappa}(1/r)$ in absolute value for the clipped
+combination, with the same Lipschitz bound across the
+corners. Beyond $10Kr$ use mass zero to bound the derivative
+by $O(AKr/D^2)$ and sum by separation. Summing the preceding
+geometric scales gives the assertion.
+
+In particular if $Y_j(x)>2LM$, the overall signs at
+distance at most $Lr$ are all negative. This also suffices
+for the images by the direct distance comparison. On a
+consecutive set of such indices, the changes therefore cost
+at most $\epsilon/10$ per index plus the exceptional costs,
+and save at least $2C+2$ on each of the hit indices covered
+by both counts. This cancels the term $C\sum H_x$ up to
+$\epsilon J/2+O(1)$ by the two frequency estimates. Apply
+this on the last excursion above $2LM$ before $N_x$,
+whose first value is at most $2LM+M+C$. Reversing signs
+gives the lower estimate. This argument does not require
+$B_j$ to have small accumulated error before an excursion.
+
+\paragraph{Returning to the tests.}
+Each position is used at only a bounded number of scales
+since its $d$ lies between $\kappa r$ and $Kr$ whenever
+used. Separation bounds the number of uses within a scale.
+All changes have even coefficients of total zero.
+At the used scales, replacing the clips by evaluation
+at height $h=h(x)$ costs $O_{K,A,\kappa}(h/r)$ per layer.
+For the bounded number of near terms use $d(v)\ge\kappa r$
+and the definition of $d$, treating $h\ge\kappa r/4$
+directly. For the other terms use $O(h^2/D^2)$ per log.
+The errors sum to $O(1)$. If $N_x<J$, we have $r_{N_x}\le C'h(x)$.
+Then for $j\ge N_x$ the true logs contribute only $O(1)$
+in total. In fact for $r\gtrsim h/K$ there are boundedly many
+such layers, with constants allowed to depend on $C'$.
+For smaller $r$ sum the Taylor errors and first moments
+as before, with distances bounded below by $h$. This costs
+$O_{K,A,P}(r/h)$ per layer. If the positions belong to a fixed interval of length $D$,
+a smooth extra term $g_x(v)$ in the kernel contributes
+\[
+ O_{K,A,P}\big(\|\partial_v g_x\|_\infty+
+                 (1+D)\|\partial_v^2g_x\|_\infty\big)
+\]
+in total. Indeed at one layer sum first moments by parts and
+the second-order remainders absolutely on $O(1+D/r)$
+centers. This gains a factor $r$ over the displayed bound.
+\end{proof}
+
+\section{Preparing the positions used in a correction}\label{sec:supply}
+
+A correction will first be specified by a smooth function $f$
+on $[0,1]$, vanishing at the ends. An ideal signed measure
+$f'(t)\,dt$ has mass zero. We show how to realize the effects
+of many such measures by disjoint lists of the original roots.
+The functions can be chosen \emph{after} all the lists have been
+reserved. The construction uses the local selection of
+\cite[Section~4]{SP} and the separated trees of
+\cite[Sections~2--5]{Save}. We give the estimates needed here
+since the regions and the requested loads are different.
+
+\subsection{Two reservations}
+The odd positions in the sorted original list remain untouched.
+Only even positions can be reserved. For the marks in
+Section~\ref{sec:limits} put occurrences in bins of clearance
+$[v,2v)$, $v$ dyadic, and then intervals of length $v T^{-20}$.
+Where a box contains at least $T^{100}$ copies, mark one of them.
+This gives the supply condition. Indeed on the interval in
+that condition there are only $O_{c,C}(T^{20})$ boxes meeting
+its clearance range. Positions in any one are within $vT^{-20}$
+of one another, including in the folded coordinates.
+We reserve $2\lceil T^2\rceil$ copies per mark from the spatial
+interval, allowing a neighboring clearance bin. The interval
+holds at least $(T^{100}-1)/2$ even positions. We detail
+simultaneous availability below.
+
+For any bounded even load at a mark, the copies can have
+that signed total. In estimating the signed logarithmic field,
+replacing their positions by the mark costs $o(T)$ uniformly
+after summing. For this estimate keep all the marks and make each reservation
+in an interval of width $vT^{-50}$ inside the spatial box.
+Such a subinterval contains $\gtrsim T^{70}$ copies, and we
+use one of these as the mark. A test in the direct or a
+reflected kernel sees a cost at most
+$O(T^{-48}v/\max(v,|x-p|))$ at a mark $p$ in the direct
+coordinates. At most $O(T^{20})$ marks in this bin lie within
+any interval of length $v$. Summing in distance rings and
+then over $O(T)$ bins proves the estimate. The smooth part
+satisfies the same bound with the distance denominator omitted.
+Coincident marks can be identified, making no extra reservation.
+
+Here is the second reservation, for smooth functions.
+For every $\zeta>0$ we specify constants $B,H_0,P_0$.
+Take any fixed integer $H\ge H_0$, any fixed $V\ge1$ and
+a sufficiently small dyadic $p>0$ depending on $V$.
+Use scales $R=2^{-j}$ with $j$ a multiple of $H$ in $[0,J)$.
+Partition $[0,1]$ into cells of length $u=pR$.
+A cell with midpoint $s$ is eligible if
+\begin{enumerate}
+\item $m_s(u)\ge\exp(\sqrt T)$,
+\item each subinterval of length $\rho u/100$ in the cell
+contains at least $T^{10000}$ original angular positions,
+where $\rho=B^{-5}$.
+\end{enumerate}
+Endpoints may be included in the second test. Use only
+original positions, without their images. The first test implies
+$u\ge e^{\sqrt T/3}/n$ whenever the cell also contains a
+probe of height at most $u$. Indeed
+Lemma~\ref{angular-pop} at fixed large radius gives
+$m_t(2u)\lesssim n u$ for such a probe $t$ in the cell,
+for $u$ sufficiently small. In particular all the cells can
+be restricted further to $u\ge e^{\sqrt T/3}/n$, and we
+include this as part of eligibility.
+
+Let $\mathcal K_x(t)$ denote the log modulus of the cosine
+difference at the probe, before the minus sign in $\mathcal L$.
+
+\begin{lemma}[Integer implementation]\label{implement}
+One can reserve even lists in the eligible cells simultaneously
+at all scales, disjoint from the marked reservations.
+For each scale one may then prescribe any real $C^1$ function
+$f_R$ supported on the union of runs of at least two consecutive eligible cells, with
+\begin{equation}\label{f-conditions}
+       f_R(0)=f_R(1)=0,\qquad \|f_R'\|_\infty\le V/R.
+\end{equation}
+There are signings of the reserved lists of total zero per
+scale for which, uniformly on the tests,
+\[
+ \left|\sum_R\left(
+     \sum_{i\text{ reserved at }R}\sigma_i\mathcal K_x(a_i)
+            -\int_0^1 f_R'(t)\mathcal K_x(t)\,dt
+                      \right)\right|\le \zeta T+o(T).
+\]
+The error coefficient can be chosen before $V$.
+\end{lemma}
+
+\subsection{A tree inside an eligible cell}
+Take $B$ a large fixed integer, $m=\lceil(\log B)^2\rceil$,
+$\lambda=B^{-10}$. Choose a center within $u/4$ of $s$
+for a top interval of radius $r_0=\rho u$. At each interval
+of radius $r$ and center $y$, stop if there are at least
+$T^{4000}$ positions there with $d\ge\lambda r$. Otherwise
+give it children of radius $r/B$ with centers equally spaced
+throughout $[y-r/8,y+r/8]$, including both ends, with spacing
+comparable to $mr/B$ (take $\lfloor B/(4m)\rfloor$ gaps).
+At the first generation with $r\le r_0T^{-P_0}$ stop
+regardless. Here use $rT^{-100}$ in place of $\lambda r$ in
+the stopping test. This last test determines how the terminal
+will be used. The number $P_0$ is a large fixed constant.
+
+We check that the following alternatives suffice at every
+terminal. A terminal passing its test has many positions in
+a small subinterval, with clearance comparable from below to
+its threshold. At a terminal failing its test we have
+$\gtrsim m_y(r)$ positions of clearance at most $rT^{-100}$.
+They obey
+\begin{equation}\label{terminal-count}
+           \#\{z:D_x(z)\le w\}\lesssim (w/r)m_y(r)
+                           \qquad(0<w\le r)
+\end{equation}
+for every test, counting this group only. Indeed if the count
+is nonzero, $|x-y|\le2r$ and $h(x)\le w$. Apply
+Lemma~\ref{angular-pop} at $x$ with radius $8r$ and compare
+the masses. Here and below $B$ is large and $p$ small.
+
+The mass stays large even at the smallest intervals of the tree.
+Indeed, comparison of terms gives
+\[
+                   m_y(r)\gtrsim(r/u)^2 m_s(u)\gg T^{10000}.
+\]
+All constants in these counting estimates are absolute.
+In an interval failing the test remove the fewer than
+$T^{4000}$ positions with clearance above its threshold,
+including equality. We can maintain a remaining position
+in each of the two brackets $0.4r\le |z-y|\le0.6r$, on
+either side. At the top this follows from eligibility.
+Between the two bracket positions every gap of the remaining
+list has length at most $10^6\lambda r$.
+For a larger gap take the witnessing probes of its ends.
+Their horizontal shifts and heights are at most $\lambda r$
+for sufficiently large $n$ (also at the cutoff).
+The middle $99\%$ of this chord lies strictly inside
+the gap. Lemma~\ref{chord} requires there
+$\gtrsim\lambda^2 m_y(r)$ positions, more than were removed.
+The chord is inside the original cell and away from both
+reflection points, so its middle has only original positions.
+This proves the gap bound.
+For any $t$ within $r/4$ of $y$ take two remaining positions
+flanking $t$ at distances in $[r/(200B),r/(100B)]$.
+Using their probes the chord gives $\gtrsim B^{-2}m_y(r)$
+positions within $r/(50B)$ of $t$. Applying this at the
+two bracket midpoints of each child proves the induction
+even after deletion there. At the cutoff use instead probes
+from positions flanking $y$ at distances in $[r/10,r/8]$.
+This supplies $\gtrsim m_y(r)$ positions inside the interval,
+as claimed. The same lower bound holds for even-indexed
+positions of the required low clearance. In the middle of
+the chord the even supply is at least half the count up to
+one, before the small deletion.
+
+\subsection{Controlling overlap}
+We choose top centers in order of decreasing $u$.
+Stay at distance at least $10\rho u$ from all earlier
+terminal centers with terminal radius at most $\rho u$.
+This is possible if $2^{-H}\ll \rho/B^2$.
+At most one older tree can have such a center within $2u$
+of $s$. Trees at the same older scale are too far apart.
+For two different older scales the avoidance condition at
+the later top would fail, since its whole tree is inside
+its top interval. In that one older tree take the generation
+of radii between $u/B^2$ and $u/B$. Every offending terminal
+must descend from this generation. Centers there are separated
+by at least a constant times $m$ times their radius.
+Their intervals enlarged by $10\rho u$ therefore cover
+$O(1/m+1/B)$ times the length $u$ near $s$. This leaves
+room for the choice.
+
+For any test coordinate $t$ write
+\[
+    l_C(t)=\min_{\text{terminals }(y,r)\text{ in } C}
+                         (|t-y|+r).
+\]
+Among cells with $l_C(t)<\rho u$, ordered by decreasing $u$,
+\begin{equation}\label{overlap}
+       l_{\rm earlier}(t)\ge \rho u_{\rm later}.
+\end{equation}
+Otherwise the earlier terminal center would be within
+$3\rho u_{\rm later}$ of the later top center, contrary to
+avoidance. Two such cells at a common scale are impossible.
+In particular $\sum_C\log^+(\rho u/l_C(t))=O(T)$ with
+absolute implied constant for large $n$, since all terminal
+radii exceed $n^{-3}$ and the logarithmic intervals are
+disjoint.
+
+\subsection{Building one signed unit}
+Inside each eligible cell we prepare one fixed list for
+any of the signed totals $2b$ with $|b|\le16$.
+We begin with $b=0,\pm1$. In this subsection write
+$D(t)=|x+\mathrm ih(x)-t|$ and $k(t)=\log D(t)$.
+All estimates include the reflected kernels by reflecting $x$.
+
+At a terminal $(y,r)$ which passes its test, choose two
+occurrences in a subinterval of width at most $rT^{-160}$
+at clearance at least half the test threshold. One can use
+a common representative for a fixed number of such pairs.
+Indeed subdivision gives a subinterval with $\gtrsim T^{3840}$
+positions, so the even supply there suffices by ordering.
+Use both signs equal to $b$ when nonzero, and opposite signs
+otherwise. At every test the log sum differs from
+$2b\log\max(r,D(y))$ by $O(1+\log(1/\lambda))$ at a noncutoff
+and $O(\log T)$ at a cutoff. On a Lipschitz function $g$,
+the difference from weight $2b$ at the representative is
+$O(T^{-8}r\,\operatorname{Lip}(g))$.
+
+At a terminal failing its test apply the cell lemma
+\cite[Section~4]{SP} with size $r$, center $y$ and
+$M=\min(n,m_y(r))$. The group of even positions with
+$d\le rT^{-100}$ there has size comparable to $M$
+by \eqref{terminal-count} and the lower count.
+Here $r\ge n^{-3}$, $M\ge T^{100}$ eventually, and the
+required clearance bound is $rT^{-60}$.
+The lemma gives the same $O(\log T)$ log estimate.
+Its proof gives an ideal measure equal to $2b$ times
+a unit signed sum consisting of a singleton and opposite
+pairs of total length $O(r)$. The actual signing differs on
+$g$ from this measure by $O(T^{-8}r\,\operatorname{Lip}(g))$.
+Indeed the two copies used at each selected position are in
+one box of width $rT^8v$, where $v$ is the dyadic relative
+clearance, and the selected intervals of radii $rT^{16}v$
+are disjoint and of total length $O(r)$. This works for
+$0,\pm1$ together. A fixed number of repetitions can use
+the same ideal measure. Keep the same selected boxes and
+the same signs with fresh members. The bound in the proof
+of the cell lemma for moving the partner applies to either
+member. The one exceptional box costs $O(\log T)$ by its
+width divided by the lower clearance. The others cost
+$O(T^{-8})$ times a sum of inverse distances weighted by
+the disjoint interval lengths, which is $O(T)$.
+
+To make all reservations simultaneously, use one color for
+each macro scale and one per clearance bin for marks,
+$O(T)$ in all. Assign the even-indexed list independent
+uniform colors. The boxes at failing terminals with at least
+$T^4$ members before coloring have at least a fixed number
+of the required color with probability
+$1-\exp(-\Omega(T^3))$. The same holds for the subintervals
+at passing terminals. For the marks the short spatial
+intervals have at least $2\lceil T^2\rceil$ copies of their
+color with the same probability bound. Use disjoint
+half-open bins. Only polynomially many boxes matter.
+The cells of a common scale have disjoint interiors, with
+all terminals strictly inside. The union bound proves
+existence. The cell lemma requires availability in each
+sufficiently populous box, which holds now. All reservations
+have even cardinality.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,text=ink,line cap=round,line join=round]
+\node[anchor=west] at (14.00,137.00) {\textbf{One parent with total $+2$}};
+\node[anchor=east,text=stone] at (405.00,137.00) {$11$ children};
+\fill[ink] (210.00,110.00) circle (3.50pt);
+\draw[guide] (210.00,110.00) -- (25.00,77.00);
+\fill[ocean] (25.00,77.00) circle (3.40pt);
+\node[text=ocean] at (25.00,61.00) {$+2$};
+\draw[guide] (210.00,110.00) -- (62.00,77.00);
+\fill[ember] (62.00,77.00) circle (3.40pt);
+\node[text=ember] at (62.00,61.00) {$-2$};
+\draw[guide] (210.00,110.00) -- (99.00,77.00);
+\fill[stone] (99.00,77.00) circle (3.40pt);
+\node[text=stone] at (99.00,61.00) {$0$};
+\draw[guide] (210.00,110.00) -- (136.00,77.00);
+\fill[stone] (136.00,77.00) circle (3.40pt);
+\node[text=stone] at (136.00,61.00) {$0$};
+\draw[guide] (210.00,110.00) -- (173.00,77.00);
+\fill[stone] (173.00,77.00) circle (3.40pt);
+\node[text=stone] at (173.00,61.00) {$0$};
+\draw[guide] (210.00,110.00) -- (210.00,77.00);
+\fill[ocean] (210.00,77.00) circle (3.40pt);
+\node[text=ocean] at (210.00,61.00) {$+2$};
+\draw[guide] (210.00,110.00) -- (247.00,77.00);
+\fill[ember] (247.00,77.00) circle (3.40pt);
+\node[text=ember] at (247.00,61.00) {$-2$};
+\draw[guide] (210.00,110.00) -- (284.00,77.00);
+\fill[ocean] (284.00,77.00) circle (3.40pt);
+\node[text=ocean] at (284.00,61.00) {$+2$};
+\draw[guide] (210.00,110.00) -- (321.00,77.00);
+\fill[stone] (321.00,77.00) circle (3.40pt);
+\node[text=stone] at (321.00,61.00) {$0$};
+\draw[guide] (210.00,110.00) -- (358.00,77.00);
+\fill[stone] (358.00,77.00) circle (3.40pt);
+\node[text=stone] at (358.00,61.00) {$0$};
+\draw[guide] (210.00,110.00) -- (395.00,77.00);
+\fill[stone] (395.00,77.00) circle (3.40pt);
+\node[text=stone] at (395.00,61.00) {$0$};
+\draw[guide] (16.00,44.00) -- (405.00,44.00);
+\node[anchor=west,font=\footnotesize] at (14.00,31.00) {Total assigned to the first $i$ children};
+\node[anchor=east,font=\footnotesize] at (405.00,31.00) {$2F_i$};
+\node[font=\footnotesize] at (25.00,12.00) {2};
+\node[font=\footnotesize] at (62.00,12.00) {0};
+\node[font=\footnotesize] at (99.00,12.00) {0};
+\node[font=\footnotesize] at (136.00,12.00) {0};
+\node[font=\footnotesize] at (173.00,12.00) {0};
+\node[font=\footnotesize] at (210.00,12.00) {2};
+\node[font=\footnotesize] at (247.00,12.00) {0};
+\node[font=\footnotesize] at (284.00,12.00) {2};
+\node[font=\footnotesize] at (321.00,12.00) {2};
+\node[font=\footnotesize] at (358.00,12.00) {2};
+\node[font=\footnotesize] at (395.00,12.00) {2};
+\end{tikzpicture}
+\caption{Spreading a signed count without splitting any root.
+At step $i$ the choice of $F_i$ keeps the running sum of
+$F_i-i/11$ within one of zero. The child values can be negative.
+Their sum is exactly two.}\label{fig:integer}
+\end{figure}
+
+To propagate a unit down the tree, suppose a node has $N$
+children at spacing $a$. For incoming total two put $2b_i$
+on the children in increasing order, where
+\[
+ b_i=F_i-F_{i-1},\qquad F_0=0,\quad F_N=1,\quad
+ F_i\in\{0,1\},\qquad
+       \left|\sum_{i=1}^k(F_i-i/N)\right|\le1 .
+\]
+Choose $F_i$ opposing the running error at each step.
+Negate the rule for total minus two, and use zeros for zero.
+Let $\nu$ be the ideal signed measure for total two at a node,
+obtained by this recursion from the terminal measures.
+It has mass two, is supported in the node and satisfies
+\begin{equation}\label{lips}
+       |\nu(g)-2g(y)|\lesssim r\,\operatorname{Lip}(g).
+\end{equation}
+Indeed replacing children by points costs in the induction
+at most the preceding constant times $N/B$ times the
+right side without its constant. Here $N/B<1/2$.
+At the points use partial summation and $|F_i|\le1$.
+The actual signed sum differs from $b\nu(g)$ by
+$O(T^{-8}r\,\operatorname{Lip}(g))$ since descendant terminal
+radii have sum at most $r$.
+
+Compare the signed log at a node to $2b\log\max(r,D(y))$.
+Descend only into a child with $D(y_i)\le20r/B$, if any.
+For each other child the replacement by its comparison
+function costs $O(r/(BD(y_i)))$ by \eqref{lips}. These
+costs sum to $O(1+(\log B)/m)$ by spacing.
+Passing from all child comparison functions to the
+parent's costs $O(1+\log m)$. To see this use a common
+clip at $a\asymp mr/B$ in place of $r/B$, affecting only
+a bounded number of terms by $O(1+\log m)$ each.
+The uniform average of the clipped child logs differs from
+the parent log by $O(1)$ by summing $\log^+(r/D)$ on the
+grid with this clip. For comparison with the signed choice,
+the cumulative discrepancy on gap $i$ is $F_i-i/N$ in units
+of two. Its primitive is bounded by $2a$ on the whole list.
+The clipped log has derivative of supremum and total
+variation $O(1/a)$ by calculation on each smooth piece
+and at the clip. Two integrations by parts cost $O(1)$.
+This includes a possible last step with no child to follow.
+
+Use sixteen copies of this construction for the requested
+total $2b$, activating $|b|$ with the same sign.
+In the whole top interval we have proved
+\begin{align}
+ \left|\sum\sigma_i k(a_i)-2b\log\max(r_0,D(y_0))\right|
+ &\le C\log B+C\mathbf1_{\rm close\ cutoff}\log T\notag\\
+ &\quad +C\left(\frac{1+\log m}{\log B}+\frac1m\right)
+       \log^+\frac{r_0}{l_C(x)}.\label{unit-near}
+\end{align}
+Here $y_0$ is the top center. A close cutoff is a cutoff interval
+with $|x-y|\le20r$. At each followed node a terminal center
+lies within the node radius of its center. Thus the number
+of descents is at most $O(1)+\log^+(r_0/l_C(x))/\log B$.
+For a terminal top with $D(y_0)>20r_0$ use \eqref{lips}
+directly. All constants in \eqref{unit-near} are absolute.
+
+Define the effective position $y_C=\nu(t\mapsto t)/2$
+at the top, independent of the requested load.
+Then $|y_C-y_0|\le C r_0$ by \eqref{lips}. For
+$D(y_0)\ge C' r_0$ with $C'$ large enough,
+\begin{equation}\label{unit-far}
+ \sum \sigma_i k(a_i)
+     =2b k(y_C)+O\left(\frac{r_0^2}{D(y_0)^2}
+                         +\frac{T^{-8}r_0}{D(y_0)}\right).
+\end{equation}
+Taylor expand at $y_C$ and use \eqref{lips} on the remainder,
+whose derivative on the interval is $O(r_0/D(y_0)^2)$.
+The same argument works for smooth kernels with the second
+and first derivative bounds in place of the two distance bounds.
+
+\subsection{Choosing integer loads}
+We finish the proof of Lemma~\ref{implement}. Consecutive
+effective positions in a run of eligible cells have gaps
+between $u/3$ and $2u$ for $B$ large enough. Choose a step
+function $Q$ taking even integer values, zero outside each
+run's extreme effective positions and constant between consecutive
+positions in that run. We require
+\begin{equation}\label{primitive}
+    |Q-f_R|\le 6,\qquad
+           \sup_{t\in[0,1]}\left|\int_0^t(Q-f_R)\right|\le C u.
+\end{equation}
+On a run of just one cell the target vanishes.
+For each longer run attach the end pieces before the first
+and after the last effective position to the first and last
+gaps for integration purposes only. The desired value on a
+gap is the integral of $f_R$ over the extended gap divided
+by the original gap length. It differs from $f_R$ there by
+$O(Vp)$, since on an attached end piece $f_R$ is $O(Vp)$
+by the vanishing condition and \eqref{f-conditions}.
+Choose an adjacent even integer opposing the running integral
+error over completed gaps. Process all gaps from left to right
+without resetting this error between runs at a scale.
+For a run of two cells attach both end pieces to its only gap.
+The rounding step in the integral has size
+at most $4u$. This proves \eqref{primitive} for small enough
+$p$, including inside the gaps. Every jump is even and
+has magnitude at most $12$. Use these jumps as the requested
+totals at the effective positions. Their sum is zero.
+
+For each of the three logarithmic kernels use the common clip
+$\log\max(u,D(t))$ first. Replacing the smooth prescribed
+density by the jumps costs $O(1)$ on this clip. Indeed use
+\eqref{primitive} and integrate by parts twice, with
+bounds $O(1/u)$ for the clipped derivative and its variation.
+Removing the clip in the smooth prescription costs $O(Vp)$
+by integrability. Outside $D(y_0)<4u$ use \eqref{unit-far}.
+The sum of the two errors over cells is $O(1+T^{-7})$ per
+scale by spacing. Inside, only a bounded number of cells
+occur per scale. Use \eqref{unit-near}, incurring another
+$O(1+\log(1/\rho))=O(\log B)$ to change the clip and
+center. Smooth tails obey the same or better estimates.
+For the reflected terms use $l_C$ at the reflected test.
+
+In summing the near estimates, \eqref{overlap} bounds the
+sum of the positive logs by $C T$. A close cutoff costs
+$O(\log T)$ but has $l_C(x)\le21r_0 T^{-P_0}$.
+Hence there are at most $O(1+T/(P_0\log T))$ of them for
+each test coordinate. The entire error is at most
+\[
+ C\left(\frac{1+\log m}{\log B}+\frac1m+
+             \frac{\log B}{H}+\frac1{P_0}\right)T+o(T).
+\]
+Choose first $B$, then $H_0$ and $P_0$ sufficiently large
+for $\zeta$. The constants multiplying $T$ are
+absolute. This proves Lemma~\ref{implement}.
+
+\section{Cancelling a full interval or an edge}\label{sec:flux}
+
+The correction on one block has two parts. In the interior of
+a densely occupied interval we undo a difference of two local
+averages. At an edge a single number remains to be corrected.
+We compute it at an estimate of the edge and use a smooth
+change supported well inside the occupied interval. The
+functions below are periodic of period two unless described
+as functions on the line.
+
+\subsection{An integral for one block}
+For an odd smooth function $f$ put
+\[
+ \mathcal H_y f(x)=\int_{\mathbb R}
+                 \frac{t-x}{(x-t)^2+y^2}f(t)\,dt ,
+ \qquad \mathcal H=\mathcal H_0 .
+\]
+Use principal values at a singularity and pair the tails, or
+integrate by parts against a bounded primitive at infinity.
+Adding the periods and integrating by parts gives
+\begin{equation}\label{hilb}
+ \mathcal H_{h(x)} f(x)=-\int_0^1 f'(t)\mathcal K_x(t)\,dt .
+\end{equation}
+Indeed the periodic log for a single image is the log modulus
+of $2\sin(\pi(x-t+\mathrm iy)/2)$. On a period the boundary
+term vanishes. The two reflected densities are equal, and
+the additive constant in the cosine difference integrates
+to zero.
+
+Consider a block from $R=2^{-j}$ to $r=2^{-H}R$.
+Let $\psi$ be a nonnegative smooth even function supported
+in $[-1,1]$ with integral one and write $\psi_s(t)=s^{-1}\psi(t/s)$.
+With $D$ from Section~\ref{sec:oriented} set
+\[
+     f^0=(\psi_R-\psi_r)*D,\qquad
+     G=\left(\int_{-\infty}^{\,\cdot}(\psi_R-\psi_r)\right)*D .
+\]
+These convolutions on the line give periodic functions.
+Here $G$ is even with derivative $f^0$, and
+\[
+       |G|\lesssim R,\qquad |f^0|\le2,\qquad
+     \|(f^0)^{(i)}\|_\infty\lesssim_i r^{-i}\quad (i=1,2).
+\]
+Uniformly in the preliminary choices,
+\begin{equation}\label{undo}
+         B^0_{j+H}-B^0_j+\mathcal H f^0=O(1).
+\end{equation}
+In fact smoothing the principal value kernel $1/t$ by
+$\psi_s$ differs in $L^1(\mathbb R)$ from
+$\mathbf1_{\{|t|\ge s\}}/t$ by a bounded amount independent
+of $s$. On $|t|\le2s$ use scaling and the bounded principal
+value convolution at unit scale. Farther out the pointwise
+difference is $O(s/t^2)$. Subtract these identities at the
+two scales and use $|D|\le1$. The convolution identity here
+can first be used with the principal value truncated, then
+passed to the limit by smoothness of the mollifier and
+integrability of the difference at infinity.
+
+\subsection{Which intervals to use}
+Set $L=\lceil100(H+1)^2\rceil$. We will take $p\le1/100$
+dyadic and sufficiently small depending on $H$.
+Reflect the eligible cells of Section~\ref{sec:supply}
+and repeat periodically. Call an interval of the grid
+$[kR,(k+1)R]$ full if all cells of length $pR$ in
+$[(k-2)R,(k+3)R]$ are eligible. Let $\chi$ be the indicator
+of the union of the full intervals smoothed by $\psi_{R/4}$.
+Use
+\[
+                 f^1=(\chi G)',\qquad
+        Z(x)=B^0_{j+H}(x)-B^0_j(x)+\mathcal H f^1(x).
+\]
+The function $f^1$ is supported on runs of at least two
+eligible cells. Its primitive is bounded by $C R$, its
+magnitude by $C$ and its first two derivatives by $C_i r^{-i}$.
+In particular
+\begin{equation}\label{edge-size}
+           |Z|\lesssim H+1,\qquad
+                   \operatorname{Lip}(Z)\le C_H/R .
+\end{equation}
+For the transform bound, subtract the value at the center
+on distances up to $r$, use the absolute bound from $r$ to
+$R$, and integrate by parts using the primitive farther out.
+For the derivative apply the same argument to $(f^1)'$,
+with primitive $f^1$. These estimates are uniform in $p$.
+Also, where $\chi$ is identically one or zero for distances
+up to $A R$ from $x$, $A\ge1$, we have respectively
+\begin{equation}\label{farflux}
+           |\mathcal H (f^1-f^0)(x)|\lesssim 1/A
+             \quad\text{or}\quad
+           |\mathcal H f^1(x)|\lesssim 1/A .
+\end{equation}
+This follows by integrating by parts with $(\chi-1)G$
+or $\chi G$.
+
+\subsection{A correction at a boundary}
+Use every grid boundary $q$ where the first $L$ consecutive
+intervals starting at $q$ in one direction, indicated by
+$\sigma=1$ or $-1$, are full and the first $L$ consecutive
+intervals starting in the other direction are all nonfull.
+Scan in the full direction from $q-5\sigma R$ to $q-\sigma R$.
+Let $x_q$ be the entry point of the first eligible cell of
+length $pR$, scanning whole cells. Such a cell exists by the
+definition of full. For a fixed nonnegative smooth bump $\phi$
+of integral one supported inside $(2,3)$, put on the line
+\[
+ G_q(t)=R\phi(\sigma(t-q)/R),\qquad
+         c_q=-Z(x_q)\bigg/\int_{\mathbb R}
+                              \frac{G_q(t)}{(t-x_q)^2}\,dt .
+\]
+The denominator, which is $\mathcal H(G_q')(x_q)$ with
+the single compactly supported function, is between two
+positive absolute constants. In particular $|c_q|\lesssim H+1$.
+Define the prescription for this block by
+\begin{equation}\label{prescription}
+                  f_R=f^1+\sum_q c_q G_q' .
+\end{equation}
+The sum includes all periods and is locally finite. Its
+primitive is even by reflection, since $Z$ is even.
+The support is in the allowed runs, including when a full
+region crosses a reflection point. The restriction to $[0,1]$
+vanishes at both ends and obeys \eqref{f-conditions} with
+$V=V(H)$ independent of $p$. The boundary terms alone have
+transform bounded by $C(H+1)$ with Lipschitz bound $C_H/R$.
+For the nearest boundary rescale its smooth bump, and for
+the others sum $O((H+1)R^2/|x-q|^2)$ using separation by $LR$.
+The derivative obeys the corresponding bound with an extra
+factor $O(1/|x-q|)$ away from the bumps.
+
+\begin{lemma}\label{continuous}
+Use $p$ small enough in terms of $H$ for these estimates and
+Lemma~\ref{implement}. The functions
+\begin{equation}\label{fall}
+ B_i=B_i^0+\sum_{j+H\le i}\mathcal H f_{2^{-j}},
+\end{equation}
+where $j$ ranges over block starts, satisfy the uniform
+boundedness, increment and Lipschitz assumptions of
+Lemma~\ref{feedback} for a constant $C_H$.
+Their value at $i=N_x$ differs by $O_H(1)$ from the
+preliminary contribution to $\mathcal L(x)$ plus the full
+ideal contribution of all blocks at the actual probe height.
+For every fixed $\alpha>0$, all but at most
+$\eta J+C\sum H_x(i)+O(1)$ of the blocks on any consecutive
+string of full blocks in $[0,N_x)$ have one of the properties
+\begin{align}
+ &|\Delta B(x)|\le C_0,\label{quiet}\\
+ &-C_0-e_j(x)\le\Delta B(x)
+       \le C_0+\alpha H+\log(m_x(R)/m_x(r)).
+                                                   \label{charged}
+\end{align}
+Here $\Delta B=B_{j+H}-B_j$, $C_0$ is absolute,
+$\sum_j e_j(x)=O(1)$ with $e_j(x)\ge0$, and $F,C$ in
+the block count may depend on $H,\alpha,\eta,p,B$.
+In this count a full block means one of $H$ indices,
+independently of the spatial grid.
+\end{lemma}
+
+\begin{proof}
+The first assertion follows by summing the Lipschitz bounds
+geometrically. For the height change use
+$\|f'_R\|_\infty\le V/R$. Subtract $f_R(x)$ from the
+integrand's function and integrate the difference of the
+kernels at heights $h$ and zero. The cost is at most
+$\pi V h/R$. For $R<h$ use instead
+$|\mathcal H_h f_R|\lesssim_H R/h$ by integration by parts
+with the primitive. There is at most one partially used block.
+This proves the comparison by \eqref{hilb} and \eqref{raw}.
+
+To apply Lemma~\ref{typical}, consider each of its four
+limiting zero sets. At bounded scaled distances in the
+interior of the set every cell of length $pR$ is eventually
+eligible when its scaled closure stays in a fixed compact
+subinterval of that interior. This follows by the two
+counting implications after that lemma, using a finite
+cover by shorter intervals or passing to limits of the
+positions of the cells. The bound on $m_s(u)$ follows by
+comparison with $m_x(R)$, and $u\ge e^{\sqrt T/3}/n$
+eventually by $R/h(x)\ge e^{5\sqrt T}$.
+Folding cells near a reflection point causes no problem:
+open subintervals on one side have only the corresponding
+original copies there. In the complement, every cell staying
+in a compact part is eventually ineligible by the upper count.
+
+For the whole line we therefore have $\chi=1$ on arbitrarily
+large fixed scaled neighborhoods of $x$, eventually.
+There is no boundary correction there. Equations
+\eqref{undo} and \eqref{farflux} prove \eqref{quiet},
+as the sum from boundaries arbitrarily far away tends
+to zero. For the singleton no grid interval at bounded
+scaled distance can be full. The correction at $x$ tends
+to zero. Use \eqref{no-tests} throughout $[r,R]$ with the
+margins in \eqref{isol}, and \eqref{two-slope}.
+Lemma~\ref{directed} proves \eqref{charged}, taking
+$e_j(x)$ to be twice the logarithmic length of its omitted
+radii in this block. The exceptional radii are counted
+only once over disjoint blocks.
+
+For a ray there is a single transition $q$ at bounded
+scaled distance, with full intervals in the direction
+$\sigma$ of the ray. More precisely, on each fixed large
+scaled window all grid intervals whose enlarged intervals
+are strictly inside the ray with a fixed positive margin
+are eventually full. Those extending into the complement
+by more than $2pR$ are eventually nonfull. At most one grid
+interval is ambiguous at the transition, since consecutive
+enlarged intervals start a distance $R$ apart. These conclusions
+follow also when the grid moves, by taking limits of grid offsets.
+In particular the transition has
+$1.5\le\sigma(q-x)/R\le3.5$ eventually.
+A reflection point at bounded scaled distance would give
+a reflection symmetry of the limiting zero set, impossible
+for a ray. The scan therefore crosses the edge. Cells entirely to one
+side by at least $pR$ have the corresponding eligibility,
+so $|x_q-x|\le3pR$. The prescribed correction cancels
+$Z(x_q)$ at $x_q$, apart from the contributions from other
+boundaries, which tend to zero. At $x$ the extra error
+is at most $C_H p$ by the Lipschitz bounds. Choose $p$
+so small that this is at most one. This gives \eqref{quiet}
+with the same enlarged absolute constant. These arguments
+apply to any subsequence, so the compactness criterion
+proves the last assertion.
+\end{proof}
+
+\section{The exponent for roots on the interval}\label{sec:proof}
+
+\begin{theorem}\label{roots}
+For any $\xi>0$ and every polynomial $P$ of degree $n\ge1$
+with all its roots in $[-1,1]$, there exists a factorization
+$P=P_+P_-$ with degrees differing by at most one such that
+\[
+       \|P_+\|\|P_-\|\le C_\xi n^{1/2+\xi}\|P\|.
+\]
+\end{theorem}
+\begin{proof}
+Take the leading coefficient out. Use the angular list and
+the height determined by \emph{all} copies as before.
+Fix a small error tolerance $\zeta>0$. Make the reservations
+of Section~\ref{sec:supply} and use the preliminary signing of
+Section~\ref{sec:oriented} on all remaining copies, with the
+odd-size adjustment below. All choices of the eligible cells and
+the marks precede the preliminary signing.
+
+First let $n$ be even. In Lemma~\ref{continuous} choose $H$
+large enough for Lemma~\ref{implement} with tolerance $\zeta$,
+and for $C_0/H\le\zeta$. The constants in that inequality
+are absolute. Choose $p$ sufficiently small as required for
+the prescription and its implementation, and take $\alpha=\zeta$.
+The cost of an arbitrary block in either direction is bounded
+by a fixed constant $C_H'$ by the first assertion of
+Lemma~\ref{continuous}. Choose $\eta$ small enough that
+$\eta C_H'\le\zeta$. On every interval of indices up to
+the stopping index, the bounds of Lemma~\ref{feedback}
+now hold with
+\[
+       u_i=\log(m_x(r_i)/m_x(r_{i+1})),\quad
+       v_i=0,\qquad E=3\zeta J+O(1).
+\]
+Indeed sum \eqref{quiet} and \eqref{charged} over its good
+whole blocks. Use the bad-block count for the others.
+The two partial blocks cost $O_H(1)$ and the coefficient
+of the hit count is absorbed in the fixed constant $C$
+in Lemma~\ref{feedback}, increased if necessary. All the
+$u_i$ are nonnegative. Their sum is at most $\log n+O(1)$
+since $m_x(1)\lesssim n$ and $m_x(r_{N_x})\gtrsim1$.
+For the latter, when $h(x)\le1$ use Lemma~\ref{angular-pop}
+at $2h(x)$ and compare radii. When $N_x=0$ the sum is empty.
+
+Apply Lemma~\ref{feedback} with $\epsilon=\zeta$.
+The signed totals at the marks have to be the negatives
+of its $m_p$ because of the sign in $\mathcal L$.
+They are bounded even integers, so the available copies
+suffice for all sufficiently large $n$. The smooth part
+of the periodic kernel costs $O(1)$ by the smooth-kernel estimate at the end of that proof.
+Implement the smooth functions by Lemma~\ref{implement}.
+Every signed total now comes from actual copies, and
+their global sum is zero. By \eqref{fb}, the height
+comparison and the implementation and mark estimates,
+\[
+        -4\zeta J-\zeta T-o(T)
+      \le\mathcal L(x)\le\log n+4\zeta J+\zeta T+o(T),
+\]
+where the remainders may depend on all the fixed parameters.
+Use \eqref{probe-cost}.
+
+For odd $n$ reserve an additional list of total sign one,
+using only even-indexed positions. This leaves an even number
+in the preliminary list and preserves its gap property.
+If any even-indexed position has $d\ge T^{-100}$, reserve
+just that occurrence. Its logs at every probe, including
+reflections, have magnitude $O(\log T)$, and its deletion
+from the color pool is immaterial to the simultaneous
+reservations. Otherwise apply the cell construction with
+center $1/2$, size one and population parameter $n$
+to the even-indexed list. Its required linear upper count
+is uniform by Lemma~\ref{angular-pop}: when $D_x(z)\le w$
+for some $z$ and $w$ is small, $h(x)\le w$ and
+$m_x(w)\lesssim nw$ by comparison at radius four.
+For larger $w$ use the total count. Assign one extra color
+for this construction. As in the proof of the cell lemma \cite[Section~4]{SP},
+take only the first member of each selected box and use the
+unit signs. These have total one, error $O(\log T)$ on
+the probe logarithms, and bounded cost on the smooth part
+by their bounded total pair length. The reflected probes
+are included in these bounds. Thus the entire extra list
+costs $O(\log T)$ and the preceding proof applies unchanged
+with final imbalance one.
+
+Finally $J=O(T)$ and $\zeta$ is arbitrary. The constants can
+be chosen for a given $\xi$, then $n$ taken large enough.
+For the remaining finitely many degrees, the monic norm is
+bounded below by a positive constant depending on degree,
+by compactness of the root lists, and every monic factor has
+norm at most two to its degree.
+\end{proof}
+
+The lower exponent is already forced by two locations in
+the interval. Put $t=(1+x)/2$, $b=n^{1/(n-1)}$,
+$z=(1+b)t-b$, and $P=t z^{n-1}$, for $n\ge2$.
+Its norm is one by evaluating at $t=1$ and checking the
+other lobe at $t=b/(n(1+b))$. The factor missing $t$
+contains at least $\lfloor n/2\rfloor$ copies of $z$.
+Test this factor at $t=0$ and its partner at $t=1$.
+The ratio is at least $b^{\lfloor n/2\rfloor}\ge\sqrt n$,
+as in the two-location lower bound of \cite{Trade}.
+Thus the worst minimum in this class has logarithm
+$(1/2+o(1))\log n$. The proof loses a subpower factor.
+
+\section{A strip in the angle variable}\label{sec:band}
+
+The exponent is unchanged if the roots are all nonreal
+but close enough in angular coordinates. The following
+estimate also quantifies the loss as their heights increase.
+
+\begin{theorem}\label{thickening}
+Write every root as $\cos(\pi(a_i+\mathrm i b_i))$ up to conjugation,
+with $a_i\in[0,1]$ and $b_i\ge0$. If all $b_i\le w\le1$
+and $w\ge1/n$, then for some absolute $C$ and every $\xi>0$
+\[
+                  K_2(P)\le C_\xi n^{1/2+\xi}(nw)^C .
+\]
+Consequently the worst exponent is $1/2$ for maximum
+angular height $n^{-1+o(1)}$, including if the roots must be
+distinct and strictly nonreal.
+\end{theorem}
+
+Replacing each root by its projection and applying interval
+growth directly costs up to $\exp(\pi n w)$.
+We instead use the projected signs only above scale $w$.
+At smaller scales there can be many roots in one cell, so
+a separate balancing step is needed.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,text=ink,line cap=round,line join=round]
+\draw[draw=ocean,line width=1.4pt] (385.82,90.00) -- (385.58,86.17) -- (384.86,82.36) -- (383.65,78.56) -- (381.96,74.80) -- (379.80,71.08) -- (377.17,67.41) -- (374.08,63.80) -- (370.54,60.26) -- (366.55,56.81) -- (362.13,53.44) -- (357.30,50.18) -- (352.05,47.02) -- (346.42,43.99) -- (340.41,41.08) -- (334.03,38.30) -- (327.32,35.66) -- (320.28,33.18) -- (312.94,30.85) -- (305.31,28.68) -- (297.41,26.68) -- (289.28,24.85) -- (280.92,23.20) -- (272.37,21.74) -- (263.64,20.46) -- (254.77,19.37) -- (245.76,18.48) -- (236.66,17.78) -- (227.48,17.28) -- (218.25,16.98) -- (209.00,16.88) -- (199.75,16.98) -- (190.52,17.28) -- (181.34,17.78) -- (172.24,18.48) -- (163.23,19.37) -- (154.36,20.46) -- (145.63,21.74) -- (137.08,23.20) -- (128.72,24.85) -- (120.59,26.68) -- (112.69,28.68) -- (105.06,30.85) -- (97.72,33.18) -- (90.68,35.66) -- (83.97,38.30) -- (77.59,41.08) -- (71.58,43.99) -- (65.95,47.02) -- (60.70,50.18) -- (55.87,53.44) -- (51.45,56.81) -- (47.46,60.26) -- (43.92,63.80) -- (40.83,67.41) -- (38.20,71.08) -- (36.04,74.80) -- (34.35,78.56) -- (33.14,82.36) -- (32.42,86.17) -- (32.18,90.00) -- (32.42,93.83) -- (33.14,97.64) -- (34.35,101.44) -- (36.04,105.20) -- (38.20,108.92) -- (40.83,112.59) -- (43.92,116.20) -- (47.46,119.74) -- (51.45,123.19) -- (55.87,126.56) -- (60.70,129.82) -- (65.95,132.98) -- (71.58,136.01) -- (77.59,138.92) -- (83.97,141.70) -- (90.68,144.34) -- (97.72,146.82) -- (105.06,149.15) -- (112.69,151.32) -- (120.59,153.32) -- (128.72,155.15) -- (137.08,156.80) -- (145.63,158.26) -- (154.36,159.54) -- (163.23,160.63) -- (172.24,161.52) -- (181.34,162.22) -- (190.52,162.72) -- (199.75,163.02) -- (209.00,163.12) -- (218.25,163.02) -- (227.48,162.72) -- (236.66,162.22) -- (245.76,161.52) -- (254.77,160.63) -- (263.64,159.54) -- (272.37,158.26) -- (280.92,156.80) -- (289.28,155.15) -- (297.41,153.32) -- (305.31,151.32) -- (312.94,149.15) -- (320.28,146.82) -- (327.32,144.34) -- (334.03,141.70) -- (340.41,138.92) -- (346.42,136.01) -- (352.05,132.98) -- (357.30,129.82) -- (362.13,126.56) -- (366.55,123.19) -- (370.54,119.74) -- (374.08,116.20) -- (377.17,112.59) -- (379.80,108.92) -- (381.96,105.20) -- (383.65,101.44) -- (384.86,97.64) -- (385.58,93.83) -- (385.82,90.00);
+\draw[draw=stone,dashed,line width=.85pt] (373.91,90.00) -- (373.68,88.13) -- (373.01,86.27) -- (371.88,84.42) -- (370.31,82.58) -- (368.29,80.76) -- (365.84,78.97) -- (362.96,77.21) -- (359.65,75.48) -- (355.93,73.80) -- (351.82,72.15) -- (347.30,70.56) -- (342.41,69.02) -- (337.16,67.54) -- (331.55,66.12) -- (325.61,64.76) -- (319.35,63.48) -- (312.78,62.26) -- (305.93,61.12) -- (298.82,60.07) -- (291.45,59.09) -- (283.87,58.20) -- (276.07,57.39) -- (268.10,56.68) -- (259.96,56.06) -- (251.68,55.52) -- (243.29,55.09) -- (234.80,54.75) -- (226.24,54.50) -- (217.63,54.36) -- (209.00,54.31) -- (200.37,54.36) -- (191.76,54.50) -- (183.20,54.75) -- (174.71,55.09) -- (166.32,55.52) -- (158.04,56.06) -- (149.90,56.68) -- (141.93,57.39) -- (134.13,58.20) -- (126.55,59.09) -- (119.18,60.07) -- (112.07,61.12) -- (105.22,62.26) -- (98.65,63.48) -- (92.39,64.76) -- (86.45,66.12) -- (80.84,67.54) -- (75.59,69.02) -- (70.70,70.56) -- (66.18,72.15) -- (62.07,73.80) -- (58.35,75.48) -- (55.04,77.21) -- (52.16,78.97) -- (49.71,80.76) -- (47.69,82.58) -- (46.12,84.42) -- (44.99,86.27) -- (44.32,88.13) -- (44.09,90.00) -- (44.32,91.87) -- (44.99,93.73) -- (46.12,95.58) -- (47.69,97.42) -- (49.71,99.24) -- (52.16,101.03) -- (55.04,102.79) -- (58.35,104.52) -- (62.07,106.20) -- (66.18,107.85) -- (70.70,109.44) -- (75.59,110.98) -- (80.84,112.46) -- (86.45,113.88) -- (92.39,115.24) -- (98.65,116.52) -- (105.22,117.74) -- (112.07,118.88) -- (119.18,119.93) -- (126.55,120.91) -- (134.13,121.80) -- (141.93,122.61) -- (149.90,123.32) -- (158.04,123.94) -- (166.32,124.48) -- (174.71,124.91) -- (183.20,125.25) -- (191.76,125.50) -- (200.37,125.64) -- (209.00,125.69) -- (217.63,125.64) -- (226.24,125.50) -- (234.80,125.25) -- (243.29,124.91) -- (251.68,124.48) -- (259.96,123.94) -- (268.10,123.32) -- (276.07,122.61) -- (283.87,121.80) -- (291.45,120.91) -- (298.82,119.93) -- (305.93,118.88) -- (312.78,117.74) -- (319.35,116.52) -- (325.61,115.24) -- (331.55,113.88) -- (337.16,112.46) -- (342.41,110.98) -- (347.30,109.44) -- (351.82,107.85) -- (355.93,106.20) -- (359.65,104.52) -- (362.96,102.79) -- (365.84,101.03) -- (368.29,99.24) -- (370.31,97.42) -- (371.88,95.58) -- (373.01,93.73) -- (373.68,91.87) -- (373.91,90.00);
+\draw[guide] (17.00,90.00) -- (402.00,90.00);
+\draw[guide] (209.00,12.00) -- (209.00,168.00);
+\draw[draw=ink,line width=1.5pt] (48.00,90.00) -- (370.00,90.00);
+\fill[ember] (385.82,90.00) circle (3.00pt);
+\fill[ember] (385.82,90.00) circle (3.00pt);
+\fill[ember] (345.25,43.39) circle (3.00pt);
+\fill[ember] (345.25,136.61) circle (3.00pt);
+\fill[ember] (209.00,16.88) circle (3.00pt);
+\fill[ember] (209.00,163.12) circle (3.00pt);
+\fill[ember] (72.75,43.39) circle (3.00pt);
+\fill[ember] (72.75,136.61) circle (3.00pt);
+\fill[ember] (32.18,90.00) circle (3.00pt);
+\fill[ember] (32.18,90.00) circle (3.00pt);
+\node[fill=white,inner sep=1pt] at (48.00,101.00) {$-1$};
+\node[fill=white,inner sep=1pt] at (209.00,101.00) {$0$};
+\node[fill=white,inner sep=1pt] at (370.00,101.00) {$1$};
+\node[] at (209.00,183.00) {$\cos(\pi(a+\mathrm i b))$ and its conjugate};
+\node[font=\footnotesize,fill=white,inner sep=1pt] at (209.00,3.00) {greatest vertical displacement};
+\node[text=stone,font=\footnotesize] at (136.00,70.00) {$b=0.07$};
+\node[text=ocean,font=\footnotesize] at (333.00,28.00) {$b=0.14$};
+\end{tikzpicture}
+\caption{A bound on angular height confines the roots to
+a filled ellipse. Two heights are exaggerated for visibility.
+At the middle of the interval a small height $b$ gives a
+displacement of order $b$. At the tips it gives a displacement
+of order $b^2$.}\label{fig:angles}
+\end{figure}
+
+\subsection{The unsigned probe}
+Take $w$ dyadic by increasing it by at most a factor two.
+Use a list of projected positions $z=2k\pm a_i$, each with
+its original height $b_i$. Replace its squared distance by
+$(t-z)^2+b_i^2+y^2$. Equivalently the kernel of one occurrence
+at $(t,y)$ is now
+\[
+ k_i(t,y)=\sum_{\pm}\log
+ \left|2\sin\frac{\pi(t\pm a_i+\mathrm i\sqrt{b_i^2+y^2})}{2}\right|
+                         -\log2 .
+\]
+At $y=0$ this is exactly the log modulus of the corresponding
+linear factor at $\cos(\pi t)$. Use $U=\sum k_i-\log\|P\|$,
+$U(t,h(t))=1$ and the same mass $m$ with $b_i^2$ added to
+the denominator. In fact $h$ has the same lower bound as
+before and a uniform upper bound. To see the lower bound replace
+$\sqrt{b_i^2+y^2}$ by $b_i+y$ for $y>0$. This only increases
+both terms, and their full sum now comes from a single
+trigonometric polynomial evaluated at $t+\mathrm i y$.
+Indeed put $\mathrm i b_i$ in both sine arguments before
+the common vertical translation. The real norm is unchanged,
+so the Laurent polynomial bound still applies. For the upper
+bound use the uniform bound for $b_i$ and the sine formula.
+Use $d$ on the projected line as before. The actual clearance
+of an occurrence is $\sqrt{d(a_i)^2+b_i^2}$.
+
+The signed probe argument \eqref{probe-cost} holds with these
+kernels because each increases with $y$. Each image term in
+the periodic distance expansion is subharmonic, with
+Laplacian $2b_i^2/((t-z)^2+y^2+b_i^2)^2$ away from real
+singularities. The proof of Lemma~\ref{angular-pop} is unchanged:
+use this subharmonicity in the half disk and measure distances
+to far points with $b_i$ included. Nearer terms have bounded
+average loss since removing $b_i$ in the lower estimate can
+only decrease the real log. Lemma~\ref{chord} holds with
+$c_*$ halved provided $w\le c_*g/2$, where the original
+$c_*$ is used in this condition. In its proof keep the real
+lower estimate and include $b_i^2$ in the two probe distances.
+Thus both effective heights are at most the old threshold.
+
+\subsection{Large scales}
+Use only blocks with
+\[
+                           R\ge w e^{3\sqrt T}.
+\]
+Keep the same stopping indices, using just the uncorrected
+increments of \eqref{raw} on omitted blocks.
+Mark only clearance bins with $v\ge w e^{\sqrt T}$.
+The supply condition is needed only for bounded relative
+ranges about the retained scales. There it follows as before.
+At marks the new motion in height is negligible compared
+with $vT^{-50}$. The proof of Lemma~\ref{typical} applies
+on strings of retained blocks. The chords there are of
+length comparable to $R$ along the subsequences in its
+proof. The counting implications, \eqref{two-slope} and
+\eqref{no-tests} hold there also, with a smaller $c_2$
+if necessary.
+
+For clarity we give the implementation details which depend
+on the choice of kernel. All lengths down to a tree cutoff
+are at least a fixed multiple of $R T^{-P_0}$ for the fixed
+parameters, hence exceed $w$ times every fixed power of $T$
+eventually. All tree chords meet the new condition, and
+ordering and eligibility still use the projections.
+For \eqref{terminal-count} count with the actual distances
+$\sqrt{D_x(z)^2+b_i^2}$. Use the cell lemma of \cite{SP}
+on the complex positions. In a low-clearance terminal
+the actual clearance is at most $2rT^{-100}$. For a passing
+terminal the extra height changes the displacement by
+$o(rT^{-160})$. The estimates for Lipschitz functions in
+\eqref{lips} now use both coordinates. In the first-moment
+calculation keep only the horizontal centroid. The vertical
+first derivative of $\log\sqrt{D_x(z)^2+b^2}$ in $b$
+vanishes at $b=0$. The same holds for the smooth part, by
+the sine formula. Hence \eqref{unit-far} holds unchanged by
+Taylor expansion at the real centroid, and so does the
+comparison with the same real smooth density.
+For the odd-degree adjustment test the \emph{actual}
+clearance in deciding whether to use a singleton or the cell
+lemma. The latter supplies signed pairs of bounded total
+length in the plane. These facts prove the same estimates
+for the two reservations and the odd adjustment.
+
+\subsection{The preliminary signs in a cell}
+Partition $[0,1]$ into intervals of length $w$, with a fixed
+assignment at boundaries. After all reservations, retain one
+occurrence from a nonempty odd cell and two from a nonempty
+even cell. The retained count is even. Apply the preliminary
+pairing only to these projections. In a choice gap of that
+pairing the portion at distance more than $w$ from both ends
+contains at most one original occurrence. In fact any
+unreserved occurrence there would have a retained point in
+the same cell. Two original occurrences in such an interval
+would include an odd index. It follows that the orientation
+proof still works on $s\ge 10w$. In the far-conflict case
+the middle $99\%$ of the chord is more than $w$ inside
+the gap since $y-x>1000\max(s,t)$, and the new chord
+condition holds. These are the only requests needed on
+retained singleton blocks, meaning blocks with limiting
+zero set $\{0\}$. Use the same projected function $D$
+for the continuous corrections.
+Returning the retained points to their true heights at the
+final probes costs $O(1+\log(nw))$. There are boundedly many
+nearby retained points per image within $4w$, and the
+log change for each is at most $\log(1+\pi n w)$.
+At distance $d_0>4w$ use $O(w^2/d_0^2)$, summable by the
+cell count, including the periodic tails.
+
+It remains to split the even number of unused occurrences in
+each cell. We prove that these contribute only
+$O(1+\log(nw))$ on all tests. The following details record
+the cancellation at distances larger than a cell.
+
+In each square of side $w$ above a cell, choose signs of
+total zero so that, on every dyadic descendant used in the construction, signed
+moments through degree two in coordinates normalized to
+that descendant are bounded by an absolute constant.
+Start with zero weights, process from small squares to large,
+and preserve the six moments whenever changing weights
+in $[-1,1]$. A linear dependence permits a move to a
+boundary while more than six weights are unfixed. At
+the top give the remaining weights signs with the required
+sum, possible by parity and the sum constraint. After a
+square has been processed at most six of its weights can
+ever change again. This proves the bounds for every square
+used, and it suffices to subdivide to side at most $n^{-4}$.
+
+For a single image use the log of distance in the two
+coordinates, with probe height $h\ge1/(\pi n)$ added in
+quadrature. At a nearby test, horizontally within $4w$
+of the cell, its signed sum on this square is
+$O(1+\log(nw))$. To verify this, telescope the degree-two
+Taylor polynomials at the square centers. On a child use
+the difference of its polynomial and the parent's. On
+each parent of side $s$ whose center distance $D$ including
+$h$ is at least $4s$, the normalized coefficients of the
+difference are $O(s^3/D^3)$ by Taylor's theorem through
+two derivatives. On any closer parent they are $O(1)$,
+since both center heights in the root coordinate are at
+least $s/4$, and the constant logs of the scale cancel.
+The top constant cancels by balance. By packing in the
+plane the sum per generation is $O(1)$ for $s\ge h$ and
+$O(s/h)$ for $s<h$. Indeed an annulus of radius $d_0\ge s$
+and comparable width has $O((d_0/s)^2)$ centers, and the
+minimum distance is $h$. At the final scale the absolute
+Taylor remainder summed over at most $n$ points is
+$O(n(n^{-4}/h)^3)=O(1)$. The asserted estimate follows.
+
+For a farther test Taylor expand first at the real midpoint
+of the cell. The zeroth term vanishes and the only linear
+term is the signed horizontal moment, of magnitude $O(w)$,
+times the horizontal derivative. The total remainder is
+$O(w^2/d_0^2)$ at horizontal distance $d_0>4w$, by the same
+telescope. Indeed the quadratic part is controlled by
+the top moments and $\sum_{s\le w}(w/s)^2s^3/d_0^3=
+O(w^3/d_0^3)$ over dyadic $s$. Flip all signs in each cell
+as necessary in increasing order to keep the cumulative
+horizontal moments bounded by $Cw$. Summation by parts on
+either side of a test now controls the sum of the far
+linear terms by $O(1)$, since the first derivative has
+supremum and total variation $O(1/w)$ there. This applies
+to the direct and the reflected kernels. The same Taylor
+argument for the smooth part gives $O(1)$ in total, using
+its bounded derivatives through order three and vanishing
+first vertical derivative.
+
+\paragraph{Conclusion of the proof.}
+Indeed the omitted blocks account for at most
+$O(\sqrt T+1+\log(nw))$ dyadic indices, with an absolute
+bound on each raw increment. All completed corrections still
+obey the height comparison. Add this error to $E$ in
+Lemma~\ref{feedback}. The other errors outside the proof
+of Theorem~\ref{roots} were also $O(1+\log(nw))$ with
+absolute constants. For the finitely
+many smaller degrees, compactness gives a positive lower
+bound on the monic norm as before. Each monic linear factor
+has norm at most $1+\cosh\pi$.
+
+For the lower exponent even prescribing the maximum height
+exactly is possible. In the two-location example replace $t$
+by $t+\gamma$ in the single linear factor only, where
+$\gamma=(\cosh(\pi w)-1)/2$. This root has normalized angle
+$1+\mathrm iw$. The norm of the new product is at most
+$1+n\gamma=1+o(1)$ when $w=n^{-1+o(1)}$, since
+$\|z^{n-1}\|=n$. The numerator in the endpoint comparison
+does not decrease. At fixed $n$ the minimum is continuous
+in the root list as a minimum of finitely many continuous
+ratios. Move the real part of the angle slightly below one
+at unchanged height, and perturb the other angles to
+distinct strictly positive heights below $w$. Take the
+perturbations sufficiently small at each degree to preserve
+the lower exponent with all roots now nonreal.
+
+\subsection{More factors by halving}
+
+Suppose $k=2^s$ with $s\ge1$ and $n\ge k$. Split each
+current list into two nearly equal lists until there are
+$k$ factors. Every leaf has degree $\lfloor n/k\rfloor$
+or $\lceil n/k\rceil$, and the product of the local ratios
+telescopes to the ratio for the leaves. This works for
+arbitrary root heights bounded by $w\le1$. If $m$ denotes
+the degree at an internal node, Theorem~\ref{thickening}
+bounds its ratio by $C_\xi m^{1/2+\xi}\max(1,mw)^C$,
+using the height cap $\max(w,1/m)$. At depth $j<s$,
+$m\le 2n/2^j$. In particular,
+\[
+ \begin{split}
+ \sum_{\rm internal}\log m &\le
+       (k-1)\log(n/k)+O(k),\\
+ \sum_{\rm internal}\log\max(1,mw)&\le
+       (k-1)\log\max(1,nw/k)+O(k).
+ \end{split}
+\]
+Indeed both error sums are bounded by
+$\log 2\sum_{j<s}2^j(1+s-j)$. Thus, uniformly even in
+these growing widths, one can achieve
+\[
+ \frac{\prod_{\ell=1}^k\|P_\ell\|}{\|P\|}
+       \le \big[C'_\xi(n/k)^{1/2+\xi}
+                           \max(1,nw/k)^C\big]^{k-1}.
+\]
+At $w=0$ this is an immediate consequence of the interval
+theorem alone. It does not identify the optimal exponent
+for $k>2$. For example, at $n=kq$ the earlier two-location
+construction gives the lower power $\lfloor k^2/4\rfloor/k$
+of $q$ \cite{Trade}, compared with the limiting upper
+power $(k-1)/2$ here.
+
+\section{A finite problem near the ends}\label{sec:slope}
+
+The preceding proof uses potentially very large constants.
+Here is a regime where a computation with integers gives
+useful bounds at finite degree. Even deciding whether the
+cost is exactly one will be hard.
+
+Let $q\ge2$ be even. Consider
+\begin{equation}\label{family}
+ P(x)=\prod_{i=1}^{2q}(1+a_i x),\quad
+ 1\le |a_i|\le 1+\delta,\quad
+ \sum_i a_i=0,\quad
+ \#\{i:a_i>0\}=\#\{i:a_i<0\}=q ,
+\end{equation}
+where $0\le\delta\le1/16$. Put
+$\mu=\sum_i a_i^2/(2q)$.
+The roots $-1/a_i$ lie in the interval.
+For $|x|\le1/(1+\delta)$ use $\log(1+t)\le t$ and
+continuity. Outside this range each factor opposing $x$
+has absolute value at most $\delta$, the rest at most
+$2+\delta$. Hence $\|P\|=P(0)=1$.
+
+For $|A|=q$ put
+\[
+ P_A(x)=\prod_{i\in A}(1+a_i x),\quad
+ s(A)=\Big|\sum_{i\in A} a_i\Big|,\quad s_*=\min_{|A|=q}s(A),
+ \qquad K(A)=\|P_A\|\|P_{A^c}\|.
+\]
+The number $s(A)$ is the magnitude of the slope at zero
+of either factor. We optimize this surrogate exactly.
+The comparison below is relative even for the excess
+$\log K$ when it is arbitrarily small.
+
+\begin{theorem}\label{slope}
+We have $s_*\le\delta/2$. For any minimizer $A_*$ of $s$,
+\begin{equation}\label{excess}
+ (1-12\delta^2)\frac{s_*^2}{q\mu}
+ \ \le\ \log K_2(P)\le\log K(A_*)\le\
+                 (1+12\delta^2)\frac{s_*^2}{q\mu}.
+\end{equation}
+For any $A$ with $s(A)\le q\delta$ the same two estimates
+hold for $\log K(A)$ with $s(A)$ in place of $s_*$.
+In particular $K_2(P)=1$ exactly when $s_*=0$.
+\end{theorem}
+
+\begin{proof}
+Sort the positive slopes and pair neighbors. Keep one
+per pair, opposing the running signed difference of the
+two groups. No step exceeds $\delta$, so the retained
+sum is within $\delta/2$ of half. Do the same in the
+negative list, reversing all choices in that list if needed
+to make the errors oppose. The bound on $s_*$ follows.
+
+Write $s=s(A)\le q\delta$ and choose the factor with
+nonnegative slope $s$. For the other factor reverse $x$.
+Either resulting list $z_i$ has sum $s$ and second moment
+sum $V=\sum z_i^2\ge q$. Each sign occurs at least
+$(q-s)/(2+\delta)\ge 5q/11$ times. Thus on the two outer
+segments $|x|\ge1/(1+\delta)$ the product magnitude is
+at most $\delta^{5q/11}(2+\delta)^{6q/11}<1$.
+On the central segment the log is strictly concave and
+its maximum occurs in $[0,5s/(4q)]$, by its derivative
+$s-x\sum z_i^2/(1+z_i x)$.
+In this range $\left|\sum z_i^3\right|\le
+s+q(1+\delta)(2\delta+\delta^2)\le4q\delta$. Therefore
+\[
+ \left|\log\prod_i(1+z_i x)-sx+Vx^2/2\right|
+ \le \tfrac43q\delta x^3+
+     \frac{q(1+\delta)^4x^4}{4(1-(1+\delta)x)}
+ \le4\delta^2 s^2/q .
+\]
+Maximizing the quadratic at $s/V$ gives the same error
+in the log norm. For the two factors write the second
+moment sums as $q\mu(1\pm d)$. Then
+$|d|\le(2\delta+\delta^2)/2$ and the quadratic maxima
+sum to $s^2/(q\mu(1-d^2))$. Since $\mu\le(17/16)^2$,
+the two errors and the factor $1/(1-d^2)$ fit within
+$12\delta^2$ in relative terms.
+
+For $s>q\delta$, use $x=\delta/2$ for both oriented lists.
+The Taylor remainder after the linear term in each log
+is bounded by $q(1+\delta)^2 x^2/(2(1-(1+\delta)x))$.
+For $\delta>0$ this gives $\log K(A)>q\delta^2/2$,
+larger than the upper estimate for $s_*$. At $\delta=0$
+that upper estimate is zero. A nonzero slope always
+implies a strict gain above one at some nearby argument.
+\end{proof}
+
+The leading coefficient in the worst excess is sharp. Use
+one positive slope $1+\delta$, $q-1$ equal to $1$, and
+$q$ negative slopes of magnitude $1+\delta/q$. Selecting
+$q/2$ positives gives $s=\delta/2$. Any other count has
+larger $s$ for $\delta>0$. Thus, uniformly in even $q$,
+the worst log cost is
+$(1+O(\delta))\delta^2/(4q)$ as $\delta\downarrow0$.
+
+\subsection{A wrong answer from a unique smallest slope}
+\label{sec:wrong}
+The order $\delta^2$ in a relative comparison of the excesses
+cannot be reduced in general. This holds even when the slope
+winner is unique up to exchanging the two bins.
+
+Take $q=4$ and use the following eight slopes, numbered
+from one. Put $a_i=\sigma_i+t d_i+t^3 e_i$ with
+\[
+\begin{array}{c|rrrrrrrr}
+ i&1&2&3&4&5&6&7&8\\\hline
+ \sigma_i&-1&-1&-1&-1&1&1&1&1\\
+ d_i&-62&-56&-36&-29&14&44&61&64\\
+ e_i&0&-256&256&0&0&0&0&0 .
+\end{array}
+\]
+For $0<t\le1/1024$ the width is $\delta=64t$.
+To first order only the sets
+\[
+           A=\{1,2,7,8\},\qquad B=\{1,3,6,7\}
+\]
+and their complements minimize the absolute slope. Indeed
+the six pair sums on the negative side, in magnitude for
+the $d_i$, are $118,98,91,92,85,65$ and on the positive
+side $58,75,78,105,108,125$. The two closest pairs up to
+complement are separated by seven. Thus for all small $t>0$,
+$A$ wins on slope with $7t-256t^3$, whereas $B$ has
+$7t+256t^3$.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,text=ink,line cap=round,line join=round]
+\node[anchor=west] at (10.00,122.00) {\textbf{Slope magnitude}};
+\node[anchor=west,font=\footnotesize,text=stone] at (10.00,105.00) {in units of $1/4194304$};
+\node[text=ember] at (16.00,75.00) {$A$};
+\draw[guide] (35.00,75.00) -- (197.00,75.00);
+\fill[ember] (58.00,75.00) circle (3.40pt);
+\node[font=\footnotesize,text=ember] at (58.00,61.00) {28\,671};
+\node[text=ocean] at (16.00,34.00) {$B$};
+\draw[guide] (35.00,34.00) -- (197.00,34.00);
+\fill[ocean] (170.00,34.00) circle (3.40pt);
+\node[font=\footnotesize,text=ocean] at (170.00,20.00) {28\,673};
+\node[anchor=west] at (220.00,122.00) {\textbf{Cost above one}};
+\node[anchor=west,font=\footnotesize,text=stone] at (220.00,105.00) {in units of $10^{-12}$, rounded};
+\node[text=ember] at (226.00,75.00) {$A$};
+\draw[guide] (245.00,75.00) -- (407.00,75.00);
+\fill[ember] (380.00,75.00) circle (3.40pt);
+\node[font=\footnotesize,text=ember] at (380.00,61.00) {10\,709\,653};
+\node[text=ocean] at (226.00,34.00) {$B$};
+\draw[guide] (245.00,34.00) -- (407.00,34.00);
+\fill[ocean] (268.00,34.00) circle (3.40pt);
+\node[font=\footnotesize,text=ocean] at (268.00,20.00) {10\,703\,665};
+\draw[guide] (210.00,5.00) -- (210.00,126.00);
+\end{tikzpicture}
+\caption{The smaller value is on the left in each panel,
+on separate magnified scales. In the perturbed eight-root example,
+$A$ is the unique slope winner up to order. The cheaper factorization
+is $B$. Section~\ref{sec:solver} gives certified brackets.}\label{fig:reversal}
+\end{figure}
+
+For either positive-slope row $J=A,B$ put
+$u=\sum_J d_i=7$, $v_J=\sum_J e_i$ and
+$W_J=\sum_J\sigma_i d_i$.
+The first term of $\log K(J)$ depending on the choice
+between these two rows is
+\begin{equation}\label{fourth-order}
+       t^4\left\{\frac{u^2}{q^3}(W_J-W_{J^c})^2
+                         +\frac{2u v_J}{q}\right\}.
+\end{equation}
+Here is the expansion. Orient both factors to have positive
+slope $s=t u+t^3 v_J$. In a factor write
+$V=q+2t W+t^2 X+O(t^3)$ with $W$ the corresponding sum
+and $X$ the sum of squares of its $d_i$. The sums of cubes
+and fourth powers of the oriented slopes are $3tu+O(t^2)$
+and $q+O(t)$, respectively. At $s/V$ the derivative of the
+log is $O(t^3)$, so the maximum differs by $O(t^6)$ by the
+strict curvature bound near zero. Taylor expansion there
+gives $s^2/(2V)+3t^4u^4/(4q^3)+O(t^5)$ for this log norm.
+Summing and expanding the reciprocals proves
+\eqref{fourth-order}, since the two $W$ values have fixed
+sum and so do the two $X$ values.
+
+The imbalances $W_J-W_{J^c}$ are $120,40$, respectively.
+Consequently
+\[
+                    \log K(A)-\log K(B)=8008t^4+O(t^5).
+\]
+All other choices have larger cost for sufficiently small
+$t$, by the leading quadratic term or by a nonzero limiting
+slope. The minimum log cost is asymptotic to $49t^2/4$.
+The relative loss from minimizing slope is therefore of
+order $\delta^2$. At $t=1/1024$ we also check the reversal
+by evaluating both polynomials and ruling out all other
+splits, independently of this asymptotic calculation.
+
+\subsection{Hardness with simple roots strictly inside}
+The previous hardness proofs use positive quadratics or
+exterior pairs \cite{Direct,Trade}. For the rational slope
+lists \eqref{family}, the unit decision is NP-complete even
+for distinct roots strictly inside the interval, for every
+fixed rational upper width $0<\delta\le1/16$.
+
+Indeed the zero subset sum is an exact witness.
+Start with positive integers $w_1,\ldots,w_m$, $m\ge2$,
+for \textsc{Partition} \cite{GJ}.
+With $B>2+2\sum w_i$ an integer, form the $q=2m$ distinct
+numbers $b_j$ in pairs $(B^i,B^i+w_i)$ for $1\le i\le m$.
+A selection of half the total must take one from each pair by
+base-$B$ digits (double the selection before comparing).
+The low digit gives precisely the partition condition.
+Let $\bar b$ be their mean. Take $2m$ distinct integers
+$u_j$ in two groups each of sum zero: the first is
+$1,\ldots,m-1,-m(m-1)/2$ and the second is the first
+multiplied by $m+1$. Take a positive rational $\gamma$
+with $\gamma\sum|u_j|<1/4$ and
+$\gamma\max|u_j|<\bar b/2$.
+Use positive slopes $1+\lambda b_j$ and negative slopes
+$-1-\lambda(\bar b+\gamma u_j)$.
+Choose rational $\lambda>0$ so that all increments in
+magnitude are at most $\min(\delta,1/(2q))$.
+The total signed sum is zero, and all choices can use
+polynomial bit length. A zero sum of $q$ slopes must take
+$m$ of each sign. Its positive $b_j$ then sum to within
+$1/4$ of half the total, hence exactly half by integrality
+or half-integrality. Conversely a partition gives a choice
+using the first group of negative slopes.
+The normalized response $P^2$ also has rational coefficients
+of polynomial bit size. Expanding proves NP-hardness on
+such promised coefficient inputs.
+
+\subsection{What the spectral filter measures}
+Set $R=P^2$ and $\Lambda_0=2q\mu$. The trace quantity
+is $\operatorname{tr}(\rho^2 R(\rho))$ for a density
+matrix $\rho$. It weights the squared eigenvalues by a
+filter close to $\exp(-\Lambda_0 x^2)$.
+On $|x|\le 1/(1+\delta)$ we have $R(x)\le e^{-q x^2}$
+by $\log(1+t)\le t-t^2/(2(1+|t|))$. For $|x|\le1/2$,
+\[
+     |\log R(x)+\Lambda_0x^2|
+            \le3q\delta^2|x|^3+3q x^4 .
+\]
+Indeed $\sum a_i^3$ has magnitude at most
+$q(3\delta^2+\delta^3)$ by cancellation of the constant
+and first-order terms in $|a_i|-1$ within the signed sum,
+and the fourth-order remainder is bounded as above.
+Multiplying by $e^{-qx^2}$ and using the outer segment
+estimate yields
+\begin{equation}\label{gauss}
+  \|R-\exp(-\Lambda_0 x^2)\|
+  \le \max\{3\delta^2/\sqrt q+3/q,\exp(-q/4)\}.
+\end{equation}
+This bounds the trace bias as well, since
+$\operatorname{tr}(\rho^2)\le1$.
+
+An exact direct product has observation amplitude $K^2$.
+At the same degree cap $q$ a serial approximation can do
+better for this target. Use the serial contractions and
+signed mixtures in \cite{Waves}. Truncate the Chebyshev
+expansion of $xR(x)$ at degree $q$ and split it into even
+and odd parts. Its uniform truncation error is at most
+\[
+                \tau_q=7(91/100)^q.
+\]
+To verify this, use $z=\cos(\theta+\mathrm i\log(4/3))$ and
+let $a$ be the common mean of the positive and negative
+magnitudes. Applying the arithmetic-geometric mean inequality
+to the squared moduli in each sign group gives
+\[
+ |R(z)|\le
+ \left((1+(17/16)^2|z|^2)^2-4a^2(\Re z)^2\right)^q .
+\]
+The expression in parentheses is bounded above by replacing
+$a$ by one. It is then convex in $\cos^2\theta$, since
+$|z|^2=\cos^2\theta+(7/24)^2$ and
+$(\Re z)^2=(25/24)^2\cos^2\theta$. Its endpoint values
+are at most $(1+(17/16)^2(7/24)^2)^2< (4/3)(91/100)$.
+Integrating the Laurent coefficients on the circle of
+radius $4/3$ bounds the sum beyond order $q$ by
+$2(25/24)\sum_{j>q}(3/4)^j$ times that maximum to power $q$.
+This proves the claim.
+
+We have $\|xR(x)\|\le1/(2\sqrt q)$ by the same real
+envelope and the outer bound. The sum of the two serial norms
+is thus at most $1/\sqrt q+2\tau_q$, with trace bias
+at most $\tau_q$ for the original filter. Its order cannot
+be improved in a mixture of bounded observations, even
+with a free constant, if the allowed bias is $o(1/\sqrt q)$.
+Indeed at the maximally mixed state of dimension
+$\lceil 2\sqrt q\rceil$, $x=1/\lceil2\sqrt q\rceil$,
+the answer is $xR(x)\gtrsim1/\sqrt q$ by the central log
+estimate. It tends to zero as the dimension tends to infinity
+with $q$ fixed. The difference between any two expectations
+costs at most twice the sum of absolute weights.
+Here the same schedule and constant must work in all dimensions.
+These are comparisons of normalization and sufficient
+independent bounded-observation guarantees. They say nothing
+about the running time of a device or a universal lower
+bound on sample complexity.
+
+\section{What the checker establishes}\label{sec:solver}
+For the rational data in \eqref{family} we store each distinct
+signed numerator once with its multiplicity. The denominator
+$d$ is common to every slope. A proposed first row gives
+one integer between zero and each input multiplicity.
+The reader checks these bounds and both row sizes.
+This verifies the polynomial identity by the factor inventory,
+without expanding $P^2$.
+
+\subsection{Which sums are possible?}
+Start with the adjacent-pair proof of Theorem~\ref{slope}.
+A zero slope certifies the exact optimum. More generally all
+$q$-element sums of signed numerators $v_i$ lie in
+$qv_1+g\mathbb Z$, where $g$ is the gcd of their pairwise
+differences. Attaining the distance of this lattice to zero
+proves the slope minimum. For one sign with $q-1$ identical
+magnitudes and one different one, and the other sign constant,
+the half counts are optimal. Indeed their slope is half
+the magnitude difference, with the two possible rows
+complementary. Any different sign count changes the signed
+sum by at least two from one of those two signed values.
+Theorem~\ref{slope} and its large-slope estimate separate
+these possibilities. This rule applies whichever magnitude
+is exceptional.
+
+For the remaining cases let $k$ positives be selected, so
+$k$ negatives are omitted. Up to complementation $k\le q/2$.
+Subtract the smallest magnitude on each side and divide
+all resulting integer differences by their common gcd,
+using one for all-zero differences. For each side keep one
+bit set of attainable sums for each cardinality. For an
+item of multiplicity $m$ and reduced value $v$, shift
+the bit set at count $i$ by $jv$ into count $i+j$ for
+$0\le j\le m$, retaining counts through $q/2$. Use the
+previous layer for all these shifts. Combining the two
+sets for $k$, restore the two offsets and the scale and
+subtract the total negative magnitude. This gives exactly
+the signed numerators of all such rows. For each first sum
+only the predecessor and successor of its cancellation
+target in the other set need be tested. Trace back the best
+choice. Work and storage are pseudopolynomial in the expanded
+counts and the reduced sum range. The implementation can
+decline a large table before constructing it.
+
+Independently, the reader for this last rule builds a
+dictionary by adding signed types one at a time, with states
+(count, sum). It also counts distinct allocation rows,
+saturating at three. If the minimum nonzero absolute slope
+occurs on just two rows they are complementary.
+When the next slope exceeds the minimum by a factor strictly
+larger than $\sqrt{(1+12\delta^2)/(1-12\delta^2)}$, the
+bounds above prove exact optimality. This conclusion also
+holds if there is no other slope. If the slope test does
+not settle the choice, the reader reports the interval
+for the global minimum separately from the assigned row.
+
+\subsection{Real maxima and sufficient trials}
+For each proposed factor let $z_i,s,V$ be as in the proof of
+Theorem~\ref{slope}. The reader evaluates the degree-14
+log series and its derivative at $x=s/V$, using the original
+signed variable if the slope is negative. With $w=\max|z_i x|$,
+the two remainders are at most
+\[
+        \frac{q w^{15}}{15(1-w)},\qquad
+        \frac{q(17/16)w^{14}}{1-w}.
+\]
+Since the negative second derivative is at least $q/2$ on
+the search segment, an upper bound $M$ on the derivative
+magnitude at the trial point adds at most $M^2/q$ to
+the upper log value. This is the maximum gain allowed by the
+quadratic tangent bound. Intersect with Theorem~\ref{slope}
+and exponentiate by a positive series with a geometric
+upper tail. All endpoints used in the tests are rational.
+
+\begin{table}[tb]
+\centering\small
+\caption{Four rows of the 35-case check. The last column uses
+the same serial upper prescription in each case. The sampling
+tolerance decreases with degree. A unit row attains $K=1$.
+The residue row certifies the integer prescription without
+deciding the exact minimizing split.}\label{tab:edge}
+\begin{tabular}{lrrrr}
+\toprule
+Family & $q$ & Locations & Direct trials & Serial trials\\
+\midrule
+One outlier & 256 & 3 & 18\,887\,969 & 73\,781\\
+One outlier & 8192 & 3 & 604\,406\,049 & 73\,781\\
+Unit & 4096 & 8192 & 302\,202\,880 & 73\,781\\
+Residue & 4096 & 8192 & 302\,202\,881 & 73\,781\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:edge} uses additive sampling error
+$1/(100\sqrt q)$ and failure probability at most $0.05$.
+For amplitude $A$ we round the Hoeffding coefficient
+$20000\log40$ up to $73780$, then use
+$\lceil73780q A^2\rceil$ independent trials \cite{Hoeffding}.
+At $q\ge256$, $q\tau_q\le7\cdot512\cdot2^{-32}$ by grouping
+powers in blocks of eight. The serial prescription follows
+from $A\le 1/\sqrt q+2\tau_q$. The direct column uses
+$A=K^2$ and is exact for this rounded rule. The ceilings use the rational bounds
+before any decimal rounding. Each direct
+trial consumes two input copies, including failed attempts,
+and each serial trial one. The nominal factor degree cap
+is $q$ on both sides. We do not charge compiled gate depth.
+Serial truncation adds at most $\tau_q$ in bias to the
+original trace. For the ideal Gaussian target add
+\eqref{gauss} to either comparison. At $q=4096$ the
+uniform bias bound is below $0.00085$ in both listed rows.
+
+All 35 global intervals fix the direct integer prescription.
+The slope reader proves the actual optimum on 27 cases.
+The three-site solver \cite{Triangles} independently certifies
+all eight outlier cases, up to $q=2^{80}$ in binary notation.
+The general integer solver \cite{Prices} certifies six
+optima, including two of those eight. In two of its six
+comparisons its optimum is strictly below the proposed
+slope row. They are the tied and perturbed examples of
+Section~\ref{sec:wrong}. For the perturbation the assigned
+and optimal slopes are respectively $28671/4194304$ and
+$28673/4194304$. The separate rational replay gives
+\[
+ \begin{array}{rl}
+  1.000010709652 < &K(A)<1.000010709655,\\
+  1.000010703662 < &K(B)<1.000010703668 .
+ \end{array}
+\]
+It checks all 35 splits of \emph{this one polynomial} up
+to complementation. For each quartic its four real simple
+roots separate the three derivative zeros. Bisect the
+decreasing log derivative in each gap, bound the product
+there by multiplying the individual distance bounds, and
+include both endpoints. No logarithm evaluation or
+critical-point sampling assumption enters this independent test.
+
+\section{Limits and reproducibility}\label{sec:limits2}
+
+For arbitrary roots the remaining gap is between a worst
+lower bound $(3.68343057\ldots+o(1))\sqrt n$ and
+$C n^{1-a}$ with an unspecified absolute $a>0$
+\cite{EP,Save}. Even for roots in the interval we have
+determined the power, without bounding the prefactor at
+that power. In the proof the block length is chosen
+after the tolerance. Estimates uniform in that choice
+would be needed for a constant-factor conclusion by
+this approach. The angular extension loses control of
+the scales below the largest angular height. For a
+nonreal root the real log of distance need not be
+concave across a gap, which is exactly the sign used
+in the proof of Lemma~\ref{chord}.
+
+For a numerical input three distinctions are useful.
+An exact minimizer of the central slope need not minimize
+the factor cost. Two different costs can give the same
+rounded trial prescription. Finally the best direct product
+still competes with other representations, see the cosine
+example favoring direct evaluation \cite{Waves} and the
+Gaussian comparison here favoring a serial approximation.
+
+The \href{https://github.com/nazeeh111/open-physics/tree/f4ca8a5e752e6b35198ec29624da219ca6647808/problems/parallel-qsp/edges}
+{archived examples} include the inputs, proof rows and
+comparison certificates. From the sibling
+\href{https://github.com/nazeeh111/open-physics/tree/f4ca8a5e752e6b35198ec29624da219ca6647808/problems/parallel-qsp/software}
+{software directory}, use
+\begin{center}
+\begin{tabular}{ll}
+\texttt{python3 -BO edge\_suite.py ../edges} & Check the table\\
+\texttt{python3 -BO edge\_eight.py ../edges} & Check the reversal\\
+\texttt{python3 -BO -m unittest test\_edge} & Check failure cases
+\end{tabular}
+\end{center}
+The example guide gives the paths for the two comparison
+solvers and a fresh regeneration. The arithmetic uses
+Python integers and rational numbers. The finite checks
+are independent of the asymptotic existence proof.
+Selected arithmetic and discrete arguments have
+also been checked in Lean. There is no formalization of the
+whole analytic theorem.
+
+\section*{Acknowledgments}
+The application and direct measurement model are due
+to Martyn, Rossi, Cheng, Liu and Chuang. The semicircle
+estimate, the local choice of signs and the separated
+interval construction build on the author's earlier papers
+\cite{ST,SP,Save}. Generative AI assisted with the mathematical
+development, code, figures, writing and internal reviews.
+This preprint has not undergone external peer review.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+
+\bibitem{Direct}
+N.~Abdul-Hadi, \emph{Direct factorization costs in parallel quantum
+signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/edaaf5f93475a7efb22401f9a6f05ea41dddbcef/problems/parallel-qsp/paper/direct.pdf}
+{Archived version}.
+
+\bibitem{EP}
+N.~Abdul-Hadi, \emph{A near-linear bound for two-thread polynomial
+factorization in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/edaaf5f93475a7efb22401f9a6f05ea41dddbcef/problems/parallel-qsp/paper/endpoints.pdf}
+{Archived version}.
+
+\bibitem{ST}
+N.~Abdul-Hadi, \emph{Stability and concentration for optimal direct factorization in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/edaaf5f93475a7efb22401f9a6f05ea41dddbcef/problems/parallel-qsp/paper/stability.pdf}{Archived version}.
+
+\bibitem{SP}
+N.~Abdul-Hadi, \emph{An interval count bound for direct factorization in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/edaaf5f93475a7efb22401f9a6f05ea41dddbcef/problems/parallel-qsp/paper/spread.pdf}{Archived version}.
+
+\bibitem{Mesh}
+N.~Abdul-Hadi, \emph{Sparse angular meshes for polynomial factorization in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/edaaf5f93475a7efb22401f9a6f05ea41dddbcef/problems/parallel-qsp/paper/mesh.pdf}{Archived version}.
+
+\bibitem{Waves}
+N.~Abdul-Hadi, \emph{When one product beats a mixture in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/edaaf5f93475a7efb22401f9a6f05ea41dddbcef/problems/parallel-qsp/paper/waves.pdf}{Archived version}.
+
+\bibitem{Trade}
+N.~Abdul-Hadi, \emph{Polynomial factorization and measurement tradeoffs in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/edaaf5f93475a7efb22401f9a6f05ea41dddbcef/problems/parallel-qsp/tradeoffs/paper/tradeoffs.pdf}{Archived version}.
+
+\bibitem{Triangles}
+N.~Abdul-Hadi, \emph{Six norm evaluations certify optimal equal-degree factorization at three root locations}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/edaaf5f93475a7efb22401f9a6f05ea41dddbcef/problems/parallel-qsp/tradeoffs/triangles/triangles.pdf}{Archived version}.
+
+\bibitem{Prices}
+N.~Abdul-Hadi, \emph{Certified root allocation for parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/edaaf5f93475a7efb22401f9a6f05ea41dddbcef/problems/parallel-qsp/tradeoffs/prices/prices.pdf}{Archived version}.
+
+\bibitem{Save}
+N.~Abdul-Hadi, \emph{A power saving for balanced polynomial factors in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/edaaf5f93475a7efb22401f9a6f05ea41dddbcef/problems/parallel-qsp/tradeoffs/saving/saving.pdf}{Archived version}.
+
+\bibitem{Packets}
+N.~Abdul-Hadi, \emph{Sharp costs and short optimality certificates for parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/edaaf5f93475a7efb22401f9a6f05ea41dddbcef/problems/parallel-qsp/paper/packets.pdf}{Archived version}.
+
+\bibitem{Sparse}
+N.~Abdul-Hadi, \emph{Sharp two-factor powers for polynomials with sparse roots near an interval}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/edaaf5f93475a7efb22401f9a6f05ea41dddbcef/problems/parallel-qsp/tradeoffs/duality/duality.pdf}{Archived version}.
+
+\bibitem{B}
+P.~B.~Borwein, \emph{Exact inequalities for the norms of factors of
+polynomials}, Canad. J. Math. \textbf{46} (1994), 687--698.
+\doi{10.4153/CJM-1994-038-8}.
+
+\bibitem{GJ}
+M.~R.~Garey and D.~S.~Johnson, \emph{Computers and Intractability:
+A Guide to the Theory of NP-Completeness}, W.~H.~Freeman,
+San Francisco, 1979.
+
+\bibitem{Hoeffding}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random
+variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\doi{10.1080/01621459.1963.10500830}.
+
+\bibitem{Martyn}
+J.~M.~Martyn, Z.~M.~Rossi, K.~Z.~Cheng, Y.~Liu and I.~L.~Chuang,
+\emph{Parallel quantum signal processing via polynomial factorization},
+Quantum \textbf{9} (2025), 1834. \doi{10.22331/q-2025-08-27-1834}.
+\arx{2409.19043}.
+
+\bibitem{MSK}
+K.~Muramatsu, R.~Senda and A.~Kawachi,
+\emph{Analysis of measurement cost via polynomial factorization in
+parallel quantum signal processing}, QIT55, poster, November 5, 2026.
+\href{https://ken.ieice.org/ken/paper/20261105y2a6/eng/}{IEICE meeting abstract}.
+
+\bibitem{PR}
+I.~E.~Pritsker and S.~Ruscheweyh, \emph{Inequalities for products of
+polynomials I}, Math. Scand. \textbf{104} (2009), 147--160.
+\arx{1307.5455}.
+
+\end{thebibliography}
+
+\end{document}
