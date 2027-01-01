@@ -207,7 +207,7 @@ def unsplit(i, t, *, previous_plan=False):
         (f"RowDone{i:04d}", pair(i))]
 
 
-def stages(i, entry, *, original=False, previous_plan=False, single_step=False):
+def stages(i, entry, *, original=False, previous_plan=False, single_step=False, repair=True):
     """Free the Lean reduction cache between expensive subtrees.
 
     Stages 0 and 1 check the matrix and the disk. Stage 2 joins both.
@@ -215,6 +215,13 @@ def stages(i, entry, *, original=False, previous_plan=False, single_step=False):
     theorem is replaced by an axiom or a precomputed truth value.
     """
     for stage, (name, source) in enumerate(unsplit(i, entry, previous_plan=previous_plan)):
+        if stage == 1 and single_step and repair:
+            from disk_repair import COVERED, proof
+            if i in COVERED:
+                old = {n:s for j,n,s in stages(i,entry,previous_plan=True,repair=False) if j==1}
+                for unit, text in proof(i,entry,old):
+                    yield 1, unit, text
+                continue
         if 0 < i < 992 and stage == 0 and not original:
             from cut_jets import steps
             guards = {n:t for j,n,t in stages(i,entry,original=True) if j==0}
@@ -421,6 +428,9 @@ def main():
             "side selection")
     print("ASSIGNED", json.dumps(group), flush=True)
     previous = None
+    if config.get("reuse") == "repair":
+        from disk_repair import prepare
+        previous = prepare(out, group)
     if 0 in group and "M" in only.get("0", "MD"):
         from entry_jets import restore_guard
         previous = restore_guard(out)

@@ -1,4 +1,4 @@
-name: CQC kernel checks (middle)
+name: CQC kernel checks (repair)
 on:
   push:
     branches: [codex/cqc-row-kernel]
@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        part: [0, 1, 2, 3]
+        part: [0, 1]
     env:
       LEAN_NUM_THREADS: "1"
       BID: ${{ matrix.part }}
@@ -42,13 +42,63 @@ jobs:
           path: ${{ runner.temp }}/library
           key: cqc-lean-4.19.0-bb1821930bd4bce9d8e05009f8454e54f750e665
           fail-on-cache-miss: true
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/export
+          key: cqc-results-53017588982-0-1
+          fail-on-cache-miss: true
+      - name: Isolate cqc-results-53017588982-0-1
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cached"
+          mv "$RUNNER_TEMP/export" "$RUNNER_TEMP/cached/cqc-results-53017588982-0-1"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/export
+          key: cqc-results-53017588982-1-1
+          fail-on-cache-miss: true
+      - name: Isolate cqc-results-53017588982-1-1
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cached"
+          mv "$RUNNER_TEMP/export" "$RUNNER_TEMP/cached/cqc-results-53017588982-1-1"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/export
+          key: cqc-results-53017588982-2-1
+          fail-on-cache-miss: true
+      - name: Isolate cqc-results-53017588982-2-1
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cached"
+          mv "$RUNNER_TEMP/export" "$RUNNER_TEMP/cached/cqc-results-53017588982-2-1"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/export
+          key: cqc-results-53017588982-3-1
+          fail-on-cache-miss: true
+      - name: Isolate cqc-results-53017588982-3-1
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cached"
+          mv "$RUNNER_TEMP/export" "$RUNNER_TEMP/cached/cqc-results-53017588982-3-1"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/export
+          key: cqc-results-53035465862-0-1
+          fail-on-cache-miss: true
+      - name: Isolate cqc-results-53035465862-0-1
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cached"
+          mv "$RUNNER_TEMP/export" "$RUNNER_TEMP/cached/cqc-results-53035465862-0-1"
       - name: Check exactly the assigned decision proofs
         run: |
           set -euo pipefail
           cd problems/cqc-2x3/lean
           lean --version
-          test "$(python3 -c 'import json;print(json.load(open("certificates/batches/middle.json"))["digest"])')" = "fce5f0c41160966e34de6d46df2f4cb4395a7188bf459c68b963840b3cf17929"
-          python3 -IBu certificates/kernel_batch.py certificates/batches/middle.json \
+          test "$(python3 -c 'import json;print(json.load(open("certificates/batches/repair.json"))["digest"])')" = "fce5f0c41160966e34de6d46df2f4cb4395a7188bf459c68b963840b3cf17929"
+          python3 -IBu certificates/kernel_batch.py certificates/batches/repair.json \
             "$RUNNER_TEMP/library" "$RUNNER_TEMP/verified" "$BID"
       - name: Preserve completed proof modules from this job
         id: pack
