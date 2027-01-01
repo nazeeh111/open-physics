@@ -8,6 +8,7 @@ theorem, including the test that an absent second direction is legal.
 from pathlib import Path
 from collections import defaultdict
 import re
+import json
 import sys
 
 HERE=Path(__file__).resolve().parent
@@ -23,7 +24,9 @@ import probe_blocks as blocks
 import motion
 
 NS=prices.NS
-MIXED=frozenset([997,1191])
+TAGS=("loworder",)
+MIXED=frozenset([997,1191]+[i for tag in TAGS
+    for i in json.loads((HERE/"batches"/(tag+".json")).read_bytes())["addresses"]])
 
 
 def intervals(text,prefix):
@@ -188,7 +191,6 @@ def generate(i,entry):
     parsed=name+"Part40000"
     if max(map(k.cells,(back,front)))>160:
         from chunk_reader import units
-        require(front is not None,"use the tail reader for a large single direction")
         yield from units(i,ds)
     else:
         yield parsed,disk.source(i,ds)

@@ -84,7 +84,8 @@ set_option maxHeartbeats 1600000000
 
 
 def units(i,ds,bound=960,group=5):
-    require(i<992 and set(ds)=={0,1} and group>0,"two directions")
+    tail=992<=i<1272
+    require((tail and set(ds)=={1} or 0<=i<992 and set(ds)=={0,1}) and group>0,"directions")
     root=f"ProofDisk{i:04d}Part"
     used=[]
     pieces=[]
@@ -92,7 +93,7 @@ def units(i,ds,bound=960,group=5):
     roots=[]
     flags=[]
     texts=[]
-    for d,letter in [(1,"B"),(0,"F")]:
+    for d,letter in ([(1,"B")] if tail else [(1,"B"),(0,"F")]):
         tight,text=ds[d]
         blocks,links,id0=components(text,f"{i}{letter}",bound)
         pieces.extend(blocks)
@@ -104,15 +105,16 @@ def units(i,ds,bound=960,group=5):
         name=root+str(42000+len(used))
         yield name,unit(["ReadChunks"],pieces[pos:pos+group])
         used.append(name)
-    back,front=roots
-    b,f=flags
-    require(len(used)<8000 and len(pieces)==len(joins)+2,"module count")
+    back,front=(roots[0],None) if tail else roots
+    b,f=(flags[0],None) if tail else flags
+    require(len(used)<1000 and len(pieces)==len(joins)+len(ds),"module count")
+    other="none" if tail else f"some ({f},some cell{front})"
     # Build the trees without evaluating the whole tape. The second
     # representation appends the chunks from the right. The reassociation
     # lemma visits neither individual characters nor ticket fields.
     definitions=f"""
 noncomputable def value{i} : Pair :=
-  (({b},some cell{back}), some ({f},some cell{front}))
+  (({b},some cell{back}), {other})
 
 noncomputable def back{i} := (directions {i}).back.text
 noncomputable def front{i} :=
@@ -157,10 +159,12 @@ private theorem flat{tag} : ∀ t, raw{tag} ++ t = tape{tag} t :=
 
 """
     joins_module=root+"43000"
-    yield joins_module,unit(used,joins,definitions,
-        [f"parse{back}",f"parse{front}",f"assembled{back}",f"assembled{front}"])
+    reports=[f"parse{rt}" for rt in roots]+[f"assembled{rt}" for rt in roots]
+    yield joins_module,unit(used,joins,definitions,reports)
     readings=[]
     for index,(direction,tag) in enumerate([("back",back),("front",front)]):
+        if tag is None:
+            continue
         name=root+str(43001+index)
         readings.append(name)
         suffix=f"""
@@ -175,6 +179,13 @@ theorem reading{i} : decode (directions {i}) = value{i} := by
       (({b},Input.read back{i}),some ({f},Input.read front{i})) := rfl
   rw [e,backText{i},frontText{i},Input.Parts.whole parse{back},
     Input.Parts.whole parse{front}]
+  rfl
+"""
+    if tail:
+        suffix=f"""
+theorem reading{i} : decode (directions {i}) = value{i} := by
+  have e : decode (directions {i}) = (({b},Input.read back{i}),none) := rfl
+  rw [e,backText{i},Input.Parts.whole parse{back}]
   rfl
 """
     yield root+"40000",unit(readings,[],suffix,[f"reading{i}"])
