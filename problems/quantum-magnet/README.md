@@ -18,7 +18,7 @@ Six checks can suffice in an [externally patterned family](paper/rectangles.pdf)
 
 ## What the experiment found
 
-At time 2 with equal check penalties, the folded grid recovered **230 of 512** Bell pairs and the toric control recovered **186 of 512** after greedy correction. Matching the maximum total penalty touching a qubit instead raised the toric result to **512 of 512**. Neither comparison establishes a practical advantage. [Explore the data](https://nazeeh111.github.io/open-physics/quantum-magnet/#view=contact) · [All settings and intervals](runs/thermal.tsv) · [Protocol](notes/contacts-protocol.md)
+At time 2 in simulation, the folded grid recovered **230 of 512** Bell pairs and the toric control recovered **186 of 512** after greedy correction. Both used setting $s=4$, where $s$ is inverse temperature times the check penalty divided by $\log 2$. Matching the maximum total penalty touching a qubit keeps the grid at 4 and raises the toric setting to 6. The toric result then rises to **512 of 512**. Neither comparison establishes a practical advantage. [Explore the data](https://nazeeh111.github.io/open-physics/quantum-magnet/#view=contact) · [All settings and intervals](runs/thermal.tsv) · [Protocol](notes/contacts-protocol.md)
 
 There is a separate reason to distrust these simple readouts. Two or three local errors can reverse a vote and leave separated defects. No single flip lowers their energy. The [voting appendix](paper/incidence.pdf) proves that with the stated ground-space start, both tested readouts approach Bell overlap **¼** at every fixed positive time as the grid grows. The storage theorem uses different preparation and recovery.
 

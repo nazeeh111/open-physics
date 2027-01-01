@@ -18,7 +18,7 @@ FORMAL = {"Screening": "lean", "Extensions": "lean-extensions",
 BASE = """.gitignore README.md REPRODUCE.md SOURCES.md VERIFICATION.md
 FRONTIER.md READING.md requirements.txt run demo/contact.svg demo/address.svg demo/slabs.svg demo/build.py demo/comparison.svg demo/index.html demo/source.html
 formal/README.md formal/check formal/lakefile.toml formal/lean-toolchain
-notes/layers-protocol.md experiments/layers.cpp tests/site.py tests/supplement.py tests/scores.py runs/thermal.tsv
+notes/layers-protocol.md experiments/layers.cpp tests/site.py tests/supplement.py tests/scores.py runs/thermal.tsv runs/decoding-replay.txt
 experiments/decoding.cpp notes/contacts-protocol.md runs/supplement.json
 notes/protocol.md notes/reversal-protocol.md paper/build.py paper/comparison.png
 runs/demo.json runs/pdf-audit.json runs/preprints.json runs/replay.json

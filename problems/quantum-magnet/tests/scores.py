@@ -108,6 +108,14 @@ def report(write=False):
     require(target.read_text(encoding="utf8") == text, "rebuild the score table")
     if not write:
         check_paper(records)
+        log = (ROOT/"runs"/"decoding-replay.txt").read_text().splitlines()
+        expected = []
+        for i in range(0,len(records),10):
+            arm = records[i:i+10]
+            counts = [[arm[j][9],arm[j+1][9]] for j in range(0,10,2)]
+            expected.append(" ".join(map(str,[arm[0][0],arm[0][1],arm[0][4],counts,arm[-1][-2]])))
+        require(log == expected + ["All event totals and endpoint decisions match."],
+                "recorded whole-run replay")
     totals = sum(row[-2] for row in records if row[6] == 8 and row[7] == "direct")
     print("14 thermal settings, 7168 paths,",totals,"jumps. Both reads checked.")
 
