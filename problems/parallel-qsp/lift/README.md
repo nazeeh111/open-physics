@@ -67,4 +67,17 @@ python3 -BSO ../software/lift_compare.py .. heat "$out"
 
 For $m=7$ and both drifts, the new proofs are 306 bytes each. The general [half-product method](../joins) also proved both winners, using two cuts over 1,716 unordered partitions. Its files were 5,823 and 5,246 bytes and include coefficient-level root certificates. The new reader starts from exact root data. It does less verification work on the input. The [price solver](../tradeoffs/prices) and [box solver](../countcuts) also take root data. The comparison uses checkpoints at 20 price steps and 4,096 count steps. Both were partial at those budgets. These are different operations, so step counts do not measure relative speed.
 
-The comparison script verifies the existing outputs if present. Use a fresh directory to rerun generation. For a short check pass `--methods join`. Further runtime and memory depend strongly on the input.
+All three other methods also certify both winners when run to completion. [The complete comparison proofs](comparison/) retain the root lists, coefficient inputs and all six independently checked runs. These use no timeouts or extrapolation. Replay the recorded files without invoking a producer.
+
+~~~sh
+python3 -BSO ../software/lift_compare.py .. heat comparison --check-only
+~~~
+
+| Spread | Ordered balanced rows | Half-product pairs | Count search actions | New sorted cases |
+|---|---:|---:|---:|---:|
+| Narrow | 3,432 | 2 | 10,503 | 2 |
+| Wider | 3,432 | 2 | 7,335 | 2 |
+
+Use a fresh directory to rerun generation, with `--finish` to continue the price and count checkpoints through completion. For a short check pass `--methods join`. Runtime and memory depend on the input.
+
+[The Lean proof](../lean/PQSP/Heat.lean) establishes the two-factor minimum formula for any number of these pairs satisfying the threshold and balance hypotheses. It proves the bound over continuous norms on the interval. A certificate for an arbitrary input and the error estimate for a particular heat filter are separate computations.

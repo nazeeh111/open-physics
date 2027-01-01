@@ -8,9 +8,11 @@ lake build
 lake env lean -DwarningAsError=true Acceptance.lean
 ~~~
 
-The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 162 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
+The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 177 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
 
 ## What the proofs cover
+
+- [Heat](PQSP/Heat.lean) proves the optimum for two balanced factors with paired roots. The theorem `continuous_optimum` compares every allocation on the full interval. It assumes a certificate for the middle endpoint gain, a nonnegative excess over unit cost, positive squared heights, and real projections of magnitude at most one half. The two index sets are independent, so a row may take both members of a pair. The 15 statements include the factorization identity and the proof that the continuous maximum is attained at an endpoint. They do not assume that a candidate is optimal. The approximation error and the number of trials are separate rational calculations in the [benchmark](../lift/).
 
 - [Lift](PQSP/Lift.lean) proves 15 results. The main one, `PQSP.Lift.budget_monotone`, proves monotonicity of the squared scale budget on all positive radii for any nonempty finite list of complex roots. The proof includes the derivative formula and a sum of squares. Other declarations cover affine distance formulas, a product bound, a comparison between two assignments and a rule for complementary count cuts. The [rational examples](../lift/) are checked separately in Python. The full analytic signing argument remains a written proof.
 

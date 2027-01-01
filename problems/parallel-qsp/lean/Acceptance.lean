@@ -324,3 +324,34 @@ example : ⌈73780 * (3758112881/(3758096384:ℝ))^2⌉₊ = 73781 :=
 #print axioms PQSP.Lift.split_witness
 #check PQSP.Lift.exchange
 #print axioms PQSP.Lift.exchange
+
+#check PQSP.Heat.threshold
+#print axioms PQSP.Heat.threshold
+#check PQSP.Heat.side_pos
+#print axioms PQSP.Heat.side_pos
+#check PQSP.Heat.row_pos
+#print axioms PQSP.Heat.row_pos
+#check PQSP.Heat.flip
+#print axioms PQSP.Heat.flip
+#check PQSP.Heat.right_bound
+#print axioms PQSP.Heat.right_bound
+#check PQSP.Heat.peak_correct
+#print axioms PQSP.Heat.peak_correct
+#check PQSP.Heat.gain_pos
+#print axioms PQSP.Heat.gain_pos
+#check PQSP.Heat.ratio
+#print axioms PQSP.Heat.ratio
+#check PQSP.Heat.product_identity
+#print axioms PQSP.Heat.product_identity
+#check PQSP.Heat.full
+#print axioms PQSP.Heat.full
+#check PQSP.Heat.exchange_rows
+#print axioms PQSP.Heat.exchange_rows
+#check PQSP.Heat.majority_price
+#print axioms PQSP.Heat.majority_price
+#check PQSP.Heat.lower
+#print axioms PQSP.Heat.lower
+#check PQSP.Heat.optimal
+#print axioms PQSP.Heat.optimal
+#check PQSP.Heat.continuous_optimum
+#print axioms PQSP.Heat.continuous_optimum
