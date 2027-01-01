@@ -3,6 +3,51 @@ from pathlib import Path
 import json, math
 ROOT=Path(__file__).resolve().parents[1]
 def load(name):return json.loads((ROOT/'runs'/(name+'.json')).read_text())
+def contact_figure():
+    """Extract actual contact coordinates and incidence lists. Embed no raw histories."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("geometry", ROOT/"experiments"/"contacts.py")
+    geom = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(geom)
+    grid = geom.Device(2,1)
+    grid.prune()
+    n = len(grid.where)
+    sx,sz = [geom.transpose(checks,n) for checks in (grid.stars,grid.faces)]
+    hot = [i for i in range(n) if len(sx[i])==len(sz[i])==3]
+    q = min(hot)
+    assert n==17244 and q==834 and len(hot)==48
+    bands = [[[i,key] for i,(_,key) in enumerate(a) if key and a[i-1][1]!=key]
+             for a in grid.axis]
+    corners = {(x+i,y+j,0) for x,u in bands[0] for y,v in bands[1] if u!=v
+               for i in (0,2) for j in (0,2)}
+    assert {grid.where[i] for i in hot} == corners
+    rows,cols = sorted(sx[q]),sorted(sz[q])
+    a,b = [grid.stars[i]-{q} for i in rows],[grid.faces[i]-{q} for i in cols]
+    def one(s):
+        value, = s
+        return value
+    matrix = [[one(x&z) for z in b]+[one(x.difference(*b))] for x in a]
+    matrix.append([one(z.difference(*a)) for z in b])
+    assert len(set(sum(matrix,[])))==15
+    return dict(size=grid.L, bands=bands, sites=[grid.where[i][:2] for i in hot],
+                q=q, rows=rows, cols=cols, cells=matrix)
+
+
+def thermal_scores():
+    data=load("decoding")
+    scores={}
+    for device in data["devices"]:
+        table={}
+        for arm in device["series"]:
+            endpoints=[]
+            for point in arm["points"]:
+                x=[int(c,16) for c in point["outcomes"]]
+                endpoints.append([[sum(v//4==k for v in x) for k in range(4)],
+                                  [sum(v%4==k for v in x) for k in range(4)]])
+            table[str(arm["beta_delta_log2"])]=endpoints
+        scores[device["model"]]=dict(n=device["qubits"], scores=table)
+    return dict(devices=scores,times=data["times"],trials=data["trials"])
+
 def assemble():
     traces=[x for x in load('haah')['torus'] if 'trace' in x]
     sheets=load('tapes')['images']
@@ -45,7 +90,8 @@ def assemble():
     ports=dict(finite=finite,uniform=[port(j) for j in range(19)])
     text=(ROOT/'demo'/'source.html').read_text()
     assert text.count('__DATA__')==1
-    data=json.dumps(dict(ports=ports,lattices=traces,sheets=sheets,match=match,paired=paired,slabs=dict(times=slabs["times"],rows=panels)),separators=(',',':'))
+    data=json.dumps(dict(contact=contact_figure(),thermal=thermal_scores(),
+                         ports=ports,lattices=traces,sheets=sheets,match=match,paired=paired,slabs=dict(times=slabs["times"],rows=panels)),separators=(',',':'))
     assert '<' not in data
     return text.replace('__DATA__',data)
 if __name__=='__main__':

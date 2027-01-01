@@ -1,0 +1,913 @@
+% Compile with pdfLaTeX, three passes.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\R}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\DeclareMathOperator{\rank}{rank}
+
+\title{What high-fidelity passive storage implies\\
+about faults at a prescribed time}
+\author{}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A successful test of a thermal memory averages over spontaneous
+errors. Can a fault timed deliberately defeat it? We give a
+quantitative converse under a time-independent local Lindblad
+generator containing a uniform depolarizing component at each
+site. For any undisturbed failure probability $\varepsilon$
+and duration bounded below, a fault on $m$ sites at any
+one instant costs a factor at most
+$[C(1+\log(1/\varepsilon)/m)^2]^m$ in failure probability
+with the original preparation and readout. This includes the
+two endpoints. A related bound covers repeated adaptive faults.
+The proof selects a disjoint set of quantum trajectories and
+extrapolates a time window to zero width. Applied to a qubit
+entangled with a reference, the bound forces growing preparation
+and recovery cones and constrains decompositions of the physical
+state throughout storage. A second argument for a bath of
+finite frequency resolution uses an integrated variance to
+restrict the physical state at most times, even for a fixed Bell
+advantage above the separable threshold.
+\end{abstract}
+
+\section{Why test a single instant?}
+
+Suppose the probability of losing a quantum state is
+exponentially small in a positive power of the linear size.
+It is tempting to designate the spins at which a damaging fault
+would occur and argue that the bath can do the same thing.
+Two problems arise. An event at one prescribed continuous
+time has probability zero. Between random events the other
+interactions can change the effect of the fault. Neither
+problem is settled by a count of error strings.
+
+We let a small time window open at the location of a proposed
+fault. For positive width we bound selected histories by the
+observed failure probability of the undisturbed experiment.
+The local generator gives a complex neighborhood in which the
+dependence on the width is analytic and controlled independently
+of the size of the sample. Extrapolation then bounds the same
+experiment with the fault at the desired instant.
+
+The method separates timing from error correction.
+The insertion theorem applies to an arbitrary state and positive
+test. Its application to entanglement uses all three Pauli
+observables of the recovered qubit. In particular, the
+entanglement bound is on the physical state after tracing out
+the reference. It would not follow simply from entanglement
+between the memory and the reference.
+
+The distinction from the transfer theorem of \cite{persistence}
+is important. There one first extracts a new low-dissipation
+encoding and then considers a family of baths. Here the first
+result acts on the given protocol with its original homogeneous
+generator. The channel-power estimate of \cite{criterion} will
+also give a consequence at shorter times if a new protocol is
+allowed.
+
+\paragraph{Related results.}
+Local correctability and volume constraints on codes are
+studied in \cite{fhkk}. Causal obstructions to preparing
+topological order or encoding into it appear in
+\cite{bhv,kp}. The argument here does not assume a code space,
+topological order or correctability of a prescribed region.
+It starts from one channel score. Polynomial extrapolation of
+short-time dynamics is also used to learn local generators,
+for example in \cite{learning,song}. Our scalar function
+instead selects specific marked quantum trajectories, leaving
+unselected jumps and all unoccupied time cells unrestricted.
+
+\section{From an undisturbed experiment to prescribed faults}
+\label{sec:insertion}
+
+Let $\mathcal L$ be a time-independent Lindblad generator on
+$N$ sites of individual dimension at most $q$, with an implicit
+identity on an arbitrary reference. Assume
+\begin{align}
+ \mathcal L&=\sum_Z\mathcal L_Z,\quad |Z|\le k,\qquad
+       \max_i\sum_{Z\ni i}\|\mathcal L_Z\|_\diamond\le J ,
+                                                  \label{eq:burstlocal}\\
+ \mathcal L&=\mathcal L_{\rm rest}
+      +\nu\sum_i(\mathcal P_i-\id),\qquad
+ \mathcal P_i(\rho)=\frac{I_i}{d_i}\otimes\Tr_i\rho ,
+                                                  \label{eq:burstreset}
+\end{align}
+where $d_i$ is the site dimension and $\nu>0$.
+The summands in \eqref{eq:burstlocal} have the indicated
+supports. They need not be generators separately.
+The remainder in \eqref{eq:burstreset} generates a channel
+semigroup. The constants are uniform. The reset representation
+is an algebraic hypothesis on the noise. There is no controller
+applying resets during the experiment.
+
+Allow an arbitrary initial joint state, and a yes-or-no test
+$0\le E\le I$ at time $T$. The probability of failure is
+$\varepsilon=\Tr E e^{T\mathcal L}\rho$.
+For storage of a qubit we use a reference qubit initially
+entangled with the input in
+$|\Phi\rangle=(|00\rangle+|11\rangle)/\sqrt2$. The state $\rho$
+includes the encoding. The test is the pullback through the
+decoding channel of $I-|\Phi\rangle\langle\Phi|$.
+
+\begin{theorem}[One instant]\label{thm:burst}
+Fix $T_0>0$. For every $T\ge T_0$, insert any channel on a
+set of $m\ge1$ physical sites at any prescribed time in $[0,T]$,
+including the instant after preparation and the instant before
+the final test. With exactly the original input and test,
+failure is at most
+\begin{equation}\label{eq:burst}
+       \min\{1,\,\varepsilon
+           [C(1+\log(1/\varepsilon)/m)^2]^m\}.
+\end{equation}
+The constant depends only on $q,k,J,\nu,T_0$.
+For zero failure use the continuous value zero. The inserted
+operation has no access to the reference or the bath.
+\end{theorem}
+
+In particular, if $\varepsilon\le e^{-\ell}$ with $\ell$ large,
+any simultaneous fault on $m\le c\ell$ prescribed sites gives
+failure at most $e^{-\ell/2}$ for sufficiently small $c>0$.
+This follows from $x\log(C(1+1/x)^2)\to0$ as $x\downarrow0$.
+The result concerns the actual protocol, including an arbitrary
+mixed encoding and an imperfect recovery.
+
+There is also a bound for a schedule. Partition $[0,T]$ into
+consecutive cells of lengths in $[h,2h]$, where $h>0$ is a
+sufficiently small fixed constant depending on the hypotheses,
+with $2h\le T_0$. For example use equal cells, taking
+$\lfloor T/h\rfloor$ of them. Assign a common endpoint to only
+one cell. Count the number of site visits, including repetitions,
+as $m$. Let $m_a$ count visits in cell $a$, grouped into
+successive simultaneous faults of sizes $m_{aj}$. Put
+\[
+                 D=\prod_a\frac{m_a!}{\prod_j m_{aj}!}.
+\]
+\begin{theorem}[Several instants]\label{thm:multi}
+For a fixed schedule the bound \eqref{eq:burst} holds with
+an additional factor $D$ on the second entry of the minimum.
+In particular $D=1$ when each cell contains at most one
+fault, and $D\le m!$ in general. Faults may retain a quantum
+environment between visits, initially independent of the
+sample and reference. For finite or countable outcomes choosing
+future schedules by classical feedback, use the largest bound
+over terminal schedules. Keep $T,\rho,E,\mathcal L$ fixed.
+Only preceding charged instrument outcomes and private randomness
+are available. The environment has no access to bath records and
+evolves independently of the sample between visits. Every visit
+acts on a nonempty set of distinct sites. At equal times overlapping
+visits may be ordered as separate operations. The empty schedule
+has failure $\varepsilon$. The claim is for average failure,
+with a bounded number of visits on every branch.
+\end{theorem}
+
+\subsection{An analytic estimate independent of volume}
+
+We use composition as multiplication of superoperators.
+For any one-site channel $\mathcal P_i$ put
+\[
+     \mathcal B_i(z)=e^{-z\mathcal L}\mathcal P_i e^{z\mathcal L}.
+\]
+Although either exponential can have a large norm at complex
+time, there are constants $r,B>0$ such that
+$\|\mathcal B_i(z)\|_\diamond\le B$ for $|z|\le r$,
+uniformly in $N$. In the $n$th nested commutator an added
+summand has to meet the union of the preceding supports.
+At step $j+1$ that union contains at most $1+jk$ sites.
+Submultiplicativity therefore bounds the norm before division
+by $n!$ by $\prod_{j=0}^{n-1}2J(1+jk)\le C^n n!$.
+This proves the estimate. Decrease $h$ so that $18h\le r$.
+
+First replace each prescribed fault by instantaneous depolarization
+on its support. This is a product of the $\mathcal P_i$ there.
+Consider one occupied cell of length $H\in[h,2h]$, in local
+coordinates starting at zero. Let $S$ be the union of its sites
+and $n$ its number of visits. Every appearance of a given site
+uses the same reset jump. The generator with the selected
+\emph{gains} removed is
+\[
+                 L_0=\mathcal L-\nu\sum_{i\in S}\mathcal P_i .
+\]
+Its forward evolution is completely positive and trace
+nonincreasing, by \eqref{eq:burstreset}. For ordered positions
+$0\le u_1\le\cdots\le u_n\le H$ the operator
+\begin{equation}\label{eq:bursttrajectory}
+ e^{(H-u_n)L_0}\mathcal P_{i_n}e^{(u_n-u_{n-1})L_0}
+       \cdots\mathcal P_{i_1} e^{u_1 L_0}
+\end{equation}
+times $\nu^n\,du_1\cdots du_n$ occurs in the positive Dyson
+expansion of the undisturbed cell channel. This orders
+occurrences of the selected gains and leaves the other
+evolution unrestricted.
+
+We need the \emph{unrestricted} evolution between the
+prescribed faults. To arrange this, fix the list of prescribed
+times $0\le t_1\le\cdots\le t_n\le H$ and let
+$0\le v_1\le\cdots\le v_n\le H$ be another ordered list.
+Write $t_0=v_0=0$ and $u_j=(1-z)t_j+zv_j$.
+Define the cell operator by composing the following maps in order:
+\begin{enumerate}
+\item At step $j$, evolve first with $\mathcal L$ for
+$(1-z)(t_j-t_{j-1})$, then with $L_0$ for $z(v_j-v_{j-1})$.
+Apply $\mathcal P_{i_j}$.
+\item After step $n$, evolve with $\mathcal L$ for $H-u_n$.
+\end{enumerate}
+At $z=0$ this gives the desired depolarizations. At $0<x\le1$
+real it specifies an unambiguous event in the undisturbed
+process. Ignore the selected jumps during the first part of
+each step. Then mark the \emph{first} selected gain after that
+part. Require its site to be $i_j$. The first part of the
+next step starts at this arrival. Earlier ignored gains do
+not affect which later gain is marked. This rule avoids
+counting a trajectory with many arrivals more than once.
+
+On $|z|\le4$ the analytic cell operator has diamond norm
+at most $C^n$. Indeed, pass to the interaction picture relative
+to $\mathcal L$. At position $u_j$ each reset becomes
+$\mathcal B_{i_j}(u_j)$. During each $L_0$ segment propagate
+with $-\nu\sum_{i\in S}\mathcal B_i(w)$ along the straight
+segment of the complex time path. The length of the entire
+path is at most $(|1-z|+|z|)H\le9H$, including the end
+segment, by the ordering of both lists. The path lies in the
+disk of radius $r$. The norm of the ordered propagation is at
+most $\exp(9H\nu |S|B)$ by its integral expansion. Include
+the $n$ reset factors and an outside factor $e^{H\mathcal L}$
+of norm one to prove the estimate.
+
+For each cell average over uniform ordered $v_j$ (density
+$n!/H^n$) and all permutations of the distinct sites within
+each simultaneous fault. Use independent averages in different
+cells, the same $z$ in all cells, and the unmodified channels
+in empty cells. Let $f(z)$ be the failure functional of the
+resulting composition. It is analytic, $|f(z)|\le C^m$ on
+$|z|\le4$, and $f(0)$ is exactly the failure probability for
+the prescribed depolarizations.
+
+For $0<x\le1$ the change from the $v_j$ to the marked arrival
+times has Jacobian $x^n$. The density of the marked gains
+contributes $\nu^n$ times the cell operator with $z=x$.
+The waiting times in which gains are ignored are fixed by
+the $t_j$ and $x$ alone. The ordered mark times lie in a
+subset of the admissible region. For different within-fault
+permutations the first-arrival rule is identical, and the site
+words are distinct. Hence all integrated histories so selected
+contribute at most the full undisturbed failure. Multiplying
+the density ratios in all cells proves
+\begin{equation}\label{eq:burstboundx}
+           0\le f(x)\le\varepsilon\,D\,(\nu h x)^{-m}.
+\end{equation}
+
+\subsection{Recovering a value at the endpoint}
+
+Let $\ell=\log(1/\varepsilon)$, assuming first that
+$\varepsilon>0$. The degree $n$ Taylor polynomial $p$ of $f$
+at zero has error at most $C^m4^{-n}$ on $[0,1]$ by Cauchy's
+estimate, after increasing $C$. Take
+$n=\lceil C_1(m+\ell)\rceil$ so the error is at most
+$\varepsilon$. Set $a=(m/(2n))^2\le1/4$.
+On $[a,1]$, \eqref{eq:burstboundx} gives
+$|p|\le\varepsilon D(C/a)^m$. By the exterior extremal
+inequality of Chebyshev polynomials,
+\[
+ |p(0)|\le
+ \left|T_n\left(\frac{1+a}{1-a}\right)\right|\max_{[a,1]}|p|
+ \le e^{3n\sqrt a}\max_{[a,1]}|p| .
+\]
+For the first inequality, interpolate at the $n+1$ extrema of
+the affinely rescaled $T_n$. The Lagrange coefficients alternate
+in sign outside the interval, so the sum of their absolute
+values equals the absolute value of that polynomial.
+For the second, use
+$\operatorname{arcosh}((1+a)/(1-a))=2\operatorname{artanh}\sqrt a
+\le3\sqrt a$. Since $f(0)=p(0)$ this gives the claimed bound
+for the depolarizations. For $\varepsilon=0$, analyticity and
+\eqref{eq:burstboundx} give $f(0)=0$.
+
+\paragraph{General faults.}
+Here is the comparison to the depolarizations including adaptive
+faults, specialized from \cite{persistence}. Fix a terminal
+record and its physical schedule. At each visit to a block of
+dimension $d_j$, feed the instrument in an auxiliary run with
+half of a fresh normalized Bell pair in that dimension. Keep
+its other half and the instrument output block. Retain the
+quantum environment according to the protocol, then trace it
+out at the end. Let $M$ be the resulting positive matrix on
+all kept systems for the given record and $w=\Tr M$. These
+weights sum to one over terminal records because the auxiliary
+instruments sum to channels.
+
+Use a completely positive map on $M$ which runs the actual
+physical schedule and, at each visit, contracts the incoming
+block and the corresponding Bell partner against a normalized
+Bell vector, inserting the saved output. This returns the
+unnormalized physical branch times $\prod_j d_j^{-2}$.
+Indeed the contraction teleports the incoming state into the
+instrument with amplitude $1/d_j$, valid with spectators and
+repeated visits. The same map on the identity gives exactly
+the schedule with depolarizations. Since $M\le wI$, the
+physical branch is bounded above by $w q^{2m}$ times the
+depolarized output. Apply the positive failure test and sum.
+Absorb $q^2$ into $C$. This proves both theorems.
+No guarantee conditional on an individual rare record follows.
+
+\section{What must be present at every instant}
+\label{sec:alltimes}
+
+Fix $T_0>0$ and assume $T\ge T_0$ throughout the applications
+of the insertion bound. The end points in Theorem~\ref{thm:burst} have direct operational
+consequences. If the unknown input has a forward cone of size $m$
+in an encoding circuit, resetting this cone immediately leaves
+the remaining sites independent of the reference. Resetting the backward cone of a single output just before
+a decoding circuit makes that output independent of the
+reference, even if other sites still carry correlations with it.
+In either case the final Bell score is $1/4$.
+Here a cone includes all quantum and classical paths through the
+circuit. Auxiliary states may be correlated internally and are
+independent of the unknown input. No extra system is kept outside
+the sample to help the decoder. The independence assertion follows
+by pulling back every observable on the unaffected output.
+Thus for sufficiently small error both cones must have at least
+$c\log(1/\varepsilon)$ sites. On a $d$-dimensional lattice, local
+gates of fixed range require both depths to be
+$\Omega((\log(1/\varepsilon))^{1/d})$. This statement concerns
+a circuit whose final quantum output is collected at one location.
+It does not impose a speed limit on a classical computer allowed
+to communicate arbitrarily fast.
+
+There is a further restriction on the state of the material
+itself. Let $\sigma$ be the actual physical marginal at any
+one instant of storage, and let $\rho_{SR}$ be the joint state
+then. The channel from that instant to the final recovered
+qubit is denoted by $\mathcal D$. For the standard Pauli
+matrices $P_\alpha$, $\alpha=1,2,3$, put
+$X_\alpha=\mathcal D^*(P_\alpha)$. These are Hermitian
+contractions. For each unitary $U$ on at most $m$ sites let
+$\varepsilon_U$ be the failure probability with $U$ inserted
+at this instant, and let $e_m$ be their supremum, including
+$U=I$. Then
+\begin{equation}\label{eq:burstcomm}
+ \begin{split}
+ \sum_\alpha\Tr (I-X_\alpha^2)\sigma &\le 8\varepsilon,\\
+ \|[X_\alpha,U]\sqrt\sigma\|_2&\le2\sqrt{8e_m}.
+ \end{split}
+\end{equation}
+Indeed the three correlations of $X_\alpha$ with
+$P_\alpha^T$ on $R$, after applying $U$, sum to
+$3-4\varepsilon_U$. Each is at most one. Thus
+\[
+ \sum_\alpha\|(X_\alpha\otimes I-I\otimes P_\alpha^T)
+      (U\otimes I)\sqrt{\rho_{SR}}\|_2^2
+    +\sum_\alpha \Tr (I-X_\alpha^2)U\sigma U^\dagger
+       =8\varepsilon_U .
+\]
+Compare the first expression for $U$ with the expression
+for $I$ multiplied by $U$ on the left. All actions on $R$
+cancel, proving the second estimate.
+
+Fix a list of $M$ supports of at most $m$ sites. Consider any
+positive part of the actual marginal of the form
+\begin{equation}\label{eq:burstmix}
+       \sum_z p_z\Tr_E|\psi_z\rangle\langle\psi_z|\le\sigma,
+       \qquad w=\sum_z p_z .
+\end{equation}
+Each $\psi_z$ is normalized and can use arbitrary extra
+systems $E$, which need not be physically present. Suppose
+it is a nondegenerate eigenvector of a Hermitian matrix $G_z$
+with distance to the rest of the spectrum at least $\Delta_z>0$.
+The matrix can differ in each branch. Its terms have physical
+supports from the list, can act anywhere on $E$, and have
+sum of norms at most $D\Delta_z$.
+
+\begin{theorem}\label{thm:burstweights}
+There is a constant $C$ depending only on the site dimension
+such that
+\[
+             2w\le 8\varepsilon+C^m D^2 M e_m .
+\]
+Consequently, for a protocol of error $\varepsilon=e^{-\ell}$
+at $T\ge T_0>0$ under \eqref{eq:burstlocal}--\eqref{eq:burstreset}, if
+$m+\log(2+D)+\log(2+M)\le c\ell$ with $c$ small and $\ell$
+large, this total weight is exponentially small in $\ell$,
+at \emph{every} instant.
+\end{theorem}
+\begin{proof}
+Write $x_{\alpha z}=\langle\psi_z,X_\alpha\psi_z\rangle$,
+with identity on $E$ implicit. The vector $(x_{\alpha z})$
+is a qubit Bloch vector, so $\sum_\alpha x_{\alpha z}^2\le1$.
+The spectral isolation gives
+\[
+ \|(X_\alpha-x_{\alpha z})\psi_z\|
+       \le\Delta_z^{-1}\|[G_z,X_\alpha]\psi_z\|.
+\]
+Expand each physical term in tensor products of one-site
+unitary shift and phase matrices
+on its prescribed support, using normalized trace. The coefficient
+on $E$ has norm at most the original term norm by partial trace.
+There are at most $q^{2m}$ coefficients per term. Thus the last
+quantity is at most
+\[
+ D q^{m}\left(\sum_{B\ {\rm listed}}\sum_{U\in\mathcal B_B}
+               \|[U,X_\alpha]\psi_z\|^2\right)^{1/2}
+\]
+where $\mathcal B_B$ is the unitary basis. Sum the squares
+with weights $p_z$, using \eqref{eq:burstmix} and
+\eqref{eq:burstcomm}. The sum of variances over axes and
+branches is at most $C^mD^2 M e_m$. On the other hand
+$\sum_\alpha(1-x_{\alpha z}^2)\ge2$. The difference between
+this and the summed variance is $\sum_\alpha\langle
+\psi_z,(I-X_\alpha^2)\psi_z\rangle$. Its weighted sum is
+at most $8\varepsilon$, proving the result.
+\end{proof}
+
+A mixture of shallow preparations with discarded registers
+is one application. A circuit on a product input can be
+dilated to a unitary with all additional factors retained
+locally. Conjugate the input projections penalizing any
+deviation from the product vector. Their sum has a unique
+zero and gap one. With one input cell per site we may take
+$D=N$. In fixed-dimensional geometry an output cone of
+radius $r$ uses a listed ball of $m=O((1+r)^d)$ sites,
+with $M=N$. The gates can be chosen by common classical randomness
+if every fixed word gives a deterministic local dilation.
+Postselection and unrestricted classical feedforward between
+gates need not have this property. For $\ell\gg\log N$ the entire mixture can have
+only exponentially small weight in the physical marginal
+when $r^d\le c'\ell$. In particular this applies to each
+pure product state decomposition and to preparations that
+depend on a nonlocal classical word. The conclusion concerns
+positive weight. It should not be interpreted as a lower
+bound near two on the trace distance.
+
+If the qubit has a fixed Bell advantage $\delta>0$ over
+$1/2$ after a long time $T$, the channel-power result in
+\cite{criterion} gives an isometric encoder at time $T/k$
+with error at most $6\log(1/(2\delta))/k$ for any integer
+$k\ge1$. Taking $k=\lceil\sqrt T\rceil$, a lifetime
+$e^{cL^\alpha}$ implies the existence of a protocol with
+all the above properties for $\ell=\Omega(L^\alpha)$ and
+a shorter stretched exponential lifetime. The preparation
+and recovery in that protocol can differ from the original
+ones. For an experiment already attaining high accuracy it
+is the original preparation and recovery that satisfy our
+bounds.
+
+For the usual entanglement depth, every pure vector in a
+$k$-producible decomposition is a product on disjoint groups
+of size at most $k$. Choose the projection off each group
+state as a penalty and include all possible groups. Then
+$D\le N$ and $M\le(eN/k)^k$ for $1\le k\le N$. Thus
+$k\log(eN/k)+\log(2N)\le c''\ell$ precludes even a
+nonnegligible such fraction at any instant. If each group
+must be connected on a bounded-degree graph, a doubled
+spanning-tree traversal gives $M\le N C^k$, so the size
+threshold is linear in $\ell$ when $\ell\gg\log N$.
+
+\section{Thermal scope and generalizations}
+\label{sec:burstep}
+
+Here are explicit conditions for \eqref{eq:burstlocal} and
+\eqref{eq:burstreset}. Consider a commuting sum of bounded terms
+with bounded support cardinality and incidence in a fixed
+inverse temperature, with each site having bounded dimension.
+Let the generator consist of local Hamiltonian drift and
+independent one-site jumps resolved by energy difference.
+For a trace-orthonormal Hermitian basis $A$ at each site write
+$A=\sum_x A(x)$, where $A(x)$ increases energy by $x$.
+All its components are supported on the terms meeting the
+site, including the site itself. The number of possible
+components and their norms are bounded. Assume the jumps
+$\sqrt{a_A(x)} A(x)$ have rates bounded above and bounded
+away from zero. This includes the heat-bath choice
+$a_A(x)=(1+e^{\beta x})^{-1}$ in physical energy units, with
+fixed $0<\beta<\infty$. Then \eqref{eq:burstlocal} holds.
+In the coefficient space of the independent jumps, one can
+extract a jump $\sqrt{c}\,A$ for every $A$, using
+$c\sum_x a_A(x)^{-1}\le1$ and an isometric completion.
+The constant $c>0$ is uniform. Summation uses
+\[
+              \sum_A \mathcal D[A]=d_i(\mathcal P_i-\id),
+ \qquad
+ \mathcal D[A](\rho)=A\rho A^\dagger
+       -\tfrac12\{A^\dagger A,\rho\} .
+\]
+Hence \eqref{eq:burstreset} holds. There is no requirement
+that the remaining generator preserve equilibrium by itself.
+
+For independent filtered jumps with uniformly bounded
+coefficients, the required comparison on the Gram matrix
+of each axis is $G\succeq c\,\mathbf 1\mathbf 1^\dagger$
+on its distinct gaps, with $c>0$ uniform. This is automatic
+for a fixed finite collection of positive definite matrices. For example weighted
+Gaussians centered at the distinct gaps are linearly
+independent on the line, by division by a common Gaussian
+and independence of the resulting exponentials. For a fixed commuting crystal at fixed temperature, only
+finitely many such matrices occur. Positivity alone would not
+give a uniform comparison if the matrices varied. For these
+Gaussians with the fixed measure used below, the comparison
+in the single required direction remains uniform even for
+nearly coincident gaps of a bounded local list. This follows by
+interpolating a smooth scalar multiplier at the gaps as in
+\cite{gauge}. The hypotheses also
+allow additional local terms preserving \eqref{eq:burstlocal},
+including a noncommuting drift.
+
+The conclusion need not hold for noise missing some site
+directions. If a single spin is exactly isolated from its
+surroundings, it can have perfect passive fidelity and
+fail on one local reset. In the opposite direction the
+theorem imposes no lower bound on memory time from large
+code distance alone. It does not justify holding a faulty
+Hamiltonian fixed for the entire storage interval as one
+instantaneous fault.
+
+\section{An actual state at fixed Bell advantage}
+\label{sec:fixedadvantage}
+
+The all-times conclusions use high fidelity. We now obtain a
+restriction for the original experiment at any fixed score
+above $1/2$. It applies at most instants of a long interval and
+allows more general thermal dynamics. We state it for the
+finite-resolution bath so the physical state does not have
+to undergo a possibly nonlocal rotation.
+
+Write $K$ for the dimensionless Hamiltonian, a sum of uniformly
+bounded terms of bounded support cardinality and incidence.
+Each site has dimension at most the fixed $q$. The terms
+need not commute. Put $\tau\propto e^{-K}$.
+The generator may vary piecewise continuously in time.
+It preserves $\tau$ at each time. In addition to any other
+terms it contains the following independent jumps for every
+member $A$ of an ordinary trace-orthonormal Hermitian basis
+at each site,
+\[
+        J_{A,r}=\sum_x e^{-(x-r)^2/2-x/4}A(x),
+              \qquad d\nu(r)=c_0 e^{-|r|}\,dr,\quad c_0>0 ,
+\]
+with $x$ in dimensionless energy units and $c_0$ bounded
+below uniformly in size, site and time. This is the filtered
+model of \cite{patterns}, including the condition on the full
+generator, which can require a coherent correction. No
+positive reset rate or exact resolution is assumed here.
+
+Let $\mathcal W$ consist of states admitting a normalized
+decomposition as in \eqref{eq:burstmix}, with the parameters
+$m,M,D$ of Theorem~\ref{thm:burstweights}. Take $D\ge1$.
+The support list need not be specified in advance.
+Use trace norm without the factor $1/2$. Write $\sigma_t$
+for the true physical marginal and $F$ for the final score.
+We use the fixed reference qubit in the Bell test. For a larger
+untouched extension one may first apply a fixed local channel
+extracting that qubit.
+
+\begin{theorem}\label{thm:fixed}
+There are uniform $C,c>0$ such that for $0<p<1$ and all
+but a set of times of length at most $pT$ in $[0,T]$,
+\begin{equation}\label{eq:deptheps}
+  F\le\frac12+C^m D\sqrt M\left[
+       \left(\frac{N}{pT}\right)^c
+             +\sqrt{\operatorname{dist}(\sigma_t,\mathcal W)}
+                                      \right].
+\end{equation}
+Consequently if $F\ge1/2+\delta$ for fixed $\delta>0$
+at $T\ge e^{c_1 L^\alpha}$ with $N$ polynomial in $L$,
+then for most times the original physical marginal cannot
+be a mixture of product-input circuit outputs with discarded
+systems and causal balls of volume $o(L^\alpha)$ on a regular
+lattice, under the circuit convention above.
+\end{theorem}
+
+\begin{proof}
+Let $X_{\alpha,t}$ be the Pauli observables pulled back through
+the remaining evolution and fixed decoder. They are contractions.
+At regular times $\dot X=-\mathcal L_t^*(X)$, whence
+\begin{equation}\label{eq:backvariance}
+ \frac d{dt}\Tr\sigma_t X_{\alpha,t}^2
+       =\sum_J\|[J,X_{\alpha,t}]\sqrt{\sigma_t}\|_2^2 .
+\end{equation}
+This follows by expanding
+$\mathcal L_t^*(X^2)-\{\mathcal L_t^*(X),X\}$.
+The right sides summed over $\alpha$ have time integral at
+most three. The entropy production
+$\mathcal I=-dD(\sigma_t\|\tau)/dt$ is nonnegative with
+integral at most $C N$. By Markov's inequality the two
+instantaneous bounds $6/(pT)$ and $C' N/(pT)$ hold together
+outside the stated exceptional set. Put $u=N/(pT)$ and suppose
+$u<1$, the only nontrivial regime.
+
+We verify at such an instant, omitting time subscripts,
+\begin{equation}\label{eq:fixedcomm}
+          \|[U,X_\alpha]\sqrt\sigma\|_2\le C^m u^c
+\end{equation}
+for every product of at most $m$ one-site unitaries.
+For a single basis element use
+\[
+ A_R=(2\pi)^{-1/2}\int_{-R}^R e^{r/4-1/32}J_{A,r}\,dr .
+\]
+By Cauchy--Schwarz in \eqref{eq:backvariance} its commutator
+cost in norm is at most $Ce^{CR}\sqrt u$.
+Also $\|A-A_R\|\le Ce^{-cR}$. Indeed the unit interval
+$[j,j+1]$ has multiplier
+$(2\pi)^{-1/2}\int_j^{j+1}e^{-(x-r+1/4)^2/2}\,dr$.
+For small fixed $s_0>0$, the conjugates
+$e^{\pm s_0 K}A e^{\mp s_0 K}$ are bounded uniformly by
+the same nested-commutator count as before.
+Apply the multiplier times $e^{-\operatorname{sgn}(j)s_0 x}$
+to the corresponding conjugate. Completing the Gaussian
+square gives inverse Fourier integral norm at most
+$Ce^{-s_0|j|}$. Each Fourier phase acts by unitary conjugation.
+Sum the omitted intervals for an integer $R$, using that the
+full multiplier is one. Taking $R$ of order a sufficiently
+small constant times $\log(1/u)$ proves \eqref{eq:fixedcomm}
+on one site, also for a unitary by basis expansion.
+
+For a word we must control factors on the \emph{right} of a
+commutator. Use the sitewise comparison of \cite{patterns}
+at a fixed sufficiently small $s=1/(2h)$, $h$ an integer.
+For a one-site unitary $A$,
+\[
+ \|A\sigma^s-\sigma^s\Gamma_s(A)\|_{1/s}\le C u^\theta,
+ \qquad \|\Gamma_s(A)\|\le C,\qquad
+ \Gamma_s(A)=e^{sK}A e^{-sK}
+\]
+for a constant $\theta>0$. The product rule extends this
+pair of bounds to any suffix $B$ of the word at cost
+$C^m$. For $Z=[A,X_\alpha]$, Schatten interpolation gives
+\[
+ \|Z\sigma^s\|_{1/s}\le
+       \|Z\|^{1-2s}\|Z\sqrt\sigma\|_2^{2s}.
+\]
+This follows on the strip by applying the three-lines
+inequality to $Z\sigma^{z/2}$, with imaginary powers unitary
+on the support. Write
+\[
+ ZB\sqrt\sigma=
+   Z(B\sigma^s-\sigma^s\Gamma_s(B))\sigma^{1/2-s}
+       + Z\sigma^s\Gamma_s(B)\sigma^{1/2-s}.
+\]
+Hölder and summation of the telescoping commutator prove
+\eqref{eq:fixedcomm} after decreasing $c$.
+
+Take a normalized comparison state $\xi\in\mathcal W$ with
+$\|\xi-\sigma\|_1\le d$. In \eqref{eq:fixedcomm} we may change
+the weight to $\xi$ by adding $2\sqrt d$ on the right.
+The isolation argument of Theorem~\ref{thm:burstweights}
+then gives
+\[
+ \left(\sum_z p_z
+          \|(X_\alpha-x_{\alpha z})\psi_z\|^2\right)^{1/2}
+ \le C^mD\sqrt M(u^c+\sqrt d)=:\delta_0 .
+\]
+Here we choose a normalized decomposition of $\xi$.
+This controls the final score even though neither the initial
+encoding nor its physical state has been changed.
+
+To justify this last point, form the matrix $V$ whose columns
+are $\sqrt{p_z}$ times the physical coefficient vectors of
+$\psi_z$ in an orthonormal basis of its extra space.
+Then $VV^\dagger=\xi$. Write $T_1=V^\dagger V$ and
+$\Lambda_\alpha$ for the real diagonal matrix with
+$x_{\alpha z}$ repeated on those columns. We have
+$\|X_\alpha V-V\Lambda_\alpha\|_2\le\delta_0$. In the
+polar decomposition $V=U_1\sqrt{T_1}$ put
+$Y=U_1^\dagger X_\alpha U_1$. Thus
+$B=Y\sqrt{T_1}-\sqrt{T_1}\Lambda_\alpha$ has
+$\|B\|_2\le\delta_0$. In an eigenbasis of $\sqrt{T_1}$,
+\[
+ (B+B^\dagger)_{ij}=(s_i+s_j)
+               (Y-\Lambda_\alpha)_{ij},\qquad s_i\ge0 .
+\]
+Therefore $\|\sqrt{T_1}(Y-\Lambda_\alpha)\|_2\le2\delta_0$,
+and by Hölder
+\[
+ \|V^\dagger X_\alpha V-
+          \sqrt{T_1}\Lambda_\alpha\sqrt{T_1}\|_1\le2\delta_0 .
+\]
+
+For the purification of $\xi$ with amplitude matrix $V$,
+the final qubit and purifying system have state
+\[
+ \tfrac12\left[I\otimes T_1^T+
+                 \sum_\alpha P_\alpha\otimes
+                              (V^\dagger X_\alpha V)^T\right].
+\]
+Replace each compressed matrix by the approximation above.
+The new state is separable, being a sum of qubit states with
+Bloch vectors $(x_{\alpha z})_\alpha$ times the transposed
+positive column contributions from $\sqrt{T_1}$.
+This costs at most $6\delta_0$ in trace norm. Enlarge the
+purifying space with zero columns if necessary. A purification
+of $\sigma$ on it can be chosen within $2\sqrt d$ in trace norm
+by the purification theorem and fidelity inequalities.
+The actual joint state is obtained from this purification by a
+channel on the purifying system alone. Applying that channel
+to the comparison preserves separability. The Bell test proves
+\eqref{eq:deptheps} by letting $d$ decrease to the infimum.
+
+One may use finite decompositions, taking limits for general
+ensembles by approximating their barycenters in the finite
+physical space. To remove any faithfulness assumption used in
+the sitewise estimate, mix an arbitrarily small stationary
+component into the initial state. The marginal estimates are
+continuous on each finite system. The measure of the set where
+the claimed inequality fails strictly is at most $pT$ in the
+limit by Fatou's lemma. For the last assertion take, for example,
+$p=T^{-1/2}$, $D=M=N$ and apply the circuit witnesses above.
+\end{proof}
+
+A single surviving classical bit creates no such conclusion.
+The key step is joint approximation of all three pulled-back
+observables by diagonal matrices with a \emph{common} branch
+index. Their entries are the expectations of one physical
+qubit state. Replacing just one observable at a time in
+unrelated bases would not construct a separable comparison.
+
+\section{A finite test of the selection argument}
+
+\label{sec:arrivalcheck}
+
+We checked the marked arrival argument of Section~\ref{sec:insertion}
+on three sample qubits $A,B,C$. Prepare $A,B$ in $|00\rangle$
+and $C$ in a Bell pair with an untouched reference. Encode by
+$U=e^{-0.34i YIZ}e^{-0.29i IXX}$, writing Pauli products in
+sample order. Evolve for one time unit with reset rate $\nu=0.30$
+and generator
+\[
+ \begin{aligned}
+ \cL&=-i[K,\cdot]+\nu\sum_{j=A,B,C}(\mathcal P_j-\id),\\
+ K&=0.79XIX+0.57IZZ+0.41ZYI+0.25IIX+0.31IXI .
+ \end{aligned}
+\]
+Apply $U^\dagger e^{iK}$, discard $A,B$ and test the Bell pair.
+The undisturbed failure is $0.310027$. Depolarize $A,B$ together
+at $s=0.23$ and $A$ again at $t=0.74$. Direct integration of
+the master equation with these insertions gives failure
+$0.60259994397858$.
+
+\paragraph{Counting each history once.}
+Use the unit interval as a single cell to test the real-time
+identity, which holds for any cell length. The accepted site
+words are $ABA$ and $BAA$. There are two selected sites even
+though there are three visits. Write
+$L_0=\cL-\nu(\mathcal P_A+\mathcal P_B)$ and
+$F_d=e^{(1-x)d\cL}$. The commutator of $L_0$ and $\cL$ has
+induced Hilbert--Schmidt norm $0.634$.
+
+For each word $ijk$ run a clock only while looking for a mark
+and after the final mark. Start from $(F_s\rho,0,0,0)$ and
+evolve for clock time $x$ with the block generator
+\[
+ \begin{pmatrix}
+ L_0&0&0&0\\
+ \nu\mathcal P_i&L_0&0&0\\
+ 0&\nu F_{t-s}\mathcal P_j&L_0&0\\
+ 0&0&\nu\mathcal P_k&\cL
+ \end{pmatrix}.
+\]
+Each component counts how many marks have been accepted.
+A wrong next site removes that history. During $F_{t-s}$ the
+clock is stopped and all jumps are allowed. Apply $F_{1-t}$
+to the last component and sum over both words to obtain $M_x$.
+Set $p_x=\Tr M_x$ and $b_x=\Tr E M_x$ for the failure test $E$.
+The waiting rate is $2\nu$ and two of the eight words qualify.
+The ordered simplex has volume $1/6$. Thus
+\[
+ p_x=\tfrac14\left[1-e^{-2\nu x}
+    (1+2\nu x+2\nu^2 x^2)\right],\qquad
+ f(x)=\frac{3 b_x}{(\nu x)^3}.
+\]
+Here $b_x$ is the joint probability of the event and failure.
+The analytic function uses a volume factor different from
+the one for conditional failure.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$x$ & $p_x$ & $b_x$ & $b_x/p_x$ & $f(x)$\\
+\midrule
+$1$   & $0.00577882$ & $0.00354564$ & $0.613557$ & $0.393960$\\
+$1/2$ & $0.00089987$ & $0.00054577$ & $0.606502$ & $0.485133$\\
+$1/8$ & $0.00001662$ & $0.00001002$ & $0.602930$ & $0.570012$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+As a control, replacing $L_0$ by $\cL$ permits skipping an
+eligible arrival. At $x=1$ this counts all matching subsequences,
+giving total weight $2\nu^3/6=0.009$ in place of $0.005779$.
+The excess persists even if the final test accepts every state.
+
+\paragraph{Recovering the prescribed faults.}
+Independently we integrated the ordered times for each word
+using Gauss--Legendre quadrature. The three gaps consume
+successive fractions $u,v,w$ of the remaining interval, so the
+density on the unit cube is $6(1-u)^2(1-v)$. At orders nine
+and eleven per axis the averaged output for each word agreed
+with its clock output multiplied by $6/(\nu x)^3$ to within
+$2\times10^{-13}$ in trace norm at all three widths. At $x=1$
+the separate failure values were $0.400092$ and $0.387827$.
+At zero both words implement the same simultaneous reset.
+
+Using only positive widths, we interpolated $f$ at the $n+1$
+Chebyshev extrema mapped to $[(3/(2n))^2,1]$ and evaluated
+the polynomial at zero. For $n=4,8,12$ the absolute discrepancies
+from direct insertion were $9.2\times10^{-6}$,
+$1.7\times10^{-9}$ and $3.8\times10^{-14}$.
+At degree twelve the extrapolated operator differed from the
+direct state by less than $4.1\times10^{-13}$ in trace norm.
+The direct calculation uses
+partial traces and an adaptive differential equation solver.
+The clock calculation uses Pauli averages and a matrix exponential.
+
+Run \texttt{./run experiments/arrival.py} to recheck
+\texttt{runs/arrival.json} with tolerance $2\times10^{-11}$.
+These are floating-point comparisons on one sample. They do
+not certify the errors or test the volume-independent analytic radius.
+
+\section{Limitations}
+
+A lower bound on $T$ is necessary. For a single spin with
+only resets, identity encoding and identity readout, the
+undisturbed error is $3(1-e^{-\nu T})/4$. It approaches zero
+as $T$ vanishes, yet the marginal is maximally mixed at
+all times and a final reset gives Bell overlap $1/4$.
+
+Access to bath records is a different resource. To see this
+even for a classical test, start $N=2^r-1$ independent resetting
+bits at zero and count membership in the binary Hamming code
+as failure. Take all nonzero binary $r$-columns as the check
+matrix. Every nonzero linear combination of the checks has
+weight $(N+1)/2$, so Fourier expansion of the indicator gives
+\[
+    \varepsilon=\frac{1+N e^{-\nu T(N+1)/2}}{N+1}.
+\]
+At fixed positive time this tends to zero. If the final word
+is supplied as a free record, its syndrome selects at most
+one flip forcing failure with certainty. Such free side
+information is excluded from Theorem~\ref{thm:multi}.
+
+The bounds give necessary properties of a passive qubit.
+They do not furnish a Hamiltonian with the target lifetime.
+The numerical checks in this AI-assisted research draft test
+the finite selection identity and extrapolation. None substitutes
+for a uniform proof or for independent human peer review.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{gauge} Thermal loss of quantum information in finite-group
+lattice gauge models. Companion manuscript (2027).
+\raggedright
+\bibitem{persistence} When a passive qubit survives a change
+of bath and what its classical controller must store.
+Companion manuscript (2027).
+\bibitem{criterion} A two-copy spectral criterion for passive
+quantum memory. Companion manuscript (2026).
+\bibitem{fhkk} S. T. Flammia, J. Haah, M. J. Kastoryano and
+I. H. Kim. Limits on the storage of quantum information in a
+volume of space. \arxiv{1610.06169}.
+\bibitem{bhv} S. Bravyi, M. B. Hastings and F. Verstraete.
+Lieb--Robinson bounds and the generation of correlations and
+topological quantum order. \arxiv{quant-ph/0603121}.
+\bibitem{kp} R. K\"onig and F. Pastawski.
+Generating topological order. No speedup by dissipation.
+\arxiv{1310.1037}.
+\bibitem{learning} D. Stilck Fran\c ca, C. Rouz\'e, A. H. Werner
+and T. M\"obus. Learning and certification of local
+time-dependent quantum dynamics and noise. \arxiv{2510.08500}.
+\bibitem{song} J. Song, Y. Zhang, X. Yuan and Y. Wu.
+Efficient Lindbladian learning from constant-time Pauli
+responses. \arxiv{2607.25795}.
+\bibitem{patterns} How long can a material keep a pattern?
+Free energy relaxation and weak static fields. Companion
+manuscript (2027).
+\end{thebibliography}
+\end{document}

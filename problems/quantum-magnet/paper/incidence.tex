@@ -1,0 +1,1995 @@
+% Compile with pdfLaTeX, three passes.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\R}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\DeclareMathOperator{\rank}{rank}
+
+\title{A six-check threshold for passive CSS quantum memory}
+\author{}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many interactions must meet at a qubit to protect it
+against a thermal bath? Consider Hamiltonians built from
+commuting checks of $X$ or $Z$ type, with independent
+Metropolis jumps on all single-qubit Pauli axes. If every
+qubit participates in at most five checks, the channel
+becomes close to entanglement breaking in polynomial time,
+on any graph. The proof constructs a full commuting basis
+from paths with at most two moving defects. Conversely,
+for every fixed $0<\alpha<1$ we give engineered
+three-dimensional families with at most six checks per
+qubit and at most five qubits per check storing a qubit for
+$\exp(\Omega(L^\alpha))$ at sufficiently low fixed positive
+temperature. Both conclusions extend to weak noncommuting
+imperfections under specified thermal dynamics. We also
+give a direct construction and test the recovered Bell
+overlap at finite size. For this family two simple voting
+decoders lose the qubit at every fixed positive time as
+size grows. The positive constructions
+require a prescribed, nonperiodic layout.
+\end{abstract}
+
+\section{Which count matters?}
+
+A check is a Hermitian tensor product of single-qubit Pauli
+matrices and identities. Its \emph{weight} is the number of
+qubits on which it acts. A qubit's \emph{degree} is the number
+of checks acting on it. These are the row and column counts
+of the incidence matrix. The CSS condition means that each
+check uses only $X$ or only $Z$ apart from identities and
+an overall sign. All checks commute. We consider an actual
+list of Hamiltonian terms, including dependencies. Replacing
+a Hamiltonian by an independent generating set can change
+its finite-temperature physics.
+
+The two sides of the result use different ideas. Hsieh, Li
+and Lin \cite{hll} proved a dimension--distance bound using
+complementary sets of qubits with low degree in one sector.
+They also obtained check weight five and qubit degree six
+by quantum weight reduction. We use the complementary-set
+idea to control the full noisy channel rather than a
+minimum distance. For the converse we give a local version
+of copying, thickening and coning \cite{hastings,hll},
+with explicit maps in both directions between the measured
+check lists. They transfer the thermal proof, including the
+entropy count, even though the two Hamiltonians are not
+unitarily equivalent at positive temperature.
+See also \cite{layers,wang} for weight reductions and
+weight-constrained codes. All of the distance, rate and
+overhead problems in that literature have requirements
+different from a passive lifetime bound.
+
+Use the conventional stabilizer Hamiltonian
+\[
+              H_0=\sum_{a=1}^{m}\Delta_a(I-S_a)/2 ,
+ \qquad 0<\Delta_-\le\Delta_a\le\Delta_+ ,
+\]
+on $n$ qubits. We take the weights, degrees and penalty bounds
+to be uniform in $n$. Fix $\beta>0$ with $\hbar=1$.
+A common bath for the comparison uses independent jumps
+\begin{equation}\label{eq:rates}
+ J_{P,x}=\sqrt{\min(1,e^{-\beta x})}
+          \sum_{E'-E=x}\Pi_{E'}P\Pi_E ,
+         \qquad P\in\{X_i,Y_i,Z_i\}_{i=1}^n ,
+\end{equation}
+where $\Pi_E$ are energy projectors. Combine equal gaps for
+the same $P$ and include zero frequency. A jump contributes
+$J\rho J^\dagger-\{J^\dagger J,\rho\}/2$. We can include
+the Hamiltonian drift. These rates obey detailed balance.
+Only checks touching $i$ enter a jump for $P_i$. At a fixed
+temperature all allowed rates are bounded below by a
+positive constant. For the upper bound we permit a fixed
+positive multiple of this generator plus any additional
+Lindblad evolution preserving the Gibbs state $\tau$ at
+each time. Section~\ref{sec:bath} gives another sufficient
+condition. The storage interval contains no active recovery.
+
+\begin{theorem}[Participation threshold]\label{thm:six}
+\leavevmode
+\begin{enumerate}
+\item For a CSS list, if at each qubit at least one of its two
+degrees $d_X,d_Z$ is at most two, then at time $t$ the
+storage channel is within
+\[
+                   C n^{3/2}/\sqrt t
+\]
+in diamond norm of an entanglement-breaking channel.
+There are no geometry or encoding assumptions. This applies
+in particular at total degree at most five.
+\item For every fixed $0<\alpha<1$ there are CSS lists on
+a sequence of side-$L$ cubic tori, with bounded density and
+range, weight at most five and degree at most six, whose
+decoded channel under \eqref{eq:rates} has diamond error
+at most $(1+t)e^{-cL^\alpha}$ from identity at sufficiently
+low fixed positive temperature. With efficiently evaluable temperature and actual local
+terms, and with the design tables supplied, the encoding to fixed inverse-polynomial accuracy
+and readout take polynomial work. This preparation error
+is additive. The positive result permits weak noncommuting
+perturbations under the bath and initialization hypotheses
+of Appendix~\ref{sec:positive}.
+\end{enumerate}
+\end{theorem}
+
+For any encoding and recovery, the first part bounds recovered
+Bell overlap by $1/2+C n^{3/2}/(2\sqrt t)$, since every
+separable two-qubit state has overlap at most $1/2$.
+The second part lower bounds the overlap by one minus half
+the stated error. The same untouched reference qubit can
+be used in both statements.
+
+
+
+The threshold is a worst-case statement about the maximum
+degree in the physical Hamiltonian. The necessity argument
+will in fact count how many qubits must be in at least
+three checks of \emph{each} type. In the small example of
+Section~\ref{sec:lab} only 48 qubits out of 17,244 pass
+that test.
+
+\paragraph{Guide to the proof.}
+The next two sections prove the obstruction. We then give
+a direct construction with a smaller exponent, exhibit its
+junctions and test a simple readout. Appendix~\ref{sec:stable}
+gives the faster lattice bound and its perturbative version.
+Appendices~\ref{sec:compiler} and \ref{sec:positive} prove
+the full converse by a general reduction. It uses the
+geometric and thermal arguments of \cite{rect,hier}.
+Appendix~\ref{sec:contact-thermal} gives the details for
+the direct design. All low-temperature constants are
+existence bounds and may depend strongly on the design.
+
+
+\section{A full commuting basis of accessible operators}
+
+At every site choose \emph{one} Pauli axis $P_i$. These
+choices may differ between sites. Let $D_{ai}=1$ when the
+axis at $i$ anticommutes with $S_a$ and zero otherwise.
+This is an $m$ by $n$ binary matrix of syndrome changes.
+Let $B$ be the sites whose columns have weight at least three.
+
+\begin{lemma}\label{lem:complete}
+There is a complete commuting Pauli group generated by the
+original checks and the words $P(v)=\prod_i P_i^{v_i}$ for
+$v$ in a basis of $\ker D$. Here complete means $n$
+independent generators modulo phases.
+\end{lemma}
+\begin{proof}
+Work in the binary symplectic label space. Let $T$ be the
+span of the chosen axes and $S$ the check span. We have
+$T=T^\perp$ and $S\subseteq S^\perp$. The indicated group
+has label space $S+(T\cap S^\perp)$. It is isotropic, and
+its perpendicular is
+$S^\perp\cap(T+S)=S+(T\cap S^\perp)$. This proves the
+claim even for dependent checks.
+\end{proof}
+
+\begin{lemma}\label{lem:walk}
+If $B=\varnothing$, every kernel word can be written by
+successive flips using each indicated axis once, with at
+most two flipped checks at every prefix. In general at most
+\[
+                 2+\sum_{i\in B}|D_{\cdot i}|
+\]
+checks need be flipped at once.
+\end{lemma}
+\begin{proof}
+Represent columns of weight two by edges between the two
+checks. Join singleton columns to a single auxiliary vertex.
+For zero columns use isolated operations. If there are no
+larger columns, the edges selected by a kernel word have
+even degrees including at the auxiliary vertex. Take a
+sequence of closed tours. Only the endpoints of the current
+partial tour can have odd degree. The auxiliary vertex
+has no physical cost.
+
+With larger columns, perform the selected ones first. The
+selected ordinary edges now have their odd physical vertices
+precisely at the checks that still need toggling. Decompose
+them into trails joining the odd vertices and closed tours,
+pairing incident edges at each vertex except for one end
+at each odd vertex. Each completed open trail removes its
+two ends from the odd set, with the auxiliary end ignored.
+Only two endpoints are needed while traversing a trail.
+\end{proof}
+
+For a CSS Hamiltonian choose $P_i=X_i$ if $d_Z(i)\le2$ and
+$P_i=Z_i$ if $d_X(i)\le2$, resolving ties either way. Thus
+the first hypothesis of Theorem~\ref{thm:six} gives
+$B=\varnothing$. For an arbitrary commuting Pauli list
+choose the most frequent nonidentity axis at each site.
+This proves the same conclusion at degree at most four,
+and also at degree five unless all three axes occur with
+counts $2,2,1$ in some order. No change of basis of the
+checks is used.
+
+\paragraph{Eliminating spurious branching.}
+One can get a much stronger estimate when many of the
+exceptional columns can discharge into ordinary edges.
+Form the components of the graph of ordinary edges, including
+isolated check vertices. Ignore the component of the auxiliary
+vertex. Replace each exceptional column by the parity in
+each remaining component. Repeat this procedure on the
+new matrix as long as ordinary columns can be removed.
+
+\begin{proposition}\label{prop:collapse}
+Suppose this takes $h$ rounds of elimination and leaves
+columns of total weight $b$. In round $j$ let $R_j$ bound
+the depth of a fixed spanning tree in each component,
+rooted at the auxiliary vertex in its component and
+arbitrarily elsewhere. Let $d$ bound the original column
+weights. There is a spanning family of kernel words with
+peak number of flipped checks at most $2+(d+2)h+b$
+and path length at most
+\[
+                    n\prod_{j=1}^h (1+d R_j).
+\]
+\end{proposition}
+\begin{proof}
+Use any kernel basis of the residual matrix, with direct
+paths. Restore one round. Each residual flip is implemented
+by the corresponding previous column, followed by tree
+paths routing each of its at most $d$ changed vertices
+to its component root. A fixed root is used for each
+current parity. The auxiliary component stores no parity.
+This implements exactly the parity-column action, and
+at most $d+2$ extra endpoints are present during any
+implementation. Column weight cannot increase on taking
+component parities. Lifted words of zero residual syndrome
+therefore end at zero actual syndrome. Their restrictions
+to the surviving columns agree with the original words.
+Complete the span with the ordinary kernel at this round,
+using the first part of Lemma~\ref{lem:walk} with length
+at most $n$. Indeed the syndrome span of a tree is exactly
+the even parities on its component, with no parity constraint
+on the auxiliary component after deleting the auxiliary row.
+Iterate. Repeated traversals are allowed in this bound.
+\end{proof}
+
+Thus the estimate depends on branching after cancellations,
+not simply on how often many checks meet. A collection of
+many branches all ending in the same component can disappear
+in one step.
+
+\section{From a path to a channel bound}\label{sec:bath}
+
+We give the argument to distinguish the present use of a
+path from an inference based only on the energy barrier of
+one logical operation. Use arbitrary matrices $O$ including
+a reference of dimension $2^n$, and write
+$\|O\|_\sigma=\|O\sqrt{\sigma}\|_2$ for
+$\sigma=\tau\otimes I_R/2^n$.
+For a path with at most $u$ flipped checks at every prefix
+$V$, simultaneous diagonalization gives
+\[
+                    V\tau V^\dagger\le
+                            e^{\beta\Delta_+u}\tau .
+\]
+Let $\mathcal T$ be the average of conjugation by the
+complete group of Lemma~\ref{lem:complete}. These are
+commuting orthogonal actions in the thermal norm. The
+twirl is dephasing in a basis of one-dimensional joint
+eigenspaces. It commutes with the stationary density in
+the sense that the basis also diagonalizes $\tau$.
+
+Choose at most $n$ independent targets from the spanning
+family and the original checks (which themselves have
+bounded paths). Projection onto the simultaneous fixed
+space gives
+\[
+ \|O-\mathcal T O\|_\sigma^2
+     \le \tfrac14\sum_U \|[U,O]\|_\sigma^2
+     \le C n l\,a\,e^{\beta\Delta_+ u}
+                \sum_{i,P}\|[P_i,O]\|_\sigma^2 .
+\]
+Here $P$ ranges over the three one-site Paulis, $l$ is
+maximum path length, and $a$ the maximum number of
+occurrences of any individual one-site move in any
+one path. To see the second bound, telescope, using
+Cauchy--Schwarz over path steps. Left suffixes are
+unitaries. A right prefix costs at most the stated
+thermal factor in squared norm. Increase $u$ by a fixed
+constant for paths of the original checks.
+
+We use the entropy estimate of \cite[sections on entropy
+production and unresolved frequencies]{screening} and
+\cite[Entropy production]{patterns}. For evolving joint
+density $\rho$, put $\mathcal I=-dD(\rho\|\sigma)/dt$,
+$X_v=\rho^{1/2+iv}\sigma^{-1/2-iv}$ and
+$f(v)=\pi/(2\cosh^2\pi v)$. For a stationary Lindblad
+generator with jumps $J$ the estimate reads
+\[
+ \int f(v)\sum_J\|[J,X_v]\|_\sigma^2\,dv\le\mathcal I .
+\]
+This form permits time dependence with the same stationary
+state. The one-site commutator sum is bounded by a constant
+times the jump sum for every operator in \eqref{eq:rates}.
+Indeed each axis is a sum over at most a constant number
+of frequencies with uniformly positive rates. More
+generally we need only this quadratic comparison and
+stationarity. In particular for fixed finite energy lists
+the Gaussian filtered jumps with coherent correction in
+\cite{patterns} suffice. The distinct Gaussian functions
+times the energy prefactors are linearly independent, so
+their Gram matrix is positive definite on the fixed list.
+The same conclusion for coalescing frequencies and fixed
+Gaussian width follows from the interpolation argument
+in \cite{gauge}.
+
+For any $v$ put $Y_v=\mathcal T X_v$. It has thermal norm
+at most one. The matrix $Y_v\sigma Y_v^\dagger$ is fixed
+by dephasing, and
+$X_v\sigma X_v^\dagger=\rho$. By the trace inequality for
+differences of squares and contractivity,
+\[
+ \|\rho-\mathcal T\rho\|_1\le
+      4\|X_v-Y_v\|_\sigma .
+\]
+Integrate first over $v$, then over insertion time $s$
+of the mathematical comparison channel
+\[
+ \mathcal B_t=\frac1t\int_0^t
+                   \Phi_{t,s}\mathcal T\Phi_{s,0}\,ds .
+\]
+Every integrand breaks entanglement. The channel is one
+fixed comparison for all inputs. The initial relative entropy
+is at most $O(n)$ by bounded Hamiltonian norm per site.
+Regularize singular inputs by a vanishing stationary component.
+Cauchy--Schwarz and trace contractivity give
+\begin{equation}\label{eq:upper}
+       \|\Phi_{t,0}-\mathcal B_t\|_\diamond
+           \le C n\sqrt{l\,a\, e^{\beta\Delta_+u}/t}.
+\end{equation}
+In Lemma~\ref{lem:walk}, $a=1$, $l\le n$ up to constants,
+and $u\le 2+d|B|+O(1)$. This proves the first part of
+Theorem~\ref{thm:six}. In particular, in three dimensions
+with bounded density, lifetime $\exp(c L^\alpha)$ requires
+$\Omega(L^\alpha)$ sites with \emph{both} local degrees
+at least three. Proposition~\ref{prop:collapse} also rules
+out this lifetime when its $b+h\log(2n)=o(L^\alpha)$,
+using $a\le l$ and $R_j\le n$.
+
+\section{Making a junction with only six checks}\label{sec:thin}
+
+A general reduction \cite{hll,hastings} can be costly.
+For example, the procedure in Appendix~\ref{sec:compiler}
+turns one 28-qubit test input into 37,206 qubits. We give
+a direct alternative for a binary version of the square
+grid memory \cite{grid,rect}, motivated by multiscale
+welding \cite{bdl,hayden}. One Pauli sector uses repetition
+where the other uses parity. The contact between sheets
+can be split in space.
+
+\begin{theorem}\label{thm:thin}
+Put $m=2k$, $L=n_0 6^m$ for a fixed integer $n_0\ge1$, and
+\[
+       P=L+3\sum_{j=0}^{m-1} L/6^{j+1}.
+\]
+There are binary CSS Hamiltonians on side-$P$ cubic tori
+with at most 24 qubits per site, bounded interaction range,
+check weight at most five, qubit degree at most six and two
+encoded qubits. At any sufficiently low fixed positive
+temperature one qubit has a passive channel with diamond
+error at most
+\[
+       (1+t)\exp(-c P^\alpha),\qquad
+          \alpha=\log 2/(2\log 6).
+\]
+The penalties on the checks are in a fixed positive interval.
+For sufficiently weak arbitrary bounded-range Hermitian
+perturbations with a fixed incidence cap, the same bound
+holds with a possibly smaller $c$. The smallness threshold
+depends on the fixed temperature. The degree and weight
+count is for the intended CSS checks.
+
+Use the thermal marginal and baths of \cite{rect}, as
+specified in Appendix~\ref{sec:contact-thermal}. The actual
+perturbed terms are inputs to efficient preparation.
+The readout is fixed by the unperturbed design. Both
+endpoints can be implemented with polynomial work to
+any fixed inverse-polynomial accuracy for effective inputs,
+adding that error to the displayed bound. No controller is
+used between the endpoints. All statements on lifetime
+are for sufficiently large sizes. The grid is prescribed
+externally.
+\end{theorem}
+
+\subsection{Slots and strips}
+
+Begin with a square torus with $L$ columns and rows. At
+each square there are $2^m$ slots indexed by bit strings
+$a=(a_0,\dots,a_{m-1})$. An axis uses $p=3$ for $x$
+and $p=2$ for $y$. Insert a strip of three extra columns
+(or rows) immediately before each coordinate $u$ with
+\[
+              u\equiv p6^j \pmod{6^{j+1}},\qquad j<m .
+\]
+This is a level $j$ strip. Its digit is omitted throughout
+the strip. At an intersection omit both digits, or just one
+if the levels agree. The omitted positions may equivalently
+be held at zero. Keep separate physical sites for the inserted
+rows and columns. The resulting square torus has side $P$,
+between $L$ and $8L/5$.
+
+Use the one-line placement of \cite{rect} specialized to two
+letters. At an original coordinate $u$, let $G_j(s)$ count
+the length-$j$ base-six words below $s$ avoiding digits
+$p-1,p$. Take $s=u\bmod6^j$. Set $A_j(u)$ equal to $4^j-G_j(s)$
+at digit $p-1$, to $G_j(s)$ at digit $p$, and to $4^j$
+elsewhere. Use the following height over the original square,
+also for inserted rows or columns by assigning them the
+coordinate they precede,
+\[
+                 \sum_{j<m} a_j\min\{A_j(x),A_j(y)\}.
+\]
+Use the corresponding axis parameter in each function.
+Only one coefficient can change per step on an axis, by
+at most one, because a change requires a reserved digit
+with all lower digits ordinary. The two ramp pieces meet
+at each carry. A strip's coefficient vanishes on the
+following coordinate and is at most one on the preceding
+coordinate. Heights lie in $[0,4^m)$.
+
+For completeness, each height has multiplicity at most
+four. Choose the minimizing axis of each digit. Fix the
+first reserved digit position on each axis as exceptional.
+An unfixed non-native coefficient chosen at a reserved
+digit points to the largest lower reserved position $h$
+on that axis. In units of $4^h$ it is congruent to
+$\pm(p-1)\bmod4$, by counting the ordinary words through
+position $h$. There is at most one such pointer per axis
+at $h$. If $h$ is not exceptional, it is itself reserved
+with an earlier reserved digit on the pointing axis.
+Its coefficient is then strictly below $4^h$, since
+the ordinary-word count there is strictly between zero
+and $4^h$. No unfixed native coefficient can therefore
+share a pointed-to place. At the least differing place
+of two assignments of the unfixed bits, equality of
+heights would require either a single digit difference
+or a signed sum $d_1+2d_2$ with $|d_i|\le1$ to vanish
+modulo four. Both force all corresponding differences
+zero. This proves the bound, also after omitting slots.
+
+\subsection{Three-strand contacts}
+
+Adjacent squares either have identical digit sets or differ
+by one retained digit. Indeed the original marked lines
+of different levels on an axis are separated by at least
+two original spacings, and repeated lines of one level by
+at least six. When both incident squares omit the same
+digit a strip boundary may be transparent. For each
+setting of common digits, use one of the following edge
+spaces, listing the full side first at nontransparent
+contacts.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Type & Allowed edge values & Basis\\
+\midrule
+Transparent & $(a,a)$ & $11$\\
+Plus & $(a,a,a)$ & $111$\\
+Minus & $(a,b,a+b)$ & $101,011$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here plus is used on even levels and minus on odd levels.
+The roles can be exchanged. Use one qubit per basis vector.
+The two nontransparent spaces are orthogonal complements.
+
+Give a face a $Z$ row per retained slot. This tests the
+sum of incident edge contributions to that slot. For
+the $X$ checks, at a vertex take all corner values whose
+restrictions on the four incident edges belong to the
+allowed spaces. A basis of these values gives rows on the
+incident edge qubits by expressing the restrictions in
+the chosen edge bases. On each square a corner contributes
+twice, so all rows commute. This is the cochain construction
+of \cite{grid}, with the face vector spaces allowed to have
+different dimensions.
+
+Here are convenient bases. A digit present on all four
+corners is a separate spectator index. At a digit present
+on some corners only, the full corners make a connected
+rectangle (one corner or two adjacent ones). At a plus
+contact select both values of this digit at the full
+corners, and the single slot elsewhere. At a minus
+contact select one common bit value on the full corners,
+with two separate choices, and the single slot elsewhere.
+Combine choices for distinct digits by the Cartesian
+product. These are bases. Indeed for one digit the common
+value or the two free values on the full side determine
+everything else. For two distinct varying digits the
+constraints are the tensor product of the two independent
+rules. In this last case a basis row has weight the sum
+of the two incident basis-word weights, as each orientation
+contributes once for each selected entry of the other word.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.96,font=\small]
+\begin{scope}
+\foreach \h in {-.52,.52}{
+ \draw[very thick] (-2,\h)--(-1,\h)--(-.64,0);
+ \draw[very thick] (.64,0)--(1,\h)--(2,\h);
+}
+\draw[very thick] (-.64,0)--(.64,0);
+\foreach \u in {-.64,.64}\fill (\u,0) circle(2.4pt);
+\node at (0,1.17) {Two copies coalesce};
+\node at (0,-1.14) {$a,a\qquad a\qquad a,a$};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\foreach \h in {-.52,.52}{
+ \draw[very thick] (-2,\h)--(-1,\h)--(-.64,0);
+ \draw[very thick] (.64,0)--(1,\h)--(2,\h);
+}
+\draw[very thick,dashed] (-.64,0)--(.64,0);
+\foreach \u in {-.64,.64}\fill (\u,0) circle(2.4pt);
+\node at (0,1.17) {Only the parity crosses};
+\node at (0,-1.14) {$a,b\quad a+b\quad c,a+b+c$};
+\end{scope}
+\end{tikzpicture}
+\caption{One coordinate direction, with spectator labels
+suppressed. Each end of the middle interval is a
+three-entry constraint. The new middle interval has three
+cells in the construction. The relation obtained by
+eliminating its shared value is the original four-entry
+one.}
+\label{fig:contact}
+\end{figure}
+
+\subsection{Splitting the two exceptional rows}
+
+Before further changes an ordinary vertex row has weight
+four, or five at a single plus transition. At a crossing
+of transitions of distinct levels the weight is six only
+when both are plus. A crossing of the same level uses the
+single varying digit rule on the one full corner and has
+weight four. The dual issue is a face row. A face slot uses
+one basis word per side except on the single side of a
+minus transition, where it uses two. Thus it has weight
+six only at the inside corner of two minus strips of
+different levels. For equal levels both strip interiors
+already omit the same digit and the central corner is
+transparent on its inward interfaces.
+
+Use the following split of a row on $A\cup B$. Add a
+qubit $u$ pinned in the same basis. Replace the row by
+$A\cup\{u\}$ and $B\cup\{u\}$, adding $u$ to each opposite
+row meeting $B$ oddly. For an $X$ split this is controlled
+NOT from $u$ to each member of $B$, then multiplying the
+old row by the conjugated pin. The $Z$ version reverses
+all the arrows. The old and new presentations recover each
+other by products of at most two checks after conjugation.
+
+\begin{itemize}
+\item At a six-entry $X$ row take $B$ to be one edge
+qubit in each orientation. At a plus--plus crossing
+the two sets of three qubits touch the nine corner slots
+as the two parts of a complete bipartite graph. Every
+pair across the parts shares just one face row. Thus
+exactly four face rows acquire $u$. They formerly had
+weight four.
+\item At a six-entry $Z$ row take for $B$ the two single
+edge qubits on the sides facing away from the crossing.
+Each meets three vertex rows, one at their common
+ordinary vertex and two at the adjacent single minus
+transition. Only the latter four acquire $u$, each
+formerly of weight four.
+\end{itemize}
+
+For the first rule each face touches at most one crossing
+vertex, since parallel transitions are separated by at
+least two spacings. Different spectator labels there
+use disjoint slots. For the second, the four affected
+rows lie one step into a strip along either of its
+transition lines. The width three prevents the opposite
+end using the same row. Neighboring strips are disjoint.
+The vertices affected by the second rule are single
+minus transitions, never the vertices of the first rule.
+Thus no row gains two qubits. The split rows have weights
+three and five.
+
+\paragraph{Counting the contacts.}
+An original edge qubit meets two or three face rows.
+It occurs once at each endpoint except when a transverse
+minus transition uses the one remaining slot on its
+single side. It can then occur twice at that endpoint.
+The two ends cannot both have this multiplicity by the
+spacing of transitions. This argument includes the same-level
+case with only one full corner. Thus the total is at most
+six. Splitting does not change it for an original qubit.
+The added qubit has counts $(2,4)$ or $(4,2)$.
+
+The only occurrences of $(3,3)$ come from a plus edge
+on the single side of a transverse minus transition.
+For each crossing of unlike levels of opposite sign there
+is exactly one per setting of the other digits. If $n_j=L/6^{j+1}$
+and $m\ge2$, their total is
+\begin{equation}\label{eq:junc}
+           8\cdot2^{m-2}
+             \left(\sum_{j\ {\rm even}}n_j\right)
+             \left(\sum_{j\ {\rm odd}}n_j\right).
+\end{equation}
+The factor eight counts the two ends per strip on each
+axis and the two choices of orientation. With only one
+sign there are none. In that case the thermal upper
+bound of Theorem~\ref{thm:six} applies at the resolved bath floor,
+regardless of the large number of other contacts.
+
+Assign each edge basis qubit to a slot in the first of
+its two incident faces in a fixed positive-direction
+orientation, using a nonzero entry of the basis word
+there. Each slot receives at most two qubits per
+orientation. Assign an added face qubit to its own slot
+and an added vertex qubit to one incident slot in the
+northeast face of its block. Thus each slot receives
+at most six qubits and each site at most 24. These
+placement conventions need not minimize the maximum.
+For the recorded examples a minus qubit is instead
+placed on its full side and a plus qubit on its single
+side, using the unique basis pivot. All such choices
+are at bounded distance. An explicit diameter bound
+for the first convention follows by moving to the
+vertex's incident slots and back. Neighboring matched
+slots move by at most one in height and one horizontally.
+All slots in a vertex block are connected by the allowed
+contacts viewed as incidences. At most two digits vary,
+so at most sixteen slots occur around the vertex. Even
+the crude bound of two lattice steps per incidence and
+a constant allowance to reach adjacent faces gives a
+size-independent interaction range.
+
+\section{What happens with two levels?}\label{sec:lab}
+
+For $m=2$ and $n_0=1$ the side is 57. Call the design
+with plus first the folded grid, and interchange the two
+signs to obtain the reversed grid. The two uniform controls
+use the same sign at both levels. Binary elimination gives
+two encoded qubits in every case. The greatest check diameter
+is four in the periodic lattice one-norm. The last two
+columns count physical qubits, including split qubits.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Grid & $X$ checks & $Z$ checks & Max.\ per cell & Total & $(3,3)$\\
+\midrule
+Folded   &8324&8982&8&17244&48\\
+Reversed &9764&8982&8&18684&48\\
+All plus &8036&8982&5&16932&0\\
+All minus&10148&9030&8&19092&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the two uniform controls need splits, 48 apiece.
+All four designs have maximum degree six. Thus knowing
+just this maximum fails to detect the special role of
+the mixed crossings (Figure~\ref{fig:six}). The two
+uniform lists still admit a two-defect path basis.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.071cm,y=.071cm,font=\small]
+\begin{scope}[yscale=-1]
+\foreach \x in {3,12,21,33,42,51}
+  \fill[black!14] (\x,0) rectangle ++(3,57);
+\foreach \y in {2,11,23,32,41,50}
+  \fill[black!14] (0,\y) rectangle ++(57,3);
+\fill[black!38] (27,0) rectangle ++(3,57);
+\fill[black!38] (0,18) rectangle ++(57,3);
+\draw (0,0) rectangle (57,57);
+\foreach \x in {3,12,21,33,42,51}
+  \foreach \i in {.5,2.5}\foreach \j in {18.5,20.5}
+    \fill (\x+\i,\j) circle[radius=.58];
+\foreach \y in {2,11,23,32,41,50}
+  \foreach \i in {27.5,29.5}\foreach \j in {.5,2.5}
+    \fill (\i,\y+\j) circle[radius=.58];
+\draw (27.5,2.5) circle[radius=1.8];
+\draw (29.3,2.5)--(65,2.5) node[right] {$q=834$};
+\end{scope}
+\begin{scope}[xshift=7.6cm,yshift=-1.06cm,x=1.12cm,y=.65cm]
+\foreach \x/\z/\v in {0/276/540,1/277/541,2/426/1057}{
+  \node at (\x,1) {$Z_{\z}$};
+  \draw[thin,dashed] (\x,.45)--(\x,-2.55);
+  \node at (\x,-3.1) {\v};
+}
+\foreach \y/\a/\b/\c/\v/\w in {0/406/536/538/832/830,-1/407/537/539/833/831,-2/408/542/543/835/836}{
+  \node at (-1.1,\y) {$X_{\a}$};
+  \draw (-.48,\y)--(2.48,\y);
+  \foreach \x/\num in {0/\b,1/\c,2/\v,3/\w}
+    \node[fill=white,inner sep=1.8pt] at (\x,\y) {\num};
+}
+\end{scope}
+\end{tikzpicture}
+\caption{Left, top view of the 48 qubits with three checks
+of each type, at the corners where light and dark strips
+cross. Right, the six checks at the circled qubit, with
+zero-based indices from the implementation. Each $X$ row
+and each $Z$ column contains $q$ in addition to its four
+entries. Each opposing pair shares precisely $q$ and its
+common table entry, so the two signs commute. Both
+single-axis choices at $q$ create three defects from a
+clean state.}
+\label{fig:six}
+\end{figure}
+
+\subsection{Testing a qubit without reading both of its axes}
+
+Use a single encoded qubit entangled with an untouched
+reference. Start with all checks positive and the second
+logical qubit maximally mixed. For each column take an
+$X$ representative on its horizontal edges using the
+transmitted section $b$. For each row take a $Z$
+representative on its horizontal edges using the transmitted
+functional $\ell$. Here for plus the pair is $(11,10)$
+and for minus $(10,11)$, tensored over the retained digits.
+A missing digit has just one value. Transport each word
+through any row splits. The script \texttt{experiments/contacts.py}
+checks commutation with all checks, equivalence of parallel
+copies modulo the corresponding check span, and odd crossing
+of every opposite pair. These binary tests use the actual
+lists, including dependencies.
+
+The identities also hold at every size. Assign the section
+$b$ to the corners along the common line of two adjacent
+columns. The corresponding product of vertex checks cancels
+its vertical restrictions in pairs, leaving the two $X$
+copies. Weight the faces between two successive rows by
+$\ell$. The values of this functional agree on the two
+sides of every permitted edge, leaving the two $Z$ copies.
+These cancellations include an omitted digit, where the
+transmitted factor is the scalar one. At their one crossing
+the two words pair to $\ell(b)=1$. Row splits carry all
+three identities through the same Clifford conjugation.
+
+Let $M_X,M_Z$ be the majority signs within the two
+families, defined by functional calculus on each commuting
+family separately. There are an odd number of signs.
+Each $Z$ representative reverses every $X$ sign, hence
+reverses $M_X$. Since $M_Z$ is also odd, $M_XM_Z=-M_ZM_X$.
+These two Hermitian involutions specify a qubit on the
+entire space. They need never be measured jointly. Within
+a family the relative signs are products of measured
+checks. One can correct the sign of a fixed representative
+from these relative signs and then extract its qubit.
+
+The first readout uses this rule directly. The second
+first cycles through qubits in construction order and
+through $X,Z,Y$ at each one, accepting a move only if
+it strictly reduces the number of violated checks. The
+descent stops after a sweep with no change. It uses only
+the terminal syndrome. Since energy strictly decreases at
+every accepted move, this procedure costs polynomial time.
+Neither readout is the multiscale readout used in the
+asymptotic guarantee. For the earlier distinction between
+bare observables and their syndrome-dependent versions
+in a different memory see \cite{4d}.
+
+In one definite syndrome, a resolved jump in
+\eqref{eq:rates} is either zero or a scalar times the
+specified Pauli. The no-jump evolution is scalar there.
+Consequently a trajectory gives an exact Pauli error on
+the initial code space. The majority signs relative to
+the input determine its decoded Pauli, including any
+descent correction. The four Pauli images of a Bell pair
+are mutually orthogonal. The Bell overlap $F$ is therefore
+the probability of identity. If $p_I,p_X,p_Z,p_Y$ are
+the probabilities, the bit and phase failure rates are
+$p_X+p_Y$ and $p_Z+p_Y$, respectively. This calculation
+uses no access to a bath record at recovery.
+
+\subsection{Finite comparison}
+
+Set $s=\beta\Delta/\log 2$, with common check penalty
+$\Delta$. Try each physical Pauli axis at rate one per
+qubit. Group possible jumps by their integer change $a$
+in violation count, with rates $2^{-s\max(0,a)}$ per
+move. Draw an exponential waiting time at the total
+rate, then choose proportionally among the groups and
+uniformly within the chosen group. This simulates the
+continuous-time process without time discretization.
+The implementation uses pseudorandom numbers and
+floating-point rates. A single zero-energy spin with the
+same three clocks has $F(t)=(1+3e^{-4t})/4$. We test
+all four probabilities with 20,000 such trajectories.
+
+The protocol fixes 512 independent paths per setting,
+observed at $t=0,1/8,1/2,2,8$. Both reads and all five
+times use the same paths within a setting, without feeding
+a readout back into storage. The benchmark is a square
+toric code of side 93 with 17,298 active qubits. Use
+the same pair of vote families, with one slot, and the
+same clocks and descent rule. Independent, uncoupled
+spectators could equalize the total qubit counts without
+changing these tests. The active counts, geometric
+dimension and ease of fabrication differ.
+
+We compare at equal $s$ and at equal maximum incident
+penalty sum $d_{\max}\beta\Delta$. The latter uses $3s/2$
+on the toric code since its degree is four. Both are
+idealized resource conventions. Neither accounts for
+the cost of implementing multiqubit checks or for a
+material-specific bath spectrum.
+
+There is also a rigorous limitation on these tests.
+Appendix~\ref{sec:bends} shows how a bend of two or three
+errors can defeat an individual vote without leaving any
+strictly improving move. This gives an upper bound on the
+lifetime for both simple readouts that vanishes with size.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& &\multicolumn{4}{c}{Identity counts, vote/descent}
+&\multicolumn{2}{c}{Descent at $1/2$}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-8}
+Device & $s$ & $1/8$ & $1/2$ & $2$ & $8$ & Bit & Phase\\
+\midrule
+% BEGIN PATH COUNTS
+Folded & 2 & 411/508 & 137/142 & 126/155 & 127/138 & 252 & 241 \\
+Folded & 3 & 512/512 & 357/402 & 132/130 & 142/121 & 65 & 46 \\
+Folded & 4 & 512/512 & 512/512 & 218/230 & 142/120 & 0 & 0 \\
+\addlinespace[2pt]
+Reversed & 2 & 416/511 & 151/130 & 139/115 & 145/123 & 269 & 239 \\
+Reversed & 3 & 512/512 & 336/431 & 137/128 & 121/130 & 52 & 32 \\
+Reversed & 4 & 512/512 & 512/512 & 237/253 & 114/117 & 0 & 0 \\
+\addlinespace[2pt]
+All plus & 2 & 323/481 & 136/142 & 133/112 & 129/129 & 241 & 244 \\
+All plus & 3 & 512/512 & 286/333 & 126/116 & 137/122 & 1 & 178 \\
+All plus & 4 & 512/512 & 509/511 & 237/251 & 137/129 & 0 & 1 \\
+\addlinespace[2pt]
+Toric & 2 & 434/512 & 144/133 & 115/144 & 120/123 & 246 & 252 \\
+Toric & 3 & 512/512 & 296/386 & 138/117 & 123/137 & 72 & 63 \\
+Toric & 4 & 512/512 & 512/512 & 166/186 & 126/129 & 0 & 0 \\
+Toric & 4.5 & 512/512 & 512/512 & 407/411 & 140/139 & 0 & 0 \\
+Toric & 6 & 512/512 & 512/512 & 512/512 & 399/394 & 0 & 0 \\
+% END PATH COUNTS
+\bottomrule
+\end{tabular}
+\caption{Recovered Bell overlaps are the identity counts
+divided by 512. The two counts at each time are paired on
+the same paths. The last two columns count failures of
+each type, with $Y$ counted in both. All reads score
+512 at time zero. Compare at the same $s$ for equal check
+penalties, or compare grid settings $2,3,4$ to toric
+settings $3,4.5,6$ for equal maximum incident sums.}
+\label{tab:paths}
+\end{table}
+
+For the folded grid at $s=2$, terminal descent returns
+the identity in 508 of 512 paths at $t=1/8$ but in only
+142 at $t=1/2$ (Table~\ref{tab:paths}). The corresponding
+pointwise 95\% Wilson intervals for $F$ are $[0.980,0.997]$
+and $[0.240,0.318]$. The effect of descent need not have
+a fixed sign. In the reversed grid at $s=2,t=1/2$, for
+instance, the direct vote scores 151 and descent 130.
+
+For a conservative simultaneous check, treating independent
+pseudorandom paths as independent samples, Hoeffding's
+inequality and a union bound over $14\cdot5\cdot2$ Bell
+scores give 95\% coverage with half-width
+$\sqrt{\log(5600)/1024}<0.092$ per score. This calculation
+does not assume that two reads on the same trajectory are
+independent. It covers sampling error only.
+
+The choice of energy budget changes the comparison.
+At time 2 and common $s=4$, descent succeeds 230 times
+on the folded grid and 186 times on the toric code.
+At equal maximum incident sum the corresponding toric
+setting is $s=6$, with 512 successes. Even at time 8
+it has 394 successes, against 120 on the folded grid.
+At $s=3$ and time $1/2$, the all-plus control has one
+bit failure but 178 phase failures with descent. A test
+of only the bit could therefore be seriously misleading.
+
+The 7,168 trajectories contain 425,734,599 accepted
+jumps. The archive includes the protocol, the C++ kernel,
+the paired endpoint outcomes and both marginal error
+counts at all settings. Repeating the calculation on
+the same machine reproduced the decisions and event
+totals. These results establish no practical crossover
+and give no estimate of the asymptotic theorem's cooling
+threshold.
+
+\section{Scope}
+
+There are two independent restrictions on the constructions.
+Both placements are nonperiodic. Moreover,
+although the Pauli interactions are few-body, the constant
+number of ancillas and the ranges can be large. The circuit
+used for the equivalence is a mathematical change of
+coordinates and can be used at the endpoints. Operating
+the memory does not require applying that circuit periodically.
+The weak extra terms in the stability statement can increase
+the count of physical couplings. The sharp degree count is
+for the intended checks of the unperturbed CSS device.
+
+The proof neither excludes arbitrary five-contact non-CSS
+devices nor rules out a four-body CSS construction with
+higher degree. The generalized surface-code classification
+of \cite[Section III.2]{wang} assumes two incidences of each
+type. The path argument covers that class without requiring
+such a classification. The thermal upper bound also requires
+a bath floor. If one coupling direction is completely absent,
+an exact symmetry can invalidate the comparison.
+
+\section*{Status}
+This AI-assisted draft is a mathematical construction and
+a comparison theorem. The stated thermal inputs include
+companion manuscripts. Human peer review and an experimental
+test remain outstanding.
+
+\appendix
+
+\section{Stability of the obstruction in a lattice}
+\label{sec:stable}
+
+The bound can be improved in physical geometry. More
+importantly it can survive a weak perturbation on every
+site. The relevant object is a conditional thermal norm
+for a fixed spin configuration. Its ground vector need
+not be a physical ground state.
+
+\begin{theorem}\label{thm:robust}
+Suppose $B=\varnothing$ for the selected axes. Place the
+qubits at bounded density in a periodic box of any fixed
+dimension with bounded interaction range. Fix $\beta$.
+For the unperturbed list, diamond error $\epsilon$ to an
+entanglement-breaking channel is attained by time
+$C n/\epsilon^2$ under \eqref{eq:rates}. For every fixed
+$\eta>0$, at sufficiently small local perturbation strength
+the corresponding time is at most $C_{\eta,\epsilon}n^{1+\eta}$
+for each fixed accuracy, under the resolved or the Gaussian
+noise prescription below. The perturbation may consist of
+arbitrary Hermitian terms of bounded range and incidence.
+Fix these bounds before the strength threshold. The strength
+threshold is independent of $\epsilon$.
+\end{theorem}
+
+Use the \emph{perturbed} Hamiltonian $K=\beta H$ throughout
+the bath. For resolved jumps allow any uniform lower rate
+$g e^{-a|d|}$ at every dimensionless frequency $d$ of
+each chosen axis, $g,a>0$, including zero. Alternatively
+include the continuous Gaussian jumps
+\begin{equation}\label{eq:matched}
+ J_{A,r}=\sum_d e^{-(d-r)^2/2-d/4} A[d],\qquad
+                   d\nu(r)=g e^{-|r|}\,dr
+\end{equation}
+for each chosen axis $A$, where $A[d]$ raises $K$ by $d$.
+Require stationarity of the total generator each instant.
+For both choices all three axes may be used. Resolving
+a noncommuting Hamiltonian exactly may give extended
+jumps. A stationary prescription for \eqref{eq:matched}
+uses the sum $E=\sum_A\int J_{A,r}^\dagger J_{A,r}\,d\nu(r)$
+and the drift correction
+$i\tanh(\ad_K/4)(E)/2$. Indeed
+$J_{A,r}\sqrt\tau=\sqrt\tau J_{A,-r}^\dagger$, and the
+remaining matrix-element identity is given in
+\cite[section on finite frequency resolution]{patterns}.
+For this choice the couplings have spatially decaying
+tails. A Hamiltonian drift may be added.
+
+\begin{proof}
+Work in the product basis diagonalizing the selected axes.
+Every check either is diagonal or flips exactly a fixed
+subset of bits, with phases. Make a vertex for each
+nondiagonal check. Each bit is flipped by at most two
+vertices. We give the details justifying the use of the
+pinning and perturbation arguments of \cite{gauge}, since
+our incidence system can have disconnected components,
+bits with a single endpoint and purely diagonal spectators.
+
+Write $K_0=\beta H_0$ and fix any basis configuration $x$.
+For a subset $F$ let $P_F$ project onto the given values
+of the corresponding bits. Let $d_F(u)$ denote squared
+distance to its range in the metric $W=e^{-K_0}$. We claim
+\[
+                 d_F(u)\le C\sum_{i\in F}d_{\{i\}}(u)
+\]
+uniformly in $F,x$. Drop a scalar from the metric. Each
+nondiagonal factor is now
+$I+\tanh(\beta\Delta_v/2) S_v$ (sign included in $S_v$),
+and all factors commute. They can depend by phases on
+spins outside their flip sets.
+
+Split $F$ into overlapping parts, with overlap $J$.
+On the check vertices draw just the edges of the
+two-endpoint bits in $J$. A bit of $J$ with one endpoint
+pins that vertex against flipping. In the expansion of
+the compressed metric $P_J W P_J$, each edge forces
+the choices of the two incident checks to agree.
+Consequently each connected component of these vertices
+contributes either the identity alone or the identity
+plus the product of all its signed checks times their
+coefficients. Singletons can be included, and checks
+that flip no pinned bit are unrestricted. Bits without
+an endpoint impose no condition. The surviving products
+preserve the pin space and commute there. In particular
+the formula still holds if a product of checks is scalar.
+
+Call a component crossing if it touches the exclusive
+parts of both children by flips. For a component of
+size $s$ the extra summand has norm at most $q^s$
+for a fixed $q<1$. Replacing crossing factors by identities
+therefore costs at most $\exp(2\sum q^s)$ in each
+metric direction once $\sum q^s\le1/2$. Other factors
+commute with at least one of the two exclusive pins.
+The weighted normal equations for the two projections
+then involve commuting algebras, since a factor commuting
+with a pin cancels from its equation. Hence the squared
+distance to the intersection is bounded by the sum of
+the two squared distances in that modified metric. First
+remove the orthogonal complement of the overlap pin,
+whose squared cost occurs once on the left and twice
+on the right. This gives the split estimate for $d_F$
+at cost $\exp(4\sum q^s)$.
+
+Now use the overlapping boxes of \cite[section on a bound
+proportional to the number of edges]{gauge}. At longest
+side $l$ split with overlap $\lceil\sqrt l\rceil$, using
+two overlap strips in a full periodic direction. Every
+crossing component needs $\Omega(\sqrt l)$ vertices,
+because adjacent check centers have bounded separation.
+At most $O(l^D)$ can cross in dimension $D$. Averaging
+the cut costs also $1+O(l^{-1/2})$ from the duplicated
+coverage. The product over geometrically decreasing scales
+is bounded. The last bounded boxes require only deletion
+of a bounded number of check factors flipping their bits.
+This proves the claim for every subset.
+
+Set $T=e^{-K/2}$ and $M_i=T(I-P_{\{i\}})T^{-1}$. The
+claim implies a uniform positive gap at $K_0$ above the
+kernel of $\sum_{i\in F} M_i^\dagger M_i$ for every
+nonempty $F$. Namely set the vector to $Tu$ and bound
+each orthogonal distance by the corresponding oblique
+correction $(I-P_{\{i\}})u$. The kernel is exactly
+$T\operatorname{ran}P_F$, so its dimension is constant
+also under perturbation. By the finite-size gap estimate
+of \cite[section on a finite-size test]{gauge}, the full
+gap stays positive for sufficiently small perturbations.
+That estimate uses only commutation of the $M_i$ by
+similarity, a uniform unperturbed box gap, bounded geometry
+and the expansion about commuting bounded-range terms.
+All these hypotheses have just been checked. In particular
+no connectedness property of the flip graph enters this
+step.
+
+The row comparison and entropy argument in \cite{gauge}
+now applies in the physical product basis. It compares
+the channel to a measurement followed by preparation
+using the true Gibbs square root, so it requires no
+commutation of $K$ with the chosen basis measurement.
+For one binary axis the sum of the squared commutators
+with its two pins is half the squared commutator with
+the axis. The same conversion holds after frequency
+resolution and filtering, since the identity term
+commutes with every matrix. At $K_0$ each pin has a
+uniformly bounded number of frequencies, giving the
+first bound by the finite-frequency estimate. At $K$
+the imaginary-time and entropy estimates for the
+resolved and continuous filters give the second bound.
+This proves Theorem~\ref{thm:robust}.
+\end{proof}
+
+\section{Keeping locality when reducing the checks}
+\label{sec:compiler}
+
+The converse needs more than an abstract code with the right
+degree. We need to describe every thermal syndrome, also at
+positive density of violations. The following form of weight
+reduction is convenient. We use the elementary geometry of
+\cite{hastings,hll} and include a construction and degree
+count for the particular local maps needed here.
+
+\begin{lemma}\label{lem:reduce}
+Consider an unsigned commuting binary CSS list of bounded
+weight, degree, density and range. There is another such list
+of weight at most five, with at most three $X$ and three $Z$
+checks per qubit. It uses $O(n)$ qubits, with a constant
+depending on the original bounds. After adding single-qubit
+$X$ or $Z$ pins to the original system there is a Clifford
+circuit $V$ of bounded depth and range taking the old stabilizer
+group to the new one. Each conjugated old check and pin is a
+product of a bounded number of nearby new checks, and conversely.
+These expressions have bounded incidence and are computable
+locally given the design choices.
+\end{lemma}
+
+\begin{proof}
+We use the word vertex for an $X$ check and the word
+column for a qubit. A column may meet more than two vertices.
+For a binary set of columns its boundary at a vertex is
+the parity of the incident selected columns. A $Z$ check is
+a set of columns with zero boundary. First omit identity
+rows, recording their signs as fixed. Either list can be
+empty. All dependencies among nonempty rows are retained.
+
+\paragraph{Preparing the incidence graph.}
+Replace a column of $X$ degree $q>1$ by a chain of $q$
+copies, assigning one old $X$ occurrence to each. Join
+neighbors by two-qubit $X$ checks and use all copies in
+each former $Z$ occurrence. This is obtained by preparing
+the new copies with $X$ pins and applying controlled NOT
+from each new copy to the old one. The conjugated pins
+compare all copies to the first. Products along the chain
+replace these comparisons by adjacent ones, and move the
+old $X$ occurrences as required. Columns of $X$ degree
+zero or one can be retained. All $X$ column degrees are
+now at most three.
+
+Split any large $X$ row on a disjoint union $A\cup B$ by
+adding a qubit $u$ pinned in $X$ and applying controlled
+NOT from $u$ to each member of $B$. Use the two rows
+$A\cup\{u\}$ and $B\cup\{u\}$, whose product recovers
+the original row. Extend each $Z$ row to $u$ precisely when
+its intersection with $B$ has odd size. Take $|A|=2$ and
+iterate until every $X$ row has weight at most three.
+Every introduced column meets two $X$ rows.
+
+Finally subdivide every incidence of a vertex $v$ and a
+column $i$ by creating a separate copy $i_v$ for that
+occurrence, replacing $i$ in $v$ by $i_v$, adding the
+$X$ row $\{i,i_v\}$, and extending all $Z$ occurrences of
+$i$ to $i_v$. This is the copying operation again, with
+star comparisons. Now each column meets at most three
+vertices and at most one vertex of weight three. If it
+meets three vertices, all three have weight two. A column
+meeting a weight-three vertex has degree two. The $Z$
+list still has bounded weight and incidence.
+
+\paragraph{Separating the large checks.}
+Color the $Z$ rows so that two assigned the same color
+have disjoint columns and disjoint incident vertices.
+Only a bounded number of colors is needed by the degree
+bounds. Make one horizontal copy of the vertex--column
+system per layer of a finite interval. Assign each color
+a distinct interior layer, with at least one unused layer
+between assigned layers. Add a vertical qubit between
+each corresponding pair of vertices in consecutive layers.
+The $X$ row at a vertex consists of its horizontal columns
+and incident verticals. Between each pair of copies
+of a column add a $Z$ row on those two copies and the
+verticals of all its incident vertices. Call this a square,
+although its weight can be as high as five. Each old $Z$
+row now occurs on just its assigned layer.
+
+To check the operation, extend by one layer at a time.
+Pin each new vertical in $X$, each new horizontal in $Z$.
+Into each new horizontal apply controlled NOT from the old
+horizontal and from each corresponding vertical. The new
+$Z$ pins become squares. The vertical pins become the
+new vertex rows. Multiplying the conjugated old vertex
+rows by the latter gives the required old-layer rows.
+An original $Z$ row can move one layer by multiplying the
+squares on its columns, since the verticals cancel by
+zero boundary. This verifies the local presentations in
+both directions before splitting the large $Z$ rows.
+
+\paragraph{Filling one assigned row.}
+Let $W$ be the horizontal column set of such a row.
+Every vertex meeting it meets exactly two members, since
+it met at most three horizontal columns. Form a multigraph
+$G$ on $W$ with one edge for each such pair, retaining the
+vertex label on this edge. It has degree at most three.
+A component with an edge contains at least two separate
+copies $i_v$, of degree two. Indeed each included occurrence
+of an original column also includes all of its copies, and
+a row on those separate copies entering $W$ is met in pairs.
+A nontrivial component containing only the star-comparison
+edges would have to contain some $i_v$ whose other vertex
+is met exactly twice as well. Thus the required two copies
+exist. Connect the components into a chain by unlabelled
+edges, using spare degree at these copies or at isolated
+vertices. The resulting connected graph has maximum
+degree three. A single isolated vertex needs no new edge.
+
+We use a connected graph $G^+$ containing this bottom copy
+of $G$, with maximum degree five. It will have a list of
+cycles spanning its cycle space, each of length at most five.
+Place an ancillary qubit on every edge of $G^+$. Replace
+the large row by one $Z$ row per graph vertex. It consists
+of the incident graph edges and, only at a bottom vertex
+$i\in W$, the physical column $i$. Use $X$ rows on the
+listed cycles. For each vertex of the old layered system
+meeting $W$, add its single labelled graph edge to its $X$
+row. Each endpoint gains one new intersection with that row,
+restoring commutation. The product of all the vertex $Z$
+rows is the old $W$ check.
+
+Here is an explicit Clifford verification. Choose a spanning
+tree of $G^+$ and a root. Start tree edges pinned in $Z$,
+chords in $X$. Preserve the physical bits and the bits on
+chords. Set the edge configuration by requiring its
+boundary at each nonroot vertex to equal a separate input
+tree bit plus the corresponding physical bit (zero off
+the bottom). This is an invertible binary linear map,
+realizable by controlled NOTs and swaps. The tree pins
+give the nonroot $Z$ rows just described. The old check
+gives the remaining one by taking a product. The chord
+pins give the fundamental cycles. A transformed old $X$
+row picks up an edge vector with the correct endpoint
+boundary, differing from its indicated single edge by a
+cycle. Thus any spanning list of cycles suffices. All
+such replacements involve boundedly many local terms.
+They remain valid when a check was already a product
+of other checks.
+
+\paragraph{Short cycles without a high-degree center.}
+Take the Cartesian product of $G$ with a path, retaining
+$G$ as its initial layer. Assign each cycle of a fundamental
+cycle basis of $G$ a distinct interior layer, separated
+by at least one unused layer. Include the squares of this
+product. On the assigned layer fill the assigned simple
+cycle by the following procedure. Cycles of length at most
+five, including bigons, can go directly on the list.
+For a longer cycle subdivide each of its edges once and
+extend the adjacent squares accordingly. They now have
+length at most five by the separation of layers. Add
+an inner ring with one vertex per midpoint and a spoke
+joining each to its midpoint. Between successive spokes
+use a pentagon, following two edges of the subdivided
+outer ring and one edge of the inner ring. Triangulate
+the inner ring by alternately cutting off the first and
+last remaining vertex in its cyclic interval. This uses
+at most two new diagonals at any vertex. Indeed after a
+vertex becomes an endpoint of the shortened interval,
+it survives at most one cut of the opposite end before
+being removed. Use the triangles as cycles too.
+
+This is the graph $G^+$. Its original internal vertices
+have degree at most $3+2=5$, its bottom at most four,
+its subdivision vertices three, and its inner vertices
+at most five. Each edge belongs to at most three listed
+cycles. Product verticals meet at most three squares.
+A horizontal segment meets at most two squares and
+one filling face, while spokes and other new edges meet
+at most two filling faces. A bottom edge meets at most
+one square in addition to the possible old $X$ row.
+The listed cycles generate. In a filling disk an even
+edge set relative to the rim can be moved to the rim
+by adding faces, for example by closing it on the rim
+and using the bounded-face basis of the planar disk.
+Suppress the resulting subdivisions. Squares then move
+any cycle to the bottom. Every chosen basis cycle on
+the bottom is equivalent by squares to its filled copy.
+These operations also cover the case of a tree, where
+$G^+=G$ can be used without any extra layer.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.85,font=\small]
+\foreach \i in {0,...,7}{
+ \coordinate (a\i) at ({45*\i}:2.3);
+ \coordinate (b\i) at ({45*\i+22.5}:2.125);
+ \coordinate (c\i) at ({45*\i+22.5}:1.22);
+}
+\foreach \i in {0,...,7}{
+ \pgfmathtruncatemacro{\j}{mod(\i+1,8)}
+ \draw[thick] (a\i)--(b\i)--(a\j);
+ \draw (b\i)--(c\i)--(c\j);
+ \fill (a\i) circle (2.4pt);
+ \draw[fill=white] (b\i) circle (2.2pt);
+ \fill (c\i) circle (1.65pt);
+}
+\draw (c1)--(c7)--(c2)--(c6)--(c3)--(c5);
+\node at (0,-2.9) {A bounded-degree filling};
+\begin{scope}[shift={(7.7,0)}]
+\draw[thick] (-1.9,1.6)--(0,1.6)--(1.9,1.6);
+\draw[thick] (0,1.6)--(0,2.42);
+\draw (0,1.6)--(1,.7);
+\draw[double] (0,1.6)--(0,-1.15);
+\draw[thick] (0,-1.15)--(1.9,-1.15) (0,-1.15)--(0,-2.15);
+\fill (0,1.6) circle (3pt) (0,-1.15) circle (3pt);
+\node[above] at (-1.3,1.6) {$i$};
+\node[above] at (1.3,1.6) {$j$};
+\node[right] at (.93,.69) {new edge};
+\node[left] at (0,0) {split qubit};
+\node[above] at (1.25,-1.15) {spectator};
+\node at (0,-2.9) {Splitting a six-body row};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, the open dots on a subdivided cycle provide
+new contacts without raising the degree of its original
+vertices. Right, the two assigned columns $i,j$ stay
+together with their graph edge. A square crosses the split
+exactly when it uses one of these columns and the lower
+vertical, or the spectator and the upper vertical.}
+\label{fig:cap}
+\end{figure}
+
+\paragraph{The remaining six-body rows.}
+Only an old vertex with three horizontal columns, two
+verticals and a new labelled edge now exceeds weight five.
+Two horizontals $i,j$ belong to $W$, and the third is a
+spectator. Use the earlier $X$ splitting operation. Put
+$i,j$, the labelled edge and the upper vertical in one part,
+the spectator and lower vertical in the other, and use a
+new common qubit. This gives weights five and three.
+The newly installed vertex $Z$ checks see either an even
+pair in the first part or neither. The only $Z$ rows gaining
+the common qubit are three squares, as shown in
+Figure~\ref{fig:cap}. Each square gains at most one qubit.
+Indeed its adjacent layers cannot both be assigned, and a
+column meeting a trivalent horizontal vertex has degree two
+and meets at most one such vertex by subdivision. Those
+squares formerly had weight four.
+
+All weights are now at most five. For clarity, a horizontal
+column occurs in at most three $X$ rows, at most two squares
+and at most one new vertex $Z$ row. A vertical occurs in
+two $X$ rows and at most three squares. A graph edge occurs
+in two $Z$ rows and at most three $X$ rows by the cycle
+count including old attachments. A splitting qubit added
+in the last step occurs in two $X$ and three $Z$ rows.
+This proves the two separate degree bounds.
+
+Every graph used to replace a single check has bounded
+size for fixed input bounds. Put new registers within the
+associated neighborhoods. All overlapping operations admit
+a bounded coloring, and all depths including the number of
+layers are bounded in terms of the original constants.
+The constructions are invertible changes on qubits with
+pins followed by changes of generating lists in bounded
+regions. Their product identities in both directions give
+the stated local presentations.
+\end{proof}
+
+\section{Why thermal protection survives the reduction}
+\label{sec:positive}
+
+Use the engineered family of \cite{rect}, with fixed target
+exponent $0<\alpha<1$. The features of that proof used here
+are as follows.
+\begin{enumerate}
+\item A local commuting Pauli in a ball of radius $s\le cL$
+is a product of checks within radius $C(1+s)$, up to phase.
+\item A complete syndrome has a unique accepted history
+on a bounded-degree constraint graph with zero-preserving
+local rules and bounded total size per physical violation,
+counting the nonzero history entries. Disjoint nonadjacent
+components of an accepted history can be removed or joined.
+Each accepted component reaching a designated high level
+costs at least $w=\Omega(L^\alpha)$ physical violations.
+\item There is a syndrome-dependent ideal readout. A
+bounded local Pauli cannot change the decoded axes when
+both syndrome histories omit that high level. These
+properties follow from the rectangle and reduction
+arguments in \cite{rect}. Independent pins with their
+own physical syndrome bits can be included freely.
+\end{enumerate}
+
+After Lemma~\ref{lem:reduce} define the new Hamiltonian
+directly as a positive bounded penalty for each of the
+new checks. If the old extended syndrome is $s$ and the
+new one is $z$, there are binary local matrices $A,B$
+of bounded row and column weights such that
+$z=As$ and $s=Bz$ on admissible blocks. Add the two
+equalities to the history constraints and keep $z$ as the
+physical layer. The extended history is accepted exactly
+for the new admissible syndromes. Indeed an old admissible
+block is carried to the corresponding new block by $V$,
+and agreement with all its new labels suffices. Each
+$z$ has only one history. Its nonzero size is at most
+$C'|z|$. Any component reaching the high level still
+costs at least $w/C'$ actual violations. The constraint
+graph has bounded degree, so the number of possible
+connected components of weight $p$ through a specified
+bit is at most $C_0^p$ by tree walks.
+
+Conjugating a local centralizer by $V^\dagger$ gives one
+on a ball enlarged by a constant. Apply the original local
+generation result, then the other direction of the local
+presentation. This proves the first feature with adjusted
+constants. Compose the readout with $V^\dagger$. Every
+single-site Pauli pulls back to one supported in a bounded
+ball. The propagation step of \cite{rect} works with this
+radius by moving the designated high level down a fixed
+number of levels. The resulting $w$ retains its order
+as a function of $L$. These observations establish the
+third feature too.
+
+For precision, the transfer now uses the proof for the
+\emph{new} energy function in \cite{hier,rect}. Expand
+the true Gibbs operator for
+$H=H_0+\sum_i V_i$ about the new commuting Hamiltonian,
+with $V_i$ arbitrary Hermitian perturbations of bounded
+range and incidence and norm at most a sufficiently small
+constant at fixed $\beta$. The positive subset expansion
+and local log weights in those papers use only local
+generation, bounded incidence, and bounded density on
+the physical lattice. Away from an event of probability
+$e^{-\Omega(L)}$, erasing a fixed collection of disjoint
+complete history components with $p$ physical violations
+therefore costs at most $e^{-(\beta\Delta_- -1)p}$ in
+probability. The criterion uses the counted bits of $z$,
+even when an old generator has been split into many terms.
+The rooted count above gives exponentially small probability
+in $w$ of a component of weight at least $w/C'$ having
+half its physical bits present, at sufficiently large
+$\beta\Delta_-$. To see this, first bound the probability
+of containing any specified $u$ violations by summing over
+the components covering them, always taking the first
+uncovered bit as the next root. At total weight $p\ge u$
+this costs at most $(2C_0)^p$ choices including compositions.
+Then union over roots, possible large components and their
+subsets, charging the exceptional perturbation event only
+once. Outside this bad set, all words of length at most
+$c_1w$ preserve the decoded axes, by telescoping through
+histories that cannot reach the high level.
+
+This is precisely the input to the thermal commutator,
+twirling and channel estimates in \cite{rect}. It gives
+the second part of Theorem~\ref{thm:six}, for any stationary
+Lindblad evolution of the true Gibbs state with bounded
+support radii and polynomial summed drift norms and squared
+jump norms. For the noncommuting perturbations it also gives
+the same result for the explicit one-site Gaussian filters
+with their coherent corrections in \cite{hier,rect}, whose
+spatial tails are controlled there. No assertion of exact
+locality of the fully resolved jumps for a perturbed
+Hamiltonian is required. At zero perturbation the local
+bath \eqref{eq:rates} suffices, with the same per-axis
+clock as on the low-degree side.
+
+One can also match \eqref{eq:matched} at every site on
+both sides of the threshold, with all three axes, under
+the stated smallness conditions. To check the storage
+side, a shift by $r$ in the Gaussian gives a Fourier
+kernel with modulus $e^{-r/4}$ times that of the centered
+filter. The estimates of \cite[section on finite frequency
+resolution]{hier} thus bound the operator norm, half-tilted
+norm and commutator cost of $J_{A,r}$ and its adjoint
+by their respective estimates there times $C e^{-r/4}$.
+Indeed, for Hermitian $A$, if
+$J=\int h(t)e^{itK}Ae^{-itK}\,dt$, then
+$J^\dagger=\int\overline{h(t)}e^{itK}Ae^{-itK}\,dt$,
+with the same kernel modulus. All products in the gain,
+loss and drift estimates cost at most $C e^{-r/2}$ in
+addition to the centered bounds. This is integrable
+against $d\nu$. The rotation estimate for the hyperbolic
+tangent is linear in the summed effect. This gives the
+same exponential channel guarantee for the continuously
+filtered bath with the stated coherent correction.
+
+The initialization uses the actual Gibbs marginal in
+decoded coordinates. The preparation argument of
+\cite{hier,rect} enumerates components of size
+$O(\log(n/\epsilon))$ with their local constraints, samples
+a classical distribution of complete components and
+perturbation locations, and coherently restores the
+off-diagonal matrix elements. Its bounds use exactly the
+local centralizer expressions, rooted counts and local
+history tests just verified. The ideal Clifford and
+classical computations add only polynomial cost. This
+gives the stated efficient preparation at inverse-polynomial
+accuracy with the actual terms provided. The ideal readout
+is independent of their values. The constants in these
+algorithms depend on the fixed design.
+
+\section{Finite checks and the price of a general reduction}
+
+The reference implementation in \texttt{experiments/incidence.py}
+uses binary sets for the checks. It propagates the input generators
+and all pins separately through the recorded controlled NOTs,
+then verifies equality of the two generated spaces by elimination.
+It tests commutation, weights and participation counts directly.
+For a test of the converse geometry it uses the actual four-entry
+contact of \cite{rect} on an algebraic side-two example.
+This toy has one marked line per axis and two encoded qubits.
+Its size is unsuitable for a lifetime test.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Test & Before & After & Encoded & Degree after\\
+\midrule
+Repeated rows & 3 & 1197 & 1 & 6\\
+Seven-qubit CSS code & 7 & 1114 & 1 & 6\\
+A polygon and a disconnected row & 10 & 1305 & 1 & 5\\
+Four-entry contact & 28 & 37206 & 2 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Before and after count physical qubits. The first two
+tests already meet the target bounds before compilation.
+We intentionally apply every step even to those inputs.
+In the last row the construction uses 25 layers, 21,496
+graph-edge qubits and 244 final splits. Thus a constant
+overhead in a theorem can be unacceptable in practice.
+The direct construction in Section~\ref{sec:thin} uses
+a different input family.
+
+For the upper bound, the script exhausts all 6,496 pairs
+of ordered binary two-row matrices on four qubits with
+orthogonal row spaces. For three choices of local axes per
+pair it builds the complete family and orders its flips.
+All 50,805 kernel generators tested preserved the two-end
+bound, including 9,909 using more than one site. These
+finite calculations check the operations used in the proof.
+They do not themselves bound the asymptotic thermal time.
+
+
+\section{Thermal protection for the direct design}
+\label{sec:contact-thermal}
+
+We verify the three inputs to the hierarchy construction
+in \cite{rect,hier}. The input concerning possible errors
+is especially important. Merely preserving the dimension
+of the ground space would not suffice.
+
+\paragraph{Face lists.}
+Write $D$ for the map from edge values to face violations.
+For the second sector use the annihilator of each edge
+space, exchanging plus and minus. From the physical vertex
+violations choose local linear lifts to corner values and
+add the four at each face. This second list is used in
+the computation only. It is not a set of additional
+Hamiltonian terms. The dual face lemma in \cite{rect}
+continues to hold because it uses only the annihilator
+of an intersection, sums at the two ends of each edge
+and a parity equation around each face. No step identifies
+the vector spaces on two different faces. In particular
+a vertex list is realizable exactly when its converted
+face list is realizable, with a local linear conversion
+back from a representative and the vertex list.
+
+\paragraph{Removing an inserted strip.}
+First remove all vertical strips, then all horizontal
+ones. Work in either sector. The full-to-single rule
+on an inserted strip has maps $b,\ell$ for its digit.
+For plus these are $b=(1,1)$ and $\ell$ evaluation at
+the first entry, for minus they are $b=(1,0)$ and
+$\ell$ the sum. Within the strip move every syndrome
+contribution to its first column by transparent edges.
+Move their sum into the neighboring original column on
+the left by the vector $b$, which realizes the required
+single value. If that digit is already absent because
+of a crossing of the same level, take the identity.
+Delete the strip columns. This defines a local linear
+syndrome map, with bounded weight amplification.
+
+Here is an image check on individual edge contributions.
+For the edges crossing the strip boundaries, the two
+original full sides must agree in transmitted value,
+with independent absorbed components. A contribution
+on the left interface with pair $(a,u)$ becomes $(a+bu,0)$
+and one on the right with pair $(u,a')$ becomes
+$(bu,a')$. Both are allowed by the original rule.
+Internal steps across the strip cancel. For an edge
+running along the inserted strip the push into the left
+column preserves the rule. At a transition in another
+digit the maps are on different tensor factors. At a
+transition of the same digit the strip values agree,
+and after pushing, the pair is precisely $(bu,u)$ in
+the appropriate order. Outside the strips nothing
+changes. Conversely any original edge across a removed
+strip lifts by carrying its common transmitted value
+through the entire strip, with no internal violations.
+The single-slot case just propagates its unique value.
+Consequently an expanded syndrome is realizable if and
+only if its image is. The transport recorded above gives
+a local correction to the image, and the lift is local.
+
+This yields the original four-entry relation (Figure~\ref{fig:contact}).
+One line in each direction per coarse tile cuts it into
+four corner rectangles. Group them at the old vertices.
+The alternating reduction of \cite{rect} applies. To
+recall it, sum violations inside each rectangle keeping
+both values of the new digit. At a plus step the two
+rows agree modulo the contribution space of the internal
+old edges. Take the same minimum-weight representative
+of this coset for both. Realize the changes by one
+segment of each used old edge. The transmitted weight
+is at most half the total. At a minus step take the
+parity between the two digits, which does not increase
+weight. Within a tile transparent paths and the marked
+edges move the remaining transmitted values to one face.
+This proves the local equivalence of membership, with a
+lift in the reverse direction. The other sector is the
+same with the steps interchanged. The bottom conversion,
+strip operations and row splits have bounded incidence
+and fixed cost. They preserve the unique history test
+using the original physical syndrome as the first layer.
+A nonzero list after $h$ ordinary levels requires
+$\Omega(2^{\lfloor h/2\rfloor})$ initial violations, and
+the sum of nonzero history sizes is bounded by a constant
+times their physical count.
+
+\paragraph{Local generation.}
+On the full side of a plus contact change basis to the
+transmitted vector and a complementary coordinate. On
+the full side of a minus contact take the transmitted
+vector and a basis of the absorbed line. In either
+case the transmitted vector continues as the single
+coordinate in the strip. This splits the complex into
+one ordinary torus and components carrying at least one
+contrast coordinate. The latter are absent inside
+every strip of an active contrast digit. Just outside
+such a strip the scalar edge either vanishes (plus)
+or is free (minus). At the corners the vertex space
+obeys the same zero-potential or free rule. The same
+description holds for the dual complex with signs
+exchanged.
+
+For the earliest active contrast level, the remaining
+intervals between successive strips have length
+$6^{j+1}$ in original coordinates. They have at most
+one older strip internally because the two endpoints
+have the same nonzero residue modulo $6^{j+1}$.
+Each remaining rectangle therefore has a side of the
+earliest type in each direction. Its boundary on which
+the potential must vanish is empty or connected.
+Integrating any closed edge field gives a potential,
+adjustable by one constant, and no extra encoded
+qubit appears. The torus component encodes two.
+
+For a field in a physical ball of radius $s\le c_*P$,
+use an initial horizontal box with empty margin and
+choose $6^h$ just larger than twice its original-coordinate
+side. Change basis only for the digits of strips in the
+box enlarged by $2\cdot 6^h$ in original coordinates.
+Expansion by inserted rows has bounded distortion, since
+each original step gains at most three cells. Components
+cut at a level below $h$ fit in that larger box. For the
+other components at most one higher strip per direction
+can meet the initial box. Close the artificial boundary
+with zero potential. In each piece its sides are connected
+and meet every further prescribed side. This also covers
+a box ending partway through a strip. As in \cite{rect},
+one horizontal and one vertical traversal visit all the
+changed digits at cost $O(1+s)$. When following slots
+through a removed interval one forgets the omitted bit
+and can choose its desired value on reentry. A digit
+omitted on the entire traversal needs no variation.
+Thus undoing the basis change uses only slots in a physical
+ball of radius $C(1+s)$. This establishes local generation
+of the centralizer by nearby checks. The dual conversion
+to physical face checks is local. Conjugating by the
+bounded-depth row splits and their inverse preserves
+this assertion with adjusted constants.
+
+\paragraph{Storage and initialization.}
+The correction history propagates a local change by at
+most $O(6^h)$ through $h$ levels, including its lifted
+corrections. Older digits used at each step are at
+nearby old seams, exactly as in the propagation estimate
+of \cite{rect}. The strip maps at the bottom have only
+bounded displacement. Taking $h=m-O(1)$ large but with
+this radius inside the preceding ball gives immunity of
+the decoded axes to each local Pauli if both histories
+have empty lists there. This proves the last required
+input of \cite{rect} and Appendix~\ref{sec:positive}. The exponent is unchanged
+because $2^{m/2}=(L/n_0)^{\log 2/(2\log 6)}$.
+
+To specify the implication, put a penalty
+$\Delta_i(I-S_i)/2$ on every displayed check with
+$0<\Delta_-\le\Delta_i\le\Delta_+$. Add arbitrary
+sufficiently small local Hermitian terms as in
+Theorem~\ref{thm:thin}. Complete connected histories can
+be deleted as in \cite{hier}, and the local centralizer
+expressions control the change of the log weights
+under the perturbation. The thermal estimate of
+\cite[Section on thermal histories and recovery]{rect}
+therefore suppresses the bad syndrome probability by
+$\exp(-\Omega(2^{m/2}))$ and gives the stated channel
+bound, including the phase, for the actual Gibbs marginal
+on all unused logical and syndrome registers. Use local
+Lindblad generators with this common stationary state,
+bounded jump and drift support radii and polynomial sums
+of squared jump norms and drift term norms. For a
+noncommuting Hamiltonian one can also use the finite
+frequency filters with coherent correction specified
+in \cite{rect}. The preparation uses the same connected
+history sampler, local perturbation factors and polar
+correction. All their inputs have been preserved.
+This proves Theorem~\ref{thm:thin}.
+
+\section{Why both simple readouts lose the qubit}\label{sec:bends}
+
+The short-time success of a vote can be misleading. In
+the two experiments above the number of copies in the
+vote grows together with the number of places where each
+copy can be flipped. The following gives a quantitative
+limit on this particular recovery procedure.
+
+\begin{proposition}[Failure of simple voting]\label{prop:vote}
+Use the direct grids of Section~\ref{sec:thin}, including
+either order of the two signs and the uniform controls,
+or an ordinary square toric code. Take odd horizontal
+side $P$, the ground-space initialization of
+Section~\ref{sec:lab}, equal penalties and the bath
+\eqref{eq:rates} at fixed $0<s<\infty$. Let $\Lambda_t$ be
+the resulting decoded channel on one qubit and let
+$\mathcal R_0$ discard its input and return $I/2$. Then
+\[
+       \|\Lambda_t-\mathcal R_0\|_\diamond
+          \le C P\exp\{-cP\min(t,1)^a\}.
+\]
+One can take $a=1$ for voting directly and $a=3$ for
+voting after the fixed sequence of strict descent sweeps.
+For the latter on the ordinary torus $a=2$ suffices.
+The constants need not be useful at laboratory sizes.
+\end{proposition}
+
+In particular both overlaps tend to $1/4$ at any fixed
+positive time. Even times of order $(\log P/P)^{1/a}$
+with a sufficiently large constant suffice. This is a
+decoder limitation. The result says nothing against the
+different thermal initialization and multiscale recovery
+in Theorem~\ref{thm:thin}.
+
+\begin{proof}
+We use three facts. A short error can reverse just one
+vote. Its defects can be made immobile under strict
+descent. A fixed clean buffer then protects this local
+minimum through arbitrarily many sweeps, whatever happens
+in the rest of the sample.
+
+\paragraph{Making one trapped error.}
+Here a vote means one of the $P$ representative signs
+within either family, before taking its majority. For
+each vote we construct at least $c_0P$ bounded patches.
+In each patch a Pauli word of length at most three
+reverses just that vote. On clean input its violated
+checks have pairwise disjoint qubit supports. As every
+qubit is in at least two checks of each type, no single
+move can lower this energy.
+
+Indeed there are linearly many runs of six consecutive
+ordinary rows and likewise of columns. The $L/6$ intervals
+between consecutive finest strips contain six original
+coordinates each, and fewer than $L/30$ of them can
+contain a higher strip. For the ordinary toric code use
+any six consecutive coordinates. In such a band the
+middle lines have no transition transverse to the band.
+Only the other coordinate can specify a strip there. Use
+the fourth of the six coordinates as the middle one.
+
+For a column $X$ vote, choose a horizontal edge in
+the column on the middle line of an ordinary row band,
+and a qubit there in the vote. The zero slot gives such a
+qubit. A $Z$ on it reverses that vote alone. Its syndrome
+consists of one vertex check at each end, with a possible
+second check at one end on the single side of a minus
+contact. Extend one end by a vertical edge. At a doubled
+end extend its two checks separately, one up and one down,
+leaving the other end fixed (Figure~\ref{fig:bend}).
+Each such step is available. The two consecutive vertex
+bases along the band have identical restrictions on
+the vertical edge, with one edge basis qubit per
+transmitted vertex basis choice. For a minus transition
+these are the two choices of the retained bit, and for
+plus the one repeated vector.
+
+For a row $Z$ vote, work in the middle column of an
+ordinary column band. Choose the horizontal edge qubit
+with the zero pivot, acting by $X$. It belongs to this
+vote since the transmitted functional evaluates to one
+there. The defects are now on the two adjacent faces,
+possibly doubled on the full side of a plus contact.
+Transport one defect, or the two on the doubled side,
+horizontally on the dual lattice by the corresponding
+vertical physical edges. These edges are transparent
+between equal slots.
+
+In both constructions the extensions affect no horizontal
+vote. All endpoints remain in the interior of the band.
+Two surviving defects are either separated by a diagonal
+or two steps apart. Number the ordinary coordinates
+$0,\ldots,5$. The survivors have transverse coordinates
+in $\{2,3,4\}$, with possible boundary transitions at
+$0$ and $6$. Original qubits touch vertices at the
+ends of one edge, or faces on its two sides. A split
+qubit touching several opposite checks can occur only
+at a double transition, reaching at most the flanking
+cells or vertices one step from those boundaries.
+Thus no qubit is in two surviving defects. For direct
+voting omit the extensions, using just one flip. In that
+case there is no need for the disjoint-support condition
+or the buffer argument below.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.06cm,y=.86cm,font=\small]
+\foreach \a in {0,5.7}{
+ \begin{scope}[shift={(\a,0)}]
+  \draw[black!28] (-1,-1) grid[step=1] (2,1);
+  \draw[very thick] (0,0)--(1,0)--(1,1);
+  \fill (0,0) circle[radius=2.7pt];
+  \fill (1,1) circle[radius=2.7pt];
+  \draw[dashed] (.5,-1.25)--(.5,1.25);
+ \end{scope}
+}
+\draw[very thick] (6.7,0)--(6.7,-1);
+\fill (6.7,-1) circle[radius=2.7pt];
+\node at (.5,1.62) {One end turns};
+\node at (6.2,1.62) {Two ends separate};
+\node at (.5,-1.66) {Two defects};
+\node at (6.2,-1.66) {Three defects};
+\end{tikzpicture}
+\caption{One horizontal edge crosses the chosen vote
+(dashed). The other edges turn away from that crossing.
+At a double endpoint the two vertical edges use different
+slots. Black points denote violated checks. No elementary
+move can remove two of them. For the other axis use
+the same picture on the dual lattice, rotated by a
+quarter turn.}
+\label{fig:bend}
+\end{figure}
+
+\paragraph{Protecting the trap during descent.}
+Fix a center $o$ for the word. Let $D$ be the set of
+defects of the word, whether or not we insert it.
+Assign each check a location in its support, at distance
+$d_j$ from $o$. Write $\sigma_j\in\{0,1\}$ for its
+violation bit. For a sufficiently small constant
+$\lambda>0$ use
+\[
+             W=\sum_{j\notin D} e^{-\lambda d_j}\sigma_j .
+\]
+Every strictly improving move avoiding $D$ reduces $W$.
+In fact it removes more violations than it creates,
+toggles at most six checks, and the ratio of the largest
+to smallest weights it touches can be made less than $6/5$
+by the range bound. This is where strict descent with equal
+penalties enters.
+
+Choose $r_0$ fixed so every move touching $D$ toggles
+only checks within $r_0$. If all checks within a larger
+fixed radius $R$ start clean except possibly $D$, then
+$W<e^{-\lambda r_0}$ initially. Such $R$ exists uniformly
+by bounded density and the summable exponential tail.
+Until the first accepted move touching $D$, the same
+inequality persists. That move could see at most one
+violation, all nearby checks outside $D$ being clean.
+It would toggle at least two checks and hence could
+not improve. This proves the assertion for any number
+of sweeps. In particular two inputs differing only by
+the trapped word use the very same correction. One may
+continue empty sweeps after termination to compare them
+at equal step counts.
+
+\paragraph{Independent fair choices.}
+Pad each patch to contain all supports of checks in the
+radius-$R$ ball, the word, and an extra interaction collar
+so no unpadded exterior proposal can inspect a changed
+check. The resulting patches have uniformly bounded size
+and overlap degree (the number of other patches each meets).
+Indeed their centers project within
+bounded distance of their selected horizontal edges, with
+bounded multiplicity in the base plane. We may choose
+disjoint padded patches retaining $\Omega(P)$ choices per
+vote simultaneously. To see this, independently mark
+each candidate with probability $1/2$ and keep marks
+having no marked neighbors in the overlap graph. Each
+retention event has probability bounded below. For a
+fixed vote choose a linear number of candidates with
+disjoint closed graph neighborhoods by greedy packing.
+Their events are independent. A binomial tail bound
+and a union bound over the $2P$ votes give the desired
+deterministic packing for large $P$.
+
+Use the independent Poisson attempt construction of
+\eqref{eq:rates}, adding harmless identity attempts.
+Any nonidentity proposal succeeds if its uniform mark
+is at most $g=2^{-6s}$. For $0<t\le1$ on a chosen
+patch require exactly the word's proposals, in order
+with marks at most $g$, and no others in the padded
+patch. This has probability $e^{-4bt}(gt)^k/k!$ for
+a word of length $k$ on a patch of $b$ qubits. The
+event of no attempts there is at least as probable.
+By independent thinning of the latter event, their
+union can supply a fair choice between the clean patch
+and the word with probability at least $c_1t^a$.
+The thinning is only for analysis.
+
+For $t>1$ condition on the accumulated Pauli error one
+time unit before readout. There is a constant probability
+of the same fair choice in the last unit. On each qubit
+in the inner patch prescribe exactly one attempt, with
+mark at most $g$, canceling its prior error up to phase
+or canceling it and writing the chosen word. The identity
+attempt makes all prescriptions equally probable. Forbid
+all other attempts throughout the padded patch. The
+inner patch includes every qubit needed to set all
+checks within $R$. No knowledge of the prior error is
+given to the decoder.
+
+In either case the independent choices in successful
+patches are invisible to the exterior proposals. They
+remain fair on conditioning on the successful locations
+and the random inputs outside them. The buffer argument
+makes the descent correction independent of these choices
+as well. Except with probability $2P e^{-cP\min(t,1)^a}$
+each vote has at least one successful patch. In that
+event all vote errors are jointly uniform since each has
+its own independent fair toggle. The two majority errors
+therefore give a uniform logical Pauli, exactly
+$\mathcal R_0$ after averaging, even with a reference.
+On the complementary event use the diamond distance
+bound two. The success events are input independent
+because the jumps depend only on syndrome. This proves
+the proposition.
+\end{proof}
+
+\paragraph{Finite check of the construction.}
+The script \texttt{experiments/bends.py} reconstructs the
+folded, reversed and both uniform grids at side 57, as
+well as the toric control at side 93. It checks all
+positions along the indicated six-coordinate bands and
+both vote families. Of 19,578 words, 19,298 use two
+qubits and 280 use three. Each reverses just one vote,
+with no qubit participating in two of its violations.
+These counts check the local geometry. The buffer and
+joint probability estimates are analytic.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{hll} M.-H. Hsieh, X. Li and T.-C. Lin.
+Simplified quantum weight reduction with optimal bounds.
+\arxiv{2510.09601}.
+\bibitem{hastings} M. B. Hastings. On quantum weight reduction.
+\arxiv{2102.10030}.
+\bibitem{layers} A. C. Yuan, N. Baspin and D. J. Williamson.
+Quantum weight reduction with layer codes. \arxiv{2603.04883}.
+\bibitem{wang} L. Wang, A. Z. Liu, R. Li, A. Kubica and S. Gu.
+Check-weight-constrained quantum codes. Bounds and examples.
+\arxiv{2601.15446}.
+\bibitem{hier} Preparing and protecting a thermal qubit in a
+contracting stabilizer hierarchy. Companion manuscript (2026).
+\bibitem{rect} A three-dimensional quantum memory from nested
+linear codes. Companion manuscript (2027).
+\bibitem{patterns} How long can a material keep a pattern?
+Free energy relaxation and weak static fields.
+Companion manuscript (2027).
+\bibitem{screening} Thermal screening of quantum information
+in three-dimensional Pauli crystals. Companion manuscript (2026).
+\bibitem{bdl} S. Balasubramanian, M. Davydova and T.-C. Lin.
+A passive self-correcting quantum memory in three dimensions.
+\arxiv{2605.10943}.
+\bibitem{hayden} P. Hayden. Robust passive quantum memory in three
+dimensions, Part I. Thermal and zero-temperature perturbative
+stability. \arxiv{2611.21749}.
+\bibitem{grid} Two ways to place a welded quantum memory in
+three dimensions. Companion manuscript (2027).
+\bibitem{gauge} Thermal loss of quantum information in
+finite-group lattice gauge models. Companion manuscript (2027).
+\bibitem{4d} R. Alicki, M. Horodecki, P. Horodecki and
+R. Horodecki. On thermal stability of topological qubit in
+Kitaev's 4D model. \arxiv{0811.0033}.
+\end{thebibliography}
+\end{document}

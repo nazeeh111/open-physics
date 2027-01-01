@@ -1,0 +1,1729 @@
+% Standalone research note. Compile with pdflatex three times.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\End}{End}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\title{Thermal loss of quantum information in\\finite-group lattice gauge models}
+\author{}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound quantum storage in finite-group gauge models, including
+nonabelian groups and the locally flat twisted Dijkgraaf--Witten
+Hamiltonian. At fixed positive temperature on a bounded-density
+lattice with $m$ edges, the channel is within diamond distance
+$\varepsilon$ of a measure-and-prepare channel by time
+$Cm/\varepsilon^2$. Thermal transitions of diagonal edge projectors
+alone suffice. The estimate permits arbitrary encoding and recovery,
+and allows long-lived classical information. The proof pins edge
+labels in overlapping regions. Transport forces any nontrivial
+change of frame to extend over a connected overlap, suppressing
+its amplitude exponentially in the overlap size. A finite-size
+gap estimate for the resulting weighted projections shows that
+for any $\eta>0$, sufficiently weak local noncommuting perturbations
+throughout the sample still permit at most $O(m^{1+\eta})$ storage
+time at fixed accuracy. This holds for resolved and specified
+finite-resolution baths. A separate polynomial bound covers
+interactions between vertex checks on periodic three-dimensional
+graphs under a full local thermal noise floor.
+\end{abstract}
+
+\section{The physical model and the bound}
+
+Put one copy of $\mathbb C[G]$ on each edge of a connected
+loopless bounded-degree graph with $m\geq1$ edges, where $G$ is a fixed finite
+group. Fix an orientation of each edge. A basis state $|x\rangle$
+specifies its group elements $x_{ab}$, with $x_{ba}=x_{ab}^{-1}$
+for reverse traversal. Changing the frame at a vertex $v$ by $g$
+means the substitution
+\[
+  (g_v x)_{ab}=g^{\mathbf 1_{a=v}}x_{ab}g^{-\mathbf 1_{b=v}}.
+\]
+Use dimensionless energies $K=\beta H$ at fixed $0<\beta<\infty$.
+Assume
+\begin{equation}\label{eq:gaugeK}
+ K=D+\sum_v K_v,\qquad
+ \langle y|K_v|x\rangle=0
+ \quad\text{unless } y=g_v x \text{ for some } g\in G.
+\end{equation}
+Here $K_v$ is supported within fixed distance of $v$, and $D$ is
+a sum of diagonal terms. All the terms, including
+the Hermitian $K_v$, commute on the full Hilbert space.
+Their norms, ranges and incidence are uniformly bounded. A vertex
+term may have arbitrary amplitudes controlled by nearby labels.
+In particular it can vanish on some configurations.
+There is no assumption of a representation by commuting
+permutations, of a gap between distinct local energies, or of
+translation invariance of the coefficients.
+
+Let $\tau=e^{-K}/\Tr e^{-K}$ and $\sigma=\tau\otimes I_R/d_R$ for
+an untouched reference of dimension $d_R$. Use
+$\|O\|_\sigma^2=\Tr(\sigma O^\dagger O)$. Write
+$P_{eg}=|g\rangle\langle g|_e$. Suppose a possibly time-dependent
+piecewise continuous Lindblad generator preserves $\tau$ at each
+instant. With the rates absorbed into the jumps $J_a$, assume
+\begin{equation}\label{eq:gaugefloor}
+ \sum_{e,g}\|[P_{eg},O]\|_\sigma^2
+ \leq c_0\sum_a\|[J_a,O]\|_\sigma^2
+\end{equation}
+for all operators with reference, uniformly in time and system size.
+A sum can denote an integral. For example, resolve each $P_{eg}$
+into its energy transitions $P_{eg}[d]$ from energy $E$ to $E+d$,
+summing equal frequencies before taking the dissipator. The
+independent jumps $(1+e^d)^{-1/2}P_{eg}[d]$ preserve $\tau$ by
+pairing opposite transitions. Each $P_{eg}$ has a bounded number of
+frequencies in a bounded interval. Only commuting terms that meet
+$e$ enter its time evolution. Cauchy--Schwarz gives
+\eqref{eq:gaugefloor}. Additional independent jumps are allowed
+if the total generator preserves $\tau$. A finite-resolution
+example is given in Section~\ref{sec:gaugebath}.
+
+\begin{theorem}\label{thm:gauge}
+Let $d$ be the graph diameter. For every $t>0$ there exists an
+entanglement-breaking channel $\mathcal B_t$ such that the
+physical storage channel $\Phi_{t,0}$ satisfies
+\[
+ \|\Phi_{t,0}-\mathcal B_t\|_\diamond
+       \le C\sqrt{\frac{m\,b}{t}},\qquad
+ b=m(1+d).
+\]
+If each unoriented edge has an orbit of size at least $c m$
+under graph automorphisms for some uniform $c>0$, one may take
+$b=(1+d)^2$ instead. In particular this holds for periodic cubic
+lattices and their fixed periodic simplicial subdivisions.
+The coefficients and baths need not respect the automorphisms.
+\end{theorem}
+
+An entanglement-breaking channel measures its input and prepares
+an output from the classical answer. For a qubit initially maximally
+entangled with an isolated reference, any deterministic encoding and
+recovery therefore have Bell overlap at most
+$1/2+(C/2)\sqrt{mb/t}$. This uses that a separable state has
+Bell overlap at most $1/2$ and a probability changes by at most half
+the trace norm of the change in state.
+On the cubic three-torus $m=3L^3$ and $d=O(L)$, so maintaining an
+advantage $\kappa>0$ requires $t\le C' L^5/\kappa^2$ by this
+path argument. Section~\ref{sec:gaugeuniform} improves the
+power to three without using graph symmetries. The improvement
+is stable in the sense of Theorem~\ref{thm:gaugestable}.
+The estimate need not be sharp. In particular the bath in
+\eqref{eq:gaugefloor} need not mix all classical sectors.
+
+\section{One vertex changes one coordinate}
+
+For a path $\gamma$, let $x(\gamma)$ be the ordered product of its
+edge values and $P_{\gamma,g}$ the diagonal projector onto
+$x(\gamma)=g$. A gauge change at an internal vertex cancels
+between successive edge factors, with no need to interchange
+factors. This works even on paths with repeated edges or vertices.
+
+Choose a shortest-path spanning tree from a root $r$ and denote the
+tree path to $v$ by $\gamma_v$. Use the following $m$ coordinates,
+where $t_r=1$,
+\[
+  t_v=x(\gamma_v)\quad(v\ne r),\qquad
+  h_e=t_a x_{ab}t_b^{-1}\quad(e=(a,b)\text{ outside the tree}).
+\]
+They distinguish all configurations. Indeed $x_{ab}=t_a^{-1}h_e t_b$
+with $h_e=1$ for tree edges. Each $h_e$ is the product along the
+closed walk $\gamma_a e\gamma_b^{-1}$. A gauge change at $v\ne r$
+can change only $t_v$. In particular it fixes each $h_e$ as a
+specific group element, including within a conjugacy class. A change at the root can
+conjugate all $h_e$ at once. Keeping the complete group element
+avoids the ambiguity of several loops specified by their separate
+conjugacy classes.
+
+Temporarily remove $K_r$ from the Gibbs weight, writing
+$K'=K-K_r$ and $\sigma'$ for the resulting normalized joint weight.
+Since $K_r$ commutes with $K'$,
+\[
+   e^{-2\|K_r\|}\sigma\le\sigma'\le e^{2\|K_r\|}\sigma .
+\]
+This is a comparison of norms. The Hamiltonian of the experiment
+and the bath are unchanged. Write $P_{ig}$ for a coordinate
+projector and $H_i=K_v$ for a coordinate $t_v$, with $H_i=0$
+for $h_e$. Thus $[P_{ig},H_j]=0$ for $i\ne j$ and
+$[P_{ig},K'-H_i]=0$.
+
+\begin{lemma}[Weighted simultaneous projection]\label{lem:gaugeproj}
+Let $\cA$ be the algebra of matrices diagonal in the full edge basis.
+Then for any complex $O$, including a reference,
+\[
+ \inf_{B\in\cA\otimes\End(R)}\|O-B\|_{\sigma'}^2
+       \le\sum_{i,g}\|[P_{ig},O]\|_{\sigma'}^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\cP_i(X)=\sum_gP_{ig}X P_{ig}$. The orthogonal projection in
+the $\sigma'$ inner product onto the range of $\cP_i$ is
+\begin{equation}\label{eq:gaugeQ}
+ Q_i(O)=\cP_i(O\sigma')\cP_i(\sigma')^{-1}
+       =\cP_i(Oe^{-H_i})\cP_i(e^{-H_i})^{-1}.
+\end{equation}
+The first equality solves the normal equation
+$\cP_i((O-Q_i(O))\sigma')=0$. The pinching of a positive definite
+matrix is positive definite. The second equality cancels the
+right factor $e^{-(K'-H_i)}$ in numerator and denominator,
+since it commutes with all $P_{ig}$.
+Every $Q_i$ is thus a sum of left and right multiplications by
+elements of the algebra generated by $H_i$ and the $P_{ig}$.
+For distinct $i$ these algebras commute, so the orthogonal projections
+$Q_i$ commute. Their product projects onto the common range,
+which is $\cA\otimes\End(R)$ by the coordinate reconstruction.
+Hence the squared distance is at most
+\[
+ \sum_i\|O-Q_i(O)\|_{\sigma'}^2
+   \le \sum_i\|O-\cP_i(O)\|_{\sigma'}^2
+   \le \sum_{i,g}\|[P_{ig},O]\|_{\sigma'}^2 .
+\]
+For the last inequality use
+$O-\cP_i(O)=\sum_gP_{ig}[P_{ig},O]$ and orthogonality of the
+left projectors.
+\end{proof}
+
+Ordinary pinching in each coordinate can cost a constant factor in
+the thermal norm at each step. Multiplying those factors would give
+an exponential estimate. The orthogonal projections in
+\eqref{eq:gaugeQ} remove that loss. They are least-squares maps and
+are never applied to a physical state.
+
+\section{The cost of reading a path}
+
+For a path of length $\ell$, with traversed edges $e_j$ and
+orientation signs $\epsilon_j$, put an auxiliary copy of $\mathbb C[G]$
+in the normalized trace inner product. Let $R_g|a\rangle=|ag\rangle$,
+and define unitaries
+\[
+ B_j=\sum_g P_{e_jg}\otimes R_{g^{\epsilon_j}},
+ \qquad W_k=B_k\cdots B_1,\qquad W_0=I .
+\]
+Then $W_k=\sum_g P_{\gamma[1:k],g}\otimes R_g$.
+The normalized traces of $R_g^\dagger R_h$ are $\delta_{gh}$.
+Consequently
+\[
+  \|[W_\ell,O\otimes I]\|_{\sigma\otimes I/|G|}^2
+      =\sum_g\|[P_{\gamma,g},O]\|_\sigma^2 .
+\]
+The analogous identity holds for $B_j$ and a single edge.
+
+Right multiplication by $W_k$ in this inner product has norm at
+most $\|e^{K/2}W_k e^{-K/2}\|$, suppressing identity factors.
+All terms in $D$ commute with $W_k$, as do all vertex terms except
+possibly those at the two endpoints. This follows directly from
+the support of the matrix elements in \eqref{eq:gaugeK}. The bound
+is at most $e^{2J}$ with $J=\sup_v\|K_v\|$. Telescoping
+$[W_\ell,O\otimes I]$ with a unitary suffix on the left and
+$W_{j-1}$ on the right gives
+\begin{equation}\label{eq:gaugepath}
+ \sum_g\|[P_{\gamma,g},O]\|_\sigma^2
+ \le e^{4J}\ell\sum_{j=1}^{\ell}\sum_g\|[P_{e_jg},O]\|_\sigma^2 .
+\end{equation}
+The auxiliary system is a way of keeping all partial products
+orthogonal in the calculation. There is no division by the
+probability of a prescribed path product.
+
+For a family of coordinate walks define
+$w_e=\sum_\gamma|\gamma|\,n_e(\gamma)$, with $n_e$ counting
+traversals of an unoriented edge. Each walk has length at most
+$2d+1$ and traverses an edge at most twice. Thus $w_e\le 2m(2d+1)$.
+For graphs with the orbit condition, average the tree and its root
+over the automorphism group. The comparison on the left of
+Lemma~\ref{lem:gaugeproj}, after returning to $\sigma$, uses the
+same algebra $\cA$ for every tree. On the right the expected weight
+of any edge is at most $(cm)^{-1}\sum_\gamma|\gamma|^2\le
+(2d+1)^2/c$. Combining the lemma and \eqref{eq:gaugepath}, in both
+cases we have
+\begin{equation}\label{eq:gaugecomparison}
+ \inf_{B\in\cA\otimes\End(R)}\|O-B\|_\sigma^2
+ \le C b\sum_{e,g}\|[P_{eg},O]\|_\sigma^2 .
+\end{equation}
+
+\section{From a thermal norm to the storage channel}\label{sec:gaugebath}
+
+We give the details because $\tau$ generally fails to commute with
+$\cA$. There is a useful simplification for bounded local commuting
+Hamiltonians. An average over imaginary exponents can be evaluated
+at exponent $1/2$ at constant cost for any local observable.
+It needs no minimum frequency spacing.
+
+\begin{lemma}[Evaluation at a real exponent]\label{lem:gaugeentropy}
+For a faithful joint state $\rho$ put
+$\cI=-\frac{d}{dt}D(\rho\|\sigma)$ under the stationary generator.
+Under \eqref{eq:gaugefloor},
+\[
+ \sum_{e,g}
+ \|[P_{eg},\sqrt\rho\,\sigma^{-1/2}]\|_\sigma^2\le C\cI .
+\]
+\end{lemma}
+\begin{proof}
+For $z=1/2+iv$ let $F_z(A)=A\rho^z-\rho^ze^{zK}Ae^{-zK}$.
+We use the stationary entropy production identity of
+\cite{screening,patterns}, in its Fourier form
+\begin{equation}\label{eq:gaugeent}
+ \int_{\mathbb R}\frac{\pi}{2\cosh^2(\pi v)}
+     \sum_a\|F_{1/2+iv}(J_a)\|_2^2\,dv\le\cI ,
+\end{equation}
+where $\|\cdot\|_2$ is the Hilbert--Schmidt norm.
+For clarity, if $\rho X_u+u X_u\sigma=\rho$, $u>0$, the maximum
+over $X$ of
+$\Tr\rho(X+X^\dagger-XX^\dagger)-u\Tr\sigma X^\dagger X$
+is attained at $X_u$. Subtract $(1+u)^{-1}$ from this maximum and
+integrate against $du/u$ to obtain $D(\rho\|\sigma)$ by spectral
+expansion in the two bases. Differentiating along the generator on
+both states, the first-order terms cancel by optimality. The adjoint
+Lindblad product identity yields
+\[
+ \cI=\int_0^\infty\sum_a\left(
+ u^{-1}\|[J_a,X_u^\dagger]\sqrt\rho\|_2^2+
+ \|[J_a,X_u]\sqrt\sigma\|_2^2\right)\,du .
+\]
+All integrals are locally differentiable for faithful states,
+since $X_u=I+O(u)$ near zero and $X_u=O(1/u)$ at infinity, with
+the same bounds on the remainders after differentiation. In the
+second term put $u=e^y$. Between eigenbases of $\rho,\sigma$ with
+eigenvalues $p_i,q_j$, the entries of $e^{y/2}X_{e^y}\sqrt\sigma$
+are $\sqrt{p_i}\langle i|j'\rangle$ times
+$1/(2\cosh((y-\log(p_i/q_j))/2))$. The Fourier transform
+with kernel $e^{ivy}$ therefore gives
+$\pi\rho^{1/2+iv}\sigma^{-iv}/\cosh(\pi v)$. Transforming the
+commutator and using Plancherel proves \eqref{eq:gaugeent}.
+
+Since $\|F_z(A)\|_2=\|[A,\rho^z\sigma^{-z}]\|_\sigma$,
+\eqref{eq:gaugefloor} gives the same integral for the $P_{eg}$
+with right side $c_0\cI$. For $A=P_{eg}$ the expansion
+$e^{zK}Ae^{-zK}=\sum_d e^{zd}A[d]$ contains a uniformly bounded
+number of terms. In an eigenbasis of $\rho$, each entry of
+$p_i^{-iv}F_z(A)_{ij}$ is a sum of at most $M$ exponentials
+$e^{i\omega v}$, with $M$ uniform. The extra frequency
+$\log(p_j/p_i)$ can be arbitrarily large.
+
+For such a scalar sum $f$, any $h>0$ and translation
+$T_h f(v)=f(v+h)$, one has
+$\prod_{\omega}(T_h-e^{i\omega h})f=0$.
+The constant coefficient has modulus one and the sum of absolute
+coefficients is at most $2^M$. Thus
+\[
+ |f(0)|^2\le 4^M\sum_{k=1}^M |f(kh)|^2.
+\]
+Average over $0<h<1/M$. The right side is at most
+$C_M\int_0^1|f(v)|^2\,dv$. The density in \eqref{eq:gaugeent}
+is bounded below there. Summing over entries and edge labels gives
+the lemma.
+\end{proof}
+
+\paragraph{A finite-resolution bath.}
+The Gaussian jumps of \cite{patterns} also suffice, with only
+$A=P_{eg}$ required as bare inputs, provided the complete generator
+is stationary. They are
+$J_{A,r}=\sum_d e^{-(r-d)^2/2-d/4}A[d]$ with measure
+$e^{-|r|}dr$. Here is a direct proof of \eqref{eq:gaugefloor}.
+For $j=0,\ldots,M-1$, form
+\[
+  T_j=\int_j^{j+1} e^{r^2/2}J_{A,r}\,dr
+      =\sum_d e^{jd}b(d)A[d],\qquad
+  b(d)=e^{-d^2/2-d/4}\int_0^1 e^{ud}\,du .
+\]
+Each commutator with $T_j$ is controlled by Cauchy--Schwarz in the
+jump measure, at a cost depending only on $M$. Interpolate the
+smooth function $1/b(\log x)$ on the distinct nodes $x=e^d$ by a
+polynomial of degree below $M$. Its coefficients are uniformly
+bounded, since the nodes lie in a fixed compact positive interval
+and the Newton divided differences are bounded by the corresponding
+derivative bounds divided by factorials. The same coefficients
+combine the $T_j$ to give $A$. This proves the claim, including
+when frequencies nearly coincide. One stationary choice includes the
+Hamiltonian correction in the finite-resolution section of
+\cite{patterns}. With $B$ the summed jump effect, this uses
+$F_{ij}=\tfrac i2\tanh((E_i-E_j)/4)B_{ij}$ in an energy basis.
+The jump coefficients alone need not give stationarity.
+
+\begin{proof}[Completion of Theorem~\ref{thm:gauge}]
+By \eqref{eq:gaugecomparison} and Lemma~\ref{lem:gaugeentropy},
+the least-squares error obeys
+\[
+  \delta^2=\inf_{B\in\cA\otimes\End(R)}
+     \|\sqrt\rho-B\sqrt\sigma\|_2^2\le C b\cI .
+\]
+Define $\mathcal R$ to measure the full configuration
+$P_x=|x\rangle\langle x|$ and to prepare
+$\sqrt\tau P_x\sqrt\tau/p_x$ where $p_x=\Tr(P_x\tau)$.
+We recall the noncommuting case of the channel argument
+in \cite{screening}. Write a minimizing $B=\sum_x P_x\otimes
+(h_x+i k_x)$ with Hermitian $h_x,k_x$.
+The matrix $a_{xy}=\Tr(P_x\sqrt\tau P_y\sqrt\tau)$ is nonnegative
+entrywise, has row sums $p_x$ and is a positive semidefinite Gram
+matrix of the $\tau^{1/4}P_x\tau^{1/4}$. With normalized trace on
+the reference in the last two expressions,
+\begin{align*}
+ 4\delta^2&\ge\|B\sqrt\sigma-\sqrt\sigma B^\dagger\|_2^2\\
+ &=\sum_{x,y}a_{xy}
+  \left(\|h_x-h_y\|_{2,R}^2+\|k_x+k_y\|_{2,R}^2\right)
+ \ge 2\sum_x p_x\|k_x\|_{2,R}^2 .
+\end{align*}
+For $C_1=\sum_xP_x\otimes h_x$ it follows that
+$\|\sqrt\rho-C_1\sqrt\sigma\|_2\le (1+\sqrt2)\delta$ and
+$\|C_1\sqrt\sigma\|_2\le\|B\sqrt\sigma\|_2\le1$.
+Both $C_1\sigma C_1$ and $\sqrt\sigma C_1^2\sqrt\sigma$ are within
+$2(1+\sqrt2)\delta$ of $\rho$ in trace norm, by Schatten
+Cauchy--Schwarz. The channel $\mathcal R\otimes\id_R$ takes the
+first exactly to the second. Hence its insertion costs at most
+$4(1+\sqrt2)\delta$ in trace norm.
+
+Use the input-independent comparison channel
+\[
+  \mathcal B_t=\frac1t\int_0^t\Phi_{t,s}\mathcal R\Phi_{s,0}\,ds .
+\]
+It is entanglement breaking. For $d_R=|G|^m$ the integral of
+$\cI$ is bounded by the initial relative entropy, at most
+$\log d_R-\log\lambda_{\min}(\tau)=O(m)$. Contractivity and
+Cauchy--Schwarz in time give the claimed diamond norm estimate.
+For singular inputs first mix in an arbitrarily small stationary
+component and then take the limit.
+\end{proof}
+
+\section{A bound proportional to the number of edges}
+\label{sec:gaugeuniform}
+
+For the additive commuting Hamiltonian \eqref{eq:gaugeK}, the
+diameter factor in Theorem~\ref{thm:gauge} can be removed on
+periodic graphs. A connected set of pinned edge labels forces
+the incident frame changes to be transported together. Each
+nonidentity change carries a strictly smaller amplitude than the
+geometric mean of the corresponding diagonal entries. A long
+connected overlap between regions therefore almost decouples
+their two projection problems.
+
+\begin{theorem}\label{thm:gaugeuniform}
+Suppose the hypotheses of Theorem~\ref{thm:gauge} hold. Suppose
+also that the vertices are placed in cells of a fixed-dimensional
+periodic box, with a bounded number of vertices in each cell and
+a bounded cell displacement for every edge. The placements and
+interactions need not respect translations. One can take $b=1$.
+In three dimensions the storage time at fixed positive Bell
+advantage is thus at most $C L^3$.
+\end{theorem}
+
+\begin{proof}
+Set $W=e^{-K}$. Fix an edge configuration $x$. For an edge
+subset $F$ let $P_F$ pin its labels to $x_F$. On vectors use
+the squared norm $\|u\|_W^2=\langle u,Wu\rangle$, and write
+$d_F(u)$ for the squared distance to the range of $P_F$.
+We prove
+\begin{equation}\label{eq:gaugepin}
+       d_F(u)\le C\sum_{e\in F}d_{\{e\}}(u)
+\end{equation}
+for every subset $F$. The same constant works for every
+$x$. For the operator estimate use the full set of edges and apply this to
+the adjoint of each row of $O$ with output configuration $x$.
+A reference just tensors the projections and the weight with
+identities, up to normalization. The single-edge distance is at
+most $\|(I-P_{\{e\}})u\|_W^2$, the cost contributed by the
+commutator with the projector onto the output edge label.
+Summing gives \eqref{eq:gaugecomparison} with $b=1$, so the same
+channel and entropy argument proves the theorem.
+
+\paragraph{Condition on the overlap.}
+Write $F=F_1\cup F_2$, $J=F_1\cap F_2$ and $E_i=F_i\setminus J$.
+Suppose the vertex sets of $E_1,E_2$ are disjoint.
+Use graph connectivity of the edges of $J$, ignoring isolated
+vertices off $J$. A component is called crossing if its vertices
+include an endpoint of some edge in $E_1$ and an endpoint of
+some edge in $E_2$.
+On the range of $P_J$ the metric is the compression $P_J W P_J$.
+Write $A_v=e^{-K_v}$. For each component $C$ the product of
+$A_v$ over its vertices commutes with the pins on every other
+component. Consequently the compressed metric factors into
+commuting positive definite factors. These are the compression of
+each component product, the $A_v$ outside the components, and the
+diagonal weight. All are restricted to the pinned subspace.
+
+Decompose $A_v=\sum_g T_{vg}$ into its individual frame changes
+with their amplitudes. The exponential of a vertex term
+still has this support because products of changes at the vertex
+are changes at that vertex. The individual summands commute at
+distinct vertices. Indeed a product of two frame changes fixing all edges is trivial
+on a connected graph with at least three vertices, by propagation
+from a third vertex. Thus different ordered pairs of changes at
+these vertices have distinct outputs on each input.
+Compare those coefficients in the commutation of $A_v,A_w$.
+The same
+argument gives commutation with each diagonal term of $D$.
+The two-vertex case has bounded size.
+
+Let $D_v=T_{v1}$ be the diagonal part of $A_v$.
+For $g\ne1$,
+\[
+    \|D_v^{-1/2}T_{vg}D_v^{-1/2}\|\le q_*<1,\qquad
+    q_*=1-e^{-2J_*},\qquad J_*=\sup_v\|K_v\|.
+\]
+Indeed the norm is the largest modulus of an entry of this
+weighted permutation. If the two diagonal values are $a,b$, the
+off-diagonal modulus is at most
+$\sqrt{(a-e^{-J_*})(b-e^{-J_*})}$ by positivity of
+$A_v-e^{-J_*}I$, and $a,b\le e^{J_*}$.
+
+In a crossing component with $n_C$ vertices the changes surviving
+compression must preserve the pinned labels. A starting frame
+determines all others by conjugation. The identity choice gives
+$\prod_{v\in C}D_v$. In every other choice all changes are
+nonidentity. Conjugating the product by the inverse square root
+of the diagonal product therefore bounds the error by
+$\epsilon_C=(|G|-1)q_*^{n_C}$ in operator norm, also after
+compression. Replace each crossing factor by its diagonal product,
+leaving noncrossing factors unchanged. Every such replacement
+commutes with all the other factors. If $\sum_C\epsilon_C\le1/2$
+over crossing components, the new metric and the old one on the
+pinned space compare in both directions by
+$\exp(2\sum_C\epsilon_C)$.
+
+Each factor of the new metric commutes with at least one of the
+pins $P_{E_1},P_{E_2}$. Group the factors as $W_1W_2W_0$ where
+$W_i$ for $i=1,2$ commutes with the opposite pin and $W_0$
+commutes with both. The two weighted orthogonal projections onto
+the ranges of $P_{E_i}$ now commute. For the $i$th projection
+the formula on the pinned space is
+\[
+ (P_{E_i}W_iP_{E_i})^{-1}P_{E_i}W_i ,
+\]
+where the inverse is on the pin's range. All other factors cancel
+in the normal equation, and the two formulas use commuting
+algebras. Bound the squared distance to the intersection by the
+sum of the two distances and return to the original metric.
+For arbitrary $u$, first split off its $W$-orthogonal complement
+to the range of $P_J$. That squared component contributes once
+to the left and twice to the right. This proves
+\[
+       d_F(u)\le e^{4\sum_C\epsilon_C}
+                          (d_{F_1}(u)+d_{F_2}(u)).
+\]
+
+\paragraph{Recursive division of the cell box.}
+Assign each edge to the cell of one endpoint. Start with an
+arbitrary subset of edges and the full periodic box. At each
+stage use as $F$ the edges of that subset assigned to a current
+rectangular cell box. Split along a
+longest side of length $l$ into two overlapping boxes with overlap
+width $w=\lceil\sqrt l\rceil$. In a full periodic direction use two overlapping arcs of length
+at most $2l/3$, with two overlap strips of width $w$,
+one at each join. Rotate this division uniformly around the
+period. No proper intervals longer than three quarters of the
+period need ever arise. In a proper interval use one overlap of
+width $w$ beginning uniformly between one third and one half
+of its length. For sufficiently large $l$ both children have
+length at most $3l/4$ in that direction and an edge lies in
+the overlap with probability at most $C/\sqrt l$.
+
+The bounded cell displacements imply vertex disjointness for the
+exclusive sets and $n_C\ge c\sqrt l$ for every crossing component.
+Indeed its edges must connect the two exclusive regions through
+the overlap with steps of bounded displacement in the split
+coordinate. At most $C l^d$ components occur in dimension $d$.
+Thus $\sum_C\epsilon_C\le C l^d e^{-c'\sqrt l}$ at large scales.
+
+Apply the last distance inequality, average the cut, and continue
+recursively. For clarity, at a split each edge's coefficient
+in the two child sums has expected multiplicity at most
+$1+C/\sqrt l$. Hence the cost to propagate a uniform bound
+from the children is at most
+$(1+C/\sqrt l)\exp(C l^d e^{-c'\sqrt l})$.
+The product along any branch is bounded because after at most $d$
+divisions the longest side decreases by a factor at most $3/4$.
+At bounded side length there are only boundedly many edges.
+Omit all vertex energies incident to these edges, comparing
+metrics by a fixed factor. In the remaining metric the individual
+pins are commuting orthogonal projections. Their intersection
+estimate gives the starting bound after returning to $W$.
+This completes \eqref{eq:gaugepin}.
+\end{proof}
+
+\section{A finite-size test and stability at every site}
+\label{sec:gaugestable}
+
+A gap of an auxiliary positive operator controls the projection
+estimate. It need not equal a gap of the physical generator.
+As in finite-size criteria for frustration-free spin systems
+\cite{knabe}, a bound on short boxes can force a bound on every
+large system. In the present case the pieces are constructed
+from commuting idempotents. This gives a simple control of the
+error from the box boundaries, even for exponentially decaying
+tails.
+
+\begin{theorem}\label{thm:gaugestable}
+Keep the bounded-density geometry of
+Theorem~\ref{thm:gaugeuniform}. Use
+$K=K_0+\sum_i V_i$ where $K_0$ satisfies \eqref{eq:gaugeK}
+and the arbitrary Hermitian perturbations have fixed range and
+incidence bounds and $\|V_i\|\le\lambda$. All Gibbs states,
+frequencies and bath conditions now use the true $K$.
+Assume instantaneous stationarity and one of the following
+noise conditions, only for the bare diagonal edge projectors.
+\begin{enumerate}
+\item The comparison \eqref{eq:gaugefloor} holds.
+\item The generator includes independent fully resolved jumps at
+every frequency $d$, with rates at least $g e^{-a|d|}$ for
+fixed $g,a>0$.
+\item The Gaussian jumps of Section~\ref{sec:gaugebath} occur
+with measure at least $g e^{-|r|}dr$ for a fixed $g>0$.
+\end{enumerate}
+For every $\eta>0$ there is a fixed $\lambda_\eta>0$ such that
+if $\lambda\le\lambda_\eta$, the diamond distance to an
+entanglement-breaking channel is at most $\varepsilon$ for all
+\[
+       t\ge C_{\eta,\varepsilon}m^{1+\eta}.
+\]
+For the first condition one can instead use
+$t\ge C_\varepsilon m\log(2m)$ at a fixed small threshold.
+The perturbation thresholds are independent of accuracy.
+\end{theorem}
+
+The threshold refers to energies in units of temperature.
+It depends on the unperturbed local bounds, the perturbation
+range and incidence caps, the geometry bounds and, for resolved
+jumps, the rate exponent. It permits a total perturbation norm
+proportional to $m$. In particular the theorem applies to the
+ordinary and locally flat twisted Hamiltonians described below.
+For a noncommuting $K$, fully resolving transitions may produce
+spatially extended operators. The Gaussian prescription with
+the stationary drift of Section~\ref{sec:gaugebath} has a
+description by local couplings with spatially decaying tails
+\cite[section on finite frequency resolution]{patterns}.
+Stationarity is a separate hypothesis throughout.
+
+\subsection{The gap of a pinned configuration}
+
+Fix $x$ and write
+\[
+  T=e^{-K/2},\qquad M_e=T(I-P_{e,x_e})T^{-1},\qquad
+  h_e=M_e^\dagger M_e,\qquad G_F=\sum_{e\in F}h_e .
+\]
+The $M_e$ commute even for a noncommuting Hamiltonian.
+The kernel of $G_F$ is exactly $T\,\operatorname{ran}P_F$
+and its dimension is independent of $K$. A positive gap
+$\gamma$ above that kernel implies
+\[
+   d_F(u)\le\gamma^{-1}
+                  \sum_{e\in F}\|(I-P_{e,x_e})u\|_{e^{-K}}^2
+\]
+by applying the gap to $Tu$. Conversely \eqref{eq:gaugepin}
+implies this gap with $\gamma=C^{-1}$ since the single-edge
+orthogonal distance is at most the displayed single-edge cost.
+Thus at $K_0$ there is a uniform gap for \emph{every} nonempty
+$F$ and every $x$. Assume $|G|\ge2$, the trivial case being
+immediate.
+
+We record a test for the gap of $G_*=G_{\rm all}$. Translate a
+box of $r$ cells in each direction over the entire periodic
+grid, using a full period in any direction shorter than $r$.
+Let $F$ denote the edges assigned to cells in each box.
+Normalize this sum over boxes so each edge has total coverage
+one. Write $\theta_{ef}$ for their joint coverage, and let
+$\gamma_r$ be a lower bound on the nonzero gaps in the nonempty
+boxes. Then
+\begin{equation}\label{eq:gaugeknabe}
+     G_*^2\ge(\gamma_r-B_r)G_*,\qquad
+     B_r=\max_e\sum_{f\ne e}
+       (1-\theta_{ef})\,\|[M_e,M_f^\dagger]\| .
+\end{equation}
+Indeed $h_eh_f=(M_e M_f)^\dagger(M_e M_f)
+ +M_e^\dagger[M_e,M_f^\dagger]M_f$ for $e\ne f$.
+Adding its adjoint bounds the anticommutator below by
+$-\|[M_e,M_f^\dagger]\|(h_e+h_f)$ via Cauchy--Schwarz.
+Sum $G_F^2\ge\gamma_r G_F$ over the boxes and restore the
+missing fractions of these anticommutators. This proves
+\eqref{eq:gaugeknabe}. Testing all local label choices and
+bounding $B_r$ is sufficient. Failure of the inequality
+$\gamma_r>B_r$ alone says nothing about a closing gap.
+
+\paragraph{Imaginary-time localization.}
+Set $\Gamma_z(A)=e^{zK}Ae^{-zK}$. For fixed $\alpha>1/2$ and
+small enough $\lambda$ a one-edge contraction obeys
+$\|\Gamma_s(A)\|\le C_\alpha$ at real $|s|\le\alpha$.
+The same holds for a contraction of fixed local support.
+More precisely the expansion at order $n\ge1$ in the $V_i$
+has total norm at most $C_\alpha(C_\alpha\lambda)^n$, with
+support inside distance $C(n+1)$ of the initial sites.
+To see this, expand
+$e^{-s\,\operatorname{ad}_{K_0}}e^{s\,\operatorname{ad}_K}$
+by ordered commutators. Each insertion uses
+$e^{-vK_0}V_i e^{vK_0}$, of bounded support and norm
+$C_\alpha\lambda$ because the unperturbed terms commute.
+At insertion $j$, at most $Cj$ supports meet the current
+term. The ordered simplex cancels the factorial. Restoring
+unperturbed imaginary time costs $e^{C_\alpha(n+1)}$ on each
+term, since that term meets only $O(n+1)$ original interactions.
+Absorb this cost before summing the geometric series.
+
+In particular $\|h_e(K)-h_e(K_0)\|\le C\lambda$.
+The commutator norm in \eqref{eq:gaugeknabe} is at most
+$C e^{-c d(e,f)}$ by truncating to disjoint neighborhoods,
+where $d(e,f)$ is the periodic cell distance in the sum metric.
+Since $1-\theta_{ef}\le d(e,f)/r$, bounded density gives
+$B_r\le C'/r$ uniformly for all sufficiently small $\lambda$.
+Choose $r$ fixed large enough that this is at most $\gamma/4$.
+Each box energy changes by at most $C_r\lambda$ in norm and
+keeps exactly its original nullity. Decrease $\lambda$ so its
+nonzero gap stays at least $\gamma/2$, by the min--max principle.
+It follows that the full gap is at least $\gamma/4$.
+Summing the resulting row bounds gives
+\eqref{eq:gaugecomparison} with $b=1$ for the true thermal norm.
+
+\subsection{An entropy bound without counting frequencies}
+\label{sec:gaugefrequencies}
+
+Return to a faithful joint state $\rho$. Write
+$w(v)=\pi/(2\cosh^2(\pi v))$ and
+$f_A(v)=\|F_{1/2+iv}(A)\|_2$ as in
+Section~\ref{sec:gaugebath}. For resolved noise let $V$ be Haar
+distributed on the compact closure of $\{e^{itK}\}$ and otherwise
+take $V=I$. Superscript $V$ denotes evaluation at
+$V\rho V^\dagger$. For $M\ge1$, the squared costs obey
+\begin{equation}\label{eq:gaugecost}
+  \mathbb E_V\int_{\mathbb R} w(v)\sum_A f_A^V(v)^2\,dv
+   \le C e^{b_0 M}\cI + C_\alpha m e^{-b_1 M},
+   \qquad b_0=\max(a,3/2),\quad b_1=2\alpha-1 .
+\end{equation}
+Here $A$ runs through bare projectors, and one can use $a=0$
+in the Gaussian case. The calculation works for any fixed list
+of bounded one-edge operators with the corresponding floor.
+For a direct comparison \eqref{eq:gaugefloor} use simply
+$c_0\cI$ by \eqref{eq:gaugeent}.
+
+For the resolved case, conjugating back by $V$ removes cross
+terms between distinct frequencies upon averaging. Frequencies
+$|d|\le M$ cost at most $g^{-1} e^{aM}\cI$ by
+\eqref{eq:gaugeent}. The tail satisfies
+\[
+  f_{A[d]}(v)^2\le 2\Tr\rho
+          \big(A[d]^\dagger A[d]+e^d A[d]A[d]^\dagger\big).
+\]
+Each of the sums $\sum_d e^{\pm2\alpha d} A[d]^\dagger A[d]$
+and the reversed products are bounded above by $C_\alpha^2 I$
+by averaging the corresponding products of $\Gamma_{\pm\alpha}(A)$
+over real-time rotations. This gives \eqref{eq:gaugecost}.
+
+For the Gaussian case put
+\[
+  A_M=\frac1{\sqrt{2\pi}}\int_{-M}^{M}e^{r/4-1/32}J_{A,r}\,dr .
+\]
+Completing the square gives $A_\infty=A$.
+Cauchy--Schwarz in the jump measure gives the cost
+$C e^{3M/2}\cI$ for the truncated terms.
+To bound the tail after $\Gamma_z$, $z=0,1/2$,
+put $b=(\alpha-1/2)\operatorname{sign}(r)$. Apart from a
+constant, the integrand multiplier at frequency $d$ equals
+\[
+ e^{-br}g_b(d-r)e^{(z+b)d},\qquad
+ g_b(y)=e^{-y^2/2-(1/4+b)y}.
+\]
+Both Gaussian functions have integrable Fourier transforms,
+so their translates act by integrals of real-time conjugations
+at bounded norm cost. Apply the imaginary-time estimate at
+$z+b$ and integrate over $|r|>M$. This gives
+$\|\Gamma_z(A-A_M)\|\le C_\alpha e^{-(\alpha-1/2)M}$
+in both cases. The two estimates bound the two terms of
+$F_{1/2+iv}(A-A_M)$, since real-time rotations preserve the norm.
+This proves \eqref{eq:gaugecost}.
+
+\paragraph{Evaluation at zero.}
+For every one-edge contraction and every integer $n\ge1$ we have
+\begin{equation}\label{eq:gaugeeval}
+      f_A(0)^2\le C_\alpha n\int w(v)f_A(v)^2\,dv+
+                                C_\alpha e^{-c_\alpha n}.
+\end{equation}
+Indeed put $B=A\sqrt\rho$, $U_v(X)=\rho^{-iv}X\rho^{iv}$ and
+$C(v)=\sqrt\rho\,\Gamma_{1/2+iv}(A)$. Left multiplication by
+$\rho^{-iv}$ gives $f_A(v)=\|U_v(B)-C(v)\|_2$.
+For real $s$ define $H_s(v)=U_s(C(v))-C(v+s)$.
+By unitarity,
+\[
+   \|H_s(v)\|_2\le f_A(v)+f_A(v+s),\qquad
+   f_A(0)\le f_A(s)+\|H_s(0)\|_2 .
+\]
+The unknown logarithms of small eigenvalues of $\rho$ occur
+only in unitaries independent of $v$ in $H_s$. As a function
+of complex $v$, this matrix is analytic and uniformly bounded
+in Hilbert--Schmidt norm throughout a fixed strip
+$|\operatorname{Im}v|<\alpha-1/2$ by imaginary-time localization.
+
+Choose a fixed $a_0>0$ with $2a_0<\alpha-1/2$. The Taylor
+polynomial of degree $n-1$ at zero approximates $H_s$ on
+$[-a_0,a_0]$ to within $C_\alpha 2^{-n}$ by Cauchy's estimate.
+For a scalar polynomial $p$ of degree less than $n$, evaluation
+satisfies
+$|p(0)|^2\le C n\int_{-a_0}^{a_0}|p(v)|^2\,dv$.
+Indeed the normalized Legendre polynomials on that interval have
+uniformly bounded values at zero. The odd ones vanish and the
+even ones have magnitude
+$\sqrt{(4j+1)/(2a_0)}\binom{2j}j4^{-j}\le C$.
+Expand in this orthonormal basis and apply Cauchy--Schwarz.
+The matrix estimate follows by summing entries. For
+$|s|\le a_0$ apply the estimate to the Taylor polynomial and
+use the first bound on $H_s$ above. The density $w$ is bounded
+below on $[-2a_0,2a_0]$. The second bound and averaging over
+these $s$ give \eqref{eq:gaugeeval}.
+
+\begin{proof}[Completion of Theorem~\ref{thm:gaugestable}]
+Take $O=\sqrt{V\rho V^\dagger}\,\sigma^{-1/2}$ in the row
+comparison. Equations~\eqref{eq:gaugecost} and \eqref{eq:gaugeeval}
+bound its expected squared diagonal error by
+\[
+       C_\alpha\big(n e^{b_0 M}\cI+n m e^{-b_1 M}
+                                           +m e^{-c_\alpha n}\big).
+\]
+For a direct comparison replace the first two terms by
+$n c_0\cI$. Insert the channel $\mathcal R$ from the proof of
+Theorem~\ref{thm:gauge} for the true $\tau$, preceded by $V$
+and followed by its inverse. Average over $V$ and the insertion
+time. As before the diamond error is bounded by a constant
+times the square root of the displayed bound with $\cI$
+replaced by $C m/t$.
+Choose $n=\lceil C_{\alpha,\varepsilon}\log(2m)\rceil$, then
+$M=2\log(2m)/b_1+C'_{\alpha,\varepsilon}$, so the last
+two errors together fit any fixed accuracy budget. The time
+sufficient for the first scales as
+$m^{1+2b_0/b_1}\log(2m)$. Fix $\alpha$ before the threshold
+so that $2b_0/b_1<\eta$ and absorb the logarithm.
+For the direct comparison only $n$ is needed and the time scales
+as $m\log(2m)$. Singular states follow by continuity.
+\end{proof}
+
+\section{Models, extensions and limits}
+
+\paragraph{Ordinary and twisted gauge theories.}
+The standard vertex projector is
+$A_v=|G|^{-1}\sum_g U_v(g)$, where $U_v(g)|x\rangle=|g_v x\rangle$.
+Different vertices commute because they act on a shared edge by
+left and right multiplication. Any diagonal potential built from
+conjugacy classes of bounded face products commutes with every
+$A_v$. Thus $K=D-\sum_v J_v A_v$ is covered, including for the
+permutation group $S_3$.
+
+For a twisted example take the bulk Dijkgraaf--Witten Hamiltonian
+with a normalized four-cocycle on a closed oriented triangulated
+three-manifold with consistent branching in \cite[Sec.~2.2,
+Eqs.~(2.6)--(2.7)]{bullivant}. Use bounded incidence and the full
+edge tensor product. In the local spacetime sum defining its
+vertex term, a coloring must be flat on every triangle of the
+joined complex \cite[Sec.~2.1]{bullivant}. The edge between the
+old and new vertex specifies one group element. Flatness of each
+triangle through that edge fixes the changed incident labels by a
+single frame change at the vertex. Every other edge is fixed.
+The cocycle affects the amplitude. A local input with no admissible
+coloring gives zero. This proves the support condition in
+\eqref{eq:gaugeK}. The commuting projector property follows from
+the gluing and triangulation identities in the cited construction,
+in particular the relations immediately following Eq.~(2.7).
+A frame change preserves flatness of every triangle, so an
+invalid incident star annihilates either order of two moves.
+When both stars are admissible, the two spacetime triangulations
+of the composition give the same boundary amplitude by relative
+triangulation invariance. Only the stars being updated have to
+admit those colorings.
+This application uses the locally constrained vertex sum, including
+its action on flux excitations. Commutation only on a global flat
+subspace would be insufficient. The distinction matters even for
+two-dimensional twisted doubles \cite{fuente}.
+
+For the ordinary two-dimensional quantum double and the Davies
+dynamics studied in \cite{lucia}, a system-size independent gap
+is already known. Here we bound quantum storage in higher dimensions
+without requiring relaxation of the classical configuration.
+The general higher-dimensional estimate of \cite{douglas} allows
+a lifetime exponential in $L$ up to logarithmic corrections to the
+exponent in three dimensions.
+
+\paragraph{Why fixed abelian shifts do not suffice.}
+Take the ordinary model on a simple cubic torus with all $J_v>0$
+and a nonabelian group. Even an arbitrary relabeling of each edge's
+basis by an abelian group cannot express this Hamiltonian as a
+function of mutually commuting phase-decorated fixed translations
+and commuting diagonal checks in that basis.
+Indeed, let $T$ be the subgroup of shifts generated by the
+hypothetical translations. Their algebra has matrix elements only
+within $T$-cosets. Since each translation also commutes with the
+Hamiltonian, the support of its matrix elements is invariant under
+simultaneous translation of both indices by any $t\in T$.
+
+Fix $y=g_v x$ with $g\ne 1$ and choose a shared edge $e$ of $v$
+and $w$. For any $h$, $t=h_w x-x$ belongs to $T$ in the relabeled
+coordinates. The pair $x+t,y+t$ still differs on precisely the
+star of $v$. Thus it must arise by a single gauge change at $v$,
+since the distinct stars have distinct supports. On another edge
+of that star, $t$ is zero, so the change has to be the same $g$.
+As $h$ varies, $(x+t)_e$ visits every edge value. It follows that
+the action of $g$ at $e$ is a fixed translation, with displacement
+$y_e-x_e$, on all edge values. This holds for every $g$ and would
+make the faithful regular edge permutations commute, a contradiction.
+The argument concerns relabeling and phases. It does not classify
+arbitrary quantum changes of basis.
+
+\paragraph{Basis convention for the extensions.}
+Whenever a full matrix basis is used below, it is one fixed
+basis on $\mathbb C^{|G|}$ copied to every edge, independent
+of size. One can equally use bases with uniformly bounded
+upper and lower singular values in the Hilbert--Schmidt
+metric. Mere linear independence is insufficient. For
+$K=0$ on qubit edges the four jumps $I$ and
+$(I+\delta P)/\sqrt{1+\delta^2}$ for $P=X,Y,Z$ form a basis
+at any $\delta>0$, but their dissipator is only
+$\delta^2/(1+\delta^2)$ times the Pauli dissipator.
+Taking $\delta=e^{-m}$ would leave a qubit almost untouched
+for polynomial times.
+
+\subsection{Couplings between vertex checks}
+
+There is a variant for bounded local functions of several commuting
+checks, including products of adjacent vertex projectors.
+It needs a stronger bath assumption than the diagonal floor above.
+
+\begin{proposition}\label{prop:interaction}
+Use a uniformly bounded number of mutually commuting Hermitian
+checks $S_{v,j}$ per vertex satisfying the matrix-element support in
+\eqref{eq:gaugeK}, together with diagonal checks commuting with
+them all. Take $K$ to be a sum of uniformly bounded local real
+functions of bounded lists of these checks, with bounded incidence
+and range counting the full supports of every input check and
+the incident stars at the vertices involved.
+Assume \eqref{eq:gaugefloor} with a full one-edge matrix basis on
+the left. Then Theorem~\ref{thm:gauge} still holds.
+\end{proposition}
+
+The proof follows from the block argument in
+Section~\ref{sec:gaugerobust} with no defects.
+It allows arbitrary bounded local matrices satisfying the
+commutation and support hypotheses.
+
+\paragraph{A failed extension of the projection lemma.}
+An arbitrary term moving two coordinates can break
+\eqref{eq:gaugeQ}'s commutation argument. For the weight proportional
+to $I+\tfrac12 X_1X_2$ on two qubits, let $Q_i$ be the weighted
+projection onto matrices diagonal in the $i$th computational bit.
+Then $Q_2Q_1(X_1)=X_1/4$, whereas $Q_1Q_2(X_1)=X_2/2$.
+This example has commuting interactions. The failure concerns the
+choice of projections. The proposition uses a different algebra.
+For general commuting Hamiltonians, an arbitrary family of
+low-cost paths need not provide a complete set of coordinates with
+the commutation properties used here.
+
+\section{Weak perturbations with couplings between checks}
+\label{sec:gaugerobust}
+
+A local gauge change may carry different complex amplitudes in
+different flux backgrounds. Some of those amplitudes can vanish.
+We first separate a vertex operator into its individual changes
+of frame. For the perturbation argument the crucial property is
+that each change acts on the path coordinates by a permutation
+wherever its amplitude is nonzero.
+
+Use a fixed connected periodic graph in three dimensions, with
+finitely many vertex and edge types modulo translations, and take
+the quotient by $L\mathbb Z^3$. Explicitly, the vertices of the
+cover are $(x,i)$ with $x\in\mathbb Z^3$ and $i$ in a fixed finite
+set. Edges are the translates of a fixed finite list. We take the
+graph loopless. This includes the cubic three-torus and fixed
+periodic triangulations. The graph carries the geometry. Neither
+energies nor rates need to respect the translations.
+
+\begin{theorem}\label{thm:gaugerobust}
+Let $K_0$ be a sum of uniformly bounded local real functions of
+mutually commuting local Hermitian checks. A check is diagonal or
+is assigned to one vertex $v$ and satisfies the matrix-element
+condition of \eqref{eq:gaugeK} there. All checks commute on the
+full edge tensor product. There are boundedly many checks per
+vertex or edge. Count the support of each function using every
+check it calls, including the full incident star for each vertex
+check. Use uniform range and incidence bounds, with boundedly
+many inputs per function. No fixed finite list of matrices or
+phase separation is required. Take
+\[
+   K=K_0+\sum_{i\in I}V_i .
+\]
+The $V_i$ are arbitrary Hermitian operators of bounded range and
+incidence, $\|V_i\|\le\lambda$. Use the Gibbs weight for the true
+$K$. Require stationarity for the true Gibbs state in one of
+the following cases. The noise may satisfy \eqref{eq:gaugefloor}
+with a full one-edge matrix basis and a polynomial comparison
+constant. Alternatively it may include independent fully resolved
+jumps of that basis at every frequency, with rate at least
+$g e^{-a|d|}$ for fixed $g,a>0$.
+A third possibility uses the Gaussian jumps of
+Section~\ref{sec:gaugebath} formed with the true $K$, for every
+element of the full basis, with measure bounded below by
+$c e^{-|r|}dr$ for a fixed $c>0$.
+For a sufficiently small fixed $\lambda_0>0$, all
+$\lambda\le\lambda_0$ and any fixed $\varepsilon>0$, the channel is
+within diamond distance $\varepsilon$ of an entanglement-breaking
+channel at all times above a polynomial in $L$.
+\end{theorem}
+
+Here $\lambda$ is measured in units of temperature and the threshold
+depends on the uniform norms, ranges and incidence of all
+unperturbed terms and checks, and on the
+perturbation range and incidence caps fixed in advance.
+Fix also a constant $\alpha>1/2$ for the imaginary-time
+estimate below before choosing the threshold.
+The perturbation can be
+extensive in total norm. The proof has three parts. A positive
+expansion represents the thermal weight by a mixture with separated
+defects. Cutting the defective edges gives a tree of components and
+defects. A recursion pays for the largest sum of defect sizes down
+a branch, even when the tree contains many more defects in total.
+
+\subsection{A positive expansion and the cost of a prescribed family}
+
+We give a Bernoulli version of the positive expansion
+of \cite[section on weak noncommuting interactions]{screening}.
+Join two perturbation indices if the minimum graph distance
+between endpoints of their support edges is at most $R_0$.
+Choose this fixed constant greater than two and large enough to
+cover each support diameter and twice the diameter of any term of
+$K_0$, with a fixed extra collar. This index graph has bounded
+degree $\Delta$. A cluster $\gamma$ is a nonempty connected index
+set of size $k_\gamma$. Let $B_\gamma$ be the union of its
+perturbation support edges and $T_\gamma$ their endpoints.
+Discard scalar perturbations. A collection is compatible if its
+clusters are disjoint and nonadjacent.
+
+There is a decomposition into normalized states
+$\tau=\sum_\Gamma p'_\Gamma \tau_\Gamma$ over compatible collections,
+with
+\begin{equation}\label{eq:gaugemix}
+ \tau_\Gamma\ \propto\
+ e^{-K_0/2}\Big(\prod_{\gamma\in\Gamma}Q_\gamma\Big)e^{-K_0/2},
+ \qquad 2^{-k_\gamma} I\le Q_\gamma\le 2^{k_\gamma}I .
+\end{equation}
+Given any sufficiently small constant $p>0$, one can choose
+$\lambda_0>0$ so that for every specified compatible family $F$,
+\begin{equation}\label{eq:gaugeprescribed}
+ \sum_{\Gamma\supseteq F}p'_\Gamma\tau_\Gamma
+       \le \big(2p/(1-p)\big)^{\sum_{\gamma\in F}k_\gamma}\tau .
+\end{equation}
+The matrix inequality is essential for an input that favors a
+rare collection.
+
+Here are details including the dependence on locality. Set
+$P(S)=e^{K_0/2}e^{-K_0-\sum_{i\in S}V_i}e^{K_0/2}$ and
+$W(S)=\sum_{T\subseteq S}(-1)^{|S|-|T|}P(T)$.
+The ordered exponential series has insertions
+$e^{sK_0}V_i e^{-sK_0}$ for $|s|\le1/2$. Only terms of $K_0$
+touching the support of $V_i$ contribute. Each insertion has norm
+at most $C\lambda$ and bounded support. Inclusion and exclusion
+retains just the words using every index at least once. Summing
+over multiplicities with the simplex factorial gives
+$\|W(S)\|\le(e^{C\lambda}-1)^{|S|}$. Disconnected sets factor
+over their components, since the insertions commute between them.
+For $0<p<1/3$ independently occupy the indices with probability
+$p$. Write $U$ for the occupied set and $\Gamma$ for its components.
+Put
+\[
+       Q(U)=\sum_{S\subseteq U}p^{-|S|}W(S).
+\]
+By inclusion probabilities, $\mathbb E Q(U)=P(I)$. By factorization
+$Q(U)=\prod_{\gamma\in\Gamma}Q(\gamma)$. We claim that, for small
+enough $\lambda$ at fixed $p$ and every $i\in U$,
+\[
+     \tfrac12 Q(U\setminus\{i\})\le Q(U)\le 2Q(U\setminus\{i\}).
+\]
+Indeed $Q(\varnothing)=I$. Grouping the terms containing $i$
+by their component $\gamma$ at $i$ gives
+\[
+  Q(U)-Q(U\setminus\{i\})=
+       \sum_{\substack{\gamma\subseteq U\ {\rm connected}\\i\in\gamma}}
+           p^{-k_\gamma}W(\gamma)\,Q(U\setminus N[\gamma]),
+\]
+with $N[\gamma]$ the closed neighborhood. The factors in each
+summand commute. By induction
+$0<Q(U\setminus N[\gamma])\le
+2^{(\Delta+1)k_\gamma}Q(U\setminus\{i\})$.
+Thus the difference is bounded above and below by plus and minus
+$Q(U\setminus\{i\})$ times
+\[
+   \sum_{k\ge1}\max(2,\Delta)^{2k}
+   \big(2^{\Delta+1}(e^{C\lambda}-1)/p\big)^k .
+\]
+The count follows by depth-first traversals of spanning trees.
+Taking this sum below $1/2$ completes the induction.
+
+Use $Q_\gamma=Q(\gamma)$, undo the sandwich and absorb traces into
+the probabilities, obtaining \eqref{eq:gaugemix}. Deleting a
+specified compatible family from a collection is injective.
+The ratio of Bernoulli probabilities before and after deletion
+is $(p/(1-p))^{\sum k_\gamma}$ over the specified family.
+The commuting positive factors removed before sandwiching cost
+at most $2^{\sum k_\gamma}$ by the claim. This proves
+\eqref{eq:gaugeprescribed}.
+
+\subsection{A tree after cutting the defective edges}
+
+Call $B_\gamma$ the defective edges of $\gamma$.
+Choose $s=\lceil C_\xi(1+\log L)\rceil$ for a fixed small tolerance
+$\xi>0$. First consider only collections with
+$k_\gamma\le s$. For sufficiently large $L$, each $T_\gamma$
+lies in a coordinate box $D_\gamma$ of side $C k_\gamma<L/4$,
+possibly across the periodic seam. Choose a box by a fixed rule.
+Delete all defective edges, retaining isolated vertices.
+Make a bipartite graph whose nodes are the surviving connected
+components and the clusters. Join a component to a cluster once
+if it meets $T_\gamma$. Figure~\ref{fig:gaugecut} shows the
+construction for nested shells.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\begin{scope}
+  \draw[thin] (0,0) rectangle (6.15,3.35);
+  \node at (4.77,2.88) {$C_0$};
+  \draw[densely dashed,thick] (.42,.35) rectangle (3.65,2.93);
+  \node[fill=white,inner sep=2pt] at (1.19,2.93) {$\gamma_1$};
+  \node at (2.03,2.43) {$C_1$};
+  \draw[densely dashed,thick] (1.25,.81) rectangle (2.81,1.90);
+  \node[fill=white,inner sep=2pt] at (2.03,.81) {$\gamma_2$};
+  \node at (2.03,1.40) {$C_2$};
+  \draw[densely dashed,thick] (4.16,.81) rectangle (5.72,1.90);
+  \node[fill=white,inner sep=2pt] at (4.94,.81) {$\gamma_3$};
+  \node at (4.94,1.40) {$C_3$};
+\end{scope}
+\begin{scope}[shift={(7.45,0)}]
+  \tikzset{component/.style={circle,draw,inner sep=2.7pt},
+           defect/.style={rectangle,draw,densely dashed,inner sep=3pt}}
+  \node[component] (ext) at (0,1.67) {$C_0$};
+  \node[defect] (out) at (1.25,2.55) {$\gamma_1$};
+  \node[component] (inner) at (2.43,2.55) {$C_1$};
+  \node[defect] (in) at (3.61,2.55) {$\gamma_2$};
+  \node[component] (small) at (4.79,2.55) {$C_2$};
+  \node[defect] (sib) at (1.25,.79) {$\gamma_3$};
+  \node[component] (other) at (2.43,.79) {$C_3$};
+  \draw (ext)--(out)--(inner)--(in)--(small);
+  \draw (ext)--(sib)--(other);
+\end{scope}
+\end{tikzpicture}
+\caption{A slice through three separated shells of deleted edges
+(left) and their incidence tree (right). The exterior component is
+$C_0$. A path to $C_2$ pays for clusters $\gamma_1,\gamma_2$.
+The cost for $\gamma_3$ occurs on a different branch.}
+\label{fig:gaugecut}
+\end{figure}
+
+\begin{lemma}\label{lem:gaugetree}
+This incidence graph is a tree. It has a component root $C_0$
+such that all clusters descending strictly from a cluster $\gamma$
+have their endpoints inside $D_\gamma$. The component $C_0$
+contains a vertex incident to no defective edge.
+\end{lemma}
+
+\begin{proof}
+The graph is connected by construction. For any $\gamma$, any
+two vertices of $T_\gamma$ can be joined while avoiding every
+other cluster's defective edges. Indeed they are linked by a chain
+of pairs at distance at most $R_0$, and shortest paths for the
+pairs cannot meet another cluster's endpoints.
+
+Suppose a cycle traverses $C,\gamma,C'$.
+In the original lattice the cut of $C$ consists of defective edges.
+The subset $F_\gamma$ of that cut in $B_\gamma$ has even
+intersection with every elementary square, because a square can
+meet edges of at most one cluster. It is itself a cut. To see
+this, its intersection parity vanishes on one straight winding
+loop in each direction chosen outside $D_\gamma$. Every closed
+walk reduces to sums of these loops modulo square boundaries
+and backtracks, by commuting successive coordinate steps using
+squares. Thus path parity from a fixed origin defines a vertex
+function with gradient $\mathbf 1_{F_\gamma}$ modulo two.
+Between $C$ and $C'$ there is a path using no defective edges
+except those of $\gamma$, hence crossing $F_\gamma$ an odd number
+of times. Going around the other part of the cycle gives a path
+avoiding $B_\gamma$ altogether. This contradicts path parity.
+
+Removing the node $\gamma$ from the tree gives precisely the
+components of the lattice with only $B_\gamma$ deleted. This
+follows from the path observation in the first paragraph.
+There is one exterior branch containing all vertices outside
+$D_\gamma$, since the exterior of that box is connected.
+These exterior branches, one per cluster, intersect pairwise.
+Otherwise two clusters would each be outside the other's exterior
+branch. Start outside both boxes and follow a path until it first
+meets either cluster's endpoints. That endpoint is connected to
+the exterior while avoiding the other cluster, a contradiction.
+Pairwise intersecting subtrees of a finite tree have a common
+node. Indeed, root the tree anywhere and choose among their
+nearest nodes to this root one of greatest depth. The path from
+the root to each pairwise intersection shows that this node lies
+in all subtrees. It must be a component node $C_0$, since every
+cluster is missing from its own exterior branch. This gives the
+claimed nesting. For the empty collection use the sole component.
+
+Finally, if all vertices of $C_0$ met defective edges, connectivity
+and separation would put them in a single $T_\gamma$ and $C_0$
+would be a leaf. Then the exterior branch for $\gamma$ would consist
+only of $C_0$, which is impossible since $T_\gamma$ lies inside
+$D_\gamma$.
+\end{proof}
+
+\paragraph{Periodic graphs.}
+The tree proof extends with the following details. Fix one vertex
+type as anchor and choose paths in the cover from the other types
+in a cell to its anchor and from that anchor to each positive
+coordinate neighbor's anchor. Translate these choices. For every
+edge choose a replacement path going via the two cell anchors and
+a bounded route between them on the anchor grid. The edge and
+its replacement form a bounded closed walk. The four anchor paths
+for each square also form a bounded closed walk. Take $R_0$ larger
+than all these lengths, as well as the support collars used below.
+
+Choose $D_\gamma$ to contain the cells of $T_\gamma$ with a
+fixed extra margin larger than the excursions of the chosen paths.
+All vertices in cells outside the box are connected to one another
+avoiding $B_\gamma$, using their anchors and the connected
+exterior in the cubic cell grid. The paths may enter the added
+margin. Each of the bounded closed walks meets at most one cluster,
+so $F_\gamma$ has even parity on it. For any closed walk replace
+its edges by their anchor routes. The connectors to an anchor
+cancel modulo two, and the resulting grid walk reduces by squares
+to the winding generators. For each generator choose an anchor
+route outside the box. This proves the same cut identity and
+the rest of Lemma~\ref{lem:gaugetree} follows unchanged.
+
+Call a collection good if all cluster sizes and all sums of cluster
+sizes on paths from $C_0$ are at most $s$. By taking $p$ small and
+then $C_\xi$ large,
+\begin{equation}\label{eq:gaugebad}
+ \sum_{\Gamma\ {\rm bad}}p'_\Gamma\tau_\Gamma\le \xi\tau .
+\end{equation}
+Indeed there are at most $C L^3 C_1^k$ candidate chains of total
+size $k$, including oversized single clusters. For fixed sizes,
+the first index has $O(L^3)$ choices. The next cluster starts
+in the preceding box and has at most $C k_{\rm prev}^3$ choices
+of starting index by bounded incidence. Count each connected
+cluster from its starting index as above. The product of these
+polynomial factors is at most exponential in the total size,
+and the number of compositions of $k$ is at most $2^k$.
+Sum \eqref{eq:gaugeprescribed} over the chains.
+The count permits many nested components and makes no estimate
+based on the volume enclosed by a cluster.
+
+\subsection{The algebra on a defect and its neighboring vertices}
+
+Take a good collection. Discard unused checks. Call an energy
+term of $K_0$ collected by $\gamma$ if its declared support meets
+$B_\gamma$, and let $K_{0,\gamma}$ be their sum. Let $V_\gamma$
+be all vertices within a fixed distance $r_*$ of $T_\gamma$,
+large enough to include every vertex called by the collected terms.
+Take $R_0$ large enough in advance that these sets are separated
+by more than twice all fixed support diameters plus two. In
+particular the sets of collected terms are disjoint. Every vertex
+whose check can touch $B_\gamma$ belongs to $V_\gamma$. Use one
+block $b=\gamma$ for $V_\gamma$ and its defective edges. Every
+remaining vertex is a separate block $b=v$ with $k_v=1$.
+
+Each component meeting $V_\gamma$ meets $T_\gamma$. Follow a
+shortest path to $T_\gamma$ until first reaching an endpoint.
+No earlier edge can be defective. The root component $C_0$
+contains a vertex $r_0$ outside all $V_\gamma$. Otherwise by
+separation and connectivity it lies inside one $V_\gamma$, so
+it meets no other cluster's endpoints. It is then a leaf and
+is the entire exterior branch for $\gamma$, impossible since
+$V_\gamma$ lies in $D_\gamma$ after increasing its fixed margin.
+
+Write a vertex check $S_{v,j}$ as $\sum_g T_{v,j,g}$ with
+\[
+  T_{v,j,g}|x\rangle
+  =\langle g_v x|S_{v,j}|x\rangle\,|g_v x\rangle .
+\]
+Different $g$ give different outputs. Each summand acts within
+the declared support, and taking adjoints replaces $g$ by $g^{-1}$.
+For distinct vertices $v,w$ and fixed $x$, all the configurations
+$g_v h_w x$ are distinct as $(g,h)$ varies. Indeed a product of
+frame changes fixing every edge and equal to the identity at a
+third vertex is trivial, by propagating the identity along paths.
+Here and below take $L$ large enough for at least three vertices.
+Since the two frame permutations commute, comparing coefficients
+in $[S_{v,j},S_{w,l}]=0$ gives
+\[
+       [T_{v,j,g},T_{w,l,h}]=0
+\]
+for every pair. The same argument gives commutation with every
+diagonal check. This step uses the commutation on all configurations.
+
+Let $\mathcal B_b$ be the unital matrix $*$-algebra generated by
+these summands at the vertices of $b$. For $b=\gamma$ also include
+the one-edge matrix units on $B_\gamma$ and all diagonal checks
+called by the collected terms. The algebras for distinct blocks
+commute, by coefficientwise commutation and the support collars.
+Each algebra acts on a set $Y_b$ of at most $C k_b$ edges.
+Define $H_\gamma$ by
+\[
+   e^{-H_\gamma}=e^{-K_{0,\gamma}/2}Q_\gamma e^{-K_{0,\gamma}/2}.
+\]
+The insertion formula places $Q_\gamma$ in $\mathcal B_\gamma$,
+hence $H_\gamma\in\mathcal B_\gamma$, and the two bounds on
+$Q_\gamma$ give $\|H_\gamma\|\le C k_\gamma$. Every check called
+by an uncollected term commutes with $H_\gamma$. It commutes
+with all collected energy terms and avoids $B_\gamma$.
+
+Write $\mathcal S_b$ for the list of vertex checks in $b$ called
+by uncollected terms, augmented by $H_\gamma$ if $b=\gamma$.
+All these checks commute and $\mathcal S_b\subset\mathcal B_b$.
+The remaining diagonal checks, those called by uncollected terms,
+commute with every block algebra. The member weight is exactly
+\[
+  \tau_\Gamma\propto e^{-K_\Gamma},\qquad
+  K_\Gamma=\sum_\gamma H_\gamma+
+             \sum_{\ell\ {\rm uncollected}} f_\ell .
+\]
+Here $f_\ell$ denotes one original energy term. This representation
+allows interactions between checks in different blocks.
+
+\subsection{A recursion keeping the values of the checks}
+
+Use a spanning tree in each surviving component. Its root is
+$r_0$ for $C_0$, and in every other component $C$ choose a root
+$r_C\in T_\gamma$ in its parent cluster. Use the $t_v,h_e$
+coordinates separately in those components and include the
+ordinary labels on all defective edges. Assign $t_v$ to the block
+of $v$, each $h_e$ to the block of its component root, and each
+defective edge label to its own cluster. These coordinates
+separate the configuration basis.
+
+Make a rooted tree of blocks starting at $r_0$. In each component
+attach its other single vertices and its child clusters to the
+block of its root. A cluster may contain vertices in several
+components, all incident to it. Thus every generator $T$ of
+$\mathcal B_b$ listed above fixes coordinates outside the subtree
+at $b$ and satisfies for every coordinate $i$
+\begin{equation}\label{eq:gaugesemi}
+             T P_{ig}=P_{i,\pi_i(g)}T
+\end{equation}
+for some permutation $\pi_i$ of $G$. Indeed on surviving edges
+a nonroot frame change affects only its own $t_v$. At a component
+root it acts by a fixed left multiplication on the $t_v$ and by
+conjugation on the $h_e$ of that component. On defective edges a frame change acts by left or right
+multiplication. Matrix units implement a substitution on just one initial label,
+which extends to a permutation. Diagonal generators use the
+identity. The amplitudes play no role in this identity.
+The sum of the $k_b$ down a branch is at most $s+2$.
+
+For a subtree $T$ let $\mathcal M_T$ be generated by all its
+block algebras and coordinate projectors. Let
+\[
+    \mathcal N_T=
+        \operatorname{alg}\big(\mathcal M_T',
+                    \mathcal S_a\ (a\in T)\big).
+\]
+The prime denotes commutant. Include the full reference matrix
+algebra in the commutant. For the complete tree the system part
+$\mathcal A_\Gamma$ of $\mathcal N_T$ is abelian. Indeed
+$\mathcal M_T'$ on the system is diagonal since the coordinates
+separate configurations. It commutes with all the listed checks,
+which also commute among themselves. Moreover
+$\mathcal A_\Gamma$ commutes with $\tau_\Gamma$.
+Keeping the check values in $\mathcal N_T$ allows classical
+correlations between different branches.
+
+For a fixed $O$ let $d_T(W)$ be the squared distance to
+$\mathcal N_T$ in the norm $\|X\|_W^2=\Tr(WX^\dagger X)$.
+For a subtree rooted at $b$ use the weight $W$ obtained from
+$\sigma_\Gamma=\tau_\Gamma\otimes I_R/d_R$ by omitting every
+energy term in $K_\Gamma$ calling a check in a strict ancestor's
+list, keeping the normalization scalar fixed. Count $H_\gamma$
+as calling itself. Further omit terms calling $\mathcal S_b$ to
+get $W'$, the weight for each child. All terms commute, and
+the total norm removed at this step is at most $C k_b$. Hence
+$W,W'$ compare in both directions by $e^{C k_b}$.
+
+Let $T_j$ be the child subtrees and $\mathcal D_b$ the algebra
+of coordinates assigned directly to $b$. In the $W'$ norm
+consider the orthogonal projections onto
+\[
+       \mathcal N_{T_j}\quad(\text{each } j),\qquad
+       \mathcal D_b',\qquad \mathcal B_b' .
+\]
+They are precisely the Hilbert--Schmidt orthogonal projections.
+In fact $W'$ belongs to every one of the displayed algebras.
+Each remaining energy term uses only checks in the relevant child
+or commuting with that child's entire $\mathcal M_{T_j}$, and
+commutes with the current moves and coordinates. The Hilbert--Schmidt
+projection onto a unital matrix algebra is the average over
+conjugations by unitaries of its commutant. These are isometries
+for $W'$ when $W'$ belongs to the algebra.
+
+We prove that the projections commute and that their simultaneous
+range lies in $\mathcal N_T$. Distinct child algebras
+$\mathcal M_{T_j}$ commute, by \eqref{eq:gaugesemi}. They also
+commute with $\mathcal D_b$. This gives the desired commutations
+except for the last projection, since
+$\mathcal N_{T_j}'\subseteq\mathcal M_{T_j}$.
+
+To handle the last projection let $\mathcal L_b$ denote the
+Hilbert--Schmidt positive operator
+\[
+       \mathcal L_b(X)=\sum_U[U^\dagger,[U,X]],
+\]
+using the specified adjoint-closed generators of $\mathcal B_b$.
+Its kernel is $\mathcal B_b'$. For each child, $\mathcal M_{T_j}'$
+is invariant under $\mathcal L_b$. Indeed $UXU^\dagger$ and
+$U^\dagger XU$ commute with the child's moves whenever $X$ does,
+and with its coordinates whenever $X$ does, by
+\eqref{eq:gaugesemi}. The same reasoning applies to
+$U^\dagger U$ and $UU^\dagger$ by using $X=I$. It also proves
+invariance of $\mathcal D_b'$. Thus the kernel projection
+commutes with the projections to those spaces. It preserves
+$\mathcal N_{T_j}$ as well. Every element there has form
+$\sum_\lambda P_{j,\lambda}X_\lambda$, where $P_{j,\lambda}$
+are joint spectral projectors of the checks listed in that subtree
+and $X_\lambda\in\mathcal M_{T_j}'$. The kernel projection is an
+average over unitaries of $\mathcal B_b$ commuting with the
+$P_{j,\lambda}$. This proves all the projection commutations.
+
+An element in all child ranges has the form
+\[
+     \sum_{\boldsymbol\lambda}
+        \Big(\prod_j P_{j,\lambda_j}\Big)X_{\boldsymbol\lambda},
+       \qquad X_{\boldsymbol\lambda}\in
+                 \bigcap_j\mathcal M_{T_j}' .
+\]
+To see this, split by the joint centers of the commuting child
+algebras $\mathcal M_{T_j}$. The element respects this splitting
+since each center commutes with its child's entire target.
+In each sector the simple child algebras act on separate tensor
+factors, with a possible common multiplicity space. Each child
+target restricts its factor to the span of that child's joint
+check projectors. Combining the factors and sectors gives the
+display. If the element also lies in the last two ranges, apply
+their projections to the display. The products of projectors
+pass through both averages and the coefficient matrices stay in
+all child commutants. The resulting coefficients also belong to
+$\mathcal D_b'\cap\mathcal B_b'$ and hence to $\mathcal M_T'$.
+This proves the simultaneous-range assertion, including leaves.
+
+Bound the squared distance to the intersection by the sum of the
+individual squared distances. For the direct coordinates use
+pinching as in Lemma~\ref{lem:gaugeproj}. For the last projection
+average over all unitaries of $\mathcal B_b$ and use convexity,
+without any lower bound on nonzero eigenvalues of $\mathcal L_b$.
+It follows that
+\begin{align}
+ d_T(W)\le e^{C k_b}\bigg(&\sum_j d_{T_j}(W')
+     +\sum_{i\text{ assigned to }b,\,g}\|[P_{ig},O]\|_{W'}^2
+     +\sup_{U\in\mathcal B_b\ {\rm unitary}}\|[U,O]\|_{W'}^2\bigg).
+ \label{eq:gaugerecurse}
+\end{align}
+Iterating costs at most $e^{C(s+2)}$ on each term, including
+comparison of its weight back to $\sigma_\Gamma$. Each source term
+appears once.
+
+A surviving walk has length $O(L^3)$ for the chosen coordinates.
+Each prefix commutes with all uncollected terms unless they call
+a vertex at an endpoint, and with $H_\gamma$ unless an endpoint
+belongs to $V_\gamma$. This follows from the gauge cancellation on
+the walk for each generator and avoidance of defective edges.
+Thus \eqref{eq:gaugepath} applies with a factor $e^{Cs}$.
+
+Any unitary in $\mathcal B_b$ expands in the full product basis
+on $Y_b$ with coefficient sum at most $e^{Ck_b}$ by tensoring
+the fixed inverse basis map. A prefix or suffix has ordinary norm
+at most $e^{Ck_b}$. Each prefix also has right multiplication cost
+at most $e^{Cs}$ in the member weight. Indeed at most $C k_b$
+uncollected terms meet $Y_b$. For a cluster block, no other
+cluster term meets it by separation. For a single vertex only
+boundedly many cluster terms can meet it, each of norm $O(s)$.
+Conjugation by the half Gibbs weight therefore costs $e^{Cs}$
+for the entire prefix. This would be too expensive if charged
+anew for each edge. Telescoping each product and summing the
+$O(L^3)$ block and coordinate costs yields
+\begin{equation}\label{eq:gaugegood}
+ \inf_{B\in\mathcal A_\Gamma\otimes\End(R)}
+ \|O-B\|_{\sigma_\Gamma}^2
+ \le L^{O_\xi(1)}\sum_P\|[P,O]\|_{\sigma_\Gamma}^2 ,
+\end{equation}
+where $P$ ranges over the bare one-edge basis. This estimate is
+uniform over good collections, including arbitrary phases and
+zero entries in the vertex checks.
+
+\paragraph{The clean coupled case.}
+For Proposition~\ref{prop:interaction} use the empty collection
+on any connected graph. The only nodes are the root and its single
+vertex children. Every block has bounded size. The sum of unitary
+costs charges each edge boundedly often by bounded incidence.
+Coordinate walks contribute the weights from \eqref{eq:gaugepath}
+up to a fixed factor. At each prefix only energy terms calling an
+endpoint can fail to commute. The case of two vertices has bounded
+size by bounded degree. Use Lemma~\ref{lem:gaugeentropy} with the
+full one-edge basis. The abelian target commutes with $\tau$, so
+one can use the measure-and-prepare channel of
+Theorem~\ref{thm:gauge} for its minimal projections, refining
+them within each joint block if needed. For the orbit improvement,
+average the channels associated to the different trees and apply
+Cauchy--Schwarz to their errors as in the path bound. This proves
+the proposition.
+
+\subsection{Using the true bath and the true input}
+
+\begin{proof}[Completion of Theorem~\ref{thm:gaugerobust}]
+Use the notation of Section~\ref{sec:gaugefrequencies}, with
+the full one-edge basis. Set $z=1/2+iv$ and
+$O=(V\rho V^\dagger)^z\sigma^{-z}$.
+Then $O\sigma O^\dagger=V\rho V^\dagger$.
+Expand only the middle weight into the thermal mixture. The bad
+members contribute at most $\xi V\rho V^\dagger$ in matrix order
+by \eqref{eq:gaugebad}. For each good member replace $O$ by the
+orthogonal approximation in \eqref{eq:gaugegood}. Its contribution
+is separable since $\mathcal A_\Gamma$ is abelian and commutes
+with $\tau_\Gamma$. The total trace is at most one by
+orthogonality. Undo the system rotation $V$ and average the
+approximations over $V$ and $v$, using density $w$.
+Cauchy--Schwarz in the averaged weighted norms gives trace
+error at most
+\[
+ \xi+2\sqrt{L^{O_\xi(1)}
+       \mathbb E_V\int w(v)\sum_A f_A^V(v)^2\,dv}.
+\]
+Indeed $\|O\|_\sigma=1$, and the sum of the good members'
+commutator costs is bounded by that of the full weight.
+For a direct comparison the expectation costs at most
+$\operatorname{poly}(L)\cI$ by \eqref{eq:gaugeent}.
+Otherwise use \eqref{eq:gaugecost} with $m=O(L^3)$ and
+$M=C_\xi'(1+\log L)$, large enough that the tail contributes at
+most $\xi$ to the trace error. Continue to time $t$ and average
+over comparison time. Since $\int_0^t\cI\,ds=O(L^3)$ for a
+system-sized reference, the output is within $3\xi$ of a
+separable positive operator of trace at most one for polynomially
+large $t$. Singular inputs follow by continuity.
+
+We recall why this suffices for diamond norm
+\cite[section on a thermal mixture and an encoded input]{screening}.
+For a pure input let $r$ be its reference marginal and $s$ the
+marginal of the separable approximation, with
+$\|s-r\|_1\le\eta=3\xi$. Filter the approximation on the reference
+by $\sqrt r\,s^{-1/2}$ on the support of $s$. Purifying before
+and after the filter bounds the trace cost by $2\sqrt\eta$,
+since the vector difference has squared norm at most
+$\|\sqrt s-\sqrt r\|_2^2\le\|s-r\|_1$.
+For the last inequality test $s-r$ against the sign of
+$\sqrt s-\sqrt r$ and use the eigenbasis of that difference.
+The resulting marginal $\sqrt r\,\Pi_s\sqrt r\le r$ misses
+trace at most $\eta$. Fill with a product state. Any separable
+state with the exact marginal is obtained from the pure input by
+a measure-and-prepare channel, using the transposes of
+$r^{-1/2}r_jr^{-1/2}$ in its Schmidt basis for a decomposition
+$\sum_j\omega_j\otimes r_j$ with states $\omega_j$ and
+$\sum_j r_j=r$. Complete the measurement off the support.
+
+For an unnormalized Choi matrix, the diamond norm of a channel
+difference is the maximum of its trace pairing with $T$ over
+$\Tr r=1$, $r\ge0$, $-I\otimes r\le T\le I\otimes r$.
+This is trace norm duality for the purifications of $r$ obtained
+by filtering the unnormalized maximally entangled vector.
+The testers and the entanglement-breaking channels are compact
+convex sets. Each tester has an input-specific channel giving a
+pairing at most $2\eta+2\sqrt\eta$. The finite-dimensional minimax
+theorem therefore gives one channel for all testers at this error.
+Choose $\xi$ sufficiently small in terms of $\varepsilon$.
+The finitely many smaller sizes are covered by comparison to the
+normalized Hilbert--Schmidt norm with bounded condition
+number of the Gibbs weight, and projection to the scalar system
+algebra using the complete one-edge basis.
+\end{proof}
+
+\subsection{A bath with local couplings and spatially decaying tails}
+
+Exact frequency resolution for a noncommuting $K$ can produce
+spatially extended jumps. The comparison alternative in
+Theorem~\ref{thm:gaugerobust} also admits the following coherent
+choice from \cite{screening}. Use a full unitary matrix basis on
+each edge closed under adjoints up to phases, including adjoints
+explicitly at matched rates. For example use cyclic shifts and
+clocks and their products on an enumeration of $G$. For every
+basis member $P$ take one jump $J_P=e^{-K/4}P e^{K/4}$.
+With $B=\sum_P J_P^\dagger J_P$, add a Hamiltonian drift with
+matrix in the energy basis
+\[
+ F_{ij}=\tfrac{i}{2}\tanh((E_i-E_j)/4)\,B_{ij}.
+\]
+This is Hermitian. For $N=-B/2-iF$ one has
+$N\sqrt\tau=\sqrt\tau N^\dagger$ and
+$J_P\sqrt\tau=\sqrt\tau J_{P^\dagger}^\dagger$.
+Hence the generator preserves $\tau$, by substituting these
+identities in $\sum_P J_P\tau J_P^\dagger+N\tau+\tau N^\dagger$.
+
+The ordered expansion above expresses $e^{K/4}P e^{-K/4}$ at order
+$n$ as a sum of terms on at most $C(n+1)$ edges within distance
+$C(n+1)$ of $P$, of total norm at most $C(C\lambda)^n$.
+Expansion of each term in the product basis costs at most
+$e^{C'(n+1)}$ in coefficient sum. Apply the opposite similarity
+to this entire series to express $P$ in words of the actual jumps.
+Each jump costs a constant for left and right multiplication,
+since $\tau^{-1/2}J_P\tau^{1/2}=e^{K/4}P e^{-K/4}$.
+Taking $\lambda_0$ smaller if necessary, telescoping gives
+\[
+ \|[P,O]\|_\sigma\le C\sum_{n\ge0}2^{-n}
+ \left(\sum_{Q:\,\operatorname{dist}(P,Q)\le C(n+1)}
+                        \|[J_Q,O]\|_\sigma^2\right)^{1/2},
+\]
+where the distance refers to the original edges. Squaring and
+summing uses only an $O((n+1)^3)$ overlap factor at order $n$.
+Thus the comparison constant is uniform. The jump tails decay
+exponentially by the same expansion. For the drift the corresponding
+locality argument in \cite[section on imaginary time and two noise
+models]{screening} applies unchanged. It uses a real-time integral
+for the hyperbolic tangent with an exponentially decaying kernel.
+
+\section{Finite checks}
+\small
+
+\paragraph{Nonabelian gauge changes.}
+A calculation on an $S_3$ triangle used all $216$ edge configurations.
+The three vertex terms were independent Hermitian combinations of
+regular permutations, conjugated by the same diagonal phase matrix,
+with one vertex term set to zero away from trivial face product.
+For all three roots and all six projection orders the joint weighted
+projection agreed with direct weighted least squares. The largest
+entrywise discrepancy among the tested identities was below
+$2\times10^{-14}$. A separate generalized eigenvalue calculation
+in each output row gave $1.08085$ for the maximum ratio of the
+squared distance to the computational diagonal to the sum of
+squared bare edge-projector commutators. This is a finite test
+of the estimate. Its value concerns this instance alone. The two-qubit example
+above gave a largest entry of $1/2$ for the difference of the
+two projection orders.
+
+\paragraph{Defect geometry.}
+On a cubic torus of side $14$ we removed all $4096$ possible subsets
+of the edges incident to two well-separated vertices. All incidence
+graphs were trees. The counts for one, two and three surviving
+components were $3969$, $126$ and $1$. On a torus of side $57$
+the edge boundaries of concentric cubes of radii $5$ and $0$,
+and a separate single-vertex boundary, gave the tree in
+Figure~\ref{fig:gaugecut}. Here radius denotes maximum coordinate
+distance. The three boundaries had $726$, $6$ and $6$ edges.
+For a negative control we deleted two parallel winding sheets on a
+torus of side $12$. The incidence graph had one independent cycle.
+Each sheet violates the small-box hypothesis in the parity argument.
+These are tests of incidence for prescribed clusters. The
+grouping of perturbation indices into clusters on the enlarged
+graph is a separate hypothesis. A large enough grouping radius
+would merge the two prescribed boundaries.
+
+\paragraph{Weighted projections at a branch.}
+An eight-edge binary test used two chains of length four meeting
+at their initial vertex. The second edge of each chain carried
+noncommuting $Y$ and $Z$ fields in addition to the gauge terms.
+We formed the two weighted child projections directly by matrix
+inversion. With the root term removed, the tested projection and
+commutation identities agreed to within $10^{-14}$ per entry.
+With the root term retained the same two projection orders
+differed by $0.0070$ in a matrix entry. This tests the need to
+change the weight at the branch. The estimates for unbounded
+systems follow from the proofs above.
+
+\paragraph{Partial moves and interacting checks.}
+A separate branch test used a binary triangle with one defective
+edge attached to its root. A diagonal phase conjugated the three
+frame changes. The root move and one child move vanished on
+nonzero flux. The two child checks entered the energy both
+individually and through their product. Two noncommuting fields
+were present on the defective edge. On the resulting space of
+$256$ matrix coordinates the four projections commuted and were
+orthogonal in the reduced weight to within $10^{-10}$ per entry.
+Their common range had dimension eight inside a final abelian
+target of dimension sixteen. The minimum eigenvalue of the
+right side minus the left side in \eqref{eq:gaugerecurse}
+was above $-10^{-9}$, using $e^{\|H_\gamma\|}$ for the weight
+comparison. Using an unphased root permutation instead produced
+a commutator of maximum entry modulus $1.35345$ with a child
+check. Discarding that check from its target or retaining the
+parent energy produced weighted orthogonality residuals of
+$0.23581$ and $0.52965$, respectively. These tests concern the
+algebra at a branch, independently of the geometry used to
+locate the defects. The phase in this test is a diagonal change
+of basis and does not establish a nontrivial cocycle class.
+
+\paragraph{A local gap test.}
+A binary ring of six edges uses $K_0=-j\sum_e U X_{e-1}X_e U^\dagger$
+with $U=\exp(0.12i\sum_e Z_e Z_{e-1})$ and a perturbation
+$h\sum_e(0.72 Z_e+0.46 X_e)$. For each row of the table
+we computed the smallest three-edge box gap over all six boxes
+and all eight local pins, the maximum penalty of
+\eqref{eq:gaugeknabe}, and the smallest full gap over all
+$64$ label configurations. The last two columns exhibit both
+a successful comparison and an inconclusive one.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\hline
+$j$ & $h$ & Box gap & Penalty & Difference & Full gap\\
+\hline
+0.08 & 0    & 0.8990 & 0.0629 & 0.8362 & 0.8521\\
+0.08 & 0.03 & 0.8980 & 0.0654 & 0.8326 & 0.8521\\
+0.80 & 0.03 & 0.5447 & 4.1466 & $-3.6020$ & 0.1443\\
+\hline
+\end{tabular}
+\end{center}
+These finite results concern the auxiliary gap. They do not
+certify a thermodynamic perturbation threshold.
+
+\paragraph{Reproduction.}
+Run \texttt{./run experiments/gauge.py} for the finite-group
+and frequency checks, and \texttt{./run experiments/cavities.py}
+for the incidence and branch tests. The test with partial moves
+uses \texttt{./run experiments/twist.py}. Run
+\texttt{./run experiments/pinning.py} for the finite-size test.
+The calculations and proofs
+are part of an AI-assisted research project. The full argument
+has not been machine verified or peer reviewed.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{knabe}
+S. Knabe. Energy gaps and elementary excitations for certain
+VBS-quantum antiferromagnets.
+\href{https://doi.org/10.1007/BF01019721}{J. Stat. Phys.\
+\textbf{52}, 627 (1988)}.
+\bibitem{bullivant}
+A. Bullivant and C. Delcamp.
+Gapped boundaries and string-like excitations in $(3+1)$d gauge models
+of topological phases. \arxiv{2006.06536}.
+\bibitem{fuente}
+J. C. Magdalena de la Fuente, N. Tarantino and J. Eisert.
+Non-Pauli topological stabilizer codes from twisted quantum doubles.
+\arxiv{2001.11516}.
+\bibitem{lucia}
+A. Lucia, D. P\'erez-Garc\'ia and A. P\'erez-Hern\'andez.
+Thermalization in Kitaev's quantum double models via tensor network
+techniques. \arxiv{2107.01628}.
+\bibitem{douglas}
+S. Douglas and N. Mghirbi.
+The energy-barrier scale limits passive quantum memory for every local
+Hamiltonian. \arxiv{2612.34269}.
+\bibitem{screening}
+Thermal screening of quantum information in three-dimensional Pauli
+crystals. Companion manuscript, sections on the input-independent
+comparison channel and stationary entropy identity.
+\bibitem{patterns}
+How long can a material keep a pattern? Free energy relaxation and weak
+static fields. Companion manuscript, section on dissipation and small
+powers.
+\end{thebibliography}
+\end{document}

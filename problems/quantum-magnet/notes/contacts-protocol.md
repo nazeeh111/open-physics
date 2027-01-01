@@ -1,0 +1,9 @@
+# Thermal trajectories on folded sheets
+
+Fix the comparison before running the production paths. Take the two-level alternating binary contact grid of side 57 in either sign order, its all-plus control and a side-93 ordinary toric code. Start each experiment with an unknown qubit in the common plus space and an untouched Bell reference. Use the stated horizontal logical pair and mix the other logical qubit. Every physical X, Z and Y axis has Metropolis attempt rate one. Sample exact continuous-time paths by grouping the identical transition rates.
+
+Use 512 independent pseudorandom trajectories per setting with endpoint times 0, 1/8, 1/2, 2 and 8. Reuse each path at every endpoint, with direct majority and with deterministic syndrome descent at readout. The latter cycles physical qubits in construction order and X, Z, Y within each site, taking only moves that strictly lower energy. It stops on a sweep with no such move. Both tests are terminal observations of the sampled history. All choices of Pauli corrections depend only on the terminal check signs. Never feed an endpoint read back into storage.
+
+For each grid take inverse temperature times the check penalty divided by log(2) equal to 2, 3 and 4. Compare the toric code at the same values and also at 3, 4.5 and 6 to match maximum incident sum of penalties. State active qubit counts. Unused spectators on the smaller device can be pinned independently and have no effect on these paths. These are finite examples with ground-state initialization. No extrapolation to growing size, perturbed Gibbs preparation, or experimentally calibrated rates is intended.
+
+Run 20,000 independent reset-free bare-spin trajectories under the same three Pauli attempt rates with zero energy. Check their four endpoint frequencies against the analytical depolarizing law. Preserve the seed, path decisions, total events and energy totals for independent analysis.

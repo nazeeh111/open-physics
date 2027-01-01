@@ -1,6 +1,6 @@
 # Reading guide and claim audit
 
-This guide records the primary sources used in the six papers and the boundaries we checked. It distinguishes what a theorem proves from how we use it. The checks cover the stated comparisons. They do not certify every proof. The short identifiers below link directly to the papers. The cited version matters, especially for late 2026 preprints.
+This guide records the primary sources for the central claims and the boundaries we checked. It distinguishes what a theorem proves from how we use it. The checks cover the stated comparisons. They do not certify every proof. The short identifiers below link directly to the papers. The cited version matters, especially for late 2026 preprints.
 
 ## What would answer the question
 
@@ -90,7 +90,21 @@ The [reference paper](paper/sideinfo.pdf) uses [van Handel, version 2, Corollary
 
 The aiXiv records [2612.03289](https://aixiv.online/abs/2612.03289) and [2612.03003](https://aixiv.online/abs/2612.03003) were accessible only through indexed abstracts. The first reports related inverse-logarithmic density scaling, the second a deterministic hierarchy. Neither serves as a proof input.
 
-## What was and was not verified
+## The participation threshold and the controller
+
+[Hsieh, Li and Lin](https://arxiv.org/pdf/2510.09601) give the reduction to check weight five and qubit degree six in Theorem 1.1, building on [Hastings](https://arxiv.org/pdf/2102.10030). Their Theorem 7.1 is a distance–dimension bound. Its proof uses the logical count in Lemma A.3 and complementary choices of low incidence. Row weights, rates and code distances do not specify a thermal experiment. The claim in [the six-check paper](paper/incidence.pdf) is that a full commuting basis has an accessible ordering below the threshold, and that a reduction preserving local presentations in both directions can transfer a *thermal* estimate above it. No priority claim is made for the pair of integers five and six. The [weight-four classification](https://arxiv.org/html/2601.15446v1) in Section III.2 uses two incidences of each type. It does not decide whether a different four-body device with higher incidence works.
+
+The [nested-code proof](paper/rectangles.pdf) uses [Kalachev and Panteleev](https://arxiv.org/pdf/2501.01411) on maximally extendable product codes. In particular, the specialization with repeated factors needs the rank argument from the proof of Lemma 16. Independence of three draws cannot be assumed when one generator occurs in every factor. The manuscript spells out the specialization and uses explicit small-matrix tests in [rectangles.py](experiments/rectangles.py). The proof uses large constant design tables. The claimed benefit concerns the local implementation and transfer of the memory bound. Yuan's asymptotic parameters already go further in simultaneous capacity and storage scaling.
+
+[Programming](paper/program.pdf) asks whether the prescribed interactions can be selected inside the material. The switch argument includes costly program words in the Hilbert space. Imposing a constraint by removing words, or calculating a data lifetime with the word frozen, changes that experiment. The appendix's thermal counterexample compares *conditional partition sums* for the same physical registers. A geometric constraint adds its own penalty even on a failed test. It cannot turn off arbitrary reader or data terms. The construction loses visible order with the stated idle registers. This conclusion is independent of how well the chosen readout performs on the initial word.
+
+[Alicki and coauthors](https://arxiv.org/pdf/0811.0033) distinguish a bare logical observable from one corrected using the syndrome. In the [voting appendix](paper/incidence.pdf) even the majority of equivalent representatives after strict local descent fails on the specified grids. The argument needs the particular readout. It implies no limitation on an arbitrary syndrome-dependent recovery. Separately, [Drechsler, Oreg and Aharonov](https://arxiv.org/abs/2610.05589) study autonomous Lindblad evolution out of equilibrium. Autonomy alone does not enforce a stationary thermal ensemble for a bounded Hamiltonian.
+
+## A check on equilibrium arguments in four dimensions
+
+[Alicki and coauthors](https://arxiv.org/abs/0811.0033) establish exponentially long relaxation for suitable observables of the four-dimensional toric code. [Hastings](https://arxiv.org/abs/1106.6026) considers topological order via circuit preparation. The [rare-sector example](paper/sector.pdf) concerns a specific controlled four-dimensional model with two sets of plaquette qubits. Its preparation ensemble permits arbitrary shared classical randomness, its causal volume grows, and the encoder selects an atypical sector. Neither [efficient preparation within a logical sector](https://arxiv.org/abs/2507.10976) nor approximation of the unconditional Gibbs state automatically supplies that initial state. The joint limiting coefficient is in the paper's single-site heat-bath convention, with the checks entering the Hamiltonian as $-bS$ and violation cost $2b$.
+
+## Extent of the source check
 
 The 1 January 2027 source check returned version 1 at the primary records for [Balasubramanian–Davydova–Lin](https://arxiv.org/abs/2605.10943), [Hayden](https://arxiv.org/abs/2611.21749), [Yuan](https://arxiv.org/abs/2612.02133), [Stengele and coauthors](https://arxiv.org/abs/2609.39959), [Xu and Xu](https://arxiv.org/abs/2611.06469) and [Douglas and Mghirbi](https://arxiv.org/abs/2612.34269). This is a snapshot. Some preprints mentioned only in other papers’ bibliographies, including separate Zenodo records on barrier bounds, were not available for primary inspection and are not premises. No claim of priority, exhaustive coverage or absence of later revisions is made. The drafts are proposals for expert scrutiny. The independent readings recorded in the project used fresh model contexts. They do not constitute human peer review or independent laboratory replication.
 

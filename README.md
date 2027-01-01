@@ -31,7 +31,7 @@ A second [paper by Nazeeh Abdul-Hadi](problems/quantum-ruler/docs/bonds.pdf) ask
 
 [Reproduce the calculations](problems/quantum-ruler/docs/reproduce.md) · [Experimental sources](problems/quantum-ruler/docs/evidence.md) · [LaTeX and arXiv source archives](problems/quantum-ruler/paper/README.md) · [Offline instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v1.0.0)
 
-**[Can a magnet remember a qubit?](problems/quantum-magnet/README.md)** A four-spin Ising ring takes 552 times longer to relax than a tetrahedral memory. After 40 time units the tetrahedron recovers a Bell overlap of 0.992586. Every encoding and readout on the ring scores at most one half plus $3.19\times10^{-18}$. [Run the comparison](https://nazeeh111.github.io/open-physics/quantum-magnet/#view=match) or [read the proof](problems/quantum-magnet/paper/criterion.pdf#page=19). In three dimensions the [main preprint](problems/quantum-magnet/paper/screening.pdf) rules out stretched exponential storage for periodic commuting Pauli crystals under specified thermal noise. The general question remains open.
+**[Can a magnet remember a qubit?](problems/quantum-magnet/README.md)** Only 48 of 17,244 qubits in a proposed three-dimensional grid meet three X checks and three Z checks. [Inspect one junction](https://nazeeh111.github.io/open-physics/quantum-magnet/#view=contact) to see why it matters. A [thermal channel argument](problems/quantum-magnet/paper/incidence.pdf) rules out stretched-exponential storage with at most five checks per qubit in the stated CSS model. Six can suffice with a prescribed layout. Whether a repeating crystal can organize that protection remains [open](problems/quantum-magnet/FRONTIER.md).
 
 ## Can a wave through thousands of cells improve the Weaire–Phelan foam?
 
@@ -341,7 +341,7 @@ The public arguments below cover the stated questions. The links distinguish the
 ## What is here
 
 - `problems/quantum-ruler/` contains the [spatial entanglement instrument](problems/quantum-ruler/README.md), seven preprints, thirteen material studies and the numerical proofs.
-- [Quantum magnet](problems/quantum-magnet/README.md) studies passive quantum memory in three dimensions, with [interactive figures](https://nazeeh111.github.io/open-physics/quantum-magnet/), [reproducible simulations](problems/quantum-magnet/REPRODUCE.md), Lean proofs of selected steps and arXiv source bundles.
+- [Quantum magnet](problems/quantum-magnet/README.md) studies passive quantum memory, with [interactive figures](https://nazeeh111.github.io/open-physics/quantum-magnet/), [manuscripts and arXiv sources](problems/quantum-magnet/READING.md), [simulations](problems/quantum-magnet/REPRODUCE.md) and [Lean lemmas](problems/quantum-magnet/formal/README.md).
 - [`problems/kelvin/`](problems/kelvin/README.md) holds Kelvin Atlas, the all-frequency comparison, finite-perimeter bounds and reproducible certificates.
 - [Saari’s conjecture](problems/saari/README.md) includes the proposed spatial four-body proof, a validated near miss, exact algebraic calculations and Lean 4 theorems.
 - [`problems/qubit-capacity/`](problems/qubit-capacity/) covers qubit superactivation, fixed error weights, the exact damping-pair threshold and the remaining solo question.

@@ -1,0 +1,3002 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\R}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\DeclareMathOperator{\rank}{rank}
+
+\title{Optimal passive storage on four qubits\\
+with two- and three-spin interactions}
+\author{}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much memory time can cooling buy if the interaction energy
+available at each spin is fixed? We answer this question for
+four qubits in an independent Pauli heat bath. For any fixed
+Hamiltonian and energy-resolved noise, a kernel test determines
+the optimal lifetime up to a constant factor, allowing every
+encoding and final recovery. Let $J$ bound the sum of incident
+spectral widths. The best lifetime with two-site interactions is
+of order $e^{\beta J/3}$ and the fixed optimizer is isotropic
+exchange up to local axes and a scalar. For terms on up to three
+sites it is of order $e^{2\beta J/3}$. A continuous family of
+noncommuting triples attains this bound with the same exact
+Bell recovery curve. We also find the sharp exponents for
+a square and for separately priced spin components.
+Unknown bond strengths reverse the ranking of the pair devices.
+Two compass interactions retain their exponential advantage
+from cooling, whereas uncalibrated exchange has bounded lifetime.
+We prove this reversal for two baths with overlapping transition
+frequencies and calculate the limiting score when thermal errors
+and phase uncertainty compete. The limit here is decreasing
+temperature at fixed size.
+\end{abstract}
+
+\section{The device and what its memory time measures}
+
+A classical magnet can retain a sign without retaining the
+quantum phase between its two signs. To test both, encode one
+half of a normalized Bell pair in four spins. The other half
+is a reference qubit which remains untouched. Allow an arbitrary
+deterministic preparation, an interval of passive thermal
+evolution and an arbitrary deterministic final recovery of one
+qubit. Their score $F$ is the probability of projecting the two
+output qubits onto the original Bell state. Separable states
+score at most $1/2$. No ancilla, shared record, or proof of
+successful postselection can be kept outside the four spins
+to help with readout.
+
+Let $T_f$ denote the optimal time to a fixed threshold
+$1/2<f<1$. We work first with independent thermal attempts on
+each Pauli axis of each spin, at unit rate. Transitions of
+equal energy change add coherently within an axis. Other energy
+changes are resolved. A transition raising the energy by $d$
+uses the heat-bath factor $(1+e^{\beta d})^{-1}$. The model
+includes the physical Hamiltonian drift. For a known device
+in this model it can be undone at the end. In
+Section~\ref{sec:finitebathnew} we remove exact resolution in
+the comparison with uncertain bonds.
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Available terms & Best exponent & One realization\\
+\midrule
+Pairs on a square & $(\sqrt2-1)/2$ & Bacon--Shor square\\
+Separate component couplings & $(\sqrt3-1)/3$ & Kitaev tetrahedron\\
+Any pairs & $1/3$ & Equal exchange\\
+Up to three spins & $2/3$ & Four equal face penalties\\
+Up to four spins & $1$ & One four-spin projector\\
+\bottomrule
+\end{tabular}
+\caption{The limiting value of $\log T_f/(\beta J)$ under the
+resolved bath. Each term is charged its spectral width on
+every site it touches. The second row prices each component
+as a separate term, including when several share a bond.
+The last row illustrates the importance of specifying the
+available interactions.}
+\label{tab:exponents}
+\end{table}
+
+The finite resource behind Table~\ref{tab:exponents} is a bound
+on the sum of interaction widths at each site. A strong collective
+interaction cannot be counted at the price of one weak component.
+We first bound the energy cost of a single-site transition for
+a pair of protected states. A low energy cost alone would leave
+open the possibility of correcting that transition. The
+four-spin geometry permits a change of jump representation in
+which a first relevant jump has rank one. The argument in
+Section~\ref{sec:pairdynamic} uses this fact and concurrence
+to control even encodings across different energies.
+Section~\ref{sec:pairuniform} treats the additional problem
+of couplings chosen separately at every temperature.
+
+Several codes in the comparison are established. The
+four-spin singlet memory was proposed by Bacon, Brown and
+Whaley \cite{bacon}. Jordan, Farhi and Shor \cite{jfs} and
+Bookatz, Farhi and Zhou \cite{bookatz} studied energy penalties
+for computation. Compass examples include the Bacon--Shor
+penalty \cite{pairbs} and small Kitaev clusters
+\cite{pairkitaev,paircluster}. The geometry uses the four-spin
+classification of Tan \cite{pairtan} and a shadow calculation
+\cite{pairrains}. The channel argument uses the concurrence
+filtering law \cite{konrad,gour,criterion}. We study the lifetime
+optimization, coupling budget, and uncertainty about the sample.
+A companion paper \cite{cooling} treats commuting Pauli penalties
+and their direct readout. The bound on arbitrary triples below
+allows noncommuting terms with arbitrary spectra.
+
+The distinction between a calibrated readout and a common
+readout is operational. In the latter, a device is chosen once
+in the prescribed family and remains static. The encoder and
+decoder may know the family, temperature, and elapsed time, but
+receive no sample-dependent information. A measurement of the
+four spins as part of the final recovery is allowed. The result
+compares storage protocols with this information constraint.
+It is not a lower bound on the cost of calibrating a device.
+
+\section{The cost of the first transition}\label{sec:pairactivation}
+
+We allow arbitrary Hermitian interactions on one or two of four spins.
+We charge the spectral width of each term to every spin it touches.
+If the budget per spin is $J$, a pair interaction can use the whole
+budget on both of its ends. It can couple several axes at once.
+The proof makes no commutativity assumption.
+
+\subsection{Coordinates for a detecting subspace}
+
+A subspace with orthogonal projector $P$ detects all single-site errors
+if $PAP$ is a scalar times $P$ for each one-site operator $A$. Write
+$\sigma_i^a$ for a Pauli matrix on site $i$, with $a=X,Y,Z$.
+Define $W$ as the common $+1$ subspace of $X^{\otimes4}$ and
+$Z^{\otimes4}$. It has dimension four.
+
+\begin{theorem}\label{thm:pairclassification}
+Every detecting subspace on four qubits of dimension at least two has
+$P\sigma_i^aP=0$ for all $i,a$. A product of one-site unitaries takes
+the entire subspace into $W$.
+\end{theorem}
+
+For a pure code, the second assertion is Tan's classification
+\cite[Corollary~4.14]{pairtan}. We give a short proof including
+purity, using the shadow argument of Rains \cite{pairrains}.
+\begin{proof}
+First restrict to any two-dimensional slice with projector $P_2$
+and write $\rho=P_2/2$. For $0\le j\le4$ put
+$A_j=\sum_{|B|=j}(\operatorname{Tr}\rho B)^2$ for Hermitian
+Pauli strings $B$ of weight $j$ without phases.
+Spin reversal $\Theta=Y^{\otimes4}K$, with $K$ computational
+conjugation, changes a weight-$j$ Pauli by $(-1)^j$.
+Set $\widetilde\rho=\Theta\rho\Theta^{-1}$. The map
+$\mathcal S(D)=\sum_{i,a}\sigma_i^aD\sigma_i^a$ multiplies a
+weight-$j$ string by $12-4j$. Detection and Pauli orthogonality give
+\[
+ 8A_1=16\operatorname{Tr}\rho\,\mathcal S(\rho)
+       =12+8A_1+4A_2-4A_4,
+ \qquad
+ 0\le16\operatorname{Tr}\rho\,\mathcal S(\widetilde\rho)
+       =12-8A_1+4A_2-4A_4 .
+\]
+Thus $A_1=0$ and the second trace vanishes. Every summand of
+both traces is nonnegative. The slice and its spin reversal have
+zero Pauli compressions, including the cross terms.
+Taking slices containing any two given vectors shows that the sum
+of the original space and its spin reversal has the same property.
+
+This sum is invariant under the conjugation $\Theta$. On each pair
+$12$ and $34$, choose the same orthonormal Bell basis, with phases
+fixed to make each vector real under the pair conjugation
+$(Y\otimes Y)K$. In these bases our enlarged space is spanned over
+the complex numbers by real $4$-by-$4$ coefficient matrices.
+On a pair, products of special unitary one-spin matrices act as
+$\mathrm{SO}(4)$. Indeed, they commute with the conjugation and
+form a connected group. The six independent generators
+$i\sigma_j^a$ on that pair span the real skew matrices, so the
+image contains the whole rotation group. Zero compressions imply
+that, for any two real coefficient matrices $U,V$ in the space,
+both $UV^T$ and $U^TV$ are symmetric, by testing these generators
+on the left and on the right.
+
+Choose a real matrix of maximal rank and by orthogonal changes of
+basis give it the form $\operatorname{diag}(D,0)$ with $D$
+positive diagonal. The two symmetries just proved force the two
+off-diagonal blocks of every other matrix to vanish. The bottom
+diagonal block is zero too, since adding a small multiple to the
+maximal-rank matrix cannot raise its rank. Each top block $B$
+satisfies $DB=B^TD$ and $DB^T=BD$, so it commutes with $D^2$
+and is symmetric on every equal-value block. There these symmetric
+matrices commute pairwise by the same two symmetries. Simultaneous
+orthogonal diagonalization now suffices. Final row and column sign
+changes can make both basis changes proper rotations.
+The span of products of identical Bell labels is exactly $W$,
+as the two pairs then have the same $XX$ and $ZZ$ eigenvalues.
+\end{proof}
+
+\subsection{Statement and trial states}
+
+Let $H=\sum_B h_B$ on the four qubits, with each $B$ a singleton
+or pair. Multiple terms per support are allowed. We assume
+\[
+ \max_i\sum_{B\ni i}
+ \big(\lambda_{\max}(h_B)-\lambda_{\min}(h_B)\big)\le J .
+\]
+Write $H=\sum_F F\Pi_F$ in distinct energies and
+$h_\beta(d)=(1+\exp(\beta d))^{-1}$. For a normalized eigenvector $u$
+of energy $E$, let
+\[
+ \mathcal R_\beta(u)=\sum_{i,a,F}
+      h_\beta(F-E)\|\Pi_F\sigma_i^a u\|^2 .
+\]
+This is the total event rate for the independent Pauli heat bath,
+counting the zero-frequency channel. It is invariant under a rotation
+of the local axes, since each sum over $a$ is an orthogonal sum.
+
+\begin{theorem}\label{thm:pairactivation}
+Let $u_1,u_2$ be orthonormal eigenvectors of energies $E_1\le E_2$
+whose joint span detects all single-site errors. Some
+$\Pi_F\sigma_i^a u_j$ is nonzero with $F-E_j\le J/3$.
+Moreover one has
+\[
+        \mathcal R_\beta(u_1)+\mathcal R_\beta(u_2)
+                   \ \ge\ \tfrac{2}{27}\,e^{-\beta J/3}\qquad(\beta\ge0).
+\]
+The conclusions allow different input energies and arbitrary other
+degeneracies. The exchange singlet doublet attains the energy bound.
+\end{theorem}
+
+Move the detecting pair into $W$ by
+Theorem~\ref{thm:pairclassification}, transforming $H$ with it.
+Use the three partitions $t=1,2,3$ into disjoint pairs, indexed
+by taking $1$ and $t+1$ as one pair. On $W$ define
+\[
+ Q_{ta}=\left.\sigma_1^a\sigma_{t+1}^a\right|_W .
+\]
+The complementary pair gives the same operator because
+$(\sigma^a)^{\otimes4}=I$ on $W$. These nine operators are
+traceless and orthogonal under $\operatorname{Tr}_W/4$. Indeed the
+product of two different representatives is a Pauli up to phase
+of weight two or three, with zero trace against the projector onto
+$W$. The three operators in each row or column commute. Their
+product in a row is $-I$, and in a column $+I$. A row or column
+therefore has four orthonormal joint eigenvectors, one per allowed
+sign triple, since any two generators and their product are
+traceless.
+
+In column $a$ let $\chi_{av}$ be a unit joint eigenvector with
+eigenvalues $v=(v_1,v_2,v_3)$, $v_t=\pm1$, $\prod_t v_t=1$.
+The twelve trial states used below are
+$e_{av}=\sigma_1^a\chi_{av}$. Put $p_j(a,v)=|\langle\chi_{av},u_j\rangle|^2$.
+For every energy $F$ we have
+\begin{equation}\label{eq:pairhadamard}
+ \sum_{i=1}^4\|\Pi_F\sigma_i^a u_j\|^2
+        =4\sum_v p_j(a,v)\|\Pi_F e_{av}\|^2 .
+\end{equation}
+Indeed $\sigma_i^a\chi_{av}$ is $e_{av}$ times entry $i$ of
+$(1,v_1,v_2,v_3)$. The four such sign vectors are orthogonal.
+Thus each trial state with positive input weight contributes
+separately even after projection onto an arbitrary energy.
+
+Let $\bar H=\operatorname{Tr}(H)/16$.
+Write $-A_{ta}$ for the sum of the Pauli coefficients on axis $aa$
+over the two edges of matching $t$. Then
+\begin{equation}\label{eq:pairenergy}
+ P_W H P_W|_W=\bar H I-\sum_{t,a}A_{ta}Q_{ta},\qquad
+ \langle e_{av},H e_{av}\rangle=\bar H-\sum_t A_{ta}v_t .
+\end{equation}
+Here $P_W$ projects onto $W$. The first expression is a compression. A one-site Pauli and
+a pair with unequal axes anticommute with one of the defining
+Paulis of $W$, also after conjugation by $\sigma_1^a$. A pair
+on another common axis anticommutes with at least one generator
+of column $a$, so its expectation in $e_{av}$ vanishes.
+
+Write $s(z)$ for the sum of the two largest absolute entries
+of a triple $z$. The width convention implies
+\begin{equation}\label{eq:pairwidth}
+                    \sum_t s(A_{t\bullet})\le J .
+\end{equation}
+On a pair, averaging conjugation by $II,XX,YY,ZZ$ preserves only
+the scalar and the three equal-axis coefficients $z$. The averaged
+term has width $2s(z)$, since the Bell signs differ on any two
+chosen axes and the two starting signs can be set independently.
+Averaging cannot raise width. Apply the triangle inequality for
+$s$ and charge each pair width to both ends of the edge.
+
+Set
+\[
+ r_{ta}=\tfrac12\sum_{j=1}^2\langle u_j,Q_{ta}u_j\rangle,\qquad
+ \mu_j=\bar H-E_j,\quad \mu=\tfrac12(\mu_1+\mu_2)=\sum_{t,a} A_{ta}r_{ta}.
+\]
+We need
+\begin{equation}\label{eq:pairr}
+     \sum_{t,a}r_{ta}^2\le1,\qquad
+     \sum_t|r_{ta}|\le1,\qquad \sum_a|r_{ta}|\le1 .
+\end{equation}
+The first bound follows by projecting the traceless part of
+$(|u_1\rangle\langle u_1|+|u_2\rangle\langle u_2|)/2$ onto the
+nine orthogonal operators. In a row or column the probabilities
+of the four signs are at most $1/2$ each, since the mixed state
+has operator norm $1/2$. For any three chosen signs, their
+dot product with an allowed triple takes either the values
+$3,-1,-1,-1$ or the values $1,1,1,-3$. Its mean is at most one,
+giving both absolute-sum bounds.
+
+\subsection{An inequality for nine coefficients}
+
+\begin{lemma}\label{lem:pairpoly}
+Let \eqref{eq:pairwidth} and \eqref{eq:pairr} hold. Define $g_{ta}$
+to be $|A_{ta}|$ where $A_{ta}r_{ta}>0$, and zero elsewhere.
+Let $m$ be the largest $g_{ta}$ among entries with
+$|r_{ta}|\ge 2/9$, or zero for an empty set. Then
+\[
+       \mu\le\sum g_{ta}|r_{ta}|\le m+J/3.
+\]
+If $\mu=m+J/3$ and $m>0$, all $|r_{ta}|=1/3$
+and $A_{ta}=\mu r_{ta}$.
+\end{lemma}
+\begin{proof}
+For a level $\lambda\ge0$, select entries with $g_{ta}>\lambda$.
+Let $b_t$ be the number selected in row $t$, capped at two.
+The integral of $\sum_t b_t$ is the sum of the two largest
+entries in each row, at most $J$. For $\lambda\ge m$ all
+selected correlations have magnitude below $2/9$. Their sum
+of magnitudes in a row is at most $b_t/3$, strictly if the
+selection is nonempty.
+
+For $\lambda<m$, charge the row $b_t/3+\sum_a r_{ta}^2$.
+With one or two entries the inequality follows from
+$x<1/3+x^2$ for real $x$. For a full row, put
+$u=\sum_a|r_{ta}|\le1$. The surplus over $u$ is
+\[
+ \frac23+\sum_a r_{ta}^2-u
+   =\sum_a(|r_{ta}|-1/3)^2+(1-u)/3\ge0.
+\]
+An empty row costs only the squared correlations. Integrating
+over levels gives $\sum g_{ta}|r_{ta}|\le J/3+
+m\sum r_{ta}^2$. For equality with $m>0$ the sum of squares is
+one, and every nonzero row of correlations is fully selected
+at almost every lower level with all magnitudes $1/3$.
+Hence all three rows are full. Higher levels select nothing
+almost everywhere. Every $g_{ta}=m$ with aligned signs and
+$\mu=3m$. The companion file \texttt{Activation.lean} verifies
+this finite inequality, its equality case and the cutoff.
+\end{proof}
+
+\subsection{From energy to a rate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pairactivation}]
+We may take $J>0$ since the zero budget permits only scalars.
+We exhibit a positive part of the sum of the spectral measures in
+\eqref{eq:pairhadamard} of mass at least $8/9$ whose mean cost
+is at most $J/3$. We also locate a single witness
+\begin{equation}\label{eq:pairwitness}
+ p_j(a,v)\ge 1/36,\qquad
+ d_{jav}:=\langle e_{av},He_{av}\rangle-E_j\le J/3 .
+\end{equation}
+These two steps use only the ordered energy expectations of any
+orthonormal $u_1,u_2$ in $W$. We use eigenvectors for interpreting
+the cost as an actual transition.
+
+If $\mu\le J/3$, take the entire measure from $u_2$.
+The probabilities $p_2(a,v)$ sum to three over all axes.
+Equation~\eqref{eq:pairenergy} gives
+$\sum p_2(a,v)d_{2av}=2\mu_2$. This measure has mass twelve
+and mean cost $2\mu_2/3<J/3$. Since $d_{2av}\ge\mu_2-J$,
+the sum of $p_2$ over costs at most $J/3$ is at least
+$(J-2\mu_2)/(4J/3-\mu_2)\ge1/3$.
+This proves \eqref{eq:pairwitness} in this case.
+
+Otherwise $m>0$ in Lemma~\ref{lem:pairpoly}. Take an entry
+attaining $m$ and put $s=\operatorname{sign}(r_{ta})$.
+Consider the two characters with $v_t=s$. For input $j$, let
+$S_j$ be the sum of its probabilities $p_j(a,v)$ there.
+Then $S_1+S_2=1+|r_{ta}|$. Thus one character has
+$p_2(a,v)\ge |r_{ta}|/2$. The other has probability at least
+$|r_{ta}|/2$ for some input, because the combined weight on a
+single character is at most one. Both weights are at least $1/9$.
+Assign the first to $u_2$ and the second to an input attaining
+this lower bound. The mean of the assigned input energies is at
+least $(E_1+E_2)/2$. The mean of the two trial energies is
+$\bar H-m$. Their average cost is at most $\mu-m\le J/3$.
+This proves \eqref{eq:pairwitness}, and we can take mass
+$4/9$ from each assigned spectral measure.
+In both cases a genuine transition costs at most the mean,
+by \eqref{eq:pairhadamard}.
+
+The spectral width of $H$ is at most $4J$. Use
+\[
+ h_\beta(d)\ge \tfrac1{12} e^{-\beta J/3}
+                         \big(1+\beta(J/3-d)\big)
+       \qquad(-4J\le d\le4J).
+\]
+For $d\ge0$ apply the exponential tangent and
+$h_\beta(d)\ge e^{-\beta d}/2$. For $d<0$ the right side is
+below $1/2$ since $\max_{x\ge0}(1+13x)e^{-x}=13e^{-12/13}<6$.
+Integrating just over the stated positive part proves the bound
+with $c=2/27$.
+
+For sharpness take $H=(J/3)\sum_{i<j}\Pi^{(ij)}_{\mathrm{triplet}}$.
+Each term has width $J/3$. Up to a scalar,
+$H=(J/6)\mathbf S^2$ for total spin $\mathbf S$.
+A one-site Pauli on a singlet transforms as a vector under
+joint spin rotations, hence reaches only spin one. The energy
+increase is $J/3$ for every such event.
+\end{proof}
+
+\subsection{When is the activation bound attained?}
+
+\begin{theorem}\label{thm:pairrigid}
+Take $J>0$ under the hypotheses of
+Theorem~\ref{thm:pairactivation}. Suppose every nonzero
+$\Pi_F\sigma_i^a u_j$ has $F-E_j\ge J/3$. Up to local rotations
+and a scalar, $H=(J/3)\sum_{i<j}\Pi^{(ij)}_{\mathrm{triplet}}$.
+The two input vectors span its singlet space.
+\end{theorem}
+\begin{proof}
+Every trial with positive weight costs at least $J/3$
+by \eqref{eq:pairhadamard}. Thus
+$2\mu_2=\sum_{a,v}p_2(a,v)d_{2av}\ge J$, giving
+$\mu\ge J/2$ and $m\ge J/6>0$ in Lemma~\ref{lem:pairpoly}.
+The two assigned characters force
+$J/3\le\mu-m\le J/3$, so equality holds in that lemma.
+Its proof gives $A_{ta}=\mu r_{ta}$ and $|r_{ta}|=1/3$.
+Consequently $\mu-J/3=\mu/3$ and $\mu=J/2$.
+If $P$ projects onto the pair, equality in the orthogonal
+projection bound \eqref{eq:pairr} gives on $W$
+\[
+              R=2P-I_W=\sum_{t,a}r_{ta}Q_{ta}.
+\]
+The compression of $H-\bar H I$ to $W$ is $-\mu R$.
+In particular $E_1=E_2=\bar H-\mu$.
+
+Put $s_{ta}=3r_{ta}$. The product of the three signs in each
+row and in each column has a common value $\eta$. Indeed
+$Q_{ta}$ and $Q_{ub}$ anticommute when $t\ne u$ and $a\ne b$.
+Thus in $R^2=I_W$ the coefficient of $Q_{ta}$ vanishes precisely
+when $s_{tb}s_{tc}=s_{ua}s_{wa}$, with $b,c$ the other two axes
+and $u,w$ the other two rows.
+If $\eta=1$, the column character $v=s_{\bullet a}$ is allowed.
+It lies in $P$ because its expectation of $R$ is one, and
+\eqref{eq:pairenergy} gives a trial gap of zero. Hence $\eta=-1$.
+On site $t+1$ rotate the Pauli axes by signs $-s_{ta}$. These are
+proper rotations by the row condition, and the column condition
+preserves $W$ and gives identical signs on complementary pairs.
+We may therefore take all $r_{ta}=-1/3$.
+
+The compression to $W$ now coincides with that of centered
+exchange, $(J/12)\sum_{i<j,a}\sigma_i^a\sigma_j^a$.
+Its singlets belong to $W$ by invariance under joint half-turns,
+so they span $P$. In each column, the three characters with
+$\sum_t v_t=-1$ have positive overlap with $P$ and yield trial
+gap exactly $J/3$. Equation~\eqref{eq:pairhadamard} and the assumed
+lower bound force each trial state to be an exact eigenvector.
+They are in the spin-one sector, since each is a linear combination
+of single-site Paulis on singlets by inversion of the sign matrix.
+The nine vectors are orthogonal, as different axes give different
+joint eigenvalues of the two defining Paulis of $W$.
+They therefore span that sector.
+
+The difference $D$ between $H-\bar H I$ and centered exchange
+acts only on spin two, the fully symmetric space. In particular
+\[
+   2D=2D\,\mathrm{SWAP}_{ij}=D\big(I+\sum_a\sigma_i^a\sigma_j^a\big)
+\]
+for every pair $i,j$. The weight-four coefficients on the right
+force every two-site coefficient of $D$ on the complementary
+pair to vanish, because $D$ is two-local. Once these are zero,
+the weight-three coefficients force every one-site coefficient
+to vanish. The scalar is zero by centering.
+\end{proof}
+
+This classifies equality in the first-transition bound. We
+next show how the physical lifetime depends on transitions,
+without assuming the encoder uses an eigenspace.
+
+\section{An exact cooling exponent for four spins}
+\label{sec:pairdynamic}
+
+For a fixed Hamiltonian on four qubits there is a direct test of the
+optimal logarithmic lifetime. It uses energy projections and kernels
+of small matrices. The test includes arbitrary superpositions of
+energies, mixed preparations and every final recovery.
+
+Write $A=\sigma_i^a$ for each of the twelve single-site Pauli matrices.
+For an energy increase $d$ write
+\[
+ A[d]=\sum_{F-E=d}\Pi_F A\Pi_E,
+ \qquad h_\beta(d)=(1+\exp(\beta d))^{-1}.
+\]
+Use independent jumps $\sqrt{h_\beta(d)}A[d]$, with the Hamiltonian
+drift. The dissipator commutes with the drift, so we remove the latter
+and allow its inverse at readout. For $r\geq0$ put
+\begin{equation}\label{eq:pairkernel}
+ \mathcal D_r(H)=\bigcap_{A,\ d\leq r}\ker A[d],
+ \qquad
+ \Delta_*(H)=\min\{r\geq0:\dim\mathcal D_r(H)\leq1\}.
+\end{equation}
+Every intersection reduces $H$, because an operator with one
+energy difference sends distinct incoming energies into orthogonal
+outgoing spaces. The minimum exists, since the full sum over $d$
+is the invertible operator $A$.
+
+For $1/2<f<1$ let $T_f(\beta,H)$ be the last time at which a
+qubit can be recovered with Bell overlap at least $f$. The
+optimization allows arbitrary deterministic encoding and decoding
+channels and uses an untouched reference. Between these operations
+the four spins have only their thermal evolution.
+
+\begin{theorem}\label{thm:pairdyn}
+For any fixed $H$ on four qubits, of any interaction order,
+\begin{equation}\label{eq:pairtime}
+ \frac{\log(1/f)}{12}\,e^{\beta\Delta_*(H)}
+ \ \leq\ T_f(\beta,H)\
+ \leq C_{H,f}\,e^{\beta\Delta_*(H)}
+\end{equation}
+for all sufficiently large $\beta$. Moreover, if $H_n\to H$ and
+$\beta_n\to\infty$, then
+\begin{equation}\label{eq:pairvary}
+ \limsup_n\frac{\log T_f(\beta_n,H_n)}{\beta_n}
+       \leq \Delta_*(H).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof of the lower bound]
+Let $D=\sum_{A,d}h_\beta(d)A[d]^\dagger A[d]$.
+For each $A$ the unweighted sum of its effects is $I$.
+If $\Delta_*>0$, choose an isometry $V$ into the intersection
+in~\eqref{eq:pairkernel} with $d<\Delta_*$ in place of
+$d\leq r$. Its dimension is at least two. If $\Delta_*=0$,
+choose any isometry. In both cases
+$V^\dagger D V\leq12e^{-\beta\Delta_*}I$.
+On the branch with no jumps the amplitude is $e^{-tD/2}$.
+Project back to the original subspace and use $V^\dagger$, with
+an arbitrary fixed output on the complementary outcome. By scalar
+Jensen applied to the spectral measure of $D$ in the encoded Bell
+state, the no-jump contribution to the overlap is at least
+\[
+ \left(\tfrac12\Tr V^\dagger e^{-tD/2}V\right)^2
+ \ \geq\ \exp(-12t e^{-\beta\Delta_*}).
+\]
+The protocol uses no information about the bath record.
+\end{proof}
+
+\subsection{How a jump destroys the stored qubit}
+
+Use the local axes in Theorem~\ref{thm:pairclassification} and
+write $W$ for the common plus space of $XXXX$ and $ZZZZ$.
+An identical rate for all axes permits any local orthonormal
+choice of Pauli axes. For each $a$ and $v\in\{\pm1\}^3$
+with $v_1v_2v_3=1$, set
+\[
+ T_{av}=\tfrac12\left(\sigma_1^a+
+              \sum_{j=1}^3v_j\sigma_{j+1}^a\right).
+\]
+These four combinations are an orthogonal change of the four
+site jumps at fixed $a,d$. On $W$,
+\begin{equation}\label{eq:pairrank}
+ T_{av}|_W=2|e_{av}\rangle\langle\chi_{av}|.
+\end{equation}
+Indeed the joint eigenspaces of the three commuting pair
+operators $Q_{ja}$ on $W$ are the four lines
+$\mathbb C\chi_{av}$, and the four sign rows are orthogonal.
+
+\paragraph{Concurrence.}
+For a vector $z=\sum_{j=0}^1z_j\otimes|j\rangle$ including
+a qubit reference, put $C(z)=2\|z_0\wedge z_1\|$. Thus
+$C(z)\leq\|z\|^2$, with equality for a normalized vector exactly
+when it is maximally entangled. Extend this by the convex roof,
+minimizing the sum over pure decompositions with squared norms
+absorbing their probabilities. The extension is continuous in
+fixed dimension. Near-minimizing decompositions can be taken with
+a bounded number of terms by convexity in finite dimension.
+Compactness gives lower semicontinuity. For the other direction
+write a minimizing decomposition of $\rho$ as columns
+of $\sqrt{\rho}\,U$ with $UU^\dagger=I$, padding with zero columns
+if needed. Use the same $U$ for nearby density matrices.
+
+A two-qubit output has $2F-1\leq C$, by the Schmidt decomposition
+and convexity. If $\mathcal N$ acts on the material, let
+\[
+ a(\mathcal N)=\max_V C((\mathcal N\otimes{\rm id})\Phi_V)
+\]
+where $\Phi_V$ is the normalized Bell state encoded by an
+isometry $V$. For any input $\rho$,
+\begin{equation}\label{eq:pairconc}
+ C((\mathcal N\otimes{\rm id})\rho)\leq a(\mathcal N) C(\rho).
+\end{equation}
+Every pure input of Schmidt rank two is obtained by a matrix
+on the reference from some $\Phi_V$. This multiplies every
+wedge norm by the absolute determinant of the matrix. One
+applies it to a minimizing output decomposition before taking
+the convex roof over inputs. Rank-one inputs are separable.
+This proves~\eqref{eq:pairconc}, including monotonicity for
+deterministic local operations.
+
+\paragraph{A bound at every temperature.}
+Suppose a whole eigenspace $P$ of $H$ detects all single-site
+errors and has dimension at least two. Regard $P$ also as its
+orthogonal projector. By Theorem~\ref{thm:pairclassification}
+we may choose $W$ containing its range. Denote the two smallest
+eigenvalues of $PDP$ on the eigenspace by $\lambda_1,\lambda_2$.
+Every encoder supported in that space and every decoder have
+Bell overlap bounded by
+\begin{equation}\label{eq:pairfirstjump}
+             \tfrac12+\tfrac12 e^{-t(\lambda_1+\lambda_2)/2}.
+\end{equation}
+In fact $D$ preserves $P$, and every first jump on this eigenspace
+in the indicated representation has rank at most one, even after
+the projection to its outgoing energy. It destroys entanglement
+with the reference. On the no-jump branch the area of any pair
+of amplitude vectors contracts to at most the initial area
+times $e^{-t(\lambda_1+\lambda_2)/2}$, by taking the second
+exterior power of $e^{-tPDP/2}$ on $P$. Summing these bounds on
+concurrence and applying~\eqref{eq:pairconc} to the decoder
+gives~\eqref{eq:pairfirstjump}.
+
+\subsection{What can carry a qubit in a limiting bath?}
+
+We need a fact about limits of the dissipators as the Hamiltonian
+and the temperature vary. Pass to a subsequence along which the
+number of distinct energy levels, their multiplicities and the
+grouping of equal energy differences are fixed. The projections
+$\Pi_{n,j}$ onto the distinct levels of $H_n$ converge to projections
+$P_j$, and all heat-bath rates converge, after further extraction.
+Write $\mathcal L$ for the limiting dissipator, $J_b$ for its
+limiting jumps, and $D_\infty=\sum_bJ_b^\dagger J_b$.
+The $P_j$ may refine the energy projections of $H$ if levels have
+coalesced. Two observations will matter.
+\begin{enumerate}
+\item The span of the limiting jumps and their adjoints contains
+every $A$. For each frequency group and its reverse the two
+limiting rates sum to one.
+\item The dissipator is covariant under a Hamiltonian
+$\widehat H=\sum_j\widehat E_j P_j$ with all $\widehat E_j$
+distinct. Indeed use the distinct energies of any one member of
+the subsequence. Each jump then has one frequency. This preserves
+the refined level structure even if $H$ has more degeneracies.
+\end{enumerate}
+
+Let $K$ be the span of the supports of stationary states of
+$\mathcal L$. There is a stationary state faithful on $K$, by
+taking a finite mixture. Domination by this state proves invariance
+of $K$ under the channel. Each $J_b$ takes $K$ into itself as well,
+since the stationary outgoing current is a sum of nonnegative
+jump terms. Compression to $K$ therefore gives a trace-preserving
+Lindblad evolution with compressed jumps $B_b$ and no drift.
+For an eigenoperator $O$ of the compressed adjoint generator
+$\mathcal G^*$ with purely imaginary eigenvalue, take faithful
+stationary expectation in
+\[
+ \mathcal G^*(O^\dagger O)
+ -\mathcal G^*(O^\dagger)O-O^\dagger\mathcal G^*(O)
+ =\sum_b[B_b,O]^\dagger[B_b,O].
+\]
+The left expectation is zero. Applying this also to $O^\dagger$
+shows that $O$ commutes with the jumps and their adjoints. Thus
+it is fixed. Conversely all such commuting operators are fixed.
+In finite dimension their algebra has the form
+\[
+ K=\bigoplus_\nu L_\nu\otimes G_\nu,\qquad
+ \mathcal A=\bigoplus_\nu\mathcal B(L_\nu)\otimes I_{G_\nu}.
+\]
+Covariance under $\widehat H$ preserves $K$ and acts by
+automorphisms on $\mathcal A$. The central block projectors
+$R_\nu$ are fixed by this continuous action on a finite set.
+Consequently they commute with every $P_j$.
+
+Write $K_{\rm q}$ for the sum of those blocks with
+$\dim L_\nu\geq2$. On each such block
+$R_\nu A R_\nu=I_{L_\nu}\otimes M_{\nu,A}$ by the first observation.
+Fixing any unit vector in $G_\nu$ and two orthogonal logical
+vectors gives a two-dimensional code detecting all one-site errors.
+The purity part of Theorem~\ref{thm:pairclassification} forces the
+expectation of $M_{\nu,A}$ in every such unit vector to vanish.
+Thus $R_\nu A R_\nu=0$. As $R_\nu$ commutes with every $P_j$,
+also $R_\nu J_b R_\nu=0$. The jumps preserve $K$ and their
+compressions preserve these blocks. We conclude
+\begin{equation}\label{eq:pairdark}
+ J_b K_{\rm q}=0,\qquad D_\infty K_{\rm q}=0,\qquad
+ H K_{\rm q}\subset K_{\rm q}.
+\end{equation}
+The entire space $K_{\rm q}$ detects all one-site errors, since
+compressed $A$ has no off-diagonal blocks. If it is nonzero it
+therefore lies in a single local copy of $W$.
+
+Any long-time limit of the semigroup generated by $\mathcal L$
+takes states into $K$. Indeed the probability of $K$ is
+nondecreasing by invariance, and its time average tends to
+one since every limit of the averaged states is stationary.
+On $K$ the compressed evolution converges, since the only
+peripheral eigenvalue of the generator is zero and boundedness
+rules out a nontrivial Jordan block there. The limiting adjoint
+takes values in $\mathcal A$ and fixes every $R_\nu$.
+Consequently a stationary state, even with an untouched reference,
+has no coherence between different blocks. In any block with
+$\dim L_\nu=1$ it is a product with the reference after conditioning
+on that block, since every limiting block observable becomes a
+scalar there. Long-time output states with a reference are stationary.
+To see this, split the time into two equal parts and pass to a
+convergent subsequence of the half-time channels. The first limit
+takes states into $K$, and the second acts there by the compressed
+limit. In particular, a long-time output of concurrence one is
+supported on $K_{\rm q}$ tensored with the reference. Any weight
+on the other blocks would reduce its concurrence by convexity.
+
+\subsection{The first active energy difference}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:pairdyn}]
+Put $r=\Delta_*(H)$. Use $s=r$ when $H_n=H$ and any fixed
+$s>r$ for a varying Hamiltonian. Suppose one can attain the
+threshold at times $t_n$ with $t_n e^{-\beta_n s}\to\infty$.
+Extract the subsequence and limiting dissipator of the preceding
+subsection. Write $\mathcal L_n$ for the dissipators before the
+limit and $M_n(u)=e^{u\mathcal L_n}$. An identity on the
+reference is implicit.
+
+Choose integers $j_n\to\infty$ so slowly that
+\[
+ j_n\|\mathcal L_n-\mathcal L\|_\diamond\to0,\qquad
+ j_n e^{\beta_n s}/t_n\to0.
+\]
+The channels $M_n(j_n)$ and $e^{j_n\mathcal L}$ then have
+vanishing diamond distance, by integration of the difference
+of their generators. Iterating~\eqref{eq:pairconc} gives
+\[
+ 2f-1\ \leq\
+ a(M_n(j_n+1))^{\lfloor t_n/(j_n+1)\rfloor}.
+\]
+Thus some encoded Bell input has concurrence at least
+$1-o(e^{-\beta_n s})$ after $j_n+1$ time units. Its output
+$\rho_n$ after just $j_n$ units has at least that concurrence.
+Take a convergent subsequence of inputs and outputs. By the
+limiting-bath argument the limit of $\rho_n$ is supported in
+$K_{\rm q}$ with the reference.
+
+Select a normalized eigenvector $z_n$ of $\rho_n$ of largest
+weight, which is at least $1/32$. Convexity and the bound by
+one on every other output give
+\begin{equation}\label{eq:pairlast}
+ C(M_n(1)(|z_n\rangle\langle z_n|))
+       \geq1-o(e^{-\beta_n s}).
+\end{equation}
+After extraction $z_n$ converges to a maximally entangled vector
+$z$ with isometry $V$ into $K_{\rm q}$. This is the reason an
+arbitrary successful encoding can be tested on a pure input in
+a space annihilated by the limiting jumps.
+
+Since $\dim\mathcal D_r(H)\leq1$, there is an $A[d]V\ne0$
+with $d\leq r$. Take the local axes containing $K_{\rm q}$ in
+$W$ and use~\eqref{eq:pairrank}. For some $T=T_{av}$ we have
+$T[d]V\ne0$. Of all active differences for this $T$ choose
+the smallest, $d_0$. Every $\Pi_E V$ still takes values in
+$K_{\rm q}$, so
+\[
+ \Pi_F T\Pi_E V=
+       2(\Pi_F e_{av})(\langle\chi_{av}|\Pi_E V).
+\]
+The two factors depend separately on $F$ and $E$. Hence $d_0$
+is the smallest $F$ with nonzero first factor minus the largest
+$E$ with nonzero second factor. This pair is unique among active
+pairs at $d_0$. It follows that $T[d_0]V$ has rank one even when
+$V$ superposes several energy levels.
+
+For varying $H_n$, collect all $m$ distinct frequency groups
+whose energy differences $d_{n,g}$ converge to $d_0$. Set
+\[
+ U_n=\sum_{g=1}^m T_n[d_{n,g}],\qquad
+ b_n^2=\frac{1}{m}\min_g h_{\beta_n}(d_{n,g}),
+\]
+where $T_n[\cdot]$ denotes the frequency decomposition of this
+same $T$ using $H_n$. We have $U_n\to T[d_0]$ and
+$b_n^2\geq e^{-\beta_n s}/(2m)$ eventually. For fixed $H$ this
+also holds with $s=r$ and $m=1$. We can use $b_n U_n$ as one
+jump of the unchanged dissipator. Its coefficients in the original
+weighted list for $T$ have squared norm at most one, so they
+extend to an isometry after adjoining a zero jump if necessary.
+This change of Kraus representation combines nearly equal
+frequencies only in the proof. It leaves the physical generator
+and $D_n$ unchanged.
+
+In the unit interval, trajectories having only that jump, at
+time $u$, give vectors $b_n y_n(u)$ with
+\[
+ y_n(u)=e^{-(1-u)D_n/2}U_n e^{-uD_n/2}z_n.
+\]
+Their outer products integrate to one positive part of the
+output by the Dyson expansion of the jump term. All other
+trajectories contribute concurrence at most their trace.
+The vectors $y_n(u)$ converge uniformly on $[0,1]$ to
+$e^{-(1-u)D_\infty/2}T[d_0]z$, using~\eqref{eq:pairdark}.
+These are nonzero product vectors, since the remaining
+exponential is invertible. Thus for some $c>0$ independent
+of $n$,
+\[
+ 1-C(M_n(1)(|z_n\rangle\langle z_n|))
+ \ \geq\ b_n^2\int_0^1
+       (\|y_n(u)\|^2-C(y_n(u)))\,du
+ \ \geq\ c e^{-\beta_n s}.
+\]
+This contradicts~\eqref{eq:pairlast}. It proves the fixed
+upper bound and, by taking $s$ down to $r$, the assertion
+for varying Hamiltonians.
+\end{proof}
+
+\begin{corollary}\label{cor:paircool}
+For four qubits with one- and two-site interactions of total
+incident spectral width at most $J>0$ at each site,
+\[
+ \lim_{\beta\to\infty}\ \sup_H\frac{\log T_f(\beta,H)}{\beta J}=\frac13 .
+\]
+\end{corollary}
+\begin{proof}
+If $\dim\mathcal D_{J/3}(H)\geq2$, this subspace contains two
+orthonormal energy eigenvectors. Their span detects all one-site
+errors because every nonpositive frequency component annihilates
+it and positive components are adjoints of negative ones.
+Theorem~\ref{thm:pairactivation} supplies a transition from one
+of them of cost at most $J/3$, a contradiction.
+Thus $\Delta_*(H)\leq J/3$. Combining terms on the same support
+and subtracting scalar shifts there gives a compact family for
+fixed $J$. Apply~\eqref{eq:pairvary} to any convergent subsequence
+of Hamiltonians approaching the supremum.
+
+For equality, on all six pairs use
+$J(X_iX_j+Y_iY_j+Z_iZ_j)/12$, of width $J/3$ per pair.
+Up to an additive constant the sum is $J\mathbf S^2/6$ for
+the total spin $\mathbf S$. Its two singlets are separated by
+$J/3$ from the spin-one sector. Single-site Paulis have zero
+matrix elements between singlets by rotation invariance.
+The lower bound in~\eqref{eq:pairtime} now applies.
+\end{proof}
+
+This result assumes a known Hamiltonian, independent equal-rate
+Pauli attempts and exact transition frequencies. The optimized
+encoder and readout may depend on the Hamiltonian and time.
+In particular~\eqref{eq:pairvary} controls an exponent. A uniform
+bound on the prefactor needs the additional argument below.
+Uncalibrated hardware is treated separately.
+
+\section{A uniform bound for temperature-dependent couplings}
+\label{sec:pairuniform}
+
+The pair-interaction budget permits a stronger conclusion than the
+logarithmic bound. The extra issue is that small energy splittings
+can be large on the temperature scale.
+
+\begin{theorem}\label{thm:pairuniform}
+Under the hypotheses of Corollary~\ref{cor:paircool}, there is a finite
+constant $C_f$ depending only on $f$ such that, for every $\beta\geq0$,
+\begin{equation}\label{eq:pairuniform}
+ \frac{\log(1/f)}{12}\,e^{\beta J/3}
+ \ \leq\ \sup_H T_f(\beta,H)
+ \ \leq\ C_f e^{\beta J/3}.
+\end{equation}
+For fixed $H$ the maximal exponent occurs exactly for exchange, up
+to a scalar and local rotations.
+\end{theorem}
+
+We measure energy in units of $J$ throughout the proof, so $J=1$,
+$s=1/3$ and $\beta$ below denotes the dimensionless inverse temperature.
+This preserves the frequency groups and rates, and the drift is undone
+at readout. If $\Delta_*(H)=s$, the intersection in
+\eqref{eq:pairkernel} with $d<s$ contains two orthonormal energy
+eigenvectors. They detect all one-site errors and every transition
+from them costs at least $s$. Theorem~\ref{thm:pairrigid} forces
+exchange. The converse follows from the singlet doublet. The
+no-jump proof of the lower bound in \eqref{eq:pairtime} applies
+at every temperature.
+
+We first give two local estimates near
+$H_0=\mathbf S^2/6$. Write $P,Q,R$ for the spectral bands of $H$
+near $0,s,3s$, with dimensions $2,9,5$, and use a subscript $0$
+for their limits at exchange. Put
+\[
+ \eta=\max_A\|PAP\|,\qquad A=\sigma_i^a ,
+\]
+where $\|\cdot\|$ is operator norm on matrices. Spectra of
+compressions such as $PAP$ are taken on the range of $P$.
+Constants in the local estimates are uniform in a sufficiently
+small neighborhood of $H_0$.
+
+\subsection{Leakage and errors inside the doublet}
+
+For a pure vector $y$ including the reference, define
+\[
+ \ell(y)=\sqrt{\|y\|^2-C(y)}=\sigma_1(y)-\sigma_2(y),
+\]
+where $\sigma_1\geq\sigma_2$ are the singular values of its two-column
+amplitude matrix. This function is $2$-Lipschitz in vector norm by
+the singular value perturbation bound. On product vectors it equals
+the norm. Write $M$ for the drift-free channel at time one. For a
+normalized encoded Bell vector $z$, any collection of trajectories
+in any one jump representation gives
+\begin{equation}\label{eq:pairdeficit}
+ 1-C\big((M\otimes{\rm id})(|z\rangle\langle z|)\big)
+ \ \geq\ \int \ell(y)^2 ,
+\end{equation}
+with the unnormalized trajectory vectors $y$ and integration over
+their ordered jump times. This follows from the convex roof and
+trace preservation. We can use different representations for
+separate lower bounds on the same left side.
+
+\begin{lemma}\label{lem:pairleak}
+For $H$ near exchange and every $\beta\geq0$, the left side of
+\eqref{eq:pairdeficit} is at least $c(q^2+\eta^2)$, where
+$q=\|(I-P)z\|$ and $c>0$ is independent of the encoded Bell vector.
+The reference identity is implicit here and below.
+\end{lemma}
+\begin{proof}
+In the original representation $D$ preserves the bands and
+$0\leq D\leq12I$. First consider descending jumps
+\[
+             b P T Q,\qquad b Q A R ,
+\]
+with $T=T_{av}$ from \eqref{eq:pairrank} in the exchange axes.
+These can be included simultaneously for any such $T,A$, with a
+fixed $b>0$. Indeed the two frequency clusters near $-s,-2s$
+contain precisely the indicated band transitions, and the rates are
+at least $1/2$. In each cluster take the desired normalized axis
+combination and then sum over the bounded number of groups.
+Choosing $b$ small makes the coefficient rows on the weighted
+jumps of norm at most one. Their supports are disjoint, so adjoining
+zero jumps and completing to an isometry leaves $D$ and the
+dissipator unchanged.
+
+At exchange the maps $P_0 T Q_0$ have rank at most one and have
+no common kernel in $Q_0$. Indeed they are the adjoints of
+$2|e_{av}\rangle\langle\chi_{av}|P_0$ and the nine active
+$e_{av}$ form an orthonormal basis of $Q_0$, as in the rigidity
+proof. On $R_0$,
+\[
+ \sum_A\|Q_0 A x\|^2=6\|x\|^2\qquad(x\in R_0).
+\]
+In fact $P_0 A R_0=0$ and permutation symmetry gives
+$R_0\sigma_i^a R_0=S^a R_0/2$, so the twelve squared norms lose
+exactly $\langle x,\mathbf S^2 x\rangle=6\|x\|^2$ to $R_0$.
+Thus the products $P_0 T Q_0 A R_0$ also have rank at most one
+and no common kernel in $R_0$.
+
+Use a single $b P T Q$ jump for $Qz$, and a $b Q A R$ jump followed
+by $b P T Q$ for $Rz$, with no other jumps. In each case only that
+input component contributes. For a unit vector in the limiting
+band tensored with the reference, at least one of the corresponding
+maps at jump times zero gives a nonzero product, even after the final
+$e^{-D/2}$, whose least singular value is at least $e^{-6}$.
+The maximum over the finite list of maps of $\ell$ at those times
+is bounded below uniformly by compactness of the unit spheres and
+of $\{D:0\leq D\leq12I\}$. Continuity preserves a positive bound in
+nearby bands and for all ordered times in a fixed small interval
+at zero. Rescaling the input components and integrating proves
+a bound $c_1 q^2$.
+
+For the internal error set $\alpha_A=\Tr(PA)/2$,
+$B_A=PAP-\alpha_A P$ and $\widetilde P=\Theta P\Theta^{-1}$.
+Subtracting the two Pauli expansions in the purity proof of
+Theorem~\ref{thm:pairclassification}, now without assuming detection,
+gives
+\begin{equation}\label{eq:pairshadowapprox}
+ \sum_A\|P A\widetilde P\|_{\rm HS}^2
+ =\sum_A\|B_A\|_{\rm HS}^2-2\sum_A\alpha_A^2 .
+\end{equation}
+Indeed the difference between the ordinary and reversed sums of
+squared Hilbert--Schmidt norms is $4\sum_A\alpha_A^2$.
+Consequently $\eta^2\leq\sum_A\|PAP\|_{\rm HS}^2
+\leq 2\sum_A\|B_A\|_{\rm HS}^2$.
+Some $PAP$ has spectral width at least $\eta/\sqrt{12}$.
+
+If the doublet is degenerate, subtract the smaller eigenvalue of
+$PAP$ times $I$ from $A[0]$ before weighting it. Such a real scalar
+shift of a Hermitian jump leaves its dissipator unchanged.
+If the energies $E_1<E_2$ are distinct, the squared width of $PAP$
+is the squared diagonal difference plus four times the squared
+off-diagonal modulus. If the absolute diagonal difference is at
+least half the width, use the same shift with the smaller diagonal
+entry. Otherwise use
+$A[E_1-E_2]$, whose rate is at least $1/2$. In each case we obtain
+a weighted jump preserving $P$ and its complement, with rank-one
+$P$ block of norm at least $c_2\eta$ when $\eta>0$.
+The new no-jump generator $D'$ is uniformly bounded and preserves
+both spaces, since the only possible change comes from $A[0]$.
+
+Suppose $q\leq c_3\eta$ with $c_3$ small. The smaller singular value
+of $Pz$ is at least $1/\sqrt2-q$. For the trajectory with just this
+jump at $u\in[0,1]$, the part from $Pz$ is a product of norm at
+least $c_4\eta$, since $e^{-uD'/2}$ and $e^{-(1-u)D'/2}$ have
+uniformly bounded inverses. The other part has norm $O(q)$.
+The Lipschitz bound for $\ell$ gives a deficit at least $c_5\eta^2$
+after integration for sufficiently small $c_3$. For $q>c_3\eta$
+the leakage estimate suffices.
+\end{proof}
+
+\subsection{Approximating a detecting subspace}
+
+\begin{lemma}\label{lem:pairapprox}
+For the low doublet near exchange, some local copy $W'$ of $W$
+satisfies $\|(I-P_{W'})P\|\leq C\sqrt{\eta}$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:pairshadowapprox}, all $P A\widetilde P$ have norm
+$O(\eta)$. The same holds for the two diagonal compressions by
+spin reversal. Use the pair Bell bases of the classification proof.
+Start an orthonormal basis of $P$ with the normalized projection
+of the product of singlets on pairs $13,24$. That product is real
+under $\Theta$ and maximally entangled across $12|34$. Hence in
+the limit the real part of its coefficient matrix has all four
+singular values $1/2$.
+
+Take the real and imaginary parts of both basis matrices. For any
+two of these real matrices $U,V$, the antisymmetric parts of
+$UV^T$ and $U^TV$ are $O(\eta)$. Indeed the real and imaginary
+parts correspond to linear combinations of a vector and its
+spin reversal, and the six pair generators test every skew
+direction as in Theorem~\ref{thm:pairclassification}.
+Use a real singular value decomposition of the first real part
+to make it diagonal $D_0$ with entries bounded below. For every
+other transformed matrix $B$ we have
+\[
+ D_0B-B^TD_0=O(\eta),\qquad D_0B^T-BD_0=O(\eta).
+\]
+Subtracting shows $B-B^T=O(\eta)$ since each entry is multiplied
+by a sum of two positive diagonal entries. All symmetric parts
+therefore commute pairwise up to $O(\eta)$.
+
+For $\eta>0$, diagonalize the first symmetric matrix and split
+its ordered eigenvalues at gaps larger than $\sqrt\eta$.
+Between different groups the entries of all others are
+$O(\sqrt\eta)$ by the commutator bounds. Inside each group the
+remaining compressions still commute up to $O(\eta)$, since each
+discarded contribution is a product of two cross-group entries.
+The first matrix differs from a scalar on each group by at most
+$3\sqrt\eta$. Repeat within groups for the remaining matrices.
+There are at most four steps, and subsequent orthogonal basis
+changes within a group preserve its error bounds. This gives
+simultaneous diagonal form up to $O(\sqrt\eta)$. As in the exact
+classification, row and column sign changes make both rotations
+proper. The diagonal matrices represent $W$, proving the claim.
+For $\eta=0$ use the exact classification.
+\end{proof}
+
+\subsection{Combining split frequencies}
+
+\begin{proof}[Proof of the uniform upper bound]
+Suppose there are centered Hamiltonians in the budget and attainable
+times $t$ with $t e^{-\beta s}\to\infty$. Pass to a convergent
+subsequence of Hamiltonians. Bounded $\beta$ is impossible.
+Indeed, with the finite grouping extraction used in
+Theorem~\ref{thm:pairdyn}, the limiting dissipator then has a
+faithful limiting Gibbs state, and the jumps and their adjoints
+span all one-site Paulis. The fixed algebra is scalar and the
+drift-free evolution tends to a constant channel. At a sufficiently
+large fixed time its optimal Bell overlap is below $f$, and the
+same holds along the sequence by continuity. Thus take
+$\beta\to\infty$. By \eqref{eq:pairvary} the limiting Hamiltonian
+has $\Delta_*=s$, and by rigidity we can take it to be $H_0$
+after a fixed local rotation and scalar shift.
+
+Set $\epsilon=e^{-\beta s/2}$. By \eqref{eq:pairconc},
+$2f-1\leq a(M)^{\lfloor t\rfloor}$, so some encoded Bell vector
+$z$ has unit-time deficit $o(\epsilon^2)$. Lemma~\ref{lem:pairleak}
+gives $q,\eta=o(\epsilon)$. Take orthonormal energy vectors
+$u_1,u_2$ in $P$. Project them into $W'$ from
+Lemma~\ref{lem:pairapprox} and orthonormalize by the inverse square
+root of their Gram matrix. The resulting $u'_j$ differ from $u_j$
+by $O(\sqrt\eta)$.
+
+The trial-mean argument \eqref{eq:pairwitness} gives in the axes of
+$W'$ a character $\chi$, its trial vector $e$ and an index $j$ with
+\begin{equation}\label{eq:pairnearwitness}
+ |\langle\chi,u'_j\rangle|^2\geq p_*,\qquad
+ \langle e,H e\rangle-E_j\leq s+O(\sqrt\eta),\qquad
+ \|Pe\|=O(\sqrt\eta).
+\end{equation}
+Here the trial-mean argument applies to any orthonormal pair in
+$W'$ with its energy \emph{expectations} in increasing order.
+Indeed the coefficient lemma, the assignment of two characters
+and the small-$\mu$ case use only these expectations.
+Thus we may take $p_*=1/36$ also for the approximants.
+Relabel the original vectors together
+with their approximants and use
+$|\langle u'_j,H u'_j\rangle-E_j|=O(\sqrt\eta)$.
+The last bound follows from $e\perp W'$.
+
+Let $T$ be the corresponding combination in \eqref{eq:pairrank}.
+Select all frequency groups from $P$ to $I-P$. Near exchange
+these are precisely the clusters at $s,3s$, disjoint from all
+other transitions. We may take as a single weighted jump
+\begin{equation}\label{eq:pairweighted}
+ L=b\sum_{d\ {\rm selected}}e^{-\beta d/2}T[d]
+   =b(I-P)e^{-\beta H/2}T P e^{\beta H/2}.
+\end{equation}
+Indeed there are at most $28$ such groups, and for each positive $d$
+the squared coefficient on its original weighted jump is
+$b^2(1+e^{-\beta d})$. Thus $b=1/8$ suffices by isometric completion.
+This is a change of jump representation in the proof. It preserves
+the physical generator and $D$ while separating the weight exactly
+into an incoming and an outgoing part.
+
+In \eqref{eq:pairweighted} replace $TP$ by
+$2|e\rangle\sum_k\langle\chi,u'_k\rangle\langle u_k|$ and denote
+the resulting rank-one operator by $L'$. By \eqref{eq:pairrank}
+the unweighted replacement costs $O(\sqrt\eta)$. With $g$ the
+gap from the top of $P$ to the bottom of $I-P$, this gives
+\[
+ \|L-L'\|\leq C\sqrt\eta\, e^{-\beta g/2}=o(\epsilon),
+ \qquad g=s+o(1).
+\]
+Indeed the error divided by $\epsilon$ is at most
+$C\sqrt\eta\,e^{\beta(s-g)/2}=o(1)$ because
+$\eta=o(e^{-\beta s/2})$. For $v=(I-P)e/\|(I-P)e\|$, \eqref{eq:pairnearwitness} gives
+$\langle v,Hv\rangle-E_j\leq s+O(\sqrt\eta)$. Jensen's inequality
+now yields
+\[
+ \|L'u_j\|^2
+ \ \geq\ 4b^2p_*\|(I-P)e\|^2
+       e^{-\beta(\langle v,Hv\rangle-E_j)}
+ \ \geq\ c\epsilon^2 ,
+\]
+since $\beta\sqrt\eta\to0$. For one $L'$ jump at any $u\in[0,1]$
+the vector $e^{-(1-u)D/2}L'e^{-uD/2}z$ is a product of norm
+at least $c'\epsilon$, using the minimum singular value of $Pz$
+and the bounded inverses of both no-jump factors. Replacing $L'$
+by the actual $L$ changes the vector by $o(\epsilon)$ uniformly.
+Equation~\eqref{eq:pairdeficit} contradicts the assumed unit-time
+deficit. This proves \eqref{eq:pairuniform}.
+\end{proof}
+
+\subsection{How closely must the doublet detect errors?}
+
+Still with $J=1$, for any sequence $H\to H_0$, $\beta\to\infty$
+in the budget we obtain
+\begin{equation}\label{eq:pairinstability}
+ \frac{\log T_f(\beta,H)}{\beta}
+ =\min\left\{s,\frac{-2\log\eta}{\beta}\right\}+o(1),
+\end{equation}
+with the second entry infinite for $\eta=0$.
+Indeed the unit-time bound of Lemma~\ref{lem:pairleak} and
+\eqref{eq:pairconc} give $T_f\leq C_f/\eta^2$ when $\eta>0$.
+The other upper bound is \eqref{eq:pairuniform}. For the lower
+bound the internal effects of each axis on $P$ sum to at most
+$\eta^2 I$ by dephasing $(PAP)^2$ in the incoming energies.
+External transitions cost at least $g=s+o(1)$. The no-jump
+protocol therefore gives
+\[
+ T_f\geq\frac{\log(1/f)}{12(\eta^2+e^{-\beta g})}.
+\]
+
+For example, let $H_a=(1-a)H_0+(a/2)Z_1$ with $a>0$ small.
+This spends width $1-a$ in pairs at each site and adds $a$ at
+site one. In either spin-$1/2$ copy on sites $234$, the total
+magnetic number zero block is
+$\kappa I+\kappa X+h Z$ with $\kappa=(1-a)/6$ and $h=a/2$,
+in the basis with site one up or down and the other three spins
+of opposite magnetic number. Its lower eigenstate in each copy gives
+the low doublet by continuity of the isolated band. Thus
+$P Z_1 P=-hP/\sqrt{\kappa^2+h^2}$. Also $P-P_0=O(a)$ from
+the same two-by-two matrices, giving $c a\leq\eta\leq C a$ and
+$g=s+O(a)$. With $a=1/\beta$ the upper and lower bounds above
+give $T_f=\Theta_f(\beta^2)$, even though the limiting Hamiltonian
+attains the maximal exponent.
+
+\section{The price of a square layout}\label{sec:pairsquare}
+
+Suppose only the four edges of a square are available, together
+with one-site terms. Label the edges $12,34,13,24$. The following
+sharp exponent quantifies the cost of removing both diagonals.
+Write $\kappa=(\sqrt2-1)/2$.
+
+\begin{theorem}\label{thm:pairsquare}
+With the same width budget and bath, for each $1/2<f<1$,
+\[
+ \lim_{\beta\to\infty}\ \sup_{H\ {\rm on\ the\ square}}
+     \frac{\log T_f(\beta,H)}{\beta J}
+      =\kappa .
+\]
+Up to a scalar shift, relabeling and local rotations, the only
+fixed Hamiltonian attaining this exponent is the four-site
+Bacon--Shor penalty
+\begin{equation}\label{eq:pairsquare}
+ H_{\rm sq}=-\frac J4(X_1X_2+X_3X_4+Z_1Z_3+Z_2Z_4).
+\end{equation}
+\end{theorem}
+
+The penalty and its energy separation are known
+\cite{pairbs}. The question here is optimality against arbitrary
+pair interactions, including those with several axes on one bond,
+and with no restriction to ground-space encodings.
+
+\begin{proof}
+For~\eqref{eq:pairsquare}, within $W$ the Hamiltonian is
+$-J(Q_{1X}+Q_{2Z})/2$ with two anticommuting Paulis. Its ground
+doublet has energy $-J/\sqrt2$. On the other three global parity
+sectors at least one pair sum cancels, so the next energy is
+$-J/2$. The ground doublet detects every one-site error.
+Equation~\eqref{eq:pairtime} gives the lower bound.
+
+For the upper bound it suffices to show $\delta=\Delta_*(H)\leq
+\kappa J$ by compactness and~\eqref{eq:pairvary}. Assume $\delta>0$.
+Choose two orthonormal eigenvectors in the intersection of kernels
+for $d<\delta$. They detect all one-site errors together. Use the
+coordinates $A,r,\mu_j,\mu$ of Section~\ref{sec:pairactivation},
+with $E_1\leq E_2$. Now $A_{3a}=0$. Each trial energy difference
+$d_{jav}$ with $p_j(a,v)>0$ is at least $\delta$ by
+\eqref{eq:pairhadamard}. The identity
+$\sum_{a,v}p_j(a,v)d_{jav}=2\mu_j$ gives $\mu_j\geq3\delta/2$.
+
+Put $M=\mu-\delta>0$. In the first and second rows keep only
+entries with $A_{ta}r_{ta}>0$, and write $x_a,y_a$ for their
+absolute values, putting zeros elsewhere. Every retained entry
+is at most $M$. Indeed the two-character assignment in the proof of
+Theorem~\ref{thm:pairactivation} applies to any positive product
+and gives $\delta\leq\mu-|A_{ta}|$.
+Write $C_a=\operatorname{sign}(A_{1a})Q_{1a}$ and
+$D_a=\operatorname{sign}(A_{2a})Q_{2a}$, choosing either sign
+for zero. For $0<u<M$ form the sum $B(u)$ of all $C_a$ with
+$u<x_a$ and all $D_a$ with $M-u<y_a$. Let $k,l$ count the
+selected entries in the two rows, and
+$c(u)=\min(2,k)+\min(2,l)$. With $P$ the projector onto the
+two chosen vectors, we have
+\[
+ \mu\leq \int_0^M \tfrac12\operatorname{Tr}(P B(u))\,du,
+ \qquad
+ \int_0^M c(u)\,du=s(x)+s(y)\leq J .
+\]
+We prove the pointwise estimate
+\begin{equation}\label{eq:pairthreshold}
+ \tfrac12\operatorname{Tr}(P B(u))\leq1+\kappa c(u).
+\end{equation}
+Integration gives $\mu\leq M+\kappa J$, as required.
+
+\paragraph{At most five selected entries.}
+Number rows and columns temporarily by $0,1,2$. There is a
+logical two-qubit basis in which the full array $Q_{ta}$ becomes
+$-\tau_{t+a}\otimes\tau_{t-a}$, with indices modulo three and
+$\tau=(X,Y,Z)$. Indeed both arrays have row product $-I$ and
+column product $I$. The four entries of the leading two by two
+square form two commuting pairs of anticommuting generators,
+pairing opposite corners. Such a representation in dimension
+four is unique up to unitary change of basis, by diagonalizing
+one member of each pair and translating by the other two.
+The remaining entries follow from the product relations.
+
+If $b_{ta}$ are the signed selection coefficients, form a matrix
+$N$ by $N_{t+a,t-a}=b_{ta}$. The average of the top two
+eigenvalues of $B(u)$ equals $\|N\|_{\rm op}$. In fact two
+proper orthogonal changes of Pauli axes diagonalize this matrix
+up to signed singular values. The three diagonal products are
+commuting with a fixed product sign. Two distinct Bell sign
+triples agree on one coordinate, and the average is largest
+when they agree on the largest absolute coefficient with its
+preferred sign. Entrywise absolute values only increase the
+norm bound, by the triangle inequality on test vectors.
+
+Here is the resulting short calculation. Exchange the rows if
+needed so $k\geq l$, and let $z$ count columns occupied in both.
+Row and column permutations preserve the unsigned norm, since
+each permutation of three letters is affine modulo three and
+therefore permutes the two matrix indices separately or exchanges
+them. The table gives the operator norm for the unsigned matrix.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ (k,l,z)&\|\,|N|\,\|_{\rm op}&(k,l,z)&\|\,|N|\,\|_{\rm op}\\\hline
+ (k,0,0),\ k>0&1 &(2,2,1)&\sqrt3\\
+ (1,1,0)&\sqrt2 &(2,2,2)&\sqrt2\\
+ (1,1,1)&1 &(3,1,1)&(1+\sqrt5)/2\\
+ (2,1,0)&(1+\sqrt5)/2 &(3,2,2)&\sqrt{\lambda}\\
+ (2,1,1)&\sqrt2 &(0,0,0)&0
+\end{array}
+\]
+These entries follow by filling the first $k$ columns of one
+row and the first $z$ and next $l-z$ unused columns of the other.
+Here $\lambda$ is the largest root of
+$t^3-5t^2+6t-1=0$, the characteristic polynomial of the row
+Gram matrix in the indicated case. It is less than $10/3$ by
+monotonicity above $10/3$ and substitution. All entries satisfy
+\eqref{eq:pairthreshold}, strictly except for $(1,1,0)$.
+
+\paragraph{All six selected entries.}
+Now $x_a+y_a>M\geq\mu_2-\delta$ for every column. The higher
+input vector $u_2$ is therefore orthogonal to the common
+$+1$ line of $C_a,D_a$ in every column, by
+\eqref{eq:pairenergy}. In particular its expectation of
+$C_a+D_a$ is nonpositive.
+
+Each full signed row sum has the form $4P_0-I$ or $I-4P_0$
+for a rank-one projector $P_0$. Projectors from different
+rows have trace product $1/4$ by Pauli orthogonality. If both
+sums have the second form, $B(u)\leq 2I$. If the forms differ,
+its largest eigenvalue is $2\sqrt3$ by the spectrum of a
+difference of rank-one projectors. Since the expectation on
+$u_2$ is nonpositive, either case gives
+\eqref{eq:pairthreshold} strictly.
+
+In the remaining case both signed row products are $I$.
+Let $c,d$ be unit vectors in the common positive lines of their
+respective rows, phased so $\langle c,d\rangle=1/2$.
+Write $P_a=(I+C_a)(I+D_a)/4$. We have
+$\langle c,P_a d\rangle=1/2$ and
+$\|P_a c\|^2=\|P_a d\|^2=1/2$ by orthogonality. Thus $c-d$ is
+in the kernel of every $P_a$. This common kernel has dimension
+one. Indeed the row of products $C_aD_a$ has product $-I$,
+so for some rank-one projector $P_3$,
+\[
+ \sum_a P_a=\tfrac12 I+|c\rangle\langle c|
+                         +|d\rangle\langle d|-P_3 .
+\]
+Consequently $u_2$ is proportional to $c-d$. All expectations
+of the individual $C_a,D_a$ on this unit vector vanish, since
+the expectation in the opposite row state is zero and the
+cross term cancels the unit term. This would give $\mu_2=0$,
+a contradiction.
+
+\paragraph{Equality.}
+Equality requires the pattern $(1,1,0)$ almost everywhere.
+Thus there is one retained coefficient in each row, of size
+$M=J/2$, on different axes. The width inequality is saturated.
+An additional nonzero equal-axis coefficient in either row
+would increase $s$ there. On each physical edge the twirled
+coefficients must likewise vanish away from the indicated axis,
+since $s$ is at least that axis magnitude plus any other.
+All four spins saturate their budgets, so opposite edge widths
+are equal. Their sum within one row is $J$, and each edge
+has Pauli coefficient of magnitude $J/4$. The twirled width
+equals the original width after combining all terms on an edge.
+Its Bell basis diagonal consists entirely of extrema.
+Every Bell vector must therefore be an eigenvector of the
+original pair term as well. There is no remaining width for
+single-site terms. Local rotations and sign choices now give
+\eqref{eq:pairsquare}.
+\end{proof}
+
+\section{When a spin component is the physical coupling}
+\label{sec:pairproducts}
+
+An implementation may realize the three components of exchange
+by separate couplings. Price each two-site term as
+$g(\mathbf u\cdot\boldsymbol\sigma_i)
+(\mathbf v\cdot\boldsymbol\sigma_j)$ with arbitrary unit vectors
+$\mathbf u,\mathbf v$, charging its width $2|g|$ separately
+at both ends. Allow every pair and arbitrary one-site terms.
+An exchange bond now costs $3/2$ times its bundled width.
+The change in the optimum has a simple physical consequence.
+
+\begin{theorem}\label{thm:pairprod}
+For $J>0$, $1/2<f<1$ and the component convention the sharp
+limiting exponent
+$\log T_f/(\beta J)$ is $\gamma=(\sqrt3-1)/3$, including
+optimization of the Hamiltonian as the temperature varies.
+Up to local rotations, relabeling and a scalar, the unique fixed
+maximizer is the Kitaev tetrahedron
+\begin{equation}\label{eq:pairprod}
+ H_{\rm K}=-\frac J6(X_1X_2+X_3X_4+Y_1Y_3+Y_2Y_4
+                                      +Z_1Z_4+Z_2Z_3).
+\end{equation}
+\end{theorem}
+
+This four-site Kitaev cluster and its degeneracy have been studied
+previously \cite{pairkitaev,paircluster}. Here we optimize storage
+under independent single-spin thermal contact.
+
+\begin{proof}
+Within $W$ the three matching operators in
+\eqref{eq:pairprod} anticommute in pairs. The Hamiltonian has
+eigenvalues $\pm J/\sqrt3$ there, both twice. In every other
+parity sector only one matching survives, giving energies
+$\pm J/3$. Single-site detection proves the lower bound.
+
+For the converse, the width condition now implies
+\begin{equation}\label{eq:pairprodcost}
+ \sum_{t,a}|A_{ta}|\leq J.
+\end{equation}
+Indeed $\sum_a|u_av_a|\leq1$ in any choice of local axes.
+Sum over terms and both ends. The family is compact after scalar
+shifts, even allowing arbitrarily many terms. On each pair, the
+matrices of coefficients at a given cost lie in a multiple of
+the convex hull of the compact set of signed unit outer products
+and zero. We may therefore use~\eqref{eq:pairvary} as before.
+
+Take two eigenvectors as in the square proof, with
+$\delta=\Delta_*(H)>0$ and $M=\mu-\delta$. Write
+$\eta=\mu_1-\mu\geq0$. Sort the magnitudes of the nine
+coefficients, retaining only positive products $A_{ta}r_{ta}$
+and replacing the rest by zero. Call the sorted numbers
+$x_1\ge\cdots\ge x_9$, and put $x_{10}=0$, $d_k=x_k-x_{k+1}$.
+Let $S=\sum_k x_k$ and $\ell=\sum|A_{ta}|-S$. As on the
+square, $x_1\leq M$ by the two-character argument. With $B_k$
+the sum of the first $k$ signed $Q_{ta}$, the retained operator
+is $\sum_k d_k B_k$. Tie ordering is immaterial.
+
+\paragraph{A bound for signed selections.}
+Use the logical two-qubit representation of the square proof.
+Write $s_1\ge s_2\ge s_3$ for the singular values of the
+corresponding signed matrix $N_k$, so $\sum_i s_i^2=k$.
+The two largest eigenvalues of $B_k$ have mean $s_1$, and
+the largest is at most $s_1+s_2+s_3$. For
+$\epsilon=1-4\gamma\in(0,0.024)$ we have
+\begin{equation}\label{eq:pairprodmasks}
+ s_1+\epsilon(s_2+s_3)
+ \leq 1+\gamma k-\epsilon\,{\bf1}_{k\leq2}
+                 +\epsilon\,{\bf1}_{k=4,\ \operatorname{rank}N_k=1}.
+\end{equation}
+For $k=1,2,6,7,8,9$, use
+$\sqrt{k(1+2\epsilon^2)}$ by Cauchy--Schwarz, giving strict
+inequalities. For $3\le k\le5$ and rank at least two, some
+two by two minor is a nonzero integer. The sum of squared
+minors equals $\sum_{i<j}s_i^2s_j^2$ by the second exterior
+power, so $t=s_2^2+s_3^2\geq1/k$. Now
+$\sqrt{k-t}+\epsilon\sqrt{2t}$ decreases on this range.
+At $t=1/k$ it is less than $1+\gamma k$ for these three
+values of $k$. At rank one the support is a rectangle, leaving
+only $k=3,4$ with equality in~\eqref{eq:pairprodmasks}.
+
+\paragraph{The four-entry exception.}
+Write $I_4=1$ if $N_4$ has rank one and $0$ otherwise. We claim
+\begin{equation}\label{eq:pairprodexception}
+             I_4 d_4\leq M-x_3+\eta+\ell .
+\end{equation}
+Suppose $I_4d_4>0$. The support of $N_4$ is a two by two
+rectangle. In the original array of $Q_{ta}$ two of the four
+entries occupy one column. Indeed the column index is half
+the difference of the two logical indices modulo three, and
+two corners give the same difference. The sum of those two
+magnitudes is at least $x_3+x_4$. In their column choose
+the character matching both retained signs. It has positive
+weight on at least one input. Otherwise the sum of the two
+signed expectations would be nonpositive on the mixed input,
+contradicting retention. The third coefficient in this column
+has magnitude at most $x_5+\ell$. Thus the trial energy
+test gives
+$\delta\leq \mu_1-x_3-x_4+x_5+\ell$,
+which proves~\eqref{eq:pairprodexception}.
+
+The discarded entries have nonpositive total contribution to
+$\mu$ and contribute at most $\ell$ to $\mu_1$. Apply
+\eqref{eq:pairprodmasks} to the combination
+$(1-\epsilon)\mu+\epsilon\mu_1$. It gives
+\begin{align*}
+ \mu+\epsilon\eta
+ &\leq x_1+\gamma S-\epsilon(x_1-x_3)
+                       +\epsilon I_4d_4+\epsilon\ell\\
+ &\leq (1-\epsilon)x_1+\epsilon M+\gamma S
+                       +\epsilon\eta+2\epsilon\ell .
+\end{align*}
+Since $2\epsilon<\gamma$, this yields $\mu\leq M+\gamma J$.
+
+\paragraph{Equality.}
+We must have $\ell=0$, $x_1=M$, $S=J$ and every $d_k>0$
+at a rank-one selection of size three or four. The two
+sizes cannot occur together. A line of three points cannot
+lie in a two by two rectangle. A rectangle alone would give
+a retained operator with eigenvalues $\pm2M$, both twice,
+and $\mu_1=\mu=2M$ by equality. Then
+\eqref{eq:pairprodexception} would say $M\leq0$.
+Thus the support of the logical matrix is a line of three
+entries. They correspond to three different physical matchings
+and three different axes, all with magnitude $J/3$.
+
+Equality in~\eqref{eq:pairprodcost} forbids cancellation, and
+each product term must have $|u_a|=|v_a|$ for all $a$.
+Each matching has a single permitted axis, so every term on
+its edges uses that axis. All four incident widths are $J$,
+which forces equal opposite widths and hence width $J/3$
+on every edge. The signs agree within each matching. One
+can reverse a single matching sign by rotating the two endpoints
+of an edge from a second matching by $\pi$ about the third
+axis. This proves uniqueness.
+\end{proof}
+
+\section{Allowing three spins in one interaction}
+\label{sec:triple}
+
+A triple changes both the optimal exponent and the set of optimizers.
+Here each physical term of support at most three is charged at its
+full spectral width, just as for the bundled pair budget. Define
+$P_W$ as in Section~\ref{sec:pairactivation}, and use real coordinates
+on $W$ inherited from the computational basis.
+
+\begin{theorem}\label{thm:triples}
+For $J>0$ and $1/2<f<1$, the optimal limiting exponent
+$\log T_f/(\beta J)$ over arbitrary interactions of support at most
+three is $2/3$, including optimization as a function of temperature.
+Up to products of one-site rotations and a scalar, the complete set
+of fixed optimizers is
+\begin{equation}\label{eq:triplefamily}
+       H=\frac{2J}{3}(I-R),\qquad
+       R=P_W R P_W,\quad R^\dagger=R,\quad
+       \overline R=-R,\quad R^2=P_W .
+\end{equation}
+Each admits a realization by four triples of width $J/3$.
+Their ground doublets all have the same exact recovered Bell
+overlap at every temperature and time under the specified bath.
+\end{theorem}
+
+\subsection{A bound from the reduced density matrices}
+
+Let $u_1,u_2$ be a detecting energy pair. Define
+$\rho=(|u_1\rangle\langle u_1|+|u_2\rangle\langle u_2|)/2$.
+The mean change in energy from first choosing one of the vectors
+uniformly, applying one of the twelve one-site Paulis uniformly
+and measuring the energy is
+\begin{equation}\label{eq:triplesum}
+ \frac1{12}\sum_B\Tr h_B D_B,\qquad
+ D_B=\sum_{i\in B,a}(\sigma_i^a\rho_B\sigma_i^a-\rho_B).
+\end{equation}
+Here $\rho_B$ denotes the reduced state. For $k=|B|\le3$,
+\begin{equation}\label{eq:triplewidth}
+ \Tr h_B D_B\le
+ \frac{w_B}2\|D_B\|_1
+ \le 2k w_B\sqrt{2^k\Tr\rho_B^2-1}\le2k w_B ,
+\end{equation}
+where $w_B$ is the term's spectral width. Indeed $D_B$ is
+traceless. The map defining it is diagonal on Pauli strings,
+multiplying weight $j$ by $-4j$. Apply the Hilbert--Schmidt
+bound to the traceless part and then Cauchy--Schwarz to the
+trace norm. A one-site state is maximally mixed. For a pair the
+quantity under the square root is the sum of squares of one
+row of \eqref{eq:pairr}, in the axes of $W$. For a triple
+$\rho_B$ is a normalized rank-four projector. To see this,
+purify $\rho$ by a qubit. Its joint marginal with the omitted
+spin is $I/4$ by the vanishing Pauli compressions. The two
+complementary marginals have the same nonzero spectrum.
+
+Since $\sum k w_B\le4J$, the mean in \eqref{eq:triplesum}
+is at most $2J/3$. The detecting pair from the strict kernel
+at $\Delta_*(H)>0$ thus gives $\Delta_*(H)\le 2J/3$.
+The compactness argument of Corollary~\ref{cor:paircool}
+includes varying interactions as well.
+
+Suppose equality holds for a fixed Hamiltonian. Choose that
+kernel pair, so no transition costs less than $2J/3$.
+Group terms on the same support. Every site must spend $J$
+and every nonconstant term must saturate \eqref{eq:triplewidth}.
+There are no one-site terms. A pair term would require
+a row of \eqref{eq:pairr} with unit Euclidean norm. Its
+complementary pair has the same correlations. Every triple
+contains one of these pairs, preventing equality in the
+weight estimate on that triple. With only pairs the exponent
+is at most $1/3$. Thus only triples occur. The four budget
+equalities force width $J/3$ on each. Equality in the weight
+estimate also requires zero correlations on every pair.
+
+For $B$ omitting site $i$ set $S_i=8\rho_B-I$ extended by
+the identity. This is a Hermitian involution with only
+weight-three terms, and $D_B=-12(\rho_B-I/8)$. Equality in
+the first bound of \eqref{eq:triplewidth} forces the minimum
+eigenvalue on the entire plus space of $S_i$ and the maximum
+on its minus space. Up to a scalar,
+\begin{equation}\label{eq:tripleterms}
+                    h_B=\tfrac{J}{6}(I-S_i).
+\end{equation}
+
+\subsection{A continuous family of optimizers}
+
+Let $P=2\rho$. The nine matrices $Q_{ta}$ are real, symmetric,
+traceless and orthogonal on $W$, so with the identity they
+span all its real symmetric matrices. Their zero expectation
+forces $\operatorname{Re}P=P_W/2$. In particular
+$R=2P-P_W$ is imaginary and satisfies \eqref{eq:triplefamily}.
+On the four spins $\rho=(P_W+R)/4$.
+Imaginary Hermitian Pauli strings have an odd number of
+$Y$ factors. To commute with $XXXX$ and $ZZZZ$ such a string
+must also have an odd number of each of $X,Z$. It is therefore
+a permutation of $IXYZ$. Since $R$ commutes with both parities
+and $P_W=(I+XXXX+YYYY+ZZZZ)/4$, partial trace gives
+$\sum_i S_i=4R$. Summing \eqref{eq:tripleterms} proves necessity.
+
+Conversely, take any $R$ in \eqref{eq:triplefamily} and
+$P=(P_W+R)/2$. It is a rank-two projection in $W$.
+All one-site Paulis take $W$ to its orthogonal complement.
+Thus the same partial-trace construction gives four involutions
+and realizes the stated budget. The energies on $P,I-P_W$
+and $\bar P$ are $0,2J/3,4J/3$ respectively. All first
+transitions from $P$ cost $2J/3$. This proves attainment by
+Theorem~\ref{thm:pairdyn}.
+
+Here is an explicit parametrization. Restrict the six permutations
+of $IXYZ$ with the identity at site one to $W$. They are
+orthogonal under $\Tr_W/4$ and span the imaginary Hermitian
+matrices. The three even permutations of the axes anticommute
+pairwise, as do the three odd permutations. Across the two
+sets they commute. If $R$ is written as a sum from the two
+sets, each summand squares to a scalar, and their two squared
+norms sum to one by the trace. Their product must vanish.
+A nonzero summand is invertible on $W$, so just one set occurs.
+For example take
+\begin{equation}\label{eq:tripleaxes}
+ S_1=n_1 IXYZ+n_2 IYZX+n_3 IZXY,\qquad
+ n_1^2+n_2^2+n_3^2=1,\qquad R=S_1P_W.
+\end{equation}
+The other orientation exchanges two spins. To obtain $S_i$
+multiply each summand by the global parity on its axis at $i$.
+This clears that spin and preserves the restriction to $W$.
+The coordinate choices give the four weight-three faces of
+the Jordan--Farhi--Shor stabilizer group \cite{jfs}, with the
+equal penalty weights of \cite{cooling}, up to axes and signs.
+
+The three singular values of the coefficient tensor of $S_1$
+flattened across one of its active spins are $|n_j|$.
+They are invariant as a multiset under local rotations and agree
+on all four faces. Thus even after local rotations and relabeling
+there is a continuum of choices. Generic face terms fail to commute.
+For instance in the parity sector reached by $X_1$, conjugate back
+by $X_1$. On $W$ the two coefficient vectors for $S_1,S_2$
+then become $(n_1,n_2,n_3)$ and $(n_1,-n_2,-n_3)$.
+The resulting operators fail to commute if $0<|n_1|<1$.
+
+\subsection{One recovery for all storage times}
+
+Let $V$ be an isometry onto $P$. We detail an optimal readout
+for this particular encoding. Take all the $\chi_{av}$ real in
+$W$ and put
+\[
+ M_{av}=2V^\dagger|\chi_{av}\rangle\langle\chi_{av}|V .
+\]
+These are rank-one qubit projections since
+$\operatorname{Re}P=P_W/2$. Each column basis sums to
+$\sum_v M_{av}=2I$. For a qubit matrix $B$ we have
+\begin{equation}\label{eq:tripleframe}
+ \sum_{a,v} M_{av}\Tr(M_{av}B)=2(B+I\Tr B).
+\end{equation}
+In fact on $W$ summing the dephasings in the three column
+bases gives the map $C\mapsto(C+C^T+I_W\Tr C)/2$.
+Each dephasing retains the scalar and the three orthogonal
+traceless $Q_{ta}$ of its column. Together the latter form
+the entire traceless symmetric part. Apply this identity to
+$VBV^\dagger$ and use $V^TV=0$ to get \eqref{eq:tripleframe}.
+
+Let $u=h_\beta(2J/3)$ and $v_0=1-u$. For any traceless
+$B$ the evolved $VBV^\dagger$ is
+\begin{equation}\label{eq:tripleevolution}
+ a\,VBV^\dagger+
+ b\sum_{\alpha,v}\Tr(M_{\alpha v} B)
+                       |e_{\alpha v}\rangle\langle e_{\alpha v}|
+ +d\,\overline V B^T V^T
+\end{equation}
+where initially $(a,b,d)=(1,0,0)$ and
+\begin{equation}\label{eq:tripleode}
+ \dot a=-12u a+4v_0 b,\qquad
+ \dot b=2u a-6b+2v_0 d,\qquad
+ \dot d=4u b-12v_0 d .
+\end{equation}
+To verify this, each axis $\alpha$ takes $W$ into
+$W_\alpha=\sigma_1^\alpha W$. Using \eqref{eq:pairrank}
+the injections to a line $e_{\alpha v}$ from the low and high
+doublets have coefficients $2u$ and $2v_0$ times the displayed
+trace. From that line the return contributions are $2v_0 M_{\alpha v}$
+in the lower logical basis and $2u M_{\alpha v}^T$ in the upper
+basis. Summation gives the factors four by
+\eqref{eq:tripleframe}. The loss rates on the doublets are
+$12u,12v_0$. On $W_\alpha$ the return effect is $2I$.
+The other eight Pauli attempts cost zero energy, giving loss
+four. Their gain on the displayed traceless part vanishes.
+Indeed, after identifying each $W_\alpha$ with $W$, a different
+axis $\gamma$ sums four conjugations by $I,Q_{1\gamma},
+Q_{2\gamma},Q_{3\gamma}$ up to irrelevant signs. This dephases
+in column $\gamma$ and kills the traceless diagonal of column
+$\alpha$. The same calculation with a scalar logical input
+keeps every doublet and each $W_\alpha$ scalar. The Hamiltonian
+drift vanishes on this block algebra. Energy changes which
+coincide in the two steps are grouped in the generator. They
+do not couple these equations to off-diagonal blocks on such
+inputs.
+
+At readout, distinguish the two doublets and the twelve other
+lines. On the ground space undo $V$. On line $e_{\alpha v}$
+return $M_{\alpha v}$. In the basis $\bar V$ on the upper space
+apply $C\mapsto(C^T+I\Tr C)/3$. This last map is a channel,
+since its unnormalized Choi matrix is $(I+\mathrm{SWAP})/3$.
+For the Bell input every coefficient $a,b,d$ is nonnegative
+by \eqref{eq:tripleode}. The scalar contribution to any decoder
+is $1/4$, since the reference is then maximally mixed.
+On the lower doublet the Bell projector maximizes the remaining
+score. On each line its reference state is a scalar plus a
+nonnegative multiple of $M_{\alpha v}^T$, so returning
+$M_{\alpha v}$ is optimal. The upper doublet carries a scalar
+plus a nonnegative multiple of the swap. The proposed decoder
+has pulled-back Bell effect $(I+\mathrm{SWAP})/6$, of trace
+one and supported on the top swap eigenspace. Every candidate
+on this doublet has trace one. These separate optima are
+compatible since the sectors are orthogonal.
+Thus the exact answer is
+\begin{equation}\label{eq:triplebell}
+                     F(t)=\frac{1+3a(t)+6b(t)+d(t)}{4}.
+\end{equation}
+For instance, the intermediate contribution follows from
+\eqref{eq:tripleframe} on traceless inputs. This proves the last
+assertion of Theorem~\ref{thm:triples}. It extends the Pauli
+calculation in \cite{cooling} to noncommuting interactions.
+
+\paragraph{Reproducible checks.}
+The program \texttt{experiments/triples.py} constructs both
+orientations for coefficient vectors proportional to
+$(1,0,0),(3,4,0),(1,1,1),(2,-3,7)$. It checks the stated
+reduction of the full generator on all traceless inputs and
+compares the readout with independent upper bounds from the
+largest eigenvalue on every block. The $96$ temperature, time
+and interaction choices include $\beta J=0$ and $16$. The
+records in \texttt{runs/triples.json} test the exact identities
+at finite precision.
+
+\subsection{Uniformity and robustness of triple penalties}
+
+\begin{proposition}\label{prop:tripleuniform}
+Under the three-site budget the optimal lifetime is bounded above
+and below by positive constants depending only on $f$ times
+$e^{2\beta J/3}$, uniformly in $\beta\ge0$.
+\end{proposition}
+\begin{proof}
+The lower bound was proved above. For the upper bound again
+set $J=1$, now $s=2/3$. If the result failed, the compactness
+and unit-interval argument of Theorem~\ref{thm:pairuniform}
+would give a sequence with $\beta\to\infty$ converging to
+\eqref{eq:triplefamily} up to a scalar. Let $P,Q,U$ be its
+bands approaching the lower doublet, middle twelve levels and
+upper doublet, with subscript zero for their limits. There would
+be an encoded Bell vector $z$ with unit-time deficit
+$o(\epsilon^2)$, $\epsilon=e^{-\beta s/2}$.
+
+We detail the changes to the argument since the two adjacent
+band gaps now coincide. For any $T=T_{av}$, the cluster of
+downward jumps of gap near $-s$ can be combined into
+$b(PTQ+QTU)$ for a sufficiently small absolute $b>0$, as in
+Lemma~\ref{lem:pairleak}. At the limit each
+$P_0TQ_0$ has rank one and the common kernel in $Q_0$ is zero.
+Indeed $P_0\chi_{av}$ has squared norm $1/2$ and the $e_{av}$
+form a basis of $Q_0$. Also $P_0TQ_0 T U_0$ is a nonzero multiple
+of $P_0|\chi_{av}\rangle\langle\chi_{av}|U_0$. Together these
+products have no common kernel in $U_0$. Two downward jumps
+of this type see only the upper band. At coincident times zero
+their images of any vector with nonzero upper component include
+a nonzero product with the reference. If the upper component
+vanishes, a single such jump supplies a nonzero product from
+any nonzero middle component. The maps annihilate the low band.
+As in the leakage proof, compactness on the normalized sum of
+the two excited bands, followed by integration over a short
+time simplex, gives a deficit at least $c\|(I-P)z\|^2$.
+The internal-jump and shadow arguments are unchanged since
+frequencies near zero preserve all three bands. Thus
+\[
+          q=\|(I-P)z\|=o(\epsilon),\qquad
+          \eta=\max_A\|PAP\|=o(\epsilon).
+\]
+The conclusion of Lemma~\ref{lem:pairapprox} holds too.
+In the limit $P_0+\widetilde P_0=P_W$. The real and imaginary
+parts of a basis of $P_0$ therefore span the entire real diagonal
+space in the pair Bell bases. Use a fixed linear combination
+with invertible real coefficient matrix in place of the real
+part of the singlet product. This gives a local copy $W'$
+within $O(\sqrt\eta)$ of containing $P$.
+
+The normalized mean cost in \eqref{eq:triplesum} for
+$\rho=P/2$ is at most $s+O(\sqrt\eta)$. Indeed one can project
+the pair into $W'$ and orthonormalize it as before, changing
+\eqref{eq:triplesum} by $O(\sqrt\eta)$ under the width bound.
+Consider the sum over the twelve combinations $T$ in these
+axes and both incoming energy eigenvectors of $P$. The combined
+spectral measure has mass $24$ by the orthogonal change of
+jumps. Transitions within $P$ have total mass $O(\eta^2)$.
+Removing these and the transitions to $U$, whose cost tends to
+$2s$, leaves mass $24-o(1)$ and mean cost at most
+$s+O(\sqrt\eta)$. Here the total mass ending in $U$ vanishes
+by continuity, since all first transitions at the limit end in
+$Q_0$. Jensen's inequality and $\beta\sqrt\eta\to0$ now give
+some $T$ with
+\[
+               \|Q e^{-\beta H/2} T P e^{\beta H/2}\|_{\rm HS}
+                    \ge c\epsilon .
+\]
+Use the weighted jump \eqref{eq:pairweighted} over all frequencies
+near $s$, with $b=1/10$. Indeed there are at most $48$ distinct gaps
+in the cluster, each with squared coefficient at most $2b^2$. Its block out of $P$ is
+the displayed operator times $b$. The additional block out of
+$Q$ acts on a vector of norm at most $q$ throughout the
+no-jump evolution, so it costs $o(\epsilon)$. The block out
+of $P$ is within $O(\sqrt\eta\, e^{-\beta(s+o(1))/2})=o(\epsilon)$
+of rank one by \eqref{eq:pairrank} on $W'$. The final product
+vector argument of Theorem~\ref{thm:pairuniform} gives a unit
+deficit at least $c'\epsilon^2$, the required contradiction.
+\end{proof}
+
+\paragraph{Independent changes in the four strengths.}
+For any optimizer \eqref{eq:tripleterms}, multiply each of the
+four penalties independently by an unknown factor in
+$[1-\delta,1]$, $0\le\delta<1$. The ground space is common,
+and positivity gives a gap at least $2(1-\delta)J/3$. The
+no-jump lower bound uses the same ground encoder and projection
+readout for the entire family. The uniformly reduced device
+and Theorem~\ref{thm:pairdyn} give the matching upper bound.
+Thus the common lifetime has order $e^{2\beta(1-\delta)J/3}$.
+These strength errors preserve every constraint. They do not
+model arbitrary one-site fields.
+
+\paragraph{An unrestricted four-spin term.}
+If a four-site projector is a single primitive, $J(I-P_W)$
+attains exponent one. No term decomposition of incident width
+$J$ permits a higher exponent. A one-site Pauli changes the
+energy expectation by at most the total width meeting that site.
+Apply this to the strict kernel pair, then use
+\eqref{eq:pairvary}. This illustrates why the budget has to
+specify the available primitives.
+
+\section{Unknown bond strengths reverse the comparison}
+\label{sec:paircalibration}
+
+Fix a nominal set of bonds. Multiply each bond independently
+by an unknown constant in $[1-\eta,1]$, where $0<\eta\leq1/4$.
+This keeps the incident width within its nominal budget. For
+exchange the factor multiplies a whole exchange bond. Keep the
+axes fixed and recompute the secular bath for the actual
+Hamiltonian. At a requested time $t$ the encoder and decoder
+must be the same for the entire family. They may depend on
+$\beta,t,\eta$ but receive no parameter-dependent input system,
+calibration record or bath record. Let $\widehat T_f$ be the
+supremum of times with a common guarantee of Bell overlap $f$.
+The definition allows a dependence of the recovery on the
+requested time, so a single time of failure would be insufficient
+to prove an upper bound.
+
+\begin{theorem}\label{thm:pairrobust}
+For the square~\eqref{eq:pairsquare} put $n=2$ and for the
+Kitaev tetrahedron~\eqref{eq:pairprod} put $n=3$. At any
+fixed threshold
+\[
+ \tfrac12<f<\frac{4(1-\eta)}{(2-\eta)^2},
+ \qquad
+ g_n=\frac{J}{n}
+     \left(\sqrt{1+(n-1)(1-\eta)^2}-1\right),
+\]
+the corresponding $\widehat T_f$ is
+$\Theta_{J,f,\eta}(\exp(\beta g_n))$ as $\beta\to\infty$.
+One fixed preparation and readout suffice for the lower bound,
+without a time-dependent inverse drift. For the equal exchange
+device of Corollary~\ref{cor:paircool}, $\widehat T_f$ stays
+bounded as $\beta\to\infty$ at every fixed $f>1/2$.
+The exchange conclusion already holds with only one unknown bond.
+\end{theorem}
+
+\subsection{A common readout for the two compass models}
+
+\begin{proof}[Proof for $n=2,3$]
+Write $u_j,v_j$ for the half-sum and half-difference of the
+two factors on matching $j$. In $W$ the actual Hamiltonian is
+$-(J/n)\sum_j u_j Q_j$ where the $Q_j$ are the anticommuting
+matching operators on their respective axes. On the other
+global parity sectors the corresponding physical operators
+still anticommute. At most one coefficient remains a sum $u_k$,
+and the rest become differences $v_j$. This follows because
+the global $X,Y,Z$ signs have product $+1$. Each sector has
+two pairs of opposite energies, given up to sign by the
+Euclidean length of its coefficient vector times $J/n$.
+In particular the ground doublet lies in $W$.
+
+The gap from that doublet is at least $J/n$ times the least
+over $k$ of
+\[
+ \sqrt{\textstyle\sum_j u_j^2}
+       -\sqrt{u_k^2+\textstyle\sum_{j\ne k}v_j^2}.
+\]
+A sector with no sum has even smaller norm than the second
+root because $|v_k|<u_k$. The difference decreases as $u_k$
+increases. For any $j\ne k$ it increases with either individual
+factor on matching $j$. Indeed twice the derivative is at least
+$(1-\eta)/\sqrt n-\eta/(2(1-\eta))>0$.
+The minimum therefore gives exactly $g_n$, attained with one
+full matching and all other matchings uniformly reduced.
+
+Let $P_0$ and $P$ be the nominal and actual ground projectors.
+Anticommutation gives
+\[
+ P_0 P P_0=pP_0,\qquad
+ p=\frac12\left(1+\frac{\sum_j u_j}
+                       {\sqrt{n\sum_j u_j^2}}\right)
+   \ \geq\ p_0:=\frac12\left(1+
+                    \frac{2\sqrt{1-\eta}}{2-\eta}\right).
+\]
+For the inequality sum $u_j^2\leq(2-\eta)u_j-(1-\eta)$ and
+use the arithmetic-geometric mean bound. Encode isometrically
+in $P_0$. At readout project back onto $P_0$, invert the encoder
+there and give a fixed output otherwise. In the actual doublet
+$D$ has norm at most $12e^{-\beta g_n}$ by detection and the
+gap. The no-jump amplitude is $e^{-itH}e^{-tD/2}$ since $D$
+commutes with $H$. In the encoded Bell matrix element its
+contribution from $P$ has magnitude at least
+$p e^{-6t e^{-\beta g_n}}$, with one common phase. The
+orthogonal contribution has magnitude at most $1-p$. Hence
+the common Bell score satisfies
+\begin{equation}\label{eq:pairrobustlower}
+ F(t)\ \geq\
+ \left[p_0e^{-6t e^{-\beta g_n}}-(1-p_0)\right]_+^2,
+ \qquad [x]_+=\max(x,0).
+\end{equation}
+Since $f<(2p_0-1)^2$, this proves the lower bound.
+
+For the upper bound choose the minimizing factors above. We show
+$\mathcal D_{g_n}(H)=0$. In~\eqref{eq:pairrank} every
+$\chi_{av}$ has positive weight in $P$. Indeed
+$P=(I+\sum_j u_j Q_j/\|u\|_2)/2$ on $W$ and at most one of
+these $Q_j$ belongs to column $a$. Its coefficient has magnitude
+less than one, and the others have zero expectation in that
+column basis. The images of $P$ by all single-site Paulis
+therefore span $W^\perp$, since for each $a$ the four
+$e_{av}$ span the corresponding distinct parity sector. Every
+vector annihilated by nonpositive frequency components must be
+orthogonal to these images, as transitions into the ground
+space are nonpositive. The upper doublet in $W$ lies above
+$W^\perp$ and cannot contribute either. These statements apply
+one energy at a time by~\eqref{eq:pairkernel}.
+
+Finally let $Q_k$ label the full matching and apply its Pauli
+axis at any one site. This maps $W$ to the parity sector
+retaining $u_k=1$, with all remaining coefficients zero.
+The site Pauli commutes with the physical pair representative
+of $Q_k$. The effect on the ground doublet of reaching the lower
+outgoing energy is
+\[
+    P(I+Q_k)P/2=\tfrac12(1+1/\|u\|_2)P .
+\]
+It has no kernel and this jump costs $g_n$. The upper bound
+follows from~\eqref{eq:pairtime} even allowing calibrated
+encoding and readout for this single choice.
+\end{proof}
+
+\subsection{A single uncertain exchange bond}
+
+\begin{proof}[Proof for exchange]
+Set $a=\eta J/6$ and let $Q$ project onto the triplet of spins
+$1,2$. The family includes, up to scalars,
+\[
+ H(x)=J\mathbf S^2/6-x Q,\qquad a\leq x\leq 2a .
+\]
+Here $Q$ commutes with total spin. All projections are therefore
+independent of $x$ on this interval. Every frequency is
+$d=kJ/3+mx$ for integers $k$ and $m\in\{-1,0,1\}$.
+The grouping into equal frequencies is independent of $x$ since
+$4a<J/3$, and every nonzero frequency has magnitude at least $a$.
+Write $N_x(t)$ for the channel without drift.
+
+The derivative of each rate in $x$ is bounded by
+$\beta e^{-\beta a}$. For one Pauli axis at one site, changing
+each rate by at most $b$ changes the dissipator by at most
+$2b$ in diamond norm. For the gain term use the isometry
+$\sum_d A[d]\otimes|d\rangle$ and insert the diagonal matrix
+of rate changes on the auxiliary space. The anticommutator
+costs at most another $b$. Integration gives
+\begin{equation}\label{eq:pairexchangediff}
+ \|N_x(t)-N_y(t)\|_\diamond
+      \leq 24t|x-y|\beta e^{-\beta a}.
+\end{equation}
+
+We also need a cooling estimate uniform in the initial state.
+Let $P_j$ project onto total spin $j$ and put $R=P_1+2P_2$.
+A one-site Pauli only changes $j$ by $0,\pm1$.
+Summing over the twelve attempts gives
+\[
+ \sum_A P_j A P_{j-1} A P_j=c_j P_j,\qquad
+ c_1=8/3,\quad c_2=6 .
+\]
+Indeed the sum is invariant under spin rotations and permutations,
+hence scalar on each joint irreducible sector by Schur--Weyl
+duality. For $j=1$ take the trace from the two singlets, which
+each send all twelve attempts to spin one, of dimension nine.
+For $j=2$ use a fully polarized vector. Each of the eight
+transverse flips has spin-one weight $3/4$.
+Resolving the source and target further by $Q$ preserves these
+identities after summation. The target pieces sum to $P_{j-1}$,
+and pinching the resulting scalar on the incoming sector leaves
+it fixed. Each frequency has a definite spin change, since the
+three positive spacings between distinct spin energies are
+different. Thus the derivative of $\langle R\rangle$ under the
+dissipator is at most
+\[
+       -\tfrac43\langle R\rangle+12 e^{-\beta(J/3-2a)} .
+\]
+Here all downhill rates are at least $1/2$ and all uphill spin
+changes cost at least $J/3-2a$. The weight outside the
+singlets is consequently bounded by
+\begin{equation}\label{eq:paircooling}
+       p_{\rm out}\leq 2e^{-4t/3}+9e^{-\beta(J/3-2a)}.
+\end{equation}
+
+For every $t\geq\pi/a$, compare $x=a$ and $y=a+\pi/t$.
+Their unitary drifts differ by $I-2Q$. In the equally weighted
+mixture, replacing $N_y(t)$ by $N_x(t)$ changes any final
+Bell score by at most $6\pi\beta e^{-\beta a}$ by
+\eqref{eq:pairexchangediff} and the trace-distance test bound.
+The resulting mixture dephases exactly between $Q$ and $I-Q$.
+Inside the two singlets these are rank-one alternatives, so
+the singlet contribution projected on both sides is separable
+from the reference after this dephasing. Projecting onto the
+singlets removes trace $p_{\rm out}$ and costs at most
+$2\sqrt{p_{\rm out}}$ in trace norm by the gentle projection
+bound. For a Bell test after any common readout, the projected
+part scores at most $(1-p_{\rm out})/2$, and the removed
+Hermitian difference costs at most
+$\sqrt{p_{\rm out}}+p_{\rm out}/2$. Thus for any common
+preparation and readout the worse of these two devices satisfies
+\[
+ F_{\rm worst}(t)\leq
+ \tfrac12+\sqrt{2e^{-4t/3}+9e^{-\beta(J/3-2a)}}
+                 +6\pi\beta e^{-\beta a}.
+\]
+This proves bounded lifetime for every fixed threshold above
+one half. The choice of the adverse bond depends on the requested
+time. Each device is entirely static during storage.
+\end{proof}
+
+This reversal is specific to strength errors on the indicated
+terms. An unknown change of axes or an added local field need
+not respect the doublet degeneracy. A calibrated exchange device
+with a known phase correction is outside the last obstruction.
+
+\section{Matched tests at finite temperature}
+\label{sec:pairfinite}
+
+A smaller cooling exponent need not give a smaller Bell score
+on hardware with uncertain couplings. Here is a finite instance
+of the reversal. Let $\Gamma$ be the attempt rate on each Pauli
+axis of each spin. In this section energies are in units of $J$
+and $t$ denotes elapsed time in units of $1/\Gamma$. Set
+\[
+ b=\beta J,\qquad \omega=J/(\hbar\Gamma).
+\]
+The drift for the dimensionless Hamiltonian is then
+$\exp(-i\omega tH)$. In the secular model calibrated scores are insensitive to
+$\omega$, since the inverse drift is available at readout.
+The common readout in~\eqref{eq:pairrobustlower} also works
+for every $\omega$. The relative phase for the two unknown
+exchange devices does depend on $\omega$.
+
+\begin{proposition}\label{prop:pairpoint}
+Take $b=48$, $\omega=1000\pi$, $t=40$ and $\eta=1/20$.
+With independent unknown bond factors between $0.95$ and $1$,
+common preparation and readout achieve Bell overlap greater
+than $0.947$ on the square and greater than $0.989$ on the
+Kitaev tetrahedron. For exchange, every common preparation
+and readout has score below $0.502$ on at least one of two
+specified samples, differing on just one bond. Here the width
+of each full exchange bond is charged once.
+\end{proposition}
+
+\begin{proof}
+Use the two exchange Hamiltonians $H(x),H(y)$ above with
+$x=\eta/6=1/120$ and $y=x+\delta$, where
+$\delta=\pi/(\omega t)=1/40000$. The two devices accumulate
+singlet relative phases differing by $\pi$.
+Their drift unitaries satisfy $U_y=U_x(I-2Q)$, up to a scalar. We sharpen the
+estimate of the dissipative difference, because the changes
+of rates at very small energies act only outside the singlets.
+
+Put $q=\exp[-b(1/3-2x)]$ and $\lambda=8/[3(1+q)]$.
+The derivation of~\eqref{eq:paircooling} allows the better
+downward rate $1/(1+q)$ in place of $1/2$. Thus at either
+setting the nonsinglet weight and its time integral are at
+most
+\[
+ p(t)=2 e^{-\lambda t}+12 q/\lambda,\qquad
+ L(t)=(2+12 qt)/\lambda ,
+\]
+respectively. Let $P_0$ now denote the total-spin-zero
+projector. Only the first two sites change any rates, since
+all Pauli operators on the last two commute with $Q$. A
+transition preserving the spin has rate change at most
+$b_0=b\delta/4$ by the derivative of the logistic function.
+For a spin-changing transition the bound improves to
+$b_1=b\delta q$.
+
+Pinching the input by total spin leaves the final singlet
+block unchanged. Indeed each jump has a definite spin change
+and its effect preserves total spin. This also shows that
+a pinched input remains block diagonal. For the rate changes
+preserving spin, every jump and its effect vanish on the
+singlets. At intermediate time $u$ these changes therefore
+act on a positive block of trace at most $p(u)$. The same
+isometry argument as in~\eqref{eq:pairexchangediff}, now with
+just six attempts, bounds the trace norm of the differential
+error by $12(b_0p(u)+b_1)$. By trace contraction and integration,
+for every input $\rho$, including a reference,
+\[
+ \big\|P_0(N_x(t)-N_y(t))(\rho)P_0\big\|_1
+       \leq 12(b_0 L(t)+b_1t).
+\]
+
+For completeness, let $\xi$ be the equally weighted mixture
+after both physical drifts and $E$ the Bell test pulled back
+through the common readout. Using $\|E-I/2\|\leq1/2$, the
+gentle projection bound gives
+\[
+ \operatorname{Tr}(E-I/2)\xi
+ \leq \sqrt{p(t)}+
+ \operatorname{Tr}\big[(E-I/2)P_0\xi P_0\big].
+\]
+In the last term replace $N_y(t)$ by $N_x(t)$. The resulting
+singlet block is separable by dephasing. The change costs at
+most a quarter of the preceding trace norm bound because only
+one half of the mixture changes. Hence
+\[
+ F_{\rm worst}(t)\leq\tfrac12+\sqrt{p(t)}+3(b_0 L(t)+b_1t)
+                  <0.502 .
+\]
+
+The two lower bounds follow by substitution in
+\eqref{eq:pairrobustlower}. These numerical inequalities may
+be checked using only rational arithmetic. For $z>0$ upper
+bound $e^{-z}$ by the reciprocal Taylor sum for $e^z$ through
+degree 80. This gives $\sqrt{p(t)}<0.001063$.
+For the compass models one may use
+$p_0>0.999835$, $g_2>0.18965$ and $g_3>0.22493$ by squaring,
+then apply the same upper estimate to $e^{-b g_n}$ and
+$e^{-u}\geq 1-u+u^2/2-u^3/6$ to the outer exponential in
+\eqref{eq:pairrobustlower}.
+\end{proof}
+
+To illustrate the scale, $J/h_{\rm P}=10$ GHz and
+$\Gamma=2\cdot10^7\,{\rm s}^{-1}$ give this $\omega$,
+where $h_{\rm P}=2\pi\hbar$ is Planck's constant. Then the
+temperature is approximately $10$ mK \cite{nist} and the wait is
+$2\,\mu{\rm s}$. The two exchange factors are $0.975$ and
+$0.974925$. Their difference changes a relative frequency by
+$250$ kHz, enough for half a cycle during this wait. These
+units are illustrative. They require native exchange widths
+$h_{\rm P}$ times $10/3$ GHz, or compass coupling magnitudes
+$J/4$ on the square and $J/6$ on the tetrahedron. No material
+implementation, cold preparation cost, readout errors or
+microscopic derivation of these rates is assumed. Exact
+secular resolution and the specified uncertainty family are
+essential to interpreting this comparison. No fixed finite
+$\omega$ ensures uniform spectral resolution over the bond box.
+On the square, for instance, factors $1,1-\epsilon$ on the
+two $XX$ bonds with both $ZZ$ factors one allow an energy
+separation of $J\epsilon/2$ in the sector reached by $Y_1$.
+We address this issue in Section~\ref{sec:finitebathnew}.
+
+\subsection{Independent finite matrix checks}
+
+For the nominal Hamiltonians, encode in the ground doublet.
+The initial joint density matrix is diagonal in energy blocks.
+In this algebra we exponentiate the generator on
+$\sum_E(\operatorname{rank}\Pi_E)^2$ operator coordinates.
+In a second implementation we keep all $256$ material
+operator coordinates, assemble coherent sums over equal
+frequencies in the computational basis and compare the action
+on the entire retained algebra. The two constructions also
+agree on the output with a Bell reference at $t=40$ for
+$b=8,16,24$, with observed operator norm discrepancies below
+$10^{-10}$.
+
+For a joint state $\rho$ and a recovery channel the pulled-back
+Bell effect $T$ is positive with $\operatorname{Tr}_R T=I/2$.
+Conversely every such effect gives a channel by the Choi
+correspondence. For a block of material dimension $d$ let
+$\lambda$ be the top eigenvalue of the joint density there.
+This block contributes at most $d\lambda/2$. Use energy blocks
+for exchange and refine them by global parities for the two
+compass models. The parity refinement preserves the output
+because each jump has definite parity change. From the projector
+$P$ on the top eigenspace form a candidate effect by conjugating
+with $I_R\otimes(2\operatorname{Tr}_R P)^{-1/2}$ on its block.
+The program checks positivity, the partial trace and the
+difference from the upper value at every reported point.
+Numerically tied eigenvalues are grouped within $2\cdot10^{-12}$.
+The table gives times to $90\%$ Bell overlap under this calibrated
+readout, with unit attempt rate and $J=1$.
+\[
+ \begin{array}{c|rrr}
+ b & \text{Exchange} & \text{Square} & \text{Kitaev}\\ \hline
+ 8  &0.24928 &0.19131 &0.17489\\
+ 16 &2.98790 &0.83741 &1.00030\\
+ 24 &42.26845&4.14608 &6.70959
+ \end{array}
+\]
+These values optimize readout for the stated encoding.
+The sharp exponent theorems allow every preparation.
+
+For the two exchange samples in Proposition~\ref{prop:pairpoint},
+a separate numerical upper bound uses the partially transposed
+Choi matrix. Let $B$ be the unnormalized Choi matrix of the
+mean of the two physical channels followed by output transposition.
+For every common encoding and readout,
+\[
+ F_{\rm worst}\leq \tfrac12
+    \big\|\operatorname{Tr}_{\rm out}|B|\big\| .
+\]
+Indeed the transposed Bell test has norm $1/2$, and transposing
+before and after the decoder gives a channel. A pure joint input
+is obtained by applying a matrix $V$ on the first factor of an
+unnormalized maximally entangled vector, with
+$\operatorname{Tr}V^\dagger V=1$. The triangle inequality on
+the positive and negative parts of $B$ bounds the trace norm
+of the resulting partial transpose by
+$\operatorname{Tr}[(V^\dagger V\otimes I)|B|]$.
+Convexity allows a mixed input. The upper estimate evaluates
+to $0.500000$ to six decimal places, while separately undoing
+each known drift, projecting to the singlets, and returning
+the maximally mixed qubit on projection failure gives
+$0.999961$ on each sample. These floating-point checks are
+independent of the rational inequalities in the proposition.
+
+\paragraph{A test with coincident frequencies.}
+Write $u=(|{+}{+}{+}{+}\rangle+|{-}{-}{-}{-}\rangle)/\sqrt2$
+and $v=(|{+}{+}{-}{-}\rangle+|{-}{-}{+}{+}\rangle)/\sqrt2$
+in the $X$ basis. Assign energies $0,1,2,3$ to
+$u,v,X_1u,X_1v$ and energy $4$ on their orthogonal complement.
+This test allows interactions of any order. The kernel dimensions
+in~\eqref{eq:pairkernel} for $r=0,1,2$ are $2,2,0$.
+On the input span every $X_i[2]$ has rank two. The four
+site combinations in~\eqref{eq:pairrank} at that frequency
+have ranks $1,1,0,0$. This checks why entanglement loss in the
+unobserved channel can be missed by following individual site
+labels.
+
+The command \texttt{./run experiments/compass.py} reproduces
+\texttt{runs/compass.json}. It also checks the signed selection
+bounds over all $3^9=19\,683$ arrays, the spectral gaps at all
+$16$ and $64$ endpoint choices of the independent bond factors,
+and the finite rational inequalities. The numerical replay
+uses absolute and relative tolerance $5\cdot10^{-10}$.
+
+\section{The reversal survives finite frequency resolution}
+\label{sec:finitebathnew}
+
+An unresolved transition can interfere with a nearby transition.
+This matters even for the exchange samples of
+Proposition~\ref{prop:pairpoint}. A triplet coherence can enter the
+singlet block in two different orientations. We retain both terms.
+On the compass devices a different issue arises. Even the amplitude
+for no jumps can mix the two energy levels of a parity sector.
+
+Use the same $\Gamma$ on all devices as the diagonal transition
+rate scale. Only the second kernel below guarantees the intensity
+cap on each axis for coherent inputs. Keep $b=\beta J$, the physical drift
+$\omega H$ with $\omega>0$, and the independent bond factors of
+Theorem~\ref{thm:pairrobust}. Energies in $H$ are in units of $J$.
+Write $h(d)=(1+e^{bd})^{-1}$ for the rate at energy increase $d$.
+For each of the twelve one-site Paulis $A$ use a gain map
+\begin{equation}\label{eq:fbkernel}
+ \mathcal G_A(\rho)=\sum_{d,e}\sqrt{h(d)h(e)}\,K(d,e)
+                       A[d]\rho A[e]^\dagger .
+\end{equation}
+Use the same kernel on all devices and all axes. For any fixed
+$0\leq\ell<\infty$ consider either of
+\begin{align*}
+ G_\ell(d,e)&=\exp[-\ell^2(d-e)^2/2],\\
+ K(d,e)&=G_\ell(d,e)
+ \quad\text{or}\quad
+ K(d,e)=G_\ell(d,e)\frac{2\sqrt{c_d c_e}}{c_d+c_e},
+ \qquad c_d=\cosh(bd/2).
+\end{align*}
+The first choice has temperature-independent frequency overlap.
+The second also bounds the total jump intensity on \emph{every}
+input by one per axis. Both retain the rates on individual
+energy transitions, including $h(0)=1/2$ and $h(d)+h(-d)=1$.
+There is no minimum spacing requirement on the spectrum.
+
+Set $\mathcal G=\sum_A\mathcal G_A$, $B=\mathcal G^*(I)$, and use
+\begin{equation}\label{eq:fbdrift}
+ \mathcal L(\rho)=\mathcal G(\rho)-\tfrac12\{B,\rho\}
+       -i[\omega H+H_{\rm d},\rho],\qquad
+ (H_{\rm d})_{ij}=\tfrac i2\tanh\!\left(\frac{b(E_i-E_j)}4\right)B_{ij}
+\end{equation}
+in an energy basis. This specifies a Markov model. It assumes no
+particular microscopic realization of the filters or the drift.
+For related thermal constructions see \cite{ckg,dll}.
+Undoing a known drift need not remove its effect on the dissipative
+evolution in this model.
+
+\begin{theorem}\label{thm:fbnew}
+For either kernel, at $b=48$, $\omega=1000\pi$, $t=40$ and
+$\eta=1/20$, a common preparation and readout on each compass
+device guarantee Bell scores
+\[
+        F_{\rm square}>0.9685,\qquad F_{\rm Kitaev}>0.9914 .
+\]
+Every common preparation and readout on exchange has score
+below $0.5012$ on at least one of the two samples in
+Proposition~\ref{prop:pairpoint}. With calibration each of these
+samples admits a score above $0.99987$. These bounds hold for all
+$\ell$ above, even in the limit $\ell=0$ of the displayed kernels.
+
+For fixed $0<\eta\leq1/4$ and fixed $\omega>0$, exchange has
+bounded uncalibrated lifetime as $b\to\infty$ at every fixed
+$f>1/2$. For the square ($n=2$) and Kitaev tetrahedron ($n=3$),
+at every fixed $1/2<f<4(1-\eta)/(2-\eta)^2$,
+\[
+  \widehat T_f=\Theta(e^{b g_n}),\qquad
+  g_n=\frac{\sqrt{1+(n-1)(1-\eta)^2}-1}{n}.
+\]
+For calibrated nominal devices the corresponding exponents are
+$1/3$ on exchange and $g_n$ at $\eta=0$ on the two compass models.
+The estimates are uniform in $\ell$, including full Gaussian overlap.
+\end{theorem}
+
+\paragraph{Positivity, continuity and the clock convention.}
+The Gaussian is a Gram matrix of phases $e^{iud}$ for a centered
+normal variable $u$ of variance $\ell^2$. The extra factor in
+the second kernel is the Gram matrix of the unit functions
+$\sqrt{2c_d}\exp(-c_d v)$ in $L^2(0,\infty)$. This proves complete
+positivity and preserves the diagonal normalization. At fixed $b$
+and finite fixed $\ell$ the generator depends continuously on $H$, including through
+coincident levels and gaps. For example, approximate the continuous
+two-variable coefficient in~\eqref{eq:fbkernel} on bounded energy
+intervals by polynomials. Each monomial acts by powers of the
+commutator with $H$ on the two copies of $A$, and the error is
+uniform in this fixed dimension. The same argument applies to
+the drift.
+
+For the second choice write $C(d,e)=\sqrt{h(d)h(e)}K(d,e)$.
+Direct substitution gives
+\[
+  C(d,e)+C(-d,-e)
+       =\frac{G_\ell(d,e)}{\cosh(b(d-e)/4)} .
+\]
+The right side depends only on $d-e$ and equals one there at zero.
+Since $A^\dagger A=I$, the terms $A[e]^\dagger A[d]$ at any
+fixed nonzero $d-e$ sum to zero. The two positive effect matrices
+associated with the two coefficients on the left therefore sum to
+$I$. Equivalently $\mathcal G_A^*(I)+\mathcal G_A(I)=I$,
+so $\mathcal G_A^*(I)\leq I$.
+
+Both kernels satisfy $K(-d,-e)=K(d,e)=K(e,d)$. With
+$\tau=e^{-bH}/\operatorname{Tr} e^{-bH}$, the relations
+$A[d]^\dagger=A[-d]$ and $h(-d)=e^{bd}h(d)$ give
+$\mathcal G(\tau)=\sqrt\tau B\sqrt\tau$. Thus the dissipative
+residual has entries $-(\sqrt{\tau_i}-\sqrt{\tau_j})^2 B_{ij}/2$.
+The drift in~\eqref{eq:fbdrift} cancels it exactly. Omitting this
+term in a model with overlapping frequencies can spoil Gibbs
+stationarity.
+
+\subsection{The common compass readout}
+
+Put $a_0=1-\eta$, $r_*=a_0/\sqrt n$,
+$r'=(1-3\eta/2)/\sqrt n$ and
+\[
+ \chi=\frac1{\sqrt{1+(n-1)a_0^2}},\quad
+ p_*=\tfrac12+\frac{\sqrt{a_0}}{1+a_0},\quad
+ S=2n(1+\chi)e^{-b g_n}+12e^{-b r'} .
+\]
+Use the nominal ground isometry $V$ and the readout projecting
+back onto its range, with a fixed fallback output. We prove
+\begin{equation}\label{eq:fblow}
+ F(t)\geq\left[
+  p_*e^{-St/2}-(1-p_*)e^{-3t}
+  -\sqrt{12 S}\left(t e^{-b r_*}+\frac{\sqrt{1-p_*}}3\right)
+                    \right]_+^2 .
+\end{equation}
+Here $[x]_+=\max(0,x)$. This bound uses only the positive Gram
+form, its diagonal, and the specified drift.
+
+As in the proof of Theorem~\ref{thm:pairrobust}, the all-plus
+parity space $W$ has actual ground and upper doublets $P$ and $U$
+at energies $-r,r$, with $r=\|u\|_2/n\geq r_*$. The components
+$u_j$ are the half-sums of the two factors on each matching and
+$v_j$ their half-differences. We have $V^\dagger P V=pI$ with
+$p\geq p_*$. Every single-site Pauli takes $W$ to another parity
+sector, with energies between $-r+g_n$ and $r-g_n$. Each effect
+$A[e]^\dagger A[d]$ preserves the parities. On any one energy
+space its compression vanishes unless $d=e$. Consequently
+\[
+             PBP\leq S P,\qquad 6U\leq UBU\leq12U .
+\]
+For the upper doublet all twelve transitions are downhill. To
+check the sharper ground estimate, take the four site Paulis on
+the axis of matching $k$. Their target sector retains $u_k$ and
+uses differences for all other matchings. Put
+$w_k^2=u_k^2+\sum_{j\ne k}v_j^2$. The sum of the four effects for
+reaching the \emph{lower} target energy, before rates, is
+\[
+ \sum_i P\sigma_i^{a_k}\Pi_{-w_k/n}^{(k)}
+                  \sigma_i^{a_k}P
+   =2\left(1+\frac{u_k^2}{w_k\|u\|_2}\right)P
+   \leq 2(1+\chi)P .
+\]
+Indeed the lower projector is half the identity plus half the
+normalized matching sum in that sector. Conjugation by the four
+site Paulis gives two plus and two minus signs on each of the
+other matching representatives, while the retained matching
+commutes. Its compression to $P$ is $u_k P/\|u\|_2$ by
+anticommutation. All upper targets cost at least $r_*$. For
+the unused axis on the square only differences survive, so both
+targets cost at least $r_*-\eta/(2\sqrt n)=r'$. This proves
+the estimate for $PBP$.
+
+For the amplitude with no jumps put
+$D=-i\omega H-i H_{\rm d}-B/2$. In an energy basis
+\[
+ (D+i\omega H)_{ij}=-\frac{B_{ij}}{1+e^{b(E_i-E_j)/2}} .
+\]
+Positivity gives $\|UBP\|\leq\sqrt{12S}$. Hence
+$\|UDP\|\leq\sqrt{12S}\,e^{-b r_*}$ and
+$\|PDU\|\leq\sqrt{12S}$. In $W$ delete the two off-diagonal
+blocks of $D$ to form $D_0$. Both exponentials are contractions,
+and on $U$ the latter has norm at most $e^{-3t}$. Integrating
+$e^{(t-v)D}(D-D_0)e^{vD_0}V$ bounds the norm of
+$(e^{tD}-e^{tD_0})V$ by the last error in~\eqref{eq:fblow}.
+In $\operatorname{Tr}(V^\dagger e^{tD_0}V)/2$ the ground part has
+one phase and magnitude at least $p e^{-St/2}$. The upper part
+has magnitude at most $(1-p)e^{-3t}$. The squared modulus for
+the actual amplitude lower bounds the Bell score by retaining
+the no-jump contribution alone. This proves~\eqref{eq:fblow}.
+Since $r_*,r'>g_n$, it gives the claimed lower lifetime at
+$t=c\,e^{b g_n}$ with $c>0$ sufficiently small.
+
+\subsection{Exchange with overlapping frequency labels}
+
+Put $s=1/3$, $a=\eta/6$, $m=e^{-bs}$, $q=e^{-b(s-2a)}$.
+Use $H(\theta)=\mathbf S^2/6-\theta Q$ for $a\leq\theta\leq2a$,
+where $Q$ projects onto the triplet of spins $1,2$.
+The sample is static. Write $j$ for total spin and $l,r$ for
+the spins of the pairs $12,34$, each zero or one. The generator
+is covariant under common spin rotations and the two pair swaps.
+Each triple $(j,l,r)$ occurs at most once. Thus $B$ is scalar on
+each such space and commutes with $H$, so $H_{\rm d}=0$ here.
+
+Both the final singlet block and all total-spin populations are
+unchanged if the initial density is averaged over common rotations.
+For the populations one may average over the pair swaps as well.
+The resulting input is scalar in each triple, and the output
+retains this property. Transition probabilities between triples
+therefore use only $K(d,d)=1$. The cooling estimate in
+Proposition~\ref{prop:pairpoint} applies unchanged. In detail,
+for $R=P_1+2P_2$ the total downward weights out of spins one and
+two are $8/3$ and $6$ before rates, and upward changes cost
+at least $s-2a$. Thus
+\begin{equation}\label{eq:fbcool}
+ \langle R\rangle'\leq-\lambda\langle R\rangle+12q,\qquad
+ \lambda=\frac8{3(1+q)},\qquad
+ p_{\rm out}\leq p(t):=2e^{-\lambda t}+12q/\lambda .
+\end{equation}
+
+\paragraph{Two coherences suffice.}
+Let $|o\rangle$ denote a pair singlet and
+$|i\rangle=\sigma_{\rm first}^i|o\rangle$ for $i=X,Y,Z$ the
+Cartesian triplets. Choose singlets and triplet vectors
+\[
+ S_0=|oo\rangle,\qquad S_1=\frac1{\sqrt3}\sum_i|ii\rangle,
+ \qquad T_{0i}=|o i\rangle,\qquad T_{1i}=|i o\rangle.
+\]
+Define the following matrices on the untouched reference,
+\[
+ z=\langle S_0|\rho|S_1\rangle,\qquad
+ w=\sum_i\langle T_{0i}|\rho|T_{1i}\rangle .
+\]
+After rotation averaging, the only blocks odd under \emph{both}
+pair swaps are these two coherences and their adjoints. In spin
+zero the pair labels are $00,11$, in spin one $01,10,11$ and
+in spin two $11$. In spin one the spin factor is the identity
+divided by three. Positivity and Cauchy--Schwarz give
+$\|z\|_1+\|w\|_1\leq1/2$ at every time.
+
+With $\nu=\omega\theta$ set
+\begin{align*}
+ \alpha&=\frac2{\sqrt3}h(-s),\\
+ \gamma&=\frac2{\sqrt3}
+   \sqrt{h(-s+\theta)h(-s-\theta)}\,K(-s+\theta,-s-\theta),\\
+ u&=3h(s-\theta)+8h(s)+h(s+\theta),\\
+ v&=\tfrac43h(-s)+h(-s+\theta)+\tfrac13h(-s-\theta)
+       +\tfrac52+h(-\theta)
+       +\tfrac53\big(h(2s-\theta)+h(2s)\big).
+\end{align*}
+The exact equations are
+\begin{equation}\label{eq:fbzw}
+ \dot z=-(u+i\nu)z+\alpha w+\gamma w^\dagger,\qquad
+ \dot w=-(v+i\nu)w+3m(\alpha z+\gamma z^\dagger).
+\end{equation}
+In particular the term with $\gamma$ can be of order one.
+
+To verify the equations use the sum and difference of the two
+Paulis of a pair, each divided by $\sqrt2$. The sum annihilates
+the singlet and has total squared weight four on a triplet,
+summing over axes. The difference on axis $i$ is
+$\sqrt2(|i\rangle\langle o|+|o\rangle\langle i|)$.
+Acting on both sides of a coherence, the difference for $34$
+takes $w$ to $z$ with amplitudes $\sqrt2,\sqrt{2/3}$ and the
+same energy change $-s$. For $12$ the two sides are exchanged
+and the changes are $-s+\theta,-s-\theta$. The reverse transfers
+have three outgoing labels and the rate products supply the
+factor $m$. No gain within either coherence is possible. For
+the losses the following are the diagonal entries of $B$,
+obtained by the same pair actions
+\begin{align*}
+ \langle S_0|B|S_0\rangle&=6h(s-\theta)+6h(s),\\
+ \langle S_1|B|S_1\rangle&=2h(s+\theta)+10h(s),\\
+ \langle T_{0i}|B|T_{0i}\rangle&=2h(-s)+4h(0)+\tfrac23h(-s-\theta)
+                       +2h(-\theta)+\tfrac{10}3 h(2s-\theta),\\
+ \langle T_{1i}|B|T_{1i}\rangle&=2h(-s+\theta)+4h(0)+\tfrac23h(-s)
+                       +2h(0)+\tfrac{10}3 h(2s).
+\end{align*}
+The weights $2/3,2,10/3$ come from projecting a pair of triplets
+onto spins $0,1,2$. Summing the new Cartesian label and keeping
+the old one fixed gives twice the respective dimensions divided
+by three by rotation invariance. Taking half-sums gives $u,v$.
+The first two entries also show that projecting onto the singlets
+after undoing a \emph{known} drift gives $F\geq e^{-12qt}$.
+
+\paragraph{A bound uniform in the requested time.}
+For any $t\geq\pi/(\omega a)$ take $x=a$, $y=a+\delta$,
+$\delta=\pi/(\omega t)$. The two drift phases have opposite signs
+on the singlet coherence at time $t$. Write $z_0,w_0$ for the
+common initial matrices. Put
+\[
+ L_r(u,v)=\int_0^t e^{-u(t-h)}e^{-vh+irh}\,dh .
+\]
+Integrate the second equation of~\eqref{eq:fbzw} once. Since
+$v\geq3$ and $\alpha+\gamma\leq4/\sqrt3$, substituting just
+$e^{-(v+i\nu)h}w_0$ for $w(h)$ in the first equation gives
+\begin{equation}\label{eq:fbback}
+ \left\|e^{i\nu t} z(t)-
+ \left(e^{-ut}z_0+\alpha L_0 w_0+\gamma L_{2\nu}w_0^\dagger
+ \right)\right\|_1
+ \leq \mathcal E:=\frac{8m}3
+   \min\left(t,\frac23 e^{b(s-a)}\right).
+\end{equation}
+Indeed the error in $w$ is at most $3m(\alpha+\gamma)/(2v)$.
+Integrate this against $(\alpha+\gamma)e^{-u(t-h)}$ and use
+$u\geq(3/2)e^{-b(s-a)}$. The second bound in the minimum is
+important at arbitrarily late times.
+
+The changes from $x$ to $y$ in $u,v,2\nu,\gamma$ are at most
+\[
+  d_u=4bq\delta,\quad d_v=b\delta,\quad d_r=2\omega\delta,\quad
+  d_\gamma=\frac2{\sqrt3}(bq+2/a)\delta .
+\]
+For the first three use the logistic derivative. For the last,
+the logarithmic derivative of the square root of the two downhill
+rates has magnitude at most $bq$. The Gaussian as a function of
+$\theta$ is $e^{-2\ell^2\theta^2}$ with derivative of magnitude
+at most $1/\theta$. The optional extra factor is
+$\sqrt{1-\tanh^2(bs/2)\tanh^2(b\theta/2)}$. Its derivative has
+magnitude at most $(b/2)/\cosh(b\theta/2)\leq1/\theta$.
+
+Set $r_0=2\omega a$, $D_t=e^{-3t}$ and
+\begin{align*}
+ M&=(1+D_t)/r_0,\\
+ B_0&=td_u/3+d_v/9,\\
+ B_1&=\frac{td_u+tD_t(d_v+d_r)}{r_0}
+                   +\frac{(1+D_t)(d_u+d_v+d_r)}{r_0^2}.
+\end{align*}
+Here $M$ bounds $|L_{2\nu}|$, and $B_0,B_1$ bound the changes
+of $L_0,L_{2\nu}$ respectively. For $B_0$ integrate the derivative
+bounds using $v\geq3$. For the other estimates use
+$L_r=(e^{(-v+ir)t}-e^{-ut})/(u-v+ir)$ with $r\geq r_0$.
+
+Average the two outputs. The singlet block after deleting its
+off-diagonal entries is separable. By~\eqref{eq:fbback}, opposite
+phases, and $\|z_0\|_1+\|w_0\|_1\leq1/2$, the trace norm of the
+averaged $z$ is at most $\mathcal E$ plus the final maximum below.
+For the Bell test $E$ pulled back through any common readout,
+$\|E-I/2\|\leq1/2$. Applying the gentle projection bound to the
+singlet projection and testing the two off-diagonal entries gives
+\begin{equation}\label{eq:fbexchange}
+ F_{\rm worst}(t)\leq\tfrac12+\sqrt{p(t)}+\mathcal E
+       +\tfrac14\max\left\{td_u,\,
+          \frac2{\sqrt3}(B_0+B_1)+d_\gamma M\right\}.
+\end{equation}
+In this estimate $td_u=4\pi bq/\omega$ tends to zero as $b$
+grows, and $\mathcal E\leq(16/9)e^{-ba}$. For the joint limit refine $d_v$ to
+$\min(b\delta,4b e^{-ba}\delta)$ using the logistic derivative
+on the nonzero gaps. Then all other errors tend to zero as
+$b,t\to\infty$ jointly, without a restriction on relative rates. This proves bounded uncalibrated lifetime at each
+fixed threshold above one half.
+
+\paragraph{Checking the finite point.}
+In~\eqref{eq:fblow} use $p_*>0.999835$,
+$\sqrt{1-p_*}<0.01285$ and $r_*,r'>0.53$. Lower bounds on
+$g_n$ are $0.18965,0.22493$, upper bounds on $\chi$ are
+$0.726,0.598$, and upper bounds on $\sqrt{12 S}$ are
+$0.0961,0.0486$, respectively. In~\eqref{eq:fbexchange} one can
+use $\delta=1/40000$, $r_0>50$, $d_r<0.16$, $2/\sqrt3<7/6$,
+$q<2.51\cdot10^{-7}$ and $m<1.13\cdot10^{-7}$. These give
+$\sqrt{p(t)}<0.001064$, $\mathcal E<0.000013$ and the final
+quarter of the maximum less than $0.00010$. All comparisons use
+only squaring, $3<\pi<3.2$, the reciprocal Taylor sum for $e^x$
+through degree $80$ to bound $e^{-x}$ from above, and
+$1-x+x^2/2-x^3/6$ from below for $x\geq0$.
+
+\subsection{Sharpness even at full Gaussian overlap}
+
+Here we retain the coherent jumps themselves. There is no lower
+bound on the smallest eigenvalue of the frequency Gram matrix in
+the argument. Use one fixed compass sample with one full matching
+and all others at $1-\eta$, including $\eta=0$ for the nominal
+case. Use nominal exchange for the analogous calibrated statement.
+Write $P$ for the ground doublet, $Q=I-P$ in this subsection, and
+$g=g_n$ or $g=s$ respectively. Set $\epsilon=e^{-bg/2}$.
+
+Change the four site coordinates at each axis to $T_{av}$ of
+\eqref{eq:pairrank}. On the fixed list of distinct gaps, take
+the positive matrix square root $R_b$ of the kernel $K$. A jump
+representation of the full gain is
+\[
+  L_{\mu,b}=\sum_d (R_b)_{jd}\sqrt{h(d)}\,T_{av}[d],
+  \qquad \mu=(a,v,j).
+\]
+All limits below can be taken on a subsequence with
+$b\to\infty$ and $\ell\to\ell_\infty\in[0,\infty]$. The Gram
+matrices converge, hence so do their positive square roots,
+the jumps $L_{\mu,b}\to L_\mu$ and the no-jump generators
+$D_b\to D_\infty$. The optional Gram factor converges to the
+indicator of $|d|=|e|$. We use three observations.
+
+\paragraph{First exit.}
+Every $L_\mu P=0$. Moreover
+\[
+ \epsilon^{-1}L_{\mu,b}P\longrightarrow
+ U_\mu=(R_\infty)_{jg}T_{av}[g]P .
+\]
+These maps take values in $Q$ and have no common kernel in $P$.
+Indeed the Gram column has norm one. Summed over the four site
+coordinates of the full matching axis, the unweighted effects
+at $g$ add to $2(1+\chi)P$ by the lower-target formula above.
+On exchange all axes together give $12P$.
+
+\paragraph{Return to the ground space.}
+Every $P L_\mu$ has rank at most one. Since $P\subset W$,
+\eqref{eq:pairrank} and its adjoint show that $P T_{av}$ has
+image in the line of $P\chi_{av}$, allowing also the zero map.
+Right multiplication by any input energy projection preserves
+this property. In addition, every $P T_{av}$ is in the span of
+the $P L_\mu$. Indeed only strictly negative gaps can enter $P$.
+On these gaps the limiting Gram is either invertible or the
+all-ones matrix. For a nonzero finite Gaussian parameter
+invertibility follows from linear independence of the phases
+$e^{iud}$ in the Gaussian measure. At infinite parameter the
+matrix is the identity. At zero parameter it is all ones for
+the pure Gaussian. The optional factor gives the identity on
+these gaps. In every case the constant row on the negative gaps
+is a linear combination of rows of $R_\infty$ restricted to them.
+
+For the compass sample the images $A P$ together span $W^\perp$.
+Indeed every $\chi_{av}$ has nonzero projection on $P$, since in
+its column at most one matching has nonzero expectation and its
+normalized coefficient is strictly less than one. Apply
+\eqref{eq:pairrank}. Thus every vector in $Q$ outside the upper
+doublet in $W$ has some nonzero return $P L_\mu$. From that upper
+doublet the total weight into $W^\perp$ is $12$, since every
+transition is downhill from a single energy. On exchange the
+downward weights $8/3$ from spin one and $6$ from spin two imply
+the same conclusion with the upper doublet replaced by spin two.
+Consequently any nonzero vector in $Q$ can reach $P$ by one or
+two limiting jumps. This remains true with a reference, by
+testing one nonzero reference component. In particular
+$B_\infty=\sum_\mu L_\mu^\dagger L_\mu$ is strictly positive on
+$Q$.
+
+\paragraph{No jumps.}
+The limiting $D_\infty$ preserves $P$ and $Q$, acts by
+$-i\omega E_0$ on $P$ at ground energy $E_0$, and its exponential
+decays exponentially on $Q$ by strict positivity there.
+Furthermore
+\[
+        (D_b+i\omega E_0)P=O(\epsilon^2).
+\]
+Indeed $PB_bP=O(\epsilon^2)$, $B_b$ is bounded, and positivity
+gives $\|QB_bP\|=O(\epsilon)$. In the formula for $D_b$ the
+block from $P$ to $Q$ gains another factor at most $\epsilon$.
+By integration $e^{uD_b}P=e^{-i\omega E_0u}P+O(\epsilon^2)$
+on every fixed bounded time interval.
+
+\paragraph{A uniform loss of concurrence.}
+For a pure vector $y$ including its untouched qubit reference
+put $d(y)=\|y\|^2-C(y)$, with $C$ the concurrence of
+\eqref{eq:pairconc}. This continuous nonnegative function equals
+$\|y\|^2$ on product vectors. By the convex roof and preservation
+of total trace, the deficit $1-C$ on an output from a unit pure
+input is at least the integral of $d(y)$ over any collection of
+unnormalized jump trajectories.
+
+We claim that for some fixed time $T$ this deficit is at least
+$c\epsilon^2$ for all encoded Bell vectors, all sufficiently
+large $b$ and all $\ell\geq0$, with $c>0$. Otherwise choose
+$b_k\geq k$, parameters $\ell_k$, and input vectors $z_k$ with
+deficit less than $\epsilon_k^2/k$ at time $k$. By monotonicity
+under local channels the same bound holds at every earlier time.
+Pass to a subsequence as above and put
+\[
+  h_k=\max(\epsilon_k,\|Q z_k\|),\quad
+  \epsilon_k/h_k\to\lambda,\qquad
+  Pz_k\to z_*,\qquad Qz_k/h_k\to y_* .
+\]
+After a first jump $\mu$ at time $u$, the vector divided by $h_k$
+converges locally uniformly to
+\[
+ v_\mu(u)=\lambda e^{-i\omega E_0u}U_\mu z_*
+                       + L_\mu e^{uD_\infty} y_* .
+\]
+If $\lambda>0$ then $z_*$ has norm one. Choose a nonzero first
+term and take $u$ sufficiently large but fixed, so the second
+term is too small to cancel it. If $\lambda=0$ then $y_*$ has
+norm one and strict positivity on $Q$ gives a nonzero vector
+for some $\mu$ already at $u=0$.
+
+Fix such a nonzero vector. Its $P$ component is a product or zero,
+by the rank bound on $P L_\mu$ and $P U_\mu=0$. If zero, apply
+one or two more limiting jumps to obtain a nonzero $P$ component,
+again a product by the final rank bound. A sufficiently long
+\emph{fixed} final interval without jumps suppresses the $Q$
+part, giving a strictly positive $d$ for the resulting vector.
+The additional jumps can first be evaluated at zero separation.
+By continuity a positive-measure set of strictly ordered jump
+times at some fixed final time retains a strictly positive lower
+bound for $d$ on the rescaled trajectories. This persists along
+the sequence by uniform convergence on bounded intervals.
+The unscaled deficit is therefore at least a positive constant
+times $h_k^2\geq\epsilon_k^2$, a contradiction.
+
+Iterate~\eqref{eq:pairconc} on successive intervals of length $T$
+and use $2F-1\leq C$ after any decoding. This yields
+$T_f=O(e^{bg})$ even for calibrated operations on the chosen
+sample. The nominal exchange lower bound follows from
+$F\geq\exp[-12t h(s)]$ on its singlets.
+Together with~\eqref{eq:fblow} and~\eqref{eq:fbexchange} this
+proves Theorem~\ref{thm:fbnew}.
+
+\section{How accurately must the exchange bond be known?}\label{sec:crossover}
+
+Keep energies in units of $J$ and time in inverse attempt rates.
+Write $s=1/3$ and use $H(\theta)=\mathbf S^2/6-\theta Q$
+as before. Fix $0<a\le1/24$ and physical drift factor $\omega>0$.
+The possible reductions form the known interval $[a,a+w]$,
+$0\le w\le a$. Thus even the calibrated device has one slightly
+weakened bond. The same preparation and final recovery must
+serve the entire interval. Let $F_{\rm com}$ be the optimal
+worst-case Bell score and $T_{\rm com}$ the supremum of times
+attaining a fixed threshold $1/2<f<1$.
+
+\begin{theorem}\label{thm:crossover}
+For the exact secular bath and both continuous kernels
+\eqref{eq:fbkernel}, put
+\[
+ \tau=t\,e^{-b(s-a-w)},\qquad
+ \varphi=\omega t w,\qquad
+ \lambda_*=\frac{69}{28}.
+\]
+As $b,t\to\infty$, jointly and without an order of limits,
+\begin{equation}\label{eq:crossover}
+ F_{\rm com}=
+ \frac{1+e^{-\lambda_*\tau}+
+             2 e^{-3\tau}\cos(\min(\varphi,\pi)/2)}{4}+o(1).
+\end{equation}
+The error tends to zero uniformly over the stated widths
+and the overlap parameter, common to the devices.
+If $b\to\infty$ and $w\to0$, let $t_*$ solve
+the equation in which the displayed fraction is $f$.
+Then $T_{\rm com}/t_*\to1$.
+\end{theorem}
+
+\paragraph{One thermal excursion.}
+For $\theta\in[a,2a]$ write $r_\theta=e^{-b(s-\theta)}$.
+Starting in the singlets, uniformly as $b,t\to\infty$,
+the storage channel on this input is
+within vanishing diamond error of the qubit map
+\begin{equation}\label{eq:limitqubit}
+ \begin{pmatrix}x&z\\z^*&1-x\end{pmatrix}
+ \longmapsto
+ \begin{pmatrix}
+ e^{-\lambda_*t r_\theta}x &
+ e^{-3t r_\theta-i\omega t\theta}z\\
+ e^{-3t r_\theta+i\omega t\theta}z^* &
+ 1-e^{-\lambda_*t r_\theta}x
+ \end{pmatrix},
+\end{equation}
+with output in the same singlets $S_0,S_1$. This is a channel
+because $2\cdot3\ge\lambda_*$. For the coherence use
+\eqref{eq:fbback} with $w_0=0$ and
+$u=(3+o(1))r_\theta$. The secular version has $\gamma=0$
+in \eqref{eq:fbzw} and the same bound. The absolute error in
+an exponential with a relative $o(1)$ rate error is $o(1)$
+uniformly for nonnegative times. Leakage is $o(1)$ by
+\eqref{eq:fbcool}, with zero initial excited weight.
+It remains to compute the population exponent.
+
+The rotation and pair-swap averages give the same classical
+chain of six triples $(j,l,r)$ for all these baths. Call the
+spin-one triples with pair labels $10$ and $11$ respectively
+$A$ and $B$. From $S_0$ the dominant excursion goes to $A$
+at rate $6r_\theta(1+o(1))$. All other rates out of $S_0,S_1$
+are $o(r_\theta)$. At zero temperature the excited chain
+entered from $A$ visits only $A,B$ before hitting a singlet.
+The nontrivial rates are
+\[
+\begin{array}{c|rr|rr}
+ & S_0&S_1&A&B\\ \hline
+ A&2&2/3&-&1\\
+ B&0&8/3&1&-
+\end{array}
+\]
+The transition from $A$ to $S_0$ changes the first pair.
+Changing the second gives bare weights $2/3,2,10/3$ into
+total spins $0,1,2$. The middle one has zero energy change
+and thus rate one after multiplication by $h(0)$. Detailed
+balance at equal energy gives the reverse rate. The spin-one
+downward sum $8/3$ determines the remaining entry.
+The chance of reaching $S_1$ before returning to $S_0$ is
+\[
+       1-2\left[
+       \begin{pmatrix}11/3&-1\\-1&11/3\end{pmatrix}^{-1}
+                    \right]_{11}
+              =\frac{23}{56}.
+\]
+Multiplication by six gives $\lambda_*$.
+
+For an error estimate let $p$ take value one on $S_0$,
+zero on $S_1$, and equal the probability of reaching $S_0$
+first for the zero-temperature chain on excited states.
+Every excited state has a downhill path to the singlets,
+by the spin-sum identities. Thus $p$ is harmonic there.
+The excited weight starting in either singlet is
+$O(r_\theta)$ at \emph{all} times by \eqref{eq:fbcool}
+with $q$ replaced by $r_\theta$ and initial value zero.
+The finite rate matrix on excited states converges uniformly,
+since nonzero gaps have modulus at least $a$.
+Consequently $y(t)=\mathbb E p$ obeys
+\[
+      y'=-\lambda_* r_\theta y+o(r_\theta),\qquad
+      |y-\Pr(S_0)|=O(r_\theta).
+\]
+Indeed the generator on $p$ is $o(1)$ at excited states,
+$-\lambda_* r_\theta+o(r_\theta)$ at $S_0$ and
+$o(r_\theta)$ at $S_1$. Integrating the scalar inequality
+gives $o(1)$ error even when $t r_\theta$ is unbounded.
+The symmetry averages leave the same statement for each
+input matrix element. Together with the coherence and leakage
+bounds this proves \eqref{eq:limitqubit}, including a reference
+by linearity in the fixed dimension.
+
+\paragraph{The worst phase interval.}
+For the lower bound encode into the singlets. For
+$\varphi\le\pi$ undo the rotation at the center of the
+interval. The cosine of the remaining angle is at least
+$\cos(\varphi/2)$. For $\varphi\ge\pi$ completely dephase the
+two singlets instead. The largest population loss and the
+smallest coherence multiplier occur at $\theta_+=a+w$.
+Use an arbitrary output on leakage.
+
+For the upper bound compare just $\theta_+$ and
+$\theta_-=\theta_+-\min(w,\pi/(\omega t))$.
+Their phase separation is $\min(\varphi,\pi)$. We show that
+arbitrary initial states cannot use the transient occupation
+of other sectors to distinguish this pair. Uniformly on
+$[a,2a]$ the full generator is Lipschitz in $\theta$ with a
+constant independent of $b,\ell$. Indeed the spectral subspaces
+and all frequency groupings are fixed. Every gap and every
+difference of two gaps is identically zero or stays at distance
+at least $a$ from zero. The same holds for differences of gap
+magnitudes. The derivative of a square-root rate is thus either
+zero or bounded by $C b e^{-ba/2}$. For the Gaussian factor use
+$\sup_{\ell\ge0}\ell^2|x|e^{-\ell^2 x^2/2}\le C/|x|$
+at a nonzero difference. For the additional factor in the
+second kernel the logarithmic derivative is at most
+$C b$ in magnitude, while the factor is at most $C e^{-ba/4}$
+when the magnitudes differ. At equal magnitudes it is
+identically one. The drift correction vanishes.
+
+Use an initial interval of length $\sqrt t$. The output channels
+then differ in diamond norm by at most $C\sqrt t\,|\theta_+-\theta_-|
+=o(1)$ by integration. Both outputs have vanishing leakage by
+\eqref{eq:fbcool}. Thus we can use one common channel to the two
+singlets for this first interval, at cost $o(1)$, by projecting
+and returning a fixed singlet on failure. This includes a
+reference by the gentle projection bound. The remaining time
+is $t-\sqrt t$. Both population and coherence decay factors in
+\eqref{eq:limitqubit} may be evaluated at $t r_{\theta_+}$ up to
+$o(1)$. Indeed if $t\le b^2$ both scaled times vanish, and
+otherwise $b|\theta_+-\theta_-|\le \pi b/(\omega t)\to0$,
+so their ratio tends to one. The change in relative phase from
+omitting the first interval is at most $\pi/\sqrt t$.
+
+For a qubit channel with Bloch linear part $M$ the Bell score
+is $(1+\Tr M)/4$, and $\|M\|\le1$ by trace contraction on
+opposite pure inputs. The average of the two limiting maps has
+singular values $e^{-\lambda_*\tau}$ and a double value
+$e^{-3\tau}\cos(\min(\varphi,\pi)/2)$, up to $o(1)$.
+The common first channel composed with the original encoder
+and the terminal decoder restricted to the singlets are both
+qubit channels. They cannot raise the trace above the sum of
+these singular values. The smaller score is at most the average,
+proving \eqref{eq:crossover}.
+
+Finally the fraction in \eqref{eq:crossover} decreases continuously
+from one to $1/4$. Its root $t_*$ at $f>1/2$ diverges as
+$b\to\infty$ and $w\to0$. The pairs $(\tau,\varphi)$ at this
+root range over a compact set with $\varphi<\pi$ excluding the
+origin. For any $0<\delta<1$ the fraction therefore exceeds
+$f$ at $(1-\delta)t_*$ and falls below $f$ at
+$(1+\delta)t_*$ by uniform positive margins. The upper margin
+continues at all later times. This proves the lifetime assertion
+without assuming monotonicity of the optimal common score.
+
+In particular, if $w=e^{-\lambda b}$ for fixed $\lambda>0$,
+\[
+     \lim_{b\to\infty}\frac{\log T_{\rm com}}{b}
+                    =\min\{\lambda,s-a\}.
+\]
+When $w\to0$ and $w e^{b(s-a-w)}\to\infty$,
+$\omega w T_{\rm com}\to2\arccos(2f-1)$.
+The cooling gain is then limited by the phase uncertainty.
+
+\section{Checks and limits of the comparison}
+
+The scripts separate analytic inequalities from numerical tests.
+The clock and transition checks of Section~\ref{sec:finitebathnew}
+are in \texttt{experiments/overlap.py}, using the Hamiltonian
+constructors in \texttt{experiments/compass.py}. The tests include
+a drift-off control for stationarity and a check on whole
+operator spaces. They require no assumption about the distribution
+of fabricated bond errors. The low-temperature supremum and
+minimax conclusions use the proofs above. No extrapolation of a
+finite numerical grid is used to establish either one.
+
+The physical comparison does require the specified form of
+the gain operators, the spectrum of each actual sample,
+the corresponding drift and a known rate scale. The
+uncertainty model holds the axes fixed. The one-site field
+in Section~\ref{sec:pairuniform} illustrates the different
+effect of changing the spin algebra in the protected doublet.
+The finite-resolution models are Gibbs-preserving Lindblad
+generators. A microscopic reservoir giving the proposed
+coefficients, its spectral response and the cost of preparing
+the initial state must be established separately.
+
+The four-spin results concern cooling one device. Replicating
+the optimal block gives no growing-size self-correction theorem.
+The mathematical arguments and experiments are AI-assisted
+research drafts. The finite checks and partial formalization do
+not constitute independent human peer review.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{bacon}
+D. Bacon, K. R. Brown and K. B. Whaley. Coherence-preserving
+quantum bits. \arxiv{quant-ph/0012018}.
+\bibitem{jfs}
+S. P. Jordan, E. Farhi and P. W. Shor. Error correcting codes
+for adiabatic quantum computation. \arxiv{quant-ph/0512170}.
+\bibitem{bookatz}
+A. D. Bookatz, E. Farhi and L. Zhou.
+Error suppression in Hamiltonian based quantum computation
+using energy penalties. \arxiv{1407.1485}.
+\bibitem{pairbs} Z. Jiang and E. G. Rieffel.
+Non-commuting two-local Hamiltonians for quantum error suppression.
+\arxiv{1511.01997}.
+\bibitem{pairkitaev} T. Chowdhury, A. Rosch and R. Bulla.
+Competition between Kondo and Kitaev physics in Kitaev clusters
+coupled to a fermionic bath. \arxiv{1910.14136}.
+\bibitem{paircluster} S. Srinivasan, S. Khatua, G. Baskaran and
+R. Ganesh. Order by singularity in Kitaev clusters. \arxiv{1912.04341}.
+\bibitem{pairtan} I. Tan. Classification of five-qubit absolutely
+maximally entangled states. \arxiv{2507.02185}, Corollary 4.14.
+\bibitem{pairrains} E. M. Rains. Quantum shadow enumerators.
+\arxiv{quant-ph/9611001}.
+\bibitem{konrad}
+M. Tiersch, F. de Melo, T. Konrad and A. Buchleitner.
+Equation of motion for entanglement. \arxiv{0909.3317}.
+\bibitem{gour}
+G. Gour. Evolution and symmetry of multipartite entanglement.
+\arxiv{1008.1292}.
+\bibitem{ckg}
+C.-F. Chen, M. J. Kastoryano and A. Gily\'en.
+An efficient and exact noncommutative quantum Gibbs sampler.
+\arxiv{2311.09207}.
+\bibitem{dll}
+Z. Ding, B. Li and L. Lin. Efficient quantum Gibbs samplers
+with Kubo--Martin--Schwinger detailed balance condition.
+\arxiv{2404.05998}.
+\bibitem{nist}
+National Institute of Standards and Technology.
+2022 CODATA. \href{https://physics.nist.gov/cgi-bin/cuu/Value?hzk=}{Hertz--kelvin relationship}.
+\bibitem{criterion} A two-copy spectral criterion for passive
+quantum memory. Companion manuscript (2026).
+\bibitem{cooling} A sharp cooling exponent and an exact readout
+for a four-qubit quantum memory. Companion manuscript (2026).
+\end{thebibliography}
+\end{document}

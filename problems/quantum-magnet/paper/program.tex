@@ -1,0 +1,1345 @@
+% Compile with pdfLaTeX, three passes.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\R}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\DeclareMathOperator{\rank}{rank}
+\title{A local obstruction to programming a quantum memory\\
+inside a three-dimensional crystal}
+\author{}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can classical spins inside a periodic solid choose a
+nonperiodic pattern of commuting Pauli interactions that
+stores a qubit? We give a necessary condition on this
+strategy. Consider every local setting of the program,
+including energetically expensive ones. If no such setting
+exposes two anticommuting Pauli operators on a fixed finite
+patch that commute with all active checks, a bounded-depth
+change of basis puts every program into one common list of
+compatible periodic checks. The thermal screening bound then
+excludes stretched-exponential storage. Conversely, any reader
+escaping this reduction must have, at fixed positive
+temperature, a positive density of exact local qubit factors
+in typical conditional check eigenspaces. The same necessary
+condition holds with high probability at any prescribed sufficiently
+late time under complete thermal noise. If the polynomial
+bound fails, the exceptional pairs remain necessary on
+compatible sizes even after completion up to any fixed
+weight. Their presence gives no lifetime lower bound.
+We also give an explicit periodic Hamiltonian selecting
+a protected grid in its ground sectors. When all registers
+are thermal, entropy favors stopping its program early.
+This rules out faithful retention of that geometry, leaving
+the quantum lifetime of the full system open.
+\end{abstract}
+
+\section{The missing step in a self-programming solid}
+
+A manufactured hierarchy can make quantum errors costly
+on many length scales \cite{bdl,hayden,yuan}. One might
+try to replace it by an array of classical switches inside
+a crystal. The switches would decide which local checks
+are present. The hope is that an ordered phase of the
+switches could realize the same protection without an
+externally supplied layout.
+
+There are two difficulties here. The desired switches
+have to remain ordered in the interacting thermal ensemble.
+Even if they do, the quantum checks may be equivalent to
+periodic ones in a different local basis. We address the
+second difficulty without assuming order, an efficient
+classical sampler or even a nonnegligible probability for
+the initially selected program. The argument also explains
+why requiring every damaged program to have a good local
+quantum distance can defeat the purpose of the construction.
+
+Sections~\ref{sec:gridword}--\ref{sec:stop} return to
+the first difficulty with an explicit example. A periodic
+program can specify a hierarchy on every scale in its
+ground sectors. The same construction, with unused
+registers left free, pays an extensive entropy cost to
+keep the intended geometry at any fixed positive temperature.
+The reader bound with the geometry frozen and the loss of
+visible order in the mobile model concern different experiments.
+
+\paragraph{Model.}
+Use side-$L$ tori of cells in three dimensions. A cell
+contains a fixed number of data qubits and a program
+register with a fixed finite product basis. The program
+may for instance consist of a fixed number of bits.
+A word $a$ specifies all program values. A fixed local
+translation-invariant rule produces, in each word, a
+list $S(a)$ of commuting Hermitian data Paulis. An
+absent check is represented by the identity. Declare
+every word legal as a Hilbert-space block. The full
+Hamiltonian is diagonal on the program and on each block
+is a sum of bounded local real functions of checks and
+local program values. All support radii, strengths and
+incidences are bounded. Include all checks on which a
+term depends when bounding its support. The functions
+can be disordered. Neither independence of program spins
+nor satisfiability of all preferred signs is assumed.
+
+Write $r\ge1$ for an integer such that a check at $x$
+reads only program values in the radius-$r$ ball at
+$x$ and is supported in that ball. Use maximum-coordinate
+distance. A \emph{local qubit} in a word means two
+anticommuting data Paulis supported in the same indicated
+ball, each commuting with every check in that word.
+On every nonempty joint check eigenspace they generate
+the full matrix algebra of a qubit. Indeed one involution
+exchanges the two eigenspaces of the other. Several
+disjoint pairs generate independent qubit factors.
+A single local sign operator is insufficient for this
+definition. This distinction allows classical degeneracy.
+
+\paragraph{Thermal model.}
+Fix positive inverse temperature $\beta$ independent of
+size, and take independent energy-resolved couplings on
+all one-site Pauli axes of the data and program qubits,
+with Metropolis rates or a uniform positive multiple of
+them. For $K=\beta H$ the jump for axis $F$ and
+dimensionless energy change $d$ is
+\[
+    \sqrt{\min(1,e^{-d})}\sum_{E'-E=d}\Pi_{E'}F\Pi_E ,
+    \qquad K=\sum_E E\Pi_E .
+\]
+Include zero frequency. For a nonbinary program register
+one may use a complete fixed one-site Hermitian basis.
+Frequencies are grouped separately for each axis.
+For these commuting interactions the jumps have bounded
+support and a bounded frequency list per site. The full
+Lindblad generator must preserve the same Gibbs state
+at each instant. Additional independent terms subject
+to this requirement are allowed. The proof can use
+one-site program bits as separate sites. Nothing in the
+Hamiltonian model requires the bath to leave the word
+unchanged.
+
+\begin{theorem}\label{thm:prog}
+There is a computable radius $R$ depending only on $r$
+with the following implication. If no program permits a
+local qubit in a radius-$R$ ball, the physical channel is
+within diamond error $\epsilon$ of an entanglement-breaking
+channel in time polynomial in $L$ and $1/\epsilon$.
+This covers arbitrary encoders, coherent inputs of the
+program registers, an untouched reference and all final
+recoveries.
+
+More precisely, either the reduction to compatible
+periodic checks below works, or a single fixed finite word
+pattern forces a local qubit, regardless of the exterior.
+In the latter case there are constants $\delta,c>0$
+such that
+\begin{enumerate}
+\item with Gibbs probability at least $1-e^{-cL^3}$ a
+measurement of the word reveals at least $\delta L^3$
+disjoint such pairs,
+\item starting in any state, the probability of fewer
+than $\delta L^3$ such pairs after time $t$ is at most
+\[
+             C[\log(2+t)]^{-1/2}+C L^{-3}.
+\]
+\end{enumerate}
+All size statements are for sufficiently large tori.
+The two physical conclusions can both hold. In particular
+finding a local qubit does not establish that the
+first reduction is impossible.
+\end{theorem}
+
+Thus even one qubit with a fixed recovered Bell overlap
+above $1/2$ for stretched-exponential times requires the
+second conclusion. For example, the tested program
+sectors cannot all have joint check eigenspaces of
+dimension $\exp(o(L^3))$ at late times with probability
+bounded below away from zero. The density constant may
+be extremely small. It is positive at fixed temperature.
+
+\section{A finite change of program}
+
+\begin{lemma}[One switch]\label{lem:rot}
+Let two commuting lists have common entries $C$ and
+replace entries $P$ by $Q$, all changed entries supported
+in $U$. There is a Clifford unitary $V$ on $U$ fixing
+each element of $C$ such that every member of
+$V(C\cup P)V^\dagger$ commutes with every member of
+$C\cup Q$.
+\end{lemma}
+\begin{proof}
+If a current $p$ anticommutes with a $q\in Q$, apply
+$(I+qp)/\sqrt2$. Its inverse is $(I-qp)/\sqrt2$,
+it sends $p$ to $q$ under conjugation, and it is
+Clifford since it rotates about a Pauli axis by a
+quarter turn. Every common entry and every previously
+aligned member of $Q$ is fixed. After the step all
+current entries commute with this $q$. At most $|Q|$
+steps are needed. The choice can use a fixed tie order
+on the changed entries alone.
+\end{proof}
+
+Commutation is weaker than equality. For instance the
+old and new lists can have different ranks. In using
+the lemma one must still prove that operators carried
+from much earlier in the program remain compatible.
+
+\begin{proof}[Proof of the reduction in Theorem~\ref{thm:prog}]
+Take a constant default word $a_0$. Color the cells so
+that any two cells within distance $4r$ receive distinct
+colors. A greedy coloring uses at most $b=(8r+1)^3$
+colors. This does not assume that $L$ is divisible by a
+chosen period. Starting at any word, replace each color
+in turn by the default letter. A single edit changes
+checks only inside a ball of radius $2r$. In a layer
+these sets are disjoint and no check reads two edited
+letters. Apply Lemma~\ref{lem:rot} in parallel. A check
+changed by one edit is supported in its own ball. Every
+unchanged check is fixed by every gate. Thus for successive
+words $a,a'$ and the product $V$ of the gates of the
+layer,
+\[
+           [V S V^\dagger,T]=0
+           \quad(S\in S(a),\ T\in S(a')) .
+\]
+Each update has displacement at most $4r$ on operator
+supports, in both directions.
+
+Carry the \emph{original} check list through the circuit.
+Its members remain Pauli operators, each within
+$s=r+4rb$ of its original center. Suppose inductively a
+carried member $A$ commutes with the current check list.
+For every next check $T$, the operator $V^\dagger T V$
+also commutes with the current list. If it anticommutes
+with $A$, the two have overlapping support and are both
+contained in a ball of radius at most $3s$. This is the
+local qubit in the theorem. Otherwise the induction
+continues, with $VAV^\dagger$ in place of $A$.
+
+At the last word every transported list therefore commutes
+with the same $S(a_0)$, unless an obstruction has already
+been found. Consider the union of the transported lists
+over all input words and take \emph{all} translates of its
+members. Each still commutes with $S(a_0)$ by translation
+invariance there. Any incompatible pair in this union
+again has overlapping supports inside a radius-$3s$ ball
+and gives a local qubit in $a_0$. Thus one can take $R=3s$.
+Testing the two commutations with the current checks needs
+only the program pattern in a radius-$(R+2r)$ ball. This
+is why the witness persists under arbitrary extension and
+on all large tori.
+
+In the absence of either obstruction the union is a
+commuting list of translated bounded-support Pauli
+templates. The template menu is finite, independent of
+volume. For $L$ larger than the template diameters and
+their overlap ranges, periodic commutation implies
+commutation of the corresponding infinite-lattice
+templates. Signs can be absorbed into local energy
+functions. We can take the union also over all sufficiently large
+sizes. Each lifted template commutes with the infinite
+default list. An incompatible pair across sizes would
+then give the same finite witness in a large default
+torus. In its absence this union is one common list.
+Each conditional energy function is now a bounded local
+function of these periodic checks, up to a bounded-spread
+unitary depending on the word.
+
+Apply the thermal screening result for three-dimensional
+periodic Pauli lists and its classical-control argument
+\cite[sections on comparison and classical controls]{screening}.
+More explicitly, for each program block the Gibbs-weighted
+distance of an arbitrary operator to a commutative
+system algebra with reference is controlled polynomially
+by the sum of the squared local axis commutators.
+Conjugating the axes through the circuit costs a constant.
+A bounded-support Pauli has bounded Gibbs half-tilt
+because all untouched commuting terms cancel. This permits
+telescoping each conjugated Pauli word. Take the direct
+sum of those comparison algebras over the word, with
+the actual conditional Gibbs weights. Off-diagonal word
+blocks are bounded by the commutators with the one-site
+program projections, since every two distinct words differ
+at some site. For a fixed Hermitian program basis this
+comparison costs a bounded factor by basis expansion.
+Every bare axis is a sum of a bounded number of its resolved
+jumps with uniformly bounded coefficients. The entropy
+and channel comparison of \cite{screening} thus gives a
+single entanglement-breaking channel approximating the
+full dynamics at polynomial times. A subsequent decoder
+cannot increase the diamond error. An entanglement-breaking
+channel gives Bell overlap at most $1/2$.
+\end{proof}
+
+\paragraph{A finite test.}
+One may simply enumerate patterns in the stated larger
+ball. For each pattern restrict the checks to the central
+ball, keeping all checks that meet it. The symplectic
+orthogonal of their binary labels is precisely the set
+of Pauli labels supported there commuting with all active
+checks. It contains an anticommuting pair if and only if
+the symplectic form restricted to it has nonzero rank.
+This uses no hypothesis that a commuting local Pauli
+is a product of nearby checks. The bound on the search
+radius is conservative. Testing the actual gates or using
+a smaller number of colors may give a much smaller
+certificate.
+
+\section{The price of the exception}
+
+\begin{proof}[Proof of the probability statements]
+Write $N=L^3$. Let $P$ be one finite pattern forcing
+a pair and choose $M\ge c_1N$ disjoint translates of
+its program box, including the required data balls.
+Translation invariance of the reader gives the same
+test in each translate. The interaction strengths
+need not be translation invariant. In the measured
+Gibbs law the conditional probability of the specified
+pattern in any one box given the full exterior is at
+least $p>0$, independent of $L$. Indeed changing that
+fixed box changes the conditional data Hamiltonian,
+including the classical scalar, by norm at most $C$.
+There are a bounded number $b_0$ of assignments there.
+The log partition functions differ by at most $\beta C$
+by the min--max principle, giving $p=e^{-\beta C}/b_0$.
+
+Reveal the boxes in order. At each reveal the conditional
+success probability is at least $p$, by averaging over
+the unobserved exterior. If $Z$ counts successes, then
+$\mathbb E e^{-Z}\le[1-p(1-e^{-1})]^M$. Thus
+$\Pr(Z\le pM/2)\le e^{-c_2 M}$. Each success supplies
+a pair in a separate ball. In the corresponding word,
+all joint eigenspaces of the check list, including those
+of high energy, have dimension at least $2^Z$ when
+nonempty. The same holds for nonempty eigenspaces of
+the conditional energy, which is a function of the
+checks. Taking $\delta<c_1 p/2$ proves the first result.
+
+For the second, measure the event $E$ of too few pairs.
+If its probability in any state $\xi$ is $q$, data
+processing to the binary event gives
+\[
+                   D(\xi\|\tau)\ge c N q-\log 2.
+\]
+Apply the uniform free-energy bound of
+\cite[Theorem 1]{patterns} in dimension three,
+$D(\rho_t\|\tau)\le CN/\sqrt{\log(2+t)}$. Its complete
+site bath assumption holds here with the physical
+qubits treated as separate sites of bounded density
+and a fixed multiplicity per cell. Alternatively group
+the site coordinates, expanding the cell basis into
+products and telescoping with bounded right Gibbs tilt
+for these commuting terms. A stationary spectator
+reference can be discarded. This proves the assertion.
+The measurement in this comparison is never required
+during storage.
+\end{proof}
+
+\paragraph{How to interpret the density.}
+The local qubits are exact algebraic factors of the
+conditional energy with the program held fixed. A thermal
+jump on the program can change their location or remove
+them. At finite temperature they can be extremely rare
+per site even though an extensive sample contains many.
+The result neither identifies them as the stored qubit
+nor gives evidence for storage from finding many of them.
+
+\section{After removing small logical qubits}
+\label{sec:extend}
+
+The necessary condition would be vacuous if it could
+always be met by adjoining idle spins. We can impose it
+also after adding auxiliary commuting tests in the
+analysis. There is a size qualification in the following
+stronger version.
+
+\begin{corollary}\label{cor:weight}
+Fix any integer $d\ge1$. There is a fixed period $p_d$
+that can be chosen to be a power of two. On tori of
+side divisible by $p_d$, either the polynomial channel
+bound holds, or the second conclusion of
+Theorem~\ref{thm:prog} holds with the following refinement.
+There is a fixed local completion of the conditional
+checks. Every qubit pair in that conclusion preserves
+\emph{all} completed checks. Neither member of the pair
+can be represented on $d$ or fewer qubits even after
+multiplication by any completed stabilizer.
+Here a stabilizer means any product of the checks
+modulo phase. Constants can depend on $d$.
+\end{corollary}
+\begin{proof}
+Start with the given lists. At round $j=1,\dots,d$, join
+two data qubits if some current check mentions both.
+Generate as candidates every weight-$j$ Pauli with
+connected support in this graph that commutes with the
+current checks. A connected support has diameter at most
+$j$ times a fixed range bound at this round. Thus testing
+a candidate reads a bounded patch. Include isolated
+singleton candidates at the first round.
+
+Choose a maximal compatible sublist of the candidates
+by greedy insertion in a locally specified order. Use a
+fixed order of the finitely many offsets and labels and
+color candidate anchors by their coordinates modulo a
+power of two larger than twice their support radius.
+A redundant occurrence is harmless. Candidates of the
+same anchored type and color at different anchors are
+disjoint, so insert them simultaneously if they commute
+with everything already inserted. The number of passes is
+fixed, giving a finite-range rule, with a possibly larger
+period and range at each round. Take $p_d$ to be a common
+multiple of these powers of two.
+
+After round $j$ any centralizer Pauli of weight at most
+$j$ belongs to the new group. Indeed it commutes with the
+old checks. If its support was disconnected in the old
+graph, every component separately commutes with the old
+checks, hence is already in the old group by induction.
+The same is true for smaller weight. Otherwise the Pauli
+was a candidate. If rejected it would anticommute with
+a permanently included check. The claim follows and
+persists at all later rounds.
+
+The physical Hamiltonian is unchanged. It is a local
+function of the enlarged check list that ignores the new
+arguments. Group the period into cells and apply
+Theorem~\ref{thm:prog} to this description. The entropy
+and screening estimates incur only constants depending
+on the fixed period, by expanding cell operators in
+products and using bounded Gibbs tilts. In the exceptional
+case the two local Paulis commute with the completed
+group and anticommute with one another. Neither belongs
+to the completed group, even after multiplication by
+a group member. The weight statement follows.
+\end{proof}
+
+In particular the exception must survive every fixed
+number of such rounds if there is stretched-exponential
+storage along increasing powers of two. The radius of
+the resulting pair, the period and the inverse of its
+density can all grow quickly with the number of rounds.
+This is not a contradiction at a single size. The added
+tests cost no energy. They define a finer label set for
+the same physical problem. The weight lower bound is
+relative to that label set. It is not a lower bound on
+the distance of the original code.
+
+\section{Negative controls and limitations}
+
+The three-step example $X$, idle, $Z$ shows why the
+induction in the proof is needed. Consecutive lists commute
+even without a rotation. Carrying the first axis unchanged
+makes it anticommute with the last one. Both axes commute
+with the intermediate empty list. The test
+\texttt{experiments/switches.py} uses all 31 isotropic
+subspaces on two qubits. For all 961 ordered pairs the
+rotation gave compatibility and fixed all common entries.
+For the stated deterministic rotation order, 5,100 of
+the 29,791 ordered triples had a conflict when the first
+list was carried through both switches. All 14,880
+conflicting pairs pulled back to local qubits in the
+intermediate centralizer. Independently, 1,920 dense
+matrix conjugations agreed with the binary action up
+to sign. These are finite tests of the proof mechanism.
+
+A rule that always chooses between $X$ and $Z$ at each
+site is an instructive test. The change of basis is
+just a product of Hadamards, with no free qubit in any
+word. Allow also an idle setting. There is now a
+one-site local qubit in that setting, yet the same
+unfolding to the $Z$ basis still works. In either case
+the storage bound holds. One may also discard data
+qubits that never occur in the Hamiltonian before testing
+the reader, retaining them as independent zero-energy
+qubits in the final comparison.
+
+An equally important counterexample runs in the other
+direction. Allow a finite control alphabet specifying
+every possible check of a given range and weight at
+each site, with a fixed number of slots. Delete all
+candidates involved in a local anticommutation and keep
+the rest. The rule is finite and translation invariant.
+A suitable word can specify any of the prescribed
+commuting CSS layouts within these bounds. In particular,
+taking the engineered bound in \cite{rect} as input,
+one word can realize that long-lived data Hamiltonian. The blank
+word has free data qubits everywhere. No proof by
+replacing every frozen word with a periodic list can
+work for this reader under the same data bath, since
+it would contradict the channel bound for that frozen
+layout. A programmable Hamiltonian and a means to keep
+the program are different resources.
+
+For an actual escaping family one must address the
+joint Gibbs law and the transitions between program
+sectors. In particular sampling a reader from its
+isolated Gibbs distribution and then holding it fixed
+does not account for the factor
+$\Tr e^{-\beta H_{\rm data}(a)}$ in the word distribution
+or for a moving program. The presence of the local
+exceptions above supplies neither such estimate. A
+readout may also ignore a failed program entirely.
+There is no proof that all possible quantum storage
+strategies require a readable template.
+
+This result does not cover a Hamiltonian in which
+the program itself has noncommuting dynamics in the
+energy terms, an unbounded control alphabet, a hard
+constraint excluding expensive program words, or a
+general non-Pauli data algebra. The zero-perturbation
+obstruction alone precludes a robustness interval
+containing that point. It does not assert a structural
+classification of phases.
+
+This AI-assisted draft uses the screening and entropy
+theorems in the cited companion manuscripts as mathematical
+inputs. Its channel conclusions depend on those arguments.
+
+\appendix
+\section{Programming the sheet order in the ground state}\label{sec:gridword}
+Here and only in the appendices we reuse $r$ for a radix.
+
+What information must a crystal supply in order to place the grid?
+It suffices to run a finite automaton on three coordinates, reading
+one digit of each per step. Its transitions can be realized by a
+fixed list of local constraints in the same three-dimensional box
+as the data. There is a substantial distinction between recognizing
+the geometry in the ground state and maintaining it at a positive
+temperature.
+
+We use two inputs from the companion papers. \emph{Grid}~\cite{grid} denotes
+the construction with alternating signs on a square grid and sheet
+labels in $\{0,\ldots,r-1\}^m$. \emph{Domains}~\cite{domains} denotes the paper
+on correlated domains, in particular its dyadic comparator, witness
+condition and storage estimate. The construction here needs additional
+classical spins. A direct lookup in a finite list of linear sheet
+words, as ruled out by the argument of Grid, would have no place
+to store the intermediate states of the automaton.
+
+\begin{theorem}[Programmed ground sectors]\label{thm:tile-ground}
+Let $r=2^{20}$, $B=r^3=2^{60}$, $M=2B$, $m=2k$ and
+$L=64M^m$. There is one translation-invariant finite-range,
+bounded-strength commuting Hamiltonian on the three-dimensional
+tori of these sides, with fixed finite on-site dimension.
+In every classical ground sector, the data checks include a copy
+of the grid with its decoded qubit and witnesses of size
+$w=\Omega(2^k)=\Omega(L^{1/122})$ for both axes. This statement
+is for each fixed action radius and sufficiently large $k$.
+In the periodic metric the witnesses can be chosen to satisfy
+\[
+                   |W\cap B(x,R)|\le C(1+R)^{1/3}.
+\]
+The classical variables split into a geometric part and a reader.
+With a ground geometry held fixed the isolated thermal reader has
+the error estimate of Theorem~\ref{thm:tile-thermal} below.
+\end{theorem}
+
+The unit cell can be one lattice site with an exceptionally large
+alphabet. Nothing in the construction bounds that alphabet by a
+practical number. There is no boundary condition or size-dependent
+interaction choosing coordinates. Fixing the classical geometry
+in the thermal theorem \emph{is} an extra assumption.
+
+\subsection{A change of radix and a stronger sparsity bound}
+
+We recall the part of Grid that specifies the heights. For the
+horizontal coordinates take parameters $p_x=r+1$ and $p_y=r^2+1$.
+In an axis with parameter $p$ mark level $j$ lines at residues
+$p M^j,(p+2)M^j$ modulo $M^{j+1}$. Signs alternate with $j$,
+starting at plus for $j=0$. For $t$ on this axis write
+$d_j(t)=\lfloor t/M^j\rfloor\bmod M$, and put
+\[
+  D_p=\{p-1,\ldots,p+B-2\},\qquad
+  c_p(d)=\#\{0\le b<d:b\notin D_p\}.
+\]
+Enlarging the set of reserved digits to $D_p$ leaves exactly $B$
+ordinary digits. The number of ordinary length-$j$ words below
+$t\bmod M^j$ is
+\[
+ G_{p,j}(t)=\sum_{h<j} B^h c_p(d_h(t))
+             \prod_{h<\ell<j}{\bf1}_{d_\ell(t)\notin D_p}.
+\]
+The coefficient $A_{p,j}(t)$ equals $B^j-G_{p,j}(t)$ at digits
+$p-1,p+1$, equals $G_{p,j}(t)$ at digits $p,p+2$, and equals
+$B^j$ everywhere else, including the extra reserved digits.
+As in Grid, a sheet label $a$ has height
+\[
+  H_{x,y}(a)=\sum_{j<m}a_j
+       \min\{A_{p_x,j}(x),A_{p_y,j}(y)\}.
+\]
+Use disjoint copies with vertical period $B^m$, which divides $L$.
+The heights in one copy lie between zero and
+$(r-1)(B^m-1)/(B-1)<B^m/2$.
+
+Here are the checks that this change preserves the hypotheses of
+Grid. A unit increment can change a coefficient only at a reserved
+digit with all lower digits ordinary, even at a carry. Indeed $G$
+increases by one precisely on ordinary words and the four ramps
+join continuously at their endpoints when the upper endpoint of
+a digit interval is included. There is at most one such level per
+axis. Thus the displacement is at most $r-1$, and the coefficient
+at a marked line is zero on one incident square and at most one
+on the other.
+
+Choose an axis realizing each minimum. A native coefficient $B^j$
+is assigned index $j$. For any other coefficient let $h<j$ be
+the largest lower reserved index on the chosen axis. When $h$
+exists the coefficient is congruent to $\pm rB^h$ on the first
+axis or $\pm r^2 B^h$ on the second, modulo $B^{h+1}$. Assign
+index $h$. This follows from $c_p(d_h)=p-1$ on the whole reserved
+run. On each axis at most one coefficient is exceptional, having
+no lower reserved index, and each $h$ receives at most one
+assignment from that axis in addition to its possible native term.
+After fixing the two possible exceptions, equal heights imply
+equal labels by taking the least assigned index where the labels
+differ. The residue equation there is
+\[
+ d_0+r d_1+r^2 d_2=0\bmod B,\qquad |d_i|\le r-1 .
+\]
+The absolute value is at most $r^3-1<B$, so all differences vanish.
+This proves the multiplicity bound $r^2$.
+
+In an interval of length $B^s$ fix the first $s$ label digits,
+the exceptional digits and the at most two further digits of index
+$<s$. The last assertion follows because at most one interval
+between consecutive reserved digits on each axis crosses the cut
+at $s$. The remaining contributions are multiples of $B^s$ and
+are injective by the same residue argument. Thus there are at most
+$2r^{s+4}$ labels in the interval, with the bound trivial for
+$s\ge m$. Grid selects violations with distinct tracked labels,
+hence distinct full labels, within one vertical copy. Transport
+their labels in a ball of radius $R$ to the central square. The
+heights then lie in an interval of length $O(1+R)$, split into
+two at a periodic cut if necessary. Taking the least sufficient
+$s$ proves the asserted exponent $\log_B r=1/3$. All the
+combinatorial reductions and witness counts in Grid are unchanged.
+Grid's obstruction to direct linear lookup of occupancy also
+applies. Its isolation argument needs only $M>B$, the native
+values on ordinary digits, the bijection of those digits under
+$c_p$ onto $\{0,\ldots,B-1\}$, and the two reserved positions
+with $x$ digit $p_x$ where $c_{p_x}=r$. Those properties hold
+here. The isolated heights in that proof are $O(B^h)$ for a
+fixed choice of its test positions, with $h$ below the terminal
+rank. Taking $m$ sufficiently large keeps them and their collars
+away from the other repeated copies.
+
+\subsection{Finite computation of the local checks}
+
+There is a finite deterministic automaton with output, reading
+the $m$ triples of digits of $x\bmod M^m,y\bmod M^m,z\bmod B^m$
+from most to least significant. Its output at a site specifies
+the occupied slots, their matches on neighbouring squares, the
+marked groups of slots on each edge, and their signs. We give
+the construction because deciding a minimum in the height formula
+appears to require an unbounded number of unfinished comparisons.
+
+First include a guessed label digit $a_j$ and a guessed axis
+of the minimum in every input letter. For each selected axis
+write the coefficient in the form $\rho_j B^j+\tau_j G_{p,j}$
+with $(\rho_j,\tau_j)$ one of $(1,0),(1,-1),(0,1)$. When reading
+digit $h$, keep one pending value per axis. Its contribution to
+the coefficient of $B^h$ is that value times $c_p(d_h)$. If
+$d_h$ is reserved, clear the pending value \emph{after} making
+the contribution. Start a new value $\tau_h a_h$ on the chosen
+axis when $\tau_h\ne0$. That digit is reserved so the storage
+is available. In addition take the native contribution $\rho_h a_h$.
+The formula for $G$ proves that the resulting signed digits $u_h$
+sum with weights $B^h$ to the guessed height. Their magnitudes
+are bounded independently of $m$.
+
+To compare with a proposed height use the accumulator
+$e\gets B e+u_h-z_h$, starting from zero. If the magnitude of a
+digit difference is at most $D$, once $|e|> D/(B-1)$ its sign
+cannot change or vanish. Replace both overflows by permanent sign
+states. This is a finite comparison. The same test with one
+marked position decides whether the chosen coefficient there
+exceeds its alternative, using two pending values for that one
+comparison and no other terms. Guessing the marked position and
+then complementing the accepted language excludes \emph{every}
+wrong choice of axis. Projection of extra finite tracks uses
+nondeterministic choices and determinization uses sets of states.
+This proves the required finite-state tests without a uniform bound
+on the number of labels in a column.
+
+Order the at most $r^2$ labels in each slot lexicographically.
+A specified ordinal can be tested by guessing the list, checking
+its strict order and heights, and excluding any further label.
+The same operations test equality of two labels or equality off
+one designated digit, with a marked line recognized by its low
+zeros and first nonzero digit. The parity of the number of low
+zeros gives the sign. Addition of a fixed offset modulo a radix
+power is a finite test on two tracks, for example by guessing
+the carry into each position and checking the adjacent equations.
+This permits all bounded offsets needed for the matches. The
+bounded-block bases, sections and signs of Grid now use finite
+tables on bounded neighbourhoods. Repeated copies of the height
+interval do not interact through a cut since the upper half is
+empty and no match crosses it.
+
+\section{How the lattice chooses its coordinates}
+
+The geometric variables are a finite set of classical fields,
+constant on sheets in every ground sector. Charge each disagreement
+along the two primitive steps generating its sheet a positive
+penalty. For a form $x+a y+b z$ use steps $(-a,1,0),(-b,0,1)$.
+Permute axes for other forms.
+
+First use the origin selector of Domains on all three axes. On
+each axis take a binary word field and charge a triple of successive
+sites zero for exactly one 1, one for $000$, and two otherwise.
+Since $L=1\bmod3$, cyclic lines cost at least one each. The minimum
+has one $000$ and all other triples contain one 1, attained by ones
+at $3,6,\ldots,L-1$ relative to the start of the $000$. The three
+sets of lines therefore cost at least $3L^2$. Equality with no
+other costs makes each origin common across the transverse
+directions. Use coordinates relative to these origins below.
+
+Here is how to impose additional tests on unary words, each
+failure costing one. Place copies of a word $f$ on the three
+coordinate families. A fourth species on $x+y$ checked against
+the coordinate words on the two origin planes synchronizes them.
+Likewise for $z$. Read $f(x+a y)$ by giving that species the
+coordinate word on $y=0$. To define a word $g(t)=f(a t)$ check
+it against $f(x+a y)$ on $x=0$. These conventions also give the
+forms used below with both coefficients even by reading a
+transformed word on a primitive form. All tests use only finitely
+many species. Identities involving arbitrary $x,t$ are enforced
+in parallel by the same local test at every site, using two
+independent coordinates.
+
+Let $\nu(t)=v_2(t)$, capped at $\log_2 L$ for zero. The word
+of $\nu(t)\bmod 2$ is forced by $f(0)=0$ and
+$f(2t)=1-f(t)$ for nonzero $t$, by iterating to zero since
+$\log_2 L$ is even. The comparator of Domains reads these colors
+at two arguments, their sum and the sums obtained by doubling
+either argument. Differing colors make the sum have the color
+of the smaller valuation. For equal colors and unequal valuations
+compare both doubled sums with the common input color. Only the
+sum obtained by doubling the smaller-valuation argument differs.
+For equal valuations neither doubled sum differs from that input
+color. The rule
+includes zero. Thus the order tests below use finite inputs,
+including comparisons after multiplying one argument by a fixed
+power of two. Obtain the zero indicator from the origin flags.
+Obtain $C_0(t)=t\bmod M$ by incrementing a word at adjacent
+sites, starting from zero. Finally require an odd residue word
+$R(t)$ modulo $M$ to equal $C_0(t)$ at odd arguments and impose
+\[
+               R(2t)=R(t)\qquad\text{if }2Mt\ne0.
+\]
+Consequently if $Mt\ne0$, $R(t)$ is the odd part of $t$ modulo
+$M$. Iterating division by two proves the assertion and shows
+that it is consistent on the finite torus.
+
+\subsection{A rule that stops at the correct rank}
+
+Take a common unary alphabet with a blank and two kinds of marked
+positions, ordinary and terminal. A mark is called an anchor.
+Each ordinary anchor carries a color $C(t)\in\mathbb Z/M$.
+In the rules below an anchor has \emph{the same rank} as an
+anchor $x$ when its valuation equals $\nu(x)$. This is a finite
+test. For instance $x+u$ qualifies precisely when marked and
+$\nu(u)>\nu(x)$.
+\begin{enumerate}
+\item Zero is blank. At positions with $C_0(x)\ne0$ put a mark
+exactly when $C_0(x)=B$. For every even $t$ require $B t$
+marked exactly when $t$ is ordinary with even color.
+\item For an anchor $x$ and any $t$ such that $x+2t$ has the
+same rank, require the two ends to have the same kind. If
+$x+t$ does not have the same rank, require in addition
+\[
+ \begin{cases}
+ C(x+2t)-C(x)=R(t)\pmod M,&x\ \text{ordinary},\\
+ 128t=0\pmod L,&x\ \text{terminal}.
+ \end{cases}
+\]
+\end{enumerate}
+
+\begin{lemma}\label{lem:tile-anchors}
+In every solution the rank-$j$ anchors form one residue class
+modulo $M^j$, all of valuation $60j$, for $1\le j\le m$.
+The last rank and only that rank is terminal. On each earlier
+rank the colors increment by one in order of increasing position.
+Solutions exist.
+\end{lemma}
+\begin{proof}
+Rank one is forced at the odd multiples of $B$. Suppose a rank
+has the asserted spacing and valuation. On that rank take
+$t=M^j/2$. The second test propagates the kind around the
+whole rank. For $j<m$ the terminal condition fails and
+$R(t)=1$, so the colors increment by one. This increment fits
+because $L/M^j$ is a multiple of $M$. For any other test with
+the midpoint absent from this rank, $\nu(t)=61j-1$ and
+$R(t)$ is the odd part, precisely the number of spacings
+modulo $M$. Thus all these tests agree.
+
+At $j=m$ there are exactly $64$ positions. An odd increment
+$R(M^m/2)$ on each step would have order $M>64$, impossible.
+The terminal test holds for every allowed $t$ since $2t$ is a
+multiple of $M^m$. There is no next rank.
+
+For $j<m$ take the even-colored half of the rank. Multiplication
+by $B$ sends its single residue class of spacing $2M^j$ onto
+one of spacing $M^{j+1}$ and valuation $60(j+1)$. All preimages
+give the same verdict, since they differ by multiples of $L/B$,
+which is divisible by $2M^j$. Conversely every nonzero multiple
+of $M$ is $Bt$ with $t$ even and of valuation lower by $60$.
+The first rule therefore accounts for every mark by induction
+from lesser valuations. The preimages of zero are blank or
+terminal since $L/B$ has valuation $61m+6-60>60(m-1)$.
+Choosing the color origins at each ordinary rank arbitrarily and
+constructing the next class as above satisfies all tests.
+\end{proof}
+
+\subsection{The boxes}
+
+Treat each integer position as a rank-zero anchor colored by
+$C_0$. On each horizontal axis, group rank-$(j-1)$ anchors in
+runs of $M$ starting at color zero. The half-open interval from
+that first point to the next color zero is the rank-$j$
+\emph{wire interval}. It has length $M^j$ and contains exactly
+one rank-$j$ anchor. This anchor represents the group. On
+the two axes use the product grouping. In $z$ use intervals
+$[b B^j,(b+1)B^j)$.
+
+The leaves assigned to a horizontal group are consecutive physical
+coordinates. Their intervals partition the circle at each rank
+since every group takes consecutive children. These leaf intervals
+can be shifted from the wire intervals. Their length is still
+$M^j$, and the offset of a boundary is at most
+$\sum_{\ell<j} M^\ell$ by following the successive first children.
+In each direction every group has the same offset at a fixed rank
+by periodicity of the lower ranks. The $m$ successive child colors
+of a leaf, ordered from the root, are precisely its horizontal
+digits in coordinates relative to the first leaf of its root.
+Thus the residual freedom in the color origins is a translation
+of the digit coordinates. The top groups tile the torus with
+period $M^m$. This supplies the horizontal coordinates for the
+automaton, including periodic joins.
+
+All endpoints needed for the wires are locally recognizable.
+On a rank-$j$ row, the start of a horizontal wire interval is
+a rank-$(j-1)$ position of color zero. For $j>1$ this is detected
+by the valuation difference $60$, and $j=1$ by the bottom
+rank word. In making such a comparison one may multiply the
+lower argument by $B$ since the upper anchor has valuation
+strictly less than $\log_2 L$. The boundary $B^j\mid z$ is
+the test $\nu(z)\ge60j$ against the anchor. Boundaries at
+$B^{j-1}$ inside it are recognized in the same way by multiplying
+$z$ by $B$. Subsequent tests only use these comparisons, the kind
+and the color of an anchor, and bounded shifts.
+
+\section{Storing an automaton state on a rectangular sheet}
+
+Each rank-$j$ node represents one group on each horizontal axis
+and one $z$ interval of length $B^j$. The state before processing
+the next triple belongs to a finite set of size $D$. Encode it as
+a coordinate vector $q\in\mathbb F_2^D$. Write $A_{abc}$ for the
+binary matrix whose column $i$ is the state reached from $i$
+on digits $a,b,c$. This linear extension is essential away from
+ideal words. The transition need not be a permutation.
+
+Here a \emph{ribbon} is a rectangular array of classical vectors,
+with open nearest-neighbour edges. Each constraint below costs
+zero if satisfied and $J>0$ if violated, regardless of the number
+of nonzero bits in its residual. Use a separate spin field for
+each indicated type and leave unused spins idle.
+\begin{enumerate}
+\item At the rank-$j$ row $y$ of the node put a ribbon $H$
+over its $x$ wire interval and $z$ interval, of dimensions
+$M^j$ by $B^j$. Its vectors in $\mathbb F_2^D$ must agree
+along edges. At a root require the start vector on the line
+at the rank-$j$ anchor $x$ throughout that $z$ interval.
+\item For $j>1$ put another ribbon $U$ on the same sites, with
+entries $U_{abc}\in\mathbb F_2^D$ for $0\le a,b<M$ and
+$0\le c<B$. At the lower $z$ edge, for every $x$ require
+$U_{abc}=A_{abc}H$ for the whole tuple. Along $x$ the tuple
+copies unchanged. Along $z$ it copies unchanged except across
+each internal boundary of a child interval, where
+\[
+                U_{abc}(z+1)=U_{ab,c+1\bmod B}(z).
+\]
+This clock uses only the boundaries, never a direct reading
+of a high digit of $z$.
+\item For each rank-$(j-1)$ anchor $x$ of this group,
+$j>1$, put a ribbon $V$ on its column over the parent $y$
+wire interval and $z$ interval. Copy the entire $U$ tuple
+to $V$ where the parent row meets the column, throughout $z$.
+Use agreement along $y$ and the same shifts along $z$ as for
+$U$. At each child anchor $y$, fix the incoming $H$ equal
+to $V_{ab0}$ along the entire child $z$ interval, with
+$a=C(x)$ and $b=C(y)$ from these two child anchors.
+\item In rank one the last digits are the horizontal $C_0$
+values and $z\bmod B$. Read $H$ at the horizontal anchor
+pair and the same $z$, within a fixed radius, and apply
+the last transition and output table. Give a deterministic
+default on invalid automaton inputs. Use only these rank-one
+inputs in the output rule. Evaluate the masks of the reader
+terms directly from the specified local anchor, color and
+boundary predicates. A failed geometric constraint adds its
+own cost and never overrides any mask or data output. In
+particular a terminal anchor has no outgoing $V$ column
+to a parent, whether or not its terminal test passes.
+This convention matters in Section~\ref{sec:stop}.
+\end{enumerate}
+
+All ranks use the same fields. Each site belongs to at most one
+$H$, at most one $U$ and at most one $V$. The row anchor fixes
+the first two ranks, the column anchor fixes the third. In
+particular the $V$ columns are exactly ordinary anchors, their
+parent rank one higher than the column rank. Their $y$ interval
+boundaries are color-zero anchors of the column rank. All links
+and contacts can therefore be specified by fixed range rules.
+Rank one can be recognized by $C_0=B$ at an anchor. Reading a
+whole rank-one block is expensive but still of fixed range.
+
+The zero-residual assignment of the active reader spins exists
+and is unique. Indeed $H$ copies the incoming state. In the
+$c$th child interval, the zero component of the last index of
+the tuple contains $A_{abc}H$ in slot $(a,b,0)$, with child
+digits $a,b,c$. This supplies the next $H$. The induction starts
+at every root and ends with exactly the local output table.
+
+To specify a Hamiltonian on arbitrary configurations, take data
+slots with fixed finite padding. Retain unsigned CSS candidates
+from the output table and discard every candidate participating
+in an anticommuting pair. This test has fixed radius. Termwise
+commutation holds in every classical sector. The surviving checks
+have a common positive space since pure $X$ products and pure $Z$
+products can be collected separately and no product equals $-I$.
+Give each check a fixed positive violation cost. The geometric
+minimum $3L^2$ is attained with zero reader and data costs. All
+ground sectors must attain each of these minima. This proves
+Theorem~\ref{thm:tile-ground}.
+
+\section{Thermal errors in the reader}
+
+Fix any minimizing geometry. The reader spins are free to fluctuate.
+Write $u_*$ for their ideal assignment with arbitrary choices on
+idle spins, and let $\eta_i(u)$ denote the vector residual of an
+edge or contact constraint. In the variables $u-u_*$ all $\eta_i$
+are linear. Consider the law
+\begin{equation}\label{eq:tilelaw}
+ {\mathbb P}(u)\ \propto\
+ F(u-u_*)\prod_i \exp[-\beta_{\rm r}J_i
+                                  {\bf1}_{\eta_i(u)\ne0}],
+ \qquad J_i\ge J>0.
+\end{equation}
+Here $F=1$ for the isolated reader. More generally $F$ may be a
+nonzero nonnegative function with nonnegative Fourier coefficients
+on the binary vector space of spin deviations. This last sufficient
+condition is useful for specifying precisely where back reaction
+could enter the argument.
+
+\begin{theorem}[Thermal computation on a fixed geometry]
+\label{thm:tile-thermal}
+Let $S$ be a subset of check centers of bounded multiplicity
+on the lattice satisfying
+$|S\cap B(x,R)|\le C(1+R)^\gamma$ with
+$0\le\gamma<\log_M B=60/61$. Let $U_{\rm err}$ be the sites
+where the emitted table differs from the ideal table, enlarged
+by any fixed collar. For every $a>0$,
+\[
+ \mathbb E\exp(a|S\cap U_{\rm err}|)
+     \le \exp(\epsilon |S|),\qquad
+ \epsilon\longrightarrow0\quad(\beta_{\rm r}J\to\infty).
+\]
+The bound is uniform in size, minimizing geometry and the allowed
+$F$. It includes the grid witnesses with $\gamma=1/3$.
+\end{theorem}
+
+\begin{proof}
+Let $Q$ bound the alphabet size of any one residual. For every
+specified set $T$ of constraints,
+\begin{equation}\label{eq:tile-residual}
+ \mathbb P(\eta_i\ne0\ \text{for every } i\in T)
+              \le (Q e^{-\beta_{\rm r}J})^{|T|}.
+\end{equation}
+Remove the factors in $T$. The remaining weight has nonnegative
+Fourier coefficients since each remaining factor is a positive
+constant plus a positive multiple of a linear kernel indicator.
+Its sum over a fiber of the residual map on $T$ is maximal over
+the zero fiber, by character orthogonality. Restore the factors,
+sum over the at most $Q^{|T|}$ prescribed nonzero values and keep
+the zero fiber in the denominator. This proves the estimate.
+
+\paragraph{Agreement on a ribbon.}
+Undo the cyclic shifts locally within $U,V$ by subtracting the
+child interval index from the tuple indices. In these coordinates
+the edge residuals are gradients, up to coordinate permutations.
+Join nonzero edges when they share a plaquette. Each connected
+component of $k$ such edges has zero curl by itself, since no
+plaquette meets two components. On the open rectangle it is a
+gradient. When $k$ is below a fixed small fraction of the shorter
+side, its endpoints fit in a box of diameter $O(k)$ with connected
+exterior in the rectangle. Choose its potential to vanish outside
+the box. Subtracting these potentials for all components leaves
+a constant vector if there is no larger component. Thus the
+original field in the shifted coordinates takes one common value
+off the union of the boxes.
+
+Assign each contact constraint to its recipient ribbon, including
+the root condition in $H$. Contact lines are the whole lower
+edge for $H$ to $U$, the whole vertical intersection for $U$
+to $V$, and the individual child intervals for $V$ to $H$.
+The list of lines on a ribbon includes both incoming and outgoing
+contacts, with their full specified lengths. There is a bounded
+number of such lines independent of rank. For $j\ge2$ each
+line on a rank-$j$ ribbon has length at least $B^{j-1}$.
+Call a rank-$j$ ribbon bad if any of the following occurs:
+\begin{enumerate}
+\item there is a large component as above,
+\item the boxes cover at least a quarter of some contact line,
+\item at least a quarter of an incoming line's constraints fail.
+\end{enumerate}
+For rank one call it bad whenever any internal or incoming
+constraint fails. There are a fixed number of those constraints.
+
+If the ribbons at both ends of a contact are good, there is
+a position with both common values and the correct transfer,
+since the three excluded fractions total less than one.
+The transfer on common values is fixed along the line, in
+the shifted coordinates. In particular the shift is the same
+on $U$ and $V$, and the outgoing $V$ component is fixed on
+each individual child interval. At a good root the common value
+is the start vector. Inductively, a wrong output must descend
+from a bad ribbon, allowing the output collar at the last step.
+
+\paragraph{Joint estimate.}
+For any collection $\mathcal R$ of distinct ribbons,
+\begin{equation}\label{eq:tile-bad}
+ \mathbb P(\text{every ribbon in }\mathcal R\text{ is bad})
+       \le \prod_{R\in\mathcal R}\exp[-b B^{j(R)-1}],
+ \qquad b\longrightarrow\infty\quad(\beta_{\rm r}J\to\infty).
+\end{equation}
+Here are details ensuring that independence is unnecessary.
+Write $p=Qe^{-\beta_{\rm r}J}$. The large-component event has
+an indicator majorized by a sum of products of specified
+violation indicators of total cost
+$C_1 M^j B^j \sum_{k\ge c B^j}(C_2 p)^k$, charging $p$ per edge
+as in \eqref{eq:tile-residual}. The connected-set count uses
+a spanning tree walk in the bounded-degree adjacency graph.
+On a line of length $\ell$ the third event costs at most
+$2^\ell p^{\ell/4}$ by a subset count.
+
+For the second event take any $d>0$. Exponential Markov gives
+a factor $e^{-d\ell/4}$ times a product over actual small
+components of $e^{d|I\cap B_\Gamma|}$, where $I$ is the line
+and $B_\Gamma$ the component box. Expand the product around
+one over possible components, retaining only compatible
+collections of disjoint edges. Replace occurrences by violations
+of all their edges. At size $k$, at most
+$C_3\ell k^2 C_2^k$ candidate boxes meet $I$, each in at most
+$C_4k$ sites. The total cost is at most
+\[
+ \exp\left(-d\ell/4+
+           C_3\ell\sum_{k\ge1}k^2(C_2 p e^{d C_4})^k\right).
+\]
+Take $d$ large first, then $p$ small. The finite line count,
+rank-one bound and prefactors are absorbed uniformly since
+$B^{j-1}$ dominates $j$. Each event has thus been majorized
+by a nonnegative sum of products of violations in its own
+edge and incoming-contact list. The lists for different
+ribbons are disjoint. Multiplying these majorants and applying
+\eqref{eq:tile-residual} proves \eqref{eq:tile-bad}.
+
+\paragraph{Counting affected outputs.}
+Charge a bad ribbon all leaves of its node, thickened by the
+fixed collar. This set $D_R$ has diameter at most $C_5 M^j$
+in the periodic metric. At fixed rank each point belongs to
+only boundedly many such sets, since the unthickened leaf
+boxes partition space and the number of ribbons per node
+is bounded. Therefore $|D_R\cap S|\le C_6 M^{\gamma j}$,
+and there are at most $C_7 |S|$ relevant ribbons of rank $j$.
+Expanding another product around one and applying
+\eqref{eq:tile-bad} bounds the logarithm of the desired moment
+by
+\[
+ C_7 |S| \sum_{j\ge1}
+            \exp(a C_6 M^{\gamma j}-b B^{j-1}).
+\]
+This tends to zero per member of $S$ since $M^\gamma<B$.
+\end{proof}
+
+\section{A consequence for a frozen layout}
+
+\begin{corollary}\label{cor:tile-frozen}
+Fix the ground geometry, sample the isolated reader at sufficiently
+large fixed $\beta_{\rm r}J$ and hold its output fixed. With
+probability at least $1-\exp[-\Omega(w)]$, the emitted CSS
+Hamiltonian on the data admits a passive channel with diamond
+error at most
+\[
+                         (1+t)\exp[-\Omega(w)] .
+\]
+Allow all check penalties in a fixed positive interval
+$[\Delta,\Delta_+]$, with sufficiently large fixed data inverse
+temperature times $\Delta$. Allow any Gibbs-stationary
+Lindblad evolution whose drift terms and jumps have the given
+bounded radius and whose summed drift norms and squared jump
+norms are polynomially bounded. Prepare the unused register
+in its marginal of the actual data Gibbs state in the ideal
+decoded factorization. Read out by tracing over that register.
+\end{corollary}
+\begin{proof}
+Use the ideal decoded qubit in one vertical copy. Enlarge the
+output error set enough to cover the local conflict test.
+Outside it the ideal checks are present. For any subset of
+these checks the probability in the actual Gibbs state that
+all are violated is at most $e^{-\beta\Delta |T|}$, where $T$
+is the subset. The common positive eigenspace, equal syndrome
+multiplicities and the positive Fourier argument of
+\eqref{eq:tile-residual} give this bound, with just one
+nonzero residual per binary check.
+
+Take the ideal syndrome projector $Q_{\rm bad}$ onto the union
+of witnesses before or after an allowed local Pauli. There
+are at most $\exp(Aw)$ witnesses and polynomially many such
+Paulis, each toggling at most $D_0=O(1)$ checks. For one witness
+the Gibbs probability after allowing the toggles, averaged over
+the reader, is at most
+\[
+ e^{-a(w-D_0)}\,\mathbb E e^{a|W\cap U_{\rm err}|}
+ \le e^{-a(w-D_0)+\epsilon w},
+ \qquad A<a\le\beta\Delta.
+\]
+Choose $\epsilon<a-A$. Markov's inequality after the union
+bound gives $\operatorname{Tr}(\sigma Q_{\rm bad})
+\le e^{-\Omega(w)}$ for the actual data Gibbs state $\sigma$,
+except with probability $e^{-\Omega(w)}$. This reasoning can
+use a common exceptional set for all permitted penalties by
+applying Markov to the sum of the conditional upper bounds.
+
+For clarity, the channel step is the storage argument of
+Domains with no leakage event. Each ideal decoded Pauli $W_*$
+satisfies $[O,W_*](1-Q_{\rm bad})=0$ for allowed local $O$
+by expansion in Paulis. Thus
+$\|[O,W_*]\sqrt\sigma\|_2\le2\|O\|\sqrt{\operatorname{Tr}
+(\sigma Q_{\rm bad})}$. Applying this to the Hamiltonian terms
+and using
+$\|[W_*,\sqrt\sigma]\|_2\le\beta\|[H,W_*]\sqrt\sigma\|_2$
+from the Gibbs eigenbasis shows that twirling $\sigma$ over
+the four decoded Paulis changes it by exponentially little in
+trace norm. The twirl is $I/2\otimes\tau$ with $\tau$ the
+stated marginal. Subtract $W_*\mathcal L(\sigma)=0$ from
+$\mathcal L(W_*\sigma)$. The difference involves only the same
+commutators with drift terms, jumps and their positive squares,
+so its trace norm is exponentially small. Integrating using
+trace-norm contractivity bounds the change of $W_*\sigma$.
+Expansion in the four decoded Paulis with arbitrary reference
+coefficients gives the claimed diamond estimate.
+\end{proof}
+
+This disorder model permits errors at every computing rank.
+Its preparation includes a classical sampling step, freezing
+and an exact quantum Gibbs marginal. No polynomial implementation
+of the last preparation is assumed. The frozen sample is
+spatially nonuniform.
+
+\paragraph{What is still required with all fields mobile.}
+Even at a fixed ideal geometry, the reader marginal with the
+data present in thermal equilibrium acquires the factor
+$F(v)=Z_{\rm data}(u_*+v)$ at the common temperature. If this
+factor satisfies the Fourier condition of \eqref{eq:tilelaw},
+the proof of Corollary~\ref{cor:tile-frozen} applies directly
+to the joint Gibbs state of reader and data without the Markov
+step. The ideal axes are on data alone. There is no proof of
+that positivity for the proposed grid. It requires more than
+positivity of the Boltzmann weights. For example a single
+qubit with a positive $Z$ check when a deviation bit is zero
+and no check when it is one gives
+$F(0)=1+e^{-\beta\Delta}<2=F(1)$ and a negative Fourier
+coefficient.
+
+More fundamentally the geometric fields themselves have
+sheet walls at positive temperature. A missing delimiter can
+change a whole wire, and a change in the reader or data pressure
+can favor a different sheet phase. A contour estimate for the
+joint system would have to treat these effects. The ground-state
+selection proof gives no such estimate, and the thermal argument
+uses the exact geometry at every rank. The construction therefore
+supplies a local ground-state program and a separate thermal
+result for imperfections in its computation. Preservation under
+unrestricted joint thermal motion or generic perturbations of
+the translation-invariant Hamiltonian remains open.
+
+\section{A thermodynamic test of the full self-programming rule}\label{sec:stop}
+
+There is an entropy problem with the specified choice of idle
+spins, even when the data are included. Stopping the program too
+soon frees an extensive set of registers. The tests that distinguish
+a premature stop from the intended one are much less numerous.
+
+\begin{proposition}[Premature termination]\label{prop:tile-stop}
+Use fixed positive costs, with the same $J$ for reader constraints,
+unit costs for the additional geometric equations and the idle
+spins specified above. Write $N=L^3$ and let $E_\delta$ be the event
+that the measured geometric fields agree with some minimizing
+geometry at all but $\delta N$ sites or fewer. For each fixed
+$\beta>0$ there are $c,\delta>0$ such that
+$\Pr_\beta(E_\delta)\le e^{-cN}$ for all sufficiently large sizes.
+In fixed energy units, for $\beta\ge1$ one can take
+$c=c_0/\beta$, $\delta=d_0/\beta^2$ with fixed positive
+$c_0,d_0$, allowing the minimum size to depend on $\beta$.
+
+Under either of the thermal floors of the companion paper
+\emph{How long can a material keep a pattern?}, at fixed
+temperature the probability of $E_\delta$ tends to zero along
+every sequence $t,L\to\infty$, uniformly over preparations.
+\end{proposition}
+\begin{proof}
+For a minimizing geometry $g$, let $Z(g)$ include its classical
+weight and the full reader and data partition function on all
+the physical spins left after fixing $g$. Pick $2\le h<m$.
+Make all rank-$h$ anchors terminal, erase all higher anchors
+and update every auxiliary copy of these words. Call the new
+geometry $g'$. Every occurrence of the recursion using $Bt$
+still passes, including across the last rank. Only the terminal
+test with a missing midpoint fails. The first argument must be
+a rank-$h$ anchor and the second must belong to the class
+$M^h/2\bmod M^h$. The extra geometric cost is $N M^{-2h}$.
+Here the test is imposed using a single ordered coordinate pair.
+
+By the convention on failed geometric constraints, the
+rank-one output rule is unchanged as a function of the
+physical reader spins. In particular all data weights agree
+pointwise, even far from a valid program. The reader terms through
+rank $h$ are identical except at the new roots. The new root
+conditions cost at most $J N M^{-2h}$, since their contacts
+are lines at pairs of rank-$h$ anchors. All higher reader terms
+of $g$ are nonnegative and absent from $g'$.
+
+Among the higher terms of $g$ retain only disjoint pairs of
+neighbours along $y$ on the $V$ columns at rank-$h$ anchors
+of $x$. There are $N/(2M^h)$ such pairs since the wire
+intervals have even length. The corresponding physical field
+is idle on those columns in $g'$ and absent from all common
+terms. With $q_V>1$ its fixed alphabet size, the normalized
+partition function per retained pair is
+$q_V^{-1}+(1-q_V^{-1})e^{-\beta J}$. Dropping the other
+positive terms in the upper bound for $Z(g)$ and charging the
+new conditions at worst cost in the lower bound for $Z(g')$
+therefore gives
+\[
+ \frac1N\log\frac{Z(g')}{Z(g)}
+ \ge \frac{\lambda_\beta}{M^h}
+          -\frac{\beta(1+J)}{M^{2h}},\qquad
+ \lambda_\beta=-\frac12\log\big(q_V^{-1}
+                      +(1-q_V^{-1})e^{-\beta J}\big)>0 .
+\]
+This comparison needs no approximation of the data spectrum.
+At fixed $\beta$ choose $h$ large enough that the second term
+is at most half the first, then take $m>h$. For $\beta\ge1$
+take the smallest $h\ge2$ with
+$M^h\ge2\beta(1+J)/\lambda_1$. The resulting gap is at least
+$g_0/\beta$ with $g_0>0$ independent of $\beta$.
+
+The number of minimizing geometries is at most $e^{O(L)}$ by
+sheet constancy. Each changed site of a geometry alters the
+conditional Hamiltonian, including scalar energies, by at most
+a fixed operator norm $D_1$ by bounded range and incidence.
+With geometric alphabet size $D_2$, the increase in log weight
+per site from taking a whole Hamming ball of radius $\delta N$
+is bounded by
+\[
+       \beta D_1\delta+h_2(\delta)+\delta\log D_2 ,
+\]
+for $0<\delta<1/2$, with $h_2$ binary entropy in nats.
+Choose this increase below half the gap. For $\beta\ge1$ this
+holds with $\delta=d_0/\beta^2$ for sufficiently small fixed
+$d_0$. Comparing each ball to its own $Z(g')$, itself at most
+the total partition function, proves the equilibrium claim.
+
+For the dynamical statement the cited free-energy theorem and
+its binary measurement corollary bound the measured probability
+by $(C N/\sqrt{\log(2+t)}+\log 2)/(cN)$. The assumptions are
+instantaneous stationarity of the full Gibbs state and a complete
+uniform one-site resolved or Gaussian filtered thermal floor
+as in that theorem. In particular independent resolved heat-bath
+jumps at all one-site frequencies qualify.
+\end{proof}
+
+This estimate concerns a specified accuracy of visible geometry.
+It does not bound the entanglement fidelity of all possible
+encodings. A truncated pattern might coexist with other ways to
+store information. The entropy comparison also uses the idle
+registers essentially. Pinning unused registers would change the
+partition calculation and requires a new analysis.
+
+\clearpage
+\subsection*{Finite checks}
+The program \texttt{experiments/program.py} tests the
+staircase and the rank arithmetic. For the small ruler with
+$B=2,M=4$ and two terminal positions, every choice of color
+origins at depths one through four gave the predicted endpoint
+tests and leaf intervals. This included $5{,}657{,}872$
+anchor--argument pairs, of which $1{,}136{,}212$ used a missing
+midpoint. The check also counts the failed tests for every earlier
+terminal rank. There were $4{,}800$ further wraparound checks
+at the full radices and $264{,}144$ comparisons of the digit
+accumulator with a direct recursion, including every label and
+axis pair at $r=2,m=2$.
+
+A separate eight-register example uses two-bit vectors,
+a singular transition, shifts and ten residuals with violation
+weight $1/8$. Exact integer sums over the $65{,}536$ assignments
+verify all $1{,}024$ subset bounds in \eqref{eq:tile-residual}
+both without a tilt and with one plus a linear-kernel indicator
+as tilt. These exercises test the arithmetic and the finite
+Fourier estimate. They do not simulate the thermodynamic
+memory or certify its constants.
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bdl} S. Balasubramanian, M. Davydova and T.-C. Lin.
+A passive self-correcting quantum memory in three dimensions.
+\arxiv{2605.10943}.
+\bibitem{hayden} P. Hayden. Robust passive quantum memory
+in three dimensions, Part I. Thermal and zero-temperature
+perturbative stability. \arxiv{2611.21749}.
+\bibitem{yuan} A. C. Yuan. Almost optimal self-correcting
+quantum memories in $D\ge3$ dimensions. \arxiv{2612.02133}.
+\bibitem{rect} A three-dimensional quantum memory from
+nested linear codes. Companion manuscript (2027).
+\bibitem{screening} Thermal screening of quantum information
+in three-dimensional Pauli crystals. Companion manuscript (2026).
+\bibitem{patterns} How long can a material keep a pattern?
+Free energy relaxation and weak static fields.
+Companion manuscript (2027).
+\bibitem{grid} Two ways to place a welded quantum memory
+in three dimensions. Companion manuscript (2027).
+\bibitem{domains} Quantum storage across thermal domains
+and the limits of a periodic controller. Companion manuscript (2026).
+\end{thebibliography}
+\end{document}

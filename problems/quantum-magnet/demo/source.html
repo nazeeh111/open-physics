@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Can a magnet remember a qubit? · Open Physics</title>
-<meta name="description" content="Nine interactive figures on passive quantum memory. Compare two four-spin devices, trace a logical error and test what happens when a qubit loses its address.">
+<meta name="description" content="Ten interactive figures on passive quantum memory. Inspect the six checks at a junction, compare thermal readouts and see where classical order loses a qubit.">
 <style>
 *{box-sizing:border-box}
 :root{font:18px/1.48 Georgia,"Times New Roman",serif;color:#151515;background:white;font-variant-numeric:tabular-nums;accent-color:#151515}
@@ -19,7 +19,7 @@ h1{font-size:clamp(28px,3.4vw,40px);text-align:center;margin:4px 0 20px}
 h2{font-size:clamp(24px,2.4vw,30px);margin-bottom:8px}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 nav,.controls,label,button,select,footer,output,table{font:14px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border-top:1.5px solid;border-bottom:1px solid;margin-bottom:28px}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;border-top:1.5px solid;border-bottom:1px solid;margin-bottom:28px}
 button,select{padding:6px 12px;background:white;border:1px solid #999;color:#171717;border-radius:2px;cursor:pointer;min-height:36px}
 button:hover,select:hover{background:#eee;border-color:#151515}
 nav button{border:0;border-radius:0;padding:10px 4px;white-space:normal}
@@ -65,8 +65,15 @@ th{font-weight:500}
 #traceKey div{margin:0 0 12px}
 #traceKey b{font-weight:400;font-size:24px;display:block}
 #controlsT{margin-top:16px}
+#contact .second{margin-top:36px}
+#contact .contact-controls{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px 20px;margin:16px 0}
+#contact label:has(select){grid-template-columns:1fr}
+#contact svg{margin:auto;width:100%}
+#contactMap{max-width:840px}
+#contactChart{max-width:610px}
+#contact td,#contact th{padding:6px 3px}
 @media(max-width:760px){
- body{padding:20px 16px}nav{gap:0;margin-bottom:20px}
+ body{padding:20px 16px}nav{gap:0;margin-bottom:20px;grid-template-columns:1fr 1fr}
  nav button{font-size:13px;padding:8px 4px}
  .cols{grid-template-columns:1fr;gap:20px}
  aside{border-left:none;padding:0;border-top:1px solid;padding-top:16px}
@@ -96,6 +103,7 @@ th{font-weight:500}
 <button data-page="reversal" aria-pressed="false">7 &nbsp; Field reversal</button>
 <button data-page="slabs" aria-pressed="false">8 &nbsp; Competing patterns</button>
 <button data-page="address" aria-pressed="false">9 &nbsp; A lost address</button>
+<button data-page="contact" aria-pressed="false">10 &nbsp; Six checks</button>
 </nav>
 </header>
 <noscript>Enable JavaScript to explore the figures. The papers linked below include static figures and proofs.</noscript>
@@ -221,7 +229,7 @@ th{font-weight:500}
 <p class="lead">A slow relaxation rate can mean that only a classical bit survives. Compare four spins with Ising bonds on a ring against four spins with three-body checks on a tetrahedron. Both have total incident penalty width <i>J</i> at each spin and the same heat-bath rule.</p>
 <figure>
 <svg id="twoTests" viewBox="0 0 900 362" role="img" aria-label="The Ising ring relaxes more slowly. A Bell pair survives better on the cold tetrahedron with the stated readout."></svg>
-<figcaption>Left, the reciprocal of the smallest nonzero decay rate. Right, the overlap with the original Bell state after preparing the two ground states coherently, waiting 40 time units and decoding. The dashed line at one half is the largest overlap a separable state can reach. Connecting lines guide the eye. An overlap below the line with one readout cannot exclude other readouts.</figcaption>
+<figcaption>The first graph shows the reciprocal of the smallest nonzero decay rate. The second shows the overlap with the original Bell state after preparing the two ground states coherently, waiting 40 time units and decoding. The dashed line at one half is the largest overlap a separable state can reach. Connecting lines guide the eye. An overlap below the line with one readout cannot exclude other readouts.</figcaption>
 </figure>
 <div class="cols" style="margin-top:20px">
 <div>
@@ -290,9 +298,42 @@ th{font-weight:500}
 <p class="note">The register has zero Hamiltonian. The votes remain thermal at every instant. It is their connection to the original address that decays. The result applies to this preparation. Storing the qubit at a known site avoids this cost.</p>
 </aside></div>
 </section>
+<section id="contact" hidden>
+<h2>Where the two-defect argument breaks</h2>
+<p class="lead">In a CSS memory each check tests a product of X or of Z operators. With at most five checks per qubit, one local flip direction always changes at most two checks. The black dots mark all 48 exceptions in a prescribed grid of 17,244 qubits. Each belongs to three checks of each kind.</p>
+<figure>
+<svg id="contactMap" viewBox="0 0 840 382" role="img" aria-label="Top view of the two-level sheet geometry and the six checks meeting at qubit 834."></svg>
+<div class="controls contact-controls">
+<label>Flip at qubit 834<select id="contactFlip"><option value="1">X</option><option value="2">Z</option><option value="3">Y</option></select></label>
+<label>Inspect a row<select id="contactX"><option value="0">X 406</option><option value="1">X 407</option><option value="2">X 408</option></select></label>
+<label>Inspect a column<select id="contactZ"><option value="0">Z 276</option><option value="1">Z 277</option><option value="2">Z 426</option></select></label>
+</div>
+<p id="contactPair" aria-live="polite" class="note"></p>
+<figcaption>The grid is shown from above. The light and dark bands carry repetition and parity, respectively. Each row and column of the table is a check on four numbered qubits and the shared qubit 834. A minus sign marks a violation after the chosen flip from the clean state. A three-defect junction is necessary for this family to evade the <a href="../paper/incidence.pdf">five-check bound</a>. It cannot establish a lifetime by itself.</figcaption>
+</figure>
+<h2 class="second">Does a Bell pair survive?</h2>
+<p class="lead">Start in the code space with the other half of the Bell pair untouched. Count how often the final Pauli error is identity. The simple terminal readout used here differs from the multiscale decoder and thermal initialization in the theorem.</p>
+<div class="controls contact-controls">
+<label>Grid βΔ / log 2<select id="contactS"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+<label>Match the<select id="contactBudget"><option value="0">Check penalty</option><option value="1">Incident penalty sum</option></select></label>
+<label>Final readout<select id="contactRead"><option value="1">Descent then vote</option><option value="0">Vote only</option></select></label>
+</div>
+<div class="cols">
+<figure>
+<svg id="contactChart" viewBox="0 0 540 302" role="img" aria-label="Recovered Bell overlap and pointwise 95 percent Wilson intervals for four devices at one time."></svg>
+<figcaption id="contactRates"></figcaption>
+</figure>
+<aside>
+<div class="controls"><label>Storage time <output id="contactClock" for="contactTime"></output><input type="range" id="contactTime" min="0" max="4" step="1" value="1"></label></div>
+<div class="reading"><span class="value" id="contactCount"></span><span class="subtle">Folded grid · identity outcomes in 512 trials</span></div>
+<table aria-label="Numbers of bit and phase failures in 512 trials"><thead><tr><th>Sample</th><th>Bit</th><th>Phase</th></tr></thead><tbody id="contactRows"></tbody></table>
+<p class="note">A Y error counts in both columns. The two reads and all times reuse each path. Every X, Z and Y axis has unit attempt rate.</p>
+</aside></div>
+<p class="note">Each marker uses 512 paths. Bars are pointwise 95% Wilson intervals. Overlap above ½ witnesses entanglement. A value below ½ with this readout leaves better decoders open. The trials alone cannot determine the large-size limit. A separate proof shows that both of these readouts fail at any fixed positive time as the sample grows. A two- or three-qubit error can reverse one vote and leave defects too far apart for a single flip to lower the energy. This leaves other decoders open.</p>
+</section>
 </main>
 <footer><span>Supplementary figures · Computational study</span>
-<div><a href="../paper/screening.pdf">Screening</a><a href="../paper/domains.pdf">Domains</a><a href="../paper/cooling.pdf">Cooling</a><a href="../paper/criterion.pdf">Erasure test</a><a href="../paper/equilibrium.pdf">Equilibrium</a><a href="../paper/hierarchy.pdf">Hierarchy</a><a href="../paper/patterns.pdf">Patterns</a><a href="../paper/persistence.pdf">Changing baths</a><a href="../paper/sideinfo.pdf">Local information</a></div></footer>
+<div><a href="../paper/screening.pdf">Screening</a><a href="../paper/domains.pdf">Domains</a><a href="../paper/cooling.pdf">Cooling</a><a href="../paper/criterion.pdf">Erasure test</a><a href="../paper/equilibrium.pdf">Equilibrium</a><a href="../paper/hierarchy.pdf">Hierarchy</a><a href="../paper/patterns.pdf">Patterns</a><a href="../paper/persistence.pdf">Changing baths</a><a href="../paper/sideinfo.pdf">Local information</a><a href="../paper/program.pdf">Programming</a><a href="../paper/incidence.pdf">Six checks</a><a href="../paper/rectangles.pdf">Nested codes</a><a href="../paper/grid.pdf">Welded grids</a><a href="../paper/gauge.pdf">Gauge models</a><a href="../paper/formation.pdf">Gibbs circuits</a><a href="../paper/witness.pdf">Local witnesses</a><a href="../paper/sector.pdf">Rare sectors</a><a href="../paper/bursts.pdf">Timed faults</a><a href="../paper/spins.pdf">Four spins</a></div></footer>
 <script>
 "use strict";
 const data=__DATA__;
@@ -591,10 +632,13 @@ const symbol=(x,y,i,r=4)=>i===0?dot(x,y,r+0.6,"white",'stroke="#151515" stroke-w
  '<path d="M'+x+' '+(y-r-1)+' l'+(r+1)+' '+(2*r)+' h-'+(2*r+2)+'Z" stroke="#161616" fill="white" stroke-width="1.5"/>';
 const pairNames=["Ising ring","Tetrahedron"];
 const matched=(i)=>data.match.slice(2*i,2*i+2);
+const narrow=()=>typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(max-width:640px)").matches;
 function twoTests(){
- const index=val("matchIndex"),row=matched(index),B=row[0].betaJ;
+ const index=val("matchIndex"),row=matched(index),B=row[0].betaJ,small=narrow();
+ $("twoTests").setAttribute("viewBox",small?"0 0 450 708":"0 0 900 362");
  let s="";
  for(const j of [0,1]){
+  if(small)s+='<g transform="translate('+(j?-452:0)+' '+(j*341)+')">';
   const left=65+j*452,right=left+351,X=x=>left+(x-4)*351/16;
   const Y=y=>j?265-205*(y-.25)/.75:265-205*y/9;
   const ticks=j?[[.25,"0.25"],[.5,"0.50"],[.75,"0.75"],[1,"1.00"]]:[[0,"1"],[3,"10³"],[6,"10⁶"],[9,"10⁹"]];
@@ -612,11 +656,14 @@ function twoTests(){
    s+=path(points.map(p=>p.join(" ")),"#222",1.6,i?"":"6 4");
    for(const [x,y] of points)s+=symbol(x,y,i);
   }
+  if(small)s+='</g>';
  }
+ if(small)s+='<g transform="translate(-236 341)">';
  for(const i of [0,1]){
   const x=300+176*i;
   s+=line(x,346,x+42,346,"#222",1.6,i?"":"6 4")+symbol(x+21,346,i)+label(x+54,351,pairNames[i],"start");
  }
+ if(small)s+='</g>';
  $("twoTests").innerHTML=s;
  write("matchTemp",B);
  write("matchRatio",Number((row[1].gap/row[0].gap).toPrecision(4)).toLocaleString("en-US")+" ×");
@@ -770,6 +817,74 @@ function drawPort(){
 $("portSize").oninput=drawPort;$("portTime").oninput=drawPort;
 $("portCross").onclick=()=>{$("portTime").value=(Math.log10(portRow().lower90)).toFixed(2);drawPort();};
 drawPort();
+const contactRect=(x,y,w,h,col)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'"/>';
+function drawContact(){
+ const u=data.contact,i=val("contactX"),j=val("contactZ"),e=val("contactFlip"),small=narrow();
+ let a=label(20,23,"Two levels of contacts","start")+label(340,23,"57 × 57","end","sub");
+ const k=5.6,z=k*u.size;
+ a+='<g transform="translate(20 40)">';
+ for(const rank of [1,2])for(let d=0;d<2;d++)for(const [t,r] of u.bands[d]){
+  if(r===rank)a+=contactRect(d?0:t*k,d?t*k:0,d?z:3*k,d?3*k:z,r===1?"#dedede":"#aaa");
+ }
+ a+='<rect width="'+z+'" height="'+z+'" fill="none" stroke="#252525"/>';
+ for(const [x,y] of u.sites)a+=dot((x+.5)*k,(y+.5)*k,2.9);
+ const [x,y]=u.sites[0],X=(x+.5)*k,Y=(y+.5)*k;
+ a+=dot(X,Y,7,"none",'stroke="black" stroke-width="1.5"');
+ a+=line(X+6,Y+5,201,46)+contactRect(191,45,89,22,"#fff")+label(236,61,"qubit "+u.q,"middle","sub")+'</g>';
+ let b=label(28,23,"Six checks at qubit "+u.q,"start")+label(367,23,"X rows · Z columns","end","sub");
+ const col=c=>118+67*c,row=r=>121+53*r;
+ b+=contactRect(6,row(i)-21,371,42,"#ebebeb")+contactRect(col(j)-29,40,58,266,"#ebebeb");
+ b+=contactRect(col(j)-29,row(i)-21,58,42,"#c6c6c6");
+ b+=line(16,88,377,88)+line(76,46,76,301);
+ for(let r=0;r<3;r++){
+  b+=label(43,row(r)+5,(e&2?"−":"+")+" X"+u.rows[r]);
+  b+=label(col(r),70,(e&1?"−":"+")+" Z"+u.cols[r]);
+ }
+ u.cells.forEach((v,r)=>v.forEach((q,c)=>{b+=label(col(c),row(r)+5,q);}));
+ b+=line(16,310,377,310);
+ b+=label(196,337,"X"+u.rows[i]+" and Z"+u.cols[j]+" share "+u.q+" and "+u.cells[i][j]+".");
+ b+=label(196,360,(e===3?6:3)+" checks change sign under "+["","X","Z","Y"][e]+".","middle","sub");
+ const svg=$("contactMap");
+ svg.setAttribute("viewBox",small?"0 0 396 770":"0 0 840 382");
+ svg.innerHTML='<g transform="translate('+(small?16:14)+' 0)">'+a+'</g><g transform="translate('+(small?"0 387":"423 0")+')">'+b+'</g>';
+ const pair="X"+u.rows[i]+" acts on "+[u.q,...u.cells[i]].join(", ")+". Z"+u.cols[j]+" acts on "+[u.q,...u.cells.map(v=>v[j])].join(", ")+".";
+ write("contactPair",pair+" The two checks overlap twice, so they commute.");
+}
+function interval(success,total){
+ const p=success/total,z=1.959963984540054,t=z*z/total;
+ const h=z*Math.sqrt((p*(1-p)+t/4)/total);
+ return [(p+t/2-h)/(1+t),(p+t/2+h)/(1+t)];
+}
+function drawScores(){
+ const sample=data.thermal,k=val("contactTime"),s=val("contactS"),r=val("contactRead"),w=val("contactBudget"),n=sample.trials;
+ const toric=w?1.5*s:s, models=["folded","reversed","all_plus","toric"],names=["Folded","Reversed","All plus","Toric"];
+ const small=narrow(),edge=small?355:532,X=x=>small?87+210*x:109+355*x;
+ $("contactChart").setAttribute("viewBox",small?"0 0 362 302":"0 0 540 302");
+ let a=label(5,21,"Sample","start","sub")+label(X(.5),21,"Recovered Bell overlap")+label(edge,21,"F","end","sub"),rows="";
+ for(let j=0;j<=4;j++){
+  const x=X(j/4);
+  a+=line(x,38,x,243,j===2?"#111":"#c0c0c0",1,j===2?"5 4":"")+label(x,262,(j/4).toFixed(2),"middle","tick");
+ }
+ a+=label(X(.5),288,"½ is the separable limit","middle","sub");
+ models.forEach((m,index)=>{
+  const t=sample.devices[m],h=t.scores[index===3?toric:s][k][r],p=h[0]/n,[l,u]=interval(h[0],n),y=60+53*index;
+  a+=label(5,y,names[index],"start")+label(5,y+16,t.n.toLocaleString("en-US"),"start","tick");
+  a+=line(X(l),y,X(u),y,"#111",2)+line(X(l),y-5,X(l),y+5)+line(X(u),y-5,X(u),y+5);
+  a+=dot(X(p),y,4.2)+label(edge,y+5,p.toFixed(3),"end");
+  rows+="<tr><td>"+names[index]+"</td><td>"+(h[1]+h[3])+"</td><td>"+(h[2]+h[3])+"</td></tr>";
+  if(!index)write("contactCount",h[0]+" / "+n);
+ });
+ $("contactRows").innerHTML=rows;
+ $("contactChart").innerHTML=a;
+ write("contactClock",["0","⅛","½","2","8"][k]);
+ write("contactRates","Numbers below the sample names count active qubits. At grid setting "+s+" the toric benchmark uses "+toric+" in the same units. "+(w?"This matches the largest sum of penalties touching one qubit.":"Every check has the same penalty.")+" The grid has degree six and the toric code has degree four.");
+}
+for(const [key,value] of Object.entries({contactFlip:1,contactX:0,contactZ:0,contactS:2,contactRead:1,contactBudget:0}))$(key).value=String(value);
+for(const key of ["contactX","contactZ","contactFlip"])$(key).onchange=drawContact;
+for(const key of ["contactS","contactRead","contactBudget"])$(key).onchange=drawScores;
+$("contactTime").oninput=drawScores;
+drawContact();drawScores();
+if(typeof window!=="undefined")window.addEventListener("resize",()=>{twoTests();drawContact();drawScores();});
 function fromHash(){
  const name=typeof location==="undefined"?"":location.hash.replace(/^#view=/,"");
  const valid=[...document.querySelectorAll("nav button")].some(b=>b.dataset.page===name);
