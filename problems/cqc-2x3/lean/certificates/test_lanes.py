@@ -148,6 +148,9 @@ def main(temp):
     (out/"CQC").mkdir(parents=True,exist_ok=False)
     for obj in (lib/"CQC").glob("*.olean"):
         (out/"CQC"/obj.name).symlink_to(obj)
+    # Load the same two source-verified matrix support modules as the
+    # original scheduler. Neither of them contains numerical decisions.
+    k.load_blocks(out,lib)
     for n in MODS:
         timing(n,(HERE/"CQC"/(n+".lean")).read_text(),out,lib)
     radial_library.audit(out,lib,MODS)
