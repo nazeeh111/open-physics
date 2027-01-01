@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 653 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 675 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,12 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Reconstructing qutrit codes
+
+[SpinSpaces](Q733/SpinSpaces.lean) adds 22 theorems. The main result, `quartic_criterion`, treats arbitrary complex triples a, b, c and d, including dependent inputs. It proves the equivalence between vanishing of the quartic in [equation (6.1)](../spaces/spaces.pdf#page=10) and existence of a nonzero traceless three-by-three matrix D with D b = D d = 0 and transpose D killing a and c.
+
+The module also covers the three quadratic retries, scalar identities, the sphere formula, retention in the descending sequence and numerical implications of the spectral and projection inequalities. [Acceptance](Acceptance.lean) tests eight applications. The physical reductions, polynomial factorization, full reconstruction and spectral inputs are proved in the paper outside this module. The unrestricted code question remains open.
 
 ## Pair ranks and cuts
 

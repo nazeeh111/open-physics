@@ -1634,3 +1634,92 @@ example (a b c d e f x y z t : ℂ) (hm : minor a b c d e ≠ 0)
     (p : b*x+c*y+d*z+e*t=0) (q : c*x+d*y+e*z+f*t=0)
     (r : 3*d*x+2*e*y+f*z=0) : x=0 ∧ y=0 ∧ z=0 :=
   Q733.CutTests.five_low a b c d e f x y z t hm h p q r
+#check Q733.SpinSpaces.cross_dot
+#print axioms Q733.SpinSpaces.cross_dot
+#check Q733.SpinSpaces.pair_volume
+#print axioms Q733.SpinSpaces.pair_volume
+#check Q733.SpinSpaces.flat
+#print axioms Q733.SpinSpaces.flat
+#check Q733.SpinSpaces.normal
+#print axioms Q733.SpinSpaces.normal
+#check Q733.SpinSpaces.trace_transfer
+#print axioms Q733.SpinSpaces.trace_transfer
+#check Q733.SpinSpaces.one_normal
+#print axioms Q733.SpinSpaces.one_normal
+#check Q733.SpinSpaces.follow_normal
+#print axioms Q733.SpinSpaces.follow_normal
+#check Q733.SpinSpaces.two_normals
+#print axioms Q733.SpinSpaces.two_normals
+#check Q733.SpinSpaces.three_normals
+#print axioms Q733.SpinSpaces.three_normals
+#check Q733.SpinSpaces.outer_blind
+#print axioms Q733.SpinSpaces.outer_blind
+#check Q733.SpinSpaces.quartic_criterion
+#print axioms Q733.SpinSpaces.quartic_criterion
+#check Q733.SpinSpaces.retry
+#print axioms Q733.SpinSpaces.retry
+#check Q733.SpinSpaces.paired_cubic
+#print axioms Q733.SpinSpaces.paired_cubic
+#check Q733.SpinSpaces.recover_scalar
+#print axioms Q733.SpinSpaces.recover_scalar
+#check Q733.SpinSpaces.sphere
+#print axioms Q733.SpinSpaces.sphere
+#check Q733.SpinSpaces.chart
+#print axioms Q733.SpinSpaces.chart
+#check Q733.SpinSpaces.keep
+#print axioms Q733.SpinSpaces.keep
+#check Q733.SpinSpaces.stationary
+#print axioms Q733.SpinSpaces.stationary
+#check Q733.SpinSpaces.spectral
+#print axioms Q733.SpinSpaces.spectral
+#check Q733.SpinSpaces.escape
+#print axioms Q733.SpinSpaces.escape
+#check Q733.SpinSpaces.spectral_example
+#print axioms Q733.SpinSpaces.spectral_example
+#check Q733.SpinSpaces.escape_example
+#print axioms Q733.SpinSpaces.escape_example
+
+/-! Consumers for the spin-space reconstruction. -/
+section
+open Q733.SpinSpaces
+
+example (a b c d : Vec) :
+    (∃ M : Matrix (Fin 3) (Fin 3) ℂ, M ≠ 0 ∧
+      (M 0 0 + M 1 1 + M 2 2 = 0) ∧
+      (∀ j, dot a (fun i => M i j) = 0 ∧ dot c (fun i => M i j) = 0) ∧
+      (∀ i, dot b (M i) = 0 ∧ dot d (M i) = 0)) ↔
+      dot a b * dot c d - dot a d * dot c b = 0 :=
+  quartic_criterion a b c d
+
+example (a b c : Vec) : ∃ M : Block, M ≠ 0 ∧ blind a b a c M := by
+  apply (quartic_criterion a b a c).mpr
+  unfold delta
+  ring
+
+example (a b c : ℂ) (h : a ≠ 0) :
+    (a+b+c ≠ 0) ∨ (a+2*b+4*c ≠ 0) ∨ (a+3*b+9*c ≠ 0) :=
+  retry a b c h
+
+example (a b c d : ℝ) (h : a^2+b^2+c^2+d^2 = 1) :
+    (2*(a*c+b*d))^2+(2*(a*d-b*c))^2+(a^2+b^2-c^2-d^2)^2 = 1 := by
+  rw [sphere, h, one_pow]
+
+example {X Y : Type} (T U : X → Y) (A : Set X)
+    (p : ∀ x ∈ A, ∃ y ∈ A, U x = T y) : A ⊆ chain T U 12 :=
+  keep T U A p 12
+
+example {X Y : Type} (T U : X → Y)
+    (p : chain T U 3 = chain T U 4) :
+    ∀ x ∈ chain T U 3, ∃ y ∈ chain T U 3, U x = T y :=
+  stationary T U 3 p
+
+example (D β : ℝ) (h : 0 ≤ D) (p : 0 ≤ β)
+    (w : 16-16*β^2 ≤ 2*D^2) (b : β ≤ 1) (e : β ≤ 1/2 + D/Real.sqrt 3) :
+    199/250 ≤ D :=
+  spectral_example D β h p w b e
+
+example (D y : ℝ) (h : 0 ≤ y) (d : 199/250 ≤ D) (c : y < 1 → D ≤ 10*y+6*y^2) :
+    (1903/25000:ℝ)^2/3 ≤ y^2/3 :=
+  escape_example D y h d c
+
+end

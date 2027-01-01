@@ -1,5 +1,7 @@
 # What can two-point data tell us about Kelvin's problem?
 
+[Read the 18-page paper](chords.pdf) · [LaTeX sources](../../paper/arxiv/chords.zip) · [Replay the tests](../../REPRODUCE.md)
+
 Choose a point uniformly and ask whether moving it by a displacement
 changes its cell. The answer is a single probability for each displacement.
 The following three drafts distinguish two ways to impose consistency on

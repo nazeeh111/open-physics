@@ -49,7 +49,7 @@ def build(target, source, *options):
             *options, "-o", exe]
     if sys.platform != "darwin" and source.startswith("tools/") and target in {
         "boundmass", "boundread", "zeroread", "eqread", "sevenread",
-        "alwaysread", "readprice", "tiecheck", "readrange", "corelink", "budgetread", "r12reader", "strong12reader"
+        "alwaysread", "readprice", "tiecheck", "readrange", "corelink", "budgetread", "r12reader", "strong12reader", "pentread", "starread"
     }:
         args.append("-lcrypto")
     run(*args)
@@ -179,6 +179,58 @@ def hosts():
     """Finite label graph, uniqueness and integer box of height three."""
     for name in ("check_five", "equality", "height"):
         check(name)
+
+
+def proof_stream(path, *args):
+    """Decompress directly into a checker, including its end-of-input checks."""
+    import lzma
+    import shutil
+    print("+", *args, "reading", path, flush=True)
+    with lzma.open(path, "rb") as source, subprocess.Popen(
+        list(map(str, args)), stdin=subprocess.PIPE
+    ) as job:
+        with job.stdin:
+            shutil.copyfileobj(source, job.stdin, 1 << 18)
+        if job.wait():
+            raise subprocess.CalledProcessError(job.returncode, args)
+
+
+def guarded(name, source):
+    return build(name, source, "-fsanitize=undefined", "-fno-sanitize-recover=all")
+
+
+@stage
+def height4():
+    """All integer directions through height four, with equality cases."""
+    check("check", "--upper")
+    check("height_four")
+    reader = guarded("height4read", "tools/height4read.cpp")
+    folder = CERT / "height4"
+    for part in ("pin", "none"):
+        proof_stream(folder / f"uniq-{part}.rup.xz", reader, folder / "cover.hex", part)
+
+
+@stage
+def rectangular():
+    """Unequal axis lengths, reducing four terminal cases to height4."""
+    check("rectangular")
+    folder = CERT / "rect4"
+    reader = guarded("gridread", "tools/gridread.cpp")
+    run(reader, "rect", folder / "short.txt")
+    for tag in ("1-1-2", "1-2-2"):
+        proof_stream(folder / f"{tag}-eq.rup.xz", reader, tag, folder / f"{tag}-eq.hex")
+
+
+@stage
+def tilted():
+    """Arbitrary invertible linear images. Also run area, height4 and rectangular."""
+    folder = CERT / "skew4"
+    index = folder / "list.txt"
+    for name, source in (("tilt", "src/tilt.cpp"), ("tiltread", "tools/tiltread.cpp")):
+        run(guarded(name, source), index)
+    check("oblique")
+    reader = guarded("gridread", "tools/gridread.cpp")
+    proof_stream(folder / "exclusions.xz", reader, "skew", index)
 
 
 @stage
@@ -515,6 +567,26 @@ def lower():
 
 
 @stage
+def pentagons():
+    """Two five-cycles of bases on 26 rays. Rebuild and replay all 17 cases."""
+    import pentagons as rings
+    check("fan")
+    check("eleven")
+    check("elevencheck")
+    maker = build("pentwrite", "src/pentagons.cpp", "-lz")
+    reader = build("pentread", "tools/pentcheck.cpp", "-lz")
+    folder = WORK / "pentagons"
+    folder.mkdir(exist_ok=True)
+
+    def generate(i):
+        output = folder / f"{i}.gz"
+        trace(output, [maker, i, 30000000], keep_rows=False)
+        return output
+
+    rings.run(reader, generate)
+
+
+@stage
 def isolated():
     """Order 26 with twelve bases including at least three isolated bases."""
     import isolation
@@ -534,6 +606,29 @@ def isolated():
         trace(twelve.files(i)[0], [exe, 26, BASIS, *args, 12, 12])
 
     isolation.verify(generate=generate)
+
+
+@stage
+def stars():
+    """Two or more threefold rays among twelve bases. Run after isolated and nine."""
+    import stars as multiple
+    import twelve
+    build("r12reader", "tools/reserve.cpp", "-lz")
+    if not all(p.is_file() for p in twelve.files(0)[:2]):
+        masses(26)
+        initial = build("forward12", "src/complete.cpp", "-DORDER", "-DFORWARD", "-lz")
+        trace(twelve.files(0)[0], [initial, 26, BASIS, 35000, 0, 1, 12, 12])
+    maker = build("starwrite", "src/star12.cpp", "-lz")
+    reader = build("starread", "tools/starread.cpp", "-lz")
+    folder = WORK / "stars"
+    folder.mkdir(exist_ok=True)
+
+    def generate(i, row):
+        path = folder / f"{i}.gz"
+        trace(path, [maker, 2000000], data=row, keep_rows=False)
+        return path
+
+    multiple.verify(reader, generate)
 
 
 @stage

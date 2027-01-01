@@ -10,10 +10,11 @@ const V3={
 };
 const {plus,sub,scale,dot,unit,cross,sum}=V3;
 const zero=[0,0,0],tau=2*Math.PI;
-function decode(b){let s=atob(b);return new Float32Array(Uint8Array.from(s,c=>c.charCodeAt(0)).buffer)}
+function decode(b,Type=Float32Array){let s=atob(b);return new Type(Uint8Array.from(s,c=>c.charCodeAt(0)).buffer)}
 function dataInit(D){
   for(let d of Object.values(D)){
     for(let k of ['flat','patch','mesh']) if(d[k]) d[k]=decode(d[k]);
+    if(d.mesh64){d.mesh=decode(d.mesh64,Float64Array);delete d.mesh64}
     for(let w of (d.waves||[])) {w.re=decode(w.re);w.im=decode(w.im)}
     d.byCell=d.sites.map(()=>[]);
     let start=0;
@@ -46,6 +47,7 @@ function point(a,t,w){const p=[0,0,0];let id=3*t*w.length;
 }
 const cellRGB={12:[0.98,0.657,0.236],14:[.17,.67,.697],15:[.41,.60,.83],16:[.87,.40,.35]};
 function piecesFor(d,s){
+  if(d.lifts)return d.lifts.map(([i,t],j)=>[i,t,j+1]).filter(([i])=>!s.blueOnly||d.byCell[i].length===15);
   if(s.tab==='motion'){
     const m=blocksOnScreen(d.waves[s.w].period);
     return Array.from({length:8*m},(_,j)=>[j%8,[Math.floor(j/8),0,0]]);
@@ -65,9 +67,9 @@ function geometry(d,s) {
   const mean=scale(centers.reduce(plus),1/centers.length);
   let Y=[],R=[],I=[],B=[],W=[],V=[],groups=[];
   for(let index=0;index<spec.length;index++){
-    const [i,t]=spec[index], cent=sub(centers[index],mean);
+    const [i,t,number=index+1]=spec[index], cent=sub(centers[index],mean);
     const degree=d.byCell[i].length;
-    let item={index,i,t,layer:d.tags?.[i],center:cent,degree,polys:[],color:cellRGB[degree]||[.45,.64,.71],first:ix.length};
+    let item={index,i,t,number,layer:d.tags?.[i],center:cent,degree,polys:[],color:cellRGB[degree]||[.45,.64,.71],first:ix.length};
     cells.push(item);
     for (const face of d.byCell[i]){
       const key=plus(t,face.t),offset=sub(V3.shift(key,d.L),mean);

@@ -1,7 +1,10 @@
 """Inline only local inputs into a file that can be opened without a server."""
 from pathlib import Path
-import base64,json
+import argparse,base64,json
 p=Path(__file__).resolve().parent
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output',type=Path,default=p/'Kelvin-Atlas.html')
+args=parser.parse_args()
 def read(f):return (p/f).read_text()
 fonts=''
 for f in sorted((p/'fonts').glob('*.woff2')):
@@ -21,7 +24,8 @@ frequency=read('frequency.js').replace('/*SHIFTS*/',json.dumps(grid,separators=(
 s=read('template.html')
 payload=json.loads(read('models.json'))
 payload['S']['waves']+=json.loads(read('long.json'))
+payload.update(json.loads(read('crossings.json')))
 for k,v in [('STYLE',read('style.css')),('FONTS',fonts),('STUDIO',read('raster.js')+read('studio.js')),('SEQUENCE',read('sequence.js')+'\n'+read('travelling.js')),('LAYER_DATA',read('layers.json')),('UI',frequency+'\n'+read('ui.js')),('DATA',json.dumps(payload,separators=(',',':'))),('LICENSE',read('fonts/LICENSE.txt'))]:
     assert s.count('/*'+k+'*/')==1
     s=s.replace('/*'+k+'*/',v)
-(p/'Kelvin-Atlas.html').write_text(s)
+args.output.write_text(s)

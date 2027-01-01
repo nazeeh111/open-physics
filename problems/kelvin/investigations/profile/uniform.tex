@@ -1,0 +1,548 @@
+% Compile twice with pdflatex. No external bibliography files.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.88in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Uniform pressure and volume estimates for Euclidean clusters}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[Uniform pressure and volume estimates]{Uniform pressure and volume estimates\\ for Euclidean clusters}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. The proof is qualitative in the dimension.
+The exact value of the Kelvin infimum is left open.}
+\begin{document}
+\begin{abstract}
+For an arbitrary finite number of prescribed chambers in Euclidean
+space, we bound the pressures of every isoperimetric minimizer
+in terms of the dimension and the smallest volume alone.
+We give a global exact volume penalty and an upper bound for the
+cost of simultaneously changing the volumes beyond the pressure
+work. The quadratic error is weighted by the reciprocal chamber
+volumes. The proof first minimizes with a penalty that is concave
+in the absolute volume error near zero. A periodic convex transport
+then corrects every error at once. Spreading each source over a
+fixed fraction of its chamber makes the quadratic correction cheaper
+than the curvature of the penalty, uniformly in the chamber count.
+\end{abstract}
+\maketitle
+
+\section{The estimates}
+
+Fix $d\ge2$. A finite cluster in $\R^d$ consists of pairwise
+disjoint measurable chambers $E_1,\ldots,E_n$ of finite volumes
+and finite perimeters, together with the exterior $E_0$.
+All sets are understood up to null sets. Denote the single-counted
+interface measure by $\mu=\frac12\sum_{i=0}^n|D\one_{E_i}|$
+and the total area by $J=\mu(\R^d)$. Write $I(v)$ for its
+infimum at the prescribed volume vector $v=(v_1,\ldots,v_n)$.
+A zero coordinate is deleted, and $I(0)=0$.
+
+For a minimizing cluster of positive volumes $w$, let $\pi_i$
+be the usual gas pressures, fixing $\pi_0=0$. Our sign convention is
+\begin{equation}\label{pressure}
+ \int (I_d-\nu\otimes\nu):DX\dd\mu
+       =\sum_{i=1}^n\pi_i\int_{E_i}\Div X\dd x
+\end{equation}
+for smooth compactly supported vector fields $X$. Here $I_d$ is
+the identity matrix and $\nu$ is either interface normal. Thus
+a ball of radius $r$ has pressure $(d-1)/r$.
+
+\begin{theorem}\label{main}
+There are positive constants $\Lambda,C,\eps$ depending only
+on $d$ with the following properties for every $n$ and every
+$w_i\ge m>0$.
+\begin{enumerate}
+\item For all $v\in[0,\infty)^n$,
+\begin{equation}\label{exact}
+ I(w)\le I(v)+\Lambda m^{-1/d}\sum_i|v_i-w_i|.
+\end{equation}
+The inequality is strict for $v\ne w$.
+\item Every minimizing cluster at $w$ has
+$|\pi_i|\le\Lambda m^{-1/d}$. For every vector $b$ with
+$|b_i|\le\eps w_i$ it satisfies
+\begin{equation}\label{quad}
+ I(w+b)\le I(w)+\sum_i\pi_i b_i+
+             C m^{-1/d}\sum_i\frac{b_i^2}{w_i}.
+\end{equation}
+In fact there is an ambient diffeomorphism realizing the new
+volumes with area no greater than this bound.
+\item With a possibly larger $C$, the function
+\begin{equation}\label{entropy}
+ v\ \longmapsto\
+ I(v)-C m^{-1/d}\sum_{i=1}^n v_i\log(v_i/m)
+\end{equation}
+is concave on $[m,\infty)^n$.
+\end{enumerate}
+\end{theorem}
+
+In particular, in dimension three every finite cluster with $n$
+bounded chambers of arbitrary volumes satisfies
+\[
+ J+\Lambda\sum_{i=1}^n|v_i-1|\ge I(1,\ldots,1).
+\]
+The coefficient is the same for all $n$. This addresses uniformity
+in approximating the equal-volume finite-cluster problem.
+Concavity of \eqref{entropy} still allows positive curvature
+of $I$ and does not settle the comparison with arbitrary capped
+partitions.
+
+We use existence and boundedness of a Euclidean isoperimetric
+cluster for any finite list of positive volumes, due to Almgren
+in this setting, as stated in \cite[Theorem~2.3]{MN}.
+We give the density and transport arguments below. They are
+related to the elimination method of \cite[Section~4.1]{CN}
+and the simultaneous correction in \cite{rounding}. No estimate
+for a fixed number of chambers will be used as a uniform estimate.
+
+\section{Area comparisons and density}
+
+\begin{lemma}\label{continuity}
+Changing one prescribed volume by $t$ in absolute value, keeping
+it nonnegative, increases $I$ by at most $C_d t^{(d-1)/d}$.
+\end{lemma}
+\begin{proof}
+For an increase, add a separate ball to a bounded minimizer.
+For a decrease by $0<t\le v_i$, put $h=t^{1/d}$ and cut
+chamber $i$ by a generic translated cubic grid of mesh $h$.
+The sum of its traces on the cube boundaries has expectation
+$2dv_i/h$ by Fubini, counting both sides. Choose a shift costing
+at most this much. Order the nonempty pieces by increasing
+trace divided by volume. Take an initial segment of total
+volume at most $t$, stopping before overshooting. Its trace
+is at most $2dt/h$ by the weighted mean bound. If necessary
+cut the next piece by a coordinate hyperplane for the exact
+remaining volume. That piece costs at most $(2d+1)h^{d-1}$
+including its cube boundary. Assign the removed material to
+the exterior. No other new walls are needed.
+\end{proof}
+
+For a partition of space into at most countably many labels with
+locally finite total perimeter, call $\eta$ a comparison constant
+if every compact change of labels on a set of volume $z$ saves
+at most $\eta z$ in area. The comparison is made in any open ball
+containing the compact change. We allow fresh labels.
+
+\begin{lemma}\label{density}
+For any such partition and any label $E_i$,
+\begin{equation}\label{dens}
+ |E_i\cap B_r(x)|\ge b r^d
+ \quad\text{if } x\in\supp(\one_{E_i}\dd x),\qquad \eta r\le a ,
+\end{equation}
+where $a,b>0$ depend only on $d$. In addition
+$\mu(B_r)\le C_d(r^{d-1}+\eta r^d)$.
+\end{lemma}
+\begin{proof}
+Filling a ball with one label gives the area estimate first
+at generic radii and then by increasing limits. We recall the
+argument for \eqref{dens} since the number of labels may vary.
+
+\smallskip
+\noindent\textit{Elimination with a fixed number of retained labels.}
+Fix $N$ labels and let $U$ be the union of the rest.
+Put $z(t)=|U\cap B_t|$. Assign $U\cap B_t$ to one of the
+retained labels. The best such choice saves at least
+$P(U,B_t)/N$ internally by the partition interface formula.
+The new trace costs at most $z'(t)$ at almost every radius. Thus
+\[
+ P(U,B_t)\le N(z'(t)+\eta z(t)),\qquad
+ c_d z(t)^{(d-1)/d}\le (N+1)z'(t)+N\eta z(t),
+\]
+where the second inequality uses isoperimetry on $U\cap B_t$.
+If $\eta T\le1$ and $z(T)/T^d$ is sufficiently small depending
+on $N,d$, the last term is absorbed. Integrating the resulting
+lower bound on the derivative of $z^{1/d}$ proves $z(T/2)=0$.
+
+\smallskip
+\noindent\textit{Compactness.}
+If \eqref{dens} fails, translate and rescale a sequence of
+offending balls to $B_1$ with comparison constants tending
+to zero and a tagged label present at the center but of volume
+tending to zero in $B_1$. After reordering, the partitions
+converge along a subsequence in summed local $L^1$ to a countable
+area-minimizing partition. Here are details. On any fixed ball
+the sum of the $(d-1)/d$ powers of the chamber volumes there
+is bounded by relative isoperimetry and the area bound, treating
+a possible majority label separately. Sort by decreasing
+$\sum_{j\ge1}2^{-j}|E_i\cap B_j|/|B_j|$. Each term after index
+$M$ has this score at most $1/M$, so the tail has uniformly
+small mass in a fixed ball by the preceding power bound.
+Apply BV compactness diagonally. To see area minimality, glue
+a proposed compact competitor of the limit into the approximants
+on a sphere outside the change. By coarea one can choose a
+subsequence with mismatch area tending to zero for almost every
+such radius. The comparison error is bounded by the ball volume
+times the vanishing comparison constant. Lower semicontinuity
+proves minimality. Pasting the unchanged limit proves convergence
+of areas on continuity balls by squeezing between generic radii.
+
+\smallskip
+\noindent\textit{Local finiteness of the limit.}
+For a partition minimizing in every ball, take a tangent at the
+origin by the same compactness argument. It is a cone. Indeed
+the cone over the trace at radius $t$ gives, for almost every $t$,
+\[
+ \mu(B_t)\le\frac{t}{d-1}
+    \HH^{d-2}(\text{walls of the trace on }\partial B_t)
+    \le\frac{t}{d-1}\frac{\mathrm d}{\mathrm dt}\mu(B_t)
+\]
+by rectifiable coarea. The singular part of the radial area
+derivative is nonnegative. Thus $\mu(B_t)/t^{d-1}$ is
+nondecreasing and becomes constant in the tangent limit.
+Equality in coarea forces the radial direction to be tangent at
+almost every wall point. The radial derivatives of the label
+indicators vanish away from zero, proving conicality.
+
+Every area-minimizing cone has finitely many labels. This is
+immediate in dimension one. Inductively, take a further tangent
+at a nonzero point $x$ of a cone in dimension $d$. It is a
+cone invariant under translations parallel to $x$, since
+homotheties about zero of factors $1+ut$ become translations
+by $ux$ at blow-up scale $t\downarrow0$. This identity passes
+to the indicators by local volume convergence. The tangent is
+the product of a cone in dimension $d-1$ with a line. The
+factor has locally finite area by slicing and is minimizing.
+Otherwise extend an improvement through a cylinder of length
+$L$, gaining an amount proportional to $L$ with end costs
+bounded independently of $L$. By induction the tangent has
+finitely many labels. Elimination with these retained labels
+on the approximating rescalings shows that a neighborhood of
+$x$ in the original cone also has finitely many labels.
+Compactness of the unit sphere proves the induction claim.
+Apply elimination once more to the rescalings giving the first
+tangent. The limiting minimizing partition has finitely many
+labels in a neighborhood of zero.
+
+Choose a ball about zero inside that neighborhood and $B_1$.
+Only finitely many labels have positive limiting volume there.
+The tagged label cannot be among these for all sufficiently late
+approximants. Elimination removes it from the concentric half
+ball, contrary to the support condition.
+\end{proof}
+
+\begin{lemma}\label{sources}
+Suppose the partition is a bounded finite cluster with comparison
+constant $2\lambda$, $\lambda\ge1$. Put $h=1/\lambda$.
+For each positive bounded chamber of volume $v_i$ there exists a
+smooth nonnegative function $\beta_i$ of integral one with
+\begin{equation}\label{spread}
+ \|\beta_i\|_\infty\le C_d/v_i,\qquad
+ \dist(\supp\beta_i,\R^d\setminus E_i)\ge c_d h ,
+\end{equation}
+using suitable representatives of the chambers.
+\end{lemma}
+\begin{proof}
+Write $S_i$ for the closed support of the chamber volume.
+By \eqref{dens} a maximal separated family in $S_i$ at
+separation $a h/4$ has cardinality at most $C_d v_i h^{-d}$.
+The area estimate of Lemma~\ref{density} on enlarged balls gives
+$P(E_i)\le C_d v_i/h$. The support agrees with the chamber up
+to null sets by the density estimate and differentiation.
+At every point of $\partial S_i$ another label also has support
+there, since the cluster is finite. Both occupy fixed fractions
+of every ball of radius $\rho\le ah/2$ centered there, so
+$P(E_i,B_\rho)\ge c_d\rho^{d-1}$ by relative isoperimetry.
+A disjoint-ball covering therefore bounds the volume of the
+$\rho$-neighborhood of $\partial S_i$ by $C_d v_i\rho/h$.
+In particular the boundary has zero volume. Take representatives
+given by the interiors of the supports. Choose $\rho/h$ a small
+fixed constant so the part of $S_i$ at distance greater than
+$3\rho$ from the complement has volume at least $v_i/2$.
+Mollify its indicator at scale $\rho$ and divide by that volume.
+\end{proof}
+
+\section{Uniform quadratic correction at the comparison scale}
+
+\begin{lemma}\label{transport}
+Suppose a bounded finite cluster of positive volumes $v_i$ has
+comparison constant $2\lambda$ for $\lambda\ge1$, and satisfies
+\eqref{pressure} with $|\pi_i|\le\lambda$. Given simultaneous
+changes $|b_i|\le\eps_d v_i$, some smooth ambient diffeomorphism
+produces the volumes $v_i+b_i$ with area at most
+\begin{equation}\label{adjust}
+ J+\sum_i\pi_i b_i+C_d\lambda\sum_i b_i^2/v_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the functions in \eqref{spread} and set
+$f=\sum_i b_i\beta_i$. Choose $\eps_d$ small enough that
+$|f|\le1/2$. By disjointness,
+\[
+ \int f^2\dd x\le C_d\sum_i b_i^2/v_i .
+\]
+Put the whole cluster with a wide empty collar in a cubic
+period $Q$ and extend $f$ periodically. Write $q=1+f$ and
+$a^d=|Q|^{-1}\int_Q q$. The smooth periodic Monge--Amp\`ere
+theorem \cite[Theorem~1.1 and Remark~1.2]{LL} gives a smooth
+periodic $u$ with
+\[
+ H=aI_d+D^2u>0,\qquad \det H=q .
+\]
+Indeed the right side is positive, and the mean determinant
+condition holds by choice of $a$. For any shift $y$ of length
+less than $c_d h/2$ in \eqref{spread},
+\[
+ \Phi_y(x)=ax+\nabla u(x-y)
+\]
+is a proper strictly monotone smooth diffeomorphism of space
+with derivative $H(x-y)$. The shifted functions are still
+supported in their original chambers. Integration of the
+determinant gives the exact prescribed volumes. The period is
+used to construct the map. Only the original bounded cluster
+is transformed.
+
+\smallskip
+\noindent\textit{Controlling the area without an upper bound on $H$.}
+Set $U=H-I_d$ and
+\[
+ e=\big(\tr H-dq^{1/d}\big)
+   +\big(\tr(\cof H)-dq^{(d-1)/d}\big)+f^2 .
+\]
+All summands are nonnegative by the arithmetic--geometric mean
+inequality. Periodicity gives
+\[
+ \int_Q\tr H\dd x=da|Q|,\qquad
+ \int_Q\tr(\cof H)\dd x=da^{d-1}|Q|.
+\]
+Indeed every nonconstant term in the expansion of a principal
+minor of $aI_d+D^2u$ is a multiple of a nonempty principal
+minor of $D^2u$, whose integral is zero. On the corresponding
+coordinate subspace the minor is the Jacobian determinant of
+the restricted gradient, a divergence by expansion along one
+row and cancellation of mixed derivatives of the cofactors.
+Integrate in those periodic variables first. For $0<\alpha<1$
+Taylor's formula and concavity give
+\[
+ |Q|\left(|Q|^{-1}\int_Q q\right)^\alpha-\int_Q q^\alpha
+ \le |Q|+\alpha\int_Q f-\int_Q q^\alpha\le C_d\int_Q f^2
+\]
+for $\alpha=1/d,(d-1)/d$. Hence
+\begin{equation}\label{bulk}
+ \int_Q e\dd x\le C_d\int_Q f^2\dd x .
+\end{equation}
+
+Pointwise, for any unit normal $\nu$,
+\begin{equation}\label{cofactor}
+ |\tr U-f|+
+ \left||(\cof H)\nu|-1-(I_d-\nu\otimes\nu):U\right|\le C_d e .
+\end{equation}
+For the first term use Taylor's formula for $q^{1/d}$.
+For the second, writing $s_j$ for the eigenvalues of $H$
+and $g=q^{1/d}$, one has
+\[
+ \sum_j(\sqrt{s_j}-\sqrt g)^2\le\tr H-dg
+\]
+by the arithmetic--geometric mean inequality applied to
+$\sqrt{s_j}$. For small $e$ this implies $|U|^2\le C_d e$.
+Taylor expansion of the area element at $I_d$ proves the
+estimate there. When $e$ is bounded below, use positivity
+to bound $|H|$ and $|\cof H|$ by their traces, each at most
+$C_d+e$.
+
+\smallskip
+\noindent\textit{Pressure work and the cost on walls.}
+Let $y$ be uniform in $B_{c_d h/2}$. The area estimate of
+Lemma~\ref{density} gives
+\begin{equation}\label{shift}
+ \mathbb E_y\int e(x-y)\dd\mu(x)
+ \le C_d h^{-1}\int_Q e\dd x
+\end{equation}
+by Fubini. The collar ensures no translated copy is needed
+in this integral. With $\pi=\sum_i\pi_i\one_{E_i}$ on space,
+stationarity gives
+\[
+ \int (I_d-\nu\otimes\nu):U(x-y)\dd\mu(x)
+ =\int \pi(x)\tr U(x-y)\dd x .
+\]
+Use in \eqref{pressure} the field $\Phi_y-\mathrm{id}$ cut off
+outside a neighborhood of the bounded cluster. Since
+$|\pi|\le\lambda$, \eqref{cofactor} bounds this last integral
+above by $\sum_i\pi_i b_i+C_d\lambda\int_Q e$.
+Now use the area formula, \eqref{cofactor}, \eqref{shift}
+and \eqref{bulk}, and take a shift costing no more than the
+mean. This proves \eqref{adjust}.
+\end{proof}
+
+The scale dependence in \eqref{adjust} is linear in $\lambda$.
+Concentrating a source of integral $b_i$ in just one ball of
+radius $O(1/\lambda)$ would cost at least $c_d\lambda^d b_i^2$
+in $\int f^2$ by Cauchy--Schwarz. Relative to $b_i^2/v_i$
+this is a factor of at least $c_d\lambda^d v_i$ for $b_i\ne0$. The use of a fixed volume fraction in
+Lemma~\ref{sources} is essential to this estimate.
+
+\section{An exact penalty}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First normalize $m=1$. For $\lambda\ge1$ put
+\[
+ G_\lambda(t)=
+ \begin{cases}
+ \lambda t-\lambda^2 t^2,&0\le t\le 1/(4\lambda),\\
+ \lambda t/2+1/16,&t\ge 1/(4\lambda).
+ \end{cases}
+\]
+The values and derivatives match at the junction.
+This function is increasing, $\lambda$-Lipschitz, and lies
+between $\lambda t/2$ and $\lambda t$. Minimize
+\begin{equation}\label{penalty}
+ I(v)+\sum_{i=1}^n G_\lambda(|v_i-w_i|)
+ \qquad(v\in[0,\infty)^n).
+\end{equation}
+The terms at $v_i=0$ are retained. The function is continuous
+by Lemma~\ref{continuity} and coercive, so the minimum exists.
+For any minimizer put $t_i=|v_i-w_i|$. Resetting just coordinate
+$i$ to its target costs at most $C_d t_i^{(d-1)/d}$ in area.
+Hence
+\begin{equation}\label{small}
+ \lambda t_i/2\le C_d t_i^{(d-1)/d},\qquad
+ t_i\le (2C_d/\lambda)^d .
+\end{equation}
+For all sufficiently large $\lambda$, depending only on $d$,
+every $v_i\ge1/2$ and all errors lie in the quadratic part of
+$G_\lambda$ with $t_i\le\eps_d v_i$.
+
+Take any bounded area-minimizing cluster at these volumes.
+It has comparison constant $2\lambda$ because a change on
+volume $z$ changes the sum of absolute volume increments
+by at most $2z$, in the sense that
+$\sum_i|v_i^{\rm new}-v_i|\le 2z$.
+Any fresh labels in the change can first be merged into the
+exterior, which cannot increase area. The resulting cluster
+is admissible in \eqref{penalty}.
+
+Moreover the cluster satisfies \eqref{pressure} with
+\begin{equation}\label{KKT}
+ |\pi_i|\le\lambda,\qquad
+ \pi_i(w_i-v_i)=\lambda t_i-2\lambda^2 t_i^2 .
+\end{equation}
+To see this, take directional derivatives of \eqref{penalty}
+using the actual deformed cluster area as a competitor for
+the profile. At $t_i>0$ the penalty derivative in the volume
+is $-\operatorname{sgn}(w_i-v_i)(\lambda-2\lambda^2t_i)$.
+At $t_i=0$ it is the maximum of $-\pi_i\dot v_i$ for
+$|\pi_i|\le\lambda$. The whole directional derivative is
+therefore the maximum of a compact convex family of linear
+forms in the first variations of area and volumes. Since this
+maximum is nonnegative for every ambient velocity, one member
+vanishes identically, by separation on the finite-dimensional
+image of the first variation map. This proves \eqref{KKT}.
+Pressures with exterior value zero are unique because a
+compactly supported piecewise constant function with zero
+distributional gradient vanishes identically.
+
+Apply Lemma~\ref{transport} with $b_i=w_i-v_i$. The resulting
+area at the target is at most
+\begin{align*}
+ I(v)+\sum_i(\lambda t_i-2\lambda^2 t_i^2)
+                  +2C_d\lambda\sum_i t_i^2
+ &= I(v)+\sum_i G_\lambda(t_i)
+             -(\lambda^2-2C_d\lambda)\sum_i t_i^2 .
+\end{align*}
+Choose $\lambda=\Lambda$ large enough for \eqref{small} and
+$\Lambda>2C_d$ with the constant of Lemma~\ref{transport}.
+The last expression would be strictly less than the minimum
+of \eqref{penalty} if any $t_i>0$, since the penalty vanishes at
+the corrected target. This is impossible. Every minimizing
+vector is therefore $w$. Using $G_\Lambda(t)\le\Lambda t$
+proves \eqref{exact}, including strictness away from $w$.
+
+Every minimizing cluster at $w$ now also minimizes the penalized
+problem. Hence \eqref{KKT} bounds all its pressures, and another
+application of Lemma~\ref{transport} proves \eqref{quad}.
+Rescale lengths by $m^{1/d}$, using homogeneity of $I$ of
+degree $(d-1)/d$ in the volumes, to obtain the assertions for
+general $m>0$.
+
+Finally use \eqref{quad} with opposite increments at the same
+vector $v$. The pressures cancel, even if the profile is not
+differentiable. For $H(x)=x\log(x/m)$ one has $H''(x)=1/x$,
+so for $|b|\le v/2$ the centered second difference of $H$ is
+at least $2b^2/(3v)$. Increasing the coefficient in
+\eqref{entropy} by a fixed factor thus gives local midpoint
+concavity on every segment in the indicated box. Continuity
+gives concavity along the whole segment, for example by
+subdividing into equal sufficiently short intervals and using
+the nonincreasing discrete slopes. This proves \eqref{entropy}.
+\end{proof}
+
+\section{Geometric consequences}
+
+\begin{corollary}
+Let $w_i\ge m>0$. Every minimizing cluster has comparison
+constant $2\Lambda m^{-1/d}$ and satisfies
+\[
+ P(E_i)\le C_d m^{-1/d} w_i .
+\]
+Each bounded chamber has at most $C_d w_i/m$ connected
+components of its closed volume support. Each such component
+has volume at least $c_d m$, and a component of volume $u$ has
+diameter at most $C_d u\,m^{-(d-1)/d}$.
+\end{corollary}
+\begin{proof}
+Work at $m=1$. The comparison constant was proved above,
+and the perimeter estimate is the covering argument in
+Lemma~\ref{sources}. Split the support of one chamber along
+any separation into two disjoint nonempty compact subsets.
+There is no new perimeter since the subsets are a positive
+distance apart. The comparison constant for the split
+partition is unchanged. Indeed any competitor for it can
+be merged back to the old list of labels without increasing
+area or relabeled volume. Both new labels have a uniform
+positive volume by Lemma~\ref{density}. Repeat while possible.
+The number of pieces is bounded by the original volume divided
+by this lower bound, so the process stops with connected
+compact supports. Cover each by fixed-radius balls centered
+at a maximal separated family as in Lemma~\ref{sources}.
+There are at most $C_d u$ balls for a component of volume $u$,
+giving the diameter bound by connectedness. Rescale back.
+\end{proof}
+
+The estimates allow separated components of a label to lie
+far apart. They give no claim that the components are connected
+to each other or that a minimizing partition with all chambers
+full can be chosen periodic.
+
+\begin{thebibliography}{9}
+\bibitem{CN}
+A.~Cesaroni and M.~Novaga,
+\href{https://people.dm.unipi.it/novaga/papers/annalisa/partizioniperiodichenuovo.pdf}
+{Periodic partitions with minimal perimeter},
+Section~4.1, in particular Lemma~4.4 and Proposition~4.5.
+\bibitem{LL}
+Y.~Li and S.~Lu,
+\href{https://sites.math.rutgers.edu/~yyli/2019b.pdf}
+{Monge--Amp\`ere equation with bounded periodic data},
+Anal.\ Theory Appl.\ \textbf{38} (2022), 128--147,
+\href{https://doi.org/10.4208/ata.OA-0022}{doi:10.4208/ata.OA-0022}.
+\bibitem{MN}
+E.~Milman and J.~Neeman,
+\href{https://arxiv.org/abs/2205.09102}
+{The structure of isoperimetric bubbles on $\R^n$ and $\mathbb S^n$},
+arXiv:2205.09102.
+\bibitem{rounding}
+Open Physics, \emph{Quadratic volume correction for periodic foams},
+companion manuscript, \texttt{rounding.tex}.
+\end{thebibliography}
+\end{document}

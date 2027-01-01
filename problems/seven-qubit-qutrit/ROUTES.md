@@ -22,6 +22,14 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## Reconstructing qutrit codes
+
+Start with the 189 pairs alone. A solution and its spin reversal [span six dimensions](spaces/geometry.tex). In a supplied six-dimensional space, a [cubic](spaces/cubic.tex) forces all pair averages. The [kernels of three forms and two sums](spaces/sphere.tex) then give a sphere on which the remaining conditions are homogeneous linear equations after the constant tests.
+
+For a larger spin-invariant input, take the alternating forms from the identity and pairs. Their kernel on the exterior square must have dimension at least eight. The [one-covector argument](spaces/exterior.tex) decides the whole search through dimension ten of this kernel. The [quartic factor](spaces/quartic.tex) gives a decision through twelve. A [matrix pencil](spaces/pencil.tex) often works without factoring anything. The [spectral test](spaces/spectral.tex) gives a lower bound on error and a [bound on the probability outside a proposed space](spaces/distance.tex).
+
+There is no symmetry assumption. A hypothetical code generates a successful six-dimensional space somewhere, and no fixed search region is known to contain it. The kernel has dimension 7,938 on the full input.
+
 ## Pair ranks and cuts
 
 Use the [two restriction bounds](cuts/inputs.tex) on rows that annihilate the error images of one proposed missing vector. If an entire three-versus-four array were supported on a selected row and column, the [three-site skew forms](cuts/cut.tex) would force equations on the remaining four sites. The continuous normalizations leave [285 integer cases](cuts/finite.tex), with every rank certified from both sides.

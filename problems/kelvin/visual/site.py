@@ -38,9 +38,18 @@ html=html.replace('The global optimum remains open.</p>', 'The global optimum re
 assert html.count(repo)==3
 assert not re.search(r'(?:src|action)="(?:https?:)?//',html)
 out.mkdir(parents=True,exist_ok=True)
+# A Pages checkout may also serve other projects from sibling directories.
+owned={'index.html',cover,'.nojekyll'}
+before={x.name for x in out.iterdir()}-owned
+assert not out.is_symlink()
+for name in owned:
+    path=out/name
+    assert not path.is_symlink() and (not path.exists() or path.is_file())
+if (out/'.nojekyll').exists():
+    assert (out/'.nojekyll').stat().st_size==0
 (out/'index.html').write_text(html)
 copyfile(root/'visual'/cover,out/cover)
 (out/'.nojekyll').write_text('')
-assert {x.name for x in out.iterdir()}<={'index.html',cover,'.nojekyll','.git'}
+assert {x.name for x in out.iterdir()} == before|owned
 for f in ['index.html',cover]:
     print(f,sha256((out/f).read_bytes()).hexdigest())

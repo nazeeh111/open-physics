@@ -1,0 +1,902 @@
+% All references are included. Compile twice with pdfLaTeX.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.88in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two distances and an error certificate for Kelvin's problem},pdfauthor={Open Physics}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tor}{\mathbb T_L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\LB}{\mathcal L}
+\newcommand{\UB}{\mathcal U}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title[Two distances and Kelvin's problem]{Two distances and an error certificate\\ for Kelvin's problem}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. The finite intervals and the
+faster asymptotic bound have different proofs. The latter uses
+companion manuscripts. No high-resolution global graph optimum
+is reported.}
+\subjclass[2020]{49Q20, 52C22, 90C27}
+\keywords{Kelvin problem, nonlocal perimeter, multicut, error estimate}
+\begin{document}
+\begin{abstract}
+Can a finite graph report its own error when used to estimate
+the least wall area of an infinite foam? We give a two-sided
+certificate using nonnegative pair costs at scales $s$ and $3s$.
+The cost drop bounds a three-label event which measures the loss
+in converting a labeling to surfaces. Sampling every cube with
+one common random offset increases the pair cost in expectation
+by at most a fraction $h^2/(4s^2)$ at mesh $h$. Three finite minima give a rigorous interval
+with no unknown constants in its endpoints. An elementary iteration
+proves termination. Using separate regularity results for local and
+nonlocal minimizers, the stopping rule requires $O(\eps^{-15/2})$
+vertices. This is a size bound, with no corresponding polynomial
+bound on running time. We give closed formulas for the individual
+edge weights and an implementation using integer intervals.
+\end{abstract}
+\maketitle
+
+\section{A finite test}
+
+Let $K$ be the infimum of
+\[
+ \limsup_{R\to\infty}R^{-3}\sum_i |D\one_{E_i}|(Q_R)
+\]
+over countable measurable partitions of $\R^3$ up to null sets with
+$|E_i|=1$. The cube $Q_R$ has side $R$ and center zero. Here
+$|D\one_E|$ is the perimeter measure of $E$, so the sum counts each
+wall twice. The cells may be disconnected and have no prescribed
+diameter bound. Unit cubes give $K\le6$.
+
+Fix an integer $n\ge2$. Put
+\begin{equation}\label{parameters}
+ L=n^2,\qquad s=n^{-2},\qquad h=n^{-3},\qquad B=6+n .
+\end{equation}
+The vertices are the $H=(L/h)^3=n^{15}$ half-open cubes of mesh $h$
+on $\tor=\R^3/L\Z^3$. A partition of the vertices into blocks is a
+labeling $u$ constant on each cube, with two cubes in the same block
+exactly when their labels agree. For a finite measurable labeling define
+\begin{equation}\label{pair}
+ D_u(v)=\Pr_x\{u(x)\ne u(x+v)\},\quad
+ d_u(r)=\E_e D_u(re),\quad
+ N_t(u)=\frac3t\int_0^2 \frac{z}{2}\,d_u(tz)\dd z .
+\end{equation}
+Here $x$ is uniform on the torus, $e$ uniform on the unit sphere,
+and displacements act modulo $L$. Subscripts on $D,d$ are often
+omitted. The energy $N_t$ is normalized per unit volume throughout
+this paper. Its edges charge the event that two sites have different
+labels, with the displacement distributed as the difference of two
+independent uniform points on the sphere of radius $t$. This follows
+from the uniform distribution of the scalar product on $[-1,1]$.
+All edge costs are nonnegative.
+
+Write $v_i$ for the physical volume of block $i$ and set
+\[
+ b(u)=L^{-3}\sum_i(v_i-1)_+,\qquad
+ M_t=\min_u\{N_t(u)+B b(u)\}.
+\]
+Here and below all graph minima use the same vertex set. The
+positive part $(x)_+$ is $\max(0,x)$. In the definition of $M_t$
+the number of blocks is free, and excess volume has a price.
+A third minimum uses a different constraint. Enlarge each block
+by including all vertices at cyclic grid distance at most $n$
+in the maximum norm from any vertex of the block. Define
+\[
+ G_s=\min\{N_s(u):\text{each enlarged block has volume at most one}\}.
+\]
+Only the constraint uses the enlarged blocks, which may overlap.
+The original blocks still partition the torus. The enlargement covers
+every point within Euclidean distance $s$ of the block up to null sets,
+since $s/h=n$. The singleton partition is feasible, since $2n+1\le n^3$.
+
+\begin{theorem}[Observable endpoints]\label{main}
+For $t=s,3s$ put $A_t=1+h^2/(4t^2)$. Define
+\begin{align}
+ \LB&=\max_{t=s,3s}\frac{M_t-6A_t/L}{A_t+3Bh/4},\label{lo}\\
+ U_1&=43G_s-42M_{3s}+6/L,\label{ut}\\
+ U_2&=(1+6\sqrt s)^{1/3}
+       \big[(43+2sB)M_s-42M_{3s}+6/L\big].\label{ur}
+\end{align}
+Then
+\[
+       \max(0,\LB)\le K\le\UB:=\min(6,U_1,U_2).
+\]
+The width tends to zero as $n\to\infty$, even if $U_1$ is omitted.
+The intervals can be computed to any prescribed extra error using
+rational arithmetic.
+\end{theorem}
+
+This is a stopping rule. For example, double $n$ starting with $2$.
+At each stage compute outward bounds for the two endpoints with
+additional error at most $\eps/8$ per endpoint and stop at width
+at most $\eps$. The widths need not be monotone. A lower enclosure
+of $M_{3s}$ must be used where it has a negative coefficient.
+Upper bounds on $G_s,M_s$ can come from specific assignments, with
+no optimality proof required on that side.
+
+\begin{theorem}[Size of a sufficient graph]\label{speed}
+Using the results of \cite{price,min,endpoint}, there is a finite
+constant $C$ such that
+\[
+           \UB-\max(0,\LB)\le C n^{-2}.
+\]
+The stopping rule with both upper bounds therefore takes at most
+$O(\eps^{-15/2})$ vertices in its largest graph and
+$O(\eps^{-3/2})$ neighbors per vertex for its pair costs. The constants
+in these size bounds are qualitative. No such constants enter
+\eqref{lo}--\eqref{ur}.
+\end{theorem}
+
+A random phase and a change of scale serve different purposes.
+The first controls how much the grid can overcharge a given
+partition. The second measures how much of the graph energy
+might be lost to unresolved junctions. A single flat wall has the
+same local cost at both scales. Along a line that encounters several
+walls the cost can drop. A seven-point inequality makes this drop
+pay for the error in constructing a partition from graph data.
+
+
+\section{From a partition to a graph}
+
+\subsection{Windows}
+Let $m_L$ be the infimum of the summed interior perimeters per unit
+volume among finite partitions of an open cube of side $L$ with each
+volume at most one. We use the window comparison
+\begin{equation}\label{window}
+                    m_L\le K\le m_L+6/L .
+\end{equation}
+Indeed pack disjoint translates of the cube inside larger
+cubes. Restrictions of any admissible partition obey the cap.
+One may merge countably many pieces into finitely many capped
+labels without increasing interior area. Form consecutive
+batches, closing a batch when the next piece would put the volume
+over one. Successive completed batches have combined volume greater
+than one, and the last batch may be infinite. The perimeter inequality
+follows by subadditivity and lower semicontinuity. Averaging over the
+packed cubes gives the first inequality.
+
+For the other direction, tile space by copies of a finite window with
+fresh labels and charge both sides of every seam, at cost $6/L$.
+To correct the deficits, remove a ray of unit cubes with disjoint
+interiors, for instance $[j,j+1)\times[0,1)^2$ for $j\ge0$.
+Discard empty labels. Assign each remaining deficient label a
+disjoint infinite subsequence of these cubes. For deficit $d$,
+split each cube of its subsequence into two slabs of volumes $d$
+and $1-d$. Give the first $d$ to that label, then give each
+remaining $1-d$ and the next $d$ one fresh name. Unused cubes
+are unit labels. This covers the removed region, restores exact
+volumes and costs $O(R+1)$ additional area in $Q_R$. This sparse
+completion, related to the construction of Morgan \cite{Morgan},
+also works for nonintegral window sides. See \cite{chords}.
+
+\subsection{A common random offset}
+Take a capped finite window with interior full perimeter density
+$p$. Identifying the faces gives a partition $v$ on $\tor$ with
+periodic full perimeter density $P\le p+6/L$. In every grid cube
+sample $v$ at the same relative location $\xi$, chosen uniformly
+in $[0,h)^3$. Extend each sampled label to the whole cube and
+call the resulting partition $u_\xi$.
+
+\begin{lemma}\label{offset}
+For $r>0$ one has
+\begin{equation}\label{quad}
+ \E_\xi d_{u_\xi}(r)\le\frac P4\left(r+\frac{3h^2}{r}\right),
+ \qquad \E_\xi b(u_\xi)\le 3hp/4.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $[w]_h$ be independent random rounding of the three coordinates
+of $w$ to adjacent multiples of $h$ with mean $w$. For one fixed
+voxel labeling, uniform $x$ and $x+w$ are in cells whose origins
+differ in law by $[w]_h$, independently of the first cell index.
+Averaging over the \emph{common} phase thus gives the identity
+\[
+             \E_\xi D_{u_\xi}(w)=\E D_v([w]_h).
+\]
+At a grid displacement the sum of sample mismatches averaged
+over $\xi$ is exactly the translation integral for $v$. This is
+why independent sample locations in the cubes would change the
+argument.
+
+Let $\mathcal A$ be the sum of the perimeter measures of the
+labels of $v$, divided by $L^3$, and let $\nu$ denote either
+normal at almost every wall point. The translation bound for
+functions of bounded variation gives
+\[
+              2D_v(w)\le\int |\nu\cdot w|\dd\mathcal A .
+\]
+It follows by integrating the directional variation of each
+indicator along parallel lines. For fixed $w,\nu$, set
+$t=\nu\cdot w$, $\Delta=\nu\cdot([w]_h-w)$, $a=\sqrt3 h$.
+The last random variable $\Delta$ has mean zero and $|\Delta|\le a$.
+The chord joining $|t-a|$ and $|t+a|$ majorizes the convex absolute
+value on this interval. Consequently
+\[
+ \E |t+\Delta|\le (|t-a|+|t+a|)/2=\max(|t|,a).
+\]
+For $w=re$, $|t|$ is uniform on $[0,r]$.
+The mean of $\max(|t|,a)$ is at most $r/2+a^2/(2r)$,
+with equality for $r\ge a$. This proves the first bound.
+
+The excess fraction after sampling is at most the fraction changed
+from $v$. In a voxel $C$ with label fractions $p_i$ the expected
+fraction changed is $1-\sum_i p_i^2$. Twice this, times $|C|$,
+is the sum of the integrals of the absolute deviations of the
+indicators from their means on $C$. For any one indicator this
+integral is at most $h/2$ times the sum of its coordinate
+variations inside $C$. Indeed compare two uniform points by
+changing one coordinate at a time. The one-dimensional variation
+at position $y\in(0,h)$ has weight $2y(h-y)/h\le h/2$ after
+integrating and averaging one point. Slicing gives the estimate.
+The sum of coordinate variations is at most three times the
+variation. Summing over the grid, without charging voxel faces,
+proves the second bound.
+\end{proof}
+
+Since $\int_0^2 (z/2)z\dd z=4/3$ and
+$\int_0^2 (z/2)z^{-1}\dd z=1$, integration of \eqref{quad} gives
+$\E N_t(u_\xi)\le(1+9h^2/(4t^2))P$. For the continuous labeling
+itself the translation estimate gives $d_v(r)\le rP/4$ and
+$N_t(v)\le P$. In particular $M_t\le6$ by the grid assignment to
+unit cubes. The next calculation improves the factor nine and
+compares directly with the original pair cost.
+
+\begin{proposition}\label{fourier}
+For any finite measurable labeling $v$, even without a perimeter
+bound, common-offset sampling satisfies
+\[
+           \E_\xi N_t(u_\xi)\le(1+h^2/(4t^2))N_t(v).
+\]
+This inequality controls only an increase in expected cost.
+\end{proposition}
+\begin{proof}
+Use normalized Fourier coefficients on $\tor$ at
+$\omega\in(2\pi/L)\Z^3$. Write $f_i$ for the indicator of a label
+of $v$ and $g_i$ for the corresponding indicator of $u_\xi$.
+Let $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero.
+Since the spherical mean at radius $t$ has multiplier
+$\operatorname{sinc}(t|\omega|)$, Parseval gives
+\[
+ \frac{t N_t(v)}3=\sum_{i,\omega}
+ (1-\operatorname{sinc}^2(t|\omega|))|\widehat f_i(\omega)|^2 .
+\]
+Indeed the agreement probability of the two sphere samples is
+the sum of squared norms of the spherical means, and
+$\sum_{i,\omega}|\widehat f_i(\omega)|^2=1$. Both formulas
+hold also for the $g_i$.
+
+Writing $z$ for cube origins, we have
+\[
+ \widehat g_i(\omega)=
+ \left(h^{-3}\int_{[0,h)^3} e^{-\mathrm i\omega\cdot y}\dd y\right)
+ H^{-1}\sum_z f_i(z+\xi)e^{-\mathrm i\omega\cdot z}.
+\]
+Multiply by $e^{-\mathrm i\omega\cdot\xi}$, take expectations and
+apply Jensen's inequality. It follows that
+\[
+ \E_\xi |\widehat g_i(\omega)|^2\ge
+ |\widehat f_i(\omega)|^2\prod_j\operatorname{sinc}^2(h\omega_j/2).
+\]
+The deficit of the product from one is at most $h^2|\omega|^2/12$,
+since $1-\operatorname{sinc}^2 u$ equals $\E(1-\cos(u(X-Y)))$
+for independent uniform $X,Y$ in $[-1,1]$.
+Also, for $x\ge0$,
+\[
+ \sin^2 x\le 3(1-\operatorname{sinc}^2 x).
+\]
+Indeed Jensen gives $1-\operatorname{sinc}^2x\ge
+\int_0^1\sin^2(xv)\dd v$, and for $0\le x\le\pi$ concavity gives
+$\sin(xv)\ge v\sin x$. For $x>\pi$ use $|\operatorname{sinc}x|\le1/\pi$.
+Apply these two estimates to the possible loss of agreement at
+each frequency. With $x=t|\omega|$ one has
+\[
+ \operatorname{sinc}^2(x)
+ (1-\prod_j\operatorname{sinc}^2(h\omega_j/2))
+ \le \frac{h^2}{12t^2}\sin^2x
+ \le \frac{h^2}{4t^2}(1-\operatorname{sinc}^2x).
+\]
+Summing proves the result.
+\end{proof}
+
+It is important that the bound is one-sided. To see this, label
+unit cubes separately and split a fraction $h$ of them in half by
+the condition $\{x_1/h\}<1/2$, where braces denote fractional part.
+The extra full perimeter density is at most four. At every common
+phase, each split cube is reduced to a single label. For $n\ge3$,
+starting at distance greater than $2s$ from the boundary of such
+a cube, the first component of the displacement modulo $h$ is
+uniform, because it is the difference of two independent uniform
+variables on $[-s,s]$ and $s/h=n$. Thus the loss in $N_s$ is at
+least $3h(1-4s)^3/(2s)$. This need not be quadratic in $h/s$.
+
+By Lemma~\ref{offset} and Proposition~\ref{fourier},
+\begin{equation}\label{charge}
+     M_t\le A_t(p+6/L)+3Bhp/4 .
+\end{equation}
+Use $p\downarrow m_L$ in \eqref{charge} and \eqref{window} to prove
+\eqref{lo}.
+
+\section{How a change of scale measures multiple contacts}
+
+Let $A,B',C$ be independent, the first two uniform on the unit sphere
+and the third uniform in the unit ball. For uniform independent
+$x\in\tor$ write $T_t$ for the probability that the labels at
+$x+tA,x+tB',x+tC$ are all different. The next bound depends on
+neither the volumes nor the number of labels.
+
+\begin{proposition}\label{drop}
+For any finite measurable labeling,
+\begin{equation}\label{scale}
+                \frac3t T_t\le42(N_t-N_{3t}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We give the details of the reduction from the six collinear tests
+of \cite{chords}. Put $Y=(x+tA,x+tB',x+tC)$ in the lift, let
+$G$ be their centroid, and $X_i=3G-2Y_i$. Test the triples
+$(X_j,Y_i,X_k)$ and $(X_i,G,Y_i)$ for $i=1,2,3$, where
+$\{i,j,k\}=\{1,2,3\}$. Each test asks if the middle label equals
+an end label. With three distinct $Y$ labels, passing the midpoint
+tests requires the $X$ labels to be a cyclic permutation without
+fixed points. Then the three pairs $(X_i,Y_i)$ have no common
+label, forcing a failure through $G$. The failure indicator on
+a triple is at most the sum of the two short disagreement indicators
+minus the long disagreement indicator.
+
+Write $\mu(z)=z/2$ on $(0,2)$ and set
+\[
+ l(z)=2d(tz)-d(2tz),\qquad
+ j(z)=d(tz)+d(2tz)-d(3tz).
+\]
+Both are nonnegative by the triangle inequality. They come from
+the midpoint and centroid tests respectively. The sums of the
+three length densities for $|Y_j-Y_k|/t$ and $|Y_i-G|/t$ are
+respectively
+\[
+ \nu(z)=\mu(z)(1+6z-3z^2),\qquad
+ \sigma(z)=\mu(z)H_0(3z),
+\]
+where
+\[
+ H_0(w)=\begin{cases}
+  27(8w+6w^2-3w^3)/32&0\le w\le 2,\\
+  9(4-w)^2(9w-6)/32&2<w<4,\\
+  0&\text{otherwise}.
+ \end{cases}
+\]
+These are the radial convolutions in \cite[Section~6]{chords}.
+For example, adding a uniform unit sphere point to a vector
+of length $b>0$ gives density $r/(2b)$ on $(|b-1|,b+1)$.
+For the centroid tests count two copies of the radial law obtained by convolving
+an isotropic vector of radial density $b/4$ on $(1,3)$ with a
+uniform unit ball point. Add one copy of the density $b/2$
+on $(0,2)$ convolved with the radius-two ball. Divide the lengths
+by three. This gives $\sigma$.
+
+We have $\nu\le4\mu$ and $\sigma\le14\mu$.
+For the latter, the first cubic of $H_0$ on $[0,2]$ has its
+maximum at $(2+2\sqrt3)/3$, with value $6+9\sqrt3/2<14$. The second piece decreases from $27/2$.
+By uniform translation and rotation,
+\[
+ T_t\le\int_0^2(\nu l+\sigma j)\dd z
+ \le14\int_0^2\mu(z)(3d(tz)-d(3tz))\dd z
+ =14t(N_t-N_{3t}).
+\]
+This proves the bound.
+\end{proof}
+
+
+\subsection{Rounding and capacity}
+Use the ball fractions $f_i(x)$ of labels on $B_t(x)$ and sample
+the label minimizing $Z_i/f_i(x)$ with independent mean-one exponential
+variables $Z_i$ shared by all $x$, ignoring zero denominators. For
+full perimeter density $P_{\rm out}$ and fraction $c$ of changed
+volume, the rounding argument of \cite[Section~5]{chords} gives
+\begin{equation}\label{clock}
+ \E P_{\rm out}\le N_t+(3/t)T_t,\qquad \E c\le 2tN_t .
+\end{equation}
+These expectations apply to any finite input labeling. To recall
+the constants, if $q_i$ is the fraction of label $i$ on the sphere
+then $|\nabla f_i|\le(3/t)q_i(1-q_i)$ by integrating the normal
+over a spherical cap. For probability vectors $p,q$, conditioning
+on one exponential bounds the mismatch probability by
+$\sum_{i<j}|p_iq_j-q_ip_j|$. Indeed the probability of choosing
+$i$ twice is $p_i q_i/(q_i+b_i)$ for positive numerator, with
+$b_i=\sum_j(p_iq_j-q_ip_j)_+$, and zero otherwise. Its difference
+from $p_i$ is at most $b_i$ since $q_i+b_i\ge p_i$.
+Applied to $f(x)$ and $f(x+re)$ this gives, with normalized
+integration over the torus,
+\[
+ \E P_{\rm out}\le
+ 2\int\sum_{i<j}|f_i\nabla f_j-f_j\nabla f_i|
+ \le 2\int\sum_i(1-f_i)|\nabla f_i|.
+\]
+One may mollify the output indicators before passing to the limit
+in the mean absolute translation quotient. This reduces the quotient,
+and the average absolute directional derivative is half the gradient
+norm. Lower semicontinuity and Fatou then remove the mollification.
+The first part of \eqref{clock} follows by the identity
+\[
+ \sum_i(1-2f_i)q_i(1-q_i)=2\sum_{i<j}q_iq_j(1-f_i-f_j).
+\]
+The marginal probabilities are $f_i$, so the expected mismatch with
+the original label is the ball average of $D$. Use $3z^2\le6\mu(z)$
+for $0<z<1$ to get the second bound.
+
+If the enlarged-block constraint holds, the rounded labels at scale
+$s$ already have volumes at most one. Indeed they can only occur
+where their balls see the original block. Cut the torus at a
+generic fundamental cube. Take expectations in \eqref{window}
+applied to this output. For an assignment realizing $G_s$, equations
+\eqref{scale} and \eqref{clock} give
+\[
+ K\le G_s+42(G_s-N_{3s}(u))+6/L
+       \le 43G_s-42M_{3s}+6/L
+\]
+since $b(u)=0$. This proves \eqref{ut}.
+
+There is a second way to control volumes, valid for any input.
+Set $\tau=6\sqrt s=6/n$ so that $B=6(1+1/\tau)$.
+After rounding at an arbitrary scale $t$, the fraction of space
+in labels with volume exceeding $1+\tau$ is bounded by
+$(1+1/\tau)(b(u)+c)$. Split just these labels by a randomly
+translated unit grid with fresh names per piece. The grid fits on
+the torus. Slicing and charging both sides in three directions
+adds at most $B(b(u)+c)$ to the expected full perimeter density.
+Cut open and shrink by $(1+\tau)^{-1/3}$ to restore the unit cap.
+Applying \eqref{window} at the new side length and dividing out the
+perimeter scaling gives
+\begin{equation}\label{step}
+ \frac{K}{(1+\tau)^{1/3}}\le
+ N_t(u)+B b(u)+42(N_t(u)-N_{3t}(u))+2tB N_t(u)+6/L.
+\end{equation}
+At $t=s$ choose a minimizer for $M_s$. Its drop is at most
+$M_s-M_{3s}$ since the penalty is the same at both scales. This
+proves \eqref{ur}.
+
+\subsection{An elementary termination proof}
+For $t=s$ or $3s$ choose a minimizer $u$ for $M_t$. The values
+$N_{3^j t}(u)$ decrease weakly by the triangle inequality and
+are in $[0,6]$. For every $m\ge1$ some $0\le j<m$ has drop at
+most $6/m$. Apply \eqref{step} at this $3^j t$ to obtain
+\[
+ \frac K{(1+6/n)^{1/3}}
+ \le M_t+252/m+12B\,3^m s+6/L .
+\]
+For example choose $m=\lfloor\log_3\sqrt n\rfloor$ for $n\ge9$.
+Letting $n\to\infty$ and using \eqref{charge} gives
+$M_s,M_{3s}\to K$. Thus $\LB,U_2\to K$. This argument has no
+dependence on quantitative regularity of a minimizing foam, or
+even its existence.
+
+For each graph the number of partitions is finite. The block
+volumes and enlarged-block constraint are rational. Each edge
+weight is computable to any absolute error, as detailed in
+Section~\ref{weights}. Bounding the sum of errors over the edges
+bounds the error uniformly over all assignments and hence also at
+the minimum. Rational bounds for the cube root follow by bisection.
+This completes the proof of Theorem~\ref{main}.
+
+\section{Why the stopping rule can terminate much sooner}
+
+\begin{proof}[Proof of Theorem~\ref{speed}]
+We give the precise inputs from the companion papers. Theorem~1
+of \cite{price} supplies a finite price $\Lambda$ in the
+single-counted convention. Fix $\lambda_0\ge\max(1,2\Lambda)$.
+By Theorem~1.1 of \cite{endpoint}, using \cite{min}, the infimum of
+$N_t+\lambda_0 b$ over all finite measurable torus partitions is at
+least $K-12/L-C\lambda_0 t$ when $\lambda_0 t$ is sufficiently small.
+The normalization in that theorem divides its physical energy by
+$L^3$. Since $B\ge\lambda_0$ for large $n$, restriction to voxel
+labelings and \eqref{charge} give
+\begin{equation}\label{M}
+                  K-C s\le M_s,M_{3s}\le K+C s .
+\end{equation}
+Constants denoted by $C$ may increase from one occurrence to the next.
+
+It remains to construct a cheap assignment satisfying the
+enlarged-block constraint. We use the \emph{capped} limiting partition
+of \cite[Theorem~1]{price}, before any sparse completion.
+Its full perimeter in any ball differs from $K$ times ball volume by
+at most $C$ times the squared radius. Its chamber supports have
+uniformly bounded diameters and only boundedly many meet any unit
+ball. At each point of each support the corresponding label occupies
+at least $c r^3$ in every ball of radius $0<r<r_0$ there, for
+fixed $c,r_0>0$. This is the small-scale density lemma in
+\cite{price}, passed to the limit by local convergence in volume
+and convergence of the supports.
+
+In particular there is a uniform constant $C_0$ such that for
+every chamber $E$ with closed support $F$ and $0<r<r_0/4$,
+\begin{equation}\label{tube}
+             |\{x:\operatorname{dist}(x,F)<r\}|\le |E|+C_0r.
+\end{equation}
+Indeed $F$ and $E$ agree almost everywhere by Lebesgue differentiation
+and the lower density. At a boundary point of $F$, another label
+has support there by local finiteness. Relative isoperimetry gives
+at least $c' r^2$ perimeter per such ball. Choose disjoint
+radius-$r$ balls with these centers maximally. Their number is
+at most $C r^{-2}$ by the diameter and ball perimeter bounds.
+Their triples cover the exterior $r$-neighborhood in question.
+
+Dilate space by $\theta=1-A s$ for a large fixed $A$. A sufficiently
+large $n$ gives $\theta>1/2$. The new support of each chamber has
+$4s$-neighborhood of volume at most
+\[
+              \theta^3+4C_0\theta^2 s\le1
+\]
+by \eqref{tube} if $A\ge4C_0$. Choose a cube of side $L$ in
+this dilated partition with interior full perimeter density at
+most $K/\theta+1/L$. Such a cube exists by averaging the center
+over an arbitrarily large ball, applying Fubini and the ball
+discrepancy bound after dilation. Identify its faces and use the
+common phase of Proposition~\ref{fourier}, giving distinct chambers
+distinct names. Almost surely every sampled point belongs to its
+chamber support. Even across the periodic seams, each enlarged
+block lies in the torus projection of the $4s$-neighborhood of
+that support, since $\sqrt3(n+1)h<4s$. Projection cannot increase
+volume. Thus the constraint holds for almost every phase and
+\[
+                 G_s\le A_s(K/\theta+7/L)\le K+C s .
+\]
+Combine this with \eqref{M} in \eqref{ut} and \eqref{lo}. Since
+$Bh=O(s)$ and $A_t-1=O(s)$ at the two scales, the width is
+$O(n^{-2})$. At the first doubling with $n\ge C'\eps^{-1/2}$
+for a sufficiently large fixed $C'$, even the rounded interval
+meets the stopping condition. Each pair term reaches at most
+$6s/h+1=6n+1$ grid steps per coordinate. This proves the two
+size assertions.
+\end{proof}
+
+Using only the subcritical estimate of \cite[Theorem~1.1]{min}
+in place of \cite{endpoint} gives the same proof with $O(n^{-2\alpha})$
+for every fixed $0<\alpha<1$. In either case the better rate follows
+from analysis of minimizers, while validity of the individual
+intervals follows from inequalities on arbitrary labelings.
+
+
+\section{Exact weights on a voxel grid}\label{weights}
+
+Here we derive the formulas evaluated in \texttt{spherical.py}.
+Work in grid units, so $R=2t/h$. At a grid point $a\in\Z^3$ put
+\[
+ W_R(a)=\frac1{2\pi R^2}\int_{|x|<R}
+         \frac{1}{|x|}\prod_{i=1}^3(1-|x_i-a_i|)_+\dd x .
+\]
+The weights sum to one. The radial density of the displacement is
+$2r/R^2$ in these coordinates. The independent coordinate rounding
+in Lemma~\ref{offset} gives, for grid labels $u_z$,
+\[
+        N_t=\frac{3}{tH}\sum_z\sum_a W_R(a)
+                    \one_{\{u_z\ne u_{z+a}\}}.
+\]
+All offsets are read with their multiplicities modulo the period.
+An undirected edge collects both orders. The formulas for $\LB$ and
+$\UB$ therefore involve no signed edge weights within either graph.
+
+\subsection{Moments of a ball cut by three planes}
+
+By symmetry take $a_i\ge0$ and integrate in the positive octant,
+multiplying by two for each $a_i=0$. Use
+\[
+ (1-|x_i-a_i|)_+=(x_i-a_i+1)_+-2(x_i-a_i)_++(x_i-a_i-1)_+ .
+\]
+Thus we need only the moments of $x^i y^j z^k/r$ for $r=|(x,y,z)|<R$
+and $x\ge a,y\ge b,z\ge c$, with $a,b,c\ge0$ and
+$i,j,k\in\{0,1\}$. We reuse the letter $a$ for the first scalar
+threshold. If $a^2+b^2+c^2\ge R^2$ the integral vanishes. Otherwise
+write $M_{ijk}$ for the moment and $S_{ijk}$ for the integral of
+$x^i y^j z^k$ on the spherical part of the boundary. Let
+$F_a(j,k)$ and $D_a(j,k)$ be the integrals of $y^j z^k$ and
+$y^j z^k/r$ respectively over the planar face at $x=a$. The
+divergence theorem for the position vector multiplied by the
+moment integrand gives
+\begin{equation}\label{mom}
+ (2+i+j+k)M_{ijk}
+     = S_{ijk} - \sum_{\rm cyclic} a^{1+i} D_a(j,k).
+\end{equation}
+A small sphere removed at the origin has vanishing flux in the
+limit. If $i=1$ then $S_{ijk}=R F_a(j,k)$ by projection.
+Permute axes for any other positive exponent.
+
+For $S_{000}$ let $\theta_a$ be the angular span of the arc at
+$x=a$ and $\phi_{ab}$ the excess of the exterior turning angle
+over a right angle where the arcs $a,b$ meet. Explicitly
+\begin{align*}
+ \theta_a&=\frac\pi2-\arctan\frac b{\sqrt{R^2-a^2-b^2}}
+                    -\arctan\frac c{\sqrt{R^2-a^2-c^2}},\\
+ \phi_{ab}&=\arctan\frac{ab}{R\sqrt{R^2-a^2-b^2}},\\
+ S_{000}&=R^2\left(\frac\pi2-\sum_{\rm cyclic}\phi_{ab}\right)
+                     -R\sum_{\rm cyclic}a\theta_a .
+\end{align*}
+Indeed the tangent projections of the two coordinate normals
+have angle with cosine $-ab/\sqrt{(R^2-a^2)(R^2-b^2)}$.
+The geodesic curvature integral along the first arc is
+$a\theta_a/R$. The last line is Gauss--Bonnet on the spherical
+triangle, a disk obtained by projecting the positive-octant patch
+onto a coordinate plane. It includes great-circle arcs by continuity.
+
+\subsection{Face integrals}
+
+Write $T=\sqrt{R^2-a^2-b^2}$,
+$T'=\sqrt{R^2-a^2-c^2}$, $A=\sqrt{a^2+b^2}$, and
+$d(y)=\sqrt{A^2+y^2}$. With limits on $y$ from $c$ to $T$,
+direct slicing gives
+\begin{align*}
+ F_a(1,k)&=\tfrac12\int_c^T y^k (T^2-y^2)\dd y,&
+ D_a(1,k)&=\int_c^T y^k (R-d(y))\dd y.
+\end{align*}
+In these integrals $y$ is a dummy variable for the third coordinate.
+Exchange the two face coordinates for $F_a(0,1)$ and $D_a(0,1)$.
+The primitives for $d(y)$ and $yd(y)$ at $A>0$ are
+\[
+ \tfrac12\big(y d(y)+A^2\log((y+d(y))/A)\big),\qquad d(y)^3/3 .
+\]
+At $A=0$ use $d(y)=y$. For the constant terms one has
+\begin{align*}
+ 2F_a(0,0)&=(R^2-a^2)\theta_a-b(T-c)-c(T'-b),\\
+ D_a(0,0)&=(R-a)\theta_a-J(a,b,c)-J(a,c,b),\\
+ J(a,b,c)&=\int_c^T\frac b{a+d(y)}\dd y\\
+ &=\left[b\log\frac{y+d(y)}{A}
+       -2a\arctan\frac{b y}{(A+d(y))(A+a)}\right]_{c}^{T}
+                  \quad (b>0).
+\end{align*}
+Use $J=0$ at $b=0$. For the first identity integrate the divergence
+of the planar position vector. For the second divide this vector
+by $a+r$, giving divergence $1/r$. Integrate the flux along the
+arc and the two lines. The planar singular case follows by cutting
+out a disk of vanishing radius. The last identity follows by
+differentiation or by setting $y=A\sinh u$.
+
+\subsection{Integer checks}
+
+For the tabulated radii the code uses integer endpoints with
+denominator $10^{56}$. Each product, reciprocal and square root
+is rounded outwards. Reduce a nonnegative arctangent argument by
+the half-angle formula six times. The new argument is at most
+$\tan(\pi/128)<1/32$ and this bound is also tested directly.
+The alternating expansion through degree $39$ has remainder
+between zero and $32^{-41}/41$. Compute $\pi$ as $4\arctan 1$.
+For a logarithm reduce by powers of two and use
+$2\sum_{j\ge0} z^{2j+1}/(2j+1)$, $z=(x-1)/(x+1)$.
+The code tests $0\le z\le1/2$ and bounds the tail after degree
+$191$ by $8/(3\cdot193\cdot2^{193})$.
+For arbitrary precision the denominator and the two series orders
+can be increased together, or the displayed integrals approximated
+directly. All comparisons to the ball boundary in the algorithm
+are between integers for integer $R$.
+
+As a check, for the lattice displacement $a$ drawn with weights $W_R$,
+\begin{equation}\label{momcheck}
+ \E|a_1|=R/3,\qquad \E|a_1a_2|=R^2/(3\pi),\qquad
+ \E|a_1a_2a_3|=R^3/(10\pi).
+\end{equation}
+The absolute products are affine in each variable separately in
+each orthant. Their expectations are unchanged by unbiased coordinate
+rounding. The spherical means for the three absolute products on
+the unit sphere are $1/2,2/(3\pi),1/(4\pi)$ by integration in
+spherical coordinates. The radial moments are $2R^j/(2+j)$.
+The program checks mass and \eqref{momcheck} for $R=1,2,3,4,5,6,8,12$.
+The last ball gives $10{,}029$ offsets of positive weight including
+zero, in $302$ symmetry orbits.
+
+
+\section{A solved case and its limitation}\label{coarse}
+
+Coarse graphs give an opportunity to test the entire minimization
+rather than a selected assignment. We keep the definition of $M_t$
+but choose mesh $h=1/2$ and price $B=8$, separately from
+\eqref{parameters}. Let $J=L/h$ be even and at least eight. We
+also allow the infinite grid of this mesh. For its energy use the
+mean over starting vertices in growing cubes, with the same weighted
+disagreement and the price $8(1-8/k)_+$ at a vertex whose full
+label has size $k$. This price is eight for an infinite label.
+
+\begin{theorem}\label{cubes}
+At $t=1/4$ and $t=3/4$ the minimum on every such torus is attained
+by grouping the grid into $2\times2\times2$ cubes. The minima
+are enclosed as follows.
+\[
+\begin{array}{c@{\qquad}cc}
+ \toprule
+ t &\text{lower}&\text{upper}\\
+ \midrule
+ 1/4&5.0928168243761965&5.0928168243761966\\
+ 3/4&3.4674245333493654&3.4674245333493655\\
+ \bottomrule
+\end{array}
+\]
+For every other block shape the average cost over its vertices
+exceeds the minimum by at least $0.0048$. The same minimum holds on the infinite grid for
+either upper or lower limiting energy. More precisely, subtracting
+$0.0048$ times the fraction of vertices in noncubic blocks before
+taking a lower limit still gives a lower bound by the corresponding
+minimum. Here a cubic block means exactly eight vertices forming
+the indicated cube, with arbitrary translation.
+\end{theorem}
+
+The minimum therefore detects no collective improvement on this
+coarse graph even with an unlimited period. Interpreting the
+selected cubes as actual chambers gives full perimeter six.
+For comparison an explicit curved partition in \cite{collective}
+has full perimeter below $5.289$. Graph minimization and passage
+to the continuum are both essential.
+
+\begin{proof}
+Write $R=2t/h\in\{1,3\}$, $w=3/t$. All positive offsets have
+absolute coordinates at most $R<J/2$. Write $W$ for the corresponding
+weight on the torus, folding offsets modulo $J$. For a block
+$S$ of $k$ vertices define the cost per vertex of the block by
+\[
+ c(S)=w\left(1-\frac1k\sum_{a,b\in S}W(a-b)\right)
+                +8(1-8/k)_+.
+\]
+The full cost is the average of these costs weighted by vertex
+counts. Thus a lower estimate on every individual block suffices
+if the minimizing block tiles the torus.
+
+\smallskip\noindent
+\emph{Polarization.}
+At fixed other coordinates, $W$ is nonincreasing in circular
+distance from zero in any one coordinate. Indeed its defining
+convolution in that coordinate integrates an even decreasing
+function against a translate of an even decreasing tent.
+The length of intersection of two centered intervals cannot
+increase when one is translated farther away. Integration over
+superlevel intervals proves the claim, and folding causes no
+overlap. The finite check also verifies strict decrease at
+successive distances while the more distant weight is positive.
+
+Order residues on each coordinate circle by distance to the point
+$1/4$ in grid units. The order is $0,1,-1,2,-2,\ldots,J/2$.
+Reflect the whole circle by $u\mapsto m-u$ for integer $m$.
+Its two fixed points on the continuous circle cut it into
+semicircles. In every parallel fiber move each singly occupied
+pair of reflected positions to the side containing $1/4$ and keep
+the other pairs unchanged. The preferred position in each pair is
+earlier in the indicated order. This operation cannot decrease
+the sum of internal weights between any two fibers, including a
+fiber paired with itself. Indeed for points on the same semicircle
+their mutual distance is at most the distance from one to the
+reflection of the other. For two singly occupied pairs the new
+contribution is therefore maximal. For a doubly occupied pair,
+a fixed point or an empty pair the contribution is unchanged when
+the other pair is flipped.
+
+If a fiber has an occupied site after a vacancy, use the reflection
+interchanging these two positions. The sum of the coordinate ranks
+of all occupied sites decreases strictly. Iterating in all axes
+therefore terminates in an order ideal, meaning a set closed
+under decreasing any coordinate rank. The final set has no greater
+cost than the original block.
+
+\smallskip\noindent
+\emph{Finite bounds.}
+Let $c_*$ denote the cost of a cube. The arithmetic below gives
+$c_*+0.0048<6$. For $k\ge32$ the price alone is at least six.
+For smaller $k$, let $n_i$ count nonempty fibers parallel to axis
+$i$. The discrete Loomis--Whitney bound gives
+$\prod_i n_i\ge k^2$. To see it, let $f_{xy},g_{xz},h_{yz}$ be
+the three zero-one projection indicators. The sum of their product
+over $x,y,z$ bounds $k$ from above. Apply Cauchy--Schwarz to
+the sum over $z$ for each $x,y$, then to the sum with $f_{xy}$.
+The result is at most $\sqrt{n_1n_2n_3}$. Since at most
+$\lfloor k/J\rfloor$ fibers per direction are full, the number
+of directed unit steps leaving $S$ is at least
+\[
+ d_k=2\max\{0,\lceil 3k^{2/3}\rceil-3\lfloor k/8\rfloor\}.
+\]
+Thus $c(S)\ge w W(1,0,0)d_k/k+8(1-8/k)_+$.
+This exceeds $c_*+0.0048$ for $14\le k\le31$ at both scales.
+
+For $k\le13$ enumerate order ideals by nonincreasing row lengths
+in a first slice, then row lengths bounded by the preceding slice
+entrywise, continuing until the size budget is exhausted. At
+sizes $1,\ldots,13$ the counts before using symmetry are
+\[
+ 1,3,6,13,24,48,86,160,282,500,859,1479,2485 .
+\]
+Put the three extents in decreasing order by a permutation of axes.
+For each ideal it suffices to calculate its internal weight on the
+smallest even side $J\ge8$ containing its extents. Indeed rank
+positions are the same signed integers for all these sides, and
+each circular distance is nondecreasing with the side. Thus this
+choice maximizes the internal weight. Direct summation with
+\eqref{mom} gives the intervals in the theorem and checks that
+every ideal except the cube has cost greater than $c_*+0.0048$.
+The program \texttt{animals.py} carries out this finite enumeration
+and the tests for larger $k$.
+
+\smallskip\noindent
+\emph{Undoing the last step.}
+If a noncube compresses into a cube, examine the first step
+that produces a cube. In the direction of reflection there were
+four occupied fibers, with the transverse positions of a square,
+each with two sites. If the two sites on a fiber were nonadjacent,
+the within-fiber gain, using ordered pairs, is at least
+$2(W(1,0,0)-W(2,0,0))$. Otherwise, if two neighboring fibers
+had different adjacent pairs, they agreed at most once in the
+axial coordinate. The final pairs agree twice. Among the four
+cross terms in one order, the two remaining terms after compression
+have axial distance one, so the gain in both orders is at least
+$2(W(1,0,0)-W(1,1,0))$. Identical pairs on all neighboring
+fibers would give a cube already. Both lower gains after multiplication
+by $w/8$ exceed $0.0048$ by the same integer check.
+This proves the margin in every case.
+
+\smallskip\noindent
+\emph{No periodicity.}
+Restrict an arbitrary infinite labeling to a large grid cube of
+side $J$ and take the nonempty intersections with individual
+labels. For each such finite set separately apply the block
+inequality on an even torus of side greater than $2J+8$. This
+preserves every internal weight and cannot create a cube by
+wrapping. The sum of the cut costs, counting every displacement
+leaving the grid cube as a disagreement, differs from the original
+sum on starting points in the cube by at most $O(J^2)$.
+The price never increases on truncation. If a noncube has been
+truncated to a cube of eight vertices, its original size was at
+least nine. The price then decreased by at least $8/9$ on each
+of the retained vertices, more than the lost margin. An original
+cube truncated to a noncube only increases the counted fraction.
+Thus, up to the vanishing seam error, the inequality holds for the
+original labeling with its original noncube fraction. Infinite
+limiting equality can still allow defects of vanishing density. The cube tiling attains
+the bound, proving the last assertion.
+\end{proof}
+
+\section{Reproduction and scope}
+
+From the directory containing this paper run
+\begin{verbatim}
+python3 -B spherical.py
+python3 -B animals.py
+\end{verbatim}
+The first checks eight radial kernels and the second proves the
+finite arithmetic statements used for the two coarse scales. These
+programs use the Python standard library with assertions enabled.
+The selection of $h=1/2$ for this experiment differs from the
+sequence in \eqref{parameters}. Theorem~\ref{cubes} concerns the
+graph. It makes no exclusion of noncubic cells for the original
+area problem. The size estimate of Theorem~\ref{speed} does not
+give a practical algorithm for a numerical tolerance of $10^{-5}$.
+
+\begin{thebibliography}{9}
+\bibitem{Morgan}
+F.~Morgan, \href{https://arxiv.org/abs/0711.4228}
+{Existence of least-perimeter partitions}, arXiv:0711.4228.
+\bibitem{chords}
+Open Physics, \emph{Chord probabilities and finite graph bounds for
+Kelvin's problem}, companion manuscript, \texttt{chords.tex}.
+\bibitem{price}
+Open Physics, \emph{An exact volume penalty for the Kelvin problem},
+companion manuscript, \texttt{profile.tex}.
+\bibitem{min}
+Open Physics, \emph{A positive finite-range kernel for Kelvin's problem},
+companion manuscript, \texttt{minimizers.tex}.
+\bibitem{endpoint}
+Open Physics, \emph{The linear rate for a positive Kelvin kernel},
+companion manuscript, \texttt{endpoint.tex}.
+\bibitem{collective}
+Open Physics, \emph{Collective stability and finite bounds for Kelvin's
+problem}, companion manuscript, \texttt{kelvin.tex}.
+\end{thebibliography}
+\end{document}

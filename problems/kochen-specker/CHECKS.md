@@ -2,6 +2,31 @@
 
 Use this page to compare a fresh calculation with the results cited in the proofs. The links lead back to the arguments. Each entry gives selected counts or conclusions, with local filenames and timing information omitted. A successful count alone cannot certify the branches of a search. The [reproduction guide](RUN.md) identifies the checks to run.
 
+## Check grids
+
+Two independent enumerations of the possible [tilted grids](TILTED.md) give the same 116 surviving classes. The [cube](HEIGHT4.md), [diagonal](RECTANGULAR.md) and general checks together verify 258,615 RUP steps per reader.
+
+| Check | Expected result |
+|---|---|
+| Height four | 289 directions, core of 205, 3,411 missed-basis lists, 89,882 and 38,189 proof steps |
+| Diagonal | 533 metrics, 485 empty cores, 37 colourings, 4 embeddings, 5 trees totalling 5,983 nodes, 58,640 and 30,301 proof steps |
+| First general enumeration | 3,349,407 local choices, 2,071,605 distinct matrices, 1,113 surviving matrices before symmetry |
+| Second general enumeration | 3,164,968 shared rays removed, 169,517 colourings, 14,922 local choices left before symmetry |
+| Terminal list | 11 diagonal cases, 52 cube embeddings, 53 proof sections with 41,603 steps |
+| [Direct recovery](METRIC.md) | 9,054 overlapping basis pairs across the 116 cores |
+
+## Check pentagons
+
+The [two pentagons](PENTAGONS.md) give 435 nonempty partial matchings in seven orbits, plus ten cases with no such edge. The 17 trees contain 19,764,024 words. The checks count 3,917,009 sign contradictions, 726,312 angular rejections, 3,025,694 requests for neighbours and 12,095,009 marking disjunctions. Five altered streams fail.
+
+## Check stars
+
+The [multiple threefold-ray calculation](STARS.md) verifies 251 continuations with 11,398,922 words, including 1,659,149 sign contradictions, 396,981 projection rejections, 366,260 side disjunctions and 1,861,622 blocker disjunctions. No further geometric obligation remains in those continuations. Six altered streams fail.
+
+## Check tetrahedral symmetry
+
+The [two tetrahedral calculations](TETRAHEDRAL.md) each find exactly one uncolourable case out of 90 with a repeated magnitude in the single large orbit. At two large orbits the Python check uses 629 order representatives. The C++ check compares inequalities directly. Both reach the same ten words. The proof finishes with the algebraic exclusions in the text, including two strict ratio comparisons. The Peres example has 33 rays, 72 edges and 16 bases. Each deletion admits a marking.
+
 ## Check all22recheck
 
 [A permanently marked ray needs at least 23 rays](ONE.md)

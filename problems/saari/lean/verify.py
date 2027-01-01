@@ -62,7 +62,7 @@ with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", prefix="Replay_",
     result.check_returncode()
 reports = [line for line in result.stdout.splitlines() if "depends on axioms" in line]
 expected = text.count("#print axioms")
-if len(reports) != expected or expected != 63 or any(
+if len(reports) != expected or expected != 70 or any(
     not line.endswith("[propext, Classical.choice, Quot.sound]") for line in reports
 ):
     raise ValueError("unexpected axiom audit result")

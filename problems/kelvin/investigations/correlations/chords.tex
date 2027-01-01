@@ -1,0 +1,1579 @@
+% Compile twice with pdfLaTeX. No generated figures or bibliography files are required.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.88in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Chord probabilities and finite graph bounds for Kelvin's problem},
+pdfauthor={Open Physics},pdfsubject={Equal-volume partitions and weighted graph cuts}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\tor}{\mathbb T_L}
+\newcommand{\mfr}{M_{\mathrm{frac}}}
+\DeclareMathOperator{\sgn}{sgn}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title[Chord probabilities and Kelvin's problem]{Chord probabilities and finite graph bounds\\ for Kelvin's problem}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. The results concern value approximation
+and compatibility of pair probabilities. The minimizing foam remains unknown.}
+\subjclass[2020]{49Q20, 52C22, 90C27}
+\keywords{Kelvin problem, finite perimeter, random partitions, multicuts,
+covariogram, isoperimetric inequality}
+\begin{document}
+\begin{abstract}
+We approximate the least full perimeter density of a partition of
+three-dimensional space into unit volumes by a single weighted graph
+partition problem. We allow disconnected cells and impose no diameter
+bound. A graph with $O(\eps^{-468/17})$ vertices suffices for error
+$\eps$, with no assertion about the time to find its minimum. The
+weights are nonnegative. Relaxing the partition to fractional covers
+by the same admissible blocks gives exactly the area of the unit-volume
+ball in the limit. We separate the ball's normalized overlap from the
+pair probabilities of every random partition on a set of $3079$
+coplanar points. Combined with isoperimetric compactness this proves
+that the limiting gap is strictly positive. Both results use an
+inequality bounding the event of three different labels by six
+collinear tests. We prove its optimality among linear bounds on the
+same seven points that vanish on Euclidean distance.
+\end{abstract}
+\maketitle
+
+\section{Two questions about pairs of points}\label{sec:intro}
+
+A short segment crossing a wall of a foam usually has different labels
+at its ends. What surface area can one recover by counting only those
+disagreements? A related question concerns the unit-volume ball. Its
+overlap with a translate gives a plausible probability that two points
+have the same label. Can these probabilities hold simultaneously, even
+on a finite sample?
+
+For a countable measurable partition $\cE=(E_i)$ of $\R^3$ up to null
+sets, put
+\begin{equation}\label{eq:K}
+ \calP(\cE,U)=\sum_i |D\one_{E_i}|(U),\qquad
+ K_3=\inf_{\cE:\, |E_i|=1}\limsup_{L\to\infty}
+                  \frac{\calP(\cE,Q_L)}{L^3}.
+\end{equation}
+Here $Q_L$ is the open cube of side $L$ centered at zero, $|E|$ is
+Lebesgue volume, and $|D\one_E|$ is the perimeter measure in the sense
+of functions of bounded variation. Thus $\calP$ counts each wall twice.
+Write $P(E)=|D\one_E|(\R^3)$. We allow disconnected labels and do not
+bound their diameters. Denote the radius and area of the unit-volume
+ball by
+\[
+ R_0=(3/(4\pi))^{1/3},\qquad c=3/R_0=(36\pi)^{1/3}.
+\]
+
+\subsection{The graph comparison}
+For positive integers $L,m$ divide the flat torus
+$\tor=\R^3/L\Z^3$ into cubes of side $h=1/m$. Use each cube as one
+vertex of a graph. An admissible partition groups the vertices into
+blocks of at most $m^3$ vertices each. Its cost is the sum of the
+weights of the pairs in different blocks. This problem is a
+\emph{capacitated multicut}. There is no prescribed number of blocks.
+We use nonnegative weights given by \eqref{eq:kernel} and
+\eqref{eq:edge} below. They measure how often the ends of a random
+segment fall in a given pair of grid cubes, with a common normalization.
+
+\begin{theorem}\label{thm:main}
+There are explicit nonnegative weights, depending on a length $a>0$
+and an exponent $\beta$, with the following property. Let $M_\beta$
+denote the minimum multicut cost. For $\beta=1/8$ or $\beta=17/122$,
+\begin{equation}\label{eq:main}
+ \frac{M_\beta-6/L}{1+\dfrac{63\beta}{2(1+\beta)}\, h/a}
+ \ \le K_3 \le\
+ \frac{M_\beta+6/L}{1-\dfrac{(36a)^\beta}{1-2\beta}}
+\end{equation}
+whenever the upper denominator is positive. For rational $\eps>0$,
+one can obtain rational bounds at distance less than $\eps$ by
+evaluating one such minimum to a prescribed accuracy. As $\eps$
+decreases to zero the number of vertices needed is
+$O(\eps^{-30})$ at the first exponent and $O(\eps^{-468/17})$
+at the second.
+\end{theorem}
+
+The polynomial bound concerns the graph size. Enumeration of its
+partitions can have much greater cost.
+
+\begin{theorem}\label{thm:mainrel}
+Replace the partition by nonnegative weights on all admissible
+blocks, with the weights of blocks containing any fixed vertex summing
+to one. Charge a pair its original weight times one minus the weight
+of blocks containing both vertices. Denote the minimum by $\mfr$.
+Along any sequence with $L\to\infty$, $a\to0$, $h/a\to0$, for either
+exponent of Theorem~\ref{thm:main},
+\[
+  \mfr\longrightarrow c,\qquad M_\beta\longrightarrow K_3,\qquad
+  \frac{M_\beta}{\mfr}\longrightarrow\frac{K_3}{c}>1.
+\]
+\end{theorem}
+
+\subsection{A finite obstruction}
+For a ball $B_R$ of radius $R>0$, define
+\begin{equation}\label{eq:ball}
+ C_R(|v|)=\frac{|B_R\cap(B_R+v)|}{|B_R|},\qquad d_R=1-C_R.
+\end{equation}
+A random partition of a finite set induces a matrix of disagreement
+probabilities. We call such a matrix a random multicut. A binary cut
+is the matrix of disagreements for a deterministic labeling with at
+most two labels.
+
+\begin{theorem}\label{thm:separation}
+For any finite set of points, the matrix $d_R(|p-q|)$ satisfies
+every homogeneous linear inequality valid for binary cuts. Yet on
+a specified set of $3079$ coplanar points it is not a random
+multicut. On a second set of $6805$ points every random multicut
+differs from it by more than $1/210000$ in some entry.
+\end{theorem}
+
+Theorem~\ref{thm:separation} requires no volume restriction. We use
+it in Section~\ref{sec:gap} to prove $K_3>c$ independently of the
+graph comparison. Theorem~\ref{thm:mainrel} is proved in
+Section~\ref{sec:relax}. At the positivity threshold of our weights
+the kernel has compact support. This gives the sparse graph in
+Corollary~\ref{cor:sparse}. The threshold is specific to our method.
+
+\subsection{Context and method}
+Kelvin's question concerns a least-area equal-volume division of
+space. The construction of Weaire and Phelan \cite{WP} showed that
+Kelvin's proposed arrangement admits a better competitor. Our
+comparison does not decide which arrangement minimizes area. We use
+finite windows with a volume cap, completing deficits from a sparse
+supply of volume in the spirit of Morgan \cite{Morgan}. We give the
+window argument for \eqref{eq:K} in Section~\ref{sec:gap}.
+
+Nonlocal approximations of multiphase interface energies occur in
+the work of Esedo\u{g}lu and Otto \cite{EO}. For continuum limits
+of graph total variation see Garc\'ia Trillos and Slep\v{c}ev
+\cite{GTS}. We need a quantitative comparison in both directions
+with a cap on the volume of every label. A grid approximation by
+itself can distort surface area through the preferred directions
+of its faces. We average the labels over a ball and round the
+result with the exponential clocks of Buchbinder, Naor and Schwartz
+\cite{BNS}. The excess in this rounding estimate involves three
+labels at once. The six-chord inequality of Section~\ref{sec:six}
+bounds that excess by pair probabilities alone. A mixture over
+lengths then turns a signed comparison into nonnegative graph weights.
+
+\section{A three-label event controlled by six chords}\label{sec:six}
+
+For a labeling $u$ of finitely many points write
+\[
+ D_{pq}=\one_{\{u(p)\ne u(q)\}},\qquad
+ \Delta(p,q,r)=D_{pq}+D_{qr}-D_{pr}.
+\]
+We call $\Delta$ the triangle surplus. It is zero when $q$ agrees
+with at least one end, one when the three labels are different,
+and two when just the middle label is different.
+
+Given $Y_1,Y_2,Y_3$, put
+\begin{equation}\label{eq:seven}
+ G=\tfrac13(Y_1+Y_2+Y_3),\qquad X_i=3G-2Y_i.
+\end{equation}
+For $\{i,j,k\}=\{1,2,3\}$, $Y_i$ is the midpoint of $X_j,X_k$.
+Also $G$ divides the segment from $X_i$ to $Y_i$ in the ratio
+$2:1$. See Figure~\ref{fig:chords}. Write $T$ for the indicator
+of three distinct labels at $Y_1,Y_2,Y_3$.
+
+\begin{lemma}[Six chords]\label{lem:chords}
+Every labeling satisfies
+\begin{equation}\label{eq:chords}
+ T\ \le\ S(D):=
+ \sum_{i=1}^3\bigl[\Delta(X_j,Y_i,X_k)+\Delta(X_i,G,Y_i)\bigr],
+ \qquad \{i,j,k\}=\{1,2,3\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose $T=1$ and the three midpoint surpluses vanish. The $X$
+labels must contain all three $Y$ labels. Each $Y_i$ agrees with
+one of $X_j,X_k$, so $X_i$ cannot have its label. Consequently the
+$X$ labels are a cyclic permutation of the $Y$ labels. The three
+pairs of labels of $(X_i,Y_i)$ have empty intersection. Whatever
+label $G$ has, at least one of the remaining tests has positive
+surplus.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(420,167)
+\small
+\linethickness{0.55pt}
+\qbezier(95,151)(58,86.5)(21,22)
+\qbezier(21,22)(95,22)(169,22)
+\qbezier(169,22)(132,86.5)(95,151)
+\linethickness{0.85pt}
+\qbezier[45](95,151)(95,86.5)(95,22)
+\qbezier[45](21,22)(76.5,54.25)(132,86.5)
+\qbezier[45](169,22)(113.5,54.25)(58,86.5)
+\linethickness{0.25pt}
+\qbezier(95,22)(113.5,54.25)(132,86.5)
+\qbezier(132,86.5)(95,86.5)(58,86.5)
+\qbezier(58,86.5)(76.5,54.25)(95,22)
+\put(95,151){\circle*{4.4}}
+\put(21,22){\circle*{4.4}}
+\put(169,22){\circle*{4.4}}
+\put(95,22){\circle*{4.4}}
+\put(132,86.5){\circle*{4.4}}
+\put(58,86.5){\circle*{4.4}}
+\put(95,65){\circle*{4.4}}
+\put(95,160){\makebox(0,0){$X_1$}}
+\put(9,17){\makebox(0,0){$X_2$}}
+\put(181,17){\makebox(0,0){$X_3$}}
+\put(95,12){\makebox(0,0){$Y_1$}}
+\put(146,89){\makebox(0,0){$Y_2$}}
+\put(44,89){\makebox(0,0){$Y_3$}}
+\put(108,65){\makebox(0,0){$G$}}
+\linethickness{0.33pt}
+\qbezier(255,85)(270.5,85)(286,85)
+\qbezier(255,85)(262.75,98.42)(270.5,111.85)
+\qbezier(255,85)(262.75,71.58)(270.5,58.15)
+\qbezier(270.5,111.85)(286,111.85)(301.5,111.85)
+\qbezier(270.5,111.85)(278.25,125.27)(286,138.69)
+\qbezier(270.5,111.85)(278.25,98.42)(286,85)
+\qbezier(286,138.69)(301.5,138.69)(317,138.69)
+\qbezier(286,138.69)(293.75,125.27)(301.5,111.85)
+\qbezier(270.5,58.15)(286,58.15)(301.5,58.15)
+\qbezier(270.5,58.15)(278.25,71.58)(286,85)
+\qbezier(270.5,58.15)(278.25,44.73)(286,31.31)
+\qbezier(286,85)(301.5,85)(317,85)
+\qbezier(286,85)(293.75,98.42)(301.5,111.85)
+\qbezier(286,85)(293.75,71.58)(301.5,58.15)
+\qbezier(301.5,111.85)(317,111.85)(332.5,111.85)
+\qbezier(301.5,111.85)(309.25,125.27)(317,138.69)
+\qbezier(301.5,111.85)(309.25,98.42)(317,85)
+\qbezier(317,138.69)(332.5,138.69)(348,138.69)
+\qbezier(317,138.69)(324.75,125.27)(332.5,111.85)
+\qbezier(286,31.31)(301.5,31.31)(317,31.31)
+\qbezier(286,31.31)(293.75,44.73)(301.5,58.15)
+\qbezier(301.5,58.15)(317,58.15)(332.5,58.15)
+\qbezier(301.5,58.15)(309.25,71.58)(317,85)
+\qbezier(301.5,58.15)(309.25,44.73)(317,31.31)
+\qbezier(317,85)(332.5,85)(348,85)
+\qbezier(317,85)(324.75,98.42)(332.5,111.85)
+\qbezier(317,85)(324.75,71.58)(332.5,58.15)
+\qbezier(332.5,111.85)(348,111.85)(363.5,111.85)
+\qbezier(332.5,111.85)(340.25,125.27)(348,138.69)
+\qbezier(332.5,111.85)(340.25,98.42)(348,85)
+\qbezier(348,138.69)(355.75,125.27)(363.5,111.85)
+\qbezier(317,31.31)(332.5,31.31)(348,31.31)
+\qbezier(317,31.31)(324.75,44.73)(332.5,58.15)
+\qbezier(332.5,58.15)(348,58.15)(363.5,58.15)
+\qbezier(332.5,58.15)(340.25,71.58)(348,85)
+\qbezier(332.5,58.15)(340.25,44.73)(348,31.31)
+\qbezier(348,85)(363.5,85)(379,85)
+\qbezier(348,85)(355.75,98.42)(363.5,111.85)
+\qbezier(348,85)(355.75,71.58)(363.5,58.15)
+\qbezier(363.5,111.85)(371.25,98.42)(379,85)
+\qbezier(348,31.31)(355.75,44.73)(363.5,58.15)
+\qbezier(363.5,58.15)(371.25,71.58)(379,85)
+\put(255,85){\circle*{4}}
+\put(270.5,111.85){\circle*{4}}
+\put(286,138.69){\circle*{4}}
+\put(270.5,58.15){\circle*{4}}
+\put(286,85){\circle*{4}}
+\put(301.5,111.85){\circle*{4}}
+\put(317,138.69){\circle*{4}}
+\put(286,31.31){\circle*{4}}
+\put(301.5,58.15){\circle*{4}}
+\put(317,85){\circle*{4}}
+\put(332.5,111.85){\circle*{4}}
+\put(348,138.69){\circle*{4}}
+\put(317,31.31){\circle*{4}}
+\put(332.5,58.15){\circle*{4}}
+\put(348,85){\circle*{4}}
+\put(363.5,111.85){\circle*{4}}
+\put(348,31.31){\circle*{4}}
+\put(363.5,58.15){\circle*{4}}
+\put(379,85){\circle*{4}}
+\put(270.5,93.95){\circle*{1.75}}
+\put(270.5,76.05){\circle*{1.75}}
+\put(286,120.8){\circle*{1.75}}
+\put(286,102.9){\circle*{1.75}}
+\put(301.5,129.74){\circle*{1.75}}
+\put(286,67.1){\circle*{1.75}}
+\put(286,49.2){\circle*{1.75}}
+\put(301.5,93.95){\circle*{1.75}}
+\put(301.5,76.05){\circle*{1.75}}
+\put(317,120.8){\circle*{1.75}}
+\put(317,102.9){\circle*{1.75}}
+\put(332.5,129.74){\circle*{1.75}}
+\put(301.5,40.26){\circle*{1.75}}
+\put(317,67.1){\circle*{1.75}}
+\put(317,49.2){\circle*{1.75}}
+\put(332.5,93.95){\circle*{1.75}}
+\put(332.5,76.05){\circle*{1.75}}
+\put(348,120.8){\circle*{1.75}}
+\put(348,102.9){\circle*{1.75}}
+\put(332.5,40.26){\circle*{1.75}}
+\put(348,67.1){\circle*{1.75}}
+\put(348,49.2){\circle*{1.75}}
+\put(363.5,93.95){\circle*{1.75}}
+\put(363.5,76.05){\circle*{1.75}}
+\linethickness{0.54pt}
+\put(239.5,111.85){\circle{4.5}}
+\put(239.5,58.15){\circle{4.5}}
+\put(255,138.69){\circle{4.5}}
+\put(301.5,165.54){\circle{4.5}}
+\put(255,31.31){\circle{4.5}}
+\put(332.5,165.54){\circle{4.5}}
+\put(301.5,4.46){\circle{4.5}}
+\put(379,138.69){\circle{4.5}}
+\put(332.5,4.46){\circle{4.5}}
+\put(379,31.31){\circle{4.5}}
+\put(394.5,111.85){\circle{4.5}}
+\put(394.5,58.15){\circle{4.5}}
+\end{picture}
+\caption{Left, the three sides of the outer triangle and its three
+dotted medians give the six tests for the inner triangle.
+Right, the finite configuration of Section~\ref{sec:hex} for $n=2$.
+Small dots are centroids. Open circles complete the tests across
+boundary edges.}
+\label{fig:chords}
+\end{figure}
+
+\subsection{Optimality on the same seven points}
+
+For every pair of the seven points let $\ell_{pq}=|p-q|$.
+The functional $S$ vanishes on $\ell$. This condition cancels the
+linear term when the probability of a disagreement is proportional
+to distance at short scales.
+
+\begin{theorem}\label{thm:optimal}
+Suppose $Y_1,Y_2,Y_3$ are noncollinear and
+$B(D)=\sum_{p<q}b_{pq}D_{pq}$ is any linear functional on the
+$21$ unordered pairs of \eqref{eq:seven}. If $B(D)\ge T$ on every
+labeling and $B(\ell)=0$, then $B$ is a linear combination of the
+six surpluses in \eqref{eq:chords}, each with coefficient at least
+one. In particular $B(D)\ge S(D)$ on all labelings.
+\end{theorem}
+
+\begin{proof}
+The functional $B$ is nonnegative on binary cuts. Consider the cuts
+by affine lines in the plane of the points. For fixed unit normal $e$,
+integration over all threshold positions separates a pair $p,q$ on a
+set of length $|e\cdot(p-q)|$. Uniformly averaging over $e$ gives a
+positive multiple of $\ell_{pq}$. Since $B(\ell)=0$, the functional
+vanishes on every strict half-plane cut. Indeed each such cut occurs
+on an open set of directions and thresholds.
+
+Sweep a line of generic normal $e$ past one point $p$. Subtracting
+the two values of $B$ gives
+\[
+ \sum_{q\ne p} b_{pq}\sgn(e\cdot(q-p))=0,\qquad b_{qp}=b_{pq}.
+\]
+Rotate the normal through a direction perpendicular to a chosen line
+through $p$. Only terms on that line change sign. Thus the sums of the
+coefficients on the two open rays from $p$ are equal. If a line
+contains just $p,q$, then $b_{pq}=0$. On a line with exactly three
+points $p,q,r$ in that order, the two endpoint identities give
+$b_{pq}=b_{qr}=-b_{pr}$.
+
+The only lines containing three or more points are the six of
+\eqref{eq:chords}, each containing three. This can be checked in the
+$35$ triples after the affine change sending the $Y$ points to
+$(0,0),(3,0),(0,3)$. The $X$ points then have coordinates
+$(3,3),(-3,3),(3,-3)$, and $G=(1,1)$. We have proved the claimed
+linear representation.
+
+Give the $Y$ points the labels $(0,1,2)$ in order. For the labels
+of $(X_1,X_2,X_3,G)$ take first $(2,2,1,2)$ and then $(2,0,1,1)$.
+The first choice gives surplus one only at the midpoint $Y_1$.
+The second gives surplus one only on the median through $X_1$.
+All other surpluses are zero in the respective tests. Since $T=1$,
+each of these two coefficients is at least one. Permuting the
+indices completes the proof.
+\end{proof}
+
+\section{A finite test for ball overlap}\label{sec:hex}
+
+\subsection{Why homogeneous cut inequalities hold}
+By adding two spherical caps one finds
+\begin{equation}\label{eq:cubicball}
+ d_R(r)=
+ \begin{cases}
+  3r/(4R)-r^3/(16R^3),&0\le r\le 2R,\\
+  1,&r>2R.
+ \end{cases}
+\end{equation}
+The kernel $C_R$ is positive definite, being the normalized Gram
+kernel of translated ball indicators. Its integral over displacement
+space is $|B_R|$. Given a finite point set, put
+$S_z=\{p:p\in z+B_R\}$. Then
+\begin{equation}\label{eq:cutcone}
+ d_R(|p-q|)=\frac1{2|B_R|}\int_{\R^3}
+        |\one_{\{p\in S_z\}}-\one_{\{q\in S_z\}}|\dd z .
+\end{equation}
+Thus every homogeneous linear inequality valid for binary cuts holds,
+including the metric and hypermetric inequalities. More generally,
+the weights $w_S=|\{z:S_z=S\}|/|B_R|$, for $S\ne\emptyset$,
+satisfy
+\[
+ \sum_{S\ni p} w_S=1,\qquad
+ \sum_{S\supseteq A} w_S
+  =\frac{|\bigcap_{p\in A}(p+B_R)|}{|B_R|}
+       \quad(A\ne\emptyset).
+\]
+This gives consistent membership probabilities for the block
+containing a chosen point. A random partition would have to realize
+all its blocks simultaneously. We now test that additional condition.
+
+\subsection{A hexagon and its boundary}
+Triangulate a regular hexagon of side $ns$ into $6n^2$ equilateral
+triangles of side $s$, where $n\ge2$. Include the centroids of all
+elementary triangles, and complete each of their configurations
+\eqref{eq:seven} by adjoining any missing $X_i$. Across an interior
+edge the missing corner is already a vertex of the adjacent triangle.
+An exterior point is added for each boundary edge. Thus there are
+\begin{equation}\label{eq:sizehex}
+ 3n(n+1)+1+6n^2+6n=9n^2+9n+1
+\end{equation}
+points. The first count follows by summing the $6j$ vertices in the
+$j$th hexagonal ring about the center. The exterior points form the
+next ring with its six corners omitted.
+
+For a labeling, form the following sum $W$.
+\begin{enumerate}
+\item For each unordered pair $p,q$ of original boundary vertices
+making an angle of at least $120^\circ$ at the hexagon center, include
+$1-D_{pq}$.
+\item For each elementary triangle and each vertex $Y_i$ include
+$\Delta(X_j,Y_i,X_k)$, counting identical midpoint tests only once.
+\item For each elementary triangle and each vertex $Y_i$ include
+$\Delta(X_i,G,Y_i)$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:hex}
+For every labeling, $W\ge1$.
+\end{lemma}
+
+\begin{proof}
+If a boundary pair from the first step has a common label, it
+contributes one. Otherwise all boundary occurrences of any label
+lie in an arc of angular length less than $120^\circ$. Indeed,
+unwrap the angles about one occurrence into $(-120^\circ,120^\circ)$.
+A span of at least $120^\circ$ would give a forbidden pair of extreme
+angles, since the span is strictly less than $240^\circ$.
+
+Represent a boundary label by the unit vector at the midpoint of
+its arc, and every other label by any unit vector in the same plane.
+Perturb the finitely many representatives slightly to avoid antipodal
+pairs. Interpolate them affinely on the triangulation using just the
+original vertices. Each boundary representative makes an angle less
+than $60^\circ$ with the radial direction of each of its vertices,
+which we can retain under perturbation. Successive boundary rays
+differ by at most $2\arcsin(1/(\sqrt3 n))<60^\circ$ by the inradius
+bound. On each edge, both position vectors and both representative
+vectors have positive projection on the angular bisector of its two
+rays. Straight-line interpolation between the boundary position map
+and the new boundary map therefore avoids zero.
+
+The interpolated map has winding number one about zero on the
+boundary, so it vanishes somewhere in the hexagon. A triangle
+containing such a zero has three different vertex labels, since the
+segment between any two of the chosen unit vectors avoids zero.
+Lemma~\ref{lem:chords} gives at least one positive surplus there.
+Even after removing repeated tests that surplus is counted once.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:separation}]
+Equation~\eqref{eq:cutcone} proves the first assertion. For radial
+disagreement data $d(r)$ the contribution to the expectation of $W$
+from its last two steps would be
+\begin{equation}\label{eq:hexD}
+\begin{split}
+ \cB_n(d,s)={}&(9n^2+9n-3)\,[2d(s)-d(2s)]\\
+ &+18n^2\,[d(s/\sqrt3)+d(2s/\sqrt3)-d(\sqrt3 s)].
+\end{split}
+\end{equation}
+In step two all three lattice directions occur at each original
+vertex except the six corners, where two occur. The count is
+$3(3n(n+1)+1)-6$. In step three $|Y_i-G|=s/\sqrt3$.
+
+Take $s=4R/(3n)$. All pairs in step one are at distance at least
+$2R$, since they have radii at least $\sqrt3 ns/2$ and angular
+separation at least $120^\circ$. Hence that step contributes zero
+for $d_R$. By \eqref{eq:cubicball},
+\begin{equation}\label{eq:hexball}
+ \cB_n(d_R,s)=\frac8n\left(1+\frac2{\sqrt3}\right)
+              +\frac8{n^2}-\frac8{3n^3}.
+\end{equation}
+The value is less than $0.982$ at $n=18$ and less than $0.650$ at
+$n=27$, for instance using $1/\sqrt3<57735027/10^8$. If all pair
+entries change by at most $\delta$, the sum increases by at most
+\[
+ [18n^2+3(9n^2+9n-3+18n^2)]\delta ,
+\]
+using $\binom{6n}{2}<18n^2$. At $n=27$, even with
+$\delta=1/210000$ the sum remains strictly less than one. Taking
+expectations in Lemma~\ref{lem:hex} and using \eqref{eq:sizehex}
+proves both assertions.
+\end{proof}
+
+\begin{corollary}\label{cor:diam}
+Let a stationary random labeling of $\R^3$ have cells of diameter
+at most $2R$ almost surely. Suppose the direction-averaged probability
+of disagreement over distance $r$ has an expansion
+$d(r)=c_1 r-c_2r^2+o(r^2)$ as $r\downarrow0$. Then
+\[
+                  c_2\ge 3/(224 R^2).
+\]
+\end{corollary}
+
+\begin{proof}
+Apply the test with an independent uniform rotation and
+$s=4R'/(3n)$, where $R'>R$. The boundary term vanishes and
+stationarity gives \eqref{eq:hexD}. The two brackets are respectively
+$2c_2s^2+o(s^2)$ and $4c_2s^2/3+o(s^2)$. Letting $n$ tend to infinity
+gives $42(4R'/3)^2c_2\ge1$. Send $R'$ down to $R$.
+\end{proof}
+
+The quadratic order occurs on the randomly translated cubic grid.
+For cube side $\ell$, its probability of agreement at displacement $v$
+is $\prod_j(1-|v_j|/\ell)_+$. Averaging over directions gives
+\[
+ d(r)=\frac{3r}{2\ell}-\frac{2r^2}{\pi\ell^2}
+                           +\frac{r^3}{4\pi\ell^3},\qquad r\le\ell.
+\]
+We do not assume the diameter condition in \eqref{eq:K}.
+
+
+
+\section{Finite windows and a strict isoperimetric gap}\label{sec:gap}
+
+We use the standard compactness, slicing, trace and coarea theorems
+for sets of finite perimeter, as in \cite{Maggi}. No regularity of
+an optimal foam will be needed.
+
+\subsection{The cost of closing a window}
+
+\begin{lemma}\label{lem:window}
+Let $m_L$ be the infimum of $L^{-3}\calP(\cE,Q_L)$ over partitions
+of $Q_L$ with each volume at most one. Finitely many labels suffice.
+For all real $L>0$,
+\begin{equation}\label{eq:window}
+ m_L\le K_3\le m_L+6/L.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Batch positive-volume pieces consecutively, closing a batch just
+before the next piece would violate the cap. Two successive completed
+batches have combined volume greater than one. There are finitely
+many batches, and a final infinite batch is allowed. Merging cannot
+increase summed relative variation, by the triangle inequality and
+lower semicontinuity. Packing disjoint open copies of the cube inside
+a large observation cube proves the first inequality, since the
+covered fraction tends to one.
+
+For integer $L$, repeat any finite capped window, with distinct
+labels in different copies. The seams cost at most $6/L$ per unit
+volume. If some volumes are deficient, reserve instead the windows
+on one lattice ray for supply and cut them into unit cubes. List the
+deficient labels of all unreserved windows in order of window distance
+from the origin, with ties broken arbitrarily. Their deficits form
+successive intervals covering the positive half-line. Indeed each
+positive deficit is bounded below for the fixed finite window. Assign
+each successive unit interval to one supply cube and use its subdivision
+as parallel slab cuts along the first coordinate. Give each slab to
+the requesting label. Every final volume is one, and each supply cube
+requires only boundedly many cuts. In an observation cube of side $H$
+the supply changes the total area by at most $O_L(H+1)$, with a
+constant depending on the chosen window. This proves the second
+inequality for integers. The construction permits disconnected labels.
+
+For a fixed real $L$ tile as much as possible of a large integer cube
+by complete copies of the window, aligned at one corner. Fill the
+remaining three strips by a unit grid with fresh labels for every
+piece. The strips and their seams cost at most order the square of
+the large side, including the case of very thin strips. Apply the
+integer result and let that side tend to infinity.
+\end{proof}
+
+\subsection{Near equality for a single cell}
+We include the compactness argument to keep the strict gap independent
+of constants in quantitative isoperimetry. For $0<|E|=v\le1$ write
+\[
+ \gamma(E)=\frac{P(E)}{cv}-1,\qquad
+ C_E(z)=\frac{|E\cap(E+z)|}{v}.
+\]
+The Euclidean isoperimetric inequality gives
+$\gamma(E)\ge v^{-1/3}-1\ge0$.
+
+\begin{lemma}\label{lem:compact}
+For any sequence with $0<|E_j|\le1$ and $\gamma(E_j)\to0$,
+\[
+ \sup_{z\in\R^3}\left|C_{E_j}(z)-C_{R_0}(|z|)\right|\longrightarrow0.
+\]
+\end{lemma}
+\begin{proof}
+The volumes tend to one and the perimeters to $c$. To prevent all
+mass from disappearing under local convergence, cut $E_j$ by a
+translated unit grid. Averaging over the translation bounds the
+sum of full perimeters after cutting by $P(E_j)+6|E_j|$ for some
+translation, by slicing and counting both traces. If $b_j$ is the
+largest piece volume, isoperimetry yields
+\[
+ c|E_j|b_j^{-1/3}\le c\sum_{\text{pieces }F}|F|^{2/3}
+           \le P(E_j)+6|E_j|.
+\]
+Thus we can translate the sets to retain a fixed positive mass in
+one fixed cube. From every subsequence extract a further subsequence
+converging locally in $L^1$ to a set $E$ of mass $v_*\in(0,1]$.
+
+For fixed $t>0$ cut at some radius in $(t,t+1)$ with cutting area
+at most $|E_j\cap(B_{t+1}\setminus B_t)|$. Such a generic cut exists
+by coarea. Applying isoperimetry separately inside and outside and
+using lower bounds for the two volumes gives
+\[
+ \begin{split}
+ P(E_j)+2|E_j\cap(B_{t+1}\setminus B_t)|
+ \ \ge\ c\bigl(&|E_j\cap B_t|^{2/3}\\
+              &+ (|E_j|-|E_j\cap B_{t+1}|)^{2/3}\bigr).
+ \end{split}
+\]
+First let $j\to\infty$ along the subsequence and then $t\to\infty$.
+We get $1\ge v_*^{2/3}+(1-v_*)^{2/3}$, forcing $v_*=1$.
+Convergence is now global in $L^1$. By lower semicontinuity and the
+equality case of isoperimetry, $E$ is a unit-volume ball up to null
+sets. For any $z$ the unnormalized overlaps differ by at most
+$2|E_j\mathbin{\triangle}E|$. Normalization adds at most $1-|E_j|$.
+The overlaps are translation invariant, so the asserted uniform
+convergence follows by the subsequence criterion.
+\end{proof}
+
+\begin{theorem}\label{thm:strict}
+For the unrestricted value in \eqref{eq:K}, $K_3>c$.
+\end{theorem}
+\begin{proof}
+Take finite capped windows with $L\to\infty$ and relative perimeter
+density tending to $K_3$, using Lemma~\ref{lem:window}. Extend each
+piece by the empty set outside the window. Its full perimeter includes
+its trace on the cube boundary. Summing all such traces gives $6L^2$.
+For a window with interior perimeter density $p$, let $v_i=|E_i|$
+and $\lambda_i=v_i/L^3$, omitting empty pieces. Then
+\begin{equation}\label{eq:avgdeficit}
+ \sum_i\lambda_i\gamma(E_i)=\frac{p+6/L}{c}-1.
+\end{equation}
+In particular $K_3\ge c$.
+
+Repeat the window with different labels in each copy and translate
+the entire configuration uniformly modulo the lattice. Here we use
+the capped pieces directly, without completing the volumes. On any
+finite sample this gives a random partition. Its probability of
+agreement at displacement $z$ is exactly
+\begin{equation}\label{eq:averageoverlap}
+                 \sum_i\lambda_i C_{E_i}(z).
+\end{equation}
+Indeed points lying in different copies always disagree. The
+integral for each piece is therefore its ordinary Euclidean overlap.
+
+If $K_3=c$, the nonnegative mean in \eqref{eq:avgdeficit} tends to
+zero. Given $\delta>0$, Lemma~\ref{lem:compact} bounds the uniform
+error of every term of \eqref{eq:averageoverlap} by $\delta$ when
+its deficit is below a fixed positive threshold. The remaining
+terms have total weight tending to zero and errors bounded by one.
+Thus \eqref{eq:averageoverlap} converges uniformly to
+$C_{R_0}(|z|)$. This contradicts Theorem~\ref{thm:separation}.
+\end{proof}
+
+\begin{remark}[A numerical version]\label{rem:numerical}
+The compactness proof can be quantified, although the resulting gap
+is small. By Figalli, Maggi and Pratelli
+\cite[Theorem~1.1 and (1.12)]{FMP}, for a ball $B_v$ of volume $v$
+one has
+\[
+ \inf_x |E\mathbin{\triangle}(x+B_v)|/v
+ \le C_3\sqrt{P(E)/(cv^{2/3})-1},\qquad
+ C_3=\frac{181\cdot3^7}{(2-2^{2/3})^{3/2}}<2\cdot10^6.
+\]
+The deficit under the root is at most $\gamma(E)$ for $v\le1$.
+Comparing normalized overlaps first to those of $B_v$, then to those
+of a concentric ball of volume one, costs at most
+\[
+ 2C_3\sqrt{\gamma(E)}+3(1-v)
+       \le 2C_3\sqrt{\gamma(E)}+9\gamma(E).
+\]
+The second comparison uses the $2(1-v)$ bound for the unnormalized
+difference and $1-v$ for normalization. Average this estimate in
+\eqref{eq:averageoverlap} and use Cauchy--Schwarz. Passing to the
+limit with $b=K_3/c-1$, the separation theorem gives
+\[
+              1/210000\le 2C_3\sqrt b+9b .
+\]
+In particular $b>10^{-24}$. This small constant quantifies the loss
+detected by the finite probability test and single-cell isoperimetry.
+\end{remark}
+
+\section{From smoothed labels to a partition}\label{sec:round}
+
+We now construct the weights of Theorem~\ref{thm:main}. In this and
+the following sections, $\dd x$ on $\tor$ denotes normalized volume,
+and perimeter densities on the torus are divided by $L^3$. Volumes
+in a cell cap are always physical volumes. For a finite measurable
+labeling $u$ of the torus define
+\begin{equation}\label{eq:D}
+ D(v)=\int_{\tor}\one_{\{u(x)\ne u(x+v)\}}\dd x,\qquad
+ d(r)=\E_{e\in S^2}D(re).
+\end{equation}
+All directions are uniform. We use the periodic lift even when the
+displacements or averaging balls are larger than the torus.
+The two-point function $D$ is subadditive, by translation invariance
+and the triangle inequality for label disagreement.
+
+\subsection{A sphere estimate}
+Write $f_i(x)$ for the fraction of label $i$ in $B_s(x)$ and
+$q_i(x)$ for its fraction on $\partial B_s(x)$. Both use the
+periodic lift with multiplicities. Define the radial density
+$\mu(t)=t/2$ on $(0,2)$, zero elsewhere, and put
+\begin{equation}\label{eq:Ns}
+ N_s=\frac3s\int_0^2 d(st)\mu(t)\dd t
+     =\frac3s\int_{\tor}\Big(1-\sum_iq_i^2\Big)\dd x .
+\end{equation}
+For the equality, the distance between two independent uniform unit
+sphere points has density $\mu$ since their scalar product is uniform
+on $[-1,1]$. Their difference is rotation invariant.
+
+\begin{lemma}\label{lem:sphere}
+Each $f_i$ is Lipschitz and
+\[
+             |\nabla f_i(x)|\le(3/s)q_i(x)(1-q_i(x))
+             \quad\text{for almost every }x.
+\]
+\end{lemma}
+\begin{proof}
+Differentiation of the ball convolution in the weak sense gives
+\[
+ \nabla f_i(x)=\frac3s\E_{e\in S^2} e\one_{\{u(x+se)=i\}} .
+\]
+This also gives a Lipschitz representative, which agrees with the
+continuous ball average. In any fixed direction the projection of
+$e$ is uniform on $[-1,1]$. Its integral over a set of normalized
+area $q$ is at most $\frac12\int_{1-2q}^1 t\dd t=q(1-q)$.
+Project in the gradient direction.
+\end{proof}
+
+\subsection{Common random clocks}
+Let $A,B$ be independent uniform unit sphere points and $C$ an
+independent uniform point of the unit ball. Write $T_s$ for the
+probability of three different labels at
+$x+sA,x+sB,x+sC$, with $x$ uniform on $\tor$ and independent.
+
+\begin{proposition}\label{prop:round}
+There exists a random labeling $\widetilde u$ using the same finite
+list of labels, with expected full perimeter density and expected
+fraction changed satisfying
+\begin{equation}\label{eq:round}
+ \E P_{\rm round}\le N_s+(3/s)T_s,\qquad
+ \E\int_{\tor}\one_{\{u\ne\widetilde u\}}\dd x\le2sN_s.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the exponential clocks of \cite{BNS}. Choose independent
+mean-one exponential variables $Z_i$ once for the entire torus.
+At $x$ choose the least ratio $Z_i/f_i(x)$, ignoring zero
+denominators. Ties may be broken by index. The selected label
+has distribution $(f_i(x))_i$.
+
+For two probability vectors $p,q$, the probability that the clocks
+return $i$ at both points is zero when $p_i q_i=0$. Otherwise it is
+\[
+ \frac{p_i q_i}{\sum_j\max(p_i q_j,q_i p_j)}
+       =\frac{p_i q_i}{q_i+b_i},\qquad
+ b_i=\sum_j(p_i q_j-q_i p_j)_+ .
+\]
+Indeed conditionally on $Z_i=z$, every other clock must exceed
+$z\max(p_j/p_i,q_j/q_i)$ for both choices to be $i$.
+A vanishing numerator gives probability zero. Since $q_i+b_i\ge p_i$,
+the loss from $p_i$ is at most $b_i$. Thus the probability of different
+labels is bounded by
+\[
+                  \sum_{i<j}|p_iq_j-p_jq_i|.
+\]
+Apply this to $f(x),f(x+re)$ and pass to the limit of difference
+quotients. The result is
+\begin{equation}\label{eq:clockper}
+\begin{split}
+ \E P_{\rm round}
+ &\le 2\int_{\tor}\sum_{i<j}|f_i\nabla f_j-f_j\nabla f_i|\dd x\\
+ &\le 2\int_{\tor}\sum_i(1-f_i)|\nabla f_i|\dd x .
+\end{split}
+\end{equation}
+For details, twice the disagreement equals the sum of absolute
+translation differences of all rounded indicators. Mollifying those
+indicators can only decrease the integral of this sum. Divide by
+$r$, average over directions and multiply by two. For the mollified
+indicators the limit gives the sum of their variations because
+$\E_e|e\cdot v|=|v|/2$. On the right use differentiability almost
+everywhere and the Lipschitz bounds for $f_i$. Lower semicontinuity
+and Fatou's lemma remove the mollifier on the left. This also proves
+finite perimeter almost surely.
+
+Use Lemma~\ref{lem:sphere} in \eqref{eq:clockper} and subtract $N_s$.
+The integrand left over, in units of $3/s$, is bounded by
+\[
+ \sum_i(1-2f_i)q_i(1-q_i)
+       =2\sum_{i<j}q_iq_j(1-f_i-f_j).
+\]
+The right side is the conditional probability of three different
+labels given $x$. This proves the first assertion. For the second,
+the marginal distribution of the selected label shows that the
+expected fraction changed is the average of $D$ over $B_s(0)$.
+The density of the radius divided by $s$ is $3t^2$ on $(0,1)$,
+bounded by $6\mu(t)$. Equation~\eqref{eq:Ns} gives the claim.
+\end{proof}
+
+
+\section{Removing the three-point term}\label{sec:radial}
+
+Use \eqref{eq:seven} with $Y_i=x+sU_i$ and $(U_1,U_2,U_3)=(A,B,C)$
+as in Proposition~\ref{prop:round}. Construct all seven points in the
+lift before reading their labels modulo the torus. Let $\nu$ be the
+sum of the three probability densities of the lengths $|U_j-U_k|$,
+one for each unordered pair. Let $\sigma$ be the sum of the three
+densities of $|U_i-(U_1+U_2+U_3)/3|$. Both have mass three.
+The first family gives the half-lengths of the midpoint chords in
+units of $s$. The second gives the shorter segments on the medians.
+
+\begin{lemma}\label{lem:radial}
+For $t>0$ the densities are
+\begin{equation}\label{eq:laws}
+\begin{split}
+ \nu(t)&=\mu(t)(1+6t-3t^2),\qquad \sigma(t)=tH(3t)/2,\\
+ H(w)&=
+ \begin{cases}
+  27(8w+6w^2-3w^3)/32,&0<w\le2,\\
+  9(4-w)^2(9w-6)/32,&2<w<4,\\
+  0,&\text{otherwise}.
+ \end{cases}
+\end{split}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For independent uniform sphere points of radii $b,d$ the distance
+has density $t/(2bd)$ on $(|b-d|,b+d)$. Integrating with one radius
+uniform in volume in the unit ball gives $3t^2(1-t/2)/2$ on $(0,2)$
+for the distance between a sphere and a ball sample. Adding two
+copies to $\mu$ gives $\nu$.
+
+For the second law let $Z$ be isotropic with radial density $\kappa t$
+on $[b,d]$, and put $p(w)=\Pr\{Z\in B_R(we)\}$, independent of the
+unit vector $e$. Conditioning on the radius gives for $w>0$
+\[
+ p(w)=\kappa\int_{[b,d]\cap[0,R-w]}t\dd t+
+       \frac{\kappa}{4w}\int_{[b,d]\cap[|w-R|,w+R]}
+                         (R^2-(t-w)^2)\dd t ,
+\]
+with empty intervals contributing zero. After adding an independent
+uniform radius-$R$ ball point, the radial density at $w$ is
+$3w^2p(w)/R^3$. For $2A-B-C$ take $Z=2A-B$ and
+$(\kappa,b,d,R)=(1/4,1,3,1)$. For $2C-A-B$ use $Z=A+B$ and
+$(\kappa,b,d,R)=(1/2,0,2,2)$, using symmetry under reflection.
+The two probabilities are as follows.
+\[
+\begin{array}{c|cc}
+ &0<w\le2&2<w<4\\ \hline
+ p_1(w)&w(3-w)/48&(4-w)^2(w-1)/(48w)\\
+ p_2(w)&1-w/4-w^2/24&(4-w)^2(w+2)/(24w)
+\end{array}
+\]
+Use the first law twice, the second once, then divide the lengths
+by three. The density change gives
+$H(w)=108w p_1(w)+(27/4)w p_2(w)$, as claimed.
+\end{proof}
+
+The surplus in a midpoint test with unit-scale half-length $t$
+has expectation $2d(st)-d(2st)$ after averaging direction and
+translation. On a median we get $d(st)+d(2st)-d(3st)$. For each
+pair, this follows by first integrating the common translation $x$,
+then using rotation invariance of the displacement. Hence by
+Lemma~\ref{lem:chords},
+\begin{equation}\label{eq:Ts}
+\begin{split}
+ T_s\le{}&\int_0^\infty \nu(t)[2d(st)-d(2st)]\dd t\\
+         &+\int_0^\infty \sigma(t)[d(st)+d(2st)-d(3st)]\dd t .
+\end{split}
+\end{equation}
+Both integrands are nonnegative by subadditivity. Put
+\begin{equation}\label{eq:k}
+\begin{split}
+ k(t)&=\mu(t)+2\nu(t)-\tfrac12\nu(t/2)
+                +\sigma(t)+\tfrac12\sigma(t/2)-\tfrac13\sigma(t/3),\\
+ Q_s&=\frac3s\int_0^4 k(t)d(st)\dd t .
+\end{split}
+\end{equation}
+Changing variables in \eqref{eq:Ts} and using
+Proposition~\ref{prop:round} gives a linear estimate using only
+pair disagreements,
+\begin{equation}\label{eq:Q}
+ \E P_{\rm round}\le Q_s,\qquad
+ N_s\le Q_s,\qquad
+ \E\int_{\tor}\one_{\{u\ne\widetilde u\}}\dd x\le2sN_s.
+\end{equation}
+The function $k$ has mass seven and first moment $4/3$. Indeed
+the triangle terms have zero first moment. It changes sign, so a
+positive bound for $d$ cannot yet be used in every term.
+
+\section{A nonnegative radial weight and its range of exponents}
+\label{sec:positive}
+
+For $a,\beta>0$ mix scales with probability density
+$w_{a,\beta}(s)=\beta a^\beta s^{-1-\beta}$ on $s\ge a$.
+Define
+\begin{equation}\label{eq:kernel}
+ F_\beta(v)=\int_0^v t^{1+\beta}k(t)\dd t,\qquad
+ J_{a,\beta}(r)=3\beta a^\beta r^{-2-\beta}F_\beta(r/a),\quad r>0 .
+\end{equation}
+By the changes of variables $r=st$ and $t=r/s$,
+\begin{equation}\label{eq:mix}
+ \cE_{a,\beta}(u):=\int_0^\infty J_{a,\beta}(r)d(r)\dd r
+                  =\int_a^\infty w_{a,\beta}(s)Q_s\dd s.
+\end{equation}
+These integrals converge absolutely, since $d\le1$ and $k$ is
+integrable with compact support. The first moment can be computed
+in the same way, also absolutely. Thus
+\begin{equation}\label{eq:momJ}
+ \int_0^\infty J_{a,\beta}(r)\dd r
+        =\frac{21\beta}{(1+\beta)a},\qquad
+ \int_0^\infty rJ_{a,\beta}(r)\dd r=4.
+\end{equation}
+
+\begin{theorem}\label{thm:range}
+There is a unique $\beta_*>0$ such that for every $a>0$
+\[
+ J_{a,\beta}\ge0\ \text{on }(0,\infty)
+       \quad\Longleftrightarrow\quad 0<\beta\le\beta_*,
+ \qquad \frac{17}{122}<\beta_*<\frac6{43}.
+\]
+The exponent $\beta$ is taken positive throughout. The threshold
+is the zero of $\int_0^4 t^{1+\beta}k(t)\dd t$.
+\end{theorem}
+
+\begin{proof}
+Write $m_f(\alpha)=\int_0^\infty t^\alpha f(t)\dd t$ and set
+$\alpha=1+\beta$. By \eqref{eq:k},
+\begin{equation}\label{eq:moment}
+ m_k(\alpha)=m_\mu(\alpha)
+ -(2^\alpha-2)m_\nu(\alpha)
+ -(3^\alpha-1-2^\alpha)m_\sigma(\alpha).
+\end{equation}
+For $v\ge4$, $F_\beta(v)=m_k(\alpha)$. We show that nonnegativity
+of this number suffices.
+
+On $0<t<2$ the part of $k$ involving $\mu,\nu$, divided by $\mu(t)$,
+equals $11/4+45t/4-93t^2/16$, at least two by concavity. Also
+$0\le H\le18$. For example, the Bernstein coefficients of the two
+cubic pieces on their respective intervals are
+\[
+ (0,9/2,63/4,27/2),\qquad (27/2,45/4,0,0).
+\]
+These are the coefficients in the nonnegative basis
+$\binom3j z^j(1-z)^{3-j}$ after scaling the interval to $[0,1]$.
+The negative $\sigma$ term divided by $\mu(t)$ has magnitude
+$H(t)/9\le2$. Thus $k\ge0$ on this first range.
+
+For $v\ge2$ the full $\mu$ moment is present. At base length $t$
+the two multipliers of $t^\alpha\nu(t)$ and $t^\alpha\sigma(t)$
+in $F_\beta(v)$ are respectively
+\[
+ \begin{split}
+  2\one_{\{t\le v\}}-2^\alpha\one_{\{2t\le v\}},\\
+  \one_{\{t\le v\}}+2^\alpha\one_{\{2t\le v\}}
+                         -3^\alpha\one_{\{3t\le v\}} .
+ \end{split}
+\]
+Each is at least its value when all indicators equal one. This
+uses $\alpha>1$, since a negative term occurs only when all its
+positive terms are already present. Hence $F_\beta(v)\ge m_k(\alpha)$
+for $v\ge2$.
+
+For uniqueness divide \eqref{eq:moment} by $m_\mu(\alpha)$.
+Each subtracted term in this ratio increases strictly from zero
+without bound for $\alpha>1$. Indeed $m_\mu=2^{\alpha+1}/(\alpha+2)$
+has logarithmic derivative $\log2-1/(\alpha+2)$. Log-convexity
+of moments, by H\"older's inequality, bounds the logarithmic derivative
+of $m_f$ at $\alpha\ge1$ below by $\log(m_f(1)/m_f(0))$ for
+$f=\nu,\sigma$. Their mean lengths are $56/45$ and $13/18$,
+respectively. The logarithmic derivatives of $2^\alpha-2$ and
+$3^\alpha-1-2^\alpha$ exceed $\log2$ and $\log3$, respectively.
+Thus the two ratios have logarithmic derivatives bounded below by
+$\log(56/45)$ and $\log(13/12)$, both positive.
+
+For the numerical bracket we give closed forms as well as rational
+checks. With $p=\alpha+2$, integrate \eqref{eq:laws} to get
+\begin{equation}\label{eq:closed}
+\begin{split}
+ \frac{m_\nu}{m_\mu}&=1+\frac{12p}{(p+1)(p+2)},\\
+ \frac{m_\sigma}{m_\mu}
+ &=\frac{27}{(p+1)(p+2)(p+3)}
+    \frac{(6-p)+2(5p-3)2^p}{3^p}.
+\end{split}
+\end{equation}
+For the second expression substitute $w=3t$ in $m_\sigma$,
+integrate the two cubics against $w^{p-1}$, and use
+$m_\mu=2^{p-1}/p$. In particular the mean lengths used above
+follow at $\alpha=1$.
+
+In Table~\ref{tab:root}, $b_j$ denotes the integer part of
+$10^{14}j^\beta$. For $\beta=u/v$ the bounds on these two powers
+are certified by
+\[
+               b_j^v<10^{14v}j^u<(b_j+1)^v .
+\]
+In \eqref{eq:closed} replace $2^p,3^p$ by $8\cdot 2^\beta$ and
+$27\cdot 3^\beta$. All numerators there are positive on the
+displayed rows. Use the lower numerator and upper denominator for
+a lower ratio, and the opposite choices for the upper ratio.
+Interval substitution in \eqref{eq:moment}, factoring out
+$m_\mu=4\cdot 2^\beta/p$, gives the last column. The two opposite
+signs prove the bracket.
+\begin{table}[htbp]
+\centering\small
+\caption{Integer bounds for the moment test. The last column gives
+an open interval.}\label{tab:root}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\beta$ & $b_2$ & $b_3$ & $10^9m_k(1+\beta)$\\
+\midrule
+$1/8$    & 109050773266525 & 114720269043987 & $(148536239,148536240)$\\
+$17/122$ & 110140438874718 & 116542440744446 & $(1605673,1605674)$\\
+$6/43$   & 110154992549610 & 116566849506354 & $(-363040,-363039)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{proof}
+
+\begin{remark}[An elementary check at $\beta=1/8$]
+The second moments of $\nu,\sigma$ are $26/5$ and $26/15$, by
+independence and $\E|C|^2=3/5$. Each has mass three. At $\alpha=9/8$
+concavity gives
+\[
+ m_\nu\le3(26/15)^{9/16}<4.10,\qquad
+ m_\sigma\le3(26/45)^{9/16}<2.21.
+\]
+Use $m_\mu>1.39$, $2^\alpha-2<0.182$ and
+$3^\alpha-1-2^\alpha<0.262$, each checked by integer powers.
+Equation~\eqref{eq:moment} then gives $m_k>0.06$.
+\end{remark}
+
+\begin{proposition}[Scope of the threshold]\label{prop:threshold}
+Keep the smoothing, the three-point sampling law, the estimate
+\eqref{eq:round} and the power mixture fixed. In place of $S$ in
+\eqref{eq:chords} one may choose, for each sampled configuration,
+any homogeneous linear majorant on the same seven points satisfying
+the hypotheses of Theorem~\ref{thm:optimal}. Assume the coefficients
+are measurable, independent of the scale after rescaling to unit
+size, and integrable, and use a common uniform rotation. Such a
+substitution cannot produce a nonnegative radial weight for
+$\beta>\beta_*$.
+\end{proposition}
+\begin{proof}
+The sampled triangle is noncollinear almost surely. On the formal
+pair data $\ell_{pq}^{1+\beta}$ every one of its six collinear
+surpluses is negative. Theorem~\ref{thm:optimal} therefore forces
+the substituted functional to have value at most
+$S(\ell^{1+\beta})$ on those data. This comparison holds before
+averaging. The modified signed measure of lengths in \eqref{eq:k}
+thus has $(1+\beta)$-moment at most $m_k(1+\beta)$.
+All pair lengths are bounded by four since the $Y$ points are
+within the triangle of the $X$ points and
+$|X_i-X_j|=2|Y_i-Y_j|$. The change of variables in \eqref{eq:mix}
+works also for a finite signed measure in place of $k(t)\dd t$.
+For $r>4a$ the entire moment occurs in \eqref{eq:kernel}, so the
+weight there is negative above $\beta_*$.
+\end{proof}
+
+In particular the sharpness refers to the linear bounds on this
+configuration and the stated mixture. Other configurations, rounding
+rules and mixtures are outside the assertion.
+
+
+\section{A finite capacitated graph}\label{sec:finite}
+
+Fix $0<\beta\le\beta_*$, $a>0$, and $L,m$ as in
+Section~\ref{sec:intro}. Denote the grid site containing $x$ by
+$b(x)$, using half-open cubes. For distinct sites $i,j$ put
+\begin{equation}\label{eq:edge}
+ w_{ij}=\int_0^\infty J_{a,\beta}(r)
+    \Pr\big\{\{b(x),b(x+re)\}=\{i,j\}\big\}\dd r ,
+\end{equation}
+where $x$ is uniform on $\tor$ and $e$ uniform on $S^2$ independently.
+Both orientations are included in this single weight. For the
+piecewise constant extension $u$ of a grid labeling, the sum of
+the weights over unordered pairs with different labels is precisely
+$\cE_{a,\beta}(u)$ in \eqref{eq:mix}. The cap of $m^3$ sites is
+equivalent to the physical volume cap one.
+
+\subsection{From a window to the graph}
+
+\begin{lemma}\label{lem:lower}
+The minimum on the graph satisfies
+\[
+ M_\beta\le
+ \left(1+\frac{63\beta}{2(1+\beta)}\frac ha\right)K_3+6/L.
+\]
+\end{lemma}
+\begin{proof}
+For any finite BV partition of the torus of full perimeter density
+$P$, the translation estimate in direction $e$ bounds twice the
+disagreement $D(re)$ by $r$ times the summed directional variations
+per volume. This follows by integration along segments for smooth
+functions and positive mollification for BV. Averaging over $e$,
+using $\E_e|e\cdot v|=|v|/2$, gives $d(r)\le rP/4$.
+Nonnegativity and the first moment in \eqref{eq:momJ} yield
+\begin{equation}\label{eq:BVbound}
+                      \cE_{a,\beta}(u)\le P.
+\end{equation}
+
+Take a finite capped partition of $Q_L$ with interior perimeter
+density $p$. Identifying opposite faces costs at most $6/L$.
+For each grid cube $B$ and each label $i$ let $a_{Bi}$ be the
+fraction of $B$ carrying this label. The matrix has row sums one
+and column sums at most $m^3$. Minimize the cost with entries
+$1-a_{Bi}$ among all nonnegative matrices with these same row sums
+and column caps. There is an integral optimum. To see this, add a
+dummy row of zero costs for the unused integer total capacity.
+Require the resulting column sums to equal $m^3$. In an extreme
+point the bipartite graph of positive entries has no cycle, since
+a small alternating perturbation on a cycle preserves the margins.
+Removing leaves successively shows that all entries are integers.
+
+The integral assignment has cost at most that of the fractional
+matrix. Its disagreement fraction with the original labeling is at
+most
+\begin{equation}\label{eq:gridmix}
+ (Lm)^{-3}\sum_B\Big(1-\sum_i a_{Bi}^2\Big)\le 3hp/4.
+\end{equation}
+For the second inequality, twice $|B|a_{Bi}(1-a_{Bi})$ is the
+integral of the absolute deviation of the indicator from its mean
+in $B$. For a BV function on a cube this integral is bounded by
+$h/2$ times the sum of the three coordinate variations. Indeed,
+compare values at two uniform points by changing one coordinate at
+a time. On a slice, the weight of the variation at position $t$
+is $2t(h-t)/h\le h/2$ after integrating and normalizing one point.
+Slicing and summing gives the claim since each coordinate variation
+is at most the full variation.
+
+Each of the two endpoints may have changed its label. Equations
+\eqref{eq:momJ}, \eqref{eq:BVbound} and \eqref{eq:gridmix} therefore
+give
+\[
+ M_\beta\le p+6/L+\frac{3hp}{2}
+                    \frac{21\beta}{(1+\beta)a}.
+\]
+Let $p$ tend to $m_L$ and use Lemma~\ref{lem:window}.
+\end{proof}
+
+\subsection{From the graph to a window}
+
+\begin{lemma}\label{lem:upper}
+For any finite measurable labeling of $\tor$ with each volume at
+most one,
+\[
+       \cE_{a,\beta}(u)+6/L
+          \ge \left(1-\frac{(36a)^\beta}{1-2\beta}\right)K_3 .
+\]
+\end{lemma}
+\begin{proof}
+At a fixed $s>0$ apply the rounding from Proposition~\ref{prop:round}.
+Suppose a realization changes a fraction $b$ of the total volume.
+The sum of all positive volume increases divided by $L^3$ is at
+most $b$. For $\tau>0$ the fraction occupied by rounded labels of
+volume above $1+\tau$ is therefore at most $(1+1/\tau)b$, since each
+started with volume at most one.
+
+Split just those labels by a uniformly translated unit grid on the
+torus. This grid fits because $L$ is an integer. Give each piece
+a fresh label. In each coordinate direction the expected cutting
+area equals the volume of the labels being split, by slicing.
+The two traces on a cut therefore add at most $6(1+1/\tau)b$ in
+expected perimeter density. All volumes are now at most $1+\tau$.
+
+Cut open a generic fundamental cube, preserving the interior
+perimeter density. Scale lengths by $(1+\tau)^{-1/3}$ to restore
+the cap. Lemma~\ref{lem:window} applies at this new real side
+length. Scaling the resulting inequality back, taking expectations
+and using \eqref{eq:Q} gives
+\[
+ K_3/(1+\tau)^{1/3}
+       \le Q_s+6/L+12(1+1/\tau)sN_s .
+\]
+Set $\tau=6\sqrt s$ and use $N_s\le Q_s$. It follows that
+\begin{equation}\label{eq:repair}
+               Q_s\ge (1-6\sqrt s)_+K_3-6/L.
+\end{equation}
+Indeed the coefficient of $K_3$ before weakening is
+$(1+6\sqrt s)^{-1/3}/(1+2\sqrt s+12s)$. For $\sqrt s\le1/6$
+it is at least $1-4\sqrt s-12s\ge1-6\sqrt s$.
+For larger $s$, nonnegativity suffices. Finally, splitting at
+$1/36$ for $a<1/36$, and using $\beta<1/2$, gives
+\[
+ \int_a^\infty w_{a,\beta}(s)\min(1,6\sqrt s)\dd s
+                  \le \frac{(36a)^\beta}{1-2\beta}.
+\]
+For $a\ge1/36$ the bound is immediate. Integrating
+\eqref{eq:repair} and using \eqref{eq:mix} finishes the proof.
+\end{proof}
+
+\subsection{Accuracy and finite evaluation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemmas~\ref{lem:lower} and \ref{lem:upper} give \eqref{eq:main},
+the latter applied to a minimizing grid assignment. By
+Theorem~\ref{thm:range} the comparison holds on the whole stated
+range of exponents and, more generally, for $0<\beta\le\beta_*$.
+At $\beta=1/8$ it takes the particularly simple form
+\[
+ \frac{M_{1/8}-6/L}{1+7h/(2a)}
+      \le K_3\le
+ \frac{M_{1/8}+6/L}{1-\frac43(36a)^{1/8}} .
+\]
+
+For either exponent in Theorem~\ref{thm:main} let $0<\eta\le1/4$,
+and choose
+\begin{equation}\label{eq:mesh}
+ a=\eta^{1/\beta}/36,\qquad
+ L=\lceil1/\eta\rceil,\qquad m=\lceil1/(\eta a)\rceil.
+\end{equation}
+The unit cube partition and \eqref{eq:BVbound} give $M_\beta\le6$.
+At $\beta=1/8$ the upper endpoint exceeds $M_\beta$ by at most
+$21\eta$ and the lower one falls below it by at most $27\eta$.
+At $\beta=17/122$ use
+\[
+ \frac{1}{1-2\beta}=\frac{61}{44}<\frac75,\qquad
+ \frac{63\beta}{2(1+\beta)}=\frac{1071}{278}<4.
+\]
+The corresponding errors are at most $23\eta$ and $30\eta$.
+The number of vertices is $(Lm)^3=O(\eta^{-3(2+1/\beta)})$.
+The exponents are $30$ and $6+366/17=468/17$, respectively.
+
+We spell out the finite computation, since the radial weights are
+defined by integrals. For a given displacement $v$, $D(v)$ is the
+tensor-product linear interpolation of the discrete disagreement
+fractions at the eight neighboring grid displacements. Indeed,
+condition on the location of $x$ within its grid cube. The three
+coordinates of the fractional part are independent and uniform.
+Thus each coordinate slope is bounded in magnitude by $1/h$,
+uniformly over all assignments.
+
+Integrate this interpolation against $J_{a,\beta}(|v|)/(4\pi|v|^2)$
+on $\R^3$. The contribution outside radius $R$ is at most $4/R$
+by \eqref{eq:momJ}. Near zero, the first polynomial piece of $k$
+in \eqref{eq:kernel} gives a computable bound on the removed mass
+tending to zero. In fact $k(t)=O(t)$ there and $J_{a,\beta}(r)=O_a(r)$.
+On the remaining compact annulus, use rational boxes and outward
+intervals for the finitely many polynomial integrals, rational
+powers and $\pi$. The spherical boundaries can be covered by boxes
+of arbitrarily small total volume. The weights and interpolation
+are continuous on the annulus with explicit bounds, so refinement
+gives arbitrarily small uniform error. Alternatively evaluate
+\eqref{eq:edge} by the same interpolation for each pair and distribute
+the error tolerance over the finitely many pairs. For the rational
+choices of $\beta,\eta$ here the ceilings in \eqref{eq:mesh} can be
+decided by integer powers.
+
+For example, take rational $\eps>0$,
+$\eta=\min(1/4,\eps/120)$, and enclose the minimum by enumerating
+the assignments with error at most $\eps/6$ on either side. The
+reciprocal of the upper denominator in \eqref{eq:main} is at most
+$8/5$, and that of the lower denominator is at most one. Thus
+the width including those two errors is bounded by
+\[
+                53\eta+(1+8/5)\eps/6<\eps .
+\]
+This leaves room to enclose the final endpoints by rationals. The
+construction certifies a value interval without identifying an
+optimal partition of space.
+\end{proof}
+
+\subsection{The graph at the threshold}
+
+\begin{corollary}\label{cor:sparse}
+Put $\theta=3(2+1/\beta_*)$, so
+$55/2<\theta<468/17$. For rational $\eps>0$ tending to zero the
+comparison can be carried out with one nonnegative rationally weighted
+graph on $O(\eps^{-\theta})$ vertices, each with at most
+$O(\eps^{-3})$ neighbors. The graph and its block cap admit an
+encoding of length $O(\eps^{-\theta-3}\log(1/\eps))$ bits.
+\end{corollary}
+\begin{proof}
+The defining moment is zero at $\beta_*$. Consequently
+$F_{\beta_*}(v)=0$ for $v\ge4$, and
+\begin{equation}\label{eq:cutoff}
+                    J_{a,\beta_*}(r)=0\quad(r\ge4a).
+\end{equation}
+All chord lengths beyond $4a$ disappear from the graph even though
+the distribution of smoothing scales in \eqref{eq:mix} has no upper
+cutoff.
+
+One can enclose $\beta_*$ to arbitrary precision. Search rational
+pairs in the interval of Theorem~\ref{thm:range} with the desired
+separation or less and strictly opposite moment signs. Dovetail the
+interval computations using \eqref{eq:moment} and \eqref{eq:closed}.
+Strict monotonicity after normalization guarantees a successful pair,
+without having to decide whether an individual trial exponent is the
+root. In particular no assumption of algebraicity is needed.
+
+With $\eta=\min(1/4,\eps/120)$ choose a rational $a$ satisfying
+\[
+       \eta^{1/\beta_*}/72<a<\eta^{1/\beta_*}/36.
+\]
+This is possible by enclosing the exponent and then the powers at
+rational endpoints. Use $m,L$ as in \eqref{eq:mesh}. Then $h$ is
+between $\eta a/2$ and $\eta a$, and $(Lm)^3=O(\eta^{-\theta})$.
+The proof of \eqref{eq:main} still gives width at most $53\eta$,
+since $\beta_*<1/7$ implies $1/(1-2\beta_*)<7/5$ and
+$63\beta_*/(2(1+\beta_*))<4$.
+
+By \eqref{eq:cutoff} an edge can have positive weight only if the
+torus distance between the two cube centers is at most
+$4a+\sqrt3 h$. A lattice point count in this ball bounds the number
+of possible neighbors by $O((1+a/h)^3)=O(\eta^{-3})$. Let $E$ be the
+number of candidate unordered pairs, enlarged to one if necessary.
+Approximate each weight by a nonnegative dyadic rational with error
+at most $\eps/(6E)$. The interval procedure above applies, using
+enclosures for $\beta_*$ in the piecewise power integrals. On any
+compact annulus the expressions are continuous in the exponent,
+and the near-zero estimate is uniform over the bracket in
+Theorem~\ref{thm:range}. Each weight is at most the total mass
+in \eqref{eq:momJ}, less than $3/a$. Thus
+$O(\log(1/\eps))$ bits suffice for each weight and each vertex index.
+The perturbation of every multicut cost is at most $\eps/6$.
+The same width calculation as for Theorem~\ref{thm:main} finishes
+the proof.
+\end{proof}
+
+\section{The loss from fractional covers}\label{sec:relax}
+
+Assign a variable $\lambda_B$ to every nonempty block $B$ of at most
+$m^3$ sites, and impose
+\[
+       \lambda_B\ge0,\qquad \sum_{B\ni i}\lambda_B=1
+       \quad\text{for each site }i .
+\]
+Integer variables specify exactly the admissible partitions. With
+real variables the pair disagreement is
+\begin{equation}\label{eq:frac}
+ d_{ij}=1-\sum_{B\ni i,j}\lambda_B
+       =\frac12\sum_B\lambda_B
+                |\one_{\{i\in B\}}-\one_{\{j\in B\}}|.
+\end{equation}
+In particular, this model already enforces all homogeneous linear
+inequalities on cuts. It gives a distribution on the possible
+blocks of each site with the exact size cap.
+
+\begin{proposition}\label{prop:frac}
+Let $L\ge2$, $r=R_0-\sqrt3h/2>0$, and $2ca\le1$. For every
+$0<\beta\le\beta_*$, the minimum with \eqref{eq:frac} satisfies
+\begin{equation}\label{eq:fracbr}
+ (c-6/L)\left(1-\frac{(2ca)^\beta}{1-\beta}\right)
+ \le \mfr \le
+ \frac3r\left(1+\frac{21\sqrt3\beta h}{4(1+\beta)a}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For the upper bound, to each center $z$ on the torus assign the
+block of all grid centers within torus distance $r$ of $z$. The
+corresponding union of cubes lies within a ball of radius $R_0$.
+It obeys the cap, since such a ball embeds in the torus. Weight
+each nonempty block by the physical volume of centers producing
+it divided by $|B_r|$. The coverage condition holds because the
+centers including a fixed site form a radius-$r$ ball.
+
+For a pair of sites and any lifted displacement $v$ between their
+centers, the disagreement in \eqref{eq:frac} is at most
+$3|v|/(4r)$. Indeed the intersection of the two torus balls contains
+the projection of their Euclidean intersection for this lift, and
+each ball projects injectively up to null sets. Now use
+\eqref{eq:cubicball}. Replacing two arbitrary points of grid cubes
+by the corresponding centers costs at most $\sqrt3 h$ in length.
+Integrating this bound with \eqref{eq:momJ} proves the upper estimate.
+
+For the lower estimate view $B$ as its union of grid cubes. Extend
+the pair disagreement to displacements by
+\[
+ D(v)=\frac12\sum_B\lambda_B
+            \int_{\tor}|\one_B(x)-\one_B(x+v)|\dd x .
+\]
+The functions $d,N_s,Q_s$ and the objective in \eqref{eq:mix}
+are linear in $D$. Applying the triangle inequalities to each
+binary partition separately gives $Q_s\ge N_s$.
+Let $f_B$ be the radius-$s$ ball average of $\one_B$. Apply
+Lemma~\ref{lem:sphere} to each binary partition, accounting for
+the factor $1/2$ and its two labels. This gives
+\[
+           N_s\ge\sum_B\lambda_B\int_{\tor}|\nabla f_B|\dd x.
+\]
+We claim for a single block that
+\begin{equation}\label{eq:single}
+ \int_{\tor}|\nabla f_B|\dd x+\frac6L\int_{\tor}f_B\dd x
+                           \ge c\int_B f_B\dd x .
+\end{equation}
+Cut at a uniformly translated fundamental cube and extend the
+restriction of $f_B$ by zero outside. The expected extra variation
+divided by $L^3$ is $6/L$ times its normalized mean. At level $t$,
+Euclidean isoperimetry bounds the perimeter of the superlevel set
+$A_t$ from below by $c|A_t|^{2/3}$ using physical volume.
+This is at least $c|A_t\cap B|$ since $|B|\le1$ in the cut cube.
+Integrate in $t$ by coarea, divide by $L^3$ and average the cut to
+obtain \eqref{eq:single}.
+
+The weighted sum of $\int_{\tor}f_B\dd x$ is one. By translation
+invariance the weighted sum of $\int_B(1-f_B)\dd x$ is the average
+of $D$ over $B_s(0)$ in displacement space. As in the proof of
+Proposition~\ref{prop:round} this is at most $2sN_s$. Hence
+\[
+                 Q_s\ge N_s\ge\frac{c-6/L}{1+2cs}.
+\]
+Finally mix over $s$ as in \eqref{eq:mix}. The mean of
+$\min(1,2cs)$ is bounded by $(2ca)^\beta/(1-\beta)$, by splitting
+at $s=1/(2c)$. This proves \eqref{eq:fracbr}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mainrel}]
+At $\beta=1/8$ the factors in parentheses in \eqref{eq:fracbr}
+are $1-\frac87(2ca)^{1/8}$ and $1+7\sqrt3 h/(12a)$.
+For either fixed exponent of Theorem~\ref{thm:main} the bounds
+converge to $c$, while \eqref{eq:main} gives $M_\beta\to K_3$.
+Theorem~\ref{thm:strict} gives strict positivity of the limiting gap.
+\end{proof}
+
+The cap on every individual block survives the relaxation. The
+missing condition is that all chosen blocks coexist in a partition.
+Theorem~\ref{thm:separation} detects this difference with a finite
+linear inequality on pair probabilities. Determining the optimal
+foam and obtaining an efficient bound on the full graph minimum
+remain open here.
+
+\section{Arithmetic checks}\label{sec:checks}
+
+Two accompanying standard-library programs can be run in the
+directory of this paper with assertions enabled.
+\begin{verbatim}
+python3 -B verify.py
+python3 -B sharp.py
+\end{verbatim}
+The first checks all $877$ partitions of seven points, reconstructs
+the two hexagonal tests with integer lattice coordinates, checks the
+kernel arithmetic and tests the clock inequalities on $2025$ pairs
+of probability vectors. It also evaluates bounds for the mixed
+objective on two particular $4096$-vertex assignments, one using
+the A15 sites from the project's \file{proofs/exact.py}. These
+assignments are tests of the objective, with no claim of optimality.
+The second program checks collinearity and the two single-failure
+examples in Theorem~\ref{thm:optimal}. It integrates $k$ directly
+on the intervals with endpoints $0,2/3,4/3,2,8/3,4$, providing a
+second calculation for Table~\ref{tab:root} independent of the
+closed expressions \eqref{eq:closed}. The finite arithmetic can
+also be checked from the formulas in the text.
+
+\subsection{Two test assignments}
+In both tests $L=2$, $h=1/8$, $\beta=1/8$ and $a/h=2^{-40}$.
+One assignment gives the eight unit cubes. For the other, take the
+eight A15 sites, given in doubled coordinates modulo four by
+\[
+ (0,0,0),\ (2,2,2),\ (1,0,2),\ (3,0,2),\
+ (2,1,0),\ (2,3,0),\ (0,2,1),\ (0,2,3).
+\]
+At each cube center minimize squared periodic distance in physical
+coordinates, adding $1/100$ to the score of each of the last six sites.
+Resolve ties by the displayed order. While a block exceeds $512$ sites,
+transfer one cube from an oversized to a deficient block at minimum
+score increase, breaking ties by cube index and then destination index
+in lexicographic order. This takes $64$ transfers. The resulting
+perimeters in Table~\ref{tab:examples} are those of the staircase
+surfaces on the grid.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Full perimeter density and bounds on the mixed objective
+for two fixed grid partitions.}\label{tab:examples}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Assignment&Perimeter density&$\cE_{a,1/8}$\\
+\midrule
+Unit cubes&$6$&$[5.978954,5.991334]$\\
+A15 grid&$1835/256$&$[7.142292,7.154673]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $x,y,z$ be the mean disagreement fractions for the $6,12,8$
+oriented grid displacements to face, edge and corner neighbors,
+respectively. For $0\le b=r/h\le1$, trilinear interpolation gives
+\[
+ d(r)=\tfrac32 xb+(2y-4x)b^2/\pi+(3x-3y+z)b^3/(4\pi).
+\]
+Indeed the spherical means of $|e_1|,|e_1e_2|,|e_1e_2e_3|$ are
+$1/2,2/(3\pi),1/(4\pi)$, by polar coordinates. For $j=1,2,3$
+integrate the three powers by parts in \eqref{eq:kernel} to obtain
+\[
+ \int_0^h(r/h)^j J_{a,1/8}(r)\dd r
+ =\frac{3}{h(8j-9)}
+    \left[(a/h)^{1/8}F_{1/8}(4)-(a/h)^{j-1}m_k(j)\right].
+\]
+Here $h\ge4a$ and the three moments $m_k(j)$ are
+$4/3,-46/3,-1054/15$. The contribution above $h$ lies between zero
+and the tail mass $(a/h)^{1/8}F_{1/8}(4)/(3h)$. These bounds, using
+$0.14853<F_{1/8}(4)<0.14854$, suffice for the enclosures in the table.
+
+\begin{thebibliography}{99}
+
+\bibitem{BNS} N.~Buchbinder, J.~Naor and R.~Schwartz,
+\emph{Simplex partitioning via exponential clocks and the multiway cut problem},
+Proceedings of the 45th Annual ACM Symposium on Theory of Computing,
+2013, 535--544.
+\href{https://doi.org/10.1145/2488608.2488675}{doi:10.1145/2488608.2488675}.
+
+\bibitem{EO} S.~Esedo\u{g}lu and F.~Otto,
+\emph{Threshold dynamics for networks with arbitrary surface tensions},
+Comm. Pure Appl. Math. \textbf{68} (2015), 808--864.
+\href{https://doi.org/10.1002/cpa.21527}{doi:10.1002/cpa.21527}.
+
+\bibitem{FMP} A.~Figalli, F.~Maggi and A.~Pratelli,
+\emph{A mass transportation approach to quantitative isoperimetric inequalities},
+Invent. Math. \textbf{182} (2010), 167--211.
+\href{https://doi.org/10.1007/s00222-010-0261-z}{doi:10.1007/s00222-010-0261-z}.
+
+\bibitem{GTS} N.~Garc\'ia Trillos and D.~Slep\v{c}ev,
+\emph{Continuum limit of total variation on point clouds},
+Arch. Ration. Mech. Anal. \textbf{220} (2016), 193--241.
+\href{https://doi.org/10.1007/s00205-015-0929-z}{doi:10.1007/s00205-015-0929-z}.
+
+\bibitem{Maggi} F.~Maggi, \emph{Sets of Finite Perimeter and Geometric
+Variational Problems}, Cambridge Studies in Advanced Mathematics,
+vol.~135, Cambridge University Press, 2012.
+\href{https://doi.org/10.1017/CBO9781139108133}{doi:10.1017/CBO9781139108133}.
+
+\bibitem{Morgan} F.~Morgan,
+\emph{Existence of least-perimeter partitions}, 2007.
+\href{https://arxiv.org/abs/0711.4228}{arXiv:0711.4228}.
+
+\bibitem{WP} D.~Weaire and R.~Phelan,
+\emph{A counter-example to Kelvin's conjecture on minimal surfaces},
+Philos. Mag. Lett. \textbf{69} (1994), 107--110.
+\href{https://doi.org/10.1080/09500839408241577}{doi:10.1080/09500839408241577}.
+
+\end{thebibliography}
+\end{document}

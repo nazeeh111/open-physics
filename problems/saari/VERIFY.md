@@ -14,9 +14,45 @@ These use only the standard library. The first encloses two exact roots, the sec
 
 ## Lean 4
 
-Use the [pinned project and replay instructions](lean/README.md). The ordinary build checks module boundaries. The final command puts the sources into one file and checks it again against Mathlib without importing compiled Saari modules. Compare the [axiom report](lean/axioms.txt). The report covers 23 project files and 63 declarations. Its three axioms are `propext`, `Classical.choice` and `Quot.sound`.
+Use the [pinned project and replay instructions](lean/README.md). The ordinary build checks module boundaries. The final command puts the sources into one file and checks it again against Mathlib without importing compiled Saari modules. Compare the [axiom report](lean/axioms.txt). The report covers 24 project files and 70 declarations. Its three axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 The finite derivative theorem gives existence of a cutoff. The value computed by [bounds.py](checks/contact/bounds.py) comes from the separate [multiplicity argument](notes/contact.md). The algebraic exclusions in the spatial four-body proposal are outside the Lean library.
+
+## The 32nd derivative
+
+The [observation paper](paper/observation.pdf) includes exact checks of the two constructions, the local inverse and the transverse estimates. Begin with these standard-library calculations.
+
+~~~sh
+python3 -B checks/contact/resonance.py
+python3 -B checks/contact/inclinations.py
+python3 -B notes/check_observability.py
+python3 -B notes/check_observability.py --prime 1000033 1 2 3 4 5
+python3 -B notes/check_singular.py
+python3 -B notes/check_transverse.py
+python3 -B paper/observation.py --check
+~~~
+
+The first two tests check formulas in the limiting equations. The next two use rational states of the full problem to prove ranks at fixed and unknown masses. The central test compares the exact Taylor expansion at eight sets of initial data. The last mathematical test checks algebra on ordered lists, including 2,145 triples. The universal statements use the arguments in the paper.
+
+The following longer runs certify actual Newtonian data. Each starts from the indicated [rational box](checks/contact/turning.md). The column $d$ gives the order of the first nonzero derivative and the sign refers to that derivative. The final column records the two square blocks of the observation Jacobian tested at fixed masses. The collinear calculations do not assert that rank.
+
+| Input | $d$ | Sign | Ranks |
+| --- | --- | --- | --- |
+| [line6](checks/contact/line6.json) | 24 | negative | |
+| [line6wide](checks/contact/line6wide.json) | 24 | negative | |
+| [line7](checks/contact/line7.json) | 30 | positive | |
+| [space6](checks/contact/space6.json) | 26 | positive | 13 and 14 |
+| [space7](checks/contact/space7.json) | 32 | negative | 16 and 17 |
+
+~~~sh
+python3 -B checks/contact/turning.py line6
+python3 -B checks/contact/turning.py line6wide
+python3 -B checks/contact/turning.py line7
+python3 -B checks/contact/turning.py space6
+python3 -B checks/contact/turning.py space7
+~~~
+
+Wait for both Cartesian ranks on a spatial run. The first PASS covers only the interval root, separation, motion and first change. To split a large run use the three alternatives `--part jet`, `--part odd` and `--part even`. To repeat the search as well, add `--find` followed by a new output filename. This uses decimal iterations to propose a box and then checks it with integer intervals. It refuses to replace existing data. The [paper build guide](paper/README.md) describes a clean rebuild.
 
 ## Ordered masses and two exact rotations
 

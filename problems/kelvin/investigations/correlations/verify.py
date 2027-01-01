@@ -8,7 +8,8 @@ from itertools import combinations, product
 from math import comb
 from pathlib import Path
 
-assert __debug__, "enable assertions"
+if not __debug__:
+    raise RuntimeError('Verification requires assertions. Disable Python optimization.')
 ROOT = Path(__file__).resolve().parents[2]
 
 

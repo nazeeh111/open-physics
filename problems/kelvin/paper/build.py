@@ -16,8 +16,17 @@ sets={
     'kelvin':('tex','Collective-stability.pdf',['kelvin','transport','finiteclusters','references']),
     'companion':('appendix','Proof-companion.pdf',['companion','models','continuum','waves','inner','strain','selection','affine','sources']),
 }
-for subject in ('profile','alternatives'):
+for subject in ('profile','alternatives','saturation','rounding'):
     sets[subject]=('../investigations/profile','../../investigations/profile/'+subject+'.pdf',[subject])
+sets['chords']=('../investigations/correlations','../../investigations/correlations/chords.pdf',['chords'])
+for folder,subjects in {'profile': ['uniform', 'periodic'], 'correlations/optimized': ['minimizers', 'endpoint'], 'sampling': ['sampling']}.items():
+    for subject in subjects:
+        path='investigations/'+folder
+        sets[subject]=('../'+path,'../../'+path+'/'+subject+'.pdf',[subject])
+sets['tensor']=('../investigations/stronger','../../investigations/stronger/tensor.pdf',['tensor'])
+sets['paired']=('../investigations/stronger','../../investigations/stronger/paired.pdf',['paired'])
+sets['refinement']=('../investigations/refinement','../../investigations/refinement/refinement.pdf',['refinement'])
+sets['robin']=('../investigations/robin','../../investigations/robin/robin.pdf',['robin'])
 def compile_in(directory,main):
     for run in range(3):
         log=directory/'build.txt'

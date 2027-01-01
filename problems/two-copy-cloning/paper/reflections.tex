@@ -1,0 +1,3226 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,hmargin=1.27in,vmargin=1.17in,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{17364D}
+\definecolor{Sea}{HTML}{00675E}
+\definecolor{Brick}{HTML}{9F411D}
+\definecolor{GreyLine}{HTML}{70828C}
+\tikzset{tag/.style={font=\small\sffamily,text=Ink,inner sep=1.5pt},
+  stepdir/.style={->,draw=GreyLine,line width=.65pt},
+  edgeline/.style={draw=Ink,line width=.75pt},
+  keyline/.style={draw=Sea,line width=1.15pt}}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={Changes of optimal decoder in weighted two-copy quantum cloning}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\sw}{\mathbin{\oplus}}
+\newcommand{\mainw}{w_{\rm cyc}}
+\newcommand{\half}{\tfrac12}
+
+\newcommand{\reuse}{w_{\mathrm{re}}}
+\newcommand{\rankone}{w_{\mathrm{one}}}
+\newcommand{\herm}{w_{\mathrm{H}}}
+\newcommand{\plo}{p_{\mathrm{L}}}
+\newcommand{\phiH}{p_{\mathrm{H}}}
+\newcommand{\sH}{s_{\mathrm{H}}}
+\newcommand{\yH}{y_{\mathrm{H}}}
+\newcommand{\Fc}{F_{\mathrm{cyc}}}
+\newcommand{\Fr}{F_{\mathrm{re}}}
+\newcommand{\CalC}{\mathcal C}
+\newcommand{\CalW}{\mathcal W}
+\newcommand{\ctr}{\mathrm{c}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\CalV}{\mathcal V}
+\title[Changes of optimal decoder in two-copy cloning]{Changes of optimal decoder in weighted two-copy quantum cloning}
+\author{Nazeeh Abdul-Hadi}
+\keywords{Quantum cloning game, monogamy of entanglement,
+spectral optimization, Hermitian unitaries, Bernstein polynomials}
+\date{January 2027}
+\begin{document}
+\begin{abstract}
+Two players receive a common pair of bits. Each bit selects the
+player whose output qudit is tested against the referee by a Bell
+projection. We study how the best responses change with the
+distribution of questions. When each player reuses one decoded
+qudit on the two mixed questions, we obtain the exact value for
+every distribution. At positive weights every optimal input
+contains the same pure state on three qudits per player, up
+to local isometries, a change of referee basis and auxiliary
+systems. For qubits we determine the optimum over a common
+controlled Hermitian unitary on four slots. Give each endpoint
+probability $p$ and each mixed question probability $1/2-p$.
+A real reflection on three slots always suffices. Its optimal
+direction changes discontinuously exactly twice, at
+$p=0.1823997456\ldots$ and $p=0.2312040654\ldots$.
+The score has a corner at each change. Below the second change
+it beats both reuse and the three-cycle strategy. Above it
+the cycle is optimal in this class. We classify the maximizing
+controls and give a two-variable calculation with certified
+error. The unrestricted uniform value remains open.
+\end{abstract}
+\maketitle
+
+\section{Which digit should a player send?}\label{sec:introRF}
+A referee holds two $d$-dimensional systems $R_1,R_2$ of a state
+shared with Alice and Bob. The referee samples a pair of bits,
+independently of the state, and sends the whole pair to each player.
+Alice and Bob apply local channels without communication and
+return two qudits each. For a zero on a wire the referee tests
+Alice's output there. For a one the referee tests Bob's. Each test
+projects the selected output together with the referee's qudit
+on that wire onto
+\[
+                \Phi_d=d^{-1/2}\sum_{r=0}^{d-1}\ket{r,r}.
+\]
+Both tests must pass. Private systems are finite, with no common
+bound on their dimensions. The state can be chosen as part of the
+strategy, with no constraint on the referee's marginal.
+
+The probabilities of $00,11$ are $p_A,p_B$ and those of $01,10$
+are $q_0,q_1$. Call the first two questions \emph{endpoints} and
+the last two \emph{mixed}. At a mixed question a player needs
+to send only one digit. An untested output can be filled locally.
+How much does the player gain by decoding a different digit when
+the wire changes?
+
+\lead{Reusing a digit}
+In the reuse class each player has one channel to a qudit for both
+mixed questions. On learning the question, each may apply a
+question-dependent unitary to that qudit before sending it on the
+requested wire. The two players may use different channels. Their
+endpoint channels are unrestricted.
+Theorem~\ref{th:reuse} gives the exact value $\reuse$ and an
+explicit strategy on three qudits per player. We can recover
+its input state from any optimal one in this class when all
+questions have positive probability.
+For qubits at uniform weights the value is
+$(5+\sqrt{17})/16$. This is the score achieved in the original
+lower bound of Naig and Fenner~\cite{NF}. At a zero probability
+the reuse class already attains the unrestricted value
+of~\cite{Faces}.
+
+\lead{Changing the digit}
+For qubits we use a common physical input basis on both players.
+A bit controls a Hermitian unitary $U$ on four slots. At the
+second mixed question we conjugate the control by a fixed
+transposition. The precise gates are in Section~\ref{sec:controls}.
+This class contains both a reuse optimum and the three-cycle
+strategy of~\cite{Binary,Patel,Xiang}. With $\Phi_2$ and
+paired probabilities
+\begin{equation}\label{paired}
+         p_A=p_B=p,\qquad q_0=q_1=q=\half-p,\qquad 0<p<\half ,
+\end{equation}
+write $\herm(p)$ for the best score in this class. Write
+$\rankone(p)$ when $U=I-2nn^*$ for a complex unit vector
+$n\in\C^4$. Here the negative eigenspace has dimension one. The unitary
+itself always has rank four. Write $\mainw$ for the cycle score.
+
+\begin{theorem}\label{th:phase}
+There are parameters $\plo,\phiH$ with
+\[
+\begin{aligned}
+ 0.18239974566950679701&<\plo<0.18239974566950679702,\\
+ 0.23120406541547&<\phiH<0.23120406541548 .
+\end{aligned}
+\]
+For the paired probabilities the following hold.
+\begin{enumerate}
+\item For every $0<p<1/2$ we have $\herm(p)=\rankone(p)$.
+For $p<\phiH$ this score strictly exceeds both $\reuse$ and
+$\mainw$. For $\phiH\le p<1/2$ it equals $\mainw$.
+\item At $\plo$ and $\phiH$ there are exactly two maximizing
+projective normals for rank one. At both points the score
+has distinct one-sided derivatives.
+\item At every other $p$ the maximizing projective normal
+is unique. It varies analytically on each of the three open
+intervals and has different one-sided limits at each transition.
+Above $\phiH$ it is the cycle normal $(1,-1,0,0)$.
+\item Every maximizing normal is real up to phase with zero
+fourth coordinate. Each gives exactly four maximizing controls.
+Write $U_3$ for its reflection on the first three slots. Take
+either $U_3$ or $-D_3U_3 D_3$ there, with $D_3=\diag(1,-1,-1)$,
+and either sign on the fourth slot. These are all the maximizers.
+For each control the optimal state on the prescribed
+$4\times8\times8$ input space is unique.
+\end{enumerate}
+The two numbers are specified by polynomial equations in isolating
+boxes in Sections~\ref{sec:high} and~\ref{sec:low}.
+\end{theorem}
+
+A projective normal identifies vectors differing by a nonzero
+complex scale. Section~\ref{sec:count} counts the changes for
+rank one. Sections~\ref{sec:rank2} and~\ref{sec:compression}
+exclude any gain from mixing in a fourth slot. At the larger
+endpoint weights Section~\ref{sec:highrigid} also classifies
+the maximizing inputs with two common binary readouts, allowing
+private spaces of arbitrary finite dimension.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[Sea!7] (0,.14) rectangle (7.96,1.27);
+\fill[Brick!7] (7.96,.14) rectangle (12.05,1.27);
+\draw[Ink!75,->] (0,0)--(12.35,0) node[right] {$p$};
+\draw[dashed,Sea] (6.28,.14)--(6.28,1.6);
+\draw[Brick] (7.96,.14)--(7.96,1.6);
+\foreach \x/\n/\pos in {0/0/below,6.28/{p_{\rm L}}/below,
+ 7.96/{p_{\rm H}}/below,8.61/{1/4}/below,12.05/{.35}/below}{
+ \draw[Ink!60] (\x,0)--(\x,-.08);
+ \node[\pos,font=\small,text=Ink] at (\x,-.13) {$\n$};}
+\node[text=Sea,font=\small\sffamily,align=center] at (3.35,.7)
+ {A reflection beats both\\ reference strategies};
+\node[text=Brick,font=\small\sffamily,align=center] at (10.13,.7)
+ {Cycle optimal\\ in the control class};
+\node[anchor=east,font=\footnotesize,text=Sea] at (6.28,1.85)
+ {Change between two tilted normals};
+\node[anchor=west,font=\footnotesize,text=Brick] at (7.96,1.85)
+ {Change to the cycle};
+\end{tikzpicture}
+\caption{Each endpoint has probability $p$. The right-hand regime
+continues to $1/2$. The two vertical rules mark certified changes
+of maximizing decoder. The uniform game lies to their right.}
+\label{fig:line}
+\end{figure}
+
+\subsection{Earlier bounds and the scope of this result}
+Colisson Palais, Escol\`a-Farr\`as and Speelman introduced the
+game~\cite{CES}. For two qubit tests at uniform weights Naig and
+Fenner~\cite{NF} proved
+\[
+       (5+\sqrt{17})/16\le\omega_2\le(11+\sqrt{65})/32.
+\]
+The earlier estimates give
+\begin{equation}\label{eq:open}
+ \frac{4+s_0^*}{16}=0.5748151562\ldots\le\omega_2
+ <0.57488966429732551,
+\end{equation}
+where $s_0^*$ is the unique root of $s^3-2s^2-17s+2=0$
+in $(5,6)$. Xiang~\cite{Xiang} and Patel~\cite{Patel} attained the lower
+endpoint. Peng~\cite{Binary} attributes the earlier three-cycle
+construction to skippyssk. The strict upper bound is from~\cite{Sharp}.
+Peng's uniform one-sided completion argument~\cite{Complete} uses
+the fixed-response method of npnelson. The earlier three-row
+estimate~\cite{Cyc} covers paired probabilities near uniform when
+both players have common binary readouts. We will use it at
+large $p$.
+
+The two reference curves at paired weights already occur in the
+support-restricted four-projection problem of~\cite{Support},
+building on Peng~\cite{Peng}. We give a physical interpretation
+of the first curve for arbitrary positive weights and every
+$d\ge2$. For the second we use the cycle computation in~\cite{Dec}.
+The strict gains below $\phiH$ are lower bounds in the unrestricted
+game at the corresponding distributions. No new uniform upper
+bound is inferred from them.
+
+\section{Reusing one decoded qudit}\label{sec:reuse}
+For a trial score $w$ at positive probabilities put
+\begin{equation}\label{eq:trial}
+ e_H=d^2(w/p_H-1),\qquad s_i=d^2(w/q_i-1),\qquad
+ k=s_0s_1-d^2,\qquad T=s_0+s_1+2.
+\end{equation}
+For $k>0$ and positive $s_i$ define
+\begin{equation}\label{eq:ab}
+ a=\frac{d^2T}{k},\qquad
+ b=1+\frac{d^2}{2k}\left(T+\sqrt{T^2-4k(1-d^{-2})}\right).
+\end{equation}
+
+\begin{theorem}\label{th:reuse}
+The optimum $\reuse$ when each player reuses one decoded digit
+is the unique $w>\max(p_A,p_B,q_0,q_1)$ satisfying
+\begin{equation}\label{eq:root}
+          k>0,\qquad e_A,e_B>a,\qquad (e_A-a)(e_B-a)=b^2 .
+\end{equation}
+One pair of decoders attains the optimum for every distribution,
+by varying the input state. For zero probabilities take the
+continuous extension, equivalently the norm in~\eqref{eq:twelve}.
+At positive probabilities every optimal input is, up to local
+isometries and a change of basis on the referee, the pure state
+in~\eqref{eq:attain} tensored with an auxiliary state of the two
+players. Thus each local marginal rank is a positive multiple
+of $d^3$, and $d^3$ is the least possible input dimension on
+each side.
+\end{theorem}
+
+\subsection{Four isometries}
+For fixed decoders we can use a pure state and isometric dilations.
+To bound all states, first embed each local input into one larger
+space on which the endpoint and mixed decoders are unitaries with
+residual outputs. This is possible by appending zero subspaces to
+the residuals and completing orthonormal columns. The same
+embedding serves both mixed questions, with the specified
+question-dependent rotations on the decoded digit.
+
+Let $L,R,X_0,X_1$ insert the two Bell vectors at $00,11,01,10$
+and undo the decoders, leaving untested systems free. Each
+is an isometry onto the corresponding winning subspace.
+For arbitrary such maps $I_j$ with probabilities $\pi_j$ put
+$\CalW=\sum_j\pi_j I_j I_j^*$. Its norm is the maximum score
+over all input states. The row with entries $\sqrt{\pi_j}I_j$
+gives the equivalent test
+\begin{equation}\label{eq:gram}
+ \norm{\CalW}_{\op}\le w
+ \quad\Longleftrightarrow\quad
+ d^2\left(w\diag(\pi_j^{-1} I)-(I_i^*I_j)_{ij}\right)\succeq0 .
+\end{equation}
+Here $\pi_j>0$. The diagonal entries are $e_A,e_B,s_0,s_1$.
+A nonzero tuple $(v_j)$ in the kernel gives a winning state
+at $w$ by normalizing $\sum I_jv_j$. A negative quadratic form
+gives a score strictly above the trial. Indeed the latter
+normalized sum scores at least
+$\norm{\sum I_jv_j}^2/\sum(\norm{v_j}^2/\pi_j)$ by
+Cauchy--Schwarz.
+
+Use mixed coordinates $\C^d\otimes K_H$ on each side, with
+the first question's rotations absorbed into the coordinates.
+The second mixed question uses rotations $V_A,V_B$. The
+endpoint unitaries have the form
+\[
+ U_H\colon\C^d\otimes K_H\longrightarrow
+         \C^d\otimes\C^d\otimes E_H .
+\]
+Two Bell contractions give $d^2 L^*R=\Xi$ unitary between
+endpoint free spaces. Exchanging the two mixed digits gives
+\[
+         d^2 X_0^*X_1=\tr(V_A^* V_B^*) I .
+\]
+In fact the coefficient is the sum of
+$\langle r|V_A^*|s\rangle\langle s|V_B^*|r\rangle$
+over $r,s$. Rephase $X_1$ so that the coefficient becomes
+$c\in[0,d]$. Define $A_i=d L^*X_i$ and $B_i=d R^*X_i$.
+Up to tensor order these are
+\[
+         A_i=K_{Ai}\otimes I_{K_B},\qquad
+         B_i=I_{K_A}\otimes K_{Bi},
+\]
+where $K_{Hi}$ maps $K_H$ into $D_H=\C^d\otimes E_H$.
+
+\begin{lemma}\label{lem:local}
+Write $\mathbf K_H$ for the vertical pair $(K_{H0},K_{H1})$.
+There is a unitary $Z_H$ on $D_H$ with
+\begin{equation}\label{eq:local}
+ \mathbf K_H\mathbf K_H^*
+ \preceq \mat{I}{Z_H/d}{Z_H^*/d}{I}.
+\end{equation}
+Without relative rotations and phases one may take $Z_H=I$.
+\end{lemma}
+\begin{proof}
+Define the isometry
+\[
+ \CalV_H w=d^{-1/2}\sum_r U_H(\ket r\otimes w)\otimes\ket r_{\ctr}
+\]
+with a new digit $\ctr$. Let $J_{Hi}$ insert a Bell vector
+between $\ctr$ and the endpoint output tested on that player at
+mixed question $i$, keeping the free digit on the other output
+and retaining $E_H$. Without rotations the contraction defining
+$K_{Hi}$ is exactly $J_{Hi}^*\CalV_H$. The two factors of
+$d^{-1/2}$ give $d^{-1}$, as required after multiplying a
+double insertion overlap by $d$. For the second setting let
+$o$ denote the endpoint output tested on $H$ and $\bar H$ the
+other player. Replace the unrotated $J_{H1}$ by
+\[
+            (V_H \text{ on }o)\,J_{H1}(V_{\bar H}\otimes I_{E_H}).
+\]
+Taking the adjoint applies the inverse rotation on the paired
+digit and the other inverse on the free digit. A scalar phase
+can be included on the latter. Thus
+$J_{H0}^*J_{H1}$ is always $1/d$ times a unitary, by contracting
+the shared digit. Apply $\CalV_H\CalV_H^*\preceq I$.
+\end{proof}
+
+\subsection{Elimination of the mixed inputs}
+Set
+\[
+ G=\mat1{1/d}{1/d}1,\qquad
+ S_c=\frac1{s_0s_1-c^2}\mat{s_1}cc{s_0},\qquad S=S_d .
+\]
+Since $k>0$, $S_c$ inverts the mixed corner of~\eqref{eq:gram}.
+The remaining test is
+\begin{equation}\label{eq:reusetest}
+ \mat{e_A I}{-\Xi}{-\Xi^*}{e_B I}
+ -d^2\sum_{ij}(S_c)_{ij}
+ \mat{A_i A_j^*}{A_i B_j^*}{B_i A_j^*}{B_i B_j^*}\succeq0.
+\end{equation}
+Each diagonal sum before the factor $d^2$ is at most
+$\tr(S_cG) I$. Pair the block indices in~\eqref{eq:local}
+with $S_c\succeq0$ and use the unitary norm bound.
+
+For the upper-right sum use the factorization
+\[
+ (I_{D_A}\otimes\mathbf K_B^*)
+ (S_c\otimes I_{D_A\otimes D_B})
+ (\mathbf K_A\otimes I_{D_B}),
+\]
+with the two-valued index placed first in the middle.
+Split $S_c$ into its two positive square roots. Each resulting
+factor has squared norm at most
+$\lambda_{\max}(\sqrt{S_c} G\sqrt{S_c})$. To see this,
+$\sqrt{S_c}$ is entrywise nonnegative by the formula
+\[
+   \sqrt L=(L+\sqrt{\det L}\,I)/
+                   \sqrt{\tr L+2\sqrt{\det L}}
+\]
+for a positive definite matrix $L$ of order two. In
+\eqref{eq:local} take the two norms and apply the triangle
+inequality to each row of $\sqrt{S_c}$. The scalar majorant
+is precisely the asserted matrix.
+
+Both scalar bounds increase weakly on replacing $c$ by $d$.
+For the eigenvalue use $GS_c$, whose entries are nonnegative
+and increasing and whose spectrum is that of
+$\sqrt{S_c}G\sqrt{S_c}$. The trace bound increases strictly.
+Since
+\[
+       d^2\tr(SG)=a,\qquad
+       d^2\lambda_{\max}(\sqrt S G\sqrt S)=b-1,
+\]
+the quadratic form in~\eqref{eq:reusetest} is bounded below
+by $\mat{e_A-a}{-b}{-b}{e_B-a}$ evaluated on the two endpoint
+norms. This proves the upper bound. The root exists and is unique.
+As $w$ increases in the region $k>0$ above the four probabilities,
+the two endpoint parameters increase strictly and $a,b$ decrease.
+At the left edge either $k$ or an endpoint price vanishes.
+Upon entry to $e_A,e_B>a$ the determinant is negative and then
+increases strictly to infinity.
+
+\section{A three-qudit optimum and its dimension}\label{sec:dimension}
+Choose real unit vectors $u_0,u_1$ in a plane with Gram $G$.
+On three physical qudits define
+\begin{equation}\label{eq:encoding}
+ V_A(u_0)\ket r=\ket r_1\Phi_{23},\qquad
+ V_A(u_1)\ket r=\ket r_2\Phi_{13},
+\end{equation}
+with the three positions numbered from the left. Bob swaps
+the first two positions. For $H=A,B$ we have
+$V_H(u_i)^*V_H(u_j)=G_{ij}I$. Extending linearly in $u$
+gives an isometry from $\C^2\otimes\C^d$ into three qudits. Decode the logical digit $r$ and leave the plane
+coordinate $u$ as a residual. The inverse isometry extends to a
+unitary on a digit and a $d^2$-dimensional residual. The same
+decoder is used for both mixed questions. At its endpoint
+each player simply sends the first two physical qudits.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\a/\b/\u/\col in {0/0/1/0/Sea,6.85/1/0/1/Brick}{
+\begin{scope}[xshift=\x cm]
+\node[tag,font=\small\bfseries,text=\col] at (2.6,2.02)
+ {Embedding $u_{\u}$};
+\foreach \k in {0,1,2}{
+ \draw[draw=Ink!60,fill=Ink!3,rounded corners=2pt]
+  (1.8*\k,0) rectangle ++(1.46,.88);
+ \pgfmathtruncatemacro{\pos}{\k+1}
+ \node[font=\footnotesize,text=Ink] at (1.8*\k+.73,-.33) {qudit \pos};
+}
+\node[text=\col] at (1.8*\a+.73,.44) {$|r\rangle$};
+\fill[\col] (1.8*\b+.73,.44) circle[radius=1.8pt];
+\fill[\col] (4.33,.44) circle[radius=1.8pt];
+\draw[line width=.75pt,\col] (1.8*\b+.73,.44) -- ++(0,.78)
+ -- node[above,font=\footnotesize] {$\Phi_d$} (4.33,1.22)--(4.33,.44);
+\end{scope}}
+\end{tikzpicture}
+\caption{Alice's logical digit can occupy either of two positions.
+The two embeddings have overlap $1/d$. Their residual labels must
+have exactly that overlap to permit one coherent decoder.}
+\end{figure}
+
+\subsection{Twelve columns}
+Write $L(u)$ for the two Bell pairs on Alice's endpoint outputs
+with her third digit Bell-paired to Bob's logical digit in $V_B(u)$.
+Use $R(u)$ with the players exchanged. For a free matrix
+$D=xy\T$ let $X_i(D)$ insert the two mixed Bell pairs using
+$V_A(x),V_B(y)$ and extend linearly. These are restrictions of
+the four insertions in~\eqref{eq:gram}. With real arguments,
+\begin{align}
+ d^2\ip{L(x)}{R(y)}&=\ip xy,&
+ d^2\ip{X_0(D)}{X_1(F)}&=d\ip DF,\notag\\
+ d\ip{L(x)}{X_i(D)}&=u_i\T D x,&
+ d\ip{R(x)}{X_i(D)}&=x\T D u_i.                  \label{eq:entries}
+\end{align}
+The inner products within each list are the ordinary Euclidean
+or Frobenius products. Extend the identities sesquilinearly.
+One can check the cross entries by applying the winning projections
+directly. In fact
+\[
+ \Pi_L R(x)=L(x)/d^2,\qquad
+ \Pi_{X_i} X_{1-i}(D)=X_i(D)/d,\qquad
+ \Pi_L X_i(D)=L(D\T u_i)/d .
+\]
+For $\Pi_{X_i}L(x)$ first contract Bob's logical digit.
+Alice's two other digits now form the Bell pair in
+\eqref{eq:encoding}. She already lies in embedding $i$, giving
+$X_i(u_i x\T)/d$. The identities at $R$ exchange the factors.
+These computations also explain why the unused unitary
+completion does not enter the scores of the columns.
+
+Using an orthonormal plane basis at each endpoint and its four
+matrix units at each mixed question gives a Gram matrix $G_{12}$.
+Write $W_{12}$ for the weight diagonal with multiplicities
+$2,2,4,4$ in order $00,11,01,10$. We claim
+\begin{equation}\label{eq:twelve}
+       \reuse=\lambda_{\max}(\sqrt{W_{12}}G_{12}\sqrt{W_{12}}).
+\end{equation}
+Indeed let $T_0=\sum S_{ij}u_i u_j\T$. Its eigenvalues are
+those of $\sqrt S G\sqrt S$. Choose a real unit top eigenvector
+$\xi$ and $l,r>0$ with $(e_A-a)l=br$, $(e_B-a)r=bl$. The
+top eigenvalue of $T_0$ is simple by positivity of the entries
+of $GS$. Use the normalized sum of
+\begin{equation}\label{eq:attain}
+ lL(\xi),\quad rR(\xi),\quad X_0(D_0),\quad X_1(D_1),\qquad
+ D_i=d\sum_j S_{ij}(l u_j\xi\T+r\xi u_j\T).
+\end{equation}
+By~\eqref{eq:entries} the diagonal deductions in the endpoint
+test on the plane equal $aI$, and the full cross term has
+operator $I+d^2 T_0$. The chosen matrices are exactly the
+minimizers over the mixed inputs. Thus~\eqref{eq:root} makes
+the slack zero. The upper bound from Section~\ref{sec:reuse}
+and the Gram criterion prove~\eqref{eq:twelve}. Both sides
+are continuous in the probabilities, since the score of each
+strategy changes by at most the sum of the probability changes.
+
+If just one endpoint and both mixed questions remain, the
+equation becomes $e_H=a$. This is the determinant equation
+for the first matrix in~\cite[Theorem 1.1]{Faces}, with the
+phase satisfying $\cos\theta=1/d$. If just one mixed question
+remains, $a=b-1=d^2/s_i$ from the surviving one-dimensional
+mixed block, giving the other determinant there. This proves
+the boundary assertion by continuity. In particular at mixed
+questions of equal weight and just one equally likely endpoint
+the unrestricted qubit value is $(1+\cos(\pi/9))/3$.
+
+\subsection{Why a smaller local input does not suffice}
+Assume all four weights positive. Fix an attaining decoder pair
+and make the dilations of Section~\ref{sec:reuse}. A pure optimizer
+$\psi$ in the embedded inputs also maximizes the dilated operator,
+since the upper bound holds on the whole dilated space. Hence
+$\CalW\psi=w\psi$ at $w=\reuse$, and
+\[
+     v_j=\pi_j I_j^*\psi/w,\qquad \sum_j I_jv_j=\psi
+\]
+give a kernel tuple in~\eqref{eq:gram}. Equality requires $c=d$
+by strictness of the trace comparison
+in Section~\ref{sec:reuse}. Both endpoint norms are nonzero
+by~\eqref{eq:root}. The product of the relative rotations is
+therefore scalar. One can use identical mixed decoders on each
+side in appropriate coordinates. In detail, rotate both players'
+first-wire outputs by $V_A$ and the referee's first qudit by
+$\overline{V_A}$. This preserves the Bell tests. Alice's two
+mixed outputs now have the same rotation. Bob's agree up to
+phase. Absorb the rotations into the local coordinates.
+
+For such a tuple write $x,y$ for its two endpoint free
+vectors. Let $\mathcal U_A\subseteq D_A$ be the span of the
+supports of $x$ on $D_A$ as $\psi$ ranges over the whole
+maximizing space in the original inputs. Define
+$\mathcal U_B\subseteq D_B$ using $y$ in the same way.
+Equality in the two diagonal estimates forces
+\[
+       J_{Hi}\mathcal U_H\subseteq\ran\CalV_H,\qquad i=0,1.
+\]
+Indeed the positive difference in~\eqref{eq:local} has zero
+pairing with the positive definite matrix $S$ tensored by the
+reduced state for the given vector. Each diagonal block of that
+difference is $J_{Hi}^*(I-\CalV_H\CalV_H^*)J_{Hi}$.
+Thus the inclusion holds first on each support and then
+on their span.
+
+For $u,u'\in\mathcal U_H$ form the outer product of $J_{H0}u$
+and $J_{H1}u'$ and trace out the two endpoint outputs and $E_H$.
+On $\ran\CalV_H$ the result is $\ip{u'}u I/d^2$, by unitarity
+in the definition of $\CalV_H$ and $J_{H1}^*J_{H0}=I/d$.
+Directly on the two insertions the result is
+$d^{-1}(\tr_{E_H}\ket u\bra{u'})\T$. Thus
+\begin{equation}\label{eq:orth}
+          \tr_{E_H}\ket u\bra{u'}=\ip{u'}u I/d .
+\end{equation}
+Expanding each member of an orthonormal basis of $\mathcal U_H$
+as $d^{-1/2}\sum_i\ket i\,w_{i,k}$, equation~\eqref{eq:orth}
+says that the entire list of $w_{i,k}$ is orthonormal.
+Consequently the occupied copy space in $E_H$ has the form
+$\C^d\otimes F_H$ with multiplicity space $F_H$.
+
+The vectors $\CalV_H^*J_{Hi}u$ for these basis elements
+have Gram $G\otimes I_{F_H}$. On their span they identify
+with $u_i$ tensored by the multiplicity coordinates. Expanding
+$\CalV_H$ one digit at a time now recovers the logical insertions
+\eqref{eq:encoding} on this span. To check that no further
+coordinates enter, use equality in the cross estimate of
+\eqref{eq:reusetest}. Put $C=\sum_{ij}S_{ij}A_iB_j^*$ and
+$\lambda=\lambda_{\max}(T_0)$. Since $\norm C_{\op}\le\lambda$,
+equality in $\operatorname{Re}\ip x{Cy}\le\lambda\norm x\norm y$
+implies
+\[
+        Cy=\lambda\frac{\norm y}{\norm x}x,\qquad
+        C^*x=\lambda\frac{\norm x}{\norm y}y .
+\]
+Hence $x$ has its $K_B$ support in
+$\sum_i K_{Bi}^*\mathcal U_B$, and $y$ has $K_A$ support
+in $\sum_i K_{Ai}^*\mathcal U_A$. On these spaces the cross
+sum is $T_0$ tensored with the identity on $F_A\otimes F_B$.
+Its simple leading eigenvalue fixes the same $\xi$ on the two
+sides and the same joint auxiliary vector up to positive factors.
+Eliminating the mixed inputs gives exactly~\eqref{eq:attain}
+tensored by that vector.
+
+It remains to prove that~\eqref{eq:attain} has full local rank
+$d^3$. Suppose its contraction by a vector $u$ on Alice vanishes.
+Project Bob onto the complement of his $2d$-dimensional logical
+space. Only the $R$ term remains. A nonzero contraction of $u$
+with $V_A(\xi)$ would force the logical space to contain every
+$\ket{i,j}\otimes w$ for some fixed $w\ne0$ on Bob's third digit.
+For $d>2$ this contradicts dimension. At $d=2$ the two spaces
+would coincide, contradicted by the entangled third digit in
+$V_B(u_0)$.
+
+Hence $u$ is orthogonal to $V_A(\xi)$. Project Bob next onto
+$V_B(\xi)$. The $L$ contribution is the array of conjugate
+entries of $u$ times $l/(d\sqrt d)$. The mixed contributions
+are of the two forms $w_i\delta_{jk}$ and $w'_j\delta_{ik}$
+in the two referee indices and Bob's remaining digit. Thus $u$
+itself belongs to Alice's logical space. Write $u=V_A(\eta)w$
+for a real unit vector $\eta\perp\xi$ and a digit vector $w$.
+If $\eta=a_0u_0+a_1u_1$, the coefficients of the two patterns
+with $\bar w$ are
+\[
+                 l\left(I/d^2+SG\right)\binom{a_0}{a_1}.
+\]
+Indeed the endpoint contributes $l a_i/d^2$ by the normalization
+in~\eqref{eq:encoding}. In $D_i\xi$ only the term with coefficient
+$l$ survives contraction against $\eta$, giving $l\sum_j S_{ij}
+(Ga)_j$. For $w\ne0$ the patterns are independent by choosing
+unequal referee indices. Since $SG$ has positive eigenvalues
+this is impossible. Thus $u=0$, and the same argument on Bob
+proves the rank claim.
+
+Write $\Omega$ for the normalized sum in~\eqref{eq:attain}.
+The plane coordinates, the two multiplicity spaces and the
+local identifications just constructed are common to the entire
+maximizing space. The weight ratios in~\eqref{eq:attain} are
+fixed too. Every pure vector in that space therefore has the form
+$\Omega\otimes\chi$ in those coordinates. The identifications
+may be extended isometrically on unused local dimensions by
+enlarging the auxiliary spaces. For a mixed optimum every
+positive-weight eigenvector of the density matrix is optimal
+for the same gates. The density matrix thus becomes
+$\ket{\Omega}\bra{\Omega}\otimes\sigma$ with an auxiliary
+state $\sigma$. The marginal ranks multiply under this tensor
+product and are unchanged by local isometries. This proves
+Theorem~\ref{th:reuse}.\qed
+
+\section{One controlled unitary on four slots}\label{sec:controls}
+From now on $d=2$. Each player holds a bit $g$ and a slot
+$k=2k_1+k_2$, where $k_1,k_2$ are bits. Write $e_0,\ldots,e_3$
+for the slot basis, $H$ for the transposition of $e_1,e_2$,
+and $\sw$ for addition of bits modulo two.
+The endpoint gate on Alice maps
+\begin{equation}\label{eq:endpoint}
+ (g,k_1,k_2)\longmapsto
+ (g\sw k_1,\ g\sw k_2,\ g\sw k_1\sw k_2).
+\end{equation}
+The first two bits are returned. Bob interchanges them. With
+$U=U^*=U^{-1}$ on the slots, the two mixed gates on either player are
+\begin{equation}\label{eq:gates}
+ \ket g\ket k\longmapsto\ket g U_i^g\ket k,\qquad
+                      U_0=U,\qquad U_1=HUH .
+\end{equation}
+Send the bit to the required position and keep the slot. The
+forward and inverse mixed gates coincide. Although the physical
+input bit is common, a change to the controlled gate affects
+coherences in its output channel.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\m/\l/\v/\col in
+ {0/01/1/U/Sea,6.54/10/2/{HUH}/Brick}{
+\begin{scope}[xshift=\dx cm]
+ \node[tag,font=\sffamily\bfseries,text=\col] at (2.78,1.96) {Alice at $\m$};
+ \node[tag,anchor=east] at (.78,1.2) {bit};
+ \node[tag,anchor=east] at (.78,0) {slot};
+ \draw[stepdir] (.92,1.2)--(4.04,1.2);
+ \draw[stepdir] (.92,0)--(4.04,0);
+ \fill[\col] (2.44,1.2) circle[radius=2.5pt];
+ \draw[\col,line width=.7pt] (2.44,1.2)--(2.44,.28);
+ \node[fill=\col!5,draw=\col,text=\col,rounded corners=2pt,
+       minimum width=1.47cm,minimum height=.56cm] at (2.44,0) {$\v$};
+ \node[tag,anchor=west] at (4.1,1.2) {wire $\l$};
+ \node[tag,anchor=west] at (4.1,0) {keep};
+\end{scope}}
+\end{tikzpicture}
+\caption{The same bit is sent in both cases. Conditional on bit
+one, apply the indicated operator to the slot. Bob uses the same
+operators with the opposite wire assignments.}
+\end{figure}
+
+Two real projective normals will serve as references. Directions
+are always normalized before forming $I-2nn^*$.
+\begin{itemize}
+\item $(1,-1,0,0)$ exchanges slots 0 and 1. At setting one
+the exchange is of 0 and 2. These are the cycle gates
+of~\cite{Dec} up to a free slot permutation. Indeed if
+$P=(0\,1\,2)$ and $J=(0\,1)$ then $P^{-1}JP=HJH$.
+\item $(1,-1,-1,0)$ gives a reuse decoder. The control commutes
+with $H$ and fixes both $(e_0+e_1)/\sqrt2$ and $(e_0+e_2)/\sqrt2$.
+Under~\eqref{eq:endpoint} these are precisely the residual vectors
+of the two encodings in~\eqref{eq:encoding}, as one sees by
+inverting the bit permutation.
+\end{itemize}
+
+\subsection{Comparing the references}
+For later use set $e_A=e_B=e$ and $s_0=s_1=s$ at a paired trial,
+and put
+\begin{equation}\label{eq:cost}
+ y=s-2,\qquad F=y(e-1)/8,\qquad
+ \Fc(s)=\frac{2s}{s+1},\qquad \Fr(s)=\frac{7s+10}{4(s+2)} .
+\end{equation}
+At the cycle score $F=\Fc(s)$ by~\cite[Theorem 2.1]{Dec}.
+At the reuse score $F=\Fr(s)$ by~\eqref{eq:root}.
+For either reference $s>2$. Its endpoint probability and score
+are given by
+\begin{equation}\label{eq:prob}
+     p=\frac{4+s}{2(8+s+e)},\qquad w=\frac{(4+s)q}4 .
+\end{equation}
+As $s$ goes from 2 to infinity, the prescribed $e=1+8F/y$
+decreases from infinity to one. Thus $p$ increases strictly from
+zero to $1/2$. The sign of $\Fc(s)-\Fr(s)$ is the sign of
+$s^2-s-10$. The cycle is better once the cycle parameter exceeds
+$(1+\sqrt{41})/2$. At uniform weights~\eqref{eq:root} gives
+$s=1+\sqrt{17}$ for reuse, whereas the cycle gives~\eqref{eq:open}.
+
+There is also a simple comparison away from paired weights.
+At the cycle value for four positive probabilities put
+$J=s_0s_1$, $Z=s_0+s_1$ and
+$\eta=(e_Ae_B-1)/(e_A+e_B+2)$.
+The cycle equation~\cite[eqs.~(7)--(8)]{Dec} gives
+\[
+ J>4,\qquad
+ \eta=\frac{4((J-2)Z+2J)}{(J-1)(J-4)},\qquad
+ a-\eta=\frac{4(Z-2)}{(J-1)(J-4)}>0 .
+\]
+Here $a,b$ are from~\eqref{eq:ab}. We have $a<2\eta$ and at least
+one endpoint parameter is at least $1+2\eta$ since
+$e_Ae_B=1+\eta(e_A+e_B+2)$. Substitution in~\eqref{eq:root}
+therefore gives
+\begin{equation}\label{eq:cross}
+    \reuse>\mainw
+    \quad\Longleftrightarrow\quad
+    (a-\eta)(e_A+e_B)>1+2\eta+a^2-b^2 .
+\end{equation}
+This includes the case where the smaller endpoint price is below
+$a$, since the other one exceeds $a$.
+
+\begin{table}[tbp]
+\centering
+\caption{Verified scores at positive weights. The last column is
+the best state for the single control of normal $(4,-6,-1,0)$.
+Each entry is rounded down with error below $10^{-12}$.
+The middle row has four distinct probabilities.}\label{tab:ratios}
+\begin{tabular}{lccc}
+\toprule
+$00:01:10:11$ & Cycle & Reuse & Fixed reflection\\
+\midrule
+$1:3:3:3$ & .605626211812 & .606451470228 & .606967419097\\
+$3:9:7:5$ & .612379957398 & .614386054990 & .614483031847\\
+$1:2:2:1$ & .606850956065 & .608407219505 & .609007006730\\
+\bottomrule
+\end{tabular}
+\end{table}
+The separate strict gains in Table~\ref{tab:ratios} persist on
+open sets by continuity. The verification uses the actual Bell
+columns as described in Section~\ref{sec:verification}.
+
+\section{Reducing the four tests to small matrices}\label{sec:reduce}
+Use mixed free space $\C^4\otimes\C^4$ in the two slot indices.
+At setting one first change both free coordinates by $H$.
+Then the scaled mixed overlap is the self-adjoint operator
+\begin{equation}\label{eq:C}
+             \CalC=4 X_0^*X_1
+                 =H\otimes H+(UHU)\otimes(UHU).
+\end{equation}
+Indeed the two inverse gates must deliver matching physical bits
+on both players. This leaves the two rows with equal referee bits.
+Both factors act on kets, including for complex $U$.
+
+For the mixed-to-endpoint contractions write $f=e_0+Ue_1$.
+Before changing Bob's physical basis, the relevant part of $4L^*X_0$
+has two rows, each with one remaining slot,
+\begin{equation}\label{eq:f}
+       \binom{f^*\otimes I}{(f^*U)\otimes U} .
+\end{equation}
+To see this, at referee bits $(r,s)$ Alice's slot after the mixed
+insertion must equal $s\sw r$ for her endpoint to pass. Her
+retained endpoint bit and Bob's physical bit are both $s$.
+Summing over $r$ gives the two rows, since $f^*U=e_1^*+e_0^*U$.
+At setting one apply $H$ to the remaining slot.
+
+Identify the two free endpoint spaces so that $4L^*R=I$.
+In the two-row part, Alice's row $s$ with Bob slot $k$
+has common endpoint coordinates
+\[
+       (s\sw k_2,\ s\sw k_1,\ s,\ s\sw k_1\sw k_2)
+\]
+in order of the two output digits and the two private bits.
+Thus Bob's contraction exchanges the tensor legs and flips
+the surviving row bit at slots 1 and 2. The other endpoint
+coordinates have no mixed coupling.
+
+\subsection{Three signs}
+Both $U\otimes U$ and interchange of the two tensor legs
+commute with~\eqref{eq:C} and with each other.
+On the eigenspace $U\otimes U=\eps I$ the two rows
+of~\eqref{eq:f} have ratio $\eps$, so use the unit bit vector
+$(1,\eps)/\sqrt2$. Put $J_\eps=\diag(1,\eps,\eps,1)$.
+For clarity, before specializing the probabilities, let
+\[
+ T_i=\sqrt2
+       \binom{H^i(f^*\otimes I)}{H^iJ_\eps(I\otimes f^*)},\qquad
+ \mathcal S=\mat{s_0 I}{-\CalC}{-\CalC}{s_1 I}^{-1}.
+\]
+Here the mixed domain of each $T_i$ and each block of $\mathcal S$
+is restricted to $\ker(U\otimes U-\eps I)$. For $s_i>0$ and
+$s_0s_1>4$ one may eliminate the mixed inputs in~\eqref{eq:gram}.
+The mixed inverse exists since
+$\norm{\CalC}_{\op}\le2$. This leaves
+\[
+      \mat{e_A I}{-I}{-I}{e_B I}
+                   -\sum_{i,j}T_i\mathcal S_{ij}T_j^*\succeq0
+\]
+for each $\eps$ and the uncoupled endpoint test. For real
+normals on the first three slots, slot 3 is separate. Indeed the
+four rectangles for the split $3+1$ in the mixed space are
+preserved by $\CalC$, and $f$ is supported on the first three
+slots. Hence the two endpoint blocks have orders six and two.
+
+Now use paired weights. Let $\tau$ be the eigenvalue for exchange
+of tensor legs. Split the two mixed inputs as $(Z,\sigma Z)/\sqrt2$
+with $\sigma=\pm1$. Put $H_\sigma=(I+\sigma H)/2$ and let $L_f$
+be $f^*\otimes I$ restricted to the $(\eps,\tau)$ space.
+The two endpoint images are
+$2H_\sigma L_f Z$ and $2\tau J_\eps H_\sigma L_f Z$.
+Their unit combination $(v,\tau J_\eps v)/\sqrt2$ has endpoint
+price $eI-\tau J_\eps$, since $J_\eps$ commutes with $H$.
+This gives the orthogonal decomposition into eight sign choices.
+For $s>2$, $e>1$ the exact test on $\ran H_\sigma$ is
+\begin{equation}\label{eq:sect}
+ eI-\tau J_\eps-\frac8y M_{\eps\tau\sigma}\succeq0,\qquad
+ M_{\eps\tau\sigma}=y H_\sigma L_f
+       (sI-\sigma\CalC)^{-1}L_f^* H_\sigma .
+\end{equation}
+In the inverse use the same restricted mixed space as in $L_f$.
+The remaining endpoint directions cost at least $e-1$.
+For an upper bound it suffices to check $M_{\eps\tau\sigma}
+\preceq FI$, with $F$ from~\eqref{eq:cost}. This is an
+equivalence in the $+++$ sector since $J_+=I$ there.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style=tag]
+\foreach \x/\a/\txt in {0/{\epsilon}/{Apply $U$ on both slots},
+ 4.29/{\tau}/{Exchange the players},8.58/{\sigma}/{Exchange the settings}}{
+ \draw[fill=Sea!4,draw=Sea!66,rounded corners=2pt]
+     (\x,0) rectangle ++(3.76,1.27);
+ \node[text=Sea] at (\x+1.88,.89) {$\a=\pm1$};
+ \node[font=\footnotesize] at (\x+1.88,.39) {\txt};
+ \draw[stepdir] (\x+1.88,0)--(\x+1.88,-.47);
+}
+\node[draw=Ink!60,minimum width=12.34cm,minimum height=.77cm,
+ rounded corners=2pt] at (6.17,-.88)
+ {Eight tests. The $+++$ test keeps the exact endpoint price.};
+\end{tikzpicture}
+\caption{Three commuting choices break the paired problem into
+eight parts. The bottom line is what lets a negative determinant
+in a single part give a physical improvement.}
+\end{figure}
+
+Replacing $U$ by $-DUD$ with $D=\diag(1,-1,-1,1)$ preserves
+the value. Indeed $D$ commutes with $H$ and $J_\eps$, $f$
+changes to $Df$, and~\eqref{eq:C} is conjugated by $D\otimes D$.
+Apply $D$ on the coupled endpoint slots, the identity on the
+uncoupled part and $D\otimes D$ on the mixed slots. These
+simultaneous basis changes give the full Gram matrix of the
+new control, so the symmetry holds for any weights. It exchanges
+positive and negative multiplicities of $U$.
+
+\subsection{A plane for the two involutions}
+Let $q_-=(e_2-e_1)/\sqrt2$, so $H$ negates $q_-$ and fixes
+$E=q_-^\perp$. If $U$ has both signs, project $q_-$ onto
+the negative and positive spaces of $U$ to write
+\[
+ \begin{gathered}
+ q_-=\ell n-t v,\quad Un=-n,\quad Uv=v,\quad
+ t^2+\ell^2=1,\quad t,\ell\ge0,\\
+ m=t n+\ell v\in E,\qquad n=t m+\ell q_-,\qquad
+ v=\ell m-t q_-,\qquad \kappa=t^2-\ell^2 .
+ \end{gathered}
+\]
+The unit vectors $n,v$ are orthogonal. Supply an arbitrary
+unit vector of the missing sign if one projection is zero.
+Complete with two $U$-eigenvectors in $E\ominus\C m$.
+We have $Hn=\kappa n+2t\ell v$, $Hv=2t\ell n-\kappa v$.
+These formulas are real even when the new basis is complex.
+
+Write $ab$ temporarily for $a\otimes b$. The eigenvalues of
+$\CalC$ are listed below. Here $p,p'$ are any two of the
+complementary vectors and the two orders of a product are
+included where applicable. Normalize all sums and differences
+of orthogonal products by $\sqrt2$.
+\begin{equation}\label{eq:spectrum}
+\begin{array}{c|c@{\qquad}c|c}
+\text{vector}&\text{eigenvalue}&\text{vector}&\text{eigenvalue}\\ \hline
+ pp'&2&nn+vv&2\\
+ np,\ pn&2\kappa&nn-vv&4\kappa^2-2\\
+ vp,\ pv&-2\kappa&nv+vn&2-4\kappa^2\\
+ &&nv-vn&-2
+\end{array}
+\end{equation}
+For example on $\operatorname{span}\{nn,vv\}$ the mixed
+operator has diagonal $2\kappa^2$ and off-diagonal
+$2(1-\kappa^2)$. The remaining entries follow by inserting
+$Hn,Hv$ in the two terms of~\eqref{eq:C}.
+
+\section{A two-variable test for rank one}\label{sec:plane}
+Let $U=I-2nn^*$. Define
+\[
+ w=m^*(e_0+e_1),\quad z=m^*(e_0-e_1),\quad
+ \alpha=n^*f=tz+\ell/\sqrt2,\qquad \beta=v^*f=\ell w+t/\sqrt2 .
+\]
+Here $w,z$ are local coordinates. Take the first complementary
+vector $p_0$ along the projection of $e_0+e_1$ onto
+$E\ominus\C m$, if nonzero, and call the remaining vector $p'$.
+Put $\chi=p_0^*f$. Then $|\chi|^2=3/2-|w|^2$ and $p'^*f=0$.
+We use the nonnegative quantities
+\begin{align}
+ P&=|\chi|^2,& A&=\frac{y|\beta|^2}{2(s+2\kappa)},&
+ B&=\frac{y\ell^2P}{2(s+2\kappa)},\notag\\
+ R_0&=\frac{y|\alpha|^2}{2(s-2\kappa)},&
+ V&=\frac{yt^2P}{2(s-2\kappa)},&
+ J_b&=\frac{|t\alpha+\ell\beta|^2}{2},\notag\\
+ J_d&=\frac{y|t\alpha-\ell\beta|^2}{2(s+2-4\kappa^2)},&
+ Y&=\frac{y|\ell\alpha+t\beta|^2}{2(s-2+4\kappa^2)},&
+ Z&=\frac{y|\ell\alpha-t\beta|^2}{2(s+2)} .
+ \label{eq:terms}
+\end{align}
+
+\begin{table}[tbp]
+\caption{The diagonal of $M_{\eps\tau\sigma}$ in the indicated
+basis, extended by zero on the unused part of the slot space.
+The last entry is the squared modulus of the only possible
+off-diagonal, between $p_0$ and $m$.}\label{tab:eight}
+\centering
+\begin{tabular}{c c c c c c}
+\toprule
+$\eps\tau\sigma$ & $p_0$ & $m$ & $q_-$ & $p'$ & Square\\
+\midrule
+$+++$ & $P+A$ & $B+J_b+J_d$ & 0 & $P/2+A$ & $AB$\\
+$+-+$ & $A$ & $B$ & 0 & $P/2+A$ & $AB$\\
+$-++$ & $R_0$ & $V+Y$ & 0 & $R_0$ & $R_0V$\\
+$--+$ & $R_0$ & $V+Z$ & 0 & $R_0$ & $R_0V$\\
+$++-$ & 0 & 0 & $V+Y+Z$ & 0 & 0\\
+$+--$ & 0 & 0 & $V$ & 0 & 0\\
+$-+-$ & 0 & 0 & $B+J_d$ & 0 & 0\\
+$---$ & 0 & 0 & $B+J_b$ & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For verification of Table~\ref{tab:eight}, an eigenvector $x$ of
+\eqref{eq:spectrum} of eigenvalue $\lambda$ contributes the outer
+product of $H_\sigma L_f x$ multiplied by
+$y/(s-\sigma\lambda)$. In $+++$ the units on $p_0p_0$ and
+$nn\pm vv$ give $P,J_b,J_d$. The unit $vp_0+p_0v$ gives a single
+rank-one term with diagonal $A,B$. In $-++$ use instead $np_0+p_0n$
+and $nv+vn$. The latter contracts along $m$ with modulus
+$|\ell\alpha+t\beta|/\sqrt2$. The minus choice of interchange
+replaces the sum by a difference and changes its eigenvalue to
+$-2$. For $\sigma=-$ project onto $q_-$ using coefficients
+$\ell,-t$ in place of $t,\ell$. Finally $p'^*f=0$ leaves only
+products with one $p'$ on the extra direction.
+
+\begin{lemma}\label{lem:complex}
+For the upper comparisons in Table~\ref{tab:eight} it suffices
+to use real directions on slots $0,1,2$ of the form
+\begin{equation}\label{eq:normal}
+     n\ \parallel\ (2,-R-h,h-R,0),\qquad -1\le R\le2,\quad h\ge0,
+\end{equation}
+including the limit $h=\infty$.
+\end{lemma}
+\begin{proof}
+The even projections of $e_0\pm e_1$ have squared norms $3/2$
+and inner product $1/2$. Resolving the second along the first gives
+\[
+          |z|\le |w|/3+\sqrt{8/9}\sqrt{3/2-|w|^2}.
+\]
+Choose a real $m'$ in their plane with $w'=|w|$ and $z'$
+equal to this upper bound, using positive coordinates in the
+orthogonal resolution. It has the form
+\[
+ m'=(\sqrt2,-R/\sqrt2,-R/\sqrt2,0)/\sqrt{2+R^2}
+\]
+for $-1\le R\le2$, since $(2-R)/\sqrt{2(2+R^2)}$ decreases
+from $\sqrt{3/2}$ to zero there. Keeping $t,\ell$ gives
+\eqref{eq:normal} with $h=\sqrt{2+R^2}\,\ell/t$, taking
+$h=\infty$ when $t=0$.
+
+This keeps $|\chi|$ and $\kappa$ and replaces $\alpha,\beta$
+by nonnegative upper bounds for their moduli. For $c\ge d\ge0$
+the expression $c|u+v|^2+d|u-v|^2$ is maximized at nonnegative
+upper bounds on $|u|,|v|$. This applies to $J_b+J_d$ and
+$Y+Z$. Separately $Z$ is bounded by the new $Y$.
+The largest eigenvalue of a $2$ by $2$ Hermitian matrix
+increases weakly with each diagonal entry and with the modulus
+of the off-diagonal. Thus the $+++$ comparison controls the
+first two and the last two rows of the table, the new $-++$
+controls both $-++$ and $--+$, and the new $++-$ controls
+the remaining rows. Only the even projections and the choice
+of $p_0$ were used, so this also covers fourth-slot mixing.
+\end{proof}
+
+\subsection{Clearing the denominators}
+The polynomials below are given explicitly to make the interval
+calculations reproducible. Take $h$ finite, write $F=S/T$ with
+$S,T>0$, and introduce
+\begin{equation}\label{eq:clear}
+\begin{aligned}
+ D&=2+R^2,& N&=D+h^2,& K&=D-h^2,\\
+ C&=D+h(2-R),& G&=2+R+h,& B_0&=DG,\qquad E_0=1+R,\\
+ L&=yN+4D,& Q&=yN+4h^2,& J&=yN^2+16Dh^2,\\
+ J_2&=yN^2+4K^2,& J_3&=(y+4)N^2 .
+\end{aligned}
+\end{equation}
+Then $t=\sqrt{D/N}$, $\ell=h/\sqrt N$, $\kappa=K/N$.
+We can take $\alpha=G/\sqrt{2N}$,
+$\beta=C/\sqrt{2ND}$ and $\chi=E_0/\sqrt D$.
+Substitute in~\eqref{eq:terms}, and put
+\begin{align}
+ Z_0&=DS-E_0^2T,\qquad
+ W_0=4DN^2S-(B_0+h C)^2T,\notag\\
+ Y_0&=JW_0-TyN^2(B_0-h C)^2,\notag\\
+ P_0&=4L Z_0-Ty C^2,\qquad
+ P_1=P_0Y_0-8Z_0Tyh^2 E_0^2 N^2J .                  \label{eq:even}
+\end{align}
+On the $p_0,m$ block of $FI-M_{+++}$ the leading entry
+is $P_0/(4DLT)$ and its determinant is
+$P_1/(16D^2 L N^2 J T^2)$. For example
+\[
+ P+A=E_0^2/D+y C^2/(4DL),\quad
+ J_b+J_d=\frac{(B_0+h C)^2}{4DN^2}
+                  +\frac{y(B_0-h C)^2}{4DJ}.
+\]
+These identities also follow directly from the four tensor
+units described after Table~\ref{tab:eight}.
+
+For the remaining comparisons set
+\begin{align}
+ P_2&=4QS-yTG^2,\qquad
+ Y_2=4J_2S-yT(C+hG)^2,\notag\\
+ Y_3&=4J_3S-yT(C-hG)^2,\notag\\
+ P_3&=P_2Y_2-8E_0^2yTSJ_2,\qquad
+ P_4=P_2Y_3-8E_0^2yTSJ_3,\notag\\
+ P_5&=(Y_2 Q-2E_0^2 yT J_2)J_3-yT(C-hG)^2J_2 Q.       \label{eq:others}
+\end{align}
+Here $P_2$ clears the leading entry in rows three and four,
+$P_3,P_4$ their two determinants and $P_5$ the scalar test
+in row five. The factors cleared are positive for $y>0$.
+Consequently $P_0,P_2>0$ and $P_1,P_3,P_4,P_5\ge0$ suffice.
+Either $P_0<0$ or $P_1<0$ gives a physical improvement over
+the trial at that direction, by exactness of the $+++$ test.
+
+\section{The transition to the cycle}\label{sec:high}
+We first locate the higher transition using the real three-slot
+normals. For this section take the trial value to be the cycle score,
+so $S=2(y+2)$ and $T=y+3$. Write
+\[
+ u=R-1,\qquad v=h-1,\qquad
+ D_1(u,v,y)=P_1(R,h,y).
+\]
+The cycle is at $(u,v)=(0,0)$. Direct expansion gives a zero of
+order at least two in $(u,v)$ for every $y$.
+
+\begin{lemma}\label{lem:contact}
+The equations
+\begin{equation}\label{eq:stationary}
+              D_1=\partial_u D_1=\partial_v D_1=0
+\end{equation}
+have exactly one solution $(u_H,v_H,\yH)$ in the closed cube of
+radius $10^{-22}$ about
+\[
+ \begin{array}{r@{\ }l}
+ u_c={}&.2506226287548740952416970,\\
+ v_c={}&.3316925190409292777891168,\\
+ y_c={}&2.6195487301428278221162728 .
+ \end{array}
+\]
+For $y\ge\yH$ all six polynomials $P_i$ are nonnegative for
+every real $R,h$. The only zeros are those of $P_1$ at the
+cycle, and, when $y=\yH$, at the displayed solution.
+Both zeros have positive definite Hessian in the two spatial
+variables. At the second zero $\partial_y D_1>0$.
+\end{lemma}
+
+\begin{proof}
+We describe the exact integer and rational checks for this lemma.
+The scripts in~\cite{RCode} reconstruct all polynomials from
+\eqref{eq:clear}--\eqref{eq:others}.
+
+\lead{Local root test}
+For a polynomial $g=\sum g_\nu X^\nu$ set
+$|g|_z=\sum |g_\nu|z^\nu$ for nonnegative $z$.
+Let $f=(D_1,\partial_u D_1,\partial_v D_1)$,
+$c=(u_c,v_c,y_c)$, $B=f'(c)^{-1}$ and
+\[
+             L_{ij}=\sum_k|\partial_k\partial_j f_i|_{|c|+10^{-6}}.
+\]
+Absolute values and the scalar addition in the subscript act
+coordinatewise. The inverse is checked by rational multiplication.
+For $\delta=10^{-22}$ the tests give
+\[
+ \norm{B f(c)}_\infty<\delta/10,\qquad
+ \delta\norm{|B|L}_\infty<1/100
+\]
+using the maximum row sum for matrices. Hence $X\mapsto X-Bf(X)$
+is a contraction of the closed cube into itself. On the larger
+cube of radius $10^{-6}$, bounding the entries of $f'$ by
+$f'(c)\pm10^{-6}L$ certifies positive definiteness of the
+two-variable Hessian and $\partial_yD_1>0$. In particular
+at $y=\yH$ the determinant polynomial is strictly positive on
+the larger spatial square except at the stationary point.
+
+\lead{The global sign test}
+Put $\delta_0=2.61954873014282<\yH$. Expand each $P_i$ in powers
+of $y-\delta_0$. We certify nonnegativity of each coefficient
+on the $(u,v)$ plane. The only exception allowed is the constant
+coefficient of $P_1$ inside the larger spatial square. There the
+preceding convexity test at $\yH$ and positivity of the derivative
+suffice, followed by monotonicity from the higher coefficients.
+
+Here is the subdivision rule. On a unit interval write a polynomial
+in the Bernstein basis $\binom ni t^i(1-t)^{n-i}$. The monomial
+$t^k$ contributes $\binom ik/\binom nk$ to entry $i\ge k$.
+For several variables use tensor products. The basis is nonnegative
+and sums to one. Thus nonnegative entries prove nonnegativity.
+For strictness, positive corner entries in addition suffice,
+including on each edge. Bisect an undecided interval at the midpoint
+by repeated adjacent averaging, taking the two outside diagonals of
+the resulting triangle as the new coefficient lists. This is the
+Bernstein subdivision identity, obtained by expanding the basis at
+$t/2$ and $(1+t)/2$. One may clear a positive common denominator
+on each list.
+
+The program \texttt{independent.py} works in each sign quadrant.
+Split the absolute value of each coordinate at one. Replace larger
+coordinates by reciprocals and clear the denominator at the degree
+in that coordinate. In the square with two reciprocals use
+$(a,ab)$ and $(ab,a)$ to cover the two triangles and divide out
+the lowest power of $a$. At a box with nonnegative entries the
+constant coefficient check also requires strictly positive corners
+except at a direction at infinity or at the cycle for $P_1$.
+For cells at the origin, a second test separates the quadratic
+part. If $|u|,|v|\le h$ and there are no terms of degree below two,
+the higher terms have absolute value at most
+\[
+      (u^2+v^2)\sum_{i+j>2}|c_{ij}|h^{i+j-2}
+\]
+for coefficient list $c_{ij}$. Subtract this bound and check the
+two leading minors of the remaining quadratic. The Hessian at the
+cycle is also checked separately by expanding its leading minor
+and determinant in powers of $y-\delta_0$. They are strictly
+positive at and above the shift.
+
+\begin{table}[tbp]
+\centering
+\caption{Two exact covers for Lemma~\ref{lem:contact}. The counts
+are terminal cells over all powers and quadrants. The last row
+checks the missing projective directions separately.}
+\label{tab:cover}
+\begin{tabular}{lrrrrrr}
+\toprule
+Polynomial & $P_0$ & $P_1$ & $P_2$ & $P_3$ & $P_4$ & $P_5$\\
+\midrule
+Separate reciprocals &63&340&60&169&100&130\\
+Signed half-lines &63&238&57&133&100&130\\
+First coordinate zero &9&19&9&17&18&20\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only one cell of the separate-reciprocal cover used the exception,
+at depth 20. Its closure lies inside the convexity square.
+The other calculation, \texttt{transition.py}, substitutes
+$u=\pm r/(1-r)$ and $v=\pm t/(1-t)$ on every signed half-line,
+clears positive factors and uses the two triangles above. For its
+local root test it uses a rounded rational inverse, adding the
+verified norm of $I-Bf'(c)$ to the derivative bound.
+
+To include every projective normal in the first three real slots
+one can take $R\to\infty$ with $h/R=b$ fixed. The leading
+substitutions for $D,E_0,N,K,h,G,B_0,C$ are respectively
+\[
+            1,\ 1,\ 1+b^2,\ 1-b^2,\ b,\ 1+b,\ 1+b,\ 1-b .
+\]
+In these tests substitute $b=\pm r/(1-r)$ and clear to degrees
+$2,10,2,6,6,10$ respectively. The cleared denominators have
+positive endpoint limits for $y>0$. The last row of
+Table~\ref{tab:cover} gives strict positivity at the constant
+coefficient, including $r=1$, and nonnegativity at all higher
+orders. This completes the sign check.
+\end{proof}
+
+\subsection{Which side improves?}
+Define $\sH=2+\yH$ and take $\phiH$ from~\eqref{eq:prob} at
+$F=\Fc(\sH)$. Substitution of the isolating interval gives the
+bracket in Theorem~\ref{th:phase}. The noncyclic normal at this
+point is proportional to
+\begin{equation}\label{eq:tilted}
+       (2,-2-u_H-v_H,v_H-u_H,0).
+\end{equation}
+For orientation, it is approximately
+$(1,-1.29115757,0.04053495,0)$ up to scale.
+At the fixed point $(u_H,v_H)$, the five coefficients of
+$D_1$ in increasing powers of $y$ have signs
+$(-,-,-,+,+)$. These are certified on the small cube by the same
+derivative bounds as in Lemma~\ref{lem:contact}. There is only
+one positive root. Hence \eqref{eq:tilted} beats the cycle for
+every $2<s<\sH$ at the cycle trial.
+
+One more fixed normal settles the comparison with reuse.
+Take $(2,-3,-1,0)$. With $F=\Fr(s)$ and
+$S=7s+10,\ T=4(s+2)$, multiply the determinant of the even
+two-dimensional block by $T^2(s+2-4\kappa^2)(s+2\kappa)$.
+By~\eqref{eq:even} the result is
+\[
+        -\frac{4y^2}{7^5}(6624+8565y+1421y^2)<0 .
+\]
+This works for all $s>2$, including arbitrarily close to two.
+The best rank-one value therefore beats both references below
+$\phiH$. This conclusion compares the two fixed directions at
+their respective trial scores. It does not require them to be
+the same direction.
+
+At $y\ge\yH$ the only tight sector at an equality gate is
+$+++$. Its leading eigenvector uses both $p_0,m$ coordinates,
+since its off-diagonal is nonzero. Both diagonal additions to
+the rank-one part are positive. The dominated rows of
+Table~\ref{tab:eight} are therefore strict as well. At either
+contact $t,\ell,|w|,|\chi|$ are positive. Equality in
+Lemma~\ref{lem:complex} forces both $|\alpha|$ and $|\beta|$
+to equal their new bounds. Thus $w,z$ are real positive, and
+equality in the projection inequality forces $m$ into the real
+two-plane used there. This proves the classification of rank-one
+maximizers for $p\ge\phiH$.
+
+\section{The other change of direction}\label{sec:low}
+An optimizer can also jump when neither of the competing gates
+is the cycle. We use $y$ as the independent variable, freeing
+the cap $F$ from the two reference values. In this section
+let
+\[
+       P(R,h,y,F)=P_1\ \text{ in~\eqref{eq:even} with } S=F,\ T=1.
+\]
+
+\begin{lemma}\label{lem:small}
+At any $y>0$, if $F\ge\max(\Fc(s),\Fr(s))$, the $-++$,
+$--+$ and $++-$ upper comparisons in Table~\ref{tab:eight} are
+strict for every rank-one direction. In particular, to bound
+$\rankone$ at such a trial it suffices to bound the two-dimensional
+$+++$ block on~\eqref{eq:normal}.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:contact} applies for $y\ge\yH$.
+For the rest note that $M_{\eps\tau\sigma}$ is increasing in $y$
+in the positive semidefinite order. Each spectral weight
+$y/(y+2-\sigma\lambda)$ is increasing or constant by
+\eqref{eq:spectrum}. The reference caps are increasing too.
+For $i=0,\ldots,5$ evaluate the matrices at $y=(i+1)/2$ and
+compare with the smaller cap
+\[
+      \max(\Fc(2+i/2),\Fr(2+i/2))-1/10000 .
+\]
+The resulting four tests $P_2,P_3,P_4,P_5$ pass over the full
+real plane. The signed half-line calculation of
+Section~\ref{sec:high}, without any contact exception, gives
+the following cell counts in order.
+\[
+\begin{array}{c|rrrrrr}
+ i&0&1&2&3&4&5\\ \hline
+ P_2&26&23&23&23&23&20\\
+ P_3&77&62&59&65&41&29\\
+ P_4&32&23&20&20&20&20\\
+ P_5&53&32&26&26&26&26
+\end{array}
+\]
+For the matrix comparisons first use the test off the zero
+set of the nonzero leading polynomial $P_2$, then use continuity.
+The smaller cap leaves strict slack at the desired one, also
+at limits of directions. The program is \texttt{lower\_sectors.py}.
+Apply Lemma~\ref{lem:complex} and the row dominations in its proof.
+\end{proof}
+
+\subsection{Two simultaneous stationary points}
+Use six coordinates $c=(R_1,h_1,R_2,h_2,y,F)$. The new point
+$c_*$ is specified by the six equations
+\begin{equation}\label{eq:six}
+             P=P_R=P_h=0\quad\text{at }(R_i,h_i,y,F),
+                                    \qquad i=1,2 .
+\end{equation}
+Take the cube of radius $10^{-30}$ centered at $10^{-42}$ times
+the integer vector
+\begin{equation}\label{eq:cube}
+\begin{pmatrix}
+1002411978978323382568556770273354809293700\\
+205265042017956284536426321961186970349498\\
+1583323864498403792319868412376960267424418\\
+1879151099327691988297200433293813694330128\\
+1557006222481797656166463499161029095421716\\
+1587854456115766235382165459965551698146539
+\end{pmatrix}.
+\end{equation}
+To see the geometry more easily, the two directions at
+$(y,F)\approx(1.5570062225,1.5878544561)$ are approximately
+\[
+     (1,-.60384,-.39857,0)\qquad\text{and}\qquad
+     (1,-1.73124,.14791,0).
+\]
+
+\begin{proposition}\label{pr:second}
+The system~\eqref{eq:six} has exactly one solution in the cube.
+Writing $y_L,F_L$ for its last two coordinates, set
+\[
+ e_L=1+8 F_L/y_L,\qquad
+ \plo=\frac{6+y_L}{2(10+y_L+e_L)} .
+\]
+The two directions in~\eqref{eq:six} are precisely the maximizing
+rank-one normals at $\plo$, up to phase. The score satisfies
+\[
+       .60002677455933465935 <\rankone(\plo)
+                              <.60002677455933465936 .
+\]
+\end{proposition}
+
+\begin{proof}
+The following tests are in \texttt{crossing.py}. With $f$ now
+the six polynomials and $c$ the center in~\eqref{eq:cube},
+take the exact inverse of $f'(c)$ and the entrywise derivative
+bounds from Lemma~\ref{lem:contact}. They give displacement below
+$10^{-31}$ and contraction factor below $.01$ on the stated
+cube. They also give positive definite Hessians in $(R,h)$
+throughout the two boxes of radius $10^{-6}$ about the printed
+centers, and $P_F>0$ at both roots. Here and below a bound at
+the roots uses the smaller intervals. The cap $F_L$ is strictly
+above both references by substitution. The brackets for $\plo$
+and the score follow using
+$(6+y_L)(1/2-\plo)/4$.
+
+To test the remaining directions, put
+\begin{equation}\label{eq:compact}
+ R=3r-1,\qquad h=b/(1-b),\qquad 0\le r,b\le1.
+\end{equation}
+Multiply $P_0$ and $P$ by $(1-b)^2$ and $(1-b)^{10}$
+respectively. These are the degrees in $h$ of the corresponding
+positive denominator clearings in~\eqref{eq:even}. The leading
+denominators at $b=1$ are positive for $y>0$, since $D>0$ and
+the leading terms of $L,J,N$ there have coefficients $y,y,1$.
+At $b=1$ use continuity in the chosen basis.
+
+For each polynomial convert to a tensor Bernstein array in $(r,b)$,
+keeping every coefficient as a polynomial in $y,F$.
+For each monomial $c_{ij} y^iF^j$ use the two lower arguments
+when $c_{ij}\ge0$ and both upper arguments otherwise, over their
+$10^{-30}$ intervals. The resulting rational arrays bound the
+true arrays from below. Subdivision uses positive averaging,
+so these lower bounds persist. The leading entry is strictly
+positive everywhere. For the determinant, 195 cells have strictly
+positive coefficients. One additional cell lies wholly inside the
+first spatial Hessian box and three inside the second, with maximum
+depth 24. Containment is tested after inverting~\eqref{eq:compact}
+at the corners. In each of these two original spatial boxes,
+strict convexity and~\eqref{eq:six} prove nonnegativity with
+just one zero. This covers the whole unit square.
+
+Lemma~\ref{lem:small} controls the other sectors. Both contacts
+have a nonzero off-diagonal, strictly positive diagonal additions
+and positive $t,\ell,|w|,|\chi|$. The equality argument at the
+end of Section~\ref{sec:high} thus applies again. Exactness of
+the $+++$ sector gives the two actual maximizing states by
+\eqref{eq:gram}.
+\end{proof}
+
+\subsection{Why these are corners}
+For fixed $y$ maximize the larger eigenvalue of the even block
+over~\eqref{eq:normal}, including the endpoint of the chart.
+Call this cap $F_*(y)$. At positive paired probabilities the
+optimum is obtained when $F=F_*(y)$.
+Indeed the cycle lies in the chart, and the fixed witness
+$(2,-3,-1,0)$ gives $F_*(y)>\Fr(s)$ by its determinant at the
+reuse trial. Hence Lemma~\ref{lem:small} applies at the proposed
+maximum. The lower bound follows from the exact even sector.
+Equivalently the weight of each endpoint at that point is
+\begin{equation}\label{eq:pofY}
+          p(y)=\frac{6+y}{2(11+y+8 F_*(y)/y)} .
+\end{equation}
+This function increases strictly from zero to $1/2$.
+In fact $F_*(y)/y$ is decreasing by the resolvent in
+\eqref{eq:sect} and $F_*$ is continuous, bounded and bounded away
+from zero. Boundedness also follows by $M\preceq\norm f^2 I$
+since all its spectral weights are at most one.
+
+Near each of the two contacts of Proposition~\ref{pr:second}
+the leading eigenvalue is simple. Its normal Hessian is negative
+definite at the contact. To see this, solve the determinant for
+the larger eigenvalue $F$ and use $P_F>0$ and the positive
+spatial Hessian of $P$. The implicit function theorem gives
+a unique analytic maximizing direction in each neighborhood.
+Compactness confines all nearby global maximizers to these two
+neighborhoods. The derivatives of the two local cap functions
+are $-P_y/P_F$ at the meeting point. The interval calculation
+in~\texttt{crossing.py} gives
+\[
+  .052228<F'_1(y_L)<.052229,\qquad
+  .052834<F'_2(y_L)<.052835 .
+\]
+Thus the envelope follows the first branch just below $y_L$ and
+the second just above it. The strict inequalities in the equality
+argument persist, so no other complex normals are introduced.
+
+At the upper transition the same argument applies to the cycle
+and~\eqref{eq:tilted}. The cycle is stationary for all $y$
+by the double zero. The derivative of the determinant at the
+tilted direction along $F=\Fc(s)$ is strictly positive by
+Lemma~\ref{lem:contact}, so its eigenvalue derivative differs
+from that of the cycle. Here multiplication of the determinant
+by a positive factor preserves the derivative sign at a zero.
+The two cap corners are also corners of the score as a function
+of $p$. Indeed the derivatives of~\eqref{eq:pofY} on the two
+sides are positive and different, and
+$w=(6+y)(1/2-p)/4$ has strictly positive partial derivative
+in $y$ at fixed $p$. This proves the asserted corners of
+$\rankone$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\x/\z/\name/\col in {0/.39857/.60384/1/Sea,3.14/-.14791/1.73124/2/Sea,
+ 6.58/-.04053/1.29116/3/Brick,9.72/0/1/4/Brick}{
+ \begin{scope}[xshift=\dx cm]
+  \draw[Ink!45] (0,0)--(2.67,0);
+  \pgfmathsetmacro{\rad}{1.85/sqrt(1+(\x)*(\x)+(\z)*(\z))}
+  \foreach \a/\b/\k in {.44/1/0,1.34/{-\z}/1,2.24/{-(\x)}/2}{
+    \fill[\col!77] (\a-.24,0) rectangle (\a+.24,{\b*\rad});
+    \node[font=\scriptsize,text=Ink] at (\a,-1.95) {$\k$};
+  }
+ \end{scope}}
+\draw[Ink!25] (6.14,-2.18)--(6.14,1.72);
+\node[font=\small\bfseries,text=Sea] at (2.9,2.05) {Two normals at $\plo$};
+\node[font=\small\bfseries,text=Brick] at (9.5,2.05) {Two normals at $\phiH$};
+
+\end{tikzpicture}
+\caption{The first three coordinates of the four unit normals,
+with positive first coordinate. The fourth coordinate vanishes.
+At each transition the left triple is selected immediately below
+the transition and the right triple immediately above it.}
+\label{fig:normals}
+\end{figure}
+
+\section{Counting all changes of direction}\label{sec:count}
+
+The isolated contacts alone would not rule out a third change of
+optimizer. Here we exclude this possibility over the full range
+of rank-one controls. The idea is to enclose the \emph{direction}
+of the optimum without knowing its score. A strict lower bound
+rules out most directions. On each remaining rectangle the
+determinant is strictly convex at every sufficiently high trial
+score. This leaves just two short intervals where two rectangles
+are needed.
+
+\subsection{What has to be checked}
+Write $B_y$ for the $p_0,m$ block of $M_{+++}$ on
+\eqref{eq:normal}. Its first diagonal is at most $\Fr(s)$.
+Indeed put $a=(2-R)/\sqrt D$ and $r=h/\sqrt D$. Completing
+the square in $a$ gives
+\begin{equation}\label{eq:firstbound}
+  (B_y)_{11}=\frac{3-a^2}{2}
+       +\frac{y(1+ra)^2}{4(y(1+r^2)+4)}
+       \le \frac32+\frac{y}{4(y+4)+2yr^2}\le\Fr(s).
+\end{equation}
+For $h=0$ the second diagonal is $(2+R)^2/(2D)\le3/2$
+and the off-diagonal vanishes. In the limit $h=\infty$
+the two eigenvalues are $3/2,3/4$ by substitution.
+Thus neither edge can maximize.
+
+On an interval of $y$ we use a polynomial $L_*(y)>\Fr(s)$
+and a witness direction with $P(R,h,y,L_*)<0$.
+By~\eqref{eq:firstbound} this proves $F_*(y)>L_*(y)$.
+At every global optimum we then have $P(R,h,y,L_*)<0$.
+The sign checks confine such directions to one or two rectangles
+in the $(R,h)$ plane. In particular a maximizing direction cannot
+lie on a rectangle edge shared with the excluded region, by
+continuity. The rectangles stay inside $-1<R<2$.
+
+For each rectangle we verify that the spatial Hessian of
+$P(R,h,y,L_*+u)$ is positive definite for every $u\ge0$.
+At $F=F_*(y)$ the polynomial is nonnegative, so strict convexity
+permits at most one zero per rectangle. The Jacobian of
+$(P,P_R,P_h)$ in $(F,R,h)$ at that point has determinant
+$P_F\det\nabla^2_{R,h}P>0$. Indeed the strict first diagonal
+bound makes the top eigenvalue simple and gives $P_F>0$.
+Compactness and the analytic implicit function theorem show
+that the optimizer depends analytically on $y$ wherever unique.
+This transfers to $p$ since $p'(y)>0$ on each smooth branch
+of~\eqref{eq:pofY}.
+
+Here are the precise checks implemented in \texttt{branches.py}.
+For a polynomial of degree two in a nonnegative shift $u$, its
+three coefficients are obtained from the values at $0,1,-1$.
+For the Hessian we differentiate in $R,h$ at fixed $y,F$,
+then test the three coefficient matrices of this shifted
+polynomial separately. Convert entries to the tensor Bernstein
+basis with common degrees and scales. A symmetric coefficient
+matrix of order two is positive definite if its first diagonal
+and determinant are positive. Every evaluation is a convex
+combination of these matrices, up to a common positive scale.
+For the sign checks use the same subdivision as before.
+In degree $n$ on $[a/d,b/d]$, the coefficient at index $i$
+for a monomial $x^j$, scaled by $n!d^n$, is
+\[
+    i!(n-i)!\,d^{n-j}[z^i](a+bz)^j(1+z)^{n-j}.
+\]
+For $h=v/(1-v)$ with denominator cleared it is
+$i!(n-i)!\,\delta_{ij}$ at scale $n!$. Each rule follows
+by expanding the indicated power with the Bernstein weights.
+
+\subsection{The singular endpoint}
+For $0<y\le1/2$ use
+\begin{equation}\label{eq:llow}
+    L_*=\frac32+\frac y{16}-\frac{y^2}{192}
+                       +\frac{y^3}{1152},\qquad (R,h)=(1,y/8).
+\end{equation}
+The two strict univariate comparisons hold coefficientwise
+in the Bernstein basis after canceling the lowest power of $y$.
+The single exceptional rectangle is
+\[
+       19/20\le R\le21/20,\qquad 0\le h\le y/4 .
+\]
+To check the Hessian substitute $h=yt$, $0\le t\le1/4$,
+\emph{after} differentiating. The coefficient matrices at the
+initial $y$ index are positive semidefinite and all others are
+positive definite. Since $y>0$ this suffices.
+
+For clarity, the full list of substitutions for the exterior
+test is given here. Set $\delta=2-R$, so $0\le\delta\le3$.
+Each substitution factors a common monomial out of the polynomial.
+The monomial is nonnegative and we test the remaining factor.
+The purpose of the substitutions is to keep a finite shape
+as the parameters approach zero together.
+
+\begin{enumerate}
+\item For $h\le1$, $\delta\le1/2$, write $y=\delta k$ or
+$\delta=yk$, $0\le k\le1$.
+\item For $h\le1$, $\delta\ge1/2$, split $\delta$ at 1.
+Test $1/8\le h\le1$ directly. For $0\le h\le1/8$ with
+$h\ge y/4$ use $y=hk$, $0\le k\le4$. For $h\le y/4$
+use $h=yt$, $0\le t\le1/4$, with $\delta$ in $[1/2,19/20]$
+or $[21/20,3]$.
+\item For $h\ge1$ take $v=1/h$ and multiply by $v^{10}$.
+If $y\ge16\delta v$, use $\delta=yt$, $0\le t\le1/16$
+when $\delta\le y/16$. Otherwise use $y=\delta k$,
+$0\le k\le16$, $v=kj$, $0\le j\le1/16$.
+\item In the remaining case write $y=\delta v k$,
+$0\le k\le16$. Take the four successive intervals of width
+four in $k$. For $4\le k\le8$ put $x=8-k$, split $\delta$
+at $3/2$ and use $x=vt$ with $0\le t\le4$ or $v=xj$ with
+$0\le j\le1/4$.
+\end{enumerate}
+
+Subdivide the three coordinates cyclically. A cell may be
+discarded if a lower bound on $y$ obtained by multiplying
+nonnegative lower bounds exceeds $1/2$. In the last case use
+$8-\max x$ for the lower bound on $k$. The 17 initial boxes give
+43 nonnegative leaves and seven discarded leaves at maximum
+depth seven. The Hessian check uses 6,864 coefficient matrices.
+
+\subsection{The regular interval}
+We cover $1/2\le y\le2.619549$ with 40 consecutive
+intervals. The certificate is the array \texttt{data} in
+\texttt{branches.py}. Each row gives
+\[
+   (a,b,M,f,g,u,i,j,k,l,d_R,d_h).
+\]
+The interval is $[a/M,b/M]$. With $v=(My-a)/(b-a)$ use
+\[
+\begin{aligned}
+ 10^{12} L_*&=f+(4g-3f-u)v+2(f+u-2g)v^2,\\
+ 10^6(R,h)&=(1-v)(i,j)+v(k,l)
+\end{aligned}
+\]
+for the trial and the witness. The box in $10^6(R,h)$ is the
+coordinate rectangle spanned by the two endpoints enlarged by
+$d_R,d_h$ on either side. There are two exceptions described
+below. The two univariate comparisons again hold by Bernstein
+coefficients. The exterior sign check uses $R,h/(1+h),v$.
+Only the first two variables need bisection, taken alternately.
+This gives 4,258 nonnegative leaves and 198 leaves contained in
+the exceptional rectangles, at maximum depth 27. The Hessian
+test uses 90,090 coefficient matrices.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=3.82cm,y=2.32cm]
+\foreach \h in {.5,1,1.5,2}{
+  \draw[GreyLine!24] (0,\h)--(3,\h);
+  \node[tag,anchor=east] at (-.02,\h) {$\h$};}
+\fill[Sea!38] (0,0)--(.5,0)--(.5,.125)--cycle;
+\draw[Sea,thin] (0,0)--(.5,.125);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (0.5,0.042769) rectangle (0.533333,0.086995);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (0.533333,0.046995) rectangle (0.566667,0.09123);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (0.566667,0.05123) rectangle (0.6,0.095474);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (0.6,0.055474) rectangle (0.65,0.101859);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (0.65,0.061859) rectangle (0.7,0.108269);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (0.7,0.068269) rectangle (0.75,0.114706);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (0.75,0.074706) rectangle (0.85,0.127674);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (0.85,0.087674) rectangle (0.95,0.140786);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (0.95,0.100786) rectangle (1.15,0.16755);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.15,0.12755) rectangle (1.35,0.195251);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.35,0.155251) rectangle (1.5,0.216837);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.5,0.176837) rectangle (1.55,0.224222);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.55,0.184222) rectangle (1.5569,0.225249);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.5569,0.205) rectangle (1.5571,0.2055);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.5569,1.872) rectangle (1.5571,1.886);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.5571,1.852946) rectangle (1.56,1.904113);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.56,1.836804) rectangle (1.6,1.902946);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.6,1.820568) rectangle (1.64,1.886804);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.64,1.804231) rectangle (1.68,1.870568);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.68,1.787784) rectangle (1.72,1.854231);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.72,1.771218) rectangle (1.76,1.837784);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.76,1.754521) rectangle (1.8,1.821218);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.8,1.733448) rectangle (1.85,1.804521);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.85,1.712122) rectangle (1.9,1.783448);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.9,1.69051) rectangle (1.95,1.762122);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (1.95,1.66857) rectangle (2,1.74051);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2,1.646252) rectangle (2.05,1.71857);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.05,1.623496) rectangle (2.1,1.696252);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.1,1.600225) rectangle (2.15,1.673496);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.15,1.576344) rectangle (2.2,1.650225);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.2,1.55173) rectangle (2.25,1.626344);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.25,1.526221) rectangle (2.3,1.60173);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.3,1.499596) rectangle (2.35,1.576221);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.35,1.47154) rectangle (2.4,1.549596);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.4,1.447754) rectangle (2.44,1.52154);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.44,1.422382) rectangle (2.48,1.497754);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.48,1.394838) rectangle (2.52,1.472382);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.52,1.364082) rectangle (2.56,1.444838);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.56,1.349904) rectangle (2.58,1.411082);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.58,1.330913) rectangle (2.6,1.393904);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.6,1.309692) rectangle (2.619549,1.374913);
+\filldraw[fill=Sea!46,draw=Sea,line width=.23pt] (2.6,0.97) rectangle (2.619549,1.03);
+\draw[Ink,line width=1.1pt] (2.6195487,1)--(3,1);
+\draw[Ink,->] (0,0)--(3.12,0) node[right] {$y$};
+\draw[Ink,->] (0,0)--(0,2.18) node[above] {$h$};
+\foreach \y in {0,.5,1,2,3}{
+   \draw[Ink] (\y,.018)--(\y,-.018);
+   \node[tag,below] at (\y,-.04) {$\y$};}
+\foreach \x/\k/\bot/\top in {1.5570062/L/.205265/1.879151,2.6195487/H/1/1.331693}{
+   \draw[Brick,densely dashed] (\x,0)--(\x,\top);
+   \node[text=Brick,below] at (\x,-.04) {$y_{\mathrm{\k}}$};
+   \fill[Brick] (\x,\bot) circle[radius=2pt];
+   \fill[Brick] (\x,\top) circle[radius=2pt];}
+\node[anchor=west,tag,text=Sea] at (.07,.39) {First branch};
+\node[tag,text=Sea] at (2.31,1.98) {Second branch};
+\node[tag] at (2.84,.8) {Cycle};
+\end{tikzpicture}
+\caption{Localization of the optimal direction. The horizontal
+coordinate $y$ increases with the endpoint weight $p$. The vertical
+coordinate $h$ measures the difference between the two middle slot
+coefficients in~\eqref{eq:normal}. Shading shows the certified
+enclosures. Each dashed line joins two distinct maximizing values,
+marked by dots. The line at $h=1$ continues for all $y>\yH$.}
+\label{fig:branches}
+\end{figure}
+
+\lead{The lower switch}
+On $1.5569\le y\le1.5571$ replace the single rectangle by
+\[
+\begin{array}{cc}
+ R & h \\ \hline
+ {[1.0021,1.0027]}&[.2050,.2055]\\
+ {[1.581,1.586]}&[1.872,1.886].
+\end{array}
+\]
+The lower curve and a positive determinant at the upper trial
+on both rectangles give
+\[
+                 1.587848<F_*(y)<1.587861.
+\]
+Over that entire $F$ interval the sign of $400P_y+21P_F$ is
+positive on the first rectangle and negative on the second.
+For this quadratic in $F$ test its two endpoint values and twice
+its midpoint value minus half the sum of the endpoint values.
+These are its three Bernstein coefficients. Thus at every tie
+the two derivatives $-P_y/P_F$ lie on opposite sides of $21/400$,
+with the larger derivative on the second rectangle. Each tie
+is isolated, and as $y$ increases the winner must change from
+the first to the second. The maxima over the two compact rectangles
+are continuous. There can be at most one such change since a
+return would require a tie in the opposite direction.
+Proposition~\ref{pr:second} supplies the required tie.
+
+The program \texttt{derivatives.py} checks this contact again
+without expanding $P$. It differentiates the rational determinant
+of $FI-B_y$ through order two using directed integer intervals
+in units of $10^{-75}$. For the corresponding six equations,
+the displacement is below $4.34\cdot10^{-43}$ and the contraction
+factor below $4.99\cdot10^{-25}$ on the cube of~\eqref{eq:cube}.
+The spatial Hessian determinants of this rational determinant
+on the two boxes of radius $10^{-6}$ exceed $.04705$ and
+$.0001518$, respectively. This gives the same strict slope
+intervals as the polynomial calculation.
+
+\lead{The upper switch}
+On $2.6\le y\le2.619549$ adjoin the rectangle
+$[.98,1.02]\times[.97,1.03]$. At $F=\Fc(s)$ the determinant
+has a double zero at the cycle for all $y$, and the Hessian test
+gives strict convexity on this rectangle. No point in it beats
+the cycle. The direction~\eqref{eq:tilted} does beat the cycle
+when $y<\yH$. For $y\ge\yH$ Lemma~\ref{lem:contact} determines
+all the contacts. This leaves precisely the switch at $\yH$.
+
+In every rectangle producing a contact, $-1<R<2$ and
+$0<h<\infty$ at that contact. The off-diagonal in the even
+block is therefore nonzero, and both diagonal additions to its
+rank-one term are positive. The equality argument of
+Section~\ref{sec:high} applies to each such optimizer. In
+particular it excludes nonreal directions and fourth-slot
+components. The other sectors are strict and the active block has
+a simple top eigenvalue. The blocks eliminated in the Gram
+comparison are invertible, so the Gram kernel is one-dimensional.
+By~\eqref{eq:gram} the maximizing eigenspace on the specified
+input space is one-dimensional as well. This proves all the
+rank-one assertions of Theorem~\ref{th:phase}.
+
+\section{Controls with two negative eigenvalues}\label{sec:rank2}
+At the rank-one optimum use $y$ and $F=F_*(y)$ from
+\eqref{eq:pofY}. First let $0<y\le16/5$. The symmetry
+$U\mapsto-DUD$ reduces three negative eigenvalues to one.
+The two scalar controls reuse the digit up to a phase and so
+are strictly suboptimal. If each sign occurs twice, the
+two-dimensional complement in Section~\ref{sec:reduce} contains
+one unit vector $p_+$ of positive sign and one $p_-$ of
+negative sign. We bound the eight tests in this frame.
+
+\subsection{The two complementary lengths}
+By the symmetry interchanging the signs take $t\ge\ell$.
+Use $w,z,\alpha,\beta$ from Section~\ref{sec:plane}, and put
+\[
+\begin{aligned}
+ a&=\sqrt2|w|,\quad b=\sqrt2|z|,\quad r=\ell/t,\qquad
+ &I&=|p_+^* f|^2,\quad J=|p_-^* f|^2,\\
+ \rho&=(3-a^2)/2,\quad \eta=(3-b^2)/2,
+ &d_0&=(1-ab)/2.
+\end{aligned}
+\]
+These are local scalar variables. Write $h_+,h_-$ for the
+projections of $e_0+e_1,e_0-e_1$ into $E\ominus\C m$.
+Their squared norms are $\rho,\eta$, and
+$|\ip{h_+}{h_-}|=|1/2-\bar w z|\ge |d_0|$.
+Thus $I\le\rho$, $J\le\eta$, and
+\begin{equation}\label{eq:ellipse}
+               4(\rho\eta-d_0^2)=8-3a^2-3b^2+2ab\ge0 .
+\end{equation}
+The two upper estimates on $I,J$ lose information if used
+independently. For $L,M\ge0$, $LI+MJ$ is at most the larger root of
+\begin{equation}\label{eq:joint}
+               x^2-(L\rho+M\eta)x+LMd_0^2=0 .
+\end{equation}
+Indeed $LI+MJ=M\eta+p_+^*(L h_+h_+^*-M h_-h_-^*)p_+$.
+The two eigenvalues after adding $M\eta I_2$ have product
+$LM|\ip{h_+}{h_-}|^2$ and sum $L\rho+M\eta$.
+
+\subsection{Three tests}
+With $\kappa=t^2-\ell^2$ as before, abbreviate
+\begin{align*}
+ N&=1+r^2,& D&=yN+4,& E_1&=yN+4r^2,\\
+ K&=yN^2+16r^2,& K_2&=yN^2+4(1-r^2)^2,& K_3&=(y+4)N^2,\\
+ c&=b+r,& g&=1+ra,&
+ j&=\frac{(c+rg)^2}{4N^2}+\frac{y(c-rg)^2}{4K}.
+\end{align*}
+For this section define the bounds
+\[
+\begin{aligned}
+ A&=\frac{y g^2}{4D},& R_0&=\frac{y c^2}{4E_1},&
+ Y&=\frac{y(rc+g)^2}{4K_2},\\
+ L_0&=\frac{yr^2}{2D},& M_0&=\frac{y}{2E_1},&
+ Z&=\frac{y(rc-g)^2}{4K_3}.
+\end{aligned}
+\]
+In fact $|\alpha|\le c/\sqrt{2N}$ and $|\beta|\le g/\sqrt{2N}$.
+As in Lemma~\ref{lem:complex}, take the sum before bounding
+the two squares that give $j$, and similarly for $Y+Z$.
+
+In the order $p_+,p_-,m$ the absolute values of the entries in
+the $+++$ and $-++$ matrices are bounded, respectively, by the entries of
+\begin{align}
+ T_+&=\begin{pmatrix}
+ I+A&0&\sqrt{A L_0 I}\\
+ 0&J+R_0&\sqrt{R_0 M_0 J}\\
+ \sqrt{A L_0 I}&\sqrt{R_0 M_0 J}&j+L_0I+M_0J
+ \end{pmatrix},\notag\\
+ T_-&=\begin{pmatrix}
+ R_0+J/2&\sqrt{IJ}/2&\sqrt{R_0 M_0 I}\\
+ \sqrt{IJ}/2&A+I/2&\sqrt{A L_0 J}\\
+ \sqrt{R_0 M_0 I}&\sqrt{A L_0 J}&Y+M_0I+L_0J
+ \end{pmatrix}.                                           \label{eq:tt}
+\end{align}
+To verify this, in the first matrix use $v,p_+$ and $n,p_-$
+as the two mixed pairs of~\eqref{eq:spectrum}. In the second
+use $n,p_+$ and $v,p_-$. The normalized sum of the two orders
+of $p_+,p_-$ belongs to negative parity, producing the $2$ by
+$2$ contribution with diagonal $J/2,I/2$. The units on $n,v$
+give $j$ and $Y$. For $+-+$ remove the diagonal additions
+$I,J,j$ from $T_+$. For $--+$ keep the $T_-$ bound, since the
+alternate last term is at most $Y$. On $q_-$, $++-$ and $+--$
+are bounded by
+\begin{equation}\label{eq:odd}
+                          Y+Z+M_0\rho+L_0\eta .
+\end{equation}
+The other two signs use the original terms $J_d$ and $J_b$,
+respectively. Each is bounded by their sum, which is at most
+$j$. Thus the last diagonal of $T_+$ suffices for both. All
+these comparisons hold in quadratic form on coordinate moduli.
+
+\subsection{The odd axis and the negative parity matrices}
+The following strict comparisons hold for the whole range
+$0<y\le16/5$ whenever the $+++$ test holds at $F$ for every
+real three-slot rank-one direction. We show that
+\begin{equation}\label{eq:oddall}
+  Y+Z+M_0\rho+L_0\eta<G,\qquad T_-\prec G I_3,\qquad
+  G=\begin{cases}
+   (30+y)/20&0<y\le2,\\
+   2(y+2)/(y+3)&2\le y\le16/5.
+  \end{cases}
+\end{equation}
+Here $G\le F$. The cycle gives this for $y\ge2$, and reuse
+gives it for $y\le1$ since $1/[4(y+4)]\ge1/20$ there.
+For $1\le y\le2$ use the normal $(2,-4,1,0)$, so
+$(R,h)=(3/2,5/2)$. With $S=30+y$, $T=20$ and $z=y-1$,
+substitution in~\eqref{eq:even} gives
+\[
+\begin{aligned}
+ 32P_1/289={}&-57899300-218333209z\\
+             &+79680783z^2+40868793z^3+4084101z^4<0 .
+\end{aligned}
+\]
+The three positive terms sum to less than $218333209z$
+for $0<z\le1$. The negative constant handles $z=0$.
+The exact even test therefore requires $F>G$ here.
+
+\lead{Keeping both lengths}
+Put $u=(a+b)/2$, $v=(a-b)/2$. By~\eqref{eq:ellipse},
+$u^2+2v^2\le2$ and $|v|\le u$.
+Set $S_0=\rho+\eta$. By~\eqref{eq:joint},
+\[
+ \rho+\eta-I-J\ge \delta
+ :=\frac{S_0-\sqrt{S_0^2-4d_0^2}}2
+ \le\min(\rho,\eta).
+\]
+The last inequality follows from $d_0^2\le\rho\eta$.
+We use two lower bounds for $\delta$.
+First $\delta\ge d_0^2/3$ since
+$\delta(S_0-\delta)=d_0^2$ and $S_0\le3$.
+Second, the inequality
+$2\lambda|d_0|\le\delta+\lambda^2(S_0-\delta)$ at $\lambda=3/5$ gives
+\[
+ \delta\ge\frac{30|d_0|-9S_0}{16}
+ \ge\frac{24u^2-6v^2-42}{16}
+ \ge\frac{27u^2-48}{16}.
+\]
+Accordingly define the nonnegative $\Delta$ and the integer $m$ by
+\[
+ (\Delta,m)=\begin{cases}
+ ((1-ab)^2/12,2)&u\le4/3,\\
+ ((27u^2-48)/16,3)&u\ge4/3.
+ \end{cases}
+\]
+Either choice works at equality. At least one pair
+\[
+  (i,j')=\bigl(\rho-k\Delta/m,\ \eta-(m-1-k)\Delta/m\bigr),
+  \qquad 0\le k<m,\quad k\in\mathbb Z ,
+\]
+dominates $(I,J)$ coordinatewise. Indeed take the largest allowed
+$k$ with $k\Delta/m\le\rho-I$ and use the total deficit.
+All coordinates are nonnegative. Thus the entrywise comparisons
+on coordinate moduli allow us to use these pairs in $T_-$.
+
+\lead{Exact checks}
+Write $G=S/T$ as in~\eqref{eq:oddall}. Multiply the scalar
+difference by $4TDE_1K_2K_3$. To check the matrix, let
+$V=\diag(\sqrt i,\sqrt{j'},\sqrt2)$. In
+$V^{-1}T_-(i,j')V$ the diagonal is unchanged, and the
+off-diagonal entries are
+\[
+ \begin{pmatrix}
+ *&j'/2&yc/(2E_1)\\
+ i/2&*&yrg/(2D)\\
+ yci/(4E_1)&yrgj'/(4D)&*
+ \end{pmatrix}.
+\]
+Thus all leading minors of the slack are rational expressions,
+also at zero coordinates by continuity. Clear the three rows of
+$V^{-1}(G I_3-T_-(i,j'))V$ by the positive factors
+$192E_1T$, $192DT$, $192DE_1K_2T$, respectively, and test
+the three leading minors for strict positivity.
+
+The script \texttt{odd.py} uses tensor Bernstein coefficients
+in variable order $u,v,r,y$. For the scalar use
+$[0,3/2]\times[-1,1]$ in $(u,v)$. For the two sets of pairs
+use $[0,4/3]\times[-1,1]$ and
+$[4/3,17/12]\times[-1/3,1/3]$, respectively.
+These cover the required domain by $u^2+2v^2\le2$.
+Take $0\le r\le1$ and the two closed $y$ intervals
+$[0,2]$ and $[2,16/5]$. Bisect $u,v,r$ cyclically.
+For a cell with $u\in[u_0,u_1]$ and minimum absolute $v$
+equal to $b_*$, discard it if $b_*>u_1$ or
+$u_0^2+2b_*^2>2$. Strictly positive coefficients certify a cell.
+On $[0,2]$ it suffices that all coefficients are nonnegative
+and those with last index equal to the degree in $y$ are
+strictly positive. Their common last factor $(y/2)^{\deg_y}$
+is positive for $y>0$. This treats the singular corners at
+zero without division. The counts of certified cells, discarded
+cells and maximum depth are $(62,51,19)$ and $(37,23,16)$ for
+the scalar, and $(85,6,9)$ and $(59,0,6)$ for the fifteen minors,
+in increasing order of the $y$ intervals. This proves
+\eqref{eq:oddall}.
+
+\section{Why the fourth slot cannot improve the even sector}
+\label{sec:compression}
+
+It remains to control $M_{+++}$ when the negative eigenspace of
+$U$ has dimension two. A direct determinant comparison would have
+to follow the maximizing direction through both switches. Instead
+we study how a two-dimensional eigenspace can meet the first
+three slots. There is only one angle to vary once its principal
+directions are fixed.
+
+\begin{proposition}\label{pr:compression}
+For $0<y\le16/5$, the maximum of $\norm{M_{+++}}_{\op}$ over
+Hermitian controls with two negative eigenvalues is $F_*(y)$.
+Every maximizing control is obtained from a maximizing real
+three-slot reflection by putting a minus sign on the unused
+fourth slot, possibly followed by the symmetry
+$U\mapsto-DUD$ of Section~\ref{sec:reduce}.
+\end{proposition}
+
+Here $F_*(y)$ is the optimum over the real directions
+in~\eqref{eq:normal}. We will first reduce the problem to a
+real one. Compressing the positive spectral projection to the
+first three coordinates then gives eigenvalues $1,\xi,0$.
+The proof excludes an interior maximum in $\xi$ by showing
+that the second derivative there would be strictly positive.
+
+\subsection{Passing from complex to real directions}
+Use the frame $m,q_-,p_+,p_-$ of Section~\ref{sec:rank2},
+with $t\ge\ell$ by the symmetry above. For $i=+,-$ put
+\[
+   a_+=a,\quad a_-=b,\qquad I_+=2I,\quad I_-=2J,\qquad
+   \delta_i=3-a_i^2-I_i .
+\]
+The two vectors $\sqrt2(e_0\pm e_1)$ project into $E=q_-^\perp$
+with squared lengths $3$ and inner product $1$. Their coordinates
+on $m$ have moduli $a_+,a_-$. In the complementary plane the
+squared lengths are $3-a_i^2$, of which $I_i$ lies on the line
+$p_i$. In particular $\delta_i\ge0$ and
+\begin{equation}\label{eq:cpdef}
+    |1-a_+a_-|\le\sqrt{I_+\delta_-}+\sqrt{I_-\delta_+},
+    \qquad
+    \max_i\delta_i\ge(1-a_+a_-)^2/12 .
+\end{equation}
+The first inequality bounds the modulus of the complementary
+inner product on both sides. The second uses $I_i\le3$.
+
+We may choose a real frame with the same $a_i$, both coordinates
+on $m$ nonnegative and both $I_i$ at least as large. Indeed,
+replacing the two coordinates by their moduli decreases the
+modulus of the complementary inner product to $|1-a_+a_-|$
+or leaves it unchanged. The new complementary Gram matrix is
+positive semidefinite and real. Realize it on a real plane and
+adjoin the common $m$ coordinate. This reproduces the original
+two-vector Gram matrix in $E$, so a real orthogonal change of
+basis places the two vectors as required.
+
+To choose the lines in the complementary plane, let $\gamma$
+be the acute or right angle between its two residual lines,
+with zero allowed. It has increased weakly from $\gamma_0$,
+the angle defined by the absolute normalized inner product
+before replacement. If the first line made angle $\theta$ with
+$p_+$, the original fractions on $p_+$ and $p_-$ were
+$\cos^2\theta$ and at most $\sin^2(\theta+\gamma_0)$. For
+the latter, resolve the second residual along the first and
+its orthogonal complement and apply the triangle inequality.
+Take the new $p_+$ at angle $\min(\theta,\pi/2-\gamma)$ from
+the first residual, away from the second. Both fractions weakly
+increase. A zero residual imposes no condition on its line.
+
+The resulting $M_{+++}$ has the form $T_+$ of~\eqref{eq:tt}
+up to signs of basis vectors. The two off-diagonal signs can
+be chosen independently. Its largest eigenvalue dominates that
+of the original complex matrix by the entrywise bounds there.
+Thus some real control with these choices attains the maximum,
+which we denote by $F$. The maximum exists by compactness.
+Adding a minus sign on the fourth slot preserves the active
+rank-one block, so $F\ge F_*(y)$.
+
+\subsection{An explicit lower comparison}
+Set
+\begin{equation}\label{eq:cpcap}
+     k=8/y,\qquad u=1/k,\qquad
+     \varepsilon=\frac{u}{1+u},\qquad
+     F_0=\frac{3+\varepsilon+\varepsilon^2/3}{2}.
+\end{equation}
+We claim $F_*(y)>F_0$. In particular the first two diagonal
+entries of $T_+$ are strictly less than $F$ by
+\eqref{eq:firstbound} and its exchanged version, since
+$\Fr(s)=3/2+u/(2(1+2u))<F_0$.
+
+For $0<u\le1/3$ use $R=1$ and $h=u$ in~\eqref{eq:normal}.
+Then $a_+=1/\sqrt3$, $a_-=\sqrt3$, $\ell/t=u/\sqrt3$.
+With $N_0=3+u^2$, $T_0=N_0^2+6u$ and $Z_0=3+2uN_0$,
+the last diagonal of the active two-dimensional block equals
+\[
+   \frac{(3+u)^4}{12N_0^2}
+   +\frac{(9-u^2)^2}{12T_0}
+   +\frac{4u^3}{3Z_0}.
+\]
+Subtract $F_0$ and multiply by $72N_0^2T_0Z_0(1+u)^2/u^3$.
+The result is
+\[
+\begin{gathered}
+ 4860+1944u-\sum_{j=2}^{10}c_j u^j,\\
+ (c_2,\ldots,c_{10})=
+ (17388,30240,28188,16704,14004,2880,2688,120,192).
+\end{gathered}
+\]
+The sum at $u=1/3$ is less than $3490$. For
+$1/3\le u\le2/5$ use the cycle instead. Indeed,
+\[
+ 6(3+8u)(1+u)^2(\Fc(s)-F_0)=9u-3+u^2(9-8u)>0 .
+\]
+
+\subsection{Replacing a tensor by three moments per sign}
+Let $P_E$ project onto $E$. For a real control, the even-sector
+norm in~\eqref{eq:sect} is
+\begin{equation}\label{eq:cprq}
+ \max_{\substack{W=W\T\ne0\\WU=UW}}
+       \frac{\norm{P_E W f}^2}
+            {\norm W_{\mathrm F}^2+k\norm{P_E Wq_-}^2}.
+\end{equation}
+Here $W$ is a real matrix and $\norm{\cdot}_{\mathrm F}$ is
+the Frobenius norm. To verify the quotient factor
+$M_{+++}=BB\T$ with
+$B=\sqrt y\,P_E L_f(sI-\CalC)^{-1/2}$. Taking the squared
+norm of $B$ and absorbing the inverse square root into the
+input gives the denominator $(sI-\CalC)/y$ as a quadratic
+form on the mixed side. Symmetry
+of the tensor gives $W=W\T$, and invariance under $U\otimes U$
+gives $UWU=W$. In $I-H\otimes H$ only the two blocks between
+$q_-$ and $E$ contribute. They give $4\norm{P_EWq_-}^2$.
+Conjugation by $U\otimes U$ leaves the quadratic form unchanged,
+giving the same contribution from the other term of~\eqref{eq:C}.
+Division by $y$ gives~\eqref{eq:cprq}.
+
+For a sign $i\in\{+1,-1\}$ let $\mathcal P_i$ be the spectral projection of
+$U$ at $i$ and $W_i=\mathcal P_i W\mathcal P_i$. The two
+components of $f$ are $\mathcal P_i(e_0+i e_1)$, each of
+squared norm at most two. Hence $\norm{W f}^2\le2\norm W_{\mathrm F}^2$
+and $F\le2$. Use the three independent real vectors
+\[
+ Q=\sqrt k\,q_-,\qquad V_+=\frac{e_0+e_1}{\sqrt F},
+       \qquad V_-=-\frac{e_0-e_1}{\sqrt F}.
+\]
+In particular $f/\sqrt F=\sum_i i\mathcal P_iV_i$. Write
+$Q_i=\mathcal P_iQ$, $V_i'=\mathcal P_i V_i$ and
+\[
+ A_i=I+Q_i Q_i\T-V_i'(V_i')\T
+ \quad\text{on }\ran\mathcal P_i .
+\]
+Both matrices are positive definite, by compression from the
+full-space inequality
+\[
+ V_i\T(I+QQ\T)^{-1}V_i=\frac{3+\varepsilon}{2F}<1.
+\]
+Expanding $P_E=I-QQ\T/k$, the test that~\eqref{eq:cprq} is
+at most $F$ becomes
+\begin{equation}\label{eq:cpquad}
+ \sum_i\tr(W_i A_iW_i)+\frac1k\Big(\sum_i i Q_i\T W_iV_i'\Big)^2
+             \ge \frac1k\Big(\sum_i Q_i\T W_iQ_i\Big)^2 .
+\end{equation}
+
+\lead{Optimizing one sign}
+In formulas for one sign suppress the index and set
+$Q'=Q_i$, $V'=V_i'$. The three moments
+\[
+         x=\norm{Q'}^2,\qquad z=\norm{V'}^2,\qquad \pi=(Q')\T V'
+\]
+are linear in $\mathcal P_i$. Throughout the remaining argument
+use the following local scalar notation, independent of the
+earlier determinant polynomials.
+\begin{equation}\label{eq:cpmom}
+\begin{aligned}
+ h&=1+x,& b&=1-z,& B&=-b,\\
+ D&=hb+\pi^2,& T&=h+b,& R&=hD-b,\\
+ g&=xz-\pi^2=T-D-1,&G&=g(T+D+1),& Z&=\pi^2,\\
+ C&=D^2-b^2+Z,& L&=\frac{DT}{hR}.&&
+\end{aligned}
+\end{equation}
+In particular $g\ge0$, $D>0$ by $A_i\succ0$, and $B<1/3$
+by $z\le2/F$. For $x>0$, the quantities $T,R,C,L$ are
+positive. If $b\ge0$ use $D\ge hb$ and $h>1$, taking
+$D=Z>0$ when $b=0$. For $b<0$ use $Z=D+hB$.
+
+For a real parameter $\lambda_i$ and $x>0$ we have
+\begin{equation}\label{eq:cpfunc}
+\begin{aligned}
+ \mathcal F_i
+ &=x\lambda_i^2+\max_{W_i=W_i\T}
+ \left\{2(Q')\T W_i(Q'-\lambda_i V')-\tr(W_i A_iW_i)\right\}\\
+ &=\frac{x^2}{h}+\frac{(\lambda_i-\pi/h)^2}{L}.
+\end{aligned}
+\end{equation}
+For $x=0$ the value is zero. For the calculation, set
+$\nu=(\lambda_i-\pi/h)/L$. The equation for the maximum is
+\[
+ A_iW_i+W_i A_i
+  =2Q'(Q')\T-\lambda_i\big(Q'(V')\T+V'(Q')\T\big).
+\]
+Write its unique solution as a linear combination of $Q'(Q')\T$,
+$Q'(V')\T+V'(Q')\T$, $V'(V')\T$ with coefficients
+\[
+     c_0=(1-\pi c_1)/h,\qquad c_1=-\nu b/R,\qquad c_2=-\nu\pi/R .
+\]
+Indeed $A_iQ'=hQ'-\pi V'$ and $A_iV'=\pi Q'+bV'$.
+Substitution gives~\eqref{eq:cpfunc} even for dependent vectors.
+
+\lead{Reuniting the signs}
+The test~\eqref{eq:cpquad} is equivalent to
+\begin{equation}\label{eq:cptest}
+   \Psi:=\min_{\lambda\in\mathbb R}\sum_i\mathcal F_i\ \le k,
+       \qquad \lambda_i=i\lambda .
+\end{equation}
+To see this, write $a(W)=\sum_i Q_i\T W_iQ_i$,
+$c(W)=\sum_i i Q_i\T W_iV_i'$ and denote the positive definite
+left side of~\eqref{eq:cpquad} by $b(W)$. Maximizing over the
+scale of $W$ gives $\max_W(2a(W)-b(W))=\max_{W\ne0}a(W)^2/b(W)$.
+Replace $-c(W)^2/k$ by the minimum over $\lambda$ of
+$k\lambda^2-2\lambda c(W)$. At the maximizer of $2a-b$, set
+$\lambda=c(W)/k$. The resulting expression has zero derivatives
+in both variables. Strict concavity in $W$ and strict convexity
+in $\lambda$ give a saddle point. Since $\sum_i x_i=k$,
+maximizing first over $W$ gives precisely~\eqref{eq:cptest}.
+In particular the maximum in~\eqref{eq:cprq} equals $F$
+exactly when $\Psi=k$, since $b(W)>0$ for $W\ne0$.
+
+\subsection{The compression and its one free eigenvalue}
+Let $\mathcal K=\operatorname{span}\{Q,V_+,V_-\}$, the first
+three coordinates. Only the compression $\Pi$ of $\mathcal P_+$
+to $\mathcal K$ enters~\eqref{eq:cptest}. The moments are
+obtained by pairing $Q,V_i$ against $\Pi$ or $I-\Pi$.
+Each sign space meets $\mathcal K$ in at least one dimension,
+so the spectrum of $\Pi$ has the form $1,\xi,0$ with
+$0\le\xi\le1$. Conversely every such real symmetric matrix
+occurs. Include its unit eigenvector at $1$ in the positive
+space. For a second basis vector use
+$\sqrt{\xi}\,v_0+\sqrt{1-\xi}\,e_3$, where $v_0$ is the
+orthogonal unit eigenvector at $\xi$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\u/\v/\name in {0/0/1/0,4.32/.8/.6/{16/25},8.64/1/0/1}{
+ \begin{scope}[xshift=\dx cm]
+ \draw[->,GreyLine] (0,0)--(3.14,0) node[right,tag] {$v_0$};
+ \draw[->,GreyLine] (0,0)--(0,2.34) node[above,tag] {$e_3$};
+ \pgfmathsetmacro{\len}{min(2.90,2.12/max(.1,\v))}
+ \draw[Sea,line width=1.45pt] (0,0)--({\len*\u},{\len*\v});
+ \draw[Ink!70,dashed] (2.8,0)--({2.8*\u*\u},{2.8*\u*\v})--
+         ({2.8*\u*\u},0);
+ \fill[Ink] (2.8,0) circle (1.6pt);
+ \fill[Brick] ({2.8*\u*\u-.07},-.07) rectangle ++(.14,.14);
+ \node[tag,anchor=north] at (1.35,-.23) {$\xi=\name$};
+ \end{scope}}
+ \fill[Sea] (6.112,1.344) circle (1.7pt);
+ \node[tag,text=Sea,anchor=west] at (6.26,1.58) {$\mathcal P_+v_0$};
+\end{tikzpicture}
+\caption{In the plane of $v_0$ and the fourth slot, project $v_0$
+onto the positive line, then back onto the horizontal axis. The
+square on the axis marks $\xi v_0$. The outer two cases leave
+the fourth slot separate. We rule out the middle type at a maximum.}
+\label{fig:cp}
+\end{figure}
+
+At the maximizing control choose the real nonnegative coordinates
+constructed above. Then $\Psi=k$ and $x_i>0$ for both signs.
+Indeed if one $x_i$ vanished, the other would equal $k$, giving
+$\Psi=k^2/(1+k)<k$. In particular $t,\ell>0$. For opposite signs
+$i,j$ we have
+\begin{equation}\label{eq:cpp}
+\begin{gathered}
+   x_+=kt^2,\qquad x_-=k\ell^2,\qquad
+   z_i=P_i^2/x_i+I_i/(2F),\\
+   P_i=-\pi_i=\sqrt{\frac{x_i}{2F}}
+               \left(\sqrt{\frac{x_i}{k}}
+                     +a_i\sqrt{\frac{x_j}{k}}\right)>0 .
+\end{gathered}
+\end{equation}
+These follow from the projections of $q_-$ onto $v,n$.
+Set $\omega_i=P_i/h_i$ and $m_i=x_i/h_i$. Minimizing the
+two quadratics in~\eqref{eq:cpfunc} gives
+\begin{equation}\label{eq:cpbalance}
+ \lambda_i=-\omega_i+L_i\nu,\qquad
+ \nu=\frac{\omega_++\omega_-}{L_++L_-},\qquad
+ \frac{(\omega_++\omega_-)^2}{L_++L_-}=m_++m_- .
+\end{equation}
+The last equality uses $x_i^2/h_i=x_i-m_i$ and $\Psi=k$.
+In particular $-\omega_i<\lambda_i<\omega_j$.
+
+\lead{A sign needed for differentiation}
+We claim $P_i-b_i\lambda_i>0$. For $b_i\le0$ this follows
+from $\lambda_i>-\omega_i$ and $-b_i<h_i$. Otherwise suppose
+$P_i\le b_i\lambda_i<b_i\omega_j$. With $x=x_i$, $X=x_j$
+and $k=x+X$, equation~\eqref{eq:cpp} gives
+\[
+    x<\frac{X+\sqrt{3xX}}{1+X}
+         \le\frac{1+\sqrt{1+3x}}2 .
+\]
+The second inequality maximizes in $\sqrt X$. Hence $x<7/4$.
+Put $h=1+x$, $b=b_i$ and $w=\omega_j$. We have
+$0<b\le1$ and, by~\eqref{eq:cpp} and $a_j^2\le3$,
+\[
+ w^2\le \frac{2X}{F(1+X)^2}
+     \le\frac{8+3k}{8+2k}\frac X{(1+X)^2}\le\frac38 ,
+\]
+where the middle step uses $F\ge\Fc(s)$. The strict inequalities
+$P_i<bw$ and $\omega_i+w<(h+b)w/h$ give
+$D_i<b(h+bw^2)$ and, by~\eqref{eq:cpbalance},
+\[
+  h(m_i+m_j)<(h+b)\frac{R_i}{D_i}w^2
+       <(x+2)\left(1+x-\frac1{3/2+x}\right)w^2 .
+\]
+Here $R_i/D_i=h-b/D_i<h-1/(h+bw^2)$.
+On $0<x<7/4$ we have
+\[
+ (x+2)\left(1+x-\frac1{3/2+x}\right)\le\tfrac23+5x,
+ \qquad
+ \frac{8+3k}{8+2k}\le\frac{21+X}{18}.
+\]
+After clearing positive denominators the differences have signs
+given by $16+3x-6x^2>0$ and $24-12x-4X+2kX>0$.
+The first follows by concavity. The second is at least
+$3-4X+2X^2$. But the resulting strict upper bound on
+$h(m_i+m_j)$ contradicts the identity
+\[
+\begin{aligned}
+ (1+X)^2h(m_i+m_j)&-(\tfrac23+5x)(21+X)X/18\\
+ &=x(1-17X/12)^2+2X/9+(26/27-41x/144)X^2>0.
+\end{aligned}
+\]
+This proves the sign for every $k>0$.
+
+\subsection{First and second derivatives at an interior contact}
+Suppose $0<\xi<1$. The three eigenvalues of $\Pi$ are distinct.
+Since $\Psi\le k$ for every admissible compression and equality
+holds here, its symmetric matrix gradient annihilates $v_0$.
+Indeed, varying $\xi$ sets the diagonal entry at $v_0$ to zero.
+Rotating $v_0$ toward either other eigenvector sets the
+corresponding off-diagonal entry to zero, since its coefficient
+is twice the difference of their eigenvalues.
+
+For the first derivative of the minimum in~\eqref{eq:cptest},
+hold $\lambda$ fixed at its minimizing value. The derivative
+through $\lambda$ vanishes by stationarity. Suppress the sign
+index on $\mathcal F$ and write subscripts for partial derivatives
+in the moments. With $w=\pi/h$, $d=D/h$ one has
+\begin{equation}\label{eq:cpder}
+ L=\frac{d(h+d-hw^2)}{(h^2-1)d+hw^2},\qquad
+ L_d=\frac C{R^2},\qquad
+ L_w=-\frac{2h^2wd(1+hd)}{R^2}.
+\end{equation}
+Thus $\mathcal F_z=\nu^2 C/R^2>0$. The matrix gradient is
+the difference of the two expressions
+\[
+  \mathcal F_x QQ\T+\mathcal F_z V_iV_i\T+
+          \tfrac12\mathcal F_\pi(QV_i\T+V_iQ\T).
+\]
+If $Q\T v_0=0$, independence of $Q,V_+,V_-$ and positivity
+of $\mathcal F_z$ would imply $V_i\T v_0=0$ for both signs,
+which is impossible. Define
+\[
+ \zeta_i=\frac{V_i\T v_0}{Q\T v_0},\qquad
+ \mathcal D_i=\partial_x+\zeta_i^2\partial_z+\zeta_i\partial_\pi .
+\]
+The $V_i$ components of the gradient equation give
+$\zeta_i=-\mathcal F_\pi/(2\mathcal F_z)$, and its $Q$ component
+equates $\mathcal D_i\mathcal F_i$ for the two signs. In
+single-sign notation put $P=-\pi$. Differentiating
+\eqref{eq:cpfunc} gives
+\begin{equation}\label{eq:cpslope}
+\begin{aligned}
+ \zeta&=\frac{R^2/\nu-\pi bT}{h C},\qquad
+ \Gamma=\frac{G(P-b\lambda_i)^2}{T^2 C},\\
+ \mathcal D\mathcal F
+ &=\mathcal F_x-\frac{\mathcal F_\pi^2}{4\mathcal F_z}
+  =\lambda_i^2+\Gamma .
+\end{aligned}
+\end{equation}
+In particular $\Gamma_+=\Gamma_-$. These numbers are positive.
+Indeed $g_i=x_i I_i/(2F)$, so by the sign just proved they can
+both vanish only if $I_+=I_-=0$. In that case rotate the two
+complementary lines to increase at least one of the $I_i$ strictly.
+This is possible since the two projected vectors in $E$ are
+independent. With $t,\ell>0$ the last diagonal in $T_+$ strictly
+increases. The first two diagonals were strictly below $F$, so
+the maximizing vector had nonzero last coordinate. Taking
+nonnegative coordinates in~\eqref{eq:tt} gives a strict gain,
+a contradiction.
+
+\lead{Curvature after minimizing}
+Use $\xi$ as variable with the eigenvectors fixed. Set
+$\Delta a=(Q\T v_0)^2\Delta\xi$. The two triples of moments
+then have derivatives $i(1,\zeta_i^2,\zeta_i)$ in $a$ at
+each sign $i$. At the contact we may differentiate the last expression
+in~\eqref{eq:cpslope} to obtain the second and mixed derivatives.
+In fact the derivative of
+$\mathcal F_x+z_0^2\mathcal F_z+z_0\mathcal F_\pi$ in the
+auxiliary slope $z_0$ vanishes at $z_0=\zeta_i$, so making
+that slope stationary before differentiating has no effect.
+
+For a smooth function $H(a,\lambda)$ minimized in $\lambda$,
+implicit differentiation of $H_\lambda=0$ gives second derivative
+$H_{aa}-H_{a\lambda}^2/H_{\lambda\lambda}$ when
+$H_{\lambda\lambda}>0$. Here the two terms $2\lambda_i$ in the
+mixed derivative cancel. Hence the rescaled second derivative is
+\begin{align}
+ &\sum_i\mathcal D_i\Gamma_i-
+   \frac{(\partial_{\lambda_+}\Gamma_+
+            +\partial_{\lambda_-}\Gamma_-)^2}{2/L_++2/L_-}
+ \notag\\
+ &\hspace{12mm}\ge
+   \sum_i\left(\mathcal D_i\Gamma_i
+              -\tfrac12 L_i(\partial_{\lambda_i}\Gamma_i)^2\right)
+                  \label{eq:cpcurv}
+\end{align}
+by Cauchy--Schwarz. We will prove that each summand is strictly
+positive for $0<\Gamma_i\le3/4$, then rule out two simultaneous
+values $\Gamma_i\ge3/4$.
+
+\subsection{Positivity of the curvature contribution}
+Work with one sign, $0<\Gamma\le3/4$. Put $\tau=P\zeta$ and
+$V=hT-D-1=G+C>0$. Multiplying its summand in~\eqref{eq:cpcurv}
+by $GC/(2\Gamma)$ gives
+\begin{equation}\label{eq:cpm}
+\begin{aligned}
+ M(\tau)={}&\frac{RV}{Z}\tau^2+2(DV+C)\tau\\
+    &+\frac{(D+1)(D+1-bT)C}{T}-DbG-\frac{G^2 b^2D}{hRT}.
+\end{aligned}
+\end{equation}
+For verification, take the logarithmic derivative of $\Gamma$
+in~\eqref{eq:cpslope}. Use
+\[
+\begin{aligned}
+ \mathcal D D&=b-2\tau-h\tau^2/Z,
+ &\mathcal DT&=1-\tau^2/Z,\\
+ \mathcal DG&=2T\mathcal DT-2(D+1)\mathcal DD,
+ &\mathcal DC&=2D\mathcal DD+2b\tau^2/Z-2\tau .
+\end{aligned}
+\]
+The two simplifications
+\[
+ \frac{1-\lambda_i\zeta}{P-b\lambda_i}
+      =\frac{(h+\tau)C-DR}{PTC},\qquad
+ \tau-b=\frac{R^2(P-b\lambda_i)}{TC\nu}>0
+\]
+follow from $hC-DR=TZ$ and~\eqref{eq:cpslope}. The last term
+of~\eqref{eq:cpm} is exactly the subtracted square.
+
+If $b\ge0$, the quadratic increases on $\tau\ge b$. At $b$
+the linear term together with $-DbG$ gives $b(DV+(D+2)C)$.
+For $b>0$ this covers the final negative term since
+\[
+   \frac{bG}{hRT}\le\frac{2x}{h(h^2-1)}<1 .
+\]
+Indeed $G/T\le2g\le2x$ and $R\ge(h^2-1)b$. At $b=0$ the final
+term vanishes. The remaining constant contribution is positive
+since $D+1-bT=Z+1-b^2>0$.
+
+Suppose then that $B=-b>0$. For the quadratic in $\tau$ we take
+as reference point its argument in the limit $\nu\to\infty$
+with the three moments fixed. Set
+\[
+ \begin{aligned}
+ A&=\frac{DR}{hC},&
+ \tau_*&=-\frac{BZT}{hC}=-B(1-A),&
+ \delta&=\tau-\tau_*=\frac{PR^2}{hC\nu},\\
+ \sigma&=\frac B h+\frac{(D+1)^2}{hT},&
+ E_0&=\frac{GZ}{h^2 C}=(1-A)(1-\sigma).
+ \end{aligned}
+\]
+Indeed $hC=DR+ZT$ and $G=hT(1-\sigma)$. We have
+$0<A,\sigma<1$ and $\delta>0$.
+By~\eqref{eq:cpbalance} and~\eqref{eq:cpslope},
+\[
+  \frac34\ge\Gamma=E_0(1+BA/\delta)^2>E_0 .
+\]
+Dropping the squared correction gives
+$\delta\ge 2BAE_0/(3/4-E_0)$. In particular
+\[
+  2A+2\delta/B\ge
+    \gamma:=2A\frac{3/4+E_0}{3/4-E_0}.
+\]
+
+\lead{A tangent bound}
+Normalize by the first positive term in the constant coefficient
+of~\eqref{eq:cpm} after expanding $b=-B$. Put
+\[
+ H_0=\frac{(D+1)^2 C}{T},\quad
+ U_0=\tfrac12 M'(\tau_*)=\frac{R^2 T(D+1)}{hC},\quad
+ \rho=\frac{BU_0}{H_0},\quad
+ \theta=\frac{G^2 B^2 D}{h R C(D+1)^2}.
+\]
+The constant coefficient equals $H_0(1-\theta)+B(DV+C)$.
+Using $DV+C=U_0+B(1-A)RV/Z$ gives
+\[
+ M(\tau_*)=H_0(1-\theta)+B(2A-1)U_0+B^2 A(1-A)RV/Z.
+\]
+The last term is positive. Taking the tangent at $\tau_*$
+therefore gives
+\begin{equation}\label{eq:cptangent}
+  M(\tau)/H_0>1-\theta-\rho(1-\gamma).
+\end{equation}
+We show that the right side is nonnegative. A large loss $\theta$
+forces a large gain from the tangent.
+
+First $R\ge hD$, $C=D(D+1)+BT$ and $R^2\ge Ah^2 C$ imply
+\[
+ \theta\le\frac{BT(1-\sigma)^2}{(D+1)^2},
+ \qquad
+ \frac{\theta}{\rho}=
+  \frac{BD(1-\sigma)^2h^2 C}{R^3(D+1)}
+        \le\frac{B}{Ah}.
+\]
+If $\theta>1$, then $BT>(D+1)^2$ and $h>B+1/B$.
+Hence $B/h<1/10$ since $B<1/3$, and
+$\sigma<2B/h<1/5$. From $E_0<3/4$ it follows that $A>1/16$.
+Whenever $\sigma\le1/4$, the inequality $E_0\ge(1-A)3/4$
+gives $\gamma\ge 4-2A$. Thus, for $\theta>1$,
+\[
+   \theta/\rho<1/(10A)<3-2A\le\gamma-1 ,
+\]
+where $A(3-2A)>1/10$ on $[1/16,1]$. This proves the required
+bound in this case. For $\theta\le1$ it is immediate if
+$\gamma\ge1$.
+
+\lead{When the tangent estimate needs both terms}
+It remains to treat $\gamma<1$. Here $A<1/2$ and $\sigma>1/4$.
+Write
+\[
+   v=\frac{T}{D+1}>1,\qquad c=\frac{B}{D+1}<1/3,\qquad
+   p=\frac DB,\qquad \phi=\frac R C=\frac{pv+1}{p+v}.
+\]
+Then $\sigma=(1+cv)/(v(v+c))>1/4$ gives $v^2<4+3cv<4+v$
+and hence $v<8/3$. It follows that
+$\theta\le Bv(1-\sigma)^2/(D+1)<1/2$.
+We need only show $\rho(1-\gamma)\le1/2$. We use
+\[
+ A=\frac{D\phi}{(D+1)(v+c)},\qquad
+ \rho=\frac{B v^2\phi^2}{v+c},\qquad
+ E_0=(1-A)\frac{v^2-1}{v(v+c)} .
+\]
+
+For $p\ge1$ we have $\rho/A=(1/p+B)v^2\phi\le4v^2/3$
+since
+\[
+  4p(p+v)-(p+3)(pv+1)=(p-1)((4-v)p+3)\ge0.
+\]
+Also $\gamma/A\ge 2v^2/3$. Indeed
+$E_0\ge(v^2-1)/(2v(v+1/3))$, and substitution in the formula
+for $\gamma$ reduces the bound to
+\[
+ -v^4-v^3+13v^2+3v-6\ge0,
+\]
+which follows from $v^2+v<10$ and $v>1$. Thus $\rho\le2\gamma$
+and $\rho(1-\gamma)\le1/2$.
+
+For $p\le1$ we have $\phi\le1$ and $D\le B<1/3$, so
+$A\le1/(4v)$. Now $\gamma/A\ge2v^2$, since
+\[
+ (1-1/(4v))(v^2+1)-\tfrac34 v(v+1/3)
+       =\frac{v(v-1)^2+3v-1}{4v}>0 .
+\]
+To estimate $\rho$, use $v\phi-1=p(v^2-1)/(p+v)$ to obtain
+\[
+ \rho-\frac{B}{v+c}=
+ A(1+Bp)(v^2-1)
+ \left(1+\frac{v(1-p^2)}{(p+v)(pv+1)}\right).
+\]
+The parenthesis is at most $2/(1+p)$ since
+$(p+v)(pv+1)\ge v(1+p)^2$. Therefore
+$\rho\le1/3+2A(v^2-1)\le1/3+\gamma$, and
+$\rho(1-\gamma)\le4/9$. This completes the proof of
+$M(\tau)>0$ by~\eqref{eq:cptangent}.
+
+\subsection{Excluding two large slopes}
+Suppose $\Gamma_i\ge3/4$ for both signs. We derive two necessary
+inequalities involving only four real variables and show that
+their feasible sets do not intersect. The role of $F_0$ is to
+give explicit bounds which remain regular as $y$ tends to zero.
+
+\lead{Monotonicity}
+For each sign, again suppressing its index, put
+\[
+  \alpha=1/h,\qquad m=1-\alpha,\qquad n=P^2/x,\qquad
+  \sigma=I_i/(2F),\qquad d=D/h=1-\sigma-\alpha n .
+\]
+Thus $0<d\le1$, $B=mn-d=n+\sigma-1$ and
+\begin{equation}\label{eq:cpx}
+ X:=\frac{Z}{C}
+ =\frac1{1-\alpha mn+2\alpha d+(1+\alpha)d^2/(\alpha n)} .
+\end{equation}
+Here $m$ and $n$ are scalars. In~\eqref{eq:cpslope} we have
+$\Gamma=X(G/T^2)(1+B\lambda_i/P)^2$. Since $P+B\lambda_i>0$
+and $-\omega_i<\lambda_i<\omega_j$, it follows that
+\begin{equation}\label{eq:cpxg}
+ \frac{\Gamma}{X}\le
+ \begin{cases}
+     G/h^2,& B\le0,\\
+     G/T^2,& B\ge0,\ \lambda_i\le0,\\
+     (G/T^2)(1+B\omega_j/P)^2,& B\ge0,\ \lambda_i>0.
+ \end{cases}
+\end{equation}
+The three estimates agree where their domains meet at $B=0$.
+
+For fixed $x_i,a_i$ we may increase either $I_i$ alone or
+$1/F$ on both sides. The first operation increases $\sigma$
+at fixed $n$, and the second scales $n,\sigma$ together.
+The bound on $\Gamma$ obtained from~\eqref{eq:cpx}
+and~\eqref{eq:cpxg} is nondecreasing under both operations,
+keeping the sign of the \emph{original} $\lambda_i$ in the
+choice of bound. Indeed $X$ increases by~\eqref{eq:cpx}.
+The ratio $\omega_j/P_i$ is unchanged, and
+\[
+ \frac{G}{T^2}=1-\left(\frac{1+h-h\sigma-n}{1+h-\sigma-n}\right)^2
+\]
+increases weakly. For $B\le0$ the corresponding monotonicity
+of $G$ follows from $\partial_\sigma G=2R$ and
+$c\,dG/dc=2g(D-B)$ for a common scale $c$ of $n,\sigma$.
+Also $\omega_i$ increases weakly and $L_i$ decreases weakly,
+since $d$ decreases and $|w|=|\pi|/h$ increases
+in~\eqref{eq:cpder}. Thus the last equality of
+\eqref{eq:cpbalance} persists as a necessary inequality
+with the left side at least the right side.
+
+By~\eqref{eq:cpdef} we may therefore test
+\begin{equation}\label{eq:cpreplace}
+ F=F_0,\qquad I_i=3-a_i^2-\Delta_i,\qquad
+ \{\Delta_+,\Delta_-\}=\{0,(1-a_+a_-)^2/12\},
+\end{equation}
+using either assignment in which both $I_i$ dominate their
+original values. Positivity of $d$ holds along the whole change,
+as follows from the completed square at the final point
+in~\eqref{eq:cpboxes} below.
+
+\lead{A bounded domain}
+First $x_i>1/4$ for both signs. To see this, work at the
+original maximizer. If $x_i\le1/4$, then $h_i\le5/4$.
+For $B\le0$ we have $D\ge-hB$, $X\le1$ and
+$G/h^2\le1-1/h^2\le9/25$. For $B>0$ we have
+$hB<Z\le x(1+B)$, hence $B<x$ and
+$X\le1/(1-B/h)\le5/4$. Also $G/T^2\le1-1/h^2\le9/25$.
+Since $\omega_j^2\le1/3$ by $P_j^2\le 2x_j/F$,
+\[
+    B\omega_j/P\le\sqrt{B/(3h)}\le1/\sqrt{15}<4/15 .
+\]
+Thus $\Gamma\le(9/25)(5/4)(19/15)^2<3/4$ in this case too.
+
+Take the four variables $r=\ell/t$, $w=1/x_-$, $a_+$ and $a_-$.
+Here $0<r\le1$, $0<w<4$ and $0\le a_i\le\sqrt3$. The letter
+$w$ now denotes the reciprocal of $x_-$ throughout the interval
+calculation. Set $N=1+r^2$, $v_+=r$, $v_-=1$. Then
+\[
+ u=wr^2/N,\qquad S=2F_0=3+\varepsilon+\varepsilon^2/3,\qquad
+ m_i=\frac1{1+wv_i^2},\quad \alpha_i=1-m_i .
+\]
+At the relaxed values in~\eqref{eq:cpreplace} we have
+\begin{equation}\label{eq:cpboxes}
+\begin{aligned}
+ Sn_+&=(1+r a_+)^2/N,\qquad Sn_-=(r+a_-)^2/N,\\
+ c_+&=r\varepsilon,\qquad c_-=\frac{wr}{N+wr^2},\\
+ Sd_i&=\varepsilon^2/3+\Delta_i+(1+u)m_i(a_i-c_i)^2,\\
+ SB_+&=1-(r-a_+)^2/N-\varepsilon-\varepsilon^2/3-\Delta_+,\\
+ SB_-&=1-(1-r a_-)^2/N-\varepsilon-\varepsilon^2/3-\Delta_-.
+\end{aligned}
+\end{equation}
+The first line uses~\eqref{eq:cpp}. The third completes the
+square in $d_i=1-\sigma_i-\alpha_i n_i$, and shows why a strict
+lower comparison with the $\varepsilon^2/3$ term is useful.
+
+\lead{Two necessary comparisons}
+Define
+\[
+ J_i=\begin{cases}
+    1-\big((\alpha_i+d_i)/(1-\alpha_i B_i)\big)^2,& B_i\ge0,\\
+    (1-\alpha_i^2)(1-d_i^2),& B_i<0,
+ \end{cases}
+ \qquad H_c=wr m_+m_-\sqrt{n_+n_-}.
+\]
+A necessary condition on the relaxed values is
+\begin{equation}\label{eq:cpgrad}
+   \min_i J_iX_i(1+H_c)^2\ge3/4,\qquad
+   \max_i J_iX_i\ge3/4 .
+\end{equation}
+Indeed for $B\le0$ use
+$G/h^2=(1-\alpha B)^2-(d+\alpha)^2\le(1-\alpha^2)(1-d^2)$
+since $-B\le d$. For $B_i\ge0$ use $B_i\le m_i n_i$ to
+obtain $B_i\omega_j/P_i\le H_c$. At least one original
+$\lambda_i$ is nonpositive, giving the second comparison by
+\eqref{eq:cpxg}.
+
+The other condition follows by dividing the balance inequality
+by $w$. In fact
+\[
+ \widetilde L_i=\frac{L_i}{w}
+    =v_i^2m_i\frac{1-\alpha_iB_i}{1+\alpha_i^2 B_i/d_i}.
+\]
+Thus
+\begin{equation}\label{eq:cptrial}
+  \big(rm_+\sqrt{n_+}+m_-\sqrt{n_-}\big)^2
+    \ge(m_++m_-)(\widetilde L_++\widetilde L_-).
+\end{equation}
+
+\lead{The finite exclusion}
+The program \texttt{gradients.py} bisects the intervals of the
+four variables $r,w,a_+,a_-$ in cyclic order, starting from
+$[0,1]\times[0,4]\times[0,7/4]^2$. Endpoints use denominator
+$2^{40}$ and all arithmetic rounds outwards by integer division.
+Upper square roots on the rescaled positive integers $n$ use
+$1+\lfloor\sqrt{n-1}\rfloor$. Discard a box if it violates
+$5u\le2$, the ellipse~\eqref{eq:ellipse}, $a_i^2+\Delta_i\le3$
+or $d_i\le1$. The estimates below also handle boxes meeting
+$r=0$ or $w=0$.
+
+Use~\eqref{eq:cpboxes} for each choice of $\Delta_i$. To bound
+$n_i$ above, take the upper endpoints of $a_+,a_-$ and the
+lower bound on $S$. The two numerators divided by $N$ are
+maximized at $r=a_+$ and $r=1/a_-$ respectively, clipped to
+the current interval. Use its right endpoint in the latter
+case if $a_-=0$. Bound a squared difference from below by
+the squared distance between the intervals, and from above
+using the farthest endpoints.
+
+For each sign let $m\in[m_0,m_1]$, $\alpha\in[l,t']=
+[1-m_1,1-m_0]$, $n\le\bar n$ and $d\ge\underline d$.
+The denominator in~\eqref{eq:cpx} is bounded below by
+\[
+  1-\min(m_1t',1/4)\bar n+2l\underline d
+                         +(1+l)\underline d^2/(t'\bar n).
+\]
+Here $t'\bar n>0$ on every nondegenerate box.
+The first branch of $J_i$ is used only when $B_i$ is certified
+nonnegative. Its second branch bounds either branch from above
+on a box crossing zero, since for $B\ge0$
+\[
+  1-\left(\frac{\alpha+d}{1-\alpha B}\right)^2
+    \le1-(\alpha+d)^2\le(1-\alpha^2)(1-d^2).
+\]
+If either inequality in~\eqref{eq:cpgrad} fails, discard the
+box. For~\eqref{eq:cptrial} an upper bound for $B_i$ is the
+smaller of the estimate from~\eqref{eq:cpboxes} and
+$m_1\bar n-\underline d$. Replace this bound by its positive
+part for a lower bound on $\widetilde L_i$, and use zero as
+the lower bound when $\underline d=0$. Thus no division by a
+vanishing lower endpoint is required.
+
+\begin{table}[tbp]
+\centering
+\caption{Exclusion of two simultaneous slopes at least $3/4$.
+The first column indicates which $\Delta_i$ receives the loss
+in~\eqref{eq:cpreplace}. The three exclusion counts in each row
+sum to one more than the number of splits.}\label{tab:cp}
+\begin{tabular}{crrrrr}
+\toprule
+Sign & Splits & Domain & \eqref{eq:cpgrad} & \eqref{eq:cptrial}
+     & Depth \\ \midrule
+$+$ & 388504 & 16601 & 69981 & 301923 & 30\\
+$-$ & 178441 & 10515 & 46578 & 121349 & 28\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cp} accounts for every leaf. The two equal
+values of $\Gamma_i$ are therefore below $3/4$. By
+\eqref{eq:cpm} both contributions in~\eqref{eq:cpcurv} are
+strictly positive. This contradicts the nonpositive second
+derivative at a maximum with $0<\xi<1$.
+
+\subsection{Equality and the unused slot}
+We have proved that the maximizing real compression is a
+projection. Writing $\mathcal P_+$ in blocks for
+$\mathcal K\oplus\mathbb R e_3$ with off-diagonal column $B_0$
+gives $\Pi-\Pi^2=B_0B_0\T$, hence $B_0=0$.
+The fourth slot is separate. After the symmetry exchanging
+the signs, there is exactly one negative eigenvalue in
+$\mathcal K$ and the fourth slot is negative. Its diagonal
+in the even matrix is strictly below $F$ by the first two
+pivot bounds. The active block is now precisely a real
+rank-one block, so $F=F_*(y)$.
+
+For any original complex maximizer all comparisons with its
+real replacement must be equalities. Since $t,\ell>0$, both
+$L_0,M_0$ in~\eqref{eq:tt} are positive. Raising either
+$I$ or $J$ strictly raises the last diagonal. The maximizing
+eigenvector has a nonzero last component by the first two
+pivot bounds, so both complementary lengths were preserved.
+Equality in the comparison for $j$ likewise requires both
+$|\alpha|,|\beta|$ of~\eqref{eq:terms} to reach their respective
+upper bounds. Indeed the maximum of the two weighted squares giving $j$ at
+fixed moduli is strictly increasing in each nonnegative modulus
+with the other held fixed.
+The positive constant terms in $tz+\ell/\sqrt2$ and
+$\ell w+t/\sqrt2$ then force $w,z$ of Section~\ref{sec:plane}
+to be nonnegative real.
+
+Return to the frame vector $m$. Since its real replacement
+lies in the first three slots,
+$3a_+^2+3a_-^2-2a_+a_-=8$. For the original $m$ the left side
+divided by eight is its squared projection length on the plane
+of the two even vectors, by their Gram matrix. Hence this $m$
+also lies in the plane and is real. At a rank-one optimum the
+surviving complementary coefficient is nonzero by
+Section~\ref{sec:count}. Its full length on the corresponding
+line fixes that line inside the first three slots and leaves
+the fourth slot as its orthogonal complement in $E\ominus\C m$.
+Conversely the active block is unchanged on adjoining that slot
+or applying the symmetry. This proves Proposition~\ref{pr:compression}.
+
+The identities used for the quadratic maximum, its derivatives,
+the curvature polynomial and the changes of variables are
+replayed by \texttt{moments.py}. It clears denominators
+and checks the identities by exact polynomial arithmetic.
+It also compares the scalar test with the original tensor
+calculation at 25 rational examples, including two strictly
+negative trial determinants. The curvature sign was proved above by the
+tangent comparison. The exclusion of two large slopes uses
+\texttt{gradients.py}, independently checked in different
+variables by \texttt{variance.py}.
+
+\subsection{Closing the other sectors}
+Continue at $F=F_*(y)$. The real replacement above dominates
+the entire entrywise upper matrix $T_+$ for the original complex
+control. Consequently any sector bounded by its last diagonal
+or by deleting $I,J,j$ also satisfies the cap. To see strictness,
+suppose the larger real matrix attains the cap. Proposition~\ref{pr:compression}
+then identifies it with a rank-one optimum on the first three slots,
+up to signs and the exchange of the two complementary coordinates.
+The active block has nonzero off-diagonal, so its larger eigenvalue
+strictly exceeds its last diagonal. Deleting $I,J,j$ in the
+larger matrix strictly decreases the top eigenvalue too.
+Indeed the top eigenvector is simple and has a nonzero component
+on the active complementary line, where a positive diagonal
+term is deleted. The same deletion in the smaller matrix is
+bounded entrywise by the resulting larger one. The negative
+parities and the other odd tests are strict by~\eqref{eq:oddall}.
+Thus only $+++$ can attain the cap. Its kernel at equality
+is one-dimensional, and so is the optimizing input space by
+\eqref{eq:gram}. This proves Theorem~\ref{th:phase} up to
+$y=16/5$.
+
+\section{Which controls attain the cycle score at large endpoint weights?}
+\label{sec:highrigid}
+For the remaining range we use the three-row bound of~\cite{Cyc}.
+It has a useful equality statement even for players with large
+private systems. We give that statement first. The four-slot
+gates will then be read off from three entries of the mixed
+vectors.
+
+\subsection{Equality with two binary readouts}
+Take the cycle trial of~\eqref{eq:cost} with
+$0<\theta=2/s\le39/100$. Use endpoint outputs as coordinates,
+so each player's space consists of two bits and a private space.
+As in~\eqref{eq:gram}, let $v_j$ be the four free vectors.
+Write the two mixed insertions as
+\[
+ I_{01}v_{01}=\tfrac12\sum_{i,v}\ket{i,v}_R y^0_{iv},
+ \qquad
+ I_{10}v_{10}=\tfrac12\sum_{i,v}\ket{v,i}_R y^1_{iv}.
+\]
+The labels $i,v$ are the bits inserted at Alice and Bob.
+For displaying each $y^m_{iv}$ use tested-first order on each
+player's two bits, moving the tested bit to the first position.
+The \emph{occupied space} of a bit is the local support of the
+row with this bit, equivalently the range of its inverse column
+on the local support of $v_{01}$ or $v_{10}$. The other player's
+bit is immaterial, since its column is an isometry.
+A common binary readout on a player means that in original
+physical order the occupied spaces for bit zero in both questions
+are orthogonal to those for bit one in both questions.
+
+\begin{proposition}\label{pr:scalar}
+Suppose both players have a common binary readout. The quotient
+$\norm{\sum I_jv_j}^2/\sum(\norm{v_j}^2/\pi_j)$ is at most
+$\mainw$. At equality, after private changes of basis, the tuple
+is a sum of the following blocks on mutually orthogonal private
+spaces on each side. Each block can carry any common amplitude.
+With private bits and $\bar i=1-i$, put
+\begin{align}
+ g_j&=\ket{j,j}_{\rm priv},\quad
+ y^m_{iv}=\sum_{j=0}^1 \ket{i,j}_A\ket{v,j}_B\,g_j
+                  +\ket{\bar i,i}_A\ket{\bar v,v}_B\,z^m_{iv},
+                  \label{eq:hrpattern}\\
+ z^m_{ii}&=\theta g_{\bar i},\qquad
+ z^m_{10}=\theta\zeta_m\ket{0,1}_{\rm priv},\qquad
+ z^m_{01}=\theta\bar\zeta_m\ket{1,0}_{\rm priv},
+ \qquad \zeta_0=1,\quad|\zeta_1|=1 .\notag
+\end{align}
+Identify the endpoint free vectors by putting the free pair of
+bits first, then the private systems in Alice--Bob order. Both
+are
+\begin{equation}\label{eq:hrend}
+              \frac4{e-1}\sum_j\ket{j,j}\,g_j .
+\end{equation}
+Every such block is attainable. The corresponding optimal pure
+input is the normalized sum of the four insertions.
+\end{proposition}
+
+\begin{proof}
+We use Peng's equality pattern~\cite[Section 5]{Binary} and the
+decomposition into scalar blocks of~\cite[Section 5]{Angles}.
+We give details since the probabilities here can be unequal.
+
+For $1/5\le\theta\le39/100$, Theorem 5.1 of~\cite{Cyc} and
+the completion of the endpoint squares there force
+\eqref{eq:hrpattern} with private vectors $g_0,g_1$ as yet
+unspecified, $z^m_{ii}=\theta g_{\bar i}$ and the other four
+$z^m_{iv}$ free. For smaller $\theta$, first extend each pair
+of occupied spaces into common orthogonal subspaces of equal
+dimension, enlarging the private spaces if needed. In detail,
+double a private space of dimension $h$. The two spans have
+dimension at most $4h$ each and fit in complementary spaces of
+that dimension. Complete each inverse column on its unused
+domain into its assigned space. This leaves all eight vectors
+unchanged and allows the folding of~\cite[Section 4]{Cyc}.
+
+Here is why the same pattern follows in this range. In the
+coordinate three-row inequality of~\cite[Section 2]{Cyc}, use
+$\theta$ for the parameter called $t$ there. The final positive
+definite lower form at equality forces $u=v=r=0$, so the
+Hermitian matrices $X,Y$ in that argument are block diagonal.
+Then $\Delta\le h^2$ and the sum of the six squared differences
+is at least $2h^2$, now writing $h$ for the row error there.
+Since $2\gamma>1-\theta$, the expansion of the loss forces $h=0$,
+all four row maps $a,b,c,d$ equal and
+$B(Y-\theta X)=C(X-\theta Y)=0$. Thus
+\[
+ X=\diag(D,D',\theta D''),\qquad
+ Y=\diag(D,\theta D',D''),\qquad BZ=CZ^*=AX .
+\]
+The last identity fixes $Z_{10}=Z_{02}=D$ and the rest of
+that row and column to zero, numbering from zero. Now
+$ZZ^*=X^2$, $Z^*Z=Y^2$ imply that only $Z_{21}$ can also be
+nonzero and $(D')^2=(D'')^2=D^2$. Since $XZ=ZY$, we have
+$D'D=DD''=D^2$. Taking adjoints gives
+$(D'-D)^2=(D''-D)^2=0$, hence $D'=D''=D$.
+This is precisely membership in $\mathcal L_\theta$ of~\cite{Cyc}.
+Folding and completing the three rows can only decrease the
+nonnegative loss, so equality holds in the coordinate problem.
+The address table in Section 5 of~\cite{Cyc} takes membership
+in $\mathcal L_\theta$ to the stated pattern for the eight
+vectors. That step uses only the placement of entries and
+$4/(8+2\theta^2)\le1/2$.
+
+It remains to impose that the eight rows come from genuine local
+columns. In a fixed branch, let $E_{Kj}$ be the local private
+support of $g_j$ on player $K$. Compare rows $00$ and $11$ at
+local address $01$. The ranges contain
+$\ket{01}E_{K1}$ and $\ket{01}E_{K0}$, respectively, so
+$E_{K0}\perp E_{K1}$. Here one can isolate each of these terms
+by projecting the other player on the corresponding address.
+Let the partial isometry taking column zero to column one
+on the same inputs act first on Alice's row $00$. Comparing
+with row $10$ at the three distinct Bob addresses shows it
+takes $\ket{0j}x$ to $\ket{1j}x$ on $E_{Aj}$, and
+$\ket{10}x$ to $\ket{01}V_{mA}x$ on $E_{A1}$. Do the same
+on Bob and apply both to compare with row $11$. We get
+\begin{align*}
+ z^m_{10}&=\theta(V_{mA}\otimes I)g_1,\qquad
+ z^m_{01}=\theta(I\otimes V_{mB})g_1,\\
+ g_0&=(V_{mA}\otimes V_{mB})g_1 .
+\end{align*}
+Thus $V_{mK}:E_{K1}\to E_{K0}$ is unitary by taking local
+supports. If $g_1=0$ then $g_0=0$ and every mixed vector
+vanishes. The endpoint block is positive definite at $e>1$,
+excluding equality for a nonzero tuple in that case.
+
+Identify the two private supports by $V_{0K}$. The remaining
+two local unitaries have tensor product fixing $g_1$. Diagonalize
+them separately. Only conjugate pairs of eigenvalues can occur
+in $g_1$. Within each such pair use a Schmidt decomposition.
+Each term is one block of~\eqref{eq:hrpattern}. Contracting
+the two mixed vectors against the endpoint addresses gives
+the same sum $4\sum_j\ket{j,j}g_j$ at both ends, forcing
+\eqref{eq:hrend} by the endpoint equations. Conversely each
+block is realized by the gates below with
+$\zeta_A=\zeta_B=1$ and $\xi_A=\zeta_1,\xi_B=\bar\zeta_1$.
+Direct sums give all superpositions.
+\end{proof}
+
+\subsection{Four independent controlled unitaries}
+Keep the endpoint maps~\eqref{eq:endpoint}. For each player
+$K=A,B$ use arbitrary four-dimensional unitaries $U_K,V_K$
+as \emph{inverse} slot gates at bit one for $01,10$, respectively.
+At bit zero take the identity. The physical control bit supplies
+both common readouts.
+
+\begin{corollary}\label{cor:phases}
+For $0<\theta=2/s\le39/100$ at the cycle trial, the maximum in
+this class is $\mainw$. Equality holds precisely for these
+gates, with the phase on slot 3 arbitrary in each.
+\[
+\begin{array}{c|ccc}
+     &e_0&e_1&e_2\\ \hline
+ U_K &e_1&e_0&\zeta_K e_2\\
+ V_K &e_2&\xi_K e_1&e_0
+\end{array}
+\qquad
+ |\zeta_K|=|\xi_K|=1,\qquad \zeta_A\zeta_B=\xi_A\xi_B.
+\]
+Each such tuple has a unique maximizing input state.
+\end{corollary}
+
+\begin{proof}
+Use the pattern before the changes of private bases.
+In tested-first order the physical addresses, including the
+private bit last, are
+\[
+\begin{array}{c|cccc}
+ (01,\text{control }0)&000&011&101&110\\
+ (01,\text{control }1)&111&100&010&001\\
+ (10,\text{control }0)&000&101&011&110\\
+ (10,\text{control }1)&111&010&100&001
+\end{array}
+\]
+in slot order, by~\eqref{eq:endpoint}. At control one the table
+uses the slots after applying the inverse unitary. Row $00$
+forces $g_0=a\ket{0,0}_{\rm priv}$ and
+$g_1=b\ket{1,1}_{\rm priv}$ with $|a|=|b|>0$.
+Viewing $v_{01},v_{10}$ as slot coefficient matrices $X,Y$
+we have
+\[
+\begin{aligned}
+ X&=\diag(a,b,\theta b,0), &Y&=\diag(a,\theta b,b,0),\\
+ U_A X U_B^{\mathsf T}&=\diag(b,a,\theta a,0),&
+ V_A Y V_B^{\mathsf T}&=\diag(b,\theta a,a,0).
+\end{aligned}
+\]
+The second line uses row $11$. Rows $10$ and $01$ require
+\[
+\begin{aligned}
+ (U_A X)_{10}=(XU_B^{\mathsf T})_{01}
+    &=(V_A Y)_{20}=(YV_B^{\mathsf T})_{02}=a,\\
+ (U_A X)_{01}=(XU_B^{\mathsf T})_{10}
+    &=(V_A Y)_{02}=(YV_B^{\mathsf T})_{20}=b .
+\end{aligned}
+\]
+Unitarity forces the two exchanges. The remaining nonzero
+diagonal entries force the phases on the third active slot,
+with both phase products equal to $a/b$.
+
+Conversely put $b=1$ and $a=\zeta_A\zeta_B=\xi_A\xi_B$.
+These mixed matrices give the stated rows. Rephasing
+private $\ket{0}$ by $\bar\zeta_K$ on each side, with
+$\ket{1}$ fixed, yields~\eqref{eq:hrpattern} with
+$\zeta_1=\xi_A\bar\zeta_A$ and its conjugate on Bob. In the notation
+of~\cite[Section 4]{Cyc}, the sum of squared mixed norms is
+$M=4+2\theta^2$, the overlap sum is $R=2+4\theta$ and
+$Z_A=Z_B=4\big(a\ket{00,0,0}+\ket{11,1,1}\big)$.
+The two equal-bit overlaps are $1+2\theta$ each, and the
+unequal-bit overlaps vanish. Thus
+$2R-sM+(\gamma/4)(\norm{Z_A}^2+\norm{Z_B}^2)=0$
+with $\gamma=(s-1-\theta)/4$. With~\eqref{eq:hrend} this
+gives equality. All four free vectors were fixed up to
+common scale, proving uniqueness by~\eqref{eq:gram}.
+\end{proof}
+
+\subsection{Completion of Theorem~\ref{th:phase}}
+When $y>16/5$ the rank-one maximizer is already the cycle,
+and $\theta=2/(y+2)<39/100$. In~\eqref{eq:gates},
+Corollary~\ref{cor:phases} requires the exchange of $e_0,e_1$
+and leaves independent signs on $e_2,e_3$. These are exactly
+the four controls of Theorem~\ref{th:phase} for the cycle normal.
+In all ranges the two alternatives on the first three slots
+have different negative multiplicities. The construction
+therefore gives four distinct controls per normal and eight
+at either transition, completing the proof.\qed
+
+\section{Certified optimization and checks}\label{sec:verification}
+
+\subsection{A convergent calculation at any paired weights}
+Given positive rational $p,q$ with $p+q=1/2$, we can bound the
+optimum over all common Hermitian controls as closely as desired.
+By Theorem~\ref{th:phase} it suffices to optimize a rank-one
+reflection. The calculation works without advance knowledge of
+how often or where the maximizing direction changes. We give the algorithm to specify what an enclosure
+at a new distribution certifies.
+
+Test a rational $w$ by calculating $y,F$ from~\eqref{eq:cost}.
+If $s\le2$ or $e\le1$ the cycle is strictly better, since its
+positive column matrix in~\cite{Dec} couples each of the two
+principal pairs to the other. Equivalently its largest eigenvalue
+strictly exceeds both $3q/2$ and $5p/4$. If $F$ is strictly below
+either reference use that reference as the lower witness.
+Otherwise apply Lemma~\ref{lem:small} and form $P_0,P_1$
+with $S=F,T=1$. On the compact square~\eqref{eq:compact},
+clear and convert the polynomials as in Proposition~\ref{pr:second}.
+Bisect both variables on a cell until one of the following
+conclusions is reached.
+\begin{itemize}
+\item A negative corner of either array supplies a rational
+normal with score above $w$. For coordinates $(r,b)$ the
+unnormalized normal is
+\[
+        \big(2(1-b),-(3r-1)(1-b)-b,b-(3r-1)(1-b),0\big).
+\]
+\item A cover with all leading coefficients positive and all
+determinant coefficients nonnegative proves $\herm=\rankone\le w$.
+\end{itemize}
+Here a corner is the value of the polynomial at the corresponding
+vertex, with a positive scale. Interior coefficients of either
+sign are never used as lower witnesses.
+
+To see termination away from equality, if the trial is too
+small then the largest even eigenvalue exceeds the cap.
+Either a leading entry or a determinant is strictly negative
+at some direction. Indeed the leading principal bound
+$P+A\le3/2+y/(4(y+4))=\Fr(s)$ follows by the same completion
+as in~\eqref{eq:firstbound}, with $r=\ell/t$ and
+$a=\sqrt2 |w_{\rm coord}|$ for the coordinate of
+Section~\ref{sec:plane}. If the leading entry is zero and the
+other entry is negative at zero off-diagonal, take a nearby
+direction with positive leading entry. Such directions are dense
+since the leading polynomial is not identically zero. Thus an
+open set of directions has strict failure, eventually detected
+by dyadic corners. For a trial strictly above the optimum both
+cleared tests have a positive minimum by compactness. Bernstein
+coefficients on shrinking boxes converge uniformly to the
+polynomial values there. This follows by affine substitution,
+since all nonconstant coefficients in the local power basis are
+$O(\text{diameter})$ at fixed degree.
+
+A test at an exact root might never terminate. Maintain lower and
+upper endpoints and, after a fixed number of midpoint subdivisions,
+run a second distinct interior trial at one third of the interval
+from its upper end, alternating levels. At least one trial is
+strict. Its conclusion shrinks the bracket by a factor at most
+$2/3$. This proves convergence, including at a change of optimizer.
+
+\begin{table}[tbp]
+\centering
+\caption{Optima over all common Hermitian controls in~\eqref{eq:gates}.
+Each endpoint has probability $p$ and each mixed question has
+probability $1/2-p$. The two bounds come from a physical direction
+and a cover of the compact square.}
+\label{tab:cert}
+\begin{tabular}{lcc}
+\toprule
+$p$ & Lower bound & Upper bound\\
+\midrule
+$1/10$ & .657619029403 & .657619029408\\
+$7/48$ & .622718756181 & .622718756186\\
+$1/6$ & .609142489516 & .609142489521\\
+$.231204$ & .579224933313 & .579224933318\\
+$1/4$ & .574815156203 & .574815156208\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproduction}
+The programs in~\cite{RCode} use the Python standard library.
+The first command reproduces the third line of
+Table~\ref{tab:cert}. The second tests the fixed direction in
+Table~\ref{tab:ratios} at four distinct probabilities. Both
+commands run from the problem directory.
+\begin{verbatim}
+python3 -IB checks/reflections paired 1/6 --digits 11
+python3 -IB checks/reflections solve 4 -6 -1 --weights 3 9 7 5
+\end{verbatim}
+The question order on the command line is $00,01,10,11$.
+The first command optimizes the normal as well as the state.
+The second uses the full matrix of 64 physical columns, with
+16 per question, and optimizes just the state. A nonzero complex
+normal can be given by pairs of rational coordinates. A change
+in its fourth coordinate is allowed. To input a higher-dimensional
+negative eigenspace use, for example,
+\begin{verbatim}
+python3 -IB checks/reflections solve --span '[[1,"0,1",1],[0,1,1,1]]'
+\end{verbatim}
+Here \texttt{"0,1"} denotes the imaginary unit and the omitted
+fourth coordinate is zero. The program orthogonalizes the given
+basis, subtracts twice the projection onto its span from the
+identity, and checks the adjoint, square, trace and action
+on every original basis vector.
+
+In the fixed-control calculation clear common denominators.
+After positive row scaling the Gram slack of~\eqref{eq:gram}
+can be tested by integer elimination. A positive pivot leads to
+a Schur complement, and dividing a row by a positive common
+factor preserves every subsequent pivot sign. A zero pivot
+requires the remaining row to vanish. A negative direction
+at the lower endpoint gives an explicit initial state by
+back substitution and the insertion sum. For speed, one can
+first suggest a state from a numerical tridiagonalization and
+round its coordinates. The verifier accepts a state only after
+evaluating the forward channels exactly. It checks the upper
+endpoint separately by Hermitian elimination. The paired command
+with \texttt{--state} also constructs and plays an
+input beating the lower bound for the direction it returns.
+
+In \texttt{checks/reflections}, run \texttt{physical.py} for
+the fixed examples. The upper transition and the remaining
+sectors use \texttt{transition.py}, \texttt{independent.py}
+and \texttt{lower\_sectors.py}. The programs \texttt{crossing.py}
+and \texttt{derivatives.py} verify the simultaneous stationary
+points in different ways. Use \texttt{branches.py} to count
+the changes over the full interval. For the larger control
+class use \texttt{odd.py}, \texttt{moments.py},
+\texttt{gradients.py} and \texttt{variance.py}.
+The supplemental curvature checks in \texttt{curvature.py} and
+\texttt{interpolate.py} use expansion and interpolation. For the
+four independent gates, \texttt{phases.py} tests explicit
+vectors for 1,024 choices of phases, including 256 attaining
+tuples. The necessity proof in Corollary~\ref{cor:phases} is
+analytic. These checks use integer or rational arithmetic.
+The eigenvalue comparison of the two reference strategies and
+the physical contractions on their columns are also available
+in the verification files of~\cite{Dec}.
+
+\subsection{What remains}
+The same Hermitian control is used on both players, and the two
+mixed questions are tied by conjugation with one transposition.
+The two endpoint maps are fixed as well. Removing all these
+conditions simultaneously remains a separate optimization.
+In particular Theorem~\ref{th:phase} does not identify the
+unrestricted uniform value in~\eqref{eq:open}.
+
+\section*{Acknowledgments}
+The author thanks the contributors credited in
+Section~\ref{sec:introRF} for making their arguments available.
+The one-player overlap geometry of Peng~\cite{Region} and the
+three-question calculation~\cite{Faces} motivate the two digit
+embeddings. The author used OpenAI Codex for mathematical
+development, software, manuscript preparation and independent
+checks. Separate Codex analyses contributed the reuse and
+dimension arguments, the real reflection family, a second
+polynomial cover, the complex control comparison, the two-contact
+calculation, the compression argument, its independent polynomial
+checks, and the identification of the four slot gates. These were
+internal checks and do not constitute external peer review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Cyc}
+N.~Abdul-Hadi, \emph{A three-row inequality and weighted two-copy
+quantum cloning}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/547486c7df3ced9321ec1e06768c51cfcb9946a0/problems/two-copy-cloning/paper/cyclic.pdf}{Revision 547486c}.
+
+\bibitem{Angles}
+N.~Abdul-Hadi, \emph{Bit flips and near-optimal states in
+two-copy quantum cloning}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/2945a982aefb00280ff42b6dc5e975d1af6a4384/problems/two-copy-cloning/paper/angles.pdf}{Revision 2945a98}.
+
+\bibitem{Sharp}
+N.~Abdul-Hadi, \emph{A tighter upper bound for two-copy quantum
+cloning}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/e5053b3dec2bc1a58fcc911fc7193903976db16e/problems/two-copy-cloning/paper/retained.pdf}{Revision e5053b3}.
+
+\bibitem{Faces}
+N.~Abdul-Hadi, \emph{Three questions in the two-copy quantum cloning
+game}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/6998ec1aebfef48cd4eacf536a54d67cb3619d4a/problems/two-copy-cloning/paper/faces.pdf}{Revision 6998ec1}.
+
+\bibitem{Support}
+N.~Abdul-Hadi, \emph{A transition between two optimal strategies
+for weighted two-copy cloning}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/e73dd9f715d956410bbb2043d571e12aa7753653/problems/two-copy-cloning/paper/supportweights.pdf}{Revision e73dd9f}.
+
+\bibitem{Dec}
+N.~Abdul-Hadi, \emph{Optimal states and responses for a two-copy
+quantum cloning strategy}, December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/2d42ba87088116b4da8e249a0086225e3f5352bc/problems/two-copy-cloning/paper/decoders.pdf}{Revision 2d42ba8}.
+\href{https://github.com/nazeeh111/open-physics/tree/2d42ba87088116b4da8e249a0086225e3f5352bc/problems/two-copy-cloning/checks/decoders}{Verification software}.
+
+\bibitem{RCode}
+N.~Abdul-Hadi, \emph{Reflection decoders and weighted cloning},
+verification software and exact sign checks, January 2027.
+\href{https://github.com/nazeeh111/open-physics/tree/main/problems/two-copy-cloning/checks/reflections}{Programs and instructions}.
+
+\bibitem{CES}
+L.~Colisson Palais, L.~Escol\`a-Farr\`as and F.~Speelman,
+\emph{A quantum cloning game with applications to quantum position
+verification}, 20th Conference on the Theory of Quantum Computation,
+Communication and Cryptography, LIPIcs \textbf{350} (2025),
+2:1--2:17. \href{https://doi.org/10.4230/LIPIcs.TQC.2025.2}{doi:10.4230/LIPIcs.TQC.2025.2}.
+
+\bibitem{NF}
+E.~C.~Naig and S.~A.~Fenner,
+\emph{Parallel repetition in the two-player quantum cloning game},
+2026. \href{https://arxiv.org/abs/2608.00930v1}{arXiv:2608.00930v1}.
+
+\bibitem{Patel}
+R.~Patel, \emph{Sharp certified bounds for the unrestricted two-copy
+quantum cloning game}, December 2026.
+\href{https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21}{Manuscript and verification archive, revision 36b65a8}.
+
+\bibitem{Binary}
+L.~Peng, \emph{Two-copy quantum cloning with a binary readout on
+just one occupied player space}, December 2026.
+\href{https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf}{Note and attribution, revision b6681c4}.
+
+\bibitem{Peng}
+L.~Peng, \emph{Two-copy quantum cloning: orthogonal records,
+finite column extraction and common readout bounds}, working
+notes in Chinese, 15 December 2026.
+\href{https://gist.github.com/Magicalliuning/6eb2648f9a98ad7685f20b8d3f5d8a23/436806d614ac7bf3075c7164477faf4c959852d1}{Revision 436806d}, especially Notes 07, 09 and 19.
+
+\bibitem{Region}
+L.~Peng, \emph{The exact one-player overlap region in two-copy
+quantum cloning}, 12 December 2026.
+\href{https://gist.github.com/Magicalliuning/07934432379ae86d8ad68889e83bc37a/d2d8e202d38cfe2b7b247395af8b6a5ff2d32aa6}{Note and exact checks, revision d2d8e20}.
+
+\bibitem{Complete}
+L.~Peng, \emph{Exact one-sided optimum under arbitrary unitary
+completions in the two-copy cloning game}, December 2026.
+\href{https://gist.github.com/Magicalliuning/aee0f0595c0c17f6eb775f7a24097814/ed49ac243b3f9c49b7384c18d6ebc8341df4125a}{Revision ed49ac2}.
+
+\bibitem{Xiang}
+C.~Xiang, \emph{Tight zero-float rational bounds and emergent Bell
+commutation for the unrestricted two-copy quantum cloning game},
+December 2026.
+\href{https://doi.org/10.5281/zenodo.25004547}{doi:10.5281/zenodo.25004547}.
+\href{https://github.com/xccElephant/two-copy-cloning-game-bounds/tree/3541eb8b5284453a513f0458ed928123c3b41729}{Archive, revision 3541eb8}.
+
+\end{thebibliography}
+\end{document}

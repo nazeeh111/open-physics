@@ -1,7 +1,8 @@
 """Cross-check the numerical ledgers. No claim of interval verification for these records."""
 from pathlib import Path
 import json,math
-assert __debug__
+if not __debug__:
+    raise RuntimeError('Verification requires assertions. Disable Python optimization.')
 def rows(p):return list(map(json.loads,Path('results/'+p).read_text().splitlines()))
 def bits(w):
     t=''.join(str(int(c.isupper()!=w[j-1].isupper()))+str(int(c.upper()=="T")) for j,c in enumerate(w))

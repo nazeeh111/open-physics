@@ -40,6 +40,8 @@
 
 [A full-rank pair in the error kernel of a seven-qubit code](cuts/cuts.pdf) · [LaTeX](cuts/cuts.tex) · [Source and checks](cuts/arxiv/cuts.tar.gz) · [Illustrated guide](cuts/README.md)
 
+[Reconstructing qutrit codes in seven-qubit subspaces](spaces/spaces.pdf) · [LaTeX](spaces/spaces.tex) · [Source and checks](spaces/arxiv/spaces.tar.gz) · [Test a space](spaces/checks/README.md)
+
 ## A quick way into the results
 
 Start with the [illustrated reading guide](nullity/README.md#a-short-route-through-the-paper) for a restriction that applies to **each** encoded state. The question is whether three states can meet all 210 error tests at once. [Page 2](nullity/nullity.pdf#page=2) shows those tests as a single three-by-three matrix. [Page 24](nullity/nullity.pdf#page=24) explains the remaining gap.
@@ -62,6 +64,8 @@ For the link with entanglement, see [how errors reach 26 of 32 dimensions](reach
 
 [The two arrays](cuts/cuts.pdf#page=2) show what changing a row label from two bits to three reveals about a missing state. The [moving example](cuts/cuts.pdf#page=21) needs a different product line for each member of a complex family.
 
+[Figure 1](spaces/spaces.pdf#page=2) represents a whole qutrit by one point on a sphere. [Two eight-dimensional examples](spaces/README.md#two-searches-that-begin-the-same-way) show why the same first three steps can lead to different conclusions.
+
 ## The problem
 
 [QIQCOP op_4765bc6f2ac91d46](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/) is [P14](../../RESEARCH_PLAN.md#p14) here. It asks whether an arbitrary error on one unknown qubit can be corrected without assistance on a three-dimensional subspace. The target over the complex numbers is
@@ -72,6 +76,12 @@ $$
 $$
 
 The last equality is required for all 21 weight-one and 189 weight-two Paulis. The scalar may depend on the Pauli. No assumption about reality, purity, stabilizers or permutation symmetry is part of the problem.
+
+## Can a failed encoder be repaired inside its span?
+
+Take the three columns and add their spin reversals. The [reconstruction theorem](spaces/spaces.pdf#page=1) tests every complex three-plane in that enlarged space, including those with nonzero Pauli means. In six dimensions the pair tests leave no solution, two spin partners or a great circle. The 21 single-site tests preserve those alternatives. Returning to the original span can also leave one point.
+
+The [calculator](spaces/checks/README.md) accepts dense or sparse exact columns. It can reduce larger spaces, prove exclusions and bound how far an exact code must extend outside a proposed space. The [reading guide](spaces/README.md) gives the exact limits. Here the leftmost Pauli letter acts on the leftmost bit. Reverse the letters when comparing with the two sign tables below.
 
 ## How entangled must a missing state be?
 
@@ -246,7 +256,7 @@ python3 -I -B checks/paper.py --replay
 
 The last command rebuilds the main paper and also needs pdfLaTeX. It unpacks the source bundle in a temporary directory, checks every member, compiles the paper and runs the proofs from the extracted files. See the [verification instructions](checks/README.md) for individual checks and the [Lean instructions](lean/README.md) for formal coverage.
 
-Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction), [spectra and symmetries](axes/README.md#reproduction), [transversal groups](orders/README.md#reproduction), [individual codewords](support/README.md#reproduction), [classical distance](separation/README.md#reproduction), [product probabilities](probability/README.md#reproduction), [pure-code support and nullity](sparse/README.md#reproduction), [five checks on one word](nullity/README.md#reproduction), [stabilizer measurements](outcomes/README.md#reproduction), [pair correlations](correlations/README.md#reproduction), [pair marginals](marginals/README.md#reproduction), [the pair spectrum](spectrum/README.md#reproduction), [codeword completion](fano/README.md#reproduction), [small local error spans](reach/README.md#reproduction), [tensor border rank](border/README.md#reproduction), [local fields and pair constraints](fields/README.md#reproduction) and [pair ranks and cuts](cuts/README.md#verify-and-rebuild).
+Separate rebuilds and independent calculations are available for [Pauli checks](leakage/README.md#reproduction), [error spans](extension/README.md#reproduction), [spectra and symmetries](axes/README.md#reproduction), [transversal groups](orders/README.md#reproduction), [individual codewords](support/README.md#reproduction), [classical distance](separation/README.md#reproduction), [product probabilities](probability/README.md#reproduction), [pure-code support and nullity](sparse/README.md#reproduction), [five checks on one word](nullity/README.md#reproduction), [stabilizer measurements](outcomes/README.md#reproduction), [pair correlations](correlations/README.md#reproduction), [pair marginals](marginals/README.md#reproduction), [the pair spectrum](spectrum/README.md#reproduction), [codeword completion](fano/README.md#reproduction), [small local error spans](reach/README.md#reproduction), [tensor border rank](border/README.md#reproduction), [local fields and pair constraints](fields/README.md#reproduction), [pair ranks and cuts](cuts/README.md#verify-and-rebuild) and [reconstructing qutrit codes](spaces/README.md#verify-and-rebuild).
 
 [One missing single-site test](checks/one.txt) and [one missing pair test](checks/two.txt) are explicit $128\times 3$ sign tables. Divide by $\sqrt{128}$. They are negative controls for the full problem. The required failures are `IIIIIIX` and `IXXIIII` respectively. The leftmost letter acts on bit zero of a row number. The [direct checker](checks/candidate.py) also accepts a new matrix in the documented Gaussian-integer format.
 

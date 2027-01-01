@@ -66,9 +66,38 @@ input('start',1049);assert.equal(app.cfg.start,1049);assert(el.envelope.innerHTM
 document.hidden=true;listeners.visibilitychange();assert(!app.cfg.playing);
 console.log('OK offline script, selection, export, guide, cuts, four geometry views, nine wave lengths and frame advance');
 click('stacks');
-for(let k of Object.keys(app.payload)){set('stack',k);assert.equal(frame(),app.payload[k].sites.length)}
-click('proof');assert(el.proof.innerHTML.includes('4.8609')&&el.proof.innerHTML.includes('1,402')&&el.proof.innerHTML.includes('3,079'));assert(!el.proof.hidden&&el.work.hidden&&el.save.hidden);assert(el.proof.innerHTML.includes('5.288338993419210015'));
-el.proof.onclick({target:{dataset:{near:'1'}}});assert(el.proof.innerHTML.includes('5.28833000000'));assert(el.proof.innerHTML.includes('5.28833899342'));
+assert.equal(app.cfg.stack,'crossed');
+for(const [k,contacts,bounds] of [['crossed',2,[5294221395635,5294221436334]],['parallel',4,[5295527228966,5295527266119]]]){
+  if(k!==app.cfg.stack)set('stack',k);
+  const d=app.payload[k],cells=app.scene.a.cells;
+  assert.equal(frame(),30);
+  assert.equal(new Set(cells.map(c=>[c.i,...c.t].join(','))).size,30);
+  assert.equal(d.bounds.join(','),bounds.join(','));
+  assert.equal(el.mValue.textContent,String(contacts));
+  for(const interval of ['[5.295527228966, 5.295527266119]','[5.294221395635, 5.294221436334]','0.001305792632 to 0.001305870484'])
+    assert(el.readout.innerHTML.includes(interval));
+  assert.equal([12,14,15].map(n=>cells.filter(c=>c.degree===n).length).join(','),'10,16,4');
+  const walls=cells.flatMap(c=>c.polys);
+  assert.equal(walls.filter(p=>p.n===5).length,360);
+  assert.equal(walls.filter(p=>p.n===6).length,44);
+  const blue=cells.filter(c=>c.degree===15);
+  for(const c of blue)assert.equal(c.polys.filter(p=>p.n===6&&d.byCell[p.other].length===15).length,contacts/2);
+  const seen=cells.filter(c=>c.degree===12).map(c=>c.polys.filter(p=>d.byCell[p.other].length===15).length);
+  assert.equal(seen.sort().join(''),k==='crossed'?'2222222244':'0022224444');
+}
+const blueIds=app.scene.a.cells.filter(c=>c.degree===15).map(c=>c.number).join(',');
+el.blueOnly.checked=true;el.blueOnly.onchange();assert.equal(frame(),4);
+assert.equal(app.scene.a.cells.map(c=>c.number).join(','),blueIds);
+app.cfg.selected=0;app.showData();assert(el.readout.innerHTML.includes('2 blue neighbors'));
+can.onkeydown({key:'ArrowRight',preventDefault(){}});const angle=app.cfg.az;
+set('stack','crossed');assert.equal(frame(),4);assert.equal(app.cfg.az,angle);assert.equal(app.cfg.selected,-1);
+app.cfg.selected=0;app.showData();assert(el.readout.innerHTML.includes('1 blue neighbor,'));
+for(let k of ['S','bcc','ST','T','Tt']){set('stack',k);assert.equal(frame(),app.payload[k].sites.length)}
+console.log('OK two certified 30-cell arrangements, cell identities, periodic contacts and five numerical comparisons');
+click('proof');assert(el.proof.innerHTML.includes('4.894')&&el.proof.innerHTML.includes('stronger/tensor.pdf')&&el.proof.innerHTML.includes('1,495')&&el.proof.innerHTML.includes('3,079'));assert(!el.proof.hidden&&el.work.hidden&&el.save.hidden);assert(el.proof.innerHTML.includes('5.288338993087124766'));
+for (const item of ['9,936','5.288338993087123494677277','5.288338907786260','2,400','0.00130583','investigations/sampling/sampling.pdf'])
+  assert(el.proof.innerHTML.includes(item),item);
+el.proof.onclick({target:{dataset:{near:'1'}}});assert(el.proof.innerHTML.includes('5.28833000000'));assert(el.proof.innerHTML.includes('5.28833899309'));
 for(let i=0;i<5;i++){
  el['anchor'+i].onclick();assert(el.zoneMap.innerHTML.includes('<svg'));
  assert(el.zoneValue.innerHTML.includes(['Translation','Long waves','Inner rays','Outer boxes','Outer boxes'][i]));
@@ -88,7 +117,9 @@ console.log('OK frequency presets, sliders and pointer, outer tests',nOuter,'min
 click('layers');assert.equal(frame(),31);set('toggle',3);assert.equal(frame(),32);
 set('bits','11111111');assert.equal(frame(),24);assert(+el.mValue.textContent>5.29695);
 click('geometry');ctx.innerWidth=390;W=350;H=320;canvas.width=W;canvas.height=H;click('layers');assert.equal(app.scene.W,W);
-console.log('OK five comparisons, bound scales, layer toggles, mobile-size redraw');
+click('stacks');set('stack','crossed');assert.equal(frame(),30);assert.equal(app.scene.W,W);
+assert(context2d.getImageData(0,0,W,H).data.some((v,i)=>i%4===3&&v>0));
+console.log('OK bound scales, layer toggles, mobile-size redraw');
 let volErr=0,areaErr=0,clearance=1;
 const sub=(u,v)=>u.map((x,j)=>x-v[j]),dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2],cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
 for(let i=0;i<256;i++){
@@ -108,3 +139,33 @@ for(let i=0;i<256;i++){
 }
 console.log('256 patterns. Max errors after display rounding, volume',volErr,'area',areaErr,'smallest bound clearance',clearance);
 assert(volErr<1e-7&&areaErr<1e-7&&clearance>0);
+
+// Integrate the embedded float64 quadratic display nodes, independently of
+// the certificate and the tessellator. These checks catch a swapped node,
+// missing period translation or incorrect scale. They are numerical only.
+for(const key of ['parallel','crossed']){
+  const d=app.payload[key],vol=d.sites.map(()=>0);
+  const gauss=[[.2386191860831969,.467913934572691],[.6612093864662645,.360761573048139],[.932469514203152,.171324492379170]]
+    .flatMap(([a,w])=>[[(1-a)/2,w/2],[(1+a)/2,w/2]]);
+  let area=0,start=0;
+  for(const [i,j,t,n] of d.faces){
+    const right=d.sites[j].map((v,k)=>v+t.reduce((s,x,r)=>s+x*d.L[r][k],0));
+    for(let triangle=0;triangle<n;triangle++,start+=18){
+      const at=w=>[0,1,2].map(k=>w.reduce((s,x,r)=>s+x*d.mesh[start+3*r+k],0));
+      for(const [u,x] of gauss)for(const [b,y] of gauss){
+        const v=b*(1-u),c=1-u-v,w=x*y*(1-u);
+        const P=at([c*(2*c-1),4*c*v,v*(2*v-1),4*c*u,4*u*v,u*(2*u-1)]);
+        const du=at([1-4*c,-4*v,0,4*(c-u),4*v,4*u-1]);
+        const dv=at([1-4*c,4*(c-v),4*v-1,-4*u,4*u,0]);
+        const J=cross(du,dv);
+        vol[i]+=w*dot(sub(P,d.sites[i]),J)/3;vol[j]+=w*dot(sub(right,P),J)/3;
+        area+=2*w*Math.hypot(...J);
+      }
+    }
+  }
+  assert.equal(start,d.mesh.length);
+  const error=Math.max(...vol.map(x=>Math.abs(x-1)));
+  const mean=area/vol.length;
+  console.log(key,'display model, max volume error',error,'mean area',mean);
+  assert(error<1e-12&&mean>=d.bounds[0]/1e12&&mean<=d.bounds[1]/1e12);
+}

@@ -40,9 +40,11 @@ Each row gives a separate sufficient condition. The frame is allowed to depend o
 |Every ray has a zero coordinate or two coordinates of equal magnitude|[Minimum 31 on the nine mirror planes](MIRRORS.md), with arbitrary real slopes|
 |At most seven rays outside the 49 directions of the integer box from −2 to 2|[Minimum 31 even with seven arbitrary real exceptions](OUTSIDE7.md)|
 |For each perpendicular pair with all coordinates nonzero, the magnitudes of the two like-sign products differ by at most ten percent of the smaller|[Minimum 31, unique up to orthogonal transformations](TENTH.md)|
-|Each ray is proportional to a vector of integers from −3 to 3|[The height-three calculation](FIVE.md#integer-coordinates-through-height-three) checks the lower bound on 145 possible directions|
+|Each ray is proportional to an integer triple between −4 and 4|[Exactly six minimum subsets](HEIGHT4.md) among 289 directions|
 
-For example, the first condition admits all permutations and sign choices of $(0,1,t)$ and $(1,1,s)$, for any number of unrelated real $s,t$. In the third condition a dot product of the form $2-1-1$ has ratio one. The proof allows ratios up to $11/10$, including the endpoint. A different [multiplicative test](MULTIPLICATIVE.md) uses the arithmetic of these ratios.
+There is also a result for **arbitrary linearly independent axes**. Fix any three vectors $a,b,c$ that span space. Suppose every ray is proportional to $i a+j b+k c$ with integers from −4 to 4. [The tilted-grid proof](TILTED.md) shows that the only uncolourable sets of size at most 31 are congruent to Conway–Kochen's example. It includes [unequal lengths](RECTANGULAR.md) and arbitrary angles between the axes. The key is that [five perpendicular pairs fix the metric](METRIC.md). The proof gives no universal height bound for real configurations.
+
+In the table, the first condition admits all permutations and sign choices of $(0,1,t)$ and $(1,1,s)$, for any number of unrelated real $s,t$. In the third condition a dot product of the form $2-1-1$ has ratio one. The proof allows ratios up to $11/10$, including the endpoint. A different [multiplicative test](MULTIPLICATIVE.md) uses the arithmetic of these ratios.
 
 ## How the unrestricted proof works
 
@@ -53,7 +55,11 @@ Start from a counterexample with the fewest rays. Every ray must be in a basis. 
 3. [Add the other edges](COVER.md). For example, if the current graph can be marked, every possible counterexample must add an edge between two marks. Splitting on that choice keeps the list of bases fixed.
 4. [Replay the cases](LOWER.md), including separate [SAT proofs](CUBES.md) for 147 difficult starting lists. The remaining real geometry uses [integer identities along paths](GEOMETRY.md).
 
-This covers 12,090,597 starting lists through 25 rays with at least eleven bases. At 26 rays, the [eleven-basis calculation](BUDGET26.md) and [the calculation from fourteen bases upwards](DENSE.md) leave **twelve and thirteen bases** outside the completed proof as full layers. With twelve bases, a counterexample would have [at most two isolated bases](ISOLATED.md), meaning bases that share no rays with any other basis.
+This covers 12,090,597 starting lists through 25 rays with at least eleven bases. At 26 rays, the [eleven-basis calculation](BUDGET26.md) and [the calculation from fourteen bases upwards](DENSE.md) leave **twelve and thirteen bases** outside the completed proof as full layers. With twelve bases, a counterexample would have [at most two isolated bases](ISOLATED.md), meaning bases that share no rays with any other basis. It could have [at most one ray in three bases](STARS.md) and none in four. The [two-pentagon arrangement](PENTAGONS.md) with two isolated bases is also excluded.
+
+## What tetrahedral symmetry costs
+
+If the ray set is invariant under all twelve rotations of a regular tetrahedron, [the minimum is 33](TETRAHEDRAL.md). The only equality case up to rotations and reflections is Peres's example. This gives another test for any smaller candidate. For any regular tetrahedron centred at the origin, the union of the rotational images of an uncolourable set of at most 32 rays must contain at least 34 rays, since every proper subset of the 33-ray example is colourable.
 
 ## Other constraints on a smaller example
 

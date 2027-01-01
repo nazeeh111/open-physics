@@ -6,11 +6,17 @@
 
 **[Open Kelvin Atlas](https://nazeeh111.github.io/open-physics/)** · [Offline atlas](https://github.com/nazeeh111/open-physics/raw/refs/heads/main/problems/kelvin/output/Kelvin-Atlas.zip) · [Research paper](output/pdf/Collective-stability.pdf) · [Proof companion](output/pdf/Proof-companion.pdf) · [LaTeX sources](paper/README.md) · [Download the research files](https://github.com/nazeeh111/open-physics/raw/refs/heads/main/problems/kelvin/output/Kelvin-research.zip)
 
-Kelvin asked how to divide space into regions of equal volume using the least wall area. The [Weaire–Phelan construction](https://doi.org/10.1080/09500839408241577) repeats a cube with eight cells. A deformation that repeats in that cube can miss a wave that returns to its starting point only after a thousand cubes.
+Kelvin asked how to divide space into equal volumes with the least wall area. The [Weaire–Phelan construction](https://doi.org/10.1080/09500839408241577) repeats a cube containing eight cells. A deformation repeating in that cube can miss a wave that returns to its starting point only after a thousand cubes.
 
-**Under the stated geometric assumptions, no infinitesimal wave lowers the area at any wavelength.** The calculation treats the continuum of frequencies, including waves that never repeat. It assumes the smooth reference geometry, regularity and local estimates specified in the [source audit](references/jeong.md) and [proof](proofs/directions.md). We have not independently rebuilt the external existence proof or all its interval bounds.
+**Under the stated smooth geometry assumptions, no infinitesimal wave lowers the area at any wavelength.** The [calculation](proofs/directions.md) covers the continuum of frequencies, including waves that never repeat. Its hypotheses include the existence and regularity of a stationary reference foam. The [edge calculation](investigations/robin/robin.pdf) and [reconstruction of 2,400 triangles](investigations/rebuild/README.md) check separate parts of those inputs. We have not reconstructed the complete existence proof.
 
-**Kelvin’s problem remains open.** Two differently implemented verifiers enclose the same explicit curved partition. The [second calculation](checks/area.md) bounds the mean full surface area of a unit-volume cell between **5.288338993419209395656788** and **5.288338993419209395656789**. It misses 5.28833 by about nine millionths. This is an enclosure for one construction. It establishes neither a new optimal foam nor a lower bound on the unknown minimum.
+**Kelvin’s problem remains open.** Our best explicit construction has the same incidence as Weaire–Phelan. Two different exact calculations of the [9,936 curved patches](investigations/refinement/README.md) give a mean full area between **5.288338993087123494677276** and **5.288338993087123494677277** per unit-volume cell. This is about nine millionths above 5.28833. It improves our earlier numerical upper bound without establishing an improvement over the smooth equilibrium.
+
+| Question | What is established here |
+| --- | --- |
+| Can a different shape of film win with the same junctions? | The [graded construction paper](investigations/refinement/refinement.pdf) gives a lower bound of 5.288338907786260 for the specified labelled fillings with the junctions fixed. All film interiors may change. Allowing matched junctions to move by at most 0.0001, with each length at most 1.5 times the reference, still gives a lower bound above 5.28833. |
+| Can changing neighbors make a difference? | With the same cell and face counts the [30-cell crossing](investigations/challengers/README.md) saves over 0.00130583 per cell against the parallel arrangement. The 122-cell comparison detects a difference even when nine kinds of labelled cell boundaries match in number. Neither beats the graded construction. |
+| Can we approximate the value against all nonperiodic rivals? | [Two distances](investigations/sampling/sampling.pdf) gives a finite test at any positive accuracy. Its endpoints use only observable graph minima. The [arithmetic example](investigations/sampling/README.md) solves a coarse graph on every sufficiently large even period and on the infinite grid. These discrete cubes do not minimize Euclidean area. |
 
 ## The global question in a finite cluster
 
@@ -21,18 +27,25 @@ This gives a precise test of a candidate value. Allocate the area of every share
 The current unrestricted bounds, in full area per unit volume, are
 
 $$
-4.8609 < \left(1+\frac{51567}{10^7}\right)(36\pi)^{1/3}
-\le K_3 \le 5.288338993419209395656789.
+4.894 < \frac{253}{250}(36\pi)^{1/3}
+\le K_3 \le 5.288338993087123494677277.
 $$
 
-Keeping the exposed boundary in the lower estimate rules out an **isolated** cluster of up to 1,402 capped chambers at an area ratio of 5.288339 or less. Opposite faces of a periodic block are identified. The isolated-cluster cutoff does not exclude a periodic foam with the same cell count.
+Why must the area exceed the cost of isolated balls? Transport each cell to a ball and record the **axis** of the resulting vector together with its squared length. Reversing a vector leaves that information unchanged. Two nearly spherical cells should therefore agree across their wall, even though their outward normals point opposite ways. The [tensor inequality](investigations/stronger/tensor.pdf) proves that these local agreements cannot persist throughout space. The calculation also applies to cells with distant disconnected pieces.
+
+The [paired wall bound](investigations/stronger/paired.pdf) uses both sides of a shared wall and keeps the exposed boundary. It rules out an **isolated** cluster of up to 1,495 capped chambers at an area ratio of 5.288339 or less. Opposite faces of a periodic block are identified. The isolated-cluster cutoff does not exclude a periodic foam with the same cell count.
 
 | Read further | What changes |
 | --- | --- |
-| [Finite weighted graph](investigations/correlations/README.md) | A graph partition problem brackets the unrestricted value at any prescribed accuracy. The number of vertices grows polynomially in inverse accuracy. The minimization itself can be exponential. |
+| [Finite weighted graph](investigations/correlations/chords.pdf) | A graph partition problem brackets the unrestricted value at any prescribed accuracy. The number of vertices grows polynomially in inverse accuracy. The minimization itself can be exponential. |
 | [Why the ball fails](investigations/correlations/obstruction.md) | An explicit test on 3,079 coplanar points excludes the overlap probabilities of a ball for every genuine random partition, even though those probabilities pass all homogeneous linear cut tests. |
 | [Volume penalty](investigations/profile/profile.pdf) | A sufficiently large fixed price for excess volume gives a capped minimizer with bounded chamber diameters. Sparse completion restores unit volumes while losing the uniform diameter guarantee. |
 | [Periodic comparison](investigations/profile/alternatives.pdf) | A positive gap between periodic and unrestricted infima would force deviations from separate concavity in a large family of finite cluster profiles. Whether there is such a gap remains open. |
+| [Rounding volumes](investigations/profile/rounding.pdf) | A periodic transport corrects many chamber volumes simultaneously. The error left after pressure work is bounded by the sum of squared volume changes times a fixed constant under the stated geometric bounds. |
+| [Exchange of volume](investigations/profile/saturation.pdf) | If an optimal capped foam has infinitely many undersized cells, the wall normals seen from each such cell must pass a strict angular test. |
+| [Cubic competitors](investigations/lattices/README.md) | A 40-cell example with two kinds of cells misses the target. Two whole families of rotating pairs cost more area in the flat model away from zero tilt. |
+| [Uniform pressure estimates](investigations/profile/uniform.pdf) | In dimension two and above, the pressure bound for Euclidean minimizing clusters depends only on dimension and the smallest volume. The number of chambers can grow. |
+| [Periodic volume penalty](investigations/profile/periodic.pdf) | A charge for volume mismatches of both signs characterizes the periodic value itself. Equality with the unrestricted value remains open. |
 | [Line defects](investigations/defects/README.md) | Exact tests cover 108 matchings of a cube and nonrepeating line arrangements. Interior films may change freely under the specified trace or thin-layer conditions. |
 
 ## Explore the geometry
@@ -58,7 +71,7 @@ The [outer frequency calculation](proofs/zone.md) keeps three measurements per e
 | Can cells change neighbors? | [Selection](proofs/selection.md) and [lattice changes](proofs/affine.md) permit local topology changes, small shears and even unbounded slow drift. | Conditional. After a small deformation, labelled volume disagreement must be small in **every unit ball**. This excludes distant competitors. |
 | What can be checked without the smooth equilibrium? | A [rational partition](proofs/witness.md) with exact unit volumes, plus local results for [flat cells](proofs/flat.md) and [quadratic walls](proofs/quadratic.md) at every period. | Model stability applies within the specified spaces of deformations. |
 | Can a locally attractive pattern fill space? | [Two incompatible walks](proofs/assembly.md) obstruct a mixed configuration. [Infinite layer sequences](proofs/laminate.md) give an explicit cost of defects. | Restricted incidence or junction assumptions are essential. The [133 numerical trials](results/stacks.jsonl) are exploratory. |
-| What reaches arbitrary partitions? | A [transport argument](paper/tex/transport.tex) with a [boundary correction](paper/tex/finiteclusters.tex) gives a lower bound above 4.8609. The [finite reduction](proofs/finite.md) brackets the infimum to any positive tolerance in principle. | Countable, possibly disconnected unit-volume regions. Exact equality remains unresolved. The general reduction is computationally expensive. |
+| What reaches arbitrary partitions? | The [tensor argument](investigations/stronger/tensor.pdf) gives a lower bound above 4.894. The [finite reduction](proofs/finite.md) brackets the infimum to any positive tolerance in principle. | Countable, possibly disconnected unit-volume regions. Exact equality remains unresolved. The general reduction is computationally expensive. |
 
 The area normalization counts each physical wall twice, once for each adjacent cell. The stability calculations use the physical energy counting each wall once.
 
@@ -69,9 +82,10 @@ Extract the [research archive](https://github.com/nazeeh111/open-physics/raw/ref
 ```sh
 python3 -B verify.py --hashes
 python3 -B proofs/grid_boxes.py
+python3 -B checks/extended.py
 ```
 
-The second command should report **84 boxes, 129 distinct nodes and 6,566 terminal subcubes**. It checks the cover and its margins. The full arithmetic replay also checks the matrices at the nodes.
+The second command should report **84 boxes, 129 distinct nodes and 6,566 terminal subcubes**. It checks the cover and its margins. The full arithmetic replay also checks the matrices at the nodes. The third command tests the newer graph, layer and geometric calculations. See the reproduction guide for the longer proofs.
 
 [Reproduction guide](REPRODUCE.md) · [Verification record and corrections](reviews/README.md) · [Full replay log](results/replay.txt) · [Lean proofs](formal) · [Data provenance](references/jeong.md)
 

@@ -4,6 +4,20 @@ The manuscript and the exact proof data travel together in [qutrit.tar.gz](paper
 
 The [companion verification record](leakage/README.md#reproduction) covers a second paper and its six certificates. Its independent calculation checks all 2,880 lower coefficients and 166 upper coefficients. The original paper and the archive listed below are unchanged.
 
+## Reconstructing qutrit codes
+
+The [paper](spaces/spaces.pdf) reconstructs all pair and full solutions in a given spin-invariant six-dimensional space. The mathematical procedure covers exterior nullity at most twelve. The [calculator](spaces/checks/README.md) guarantees a decision through ten and can settle some larger examples. The unrestricted problem remains open.
+
+* The [22-file archive](spaces/arxiv/spaces.tar.gz) was extracted and compiled twice with identical PDF bytes. Visual inspection covered all 20 pages, eight figures and two tables. All 29 fonts are embedded. The PDF contains links to all 13 references.
+* An [independent calculation](spaces/audit/identities.py) checks the 16,384 Pauli multipliers, four exact frames of real dimensions three through six, the spectrum on six computational vectors and the degree-four common divisor of 495 minors, 357 of them nonzero.
+* The [controls](spaces/checks/controls.py) cover 16 input spaces and three spectral bounds. Both parsers reject ten malformed inputs. The [subspace](spaces/audit/verify.py) and [spectral](spaces/audit/gap.py) verifiers reject 50 changes to records or input bytes. One test retains a single bivector with four-dimensional spin-closed support. A separate example remains inconclusive in both programs.
+* The [Lean module](lean/README.md#reconstructing-qutrit-codes) adds 22 theorems and eight applications. The acceptance run checked 675 declarations in 100 modules and reported only `propext`, `Classical.choice` and `Quot.sound`. A test with the opposite sign in the quartic identity was rejected. Lean coverage includes the rank-loss criterion and selected subsequent implications. It does not include the full reconstruction.
+
+| Artifact | SHA256 |
+| --- | --- |
+| [Paper](spaces/spaces.pdf) | `0d35ab5d3cab6d6c3a31213c4f681096d92e608ff157d15670b20ab86d851b20` |
+| [Source and checks](spaces/arxiv/spaces.tar.gz) | `a02b274a9d3ecce270c34cb6faa09cf4d0c87ce2ab9eea5ac3b120839b983c94` |
+
 ## Pair ranks and cuts
 
 The [paper](cuts/cuts.pdf) gives two necessary conditions on any nonzero vector in the pair kernel. At least one pair has rank four. No choice of one row and one column supports all its amplitudes on a three-versus-four cut in any local product basis. The kernel could be zero. The existence of a code remains open.
