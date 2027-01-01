@@ -1,0 +1,752 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[gray]{xcolor}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered=true,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={How many rectangles certify complementary quantum correlations?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\at}{\operatorname{arctanh}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Iq}{I_{\!AB}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\proj}[1]{\lvert #1\rangle\!\langle #1\rvert}
+\newcommand{\rowid}[1]{\textup{#1}}
+\newcommand{\src}{https://github.com/nazeeh111/open-physics}
+\newcommand{\pin}{6c6abe407e6f0fe50ea1bc168a4d4374ab464967}
+\newcommand{\paper}[1]{\src/blob/\pin/problems/cqc-2x3/paper/#1.pdf}
+\newcommand{\code}{\src/tree/\pin/problems/cqc-2x3/lean/certificates}
+\newcommand{\fignote}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\textbf{Figure #1.} #2\end{minipage}\par\medskip}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Rectangles for complementary correlations]{How many rectangles certify\\ complementary quantum correlations?}
+\author{Nazeeh Abdul-Hadi}
+\date{}
+\keywords{Quantum mutual information, mutually unbiased bases, qubit--qutrit states,
+rectangle covers, formal verification}
+\linespread{1.065}
+\begin{document}
+
+\begin{abstract}
+A computer-assisted proof for a qubit and a qutrit divides two
+observable biases into 1,753 rectangles and several analytic regions.
+Which rectangle proofs does a specified range of biases require?
+For any lower set in the ordered sector we give a sharp criterion
+in terms of the lower corners. With the central triangle alone,
+104 rectangles suffice for all complementary settings up to qubit
+purity $0.56412823667516485$. No other choice of 104 goes farther.
+For a fixed set of 599 verified rectangles we find all eleven maximal
+pairs of simultaneous bias bounds. If one also allows every affine
+support of the planar entropy remainder and the original analytic
+end regions, exactly two of the 1,753 rectangles can be discarded
+on the full sector. The proofs use integral coordinates, one-sided
+witnesses and rational bounds on logarithms.
+\end{abstract}
+\maketitle
+
+\section{What the measurements tell us}
+Let $\rho$ be a positive semidefinite matrix of trace one on
+$\mathbb C^2\otimes\mathbb C^3$. In each of two settings $Q,R$,
+both parties measure a rank-one projective basis on separate copies.
+On each side the two bases are mutually unbiased. This means that
+every squared overlap is $1/2$ on the qubit and $1/3$ on the qutrit.
+For the two Born probability tables write $I_Q,I_R$ for their
+classical mutual informations. We measure the gap in bits,
+\[
+ G=\Iq-I_Q-I_R,\qquad
+ \Iq=S(\rho_A)+S(\rho_B)-S(\rho).
+\]
+For a table $T$ with marginals $u,v$, use
+\[
+ I(T)=\sum_{T_{ij}>0}T_{ij}\log_2\frac{T_{ij}}{u_i v_j},
+ \qquad S(\sigma)=-\sum_{\lambda_k>0}\lambda_k\log_2\lambda_k ,
+\]
+where the $\lambda_k$ are the eigenvalues of $\sigma$.
+All omitted terms are zero by $\lim_{t\downarrow0}t\log t=0$.
+
+Write $p,q$ for Alice's first-outcome probabilities.
+Order the magnitudes of her two means as
+\begin{equation}\label{e:bias}
+ x=\min\{|2p-1|,|2q-1|\},\qquad z=\max\{|2p-1|,|2q-1|\}.
+\end{equation}
+For example, $p=0.51$ and $q=0.944$ give $(x,z)=(0.02,0.888)$.
+One of our tests certifies $G\ge 10^{-10} I_QI_R$ for
+\emph{every} state with these two probabilities, without a rank assumption
+or knowledge of Bob's marginal. Section~\ref{sec:example} works
+through a mixed state at this corner.
+
+Zhang and Qian~\cite[Theorem VI.1]{zq} cover a fair qubit
+readout. Their Corollary VII.6 gives a strict bound for an equal
+mixture of $\ket0,\ket+$ paired with orthogonal qutrit records.
+The argument in~\cite{mxym} covers states classical in some basis
+on either side. The all-state preprint~\cite{cover} proves $G\ge0$ by combining
+analytic bounds with finite integer calculations. A separate
+Lean~4 verification~\cite{purity,lean} covers a specified union
+of rectangles. Our question is how much of that calculation a
+given hypothesis needs. All minimality claims refer to the stated
+cover and to the analytic tests allowed alongside it.
+\newpage
+\section{How to tell which rectangles are essential}
+Score the two outcomes of a qubit measurement $+1$ and $-1$. Its observable
+has the form $\mathbf n\cdot\boldsymbol\sigma$ in Pauli coordinates.
+The squared overlap of two positive eigenvectors is
+$(1+\mathbf n\cdot\mathbf m)/2$. Unbiasedness therefore makes the
+axes orthogonal. Projecting the Bloch vector onto those axes gives
+the ordered domain
+\[
+ \D=\{(x,z):0\le x\le z,\ x^2+z^2\le 1\},\qquad
+ \T=\{(x,z)\in\D:z\le1/5\}.
+\]
+The triangle $\T$ has its own analytic proof~\cite{cover,columns}.
+
+\lead{The data}
+The proof in~\cite[\S8]{cover} uses closed rectangles
+$B_i=[a_i,h_i]\times[b_i,k_i]$, numbered $0,\ldots,1752$ in the
+order of the accompanying file \texttt{anc/rectangles.tsv}.
+In the text all coordinates are in physical units. The file stores
+their integer multiples by $M=10^8$. Set
+\[
+ t_i=\max\{a_i,b_i\},\qquad c_i=(a_i,t_i),\qquad d_i=a_i^2+t_i^2 .
+\]
+Thus $c_i$ is the least point of $B_i\cap\D$ in coordinate order.
+The diagonal can move this point above the bottom edge.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\begin{scope}
+ \fill[black!10] (0.6,.25) rectangle (3.45,2.45);
+ \fill[black!24] (.6,.6)--(.6,2.45)--(2.45,2.45)--cycle;
+ \draw (.6,.25) rectangle (3.45,2.45);
+ \draw[thin] (.06,.06)--(2.82,2.82) node[right] {$x=z$};
+ \fill (.6,.6) circle(1.9pt);
+ \draw (.6,.6)--(.24,1.1) node[above] {$c_i$};
+ \draw[dashed] (.6,.25)--(.6,.60);
+ \node[font=\footnotesize] at (1.15,2.10) {$x\le z$};
+ \node at (1.95,-.23) {(a) A diagonal cut};
+\end{scope}
+\begin{scope}[xshift=6.1cm]
+ \fill[black!22] (0,.15) rectangle (2.04,2.57);
+ \fill[black!12] (2.04,.15) rectangle (4.29,1.23);
+ \draw (0,.15) rectangle (4.29,2.57);
+ \draw (2.04,.15)--(2.04,2.57) (2.04,1.23)--(4.29,1.23);
+ \node at (.92,1.48) {31};
+ \node at (3.45,.68) {46};
+ \node at (3.48,2.10) {47};
+ \fill (2.04,1.23) circle(2pt);
+ \draw[->,thick] (2.10,1.29)--(2.69,1.88);
+ \node[below left] at (2.04,1.23) {$c_{47}$};
+ \node at (2.05,-.23) {(b) A shared corner};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\fignote{1}{Local diagrams, with the displacement exaggerated.
+At $c_{47}$ three closed rectangles meet. A sufficiently small step
+up and to the right leaves only rectangle 47.}
+
+\begin{lemma}\label{lem:owner}
+For every $i$, $c_i$ belongs to exactly one rectangle when the
+right and top edges are excluded. For all sufficiently small
+$\epsilon>0$, the point $c_i+(\epsilon,\epsilon)$ lies in $\D$,
+outside $\T$, and in $B_i$ alone even with closed edges.
+\end{lemma}
+\begin{proof}
+The integer test in Section~\ref{sec:cert} checks
+$a_i<h_i$, $1/5\le b_i\le t_i<k_i$, $h_i^2+k_i^2<1$, and
+\[
+ \{j:a_j\le a_i<h_j,\ b_j\le t_i<k_j\}=\{i\}.
+\]
+For $0<M\epsilon<1$, integrality makes each of these half-open
+incidences equivalent to closed incidence at the displaced point.
+When $a_i=0$ we can also move only the second coordinate.
+No right edge lies on the vertical axis, so the same incidence
+test applies to this displacement.
+\end{proof}
+The interiors need not be disjoint. The only pairs of distinct rectangles with
+positive intersection area are $(863,1270)$ and $(863,1271)$.
+\newpage
+\section{The least subfamily}\label{sec:least}
+A set $K\subseteq\D$ is \emph{lower} if $q\in K$, $p\in\D$ and
+$p\le q$ coordinatewise imply $p\in K$. For example, an upper
+bound on each bias gives a lower set. Write $v\prec q$ if
+$v_2<q_2$ and either $v_1<q_1$ or $v_1=q_1=0$. The last clause
+allows a set lying entirely on the vertical axis.
+
+\lead{Where even the full list ends}
+Cut $[0.2,0.9995]$ at all bottom and top edges. For a consecutive
+pair $l<h$, keep just the rectangles spanning $[l,h]$ vertically.
+Merge their horizontal intervals from the origin up to the first
+gap. Call the end of this interval $e$, taking $e=0$ if no interval
+starts at zero. If $e\ge h$, the merged intervals cover the whole
+ordered slab. For every other slab record the point $(e,\max\{e,l\})$.
+Include $(0,0.9995)$ for the upper end. Call this list $\F$.
+
+There are 250 slabs and 129 recorded slab points. On the full list
+each has $0<e\le l$ and $e^2+l^2<1$. No rectangle contains
+$(e,l)$ under the half-open convention of Lemma~\ref{lem:owner}.
+Indeed, a rectangle containing this point would span the slab
+by consecutiveness of the cuts, and would extend the interval
+past $e$. The same absence holds at the upper end.
+
+\begin{theorem}[Least subfamily]\label{thm:least}
+Put $\C(J)=\T\cup\bigcup_{i\in J}(B_i\cap\D)$ and
+$N(K)=\{i:c_i\prec q\text{ for some }q\in K\}$.
+For every lower set $K$ as above and every index set $J$,
+\[
+ K\subseteq\C(J)
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ \text{No }v\in\F\text{ satisfies }v\prec q\text{ for any }q\in K,\\
+ N(K)\subseteq J.
+ \end{cases}
+\]
+Whenever the first condition holds, $N(K)$ is the unique least
+subfamily, under inclusion and in cardinality.
+\end{theorem}
+\begin{proof}
+If $c_i\prec q$, choose the displacement in Lemma~\ref{lem:owner}
+small enough to stay below $q$. The displaced point belongs to $K$
+and forces $i\in J$. If $q_1=0$ use
+the vertical displacement. For $v\in\F$ the same choice stays
+in the disk and avoids all rectangles. This proves necessity.
+
+Conversely take $q=(x,z)\in K$ and $0<r<1$.
+We show that $rq\in\C(J)$. If $rz\le 1/5$ this is immediate.
+Otherwise $rz<0.9995$ by the upper-end obstruction. Choose a slab
+containing $rz$. If $rx>e$, then $e<rx\le rz\le h$, so the slab
+has a recorded point strictly below $q$, a contradiction. Thus
+$rx\le e$. A spanning rectangle contains $rq$ and its ordered
+lower corner is at most $rq\prec q$. Its index therefore belongs
+to $N(K)$. The finite union $\C(J)$ is closed. Let $r\uparrow1$.
+\end{proof}
+
+\lead{An example of the sweep}
+In the slab $0.66\le z\le0.67$, the intervals merge up to
+$e=0.64467174$. A point just above and to the right of $(e,0.66)$
+avoids every rectangle. A point at the corner itself lies in the
+last interval. The next result shows why this one edge controls
+a question about the spectrum of the qubit.
+\newpage
+\section{The cost of a purity guarantee}\label{sec:purity}
+Let $P=\Tr(\rho_A^2)$. If $\mathbf s$ is Alice's Bloch vector, her
+eigenvalues are $(1\pm\|\mathbf s\|)/2$ and
+$\|\mathbf s\|^2=2P-1$. As the measurement axes vary, the attainable
+pairs in~\eqref{e:bias} fill precisely
+\[
+ \D_R=\{(x,z)\in\D:x^2+z^2\le R\},\qquad R=2P-1.
+\]
+Indeed, for any such pair the vector
+$(x,z,\sqrt{R-x^2-z^2})$ has the right norm. Rotate an orthonormal
+frame to realize these components of $\mathbf s$. The case
+$\mathbf s=0$ gives only the origin. The qutrit measurements do
+not affect these two means.
+
+\begin{corollary}\label{cor:disk}
+For $0\le R\le 1$ the disk $\D_R$ is covered by $\C(J)$ precisely when
+\begin{equation}\label{e:disk}
+ R\le R_0=0.8512016523546276
+ \qquad\text{and}\qquad
+ \{i:d_i<R\}\subseteq J.
+\end{equation}
+At $R_0$ the minimum cost is 1,465 rectangles. With a budget of
+104 the largest attainable squared radius is
+$R_*=0.1282564733503297$.
+\end{corollary}
+\begin{proof}
+The origin belongs to $\T$. For $R>0$, strict dominance of a point
+of $\D$ by some point of $\D_R$ is equivalent to its squared norm
+being strictly less than $R$. The minimum squared norm on $\F$ is
+\[
+ 0.64467174^2+0.66^2=R_0 .
+\]
+Apply Theorem~\ref{thm:least}. Counting integer squared distances
+gives the table. Exactly 104 are strictly below $R_*$ and the next
+is $d_{47}=R_*$. Its corner is present by closure, as in Figure~1.
+Any increase forces rectangle 47 as well.
+\end{proof}
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrc@{}}
+\toprule
+Squared radius $R$ & Purity $(1+R)/2$ & Required & Next row\\
+\midrule
+$0.04$ & $0.52$ & 0 & 1715\\
+$0.125$ & $0.5625$ & 99 & 1342\\
+$0.125225$ & $0.5626125$ & 99 & 1342\\
+$0.1252595545974728$ & $0.5626297772987364$ & 100 & 50\\
+$0.128$ & $0.564$ & 103 & 32\\
+$0.1280592136428050$ & $0.5640296068214025$ & 103 & 32\\
+$0.1282564733503297$ & $0.56412823667516485$ & 104 & 47\\
+$0.8512016523546276$ & $0.9256008261773138$ & 1,465 & \textemdash\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+All decimals in the table are exact. The dash indicates that
+the next obstruction is a gap even with all rectangles available.
+The Lean result in~\cite{purity,lean} supplies the necessary
+arithmetic through $R_*$ using a fixed set $S$ of 599 addresses.
+All 104 required indices are in $S$. This also proves optimality
+against choices of 104 drawn from the \emph{entire} list.
+The sharp radius measures the reach of this cover. The entropy
+inequality can hold beyond it, as every product state illustrates.
+\newpage
+\section{All maximal tests using two upper bounds}\label{sec:steps}
+Consider a rule which certifies every pair satisfying $x\le A$ and
+$z\le B$, where $0<A\le B\le1$. Write $K(A,B)$ for this part of
+$\D$. The six rules in~\cite[\S7]{purity} are rows 2 through 7 below.
+
+\begin{theorem}\label{thm:steps}
+For the set $S$ of 599 indices specified in \texttt{anc/checked.txt},
+$K(A,B)\subseteq\C(S)$ if and only if $(A,B)$ is coordinatewise
+bounded by one of the following eleven pairs. Each is maximal.
+The cost is the minimum number of the original rectangles needed
+alongside $\T$. In every row $G\ge 10^{-10}I_QI_R$.
+\end{theorem}
+
+\begin{center}
+\begin{minipage}[c]{.49\linewidth}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+ & $A$ & $B$ & Cost\\
+\midrule
+ 1 & $.02$ & $.888$ & 67\\
+ 2 & $.09$ & $.88$ & 202\\
+ 3 & $.12$ & $.83$ & 209\\
+ 4 & $.15$ & $.78$ & 289\\
+ 5 & $.16$ & $.68$ & 192\\
+ 6 & $.195$ & $.60$ & 213\\
+ 7 & $.22641509$ & $.40$ & 137\\
+ 8 & $.23436320$ & $.29916666$ & 81\\
+ 9 & $.24628536$ & $.27666666$ & 77\\
+10 & $.25025942$ & $.25999999$ & 60\\
+11 & $.25423348$ & $.25666666$ & 57\\
+\bottomrule
+\end{tabular}
+\end{minipage}%
+\begin{minipage}[c]{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=587pt,y=185pt,font=\footnotesize]
+ \def\steps{(0,.888)--(.02,.888)--(.02,.88)--(.09,.88)--(.09,.83)--(.12,.83)--(.12,.78)--(.15,.78)--(.15,.68)--(.16,.68)--(.16,.60)--(.195,.60)--(.195,.4)--(.22641509,.4)--(.22641509,.29916666)--(.2343632,.29916666)--(.2343632,.27666666)--(.24628536,.27666666)--(.24628536,.25999999)--(.25025942,.25999999)--(.25025942,.25666666)--(.25423348,.25666666)--(.25423348,.25423348)}
+ \fill[black!16] (0,0)--\steps--cycle;
+ \draw[thin] (0,0)--(.29,.29) node[above] {$x=z$};
+ \draw[thick,line join=round] \steps;
+ \draw[densely dashed] (0,.2)--(.20,.2);
+ \draw[->] (0,0)--(.306,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,.995) node[above] {$z$};
+ \foreach \x in {.1,.2} \draw (\x,.012)--(\x,-.012) node[below] {$0\x$};
+ \foreach \y in {.2,.4,.6,.8} \draw (.003,\y)--(-.003,\y) node[left] {$0\y$};
+ \node[below left] at (0,0) {$0$};
+ \fill (.02,.888) circle (1.5pt);
+ \draw (.02,.888)--(.043,.95)--(.074,.95) node[right] {$(.02,.888)$};
+ \node at (.075,.44) {accepted};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+\fignote{2}{The largest lower set in the 599-rectangle region. Each
+outward corner gives one row of the table. The two axes have
+different scales. The dashed line marks the top of $\T$.}
+
+\begin{proof}
+The coordinatewise minimal points among $\F$ and
+$\{c_i:i\notin S\}$ are the corners of the following omitted
+rectangles, listed here by increasing first coordinate.
+\[
+ 993,\ 998,\ 856,\ 879,\ 587,\ 601,\ 217,\ 7,\ 26,\ 47,\ 51,\ 58 .
+\]
+Write these points as $(u_j,v_j)$, $0\le j\le11$. The verifier
+checks $u_0=0$, $u_{11}=v_{11}$ and
+$(A_j,B_j)=(u_j,v_{j-1})$ for the displayed rows $1\le j\le11$.
+Each obstruction lies strictly inside the unit circle. Thus
+$K(A,B)$ contains a point strictly above it in both coordinates precisely if
+$A>u_j$ and $B>v_j$. Theorem~\ref{thm:least} now gives
+$B\le v_{j-1}$ when $u_{j-1}<A\le u_j$. For $A>u_{11}$,
+the last point obstructs coverage since $B\ge A$.
+The strict increase in $u_j$ and strict decrease in $v_j$ give
+maximality. Counting $a_i<A_j$ and $t_i<B_j$ gives each cost.
+The gap bound follows from~\cite[Theorem 1]{purity}.
+\end{proof}
+
+For a point on the axis the maximal height is also $0.888$.
+A small vertical step above $c_{993}$ requires the missing
+rectangle by Lemma~\ref{lem:owner}. Thus Figure~2 includes even
+the lower sets of zero width.
+
+Summing the vertical cross sections gives area $\sum_{j=1}^{11}(u_j-u_{j-1})
+(v_{j-1}-(u_j+u_{j-1})/2)=0.143438242799842$.
+This is about $94.49\%$ of the area of $\C(S)$. It gives no
+probability measure on states.
+\newpage
+\section{When the two means carry different weights}\label{sec:weighted}
+An experimental bound on the two biases may have the form
+$w x^2+z^2\le r$. For $w>0$ let $r(w)$ be the largest $r$ for
+which this condition on $\D$ guarantees membership in $\C(S)$.
+The twelve points from Theorem~\ref{thm:steps} give the entire function.
+
+\begin{corollary}\label{cor:ellipse}
+For every $w>0$,
+\[
+ r(w)=\min_{0\le j\le11}\bigl(wu_j^2+v_j^2\bigr).
+\]
+There are nine linear pieces, with active addresses in the order
+\[
+ 58,\ 51,\ 47,\ 26,\ 7,\ 217,\ 601,\ 998,\ 993.
+\]
+For $w=2$ the guarantee is
+\begin{equation}\label{e:w2}
+ 2x^2+z^2\le0.1863966597840356 .
+\end{equation}
+Exactly 127 rectangles are required alongside $\T$ for this ellipse.
+\end{corollary}
+
+\begin{proof}
+Increasing both coordinates strictly increases the weighted sum.
+Each candidate obstruction is inside the circle, so any slack allows
+a small increase in both coordinates. The criterion of
+Theorem~\ref{thm:least} therefore gives the stated minimum,
+including equality. For a direct check, if $(u,v)$ and $(u',v')$
+are successive active points with $u>u'$, their lines meet at
+\[
+ w=\frac{(v')^2-v^2}{u^2-(u')^2}.
+\]
+The verifier orders all pairwise intersections by rational comparison
+and checks which line is smallest between consecutive intersections.
+The last line has slope zero and becomes active at $884/25$.
+At $w=2$ the minimum is $2(0.23436320)^2+(0.27666666)^2$,
+from row 26. The count is $\#\{i:2a_i^2+t_i^2<r(2)\}$.
+\end{proof}
+
+\begin{center}
+\begin{minipage}[c]{.47\linewidth}
+\centering
+\begin{tikzpicture}[x=395pt,y=395pt,font=\footnotesize]
+ \fill[black!12] (0,0)--(0,.43173679)
+   arc[start angle=90,end angle=35.26439,x radius=.30528402,y radius=.43173679]--cycle;
+ \draw[->] (0,0)--(.355,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,.474) node[above] {$z$};
+ \draw (0,0)--(.306,.306) node[above right] {$x=z$};
+ \draw[thick] (0,.43173679)
+   arc[start angle=90,end angle=35.26439,x radius=.30528402,y radius=.43173679];
+ \draw[thick,dashed] (0,.35812913) arc[start angle=90,end angle=45,radius=.35812913];
+ \foreach \x in {.1,.2,.3} \draw (\x,.005)--(\x,-.005) node[below] {$0\x$};
+ \foreach \y in {.1,.2,.3,.4} \draw (.005,\y)--(-.005,\y) node[left] {$0\y$};
+ \node[below left] at (0,0) {$0$};
+ \fill (.10,.40) circle(1.7pt);
+ \draw (.10,.40)--(.15,.45) node[right] {$P$};
+ \draw[fill=white] (.252,.252) circle(1.8pt);
+ \draw (.252,.252)--(.284,.189) node[right] {$Q'$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}
+\small
+\textbf{Two choices of weight.}
+The solid arc is the limit for $w=2$. The dashed arc is the
+ordinary disk, $w=1$. Neither region contains the other.
+
+\medskip
+At $P=(0.10,0.40)$ the weighted sum is $0.18$ and the
+unweighted sum is $0.17$. Only the first passes its test.
+
+\medskip
+At $Q'=(0.252,0.252)$ the weighted sum is $0.190512$
+and the unweighted sum is $0.127008$. Only the second passes.
+\end{minipage}
+\end{center}
+\fignote{3}{The two certified regions drawn to the same scale on
+both axes. Each tests a different summary of the same observations.}
+\newpage
+\section{A mixed example at the first corner}\label{sec:example}
+Set $a=118/125$, $h=1/100$,
+$\gamma=\sqrt{a(1-a)-h^2}$ and
+\[
+ \tau=\begin{pmatrix}a&h\\h&1-a\end{pmatrix},
+ \qquad
+ \ket{\psi}=\sqrt a\,\ket{00}
+       +\frac{h}{\sqrt a}\ket{10}+\frac{\gamma}{\sqrt a}\ket{11}.
+\]
+The state
+\[
+ \rho=\tfrac12\proj{\psi}+\tfrac12\tau\otimes\proj{2}
+\]
+is positive of trace one. Indeed $\det\tau=\gamma^2>0$ and
+$\|\psi\|^2=a+(h^2+\gamma^2)/a=1$. Tracing out Bob gives $\tau$
+on both branches. The branches have orthogonal supports on Bob,
+so $\rho$ has rank three. It is entangled. On Bob's first two levels
+the partial transpose has eigenvalue $-\gamma/2$ by the Schmidt
+decomposition, and the last level leaves that block unchanged.
+
+Use the standard bases in $Q$. In $R$ take
+$(\ket0\pm\ket1)/\sqrt2$ and
+$\sum_{k=0}^2\omega^{jk}\ket{k}/\sqrt3$, where
+$\omega=e^{2\pi i/3}$ and $j=0,1,2$. The identities $1+\omega+\omega^2=0$ and $\omega^3=1$ give
+orthogonality and the entry moduli give unbiasedness. Thus
+$x=2h=.02$ and $z=2a-1=.888$. This pair lies at the top left
+step in Figure~2 and exceeds all six earlier height cutoffs.
+
+\lead{Two tables}
+In $Q$ the rows are $(a,0,a)/2$ and
+$(h^2/a,\gamma^2/a,1-a)/2$. In $R$ the sign $s=\pm1$ gives
+\[
+ p^R_{sj}=\frac{1+2sh+\gamma(h/a+s)\cos(2\pi j/3)}{6}.
+\]
+This follows by squaring the amplitude
+$(\sqrt a+s(h+\gamma\omega^{-j})/\sqrt a)/\sqrt6$ on the
+first branch and averaging with the second branch.
+Both tables carry information. The zero in $Q$ has positive
+marginals. In $R$, $p^R_{+0}-p^R_+p^R_0=\gamma(1-2h^2/a)/6>0$.
+
+\lead{The quantum term}
+Put $\lambda_{\pm}=(1\pm\sqrt{x^2+z^2})/2$. Bob's spectrum
+and the nonzero joint spectrum both equal
+$\{1/2,\lambda_+/2,\lambda_-/2\}$.
+Hence $\Iq=S(\tau)$ and $P=0.894472$.
+The three zero eigenvalues contribute zero.
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small]
+ \fill[black!84] (0,0) rectangle (191.331,21);
+ \fill[black!53] (191.331,0) rectangle (215.002,21);
+ \fill[black!17] (215.002,0) rectangle (384,21);
+ \node[text=white] at (95.665,10.5) {$I_Q\quad 0.15491$};
+ \node at (299.5,10.5) {$G\quad 0.13683$};
+ \draw (203.166,21)--(203.166,29) node[above] {$I_R\quad 0.01916$};
+\end{tikzpicture}
+\end{center}
+\fignote{4}{The three terms in $\Iq=I_Q+I_R+G$, in bits.
+The labels are rounded to five decimal places.}
+\noindent
+The interval calculation in \texttt{anc/example.py} gives
+\[
+ \boxed{\,0.136826424467<G<0.136826424468\quad\text{bits}.\,}
+\]
+\newpage
+\section{What an affine support can replace}\label{sec:plane}
+
+One part of the all-state proof uses an entropy inequality in place
+of a rectangle. We ask how much \emph{any} supporting plane of the
+same function could save. Natural logarithms simplify the derivatives
+in this section. Define
+\[
+ \begin{split}
+ f(u)&=\tfrac12\big[(1+u)\ln(1+u)+(1-u)\ln(1-u)\big],\\
+ F(u,v)&=f\big(\sqrt{u^2+v^2}\big)-f(u)-f(v).
+ \end{split}
+\]
+An affine support at $(x,z)$ is an affine function bounded above by
+$F$ on the \emph{whole} closed unit disk and equal to $F$ at $(x,z)$.
+The disk includes both signs and both orders.
+
+To see why a support suffices, relabel Alice's outcomes and settings
+so her means are $x,z$. Condition on Bob's outcome $j$ in the setting
+paired with $x$. Let $p_j>0$ be its probability and let $u_j,v_j$ be
+the two means in the conditional qubit state. The mean of these
+pairs is $(x,z)$. The information estimate of~\cite[\S3]{cover} gives
+\[
+  (\ln 2) G\ \ge\ \sum_{j:p_j>0} p_j F(u_j,v_j)-F(x,z).
+\]
+Replacing $F$ in the sum by a supporting affine function gives zero
+on the right. This explains the need for support over the full disk.
+
+For $x,z>0$, $s=x^2+z^2<1$, set
+\[
+ H(r)=\frac{\at r}{r},\qquad
+ D(x,z)=\frac{\at z-\at x}{z-x},\qquad
+ \Delta(x,z)=H(\sqrt{s})-D(x,z).
+\]
+Use $H(0)=1$ and $D(x,x)=1/(1-x^2)$. We recall the sufficiency
+test of~\cite[\S3]{marginal} and~\cite[Proposition 3.1]{cover}.
+A positive $\Delta$ gives an affine support, and positivity persists
+when both coordinates increase within the open disk. Here we give
+the obstruction in the opposite direction and the monotonicity
+needed to move witnesses arbitrarily close to an edge.
+
+\begin{lemma}\label{lem:negative}
+If $\Delta(x,z)<0$, there is no affine support at $(x,z)$.
+The same holds at each positive pair bounded coordinatewise
+by $(x,z)$.
+\end{lemma}
+\begin{proof}
+Differentiability forces any support to be the tangent $L$.
+Since $f'(u)=\at u$, the exchange of coordinates gives
+\[
+ F(z,x)-L(z,x)=(z-x)^2\Delta(x,z).
+\]
+If $x=z$, the second directional derivative along $(1,-1)$
+is $2\Delta(x,x)$. In either case a negative value rules out support.
+
+Write $b=xz$. Integrating the geometric series, or subtracting
+the two integral formulas for $\at$, gives
+\begin{equation}\label{e:weight}
+ \Delta=b\int_0^1 W(t)\big[(s+b)t^2-1\big]\,dt,\qquad
+ W(t)=\frac{t^2}{(1-st^2)(1-x^2t^2)(1-z^2t^2)} .
+\end{equation}
+In fact the numerator of the integrand for $D$ over the last two
+factors is $1+bt^2$. Normalize $W$ to a probability density.
+Increasing either coordinate multiplies the old density by an
+increasing function of $t$. Thus the new mean of $t^2$ cannot
+decrease. For increasing $g$, the covariance of $t^2$ and $g(t)$
+is half the mean of $(t^2-u^2)(g(t)-g(u))\ge0$ for independent
+copies $t,u$. Consequently $(s+b)\mathbb E_W[t^2]-1$ is
+nondecreasing in both coordinates and has the sign of $\Delta$.
+\end{proof}
+\newpage
+\section{The entire sector with the analytic regions}\label{sec:analytic}
+Let $\mathcal A$ be the union of the triangle $\T$, the fair axis $x=0$,
+the cap $z\ge1999/2000$, the unit arc, and all points of $\D$
+admitting an affine support as in Section~\ref{sec:plane}. These regions are available for the sign
+inequality by~\cite{cover}. On the arc the qubit marginal is pure
+and hence the joint state is a product. Indeed, the positive operator
+has zero trace on the subspace orthogonal to that marginal, so its
+square root vanishes there.
+
+\begin{theorem}\label{thm:trim}
+For $0\le R\le1$,
+\[
+ \D_R\subseteq\mathcal A\cup\C(J)
+ \quad\Longleftrightarrow\quad
+ \{i:d_i<R\}\setminus\{927,1263\}\subseteq J.
+\]
+In particular the least full-sector cost for this combination of
+tests is 1,751.
+\end{theorem}
+\begin{proof}
+At two lower corners we obtain the following strict bounds.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Address & $a_i$ & $t_i$ & Lower bound on $\Delta(c_i)$\\
+\midrule
+927  & $0.52495049$ & $0.76666666$ & $0.003232$\\
+1263 & $0.14010562$ & $0.97110556$ & $0.001410$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each covers its entire ordered rectangle by~\eqref{e:weight} and
+the sufficiency test. All 129 recorded slab points also have
+positive $\Delta$. Hence a point in a slab beyond the merged
+interval has a supporting plane whenever it is inside the open disk.
+
+To justify the exact cutoff, take the union of $\T$, the cap, the
+arc, the axis, and the closed upper quadrants in $\D$ based at
+these 131 certified points. This finite closed set is contained in
+$\mathcal A$. Together with the retained rectangles it covers every
+point of $\D$ with squared norm strictly below $R$. Indeed any
+rectangle containing such a point has $d_i<R$. Letting points
+approach along radii gives the closed disk when $R>0$. The origin
+already belongs to $\T$.
+
+Conversely, at each other address put
+$q_i=c_i+(1/M,1/M)$. The verifier checks
+\[
+ 0<(q_i)_1\le(q_i)_2<1999/2000,\quad
+ \|q_i\|^2<1,\quad \Delta(q_i)<-6.8\cdot10^{-10}.
+\]
+The largest certified upper bound occurs at 1715. By
+Lemma~\ref{lem:negative}, $c_i+(\epsilon,\epsilon)$ fails the
+support test for every $0<\epsilon<1/M$. It also misses the other
+analytic regions. If $d_i<R$, choose $\epsilon$ small enough to stay
+inside $\D_R$. Lemma~\ref{lem:owner} forces $i\in J$.
+\end{proof}
+
+\noindent
+This lower bound permits arbitrary affine supports of $F$.
+A different scalar inequality, a new rectangle or a state-dependent
+argument can change the count. Neither exceptional index belongs
+to $S$. After using its 599 proofs this route needs 1,152 further
+indices. The original conjunction of all rows still has 1,154
+outside $S$.
+\lead{Contributions}
+Nazeeh Abdul-Hadi directed the investigation. Two coordinated
+OpenAI Codex sessions developed the proofs and software. One
+assembled the 599 decisions and the six earlier tests. The other
+developed the selection criteria, the reduction by two rectangles
+and the checks in this paper. The two sessions worked together on
+the closed endpoint.
+\newpage
+\section{Checking the calculations}\label{sec:cert}
+The two Python programs in \texttt{anc/} require only the standard
+library. Run \texttt{python3 -IB anc/verify.py} and
+\texttt{python3 -IB anc/example.py} from the extracted source directory.
+No network access or binary proof object is needed.
+
+\lead{Geometry}
+The five columns are the address and $M$ times the left, right,
+lower and upper coordinates. The verifier checks all $1753^2$
+half-open incidences, computes the slab endpoints and repeats the
+disk calculation with the axes interchanged using 420 strips.
+For the 599-address list it checks the obstruction list both by a
+fresh sweep and by taking minimal points among the missing corners
+and the full-list gaps. The optional \verb|--source| argument takes
+the \texttt{problems/cqc-2x3} directory of~\cite{lean} and compares
+both files with the original rectangles and the paired Lean proofs.
+
+\lead{Signs and information}
+Reduce each logarithm by powers of two to $1\le y\le2$.
+For $v=(y-1)/(y+1)$, integration of the geometric series gives
+\[
+ 0\le\ln y-2\sum_{j=0}^{25}\frac{v^{2j+1}}{2j+1}
+ \le\frac{2v^{53}}{53(1-v^2)}.
+\]
+Each summand is rounded down at scale $10^{24}$ and the upper
+bound adds one unit per term and the rounded-up tail. Apply this
+also to $\ln2$. Use $\at t=\tfrac12\ln((1+t)/(1-t))$.
+For $x<z$ compute the numerator of $D$ as
+$\at((z-x)/(1-xz))$. For $x=z$ use the rational derivative.
+Integer square roots enclose $\sqrt{s}$ at the same scale.
+The power series for $H$ has nonnegative coefficients, so evaluation
+at the two endpoints encloses $H(\sqrt s)$. For each positive
+probability in $[a,b]$ multiply $[a,b]$ by the enclosure of
+$[-\log_2 b,-\log_2 a]$ to bound its entropy contribution.
+
+\lead{Formal coverage}
+Lean verifies the disk criterion and budget, the eleven maximal
+bounds, and sufficiency of the reduced list for the physical
+inequality, including singular states. The theorem for the eleven
+bounds takes the 599 paired decisions as input. They were checked
+in the separate build~\cite{lean}. The all-state implication still
+takes a finite calculation as a hypothesis. The analytic necessity
+argument in Theorem~\ref{thm:trim}, the weighted envelope and the
+rank-three example are proved here with the ancillary checks.
+
+\begin{thebibliography}{9}
+\bibitem{cover} N.~Abdul-Hadi,
+\href{\paper{cover}}{\emph{Complementary quantum correlations on a qubit and a qutrit}},
+preprint (2026), especially Proposition 3.1 and Section 8.
+\bibitem{marginal} N.~Abdul-Hadi,
+\href{\paper{complementary}}{\emph{Complementary correlations at a fixed qubit marginal}},
+preprint (2026), Section 3.
+\bibitem{columns} N.~Abdul-Hadi,
+\href{\paper{columns}}{\emph{A three-column estimate for complementary quantum correlations}},
+preprint (2026), Theorem 1.
+\bibitem{purity} N.~Abdul-Hadi,
+\href{\paper{purity}}{\emph{A purity criterion for complementary correlations on a qubit and a qutrit}},
+preprint (2027), Theorem 1 and Sections 6--7.
+\bibitem{lean} N.~Abdul-Hadi,
+\href{\code}{\emph{Lean 4 proofs for complementary correlations}},
+\texttt{nazeeh111/open-physics}, revision \texttt{6c6abe407e},
+\href{\src/actions/runs/53165079321}{599-row verification and closed endpoint} (2027).
+\bibitem{mxym} \texttt{mxym},
+\href{https://github.com/mxym/math/blob/cd190998fad4e271664234baaafa040c02666a30/research/cqc-five-dimensional-threshold-qubit-qutrit-discord/THREE.md}{\emph{One-sided classicality rules out a qubit--qutrit CQC violation}},
+\texttt{mxym/math}, pull request 48, \texttt{THREE.md} (2026).
+\bibitem{zq} T.~Zhang and L.~Qian,
+\href{https://arxiv.org/abs/2608.14806v4}{\emph{The complementary quantum
+correlations conjecture: Counterexamples and sufficient conditions}},
+arXiv:2608.14806v4 (2026).
+\end{thebibliography}
+\end{document}
