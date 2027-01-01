@@ -13,11 +13,11 @@ open Set
 set_option maxHeartbeats 9000000
 set_option maxRecDepth 65536
 
-def bands : List (ℕ × ℕ) :=
+noncomputable def bands : List (ℕ × ℕ) :=
   [(22641509,40000000), (19500000,60000000), (16000000,68000000),
    (15000000,78000000), (12000000,83000000), (9000000,88000000)]
 
-def bandTest (s : List Address) : Bool :=
+noncomputable def bandTest (s : List Address) : Bool :=
   (List.finRange 1753).all fun i => (Index.mask s).testBit i.val ||
     bands.all fun p =>
       decide (p.1 ≤ (Index.entry i).region.left ∨ p.2 ≤ (Index.entry i).region.low)

@@ -13,11 +13,11 @@ open CQC.Cover.Geometry
 set_option maxRecDepth 65536
 set_option maxHeartbeats 5000000
 
-def lower (i : Address) : ℕ :=
+noncomputable def lower (i : Address) : ℕ :=
   let t := (Index.entry i).region
   t.left ^ 2 + (max t.left t.low) ^ 2
 
-def test (s : List Address) (r : ℕ) : Bool :=
+noncomputable def test (s : List Address) (r : ℕ) : Bool :=
   (List.finRange 1753).all fun i => (Index.mask s).testBit i.val || decide (r < lower i)
 
 def hit (s : List Address) (x z : ℝ) : Prop :=
