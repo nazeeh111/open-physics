@@ -1,0 +1,1114 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.12in,vmargin=1.07in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{993E23}
+\definecolor{Mist}{HTML}{DAE4ED}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={Stabilizer coding for depolarizing noise and its complement},
+pdfauthor={Open Physics},
+pdfsubject={Exact recovery, random stabilizer subspaces and finite block lengths},
+pdfkeywords={depolarizing channel, stabilizer code, quantum capacity, dispersion}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\av}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Rpl}{\mathcal R}
+\newcommand{\indicator}{\mathbf 1}
+\newcommand{\Sp}{S^\perp}
+\newcommand{\qc}{q_\circ}
+\newcommand{\qL}{q_{\mathrm L}}
+\newcommand{\qH}{q_{\mathrm E}}
+\newcommand{\FB}{F_B}
+\newcommand{\FE}{F_E}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{Ink}{\textbf{#1}}\enspace}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\title[Stabilizer coding on two outputs]{Stabilizer coding for depolarizing noise\\and its complement}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{Stabilizer codes, depolarizing channel, complementary channel, exact recovery}
+\begin{document}
+\begin{abstract}
+How often can the environment recover an encoded state exactly and
+announce success? When the Pauli error has entropy $H>1$ bits,
+this probability for a random stabilizer code has a Gaussian
+transition at rate $H-1$. Below that rate the receiver channel on
+the whole code typically admits exponentially many equal marginals.
+The proof controls the least likely logical error within most
+syndromes. For ordinary decoding at fixed entanglement fidelity,
+a heat-flow estimate gives sharp expansions for optimal stabilizer
+transmission. The coefficient of $\log_2 n$ is zero on the
+complement at total error probability $0.2175<q<3/4$ and $1/2$
+on the receiver for $0<q<0.146394$. The converses use the
+first-order comparisons of Yan and Gan and of Lyu and He.
+\end{abstract}
+\maketitle
+
+\section{What each output can recover}
+
+Consider the isometry of a qubit into a receiver $B$ and an
+environment $E$ given by
+\[
+ V_q u=\sum_{j=0}^3\sqrt{p_j}\,P_j u\otimes\ket j,\qquad
+ p=(1-q,q/3,q/3,q/3),\qquad 0<q<3/4 .
+\]
+Here $(P_0,P_1,P_2,P_3)=(I,X,Y,Z)$ are the Pauli matrices.
+Keeping $B$ gives the depolarizing channel
+$\B_q(A)=tA+(1-t)\tr(A)I/2$, with $t=1-4q/3$.
+Keeping $E$ gives its complement $\E_q$. There are $n$ independent
+uses. A decoder receives just one of the two outputs.
+
+An encoder maps $k$ logical qubits isometrically onto the full joint
+eigenspace of $n-k$ independent commuting Pauli checks. We call
+this an $[[n,k]]$ stabilizer code. A uniform random code uses a
+uniform commuting check space, defined precisely in Section~\ref{sec:cosets}.
+The choice of eigenvalues and of logical basis does not affect the
+scores below. The decoder may be any quantum channel.
+
+\lead{Two experiments on the environment.}
+In the first experiment the decoder always returns $k$ qubits.
+Its score is the entanglement fidelity, the probability of passing
+the original Bell projection when one half of a maximally entangled
+state is sent. In the second,
+the decoder may declare failure. On success it must transmit the
+input exactly, even in the presence of a reference. Its successful
+operation composed with the encoded channel must equal
+$\beta\,\id$ for a constant probability $\beta$. For a code $S$
+write $\FE(S)$ and $\beta(S)$ for the respective optimal scores,
+and $\FB(S)$ for the optimal entanglement fidelity on the receiver.
+
+\lead{The noise scale.}
+Write $\log$ for $\log_2$ and $\ln$ for the natural logarithm. For
+one error letter let $H$ and $V$ be the mean and variance of
+$-\log p_j$. In particular
+\begin{equation}\label{eq:HV}
+ H=h_2(q)+q\log 3,\qquad
+ V=q(1-q)\log^2\!\frac{3(1-q)}q ,
+\end{equation}
+where $h_2$ denotes binary entropy. Let $\Phi$ be the standard normal
+distribution function.
+
+\begin{theorem}[Exact recovery and equal receivers]\label{th:random}
+Fix $q$ with $H>1$. For a uniform random $[[n,k]]$ stabilizer code,
+\begin{equation}\label{eq:curve}
+ k=n(H-1)+z\sqrt{nV}+o(\sqrt n)
+ \quad\Longrightarrow\quad \beta(S)\longrightarrow 1-\Phi(z)
+\end{equation}
+in mean and in probability, for every fixed $z\in\mathbb R$.
+If $k/n\to R<H-1$, then $\av_S[1-\beta(S)]$ decays exponentially.
+Outside a set of codes of exponentially small probability,
+$1-\beta(S)$ is exponentially small and the receiver channel on
+the entire code admits a symmetric extension to $2^{\Omega(n)}$
+receivers. If $k/n\to R>H-1$, the expected success probability
+decays exponentially.
+\end{theorem}
+
+A symmetric extension here is a channel with interchangeable
+outputs, each having exactly the required marginal on every input.
+Two outputs suffice for antidegradability and hence zero unassisted
+quantum capacity of the restriction. This follows because a dilation
+of the joint channel realizes the second output as part of the
+environment of the first. The extension persists under further
+encoding into any subspace of this code.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.14cm,y=3.9cm,font=\footnotesize]
+\foreach \y/\val in {0/0,.25/0.25,.5/0.50,.75/0.75,1/1}{
+ \draw[Mist](-3,\y)--(3,\y);
+ \node[Ink,left] at (-3,\y){\val};}
+\draw[Ink](-3,1.04)--(-3,0)--(3,0);
+\foreach \x in {-3,-2,-1,0,1,2,3}{
+ \draw[Ink](\x,0)--(\x,-.02);
+ \node[Ink,below] at (\x,-.02){$\x$};}
+\foreach \x/\y in {-1/.8413447,0/.5,1/.1586553}
+ \draw[Ink!50,dashed](\x,0)--(\x,\y);
+\draw[Sea,line width=1.4pt] plot[smooth] coordinates {
+(-3,.9986501) (-2.75,.9970202) (-2.5,.9937903) (-2.25,.9877755)
+(-2,.9772499) (-1.75,.9599408) (-1.5,.9331928) (-1.25,.8943502)
+(-1,.8413447) (-.75,.7733726) (-.5,.6914625) (-.25,.5987063)
+(0,.5000000) (.25,.4012937) (.5,.3085375) (.75,.2266274)
+(1,.1586553) (1.25,.1056498) (1.5,.0668072) (1.75,.0400592)
+(2,.0227501) (2.25,.0122245) (2.5,.0062097) (2.75,.0029798) (3,.0013499)};
+\foreach \x/\y/\v in {-1/.8413447/0.8413,0/.5/0.5000,1/.1586553/0.1587}{
+ \fill[Clay] (\x,\y) circle (2pt);
+ \node[Clay,above right] at (\x,\y){\v};}
+\node[Ink,rotate=90] at (-3.56,.5){Limiting success probability};
+\node[Ink] at (0,-.22){Extra logical qubits in units of $\sqrt{nV}$};
+\end{tikzpicture}
+\caption{Exact recovery from the environment. The horizontal
+coordinate is $(k-n(H-1))/\sqrt{nV}$. At the center, the limiting
+probability is one half. The curve depicts the asymptotic law.}\label{fig:curve}
+\end{figure}
+
+For example, take
+\begin{equation}\label{eq:target}
+ \qc=\frac{4873}{20000},\qquad t_\circ=\frac{10127}{15000},\qquad
+ H-1=0.1872337089\ldots,\qquad \sqrt V=1.38195346\ldots .
+\end{equation}
+At this noise, a uniform random $[[60000,9000]]$ code admits at
+least $8192$ equal receiver marginals with probability exceeding
+$1-2^{-10}$. Table~\ref{tab:finite} gives finite bounds from
+Section~\ref{sec:random}. They apply even to a single logical
+qubit encoded into the indicated span.
+
+\begin{table}[ht]
+\centering
+\caption{At $\qc$ and $n=60000$, the indicated number of equal
+outputs is certified except on at most the displayed fraction of
+codes. Here $m$ is the last error weight omitted in the lower
+bound, and $\av_S[1-\beta(S)]<2^{-d}$.}\label{tab:finite}
+\smallskip
+\begin{tabular}{rrrrr}
+\toprule
+Logical qubits $k$ & $m$ & $d$ & Equal outputs & Exceptional fraction\\
+\midrule
+9000 & 14036 & 23 & 8192 & $2^{-10}$\\
+9600 & 14223 & 13 & 128 & $2^{-6}$\\
+9900 & 14316 & 8 & 16 & $2^{-4}$\\
+10000 & 14347 & 7 & 8 & $2^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sign of the unrestricted quantum capacity of $\B_{\qc}$
+remains open. Theorem~\ref{th:random} gives no converse for an
+exceptional choice of the subspace.
+
+\lead{Optimizing the code.}
+For fixed $0<\epsilon<1$, let $K_B(n,\epsilon)$, $K_E(n,\epsilon)$
+and $K_{\rm flag}(n,\epsilon)$ be the largest $k$ for which some
+$[[n,k]]$ code attains score at least $1-\epsilon$ in the
+corresponding experiment. The first two use ordinary entanglement
+fidelity. Put
+\[
+ \qH=87/400=0.2175,\qquad
+ 0.146394<\qL<0.146395,
+\]
+where $\qL$ is the root specified by Lyu and He
+\cite[Theorem~VI.1, (43)]{LH}. We use the strict interiors of
+the following ranges.
+
+\begin{theorem}[Fixed-error expansions]\label{th:expansion}
+For fixed $\qH<q<3/4$,
+\begin{align}
+ K_E(n,\epsilon)
+  &=n(H-1)+\sqrt{nV}\,\Phi^{-1}(\epsilon)+O(1),\label{eq:KE}\\
+ K_{\rm flag}(n,\epsilon)
+  &=n(H-1)+\sqrt{nV}\,\Phi^{-1}(\epsilon)+O(\log n).\label{eq:Kflag}
+\end{align}
+For fixed $0<q<\qL$,
+\begin{equation}\label{eq:KB}
+ K_B(n,\epsilon)
+   =n(1-H)+\sqrt{nV}\,\Phi^{-1}(\epsilon)
+        +\tfrac12\log n+O(1).
+\end{equation}
+The bounds are uniform for $\epsilon$ in compact subintervals
+of $(0,1)$. Both deterministic decoding scores decay exponentially
+whenever $\liminf k/n$ exceeds the corresponding leading term
+per use, in the stated ranges.
+\end{theorem}
+
+In \eqref{eq:KE} the logarithmic coefficient is zero.
+In \eqref{eq:Kflag} we leave the logarithmic correction open.
+The proof of \eqref{eq:KB} includes degenerate codes, in which
+distinct physical errors act identically on the code. None of
+these formulas optimizes over general encoders.
+
+\lead{Previous results.}
+Lyu and He~\cite[Theorems~III.2 and VI.1]{LH} determined the
+first-order rate for stabilizer codes and the CSS subclass on the receiver
+through $\qL$. Tomamichel~\cite[Proposition~3.1 and
+Theorem~6.5]{Tom} identified the optimal recovery event and proved
+exponential decay for stabilizer codes over product Pauli channels
+above the coherent information of their own input by a linear
+amount. The normal and logarithmic terms require control on
+smaller scales. Ostrev~\cite[Theorem~9]{Ost} obtained the
+third-order formula for guessing the physical error from the
+syndrome. Mao and Fang~\cite[Theorem~1.2]{MF} proved the same
+expansion for unrestricted transmission and generation on a
+smaller qubit interval, $0<q<0.04317166\ldots$, as well as
+results in higher dimension. Our low-noise converse uses
+stabilizer structure throughout.
+
+The first-order comparison on the complementary output comes from
+Yan and Gan~\cite[Theorem~1]{YG}. Their statement concerns arbitrary
+inputs at every length. Here its use is confined to a normalized
+stabilizer projector at one nearby noise level. Probabilistic error
+correction with a success flag was studied for general channels
+by Kukulski, Pawela and Pucha{\l}a~\cite{KPP}.
+
+\lead{Two proof steps.}
+A typical syndrome has many possible logical errors. Exact recovery
+through $E$ depends on the \emph{least} likely one. Section~\ref{sec:random}
+uses random extra commuting checks to make the lower bound on these
+probabilities simultaneous within most syndromes. For the optimal
+rates, Section~\ref{sec:heat} converts entropy comparisons to
+likelihood moments by varying the noise and the R\'enyi order
+together. Sections~\ref{sec:E} and~\ref{sec:B} retain the
+$1/\sqrt n$ size of an individual error weight in two different
+ways. This is where the logarithmic terms separate.
+
+\section{Three scores from one table of probabilities}\label{sec:cosets}
+
+Use the space $G=\F_2^{2n}$ of Pauli labels, with one pair
+$(x_i,z_i)$ per site. Addition represents multiplication up to
+phase, and the symplectic form
+$[(x,z),(x',z')]=x\cdot z'+z\cdot x'$ records anticommutation.
+The check space $S$ is totally isotropic, meaning that this form
+vanishes on $S\times S$, and has dimension $n-k$. We take $S$
+uniform among all such subspaces when we randomize the code.
+Write $\Sp$ for its symplectic orthogonal complement and set
+\[
+ M=2^k,\qquad N=2^{n+k}.
+\]
+For a physical error $e\in G$ of law $\pi$, let $y=e+\Sp$
+be its syndrome. Its finer coset $e+S$ is labeled by $(y,l)$,
+where $l$ runs over the $M^2$ logical Pauli labels in $\Sp/S$
+after a representative is chosen for each syndrome. In all there
+are $N$ fine cells. Write
+\begin{equation}\label{eq:mass}
+ m_{yl}=\Pr[y,l],\qquad b_y=\sum_l m_{yl},\qquad r_{yl}=m_{yl}/b_y
+\end{equation}
+where $r_{yl}$ is used only for $b_y>0$. Counts and uniform
+averages over all syndromes include those of zero mass. The next
+identities apply also to correlated Pauli errors.
+
+\begin{proposition}[Recovery probabilities]\label{pr:scores}
+Let $\mathcal N_S$ be the receiver channel after the isometric
+encoding. Then
+\begin{equation}\label{eq:det}
+ \FB(S)=\sum_y\max_l m_{yl},\qquad
+ \FE(S)=\frac1{M^2}\sum_y\left(\sum_l\sqrt{m_{yl}}\right)^2.
+\end{equation}
+Moreover, for the fixed-output channel $\Rpl_\sigma(A)=\tr(A)\sigma$,
+\begin{equation}\label{eq:flag}
+ \beta(S)=M^2\sum_y\min_l m_{yl}
+ =\max_{\sigma\ {\rm state}}\max\{\beta\ge0:
+       \mathcal N_S-\beta\Rpl_\sigma\text{ is completely positive}\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+A receiver unitary identifies each syndrome subspace with the
+logical space using its Pauli representative. The operators from
+$\Sp/S$ then act as a logical Pauli basis up to phase. This follows
+by completing the checks to a symplectic basis
+\cite{Gottesman,Tom}. Any change of the logical input basis is
+absorbed in the final decoding, since the Bell test permits the
+matching conjugate basis on its reference. The normalized Choi
+state of the encoded receiver channel is therefore
+\begin{equation}\label{eq:choi}
+ W_{RB}=\sum_{y,l}m_{yl}\,\proj y\otimes\Phi_l,\qquad
+ B=\tr_R W=\bigoplus_y b_y I/M ,
+\end{equation}
+where $\Phi_l$ are the $M^2$ Bell projections on the reference and
+the identified logical space. We use $B$ also for the marginal.
+
+For a fixed syndrome the overlaps of any decoded Bell basis
+with the target are nonnegative and sum to one. Indeed the Bell
+projections sum to $I\otimes I$, so for a decoder $\mathcal D$
+the sum of overlaps is $\tr\mathcal D(I)/M=1$.
+Inverting a most likely logical error attains the
+maximum. This is the first formula of \eqref{eq:det}.
+
+For the other output Uhlmann's theorem gives
+\begin{equation}\label{eq:uhl}
+ \FE(S)=\max_\sigma
+   \norm{\sqrt W\sqrt{I_R/M\otimes\sigma}}_1^2 .
+\end{equation}
+To see this, compare a purification of $W$ with a Bell vector
+tensored with an arbitrary purification of $\sigma$ on $B$.
+An isometry on the purifying system of $W$ is a decoder isometry
+on $E$, allowing an extra discarded system. Maximizing the squared
+overlap gives \eqref{eq:uhl}, also a consequence of conditional
+entropy duality~\cite{KRS}.
+
+If $\mathcal N_S$ contains the subchannel $\beta\Rpl_\sigma$,
+dilate the two branches with orthogonal environment flags. In the
+first branch prepare a purification of $\sigma$ and route the input
+unchanged to the environment. Uniqueness of Stinespring dilations,
+with unused dimensions added if necessary, gives this operation on
+the given complementary output. Conversely, on successful exact
+recovery of the Bell pair, the pair is pure and so in product with
+the original receiver. Its contribution to $W$ is
+$\beta I_R/M\otimes\sigma$. The failure contribution is positive.
+The Choi criterion proves the variational identity in \eqref{eq:flag}.
+
+Dephase the syndrome and average over conjugate Pauli actions on
+the reference and matching Pauli actions on the logical output.
+These operations preserve $W$, preserve positive order and cannot
+decrease the fidelity in \eqref{eq:uhl}. They reduce $\sigma$ to
+$\bigoplus_y s_y I/M$, where $s$ is a probability distribution.
+The fidelity optimization now maximizes
+$M^{-1}\sum_y\sqrt{s_y}\sum_l\sqrt{m_{yl}}$ before squaring.
+Cauchy--Schwarz gives \eqref{eq:det}. The positive order condition
+is $\beta s_y/M^2\le\min_l m_{yl}$ for every $y$. Summation and a
+choice of $s$ proportional to the minima give \eqref{eq:flag},
+with zero total handled directly.
+\end{proof}
+
+\lead{A two-qubit example.}
+Encode the logical basis as $\ket{00},\ket{11}$.
+With $a=1-q$ and $b=q/3$, the rows of \eqref{eq:mass} are
+\[
+\begin{array}{c|cccc}
+  & I & Z & X & Y\\ \hline
+ \text{even flips} & a^2+b^2&2ab&2b^2&2b^2\\
+ \text{odd flips}  & b(a+b)&b(a+b)&b(a+b)&b(a+b)
+\end{array}
+\]
+by grouping the sixteen errors according to the parity of their
+bit flips. At $\qc$ the receiver scores $0.646686$ and the
+environment scores $0.721616$ with ordinary decoding. Requiring
+exact recovery on success gives $\beta=4b\simeq0.324867$. The minima
+in the first row are responsible for the loss.
+
+\begin{corollary}\label{cor:extend}
+If $j(1-\beta(S))\le1$ for an integer $j\ge2$, the restricted
+receiver channel admits an exact symmetric extension to $j$ outputs.
+For any input supported on the code with any reference, write $\omega$
+for its joint output with the receiver. For any effect $0\le X\le I$
+put $\tau=\norm{\tr_R X}_\infty$. Then
+\begin{equation}\label{eq:effect}
+ \tr\omega X\le \min\{M\tau,1-\beta(S)+\beta(S)\tau\}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Write the channel as a fixed-output branch of weight $\beta$
+plus a residual channel of weight $1-\beta$. With probability
+$1-\beta$ for each of the $j$ positions, use the residual
+channel there and prepare the fixed state elsewhere. With the
+remaining probability prepare the fixed state everywhere.
+Each marginal is correct. In the fixed-output branch the receiver is
+in product with the reference, so its score is at most $\tau$.
+A pure input uses at most $M$ reference dimensions. On that support,
+block Cauchy--Schwarz on $\sqrt X$ bounds the compressed operator
+norm by $M$ times the largest norm of a diagonal block of $X$,
+hence by $M\tau$. Convexity handles mixed inputs.
+\end{proof}
+
+\section{Controlling the least likely logical error}\label{sec:random}
+
+For an error word $e$ put $\iota(e)=-\log\pi(e)$, with infinite
+value on zero-probability words. In this section $\pi$ can be
+arbitrary until we use the binomial law. To control the sum of
+minima in \eqref{eq:flag}, a bound on the average deviation of cell
+masses from uniform is insufficient. One missing cell in each syndrome
+would already give $\beta=0$.
+
+\begin{theorem}[Two finite bounds]\label{th:finite}
+Let $S$ be uniform and $0\le r\le n-k$ an integer. For $u>0$ and
+$0<\eta<1$ put
+\[
+ \mu_-=\Pr[\iota(e)\ge n+k+r+2u],\qquad
+ \mu_+=\Pr[\iota(e)\ge n+k-u].
+\]
+Writing $x_+=\max(x,0)$, we have
+\begin{align}
+ \av_S(\mu_--\beta(S))_+
+  &\le \eta+(2(k+r)+1)2^{-r}+2\cdot6^r2^{-u}/\eta ,
+       \label{eq:lower}\\
+ \av_S(\beta(S)-\mu_+)_+
+  &\le 2^{1-u}+\Pr[\iota(e)<n-k+2u].
+       \label{eq:upper}
+\end{align}
+\end{theorem}
+
+The proof uses a list-size estimate. The exponential potential
+is related to the random linear code argument reviewed by Li and
+Wootters~\cite[Sec.~3]{LW}. Our added directions must commute
+with the previous ones.
+
+\begin{lemma}[Affine translates]\label{lem:cover}
+Let $L$ be a nondegenerate binary symplectic space of dimension
+$2h$ and $A\subset L$ have density $\delta$. Choose a uniform
+totally isotropic $r$-space $T$ in $L$, with $0\le r\le h$.
+Except with probability at most $2\cdot6^r\delta$, every translate
+of $T$ meets $A$ in at most $2h+1$ points.
+\end{lemma}
+\begin{proof}
+Start with $T_0=0$ and at step $i<r$ adjoin a uniform vector $v$
+of $T_i^\perp\setminus T_i$. Symplectic invariance gives the
+uniform distribution at each dimension. Define
+\[
+ g_i(x)=2^{|(x+T_i)\cap A|}-1,\qquad
+ d_i=\av_{x\in L}g_i(x).
+\]
+Then $d_0=\delta$ and
+$1+g_{i+1}(x)=(1+g_i(x))(1+g_i(x+v))$ because the two translates
+are disjoint. The sampling set for $v$ has density
+$2^{-i}-2^{i-2h}\ge2^{-i-1}$. Consequently
+\[
+ \av(d_{i+1}\mid T_i)\le2d_i+2^{i+1}d_i^2.
+\]
+Before $d_i$ exceeds $2^{-r-1}$ this is at most $3d_i$.
+Stop at the first exceedance or at $r$. The expected stopped
+value is at most $3^r\delta$ by induction, giving the stated
+exception probability by Markov's inequality. Without an
+exceedance, $g_r(x)\le 2^{2h}d_r$ for every $x$, which proves
+the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+\lead{A preliminary partition.}
+Choose a uniform isotropic space $S_0$ of dimension $n-k-r$.
+There are $N_0=2^{n+k+r}$ cells modulo $S_0$. Distinct errors
+fall in the same cell with probability
+\[
+ \frac{|S_0|-1}{|G|-1}\le\frac1{N_0}.
+\]
+Indeed any nonzero vector can be extended to a symplectic basis,
+so all nonzero differences have the same inclusion probability.
+The same argument works for quotients by the orthogonal space.
+
+Keep only the errors counted by $\mu_-$ and denote their
+unnormalized cell masses by $w_c$. Each retained error has
+probability at most $2^{-2u}/N_0$. Expanding the sum of squares
+using the collision bound gives
+\[
+ \av\sum_c(w_c-\mu_-/N_0)^2
+ \le\sum_{e\ {\rm retained}}\pi(e)^2\le 2^{-2u}/N_0,
+ \qquad
+ \av\sum_c|w_c-\mu_-/N_0|\le2^{-u}.
+\]
+Mark a cell if $w_c<(\mu_--\eta)/N_0$. Their expected fraction is
+at most $2^{-u}/\eta$.
+
+\lead{Adding commuting checks.}
+The cells within each old syndrome form an affine copy of
+$L=S_0^\perp/S_0$, of dimension $2(k+r)$ with nondegenerate
+induced symplectic form. Choose $T$ as in Lemma~\ref{lem:cover}
+in this space, independently given $S_0$. Its inverse image $S$
+in $S_0^\perp$ is uniform among isotropic $(n-k)$-spaces by
+symplectic invariance. The same $T$ is used for every old syndrome.
+
+Each old syndrome splits into $2^r$ new syndromes. A new logical
+cell is a translate of $T$, merging $2^r$ old cells. Apply the
+lemma to the marked set within each old syndrome and average the
+fraction of old syndromes where its conclusion fails. The expected
+fraction is at most $2\cdot6^r2^{-u}/\eta$ by linearity, with no
+independence requirement between syndromes. Elsewhere every new
+logical cell has mass at least
+\[
+ \frac{\mu_--\eta}{2^{n+k}}\bigl(1-(2(k+r)+1)2^{-r}\bigr),
+\]
+provided both factors are nonnegative. If either is negative
+\eqref{eq:lower} is immediate. Every old syndrome has the same
+number of descendants. Summing the minima by \eqref{eq:flag}
+and charging one for each unit fraction of failing old syndromes
+proves \eqref{eq:lower}.
+
+\lead{An upper bound.}
+Let $a_y$ be the fraction of logical cells in syndrome $y$ hit by
+any error excluded from $\mu_+$. There are fewer than
+$2^{n+k-u}$ such errors. Thus the uniform mean of $a_y$ is at most
+$2^{-u}$. The mass at the unhit cells lies between
+$\beta(S)-\sum_y b_y a_y$ and $\mu_+$. The excess of
+$\sum_y b_y a_y$ over the uniform mean is at most the total
+variation of $b$ from uniform. Repeat the collision estimate for
+the quotient by $\Sp$ with $2^{n-k}$ cells, keeping errors with
+$\iota\ge n-k+2u$. The expected total variation is at most
+$2^{-u}$ plus the discarded mass. This proves \eqref{eq:upper}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:random}]
+For independent depolarizing noise let $J=\wt(e)$ count the
+nonidentity factors and put $L_q=\log(3(1-q)/q)>0$. Then
+\begin{equation}\label{eq:iota}
+ J\sim{\rm Bin}(n,q),\qquad
+ \iota(e)=\iota_J=nH+(J-nq)L_q .
+\end{equation}
+For $k$ in \eqref{eq:curve} use
+$r=\lceil2\log n\rceil$, $u=10\log n$ and $\eta=1/n$.
+These are admissible for all large $n$, since $H<2$.
+The right side of \eqref{eq:lower} is $O(1/n)$ and the discarded
+tail in \eqref{eq:upper} is exponentially small because $H>1$.
+Both $\mu_\pm$ tend to $1-\Phi(z)$ by the binomial central limit
+theorem, yielding convergence in $L^1$.
+
+Below the threshold take $r=\lfloor cn\rfloor$, $u=5cn$ and
+$\eta=2^{-cn}$ for a fixed $c>0$ with $R+11c<H-1$.
+Then $1-\mu_-$ and all terms of \eqref{eq:lower} are exponentially
+small. By Markov's inequality $\beta(S)\ge1-2^{-c'n}$ for some
+$c'>0$ outside an exponentially small exceptional set.
+Corollary~\ref{cor:extend} supplies the extension. Above the
+threshold take a sufficiently small positive linear $u$ in
+\eqref{eq:upper}. Now $\mu_+$ and the right side are exponentially
+small by the binomial tails.
+\end{proof}
+
+\lead{Verifying Table~\ref{tab:finite}.}
+Use $r=40$, $u=160$, $\eta=2^{-24}$ in \eqref{eq:lower}.
+For each row, $\iota_m<n+k+360\le\iota_{m+1}$. Putting
+$z=m(1-\qc)/((n-m+1)\qc)<1$, the ratios of successive binomial
+probabilities downwards from $m$ are at most $z$. Therefore
+\[
+ \av_S[1-\beta(S)]\le
+ \frac{\binom nm \qc^m(1-\qc)^{n-m}}{1-z}
+ +2^{-24}+\frac{2(k+40)+1}{2^{40}}+\frac{2\cdot6^{40}}{2^{136}}
+ <2^{-d}.
+\]
+All four comparisons are rational after exponentiating the weight
+tests. For $j$ equal outputs the exceptional fraction is at most
+$j\,2^{-d}$ by Markov's inequality and Corollary~\ref{cor:extend}.
+
+\lead{Arbitrary reference tests.}
+For the good codes below threshold, \eqref{eq:effect} also gives
+$\tr\omega X\le\tau^\theta$ for every fixed
+$0<\theta<c'/(R+c')$ at all large $n$. Indeed the two lines in
+\eqref{eq:effect} meet at $\tau_0=(1-\beta)/(M-\beta)$.
+The power with exponent $1-\log M/\log(1/\tau_0)$ majorizes
+both segments of the minimum by concavity on $[0,\tau_0]$
+and $[\tau_0,1]$. The cases $M=1$ and $\beta=1$ are immediate.
+
+\section{From entropy to moments by heat flow}\label{sec:heat}
+
+We now keep $S$ fixed. To compare an arbitrary code with the
+random construction, define the following function of a physical
+error in bits,
+\begin{equation}\label{eq:gap}
+ D_\pi(e)=\log\frac{2^{n-k} b_y\pi(e)}{m_{yl}},
+ \qquad -\log r_{yl}=\iota(e)-(n-k)+D_\pi(e).
+\end{equation}
+All the product laws used here have full support. Write $I_c(B)$
+and $I_c(E)$ for the two coherent informations of the normalized
+code projector. From \eqref{eq:choi} and purity of the dilation,
+\begin{align}
+ I_c(B)&=k-H(l\mid y)=-I_c(E),\label{eq:coh}\\
+ \av_\pi D_\pi&=I_c(E)-n(H-1)=n(1-H)-I_c(B)
+                  \qquad(\pi=p^{\otimes n}).\label{eq:mean}
+\end{align}
+For example $\av D_\pi$ equals the syndrome entropy deficit
+$(n-k)-H(y)$ minus the error ambiguity $H(e\mid y,l)$ in the
+terminology of \cite{LH}.
+
+\lead{The two entropy inputs.}
+We use the following comparisons at every length and for each
+$S$, in the same convention for total nonidentity probability $q$.
+\begin{align}
+ \av D_\pi&\le0 &&(\qH\le q<3/4),\label{eq:YG}\\
+ \av D_\pi&\ge0 &&(0<q\le\qL).\label{eq:LH}
+\end{align}
+For \eqref{eq:YG}, $0<t\le71/100$. Yan and Gan
+\cite[Theorem~1]{YG} give $I_c(E)\le n(H-1)$ for an arbitrary
+input with this multiplier. For \eqref{eq:LH}, the entropy
+$H$ is below one. Theorems~III.2 and VI.1 and Corollary~III.3 of
+\cite{LH} give $I_c(B)\le n(1-H)$ for the normalized stabilizer
+projector. We apply neither comparison in the gap between the
+intervals. Theorem~\ref{th:random} used neither input.
+
+\subsection{A classical interpolation lemma}
+
+Use natural logarithms until the end of this subsection. Write
+$s=-\ln t$ and $\pi_s$ for the corresponding product distribution.
+Increasing $s$ by $v$ adds independent Pauli noise of multiplier
+$e^{-v}$ by group convolution. For subspaces $A\subseteq C$ of
+$G$ set
+\[
+ P_s=\pi_s*u_A,\quad Q_s=\pi_s*u_C,\quad
+ f_s=\ln(P_s/Q_s),
+\]
+where $u_A,u_C$ are the uniform laws on the subspaces. For
+$\sigma\in\{1,-1\}$ and $a>0$ put
+\[
+ T_\sigma(s,a)=\frac1a\ln\av_{P_s}e^{\sigma a f_s},\qquad
+ T_\sigma(s,0)=\sigma\av_{P_s} f_s .
+\]
+The orders are $1+\sigma a$, always strictly positive below.
+
+\begin{lemma}[Moving the noise and order together]\label{lem:heat}
+Let the multipliers on the interval between $s_0$ and $s$ be at
+most $t_*<1$. Choose $L\ge2\ln((1+3t_*)/(1-t_*))$.
+If $\sigma(s-s_0)\ge0$ and
+\begin{equation}\label{eq:stepsize}
+ 0\le a\le \min\left\{\frac1{64(1+L)},\frac{|s-s_0|}{5(1+L)}\right\},
+\end{equation}
+then $T_\sigma(s,a)\le T_\sigma(s_0,0)$.
+\end{lemma}
+
+\begin{proof}
+For $g\in\F_2^2$ let $g_i$ denote the word with letter $g$
+at $i$ and zero elsewhere. The common generator of $P_s,Q_s$ is
+\[
+ \mathcal L h(x)=\sum_{i,g}\bigl(h(x+g_i)-h(x)\bigr)/4
+\]
+because each coordinate is replaced at unit rate by a uniform
+letter. Suppress $s$, put $b=\sigma a$, $Z=\av_P e^{bf}$,
+$\Delta_{ig}=f(x+g_i)-f(x)$, and introduce
+\[
+ B_b(v)=1-(1+b)e^{bv}+be^{(1+b)v},\qquad
+ J_0(v)=e^v-1-v .
+\]
+Differentiating $\sum_x P(x)^{1+b}Q(x)^{-b}$ and shifting the
+translated summands gives
+\begin{equation}\label{eq:diss}
+ -\sigma\partial_s T_\sigma=
+ \frac1Z\av_P\left[e^{bf}\sum_{i,g}\frac{B_b(\Delta_{ig})}{4b}\right].
+\end{equation}
+For example the derivative in $P$ contributes
+$(1+b)(e^{b\Delta_{ig}}-1)$ inside the weighted average for
+$\partial_s Z$, and the derivative in $Q$ contributes
+$-b(e^{(1+b)\Delta_{ig}}-1)$.
+
+The other derivative has an entropy bound,
+\begin{equation}\label{eq:order}
+ \partial_a T_\sigma=\frac{\Ent_P(e^{bf})}{a^2 Z}
+ \le\frac4Z\av_P\left[e^{bf}\sum_{i,g}
+                  \frac{J_0(b\Delta_{ig})}{4a^2}\right].
+\end{equation}
+Here $\Ent_P(Y)=\av_P(Y\ln Y)-\av_P Y\ln\av_P Y$.
+Both $f$ and its translates are constant on each coset of $A$.
+Consequently all expectations in \eqref{eq:order} are unchanged
+when $P$ is replaced by the product law $\pi_s$. This is the
+point of nested subspaces.
+
+For that law entropy is bounded by the sum of expected
+single-coordinate entropies. Indeed conditioning on one coordinate
+splits entropy into a conditional term and the entropy of a mean.
+Convexity of the entropy functional bounds the latter by the mean
+of entropies, giving induction. Convexity follows from the log-sum
+inequality. In one coordinate let $Y'$ use an independent replacement.
+Jensen's inequality gives
+$\Ent(Y)\le\av[Y\ln(Y/Y')-Y+Y']$.
+The integrand equals $YJ_0(\ln(Y'/Y))$. Each replacement
+probability is at most four times its uniform counterpart.
+This proves \eqref{eq:order}.
+
+Each one-letter translation changes $P$ or $Q$ by a ratio between
+$e^{-L/2}$ and $e^{L/2}$, by comparing summands of the convolution.
+Thus $|\Delta_{ig}|\le L$. For $|v|\le L$,
+\begin{align*}
+ \frac{B_b(v)}b&=(1+b)\int_0^v e^{bu}(e^u-1)\,du
+ \ \ge\ (1-|b|)e^{-|b|L}\frac{v^2}{2(1+L)},\\
+ \frac{J_0(bv)}{b^2}&\le e^{|b|L}v^2/2 .
+\end{align*}
+The first bound uses $1-e^{-x}\ge x/(1+x)$ for $x\ge0$ when
+$v<0$. Since $|b|\le1/(64(1+L))$, the factor
+$(1-|b|)e^{-2|b|L}$ exceeds $4/5$. Combining
+\eqref{eq:diss} and \eqref{eq:order} yields
+\[
+ \sigma\partial_s T_\sigma+\frac{\partial_a T_\sigma}{5(1+L)}
+ \le 0.
+\]
+The order derivative is nonnegative. Integrate along the segment
+from $(s_0,0)$ to $(s,a)$, using continuity at zero.
+\end{proof}
+
+\subsection{Exponential moments}
+
+We return to bits. Use the symbol $\pi_q$ for the product law
+at error probability $q$ from here on, and write $D_q=D_{\pi_q}$.
+
+\begin{corollary}\label{cor:mom}
+For each fixed $q$ in either open range of Theorem~\ref{th:expansion}
+there is an $a>0$, independent of $n,k,S$, for which
+\begin{equation}\label{eq:tilt}
+ \av_{\pi_q}2^{a D_q}\le1\quad(q>\qH),\qquad
+ \av_{\pi_q}2^{-a D_q}\le1\quad(q<\qL).
+\end{equation}
+In the first case $a=1/2048$ works whenever $t\le10127/15000$.
+\end{corollary}
+\begin{proof}
+Use the pairs $(A,C)=(\Sp,G)$ and $(0,S)$ in
+Lemma~\ref{lem:heat}. The corresponding log likelihoods are
+$\ln(2^{n-k}b_y)$ and $\ln(2^{n-k}\pi_q(e)/m_{yl})$.
+Their sum minus $(n-k)\ln 2$ equals $D_q(e)\ln 2$. Expectations of
+functions of either likelihood are unchanged by averaging over
+the corresponding $A$.
+
+For $q>\qH$ start at $\qH$ and take $\sigma=1$.
+For $q<\qL$ start at $\qL$ and take $\sigma=-1$.
+Choose $a$ so that $2a$ obeys \eqref{eq:stepsize} on the
+respective interval. Cauchy--Schwarz applied to the two exponential
+factors and the lemma bound the moment by
+$2^{\sigma a\av_{\pi_{q_0}}D_{q_0}}$, where $q_0$ is the starting
+probability. This is at most one by \eqref{eq:YG} or \eqref{eq:LH}.
+For the explicit choice take $L=5$, since the largest local ratio
+is $313/29<11$, and
+$\ln((71/100)/t_\circ)\ge1-t_\circ/(71/100)>30/1024$.
+\end{proof}
+
+\lead{A direct consequence for receiver tests.}
+The single pair $(A,C)=(S,\Sp)$ gives
+$f=\ln(M^2 r_{yl})$. Suppose a particular normalized code
+projector has $I_c(B)\le0$ at multiplier $169/250$.
+Then $\av f\le\ln M$ there. At $t_\circ$ take $\sigma=1$,
+$L=5$, $a=1/32768$ in the lemma, since
+$1-t_\circ/(169/250)>30/32768$. Thus
+$\av_{\pi_{\qc}}(M r_{yl})^a\le1$. For every effect $X$ on $RB$,
+\begin{equation}\label{eq:projtest}
+             \tr W X\le \norm{\tr_R X}_\infty^{1/32769}.
+\end{equation}
+Indeed $W$ and $I_R\otimes B$ are diagonal in the same basis in
+\eqref{eq:choi}, with eigenvalue ratio $M r_{yl}$. Apply scalar
+H\"older to the diagonal entries of $X$ in that basis, using that
+they lie between zero and one and
+$\tr (I_R\otimes B)X\le\norm{\tr_R X}_\infty$.
+This test concerns the normalized projector input. The earlier
+sign hypothesis is essential to this argument.
+
+\section{Ordinary decoding through the complement}\label{sec:E}
+
+Fix $\qH<q<3/4$ and set
+\[
+ \mu=\Pr_{\pi_q}[\iota(e)\ge n+k].
+\]
+We will show that
+\begin{equation}\label{eq:scoreE}
+ \mu-O(n^{-1/2})\le\av_S\FE(S)\le\max_S\FE(S)
+       \le\mu+O(n^{-1/2})
+\end{equation}
+when $k=n(H-1)+O(\sqrt n)$. The upper bound holds at every $k$.
+The key is to keep the small probability of an individual weight
+even after changing the law by a likelihood ratio.
+
+\subsection{A moment on one weight}
+
+We use an elementary fact about a sum $J$ of $n$ independent
+Bernoulli variables with parameters in $[c,1-c]$ for some $c>0$.
+Uniformly in the integer $w$,
+\begin{equation}\label{eq:ac}
+                    \Pr[J=w]\le C_c/\sqrt n.
+\end{equation}
+Indeed the squared modulus of a single characteristic function
+is $1-4p(1-p)\sin^2(v/2)$. On $[-\pi,\pi]$ use
+$|\sin(v/2)|\ge |v|/\pi$, multiply the bounds and integrate the
+resulting Gaussian majorant in Fourier inversion.
+
+\begin{lemma}\label{lem:weight}
+For some $\lambda\in(0,1/2)$ and $C<\infty$ depending only on $q$,
+every $n,k,S,w$ satisfies
+\begin{equation}\label{eq:weighted}
+ \av_{\pi_q}\big[\indicator_{\{\wt(e)=w\}}2^{\lambda D_q(e)}\big]
+       \le C/\sqrt n .
+\end{equation}
+At $\qc$ one can take $\lambda=1/16384$.
+\end{lemma}
+\begin{proof}
+Choose $q_1$ strictly between $\qH$ and $q$. Couple
+$X\sim\pi_{q_1}$ to $Y=X+Z\sim\pi_q$ by independent product
+noise $Z$ of law $\nu$, with multiplier $t/(1-4q_1/3)$.
+Use $b_1,m_1$ for the two coset masses at $q_1$ and $b,m$ at
+$q$. Evaluate them on an error by taking its syndrome or its
+fine cell, as appropriate. Then
+\begin{equation}\label{eq:ratios}
+ 2^{D_q(Y)}=2^{D_{q_1}(X)}R_1 R_2,\qquad
+ R_1=\frac{b(Y)}{b_1(X)},\qquad
+ R_2=\frac{\pi_q(Y)/m(Y)}{\pi_{q_1}(X)/m_1(X)}.
+\end{equation}
+For $A=\{\wt(Y)=w\}$ we claim
+\begin{equation}\label{eq:tworat}
+ \av[\indicator_A R_i]\le C/\sqrt n\qquad(i=1,2).
+\end{equation}
+
+For $R_2$, the weighted law of $Y$ is exactly $\pi_q$, since at
+$Y=y$ the mass is
+\[
+  \frac{\pi_q(y)}{m(y)}\sum_z\nu(z)m_1(y+z)=\pi_q(y).
+\]
+This proves \eqref{eq:tworat} by \eqref{eq:ac}. In this paragraph
+$y$ is a physical word.
+
+For $R_1$ the total weighted mass is one. For each fixed $z$,
+grouping $x$ by syndrome gives
+$\sum_x\pi_{q_1}(x)b(x+z)/b_1(x)=1$.
+Take an independent copy $(X',Z')$ of $(X,Z)$. To represent the
+weight $R_1$ on the original pair, give the four variables the
+joint density
+\begin{equation}\label{eq:two}
+  \frac{\indicator_{\{X+Z+X'+Z'\in\Sp\}}}{b_1(X)}
+\end{equation}
+relative to their original product law. Averaging out the copy
+indeed gives $R_1$. Condition on $X,X'$ and the entire word
+$U=Z+Z'$. The density in \eqref{eq:two} is then constant, so
+the coordinates of $Z$ remain independent. For a local letter
+$g$ their probabilities are proportional to
+$\nu_i(g)\nu_i(g+U_i)$, where $\nu_i$ is the one-site noise law.
+All four probabilities have a positive lower bound depending only on
+$q,q_1$. The indicators that $X_i+Z_i$ is nonzero therefore satisfy
+\eqref{eq:ac} conditionally. Averaging proves the other half of
+\eqref{eq:tworat}.
+
+Choose $3\lambda\le1$ small enough for
+$\av 2^{3\lambda D_{q_1}(X)}\le1$ by Corollary~\ref{cor:mom}.
+Conditional on $X$, apply \eqref{eq:ac} to $Y$ to get
+$\av[\indicator_A2^{3\lambda D_{q_1}(X)}]\le C/\sqrt n$.
+By concavity and \eqref{eq:tworat} we have the same bound for
+$\av[\indicator_A R_i^{3\lambda}]$, using also $\Pr(A)\le C/\sqrt n$.
+H\"older with three equal exponents in \eqref{eq:ratios} gives
+\eqref{eq:weighted}. For the stated numerical choice use
+$q_1=9/40$, of multiplier $7/10$. The application of
+Lemma~\ref{lem:heat} from $71/100$ to $7/10$ uses $6\lambda$
+in \eqref{eq:stepsize}, valid since $1/71>30\cdot6/16384$.
+\end{proof}
+
+\subsection{The upper and lower tails}
+
+From \eqref{eq:det} and \eqref{eq:gap} we may write
+\[
+ \FE(S)=\sum_y b_y\big(\av[Z_0\mid y]\big)^2,\qquad
+ Z_0=\frac{1}{M\sqrt{r_{yl}}}
+       =2^{(\iota(e)-n-k+D_q(e))/2}.
+\]
+We have $\av[Z_0^2\mid y]=1$. Split the conditional mean into
+contributions $u_y,v_y$ from the set
+\[
+ A_+=\{\iota\ge n+k\}\cup\{\iota<n+k,\ Z_0>1\}
+\]
+and its complement, respectively. Cauchy--Schwarz gives
+$u_y^2\le\Pr[A_+\mid y]$ and $u_y+v_y\le1$. Consequently
+$(u_y+v_y)^2\le u_y^2+2v_y$ and
+\begin{align}
+ \FE(S)
+ &\le \mu+2\av\big[\indicator_{\{\iota<n+k\}}\min(1,Z_0)\big]
+       \notag\\
+ &\le \mu+2\sum_{w:\,\iota_w<n+k}2^{\lambda(\iota_w-n-k)}
+       \av\big[\indicator_{\{J=w\}}2^{\lambda D_q}\big].
+ \label{eq:upperE}
+\end{align}
+The last step uses $\min(1,Z_0)\le Z_0^{2\lambda}$. The geometric
+sum of the prefactors is at most $1/(1-2^{-\lambda L_q})$ by
+\eqref{eq:iota}. Lemma~\ref{lem:weight} proves the upper bound of
+\eqref{eq:scoreE}. For $\liminf k/n>H-1$, split instead
+at $\iota=n+k-cn$ for small $c>0$. The resulting tail probability
+decays exponentially and the rest is at most $2^{1-\lambda cn}$
+by \eqref{eq:tilt}, decreasing $\lambda$ if necessary.
+
+For the lower bound retain the errors with $\iota\ge n+k$,
+and write $w_c$ for their masses in the $N=2^{n+k}$ fine cells.
+Cauchy--Schwarz across syndromes in \eqref{eq:det} gives
+\[
+ \FE(S)\ge\frac1N\left(\sum_c\sqrt{w_c}\right)^2
+   \ge\mu-\frac N\mu\sum_c(w_c-\mu/N)^2
+\]
+when $\mu>0$. For the second inequality, the loss from $\mu$ is
+the squared distance of $(\sqrt{w_c})_c$ to the constant vectors.
+Compare with the particular constant $\sqrt{\mu/N}$ and rationalize
+the difference of square roots. By the same collision bound as in
+Theorem~\ref{th:finite}, the expected loss is at most
+\[
+ \frac N\mu\sum_{\iota(e)\ge n+k}\pi_q(e)^2
+ =\frac1\mu\sum_{\iota_w\ge n+k}2^{n+k-\iota_w}\Pr[J=w]
+ = O\big(1/(\mu\sqrt n)\big).
+\]
+Here \eqref{eq:ac} and the geometric sum apply again. The central
+range has $\mu$ bounded below, proving \eqref{eq:scoreE}.
+
+\section{Ordinary decoding at low noise}\label{sec:B}
+
+Fix $0<q<\qL$. The number of words in the shell of weight $w$ is
+$N_w=3^w\binom nw$. A decoder recovering one logical class
+per syndrome can succeed on many of these words in a single
+syndrome. We bound that multiplicity in aggregate. Let $A$ be
+any subset of a shell containing at most one logical class
+per syndrome, and put $\delta=|A|/N_w$.
+
+\begin{lemma}[Success on a shell]\label{lem:shell}
+Fix $0<q_-<q_+<\qL$. There are constants $C<\infty$ and
+$\gamma>0$ depending only on this interval such that, for
+$q_-\le w/n\le q_+$,
+\begin{equation}\label{eq:shell}
+      \delta\le C\left(\frac{2^{n-k}}{N_w}\right)^\gamma
+\end{equation}
+for every stabilizer and every such set $A$.
+\end{lemma}
+\begin{proof}
+Assume $\delta>0$. For an error law $P$ define in bits
+\[
+ G(P)=H_P(e\mid e+S)+H_P(e+\Sp)-(n-k).
+\]
+Here $e+S$ and $e+\Sp$ mean the two cosets. Adding independent
+noise increases $G$ weakly. Indeed conditioning on that noise can
+only reduce either entropy, and then simply translates the errors
+and their cosets. Under the uniform law $P_A$ on $A$, the two
+cosets determine each other. Consequently
+$G(P_A)=\log(\delta N_w)-(n-k)$.
+
+Choose $q_1$ strictly between $q_+$ and $\qL$, and write
+$\pi=\pi_{q_1}$. For any law $P$,
+\begin{equation}\label{eq:G}
+ G(P)\le\av_P[-D_\pi(e)]\le a^{-1} D_{\rm KL}(P\Vert\pi),
+\end{equation}
+with $a>0$ as in \eqref{eq:tilt} at $q_1$.
+For the first inequality the difference of the middle and left sides
+is exactly
+\[
+ D_{\rm KL}(P\Vert\pi)-D_{\rm KL}(P_{e+S}\Vert\pi_{e+S})
+                 +D_{\rm KL}(P_{e+\Sp}\Vert\pi_{e+\Sp})\ge0
+\]
+by data processing. The second follows by Jensen applied to
+$2^{-aD_\pi(e)}\pi(e)/P(e)$ on the support of $P$.
+
+Set $q_0=w/n$. Let $X\sim\pi_{q_0}$, and add independent
+Pauli noise of multiplier $(1-4q_1/3)/(1-4q_0/3)$ to obtain
+$Y\sim\pi$. Conditional on $X\in A$, the law of $X$ is $P_A$.
+Write $P'$ for the resulting law of $Y$. The $X_i$ given $Y$
+are independent, with each of their four probabilities bounded
+below uniformly because $q_0\in[q_-,q_+]$. Thus \eqref{eq:ac} gives
+\[
+ \frac{P'(y)}{\pi(y)}
+   =\frac{\Pr[X\in A\mid Y=y]}{\Pr[X\in A]}
+   \le\frac{C/\sqrt n}{\delta\Pr[\wt(X)=w]}
+   \le C'/\delta .
+\]
+The last binomial mass is at its mean and is bounded below by a
+constant times $1/\sqrt n$ by Stirling's formula. By monotonicity
+of $G$ and \eqref{eq:G},
+$\log(\delta N_w)-(n-k)\le a^{-1}\log(C'/\delta)$.
+Rearranging gives \eqref{eq:shell} with $\gamma=a/(1+a)$.
+\end{proof}
+
+\lead{Locating the last shell.}
+Take $k=n(1-H)+O(\sqrt n)$ and let $w_*$ be the largest integer
+with $\iota_{w_*}\le n-k+\frac12\log n$.
+Then $w_*=nq+O(\sqrt n)$ and
+\[
+ N_{w_*}=2^{\iota_{w_*}}\Pr[J=w_*]=\Theta(2^{n-k})
+\]
+by Stirling's formula and the fixed spacing $L_q$.
+Choose $q_-<q<q_+$ as in Lemma~\ref{lem:shell}.
+For $w_*<w\le nq_+$ the ratio
+$N_w/N_{w-1}=3(n-w+1)/w$ is bounded below by a constant
+greater than one. The optimal decoder of Proposition~\ref{pr:scores}
+selects one logical class per syndrome. Apply \eqref{eq:shell} to
+its success set at each such $w$. Multiplying by the binomial mass,
+bounded by \eqref{eq:ac}, and summing the geometric series gives a
+total contribution $O(n^{-1/2})$. Weights above $nq_+$ have
+exponentially small probability.
+
+For the reverse bound use a uniform random code and correct a
+minimum-weight error for each syndrome. For a given weight-$w$
+error, the probability of a competing distinct error of no greater
+weight with the same syndrome is at most
+$2^{-(n-k)}\sum_{j\le w}N_j$ by the collision bound modulo
+$\Sp$. For $w\le w_*$ this is at most $C2^{-(n-k)}N_w$ by the
+same geometric ratios. Summing the failure bounds in this range
+against the binomial law again costs $O(n^{-1/2})$.
+We have proved
+\begin{equation}\label{eq:scoreB}
+ \Pr[J\le w_*]-O(n^{-1/2})\le\av_S\FB(S)
+     \le\max_S\FB(S)\le\Pr[J\le w_*]+O(n^{-1/2}).
+\end{equation}
+If $\liminf k/n>1-H$, take a small fixed interval
+around $q$. Throughout that interval $N_w/2^{n-k}$ is exponentially
+large by continuity of $h_2(w/n)+(w/n)\log 3$. Use
+\eqref{eq:shell} there and the binomial tail outside to get
+exponential decay.
+
+\section{From probabilities to message sizes}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{th:expansion}]
+At fixed $n$ each optimized score is nonincreasing in $k$.
+For the deterministic scores, decompose a code into equal smaller
+stabilizer sectors by fixing some additional commuting logical
+Paulis. Use a logical basis adapted to that decomposition. If
+$A_i$ are the Kraus matrices of the decoded channel and $P_j$
+project onto the $J$ sectors, then
+\[
+ \frac1{M^2}\sum_i|\tr A_i|^2
+ \le\frac1J\sum_j
+   \frac{\sum_i|\tr P_j A_i P_j|^2}{(M/J)^2}.
+\]
+Each summand inside the average is achievable or exceeded by
+compressing the decoder to the smaller sector and completing it
+to a channel. For exact flagged recovery simply restrict the
+successful operation. This proves monotonicity.
+
+Put $z_\epsilon=\Phi^{-1}(\epsilon)$. The Berry--Esseen bound
+applied to \eqref{eq:iota} gives, uniformly for bounded $x$,
+\[
+ \Pr[\iota(e)\ge nH+x\sqrt{nV}]=1-\Phi(x)+O(n^{-1/2}).
+\]
+The same accuracy holds for the lower tail with $\Phi(x)$.
+The lattice correction is bounded by \eqref{eq:ac}. In
+\eqref{eq:scoreE} substitute
+$k=n(H-1)+z_\epsilon\sqrt{nV}+b$ up to rounding.
+In \eqref{eq:scoreB} substitute
+$k=n(1-H)+z_\epsilon\sqrt{nV}+\frac12\log n+b$.
+The leading score in both cases is
+$1-\Phi(z_\epsilon+b/\sqrt{nV})$ with error $O(n^{-1/2})$.
+The constants can be taken uniformly in a fixed compact set of
+standardized thresholds. Choosing fixed $b$ of sufficiently large
+magnitude with either sign brackets the largest successful $k$,
+since the normal density is bounded below on that compact set.
+
+For \eqref{eq:Kflag} the upper bound follows from $\beta\le\FE$.
+The parameters of the proof of Theorem~\ref{th:random} give
+$\av_S\beta(S)\ge\Pr[\iota\ge n+k+\lceil2\log n\rceil+20\log n]
+-O(1/n)$. The same inversion with an additional $O(\log n)$
+backoff gives the lower bound. The two exponential claims were
+proved after \eqref{eq:upperE} and \eqref{eq:scoreB}.
+\end{proof}
+
+The two output formulas have different logarithmic corrections
+because a successful correction class on $B$ is counted within a
+fixed weight of size $\Theta(2^{\iota_w}/\sqrt n)$ near the center.
+For $E$ the fidelity involves square roots of masses. Its transition
+compares the probability of an individual error with $2^{-n-k}$.
+The passage from these square roots to the smallest cell mass in
+each syndrome still costs a logarithmic term in our lower bound.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Gottesman}
+D.~Gottesman, \emph{Stabilizer codes and quantum error correction},
+Caltech Ph.D.\ thesis (1997).
+\href{https://arxiv.org/abs/quant-ph/9705052}{arXiv:quant-ph/9705052}.
+\bibitem{KRS}
+R.~K\"onig, R.~Renner and C.~Schaffner,
+\emph{The operational meaning of min- and max-entropy},
+IEEE Trans.\ Inf.\ Theory \textbf{55} (2009).
+\href{https://arxiv.org/abs/0807.1338}{arXiv:0807.1338}.
+\bibitem{KPP}
+R.~Kukulski, {\L}.~Pawela and Z.~Pucha{\l}a,
+\emph{On the probabilistic quantum error correction},
+IEEE Trans.\ Inf.\ Theory \textbf{69} (2023).
+\href{https://arxiv.org/abs/2206.05232}{arXiv:2206.05232}.
+\bibitem{LW}
+R.~Li and M.~Wootters, \emph{Improved list-decodability of random
+linear binary codes} (2018).
+\href{https://arxiv.org/abs/1801.07839}{arXiv:1801.07839}.
+\bibitem{LH}
+J.~Lyu and G.~He, \emph{The capacity of CSS and stabilizer codes
+over Pauli channels} (2026).
+\href{https://arxiv.org/abs/2612.20408v1}{arXiv:2612.20408v1}.
+\bibitem{MF}
+H.~Mao and K.~Fang, \emph{Quantum capacity of all low-noise channels:
+exact solution and high orders} (2026).
+\href{https://arxiv.org/abs/2612.20522v2}{arXiv:2612.20522v2}.
+\bibitem{Ost}
+D.~Ostrev, \emph{Canonical form and finite blocklength bounds
+for stabilizer codes}, IEEE Trans.\ Inf.\ Theory \textbf{72},
+3979--4000 (2026).
+\href{https://arxiv.org/abs/2408.15202v3}{arXiv:2408.15202v3}.
+\bibitem{Tom}
+M.~Tomamichel, \emph{A strong converse for stabilizer codes over
+Pauli channels via the blowing-up lemma} (2026).
+\href{https://arxiv.org/abs/2607.23450v1}{arXiv:2607.23450v1}.
+\bibitem{YG}
+R.~Yan and T.~Gan, \emph{The capacity of the complementary
+depolarizing channel and the onset of a private-capacity gap} (2026).
+\href{https://hexagonmath.org/pdf/2612.10259v1}{Hexagon 2612.10259v1}.
+\end{thebibliography}
+\end{document}

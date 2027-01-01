@@ -1,0 +1,1210 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.14in,vmargin=1.1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Mint}{HTML}{DDF1EC}
+\definecolor{Sand}{HTML}{F8EADB}
+\definecolor{Mist}{HTML}{DAE4ED}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={How one codeword limits quantum transmission under qubit depolarization},
+pdfauthor={Open Physics},
+pdfsubject={Protected output subspaces, Bell fidelity and a sharp transition bound},
+pdfkeywords={depolarizing channel, quantum capacity, stabilizer state, symmetric subspace}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{Ink}{\textbf{#1}}\enspace}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\raggedbottom
+\title[How one codeword limits quantum transmission]{How one codeword limits quantum transmission\\ under qubit depolarization}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{depolarizing channel, quantum capacity, Bell fidelity, stabilizer state, symmetric extension}
+\begin{document}
+\begin{abstract}
+We restrict one vector in a two-dimensional quantum code and allow
+an arbitrary orthogonal partner and decoder. At total Pauli error
+$4873/20000$, Bell fidelity is at most $(1+\sqrt{0.69})/2$ if that
+vector is symmetric within disjoint groups of at least two sites
+covering the input. Entanglement between groups is unrestricted.
+For products of pure stabilizer states on at most eight sites per
+factor and arbitrary pure pairs, the ceiling is below $0.847823$.
+We determine the sharp quadratic transition bound for this second
+family. The two phases of an eight-qubit GHZ state attain it.
+We also bound the probability that one such input reaches a
+receiver subspace protecting a logical qubit against the loss of
+any one site. Its failure probability is at least $2/(9n)$ in $n$
+uses. The bounds hold at every length and leave the unrestricted
+capacity sign open.
+\end{abstract}
+\maketitle
+
+\section{One restricted vector}\label{sec:main}
+
+Suppose one codeword is completely symmetric on a large block.
+The other codeword can break every permutation symmetry. Can an
+arbitrary joint decoder recover superpositions of the two with
+fidelity tending to one? We give a negative answer at a fixed
+depolarizing noise just below the cloning threshold. We also ask
+what the receiver can learn from a single input without a prescribed
+second codeword.
+
+Write
+\begin{equation}\label{eq:channel}
+ \cD_t(X)=tX+(1-t)\tr(X)I/2,\qquad
+ t_0=\frac{10127}{15000},\qquad q_0=\frac34(1-t_0)=\frac{4873}{20000}.
+\end{equation}
+The multiplier $t$ scales the Bloch vector. The channel applies a
+nonidentity Pauli with total probability $q=3(1-t)/4$, equally
+divided among the three choices. We use $N=\cD_t^{\otimes n}$ with
+independent noise and no assistance. Unless specified, $t=t_0$.
+
+\lead{The input families.}
+All groups are disjoint and cover the sites of the state in
+question. The number of groups may grow without bound. Every
+family permits permutations of sites and arbitrary single-qubit
+unitaries.
+\begin{itemize}
+\item $\cS$ consists of unit vectors in
+$\bigotimes_b H_{m_b}$, where $H_m=\Sym^m(\C^2)$ and $m_b\ge2$.
+A vector may be entangled across all groups. Membership means
+support in these spaces, a stronger hypothesis than permutation
+invariance of a density matrix.
+\item $\cG$ consists of tensor products of pure stabilizer states,
+with each factor on one to eight sites. A pure stabilizer state is
+the common $+1$ eigenvector of a full independent commuting set of
+signed Pauli checks.
+\item $\cP$ permits a product of any number of the stabilizer
+factors above and any number of arbitrary pure two-qubit states.
+\end{itemize}
+Every pure pair belongs to a rotated $H_2$ by Schmidt decomposition.
+Thus $\cP$ lies in the larger family of products $v_S\otimes v_G$
+with $v_S\in\cS$, $v_G\in\cG$, allowing either part to be empty.
+
+An isometric qubit code has a two-dimensional input space $K$ in
+the physical qubits. Its Bell fidelity $F$ is the overlap with
+$(\ket{00}+\ket{11})/\sqrt2$ after encoding, transmitting and
+decoding the second half of this vector. The decoder is any
+channel back to a qubit.
+
+\begin{theorem}[One codeword]\label{th:bell}
+At $0\le t\le t_0$, if $K$ contains a product $v_S\otimes v_G$
+as above, then
+\[
+ F\le \frac{1+\sqrt{0.69}}2 < 0.915332 .
+\]
+If $K$ contains a member of $\cP$, then $F<0.847823$.
+In both claims the orthogonal codeword is arbitrary.
+\end{theorem}
+
+For example, a code can contain a tensor product of four-qubit
+graph states and partially entangled pairs, while the orthogonal
+word is a superposition spanning the entire complement. The second
+bound applies. The first permits coherent sums of products in
+fixed symmetric groups. The family $\cG$ need not contain such sums.
+
+\lead{A receiver test without an encoder.}
+Let $Q$ be a nonzero projection on the $n$ output qubits.
+On $\ran Q$ form the unital algebra generated by $QXQ$ for
+operators $X$ supported on at most $k$ sites. It is closed under
+adjoints. In the finite-dimensional decomposition
+\begin{equation}\label{eq:algebra}
+ \ran Q=\bigoplus_b L_b\otimes J_b,\qquad
+ \mathcal A_k(Q)=\bigoplus_b I_{L_b}\otimes\cL(J_b),
+ \qquad m_k(Q)=\min_b\dim L_b ,
+\end{equation}
+the multiplicities count identical copies of the local action.
+When $m_k(Q)\ge2$, each sector contains a logical qubit protected
+against the known loss of any $k$ sites. The multiplicities can
+differ and need not be even. An example is a subsystem
+$U:\C^2\otimes J\to(\C^2)^{\otimes n}$ with $Q=UU^*$ and
+$U^*XU=I_2\otimes F_X$ for the indicated $X$~\cite{OQEC}.
+For an input $\rho$ let
+\[
+ p=\tr QN(\rho),\qquad \delta=1-p .
+\]
+
+\begin{theorem}[Probability of missing a protected subspace]\label{th:occ}
+Suppose $0\le t\le t_0$ and $\rho$ is a convex mixture of the
+projectors onto the indicated vectors. Use the constants in the
+following table.
+\[
+\begin{array}{lccc}
+\toprule
+\text{Allowed vectors}&d&g&\text{Lower bound on }n\delta
+       \text{ if }m_1(Q)\ge2\\
+\midrule
+\cS &31/100&343/1000&343/1500\\
+\cG &1/3&1/3&2/9\\
+v_S\otimes v_G &31/100&1/3&2/9\\
+\bottomrule
+\end{array}
+\]
+More generally, if $m_k(Q)\ge m\ge2$ and $1\le k\le n$, then
+\begin{equation}\label{eq:occ}
+ \delta\ \ge\ \frac{m}{m+1}
+ \max\left\{\frac gn,\,
+ d\tanh^2\!\left(k\operatorname{atanh}\frac1{\sqrt n}\right)\right\}
+ \ \ge\ \frac{md}{m+1}\frac{k^2}{n+k^2}.
+\end{equation}
+At $n=1$ use one for the squared hyperbolic tangent. The
+decompositions and local rotations may vary across the mixture.
+For fixed $m\ge2$ and $m_1(Q)\ge m$ the first term also gives
+\begin{equation}\label{eq:asymptotic}
+     \liminf_{n\to\infty} n\delta \ \ge\
+           \frac{mg}{(m+1)\,4q_0(1-q_0)} .
+\end{equation}
+\end{theorem}
+
+In the receiver criterion of~\cite{Occupancy}, a hit probability
+above $1-0.2214489/n$ at $m_1(Q)\ge2$ would imply positive capacity,
+using the separate lower bound of~\cite{Threshold}. Theorem~\ref{th:occ}
+excludes every listed preparation from this test, since
+$2/9>0.2214489$. Optimizing over all preparations at $q_0$ remains open.
+
+\lead{A sharp calculation.}
+For orthogonal unit vectors $v,w$ let $\lambda_i$ be the eigenvalues
+of $N(\proj v)$ and set $C_w=N(\ket w\bra v)$, expressed in the
+same eigenbasis. Goel's transition ratio~\cite{Goel} is
+\begin{equation}\label{eq:R}
+ R(v,w)=\sum_{i,j}\frac{|(C_w)_{ij}|^2}{\lambda_i+\lambda_j}.
+\end{equation}
+The eigenvalues are positive in the range used here. A ratio
+strictly above $1/2$ would imply positive capacity.
+
+\begin{theorem}[Sharp transition bound]\label{th:sharp}
+For $t=t_0$, over all lengths, all $v\in\cP$ and all unit
+$w\perp v$,
+\[
+ \max R(v,w)=R_8,\qquad
+ 0.4839224639202<R_8<0.4839224639203 .
+\]
+The maximum is attained at
+$v=(\ket{0^8}+\ket{1^8})/\sqrt2$ and
+$w=(\ket{0^8}-\ket{1^8})/\sqrt2$.
+For $0\le t\le t_0$ the same $R_8$ is an upper bound.
+\end{theorem}
+
+The block limit of eight in this theorem is material. The same
+two phases on more sites have a ratio tending to $1/2$. Thus no
+constant strictly below $1/2$ works for all pure stabilizer states.
+The optimum in Theorem~\ref{th:sharp} concerns the ratio.
+We make no sharpness assertion for the fidelity or hit bounds.
+
+\lead{Relation to earlier results.}
+Aharodni~\cite{Aharodni} proves a sharp antidegradability threshold
+for permutation-averaged blocks. At our noise this gives
+$F\le3/4$ when the entire code lies in the indicated tensor
+product of symmetric spaces. The pair and triple extensions
+in~\cite{Symmetric} also give that obstruction. Our single-vector
+question requires control of transitions \emph{out of} the
+permitted subspace. We keep coherence between two output orders
+of the mixed-spin terms. This changes the transition estimates
+while preserving both marginal channels. For graph states we
+choose a joint output with prescribed marginals by a separate
+Fourier calculation. Sections~\ref{sec:forms}--\ref{sec:graph}
+give the two constructions and their consequences.
+Sections~\ref{sec:envelope}--\ref{sec:sharp} prove the sharp result
+using likelihood ratios. All bounds in this paper concern one
+specified letter or a family of such letters.
+
+\section{A comparison that survives tensor products}\label{sec:forms}
+
+Let $V$ be a subspace of the physical input on a block of $s$
+sites. Write $\cM$ for the full physical matrix space on that
+block. For a finite sum $z=\sum_j T_j\otimes v_j\in\cM\otimes V$
+and a random physical Pauli error $e$ of word $P_e$, put
+\begin{align}
+ f_z(e)&=\sum_j P_e^*T_j P_e v_j,\qquad
+ D(z)=\E\norm{f_z}^2,\qquad A(z)=\norm{\E f_z}^2,
+ \label{eq:f}\\
+ G(z)&=\sum_{i=1}^s \E\norm{f_z-\E_i f_z}^2 .
+ \label{eq:G}
+\end{align}
+Here $\E_i$ averages over the error on just site $i$, keeping the
+other errors fixed. Thus $G$ sums the changes caused by resampling
+one error, with the usual factor $1/2$ on squared differences.
+The difference $D-A$ is the variance of the whole vector.
+Decompose each one-site function space into the constants and
+their orthogonal complement. In the resulting product decomposition,
+$D-A$ counts every nonconstant component once and $G$ counts it
+once per active site. Consequently
+\begin{equation}\label{eq:poincare}
+  D-A\ \le G\le s(D-A).
+\end{equation}
+
+Let $\Gamma$ be a channel from $V$ to two physical output blocks,
+invariant under exchanging the two receivers. Each marginal is
+required to be $N$ restricted to $V$. Define
+\begin{equation}\label{eq:B}
+ B(z)=\sum_{j,l}\ip{v_j}{\Gamma^*(T_j^*\otimes T_l)v_l}.
+\end{equation}
+If $W$ dilates $\Gamma$ isometrically, form the vectors
+$\sum_j(T_j\otimes I\otimes I)Wv_j$ and
+$\sum_j(I\otimes T_j\otimes I)Wv_j$. Each squared norm is $D(z)$,
+by the marginal requirement. Their inner product is $B(z)$,
+real by exchange symmetry. In particular $-D\le B\le D$ as
+Hermitian forms.
+
+\begin{proposition}[Local comparisons]\label{prop:local}
+At $t=t_0$ there are extensions $\Gamma$ satisfying
+\begin{equation}\label{eq:two}
+ \boxed{\quad D-A\ \ge d(D-B),\qquad G\ \ge g(D-B).\quad}
+\end{equation}
+For $V=H_2,H_3$ one may take $(d,g)=(31/100,343/1000)$.
+For $V$ spanned by one stabilizer state on at most eight sites
+one may take $d=g=1/3$.
+\end{proposition}
+
+We prove the two assertions in Sections~\ref{sec:spin}
+and~\ref{sec:graph}. The inequalities hold for every $z$, including
+sums with different matrices acting on different input vectors.
+This detail permits entanglement between groups.
+
+\begin{lemma}[Products]\label{lem:tensor}
+If two blocks satisfy \eqref{eq:two}, their product satisfies
+both comparisons with the smaller respective constants.
+\end{lemma}
+\begin{proof}
+Take the product of the extensions, grouping the two left receivers
+and the two right receivers. The forms $D,A,B$ tensor exactly, by
+their sesquilinear entries on elementary tensors. Furthermore
+\[
+ G=G_1\otimes D_2+D_1\otimes G_2.
+\]
+Put $E_i=D_i-B_i\ge0$. The identity
+\[
+ D-B=E_1\otimes D_2+D_1\otimes E_2-E_1\otimes E_2
+\]
+proves the $G$ comparison. For $A$, use
+$0\le A_i\le D_i-dE_i$. Multiplying the two upper bounds gives
+$D-d(D-B)-d(1-d)E_1\otimes E_2$, at most $D-d(D-B)$.
+\end{proof}
+
+Every integer at least two is a sum of twos and threes.
+A fully symmetric vector lies in the product of the corresponding
+smaller symmetric spaces. We can therefore use the constants in
+Theorem~\ref{th:occ} on the input spaces there. The comparison
+is unchanged by local basis changes. For $G$ this follows directly
+from the formula for its conditional means in \eqref{eq:entries}
+below, since every partial depolarizer is locally covariant.
+For $B$ rotate both output registers of the extension.
+
+\section{From the comparisons to observable limits}\label{sec:limits}
+
+\subsection{All multiplicities at the receiver}
+
+Fix a unit vector $v$ in an allowed space $V$ and abbreviate
+$D(T\otimes v)$ to $D(T)$, and likewise for the other forms.
+We need a family of physical matrices that preserve all the local
+tests and have small correlation between the two receivers.
+
+\begin{lemma}\label{lem:swap}
+For $m_k(Q)\ge m\ge2$ there are Hermitian matrices $T_j$ on
+$\ran Q$, extended by zero, satisfying
+\begin{align}
+ \sum_j T_j X T_j&=QXQ
+    &&\text{for }X\text{ on at most }k\text{ sites},\label{eq:local}\\
+ \sum_j T_j\otimes T_j&\preceq \frac{Q\otimes Q}{m+1}.
+ \label{eq:swap}
+\end{align}
+\end{lemma}
+\begin{proof}
+Work in one sector of \eqref{eq:algebra} with $l=\dim L_b$.
+Choose a Hilbert--Schmidt orthonormal Hermitian basis on $L_b$,
+with first element $I/\sqrt l$. For each remaining element $H_j$
+use $\sqrt{l/(l^2-1)}\, H_j\otimes I_{J_b}$ on this sector alone.
+The full basis gives $\sum H_j^2=lI$ and
+$\sum H_j\otimes H_j=\mathsf S_l$, the swap on two copies of $L_b$.
+Both follow from the completeness identity for matrix entries.
+Removing the identity element and rescaling gives sum of squares
+$I$ and tensor sum
+\[
+       \frac{l\mathsf S_l-I}{l^2-1}
+       \preceq \frac{I}{l+1}.
+\]
+Each compressed $X$ acts trivially on $L_b$. Use the union of the
+families over the sectors. The tensor sum vanishes on unequal
+sector pairs, proving \eqref{eq:swap}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:occ}]
+First take $t=t_0$ and $\rho=\proj v$. The marginal of $\Gamma$
+gives $D(Q)=p$ and $A(Q)\ge|\ip v{N(Q)v}|^2=p^2$. If $e,f$
+differ on at most $k$ sites, apply \eqref{eq:local} to $P_eP_f^*$
+to obtain
+\begin{equation}\label{eq:gram}
+ \sum_j\ip{f_{T_j\otimes v}(e)}{f_{T_j\otimes v}(f)}
+    =\ip{f_{Q\otimes v}(e)}{f_{Q\otimes v}(f)}.
+\end{equation}
+Thus $\sum_jD(T_j)=p$ and $\sum_jG(T_j)=G(Q)$.
+By \eqref{eq:swap}, $\sum_jB(T_j)\le p/(m+1)$ because
+$Q\otimes Q\preceq Q\otimes I$. Applying \eqref{eq:two} yields
+\begin{equation}\label{eq:basic}
+ \frac{mg}{m+1}p\le G(Q)\le np(1-p).
+\end{equation}
+This proves the first term of \eqref{eq:occ}, with $p=0$ immediate.
+
+For more protected sites let $L=\sum_i(I-\E_i)$ on the error
+functions. Its eigenvalue on each product component counts the
+active sites. Every polynomial in $L$ of degree at most $k$ uses
+only pairs in \eqref{eq:gram}, since a product of $k$ coordinate
+averages can change at most $k$ labels. For $n>1$ let $C_k$ be the
+Chebyshev polynomial of the first kind and put
+\[
+ c=C_k\left(\frac{n+1}{n-1}\right),\qquad
+ h(x)=\frac{c-C_k((n+1-2x)/(n-1))}{c-1}.
+\]
+This polynomial vanishes at zero and lies in
+$[1,(c+1)/(c-1)]$ on $[1,n]$. By the spectral decomposition
+and \eqref{eq:gram},
+\[
+ \frac{md}{m+1}p
+ \le\sum_j (D-A)(T_j)
+ \le \ip{f_{Q\otimes v}}{h(L)f_{Q\otimes v}}
+ \le \frac{c+1}{c-1}p(1-p).
+\]
+The middle pairing averages over the error law. Since
+$(c-1)/(c+1)=\tanh^2(k\operatorname{atanh}(1/\sqrt n))$,
+this proves the second term. Use $\sinh x\ge x$ for $x\ge0$
+for the last inequality in \eqref{eq:occ}. At $n=1$ use $h(x)=x$.
+The polynomial comparison is the continuous-interval version of
+the count argument in~\cite{Occupancy}.
+
+To get \eqref{eq:asymptotic}, map an error function $f$ to
+$\sum_e\sqrt{\Pr(e)}P_e f(e)\otimes\ket e$. This is an isometry
+from the weighted space. It sends $\E_i$ to the local range
+projection for the Pauli isometry and $L$ to the number of failed
+range tests. The constant function $f_{I\otimes v}$ is killed
+by $L$. Thus $G(Q)=G(I-Q)$, and $f_{(I-Q)\otimes v}$ maps to
+$((I-Q)\otimes I)Vv$, where $V$ denotes the product Pauli
+isometry here. Its squared norm is $\delta$. By
+\cite[Lemma~16]{Occupancy}, for any fixed $\gamma>4q_0(1-q_0)$
+the squared norm above $\gamma n$ failures is exponentially small.
+Consequently $G(Q)\le\gamma n\delta+ne^{-\Omega(n)}$ uniformly.
+Combine with \eqref{eq:basic} and $p=1-\delta$, then let $\gamma$
+decrease to $4q_0(1-q_0)$.
+
+The bound is linear in the input density once its right side is
+fixed. It therefore extends to mixtures. For $t<t_0$ apply the
+additional depolarizer of multiplier $t/t_0$ first. It produces a
+mixture of local Pauli rotations, still covered by the same bound.
+\end{proof}
+
+\lead{Imperfect protection.}
+Suppose there is a decomposition $\ran Q=\bigoplus_b L_b\otimes J_b$
+with $\dim L_b\ge m$, and each one-site Pauli compression
+has operator norm distance at most $\epsilon$ from $\bigoplus_b I_{L_b}\otimes\cL(J_b)$.
+Use the same $T_j$. On $\ran Q$ the map
+$X\mapsto\sum_jT_jXT_j$ is unital and completely positive. It
+fixes the block algebra, so the error in \eqref{eq:local} is at
+most $2\epsilon$ for each one-site Pauli. Resampling a site at
+$t_0$ changes its label with probability
+$\zeta=1-(1-q_0)^2-q_0^2/3$. The proof of \eqref{eq:basic} now gives
+\[
+       \frac{mg}{m+1}p \le np(1-p)+2n\zeta\epsilon .
+\]
+Indeed the diagonal Gram entries still agree, and each resampled
+cross entry incurs at most $2\epsilon$ when the label changes.
+The right side is concave in $p$, so mixtures and smaller
+multipliers are covered too. Thus errors $o(1/n)$ cannot close
+the gap to $0.2214489$ along a sequence with $p\to1$.
+
+\subsection{One vector of an ordinary code}\label{sec:bell}
+
+Let the first encoded vector be $v$ and the other $w$. A basis
+change at the encoder undone after decoding preserves Bell fidelity.
+Write $\cR$ for the decoder and take
+\[
+ T=\cR^*(\ket1\bra0),\qquad
+ p_0=\bra0\cR(N(\proj v))\ket0 .
+\]
+The two diagonal terms in $4F$ are each at most one. Since $N$
+is self-adjoint, the remaining terms give
+\begin{equation}\label{eq:bell}
+  2F-1\le \operatorname{Re}\ip w{N(T)v}\le\sqrt{A(T)} .
+\end{equation}
+The unital Schwarz inequality gives $D(T)\le p_0$.
+Apply the decoder to each receiver of $\Gamma(\proj v)$. Then
+$B(T)$ is the real entry between $01$ and $10$ in the resulting
+two-qubit density. Both corresponding diagonal entries are at
+most $1-p_0$. Hence
+\begin{equation}\label{eq:bellA}
+ A(T)\le(1-d)p_0+d(1-p_0)\le1-d .
+\end{equation}
+This proves the first assertion of Theorem~\ref{th:bell}.
+For the second, apply Cauchy--Schwarz with weights
+$\lambda_i+\lambda_j$ and use
+$T^*T+TT^*\preceq I$ by Schwarz. This gives
+\begin{equation}\label{eq:CS}
+ |\ip w{N(T)v}|^2
+ \le R(v,w)\tr N(\proj v)(T^*T+TT^*)\le R(v,w).
+\end{equation}
+Now Theorem~\ref{th:sharp} gives the stated ceiling.
+Both fidelity bounds hold at smaller multipliers by including
+the additional noise in the decoder.
+
+\lead{Nearby vectors.}
+If $v$ lies outside $K$, choose the first encoded vector $u$
+along the projection $P_Kv$ when this is nonzero. The effect
+$N(T)^*N(T)$ for this basis accepts $u$ with probability at
+least $a=(2F-1)^2$ when $F\ge1/2$, and accepts any allowed $v$
+with probability at most $b=1-d$ by \eqref{eq:bellA}. The latter
+argument uses only the decoder and the tested input, with $p_0$
+evaluated on that input. If $a>b$, then
+\[
+  \norm{P_Kv}^2\le
+  \left(\sqrt{ab}+\sqrt{(1-a)(1-b)}\right)^2.
+\]
+Indeed split $\ip u v$ using the effect and its complement and
+apply Cauchy--Schwarz to both terms. The bound is largest at the
+closest allowed probabilities. Along codes with $F\to1$ this gives
+a uniform upper bound $1-d+o(1)$ on the squared overlap.
+
+\section{Symmetric inputs and coherent exchange}\label{sec:spin}
+
+We give the extension and the full finite certificate for the
+symmetric part of Proposition~\ref{prop:local}. On $s=2,3$ sites
+the output contains $H_s$ and a lower-spin space. The extension
+of~\cite{Symmetric} averages the two receiver orders of a term with
+different spins. For \eqref{eq:two}, keeping the same marginals
+while changing the joint output is useful.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+ \node[anchor=west,Ink] at (0,2.2) {\textbf{Two orders of one term}};
+ \node[anchor=east,Ink] at (1.1,1.42) {Left};
+ \node[anchor=east,Ink] at (1.1,.58) {Right};
+ \foreach \x/\y/\word/\fillcolor/\c in
+ {2.1/1.42/{H_s}/Mint/Sea,2.1/.58/{H_{s-2}}/Sand/Clay,
+ 4.35/1.42/{H_{s-2}}/Sand/Clay,4.35/.58/{H_s}/Mint/Sea}
+ \node[draw=\c!60,fill=\fillcolor,rounded corners=2pt,text=\c,
+       minimum width=1.6cm,minimum height=.66cm] at (\x,\y) {$\word$};
+ \node[Ink] at (2.1,-.03) {$w$};
+ \node[Ink] at (4.35,-.03) {$\mathsf S w$};
+ \draw[Ink!25] (5.68,0)--(5.68,2.38);
+ \node[anchor=west,Ink] at (6,2.2) {\textbf{Joint state on these orders}};
+ \node[Sea] at (7.2,1) {$\dfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$};
+ \node[Clay] at (10.2,1) {$\dfrac12\begin{pmatrix}1&0\\0&1\end{pmatrix}$};
+ \node[Sea] at (7.2,-.03) {Coherent sum};
+ \node[Clay] at (10.2,-.03) {Random order};
+\end{tikzpicture}
+\caption{The lower-spin copy includes a singlet in two physical
+positions. Tracing out either receiver kills the off-diagonal
+terms. The joint comparison $B$ detects them.}
+\label{fig:exchange}
+\end{figure}
+
+\subsection{A rational specification of the channel}
+
+Write $e_i^{(s)}$ for the unnormalized sum of weight-$i$ binary
+words, of squared norm $\binom si$. A vector with labels $(s,s,r)$
+is given in the product of these three Dicke bases. We abbreviate
+a basis tensor by $[abc]$. The first factor is the spin-flipped
+reference. For a starting vector $v_0$ in the tables below define
+$v_j=J_-v_{j-1}/j$ for $1\le j\le r$, where $J_-$ sums the three
+lowering operators, each taking $e_i$ to $(i+1)e_{i+1}$ and the
+last vector to zero.
+
+For $r=s$ use the ordinary embedding of the third factor.
+For $r=s-2$ choose an unordered pair of positions $P$ and embed
+the third factor in the remaining positions, inserting the singlet
+$(\ket{10}-\ket{01})/\sqrt2$ on $P$. Write $E_P$ for the embedding
+and average uniformly over $P$. With the ordinary embedding there
+is just one choice. If $v_j=\sum v_{abc}[abc]$, define
+\begin{equation}\label{eq:kraus}
+ W_j e_{s-a}^{(s)}
+   =(-1)^a\binom sa\sum_{b,c}v_{abc}\,
+          e_b^{(s)}\otimes E_P e_c^{(r)} .
+\end{equation}
+With $\mathsf S$ exchanging the two physical outputs set
+\begin{align*}
+ \mathcal J(W)(X)
+  &=\tfrac12(WXW^*+\mathsf S WXW^*\mathsf S)
+       &&(r=s),\\
+ \mathcal J(W)(X)
+  &=\tfrac12(W+\mathsf SW)X(W+\mathsf SW)^*
+       &&(r=s-2).
+\end{align*}
+Each term is completely positive. In the second line the two
+unswapped factors belong to orthogonal spin sectors, so the cross
+terms disappear in either partial trace. For a vector $v_0$ with
+coefficient $\alpha>0$ add to $\Gamma$ the map
+\begin{equation}\label{eq:orbit}
+ \frac{\alpha(s+1)}{r+1}
+  \E_P\sum_{j=0}^r \binom rj^{-1}\mathcal J(W_j).
+\end{equation}
+Equations \eqref{eq:kraus}--\eqref{eq:orbit} specify ordinary
+matrices without a choice of Clebsch--Gordan conventions.
+
+\lead{Pairs.}
+For $(2,2,2)$ take
+\[
+ u=[020]+[002]-[011]/2,\qquad
+ v=[200]+([011]-[101]-[110])/4 .
+\]
+For $(2,2,0)$ use $w=[200]+[020]-[110]/2$. Set
+\[
+ (a,b,c,z)=\left(\frac{23746129}{900000000},
+ \frac{39738629}{375000000},\frac{485176129}{1125000000},
+ \frac{122443871}{1350000000}\right).
+\]
+The three choices $(v_0,\alpha)$ in \eqref{eq:orbit} are
+$(u+(b/a)v,a)$, $(v,c-b^2/a)$ and $(w,z)$. All coefficients are
+positive.
+
+\lead{Triples.}
+The five rows below give $v_0$ and its squared norm $l_i$.
+The first three use $r=3$, the last two $r=1$.
+The first row uses the direction $u+13v$ in the notation
+of~\cite{Symmetric}, in place of the direction used at $t=17/25$
+there. All entries refer to the unnormalized Dicke basis.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+$003$&$012$&$021$&$030$&$102$&$111$&$120$&$201$&$210$&$300$&$l_i$\\
+\midrule
+$-45$&$-21$&$-21$&$-45$&36&28&36&$-78$&$-78$&468&385020\\
+$-153$&$-57$&$-57$&$-153$&108&76&108&$-222$&$-222$&1332&3132540\\
+$-15$&$-61$&61&15&66&0&$-66$&$-66$&66&0&224244\\
+\midrule
+0&0&6&15&0&$-4$&$-7$&6&9&$-33$&2844\\
+0&0&21&57&0&$-14$&$-26$&21&33&$-120$&37944\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $\alpha_i=w_i/l_i$, where the six positive weights are
+\[
+ (w_i)_{i=1}^6=
+ \frac{1}{10212284183634000000000000}
+ \begin{pmatrix}
+ 1030793503209197937409745\\
+ 3537337813586393206677175\\
+ 62981961870011523405912\\
+ 4959283314564276884575136\\
+ 550796304781885879930528\\
+ 71091285622234568001504
+ \end{pmatrix}.
+\]
+The sixth term is $w_6\tr(X)\omega\otimes\omega$. To prepare
+$\omega$, choose uniformly among the four normalized symmetric
+Dicke vectors and the two normalized one-qubit Dicke vectors
+embedded with a singlet as above, averaging the singlet positions
+in the latter two cases.
+
+\lead{Checking the marginals.}
+The program \texttt{symmetric.py} verifies each partial trace
+of the displayed channel on every $\ket{e_i}\bra{e_j}$.
+For an independent physical expression let $a,b$ run over words
+of weights $i,j$ respectively. Write $p_\pm=(1\pm t_0)/2$.
+Sum over these $a,b$ the matrices
+\begin{equation}\label{eq:physical}
+ \sum_{z:\,\supp z\cap\supp(a+b)=\varnothing}
+  t_0^{|a+b|}p_-^{|z|}p_+^{s-|a+b|-|z|}
+         \ket{a+z}\bra{b+z}.
+\end{equation}
+The additions of words are binary. This is the physical output,
+because off-diagonal letters are scaled by $t_0$ and the diagonal
+ones flip with probability $p_-$. Equality on all matrix units
+proves the marginal and trace-preservation conditions. Each singlet
+normalization occurs twice in an outer product, leaving rational
+entries.
+
+\subsection{The two inequalities on the full matrix space}
+
+The forms in \eqref{eq:two} are invariant under simultaneous
+permutations of physical sites. For $B$ use the uniform average of
+the singlet positions. A possible sign from reordering that
+singlet occurs in both orders of the coherent sum. The remaining
+terms are invariant under permutations within each receiver
+separately. All forms also respect simultaneous rotations about
+the physical $Z$ axis. In \eqref{eq:kraus} every $W_j$ changes
+the number of ones by a fixed amount, since $a+b+c$ is constant
+on its terms and the inserted singlet has one excitation.
+
+On the invariant subspace of $\cM\otimes H_s$ one can use only
+permutation-invariant $T_j$, by averaging. Each $N(T_j)$ then
+preserves $H_s$. In the dilation description of \eqref{eq:B},
+the average of the two vectors has squared norm $(D+B)/2$.
+Applying $W^*$ to this average gives $\sum_j N(T_j)v_j$ because
+the compression to $H_s$ loses nothing. Hence
+\[
+ A\le(D+B)/2,\qquad G\ge D-A\ge(D-B)/2.
+\]
+
+On the orthogonal complement it suffices to check the subspace
+odd under the transposition $\tau$ of the first two sites.
+Indeed a negative eigenspace of either difference in
+\eqref{eq:two} would be invariant under permutations and contain
+no fixed vector. Some transposition would act nontrivially on it.
+Taking the odd component and conjugating by a permutation gives
+a negative vector odd under $\tau$.
+
+Use the basis
+\[
+ \bigl(\ket a\bra b-\ket{\tau a}\bra{\tau b}\bigr)\otimes e_k^{(s)}
+ \quad\text{for }(a,b)<(\tau a,\tau b)
+\]
+in lexicographic order. Rotations about $Z$ split the calculation by
+$|a|-|b|+k$. Only the terms with $r=s-2$ contribute to $B$ on this
+subspace, since each other term is invariant under $\tau$ acting on
+one receiver alone. The other forms are determined by
+\begin{align}
+ D_{jl}&=\ip{v_j}{N(T_j^*T_l)v_l},\nonumber\\
+ (sD-G)_{jl}
+   &=\sum_{i=1}^s\ip{v_j}{N_{\ne i}(N_i(T_j)^*N_i(T_l))v_l},
+       \label{eq:entries}\\
+ A_{jl}&=\ip{N(T_j)v_j}{N(T_l)v_l}.\nonumber
+\end{align}
+Here $N_i$ depolarizes just site $i$ and $N_{\ne i}$ acts on the
+remaining sites. Averaging $f_z$ on $i$ before taking its squared
+norm gives the middle line.
+
+\smallskip
+\begin{center}
+\small
+\begin{tabular}{@{}crlc@{}}
+\toprule
+Sites & $|a|-|b|+k$ & Dimensions in order & Total\\
+\midrule
+2 & $-1,\ldots,3$ & $2,4,6,4,2$ &18\\
+3 & $-2,\ldots,5$ & $2,8,16,22,22,16,8,2$ &96\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+
+After clearing denominators the two differences in \eqref{eq:two}
+have strictly positive leading minors on all thirteen spaces.
+The program checks this by fraction-free elimination. It also
+recomputes every entry of $D,A,G$ by summing the physical Pauli
+errors and resampling each label. This proves the symmetric part of
+Proposition~\ref{prop:local}.
+
+As a check on the use of coherence, replace the plus sign in
+$\mathcal J$ at $r=s-2$ by a minus sign, or use the average of
+the two orders. Both changes preserve the physical marginals.
+For each change and both block lengths the $G$ comparison with
+$g=343/1000$ has a negative leading minor at $|a|-|b|+k=1$.
+
+\section{A second receiver for one stabilizer state}\label{sec:graph}
+
+Here $V$ has dimension one, so $\Gamma$ need only prepare a joint
+state with two prescribed marginals. We first reduce the matrix
+inequality to scalar inequalities. The same data will give the
+transition bound in Section~\ref{sec:sharp}.
+
+\subsection{Graph coordinates}
+
+Let $M$ be a symmetric binary adjacency matrix of size $s$ with
+zero diagonal. Denote its graph state by $\ket{0}_M$, fixed by the
+$s$ checks $X_i Z^{M e_i}$, where $e_i$ now denotes a unit binary
+vector. The vectors $\ket j_M=Z^j\ket{0}_M$ form an orthonormal
+basis, with $j\in\F^s$. Suppress the subscript $M$ below. A Pauli
+$X^x Z^z$ takes the input to $\ket j$ up to phase, where $j=z+Mx$.
+Define
+\begin{equation}\label{eq:signed}
+ p_j=\Pr[z+Mx=j],\qquad
+ b_a(j)=\E\bigl[1_{\{z+Mx=j\}}(-1)^{x\cdot a}\bigr].
+\end{equation}
+The Walsh transform at $u$ is
+\begin{equation}\label{eq:walsh}
+ \widehat b_a(u)=\sum_j(-1)^{u\cdot j}b_a(j)
+       =t_0^{|\supp u\cup\supp(Mu+a)|}.
+\end{equation}
+Indeed the exponent of the sign is $u\cdot z+(Mu+a)\cdot x$.
+Every nontrivial one-site character has expectation $t_0$.
+In particular $p=b_0$.
+
+Take real numbers $y_a$ with $y_0=1$ and $\widehat y\ge0$.
+The state
+\[
+ \Omega=\sum_{j,l}y_{j+l}\sqrt{p_jp_l}\ket{j,j}\bra{l,l}
+\]
+is positive because Walsh characters diagonalize the convolution
+matrix $(y_{j+l})$. Its two marginals are $\operatorname{diag}p$.
+In particular $|y_a|\le1$. For each shift $a$, use the coordinates
+\[
+ u_j=\sqrt{p_j}\,T_{j+a,j},\qquad h_j=b_a(j)/\sqrt{p_j},
+ \qquad (J_a u)_j=u_{j+a}.
+\]
+All three forms $D,A,B$ split into orthogonal sums over shifts.
+Their contributions in shift $a$ are
+\[
+ \norm u^2,\qquad |\ip h u|^2,\qquad y_a\ip u{J_a u},
+\]
+respectively. For $A$ the relative sign between the actions of
+$X^x Z^z$ on $\ket a$ and on $\ket0$ is $(-1)^{x\cdot a}$.
+For $B$ expand $\tr\Omega(T^*\otimes T)$.
+
+Consequently $3A\le2D+B$ in this shift exactly when
+$3\ip h{(2I+y_aJ_a)^{-1}h}\le1$. Since $J_a^2=I$ this is
+\begin{equation}\label{eq:scalar}
+ 6\lambda_a-3y_a\xi_a\le4-y_a^2,\qquad
+ \lambda_a=\sum_j\frac{b_a(j)^2}{p_j},\quad
+ \xi_a=\sum_j\frac{b_a(j)b_a(j+a)}{\sqrt{p_jp_{j+a}}}.
+\end{equation}
+The zero shift gives equality. When $3\lambda_a\le1$ the
+comparison holds for any admissible $y_a$ because
+$2I+y_aJ_a\succeq I$. Thus a single nonnegative Walsh transform
+meeting \eqref{eq:scalar} gives \eqref{eq:two} with $d=g=1/3$
+by \eqref{eq:poincare}.
+
+\subsection{An exhaustive finite check}\label{sec:finite}
+
+Every pure stabilizer state can be put in graph form by local
+Clifford operations. To see this, maximize the rank of the $X$
+part of a binary check matrix by exchanging local $X,Z$ axes.
+Select pivot sites for that rank. A check with zero $X$ part must
+have zero $Z$ entry at every nonpivot site, else an exchange there
+would increase rank. Commutation with the pivot rows forces its
+remaining entries to be zero. Thus the $X$ part has full rank.
+Row reduction gives $[I\mid M]$, commutation gives symmetry, local
+phase gates remove the diagonal, and local Paulis adjust the signs.
+
+Local complementation at a vertex toggles the edges among its
+neighbors and is a local Clifford transformation~\cite{VDD}.
+Starting with the empty graph, append a vertex with every possible
+neighborhood to each preceding representative. This is exhaustive
+because operations reducing the old induced graph to its representative
+act in the same way on its old vertices after a vertex is added.
+Discard a graph only if reached by local complementations and
+permutations from a retained graph. Every canonical relabeling in
+\texttt{graphs.py} is an actual permutation. Completeness of the
+test requires no converse to the local complementation rule.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Sites & Unlabelled & Retained & $\widehat y$ adjusted &
+  $R$ upper & Envelope upper\\
+\midrule
+1 & 1 & 1 & 0 & .455806 & .911611\\
+2 & 2 & 2 & 0 & .455806 & .952123\\
+3 & 4 & 3 & 0 & .460436 & .972419\\
+4 & 11 & 6 & 0 & .460436 & .972419\\
+5 & 34 & 11 & 0 & .467482 & .972419\\
+6 & 156 & 26 & 0 & .472514 & .972419\\
+7 & 1044 & 59 & 0 & .479558 & .977859\\
+8 & 12346 & 182 & 3 & .483923 & .981198\\
+\bottomrule
+\end{tabular}
+\caption{The graph calculation. Every retained graph passes
+\eqref{eq:scalar}. Three require an adjustment of the initial
+choice of $y$. The last two columns bound single-block transitions
+and the two weights of Lemma~\ref{lem:envelope} on nonzero shifts,
+rounded upward.}\label{tab:graphs}
+\end{table}
+
+For clarity, the finite certificate can be reconstructed with
+integer operations. Let $S=2^{45}$, $L=2^s15000^s$,
+$P_j=Lp_j$ and $B_j=Lb_a(j)$. The last two are integers by
+\eqref{eq:walsh}. For $S\lambda_a$ sum
+$\lfloor SB_j^2/(LP_j)\rfloor+1$. For $S\xi_a$ pair $j$ and
+$j+a$, enclosing $\sqrt{P_jP_{j+a}}$ between its integer square
+root and the next integer. Use the appropriate endpoint for the
+sign of $B_jB_{j+a}$ and round outward. Denote the resulting upper
+bound for $S\lambda_a$ by $U_a$ and the interval for $S\xi_a$
+by $[l_a,h_a]$.
+
+To choose $x_a=Sy_a$, start at $x_0=S$ and zero elsewhere.
+Only the span of shifts with $3U_a>2S$ needs consideration.
+On that span choose points in the grid intervals obtained from
+the quadratic inequality below. If needed, raise the Walsh
+coefficients below $\lfloor S/10^5\rfloor$ to that floor,
+transform back, normalize to $x_0=S$ and restore the intervals.
+This procedure is only a search for integers. For the final vector
+the checker separately requires $x_0=S$, $\widehat x\ge0$,
+$|x_a|\le S$ and, at all nonzero shifts with $3U_a\ge S$,
+\[
+ 4S^2-x_a^2-6S U_a+3x_a
+ \begin{cases}l_a&x_a\ge0,\\ h_a&x_a<0\end{cases}
+ \ \ge\ 0.
+\]
+These checks succeed for every graph in Table~\ref{tab:graphs}.
+The smallest Walsh coefficient of $x$ over all those tests is
+$27362031$. This proves the remaining assertion of
+Proposition~\ref{prop:local}. At $t=4/5$ the one-site comparison
+has no admissible scalar interval, a negative control.
+
+\section{How the transition ratio behaves on products}\label{sec:envelope}
+
+The denominator in \eqref{eq:R} adds two eigenvalues. On a product
+input, the corresponding likelihood ratios multiply, but the
+transition ratios need not. We use two scalar weights that bound
+the effect of appending a block regardless of the ratios accumulated
+so far.
+
+For a unit vector $v$ and a real function $f$ on the positive
+reals, define the Hermitian form
+\begin{equation}\label{eq:K}
+ \ip w{K_v(f)w}=
+ \sum_{i,j}\frac{|(C_w)_{ij}|^2}{\lambda_j}
+              f\left(\frac{\lambda_i}{\lambda_j}\right).
+\end{equation}
+This is positive for $f\ge0$. Write $K_v(f)=\sum_r f(r)M_v(r)$,
+where the sum groups equal ratios $r$ and each $M_v(r)$ is positive.
+For $f_0(r)=1/(1+r)$ the quadratic form is $R(v,w)$.
+Since $C_v=\operatorname{diag}\lambda$ and
+$\tr C_w=\ip v w$, polarization gives
+\begin{equation}\label{eq:inactive}
+  K_v(f)v=f(1)v .
+\end{equation}
+Thus each $M_v(r)$ preserves both $\C v$ and $v^\perp$.
+
+\begin{lemma}[Two scalar bounds]\label{lem:envelope}
+Set
+\begin{align*}
+ h(x)&=\begin{cases}(1+x)^{-1}&x\le1,\\
+                  x^{-1/8}/2&x\ge1,\end{cases}
+ &\psi(r)&=\begin{cases}8/(7+r)&r\le1,\\1&r\ge1,\end{cases}\\
+ \phi(r)&=\begin{cases}
+ 7^{7/8}/(4r^{1/8})&r\le1/7,\\
+ 2/(1+r)&1/7\le r\le1,\\
+ r^{-1/8}&r\ge1 .
+ \end{cases}
+\end{align*}
+Then $h\ge f_0$, and for all positive $r,x$,
+\[
+ \frac{h(xr)}{h(x)}
+ \le \begin{cases}
+     \psi(r)& x\le1/7,\\
+     \phi(r)& x\ge1/7.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+For $x\ge1$, $1+x\ge2x^{1/8}$, proving the majorization.
+Let $b(x)=(1+x)/(2x^{1/8})$. The function $b$ decreases up to
+$1/7$ and increases thereafter. If $x\le1/7$, monotonicity of $h$
+handles $r\ge1$. For $r\le1$ the ratio $(1+x)/(1+xr)$ increases
+in $x$ and gives the stated bound.
+
+Suppose next that $1/7\le x\le1$. For $r\le1$ the same ratio
+is at most $2/(1+r)$, which is at most $\phi(r)$ since $b$ is
+minimal at $1/7$. For $r\ge1$ with $xr\le1$ the ratio is at most
+$8/(7+r)\le r^{-1/8}$ by the arithmetic--geometric mean inequality.
+For $xr\ge1$ it equals $b(x)r^{-1/8}\le r^{-1/8}$.
+
+Finally let $x\ge1$. When $xr\ge1$ the ratio is $r^{-1/8}$,
+bounded by $\phi(r)$ because $b(y)\le1$ on $[1/7,1]$ and
+$b(1/7)<1$. When $xr\le1$ the ratio is $r^{-1/8}/b(xr)$.
+Its largest possible value is obtained at
+$xr=\max\{r,1/7\}$, as claimed.
+\end{proof}
+
+\begin{proposition}[Adding blocks]\label{prop:product}
+Suppose each block vector $v_b$ obeys
+\[
+ K_{v_b}(\phi)|_{v_b^\perp}\preceq\eta I,\qquad
+ K_{v_b}(\psi)|_{v_b^\perp}\preceq\eta I
+\]
+for a common $0<\eta<1$. For $v=\bigotimes_b v_b$, decompose
+the input space by choosing in each block either $\C v_b$ or
+$v_b^\perp$. The operator $K_v(f_0)$ preserves these summands.
+On one with $j$ perpendicular factors its norm is at most $\eta^j/2$.
+For $j=1$ it is exactly the single active block's norm on its
+perpendicular space.
+\end{proposition}
+\begin{proof}
+In a product eigenbasis the form for a product of two input
+letters is the product measure evaluated on the scalar product
+of ratios,
+\[
+ K_{v_1\otimes v_2}(f)=
+   \sum_{r,s} f(rs) M_{v_1}(r)\otimes M_{v_2}(s).
+\]
+The equality on general vectors follows by expanding the matrix
+entries of the linear map $w\mapsto C_w$. Each summand preserves
+the indicated spaces by \eqref{eq:inactive}. On $\C v_b$ its local
+measure is concentrated at one, of mass one, so such factors can
+be deleted. This proves the last assertion. For every fixed $x>0$
+Lemma~\ref{lem:envelope} gives on $v_b^\perp$
+\[
+     \sum_r h(xr) M_{v_b}(r)\preceq \eta h(x)I .
+\]
+Tensor with the positive terms of the other factors and sum,
+taking $x$ to be their product of ratios. Iterate to obtain the
+bound for $h$ and hence for $f_0$, using $h(1)=1/2$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.99cm,y=.80cm,>=Stealth,font=\small]
+ \fill[Mint] (0,0) rectangle (4.2,1.2);
+ \fill[Mist] (4.2,0) rectangle (8.4,1.2);
+ \fill[Sand] (8.4,0) rectangle (12.6,1.2);
+ \node[Ink] at (2.1,1.65) {$0$ perpendicular factors};
+ \node[Ink] at (6.3,1.65) {$1$ perpendicular factor};
+ \node[Ink] at (10.5,1.65) {$j\ge2$ perpendicular factors};
+ \node[Sea] at (2.1,.60) {The vector $v$ itself};
+ \node[Ink] at (6.3,.60) {One block decides};
+ \node[Clay] at (10.5,.60) {Bound $\eta^j/2$ on this part};
+ \draw[Sea,thick,->] (2.1,-.04)--(2.1,-.58);
+ \draw[Ink,thick,->] (6.3,-.04)--(6.3,-.58);
+ \draw[Clay,thick,->] (10.5,-.04)--(10.5,-.58);
+ \node[Sea] at (2.1,-1.0) {Excluded by $w\perp v$};
+ \node[Ink] at (6.3,-1.0) {$R_8=0.48392246\ldots$};
+ \node[Clay] at (10.5,-1.0) {At most $0.482162$};
+\end{tikzpicture}
+\caption{The decomposition for Theorem~\ref{th:sharp}.
+An arbitrary second word can be entangled across blocks.
+The three ranges do not interfere in the transition form.}
+\label{fig:sum}
+\end{figure}
+
+\section{The optimum and its two phases}\label{sec:sharp}
+
+We show that every permitted block in $\cP$ satisfies
+Proposition~\ref{prop:product} at
+$\eta=491/500=0.982$. It remains to optimize the single active
+block, since $\eta^2/2=0.482162$.
+
+\subsection{Graph states}
+
+Use the notation of \eqref{eq:signed}. For $v=\ket0_M$,
+$C_{\ket a_M}$ has just one possibly nonzero shift, with
+entries $b_a(j)$ at $(j+a,j)$. Different shifts have disjoint
+support, so $K_v(f)$ is diagonal with entries
+\begin{equation}\label{eq:graphscore}
+     \sum_j\frac{b_a(j)^2}{p_j}
+              f\left(\frac{p_{j+a}}{p_j}\right).
+\end{equation}
+For all nonzero shifts and all representatives in
+Table~\ref{tab:graphs}, \texttt{graphs.py} bounds this expression
+for $f_0,\phi,\psi$. In particular the last two weights give
+strictly less than $491/500$. For $f_0$ compare every result above
+$0.483$ by exact rational arithmetic to $R_8$ in \eqref{eq:ghz}
+below. None is larger.
+
+Here are the rounding details for the last two columns of the
+table. For each summand, with the integer notation of
+Section~\ref{sec:finite}, an upper integer bound in units $1/S$
+for $f_0$'s contribution is
+\[
+  1+\left\lfloor\frac{S B_j^2}{L(P_j+P_{j+a})}\right\rfloor .
+\]
+For $\phi,\psi$ first round $S f(P_{j+a}/P_j)$ upward to $U$,
+then use $1+\lfloor U B_j^2/(L P_j)\rfloor$. For the eighth roots
+the floor of the exact root of a nonnegative rational equals the
+integer eighth root of its floor. Three successive integer square
+roots compute the latter. Integer comparisons give the strict
+bound above. Direct Pauli enumeration through four sites checks
+the syndrome calculation independently.
+
+\subsection{Arbitrary pure pairs}
+
+By local rotations write
+$v=c\ket{00}+s\ket{11}$ with $c=\cos\theta$, $s=\sin\theta$,
+$0\le\theta\le\pi/4$. In this subsection $t=t_0$. Put
+\[
+ u=\sqrt{\cos^2(2\theta)+t^2\sin^2(2\theta)},\quad
+ r=(1+t)/2,\quad b=(1-t)/2,\quad m=r^2+b^2,\quad z=rb.
+\]
+Thus $t\le u\le1$. The eigenvalues of $N(\proj v)$ are
+$A=(m+tu)/2$, $B=(m-tu)/2$ on the even space and $z,z$ on the
+odd space. Use
+\[
+ e_+=\cos\gamma\ket{00}+\sin\gamma\ket{11},\qquad
+ e_-=-\sin\gamma\ket{00}+\cos\gamma\ket{11},
+\]
+where $\cos(2\gamma)=\cos(2\theta)/u$ and
+$\sin(2\gamma)=t\sin(2\theta)/u$.
+Set
+\[
+ U=\frac{(1+u)(u+t)}{2(1+t)u},\qquad
+ V=\frac{(1-u)(u+t)}{2(1-t)u},\qquad
+ J=\frac{t^2(1-u^2)(u^2-t^2)}{u^2}.
+\]
+
+On $v^\perp$ the basis
+$\ket{01},\ket{10},v'=-s\ket{00}+c\ket{11}$ diagonalizes
+$K_v(f)$ for all three weights. Its eigenvalues are $O_f,O_f,E_f$,
+where
+\begin{align}
+ O_f={}&(rt)^2\left[
+  \frac U A f(z/A)+\frac{1-U}B f(z/B)\right]\nonumber\\
+ &+\frac{(bt)^2}{z}\left[V f(A/z)+(1-V)f(B/z)\right],
+ \label{eq:odd}\\
+ E_f={}&\frac{J f(1)}4\left(\frac1A+\frac1B\right)
+ +\frac{t^4}{4}\left[
+ \frac{(1/u+1)^2}{A} f(B/A)+
+ \frac{(1/u-1)^2}{B} f(A/B)\right].\label{eq:even}
+\end{align}
+For example, before the even rotation,
+\[
+ C_{\ket{01}}=rt\ket{01}\bra v
+       +bt(s\ket{00}+c\ket{11})\bra{10}.
+\]
+Its two pieces give the squared overlaps $U$ and $V$ with $e_+$.
+Exchanging the two bits gives disjoint entries for $C_{\ket{10}}$.
+For $v'$ only the even block is present, equal to
+\[
+       \begin{pmatrix}-sct&-s^2t^2\\ c^2t^2&sct\end{pmatrix}
+\]
+in the original basis. In the rotated basis each squared diagonal
+entry is $J/4$ and the lower and upper off-diagonal magnitudes are
+$t^2(1/u+1)/2$ and $t^2(1/u-1)/2$. This proves
+\eqref{eq:odd}--\eqref{eq:even}, including the factor $f(1)$
+on the diagonal.
+
+\smallskip
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Weight & Upper bound on $O_f$ & Upper bound on $E_f$\\
+\midrule
+$\phi$ & .953392 & .953613\\
+$\psi$ & .687191 & .687438\\
+$f_0$ & .456430 & .456518\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+
+These outward bounds use 512 equal rational intervals for $u$.
+On each interval replace each nonnegative factor by its maximum
+and each positive denominator by its minimum. For the complements
+use the factorizations
+\[
+  1-U=\frac{(1-u)(u-t)}{2(1+t)u},\qquad
+  1-V=\frac{(1+u)(u-t)}{2(1-t)u}.
+\]
+All weights are nonincreasing, so evaluate them at the lower
+ratio endpoints, with the same integer upper bounds as for the
+graph calculation. The finite calculation in \texttt{pairs.py}
+covers all $u$, including both endpoints. As a separate test it
+computes the physical maps by averaging the sixteen Pauli errors
+at 33 angles. This last test uses floating point.
+
+\subsection{Attainment}
+
+\begin{proof}[Proof of Theorem~\ref{th:sharp}]
+Take the two GHZ phases in the statement. For a word $x$ of eight
+bits put $p_x=r^{8-|x|}b^{|x|}$ and write $\bar x$ for its complement.
+The ratio of this pair is the rational number
+\begin{equation}\label{eq:ghz}
+ R_8=\sum_x\frac{(p_x-p_{\bar x})^2}{4(p_x+p_{\bar x})}
+       +\frac{t_0^{16}}{2(p_{0^8}+p_{1^8})}.
+\end{equation}
+Indeed the two output matrices have diagonal entries
+$(p_x+p_{\bar x})/2$ and $(p_x-p_{\bar x})/2$, respectively.
+Only the two constant words are coupled off the diagonal.
+In their plus and minus basis the transition has off-diagonal
+entries $(p_{0^8}-p_{1^8}\pm t_0^8)/2$ up to signs, and the sum
+of the two eigenvalues is $p_{0^8}+p_{1^8}$. This gives
+\eqref{eq:ghz}. Rational comparison gives the interval in the
+theorem. The plus state is a stabilizer state, also obtained
+from the star graph by applying Hadamards on the leaves.
+
+The one-block calculations above bound every single perpendicular
+factor by $R_8$. On two or more perpendicular factors
+Proposition~\ref{prop:product} gives at most $0.482162<R_8$.
+The remaining summand is excluded by $w\perp v$. The argument
+works on every superposition of summands.
+
+For smaller multipliers the ratio cannot increase. Indeed
+$R(v,w)$ is the supremum over nonzero matrices $T$ of
+\[
+   \frac{|\tr C_w^*T|^2}{\tr N(\proj v)(T^*T+TT^*)},
+\]
+by equality in weighted Cauchy--Schwarz. Pulling $T$ back through
+an additional channel preserves the numerator and can only
+decrease the denominator by the unital Schwarz inequality.
+This proves the assertion and completes Theorem~\ref{th:bell}.
+\end{proof}
+
+\lead{Why the size of a factor matters.}
+Formula \eqref{eq:ghz} holds with eight replaced by a general
+length $s$ and exponent $2s$ on the last numerator. The sum equals
+$1/2-\sum_x p_xp_{\bar x}/(p_x+p_{\bar x})$. Its subtracted term
+is bounded by $(2\sqrt{rb})^s/2$ and the final term by
+$(t_0^2/r)^s/2$. Both tend to zero. These longer single factors
+explain why the finite optimum gives no uniform gap from $1/2$
+for all stabilizer inputs. The one-vector hypotheses of
+Theorems~\ref{th:bell} and~\ref{th:occ} also leave arbitrary
+entangled inputs outside their scope. In particular none of the
+bounds decides whether the channel at $q_0$ can transmit without
+assistance.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Aharodni}
+M.~Aharodni, \emph{A sharp antidegradability threshold for
+permutation-averaged blocks of depolarizing channels},
+\href{https://github.com/jpbruneton/open_quantum_problems/issues/237}{C11 submission 237}
+(2026).
+
+\bibitem{Goel}
+D.~Goel, \emph{A universal quadratic criterion and three-use witness
+prove positive depolarizing capacity and dimension-free distillation},
+\href{https://hexagonmath.org/pdf/2612.01781v1}{Hexagon 2612.01781v1}
+(2026), Sections 2--3.
+
+\bibitem{OQEC}
+D.~W.~Kribs, R.~Laflamme, D.~Poulin and M.~Lesosky,
+\emph{Operator quantum error correction},
+\href{https://arxiv.org/abs/quant-ph/0504189}{Quantum Inf.\ Comput.\
+\textbf{6} (2006), 383--399}.
+
+\bibitem{Symmetric}
+Open Physics, \emph{When can two qubit channels transmit together?
+Capacity tests and symmetric extensions},
+\href{https://github.com/nazeeh111/open-physics/blob/main/problems/qubit-capacity/paper/symmetric.tex}
+{section on symmetric codes}, research draft (2026).
+
+\bibitem{Threshold}
+Open Physics, \emph{Positive quantum capacity at total Pauli error
+0.2214489}, \href{https://github.com/nazeeh111/open-physics/tree/main/problems/qubit-capacity/transition}
+{research draft and certificate} (2027).
+
+\bibitem{Occupancy}
+Open Physics, \emph{Quantum capacity from the probability of
+reaching a protected subspace}, companion research draft (2027),
+Theorems 1 and 2 and Lemma 16.
+
+\bibitem{VDD}
+M.~Van den Nest, J.~Dehaene and B.~De Moor,
+\emph{Graphical description of the action of local Clifford transformations
+on graph states}, \href{https://arxiv.org/abs/quant-ph/0308151}
+{Phys.\ Rev.\ A \textbf{69} (2004), 022316}.
+\end{thebibliography}
+\end{document}
