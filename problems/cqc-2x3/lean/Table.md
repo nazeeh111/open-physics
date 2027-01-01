@@ -4,7 +4,7 @@
 
 The input is a fixed collection of integers and subdivision trees. The test takes no state, no basis and no continuous parameter. Lean proves that a successful result supplies the rectangle estimates used in the proof. **Certifying that result inside Lean is a separate task.**
 
-**Current kernel coverage.** The [two developments together](Combined.md) prove both tests on 21 distinct addresses. The [equivalence `Combined.remaining`](certificates/CQC/StripUnion.lean) and [cardinality theorem](certificates/CQC/StripAtlas.lean) leave exactly 1,732. The [combined replay](Combined.md#continuing-the-finite-proof) can request a half-open interval while reusing all completed rows.
+**Current kernel coverage.** The [hosted proof](Hosted.md) verifies both tests at 327 distinct addresses. The [equivalence `RestoredRows.remaining`](certificates/hosted/RestoredRows.lean) leaves exactly 1,426. The [26-row subcover](Filled.md) has a separate replay from source. The earlier [combined replay](Combined.md#continuing-the-finite-proof) can request a half-open interval and reuses its own 21 rows.
 
 ## What one row means
 

@@ -20,7 +20,7 @@ The title [Complementary correlations near a pure marginal](https://hexagonmath.
 
 By 28 December the [Lean application](lean/PhysicalReplay.md) had discharged the 77 fixed comparisons and reduced the unrestricted claim to one calculation on the [archived tables](lean/Table.md). The independent integer checks passed. The unrestricted Lean result still has that calculation as a hypothesis. The catalogue review above predates these Lean proofs.
 
-The [combined formalization](lean/Combined.md) now proves both tests on 21 distinct rows. It reuses the seven earlier proofs and the [band proof](lean/Band.md). The two parallel developments overlap. The remaining 1,732 rows are explicit premises for the unrestricted Lean application. These figures concern the current table proof and leave the scope of the paper unchanged.
+The [combined formalization](lean/Combined.md) joined 21 distinct rows, including the seven earlier proofs and the [band proof](lean/Band.md). The [extension to 26 rows](lean/Filled.md) adds addresses 1292 through 1296. On 1 January 2027 the [single-environment join](https://github.com/nazeeh111/open-physics/actions/runs/53086465131) checked [327 pairs of tests](lean/Hosted.md), including all 26. The unrestricted Lean theorem retains a finite assumption for 1,426 rows. This counts distinct entries in the proof table, independently of the number of states satisfying each regional theorem.
 
 ## What the cited results establish
 

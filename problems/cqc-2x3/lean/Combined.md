@@ -1,6 +1,8 @@
 # Where the two measurements leave a gap
 
-[Unrestricted preprint](../paper/cover.pdf) · [Five-page verification note](../paper/verification.pdf) · [Rank-two example](Band.md) · [Measurement theorem](certificates/CQC/StripUnion.lean) · [Run the checks](#reproduction)
+[Unrestricted preprint](../paper/cover.pdf) · [Original verification note](https://github.com/nazeeh111/open-physics/blob/14cc33c5a2e43307737b53da475c5749d53b1f51/problems/cqc-2x3/paper/verification.pdf) · [Rank-two example](Band.md) · [Measurement theorem](certificates/CQC/StripUnion.lean) · [Run the checks](#reproduction)
+
+**Earlier stage.** This page reproduces the 21-row argument. The [26-row proof](Filled.md) includes these rectangles, fills the intervening strip and is part of the [327-row result](Hosted.md).
 
 **Two probabilities locate the state in this picture.** Let $p$ and $q$ be the probabilities of Alice's first outcome in her two bases. Score the outcomes $+1,-1$ and sort the absolute means,
 
@@ -75,7 +77,7 @@ An address is the zero-based index of a row of the [finite table](Table.md). Eac
 
 The [geometry proof](certificates/CQC/StripAtlas.lean) reads each rectangle at its address. The [assembly](certificates/CQC/StripGroup.lean) reuses the earlier decisions. Row 1281 combines the [first](certificates/CQC/StripLeft.lean) and [second](certificates/CQC/StripRight.lean) parts of its matrix test with the [disk decision](certificates/CQC/ProofDisk1281.lean) from the other development. A separate [map check](certificates/combined_map.py) compares membership in the two unions on every open cell, edge and vertex of their common grid, using integer coordinates.
 
-**What remains for unrestricted Lean.** The theorem `Combined.remaining` is an equivalence. The original test passes if and only if both tests pass on every address outside the selected set. The [cardinality proof](certificates/CQC/StripAtlas.lean) gives exactly **1,732 addresses**. The [computer-assisted paper](../paper/cover.pdf) covers the full state space. The [independent integer calculations](Table.md) and the [compiled disk calculations](DiskArchive.md) cover the entire archive. Those results do not discharge this hypothesis in Lean. A declaration can depend only on the standard Lean axioms and still have an explicit hypothesis.
+**Residual at this stage.** The theorem `Combined.remaining` is an equivalence. The original test passes if and only if both tests pass on every address outside the selected set. The [cardinality proof](certificates/CQC/StripAtlas.lean) gives exactly **1,732 addresses**. The [computer-assisted paper](../paper/cover.pdf) covers the full state space. The [independent integer calculations](Table.md) and the [compiled disk calculations](DiskArchive.md) cover the entire archive. Those results do not discharge this hypothesis in Lean. A declaration can depend only on the standard Lean axioms and still have an explicit hypothesis.
 
 ## Reproduction
 
