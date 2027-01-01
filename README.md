@@ -236,6 +236,14 @@ A [joint spectral bound](problems/cqc-2x3/paper/tail.pdf) proves the sign at joi
 
 [P2 · Statement](RESEARCH_PLAN.md#p2) · [Proofs and scope](problems/cqc-2x3/README.md) · [Exact checks](problems/cqc-2x3/checks/README.md) · [Lean 4 coverage](problems/cqc-2x3/lean/README.md) · [LaTeX and certificates](problems/cqc-2x3/paper/arxiv/complementary.tar.gz) · [Uniform bound and certificates](problems/cqc-2x3/paper/arxiv/biases.tar.gz) · [Mixed moments and certificates](problems/cqc-2x3/paper/arxiv/moments.tar.gz) · [Qutrit marginal proofs and checks](problems/cqc-2x3/paper/arxiv/marginal.tar.gz) · [One nearly uniform readout](problems/cqc-2x3/paper/arxiv/balance.tar.gz) · [Weighted information bounds](problems/cqc-2x3/paper/arxiv/hidden.tar.gz) · [Spectral test and examples](problems/cqc-2x3/paper/arxiv/separation.tar.gz) · [Complex squares and certificates](problems/cqc-2x3/paper/arxiv/square.tar.gz) · [Qutrit planes and checks](problems/cqc-2x3/paper/arxiv/twin.tar.gz) · [Odd trials and certificates](problems/cqc-2x3/paper/arxiv/odd.tar.gz) · [Fourth-power bound and certificates](problems/cqc-2x3/paper/arxiv/rotation.tar.gz) · [Binary mixing and orientations](problems/cqc-2x3/paper/arxiv/flag.tar.gz) · [Joint spectral bound](problems/cqc-2x3/paper/arxiv/tail.tar.gz) · [Purification bound](problems/cqc-2x3/paper/arxiv/lift.tar.gz)
 
+## How few rays force a Kochen–Specker contradiction?
+
+In three dimensions, try to mark exactly one ray in every orthogonal triple while never marking a perpendicular pair. The [six-case proof](problems/kochen-specker/UPPER.md) shows why the 31 rays of Conway and Kochen defeat every attempt.
+
+The independent calculation here rules out sets through 25 rays. **The unrestricted minimum remains open between 26 and 31.** The [audit of the provisional bound of 29](problems/kochen-specker/AUDIT.md) separates the checked graphs from the question of whether the search covered every possibility.
+
+[Results and diagram](problems/kochen-specker/README.md) · [Proof through 25](problems/kochen-specker/LOWER.md) · [Reproduce the checks](problems/kochen-specker/RUN.md)
+
 ## Research queue
 
 - [P4 · Universal saddle-center birth of cycler families](RESEARCH_PLAN.md#p4)
@@ -272,6 +280,7 @@ The public arguments below cover the stated questions. The links distinguish the
 - `problems/seven-qubit-qutrit/` holds the necessary conditions, sharp deletion theorem, exact certificates and formal proofs.
 - `problems/two-copy-cloning/` holds the unrestricted bounds, restricted optima, strategies and formal checks.
 - `problems/yang-mills-existence-mass-gap/` holds the manuscripts, numerical checks and Lean scope for the Yang–Mills investigation.
+- [Kochen–Specker sets](problems/kochen-specker/README.md) include an illustrated 31-ray proof, certified exclusions and exact results for restricted families.
 - `RESEARCH_PLAN.md` records the target index and the status of each investigation.
 
 Each claim is tied to a paper, a script or a certificate. The problem README states what remains open.

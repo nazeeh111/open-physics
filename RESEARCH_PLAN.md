@@ -111,6 +111,12 @@ The original paper already gave polynomial measurement bounds via sums of basis 
 
 Physics Commons closed the proposal on 21 December 2026. [Schuture’s review](https://github.com/OpenRSI-Foundation/physics-commons/issues/4138#issuecomment-7920076756) gives the finite reduction to divisors and specified-pair tests. The [preprint](problems/multivariable-qsp/paper/projection.pdf) fixes the shift and proves a sharp bound on the candidate list. It gives exact recovery for algebraic inputs and an obstruction that excludes all partners of one norm-completable polynomial. The [Lean proofs](problems/multivariable-qsp/lean/README.md) establish the single-entry equivalence by both greedy reduction and an independent branching search. They also verify the norm identity and impossibility at every length for the bidegree $(2,2)$ example. The [solver and verifier](problems/multivariable-qsp/checks/README.md) implement the smaller list and replay its certificates. The separate request in [A48](https://open-quantum-problems.vercel.app/p/A48) for a nonalgorithmic description of all pairs remains open here. [Statement comparison and credits](problems/multivariable-qsp/PRIOR.md).
 
+## Minimum real Kochen–Specker sets in three dimensions
+
+Find the smallest family of distinct lines through the origin that admits no choice of exactly one line from every orthogonal triple with at most one chosen line in each perpendicular pair. Count opposite directions once.
+
+The [proofs and checks](problems/kochen-specker/README.md) give independent bounds of 26 and 31. The [audit](problems/kochen-specker/AUDIT.md) explains why verifying individual obstructions does not certify the entire search. A resolution needs both an exact construction and complete exclusions at every smaller order.
+
 ## External proof review
 
 | ID | Research target | Scope of the external claim |
