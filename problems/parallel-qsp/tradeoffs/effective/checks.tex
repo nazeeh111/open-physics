@@ -1,0 +1,115 @@
+\section{Exact computation and checks}\label{checks}
+
+For rational $B=p/s$ with positive integers $p>s$, set
+$A=p+s$, $b=p-s$. The function $W$ is $(A+bx)/(2s)$.
+To compute $\norm{V^h x^j W^l}$, check $-1,0,1$ and
+the roots in $(-1,1)$ of
+\[
+        (h+j+l)b x^2-\big((j+l)b-(j+h)A\big)x-jA=0 .
+\]
+This equation results from clearing the denominators
+of the log derivative away from the zeros. All the
+moduli at these candidates are real quadratic numbers.
+
+\subsection{Comparisons}
+The program \texttt{software/family.py} represents
+a candidate by $(a+b\sqrt d)/c$ for integers
+$a,b,c,d$, $c>0$ and $d\ge0$. Products and powers within
+the same field use integer arithmetic. To compare two
+numbers in different fields, clear the denominators.
+For the sign of $A+B\sqrt d+C\sqrt f$, first compute
+the signs of $A+B\sqrt d$ and $C\sqrt f$. If they are
+opposite, compare their squares. This reduces the problem
+to one radical. Use the same rule for that radical,
+squaring only when the signs are opposite.
+The number of comparisons for the search in
+Theorem~\ref{minimum} does not include finding a
+suitable $B$. The integer sizes and time per comparison
+can grow with the degrees.
+
+\input{data}
+\begin{table}[htb]
+\caption{Exact minima displayed by truncation to ten
+decimal places. An optimal marked factor uses the
+listed number $j$ of central roots.}
+\label{tab:examples}
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & $k$ & $q$ & $Q$ & $B$ & $j$ & $K_k(P)$\\
+\midrule
+\exampleRows
+\bottomrule
+\end{tabular}
+\end{table}
+For example the two factors in the first row of
+Table~\ref{tab:examples} may be chosen as
+$VxW^{110}$ and $x^{55}W^{57}$. The first peaks at
+\[
+                x=\frac{-43981+\sqrt{25679074281}}{178976}
+\]
+and the second at $1$. In the second row the allocation
+in Figure~\ref{fig:cost} gives $Vx^9W^{1014}$ and
+$x^{503}W^{521}$. The first now peaks at $-1$.
+
+\input{plot}
+
+\subsection{Independent enclosures}
+The script \texttt{software/table.py} checks each
+displayed ratio by a separate scan over all indices
+in \eqref{objective}. On each half of $I$ use $x=u$
+or $x=-u$, $0\le u\le1$. The log derivative in $u$
+is nonincreasing. Bisection with rational comparisons
+encloses a maximum between two consecutive dyadic
+points, including the case of a boundary maximum.
+At the two points evaluate the three nonnegative
+factors $V^h,|x|^j,W^l$. The larger of the two products
+is a lower bound, and the product of the three separate
+larger values is an upper bound by monotonicity.
+The larger of the two half-interval enclosures, taken
+endpoint by endpoint, bounds the norm.
+
+For each row the upper bound of one objective value
+is strictly smaller than the lower bounds of all
+other values. After taking the power and multiplying
+as in \eqref{answer}, the lower and upper bounds
+truncate to the same entry. The checks also reproduce
+the coordinates of Figure~\ref{fig:cost}.
+
+The program \texttt{software/check.py} additionally
+enumerates $10{,}067$ labeled allocations in four small
+problems and compares the enclosures of their minima
+with the allocations from the solver. Each allocation
+assigns counts at the three locations to labeled
+factors of degree $q$. Copies at one location are
+indistinguishable. The checks also include $4{,}005$
+prescribed cuts of lists with integer entries, $4{,}602$
+degree trees and $144$ comparisons of the terminal
+log derivative on lists stored by multiplicity.
+For the latter use
+\[
+        (1-x)^m(1+x/R)^{2R^2+3}(1-x/R)^{R^2+5},
+        \quad m\in\{1,3,7,23\},\quad
+             R\in\{10^6,10^9,10^{15}\}.
+\]
+In each of four prescribed cuts, for the full product
+and both children the log derivative in $u=1-x$ at
+$u=2r$ is strictly negative. Concavity then confines
+the maxima to $J$ as predicted by Lemma~\ref{localize}
+with $b=4$. These finite calculations supplement
+the analytic proofs.
+
+\subsection{The raised point in Figure~\ref{fig:raised}}
+The program \texttt{software/compact.py} brackets $w$
+between two consecutive multiples of $2^{-64}$ by
+integer power comparisons, since
+$w^N=(d/A)^r(1-d/(R+1))^N$ is rational in the examples.
+It verifies $0<u<A$ and the strict comparison of the
+marked factor's norm on $I$ with its modulus at $z_*$.
+For $R=16$, $k=2$, $A=1/2$ the height and ratio
+truncate to $0.39029172$ and $3.22204869$ respectively.
+The same enclosures determine all plotted coordinates
+by rounding to five decimal places in centimeters.
+The program checks three further examples with
+$(R,k,A)$ equal to $(36,3,1/2)$, $(64,5,1/3)$ and
+$(100,2,1/4)$.

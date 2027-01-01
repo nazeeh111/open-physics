@@ -128,6 +128,16 @@ The fixed-width bounds for real roots have different powers from the joint limit
 
 The [sorting theorem](distance/README.md#several-markers-near-one-endpoint) checks a precise range of positions for a few roots close to the left end and bounds on every other root. In one example, eleven ordinary roots share the same ratio $9/7$ of endpoint distances, and two roots close to the left end can suppress that larger value. Three slots of cap six force one ordinary root to remain outside those two slots. The least cost is $9/7$. Raise the cap to seven and the cost falls to one. The paper gives counterexamples outside the assumptions.
 
+## Which roots matter?
+
+**A root a thousand units away.** If $t$ is any root, count it with weight $1/(1+|t|)^2$. Add one to the sum and call it $M$. With a million roots of modulus 1,000, $M$ is still below two. For [two real-root factors](effective/README.md) the sharp worst power of $M$ is one half. The [complex-root bound](compression/README.md) gives $K_2\le C M^{1-c}$ for absolute $C,c>0$. A few exceptional roots can make the square-root scale necessary.
+
+**Roots at regular intervals.** With $n=64$, put one real root at the middle of each of 64 equal subintervals. A [two-exchange split](quantiles/README.md) cuts the norm ratio from 16.737049 to 1.210205. More generally, if the counts in all intervals match a Jacobi-type density up to the stated multiplicative bounds and an additive error of order $k$, the cost per factor stays bounded. The optional search can use the roots alone. Its full computation can be expensive.
+
+**Equal projections, different heights.** Put eight roots in the [band example](curves/README.md). There are 35 unordered balanced splits. The best cost is about 3.541. Now add the same nonnegative function to each squared distance. The function can vary with position. Measure the ratio again, with the new full norm in the denominator. The same split keeps the ratio below 4.029 for every bounded function, even if no ceiling is prescribed. This changes the geometry of the norm test. It need not preserve a quantum response. The [displaced-root estimate](displaced/README.md) allows further height patterns under a local count condition.
+
+**Why independent real replacements can mislead.** In a [degree-20 example](transport/README.md) every original assignment has cost one. At one phase of a simultaneous real replacement, two labels must be separated with probability at least 26.31 percent. Each separated assignment costs more than 103. Minimizing the cost of each real instance without those probability constraints cannot justify the comparison.
+
 ## Does root geometry help?
 
 Yes. The number and location of the roots both matter.

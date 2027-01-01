@@ -1,0 +1,91 @@
+\section{Interpretation and reproducible checks}
+\label{sec:checks}
+
+\subsection{Two parallel factors}
+
+For $n=2q$ consider the normalized response
+$\mathcal R=|P|^2/\|P\|_I^2$. Conversely every real polynomial
+of degree $4q$, nonnegative on the real line and of norm one
+on $I$, has this form. Select one zero from each conjugate
+pair and half of each real multiplicity. Individual conjugations
+preserve all real moduli. Thus splitting $P$ into two degree-$q$
+polynomials is equivalent, in cost, to factoring $\mathcal R$
+as a product of two squared moduli under the same degree cap.
+
+In the direct experiment of Martyn, Rossi, Cheng, Liu and Chuang
+\cite[Theorem~3.2 and (32)]{Martyn}, the separate normalizations
+for a split of cost $K$ divide the ideal expectation
+$\operatorname{tr}(\rho^2\mathcal R(\rho))$ by $K^2$.
+Here $\rho$ is a density matrix, and we assume the two normalized
+amplitudes can be implemented with the stated signal access.
+The degree cap is still $q$ per amplitude, giving query depth
+$O(q)$ in that implementation. For independent observations
+in $[-1,1]$, the usual sufficient count for additive error
+$\epsilon$ and failure probability $\delta$ is
+$O(K^4\epsilon^{-2}\log(2/\delta))$.
+In particular the factor $K^4$ in this guarantee can be at
+most $C_s(1+n/R^2)^2$ for the class in
+Theorem~\ref{thm:radius} at fixed $s$. Muramatsu, Senda and
+Kawachi \cite{MSK} discuss numerical comparisons of measurement
+cost proxies for an entropy approximation. Our lower examples
+concern the normalization. They give no lower bound on the
+variance, necessary sample count or complexity of general
+quantum algorithms.
+
+\subsection{Certificates and finite tests}
+
+The accompanying programs use integer and rational arithmetic.
+In \texttt{witness.py} the exact polynomial from
+Section~\ref{sec:efflower} is represented by $n,R$ and the
+unique solution of \eqref{eq:shift}. For integer $R\ge13$ and
+$B\ge4$ the program isolates $a$ in an interval between adjacent
+dyadics and returns the optimal allocation and the rational
+base and exponent of $K_2$. It uses
+\[
+ \log B=(n-1)\operatorname{arctanh}\frac{2a}{1+R^2+a^2}
+\]
+at the solution. The positive series for $\operatorname{arctanh} y$
+has a tail after $j$ terms bounded by $y^{2j+1}/((2j+1)(1-y^2))$
+for $0\le y<1$. All bisection comparisons terminate.
+For rational $0<a\le1$ the inner ratio in \eqref{eq:shift}
+is strictly between one and two. The denominator of its
+$(n-1)$st power is at least $2^{n-1}$, larger than
+$(1+R^2)^2$, an upper bound on the denominator of $B^2$.
+At zero the comparison is immediate.
+
+The verifier accepts a certificate for specified parameters.
+The separate \texttt{check\_witness.py} compares brackets by
+direct exact powers for six moderate examples, exercises a
+larger compressed case and rejects twelve alterations.
+For Figure~\ref{fig:calibration} the bracket is
+\[
+           5530708947 < 2^{35}a < 5530708948.
+\]
+The drawing program uses floating point to propose ordinates
+for this example, then certifies them within $10^{-6}$ using
+rational powers at both bracket ends. It checks 257 values of $T_6$ for Figure~\ref{fig:peak}.
+
+Two further programs test the estimates in the proofs.
+\begin{itemize}
+\item \texttt{zoom.py} checks 16,044 count replacements, 54,316
+reference cases, the moment bounds in 87 signings, 144 examples
+with large linear term, three concentric examples with small $D$
+and twelve calibration brackets. The largest degree represented
+has 12,302 binary digits.
+\item \texttt{effective\_check.py} constructs 102 rational
+polynomials $W$ with prescribed extrema by integrating a
+derivative with real zeros. A coefficient bound certifies
+$|W-1|<1$ on the disk of radius twelve. For three powers of each
+polynomial the program uses an upper bound on $E$ and rational
+approximations to the scales in \eqref{eq:sharpradii}. It tests
+658 derivative inequalities and 1,316 clipping edges, including
+examples of each omission rule. Separate tests compare 5,080
+sign vectors on small Green matrices, check the resulting
+350 single-sign inequalities and 1,451 potential evaluations,
+and test 83,652 scalar inequalities for radial clipping.
+\end{itemize}
+
+These finite checks do not formalize the analytic proofs or implement
+the general construction. The argument gives no practical value of
+$c$. Without a restriction on $m$ the sharp power remains open
+between $1/2$ and $1-c$.

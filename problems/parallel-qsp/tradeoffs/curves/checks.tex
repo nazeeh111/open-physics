@@ -1,0 +1,150 @@
+\section{A geometric test and a finite optimum}\label{tool}
+
+\subsection{Testing the condition}
+For rational $D\ge1$, $\kappa\ge0$ and rational input pairs
+$(a_i,b_i^2)$, we can decide \eqref{pairwise} with two scans
+after sorting by $a_i$. At index $j$ the inequalities from
+the left reduce to
+\[
+              \max_{i<j}(b_i+\kappa a_i)
+                       \le D b_j+\kappa a_j .
+\]
+Retain a maximizing index and then update it to include $j$.
+The reversed order with coordinates $-a_j$ treats the other
+direction. This includes all ties without merging occurrences.
+Each comparison involves two square roots and a rational number.
+For example, to test $\sqrt u>\sqrt v+c$ with $c\ge0$, require
+$u-v-c^2>0$ and $(u-v-c^2)^2>4c^2v$. For $c<0$ move the
+rational term to the other side, keeping track of strictness.
+Thus the two scans take $O(n)$ arithmetic operations on numbers
+of bit length at most a constant multiple of the input coordinate
+and parameter lengths. Identical occurrences may be processed
+once.
+
+The ancillary program \texttt{band.py} brackets the least feasible
+slope, when it is at most one, by dyadic bisection. A failing
+comparison gives an explicit ordered pair. An upper endpoint of
+one leaves the strict cutoff unresolved at that precision.
+On a growing family, a uniform application of Theorem~\ref{main}
+requires common bounds on $D$ and $\kappa<1$.
+This test alone gives no finite norm certificate.
+
+\subsection{A complete enumeration}
+Figure~\ref{bandfigure} uses the following data, in order.
+\[
+\begin{array}{c|rrrrrrrr}
+ i&1&2&3&4&5&6&7&8\\ \hline
+ a_i&-1&-3/4&-1/2&0&0&1/2&3/4&1\\
+ b_i&0&1/8&3/16&1/4&1/2&1/4&1/12&0
+\end{array}
+\]
+At $D=2$ the least possible $\kappa$ is $1/2$, by the height
+$1/2$ over zero and height zero at one. To see feasibility,
+use $g(x)=(1-|x|)_+/2$ in \eqref{band}. At $D=1$ the two
+different heights above zero would exclude every slope.
+
+Take four roots per factor and require the first factor to
+contain index one. The program \texttt{choice.py} checks
+all $\binom73=35$ possibilities. The first two rows below
+are the best and second best, with strict inequalities to
+each subsequent rank. The last two are direct comparisons.
+The costs are rounded to six decimal places.
+\[
+\begin{array}{lcr}
+\text{Assignment}&\text{First factor}&\text{Cost}\\ \hline
+\text{Optimal}&1,4,5,8&3.540612\\
+\text{Second}&1,3,6,8&4.555455\\
+\text{Alternating}&1,3,5,7&21.068334\\
+\text{Consecutive}&1,2,3,4&879.203575
+\end{array}
+\]
+
+For a continuous check use $x=2t-1$ and multiply the squared
+moduli in rational arithmetic. Their coefficient arrays give
+an exact check of the product identity. Convert each polynomial
+to Bernstein form on $[0,1]$. The largest coefficient bounds the
+maximum above because the basis polynomials are nonnegative
+and sum to one. Endpoint evaluations bound it below.
+Repeatedly bisect an interval of greatest upper bound
+by the de Casteljau recursion. The program requires relative
+width at most $2^{-60}$ for every squared norm. Comparing
+lower and upper quotients proves the two strict ranks. A
+separate run of the factorizer in \cite{Software} checked all
+$70$ labeled rows and returned the same optimum.
+
+For the exact response and a bounded independent observation in
+$[-K^2,K^2]$ with the desired mean, Hoeffding's inequality
+\cite{Hoeffding} gives a sufficient count
+$\lceil 3200 K^4\log 40\rceil$ at absolute error $1/40$ and
+failure probability $1/20$. The optimal split gives
+$1{,}855{,}059$. The checker encloses $\log40=5\log2+\log(5/4)$
+by the positive series for twice the inverse hyperbolic tangent
+at $1/3$ and $1/9$, with a geometric bound for each tail.
+This verifies the integer ceiling, conditional on the stated
+readout.
+
+One cannot demand that a single assignment minimize the
+cost for each individual lift. Take height $5/24$ just
+at $x=-5/6$ and zero elsewhere. The new unique optimum
+up to exchange is $1,3,6,8$ with cost between $1.570462$
+and $1.570463$. The old optimum now costs between $1.619695$
+and $1.619696$. For each factor the squared maximum is the
+larger of the original squared maximum and one rational
+evaluation. The same program checks all $35$ comparisons.
+
+\input{robust}
+
+\subsection{Testing the proof ingredients}
+The program \texttt{pcheck.py} checks the two failures of
+simple projection and transfer in Section~\ref{gsign}.
+It also verifies $1{,}188$ distance identities and $19{,}956$
+shift comparisons in rational arithmetic. For the example in
+Section~\ref{heightsharp} it encloses the nonrational parameter
+between dyadic numbers in $34$ degrees and compares all
+$2{,}982$ choices in the smaller cases.
+
+\subsection{Finite curvature checks}\label{cchecks}
+The program \texttt{software/curvature.py} uses rational
+arithmetic to check $1{,}020$ raised chord comparisons,
+$28$ choices of local margins, and $30$ instances of the
+obstruction in Section~\ref{cthreshold}. It also checks $36$
+signed grid and midpoint refinement examples. The grid
+checks use sampled evaluation points. The midpoint error
+bound on the full interval follows from Section~\ref{cgrids}.
+
+In $25$ examples of Section~\ref{clines} with two lines and
+degree up to $2^{50}$, the program takes a rational ratio $R$
+with $n/8<R^{n-1}\le n/4$. Write $\xi=(R-1)/(R+1)$.
+The real displacement is $\xi$, the cloud displacement is
+$(1+h_0^2)\xi$, and the squared height is
+$h_0^2(1-(1+h_0^2)\xi^2)$ for one of five positive rational
+values $h_0$. Both ordinary ratios are exactly $R$.
+The checks verify the localized curvature estimate and the
+inequalities giving full norm one. Placing all cloud roots
+and one real ordinary root together attains log cost
+$(n/2)\log R$ in these cases. These calculations use a
+finite positive series for $\log u$ in powers of $1-1/u$
+after reducing to $1\le u\le2$, with bounds for truncation
+and integer rounding. The asymptotic arguments do not depend
+on the finite checks.
+
+\subsection{Heights and comparisons}
+The program \texttt{liftcheck.py} uses exact integers and
+rationals. It checks the finite version of \eqref{levelformula}
+on $28{,}125$ lifts, verifies the radial sign bound and
+the vertical comparison, and tests the tied-height
+constructions. For $35$ tests of \eqref{remote-threshold}
+the largest example uses a degree with $534$ bits.
+The program \texttt{tail.py} checks the cutoff for the
+eight-site data in all $35$ splits. The tests in
+\texttt{test\_higher.py} verify instances of the strict
+four-site separation in Section~\ref{rbhigher}.
+They concern the common lift and give no new sample lower bound.
+
+\input{formal}
+The program \texttt{ellipse.py} checks $133$ points on
+the Chebyshev levels of Section~\ref{sitesharp} by interval
+recurrences through degree $64{,}064$. It tests witnesses
+without estimating the maxima over the whole level.
+The rational tests in \texttt{coordinate.py} check the
+margins and matrix changes in Section~\ref{trbarrier}.

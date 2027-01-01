@@ -1,0 +1,101 @@
+\section{Exact checks and a finite use of the construction}\label{trfinite}
+
+\subsection{An example using rational arithmetic}
+Figure~\ref{trpicture} illustrates the mechanism in
+Proposition~\ref{trmom}. We use rational data close to
+the analytic family so that no trigonometric evaluations
+are necessary. Here
+\[
+ P(x)=(x-\ii/17100)^{19}(x-2-\ii/300),\qquad
+ \xi=\frac{1+\ii s}{1-\ii s},\qquad s=1/450 .
+\]
+Thus $Q_\xi=\Re P-s^{-1}\Im P$ on the line. The original
+cost is one for every split since $-1$ is a common maximizer.
+The program \texttt{arc.py} isolates the 20 real zeros by
+opposite signs in disjoint rational intervals. It evaluates
+the probabilities at the two extreme roots by bounding the
+rational functions on these intervals. For the block
+containing $2+\ii/300$ and nine of the other labels, the
+probability of including $t_\pm$ is $w_\pm+9(1-w_\pm)/19$.
+The separation probability is at least $0.26315740$.
+
+The full norm is between $0.03874371$ and $0.03874372$.
+For a separated split, endpoint evaluations as in the proof
+of Proposition~\ref{trmom} give cost above $103.069$.
+Putting the two extreme roots and the eight leftmost remaining
+roots together gives a cost between $2.11819788$ and $2.11819789$.
+For each factor of degree $k$ we replace these roots by bracket
+midpoints. If each root moves by at most $\varepsilon$,
+telescoping bounds the uniform error by $k3^{k-1}\varepsilon$,
+since all roots and midpoints lie in $[-2,2]$.
+The continuous norm check is described below.
+
+\input{figure}
+
+\subsection{Testing assignments without phase integration}
+The phase formula also gives a deterministic enclosure.
+For a monic polynomial $F$ with zeros in the closed upper
+half-plane and a positive integer $r$, define
+\[
+ A_\pm=\Re(F^r)\pm\Im(F^r),\qquad
+ H_r(F)=\max(\norm{A_+},\norm{A_-}).
+\]
+Both $A_\pm$ have only real zeros by the construction of
+Section~\ref{trclark} applied to $F^r$ at phases $\mp\ii$.
+Since $A_+^2+A_-^2=2|F|^{2r}$ on the real axis,
+\[
+         H_r(F)^2/2\le\norm F^{2r}\le H_r(F)^2 .
+\]
+In particular these tests converge with an explicit
+multiplicative guarantee. For a split $P=F_1F_2$, put
+\[
+          C_r=\left(\frac{H_r(F_1)H_r(F_2)}{H_r(P)}\right)^{1/r}.
+\]
+Then $2^{-1/r} C_r\le K\le 2^{1/(2r)}C_r$. Minimizing
+the projected product among candidate assignments gives
+a cost within $2^{1/r}$ of the best candidate because the
+denominator is common. The projections here are constructed
+separately for every block. This method does not require a
+compatible random split, nor does it reduce the number of
+candidate partitions.
+
+\subsection{A comparison on eight labelled roots}
+The input from \cite{Curves} is included as \texttt{band.json}.
+Its pairs $(a_i,b_i)$, in order, are
+\[
+ (-1,0),\ (-3/4,1/8),\ (-1/2,3/16),\ (0,1/4),\
+ (0,1/2),\ (1/2,1/4),\ (3/4,1/12),\ (1,0).
+\]
+The script \texttt{projections.py} checks all 35 unordered
+splits into two groups of four. The winning block containing
+label one is $\{1,4,5,8\}$. The same program compares with
+direct bounds on the squared modulus. For $r=8$ both rows
+certify the same unique winner.
+\[
+\begin{array}{lccc}
+\toprule
+ \text{Test} & \text{Winner cost} &
+ \text{Other costs at least} & \text{Final intervals}\\
+\midrule
+ \text{Two projections} &[3.3792760,3.8482812]&4.3490004&1508\\
+ \text{Squared modulus}&[3.5406118,3.5406119]&4.5554554&449\\
+\bottomrule
+\end{array}
+\]
+At $r=1$ the projected bounds do not separate the winner.
+The comparison illustrates the cost of increasing the degree
+to $r\deg F$. Direct verification gives a tighter interval
+with less subdivision here.
+
+All computations use integer and rational arithmetic.
+After $x=2u-1$ the programs bound the absolute norm by the
+largest absolute Bernstein coefficient and bound it below
+by endpoint values. Midpoint subdivision continues until all
+upper bounds lie within a factor $1+10^{-9}$ of a witnessed
+lower bound. The convex combination property of the Bernstein
+basis proves each upper bound on the whole subinterval.
+The projection identity is checked coefficient by coefficient
+against a product of squared distances. The supplemental
+tests in \texttt{check.py} check both Legendre inner products
+through degree 20 and include negative controls.
+These finite checks do not certify the asymptotic estimates.
