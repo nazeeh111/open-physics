@@ -73,12 +73,14 @@ The proof also gives a closed formula after arbitrary Pauli noise and a one-vari
 
 The [spin-zero reduction](paper/partitions.tex) leads to a particularly concrete remaining problem. At sizes $60000j$, the channel is specified by the four-row partition $j(45381,4873,4873,4873)$. Decide whether the maximum coherent information over normalized spin-zero projectors is sublinear in $j$. A [rank-two construction](paper/ranktwo.tex) gives a positive constant for every $j$. A positive rate needs linear growth.
 
-## Four further tests of the solo channel
+## Further tests of the solo channel
 
 A useful test must say which inputs or measurements it covers. These companion papers separate the restrictions and link to their own proof checks.
 
 | Question | Answer | Paper |
 |---|---|---|
+| Can three uses improve the Bell score at the proposed noise? | No. The optimum is exactly $15127/20000$. Every optimal fixed encoder uses a single site up to a change of basis. At a nearby threshold, a common estimate of all one- and two-site observables exists through 136 sites and fails at 137. | [Three-use optimum](readout/README.md) · [PDF](readout/main.pdf) |
+| How much must the receiver tell the sender to distill one ebit? | One reply suffices to approach the optimum, with unrestricted copies and free forward messages. At the proposed noise a strictly positive cost would prove zero solo capacity. The sign of the cost is open. | [Feedback cost](feedback/README.md) · [PDF](feedback/main.pdf) |
 | Can two product words transmit when all product overlap tests pass? | Yes. Two words of length 3,000 give about $0.000543$ nats of coherent information on a different Pauli channel. A proof covers a whole family near dephasing. | [Product words](words/README.md) · [PDF](words/main.pdf) |
 | Can a stabilizer code with many local checks work at the target? | Two classes of normalized code projectors are excluded at every length, including codes with arbitrary outer stabilizers on the specified inner blocks. | [Stabilizers](stabilizers/README.md) · [PDF](stabilizers/main.pdf) |
 | How far does the spin-zero reduction go? | On the span of any selection of projected Bell products for a fixed pairing, the coherent information of the normalized projector grows at most as $\sqrt n$. | [Paired inputs](pairs/README.md) · [PDF](pairs/main.pdf) |

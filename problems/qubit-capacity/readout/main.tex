@@ -1,0 +1,1602 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.14in,vmargin=1.1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Mint}{HTML}{DDF1EC}
+\definecolor{Sand}{HTML}{F8EADB}
+\definecolor{Mist}{HTML}{DAE4ED}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={Common lifts of Pauli observables and optimal fidelity on three qubits},
+pdfauthor={Open Physics},
+pdfsubject={Common linear lifts on three qubits and at Pauli degree two},
+pdfkeywords={depolarizing channel, Pauli noise, complementary channel, quantum estimation}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tc}{t_{\circ}}
+\newcommand{\qc}{q_{\circ}}
+\newcommand{\tp}{t_{\rm pair}}
+\newcommand{\qp}{q_{\rm pair}}
+\newcommand{\ph}{\varphi}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\title[Common lifts and three-qubit fidelity]{Common lifts of Pauli observables\\ and optimal fidelity on three qubits}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{depolarizing channel, Pauli noise, complementary channels, quantum Fisher information, measurement restrictions}
+\begin{document}
+\begin{abstract}
+Can one linear map on observables reproduce the receiver's means
+in the environment without increasing any second moment?
+For independent depolarizing noise we attain the sharp single-qubit
+threshold on all observables of three qubits, with no restriction on
+the input. A stability estimate gives the optimal fidelity $15127/20000$
+for sending half of a Bell pair through three uses at total Pauli
+error $4873/20000$. Equality requires using just one site for the
+logical qubit. For sums of
+one- and two-site terms at every length, the sharp Bloch multiplier
+is $0.6748071019796\ldots$. A sum over all pairs forces the normalized
+one-site marginal discrepancy to vanish as the length grows.
+At the single-qubit threshold the degree-two map exists exactly
+through 136 sites. We also give a semidefinite test for a stronger comparison on
+general Pauli channels. At Kraus rank three that comparison is
+equivalent to antidegradability.
+\end{abstract}
+\maketitle
+
+\section{What one map can reproduce}\label{sec:question}
+
+A channel sends a quantum system to a receiver while leaving a
+second system in the environment. If the receiver estimates an
+observable, how well can the environment match the estimate?
+The requirement here is that one choice of linear map work
+simultaneously for an entire space of observables.
+
+All spaces are finite dimensional. Let $V$ be an isometry from the
+input to $B\otimes E$. The channel $\Phi$ to the receiver $B$ and
+its complement $\Psi$ to the environment $E$ have trace adjoints
+\[
+ \Phi^*(X)=V^*(X\otimes I)V,\qquad \Psi^*(Y)=V^*(I\otimes Y)V .
+\]
+On a complex matrix subspace $\cS$ containing $I$ and closed under
+adjoints, a \emph{common lift} will mean a unital, adjoint-preserving,
+complex-linear map $L$ to matrices on $E$ satisfying
+\begin{equation}\label{eq:lift}
+ \Psi^*L(X)=\Phi^*(X),\qquad
+ \Psi^*(L(X)^2)\preceq\Phi^*(X^2)
+ \qquad (X=X^*\in\cS).
+\end{equation}
+The order $\preceq$ means that the difference is positive semidefinite.
+Consequently the estimate $L(X)$ is unbiased and has variance at
+most that of $X$ on every input. We do not require $L$ to be
+positive. Neither $X^2$ nor a product of two observables needs
+belong to $\cS$.
+
+For the qubit depolarizing channel we write
+\[
+ D_t(X)=tX+(1-t)\tr(X)I/2,\quad 0\le t\le1,\qquad q=3(1-t)/4 .
+\]
+The Bloch multiplier $t$ is the fraction of a traceless observable
+that survives. The total probability of a nonidentity Pauli error is
+$q$. In particular, \emph{larger} $t$ means \emph{less} noise.
+A Pauli word is a tensor product of $I,X,Y,Z$. Its support consists
+of its nonidentity positions and its weight is their number. A sum
+has Pauli degree at most two if it uses only words of weight at most two.
+
+For example, send half of a Bell pair through three uses at
+$q=4873/20000$. Theorem~\ref{th:optimal} shows that
+the highest possible fidelity is $15127/20000$. Every code attaining
+it places the logical qubit on one physical site.
+
+\clearpage
+\begin{theorem}\label{th:main}
+Let $\Phi=D_t^{\otimes n}$ and let $\tc$ be the positive root of
+$t^3+3t^2-t-1=0$.
+\begin{enumerate}
+\item For each $n=1,2,3$, a common lift on the full matrix space exists
+exactly for $t\le\tc=0.6751308705666\ldots$.
+\item A common lift on the space of Pauli degree at most two exists
+for every $n$ exactly for $t\le\tp$, where
+\begin{equation}\label{eq:bracket}
+ 0.67480710197962<\tp<0.67480710197964 .
+\end{equation}
+The maps may depend on $n$. At $\tp$ they can give
+equality in both parts of \eqref{eq:lift}.
+\item At $\tc$ the degree-two lift exists exactly for $n\le136$.
+\end{enumerate}
+\end{theorem}
+
+The corresponding error thresholds are
+$\qc=3(1-\tc)/4=0.243651847075\ldots$ and
+$\qp=3(1-\tp)/4=0.243894673515\ldots$.
+The error $4873/20000=0.24365$ falls just below both.
+A stability argument for the fidelity reaches this point from
+$\tc$, even though the lift fails at the sample error.
+Failure of \eqref{eq:lift} at a given length provides no code or
+strict violation of a capacity test. We draw no conclusion on
+unrestricted quantum capacity there.
+
+\paragraph{Relation to earlier work.}
+Zhu and Wang~\cite{Zhu} and Hirche~\cite{Hirche} study variance
+comparisons, including versions in the presence of a quantum
+reference. We impose \eqref{eq:lift} on the named receiver space
+alone. The cubic endpoint is known from the single-site Fisher
+comparison of Yu and Qian~\cite{Yu} and the single-qubit estimator
+of Aharodni~\cite[Sec.~5]{Readout}. Aharodni obtains an arbitrary-length
+Fisher comparison for inputs diagonal in a product basis
+\cite[Secs.~17--19, 28]{Common}. Part 1 permits every input on the
+three sites.
+
+For general measurements on fresh blocks of size two or three,
+the sufficient error levels in \cite[Secs.~3, 9]{Readout} are
+$0.24737646\ldots$ and $0.24943907\ldots$, respectively. We obtain
+$\qc$ for \emph{binary} measurements on these blocks.
+Section~\ref{sec:sign} returns to the stronger comparison used
+there for general measurements.
+
+In the obstruction to a common lift of \cite[Secs.~1--2, 7--13]{Common},
+classical processing of outcomes on many disjoint pairs can create
+observables of high degree. Part 2 allows overlapping pairs while
+keeping the degree at most two. A separate degree-two threshold on
+five sites~\cite{Five} concerns a quadratic inequality on the receiver
+alone. Here the unknown is a linear map to the environment.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[Sand] (0,2.76) rectangle (11.10,3.29);
+\fill[Mint] (0,2.10) rectangle (7.12,2.63);
+\draw[Clay,line width=.65pt] (0,2.76)--(11.10,2.76)--(11.10,3.29);
+\draw[Sea,line width=.65pt] (0,2.10)--(7.12,2.10)--(7.12,2.63);
+\node[anchor=west,Clay] at (.08,3.025) {All observables on three sites};
+\node[anchor=east,Clay] at (11.02,3.025) {$t_\circ=0.6751308\ldots$};
+\node[anchor=west,Sea] at (.08,2.365) {One- and two-site terms at every length};
+\node[anchor=west,Sea] at (7.22,2.365) {$t_{\rm pair}=0.6748071\ldots$};
+\draw[Ink,densely dotted] (0,2.10)--(0,3.29);
+\node[anchor=north west,Ink] at (0,2.04) {$t=2/3$};
+\draw[Ink,line width=.85pt] (0,.63)--(11.1,.63);
+\foreach \x in {0,5.55,11.1}{\draw[Ink](\x,.54)--(\x,.73);}
+\fill[Clay] (10.1061,.63) circle (2.1pt);
+\draw[Clay,line width=.5pt] (10.1061,.63)--(10.1061,1.08)--(9.88,1.08);
+\node[anchor=east,Clay] at (9.91,1.08) {$10127/15000$};
+\node[anchor=north west,Ink] at (0,.50) {$t_\circ-3\cdot10^{-6}$};
+\node[anchor=north,Ink] at (5.55,.50) {$t_\circ$};
+\node[anchor=north east,Ink] at (11.10,.50) {$t_\circ+3\cdot10^{-6}$};
+\end{tikzpicture}
+\caption{Above, the gap between the lift thresholds is enlarged.
+Below, the three-site fidelity interval is drawn to scale.
+The marked multiplier lies beyond both lift thresholds.}
+\label{fig:thresholds}
+\end{figure}
+\clearpage
+\section{Pauli coefficients and one qubit}\label{sec:weights}
+
+Use the labels $0,1,2,3$ for $I,X,Y,Z$, with addition in
+$\mathbb F_2^2$ (bitwise exclusive or). For a word $g$ write $P_g$
+for the matrix and $|g|$ for its weight. Put
+\[
+ A=(1+3t)/4,\qquad B=(1-t)/4,\qquad
+ p_0=A,\quad p_1=p_2=p_3=B,\qquad p_e=\prod_i p_{e_i}
+\]
+for single-site and word probabilities. We reuse $B$ for the
+per-axis probability when the receiver space is implicit. For $t<1$,
+take the isometry
+\[
+ V u=\sum_e\sqrt{p_e}\,P_eu\otimes\ket e,\qquad
+ P_eP_g=\zeta(e,g)P_{e+g},\quad |\zeta(e,g)|=1.
+\]
+Then $\Phi^*(P_g)=t^{|g|}P_g$.
+
+\begin{lemma}\label{lem:weights}
+Assign real weights $w_g(e)$ to every word in the chosen Pauli
+basis, with
+\[
+ w_0(e)=p_e,\qquad w_g(e)=w_g(e+g),\qquad \sum_e w_g(e)=t^{|g|}.
+\]
+In row $e$ of $L(P_g)$ allow only the entry
+\begin{equation}\label{eq:row}
+ L(P_g)_{e,e+g}=\zeta(e,g)\frac{w_g(e)}{\sqrt{p_ep_{e+g}}}.
+\end{equation}
+This gives the first moment of \eqref{eq:lift} and
+\begin{equation}\label{eq:gram}
+ \Psi^*(L(P_g)L(P_h))=K_{gh} P_gP_h,\qquad
+ K_{gh}=\sum_e\frac{w_g(e)w_h(e)}{p_e}.
+\end{equation}
+For Hermitian squares only commuting pairs matter. Their desired
+coefficients on the receiver are $t^{|g+h|}$.
+\end{lemma}
+
+\begin{proof}
+The phase in the opposite entry is the complex conjugate since
+$P_g^2=I$. The $e$th component of $(I\otimes L(P_g))Vu$ is
+$w_g(e)P_eP_gu/\sqrt{p_e}$. Taking inner products proves both
+identities. The coefficients of a Hermitian matrix in the Pauli
+basis are real, so each anticommuting pair cancels with its reverse
+in both squares.
+\end{proof}
+
+\paragraph{Restriction and added noise.}
+One can restrict a lift by padding the receiver argument with
+identities and averaging the unused environment factors on the
+output of a fixed unused input. This averaging is unital and
+completely positive, so its Schwarz inequality preserves
+\eqref{eq:lift}. A lift at $t>0$ also gives one at $t'\le t$ by
+putting $D_{t'/t}$ before each use and ignoring the additional
+environment. The adjoint of the added noise acts on both sides of
+\eqref{eq:lift}. Compression to a minimal dilation preserves the
+inequality by Schwarz. Conversely a lift on a minimal environment
+can be extended to an unused orthogonal summand by the normalized
+trace times its identity. In particular existence is independent of
+the chosen dilation.
+
+\paragraph{The single-site bound.}
+For an axis $i\ne0$ put
+\[
+ \mu=\frac{4AB}{A+B}+2B=1-\frac{t^2}{A+B}.
+\]
+If a Hermitian estimator $Y$ satisfies $\Psi^*(Y)=tP_i$, take
+the $P_i$ coefficient. In absolute value it is bounded by
+$\sum_{\{e,f\}}2\sqrt{p_ep_f}|Y_{ef}|$, where the two unordered
+pairs have $f=e+i$. Cauchy--Schwarz gives
+\[
+ t^2\le\mu\sum_{\{e,f\}}(p_e+p_f)|Y_{ef}|^2
+ \le \mu\,\tr(\Psi^*(Y^2))/2 .
+\]
+Indeed $\Psi(I/2)$ is diagonal with entries $p_e$. Hence
+\eqref{eq:lift} requires $t^2\le\mu$, or
+$t^3+3t^2-t-1\le0$. At $t=1$ the environment is constant.
+At $t=\tc$, the optimal weights of \cite[Sec.~5]{Readout} take the form
+\begin{equation}\label{eq:single}
+ w_i(e)=\frac{2p_ep_{e+i}}{t(p_e+p_{e+i})}.
+\end{equation}
+Their sum is $\mu/t=t$, and the average of the ratios
+$w_i(e)/p_e$ and $w_i(e+i)/p_{e+i}$ equals $1/t$.
+Thus $K_{ii}=1$. In the constructions below we multiply the active
+weights by the original probabilities at inactive sites.
+If a singleton commutes with another word, their Gram coefficient
+is exact. Disjoint supports give the product of the means. On an
+overlap the other word uses the same label, so averaging under the
+shift by that word gives the ratio $1/t$ again.
+
+\section{Every observable on three qubits}\label{sec:three}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, part 1]
+It remains to construct the lift for $n=3$ at $t=\tc$.
+Use \eqref{eq:single} for singletons. At the $k=2$ or $3$ active
+positions of $g$, count how many labels of $e$ are zero, how many
+match $g$, and how many are neither. Let $a,b$ be the first two
+counts in decreasing order and $c$ the remaining count. The active
+weight is $t^k m_{abc}/10^5$, with entries per individual error word
+from Table~\ref{tab:mass}. The multiplicities give total active
+weight $t^k$. Adding $g$ interchanges zeros and matches and leaves
+the third count unchanged.
+
+\begin{table}[ht]
+\centering
+\caption{Mass numerators for the lift. For example, the six errors
+with two zeros and a match or two matches and a zero each receive
+$t^3\cdot5659/10^5$ on the three active sites.}
+\label{tab:mass}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Two sites, $abc$ & 200&110&101&002\\
+$m_{abc}$ &9481&17555&5192&1098\\
+Multiplicity &2&2&8&4\\
+\midrule
+Three sites, $abc$ &300&210&201&111&102&003\\
+$m_{abc}$ &2573&5659&1781&2138&574&12\\
+Multiplicity &2&6&12&12&24&8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a Hermitian observable $X=\sum_g x_gP_g$ put
+$u^2=\sum_{|g|=2}x_g^2$ and $v^2=\sum_{|g|=3}x_g^2$.
+The commuting pairs still to be checked fall into seven classes
+under permutations of sites and independent permutations of the
+nonzero labels at each site. Write
+\[
+ \begin{array}{c|rrrrrrr}
+  &a&b&c&d&e&f&j\\ \hline
+  g&110&110&110&110&110&111&111\\
+  h&110&220&101&111&221&111&221\\
+  t^{|g+h|}&1&t^2&t^2&t&t^3&1&t^2
+ \end{array}
+\]
+where each column heading now denotes the corresponding $K_{gh}$
+in \eqref{eq:gram}. Define
+\begin{align*}
+ A_2&=a+4|b-t^2|+2|c-t^2|,&
+ A_3&=f+12|j-t^2|,\\
+ C&=\sqrt3\,|d-t|+12|e-t^3| .
+\end{align*}
+We claim that
+\begin{equation}\label{eq:threebound}
+ \Phi^*(X^2)-\Psi^*(L(X)^2)
+ \succeq \big[(1-A_2)u^2+(1-A_3)v^2-2Cuv\big]I .
+\end{equation}
+
+The diagonal terms give $a$ and $f$. A weight-two word has four
+partners of type $b$, and a weight-three word has twelve of type
+$j$. For $e$, each of the 27 words on either side has twelve
+partners on the other side. Since each matrix product has norm one,
+Cauchy--Schwarz on the ordered pairs gives the factors $4,12,12$,
+counting both orders for the mixed term.
+
+The other two estimates use the common Pauli labels. For a real
+three-vector $z$ put $\sigma_z=\sum_{i=1}^3 z_iP_i$, of operator norm
+$|z|$. For type $c$ consider supports $12$ and $13$. Regard their
+coefficients as real $3\times3$ matrices $M,N$ indexed by the common
+axis at site 1 in the rows. The product sum in one order is
+\[
+ I\otimes\sum_i\sigma_{M_i}\otimes\sigma_{N_i} .
+\]
+Its norm is at most $\sum_i|M_i||N_i|\le\norm M_F\norm N_F$,
+where $\norm{\cdot}_F$ denotes the Frobenius norm. Summing over the
+six ordered pairs of distinct supports gives at most $2u^2$.
+
+For type $d$ with support $12$ on the first word, the sum in one
+order is $I\otimes I\otimes\sigma_z$, with
+$z_k=\sum_{i,j=1}^3 x_{ij0}x_{ijk}$. Its norm is at most
+$\norm M_F v$. Summing over the three supports gives
+$\sqrt3\,uv$ in one order. This proves \eqref{eq:threebound}.
+
+The exact sums in \eqref{eq:gram} give
+\begin{equation}\label{eq:threecheck}
+ A_2<0.93,\qquad A_3<0.85,\qquad C<0.09 .
+\end{equation}
+Section~\ref{sec:checks} gives the rational check. Since
+$0.07\cdot0.15>0.09^2$, the right side of \eqref{eq:threebound}
+is positive semidefinite.
+\end{proof}
+
+\subsection{Fisher information with an unrestricted input}
+
+For a channel $T$, an input state $\eta$ and a complex matrix $H$,
+write $\rho=T(\eta)$ and let $\lambda_i$ be its eigenvalues. We use
+half the symmetric logarithmic derivative Fisher form, extended to
+complex directions,
+\begin{equation}\label{eq:fisher}
+ \R_T(\eta,H)=\sum_{\lambda_i+\lambda_j>0}
+      \frac{|T(H)_{ij}|^2}{\lambda_i+\lambda_j} .
+\end{equation}
+Assume that the compression of $H$ to $\ker\eta$ vanishes. The
+analogous output compression then vanishes since each adjoint
+Kraus operator sends $\ker\rho$ into $\ker\eta$.
+
+\begin{corollary}\label{cor:fisher}
+For $n=1,2,3$ the inequality
+$\R_\Phi(\eta,H)\le\R_\Psi(\eta,H)$ holds for every allowed
+$\eta,H$ exactly for $t\le\tc$. In that range, append a single
+channel $\mathcal E$ which sends an arbitrary finite register intact
+with probability $1/2$ and otherwise supplies an orthogonal erasure
+flag. For all unit vectors $u,v$ on the combined input,
+\[
+ \R_{\Phi\otimes\mathcal E}(uu^*,vu^*)\le\tfrac12.
+\]
+\end{corollary}
+
+\begin{proof}
+Completing squares gives
+\[
+ \R_T(\eta,H)=
+ \sup_Y\big\{2\operatorname{Re}\tr(T(H)^*Y)
+       -\tr\rho(Y^*Y+YY^*)\big\}.
+\]
+For $Y=U+iW$ with Hermitian parts $U,W$, the sum of the two
+products is $2(U^2+W^2)$. Apply \eqref{eq:lift} to both and use
+$L(Y)$ in the environment supremum. This proves the comparison.
+For one qubit, $\eta=I/2$ and $H=Z$ give $\R_\Phi=2t^2$ and
+$\R_\Psi=2\mu$ by \eqref{eq:fisher}, with $\mu=0$ at $t=1$.
+Tensoring a fixed state on the other inputs leaves both values
+unchanged by the eigenvalue formula.
+
+For the erasure assertion put
+$\eta=\tr_R uu^*$, $H=\tr_R vu^*$, where $R$ is the extra register.
+The compression assumption holds since
+$u\in\operatorname{supp}(\eta)\otimes R$. As in
+\cite[Sec.~28]{Common}, take Schmidt coordinates for the isometric
+image of $u$ across $BR$ and $E$, with probabilities $\nu_i$.
+If the coefficients of the second image are $v_{ij}$, its
+contributions to $\R_{\Phi\otimes\id_R}(uu^*,vu^*)$ and
+$\R_\Psi(\eta,H)$ are
+\[
+ |v_{ij}|^2\frac{\nu_j}{\nu_i+\nu_j},\qquad
+ |v_{ij}|^2\frac{\nu_i}{\nu_i+\nu_j},
+\]
+padding by zeros and taking both terms zero at a zero denominator.
+Their sum over the indices is at most one. The flagged receiver
+form averages the first form with $\R_\Phi(\eta,H)$, proving the
+claim.
+\end{proof}
+
+\section{Optimal fidelity on three sites}\label{sec:fidelity}
+
+Consider a qubit encoder $\mathcal E$, $n$ independent uses of
+$D_s$, and a decoder $\mathcal D$ back to a qubit. Both maps are fixed, with no
+shared resources or feedback. Put $\Phi_s=D_s^{\otimes n}$.
+Let $F_s$ be the overlap with the original normalized Bell vector
+when half of it is sent through $\mathcal D\Phi_s\mathcal E$.
+Using just one of the sites gives
+\[
+ f_s=(1+3s)/4.
+\]
+To compare this benchmark with arbitrary codes we first recall a
+single-axis estimate. Its equality case will matter.
+
+\begin{lemma}[{\cite[Sec.~2]{Readout}}]\label{lem:bell}
+Choose a logical axis $P_j$ and write $X=\mathcal D^*(P_j)$,
+$\eta=\mathcal E(I/2)$. Suppose a Hermitian observable $C$ on
+the environment at $s$ matches the mean of $X$ for every input.
+Let $D=\tr(\Psi_s(\eta)C^2)$ and let $p$ be the mean error
+of the two equiprobable logical eigenstates when measured after
+decoding on that axis. If $p<1$ then
+\begin{equation}\label{eq:bell}
+ (1-2p)^2\le D\left[1-\frac{(2F_s-1+p)^2}{1-p}\right].
+\end{equation}
+In particular $D\le1$ gives $F_s\le g(p)=(1-p)(1/2+\sqrt p)$.
+\end{lemma}
+
+\begin{proof}
+Use the chosen basis for input and output. Retain all environments
+in an isometric dilation of the code and write the output vectors
+as $\ket0 w_0+\ket1 e_0$ and $\ket1 w_1+\ket0 e_1$. For
+$u=(w_0+w_1)/2$ and $v=(w_0-w_1)/2$ one has
+$F_s=\norm u^2$ and $G=\norm v^2=1-p-F_s$. The operator $C$ acts
+on just the channel environment. The two moments give
+\begin{align*}
+ 1-2p&=2\operatorname{Re}\langle u,Cv\rangle+
+       (\langle e_0,Ce_0\rangle-\langle e_1,Ce_1\rangle)/2,\\
+ D&=\norm{Cu}^2+\norm{Cv}^2+(\norm{Ce_0}^2+\norm{Ce_1}^2)/2 .
+\end{align*}
+Both $F_s\norm{Cv}^2$ and $G\norm{Cu}^2$ bound
+$|\langle u,Cv\rangle|^2$. Hence this square is at most
+$F_sG(\norm{Cu}^2+\norm{Cv}^2)/(F_s+G)$. Cauchy--Schwarz on
+the error terms and then on the two contributions gives
+$(1-2p)^2\le D[p+4F_sG/(F_s+G)]$, as claimed. At $p=1$,
+$F_s=0$ and the last assertion also holds.
+\end{proof}
+
+\begin{theorem}\label{th:optimal}
+For $n=1,2,3$ and $|s-\tc|\le3\cdot10^{-6}$, the largest possible
+entanglement fidelity is $f_s$. Equality requires transmission on
+a single physical site, up to a choice of site and inverse changes
+of basis at the two ends. In particular at $q=4873/20000$ the exact
+optimum is $15127/20000$.
+\end{theorem}
+
+We prove this for three sites. Fewer sites can be padded with
+unused ones. The comparison itself is available only at and below
+$\tc$. To reach slightly higher multipliers we bound the change
+of fidelity of each code by its loss at $\tc$.
+
+\subsection{Near equality at the cubic endpoint}
+
+Fix a code. For the rest of the proof abbreviate $t=\tc$ and put
+\[
+ \rho_j=\mathcal E(P_j/2),\qquad X_j=\mathcal D^*(P_j),\qquad
+ z_j(s)=\tr(\rho_j\Phi_s^*(X_j)).
+\]
+The $\rho_j$ are traceless Hermitian matrices of trace norm at
+most one. Each $X_j$ is a Hermitian contraction. Expanding the
+Bell projector in Pauli matrices gives
+\begin{equation}\label{eq:biases}
+ 4F_s=1+\sum_{j=1}^3z_j(s),\qquad
+ p_j=(1-z_j(t))/2,\qquad \sum_j p_j=2(1-F_t).
+\end{equation}
+At $t$, set $C_j=L(X_j)$ using Section~\ref{sec:three} and
+$d_j=1-\tr(\Psi_t(\eta)C_j^2)\ge0$. Let
+\[
+ p_*=(1-t)/2,\qquad \Delta=f_t-F_t .
+\]
+The cubic gives $g(p_*)=f_t$ and $g'(p_*)>1/8$.
+The function $g$ is concave. If $\Delta<0$, some $p_j<p_*$
+by \eqref{eq:biases}. Lemma~\ref{lem:bell} would give
+$F_t\le g(p_j)<f_t$, a contradiction. This is the three-axis
+argument of \cite[Sec.~17]{Common}, here valid for all encoders
+on three sites.
+
+\begin{lemma}\label{lem:defects}
+If $0\le\Delta\le10^{-5}$, then for all three axes
+\[
+ |z_j(t)-t|\le36\Delta,\qquad \sum_j d_j\le25\Delta .
+\]
+\end{lemma}
+
+\begin{proof}
+The tangent to $g$ at $p_*$ gives $p_j\ge p_*-8\Delta$.
+Since $\sum_j(p_j-p_*)=2\Delta$, each $p_j\le p_*+18\Delta$.
+In particular $z_j(t)^2>0.45$.
+The function
+\[
+ W(p,F)=1-\frac{(2F-1+p)^2}{1-p}-(1-2p)^2
+\]
+is concave for $p<1$, by convexity of the square divided by
+a positive affine function. It vanishes at $(p_*,f_t)$.
+Equation \eqref{eq:bell} and the tangent there give, with
+$\nu=2t/(1+t)$,
+\[
+ 0.45d_j\le W(p_j,F_t)
+ \le 4\nu\Delta+(4t-2\nu-\nu^2)(p_j-p_*).
+\]
+Indeed the bracket in \eqref{eq:bell} is at least $z_j(t)^2$.
+Summing proves the result since
+$12\nu+2(4t-2\nu-\nu^2)<0.45\cdot25$.
+\end{proof}
+
+\subsection{How the higher weights affect fidelity}
+
+Fix an axis and abbreviate $X=X_j$, $d=d_j$, $\rho=\rho_j$.
+Write $X^{[k]}$ for its weight-$k$ part and use the normalized
+trace $\tau=\tr/8$. Let $h^2=\tau((X^{[2]}+X^{[3]})^2)$.
+The strict bounds in \eqref{eq:threecheck} imply
+\begin{equation}\label{eq:near}
+ d\ge0.01h^2+(1-t)^3\tau(I-X^2)
+ \ge0.01\big[h^2+\tau(I-X^2)\big].
+\end{equation}
+Indeed subtracting $0.01(u^2+v^2)$ in
+\eqref{eq:threebound} still leaves a positive form since
+$0.06\cdot0.14>0.09^2$. For the other summand use
+$\Phi_t(\eta)\succeq(1-t)^3I/8$ from the event that all three
+sites are replaced.
+
+Suppose $\Delta\le10^{-5}$. Let $a$ be the largest among the
+absolute scalar coefficient of $X$ and the lengths of its three
+one-site Bloch vectors. The sum of the four squares is at least
+$1-100d$ by \eqref{eq:near}. The four lengths sum to the operator norm
+of $X^{[0]}+X^{[1]}$, since the three sites can be diagonalized
+independently. It is at most $1+\sqrt8\,h$ by the triangle inequality.
+Using $100d\le0.025$ gives
+\[
+ a\ge\frac{1-100d}{1+\sqrt{800d}}>2/3.
+\]
+Let $N$ be the signed identity or the one-site Pauli along the
+maximizing direction, chosen so $\tau(NX)=a$. Each other low-weight
+coefficient length is at most $1-a$. In fact its signed direction
+$M$ commutes with $N$ and is trace-orthogonal to it, so
+\[
+ |\tau(MX)|=|\tau((MN)(I-NX))|\le1-a .
+\]
+For this last bound replace $X$ in the trace by
+$X_\parallel=(X+NXN)/2$. Then $I-NX_\parallel\succeq0$ has
+normalized trace $1-a$. The three other coefficient lengths contribute at most
+$3(1-a)^2$. Thus $(1-a)(4a-2)\le100d$ and
+\begin{equation}\label{eq:close}
+ 1-a\le150d,\qquad \norm{X_\parallel-N}_\infty\le8(1-a).
+\end{equation}
+If $N$ were scalar, tracelessness of $\rho$ would give
+$|z_j(t)|\le8(1-a)\le0.30$, contrary to Lemma~\ref{lem:defects}.
+Hence $N$ acts on one site.
+
+The transverse part $X_\perp=X-X_\parallel$ anticommutes with
+$N$ and has only weights two and three. Put
+$\xi=1-\tr(\rho N)\ge0$. For every Hermitian $Y$ anticommuting
+with $N$,
+\[
+ |\tr(\rho Y)|\le\norm Y_\infty\sqrt{2\xi}.
+\]
+Indeed for $\norm Y_\infty=1$ the norm of $uN+vY$ is at most
+$\sqrt{u^2+v^2}$ for real $u,v$. Duality gives
+$|\tr(\rho Y)|^2\le1-(1-\xi)^2$. Since $\Phi_t^*$ respects the
+weight and the two parts relative to $N$, the same estimate
+applies to $\Phi_t^*(X_\perp)$, of norm at most $\sqrt8\,h$.
+Consequently
+\[
+ t\xi\le36\Delta+8(1-a)+4h\sqrt\xi
+ \le36\Delta+2400d+\xi/3 .
+\]
+Here $4h\sqrt\xi\le12h^2+\xi/3$ and $h^2\le100d$.
+It follows that $\xi\le108\Delta+7200d$.
+
+\begin{proof}[Proof of Theorem~\ref{th:optimal}]
+First suppose $\Delta\le10^{-5}$. Removing the constant term,
+which pairs to zero against $\rho$, and cancelling the linear term
+gives the identity
+\begin{equation}\label{eq:transfer}
+ z_j(s)-(s/t)z_j(t)=(s-t)\tr\big(\rho
+          [sX^{[2]}+s(s+t)X^{[3]}]\big).
+\end{equation}
+Both multipliers in brackets lie in $[0,1]$ in the stated interval.
+The commuting part of the bracket has operator norm at most
+$8(1-a)$. Indeed it has Hilbert--Schmidt norm at most that of
+$X_\parallel-N$ by orthogonality of different weights. The latter
+matrix has trace norm $8(1-a)$. The transverse part has norm at most $\sqrt8\,h$ and
+still anticommutes with $N$. The absolute trace pairing is therefore
+bounded by
+\[
+ 8(1-a)+4h\sqrt\xi
+ \le 2400d+\xi/3\le36\Delta+4800d .
+\]
+Summing \eqref{eq:transfer} over the axes now gives
+\[
+ 4(F_s-f_s)\le \big[-4s/t+121000|s-t|\big]\Delta.
+\]
+The bracket is strictly negative. For $\Delta>10^{-5}$ the total
+variation distance of the two Pauli error laws on three sites is
+at most $9|s-t|/4$ by a product coupling. Fidelity is an average
+of numbers in $[0,1]$ over these errors. Hence
+$F_s-f_s\le-\Delta+3|s-t|<0$.
+
+It remains to identify the codes with $\Delta=0$.
+Equations \eqref{eq:near}--\eqref{eq:close} now force each $X_j$
+to equal its one-site direction $N$. The unital completely positive
+map $\mathcal D^*$ is multiplicative on these Pauli generators.
+Indeed if $\mathcal D^*(Y)=U^*(Y\otimes I)U$, unitarity of $X_j$
+forces $(I-UU^*)(P_j\otimes I)U=0$ by taking its squared norm.
+Thus the three $X_j$ anticommute pairwise and obey the Pauli
+multiplication rules. They must act on the same site and differ
+from the standard triple by a unitary change of basis. The decoder
+therefore discards the other two sites.
+
+By Lemma~\ref{lem:defects} each $z_j(t)=t$. Removing the multiplier $t$
+shows that the encoded marginal on this site, in the decoder basis,
+transmits both eigenstates of each Pauli perfectly. Those projectors
+span the qubit matrices, so the marginal is the identity channel.
+Its Choi state is a pure Bell state. Every extension of a pure state
+is a product, hence the unused sites have a fixed state independent
+of the logical input. Conversely every such code attains $f_s$.
+\end{proof}
+
+\subsection{What binary measurements allow}
+
+A measurement with effects $F_i\succeq0$ summing to $I$ returns
+outcome $i$ with probability $\tr(\rho F_i)$ on state $\rho$.
+For a binary measurement $F,I-F$, let $K=L(F)$, $K_1=K$ and
+$K_2=I-K$. By \eqref{eq:lift},
+$\Psi^*(K^2)\preceq\Phi^*(F^2)\preceq\Phi^*(F)$.
+Consequently
+\begin{equation}\label{eq:tree}
+ [\Psi^*(K_iK_j)]_{i,j=1}^2
+    \preceq\operatorname{diag}(\Phi^*(F),\Phi^*(I-F)).
+\end{equation}
+Indeed the difference is the two by two matrix with diagonal $1$
+and off-diagonal $-1$, tensored with $\Phi^*(F)-\Psi^*(K^2)$.
+
+\begin{corollary}\label{cor:readout}
+At $t\le\tc$, transmit a logical qubit using an arbitrary encoder,
+any number of independent uses and a decoder. Suppose the measurement
+of one logical basis, pulled back through this decoder, can be
+implemented by a tree of binary measurements. Each node consumes
+at most three fresh qubits and passes only classical information to
+later nodes. Then the entanglement fidelity for sending half of
+a Bell pair obeys
+\[
+ F_{\rm e}\le (1-r^2)(1/2+r)=0.7580756164\ldots,\qquad
+ r=(\sqrt{13}-1)/6 .
+\]
+\end{corollary}
+
+\begin{proof}
+Use the recursion of \cite[Sec.~3]{Readout}. The leaves return
+$\pm1$. If the two branch estimators on the other systems are
+$R_1,R_2$, the node estimator is $\sum_i K_i\otimes R_i$.
+Its mean is correct. Contracting \eqref{eq:tree} with the column
+$(R_i)$ and applying the remaining completely positive environment
+adjoint bounds its second moment by $I$ when the branch moments
+are bounded by $I$. Lemma~\ref{lem:bell} now gives
+$F_{\rm e}\le(1-p)(1/2+\sqrt p)$, where $p$ is the mean error of
+the two basis states. Maximizing over $\sqrt p\in[0,1]$ gives the
+displayed constant.
+\end{proof}
+
+The binary effects on each group may be entangled. The argument
+requires disjoint groups along each branch and classical memory
+between nodes.
+
+\section{A constraint from overlapping pairs}\label{sec:overlap}
+
+Here we prove the necessity behind Theorem~\ref{th:main}, part 2.
+A lift of a two-site observable may use the environment at
+\emph{every} site, even at sites where the observable is identity.
+
+\subsection{Averaging a general lift}
+
+First average $L$ over permutations of the sites and independent
+single-qubit Clifford conjugations. The latter permute the three
+Pauli axes up to signs. These conjugations preserve the error law
+and act on each environment by the same signed permutation of
+the Pauli labels. More precisely, if
+$U P_e U^*=\epsilon_eP_{\pi(e)}$, the action
+$W\ket e=\epsilon_e\ket{\pi(e)}$ gives $(U\otimes W)V=VU$.
+Each conjugated lift satisfies \eqref{eq:lift}, so their average
+does too by operator convexity of the square.
+
+For the Pauli subgroup the entry $e,f$ transforms by the
+commutation sign of $e+f$ with the conjugating word. Those characters
+distinguish all words. Hence row $e$ has only the entry of
+\eqref{eq:row}. Its weight may be complex, with
+$w_g(e+g)=\overline{w_g(e)}$. The factor $\zeta(e,g)$ absorbs the
+signs of the Clifford rotations, so the weights themselves are
+invariant under simultaneous relabeling of $g,e$. Write
+\[
+ f_g(e)=\operatorname{Re} w_g(e)/p_e,\qquad
+ \E f_g=t^{|g|},
+\]
+under the independent error law. The symmetry is
+$p_e f_g(e)=p_{e+g} f_g(e+g)$. At an unused site all three
+nonzero error labels are interchangeable. At a used site the two
+nonzero labels different from the word's label can be exchanged.
+
+For any collection of commuting words and a common eigenvector with
+eigenvalues $\epsilon_g\in\{-1,1\}$, the environment second moment
+of $\sum_g x_gP_g$ is at least
+\begin{equation}\label{eq:real}
+ \E\left(\sum_g x_g\epsilon_g f_g\right)^2 .
+\end{equation}
+Indeed, the row formula gives the same expression with the squared
+absolute value of a complex sum before taking real parts.
+For words supported in a fixed set, conditioning on the errors
+in that set only decreases \eqref{eq:real}. We recover real weights
+on this set by multiplying the conditional expectations by the
+corresponding probabilities.
+
+\subsection{The one-site and two-site parameters}
+
+Use $t$ in a neighborhood of $\tp$ or at $\tc$. For a singleton
+on axis $i$, its four reduced weights have the form
+\[
+ t(s,s,1/2-s,1/2-s)
+\]
+in the order $0,i$ and the two other axes. Its squared norm in
+\eqref{eq:gram} must satisfy
+\begin{equation}\label{eq:kappa}
+ \kappa=t^2\big[(A^{-1}+B^{-1})s^2+2B^{-1}(1/2-s)^2\big]\le1 .
+\end{equation}
+Completing the square yields
+\begin{equation}\label{eq:radius}
+ s\le R(t)=\frac{2AB}{(A+B)\mu}
+       +\sqrt{\frac{t^{-2}-\mu^{-1}}{A^{-1}+3B^{-1}}}.
+\end{equation}
+At $s=R(t)$ we have $\kappa=1$.
+
+On two sites use the same local order, with the appropriate axis in
+each coordinate. Site exchange, relabeling, and simultaneous addition
+of the active word force the reduced weights to be $t^2W$ with
+\begin{equation}\label{eq:pairW}
+ W=\begin{pmatrix}
+ x&y&z&z\\
+ y&x&z&z\\
+ z&z&h&h\\
+ z&z&h&h
+ \end{pmatrix},\qquad
+ \begin{aligned}
+  y&=r-x-2z,\\
+  h&=(1/2-r)/2-z .
+ \end{aligned}
+\end{equation}
+Thus the row sums are $r,r,1/2-r,1/2-r$. These are signed
+weights. Let $\lambda$ be the Gram diagonal and $d$ the Gram
+entry with a word on the same sites but a different label at
+each. Summing \eqref{eq:gram} gives
+\begin{align}
+ \frac{\lambda}{t^4}
+ &=\frac{x^2}{A^2}+\frac{2y^2+4z^2}{AB}
+                   +\frac{x^2+4z^2+4h^2}{B^2},\label{eq:lambda}\\
+ \frac d{t^4}
+ &=\frac{x^2}{A^2}+\frac{4yz+2z^2}{AB}
+                   +\frac{2xh+h^2+2z^2+4zh}{B^2}.\label{eq:d}
+\end{align}
+By the single-word test $\lambda\le1$. Apply \eqref{eq:real}
+to $XX+YY+ZZ$ on the pair, using the singlet
+$(\ket{01}-\ket{10})/\sqrt2$. Each of the three eigenvalues is
+$-1$. Conditioning on the two errors gives
+$3\lambda+6d\le3+6t^2$. In particular
+\begin{equation}\label{eq:F}
+ F(t,\theta,r,x,z):=\lambda+\theta(d-t^2)\le1
+ \qquad(0\le\theta\le2).
+\end{equation}
+
+\subsection{Forcing the two marginals to agree}
+
+Write $Z_i$ for Pauli $Z$ at site $i$ and put $N=n-1$. On input
+$\ket{0}^{\otimes n}$ consider the centered sum
+\begin{equation}\label{eq:sum}
+ U=\sum_{i<j}(Z_i-tI)(Z_j-tI).
+\end{equation}
+Its receiver second moment is $\binom n2(1-t^2)^2$ by independence.
+The lower bound \eqref{eq:real} for the environment is $\E F_U^2$
+with
+\[
+ F_U=\sum_{i<j}\big[f_{Z_iZ_j}-t(f_{Z_i}+f_{Z_j})+t^2\big].
+\]
+Here the subscripts identify words by their matrices.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \shift/\which in {0/1,6.8/2}{
+ \begin{scope}[xshift=\shift cm]
+ \foreach \i in {0,...,5}{
+   \coordinate (v\i) at ({150-60*\i}:1.22);}
+ \foreach \i in {0,...,4}{
+   \pgfmathtruncatemacro{\start}{\i+1}
+   \foreach \j in {\start,...,5}{
+      \draw[Mist,line width=.75pt] (v\i)--(v\j);}}
+ \ifnum\which=1
+   \foreach \j in {1,...,5}{\draw[Sea,line width=1.4pt](v0)--(v\j);}
+ \else
+   \draw[Clay,line width=1.6pt](v0)--(v2);
+ \fi
+ \foreach \i in {0,...,5}{\fill[Ink](v\i) circle(2.15pt);}
+ \ifnum\which=1
+  \fill[Sea](v0) circle(3pt);
+  \node[above left,Sea] at (v0) {$i$};
+  \node[Sea,font=\small] at (0,-1.63) {$b_i$ retains $n-1$ pairs};
+ \else
+  \fill[Clay](v0) circle(3pt);
+  \fill[Clay](v2) circle(3pt);
+  \node[above left,Clay] at (v0) {$i$};
+  \node[above right,Clay] at (v2) {$j$};
+  \node[Clay,font=\small] at (0,-1.63) {$b_i b_j$ retains one pair};
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\caption{Projecting the sum \eqref{eq:sum} on the error coordinates,
+illustrated for six sites. At any site absent from a word, permuting
+the nonidentity labels does not change its weight. The centered
+function $b_i$ therefore removes every term missing site $i$.}
+\label{fig:pairs}
+\end{figure}
+
+Let $b_i$ be the function of error $i$ that takes values
+$0,1,-1/2,-1/2$ in the order $I,Z,X,Y$. It has mean zero and
+squared norm $3B/2$. At a site absent from a word it is orthogonal
+to that word's function by the permutation invariance, even when
+the function depends on the inactive error. Hence only the $N$
+pairs containing $i$ contribute to $\E(F_U b_i)$. By summing rows,
+each contributes
+\[
+ t^2\big[r-(1/2-r)\big]-t^2\big[s-(1/2-s)\big]=2t^2(r-s).
+\]
+For the product $b_i b_j$, only the pair $ij$ contributes, with
+inner product $t^2(x-2z+h)$ by \eqref{eq:pairW}.
+All $n+\binom n2$ functions are mutually orthogonal.
+Projecting onto them, then dividing by $\binom n2$, gives
+\begin{equation}\label{eq:project}
+ 2N\,\frac{8t^4}{3B}(r-s)^2+
+ \frac{4t^4}{9B^2}(x-2z+h)^2\le(1-t^2)^2 .
+\end{equation}
+If lifts exist at every length, take a convergent subsequence
+of the reduced parameters, bounded by $\kappa,\lambda\le1$.
+In the limit \eqref{eq:project} forces
+\begin{equation}\label{eq:consistency}
+ r=s\le R(t).
+\end{equation}
+Thus an overlap test on the full environment gives a necessary
+condition involving only one pair.
+
+\section{A sharp threshold at degree two}\label{sec:threshold}
+
+For $0<\theta<2$, $F$ in \eqref{eq:F} is strictly convex in
+$(r,x,z)$. To see this, let $w_1,w_2,w_3$ be the weights from
+\eqref{eq:pairW} on $XX,YY,ZZ$, including the factor $t^2$ and
+returning to the common error order. With the norm in
+\eqref{eq:gram},
+\begin{equation}\label{eq:convex}
+ \lambda+\theta d=(1-\theta/2)\norm{w_1}^2
+                 +(\theta/6)\norm{w_1+w_2+w_3}^2 .
+\end{equation}
+The first term is strictly convex because the affine map to $w_1$
+is injective.
+
+Let $T$ be the closed interval with endpoints in
+\eqref{eq:bracket} and put $J=[1.58030942,1.58030943]$. Define
+\begin{equation}\label{eq:minmax}
+ \ph(t,\theta)=\min_{x,z}F(t,\theta,R(t),x,z),\qquad
+ H(t)=\max_{\theta\in J}\ph(t,\theta).
+\end{equation}
+The quadratic minimum has a unique solution, depending smoothly
+on $t,\theta$ in this rectangle. At this minimum the partial derivatives of $F$ in $x,z$
+vanish, so that $\partial_\theta\ph=d-t^2$ there.
+
+\begin{lemma}\label{lem:rectangle}
+For $(t,\theta)\in T\times J$ the derivative $\partial_r F$
+at the minimizer in \eqref{eq:minmax} is negative and
+$\partial_t\ph>100$. The maximum over $J$ is attained in its
+interior. The equation $H(t)=1$ has a unique root
+in the interior of $T$.
+\end{lemma}
+
+\begin{proof}
+Here are rational bounds, with the evaluation specified in
+Section~\ref{sec:checks}. Subscripts $-,+$ indicate endpoints,
+and $\theta_m$ is the midpoint of $J$.
+\[
+\begin{array}{@{}ll@{}}
+\toprule
+\text{Quantity}&\text{Enclosure}\\
+\midrule
+\partial_r F\text{ at the minimum}&(-7.29,-7.27)\\
+\partial_t\ph &(131,133)\\
+\partial_\theta\ph(t,\theta_-)&(2,3)\,10^{-9}\\
+\partial_\theta\ph(t,\theta_+)&(-3,-2)\,10^{-9}\\
+\ph(t_-,\theta)-1\quad(\theta\in J)&(-1.3,-1.2)\,10^{-12}\\
+\ph(t_+,\theta_m)-1 &(1.3,1.4)\,10^{-12}\\
+\bottomrule
+\end{array}
+\]
+The derivative signs at the two ends of $J$ exclude either end
+as a maximizer. The maximum is continuous by compactness and is
+strictly increasing by the uniform derivative bound. The last
+two rows give the crossing.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, part 2]
+Define $\tp$ by that crossing. For necessity, suppose lifts
+exist at every length at $t\in T$. The limiting parameters
+satisfy \eqref{eq:F} and \eqref{eq:consistency}. At the minimizer
+in \eqref{eq:minmax}, the tangent plane to $F$ is constant in
+$x,z$ and has negative slope in $r$. Convexity therefore gives
+\[
+ F(t,\theta,r,x,z)\ge\ph(t,\theta)
+ \qquad(r\le R(t),\ \theta\in J).
+\]
+It follows that $H(t)\le1$, hence $t\le\tp$.
+
+For sufficiency, take $t=\tp$ and a maximizing $\theta$.
+As $\partial_\theta\ph=0$, we have $d=t^2$. Since $\ph=1$
+we also have $\lambda=1$. Set $s=r=R(t)$, so $\kappa=1$.
+Use the single-site and two-site weights above, multiplying
+by the unused probabilities. The two-site weights have
+each one-coordinate marginal equal to $t$ times the corresponding
+single-site weights.
+
+Now every commuting pair of words of weight at most two has
+$K_{gh}=t^{|g+h|}$. Equal words use the diagonal coefficients.
+Disjoint supports give a product of means. If the words meet in
+one site, commutation forces the labels there to agree. Sum out
+each unshared position to obtain a factor $t$ per such position
+and the surviving single-site square coefficient one. Finally,
+two distinct commuting words on the same two sites must differ
+at both positions, giving $d=t^2$. Lemma~\ref{lem:weights}
+proves equality in \eqref{eq:lift}.
+
+These arguments prove the threshold on $T$. Adding noise
+extends existence to all smaller $t$. A lift at every length
+anywhere above $T$ would give one at a point of $T$ above
+$\tp$ by the same operation.
+\end{proof}
+
+At the crossing, the approximate values are $r=0.332169$,
+$x=-0.010167$ and $z=0.032566$. The two entries with weight
+$x$ illustrate why we allow signed weights in \eqref{eq:pairW}.
+
+\subsection{Finite lengths at the cubic endpoint}
+
+\paragraph{Preliminary bounds and sparse supports.}
+Shorter certificates already give useful estimates without
+the full dependence on inactive sites.
+Fix $t=\tc$. The two roots of $\kappa=1$ in \eqref{eq:kappa}
+coincide, so $s=2AB/((A+B)t^2)$ is forced.
+At $N=174$ let $G$ denote the left side of \eqref{eq:project}
+minus its right side. The quadratic polynomial
+\begin{equation}\label{eq:175}
+ F(t,79/50,r,x,z)-1+\frac{48}{2N}G
+\end{equation}
+is strictly positive for all real $x,z,r$. A rational lower
+bound on its minimum is $10^{-4}$, as verified in
+Section~\ref{sec:checks}. This contradicts \eqref{eq:F} and
+\eqref{eq:project} at length $175$. Restriction excludes
+every greater length.
+
+For existence, allow a collection of two-site supports in which
+any one pair meets at most nineteen other pairs. Use
+\eqref{eq:single} on each single site and \eqref{eq:pairW}
+on each allowed pair, with
+\[
+ (x,y,z,h)=(10,2762,334,446)/10000.
+\]
+As before, include the original probabilities on unused sites.
+The commuting Gram coefficient for distinct intersecting supports
+is the squared norm of their common one-site marginal,
+\[
+ c=t^4\big[(A^{-1}+B^{-1})r^2+2B^{-1}(1/2-r)^2\big] .
+\]
+Use the estimate for distinct supports from \eqref{eq:threebound}.
+If $u_e$ denotes the Euclidean norm of the coefficients on support
+$e$, the sum of $u_e u_f$ over ordered adjacent supports is at
+most $19\sum_e u_e^2$ by $2u_eu_f\le u_e^2+u_f^2$. Thus
+\eqref{eq:lift} follows from the rational bound
+\begin{equation}\label{eq:sparse}
+ \lambda+4|d-t^2|+19|c-t^2|<0.997.
+\end{equation}
+On eleven sites each pair meets eighteen other pairs. The same
+argument covers arbitrary lengths when each site belongs to
+at most ten pairs.
+
+\subsection{The last length at the cubic endpoint}\label{sec:boundary}
+
+The sparse construction uses only the errors on each active pair.
+Letting its weights depend on errors elsewhere increases the number
+of sites that one map can handle. We now prove both sides of the
+cutoff between 136 and 137 sites.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, part 3]
+Throughout this proof $t=\tc$. Define the centered indicator
+$a(e)=\mathbf1_{\{e=0\}}-A$ with variance $\nu=A(1-A)$.
+For a pair on sites $i,j$, let $E_h$ be the sum of all products
+of $h$ distinct variables $a(e_k)$ with $k\notin\{i,j\}$.
+Take $E_0=1$. Use the local error order of \eqref{eq:pairW}
+on each active site.
+
+\paragraph{Inactive sites.}
+After the averaging of Section~\ref{sec:overlap}, an inactive
+error matters only through whether it is zero. The products of
+distinct centered variables form an orthogonal basis on these
+binary coordinates. To see the orthogonality, two different
+subsets leave a centered factor appearing only once. Independence
+forces the product mean to vanish. Each of the $2^{n-2}$ squared
+norms is positive and this is the dimension of the binary function
+space. Invariance under permutations of the inactive
+sites makes the coefficient depend only on the number of factors.
+Hence the real density of a pair has the form
+\begin{equation}\label{eq:boundary-density}
+ f_g(e)=\frac{t^2}{p_{e_i}p_{e_j}}
+          \sum_{h=0}^{n-2} M_h(e_i,e_j)E_h .
+\end{equation}
+The active symmetries hold coefficient by coefficient. Thus
+$M_h=W(x_h,z_h,r_h,m_h)$, where $W$ is the matrix in
+\eqref{eq:pairW} with total mass $m$ in place of one,
+\[
+ W(x,z,r,m)=
+ \begin{pmatrix}
+ x&y&z&z\\y&x&z&z\\z&z&b&b\\z&z&b&b
+ \end{pmatrix},
+ \qquad y=r-x-2z,\qquad b=(m/2-r)/2-z .
+\]
+The mean requires $m_0=1$.
+Here $p_0=A$ and $p_1=p_2=p_3=B$ in each local order.
+The labels on the two sites can name different axes. Inactive
+terms change the Gram entries without changing the mean,
+since every nonconstant product in $E_h$ has mean zero.
+
+We also have $m_1=0$. Indeed the minimum in
+\eqref{eq:kappa} is one, attained only at $s=A/(3A+B)$.
+Equality in the conditional squared-norm bound forces the real
+singleton density $f_k$ to depend only on its own error, with
+$\E f_k^2=1$. For any pair $g$ disjoint from this singleton,
+apply the bound \eqref{eq:real} to $P_g+uP_k$ on a common
+positive eigenvector, for every real $u$. The coefficients of
+$u^2$ coincide, so the linear coefficients must coincide.
+Consequently $\E f_g f_k=t^3$.
+In \eqref{eq:boundary-density} the only possible correction to
+this product of means is $t^2m_1\E[a(e_k)f_k]$.
+Since $\E[a(e_k)f_k]=t(s-A)\ne0$, the assertion follows.
+
+\paragraph{Four Gram coefficients.}
+Write $\lambda,d,c,e$ for the Gram entries of identical words,
+distinct commuting words on the same support, words meeting in a
+single common label, and words with disjoint supports, respectively.
+We give the formulas for $M_h=0$ for $h>3$, which covers the
+construction and the projection below. Set
+\[
+ \ell_h=M_h\mathbf1,\qquad m_h=\mathbf1^\top\ell_h,\qquad
+ q_h(i)=M_h(i,0)-A\ell_h(i),
+\]
+\[
+ J_h=2(\ell_h(0)-Am_h),\qquad
+ K_h=M_h(0,0)-2A\ell_h(0)+A^2m_h,\qquad
+ B_{rh}=\binom{n-r}{h}\nu^h.
+\]
+Let $\pi$ exchange local labels 1 and 2. With $h$ running
+from zero to three, the four coefficients are
+\begin{align}
+ \lambda/t^4
+ &=\sum_h B_{2h}\sum_{i,j}\frac{M_h(i,j)^2}{p_ip_j},
+ \label{eq:boundary-gram}\\
+ d/t^4
+ &=\sum_h B_{2h}\sum_{i,j}
+       \frac{M_h(i,j)M_h(\pi i,\pi j)}{p_ip_j},\notag\\
+ c/t^4
+ &=\sum_h B_{3h}\sum_i
+   \frac{\ell_h(i)^2+2q_h(i)\ell_{h+1}(i)+q_{h+1}(i)^2}{p_i},
+ \notag\\
+ e/t^4
+ &=\sum_h B_{4h}\big[
+ m_h^2+2J_hm_{h+1}+2K_hm_{h+2}+J_{h+1}^2
+ \notag\\[-2pt]&\hspace{42mm}
+ +2K_{h+1}J_{h+2}+K_{h+2}^2\big].\notag
+\end{align}
+First match the subsets of centered coordinates outside the union
+of the two supports. Different subsets are orthogonal and each
+matched subset of size $h$ contributes $\nu^h$.
+For an intersection of one site, each word has one additional
+coordinate on which the other is active. Including or omitting
+that coordinate gives the three terms in the formula for $c$.
+For disjoint supports there are two such coordinates on each
+side. Summing a matrix against $1$, the sum of the two centered
+coordinates, or their product gives $m_h,J_h,K_h$, respectively.
+The nine choices give the six terms in the formula for $e$
+after combining equal contributions.
+
+\paragraph{Existence at 136.}
+Use \eqref{eq:single} for singletons. For pairs use
+\eqref{eq:boundary-density} with the following entries divided
+by $10^6$, and all higher entries zero.
+\[
+\begin{array}{@{}rrrrr@{}}
+ \toprule
+ h&x_h&z_h&r_h&m_h\\
+ \midrule
+ 0&-8180&32356&333370&1000000\\
+ 1&-1670&1&-2169&0\\
+ 2&-43&21&-58&152\\
+ 3&-1&1&6&25\\
+ \bottomrule
+\end{array}
+\]
+Multiplying these densities by the error probabilities gives
+weights satisfying the mean and shift conditions of
+Lemma~\ref{lem:weights}. Singleton cross entries are exact.
+For a shared label, the singleton density averaged over a shift
+by that label is the constant $1/t$, so the cross entry is $t$.
+For a disjoint singleton the entry is $t^3$ since $m_1=0$.
+
+For each two-site support $u$, let $X_u$ be the sum of the
+terms of the observable with exactly that support. Put
+$S=\sum_u X_u^2$ and let $J,R$ be the ordered product sums
+$X_uX_v$ over adjacent and disjoint distinct supports,
+respectively. With $T_i=\sum_{u\ni i}X_u$, operator
+Cauchy--Schwarz gives
+\[
+ 4(S+J+R)=\Big(\sum_iT_i\Big)^2
+ \preceq n\sum_iT_i^2=n(2S+J).
+\]
+Thus $R\preceq67S+33J$ at length 136.
+
+Write $U=\sum_{|g|=2}x_g^2$ and $\epsilon=e-t^4$.
+The environment square minus the receiver square equals
+\[
+ (\lambda-1)UI+(d-t^2)(S-UI)+(c-t^2)J+\epsilon R.
+\]
+The same-support and shared-axis estimates in the proof of
+\eqref{eq:threebound} give
+$\norm{S-UI}\le4U$ and $\norm{J}\le268U$.
+Substitution into \eqref{eq:boundary-gram} gives
+$2.457\cdot10^{-6}<\epsilon<2.458\cdot10^{-6}$ and
+\[
+ \lambda+67\epsilon+4|d-t^2+67\epsilon|
+      +268|c-t^2+33\epsilon|<0.999967 .
+\]
+The square difference is therefore negative semidefinite.
+Restriction gives existence at all smaller lengths.
+
+\paragraph{Impossibility at 137.}
+Project the real densities orthogonally onto the span of
+product functions with at most three nonconstant factors.
+This decreases the squared norm of every linear combination
+in \eqref{eq:real}. In \eqref{eq:boundary-density}
+the projection keeps $M_0,M_1$ intact. For $h=2$ it keeps
+only the constant and one-site terms on the two active sites.
+For $h=3$ it keeps only the active mean. Higher orders vanish.
+Writing $p=(A,B,B,B)^\top$, the resulting matrices are
+\begin{align*}
+ M_0&=W(x_0,z_0,r_0,1),&
+ M_1&=W(x_1,z_1,r_1,0),\\
+ M_2&=\ell p^\top+p\ell^\top-m_2pp^\top,&
+ M_3&=m_3pp^\top,
+\end{align*}
+where $\ell=(r_2,r_2,m_2/2-r_2,m_2/2-r_2)^\top$.
+Indeed, the projection of the active density for $h=2$
+is the sum of its two single-coordinate conditional expectations
+minus its mean. The projected functions need only satisfy
+the necessary squared-norm bounds.
+
+Use the four coefficients of these projected densities.
+The single-pair test gives $\lambda\le1$. On 68 disjoint
+pairs take the sum of $XX+YY+ZZ$, using a singlet on each
+pair. Each term has eigenvalue $-1$. Dividing the two
+second moments by the number of terms yields
+\[
+ \lambda+2(d-t^2)+201(e-t^4)\le1.
+\]
+Finally take the sum of all $Z_iZ_j$ on $\ket0^{\otimes137}$.
+Each support meets 270 others and is disjoint from 9045.
+Thus
+\[
+ \lambda+270(c-t^2)+9045(e-t^4)\le1 .
+\]
+Taking the weighted average with respective weights
+$0.177,0.694,0.129$ shows that
+\begin{align*}
+ Q={}&\lambda-1
+ +0.694\big[2(d-t^2)+201(e-t^4)\big]\\
+ &+0.129\big[270(c-t^2)+9045(e-t^4)\big]\le0 .
+\end{align*}
+This is a quadratic in nine real variables. In the order
+\[
+ (x_0,z_0,r_0,x_1,z_1,r_1,r_2,m_2,m_3,1)
+\]
+the successive elimination pivots of its symmetric matrix
+exceed
+\[
+ \begin{gathered}
+ 39,\quad180,\quad304,\quad1072,\quad5417,\quad7407,\\
+ 91540,\quad56832,\quad245385,\quad1.338\cdot10^{-5}.
+ \end{gathered}
+\]
+In particular $Q>0$, a contradiction. Restriction excludes
+every larger length.
+
+The rational interval certificate in \texttt{boundary.py}
+uses the cubic enclosure of Section~\ref{sec:checks}.
+It evaluates the four Gram sums directly. For the obstruction
+it recovers the quadratic matrix from evaluations at zero,
+the signed coordinate vectors and the sums of two distinct
+coordinate vectors, then performs symmetric elimination.
+\end{proof}
+
+\section{A stronger comparison for general Pauli channels}\label{sec:sign}
+
+We now separate the Hermitian square requirement from a condition
+that can be applied directly to measurements with many outcomes.
+Let $\Phi$ be a single-qubit Pauli channel with error probabilities
+$p_0,p_1,p_2,p_3$, possibly zero. For $\{i,j,k\}=\{1,2,3\}$
+write $t_i=p_0+p_i-p_j-p_k$, so $\Phi^*(P_i)=t_iP_i$.
+
+Aharodni's criterion \cite[Sec.~4, Eq.~(7)]{Readout} asks for a
+unital adjoint-preserving linear map $L$ and maps $P,H$ such that
+$P$ and $H\circ\top$ are completely positive, where $\top$ is
+transposition, and
+\begin{align}
+ \Psi^* L&=\Phi^*=P+H,\label{eq:decomposition}\\
+ [\Psi^*(L(X_i)^*L(X_j))]_{ij}
+ &\preceq [P(X_i^*X_j)+H(X_jX_i^*)]_{ij}.\label{eq:block}
+\end{align}
+The second line is a block matrix inequality for every list of
+matrices. By a change of coefficients one basis suffices.
+On a single Hermitian matrix this reduces to \eqref{eq:lift}.
+
+\begin{theorem}\label{th:sign}
+Conditions \eqref{eq:decomposition}--\eqref{eq:block} hold if
+and only if there are three real functions $r_i(e)$ of the error
+label and a probability distribution on sign triples
+$S\in\{-1,1\}^3$ such that
+\begin{align}
+ p_e r_i(e)&=p_{e+i}r_i(e+i),&
+ \sum_e p_e r_i(e)&=t_i=\E S_i,\label{eq:sign}\\
+ C&\preceq\E SS^\top,&
+ C_{ij}&=\sum_e p_e r_i(e)r_j(e).\label{eq:signGram}
+\end{align}
+For a Pauli channel with exactly three positive probabilities,
+this is equivalent to antidegradability.
+\end{theorem}
+
+This is a semidefinite problem with eight sign probabilities.
+Indeed, writing $D_{ei}=\sqrt{p_e}r_i(e)$, the quadratic constraint
+is equivalent to
+$\left(\begin{smallmatrix}\E SS^\top&D^\top\\ D&I_4\end{smallmatrix}\right)
+ \succeq0$ by the Schur complement.
+
+\begin{proof}[Proof of the sign test]
+A completely positive map that commutes with Pauli conjugation
+is a nonnegative combination of the four Pauli conjugations.
+Its Choi matrix is diagonal in the Bell basis since these four
+vectors have distinct characters under
+$\overline{P_e}\otimes P_e$. The four conjugations realize the
+four sign triples of product $+1$ on the nonidentity Pauli
+matrices. Composing with transpose gives the four of product $-1$.
+
+Given the sign distribution, form $P$ from the even sign changes
+and $H$ from the odd ones with their respective masses.
+On nonidentity Pauli matrices the right side of \eqref{eq:block}
+has entries $\E(S_iS_j)P_iP_j$. For odd sign changes the reversed
+order in $H$ compensates the reversal by transposition.
+Use \eqref{eq:row} with $w_i(e)=p_e r_i(e)$ on the support of
+$p$, assigning zero to missing links. Equations \eqref{eq:sign}
+give the correct first moment. The resulting Gram entries are
+$C_{ij}P_iP_j$. The identity row and column cancel by the
+first-moment equation. Conjugating by the block diagonal of the
+three Pauli matrices leaves exactly \eqref{eq:signGram}
+tensored with $I$.
+
+Conversely average a feasible triple over Pauli conjugations.
+Convexity of the block Gram form preserves feasibility, since
+the Gram matrix of averaged columns is at most the average of
+their Gram matrices. The sign decomposition applies to the
+averaged $P,H$ and unitality gives total mass one. As in
+Section~\ref{sec:overlap}, the remaining links in $L(P_i)$
+have the form \eqref{eq:row} with possibly complex weights.
+Before taking real parts the scalar Gram entry is
+$\sum_e\overline{w_i(e)}w_j(e)/p_e$ on the positive support.
+Its real part is the sum of the real-coordinate and
+imaginary-coordinate Gram matrices. Taking real parts in the
+scalar order and discarding the latter positive matrix gives
+\eqref{eq:signGram} with $r_i(e)=\operatorname{Re}w_i(e)/p_e$.
+On absent labels set $r_i(e)=0$.
+\end{proof}
+
+\paragraph{Use for measurements.}
+To see the role of both multiplication orders, write the right
+side of \eqref{eq:block} as the Gram matrix of $G(X_i)U$ with
+$G(X)=(X\otimes I)\oplus(X^\top\otimes I)$. Here $U$ stacks
+Stinespring operators for $P$ and $H\circ\top$, and is isometric by
+\eqref{eq:decomposition}. Tensoring Gram inequalities preserves
+the order. For a measurement with effects $F_i$ positive under
+partial transposition on every subset of sites, the matrices
+$B_i=G^{\otimes n}(F_i)$ are positive and sum to $I$.
+Then $[B_iB_j]\preceq\operatorname{diag}(B_i)$ since
+$x\mapsto(\sqrt{B_i}x)_i$ is isometric. Compression by the tensor
+power of $U$ yields the analogue of \eqref{eq:tree} for any
+number of outcomes. This is the argument of \cite[Sec.~4]{Readout}.
+
+\subsection{Rank three and a full-rank example}
+
+Recall that $\Phi$ is antidegradable if a channel acting on the
+environment reproduces the receiver. For a Pauli channel with
+largest probability $p_0$, this holds exactly when
+\begin{equation}\label{eq:cerf}
+ \sqrt{p_0}\le\sqrt{p_1}+\sqrt{p_2}+\sqrt{p_3}.
+\end{equation}
+Indeed, a channel obtained this way admits a joint channel with
+two equal receiver marginals. The reverse implication follows by
+dilating the joint channel and using uniqueness of a minimal
+dilation. This is equivalent to symmetric extension of the
+normalized Choi matrix. It has Bell eigenvalues $p_i$ and
+marginal $I/2$. The criterion of Chen et al.~\cite{Chen} now
+uses the sign of $1/2-\sum_i p_i^2+4\sqrt{\prod_i p_i}$.
+Twice this expression equals
+$\prod_i(\sum_j\sqrt{p_j}-2\sqrt{p_i})$, giving \eqref{eq:cerf}.
+
+\begin{proof}[Proof of the rank-three assertion]
+If $\Phi$ is antidegradable take the adjoint of the simulating
+channel for $L$, and $P=\Phi^*, H=0$. The block Schwarz inequality
+for $L$ proves \eqref{eq:block}.
+
+Otherwise reorder labels by Pauli and Clifford operations so
+$p=(a,b,c,0)$, with $\sqrt a>\sqrt b+\sqrt c$. Put $D=a-b-c$,
+so $D>2\sqrt{bc}$. The missing links in \eqref{eq:sign} force
+\[
+ C_{11}=\frac{t_1^2}{4}(1/a+1/b),\quad
+ C_{22}=\frac{t_2^2}{4}(1/a+1/c),\quad
+ C_{12}=\frac{t_1t_2}{4a}.
+\]
+Since $t_1=a+b-c>2\sqrt{ab}$ and $t_2=a+c-b>2\sqrt{ac}$, the
+two diagonal slacks $1-C_{11},1-C_{22}$ are less than $c,b$,
+respectively. But $S_1S_2\ge S_1+S_2-1$ implies
+$\E S_1S_2\ge D$, and
+\[
+ D-C_{12}=D/2+(D^2-4bc)/(4a)>\sqrt{bc}.
+\]
+The difference matrix in \eqref{eq:signGram} cannot have a
+positive semidefinite leading two by two block.
+\end{proof}
+
+\paragraph{A full-rank channel outside antidegradability.}
+Take $p=(75,11,7,7)/100$, for which \eqref{eq:cerf} fails.
+The multipliers are $(0.72,0.64,0.64)$. Set
+\[
+ \mu_i=\frac{4p_0p_i}{p_0+p_i}+\frac{4p_jp_k}{p_j+p_k},\qquad
+ r_i(e)=\frac{2t_i p_{e+i}}{\mu_i(p_e+p_{e+i})}.
+\]
+This gives the required link symmetry, the prescribed means and
+$C_{ii}=t_i^2/\mu_i<1$. Match the off-diagonal moments by taking
+\[
+ 8\Pr(S=s)=1+\sum_i s_i t_i+\sum_{i<j}s_i s_j C_{ij}
+                         +m s_1s_2s_3 .
+\]
+All eight entries are nonnegative exactly when
+$34440487\le55469575\,m\le45435701$. Thus the stronger comparison
+can hold outside the antidegradable set.
+
+\subsection{A separation for three outcomes}\label{sec:trine}
+In the rank-three family $(a,b,b,0)$ take $a=7/10$, $b=3/20$.
+The forced real weights above give Gram diagonal
+$(119/120,119/120,8/15)$. As distinct Pauli matrices anticommute,
+this suffices for all Hermitian squares in \eqref{eq:lift}.
+Yet no single unital, adjoint-preserving linear map satisfies
+\eqref{eq:tree} for every finite POVM (positive operator-valued
+measure), together with the same first moments.
+
+Indeed, average any such map over Pauli conjugations as before.
+Consider the three effects
+$F_j=(I+\cos\theta_j X+\sin\theta_j Y)/3$,
+$\theta_j=2\pi j/3$, $j=0,1,2$. Test the three-outcome version of
+\eqref{eq:tree} on the vectors
+\[
+ u_j=(e^{i\theta_j},-e^{-i\theta_j})^\top/\sqrt2 .
+\]
+They sum to zero and belong to the respective effect kernels.
+The receiver quadratic form is $1-a$. The vectors
+$X\sum_j u_j\cos\theta_j/3$ and $Y\sum_j u_j\sin\theta_j/3$
+are negatives of one another, each of norm $1/2$. By the row
+formula the environment form is therefore bounded below by
+\[
+ \frac{C_{11}+C_{22}-2C_{12}}4=\frac{a^2}{8b}.
+\]
+Only the squared imaginary part of the link difference was
+discarded. The excess is $13/120$. This excludes a common choice.
+
+There is, however, a measurement tailored to this trine. In the
+environment basis $\ket{0},\ket X,\ket Y$, put
+$\ket{v_j}=\cos\theta_j\ket X+\sin\theta_j\ket Y$ and
+\[
+ K_j=\frac{\ket0\bra0}3+
+ \frac{\sqrt{a/b}}6\big(\ket0\bra{v_j}+\ket{v_j}\bra0\big)
+     +\frac23\ket{v_j}\bra{v_j}.
+\]
+The determinant on the displayed two-dimensional span is $5/54$,
+and $\sum_j K_j=I$. Direct substitution gives
+$\Psi^*(K_j)=\Phi^*(F_j)$. The Gram inequality for these effects
+proves \eqref{eq:tree} for this measurement. On the vectors above,
+the environment form equals $(a-4b)^2/(8b)=1/120$, leaving slack
+$7/24$. Since the $F_j$ span $I,X,Y$, the assignment $F_j\mapsto K_j$
+extends linearly to a unital first-moment map on all observables by
+taking $L(Z)=\frac43(-i\ket X\bra Y+i\ket Y\bra X)$.
+Only the measurement bound for this trine is asserted.
+
+\section{Verification and scope}\label{sec:checks}
+
+The nonasymptotic inequalities in the proof use a short rational
+certificate, supplied in \texttt{check.py}. We specify the bounds
+here so that the signs can be checked without a numerical optimizer.
+
+\paragraph{Three sites and sparse supports.}
+Substitution in the cubic gives
+\[
+ 0.675130870566645<\tc<0.675130870566647 .
+\]
+For \eqref{eq:threecheck} use the upper endpoints of the positive
+numerators in \eqref{eq:gram} and the lower endpoints of the
+denominators for an upper bound, and conversely for a lower bound.
+The seven representative sums, with $\sqrt3<7/4$, give
+$A_2<0.92974$, $A_3<0.84235$ and $C<0.08968$.
+The same substitution gives an upper bound $0.99684$ in
+\eqref{eq:sparse}. Table~\ref{tab:mass} resulted from a numerical
+search. Only the displayed integers enter the certificate.
+
+\paragraph{The degree-two crossing.}
+For Lemma~\ref{lem:rectangle}, evaluate $F$ at
+$(x,z)=(0,0),(\pm1,0),(0,\pm1),(1,1)$. Central differences give
+the gradient at zero and both diagonal Hessian entries exactly.
+Subtracting the first differences gives the mixed Hessian entry.
+Solve the two by two stationary system, using rational interval
+arithmetic throughout. Square roots are enclosed by integer square
+roots after scaling by $10^{80}$. At this solution use
+\[
+ \partial_t\ph=\partial_t F+\partial_r F\,R'(t),\qquad
+ \partial_\theta\ph=d-t^2 .
+\]
+In $\partial_t F$ the variables $r,x,z$ are fixed.
+On the whole rectangle $|\partial_\theta\ph|<5\cdot10^{-8}$.
+Hence at $t_-$ the value at $\theta_m$ changes by at most
+$2.5\cdot10^{-16}$ across $J$.
+
+\paragraph{Fidelity.}
+In the estimate for $\Delta\le10^{-5}$, the scalar checks use
+$\nu=2t/(1+t)$ at $t=\tc$. In particular $g'(p_*)>1/8$,
+$(t-36\cdot10^{-5})^2>0.45$ and
+$12\nu+2(4t-2\nu-\nu^2)<11.25$.
+The identity $g(p_*)=f_t$ follows from
+$(1+t)^2(1-t)=2t^2$, with both square roots positive.
+The bounds $s(s+t)<1$ and $121000|s-t|<4s/t$ hold
+throughout the closed stability interval in
+Theorem~\ref{th:optimal}.
+
+\paragraph{The preliminary obstruction at 175.}
+In \eqref{eq:175} use \eqref{eq:convex} to lower bound each
+positive squared term by reducing its scalar coefficient.
+For the shifted square, put $s_0=0.321814434404$ and use
+$|s-s_0|<10^{-11}$ and
+\[
+ (r-s)^2\ge(1-\epsilon)(r-s_0)^2-\epsilon^{-1}(s-s_0)^2,
+ \qquad\epsilon=10^{-6}.
+\]
+Use upper bounds when subtracting constants. The resulting
+quadratic form in $(x,z,r,1)$ has successive elimination pivots
+exceeding $41$, $160$, $352$ and $10^{-4}$. The last pivot
+bounds the minimum from below.
+
+\paragraph{Reproduction.}
+The same checker verifies the sign probabilities and both
+rank-three comparisons. The sharp transition has its own
+certificate \texttt{boundary.py} in Section~\ref{sec:boundary}.
+A separate script, \texttt{vectors.py},
+compares both sides of the lift directly on complex vectors using
+the dilation. It evaluates the 64 Pauli errors
+of a three-qubit code individually, including codes obtained by
+perturbing the one-site solution. Its floating-point tests check
+conventions and implementation. The arbitrary-length assertions
+follow from the construction and the projection argument.
+A measurement-specific estimate may exist even when there
+is no common linear map.
+
+\clearpage
+\section*{What the thresholds decide}
+The fidelity optimum concerns a code. The two lift thresholds
+concern a simultaneous choice of estimates for a given space of
+observables.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.39\linewidth}p{.53\linewidth}@{}}
+\toprule
+Question & Conclusion\\
+\midrule
+All observables on up to three sites &
+A common lift exists exactly for $t\le\tc$.
+The Fisher comparison has the same threshold.\\[5pt]
+All sums of one- and two-site terms, at every length &
+The sharp multiplier is $\tp<\tc$. At $\tc$ the map exists
+through 136 sites and fails from 137 sites.\\[5pt]
+Sending half of a Bell pair on three sites &
+When $|t-\tc|\le 3\cdot10^{-6}$, the optimal fidelity
+is $(1+3t)/4$. The only optimal encodings use one site.\\[5pt]
+A binary measurement on each fresh group of at most three sites &
+For $t\le\tc$ a single logical basis of this form forces
+$F_{\rm e}\le0.758076$ at any length.\\[5pt]
+One Pauli channel of Kraus rank three &
+The stronger block comparison of Theorem~\ref{th:sign} holds
+exactly for antidegradable channels.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The three-site optimum persists just beyond the point where the
+common lift ceases to exist. Shared classical randomness would
+leave this value unchanged by averaging. In that setting the
+optimal site may depend on the shared seed.
+
+At $q=4873/20000$ it remains open
+here whether a sequence of longer codes can transmit a qubit with
+fidelity tending to one.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Readout}
+M.~Aharodni,
+\emph{Measurement restrictions on decoding the qubit depolarizing channel},
+\href{https://aixiv.online/abs/2612.13249v1}{aiXiv:2612.13249v1}
+(2026).
+
+\bibitem{Common}
+M.~Aharodni,
+\emph{Common linear lifts of measurements for the qubit depolarizing channel},
+\href{https://aixiv.online/abs/2612.13251v1}{aiXiv:2612.13251v1}
+(2026).
+
+\bibitem{Five}
+M.~Aharodni, \emph{The exact degree-two threshold on five qubits},
+23 December 2026, revised 26 December.
+\href{https://openquantumproblems.com/p/C11}{Open Quantum Problems,
+C11, submission 205}.
+
+\bibitem{Chen}
+J.~Chen, Z.~Ji, D.~Kribs, N.~L\"utkenhaus and B.~Zeng,
+\emph{Symmetric extension of two-qubit states},
+Phys.\ Rev.\ A \textbf{90}, 032318 (2014).
+\href{https://doi.org/10.1103/PhysRevA.90.032318}{doi:10.1103/PhysRevA.90.032318}.
+
+\bibitem{Hirche}
+C.~Hirche, \emph{Quantum estimation, channel orders, and private capacity},
+\href{https://arxiv.org/abs/2610.03706v1}{arXiv:2610.03706v1} (2026).
+
+\bibitem{Yu}
+H.-M.~Yu and Q.~Qian, \emph{Finite-block Fisher criterion and
+pure-output / singular-value converses}, Physics Commons PC-90192,
+19 December 2026. See also the
+\href{https://openquantumproblems.com/p/C11}{C11 catalogue}.
+
+\bibitem{Zhu}
+C.~Zhu and X.~Wang, \emph{Quantum incapacity from observable shadows},
+\href{https://arxiv.org/abs/2607.24693v3}{arXiv:2607.24693v3} (2026).
+\end{thebibliography}
+\end{document}
