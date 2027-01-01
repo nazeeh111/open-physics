@@ -2,7 +2,7 @@
 
 [Illustrated paper](../paper/rows.pdf) · [Lean statement](certificates/CQC/JoinedPurity.lean) · [Successful build](https://github.com/nazeeh111/open-physics/actions/runs/53112064691/job/164468003720) · [Map of the 327 rectangles](Hosted.md) · [Full preprint](../paper/cover.pdf)
 
-**Larger verification.** The [599-row proof](Selection.md) includes this entire list and reaches qubit purity $0.56412823667516485$. The counts below refer to the earlier 327-row proof.
+**Larger verification.** The [734-row proof](Reach.md) includes these rows and the [previous 599](Selection.md). The new endpoint is $38401/64000$. The counts below refer to the 327-row proof.
 
 **If the two eigenvalues of Alice’s qubit lie between 0.34 and 0.66, Lean proves the inequality for every allowed choice of bases.** The result applies at every rank, including states with entanglement, repeated eigenvalues, zero eigenvalues and empty outcome columns. It requires no assumption on Bob’s marginal.
 

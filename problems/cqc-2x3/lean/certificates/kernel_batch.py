@@ -218,7 +218,23 @@ def stages(i, entry, *, original=False, previous_plan=False, single_step=False, 
     theorem is replaced by an axiom or a precomputed truth value.
     """
     for stage, (name, source) in enumerate(unsplit(i, entry, previous_plan=previous_plan)):
+        if 992 <= i < 1272 and stage < 2 and single_step and repair:
+            from tail_checkpoints import choices, generate
+            if "MD"[stage] in choices(i,entry):
+                for unit,text in generate(i,entry,stage):
+                    yield stage,unit,text
+                continue
         if stage == 1 and single_step and repair:
+            from mixed_disk import MIXED, generate as mixed_proofs
+            if i in MIXED:
+                for unit,text in mixed_proofs(i,entry):
+                    yield 1,unit,text
+                continue
+            from typed_frontier import ACTIVE, make as typed_make
+            if i in ACTIVE:
+                for unit,text in typed_make(i,entry):
+                    yield 1,unit,text
+                continue
             from disk_frontier import OPEN, make
             if i in OPEN:
                 for unit,text in make(i,entry):
@@ -238,7 +254,11 @@ def stages(i, entry, *, original=False, previous_plan=False, single_step=False, 
                     yield 1, unit, text
                 continue
         if 0 < i < 992 and stage == 0 and not original:
-            from cut_jets import steps
+            from block_join import FRESH
+            if i in FRESH:
+                from block_join import steps
+            else:
+                from cut_jets import steps
             guards = {n:t for j,n,t in stages(i,entry,original=True) if j==0}
             for unit, text in steps(i,entry,guards):
                 yield 0, unit, text
@@ -336,20 +356,35 @@ def normalized(text):
     return re.sub(r",\n +(?=Classical\.choice,|Quot\.sound\])", ", ", text)
 
 
-def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None):
+def ready_groups(stream, row_pairs):
+    """Pair only two sibling equalities with a common, completed import."""
+    active=r"ProofMatrix[0-9]{4}Part[1-9][0-9]*00[23][0-6]"
+    pending=None
+    for current in stream:
+        stage,name,body=current
+        if row_pairs and stage==0 and re.fullmatch(active,name):
+            if pending is None:
+                pending=current
+                continue
+            a=pending[2].splitlines()
+            b=body.splitlines()
+            deps=[x for x in a if x.startswith("import ")]
+            require(len(deps)==1 and deps==[x for x in b if x.startswith("import ")]
+                    and deps[0].endswith("0010") and pending[1]!=name,"parallel imports")
+            yield [pending,current]
+            pending=None
+        else:
+            if pending is not None:
+                yield [pending]
+                pending=None
+            yield [current]
+    if pending is not None:
+        yield [pending]
+
+
+def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None, row_pairs=False):
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(dest), str(root)]))
-    ok = True
-    failed_stage = None
-    for j, n, body in stages(i, entry, single_step=True):
-        if j == failed_stage:
-            continue
-        if j < 2 and "MD"[j] not in subset or j == 2 and subset != "MD":
-            continue
-        if time.monotonic() > END:
-            print("DEFER", n, flush=True)
-            return False
-        if j == 2 and not ok:
-            break
+    def prove(n, body):
         file = dest/"CQC"/(n+".lean")
         obj = file.with_suffix(".olean")
         log = file.with_suffix(".txt")
@@ -358,13 +393,14 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None):
             require("Part" in n and item["source"] == body, n)
             require(obj.is_symlink() and kernel_library.digest(obj) == item["artifact"], n)
             print("REUSE", n, item["artifact"], flush=True)
-            continue
+            return True
         require(not any(f.exists() or f.is_symlink() for f in (file, obj, log)), n)
         with file.open("x") as stream:
             stream.write(body)
         start = time.monotonic()
         print("START", n, flush=True)
-        cmd = ["lean", "-DElab.async=false", "-j1", "-s131072", "-DwarningAsError=true",
+        stack = "-s786432" if n.endswith(("Part40000", "Part43001", "Part43002")) else "-s131072"
+        cmd = ["lean", "-DElab.async=false", "-j1", stack, "-DwarningAsError=true",
                "--root="+str(dest), "-o", str(obj), str(file)]
         try:
             with log.open("xb") as out:
@@ -378,9 +414,7 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None):
                 log.write_text(content)
         except (ValueError, RuntimeError, subprocess.TimeoutExpired) as e:
             print("REJECT", n, str(e)[:130], log.read_text(errors="replace")[:600], flush=True)
-            ok = False
-            failed_stage = j
-            continue
+            return False
         item = dict(name=n, address=i, label=entry[0], source=kernel_library.digest(file),
                     artifact=kernel_library.digest(obj), report=content.strip(),
                     seconds=round(time.monotonic()-start, 2))
@@ -389,7 +423,31 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None):
             print("ACCEPT "+line, flush=True)
             trace.write(line+"\n")
             trace.flush()
-    return ok
+        return True
+
+    failed=set()
+    for group in ready_groups(stages(i, entry, single_step=True),row_pairs):
+        j=group[0][0]
+        if j in failed:
+            continue
+        if (j < 2 and "MD"[j] not in subset) or (j == 2 and subset != "MD"):
+            continue
+        if time.monotonic() > END:
+            print("DEFER", group[0][1], flush=True)
+            return False
+        if j==2 and failed:
+            break
+        available=limits() if len(group)>1 else None
+        if len(group)==2 and available and available[1]>=12500 and (os.cpu_count() or 1)>=2:
+            print("SIBLINGS",group[0][1],group[1][1],flush=True)
+            with ThreadPoolExecutor(max_workers=2) as siblings:
+                work=[siblings.submit(prove,n,s) for _,n,s in group]
+                results=[job.result() for job in work]
+        else:
+            results=[prove(n,s) for _,n,s in group]
+        if not all(results):
+            failed.add(j)
+    return not failed
 
 
 def load_blocks(out, lib):
@@ -433,6 +491,16 @@ def main():
     if any(i < 992 and "M" in config.get("only", {}).get(str(i), "MD")
            for i in config["addresses"]):
         load_blocks(out, lib)
+        if config.get("assembly"):
+            import sector_replay
+            for n in ("BlockAttachment","BlockAssembly"):
+                sector_replay.build(n,(HERE/"CQC"/(n+".lean")).read_text(),out,lib)
+    if config.get("series"):
+        from tail_checkpoints import install
+        install(out,lib)
+        if config.get("tail_tree"):
+            import sector_replay
+            sector_replay.build("TailPlan",(HERE/"CQC/TailPlan.lean").read_text(),out,lib)
     stage = out.parent/("inputs-"+str(args.index))
     stage.mkdir()
     run_table.generate(stage)
@@ -446,6 +514,26 @@ def main():
             "side selection")
     print("ASSIGNED", json.dumps(group), flush=True)
     previous = None
+    if config.get("reuse") == "contact":
+        from horizontal_split import resume
+        import sector_replay
+        sector_replay.build("ProbeSplit",(HERE/"CQC/ProbeSplit.lean").read_text(),out,lib)
+        if config.get("accelerated"):
+            for m in ("ParsedDisk","HorizontalDyadic","HorizontalSigns","HorizontalRoll",
+                      "HorizontalProbe","FastTrials"):
+                sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
+        if config.get("moving"):
+            for m in ("MovingCheckpoint","MovingKeys"):
+                sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
+        if config.get("gain"):
+            for m in ("GainCheckpoint","ContactPath"):
+                sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
+        if config.get("visits"):
+            sector_replay.build("Visit",(HERE/"CQC/Visit.lean").read_text(),out,lib)
+        previous=resume(out,group)
+    if config.get("reuse") == "typed":
+        from typed_frontier import install
+        previous = install(lib,out,[(i,rows[i]) for i in group])
     if config.get("reuse") == "frontier":
         from disk_frontier import link
         previous = link(out, group)
@@ -462,7 +550,8 @@ def main():
     with (out/"accepted.jsonl").open("x") as trace:
         with ThreadPoolExecutor(max_workers=config["parallel"]) as executor:
             work = {executor.submit(run_one, lib, out, i, rows[i], trace, 4200,
-                                    only.get(str(i), "MD"), previous):i for i in group}
+                                    only.get(str(i), "MD"), previous,
+                                    config.get("assembly",False) and config["parallel"]==1):i for i in group}
             for f in as_completed(work):
                 if not f.result():
                     failed.append(work[f])

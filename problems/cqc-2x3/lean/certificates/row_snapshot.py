@@ -49,7 +49,9 @@ def inspect(archive=None):
                   re.fullmatch(re.escape("'"+n+"' depends on axioms: ")+
                                r"\[propext(?:, Classical.choice)?(?:, Quot.sound)?\]", line), n)
         for imp in re.findall(r"^import CQC\.(\w+)$", body, re.M):
-            check(imp in {"RowIntervals", "RowParts", "ActiveMatrix", "SplitBlocks", "ParsedDisk"} or imp in entries, imp)
+            check(imp in {"RowIntervals", "RowParts", "ActiveMatrix", "SplitBlocks", "ParsedDisk", "ReadChunks",
+                          "SeriesCheckpoint", "SingleTail", "ContactCheckpoint", "ProbeSplit", "MovingKeys", "TailPlan",
+                          "FastTrials","GainCheckpoint","ContactPath","Visit","BlockAssembly"} or imp in entries, imp)
         if m[3] or m[1] == "RowDone":
             continue
         side = m[1][5:]
@@ -125,8 +127,31 @@ def write(p, text):
 
 def readers(data,names):
     """Optional reading lemmas required by the selected numerical proofs."""
-    return ["ParsedDisk"] if any(
-        "import CQC.ParsedDisk\n" in data["proofs"][n]["source"] for n in names) else []
+    docs=[data["proofs"][n]["source"] for n in names]
+    direct={n for text in docs for n in re.findall(r"^import CQC\.(\w+)$",text,re.M)}
+    if "BlockAssembly" in direct:
+        direct.add("BlockAttachment")
+    if "GainCheckpoint" in direct:
+        direct.add("MovingKeys")
+    if "ContactPath" in direct:
+        direct.add("ProbeSplit")
+    if "Visit" in direct:
+        direct.add("FastTrials")
+    if "FastTrials" in direct:
+        direct.update(["ParsedDisk","HorizontalDyadic","HorizontalSigns","HorizontalRoll",
+                       "HorizontalProbe","ProbeSplit"])
+    if "ProbeSplit" in direct:
+        direct.add("ContactCheckpoint")
+    if "ReadChunks" in direct:
+        direct.add("ParsedDisk")
+    if "TailPlan" in direct:
+        direct.add("SeriesCheckpoint")
+    if "MovingKeys" in direct:
+        direct.add("MovingCheckpoint")
+    return [m for m in ("ParsedDisk","ReadChunks","SeriesCheckpoint","SingleTail","ContactCheckpoint","ProbeSplit",
+                         "MovingCheckpoint","MovingKeys","GainCheckpoint","ContactPath","TailPlan","HorizontalDyadic",
+                         "HorizontalSigns","HorizontalRoll","HorizontalProbe","FastTrials","Visit","BlockAttachment","BlockAssembly")
+            if m in direct]
 
 
 def render(data, saved, dest):

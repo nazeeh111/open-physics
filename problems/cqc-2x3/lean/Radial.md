@@ -1,5 +1,7 @@
 # A purity test before choosing the bases
 
+**Scope of this page.** The [734-row extension](Reach.md) now reaches qubit purity $38401/64000$. The results and reproduction instructions below concern the earlier 599 rows.
+
 The [illustrated paper](../paper/purity.pdf) gives a nine-page proof guide. Its [LaTeX](../paper/purity.tex) and [complete arXiv source](../paper/arxiv/purity.tar.gz) include an entangled rank-two example, the exact regions and the arithmetic checks.
 
 For a qubit and a qutrit let $P=\operatorname{tr}(\rho_A^2)$ be the qubit purity. If **$P\le0.56412823667516485$**, the following bound holds for every permitted pair of measurements.
