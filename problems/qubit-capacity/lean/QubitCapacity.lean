@@ -6,3 +6,6 @@ import QubitCapacity.Symplectic
 import QubitCapacity.Spin
 import QubitCapacity.Three
 import QubitCapacity.Monogamy
+import QubitCapacity.Flagged
+import QubitCapacity.Mixture
+import QubitCapacity.PauliFlags
