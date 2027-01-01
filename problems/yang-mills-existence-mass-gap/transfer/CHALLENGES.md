@@ -31,6 +31,40 @@ Each acts on horizontal coordinate $i$ and vertical coordinate $j$. Let $K$ send
 
 ## 3. Estimates from the interacting field
 
+### One shifted boundary
+
+**Open.** On an even four-cube of side $n$ in lattice steps, let $Z$ be the ordinary Wilson integral. Let $Z^\times$ use the same action and a translation by $n/2$ steps in the first spatial direction when the two time boundaries are joined. Use the same bare coupling as the larger system. Write $T$ for the time transfer on the spatial cube of side $n$. For some fixed physical length $L>0$ with $na\to L$ and some finite $B\ge1$, obtain
+
+$$
+\operatorname{Tr} (T/\lVert T\rVert)^{\lfloor n/4\rfloor}\le B,\qquad
+Z^\times \ge (1-\epsilon(B)) Z .
+$$
+
+The required tolerance is the one in [Theorem 1.1](output/pdf/exchange.pdf#page=2). The proof gives existence of a tolerance. It supplies no practical numerical value. A sufficient way to avoid computing it is to prove a common $B$ and relative loss tending to zero on an admissible sequence of cubes at a fixed physical scale. Any proposed bound must hold on the same ordered mesh and volume extractions as the fields. State the phase matching and moment hypotheses separately, as in [the two-observation paper, §7](output/pdf/records.pdf#page=15).
+
+**Why this is hard.** The loss $1-Z^\times/Z$ equals twice the thermal probability of the spatial translation eigenvalue $-1$. The hard direction is to bound it from above. [The pressure estimate](investigations/pressure.md) addresses the first inequality under its history assumptions. [Theorem 4.1](output/pdf/exchange.pdf#page=7) limits the mass that can be matched by retaining each raw link pair, even up to a small fixed perturbation. It does not preclude changing the gauge between exchanges.
+
+**Disproof tests.** Check the free photon product in §5.1. Its quarter-period trace is bounded while the odd weight persists as the box grows. Then try equal-mass flat laws on the two covers. Perfect classification does not entail a change in mass. The [code](checks/exchange.py) tests both sheet identifications in a flat SU(2) example and the exact change of period generators for a separate two-element Wilson law.
+
+### One stress observation
+
+**Open.** On the four-dimensional Wilson trajectory of [the resampling paper](output/pdf/boxes.pdf) put each link at its initial vertex. Select all links in the union of the cubes $s+2z+[0,1)^4$ in a fixed physical length unit, with $z$ integral. Average over a uniform mesh offset $s$ in $[0,2)^4$ and its time-reflected masks. Let $K$ average conditional expectation given all unselected links. For the prediction $F$ of the calibrated mixed component of the stress tensor specified in §4, prove
+
+$$
+\liminf_{M\to\infty}\liminf_{P\to\infty}\liminf_{N\to\infty}
+\frac1M\sum_{k=0}^{M-1}(k+1)^4\lVert K^k F\rVert_2^2=0 .
+$$
+
+Use the same regulator sequence throughout. Remove the fine cutoff $N$ at each period $P$ before increasing $P$. The update count $k$ is dimensionless. Establish separately the localization, phase identification, point estimates and charge action on the full physical set of words. Under those assumptions a positive fraction of gapless phases contradicts the displayed estimate. No uniform lower bound over all phases follows.
+
+**Tests.** The squared norm is an autocorrelation after $2k$ updates and includes the mean. A static mode of very small weight can defeat the estimate. The Gaussian control has a nonzero limiting fourth-power coefficient. The [calculation](checks/boxes.py) checks the variational form on finite examples. The update estimate proved for small inverse coupling is outside the continuum tuning.
+
+### A test of local monotonicity
+
+Take the unmodified Wilson action with one inverse coupling for each elementary square. Keep the plaquette planes at 12 and 34. Displace the second square by $k(1,0,5,0)$ or $k(1,0,6,0)$ in lattice steps. Determine the sign of the derivative of the first normalized real trace in expectation with respect to the second inverse coupling at the homogeneous point. Work uniformly at large $k$ with $\sqrt{37}k\le\beta^{1/1000}$ and periods at least $200\lfloor\beta^{3/14}\rfloor$.
+
+The [paper](output/pdf/crossed.pdf) gives opposite signs. Try to invalidate the calculation by changing the gradients near one square. Both potentials must vanish on all vertices of both source squares. A direct check should include the previously omitted directions of the current when the fields have components along the same axis. The [finite box](checks/crossed.py) and [angular tests](checks/tilt.py) cover different parts of the argument. Even exact control of these derivatives leaves the three-time test open.
+
 ### The fixed lattice test
 
 **Open.** Take the Wilson measures on the matched history of [the single-lattice paper](output/pdf/words.pdf), with the original bare tuning and the noise coefficient of each individual blocking step. At each physical period first remove the ultraviolet cutoff, then let the period tend to infinity. Use a common subsequence for the fields and the marked observables. Fix one sufficiently fine level $j$, independent of the test and the period, and write $\nu_j$ for its infinite-volume law.

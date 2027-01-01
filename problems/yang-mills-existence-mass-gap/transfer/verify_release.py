@@ -76,7 +76,23 @@ def main():
     need({'Challenge.one_level','YangMills.Refinement.promote',
           'YangMills.Pinning.exchange','YangMills.Repair.event'} <= reports,
          'one-level comparison or local Wilson estimates')
-    print('Full fresh replay record covers',len(verified),'modules and',len(reports),'reports.')
+    need({'YangMills.Boxes.Pair.optimal','YangMills.Planes.plane',
+          'YangMills.Crossed.Step.pair','YangMills.Crossed.oriented',
+          'YangMills.Crossed.angular','YangMills.Crossed.rays'} <= reports,
+         'conditional update, plane lift, or signed Wilson calculation')
+    need({'YangMills.Records.contract','YangMills.Records.Binary.detect',
+          'YangMills.Exchange.half','YangMills.Exchange.affinity'} <= reports,
+         'finite spectral comparison or switching argument')
+    additional={}
+    for line in local('evidence/observations.log').read_text().splitlines():
+        match=re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]",line)
+        need(match,line)
+        name,axioms=match.groups()
+        need(name not in additional,name)
+        additional[name]=sorted(s.strip() for s in axioms.split(',') if s.strip())
+    need(additional=={n:d for n,d in a['theorems'].items()
+          if n.startswith(('YangMills.Exchange.','YangMills.Records.'))},'separate module reports')
+    print('Combined Lean records cover',len(verified),'modules and',len(reports),'reports.')
     extra=record('evidence/ordered.json')
     for field in ('sources','theorems'):
         need(all(a[field].get(k)==v for k,v in extra[field].items()),field)
