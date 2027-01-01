@@ -1,8 +1,9 @@
-# Two ways into the argument
+# Papers on constant inertia
 
 | Read | Contents |
 | --- | --- |
 | [Constant inertia in space](inertia.pdf) · 26 pages | An illustrated introduction, a Newtonian near miss, independent restrictions for arbitrary body counts and the four-body proof strategy. [Text](inertia.md) |
+| [Long contact and force bounds for the Newtonian moment of inertia](contact.pdf) · 21 pages | Independent results for arbitrary body counts, certified five- and seven-body states and a Lean theorem for tight groups. [LaTeX](contact.tex) · [Source and calculations](contact-source.zip) |
 | [Constant scalar inertia for four Newtonian bodies in space](saari-four.pdf) · 160 pages | The proposed proof for four arbitrary positive masses. [LaTeX](saari-four.tex) · [Source and 53 ancillary files](saari-four-source.zip) · [Proof map](../notes/geometry/README.md) |
 
 The [verification guide](../VERIFY.md) separates exact checks, analytic steps and the statements that have Lean proofs. The general conjecture is open here for five or more bodies.
@@ -15,7 +16,18 @@ Run the commands in this page from `problems/saari`. The guide uses ReportLab, M
 python3 -B paper/build.py
 ~~~
 
-## Reproduce the long manuscript
+## Reproduce the arbitrary-body manuscript
+
+[contact.py](contact.py) assembles the notes, generates a diagram from the certified five-body box and packages its own calculations. The first command compares sources and archive entries. The second rebuilds the PDF from the archive in a clean temporary directory using pdfLaTeX.
+
+~~~sh
+python3 -B paper/contact.py --check
+python3 -B paper/contact.py --clean
+~~~
+
+To regenerate this edition run `python3 -B paper/contact.py --build paper/.tex-build/contact`. The two interval checkers in the extracted `anc/checks/contact` directory use only standard Python. Run `zero.py` for five bodies and `encounter.py` for seven. See [the certificate notes](../checks/contact/README.md) for the mathematics.
+
+## Reproduce the four-body manuscript
 
 [technical.py](technical.py) assembles the [mathematical notes](../notes/geometry/README.md) in proof order and produces self-contained TeX. To check the TeX against the notes without running a typesetter, use the first command. The second extracts the source bundle to a temporary directory and builds the manuscript there.
 

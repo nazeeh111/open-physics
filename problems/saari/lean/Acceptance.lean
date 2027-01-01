@@ -251,3 +251,31 @@ theorem positive_change (n : ℕ) :
 #print axioms Saari.NewtonContact.inertia_detector
 #print axioms positive_change
 end Saari.NewtonContact.Acceptance
+
+namespace Saari.Cloud.Acceptance
+open Real Set Saari.Mechanics
+
+/-- A physical comparison for any finite set of labels split into four
+groups, using their actual conditional mass fractions. -/
+theorem physical_clusters {n : ℕ} {m : Fin n → ℝ} {M : Fin 4 → ℝ}
+    {w : Fin 4 → Fin n → ℝ} {S : Set ℝ}
+    {q v : ℝ → Fin n → EuclideanSpace ℝ (Fin 3)}
+    (sol : SolutionOn 1 m S q v) (g : Groups m M w)
+    (hr : ∀ t ∈ S, ∀ a i, 0 < w a i → ‖q t i - centers w (q t) a‖ ≤ 1/700)
+    (a : ℝ) (htime : ∀ t ∈ Icc (-(π/2)) (π/2),
+      a + Real.sqrt (((1 + ((1237 : ℝ) / 1000)⁻¹ ^ 2) / (1 + 1237/1000))⁻¹) * t ∈ S) :
+    ∃ t ∈ S, ∃ i j, i ≠ j ∧
+      (‖centers w (q t) i - centers w (q t) j‖ < 1 ∨
+       1237/1000 < ‖centers w (q t) i - centers w (q t) j‖) :=
+  cluster_escape (by simp) sol g hr a (Real.sqrt Saari.Shell.freqSq⁻¹)
+    (Real.sq_sqrt (inv_pos.mpr Saari.Shell.freqSq_pos).le) htime
+
+#print axioms Saari.Shell.gap_margin
+#print axioms Saari.Shell.perturbed_residual_lt
+#print axioms Saari.Shell.forced_escape
+#print axioms Saari.Cloud.pull_taylor
+#print axioms Saari.Cloud.pairMean_error
+#print axioms Saari.Cloud.centers_near_gravity
+#print axioms Saari.Cloud.cluster_escape
+#print axioms physical_clusters
+end Saari.Cloud.Acceptance

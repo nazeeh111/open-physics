@@ -2,6 +2,8 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+**[Can a magnet remember a qubit?](problems/quantum-magnet/README.md)** A four-spin Ising ring relaxes 552 times more slowly than a tetrahedral memory in a [matched test](problems/quantum-magnet/paper/criterion.pdf#page=19). Yet at time 40 the tetrahedron recovers a Bell overlap of 0.992586 while every ring readout scores at most one half plus $3.19\times10^{-18}$. The [main preprint](problems/quantum-magnet/paper/screening.pdf) gives a polynomial lifetime bound for periodic three-dimensional commuting Pauli crystals under specified thermal noise. The general question remains open.
+
 ## Can a wave through thousands of cells improve the Weaire–Phelan foam?
 
 **[Kelvin Atlas](https://nazeeh111.github.io/open-physics/)** · [Kelvin’s problem](problems/kelvin/README.md) · [What the proofs assume](problems/kelvin/references/jeong.md)
@@ -24,9 +26,11 @@ A wave can hide from every test on a single repeating block. A [conditional stab
 
 The first **19 derivatives** of inertia vanish exactly at the start of this orbit. One edge shrinks by **12.07%**. The twentieth derivative gives away the change. Two independent interval calculations certify that inertia increases throughout the animation.
 
-The spatial four-body manuscript is open for review. Lean verifies the mechanical reductions, a bound on how long a tetrahedron can remain nearly regular, and a polynomial test for changing inertia. The full algebraic argument awaits independent verification.
+**How many measurements would catch it?** For every $N\ge3$, a [second manuscript](problems/saari/paper/contact.pdf) constructs nonconstant orbits with zero angular momentum and exactly the same inertia at any $4N-6$ prescribed times. In the [five-body example](problems/saari/checks/contact/README.md) one edge more than triples while relative inertia changes by less than $10^{-20}$.
 
-[Illustrated guide](problems/saari/paper/inertia.pdf) · [Technical paper](problems/saari/paper/saari-four.pdf) · [Proof map](problems/saari/notes/geometry/README.md) · [Lean 4](problems/saari/lean/README.md) · [Replay the checks](problems/saari/VERIFY.md)
+The proposed spatial four-body proof is open for review. Lean verifies the mechanical reductions, a polynomial test for changing inertia and a [four-group obstruction](problems/saari/notes/clusters/centers.md) for any finite body count. The full algebraic proof still needs independent verification.
+
+[Illustrated guide](problems/saari/paper/inertia.pdf) · [Four-body paper](problems/saari/paper/saari-four.pdf) · [Proof map](problems/saari/notes/geometry/README.md) · [Lean 4](problems/saari/lean/README.md) · [Replay the checks](problems/saari/VERIFY.md)
 
 ---
 
@@ -270,6 +274,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
+- [Quantum magnet](problems/quantum-magnet/README.md) studies passive quantum memory in three dimensions, with [reproducible simulations](problems/quantum-magnet/REPRODUCE.md), proof files and arXiv source bundles.
 - [`problems/kelvin/`](problems/kelvin/README.md) holds Kelvin Atlas, the all-frequency comparison, finite-perimeter bounds and reproducible certificates.
 - [Saari’s conjecture](problems/saari/README.md) includes the proposed spatial four-body proof, a validated near miss, exact algebraic calculations and Lean 4 theorems.
 - [`problems/qubit-capacity/`](problems/qubit-capacity/) covers qubit superactivation, fixed error weights, the exact damping-pair threshold and the remaining solo question.

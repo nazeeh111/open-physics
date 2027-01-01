@@ -1,0 +1,1559 @@
+% Preprint. Compile with pdflatex, three passes.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,graphicx}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\poly}{poly}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+
+\title{Quantum storage across thermal domains and the limits of a periodic controller}
+
+\author{}
+
+\date{31 December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We ask whether a periodic material can choose the geometry needed to
+protect a quantum state. We first prove a conditional quantum result.
+A nonperiodic hierarchy with a suitable decoder tolerates fluctuating
+domains of differently oriented spins and missing checks at the walls.
+The final decoder never reads the orientation field. The argument
+extracts sparse sets of checks and bounds their intersections with
+thermal droplets. We then construct two classical materials with a
+fixed microscopic cell. Seven bits per site select a dyadic hierarchy
+in the ground state. At sufficiently low fixed positive temperature
+the entropy of a competing pattern suppresses those words. We compute
+the cooling window for the exact ground set. A second rule with
+redundant local tests recovers the hierarchy in every fixed observation
+window as the size and inverse temperature diverge together. The exact pattern is unstable to arbitrarily weak fields. For
+a specified periodic heat bath a high-level plane reverses in a
+time bounded independently of size. Neither classical rule supplies
+the missing quantum encoding.
+\end{abstract}
+
+\section{Introduction}\label{sec:1}
+
+The same repeated interaction can look different in different ordered phases. One might hope that the pattern selected by a phase could do the work of the nonperiodic structures in recent three-dimensional codes \cite{bdl,hayden,yuan}. Two issues arise. Thermal errors form correlated regions, and the data can change the statistical weight of an entire region of the controller.
+
+There are three separate questions. Can a known layout keep working
+when its orientation fluctuates? Can a periodic law choose a spatial
+pattern without having it written into the initial condition? And
+does reading that pattern actually stabilize a qubit? We give a
+conditional positive answer to the first and two explicit, contrasting
+answers to the second. The third remains open. Our simplest coupling
+to a quantum code is just a local change of basis.
+
+Sections~\ref{sec:2}--\ref{sec:9} concern an encoded quantum
+channel including its reference. Sections~\ref{sec:10}--\ref{sec:13}
+exhibit a periodic controller and a conditional route to quantum
+storage. Sections~\ref{sec:selector}--\ref{sec:field} concern
+the equilibrium and dynamics of classical spins. The
+distinct limits in these sections are part of the problem.
+
+\section{Decoder assumptions and thermal stability}\label{sec:2}
+
+Consider open cubic boxes of side $L$. A reference family consists of jointly satisfiable local Pauli checks on qubits, with uniformly bounded density, support, incidence and positive violation costs between $\Delta$ and $\Delta_+$. Assign check centers within bounded distance of their supports. Decode by a fixed factorization of the entire data Hilbert space into a qubit and a remaining register. The associated decoded Pauli operators $X_*,Z_*$ commute with the checks. For a specified bounded radius assume the following property.
+
+\begin{assumption}[Witness condition]\label{ass:witness}
+There are at most $\exp(Aw)$ subsets $W$ of check labels, each of size $w\geq c L^\alpha$, with $0<\alpha\leq1$. If a Pauli in a ball of the specified radius fails to commute with a decoded axis on a syndrome block, the violations before or after that Pauli contain a whole $W$. Uniformly in the center $x$ and $r\geq1$,
+\begin{equation}\label{eq:1}
+  |W\cap B(x,r)|\leq C r.
+\end{equation}
+\end{assumption}
+
+Both axes are included in this count. The radius must cover individual terms of the physical Hamiltonian, the drift and the jump supports below. The constant is allowed to depend on that radius. A syndrome is just the set of violated checks.
+
+Put one classical Ising spin at every vertex. Give every unlike neighboring pair energy $J$. Choose a connected, bounded-size collar containing each check's support, with bounded overlap. When its controls are all plus use the original penalty. When all are minus use that penalty conjugated by a fixed product of on-site data rotations. Otherwise omit the check. Multiply the data terms by the corresponding diagonal control projectors. This is a commuting Hamiltonian. Active overlapping terms must have the same orientation.
+
+\begin{theorem}\label{thm:1}
+At sufficiently low fixed temperature and sufficiently large fixed $J$, this material has a passive quantum channel of diamond error at most $(1+t)\exp(-\Omega(w))$ after time $t$. Prepare the unused registers in a marginal of the positive-majority Gibbs state. The readout traces out these registers, including every control spin.
+The theorem permits any local Lindblad dynamics with the joint Gibbs state stationary, bounded support radii and polynomially bounded sums of drift norms and squared jump norms. Independent one-site Davies reservoirs meet these conditions for the commuting Hamiltonian. The layout of the reference checks remains externally specified.
+\end{theorem}
+
+Sections~\ref{sec:5}--\ref{sec:9} prove Theorem~\ref{thm:1}. First we explain how a hierarchy can supply the required sets of checks.
+
+\subsection{Thinning a family of witnesses}\label{sec:3}
+
+Here is a sufficient condition for \eqref{eq:1}. Suppose a decoding failure traces back, along one of its two syndrome histories, to an active check in a bounded base system. At a refinement step a bipartite graph links coarse active checks to possible active children. Its fan-out is bounded. Every subset $S$ of coarse active checks has at least $\lambda|S|$ active neighbors in an amplification step, with $1<\lambda\leq2$, and at least $|S|$ in a transport step. One cycle consists of a fixed number of steps including one amplification.
+
+Starting at the base root, keep exactly $\lceil\lambda s\rceil$ distinct active children of $s$ selected parents at an amplification. No parent need be assigned more than two. To see this, join a source to the parents with capacity two, use unlimited capacity on the incidence edges and capacity one from children to sink. The least cut has capacity
+
+\[
+  \min_{T\subseteq S}\left(2(s-|T|)+|N(T)|\right)\geq\lambda s.
+\]
+
+Integer flow provides the selection. Use capacity one and keep $s$ children for transport. The conclusion uses expansion on \emph{every subset}. A count on the entire layer alone would permit concentration at one parent.
+
+Assume uniformly bounded spatial density at each scale. A step of magnification $b$ puts children within $O(b)$ of $b$ times the parent position. Let $B\geq2$ be the product of these fixed magnifications in a cycle. After $k$ cycles the final set has $w=\Theta(\lambda^k)$ members. The total number of selected vertices over all levels is $O(w)$, including branches that stop early, since the counts grow geometrically. Bounded local choices give at most $\exp(O(w))$ possible sets even when the history is unknown.
+
+A ball of radius $r$ at the final scale reaches only a bounded number of possible ancestors $j=\lceil\log_B r\rceil$ cycles back. Indeed the backward displacement is bounded by a convergent geometric sum plus $r/B^j$. If $j>k$ use the bounded base instead. Each ancestor has at most $2^j$ final descendants, giving
+
+\begin{equation}\label{eq:2}
+  |W\cap B(x,r)|=O(r^{\log_B 2}).
+\end{equation}
+
+This thinning allows a contour estimate with cost proportional to linear size. An estimate only on the total cardinality of a witness would not control its intersection with a droplet that changes a whole volume at the cost of a surface.
+
+\subsection{Application to a three-layer welded hierarchy}\label{sec:4}
+
+The role of the input can be checked against Hayden's Part I \cite{hayden}. We use its geometric and decoder statements as hypotheses. They concern a modification of the hierarchy of Balasubramanian, Davydova and Lin \cite{bdl}. They are far stronger than an energy-barrier estimate.
+
+\paragraph{Following one history.}
+
+In \cite[Definition 5.2 and Proposition 5.3]{hayden}, a disagreement in the decoded parity implies a disagreement after reduction to a coarse level, with a controlled change of support. Descend with both histories until the bounded base. At least one history is active there. Follow \emph{that same history} through the child selections. One must not independently change which history is used for each parent.
+
+For the cleaned half-step, the two-hop pool of a set is the union of its singleton pools. The contraction of \cite[Theorem 4.3(ii), equations (38)--(40)]{hayden} implies that a subset $S$ of active coarse checks has at least $\lceil 27|S|/16\rceil$ active fine checks in this pool. For the projected half-step, the active coarse check requires an active child in its own disjoint gadget \cite[proof of Proposition 5.3]{hayden}. These inputs alternate roles for the two sectors. The integral selection in Section~\ref{sec:3} adds a bound on the number of descendants of each individual parent.
+
+\paragraph{Sizes and positions.}
+
+At fixed magnification $\Lambda$, the simplex coordinates, bounded geometry and two-hop construction in \cite[Sections 2 and 4]{hayden} give the required uniform bound on parent-child displacement in step units. Snapping the centers costs bounded distance. See also \cite[Definition 5.6 and Proposition 5.7]{hayden} for the conversion to local Pauli actions on the lattice.
+
+The cycle has $B=\Lambda^2$ and $\lambda=27/16$. For side $L_k=\Lambda^{2k+4}$ this gives an available exponent
+
+\[
+  \alpha=\frac{\log(27/16)}{2\log\Lambda}.
+\]
+
+The protected geometric radius $74\Lambda^k$ in \cite[Lemma 5.4]{hayden} is a different length. It eventually exceeds every fixed radius used here. The constants of this imported family are prohibitive. This application assumes those seed results and does not certify a new microscopic realization of the welded code.
+
+\section{A contour bound for the joint Gibbs state}\label{sec:5}
+
+Write $c$ for a spin assignment and $Z(c)$ for the conditional partition function of the data. The two orientations can assign quite different operators to the same physical qubits. Nevertheless rotating the minus sites back takes the conditional Hamiltonian to the original layout with inactive checks deleted. Thus $Z(c)$ depends only on the disagreeing bonds, called walls. In particular global spin reversal has no effect on $Z$.
+
+A change of $k$ wall bonds changes at most $K k$ activation flags, for a fixed $K$. Test uniformity along a predetermined spanning tree in each collar and use bounded overlap. The corresponding change in the logarithm of the partition function has magnitude at most $\beta \Delta_+ K k$. This follows by comparing the conditional Hamiltonians after rotation, or by matching their eigenvalues. It includes the entropy of released data spins and requires no independence of the stabilizers.
+
+\paragraph{Connected wall components.}
+
+Join wall bonds when they share a square plaquette. Every plaquette has even wall parity and hits at most one component. In a simply connected box each component by itself is a gradient modulo two. One way to see this is to integrate its bond bits from a reference vertex. Two paths differ by a sum of elementary plaquettes, so their integrals agree.
+
+The control marginal is proportional to $Z(c)\exp(-\beta J|\mathrm{walls}(c)|)$. Removing specified components while holding one reference spin fixed is injective on configurations containing them. Therefore for any proposed collection of actual components $\Gamma_i$ of sizes $k_i$,
+
+\begin{equation}\label{eq:3}
+  \Pr(\mathrm{all}\ \Gamma_i\ \mathrm{present})\leq\exp(-\kappa\sum_i k_i),\qquad \kappa=\beta(J-K\Delta_+).
+\end{equation}
+
+To make this effective choose $J>K\Delta_+$. There are at most $C_0^k$ connected bond sets of size $k$ through a prescribed bond by tree walks on the bounded-degree adjacency graph. At sufficiently large $\kappa$ any component with $k\geq L/20$ therefore has total probability $\exp(-\Omega(L))$, including the number of choices of root.
+
+The subtraction in \eqref{eq:3} matters. In a different design, turning an entire disk of interacting data into free spins might lower its free energy by an amount proportional to its area. Merely increasing the constant energy per wall bond cannot in general compensate for such a change.
+
+\subsection{Correlated domains and phase selection}\label{sec:6}
+
+Every smaller component lies inside a rectangular box of side $O(k)$ and less than $L/2$ for large $L$, since neighboring bonds share a plaquette. Take the minimal coordinate box, including all endpoints. Its exterior in the physical box is connected even if it meets a boundary face. Choose the potential of the component to vanish outside this box. When no large components occur, the full configuration thus agrees with one constant spin outside the union of boxes.
+
+Enlarge the boxes by a fixed collar and check-center radius. Denote their union by $U$. For every fixed $a>0$ and every witness in \eqref{eq:1},
+
+\begin{equation}\label{eq:4}
+  \mathbb E\exp(a|W\cap U|)\leq\exp(\epsilon_\kappa |W|),\qquad \epsilon_\kappa\longrightarrow 0\quad(\kappa\to\infty).
+\end{equation}
+
+The expectation includes just the boxes of small components, even on samples with large components. To prove it, bound the exponential by a product indexed by possible small components. Each factor is one plus its occurrence indicator times $\exp(a|W\cap B_\Gamma|)-1$, with $B_\Gamma$ the enlarged box. Expand the product and apply \eqref{eq:3}. At most $|W|C_1 k^3 C_0^k$ boxes of size $k$ can hit the witness, and each intersection has size at most $C_2 k$ by \eqref{eq:1}. Taking logarithms and using $\log(1+x)\leq x$ gives the bound with
+
+\[
+  \epsilon_\kappa=C_1\sum_{k\geq1} k^3 C_0^k\exp((aC_2-\kappa)k).
+\]
+
+\paragraph{Selecting the phase.}
+
+The same estimate applies to any straight lattice line. If $U$ covers at least $L^3/4$ spins, at least one of the $L^2$ lines parallel to a fixed axis has $L/4$ covered sites. Exponential Markov and a union bound give probability $\exp(-\Omega(L))$. Here the cubic box has side $L$ in sites.
+
+Outside the two exceptional events, the background sign is the majority, with vote margin at least $L^3/2$. The positive majority has probability near one half by sign symmetry. Conditioning on it costs only a constant. A change on a bounded ball can cross the majority boundary only on an exponentially rare event.
+
+\subsection{Local errors in the reference syndrome basis}\label{sec:7}
+
+Let $\rho$ be the normalized Gibbs state of the whole device and $P$ project onto the plus-majority basin, including ties. Set $\sigma=P\rho/\Tr (P\rho)$. The state $\sigma$ need not commute with the \emph{ideal} checks. On good plus-majority configurations, all ideal checks with centers outside $U$ are present and unchanged. For any subset $S$ of these checks the conditional probability that all are violated is at most $e^{-\beta\Delta |S|}$.
+
+To prove the claim, rotate the minus sites back. Realizable binary syndromes of the active stabilizers form a linear space with equal eigenspace multiplicities. If the requested syndrome exists, deleting the designated coordinates leaves a coset of the subspace obtained by fixing all these coordinates to zero. A product of positive-cost Boltzmann factors has nonnegative Fourier coefficients on the binary group. Summing over the coset can only lower its mass from the mass on the unshifted subspace. That unshifted mass is included in the denominator. Restoring the designated coordinates proves the claim. Compare the coset argument in \cite[Section 5.3]{hayden}.
+
+\paragraph{From measurements to operator identities.}
+
+Measure the ideal checks without rotating the device. For any fixed $W$ allow up to $D=O(1)$ specified positions to be toggled by a local Pauli. For $a\leq\beta\Delta$, the probability on good configurations that the shifted violation set contains $W$ is at most
+
+\[
+  \frac{\exp(-a(w-D))}{\Tr (P\rho)}\,\mathbb E \exp(a|W\cap U|).
+\]
+
+Choose $a>A+1$, then increase $\kappa$ so $\epsilon_\kappa<1/2$. The union over witnesses and polynomially many allowed shifts is exponentially small in $w$. Add the exceptional configuration probability only once. Equation \eqref{eq:1} implies $w=O(L)$, so that cost is absorbed.
+
+Let $Q$ be the ideal syndrome projector onto this union of potentially bad outcomes. Then $\Tr (Q\sigma)\leq e^{-\Omega(w)}$. For every operator $B$ supported in an allowed ball, including control operators, and each decoded Pauli $W_*$,
+
+\[
+  [B,W_*](I-Q)=0.
+\]
+
+Expand $B$ in Paulis. This works for $Y_*=iX_* Z_*$ as both decoded axes preserve the ideal syndromes.
+
+\section{Storage in a selected phase}\label{sec:8}
+
+For a local $B$, the Hilbert--Schmidt norm $\|[B,W_*]\sqrt\sigma\|_2$ is at most $2\|B\|\sqrt{\Tr (Q\sigma)}$. The bound applies both to jump operators and to their positive squares. We first establish that leakage of the conditioned thermal state is small. The following version also works for an exponentially rare basin.
+
+Write $X=P\rho$, $Y=(I-P)\rho$, $R=I-P$. Let $Q_0$ select the interior configurations so near the boundary that some allowed term can leave. It commutes with $X$. For every such operator $B$, $RBX=RBQ_0 X$. Write $H_i$ for drift terms and $J_j$ for jumps of the Schr\"odinger generator $\mathcal L$. Stationarity and block diagonality give
+
+\[
+  P\mathcal L(X)P=-\sum_j P J_jYJ_j^\dagger P,\qquad R\mathcal L(X)R=\sum_j R J_jXJ_j^\dagger R.
+\]
+
+These blocks have equal trace norm. The second is bounded in trace by $\sum_j\|J_j\|^2\Tr (Q_0 X)$. For the off-diagonal block use
+
+\[
+  R\mathcal L(X)P=-i\sum_i RH_iX+\sum_j(RJ_jX J_j^\dagger P-RJ_j^\dagger J_j X/2).
+\]
+
+Inserting $Q_0$ gives, after division by $\Tr X$,
+
+\begin{equation}\label{eq:5}
+  \|\mathcal L(\sigma)\|_1\leq \big(2\sum_i\|H_i\|+5\sum_j\|J_j\|^2\big)\Tr (Q_0\sigma).
+\end{equation}
+
+The last factor is exponentially small in $L$. No division of an unconditioned tail by the probability of a rare word is needed. This matters when many planes carry independent signs. A particular sequence of signs can then have exponentially small weight even though it remains dynamically stable once prepared.
+
+For any operator $A$ and state $\xi$, subtract $A\mathcal L(\xi)$ from $\mathcal L(A\xi)$. What remains is
+
+\[
+  -i\sum_i[H_i,A]\xi+\sum_j\big([J_j,A]\xi J_j^\dagger-[J_j^\dagger J_j,A]\xi/2\big).
+\]
+
+Use $A=W_*$ and $\xi=\sigma$. By the preceding estimates, Schatten H\"older and the polynomial bounds on operator norms, $\|\mathcal L(W_*\sigma)\|_1\leq \exp(-\Omega(w))$ for all four logical Pauli factors, including the identity.
+
+\subsection{Preservation of an entangled input}\label{sec:9}
+
+The Hamiltonian itself is a sum of local terms. Thus $\|[H,W_*]\sqrt\sigma\|_2$ is exponentially small too. Since the decoder acts only on data, $[W_*,P]=0$. In a simultaneous eigenbasis of $H,P$ compare matrix elements on the selected subspace. For positive thermal eigenvalues $p_i,p_j$ there,
+
+\[
+  |\sqrt{p_i}-\sqrt{p_j}|\leq\frac{\beta}{2}|E_i-E_j|\max(\sqrt{p_i},\sqrt{p_j}).
+\]
+
+Squaring and summing the matrix elements using Hermiticity yields
+
+\[
+  \|[W_*,\sqrt\sigma]\|_2\leq\beta\|[H,W_*]\sqrt\sigma\|_2.
+\]
+
+Twirling $\sigma$ over the four decoded Paulis therefore changes it by $\exp(-\Omega(w))$ in trace norm. Indeed $\|[W_*,\sigma]\|_1\leq2\|[W_*,\sqrt\sigma]\|_2$. The twirled state is exactly $I/2\otimes\tau$ in the decoded factorization, where $\tau$ is the marginal on the remaining registers.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:1}]
+
+Encode an arbitrary input by tensoring it with $\tau$ and inverting the factorization. Include a reference. Expanding the joint input in the four Pauli basis elements on the qubit gives four operators on the reference, each with trace norm at most one when the expansion uses Pauli matrices divided by two. This follows from duality and the unit norm of the Paulis. Each encoded physical factor is exponentially close to $W_*\sigma$.
+
+Trace-norm contractivity and the integral of the generator bound in Section~\ref{sec:8} imply that the channel, followed by decoding and discarding all other registers, differs from the identity in diamond norm by at most
+
+\[
+  (1+t)\exp(-\Omega(w)).
+\]
+
+The estimate treats both error axes and their product. There is no controller operation during storage or any measurement of the controller at readout.
+\end{proof}
+Preparing the conditional Gibbs marginal can be difficult. Even a known efficient parity decoder does not provide an efficient sampler of that state. This result is a channel existence and stability statement for the stated initialization.
+
+\section{A periodic family of Ising planes}\label{sec:10}
+
+Consider a cubic torus of side $L=2^m$. A linear form $t=ax+by+z$ labels $L$ parallel sheets. Put one species of Ising spins at every site, coupling only along the two fixed vectors $(1,0,-a)$ and $(0,1,-b)$. This gives exactly $L$ independent square Ising tori. Permute coordinates for other forms with a coefficient one. The bits chosen for their ordered phases form a one-dimensional word, read locally in space. The Hamiltonian has a fixed unit cell. Preparing a particular word is an input resource.
+
+Let $v(t)$ be the highest exponent of two dividing a nonzero residue, with $v(0)=m$. Initialize each sheet with one bit $C(t)=v(t)\bmod 2$. To compare heights $v(x)$ and $v(y)$ read
+
+\[
+  C(x),\quad C(y),\quad C(x+y),\quad C(2x+y),\quad C(x+2y).
+\]
+
+If the first bits differ, the sum has the color of the smaller height. If they agree but the heights differ, the difference is at least two. In that case doubling the coordinate with smaller height increases its height by one while keeping it strictly smaller. Thus $C(2x+y)$ differs from $C(x)$ exactly when $v(x)<v(y)$ in the equal-color case. The symmetric test detects the opposite order. Equal heights give no change, including two zeros.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.89\linewidth]{comparison.png}
+
+\smallskip
+\makebox[.89\linewidth]{\makebox[.28\linewidth]{Initial word}\hfill
+\makebox[.28\linewidth]{$\beta J=1.3$}\hfill\makebox[.28\linewidth]{$\beta J=0.7$}}
+\caption{Comparing the dyadic levels of two coordinates on a $64\times64$ slice.
+Black indicates equal heights, white and gray the two strict orders.
+The other two panels follow 40 classical heat-bath sweeps, with 101 and 2,723
+comparisons changed out of 4,096. Each is one realization.}\label{fig:levels}
+\end{figure}
+
+
+\subsection{An explicit coupling to a quantum code}\label{sec:11}
+
+Use five sheet species as in Section~\ref{sec:10} and two qubits per cell for the cubic code \cite{haahCode}. Apply a Hadamard to both data qubits at each site where the local comparator reports equality. This defines a product $V$ of controlled on-site unitaries even on damaged words. Give a deterministic answer to inconsistent comparisons. Use the Hamiltonian
+
+\[
+  H=V(H_{\mathrm{planes}}+H_{\mathrm{cubic}})V^\dagger.
+\]
+
+It has seven qubits per cell, bounded strength and fixed range. The conditional partition function of the data is constant. The phases can make the axes of the physical checks follow a genuine multiscale pattern. Nevertheless the same on-site change of basis removes the entire pattern. The local-basis result in \cite{screening} applies to independent local thermal noise of the specified strength. This model cannot retain an arbitrary qubit for a stretched-exponential time, even when initialized in a particular word.
+
+\paragraph{Thermal tests of the controller.}
+
+The arithmetic test in \texttt{src/tapes.py} checks all coordinate pairs through side 2,048 at powers of two, and 800 more high-bit examples. Exact enumeration of the 65,536 configurations of a four-by-four sheet gives the following probabilities conditional on a correct majority or tie. For the last column we integrate over the five independent sheet errors and average over coordinate pairs. The bond cost is $J$.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Inverse temperature $\times$ J & Wrong bit & Tie & Wrong comparison \\
+\midrule
+0.8 & 0.12419 & 0.03422 & 0.31298 \\
+1.0 & 0.04194 & 0.00612 & 0.11871 \\
+1.2 & 0.01379 & 0.00091 & 0.04058 \\
+1.6 & 0.00201 & 0.00002 & 0.00603 \\
+2.0 & 0.00036 & 0.00000 & 0.00109 \\
+\bottomrule
+\end{tabular}
+\caption{Exact single-sheet enumeration with conditional phases on a $4\times4$ torus.}
+\label{tab:1}
+\end{table}
+
+The companion display uses independent checkerboard heat-bath sweeps on side 64, starting at the specified word. These are snapshots of a classical simulation. One sweep refreshes the two sublattices in turn using conditional Gibbs probabilities. They do not estimate the joint quantum channel. Strictly positive entries below the displayed precision round to zero.
+
+\section{A conditional construction for a different local rule}\label{sec:12}
+
+There is a sharper open task here than merely generating a pattern. Keep finitely many of the preceding families of planes. At every cell use a fixed local rule on control bits to select unsigned binary CSS checks, each consisting of only $X$ or only $Z$ operators. Drop all selected candidates participating in any local anticommuting pair. This is a finite-neighborhood rule, since the test includes all candidate terms meeting the support of the chosen one. Surviving checks commute and have a common plus space. Signed choices would need an additional consistency condition.
+
+\begin{theorem}[Conditional construction]\label{thm:2}
+Suppose the desired words produce a seed satisfying Section~\ref{sec:2}, including \eqref{eq:1} in the periodic metric. In the basin of correct majorities or ties on every sheet, assume that erasing a set of $k$ wall bonds without adding walls, as in Section~\ref{sec:13}, obeys
+\begin{equation}\label{eq:6}
+  \log Z_{\mathrm{data}}(c)-\log Z_{\mathrm{data}}(c')\leq b k.
+\end{equation}
+Here $c'$ is the assignment after erasure and reorientation into the basin, $b$ is constant at the chosen temperature, and the partition functions include all active data terms. For sufficiently large $\beta\Delta$ and $\beta J-b$, the encoded channel of Theorem~\ref{thm:1} has the same stretched-exponential guarantee in the selected basin.
+\end{theorem}
+
+This would give one fixed periodic Hamiltonian, conditional on finding the reader and the words. It gives no automatic robustness against a weak field preferring different words. The special model of Section~\ref{sec:11} satisfies \eqref{eq:6} with $b=0$ but fails the required seed property. Conversely the welded example supplies a seed without a known reader of this form. The two results cannot be combined by identifying their hypotheses.
+
+\paragraph{Why the condition is substantive.}
+
+For an ideal square of $r$ by $r$ ordered controls embedded in a larger sheet, reversing its interior costs $4Jr$ in an otherwise uniform background. If the conditional data free energy improves by $f r^2$ with $f>0$, the favorable area term eventually exceeds that cost. A small generic field can have the same effect. Bounding such back reaction is an essential part of the construction.
+
+\subsection{The torus and the conditioned contour estimate}\label{sec:13}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2}]
+Work inside the chosen basin, which may be exponentially rare in the full Gibbs state. Use plaquette-connected wall components separately on each sheet. A component of size $k<L/20$ is a gradient. It has even curl, and its periods vanish because either coordinate cycle has a translate missing its support. Its potential can be chosen zero outside its bounding square of side $O(k)$. On each sheet the full collection of larger components is also a gradient after subtracting all smaller ones.
+
+Erase any specified small components, or the entire large collection on designated sheets, keeping the correct majority by reversing each touched sheet as a whole if needed. Fix a deterministic sign convention on ties. Given the erased walls and the output, at most two original sign choices exist per touched sheet. Thus the loss in \eqref{eq:3} is at most a factor $2^k$ in total for $k$ erased bonds. By \eqref{eq:6} the effective exponent is
+
+\[
+  \kappa=\beta J-b-\log 2.
+\]
+
+For large components, sum over collections of connected sets of size at least $L/20$. The sum of the weights of nonempty collections is bounded by the exponential of the sum of the candidate weights minus one, by expanding the product over all possible sets. The sum of candidate weights is at most a polynomial in $L$ times $\sum_{k\geq L/20}C_0^k e^{-\kappa k}$. It is exponentially small. This treats winding walls in combinations that can actually be erased.
+
+For small components repeat the line estimate on each sheet in its own coordinates and take a union over the $O(L)$ sheets. Except on an event of probability $e^{-\Omega(L)}$, each majority has extensive margin and all wrong spins lie in the small squares. Their images in three dimensions fit in balls of radius $O(k)$ since the sheet step vectors are fixed. Thicken by the fixed reader radius and use \eqref{eq:4}. Away from that union the local terms match the reference, and the active data branch is an unfrustrated stabilizer Hamiltonian. Section~\ref{sec:7} therefore applies directly.
+
+A local term crosses the basin only from an interior near-tie on some sheet. Equation \eqref{eq:5} uses just that conditional probability. This avoids multiplying a tail estimate by the inverse probability of specifying an entire word. Sections~\ref{sec:8} and~\ref{sec:9} now prove the claimed channel estimate.
+\end{proof}
+\section{Choosing the word by a fixed local energy}\label{sec:selector}
+
+The comparison rule so far requires the sign of each plane as an
+input. Can a fixed Hamiltonian choose all those signs on its own? We
+give an exact ground-state construction and then show why it fails at
+sufficiently low fixed positive temperature. This is a classical model. Its purpose
+is to test the ordering problem independently of any quantum code.
+
+Use sides $L=4^n$, $n\geq1$, and $N=L^3$. There are seven bits per
+site. Five are the previous sheet variables, denoted $A,B,S,D,E$
+for the forms $x,y,x+y,2x+y,x+2y$, respectively. A sheet has square
+lattice bonds along the primitive transverse step in the $xy$ plane
+and along $z$. For example the first step for $D$ is $(1,-2,0)$.
+The other two bits $p,q$ form sheets of constant $x,y$, respectively.
+Each broken bond inside a sheet costs 3 except for species $p$,
+where it costs 2. This asymmetry will isolate a particular entropy
+effect. It is a fixed microscopic choice.
+
+At every site inspect the triple of $p$ bits starting there along
+positive $x$, including the first site. Charge zero if the triple
+contains one 1, charge one for $000$, and two otherwise. Use the same
+rule for $q$ along $y$. Call the two occurrences of $000$ the flags
+$M_x,M_y$, respectively. These are functions of the bits. Impose
+the following conditional equations at each site, with cost one for
+each failed equation in the following table when its condition is met.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition & Required equalities \\
+\midrule
+$M_x$ & $A=0,\quad S=B,\quad D=B$\\
+$M_y$ & $B=0,\quad S=A,\quad E=A$\\
+$M_x$ and no $M_y$ & $E=1-B$\\
+$M_y$ and no $M_x$ & $D=1-A$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Also charge one for two adjacent ones of $B$ in the $y$ direction.
+The intended word satisfies this simple local check, since all ones
+are at even offsets. This last check will fix a residual choice in
+the low-temperature limit.
+Thus all interactions have fixed range and involve at most eight bits.
+No origin, special layer or word occurs in the Hamiltonian.
+
+\begin{theorem}[Ground-state selection and thermal failure]\label{thm:selector}
+The ground energy is $2L^2$ with exactly $L^2$ ground configurations.
+They produce the dyadic words of Section~\ref{sec:10} up to two
+translations. The probability of the exact ground set has a sharp
+cooling threshold, calculated in Proposition~\ref{prop:critical}.
+
+Write $n_A$ for the number of ones of species $A$ throughout the
+sample, and $n_*$ for the number of sites failing at least one of
+$A=0$, $S=B$, $D=B$, $E=1-B$. For every $0<\epsilon<1$, at every sufficiently large
+\emph{fixed} $\beta$, there is $a_{\beta,\epsilon}>0$ such that
+\begin{equation}\label{eq:orderloss}
+ \Pr_\beta(n_*\geq\epsilon N)\leq e^{-a_{\beta,\epsilon}N}
+\end{equation}
+for all sufficiently large $L=4^n$. In particular the probability
+that all the $A$-sheets have the intended majorities for even one
+choice of origin vanishes since $n_A\leq n_*$. For the density of ones in $A$, taking the thermodynamic limit first
+and then the low-temperature limit gives density zero in the sense
+of a limiting upper bound. Reversing those limits gives $1/3$.
+\end{theorem}
+
+\subsection{The two origins and the recurrence}
+
+\begin{proof}[Proof of ground-state selection]
+A line of zero-cost triples would have period three with one 1 in
+each triple. This is impossible since $L=1\bmod 3$. A minimum line
+has one $000$, say at $\alpha$, and every other triple has one 1.
+It is uniquely determined. Relative to $\alpha$ its ones are at
+$3,6,\ldots,L-1$. The cost is one. There are $L^2$ lines for each
+flag species. Attaining this lower bound and having no broken sheet
+bonds leaves a common $\alpha$ and a common $\gamma$ for the two
+origins, one per direction.
+
+Use coordinates $i=x-\alpha$ and $j=y-\gamma$. In a ground state
+the entries of the five species can only depend on their respective
+forms. On the two flag planes, the equations for $S$ identify both
+axis words with the same function $f$ of one argument. They also
+determine the entire $S$ word. The equation for $D$ at $i=0$ fixes
+its entire word to $f$ and the equation for $E$ at $j=0$ does the
+same. The remaining conditions are precisely
+\[
+ f(0)=0,\qquad f(2i)=1-f(i)\quad(i\ne0).
+\]
+Doubling any nonzero residue reaches zero after $2n-v(i)$ steps.
+Thus $f(i)=v(i)\bmod 2$, with the correct convention at zero.
+Conversely these words satisfy every equation. This proves both
+the energy and the count.
+\end{proof}
+
+\subsection{The entropy calculation}
+
+We give the details because energy minimization predicts the wrong
+ordered pattern in this example. Use unshifted energies and let
+$Z$ be the partition sum. Write $z=e^{-11\beta}$. A particularly
+simple competing assignment keeps both flag words at their line
+minima and sets
+\[
+                  A=B=S=D=0,\qquad E=1
+\]
+everywhere. Its total energy is $O(L^2)$. All equations activated
+only by $M_x$ hold, and $M_y$ is confined to one plane. Flip any subset of the ones of $p$ to zero. There are
+$L^2(L-1)/3$ choices of sites.
+Their affected triples are disjoint on every axial line. Each flip
+adds at most eight in sheet energy and three in triple energy.
+The new $M_x$ flags incur no additional cost, even on $M_y$
+where they can only suppress a failed condition. Therefore
+\begin{equation}\label{eq:lowerPressure}
+ N^{-1}\log Z\ \geq\ \frac{L-1}{3L}\log(1+z)-\beta(4/L-1/L^2).
+\end{equation}
+
+\begin{proof}[Proof of the thermal assertion]
+Let $Z_\epsilon$ be the sum restricted to $n_*\geq\epsilon N$.
+We prove the upper estimate, uniform in sufficiently large $L$,
+\begin{equation}\label{eq:upperPressure}
+ N^{-1}\log Z_\epsilon
+       \leq \frac{1-\epsilon}{3}z+O(e^{-12\beta})+O(L^{-2}) .
+\end{equation}
+The constants in the two error terms can be fixed for all sufficiently
+large $\beta$.
+
+Draw the broken sheet bonds as edges of the dual square lattice.
+Their connected components are even graphs. At large $L$ the only
+components of length four are the boundaries of individual sites,
+and all others have length at least six. The number of possible
+components of length $k$ is at most $N C^k$ per species by bounded
+degree. Given the walls there are at most two choices of sign per
+sheet. Summing over arbitrary sets of components, allowing
+incompatible sets for an upper bound, gives a factor
+$2^{7L}\exp[O(Ne^{-8\beta})]$ for the seven species when all
+nonsheet energies are dropped.
+
+Let $R$ count the nonregular axial triples of $p$ and $q$ together,
+meaning the ones without exactly one 1. Let $T$ be the number of length-four wall
+components in the $p$ sheets. Put $\rho_*=e^{-4\beta}$.
+Discard the cases $R>\rho_* N$ or $T>\rho_* N$ at a total partition
+cost bounded by
+\[
+ 2\cdot 2^{7L}\exp[-\beta\rho_* N+O(Ne^{-7\beta})] .
+\]
+For the first case keep one unit of energy per irregular triple.
+For the second reserve one of the eight energy units of each
+length-four component before summing the rest. No probabilistic
+independence of the walls is used.
+
+In the remaining configurations remove all length-four $p$ components
+by reversing their centers. Each of the four incident bonds was a
+wall and is removed. Distinct such components share no edge or dual
+vertex. Record the residual sheets and the set of reversed sites.
+The residual $p$ word has at most $R+3T\leq4\rho_*N$ irregular
+triples, because reversing a site affects just three triples.
+The weight paid by the residual sheet walls is bounded in total by
+$2^{7L}\exp[O(Ne^{-12\beta})]$. The remaining $p$ components have
+length at least six, and every other species costs three per edge.
+
+Fix the residual assignment. To put back the reversed sites, group
+them on each $x$ line by adjacency at distance one or two. This
+groups exactly the overlaps of affected triples. The following costs
+are lower bounds charged to the added sites and their affected
+positions only.
+\begin{enumerate}
+\item Groups of two or more sites cost at least eight per site
+in sheet energy. The logarithm of their total multiplicative
+contribution is $O(Ne^{-16\beta})$, by the rooted connected-set count.
+\item A singleton touching a residual irregular triple can be placed
+at at most $12\rho_*N$ positions. Even charging only eight gives
+$O(Ne^{-12\beta})$ in the logarithm.
+\item All other singletons have three regular triples around them.
+Changing a zero to one makes the three triples cost six in total.
+Changing a one to zero makes three flags. The latter costs eleven
+including sheet walls. It costs at least twelve if at any of the
+three affected flag positions there is a failure counted in $n_*$
+and $M_y$ is absent.
+\end{enumerate}
+The windows of three regular triples around distinct candidate ones
+in the last case cannot overlap. Otherwise a regular triple would
+contain two ones. The number of positions carrying $M_y$ is at
+most $\rho_*N$. Consequently at most $(N-n_*+\rho_* N)/3$ candidate
+singletons can have the low price eleven. The bound counts candidates,
+before the set of flips is chosen. In particular it holds even for
+residual marker words that vary between lines.
+
+The charged axial positions of different groups are disjoint. We
+dropped all other nonnegative axial and conditional energies.
+Allowing arbitrary subsets of candidate groups for an upper bound
+now gives a logarithmic contribution at most
+$(1-\epsilon)Nz/3+O(Ne^{-12\beta})$. Combining with the residual
+and discarded bounds proves \eqref{eq:upperPressure}. Comparison with
+\eqref{eq:lowerPressure} gives \eqref{eq:orderloss}. There are
+$(L-1)/3$ one-valued sheets of $A$ in the desired word. Correct
+majorities, including ties, require at least $(L-1)L^2/6$ ones,
+so any fixed $\epsilon<1/6$ works for large $L$.
+\end{proof}
+
+\paragraph{Identifying the selected local order.}
+In any translation-invariant local limit obtained by sending $L$
+to infinity first and then $\beta$ to infinity, every local penalty
+vanishes almost surely. Indeed the mean energy per volume is at
+most $2/L+7\log(2)/\beta$ by the Gibbs variational principle.
+Translation invariance and \eqref{eq:orderloss} give $A=0$, $S=B$,
+$D=B$ and $E=1-B$ at every site. The field $B$ is constant along
+$x$ and $z$, and $S$ along $(1,-1,0)$, so $S=B$ makes $B$ constant
+in all three directions. The adjacent-ones penalty forces it to zero.
+The flag species have period three along their respective axes.
+Thus the limiting law is uniform on the nine translates of a
+periodic configuration. In the opposite order of limits the density
+of $A$ is $1/3$.
+
+The same estimates show the loss of those majorities when
+$\beta=b\log L$ with $0<b<1/11$. Indeed $L^{-11b}$ then dominates
+$\beta/L$ and $L^{-2}$. We do not identify a sharp crossover between
+this regime and the sufficient cooling schedule. Even at zero
+temperature a uniform field $h\sum A$ with arbitrarily small fixed
+$h>0$ eventually makes the competing assignment cheaper than every
+intended ground configuration, by comparing its area cost with the
+field cost on $(L-1)L^2/3$ spins.
+
+The two limits address selection of an equilibrium phase. They say
+nothing by themselves about the lifetime of a word that has already
+been prepared. Nor does the failure of this controller exclude
+other ways of choosing a geometric hierarchy.
+
+
+\subsection{Cooling to the exact ground set}\label{sec:critical}
+
+For the probability of observing a completely undamaged configuration,
+one can do better than a bound from the total number of spins.
+This calculation uses the unit penalty on adjacent ones of $B$.
+
+\begin{proposition}\label{prop:critical}
+Let $\mathcal G$ be the set of $L^2$ ground configurations and $c$
+a fixed real number. Then
+\begin{equation}\label{eq:critical}
+ \lim_{L\to\infty}\Pr_{\frac14\log L+c}(\mathcal G)
+    =\exp[-(9/2)e^{-12c}].
+\end{equation}
+In particular this probability tends to one along a sequence of
+inverse temperatures $\beta_L$ if and only if
+$\beta_L-\frac14\log L\to+\infty$.
+\end{proposition}
+
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\begin{scope}[x=.39cm,y=.68cm]
+\node at (6.5,5.7){Selected words at $L=16$};
+\foreach \i in {0,...,15}{
+ \draw[thin] (\i,4.15) circle [radius=.068cm];
+ \draw[thin] (\i,3.15) circle [radius=.068cm];
+ \draw[thin] (\i,2.15) circle [radius=.068cm];
+}
+\foreach \i in {3,6,9,12,15}\fill (\i,4.15) circle [radius=.076cm];
+\foreach \i in {2,6,8,10,14}\fill (\i,3.15) circle [radius=.076cm];
+\foreach \i in {0,4,8,12,15}\node[font=\scriptsize] at (\i,4.87){$\i$};
+\node[anchor=east] at (-.6,4.15){$p$};
+\node[anchor=east] at (-.6,3.15){$A$};
+\node[anchor=east] at (-.6,2.15){$A'$};
+\draw[thin] (-.35,3.85) rectangle (2.35,4.45);
+\node at (6.75,.95){$f(1)\to f(2)\to f(4)\to f(8)\to f(0)$};
+\node at (6.75,.26){$0\qquad 1\qquad 0\qquad 1\qquad 0$};
+\end{scope}
+\begin{scope}[shift={(7.9,.62)}]
+\node at (2.36,3.26){Probability of the ground set};
+\draw[thin] (0,0)--(0,2.75) (0,0)--(4.72,0);
+\foreach \v in {0,.5,1}{
+ \draw[thin] (-.06,2.6*\v)--(0,2.6*\v);
+ \node[anchor=east,font=\scriptsize] at (-.08,2.6*\v){$\v$};
+}
+\foreach \v in {0,.1,.2,.3,.4,.5}{
+ \draw[thin] (.5+8*\v,0)--(.5+8*\v,-.06);
+ \node[below,font=\scriptsize] at (.5+8*\v,-.06){$\v$};
+}
+\draw[thick] plot[domain=-.0625:.527,samples=65] ({.5+8*\x},{2.6*exp(-4.5*exp(-12*\x))});
+\node at (2.36,-.59){$c=\beta-\tfrac14\log L$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, a flag at the boxed triple fixes the origin. Filled
+circles are ones. The competing assignment has the same marker
+word $p$ and a constant word $A'$. Right, the limiting equilibrium
+curve in \eqref{eq:critical}. Its horizontal variable depends on the
+size. The curve is not a storage lifetime.}\label{fig:selector}
+\end{figure}
+
+\begin{proof}
+Write $g_e$ for the number of configurations at integer excess energy
+$e$ above $2L^2$. We analyze
+$\sum_e g_e e^{-\beta e}/L^2$, the reciprocal ground probability.
+If $e<L$, some horizontal slice among the first $e+1$ has no failed
+tests, no broken bonds within the slice, and minimum energy on each
+axial flag line. Each spoiled slice costs at least one unit of excess.
+The clean slice agrees with the ground assignment for its two origins.
+
+As above, remove all four-edge components from the $p$ sheets. None
+has its center on the clean slice, since two of the four incident
+bonds lie in that slice. The residual sheets are determined by their
+walls and the clean slice. They differ from that ground assignment
+at at most $eL$ positions, since any deviating vertical column needs
+a broken bond. Group the removed centers along their axial lines
+at distances one and two, as in the pressure estimate.
+
+The residual components each cost at least twelve, and a group of
+$s\geq2$ centers costs at least $8s$. Among singleton centers, at most
+$C eL$ positions have an interaction neighborhood meeting a residual
+deviation. Charge only eight there. Among the others, $O(L^2)$
+positions lie on the $q$ flag plane or have a triple meeting the
+$p$ seam in the sense that it is the original zero triple.
+Charge eleven there. Indeed, making a one into zero creates
+three flags, and at a zero whose three triples include the unique
+zero triple the net axial increase is $2+2-1=3$.
+
+Every other singleton costs at least thirteen. A change from zero
+to one costs $8+6$. The opposite change costs $8+3$ plus at least
+two failed equations. At each odd relative $x$ coordinate among
+the three new flags, $B=0$ implies $E=0$, violating $E=1-B$,
+and $B=1$ implies the relative $y$ coordinate is even, so $S=0$
+violates $S=B$. If there is just one odd position, one even endpoint
+is two modulo four and violates $A=0$. These charges are valid
+\emph{above} the mandatory axial minima. Revert just the singletons
+whose extra axial costs were charged. The relevant triples are
+disjoint, and the reverted configuration still has axial cost at
+least $2L^2$. Nearby residual deviations were excluded when charging
+the extra equations.
+
+Here are uniform estimates to justify passage to the limit.
+Fix $h>7\log2+2$ and put $t=e^{h-c}L^{-1/4}$. For sufficiently
+large $L$, $t<1$. For $e<L$ the preceding counts give
+\begin{equation}\label{eq:tailSmall}
+ \frac{g_e t^e}{L^2}\leq(e+1)
+ \exp\!\big[ C(Nt^{12}+Nt^{16}+eLt^8+L^2t^{11}+Nt^{13})\big].
+\end{equation}
+To see this, specify the clean slice and origins. Sum the weight of
+each possible residual component using the connected-set count at
+its full bond cost. This gives $O(Nt^{12})$ in the logarithm.
+Sum possible nonsingleton groups similarly, then sum the conditional
+singleton placements for each residual assignment. The bounds for
+these placements hold for every residual assignment obtained from
+an original configuration of excess $e$. Only the residual sheet-wall
+cost has to be bounded by $e$. The full energy can increase upon
+removing a component. Allowing incompatible choices only increases the bound.
+
+For $e\geq L$ allow the $2^{7L}$ residual sheet signs freely.
+There are at most $C(L^2+e)$ possible singleton positions touching
+a residual irregular $p$ triple, since before removal the total
+axial energy is at most $2L^2+e$ and at most $e/8$ centers were
+removed. Other singletons cost at least eleven. Thus
+\[
+ \frac{g_e t^e}{L^2}
+ \leq 2^{7L}\exp\!\big[C(Nt^{12}+Nt^{16}+(L^2+e)t^8+Nt^{11})\big].
+\]
+Multiplying by $e^{-he}$ makes these bounds summable uniformly for
+large $L$. In the second bound $Nt^{11}=O_c(L^{1/4})=o(e)$
+uniformly for $e\geq L$, with $h$ fixed.
+
+At each fixed excess, \eqref{eq:tailSmall} shows that the normalized
+weight of configurations with any removed centers vanishes. In the
+product bound, require one such object by replacing its factor
+$\exp(a)$ by $\exp(a)-1$ for the corresponding sum of candidate
+weights $a=o(1)$. The same argument excludes residual components
+costing more than twelve. The remaining components surround single
+sites in the six species other than $p$, or adjacent pairs of sites
+in $p$. For a fixed number $k$ of components there are
+$O(N^k)$ placements at each origin. Placements near a seam or
+within a fixed interaction distance of one another are $o(N^k)$.
+An isolated $q$ spin or a $p$ pair away from seams has an additional
+axial cost. The two spins of the pair lie on distinct axial lines.
+Any fixed extra cost suppresses the normalized weight by a further
+power of $L$.
+
+Finally an isolated change of $A,S,D,E$ away from the seams costs
+exactly twelve. An isolated change of $B$ costs twelve precisely on
+an even relative $y$ coordinate. Its two neighbors are then zero.
+At an odd coordinate at least one neighbor is two modulo four and
+has bit one. The number of separated placements of $k$ eligible
+changes per ground assignment is therefore
+$((9/2)N)^k/k!+o(N^k)$. Their origins are unique from the marker
+words. Thus only excess $12k$ contributes in the limit, with
+relative weight $(9/2)^k e^{-12kc}/k!$. Summing and inverting
+proves \eqref{eq:critical}. The equivalence follows from monotonicity
+in $\beta$ and the two tails of the limiting expression.
+\end{proof}
+
+\section{Redundant local tests for the hierarchy}\label{sec:redundant}
+
+We next change the selector. The preceding rule used two exceptional
+planes to constrain a whole volume. Losing information about the planes
+in a local limit removed the principal constraints. Here we check
+relations throughout the bulk. We prove recovery of the dyadic words
+in a low-temperature limit taken \emph{after} the large-volume limit.
+The proof is qualitative. It does not give uniform order at all
+distances at any one positive temperature.
+
+\subsection{A fixed list of sheet species}
+
+Write $X,Y,Z$ for the three coordinate forms. In this section
+$I,J,K$ run over permutations of these forms. For each required
+integer form $U$ use one binary species $F_U$, coupled by unit
+penalties for unequal neighbors within its sheets. Every form has
+a coefficient one. Thus if $U=x+a y+b z$ up to permutation, the
+two steps can be taken as $(-a,1,0)$ and $(-b,0,1)$. We use one
+species for each distinct form. For a pair $(U,V)$ denote by $[U:V]$
+the three-valued output of the five-bit comparator of
+Section~\ref{sec:10}, using the forms
+\[
+                 U,\quad V,\quad U+V,\quad 2U+V,\quad U+2V.
+\]
+The notation $U>V$, $U=V$ or $U<V$ in a test refers to this
+output, not to an ordering of the coordinates. A tie requires
+$F_U=F_V$. Reject the ambiguous case in which the first two
+colors agree but both doubled tests change that color.
+
+Use all forms for the comparisons
+\[
+          [I:J],\qquad [I+J:K],\qquad [I+2J:K],
+\]
+together with $I+4J,I+8J,I+12J$. This is 43 binary species. Also
+use three flag species, one per axis with the same triple and
+sheet rules as in Section~\ref{sec:selector}, now with unit penalties
+for each broken sheet bond. Write $M_I$ for the flag of axis $I$.
+All failed local tests below cost one. All logic is the same at
+every site, and the alphabet and ranges are independent of size.
+
+\paragraph{Anchoring the finite sample.}
+When $M_I$ occurs require $F_I=0$. For every auxiliary form $U$
+choose an axis $I$ with coefficient one. When all other axes with
+nonzero coefficient in $U$ have flags, require $F_U=F_I$.
+For $U=I+J$ impose this for both choices of the unit coefficient.
+When $M_J$ occurs and $M_I$ does not, require
+$F_{2I+J}=1-F_I$. These conditions implement the same origin
+and doubling rule as before.
+
+\paragraph{Tests away from the origins.}
+Specify the following additional translation-invariant tests.
+Unless a flag is mentioned, the test is imposed everywhere.
+\begin{enumerate}
+\item On a primary word $f=F_I$ use the local bit
+\[
+ d(t)=f(t+2)\big(1-f(t)f(t+4)\big).
+\]
+Require exactly one 1 in each four consecutive $d$'s.
+Call $t$ even when $d(t)$ or $d(t+2)$ is one. On odd positions
+require $f=0$. Require that $I>J$ implies that the $I$ position
+is even. All offsets in this test are along the indicated coordinate.
+
+\item The three primary comparisons must be a total preorder at
+that site. For each of the predicates $>K$ and $\geq K$, among
+$I,J,I+J$ it is forbidden for exactly two to satisfy the predicate.
+\item If $J\geq K$ require
+$[I+2J:K]=[I:K]$. If $I>K$ require
+\[
+ (I+2J>K)\ \Longleftrightarrow\ (J\geq K),\qquad
+ (I+2J=K)\ \Longrightarrow\ F_K=1-F_J .
+\]
+\item If $J\geq I$ require
+\[
+    F_{I+2J}=F_{I+4J}=F_{I+8J}=F_{I+12J}=F_I .
+\]
+If $M_I$ is absent and
+\[
+ F_I=F_{I+4J}=F_{I+8J}=F_{I+12J},\qquad F_{I+2J}\ne F_I,
+\]
+require $F_I=1-F_J$.
+\end{enumerate}
+
+\begin{theorem}[Local limit of the primary words]\label{thm:words}
+On side $L=4^n$ the minimum energy is $3L^2$. The only minimizers
+are the $L^3$ translates of the intended 46 words.
+For a uniformly chosen observation site, the three primary words
+converge in every fixed finite window, as $L\to\infty$ and
+$\beta\to\infty$ in any joint sequence, to independent copies of
+\[
+                    t\longmapsto v_2(t-\alpha)\bmod 2 .
+\]
+Here $\alpha$ is uniform in the 2-adic integers. Equivalently, choose
+its binary digits by independent fair coin tosses. The level of $t$
+is the number of low-order digits that agree with the chosen offset.
+Almost surely every integer has a finite level. The assertion also
+holds for spatially averaged Gibbs laws with additional classical energy whose
+oscillation is $o(N)$ along the joint sequence of $L$ and $\beta$.
+\end{theorem}
+
+\subsection{Ground configurations and stationary zero-energy laws}
+
+\begin{proof}[Proof of Theorem~\ref{thm:words}]
+The three flag species cost at least $3L^2$ as before. Meeting this
+bound and the anchoring equations forces all desired words. In
+coordinates relative to the chosen origins the word of $U$ is
+$v(U)\bmod2$, with $v(0)=2n$ on this torus. We verify the extra
+tests on those words. The derived bit $d(t)$ equals the indicator
+of divisibility by four. The comparison rule is exact for finite
+residues by Section~\ref{sec:10}. The sum of two residues of different
+levels has the smaller level. At equal levels it has at least that
+level. Doubling raises the level by one unless the residue is zero.
+These facts give the first three tests and the first implication
+of the fourth.
+
+For the last implication, let $a=v(I)$ and $b=v(J)$ at the
+chosen position. We have $a<2n$ by the flag exception.
+If $a\leq b$, $F_{I+2J}$ cannot differ from $F_I$. If $a\geq b+2$,
+divide $I+4jJ$, $0\leq j\leq3$, by $2^{b+2}$. The step is odd.
+For $2n-b-2\geq2$ the four residues include an odd residue and
+one congruent to two modulo four, of opposite level parity. When
+$2n-b-2=1$, odd and zero also have opposite parity in the truncated
+convention. Thus $a=b+1$ is the only remaining possibility, as required.
+
+For any sequence as in the theorem take a subsequential local limit
+after translation averaging. Such limits exist by compactness of the
+finite alphabet. The mean unperturbed energy per site is at most
+\[
+             3/L+46\log(2)/\beta+o(1)
+\]
+by the Gibbs variational principle, comparing with a minimizing
+configuration. This also covers the stated additional energy.
+Consequently the limiting law is translation invariant and all
+local tests and sheet equalities hold almost surely at every site.
+In particular there are no flags in this limit. Each primary or
+auxiliary species is a word on the integers since the two sheet
+steps generate the kernel lattice of its form.
+
+We characterize the primary words in any such law. Comparisons
+between the $I$ and $J$ words depend only on indices $i,j$ on those
+axes. Comparisons of $I+J$ or $I+2J$ with $K$ depend only on the
+indicated sum and the $K$ index. Since the three coordinates can be
+chosen independently, the tests hold simultaneously for all triples
+of integers.
+
+\paragraph{No top layer.}
+Fix distinct axes $I,J$. Almost surely for each index $j$ on $J$
+some index $i$ on $I$ compares strictly higher. Suppose instead that
+$j$ dominates the entire $I$ word weakly. For $k=1,2,4,6$ the
+fourth test gives
+\[
+            F_{I+2kJ}(i+2k j)=F_I(i)\qquad(i\in\mathbb Z).
+\]
+If there are two such $j$'s, their doubled difference is a nonzero
+period of $F_I$. Let $p$ be its least positive period. It is a
+multiple of four since the derived sequence $d$ has least period
+four. At $j'=j+p/4$ the equality persists for $k=2,4,6$, while
+for $k=1$ the left side is now $F_I(i+p/2)$. Pick $i$ where this
+differs from $F_I(i)$, possible by minimality. At both $i$ and
+$i+p/2$ the last test forces the primary bit to equal $1-F_J(j')$,
+a contradiction. There can therefore be at most one dominating $j$.
+Translation invariance in direction $J$ gives probability zero for
+a singleton anywhere on the infinite line. This proves the assertion
+for all axes.
+
+\paragraph{The cosets at a fixed threshold.}
+Fix an index on $K$ as a threshold. Write $A,B,C$ for the sets on
+$I,J,I+J$ above it, first strictly and then weakly. The first two
+are nonempty. For every $i,j$, exactly two of
+$i\in A$, $j\in B$, $i+j\in C$ cannot hold.
+This makes all three sets cosets of one subgroup of $\mathbb Z$.
+Indeed, for $i_0\in A,j_0\in B$ we have
+$C=i_0+B=A+j_0$. Subtract the origins $i_0,j_0,i_0+j_0$.
+The common translated set contains zero and is closed under
+addition and subtraction.
+
+Take $i_0,j_0$ strictly above the threshold and let $D$ be the
+strict subgroup. The third test says that $I+2J$ is strictly above
+exactly on $i_0+2j_0+D$, by first fixing $j_0$. Fixing $i_0$
+instead shows that the weak subgroup is
+\[
+                       \{s:2s\in D\}.
+\]
+Every member of the strict $I$ coset is even in the derived parity,
+so $D\subseteq2\mathbb Z$. The strict coset cannot be a singleton:
+for a fixed threshold index its law is stationary under translation
+in direction $I$, and a nonempty singleton has probability zero.
+This holds simultaneously for all threshold indices. Hence
+$D=d\mathbb Z$ for an even positive integer $d$ and the weak
+subgroup is $(d/2)\mathbb Z$. In particular every threshold has
+ties on each other axis.
+
+\paragraph{Reconstructing every level.}
+The three primary comparisons now give a common ordered set of
+levels. To see this explicitly, given a position on one axis take
+a tie on a second axis and a tie on the third. They are mutually
+tied by the triple condition. All members tied to this triple have
+identical comparisons with any other such triple: replace one index
+by a tied representative on the unused axis and apply the total
+preorder condition. The six ordered choices of distinct axes
+form a connected cycle under such replacements. This defines comparison between positions even
+on the same axis, independently of the chosen representatives.
+Transitivity follows by putting three compared levels on distinct
+axes.
+
+For each level the strict upper set on every axis is a coset of
+$d\mathbb Z$ with the same $d$, by using either of the other axes
+as threshold. The weak upper set has index $d/2$. A higher level
+has weak upper set contained in the previous strict one. Thus its
+index $d$ is at least twice as large. There is a least level, by
+minimizing this integer index, and it has $d=2$ because its weak
+upper set is the whole line. Each level has a successor, by the
+no-top assertion and minimizing the next index. The strict upper
+set at one level equals the weak upper set at its successor, so the
+index exactly doubles. No additional levels are possible since each
+index is finite.
+
+It remains to verify the bit on each level. The least level consists
+of the odd positions, since its strict upper set is a parity class
+of even positions. Its bit is zero. Fix a threshold $K$ at level
+$\ell+1$, take $i_0,j_0$ above it and take $j$ at level $\ell$.
+By the third test, fixing $j_0$ shows that the strict and weak
+upper sets on $I+2J$ are, respectively,
+\[
+ i_0+2j_0+2^{\ell+2}\mathbb Z,\qquad
+ i_0+2j_0+2^{\ell+1}\mathbb Z.
+\]
+Since $j-j_0$ is divisible by $2^\ell$ but not $2^{\ell+1}$,
+the position $i_0+2j$ ties the threshold. The third test now forces
+the threshold bit to be the complement of the bit at level $\ell$.
+This proves the claimed alternation.
+
+The nested weak upper sets on each axis are one compatible system
+of residues modulo $2^\ell$. They define an offset $\alpha$ in
+the 2-adic integers. Every integer has a finite level, hence that
+level is $v_2(t-\alpha)$. Translation invariance makes the three
+offsets jointly uniform modulo every $2^\ell$, since the three
+axes can be translated independently. This gives the asserted
+independent law and determines every subsequential limit on the
+primary words.
+\end{proof}
+
+\paragraph{What the limit implies.}
+The same reasoning applies if one first takes subsequential
+thermodynamic limits of periodic Gibbs states at fixed temperature
+and then sends the temperature to zero. At any prescribed finite
+observational scale one can make the primary statistics arbitrarily
+close to the stated law by taking the temperature sufficiently low
+and the volume sufficiently large. The temperature required by
+this assertion may depend on that scale. It gives neither a
+finite-temperature aperiodic phase nor an efficient equilibration
+algorithm. In particular it does not supply a quantum code or imply
+that a reader coupled to the data will leave these statistics intact.
+
+
+\subsection{An explicit weak-field competitor}\label{sec:truncation}
+
+The limit just proved is sensitive to the quantifier on the
+perturbation. Fix $R=4^j$ with $1\leq j<n$. Retain the true flag words but repeat
+every binary color word with period $R$ instead of $L$, aligned
+at its origin. The sum and comparison tests are then true on the
+smaller torus. For each ordered pair of axes the anchoring
+double fails where $J=0$ and $I$ is a nonzero multiple of $R$.
+The last implication of the fourth test fails where $I$ is a
+nonzero multiple of $R$ and $J$ is $R/4$ or $3R/4$ modulo $R$.
+To check the latter, only $I=0$ modulo $R$ can need the smaller
+torus's flag exception. At that value the equality of the four
+even shifts and the opposite color at $2J$ together require
+$v_R(J)=2j-2$, by the same odd-step calculation as before.
+All other tests still pass.
+
+Counting each ordered test once gives excess energy and reduction
+of the number of $F_X$ ones, respectively,
+\begin{equation}\label{eq:truncate}
+ 6L(L/R-1)(1+2L/R),\qquad L^2(L/R-1)/3.
+\end{equation}
+For $n\geq2$ and $R=L/4$ the two quantities are $162L$ and $L^2$.
+Thus a field of fixed strength $h>0$ charging each one in $F_X$
+by $h$ eventually changes the exact ground selection.
+More strongly, for fixed $R$ the energy density cost tends to
+$12/R^2$ and the saving in field energy density to $h/(3R)$.
+Taking $R>36/h$ beats the intended energy density.
+This is a variational competitor. We do not claim that it is
+the new minimum or that it can be reached on a short time scale.
+
+\paragraph{Size checks.}
+The script \texttt{src/selector.py} enumerates all binary flag lines
+at $L=4,16$ and solves the anchored sign equations through $L=4096$.
+For the seven-bit rule it evaluates the full Hamiltonian at $L=4,16$,
+including the changes for every single-bit flip up to $z$ translation.
+For the redundant rule it checks all sites for $L=4,16,64$ and every
+smaller power-of-four period down to four, plus 15,000 high-bit tests.
+At $L=64$, $R=16$ there were 1,152 failed anchor tests and 9,216
+failed halving tests, saving 4,096 ones as in \eqref{eq:truncate}.
+
+An instructive size comparison uses the seven-bit rule. The simple
+competitor costs exactly $2L^2-L$ above the minimum. Excluding its
+$M_y$ plane leaves $L(L-1)^2/3$ possible one-to-zero changes of $p$
+in the partition lower bound. At $\beta=1$ the lower bound from this
+restricted set first exceeds the total weight of the exact ground set on the
+tested sequence at $L=1{,}048{,}576$. At $\beta=2$ the corresponding
+calculation gives $L=68{,}719{,}476{,}736$. These are evaluations
+of an explicit bound. The thermodynamic competition is between
+whole ensembles, so neither number is a transition size.
+
+\section{A local instability of arithmetic sheet patterns}
+\label{sec:field}
+
+The smaller-period competitor used the precise list of tests.
+We give a more general obstruction that allows other bounded
+local tests of the same underlying words. It also gives a
+path to a favorable defect in a weak uniform field, and a
+different conclusion for random fields of zero mean.
+
+Use coordinates relative to the prescribed origins on a torus of
+side $L=4^n$. Let the primary sheet $F_X$ have value
+$f(x)=v_L(x)\bmod 2$, where $v_L(0)=\log_2 L$ and otherwise $v_L$
+is the exponent of two. Other binary sheets have values
+$f(a x+b y+c z)$ for a fixed finite list of primitive integer rows.
+Include each parallel copy with the same or opposite row if
+desired. Additional registers can be fixed finite-neighborhood
+functions of these sheets and of the three period-three flag
+words used above. A bounded background of any fixed period is
+allowed by modifying the numerical choice of shift below. The
+primary bit remains directly observable. The microscopic energy
+is an arbitrary fixed, translation-invariant, bounded finite-range
+classical interaction with bounded incidence. Assume the specified
+configuration is a ground state. The following result applies
+also to alternative local tests acting on all these registers.
+
+\begin{theorem}\label{thm:field}
+There are constants $C,c>0$ independent of $L$ and of the field,
+with the following properties. In items 1 and 2 assume
+$0<|h|\leq h_0$ and $L\geq K/|h|$ for suitable fixed $h_0,K>0$.
+\begin{enumerate}
+\item Add $h\sum_s F_X(s)$ for a sufficiently small fixed $h\ne0$.
+For all sufficiently large $L$ the perturbed ground energy is
+at least $c h^2 L^3$ \emph{lower} than the energy of the
+specified word in the same field. Every perturbed ground state
+changes the mean of $F_X$ in the favored direction by at least
+$c|h|$.
+\item From the specified word there is a path of at most
+$C|h|^{-2}$ single-bit changes to a strictly lower energy in
+the uniform field. The maximum energy above the start along
+this path is at most $C/|h|$. The changed sites lie in a
+bounded-thickness slab of side at most $C/|h|$.
+\item Instead give each site a field $h\epsilon_s$ on $F_X(s)$,
+where the $\epsilon_s$ are independent fair signs and $h\ne0$
+is fixed. For every $0<\nu<1$, with probability tending to one,
+every translate of the specified word admits an energy-lowering
+change on a square of side $\lfloor L^\nu\rfloor$ in one sheet,
+together with the corresponding changes of local registers.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For clarity first take only the three flag backgrounds. Let
+$R=2^m$ be large compared with the microscopic ranges and at most
+$L/16$. Inside each complete interval of length $16R$ on the
+$x$ axis starting at a multiple of $16R$, take the two planes
+at offsets $R$ and $10R$. Their $F_X$ bits are opposite since
+their heights are $m$ and $m+1$. The translation between them
+is $9R$, a multiple of three. Fixed neighborhoods of the two
+planes see identical flag words, including the ones in the
+$y,z$ directions. All parallel words at nonzero bounded
+displacements from the selected planes are unchanged, since
+the exponent there is less than $m$. For any additional fixed
+period $p$ one can first require $R$ divisible by the two-part
+of $p$ and take a positive multiple $k$ of its odd part and of
+three with $k\equiv1\bmod4$. Replace $10R$ by $(1+k)R$ and
+$16R$ by a fixed larger power-of-two multiple of $R$, throughout
+the proof. Positions stay away from the seam in the chosen
+fundamental interval.
+
+Change the primary bit on a square of side $D\leq L$ in
+either plane, along with its parallel copies and the
+corresponding finite-neighborhood outputs. The two alternatives
+are assessed independently against the same unperturbed ground
+configuration. We claim that each unperturbed energy increase
+obeys
+\begin{equation}\label{eq:slab}
+             0\leq \Delta E\leq C(D+D^2/R).
+\end{equation}
+At positions in the interior of the square, local patterns
+before and after are exactly exchanged between the two planes,
+except where another, nonparallel sheet argument in a bounded
+neighborhood vanishes modulo $R$. Indeed all other such
+arguments have unchanged two-adic exponent under the translation.
+For a nonparallel row at least one of $b,c$ is nonzero, say $b$.
+At fixed $z$ the exceptional congruence in $y$ has at most
+$|b|$ solutions per period $R$. Counting the finitely many
+offsets, including the thickness of the affected slab, costs
+$O(D+D^2/R)$ exceptional positions. The perimeter costs $O(D)$
+more. Thus the \emph{sum} of the two energy changes is at most
+the right side of \eqref{eq:slab}, by cancellation of all other
+terms. Each change separately is nonnegative by minimality.
+This last step needs no frustration-free representation. The
+same argument works for a row-by-row prefix of the square,
+whose perimeter is still $O(D)$.
+
+Choose the plane with the field-disfavored bit. First change
+the whole plane, using \eqref{eq:slab} with $D=L$. Choose $R$
+between $C_0/|h|$ and $2C_0/|h|$ for a sufficiently large constant
+$C_0$. The increase is at most $|h|L^2/2$ at large $L$, while
+the field saving is $|h|L^2$. Changes in different intervals
+have disjoint interaction neighborhoods. There are at least a
+constant times $L/R$ intervals. This proves the energy claim.
+Since the unperturbed energy of the perturbed minimizer cannot
+be lower than the unperturbed minimum, its field saving alone
+must account for at least the same gain.
+
+Next take $D=R$ in one such plane. For $C_0$ sufficiently large
+the change is also favorable. Fill row by row, updating the
+bounded number of local outputs affected at each step. During
+each update one may change the bits in any order at a further
+bounded cost. The uniform field contribution from completed
+primary updates never increases. Equation~\eqref{eq:slab}
+gives the claimed path.
+
+For the random field take $D=\lfloor L^\nu\rfloor$ and a power
+of two $D\leq R<2D$. On one selected plane use a grid of
+$\Omega((L/D)^2)$ disjoint squares. Each change costs at most
+$2CD$ before the field is added. The signed field saving on a
+square divided by $|h|D$ is a sum of $D^2$ independent fair
+signs divided by $D$. For fixed nonzero $h$, the central limit
+theorem gives a positive, possibly very small, lower bound
+$p_h$ on the probability it exceeds $2C/|h|$ at large $L$.
+For each prescribed translate these events are independent
+across disjoint squares. The chance of failure for any translate
+is at most $L^3\exp(-c p_h(L/D)^2)$, which tends to zero.
+\end{proof}
+
+\paragraph{Distance from the original word in a random field.}
+There is also a volume estimate. For fixed small $|h|$ take
+$D=R$ as in the uniform-field proof. Pack $\Omega(L^3/R^3)$
+squares of side $R$ with disjoint interaction neighborhoods
+on the selected planes. For each, with probability $2^{-R^2}$
+all signs favor its change. On this event the net gain is at
+least $|h|R^2/2$. A binomial lower-tail bound and a union
+bound over the $L^3$ translations show that, with probability
+tending to one, all translates can improve their energy by
+at least $c h^2 e^{-C/h^2}L^3$ by these simultaneous changes.
+Every minimizer in this field therefore differs from every
+translate on at least $c|h|e^{-C/h^2}L^3$ primary bits, since
+each changed bit can save at most $|h|$ in field energy and
+the unperturbed energy cannot decrease.
+
+The 43 rows of the redundant rule meet these assumptions. In
+particular this argument is insensitive to adding further
+local constraints on the same sheets while retaining the
+exact word as a ground state. It concerns the original word
+and its translates. A different ordered phase with defects may
+still exist, and a decoder may tolerate some changes of the
+word. A favorable path alone is not a lifetime estimate. After
+coupling to quantum data, a conditional free energy need not
+be a bounded finite-range interaction on the sheets. The theorem
+does not assume otherwise.
+
+\subsection{An actual thermal failure of a high sheet}
+\label{sec:fielddyn}
+
+For the 46-bit controller we can go beyond a path estimate.
+The next result uses a particular hierarchy of \emph{fixed}
+attempt rates. Their ratio can be very large. The rate choices
+are part of this counterexample. We do not assert the same
+failure time at equal attempt rates.
+
+\begin{theorem}\label{thm:reversal}
+Fix any $0<\beta<\infty$ and any uniform field
+$h\sum_s F_X(s)$ with $h>0$. Start the 46-bit model in the
+specified ground configuration of the zero-field Hamiltonian,
+with origins zero. There is a fixed periodic choice of positive
+single-bit heat-bath attempt rates, and constants $t_0,c>0$
+independent of $L$, for which
+\[
+ \Pr\!\left\{\text{the majority of } F_X
+                  \text{ on }x=L/2\text{ is still one at }t_0\right\}
+       \leq e^{-cL^2}
+\]
+for all sufficiently large $L=4^n$. The conclusion also holds
+if the initial target sheet is arbitrary and a sufficiently small
+fraction of other registers in a fixed collar are changed.
+\end{theorem}
+
+\begin{proof}
+In the target plane the intended value is one, since
+$v_L(L/2)=2n-1$. At $x=L/4$ it is zero. The flag predicates
+on the $x$ axis vanish at both positions. No local test coupling
+$F_X$ to a flag uses its raw period-three bit, only the flag
+predicate. All other axis flags are unchanged by this translation.
+All nonparallel word values at corresponding points agree
+except for $O(L)$ points, even after including any fixed set
+of offsets. This is the congruence count in the proof of
+Theorem~\ref{thm:field} with $R=L/4$. At nonzero bounded
+$x$ offsets, the primary $x$ values also agree. There are no
+other sheets parallel to $F_X$ among the 43 distinct forms.
+
+Every term involving a spin of this sheet, apart from its
+Ising bonds, involves at most one spin of the target sheet.
+In particular the parity probes using several values of $F_X$
+are along the $x$ direction. With the other registers fixed
+at their intended values, all these test terms have the same
+value for either choice of the target spin away from the
+$O(L)$ exceptional positions. This follows by comparison with
+the intended configuration at $x=L/4$, where the affected tests
+also pass. Thus outside the exceptional positions the local
+conditional law, with the other registers fixed, is exactly
+the ordinary square Ising law with the applied field.
+
+Use spins $\eta=1-2F_X$, so $+1$ is favored. Let
+$b=\beta h/2>0$ and consider a square of side $D$ with
+boundary fixed at $-1$. Its probability that
+$\sum\eta\leq aD^2$, with $a=(\log\cosh b)/(2b)>0$, is bounded
+by
+\begin{equation}\label{eq:boxgain}
+ \exp\big(4\beta D-\tfrac12 D^2\log\cosh b\big).
+\end{equation}
+To see this, first omit the boundary bonds. The ratio of the
+free-boundary partition functions in field $b$ and field zero
+is at least $(\cosh b)^{D^2}$. Expand each field factor as
+$\cosh b(1+\eta\tanh b)$ and each ferromagnetic bond weight in
+the same way with coupling $\beta/2$. Summation keeps only
+even powers with nonnegative coefficients. Retain the terms
+with no field insertions. For the numerator of the event, the
+field factor is at most $e^{baD^2}$, and restoring the boundary
+can cost at most $e^{4\beta D}$ in the ratio.
+
+Choose a sufficiently large but fixed $D$. The mean magnetization
+per site in the square then exceeds $a/2$. The finite continuous
+heat-bath chain with rate one per site and the same boundary is
+irreducible. Hence from all minus the mean at a sufficiently
+long fixed time $t_0$ exceeds $a/3$. This step needs no
+uniform mixing bound as $D$ grows.
+
+Let $P$ be a fixed power of two larger than twice the range of
+any test involving a target spin. Give the $F_X$ spins on
+$x=0\bmod P$ rate one, including the target for all sufficiently
+large $L$. Give every other spin a common rate $\lambda>0$.
+These are independent Poisson clocks. At a ring, sample the
+spin from its exact conditional Gibbs law. These rates satisfy
+detailed balance for the perturbed energy. Their positive
+minimum is independent of $L$.
+
+Pack the target plane with squares of side $D$ separated by
+fixed gaps large enough that the collars of all their local
+tests are disjoint. Enlarge $D$ at the previous step so the
+uncovered fraction is less than $a/40$. Discard squares
+meeting the exceptional positions, leaving a further $o(1)$
+uncovered fraction. For the damaged-collar extension, also
+discard squares with any initially damaged bit in the relevant
+collar other than a target-sheet spin. A damaged fraction
+$\delta$ loses at most $O(\delta D^2)$ of the plane, which
+can be made less than $a/40$ since $D$ is already fixed.
+A retained square is good when none of the other
+registers in its relevant collar rings before $t_0$, and those
+registers have the intended initial values. At most $C D^2$
+such clocks need to be excluded. All are slow, since the
+other fast planes are out of range. Clocks of the same target
+sheet outside the square are unrestricted. Choose a fixed
+$\lambda>0$ so the probability of any excluded ring per
+undamaged square is less than $a/40$.
+
+On a good square the actual spins at time $t_0$ dominate the
+all-minus initial and boundary comparison process under the
+usual order on $\eta$. Couple the same clocks and uniforms.
+Each single-spin conditional probability of $+1$ is increasing
+in the neighboring spins, which proves domination at every
+update. On a failed square use $-1$ as a lower bound for every
+spin. The resulting lower bounds on the block magnetizations
+are independent across squares, since they use disjoint
+Poisson processes and uniforms. Each normalized lower bound
+has mean at least $a/3-2a/40$. Even after charging all uncovered
+sites as minus, the mean lower bound for the total magnetization
+is a positive constant times $L^2$. Hoeffding's inequality for
+the $\Theta(L^2/D^2)$ independent bounded variables gives the
+claim.
+\end{proof}
+
+The bad event in this theorem is a majority on a named control
+plane. This is a dynamical statement about a classical register.
+It neither estimates a quantum fidelity nor rules out another
+readout of the same classical system. The applied field is
+arbitrarily weak, but the time and the allowed slow rate can
+depend severely on that field. The initial origin can be
+changed together with the phase of the periodic clocks.
+
+\subsection{An exact count of the exceptional sites}
+\label{sec:pins}
+
+We specify the off-word convention used in the simulation. For each
+ordered permutation of $I,J,K$ charge one for each failed predicate
+as written in Section~\ref{sec:redundant}. In the last test the
+first group of equalities is one predicate. In the sum test
+the strict and weak versions count separately. For the three
+listed comparisons per permutation charge one for the ambiguous
+case and assign a tie in subsequent tests. Use one transitivity
+test for each ordered triple. Count the anchoring equation for
+each auxiliary word with the first unit coefficient in axis order,
+and for both choices for a sum of two axes. Impose the doubling
+anchor once per ordered pair. Check each primary parity word once
+per axis. These conventions have no effect on the zero sets
+used earlier.
+
+With all other bits held at the intended word, set $x=L/2$ and
+vary its $F_X$ spins. If $b_{yz}$ denotes the nonbond cost of
+changing just one of these bits, the exact conditional energy
+up to a constant is
+\[
+ \#\{\hbox{disagreeing sheet bonds}\}
+       +\sum_{y,z}(b_{yz}-h)(1-F_X(L/2,y,z)).
+\]
+The following size dependence is more precise than needed for
+Theorem~\ref{thm:reversal}.
+\begin{proposition}[Finite integer computation]\label{prop:pins}
+In the stated convention, for $L=4^n$, $n\geq2$,
+\[
+ \#\{(y,z): b_{yz}>0\}=24L-144,\qquad
+                  \sum_{y,z}b_{yz}=34L+120 .
+\]
+\end{proposition}
+\begin{proof}
+At the target position changing the bit leaves all $d$ probes
+unchanged. Indeed $f(x\pm2)=1$, $f(x\pm4)=0$, and the only
+affected probes could start at $x,x-2,x-4$. Thus the test cost
+is sitewise. The other flags occur precisely at coordinate zero.
+
+Here are the integer recursion and the extent of the finite
+verification in \texttt{src/pins.py}. Read $y,z$ in base four,
+least significant digits first. For each form $(a,b,c)$ keep a
+carry $k$, initially zero, or its resolved bit. On input digits
+$i,j$ set $u=k+a\ell+bi+cj$, where $\ell=0$ below the top digit
+and $\ell=2$ at the top. When $u\bmod 4$ is nonzero, resolve the
+bit to one for residue two, to zero otherwise. At residue zero
+retain carry $u/4$, or resolve to zero at the top. Resolved bits
+never change. This reads exactly the parity of the valuation
+including the zero residue. Keep also the parity of the first
+two input digits (one for each coordinate) and whether each
+coordinate has been zero so far.
+
+After the first pair of digits, close the state list under all
+16 ordinary transitions. The list contains 797 states. Let $T$
+be the integer matrix counting ordinary transitions from row
+state to column state. Let $v$ have two columns. In each row
+sum over the 16 final digit choices the indicator of a positive
+cost and the cost, respectively, by evaluating the predicates
+above after changing the primary bit. If $u_0$ counts the 16
+first transitions, the answer at side $4^n$ is $u_0 T^{n-2}v$.
+The verifier checks every transition and the integer identity
+\[
+                   T^3v-5T^2v+4Tv=0
+\]
+in all 797 rows. The first three answer pairs are
+$(240,664),(1392,2296),(6000,8824)$. The recurrence on the
+tail has roots one and four, giving the claimed formulas.
+The all-row identity generally cannot be shifted back one
+step, so the separate size-16 check matters.
+\end{proof}
+
+
+\subsection{Continuous-time test on the interacting model}
+
+We tested the finite-size response by assigning rate one to the
+$F_X$ spins on $x=L/2\bmod 64$ and rate $10^{-7}$ to every other
+spin, with no frozen registers. The former congruence has phase
+zero for all powers of four from 256 on. We shifted the clock
+phase at 64 to include the intended sheet. A preliminary run at
+$\beta=1$, $h=0.125$ still retained $89.49\%$ ones on the
+size-1024 sheet at time 64. We then specified a paired comparison
+at $\beta=0.94$ up to time 192. Each field in a row of
+Table~\ref{tab:reverse} used the same attempted updates and random
+uniforms. It is a finite experiment with a very large rate ratio.
+The proof does not predict that these particular parameters
+are sufficient for its comparison.
+
+\begin{table}[tbp]
+\centering
+\caption{Fraction of ones remaining on the target sheet at
+time 192. Each row is one coupled triple of trajectories.
+All registers start at the intended word.}\label{tab:reverse}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L$ & Seed & $h=0$ & $h=0.125$ & $h=0.25$\\
+\midrule
+64 & 825091 & 0.9661 & 0.9563 & 0.9167\\
+256 & 825091 & 0.9419 & 0.6233 & 0.0851\\
+256 & 825092 & 0.9379 & 0.6049 & 0.0888\\
+256 & 825093 & 0.9424 & 0.6345 & 0.0893\\
+1024 & 825091 & 0.9308 & 0.2300 & 0.0442\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.054cm,y=4.25cm,font=\small]
+\draw[->] (0,0)--(0,1.12) node[above] {Fraction of ones};
+\draw[->] (0,0)--(203,0) node[right] {$t$};
+\foreach \x in {0,32,64,96,128,160,192}
+ \draw (\x,0)--(\x,-.018) node[below] {$\x$};
+\foreach \y in {0.25,0.50,0.75,1}
+ \draw (-1.5,\y)--(0,\y) node[left=.08cm] {$\y$};
+\draw[black!45,thin] (0,.5)--(192,.5);
+\draw[very thick] (0,1.000000)--(0.5,0.990143)--(1,0.982756)--(2,0.972180)--(4,0.959571)--(8,0.948696)--(12,0.943549)--(16,0.941449)--(24,0.937533)--(32,0.936039)--(48,0.933602)--(64,0.933332)--(96,0.931828)--(128,0.930973)--(160,0.931829)--(192,0.930812);
+\draw[thick,densely dashed] (0,1.000000)--(0.5,0.988734)--(1,0.980162)--(2,0.967197)--(4,0.950255)--(8,0.931229)--(12,0.918452)--(16,0.908762)--(24,0.889409)--(32,0.871226)--(48,0.829616)--(64,0.780611)--(96,0.651739)--(128,0.494815)--(160,0.341381)--(192,0.229959);
+\draw[very thick,dotted] (0,1.000000)--(0.5,0.987321)--(1,0.977249)--(2,0.961367)--(4,0.938332)--(8,0.905049)--(12,0.875196)--(16,0.843360)--(24,0.766380)--(32,0.672671)--(48,0.445927)--(64,0.242639)--(96,0.073243)--(128,0.047847)--(160,0.043240)--(192,0.044161);
+\node[anchor=west] at (193,.93) {$0$};
+\node[anchor=west] at (193,.25) {$0.125$};
+\node[anchor=west] at (193,.09) {$0.25$};
+\end{tikzpicture}
+\caption{The three fields $h$ at $L=1024$ in
+Table~\ref{tab:reverse}. Segments join observation times.
+With $h=0.125$ the sampled majority first changes at time
+128. The field-free comparison still has over $93\%$ ones
+at time 192. These curves concern a classical variable.}
+\label{fig:reversal}
+\end{figure}
+
+The simulator uses a representation that avoids allocating
+$46 L^3$ registers. Draw the slow clock list up to the specified
+end time independently of all spin values. Join events whenever
+their spins enter a common local test or bond, including repeat
+visits. Use a single vertex for each entire fast sheet, attached
+to every slow event that can share a term with it. A superset
+of edges is harmless. The marginal trajectory on the target
+plane is determined by its connected component, the initial
+condition and the uniforms inside that component. Indeed in
+chronological order no changing spin outside the component can
+enter a conditional probability inside. Unvisited spins retain
+their initial values. Generate the independent fast streams
+only on retained sheets. This is an exact reduction of the
+stochastic model, up to finite-precision random sampling.
+Knowledge of the clock list is used by the simulator only.
+
+At sides 16 and 64 we compared three such runs against the
+unpruned dynamics. The number of target updates, hashes of
+their locations and assigned bits, and all sampled counts agreed.
+Across the audit, preliminary and paired runs the simulation
+processed $858{,}069{,}226$ fast and $49{,}305$ retained slow
+attempts. We checked $98{,}737$ cached fast energy changes by
+direct local summation, in addition to a full energy difference
+test on side 16. The clock times have the convention of independent
+continuous-time attempts. Reproduce the calculation with
+\texttt{src/reversal.py} and its C++ kernel. Neither the finite
+crossing times nor their size dependence constitute an extrapolation.
+
+\section{Discussion}\label{sec:14}
+
+A controller meeting Theorem~\ref{thm:2} has to accomplish three things at once. Its undamaged word must select a code whose decoded logical parity survives sparse multiscale errors. Spatial damage must have a free-energy cost after tracing out the data. And the chosen structure must evade the obstruction in \cite{screening}. A hierarchical picture alone verifies none of these.
+
+The five uncoupled sheet species in Section~\ref{sec:10} require the
+initial sign of each plane. The two selectors remove this freedom at
+zero temperature. The first selects a different order if volume grows
+before cooling. The second fixes the statistics in finite windows,
+but the required temperature can depend on the window size.
+This is distinct from a proof of a quasicrystalline Gibbs phase at
+fixed positive temperature. For a related finite-range lattice-gas
+problem in four dimensions see \cite{miekisz}.
+
+One still needs to construct a quantum rule whose ordered pattern
+does more than rename local axes. The general obstruction for
+compatible classical sectors in \cite{screening} survives sufficiently
+small quantum terms throughout the sample in the stated bath models.
+It also applies when elementary defect changes can be reproduced
+uniformly at low cost under the hypotheses there. The equilibrium test of \cite{equilibrium} places a further
+restriction on the possible data bases, even if their choice
+depends on the entire classical word. The classical
+ordering results alone say nothing about those obstructions or the
+cost of preparing a selected Gibbs state.
+
+For an experimental test one could separately measure the domain-wall distribution and the response of local checks to reversing a patch of a sheet. The decisive quantity in \eqref{eq:6} is the free-energy difference in the presence of data. Measuring the bare Ising cost alone could give a false positive. No numerical critical temperature or estimate of physical fabrication cost follows from the existence proof.
+
+\section*{Status and reproducibility}
+
+This preprint was developed in an AI-assisted research session. Fresh model contexts were used for adversarial readings. The accompanying project contains the calculations and review records. These checks do not constitute peer review or a complete machine verification.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{bdl}
+S. Balasubramanian, M. Davydova and T.-C. Lin. A passive self-correcting quantum memory in three dimensions. \arxiv{2605.10943}.
+
+\bibitem{hayden}
+P. Hayden. Robust passive quantum memory in three dimensions, Part I. Thermal and zero-temperature perturbative stability. \arxiv{2611.21749}.
+
+\bibitem{yuan}
+A. C. Yuan. Almost optimal self-correcting quantum memories in $D\geq 3$ dimensions. \arxiv{2612.02133}.
+
+\bibitem{haahCode}
+J. Haah. Local stabilizer codes in three dimensions without string logical operators. \arxiv{1101.1962}.
+
+\bibitem{miekisz}
+J. Mi\k{e}kisz and S. Taati. Quasicrystalline Gibbs states in four-dimensional lattice-gas models with finite-range interactions. \arxiv{2512.24436}.
+
+\bibitem{screening}
+Thermal screening of quantum information in three-dimensional Pauli crystals. Companion manuscript (2026).
+
+\bibitem{equilibrium}
+An equilibrium obstruction to passive quantum memory in three-dimensional periodic materials. Companion manuscript (2026).
+
+\end{thebibliography}
+
+\end{document}

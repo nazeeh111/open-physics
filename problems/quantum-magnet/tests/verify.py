@@ -1,0 +1,293 @@
+"""Independent four-spin calculation and offline integrity checks. Python >= 3.10.
+
+No project solver is imported. The HTML assembler is checked separately.
+For a quick numerical cross-check without the release files, pass --science-only.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import importlib.util
+import json
+import math
+from pathlib import Path
+import re
+import zipfile
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+MODELS = ("screening", "criterion", "equilibrium", "domains", "hierarchy", "cooling")
+
+
+def record(name):
+    return json.loads((ROOT / "runs" / f"{name}.json").read_text(encoding="utf8"))
+
+
+def require(test, reason):
+    if not test:
+        raise ValueError(reason)
+
+
+def evolve(initial, jumps):
+    """Poisson mixture of discrete stochastic steps, rate 12, duration 40."""
+    # Maximum of twelve unit-rate local attempts. Include exact holding weights.
+    matrix = []
+    for i, changes in enumerate(jumps):
+        changes = list(changes)
+        stay = 12 - math.fsum(w for _, w in changes)
+        require(stay >= -2e-14, "invalid probability row")
+        matrix.append([(k, w/12) for k, w in changes + [(i, max(0.0, stay))]])
+    prob = [float(i == initial) for i in range(len(jumps))]
+    mean = 480
+    weight = math.exp(-mean)
+    distribution = [0.0] * len(prob)
+    # The missing Poisson tail is bounded by exp(-480)*(480*e/1000)^1000.
+    for m in range(1000):
+        nxt = [0.0] * len(prob)
+        for i, value in enumerate(prob):
+            distribution[i] += weight*value
+            for dest, transition in matrix[i]:
+                nxt[dest] += transition*value
+        prob = nxt
+        weight *= mean/(m+1)
+    require(abs(math.fsum(distribution)-1) < 2e-12, "probability leak")
+    return distribution
+
+
+def ring(beta_j):
+    # Each X and Y flips one classical bit. Z does not change this population.
+    energy = [sum(((x >> i) ^ (x >> ((i+1) % 4))) & 1 for i in range(4))/2
+              for x in range(16)]
+    jumps = [[(y, 2/(1+math.exp(beta_j*(energy[y]-energy[x]))))
+              for y in (x ^ (1 << i) for i in range(4))] for x in range(16)]
+    p0, p1 = evolve(0, jumps), evolve(15, jumps)
+    # Read majority, ties to zero. Dephasing by the readout contributes a half.
+    return math.fsum((p0 if i.bit_count() <= 2 else p1)[i] for i in range(16))/4
+
+
+def tetrahedron(beta_j):
+    # Two adjacent bits per spin. Products are XOR modulo the irrelevant phase.
+    def word(s):
+        return sum("IXZY".index(c) << (2*i) for i, c in enumerate(s))
+
+    checks = list(map(word, ("IXXX", "XIYY", "YYIZ", "ZZZI")))
+    recovery = list(map(word, ("IIII", "IYII", "ZIII", "ZYII",
+                               "IXII", "IZII", "IIXI", "ZZII")))
+    local = [a << (2*i) for i in range(4) for a in (1, 2, 3)]
+
+    def anti(a, b):
+        mask = ((a & (b >> 1)) ^ ((a >> 1) & b)) & 0x55
+        return mask.bit_count() % 2
+
+    def syndrome(a):
+        return tuple(anti(a, c) for c in checks)
+
+    group = {0}
+    for c in checks:
+        group |= {s ^ c for s in group}
+    require(len(group) == 8 and all(sum(syndrome(a)) == 0 for a in group),
+            "face checks must span three commuting Paulis")
+    require(len({syndrome(c) for c in recovery}) == 8, "missing syndrome")
+    # Cosets partition all physical errors into eight syndromes times four logicals.
+    coset = [min(a ^ g for g in group) for a in range(256)]
+    reps = sorted(set(coset))
+    require(len(reps) == 32, "error quotient")
+    index = {a: i for i, a in enumerate(reps)}
+    jumps = []
+    for a in reps:
+        row = []
+        for flip in local:
+            b = coset[a ^ flip]
+            diff = sum(syndrome(b))-sum(syndrome(a))
+            row.append((index[b], 1/(1+math.exp(beta_j*diff/3))))
+        jumps.append(row)
+    prob = evolve(0, jumps)
+    # For a Bell input the four logical Pauli outcomes are orthogonal.
+    total = math.fsum(prob[index[coset[c]]] for c in recovery)
+    best = math.fsum(max(prob[i] for i, a in enumerate(reps)
+                         if syndrome(a) == syndrome(c)) for c in recovery)
+    require(abs(total-best) < 1e-12, "a different correction scores higher")
+    return total
+
+
+def check_dephasing():
+    """Check the code, upper bound and tie convention for independent phase noise."""
+    from itertools import product
+    from fractions import Fraction as Q
+    from decimal import Decimal, localcontext
+    # Rational parameters include noiseless and fully randomized sites and ties.
+    examples = 0
+    for n in range(1, 9):
+        for params in [[Q(1,3)]*n, [Q((5*i+3) % 11,20) for i in range(n)],
+                       [Q((7*i+10) % 11,20) for i in range(n)], [Q(1,2)]*n]:
+            law = [math.prod(p if b else 1-p for p,b in zip(params,z))
+                   for z in product([0,1],repeat=n)]
+            pairs = list(zip(law[:len(law)//2],reversed(law)))
+            require(len({a*b for a,b in pairs}) == 1, "complement product")
+            sorted_mass = sum(sorted(law, reverse=True)[:len(pairs)])
+            achieved = sum(max(a,b) for a,b in pairs)
+            tv = sum(abs(a-b) for a,b in pairs)
+            require(achieved == sorted_mass == (1+tv)/2, "phase correction")
+            require(tv**2 <= 1-math.prod(4*p*(1-p) for p in params), "affinity bound")
+            if n == 4 and len(set(params)) == 1:
+                x = 1-2*params[0]
+                require(achieved == Q(1,2)+(3*x-x**3)/4, "four-spin formula")
+            examples += 1
+    with localcontext() as ctx:
+        ctx.prec = 60
+        x = Decimal(-40).exp()
+        ceiling = (3*x-x**3)/4
+        require(ceiling < Decimal("3.19e-18"), "ring ceiling")
+        print(f"{examples} exact pairing tests. Ring excess at t = 40 below 3.19E-18.")
+
+
+def check_physics():
+    observed = record("criterion")
+    rows = observed["matched"]
+    require(len(rows) == 16 and observed["cutoff"] == .001, "comparison grid")
+    worst = 0.0
+    for i, beta_j in enumerate((4, 8, 10, 12, 14, 16, 18, 20)):
+        a, b = rows[2*i:2*i+2]
+        for row, model in ((a, "ising"), (b, "tetra")):
+            require(row["model"] == model and row["betaJ"] == beta_j, "order")
+            require(row["rank"] == sum(t <= .001 for t in row["spectrum"]),
+                    "cutoff rank")
+        x, y = ring(beta_j), tetrahedron(beta_j)
+        require(abs(4/(1+math.exp(beta_j))-a["gap"]) < 1e-12, "ring gap")
+        require(a["erasure_witness"] <= .5+1e-12, "Ising erasure")
+        worst = max(worst, abs(x-a["input_readout_at_40"]),
+                    abs(y-b["input_readout_at_40"]))
+        if beta_j == 16:
+            require(abs(b["gap"]/a["gap"]-552.3) < .05, "rate ratio")
+            print(f"beta J = 16, t = 40. Ring {x:.9f}, tetrahedron {y:.9f}.")
+    require(worst < 2e-11, "direct evolution disagrees with archived scores")
+    print(f"16 Bell overlaps recomputed. Maximum absolute discrepancy {worst:.2e}.")
+    pins = record("pins")
+    require(pins["states"] == 797 and pins["edges"] == 16*797, "pin graph")
+    for side, rare, cost in pins["initial"]:
+        require((rare, cost) == (24*side-144, 34*side+120), "pin formula")
+    events = record("reversal")
+    for key, field in [("simulated_fast", "fast_events"), ("simulated_slow", "slow_events"),
+                       ("accepted_slow", "slow_changes"), ("direct_checks", "direct_checks")]:
+        require(sum(r[field] for r in events["rows"]) == events[key], key)
+    tests = [r for r in events["rows"] if r["group"] == "paired"]
+    require(len(tests) == 15, "number of paired field runs")
+    for r in tests:
+        side = r["L"]
+        require(r["samples"][0] == [0, side**2] and r["samples"][-1][0] == 192,
+                "observation window")
+        require(all(0 <= n <= side**2 for _, n in r["samples"]), "plane count")
+        require((r["rare_sites"], r["pin_cost"]) == (24*side-144, 34*side+120),
+                "enumerator and trajectory disagree")
+    h = record("polymer")
+    require(h["history"]["independent"] == h["history"]["histories"] == 512,
+            "history expansion")
+    q = h["thermal"]
+    require(q["conditioned_columns"] == 2*q["choices"]*q["syndromes"] == 2048,
+            "conditional preparation")
+    require(q["errors"]["thermal"] < 1e-12 and q["reencode_error"] < 1e-12 and
+            q["without_polar"] > .001 and q["lost_auxiliary_coherence"] > .001,
+            "coherent preparation controls")
+    print("Stored sheet counts and thermal preparation diagnostics agree.")
+
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def check_records():
+    receipt = record("replay")
+    replay = receipt["records"]
+    sources = receipt["sources"]
+    require(sources["driver"] == sha(ROOT/"tests"/"replay.py")
+            and sources["runner"] == sha(ROOT/"run"), "replay driver or launcher drift")
+    require(sources["inputs"] == {p.name:sha(p) for p in (ROOT/"src").iterdir()
+                                   if p.suffix in (".py",".cpp")}, "model source drift")
+    stages = {p.stem for p in (ROOT / "src").glob("*.py")}
+    require(set(replay) == stages and len(stages) >= 26, "incomplete replay")
+    for stage, row in replay.items():
+        name = "identities" if stage == "proof_checks" else stage
+        require(row["identical"] and row["max_abs_error"] == 0 and
+                sha(ROOT / "runs" / f"{name}.json") == row["sha256"], stage)
+    print(f"{len(stages)} recorded outputs match the archived same-machine replay.")
+    builds = record("preprints")["papers"]
+    audit = record("pdf-audit")
+    require(set(builds) == set(audit) == set(MODELS), "papers")
+    for name in MODELS:
+        paper = builds[name]
+        folder = ROOT / "paper"
+        src = folder / f"{name}.tex"
+        pdf = folder / f"{name}.pdf"
+        z = ROOT / "arxiv" / f"{name}-arxiv.zip"
+        require(sha(z) == paper["archive_sha256"] and sha(pdf) == paper["pdf_sha256"]
+                and paper["clean_rebuilds_identical"], name)
+        require(audit[name]["pages"] == paper["pages"] == len(audit[name]["ink_fractions"]),
+                "render audit")
+        require(pdf.read_bytes().startswith(b"%PDF-") and src.name in paper["source_sha256"],
+                name)
+        with zipfile.ZipFile(z) as archive:
+            require(archive.namelist() == list(paper["source_sha256"]), name)
+            for f, digest in paper["source_sha256"].items():
+                require(Path(f).name == f and sha(folder/f) == digest and
+                        archive.read(f) == (folder/f).read_bytes(), f)
+        tex = src.read_text(encoding="utf8")
+        labels = re.findall(r"\\label\{([^{}]+)\}", tex)
+        require(len(set(labels)) == len(labels), "duplicate label")
+        refs = re.findall(r"\\(?:eqref|ref)\{([^{}]+)\}", tex)
+        require(set(refs) <= set(labels), "unresolved reference")
+        cites = {s.strip() for group in re.findall(r"\\cite(?:\[[^\]]*\])?\{([^{}]+)\}",tex)
+                 for s in group.split(",")}
+        bib = set(re.findall(r"\\bibitem\{([^{}]+)\}", tex))
+        require(cites <= bib, f"missing citations in {name} {cites-bib}")
+    print(f"Six PDFs, {sum(r['pages'] for r in builds.values())} pages, "
+          "all source archives and local references checked.")
+    spec = importlib.util.spec_from_file_location("assemble", ROOT / "demo" / "build.py")
+    assembler = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(assembler)
+    html = (ROOT / "demo" / "index.html").read_text(encoding="utf8")
+    require(html == assembler.assemble() and "__DATA__" not in html, "stale demo")
+    require(len(re.findall(r"<section ", html)) == 7, "figure count")
+    ET.parse(ROOT / "demo" / "comparison.svg")
+    for doc in [*(ROOT/name for name in ("README.md", "REPRODUCE.md", "SOURCES.md", "VERIFICATION.md")), ROOT/"formal"/"README.md",
+                ROOT/"notes"/"protocol.md", ROOT/"notes"/"reversal-protocol.md", ROOT/"demo"/"index.html"]:
+        text = doc.read_text(encoding="utf8")
+        links = (re.findall(r'href="([^"]+)"', text) if doc.suffix == ".html"
+                 else re.findall(r"\]\(([^)\s]+)\)", text))
+        for target in links:
+            if target.startswith(("http:", "https:", "#")):
+                continue
+            path = (doc.parent / target.split("#")[0]).resolve()
+            require(path.is_relative_to(ROOT) and path.exists(), f"{doc.name} -> {target}")
+    print("Offline supplement, vector preview and local links checked.")
+
+
+def check_package():
+    listing = ROOT / "SHA256SUMS"
+    names = set()
+    for line in listing.read_text(encoding="utf8").splitlines():
+        digest, f = line.split("  ", 1)
+        path = ROOT / f
+        require(f not in names and path.resolve().is_relative_to(ROOT) and
+                path.is_file() and not path.is_symlink() and sha(path) == digest, f)
+        names.add(f)
+    require({"tests/verify.py", "README.md", "paper/screening.pdf", "run"} <= names,
+            "incomplete inventory")
+    print(f"{len(names)} SHA-256 digests checked.")
+    bundle = ROOT / "quantum-magnet.zip"
+    if bundle.exists():
+        with zipfile.ZipFile(bundle) as z:
+            full = sorted(names | {listing.name})
+            require(z.namelist() == ["quantum-magnet/"+f for f in full], "ZIP inventory")
+            for f in full:
+                require(z.read("quantum-magnet/"+f) == (ROOT/f).read_bytes(), f)
+        print("One-click download has exactly the listed files plus the inventory.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--science-only", action="store_true")
+    args = parser.parse_args()
+    check_physics()
+    check_dephasing()
+    if not args.science_only:
+        check_records()
+        check_package()

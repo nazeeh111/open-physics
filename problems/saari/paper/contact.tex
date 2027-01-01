@@ -1,0 +1,989 @@
+\documentclass[10pt,reqno]{amsart}
+% Omit the path-dependent PDF trailer identifier for clean builds.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,graphicx,booktabs,array,longtable,microtype,xcolor}
+\usepackage[letterpaper,top=28mm,bottom=29mm,left=29mm,right=29mm,headheight=12pt]{geometry}
+\definecolor{deep}{RGB}{9,82,80}
+\definecolor{dim}{RGB}{54,74,79}
+\usepackage[unicode,bookmarksnumbered,colorlinks,linkcolor=deep,urlcolor=deep,citecolor=deep]{hyperref}
+\hypersetup{pdftitle={Long contact and force bounds for the Newtonian moment of inertia},
+ pdfauthor={Open Physics research notes},pdfsubject={Analytical results, 1 January 2027}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newcommand{\fileref}[1]{\texttt{\small #1}}
+\newcommand{\stage}[1]{\clearpage\phantomsection
+ \pdfbookmark[0]{#1}{stage\thepage}
+ \noindent{\color{deep}\sffamily\small\bfseries\MakeUppercase{#1}}\par
+ \vspace{3pt}{\color{deep}\hrule height .55pt}\medskip}
+\newsavebox{\eqbox}
+\newcommand{\block}[3]{%
+ \par\addvspace{6pt}\begingroup
+ \sbox{\eqbox}{$\displaystyle #3$}%
+ \dimen0=\linewidth\relax
+ \if\relax\detokenize{#2}\relax\else\advance\dimen0 by -43pt\fi
+ \noindent\hbox to \linewidth{\hfil
+ \ifdim\wd\eqbox>\dimen0
+ \typeout{FIT #1 width=\the\wd\eqbox, available=\the\dimen0}%
+ \resizebox{\dimen0}{!}{\usebox{\eqbox}}%
+ \else\usebox{\eqbox}\fi
+ \hfil\if\relax\detokenize{#2}\relax\else\llap{\normalfont(#2)}\fi}\par
+ \endgroup\addvspace{6pt}\noindent\ignorespaces}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt plus 1pt}
+\setlength{\parindent}{12pt}
+\allowdisplaybreaks
+\raggedbottom
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\title[Contact and force bounds in celestial mechanics]{Long contact and force bounds for the Newtonian moment of inertia}
+\author{Open Physics research notes}
+\date{1 January 2027. Research manuscript for independent review.}
+\subjclass[2020]{70F10, 70F15, 34A34, 33C45}
+\keywords{Saari's conjecture, angular momentum, Legendre polynomials, central configurations, finite contact}
+\newcommand{\Nbody}{\textit{N}-body}
+\begin{document}
+\begin{abstract}
+For every $N\ge3$ we construct spatial Newtonian motions with positive masses, zero angular momentum and a prescribed first sign of change in the scalar moment of inertia at order $4N-6$. All preceding positive-order derivatives vanish. At fixed masses these derivatives and the angular momentum have independent differentials. The construction uses nearby Kepler circles and interpolation on consecutive Legendre nodes. It also gives motions having exactly the same inertia at any $4N-6$ prescribed distinct times. For a truly constant-inertia trajectory we obtain a quantitative lower bound on the tangential force and, when $N\ge4$, a forbidden interval above the absolute minimum of the normalized potential. We also exclude persistent near-equidistance of the centers of four tight groups of arbitrary sizes.
+\end{abstract}
+\maketitle
+\section*{Why instantaneous evidence can mislead}
+Saari's question concerns an identity on a time interval. How long can an actual nonrigid orbit evade a test based on a finite record? How does exact constancy constrain the forces? We study both questions for arbitrary finite body count in real three-space. The sensitivity is already visible in the following five-body example.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Five distinct positive masses}&\textbf{Certified observation}\\\midrule
+Barycentric angular momentum & zero\\
+Initial spatial rank & three\\
+First thirteen derivatives of inertia & zero\\
+First nonconstant Taylor coefficient & $10^{-71}<[t^{14}] I<2\cdot10^{-71}$\\
+One edge at $t=1/500$ & more than three times its initial length\\
+Relative inertia change on $[0,1/500]$ & less than $10^{-20}$ in absolute value\\\bottomrule
+\end{tabular}
+\end{center}
+The numbers refer to the units and exact root in Section~\ref{sec:cert}.
+The coefficient alone proves nonconstancy. For $N\ge4$ the general construction can have full affine rank, and the permitted masses include an open set. We do not claim the same contact at every mass vector.
+
+The results here are independent of the proposed proof for four bodies in space. No argument in this paper settles Saari's conjecture for all finite $N$. In particular, the examples concern finite contact, and the force estimate constrains what a genuine counterexample would have to do.
+\clearpage
+\section{Setting and guide to the results}
+For a collision-free Newtonian motion take the gravitational constant $G>0$, positive masses $m_i$ with sum $M$, and coordinates $q_i$ relative to the center of mass in an inertial frame. Write $r_{ij}=|q_i-q_j|$. Newton's equations and the positive magnitude of the potential are
+\[
+ \ddot q_i=G\sum_{j\ne i}m_j\frac{q_j-q_i}{r_{ij}^3},\qquad
+ U=G\sum_{i<j}m_i m_j/r_{ij}.
+\]
+Let $I=\sum m_i|q_i|^2$, $K=\sum m_i|\dot q_i|^2$ and $E=K/2-U$.
+Summing pairwise forces gives $\sum m_i q_i\cdot\ddot q_i=-U$ and differentiating gives energy conservation. Thus $I''=2K-2U=4E+2U$. If $I$ is constant on a time interval with interior, $K=U=-2E$ is also constant. Analyticity propagates these identities through the maximal collision-free interval. Every $r_{ij}$ is at least $Gm_i m_j/U$, while the inertia and speed bounds give a compact set of phase states. Real solutions therefore extend in both time directions.
+
+The angular momentum $L=\sum m_i q_i\times \dot q_i$ is conserved by pair cancellation. With $\Omega=L/I$ one has
+\[
+ IK-|L|^2= I\sum_i m_i
+ \big(|\dot q_i-\Omega\times q_i|^2+(\Omega\cdot q_i)^2\big).
+\]
+On a constant-inertia orbit, equality at one time therefore gives uniform rotation about a fixed axis. Conversely in a uniform rotation the axial accelerations vanish. Multiplying their equations by the mass-weighted axial positions and summing forces all axial positions to agree, hence to vanish by centering. Equality follows.
+
+The inverse distances $s_{ij}=1/r_{ij}$ satisfy
+$\dot s_{ij}=-s_{ij}^3(q_i-q_j)\cdot(\dot q_i-\dot q_j)$. With these coordinates Newton's field is polynomial. Section~\ref{sec:detector} deduces a finite test from that fact. Sections~\ref{sec:jets}--\ref{sec:obs} show why both high order and the number of bodies matter. Section~\ref{sec:cert} gives explicit finite calculations. The force and group estimates in Sections~\ref{sec:gradient} and~\ref{sec:clusters} can be read independently.
+
+The three-body theorem \cite{moe} and the planar work \cite{mc,spine} illustrate the algebraic difficulty of excluding a varying distance array. The use of Gram matrices is related to the reduction in \cite{lag}. Our contact argument uses the real initial-value problem and two ordered limits. It assumes no algebraic continuation of positions or distances beyond local real analyticity.
+
+Letters and equation numbers are local to each section. We spell out the scalings when they change. Ordinary physical time is used unless a rescaled time is specified.
+
+
+\section{A single polynomial on an inertia level}\label{sec:detector}
+
+\textbf{Statement.} Fix any finite number of bodies. There is one polynomial $P$ in centered positions, centered velocities, inverse distances, masses, the gravitational constant and a scalar target $I_0$, with the following property. At every collision-free instant $t$ with $I(t)=I_0$,
+
+\block{detector-1}{}{
+\frac{d}{dt}P\ge0,\qquad
+     \frac{d}{dt}P=0\quad\Longleftrightarrow\quad
+     I=I_0\text{ on the entire solution interval}.
+}
+
+Hold the target fixed when differentiating. The polynomial is independent of the mass ratios and of the trajectory. It is bounded on the closure of any constant-inertia trajectory, since the real closure is compact and collision-free. No common compact region across trajectories is required in the construction.
+
+The result is about a test on a hypersurface. Its derivative need not be nonnegative off that hypersurface. In particular it does not assert that a strictly increasing quantity exists on a real compact invariant set.
+
+\subsection{An exact sum of squares}
+
+Let $X$ be a polynomial vector field on a finite-dimensional real space. Let $f$ be a scalar polynomial and $f_j=X^jf$ its successive derivatives along the field. In the application $f=I-I_0$. Use the polynomial lift of Section 1, with masses, gravity and $I_0$ as coordinates of zero derivative. Noetherianity supplies $n$ such that, writing $F=(f_0,\ldots,f_n)$, every $X f_j$ for $0\le j\le n$ is a polynomial linear combination of $F$. Put $E=\sum_{j=0}^n f_j^2$. If $E$ vanishes at one instant, the linear differential equation for $F$ along that trajectory makes $F$ vanish identically. The converse follows by differentiation.
+
+For $0\le k\le n$ and \textbf{any polynomial} $A$, construct $P_{k,A}$ with
+
+\block{detector-2}{}{
+X P_{k,A}\equiv (n+1)\sum_{j<k} f_j^2 + A f_k^2 - k E
+              +\text{a sum of polynomial squares}\pmod{f_0}.
+}
+
+All the squares have bases in the ideal generated by $F$. For $k=0$ take zero. For the step from $k$ to $k+1$, choose a polynomial list $b$ with
+
+\block{detector-3}{}{
+X(A f_{k+1})=b\cdot F .
+}
+
+The compact-level estimates often used for the cross term are unnecessary. Complete the squares exactly:
+
+\block{detector-4}{}{
+f_k b\cdot F
+       =\|F+f_k b/2\|^2-E-f_k^2\|b\|^2/4 .
+}
+
+Now use
+
+\block{detector-5}{}{
+P_{k+1,A}=A f_k f_{k+1}
+          +P_{k,n+1+\|b\|^2/4}.
+}
+
+The product rule proves the identity. Taking $k=n$ and $A=n+1$ gives $XP\equiv E+$ a sum of squares modulo $f_0$. Each correction term vanishes when $F=0$. This proves the statement for arbitrary polynomial dynamics. Equivalently one can replace $\|b\|^2/4$ by $\|b\|^2$ with the additional squares $3 f_k^2\|b\|^2/4$, as in the inequality proof in Lean.
+
+The sum of squares has a further consequence for invariant measures. On the hypersurface $f=0$ a probability measure with finite polynomial moments satisfying $\int XP=0$ is supported on $E=0$. Its points lie on invariant trajectories in the hypersurface through their intervals of existence. This conclusion uses only one test function.
+
+\subsection{What this says about Saari's conjecture}
+
+Write $D=IK-|L|^2$ with $K$ twice kinetic energy. If Saari's conclusion holds for a given body count, the very same polynomial has strictly positive derivative at \textbf{every} collision-free state satisfying $I=I_0,\ D>0$. Indeed otherwise the state generates a constant-inertia solution and hence a relative equilibrium with zero deficit. Conversely such a polynomial precludes a nonrigid constant-inertia trajectory. Integrating its derivative against an invariant probability on the compact positive-deficit closure would give both zero and a strictly positive value.
+
+Consequently the proposed four-body proof would imply this stronger uniform derivative statement for four bodies. For arbitrary $N$ the construction leaves the decisive problem of proving that $E=0$ implies $D=0$ on the physical states. No property of general polynomial vector fields alone can supply that implication. For example an isotropic oscillator permits different perpendicular circular motions in unrelated planes.
+
+\clearpage
+
+\section{Arbitrarily long contact as the body count grows}\label{sec:jets}
+
+A fixed number of vanishing derivatives can give a remarkably misleading picture. Here is an analytic construction for \textbf{every} body count. It uses many nearby circular Kepler motions, followed by a small perturbation to strictly positive masses. The cancellation that controls the highest derivatives comes from the zeros of a single Legendre polynomial.
+
+\subsection{Result}
+
+\textbf{Theorem.} Let $N\ge3$ and prescribe a sign $\sigma\in\{-1,1\}$. There are positive Newtonian masses, collision-free spatial initial data and a solution on an open interval about zero for which
+
+\block{jets-1}{}{
+I^{(j)}(0)=0\quad(1\le j\le 4N-7), \qquad
+ \sigma I^{(4N-6)}(0)>0.
+}
+
+Here $I$ is the scalar moment of inertia about the moving center of mass. A mutual distance changes. For $N\ge4$ the initial positions can be taken to span three dimensions affinely. For fixed masses the map from initial positions and velocities to the first $4N-7$ derivatives has full row rank at the constructed data. In particular these cancellations can be achieved throughout an open set of positive mass vectors by adjusting the initial data.
+
+This gives a lower bound $4N-6$ for a sufficient cutoff in the finite derivative criterion. No fixed finite list of inertia derivatives suffices for all body counts. It gives actual nonconstant motions, so none is a counterexample to Saari's conjecture. The independent four-body examples have higher contact than this construction gives at $N=4$.
+
+\subsection{The low derivatives are independent controls}
+
+Write $r=N-2\ge1$, $p=r+1$ and use $G=1$. One primary has mass one. The other bodies, indexed by $i=1,\ldots,p$, have masses $\varepsilon\lambda_i$ with fixed $\lambda_i>0$. Write $y_i$ for their positions \textbf{relative to the primary}. With $f(y)=y/|y|^3$ the exact equations are
+
+\block{jets-2}{1}{
+y_i''=-f(y_i)+\varepsilon\left[
+ \sum_{j\ne i}\lambda_j f(y_j-y_i)-\sum_j\lambda_j f(y_j)\right].
+}
+
+The last term includes the acceleration of the primary. In this section $U$ denotes the positive magnitude of potential energy. Use the two scaled functions
+
+\block{jets-3}{2}{
+\begin{aligned}
+ \mathcal I=I/\varepsilon
+ &=\sum_i\lambda_i |y_i|^2
+  -\frac{\varepsilon}{1+\varepsilon\sum_i\lambda_i}
+          \left|\sum_i\lambda_i y_i\right|^2,\\
+ \mathcal U=U/\varepsilon
+ &=\sum_i\lambda_i/|y_i|
+   +\varepsilon\sum_{i<j}\lambda_i\lambda_j/|y_i-y_j|.
+ \end{aligned}
+}
+
+At distinct nonzero initial positions all these expressions, the solution germs and their time derivatives are real analytic in the data near $\varepsilon=0$. The right sides of (2) define the extensions at zero. Since $I''=4E+2U$ with $E$ the conserved energy in the center-of-mass frame,
+
+\block{jets-4}{3}{
+D^j\mathcal I=2D^{j-2}\mathcal U,\qquad j\ge3,\qquad D=d/dt.
+}
+
+Only at $\varepsilon>0$ do we use the data as a physical system. Equations (1) lift to the ordinary barycentric motion by taking the primary position to be $-\varepsilon\sum\lambda_i y_i/(1+\varepsilon\sum\lambda_i)$.
+
+Take distinct radii $a_i>0$ and orthonormal pairs $e_i,b_i$ in real three-space. Start each light body at $a_i e_i$ with velocity
+
+\block{jets-5}{}{
+a_i^{-1/2}(1+u_i)b_i+v_i e_i.
+}
+
+At $\varepsilon=u_i=v_i=0$ the orbits are circles
+$C_i(t)=a_i(e_i\cos(\nu_i t)+b_i\sin(\nu_i t))$, $\nu_i=a_i^{-3/2}$. In the decoupled problem the first variation of the squared radius under the two velocity parameters is
+
+\block{jets-6}{4}{
+4a_i^2(1-\cos\nu_i t)\,\delta u_i+
+       \frac{2a_i}{\nu_i}\sin(\nu_i t)\,\delta v_i.
+}
+
+Indeed the scalar radius $R$ satisfies $R''=h_i^2/R^3-1/R^2$ with $h_i^2=a_i(1+u_i)^2$. Its first variation solves an oscillator of frequency $\nu_i$, with constant forcing $2\delta u_i/a_i^2$ and initial radial derivative $\delta v_i$.
+
+Put $J_j=D^j\mathcal I(0)$. For $1\le j\le 2p$ the derivatives of $J_j$ in $(u,v)$ form two invertible blocks. After nonzero row and column scalings the odd and even blocks both have entries $(\nu_i^2)^k$ for $0\le k<p$. This is a Vandermonde matrix. The analytic implicit function theorem gives unique small controls $u,v$ setting $J_1,\ldots,J_{2p}$ to zero. They vanish at $\varepsilon=0$, also when the circular base data vary locally.
+
+\subsection{Removing the sensitivity of the controls}
+
+Write
+
+\block{jets-7}{}{
+B(D)=\prod_{i=1}^p(D^2+\nu_i^2),\qquad
+ T_\ell=\left[D^\ell B(D)\mathcal I\right]_{t=0},\qquad \ell\ge1.
+}
+
+These operators kill all the functions in (4), including their constant terms. Consequently the derivative of $T_\ell$ in $\varepsilon$ at zero, \textbf{after} solving for $u,v$, equals its partial derivative with $u=v=0$ held fixed. The coefficients of $B$ depend on the chosen initial positions and are held constant in time. There is no differentiation of those coefficients with respect to $\varepsilon$.
+
+Every $T_\ell$ vanishes at $\varepsilon=0$. At fixed distinct radii its quotient by $\varepsilon$ is analytic after the controls have been solved. Also $T_\ell=J_{2p+\ell}$ plus a linear combination of preceding positive-order derivatives. Thus the equations $T_1=\cdots=T_s=0$ after the low derivatives vanish are equivalent to vanishing of the next $s$ consecutive derivatives. The transformation is triangular with ones on its diagonal.
+
+This step allows nearly equal radii. The inverse of the first Vandermonde matrix need not be uniformly bounded as the radii coalesce. No such bound is used. We take the first variation in $\varepsilon$ at each \textbf{fixed} positive separation, eliminate the controls in that variation, and only then take a separation limit.
+
+\subsection{A group of close encounters}
+
+Use an orthonormal basis $E_1,E_2,E_3$. Give body 1 radius one with $e_1=E_1,b_1=E_3$ and set $\lambda_1=1$. For the $r$ remaining bodies write $j=1,\ldots,r$ and start body $j+1$ at
+
+\block{jets-8}{}{
+C_{j+1}(0)=E_1+\delta\,\rho_j n_j,\qquad
+ n_j=\sqrt{1-z_j^2}\,(\cos\phi_j E_1+\sin\phi_j E_2)+z_j E_3.
+}
+
+The parameters satisfy $\rho_j>0$, $-1<z_j<1$ and $\delta>0$. Take $a_{j+1}=|C_{j+1}(0)|$, $e_{j+1}=C_{j+1}(0)/a_{j+1}$. For $b_{j+1}$ use the unit vector along the projection of $-E_3$ perpendicular to $e_{j+1}$. In the limiting calculation all $\rho_j=1$ and the $z_j$ will be distinct. Choose the fixed azimuths $\phi_j$ so the first components of $\rho_j n_j$ are nonzero and pairwise distinct there. Then all radii are distinct for small positive $\delta$ in a neighborhood of those parameters. If $r\ge2$, choose also that $E_1,n_1,\ldots,n_r$ span space. This is possible since at most one of the distinct $z_j$ is zero. A small change of two azimuths makes their projections onto the $E_2,E_3$ plane independent. These are all open conditions.
+
+For $\ell\ge1$ put $k=2p+\ell-2$. We claim the following expression extends real analytically in $(\delta,\rho,z)$ across $\delta=0$, with the indicated value there.
+
+\block{jets-9}{5}{
+\begin{aligned}
+ G_\ell&=\frac{\delta^{k+1}}{2^{k+1} k!}
+            \left.\partial_\varepsilon T_\ell\right|_0,\\
+ G_\ell(0,\rho,z)&=\sum_{j=1}^r
+       \lambda_{j+1}\,\rho_j^{-k-1}P_k(z_j)=:M_k.
+ \end{aligned}
+}
+
+The Legendre polynomials are defined by
+$(1-2zs+s^2)^{-1/2}=\sum_{k\ge0}P_k(z)s^k$.
+
+\textbf{Proof of (5).} Use just the circular base solutions and the variation at fixed velocities from Subsection 3.3. Set $t=\delta s$. Then
+
+\block{jets-10}{}{
+\frac{C_{j+1}(\delta s)-C_1(\delta s)}{\delta}
+     \ \longrightarrow\ \rho_j n_j-2sE_3.
+}
+
+The quotient is analytic at zero by division of a vanishing numerator. For two companions the corresponding limit is a constant nonzero difference $\rho_j n_j-\rho_i n_i$, since their limiting velocities agree. The quotients stay nonzero for small $s$ uniformly in a neighborhood of the fixed parameters.
+
+Let $Z_i(s)=\partial_\varepsilon y_i(\delta s)|_0$ with velocities fixed. Their initial values and first derivatives vanish. In the scaled equation for $Z_i$, the linear term is $-\delta^2 Df(C_i)Z_i$. Every singular forcing term has the form $\delta^2 f(C_j-C_i)$, equal for positive $\delta$ to $f((C_j-C_i)/\delta)$, an expression analytic across zero. Terms from the acceleration of the primary are regular. Thus $Z_i$ and every fixed finite list of its $s$ derivatives at zero extend analytically. This also follows by differentiating the linear equation a finite number of times.
+
+In $\delta\,\partial_\varepsilon\mathcal U(\delta s)|_0$ the terms involving $Z_i$ hence tend to zero. The direct pair terms from two companions tend to constants. The terms involving body 1 give
+
+\block{jets-11}{}{
+\sum_{j=1}^r\frac{\lambda_{j+1}}{|\rho_j n_j-2s E_3|}
+ =\sum_{k\ge0} 2^k M_k s^k.
+}
+
+All limits here are of expressions extended analytically at zero from the positive side. In particular all fixed derivatives in $s$ are legitimate. By (3) the leading term in $T_\ell$ contributes twice the $k$th derivative of this expression after multiplying by $\delta^{k+1}$. Lower derivatives of order $\ge3$ in $T_\ell$ gain positive powers of $\delta$. The unscaled variations of $J_1,J_2$ at fixed velocities grow at most as $O(1/\delta)$, with at worst a simple pole. This follows directly from (2) for $J_1$ and the virial formula and initial energy for $J_2$. In particular they disappear under the scaling, with analytic remainders. This proves (5).
+
+\subsection{Consecutive nodes and a full-rank moment system}
+
+Here is the algebraic step, stated more generally. Let $m\ge r$ and choose $r$ consecutive zeros $z_1<\cdots<z_r$ of $P_m$. Let $W(z)=\prod_{j=1}^r(z-z_j)$. At $\rho_j=1$ set
+
+\block{jets-12}{6}{
+\lambda_{j+1}=\frac{c}{P_{m-1}(z_j)W'(z_j)}.
+}
+
+Choose $c=1$ or $-1$ so that every weight is positive. Such a choice is possible since $P_{m-1}$ alternates in sign on consecutive roots and $W'$ alternates at its simple real roots. For completeness, the three-term recurrence and derivative identity are
+
+\block{jets-13}{}{
+(k+1)P_{k+1}=(2k+1)zP_k-kP_{k-1},\qquad
+ (1-z^2)P_k'=(k+1)(zP_k-P_{k+1}).
+}
+
+They follow by differentiating the generating function. Starting with $P_0=1,P_1=z$ the recurrence at the roots and the endpoint values $P_k(\pm1)=(\pm1)^k$ prove strict interlacing by induction. At successive roots of $P_k$ the next polynomial has opposite alternating values to $P_{k-1}$, and it also changes sign in each of the two remaining endpoint intervals. Degree gives exactly one simple root in each interval.
+
+\textbf{Cancellation.} At any root $z_j$ of $P_m$, for $1\le s\le r$ the values $P_{m+s}(z_j)$ and $P_{m-s}(z_j)$ are each $P_{m-1}(z_j)$ times the value of a polynomial of degree exactly $s-1$ independent of $j$. This follows by the recurrence in either direction. For $s=1$ the two multipliers are $-m/(m+1)$ and $1$. Each further step multiplies the preceding leading term by $z$ and a nonzero constant.
+
+The interpolation identity for polynomials of degree at most $r-1$ reads
+
+\block{jets-14}{}{
+\sum_{j=1}^r\frac{F(z_j)}{W'(z_j)}=[z^{r-1}]F(z).
+}
+
+It follows by comparing leading coefficients in Lagrange interpolation. Thus (6) yields
+
+\block{jets-15}{7}{
+M_{m-r+1}=\cdots=M_{m+r-1}=0,\qquad M_{m+r}\ne0.
+}
+
+Indeed $M_m$ vanishes termwise. The last moment is $c$ times a nonzero leading coefficient which depends only on $m,r$. If $m>r$, shifting the consecutive block by one root reverses the sign of $c$ and hence the sign of this first surviving upper moment.
+
+\textbf{Rank.} Keep the masses in (6) fixed as the variables $(\rho,z)$ change. The Jacobian of the $2r-1$ vanishing moments in (7) has row rank $2r-1$. To see it, divide row $k$ by $k+1$, then apply invertible column changes in the two columns at each $j$. The $\rho_j$ derivative is $-(k+1)\lambda_{j+1}P_k(z_j)$ at $\rho_j=1$. The derivative identity above converts the other column to evaluations of $P_{k+1}$. Thus the resulting rows are the two lists of evaluations of $P_k,P_{k+1}$ at the chosen nodes.
+
+Divide both columns at each node by $P_{m-1}(z_j)$. Each row is now the evaluation of a \textbf{pair} of polynomials of degree at most $r-1$, recovered uniquely from the $r$ evaluations in each coordinate. The middle row $k=m$ has first polynomial zero and second a nonzero constant. For $k=m-s$, $1\le s\le r-1$, the two degrees are $(s-1,s-2)$, with degree $-1$ denoting zero. For $k=m+s$ they are $(s-1,s)$. Taking the rows in order
+
+\block{jets-16}{}{
+m,\ m-1,\ m+1,\ m-2,\ m+2,\ \ldots,\ m-(r-1),\ m+(r-1)
+}
+
+introduces a new highest degree alternately in the first and second coordinates. This proves row independence, including $r=1$.
+
+In fact one can discard \textbf{any one radial column} before testing row independence. A linear relation on the remaining columns produces two polynomials $A,B$ of degrees at most $r-2,r-1$ respectively in the evaluation argument. The $r-1$ retained radial columns force $A=0$ (for $r=1$ it is already zero). The angular columns at all $r$ nodes then give $z_j A(z_j)-B(z_j)=0$, so $B=0$. The increasing degrees just proved make the relation trivial.
+
+\subsection{Restoring positive masses}
+
+Take $m=3r$. The first index of (7) is $m-r+1=2r+1=2p-1$, exactly the index in (5) at $\ell=1$. The last vanishing moment has index $4r-1$ and the next one has index $4r$. Choose the block of roots so the latter has the prescribed sign. Fix the weights in (6).
+
+At $\delta=0$ the analytic functions $G_1,\ldots,G_{2r-1}$ have a zero of full row rank by Subsection 3.5. Hold $\rho_1$ fixed. The remaining columns form an invertible minor. The implicit function theorem continues the zero to all sufficiently small positive $\delta$. The minor stays invertible, $G_{2r}$ retains its nonzero sign, and the distinct-radius conditions from Subsection 3.4 hold. Now fix one such $\delta$.
+
+At this fixed separation use the solved controls from Subsection 3.2 and replace $G_\ell$ by
+
+\block{jets-17}{}{
+\widehat G_\ell(\varepsilon,\rho,z)=
+   \frac{\delta^{k+1}}{2^{k+1}k!}\frac{T_\ell}{\varepsilon},
+ \qquad k=2p+\ell-2 .
+}
+
+These functions are analytic across $\varepsilon=0$, with values $G_\ell$ there by Subsection 3.3. A second use of the implicit function theorem, on the same columns, continues the first $2r-1$ equations to small \textbf{positive} $\varepsilon$. The next function stays nonzero with the prescribed sign. All masses are now positive. The relative positions are distinct and nonzero, so local Newtonian existence gives a collision-free open interval.
+
+The first $2p$ derivatives vanish by the choice of velocities. The triangular identities of Subsection 3.3 give vanishing through order $2p+2r-1=4N-7$. At order $2p+2r=4N-6$ all preceding terms are zero, so the sign of the physical derivative is exactly that of $\widehat G_{2r}$, as both scale factors and $\varepsilon$ are positive. The second derivative of the squared separation of body 1 from any companion tends to $8$ for the circular base as $\delta$ tends to zero. The relative speed tends to $2$, the displacement tends to zero and both accelerations are bounded. After fixing a small $\delta$, continuity preserves its positivity for sufficiently small $\varepsilon$. This also witnesses changing shape directly.
+
+Finally the full Jacobian has the invertible block from Subsection 3.2 and, after eliminating those columns, the invertible minor in the remaining variables. This is ordinary block elimination of the derivative of the solved equations. At the common zero the triangular changes to the original derivatives remain invertible even when their coefficients vary, since terms from differentiating those coefficients multiply vanishing lower derivatives. The controls and the chosen shape parameters give actual variations of the initial data. Hence the unrestricted initial-data Jacobian has the asserted row rank, also after barycentric centering. The implicit function theorem then permits small changes in \textbf{all} the positive masses. No uniform size of that neighborhood as $\varepsilon$ tends to zero is asserted.
+
+\subsection{What the cancellation explains}
+
+A single Kepler circle gives an independent radial frequency. An array of nearly coincident circles introduces a second mechanism. In the first-order perturbation by positive masses, one body passes the others with a nonzero limiting relative speed. The short-time expansion of each reciprocal separation is the generating function of an orthogonal polynomial. Selecting consecutive roots cancels a long block of derivatives, with enough independent parameters to make the cancellation exact after restoring the interactions.
+
+The coefficient check (\fileref{legendre.py}) exercises the interpolation and Jacobian claims in small cases and checks the frequency count. The argument above works for arbitrary $r$ by induction and implicit functions. Neither the small cases nor a time integration is needed to infer the general existence statement.
+
+\section{The zero angular momentum condition}\label{sec:zero}
+
+The Legendre construction can be made to satisfy three more equations. In this section $L$ is the \textbf{physical angular momentum vector about the center of mass}.
+
+\textbf{Theorem.} For each $N\ge3$ and each sign $\sigma\in\{-1,1\}$ there is a nonempty open set of strictly positive mass vectors with the following property. For every mass vector in that set there are collision-free initial data such that
+
+\block{zero-1}{}{
+L=0,\quad I^{(j)}(0)=0\ (1\le j\le 4N-7),\qquad
+ \sigma I^{(4N-6)}(0)>0 .
+}
+
+At these data the map taking the initial positions and velocities to the three components of $L$ and the first $4N-7$ derivatives has row rank $4N-4$ \textbf{at fixed masses}. For $N\ge4$ the initial positions span space affinely. The open set may depend on $N$ and on the sign.
+
+There is a further choice for each prescribed $\eta>0$. On a collision-free interval from zero to a positive time, one pair can at least double its length while $|I(t)/I(0)-1|<\eta$ throughout. The open set may then depend on $\eta$. All these motions have changing inertia and are maximally far from saturating the angular momentum inequality in the sense that $1-|L|^2/(2IT)=1$ when the kinetic energy $T$ is positive.
+
+\subsection{Choice of the block}
+
+Use the notation of the Legendre construction. In particular $r=N-2$, $p=r+1$, $m=3r$, and the mass of the primary is one. Choose $r$ consecutive \textbf{positive} nodes of $P_m$ so that the surviving moment has the required sign. There are at least $r+1$ positive roots for $r\ge2$, so two adjacent blocks give the two choices. For $r=1$ the middle root zero and the positive root of $P_3$ give the two choices. Divide the weights in (6) of Section 3 by their sum, calling the resulting positive numbers $\lambda_{j+1}$, $1\le j\le r$. Keep $\lambda_1=1$. Normalizing all the companion weights together preserves the vanishing, the Jacobian rank and the sign at the first surviving order.
+
+The actual masses are now $1,\varepsilon,\varepsilon\gamma\lambda_2,\ldots,\varepsilon\gamma\lambda_p$ with $\gamma$ initially adjustable near one. The low-derivative velocity controls work for all these weights, since their Vandermonde determinant only requires nonzero weights and distinct radii.
+
+\subsection{Three adjustments}
+
+Write the companion directions as
+
+\block{zero-2}{}{
+n_j=(a_j,b_j,z_j),\qquad a_j=\sqrt{1-b_j^2-z_j^2}>0.
+}
+
+Here $a_j,b_j$ denote components of a unit direction, distinct from the orbital radii and velocity directions in Section 3. At the initial nodes take $\rho_j=1$. Set all $b_j=0$ for $r=1$. For $r\ge2$ choose $b_1>0$ small, $b_2=-\lambda_2 b_1/\lambda_3$ and the rest zero. Then $\sum_j\lambda_{j+1} b_j=0$. The $a_j$ are nonzero and distinct for sufficiently small $b_1$, since the positive $z_j$ are distinct. The two vectors $(b_1,z_1),(b_2,z_2)$ are linearly independent. This gives full spatial rank when $r\ge2$.
+
+Allow $b_1$ to vary, keeping all other $b_j$ fixed. Let the velocity of body 1 on its unperturbed unit circle be $E_3$. For each companion use as tangential direction the normalized orthogonal projection of
+
+\block{zero-3}{}{
+T_\theta=-\cos\theta\, E_3+\sin\theta\, E_2
+}
+
+perpendicular to its initial position $P_j=E_1+\delta\rho_j n_j$. The three additional variables are $\gamma,\theta,b_1$. Solve first for the controls setting $J_1,\ldots,J_{2p}=0$ at each fixed small $\delta>0$. The solutions vanish for $\varepsilon=0$. The analysis of the higher equations at first order in $\varepsilon$ goes through for these additional variables. In particular all companions still have the same limiting velocity. At $\theta=0,\delta=0$ the higher equations are exactly $\gamma M_k=0$, independent of $b_1$. A common normalization of the weights is understood in $M_k$.
+
+Form the three scalar quantities
+
+\block{zero-4}{}{
+A_2=L_2/\varepsilon,\qquad A_3=L_3/\varepsilon,\qquad A_1=L_1/(\varepsilon\delta)
+}
+
+in the basis $E_1,E_2,E_3$. For fixed $\delta>0$ these extend analytically to $\varepsilon=0$. Indeed, in primary-relative coordinates, for $\Lambda_i$ the mass ratios $1,\gamma\lambda_2,\ldots,\gamma\lambda_p$,
+
+\block{zero-5}{}{
+L/\varepsilon=\sum_i\Lambda_i y_i\times y_i'
+ -\frac{\varepsilon}{1+\varepsilon\sum_i\Lambda_i}
+ \left(\sum_i\Lambda_i y_i\right)\times
+ \left(\sum_i\Lambda_i y_i'\right)
+}
+
+where the primes here are physical time derivatives. At $\varepsilon=0$ only circular data enter. The first body contributes $-E_2$. A companion contributes, before its weight,
+
+\block{zero-6}{}{
+\frac{P_j\times T_\theta}{|P_j|^{1/2}
+     \sqrt{1-(P_j\cdot T_\theta)^2/|P_j|^2}} .
+}
+
+The first component has an exact factor $\delta$. Therefore \textbf{after setting $\varepsilon=0$}, the angular equations extend analytically to $\delta=0$ with values
+
+\block{zero-7}{}{
+A_2=-1+\gamma\cos\theta,\qquad A_3=\gamma\sin\theta,\qquad
+ A_1=-\gamma\sum_j\lambda_{j+1}\rho_j(b_j\cos\theta+z_j\sin\theta).
+}
+
+All three are zero at the chosen data, $\gamma=1$ and $\theta=0$. The first two rows have identity Jacobian in $(\gamma,\theta)$ and zero entries in all shape columns there. The $2r-1$ higher equations have full rank in the $\rho,z$ columns with $\rho_1$ fixed. They are independent of $b_1$ at $\theta=\delta=0$. Lastly $\partial_{b_1} A_1=-\lambda_2\ne0$. This is an invertible block triangular Jacobian for all $2r+2$ equations.
+
+\subsection{Keeping the masses fixed}
+
+Continue this zero to small positive $\delta$ by the implicit function theorem, still at $\varepsilon=0$. Along the resulting branch,
+
+\block{zero-8}{}{
+0=\frac{d}{d\delta} A_2\bigg|_{\delta=0}
+   =\gamma'(0)+\tfrac12\sum_j\lambda_{j+1} a_j .
+}
+
+Indeed at $\theta=0$ the second component of the unweighted companion angular momentum is $1+\delta\rho_j a_j/2+O(\delta^2)$, and the derivatives of the other variables contribute zero in that row. Since every $a_j>0$, $\gamma'(0)<0$. It follows that \textbf{the column for $\gamma$ can be replaced by the column for $\delta$} while retaining full rank. Differentiating the vector equation along the branch expresses that column as minus the linear combination of the old columns with the branch derivatives as coefficients. The coefficient of the removed column is nonzero. This determinant stays nonzero for small positive $\delta$.
+
+Choose such a positive separation and freeze the resulting $\gamma$. The equations $A_2,A_3,A_1$ and the $2r-1$ scaled equations $\widehat G_\ell$ of Section 3 are now analytic in a neighborhood of this fixed separation, including $\varepsilon=0$. A final implicit function step gives solutions for small $\varepsilon>0$, using $\delta$ as a variable in place of $\gamma$. The last moment retains its sign and none of the strict geometric conditions is lost. The original low equations and the remaining equations after their elimination have invertible derivative blocks. This proves row rank $2p+2r+2=4N-4$ with fixed physical masses. The nonzero row scalings and triangular combinations used in deriving these equations preserve rank at a common zero. The original map is analytic as a function of all masses at the resulting positive point. It follows that one may vary all the masses in an open neighborhood, solving by the same initial-data parameters. Conservation of angular momentum makes its vanishing permanent.
+
+\subsection{A large change of an edge}
+
+Take the common circular limit and view the system at $t=\delta s$, $0\le s\le2$. The displacement from body 1 to companion $j$, divided by $\delta$, converges uniformly to $n_j-2s E_3$. The length at $s=2$ is at least $3$ in the limit, compared with $1$ initially. Along the interval the limiting lengths are bounded below by $\sqrt{1-z_j^2}>0$, and the other companion differences converge after division by $\delta$ to nonzero constants. Distances to the primary tend to one. At a sufficiently small fixed positive $\delta$ the circular solution therefore has strict separation on this short interval and the chosen pair more than doubles.
+
+For that separation, taking $\varepsilon$ small moves the data continuously from the circular limit. This includes the small adjustment in $\delta$. The same strict bounds with a possibly reduced margin persist by continuous dependence on a compact time interval. The scaled inertia $\mathcal I$ converges uniformly there to a \textbf{positive constant} from the decoupled circular motions. Its relative variation is the same as that of the physical inertia, proving the assertion for any $\eta>0$. These strict comparisons persist for nearby masses on the branch of solutions already constructed.
+
+\section{Recording a common inertia at prescribed times}\label{sec:obs}
+
+An exact observation at several times says something different from an exact derivative test at one instant. The long-contact theorem permits a single argument for both. The following is a consequence of its full-rank statement.
+
+\textbf{Theorem.} Fix $N\ge3$, write $m=4N-6$, and choose a sign. There is an open set of positive masses with the following property for each fixed mass vector in the set. Choose finitely many distinct real times $s_1,\ldots,s_k$ and positive integer multiplicities $n_i$ with $\sum_i n_i=m$. There is a collision-free Newtonian solution on an interval containing those times, with exactly zero angular momentum, and a positive level $c$ such that $I-c$ has a zero of order exactly $n_i$ at each $s_i$. There are no other zeros on the chosen interval. The sign of $I^{(m)}$ on it is the prescribed sign. If $N\ge4$, the configurations throughout that interval can be taken to have full spatial rank.
+
+For instance, the inertia can be \textbf{exactly the same at any prescribed $4N-6$ distinct times}, with a nonzero slope at each crossing. Taking two times with multiplicities $1,m-1$ gives the same level at both, with derivatives through $m-2$ vanishing at the latter. Even specifying zero angular momentum and observing all these equalities cannot replace constancy on an interval. No restriction on the spacing of the prescribed times is needed.
+
+\subsection{Prescribing the record}
+
+Use the initial state in the long-contact theorem and denote it by $x_*$. Keep its masses fixed. Let $I_x(t)$ be the inertia near zero for nearby initial states $x$. This function is jointly analytic by collision avoidance and local analytic ODE theory. List the times with their multiplicities in nondecreasing order as $b_1,\ldots,b_m$. For a small parameter $h$ take the Newton interpolation coefficients
+
+\block{obs-1}{}{
+c_j(x,h)=I_x[h b_1,\ldots,h b_{j+1}],\qquad 1\le j<m.
+}
+
+These are divided differences, with repeated nodes interpreted by derivatives. They are analytic even at $h=0$. For example, a power series term of degree $l$ contributes zero for $l<j$ and the complete homogeneous polynomial of degree $l-j$ in the given nodes otherwise. This follows directly by the divided-difference recursion on monomials, and the new series converges locally by geometric domination with a polynomial factor in $l$. In particular $c_j(x,0)=I_x^{(j)}(0)/j!$.
+
+At $(x_*,0)$ these coefficients vanish and their differentials in $x$ together with those of the angular momentum have full row rank. Applying the implicit function theorem to an invertible minor gives a family of states $x(h)$ with $L=0$ and all $c_j=0$. Equivalently the Hermite interpolation polynomial is constant. To see this directly, the Newton form through $m$ nodes is the sum of the first value and the terms
+
+\block{obs-2}{}{
+c_j(x,h)\prod_{i=1}^j(t-h b_i).
+}
+
+Its difference from $I_x(t)$ has the factor $\prod_{i=1}^m(t-h b_i)$, by the interpolation remainder formula, also valid with repeated nodes by the same analytic argument. This gives the required level and at least the stated multiplicities at the scaled times.
+
+On a small fixed interval about zero the $m$th derivative has the required strict sign by continuity at $(x_*,0)$. Restrict to that interval and choose $h>0$ sufficiently small to include all the scaled times. Noncollision and any strict full-rank condition persist there. More than $m$ zeros counted with multiplicity would force a zero of the $m$th derivative by repeated Rolle's theorem. Hence every assigned multiplicity is exact, and the inertia is nonconstant.
+
+\subsection{Restoring the original observation times}
+
+If $q(t)$ is the just-constructed solution then $h^{-2/3}q(ht)$ is a solution with the same positive masses and gravitational constant. Its inertia is $h^{-4/3}I(ht)$ and its angular momentum is $h^{-1/3}L$. It has the required zeros at the original times and the same sign of the $m$th derivative. The common level is free to scale. The construction makes no claim that a preassigned value of the level can also be attained for an arbitrary schedule at the fixed mass vector.
+
+\subsection{A related local statement}
+
+The derivatives through order $m-1$ can be freely varied in a neighborhood of zero while keeping $L=0$ at those fixed masses. In particular there exist nearby orbits with $m-1$ strict extrema of inertia in a time interval as short as desired. Indeed take $m$ distinct nodes of the same level inside that interval in the unscaled construction. Between each consecutive pair there is a zero of $I'$. The strict sign of $I^{(m)}$ forces precisely these $m-1$ zeros with multiplicity one. This is compatible with the compactness argument for a truly constant orbit, which requires an identity at \textbf{every} time.
+
+\clearpage
+
+\section{Five and seven positive masses with certified derivatives}\label{sec:cert}
+
+A trajectory may have high-order contact with a value of inertia while its shape changes rapidly. Here are two exact tests of the constructive argument. They do not use the implicit function theorem with unspecified small parameters. The input boxes and the error bounds are explicit.
+
+\subsection{What the examples certify}
+
+\textbf{Five bodies.} There are five distinct positive masses with zero total angular momentum about the center of mass, full spatial rank initially and inertia derivatives 1 through 13 exactly zero at time zero. The Taylor coefficient of degree 14 lies strictly between $10^{-71}$ and $2\cdot10^{-71}$. In the time interval $0\le t\le1/500$ there is no collision, an edge more than triples in length between the two endpoints, and $|I(t)/I(0)-1|<10^{-20}$ throughout.
+
+\textbf{Seven bodies.} The initial positions have full spatial rank. Inertia derivatives 1 through 21 vanish exactly at zero. The Taylor coefficient of degree 22 lies strictly between $8\cdot10^{-126}$ and $9\cdot10^{-126}$. A squared edge length has strictly positive second derivative there. The seven-body example does not impose zero angular momentum.
+
+Both examples use $G=1$. The small coefficients depend on the units. Their nonvanishing and the number of preceding exact cancellations are the key information.
+
+\begingroup\setlength{\unitlength}{1pt}%
+\definecolor{edge}{RGB}{170,67,29}%
+\begin{center}\begin{picture}(405,181)%
+\put(67,175){\makebox(0,0){\small $t=0$}}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(83.893,144.036)(67.946,138.518)(52.000,133.000)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(78.808,153.875)(65.404,143.437)(52.000,133.000)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(78.808,153.875)(81.350,148.955)(83.893,144.036)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(70.655,161.450)(61.327,147.225)(52.000,133.000)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(70.655,161.450)(77.274,152.743)(83.893,144.036)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(70.655,161.450)(74.731,157.663)(78.808,153.875)}%
+{\color{edge}\linethickness{1.55pt}\qbezier(52.000,133.000)(67.946,138.518)(83.893,144.036)}%
+\put(52.000,133.000){\color{edge}\circle*{4.4}}%
+\put(44.000,133.000){\makebox(0,0){\color{edge}\scriptsize\bfseries 1}}%
+\put(83.893,144.036){\color{edge}\circle*{4.4}}%
+\put(92.893,143.036){\makebox(0,0){\color{edge}\scriptsize\bfseries 2}}%
+\put(78.808,153.875){\color{deep}\circle*{4.4}}%
+\put(88.808,156.875){\makebox(0,0){\color{deep}\scriptsize\bfseries 3}}%
+\put(70.655,161.450){\color{deep}\circle*{4.4}}%
+\put(64.655,160.450){\makebox(0,0){\color{deep}\scriptsize\bfseries 4}}%
+{\color{dim}\linethickness{0.8pt}\qbezier(25.000,15.000)(25.000,32.000)(25.000,49.000)}%
+{\color{dim}\linethickness{0.8pt}\qbezier(23.000,15.000)(25.000,15.000)(27.000,15.000)}%
+{\color{dim}\linethickness{0.8pt}\qbezier(23.000,49.000)(25.000,49.000)(27.000,49.000)}%
+\put(20,32){\makebox(0,0)[r]{\scriptsize $10^{-3}$}}%
+{\color{deep!22}\linethickness{0.6pt}\qbezier(134.000,8.000)(134.000,87.000)(134.000,166.000)}%
+\put(201,175){\makebox(0,0){\small $t=1/1000$}}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(217.904,76.052)(201.952,104.526)(186.000,133.000)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(212.829,85.888)(199.414,109.444)(186.000,133.000)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(212.829,85.888)(215.366,80.970)(217.904,76.052)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(204.683,93.460)(195.342,113.230)(186.000,133.000)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(204.683,93.460)(211.293,84.756)(217.904,76.052)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(204.683,93.460)(208.756,89.674)(212.829,85.888)}%
+{\color{edge}\linethickness{1.55pt}\qbezier(186.000,133.000)(201.952,104.526)(217.904,76.052)}%
+\put(186.000,133.000){\color{edge}\circle*{4.4}}%
+\put(178.000,133.000){\makebox(0,0){\color{edge}\scriptsize\bfseries 1}}%
+\put(217.904,76.052){\color{edge}\circle*{4.4}}%
+\put(225.904,75.052){\makebox(0,0){\color{edge}\scriptsize\bfseries 2}}%
+\put(212.829,85.888){\color{deep}\circle*{4.4}}%
+\put(220.829,88.888){\makebox(0,0){\color{deep}\scriptsize\bfseries 3}}%
+\put(204.683,93.460){\color{deep}\circle*{4.4}}%
+\put(199.683,99.460){\makebox(0,0){\color{deep}\scriptsize\bfseries 4}}%
+{\color{dim}\linethickness{0.8pt}\qbezier(159.000,15.000)(159.000,32.000)(159.000,49.000)}%
+{\color{dim}\linethickness{0.8pt}\qbezier(157.000,15.000)(159.000,15.000)(161.000,15.000)}%
+{\color{dim}\linethickness{0.8pt}\qbezier(157.000,49.000)(159.000,49.000)(161.000,49.000)}%
+\put(154,32){\makebox(0,0)[r]{\scriptsize $10^{-3}$}}%
+{\color{deep!22}\linethickness{0.6pt}\qbezier(268.000,8.000)(268.000,87.000)(268.000,166.000)}%
+\put(335,175){\makebox(0,0){\small $t=1/500$}}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(351.915,8.068)(335.957,70.534)(320.000,133.000)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(346.849,17.901)(333.425,75.451)(320.000,133.000)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(346.849,17.901)(349.382,12.985)(351.915,8.068)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(338.712,25.469)(329.356,79.235)(320.000,133.000)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(338.712,25.469)(345.313,16.768)(351.915,8.068)}%
+{\color{deep!42}\linethickness{0.6pt}\qbezier(338.712,25.469)(342.781,21.685)(346.849,17.901)}%
+{\color{edge}\linethickness{1.55pt}\qbezier(320.000,133.000)(335.957,70.534)(351.915,8.068)}%
+\put(320.000,133.000){\color{edge}\circle*{4.4}}%
+\put(312.000,133.000){\makebox(0,0){\color{edge}\scriptsize\bfseries 1}}%
+\put(351.915,8.068){\color{edge}\circle*{4.4}}%
+\put(359.915,7.068){\makebox(0,0){\color{edge}\scriptsize\bfseries 2}}%
+\put(346.849,17.901){\color{deep}\circle*{4.4}}%
+\put(354.849,20.901){\makebox(0,0){\color{deep}\scriptsize\bfseries 3}}%
+\put(338.712,25.469){\color{deep}\circle*{4.4}}%
+\put(333.712,31.469){\makebox(0,0){\color{deep}\scriptsize\bfseries 4}}%
+{\color{dim}\linethickness{0.8pt}\qbezier(293.000,15.000)(293.000,32.000)(293.000,49.000)}%
+{\color{dim}\linethickness{0.8pt}\qbezier(291.000,15.000)(293.000,15.000)(295.000,15.000)}%
+{\color{dim}\linethickness{0.8pt}\qbezier(291.000,49.000)(293.000,49.000)(295.000,49.000)}%
+\put(288,32){\makebox(0,0)[r]{\scriptsize $10^{-3}$}}%
+\end{picture}\end{center}
+\noindent{\small\color{dim}\textbf{A close encounter in the five-body example.}
+The view follows body 1 and projects onto the $E_1,E_3$ plane with the
+same length scale in all three panels. The primary is outside the frame.
+The orange edge more than triples in three dimensions. The drawing uses
+the linear predictions from the stored center. At the last time the dynamical
+error bound on a relative displacement is $8\cdot10^{-6}$, or about $0.27$
+point here. The input rounding is negligible at the displayed scale.
+Section~\ref{sec:cert} verifies the motion between the displayed instants.}
+\par\medskip\endgroup
+\subsection{Encoding the initial conditions}
+
+Number the primary 0 and set its mass to one and its initial position and velocity to zero before centering. The other masses equal $\varepsilon$ times the weights of the light bodies. Body 1 has weight one, position $E_1$ and unit tangent $E_3$ in the standard orthonormal basis of real three-space. The remaining bodies have positions
+
+\block{cert-1}{}{
+q_{j+1}=E_1+\delta\rho_j n_j,\qquad |n_j|=1,\qquad \rho_1=1 .
+}
+
+Their unit tangents are obtained by projecting $s E_2-E_3$ onto the plane perpendicular to their position and normalizing. For each light body use its unit tangent $b_i$ to set
+
+\block{cert-2}{}{
+v_i=(1+u_i)b_i/\sqrt{|q_i|}+v_i^{\rm rad}\,q_i/|q_i| .
+}
+
+For five bodies $\varepsilon=10^{-55}$. The three companion weights are the positive integers in \fileref{five.json} divided by $10^{32}$. Write $n_j=(\sqrt{1-y_j^2-z_j^2},y_j,z_j)$ with $y_2=-1/20$, $y_3=0$. The 16 unknowns in order are the four $u_i$, the four radial speeds, $\rho_2,\rho_3,z_1,z_2,z_3,\delta,s,y_1$. Take a closed box of radius $10^{-104}$ in the maximum norm about the listed decimal center.
+
+For seven bodies $\varepsilon=10^{-95}$, $\delta=1/1000$, $s=0$. The five companion weights are specified in \fileref{seven.json} with their common denominator. The first two entries of each $n_j$ are $\sqrt{1-z_j^2}$ times the respective unit direction
+
+\block{cert-3}{}{
+(-1,0),\quad (-3,4)/5,\quad (5,-12)/13,\quad (3,4)/5,\quad (1,0).
+}
+
+The 21 unknowns are the six $u_i$, six radial speeds, four free radii $\rho_2,\ldots,\rho_5$ and five $z_j$. The closed box radius is $10^{-166}$. Each decimal center in these two data files is an exact rational number. The initial state that satisfies the equations is a root in the indicated box.
+
+\subsection{The root and the Taylor coefficients}
+
+For each pair let $x_{ij}=q_i-q_j$, $v_{ij}=v_i-v_j$, $w_{ij}=m_i m_j$, and let $M$ be total mass. The equations are the vanishing of
+
+\block{cert-4}{}{
+\sum_{i<j}w_{ij}x_{ij}\cdot v_{ij},\qquad
+ M^{-1}\sum_{i<j}w_{ij}|v_{ij}|^2-U_0,\qquad U_1,\ldots,U_d ,
+}
+
+where $U_k$ denotes a Taylor coefficient of the positive potential $U$. Here $d=11$ or $19$, respectively. For five bodies add all three entries of $\sum_{i<j} w_{ij}x_{ij}\times v_{ij}=M L$. The first displayed sum equals $MI'/2$ and the second equals $I''/2$. Higher orders follow from $I'''=2U'$.
+
+The recurrence in \fileref{check.py} computes ordinary Taylor coefficients from all pair forces, including the acceleration of the primary. For a squared distance $s$ and $b=s^{-3/2}$ use $a=sb=s^{-1/2}$ and $2a'=-s'b$. Thus at order $k>0$, $a_k=-\sum_{j=1}^k j s_j b_{k-j}/(2k)$. Recover $b_k$ by division by $s_0$. Convolution with the displacements gives the accelerations. Division by $(k+1)(k+2)$ gives the next position coefficients. Differentiating the recurrence by the product and chain rules encloses every partial derivative of the system.
+
+Let the unknown vector be $x$, the box $B$ with center $c$ and radius $r$, and the equation map $F$. Form a rounded decimal approximate inverse $C$ of the midpoint derivative. Only the resulting finite rational matrix is used. The checkers use outward integer intervals with denominators $10^{385}$ and $10^{535}$, respectively. They check
+
+\block{cert-5}{}{
+\|CF(c)\|_\infty < r/32,\qquad
+ \sup_{x\in B}\|1-C\,DF(x)\|_\infty<1/32 .
+}
+
+The matrix norm is the maximum absolute row sum. These inequalities prove that $x\mapsto x-CF(x)$ contracts the box strictly into itself. They also prove $C$ and $DF$ invertible, so the fixed point is a unique exact root there. Both checks enclose the first nonzero coefficient directly from the inertia pair formula and again from $2U_{d+1}/((d+2)(d+3))$. In the five-body case this is the coefficient of degree 14, in the seven-body case degree 22. Nonzero determinants of position triples certify full spatial rank.
+
+\subsection{A continuous-time bound for the five-body state}
+
+Let $T=1/500$. First follow the straight paths at the initial velocities. Their pair distances exceed $1/8000$ for all $0\le t\le T$. To verify it split the interval into 128 equal parts. On one part let $a,b$ be a pair displacement at the two endpoints. The square between them is a Bernstein polynomial with coefficients $|a|^2,a\cdot b,|b|^2$. The checker bounds all three coefficients below by $(1/8000)^2$ on every part. At the right endpoint $T$ the straight distance from 1 to 2 exceeds three times its initial value by more than $1/40000$.
+
+On the true solution start with lower bounds $1/10000$ on pair distances and $99/100$ on distances to the primary. While these hold, all accelerations, including the primary's, have norm at most $(100/99)^2+4\cdot 10^{-55}\cdot 10000^2<2$. So each position differs from its straight path by at most $T^2$, and a pair distance changes from its straight prediction by at most $2T^2<1/40000$. For the primary distances use the initial position error at most $1/500$ from $E_1$, initial speed at most two, and the same pair error $2T^2$. The resulting lower bound exceeds $99/100$. Both assumed bounds improve strictly. By continuity and continuation the interval is covered. The endpoint comparison now proves growth by a factor greater than three.
+
+It remains to bound the small change of inertia, where subtracting large rounded values would lose the signal. Compare the primary-relative displacements $y_i$ with the Kepler circles $C_i$ of the same initial positions and tangents, omitting both velocity corrections. The correction to each velocity has norm below $10^{-20}$ since each $u_i$ and radial speed has magnitude below $10^{-21}$. Both paths stay within $1/100$ of $E_1$ by the preceding estimates and the circle speeds. On this ball the norm of the derivative of $f(y)=y/|y|^3$ is at most $2/(99/100)^3<4$. The extra acceleration in the relative equation has norm below $10^{-45}$ by the mass and distance bounds, including the acceleration of the primary. Hence with $D=\max_{i,t}|y_i(t)-C_i(t)|$ for $0\le t\le T$,
+
+\block{cert-6}{}{
+D\le T\,10^{-20}+\tfrac12 T^2(4D+10^{-45}),\qquad D<3\cdot10^{-23}.
+}
+
+In the scaled inertia $I/\varepsilon$ the sum of the radial square changes is bounded by $4\cdot3D$, since each light weight is at most one. The change from the center correction is bounded by $128\varepsilon$ by the triangle inequality. The initial scaled inertia exceeds one, as checked with the actual rational masses. This proves the relative bound. The proof leaves room for the positive Taylor coefficient and makes no assertion of monotonicity on this whole interval.
+
+\clearpage
+
+\section{A tangential force estimate and an exclusion near the minimum}\label{sec:gradient}
+
+\textbf{Question.} On a constant-inertia orbit the force has the correct average radial component for uniform rotation. How large must its remaining component be?
+
+We give two quantitative results for \textbf{every finite body count} in three dimensions. First, positive angular momentum deficit forces a strictly positive lower time average of the squared deviation from a central configuration. The same estimate detects a configuration far from any plane. Second, for at least four bodies an explicit interval just above the absolute minimum of the normalized potential contains \textbf{no} constant-inertia trajectory, even a rigid one. Neither assertion requires the proposed spatial four-body proof.
+
+The estimate holds for arbitrarily unequal positive masses. Its constants depend on a lower bound for the mass fractions. For a fixed such bound the estimates are uniform in the initial data subject to the stated potential bound. The argument combines the three-dimensional angular momentum matrix, an osculating harmonic motion, positivity of the Fejér kernel, and convexity of inverse length as a function of squared length.
+
+\subsection{Normalization and statement}
+
+Take $N\ge2$ and work in the barycentric frame. Normalize total mass, scalar inertia and the gravitational constant to one. Explicitly use the total mass, the root mean square distance from the center, and the corresponding Newtonian time unit as the three units. Then the positive potential $u$ in these units is $U\sqrt I/(G M^{5/2})$ in the original units. Write $w_{ij}=m_i m_j$, $W=\sum_{i<j}w_{ij}$ and
+
+\block{gradient-1}{}{
+\|x\|_m^2=\sum_i m_i |x_i|^2=1,\qquad
+ U(x)=\sum_{i<j}w_{ij}/|x_i-x_j|=u.
+}
+
+Here $x_i$ are the centered positions. Use the mass inner product for gradients. The virial and energy identities give $u>0$ constant and twice the kinetic energy equal to $u$. The real solution extends for all time by compactness. Put $\tau=\sqrt u\,t$, let a prime denote differentiation in $\tau$ and put $v=x'$. Thus $\|v\|_m=1$, $\langle x,v\rangle_m=0$ and
+
+\block{gradient-2}{}{
+x''+x=g/u,\qquad g=\nabla U(x)+u x .
+}
+
+By homogeneity $g$ is the gradient on the unit inertia sphere. It vanishes precisely at central configurations on that sphere. Set
+
+\block{gradient-3}{}{
+d=1-\left|\sum_i m_i x_i\times v_i\right|^2,\qquad
+ \eta(x)=\lambda_{\min}\left(\sum_i m_i x_i x_i^{\mathsf T}\right).
+}
+
+The constant $d\in[0,1]$ is the angular momentum deficit divided by $I$ times twice the kinetic energy. The number $\eta$ is the least mass-weighted mean square distance from a plane through the origin. The angular momentum argument gives $d=0$ exactly for relative equilibria along a constant-inertia orbit.
+
+Choose $0<\mu\le\min_i m_i$ and $H\ge\max(1,u)$. Define
+
+\block{gradient-4}{}{
+B=\sqrt{2/\mu},\quad \rho=\mu^2/H,\quad
+ K=2\left\lceil\frac{16B^2}{\mu^4\rho^2}\right\rceil,\qquad
+ F(s)=\frac{\rho}{BK}\left(\frac{s}{2B^2}\right)^K.
+}
+
+\textbf{Force bound.} On every interval of length $\pi$ in $\tau$, starting at $\tau_0$,
+
+\block{gradient-5}{1}{
+\boxed{\displaystyle
+ \int_{\tau_0}^{\tau_0+\pi}\frac{\|g\|_m}{u}\,d\tau
+ \ \ge\ F\left(\max\{\eta(x(\tau_0)),\,2d/3\}\right).}
+}
+
+Sum over disjoint windows of length $\pi$ and apply Cauchy--Schwarz on each. The nonnegative final incomplete window may be discarded. This gives
+
+\block{gradient-6}{}{
+\liminf_{T\to\infty}\frac1T\int_0^T\|g\|_m^2\,d\tau
+     \ge\frac{u^2 F(2d/3)^2}{\pi^2}.
+}
+
+In particular every invariant probability on the compact closure of this orbit satisfies $\int\|g\|_m^2\,dP\ge u^2 F(2d/3)^2/\pi^2$ by Cauchy--Schwarz, integration of the time window and invariance. This strictly positive lower bound when $d>0$ concerns a nonnegative observable. It does not assert that the observable is a total derivative.
+
+\subsection{How an instantaneous deficit forces an eccentric harmonic motion}
+
+Take $\tau_0=0$. Form the three-row matrices $X,V$ with columns $\sqrt{m_i}x_i(0),\sqrt{m_i}v_i(0)$. Put $Z=X+iV$, $C=XX^{\mathsf T}+VV^{\mathsf T}$ and $\ell=\sum m_i x_i\times v_i$ at zero. A star denotes conjugate transpose. Use the ordinary complex Frobenius norm, but the transpose in $Z^{\mathsf T}Z$ has \textbf{no conjugation}. Then
+
+\block{gradient-7}{2}{
+ZZ^*=C+i[\ell]_\times,\qquad
+ R^2:=\|Z^{\mathsf T}Z\|_F^2
+ =\operatorname{tr}\big((ZZ^*)\overline{(ZZ^*)}\big)
+ =\operatorname{tr}(C^2)-2|\ell|^2.
+}
+
+Here $[\ell]_\times y=\ell\times y$. Use a third axis along $\ell$, arbitrary if it vanishes, and write $a=C_{33}$. Positivity of the upper two-by-two principal block of $ZZ^*$ gives $C_{11}C_{22}-C_{12}^2\ge|\ell|^2$. Thus $R^2\ge a^2$, and $R\ge a\ge\eta(x)$. Also $\operatorname{tr} C=2$, so
+
+\block{gradient-8}{}{
+R^2\ge (2-a)^2/2-2|\ell|^2\ge 2d-2a\ge 2d-2R .
+}
+
+Consequently $R\ge\sqrt{1+2d}-1\ge 2d/3$.
+
+Consider the harmonic comparison $y(\tau)=x(0)\cos\tau+v(0)\sin\tau$. Its inertia is one. For each pair $e=ij$ the squared distance has one oscillatory term of frequency two and amplitude
+
+\block{gradient-9}{}{
+A_e=\tfrac12\left| (x_i-x_j+i(v_i-v_j))\cdot(x_i-x_j+i(v_i-v_j))\right|
+}
+
+at the initial instant, using the bilinear dot product. Some $A_e\ge R$. Indeed for $b=(\sqrt{m_i})$ the matrix $P=1-bb^{\mathsf T}$ is an orthogonal projection with $ZP=Z$. Let $S_{ij}$ denote the bilinear square inside the absolute value. Polarizing and applying $P$ on both sides gives
+
+\block{gradient-10}{}{
+Z^{\mathsf T}Z=-\tfrac12 P\big(\sqrt{m_i m_j}\,S_{ij}\big)_{ij}P .
+}
+
+Projection is contractive for the Frobenius norm and $\sum_{i,j}m_i m_j=1$, proving the assertion. This step has no rank or invertibility condition on the original configuration.
+
+\subsection{A positive Fourier test which prevents cancellation}
+
+Let $D$ denote the integral on the left in (1). Duhamel's formula gives $\|x-y\|_m\le D$ on the interval. For any list $w$ the norm of $w_i-w_j$ is at most $B\|w\|_m$ by Cauchy--Schwarz. The true lengths lie in $[\rho,B]$ by the potential and inertia. If $D\ge \rho/(2B)$ then (1) already holds, since its argument is at most one. Otherwise the harmonic lengths lie in $[\rho/2,B]$ and
+
+\block{gradient-11}{3}{
+|U(y(\tau))-u|\le 2WB D/\rho^2\le B D/\rho^2.
+}
+
+Write $\theta=2\tau$ and express each positive squared harmonic length as
+$c_e |1-\zeta_e e^{i\theta}|^2$, where $0<c_e\le B^2$ and $|\zeta_e|<1$. For a constant term $a_e>A_e$ take $c_e=(a_e+\sqrt{a_e^2-A_e^2})/2$ and choose the phase to match the oscillatory term. Then $2c_e|\zeta_e|=A_e$. By Subsection 7.2,
+
+\block{gradient-12}{}{
+r_*=\max_e|\zeta_e|\ \ge\ \frac{\max(\eta(x(0)),2d/3)}{2B^2}.
+}
+
+We may assume $r_*>0$. Write $f(\theta)=U(y(\theta/2))$ and let $\widehat f(k)$ be its Fourier coefficients in the convention $e^{ik\theta}$. For $k\ge0$ the contribution of an edge with $\zeta_e=r_e e^{i\phi_e}$ is
+
+\block{gradient-13}{4}{
+\frac{w_e}{\sqrt{c_e}}\,\zeta_e^k
+ \int_0^1 t^k(1-r_e^2t)^{-1/2}\,d\nu(t),
+ \qquad d\nu(t)=\frac{dt}{\pi\sqrt{t(1-t)}}.
+}
+
+In this section $r_e$ is the modulus of the complex parameter. To prove (4), the binomial coefficients $b_j=\binom{2j}{j}/4^j$ are the moments of $\nu$, by the substitution $t=\sin^2 s$ and integration by parts. Multiply the two binomial expansions of $|1-\zeta_e e^{i\theta}|^{-1}$. The coefficient remaining after extracting $\zeta_e^k$ is $\sum_{j\ge0} b_j b_{j+k} r_e^{2j}$, giving (4). The series converge absolutely.
+
+Choose an edge attaining $r_*$ and let $\phi_*$ be its phase. Form the real sum
+
+\block{gradient-14}{}{
+S=\widehat f(0)+2\sum_{k=1}^K\left(1-\frac{k}{K+1}\right)
+   \Re\!\left(e^{-ik\phi_*}\widehat f(k)r_*^{-k}\right).
+}
+
+\textbf{Every edge contributes nonnegatively to this sum.} Indeed its integrand after (4) contains the factor
+
+\block{gradient-15}{}{
+1+2\sum_{k=1}^K\left(1-\frac{k}{K+1}\right)z^k\cos(k\alpha),
+ \qquad z=t r_e/r_*,\quad \alpha=\phi_e-\phi_* .
+}
+
+At $z=1$ this is $|\sum_{j=0}^K e^{ij\alpha}|^2/(K+1)$, the Fejér kernel. For $0\le z<1$ it is harmonic in the disk variable $z e^{i\alpha}$ with those nonnegative boundary values. This is where scaling by the \textbf{largest} eccentricity parameter is essential.
+
+For the chosen edge each cosine is one. For $1\le k\le K/2$ the coefficient $2(1-k/(K+1))$ is at least one and the integral is at least $b_k$. The bound $b_k\ge1/(2\sqrt k)$ follows by induction from $b_1=1/2$ and $b_{k+1}/b_k=(2k+1)/(2k+2)$. Thus
+
+\block{gradient-16}{}{
+S\ge \frac{\mu^2}{B}\frac{\sqrt{K/2}}{2}\ge\frac{2}{\rho}.
+}
+
+But $\widehat f(0)\le 2W/\rho\le1/\rho$ and (3) bounds every nonconstant coefficient by $BD/\rho^2$. The positive Fourier weights in $S$ sum to $K$ outside the constant term. Hence $1/\rho\le K r_*^{-K}BD/\rho^2$, proving (1).
+
+\subsection{A gap above the absolute minimum in space}
+
+For $N\ge4$ let $u_*$ be the minimum of $U$ among \textbf{all} centered configurations of inertia one in real three-space, at the prescribed masses. It exists since the sphere is compact and $U$ tends to infinity at collisions. It is unrelated to imposing a fixed plane or solving the central configuration equations in advance.
+
+For this statement use $H=N$ in the constants of Subsection 7.1. Set
+
+\block{gradient-17}{}{
+c=\frac{\mu^2}{25B^5},\qquad
+ \eta_0=\frac{c\rho^5}{5000 B^2},\qquad
+ L=\frac{256 B^2}{\rho^5}.
+}
+
+\textbf{Forbidden interval.} Every constant-inertia orbit satisfies
+
+\block{gradient-18}{5}{
+\boxed{\displaystyle
+ u-u_*\ \ge\ \min\left\{\frac{c\eta_0}{8},
+               \frac{\mu^6 F(\eta_0)^2}{256 L}\right\}>0.}
+}
+
+A trial configuration of $N$ equally spaced points at separation $1/N$ on a line has inertia at most one after centering. Dilating it to inertia one gives $u_*\le NW\le N/2$. The conclusion is immediate when $u>N$, so the choice of $H$ is valid in the rest of the proof.
+
+\subsubsection{An upper bound on descent cost}
+
+Use the centered scalar label space with its mass inner product. Define the positive force matrix $A$ there by its quadratic form
+
+\block{gradient-19}{}{
+\langle b,A b\rangle_m=\sum_{i<j}w_{ij}\frac{(b_i-b_j)^2}{|x_i-x_j|^3}.
+}
+
+The same symbol acts on vector lists coordinatewise. Then $\nabla U=-Ax$, $\langle x,Ax\rangle_m=u$ and $\|A\|\le\rho^{-3}$ by the variance identity. Take any centered unit vector list $v$ in the mass norm. For $0\le t\le\rho/(4B)$ define
+$a=\langle x,v\rangle_m$, $h_t=2at+t^2$ and $\tilde x=(x+tv)/\sqrt{1+h_t}$. In the uses below $a\ge0$. All new distances are at least $\rho/2$ because the numerator distances are at least $3\rho/4$ and $\sqrt{1+h_t}\le1+t\le 5/4$.
+
+For a pair write $X_e=x_i-x_j$, $V_e=v_i-v_j$, $s_e=|X_e|^2$ and $\Delta_e=|\tilde x_i-\tilde x_j|^2-s_e$. Then
+
+\block{gradient-20}{}{
+(1+h_t)\Delta_e=2t X_e\cdot V_e+t^2 |V_e|^2-h_t s_e .
+}
+
+Taylor's formula for $s^{-1/2}$ bounds the quadratic remainder by $12\rho^{-5}\Delta_e^2$. Therefore
+
+\block{gradient-21}{6}{
+U(\tilde x)-u\le
+ -\frac{2t\langle Ax,v\rangle_m+t^2\langle v,Av\rangle_m-h_t u}{2(1+h_t)}
+ +12\rho^{-5}\sum_e w_e\Delta_e^2 .
+}
+
+For $g\ne0$ take $v=-g/\|g\|_m$. Then $a=0$ and $\langle Ax,v\rangle_m=\|g\|_m$. By the pair variance formula $\sum w_e |X_e|^2=\sum w_e |V_e|^2=1$ and each pair norm is at most $B$. Squaring the three terms with factor three yields
+
+\block{gradient-22}{}{
+\sum w_e\Delta_e^2\le3B^2(4t^2+2t^4)\le18B^2 t^2 .
+}
+
+Since $u\le W/\rho$, inequality (6) implies $U(\tilde x)-u\le-t\|g\|_m/2+Lt^2$. Take $t=\|g\|_m/(4L)$, allowed because $g$ is the tangential projection of $-Ax$ and has norm at most $\rho^{-3}$. We obtain at each configuration
+
+\block{gradient-23}{7}{
+\|g\|_m^2\le16L(u-u_*).
+}
+
+This includes $g=0$ immediately.
+
+\subsubsection{Close to a plane there is a descending normal direction}
+
+Suppose $\eta(x)\le\eta_0$. The mean squared distance with weights $w_e/W$ is $s_*=1/W\ge2$. Some edge satisfies $|s_e-s_*|\ge s_*/5$. Otherwise project any four points to the plane orthogonal to a unit eigenvector $e$ for $\eta(x)$. The four projected points have an affine dependence. Scale its real coefficients $d_i$ to sum zero with absolute sum two. Then $\sum d_i^2\ge1$ and
+
+\block{gradient-24}{}{
+\left|\sum d_i x_i\right|^2
+ =-\sum_{i<j}d_i d_j s_{ij}
+ \ge (4/5)s_*-(6/5)s_*/2=s_*/5 .
+}
+
+But the sum vector is normal to the plane and its squared norm is at most $4\eta(x)/\mu$ by $|e\cdot x_i|^2\le\eta(x)/m_i$. This contradicts $\eta_0<\mu/20$.
+
+Every squared distance and its mean are at most $B^2$. The second derivative of $s^{-1/2}$ on this range is at least $3/(4B^5)$. Strong convexity about $s_*$ and the one exceptional edge give
+
+\block{gradient-25}{8}{
+u-W^{3/2}\ge\frac{3}{8B^5}\sum_e w_e(s_e-s_*)^2\ge c.
+}
+
+Let $\beta$ be the largest eigenvalue of $A$. We have $\beta\ge u+2(u-W^{3/2})$. Indeed take an equidistant configuration of squared distances $s_*$ in an auxiliary space of dimension $N-1$ and center it with the same masses. It has inertia one. Its force quadratic form using the \textbf{original} coefficients $1/|X_e|^3$ is at most $\beta$, by applying the scalar eigenvalue bound to each coordinate. The supporting tangent inequality for $s^{-1/2}$ at the original squared lengths thus gives $W^{3/2}\ge u-(\beta-u)/2$. This comparison uses a regular simplex only to estimate a scalar eigenvalue.
+
+For a unit centered $\beta$-eigenvector $b$ choose $v_i=b_i e$ with sign making $a\ge0$. We have $a^2\le\eta(x)$, $\langle Ax,v\rangle_m=\beta a$ and $\langle v,Av\rangle_m=\beta$. Moreover
+
+\block{gradient-26}{}{
+\sum w_{ij}(X_{ij}\cdot V_{ij})^2
+ \le B^2\sum w_{ij}\big(e\cdot(x_i-x_j)\big)^2=B^2\eta(x).
+}
+
+Using $h_t^2\le8\eta(x)t^2+2t^4$, the squared error sum in (6) is at most $36B^2\eta(x)t^2+9B^2 t^4$. Choose $t=\sqrt{\eta_0}\le\rho/(4B)$. The linear term in (6) is $-(\beta-u)h_t/(2(1+h_t))\le-ct^2/4$ since $\beta-u\ge2c$, $h_t\ge t^2$ and $1+h_t\le4$. The remainder is at most $540B^2\rho^{-5}\eta_0 t^2\le ct^2/8$. This proves $u-u_*\ge c\eta_0/8$.
+
+\subsubsection{Finishing the estimate}
+
+If no configuration of the orbit has $\eta(x)\le\eta_0$, combine (1) and (7). They give
+$F(\eta_0)\le 4\pi\sqrt{L(u-u_*)}/u$. Finally $u\ge W^{3/2}\ge\mu^3$ and $\pi<4$. This yields the second expression in (5).
+
+\subsection{Interpretation and limits}
+
+The angular momentum deficit and the smallest spatial variance are different reasons why a harmonic approximation must distort some length. Positivity of the gravitational potential then forces a detectable variation at a harmonic, even if lower frequencies cancel among many edges. An exact constant-inertia trajectory must pay for that variation through a departure from central force balance. Near a minimum the available force is too small, while a configuration concentrated near a plane admits a direction that lowers the energy function $U$.
+
+The explicit bound can be extremely small. A counterexample at a larger potential with an appreciable tangential force is compatible with both inequalities. They do not force $d=0$. For examples checking the identities and signs, see the calculation script (\fileref{check\_gradient.py}).
+
+\section{The centers of four tight groups}\label{sec:clusters}
+
+The oscillator test extends from four particles to \textbf{any finite number of Newtonian bodies}. There is no inertia assumption. The key is quantitative. The original contradiction has a margin large enough to absorb the difference between the force on a group and the force on a point placed at its center of mass.
+
+\subsection{Statement in physical units}
+
+Let $G>0$ and let all masses be positive with sum $M$. Partition the bodies into four nonempty groups, held fixed in time. Write $X_a$ for the center of mass of group $a$. Choose a length $L>0$ and put
+
+\block{clusters-1}{}{
+h=1237/1000,\qquad \omega^2=(1+h^{-2})/(1+h),\qquad
+ T=\frac{\pi}{\omega}\sqrt{\frac{L^3}{GM}}.
+}
+
+\textbf{Theorem.} On a collision-free closed interval of length $T$, suppose each member of every group stays within $L/700$ of its own group center. Then at some instant two group centers have distance strictly less than $L$ or strictly greater than $hL$.
+
+The proof allows arbitrary positive mass ratios, accelerations inside each group, and changes of internal shape. It places no restriction on how small an internal separation may be, beyond the collision-free hypothesis. In particular one or more groups may be singletons. This is a finite-time obstruction, with no assertion about configurations outside the given range.
+
+The formal theorem uses $G=M=L=1$. To obtain these units divide all positions by $L$ and all masses by $M$ and measure time in units of $\sqrt{L^3/(GM)}$. The rescaled equation then has the stated normalized form. Below time is physical time in these normalized units unless explicitly rescaled.
+
+\subsection{The original shell test tolerates an acceleration error}
+
+Give four point locations $x_i$ positive masses $M_i$ summing to one. Write $a_i$ for the Newtonian accelerations computed from these four points. Suppose that at every instant their actual accelerations are
+
+\block{clusters-2}{}{
+x_i''=a_i+b+e_i,\qquad |e_i|\le 10^{-4}.
+}
+
+The vector $b$ can depend on time. Use a real coefficient list $c$ with $\sum c_i=0$ and $\sum |c_i|=2$ and write $Yc=\sum c_i x_i$. The common acceleration cancels. Let $D=h^2$, $T_c=\sum c_i^2$, $E=(h^3-1)/(1+h^2)$ and $q=1-1/(2D)$. Whenever all six distances are in $[1,h]$,
+
+\block{clusters-3}{}{
+|Yc|^2\ge B^2=1-D+DT_c/2.
+}
+
+In dimensionless time $\tau=\omega t$, the unperturbed oscillator residual is $\sum_j M_j g_j$ with
+
+\block{clusters-4}{}{
+g_j=\sum_{i\ne j}c_i(1-\omega^{-2}/|x_i-x_j|^3)(x_i-x_j).
+}
+
+To verify the lower bound expand $|Yc|^2=-\sum_{i<j}c_i c_j |x_i-x_j|^2$. The opposite-sign absolute products sum to one and the like-sign products to $1-T_c/2$. Each modified ray has norm at most $E$. Indeed $s-\omega^{-2}s^{-2}$ increases from $-E$ to $E$ on $[1,h]$. Two distinct rays from the same vertex have cosine in $[0,q]$ by the cosine law. The lower bound uses $h^2<2$. For the upper bound set the opposite side to one and maximize in the two adjacent sides. Both partial derivatives are positive since twice the minimum squared length exceeds the maximum squared length. Expansion of the square, retaining the diagonal terms, gives
+
+\block{clusters-5}{}{
+|g_j|^2\le E^2\left[(1-q)(T_c-|c_j|^2)+q(2-|c_j|)^2\right]
+               < B^2-3/5000 .
+}
+
+For the strict inequality one can use $T_c\ge1$ and the following dichotomy at $a=|c_j|$. Either $a\ge1$ or $T_c\ge a^2+(1-a)^2+1/2$. This follows by splitting the other three entries according to sign. Substituting the bounds leaves rational quadratic inequalities. The Lean proof completes the square about $396071/1000000$ in the second case.
+
+The extra residual $R=\omega^{-2}\sum c_i e_i$ has norm at most $2\omega^{-2}/10000<3/10000$. Since $|g_j|\le2E<3/4$,
+
+\block{clusters-6}{}{
+|g_j+R|^2-|g_j|^2
+ \le 2(3/4)(3/10000)+(3/10000)^2 < 3/5000.
+}
+
+Thus $|g_j+R|<B$ at every time. Averaging by the source masses gives the same strict bound for the full residual. At the midpoint of the interval the three-dimensional map $Y$ is invertible by $B^2>0$. Take a real eigenvector of $Y^{-1}dY/d\tau$. The unforced oscillator vanishes at a signed time at most $\pi/2$ away. At that time Duhamel's formula bounds the norm of $Yc$ strictly below $B$ since the integral of the absolute sine kernel is at most one. This contradicts the lower bound. See the forced oscillator proof.
+
+\subsection{A direct quadratic estimate for a single force}
+
+Define $f(x)=x/|x|^3$. For $|y|\ge1$ and $d=|x-y|\le1/350$ we claim
+
+\block{clusters-7}{}{
+\left| f(x)-f(y)-L_y(x-y)\right|\le12d^2,\qquad
+ L_y(u)=\frac{u}{|y|^3}-\frac{3(y\cdot u)y}{|y|^5}.
+}
+
+Here is an algebraic verification using only real inner products. Write $r=|x|$, $R=|y|$ and $k=y\cdot(x-y)$. The vector on the left before taking norms is
+
+\block{clusters-8}{}{
+(r^{-3}-R^{-3})(x-y)+(r^{-3}-R^{-3}+3k/R^5)y.
+}
+
+Since $r\ge99/100$ and $R\ge1$, each of $A=R^{-4}$, $B=1/(rR^3)$, $C=1/(r^2R^2)$ and $D=1/(r^3R)$ is positive and at most $11/10$. The first scalar coefficient is $(R-r)(B+C+D)$ and hence at most $(33/10)d$ in absolute value. For the second, $2k=r^2-R^2-d^2$ gives the exact identity
+
+\block{clusters-9}{}{
+R(r^{-3}-R^{-3}+3k/R^5)=
+ \frac{(r-R)^2}{2}(3A+6B+4C+2D)-\frac{3d^2}{2}A.
+}
+
+The absolute difference of two nonnegative numbers is bounded by their maximum, here at most $(33/4)d^2$. Since $33/10+33/4<12$, the claim follows. The formal estimate uses the same identity.
+
+\subsection{Why arbitrarily large internal forces cause no difficulty}
+
+Let $w_{ai}$ be $m_i/M_a$ on group $a$ and zero elsewhere. Each row sums to one and $m_i=\sum_a M_a w_{ai}$. The acceleration of $X_a=\sum_i w_{ai}q_i$ is
+
+\block{clusters-10}{}{
+X_a''=\sum_b M_b\sum_{i,j} w_{ai}w_{bj} f(q_j-q_i),
+}
+
+with zero contribution on the diagonal. When $a=b$ the full double sum is exactly zero by antisymmetry, before any estimates. For $a\ne b$ set $y=X_b-X_a$ and $x=q_j-q_i$ at each pair with positive weight. Then $|x-y|\le2/700$. While the centers are in the shell the preceding estimate applies. The weighted average of $x-y$ vanishes, so the linear term cancels. The difference between the averaged force and $f(y)$ is bounded by
+
+\block{clusters-11}{}{
+12(2/700)^2 < 10^{-4}.
+}
+
+The same error bound holds after summation in $b$ because the group masses sum to one. Subsection 8.2 gives the required escape.
+
+\subsection{Scope of verification}
+
+Acceptance.lean gives the Cartesian statement. The proof checks the force estimate, finite weighted sums, cancellation of the internal interactions, differentiation of the centers and the perturbed oscillator argument. The displayed rescaling for physical units is a separate elementary substitution. The larger shell of width 1.28 uses a different time estimate and is asserted there for four point particles only.
+
+
+\section*{Verification and scope}
+The seven-body and five-body enclosures use the two exact input boxes in the archive. Run \fileref{zero.py} and \fileref{encounter.py} in \fileref{anc/checks/contact}. The direct output is a check of integer inequalities and enclosures. The proof of their mathematical implications is in Section~\ref{sec:cert}. The optional root searches are distinct from verification. The Legendre and force scripts test intermediate identities on specific inputs. The arguments for arbitrary body count use equations and inequalities valid at every indicated parameter.
+
+The separate \href{https://github.com/nazeeh111/open-physics/tree/main/problems/saari/lean}{Lean library}
+verifies the mechanical reductions, the finite derivative principle, the polynomial detector in Section~\ref{sec:detector} and the normalized four-group theorem in Section~\ref{sec:clusters}. The proofs of long contact and the quantitative force estimates are analytic arguments outside that library.
+
+
+
+\begin{thebibliography}{9}
+\bibitem{mc} A. Mitra and P. M. Cao, \emph{Saari's conjecture for four
+equal masses in the plane}, arXiv:2612.01111v2, 7 December 2026.
+\href{https://arxiv.org/abs/2612.01111v2}{Preprint}.
+\bibitem{spine} A. Mitra and P. M. Cao, \emph{The Saari project},
+\href{https://saariproject.web.illinois.edu/}{University of Illinois project page}
+and \href{https://github.com/am610/SAARI/tree/fee0cb5e09ac1836946ad67e22ab1bbdc9f90dca}{pinned source tree}.
+The longer manuscript proposes a positive-mass planar extension.
+\bibitem{moe} R. Moeckel, \emph{A proof of Saari's conjecture for the
+three-body problem}, Discrete Contin. Dyn. Syst. Ser. S \textbf{1}
+(2008), \href{https://doi.org/10.3934/dcdss.2008.1.631}{DOI}.
+\bibitem{lag} A. Chenciner, \emph{The Lagrange reduction of the $N$-body problem},
+\href{https://arxiv.org/abs/1111.1334}{arXiv:1111.1334}.
+\end{thebibliography}
+\end{document}

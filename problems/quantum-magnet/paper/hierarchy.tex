@@ -1,0 +1,1252 @@
+% Preprint. Compile with pdflatex, three passes.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,graphicx}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\poly}{poly}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+
+\newcommand{\V}{\mathsf V}
+\newcommand{\SR}{S\widetilde S}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\EB}{\mathrm{EB}}
+\newcommand{\area}{\operatorname{area}}
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Prob}{\mathbb P}
+\title{Preparing and protecting a thermal qubit\\ in a contracting stabilizer hierarchy}
+\author{}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a class of geometrically local stabilizer hierarchies we
+study passive storage at fixed low temperature in the presence
+of weak noncommuting terms throughout the material. A contracting
+syndrome reduction gives a gas of connected configurations on
+a graph containing all scales. We combine this description with
+a positive expansion of the perturbed Gibbs operator. The
+classical part of the resulting preparation algorithm samples
+both the syndrome and a sparse set of perturbation locations.
+The quantum part uses operations on its small components.
+With explicitly given local rules, the algorithm has polynomial
+cost at inverse polynomial accuracy. The same analysis gives
+stretched exponential storage, a readout independent of the
+perturbation, and a finite frequency resolution bound. The
+perturbation threshold depends on the chosen temperature. We
+state the inputs needed from a three-dimensional welded code.
+Its spatial layout remains an input to the Hamiltonian.
+\end{abstract}
+
+\section{Question and result}
+
+An equilibrium memory raises a preparation problem. Waiting for
+full mixing can take as long as erasing the qubit. Instead, we
+ask how to generate the thermal degrees of freedom during a
+separate initialization stage. We allow active preparation and
+one final recovery. Between them the system has no external
+controller. The state to be protected can be entangled with a
+reference.
+
+We study a particular mechanism suggested by the constructions
+of Balasubramanian, Davydova and Lin \cite{bdl} and Hayden
+\cite{hayden}. Suppose a reduction of the syndrome to a
+coarser lattice decreases its weight by a fixed factor, and
+the reduction has local certificates at each scale. The
+support of a defect can then be complicated on the physical
+lattice while having a short description on a graph containing
+all scales. This graph provides both an entropy bound and a
+sampling algorithm.
+
+\subsection{Microscopic model and hypotheses}
+
+Use $N$ physical qubits in a fixed spatial dimension, bounded
+density, linear size $L$, with $N$ at most polynomial in $L$.
+Use the Hamiltonians
+\begin{equation}\label{eq:H}
+ H_0=\sum_j \Delta_j (I-S_j)/2,\qquad
+ H=H_0+\sum_{i\in I} V_i,\qquad \tau=e^{-\beta H}/\Tr e^{-\beta H}.
+\end{equation}
+The $S_j$ are commuting Hermitian Paulis with a common positive
+eigenspace encoding one qubit. Each term has bounded range
+and bounded incidence, the penalties satisfy
+$0<\Delta\leq\Delta_j\leq\Delta_{\max}<\infty$, and the arbitrary
+Hermitian perturbations have $\|V_i\|\leq\lambda$. All bounds
+are uniform in $L$. In particular a bound per term is used
+together with an incidence cap. We allow checks with relations.
+Write $s$ for a binary syndrome of violated checks,
+$\Pi_s$ for its projector and $E(s)=\sum_j\Delta_j s_j$.
+The allowed syndromes form a binary vector space and the
+nonempty projectors have equal rank. These facts follow by
+choosing an independent stabilizer list and Pauli partners
+for its signs.
+
+Here are precise conditions on the hierarchy. They use complete
+syndromes, with both types of checks included. A fixed number
+of alternating reductions can be grouped as one step.
+Level zero is the physical level. The last level $k$ has bounded
+size. At level $j$ let $D_j$ send binary Pauli labels, modulo
+phase, to their check violations. A direct sum of CSS sectors
+is sufficient. Sites, variables and check labels at each level
+have bounded density in that level's coordinates. Assume the
+total list of variables at all levels has polynomial size.
+
+\begin{assumption}[Local reduction and lift]\label{ass:levels}
+For every $s\in\im D_j$ there are deterministic local rules
+$s'=R_j(s)\in\im D_{j+1}$ and $c=C_j(s)$, the latter a Pauli
+correction at level $j$. There are fixed linear maps $B_j$ on
+coarse qubit labels and $T_j$ on coarse syndrome labels, both
+returning to level $j$, such that
+\begin{align}
+ D_j B_j &= T_j D_{j+1},&
+ s &= D_j c+T_j s', \label{eq:lift}\\
+ |s'| &\leq \lambda_{\rm s}^{-1}|s|,\qquad
+             \lambda_{\rm s}>1 .\label{eq:shrink}
+\end{align}
+The rules return zero on zero input. They have fixed local
+extensions to all binary input patterns, with bounded numbers
+of inputs and outputs per coordinate. All maps and equations
+have uniformly bounded range on the one- or two-level graph.
+Specifically, after rescaling by a fixed factor $b>1$ from
+level $j+1$ to $j$, the displacement for any dependency is
+bounded in level-$j$ units. The same holds for $D_j$. The
+coarse graphs have bounded degree and the linear maps have
+bounded row and column weights.
+\end{assumption}
+
+The alphabet of labels may be split into a fixed number of
+binary fields. Extra unused correction choices are fixed by
+local conventions. We will only need the stated identities on
+realizable syndromes.
+
+\begin{assumption}[Local generation]\label{ass:ltq}
+There are fixed $C_{\rm g},p\geq1$ and a radius $R_*$ growing
+at least as a positive power of $L$ such that any Pauli supported
+in a physical ball of radius $r\leq R_*$ commuting with all checks
+is, up to phase, a product of checks centered within radius
+$C_{\rm g}(1+r)^p$ of the same point.
+\end{assumption}
+
+In particular no nontrivial logical is supported in such a ball.
+We require $k$ and $R_*$ large enough that an integer $h\leq k$
+can be chosen with
+\begin{equation}\label{eq:scale}
+ C_0 b^h < R_* ,\qquad w=\lambda_{\rm s}^h
+                         \geq L^\alpha,\qquad \alpha>0.
+\end{equation}
+Here $C_0$ is any sufficiently large fixed constant for the
+support estimate in Section~\ref{sec:animals}. The size condition
+can equivalently use $w\geq cL^\alpha$. We use
+$w_*=\min(w,R_*)$ for the robust exponent.
+
+\begin{theorem}\label{thm:thermal}
+Under Assumptions~\ref{ass:levels} and \ref{ass:ltq} and
+\eqref{eq:scale}, fix any sufficiently large but constant
+$\beta$. There are $\lambda_0(\beta)>0$ and $a>0$ independent
+of $L$ such that for $\lambda\leq\lambda_0(\beta)$ the following
+statements hold.
+\begin{enumerate}
+\item The probabilities of the simultaneous measurement of
+the ideal checks in the true Gibbs state satisfy, for every
+set $W$,
+\[
+       \Pr_\tau\{W\subseteq s\}\leq e^{-u|W|}+e^{-aR_*}.
+\]
+The constant $u$ can be chosen arbitrarily large by choosing
+$\beta$ sufficiently large and $\lambda_0$ sufficiently small.
+The second error will be incurred only once for a union of
+many tests.
+\item There is a fixed decoded tensor factor with a coherent syndrome
+and correction procedure specified by the ideal hierarchy.
+Prepare the other factor in the corresponding marginal of
+$\tau$. For any finite-range local Markov evolution preserving
+$\tau$, with polynomial summed drift norms and squared jump
+norms, the recovered channel on the logical qubit has diamond
+error at most $(1+t)e^{-a w_*}$ at time $t$. This includes
+time-dependent dynamics with common uniform bounds and common
+stationary state. Section~\ref{sec:noise} also gives an
+explicit bath for noncommuting interactions, with decaying
+spatial tails.
+\item If the hierarchy and its maps are supplied effectively
+and the matrix entries and temperature can be evaluated to
+polynomial precision efficiently, the thermal state can be
+prepared with trace norm error $\epsilon$ by a randomized
+quantum circuit of polynomial cost in $N$ and $1/\epsilon$
+for every fixed inverse-polynomial accuracy target.
+The memory protocol then has additive diamond error at most
+$\epsilon$ from preparation. It uses no initialization by
+thermal mixing of the whole device.
+\end{enumerate}
+\end{theorem}
+
+All statements concern sufficiently large family members.
+When using the polynomial algorithm we assume the hierarchy
+has size polynomial in $N$, $R_*$ eventually exceeds every
+constant times $\log N$, and the constants in the hypotheses
+are available as bounds. An accuracy target $N^{-a_0}$ has
+fixed $a_0>0$. We do not assert a polynomial circuit for error
+$e^{-\Omega(w_*)}$. A constant small preparation error is
+already sufficient for a fixed storage threshold.
+
+\section{Connected sets in a hierarchy}\label{sec:animals}
+
+For a physical syndrome $s_0$, form its history
+\[
+ s_{j+1}=R_j(s_j),\quad c_j=C_j(s_j),\qquad 0\leq j<k.
+\]
+Use binary variables for the $s_j$ and $c_j$. Put an edge
+between any two variables that occur together in a local
+constraint. Use the rules for $R_j,C_j$, the second equation
+in \eqref{eq:lift} at each coordinate, and the condition
+$s_k\in\im D_k$ as a single bounded-size final constraint.
+All constraints accept the all-zero pattern. The resulting
+graph $G$ has bounded degree. If desired, use intermediate
+variables for the two half steps of a fixed composition.
+They obey local rules and add at most constant multiplicity.
+
+\begin{lemma}\label{lem:animals}
+The allowable physical syndromes are in bijection with
+independent collections of nonempty connected supports on
+$G$ that separately satisfy every constraint when set to one
+with all other variables zero. Independence here means disjoint
+and nonadjacent in $G$. If $P$ is such a support, write $s(P)$
+for its physical syndrome, $m(P)=|s(P)|$. There is a constant
+$C_1$ with
+\[
+             1\leq m(P)\leq |P|\leq C_1 m(P).
+\]
+Moreover, a support reaching a nonzero $s_h$ has $m(P)\geq w$.
+\end{lemma}
+
+\begin{proof}
+The constraint system is exact. Starting at the base,
+if $s_{j+1}=D_{j+1}f$, then
+$s_j=D_j(c_j+B_j f)$ by \eqref{eq:lift}.
+Inductively every syndrome appearing in a solution is
+realizable. Conversely every realizable physical syndrome has
+exactly one history by the deterministic rules. Each constraint
+meets at most one nonzero connected component. Thus restricting
+to a component, or uniting compatible components, preserves
+all constraints. The support of a connected solution cannot be
+nonempty if the physical syndrome vanishes. Since the correction
+rule is local and zero-preserving, $|c_j|\leq C |s_j|$. Summing
+the geometric bound from \eqref{eq:shrink} proves the size
+estimate. Iteration to level $h$ proves the last assertion.
+\end{proof}
+
+We call such a support a polymer. Write $\cP$ for a compatible
+collection and $s(\cP)$ for the union of its physical syndromes.
+There are at most $A^m$ polymers with $m(P)=m$ containing
+a specified graph vertex. A depth-first walk of a spanning
+tree of length $2(|P|-1)$ suffices to enumerate all possibilities.
+This bound contains no factor of $N$. A component spanning a
+large Euclidean separation pays for activity at successive
+coarser levels.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.32cm,y=1cm,font=\small]
+\foreach \i in {0,...,8} {
+  \pgfmathtruncatemacro{\j}{3*floor(\i/3)+1}
+  \draw[black!45] (\i,0)--(\j,1.2);}
+\foreach \j in {1,4,7}{\draw[black!45] (\j,1.2)--(4,2.4);}
+\draw[very thick] (0,0)--(1,1.2)--(4,2.4)--(4,1.2)--(3,0)
+                     (1,0)--(1,1.2) (4,0)--(4,1.2);
+\foreach \i in {0,...,8}{\draw[fill=white] (\i,0) circle (.076cm);}
+\foreach \i in {1,4,7}{\draw[fill=white] (\i,1.2) circle (.076cm);}
+\foreach \i in {0,1,3,4,8}{\fill (\i,0) circle (.083cm);}
+\foreach \i in {1,4}{\fill (\i,1.2) circle (.083cm);}
+\fill (4,2.4) circle (.083cm);
+\node[anchor=east] at (-.3,2.4) {$s_2$};
+\node[anchor=east] at (-.3,1.2) {$s_1$};
+\node[anchor=east] at (-.3,0) {$s_0$};
+\node[anchor=west] at (4.24,2.4) {one coarse violation};
+\end{tikzpicture}
+\caption{A simplified example of a history. Black dots denote active
+bits. Take the majority of each triple. Four physical violations
+are necessary to reach the top. The isolated violation at right
+can be removed separately. The graph for counting also includes
+correction bits and edges within each local constraint, omitted here.
+This example tests the counting procedure only.}
+\label{fig:history}
+\end{figure}
+\subsection{A decoder}
+
+Choose a syndrome representative $f_k(s_k)$ on the bounded
+base with $f_k(0)=0$, and recursively set
+\[
+ f_j(s_j)=C_j(s_j)+B_j f_{j+1}(s_{j+1}).
+\]
+Equation~\eqref{eq:lift} verifies that this corrects the indicated
+syndrome. Fix a code basis and use its translates by $f_0(s)$
+to identify the physical system with a qubit times a syndrome
+register. Denote the resulting three logical Pauli operators
+by $W_1,W_2,W_3$. They preserve the ideal syndrome projectors.
+
+If a physical Pauli $E$ is supported at one site and the two
+histories of $s$ and $s+D_0 E$ both have $s_h=0$, both
+corrections at $h$ are zero. Differences between finer
+corrections are supported inside a ball of radius $C_0 b^h$
+about the fault. Indeed each downward application of a local
+rule adds at most a constant times $b^j$ in physical displacement
+at step $j$. Lifting back by $B_j$ adds the same geometric
+sum. Thus the difference of the two physical corrections plus
+$E$ is a commuting Pauli in the ball. Assumption~\ref{ass:ltq}
+makes it a stabilizer up to phase, so
+\begin{equation}\label{eq:immune}
+           [E,W_i]\Pi_s=0,\qquad i=1,2,3 .
+\end{equation}
+The same support proof works for any error in a ball of fixed
+radius, by leaving a fixed margin in \eqref{eq:scale}. Telescoping over intermediate syndromes will be
+used only under the stronger safety condition below.
+
+Here and at initialization the decoding is a unitary change
+of coordinates. A Clifford circuit transfers the independent
+signs to the syndrome register, with fixed Pauli partners and
+one remaining logical qubit. Reversibly compute the redundant
+signs and the specified correction $f_0(s)$, with fixed Pauli
+phases. Its difference from the Clifford representative is
+a centralizer. On the code it acts by a computable single-qubit
+Pauli and a phase. Apply the corresponding controlled logical
+unitary including that phase, then uncompute the temporary bits.
+Binary elimination and the deterministic rules give polynomial
+cost with the stated inputs. Use the exact inverse for encoding.
+Measuring the signs at this point could destroy off-diagonal
+matrix elements needed in the ancillary state.
+
+
+\section{A positive expansion by random subsets}\label{sec:expansion}
+
+Write $H(A)=H_0+\sum_{i\in A}V_i$ for $A\subseteq I$. Define
+\begin{align}
+ P(A)&=e^{\beta H_0/2}e^{-\beta H(A)}e^{\beta H_0/2},&
+ W(B)&=\sum_{A\subseteq B}(-1)^{|B|-|A|}P(A).
+                                                        \label{eq:diff}
+\end{align}
+Enlarge each perturbation support to include all checks touching
+it and an additional fixed collar. Join perturbation indices
+whose enlarged supports meet. Choose collars wide enough
+that distinct nonadjacent sets have disjoint regions even
+after including all checks touching the supports of their
+interaction-picture insertions. Call the resulting bounded-degree
+graph $G_{\rm v}$, with maximum degree $d$. A connected set in
+this graph will be called a cluster. Clusters refer to
+perturbations and polymers to syndromes.
+
+The operators $W(B)$ are Hermitian. The ordered Duhamel
+expansion involves conjugates $e^{u H_0} V_i e^{-u H_0}$ with
+$|u|\leq\beta/2$. Since the original terms commute, these
+are supported on the first enlargement and have norm at most
+$C_\beta\lambda$. Inclusion and exclusion keeps exactly the
+words using every index in $B$ at least once. The ordered
+time volume and the number of orderings at fixed multiplicities
+$n_i$ give $\prod_i (\beta C_\beta\lambda)^{n_i}/n_i!$.
+Consequently
+\begin{equation}\label{eq:activity}
+       \|W(B)\|\leq (e^{\beta C_\beta\lambda}-1)^{|B|}.
+\end{equation}
+For disconnected $B$ the operator factors over the components,
+since insertion operators of distinct components commute at
+every pair of times. Only the covered neighborhoods are needed
+to compute $W(B)$.
+
+Fix a sufficiently small constant $p_0\in(0,1)$, independent of
+$L$. For any $A$ put
+\begin{equation}\label{eq:thin}
+ Q(A)=\sum_{B\subseteq A}p_0^{-|B|}W(B).
+\end{equation}
+If $\mu$ is the product law including each index independently
+with probability $p_0$, then
+$\mathbb E_\mu Q(A)=P(I)$ by inversion. Positivity despite the
+alternating signs in \eqref{eq:diff} is important.
+
+\begin{lemma}\label{lem:positive}
+Choose $\lambda$ so small that
+$\theta=(e^{\beta C_\beta\lambda}-1)/p_0$ is sufficiently
+small in terms of $d$. For every $A$ and $i\in A$,
+\begin{equation}\label{eq:order}
+ \tfrac12 Q(A\setminus\{i\})\leq Q(A)
+                    \leq\tfrac32 Q(A\setminus\{i\}).
+\end{equation}
+The operators are strictly positive and factor over the
+components of $A$.
+\end{lemma}
+\begin{proof}
+Factorization follows from that of the summands. Write
+$N[\gamma]$ for a closed neighborhood in $G_{\rm v}$. Grouping
+terms by the component of $B$ containing $i$ gives
+\[
+ Q(A)-Q(A\setminus\{i\})
+  =\sum_{\substack{\gamma\subseteq A,\ i\in\gamma\\
+                       \gamma\ {\rm connected}}}
+       p_0^{-|\gamma|}W(\gamma) Q(A\setminus N[\gamma]).
+\]
+The two factors in each product have disjoint supports. Induct
+on $|A|$, starting with $Q(\varnothing)=I$. A summand of size
+$k$ is bounded in both order directions by
+$\theta^k Q(A\setminus N[\gamma])$, which by repeated deletion
+is at most $\theta^k2^{(d+1)k}Q(A\setminus\{i\})$.
+The number of choices of size $k$ is at most
+$\max(2,d)^{2k}$. Make the sum of these bounds at most $1/2$.
+\end{proof}
+
+We therefore have a positive ensemble of unnormalized states,
+\begin{equation}\label{eq:mixture}
+ e^{-\beta H}=\sum_A\mu(A)\,e^{-\beta H_0/2}Q(A)e^{-\beta H_0/2}.
+\end{equation}
+The law after normalization is \emph{not} the product law.
+Nevertheless, for any specified set of $k$ indices, its
+inclusion probability in the reweighted law is at most
+$(3p_0/(2(1-p_0)))^k$. Remove the indices in
+\eqref{eq:order}, take the sandwich and trace and sum the
+remaining choices. Hence the probability of a component of
+size larger than $r$ is at most $C N e^{-c r}$ for $p_0$
+sufficiently small. This estimate is independent of temperature
+once $\lambda$ is chosen for that temperature.
+
+\section{Diagonal weights depend locally on violations}
+\label{sec:log}
+
+For a realizable syndrome $s$ write
+$\langle X\rangle_s=\Tr(\Pi_s X)/\Tr\Pi_s$ and put
+$f_A(s)=\langle Q(A)\rangle_s$.
+There is a fixed $c_2>0$ such that a cluster of size
+$k\leq r_*=\lfloor c_2 R_*\rfloor$ and the relevant check
+neighborhoods of its microscopic support fit in a ball of
+radius $R_*$. We decrease $c_2$ as needed. Call $A$ good
+when all its components have size at most $r_*$.
+
+\begin{lemma}\label{lem:factor}
+For a good $A$,
+\[
+ \Pi_s Q(A)\Pi_s=f_A(s)\Pi_s,\qquad
+ f_A(s)=\prod_{\gamma\text{ component of }A} f_\gamma(s).
+\]
+For a cluster of size $k\leq r_*$, $f_\gamma(s)$ and
+$\langle W(\gamma)\rangle_s$ for each $\gamma$ depend only
+on checks within distance $C(1+k)^{p}$ of an index of $\gamma$.
+\end{lemma}
+\begin{proof}
+Expand each component in Pauli matrices. A product term can
+survive projection onto $s$ only if its factors individually
+commute with every check. Indeed a check meets at most one
+factor. By Assumption~\ref{ass:ltq} each surviving factor is
+a phase times a product of checks in the indicated ball. Its
+action on $\Pi_s$ is scalar and determined by the corresponding
+signs. Summing the independent expansions proves the assertion.
+The same argument applies to any subcollection and to operators
+on the same physical supports.
+\end{proof}
+
+We need a bound on how a local change in syndrome affects a
+very large number of these weights. The next bound uses the
+\emph{logarithm of the projected scalar}, not the projection of
+an operator logarithm.
+
+\begin{lemma}\label{lem:small}
+For any specified $\delta>0$, sufficiently small $\lambda$
+gives real functions $u_B(s)$ on the connected sets
+$B\subseteq I$ of size at most $r_*$ with
+\begin{equation}\label{eq:small}
+ \log f_A(s)=\sum_{\substack{B\subseteq A\\B\ {\rm connected}}}
+                    u_B(s) \quad(A\ {\rm good}),\qquad
+ |u_B(s)|\leq\delta^{|B|}.
+\end{equation}
+Each function uses only the check neighborhood of
+Lemma~\ref{lem:factor}. In particular, for any check $j$ the
+number of possible sets $B$ of size $k$ whose neighborhood
+contains $j$ is at most $C^k$.
+\end{lemma}
+\begin{proof}
+For $A$ good give each summand indexed by $B$ in
+\eqref{eq:thin} a factor $z^{|B|}$ and take the syndrome
+expectation, giving $f_A(s;z)$. By Lemma~\ref{lem:factor}
+applied to the $W$'s, the scalar deletion recursion has the
+same form as in Lemma~\ref{lem:positive}, with connected
+weights bounded by $(|z|\theta)^k$.
+On $|z|\leq R$ for any preassigned large $R$, choose
+$\theta$ small enough. An induction on deletion shows that
+the ratio of the scalar polynomial to the one with any single
+index removed differs from one by at most $1/2$. Indeed each
+further deletion in the denominator costs at most two, exactly
+as in the order proof. Hence the branch of its logarithm
+vanishing at $z=0$ is analytic and of magnitude at most
+$C |A|$, by telescoping the logs of these ratios.
+
+For $B$ of size $k$ take the alternating subset difference of
+$\log f_A(s;z)$ over $A\subseteq B$. It vanishes identically
+for disconnected $B$. It has a zero of order at least $k$ at
+the origin, since each term in the formal logarithm of degree
+$n$ uses a union of at most $n$ indices and cancels unless the
+union covers $B$. Its absolute value on the circle is at most
+$Ck2^k$. At $z=1$ it is at most $Ck(2/R)^k$ by the maximum
+principle. Take $R$ sufficiently large and define $u_B(s)$
+by this value. Inversion gives \eqref{eq:small}. The branch
+at one is the real log since the real polynomial starts at
+one and has no zeros along the interval. The count follows
+from bounded density, polynomial growth of the enlarged ball,
+and the exponential rooted connected-set bound.
+\end{proof}
+
+\subsection{A Peierls estimate for arbitrary prescribed violations}
+
+For fixed good $A$ the conditional syndrome law obtained by
+measuring the state of \eqref{eq:mixture} has weights
+\begin{equation}\label{eq:conditional}
+           e^{-\beta E(s)} f_A(s).
+\end{equation}
+By \eqref{eq:small}, changing $m$ syndrome bits between two
+allowed assignments changes the log correction by at most
+$\eta m$, where $\eta\leq2\sum_{k\geq1}C^k\delta^k$ can be
+made small. No linear bound on the number of checks filling
+a local stabilizer was needed.
+
+Erase a specified subcollection of the syndrome polymers
+of total physical weight $m$. This leaves an allowed history,
+and for a fixed erased subcollection the map is injective.
+The probability of containing that subcollection is at most
+$\exp[-(\beta\Delta-\eta)m]$. To cover a prescribed set $W$
+of checks, order its elements. Choose the polymer of the first
+as yet uncovered element and repeat until covered. For total
+weight $m$ the list of positive weights has at most $2^m$
+possibilities, and at each stage the next root is fixed.
+The number of choices is thus at most $(2A_0)^m$ for a
+constant $A_0$ by Lemma~\ref{lem:animals}. Summing for
+$m\geq |W|$ gives $e^{-u|W|}$ for any desired fixed $u$
+at sufficiently large $\beta$ (the empty set is immediate).
+This proves the first part of Theorem~\ref{thm:thermal} after
+adding the probability of a bad $A$ once. One must erase
+\emph{complete realizable components}. A selected subset of
+violations need not itself be a syndrome.
+
+
+\section{Storage with the true Gibbs state}\label{sec:noise}
+
+Call a physical syndrome unsafe if it contains at least half
+the physical checks of any polymer $P$ with $m(P)\geq w$.
+Let $\Pi_{\rm bad}$ be the corresponding projection. The
+conditional bound of the previous section and a union over
+subsets and rooted polymers give
+\[
+ \Tr(\tau\Pi_{\rm bad})
+ \leq C N e^{-c r_*}
+       +N^{O(1)}\sum_{m\geq w}(2A_0)^m e^{-um/2}
+ \leq e^{-a w_*}
+\]
+for sufficiently large $u$. We have taken the probability
+of a bad perturbation set outside this union.
+
+A single-site Pauli changes at most $D$ checks, for a fixed
+$D\geq1$. Starting from any safe syndrome, every sequence
+of at most $w/(3D)$ such operations has $s_h=0$ at every
+intermediate step, since a polymer reaching that level needs
+at least $w$ violations. Thus \eqref{eq:immune} telescopes to
+\begin{equation}\label{eq:strongimmune}
+ [B,W_j](I-\Pi_{\rm bad})=0
+\end{equation}
+for any linear combination of Pauli words of weight at most
+$w/(3D)$. The words need not have the same support. The
+physical decoder is fixed independently of all the $V_i$.
+
+\subsection{From a safe syndrome to an unknown qubit}
+
+Write $\|A\|_\tau=\|A\sqrt\tau\|_2$ and, for any one of the
+three $W_j$, write $d(A)=\|[A,W_j]\|_\tau$.
+Equation~\eqref{eq:strongimmune} gives
+$d(A)\leq 2\|A\|\sqrt{\Tr\tau\Pi_{\rm bad}}$ in its range
+of application. In particular $d(H)$ is exponentially small in
+$w_*$, changing the constant in the exponent as necessary.
+In an energy eigenbasis, for Gibbs weights $p_i,p_j$,
+\[
+ |\sqrt{p_i}-\sqrt{p_j}|\leq
+ \tfrac12\beta |E_i-E_j|\max(\sqrt{p_i},\sqrt{p_j}).
+\]
+Hermiticity gives $\|[\sqrt\tau,W_j]\|_2\leq\beta d(H)$,
+so $\|[\tau,W_j]\|_1\leq2\beta d(H)$. Twirling over the
+four logical Paulis gives $I_2/2\otimes\tau_{\rm aux}$
+in decoded coordinates, at trace norm cost $e^{-\Omega(w_*)}$.
+
+For a stationary Schr\"odinger generator $\mathcal L$ with
+drift $H_{\rm d}$ and jumps $J_\ell$, direct subtraction of
+$W_j\mathcal L(\tau)=0$ gives
+\begin{equation}\label{eq:drift}
+ \|\mathcal L(W_j\tau)\|_1
+ \leq d(H_{\rm d})+
+     \sum_\ell\big(\|J_\ell\|d(J_\ell)+d(J_\ell^\dagger J_\ell)/2\big).
+\end{equation}
+Use Schatten H\"older on $[J_\ell,W_j]\tau J_\ell^\dagger$.
+A sum of local drift terms is estimated term by term. Under
+the local bounds in Theorem~\ref{thm:thermal} the right side
+is $e^{-\Omega(w_*)}$. Integrating the generator on these
+\emph{fixed} input operators and applying trace norm
+contractivity of the subsequent channel gives an error at most
+$t e^{-\Omega(w_*)}$ also for time-dependent generators.
+
+Prepare an arbitrary input together with $\tau_{\rm aux}$ and
+invert the decoded coordinates. For a qubit with reference,
+the coefficients of its expansion in $I/2,X/2,Y/2,Z/2$ are
+reference operators of trace norm at most one each, by duality.
+The four physical factors differ from $\tau,W_j\tau$ by at
+most the twirling error. Decode at time $t$ and trace out the
+auxiliary registers. This gives the asserted diamond bound.
+In particular both complementary logical observables and their
+relative phase are protected. No physical measurement of
+a safe syndrome is required during storage.
+
+\subsection{An explicit bath with finite frequency resolution}
+\label{sec:gaussian}
+
+A general noncommuting $H$ need not have exactly local
+energy-resolved jumps. Here is a thermal generator to which
+the estimate applies. Use $K=\beta H$, $\ad_K(F)=[K,F]$.
+For every one-site Pauli $F$ choose a fixed $b_0>0$ and set
+\begin{equation}\label{eq:filt}
+ f(x)=e^{-b_0x^2-x/4},\qquad
+ J=f(\ad_K)F,\qquad
+ D=\frac{i}{2}\tanh(\ad_K/4)(J^\dagger J).
+\end{equation}
+Take the dissipator of $J$ with drift $D$.
+Since $J\sqrt\tau=\sqrt\tau J^\dagger$ and
+\[
+ \sqrt\tau(iD-J^\dagger J/2)=(-iD-J^\dagger J/2)\sqrt\tau,
+\]
+the Heisenberg generator is self-adjoint in the inner product
+$\Tr(\sqrt\tau A^\dagger\sqrt\tau B)$, hence stationary.
+Both identities follow entrywise in an energy basis.
+One may add the physical Hamiltonian drift, which also
+preserves $\tau$. These are coherent filtered jumps of the
+type used in quantum Gibbs sampling \cite{chen,guo,ding}. They
+are specified Markov models, without a microscopic derivation
+for a particular reservoir.
+
+One may further average the generators, including their drift
+corrections, after conjugation by $e^{ivK}$, for any probability
+distribution of $v$. For fixed-width distributions with
+exponentially decaying tails they have exponentially decaying
+spatial tails. For a wider distribution this last assertion
+need not be uniform. Nevertheless the storage estimate holds
+with right side in \eqref{eq:drift} bounded by
+\begin{equation}\label{eq:resolution}
+             N^{O(1)}(1+\mathbb E|v|)e^{-a w_*}
+\end{equation}
+for this family, with a possibly smaller $a>0$. In particular
+one can allow an exponentially growing resolution time with
+a sufficiently small exponent. No assertion is made for the
+infinite resolving time of exact secular averaging.
+
+\begin{proof}
+First, both $\|\tau^{-1/2}F\tau^{1/2}\|$ and the norm with
+the opposite tilt are bounded uniformly for small enough
+$\lambda$ at fixed $\beta$. To see this, expand
+$e^{-s\ad_{H_0}} e^{s\ad_H}$ by its differential equation
+for $|s|\leq\beta/2$. Each insertion is a commutator with
+$e^{-u H_0}V_i e^{u H_0}$, of fixed support and norm at most
+$C_\beta\lambda$. It must touch the current support. At step
+$j$ there are at most $Cj$ choices. Restoring
+$e^{s\ad_{H_0}}$ at the end enlarges the support by a fixed
+collar and costs $e^{O_\beta(n+1)}$ in norm for $n$ insertions.
+The integration simplex cancels the factorial, so the norm
+bound is a convergent geometric series. This also holds
+for bounded local products.
+
+For any $Y$ define $r(Y)=\|\tau^{-1/2}Y\tau^{1/2}\|$ and
+$\alpha_t(Y)=e^{itK}Y e^{-itK}$. Then
+\begin{align}
+ d(XY)&\leq\|X\|d(Y)+d(X)r(Y),\nonumber\\
+ d(\alpha_t(Y))&\leq d(Y)+|t|d(K)(\|Y\|+r(Y)).
+                                                 \label{eq:modular}
+\end{align}
+For the first inequality telescope the product. For the
+second use $r(e^{itK})=1$ and integrate the commutator of
+$e^{itK}$ with $W_j$. Both $\|\cdot\|$ and $r(\cdot)$
+are invariant under $\alpha_t$. The Fourier kernel for $f$
+has Gaussian absolute decay. Thus $J,J^\dagger$ have bounded
+norms and $r$ values, with $d$ at most a polynomial times
+$e^{-a w_*}$. The same holds for $E=J^\dagger J$. Also
+$[K,E]$ satisfies the same estimates with polynomial prefactors
+by the product rule and $r(K)=O(N)$.
+
+Use the scalar identity
+\[
+         \tanh x=\int_0^\infty\frac{\sin(sx)}{\sinh(\pi s/2)}\,ds .
+\]
+For small $s$, express $\sin(s\ad_K/4)E$ by an integral of
+real-time rotations of $[K,E]$. The factor $s$ cancels the
+denominator at zero. For $s\geq1$ use the difference of
+rotations of $E$ directly. Equation~\eqref{eq:modular} then
+gives the same polynomial-times-exponential bound on $d(D)$.
+For the norm and $r$ bounds on $D$, one can replace the
+polynomial by a constant, since $[K,J]=f(\ad_K)[K,F]$
+and $[K,F]$ is bounded and local. Apply
+\eqref{eq:modular} once more to the extra rotation by $v$,
+and integrate to obtain \eqref{eq:resolution}.
+
+For the spatial locality assertion the real-time
+Lieb--Robinson estimate \cite{lr} approximates each rotation
+of a local operator in a radius-$R$ ball by its rotation with
+the Hamiltonian restricted to the ball, with norm error at
+most $C(1+R)^C |t| e^{C|t|-cR}\|F\|$ at times
+$|t|\leq c'R$, taking $c'$ small. This follows by integrating
+the commutators with the boundary interactions. The Gaussian
+integral on the complementary times is exponentially small.
+This yields a decomposition of $J$, hence of $E$, into ball
+terms of exponentially decaying norm. For $D$ first take
+the shells inside $R/4$ and use the factor $|t|$ at small
+times. Outside $R/4$, the integral on an input shell of radius
+$r$ costs at most $C(1+r)^C$ times its norm, by bounding the
+small-time derivative with the terms meeting the shell.
+This gives exponential tails for $D$ as well. The extra
+rotations with fixed exponential tails obey the same estimate.
+\end{proof}
+
+
+\section{Sampling the classical variables}\label{sec:sampler}
+
+The initialization algorithm will not simulate the physical
+bath. Its two classical variables are a history of check
+violations and a subset of perturbation terms. We first
+construct a finite Gibbs law on these variables which can be
+sampled efficiently.
+
+Take $l=\lceil C_3\log(N/\epsilon)\rceil$. For the prescribed
+accuracy and all sufficiently large sizes, $l\leq r_*$.
+List all syndrome polymers of physical weight at most $l$
+and all connected sets of perturbation indices of cardinality
+at most $l$. Both lists have polynomial size in $N,1/\epsilon$
+by the two rooted counts. The first can be generated by walking
+the bounded-degree graph to length $2C_1 l$, keeping the
+connected solutions with the indicated weight and removing
+duplicates. The second uses the ordinary connected-set count.
+
+On compatible subcollections $\cP$ of the first list and
+\emph{arbitrary} subsets $A\subseteq I$, use the positive
+weights
+\begin{equation}\label{eq:classlaw}
+ \left(\frac{p_0}{1-p_0}\right)^{|A|}
+ \exp\left[-\beta E(s(\cP))+
+      \sum_{\substack{B\subseteq A\ {\rm connected}\\1\leq |B|\leq l}}
+                        u_B(s(\cP))\right].
+\end{equation}
+This extends the logarithmic correction even to $A$ containing
+large components. In the sum, connectivity is required of
+$B$ alone. The law agrees, up to a common factor, with the
+weights of \eqref{eq:mixture} resolved by the ideal syndrome
+whenever all perturbation components and syndrome polymers
+lie within the cutoffs.
+
+The true joint distribution assigns at most $C N^{C}e^{-cl}$
+mass outside the cutoffs. For perturbation components this is
+the deletion estimate after Lemma~\ref{lem:positive}. For large
+syndrome polymers on the remaining event, erase each specified
+polymer as in Section~\ref{sec:log} and sum over its possible
+root and weight. In \eqref{eq:classlaw} the odds of adding
+a perturbation index are at most
+$(p_0/(1-p_0))\exp(\sum_{k\geq1}C^k\delta^k)$, uniformly in
+all other variables. Sequential conditioning and the connected-set
+count bound its large-component probability by $C N e^{-cl}$
+as well. Thus we can output a default state on any oversize
+component with arbitrarily small inverse-polynomial total
+cost. No rejection event depends on an unknown input state.
+
+\subsection{Mixing of a sampler with two kinds of updates}
+
+One kind of variable is an index of $I$, the other the presence
+of a listed syndrome polymer. Let $M$ be the total number of
+binary variables, namely the $|I|$ individual perturbation
+bits and one bit for each listed syndrome polymer. If there are
+no variables the sample is deterministic. The connected perturbation
+sets are only an evaluation list. At each discrete step choose a
+variable uniformly. Update it from its binary conditional law
+under \eqref{eq:classlaw}, respecting incompatibilities. The
+chain is reversible and irreducible, since one may remove all
+occupied variables and add any compatible list.
+
+\begin{lemma}\label{lem:mix}
+For sufficiently large fixed $\beta$, sufficiently small fixed
+$p_0$ and then sufficiently small fixed $\lambda$, the preceding
+chain reaches total variation error $\xi$ after
+$O(M\log(Ml/\xi))$ updates, uniformly in the cutoff $l$.
+\end{lemma}
+\begin{proof}
+Use a path distance charging one for a perturbation bit and
+$m(P)$ for a syndrome polymer. Between any two configurations
+remove the differences before adding them, giving the weighted
+Hamming distance. We verify the contraction for adjacent states.
+
+For an index $i$ the addition odds are at most a small fixed
+number $q_0$, which can be made less than one by the choice
+of $p_0$. For an allowed polymer $P$ they are bounded by
+$q_P=\exp[-(\beta\Delta-\eta)m(P)]$ by the same change estimate
+as in Section~\ref{sec:log}. Give a perturbation variable
+$x$ weight $w_x=1$ and bound $q_x=q_0$, and a polymer variable
+$x=P$ weight $w_x=m(P)$ and bound $q_x=q_P$.
+
+For a connected set $B$ let $T_B$ be the checks in its
+dependency ball in Lemma~\ref{lem:factor}. Its interaction in
+\eqref{eq:classlaw} can depend only on the set of variables
+\[
+ I_B=B\cup\{P:s(P)\text{ meets }T_B\}.
+\]
+By the rooted count, uniformly in $l$,
+\[
+ \sum_{y\in I_B} w_y q_y
+ \leq |B|q_0+|T_B|\sum_{m\geq1}m A_0^m e^{-(\beta\Delta-\eta)m}
+ \leq C(1+|B|)^{C}.
+\]
+For a variable $x$ there are at most $w_x C^k$ sets of
+size $k$ with $x\in I_B$. This uses polynomial growth of
+the dependency ball and the exponential connected-set bound,
+even for $x$ a polymer with widely separated physical sites.
+
+Couple the same update choice and the same uniform variate
+for states differing only at $x$. An update of $x$ removes
+the discrepancy. A different polymer variable $y$ can change
+availability only when $x$ is a conflicting polymer. The
+total weighted disagreement probability from all such $y$,
+before division by $M$, is bounded by
+\[
+  C w_x\sum_{m\geq1}m A_0^m e^{-(\beta\Delta-\eta)m},
+\]
+since the closed neighborhood of the entire support of $x$
+has at most $C w_x$ vertices. Make this at most $w_x/4$.
+
+When $y$ is available in both states, its log odds change by
+at most $4\sum_{B:\,x,y\in I_B}\delta^{|B|}$. On the interval
+between the two log odds the derivative of the logistic
+function is at most $q_y$. Thus the remaining weighted sum
+of possible new discrepancies is bounded by
+\[
+ 4\sum_{B:\,x\in I_B}\delta^{|B|}
+                   \sum_{y\in I_B} w_y q_y
+ \leq C w_x\sum_{k\geq1}(C\delta)^k(1+k)^C
+ \leq w_x/4 .
+\]
+Choose $\delta$ sufficiently small in Lemma~\ref{lem:small}.
+The one-step expected distance is at most
+$(1-1/(2M))w_x$. Gluing the couplings along a shortest path
+and using the triangle inequality extends the contraction
+to all pairs. Iterate against a stationary copy. The minimum
+nonzero distance is at least one and the diameter is at most $Ml$.
+For clarity the resulting bound is
+$2M\log(Ml/\xi)$ rounded up.
+\end{proof}
+
+\subsection{Evaluation and arithmetic}
+
+No oracle for a partition function is used. Determine the
+allowed syndrome directly from its history. For each needed
+$u_B(s)$ use \eqref{eq:diff}, \eqref{eq:thin} and the alternating
+log difference in Lemma~\ref{lem:small}. This needs at most
+$C^{|B|}$ subsets and matrices of dimension at most
+$2^{C|B|}$. For a given subset use only the $H_0$ terms
+touching its insertions, since the other terms commute with
+them and cancel in the sandwich. Although a check neighborhood
+can contain polynomially many sites in $|B|$, the matrices
+act on $O(|B|)$ sites. Compute the syndrome expectation of an
+operator there by expanding in Paulis and solving binary
+linear systems against the check matrix, tracking Pauli signs.
+An anticommuting Pauli has zero diagonal block. For a commuting
+Pauli in this small support, local generation implies scalar
+action. A representation using any checks gives the same
+value on realizable syndromes. The dependency estimate in
+the coupling proof only requires the existence of a local
+representation.
+
+The local matrices in \eqref{eq:diff} have Hamiltonian norm
+$O(l)$ in their exponents. Their exponentials and the inverse
+condition bounds from \eqref{eq:order} grow at most as
+$e^{C l}$. The subset counts, factors $p_0^{-|B|}$ and
+accumulated cancellation losses also cost at most $e^{C l}$
+in absolute accuracy amplification. In particular $f_T(s)\geq
+2^{-|T|}$ by deletion. These quantities are polynomial at the
+chosen cutoff. One may use rational matrix power series for
+exponentials to the required precision, and scalar logarithms
+with argument bounded away from zero by an inverse polynomial.
+An inverse-polynomial error budget per arithmetic operation,
+with a sufficiently large exponent, makes each update
+probability accurate to any specified inverse polynomial.
+Coupling exact and rounded updates by the same uniform variate
+bounds the total variation loss by the sum of these errors.
+Choose the mixing, rounding and cutoff costs each smaller
+than a sufficiently small fixed multiple of $\epsilon$.
+
+\section{From the classical sample to a coherent Gibbs state}
+\label{sec:prepare}
+
+This step is needed for noncommuting perturbations. Just sampling
+the measured checks would silently dephase the target state.
+
+Conditional on a retained $A$, use $Q=Q(A)$ and define
+$Y=\sqrt Q\,e^{-\beta H_0/2}$. The desired unnormalized
+operator is $Y^\dagger Y$, whereas the law of $s$ in
+\eqref{eq:conditional} naturally prepares $YY^\dagger$.
+Indeed start with a uniform mixture in $\Pi_s$ and form the
+state
+\begin{equation}\label{eq:conditioned}
+        \frac{\sqrt Q\,\Pi_s\sqrt Q}{f_A(s)\Tr\Pi_s}.
+\end{equation}
+Its conditional average with the full syndrome law is the
+normalized $YY^\dagger$. Errors from omitting large polymers
+are bounded on the joint ensemble, without requiring a
+uniform truncation bound for each individual $A$.
+
+For each component $\gamma$ of $A$, the operator $Q(\gamma)$
+acts on $O(l)$ qubits. There is a circuit implementing
+$\sqrt{Q(\gamma)}$ on $\Pi_s$, normalized by
+$\sqrt{f_\gamma(s)}$. This is an isometry on that subspace by
+Lemma~\ref{lem:factor}. To implement it, expand the square root
+in the local Pauli basis. Group terms by their change $u$ in
+syndrome and use a representative $E_u$ among the local Paulis.
+Two terms with the same syndrome change differ, up to phase,
+by a local centralizer, hence by a stabilizer. Their relative
+phase on $\Pi_s$ is computable from the check matrix. Thus
+on this subspace the normalized action is
+\[
+                   \sum_u a_u E_u,\qquad \sum_u|a_u|^2=1.
+\]
+The normalization follows from orthogonality of distinct
+output syndromes. Prepare a register in $\sum_u a_u|u\rangle$,
+apply the controlled $E_u$ and erase the register coherently
+by computing the change of the affected check bits relative
+to the known $s$. Checks touched by distinct components are
+disjoint. In particular the change from one component does
+not interfere with uncomputing the label of another. One may
+prepare all labels for the original $s$ and apply the
+controlled Paulis before any uncomputation. This implements
+\eqref{eq:conditioned} without postselection.
+
+Write $H_\gamma$ for the sum of original terms touching
+the support of $Q(\gamma)$. Enlarge the graph collars as in
+Section~\ref{sec:expansion} so these neighborhoods are
+disjoint for distinct components. All remaining terms of
+$H_0$ commute with every factor. Form the ordinary polar
+decompositions
+\[
+ Y_\gamma=\sqrt{Q(\gamma)}\,e^{-\beta H_\gamma/2}
+             =U_\gamma |Y_\gamma|.
+\]
+Each $U_\gamma$ is unitary, since the factors are invertible.
+The polar unitary of $Y$ is $\prod_\gamma U_\gamma$ by the
+commutation just noted. Applying its inverse converts
+$YY^\dagger$ to $Y^\dagger Y$, as required.
+
+The local matrix square roots, inverses and polar factors
+can be computed at polynomial cost. For instance the squared
+singular values lie in $[e^{-C l},e^{C l}]$ by the norm and
+deletion bounds. Uniform polynomial approximants on this
+interval suffice for inverse square roots after rescaling,
+or one may use a convergent matrix iteration. Local isometries
+on $O(l)$ qubits can be synthesized by ordinary two-level
+unitary elimination to inverse-polynomial accuracy. One
+need not divide by a small individual $a_u$ when preparing
+the normalized vector. Keep labels for all possible local
+syndromes and use a unitary extension of the column, or
+discard amplitudes below a suitably small inverse-polynomial
+threshold in the polynomial list, renormalizing and charging
+their norm to the error. The number of factors is polynomial.
+A sum of the individual trace norm errors suffices. The
+initial stabilizer space mixture can be prepared by Gaussian
+elimination and a random logical basis state.
+
+These steps prepare $\tau$ before the unknown qubit is needed.
+Apply the ideal decoding circuit, discard its logical register,
+insert the unknown input and undo decoding. Partial trace,
+unitary coding and all later physical channels are contractive,
+including in the presence of the untouched reference.
+This completes the algorithm and the proof of
+Theorem~\ref{thm:thermal}.
+
+
+\section{Which geometric input is needed?}
+\label{sec:weld}
+
+We describe the application to the spatially prescribed
+three-layer hierarchy in Hayden's Part I \cite{hayden}.
+It is conditional on the geometric and homological statements
+of that preprint, identified below. We use neither a
+positive-temperature perturbation theorem nor an efficient
+thermal initialization theorem from that work.
+
+Take the alternating pair of steps with fixed magnification
+$\Lambda$ per half step. Use the two CSS syndrome sectors
+together. At the cleaned half step, Theorem 4.3(i) of
+\cite{hayden} contracts the realizable syndrome weight
+by $16/27$. The cylinder and star cleaners in its Section 4
+are functions of the input signs on a bounded number of
+bounded-size gadgets. Fix all choices and ties locally, using
+zero for an empty input. The cleaning identity preceding
+that theorem leaves exactly the tripled coarse signs on the
+check gadgets. Thus the second equation of \eqref{eq:lift}
+holds with $T$ the diagonal tripling and $c$ the net cleaner.
+Equation (18) of Proposition 3.7 there gives the first
+equation with its degree-one lift. Local choices on unrealizable
+patterns may be filled in arbitrarily, keeping the stated
+neighborhoods. We do not require contraction on those patterns.
+
+In the other half step the sector is projected rather than
+cleaned. The degree at the syndrome end of the complex is now
+the dual of the opposite end in the primal reduction. The
+projection is the sum modulo two on the disjoint owner fibers,
+as described after Theorem 4.3. Its weight is nonincreasing.
+For precision, take the transpose of the opposite retraction
+with degrees reversed when required. In notation
+$\iota,\pi,\Sigma$ for the resulting chain maps and homotopy,
+the projection is $\pi$ on syndromes. Use $\iota$ on qubits
+and syndromes for $B,T$. Specifically the projected sector of a
+primal replacement has $R=(\widetilde\iota^0)^{\mathsf T}$,
+$T=(\widetilde\pi^0)^{\mathsf T}$,
+$B=(\widetilde\pi^1)^{\mathsf T}$ and
+$c=(\Sigma^1)^{\mathsf T}s$ in the source notation.
+At the terminal degree the outgoing
+differential vanishes, so Eq.~(17) of Proposition 3.7 gives
+\[
+                   s=\iota\pi s+D\Sigma s .
+\]
+Use $c=\Sigma s$ here. This identity is needed even if the
+decoder of interest uses only a parity projection in that
+step. A weight estimate alone would not ensure that each
+connected component is realizable.
+
+For successive steps with labels $1,2$ in fine-to-coarse
+order, use
+$B=B_1B_2$, $T=T_1T_2$ and $c=c_1+B_1c_2$.
+The alternating pair therefore has
+$\lambda_{\rm s}=27/16$ in both sectors. The bounded
+geometry and the support estimates of Proposition 3.7 give
+the fixed displacement and degree bounds for the maps
+and their transposes, since $\Lambda$ is fixed. Theorem 3.9
+and Proposition 3.3 give local check generation with a linear
+dilation up to $R_*=\Lambda^{2k}$ on the family with
+$2k+2$ half steps. The last two half steps can be treated
+as a bounded base. Rounding the embedding to a lattice
+of bounded occupancy changes the range constants only.
+For the extra slots in Definition 5.6(a) of \cite{hayden},
+retain their independent $Z$ pins as physical checks. Correct
+violated pins with $X$ at level zero, discard these bits on
+reduction and extend $B,T$ by zero in the added coordinates.
+The lift and contraction identities then include the pins.
+
+With $b=\Lambda^2$ and $h=k-h_0$ for a sufficiently large
+constant $h_0$, \eqref{eq:scale} holds with
+\[
+ w_*=\Omega\left(L^{\log(27/16)/(2\log\Lambda)}\right),
+ \qquad L=\Lambda^{2k+4}.
+\]
+The preparation statement takes an explicit valid hierarchy
+as input, including the embeddings, incidence maps and
+cleaner tables. It does not search for an embedding or prove
+its existence without the cited hypotheses. A fixed
+magnification can give very large degrees and exponents in
+our polynomial running time. We make no claim of competitive
+hardware cost.
+
+\subsection{Relation to other approaches}
+
+The starting code constructions and the use of decoding
+across scales come from \cite{bdl,hayden}. Yuan \cite{yuan}
+optimizes related parameters using different scale choices.
+A varying magnification, an increasing seed size or a
+nonuniform neighborhood bound can change our connected-set
+count. We make no application to that setting without verifying
+the constants. A Peierls argument based on removable witnesses
+and multiscale changes of the interaction also appears in the
+classical construction of \cite{classical}. Our connected
+objects are solutions of a constraint system on a history of
+violations. Deleting an arbitrary subset of a witness would
+not suffice.
+
+Hayden's Section 8.2 previews a separate result on joint
+thermal and perturbative stability. The preview discusses
+the cancellation of distant imaginary-time fluctuations,
+using local check generation. We give a direct argument here
+at any one sufficiently low fixed temperature. The additional
+algorithmic issue is how to sample a positive ensemble and
+turn it into the correct \emph{coherent} Gibbs state. We have
+not verified the contents or publication status of a separate
+Part II, and do not claim priority for the physical conclusion.
+
+Stability of thermal quantum order under perturbations has
+also been established under conditions involving local
+removal of small excitations and related soundness bounds
+\cite{liu,yin,deroeck}. We do not infer those conditions
+from contraction. Conversely our history assumption is an
+additional hypothesis, and our perturbation threshold is not
+uniform as temperature tends to zero. Efficient equilibration
+within a logical sector for some code families
+\cite{berg} is a distinct approach to initialization.
+Positive decompositions and cluster methods are also important
+in other temperature and interaction regimes
+\cite{bakshi,monte}. Here the perturbation expansion is around
+a correlated low-temperature reference, and the output must
+retain the coherences of the Gibbs operator.
+The sampler in Section~\ref{sec:sampler} is an artificial
+classical chain with potentially extended updates. Its mixing
+bound is not a statement about passive cooling, including
+for the unperturbed welded model.
+
+Finally, none of the hypotheses constructs a single
+translation-invariant microscopic cell for the hierarchy.
+The periodic stabilizer obstruction in \cite{screening}
+in fact prevents such a direct periodic realization with
+a complete local bath. A spontaneously generated controller
+would require additional arguments about its equilibrium
+and dynamical influence on the data \cite{domains}.
+
+
+\section{Finite checks and limitations}\label{sec:finite}
+
+The following tests use \texttt{src/polymer.py}. They check
+the algebra of the proposed methods independently of any
+large-scale code construction.
+
+\paragraph{Connected components.}
+In the example of Figure~\ref{fig:history} take the syndrome
+map to be identity at each step. Use majority for $R_j$ on
+each group of three, repetition for both lifts, and
+$c=s+T_jR_j(s)$. This contracts by at least two. We formed
+all 512 histories on nine input signs. The graph has 133
+distinct connected nonempty solutions. Independently
+recombining these without overlap or adjacency gave each of
+the 512 histories once. With six choices of costs the
+partition sum over collections agreed with the product formula
+to within $2\cdot10^{-13}$. Here the signs are independent
+and there is no quantum protection.
+
+\paragraph{Six spins.}
+The four commuting face checks of \cite{cooling} are
+$IXXX$, $XIYY$, $YYIZ$ and $ZZZI$. Add two pinned spins $a,b$ with checks $Z_a,Z_b$. All penalties
+in \eqref{eq:H} are one. The perturbations are $0.003$ times the
+five operators
+\[
+ \frac{X_1+0.4 Z_1}{\sqrt{1.16}},\qquad
+ Y_1,\qquad X_a,\qquad Y_a X_b,\qquad Y_b .
+\]
+Use $\beta=1.6$ and $p_0=0.18$. These parameters are a
+finite algebra test, outside any claim of asymptotic
+threshold certification. The perturbation graph
+consists of an edge and a three-vertex path. All nonzero
+syndromes of the four-face subsystem are treated as mutually
+incompatible, with the two pin signs independent. We
+verified the needed projected scalar identity on every
+component directly. We used 32 subsets of terms and 32
+syndromes, reconstructing 2,048 conditional columns including
+both logical inputs. The least generalized eigenvalue of a
+one-index addition relative to the smaller positive matrix
+was $0.96051$.
+
+\begin{table}[tbp]
+\centering
+\caption{Six-spin preparation. Matrix errors are Frobenius
+norms. The reconstruction error uses the unnormalized thermal
+operator divided by its Frobenius norm. The ablations use
+normalized states.}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Test & Error or change\\
+\midrule
+Full thermal reconstruction & $5.55\times10^{-15}$\\
+Omit inverse polar unitary & $2.34\times10^{-3}$\\
+Dephase the ancillary syndrome marginal & $3.08\times10^{-3}$\\
+Coherent encoding and decoding with a reference & $1.01\times10^{-16}$ or less\\
+\bottomrule
+\end{tabular}
+\label{tab:prepare}
+\end{table}
+
+For the intermediate unnormalized matrices, the largest
+factorization residual was $5.25\times10^{-10}$ or less,
+including the subtraction and rescaling in \eqref{eq:thin}.
+We formed all 1,024 states of the joint classical sampler.
+The Frobenius norm of the difference between the stationary
+flow and its transpose was below $10^{-16}$. From empty
+variables, total variation distance after 16, 64 and 128
+single-variable updates was respectively $0.16745$,
+$0.0043825$ and $0.00003764$. This uses a full transition
+matrix at the finite size, without trajectory fitting.
+The test of the inverse polar step in Table~\ref{tab:prepare}
+uses local polar factors computed separately from the global
+factor. A further 36 two-spin filtered baths with noncommuting
+interactions and real-time rotations had KMS and stationarity
+residuals below $10^{-13}$.
+
+\paragraph{Limitations.}
+These tests do not implement a three-dimensional welded
+sample. The asymptotic statement is a theorem with the explicit
+hypotheses of Section~1. Its algorithm takes the perturbed
+Hamiltonian as input. The ideal decoder is unchanged, but the
+prepared auxiliary state can depend on the perturbation. A
+fixed initial state that tolerates completely unknown extensive
+perturbations would require an additional argument. Neither
+the gate count polynomial nor the time exponent here should
+be used as a near-term engineering forecast.
+
+\paragraph{Research record.}
+This preprint was developed in an AI-assisted research session.
+Fresh model contexts separately examined the internal theorem
+and the applicability of the external hypotheses. The finite
+checks, these readings and the mathematical arguments presented
+here do not constitute human peer review.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{bdl} S. Balasubramanian, M. Davydova and T.-C. Lin.
+A passive self-correcting quantum memory in three dimensions. \arxiv{2605.10943}.
+\bibitem{hayden} P. Hayden. Robust passive quantum memory in three dimensions, Part I. Thermal and zero-temperature perturbative stability. \arxiv{2611.21749}, version 1.
+\bibitem{chen} C.-F. Chen, M. J. Kastoryano and A. Gily\'en.
+An efficient and exact noncommutative quantum Gibbs sampler. \arxiv{2311.09207}.
+\bibitem{guo} J. Guo, O. Hart, C.-F. Chen, A. J. Friedman and A. Lucas.
+Designing open quantum systems with known steady states. Davies generators and beyond. \arxiv{2404.14538}.
+\bibitem{ding} Z. Ding, B. Li and L. Lin. Efficient quantum Gibbs samplers with Kubo--Martin--Schwinger detailed balance condition. \arxiv{2404.05998}.
+\bibitem{lr} B. Nachtergaele and R. Sims. Lieb--Robinson bounds in quantum many-body physics. \arxiv{1004.2086}.
+\bibitem{yuan} A. C. Yuan. Almost optimal self-correcting quantum memories in $D\geq 3$ dimensions. \arxiv{2612.02133}.
+\bibitem{classical} S. Balasubramanian, M. Davydova, T.-C. Lin and R. Thorngren. A thermally and perturbatively stable classical spin model in two dimensions. \arxiv{2610.22548}.
+\bibitem{liu} J. Liu, D. Ma and J. Fang. Robust quantum memory in thermal equilibrium. \arxiv{2611.36879}.
+\bibitem{yin} C. Yin, Y. Li, V. Khemani and T. Rakovszky. Provably stable quantum thermal phases of matter. \arxiv{2612.17294}.
+\bibitem{deroeck} W. De Roeck, A. Lucas and N. Vandenbosch.
+Robust thermal topological order in sound quantum codes. \arxiv{2612.17064}.
+\bibitem{berg} T. Bergamaschi, R. Gheissari and Y. Liu.
+Rapid mixing for Gibbs states within a logical sector. A dynamical view of self-correcting quantum memories. \arxiv{2507.10976}.
+\bibitem{bakshi} A. Bakshi, A. Liu, A. Moitra and E. Tang.
+High-temperature Gibbs states are unentangled and efficiently preparable. \arxiv{2403.16850}.
+\bibitem{monte} J. S\'anchez-Segovia and \'A. M. Alhambra.
+Efficient quantum Monte Carlo through cluster expansions. \arxiv{2610.03893}.
+\bibitem{screening} Thermal screening of quantum information in three-dimensional Pauli crystals. Companion manuscript (2026).
+\bibitem{domains} Quantum storage across thermal domains and the limits of a periodic controller. Companion manuscript (2026).
+\bibitem{cooling} A sharp cooling exponent and an exact readout for a four-qubit quantum memory. Companion manuscript (2026).
+\end{thebibliography}
+\end{document}
