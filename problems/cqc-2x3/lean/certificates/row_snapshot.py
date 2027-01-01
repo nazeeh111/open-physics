@@ -49,7 +49,8 @@ def inspect(archive=None):
                   re.fullmatch(re.escape("'"+n+"' depends on axioms: ")+
                                r"\[propext(?:, Classical.choice)?(?:, Quot.sound)?\]", line), n)
         for imp in re.findall(r"^import CQC\.(\w+)$", body, re.M):
-            check(imp in {"RowIntervals", "RowParts", "ActiveMatrix", "SplitBlocks", "ParsedDisk"} or imp in entries, imp)
+            check(imp in {"RowIntervals", "RowParts", "ActiveMatrix", "SplitBlocks", "ParsedDisk",
+                          "SeriesCheckpoint", "SingleTail", "ContactCheckpoint"} or imp in entries, imp)
         if m[3] or m[1] == "RowDone":
             continue
         side = m[1][5:]
@@ -125,8 +126,9 @@ def write(p, text):
 
 def readers(data,names):
     """Optional reading lemmas required by the selected numerical proofs."""
-    return ["ParsedDisk"] if any(
-        "import CQC.ParsedDisk\n" in data["proofs"][n]["source"] for n in names) else []
+    docs=[data["proofs"][n]["source"] for n in names]
+    return [m for m in ("ParsedDisk","SeriesCheckpoint","SingleTail","ContactCheckpoint")
+            if any("import CQC."+m+"\n" in text for text in docs)]
 
 
 def render(data, saved, dest):

@@ -218,6 +218,12 @@ def stages(i, entry, *, original=False, previous_plan=False, single_step=False, 
     theorem is replaced by an axiom or a precomputed truth value.
     """
     for stage, (name, source) in enumerate(unsplit(i, entry, previous_plan=previous_plan)):
+        if 992 <= i < 1272 and stage < 2 and single_step and repair:
+            from tail_checkpoints import choices, generate
+            if "MD"[stage] in choices(i,entry):
+                for unit,text in generate(i,entry,stage):
+                    yield stage,unit,text
+                continue
         if stage == 1 and single_step and repair:
             from typed_frontier import ACTIVE, make as typed_make
             if i in ACTIVE:
@@ -439,6 +445,9 @@ def main():
     if any(i < 992 and "M" in config.get("only", {}).get(str(i), "MD")
            for i in config["addresses"]):
         load_blocks(out, lib)
+    if config.get("series"):
+        from tail_checkpoints import install
+        install(out,lib)
     stage = out.parent/("inputs-"+str(args.index))
     stage.mkdir()
     run_table.generate(stage)
