@@ -1,0 +1,1493 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.32in,vmargin=1.125in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{203D54}
+\definecolor{Sea}{HTML}{006959}
+\definecolor{Brick}{HTML}{9C3D29}
+\definecolor{LineGrey}{HTML}{586A73}
+\tikzset{figuretext/.style={font=\small\sffamily,text=Ink,inner sep=1.5pt}}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={The fourth-order response of the two-copy quantum cloning game}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\hs}[1]{\lVert#1\rVert_2}
+\newcommand{\op}[1]{\lVert#1\rVert_{\mathrm{op}}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\tf}{\mathrm{tf}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\loss}{\mathcal E}
+\newcommand{\tfm}{\mathcal M}
+\newcommand{\hta}[1]{\widehat{#1}}
+\newcommand{\et}{\varepsilon}
+\newcommand{\CP}{\mathfrak C}
+\newcommand{\trtwo}{\operatorname{tr}_2}
+\title[The fourth-order response in two-copy cloning]{The fourth-order response of the\\ two-copy quantum cloning game}
+\author{Nazeeh Abdul-Hadi}
+\date{January 2027}
+\keywords{Quantum cloning game, Bell projection, degenerate perturbation,
+semidefinite optimization, noncommuting rotations}
+\begin{document}
+\begin{abstract}
+In two-copy quantum cloning, a three-cycle strategy is known
+to be locally optimal. We compute the fourth-order loss for
+matrix-valued qubit rotations of one player's gates, with
+arbitrary second-order corrections. The state and the other
+player's channels are optimized. A semidefinite program gives the
+coefficient, including at singular limiting covariances. We
+identify the exact cost of a constraint on an unused label and
+give an example where omitting it changes the answer. When
+the gate corrections are also optimized, coupling invariant
+summands cannot improve on the best summand. All finite matrix
+checks use exact arithmetic. The unrestricted global value
+remains open.
+\end{abstract}
+\maketitle
+
+\section{A change of gates with no quadratic loss}\label{sec:intro}
+
+A referee keeps two qubits and sends a shared uniform two-bit
+question to Alice and Bob, independently of the state. Each returns
+two qubits by a local quantum channel with no communication.
+At each position the referee pairs the retained qubit with Alice's
+output for bit zero and with Bob's output for bit one. Both
+projections onto $(|00\rangle+|11\rangle)/\sqrt2$ must pass.
+The players may couple the two wires. The initial state and the
+referee's marginal are arbitrary.
+
+This is the two-fold repetition~\cite{NF} of the game of
+Colisson Palais, Escol\`a-Farr\`as and Speelman~\cite{CES}. Put
+\[
+ 5<s<6,\qquad s^3-2s^2-17s+2=0,\qquad
+ w_*=\frac{4+s}{16}=0.5748151562\ldots .
+\]
+A three-cycle strategy attains this score~\cite{Xiang,Patel}.
+Peng~\cite{Binary} credits skippyssk with the construction.
+The unrestricted value remains open. The upper bound
+in~\cite{Orbits} is $0.57488965882107157466$.
+
+\subsection{The local question}
+Use the coordinates of Bob's response to $11$ for his input.
+It consists of a two-bit address, a private bit and a multiplicity
+space $M=\mathbb C^m$. At $p=01$ and $q=10$ specify his response
+by an inverse unitary $F_i$. It maps a tested bit $v$, a free
+label $l=0,1,2,3$ and $M$ into this input. The actual response
+uses $F_i^*$ and sends the tested bit. The untested output is
+irrelevant. No response of Bob's enters at $00$.
+Let $w(F)$ be the optimum with this Bob pair fixed and
+\emph{every} finite Alice system, both her responses at the mixed
+questions, her endpoint channel and the initial state free.
+
+The base inverse gates $F_i^0$ send $4v+l$ to the entries of
+the lists
+\begin{equation}\label{eq:base}
+     F_p^0=(0,5,3,1,2,7,4,6),\qquad
+     F_q^0=(0,3,5,1,4,7,2,6),
+\end{equation}
+with the private bit last. Fixed matrices carry an implicit
+identity on $M$. Peng~\cite{Local} proved that $w(F)\le w_*$
+in a full operator-norm neighborhood of this pair, of radius
+independent of $m$, and characterized equality. Peng's earlier
+fourth-order test~\cite{Fourth} establishes a strict cost of
+noncommuting rotations, and the spin family in~\cite{Spin,Local}
+has matching bounds up to constant factors. We ask for the
+\emph{coefficient} after optimization.
+
+\subsection{The paths}
+Use the following five skew-Hermitian generators on the address,
+with superscripts for the sites of the Pauli matrices,
+\[
+ D_1=\mathrm i X^{(1)},\quad D_2=\mathrm i Y^{(1)},\quad
+ D_3=\mathrm i Z^{(1)},\quad D_4=\mathrm i X^{(2)},\quad
+ D_5=\mathrm i Y^{(2)} .
+\]
+Take any Hermitian $H_1,\ldots,H_5$ on $M$. Write
+$O=\exp(\et\sum_a D_a\otimes H_a)$ and let $V_j$ be the
+exponential using only the generators at site $j$, acting on
+one bit and $M$. Let $j_i$ be Bob's tested site at $i$,
+and $k_i$ Alice's. We study
+\begin{equation}\label{eq:path}
+  F_i(\et)=O F_i^0 V_{j_i}^* \exp(\et^2 Y_i),\qquad Y_i^*=-Y_i .
+\end{equation}
+The two $Y_i$ on the input bit, label and $M$ are otherwise
+unrestricted. Each factor acts as the identity on the unlisted
+registers. Thus $j_p=k_q=2$ and $j_q=k_p=1$.
+The omitted sixth scalar rotation is redundant in the local
+coordinates of~\cite{Local}. When the $H_a$ commute and $Y_i=0$,
+each common eigenspace simply undergoes a change of qubit frames.
+
+\begin{theorem}\label{th:leading}
+For every fixed $m,H,Y$, there is an expansion
+\begin{equation}\label{eq:main}
+ w_*-w(F(\et))=\frac{\et^4}{16m d_*}\,\mathfrak p(H,Y)
+                     +O_{H,Y}(|\et|^5),\qquad
+ d_* =4+\frac8{s^2}+\frac{64}{(s-1)^2}.
+\end{equation}
+The number $\mathfrak p(H,Y)$ is the attained minimum in
+\eqref{eq:sdp}. Its data involve only the first four Taylor orders
+at zero. Feasible points give physical strategies matching their
+coefficients up to the indicated error.
+\end{theorem}
+
+The error constant can depend on the tuple. For two natural
+choices there is a smaller formula. Define
+\begin{equation}\label{eq:modes}
+ \begin{aligned}
+ p_{\rm fixed}(H)&=\mathfrak p(H,0),&
+ p_{\rm free}(H)&=\inf_{Y_i^*=-Y_i}\mathfrak p(H,Y),\\
+ c_\circ(H)&=\frac{p_\circ(H)}{16m d_*},&
+ \circ&\in\{\text{fixed},\text{free}\}.
+ \end{aligned}
+\end{equation}
+Thus $c_\circ$ is measured in probability units. In the free
+case we choose the second-order changes after taking the
+coefficient. We make no assertion about paths on which $Y$
+diverges with $\et$.
+
+\begin{theorem}\label{th:split}
+The infimum in~\eqref{eq:modes} is attained.
+For any orthogonal decomposition of $H$ into irreducible tuples
+$H^{(r)}$, both choices satisfy
+\begin{equation}\label{eq:min}
+               c_\circ(H)=\min_r c_\circ(H^{(r)}).
+\end{equation}
+On an irreducible tuple the value is given by
+Theorem~\ref{th:cost} and
+\begin{equation}\label{eq:strict}
+ p_\circ(H)\ \ge\
+ 3\sum_{1\le a<b\le5}\hs{[H_a,H_b]/(2\mathrm i)}^2 .
+\end{equation}
+In particular $c_\circ(H)=0$ exactly when the five matrices
+have a common eigenvector.
+\end{theorem}
+
+Here $\hs{\cdot}$ is the Hilbert--Schmidt norm. Irreducibility
+means the only matrices commuting with all the $H_a$ are scalars.
+In the fixed case~\eqref{eq:min} follows from the block structure
+of the gates. In the free case the $Y_i$ may couple any two
+summands. We will show why these couplings cannot pay for a
+constraint at the unused label more cheaply than a change
+within a single summand.
+
+\lead{How to read the proof.}
+Sections~\ref{sec:fixed}--\ref{sec:proof} derive the expansion
+and explain the block orders in Figure~\ref{fig:blocks}.
+Sections~\ref{sec:smaller} and~\ref{sec:price} isolate the
+additional cost of the unused label. Section~\ref{sec:split}
+proves the direct sum rule. Explicit examples follow in
+Section~\ref{sec:examples}. We collect the finite calculations
+in Section~\ref{sec:checks}.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[every node/.style={figuretext},x=1cm,y=1cm]
+ \foreach \x in {0,...,3}{
+   \node at (-.2+\x,1.61) {$\x$};
+   \node at (-1.06,.91-\x) {$\x$};
+ }
+ \foreach \r in {0,...,3}{
+   \foreach \c in {0,...,3}{
+     \pgfmathtruncatemacro{\ord}{2*(\r==3) + 2*(\c==3)}
+     \ifnum\ord=4
+       \def\hue{Brick}
+     \else
+       \ifnum\ord=2\def\hue{Sea}\else\def\hue{Ink}\fi
+     \fi
+     \path[fill=\hue!9,draw=white,rounded corners=.8pt]
+       (\c-.68,.43-\r) rectangle (\c+.28,1.39-\r);
+     \node[text=\hue] at (\c-.2,.91-\r) {$\et^{\ord}$};
+   }
+ }
+ \node[anchor=west,font=\sffamily\bfseries\small] at (3.75,.99) {First possible order};
+ \node[anchor=west] at (3.75,.29) {The three occupied labels};
+ \node[anchor=west] at (3.75,-.15) {have amplitudes of order one.};
+ \node[anchor=west,Sea] at (3.75,-.89) {The new row starts at order two.};
+ \node[anchor=west,Brick] at (3.75,-1.68) {Its own Gram starts at order four.};
+ \draw[Brick,->] (3.8,-1.93)--(2.98,-2.08);
+\end{tikzpicture}
+\caption{Each square is a block of the mixed covariance for one
+branch, indexed by Bob's free labels. A block joining the unused
+label to itself is invisible to the first derivative of the Gram
+equations. We give an example where imposing that block strictly
+increases the optimized loss.}
+\label{fig:blocks}
+\end{figure}
+
+\section{A comparison at fixed Bob gates}\label{sec:fixed}
+
+Use complex Hilbert spaces and the real inner product
+$\ip UV=\Re\tr U^*V$ on matrices. We write $\hs{\cdot}$ for
+the Hilbert--Schmidt norm, with no normalization of the trace.
+A list uses the sum of the squared norms of its members.
+The estimates in this section are uniform in the auxiliary spaces.
+
+\subsection{The exact constraint}
+We recall the reduction of~\cite{J}, including its normalization.
+Let $N$ be an arbitrary finite space. Use a matrix
+\[
+ z:N\longrightarrow\mathbb C^{64}\otimes M,\qquad
+             z=(z_{aik l})_{a,i,k,l}
+\]
+in blocks $N\to M$. Here $a$ is Alice's two-bit address,
+$i=p,q$, $k=0,1$ is her inserted bit, and $0\le l<4$.
+For a given $i$ arrange the same blocks into $B_i(z)$ with
+row $(k,l)$ and column $a$. The condition is
+\begin{equation}\label{eq:Gram}
+   B_i(z)B_i(z)^*=I_2\otimes G_i
+   \quad\text{for some }G_i\succeq0,\qquad i=p,q .
+\end{equation}
+Call such $z$ feasible. All blocks are allowed to be rectangular.
+
+Define $R_F$ by
+\[
+ (R_F z)_{uv,a}= F_{p,v} z_{a,p,u}+ F_{q,u}z_{a,q,v},
+ \qquad F_{i,v}=F_i(|v\rangle\otimes I).
+\]
+In this formula $z_{a,i,k}$ stacks the four free-label blocks.
+The output indices after $uv,a$ are Bob's address and private bit.
+For an array $y$ in the output space let $E_0$ contract the
+referee address with Alice's and let $E_3$ contract it with
+Bob's. The contraction sums the four matching entries. In both
+arrays left over, put the remaining address before the private bit.
+For $h>2$ define
+\begin{align}
+ T_h&=I+\frac{E_0^*E_0}{h}
+        +\frac{(E_3+E_0/h)^*(E_3+E_0/h)}{h-1/h},\notag\\
+ H_h(F)&=R_F^*T_h R_F-2I,\qquad
+ \loss_h(z,F)=\frac h2\hs z^2-\ip z{H_h(F)z}.\label{eq:loss}
+\end{align}
+
+\begin{lemma}\label{lem:criterion}
+The inequality $w(F)\le(4+h)/16$ is equivalent to
+$\loss_h(z,F)\ge0$ on all feasible $z$.
+For $5\le h\le6$ one has
+\begin{equation}\label{eq:slope}
+ \tfrac12\hs z^2\le \partial_h\loss_h(z,F)\le C\hs z^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed measurements, add four vectors from the four passing
+subspaces. The product of this addition map with its adjoint is
+the sum of the four passing projections. Thus the best score
+is the supremum of the squared norm of the sum divided by four
+times the sum of the four squared norms.
+Purification and unitary dilation put the finite channel game
+in this form. One can embed all the input spaces in common
+larger spaces and complete each isometry independently.
+
+In the mixed branches insert Alice's tested bit by two
+isometries with orthogonal ranges. In her endpoint coordinates,
+the two sets of free columns, indexed by $l$ and a basis of $M$,
+therefore have equal Gram matrices and orthogonal ranges.
+Writing their entries as rows instead of columns gives
+\eqref{eq:Gram}. Conversely two sets with these Grams are
+isometric images of one list in orthogonal subspaces. Complete
+the two isometries to the columns of a unitary, padding $N$
+if needed. Do this separately for $p,q$. The sum of the two
+mixed vectors is $R_F z/2$ and their squared norms add to
+$\hs z^2/2$.
+
+The endpoint insertions are $E_0^*/2,E_3^*/2$ and have mutual
+overlap $I/4$. Subtract four times the squared norm of the
+sum from $(4+h)$ times the total squared norms. The endpoint
+variables have cost matrix
+$\left(\begin{smallmatrix}h&-1\\-1&h\end{smallmatrix}\right)$
+and linear term $-2$ times the pairing with $(E_0,E_3)R_F z$,
+where the pair denotes a column. Minimizing gives~\eqref{eq:loss}.
+The derivative estimate follows by differentiating this inverse
+matrix, since $\op{E_j}=2$ and $\op{R_F}\le2$.
+\end{proof}
+
+\subsection{The base point}
+Put $T=T_s$ and $R=R_{F^0}$. For a pair of Hermitian
+matrices $Z_i$ on $k,l,M$ with $\tr_k Z_i=sI$, write
+$\calD(Z)$ for their direct sum repeated over the address $a$.
+The matrix
+\[
+        S=\calD(Z)-H_s(F)
+\]
+represents the loss at $s$ on all feasible $z$, by~\eqref{eq:Gram}.
+The following base data are from~\cite[Section~4]{J}.
+
+Use both charges
+\begin{align*}
+ Z_i^0 &= \tfrac s2 I+\alpha(P_0+P_5-P_1-P_4)+
+                        \beta(S_{07}+S_{35}),\\
+ \alpha&=\frac{4+10s+2s^2}{4s(s-1)},\qquad \beta=\frac4{s-1}.
+\end{align*}
+Here $P_u$ selects coordinate $u=4k+l$ and
+$S_{uv}=|u\rangle\langle v|+|v\rangle\langle u|$.
+Set $S_0=\calD(Z^0)-H_s(F^0)$ and $t=2/s$. Define the two columns of
+$K$ for $e=0,1$ by
+\begin{equation}\label{eq:K}
+ (K_e)_p=\sum_k |(k,e),k,e\rangle+
+       t|(e,1-e),1-e,2\rangle .
+\end{equation}
+Exchange the two address bits for $q$.
+Then
+\[
+ K^*K=\sigma I,\qquad \sigma=4+2t^2,\qquad
+ S_0 K=0,\qquad S_0+KK^*/\sigma\succ I/10 .
+\]
+Both $E_0 R K$ and $E_3 R K$ have entries $4$ at the two
+(row, column) pairs $(0,0),(7,1)$ and zero elsewhere, before
+tensoring with $I_M$. Differentiating~\eqref{eq:loss} therefore
+gives $m d_*$ at $h=s,z=K$. These facts can be checked on the
+fixed matrices alone.
+
+\section{Following a physical pair of columns}\label{sec:move}
+
+We now construct the small matrices from which the coefficient
+is obtained. Write $\trtwo$ for the partial trace over the two kernel labels.
+For a series $B$ write $B_j=[\et^j]B$ for its
+Taylor coefficient, including the factorial denominator. A
+superscript $\top$ denotes an ordinary transpose. For $P$ on
+$M$ write $\hta P=I_2\otimes P$ on the column space of $K$,
+and use $P L$ to multiply every private block of an array $L$
+on the left.
+
+\subsection{A reference that stays feasible}
+Let $A_i^0$ be the permutation of the other branch in
+\eqref{eq:base}. Set
+\begin{align}
+ A_i^{\rm A}(\et)&=O(\et,H^\top)\,A_i^0 V_{k_i}(\et,H^\top)^*,
+     &\alpha_l&=(1,1,t,0)_l,\notag\\
+ L_{aikl,e}(\et)&=\alpha_l\left((A_i^{\rm A}(\et))_{ae,kl}\right)^\top .
+                                                         \label{eq:ref}
+\end{align}
+Here Alice uses the tuple of individual transposes $H_a^\top$.
+The last transpose in~\eqref{eq:ref} is on a private block.
+Thus $L(0)=K$. For every matrix $X$ on $M$, the array $X L$
+is feasible. Indeed its flattening is
+\[
+  B_i(X L)=(I_2\otimes\diag(\alpha_l)\otimes X)(A_i^{\rm A})^\top .
+\]
+The transpose here is on the whole unitary.
+Every row with free label $3$ vanishes. We call this the
+unused label and denote it by $J$.
+
+For the first-order bit change let $P_i$ be the sum of
+$\overline{D_a^{\rm bit}}\otimes H_a$ over generators acting at
+site $k_i$, on the inserted bit. The overline conjugates only
+the physical generator. Use
+\begin{equation}\label{eq:Z}
+ Z_i=Z_i^0+\et[P_i,Z_i^0],\qquad
+ S=\calD(Z)-H_s(F(\et)),\qquad B=S L,\qquad A=L^*S L .
+\end{equation}
+The partial trace of the commutator is zero since $Z_i^0$
+is scalar on $M$. The letters $A,B$ without a branch subscript
+hereafter denote these two series, with $A_j,B_j$ their
+coefficients. We distinguish the flattening by writing its
+argument explicitly.
+
+\begin{lemma}\label{lem:orders}
+One has
+\[
+ L^*L=\sigma I+O(\et^2),\qquad
+ B=O(\et^2),\qquad A=O(\et^2),\qquad
+ \trtwo A_2=0 .
+\]
+If $P=P^*$ commutes with all $H_a$, then
+$\tr(A_3\hta P)=0$.
+\end{lemma}
+
+\begin{proof}
+Through first order each identity linear in the angles can be
+checked with scalar rotations. In that case $L$ is $K$ rotated
+on the address by $O$ and on Alice's inserted bit by
+$\overline V_{k_i}$. The output of $R_F$ rotates on the referee
+by $\bar O$ and on both physical addresses by $O$. Consequently
+$T$ is invariant by the two Bell contractions. Conjugating the
+base charges on the inserted bit gives precisely~\eqref{eq:Z}
+through first order, proving the first three assertions. The
+matrix $Y_i$ only enters in order two.
+
+Take $X=I+\et H_0$ with $H_0=H_0^*$. We claim that
+\begin{equation}\label{eq:vanish}
+           \loss_s(X L,F(\et))=O(\et^4).
+\end{equation}
+First take $Y=0$. Interchanging the players exchanges $p$ and
+$q$ and the endpoint contractions. It transposes $X$ and
+each $H_a$ in the expression for the loss. To see this directly,
+each private block of the raw mixed sum is a sum of products
+of a Bob block, $X$ and the transpose of an Alice block, weighted
+by the same $\alpha_l$ on both branches. Transposition reverses
+these three factors and exchanges the private bit indices.
+The metric in~\eqref{eq:loss} is symmetric in the two endpoint
+contractions, as is seen by expanding its inverse.
+Thus in traces of words in $H_0,\ldots,H_5$ we can average each
+word with its reversal. Up to length three the cyclic permutations
+and reversal include all permutations of the letters. Every
+coefficient through degree three therefore reduces to its
+commuting counterpart, which is zero by scalar rotation invariance.
+
+At these orders a term involving $Y$ contains it once and
+at most one further private letter. Write each $Y_i$ as a sum
+of skew-Hermitian physical matrices tensored with Hermitian private
+coefficients. Again all orders of the private letters in each
+such trace coincide. The commuting scalar calculation is a first
+variation of Bob's gate at the rotated solution with Alice and
+the free columns fixed. It vanishes for every scalar angle,
+since the same base upper bound applies with Alice fixed by
+player exchange and the scalar rotations preserve equality.
+This proves~\eqref{eq:vanish}.
+
+Since $X L-L\hta X=O(\et^2)$ and $SL=O(\et^2)$, replacing $X L$
+by $L\hta X$ in the quadratic form of $S$ preserves this order.
+Consequently $\tr(A\,\widehat{X^2})=O(\et^4)$.
+Taking $H_0=0$ gives $\tr A_2=\tr A_3=0$. Varying $H_0$
+in degree three gives $\trtwo A_2=0$.
+Finally work in the eigenspaces of $P$. The angular factors
+preserve them, and at most one $Y$ occurs in $A_3$, so only its
+diagonal compressions contribute to $\tr(A_3\hta P)$.
+The trace vanishes on each eigenspace by the preceding argument.
+\end{proof}
+
+\subsection{The two marginal maps}
+For a Hermitian matrix $G$ on the $64m$ rows define
+\[
+ \tfm(G)_i=\tf_k\sum_a G_{ai,ai},\qquad
+ \tf_k W=W-\tfrac12 I_2\otimes\tr_k W .
+\]
+Then $G$ is a feasible covariance if $G\succeq0$ and
+$\tfm(G)=0$. Let $\tfm_J$ keep only the block $l=l'=3$.
+Two properties will be used.
+
+\begin{lemma}\label{lem:rank}
+The map $U\mapsto\tfm(U K^*+K U^*)$ is onto the space
+of Hermitian bit-traceless pairs with zero $J,J$ block.
+Moreover, put
+\begin{equation}\label{eq:M1}
+        M_1(D)=L_1\hta D K^*+K\hta D L_1^* .
+\end{equation}
+For $b=b^*$ with $\trtwo b=0$ and $D=D^*$,
+\[
+ \hs b+\sum_a\hs{[H_a,D]}\le
+          C\hs{\tfm(K b K^*+M_1(D))}.
+\]
+\end{lemma}
+
+\begin{proof}
+In each branch, the occupied rows of $B_i(K)$ are nonzero
+multiples of orthonormal rows and the other rows vanish.
+Their Gram derivative therefore allows an arbitrary Hermitian
+occupied block and an arbitrary block to the unused rows.
+For instance specify the occupied block of $B_i(U)B_i(K)^*$
+to be half the desired one and the unused-to-occupied block
+to be the full desired one. This proves surjectivity.
+
+Here are explicit details of the small rank test for the second
+claim. Divide the occupied rows and columns by $\alpha_l$.
+On those indices, before removing the partial trace, the
+contribution of $b$ is the compression of
+$(A_i^0)^\top(I_4\otimes b)A_i^0$. The contribution of the
+$a$th angle is the compression of
+\begin{equation}\label{eq:eight}
+ \left((A_i^0)^\top(D_a^\top\otimes I_2)A_i^0+
+       \mathbf1_{a\text{ at }k_i}\,
+                   \overline{D_a^{\rm bit}}\otimes I_4\right)
+                         \otimes [H_a,D].
+\end{equation}
+These follow by differentiating~\eqref{eq:ref}. The address
+matrix is transposed since the address is a column in the
+flattening. Resolve $b$ in the three Pauli matrices on its
+two labels. The five other Hermitian variables are
+$[H_a,D]/\mathrm i$. For clarity let the coefficients
+of $b$ be $b_X,b_Y,b_Z$ and put $D'_a=[H_a,D]/\mathrm i$.
+In the $01$ bit block for $p$, entries at label pairs
+$(1,2),(2,2),(0,2)$ are respectively
+\[
+ b_X+\mathrm i b_Y,\quad D'_1+\mathrm i D'_2,\quad
+                  -D'_4-\mathrm i D'_5 .
+\]
+At label pair $(2,2)$ the differences of the diagonal bit
+blocks for $p$ and $q$ are $-2b_Z+4D'_3$ and $-2b_Z-2D'_3$.
+These formulas recover all eight Hermitian variables and
+prove the estimate.
+\end{proof}
+
+\section{The coefficient as a semidefinite program}\label{sec:proof}
+
+Let $\CP$ be the real space of Hermitian matrices on $M$ commuting
+with every $H_a$. Use variables $P\in\CP$, $D=D^*$ on $M$,
+$b=b^*$ on $\mathbb C^2\otimes M$, a complex $64m$ by $2m$
+matrix $U$, and a Hermitian $64m$ by $64m$ matrix $\Theta$.
+The coefficient in Theorem~\ref{th:leading} is given by
+\begin{equation}\label{eq:sdp}
+\begin{aligned}
+ \text{minimize}\quad&
+     \tr(A_4\hta P+A_3\hta D+A_2 b)
+                  +2\ip U{B_2}+\tr(S_0\Theta)\\
+ \text{subject to}\quad&
+ \tr P=m,\quad D\perp\CP,\quad \trtwo b=0,\quad
+       \begin{pmatrix}\hta P&U^*\\ U&\Theta\end{pmatrix}\succeq0,\\
+ &\tfm\left(M_1(D)+K b K^*+UK^*+KU^*\right)=0,\\
+ &\tfm_J(\Theta)=0 .
+\end{aligned}
+\end{equation}
+Only one matrix positivity constraint is needed.
+Here $D\perp\CP$ uses the real trace pairing. The last equality
+has a different origin from the preceding one.
+When both labels are unused, all rows of $L$ involved in the
+product vanish. The first nonzero contribution to this block
+can therefore come from a product of two second-order changes.
+
+\subsection{Localization}
+Fix the data $H,Y$ throughout the proof. The constants in this
+section may depend on them. Normalize $\hs z^2=2\sigma m$ and
+write
+\[
+       z=L v+e,\qquad L^* e=0,\qquad
+       vv^*=\hta\rho+b',\quad \trtwo b'=0.
+\]
+This is possible since $L^*L=\sigma I+O(\et^2)$.
+The norms of $v,e$ are bounded. The marginal condition gives
+\begin{equation}\label{eq:local}
+ \hs{b'}+|\et|\sum_a\hs{[H_a,\rho]}
+              \le C(\et^2+\hs e).
+\end{equation}
+Indeed $\tfm(K\hta\rho K^*)=0$ for every $\rho$.
+Expand $\tfm(zz^*)$ and apply Lemma~\ref{lem:rank} to
+$K b' K^*+\et M_1(\rho)$. The discarded terms have norm at most
+$C(\et^2+\hs e+|\et|\hs{b'})$. Absorb the last term.
+For $\et\ne0$ this also gives
+\[
+        \mathrm{dist}(\rho,\CP)
+             \le C\big(|\et|+\hs e/|\et|\big).
+\]
+The tuple of commutators has a bounded inverse on the orthogonal
+complement of its kernel, in this fixed dimension.
+
+By the base gap, $S$ is uniformly positive on the orthogonal
+complement of $L$ for small $|\et|$. In $\tr(A vv^*)$ the term
+of order two pairs only with $b'$ and the term of order three
+pairs only with $b'$ and the part of $\rho$ perpendicular to
+$\CP$, by Lemma~\ref{lem:orders}. Also $B=O(\et^2)$. We conclude
+\begin{equation}\label{eq:ev}
+      \loss_s(z,F)\ge c\hs e^2-C\et^2\hs e-C\et^4 .
+\end{equation}
+The feasible reference $L$ has loss $O(\et^4)$.
+The minimum among normalized columns exists because we can
+work with positive $zz^*$ of fixed trace, a compact section of
+the constraints. Thus this minimum has size $O(\et^4)$ and
+every minimizing sequence with loss at most $C\et^4$ satisfies
+\[
+             e=O(\et^2),\qquad b'=O(\et^2),\qquad
+             \mathrm{dist}(\rho,\CP)=O(|\et|).
+\]
+This argument does not assume invertibility of a limiting weight.
+
+\subsection{Passing to the limit}
+For such columns change the scale by $1+O(\et^2)$ to make
+$\tr(vv^*)=2m$. Take $P$ the orthogonal projection of $\rho$
+onto $\CP$ and put
+\[
+ D=(\rho-P)/\et,\qquad b=b'/\et^2,\qquad
+ U=ev^*/\et^2,\qquad \Theta=ee^*/\et^4 .
+\]
+All variables are bounded. We have $\tr P=m$ because $I\in\CP$.
+The exact covariance is
+\begin{equation}\label{eq:lift}
+ \begin{aligned}
+ R_\et&=\hta P+\et\hta D+\et^2 b,\\
+ \Gamma_\et&=L R_\et L^*
+            +\et^2(UL^*+LU^*)+\et^4\Theta .
+ \end{aligned}
+\end{equation}
+The block positivity in~\eqref{eq:sdp} holds with $R_\et$ instead
+of $\hta P$ by the common factor $(v,e/\et^2)$ stacked vertically.
+For $P\in\CP$, $\tfm(L\hta P L^*)=0$ identically, by
+\eqref{eq:ref} on each spectral space. Also $\tfm(K\hta D K^*)=0$.
+Divide the marginal equations by $\et^2$ outside the $J,J$ block
+and by $\et^4$ inside it. These are the last two conditions of
+\eqref{eq:sdp} up to $O(|\et|)$, with the last one exact.
+By Lemma~\ref{lem:orders},
+\begin{equation}\label{eq:expansion}
+        \tr(S\Gamma_\et)
+              =\et^4\,\mathcal F(P,D,b,U,\Theta)+O(|\et|^5),
+\end{equation}
+where $\mathcal F$ is the objective in~\eqref{eq:sdp}.
+
+We can obtain exact feasibility in that program at cost $O(|\et|)$
+in its objective. First change $U$ by $O(|\et|)$ using the
+surjection of Lemma~\ref{lem:rank}. The block matrix then has
+least eigenvalue at least $-C|\et|$. Mix the tuple by a fraction
+$O(|\et|)$ with the strictly feasible point
+\[
+           (P,D,b,U,\Theta)=(I,0,0,0,I).
+\]
+The positivity matrix of this point is the identity. This proves the
+lower comparison with the infimum in~\eqref{eq:sdp} to the claimed
+precision.
+
+\subsection{Physical recovery, including singular limits}
+Conversely start with any fixed feasible tuple of~\eqref{eq:sdp}.
+Form~\eqref{eq:lift}. Its marginals vanish exactly at $J,J$
+and are $O(|\et|^3)$ elsewhere. The linear map
+\[
+ U\longmapsto\tfm(UL^*+LU^*)
+\]
+has no $J,J$ component. On the remaining components it has a
+uniformly bounded right inverse for small $|\et|$, since its
+restriction to a complement of the kernel at zero is invertible
+there. Correct $U$ by $O(|\et|)$. For block positivity with
+$R_\et$ in the top corner, the same mixing with the identity
+point suffices. That point already satisfies the exact marginal
+equations for every $\et$. This order of the two steps includes
+singular $P$ and singular $\Theta$.
+
+Now $\Gamma_\et\succeq0$ by multiplying the block matrix on the
+left by $[L,\et^2 I]$ and on the right by its adjoint. Factoring
+it gives a physical strategy by Lemma~\ref{lem:criterion}, using
+the optimizing endpoints. The trace is $2\sigma m+O(\et^2)$,
+so the normalization change preserves~\eqref{eq:expansion}.
+In particular~\eqref{eq:ev} bounds the infimum below.
+Take a convergent subsequence of the bounded tuples from actual
+minimizers as $\et\to0$. The two comparisons show that the limit
+attains the infimum. Applying recovery at that point proves the
+error estimate of order five for the minimum loss.
+
+\subsection{From loss to probability}
+The minimum normalized loss at parameter $h$ is continuous and
+strictly increasing near $s$ by~\eqref{eq:slope}. Its zero is
+$16w(F)-4$ and is within $O(\et^4)$ of $s$. For any minimizing
+columns in this range the localization argument applies.
+Their covariance equals $K\hta P K^*+O(|\et|)$, where $\tr P=m$.
+Thus the derivative of the loss on these columns is
+$m d_*+O(|\et|)$, since the unperturbed derivative acts as the
+identity on $M$ tensored with the fixed derivative matrix.
+Use the minimizers at the two endpoints of the interval to
+bound the change of the minimum from above and below.
+This gives~\eqref{eq:main} without differentiating an optimizer.
+The same derivative calculation on the recovered columns, with
+endpoints chosen at their zero of the loss, gives the corresponding score through order four. Using the normalized sum of the columns as input gives
+at least that score by Cauchy--Schwarz. Any overshoot can be
+removed by mixing with the maximally mixed input for these
+unitary responses, whose score is $1/16$. \qed
+
+\section{A smaller formula for irreducible angles}\label{sec:smaller}
+
+Suppose $\CP=\mathbb R I$. We reduce both numbers
+in~\eqref{eq:modes} to a quadratic minimization and one
+matrix problem on $M$.
+
+\subsection{Which variables survive?}
+Now $P=I$. We may set $b=0$ in~\eqref{eq:sdp}.
+Indeed, put $\Omega=\Theta-UU^*\succeq0$, replace
+$U$ by $U+Kb/2$ and take $\Theta$ to be the same $\Omega$
+plus the new $UU^*$. This preserves the marginal equations and
+the objective since $S_0K=0$, $K^* B_2=A_2$ and $K$ has no
+unused rows.
+Put $D=2H_0$ and write
+\[
+     U=W+H_0 L_1-L_1\hta{H_0},\qquad
+     \calT(W)=\tfm(W K^*+K W^*).
+\]
+One can allow any Hermitian $H_0$ since its scalar part drops
+out by Lemma~\ref{lem:orders}. The first marginal equation is
+$\calT(W)=0$. This follows by comparing with the feasible
+matrix $(I+\et H_0)L$ at order two, since
+$\tfm(K\widehat{H_0^2}K^*)=0$.
+The unused rows of $U$ and $W$ coincide. Thus the problem becomes
+\begin{equation}\label{eq:Q}
+ \begin{aligned}
+ \min\quad & Q(W,Y,C)+\tr(S_0\Omega),\\
+ \text{subject to}\quad&\calT(W)=0,\quad \Omega\succeq0,\quad
+                    \tfm_J(WW^*+\Omega)=0,
+ \end{aligned}
+\end{equation}
+with $H_0$ variable, where
+\begin{align}
+ C_{ab}&=[H_a,H_b]/(2\mathrm i),\qquad 0\le a<b\le5,\notag\\
+ Q(W,Y,C)&=[\et^4]\,\ip{(I+\et H_0)L+\et^2 W}
+                             {S((I+\et H_0)L+\et^2 W)} .\label{eq:jet}
+\end{align}
+Indeed replacing $L(I+\et\hta{H_0})+\et^2 U$ by the vector
+in~\eqref{eq:jet} changes it by $O(\et^3)$. Applying $S$ to
+either gives $O(\et^2)$. Their quadratic forms hence differ by
+$O(|\et|^5)$. Although~\eqref{eq:jet} uses the linearized
+constraint on $W$, the last equation in~\eqref{eq:Q} still
+has to be imposed.
+
+\subsection{What is left of the last equation?}
+The rows $k,J$ of $B_i(W)$ have eight column slots $(a,e)$.
+Six are occupied by rows of $B_i(K)$. On these slots,
+$\calT(W)=0$ requires identical blocks at corresponding positions
+for the two bits and zero at positions with opposite bits.
+This follows from the occupied-to-unused block of that equation,
+dividing by the nonzero $\alpha_l$ on each occupied row.
+Their contribution to the unused Gram is already a bit identity.
+
+The two remaining slots have indices $2a+e=1,6$ in this
+order. Let $R_i$ be the two by two array of their blocks,
+with rows $k=0,1$. These entries are free in $\calT(W)=0$.
+Only $R_iR_i^*$ and the $J,J$ block contributed by $\Omega$
+matter for the last equation of~\eqref{eq:Q}. In particular the
+two rows of $R_i$ need not by themselves have equal Gram matrices.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[every node/.style={figuretext},x=1.18cm,y=.92cm]
+ \foreach \x in {0,...,7}{
+    \node at (\x,1.59) {$\x$};
+    \foreach \y in {0,1}{
+       \fill[Ink!5] (\x-.48,\y-.44) rectangle (\x+.48,\y+.44);
+       \node[text=LineGrey] at (\x,\y) {$0$};
+    }
+ }
+ \foreach \x in {1,6}{
+   \foreach \y in {0,1}{
+    \fill[Brick!11] (\x-.48,\y-.44) rectangle (\x+.48,\y+.44);
+    \node[text=Brick] at (\x,\y) {$\ast$};
+   }
+ }
+ \foreach \x/\y/\k in {0/1/0,3/1/1,5/1/2,4/0/0,7/0/1,2/0/2}{
+    \fill[Sea!10] (\x-.48,\y-.44) rectangle (\x+.48,\y+.44);
+    \node[text=Sea] at (\x,\y) {$B_{\k}$};
+ }
+ \node[anchor=east] at (-.64,1) {$k=0$};
+ \node[anchor=east] at (-.64,0) {$k=1$};
+\end{tikzpicture}
+\caption{The two unused rows in branch $p$ in column order $2a+e$.
+Equal symbols within the diagram are equal matrices. Their
+contributions cancel from the bit comparison. The four stars
+form $R_p$. For branch $q$ the address bits are interchanged.}
+\label{fig:slots}
+\end{figure}
+
+\subsection{Finite calculation}
+Use the real trace pairing also for arrays.
+Set
+\begin{equation}\label{eq:N}
+      N_C=C_{15}+C_{24}+\mathrm i(C_{14}-C_{25}).
+\end{equation}
+Here are two pairs of constants used in the calculation.
+\begin{equation}\label{eq:constants}
+\begin{array}{c|cc}
+ \circ &a_\circ&\lambda_\circ\\ \hline
+ {\rm fixed}&(-126+73s-9s^2)/188 &(122+21s-3s^2)/44\\
+ {\rm free}&(-398+93s-s^2)/503 &(100+10s-3s^2)/22
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{lem:finite}
+For either choice, with $H_0$ and $R_p,R_q$ fixed, the
+minimum of $Q$ under $\calT(W)=0$ is
+\begin{equation}\label{eq:eliminate}
+ \sum_{a<b,\ c<d} M_{\circ,ab,cd}\ip{C_{ab}}{C_{cd}}
+                +\calH_\circ(R-R^\circ),\qquad
+ R^\circ_p=-R^\circ_q=a_\circ\diag(N_C,-N_C^*) .
+\end{equation}
+Here $M_\circ$ is a real symmetric matrix of order fifteen,
+$R=(R_p,R_q)$ and $\calH_\circ$ is a positive quadratic
+form, bounded below by $3/5$ times the squared norm.
+On the subspace of diagonal arrays with $R_p=-R_q$ it is
+$\lambda_\circ$ times the squared norm, with no cross term to
+the orthogonal complement. All these minima are attained.
+One can take $M_{\rm free}\succ3I$.
+\end{lemma}
+
+The finite proof and definition of the matrices by elimination
+are in Section~\ref{sec:checks}. Minimize the first term alone
+over $H_0$ to obtain $p_\circ^{\,0}$. This is a finite
+quadratic minimization since $C_{0a}$ depends linearly on
+$H_0$ and the other commutators are fixed. At fixed $H_0$ the
+fixed cost dominates the free cost on the actual commutators,
+after minimizing over $R$. Consequently both minima exist and
+\begin{equation}\label{eq:bound3}
+          p_\circ^{\,0}\ge 3\sum_{1\le a<b\le5}\hs{C_{ab}}^2.
+\end{equation}
+
+\section{The cost of imposing the unused block}\label{sec:price}
+
+Let $Z_J$ be the diagonal matrix on the 64 physical rows
+whose entries at $l=3$ are $(-1)^k$, and zero elsewhere.
+In this section $S_0$ on the physical space has $m=1$ unless a
+private factor is shown. For an array $R$, define the Hermitian
+matrix $\Phi(R)$ on $M$ by summing the two branches of
+$(R_i R_i^*)_{00}-(R_i R_i^*)_{11}$. Similarly, let
+$\Psi(\Omega)$ be the signed sum of the diagonal blocks of
+$\Omega$ with signs $Z_J$. We use $\norm{\cdot}_1$ for the
+trace norm, the sum of singular values.
+
+\begin{lemma}\label{lem:price}
+There is a constant $0.528<\eta<0.529$ such that
+\begin{equation}\label{eq:psicost}
+  \tr((S_0\otimes I_M)\Omega)\ge \eta\,\norm{\Psi(\Omega)}_1
+                 \qquad(\Omega\succeq0).
+\end{equation}
+For every prescribed Hermitian $\Psi(\Omega)$ equality is
+possible with both branches contributing half the matrix and
+both unused bit Grams diagonal in the bit.
+\end{lemma}
+
+\begin{proof}
+On the physical space eliminate the 48 occupied rows of
+$S_0$ by completing squares. The two zero directions are in
+the kernel displayed in~\eqref{eq:K} and have no coupling
+to the last 16 rows. In the remaining matrix $G$ index a
+coordinate by $(a,i,k)$, the label $J$ being understood.
+The change $(a,i,k)\mapsto(3-a,i,1-k)$ preserves $G$
+and negates the restriction of $Z_J$.
+The normalized pair sums in the following table span a reducing
+subspace for both matrices,
+\[
+ \begin{array}{cc}
+ (0,p,0)&(0,q,0)\\
+ (1,p,1)&(2,q,1)\\
+ (1,q,1)&(2,p,1).
+ \end{array}
+\]
+On these three orthonormal columns the restriction of $Z_J$
+is $D_J=\diag(1,-1,-1)$. In the restriction $G_3$ of $G$
+the upper triangle, read by rows, is
+\begin{align*}
+ &\frac{14+3s-s^2}4,\quad 0,\quad\frac{18+s-s^2}8,\\
+ &\frac{13053+1255s+5s^2}{8574},\qquad
+                   \frac{-14798+639s-43s^2}{11432},\\
+ &\frac{139430+10379s-4035s^2}{45728}.
+\end{align*}
+The calculation in Section~\ref{sec:checks} checks these entries,
+positivity of $G-0.528 Z_J$, strict positivity of $G-0.529 Z_J$
+on the complementary subspace, and $\det(G_3-0.529 D_J)<0$.
+It follows that the largest $u\ge0$ with $S_0\succeq u Z_J$ is
+the unique root
+\begin{equation}\label{eq:eta}
+     \det(G_3-\eta D_J)=0,\qquad 0.528<\eta<0.529.
+\end{equation}
+Indeed $G_3$ is positive definite and $D_J$ has exactly one
+positive eigenvalue. By the change of indices, also
+$S_0\succeq-\eta Z_J$. Apply the appropriate inequality on
+each eigenspace of $\Psi(\Omega)$ and sum to obtain~\eqref{eq:psicost}.
+
+A kernel vector at the root in~\eqref{eq:eta} has positive
+$D_J$ expectation. Normalize it to expectation one. In the
+table, each row contributes equally to the two branches and
+no fixed address within one branch occurs at both bit values.
+The lifted vector, using the minimizing occupied coordinates,
+therefore supplies one half of the desired unit imbalance
+on each branch with zero off-diagonal bit term.
+The opposite signs are obtained by the change of indices.
+Tensor the corresponding rank-one matrices with the positive
+and negative parts of the desired matrix and add. This proves
+the full attainability assertion.
+\end{proof}
+
+\subsection{A formula on the private space}
+For $\lambda>\eta$ and a square complex matrix $N$ put
+$A=NN^*$, $B=N^*N$, $\ell=(\lambda-\eta)/(\lambda+\eta)$ and
+\begin{equation}\label{eq:residual}
+ \mathcal D_{\lambda,\eta}(N)=\frac{\lambda}{2}\left(
+   \tr(A+B)-\min_{\ell I\preceq P\preceq I/\ell}
+                       \tr(AP+BP^{-1})\right).
+\end{equation}
+Only this formula uses the letters $A,B,P$ for these matrices.
+
+\begin{theorem}\label{th:cost}
+For irreducible $H$ both choices in~\eqref{eq:constants} give
+\begin{equation}\label{eq:small}
+       p_\circ=p_\circ^{\,0}
+                 +2a_\circ^2\,\mathcal D_{\lambda_\circ,\eta}(N_C).
+\end{equation}
+The last term vanishes exactly when $N_C$ is normal, or
+equivalently when $C_{15}+C_{24}$ commutes with $C_{14}-C_{25}$.
+If $N_C N_C^*$ and $N_C^* N_C$ have orthogonal ranges,
+the last term is
+\[
+        \frac{4a_\circ^2\lambda_\circ\eta}{\lambda_\circ+\eta}
+                             \hs{N_C}^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Decompose $R$ into a diagonal component $R'_p=-R'_q=
+a_\circ\diag(U,-V)$ and a perpendicular component $R''$.
+In the aggregate difference $\Phi(R)$ there is no cross term.
+Indeed the diagonal part of $R''$ has equal branches and the
+remaining slots have different column indices. Moreover
+$\norm{\Phi(R'')}_1\le\hs{R''}^2$ by the triangle inequality.
+The final constraint in~\eqref{eq:Q} requires
+$\Psi(\Omega)=-\Phi(R)$. By Lemmas~\ref{lem:finite}
+and~\ref{lem:price}, the total cost of $R''$ and $\Omega$
+is at least $\eta\norm{\Phi(R')}_1$, since $3/5>\eta$.
+This lower bound is attained for $R''=0$ by the second assertion
+of Lemma~\ref{lem:price}. Indeed the two branches of $R'$ have
+the same bit Gram with zero off-diagonal and the six occupied
+slots contribute only a bit identity. This verifies the
+\emph{whole} last constraint, including both off-diagonal blocks.
+
+Writing $\lambda=\lambda_\circ$, $N=N_C$, it remains to minimize
+\begin{equation}\label{eq:costmin}
+  \lambda\big(\hs{U-N}^2+\hs{V-N^*}^2\big)
+             +\eta\norm{UU^*-VV^*}_1
+\end{equation}
+and multiply the result by $2a_\circ^2$.
+Write the trace-norm term as the maximum of
+$\tr Z(UU^*-VV^*)$ over $-\eta I\preceq Z\preceq\eta I$.
+For fixed $Z$ the two positive quadratic forms give
+\[
+    U=\lambda(\lambda I+Z)^{-1}N,\qquad
+    V=\lambda(\lambda I-Z)^{-1}N^*.
+\]
+The resulting minimum is the differentiable concave function
+\[
+  \lambda\tr(A+B)
+    -\lambda^2\tr\big(A(\lambda I+Z)^{-1}
+                       +B(\lambda I-Z)^{-1}\big).
+\]
+Its gradient is $UU^*-VV^*$. At a maximizing $Z$ the
+first-order inequality says precisely that this $Z$ also
+maximizes the trace pairing for these $U,V$. This proves
+attainment in both directions. The substitution
+$P=(\lambda I-Z)(\lambda I+Z)^{-1}$ gives~\eqref{eq:residual}.
+All other minimizations in the construction are attained by
+Lemma~\ref{lem:finite} and the argument after it.
+
+The minimum in~\eqref{eq:costmin} is zero if and only if
+$U=N$, $V=N^*$ and $UU^*=VV^*$. For orthogonal ranges take
+$P=\ell I$ on the range of $A$ and $P=I/\ell$ on that of
+$B$, and the identity on the complement. This minimizes the
+two traces separately, giving the displayed value.
+\end{proof}
+
+\section{Why mixing the summands does not help}\label{sec:split}
+
+\subsection{Separating the weights}
+First suppose $P\succ0$ in~\eqref{eq:sdp}. Decompose $M$
+into irreducible summands for $H$, by first taking the
+eigenspaces of $P$ and refining within them. Write $m_r$
+for the dimensions and $p_r>0$ for the eigenvalues, with
+repetitions allowed. Thus $\sum_r m_r p_r=m$.
+An irreducible decomposition obtained this way has the same
+list of equivalence classes, with multiplicities, as any other.
+Indeed projections between the summands of two decompositions
+are intertwiners. A nonzero intertwiner between irreducibles is
+a scalar multiple of a unitary by applying the spectral theorem
+to its squared modulus. The sum of all summands of any one
+type must therefore be the same in both decompositions.
+
+Use the changes of variables from Section~\ref{sec:smaller},
+now with $\Omega=\Theta-U\hta P^{-1}U^*$. One can again
+remove $b$ by adding $Kb/2$ to $U$ and keeping $\Omega$
+fixed. Put $D=2H_0$ as before. Compared with~\eqref{eq:Q}
+the objective acquires just the two extra terms
+\begin{equation}\label{eq:extras}
+  \tr\big(A_4(\hta P-I)\big)+
+  \tr\big(S_0 U(\hta P^{-1}-I)U^*\big).
+\end{equation}
+The last constraint becomes
+$\tfm_J(U\hta P^{-1}U^*+\Omega)=0$.
+We refer to the part of the objective excluding $\tr(S_0\Omega)$
+as the column cost.
+
+Use subscripts $rj$ for the private matrix blocks, with $j$
+the input. The diagonal part of the column cost in block $r$
+is $p_r$ times the expression~\eqref{eq:jet} on the tuple
+$H^{(r)}$, using
+\[
+    H_{0,rr}/p_r,\qquad W_{rr}/p_r,\qquad Y_{rr}.
+\]
+This follows directly from~\eqref{eq:sdp}, where $P$ multiplies
+the first term, the terms linear in $D,U$ are unchanged
+and the $U$ square has weight $1/p_r$.
+The remaining terms split into unordered pairs of summands.
+In fact all the $H_a$ for $a\ge1$ are block diagonal, and at
+most two off-diagonal changes can occur in a trace. The angle
+terms with $H_0$ enter through $C_{0a}$ in~\eqref{eq:jet}.
+
+\begin{lemma}\label{lem:weighted}
+The sum of the off-diagonal column costs is at least
+\begin{equation}\label{eq:weighted}
+                 \frac35\sum_{r\ne j}\hs{R_{rj}}^2/p_j .
+\end{equation}
+Here $R_{rj}$ includes both branches of the two remaining
+slots from Figure~\ref{fig:slots}.
+\end{lemma}
+
+The finite proof in Section~\ref{sec:checks} allows the entries
+of the five $C_{0a}$ between different blocks to be arbitrary.
+The main point of the estimate is the input weight $1/p_j$,
+which can be large. The same weight occurs in the marginal
+constraint.
+
+\subsection{Paying for the missing marginal}
+In one diagonal output block $r$ keep only the aggregate
+difference of the two bit Grams, summed over branches.
+All contributions on the six occupied slots still cancel.
+Write $\Omega_{rr}$ for the diagonal compression, and set
+$T_r=R_{rr}/p_r$. Then
+\[
+  p_r\Phi(T_r)+
+      \sum_{j\ne r}\Phi(R_{rj})/p_j+\Psi(\Omega_{rr})=0 .
+\]
+The definition of $\Phi$ also applies to rectangular entries.
+By the price lemma and~\eqref{eq:weighted}, the cost available
+in addition to the diagonal column costs is at least
+\begin{align*}
+ &\sum_r\left(\eta\norm{\Psi(\Omega_{rr})}_1
+                    +\tfrac35\sum_{j\ne r}\hs{R_{rj}}^2/p_j\right)\\
+ &\hspace{7mm}\ge
+  \eta\sum_r p_r\norm{\Phi(T_r)}_1
+       +(\tfrac35-\eta)\sum_{r\ne j}\hs{R_{rj}}^2/p_j .
+\end{align*}
+In Theorem~\ref{th:cost} the minimum with only the aggregate
+penalty $\eta\norm{\Phi(T_r)}_1$ was shown to equal the minimum
+under the full constraints. This step is needed because the
+price lemma prescribes a particular split between the branches.
+Applying that equality in each summand gives a lower bound
+$\sum_r p_r p_\circ(H^{(r)})$ on the objective.
+
+For singular $P$ mix with the identity point at fixed $Y$
+and take the limit in the original linear objective. After
+normalization the lower bound is the right side of~\eqref{eq:min},
+since that minimum is independent of the decomposition.
+For the reverse inequality use only a minimizing summand,
+extending the optimal corrections block diagonally. This proves
+attainment and~\eqref{eq:min}. Inequality~\eqref{eq:strict}
+follows from~\eqref{eq:bound3}. On an irreducible summand all
+commutators vanish exactly in dimension one. Such a summand
+has zero cost for $Y=0$ by the scalar rotations. This completes
+the proof of Theorem~\ref{th:split}. \qed
+
+\section{Examples and an evaluation rule}\label{sec:examples}
+
+\subsection{Two directions}
+Assume for now that $H$ is irreducible. With only $H_i,H_j$
+nonzero, $1\le i<j\le5$, each choice has the simple formula
+\begin{equation}\label{eq:two}
+ p_\circ(H)=M_{\circ,ij,ij}\hs{C_{ij}}^2 .
+\end{equation}
+Indeed $N_C$ is a real or imaginary multiple of one Hermitian
+matrix. The only possible $H_0$ cross terms would involve
+$C_{0i},C_{0j}$ paired against $C_{ij}$. Both entries of
+$M_\circ$ are zero in each of the ten cases by the elimination
+below. Thus $H_0=0$ minimizes. For example, for $ij=12$ or $45$
+both diagonal coefficients are $-8838-963s+513s^2$.
+For $ij=14,15,24,25$ the two coefficients are
+\[
+\begin{aligned}
+ {\rm fixed}\quad &(-38900563102-4098403849s+2251248517s^2)/45939962,\\
+ {\rm free}\quad &(-694210884-75025764s+40947232s^2)/1819351 .
+\end{aligned}
+\]
+
+\subsection{An unused label changes the answer}
+On $M=\mathbb C^2$ take $(H_1,H_2,H_3,H_4,H_5)=(X,0,0,Y,Z)$
+with the Pauli matrices now acting on $M$. Then
+\[
+  N_C=-Y+\mathrm i Z,\qquad
+  N_C N_C^*=2(I-X),\qquad N_C^* N_C=2(I+X)
+\]
+with the standard Pauli convention. The two
+ranges are orthogonal and $\hs{N_C}^2=4$.
+Dropping just the last condition of~\eqref{eq:sdp}
+underestimates the loss in the units of $p_\circ$ by exactly
+\[
+                    \frac{16a_\circ^2\lambda_\circ\eta}
+                                      {\lambda_\circ+\eta}.
+\]
+Even after the free optimization the difference is strict.
+
+\begin{table}[tb]
+\centering
+\caption{Coefficient of $\et^4$ in the loss of winning probability.
+Values are rounded to nine decimal places. Both losses include all constraints.
+The last column gives the increase in the free loss due to the
+unused block.}
+\label{tab:examples}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+ &$(H_1,H_2,H_3,H_4,H_5)$ & Fixed & Free & Extra in free\\
+\midrule
+ I   &$(X,Y,0,0,0)$ &$0.102416774$&$0.102416774$&$0$\\
+II  &$(X,0,0,Y,0)$ &$0.103697286$&$0.094579510$&$0$\\
+III &$(X,0,0,Y,Z)$ &$0.309897975$&$0.291960660$&$0.000384866$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first two rows in Table~\ref{tab:examples} give one way
+to see the role of the minimum in~\eqref{eq:min}. On their
+direct sum, with no corrections, row I has the smaller loss.
+With optimal corrections, row II has the smaller loss.
+Superpositions and couplings between the rows cannot lower
+these coefficients further.
+
+\subsection{Evaluation without finding the summands}
+A tuple may have no visible block structure. Here is a way
+to compute its loss by linear equations and a small eigenvalue
+problem. Allow $X=X^*\in\CP$ with $\tr X^2=1$ and an arbitrary
+Hermitian $V$ on $M$. Define
+\[
+   C'_{0a}=[V,H_a]/(2\mathrm i),\qquad
+   C'_{ab}=C_{ab}X\quad(1\le a<b).
+\]
+For either choice of corrections,
+\begin{equation}\label{eq:eval}
+ \begin{split}
+ 16d_* c_\circ(H)=\min_{X,V}\ \bigg(&
+    \sum_{e,f}M_{\circ,e,f}\ip{C'_e}{C'_f}\\
+      &+2a_\circ^2\mathcal D_{\lambda_\circ,\eta}(N_C X)\bigg),
+ \end{split}
+\end{equation}
+where the indices are ordered edges $e=(a,b)$ with $a<b$.
+To see this, refine the eigenspaces of $X$ into irreducibles.
+The off-diagonal blocks of $V$ contribute only their
+nonnegative quadratic form. Indeed the first five by five
+principal block of each $M_\circ$ is positive definite by
+the same elimination as in Lemma~\ref{lem:finite}.
+Within an eigenvalue $x\ne0$ put $V=x H_0$ on each summand.
+Both terms acquire a factor $x^2$, since the second term is
+additive on direct sums by~\eqref{eq:costmin} or its dual.
+A zero eigenspace can take $V=0$. The result follows by
+minimizing over the weights, taking $X$ proportional to one
+summand projection for equality.
+
+\lead{Certified intervals.}
+For any multiplier $Z$ in the box used in~\eqref{eq:costmin},
+let $L$ be the Hermitian part of
+\[
+     \lambda(A+B)-\lambda^2
+       \big(A(\lambda I+Z)^{-1}+B(\lambda I-Z)^{-1}\big),
+             \qquad A=N_C N_C^*,\quad B=N_C^*N_C .
+\]
+Suppose an upper evaluation of~\eqref{eq:costmin} gives
+$\mathcal D_{\lambda,\eta}(N_C)\le\tr L+\delta$.
+Then simultaneously for all allowed $X$,
+\begin{equation}\label{eq:traceerror}
+     0\le\mathcal D_{\lambda,\eta}(N_C X)-\tr(X^2 L)\le\delta .
+\end{equation}
+Indeed the dual value at $Z$ for $N_C X$ is $\tr(X^2L)$,
+since $X$ commutes with $N_C$ and its adjoint. For each
+spectral projection of $X$ the same argument gives a
+nonnegative shortfall. By additivity they sum to at most
+$\delta$, and weighting by the squared eigenvalues cannot
+increase that sum. Substituting the quadratic lower expression
+in~\eqref{eq:eval} leaves just a least-squares elimination of
+$V$ and a least generalized eigenvalue on $\CP$. The possible
+shortfall in $16d_* c_\circ$ is at most $2a_\circ^2\delta$.
+If $\CP=\mathbb R I$ it is at most $2a_\circ^2\delta/m$.
+
+\section{Exact arithmetic and reproduction}\label{sec:checks}
+
+\begin{proof}[Finite proof of Lemma~\ref{lem:finite}]
+All eliminations use the ordered field $\mathbb Q(s)$, reducing
+$s^3=2s^2+17s-2$. The order is specified by $5<s<6$. The
+following procedure gives the entries of $M_\circ$, including
+the choice of representative for the commutator identities.
+The programs and the upper triangle of the quadratic form are
+in~\cite{Programs}.
+
+\lead{The linearized variables.}
+Write each of the $64\cdot2$ private blocks of $W$ as
+a Hermitian matrix plus $\mathrm i$ times a Hermitian matrix.
+Since $K$ is real, $\calT(W)=0$ gives separate real coefficient
+systems. In each branch keep the $01$ block and the difference
+of the $00$ and $11$ blocks for every ordered pair of labels,
+omitting $J,J$. Row reduction gives 166 free Hermitian variables
+in total. Use 128 more for the two $Y_i$, using the diagonal
+imaginary units, real skew pairs and imaginary symmetric pairs.
+
+\lead{Collecting the coefficient.}
+Give each $H_a$, including $H_0$, degree one and the other
+variables degree two. Multiply the exponential series through
+total degree four in~\eqref{eq:jet}. In Alice's transposed
+private block, the address exponential reverses the order
+of the private letters relative to the physical matrices.
+For the inserted bit the transpose of the adjoint reverses
+the order again. In the raw product the second-order change
+on Bob's side acts first on the input.
+
+Use real parts of traces and cyclic permutations. The scalar
+coefficient on the real part of each trace with a degree-two
+letter and two angular or state letters, after combining the
+two orders, vanishes. The imaginary part satisfies
+$\Im\tr(V H_a H_b)=\tr(V C_{ab})$ for Hermitian $V$.
+The four-letter coefficients are real. For each multiset their
+sum is zero. Reduce them by
+\[
+ \tr(C_{ab}C_{cd})=\tfrac12\Re\tr
+       (H_a H_b H_d H_c-H_a H_b H_c H_d).
+\]
+More precisely, represent each word by the least cyclic rotation
+of it or its reverse. Subtract the least representative for the
+multiset from all the others. Use the displayed difference for
+each pair, taking the last matching pair in lexicographic order
+on the two ordered edges. This gives a real trace quadratic form
+on $166+128+15=309$ Hermitian matrices. An independent expansion
+by derivatives at zero uses both orientations of the trace and
+compares all 2,320 nonzero fourth-degree coefficients before
+identifying a word with its reverse.
+
+\lead{Two eliminations.}
+Use $C_{ab}$ in lexicographic order. First remove the $W$
+coordinates outside $R$, also removing $Y$ in the free case.
+A positive pivot $p$ with remaining row $v^\top$ subtracts
+$vv^\top/p$ from the remaining matrix. At every zero pivot
+the remaining row must vanish. The checks give
+\[
+\begin{array}{lrrr}
+\toprule
+ &\text{First rank}&\text{Rank on }R&\text{Null directions}\\
+\midrule
+{\rm fixed}&145&16&5\\
+{\rm free}&227&16&51\\
+\bottomrule
+\end{array}
+\]
+The block on $R$ uses the real and imaginary parts separately
+for its eight slots. Subtracting $3I/5$ from this block gives
+sixteen positive pivots in each case. Multiplying the block
+by the four opposite-branch diagonal differences gives the
+eigenvalue in~\eqref{eq:constants}. Back substitution on these
+sixteen equations gives exactly the two diagonal entries of
+$R^\circ_p$ and their negatives on $q$, with all four
+off-diagonal entries zero.
+
+To the remaining quadratic form add
+\[
+ 20 J(0,1,2,3)-44 J(1,2,4,5),\qquad
+ J(a,b,c,d)=\ip{C_{ab}}{C_{cd}}-\ip{C_{ac}}{C_{bd}}
+                                      +\ip{C_{ad}}{C_{bc}} .
+\]
+Both added terms vanish by cyclicity and the Jacobi identity.
+This defines $M_\circ$. In the free case each diagonal exceeds
+the sum of the absolute off-diagonal entries in its row by more
+than three. This proves the sign. The independent computation
+also eliminates in reverse order after subtracting three on the
+commutator diagonal. The first five by five principal blocks
+of the two $M_\circ$ pass a separate positive-pivot check. These scalar matrix calculations apply to
+arbitrary Hermitian entries by expansion in a real orthonormal
+basis for the trace inner product.
+\end{proof}
+
+\begin{proof}[Finite proof of Lemma~\ref{lem:weighted}]
+Take one private entry $\mu\leftarrow\nu$ between different
+summands. Denote their weights by $p_\mu,p_\nu$. The variables
+in this pair are complex entries of Hermitian coefficient
+matrices. In the trace form keep
+\[
+       x=(166\text{ entries of } W,\ 5\text{ entries of } C_{0a}),
+       \qquad y=(128\text{ entries of } Y).
+\]
+An entry of $W$ or $Y$ here means the corresponding entry of
+a free Hermitian coefficient in the bases just used. The ten
+commutators with both indices positive are block diagonal.
+
+\lead{One orientation.}
+Let $\mathcal X(x)$ be $U_{\mu\nu}$. Thus it is $W_{\mu\nu}$
+plus twice $\mathrm i$ times the coefficients of $H_a$ in
+$L_1$, multiplied by $(C_{0a})_{\mu\nu}$. Let $\mathcal J x$
+be its restriction to the four stars in each branch.
+Let $z$ denote the pair of physical $8$ by $8$ blocks
+$(Y_i)_{\mu\nu}$ specified by $y$.
+For any such pair $z$ let $R[z]$ use $F_i^0 z_i$ in the
+definition of $R_F$. Define two Hermitian forms $C,B$ by
+\begin{align*}
+ x^* C x &=\ip{\mathcal X(x)}{S_0\mathcal X(x)}
+                              -\tfrac35\hs{\mathcal J x}^2,\\
+ y^* B y &=\ip{R K}{T R[z^*z]K}
+                   -\ip{R[z]K}{T R[z]K}.
+\end{align*}
+Products of gate pairs are componentwise. These formulas use
+the unamplified $K,R,S_0$. The positive first term in the
+second formula comes from the order-four diagonal change
+$-F_i^0 z_i^*z_i/2$ on input $\nu$, paired twice with the base
+map. Only the part quadratic in $Y$ of $\tr(A_4\hta P)$
+can link different summands. Terms with one $Y$ see just
+its diagonal blocks. This gives $p_\nu B$, and interchanging
+$\mu,\nu$ gives $p_\mu\overline B$. The reverse gate entry is
+$-z^*$, since the basis matrices for $Y$ are skew-Hermitian.
+Likewise the two column terms, after subtracting the right
+side of~\eqref{eq:weighted}, give $C/p_\nu+\overline C/p_\mu$.
+
+\lead{Combining the two orientations.}
+Let $G$ be the off-diagonal $x,y$ block of twice the trace
+matrix of~\eqref{eq:jet}. The factor two counts the pair of
+conjugate entries. This block is unchanged in~\eqref{eq:extras}.
+Thus in the quadratic form of the pair we can replace $x$ by
+$\sqrt{p_\mu p_\nu}\,x$ and divide by $p_\nu$ to obtain
+\begin{equation}\label{eq:pencil}
+  D(u)=\begin{pmatrix}
+       \overline C+u^2 C & u G\\
+       u G^* & B+u^2\overline B
+       \end{pmatrix},\qquad u=\sqrt{p_\mu/p_\nu}.
+\end{equation}
+For computation remove the phases of the physical directions.
+If a direction has a common factor $\mathrm i^f$, multiply its
+coefficient by $\mathrm i^{-f}$. For $C_{0a}$ include the
+additional $\mathrm i$ in $\mathcal X$. In these coordinates
+both endpoints are real, and entry $(i,j)$ of the opposite
+orientation gains sign $(-1)^{f_i+f_j}$. The check also verifies
+that the rephased middle block is real and that at $u=1$ the
+two unpenalized diagonal blocks agree with twice the corresponding
+trace matrix blocks.
+
+\lead{All ratios.}
+Write $D(u)=D_0+uD_1+u^2D_2$. Take a basis of $\ker D_0$
+by elimination and complete it with the pivot coordinates.
+On the kernel block $D_1$ is zero. Thus eliminating a positive
+diagonal coefficient $d$ of $D_2$ there amounts to subtracting
+\[
+          (v+u w)(v+u w)^\top/d
+\]
+from the rest, since the pivot is $u^2 d$ and the adjoining
+column is $u v+u^2 w$. Zero pivots have identically zero
+remaining rows. At infinity exchange $D_0,D_2$, corresponding
+to $u^2D(1/u)$. The counts are
+\[
+\begin{array}{lrrr}
+\toprule
+ &\text{Positive pivots}&\text{Zero rows}&\text{Remaining}\\
+\midrule
+ 0&84&17&198\\
+ \infty&72&12&114\\
+ 0&0&22&92\\
+\bottomrule
+\end{array}
+\]
+For the last $92$ rows homogenize to
+$D_0 v^2+D_1 v w+D_2 w^2$. Between any two successive rays
+$(6-j,j)$, $0\le j\le6$, write $(v,w)$ as their nonnegative
+linear combination. All three matrix coefficients in those
+two variables are positive definite by exact elimination.
+This uses seven ray values and six mixed coefficients and proves
+positive semidefiniteness of~\eqref{eq:pencil} for every $u>0$.
+\end{proof}
+
+\subsection{Replaying the proof}
+Run the following in the directory \texttt{checks/fourth}
+of~\cite{Programs} with Python 3.10 or later.
+\begin{center}
+\begin{tabular}{ll}
+\texttt{python3 -IB base.py} & Base gap, marginal rank and price\\
+\texttt{python3 -IB series.py} & Expansion by power series\\
+\texttt{python3 -IB physical.py} & Independent derivative calculation\\
+\texttt{python3 -IB reduce.py} & Both eliminations and their constants\\
+\texttt{python3 -IB weights.py} & All weight ratios in~\eqref{eq:pencil}\\
+\texttt{python3 -IB tests.py} & Examples and rejection tests
+\end{tabular}
+\end{center}
+The data file \texttt{quadratic.json.gz} is the upper triangle
+of the trace form before elimination. Its SHA-256 digest is
+\begin{center}
+\footnotesize\ttfamily
+aa5c043760a22fdb8860b33adeace7e592acf6c76692fc3b694ffa5cb3646848
+\end{center}
+The first two programs use the cubic arithmetic of the earlier
+readout checks. The independent calculation uses integer triples
+and clears denominators. It also compares a direct calculation
+using $16$ by $16$ gates, with complex private matrices of order
+two. The proof uses the coefficient identities in all dimensions.
+
+For the third row of Table~\ref{tab:examples}, run
+\begin{center}
+ \texttt{python3 -IB . -{}-example unused -{}-json}
+\end{center}
+The calculator also accepts five rational Hermitian matrices.
+It solves~\eqref{eq:eval} with a rational lower evaluation of
+$\lambda$ and a multiplier inside a rational inner box. The
+upper check uses trial $U,V$ in~\eqref{eq:costmin} and upper
+evaluations of $\lambda,\eta$. These substitutions are valid
+by monotonicity of the minimum. For $D=UU^*-VV^*$ a matrix
+$T'\succeq\pm D$ gives $\norm D_1\le\tr T'$ by testing on the
+two spectral signs. Floating point arithmetic only proposes a
+multiplier and a majorant, both checked rationally.
+The program represents complex matrices by real matrices of
+twice the size and divides traces by two. For the dual maximum
+this is exact since averaging a real symmetric multiplier with
+its conjugate by multiplication by $\mathrm i$ preserves the box
+and can only improve the concave objective. The resulting
+matrix commutes with the complex structure. This argument
+also applies after restriction to each complex summand.
+
+\section{Scope}
+The coefficient compares neighboring gates at fixed multiplicity.
+Its strict sign in the absence of a common eigenvector rules
+out gains to this order. No bound on the distance from an
+arbitrary near-optimal strategy to these gates is obtained.
+In particular small state weight on a distant summand does
+not imply a small operator-norm perturbation. A global proof
+would need a comparison that also controls such strategies,
+or an independent bound on all gate pairs.
+
+\section*{Acknowledgments}
+The construction and fixed-gate
+calculations are due to skippyssk and npnelson respectively,
+as recorded by Liuning Peng~\cite{J,Local}. We used Peng's
+public proofs and verification data. OpenAI Codex assisted with
+derivation, implementation, independent computational checks
+and preparation of the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Orbits}
+N.~Abdul-Hadi, \emph{A multiplier test for upper bounds on
+two-copy quantum cloning}, January 2027.
+\href{https://github.com/nazeeh111/open-physics/blob/2101044ecbb3f1db42ccd630c7c949b0a57cf3b1/problems/two-copy-cloning/paper/orbits.pdf}{Revision 2101044}.
+
+\bibitem{Programs}
+N.~Abdul-Hadi, \emph{The fourth-order response of the two-copy
+quantum cloning game, verification programs and calculator},
+January 2027.
+\href{https://github.com/nazeeh111/open-physics/tree/main/problems/two-copy-cloning/checks/fourth}{Code and data}.
+
+\bibitem{CES}
+L.~Colisson Palais, L.~Escol\`a-Farr\`as and F.~Speelman,
+\emph{A quantum cloning game with applications to quantum position
+verification}, 20th Conference on the Theory of Quantum Computation,
+Communication and Cryptography, LIPIcs \textbf{350} (2025),
+2:1--2:17. \href{https://doi.org/10.4230/LIPIcs.TQC.2025.2}{doi:10.4230/LIPIcs.TQC.2025.2}.
+
+\bibitem{NF}
+E.~C.~Naig and S.~A.~Fenner,
+\emph{Parallel repetition in the two-player quantum cloning game},
+2026. \href{https://arxiv.org/abs/2608.00930v1}{arXiv:2608.00930v1}.
+
+\bibitem{Patel}
+R.~Patel, \emph{Sharp certified bounds for the unrestricted two-copy
+quantum cloning game}, December 2026.
+\href{https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21}{Manuscript and verification archive, revision 36b65a8}.
+
+\bibitem{Binary}
+L.~Peng, \emph{Two-copy quantum cloning with a binary readout on
+just one occupied player space}, December 2026.
+\href{https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf}{Note and attribution, revision b6681c4}.
+
+\bibitem{J}
+L.~Peng, \emph{Simultaneous second-order dual feasibility for two-copy quantum cloning},
+December 2026. \href{https://gist.github.com/Magicalliuning/5e56bf9c4bf4b1dd5e160c8f0f5b702e/b778a0fa2a27c2890afec2c9076d01904e58e1a9}{Proof and verification files, revision b778a0f}.
+
+\bibitem{Fourth}
+L.~Peng, \emph{The fourth-order test in two-copy cloning is nonpositive},
+December 2026. \href{https://gist.github.com/Magicalliuning/e1515ce121ddb59d1e114f5e389d3486/83d2251b3f869b1cdd7d8920344c9484d8a80e59}{Proof and verification files, revision 83d2251}.
+
+\bibitem{Spin}
+L.~Peng, \emph{Rounding the flat directions in two-copy cloning and the cost of doing so},
+December 2026. \href{https://gist.github.com/Magicalliuning/a6c80eb670ed210460c263e3407e1279/f5c6cfd4a284639b678f6b3c8854413bd74281f8}{Proof and verification files, revision f5c6cfd}.
+
+\bibitem{Local}
+L.~Peng, \emph{A uniform neighborhood of exact optimality in two-copy quantum cloning},
+December 2026. \href{https://gist.github.com/Magicalliuning/afd024fd2f3d2abec8305a1c1331afad/dc43766e50eacdbd1d322b3412367357d83b2ac0}{Proof and verification files, revision dc43766}.
+
+\bibitem{Xiang}
+C.~Xiang, \emph{Tight zero-float rational bounds and emergent Bell
+commutation for the unrestricted two-copy quantum cloning game},
+December 2026.
+\href{https://doi.org/10.5281/zenodo.25004547}{doi:10.5281/zenodo.25004547}.
+\href{https://github.com/xccElephant/two-copy-cloning-game-bounds/tree/3541eb8b5284453a513f0458ed928123c3b41729}{Archive, revision 3541eb8}.
+\end{thebibliography}
+\end{document}
