@@ -1,5 +1,7 @@
 # When two sorts certify an optimal split
 
+[Read the article](../paper/lift.pdf) · [LaTeX package](../paper/arxiv/lift.tar.gz) · [Optimal assignment in Lean](../lean/PQSP/Heat.lean)
+
 This directory contains **20 exact minimizing allocations** for two balanced factors. The [16 heat filters](heat/heat.csv) have between 14 and 2,046 distinct nonreal roots. The [four smaller inputs](other) include endpoint zeros, interior maxima, odd degree, and a case outside the sufficient height condition.
 
 For 2,046 roots there are $\binom{2046}{1023}/2$ splits up to exchanging the factors. For this family two ordered lists prove that none beats the given allocation.
