@@ -439,3 +439,81 @@ example (x y n u v a b e : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y)
     x*y ≤ Real.exp (1+(Real.log n + e)/2) :=
   amplitude_bound hx hy fx fy tx ty h
 end
+
+#check PQSP.Ratio.term_nonneg
+#print axioms PQSP.Ratio.term_nonneg
+#check PQSP.Ratio.end_pos
+#print axioms PQSP.Ratio.end_pos
+#check PQSP.Ratio.harmonic_bound
+#print axioms PQSP.Ratio.harmonic_bound
+#check PQSP.Ratio.log_interpolate
+#print axioms PQSP.Ratio.log_interpolate
+#check PQSP.Ratio.value_nonneg
+#print axioms PQSP.Ratio.value_nonneg
+#check PQSP.Ratio.edge_pos
+#print axioms PQSP.Ratio.edge_pos
+#check PQSP.Ratio.value_log
+#print axioms PQSP.Ratio.value_log
+#check PQSP.Ratio.peak_pos
+#print axioms PQSP.Ratio.peak_pos
+#check PQSP.Ratio.norm_on_interval
+#print axioms PQSP.Ratio.norm_on_interval
+#check PQSP.Ratio.identity
+#print axioms PQSP.Ratio.identity
+#check PQSP.Ratio.balance
+#print axioms PQSP.Ratio.balance
+#check PQSP.Ratio.ratio_pos
+#print axioms PQSP.Ratio.ratio_pos
+#check PQSP.Ratio.ratio_deal
+#print axioms PQSP.Ratio.ratio_deal
+#check PQSP.Ratio.ratio_cons
+#print axioms PQSP.Ratio.ratio_cons
+#check PQSP.Ratio.peak_formula
+#print axioms PQSP.Ratio.peak_formula
+#check PQSP.Ratio.price_formula
+#print axioms PQSP.Ratio.price_formula
+#check PQSP.Ratio.keep_left
+#print axioms PQSP.Ratio.keep_left
+#check PQSP.Ratio.keep_right
+#print axioms PQSP.Ratio.keep_right
+#check PQSP.Ratio.keep_stretch
+#print axioms PQSP.Ratio.keep_stretch
+#check PQSP.Ratio.enclosure
+#print axioms PQSP.Ratio.enclosure
+#check PQSP.Ratio.band_bound
+#print axioms PQSP.Ratio.band_bound
+#check PQSP.Ratio.certified_lower
+#print axioms PQSP.Ratio.certified_lower
+#check PQSP.Ratio.continuous_optimum
+#print axioms PQSP.Ratio.continuous_optimum
+#check PQSP.Ratio.wide_interval
+#print axioms PQSP.Ratio.wide_interval
+#check PQSP.Ratio.heat_pair
+#print axioms PQSP.Ratio.heat_pair
+#check PQSP.Ratio.two_site_exact
+#print axioms PQSP.Ratio.two_site_exact
+#check PQSP.Ratio.coarse_table
+#print axioms PQSP.Ratio.coarse_table
+
+-- Boundary and cardinality checks of the endpoint-ratio program.
+section
+open PQSP.Ratio
+
+example (q : ℕ) (l : List Site) (L : ℝ)
+    (cert : ∀ j d, table l q j = some d → L ≤ lower (ratio l) d)
+    (a b : List Site) (h : Deal l a b) (hq : a.length = q) :
+    L ≤ price l a b :=
+  certified_lower l q L cert a b h hq
+
+example (l a b : List Site) (h : Deal l a b) (hq : a.length = l.length/2)
+    (cert : ∀ j d, table l (l.length/2) j = some d → price l a b ≤ lower (ratio l) d) :
+    IsLeast (costs l) (price l a b) :=
+  continuous_optimum h hq cert
+
+example : IsLeast (costs [west 1, east (-1)]) 3 := two_site_exact
+
+example : ∃ d, table [west 0, east 0] 1 0 = some d ∧
+    lower (ratio [west 0, east 0]) d < 3 := by
+  obtain ⟨d, h, u⟩ := coarse_table
+  exact ⟨d,h,by rw [u]; norm_num⟩
+end
