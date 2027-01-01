@@ -1,0 +1,70 @@
+name: CQC verify both full tail series at 1190
+on:
+  push:
+    branches: [codex/cqc-row-kernel]
+    paths:
+      - .github/workflows/cqc-full-series.yml
+permissions:
+  contents: read
+
+jobs:
+  series:
+    if: github.repository == 'nazeeh111/open-physics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/cqc-2x3/lean
+            problems/cqc-2x3/checks/cover
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the checked import library
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/library
+          key: cqc-lean-4.19.0-bb1821930bd4bce9d8e05009f8454e54f750e665
+          fail-on-cache-miss: true
+
+
+      - name: Restore the already checked prefixes
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/series
+          key: cqc-series-53139620364-1
+          fail-on-cache-miss: true
+      - name: Prove both original decisions without any intermediate assumptions
+        run: |
+          set -euo pipefail
+          cd problems/cqc-2x3/lean
+          lean --version
+          python3 -IBu certificates/series_complete.py --run "$RUNNER_TEMP"
+      - name: Identify checked inputs for any further joins
+        id: kept
+        if: always() && !cancelled()
+        run: |
+          if test -s "$RUNNER_TEMP/suffix/manifest.json"; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Preserve checked modules and proof reports
+        if: always() && !cancelled() && steps.kept.outputs.ready == 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/suffix
+          key: cqc-suffix-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Independently replay every declaration in the full proof
+        run: |
+          set -euo pipefail
+          cd problems/cqc-2x3/lean
+          python3 -IBu certificates/series_complete.py --audit "$RUNNER_TEMP"
