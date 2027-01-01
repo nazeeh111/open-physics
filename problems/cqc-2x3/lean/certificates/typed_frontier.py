@@ -20,6 +20,13 @@ import typed_disk
 from record_replay import require
 
 PRIOR=json.loads((HERE/"batches/typed-inputs.json").read_bytes())
+RAPID=frozenset()
+for batch in ("fragments",):
+    more=json.loads((HERE/"batches"/(batch+"-inputs.json")).read_bytes())
+    require(not set(more)&set(PRIOR),"duplicate partial address")
+    require(all(0<=int(i)<992 and row["entries"] for i,row in more.items()),"missing prior proof")
+    PRIOR.update(more)
+    RAPID=RAPID|frozenset(map(int,more))
 ACTIVE=frozenset(int(i) for i in PRIOR)
 
 
@@ -52,7 +59,7 @@ def make(i,entry):
     from chunk_reader import units as readings
     yield from readings(i,ds)
     old=previous(i,entry)
-    units=front.make(i,entry,restored=old,budget=105,prefix=41000)
+    units=front.make(i,entry,restored=old,budget=63 if i in RAPID else 105,prefix=41000)
     node=f"(tests (Index.entry ({i} : Address)) value{i})"
 
     def adapt(s):
@@ -79,6 +86,12 @@ def make(i,entry):
                 back.append((proof,f"fromOriginal{i}at1{b}",path))
         else:
             text=adapt(body)
+            if i in RAPID:
+                # Rewrite only newly scheduled tests. The theorem still
+                # refers to the same decoded tree and the same path.
+                require(text.count("  unfold Test.checked")==1,name)
+                text="import CQC.FastTrials\n"+text.replace("  unfold Test.checked",
+                    "  apply Fragments.Parsed.checked\n  unfold Test.checked")
             check_paths(text)
             yield name,text
 
@@ -111,6 +124,10 @@ def install(lib,out,items):
     body=(HERE/"CQC/ParsedDisk.lean").read_text()
     replay.build("ParsedDisk",body,out,lib)
     replay.build("ReadChunks",(HERE/"CQC/ReadChunks.lean").read_text(),out,lib)
+    if any(i in RAPID for i,entry in items):
+        for m in ("ContactCheckpoint","ProbeSplit","HorizontalDyadic","HorizontalSigns",
+                  "HorizontalRoll","HorizontalProbe","FastTrials"):
+            replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
     saved={}
     for i,entry in items:
         prior=PRIOR[str(i)]
