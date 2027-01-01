@@ -82,6 +82,11 @@ def example():
     check(sum(rho[i][i] for i in range(6)) == K(1))
     for i,j in product(range(6),repeat=2):
         check(rho[i][j] == rho[j][i].conj())
+    # Partial transpose on Bob. A negative eigenvalue witnesses entanglement.
+    pt = [[rho[3*(i//3)+j%3][3*(j//3)+i%3] for j in range(6)] for i in range(6)]
+    neg = [s+(-1)*t for s,t in zip(tensor(u,f[1]),tensor(v,f[0]))]
+    check(inner(neg,neg) == K(100))
+    check([sum(a*b for a,b in zip(row,neg)) for row in pt] == [(-1)*c*x for x in neg])
     ra = [[sum(rho[3*i+t][3*j+t] for t in range(3))
            for j in range(2)] for i in range(2)]
     rb = [[rho[i][j]+rho[i+3][j+3] for j in range(3)] for i in range(3)]
@@ -97,7 +102,7 @@ def example():
     check(q == t + [1+(-1)*x for x in t])
     check(sum(q[:3])*F(2,3)+(-1) == K(F(7,75)))
     check(sum(p[:3])*F(1,75)+(-1) == K(F(8,25)))
-    print("Both MUB pairs, density matrix, marginals and all twelve cells agree.")
+    print("Both MUB pairs, partial transpose, marginals and all twelve cells agree.")
 
 
 def root(n):
