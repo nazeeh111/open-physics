@@ -1,0 +1,51 @@
+name: CQC package the replayed 1190 proof for a joint verification
+on:
+  push:
+    branches: [codex/cqc-row-kernel]
+    paths:
+      - .github/workflows/cqc-series-export.yml
+permissions:
+  contents: read
+
+jobs:
+  series:
+    if: github.repository == 'nazeeh111/open-physics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/cqc-2x3/lean
+            problems/cqc-2x3/checks/cover
+      - name: Restore the already checked prefixes
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/series
+          key: cqc-series-53139620364-1
+          fail-on-cache-miss: true
+      - name: Restore the already checked series blocks
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/suffix
+          key: cqc-suffix-53142349207-1
+          fail-on-cache-miss: true
+      - name: Restore the four strictly replayed interfaces
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/headers
+          key: cqc-headers-53162804330-1
+          fail-on-cache-miss: true
+      - name: Check every module against the regenerated 1190 sources
+        run: |
+          set -euo pipefail
+          cd problems/cqc-2x3/lean
+          python3 -IBu certificates/series_export.py "$RUNNER_TEMP"
+      - name: Store the compatible proof closure and its exact reports
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/export
+          key: cqc-results-${{ github.run_id }}-0-${{ github.run_attempt }}
