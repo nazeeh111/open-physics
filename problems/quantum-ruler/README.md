@@ -4,7 +4,7 @@
 
 Quantum Ruler tests which arrangements of entanglement a measurement can rule out. It lets each group of spins have an arbitrary internal quantum state. The groups can change between preparations and share unlimited classical correlations.
 
-[Explore the two-spin map](https://nazeeh111.github.io/quantum-ruler/#pair-map) · [Read the ladder paper](docs/quantum-ruler.pdf) · [All four preprints](paper/README.md) · [Download the instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.7.0)
+[Explore the two-spin map](https://nazeeh111.github.io/quantum-ruler/#pair-map) · [Read the ladder paper](docs/quantum-ruler.pdf) · [All five preprints](paper/README.md) · [Download the instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.8.0)
 
 [![One bond versus at least 193 complete rungs in the ideal zero-field ladder at 70 mK. The two circled spins are separable after tracing out the others.](docs/two-ranges.svg)](https://nazeeh111.github.io/quantum-ruler/#pair-map)
 
@@ -26,6 +26,22 @@ python3 -S -m quantum_ruler analyze examples/unknown.json
 
 The first pair is **separable**, the second **entangled** and the direct peak test **unresolved**. [Reproduce the numerical proof](docs/reproduce.md) · [Check the evidence ledger](docs/evidence.md) · [Open the measurement guide](docs/measurements.pdf) · [Browse all materials](#the-atlas)
 
+## Can the same bond lose and regain entanglement?
+
+[Two exchange fits for Yb₂Be₂SiO₇](https://doi.org/10.1038/s41467-026-69258-7) agree on the zero-field energies. Both predict that **only one bond orientation remains entangled from 3.25 to 4 T near 1.2 K**. They disagree about which one. A [two-momentum neutron test](https://nazeeh111.github.io/quantum-ruler/#phase-pair) would distinguish the assignments if the corrected contrast has a definite sign. The predicted field interval has not been measured.
+
+[Compare the two field maps](https://nazeeh111.github.io/quantum-ruler/#yb) · [Read the 11-page proof](docs/revival.pdf) · [Inspect the model limits](docs/revival.md)
+
+The same calculation gives a test for uneven samples. In a simulated 0.25 K sweep, average measurements with stated error bounds would require at least **73.6% of the same bonds** in the resolved orientation to lose and recover entanglement. The test requires continuous real pair states in a fixed basis. Different bonds can pass through separability at different fields.
+
+```sh
+python3 -S -m quantum_ruler yb-pair --temperature .4 --field 2.13 --model 1 --sublattice A
+python3 -S -m quantum_ruler yb-pair --temperature .4 --field 2.13 --model 2 --sublattice B
+python3 -S -m quantum_ruler verify examples/revival.json reports/revival.json
+```
+
+The first pair is separable and the second entangled under their respective fits. [Change the measurement errors](https://nazeeh111.github.io/quantum-ruler/#revival) or [test what one spin direction can settle](https://nazeeh111.github.io/quantum-ruler/#one-axis).
+
 ## Two tests that go beyond pairs
 
 **What can a 68-point neutron scan decide?** In [copper nitrate](https://nazeeh111.github.io/quantum-ruler/#line-scan), the assumed energy resolution conflicts with two triples of readings. Their only common point is row 3. Allow one arbitrary row and three listed errors elsewhere. At a calibration gain of **0.8894**, independent dimers can explain all 67 retained points. At **0.8898** or higher, the [matched three-axis test](docs/scan.md) forces at least four spins in one group. The archived scale uncertainty spans both possibilities. Allowing each energy to move by 0.0015 meV raises the sufficient gain to 0.928.
@@ -46,12 +62,13 @@ python3 -S -m quantum_ruler cut-family --m 32
 
 | Paper | Read | Inspect or rebuild |
 |---|---|---|
+| When the same spin pairs must lose and regain entanglement | [PDF · 11 pages](docs/revival.pdf) | [LaTeX](paper/revival.tex) · [arXiv source](paper/arxiv/revival.tar.gz) |
 | Counting spins on both sides of an entanglement cut | [PDF · 8 pages](docs/cut.pdf) | [LaTeX](paper/cut.tex) · [arXiv source](paper/arxiv/cut.tar.gz) |
 | A four-spin threshold for neutron spectroscopy with uncertain calibration | [PDF · 10 pages](docs/scan.pdf) | [LaTeX](paper/scan.tex) · [arXiv source](paper/arxiv/scan.tar.gz) |
 | Nearest-neighbor concurrence and a 193-rung bound on entanglement structure in a spin ladder | [PDF · 19 pages](docs/quantum-ruler.pdf) | [LaTeX](paper/quantum-ruler.tex) · [arXiv source](paper/arxiv/quantum-ruler.tar.gz) |
 | How many bonds lose entanglement on heating? | [PDF · 9 pages](docs/bonds.pdf) | [LaTeX](paper/bonds.tex) · [arXiv source](paper/arxiv/bonds.tar.gz) |
 
-These are AI-assisted research preprints for independent scrutiny. All four [source archives](paper/README.md) compile offline with a standard TeX Live installation. No external peer review is claimed.
+These are AI-assisted research preprints for independent scrutiny. All five [source archives](paper/README.md) compile offline with a standard TeX Live installation. No external peer review is claimed.
 
 ## Which bonds must lose entanglement as a crystal warms?
 
@@ -70,6 +87,7 @@ A falling signal alone cannot establish loss. Match the **same physical bonds** 
 | [Diamond at room temperature](docs/echo.md) | Can one phase scan distinguish two possible states? | Raw photon counters, two indistinguishable explanations and a [follow-up test](docs/tags.md) |
 | [Diamond, cryogenic](docs/network.md) | Does one prepared group occupy three dimensions? | Measured overlaps and [113 nuclear frequencies](docs/isotope.md), with conditional spatial bounds and a proposed [four-site challenge](docs/blind.md) |
 | [Sr₂CuO₃](docs/occupancy.md) | How many orbital sites are required when charge fluctuates? | Reported X-ray thresholds at 35 and 220 K, with assumptions about spin response and missing weight |
+| [Yb₂Be₂SiO₇](docs/revival.md) | Which bond orientation becomes separable and recovers? | Two fitted exchange assignments, parameter sensitivity and a two-momentum discrimination test |
 | [BPCB](docs/plaquettes.md) | Do two neighboring rungs remain genuinely four-spin entangled after discarding the rest? | Two fitted models across 6–7 T at 0.35 K, including [opposite leg twists](docs/twists.md) |
 | [KYbSe₂](docs/directions.md) | Can every group fit inside a small triangular patch? | Reported neutron peak at three temperatures with directional sensitivity |
 | [KYbSe₂ and RbYbSe₂](docs/levels.md) | Can any fixed displacement retain an entangled average pair? | Entropy plateau with explicit allowance for other crystal-field levels |
@@ -197,7 +215,7 @@ A complementary [probe search](docs/probes.md) chooses weights to detect a speci
 
 ## Run the instrument
 
-Open [atlas/index.html](atlas/index.html) from a checkout or use the single-file download. Fifteen calculators cover parity channels, group counts across a cut, bond averages, Fisher density, two four-spin tests, carbon and nitrogen repeats, phase tags, a hidden-pattern sign score, original pair order, joint counts, cycles, entropy and heat integrals. The atlas runs offline. External sources require a connection.
+Open [atlas/index.html](atlas/index.html) from a checkout or use the single-file download. Eighteen calculators cover field sweeps, incomplete pair states, polarized bond contrasts, parity channels, group counts across a cut, bond averages, Fisher density, two four-spin tests, carbon and nitrogen repeats, phase tags, a hidden-pattern sign score, original pair order, joint counts, cycles, entropy and heat integrals. The atlas runs offline. External sources require a connection.
 
 From a checkout with Python 3.10 or later, these commands need no installation.
 

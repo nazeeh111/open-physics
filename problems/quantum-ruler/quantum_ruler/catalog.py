@@ -9,7 +9,7 @@ from .diamond import study as register_study, OBS
 from .moments import study as orbital_study
 from . import bridges, sweep, echo, isotope, gradient, blind, valence, routing, order, order_counts
 from .twists import anisotropic
-from . import cut,pair_map,hot_legs,field_filter,pair_heat,copper_series,pair_change,entropy_paths,levels,vanadate
+from . import yb_dimer,cut,pair_map,hot_legs,field_filter,pair_heat,copper_series,pair_change,entropy_paths,levels,vanadate
 from .geometry import pair_bounds, DATA, dimpy, down, up, max_covered_ratio, cost_floor, at, LEFT, RIGHT
 from .matching import matching
 from .plane import cftd
@@ -108,6 +108,7 @@ def reporting(archive=None):
         bridges=bridges.study(),
         pair_map=pair_map.study(),
         cut=cut.study(),
+        yb=yb_dimer.study(),
         hot_legs=hot_legs.study(),
         entropy=entropy_paths.study(),
         levels=levels.study(),
@@ -128,6 +129,7 @@ def reporting(archive=None):
         kcuf3=study(SOURCES['kcuf3']),
         kybse2=study(SOURCES['kybse2'],patch=True),
         sources={k:v['sources'] for k,v in SOURCES.items() if isinstance(v,dict)})
+    result['sources']['yb']=[yb_dimer.TABLE['source'],yb_dimer.TABLE['mu_source']]
     result['sources']['diamond']=OBS['sources']
     result['sources']['levels']=result['levels']['inputs']['sources']
     result['sources']['vanadate']=result['vanadate']['inputs']['sources']

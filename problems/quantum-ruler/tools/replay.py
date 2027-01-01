@@ -29,7 +29,8 @@ def main():
     args = parser.parse_args()
     from quantum_ruler.copper_series import example
     from quantum_ruler.pair_change import example as change_example
-    from quantum_ruler import scan_archive,cut
+    from quantum_ruler import scan_archive,cut,yb_dimer
+    emit(ROOT/"examples"/"revival.json",yb_dimer.example(),args.write)
     emit(ROOT/"examples"/"cut.json",cut.example(),args.write)
     emit(ROOT/"examples"/"scan.json",scan_archive.example(args.archive),args.write)
     emit(ROOT/"reports"/"copper-scan.json",scan_archive.reproduce(args.archive),args.write)

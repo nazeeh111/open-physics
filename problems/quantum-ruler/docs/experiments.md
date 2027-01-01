@@ -1,5 +1,7 @@
 # A decisive DIMPY experiment
 
+For the two orthogonal dimer orientations in Yb₂Be₂SiO₇, use the [two-momentum sign measurement](revival.md#what-would-discriminate-the-two-assignments) and the separate [matched-bond test](revival.md#count-the-same-physical-bonds). The sign experiment selects between exchange assignments. The second test needs more observables and a fixed product frame.
+
 The primary target is a falsification of *all* mixtures of states factoring across legs, including states in which each leg is an arbitrarily entangled many-body system. The secondary target is length. A new first pass could use the original event data if calibrations survive. This is a proposed protocol, with no beam time or sample assumed.
 
 ## First route · relative channel contrast

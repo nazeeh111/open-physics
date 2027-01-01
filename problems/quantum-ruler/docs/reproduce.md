@@ -1,6 +1,6 @@
-# Reproduce Quantum Ruler 0.7.0
+# Reproduce Quantum Ruler 0.8.0
 
-For the complete experiment use the [source release](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.7.0). The wheel contains the installed instrument, its material parameters and numerical constants. The source also contains the examples, proof reconstruction, papers, atlas and tests. The standalone HTML needs no Python installation.
+For the complete experiment use the [source release](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.8.0). The wheel contains the installed instrument, its material parameters and numerical constants. The source also contains the examples, proof reconstruction, papers, atlas and tests. The standalone HTML needs no Python installation.
 
 ## Check one claim without installing anything
 
@@ -17,6 +17,10 @@ A verified report can say **unresolved**. Verification checks the arithmetic for
 
 | Example and matching report | Origin | Expected decision or implication |
 |---|---|---|
+| [revival](../examples/revival.json) | 0.25 K endpoint targets from an isolated-dimer fit | At least 73.74% of the same bonds pass through a separable interval under the path assumptions |
+| [axis](../examples/axis.json) | One measured axis, polarized two-spin control | A missing coherence can give negativity above 0.01 |
+| [blocks](../examples/blocks.json) | Noncommuting four-level control | Every allowed completion is separable across the measured qubit |
+| [phase-pair](../examples/phase-pair.json) | Simulated equal-time intensities | Sign of the x bond is positive under the contrast assumptions |
 | [scan](../examples/scan.json) | Processed neutron points, reference response model and gain floor 0.90 | Conditional depth at least four, sole possible arbitrary row 3 |
 | [cut](../examples/cut.json) | Simulated thermal 28-spin control | At least three spins on each side of one group |
 | [even-total](../examples/even-total.json) | Separable coherent control with a fixed even ceiling | Unresolved |
@@ -87,6 +91,8 @@ See [the cut test](cut.md) for the difference between an absolute bound on the e
 ```sh
 python3 -S -m tools.fetch_archive --only copper
 python3 -S -m quantum_ruler copper-replay .cache/copper
+python3 -S -m quantum_ruler yb-pair --temperature 1.2 --field 3.6 --model 1 --sublattice A
+python3 -S -m quantum_ruler verify examples/revival.json reports/revival.json
 python3 -S -m tools.check_scan
 ```
 
@@ -174,7 +180,7 @@ python3 -S -m quantum_ruler moment --lower 6 --response trace
 Use a clean virtual environment. Running from source with just NumPy installed also works. The reference environment used Python 3.12, NumPy 2.3.5 and Apple Clang. Git is needed to fetch the two processed tables and the detector example. A C++17 compiler with 128-bit integers is needed for the full tests and the two spin comparison kernels.
 
 ```sh
-git clone --branch v0.7.0 --depth 1 https://github.com/nazeeh111/quantum-ruler.git
+git clone --branch v0.8.0 --depth 1 https://github.com/nazeeh111/quantum-ruler.git
 cd quantum-ruler
 python3 -m venv .venv
 . .venv/bin/activate
@@ -288,7 +294,7 @@ python3 -S -m tools.manuscripts
 
 The first command compares the checked tables with `atlas/records.js`. Use `--write` only to refresh that file after a verified change. The second writes `dist/Quantum-Ruler.html` with local fonts, licenses, code and display data embedded. The measurement guide uses ReportLab 4 and the bundled fonts with a fixed document timestamp. A build with different ReportLab or font versions can have a different binary digest.
 
-The last command builds all four monochrome preprints from the [arXiv source archives](../paper/README.md). It needs pdfLaTeX with the listed packages. Use `--match` to check byte equality with the reference TeX Live 2026 outputs. The sources can be read and the instrument used without TeX.
+The last command builds all five monochrome preprints from the [arXiv source archives](../paper/README.md). It needs pdfLaTeX with the listed packages. Use `--match` to check byte equality with the reference TeX Live 2026 outputs. The sources can be read and the instrument used without TeX.
 
 The optional DOM test uses Node.js and LinkeDOM. Install `linkedom` in an isolated development environment accessible to Node or supply a path to its standalone worker module as the first argument. Run `node tools/test_atlas.mjs` after building the standalone file. This tests navigation, input changes, chart generation and parity with the embedded scripts. It does not test browser layout. For a manual check open the single file, navigate all material and calculator tabs, change the temperature, field and error budgets, then export a report and check it in the CLI where the interface offers a measurement input.
 
@@ -298,6 +304,7 @@ An optional second argument to the DOM test selects an existing output directory
 mkdir -p build/atlas-check
 node tools/test_atlas.mjs /path/to/linkedom/worker.js build/atlas-check
 python3 -S -m tools.check_calorimetry build/atlas-check/atlas-caloric.json
+python3 -m tools.check_revival
 ```
 
 ## Check a downloaded release

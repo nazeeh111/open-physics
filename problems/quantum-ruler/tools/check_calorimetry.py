@@ -15,6 +15,22 @@ def replay(data):
         kinds[schema]+=1
         a=analyze_input(d)
         verify_input(d,a)
+        if schema=="qr-axis/1":
+            if (list(map(Q,a["maximum_negativity"]))!=list(map(Q,r["maximum_negativity"])) or
+                any(a[k]!=r[k] for k in ("cap_holds","all_original_pairs_separable"))):
+                raise ArithmeticError(("completion",d,a,r))
+            continue
+        if schema=="qr-phase-pair/1":
+            ends=[Q(r[k].replace("−","-")) for k in ("low","high")]
+            if a["sign"]!=r["sign"] or ends!=list(map(Q,a["gain_scaled_contrast"])):
+                raise ArithmeticError(("spatial sign",d,a,r))
+            continue
+        if schema=="qr-revival/1":
+            if ([a["start"]["fraction_lower"],a["end"]["fraction_lower"],
+                    a["matched_endpoint_fraction_lower"],a["loss_and_return_fraction_lower"]]
+                    !=[r[k] for k in ("early","late","matched","loss_and_return")]):
+                raise ArithmeticError(("label matching",d,a,r))
+            continue
         if schema=="qr-pair-map/1":
             if a["selected"]!=r:
                 raise ArithmeticError(("two-site result",d,r,a["selected"]))
@@ -42,7 +58,7 @@ def replay(data):
                     continue
                 if a[key]!=value:
                     raise ArithmeticError((d,key,a[key],value))
-    if len(kinds)!=7 or min(kinds.values())<20:
+    if len(kinds)!=10 or min(kinds.values())<20:
         raise ValueError("incomplete browser cross-check")
     print("PASS",sum(kinds.values()),"browser records against Python",dict(kinds))
 
