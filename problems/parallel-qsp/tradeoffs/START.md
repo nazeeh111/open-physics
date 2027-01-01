@@ -100,7 +100,7 @@ The first three rows can all return exactly the same approximating polynomial. I
 
 Suppose two slots each receive half the roots of an amplitude of even degree $n$. Two root locations already force a cost on the scale of $\sqrt n$. Can a long list force a higher power?
 
-**For all real roots the answer is no.** The [angular theorem](../paper/angles.pdf) gives the sharp power for roots inside the interval and in a thin angular band. The [real-zero theorem](realroots/realroots.pdf) covers any number of locations, with repetitions, even outside the interval. For every $\epsilon>0$ the worst cost is at most $n^{1/2+\epsilon}$ once $n$ is sufficiently large. A multiplier $K^2$ in the direct experiment thus has upper power one. A trial prescription proportional to $K^4$ has upper power two. A different estimator can have a different cost.
+**The answer is no for arbitrary complex roots.** The [winding argument](../paper/circles.pdf) proves this in full generality. The [angular theorem](../paper/angles.pdf) gives the sharp power for roots inside the interval and in a thin angular band. The [real-zero theorem](realroots/realroots.pdf) covers any number of locations, with repetitions, even outside the interval. For every $\epsilon>0$ the worst cost is at most $n^{1/2+\epsilon}$ once $n$ is sufficiently large. A multiplier $K^2$ in the direct experiment thus has upper power one. A trial prescription proportional to $K^4$ has upper power two. A different estimator can have a different cost.
 
 A power does not determine the constant. The next three rows ask for the worst case at each limit on the number of distinct locations. They even allow complex roots.
 
@@ -127,6 +127,16 @@ The fixed-width bounds for real roots have different powers from the joint limit
 ### A case where sorting is enough
 
 The [sorting theorem](distance/README.md#several-markers-near-one-endpoint) checks a precise range of positions for a few roots close to the left end and bounds on every other root. In one example, eleven ordinary roots share the same ratio $9/7$ of endpoint distances, and two roots close to the left end can suppress that larger value. Three slots of cap six force one ordinary root to remain outside those two slots. The least cost is $9/7$. Raise the cap to seven and the cost falls to one. The paper gives counterexamples outside the assumptions.
+
+## When do the powers agree?
+
+The [complex-root paper](frontier/frontier.pdf#page=3) starts from the cost of splitting all the way down to degree one. Divide each linear factor by its larger endpoint modulus. These normalized factors all have norm one. If their product has norm $e^{-L}$, the **individual loss** is $L$. A large value means the factors did poorly together.
+
+In the twelve-root example above, ten copies of one root prefer the left end and two prefer the right. The individual loss is $\log 36$. With four slots the optimum is $6^{6/5}$. The loss test helps identify a family of inputs as the degree grows. It cannot replace a certificate for a particular degree.
+
+For a sequence with $1+L/k=q^{o(1)}$, the sharp worst power at each fixed width is $\lfloor k^2/4\rfloor/k$. The condition allows, for example, a constant times $\log q$ per slot. If both width and degree grow, the sharp coefficient of $k\log q$ is $1/4$ under this restriction. For unrestricted inputs the [current interval](frontier/frontier.pdf#page=40) is $[1/4,1/3]$. [All real roots](radial/radial.pdf) allow a strict improvement over $1/3$. Its size is unknown.
+
+In the direct trace estimator the sufficient trial formula contains the **fourth power** of the norm cost. Thus the joint upper coefficient $1/3$ becomes $4/3$ in the exponent of that prescription. The corresponding coefficient under the small-loss assumption is one. These statements track a sufficient range estimate. They do not give necessary shot counts.
 
 ## When does a lower certificate tell the whole story?
 

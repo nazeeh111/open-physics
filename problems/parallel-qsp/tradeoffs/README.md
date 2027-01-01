@@ -16,7 +16,23 @@ $$
  (2q)^{h_k}\ \le\ W(k,q)\ \le\ (Cq^{1-a})^{k-1}.
 $$
 
-The [lower example](PROOF.md) uses just two root locations. The [upper bound](saving/saving.pdf) works for every complex root list and saves a fixed power of $q$ in each of the $k-1$ splitting steps. The proof gives no useful numerical value for $a$. At $k=2$ a [subsequent proof](../paper/circles.pdf) gives $W(2,q)=q^{1/2+o(1)}$ for arbitrary complex roots. It also reduces the upper coefficient of $k\log q$ to $1/2$ as both $k$ and $q$ grow. Whether $W(2,q)/\sqrt q$ is bounded is open.
+The [lower example](PROOF.md) uses just two root locations. The [upper bound](saving/saving.pdf) works for every complex root list and saves a fixed power of $q$ in each of the $k-1$ splitting steps. The proof gives no useful numerical value for $a$. At $k=2$ a [subsequent proof](../paper/circles.pdf) gives $W(2,q)=q^{1/2+o(1)}$ for arbitrary complex roots. Recursing on that result gives a bound of $1/2$ for the coefficient of $k\log q$ as both $k$ and $q$ grow. Whether $W(2,q)/\sqrt q$ is bounded is open.
+
+**When width and local degree both grow**, the [simultaneous proof for unrestricted roots](frontier/frontier.pdf) gives
+
+$$
+ \frac14-o(1)\ \le\ \frac{\log W(k,q)}{k\log q}\ \le\ \frac13+o(1).
+$$
+
+Here the limits hold at arbitrary relative rates. At fixed width the same proof gives the following powers of $q$, up to errors tending to zero in the exponent.
+
+| Width | Known lower power | Upper power | Power in the small-loss regime |
+| ---: | ---: | ---: | ---: |
+| 2 | $1/2$ | $1/2$ | $1/2$ |
+| 3 | $2/3$ | $5/6$ | $2/3$ |
+| 4 | $1$ | $9/8$ | $1$ |
+
+For the last column, first split the amplitude into all its linear factors. The log of the product of their norms divided by the original norm is the individual loss $\mathcal L$. If $1+\mathcal L/k=q^{o(1)}$, the lower power is sharp in the restricted class. With growing width the coefficient in this class is $1/4$. The [distance-sensitive version](frontier/frontier.pdf#page=48) also discounts distant roots. See [the guide](START.md#when-do-the-powers-agree) before using these estimates to budget a measurement.
 
 **For real roots the two-factor exponent is sharp.** With amplitude degree $n=2q$, the worst minimum is $n^{1/2+o(1)}$. The [proof](realroots/realroots.pdf) allows arbitrary positions and multiplicities. The error in the exponent tends to zero and could still conceal a growing factor. The [leading constant](leading/leading.pdf) is known with two, three or four distinct root locations. With [nearby roots in exterior sectors](exterior/exterior.pdf), the power $h_k$ is sharp at every width. See [how to check these conditions](START.md#when-is-the-power-sharp).
 
@@ -24,11 +40,13 @@ The [lower example](PROOF.md) uses just two root locations. The [upper bound](sa
 
 In this [worked example](START.md#a-calculation-you-can-check-by-hand), the four slots have the same scalar target in both rows. Raising the cap lets two slots take four extra roots without moving their peaks. The multiplier is the reciprocal of the maximum joint success probability. A measurement budget also depends on which outcomes are retained.
 
-**For many factors with real roots**, let $W_{\mathbb R}$ denote the same worst case restricted to real amplitude roots, so all zeros of the response have to be real. As both $k$ and $q$ tend to infinity at any relative rate,
+**For many factors with real roots**, let $W_{\mathbb R}$ denote the same worst case restricted to real amplitude roots, so all zeros of the response have to be real. The original real-root estimate as $k,q$ tend to infinity at any relative rate is
 
 $$
  \frac14-o(1)\le \frac{\log W_{\mathbb R}(k,q)}{k\log q}\le\frac13+o(1).
 $$
+
+The [strict real-root bound](radial/README.md) replaces the upper coefficient by an absolute $\alpha<1/3$ without giving a numerical gap. It also bounds the coefficient by $1/4$ when the logarithmic counts at both ends have continuous limiting profiles starting at one. The [six-site example](radial/radial.pdf#page=36) still forces a positive coefficient in that class.
 
 The [many-factor proof](manyreal/README.md) also covers degrees between multiples of $k$ with the two adjacent group sizes. For unrestricted $W$, the [lower construction](game/README.md) improves the factor accompanying $q^{h_k}$ to $(66.43)^{k/4}\exp(-O(1+k\log(q)/q))$ for $q\ge6$. The upper bracket of 68 in that paper concerns one family.
 
@@ -60,6 +78,8 @@ Start with the [seven-page illustrated guide](guide/guide.pdf). It follows the s
 | Can one split work at every added height? | [Variable heights](curves/curves.pdf) · One split works for every common addition to squared distances under the pairwise condition. There are sharp rates for distance budgets. | [All lifts and Lean](curves/README.md) · [Source](curves/arxiv/curves.tar.gz) |
 | Can a real root lie below a nonreal one? | [Small displaced populations](displaced/displaced.pdf) · The two-factor power is one half under local count and height conditions. | [Three lists](displaced/README.md) · [Source](displaced/arxiv/displaced.tar.gz) |
 | What is lost by replacing complex zeros? | [Real replacements](transport/transport.pdf) · The sharp expected log loss approaches log two. Separate optimization can violate a probability constraint. | [Phase example](transport/README.md) · [Source](transport/arxiv/transport.tar.gz) |
+| What happens for arbitrary complex roots? | The [joint upper coefficient](frontier/frontier.pdf) is $1/3$. At small individual loss the sharp coefficient is $1/4$. | [Checks](frontier/README.md) · [Lean](frontier/lean/README.md) · [Source](frontier/arxiv/frontier.tar.gz) |
+| What can endpoint counts tell us? | The [real-root refinement](radial/radial.pdf) proves a strict gain below $1/3$ and gives explicit bounds from counts and residues. | [Examples and verifier](radial/README.md) · [Source](radial/arxiv/radial.tar.gz) |
 | What happens to the exponent with many slots? | [Many real factors](manyreal/manyreal.pdf) give upper coefficient $1/3$ at growing width and degree. The lower coefficient is $1/4$. | [Finite assignments](manyreal/README.md) · [Source](manyreal/arxiv/manyreal.tar.gz) |
 | How large can the lower bound be? | [A weighted potential game](game/game.pdf) increases the unrestricted lower base from 64 to 66.43. | [Interval checks](game/README.md) · [Source](game/arxiv/game.tar.gz) |
 | How much does distance help? | [One exceptional root](distance/distance.pdf) gives two scales. A different exact sorting rule works for several roots near an endpoint. | [Sorting and Lean](distance/README.md) · [Source](distance/arxiv/distance.tar.gz) |
