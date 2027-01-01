@@ -38,6 +38,7 @@ The last four checks accompany the [paper on flagged loss](../flags/README.md). 
 
 - [Operational Lean 4.35 check](goel/README.md) compiles against the pinned Goel development and checks the joint sign all the way to the cloning threshold.
 - [Local Lean 4.19 library](../lean/README.md) lists the hypotheses retained by each theorem and the exact axiom audit.
+- [New three-line certificate](strip/README.md) verifies the comparison at total error 0.2214489. The [transition check](../transition/README.md) supplies the other half of that proof and checks agreement between the two parameter sets.
 - [Interval replay](osman/README.md) tests the many-repetition lower bound using external input data, C++20 and MPFR. Its large run is separate from the 18 checks.
 
 The [paper](../paper/capacity.pdf) contains the general mathematical arguments. No finite negative search or finite list of passed checks establishes the missing solo sign.

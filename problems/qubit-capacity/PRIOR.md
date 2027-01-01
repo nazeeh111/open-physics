@@ -1,6 +1,6 @@
 # What the available results establish
 
-The convention throughout is total nonidentity Pauli probability `q`, with Bloch multiplier `t = 1 − 4q/3`. Some papers instead use the probability `1 − t` of replacing the input by the maximally mixed qubit. The interval in question is `0 ≤ q ≤ 3/4`. The source review below covers materials checked through 31 December 2026. Repository issue numbers identify technical submissions, which have different review histories from journal articles.
+The convention throughout is total nonidentity Pauli probability `q`, with Bloch multiplier `t = 1 − 4q/3`. Some papers instead use the probability `1 − t` of replacing the input by the maximally mixed qubit. The interval in question is `0 ≤ q ≤ 3/4`. The source review below covers materials checked through 31 December 2026, with the C11 and C16 entries rechecked on 1 January 2027. Repository issue numbers identify technical submissions, which have different review histories from journal articles.
 
 ## The two questions
 
@@ -34,6 +34,7 @@ The [operational consumer](checks/goel/Operational.lean) exposes the rate, event
 | `0.22139222` | Goel's three-use integer witness gives positive quantum capacity, including this rational endpoint. |
 | `0.22139222157712458…` | Aharodni reports a [three-use optimum](https://github.com/jpbruneton/open_quantum_problems/issues/133) and [no four-use improvement](https://github.com/jpbruneton/open_quantum_problems/issues/166). [precision.py](checks/goel/precision.py) generates an inward rational witness checked directly on the 64 Pauli strings. [Three.lean](lean/QubitCapacity/Three.lean) proves the corresponding strict inequality in integer and real arithmetic. These checks certify a lower bound. The global three- and four-use optimization arguments were not replayed. |
 | `0.221448132226962043` | [Osman's submission and the catalogue response](https://github.com/jpbruneton/open_quantum_problems/issues/231) describe a computer-assisted, many-repetition construction. Its seed uses unequal exponents and its booster uses coherent marks, a spin sector and analytic interpolation. The arithmetic checks are described below. |
+| `0.2214489` | The [Open Physics two-mode calculation](transition/main.pdf) and [three-line comparison](checks/strip/README.md) give a strict lower bound at this new point. They use the same noise and exponent in both tests, with new spin-profile, wave and boundary data. This is a research draft. The prior C11 entry and Osman's earlier replay do not verify this point. |
 | `0.22149396` | The [five-use submission](https://github.com/jpbruneton/open_quantum_problems/issues/205) gives a strict upper bound for the five-use quadratic threshold. Its separate weight-two result allows all overlapping pairs at five sites. Neither bound is an all-length converse. |
 | `0.24365` | Positive joint capacity with half damping is certified in this project. Positive private communication at this noise is consistent with zero or positive unassisted quantum capacity. |
 | `0.25` | The two-receiver extension proves zero quantum capacity. |
