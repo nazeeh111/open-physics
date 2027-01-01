@@ -24,9 +24,16 @@ import probe_blocks as blocks
 import motion
 
 NS=prices.NS
-TAGS=("loworder",)
-MIXED=frozenset([997,1191]+[i for tag in TAGS
-    for i in json.loads((HERE/"batches"/(tag+".json")).read_bytes())["addresses"]])
+def addresses(tag):
+    cfg=json.loads((HERE/"batches"/(tag+".json")).read_bytes())
+    require(all(cfg["only"][str(i)]=="D" for i in cfg["addresses"]),tag)
+    return frozenset(cfg["addresses"])
+
+
+# These blocks run two independent addresses per host. Shorter reductions
+# bound peak memory and retain all original terms and path arguments.
+COMPACT=addresses("medorder")|addresses("higher")
+MIXED=frozenset([997,1191])|addresses("loworder")|COMPACT
 
 
 def intervals(text,prefix):
@@ -148,7 +155,8 @@ theorem found : ∀ q, (Visit.tree {label} value{i} q).atPath {k.path(bits)} =
   fun _ => rfl
 """
     require(int(tokens[1])==order,idx)
-    big=tokens[2] in {"M","N","G"} and max(int(tokens[4]),int(tokens[5]) if tokens[2]=="M" else 0)>155
+    limit=96 if i in COMPACT else 155
+    big=tokens[2] in {"M","N","G"} and max(int(tokens[4]),int(tokens[5]) if tokens[2]=="M" else 0)>limit
     if not big:
         body=path+f"""
 theorem computed : CQC.Cover.Vertical.Horizontal.Fast.check {rule} frame interval = true :=
@@ -189,7 +197,7 @@ def generate(i,entry):
     require(0<=i<1272 and (i<992)==(front is not None),"row kind")
     name=f"ProofDisk{i:04d}"
     parsed=name+"Part40000"
-    if max(map(k.cells,(back,front)))>160:
+    if max(map(k.cells,(back,front)))>(56 if i in COMPACT else 160):
         from chunk_reader import units
         yield from units(i,ds)
     else:

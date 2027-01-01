@@ -513,6 +513,12 @@ def main():
     require(all(int(i) in config["addresses"] and v in ("M", "D") for i, v in only.items()),
             "side selection")
     print("ASSIGNED", json.dumps(group), flush=True)
+    if config.get("visits"):
+        # Check the complete source graph before starting a long mixed
+        # disk calculation. This is a structural preflight only.
+        from test_kernel_batch import proof_graph
+        for i in group:
+            print("SOURCES",i,proof_graph(i,rows[i]),flush=True)
     previous = None
     if config.get("reuse") == "contact":
         from horizontal_split import resume
@@ -529,7 +535,8 @@ def main():
             for m in ("GainCheckpoint","ContactPath"):
                 sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
         if config.get("visits"):
-            sector_replay.build("Visit",(HERE/"CQC/Visit.lean").read_text(),out,lib)
+            for m in ("ReadChunks","Visit"):
+                sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
         previous=resume(out,group)
     if config.get("reuse") == "typed":
         from typed_frontier import install
