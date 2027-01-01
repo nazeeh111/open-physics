@@ -6,7 +6,7 @@ All statements start with the same experiment. The state is a positive semidefin
 
 The [positive-support formulation](Support.md) measures information in bits. It sums over occupied cells and positive eigenvalues. A positive cell makes both its marginals positive. A zero eigenvalue contributes zero by continuity. No eigenvalue threshold or full-rank assumption occurs in the statements.
 
-The [599-row theorem](Selection.md) proves the sign and equality cases on the entire row union and the central triangle. The [purity criterion](certificates/CQC/RadialRelease.lean) needs no finite hypothesis when $\operatorname{Tr}(\rho_A^2)\le141/250$. The [327-row theorem](CheckedRows.md) and [26-row theorem](Filled.md) cover subsets. The [seven-rectangle theorem](SevenRegions.md) extends the first three results below. Three of the additional rectangles have a uniform positive relative gap. The seventh includes a fair readout on its left edge.
+The [599-row theorem](Selection.md) proves the sign and equality cases on the entire row union and the central triangle. The [purity criterion](certificates/CQC/RadialClosedRelease.lean) needs no finite hypothesis when $\operatorname{Tr}(\rho_A^2)\le0.56412823667516485$. The [327-row theorem](CheckedRows.md) and [26-row theorem](Filled.md) cover subsets. The [seven-rectangle theorem](SevenRegions.md) extends the first three results below. Three of the additional rectangles have a uniform positive relative gap. The seventh includes a fair readout on its left edge.
 
 ## Reading the first three rectangles
 
