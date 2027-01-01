@@ -16,6 +16,9 @@ import series_contact
 from record_replay import require
 
 
+FASTER=frozenset([1012,1013,1014,1015,1037,1267,1269,1270])
+
+
 def cost(row):
     data=row[4:] if row[2]=="P" else row[2:]
     if data[0]=="M":
@@ -104,6 +107,11 @@ def split(i,entry,original):
             require(moving is not None,i)
             body=f"theorem {name} : {root}.checked {k.path(bits)} := Move{i}Path{bits}.checked"
             yield part,series_contact.module(ns,[moving],body,[name])
+        elif i in FASTER:
+            body=(f"theorem {name} : {root}.checked {k.path(bits)} := by\n"
+                  "  apply Sweep.Contact.checked\n"
+                  "  unfold Fragments.Test.checked\n  decide +kernel")
+            yield part,series_contact.module(ns,[header,"FastTrials"],body,[name])
         else:
             yield part,series_contact.module(ns,[header,"ProbeSplit"],body,[name])
     result="\n".join(parents)+f"""

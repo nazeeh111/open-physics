@@ -468,6 +468,10 @@ def main():
         from horizontal_split import resume
         import sector_replay
         sector_replay.build("ProbeSplit",(HERE/"CQC/ProbeSplit.lean").read_text(),out,lib)
+        if config.get("accelerated"):
+            for m in ("ParsedDisk","HorizontalDyadic","HorizontalSigns","HorizontalRoll",
+                      "HorizontalProbe","FastTrials"):
+                sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
         if config.get("moving"):
             for m in ("MovingCheckpoint","MovingKeys"):
                 sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
