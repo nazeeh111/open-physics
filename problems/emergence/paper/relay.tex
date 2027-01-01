@@ -1,0 +1,1381 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{booktabs,graphicx,microtype}
+\usepackage[letterpaper,textwidth=6.32in,textheight=8.83in,headheight=14pt,headsep=15pt,centering]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Feature discovery beyond the leap exponent},
+  pdfsubject={Online learning, first-passage times and partial observation},
+  pdfkeywords={SGD, multi-index learning, information, transfer, stochastic dynamics},
+  pdfdisplaydoctitle=true}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\suppsec}[1]{Supplement, \S#1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{1}
+\raggedbottom
+
+\title[Growth across rotating directions]{When can one instability feed another?\\
+A sharp time scale for ordered learning\\and a mean-field magnet}
+\date{January 2027}
+\keywords{Feature discovery, random perturbations, switched systems, magnetization, SGD}
+\hypersetup{pdftitle={When can one instability feed another? A sharp time scale for ordered learning and a mean-field magnet}}
+\begin{document}
+\begin{abstract}
+Consider a small random displacement subject to several types of
+update, each expanding one direction and contracting its orthogonal
+complement. Each type is available for a prescribed total duration.
+Which order first produces a displacement of order one? We give
+a sharp leading threshold for a class of nonlinear stochastic systems.
+It is a minimum over walks on the graph of growing directions.
+The time spent in a direction contributes its growth rate. Changing
+direction costs the negative logarithm of an overlap. Some optimal
+walks revisit a vertex even when the number of vertices is fixed.
+The theorem allows arbitrarily rapid switching, including feedback
+under a conditional noise hypothesis. A related limit law predicts
+the probability of passage in the critical window. We derive the
+same optimization from two microscopic systems, a Gaussian neuron
+trained by normalized square-loss updates in label order and a
+mean-field ferromagnet with a changing easy axis. In the learning
+example the marginal label law, population risk and first two
+gradient moments agree at every parameter across all geometries,
+yet the sharp leading sample cost can differ by a factor of two.
+With isotropic fluctuations and common rates we also optimize
+the limiting hit probability over predetermined orders. In a
+prospective spin test the fraction reaching a specified magnetization
+rose from .426 to .662 on splitting one interval while preserving
+all time quotas.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Suppose a fluctuation has grown in one direction. When the environment
+changes, the relevant information is its component in the next growing
+direction. If the two directions are orthogonal, the fluctuation can
+be large and still be useless. Even a small nonzero overlap can change
+the leading time scale. We ask for a quantitative law when each
+environment can be used for a prescribed number of updates, in any order.
+
+Here are two consequences. In a two-dimensional subspace hidden from
+a neural learner, let two pairs of perpendicular directions be tilted
+by an angle comparable to $d^{-a}$. With fixed step coefficient and
+a pool of $N$ labelled examples, the first possibility of nonvanishing
+overlap occurs at
+\[
+       \frac{N}{d\log d}\simeq
+             \frac{\min(1/2+a,1)}{\Gamma}.
+\]
+The constant $\Gamma$ depends on the label amplitudes and step
+coefficient and is identical in every geometry. In a magnet of $n$
+spins use the three perpendicular axes and one oblique axis for
+equal total times. Splitting the time on the oblique axis can lower
+the leading budget from $(2/3)n\log n$ to $(1/2)n\log n$
+single-site updates. These are first-passage statements. Terminal
+order and transfer to another task are separate questions.
+
+\subsection{Relation to earlier results}
+High-dimensional stochastic gradient descent can show a long
+initial period of very small overlap followed by rapid descent
+\cite{bagj,limits}. The leap conjecture of Abbe, Boix-Adser\`a
+and Misiakiewicz concerns learning a low-dimensional function in
+an independent stream \cite{abm}. Directions can facilitate each
+other in multi-index inference \cite{multi}. Our learner receives a
+noisy label with constant conditional mean. It uses the labels of
+an entire pool to decide an order. The question here concerns
+representation and transfer, outside the independent-stream
+conjecture. The two problems share the need to account for how
+a microscopic signal reaches observable size.
+
+The multiplication rule for rank-one matrices has a graph
+interpretation in joint spectral radius theory \cite{ap}. The
+optimization here has prescribed finite resources for each
+direction, a random starting scale, fresh noise, and factors close
+to the identity. Unrestricted repetition at the best growth rate
+is unavailable. The physical example uses classical vector spins
+as in mean-field models \cite{spins}, with an explicitly changing
+uniaxial interaction. We derive its transient dynamics directly.
+
+\section{Directions, quotas and the threshold}
+
+Let the size be $n\to\infty$. The observed variable $m\in\R^r$
+has fixed dimension. A single update consumes time $h=\gamma/n$
+for fixed $\gamma>0$. There are finitely many types $i\in I$.
+For each type let $v_i=v_{i,n}$ be a unit vector,
+$P_i=v_i v_i^\top$, $Q_i=I_r-P_i$. For distinct types suppose
+\begin{equation}\label{r-edge}
+ |\langle v_i,v_j\rangle|=n^{-a_{ij}+o(1)},\qquad a_{ij}\ge0,
+\end{equation}
+or let $a_{ij}=\infty$ for an identically zero overlap. Set
+$a_{ii}=0$. A fixed nonzero overlap has zero cost at this scale.
+Its value still matters in the probability calculation.
+
+Conditional on the available counts, a type may be chosen before
+each update subject to its quota. Up to the first exit from a fixed
+ball about zero suppose
+\begin{align}
+ m^+&=m+h B_i(m)+\xi+e, \label{r-dyn}\\
+ B_i(m)&=b_i(m)P_i m-q_i(m)Q_i m, \notag\\
+ b_i(m)&=b_i+O(\|m\|^2),\qquad q_i(m)=q_i+O(\|m\|^2),
+                  \quad b_i,q_i>0. \label{r-shape}
+\end{align}
+The coefficients are uniformly bounded. They and the fields admit
+common Lipschitz constants on each smaller closed ball, uniformly
+in $n$ and type. This uniformity applies on each smaller closed
+tube in the extensions below as well.
+The error satisfies $\|e\|\le C h^2$, and the noise $\xi$ has
+conditional mean zero and conditional absolute moments of orders
+two and three at most $C h^2,C h^3$ respectively. Conditioning is
+on the whole past, the permitted advance information and the
+selected type. The observable need not itself be Markov.
+Assume $\sqrt n\,m_0=O_P(1)$ and total available times
+\begin{equation}\label{r-quota}
+   hN_i=C_0 w_i\log n+o_P(\log n),\qquad w_i>0 .
+\end{equation}
+Use deterministic constants $C_0\ge0$ and $w_i$. For the lower
+bound on required time these assumptions suffice.
+
+For the construction assume additionally that each
+$\sqrt n\,v_i^\top m_0$ has a centered Gaussian limit of positive
+variance $s_i^2$, independent of the counts, or the same limit
+conditionally for typical counts. In a first block of type $i$
+starting at time zero, uniformly on each fixed time interval, assume
+\begin{equation}\label{r-noise}
+   h^{-2}\E_-\big[(v_i^\top\xi)^2\big]=V_i+o_P(1),
+                    \qquad V_i\ge0 .
+\end{equation}
+Here $\E_-$ denotes the conditional expectation just described.
+This last assumption is needed for the seed distribution, not for
+bounding amplification.
+
+For a nonempty subset $S\subseteq I$ let $D(S)$ be the least sum
+of edge costs of a finite walk visiting exactly the vertices of $S$.
+Any start and end are allowed. Repetition is allowed. Thus a singleton
+has price zero and a disconnected subset has infinite price. There is
+a minimizing walk of bounded length whenever $D(S)$ is finite.
+Indeed keep the current vertex and the set already visited, and
+erase any cycle returning to the same such state. Define
+\begin{equation}\label{r-index}
+   G(S)=\sum_{i\in S} w_i b_i,\qquad
+   C_*=\min_{\varnothing\ne S\subseteq I}
+                       \frac{1/2+D(S)}{G(S)} .
+\end{equation}
+
+\begin{theorem}[Sharp leading time]\label{r-main}
+Under \eqref{r-edge}--\eqref{r-quota}, if $C_0<C_*$, the maximum
+of $\|m\|$ over the available steps tends to zero in probability,
+uniformly over all allowed choices of types. Equivalently,
+for each fixed positive radius the supremum over admissible
+policies of the probability of passage tends to zero. Under the additional
+initial and noise hypotheses, if $C_0>C_*$ there is an order,
+depending only on counts and the supplied system, that reaches a
+fixed positive radius with probability tending to one. It works
+for every sufficiently small fixed radius. The order uses a bounded
+number of blocks before passage. Unused updates may be appended.
+\end{theorem}
+
+The factor $1/2$ is the exponent of the initial fluctuation.
+The walk can omit unhelpful directions, but the budget counts them.
+Only one quota is earned per vertex even if a walk visits it many
+times. The theorem gives a sharp leading constant for this
+specific class of fields. An arbitrary cubic term mixing directions
+need not respect a small overlap. The exact alignment of the
+nonlinear terms with $P_i m$ and $Q_i m$ in \eqref{r-dyn}
+will matter in the proof.
+
+\section{Proof and delay distribution}
+
+\subsection{A product bound valid for every order}
+
+Stop at radius $\epsilon_n=1/\log n$. To this stop every multiplier
+of the homogeneous part of \eqref{r-dyn} has the form
+\[
+  M_j=\alpha_j I_r+\beta_j P_{i_j},\quad
+  \alpha_j=1-hq_{i_j}(m_j),\qquad
+  \beta_j=h\big(q_{i_j}(m_j)+b_{i_j}(m_j)\big).
+\]
+Both coefficients are nonnegative, $\alpha_j\le1$ and
+$\alpha_j+\beta_j\le1+h(b_{i_j}+K\epsilon_n^2)$.
+We bound any consecutive product pathwise, with the coefficients
+evaluated along the realized trajectory.
+
+Expand the product by choosing either the identity term or the
+projector term at each position. Let $S$ be the set of types
+chosen as projectors. If the list of these occurrences is
+$i_1,\ldots,i_k$, in order, the norm of their product is
+\begin{equation}\label{r-projnorm}
+ \|P_{i_k}\cdots P_{i_1}\|=
+          \prod_{j<k}|\langle v_{i_{j+1}},v_{i_j}\rangle| .
+\end{equation}
+For $k\ge1$ this is at most $n^{-D(S)+o(1)}$ uniformly, even
+if the number of switches diverges. Erase cycles in the state
+space of current vertex and visited set. The factors removed are
+at most one and the remaining walk has bounded length. This justifies
+uniformity of the $o(1)$ and avoids summing errors over a long walk.
+For each $S$, the sum of the nonnegative scalar coefficients of
+such terms is at most
+\[
+  \prod_{j:i_j\notin S}\alpha_j
+        \prod_{j:i_j\in S}(\alpha_j+\beta_j)
+        \ \le\ \exp\left(\sum_{i\in S}hN_i b_i+o_P(1)\right).
+\]
+In these two products $j$ indexes original updates. In particular
+there is no factor exponential in the number of ways of switching.
+The empty set contributes at most one. With probability tending
+to one all consecutive products have norm at most
+\begin{equation}\label{r-product}
+      n^{H+o(1)},\qquad H=\max\{0,\max_S(C_0G(S)-D(S))\}.
+\end{equation}
+Throughout, an $o(1)$ exponent in a high probability bound can be
+taken deterministic by restricting to typical counts with a
+deterministic vanishing relative tolerance.
+
+The maximum norm of a partial sum of the stopped martingale noise
+is $O_P(\sqrt{\log n/n})$ by the second moment bound and the
+martingale maximal inequality. One may impose a deterministic
+horizon $K n\log n$ at vanishing probability cost. If $R_{u,t}$
+is the product from $u$ up to, but excluding, $t$, the variation
+in $u$ of $R_{u,t}$ is at most
+$\sum_{u<t}\|R_{u+1,t}\|\,\|M_u-I_r\|
+ \le O(\log n)n^{H+o(1)}$.
+Summation by parts therefore bounds all propagated noise sums by
+$n^{H-1/2+o(1)}$ with probability tending to one. This use of
+partial sums is important because the propagators can depend on
+the future noise. Initial conditions and cumulative mean errors
+satisfy the same bound. If $C_0<C_*$ then $H<1/2$, excluding exit
+and proving the first assertion of Theorem~\ref{r-main}.
+The bound also applies to any ordered prefix with the available
+durations replaced by those of that prefix.
+
+\subsection{A walk that transmits the seed}
+
+Fix an inclusion-minimal set $S$ attaining \eqref{r-index} and a
+minimizing walk $i_1,\ldots,i_k$ covering it. Divide the time
+$C_*w_i\log n$ among its visits in fixed strictly positive
+proportions. More generally, write the actual block durations as
+$t_j=\ell_j\log n+o_P(\log n)$, with each $\ell_j>0$ and
+$\sum_{j:i_j=i}\ell_j=C_*w_i$. Define
+\begin{equation}\label{r-center}
+  P_n=\prod_{j<k}|\langle v_{i_{j+1}},v_{i_j}\rangle|,\qquad
+  U_n=\sum_j b_{i_j} t_j+\log P_n-\tfrac12\log n .
+\end{equation}
+The empty product is one. By construction $U_n=o_P(\log n)$.
+The durations in this calculation are fixed in advance conditional
+on the counts.
+
+For a critical probability formula assume that on the last axis,
+writing $i=i_k$, the velocity is $B_i(xv_i)=F(x)v_i$ with $F$
+an odd $C^3$ function independent of $n$, $F'(0)=b_i$ and $F(x)>0$
+on $(0,z+\epsilon]$. Assume the update bounds, Lipschitz property
+and transverse contraction $q_i(m)\ge q>0$ continue in a tube
+around the entire axis segment $[-z-\epsilon,z+\epsilon]v_i$,
+with a common Lipschitz bound on each smaller closed tube. Define
+\begin{align}
+ J(z)&=\log z+\int_0^z \left(\frac{b_i}{F(x)}-\frac1x\right)\dd x ,
+ &\sigma^2&=s_{i_1}^2+\frac{\gamma V_{i_1}}{2b_{i_1}} .
+ \label{r-J}
+\end{align}
+The integral is finite at zero. We write $\Phi$ for the standard
+normal distribution function.
+
+\begin{theorem}[Passage along a minimizing walk]\label{r-window}
+For the preceding blocks, if $U_n\to u$ in probability,
+\begin{equation}\label{r-prob}
+ \Prob\left\{\max_{\text{through block }k}\|m\|\ge z\right\}
+       \ \longrightarrow\
+              2\Phi\left(-\exp(J(z)-u)/\sigma\right).
+\end{equation}
+If $U_n\to+\infty$ or $-\infty$ in probability the limits are
+one and zero respectively. In the finite window, passage before
+the last block has probability tending to zero. Multiple fixed
+levels share the same limiting seed.
+\end{theorem}
+
+\begin{proof}
+We give the details that control interference between different
+paths in the product. At leading order a proper subset $S'$ of $S$
+has $C_*G(S')-D(S')<1/2$ by minimality. A proper sublist of blocks
+still covering $S$ loses at least $\min_j b_{i_j}\ell_j>0$ in gain
+and cannot decrease the cost below $D(S)$. Thus for every proper
+sublist $L$ we have, with one common $\Delta>0$,
+\begin{equation}\label{r-gap}
+  \sum_{j\in L} b_{i_j}\ell_j-D(\{i_j:j\in L\})
+                             \le\tfrac12-2\Delta .
+\end{equation}
+For the empty sublist assign left side zero. There are only finitely
+many such inequalities.
+
+Choose a small $\delta>0$ and cut the last block short by
+$(\delta/b_i)\log n$ units, rounding to a step. With
+$\delta<\min(\Delta,b_i\ell_k/2)$, the product bound through
+this cut gives $\max\|m\|\le n^{-\delta+o(1)}$ with probability
+tending to one, since the exponent from the full set has dropped
+by $\delta$. There is no stop. Denote the shortened durations
+by $t'_j$. Within block $j$ the matrices share projectors, so
+the exact product evaluated along the trajectory has the form
+\begin{align*}
+  A_j P_{i_j}+E_j Q_{i_j}
+      &=(A_j-E_j)P_{i_j}+E_j I_r,\\
+  A_j&=\exp(b_{i_j}t'_j)(1+o_P(1)),\qquad
+  E_j=\exp(-q_{i_j}t'_j)(1+o_P(1)).
+\end{align*}
+The relative errors are uniform also for partial blocks, by
+$O((n^{-2\delta+o(1)}+h)\log n)=o(1)$ in the logarithms.
+The accumulated additive error within this block can be written
+$A_j v_{i_j} Z_j+W_j$ with $Z_j=n^{-1/2+o(1)}$ in the sense of
+an upper bound in probability, $Q_{i_j}W_j=W_j$, and
+$\|W_j\|\le n^{-1/2+o(1)}$ with probability tending to one.
+Indeed the growing coordinate is divided by its forward product
+before summation. The transverse coordinate is contracted, and
+summation by parts suffices. The $O(h^2)$ remainders contribute
+at most $O(h\log n)$ in both estimates.
+
+On the first block the discounted noise has a distributional limit.
+Writing $b=b_{i_1}$, one has
+\[
+ \sqrt n\,Z_1
+   =\sqrt n\sum_{l=1}^{t'_1/h}
+                   e^{-blh} v_{i_1}^\top \xi_l+o_P(1)
+   \ \Rightarrow\ N\big(0,\gamma V_{i_1}/(2b)\big).
+\]
+To see this, the discount through step $l$ is predictable. After
+stopping at $\|m\|>n^{-\delta/2}$ its relative error from $e^{-blh}$
+before stopping tends uniformly to zero. The conditional second
+moment bound then gives the replacement. On each fixed time
+interval the sum of the conditional variances converges to
+$\gamma V_{i_1}\int e^{-2bt}\dd t$ on that interval by
+\eqref{r-noise}. The summed third moments of the scaled increments
+are $O(n^{-1/2})$ and the remaining tail starting at time $T$ has
+second moment $O(e^{-2bT})$. For precision, for scaled martingale
+differences $D_l$ with conditional variances $a_l$, multiply
+$\exp(\mathrm i s\sum_{j\le l}D_j)$ by
+$\exp(s^2\sum_{j\le l}a_j/2)$. The conditional expectation
+error per step is bounded by a constant times
+$\E_-|D_l|^3+a_l^2$ because cumulative variance is bounded.
+Telescoping, also against any bounded initial measurable factor,
+gives the Gaussian limit independent of the initial projection.
+This argument applies conditionally on typical counts.
+
+Expand the finite block products acting on the initial condition
+and on these errors. Choosing a scalar $E_j I_r$ omits the
+corresponding block from a projection list. By \eqref{r-projnorm}
+and \eqref{r-gap} every such term is $O_P(n^{-\Delta})$
+at the cut. The same applies to any transverse error and any
+growing noise term inserted after the first block, since these
+omit at least the first block or their own block. The two
+surviving contributions are the projected initial seed and $Z_1$.
+In particular for the state $m_c$ at the cut,
+\begin{align}
+ \frac{|v_i^\top m_c|}{e^{U_n}n^{-\delta}}
+           &\Rightarrow |N(0,\sigma^2)|,
+       &\|Q_i m_c\|&=O_P(n^{-\Delta}).\label{r-atcut}
+\end{align}
+For example, the coefficient of $Z_1$ has $A_1$ in place of
+$A_1-E_1$, a relative change tending to zero. A negative product
+of signed projections affects both terms by the same sign.
+There is no assumption of positivity of individual overlaps.
+
+On the remaining interval let $x$ solve $\dot x=F(x)$ with
+$x(0)=v_i^\top m_c$. Compare $m$ with $xv_i$ until either
+leaves the stated tube or the scalar solution reaches $z+\epsilon/2$
+in magnitude. For a Lipschitz constant $L$ on that tube, discrete
+Gronwall and the martingale partial sums bound the error by
+\[
+  \exp\big(L(\delta/b_i)\log n+O(1)\big)
+       O_P\left(n^{-\Delta}+\sqrt{\log n/n}+h\log n\right)=o_P(1)
+\]
+on taking $\delta$ sufficiently small. Local Euler errors are
+$O(h^2)$. The scalar travel time from $|x(0)|$ to $z$, multiplied
+by $b_i$, is $J(z)-\log|x(0)|+o_P(1)$. A zero seed can be assigned
+infinite time and has vanishing probability. Substitution of
+\eqref{r-atcut} gives \eqref{r-prob} by sandwiching passage between
+levels $z\pm\epsilon'$ and then sending $\epsilon'$ to zero.
+The same bounds prove the infinite limits and give the common seed
+for a finite list of levels.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{r-main}]
+When $C_0>C_*$ choose the durations above and adjust one block by
+$o(\log n)$ so that $U_n=\log\log n+o(1)$. The quotas allow
+this with probability tending to one. When the axial hypotheses
+of Theorem~\ref{r-window} hold, this proves the claim directly.
+For the more general Lipschitz fields of Theorem~\ref{r-main},
+the proof through \eqref{r-atcut} is unchanged. On either side
+of the last axis the scalar magnitude $y$ has speed
+$y(b_i+O(y^2))$ uniformly. For a sufficiently small fixed level,
+the travel time multiplied by $b_i$ is $-\log y(0)+O(1)$, by
+integration of the reciprocal speed. The uniform comparison on
+the last interval still holds and the surplus $\log\log n$
+diverges. This proves attainment.
+\end{proof}
+
+The calculation also applies to a specified walk that has the
+strict gap \eqref{r-gap} at its own centering even if one does
+not optimize over orders. A sharper sufficient gap in that case
+uses the actual edge cost of each retained sublist in place of
+the minimum $D$ over all walks on its vertices. For the
+prefix estimate one can expand \emph{by blocks} on the stopped
+trajectory. Each block contributes an identity and a projector,
+with the same upper exponents as above. There are finitely many
+sublists, and partial initial or final blocks only reduce the
+available growth. The proof of \eqref{r-product} by summation by
+parts then applies with this block bound.
+
+\section{A task invisible to two gradient moments}\label{r-neuron}
+
+\subsection{A family of indistinguishable losses}
+
+Let $X\sim N(0,I_d)$ and let $Z$ be its two coordinates in a
+fixed hidden orthonormal frame. Write $\phi$ for the polar angle
+of $Z$. For $u\in\R$ put $e_u=(\cos u,\sin u)^\top$ and
+$H_u=2e_u e_u^\top-I_2$. The angle $\beta$ specifies one member
+of a family of data laws. Use the following independent random
+choices except where a conditional law is given.
+\begin{enumerate}
+\item Draw a fair bit $f$. Draw $j=2f$ with probability
+$\cos^2(\phi-f\beta)$ and $j=2f+1$ otherwise.
+\item Draw an integer $i$ uniformly from the integers $0,\ldots,63$
+whose three base-four digits sum to $j$ modulo four. Put
+\[
+  D_i=\frac{1+.35(2i/63-1)}{s_D},\qquad
+          s_D^2=1+.35^2\,\frac{65}{189}.
+\]
+\item Draw a fair independent sign $\epsilon$ and set
+$Y=3/2+\epsilon D_i$.
+\end{enumerate}
+All 128 labels are distinct. The label alone determines $i,j,\epsilon$
+and the class $l$ obtained from $j$ by exchanging its low bit when
+$\epsilon=-1$. The four classes have axes with angles
+\[
+     u_0=0,\quad u_1=\pi/2,\quad u_2=\beta,\quad
+     u_3=\beta+\pi/2 .
+\]
+
+Under any given $j$ the three digits are uniform and pairwise
+independent. Indeed any two determine the third. Consequently the
+first two moments of $D_i$ are $1/s_D,1$ in each of the four
+classes of digit sums, by the ordinary mean and variance of a
+uniform integer on $\{0,\ldots,63\}$. Hence
+\[
+ \E[Y\mid X]=3/2,\qquad \E[(Y-3/2)^2\mid X]=1 .
+\]
+The marginal distribution of $Y$ is uniform, independently of
+$\beta$. For every differentiable predictor with the requisite
+moments, its population squared loss, mean squared-loss gradient
+and uncentered second moment of that gradient agree across all
+$\beta$ and hidden frames. This follows just by conditioning on
+$X$, since the sample gradient is affine in $Y$. The same assertion
+does not hold for the gradient conditioned on the label.
+The label channel is deliberately artificial. It separates the
+information in a choice of order from that in the first two
+unconditioned gradient moments.
+
+Conditionally on $X$ each decoded class has probability $1/4$.
+Given $l$, the inputs consequently remain standard Gaussian and
+\begin{equation}\label{r-conditional}
+ \E[Y-3/2\mid X,l]=\frac{\cos(2(\phi-u_l))}{s_D},\qquad
+ \E[(Y-3/2)^2\mid X,l]=1 .
+\end{equation}
+Given a \emph{single} label $y$, the density of $Z$ relative to
+standard Gaussian is $1+\epsilon\cos(2(\phi-u_l))$.
+The other coordinates remain independent Gaussian.
+
+\subsection{Microscopic gradient and closed dynamics}
+
+Use one unit row $w$ and predict $(w^\top X)^2/2$. With $c=.19$,
+$h=c/d$, $P=w^\top X$ and $L=(Y-P^2/2)P$, apply
+\[
+          w^+=\frac{w+h LX}{\|w+h LX\|}.
+\]
+The numerator is a simultaneous Euclidean gradient step for
+half the squared loss. There is a projection at every step.
+Initialize uniformly on the sphere. Sorting can use labels
+and independent randomness only. It cannot see the hidden frame,
+current overlaps or inputs. The number of examples in the pool
+is charged even if passage occurs early.
+
+Let $m$ be the two coordinates of $w$ in the hidden frame and
+$r=\|m\|$. Given the next label or class and current $m$, draw
+$Z$ with its specified law and independent $G\sim N(0,1)$,
+$R\sim\chi^2_{d-3}$. Then, in distribution,
+\begin{equation}\label{r-kernel}
+  P=m^\top Z+\sqrt{1-r^2}G,\qquad
+  m^+=\frac{m+h LZ}{
+    \sqrt{1+2h LP+h^2 L^2(\|Z\|^2+G^2+R)}} .
+\end{equation}
+The residual row fixes the first direction in the complement of the
+hidden frame. At norm zero choose any such direction. This proves
+exact closure given the future label information. A predictive
+description for a procedure allocating labels without replacement
+must also record its remaining counts or schedule.
+
+Expanding \eqref{r-kernel} gives
+\begin{equation}\label{r-field}
+ \E_-(m^+-m)=h\,\E_-\left[L(Z-mP)-\tfrac c2 L^2m\right]+O(h^2).
+\end{equation}
+Indeed, the quantity added to one under the square root has each
+fixed absolute moment of order $p$ bounded by $C_p h^p$.
+Use a Taylor estimate when its magnitude is at most $1/2$, and
+higher moments and boundedness of $m^+$ otherwise. Replacing the
+sum of squares by $d$ in the mean costs $O(h^2)$ since the unused
+$d-3$ squares are independent. In each fixed moment norm the scaled
+increment differs from the bracket by $O(d^{-1/2})$. All bounds
+are uniform in label and geometry by the bounded density ratios.
+The term proportional to $c$ survives normalization.
+
+For $A=\cos(2(\phi-u))$ and $U=m^\top H_um$, the Gaussian
+expectations are
+\begin{align*}
+ \E[AZP]&=H_um/2,&
+ \E[AP^2]&=U/2,\\
+ \E[AZP^3]&=(3-r^2)H_um/2+Um,&
+ \E[AP^4]&=(3-r^2)U .
+\end{align*}
+For example in the polar plane
+$\E[A(m^\top Z)^4]=2r^2U$ by the fourth radial moment $8$
+and the second angular harmonic of $\cos^4$. Adding the independent
+normal in \eqref{r-kernel} gives the last identity.
+Differentiating the plane moments with respect to $m$ before
+adding that normal gives the vector formulas.
+
+For a fixed $y$, \eqref{r-field} is a scalar multiple of $m$
+plus a scalar multiple of $H_{u_l}m$. Its growing and contracting
+rates at zero are
+\begin{equation}\label{r-eigen}
+  b_y=D_i/2-\tfrac c2(D_i^2+3/2),\qquad
+  q_y=D_i/2+\tfrac c2(D_i^2+3/2).
+\end{equation}
+In fact the anisotropic part of $\E_y[LZ]$ has $H_{u_l}m$
+coefficient $\epsilon(y/2-(3-r^2)/4)$, and the base moment
+$\E[(y-G^2/2)^2G^2]=(y-3/2)^2+3/2$ gives the normalization
+penalty. All scalar corrections are $O(r^2)$ by the displayed
+moments and evenness, and $b_y>0$ throughout the amplitude range
+by concavity and the two endpoint values. Thus the product bound
+applies even given the full labels, a stronger condition than
+giving just the two-bit classes.
+
+For a block allocated by $l$ only, average instead using
+\eqref{r-conditional}. Write
+\[
+    \lambda=\frac1{2s_D},\qquad g=\lambda-5c/4,\quad
+    q=\lambda+5c/4,\qquad \Gamma=cg .
+\]
+The whole velocity in \eqref{r-field} is
+\begin{equation}\label{r-vector}
+ B_l(m)=\lambda H_{u_l}m
+  -\left\{\tfrac54 c+\lambda[1+c(r^2-3/2)]U\right\}m .
+\end{equation}
+In particular $\E_l L^2=5/2+(r^2-3/2)U/s_D$.
+At $m=0$ the increment covariance in units of $h^2$ tends to
+$(5/2)I_2$. The sign-dependent term vanishes because
+$\E[(3-G^2)G^2]=0$. Bounded moments and maximal partial sums
+give $m=o_P(1)$ on every fixed initial time interval by Gronwall,
+verifying \eqref{r-noise}. The growing axial velocity is
+\begin{equation}\label{r-axial}
+ F(x)=x\left[g-\lambda(1-3c/2)x^2-c\lambda x^4\right].
+\end{equation}
+Its first positive root has square $r_*^2=0.61869\ldots$.
+The transverse contraction in a tube around every closed axial
+segment strictly inside this root follows from \eqref{r-vector}.
+
+\subsection{The exact leading cost of ordering the pool}
+
+\begin{corollary}\label{r-learner}
+For $\beta\in(0,\pi/2)$ fixed set $a=0$. Otherwise take
+$\beta=d^{-a+o(1)}$ with $a>0$, or $\beta=0$ with $a=\infty$.
+The critical coefficient of $N/(d\log d)$ for reaching any fixed
+radius $0<z<r_*$ by a label permutation is
+\begin{equation}\label{r-cost}
+             \frac{\min(1/2+a,1)}{\Gamma}.
+\end{equation}
+Below it the supremum of the success probabilities of label-only
+policies tends to zero. This order of quantifiers is essential.
+Choosing a permutation in hindsight on the realized inputs could
+put positively aligned examples first. Such a choice is outside
+the information constraint. Above it a stable partition of an appropriate initial portion
+of the pool succeeds with probability tending to one.
+For $a<1/2$ use order $0,2,1,3$. If
+\begin{equation}\label{r-budget}
+   \Gamma N/d-\tfrac12\log d+
+             \log(\cos^2\beta\,\sin\beta)\ \longrightarrow\ u ,
+\end{equation}
+the limiting first-passage probability by the end is
+\eqref{r-prob} with \eqref{r-axial} and
+$\sigma^2=1+5c/(4g)$.
+\end{corollary}
+
+\begin{proof}
+Condition first on the exact labels of the entire iid pool.
+The selected inputs are independent with their specified
+conditional laws. Each of the 128 labels has frequency
+$1/128+O_P(N^{-1/2})$. The four classes each contribute
+$\Gamma/4$ to $G$ in \eqref{r-index} by \eqref{r-eigen} and
+the first two digit moments. Including all labels with a given
+axis increases gain at no additional cost. There are two clusters
+$\{0,2\}$ and $\{1,3\}$ with internal cost zero. Passing between
+them costs at least $a$, attained by a tilted edge for finite $a$.
+A full walk costs $a$ while either cluster alone earns half of
+the gain at zero cost. This proves the lower bound, including
+the case of no connection. In the latter case the two coincident
+axes within each cluster are counted with both their quotas.
+
+For attainment condition only on the four class memberships.
+Given these, the examples within and across stable blocks are
+independent with the laws in \eqref{r-conditional}. The uniform
+initial row gives $s_l^2=1$. For $a<1/2$ the full set is the unique
+minimizer and $0,2,1,3$ has product $\cos^2\beta\sin\beta$.
+For larger $a$ including equality one may use just $0,2$
+before the other two classes. The critical duration can be
+approached with a diverging sublogarithmic surplus by taking
+a deterministic initial pool of the appropriate size, since
+count errors change fast time by $o_P(1)$. Apply
+Theorem~\ref{r-window}. The same calculation gives
+\eqref{r-budget}.
+\end{proof}
+
+For fixed tilt the product of this order is maximized by
+$\sin\beta=1/\sqrt3$. The order $0,1,2,3$ contains two
+orthogonal transitions. In fact in this order every nonzero
+projection sublist has length at most two, so the block product
+bound gives no passage at the centered fixed-tilt budget.
+In arrival order \eqref{r-vector} averages to $-5cm/4$.
+Up to $O(d\log d)$ updates the maximum radius then vanishes by
+contraction and summation by parts. The same conclusion holds
+at the fixed-tilt budget for the zero-tilt order by \eqref{r-cost}
+and for tilt $d^{-1/4}$. At finite size the incidence in both
+cases can be appreciable.
+
+\subsection{A transfer test}
+Population source risk on the sphere is constant. For an independent
+pair $X_1,X_2$ rank the magnitudes of the two projections on the
+last axis $e_{\beta+\pi/2}$ in the hidden frame. The observer
+uses the two predictions of the trained neuron, with no fitted head.
+For $v=m^\top e_{\beta+\pi/2}$ the probability of agreement is
+\begin{equation}\label{r-transfer}
+           \tfrac12+2\arcsin^2(v)/\pi^2.
+\end{equation}
+Indeed ranking squared projections is equivalent to the sign of
+the product of their sum and difference. After dividing by
+$\sqrt2$, the sum and difference give independent Gaussian copies,
+each with correlation $v$ between true and predicted projections.
+A single sign agrees with probability $1/2+\arcsin(v)/\pi$ by
+planar rotation symmetry. The ranking is correct when both agree
+or both disagree. A visit to the hidden plane by itself does not
+establish a sustained improvement on this test.
+
+\section{Changing the easy axis in an interacting magnet}
+\label{r-spin}
+
+\subsection{A microscopic spin update}
+
+Take $n$ unit spins $S_j\in\mathbb S^2$ with independent uniform
+initial states. Use units with inverse temperature absorbed into
+the coupling. At a specified axis $v$ the energy is
+\[
+  \mathcal H_v(S)=
+     -\frac K{2n}\sum_{j\ne l}(S_j^\top v)(S_l^\top v),\qquad K=6.
+\]
+At each step draw a site $j$ uniformly. Replace its spin by one draw
+from the conditional Gibbs law, leaving the other sites in place.
+Its density with respect to uniform surface measure is proportional
+to $\exp(t\,s^\top v)$ with
+\[
+     m=\frac1n\sum_j S_j,\qquad
+     t=K v^\top(m-S_j/n).
+\]
+The site is excluded from its own field. Writing $Z=s^\top v$,
+the density on $[-1,1]$ is proportional to $e^{tZ}$, with an
+independent uniform azimuth. The inverse formula at a uniform
+$U\in(0,1)$ is $-1+\log(1+U(e^{2t}-1))/t$, with limit $2U-1$
+at $t=0$. These are exact single-site updates, including while
+the axis changes. A changed Hamiltonian is external driving.
+No conservation of energy or stationarity across changes is assumed.
+
+Differentiating the log normalizing integral gives conditional
+mean $\mathcal L(t)v$, where
+\[
+      \mathcal L(t)=\coth t-1/t=t/3-t^3/45+O(t^5).
+\]
+In time $h=1/n$ the drift is therefore
+\[
+      B_v(m)=-m+\mathcal L(6v^\top m)v .
+\]
+The site exclusion changes the mean increment by $O(h^2)$ since
+$\mathcal L'$ is bounded on the field range. In the notation of
+\eqref{r-dyn} the growing and contracting rates both equal one.
+The scalar velocity $F(x)=\mathcal L(6x)-x$ is positive through
+$x=.50$ and on a neighborhood beyond. For example,
+$\mathcal L(t)/t=\sum_{k\ge1}2/(t^2+\pi^2k^2)$ by the logarithmic
+derivative of the product for $\sinh t/t$. It decreases for
+$t>0$, and $\mathcal L(3)>.50$.
+
+Magnetization is not an exact finite Markov state in general.
+For the noise, put $M=n^{-1}\sum_j S_j S_j^\top$. The new spin
+has second moment $I_3/3+O(t^2)$ by symmetry and smoothness.
+Thus on a fixed initial interval $m=o_P(1)$ uniformly by
+bounded increments, the partial sum bound and Gronwall, and
+\[
+      \E_-\Delta M=h(I_3/3-M+O(\|m\|^2+n^{-2})).
+\]
+By the same argument $M=I_3/3+o_P(1)$ there, since the initial
+law is uniform. In the second moment of the new minus old spin
+the cross terms vanish to $o_P(1)$ by the conditional mean
+formula. This gives $V_i=2/3$ for every axis. The initial
+central limit theorem gives $s_i^2=1/3$, hence
+$\sigma^2=2/3$ in \eqref{r-J}. This illustrates why discarding
+the second moment at the microscopic level would require
+justification, even though the limiting passage calculation
+uses only magnetization and the noise intensity.
+
+\subsection{An order that must revisit an axis}
+
+Use four axes with equal durations. Let $x,y,z$ now denote the
+three orthogonal coordinate vectors and let
+\[
+    v=\left(\sqrt{(1-\delta_n^2)/2},
+           \sqrt{(1-\delta_n^2)/2},\delta_n\right)^\top.
+\]
+Take $0<\delta_n<1$ with the first two components bounded below
+and $\delta_n=n^{-a+o(1)}$, $a\ge0$, or take $\delta_n=0$
+with $a=\infty$. Write $T$ for the total number of updates.
+The event is reaching a fixed magnetization norm $z_0\in(0,.50]$.
+
+\begin{corollary}\label{r-magnetic}
+The sharp threshold for $T/(n\log n)$ with arbitrary ordering
+of the quotas is $\min(1/2+a,2/3)$. If each axis must occupy
+one contiguous interval, it is $2/3$. For
+$\delta_n=1/\sqrt3$ the split order
+\begin{equation}\label{r-split}
+    x,\ v,\ y,\ v,\ z
+\end{equation}
+with equal halves of the $v$ quota has limiting probability
+\eqref{r-prob} with
+$U_n=T/n-\tfrac12\log n-\log 9\to u$ and $J$ evaluated at $z_0$.
+In these statements rounding the quotas by bounded amounts
+has no effect.
+\end{corollary}
+
+\begin{proof}
+The only nonzero edges between distinct vertices go through $v$.
+The full walk \eqref{r-split} costs $a$ and every walk covering
+all vertices must pay at least this much. The set $x,v,y$
+earns $3/4$ at price zero. No smaller set can improve its ratio.
+Theorem~\ref{r-main} proves the first leading threshold, and
+Theorem~\ref{r-window} applies through the stated levels.
+For a contiguous schedule every surviving projection sublist
+can include at most three vertices, since a single visit to $v$
+can join only two perpendicular axes. The block expansion and
+partial sum bound give the lower bound $2/3$.
+For an upper bound order the axes $x,v,y,z$. Its first three
+blocks have positive projections at both switches. At a budget
+slightly above $2/3$ the first three blocks reach $z_0$ with
+probability tending to one.
+For clarity this also holds for arbitrarily large strict budgets.
+Use a prefix of the first block if its time exceeds
+$\tfrac12\log n$ by a fixed multiple of $\log n$. If a boundary
+falls in the critical window, a direct comparison across it is
+given below. At equal tilt the product in \eqref{r-projnorm}
+for the split order is $1/9$. Applying
+Theorem~\ref{r-window} to \eqref{r-split} proves its probability law.
+\end{proof}
+
+Here is the promised boundary argument for the contiguous upper
+bound. Set $C_0=\lim T/(n\log n)>2/3$. For $C_0\ne1,2$ the first
+one, two or three blocks in $x,v,y$ cross the leading normalized
+duration $1/2$ strictly inside a block. Cut that block at total
+duration $\tfrac12\log n+\log\log n$ and use the positive constant
+overlaps and the proof of Theorem~\ref{r-window}. At $C_0=1,2$
+a block ends at total duration $(1/2+o(1))\log n$. The same
+cut argument \eqref{r-atcut} at $\delta\log n$ before this end
+shows that the axial magnitude, unless there was already a hit,
+is at least $n^{-o(1)}$ in probability at the boundary. More
+explicitly, for each fixed sufficiently small $\epsilon>0$
+it exceeds $n^{-\epsilon}$ with probability tending to one on
+paths without a hit, in the sense that the probability of the
+contrary joint event tends to zero. The scalar time to this
+level is smaller than the available time by
+$(\epsilon+o_P(1))\log n$ for $\epsilon<\delta$. The comparison
+error in the cut argument is polynomially small and the transverse
+coordinate contracts to polynomial size. For the next block the
+new axial coordinate is therefore at least a fixed multiple of
+$n^{-\epsilon}$ in magnitude. Its scalar dynamics are autonomous
+in that coordinate, even away from its axis. They reach a slightly
+higher level than $z_0$ in at most $2\epsilon\log n+O(1)$ time
+with probability tending to one by Gronwall with $\epsilon$
+sufficiently small. This fits inside the next quota.
+
+\subsection{A bounded pulse}
+
+Keep the symmetric oblique axis but give the second $v$ block
+only $s>0$ time units, leaving the rest of its quota in the first
+visit. In the critical window of the symmetric split the projection
+factor becomes
+\begin{equation}\label{r-short}
+                 \frac{1-e^{-2s}}9 .
+\end{equation}
+Indeed the four long blocks still have positive limiting
+durations in units of $\log n$. Every term omitting a long block
+loses a positive power of $n$ even at zero edge cost. In the
+linear part the intervening pulse, divided by $e^s$, tends to
+$P_v+e^{-2s}Q_v$. Thus the transmission from $y$ to $z$ is
+$(1-e^{-2s})z^\top P_v y$. The first two switches contribute
+another $1/3$. The estimates before \eqref{r-atcut} hold with
+this bounded matrix inserted, since its error is $o_P(1)$ in
+operator norm and its fresh additive noise has size $O_P(n^{-1/2})$.
+The subsequent scalar comparison is unchanged.
+For a very short pulse the correction is large, even when
+the leading time exponent is the same.
+
+\section{Optimal probability near the transition}\label{r-opt}
+
+The leading threshold does not distinguish schedules with the
+same logarithmic cost. The probability of hitting a level by a
+given deadline can. Here orders may depend on the list of types
+and independent randomness. They are fixed before revealing the
+initial state and the driving innovations. In the learning example
+a type here is one of the four classes. We make no probability
+optimality claim for schedules seeing the digit within a class.
+
+Suppose the full set $I$ is the unique minimizer of
+\eqref{r-index}. Use the hypotheses of Theorem~\ref{r-main} with
+the same rates $b$ and $q\ge b$ for all types. Assume
+$\sqrt n m_0\Rightarrow N(0,s^2 I_r)$ and
+$h^{-2}\E_-\xi\xi^\top=V I_r+o_P(1)$ uniformly on each
+bounded initial interval for any sequence of predetermined orders,
+conditionally on \emph{all} permitted advance information, including
+the ordered type list and randomization. Precisely, one may
+restrict to sets of advance records of probability tending to one,
+on which the hypotheses, including convergence of the conditional
+initial law and the noise estimates, hold along every sequence
+of records with the stated typical quotas. The quota and centering
+errors may likewise be bounded by deterministic vanishing
+tolerances at their stated scales. Merely conditioning on typical
+counts could allow the list order to reveal a preferred initial
+direction. On the ball of radius
+$z+\epsilon$ assume the fields are uniformly Lipschitz, the
+update estimates hold, and
+\begin{equation}\label{r-radial}
+ B_i(xv_i)=F(x)v_i,\qquad
+     m^\top B_i(m)\le \|m\| F(\|m\|).
+\end{equation}
+Use the axial hypotheses of Theorem~\ref{r-window} on this segment
+for every type. Let $t=\sum_i hN_i$ and define
+\[
+  K_n=\max_{\text{walks visiting all types}}
+                   \prod_{l}|\langle v_{i_{l+1}},v_{i_l}\rangle|.
+\]
+The maximum is effectively finite by cycle erasure.
+In particular $K_n=n^{-D(I)+o(1)}$. Suppose the leading
+durations are $C_* w_i\log n$ as in \eqref{r-quota}.
+
+\begin{theorem}[Best critical probability]\label{r-optimal}
+If $bt+\log K_n-\tfrac12\log n\to u\in\R$ in probability, the
+supremum of the first-passage probability at radius $z$ over all
+such predetermined orders converges to
+\begin{equation}\label{r-optimal-cdf}
+        2\Phi\left(-\frac{\exp(J(z)-u)}
+                         {\sqrt{s^2+\gamma V/(2b)}}\right).
+\end{equation}
+A maximizing walk of bounded length with each repeated quota
+divided in fixed positive proportions attains this limit.
+\end{theorem}
+
+\begin{proof}
+Attainment follows by Theorem~\ref{r-window}. Among the finitely
+many reduced walks a maximizing walk has minimum exponent cost for
+all sufficiently large $n$, since every larger exponent gives a
+strict power loss. One may pass to subsequences with fixed walk.
+
+For the converse it suffices to consider arbitrary deterministic
+typical advance records and a fixed order for each $n$, by conditioning and
+subsequence selection. Let $t_0=t-(\delta/b)\log n$ rounded down
+to an update, and put $E=K_n e^{bt_0}=n^{1/2-\delta}e^{u+o(1)}$.
+By strict minimality, for small $\delta>0$ and some
+$\Delta>2\delta$ the exponent in \eqref{r-product} from every
+proper subset is at most $1/2-2\Delta$. The full set loses
+$\delta$ before the cut. Consequently with probability tending
+to one,
+\begin{equation}\label{r-micro}
+   \sup_{a\le t_0}\|m_a\|\le n^{-\delta/2}.
+\end{equation}
+Here indices denoted by times lie on the update grid. Let
+$R^0_{a,t_0}$ be the deterministic product of linearizations at
+$m=0$ from time $a$ to the cut. Applying the expansion to the
+full and proper subsets separately gives
+\begin{equation}\label{r-suffix}
+  \|R^0_{a,t_0}\|/E \le e^{-ba}+O(n^{-\Delta}).
+\end{equation}
+Indeed every full projection list has norm at most $K_n$ and
+all the scalar coefficients together sum to at most $e^{b(t_0-a)}$.
+
+We justify linearization even when $K_n$ tends to zero. On
+\eqref{r-micro}, the relative change of each identity coefficient
+is $O(h n^{-\delta})$ and for each projector coefficient it is
+$O(n^{-\delta})$. In terms containing at most $\log^2 n$ projectors
+the relative change of the product of scalar coefficients is
+$O(n^{-\delta}\log^2 n)$. The remaining terms are negligible
+to every polynomial order. To see this, normalize each pair of
+coefficients by its sum, for the realized path. The weights
+are now those of independent choices with projector probabilities
+at most $K h$ over $O(n\log n)$ positions. The exponential
+Markov bound at exponent one gives a tail at most
+$\exp(O(\log n)-\log^2 n)$, and restoring the scalar sums
+costs only a polynomial. This is an algebraic comparison and
+involves no conditioning of future noise on the realized path.
+The proof of \eqref{r-suffix} bounds the \emph{sum of norms}
+term by term, so the actual products satisfy
+\[
+  \sup_{a\le t_0}\|R_{a,t_0}-R^0_{a,t_0}\|/E
+                   =O(n^{-\delta}\log^2 n).
+\]
+The total variation in $a$ of the divided difference is
+$O(n^{-\delta}\log^3 n)$ by the product recursion and the
+local matrix difference $O(h n^{-\delta})$. Summation by parts
+as in \eqref{r-product} therefore gives
+\begin{equation}\label{r-gclt}
+ \frac{\sqrt n\,m_{t_0}}E
+  =\frac{R^0_{0,t_0}\sqrt n\,m_0}{E}
+       +\sum_{a<t_0}\frac{R^0_{a+h,t_0}\sqrt n\,\xi_a}E
+       +o_P(1).
+\end{equation}
+The scaled mean errors are $O(\sqrt n h\log n)$. We use stopped
+differences in these sums, which changes the result with
+vanishing probability.
+
+Every subsequential limit in \eqref{r-gclt} is a centered
+possibly degenerate Gaussian supported on a line. Here are details.
+The part from $a\ge A$ for fixed $A>0$ has second moment
+$O(e^{-2bA}+n^{-2\Delta}\log n)$ by \eqref{r-suffix}.
+On a bounded interval take a subsequence along which the deterministic
+initial matrix and the scaled sums of matrix covariances converge.
+The conditional covariance replacement and the characteristic
+function proof above give a normal limit jointly with the independent
+initial normal. The operator norm of the covariance of the combined
+limit is at most
+\[
+       s^2+\gamma V\int_0^A e^{-2ba}\dd a .
+\]
+To see why only one direction remains, each deterministic multiplier
+has largest two singular values with product
+$(1+hb)(1-hq)\le1$ for large $n$ when $r\ge2$. The norm of the
+second exterior power is submultiplicative, so the second singular
+value of $R^0_{A,t_0}$ is at most one. For $r=1$ there is nothing
+to check. All terms through $A$ factor through this same product,
+and the state accumulated up to fixed $A$ on the $\sqrt n$ scale
+is tight. After division by $E\to\infty$ only the leading image
+direction can remain. Taking a diagonal subsequence over integer
+$A$ and using the tail bound proves the assertion. Indeed limits
+of centered Gaussian laws with bounded rank-one covariances still
+have that form. Their largest variance is at most
+$s^2+\gamma V/(2b)$.
+
+On the remaining interval compare with the deterministic equation
+using the same type on each step. The Lipschitz and noise estimates
+give $o_P(1)$ uniform error up to exit exactly as in the last part
+of Theorem~\ref{r-window}, on decreasing $\delta$ as needed.
+The deterministic radial speed is bounded by $F$ for every type
+by \eqref{r-radial}. If passage occurs, the scalar solution from
+the cut magnitude must have time to reach $z-o_P(1)$.
+Integration gives the necessary condition
+\[
+        \sqrt n\,\|m_{t_0}\|/E\ \ge\ \exp(J(z)-u)-o_P(1).
+\]
+The rank-one Gaussian bound gives the upper tail
+\eqref{r-optimal-cdf}. It applies to any sequence of orders, which
+proves the result for the supremum.
+\end{proof}
+
+For the magnet, the radial inequality follows from the increase of
+$x\mathcal L(6x)$ for $x\ge0$. The conditional noise calculation
+was uniform in the axis on bounded initial intervals. For the neuron
+with class information, \eqref{r-vector} gives the inequality since
+$U\le r^2$ and $1-r^2[1+c(r^2-3/2)]\ge0$ for $0\le r\le1$.
+Conditional on the entire class list, the initial direction is
+independent uniform and successive inputs and labels have their
+independent class laws. The same bounded-time argument
+gives the uniform covariance. For fixed tilt the largest product
+in the four-cycle of axes is
+\[
+ \max(\cos^2\beta\sin\beta,\sin^2\beta\cos\beta).
+\]
+Indeed any covering walk needs at least three edges between
+different types, including one of each weight, and one can use
+either weight twice. At the tilt $\sin\beta=1/\sqrt3$ and
+for $\beta=d^{-a+o(1)}$ with $0<a<1/2$, the order used in
+Corollary~\ref{r-learner} is probability optimal in this sense.
+For the symmetric magnet every path covering the three leaves
+traverses at least four edges, each of weight $1/\sqrt3$.
+Thus the split order is probability optimal even among predetermined
+protocols with a growing number of switches. These conclusions
+concern the limiting probability at a centered deadline. They
+impose no such optimality at a fixed small system size.
+
+\section{Prospective checks in the two systems}
+
+We made a local write-once record of the numerical forecast,
+controls, seeds, simulator sources and scoring code before
+training or evolving the corresponding system. The hashes test
+consistency with these files and local clock order. They are
+not an external preregistration. The graph theorem generalizes
+the four-class calculation that motivated the learning test.
+Only predictions recorded before the relevant experiment count
+as prospective evidence. In particular the optimization over
+arbitrarily many switches is a mathematical result. The tests
+compare a finite list of orders.
+
+One independent replicate is a coupled set of trajectories.
+For pooled comparisons we weight the specified sizes equally
+and average replicates within each size. We give pointwise
+95\% percentile intervals using 4,000 resamples of whole sets
+independently within size. The first hit is read at every
+microscopic update. Misses have time $+\infty$. For a probability
+curve $p_l$ we average $(\mathbf1_{\{\tau\le t_l\}}-p_l)^2$
+over replicates and the specified grid. A small value is better.
+The integrals and Gaussian calculations are numerical. No
+parameters were fitted to the trajectories.
+
+\subsection{The four classes of Gaussian inputs}
+
+Experiment 49 compared $\beta_*=\arcsin(1/\sqrt3)$,
+$\beta=0$ and $\beta=d^{-1/4}$. At each dimension we selected
+the smallest multiple of $d$ giving a forecast of at least .75
+at $\beta_*$ for a first hit of $\|m\|^2=.25$.
+The controls include interruption by the perpendicular direction
+(order $0,1,2,3$) and arrival order, both at $\beta_*$.
+The positive prediction for the shrinking tilt uses
+\eqref{r-prob} outside its own centered window. At the budget
+chosen for fixed tilt, its asymptotic incidence is zero.
+A forecast of a particular nonzero fraction at finite dimension
+is an extrapolation.
+
+All arms in a set shared the labels, initial row, family
+assignments and all random draws. One can first draw the two
+Gaussian coordinates and use their original angle for the
+sector draw, then rotate just the second family by $\beta$.
+Rotation invariance gives the specified distribution. At
+$d=128,256$ we generated full Gaussian vectors. At fixed tilt
+the three orders used the identical examples.
+Changing the tilt preserved each example's length, label and
+coordinates outside the plane. For $d=1024,4096,16384$
+we drew \eqref{r-kernel} at every step, sharing the innovations
+by example in moving frames. These paths have the exact
+individual overlap laws, with a different coupling from sharing
+full vectors. We kept full final rows for the two smaller sizes.
+There were 72 full-vector sets and 264 reduced sets of five
+arms each.
+
+\begin{table}[tb]
+\caption{First hit of squared plane overlap .25. The first two
+rows use full inputs. Paired columns give the forecast and
+observed fraction for the two tilts. The last two columns are
+observed fractions for the zero tilt and interrupted order.
+There were no hits in arrival order.}\label{r-tab-neuron}
+\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$d$&Sets&$N/d$&Fixed&Shrinking&Zero&Interrupted\\
+\midrule
+128&40&78&.754 / .750&.652 / .775&.600&.200\\
+256&32&85&.751 / .750&.599 / .563&.531&.125\\
+\midrule
+1024 &112&100&.757 / .786&.485 / .491&.313&.009\\
+4096 &96&114&.752 / .760&.322 / .354&.052&.000\\
+16384&56&129&.758 / .679&.176 / .161&.000&.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the three larger cells the equal-size average incidence
+at fixed tilt was .7416 with interval $[.6850,.7971]$.
+These averages give equal weight to each size. The shrinking-tilt
+average was .3353 with interval $[.2813,.3904]$, versus .3278
+predicted. Relative median timing errors at fixed tilt averaged
+.0242 in the larger cells and .0564 in the smaller ones.
+For the larger sizes predicted median times in units of $d$
+were 83.71, 98.17 and 112.63, versus 83.02, 96.69 and 118.16.
+The mean gains in incidence against interruption, arrival and
+zero tilt were .739, .742 and .620. These meet the recorded
+minimum of .25. For the fixed-tilt order, hit counts at squared
+levels .10 and .40 were respectively $(97,80,51)$ and
+$(76,64,31)$ in the same three cells. The direction of the
+effect persists across these thresholds.
+
+There is an important finite-size limitation. At $d=1024$,
+48 of 88 fixed-tilt hits occurred before the final block. At
+$d=16384$ the count was 9 of 38. Thus although the last-block
+law was useful for incidence, its asymptotic explanation of
+\emph{when} a hit occurs cannot simply be read off these counts.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/relay.pdf}
+\caption{Order and transfer. Left, incidence forecasts (lines)
+and measured fractions (symbols with pointwise intervals).
+The divider separates full inputs from scalar innovations in
+moving frames. Right, mean ranking accuracy calculated from
+the measured projections with \eqref{r-transfer}. The three
+schedules use exactly the same raw examples.}\label{r-fig-neuron}
+\end{figure}
+
+For full inputs the population ranking accuracy at completion
+was .5948 versus .5014 in arrival order. The paired difference
+was .0933 with interval $[.0809,.1060]$. The measured accuracies
+on 8,192 independent fresh pairs per set were .5983 versus
+.5023 at $d=128$ and .5910 versus .5023 at $d=256$.
+The transfer label is a new task with the same hidden plane.
+The waiting time and the overlap comparisons use hidden
+coordinates for evaluation only.
+
+\smallskip
+\noindent\textit{Correction of a comparator.}
+The locked code for removing projection costs computed a
+time-dependent curve but stored its last value only, which
+was then compared at every point on the grid of multiples of
+$d$. This makes the comparator unreasonably weak.
+The archived \texttt{relay\_report.py} additionally reconstructs
+the time-indexed comparator by replacing the product by one
+at each grid time. It verifies agreement with the frozen final
+value and recomputes the original scores. This is a correction
+after observing the outcomes, and no geometric forecast was
+changed. In the three larger cells the scores at fixed and
+shrinking tilt were .08194 and .05265, versus corrected
+comparators .12015 and .18408. Paired differences had intervals
+$[-.04840,-.02762]$ and $[-.14608,-.11585]$.
+The two original comparator scores were .68722 and .76750.
+In the full-vector cells the corrected differences were
+$-.00532$ and $+.01309$ with both intervals spanning zero.
+We do not infer an improvement for small networks.
+
+In total we used 5,478,400 full-vector and 873,267,200
+kernel updates. Recorded times sum to 1,114 seconds for
+generation and training, excluding separate validation.
+After a session interruption 17 completed batches were
+rechecked and retained. The remaining batches resumed with
+the same seeds and specification. Any partial work between the
+last saved batch and the interruption has unknown cost.
+No numerical guard was triggered.
+
+\subsection{Spin dynamics}
+
+Experiment 50 used the actual finite spin population and single-site
+heat-bath rule, including the interaction with every other site.
+All six protocols shared the initial spins, selected sites, uniform
+variates and azimuths within each replicate. The primary two sizes
+were $16\,384$ and $65\,536$ spins. Two smaller sizes test sensitivity
+to finite populations. The budget used the split prediction
+of .75 at magnetization norm .35, rounded to a multiple of
+eight site updates. The controls were the single-interval order
+$x,v,y,z$, the split with a disconnected last direction
+($\delta_n=0$), the bounded second pulse $s=1/8$, and both split
+and single-interval orders with $\delta_n=n^{-1/8}$. All four
+axis quotas were equal, including in the short-pulse control.
+
+\smallskip
+\noindent\textit{Finite-time forecast.}
+The centered passage law is meaningful for an active walk in
+its window. In particular a zero full product is not a prediction
+of no passage at every budget. For example at $T=n\log n$ the
+first three blocks of the single-interval order already have
+time $(3/4)\log n$ and product $1/3$ at symmetric tilt.
+To cover early passages and incomplete walks we made a second
+forecast in advance. We propagate a linear Gaussian approximation
+to $\sqrt n m$ starting from $N(0,I_3/3)$. In a time interval $t$
+on axis $v$, write $P=vv^\top$, $Q=I_3-P$. The update matrix
+and additive Gaussian covariance are
+\begin{equation}\label{r-cov}
+ e^tP+e^{-t}Q,\qquad
+      \tfrac13(e^{2t}-1)P+\tfrac13(1-e^{-2t})Q .
+\end{equation}
+This solves the linearized drift and noise equations.
+At a given time use the event that the magnitude of the
+component on the active axis at this time or on the corresponding
+axis at any earlier block end exceeds $\sqrt n\,e^{J(z_0)}$.
+The threshold accounts for nonlinear axial travel in the
+last part of a passage. This surrogate ignores possible crossings
+inside completed blocks and nonlinear attenuation between blocks.
+It is a scoring approximation, not the exact hitting law of
+either process. The calculation used two sets of 16,384 Gaussian
+draws per protocol, integrating out the last axial innovation
+analytically. The maximum difference between these integrations
+over the tested grid was .0143 or less. An independent matrix
+exponential calculation checks the covariance recursion.
+
+\begin{table}[tb]
+\caption{Magnetic first passage by the same deadline. Each
+entry pairs the finite Gaussian forecast with the observed
+fraction reaching norm .35. Single uses each axis once.
+Short uses a second oblique pulse of one eighth of a sweep.
+The first two rows are small-size stress tests.}\label{r-tab-spin}
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Sets & $T/n$ & Split & Single & Short\\
+\midrule
+256 &144&5.594&.707 / .583&.686 / .632&.652 / .632\\
+2048 &144&6.629&.686 / .590&.581 / .507&.530 / .479\\
+\midrule
+16384 &160&7.669&.691 / .675&.475 / .438&.415 / .394\\
+65536 &128&8.362&.697 / .648&.388 / .414&.332 / .328\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mean incidence for the two primary sizes was .6617
+for the split, .4258 for the single visit, .3961 with a
+disconnected last direction and .3609 for the short pulse.
+The gains were .2359, .2656 and .3008 with respective intervals
+$[.1875,.2859]$, $[.2156,.3156]$ and $[.2484,.3531]$.
+The three gains exceeded the specified .12 minimum. For the
+weak connection the comparison went the other way. Split
+incidence was .4969 versus .5672 for a single visit, difference
+$-.0703$ with interval $[-.1023,-.0406]$. The finite forecast
+had favored the split by a small margin there. At the smallest
+size even the symmetric split gave fewer hits than the single
+visit. The limiting advantage is not uniform in size.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/spin.pdf}
+\caption{Magnetic test with $65\,536$ spins. Left, the Gaussian
+approximation (curves) and microscopic incidence (points).
+Right, measured component magnitudes with active axes above.
+The total time along the oblique axis $v$ is the same as the
+time along each of $x,y,z$. A sweep is $n$ random site updates.}
+\label{r-fig-spin}
+\end{figure}
+
+The distinction between first and final events is large.
+In the primary sizes all $108+83$ symmetric split hits exceeded
+the target at the end. Of the $70+53$ single-visit hits, all
+occurred by the start of the last block and none exceeded
+the target at the end. The corresponding terminal counts were
+zero also in the short-pulse, disconnected and weak single-visit
+controls. In the weak split, all $79+64$ hits remained above at
+the deadline. This statement compares first passage with terminal
+state only. It does not require uninterrupted residence.
+At norm .22 the symmetric split recorded $131+106$ hits, and
+at .50 it recorded $38+36$. Results at one threshold cannot
+be transported unchanged to another.
+
+The leading symmetric split median times were 6.919 and
+7.612 sweeps, versus 7.276 and 7.892 observed. Mean absolute
+relative timing error was .0442. Across all six schedules
+and both primary sizes the mean absolute error of the
+finite incidence forecasts was .0325. Using 64 checkpoints
+evenly spaced to the nearest site update, the mean Brier score
+was .0735 versus .1862 on dropping projection costs and treating
+all time as growth along one axis. For the symmetric split
+alone, the finite approximation scored .0444 versus .0481
+for the leading law extended to the grid. For the short pulse
+the leading formula \eqref{r-short} gave only about .15 by the
+end. It misses the many earlier crossings, which are included in
+the finite calculation. The mean incidence error for the leading
+symmetric split was .0883 relative to the nominal .75 in the
+direction of overprediction.
+
+The 576 independent spin sets comprised 3,456 trajectories
+and 554,459,136 site updates. Recorded generation and update
+time was 1,233 seconds. At each end the largest discrepancy
+between the incrementally updated magnetization and a direct
+sum of the spins was below $2.4\cdot10^{-14}$. The maximum
+absolute deviation of a final squared spin norm from one was
+below $10^{-15}$.
+
+\subsection{The deadlines answer different questions}
+
+The time coefficient $1/2$ or $2/3$ answers a budget question in
+the limit of many spins. The probabilities in
+Table~\ref{r-tab-spin} answer a different question at a common
+deadline. The table cannot establish a 25\% saving in the time
+required for any chosen finite success level. For example, at the
+largest size, the single visit produces no finite sample median by
+the deadline. Reporting the median of successful trajectories
+would silently drop more than half the replicates. Both the
+absolute incidence and the persistence comparison are needed
+when judging a schedule for a finite magnet.
+
+\section{Implications and limits}
+
+An unstable direction is a useful collective variable only with
+respect to the possible future perturbations. Within a single
+group, growth from microscopic size is controlled by a projected
+random seed. Across groups its usefulness depends on a sequence
+of overlaps. The cost of a lost projection can equal a positive
+fraction of the cost of creating the original fluctuation.
+The examples differ in what is exactly closed. Two overlaps
+suffice for the conditional neural kernel. In the magnet a
+second moment is needed to justify the initial noise intensity
+and then concentrates. The history enters the asymptotic
+passage law through a single random amplitude for a prescribed
+optimal walk, under the stated gap and regularity conditions.
+
+The graph calculation is constructive. Starting with zero price
+at each singleton, maintain states consisting of a visited set
+and the last axis. An edge appends an axis, takes the union with
+its singleton and adds the edge price. Shortest paths with
+nonnegative prices give \eqref{r-index} in at most $|I|2^{|I|}$
+states. With equal prices one can minimize the sum of negative
+logarithms of actual overlap magnitudes to maximize the product.
+The implementation in \texttt{src/quota.py} includes the
+contiguous restriction and both examples. Enumeration of four-axis
+problems is an independent numerical check. The cost is exponential
+in the number of types, held fixed in the theory.
+
+The proof uses one expanding line per type, a contracting
+complement and a particular invariant form of the nonlinear
+field. Several expanding directions, an additional cubic term
+rotating a zero-overlap pair, or a growing number of types
+would require further arguments. The sharp probability law
+requires a restriction on the advance information. For instance,
+seeing which of two Gaussian projections is initially larger in
+absolute value can favor one starting axis even when all counts
+are identical. The label example exhibits transfer with a
+constant source regression function. It gives no evidence
+of a universal sample exponent for independent online SGD.
+
+This unsigned preprint was prepared with AI assistance. Internal
+mathematical and numerical checks do not establish priority,
+external peer review or formal verification of the full argument.
+
+\begin{thebibliography}{9}
+\bibitem{abm}
+E.~Abbe, E.~Boix-Adser\`a and T.~Misiakiewicz.
+\emph{SGD learning on neural networks: leap complexity and
+saddle-to-saddle dynamics}. \arxiv{2302.11055v2}, 2023.
+\bibitem{ap}
+A.~A.~Ahmadi and P.~A.~Parrilo.
+\emph{Joint spectral radius of rank one matrices and the
+maximum cycle mean problem}.
+51st IEEE Conference on Decision and Control, 2012.
+\bibitem{bagj}
+G.~Ben Arous, R.~Gheissari and A.~Jagannath.
+\emph{Online stochastic gradient descent on non-convex losses
+from high-dimensional inference}. \arxiv{2003.10409}.
+\bibitem{limits}
+G.~Ben Arous, R.~Gheissari and A.~Jagannath.
+\emph{High-dimensional limit theorems for SGD: effective
+dynamics and critical scaling}. \arxiv{2206.04030}.
+\bibitem{spins}
+K.~Kirkpatrick and T.~Nawaz.
+\emph{Asymptotics of mean-field $O(N)$ models}. \arxiv{1602.03257}.
+\bibitem{multi}
+E.~Troiani, Y.~Dandi, L.~Defilippis, L.~Zdeborov\'a,
+B.~Loureiro and F.~Krzakala.
+\emph{Fundamental computational limits of weak learnability
+in high-dimensional multi-index models}. \arxiv{2405.15480}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,2170 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{booktabs,graphicx,microtype}
+\usepackage[letterpaper,textwidth=6.32in,textheight=8.83in,headheight=14pt,headsep=15pt,centering]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Feature discovery beyond the leap exponent},
+  pdfsubject={Online learning, first-passage times and partial observation},
+  pdfkeywords={SGD, multi-index learning, information, transfer, stochastic dynamics},
+  pdfdisplaydoctitle=true}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\suppsec}[1]{Supplement, \S#1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{1}
+\raggedbottom
+
+\title[Hidden directions in an affine predictor]{Can a network discover a direction\\its output cannot use?}
+\date{January 2027}
+\keywords{Online SGD, transfer learning, first passage, stochastic averaging, affine networks}
+\hypersetup{pdftitle={Can a network discover a direction its output cannot use?}}
+\begin{document}
+\begin{abstract}
+Two affine neurons with a linear readout can express only affine
+functions. We give a class of nonlinear Gaussian regression
+problems on which plain stochastic gradient descent learns a
+transferable direction in their hidden weights. Every affine
+predictor has the same population risk landscape on every problem
+in the class. Yet some problems elicit macroscopic alignment and
+others do not. The difference is predicted by a single second
+moment of the squared residual. At a step of order $1/d$, where
+$d$ is the input dimension, we derive the threshold, the limiting
+alignment, and the distribution of the first passage time on a
+$d^2\log d$ sample scale. The randomness includes a contribution
+from examples arriving after initialization. Two hidden responses can
+predict a new binary label above chance even while the source
+error exceeds the error of a constant predictor. The result concerns
+a normalized representation and exact arithmetic. It does not imply
+that affine models can fit the original nonlinear targets.
+In a separate class of tasks with label lookahead, changing only
+the order within successive buffers reduces the alignment scale to
+$O(d\log^2 d)$. In a matched test 116 of 116 such networks and
+none of 348 neural controls sustained a specified threshold.
+\end{abstract}
+\maketitle
+
+\section{A separation between prediction and representation}
+
+Consider iid examples with a hidden unit vector $\theta$,
+\[
+ X\sim N(0,I_d),\qquad Y=1+F(\theta^\top X).
+\]
+Write $G\sim N(0,1)$. Assume $F$ has at most polynomial growth,
+$\mathbb E F(G)^2=1$, and is orthogonal in Gaussian $L^2$ to
+every polynomial of degree at most three. Put
+\begin{equation}\label{Q}
+ Q=\mathbb E[(G^2-1)F(G)^2]>-1 .
+\end{equation}
+The strict inequality follows from the normalization.
+For all scalars $a$ and vectors $p$,
+\begin{equation}\label{samerisk}
+ \mathbb E(a+p^\top X-Y)^2=1+(a-1)^2+\|p\|^2.
+\end{equation}
+Thus even the full population loss as a function of \emph{all}
+network weights carries no information about $\theta$ or $F$ in
+any affine architecture.
+
+Use two hidden units with the same fixed affine activation
+$\sigma(x)=1/\sqrt2+x$, followed by a scalar linear readout.
+All $2d+2$ weights are iid $N(0,\rho^2/d)$ for a fixed $\rho>0$.
+Every step uses an independent example to update all weights together
+by the negative gradient of half squared error times $\eta=c/d$.
+The orthogonal change of basis
+\[
+ (a,b)=\tfrac1{\sqrt2}(a_1+a_2,a_1-a_2),\qquad
+ (u,w)=\tfrac1{\sqrt2}(v_1+v_2,v_1-v_2)
+\]
+preserves the initialization law and the updates. The prediction
+is $a+(au+bw)^\top X$. In particular
+$w^\top X$ is the difference of hidden responses divided by
+$\sqrt2$. Biases are absent and there is no weight projection or
+controller. The coordinates below are for analysis or evaluation.
+The optimizer does not know $\theta$.
+
+Our transferable quantity is $m^2$ where $m=\theta^\top w/\|w\|$.
+On independent Gaussian inputs $X_1,X_2$, consider the new rule
+asking whether the signs of $\theta^\top X_i$ agree. The two observed
+signs of $w^\top X_i$ make a prediction with exact probability of
+success
+\begin{equation}\label{bin}
+ \tfrac12+2\arcsin^2(m)/\pi^2 .
+\end{equation}
+Indeed a single sign matches with probability
+$1-\arccos(m)/\pi$ by uniformity of the Gaussian angle. The pair
+prediction is correct for two matches or two mismatches.
+The decision is observable without a new fitted readout or the
+teacher direction. It is invariant under an exchange of the two
+neurons. Measuring its accuracy requires ground truth or a separate
+estimator. In particular $m^2$ and the conditional seed forecasts
+below use the teacher in evaluation. The two unlabeled signs alone
+are independent fair coins at any fixed nonzero $w$.
+
+\subsection{The result}
+
+Parameterize the step by a positive $H$, and introduce $A,S,c$ by
+\begin{equation}\label{constants}
+ A=\frac1{1+H},\qquad S=1+\frac H{1+H},\qquad
+ c=\frac{2H}S,\qquad 0<H<A^2.
+\end{equation}
+The bound on $H$ keeps the row difference contracting.
+The map $H\mapsto c$ is strictly increasing.
+Use $R=\|w\|^2$, $n=w/\sqrt R$. Define
+\begin{align}
+ K(R)&=\frac{H(R+A^2+H)}{2(R+A^2)},&
+ g(R)&=\frac{-A^2 Q-S K(R)}{R+2A^2+H},\label{g}\\
+ k(R)&=\frac{-Q(A^2-K(R))}{R+2A^2+H},&
+ V(R)&=\frac{c S(S+Q)}{2(R+A^2)}\,
+       \frac{R+A^2+H}{R+2A^2+H}.\label{var}
+\end{align}
+Denote $g(0),k(0)$ by $g_0,k_0$.
+The growing regime requires
+\begin{equation}\label{threshold}
+ g_0>0\quad\Longleftrightarrow\quad
+     -Q>\frac{S H(A^2+H)}{2 A^4}.
+\end{equation}
+Here $k_0>g_0>0$, since $A^2>K(0)$ and $S+Q>0$.
+The right hand side of \eqref{threshold} increases strictly in
+$H$, from zero to a value greater than one at $H=A^2$.
+Every negative $Q$ therefore has a critical step in this range.
+As $H$ decreases towards zero the saturation level $g_0/k_0$
+increases to one. It is
+$1-(S+Q)K(0)/((-Q)(A^2-K(0)))$ in the growing regime.
+
+There is a transient due to the initial length. In slow time
+$\tau=\eta^2 j$ solve the scalar ordinary differential equation
+\begin{equation}\label{r0}
+ R_0'=-S R_0(1-H/(R_0+A^2)),\qquad R_0(0)=\rho^2 .
+\end{equation}
+Write $D(\tau)=\exp(\int_0^\tau g(R_0(t))\,dt)$ and
+\begin{equation}\label{prior}
+ C=\exp\left(\int_0^\infty(g(R_0(t))-g_0)\,dt\right),
+ \qquad W=\int_0^\infty \frac{V(R_0(t))}{D(t)^2}\,dt
+       \quad(g_0>0).
+\end{equation}
+These constants are finite and positive by exponential decay of
+$R_0$. In particular $W$ measures the part of uncertainty in the
+initial instability generated by the future sample stream.
+
+\begin{theorem}[Learning an invisible direction]\label{main}
+Take the network and hypotheses above. Let $T_\gamma$ be the
+first update index with $m^2\ge\gamma$, including index zero,
+and $T_\gamma=\infty$ if there is no such hit. For $g_0>0$,
+simultaneously for any fixed finite list of $0<\gamma<g_0/k_0$,
+\begin{equation}\label{time}
+ g_0\eta^2T_\gamma-\tfrac12\log d
+   \ \Rightarrow\
+ \tfrac12\log\!\left(\frac{\gamma}{1-\gamma k_0/g_0}\right)
+       -\log\big(C\,|G_0+\sqrt W\,G_1|\big),
+\end{equation}
+jointly with $\sqrt d\,m_{\rm init}\Rightarrow G_0$,
+where $G_0,G_1$ are independent standard normals, common to all
+the thresholds. The assertion also holds on a grid with slow
+mesh tending to zero. At
+$T=\lceil\eta^{-2}\log^2 d\rceil$ one has, in probability,
+\[
+ m^2\longrightarrow
+ \begin{cases}g_0/k_0,&g_0>0,\\0,&g_0\le0,\end{cases}
+ \qquad
+ a\to A,\quad \|u\|^2\to H,\quad
+ \mathbb E_X(f(X)-Y)^2\to S.
+\]
+If $g_0\le0$, the maximum of $m^2$ through this horizon tends
+to zero in probability. The squared cosine of the visible vector
+$au+bw$ with $\theta$ at $T$ tends to zero in both regimes.
+\end{theorem}
+
+For a fixed $c$ in the growing regime all eligible thresholds share
+the same leading number $d^2\log d/(2c^2 g_0)$ of examples. The
+quantity to maximize within this family is $c^2g_0$, subject to
+the saturation level exceeding the desired transfer threshold.
+This is a step choice among the stated schedules. There are much
+cheaper methods for estimating a direction from the second moments
+of a transformed label if the task is known.
+
+Theorem~\ref{main} predicts a delay from a known initial projection
+by replacing $G_0$ by that scaled projection in \eqref{time}.
+A joint weak limit alone need not imply a conditional limit at
+arbitrarily rare initializations. The proof below gives a conditional
+version for deterministic initial states satisfying the usual
+size and projection estimates with a convergent scaled seed.
+
+\subsection{Relation to prior work}
+
+The distinction between learning a representation and fitting a
+function is central to multi-index learning. Mousavi-Hosseini
+et al.~\cite{representations} analyze SGD learning low-dimensional
+representations. The generative exponent of a channel can differ
+from the first nonzero Hermite degree of its conditional
+mean~\cite{generative}. In particular the presence of a signal in
+\eqref{Q} is a second-moment observation. A related question,
+the leap complexity conjecture~\cite{abm}, concerns the actual
+source risk. Equation \eqref{samerisk} prevents this affine model
+from proving a faster source fit. A separate nonlinear construction
+in the companion manuscript treats that question.
+
+Gradient noise can concentrate trajectories near symmetric
+subnetworks~\cite{collapse}. Deep linear networks also have
+nontrivial stochastic saddle dynamics~\cite{dl}. Here the shrunk
+quantity is a row difference. Its direction carries information
+as its norm becomes small. The population landscape is
+identical and the final visible linear cosine vanishes. The entire
+path of predictions could carry further information. For instance
+at the first update, averaging also over initialization,
+$\mathbb E[(Z^2-1)(\Delta a/\eta)^2]\to(1+\rho^2)Q$, where
+$Z=\theta^\top X$ and $a$ is the output at zero input. Indeed
+the two initial readout coefficients are $O_{L^4}(d^{-1/2})$,
+and conditional on $X$ one has
+$\mathbb E[(1+u^\top X)^2\mid X]=1+\rho^2\|X\|^2/d$.
+Use the orthogonality of $F$ and Gaussian moment bounds.
+The proof works with the discrete chain and retains quadratic
+increments that remain of leading order when $\eta d=c$.
+
+\section{From individual examples to a closed Markov chain}
+
+The order parameters needed here can be found before any limit.
+In addition to $m,R$, set
+\[
+ h=\|u\|^2,\quad x=n^\top u,\quad t=\theta^\top u,\quad
+ q=b/\sqrt R,\qquad \ell=\log\sqrt R .
+\]
+We use $\ell$ in place of $R$ for drift estimates. An initially
+nonzero row difference stays nonzero almost surely for every
+finite number of steps. The increment of $w$ is a scalar times
+the fresh Gaussian vector and cancellation would require exact
+collinearity. The point of $q$ is that its update remains well
+scaled even for very small $R$.
+
+Write $Z=\theta^\top X$, $P=n^\top X$, $U=u^\top X$, $N=\|X\|^2$.
+With the residual $L=1+F(Z)-a(1+U)-RqP$,
+\[
+ (\Delta a,\Delta b,\Delta u,\Delta w)
+       =\eta L(1+U,\sqrt R P,aX,bX).
+\]
+Set $J=(1+2\eta LqP+\eta^2 L^2q^2 N)^{1/2}$. Superscript $+$ means
+the next value. Direct calculation gives
+\begin{align}
+ a^+&=a+\eta L(1+U),&
+ h^+&=h+2\eta a LU+\eta^2a^2 L^2 N,\label{rec1}\\
+ q^+&=(q+\eta LP)/J,&
+ x^+&=(x+\eta L(aP+qU)+\eta^2a qL^2N)/J,\label{rec2}\\
+ t^+&=t+\eta aLZ,&
+ m^+&=(m+\eta q LZ)/J,\quad R^+=RJ^2.\label{rec3}
+\end{align}
+Conditionally on the seven scalar statistics, $(Z,P,U)$ is
+Gaussian with covariance
+\[
+ \begin{pmatrix}1&m&t\\m&1&x\\t&x&h\end{pmatrix}.
+\]
+They may be sampled using three independent standard normals.
+Specifically for $|m|<1$ let $E_1,E_2$ be standard normals independent
+of each other and $Z$. Set $s=\sqrt{1-m^2}$, $e=(x-mt)/s$. Then
+\[
+ P=mZ+s E_1,\qquad
+ U=tZ+e E_1+\sqrt{h-t^2-e^2}\,E_2,\qquad
+ N=Z^2+E_1^2+E_2^2+\chi^2_{d-3},
+\]
+where the last term is independent. An orthonormal completion gives
+the corresponding law also for degenerate triples. This proves
+exact Markov closure including the dependence of the squared length
+on the projections. The construction uses the span of the two
+current input rows and the teacher. It gives a simulator of these
+statistics at constant state dimension. It does not reconstruct
+a full trajectory for fixed, prespecified inputs.
+
+\subsection{Moment conventions}
+
+Write $O_*(u_d)$ for a factor $u_d$ times a fixed power of
+$\log d$. Overwhelming probability means a failure probability
+$O_M(d^{-M})$ for each fixed $M$. We work to the polynomial horizon
+of Theorem~\ref{main}. For any scalar state $f$ put
+$\delta f=(f^+-f)/\eta$ and let $\mathbb E_-$ be conditional
+expectation given the past. In estimating increments we may truncate
+the independent normal coordinates at $\log d$ and the chi-square
+fluctuation at $\sqrt d\log d$ about its mean, replacing the entire
+increment by zero outside the truncation. Gaussian tails and the
+chi-square exponential moment imply that this auxiliary chain agrees
+with the actual one with overwhelming probability. All conditional
+increment statements in the proof concern this auxiliary chain.
+This avoids taking moments at a pole in the expression for $1/J$.
+
+On bounded sets of $a,h,q,R$ with $R\ge0$, the scaled increments of
+$a,h,q,x,t$ are $O_*(1)$ and those of $\ell,m$ are $O_*(|q|)$.
+The same estimates in fixed conditional moment norms need no
+logarithms. Indeed $|J^2-1|=O_*(\eta |q|)$ and $\eta N$ is bounded.
+The variables $m,x,t$ are bounded on the physical state space there.
+The estimates extend uniformly as $R\downarrow0$.
+
+We will use Taylor expansions of these conditional moments with
+smooth coefficients. Here is a direct justification in the present
+model. Expand $1/J$ and $\log J$ in $J^2-1$, treating $\eta N$
+as order one. The resulting terms are polynomials in the three
+projections, $F(Z)$, and $\eta N$, with smooth state coefficients.
+Each expectation is polynomial in $1/d$ with coefficients smooth
+in the Gram entries. For this assertion integrate out the $d-3$
+unused coordinates and use the exact chi-square moments
+$\prod_{i=0}^{j-1}(d-3+2i)$. In the other three coordinates
+condition on $Z$. The remaining two-dimensional Gaussian vector
+is isotropic. A monomial involving its squared length can be
+integrated by expanding that power into coordinate factors and
+pairing them. All free vectors enter by their mutual inner products,
+namely $1-m^2,x-mt,h-t^2$. The final one-dimensional moments are
+finite by polynomial growth. This argument uses no derivatives of
+$F$. The leading coefficient replaces $\eta N$ by $c$, and the
+next error is $O(\eta)$ since $c$ is fixed. Removing the truncation
+in each polynomial moment costs a superpolynomially small amount.
+Taylor remainders through any fixed order have uniform moment
+bounds by the same calculation. These expansions are in smooth
+polynomial coefficients even at singular Gram matrices.
+
+We record a concentration convention. On any interval of $n$
+increments bounded by $O_*(B)$ after predictable stopping, sums
+of centered increments are $O_*(B\sqrt n)$ simultaneously over
+all subintervals of length at most $n$, with overwhelming probability.
+Apply the bounded martingale difference inequality with an extra
+logarithm and take a polynomial union bound, including lengths and
+any finite number of coordinates used. Bounds valid on a region
+are always used up to and including the step first leaving it.
+On a fixed interval in fast time $\eta j$, the prefix noise for
+the five fast variables is consequently $O_*(\sqrt\eta)$. Summing
+the recursions and using discrete Gronwall gives this same discrepancy
+from a bounded Lipschitz ordinary differential equation with
+$O(\eta)$ errors in the conditional velocity and the corresponding
+Euler truncation. All such comparisons may start at any step on
+the common concentration event.
+
+\subsection{The rapid equilibration}
+
+Let
+\[
+ y=(q,x,t)^\top,\quad z=(a-A,h-H,q,x,t)^\top,\quad
+ s_0=(\ell,m),\quad
+ M=1+(1-a)^2+a^2 h+2aRq x+R^2 q^2 .
+\]
+In these sections $s_0$ denotes the current pair of slow variables.
+In particular $M=\mathbb E_-L^2$ up to negligible truncation.
+The leading fast velocities of $a,h$, with $O(\eta)$ errors, are
+\begin{equation}\label{afast}
+ 1-a-ah-Rqx,\qquad -2a(ah+Rqx)+c a^2 M.
+\end{equation}
+The corresponding three velocities of $q,x,t$ are
+\begin{align}
+ &-(a x+R q)(1-q^2)-c q^3 M/2,\notag\\
+ &-a(a x+R q)-q(a h+R q x)+xq(a x+R q)
+                  +c a q M-c x q^2 M/2,\label{xfast}\\
+ &-a(a t+R q m).\notag
+\end{align}
+The leading velocities of $\ell,m$ are
+\begin{equation}\label{sfast}
+ -q(a x+R q)+c q^2 M/2,\qquad
+ -a q(t-m x)-c m q^2 M/2
+\end{equation}
+with errors $O(\eta q^2)$ up to negligible truncation. In particular
+the mixed product in the update of $x$ is essential even in its
+linearization in $q$. These identities follow by expanding
+\eqref{rec1}--\eqref{rec3} and using
+$\mathbb E_-L P=-a x-Rq$, $\mathbb E_-LU=-a h-Rqx$ and
+$\mathbb E_-L Z=-a t-Rq m$ for the untruncated inputs.
+
+\begin{lemma}[Normal coordinates]\label{fast}
+Let $R_{\rm max}>2\rho^2+1$ be fixed and stop at the first
+$R\ge R_{\rm max}$. At a deterministic
+$j_b=O(\eta^{-1}\log^2 d)$,
+\[
+ z=O_*(\sqrt\eta),\quad R=\rho^2+O_*(\sqrt\eta),\quad
+ m=m_{\rm init}+O_*(\eta).
+\]
+The stop does not intervene by $j_b$, and the first estimate
+persists to the stop or the horizon, with overwhelming probability.
+\end{lemma}
+
+\begin{proof}
+At initialization $a,b,x,t,m=O_*(\sqrt\eta)$ and
+$h,R=\rho^2+O_*(\sqrt\eta)$ by spherical and Gaussian concentration.
+The limiting fast trajectory has $y=m=0$ and $R=\rho^2$. The
+subsystem \eqref{afast} starts at $(0,\rho^2)$ and reads
+\begin{equation}\label{hODE}
+ a'=1-a(1+h),\qquad
+ h'=a^2\big(-(2-ca^2)(h-H)+c(1+H)(a-A)^2\big).
+\end{equation}
+The second identity follows by completing the square. The region
+$0\le a\le1$, $h\ge0$ is invariant. The equation for $h$ gives
+an upper bound since $c<1$, which follows from $H<A^2$ and
+\eqref{constants}. Then $a$ stays bounded away from zero after
+unit time. For $u=\limsup|a-A|$, linear comparison gives
+\[
+ 0\le\liminf(h-H)\le\limsup(h-H)
+ \le c(1+H)u^2/(2-c),\qquad
+ u\le A^2\limsup(h-H).
+\]
+Indeed $a$ is squeezed by solutions with $h$ fixed at eventual
+upper and lower bounds. Hence $u\le Acu^2/(2-c)$, forcing
+$u=0$. The trajectory converges to $(A,H)$.
+
+At $z=0$ the leading fast vector field has Jacobian $-\mathcal B$.
+It is block diagonal in $(a,h)$ and $y$, with blocks of
+$\mathcal B$ given by
+\begin{equation}\label{B}
+ \begin{pmatrix}1+H&A\\0&A^2(2-cA^2)\end{pmatrix},\qquad
+ B=\begin{pmatrix}
+ R&A&0\\ A(R-H)&A^2&0\\ ARm&0&A^2
+ \end{pmatrix}.
+\end{equation}
+The upper two-by-two block of $B$ has determinant $A^2H>0$
+and trace $R+A^2>0$. Thus on the compact range
+$0\le R\le R_{\rm max}$, $|m|\le1$, the semigroup
+$\exp(-u\mathcal B)$ decays exponentially uniformly. For instance
+triangularization bounds its entries by a fixed polynomial in
+$u$ times a common decaying exponential, since dimension and
+matrix norms are bounded and the real parts are separated from zero.
+
+Take a fixed fast interval long enough that its frozen linear
+solution contracts in Euclidean norm by a factor at most $1/4$.
+The deterministic solution enters an arbitrarily small neighborhood
+of the attracting state in bounded fast time by \eqref{hODE}.
+Until this entry the finite-time estimate gives
+$y=O_*(\sqrt\eta)$ and $R=\rho^2+O_*(\sqrt\eta)$.
+After entry consider blocks of that fixed interval rounded to
+steps. If $Z_+$ is the largest norm of $z$ over the block,
+the changes of both slow coordinates on its prefixes are
+$O(Z_+^2)+O_*(\sqrt\eta)$ by \eqref{sfast} and the noise bound.
+Consequently the variation in the linear coefficient contributes
+at most $O(Z_+^2)+O_*(\sqrt\eta)$ to the block comparison with
+the frozen semigroup. The same is true of the nonlinear residual.
+Explicitly, summing the linear recursion against its bounded
+prefix noise costs $O_*(\sqrt\eta)$ by summation by parts, since
+the frozen products have successive differences $O(\eta)$.
+This yields
+\[
+ Z_+\le C\|z_{\rm start}\|+C Z_+^2+O_*(\sqrt\eta),\qquad
+ \|z_{\rm end}\|\le\tfrac14\|z_{\rm start}\|+C Z_+^2+O_*(\sqrt\eta).
+\]
+Using a small fixed exit ball, the first estimate absorbs the
+quadratic term and the second gives contraction by $1/2$ plus
+$O_*(\sqrt\eta)$, on choosing the entry neighborhood small enough.
+The estimates hold through any first proposed exit and exclude it.
+The $y$ subsystem has no leading forcing when $y=0$, even for
+$(a,h)$ away from equilibrium. It therefore satisfies the same
+comparison with residual bounded by a small constant times its
+own maximum plus $O_*(\sqrt\eta)$, giving
+$y=O_*(\sqrt\eta)$ throughout. On the full initial period of
+$\lceil\log^2d\rceil$ blocks after entry, \eqref{sfast} and the
+improved $O_*(|q|)$ increment bound now give total slow displacement
+$O_*(\eta)$ including the preceding bounded interval. This excludes
+the stated radial stop there. The contraction argument gives
+the conclusion also after this period until the stop.
+\end{proof}
+
+\section{Eliminating fast weights without losing their noise}
+
+Denote the two slow coordinates by $\xi=(\ell,m)$ hereafter,
+and put $\Delta=\eta^2$. Time increments in this section are
+$\Delta$. A corrector is a small function of the state added
+to an observable to cancel rapidly varying terms in its drift.
+Its random increments are also part of the corrected observable.
+
+\begin{proposition}[Effective velocity and initial noise]\label{slow}
+After $j_b$ there are corrected variables
+$\bar\xi=\xi+O_*(\eta)$ satisfying
+\begin{equation}\label{eff}
+ \bar\xi^+-\bar\xi=\Delta\{f(\xi)+O_*(\eta)\}+\mathcal M,
+\end{equation}
+where $\mathcal M$ is centered conditionally on the old state and
+\begin{align}
+ f_\ell(\xi)&=-\tfrac12(S+Qm^2)(1-H/(R+A^2)),\label{fe}\\
+ f_m(\xi)&=m\big(g(R)-k(R)m^2\big).\label{fm}
+\end{align}
+Over every interval of the slow horizon, sums of $\mathcal M$
+are $O_*(\sqrt\eta)$ with overwhelming probability. On bounded
+slow intervals after $j_b$ on which $m=o(1)$ uniformly in
+probability, the variance of the scaled angular martingale obeys
+\begin{equation}\label{quad}
+ \sum_i d\,\mathbb E_- \mathcal M_{i,m}^2
+     =\sum_i\Delta V(R_i)+o_P(1).
+\end{equation}
+The radial stop of Lemma~\ref{fast} has overwhelming probability
+of not intervening to the horizon.
+\end{proposition}
+
+\begin{proof}
+All bounds can be stopped on the uniform estimates of
+Lemma~\ref{fast}, with deterministic powers of $\log d$
+chosen large enough. We keep the quadratic and cubic effects
+because $\sqrt\eta$ is itself the scale of the initial angle.
+
+\smallskip
+\noindent\textit{A finite set of linear equations.}
+In the following calculation the coefficients depend smoothly
+on $\xi$, with bounded derivatives to every specified order on
+the stopped region. Dependence on $\ell$ is through $R=e^{2\ell}$
+and hence there is no difficulty as $\ell\to-\infty$.
+By the moment expansions above, with subscripts denoting degree
+in $z$,
+\begin{align*}
+ \mathbb E_- \delta z
+   &=-\mathcal B z+F_2(z)+\eta F_0+O_*(\eta^{3/2}),\\
+ \mathbb E_- \delta z\,\delta z^\top
+   &=J_0+J_1(z)+O_*(\eta),\\
+ \mathbb E_- \delta\xi
+   &=p_2(z)+p_3(z)+O_*(\eta^2).
+\end{align*}
+Here $F_2$ is the quadratic part of \eqref{afast}--\eqref{xfast},
+$F_0$ the order-$\eta$ mean coefficient at zero, and $p_2,p_3$
+come from \eqref{sfast}. The symbols $J_0,J_1$ now concern the
+full second moment of the scaled fast increment.
+For a homogeneous polynomial $p$ of positive degree define
+\[
+ \mathcal T p(z)=\int_0^\infty p(e^{-v\mathcal B}z)\,dv.
+\]
+The uniform exponential estimate gives bounded coefficients,
+including derivatives, by differentiating the semigroup with
+the integral formula for its derivative. It gives
+$D_z\mathcal T p[\mathcal B z]=p(z)$ by integration of a
+time derivative. This works componentwise for a vector.
+Use the three polynomials
+\begin{align*}
+ \psi_2&=\mathcal T p_2,\qquad
+ \psi_3=\mathcal T(p_3+D_z\psi_2[F_2]),\\
+ \psi_1&=\mathcal T\big(D_z\psi_2[F_0]+
+  \tfrac12 D_z^2\psi_2:J_1+
+  \tfrac12 D_z^2\psi_3:J_0\big).
+\end{align*}
+A colon in a formula contracts the two matrix indices.
+Set $\bar\xi=\xi+\psi_2+\psi_3+\eta\psi_1$.
+Taylor expansion yields
+\begin{equation}\label{simple}
+ \frac{\mathbb E_- (\bar\xi^+-\bar\xi)}{\eta}
+    =\tfrac\eta2 D_z^2\psi_2:J_0+O_*(\eta^2).
+\end{equation}
+Indeed the equations cancel in order the quadratic, cubic, and
+$\eta$ times linear terms. Coefficient motion in $\xi$ costs
+$O_*(\eta^2)$ in this display. The first slow derivative of the
+correction is $O_*(\eta)$ against an $O_*(\eta)$ conditional
+mean. A mixed second derivative is $O_*(\sqrt\eta)$ against
+$\eta\,\mathbb E_-\delta z\,\delta\xi^\top=O_*(\eta^{3/2})$.
+The pure slow second derivative and third Taylor remainder obey
+the stated bound from the increment moments. The size of the
+whole correction is $O_*(\eta)$, and its increments are
+$O_*(\eta^{3/2})$, just as for the uncorrected slow variables.
+This proves the asserted martingale bound by the interval estimates.
+
+\smallskip
+\noindent\textit{Computing the velocity.}
+Only $y$ occurs in $p_2$ and its linear evolution in \eqref{B}
+is closed. Thus $\tfrac12 D_z^2\psi_2:J_0$ is obtained by
+replacing every product $y_i y_j$ in $p_2$ by $C_{ij}$, where
+\begin{equation}\label{Lyap}
+ BC+CB^\top=J_y .
+\end{equation}
+Here $J_y$ is the three-coordinate block of $J_0$. To see this,
+insert $\int_0^\infty e^{-vB}J_y e^{-vB^\top}\,dv=C$ in the
+definition of $\mathcal T$. The leading random variables for
+the scaled increments of $y$ at $z=0$ are
+\[
+ \zeta=L_*(P,A P,A Z)^\top,\qquad
+ L_*=1+F(Z)-A-AU .
+\]
+The pair $P,Z$ is standard Gaussian with correlation $m$ and
+$U$ is independent with variance $H$. Thus
+$J_y=\mathbb E\zeta\zeta^\top$ is obtained from the moments
+\[
+ \mathbb E L_*^2 P^2=S+Qm^2,\quad
+ \mathbb E L_*^2 PZ=m(S+Q),\quad
+ \mathbb E L_*^2 Z^2=S+Q .
+\]
+These identities use the orthogonality hypotheses on $F$.
+
+Writing the indices of $C$ as $q,x,t$, the first two equations
+of the linear dynamics give
+\begin{equation}\label{covblock}
+ C_{qq}=\frac{S+Qm^2}{2(R+A^2)},\quad
+ C_{qx}=A C_{qq},\quad C_{xx}=(A^2+H)C_{qq}.
+\end{equation}
+For example the $qq$ and $xx$ equations are
+$R C_{qq}+A C_{qx}=(S+Qm^2)/2$ and
+$A(R-H)C_{qx}+A^2 C_{xx}=A^2(S+Qm^2)/2$.
+Use the mixed equation to eliminate $C_{xx}$.
+For $v=t-mx$ the linear drift is $-A^2v-AHm q$.
+The $qv$ and $xv$ equations are
+\begin{align*}
+ (R+A^2)C_{qv}+A C_{xv}
+    &=A Qm(1-m^2)-AHm C_{qq},\\
+ A(R-H)C_{qv}+2A^2 C_{xv}
+    &=A^2 Qm(1-m^2)-AHm C_{qx}.
+\end{align*}
+Consequently
+$C_{qv}=A[Qm(1-m^2)-Hm C_{qq}]/(R+2A^2+H)$.
+The two contractions in \eqref{simple} after dividing by $\eta$
+are
+\[
+ -A C_{qx}-(R-H)C_{qq},\qquad
+ -A C_{qv}-H m C_{qq}.
+\]
+Substitution yields exactly \eqref{fe} and \eqref{fm}. Since
+$S+Qm^2\ge S+\min(0,Q)>0$ and $H<A^2$, the drift of $\ell$
+is uniformly negative. The interval bound and the small corrector
+exclude exit through $R_{\rm max}$, including any first exiting
+step. In particular at slow time $\tau$ from the burn,
+\begin{equation}\label{decay}
+ R(\tau)\le C_1 e^{-c_1\tau}
+\end{equation}
+for fixed positive constants with overwhelming probability.
+
+\smallskip
+\noindent\textit{The noise must be transformed too.}
+To leading order, $\mathcal M_m/\eta$ is the centered sum of
+$qL(Z-mP)$ and $D_y\psi_{2,m}[\delta y]$ with a conditional
+moment error $O_*(\eta)$. Its conditional second moment is a smooth
+quadratic form $p_{\rm var}(y,\xi)$ plus $O_*(\eta^{3/2})$.
+Indeed the coefficients of the quadratic form use the moments
+of the scaled increments at $z=0$. The order-$\|z\|$ change of
+these moments and the product with the increment error are of
+the stated order. This step treats the two terms on the
+\emph{same} example.
+
+We justify averaging such a quadratic form over all slow intervals.
+For any smooth bounded-coefficient quadratic $p(y,\xi)$ with
+bounded derivatives, apply the leading calculation of \eqref{simple}
+to just $\mathcal T p$. The conditional expectation of its
+increment divided by $\Delta$ is
+\[
+ -p(y,\xi)/\eta + p(C,\xi)+O_*(\sqrt\eta),
+\]
+where $p(C,\xi)$ denotes the substitution $y_i y_j\mapsto C_{ij}$.
+Its martingale sums are $O_*(\sqrt\eta)$ and its endpoints
+$O_*(\eta)$. Thus sums of $\Delta(p/\eta-p(C,\xi))$ are
+$O_*(\sqrt\eta)$ on all intervals. This also works with bounded
+deterministic weights of uniformly bounded total variation by
+summation by parts. We obtain the quadratic variation formula
+with integrand $c p_{\rm var}(C,\xi)$ since $d\eta=c$.
+
+At $m=0$ write $D_*=R+2A^2+H$. Direct solution of the quadratic
+equation for the corrector gives
+\[
+ p_{2,m}=-Aqt,\qquad \psi_{2,m}=t(x-2Aq)/D_*.
+\]
+The leading term of the scaled martingale becomes
+\begin{equation}\label{angularmart}
+ \frac{L_*}{D_*}\big(((R+H)q+A x)Z-A tP\big).
+\end{equation}
+At $m=0$, $C_{tt}=(S+Q)/2$. Hence the averaged coefficient is
+\begin{align*}
+ \frac{c}{D_*^2}\Big\{(S+Q) C_{qq}
+       \big((R+H+A^2)^2+A^2H\big)+ A^2 S (S+Q)/2\Big\}
+ &=\frac{c S(S+Q)}{2(R+A^2)}
+           \frac{R+A^2+H}{R+2A^2+H}.
+\end{align*}
+This is $V(R)$ in \eqref{var}. Continuity at $m=0$ proves
+\eqref{quad}. Using $qL_*Z$ alone omits the last factor,
+which is strictly between one half and one.
+\end{proof}
+
+\section{The first passage law}
+
+We prove Theorem~\ref{main}. Throughout, use time $\tau$ from
+$j_b$ in increments of $\Delta=\eta^2$. The preceding burn uses
+only $O_*(\eta)$ slow time. Let $\ell_0=\tfrac12\log R_0$ and
+$t_i=i\Delta$ in this section. Stop provisionally at the first
+$i_1$ with $|m|\ge d^{-1/4}$ or the remaining horizon, whichever
+comes first. In this region \eqref{eff} implies
+\begin{equation}\label{ellcl}
+ \ell_i-\ell_0(t_i)=O_*(d^{-1/2}).
+\end{equation}
+Indeed the initial discrepancy is $O_*(\sqrt\eta)$ and the change
+in the radial velocity from $m=0$ is $O(d^{-1/2})$ per unit of
+time. The drift $f_\ell(\ell,0)$ is nonincreasing in $\ell$ with
+bounded derivative. After subtracting the Euler recursion the
+scalar multipliers on the corrected error are in $[0,1]$.
+A product of them is monotone in the starting index. Summation
+by parts bounds the total noise by twice the maximum partial sum
+even when the multipliers depend on the path. Corrections from
+replacing $\xi$ by $\bar\xi$ cost $O_*(\eta)$ per unit of time.
+The $O(\Delta)$ Euler error per unit time also suffices, proving
+\eqref{ellcl}. It follows that
+\begin{equation}\label{earlyaff}
+ \bar m_{i+1}=(1+\Delta g(R_0(t_i)))\bar m_i+
+    \mathcal M_{i,m}+\Delta\, O_*(d^{-1}+d^{-1/2}|\bar m_i|).
+\end{equation}
+The uniform bound through the first proposed exit follows from
+the preceding estimates on the larger stopped region.
+
+If $g_0\le0$, products of these deterministic multipliers over
+any subinterval are uniformly bounded. Their total variation in
+the starting index is also bounded. To see this, the positive
+part of $g(R_0(t))$ has finite integral since
+$g(R_0(t))-g_0$ decays exponentially. Products are positive for
+large $d$, and the sum of their variations from positive velocity
+is bounded by a constant times the corresponding sum of positive
+logarithms. The remaining variation is then bounded by the
+endpoint difference and this same variation. Apply summation by
+parts to the centered increments in \eqref{earlyaff}.
+The integrated perturbation $O_*(d^{-1/2})\max_i|\bar m_i|$
+is absorbed since $d^{-1/2}\log^C d\to0$ for all fixed $C$.
+The resulting $O_*(d^{-1/2})$ bound precludes exit, including
+at $g_0=0$.
+
+Now suppose $g_0>0$. Define
+\[
+ D_i=\prod_{j<i}(1+\Delta g(R_0(t_j))),\qquad
+ U_i=\sqrt d\,\bar m_i/D_i .
+\]
+Uniformly through the slow horizon, $D_i/D(t_i)=1+O_*(\Delta)$,
+by the logarithm expansion and a Riemann sum estimate. In
+particular $D_i$ is bounded below and is comparable to
+$e^{g_0t_i}$. For the martingale
+$N_i=\sqrt d\sum_{j<i}D_{j+1}^{-1}\mathcal M_{j,m}$ stopped as
+above we claim that
+\begin{equation}\label{Wlaw}
+ (\,\sqrt d\,m_{\rm init},N_{i_1}\,)
+        \Rightarrow (G_0,\sqrt W\,G_1).
+\end{equation}
+Here are details of the stopping and normal approximation.
+On the region of the uniform estimates, the cumulative conditional
+variance on each unit interval for the \emph{unweighted} scaled
+martingale is bounded by a common constant with overwhelming
+probability. Indeed apply the quadratic averaging argument preceding
+\eqref{angularmart}, using boundedness of the coefficients, uniformly
+over all subintervals, including a possible last one. The same calculation
+works without $m=o(1)$ for this bound. Stop also before the
+conditional variance on a unit interval would exceed a sufficiently
+large fixed constant, and at the first failure of any needed
+predictable region bound. These additional stops have negligible
+probability. Thus the discounted variance after $t_0$ is at most
+$C_2e^{-2g_0t_0}$ and the maximum of $N_i$ is tight. By
+\eqref{earlyaff} this gives uniformly
+\begin{equation}\label{earlyrep}
+ U_i=U_0+N_i+o_P(1)
+\end{equation}
+up to $i_1$, since the discounted error is bounded by
+$O_*(d^{-1/2})(1+\max |U_i|)$. In particular the exit has
+vanishing probability on every bounded time interval.
+
+On $[0,t_0]$, \eqref{quad} and \eqref{ellcl} give convergence in
+probability of the discounted conditional variance to
+$\int_0^{t_0} V(R_0(v))/D(v)^2\,dv$ by summation by parts.
+All individual discounted increments are bounded by
+$O_*(\sqrt d\,\eta^{3/2})=o(1)$ after truncation and stopping.
+For completeness, let $M_i'$ be the centered discounted increments
+and $v_i'$ their conditional variances. At any fixed real frequency
+$\omega$, conditional Taylor expansion gives
+\[
+ \mathbb E_-\exp(i\omega M_i'+\omega^2 v_i'/2)
+     =1+O_\omega\big(\mathbb E_-|M_i'|^3+(v_i')^2\big).
+\]
+The summed errors vanish because the maximum jump vanishes and
+the total variance is bounded after stopping. Telescoping the
+product, whose modulus is bounded for fixed $t_0$, also works
+against any bounded multiplier measurable at initialization.
+Replacing the variance sum by its deterministic limit now proves
+joint Gaussian convergence and independence from the initial
+variable, using the spherical limit for the initial projection.
+The uniform discounted tail bound allows $t_0\to\infty$, proving
+\eqref{Wlaw}. The same reasoning at a fixed slow time $\tau$
+gives the intermediate prediction
+\begin{equation}\label{innovation}
+ \sqrt d\big(m(\tau)/D(\tau)-m_{\rm init}\big)
+   \Rightarrow
+ N\!\left(0,\int_0^\tau V(R_0(t))/D(t)^2\,dt\right).
+\end{equation}
+The argument works for a deterministic sequence of initial states
+satisfying the concentration bounds used in Lemma~\ref{fast} with
+$\sqrt d\,m_{\rm init}\to u$, replacing $G_0$ by $u$.
+
+By \eqref{earlyrep}, $U_{i_1}$ has a limiting distribution with
+no atom at zero. On a missed crossing $U_{i_1}=o(1)$ since the
+horizon has order $\log^2d$. The crossing therefore occurs with
+probability tending to one. At that crossing
+$|\bar m|=d^{-1/4}(1+o(1))$ by the increment and endpoint
+estimates. Writing $\tau_1=\Delta i_1$ gives
+\begin{equation}\label{earlytime}
+ g_0\tau_1-\tfrac14\log d
+      =-\log(C|U_{i_1}|)+o_P(1).
+\end{equation}
+
+\smallskip
+\noindent\textit{From the small angle to saturation.}
+By \eqref{decay} and \eqref{earlytime}, $R$ after $\tau_1$ is
+uniformly smaller than $d^{-\beta}$ with probability tending to
+one for some fixed $\beta>0$. Choose a fixed $z_0>0$ below all
+specified square-root thresholds so small that
+$b(x)=x(g_0-k_0 x^2)$ is increasing on $[0,2z_0]$.
+Reverse the sign of the angle in the argument if needed. In
+$[d^{-1/4}/2,z_0]$ the signed drift is between
+$(1\pm C_3d^{-\beta'}) b(m)$ for some $\beta'>0$ by
+\eqref{eff}, shrinking $\beta'$ if necessary.
+The cumulative additive error on each interval is
+$O_*(d^{-1/2})=o(d^{-1/4})$, including both corrector endpoints.
+It follows first that the angle cannot drop below half the
+crossing value. Then sandwich its passage between Euler recursions
+of the two drifts started at $d^{-1/4}\pm d^{-1/3}$, using
+monotonicity and the summed recurrence inductively.
+The time differs by $o(1)$ from
+$\int_{d^{-1/4}}^{z_0} dx/b(x)$.
+The initial relative change vanishes, the multiplier error is
+$O(d^{-\beta'}\log d)$ and the one-step relative change in
+$b$ is $O(\Delta)$ since $b'$ is bounded. The last step
+contributes at most one mesh interval to the overshoot error.
+On any remaining compact interval below $\sqrt{g_0/k_0}$ the
+same integral comparison follows from finite-time Gronwall
+and strictly positive velocity. Thus to reach $\sqrt\gamma$
+the additional time is
+\[
+ \int_{d^{-1/4}}^{\sqrt\gamma}\frac{dx}{x(g_0-k_0x^2)}+o_P(1)
+  =\frac{\tfrac14\log d+\tfrac12\log(\gamma/(1-\gamma k_0/g_0))}
+              {g_0}+o_P(1).
+\]
+All passages fit within the remaining horizon with probability
+tending to one. Inserting \eqref{earlytime} proves \eqref{time}
+simultaneously for the finite list. Strict positive velocity
+also gives the same limit on a vanishing slow mesh by comparing
+with a slightly higher fixed threshold and then letting it decrease.
+
+For any sufficiently small fixed neighborhood of the positive
+equilibrium, the deterministic trajectory enters a smaller
+neighborhood within bounded additional slow time from $z_0$.
+On its two surrounding strips the signed drift points inward
+with magnitude bounded away from zero. An exit would contradict
+the uniform interval estimate applied from the last visit to
+the inner boundary. Thus $m^2\to g_0/k_0$ in probability at the
+horizon. Lastly $b w=R q n$, $\|u\|^2\to H>0$ and
+$\theta^\top u=t=o_P(1)$. This gives the visible angle assertion
+and the risk $1+(A-1)^2+A^2 H=S$ by \eqref{samerisk}. The proof
+also applies in the nongrowing regime for these last two claims.
+\hfill$\square$
+
+\section{Creating an instability by ordering two examples}\label{sec:order}
+
+We now change the channel and allow a one-example buffer. Every
+sample is still used exactly once. Given the current state, a fresh
+pair of examples is presented to the learner. It may choose their
+order before applying the two ordinary gradients. The hypotheses
+of this section replace the deterministic link by
+\begin{equation}\label{channel}
+ Y=1+\epsilon D,\qquad D>0,\qquad
+ \mathbb E[D^2\mid Z]=1 .
+\end{equation}
+Specifically, for each example sample $D$ from a kernel
+$\mathcal K(Z,\cdot)$ using fresh randomness independent of the
+inputs and of all other examples. The amplitude is bounded and the
+kernel is even in $Z$. The sign $\epsilon$ is fair and independent of
+both $X$ and $D$, and is drawn independently for each example. We use $D$ only for the
+amplitude in this section. The conditional mean, the entire loss
+landscape, and even the single-example second moment of the gradient
+at any fixed weights agree for all these channels. The last
+assertion follows since the gradient is affine in the label.
+In particular the calculation giving \eqref{fe}--\eqref{fm} for
+the original order holds with $Q=0$. Its angular velocity near
+the origin is strictly negative for positive $m$.
+
+Let $\chi(P_1,D_1,P_2,D_2)$ be measurable, bounded by one in
+absolute value and antisymmetric under exchange. For the two
+members of each pair use the \emph{same pre-pair} direction $n$
+to form $P_i=n^\top X_i$. Present them in the original order with
+probability $(1+\epsilon_1\epsilon_2\chi)/2$ and in the opposite
+order otherwise. An independent fair coin can be replaced by
+keeping the presented order when $\chi=0$, by exchangeability.
+We call this class of order rules sign-modulated because their
+dependence on the two residual signs is exactly the product shown.
+The learner observes the labels and the two hidden responses,
+and never uses $Z$ in this decision.
+
+\begin{theorem}[Optimal linear growth from a pair]\label{pairtheorem}
+For $|m|$ in a compact subinterval of $(-1,1)$,
+the effective drift and initial noise calculation of
+Proposition~\ref{slow} hold at pair boundaries, with two updates
+per pair, $Q=0$, and one additional angular velocity
+\begin{equation}\label{chi}
+ b_\chi(m)=\tfrac14\mathbb E\left[
+     D_1D_2\chi(P_1,D_1,P_2,D_2)(P_1 Z_2-P_2 Z_1)\right].
+\end{equation}
+It is odd, with maximal derivative over the stated class
+\begin{equation}\label{gain}
+ \max_\chi b_\chi'(0)=
+   \frac1{2\pi}\mathbb E\big[D_1D_2|r(D_2)-r(D_1)|\big],
+ \qquad r(v)=\mathbb E[Z^2-1\mid D=v].
+\end{equation}
+One maximizer uses
+$\chi=\operatorname{sign}(P_1P_2)\operatorname{sign}(r(D_2)-r(D_1))$.
+Thus for some fixed sufficiently small positive $c$ in
+\eqref{constants} a pair rule in this class makes the origin
+linearly unstable if and only if $r(D)$ is nonconstant.
+At any fixed admissible $c$ the exact test is whether the maximum
+in \eqref{gain} exceeds $S K(0)/(2A^2+H)$.
+\end{theorem}
+
+\begin{proof}
+Write the conditional expectation of a pair increment as that
+of the original order plus one half the expectation of its
+difference between the two orders times
+$\epsilon_1\epsilon_2\chi$. We detail the scales in applying the
+preceding reduction. For this proof divide an increment of a pair
+by $2\eta$ to speak of fast velocity, and by $2\eta^2$ for slow
+velocity. When denoting the second moment inputs to the corrector
+use the second moment of the \emph{total} fast increment divided
+by $2\eta^2$.
+
+The leading scaled increments of both examples, before centering,
+are the two single-example expressions evaluated at the pre-pair
+state with $\eta N_i$ replaced by $c$. Their sum is independent
+of order. To see why this holds despite $d\eta=c$, the update of
+$u$ changes the other projection $U$ by $\eta a L_1 X_1^\top X_2$,
+and that of $n$ changes $P$ to
+$(P_2+\eta q L_1 X_1^\top X_2)/J_1$. For independent inputs
+$\eta X_1^\top X_2=O_*(\sqrt\eta)$, including in fixed moment
+norms, so these changes vanish. All leading fast velocities
+\eqref{afast}--\eqref{sfast} are unchanged. At $z=0$ the
+second moment input $J_0$ is unchanged also, since the
+single-example leading fast velocities have mean zero there.
+The leading scaled angular martingale in the small normal
+region is the sum of the two single-example expressions up
+to $O_*(\eta)$ in conditional moment norm. Indeed the changes
+of projections of size $O_*(\sqrt\eta)$ multiply either $q$
+or a first derivative of the quadratic corrector, both
+$O_*(\sqrt\eta)$. Replacing the second pre-update normal state
+by the first costs $O_*(\eta)$. Hence the quadratic variance
+coefficient per unit of time is unchanged.
+
+We justify the expansion of the \emph{means} to the next order
+as well. In the two applications of \eqref{rec1}--\eqref{rec3},
+expand in $\eta$, $\eta X_1^\top X_2$, and
+$\eta N_i-c$. Terms of degree four or higher in these small
+quantities have expectation $O_*(\eta^2)$ by moment bounds.
+For degrees at most three use Gaussian integration over the
+coordinates perpendicular to $Z_i,P_i,U_i$. Their squared norms
+and mutual inner product have joint polynomial moments in $d$
+by expanding sums over independent coordinate pairs. After
+rescaling, no half-integer powers occur in expectations.
+More explicitly a product of $j$ centered sums from these
+coordinates has expectation of order at most
+$d^{\lfloor j/2\rfloor}$ since each free index occurs at least
+twice. The three remaining coordinates contribute bounded moments
+before scaling. The order weight is measurable given $P_i,Z_i$,
+the two amplitudes and the two signs. In a neighborhood of the
+equilibrium the conditional remaining projection of $u$ has
+strictly positive variance, since $h=H>0$ at the equilibrium
+and $|m|$ is bounded away from one. Expressing the coordinates
+there by conditional Gaussian densities gives smooth coefficients
+with bounded derivatives, including in $m$. One may integrate
+over $P_i$ conditional on $Z_i$ before differentiating.
+Derivatives of the density contribute only polynomials times
+integrable Gaussian bounds on the compact correlation range.
+This needs no differentiability of the order rule or channel.
+Before reaching that neighborhood, the same uniform moment orders
+suffice for finite-time comparison. Truncation can be made
+symmetric in the two pre-pair samples at negligible cost.
+
+Consequently the only new term relevant in the averaged slow
+velocity is the coefficient of $\eta$ in the fast velocity of
+$\xi$ at $z=0$. There may also be a new $\eta$ times linear
+term in $z$, which is canceled by adding its coefficient inside
+$\mathcal T$ defining $\psi_1$ in the proof of
+Proposition~\ref{slow}. The remainder is $O_*(\eta^2)$ in fast
+velocity. Changes to $F_0,J_1$ likewise enter only in $\psi_1$.
+During burn the possible $O_*(\eta)$ mean perturbation and
+the $O_*(|q|+\eta)$ slow increment bound give the same estimates
+as in Lemma~\ref{fast}.
+
+At $z=0$ the first example leaves $w$ unchanged and gives
+$q^+=\eta L_1 P_1$. Thus in the first order the leading slow
+increments divided by $\eta^2$ are
+\[
+ L_1 L_2 P_1 P_2,\qquad L_1 L_2 P_1(Z_2-mP_2).
+\]
+Here $L_2$ is evaluated at the old state, with an error tending
+to zero in the coefficient by the preceding bounds. The first
+product is symmetric. In the second the antisymmetric difference
+cancels the term involving $mP_1P_2$. The average of
+$\epsilon_1\epsilon_2 L_1 L_2$ given the inputs and amplitudes
+is $D_1D_2$. The half difference rule and the two updates per
+pair give \eqref{chi}. This proves the asserted reduction,
+with interval sums taken at the pair boundaries. In particular
+the initialization and weighted martingale argument still apply
+on a small fixed angular strip.
+
+Simultaneous reflection of both $Z_i$ shows oddness. At zero
+the conditional normal density of $P_i$ given $Z_i$ has
+logarithmic derivative $P_i Z_i$ in $m$. At this point $P_i$
+is independent of $(Z_i,D_i)$ and
+$\mathbb E[Z_i\mid D_i]=0$. Differentiating \eqref{chi}
+therefore gives
+\[
+ b_\chi'(0)=\tfrac14\mathbb E_0[
+  D_1D_2\chi P_1P_2(r(D_2)-r(D_1))].
+\]
+The pointwise maximizer is antisymmetric and
+$\mathbb E_0|P_1P_2|=2/\pi$. This proves \eqref{gain}.
+Since $D>0$, the maximum vanishes exactly for an almost surely
+constant $r(D)$. The damping decreases to zero with $c$, proving
+the two growth tests.
+\end{proof}
+
+\begin{remark}[Why the channel condition matters]
+Evenness of the marginal law of $D$ given $Z$ alone would not
+justify this conclusion. Let $V=\xi^\top X$ for a unit vector
+$\xi\perp\theta$. In the binary code below replace the bit by
+$\mathbf 1_{\{ZV>0\}}$. This gives a constant conditional law
+given $Z$ and even $\mathbb E[D^2\mid X]=1$. Nevertheless at
+$n=\xi$, $m=0$, the determinant in \eqref{chi} with the forward
+rule gives $1/(2\pi s_D^2)$ after multiplication by $1/4$,
+since $\mathbb E[B Z\operatorname{sign}(V)]=\sqrt{2/\pi}/2$.
+Thus the zero-angle drift need not vanish with an additional
+latent direction.
+\end{remark}
+
+\begin{corollary}[Learning an order rule]\label{pilot}
+For any fixed finite positive amplitude alphabet the maximizing
+rule can be acquired without knowledge of $\theta$ in an independent
+pilot of $O(d\log^4 d)$ examples, with probability tending to one,
+including tied scores. This pilot cost is $o(d^2\log d)$.
+\end{corollary}
+\begin{proof}
+For each amplitude use the mean of $\|X\|^2-d$ conditional on that
+amplitude. Its expectation is $r(D)$ by independence of the
+remaining $d-1$ coordinates, and its variance is $2(d-1)+O(1)$.
+Each positive-mass cell contains at least a fixed fraction of the
+pilot with probability tending to one by binomial concentration.
+Chebyshev's inequality and a finite union bound give maximum
+error at most $1/\log d$ with probability tending to one.
+Declare differences at most $2/\log d$ ties, and otherwise order
+by the estimates. Every fixed nonzero separation is eventually
+larger than $4/\log d$. Thus the recovered rule and its entire
+future response under a common stream agree with those using
+the exact score on the success event.
+\end{proof}
+
+\subsection{Matching arbitrarily many conditional moments}
+
+Choose an integer $J\ge3$, $M=2^J$, a fixed $0<\delta<1$ and
+let $\pi(i)$ be the parity of the number of ones in the binary
+expansion of $0\le i<M$. Its sequence begins $0,1,1,0$.
+Each new block appends the complementary sequence. With
+$B=\mathbf 1_{\{|Z|>1\}}$, choose $i$ uniformly among the
+$M/2$ indices with $\pi(i)=B$, and set
+\begin{equation}\label{code}
+ D_i=\frac{1+\delta(2i/(M-1)-1)}{s_D},\qquad
+ s_D^2=1+\frac{\delta^2(M+1)}{3(M-1)} .
+\end{equation}
+The two conditional amplitude laws have disjoint supports yet
+their moments through degree $J-1$ agree. Indeed
+\[
+ \sum_i(-1)^{\pi(i)} e^{it}=
+       \prod_{h=0}^{J-1}(1-e^{2^h t}),
+\]
+where $i$ in the exponent denotes the integer index. The right
+side vanishes to order exactly $J$ at zero. Differentiate at
+zero and use the affine change of index in \eqref{code}.
+The uniform second moment after scaling is one, proving
+\eqref{channel}, and the conditional mean amplitude is $1/s_D$.
+The code needs fixed resolution for each fixed $J$. Increasing
+$J$ reduces the spacing, so robustness to arbitrary label noise
+does not follow.
+
+The score ordering is exactly that of the two bits $B$. For
+the forward policy, swap precisely when
+\[
+ \epsilon_1\epsilon_2\operatorname{sign}(P_1P_2)(B_2-B_1)<0 .
+\]
+The reverse policy swaps for the opposite strict inequality.
+At ties keep the original order. Let $\varphi,\Phi$ be the
+standard normal density and distribution function. The forward
+addition to the angular velocity is
+\begin{equation}\label{drive}
+ b_+(m)=\frac{\sqrt{2/\pi}\,\varphi(1)}{s_D^2}
+       (1-m^2)\left(2\Phi(m/\sqrt{1-m^2})-1\right).
+\end{equation}
+Indeed \eqref{chi} reduces to
+$\sqrt{2/\pi}\,\mathbb E[B(Z)(Z-mP)\operatorname{sign}(P)]/
+(2s_D^2)$ by exchangeability,
+$\mathbb E[(Z-mP)\operatorname{sign}(P)]=0$ and the
+constant conditional amplitude mean. A Gaussian integration by
+parts conditional on $P$ gives
+$\mathbb E[B(Z)(Z-mP)\operatorname{sign}(P)]
+=2(1-m^2)\varphi(1)(2\Phi(m/\sqrt{1-m^2})-1)$ by taking
+the two boundary densities at $Z=\pm1$.
+
+Write $b(x)=g_0 x+b_+(x)$ with $Q=0$,
+$\beta=g_0+b_+'(0)$ and take $\beta>0$. There is a unique
+positive zero $z_*$ in $(0,1)$. In fact $b_+(x)/x$ decreases
+strictly to zero, since it is proportional to
+$\sqrt{1-x^2}\,(2\Phi(v)-1)/v$ with
+$v=x/\sqrt{1-x^2}$ increasing, and the normal density decreases
+on the positive half line. Define
+\begin{equation}\label{inttime}
+ \mathcal J(z)=\log z+
+     \int_0^z\left(\frac{\beta}{b(x)}-\frac1x\right)\,dx,
+                \qquad 0<z<z_* .
+\end{equation}
+The integrand is $O(x)$ at zero. In \eqref{prior} use
+$g(R)+b_+'(0)$ and $\beta$ in place of $g(R)$ and $g_0$
+respectively, with $Q=0$ in the original coefficients.
+Denote the resulting constants by $C_+,W_+$.
+
+\begin{corollary}[Order-induced transfer]\label{orderhit}
+The forward policy has the joint passage law
+\[
+ \beta\eta^2 T_\gamma-\tfrac12\log d
+   \Rightarrow
+ \mathcal J(\sqrt\gamma)-
+       \log\big(C_+ |G_0+\sqrt{W_+}\,G_1|\big)
+     \qquad (0<\gamma<z_*^2).
+\]
+At the horizon of Theorem~\ref{main}, $m^2$ converges in
+probability to $z_*^2$ for this policy and to zero for the other
+two policies. All three terminal source risks converge in probability
+to $S$.
+\end{corollary}
+\begin{proof}
+Stop on any compact angular interval containing $[-z_*,z_*]$
+in its interior and contained in $(-1,1)$. Apply
+Theorem~\ref{pairtheorem} and the preceding passage proof with
+time increments $2\Delta$. The linear coefficient at each radius
+has the constant addition $b_+'(0)$, and the remaining error near
+zero is $O(m^3)$. The nonlinear integral from $d^{-1/4}$ to
+$\sqrt\gamma$ is now
+$(\mathcal J(\sqrt\gamma)+\tfrac14\log d+o(1))/\beta$.
+The strict drift signs around $z_*$ exclude the angular stop.
+For the unordered and reverse policies both limiting slopes are
+negative. The fast equilibria are unchanged. Within-pair steps
+have vanishing increments, of order $O_*(\eta^{3/2})$ in the
+angle after burn, so the same limits hold on the original grid.
+\end{proof}
+
+\subsection{A warning without a hidden overlap}\label{sec:sensor}
+
+The conditional prediction in Theorem~\ref{main} uses the initial
+teacher cosine. For the pair experiment there is a way to predict
+the remaining time using the training samples alone. Before applying
+either update, the learner computes for each member of the pair
+\begin{equation}\label{obs}
+ V_i=\frac{B_i(P_i^2-1)}{2\varphi(1)}.
+\end{equation}
+Since $\mathbb E[P_i^2-1\mid Z_i]=m^2(Z_i^2-1)$ and
+$\mathbb E[B_i(Z_i^2-1)]=2\varphi(1)$, its conditional
+expectation given the pre-pair state is exactly $m^2$. Form a
+mean $\widehat v$ of \eqref{obs} over the last $l$ examples,
+with pair-aligned endpoints, at successive checks. Put
+\[
+ L=l\eta^2,\qquad
+ \widehat y=\frac{2\beta L}{1-e^{-2\beta L}}\,\widehat v.
+\]
+The multiplier corrects the lag of the trailing average during
+exponential growth. Let $T_{\rm warn}$ be the first check with
+$\widehat y\ge d^{-1/2}$ and a full window, with value $+\infty$
+if absent. The prescribed lead for a fixed target $\gamma$ is
+\begin{equation}\label{lead}
+ L_\gamma(d)=
+ \frac{\mathcal J(\sqrt\gamma)-\mathcal J(d^{-1/4})}{\beta}
+       =\frac{\log d}{4\beta}+O(1)
+\end{equation}
+in slow time. All constants in this warning rule are specified
+by the model and the label channel. Neither the realized initial
+seed nor future data are used.
+
+\begin{theorem}[A training-only clock]\label{sensor}
+Take the coded experiment with $\beta>0$, $d^{1+\delta_1}\le l
+\le C_4d^2$ for fixed $\delta_1,C_4>0$ and a regular check
+spacing of slow duration $h_d$ bounded above by a constant.
+Let $0<\gamma<z_*^2$. Under forward ordering, with probability
+tending to one the alarm strictly precedes acquisition. More precisely,
+\[
+ -o_P(1)\le
+ \eta^2 (T_{\rm warn}-T_\gamma)+L_\gamma(d)
+       \le h_d+o_P(1).
+\]
+With a vanishing slow mesh the absolute error of the predicted
+slow time therefore tends to zero. The probability of any alarm
+on the unordered or reverse paths by the horizon of
+Theorem~\ref{main} tends to zero.
+\end{theorem}
+
+\begin{proof}
+The single-pair centered statistic is bounded by a polylogarithm
+with overwhelming probability by truncation of the two predictable
+Gaussian projections. Thus, simultaneously on all windows, its
+average differs from the average of the pre-pair $m^2$ by
+$O_*(l^{-1/2})=o(d^{-1/2})$. Each member uses the pre-pair state.
+Conditioning on a single member already selected by the policy
+would not justify this step. The multiplier is bounded for the
+stated windows. For the two nongrowing arms the uniform bound
+$m=O_*(d^{-1/2})$ proves the assertion.
+
+For the growing arm let $\tau_*$ be the slow time of first
+$|m|\ge d^{-1/4}$ at a pair boundary. It diverges in probability.
+By \eqref{earlytime} and the nonlinear comparison,
+$\eta^2T_\gamma-\tau_*=L_\gamma(d)+o_P(1)$.
+On any fixed slow interval about $\tau_*$, including its past,
+\begin{equation}\label{localexp}
+ m(\tau)^2=d^{-1/2}
+        \big(e^{2\beta(\tau-\tau_*)}+o_P(1)\big)
+\end{equation}
+uniformly. To check this, on $|m|\le C_5d^{-1/4}$ the velocity is
+$\beta m+o_P(d^{-1/4})$ by \eqref{decay} and the cubic remainder.
+The cumulative noise and endpoint errors are $O_*(d^{-1/2})$.
+Gronwall forward and backward from the crossing, using the reciprocal
+of $1+2\Delta\beta$ backward, proves the formula for a sufficiently
+large fixed $C_5$ on the specified interval. The crossing overshoot
+is $o(d^{-1/4})$.
+
+There cannot be a warning arbitrarily far before this interval.
+Indeed, for every fixed $a\in(0,1)$ the earlier first crossing
+of $a d^{-1/4}$ has the same limit shift as $\tau_*$ and occurs
+$-\log(a)/\beta+o_P(1)$ earlier. This follows by applying
+\eqref{earlyrep} at both exits, since both times diverge in probability
+and the discounted martingale tail vanishes uniformly. Choose
+$a$ so small that $a^2$ times the maximum lag multiplier is below
+one half. Before this earlier crossing the window comparison
+excludes an alarm. On a sufficiently large fixed interval
+containing the remaining candidate checks and their windows,
+averaging \eqref{localexp} over the window multiplies the
+current squared cosine by
+$(1-e^{-2\beta L})/(2\beta L)$ up to $o_P(d^{-1/2})$.
+The Riemann sum relative error for the exponential is
+$O(\Delta)$ even for shrinking windows. Uniformly for fixed
+$\epsilon>0$, the alarm cannot occur earlier than
+$\tau_*-\epsilon$ and must have occurred by the first check at
+or after $\tau_*+\epsilon$, with probability tending to one.
+This gives the stated bounds and the diverging lead.
+\end{proof}
+
+\section{Amplification by a buffer of fresh examples}\label{sec:buffer}
+
+For pairs the drift added by the order costs two gradients per
+comparison. A buffer permits many ordered comparisons implicitly.
+This section gives an explicit separation for the \emph{same}
+fresh examples, learning rate and network as above. No gradient is
+reused, and the rule needs only two binary decisions per example.
+We count the cost of accessing the label bit separately. It is
+available directly in \eqref{code}.
+
+Fix the coded channel with a fixed alphabet and write
+$B_i=\mathbf 1_{\{|Z_i|>1\}}$ for its decoded bit. Choose an
+even buffer size $b_d$. At the beginning of each buffer freeze
+the direction $n_0$ for the ordering decision only. Attach the
+sign $\sigma_i=\epsilon_i\operatorname{sign}(n_0^\top X_i)$ to
+each bit. Sort the first half and then the second half stably
+in the respective orders
+\begin{equation}\label{cycles}
+ \begin{array}{c@{\qquad}cccc}
+  \text{first half}& 0+&1+&0-&1-\\
+  \text{second half}&0-&1-&0+&1+ .
+ \end{array}
+\end{equation}
+Here $0+$ means all examples with bit zero and positive attached
+sign, in their original order. Then train on this list, updating
+all weights on every example. Recompute $n_0$ at the next buffer.
+The reversal of the signs in the second half cancels a displacement
+of the rapid variables while preserving the angular motion.
+
+Let $\delta_d=b_d\eta$. Define
+\begin{equation}\label{pulseclock}
+ G(x)=b_+(x)/4,\qquad \lambda_b=G'(0)>0,\qquad
+ \mathcal I(z)=\log z+\int_0^z
+     \left(\frac{\lambda_b}{G(x)}-\frac1x\right)dx,\quad 0<z<1 .
+\end{equation}
+In this section $G$ denotes a velocity, and $b_+$ is the response
+in \eqref{drive}, with its fixed amplitude normalization.
+
+\begin{theorem}[Time with complementary cycles]\label{buffer}
+Fix $c$ as in \eqref{constants}. Take $b_d$ equal to the nearest
+even integer to $\alpha d/(c\log^p d)$, with fixed $\alpha>0$
+and $p\ge1$. Let $J_\gamma$ be the first buffer boundary at
+which $m^2\ge\gamma$. For any fixed finite list
+$0<\gamma<1$, jointly,
+\begin{equation}\label{bufferlaw}
+ \lambda_b\delta_d^2 J_\gamma
+    =\tfrac12\log d+\mathcal I(\sqrt\gamma)
+         -\log|\sqrt d\,m_{\rm init}|
+       +O_P(\delta_d\log d)+o_P(1).
+\end{equation}
+In particular the number of examples satisfies
+\begin{equation}\label{bufferrate}
+ \frac{b_d J_\gamma}{d\log^{p+1}d}
+          \ \xrightarrow{P}\ \frac1{2c\alpha\lambda_b}.
+\end{equation}
+For $p>1$ the centered delay in \eqref{bufferlaw} has the standard
+normal initial seed in the limit, with no additional Gaussian
+variance. For $p=1$ only the leading constant is asserted.
+The source risk at each of these passages tends to $S$.
+The rule reversing the signs on all bit-one examples has
+vanishing maximum squared alignment on this time scale, as does
+the unsorted stream.
+\end{theorem}
+
+The example cost for $p=1$ is $O(d\log^2 d)$ and the arithmetic
+cost is $O(d^2\log^2 d)$, including the frozen dot products and
+a linear bucket sort. The storage for the examples is
+$O(d^2/\log d)$ scalars. The activation and the individual SGD updates stay fixed. For comparison, if $\beta>0$ and
+$0<\gamma<z_*^2$ in Corollary~\ref{orderhit}, the pair rule needs
+asymptotically $d^2\log d/(2c^2\beta)$ examples for the same
+internal transfer level. For one fixed $p$ their sample ratio
+divided by $b_d$ tends to $\lambda_b/\beta$. These are marginal
+convergence-in-probability results and hence hold under a common
+stream coupling. They do not bound algorithms that directly
+estimate the direction from the decoded bit.
+
+\subsection{The conditional flow within a buffer}
+
+Put $b=b_d$, $\delta=\delta_d$ for brevity. Use the state
+\[
+ y=(a,h,q,x,t,\ell,m,n_0^\top n,n_0^\top u).
+\]
+At the beginning of a buffer the last two entries are $1,x$,
+and $m_0=n_0^\top\theta=m$ is saved for that buffer only.
+The two extra projections are needed while the basis used to
+make the ordering decision stays fixed. Let
+$p_j=\mathbb P(B=j)$, $j=0,1$. Conditionally on the counts in
+each half, the groups in \eqref{cycles} are independent lists
+of iid samples from their conditional laws. Indeed the joint
+density factors on conditioning on the group indices, and stable
+sorting removes all dependence on the locations of these indices.
+The counts in each half are multinomial with probabilities
+$p_j/2$ for either sign.
+
+In group $(j,\sigma)$ write
+\[
+ v_j=\mathbb E[D\operatorname{sign}(n_0^\top X)X\mid B=j],
+ \qquad
+ \Sigma_j=I+K_j\theta\theta^\top,\quad
+ K_j=\mathbb E[Z^2-1\mid B=j].
+\]
+The group conditional label mean is one by reflection of $X$,
+its centered second moment is one, and its covariance vector
+with $X$ is $\sigma v_j$. With $P_0=n_0^\top X$, Gaussian
+integration by parts gives
+\begin{align}
+ p_1&=2\Phi(-1),\qquad p_1 K_1=-p_0K_0=2\varphi(1),\notag\\
+ p_1v_1
+ &=\frac{\sqrt{2/\pi}\,2\Phi(-1/\sqrt{1-m_0^2})}{s_D}\,n_0
+   +\frac{2\varphi(1)(2\Phi(m_0/\sqrt{1-m_0^2})-1)}{s_D}\,\theta,
+        \label{groupmeans}\\
+ p_0v_0+p_1v_1&=\sqrt{2/\pi}\,n_0/s_D.\notag
+\end{align}
+For the $n_0$ coefficient use the jump of $\operatorname{sign}(P_0)$
+at zero and the conditional tail probability of $Z$ given $P_0=0$.
+The $\theta$ coefficient is the difference of two conditional
+expectations at $Z=\pm1$. All coefficients below are smooth and
+bounded with their fixed derivatives for $|m_0|\le m_{\max}<1$.
+
+Let $P=au+Rq n$ for the next calculation denote the visible
+coefficient vector. Put
+\[
+ V=\sigma v_j-\Sigma_j P,\qquad
+ M=1+(1-a)^2+P^\top\Sigma_j P-2\sigma v_j^\top P,\qquad
+ L=q\,n^\top V+cq^2 M/2.
+\]
+The leading vector field $F_{j,\sigma}$ in fast time has components
+\begin{align}
+ \dot a&=1-a+u^\top V,&
+ \dot h&=2a u^\top V+ca^2 M,\notag\\
+ \dot q&=n^\top V-qL,&
+ \dot x&=a n^\top V+q u^\top V+ca q M-x L,\label{bufvel}\\
+ \dot t&=a\theta^\top V,&
+ \dot\ell&=L,\qquad \dot m=q\theta^\top V-mL,\notag\\
+ (n_0^\top n)^{\displaystyle\cdot}
+     &=q n_0^\top V-(n_0^\top n)L,&
+ (n_0^\top u)^{\displaystyle\cdot}&=a n_0^\top V.\notag
+\end{align}
+All inner products on the right are functions of the stated
+nine scalars and $m_0$. These formulas follow from
+\eqref{rec1}--\eqref{rec3}, resolving the projections onto $n_0$
+as well. The conditional expectation of each scaled increment
+equals the displayed field plus $O(\eta)$ on fixed compact
+regions. For $\eta\|X\|^2$ one may replace the unused Gaussian
+squares by their mean under this conditional law, since there
+are at most four relevant projections. The fixed extra projections
+in the norm and Taylor remainders cost $O(\eta)$ as in
+Section~2. The truncation conventions used there apply uniformly
+because conditioning is on events of fixed positive probability.
+
+Define $T_\delta$ on the original seven variables by concatenating
+the eight flows \eqref{bufvel} in order. Give each occurrence of
+group $(j,\sigma)$ duration $\delta p_j/4$. Initialize and discard
+the two extra coordinates at the buffer boundaries. This
+deterministic map, using exact conditional first and second
+moments, also gives a finite-buffer timing approximation.
+It ignores the fluctuation of group counts and the sample noise.
+
+\begin{lemma}[One buffer]\label{onemap}
+On fixed compact regions with $R>0$ and $|m|\le m_{\max}<1$,
+the conditional mean of the new boundary state equals $T_\delta$
+plus $O(\delta/d)$, up to negligible truncation. Centered boundary
+changes have conditional second moments $O(\delta/d)$.
+If $|q|\le C_0\delta$ at the start, those of $m,\ell$
+are $O(\delta^3/d)$. On any polynomial number of these buffers
+the centered changes are bounded simultaneously by
+$O_*(\sqrt{\delta/d})$, with overwhelming probability.
+\end{lemma}
+
+\begin{proof}
+First condition on the eight counts and use the corresponding
+durations, the counts times $\eta$. The total time is $\delta$.
+On a slightly enlarged compact set the drift is Lipschitz and
+the centered increments have conditional variance at most
+$C\eta^2$. Comparing with the deterministic Euler path gives
+mean squared maximum error $O(b\eta^2)=O(\delta/d)$ by the
+martingale maximal inequality and discrete Gronwall. The
+martingale difference bound gives the corresponding path bound
+with logarithms. These stopped arguments exclude exit from the
+enlargement with overwhelming probability since $\delta\to0$.
+For the conditional mean, propagate the linearization along the
+deterministic path. The remaining error per step is bounded by
+$C\eta$ times the mean squared error plus $C\eta^2$ from drift
+and Euler errors. Summation gives $O(\delta/d)$.
+If $q=O(\delta)$ initially, its deterministic size is $O(\delta)$
+on the entire buffer, and the same holds in conditional second
+moment norm for the stochastic path. The conditional variance
+per update for either slow variable is at most $C\eta^2 q^2$.
+The Lipschitz difference of the two drifts contributes at most
+$O(\delta\sqrt{\delta/d})$ in second moment norm over the
+buffer. Thus the squared slow error is $O(\delta^3/d)$.
+
+Finally, the vector of duration errors from replacing the counts
+by their expectations is centered with
+$\mathbb E\|\Delta{\rm duration}\|^2=O(\delta/d)$.
+The eight-flow map has uniformly bounded first and second
+derivatives in the durations, so Taylor expansion gives the same
+mean and second moment estimates as before. For either slow
+coordinate its first derivative in a duration is $O(\delta)$
+when $q=O(\delta)$ initially. Indeed the instantaneous slow
+velocity is then $O(\delta)$ and the subsequent flow has
+Jacobian $I+O(\delta)$. The same bound holds along the segment
+joining the two duration vectors. Multinomial concentration
+gives the asserted simultaneous bound. This proves the lemma.
+\end{proof}
+
+\subsection{Cancellation and the time estimate}
+
+Here are the boundary expansions that make a large buffer useful.
+Taylor expansion in $\delta$ at zero gives
+\[
+ T_\delta(y)=y+\delta F(y)+\delta^2 H_2(y)+O_{C^1}(\delta^3)
+\]
+in the seven original coordinates. For clarity the symbol $H_2$
+in this section is a map. The field $F$ is exactly
+\eqref{afast}--\eqref{sfast} with $Q=0$, since groups have their
+original proportions and their signs average to zero.
+For the second term, an earlier group of relative length $l_i$
+and a later one of length $l_j$ contribute
+$l_i l_j DF_j[F_i]$. A group contributes $l_i^2 DF_i[F_i]/2$
+to itself. The derivatives are in the nine current coordinates,
+keeping $n_0$ fixed. The evaluation point is the initial state.
+
+Under the simultaneous sign change of $q,x,t,n_0^\top u$,
+the two choices of $\sigma$ in \eqref{bufvel} are conjugate
+by this linear reflection. The two halves are interchanged, and
+their first-order fields are identical. Their second-order sums
+are therefore reflection symmetric, including the cross term
+between the two halves. In particular the components $q,x,t$
+of $H_2$ vanish whenever $q=x=t=0$, for all $a,h,m$.
+For $m,\ell$, at this same point only the change of $q$ in
+the earlier group contributes. Write
+\[
+ u_j=n_0^\top v_j,\qquad v_j^\circ=(\theta-m n_0)^\top v_j .
+\]
+At $q=x=t=0$, $n_0=n$, the first derivative of $\ell$ along
+a group is zero, and the derivative of its velocity with respect
+to $q$ is $\sigma u_j$. For the angle the analogous derivative
+is $\sigma v_j^\circ$. The earlier velocity of $q$ is
+$\sigma u_j$. Thus the radial term is half the square of a
+zero sum, while for the angle
+\begin{equation}\label{area}
+ H_{2,m}=\frac{p_0p_1}{8}(u_0 v_1^\circ-u_1 v_0^\circ)
+       =G(m).
+\end{equation}
+Indeed in each half the signed sequence of two-dimensional
+vectors is $a_0,a_1,-a_0,-a_1$, or its negative, with
+$a_j=\tfrac14 p_j(u_j,v_j^\circ)$. Summing the product of the
+first coordinate at each earlier position with the second at
+each later one, including half the diagonal, gives their determinant.
+Insert \eqref{groupmeans} for the last equality. Reversing the
+bit-one groups negates \eqref{area}. Both the sign cancellation
+and this determinant use the same frozen direction in the two
+halves.
+
+A second symmetry is reflection of the teacher coordinate.
+It negates $t,m,m_0$, preserving all remaining boundary variables.
+This follows from evenness of the code and \eqref{groupmeans}.
+In particular the angular part of the third-order remainder is
+$O(\delta^3(|m|+|t|))$. The expression for $t$ has this property
+also. For the second-order terms, bounded derivatives and the
+two symmetries give
+\begin{align}
+ |H_{2,m}-G(m)|+|H_{2,t}|
+        &\le C\big(|t|+|m|(|q|+|x|)\big),\label{errang}\\
+ |H_{2,q}|+|H_{2,x}|&\le C(|q|+|x|+|t|).
+\end{align}
+For \eqref{errang} first set $t=0$. Apply the mean value theorem
+in $(q,x)$ to the $m$ derivative of the difference, which
+vanishes at $q=x=0$. Integrate in $m$ from zero and then bound the
+change with $t$ separately. These arguments concern only smooth
+finite-dimensional functions with all derivatives bounded on the
+chosen compact region. For the angular component we need the
+sharper bound
+\begin{equation}\label{sharpang}
+ |H_{2,m}-G(m)|\le C\big(
+   |m|(|q|+|x|)+(|q|+|x|+|t|)|t|\big).
+\end{equation}
+Indeed the $t$ derivative of $H_{2,m}$ vanishes at $q=x=t=0$
+by the simultaneous reversal of the three signs. Its absolute
+value is therefore bounded by $C(|q|+|x|+|t|)$ along the segment
+from $0$ to $t$ by bounded second derivatives. Integrate and
+use the previous estimate at $t=0$.
+
+\begin{lemma}[Bounds through many buffers]\label{manybuffers}
+Fix a constant $T_0>0$ and stop on leaving
+$|m|\le m_{\max}<1$ or after
+$\lceil T_0\log d/\delta^2\rceil$ buffers. Let
+$M_j=\max_{i\le j}|m_i|$ over buffer boundaries. With probability
+tending to one, uniformly up to this stop at the boundaries,
+\begin{align}
+ |q_j|+|x_j|+|t_j|&\le C\delta^2,\label{qcontrol}\\
+ |t_j|&\le C\delta M_j+C\sqrt{\log d/d},\label{teachercontrol}\\
+ |\ell_j|&\le C,\qquad
+ |a_j-A|+|h_j-H|\le C\delta
+       \quad\text{after }O(\delta^{-1}|\log\delta|)
+            \text{ buffers}.\label{fastcontrol}
+\end{align}
+The angle obeys
+\begin{equation}\label{slowbuf}
+ m_{j+1}=m_j+\delta^2 G(m_j)+e_j+\zeta_j,\qquad
+ |e_j|\le C\big[\delta^3(M_j+\sqrt{\log d/d})+\delta/d\big],
+ \qquad \mathbb E_-\zeta_j^2\le C\delta^3/d ,
+\end{equation}
+where $\zeta_j$ is a martingale difference. For the reverse rule
+replace $G$ by $-G$. The constants may depend on $T_0,\alpha,p$.
+\end{lemma}
+
+\begin{proof}
+First stop also at the boundary of a fixed large compact region
+for $a,h,\ell$, making a small enlargement for intermediate states.
+All estimates are up to that stop. We explain how to choose
+the radial bound without circularity.
+
+On a bounded interval in fast time the boundary recursion is an
+Euler scheme for $F$ with errors $O(\delta^2)$ per step plus the
+smaller noise of Lemma~\ref{onemap}. Thus it enters the small
+stable neighborhood of \eqref{hODE} in bounded fast time.
+For $q,x,t$ the second-order forcing also vanishes at their
+common zero. Their initial sizes are $O_*(1/\sqrt d)$, and their
+boundary sizes remain $O(\delta^2)$ over this initial interval by
+the $O(\delta^3)$ remainder and Gronwall. Here and below any
+fixed power of $\log d$ times $1/\sqrt d$ is smaller than any
+fixed power of $\delta$.
+
+For later times split into blocks of a sufficiently large fixed
+fast duration, rounded to whole buffers. Repeat the frozen
+linear comparison of Lemma~\ref{fast} with mesh $\delta$.
+In detail, if $Z_+$ is the maximum distance from the equilibrium
+of the five fast variables on the block, the slow displacement
+is $O(Z_+^2+\delta)$ by \eqref{sfast} and the boundary estimates.
+Thus the linearization error summed on the block is
+$O(Z_+^2+\delta)$ and the summation of the individual noise
+bounds on a block costs $O_*(1/\sqrt{d\delta})=o(\delta^2)$.
+At the end of the block the frozen linear multiplier has norm
+at most $1/4$. The prefix and endpoint inequalities of
+Lemma~\ref{fast} hold with $O(\delta)$ replacing the additive
+error. Absorption and iteration give \eqref{fastcontrol}
+for $a,h$ and boundedness before that time. For the homogeneous
+$y=(q,x,t)$ subsystem the integrated nonlinear error is instead
+at most $C(Z_++\delta)\max\|y\|+C\delta^2$ on that block,
+by the vanishing of the second-order terms at $y=0$.
+Taking the entry ball sufficiently small gives contraction
+by a fixed factor plus $O(\delta^2)$, proving \eqref{qcontrol}.
+The same prefix estimates cover the stopping and partial blocks.
+
+For \eqref{teachercontrol} the first-order recursion has multiplier
+$1-\delta a^2$ on $t$, bounded below one by $c_2\delta$
+after bounded fast time. Its additional drift at boundary $j$
+is $O(\delta^3 M_j)$ using \eqref{qcontrol}, \eqref{errang}
+and $\dot t=-a^2 t-aRq m$, with an additional
+$O(\delta^2 |t|)$ that is absorbed after entry and contributes
+only bounded amplification initially. The mean errors cost
+$O(\delta/d)$ each. On each block of a fixed fast duration,
+the centered sums in $t$ have maximum prefix size
+$O(\sqrt{\log d/d})$ with probability tending to one
+simultaneously on these blocks. To verify the logarithmic power,
+the conditional variances sum to $O(1/d)$ on a block by
+Lemma~\ref{onemap}. The individual centered changes have
+superpolynomial tails beyond $O_*(\sqrt{\delta/d})$.
+For the sharper bound use the original example noise and
+the multinomial deviations as follows.
+
+On a single buffer the within-group martingale increments are
+bounded by $O_*(1/d)$ after truncation. Their conditional variances
+sum to $O(\delta/d)$. The maximal martingale Bernstein inequality
+therefore gives a tail $C\exp(-c_3 y^2)$ for deviations greater
+than $y\sqrt{\delta/d}$, for $1\le y\le \log^2 d$,
+by the Euler comparison in Lemma~\ref{onemap}. In this comparison
+one uses the martingale prefix bound followed by Gronwall and
+adds the $O(\delta/d)$ error. The multinomial term obeys the
+same tail by the bounded-sum inequality. This remains true up
+to constants after centering. Truncating the scalar centered
+buffer innovation at $\log^2 d$ in these normalized units and
+recentering costs a superpolynomially small amount. The truncated
+variable has a uniform conditional sub-Gaussian bound at every
+argument. Indeed its tail vanishes past the cutoff before
+recentering, and integration of the tail after scaling to a
+sufficiently large constant gives a bounded exponential moment
+of its square. Symmetrizing with an independent conditional
+copy and expanding the hyperbolic cosine then gives the
+conditional moment generating function bound $\exp(C y^2)$
+at parameter $y$. Iteration over $O(1/\delta)$ buffers and
+a union bound give the stated prefix estimate. Summation by
+parts against the contracting products, and the corresponding
+bounded amplification on the initial fixed interval, now give
+the stronger bound $O(\delta^2 M_j+\sqrt{\log d/d})$.
+This implies \eqref{teachercontrol}.
+
+To remove the radial stop, in the deterministic group flow
+differentiate the combination below.
+\begin{equation}\label{bufferradial}
+ \frac{d}{dv}\big(\ell+\tfrac12\log(1-q^2)\big)
+        =\frac{c q^2 M}{2(1-q^2)}
+\end{equation}
+with $v$ fast time. At a boundary $q=O(\delta^2)$.
+On a buffer $|q|\le C_4\delta+O_{\rm comp}(\delta^2)$
+for a constant $C_4$ independent of the radial compact.
+Indeed the initial derivative has leading term
+$\sigma n_0^\top v_j$ at $q=x=t=0$, and the subsequent
+first-order Taylor error for each of the eight segments is
+$O_{\rm comp}(\delta^2)$ in the state.
+Here $O_{\rm comp}$ allows constants that depend on the preliminary
+radial compact. Likewise $M$ is bounded by a fixed constant
+plus $O_{\rm comp}(\delta)$, since at the limiting values
+$q=x=t=0$ one has $M=1+(1-a)^2+a^2h$. The bounds on $a,h$
+can be chosen independently of this compact by taking the
+entry into the stable neighborhood sufficiently accurate
+\emph{for that compact}, then taking $d$ large. The limiting
+initial path \eqref{hODE} and equilibrium are independent of $R$.
+Thus the change in \eqref{bufferradial} over a buffer is at most
+$C_5\delta^3+O_{\rm comp}(\delta^4)$ in magnitude, with $C_5$
+independent of the radial compact. The stochastic flow comparison
+costs $O_*(\sqrt{\delta/d})$ per buffer, negligible even summed
+absolutely over this polylogarithmic number. The total radial
+displacement is bounded by $C_5 T_0\delta\log d+o(1)$ up to
+the negligible boundary correction. This is bounded because
+$p\ge1$. Choose the preliminary compact to include this range
+about $\log\rho$ with strict slack. The argument now precludes
+the radial stop. More explicitly the bounds on $a,h$ can use
+one fixed larger region enclosing \eqref{hODE} and a unit
+neighborhood of its equilibrium, and the radial range can be
+chosen using just that region in $C_5$. All subsequent error
+constants are then fixed.
+
+Finally insert \eqref{qcontrol}--\eqref{teachercontrol} and
+\eqref{errang} in the angular expansion. The first-order term
+$\delta[-a q(t-mx)-c m q^2 M/2]$ is bounded by
+$C\delta^3(M_j+\sqrt{\log d/d})$. The second-order angular error
+is at most $C\delta^4(|m|+|t|)$ by \eqref{sharpang} and
+\eqref{qcontrol}, retaining the extra factor on the teacher noise. The third-order remainder
+has the additional factor $|m|+|t|$ by reflection.
+Lemma~\ref{onemap} gives the remaining mean and variance
+bounds in \eqref{slowbuf}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{buffer}]
+Take $m_{\max}$ strictly above the largest requested square root
+and strictly below one. A small extra margin may be used for
+ODE comparisons. Restrict initially to
+$\sqrt d\,|m_{\rm init}|\in[a_0,a_1]\subset(0,\infty)$.
+By reflection we may work in its sign. Time for \eqref{slowbuf}
+is now measured in increments of $\delta^2$. Split this time into
+intervals of $\lceil\delta^{-2}\rceil$ buffers each and number
+them $j=0,1,\ldots$. On each interval the maximum centered prefix
+error is simultaneously at most
+\[
+ \delta^{1/4}(j+1)/\sqrt d
+\]
+with probability tending to one. Indeed stop predictably at
+violation of the previous bounds. By \eqref{slowbuf} and the
+squared martingale maximal inequality the failure probabilities
+are at most $C\delta^{1/2}/(j+1)^2$, which sum to $o(1)$.
+
+Let $u_j$ be the signed angle at the beginning of interval $j$.
+On compact subintervals from zero through the required positive
+levels the ratio $G(x)/x$ extends continuously and has upper
+and strictly positive lower bounds. Compare to
+$\dot z=G(z)$ starting from $u_j$. If the previous maximum
+is at most $C_6u_j$, the supremum of the comparison errors on
+the interval, up to the target crossing, is bounded by
+\begin{equation}\label{chunk}
+ C_7\left(\delta u_j+\delta\sqrt{\log d/d}
+        +1/(d\delta)+\delta^{1/4}(j+1)/\sqrt d\right).
+\end{equation}
+Indeed sum \eqref{slowbuf}, apply the Lipschitz Gronwall bound
+and absorb $C\delta$ times the maximum error. The Euler error on
+this interval is $O(\delta^2 u_j)$ because the deterministic flow
+is at most a constant times $u_j$. If necessary extend the
+velocity beyond the target with bounded positive ratio and
+bounded derivative to make these comparisons on the full
+interval. The discrete bound is needed only through the crossing.
+
+Here are details of the induction in this estimate. A full
+deterministic interval multiplies its starting value by at least
+$1+2\epsilon$ for a fixed $\epsilon>0$. Choose $C_6$ larger
+than twice an upper bound for the deterministic growth factor
+on one interval. If $u_j\ge a_0(1+\epsilon)^j/\sqrt d$, the
+last three terms in \eqref{chunk} divided by $u_j$ are uniformly
+$o(1)$ and their sum in $j$ is $o(1)$. This uses
+$\delta\sqrt{\log d}\to0$. Thus the discrete values remain
+positive, the next full interval starts at least a factor
+$1+\epsilon$ higher and the relative maximum assumption is
+preserved. The starting assumptions hold at $j=0$.
+A sufficiently large fixed $T_0$ therefore gives a crossing
+in the available time, and exit from the compact region before
+the requested passage is excluded.
+
+The primitive $\mathcal I$ changes by $\lambda_b$ per unit of
+deterministic time. Over an interval in the comparison its
+derivative is bounded by $C/u_j$. Summing \eqref{chunk} divided
+by $u_j$ over the $O(\log d)$ intervals costs
+$O(\delta\log d)+o(1)$. This includes the possible last partial
+interval. The final crossing overshoot is $o(1)$ by the
+one-buffer bounds. Since
+$\mathcal I(u_0)=\log|m_{\rm init}|+o(1)$, the assertion follows
+on the restricted seed range. The spherical limit removes that
+restriction, giving \eqref{bufferlaw}. Equation \eqref{bufferrate}
+uses $b_d=\delta d/c$. The bound \eqref{fastcontrol} applies
+well before passage with probability tending to one, so
+$q\to0$, $R$ is bounded and the risk assertion follows as in
+Theorem~\ref{main}.
+
+For the reversed cycles the leading velocity in \eqref{slowbuf}
+is $-G(m)$. Near zero its scalar multiplier lies in $[0,1]$.
+Use summation by parts on the entire stopped interval. The
+summed mean errors contain $C\delta$ times the running maximum
+per unit of slow time, and the remaining mean and martingale
+bounds are $o(1)$ on the full interval. The resulting Gronwall
+factor is at most $\exp(C T_0\delta\log d)=O(1)$, so the maximum
+tends to zero. The unsorted arm follows from the $Q=0$ case of
+Theorem~\ref{main} and its proof with the channel \eqref{channel},
+since $d\log^{p+1}d=o(d^2\log^2d)$ for fixed $p$.
+\end{proof}
+
+\section{Prospective tests}\label{sec:tests}
+
+We ran four experiments. Each forecast file lists numerical
+predictions, source digests, seeds, budgets and scoring rules.
+A separate start record precedes the generation of the example
+streams. These local records permit integrity and chronology
+checks. They have no independent public timestamp. The code
+does not use the experimental angles to steer training. Exact
+teacher overlaps enter evaluation, and the initial projection
+enters a clearly identified \emph{conditional} forecast. The
+label-based alarm in Section~\ref{sec:sensor} has no such input.
+
+For the full-vector experiments we trained in the orthogonal
+sum and difference basis with double precision, $\rho=.5$
+and fresh Gaussian inputs. Hidden transfer means
+\eqref{bin}, evaluated also on independent pairs.
+For the visible comparison apply the same test to the linear
+part of the output, after subtracting its intercept.
+The primary event is the first recorded crossing of $m^2=.35$
+including initialization. This corresponds to pair accuracy
+about $.581$. We also count runs with at least three consecutive
+successful checks. Noncrossings retain infinite time for sample
+medians. To score predictions of event probability, average the
+squared difference between the predicted CDF and the indicator
+of crossing by that check over all future checks. This is a
+time-averaged Brier score, with smaller values better.
+Contrasts use equal dimension weights unless indicated.
+Uncertainty intervals are 95\% matched percentile bootstrap
+intervals resampling independent seeds within dimension, preserving
+all coupled arms. Trial 42 uses 2,000 resamples, the others 4,000.
+Secondary checks are descriptive. No multiplicity adjustment
+was used.
+
+\subsection{Identical loss landscapes}
+
+For $k$ odd let $\Pi_{<k}$ project on Gaussian Hermite degrees
+below $k$. Use the normalized residual function
+$F=(I-\Pi_{<k})f/\|(I-\Pi_{<k})f\|_2$. In trial 42 the three
+choices of $f$ and $k$ were
+\[
+ \begin{array}{lrr}
+ \toprule
+ f(z)& k & Q\\
+ \midrule
+ e^{-z^2}\sin(14z) &7&-.800\\
+ e^{-z^2/4}\sin(10z)&9&-.500\\
+ z e^{-.15z^2}\cos(8z)&7& .875\\
+ \bottomrule
+ \end{array}
+\]
+Moments were calculated from derivatives of the Gaussian
+characteristic function and checked by a separate numerical
+integration. The leading normalized Hermite coefficients are
+approximately $-9.4\,10^{-12},2.6\,10^{-10},1.0\,10^{-6}$.
+In particular the rank labels should not be read as a control
+for signal strength in the individual Hermite degrees.
+
+Use $H=.25$ as the reference, with $H=.125,.425$ for the
+smaller and larger steps on the first link. All five networks
+in a matched set shared initialization and the same inputs.
+There were 32 such sets at each of $d=32,64$ and 20 at $d=96$,
+with checks every $d^2$ examples through $160d^2$. The last
+20 checks estimate the source risk and normal energy. There were
+4,096 evaluation pairs per set.
+
+\begin{table}[t]
+\centering
+\caption{Trial 42. Reference medians in units of $d^2$ examples.
+The next five columns count hits at $.35$. The last columns
+are terminal empirical accuracies for the reference arm.}\label{t42}
+\begin{tabular}{@{}rr rr rrrrr rr@{}}
+\toprule
+ & &\multicolumn{2}{c}{Median}&\multicolumn{5}{c}{Hits}
+ &\multicolumn{2}{c}{Pair accuracy}\\
+$d$ & $n$ & Pred. & Obs. & Ref. & Small & Large & $k=9$ & $Q>0$
+ & Hidden & Visible\\
+\midrule
+32 &32 & 50.85 &53.5 &31 &20 &6 &20 &0 &.753 &.504\\
+64 &32 & 60.91 &59.0 &32 &25 &0 &20 &0 &.751 &.502\\
+96 &20 & 66.80 &64.0 &19 &13 &0 & 7 &0 &.734 &.502\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.99\linewidth]{figures/affine.pdf}
+\caption{Left, the reference hidden rows align while the
+visible predictor has little directional signal. Right,
+trial 43, using the revised forecast and independent samples.
+Lines are the population first-passage predictions and markers
+are the empirical fractions.}\label{fig:aff}
+\end{figure}
+
+The original trial 42 forecast used the leading velocity in
+\eqref{fm} but omitted the corrector in \eqref{angularmart}.
+In \eqref{prior} it used
+$V_{\rm raw}(R)=cS(S+Q)/(2(R+A^2))$.
+All reported trial 42 forecasts retain that original choice.
+Table~\ref{t42} gives the results. The mean absolute relative error
+of the three reference medians was $4.18\%$. The pooled median
+in check units was 59 versus 125 at the smaller step, a factor
+of 2.12. The largest step produced six early crossings at $d=32$
+despite a nongrowing limiting regime. Indeed at the easier $.15$
+threshold it produced 29 hits there and at $.60$ none.
+The signed statistic $Q$ distinguished the two rank-seven links
+even though \eqref{samerisk} holds identically for both.
+
+The reference hidden-minus-visible difference in fresh accuracy
+was $.2432$ $[.2313,.2533]$. The mean source risk at the
+reference step was $1.208,1.205,1.203$ in increasing dimension,
+close to $S=1.2$ and worse than predicting one.
+The conditional forecast, integrating over the prospective
+sample noise given the initial teacher projection, scored $.0521$
+compared with $.0736$ for the population prediction and $.2021$
+for never crossing, averaged over all five arms. Its paired
+difference from the population forecast had interval
+$[-.0266,-.0165]$. None of these findings show that an
+unobserved initial teacher projection is accessible on an
+ordinary training job.
+
+\subsection{Correcting the forecast variance}
+
+After freezing trial 42 we derived the same-example term in
+\eqref{angularmart}. We tested the revised formula on new
+dimensions, step constant $H=.275$, fresh initial states and
+three new normalized, high-pass sine targets. In increasing
+dimension their triples $(a_0,\omega,k)$ for
+$f(z)=e^{-a_0 z^2}\sin(\omega z)$ were
+$(.5,9,7),(.75,10,9),(.4,8,5)$. Trial 43 used the exact
+seven-statistic simulator \eqref{rec1}--\eqref{rec3}.
+Its individual transition was independently checked against a
+full-vector update on 256 input and parameter configurations.
+The simulator retains fluctuations of all unused coordinates
+through the chi-square variable. It did not integrate the
+forecast equations to generate the test data.
+
+\begin{table}[t]
+\centering
+\caption{Trial 43. Early variance is the mean square of the
+innovation \eqref{innovation} after $20d^2$ examples. Only
+the prespecified first $n_L$ trajectories continue to $175d^2$.
+Passage medians are in $d^2$ examples.}\label{t43}
+\begin{tabular}{@{}rr rrr rr rr@{}}
+\toprule
+& &\multicolumn{3}{c}{Early variance}&
+\multicolumn{2}{c}{Long sample}&\multicolumn{2}{c}{Median}\\
+$d$ & $n$ & Raw & Corrected & Obs. & $n_L$ & Hits & Pred. & Obs.\\
+\midrule
+128 &128&.580 &.355 &.305 &36&31 &108.75&106.0\\
+192 & 96&.439 &.269 &.224 &24&24 & 89.90& 84.0\\
+256 & 80&.682 &.417 &.442 &20&14 &154.46&146.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mean observed-to-predicted squared innovation ratio improved
+from $.561$ to $.916$ (Table~\ref{t43}). The paired mean change
+of Gaussian negative log score was $-.0675$ nats
+$[-.0941,-.0397]$. Coverage of the central 80\% interval changed
+from $90.5\%$ to $82.8\%$.
+For the 80 long trajectories the corrected conditional Brier
+score was $.09088$ versus $.10570$ for the corrected population
+forecast and $.34453$ for never crossing. The earlier conditional
+formula gave $.09036$, with corrected minus earlier interval
+$[-.00339,.00449]$. The early variance improvement did not
+carry over to a measurable improvement in this longer-horizon score.
+
+\subsection{The same samples in a different order}
+
+We next tested the coded channel with $J=6,\delta=.25$, and
+$H=.17$. For this setup
+$g_0\simeq-.07358$, $b_+'(0)\simeq .15080$,
+$\beta\simeq .07723$ and $z_*^2\simeq .6154$.
+None of these constants was fit to the trials.
+Trial 44 used 32 matched triples at $d=48$ and 24 at $d=80$
+with 440 checks $d^2$ examples apart. Within each triple we
+varied only the order policy of Section~\ref{sec:order}.
+The warning uses $\lceil48/\sqrt d\rceil$ checks per window
+and the lag multiplier in Section~\ref{sec:sensor}.
+Each check represents slow time $c^2\simeq .0881$.
+The alarm is computed from an online sum recorded before either
+member of each pair is used, and was never used to choose a
+gradient or a stopping time. Validation used 8,192 new pairs
+per triple.
+
+\begin{table}[t]
+\centering
+\caption{Trial 44. Forward ordering. The forecast hit fraction
+uses the population seed law. Alarms are called false if the
+event has not occurred by the horizon.}\label{t44}
+\begin{tabular}{@{}rr rr rr rr r@{}}
+\toprule
+& &\multicolumn{2}{c}{Hit fraction}&\multicolumn{2}{c}{Median check}
+ &\multicolumn{2}{c}{Alarms}&\\
+$d$ & $n$ & Pred. & Obs. & Pred. & Obs. & Early & False & Accuracy\\
+\midrule
+48&32&.838&.844&264.6&301&27&2&.632\\
+80&24&.792&.833&302.1&279&20&1&.635\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.99\linewidth]{figures/ordering.pdf}
+\caption{A pre-pair comparison steers the subsequent response.
+The alarm scatter uses the 47 true events, each preceded by
+an alarm. The additional three forward alarms had no hit within
+the horizon. The complete alarm counts are given in the text.}
+\label{fig:order}
+\end{figure}
+
+Of the 56 forward paths, 47 hit $.35$ and 46 satisfied the
+three-check variant. The two control arms had zero hits each
+at $.35$. At $.20$ the forward, unsorted and reverse counts
+were 49, 4 and 0, and at $.50$ they were 43, 0 and 0.
+The forward-minus-unsorted gain in final pair accuracy was
+$.1289$ $[.1130,.1435]$. The corresponding source risk
+difference was $-8.4\,10^{-6}$ $[-3.6\,10^{-5},1.9\,10^{-5}]$.
+The final median difference-row lengths were small, about
+$1.5\,10^{-8}$ to $1.8\,10^{-8}$ across arms and dimensions.
+These results depend on preserving the difference signal.
+
+The forward conditional and population Brier scores were $.1390$
+and $.1639$, compared with $.3684$ for never crossing. The
+difference from the population score was $-.0249$
+$[-.0409,-.0090]$. The median forecast also missed the
+\emph{ordering} of the two empirical medians (Table~\ref{t44}).
+The training-only warning preceded all 47 hits, with a median
+observed lead of 81 checks. The preassigned leads were 98.4
+and 121.1 checks. Among the early hits, equal-dimension mean
+absolute timing error was 52.8 checks versus 101.2 for using
+the unconditional median. In addition to the three unmatched
+forward warnings, there were 8 and 4 false alarms in the two
+unsorted samples and none for reverse ordering. Thus the
+equal-dimension false alarm rate in the unsorted arm was
+$.208$ $[.104,.323]$. Finite specificity is a limitation of the
+sensor (Figure~\ref{fig:order}).
+
+\subsection{Testing the faster schedule}
+
+Trial 45 froze the eight-segment conditional flow
+\eqref{bufvel} at the Gaussian median absolute initial
+projection $\Phi^{-1}(.75)/\sqrt d$, with
+$a=q=x=t=0$, $h=R=\rho^2$. We used the first recorded
+crossing of that deterministic trajectory to forecast the cell
+median. This is an approximation to a finite-dimensional
+median. Theorem~\ref{buffer} gives an asymptotic scale.
+Take $\alpha=6$, $p=1$ and the same label channel and step
+coefficient as trial 44. The fast durations $\delta_d$ range
+from $1.55$ at $d=48$ to $1.04$ at $d=320$, well outside
+a small-duration limit. Classical fourth-order Runge--Kutta
+with two substeps per segment gave the same first crossing
+indices as four substeps at $.35$. Each cell also had a
+prespecified forecast using \eqref{bufferlaw} alone.
+
+The four neural arms were forward cycles, the pair rule,
+the unsorted order and reversed cycles. All used identical
+initial parameters and the entire same unordered data in each
+set. We also tested a separate streaming estimator given the
+same bit decoder and initial direction. For each sample it
+normalizes the result of
+\[
+ v\ \longleftarrow\ v+\tfrac{.5}{d}(B-p_1)(v^\top X)X .
+\]
+This estimates a leading direction of a rank-one population
+matrix. It has no source predictor. It is an important control
+because, at known conditional signal, gradient scheduling need
+not be the cheapest approach to the transfer task.
+
+\begin{table}[t]
+\centering
+\caption{Trial 45. Time units are complete buffers. The clock
+uses only the leading response and initial median in
+\eqref{bufferlaw}. The flow uses the finite-duration equations.
+The last two columns report empirical final pair accuracy.}\label{t45}
+\begin{tabular}{@{}rrrr rrr r rr@{}}
+\toprule
+ & & & &\multicolumn{3}{c}{Cycles, median} &Direct&
+ \multicolumn{2}{c}{Pair accuracy}\\
+$d$&$n$&$b_d$&Cap&Clock&Flow&Obs.& Obs.&Cycles&Direct\\
+\midrule
+48&40&250&94&21.6&27&25.5&2.0&.842&.759\\
+80&36&368&120&31.3&37&33.5&3.0&.850&.757\\
+160&24&638&158&48.2&56&48.0&3.5&.856&.758\\
+320&16&1122&200&70.9&80&89.5&5.0&.868&.762\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.99\linewidth]{figures/cycles.pdf}
+\caption{Left, frozen flow forecasts versus observed medians
+at squared cosines $.20,.35,.50,.80$ within each dimension.
+Right, mean angular pair accuracy at equal example counts. The
+direct estimator reaches moderate accuracy particularly quickly.}
+\label{fig:cycles}
+\end{figure}
+
+All 116 forward cycle networks crossed $.35$, including the
+sustained version, as did all 116 direct estimators. None of
+the 348 other neural networks reached $.35$ by its cap.
+This does not conflict with trial 44. The common sample budgets
+here were much shorter. All forward cycle networks also reached
+$.80$ for three consecutive checks. Final pair accuracy was
+measured on 4,096 additional independent pairs per set.
+The mean final gain over the pair rule was $.3511$
+$[.3488,.3535]$ and that over unsorted SGD was $.3516$
+$[.3493,.3540]$. Mean source risk over the last ten checks
+was slightly worse than unsorted SGD, by $.0037$
+$[.0032,.0043]$.
+
+The four forecast medians at $.35$ had mean absolute relative
+error $10.3\%$ using the flow. Relative error uses the prediction
+as denominator throughout. Truncating recorded times at the
+cap, the mean time ratio of cycles to the pair policy was $.3515$
+$[.3236,.3802]$. This is a restricted mean ratio. There is no
+finite measured pair median within these budgets.
+The direct estimator used a smaller mean fraction $.0241$ of
+the horizon to reach $.35$, although it gave $.0950$
+$[.0914,.0985]$ lower mean terminal pair accuracy than forward
+cycles at this particular direct step. The direct schedule was
+not optimized. No best-algorithm comparison follows.
+
+\subsection{Computation and reproducibility}
+
+The archive includes individual forecasts, all measured paths,
+and full final network weights in trials 42, 44 and 45. Trial 43
+stores exact reduced trajectories. The scripts use deterministic
+independent seeds across matched sets. A replay reuses these
+seeds and creates a separate run directory. From the replication
+directory use \texttt{python reproduce.py verify 42 43 44 45}
+to check records, and the analogous \texttt{replay} command
+with selected indices to train anew.
+
+Trial 42 used 278,528,000 full SGD updates, trial 43 used
+649,297,920 reduced updates and trial 44 used 300,072,960
+full updates. Summed recorded subprocess times for these were
+6,164, 5,865 and 8,150 seconds, respectively. Trial 45 used
+8,539,456 distinct training examples shared across strategies,
+34,157,824 neural gradients and 8,539,456 direct updates.
+Recorded time in seconds was 142 for forward cycles, 97 for
+pairs, 84 for unsorted, 142 for reverse cycles, 91 for the
+direct estimator and 693 for generating examples.
+The arm timers include the ordering and training loop,
+excluding probes, validation, allocation outside the loop
+and serialization. Total trial 45 subprocess time was 1,260
+seconds. These local measurements reflect concurrent system
+load. In particular the forward policy took longer per example
+than unsorted SGD.
+
+There were session interruptions in trials 42 and 44. Completed
+groups were retained, checked and missing groups generated from
+the original fixed seeds, with no selection by outcome. In
+trial 44 one duplicated batch of 16,896,000 gradients was
+rejected by exclusive file creation. Its time and any partial
+work on interrupted batches are unknown and excluded from
+the preceding totals. No numerical guard was triggered. For
+trial 45 we verified all 60,288 neural checkpoint guard entries.
+This is necessary because the frozen summarizer counts terminal
+guards and uses valid observations within the last ten checks.
+A different run with a transient failure would require explicit
+first-failure handling.
+
+\section{Scope}
+
+The direction is measured after normalizing a contracting weight
+difference. In exact arithmetic it remains defined throughout.
+A readout supplied only with the rounded sum of the two hidden
+responses need not be able to recover it. In fixed precision the row
+difference can eventually be lost. The experiments explicitly store
+the orthogonal difference coordinate. The reduced simulator reproduces
+the law of the stated statistics under fresh Gaussian inputs. It
+does not supply new full weight vectors.
+
+The proof uses a single teacher direction, independent examples and
+an affine architecture. It neither requires nor establishes a general
+law for arbitrary networks. The three key distinctions are the
+choice of observable, the difference between a first passage and
+a sustained state, and the covariance of a compensated change in
+the observable. Each can affect whether the data appear to support
+a transition.
+
+This unsigned research preprint was prepared with AI assistance.
+The assertions are proposed for independent scrutiny. No external
+peer review or full machine verification of the proofs is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{abm}
+E.~Abbe, E.~Boix-Adser\`a and T.~Misiakiewicz.
+\emph{SGD learning on neural networks: leap complexity and
+saddle-to-saddle dynamics}. \arxiv{2302.11055v2}, 2023.
+\bibitem{collapse}
+F.~Chen, D.~Kunin, A.~Yamamura and S.~Ganguli.
+\emph{Stochastic collapse: how gradient noise attracts SGD
+dynamics towards simpler subnetworks}. \arxiv{2306.04251}.
+\bibitem{dl}
+G.~Corlouer, A.~Semler, A.~Strang and A.~Gietelink Oldenziel.
+\emph{Stochastic gradient descent in the saddle-to-saddle regime
+of deep linear networks}. \arxiv{2604.06366}.
+\bibitem{generative}
+A.~Damian, J.~D. Lee and J.~Bruna.
+\emph{The generative leap: sharp sample complexity for efficiently
+learning Gaussian multi-index models}. \arxiv{2506.05500}.
+\bibitem{representations}
+A.~Mousavi-Hosseini, S.~Park, M.~Girotti, I.~Mitliagkas
+and M.~A.~Erdogdu.
+\emph{Neural networks efficiently learn low-dimensional
+representations with SGD}. \arxiv{2209.14863}.
+\end{thebibliography}
+\end{document}

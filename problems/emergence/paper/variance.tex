@@ -1,0 +1,2501 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{booktabs,graphicx,microtype}
+\usepackage[letterpaper,textwidth=6.32in,textheight=8.83in,headheight=14pt,headsep=15pt,centering]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Feature discovery beyond the leap exponent},
+  pdfsubject={Online learning, first-passage times and partial observation},
+  pdfkeywords={SGD, multi-index learning, information, transfer, stochastic dynamics},
+  pdfdisplaydoctitle=true}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\suppsec}[1]{Supplement, \S#1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{1}
+\raggedbottom
+
+% Common scalar function, no biases, one-example online updates.
+\title[Variance-driven feature discovery]{Variance-driven feature discovery in a network\\with two identical hidden units}
+\date{January 2027}
+\keywords{Online SGD, Hermite rank, stochastic averaging, feature learning, implicit regularization}
+\hypersetup{pdftitle={Variance-driven feature discovery in a network with two identical hidden units}}
+\begin{document}
+\begin{abstract}
+We study the necessity direction of the leap complexity conjecture for
+one-example squared-loss SGD. A width-two Gaussian learner with one
+shared scalar activation, no biases and independent identically distributed
+Gaussian weights can use the noise in simultaneous gradients to select
+a direction. At a constant prediction the two hidden rows can be equal
+and opposite. The covariance of their fluctuations produces a signed
+angular drift along this family. For suitable odd finite Hermite spectra
+the drift increases alignment, even when all low-order nonconstant correlations
+of the label vanish. With one constant step size the
+same dynamics pass to a regime dominated by the population gradient.
+We give a limiting distribution for the time of this transition. For each fixed odd $k\ge7$
+we construct targets with first nonconstant degree $k$. The number of
+examples is $O(d^4\log^2 d)$. There is a critical constant on the
+$d^{-2}$ step scale. Above it, random rotation overwhelms the
+instability. Below it, the same rotation contributes a calculable
+random seed to the time of acquisition.
+For every fixed tolerance a single bounded smooth activation works in
+mean risk on an open coefficient set with signal energy bounded away
+from zero independently of tolerance. For a matched polynomial
+activation we obtain vanishing risk in probability. The proof concerns
+asymptotic necessity. The constants make the construction unsuitable
+as a practical training schedule.
+A dimension bound explains why this fixed width and polynomial
+activation cannot attain vanishing error on the whole open set.
+A separate label-only pilot can select a suitable activation.
+In a seeded experiment the finite-step diffusion reduced
+mean absolute error in mean alignment from .09759 to .03129
+on 540 new networks. This experiment tests part of the dynamics.
+\end{abstract}
+\maketitle
+
+\section{The question and the quantifiers}
+
+Abbe, Boix-Adser\`a and Misiakiewicz (ABM) ask whether the order in
+which new coordinates enter a target's Hermite expansion determines
+the number of online updates needed to learn it \cite{abm}.
+For a single unknown Gaussian direction the leap is particularly
+simple. The first monomial involving that direction incurs its entire
+degree, and all subsequent monomials introduce no new coordinate. The
+smallest possible maximum charge is the smallest nonconstant degree
+$k$. For $k\ge3$ the proposed necessary number of updates is of order
+$d^{k-1}$ up to logarithms at a small fixed accuracy tolerance,
+outside a null set of coefficients on each fixed support.
+
+Write $\gamma_1$ for the standard Gaussian measure on the line and
+$h_j=H_j/\sqrt{j!}$ for its orthonormal probabilists' Hermite
+polynomials. The samples are fresh and independent,
+\begin{equation}\label{teacher2}
+ X\sim N(0,I_d),\qquad Y=\mu+\lambda F(\theta^\top X),\qquad
+ \|\theta\|=1 .
+\end{equation}
+The direction is unknown. The nonzero scalar $\lambda$ and the
+coefficients of the odd polynomial $F$ specify the signal.
+Let $\mathcal R=\mathbb E_X(f(X)-Y)^2$ denote squared population error,
+with the trained network fixed. We train precisely
+\begin{equation}\label{arch2}
+ f(X)=a_1\sigma(v_1^\top X)+a_2\sigma(v_2^\top X),
+ \qquad \sigma(x)=\frac{1+g(\sqrt2 x)}{\sqrt2}.
+\end{equation}
+All $2d+2$ entries are independent $N(0,\rho^2/d)$ initially.
+Every update subtracts the gradient of $(f(X)-Y)^2/2$ at the old
+parameters times the same scalar step for all entries. No example is
+revisited. There are no biases, per-neuron gains, projections, fitted
+heads, data-dependent choices of step size or choices of which gradient
+to apply. The constant value of $\sigma(0)$ is part of the one shared
+nonlinearity.
+
+\begin{theorem}[A fixed activation at fixed tolerance]\label{th:main}
+For every fixed odd integer $k\ge7$ there are a finite set $S$ of
+odd degrees of minimum $k$, positive constants $\rho,\lambda,\mu_0,\alpha$
+and a polynomial $F_0$ with support $S$ and $\|F_0\|_{L^2(\gamma_1)}>0$
+with the following properties. Use one step size and deterministic horizon
+\begin{equation}\label{twosteps}
+     \eta=\alpha/d^2,\qquad
+     T=\left\lceil\eta^{-2}(\log d)^2\right\rceil .
+\end{equation}
+For each $\varepsilon>0$ there is one odd bounded smooth function $g$
+with bounded derivatives of each order, and a nonempty open neighborhood
+of $(\mu_0,F_0)$ in $\mathbb R\times\operatorname{span}\{h_j:j\in S\}$,
+on which the last iterate of \eqref{arch2} satisfies
+\[
+ \limsup_{d\to\infty}
+ \sup_{\mu,F,\theta}
+ \mathbb E_{\rm init,train}\mathcal R
+       \ \le\ \varepsilon .
+\]
+The supremum is over that neighborhood and all unit teachers.
+The activation and schedule are common to all those coefficients and
+directions and the activation is independent of $d$. The neighborhood
+can be chosen so that $\lambda^2\|F\|_2^2\ge
+\lambda^2\|F_0\|_2^2/2$ and every listed coefficient is nonzero.
+
+There is also a single open neighborhood, independent of tolerance,
+on which taking $g=F$ gives $\mathcal R\to0$ in probability with
+the same initialization law and schedule. In this assertion the learner
+is supplied the shape of the link. For $g=F_0$ the same vanishing-risk
+conclusion holds for $F$ proportional to $F_0$ near $F_0$.
+If a dimension-dependent activation is allowed, cutting off the
+matched polynomial smoothly outside $|z|\le\log^2 d$ gives
+vanishing \emph{expected} error on that same fixed open set.
+\end{theorem}
+
+Here an open set always refers to the ordinary Euclidean topology on
+the specified coefficients. The first assertion gives positive
+Lebesgue measure in all coefficients on $\{0\}\cup S$, since multiplication
+by fixed $\lambda>0$ is invertible. The signal amplitude is selected
+before the tolerance. We may demand any small fixed fraction of its
+energy as the tolerance. For each such demand this violates the
+necessity bound at that tolerance, since $4<k-1$. The number of
+arithmetic operations is $O(d^5\log^2 d)$ at fixed scalar evaluation cost.
+This exponent gap can be arbitrarily large as a comparison across
+fixed tasks. None of the estimates is uniform as $k$ grows.
+
+There are two distinct quantifiers. In the bounded construction the
+coefficient neighborhood can shrink as the tolerance decreases. In
+the polynomial construction the shape can be supplied as an activation
+when varying the coefficients. We do not assert vanishing error for
+one fixed bounded width-two architecture on a whole open set of
+polynomials. Nor do we claim the construction works for a fixed
+textbook nonlinearity or a pure Hermite target. In fact the sign needed by this mechanism
+fails for a single Hermite. ABM's positive results under additional
+assumptions concern a different statement.
+
+\subsection{Principle and relation to earlier work}
+
+The signal enters in two stages. First, the covariance of an update
+determines which hidden direction becomes easier to move towards.
+Second, once a sufficiently large seed has formed, ordinary correlation
+with the target controls the rest of training. In the first stage
+the fitted function stays nearly constant. The answer is sensitive to
+the choice of target even at the same first degree. Write
+\begin{equation}\label{Delta}
+ Q_F=\mathbb E[(G^2-1)F(G)^2],\qquad G\sim N(0,1).
+\end{equation}
+At the radius selected by the noise, the leading angular drift
+due to the update covariance has the sign of $-Q_F$ when the relevant
+cross moment is nonzero. An opposing drift, from the curvature of
+the sphere of directions, can reverse the net growth. This is
+a statement about a stationary radius and the specified two-unit
+dynamics. It is not a general ranking of learning problems.
+
+The anisotropic information in squared labels is familiar from the
+distinction between ordinary and generative exponents
+\cite{generative,harmonic}. We never present a squared label to the
+optimizer. Related two-time-scale mechanisms include batch reuse and
+updates with an intermediate readout \cite{reuse,tsiolis}. Here both
+layers and both neurons use the same old residual. The role of the
+trace of the Hessian under stochastic training and the evolution along
+families of minimizers have been studied in
+\cite{blanc,damianflat,liwang}. The reduction below includes a
+Lyapunov covariance equation of that kind. The cancellation family
+here has positive loss and a nonzero, very small normal force from
+the teacher. We work with a dimension-dependent horizon and a random
+initial projection tending to zero. The sign calculation, construction
+of a high-rank channel, the competition with rotation in $d-2$ unobserved directions,
+and passage from slow motion to an actual last-iterate fit all
+matter for the comparison.
+Lower bounds for standard SGD also depend on the loss and
+gradient assumptions. For example Theorem~5 of \cite{barzilai}
+uses a correlation loss and a bounded target. Here the two-layer
+network learns both readout and input weights with squared loss,
+and the nonconstant polynomial teacher is unbounded.
+
+\section{The family of constant predictions}\label{sec:model2}
+
+In the two-dimensional neuron index perform the orthogonal change
+of variables
+\[
+ (a,b)=\tfrac1{\sqrt2}(a_1+a_2,a_1-a_2),\qquad
+ (u,w)=\tfrac1{\sqrt2}(v_1+v_2,v_1-v_2).
+\]
+It preserves both SGD and the law of the initial weights.
+Put $U=u^\top X$, $W=w^\top X$ and
+\[
+ p=(g(U+W)+g(U-W))/2,\qquad
+ q=(g(U+W)-g(U-W))/2 .
+\]
+The network is $a(1+p)+bq$. Write $x=(a-\mu,b,u)$ for normal
+coordinates. At $x=0$ the prediction is $\mu$ for every $w$ and its
+gradient in $w$ vanishes on each example. Its derivative in $x$ is
+the column vector
+\begin{equation}\label{phi2}
+ \phi_w=(1,g(W),\mu g'(W)X)^\top .
+\end{equation}
+For $w\ne0$ let $r=\|w\|$, $n=w/r$, $m=n^\top\theta$, and
+$s=w^\top\theta=rm$. On any fixed annulus write
+\begin{equation}\label{HC}
+ H=\mathbb E\phi_w\phi_w^\top,\quad
+ J=\lambda^2\mathbb E[F(\theta^\top X)^2\phi_w\phi_w^\top],
+ \quad HC+CH=J .
+\end{equation}
+When $H$ is positive definite, this determines the symmetric matrix
+$C$ uniquely. In coordinates $b,u_\parallel$ along $n$, the corresponding
+block of $H$ is
+\[
+ H_2=\begin{pmatrix}B&l\\l&M\end{pmatrix},\qquad
+ \begin{aligned}
+ B&=\mathbb E g(rG)^2,\qquad
+ l=\mu\mathbb E[G g(rG)g'(rG)]=\mu B'(r)/2,\\
+ M&=\mu^2\mathbb E[G^2g'(rG)^2].
+ \end{aligned}
+\]
+The remaining $u$ block is $h I$, with $h=\mu^2 D(r)$,
+$D(r)=\mathbb E g'(rG)^2$. In particular $M-h=\mu^2 rD'(r)$
+by integration by parts. The $a$ block is one, with no off-diagonal
+entries by parity. A nonconstant odd polynomial with at least two
+nonzero monomials gives strict positivity at every $r>0$, since
+$g(rG)$ and $Gg'(rG)$ are linearly independent. All lower bounds
+below may depend on positive fixed annulus endpoints.
+
+Let $L(x,w)=\mathcal R/2$ and define $L_0$ by replacing $F$ by zero,
+keeping $\mu$ fixed. We use operator norms for linear maps and their
+multilinear derivatives. On compact parameter balls these population
+derivatives through any fixed order used below are bounded independently
+of $d$. Indeed testing each derivative on unit vectors introduces only
+a fixed number of Gaussian projections of bounded variance. This
+argument works for polynomials and smooth functions whose fixed
+derivatives have polynomial growth. The covariance matrices and
+their derivatives are bounded in the same operator norms. For the
+term linear in the signal put
+\[
+ \mathcal B(x,w)=\mathbb E[F(\theta^\top X)(f(X)-\mu)],\qquad
+ P(w)=\partial_x\mathcal B(0,w).
+\]
+Since the first degree of $F$ is $k$, on a bounded set
+\begin{equation}\label{small2}
+ \|\nabla^j\mathcal B(x,w)\|\le C_j
+ (|\theta^\top u|+|\theta^\top w|)^{k-j}
+ \quad(0\le j\le k).
+\end{equation}
+For a term of degree $i$ use Gaussian integration by parts,
+\[
+ \mathbb E[h_i(\theta^\top X)g(v^\top X)]
+=(\theta^\top v)^i\mathbb E[g^{(i)}(v^\top X)]/\sqrt{i!}.
+\]
+Differentiation proves the estimate. In particular $P=O(|s|^{k-1})$
+and $\partial_w P=O(|s|^{k-2})$. Also
+$\mathcal B(0,w)=0$ identically.
+
+\subsection{The direction of stochastic motion}
+
+We first compute the velocity that will be justified for the discrete
+updates in Section~\ref{sec:averaging}. For a smooth scalar function
+$f_0(w)$ define the operator
+\[
+ \mathcal V f_0=-\tfrac12\operatorname{tr}\big(
+ H'[\nabla f_0] C\big).
+\]
+Here $H'[v]$ denotes a directional derivative with respect to $w$.
+Time for this drift is the number of updates times $\eta^2$.
+It arises by eliminating the centered normal fluctuations to
+second order in the $w$ gradient. A second term, due to displacement
+of the normal mean, will take over later in the same trajectory.
+
+\begin{proposition}[A sign test]\label{sign2}
+Suppose $r$ ranges over a compact annulus on which $H$ is positive
+definite, and $|m|\le1/2$. Then for a smooth $A(r)$,
+\begin{align}
+ \mathcal V r&=-\tfrac14(d-2)\lambda^2\|F\|_2^2\mu^2 D'(r)
+                  +O(1+d m^2),\label{Vrad}\\
+ \mathcal V m&=A(r)m+O(m^3).\label{Vang}
+\end{align}
+At any $r_*$ in the annulus with $D'(r_*)=0$,
+\begin{equation}\label{growth}
+ A_*:=A(r_*)=
+  \frac{-\lambda^2 Q_F\, l^2 h}
+       {r_*^2\det(H_2+h I)}
+ \quad\text{evaluated at }r_* .
+\end{equation}
+All errors in \eqref{Vang} and the bound on derivatives of $A$
+are independent of dimension.
+\end{proposition}
+
+\begin{proof}
+Write $\theta=mn+\sqrt{1-m^2}\,e$ with $e$ a unit vector orthogonal
+to $n$. The $d-2$ coordinates perpendicular to $n,e$ are uncoupled.
+Their common entry of $C$ is
+$\lambda^2\|F\|_2^2/2+O(m^2)$ by \eqref{HC}, independence at zero,
+and parity. The remaining block has bounded fixed size and
+$\partial_r H$ acts by $\mu^2 D'$ on the perpendicular coordinates.
+This gives \eqref{Vrad}. Along $\nabla m$ the radius is unchanged
+and $n$ changes by $\sqrt{1-m^2}e/r^2$. Hence
+\[
+ \mathcal V m=-\frac{\sqrt{1-m^2}}{r^2}
+     \big[l C_{eb}+(M-h)C_{en}\big].
+\]
+The indices $e,n$ still refer to $u$. For independent standard
+normals $G,T$, expand
+$\mathbb E_T[T F(mG+\sqrt{1-m^2}T)^2]
+  =m G Q_F+O_{L^2(G)}(m^3)$
+using Gaussian integration by parts and the parity of $F^2$.
+The cross row of $J$ in columns $b,n$ is therefore
+$\lambda^2 Q_F m (l,M)+O(m^3)$. The corresponding row of $C$ is
+this row multiplied on the right by $(H_2+h I)^{-1}$.
+The formulas follow since $M=h$ at $r_*$. Smoothness follows from the
+fixed-dimensional formulas. For $F=h_k$, the recurrence for Hermites
+gives $Q_F=2k$.
+\end{proof}
+
+\section{A descending path with a stable endpoint}\label{sec:shape}
+
+We now construct a single fixed odd polynomial $F_0$. It will provide
+the required sign in \eqref{growth} and a path to an exact fit.
+We first describe a population quantity that depends only on the
+span of the derivatives in \eqref{phi2}. Set
+\begin{equation}\label{projected2}
+ \mathcal P(w)=P(w)^\top H(w)^{-1}P(w),\qquad
+ K(w)=\mathbb E[F(\theta^\top X)g(w^\top X)].
+\end{equation}
+Thus $\mathcal P$ is the squared $L^2$ norm of the projection of
+$F(\theta^\top X)$ onto $g(W),g'(W)X_j$, $1\le j\le d$. The constant
+in \eqref{phi2} is orthogonal to these functions and to the signal.
+The vector of correlations with this spanning family is
+$(K,\nabla K)$ before rescaling. Put $v=\|w-s\theta\|$. By rotation
+invariance $\mathcal P$ depends only on $(s,v)$. The norm of its
+gradient in $w$ agrees with that in these two coordinates, using
+evenness in $v$ at zero. We use $R$ as a large auxiliary frequency
+in this section only. It is fixed before the dimension tends to infinity.
+
+\begin{lemma}[Choice of a link]\label{link2}
+Fix the odd rank $k$ in Theorem~\ref{th:main}. For arbitrarily large
+fixed $R$ there is a finite odd polynomial $g=F=F_0$ of Hermite
+rank $k$ with the following properties at $\mu=1$.
+\begin{enumerate}
+\item $Q_F<0$. The function $D$ decreases strictly on $0<r<r_*$
+and increases strictly from $r_*$ to $1.1$, with $D''(r_*)>0$,
+$|r_*-1|<.01$ and $B'(r_*)\ne0$.
+The matrix $H$ is positive definite on every fixed compact annulus.
+\item There are constants $C_1<\infty$ (allowed to depend on
+$k$) and $s_0>0$ so small that $4(C_1+1)s_0<.03$.
+For $0<s\le s_0$ and $.8\le v\le1.2$,
+\begin{equation}\label{smallpath}
+ \partial_s\mathcal P\ge c_R s^{2k-3},\qquad
+ |\partial_v\mathcal P|\le C_1\partial_s\mathcal P
+\end{equation}
+with $c_R>0$.
+\item From $s=s_0$, $.93\le v\le1.07$, the flow
+$\dot w=\nabla\mathcal P(w)$ reaches an arbitrarily small specified
+ball about $\theta$. More precisely, outside a ball of radius
+$\epsilon_0/R$ the unit velocity differs by at most $.005$ from
+$(\theta-w)/\|\theta-w\|$ on
+\[
+       s\ge s_0/2,\qquad 1/3\le r\le2 .
+\]
+Here $\epsilon_0>0$ can be chosen small and fixed independently
+of sufficiently large $R$. Within twice that radius, the loss
+$\|F\|_2^2-\mathcal P(w)$ vanishes to fourth order at $\theta$
+with strictly positive quartic form, and its outward radial derivative
+is bounded below by $c_R\|w-\theta\|^3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Start with $b=R^{-100}$ and the even polynomial
+\[
+ E(z)=1+b H_4(z)-1000b^2 H_2(z).
+\]
+Here $b$ is an auxiliary coefficient unrelated to the normal parameter.
+Define $g_1(z)=E(z)\sin(Rz)$ and $g_0=(I-\Pi_{<k})g_1$, where the
+projection deletes the Hermite degrees below $k$. In this proof
+take $F=g$ and use $g=g_0$ first. Its degree $k$ coefficient is
+\[
+ (-1)^{(k-1)/2} e^{-R^2/2} R^k(1+O_k(bR^4))/\sqrt{k!}.
+\]
+This follows by differentiating the Gaussian characteristic function
+in frequency. All deleted coefficients are exponentially small,
+up to fixed powers of $R$. Nevertheless the deletion must be taken
+into account when $s$ is very small.
+
+\smallskip
+\noindent\textit{The radius and the sign.}
+Put $T(r)=\mathbb E E(rG)^2$ and $U(r)=\mathbb E E'(rG)^2$.
+Near $r=1$, in any fixed number of derivatives, products of the
+sine and cosine give
+\begin{equation}\label{TD}
+ B=T/2+O(e^{-cR^2}),\qquad
+ D=R^2 T/2+U/2+O(e^{-cR^2}).
+\end{equation}
+Throughout the proof $c>0$ in an exponential bound may decrease.
+For the mixed term in the squared derivative the nonoscillating
+part is zero. Direct Gaussian moments give
+\begin{align*}
+ T(r)&=1+6b(r^2-1)^2+O(b^2),\\
+ T'(1)&=(192-4000)b^2+O(b^3),\qquad
+ U'(1)=576b^2+O(b^3).
+\end{align*}
+For example $\mathbb E[(G^2-1)H_j(G)^2]=2j\,j!$.
+The first line holds in every fixed derivative on $[0,2]$.
+Thus $Q_F=B'(1)<0$, and $D''>0$ on $[.9,1.1]$ for large $R$.
+There is exactly one root $r_*$ of $D'$ there, with $r_*=1+O(b)$.
+By \eqref{TD}, $B'(r_*)=-U'(r_*)/(2R^2)+O(e^{-cR^2})<0$.
+
+For completeness, on $[0,.9]$ the oscillating part of $D'$
+from $E=1$ is $-2R^4r e^{-2R^2r^2}$. The other oscillating
+terms before the deletion are bounded by
+$C b R^{20} r e^{-2R^2r^2}$.
+Indeed the products have degree at most eight in $rG$ and
+coefficients $O(bR^2)$, and each Gaussian Fourier moment is a
+polynomial of degree at most eight times its exponential.
+Differentiation in $r$ gives the stated bound by evenness at zero.
+The deletion contributes at most $C r e^{-cR^2}$ by its second
+derivative bound. The nonoscillating part is at most $-c b R^2 r$
+for $0<r\le.9$. This proves the remaining radial sign, including
+a strictly negative second derivative at zero.
+
+\smallskip
+\noindent\textit{The projection formula at small $s$.}
+Rescale the spanning vector to $(g(W),g'(W)X/R)$ and denote its
+Gram matrix by $M_0$. On $1/3\le r\le2$ its operator norm difference
+from $I/2$, including derivatives in unit directions through order
+five, is $O(R^{-70})$. To check this, for the pure sine the
+nonconstant Fourier terms are polynomials times $e^{-2R^2r^2}$.
+Replacing the sine by $g_0$ costs $O(b R^5)$ in these moments plus
+an exponentially small error. Test the matrices on two unit vectors
+to make this statement independent of $d$. In particular, with
+$Y_0=(K,\nabla K/R)$,
+\begin{equation}\label{Gramformula}
+ \mathcal P=Y_0^\top M_0^{-1}Y_0 .
+\end{equation}
+We use $Y_0$ only as the name of this deterministic vector of
+correlations.
+
+Define $f_k(x)=\sum_{j\ge k,\ j\ {\rm odd}}x^j/j!$.
+For the pure sine before adding the envelope, the kernel for two
+possibly different frequencies $L,R$ with degrees below $k$ deleted
+in the teacher is
+\begin{equation}\label{kernel0}
+  \exp\{-(L^2+R^2r^2)/2\}\,f_k(LR s).
+\end{equation}
+This is the Gaussian Hermite identity or follows by expanding the
+hyperbolic sine. Deleting degrees below $k$ from the other function
+has no further effect even at $r\ne1$. Each subtracted term is a
+polynomial in $X$ of total degree below $k$. To obtain $K$, apply the
+two constant-coefficient differential operators
+$E(\partial_L/\mathrm i)$ and $E(\partial_R/\mathrm i)$ to
+\eqref{kernel0} and evaluate at $L=R$. Only even derivatives occur.
+
+Write $K_0$ for \eqref{kernel0} evaluated at $L=R$,
+$x_0=R^2s$ and $\beta=f_k'(x_0)/f_k(x_0)$.
+For $x_0>0$, $\beta\ge1$ and $x_0\beta\ge k$. For the first
+inequality $f_k''\ge f_k$ and
+$(e^{x}(f_k'-f_k))'\ge0$. The second follows termwise.
+For each fixed $j$, $f_k^{(j)}/f_k\le C_{k,j}\beta^j$.
+Use the lowest power for $0<x_0\le1$ and the exponential bounds
+for $x_0\ge1$. In addition
+\[
+ f_k''/f_k\ge(1-1/k)\beta^2 .
+\]
+Under the weights proportional to $x_0^j/j!$, use
+$\mathbb E[j(j-1)]\ge(\mathbb E j)^2-\mathbb E j$
+and $\mathbb E j\ge k$.
+
+Uniformly on this annulus for $s>0$, the first two derivatives
+and the value satisfy
+\begin{equation}\label{kernelerr}
+ \|\partial_w^j(K-K_0)\|\le C_k R^{-60}K_0(R^2\beta)^j,\qquad
+ j=0,1,2.
+\end{equation}
+Here are details for the possible small denominator. Each of at most
+eight frequency derivatives contributes a factor $O(R)$ when
+differentiating the exponential, or $O(Rs)$ when differentiating
+$f_k$. In the latter bound the $s$ cancels possible growth of
+$f_k'/f_k$, since $s\beta\le C_k$ on the given range. Higher
+derivatives satisfy the same product estimate by the preceding
+bounds. One may take the $w$ derivatives first. They produce powers
+of $L,R$ of degree at most $2j$ and at most $j$ derivatives on $f_k$.
+A mixed derivative of $LRs$ in the two frequencies just gives $s$.
+These bounds, with the factor $b$ in every difference, imply
+\eqref{kernelerr} with slack.
+
+For $s\le1/8$ put $z=\beta\theta-w$. Then
+\[
+ \nabla K_0=R^2 K_0 z,\qquad
+ \partial_s\nabla K_0
+  =R^4 K_0\big[
+    (f_k''/f_k-2s\beta+s^2-R^{-2})\theta
+    -(\beta-s)(w-s\theta)\big] .
+\]
+Thus $\nabla K_0\cdot\partial_s\nabla K_0\ge c R^6K_0^2\beta^3$.
+In the derivative orthogonal to $\theta$ the corresponding norm
+bound gives $C_k R^6K_0^2\beta^3$. The Gram estimate and
+\eqref{kernelerr} show that $\partial_s\mathcal P$ is bounded
+below by $c R^4 K_0^2\beta^3$ and the transverse derivative
+has absolute value at most $C_k R^4 K_0^2\beta^3$.
+For fixed $R$, $K_0^2\beta^3/s^{2k-3}$ extends to a strictly
+positive continuous function at $s=0$. This proves \eqref{smallpath}
+on the stated strip. Choose $C_1$ with room to spare, then $s_0$ as
+in the lemma, independently of $R$ for all sufficiently large $R$.
+
+\smallskip
+\noindent\textit{The trajectory away from zero.}
+For $s\ge s_0/2$, $r\in[1/3,2]$, use
+$y=R(w-\theta)$ and $D_0=\|y\|$. In this range
+$f_k(R^2s)=e^{R^2s}/2$ up to an exponentially small relative
+error in each fixed derivative. Equations \eqref{Gramformula}
+and \eqref{kernelerr} give
+\begin{equation}\label{gaussianprofile}
+ \mathcal P(w)=\tfrac12(1+D_0^2)e^{-D_0^2}+\mathcal E(y),
+ \qquad |\mathcal E|+\|\partial_y\mathcal E\|
+                 \le C_k R^{-45}e^{-D_0^2}.
+\end{equation}
+The same bound holds in derivatives through order five on
+$D_0\le1$, by the frequency differentiation argument with up to
+six $w$ derivatives. It holds for ordinary Cartesian derivatives,
+including on the axis. The leading gradient in $y$ is
+$-yD_0^2e^{-D_0^2}$. This gives the unit-velocity bound for any
+fixed positive $\epsilon_0$ as $R$ increases.
+
+At $y=0$ the teacher belongs exactly to the spanning family. In fact
+\[
+ g(\theta^\top X)=g(w^\top X)+g'(w^\top X)(\theta-w)^\top X
+                 +O_{L^2}(\|w-\theta\|^2).
+\]
+Thus $\|F\|_2^2-\mathcal P$ has no terms through order three.
+The fourth-order term in $y$ is $\|y\|^4/4$ up to
+$O(R^{-45})\|y\|^4$ by \eqref{gaussianprofile}. The uniform
+fifth derivative bound now gives the claimed radial derivative
+for a fixed sufficiently small $\epsilon_0$.
+
+Finally, a unit vector field within $.005$ of the direction of
+$\theta-w$ reaches the ball from the specified starting strip.
+For an explicit margin, distance decreases at speed at least $.99$
+in arclength. The path has length at most two before arrival. Its
+distance from the straight segment to $\theta$ is at most $.01$ when we use the following estimate.
+In the equation $w'=-(w-\theta)/\|w-\theta\|+e$ use variation
+of constants and $\|e\|\le .005$. On that segment $r>.6$ by the
+lower bound on its starting transverse length, and $r<1.2$ by
+convexity. At $s=s_0/2$ in the specified radial range the axial
+component points strictly inwards. These strict inequalities prevent
+a first exit. The radial estimate inside the ball then gives convergence.
+
+\smallskip
+\noindent\textit{Finite polynomial and stability of the inequalities.}
+For this fixed large $R$, replace the sine in $g_1$ by an odd Taylor
+polynomial and delete the Hermite degrees below $k$ exactly. With
+degree tending to infinity these polynomials and every fixed number
+of derivatives converge to $g_0$ in every fixed Gaussian moment norm
+uniformly for $0\le r\le2$ at argument $rG$. Indeed a dominating
+function is a fixed polynomial in $|G|$ times $e^{2R|G|}$ for each
+such derivative. This works also with additional fixed powers of
+Gaussian projections by Cauchy--Schwarz. The degree $k$ coefficient
+remains nonzero. The inequalities for $D'$ near zero and its root
+persist by convergence in two derivatives. The Gram estimates hold
+on the annulus. For \eqref{smallpath} one needs relative convergence
+near $s=0$. Use \eqref{small2} or the first $k$ derivatives of
+the kernel, which vanishes to order at least $k$ there. The three
+errors in $K,\nabla K,\nabla^2 K$ are respectively
+$o(1)s^k,o(1)s^{k-1},o(1)s^{k-2}$ on the strip as the degree grows,
+by Taylor's formula at fixed $v$ and the corresponding mixed derivatives.
+The derivative of the projection therefore changes by
+$o(1)s^{2k-3}$. The matched projection continues to have no terms
+through order three in its error at the endpoint. All required
+strict bounds thus hold for a sufficiently high, fixed polynomial
+truncation, with slightly enlarged constants as necessary.
+This polynomial is $F_0$ and $S$ is its actual support.
+\end{proof}
+
+The construction has two robustness properties that we will use.
+For $F$ in a small fixed neighborhood in the same support, $g=F$
+retains all signs and the matched quartic estimate.
+For a fixed requested accuracy one may also use $g$ equal to
+$F_0(z)\chi(z/L)$ for a single smooth even cutoff $\chi$, identically
+one on $[-1,1]$ and zero outside $[-2,2]$. Every differentiation
+of the cutoff brings an extra factor $L^{-1}$. As $L$ grows, Gaussian tail bounds give the same
+convergence of moments and derivatives on compact parameter balls.
+Allowing $F$ to vary in a sufficiently small neighborhood then
+preserves the radial and angular signs and \eqref{smallpath}.
+Away from an arbitrarily small fixed ball at the endpoint the
+strict path inequalities persist. Within that ball we use a trapping
+argument below. No exact interpolation by a bounded function is
+required.
+
+\section{Motion from a spherical start}\label{sec:averaging}
+
+All constants from now on may depend on the fixed functions, the
+annuli and small neighborhoods of coefficients. They are independent
+of $d$ and $\theta$. Fix $\mu_0=1$ and take $\mu$ near one.
+The choice of $\lambda$ will be small and fixed, as specified in
+Section~\ref{sec:profile}. Set $K_1=k-1\ge6$.
+In what follows $O_*(a_d)$ allows multiplication by a fixed power
+of $\log d$. An event of overwhelming probability means that its
+complement is $O_N(d^{-N})$ for every fixed $N$.
+We distinguish this from events whose probabilities merely tend to one.
+
+\subsection{Noise and contraction estimates}
+
+For a fixed compact set of parameters, a one-example gradient is
+bounded in norm by $O_*(\sqrt d)$ outside an event of smaller
+probability than any inverse power, conditionally on the past.
+For its $w$ component the bound improves to
+$O_*(\sqrt d\,\|x\|)$. Indeed the derivative vanishes at $x=0$
+and the only new input coordinate in each term apart from the
+final factor $X$ is a Gaussian projection, including $U$ of variance
+$\|u\|^2$. These bounds also hold in each fixed conditional moment
+norm, with the logarithms unnecessary. Bounds on individual components
+omit $\sqrt d$. Here and below take a predictable stop outside the
+region being used, including the update reaching the boundary.
+Truncating each normalized projection, including all coordinates,
+at $\log d$ and centering conditionally changes conditional means
+by a negligible amount by Cauchy--Schwarz. This is only a device
+for proving bounds.
+
+The following estimates then hold with overwhelming probability on a
+common event over the polynomial horizon. If each scalar martingale
+difference has the indicated bound $O_*(B)$ before centering, sums
+over every interval of at most $l$ steps have size $O_*(B\sqrt l)$.
+For a vector with such a componentwise bound use
+$O_*(B\sqrt{ld})$. Apply the bounded-difference exponential inequality
+to the truncated differences with an extra logarithm and take a
+polynomial union bound. A predictable size factor can be handled by
+stopping at dyadic thresholds and taking a union. We use this for
+$\|x\|$ and for lengths of blocks. Only polynomially many thresholds
+are needed. Scalar increments bounded by testing a vector formula on
+a predictable unit vector satisfy the scalar estimate as well.
+
+We give details of how these estimates are used with a contracting
+recursion. Let the step be $\eta$ and put
+$e_\eta=\sqrt{\eta d}$. On blocks of $b_\eta=\lfloor1/\eta\rfloor$
+steps all prefixes of the centered gradient noise times $\eta$ are
+$O_*(e_\eta)$. If each matrix $I-\eta H_i$ in a recursion has norm
+at most $1-c\eta$ and $\|H_i\|\le C$, the noise contribution over a
+block is still $O_*(e_\eta)$. Indeed with $P_{i,j}$ the product of
+multipliers from $i$ through $j-1$ in chronological application order,
+$\|P_{i,j}-P_{i+1,j}\|\le C\eta$. Summation by parts against the
+prefix sums gives the assertion even for random products.
+Consequently a full block contracts by a fixed factor plus a disturbance
+bounded by $O_*(e_\eta)$ and a constant times the maximum drift error
+per unit of $\eta$ time. The same argument on partial blocks omits
+the fixed contraction. On bounded intervals of $\eta$ time a Lipschitz
+drift gives the usual comparison to its ordinary differential equation
+by summing the recursion and applying discrete Gronwall. The accumulated
+deterministic Euler error on a unit interval is $O(\eta)$ for bounded
+Lipschitz drift. These arguments apply also after a random block index
+because the estimates hold on all intervals.
+
+\subsection{Approach to the constant family}\label{sec:startup}
+
+\begin{lemma}\label{startup}
+For a sufficiently small fixed $\rho>0$ there is a deterministic
+integer $j_0=O(\eta^{-1}\log^2 d)$ such that, with overwhelming
+probability,
+\[
+  \|x_{j_0}\|=O_*(e_{\eta}),\qquad
+  \rho/2\le r_{j_0}\le2\rho,\qquad
+  |m_{j_0}|\le O_*(d^{-1/2}).
+\]
+Moreover $\sqrt d\,m_{j_0}$ converges in law to a standard normal.
+\end{lemma}
+
+\begin{proof}
+Use a reference trajectory of population gradient flow with $F=0$
+started at the same random initial parameters. First consider
+deterministic data for the initial state with $a=b=0$, $\|u\|=\|w\|=\rho$
+and $u\perp w$. The subspace $b=0$, $u\perp w$ is preserved. Indeed
+$p$ is odd in $U$ and even in $W$, while $q$ is even in $U$ and odd
+in $W$. In the orthogonal case the projections are independent.
+Thus the $b$ drift vanishes and the vector drifts are radial in
+their respective vectors. With $z=\|u\|$ the loss reduces to
+\[
+  (a-\mu)^2/2 + a^2 V(z,r)/2,\qquad
+  V(z,r)=\mathbb E\!\left[
+  \left(\frac{g(zG+rT)+g(zG-rT)}{2}\right)^2\right],
+\]
+where $G,T$ are independent standard normals. In particular
+$\dot a=\mu-a(1+V)$. Since $g'(0)\ne0$ in the construction,
+$V=z^2(g'(0)^2+O(z^2+r^2))$ near zero,
+$\partial_z V\ge c z$ and $|\partial_r V|\le C r z^2$.
+These inequalities follow by evenness in both radii, vanishing
+at $z=0$ and Taylor expansion. The sine construction gives
+$g_0'(0)=R(1+O(b))+O(e^{-cR^2})$ and the polynomial can be taken
+close in this derivative. Choose $\rho$ for $F_0$ with
+strict margins before specifying any tolerance. All sufficiently
+large scaled cutoffs and small coefficient perturbations preserve
+these bounds by compact Gaussian derivative convergence, including
+positivity of $H$ on the resulting fixed annuli.
+
+Thus $z$ decreases, $\int_0^\infty a^2 z^2\,dt\le C\rho^2$ and
+$|\log(r/\rho)|\le C\rho^2$ by the radial equations. These bounds
+first hold locally and then exclude exit for small $\rho$. Since
+$a$ is bounded below by a positive constant after unit time, $z$
+decays exponentially and $a\to\mu$. Choose a large fixed time to
+enter an arbitrarily small neighborhood of the constant family,
+with $.85\rho\le r\le1.15\rho$.
+
+For the true Gaussian initialization the difference from the
+orthogonal, equal-length data is $O_*(d^{-1/2})$ with overwhelming
+probability, by the Gaussian length and angle bounds and
+orthogonalization of the two rows. Norms of the two output scalars
+satisfy the same estimate. The population reference consequently
+enters the desired neighborhood by finite-time continuity. Inside
+it $\nabla_x L_0=H x+O(\|x\|^2)$ and
+$\nabla_w L_0=O(\|x\|^2)$ on the annulus
+$[\rho/3,3\rho]$. Positivity of $H$ gives exponential contraction
+of the reference $x$ and finite displacement of the reference $w$,
+as small as desired by the choice of entry neighborhood.
+The reference stays there and its $w$ direction at any deterministic
+time is uniform by rotation equivariance. Its two row projections on
+$\theta$ at every sampled time up to $j_0$ have size
+$O_*(d^{-1/2})$ with overwhelming probability by sphere tails.
+
+We spell out the longer comparison with the actual updates.
+Until the error from the reference first exceeds $d^{-.45}$, the
+signal perturbation of the two drifts by \eqref{small2} is
+$O_*(d^{-.45(k-1)})=O_*(d^{-2.7})$, using the provisional
+norm bound on the two actual teacher projections. The bounded-time comparison gives error
+$O_*(e_{\eta})$ up to the fixed entry time, rounding to a block
+boundary and enlarging the entry time if necessary. For subsequent
+unit blocks the difference of the two gradients of $L_0$ is the
+integrated Hessian on the joining segment times the state difference.
+The normal block is uniformly positive. On block $j$ after entry the
+two off-diagonal blocks are $O(B_j)$ and the $ww$ block is $O(B_j^2)$,
+where $B_j=C_2 e^{-c j}+2d^{-.45}$. Here $C_2$ can be made small.
+These bounds follow by differentiating the vanishing loss at $x=0$.
+By the prefix and contraction estimates, if $D_j$ is the larger of
+the two error norms at the beginning of a block, the maximum error
+$D_j^+$ through it satisfies
+\[
+ D_j^+\le D_j+C B_j D_j^++O_*(e_{\eta}).
+\]
+Choose the neighborhood so $C B_j<1/2$.
+Since $\sum_{j\le 2\log^2 d} B_j=O(1)$, iteration gives
+$O_*(e_{\eta})$ error and precludes the comparison stop.
+The signal estimate can now be sharpened to $O_*(d^{-(k-1)/2})$.
+After $\lceil\log^2 d\rceil$ full blocks beyond entry the reference
+normal variable is negligible.
+
+A norm comparison alone is now insufficient to identify the random seed.
+Project both vector errors onto $\theta$. Each centered noise sum on a
+unit block is $O_*(\sqrt\eta)=O_*(d^{-1})$. The vector drifts of $L_0$
+are linear combinations of $u,w$ with bounded Lipschitz coefficients
+on the compact region, by integration by parts in the two Gaussian
+projections. Their coefficient differences times the reference
+projections are $O_*(d^{-1})$ by the norm estimate. Thus on the
+fixed initial interval the two scalar errors are $O_*(d^{-1})$.
+Inside the entry neighborhood the drift of $u$ has coefficient
+$-h+O(B_j)$ on $u$ and $O(B_j)$ on $w$, and both coefficients of
+the $w$ drift are $O(B_j)$. Indeed at $u=0,b=0,a=\mu$ these are
+the coefficients obtained by differentiating the prediction, with
+the $u$ coefficient $-\mu^2\mathbb E g'(W)^2$.
+The bounds hold for the integration-by-parts coefficients themselves,
+including at zero, by smoothness. Since $h>0$, the same contraction
+and prefix comparison, now on these two scalars with summable
+$B_j$, keeps both errors $O_*(d^{-1})$. The error of normalizing the
+reference projection is also $O_*(d^{-1})$ since the radii are
+bounded away from zero. Finally $\sqrt d$ times the first coordinate
+of a uniform direction tends to a standard normal. This proves the lemma.
+\end{proof}
+
+\subsection{The three normal coordinates seen by the angle}\label{sec:correction}
+
+From now on $\eta=\alpha d^{-2}$ with $\alpha$ fixed and positive.
+The calculation is uniform on compact subintervals of these constants.
+Define
+\begin{equation}\label{window2}
+ \nu=d^{-1},\qquad E_d=\nu^{.495},\qquad
+ L_d=E_d^{1/K_1},\qquad h_0=2K_1-2.
+\end{equation}
+Stop after $j_0$ at the first crossing $|m|\ge L_d$, exit from
+$\rho/4\le r\le 1.1$, or the horizon $T$. Include the step
+reaching the stop. On this region put
+\[
+ t=|m|,\quad y=\nu+t^{K_1},\quad D_0=E_d^2,\quad
+ Z_d(m)=t+\eta^{-1} t^{h_0+1}.
+\]
+When estimating errors $D_0$ is an upper bound on the total
+normal energy up to a constant. The actual energy and the
+coordinates that enter the linear angular velocity have different
+scales. Set $s_m=\sqrt{1-m^2}$,
+\[
+ e=(\theta-mn)/s_m,\quad z=(b,u^\top n,u^\top e)^\top,\quad
+ u_\perp=u-(u^\top n)n-(u^\top e)e,\qquad R_u=\|u\|^2 .
+\]
+Here and below $z$ is a vector in the moving frame. The indices
+$b,n,e$ of a normal matrix specify the corresponding three rows
+and columns, denoted by a subscript $3$. In particular
+$H_3=\operatorname{diag}(H_2,h)$.
+Put $b_0=\lambda P$, and use a dot over $H$ or $b_0$ for
+\emph{ambient} differentiation along $\nabla m=s_m e/r$ before
+restriction to this frame. Both $\dot H$ and $\dot b_0$ are
+supported on these three coordinates. For $\dot H$ this follows
+from the expression for $H$ in the frame of $n$ and from
+$\partial_{\nabla m}r=0$. For $\dot b_0$ use the formula for
+$K(w)$ in \eqref{projected2} and the span of $w,\theta$.
+
+We first give estimates for the exact discrete chain. Write
+$F_x,F_w$ for the two parts of the population negative gradient,
+and $G_x,G_w$ for the one-example negative gradients before
+multiplication by $\eta$. A conditional expectation is denoted by
+$\mathbb E_-$. Moment bounds for increments of a polar variable
+can use any fixed smooth extension off a slightly enlarged stop
+region, since leaving the enlarged region in one step has
+superpolynomially small probability. All derivatives of such
+extensions needed below can be bounded independently of dimension.
+
+\begin{lemma}[Energy and the moving frame]\label{energy}
+There is a deterministic $j_1=j_0+O(\eta^{-1}\log^2 d)$.
+With overwhelming probability the stop is not reached by $j_1$,
+$m_{j_1}=m_{j_0}+o(d^{-1/2})$ and
+$r_{j_1}=r_{j_0}+o(1)$. Thereafter, to the stop, uniformly,
+\begin{align}
+ \|x\|&=O(E_d),\qquad
+ |a-\mu|=O_*(D_0),\qquad \|z\|=O_*(y),\label{framebounds}\\
+ R_u&=\eta d\,\lambda^2 \|F\|_2^2/2
+            +O_*(\nu t^2+y^2+\nu^{1.48}).\label{energybound}
+\end{align}
+Throughout this region the following conditional estimates hold,
+with $G_z=\Delta z/\eta$ including the actual change of frame,
+\begin{align}
+ \mathbb E_- G_z&=b_{0,3}-H_3 z+O_*(D_0 y+y^2),
+ \nonumber\\
+ \mathbb E_-G_zG_z^\top&=J_3+O_*(D_0+y),\label{Gz}\\
+ \langle n,F_w\rangle&=-h'(r)R_u/2+O_*(D_0^2+y^2),\label{Fr}\\
+ \langle\nabla m,F_w\rangle
+  &=\dot b_{0,3}^\top z-\tfrac12 z^\top\dot H_3 z\notag\\
+  &\quad{}+O_*\big(D_0 y^2+y^3+(t+y)^{K_1-1}D_0 y\big).
+       \label{Fm}
+\end{align}
+In every fixed conditional moment norm $G_z=O_*(1)$.
+Both projections of $G_w$ on $n,e$ are $O_*(E_d)$.
+\end{lemma}
+
+\begin{proof}
+We supply details because replacing any one of the three coordinates
+of $z$ by the size of the full vector $u$ would lose the result.
+
+\smallskip
+\noindent\textit{Initial bounds.}
+On a trial bound $\|x\|\le C E_d$, the normal signal force is
+$O(E_d)$ by \eqref{small2} since $E_d=o(L_d)$. Its constant is
+independent of the trial constant for large $d$. The remaining
+normal drift is $-Hx+O(\|x\|^2)$. The block contraction and prefix
+bounds with $O_*(\sqrt{\eta d})=o(E_d)$ noise give the asserted
+bound, for sufficiently large fixed $C$, by a first exit argument.
+For $a-\mu$ the drift is $-(a-\mu)+O(D_0)$ because the first
+row of $H$ is decoupled and the signal part is of order
+$(t+\|u\|)^k$ with a difference between the two signs of $u$
+in the $p$ term. More precisely
+$|\mathbb E Fp|\le C\|u\|(t+\|u\|)^{K_1}=O(D_0)$
+by the mean-value theorem. The scalar block noise is
+$O_*(\sqrt\eta)=O_*(\nu)$.
+
+For the two vector projections in $z$, changing the frame to first
+order gives additional terms $u^\top Dn[G_w]$ and
+$u^\top De[G_w]$ in the corresponding one-example gradients.
+Their conditional moment norms are $O_*(D_0)$ since only projections
+on $n,e,u$ occur. The second-order terms are at most
+$O_*(\eta d E_d)$ after division by $\eta$. Thus the rough
+conditional mean for $G_z$ is $b_{0,3}-H_3 z+O_*(D_0+
+(t+E_d)^{K_1-1} E_d)$ by Taylor expansion. The scalar noise
+on each block is $O_*(\nu)$. On every interval of $O(\log^2 d)$
+blocks the displacement of $w$ is
+\begin{equation}\label{slowbound}
+ O_*(D_0+L_d^{K_1-1}E_d+e_\eta E_d)=O_*(\nu^{.90}).
+\end{equation}
+Here $\|F_w\|\le C(D_0+(t+E_d)^{K_1-1}E_d)$ by
+\eqref{small2} and $\mathcal B(0,w)=0$. This also shows that
+$t^{K_1}$ varies by $o(\nu)$ on these intervals because
+$L_d^{K_1-1}\nu^{.90}=o(\nu)$ even with logarithms.
+In particular on the initial such interval $m$ changes by
+$o(d^{-1/2})$ and no stop can intervene.
+
+\smallskip
+\noindent\textit{Population expansions.}
+We detail a refinement of the rough bounds. Write $Z=\|z\|$
+and $V=\|u_\perp\|^2$. At fixed frame, Gaussian expectations are
+smooth functions of $a,b,r,u_n,u_e,V,m$, including at $V=0$.
+Indeed integrate over $u_\perp^\top X=\sqrt V\,G$ first.
+Each $V$ derivative acts as one half of a second derivative of the
+integrand in this argument. Uniform bounds follow from the moment
+bounds on the remaining fixed number of variables. For the loss
+$L_0$, the part besides $(a-\mu)^2/2$ is
+\[
+ \tfrac12(a^2\mathbb E p^2+2ab\mathbb E pq+b^2\mathbb E q^2).
+\]
+It depends on $u$ through $u_n,R_u$ only. The first and third
+expectations are even in $u_n$, the middle one odd. At given $r$,
+its terms through second order in $(b,u)$ are
+\[
+ \tfrac12 B b^2+(a/\mu)l b u_n+
+ \tfrac12(a/\mu)^2\big(h R_u+(M-h)u_n^2\big).
+\]
+Terms of total odd degree in $(b,u)$ vanish. In the $b,n,e$
+normal derivatives the error from replacing this expression by
+its form at $a=\mu$ and dropping the higher terms is
+$O((|a-\mu|+R_u+Z^2)Z)$. Each such derivative vanishes at
+$z=0$ even when $V\ne0$. The radial derivative has leading
+term $h'R_u/2$ and error
+$O(Z^2+(|a-\mu|+R_u)R_u)$. In an angular derivative only $u_n$
+varies in the invariants $r,u_n,R_u$, and its derivative in
+the direction $\nabla m$ is $s_m u_e/r^2$. Thus the angular
+error is $O((|a-\mu|+R_u+Z^2)Z^2)$.
+
+For the signal write
+\[
+ \mathcal B=\tfrac a2(K(w+u)-K(w-u))
+             +\tfrac b2(K(w+u)+K(w-u)).
+\]
+By \eqref{small2} and its proof $K(v)$ is
+$(\theta^\top v)^k$ times a smooth function of
+$\theta^\top v,\|v\|^2$ on this annulus. Expand in $u_n,u_e$,
+keeping $V$ fixed in both squared lengths. Replacing $V$ by zero
+in a coefficient costs a factor $O(V)$ without losing any power
+of $\theta^\top v$. The difference is odd and the sum is even
+in the two scalar components. Thus for $|a-\mu|=O_*(D_0)$,
+the error after the leading linear part in the three normal
+forces is bounded by
+\[
+ O_*\big(D_0(t+Z)^{K_1}+(t+Z)^{K_1-2} Z^2\big).
+\]
+Here the leading term in the forces is $b_{0,3}$. A radial
+derivative of the linear prediction correlation is $O(t^{K_1}Z)$.
+Indeed radial differentiation of $\theta^\top w$ costs a factor
+$m$ and the unit vector $n$ is unchanged. All remaining terms
+are $O_*(D_0(t+Z)^{K_1}Z+Z^3)$ in this derivative. For the
+angular derivative the error after the linear part is
+$O_*(D_0(t+Z)^{K_1-1} Z+Z^3)$. In taking these derivatives
+the physical $u$ is fixed. Equivalently use the two arguments
+$\theta^\top w\pm\theta^\top u$ and
+$r^2+R_u\pm2w^\top u$ before differentiating. In particular
+the derivative of $w^\top u$ is bounded by $C Z$ in the
+two specified directions. These estimates prove \eqref{Fr}
+and \eqref{Fm} once $Z=O_*(y)$.
+
+\smallskip
+\noindent\textit{Rotation of the frame.}
+We check its mean more closely. The perpendicular component of
+$F_w$ has norm at most
+\[
+ C\|u_\perp\|\big(Z+(t+Z)^{K_1}\big).
+\]
+For $L_0$ this follows by differentiating the invariants just used,
+and for $\mathcal B$ by differentiating $K(w\pm u)$. For $s_m=\sqrt{1-m^2}$ the two differential identities are
+\[
+ Dn[v]=\frac{(I-nn^\top)v}{r},\qquad
+ De[v]=-n\,e^\top Dn[v]-(m/s_m)(I-nn^\top-ee^\top)Dn[v] .
+\]
+They follow by differentiating $\theta=mn+s_m e$. Hence either
+$u^\top Dn[F_w]$ or $u^\top De[F_w]$ is bounded by a constant
+times $\|u_\perp\|\|(F_w)_\perp\|+Z|e^\top F_w|$.
+The angular estimates just obtained give
+$|e^\top F_w|\le O_*(Z^2+Z(t+Z)^{K_1-1})$.
+Since $Z^2=O_*(D_0)$, the mean of each frame term is thus
+\[
+  O_*\big(D_0(Z+t^{K_1})+Z^2(t+Z)^{K_1-1}\big).
+\]
+The last term is needed when a signal derivative lies in the
+$n,e$ plane. It is $o(1)Z$ during contraction and
+$O_*(y^2)$ once $Z=O_*(y)$, as required in \eqref{Gz}.
+
+For the mixed second derivative term, let
+$G_w=W_1 X$ and $G_u=U_1 X$. The part in the scaled increment is
+$\eta U_1 W_1 X^\top Dn\,X$ or
+$\eta U_1 W_1 X^\top De\,X$. The matrices are a multiple of
+the identity plus a bounded combination of tensor products in
+$n,e$. At $z=0$, $W_1$ is odd to first order in
+$u_\perp^\top X$. The product $U_1W_1$ vanishes at $b=u=0$.
+Taylor expansion in $b,u^\top X$ and reflection of the
+perpendicular coordinates therefore bound the mean of either
+term by $O_*(\eta d (Z+D_0))$. Terms with $D^2n,D^2e$ and
+coefficient $u$ cost at most $O_*(\eta d E_d^3)$. Higher
+terms after division by $\eta$ are $O_*(\eta^2 d^{3/2})$
+by the conditional moment bounds. For the three-coordinate
+second moment, the first-order frame terms cost $O_*(D_0)$,
+and the terms linear in $u_\perp^\top X$ in the raw moment
+integrate to zero. This gives $J_3+O_*(D_0+Z)$.
+
+After $\lceil\log^2 d\rceil$ blocks the claimed estimate for
+$|a-\mu|$ holds and persists. The preceding estimates then give
+the mean for $z$ as $-H_3 z$ plus a forcing bounded by
+$C t^{K_1}+o(1)Z+O_*(\nu)$ since $Z\le C E_d$.
+Use the contraction estimate on a sliding interval of the last
+$\lceil\log^2 d\rceil$ blocks and \eqref{slowbound}. The
+$o(1)Z$ contribution can be absorbed into the contraction by
+the prefix bound on each block. This proves $Z=O_*(y)$ after
+a second such period, including on subsequent partial blocks.
+Substitution gives \eqref{Gz}--\eqref{Fm}.
+
+\smallskip
+\noindent\textit{The energy.}
+The exact increment is $2\eta u^\top G_u+\eta^2\|G_u\|^2$.
+By the same expansion of $L_0$ and of the signal,
+\[
+ \langle u,F_u\rangle=-hR_u+O_*(D_0^2+y^2).
+\]
+In the perpendicular part, differentiating the signal in $V$
+costs no power of $m$ and the resulting term is multiplied by
+$2V$. The remaining coordinates follow from the three forces above.
+Independence of the unused Gaussian coordinates gives
+\[
+ \mathbb E_-\|G_u\|^2
+ =d\lambda^2 h\|F\|_2^2+O_*(1+d(t^2+E_d)).
+\]
+Indeed at zero normal coordinates the scalar multiplier is
+$\lambda\mu F(\theta^\top X)g'(W)$, whose squared mean is
+even in $m$ with the stated value at zero. At most three input
+projections appear at a general state. Over a block the centered
+increments have prefix sums $O_*(\sqrt\eta E_d+\eta^{3/2}d)$
+by testing on $u$ and bounding the squared norm separately.
+The recursion for $R_u-\eta d\lambda^2\|F\|_2^2/2$ contracts
+with multiplier $1-2\eta h$. Applying the same sliding comparison
+over a third such period proves \eqref{energybound}, since
+$D_0^2+\nu E_d=O(\nu^{1.48})$ and the change in $\nu t^2$
+on these intervals is $O_*(\nu^{1.90})$. Take $j_1$ at the end
+of the third period. This proves the lemma.
+\end{proof}
+
+\subsection{Drift, curvature and the surviving fluctuations}
+
+Let $I_0=\|F\|_2^2$, $I_2=\mathbb E[G^2 F(G)^2]$ and
+$D_2(r)=\mathbb E[g''(rG)^2]$. Define the positive functions
+\begin{equation}\label{rotdefs}
+ B_{\rm rot}(r)=\frac{\lambda^4\mu^2 I_0^2 D_2(r)}{4r^2},
+ \qquad N_{\rm rot}(r)=\frac{\lambda^4\mu^2 I_0 I_2 D_2(r)}{2r^2},
+ \qquad a_\alpha(r)=A(r)-\alpha B_{\rm rot}(r).
+\end{equation}
+One coefficient measures a loss of signed alignment through random
+rotation. The other measures fluctuations in the particular direction
+being learned. Their ratio is $2I_2/I_0$, which need not equal two.
+
+\begin{lemma}[Angular reduction]\label{avg}
+With the same stops and estimates as Lemma~\ref{energy}, there is
+a scalar $\bar m$ differing from $m$ by $O_*(\nu^{.89})$.
+For $j_1\le i$ before the stop,
+\begin{align}
+ \frac{\mathbb E_- \Delta r}{\eta^2}
+  &=-d\,c_0 D'(r)+
+   O_*\!\left(d^{.52}+dt^2+\eta^{-1} t^{2K_1}\right),
+       &c_0&=\lambda^2 I_0\mu^2/4,\label{rnew}\\
+ \frac{\mathbb E_-\Delta\bar m}{\eta^2}
+  &= a_\alpha(r)m+\frac{\lambda^2}{2\eta}
+       \langle\nabla m,\nabla\mathcal P\rangle
+       +O_*\!\left(\nu^\omega Z_d(m)+\nu^{.65}\right).\label{mnew}
+\end{align}
+Here $\omega=\min(.03,1/K_1)$. Let $M_i=\Delta\bar m-\mathbb E_-\Delta\bar m$ at this update.
+Over all subintervals to the stop the sums of $M_i$ are
+$O_*(\nu^{.41})$, and those of the corresponding radial martingale
+differences are $O_*(E_d)$, with overwhelming probability.
+While $t\le\nu^{1/3}$,
+\begin{equation}\label{var2}
+ d\,\mathbb E_- M_i^2/\eta^2
+      =\alpha N_{\rm rot}(r)+O_*(\nu^{.25}).
+\end{equation}
+There the conditional third absolute moment of $M_i$ is
+$O_*(\eta^3\nu^{3/2})$.
+\end{lemma}
+
+\begin{proof}
+We first compute the curvature term directly in the uncorrected
+angle. In a unit direction $v$, the Hessian of $m$ satisfies
+\[
+ D^2m[v,v]=-\frac{m}{r^2}\|(I-nn^\top)v\|^2
+         -\frac{2s_m}{r^2}(e^\top v)(n^\top v).
+\]
+The second term applied to $G_w$ has conditional expectation
+$O_*(D_0)$. The trace in the first term is different in scale.
+With $P_n=n^\top X$, $T_e=e^\top X$ and
+$Z_\theta=\theta^\top X$, the leading multiplier in $G_w=W_1 X$ is
+\begin{equation}\label{W1}
+ W_1=\lambda\mu F(Z_\theta)g''(rP_n)\,u_\perp^\top X+
+          O_*(y+D_0)
+\end{equation}
+in each fixed conditional moment norm. This follows by expanding
+$a\partial_W p+b\partial_W q$ and the residual at $x=0$.
+All input coordinates outside the span of $n,e,u_\perp$ are independent
+of $W_1$. The leading conditional second moment, using
+\eqref{energybound}, is
+\begin{align}
+ \mathbb E_- W_1^2
+ &=\eta d\,\lambda^4\mu^2 I_0^2 D_2(r)/2 \notag\\
+ &\quad+O_*\big(\nu t^2+y^2+\nu^{1.48}
+                      +E_d(y+D_0)\big).\label{trace2}
+\end{align}
+Here the product moment of $F^2$ with $(g'')^2$ is even in $m$
+and $\|u_\perp\|^2=R_u-O_*(y^2)$. It follows that
+$\tfrac12\mathbb E_- D^2m[G_w,G_w]$ equals
+$-\alpha B_{\rm rot}(r)m$ up to
+\[
+ O_*\big(D_0+t^3+t d(y^2+\nu^{1.48}+E_d(y+D_0))\big).
+\]
+The third-order Taylor
+error divided by $\eta^2$ is $O_*(\eta d^{3/2} E_d^3)$.
+For the radius \eqref{Fr} and \eqref{energybound} directly give
+\eqref{rnew} since its quadratic term is $O_*(d D_0)$.
+
+\smallskip
+\noindent\textit{The remaining angular force.}
+At each state choose a symmetric three-by-three matrix $A_3$ and
+a three-vector $v_3$ from
+\begin{equation}\label{corrector}
+ H_3 A_3+A_3 H_3=\dot H_3,\qquad
+ H_3 v_3=\dot b_{0,3}-A_3 b_{0,3}.
+\end{equation}
+All entries depend on $r,m$ only. In particular the symbol
+$\dot H_3$ means the restriction of $\dot H$, not the derivative
+of the entries of $H_3$ in a moving basis. Positive definiteness
+gives bounded derivatives of $A_3$ and the derivatives of order $j$
+of $v_3$ are $O(t^{K_1-1-j})$ for $0\le j\le3$.
+Use
+\[
+ \bar m=m+\Psi,\qquad
+ \Psi=v_3^\top z-\tfrac12 z^\top A_3 z .
+\]
+Then $|\Psi|\le O_*((t^{K_1-1}+y)y)=O_*(\nu^{.89})$.
+By \eqref{Gz}, holding the coefficients fixed, the sum of the
+first-order changes of $m$ and $\Psi$ per unit of $\eta$ time is,
+apart from the errors in \eqref{Fm}, \eqref{Gz},
+\[
+ \dot b_{0,3}^\top z-\tfrac12 z^\top\dot H_3 z+
+       (v_3-A_3z)^\top (b_{0,3}-H_3z)
+ =v_3^\top b_{0,3}
+ =\tfrac{\lambda^2}2 \langle\nabla m,\nabla\mathcal P\rangle .
+\]
+For the last equality use \eqref{corrector} on
+$H_3^{-1} b_{0,3}$ in both arguments. The normal projection
+can be differentiated in the ambient frame since all the indicated
+vectors and derivatives are supported in it. The quadratic normal
+increment per unit of $\eta^2$ time is
+\[
+ -\tfrac12\operatorname{tr}(A_3 J_3)+O_*(D_0+y)
+   =\mathcal V m+O_*(D_0+y).
+\]
+This identity uses the three-coordinate restriction of \eqref{HC}.
+Thus the signed velocity \eqref{Vang} is produced by the three
+normal coordinates, whereas the curvature in \eqref{trace2}
+comes mainly from the other $d-2$ directions.
+
+\smallskip
+\noindent\textit{Accounting for the errors.}
+Both $r,m$ have conditional mean increment divided by $\eta$
+of size $O_*(D_0+(t+y)^{K_1-1}y)$ by \eqref{Fr}, \eqref{Fm}
+and the quadratic estimates. Each scaled increment has fixed
+moment norms $O_*(E_d)$. The coefficients in $\Psi$ move with
+these two variables. Using their first derivatives against mean
+increments, and bounding the mixed and second moments directly,
+the total error besides \eqref{Vang}, $\mathcal P$ and the leading
+curvature term in \eqref{mnew} is at most $O_*$ of the sum
+\begin{align*}
+ &D_0+y+t^3+t d(y^2+\nu^{1.48}+E_d(y+D_0))\\
+ &\quad+\eta^{-1}\Big[
+ (y+t^{K_1-1})(D_0 y+y^2)
+ +(y+t^{K_1-2})y\big(D_0+(t+y)^{K_1-1}y\big)\Big]\\
+ &\quad+ E_d(t^{K_1-2}+y)+D_0+\eta+\eta d^{3/2}E_d^3 .
+\end{align*}
+For example the mixed $z,(r,m)$ Taylor term costs
+$O_*(E_d(t^{K_1-2}+y))$ per unit of $\eta^2$ time, without any
+independence assumption. Pure second derivatives in $r,m$ are
+bounded. The third derivatives of $\Psi$ are bounded and the
+scaled three-coordinate increments have bounded moment norms
+up to logarithms. The displayed terms follow by
+$(t+y)^{K_1-1}\le C(t^{K_1-1}+y)$.
+
+For clarity, if $t\le\nu^{1/K_1}$, then $y\le2\nu$.
+The largest mixed term after division by $\eta$ is bounded by
+$C\nu^{-.01}t^{K_1-2}$ plus $C\nu^{.99}$, which is
+$O(\nu^{.03} t+\nu^{.65})$. In the rest of the range use
+$y\le2t^{K_1}$ and divide the second line by
+$t^{2K_1-1}/\eta$. The result is at most
+$C(D_0/t+t^{K_1}+t^{2K_1-2})$. For the curvature error
+$t d E_d t^{K_1}$ use $t^{K_1}\le\nu$ on the first range
+and divide by $t^{2K_1-1}/\eta$ on the second. This gives at most
+$C\nu E_d t^{2-K_1}$ on the second. The term $t d y^2$
+is bounded the same way. Finally
+\[
+ \frac{t^3}{t+t^{h_0+1}/\eta}\le C\eta^{2/h_0}.
+\]
+Thus this term, too, is absorbed into the stated bound for fixed
+$K_1$. This proves \eqref{mnew}.
+
+\smallskip
+\noindent\textit{The martingale.}
+The scaled centered angular increment is bounded by
+$O_*(E_d+L_d^{K_1-1})$ after truncation, and the radial one by
+$O_*(E_d)$. Since $\eta\sqrt T=O(\log d)$ and
+$.495(K_1-1)/K_1\ge.4125$, the asserted interval bounds follow.
+When $t\le\nu^{1/3}$ the contribution of $\Psi$ to the scaled
+increment has conditional moment norms $O_*(\nu)$.
+The angular part is $s_m W_1 T_e/r$ plus
+$O_*(\eta d D_0)$. Now
+$\|u_\perp\|^2=\eta d\lambda^2 I_0/2+O_*(\nu^{1.48})$
+and $y=O(\nu)$. Squaring \eqref{W1} with the extra factor $T_e^2$
+uses $I_2$ in place of one factor of $I_0$, since at $m=0$
+the teacher coordinate is $T_e$. The moment is smooth in $m$
+on this strip. Centering changes the second moment by
+$O_*(D_0^2)$ since the conditional means of the scaled increments
+are $O_*(D_0)$ here. The cross terms involving $\Psi$ or the
+error in \eqref{W1} cost $O_*(E_d(D_0+\nu))$. This gives
+\eqref{var2} and the third moment bound.
+\end{proof}
+
+\subsection{The random time of acquisition}
+
+The common step size gives a second prediction. Put
+\[
+ \kappa(r)=\frac{\lambda^2 K_1}{r^2}
+      \lim_{m\to0}\mathcal P(r,m)/m^{2K_1},\qquad
+ \kappa_*=\kappa(r_*),\qquad h_0=2K_1-2 .
+\]
+Here $\mathcal P(r,m)$ denotes the same projection in polar
+coordinates. The limit exists and is strictly positive near $r_*$. Indeed
+$P$ vanishes to order at least $K_1$ by \eqref{small2}, and
+$\mathcal P$ is even in $m$ by reflection symmetry. Holding $v$
+fixed, integrate \eqref{smallpath} from zero to obtain a lower
+bound $c s^{2K_1}$. Thus uniformly on the radius annulus,
+\begin{equation}\label{angularprofile}
+ \partial_r\mathcal P=O(m^{2K_1}),\qquad
+ \tfrac{\lambda^2}{2}\langle\nabla m,\nabla\mathcal P\rangle
+   =\kappa(r)m^{h_0+1}+O(|m|^{h_0+3}).
+\end{equation}
+The radial derivative holds $m$ fixed, and
+$\|\nabla m\|^2=(1-m^2)/r^2$. In particular $\kappa_*>0$.
+Choose the neighborhoods so that $A_*$ in \eqref{growth} and
+$\kappa_*$ stay bounded away from zero.
+
+
+Let $B_*=B_{\rm rot}(r_*)$, $N_*=N_{\rm rot}(r_*)$,
+$a_*=A_*-\alpha B_*$, and $\alpha_c=A_*/B_*$.
+The constant $\alpha$ in Theorem~\ref{th:main} is chosen strictly
+between zero and $\alpha_c$ at the template and hence in a
+neighborhood. This choice is made after fixing $\lambda$, before
+any requested tolerance.
+
+\begin{theorem}[Critical step and delay law]\label{delaylaw}
+Let $T_L$ be the first index with $|m|\ge L_d$, using $+\infty$
+for no hit within $T$. Under the preceding construction, for each
+fixed $0<\alpha<\alpha_c$,
+\begin{equation}\label{delay2}
+ a_*\eta^2 T_L-\left(\tfrac12-2/h_0\right)\log d
+   \ \Rightarrow\
+     \frac{1}{h_0}\log(a_*\alpha/\kappa_*)-\log|G_\alpha| ,
+ \qquad G_\alpha\sim N\!\left(0,1+\frac{\alpha N_*}{2a_*}\right).
+\end{equation}
+The radius at this crossing converges in probability to $r_*$.
+For the difference row $w=(v_1-v_2)/\sqrt2$, the same law holds
+jointly, with the same random variable, for any fixed finite list
+of thresholds $0<\gamma<1$ on $m^2$ in the matched case. For
+the bounded case specify this list before choosing the approximation.
+
+For each fixed $\alpha\ge\alpha_c$, the probability of reaching
+$L_d$ by $T$ tends to zero and the final risk converges in
+probability to $\lambda^2 I_0$.
+\end{theorem}
+
+\begin{proof}
+The threshold claims following \eqref{delay2} concerning fixed
+$\gamma$ are proved in Section~\ref{sec:profile}. Use slow time
+increments $\Delta=\eta^2$. By Lemmas~\ref{startup} and \ref{energy},
+through $j_1$ both teacher projections remain $O_*(d^{-1/2})$ and
+the difference row length is bounded away from zero with overwhelming
+probability. The slow time spent is $O_*(\eta)$.
+For the rest of the proof all deterministic estimates on paths
+are on the common event of the preceding lemmas.
+
+\smallskip
+\noindent\textit{Entry to the radial strip.}
+During an initial slow interval of length $\nu^{1/2}$ after $j_1$,
+stop provisionally when $|m|$ crosses $\nu^{1/3}$. Equations
+\eqref{mnew}, \eqref{angularprofile} and $h_0/3>2$ bound the
+angular velocity by $C|m|+O_*(\nu^{.65})$. The centered increments
+over this interval have partial sums $O_*(\nu^{1/4}E_d)$ by the
+scalar estimate of Lemma~\ref{avg} on this smaller strip.
+By Gronwall and the bound on $|\Psi|$, $m=m_{j_1}+o(\nu^{1/2})$,
+excluding the provisional stop. In \eqref{rnew} the leading radial
+drift points inward outside $|r-r_*|<L_d$ with magnitude at least
+$c d L_d$. Indeed the proof of Lemma~\ref{link2} gives $D'<0$
+below $r_*$ and $D'>0$ above it throughout the annulus. The
+positive second derivative at the zero and compactness give
+$|D'(r)|\ge c|r-r_*|$. The errors are smaller,
+$d^{1/2}L_d\to\infty$, and the radial martingale sums and
+individual jumps are $o(L_d)$. Thus the radius enters this strip
+and is within $2L_d$ at the end of the initial interval.
+
+Until the same angular threshold $\nu^{1/3}$, the radius remains
+within $2L_d$ after entrance by the same inward drift on each
+excursion. Set slow time $\tau=0$ at the end of the initial interval,
+rounding to the next update. Then
+$\sqrt d\,\bar m(0)\Rightarrow N(0,1)$ and in the early strip
+\begin{equation}\label{early}
+ \bar m_{i+1}=(1+a_*\Delta)\bar m_i + M_i+\Delta \epsilon_i,
+ \qquad
+ |\epsilon_i|\le C\nu^{c_1}(|\bar m_i|+\sqrt\nu)
+\end{equation}
+for some fixed $c_1>0$. This follows by \eqref{mnew},
+$L_d$ being a fixed positive power of $\nu$, and
+$\eta^{-1}\nu^{h_0/3}=o(1)$ by a power. In this strip the
+martingale sums over the whole slow horizon are
+$O_*(\sqrt\nu)$ by the scalar increment bounds of
+Lemma~\ref{avg} and \eqref{W1}, \eqref{energybound}.
+If $a_*\le0$, products of the scalar multipliers are nonnegative,
+bounded by one and monotone in the starting index. Summation by
+parts in \eqref{early} bounds the noise contribution by twice its
+maximum partial sum. Since $\nu^{c_1}\log^2 d=o(1)$ this keeps
+$\bar m=O_*(\sqrt\nu)$ throughout, precluding exit. The final
+risk assertion follows by $\|x\|=O(E_d)$ and uniform moment
+bounds. This includes equality at the critical step.
+
+\smallskip
+\noindent\textit{Amplification of a random seed.}
+Suppose $a_*>0$ and put $R=1+a_*\Delta$ in this paragraph.
+Until the first crossing index $i_1$ of $\nu^{1/3}$ after time
+zero, or the horizon if earlier, the scaled variable
+$U_i=\sqrt d\,R^{-i}\bar m_i$ obeys
+\[
+ U_i=U_0+\sqrt d\sum_{j<i}R^{-j-1}M_j+o_P(1)
+\]
+uniformly. To justify this, stop also at the first pre-update
+violation of the deterministic bounds used for \eqref{early} or
+\eqref{var2}, with fixed logarithmic allowances chosen from the
+preceding estimates. The additional stop has negligible probability.
+The weighted martingale has uniformly bounded second moment by
+\eqref{var2} and the geometric sum. Its maximum is tight by the
+maximal inequality. The contribution of the $\epsilon_j$ is bounded
+by $C\nu^{c_1}\log^2 d(1+\max_{j\le i}|U_j|)$, proving the formula.
+It also follows that exit on any fixed slow interval has probability
+tending to zero.
+
+For a fixed slow time $t_0$, the conditional variances of the
+weighted increments sum in probability to
+\[
+ \alpha N_*\int_0^{t_0} e^{-2a_* t}\,dt .
+\]
+Indeed the stopping event before $t_0$ has probability tending to
+zero and \eqref{var2} holds uniformly with $r=r_*+o(1)$.
+Their summed third absolute moments are $O_*(\eta)=o(1)$.
+For clarity, condition successively on the past in the characteristic
+function of the sum. The Taylor remainders are bounded by a constant
+times the summed third moments for a fixed Fourier argument.
+Replacing each conditional quadratic term by the deterministic one
+from $\alpha N_*\Delta R^{-2j-2}$ costs $o(1)$ in total expectation
+by the stopped bounds and the vanishing early-exit probability.
+Telescoping the resulting deterministic factors also allows any
+bounded multiplier measurable at time zero. This gives a centered
+Gaussian limit independent of the initial projection. The variance of
+the weighted martingale tail after $t_0$ is at most
+$C e^{-2a_* t_0}$ in the limit. Letting $t_0$ grow proves
+$U_{i_1}\Rightarrow G_\alpha$. In particular this limit has
+no atom at zero. On a missed exit the horizon is of order
+$\log^2 d$ in slow time, so $U_{i_1}=o(1)$ there. The exit is
+therefore reached with probability tending to one, and by the
+single-step and corrector bounds,
+\begin{equation}\label{firstexit}
+ a_*\Delta i_1-\tfrac16\log d
+     =-\log|U_{i_1}|+o_P(1).
+\end{equation}
+In this formula the difference between $i_1\log R$ and
+$a_* i_1\Delta$ tends to zero. The analysis up to this point
+did not exclude unusually small initial projections.
+
+\smallskip
+\noindent\textit{The nonlinear part of the passage.}
+We next give path bounds valid even after a late exit.
+Until any first departure from $|r-r_*|\le3L_d$ and after the
+crossing of $\nu^{1/3}$, the angular drift in \eqref{mnew}
+has the sign of $m$ and magnitude at least $c Z_d(m)$ when
+$|m|\ge\nu^{1/3}/2$, by \eqref{angularprofile}. Over every
+interval the difference between the change in $m$ and the summed
+drift has magnitude $O_*(\nu^{.41})=o(\nu^{1/3})$ by
+Lemma~\ref{avg}, including the two corrector endpoints. Therefore
+the sign cannot reverse or the magnitude fall below half of the
+crossing value. Summing the drift in this sign gives
+\[
+ \sum_i\Delta Z_d(m_i)=O(L_d)
+\]
+on every such interval, including a possible last update by the
+single-step bound. In \eqref{rnew} the first two error terms are
+$o(d L_d)$ outside the inner radial strip since $t\le L_d$ and
+$L_d$ is polynomially small. The total absolute contribution of the
+last is at most
+$O_*(L_d\sum_i\Delta Z_d(m_i))=O_*(L_d^2)=o(L_d)$.
+The inward drift on the intervening strip, the radial martingale
+estimate and the single-step bound now preclude departure.
+This argument controls the radius to the stop even on trajectories
+that never cross the larger angular level $L_d$.
+
+For timing, exchange the two neurons if needed so the sign is
+positive. Between $\nu^{1/3}/2$ and $L_d$ the angular drift is
+between $(1\pm O(\nu^{c_2}))b(m)$ for some $c_2>0$, where
+\[
+ b(x)=a_* x+\kappa_* x^{h_0+1}/\eta .
+\]
+The perturbations of the summed drift are bounded in magnitude by
+$\nu^{.39}$ for large $d$. Starting from the actual crossing value
+plus or minus this amount, the two Euler recursions with the indicated
+drifts bound the process from above and below. Indeed sum the updates
+from this starting boundary and use monotonicity of $b$ inductively.
+The bounds are needed only until the respective first passage.
+The slow time from this crossing to $L_d$ consequently differs by
+$o(1)$ from
+\[
+ \int_{\nu^{1/3}}^{L_d}\frac{dx}{b(x)}
+ =\frac{\log(1+a_*\eta/(\kappa_*\nu^{h_0/3}))-
+       \log(1+a_*\eta/(\kappa_* L_d^{h_0}))}{a_* h_0}.
+\]
+The lower endpoint perturbation including overshoot is a vanishing
+relative error. The multiplier error costs $O(\nu^{c_2}\log d)$.
+On a step up to the last one, the ratio of final to initial drift
+is bounded by $1+C\Delta\sup_{[0,2L_d]} b'
+=1+O(\eta^2+\eta L_d^{h_0})$, which controls the reciprocal
+integral error even after summing. The last overshoot costs at most
+one step of slow time. Both comparisons reach $L_d$ in $O(\log d)$
+slow time when that much remains, which holds with probability
+tending to one by \eqref{firstexit}. Since
+$.495h_0/K_1<2<h_0/3$, the second logarithm vanishes and the first
+has a diverging argument. Combining with \eqref{firstexit} and
+the negligible startup time gives \eqref{delay2}.
+
+For varying coefficients with uniform strict margins in the growing
+regime, the argument applies along every such sequence after
+subtracting the corresponding
+$h_0^{-1}\log(a_*\alpha/\kappa_*)-
+\tfrac12\log(1+\alpha N_* /(2a_*))$ on the left of \eqref{delay2}.
+The limit is then $-\log|G|$ for a standard normal $G$. One may
+also deduce the uniform assertion by compact subsequences in a
+small closed neighborhood.
+\end{proof}
+
+\begin{corollary}[Step choice within the critical scale]\label{optalpha}
+Among fixed constants $\alpha$ giving growth, the leading number
+of examples for any fixed quantile in \eqref{delay2} is minimized
+at $\alpha=2\alpha_c/3$. This is a comparison of one-parameter
+constant-step schedules for the given task and architecture.
+\end{corollary}
+\begin{proof}
+The coefficient of $d^4\log d$ is
+$(1/2-2/h_0)/(\alpha^2(A_*-\alpha B_*))$ by
+\eqref{delay2}. The denominator has a unique maximum at the stated
+value. All limiting quantiles used here are continuous and strict.
+\end{proof}
+
+\section{From alignment to population risk}\label{sec:profile}
+
+We next choose the constant $\lambda$ and justify the final approach to the teacher.
+For the exact, matched case start with $g=F=F_0$ and $\mu=1$.
+All statements with fixed strict margins are retained for sufficiently
+small perturbations as specified below. Constants in this section may
+depend on the fixed large frequency in Lemma~\ref{link2}. We take
+$\lambda$ small only after making that choice. Throughout use an
+annulus containing $1/3\le r\le2$ in its interior, such as
+$1/4\le r\le 5/2$.
+
+\subsection{Eliminating the fast variables in the population loss}
+
+For sufficiently small fixed $\lambda$ the equation $\nabla_x L=0$
+has a unique solution $x_*(w)$ in a fixed small ball about zero,
+and $L$ there has uniformly positive $xx$ Hessian.
+Indeed at zero signal its Hessian at $x=0$ is $H$, uniformly
+positive on the annulus. Taylor bounds give the assertions by the
+implicit function theorem, or contraction of $x-H^{-1}\nabla_x L$
+on a sufficiently small ball. All constants, including bounds on
+fixed derivatives, are dimension independent by the directional
+moment bounds. Define $\ell(w)=L(x_*(w),w)$. Then
+\begin{equation}\label{profile}
+ \ell(w)=\frac{\lambda^2}{2}
+       \big(\|F\|_2^2-\mathcal P(w)\big)+O_{C^5}(\lambda^3),
+ \qquad x_*=\lambda H^{-1}P+O_{C^1}(\lambda^2).
+\end{equation}
+This follows by Taylor expansion in $\lambda$, since $L_0(0,w)=0$,
+its gradient vanishes and its normal Hessian is $H$.
+On the small-$s$ strip of Lemma~\ref{link2}, and by reflection on
+its negative counterpart, we also have
+\begin{align}
+ \|x_*\|&\le C\lambda |s|^{K_1},\qquad
+ \|\partial_w x_*\|\le C\lambda |s|^{K_1-1},\label{tinyx}\\
+ \left\|\nabla\ell+\tfrac12\lambda^2\nabla\mathcal P\right\|
+ &\le C\lambda^3 |s|^{2K_1-1}.
+ \label{tinygradient}
+\end{align}
+For the first bound apply strong convexity to $\nabla_x L(0,w)$.
+For the derivative differentiate the equation for $x_*$ using
+\eqref{small2} and the bound just obtained. The normal equation
+also gives $x_*-\lambda H^{-1}P=O(\lambda^2 |s|^{K_1})$.
+For \eqref{tinygradient} use $\nabla\ell=\nabla_w L(x_*,w)$,
+expand the $L_0$ part as
+$\tfrac12 H'[\,\cdot\,][x_*,x_*]+O(\|x_*\|^3)$, and the signal
+part as $-\lambda (\partial_w P)^\top x_*+
+O(\lambda\|x_*\|^2)$. Insertion of $\lambda H^{-1}P$ in the two
+leading terms gives the derivative of \eqref{projected2}. The
+replacement error satisfies \eqref{tinygradient}. In particular
+$\|\nabla\mathcal P\|\le C|s|^{2K_1-1}$ near zero.
+
+The endpoint merits care because the profiled Hessian is singular
+there. In the matched case $L$ vanishes at $w=\theta$,
+$x=(0,\lambda,0)$. To first order a displacement $w=\theta+h_0$
+can be canceled by $u=-(\lambda/\mu)h_0$, since the $u$ and $w$
+derivatives are then proportional as functions of the example.
+Taylor expansion of the example prediction in $L^2$ shows that
+$\ell(\theta+h_0)=O(\|h_0\|^4)$. Thus all terms through degree
+three in the profiled loss vanish for every sufficiently small
+$\lambda$. The remainder in \eqref{profile} has the same property
+by the matched projection estimate. Its first radial derivative is
+$O(\lambda^3\|h_0\|^3)$ by Taylor's formula. Consequently for
+$0<\|h_0\|\le 2\epsilon_0/R$, with $\lambda$ sufficiently small,
+\begin{equation}\label{quartic}
+ c\lambda^2\|h_0\|^4\le\ell(\theta+h_0)\le C\lambda^2\|h_0\|^4,
+ \qquad
+ \partial_{\|h_0\|}\ell(\theta+h_0)\ge c\lambda^2\|h_0\|^3 .
+\end{equation}
+Here and below $c,C>0$ may change between occurrences.
+The argument also works for $F$ proportional to $g$ near the
+matched case, replacing $\lambda$ in the exact fit by the
+corresponding multiple.
+
+Choose a fixed small normal ball on which all the convexity estimates
+hold. Make $\lambda$ small enough that $x_*$ stays inside half
+that ball. In the product region
+\[
+ \|w-\theta\|\le 2\epsilon_0/R,\qquad x\text{ in the normal ball}
+\]
+there is a positive barrier $B_0\lambda^2$ for $L$ on its boundary
+by \eqref{quartic} and strong convexity in $x$. The only interior
+stationary point there is the exact fit, by \eqref{quartic}.
+For every fixed positive level below the barrier the norm of the
+full gradient has a positive lower bound on the part of the region
+at or above that level. To see dimension independence, all population
+quantities reduce by rotations to the span of $u,w,\theta$ of dimension
+at most three. The gradient vectors lie in this span by symmetry and
+a compactness argument in three dimensions applies. The same conclusions
+hold locally uniformly for matched polynomials and means in a small
+closed neighborhood.
+
+Choose a fixed $0<\delta_0<\epsilon_0/R$ small enough that entry
+to $\|w-\theta\|\le\delta_0$ with $\|x-x_*(w)\|\le C_3\lambda^2$
+implies $L\le B_0\lambda^2/8$, for a fixed $C_3$ specified by
+the bounds below, on decreasing $\lambda$ again if necessary.
+For the bounded approximation at fixed tolerance, choose a positive
+level $b_0<\min(B_0\lambda^2/32,\varepsilon/16)$. By sufficiently
+close approximation in population derivatives the barrier is still
+at least $B_0\lambda^2/2$, the entry bound is at most $B_0\lambda^2/6$,
+and the norm of the gradient on the part with $L\ge b_0$ is still
+bounded below. For the last assertion use the matched lower bound
+starting at $b_0/2$ before perturbing. The barrier here concerns
+the entire boundary in the unprofiled variables. Large parameters
+or an unexamined distant well cannot be reached within it.
+
+\subsection{Leaving the range of the fluctuation calculation}
+
+Suppose $|m|$ first crosses $L_d$. From the preceding section we
+have $r=r_*+o(1)$, $\|x\|=O(E_d)$ and $|s|=(r_*+o(1))L_d$.
+Interchange the two neuron names for analysis if needed so that
+$s>0$. All the estimates that follow hold from any such entry,
+on the same overwhelming-probability event and up to any earlier
+termination at the deterministic horizon. The path with no crossing
+is already bounded by the preceding analysis.
+
+Use blocks of $\lfloor1/\eta\rfloor$ steps, a unit of physical time
+where one step costs $\eta$. On the strip $0<s\le s_0$,
+$.8\le v\le1.2$ put $D_x=\|x-x_*(w)\|$. The following estimates
+also hold on a slightly larger strip by choosing $s_0$ smaller
+and using the strict margins already proved.
+
+\begin{lemma}\label{track2}
+After a burn period of $\lceil\log^2d\rceil$ blocks, $D_x\le
+\lambda^2 s^{K_1}$ at successive block boundaries up to first
+reaching $s_0$. On the interior of the blocks the right side
+can be multiplied by a fixed constant. The block increments satisfy
+\begin{equation}\label{positive2}
+ \Delta s\ge c\lambda^2 s^{2K_1-1},\qquad
+ \|\Delta(w-s\theta)\|\le (C_1+1)\Delta s .
+\end{equation}
+The transverse length $v$ at passage belongs to $[.93,1.07]$ and
+the overshoot of $s_0$ is $O(\lambda^2)$.
+\end{lemma}
+
+\begin{proof}
+During burn stop provisionally at $s$ outside
+$[L_d/2,2L_d]$. The same normal contraction as in
+Lemma~\ref{energy} keeps $\|x\|=O(E_d)$, since constants may depend
+on $k$. The cumulative displacement of $w$ is
+$O_*(E_d^2/L_d+e_\eta E_d)=o(L_d)$ by the drift expansion and
+the improved noise bound. In particular the provisional stop
+does not intervene.
+
+For the sharper bound let $S$ be $s$ at the start of a block
+with $S\ge L_d/2$. While $s$ varies by at most a factor two let
+$D^+=\max D_x$ over its prefixes and $M=C\lambda(2S)^{K_1}+D^+$.
+One has
+\begin{equation}\label{werror}
+ \|\nabla_w L(x,w)-\nabla\ell(w)\|
+ \le C(\lambda s^{K_1-1}D_x+D_x^2).
+\end{equation}
+Indeed $\|\partial_{wx} L(x_*,w)\|=O(\lambda s^{K_1-1})$
+by differentiating the normal equation, and Taylor expansion gives
+the rest. Thus the maximum displacement $W^+$ of $w$ during
+the block satisfies
+\begin{equation}\label{wprefix}
+ W^+\le C\big(\lambda^2 S^{2K_1-1}+\lambda S^{K_1-1}D^+
+          +(D^+)^2\big)+O_*(e_\eta M).
+\end{equation}
+We used the improved noise bound for $w$ with $\|x\|\le M$ and
+the prefix estimate. Dyadic bounds for $M$ can start at a fixed
+multiple of $E_d$.
+
+In the recursion for $x-x_*(w)$ the cumulative change of reference
+on any prefix of one block telescopes to a vector of magnitude
+at most $C\lambda S^{K_1-1} W^+$ by \eqref{tinyx}.
+Summation by parts as in Section~\ref{sec:averaging} and normal
+contraction give, for the starting and ending errors $D,D'$ and
+fixed $\kappa<1$,
+\begin{align}
+ D^+&\le D+C\lambda S^{K_1-1} W^++O_*(e_\eta),\notag\\
+ D'&\le\kappa D+C\lambda S^{K_1-1} W^++O_*(e_\eta).
+ \label{normalblock}
+\end{align}
+The matrix multipliers use the integrated $xx$ Hessian between
+the current and optimal normal variables. Work up to first exit
+from the small normal ball. The term
+$C\lambda S^{K_1-1} W^+$ is bounded by
+$C'\lambda^3 S^{3K_1-2}+\epsilon D^++O_*(e_\eta)$ by
+\eqref{wprefix}, with $\epsilon<(1-\kappa)/8$ as small as desired
+by decreasing $\lambda$ and the ball. It follows that
+\begin{align*}
+ D'&\le\kappa' D+C'\lambda^3 S^{3K_1-2}+O_*(e_\eta),\\
+ D^+&\le2D+C'\lambda^3 S^{3K_1-2}+O_*(e_\eta)
+\end{align*}
+for a fixed $\kappa'<1$ and enlarged constant. Throughout burn
+the starting $S$ changes by relative $o(1)$. After burn the initial
+error is negligible, and $O_*(e_\eta)=o(L_d^{K_1})$ gives
+$D'\le\lambda^2 s^{K_1}$ with strict slack.
+
+For subsequent blocks assume this last bound at the starting
+boundary. The same estimates give $D^+\le 3\lambda^2 S^{K_1}$
+and $W^+\le C\lambda^2 S^{2K_1-1}$, since
+$e_\eta S^{1-K_1}\log^C d=o(1)$ for any fixed $C$.
+They preclude a first exit from the normal ball or failure of
+the factor-two bound. Indeed $W^+/S\le C\lambda^2 S^{2K_1-2}$
+can be made arbitrarily small, also after multiplication by
+$K_1$. Thus $\kappa'<1$ and the estimate on $D'$ propagate
+the normal bound at the next scale. Inside the block
+\eqref{tinygradient} and \eqref{werror} approximate the drift
+by $\lambda^2\nabla\mathcal P/2$ with error
+$O(\lambda^3 S^{2K_1-1})$. The summed noise is
+$o(\lambda^2 S^{2K_1-1})$. The strict margins in \eqref{smallpath}
+give \eqref{positive2} by summing, so that $S$ is increasing at
+the boundaries. The transverse displacement is bounded by
+$(C_1+1)$ times the axial advance there. The overshoot is
+$O(\lambda^2)$ by \eqref{wprefix}. Together with the initial
+transverse length $r_*+o(1)$ and the choice of $s_0$, these
+estimates preclude exit from the transverse strip, first at
+boundaries and then within each block. The same upper bounds
+hold on a partial terminal block.
+\end{proof}
+
+\subsection{Completion, persistence, and expectation}
+
+By \eqref{positive2} the number of blocks needed after burn to
+reach $s_0$ is at most
+\[
+ C_\lambda\sum_{j\ge0:\,2^j s_{\rm in}\le s_0}
+       (2^j s_{\rm in})^{2-2K_1}+O(\log d)
+        =O_\lambda(L_d^{2-2K_1}+\log d)
+\]
+where $s_{\rm in}$ is the starting value after burn. Use the
+lower drift bound on each doubling interval. In the clock of
+Theorem~\ref{delaylaw} this costs
+$O_\lambda(\eta L_d^{2-2K_1}+\eta\log^2 d)=o(1)$ including burn.
+
+On the compact annulus after reaching $s_0$, the estimates
+\eqref{wprefix}--\eqref{normalblock} with $S$ replaced by one
+keep $D_x\le C_3\lambda^2$ at block boundaries and inside blocks
+until entry into the endpoint region. Here one uses
+$\|\partial_w x_*\|\le C\lambda$, $\|\nabla\ell\|\le C\lambda^2$
+and \eqref{werror} with the power of $s$ replaced by a constant.
+The constant $C_3$ can be fixed independently of sufficiently small
+$\lambda$. Consequently on a bounded interval in time
+$\lambda^2\eta n$ the $w$ trajectory is within
+$O(\lambda)+o_d(1)$ of the solution of
+$\dot w=\nabla\mathcal P(w)/2$ from its starting point.
+Indeed the per-unit physical drift error is $O(\lambda^3)$.
+Sum this and the noise and Euler errors and use the Lipschitz
+estimate on the compact region and Gronwall. The constant can
+depend on the scaled time interval. First fix the interval, then
+$\lambda$, then take $d$ large.
+
+For the matched projection the starting strip at $s_0$ reaches
+the ball of radius $\delta_0/2$ about $\theta$ in uniformly
+bounded scaled time by Lemma~\ref{link2}. Away from that ball
+the speed is bounded below on the compact path region, using
+the quartic estimate near the endpoint. These bounds are uniform
+by reduction to the plane of $w,\theta$. The starting overshoot
+is $O(\lambda^2)$. Choose $\lambda$ sufficiently small, then
+use continuity in the link and activation to obtain entry into
+the $\delta_0$ ball for the true dynamics. This comparison also
+precludes exit from the annulus until entry. All choices restricting
+$\lambda$ so far are independent of final tolerance. The same
+upper estimates hold on a truncated interval for late arrivals.
+
+At entry $L\le B_0\lambda^2/6$. For any fixed positive $b_0$
+as above, use subintervals of at most one block and stop at the
+boundary of the endpoint region. Taylor expansion gives simultaneously
+on all these intervals
+\begin{equation}\label{riskcontrol}
+ L_j-L_i\le-\eta\sum_{l=i}^{j-1}\|\nabla L_l\|^2
+                 +O_*(e_\eta+\eta d).
+\end{equation}
+The Hessian and gradient are bounded in a slightly enlarged
+region, each step has norm $O_*(\eta\sqrt d)$ and the centered
+linear terms obey the prefix bound. While $L\ge b_0$, each
+complete block in this region decreases the loss by a fixed
+positive amount. Every partial block has an $o(1)$ upper bound
+on increase. Thus entry cannot be followed by escape over the
+barrier, by considering the first purported crossing. There is
+a hit of $L\le b_0$ within bounded physical time if that much
+time remains. Subsequent excursions above $b_0$ reach at most
+$b_0+o(1)$ by the same full and partial block argument starting
+at the last crossing from below. This bound holds over the
+entire polynomial horizon, without summing the errors of
+\eqref{riskcontrol} over all blocks.
+
+For matched links this argument applies to every fixed positive
+$b_0$ sufficiently small. It gives vanishing last-iterate risk in
+probability. Moreover in the endpoint region the matched profile
+bounds \eqref{quartic} imply that $\|w-\theta\|$ becomes arbitrarily
+small within bounded additional physical time for any fixed
+requested distance. The bounds persist for the bounded approximation
+at any finite set of specified positive distances, on taking its
+cutoff large and the coefficient neighborhood small. The radius
+is bounded away from zero there. Hence every specified threshold
+$\gamma<1$ on $m^2$ is reached at most $o(1)$ later than $T_L$
+in the clock $\eta^2 n$, with probability tending to one. None can
+be reached before $T_L$ for large $d$. Undoing the possible exchange
+of the two neurons does not affect $m^2$. This proves the remaining
+joint assertion in Theorem~\ref{delaylaw}. In particular the random
+part of the acquisition time is shared across different fixed
+transfer levels. The probability of hitting the sign-agreement
+target on a fresh independent pair of Gaussian inputs, using the
+two signs of $w^\top X$ to predict whether the hidden signs agree,
+is $1/2+2\arcsin^2(m)/\pi^2$. The angular statement is therefore
+a transfer-time law as well as an internal statement.
+
+For bounded $g$ the small-seed exceptions have bounded risk on the
+overwhelming-probability event. If the crossing never occurs, this
+follows from Lemma~\ref{energy}. For a late crossing, every intermediate
+bound above remains valid on the available prefixes. By
+Theorem~\ref{delaylaw} the probability of missing the required time
+tends to zero, uniformly on the stated neighborhoods. On the usual
+event the last population squared error is at most $2b_0+o(1)$.
+To handle failures of the overwhelming-probability estimates, let
+$a_{\rm out}=(a_1,a_2)$ and $p$ denote the vector of bounded hidden
+outputs. Then
+\[
+ a_{\rm out}^+=(I-\eta p p^\top)a_{\rm out}+\eta Yp .
+\]
+For large $d$ the homogeneous matrix is nonexpansive on every
+trajectory. Minkowski gives fourth moment norm
+$O(1+\eta T)=O_*(d^2)$ for the final output weights. The
+second moment of population risk is therefore $O_*(d^{8})$.
+Cauchy--Schwarz bounds the contribution of an exceptional event
+of probability $O(d^{-24})$ by $o(1)$. Taking the fixed level
+$b_0<\varepsilon/16$ completes the expectation bound. All strict
+margins and derivative constants are uniform on a sufficiently
+small closed coefficient neighborhood and for sufficiently large
+scaled cutoffs.
+
+Finally let $g_d(z)=\chi(z/\log^2 d)F(z)$ for a fixed even smooth
+cutoff equal to one on $[-1,1]$ and zero off $[-2,2]$.
+Couple to the matched polynomial path. The latter stays in a compact
+parameter region with overwhelming probability even on a missed
+passage. On that event both activations and their derivatives agree
+at every sample with overwhelming probability by predictable stopping
+and Gaussian tails. Thus the two paths agree through the horizon.
+The conditional test error on compact parameters differs by a
+superpolynomially small amount by the same tail bound and a fixed
+Gaussian moment. There it is bounded, and tends to zero in probability.
+Outside the event the preceding moment argument still applies since
+$\|g_d\|_\infty$ grows only polylogarithmically. This proves the last
+assertion and Theorem~\ref{th:main}. \hfill$\square$
+
+\section{What one fixed learner cannot do}\label{sec:scopebound}
+
+Could a more careful analysis of the same width-two network give
+vanishing error on an open family with one fixed nonlinearity?
+For polynomial activations the answer for this construction is
+negative, even with unlimited training. The angular sign condition
+itself forces more independent target coefficients than a small
+fixed network can fit.
+
+\begin{proposition}[Support needed for the sign]\label{th:signcost}
+Among nonzero finite Hermite sums supported on degrees at least
+seven, the smallest number of coefficients compatible with
+$Q_F<0$ is twelve. More generally the minimum $m_k$ for
+support on degrees at least $k$ satisfies $m_k\sim\pi\sqrt{k}$
+as $k\to\infty$. If only degrees of the parity of $k$ are
+allowed the same bound and minimum hold. These claims concern
+the sign alone. They impose none of the other path conditions
+in Lemma~\ref{link2}.
+\end{proposition}
+
+\begin{proof}
+Write $F=\sum_{j\in S}c_j h_j$ and $u_j=\sqrt j\,c_j$. The
+Hermite recurrence for multiplication by the coordinate gives
+\[
+ Q_F=2\sum_{j\in S}u_j^2+
+  2\sum_{j,j+2\in S}\sqrt{1+1/j}\,u_j u_{j+2}.
+\]
+The graph of the second sum consists of disjoint paths.
+If the form is negative, one component already has negative
+form. Replace its entries by alternating absolute values, then
+move it to the initial path $k,k+2,\ldots,k+2(l-1)$ with the
+same $u$ coordinates. Neither operation increases the form
+because the edge magnitudes decrease with degree. Thus one
+only needs to test these initial paths.
+
+At $k=7$ go back to the $c$ coordinates. The leading principal
+determinants obey
+\begin{equation}\label{qfloor}
+ C_0=1,\quad C_1=14,\quad
+ C_i=2j_i C_{i-1}-j_i(j_i-1) C_{i-2},
+                 \qquad j_i=2i+5 .
+\end{equation}
+Indeed the diagonal entry is $2j_i$ and the squared off-diagonal
+entry is $j_i(j_i-1)$. The successive values starting at $C_2$ are
+\begin{gather*}
+  180,\ 2420,\ 34840,\ 537000,\ 8781520,\ 150043760,\ 2613599520,\\
+  44303435360,\ 647012056000,\ 3837639401280,\ -302790704197760 .
+\end{gather*}
+Positive definiteness through size eleven and a negative
+determinant at twelve prove both claims at $k=7$.
+A concrete negative vector is obtained by fixing $c_{29}=1$
+and minimizing over the preceding eleven coefficients.
+The resulting value is $C_{12}/C_{11}$ by the Schur complement.
+
+For the asymptotic use $u$ coordinates again. A path of $l$
+vertices with constant off-diagonal $a>0$ and diagonal two
+has smallest eigenvalue $2-2a\cos(\pi/(l+1))$ by the sine basis.
+On the initial path the variable edge weights lie between
+$\sqrt{1+1/(k+2l)}$ and $\sqrt{1+1/k}$. Comparing on alternating
+absolute values bounds the minimum eigenvalue between the two
+constant-weight values. At $l/\sqrt{k}\to L\in(0,\infty)$,
+multiplication by $k$ gives the common limit $\pi^2/L^2-1$.
+The minimum eigenvalue cannot increase on extending a path, by
+zero extension. Taking $L$ on either side of $\pi$ proves the
+asymptotic.
+\end{proof}
+
+\begin{proposition}[A restriction to the teacher line]\label{th:obstruction}
+Let $S$ be any fixed positive-degree support of size $m>2p$.
+Fix $p$ scalar polynomial activations $\sigma_i$ independent
+of dimension, with a trainable linear readout and one input
+row per activation, without biases. For Lebesgue almost every
+list $c\in\R^m$ there is a strictly positive lower bound on
+squared population error for \eqref{teacher2} with
+$F=\sum_{j\in S}c_jh_j$, simultaneously for every dimension,
+every direction and every choice of weights. The analogous
+claim holds for fixed smooth activations and first derivatives
+of polynomial growth if the weights are restricted to any
+fixed ball. In the latter case tightness of the parameter norms
+precludes vanishing error in probability at almost every list.
+The constant target term may be arbitrary throughout.
+\end{proposition}
+
+\begin{proof}
+Use Gaussian coordinates $(Z,U_1,\ldots,U_p)$, starting with
+the teacher direction and completing the span of the rows.
+Pad with unused independent coordinates when necessary.
+Every network has the representation
+\[
+      H(Z,U)=\sum_{i=1}^p a_i\sigma_i(s_i Z+t_i^\top U).
+\]
+First suppose the activations are polynomials. Any residual
+$H-\mu-\lambda F$ is a polynomial of fixed bounded degree in
+$p+1$ variables. Setting $U=0$ is a bounded linear operation
+from this finite-dimensional Gaussian $L^2$ space to univariate
+Gaussian $L^2$. Explicitly expand in product Hermites, evaluate
+the finitely many transverse Hermites at zero and use
+Cauchy--Schwarz. This restriction bound is independent of $d$,
+even for unbounded weights. Testing on $h_j$, $j\in S$, now
+gives
+\begin{equation}\label{map6}
+   \|\Psi(a,s)-\lambda c\|^2\le C\,\mathcal R,\qquad
+   \Psi_j(a,s)=\sum_{i=1}^p a_i\,\E[h_j(Z)\sigma_i(s_i Z)].
+\end{equation}
+The constant term drops out.
+
+The map is polynomial in $2p$ variables. Its image lies in
+the zero set of a nonzero polynomial when $m>2p$.
+Indeed the $\binom{m+L}{m}$ monomials of degree at most $L$
+in the output variables pull back to a space of dimension at
+most $\binom{2p+D L}{2p}$ for fixed maximal component degree $D$.
+Linear dependence for large $L$ supplies the identity.
+The zero set is closed and Lebesgue null by induction in the
+number of variables and the one-variable root bound. Every
+target outside it has positive distance even allowing weights
+to diverge. This proves the assertion by \eqref{map6}.
+
+For smooth activations we need no trace inequality. If a sequence
+in a fixed parameter ball has error tending to zero, pass to a
+convergent subsequence of all $a_i,s_i,t_i$ in these common
+coordinates. Dominated convergence gives exact fitting at the
+limit, hence equality everywhere by continuity and full Gaussian
+support. In particular the line $U=0$ gives $\Psi(a,s)=\lambda c$.
+The map $\Psi$ is Lipschitz on each compact box by Gaussian
+moment bounds. Cover the box by $O(\delta^{-2p})$ balls of
+radius $\delta$. Its compact image has outer volume
+$O(\delta^{m-2p})$ and is null. Take the union over integer
+box sizes for the null exception. Tightness places the parameters
+in some fixed ball with probability bounded away from zero for
+all large $d$, excluding convergence to zero in probability.
+\end{proof}
+
+Consequently for support permitting the required variance sign
+at rank seven or higher, even five fixed polynomial rows are
+insufficient for vanishing error on an open family. This
+approximation obstruction is compatible with a positive-measure
+set for each fixed tolerance in Theorem~\ref{th:main}. The
+argument gives no training guarantee when $2p\ge m$.
+
+In particular the passage calculation and its lower-degree
+comparisons should not be interpreted as a bound for algorithms
+allowed to train the layers in successive stages. For example,
+Algorithm~1 of \cite{zhang} uses empirical gradient steps on
+separate data sets, a bias reset and a new readout phase.
+Its near-linear sample result for the indicated generic class
+addresses a different choice of dynamics. The bounded-gradient
+hypothesis of the general lower-bound argument in \cite{barzilai}
+also requires care here. Even at fixed generic weights the
+derivative of half squared loss with respect to hidden
+preactivations need not be bounded over Gaussian inputs.
+The polynomial label can grow along a direction orthogonal
+to both hidden rows while the preactivations stay bounded
+and have nonzero derivative. This is possible when the teacher
+direction lies outside their span.
+
+\subsection{Selecting the activation from labels alone}
+
+There is an intermediate formulation in which neither the
+polynomial coefficients nor the direction are supplied.
+It requires a preliminary model choice. This is a different
+information protocol from Theorem~\ref{th:main}.
+
+\begin{corollary}[An explicit calibration cost]\label{th:pilot}
+There exists a fixed compact coefficient box $\mathcal C$
+with nonempty interior around the template of
+Theorem~\ref{th:main} such that the following rule has vanishing
+expected terminal risk uniformly on $\mathcal C$.
+Observe $\lceil(\log d)^6\rceil$ independent labels only.
+Choose a common activation from a predetermined list of at most
+$O((\log d)^{2|S|})$ functions. Discard the pilot. Initialize
+an independent width-two network and use the same constant
+step and horizon \eqref{twosteps} on fresh examples.
+The support and template neighborhood, $\lambda$ and the
+training constants are known. The label pilot also gives
+consistent centering and scaling for \eqref{delay2}, including
+the coefficient of $\log d$ at the precision required for
+an order-one delay.
+\end{corollary}
+
+\begin{proof}
+Write $D=\max S$ and let $\epsilon_D$ denote the sign of the
+leading coefficient throughout the box. Keep the box small
+and closed in the matched neighborhood with all the preceding
+strict margins, in particular $a_*>0$. By oddness, the marginal
+law of the label equals that of
+\[
+           p(G)=\mu+\lambda\epsilon_D F(G).
+\]
+All these polynomials have positive leading coefficient bounded
+away from zero, fixed odd degree and bounded other coefficients.
+They are strictly increasing on a common positive tail. On a
+sufficiently far tail all earlier values of $p$ are below its
+current value. Indeed the negative tail tends to minus infinity
+uniformly, the remaining compact part has a common upper bound,
+and the positive tail tends to infinity uniformly.
+
+Fix $D+1$ distinct finite points $z_i$ strictly inside the last
+tail. The label quantile of order $\Phi(z_i)$ is exactly $p(z_i)$,
+where $\Phi$ is the standard Gaussian distribution function.
+On common small neighborhoods of these quantiles the densities
+have a uniform positive lower bound, by change of variable
+on the single increasing branch and compactness. Thus each
+empirical quantile differs by at most $e_d=(\log d)^{-2}$ with
+failure probability at most $2\exp(-c(\log d)^2)$ for large $d$.
+Apply the binomial deviation bound at the two translated
+quantiles, since their probability gaps are at least $c'e_d$.
+Interpolation at the fixed points and conversion to the Hermite
+basis are bounded linear operations independent of $d$.
+Retain the constant and the coordinates in $S$, undo the known
+sign and scale, clip to the box and round to a mesh of size
+$e_d$ in each coordinate. This produces estimates
+$(\widehat\mu,\widehat F)$ within $O(e_d)$ of the true list
+outside an event of smaller probability than any inverse power
+of $d$. The mesh cardinality in $F$ gives the asserted list size.
+
+Use $g_d(x)=\widehat F(x)\chi(x/\log^2 d)$ in \eqref{arch2}.
+Conditional on the pilot this is a prescribed activation for
+the whole training run. We detail why a small mismatch suffices.
+For any fixed terminal loss level $b_0>0$ below the common
+barrier, the matched hypotheses on $\mathcal C$ give uniform
+strict signs, contraction, the small-$s$ estimates and entry
+into the endpoint region. These estimates persist for
+$\|\widehat F-F\|_2\le O(e_d)$ at sufficiently large $d$.
+Specifically the powers in \eqref{small2} follow from the true
+teacher support, so perturbation of the activation does not
+create a lower power. The weighted small-$s$ lower derivative
+in \eqref{smallpath} is stable by the same Taylor argument as
+at the end of Lemma~\ref{link2}. The signs away from that strip
+are strict on compact sets. In the endpoint region the
+gradient lower bound for $L\ge b_0$ follows from the matched
+bound for $L\ge b_0/2$ by continuity of the loss and first
+derivatives. No uniform bound as $b_0$ tends to zero is used.
+
+First analyze the polynomial $\widehat F$ as activation.
+Uniform Gaussian moments on compact parameter sets give the
+same stopped increment estimates and uniform passage result
+for these pairs of functions. An alternative verification of
+uniformity is to take any convergent subsequence of true
+coefficients in $\mathcal C$. The estimated polynomial converges
+to the same limit along every sequence satisfying the pilot
+bound. All comparison constants just specified apply in its
+neighborhood. On the event of compact containment the polynomial
+and cutoff paths agree through the horizon except with
+superpolynomially small probability, by the conditional Gaussian
+tail estimate above. On any pilot outcome the cutoff is bounded
+by a fixed power of $\log d$. Hence the same fourth-moment
+estimate for the readout handles failures, including a bad
+pilot. Since $b_0$ was arbitrary, \eqref{riskcontrol} and the
+expectation argument give the conclusion uniformly on the box.
+
+Finally the root defining $r_*$ is simple, and the formulas for
+the angular coefficients, including the leading Taylor coefficient
+in \eqref{angularprofile}, are smooth in the polynomial lists
+and the mean on this box. The matched formula at the estimated
+list thus differs from the actual polynomial-pair formula by
+$O(e_d)$ on a good pilot. Since $e_d\log d=o(1)$ and
+$\eta^2 T_L=O_P(\log d)$ in the growing regime, using the
+estimated constants in the random delay changes it by $o_P(1)$.
+The same conclusion holds for the coupled cutoff path.
+\end{proof}
+
+The quantile proof is an asymptotic existence argument. The
+fixed probabilities can be extremely close to one. The size
+at which the tail estimates become useful could be far beyond
+accessible experiments. The pilot is charged and is outside
+the bare online protocol. In particular this corollary cannot
+replace the fixed-activation statement in a test of necessity.
+
+\section{A fluctuation calculation at fixed dimension}\label{sec:fixed}
+
+A different limit lets us test the variance term at accessible
+dimensions. In this section only, replace the teacher by
+$Y=\mu+\epsilon$ where
+\[
+ \mathbb E[\epsilon\mid X]=0,\qquad
+ \mathbb E[\epsilon^2\mid X]=V(\theta^\top X).
+\]
+Take independent examples, bounded residuals and an odd smooth
+$g$ with polynomially growing derivatives, as in the experiment
+below. All definitions of the architecture and coordinates are
+unchanged. Now $J=\mathbb E[V\phi_w\phi_w^\top]$.
+The population loss apart from an additive constant is exactly
+$L_0$. Denote by $b(w)$ the vector with $v^\top b$ equal to
+$\mathcal V$ applied to $v^\top w$. For each fixed $v$ put
+\begin{align}
+ H A_v+A_vH&=H'[v],&
+ B_v(X)&=\partial_v\phi_w-A_v\phi_w,\label{tang}\\
+ \Gamma(v,u)&=\mathbb E[V B_v(X)^\top C B_u(X)].\label{gamma}
+\end{align}
+Here $u,v$ in the bilinear form are arbitrary test vectors.
+The second term of $B_v$ is essential. A change in a normal weight
+and the angular change on the same example are dependent.
+
+\begin{proposition}[Projected fluctuations]\label{fixedclt}
+Fix $d$ and start at $x=0$, $w=w_0$. Suppose the solution
+$W'(\tau)=b(W(\tau))$, $W(0)=w_0$, stays in the interior
+of a fixed compact annulus with $H$ positive definite for
+$0\le\tau\le T_0$. As $\eta\to0$, in time steps $\eta^2$,
+the row difference converges uniformly in probability to $W$.
+The finite-dimensional distributions of $(w-W)/\sqrt\eta$
+converge to those of the centered linear Gaussian process
+\[
+ dU=Db(W)U\,d\tau+\Gamma(W)^{1/2}dB_\tau,\qquad U(0)=0 ,
+\]
+where $B$ is standard $d$-dimensional Brownian motion.
+\end{proposition}
+
+\begin{proof}
+We give the error estimates to distinguish the conclusion from
+a finite-step drift approximation. Stop on a slightly larger
+tube about the stated path within the annulus.
+Use $O_*$ with powers of $\log(1/\eta)$ in this proof.
+The same prefix estimates and strong normal contraction as before
+give $\|x\|=O_*(\sqrt\eta)$ with probability tending to one.
+For a fixed linear coordinate $v^\top w$, using the population
+negative gradients, write
+\begin{align*}
+ F_x&=-Hx+U_2(x)+O(\|x\|^3),\\
+ v^\top F_w&=-\tfrac12 x^\top H'[v]x+T_3(x)+O(\|x\|^4),\\
+ \mathbb E_-G_xG_x^\top&=J+J_1(x)+O(\|x\|^2),
+\end{align*}
+where subscripts are homogeneous degrees.
+The first correction $P_2=-x^\top A_v x/2$ removes the quadratic
+drift. For a homogeneous polynomial $P$ of positive degree let
+$\mathcal T P=\int_0^\infty P(e^{-tH}x)\,dt$, so
+$D_x\mathcal T P[Hx]=P(x)$. Set
+\begin{align*}
+ P_3&=\mathcal T(T_3+D_xP_2[U_2]),\\
+ P_1&=\tfrac12\mathcal T
+    \big(\operatorname{tr}(D_x^2P_2\,J_1)
+                +\operatorname{tr}(D_x^2P_3\,J)\big).
+\end{align*}
+Uniform exponential decay and differentiation under the integral
+give bounded smooth coefficients on the stop. For the corrected
+coordinate $v^\top\bar w=v^\top w+P_2+P_3+\eta P_1$,
+Taylor expansion gives
+\[
+ \mathbb E_-[v^\top\Delta\bar w]/\eta^2
+     =-\tfrac12\operatorname{tr}(A_v J)+O_*(\eta)
+     =v^\top b(w)+O_*(\eta).
+\]
+Indeed $P_3$ cancels the cubic term, and $\eta P_1$ cancels
+the remaining linear term from the second moment.
+Motion of the coefficients costs $O_*(\eta)$ on this clock.
+For instance the first $w$ derivative of $P_2$ costs
+$O(\|x\|^2)$ times $F_w/\eta$, the mixed Hessian is $O(\|x\|)$
+against an $O(\|x\|)$ mixed moment, and the third Taylor
+remainder costs $O_*(\eta)$. The endpoint correction is
+$O_*(\eta)$.
+
+The centered corrected increment divided by $\eta$ equals
+\[
+   \epsilon B_v(X)^\top x+O_*(\eta)
+\]
+in each fixed conditional moment norm, by differentiating the
+example prediction at zero. In particular the leading term is
+already centered. Its conditional covariance for coordinates
+$v,u$ is the quadratic form
+$x^\top\mathbb E[V B_v B_u^\top]x$. Replacing $xx^\top/\eta$
+by $C$ in its time integral costs $O_*(\sqrt\eta)$ uniformly
+over all intervals. To see this for any smooth symmetric matrix
+$D(w)$, use
+$P=x^\top A x$ with $H A+A H=D$. The mean of $\Delta P/\eta^2$
+is $-x^\top D x/\eta+\operatorname{tr}(A J)+O_*(\sqrt\eta)$.
+Its centered partial sums are $O_*(\sqrt\eta)$ by the increment
+bound $O_*(\eta^{3/2})$ and the endpoints are $O_*(\eta)$.
+Now use $\operatorname{tr}(A J)=\operatorname{tr}(D C)$.
+
+The centered sums for the corrected coordinates are themselves
+$O_*(\sqrt\eta)$. Gronwall gives the uniform approximation to
+$W$ at that error, excluding the stop with probability tending
+to one. Linearize about $W$ in the drift. After division by
+$\sqrt\eta$ the cumulative linearization, correction and Euler
+errors vanish, since $O_*(\eta)/\sqrt\eta=o(1)$.
+The linear recursion propagates the martingale increments by
+deterministic products of $I+\eta^2 Db(W)$ up to this negligible
+error. These products have bounded norm and bounded total
+variation in their starting index, and converge to the fundamental
+solutions of the linearized equation. The covariance replacement
+therefore holds also for the propagated sums by summation by
+parts. For any finite linear combination at specified times,
+the scaled increments after predictable bounds and truncation
+have maximum $O_*(\eta)$ and their summed conditional variance
+converges in probability to the corresponding deterministic
+covariance integral. Stop also before this sum exceeds a fixed
+larger bound. Conditional Taylor expansion of the characteristic
+function with its compensating factor
+$\exp(\omega^2 v_i/2)$, where $v_i$ is the conditional variance
+at step $i$, gives a total error bounded by a constant times the
+maximum jump times the variance sum, plus a constant times
+$\sum_i v_i^2$. This tends to zero by the stopped bounds.
+Removing the additional stop gives the joint normal limit by
+linear combinations. This proves the proposition.
+\end{proof}
+
+\subsection{Extrapolation to a finite step}\label{sec:extrapolation}
+
+Write $\Gamma_{ee}=\Gamma(e,e)$,
+$\Gamma_{en}=\Gamma(e,n)$, and denote by $\Gamma_{\perp}$
+the value in any unit direction orthogonal to $e,n$.
+A possible finite-step model keeps the angular drift $\mathcal V m$
+and the entire It\^o correction from \eqref{gamma}. It uses the
+following scalar diffusion in time $\eta^2 j$,
+\begin{align}
+ dm={}&\left(\mathcal V m-\frac{\eta}{r^2}
+ \left[\frac m2\big(\Gamma_{ee}+(d-2)\Gamma_\perp\big)
+       +\sqrt{1-m^2}\,\Gamma_{en}\right]\right)d\tau\notag\\
+ &\quad+\frac{\sqrt{\eta(1-m^2)\Gamma_{ee}}}{r}\,dB_\tau^{(1)} .
+ \label{forecastSDE}
+\end{align}
+Here $B^{(1)}$ is scalar Brownian motion and coefficients are
+evaluated at the current angle using a deterministic radius
+satisfying $r'=(\mathcal V r)(r,0)$. The Hessian of $m$ in
+Lemma~\ref{avg} gives the displayed second-order term.
+The $d-2$ copies make a correction to signed alignment potentially
+large even when each coordinate fluctuates weakly.
+At $m=0$ the tangent derivatives of $H$ couple only a bounded
+number of rows, so for the unused directions the term growing
+linearly in $d$ in \eqref{gamma} comes from
+$\partial_v(\mu g'(W)X)$. In particular
+$\Gamma_\perp=d\mu^2(\mathbb E V)^2 D_2(r)/2+O(1)$ there,
+by independence and the common perpendicular entry
+$C_{\perp\perp}=\mathbb E V/2$. This is the same leading
+curvature coefficient as in \eqref{rotdefs}.
+
+Equation~\eqref{forecastSDE} is a testable approximation. The
+proposition controls fluctuations through order $\sqrt\eta$ at
+fixed dimension. It does not identify every drift term of order
+$\eta$, justify fixing the radius at zero angle, or yield a
+finite-dimensional error guarantee at the tested steps.
+We therefore compare this extrapolation with the original
+forecast on new training runs.
+
+\section{Two prospective variance experiments}\label{sec:experiment}
+
+\subsection{What is held fixed}
+
+The transfer test isolates the covariance term. It does not
+estimate the crossover dimension of the polynomial construction.
+Use the architecture \eqref{arch2} at $\mu=1$ and
+\[
+ g(z)=c_g\left(z+(z/8+b_g z^3)e^{-.85^2z^2/2}\right),
+ \qquad b_g\simeq-.4269705853,\quad c_g\simeq1.2651222021 .
+\]
+The constants are obtained by solving $D'(1)=0$ and $D(1)=1$
+by Gaussian quadrature. Numerically $D''(1)\simeq2.177$.
+This activation was chosen by examining population moments.
+It has a linear tail. Initialize the network at the constant
+predictor with $x=0,r=1,m=.25$. This is a deliberately seeded
+experiment. No overlap, hidden coordinate or measurement is fed
+back to the network while training.
+
+Write $z_0=\Phi^{-1}(.75)$, with $\Phi$ the standard Gaussian
+distribution function. We vary only how the noise amplitude is
+associated with one input direction. The conditional variance is
+\[
+ V_\delta(Z)=1+\delta\,\operatorname{sign}(|Z|-z_0),
+ \qquad \delta\in\{-.95,+.95,0\}.
+\]
+Call the channels negative, positive and independent in this order,
+according to the sign of
+$\mathbb E[(Z^2-1)V_\delta(Z)]=4\delta z_0\varphi(z_0)$, where
+$\varphi$ is the standard normal density. To realize a matched
+triple, draw a normal coordinate $Z$ for the negative channel and
+set the common residual to a fair independent sign times
+$\sqrt{V_{-.95}(Z)}$. For the positive channel redraw the
+magnitude conditionally in the opposite bin. For the independent
+channel take an independent folded normal magnitude. All three
+keep the same sign of $Z$, all other coordinates and the
+\emph{entire} sequence of labels. Thus each input marginal is
+standard Gaussian, the residual distribution is identical,
+and the independent arm still sees a mixture of two amplitudes.
+Every channel has the same conditional mean, hence the same
+source risk landscape. This is an intervention on the input-label
+association. The three input streams differ in one magnitude.
+
+After training, test whether the signs of the hidden teacher
+projection agree on each of 4,096 independent Gaussian pairs per
+triple. A prediction uses only the two signs of the row difference.
+We score both the empirical decision and its exact conditional
+accuracy $1/2+2\arcsin^2(m)/\pi^2$. Three consecutive checks with
+$m^2\ge .20$ define the primary event. The event is confirmed on
+the third check, with secondary levels $.10,.35$. We average
+time-dependent scores equally over checks, arms and design cells,
+and contrast networks within their matched sets. The uncertainty
+intervals below are paired percentile bootstrap intervals. They
+refer to the synthetic sampling design.
+
+\subsection{The first forecast failed}
+
+Trial 40 used $d=6,12,24$ at each of $\eta=.004,.002$, with
+20 and 16 independent triples per dimension respectively.
+The forecast integrated the two drift equations
+$(r',m')=(\mathcal V r,\mathcal V m)$ for 40 checks to slow
+time 8. Gaussian conditioning supplied the required moments by a
+one-dimensional 144-node quadrature. Across all 324 networks,
+the mean absolute error for cell mean radius was $.00842$.
+For cell mean signed cosine it was $.11130$, missing the
+specified $.10$ criterion and exceeding the $.10621$ error of
+holding the initial cosine fixed. Extrapolating the stationary
+large-dimension slope gave $.16727$.
+
+In particular, the negative-channel forecast at $d=24$ ended
+at $.6273$ for either rate. The observed means were $.0142$
+and $.1294$ at the larger and smaller steps. Only 1 of 36
+negative-channel networks there reached the sustained level,
+against a predicted majority. The positive-channel control at
+$d\ge12$ had 21 hits in 72 runs, exceeding its forecast ceiling
+of one quarter. The negative channel also failed to beat both
+controls in every specified cell. Its final squared advantage
+over the positive channel at $d=24$ was smaller than at $d=6$
+at both rates.
+
+The equal-cell mean final signed contrast, negative minus positive,
+was $.1754$ with 95\% interval $[.1105,.2394]$ from 2,000
+within-cell resamples. Against independence it was $.1124$
+$[.0632,.1656]$. The contrast with the positive channel in
+\emph{squared} alignment was $.0174$ $[-.0171,.0513]$
+and in empirical pair accuracy $.0042$ $[-.0048,.0132]$.
+A signed shift alone did not establish better transfer.
+
+\subsection{A new forecast on unseen dimensions}
+
+We used the completed first trial to investigate the missing
+effect. In particular the exploratory value from
+\eqref{forecastSDE} at $d=24$, $\eta=.004$ for the negative
+channel was about $.006$. We then froze the formula, the numerical
+solver, every predicted path and event probability and the
+evaluation code before generating the outcomes of trial 41.
+The new dimensions were $10,16,26$, each with 30 independent
+triples observed at both $.00375$ and $.0015$ through slow time
+$5.625$ on a 50-check grid. The two rates shared initialization
+and the same data up to the shorter sample budget.
+The held-out test used 540 newly trained networks.
+
+To compute \eqref{gamma} the numerical method conditions on
+$n^\top X$ and integrates the first four moments of $e^\top X$
+in the two truncated Gaussian bins. For \eqref{forecastSDE}
+we use 320 intervals across $[-1,1]$, 96 Gaussian nodes,
+16 intervals for interpolation in radius and implicit time
+increments at most $.012$. Neighbor rates match a local
+exponential stationary slope, with exterior jumps suppressed.
+At checks the surviving probability mass is divided according to
+whether zero, one or two immediately preceding checks succeeded.
+The third consecutive success removes the mass, producing the
+entire confirmation-time distribution. Refining the negative
+channel to 512 intervals, 128 nodes, 24 radial intervals and
+increments at most $.006$ changed the predicted observables by
+at most $.00013$ and event probabilities by at most $.00659$.
+These are sensitivity checks.
+
+\begin{table}[t]
+\caption{Trial 41. The first three columns give mean absolute
+errors in cell means of $m$, $m^2$ and $r$. The last three are
+mean squared probability errors for a confirmed event by each
+check. Smaller is better.}\label{tab:rotation}
+\centering
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Forecast & $m$ & $m^2$ & $r$ & $.10$ & $.20$ & $.35$\\
+\midrule
+Diffusion \eqref{forecastSDE} & .03129 & .01261 & .01028 & .19592 & .07548 & .01107\\
+Without $\mathcal V m$        & .04353 & .02043 & .01028 & .20780 & .07785 & .01183\\
+Original drift              & .09759 & .03450 & .00770 & .39930 & .10670 & .01163\\
+Initial state               & .09524 & .02000 & .08490 & .34878 & .09337 & .01163\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=.985\linewidth]{figures/rotation.pdf}
+ \caption{Prospective angular forecasts. The original drift
+ misses the high-dimensional decline at the larger step.
+ Both panels show the negative channel, using a different set
+ of weights and examples in each trial. The bands in the second
+ panel are the predicted central 80\% intervals for individual
+ networks. The connected markers show empirical means.}
+ \label{fig:rotation}
+\end{figure}
+
+The revised prediction passed the two primary tests
+(Table~\ref{tab:rotation}). With 4,000 resamples by dimension
+retaining the two rates and all three arms, the difference in
+signed-cosine error from the original forecast had interval
+$[-.0765,-.0472]$. The difference in the $.20$ probability
+score had interval $[-.0392,-.0235]$. Even relative to the
+diffusion retaining the curvature but removing $\mathcal V m$,
+the respective intervals were $[-.0148,-.0074]$ and
+$[-.0042,-.0004]$. The forecast central 80\% intervals for
+individual signed cosines covered $80.2\%$ of observations.
+The full diffusion lost some accuracy in radius.
+Absolute error of the final pair-accuracy means was $.0044$
+versus $.0140$ for the original model.
+
+The negative channel at $d=26$ ended at $.0477$ for the larger
+step and $.1519$ for the smaller one. The forecast values were
+$.0132$ and $.1146$, respectively. Across dimensions reducing the
+step increased negative-channel signed alignment by $.0492$
+$[.0110,.0897]$ at equal slow time. At exactly 400,000 examples,
+comparing check 8 for the smaller rate to check 50 for the larger,
+the increase was $.0622$ $[.0286,.0969]$. The squared contrast
+there was $-.0123$ $[-.0388,.0119]$. Thus the effect of the step
+on signed alignment and on transfer should be distinguished.
+
+A particularly revealing reversal was forecast in advance.
+The negative channel had larger final signed alignment than
+the positive channel on average by $.1680$ $[.1249,.2100]$,
+yet \emph{fewer} sustained $.20$ hits by $.1500$
+$[.0944,.2111]$. The difference in this event frequency at
+the larger step alone was $-.1222$ $[-.2333,-.0111]$.
+The pooled empirical pair advantage was only $.0022$
+$[-.0032,.0081]$. At the smaller step alone it was $.0049$
+$[.0005,.0090]$, a secondary comparison. In this finite regime
+scatter can dominate threshold crossing. A rule using crossings
+as a proxy for a direction of learning can reverse the conclusion.
+
+\subsection{Computational record}
+
+Trials 40 and 41 used 378,000,000 and 783,000,000 full gradient
+updates respectively, with zero guard failures. Recorded training
+subprocess times including example generation and matched arms were
+4,331 and 11,149 seconds. They depend on local scheduling.
+The companion archive contains the immutable forecast documents,
+start records, receipts, full final weights, individual paths
+and scoring programs. The local chronology and hashes detect
+changes to the records. They do not supply third-party timestamps.
+From the replication directory use
+\texttt{python reproduce.py verify 40 41} for integrity and
+\texttt{python reproduce.py replay 40 41} for a separate training
+run. The tests include an independent integration of the
+full-coordinate covariance and a direct check of the gradient
+against numerical differentiation.
+
+\section*{Scope and reproducibility}
+This is an unsigned research preprint prepared with AI assistance.
+The argument is a mathematical proposal for independent scrutiny.
+The simulations are controlled tests of particular consequences.
+The high-degree construction does not provide a finite crossover
+dimension. Neither formal verification of the full argument nor
+external peer review is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{abm}
+E.~Abbe, E.~Boix-Adser\`a and T.~Misiakiewicz.
+\emph{SGD learning on neural networks: leap complexity and saddle-to-saddle
+dynamics}. \arxiv{2302.11055v2}, 2023, Conjecture~1, p.~6.
+\href{https://proceedings.mlr.press/v195/abbe23a/abbe23a.pdf}{COLT 2023,
+PMLR 195}, Conjecture~2.
+
+\bibitem{generative}
+A.~Damian, J.~D. Lee and J.~Bruna.
+\emph{The generative leap: sharp sample complexity for efficiently
+learning Gaussian multi-index models}. \arxiv{2506.05500}.
+
+\bibitem{harmonic}
+N.~Joshi, H.~Koubbi, T.~Misiakiewicz and N.~Srebro.
+\emph{Learning single-index models via harmonic decomposition}.
+\arxiv{2506.09887}.
+
+\bibitem{reuse}
+Y.~Dandi, E.~Troiani, L.~Arnaboldi, L.~Pesce, L.~Zdeborov\'a and
+F.~Krzakala. \emph{The benefits of reusing batches for gradient
+descent in two-layer networks: breaking the curse of information and
+leap exponents}. \arxiv{2402.03220}.
+
+\bibitem{tsiolis}
+K.~C.~Tsiolis, A.~Mousavi-Hosseini and M.~A.~Erdogdu.
+\emph{From information to generative exponent: learning rate induces
+phase transitions in SGD}. \arxiv{2510.21020}.
+
+\bibitem{blanc}
+G.~Blanc, N.~Gupta, G.~Valiant and P.~Valiant.
+\href{https://proceedings.mlr.press/v125/blanc20a.html}{\emph{Implicit
+regularization for deep neural networks driven by an Ornstein--Uhlenbeck
+like process}}. COLT 2020, PMLR 125, 483--513.
+
+\bibitem{damianflat}
+A.~Damian, T.~Ma and J.~D.~Lee.
+\emph{Label noise SGD provably prefers flat global minimizers}.
+\arxiv{2106.06530}.
+
+\bibitem{liwang}
+Z.~Li, T.~Wang and S.~Arora.
+\emph{What happens after SGD reaches zero loss? A mathematical
+framework}. \arxiv{2110.06914}.
+
+\bibitem{barzilai}
+D.~Barzilai and O.~Shamir.
+\emph{Limitations of SGD for multi-index models beyond statistical
+queries}. \arxiv{2602.05704}.
+\bibitem{zhang}
+B.~Zhang, Z.~Wang, H.~Fu and J.~D.~Lee.
+\emph{Neural networks learn generic multi-index models near
+information-theoretic limit}. \arxiv{2511.15120}.
+\end{thebibliography}
+\end{document}

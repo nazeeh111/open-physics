@@ -1,0 +1,910 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{booktabs,graphicx,microtype}
+\usepackage[letterpaper,textwidth=6.32in,textheight=8.83in,headheight=14pt,headsep=15pt,centering]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Feature discovery beyond the leap exponent},
+  pdfsubject={Online learning, first-passage times and partial observation},
+  pdfkeywords={SGD, multi-index learning, information, transfer, stochastic dynamics},
+  pdfdisplaydoctitle=true}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\suppsec}[1]{Supplement, \S#1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{1}
+\raggedbottom
+
+\title[Selecting a source before learning]{Selecting a source before a feature can be learned}
+\date{January 2027}
+\keywords{Transfer learning, Gaussian experiments, Hermite rank, adaptive sampling, high-dimensional inference}
+\hypersetup{pdftitle={Selecting a source before a feature can be learned}}
+\begin{document}
+\begin{abstract}
+Two source tasks reveal noisy evidence about which one will
+transfer to a new target. How many examples are needed to choose
+between them before training? We study two unknown Gaussian
+directions and a binary target depending on just one of the two
+through a known link of Hermite rank $k\ge2$. Source examples
+supply their exact scalar projections. The optimal decision has
+a sharp transition at $d^{k/(k+1)}$ probes. We give its limiting
+success probability including the constant, allowing adaptive
+choice of the next source or target. An optimal pilot spends the
+fraction $k/(k+1)$ on just one source and the rest on the target.
+Splitting the source budget equally retains only $2^{1-k}$
+of the leading testing information. A streaming sum attains
+the optimum. Yet at every sublinear budget even knowing which
+source matters leaves the best target accuracy at chance up to
+a vanishing term. The difference between selecting a representation
+and possessing it is therefore measurable in this model.
+A prospective test with three nonlinear links distinguished
+the useful source in 64.3\% of large compressed pilots while
+pilot-only target accuracy averaged 50.1\%. Full-vector training
+showed no clear saving in total input access at matched quality.
+\end{abstract}
+\maketitle
+
+\section{Problem and result}
+
+The concrete decision is which of two sensors to train. A labelled
+source example tells us a scalar projection of the input of one
+sensor. A target example contains both inputs but only a noisy
+binary function of one projection. The two sensors are statistically
+interchangeable before the pilot. Averaging probes across them
+would be a natural precaution. In this experiment it loses a factor
+exponential in the Hermite rank in the leading information.
+
+Fix an integer $k\ge2$ and a measurable $f:\R\to[-1,1]$ with
+Gaussian Hermite expansion $f=\sum_{\ell\ge k} f_\ell h_\ell$,
+$f_k\ne0$. Here $h_\ell$ is the probabilists' Hermite polynomial
+divided by $\sqrt{\ell!}$. Fix $0<\lambda<1$. The function and
+noise level are known. Draw two independent unobserved unit vectors
+$\theta_1,\theta_2$ uniformly on $\mathbb S^{d-1}$, and an
+independent fair index $J\in\{1,2\}$. A probe has unit cost and
+can be chosen among the following three types.
+\begin{itemize}
+\item Source $j$ returns $(X,\theta_j^\top X)$, $X\sim N(0,I_d)$.
+\item The target returns $(W_1,W_2,Y)$, with independent standard
+Gaussian vectors $W_1,W_2$ and a sign satisfying
+\begin{equation}\label{c-channel}
+   \E[Y\mid W_1,W_2,\theta_1,\theta_2,J]
+                    =\lambda f(\theta_J^\top W_J).
+\end{equation}
+\end{itemize}
+Probes are conditionally fresh given the latent variables. Each
+choice may use the entire history and independent randomness,
+before seeing any part of the next probe. There is no choice
+of the input itself. One target probe contains two vectors. The
+unit charge is an experimental convention. We also report costs
+counting individual vectors in the numerical test.
+
+Let $P_d(N)$ be the supremum over all such policies and all
+decisions $\widehat J$ after at most $N$ probes of
+$\Prob(\widehat J=J)$. This is a Bayes probability for the stated
+prior. Write $\Phi$ for the standard Gaussian distribution function.
+
+\begin{theorem}[Optimal pilot]\label{c-main}
+Let $M=d^{k/(k+1)}$. If $N/M\to C\in[0,\infty)$, then
+\begin{equation}\label{c-value}
+ P_d(N)\ \longrightarrow\
+  \Phi\left(\frac{\lambda|f_k|}{2}
+       \sqrt{\frac{k^k C^{k+1}}{(k+1)^{k+1}}}\right).
+\end{equation}
+If $N/M\to\infty$, the optimal success probability tends to one.
+For finite positive $C$, use $a=\operatorname{round}(kN/(k+1))$
+probes of source one only and $b=N-a$ target probes. A statistic
+of one accumulated vector, its source labels and the target
+examples attains \eqref{c-value} in $O(Nd)$ arithmetic and
+$O(d)$ working memory, counting the one-dimensional smoothed link
+evaluation at unit cost. Equivalently one can use just the
+degree-$k$ Hermite term for the limiting probability.
+\end{theorem}
+
+For fixed counts $a_1,a_2,b$ of the two sources and target, the
+leading information without $\lambda^2$ is
+\begin{equation}\label{c-info}
+       I=I_1+I_2,\qquad I_j=f_k^2\,b(a_j/d)^k .
+\end{equation}
+When the counts divided by $M$ have finite limits, the optimal
+fixed-count accuracy is $\Phi(\lambda\sqrt I/2)+o(1)$.
+Splitting $a_1+a_2$ equally instead of concentrating the probes
+therefore multiplies $I$ by $2^{1-k}$, up to integer rounding.
+Theorem~\ref{c-main} shows that sequentially reallocating probes
+after disclosures cannot improve on the optimal fixed allocation
+at the critical scale.
+
+\begin{proposition}[No usable predictor yet]\label{c-nolearn}
+If $N=o(d)$, even given $J$, the best probability of correctly
+predicting a fresh target sign is $1/2+o(1)$. Likewise any unit
+vector returned from the pilot has vanishing expected squared
+overlap with either teacher. The statements are uniform over
+adaptive probe policies.
+\end{proposition}
+\begin{proof}
+Give the observer the first $N$ probes of all three kinds and
+the true projections of both target views on every example.
+One can now simulate any permitted policy. In each view the
+input span has dimension at most $2N$. The projection $p_j$ of
+$\theta_j$ on this span is known and the residual is uniform in
+its orthogonal complement with its remaining length. The disclosed
+signs give no further information. For any unit estimate its
+expected squared overlap is at most
+$2N/d+1/(d-2N)$ by conditioning and rotational invariance.
+
+For a bivariate standard normal pair of correlation $t$ write
+\[
+    K(t)=\E[f(G_1)f(G_2)]
+                  =\sum_{\ell\ge k}f_\ell^2 t^\ell,\qquad
+               |K(t)|\le |t|^k .
+\]
+The equality follows from the Gaussian Hermite identity by
+$L^2$ approximation. The squared mean of the Bayes prediction
+of $Y$ given the disclosed information and new input, averaged
+over that input, is $\lambda^2$ times the posterior average of
+$K(\langle\theta_J,\theta_J'\rangle)$ with an independent
+posterior copy $\theta_J'$. This overlap tends to zero in
+probability, since its shared squared projection has expectation
+at most $2N/d$ and the residual dot product has conditional
+second moment at most $1/(d-2N)$. Bounded convergence in
+expectation and Cauchy--Schwarz give the accuracy assertion.
+\end{proof}
+
+For example a probe budget $M\log d$ suffices to identify the
+useful source with probability tending to one, even though
+Proposition~\ref{c-nolearn} applies. This choice does not imply
+an efficient algorithm for acquiring a feature from the
+independent target stream alone. The extra source probes and
+known link are material.
+
+\section{The statistical experiment at fixed counts}
+
+We prove a reduction for the full observation, including all raw
+coordinates. We then remove the expensive projection onto the
+whole source span. For the proof enlarge the two hypotheses
+to a family indexed by $\rho=(\rho_1,\rho_2)$ with
+$|\rho_1|+|\rho_2|<1$. Replace the conditional mean in
+\eqref{c-channel} by
+\[
+        \rho_1 f(\theta_1^\top W_1)+
+        \rho_2 f(\theta_2^\top W_2).
+\]
+Write $Q$ for the experiment at $\rho=0$, and $P_\rho$ for
+a member of the family. The two hypotheses are $(\lambda,0)$
+and $(0,\lambda)$. Assume until further notice that
+$a_1,a_2,b=O(M)$ are deterministic. All asymptotic statements
+hold along arbitrary sequences with those bounds.
+
+\subsection{An exact conditional likelihood}
+
+Condition on all source observations. Let $p_j$ be the orthogonal
+projection of $\theta_j$ on the span of its $a_j$ inputs and set
+$R_j=\|p_j\|^2$. The source labels give $p_j$ exactly. For
+$0\le R<1$ define the Gaussian average
+\begin{equation}\label{c-reg}
+  g_R(z)=\E f(\sqrt R\,z+\sqrt{1-R}\,G),\qquad
+                G\sim N(0,1).
+\end{equation}
+For the $l$th target pair let
+$T_{jl}=\langle W_{jl},p_j\rangle/\sqrt{R_j}$ if $R_j>0$.
+For $R_j=0$ use the convention $g_0(T_{jl})=0$, discarding
+that entire view. Given the sources, the retained projections
+are independent standard normals. The likelihood relative to
+$Q$ for the sources, retained projections and target signs is
+\begin{equation}\label{c-small}
+    \widetilde L_\rho=\prod_{l\le b}
+       \left(1+Y_l\sum_{j=1}^2\rho_j g_{R_j}(T_{jl})\right).
+\end{equation}
+Indeed the scalar projection on the residual teacher has the same
+Gaussian law for every residual direction. Given these directions
+and the retained projections, successive signs are independent
+and their probabilities no longer depend on the residual directions.
+This proves \eqref{c-small} exactly, without approximating the
+joint law of the omitted coordinates.
+
+\begin{lemma}[Discarding the other coordinates]\label{c-approx}
+For any fixed $\rho$, if $L_\rho$ denotes the likelihood of
+\emph{all} inputs and labels, then
+\[
+         \E_Q |L_\rho-\widetilde L_\rho|\ \longrightarrow\ 0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Given the source data $\mathcal A$, the full likelihood averages
+the product of the unintegrated sign factors over the two residual
+teacher directions. Square it with two independent posterior copies.
+Under $Q$, first average each fair sign and then its Gaussian inputs.
+Cross terms between different views vanish by centering of $f$.
+We obtain
+\begin{align}
+ \E_Q[L_\rho^2\mid\mathcal A]
+   &=\E_q\left(1+\sum_j \rho_j^2 K(R_j+(1-R_j)q_j)\right)^b ,
+       \label{c-rep}\\
+ \E_Q[\widetilde L_\rho^2\mid\mathcal A]
+   &=\left(1+\sum_j\rho_j^2 K(R_j)\right)^b . \label{c-project}
+\end{align}
+Here $q_j$ are independent inner products of two uniform points on
+the sphere in dimension $d-a_j$. In the second equation use
+$\E g_R(G)^2=K(R)$ by the joint Gaussian construction.
+The difference of \eqref{c-rep} and \eqref{c-project} is the
+conditional squared likelihood error because \eqref{c-small}
+is the conditional expectation of the full likelihood.
+
+The distribution of $R_j$ is beta with parameters
+$a_j/2,(d-a_j)/2$ for $a_j>0$, and zero for $a_j=0$.
+This follows by normalizing a Gaussian vector in a frame
+adapted to the span. Its mean is $a_j/d$ and variance at
+most $2a_j/d^2$. On events of probability tending to one,
+\[
+ R_j=O(M/d),\qquad
+ b\big|R_j^k-(a_j/d)^k\big|=o(1).
+\]
+For instance deviations of order $(\log d)\sqrt{M}/d$
+give both conclusions since $M^{k+1}=d^k$.
+Uniformly for such lengths $bR_j^k=O(1)$ and
+$bR_j^{k-1}/\sqrt d=o(1)$ because $k>1$.
+Using $K(x)=f_k^2 x^k+O(|x|^{k+1})$ and
+$q_j=O_P(d^{-1/2})$ gives
+\[
+     b K(R_j+(1-R_j)q_j)= I_j+o_P(1),
+         \qquad b K(R_j)=I_j+o(1).
+\]
+For bounded $b$ these relations also hold directly.
+
+There are no unaccounted tails in \eqref{c-rep}. Its integrand
+and its square are bounded by a fixed constant times
+$\exp(C_1 b\sum_j q_j^2)$ on the stated source event, by
+$|K(x)|\le |x|^k$ and $|q_j|^k\le q_j^2$. This has bounded
+expectation since $b=o(d)$ and a spherical coordinate in dimension
+$D$ has even moments $(2l-1)!!/[D(D+2)\cdots(D+2l-2)]$.
+These follow from the same beta law. Thus each conditional
+second moment equals $\exp(\sum_j\rho_j^2 I_j)+o(1)$ uniformly
+there, by expansion of the logarithm and uniform integrability.
+Use Cauchy--Schwarz on the good event. On its complement both
+conditional first moments equal one, which gives the claimed
+unconditional $L^1$ limit.
+\end{proof}
+
+\subsection{Gaussian scores}
+
+Set $S_j=\sum_{l=1}^b Y_l g_{R_j}(T_{jl})$.
+When $I_j\to i_j$ along a subsequence, under $Q$ we have
+\begin{equation}\label{c-LAN}
+ (S_1,S_2)\Rightarrow N(0,\operatorname{diag}(i_1,i_2)),
+ \qquad
+ \log L_\rho=\rho_1 S_1+\rho_2 S_2-
+              \tfrac12\sum_j \rho_j^2 I_j+o_P(1).
+\end{equation}
+The formula applies jointly to any fixed finite list of $\rho$'s.
+
+For the moment estimates note that for a standard normal $G$,
+\[
+ \E[(g_R(G)-f_k R^{k/2}h_k(G))^2]\le R^{k+1},
+          \qquad \|g_R\|_{L^4}=O(R^{k/2}).
+\]
+The first estimate follows from conditional Hermite projection.
+For a direct proof of the second, write $u=\sqrt R$ and
+differentiate the Gaussian convolution in \eqref{c-reg} at
+$|u|\le1/2$. The $k$th derivative of the density is a polynomial
+in $z$ and $(x-uz)/\sqrt{1-u^2}$ with bounded coefficients times
+that density, with $x$ the integration variable. Its integral in
+absolute value is bounded by $C_k(1+|z|^{2k})$. At $u=0$ every
+derivative of order $j<k$ integrates to zero against $f(x)$
+because the derivative there is the standard density times a
+polynomial in $x$ of degree at most $j$. The latter follows
+by expanding the linear $uxz/(1-u^2)$ and quadratic
+$-u^2 x^2/(2(1-u^2))$ terms in the exponent. Taylor's formula
+proves the bound.
+
+Conditionally on typical sources the score summands have
+diagonal covariance with entries $K(R_j)$ and the sum of
+fourth moments tends to zero. The characteristic function
+expansion gives the Gaussian limit, allowing zero variances.
+Quadratic terms in the log of \eqref{c-small} concentrate by
+the same fourth moment bound, and the sum of absolute cubic
+terms tends to zero by Cauchy--Schwarz. Since
+$\sum|\rho_j|<1$, the logarithmic remainder is bounded by a
+constant times those terms. This proves \eqref{c-LAN} first
+for the reduced likelihood. It is bounded away from zero in
+probability in the sense of tight reciprocals. The $L^1$
+approximation therefore gives the log formula for the full
+likelihood.
+
+The limiting likelihood is a positive lognormal variable of
+mean one, including the constant case. Because finite likelihoods
+also have mean one, convergence in distribution implies uniform
+integrability by truncation. The laws $P_\rho$ and $Q$ are
+mutually contiguous along these sequences. Explicitly,
+$Q$-negligible events are $P_\rho$-negligible by uniform
+integrability, and conversely by positivity of the limiting
+likelihood. Under $P_\rho$ the Gaussian score has limiting
+mean $(\rho_1 i_1,\rho_2 i_2)$ with unchanged covariance,
+by weighting bounded test functions by the likelihood.
+
+The optimal equal-prior test compares $L_{(\lambda,0)}$ with
+$L_{(0,\lambda)}$. Its success probability is one half the
+$Q$-expectation of their maximum. Applying \eqref{c-LAN}
+gives the fixed-count formula following \eqref{c-info},
+including the zero-information case by continuity.
+
+\section{Why sequential allocation cannot improve the limit}
+
+\begin{proof}[Proof of Theorem~\ref{c-main}, upper bound]
+Consider $0<C<\infty$. Put $H=k^k/(k+1)^{k+1}$. If
+$a_1+a_2+b\le N$, then
+\begin{equation}\label{c-max}
+  b(a_1^k+a_2^k)\le b(a_1+a_2)^k\le H N^{k+1}.
+\end{equation}
+For $b>0$ the first inequality is strict if both sources
+are used. Differentiation gives the optimum at total source
+fraction $k/(k+1)$.
+
+Conditioning a fixed-count Gaussian limit on data-dependent
+counts could select unusually large scores. To avoid this
+problem we enlarge the observations \emph{after} the decision
+and use a family of alternatives to identify the law of the
+score at the enlarged endpoint.
+
+Prepare three infinite streams with the specified common latent
+variables. Each probe requests the next unused observation of
+its type. Also disclose any independent policy random seed.
+If the policy stops with counts $(a_1,a_2,b)$, take a small
+$\epsilon>0$ and let $l=\lceil\epsilon N\rceil$. Increase each
+$a_j$ to a positive multiple $a'_j$ of $l$, rounding up and
+using $l$ for zero. Set
+\[
+ b'=\left\lceil\frac{H(N+2l)^{k+1}}{(a'_1)^k+(a'_2)^k}\right\rceil .
+\]
+By \eqref{c-max} with budget $N+2l$, $b'\ge b$. Give the observer
+all three prefixes up to $(a'_1,a'_2,b')$. This is extra information
+for an upper bound. For fixed $\epsilon$ the number of possible
+triples is bounded independently of $d$. Every count is
+$O_\epsilon(M)$, and uniformly over these triples
+\[
+       I_1+I_2\ \longrightarrow\
+       I_*= f_k^2 H C^{k+1}(1+2\epsilon)^{k+1}.
+\]
+Rounding $b'$ costs $O_\epsilon((M/d)^k)=o(1)$ in information.
+
+On the event selecting any one enlarged triple, the likelihood
+of the enriched observation is precisely the likelihood at those
+fixed counts. In fact the event is a function of the three prefixes
+and the policy seed. Simulate the policy on the prefixes, rejecting
+the event if the policy ever asks for an unavailable item. The
+event indicator is identical under every parameter. Integration
+with that indicator proves the likelihood identity without any
+independence between the event and the observations.
+
+Use $P_{(0,\lambda)}$ as reference and let
+$\rho(t)=(t,\lambda-t)$, including $t=\lambda$ and an open
+interval about zero where $\|\rho(t)\|_1<1$. For the enlarged
+observation the log likelihood ratio relative to this reference
+is
+\begin{equation}\label{c-score}
+ tD-\tfrac12 t^2 I_*+o_P(1),\qquad
+      D=S_1-S_2+\lambda I_2 .
+\end{equation}
+Here the scores and information use the selected prefixes.
+Equation~\eqref{c-LAN} gives this formula by subtraction and
+contiguity at each deterministic possible triple. A finite union
+bound gives the error estimate at the selected triple. The same
+argument gives tightness of the selected $D$.
+
+For every fixed such $t$ the likelihood ratios in
+\eqref{c-score} are uniformly integrable under the reference.
+At a fixed possible triple this follows from the previous
+section. There $D$ converges to $N(0,I_*)$ under the reference
+and the ratio converges to a lognormal of mean one. These
+statements apply also by subsequences if the separate $I_j$
+do not converge, since their sum does. The selected ratio is
+bounded by the sum of the boundedly many fixed-prefix ratios
+on the common streams.
+
+Take any subsequential limit $D_\infty$ under the reference.
+The expectation-one identity for each likelihood ratio, uniform
+integrability and \eqref{c-score} give
+\[
+    \E e^{t D_\infty}=e^{t^2 I_*/2}
+                   \quad\text{for every $t$ near zero}.
+\]
+This identifies the selected limit as $N(0,I_*)$.
+Thus at $t=\lambda$ the optimal equal-prior success in the
+enlarged experiment tends to $\Phi(\lambda\sqrt{I_*}/2)$ by
+integrating one half the maximum of one and the ratio.
+Let $\epsilon$ decrease to zero. The bound holds along any
+sequence of policies, hence for the supremum. For $C=0$ use
+monotonicity and arbitrarily small positive $C$.
+\end{proof}
+
+\section{Attainment with one streaming sum}
+
+\begin{proof}[Proof of Theorem~\ref{c-main}, attainment]
+For $a$ source observations write $z_l=\theta^\top X_l$ and
+compute
+\begin{equation}\label{c-sum}
+ H_a=\sum_{l=1}^a z_l X_l,\quad
+ u=H_a/\|H_a\|,\quad r=\frac{\sum_l z_l^2}{\|H_a\|}.
+\end{equation}
+The number $r$ is public and equals $\theta^\top u$ exactly.
+Conditional on the labels and teacher, in the complement of
+$\theta$ the sum has law $N(0,T I_{d-1})$ with $T=\sum z_l^2$.
+Thus $r^2=T/(T+V)$ with $T\sim\chi_a^2$,
+$V\sim\chi^2_{d-1}$ independent. For $a$ of order $M$,
+$r^2/(a/d)\to1$ in probability. In finite dimension $r^2$
+can be substantially smaller than the squared projection on
+the whole source span.
+
+In the target probes retain $u^\top W$ for this view. It is
+jointly standard normal with $\theta^\top W$ at correlation
+$r$ regardless of any remaining uncertainty in $\theta$.
+Consequently the exact compressed likelihood is \eqref{c-small}
+with $R=r^2$. Drop the inputs of any unused view. The same
+Gaussian score calculation in this compressed experiment gives
+\eqref{c-info}. For $a$ of order $M$, replacing $g_R$ in
+the score by its degree-$k$ term costs mean squared error at
+most $b\,\E R^{k+1}=O(b(a/d)^{k+1})=o(1)$ under $Q$ by the
+beta moments. Contiguity gives the same convergence in
+probability under the alternatives. Use the allocation in
+\eqref{c-max} and choose the larger likelihood, or equivalently
+use the leading score with its midpoint threshold in the limit.
+The operations require one vector sum and scalar accumulators.
+
+For $N/M\to\infty$ the limiting optimum follows by monotonicity
+and arbitrarily large fixed $C$. In fact if $a,b$ are fixed
+positive fractions of $N=o(d)$ in this regime, the score
+$\sum Y_l h_k(u^\top W_l)$ for a single probed source has mean
+zero under the unused-source hypothesis and $b\lambda f_k r^k$
+otherwise, conditional on the source observations.
+Its conditional variance is at most $b$ in both cases. Testing
+at the midpoint is consistent since $b r^{2k}\to\infty$ in
+probability.
+\end{proof}
+
+The result uses exact, real-valued source labels. The optimal
+constant is for the stated observation law and unit probe costs.
+The proof does not establish an analogous optimum under noisy or
+quantized source labels or an input-dependent choice of probes.
+
+\section{From a pilot decision to a future learning curve}
+
+The source choice yields a transfer prediction for a concrete
+training rule. Train on fresh examples of the chosen source,
+from scratch. No pilot direction is reused. With either source
+let $Z=\theta^\top X$ for that source and let $w$ be its evolving
+row. For a nonzero row put $m=\theta^\top w/\|w\|$. On the
+target use $f(w^\top W/\|w\|)$ for the selected view.
+In the experiments $f$ takes values in $\{-1,1\}$, so the
+probability of a correct answer on new data is
+\begin{equation}\label{c-accuracy}
+    \tfrac12+\tfrac{\lambda}{2}\,
+                 \mathbf1_{\{\widehat J=J\}} K(m).
+\end{equation}
+At zero weights use an independent fair guess. The wrong view
+is independent of the target label. The correct view uses
+the Gaussian kernel. More generally for bounded $f$ one can
+randomize a binary prediction to have mean $f$ and obtain
+the same formula. The nonlinear decoder is supplied, and
+there is no new fit on the test examples.
+
+\begin{proposition}[Transfer clock]\label{c-clock}
+In time $t$ of $d$ updates per unit consider the following
+learners on an independently selected fresh source stream.
+\begin{enumerate}
+\item For the zero-start linear neuron trained on $Z$ by a
+step $1/d$ on half squared loss, the limiting cosine is
+$m(t)=\sqrt{1-e^{-t}}$.
+\item For the unit-normalized neuron with $g=\tanh$, use target
+$g(Z)$, independent uniform unit initialization, and a gradient
+step $c/d$ followed by normalization, with $c=.65$. For
+$P=mZ+\sqrt{1-m^2}G$, $G$ independent standard normal, the
+limiting cosine satisfies
+\begin{align}
+  \dot m&= c(1-m^2)\E[g'(P)g'(Z)]
+    -\frac{c^2}2 m\,\E[(g(Z)-g(P))^2 g'(P)^2],
+       \qquad m(0)=0 .\label{c-tanh}
+\end{align}
+\end{enumerate}
+In both cases the cosine converges in probability uniformly on
+bounded intervals, with the zero-start value defined as zero.
+For a level $a\in(1/2,1/2+\lambda K(1)/2)$ reached with strictly
+positive derivative on the correct branch and before the stated
+terminal time, the conditional first-passage time divided by $d$
+converges to the deterministic crossing on that branch.
+If a correct branch reaches this level and a wrong branch
+cannot, the conditional probability of a hit by the deadline
+differs by $o(1)$ from the compressed pilot posterior of a
+correct decision, conditional on the information used by the
+pilot. This last assertion uses a fixed positive time margin.
+\end{proposition}
+
+\begin{proof}
+In the linear case put $v=w-\theta$, $s=w^\top\theta$ and
+$e=\|v\|^2$. The update $v^+=v-X(X^\top v)/d$ gives
+\[
+ d\,\E_-\Delta s=1-s,\qquad
+ d\,\E_-\Delta e=(-1+2/d)e.
+\]
+Here $\E[\|X\|^2(X^\top v)^2]=(d+2)e$. On any fixed ball
+both conditional second moments of increments are $O(d^{-2})$
+by Gaussian moments. The martingale maximal inequality and
+discrete Gronwall, first stopped on a larger fixed ball, give
+uniform convergence to $s=1-e^{-t},e=e^{-t}$. These bounds
+exclude the stop with probability tending to one. Since
+$\|w\|^2=e+2s-1$, division gives the formula away from zero.
+On the first $\lfloor\delta d\rfloor$ steps every row belongs to
+the span of that many input vectors. The squared projection of
+$\theta$ on this span converges to $\delta$ for $0<\delta<1$
+by the beta moments. Letting $\delta$ decrease establishes
+uniformity at zero.
+
+For the second rule put $L=(g(Z)-g(P))g'(P)$. The exact
+cosine update is
+\[
+     m^+=\frac{m+cLZ/d}
+      {\sqrt{1+2cLP/d+c^2L^2\|X\|^2/d^2}}.
+\]
+Expand the inverse square root to first order in the deviation
+from one. All fixed moments of that deviation are $O(d^{-p})$
+at order $p$. On magnitude above $1/2$, use boundedness of
+the cosine and higher moments. The unused $d-2$ Gaussian
+squares are independent. This gives conditional mean
+$c\,\E[L(Z-mP)]/d-c^2m\E L^2/(2d)+O(d^{-2})$ and
+second moment $O(d^{-2})$. Gaussian integration by parts
+conditional on $P$ gives \eqref{c-tanh}. The field is Lipschitz
+on $[-1,1]$ by bounded derivatives and Gaussian differentiation
+in the correlation. For a smooth bounded function of the pair
+with bounded derivatives this differentiation gives the
+expectation of the mixed derivative, first for $|m|<1$ by
+integration by parts and then by continuity. Uniform convergence
+on bounded intervals follows by the same maximal inequality
+and Gronwall.
+
+For $0\le m<1$ the right side of \eqref{c-tanh} is strictly
+positive. The Hermite expansion of $g'$ gives
+$\E[g'(Z)g'(P)]\ge(\E g'(G))^2\ge1/3$, since
+$\cosh x\le e^{x^2/2}$ gives $g'(x)\ge e^{-x^2}$.
+Also $\E[(g(Z)-g(P))^2g'(P)^2]\le 2(1-m)$ by Lipschitz
+continuity. The resulting lower bound is
+$c(1-m)((1+m)/3-cm)>0$ because $c<2/3$.
+Thus all fixed interior levels are reached in finite limiting
+time on this branch.
+
+At a strict crossing the inverse hitting-time functional is
+continuous under uniform convergence when the limiting curve is
+strictly below the level at all earlier times. On the positive
+half-axis $K(m)$ is strictly increasing, and the scalar
+autonomous cosine starts by increasing and must increase until
+any equilibrium. The law of the training path given the pilot,
+the selected index and both directions is independent of the
+directions by rotation invariance. The error probability for the
+correct branch is thus $o(1)$ even after this conditioning.
+Averaging and using \eqref{c-accuracy} proves the final claim.
+\end{proof}
+
+A simple resource consequence illustrates the role of the
+information restriction. Suppose one can train and test a full
+source model at a time, with two symmetric candidates and no
+other information before the first choice. Suppose also that
+the terminal accuracy on the correct branch exceeds a fixed
+validation cutoff above chance by a fixed margin. With a diverging
+but sublinear number of fresh validation pairs, one can recognize
+a failed choice and try the other branch, with error probability
+tending to zero by concentration. With no pilot the expected number
+of full training runs is $3/2+o(1)$ under this policy. With
+$M\log d$ pilot probes and \eqref{c-sum}, it is $1+o(1)$.
+Both the pilot and validation cost $o(d^2)$ arithmetic for
+these dense rows. This compares two specified policies with
+full runs and validation, without a lower bound on algorithms
+that can stop early or learn jointly. At finite sizes the pilot
+can cost more than it saves.
+
+\section{A prospective check}
+
+\subsection{Known links and measurements}
+
+We tested three binary functions with $\lambda=.9$. Each
+alternates sign at a finite list of cuts, with value $+1$
+above the last cut. The three lists are
+\[
+\begin{array}{ccl}
+ k=2 &:& -a,\ a,\qquad a=\Phi^{-1}(3/4),\\
+ k=3 &:& -b,\ 0,\ b,\qquad b=\sqrt{2\log 2},\\
+ k=5 &:& -\sqrt{2B},-\sqrt{2A},0,\sqrt{2A},\sqrt{2B}.
+\end{array}
+\]
+In the last row $e^{-A}-e^{-B}=1/2$ and $A e^{-A}=B e^{-B}$,
+$0<A<B$. Such a pair exists by substituting
+$B=-\log(e^{-A}-1/2)$ and applying continuity to the second
+equation on $0<A<\log2$. To check the ranks, the jump $\Delta_i$
+at a cut $t_i$ contributes
+$\Delta_i\varphi(t_i)h_{j-1}(t_i)/\sqrt j$ to coefficient $f_j$
+for $j\ge1$, by integration by parts. Here $\varphi$ is the
+standard Gaussian density. In the first row the two signs have
+equal mass and the even function is nondecreasing in the absolute
+input. In the odd rows parity cancels the even coefficients.
+Weighting the input measure by $|Z|/\E|Z|$ makes $Z^2/2$
+exponential of mean one. In the third row the exponential
+integrals on $[A,B]$ of $1,x$ equal half the full moments,
+whereas that of $x^2$ differs from half by
+$(A-B)A e^{-A}\ne0$. In the second row $\log 2$ bisects
+the exponential mass but not the first moment. These facts
+verify the first nonzero degrees. The corresponding leading
+coefficients are .60624, .45156 and .24338.
+
+For the forecast we integrated the scalar normal probabilities
+in \eqref{c-reg} at the cuts. For transfer, the derivative
+of $K(\sin t)$ is
+\[
+  \sum_{i,j}\frac{\Delta_i\Delta_j}{2\pi}
+  \exp\left\{-\frac{t_i^2-2t_i t_j\sin t+t_j^2}
+                       {2\cos^2 t}\right\}.
+\]
+Indeed the correlation derivative of the bivariate Gaussian
+density equals its mixed spatial derivative, and integrating over
+the rectangles gives the corner terms. We integrated from
+$K(0)=0$ and checked the result by direct conditional integration.
+In the code the field \texttt{I} of \texttt{choice\_law.info}
+stores $\lambda^2 I$ for $I$ in \eqref{c-info}. The field
+\texttt{asymptotic} applies the limiting formula to the rounded
+counts. The separate field \texttt{mean\_energy} substitutes
+$a/(a+d-1)$, the mean squared overlap of \eqref{c-sum}, into
+the full kernel $K$ in the information approximation. This
+last approximation is a diagnostic. Decisions always use
+the exact compressed likelihood at the observed $r$.
+
+\subsection{Design and chronology}
+
+Experiment 51 first fixed the program, all seeds, pilot sizes,
+clock forecasts, comparison rules and endpoints. Pilot generation
+was followed by a second local record containing every source
+decision, probability and confidence. Its digest was checked
+before either future source was trained. The decision routine
+receives the link and noise level, squared overlaps calculated
+from the probes, projected inputs and target signs. Its two
+rules use disjoint columns of the summary likelihood matrix.
+The latent index is used in generating data and in scoring.
+The reproducible seeds are accessible in the archive, so the
+information separation is by program inputs and execution order.
+The local records do not provide a third-party timestamp or
+cryptographic blinding of the experimenter.
+
+We chose the pilot count for a nominal .68 success probability
+in \eqref{c-value}, to the nearest probe. The concentrated design
+used $a$ probes of the first source. The equal design used the
+first $\lfloor a/2\rfloor$ of those probes and $a-\lfloor a/2\rfloor$
+of the other source. Both used the same $b$ target examples.
+The primary test of the information formula used $1\,024$
+independent sets per degree at $d=262\,144$. At $d=4\,096$
+we also used .60, 1 and 1.35 times the nominal budgets, 480
+sets per combination. These are simulations of the exact
+low-dimensional law of the \emph{compressed pilot}.
+
+Specifically, for two disjoint increments of the first source
+sum, the longitudinal components are independent chi-squares
+with degrees given by the respective counts. Conditional on
+longitudinal components $T_1,T_2$, the transverse increments
+are independent Gaussians with covariance $T_i I_{d-1}$.
+Align the first transverse increment with a coordinate axis.
+The second has a normal component there and a remaining
+squared length of law $T_2\chi^2_{d-2}$. This generates the
+inner products of both nested sums with each other and with
+the teacher. Each new projected input is drawn from that joint
+Gaussian law. The second source is independent. The calculation
+preserves the coupling of the two pilot designs, without sampling
+large input matrices. No large networks were trained in these cells.
+
+The full-input cells used the actual source and target vectors,
+independent random directions, and the four source training
+runs per set given by two choices of source and the two learners
+of Proposition~\ref{c-clock}. The two architectures share the
+beginning of the training stream for each source. The linear
+budget was $4d$ and the nonlinear budget $11d$. We used the
+same 128 validation and 4,096 additional independent test pairs
+across candidates in a set. The pilot rows were discarded.
+The primary transfer event was first attainment of .70
+population accuracy, checked after each update. We also tracked
+.62 and .78. We counted a non-event as infinite time.
+Conditional timing means timing on the correct branch, including
+any censored times. These are forecasts of the median of a
+population of runs. They do not predict the precise realization
+of the fluctuations in a particular run.
+
+\begin{table}[tb]
+\caption{Which source will transfer? Each row gives the fractions
+correct for the two designs, the concentrated rule's mean
+posterior confidence and its pilot-only accuracy on the target.
+The first three rows used full input vectors. The remaining
+rows used the exact compressed pilot at the primary large size.}
+\label{c-table}
+\centering\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$d$&$k$&$N$&Sets&One source&Split&Confidence&Pilot only\\
+\midrule
+96&2&57&128&.609&.555&.625&.526\\
+176&3&129&104&.625&.538&.602&.515\\
+256&5&259&88&.534&.557&.562&.507\\
+\midrule
+262144&2&11088&1024&.677&.626&.676&.502\\
+262144&3&30842&1024&.644&.576&.660&.501\\
+262144&5&83422&1024&.607&.534&.608&.500\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Results and failures}
+
+All averages across cells give each size and rank combination
+equal weight within its specified regime. Pointwise 95\%
+intervals use 4,000 bootstrap resamples of independent sets
+within cells, retaining all matched observations.
+The concentrated rule at $d=262\,144$ was correct .6426 of
+the time versus .5788 for the split. The paired gain was .0638
+with interval $[.0410,.0859]$. Mean absolute error against
+the .68 leading prediction was .0374. The largest miss was
+at degree five, where the leading prediction overestimated
+success by .073. The posterior forecast had mean confidence
+.6483, a gap of .0057. Its Brier score for the useful source
+was .2185, against .2384 for the split and .25 for a fair prior.
+The point estimates met the four recorded criteria.
+At $d=4\,096$ the proportions correct for successive budgets
+were $(.594,.658,.746)$, $(.585,.623,.758)$ and
+$(.508,.567,.635)$ in increasing rank order.
+
+For comparison the last column of Table~\ref{c-table} uses
+the streaming pilot direction alone, scored through
+\eqref{c-accuracy} on its probed view. It is at chance when
+the other source is useful. At the largest size its mean accuracy
+was .5013 and no pilot in these cells reached .70. This is the
+behavior of a particular statistic. The asymptotic impossibility
+for all predictors is Proposition~\ref{c-nolearn}.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/choice.pdf}
+\caption{Left, the choice between sources at the primary pilot
+size, with lines for the leading limit at the actual integer
+budgets and symbols for measured selection frequencies. Right,
+the correct-source transfer curves at degree five and $d=256$.
+Solid and dashed lines are the forecasts. Symbols give
+mean population accuracy from the trained rows.}
+\label{c-figure}
+\end{figure}
+
+In the three full cells, the concentrated pilot correctly selected
+$78+65+47=190$ of 320 sources. Its equal-cell hit fraction was
+.5895 with interval $[.5344,.6431]$, compared with .5500 for
+the split. The paired gain .0395 had interval $[-.0259,.1049]$.
+At degree five the split did slightly better. We cannot conclude
+a finite advantage over equal splitting in full networks.
+The two architectures shared the very same source decision.
+Every correct branch reached all three levels, and no wrong
+branch can exceed chance in population. Consequently the two
+.70 event scores were identical (.2356 for the concentrated
+rule), and correspond to one selection test.
+
+\begin{table}[tb]
+\caption{First passage to .70 on the useful source in units of
+$d$ examples. All networks in these cells were trained as full
+vectors. The last two columns give accuracy on fresh target
+examples using the pilot choice, without validation.}
+\label{c-training}
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$d$&$k$&Linear clock&Tanh clock&
+Linear&Tanh\\
+\midrule
+96&2&1.281 / 1.276&5.536 / 5.401&.737&.729\\
+176&3&1.703 / 1.699&6.593 / 6.580&.732&.723\\
+256&5&2.197 / 2.223&7.762 / 7.691&.685&.675\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mean absolute relative error of the six median clocks was
+.00891, using each prediction as denominator. Refining the
+Gaussian quadrature and flow grid changed predicted nonlinear
+times by less than $10^{-6}$ in relative value. The mean
+held-out accuracy after pilot selection was .7178 for the
+linear learners and .7092 for the nonlinear ones. Selecting
+the useful source with knowledge of the latent index would
+have yielded .8688 and .8539 respectively. Because each full
+dimension was paired with just one rank, these three cells
+cannot isolate a rank effect from a dimension effect.
+
+\smallskip
+\noindent\textit{Equal quality and resource accounting.}
+We evaluated the fixed fallback policy of training the other
+source when the first model scores below .70 on 128 validation
+pairs, then choosing the higher validation score, breaking
+ties toward the first model. Compare a random first choice
+by averaging the two possible orders on the same measured
+candidates. These costs are reconstructions from the four complete
+training runs per set.
+Both policies ended with the useful model in every measured
+set, hence equal test accuracy. The pilot reduced mean source
+updates from 1,056 to 1,001 for the linear method and from
+2,904 to 2,753 for the nonlinear method. Count one input
+vector per source example, two per target example and 256 for
+the common validation pairs. Include $a+2b$ pilot vectors
+only for the informed policy. The counts changed from 1,312 to
+1,437 and from 3,160 to 3,189 respectively. The finite test
+does not demonstrate an overall saving in input vectors or
+computation. The asymptotic two-policy comparison requires
+another regime.
+
+All 1,280 source networks and their initial states were saved.
+They used 1,593,600 gradient updates. Recorded times summed
+to 337 seconds for the paired pilots including the large
+compressed cases, 144 seconds for source generation, training
+and trajectory measurements, and 202 seconds for validation
+and final testing. These timings reflect local load. The tests
+compare step counts and vector access separately from elapsed time.
+
+\section{Interpretation}
+
+Estimating learnability below the sample size needed for training
+has an important precedent in Kong and Valiant~\cite{kv}.
+Source selection and statistical testing of transfer have been
+studied under other models \cite{obst,hanneke}. The roles of
+Hermite degree, latent directions and observation protocols in
+feature learning have been extensively developed
+\cite{abm,damian,generative}. Our narrow question is the best
+decision probability for a specified adaptive two-source experiment.
+The factor $b(a/d)^k$ has a direct meaning. The pilot puts about
+$a/d$ of the direction's squared length in view. A degree-$k$
+response costs the $k$th power of that fraction in squared
+signal. The $b$ independent target observations then add
+information. The likelihood calculation shows that no other
+part of the full observation improves this leading limit.
+
+This conclusion relies on independent Gaussian views, exact
+source projections, a known fixed link, a balanced prior and
+a particular unit cost. It is not a law of unrestricted neural
+learning. The network experiment concerns transfer through
+a specified downstream rule. Training the rule, choosing among
+unknown links and changing the input distribution are separate
+statistical problems. The code and prediction records are
+included with this unsigned preprint prepared with AI assistance.
+The work has not received external peer review or end-to-end
+formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{abm} E.~Abbe, E.~Boix-Adser\`a and T.~Misiakiewicz.
+\emph{SGD learning on neural networks: leap complexity and
+saddle-to-saddle dynamics}. \arxiv{2302.11055v2}.
+\bibitem{damian} A.~Damian, L.~Pillaud-Vivien, J.~D.~Lee and
+J.~Bruna. \emph{Computational-statistical gaps in Gaussian
+single-index models}. \arxiv{2403.05529}.
+\bibitem{generative} A.~Damian, J.~D.~Lee and J.~Bruna.
+\emph{The generative leap: sharp sample complexity for
+efficiently learning Gaussian multi-index models}.
+\arxiv{2506.05500}.
+\bibitem{hanneke} S.~Hanneke, S.~Kpotufe and Y.~Mahdaviyeh.
+\href{https://proceedings.mlr.press/v195/hanneke23c.html}{\emph{Limits
+of model selection under transfer learning}}.
+COLT 2023, PMLR 195, 5781--5812.
+\bibitem{kv} W.~Kong and G.~Valiant.
+\emph{Estimating learnability in the sublinear data regime}.
+\arxiv{1805.01626}.
+\bibitem{obst} D.~Obst, B.~Ghattas, J.~Cugliari, G.~Oppenheim,
+S.~Claudel and Y.~Goude.
+\emph{Transfer learning for linear regression: a statistical test
+of gain}. \arxiv{2102.09504}.
+\end{thebibliography}
+\end{document}

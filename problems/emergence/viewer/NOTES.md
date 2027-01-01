@@ -1,0 +1,1 @@
+The charts work offline after local extraction. Rebuild with python3 -B viewer/export.py and exercise the controls with node tests/viewer.cjs. The Node check simulates two widths and does not inspect live browser layout.

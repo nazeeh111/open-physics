@@ -1,0 +1,38 @@
+# What has been established, and where to stop
+
+## Judgment
+
+There is a credible challenge to the necessity direction of a specific conjecture. There is no general law of intelligence here. The most useful general result is a separation between learning a feature and predicting which training source will produce it. The most useful restriction is that one proposed mechanism needs more adjustable coefficients than a small fixed network can represent. Running larger versions of the same artificial tasks will not remove that restriction.
+
+## What the mathematics says
+
+**Leap complexity.** [Abbe, Boix-Adserà and Misiakiewicz, Conjecture 1, page 6](https://arxiv.org/pdf/2302.11055v2#page=6) proposes a necessary sample exponent of k minus one for a Gaussian single index whose first nonconstant Hermite degree is k at least three. A Hermite degree measures the first order of polynomial correlation with the hidden coordinate. The [variance paper](output/pdf/variance.pdf) gives a proposed counterexample at each fixed tolerance. For each fixed odd k at least seven, a width-two network with one common smooth bounded activation, fresh individual examples, independent Gaussian initialization, simultaneous squared-loss gradients and one step size uses order d⁴ log² d examples. The initialization has no target direction. The signal floor is independent of tolerance. The positive-measure coefficient neighborhood and activation can depend on tolerance. Supplying the polynomial shape gives vanishing risk in probability on a fixed open family.
+
+This distinction has mathematical force. The variance sign used here requires at least 12 nonconstant coefficients at minimum degree seven. The minimum grows as π√k. Restricting a polynomial network to the teacher line leaves only two scalars per bias-free hidden row. Even five fixed polynomial rows cannot attain vanishing error on a positive-measure set of these targets. For fixed smooth rows the same obstruction holds with tight parameter norms. A separate preliminary label sample of order log⁶ d selects an activation yielding vanishing mean error on a fixed coefficient box. This buys information before the independent training stream. It is outside the bare conjecture. Neither construction settles the stronger coefficient-dependent accuracy reading for a single predetermined, teacher-independent learner.
+
+**Before learning.** In the [selection paper](output/pdf/choice.pdf), two unknown Gaussian directions can be probed through exact scalar source labels. Only one source transfers to a noisy binary target. The sharp scale for selecting it is d raised to k/(k+1) even permitting adaptive decisions about the next probe. Every sublinear budget leaves prediction of a new target at chance in the limit, even given the identity of the right source. This is a theorem for the specified observation law. Its strongest step is the upper bound for adaptive allocation. It enlarges a stopped experiment to finitely many possible records with the same limiting information. The normalized likelihood ratios then identify a Gaussian score without conditioning a Gaussian limit on the decision to stop.
+
+**Ordered instabilities.** The [rotation paper](output/pdf/relay.pdf) derives a sharp first-passage budget for finitely many expanding lines with contracting complements. A path collects growth once per available quota and loses the logarithm of each projection at a switch. The [label paper](output/pdf/label.pdf) and [affine study](output/pdf/affine.pdf) show that the initial function, loss and even some noise statistics can fail to determine subsequent response. A scalar imbalance, the noise left by prior examples or a sequence of axes can restore predictive information in the models studied. None of these examples gives a closed state for arbitrary neural networks.
+
+## External checks on interpretation
+
+- [Damian, Lee and Bruna](https://arxiv.org/abs/2506.05500) study generative complexity. Information in nonlinear functions of labels was already known. The narrower issue is whether simultaneous ordinary gradients can use it.
+- [Tsiolis, Mousavi-Hosseini and Erdogdu](https://arxiv.org/pdf/2510.21020#page=8) study sequential updates that expose nonlinear label information. [Zhang and collaborators](https://arxiv.org/pdf/2511.15120#page=9) train layers in separate empirical phases and reset biases. Those procedures change the comparison with simultaneous one-example training.
+- [Barzilai and Shamir](https://arxiv.org/pdf/2602.05704#page=7) require gradient control in their general argument. Their information-exponent results in Theorems 5 and 6 assume a correlation loss and bounded target. Those conditions cannot be silently applied to the polynomial square-loss construction.
+- [Kong and Valiant](https://arxiv.org/abs/1805.01626) already distinguish estimating learnability from fitting a predictor. [Hanneke, Kpotufe and Mahdaviyeh](https://proceedings.mlr.press/v195/hanneke23c.html) analyze selection in transfer learning. The present two-source calculation has a particular information model and cost. The literature check does not establish priority.
+
+## Evidence and limitations
+
+The timing predictions were stored locally before the relevant futures. The records are reproducible and have no external timestamp. A seeded variance test failed and a subsequent diffusion forecast improved mean alignment prediction on 540 new networks. None of this verifies that the asymptotic high-rank construction is practical. The earlier study also found 156 failures against a constant-mean baseline in a different bounded construction (original supplement, Section 36). Its records are retained in the historical archive, outside the focused evidence.
+
+In the largest selection tests, exact compressed pilot simulations chose correctly 64.3% of the time versus 57.9% after splitting the source probes equally. Their own target accuracy averaged 50.1%. In 320 full-vector sets, the advantage over equal splitting was inconclusive. Conditional on the correct source, six median training clocks had 0.89% average relative error. Both learners use a known downstream decoder. Validation gave equal final quality with fewer training updates but no clear saving after charging all pilot inputs. These synthetic results do not show general-purpose acceleration.
+
+A read-through caught a missing term from rotation of the neuron frame. The revised argument retains it and bounds it through both contraction and escape. Other corrections concern the two display fields in trial 48 and a time-dependent comparator reconstructed after trial 49. The manuscripts give the details. Proofs are conventional mathematical arguments with internal checks, not external peer review or end-to-end formal certification.
+
+## Reopen only on discriminating evidence
+
+1. A fixed, coefficient-independent architecture with enough effective parameters, a mechanism to keep its informative directions stable, and a proof of last-iterate fitting on one fixed open set would address the remaining quantifier gap. The capacity inequality is only necessary.
+2. A proof that even this broader family cannot use the second-moment mechanism, or a failure of a specific uniform estimate in the current proof, would change the conjecture assessment. Checking the coupled normal covariance and long-time error estimates is the highest priority for an external referee.
+3. For the transfer result, an observation model with noisy source projections or unknown links needs a new information bound. An efficiency claim requires charging pilot inputs, validation, storage and computation against a competitive early-stopping baseline.
+
+These are the boundaries of the present evidence.
