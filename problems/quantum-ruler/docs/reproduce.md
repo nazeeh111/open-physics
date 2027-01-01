@@ -1,6 +1,6 @@
-# Reproduce Quantum Ruler 0.6.0
+# Reproduce Quantum Ruler 0.7.0
 
-For the complete experiment use the [source release](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.6.0). The wheel contains the installed instrument, its material parameters and numerical constants. The source also contains the examples, proof reconstruction, papers, atlas and tests. The standalone HTML needs no Python installation.
+For the complete experiment use the [source release](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.7.0). The wheel contains the installed instrument, its material parameters and numerical constants. The source also contains the examples, proof reconstruction, papers, atlas and tests. The standalone HTML needs no Python installation.
 
 ## Check one claim without installing anything
 
@@ -17,6 +17,9 @@ A verified report can say **unresolved**. Verification checks the arithmetic for
 
 | Example and matching report | Origin | Expected decision or implication |
 |---|---|---|
+| [scan](../examples/scan.json) | Processed neutron points, reference response model and gain floor 0.90 | Conditional depth at least four, sole possible arbitrary row 3 |
+| [cut](../examples/cut.json) | Simulated thermal 28-spin control | At least three spins on each side of one group |
+| [even-total](../examples/even-total.json) | Separable coherent control with a fixed even ceiling | Unresolved |
 | [pair-map](../examples/pair-map.json) | Fitted ideal DIMPY at 70 mK and zero field | Separable spins 192 columns apart, every nearest bond entangled, 193-rung factor requirement |
 | [hot-legs](../examples/hot-legs.json) | Ideal DIMPY fit at a temperature floor | A mixture of whole leg products exists from 46.1 K upward |
 | [field-filter](../examples/field-filter.json) | Ideal DIMPY at 40 T, 70 mK | 167-rung requirement inside 2,542,438 rungs, with a visibility bound |
@@ -68,6 +71,26 @@ done
 ```
 
 A nonzero exit signals a malformed input, failed verification or other error. The status of the physical test is a field in the report. For a new input use `python3 -m quantum_ruler analyze input.json > my-report.json` followed by `python3 -m quantum_ruler verify input.json my-report.json`. Keep the original and the report together.
+
+## Check the calibration and the cut
+
+```sh
+python3 -S -m quantum_ruler verify examples/scan.json reports/scan.json
+python3 -S -m quantum_ruler verify examples/cut.json reports/cut.json
+python3 -S -m quantum_ruler verify examples/even-total.json reports/even-total.json
+python3 -S -m quantum_ruler cut-family --m 32
+python3 -S -m quantum_ruler cut-target --each 3 --axes 3 --temperature .07 --energy .25 --even .20 --tail .20
+```
+
+See [the cut test](cut.md) for the difference between an absolute bound on the even spectrum and a ratio to its observed portion. The first command checks a reduced set of intervals sufficient for the spectral proof. To verify all 68 archived points and the explicit alternatives, use the original tables.
+
+```sh
+python3 -S -m tools.fetch_archive --only copper
+python3 -S -m quantum_ruler copper-replay .cache/copper
+python3 -S -m tools.check_scan
+```
+
+The decimal checker reads the pinned measurements with no import of the instrument. It must print a three-row width ceiling below 0.00541 meV for rows 2–4 and below 0.01671 meV for rows 1, 3 and 5. The signed interior bound at 0.03686 meV must be negative. The thermal systems must reproduce all 67 retained values within the specified intervals. [Vary the calibration and response](scan.md).
 
 ## Check the range of pair entanglement
 
@@ -151,7 +174,7 @@ python3 -S -m quantum_ruler moment --lower 6 --response trace
 Use a clean virtual environment. Running from source with just NumPy installed also works. The reference environment used Python 3.12, NumPy 2.3.5 and Apple Clang. Git is needed to fetch the two processed tables and the detector example. A C++17 compiler with 128-bit integers is needed for the full tests and the two spin comparison kernels.
 
 ```sh
-git clone --branch v0.6.0 --depth 1 https://github.com/nazeeh111/quantum-ruler.git
+git clone --branch v0.7.0 --depth 1 https://github.com/nazeeh111/quantum-ruler.git
 cd quantum-ruler
 python3 -m venv .venv
 . .venv/bin/activate
@@ -265,11 +288,11 @@ python3 -S -m tools.manuscripts
 
 The first command compares the checked tables with `atlas/records.js`. Use `--write` only to refresh that file after a verified change. The second writes `dist/Quantum-Ruler.html` with local fonts, licenses, code and display data embedded. The measurement guide uses ReportLab 4 and the bundled fonts with a fixed document timestamp. A build with different ReportLab or font versions can have a different binary digest.
 
-The last command builds both monochrome preprints from the [arXiv source archives](../paper/README.md). It needs pdfLaTeX with the listed packages. Use `--match` to check byte equality with the reference TeX Live 2026 outputs. The sources can be read and the instrument used without TeX.
+The last command builds all four monochrome preprints from the [arXiv source archives](../paper/README.md). It needs pdfLaTeX with the listed packages. Use `--match` to check byte equality with the reference TeX Live 2026 outputs. The sources can be read and the instrument used without TeX.
 
 The optional DOM test uses Node.js and LinkeDOM. Install `linkedom` in an isolated development environment accessible to Node or supply a path to its standalone worker module as the first argument. Run `node tools/test_atlas.mjs` after building the standalone file. This tests navigation, input changes, chart generation and parity with the embedded scripts. It does not test browser layout. For a manual check open the single file, navigate all material and calculator tabs, change the temperature, field and error budgets, then export a report and check it in the CLI where the interface offers a measurement input.
 
-An optional second argument to the DOM test selects an existing output directory. Compare the 426 exported records with the Python verifier, including 238 two-site queries and directed rounding for logarithms.
+An optional second argument to the DOM test selects an existing output directory. Compare the 1,218 exported records with the Python verifier, including 720 scan settings, 72 cut contrasts, 238 two-site queries and directed rounding for logarithms.
 
 ```sh
 mkdir -p build/atlas-check

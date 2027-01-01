@@ -14,7 +14,7 @@ def _compile(data):
     fields = ("coordinate","period") if comb else ()
     _keys(data, fields+("schema","kind","source","state","channel_units","min_abs_E_meV",
                  "temperature_upper_K","even_tail_ratio_cap","observations"),
-          ("coherence_cap","coherence_justification"))
+          ("coherence_cap","coherence_justification","even_total_upper"))
     if (data["schema"] not in ("qr-parity/1","qr-comb/1") or data["state"]!="spin-gibbs" or
             data["channel_units"]!="common-symmetrized" or
             data["kind"] not in ("measurement","fit","simulation","design") or
@@ -52,7 +52,18 @@ def _compile(data):
     tail = data['even_tail_ratio_cap']
     if tail is not None and number(tail) < 0:
         raise ValueError("nonnegative tail ratio required")
-    objective = [f,-1-number(tail)] if tail is not None else [Q(0),Q(0)]
+    if "even_total_upper" in data:
+        # Use a fixed subtraction if the evidence bounds a total. Replacing
+        # it by a multiple of v can give false positives in coherent fits.
+        total = number(data["even_total_upper"])
+        if tail is not None or total < 0:
+            raise ValueError("a fixed even total requires a nonnegative upper bound and a null ratio cap")
+        rows.append([Q(0),Q(1)])
+        caps.append(total)
+        labels.append("even-total:upper")
+        objective = [f,Q(0)]
+    else:
+        objective = [f,-1-number(tail)] if tail is not None else [Q(0),Q(0)]
     return rows,caps,objective,f,labels
 
 
@@ -61,6 +72,7 @@ def parity_report(data, supplied=_MISSING):
         require_report(supplied)
     rows,caps,objective,f,labels = _compile(data)
     tail = data['even_tail_ratio_cap']
+    total = number(data['even_total_upper']) if 'even_total_upper' in data else None
     adverse = supplied is not _MISSING and supplied.get('test')=='adverse completion'
     if supplied is _MISSING:
         try:
@@ -71,6 +83,8 @@ def parity_report(data, supplied=_MISSING):
     else:
         cert = supplied['certificate']
     if adverse:
+        if total is not None:
+            raise ValueError("fixed-total objectives cannot be unbounded")
         rows.append(objective)
         caps.append(Q(0))
         labels.append('contrast:nonpositive')
@@ -78,6 +92,8 @@ def parity_report(data, supplied=_MISSING):
         if supplied is _MISSING:
             cert = linear.solve(rows,caps,objective)
     lower = linear.verify(rows,caps,objective,cert)
+    if total is not None and lower is not None:
+        lower -= total
     if adverse and lower is None:
         raise ValueError("missing adverse completion")
     status = ('inconsistent' if lower is None else 'excluded' if lower>0 else 'unresolved')
@@ -86,8 +102,10 @@ def parity_report(data, supplied=_MISSING):
                   claim="separability across the two legs",thermal_floor=str(f),
                   even_tail_ratio_cap=tail,coherence_cap=str(coherence(data)),
                   test="adverse completion" if adverse else "minimum",
-                  contrast_lower=str(lower) if lower is not None and tail is not None and not adverse else None,
+                  contrast_lower=str(lower) if lower is not None and (tail is not None or total is not None) and not adverse else None,
                   variables=["odd","even"],row_order=labels,certificate=cert)
+    if total is not None:
+        result.update(even_total_upper=str(total),test="minimum with fixed even subtraction")
     if data["schema"]=="qr-comb/1":
         m = data["period"]
         result.update(claim="every factor avoids odd multiples of the selected separation",

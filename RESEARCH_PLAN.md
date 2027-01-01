@@ -65,6 +65,10 @@ The starting points are [Weaire and Phelan](https://doi.org/10.1080/095008394082
 
 The [first paper](problems/quantum-ruler/docs/quantum-ruler.pdf) bounds complete rectangles and two-spin marginals separately. A [physical counterexample](problems/quantum-ruler/docs/limits.md) leaves the data-only question open for the selected DIMPY peaks. The target for a direct test is a [calibrated odd-to-even contrast](problems/quantum-ruler/docs/experiments.md) with a simultaneous upper limit on all missing even weight. The uniform gap question in [P16](#p16) is separate.
 
+The [cut bound](problems/quantum-ruler/docs/cut.md) counts how many spins of a single group must lie on each side of a prescribed partition. Match spin directions and momentum kernels. Verify the full-period normalization or an absolute standard before converting a crossing into a site count.
+
+For [copper nitrate](problems/quantum-ruler/docs/scan.md) recover the low-energy background near 0.194 meV and the resolution near 0.4 meV. Under the reference response, gain 0.8894 permits independent pairs and gain 0.8898 demands a group of four or more spins. The latter test requires a matched three-axis trace. Independent energy errors of 0.0015 meV raise its sufficient gain to 0.928.
+
 The [second paper](problems/quantum-ruler/docs/bonds.pdf) asks which of the same physical spin pairs must have lost entanglement on warming. A reduction needs their sampling weights and either a warm measurement of variation or controlled thermal interactions. [Verify the cases](problems/quantum-ruler/docs/reproduce.md) from `problems/quantum-ruler/`.
 
 <a id="parallel-qsp"></a>

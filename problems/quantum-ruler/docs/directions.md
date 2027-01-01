@@ -33,7 +33,7 @@ $$
 $$D_3\le B_3(k)=\frac{k+4}{3}-\frac{2[k\ {\rm odd}]}{3k}\quad(k\ge2),
 \qquad B_3(1)=2/3.$$
 
-Square brackets denote an indicator, one if the condition holds and zero otherwise. The strict inequality $D_p>B_p(k)$ forces depth at least $k+1$. All three caps increase with $k$. For a general positive direction matrix with ordered eigenvalues $a\ge b\ge c\ge0$ adding to one, use
+Square brackets denote an indicator, one if the condition holds and zero otherwise. The strict inequality $D_p>B_p(k)$ forces depth at least $k+1$. The bounds are nondecreasing in $k$. For a factor entirely included in the measurement, replace $B_3(3)$ by two using the [centered trimer bound](#why-the-spin-trace-can-skip-depth-three). For a general positive direction matrix with ordered eigenvalues $a\ge b\ge c\ge0$ adding to one, use
 
 $$(a-b)B_1+2(b-c)B_2+3c B_3.$$
 
@@ -77,9 +77,23 @@ For positive cosines drop the last negative term in the equality, and for negati
 
 This proves the stated ceiling for all $n\ge2$. A pure single spin has summed variance $3/4-1/4=1/2$, giving $2/3$ per site. Take the site-weighted average over factors, then the ensemble average. The proof also bounds the expected factor size seen by a uniformly chosen site from below by $3D_3-4$ or $2D_2-2$ respectively.
 
+### Why the spin trace can skip depth three
+
+The uncentered calculation gives $19/9$ for three sites. For a complete three-site factor we can do better by subtracting the unavoidable local means. The result is that **a normalized trace strictly larger than two forces a factor of at least four spins**, at arbitrary spatial phases. A product of singlet pairs at opposite phases attains two. The jump is specific to the equally weighted three-axis response.
+
+Here is the main step of the [trimer proof](../paper/scan.tex). For a pure trimer write $s_i=\langle{\bf S}_i\rangle$, $C_{ij}=\langle{\bf S}_i\cdot{\bf S}_j\rangle-s_i\cdot s_j$ and $c_{ij}=\cos(\theta_i-\theta_j)$. The six variances sum to
+
+$$V=9/4-\sum_i |s_i|^2+2\sum_{i<j} c_{ij} C_{ij}.$$
+
+The connected correlations lie in $[-3/4,1/4]$. When their signs cannot be aligned by site signs, the pair bounds and total spin give $V\le17/4$. Otherwise the maximum is bounded by a signed sum of three spins. The nontrivial choice has one minus sign. Couple the first two spins to spin one, then couple to the third. A rotation aligns the projected spin-half doublet with the positive magnetic axis. Subtracting a free offset $h$ in this direction and diagonalizing the two-dimensional block gives the exact maximum over pure trimers,
+
+$$\min_{0\le h\le1/2}\left[13/4-h+h^2+\sqrt{9/4-2h+4h^2}\right]=4.4507437\ldots < 9/2.$$
+
+After multiplication by $4/9$ this is strictly below two. Convexity of Fisher information and additivity in pure products now give $B_3(3)=2$ for the full-system question. If a fourth site outside the region can purify the trimer, the rotation step need not work. In that case retain $19/9$.
+
 ### Spatial selection by averaging
 
-Suppose spatial phases can be varied by regional shifts with $\mathbb E e^{i(\phi_r-\phi_s)}=0$ for every distinct pair of regions, with no aliases. For example a complete, uniform discrete Fourier average transverse to a family of parallel chains does this for different chains. The same direction matrix and the same longitudinal kernel must be used throughout the average. Apply convexity first, then average the pure variances. All cross-region terms vanish. The proof now applies to **the intersection of each factor with each region**, even if other sites in the factor belong to other regions. One-site intersections can be mixed, so use $B_3(1)=1$ for this version.
+Suppose spatial phases can be varied by regional shifts with $\mathbb E e^{i(\phi_r-\phi_s)}=0$ for every distinct pair of regions, with no aliases. For example a complete, uniform discrete Fourier average transverse to a family of parallel chains does this for different chains. The same direction matrix and the same longitudinal kernel must be used throughout the average. Apply convexity first, then average the pure variances. All cross-region terms vanish. The proof now applies to **the intersection of each factor with each region**, even if other sites in the factor belong to other regions. One-site and three-site intersections can be mixed. Use $B_3(1)=1$ and $B_3(3)=19/9$ for this version.
 
 Consequently a sufficiently high transverse average can guarantee at least $k+1$ spins of one factor on the **same chain**, spanning at least $k$ steps on a line. For ordered sites of a large ring take the shortest containing interval. There is no assertion that every intervening spin belongs to the factor. Without this averaging, a large factor could instead spread between many chains. The record field `intersection_if_dephased` is the conditional intersection test. A narrow transverse cut in a neutron experiment does not justify it.
 

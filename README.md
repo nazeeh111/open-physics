@@ -12,7 +12,11 @@ At 70 mK in the **ideal zero-field model of DIMPY**, every nearest-neighbor pair
 
 A second [paper by Nazeeh Abdul-Hadi](problems/quantum-ruler/docs/bonds.pdf) asks how many of the same copper bonds must lose entanglement on warming. A falling average can leave every entangled bond entangled. The paper identifies the extra measurement that would settle the difference.
 
-[Reproduce the calculations](problems/quantum-ruler/docs/reproduce.md) · [Experimental sources](problems/quantum-ruler/docs/evidence.md) · [LaTeX and arXiv source archives](problems/quantum-ruler/paper/README.md) · [Offline instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.6.0)
+**Can every triple miss a large entangled group?** In a [28-spin thermal example](problems/quantum-ruler/docs/cut.pdf), every three-site measurement agrees with a single preparation of independent spins. Yet the dynamical response requires a group with at least three spins on each side of the cut. [Test both sides](https://nazeeh111.github.io/quantum-ruler/#both-sides).
+
+**What does the neutron scan settle?** A [68-point copper nitrate analysis](problems/quantum-ruler/docs/scan.pdf) brackets the calibration needed to rule out explanations built entirely from groups of up to three spins. The reported uncertainty leaves the material question open. [Vary the gain and resolution](https://nazeeh111.github.io/quantum-ruler/#line-scan).
+
+[Reproduce the calculations](problems/quantum-ruler/docs/reproduce.md) · [Experimental sources](problems/quantum-ruler/docs/evidence.md) · [LaTeX and arXiv source archives](problems/quantum-ruler/paper/README.md) · [Offline instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.7.0)
 
 **[Can a magnet remember a qubit?](problems/quantum-magnet/README.md)** A four-spin Ising ring takes 552 times longer to relax than a tetrahedral memory. After 40 time units the tetrahedron recovers a Bell overlap of 0.992586. Every encoding and readout on the ring scores at most one half plus $3.19\times10^{-18}$. [Run the comparison](https://nazeeh111.github.io/open-physics/quantum-magnet/#view=match) or [read the proof](problems/quantum-magnet/paper/criterion.pdf#page=19). In three dimensions the [main preprint](problems/quantum-magnet/paper/screening.pdf) rules out stretched exponential storage for periodic commuting Pauli crystals under specified thermal noise. The general question remains open.
 
@@ -294,7 +298,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
-- `problems/quantum-ruler/` contains the [spatial entanglement instrument](problems/quantum-ruler/README.md), two preprints, eleven material studies and the numerical proofs.
+- `problems/quantum-ruler/` contains the [spatial entanglement instrument](problems/quantum-ruler/README.md), four preprints, eleven material studies and the numerical proofs.
 - [Quantum magnet](problems/quantum-magnet/README.md) studies passive quantum memory in three dimensions, with [interactive figures](https://nazeeh111.github.io/open-physics/quantum-magnet/), [reproducible simulations](problems/quantum-magnet/REPRODUCE.md), Lean proofs of selected steps and arXiv source bundles.
 - [`problems/kelvin/`](problems/kelvin/README.md) holds Kelvin Atlas, the all-frequency comparison, finite-perimeter bounds and reproducible certificates.
 - [Saari’s conjecture](problems/saari/README.md) includes the proposed spatial four-body proof, a validated near miss, exact algebraic calculations and Lean 4 theorems.

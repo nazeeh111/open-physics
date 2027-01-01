@@ -23,6 +23,10 @@ def cap(k, axes, regional=False):
         return Q(k+2,2)-Q(k%2,2*k)
     if k==1 and not regional:
         return Q(2,3)
+    # Pure trimers cannot outperform singlet pairs in the spin trace.
+    # A trimer with an external purifying system needs the old ceiling.
+    if k==3 and not regional:
+        return Q(2)
     return Q(k+4,3)-Q(2*(k%2),3*k)
 
 

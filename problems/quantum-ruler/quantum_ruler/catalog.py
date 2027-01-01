@@ -9,7 +9,7 @@ from .diamond import study as register_study, OBS
 from .moments import study as orbital_study
 from . import bridges, sweep, echo, isotope, gradient, blind, valence, routing, order, order_counts
 from .twists import anisotropic
-from . import pair_map,hot_legs,field_filter,pair_heat,copper_series,pair_change,entropy_paths,levels,vanadate
+from . import cut,pair_map,hot_legs,field_filter,pair_heat,copper_series,pair_change,entropy_paths,levels,vanadate
 from .geometry import pair_bounds, DATA, dimpy, down, up, max_covered_ratio, cost_floor, at, LEFT, RIGHT
 from .matching import matching
 from .plane import cftd
@@ -107,6 +107,7 @@ def reporting(archive=None):
         cuts=[copper_row(Q('.4'),Q(s)) for s in ('1/2','3/5','3/4','9/10','1')],
         bridges=bridges.study(),
         pair_map=pair_map.study(),
+        cut=cut.study(),
         hot_legs=hot_legs.study(),
         entropy=entropy_paths.study(),
         levels=levels.study(),
@@ -136,6 +137,8 @@ def reporting(archive=None):
         result['sources'][key]=result[key]['inputs']['sources']
     result['sources']['echo']=result['echo']['source']['sources']
     if archive:
+        from . import scan_archive
+        result['line_scan']=scan_archive.study(archive)
         result['archive'] = run_archive(Path(archive),C)
         result['temperature_series']=copper_series.study(archive)
         result['pair_change']=pair_change.study(archive)

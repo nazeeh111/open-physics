@@ -145,7 +145,7 @@ class Pages:
                 if min(x+w,u+b)>max(x,u)+.5 and abs(y-v)<.82*min(s,t):
                     raise ArithmeticError(('overlap',self.i,a,c))
         self.ln(L,746,RX,746)
-        self.tx(L,765,'Measurement guide     /     v'+__version__+'     /     31 December 2026',8.4,REG,GRAY)
+        self.tx(L,765,'Measurement guide     /     v'+__version__+'     /     1 January 2027',8.4,REG,GRAY)
         self.tx(RX,765,f'{self.i:02d}    /    {TOTAL}',8.7,BOLD,INK,'right')
         self.c.showPage()
 

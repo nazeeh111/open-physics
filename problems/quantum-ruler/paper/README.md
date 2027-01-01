@@ -2,6 +2,18 @@
 
 **Nazeeh Abdul-Hadi** · [Open Physics](https://github.com/nazeeh111/open-physics) · [Reproduction guide](../docs/reproduce.md)
 
+## Counting spins on both sides of an entanglement cut
+
+[Read the paper](../docs/cut.pdf) · [Inspect the source](cut.tex) · [Download the arXiv source archive](arxiv/cut.tar.gz)
+
+The sharp contrast bound counts how many sites a single factor has to visit on **each** side. In a thermal family, all triples admit the same preparation using independent spins. A sum of fourth-order correlators excludes separate sides. The dynamic response requires a group that grows with system size. [Inspect the numerical control](../docs/cut.md) · [Try the measurement](https://nazeeh111.github.io/quantum-ruler/#both-sides)
+
+## A four-spin threshold for neutron spectroscopy with uncertain calibration
+
+[Read the paper](../docs/scan.pdf) · [Inspect the source](scan.tex) · [Download the arXiv source archive](arxiv/scan.tar.gz)
+
+A bound for factors of up to three spins holds at arbitrary Fourier phases. The paper applies it to a processed copper nitrate scan. An independent-dimer spectrum and a four-spin exclusion bracket the calibration threshold under explicit resolution and error hypotheses. The present calibration leaves the material question open. [Test the measured points](../docs/scan.md) · [Inspect the feasibility checks](../reports/copper-scan.json)
+
 ## Nearest-neighbor concurrence and a 193-rung bound on entanglement structure in a spin ladder
 
 [Read the paper](../docs/quantum-ruler.pdf) · [Inspect the source](quantum-ruler.tex) · [Download the arXiv source archive](arxiv/quantum-ruler.tar.gz)
@@ -16,13 +28,13 @@ A decrease in mean concurrence can leave the entire set of entangled pairs uncha
 
 ## Build
 
-Each gzip-compressed tar archive contains one LaTeX file at its root. Figures and bibliography are part of that file. Both papers use `amsart`, Latin Modern, AMS mathematics, `mathtools`, `booktabs`, `microtype`, `geometry`, TikZ and `hyperref`. A full TeX Live installation supplies these packages. No shell escape, external images, generated bibliography, online service or local style file is required.
+Each gzip-compressed tar archive contains one LaTeX file at its root. Figures and bibliography are part of that file. All four papers use `amsart`, Latin Modern, AMS mathematics, `mathtools`, `booktabs`, `microtype`, `geometry`, TikZ and `hyperref`. A full TeX Live installation supplies these packages. No shell escape, external images, generated bibliography, online service or local style file is required.
 
 Run from the project root.
 
 ```sh
 python3 -S -m tools.manuscripts
-python3 -S -m tools.manuscripts --only bonds
+python3 -S -m tools.manuscripts --only scan
 ```
 
 The checker compares the source in each archive with the readable file, runs pdfLaTeX three times in a fresh directory and rejects unresolved references, missing glyphs, box warnings and other build diagnostics. With the same TeX stack, `--match` also compares the resulting PDFs byte for byte. The reference build used pdfTeX 1.40.29 from TeX Live 2026. Different versions can produce different binary digests. To refresh the papers after a deliberate edit, `--write` requires two independent builds to agree.

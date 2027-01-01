@@ -42,7 +42,7 @@ def replay(data):
                     continue
                 if a[key]!=value:
                     raise ArithmeticError((d,key,a[key],value))
-    if len(kinds)!=5 or min(kinds.values())<20:
+    if len(kinds)!=7 or min(kinds.values())<20:
         raise ValueError("incomplete browser cross-check")
     print("PASS",sum(kinds.values()),"browser records against Python",dict(kinds))
 

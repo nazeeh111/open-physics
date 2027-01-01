@@ -4,7 +4,7 @@
 
 Quantum Ruler tests which arrangements of entanglement a measurement can rule out. It lets each group of spins have an arbitrary internal quantum state. The groups can change between preparations and share unlimited classical correlations.
 
-[Explore the two-spin map](https://nazeeh111.github.io/quantum-ruler/#pair-map) · [Read the ladder paper](docs/quantum-ruler.pdf) · [Read the heating paper](docs/bonds.pdf) · [Download the instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.6.0)
+[Explore the two-spin map](https://nazeeh111.github.io/quantum-ruler/#pair-map) · [Read the ladder paper](docs/quantum-ruler.pdf) · [All four preprints](paper/README.md) · [Download the instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.7.0)
 
 [![One bond versus at least 193 complete rungs in the ideal zero-field ladder at 70 mK. The two circled spins are separable after tracing out the others.](docs/two-ranges.svg)](https://nazeeh111.github.io/quantum-ruler/#pair-map)
 
@@ -26,14 +26,32 @@ python3 -S -m quantum_ruler analyze examples/unknown.json
 
 The first pair is **separable**, the second **entangled** and the direct peak test **unresolved**. [Reproduce the numerical proof](docs/reproduce.md) · [Check the evidence ledger](docs/evidence.md) · [Open the measurement guide](docs/measurements.pdf) · [Browse all materials](#the-atlas)
 
+## Two tests that go beyond pairs
+
+**What can a 68-point neutron scan decide?** In [copper nitrate](https://nazeeh111.github.io/quantum-ruler/#line-scan), the assumed energy resolution conflicts with two triples of readings. Their only common point is row 3. Allow one arbitrary row and three listed errors elsewhere. At a calibration gain of **0.8894**, independent dimers can explain all 67 retained points. At **0.8898** or higher, the [matched three-axis test](docs/scan.md) forces at least four spins in one group. The archived scale uncertainty spans both possibilities. Allowing each energy to move by 0.0015 meV raises the sufficient gain to 0.928.
+
+**How many spins must meet across a cut?** The [two-sided test](https://nazeeh111.github.io/quantum-ruler/#both-sides) counts the minimum number of spins from each side in the same group. In a 28-spin thermal example every triple agrees with one fully separable preparation. The dynamical response still requires at least **three spins on each side**. The [proof](docs/cut.md) extends this separation to arbitrarily large groups and specifies an experiment for the two legs of DIMPY. The example is a simulation.
+
+Check both results from the source directory.
+
+```sh
+python3 -S -m quantum_ruler verify examples/scan.json reports/scan.json
+python3 -S -m quantum_ruler verify examples/cut.json reports/cut.json
+python3 -S -m quantum_ruler cut-family --m 32
+```
+
+[Reconstruct every point from the original table](docs/scan.md#reproduce-the-result) · [Inspect the calibration alternatives](reports/copper-scan.json) · [See why an even-channel upper bound matters](examples/even-total.json)
+
 ## Preprints by Nazeeh Abdul-Hadi
 
 | Paper | Read | Inspect or rebuild |
 |---|---|---|
+| Counting spins on both sides of an entanglement cut | [PDF · 8 pages](docs/cut.pdf) | [LaTeX](paper/cut.tex) · [arXiv source](paper/arxiv/cut.tar.gz) |
+| A four-spin threshold for neutron spectroscopy with uncertain calibration | [PDF · 10 pages](docs/scan.pdf) | [LaTeX](paper/scan.tex) · [arXiv source](paper/arxiv/scan.tar.gz) |
 | Nearest-neighbor concurrence and a 193-rung bound on entanglement structure in a spin ladder | [PDF · 19 pages](docs/quantum-ruler.pdf) | [LaTeX](paper/quantum-ruler.tex) · [arXiv source](paper/arxiv/quantum-ruler.tar.gz) |
 | How many bonds lose entanglement on heating? | [PDF · 9 pages](docs/bonds.pdf) | [LaTeX](paper/bonds.tex) · [arXiv source](paper/arxiv/bonds.tar.gz) |
 
-These are AI-assisted research preprints for independent scrutiny. Both [source archives](paper/README.md) compile offline with a standard TeX Live installation. No external peer review is claimed.
+These are AI-assisted research preprints for independent scrutiny. All four [source archives](paper/README.md) compile offline with a standard TeX Live installation. No external peer review is claimed.
 
 ## Which bonds must lose entanglement as a crystal warms?
 
@@ -57,7 +75,7 @@ A falling signal alone cannot establish loss. Match the **same physical bonds** 
 | [KYbSe₂ and RbYbSe₂](docs/levels.md) | Can any fixed displacement retain an entangled average pair? | Entropy plateau with explicit allowance for other crystal-field levels |
 | [BaNa₂Cu(VO₄)₂](docs/vanadate.md) | Which chain averages must change? | Low-temperature exchange and high-temperature entropy sensitivities with a separate heat audit |
 | [KCuF₃](docs/evidence.md) | Group size and diameter from a neutron peak | Corrected reported Fisher density with normalization sensitivity |
-| [Copper nitrate](docs/matching.md) | Pair bounds and [four-site change](docs/bridges.md) | Two replayed tables, bond fits, magnetic work estimate and conditional thermal models |
+| [Copper nitrate](docs/matching.md) | Pair bounds and [four-site change](docs/bridges.md) | [68-point scan](docs/scan.md), seven temperatures, bond fits, magnetic work estimate and thermal models |
 | [CFTD](docs/plane.md) | Do arbitrarily long nonbranching groups suffice? | Conditional exchange models at 1.5, 1.9 and 8 K |
 
 The [source ledger](docs/evidence.md) separates published measurements, assumptions, fitted models and simulations. No neutron facility event data were reduced here.
@@ -179,7 +197,7 @@ A complementary [probe search](docs/probes.md) chooses weights to detect a speci
 
 ## Run the instrument
 
-Open [atlas/index.html](atlas/index.html) from a checkout or use the single-file download. Fourteen calculators cover parity channels, bond averages, Fisher density, two four-spin tests, carbon and nitrogen repeats, phase tags, a hidden-pattern sign score, original pair order, joint counts, cycles, entropy and heat integrals. The atlas runs offline. External sources require a connection.
+Open [atlas/index.html](atlas/index.html) from a checkout or use the single-file download. Fifteen calculators cover parity channels, group counts across a cut, bond averages, Fisher density, two four-spin tests, carbon and nitrogen repeats, phase tags, a hidden-pattern sign score, original pair order, joint counts, cycles, entropy and heat integrals. The atlas runs offline. External sources require a connection.
 
 From a checkout with Python 3.10 or later, these commands need no installation.
 
