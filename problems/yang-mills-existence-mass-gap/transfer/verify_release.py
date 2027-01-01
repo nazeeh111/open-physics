@@ -7,6 +7,7 @@ from pathlib import Path, PurePosixPath
 from hashlib import sha256
 from io import BytesIO
 from zipfile import ZipFile
+import ast
 import json
 import re
 
@@ -38,6 +39,11 @@ def main():
         h,name=row.split('  ',1)
         need(name not in records and digest(name)==h,name)
         records[name]=h
+    # An internally consistent manifest could still omit an entry point.
+    essential={'checks/run.py','sources/PINS','formal/verify.py','formal/lakefile.toml',
+               'formal/lean-toolchain','formal/lake-manifest.json','paper/build.sh',
+               'paper/package.py','paper/check.py','paper/collect.py','verify_release.py'}
+    need(essential <= records.keys(),('missing replay inputs',sorted(essential-set(records))))
     print('Checked',len(records),'manifest entries.')
     builds=record('evidence/papers/render.json')
     need(set(builds)=={p.stem for p in (root/'paper').glob('*.tex')},'missing paper')
@@ -72,6 +78,14 @@ def main():
     verified=set()
     reports=report_sources(a,verified)
     need(set(a['modules'])=={Path(f).stem for f in verified},'Lean module list')
+    declarations={}
+    for node in ast.parse(local('formal/verify.py').read_text()).body:
+        if isinstance(node,ast.Assign) and len(node.targets)==1:
+            key=getattr(node.targets[0],'id',None)
+            if key in {'modules','required'}:
+                declarations[key]=ast.literal_eval(node.value)
+    need(declarations['modules']==a['modules'],'checker differs from module record')
+    need(declarations['required'] <= reports,'checker requires unreported declarations')
     need('Challenge.growing_windows' in reports,'finite windows')
     need({'Challenge.one_level','YangMills.Refinement.promote',
           'YangMills.Pinning.exchange','YangMills.Repair.event'} <= reports,

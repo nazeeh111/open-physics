@@ -1,0 +1,956 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.11in,vmargin=1.06in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Mint}{HTML}{DDF1EC}
+\definecolor{Sand}{HTML}{F8EADB}
+\definecolor{Mist}{HTML}{E4ECF3}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={The first positive block near complete dephasing},
+pdfauthor={Open Physics},
+pdfsubject={Coherent information of independent Pauli channels near complete dephasing},
+pdfkeywords={quantum capacity, coherent information, Pauli noise, block length}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{Ink}{\textbf{#1}}\enspace}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\title[The first positive block near complete dephasing]{The first positive block\\near complete dephasing}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{Coherent information, Pauli channels, quantum capacity, block length}
+\begin{document}
+\begin{abstract}
+A qubit suffers a bit flip with probability $q$. The difference
+between the probabilities of no error and of a pure phase flip is
+at most a constant times $\sqrt q$. We prove that positive coherent
+information requires at least a constant times $1/q$ uses, even with
+arbitrary entangled inputs and even if one Pauli error is absent.
+The proof also covers unequal channels, with the expected number of
+bit flips replacing $nq$. A bound on the receiver alone handles a
+singularity present for every mixed input on the rank-three face.
+At squared probability difference $7.4q$ a repetition code succeeds
+at length $\lceil 1/q\rceil$ for all sufficiently small $q$,
+so the order is sharp.
+\end{abstract}
+\maketitle
+
+\section{How long can a positive answer take?}\label{sec:intro}
+
+For a channel $\N$, let $\ell(\N)$ be the first block length $n$
+at which some input $\rho$ has positive coherent information,
+\[
+ I_c(\rho,\N^{\otimes n})
+   =S(\N^{\otimes n}(\rho))-S((\N^c)^{\otimes n}(\rho)).
+\]
+Here $\N^c$ is the complementary channel to the environment and
+$S(D)=-\tr D\ln D$ is the entropy in nats. Set $\ell=\infty$ if
+there is no such block. Finiteness of $\ell$ is equivalent to positive
+unassisted quantum capacity by the coding theorem~\cite{Devetak}.
+A positive test certifies existence of a rate. Reliable communication
+can require much longer codes.
+
+Consider a Pauli channel $N(q,b,c)$ with probabilities
+\begin{equation}\label{eq:law}
+ (\pi_I,\pi_X,\pi_Y,\pi_Z)
+   =\tfrac12(p+b,\ q+c,\ q-c,\ p-b),\qquad p=1-q .
+\end{equation}
+Thus $q$ is the total probability of flipping a computational bit,
+$b=\pi_I-\pi_Z$ measures the imbalance between the two errors that
+preserve it, and $c=\pi_X-\pi_Y$ divides the flips between $X$ and $Y$.
+We take $0<q<1/2$, $|b|\le p$ and $|c|\le q$. If $b^2\le Kq$ for
+fixed $K$, the channel approaches complete dephasing as $q$ decreases
+to zero.
+
+\begin{theorem}[Expected number of flips]\label{th:main}
+For every finite $K>0$ there is $h_K>0$ with the following property.
+Use independent channels $N(q_a,b_a,c_a)$, $1\le a\le n$, with
+$b_a^2\le Kq_a$ and $|c_a|\le q_a$. If
+\[
+                  h=\sum_{a=1}^n q_a\le h_K ,
+\]
+then every mixed input has strictly negative coherent information.
+The maximum is zero, attained by every pure input.
+\end{theorem}
+
+\begin{corollary}[Sharp order]\label{cor:order}
+Fix $K\ge37/5$ and let $b=\sqrt{Kq}$. Uniformly for $|c|\le q$
+and all sufficiently small positive $q$,
+\begin{equation}\label{eq:order}
+ \boxed{\quad h_K/q<\ell(N(q,b,c))\le\lceil1/q\rceil .\quad}
+\end{equation}
+The same bounds hold if inputs are restricted to normalized
+rank-two projections.
+\end{corollary}
+
+The lower bound follows from Theorem~\ref{th:main}. Section~\ref{sec:upper}
+proves the upper bound with two orthogonal product words. In particular,
+the order $1/q$ already occurs at $c=q$, where the channel applies only
+$I,X,Z$. We do not determine the leading constant.
+
+\lead{Prior results.}
+Cubitt and collaborators~\cite{Cubitt} showed that the length needed
+to see positive capacity can be unbounded. Bhalerao and
+collaborators~\cite{Bhalerao} proved this phenomenon for the qubit
+depolarizing channel near its threshold. Here the small parameter is
+the bit-flip probability near a different limiting channel.
+The dephasing appendix of~\cite{Parent} gives the inverse-length
+lower bound when $c=0$ and $q$ is the same at each site.
+Its comparison with classical uncertainty and its allocation of
+pairs to intermediate words motivate Sections~\ref{sec:classical}
+and~\ref{sec:inverse}. The estimate there uses an invertible joint
+output. At $c=q$ this hypothesis fails for every mixed input.
+The repetition calculation of~\cite{Words} gives a finite range for
+$K=7.5$. We derive its limit for unequal sites and certify a positive
+value at $K=7.4$.
+
+\lead{The unresolved sign.}
+At $c=q$, $b>0$, the environment can reproduce the receiver
+exactly when $b^2\le 2q-3q^2$. Indeed the normalized Choi state
+has eigenvalues~\eqref{eq:law}, a maximally mixed receiver
+marginal and zero determinant. Its symmetric extension criterion
+\cite{Chen} reduces to $\sum_i\pi_i^2\le1/2$. Such an extension
+is equivalent to simulating a second receiver from the environment,
+by uniqueness of isometric dilation. Above this boundary
+$\sqrt{\pi_I}>\sqrt{\pi_Z}+\sqrt{\pi_X}$.
+For instance $b^2=2q$ lies just above it, and
+Theorem~\ref{th:main} excludes every mixed input up to $h_2/q$ uses.
+Deciding whether the exclusion holds at \emph{every} length for
+even one fixed law in this region would go further. A zero-capacity
+example would give two zero-capacity qubit channels of positive
+joint capacity by the half-damping partner theorem of~\cite{Parent}.
+The order of quantifiers matters here. In~\eqref{eq:order} all
+fixed lengths eventually fail as $q$ decreases, even though every
+sufficiently small positive $q$ gives positive capacity.
+
+\section{A repetition code at one expected flip}\label{sec:upper}
+
+For this section allow the parameters to vary with the block.
+Assume that $\max_a q_a\to0$, $b_a^2\le Kq_a$, and
+\[
+     \sum_a q_a\longrightarrow \mu>0,\qquad
+     \sum_a b_a^2\longrightarrow \nu .
+\]
+A fair label $L$ selects either the positive or the negative
+$X$ eigenstate, repeated at every site. Denote the receiver
+and environment by $B$ and $E$. Each word by itself gives
+equal marginal entropies. Hence the coherent information of
+their equal mixture is $H(L\mid E)-H(L\mid B)$.
+
+\begin{proposition}\label{prop:limit}
+The coherent information of this rank-two input tends to
+\begin{equation}\label{eq:limit}
+ \Phi(\mu,\nu)=g(e^{-2\mu})-
+ \int_0^\infty\frac{e^{-\nu(1+u^2)/2}}
+                     {(1+u^2)\cosh(\pi u/2)}\,du ,
+ \qquad
+ g(z)=\tfrac12\sum_{\pm}(1\pm z)\ln(1\pm z).
+\end{equation}
+In particular $\Phi(1,37/5)>16\cdot 10^{-6}$ nats.
+\end{proposition}
+
+\begin{proof}
+In the environment the error labels $\{I,X\}$ and $\{Z,Y\}$
+form two orthogonal flags. The first preserves the $X$ eigenstate
+up to phase. The second interchanges the eigenstates up to phase.
+Their probabilities are independent of $L$. Conditioned on a flag
+the environment states for the two labels are pure, with overlap
+moduli
+\[
+    \frac{|\pi_I-\pi_X|}{\pi_I+\pi_X},\qquad
+    \frac{|\pi_Z-\pi_Y|}{\pi_Z+\pi_Y}.
+\]
+Each is $1-O_K(q_a)$ and the flag average is exactly $1-2q_a$
+for small $q_a$. Let $U$ be their product over the independent flags.
+Then $\E U\to e^{-2\mu}$ and $\operatorname{Var}U\to0$.
+Indeed the second moment of a single factor is
+$1-4q_a+O_K(q_a^2)$ and $\sum_a q_a^2\to0$.
+The eigenvalues of the conditional average state are
+$(1\pm U)/2$, padding by a zero if the span is one-dimensional.
+Consequently $H(L\mid E)=\E g(U)$
+tends to the first term of~\eqref{eq:limit}.
+
+The receiver sees independent binary errors in the $X$ basis
+with biases $t_a=b_a+c_a$. Put $\alpha_a=\atanh t_a$.
+Relative to independent fair signs $\epsilon_a$, the likelihood
+of either label is $\prod_a\sqrt{1-t_a^2}$ times
+$\exp(\pm\sum_a\alpha_a\epsilon_a)$. By symmetry
+\[
+ H(L\mid B)=\prod_a\sqrt{1-t_a^2}\,
+   \E f\left(\sum_a\alpha_a\epsilon_a\right),
+ \qquad f(x)=e^x\ln(1+e^{-2x}).
+\]
+Integration by parts and the beta integral give
+\[
+ \int_{\mathbb R} e^{-\ii u x} f(x)\,dx
+  =\frac1{1-\ii u}\int_0^\infty\frac{v^{(1-\ii u)/2-1}}{1+v}\,dv
+  =\frac{\pi}{(1-\ii u)\cosh(\pi u/2)} .
+\]
+Fourier inversion cancels the odd imaginary part.
+Since $\sum_a t_a^2\to\nu$ and $\max_a|t_a|\to0$,
+the prefactor tends to $e^{-\nu/2}$ and
+$\prod_a\cos(\alpha_a u)\to e^{-\nu u^2/2}$ at each $u$.
+Dominated convergence gives the integral in~\eqref{eq:limit}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=15.3cm,y=.071cm]
+ \fill[Mint] (.88,0) rectangle (1.60,30);
+ \fill[Sand] (.88,-25) rectangle (1.60,0);
+ \foreach \y in {-20,-10,10,20,30}{
+  \draw[Ink!12] (.88,\y)--(1.60,\y);
+  \node[anchor=east,Ink,font=\footnotesize] at (.88,\y){$\y$};
+ }
+ \draw[Ink!63] (.88,0)--(1.60,0);
+ \node[anchor=east,Ink,font=\footnotesize] at (.88,0){$0$};
+ \foreach \x in {0.9,1.0,1.1,1.2,1.3,1.4,1.5,1.6}{
+  \draw[Ink!40] (\x,-25)--(\x,-26);
+  \node[anchor=north,Ink,font=\footnotesize] at (\x,-26){$\x$};
+ }
+ \node[anchor=south west,Ink,font=\footnotesize] at (.88,30)
+   {Coherent information per block, in millionths of a nat};
+ \node[anchor=north,Ink,font=\footnotesize] at (1.24,-33)
+   {Expected number of bit flips $\mu$};
+ \draw[Sea,very thick,line join=round] plot[smooth] coordinates {
+ (0.88,-21.8887) (0.90,-8.3180) (0.92,2.2625) (0.94,10.3284)
+ (0.96,16.2909) (0.98,20.5050) (1.00,23.2759) (1.02,24.8659)
+ (1.04,25.4992) (1.06,25.3671) (1.08,24.6320) (1.10,23.4314)
+ (1.12,21.8813) (1.14,20.0785) (1.16,18.1037) (1.18,16.0239)
+ (1.20,13.8937) (1.22,11.7575) (1.24,9.6510) (1.26,7.6021)
+ (1.28,5.6327) (1.30,3.7590) (1.32,1.9929) (1.34,0.3424)
+ (1.36,-1.1876) (1.38,-2.5947) (1.40,-3.8788) (1.42,-5.0413)
+ (1.44,-6.0850) (1.46,-7.0138) (1.48,-7.8325) (1.50,-8.5461)
+ (1.52,-9.1606) (1.54,-9.6817) (1.56,-10.1155) (1.58,-10.4683)
+ (1.60,-10.7461)};
+ \draw[Ink,densely dashed] (1,-25)--(1,23.2759);
+ \fill[Ink] (1,23.2759) circle (2.2pt);
+ \node[anchor=west,Ink,font=\footnotesize] at (1.006,-15) {One expected flip};
+ \node[anchor=east,Sea,font=\footnotesize] at (1.595,22) {Positive for this code};
+ \node[anchor=east,Clay,font=\footnotesize] at (1.595,-19) {Negative for this code};
+\end{tikzpicture}
+\caption{The limiting value $\Phi(\mu,7.4\mu)$ for the two repeated
+words. The curve is numerical. At the marked point the sign follows
+from rational bounds. A negative value concerns just this input.}
+\label{fig:limit}
+\end{figure}
+
+\lead{Certifying the sign.}
+The series of $g$ gives
+$g(e^{-2})\ge e^{-4}/2+e^{-8}/12>0.009185$, using $e<2.718282$.
+The integrand at $\nu=37/5$ decreases on $[0,\infty)$.
+On $[0,2]$ take left rectangles of width $1/4096$. At each
+left endpoint $u$ lower bound the two factors in the denominator
+of the reciprocal form of the integrand by
+\[
+ \sum_{j=0}^{32}\frac{[3.7(1+u^2)]^j}{j!},\qquad
+ \sum_{j=0}^{10}\frac{(3.14159 u/2)^{2j}}{(2j)!}.
+\]
+Keep the factor $1+u^2$ exact. The supplied integer calculation
+rounds each series term down recursively in units of $10^{-20}$
+and rounds the reciprocal product up in the same units.
+The integer sum of the $8192$ upper values is
+$3754280963434110541117$. On $[2,\infty)$ use
+$u^2\ge4+4(u-2)$ to bound the tail by $5/(74\cdot2^{18})$.
+Thus the integral is at most
+\[
+ \frac{3754280963434110541117}{4096\cdot10^{20}}
+   +\frac5{74\cdot 2^{18}}<0.009169 .
+\]
+Subtracting proves the strict margin.
+\end{proof}
+
+\begin{proof}[Upper bound in Corollary~\ref{cor:order}]
+With $n=\lceil1/q\rceil$ the limiting parameters are
+$\mu=1$ and $\nu=K$. The function $\Phi(1,\nu)$ increases in $\nu$.
+The limit applies along every choice $|c|\le q$, hence the
+conclusion is uniform. The two words are orthogonal.
+\end{proof}
+
+\section{What the diagonal blocks retain}\label{sec:classical}
+
+We turn to the lower bound. Write $\N=\bigotimes_a N(q_a,b_a,c_a)$.
+Throughout the proof $C$ denotes a positive finite constant depending
+only on $K$. It may increase from line to line. We take $h$
+sufficiently small in terms of $K$. In particular $p_a=1-q_a$
+and $p_*=\prod_a p_a$ are bounded away from zero.
+
+\lead{The reference.}
+Purify the input as
+$\sum_i\sqrt{r_i}\ket i\otimes e_i$, where $i$ ranges over binary
+words, $r$ is a probability law and the $e_i$ are unit vectors
+on a reference $R$. Restrict $R$ to the span of those with positive
+weights. At a zero weight take any unit vector in this span.
+We write
+\[
+ P_i=e_ie_i^*,\quad \delta_{ij}=1-|e_i^*e_j|^2,\quad
+ v(f)=\prod_{a\in f} q_a,\quad
+ w_f=\prod_{a\in f}q_a\prod_{a\notin f}p_a.
+\]
+Identify sets of positions with their binary masks. The sum $i+f$
+flips precisely those bits. Write $d(i,j)=|i+j|$ for Hamming
+distance. Empty products are one. A zero-over-zero term in a
+weighted sum is zero.
+
+Let $A$ be the joint output on the receiver and reference,
+$B=\tr_R A$, and $\Delta$ dephasing on the receiver. Then
+$I_c=S(B)-S(A)$. In receiver block notation
+\begin{equation}\label{eq:Ax}
+ A_x=A_{xx}=\sum_f w_f r_{x+f}P_{x+f}
+      =d_x\sigma_x,\qquad d_x=B_{xx},\qquad \tr\sigma_x=1 .
+\end{equation}
+All $A_x$ are positive definite on $R$. Upon observing a noisy
+classical word $x$, the remaining reference state is $\sigma_x$.
+With $Q_x$ a rank-one projection on a leading eigenvector put
+\[
+ Q=\bigoplus_x Q_x,\qquad \tau_x=1-\|\sigma_x\|_{\op},
+ \qquad \tau=\sum_xd_x\tau_x .
+\]
+Thus $\tau$ measures the mass outside a best reference line
+chosen separately at each word.
+
+\lead{A truncated entropy.}
+For $t\ge0$ and $M>0$ define
+\begin{align}
+ J_t&=\sum_xd_x
+    \sum_{\ell\in\operatorname{spec}\sigma_x}
+    \frac{\ell(1-\ell)}{(1+t)(1+t\ell)},\notag\\
+ \J(M)&=\int_0^M J_t\,dt
+   =\sum_x d_x\tr\sigma_x\big[\ln(1+M)I-\ln(I+M\sigma_x)\big].
+ \label{eq:truncated}
+\end{align}
+Eigenvalues are counted with multiplicity. At infinity this becomes
+$J=\sum_xd_x S(\sigma_x)$, and dephasing the receiver gives
+$S(\Delta B)-S(\Delta A)=-J$. For finite $M$ the logarithm in
+\eqref{eq:truncated} assigns bounded weight even to the smallest
+eigenvalues.
+
+\begin{theorem}[Uniform entropy estimate]\label{th:quantitative}
+Under the assumptions on the probabilities in
+Theorem~\ref{th:main}, let $L=\ln(1/h)$. For all sufficiently
+small $h$,
+\begin{equation}\label{eq:estimate}
+ I_c(\rho,\N)\ \le\
+ -\left(1-C\frac{\ln L}{L}\right)\J(1/h)
+\end{equation}
+uniformly over the input and the number of sites.
+The leading coefficient one is sharp.
+\end{theorem}
+
+Indeed for a single channel with $c=q$, $b=0$ and maximally
+mixed input, the coherent information is
+$\ln2-H(p/2,p/2,q)=-q\ln(1/q)+O(q)$.
+The matrices $\sigma_x$ have eigenvalues $p,q$, giving
+$\J(1/q)=q\ln(1/q)+O(q)$. Here $H$ is Shannon entropy in nats.
+For every mixed input the reference has dimension at least two,
+so \eqref{eq:Ax} makes $\J(1/h)$ strictly positive.
+Consequently Theorem~\ref{th:quantitative} implies
+Theorem~\ref{th:main}.
+
+\lead{Strategy.}
+An additive continuity bound could be much larger than $\J(1/h)$
+when the classical word almost determines the reference line.
+Instead we compare the gain from restoring the off-diagonal blocks
+to this same quantity. Three facts will matter. Uncertainty at
+intermediate words pays for interactions between distinct reference
+lines. A polynomial representation bounds the inverse of $B$
+even when $A$ is singular. Finally a resolvent identity allows
+the tail beyond a cutoff to be charged against $J$ with coefficient
+exactly one.
+
+\begin{lemma}[Uncertainty of a classical word]\label{lem:uncertainty}
+For $M\ge1$,
+\begin{equation}\label{eq:J}
+ \J(M)\ge \tau/8,\qquad
+ \J(M)\ge\frac{\ln(1+M)}2\sum_xd_x
+       \sum_{\ell\ \mathrm{nonleading}}\frac{\ell}{1+M\ell},
+ \qquad J_t\le\frac{2\tau}{1+t}.
+\end{equation}
+Define the weighted sum over ordered pairs
+\[
+ I_k=\sum_{d(i,j)=k}v(i+j)\min(r_i,r_j)\delta_{ij}.
+\]
+If $1\le M\le1/h$, then
+\begin{equation}\label{eq:pairs}
+ I_1\le C\J(M)/\ln(1+M),\qquad
+ I_k\le C h^{\lfloor k/2\rfloor}\tau\quad(k\ge2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the first two estimates in~\eqref{eq:J} keep the nonleading
+eigenvalues, each at most $1/2$, and integrate to $1$ or to $M$.
+For the last, use $1-\tr\sigma_x^2\le2\tau_x$.
+
+The quantities $\tau$ and $J_t$ are sums of homogeneous concave
+functions of the individual blocks $A_x$. For $J_t$ the summand is
+\[
+ d_x/(1+t)-\tr A_x^2(d_xI+tA_x)^{-1}.
+\]
+The trace subtracted here is convex by completing squares,
+as a supremum of linear functions. Thus the quantities are
+superadditive on each block, allowing us to divide its mass
+among pairs. For masses $u\ge v$ the smaller eigenvalue on the
+span of $uP_i+vP_j$, padded by zero if needed, lies between
+$v\delta_{ij}/2$ and $v$. This follows from the product
+$uv\delta_{ij}$ of the two eigenvalues.
+
+For an unordered edge differing at site $a$ assign the pair to
+its heavier endpoint $i$. Allocate $u=p_* r_i q_a/h$ of the clean
+term there and $v=p_*q_a r_j$ from the single flip. There is
+enough mass because $\sum_a q_a=h$. The smaller eigenvalue divided
+by $u+v$ is at most $h$. The second estimate in~\eqref{eq:J}
+on this pair therefore gives at least
+$v\delta_{ij}\ln(1+M)/8$. Sum over the edges.
+
+For distance $k\ge2$ split the difference set into its first
+$s=\lfloor k/2\rfloor$ positions $S$ and remaining $g=k-s$
+positions $T$. Assign the ordered pair to $x=i+S=j+T$.
+At that output allocate
+\[
+ \frac{p_*v(S)v(T)}{2h^g}r_i P_i
+       +\frac{p_*v(S)v(T)}{2h^s}r_j P_j .
+\]
+For fixed $x,i$, summing $v(T)$ over the possible choices gives
+at most $h^g$. For fixed $x,j$ the corresponding bound is $h^s$.
+The halves allow both roles. The smaller coefficient of $r_i,r_j$
+is $p_*v(i+j)/(2h^s)$. Superadditivity of $\tau$ and the
+two-line eigenvalue bound now give~\eqref{eq:pairs}.
+\end{proof}
+
+\section{A singular joint output and an invertible receiver}\label{sec:inverse}
+
+It suffices to prove~\eqref{eq:estimate} when $c_a=q_a$ at every
+site. Conjugating the input and output by opposite quarter turns
+about $Z$ interchanges $X$ and $Y$, giving the other endpoint.
+All intermediate channels are mixtures of these sitewise conjugates.
+For a fixed purification, coherent information is convex in the
+channel by concavity of conditional entropy. The input rotations
+multiply the $e_i$ by phases, leaving~\eqref{eq:Ax} unchanged.
+
+\lead{Why the joint output has a kernel.}
+At this endpoint every error string $E$ is a tensor product of
+$I,X,Z$ and satisfies $E^{\mathsf T}=E$. Write the purification as
+a matrix whose columns are indexed by a reference basis. For a mixed
+input take any two nonzero columns $u,v$. The vector with columns
+$\bar v,-\bar u$ in their places and zeros elsewhere is orthogonal
+to every error image, since $v^{\mathsf T}Eu-u^{\mathsf T}Ev=0$.
+Thus $A$ is singular, although every block of $\Delta A$ is
+invertible. We use the following estimate on $B$ instead.
+
+\begin{lemma}[An inverse bound at every word]\label{lem:receiver}
+For each center word $y$,
+\begin{equation}\label{eq:B}
+ B\succeq e^{-Ch}\sum_x 4^{-d(x,y)} d_x\ket x\bra x,
+ \qquad d_y(B^{-1})_{yy}\le1+Ch .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Conjugation by bit flips translates the center to zero. It suffices
+to prove the first inequality on pure inputs $u$ by linearity.
+For an output test vector $z$, form two multiaffine polynomials
+in variables $t_a$ with coefficients $u_i$ and $\overline z_i$
+on monomial $\prod_{a:i_a=1}t_a$. The expectation of the output
+on $z$ is the squared norm of the coefficient vector of their
+product for a tensor product of local Gram matrices. In degrees
+$0,1,2$ the matrix at one site, suppressing the site index, is
+\begin{equation}\label{eq:moment}
+ G=\begin{pmatrix}p&0&b\\0&q&0\\b&0&p\end{pmatrix}
+ \succeq\diag(p-2b^2/p,\ q,\ p/2).
+\end{equation}
+Indeed $I,Z$ give respectively the sum and difference of the
+degree-zero and degree-two coefficients, and $X$ gives the
+degree-one coefficient. The inequality follows from a two-by-two
+Schur complement and tensorizes by positivity.
+
+The diagonal form is integration of the squared modulus against
+a rotation-invariant finite measure on the complex plane. Its total
+mass and its second and fourth radial moments are the three displayed
+entries. For instance use mass $2q^2/p$ uniformly on the circle of
+squared radius $p/(2q)$ and put the remaining mass at zero. The
+remainder is nonnegative for small $h$.
+
+Integrate one coordinate at a time. For two linear polynomials
+with coefficients $z_0,z_1$ and $u_0,u_1$, the integral of the squared
+product is at least
+\[
+ (p-2b^2/p-4q^2/p)|z_0u_0|^2
+ +q|z_0u_1|^2+q|z_1u_0|^2+(p/4)|z_1u_1|^2 .
+\]
+The mixed term costs at most $2q|z_0u_0z_1u_1|$, bounded by
+$4q^2|z_0u_0|^2/p+p|z_1u_1|^2/4$.
+The coefficients at each step are scalar polynomials evaluated
+at the remaining coordinates. Relative to the classical transition
+weight we retain at least $1-Cq$ for output zero and $1/4$ for
+output one. Since $\prod_a(1-Cq_a)\ge e^{-C'h}$ for small $h$,
+iteration proves the first assertion. Invert it and take the
+entry at $y$ for the second.
+\end{proof}
+
+\subsection{A formula for the entropy gain}
+In products on the joint space, $B$ denotes $B\otimes I_R$.
+For $t>0$ use the Hilbert--Schmidt inner product and define
+\[
+ \M_t Z=BZ+tZA,\qquad
+ \|H\|_t^2=\langle H,\M_t^{-1}H\rangle,\quad
+ \|H\|_L^2=\tr H^* B^{-1}H,\quad
+ \|H\|_R^2=\tr H A^+ H^* .
+\]
+The $R$ norm uses the inverse on the support and is used only for
+$H$ vanishing on $\ker A$. Completing squares gives
+\begin{equation}\label{eq:split}
+ \|H_1+H_2\|_t^2\le\|H_1\|_L^2+t^{-1}\|H_2\|_R^2 .
+\end{equation}
+Indeed maximize $2\operatorname{Re}\langle H_1+H_2,Z\rangle-
+\langle Z,\M_t Z\rangle$, allowing separate optimizers for the
+left and right multiplication terms.
+
+Define block diagonal matrices $Z,U,W$ by
+\begin{equation}\label{eq:Z}
+ \alpha=(1+t)^{-1},\quad Z_x=\sigma_x(I+t\sigma_x)^{-1},
+ \quad U=I-tZ-\alpha I,\quad W=Z-\alpha Q .
+\end{equation}
+Then
+\begin{align}
+ I_c&=-J+\int_0^\infty\|\psi\|_t^2\,dt,\label{eq:residual}\\
+ \psi&=A-\M_t Z=U(A-\Delta A)-(B-\Delta B)W+\alpha H,\notag\\
+ H&=(A-\Delta A)-(B-\Delta B)Q .\notag
+\end{align}
+To verify the first identity, expand between the eigenbases of
+$B$ and $A$. Integrating
+$\langle A,\M_t^{-1}A\rangle-1/(1+t)$ gives
+$\tr A(\ln A-\ln B)=I_c$, with zero eigenvalues contributing zero.
+The dephased optimizer is $Z$. At this optimizer the linear and
+quadratic terms see only diagonal blocks, so completing squares
+gives the gain over $-J$. The second identity follows by expansion.
+
+\subsection{Grouping by actual bit flips}
+For a mask $f$ let $V_f$ have one column per string $g$ on
+the unflipped sites $\bar f$. Its only possibly nonzero entry in
+block row $x$ is $\sqrt{r_i}e_i$ in column $x_{\bar f}$, where
+$i=x+f$. Define
+\[
+ \lambda_a=b_a/p_a,\qquad
+ K_f=\bigotimes_{a\notin f}
+ \begin{pmatrix}1&\lambda_a\\\lambda_a&1\end{pmatrix}.
+\]
+Conditioned on the flips, the remaining sites undergo independent
+phase noise. Thus
+\begin{equation}\label{eq:mask}
+ A=\sum_f w_f V_f K_f V_f^*,\qquad C_0=\sum_f w_f V_fV_f^*,
+ \qquad A_o=A-C_0,\quad A_d=C_0-\Delta A .
+\end{equation}
+In $A_o$ some unflipped sites differ. In $A_d$ only flipped sites
+differ. Write $B_o,B_d$ for their partial traces, and
+$H_o=A_o-B_oQ$, $H_d=A_d-B_dQ$.
+
+We use the two consequences
+\begin{align}
+ \|T\|_L^2&\le C\sum_{x,y}4^{d(x,y)}\|T_{xy}\|_{\HS}^2/d_x,
+ \label{eq:left}\\
+ \left\|\sum_f w_f T_f V_f^*\right\|_R^2
+ &\le\sum_f w_f\tr T_f K_f^{-1}T_f^* .\label{eq:right}
+\end{align}
+The first applies~\eqref{eq:B} at each column.
+For the second, write $A=VV^*$ with block columns
+$\sqrt{w_f}V_f K_f^{1/2}$. Then $V^*(VV^*)^+V$ is a projection.
+An analogous left estimate for $B$ uses every reference component
+of $V_f$. For every center $g$ on $\bar f$,
+\begin{equation}\label{eq:kernel}
+ K_f^{-1}\preceq C\diag_{g'}2^{d(g,g')},\qquad
+ ((K_f-I)K_f^{-1}(K_f-I))_{gg}\le Ch .
+\end{equation}
+For the first inequality conjugate each local inverse by the
+permutation translating $g$ to zero. The two-by-two inverse is
+at most $\diag(1+\lambda_a^2,2)/(1-\lambda_a^2)$ by completing
+a square. The product of the scalar costs is $e^{O_K(h)}$.
+For the second, expand the product to obtain
+$\prod_{a\notin f}(1-\lambda_a^2)^{-1}-1$.
+
+
+\section{Changes in the reference spectrum}\label{sec:spectrum}
+
+The first two parts of the residual in~\eqref{eq:residual}
+involve the reference eigenvalues. We first treat all blocks
+where only flipped sites differ. For a set $F$ write
+$z(F)=\prod_{a\in F} q_a/p_a$.
+
+\begin{lemma}\label{lem:flips}
+For every $t>0$,
+\begin{equation}\label{eq:flips}
+    \|UA_d\|_L^2+\|H_d\|_L^2\le Ch\tau .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $y=x+F$, $F\ne\varnothing$, only masks $f=g\cup F$ with
+$g\cap F=\varnothing$ contribute. Set $i=x+f=y+g$ and
+$j=y+f=x+g$. Each block is a sum of terms
+$w_g z(F)\sqrt{r_i r_j}T_{ij}$, where
+\[
+ T_{ij}=U_x e_i e_j^*
+    \quad\text{or}\quad T_{ij}=e_i e_j^*-(e_j^*e_i)Q_y .
+\]
+Their squared Hilbert--Schmidt norms before the scalar weight are
+bounded, respectively, by
+\[
+ \tau_x^2+1-e_i^*Q_x e_i,\qquad
+ C(\delta_{ij}+1-e_i^*Q_y e_i).
+\]
+For the first use that $U_x$ has eigenvalue at most $\tau_x$
+on the leading line and norm at most one. For the second insert
+$(e_j^*e_i)P_i$. Since
+$d_x\ge\sum_g w_g(r_j+z(F)r_i)$, Cauchy--Schwarz bounds the squared
+block norm divided by $d_x$ by
+\begin{equation}\label{eq:quot}
+ \sum_g w_g z(F)^2\frac{r_i r_j}{r_j+z(F)r_i}\|T_{ij}\|_{\HS}^2.
+\end{equation}
+
+For the first estimate keep $r_i$ in place of the quotient.
+Insert $4^{|F|}$ from~\eqref{eq:left}. At fixed $f$ the extra
+factor against $w_f r_i$ is
+\[
+ \sum_{\varnothing\ne F\subseteq f}4^{|F|}z(F)
+  =\prod_{a\in f}(1+4q_a/p_a)-1\le Ch .
+\]
+For the $Q_y$ error keep the same $r_i$ and instead sum at fixed
+$g$. Against $w_g r_i$ the extra factor is at most
+$\prod_a(1+4q_a^2/p_a^2)-1\le Ch$. In either case the reference
+error summed against the indicated weight is at most $2\tau$
+by~\eqref{eq:Ax}.
+
+For the $\delta_{ij}$ term in~\eqref{eq:quot} retain
+$z(F)\min(r_j,z(F)r_i)$ including the prefactor $z(F)^2$.
+For fixed $F$ the sum over $j$ of
+$\min(r_j,z(F)r_{j+F})\delta_{j,j+F}$ is at most $2\tau/p_*$.
+Indeed keep only the clean and $F$-flip terms at output $j$
+in the two-line argument of Lemma~\ref{lem:uncertainty}.
+Now sum the weights of $g$, then sum $4^{|F|}z(F)$ over
+nonempty $F$.
+\end{proof}
+
+\begin{lemma}\label{lem:spectrum}
+For $M\ge1$,
+\begin{align}
+ \int_0^M\|U(A-\Delta A)\|_t^2\,dt
+    &\le Ch\J(M)+ChM\tau,\label{eq:spectrum}\\
+ \int_0^\infty\|(B-\Delta B)W\|_L^2\,dt
+    &\le Ch\tau .\label{eq:W}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Apply~\eqref{eq:right} with $T_f=UV_f(K_f-I)$.
+As $U$ is block diagonal, only the diagonal in~\eqref{eq:kernel}
+enters its trace. Using~\eqref{eq:split} gives
+\[
+ \|UA_o\|_t^2\le Ch\tr(U^2 A)/t,\qquad
+ \tr(U^2 A)/t\le J_t .
+\]
+For the last inequality the eigenvalue of $U$ at $\ell$ is
+\begin{equation}\label{eq:U}
+ U(\ell)=\frac{t(1-\ell)}{(1+t)(1+t\ell)} .
+\end{equation}
+Thus the ratio of the summand $\ell U(\ell)^2/t$ to the corresponding
+summand in $J_t$ is at most one. Combine this estimate with
+Lemma~\ref{lem:flips} to obtain~\eqref{eq:spectrum}.
+
+For~\eqref{eq:W} expand the left norm using
+\[
+ ((B-\Delta B)B^{-1}(B-\Delta B))_{yy}
+  =d_y(d_y(B^{-1})_{yy}-1)\le Ch d_y .
+\]
+The integral of $\|W_y\|_{\HS}^2$ is at most $2\tau_y$.
+A nonleading eigenvalue contributes $\ell$ and the leading
+one contributes at most $\tau_y^2$.
+\end{proof}
+
+\section{Changes in the reference directions}\label{sec:directions}
+
+The remaining term $H$ in~\eqref{eq:residual} cancels when all
+reference vectors lie on one line. We estimate its size by the
+pair sums of Lemma~\ref{lem:uncertainty}.
+
+\begin{lemma}\label{lem:directions}
+For $0<\epsilon<1/2$,
+\begin{equation}\label{eq:directions}
+ \int_0^\infty (1+\sqrt t)\alpha^2\|H\|_t^2\,dt
+ \le C(h+\epsilon)\tau+
+ C\ln(2/\epsilon)\sum_{d=1}^n C^d I_d .
+\end{equation}
+The constants are independent of $\epsilon$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:flips} it suffices to treat $H_o$. For each
+mask $f$ and string $g$ on $\bar f$ let $P_{f,g}$ project onto
+a leading eigenvector of
+$\sum_{j:j_{\bar f}=g}r_jP_j$, and let $m_{f,g}$ be the trace of
+that sum. At zero trace any reference line will do.
+
+For $x,y,f$ put $i=x+f$, $j=y+f$, $g=y_{\bar f}$,
+$D=x_{\bar f}+g$ and $k=|D|$. Only $k\ge1$ enters $H_o$.
+Write $\lambda(D)=\prod_{a\in D}\lambda_a$.
+After removing the weight $w_f\lambda(D)\sqrt{r_i r_j}$ from
+the contribution to $(H_o)_{xy}$, split the remainder into
+\begin{equation}\label{eq:two}
+ \underbrace{(I-P_{f,g})e_i e_j^*}_{\text{first part}}
+ \quad+\quad
+ \underbrace{P_{f,g}e_i e_j^*-(e_j^*e_i)Q_y}_{\text{second part}} .
+\end{equation}
+The intermediate line $P_{f,g}$ is the same for all choices of
+the flipped bits of $y$. This keeps a whole column of $V_f$
+intact when we use the right norm.
+
+\lead{The second part.}
+Its weighted sum has squared left norm at most $Ch\tau$.
+For a reference basis $\{u_s\}$ write
+$L_{f,s}=(I\otimes u_s^*)V_f$. Then
+$B=\sum_{f,s}w_f L_{f,s}K_f L_{f,s}^*$ on the receiver.
+The weighted sum in question is
+\[
+ \sum_{f,s}w_f(L_{f,s}\otimes I)((K_f-I)\otimes I)T_{f,s},
+ \qquad
+ (T_{f,s})_{g,y}
+ =\mathbf1_{g=y_{\bar f}}\sqrt{r_j}
+  [P_{f,g}u_s e_j^*-(e_j^*u_s)Q_y].
+\]
+Each block column of $T_{f,s}$ has only one possible nonzero
+block. By the left analogue of~\eqref{eq:right} and the diagonal
+estimate in~\eqref{eq:kernel}, the squared norm is at most
+\begin{equation}\label{eq:line}
+ Ch\sum_{f,j} w_f r_j
+ [(1-e_j^*P_{f,j_{\bar f}}e_j)+(1-e_j^*Q_{j+f}e_j)] .
+\end{equation}
+To sum over $s$, insert $P_j u_s e_j^*=(e_j^*u_s)P_j$ and use
+$\|P_j-Q_y\|_{\HS}^2=2(1-e_j^*Q_y e_j)$, and likewise for
+$P_{f,g}$. The second error sums to $\tau$.
+
+For the first error, generate classical bit flips by choosing
+each site with probability $2q_a$ and replacing each chosen bit by
+an independent fair coin. Revealing the chosen set decreases the
+average of the concave function $1-\|\sigma\|_{\op}$. With that set
+known, the average is exactly the first sum of errors
+in~\eqref{eq:line} with weights
+$\prod_{a\in f}2q_a\prod_{a\notin f}(1-2q_a)$.
+These dominate $e^{-Ch}w_f$. This proves the claimed estimate.
+
+\lead{Two bounds on the first part.}
+Group its weighted sum by $m=|f|$ and $k\ge1$, calling each
+resulting matrix $T_{m,k}$. Put $s=m+k$. We claim
+\begin{align}
+ \|T_{m,k}\|_L^2&\le C^s\tau,\label{eq:small}\\
+ \|T_{m,k}\|_t^2&\le C^s\sum_{|f|=m} w_f
+  \sum_i\sum_{g:|D|=k}v(D)
+  \min(m_{f,g},r_i/t)(1-e_i^*P_{f,g}e_i),\label{eq:mainterm}
+\end{align}
+where $D=i_{\bar f}+g$ in the last line.
+
+To prove~\eqref{eq:mainterm} split the triples $(f,i,g)$ by which
+term is smaller in the minimum. When $m_{f,g}$ is smaller, apply
+\eqref{eq:left} and Cauchy--Schwarz using $d_x\ge\sum_f w_f r_i$
+over the selected masks. The distance weight is at most $4^s$ and
+$|\lambda(D)|^2\le C^k v(D)$. Summing over the free bits of $y$
+in $f$ gives $m_{f,g}$. The other class has the form
+$\sum_f w_f T_f V_f^*$, where on the selected triples
+\[
+ (T_f)_{x,g}=\lambda(D)\sqrt{r_i}(I-P_{f,g})e_i .
+\]
+Apply~\eqref{eq:right} and~\eqref{eq:kernel} centered at
+$x_{\bar f}$, then combine the classes by~\eqref{eq:split}.
+
+For~\eqref{eq:small}, the choice of weights in Cauchy--Schwarz
+must account for both ends of a pair. Introduce
+\[
+ a_i'=r_i+\sum_{j:k\le d(i,j)\le s}v(i+j)r_j .
+\]
+We have
+\begin{equation}\label{eq:convolution}
+   \sum_{|f|=m}w_f a_{x+f}'\le C^s d_x.
+\end{equation}
+The clean summand already satisfies the bound. For a remaining
+term indexed by $j,f$, put $F=x+j$ and $L=f\setminus F$.
+Then $|F|\le2s$ and
+\[
+ \frac{w_f v(F+f)}{w_F}
+  =\prod_{a\in F\setminus f}p_a
+    \prod_{a\in L}\frac{q_a^2}{p_a}\le 2^m v(L)^2 .
+\]
+At fixed $L$ there are at most $2^{2s}$ choices inside $F$.
+Sum over $L$ using $\prod_a(1+q_a^2)\le e^{h^2}$.
+
+Substitute~\eqref{eq:convolution} in the blockwise
+Cauchy--Schwarz argument for~\eqref{eq:left}, replacing
+$w_f r_i$ by $w_f a_i'$. This bounds the left norm squared by
+\[
+ C^s\sum_{|f|=m}w_f\sum_i\frac{r_i}{a_i'}
+       \sum_{g:|D|=k}v(D)m_{f,g}(1-e_i^*P_{f,g}e_i).
+\]
+Since all nonleading eigenvalues after normalization are at most
+one half,
+\begin{equation}\label{eq:direction}
+ m_{f,g}(1-e_i^*P_{f,g}e_i)
+       \le2\sum_{j:j_{\bar f}=g}r_j\delta_{ij}.
+\end{equation}
+For fixed $i,j$ at distance $d$, the masks leaving $k$ differences
+outside $f$ have total weight, including $v(D)$, at most
+$2^d v(i+j)$. Indeed choose the differences inside $f$.
+For each choice the mask supplies their flip probabilities and
+$v(D)$ supplies the others. We obtain the bound
+\[
+ C^s\sum_i\sum_{j:k\le d(i,j)\le s}
+     \frac{v(i+j)r_i r_j\delta_{ij}}{a_i'}\le C^s\tau .
+\]
+For the inequality retain the indicated terms and the clean
+mass, with common factor $p_*$, in $A_i$. The resulting block
+has trace $p_* a_i'$. Apply superadditivity and
+$\tr Y-\|Y\|_{\op}\ge((\tr Y)^2-\tr Y^2)/(2\tr Y)$
+for $Y\succeq0$. This proves~\eqref{eq:small}.
+
+\lead{Integrating.}
+Cauchy--Schwarz allows summing the squared norms with weights
+$C2^s$, since $\sum_{s\ge1}s2^{-s}<\infty$. On
+$0<t<(\epsilon/C_1)^s$ use~\eqref{eq:small}, choosing $C_1$
+large enough in terms of $K$ that the sum is at most
+$C\epsilon\tau$. Above this cutoff use~\eqref{eq:mainterm} and
+\[
+ \int_\eta^\infty\frac{1+\sqrt t}{(1+t)^2}\min(u,v/t)\,dt
+     \le C(1+\ln(1/\eta))\min(u,v),\qquad 0<\eta<1 .
+\]
+This follows by splitting at one. The cutoff costs at most
+$Cs\ln(2/\epsilon)$, so the factor $s$ can be absorbed by increasing
+$C$ in $C^s$. Use~\eqref{eq:direction} multiplied by
+$\min(m_{f,g},r_i)/m_{f,g}$, which reduces $r_j$ on its right
+to at most $\min(r_i,r_j)$.
+
+For a fixed pair at distance $d$ the remaining weights sum to at
+most $C^d v(i+j)$ times a constant. Each differing position costs
+one factor $q_a$, from the mask or from $v(D)$, and has two choices.
+On common positions the sum is bounded by
+$\prod_a(p_a+Cq_a)\le e^{Ch}$. This gives exactly the sum of
+$I_d$ in~\eqref{eq:directions}.
+\end{proof}
+
+\section{Keeping the full coefficient on the entropy tail}
+\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{th:quantitative}]
+On $0<t\le M$ apply the ordinary three-term squared norm bound
+to~\eqref{eq:residual}, using Lemmas~\ref{lem:spectrum}
+and~\ref{lem:directions}. On $t>M$ first separate $\alpha H$
+by weighted Cauchy--Schwarz with multiplier $1+\sqrt t$ on its
+square and $1+1/\sqrt t$ on the remaining square. For the latter
+keep $UA$ together and use~\eqref{eq:split},
+\[
+ \|UA-U\Delta A-(B-\Delta B)W\|_t^2
+ \le \tr(U^2 A)/t +2\|U\Delta A\|_L^2+2\|(B-\Delta B)W\|_L^2 .
+\]
+The first term is at most $J_t$ by~\eqref{eq:U}, with coefficient
+exactly one. Its integral cancels at most $J-\J(M)$ in the
+initial deficit. Its extra $1/\sqrt t$ cost is at most
+$4\tau/\sqrt M$ by~\eqref{eq:J}. For the second term,
+\eqref{eq:B} and~\eqref{eq:J} give
+\[
+ \int_M^\infty\|U\Delta A\|_L^2\,dt
+ \le C\sum_xd_x\left(\frac{\tau_x^2}{1+M}
+       +\sum_{\ell\ \mathrm{nonleading}}\frac{\ell}{1+M\ell}\right)
+ \le C\J(M)/\ln(1+M).
+\]
+At the leading eigenvalue use $\ell U(\ell)\le\tau_x/(1+t)$.
+At all others use $U(\ell)\le1/(1+t\ell)$. The last norm
+is covered by~\eqref{eq:W}.
+
+Combining these estimates with~\eqref{eq:pairs} yields, for
+$1\le M\le1/h$,
+\begin{align*}
+ I_c\le\J(M)\bigg[-1+C\bigg(&\epsilon+hM+M^{-1/2}\\
+ &+\ln(2/\epsilon)\bigg(
+ \frac1{\ln(1+M)}+\sum_{d=2}^n C^d h^{\lfloor d/2\rfloor}
+ \bigg)\bigg)\bigg] .
+\end{align*}
+The series is $O_K(h)$ by summing odd and even terms separately.
+Take $\epsilon=1/L$ and $M=1/(hL)$, where $L=\ln(1/h)$.
+The bracket becomes $-1+O_K(\ln L/L)$. Finally
+$(1+t)J_t$ is nonincreasing. Its average against $dt/(1+t)$
+therefore gives
+\[
+ \J(M)\ge\frac{\ln(1+M)}{\ln(1+1/h)}\J(1/h)
+    \ge\left(1-C\frac{\ln L}{L}\right)\J(1/h).
+\]
+This proves~\eqref{eq:estimate}.
+\end{proof}
+
+\lead{What remains.}
+For any fixed $K$ the converse above uses a small expected
+number $h$ of flips. Even~\eqref{eq:B} loses an exponential
+factor in $h$. A converse at a fixed $q>0$ would have to cover
+arbitrarily large $h=nq$. The repetition limit demonstrates that
+one cannot extend the conclusion uniformly to all bounded values
+of $b^2/q$ without a further restriction.
+
+\lead{Reproduction.}
+The accompanying \texttt{exact.py} verifies the integer bound
+in Proposition~\ref{prop:limit} and checks the scalar and mask
+identities on rational data. The separate \texttt{numerical.py}
+constructs the physical Pauli outputs and tests the matrix
+identities and estimates on small blocks. It also evaluates
+Figure~\ref{fig:limit}. These numerical checks are diagnostic.
+The uniform bounds follow from the inequalities above.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Bhalerao}
+S.~Bhalerao, L.~Lami, F.~Leditzky, D.~Leung, F.~A.~Mele,
+G.~Smith and M.~Tomamichel,
+\emph{Single-letter quantum capacity of low-noise channels},
+\href{https://arxiv.org/abs/2612.22841v1}{arXiv:2612.22841v1} (2026).
+\bibitem{Chen}
+J.~Chen, Z.~Ji, D.~Kribs, N.~L\"utkenhaus and B.~Zeng,
+\emph{Symmetric extension of two-qubit states},
+Phys.\ Rev.\ A \textbf{90}, 032318 (2014).
+\href{https://arxiv.org/abs/1310.3530}{arXiv:1310.3530}.
+\bibitem{Cubitt}
+T.~Cubitt, D.~Elkouss, W.~Matthews, M.~Ozols, D.~P\'erez-Garc\'ia
+and S.~Strelchuk,
+\emph{Unbounded number of channel uses are required to see
+quantum capacity}, \href{https://arxiv.org/abs/1408.5115}{arXiv:1408.5115} (2014).
+\bibitem{Devetak}
+I.~Devetak, \emph{The private classical capacity and quantum capacity
+of a quantum channel}, IEEE Trans.\ Inf.\ Theory \textbf{51},
+44--55 (2005).
+\href{https://arxiv.org/abs/quant-ph/0304127}{arXiv:quant-ph/0304127}.
+\bibitem{Parent}
+Open Physics, \emph{When can two qubit channels transmit together?
+Capacity tests and symmetric extensions}, research draft (2026),
+Appendix~A and the half-damping partner theorem.
+\href{https://github.com/nazeeh111/open-physics/blob/main/problems/qubit-capacity/paper/dephasing.tex}{Dephasing appendix}
+and \href{https://github.com/nazeeh111/open-physics/blob/main/problems/qubit-capacity/paper/partner.tex}{partner proof}.
+\bibitem{Words}
+Open Physics, \emph{What can two product words tell us about a
+Pauli channel?}, research draft (2027), Section~4.
+\href{https://github.com/nazeeh111/open-physics/blob/main/problems/qubit-capacity/words/main.tex}{Source}.
+\end{thebibliography}
+\end{document}

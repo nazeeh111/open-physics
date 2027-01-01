@@ -35,7 +35,7 @@ We tried to compare the ordinary and shifted integrals by exchanging two lifts o
 
 ## What would justify reopening
 
-A useful new input would control the **unobserved interacting modes** at a fixed physical scale. Two precise targets are the [shifted integral](CHALLENGES.md#one-shifted-boundary) and the [decay rate on one retained lattice](CHALLENGES.md#the-fixed-lattice-test). The [two-observation theorem](output/pdf/records.pdf) estimates how much spectral information a finite record can lose under its stated assumptions. It leaves the size of the correlations between the records open.
+A useful new input would control the **unobserved interacting modes** at a fixed physical scale. Two precise targets are the [shifted integral](CHALLENGES.md#one-shifted-boundary) and the [decay rate on one retained lattice](CHALLENGES.md#the-fixed-lattice-test). The [single-lattice argument](output/pdf/words.pdf) explains how a first decay rate would survive refinement. The [two-observation theorem](output/pdf/records.pdf) estimates how much spectral information a finite record can lose under its stated assumptions. It leaves the size of the correlations between the records open.
 
 For each compact simple group the same construction must carry the fields, vacuum and rate. Remove the mesh at fixed physical period before increasing that period. The rate may depend on the group. Another successful proof could bypass both targets.
 
