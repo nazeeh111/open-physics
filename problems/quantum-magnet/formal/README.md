@@ -1,0 +1,28 @@
+# What Lean checks
+
+The five source files contain isolated arguments used in the papers. In particular, the finite dephasing bound takes the half-mass constraint on conditional scores as an input. Its physical justification is the entanglement-breaking property of a complete measurement. Lean does not supply that justification here.
+
+| Module | Checked steps | Recorded axiom output |
+| --- | --- | --- |
+| [Screening](Screening.lean) | Chain homotopy, annihilator logic, orientation and complement steps, an injectivity argument and a scalar entropy estimate | [Output](../runs/lean.txt) |
+| [Extensions](Extensions.lean) | Plane cancellation, polynomial identities for the reduced cooling dynamics and sector calculations | [Output](../runs/lean-extensions.txt) |
+| [Selector](Selector.lean) | Sums over cosets, a repeated shift, the quarter-period relation and incompatibility | [Output](../runs/lean-selector.txt) |
+| [Memory](Memory.lean) | Rotation, steering, affinity, iteration and recovery inequalities, plus the count for projection of the seam | [Output](../runs/lean-memory.txt) |
+| [Dephasing](Dephasing.lean) | Why selecting the larger probability of each complementary pair is optimal under a global score budget, and the four-spin polynomial | [Output](../runs/lean-dephasing.txt) |
+
+## Recheck
+
+Start in this directory with Elan and Lake available. The [toolchain](lean-toolchain) pins Lean 4.19.0 and the [Lake file](lakefile.toml) requests the matching Mathlib release. Fetching dependencies and the binary cache needs network access on a fresh machine.
+
+```sh
+lake update
+lake exe cache get
+for module in Screening Extensions Selector Memory Dephasing
+do
+  ./check -j 2 -DwarningAsError=true "$module.lean" || exit 1
+done
+```
+
+The wrapper changes to this directory. By default it invokes `lake env lean`. For a prebuilt local Mathlib, set `LEAN_BIN` to the Lean executable and `LEAN_PATH` to the corresponding compiled dependencies. The recorded Mac run used the latter route. Each module asks Lean to print its axiom dependencies. The standard foundations that occur are propositional extensionality, classical choice and soundness of quotients.
+
+The physical theorems, large parts of the operator estimates, hypotheses imported from other papers and the numerical outputs are outside this formalization. See the [verification record](../VERIFICATION.md) for the separation of evidence.

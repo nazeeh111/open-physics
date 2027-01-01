@@ -1,0 +1,1810 @@
+% Preprint. Compile with pdflatex, three passes.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,graphicx}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\poly}{poly}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\V}{\mathsf V}
+\newcommand{\SR}{S\widetilde S}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\F}{F_{\rm rec}}
+\title{A two-copy spectral criterion for\\ passive quantum memory}
+\author{}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Small relaxation rates can describe a classical record. We give a
+criterion for when slow degrees of freedom can carry an unknown
+qubit. From a finite quantum Markov generator and a faithful
+stationary state we form a positive matrix on two copies of the
+system. A long passive lifetime is equivalent, up to polynomial
+factors in time and a change of fidelity threshold, to encoding in
+a low spectral subspace while correcting erasure of one entire copy.
+The general matrix solves a Lyapunov equation. With one-sided
+detailed balance it can be replaced by a positive Hamiltonian of
+jump commutators. We also treat KMS symmetry and coherent rotation.
+Separately, a dimension-independent inequality for powers of a
+channel upgrades any fixed recovered Bell overlap above one half
+to near-perfect qubit storage for a shorter interval. These results
+give a criterion in terms of two orthonormal vectors without
+assuming a code space, a separation of relaxation times, or
+equilibration from a chosen initial state. For commuting terms
+we obtain one code for a family of local baths and a bounded
+total perturbation and fault budget. A four-spin example
+illustrates the distinction between a slow magnetization and a
+slow qubit. The second copy is only a mathematical representation.
+\end{abstract}
+
+\section{Introduction}
+
+Imagine that a thermal system has two long-lived configurations.
+Knowing their relaxation rate does not tell us whether the relative
+phase of a superposition is accessible after storage. Our criterion
+uses a second system to represent matrix columns. Keep a reference
+entangled with the input, erase the column system, and ask how well
+one can recover the input from what remains. A classical record can
+survive on each side separately. Quantum phase information may be
+lost as soon as either side is discarded.
+
+This question is motivated by self-correction
+\cite{bravyiMemory,bdl,hayden,yuan}. Our result applies at any spatial
+dimension. It converts a dynamics problem into a low-energy
+subspace problem for a specified matrix. It does not determine
+whether a general three-dimensional periodic Hamiltonian passes
+that test. Nor does it assume a stabilizer sector or relaxation from
+a particular initial temperature. A separate study \cite{screening}
+gives an obstruction for a class of three-dimensional materials.
+
+
+\paragraph{Main conclusions.}
+At fixed temperature a bounded local Gibbs system has a
+logarithmic condition number at most proportional to the volume.
+In this regime, for a qubit, the following three tests are
+equivalent at stretched exponential times. Constants in the
+exponents can change.
+\begin{enumerate}
+\item Some encoding and final recovery beat the separable Bell
+overlap by a fixed positive amount.
+\item A two-dimensional subspace of the physical system stores a
+qubit with error tending to zero, even in diamond norm.
+\item In a small-eigenvalue subspace on two copies, two orthonormal
+vectors encode a qubit with vanishing error upon erasure of the
+second copy.
+\end{enumerate}
+The matrix in the last test depends on the bath. We start with
+reversible dynamics in Theorem~\ref{thm:main}. For general
+stationary dynamics see Theorem~\ref{thm:discount} and
+Proposition~\ref{prop:discount}, or the resolution in rotation
+frequencies in Theorem~\ref{thm:rot}.
+The dimension-independent time versus accuracy inequality is
+Theorem~\ref{thm:powers}. Section~\ref{sec:twovectors} spells out the
+two-vector criterion. Throughout, the operations at the endpoints
+are unrestricted. An existence statement for such operations need
+not give a feasible preparation or readout.
+
+\paragraph{Related work.}
+Thermal correlation and protected-observable criteria give
+important sufficient tests for passive quantum storage
+\cite{alicki,chesi}. A metastable manifold can contain classical
+states, noiseless subsystems or coherent subspaces
+\cite{macieszczak,liu}. Low-temperature examples need not be
+identifiable from the ground states alone \cite{little}.
+Purified generators and local frustration-free Hamiltonians are
+established tools for quantum Gibbs samplers \cite{chen}.
+Rapid equilibration within a logical sector can help with the
+initial state for some families \cite{berg}. For special CSS
+dynamics a reduction to classical processes is possible
+\cite{drechsler}. The recent general upper bound of
+Douglas and Mghirbi \cite{dm} exploits geometry and a uniform
+dissipation assumption. Its three-dimensional scale still allows
+stretched exponential storage. Our question is which spectral
+data characterize a recoverable quantum channel, including for
+inputs selected far from equilibrium. The use of a column
+erasure test will be essential for the converse.
+
+\subsection{Operational definitions}
+
+Let $S$ be a finite-dimensional physical system, $R$ an untouched
+reference of dimension $m\geq2$ and $M$ an $m$-dimensional input.
+Write $\phi$ for the normalized maximally entangled state of $M R$.
+States and channels are in the Schr\"odinger picture unless indicated.
+For the semigroup $\Phi_t=\exp(t\mathcal L)$ put
+\begin{equation}\label{eq:operational}
+ \F(t)=\max_{\mathcal C,\mathcal D}
+ \Tr\!\left[\phi\left((\mathcal D\Phi_t\mathcal C)
+                       \otimes\id_R\right)(\phi)\right].
+\end{equation}
+The encoder $M\to S$ and recovery $S\to M$ are arbitrary channels.
+They may depend on $t$. There is no intermediate intervention.
+This maximum is nonincreasing since additional storage time can
+be included in the recovery. For $m=2$ an overlap above $1/2$
+witnesses entanglement. For general $m$ the separable bound is $1/m$,
+by testing pure product vectors. A high overlap tests preservation of
+all superpositions. In particular a recovered overlap $1-\epsilon$
+implies diamond error at most $2m\sqrt{\epsilon}$ from the identity,
+by the pure-state trace-distance bound on the normalized Choi matrix
+and filtering the reference to prepare any other pure input.
+
+Assume a faithful stationary state $\tau$. For matrices on $S$ use
+the two inner products
+\[
+ \langle A,B\rangle_{\rm G}=\Tr(\tau A^\dagger B),\qquad
+ \langle A,B\rangle_{\rm K}=\Tr(\sqrt\tau A^\dagger\sqrt\tau B).
+\]
+We use the names GNS and KMS, respectively. A reversibility assumption
+will mean self-adjointness of the Heisenberg semigroup $\Phi_t^*$
+in the indicated inner product. It suffices to have such a semigroup
+after factoring out a commuting unitary drift that can be undone at
+readout. In that case use the drift-free generator throughout.
+For example, energy-resolved jump pairs $A,A^\dagger$ with
+$[H,A]=-\omega A$ and paired rates $\gamma,\gamma e^{-\beta\omega}$
+give GNS symmetry for $\tau\propto e^{-\beta H}$. This follows by
+cycling the trace using $\tau A=e^{\beta\omega}A\tau$ and noting
+that the two effects commute with $\tau$. Same-frequency terms
+are covariant under the Hamiltonian drift.
+
+\subsection{The static test}
+
+Identify the operator space in the GNS inner product with the
+ordinary Hilbert space $S\otimes\widetilde S$ by the isometry
+\[
+ \V(A)=\sum_{i,j}(A\sqrt\tau)_{ij}\ket{i}\ket{j}.
+\]
+The tilde denotes the copy labeling columns, in a fixed basis.
+Define matrices on this space by
+\begin{equation}\label{eq:matrix}
+ G=\V\mathcal L^*\V^{-1},\qquad
+ K=(G G^\dagger)^{1/2},\qquad P_a=\mathbf1_{[0,a]}(K).
+\end{equation}
+Thus $P_a$ selects low \emph{left} singular vectors of $G$. It always
+contains $\V(I)$, since $\tau$ is stationary. In the GNS reversible
+case $K=-G$. In general $K$ need not be local even when the
+generator is local.
+
+Let $Q(P)$ be the best recovered Bell overlap for encoding into the
+range of an orthogonal projector $P$ on $\SR$ followed by erasure
+of $\widetilde S$. Equivalently,
+\begin{equation}\label{eq:erasure}
+ Q(P)=\max_{\Omega,\mathcal D}
+ \Tr\!\left[\phi\,(\mathcal D\otimes\id_R)
+                         (\Tr_{\widetilde S}\Omega)\right],
+\end{equation}
+where $\Omega\geq0$ on $\SR R$ obeys
+$\Tr_{\SR}\Omega=I_R/m$ and $(P\otimes I_R)\Omega=\Omega$.
+The decoder acts on $S$ alone. The equivalence is the normalized
+Choi correspondence. The map for a feasible state sends the
+matrix unit $\ket{i}\langle j|$ to $m$ times the $(i,j)$ reference
+block of $\Omega$. Positivity gives complete positivity, and
+the prescribed marginal gives trace preservation. We abbreviate
+$Q(P_a)$ by $Q(a)$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node at (0,0) {$M$};
+\node at (0,-1.7) {$R$};
+\draw[double] (0,-.25)--(0,-1.44);
+\draw[->] (.34,0)--(1.24,0);
+\draw (1.24,-.68) rectangle (4.08,.68);
+\node at (2.66,.25) {Encode into};
+\node at (2.66,-.23) {$\mathrm{range}(P_a)$};
+\draw[->] (4.08,.32)--(7.33,.32) node[midway,above] {$S$};
+\draw[->] (4.08,-.35)--(5.75,-.35) node[midway,below] {$\widetilde S$};
+\draw (5.76,-.70)--(5.76,0);
+\node[anchor=west] at (5.82,-.38) {Erase};
+\draw (7.33,-.05) rectangle (9.44,.69);
+\node at (8.38,.32) {Recover};
+\draw[->] (9.44,.32)--(10.91,.32);
+\draw[->] (.34,-1.7)--(10.91,-1.7);
+\draw (10.91,-2.07) rectangle (12.67,.69);
+\node at (11.79,-.45) {Bell};
+\node at (11.79,-.86) {test};
+\end{tikzpicture}
+\caption{Static test at cutoff $a$. Only the upper output of the
+encoder reaches the recovery. In a physical memory the column copy
+can be discarded immediately as part of preparation.}\label{fig:channel}
+\end{figure}
+
+
+\section{Time and the erasure test}\label{sec:twosides}
+
+Write
+\[
+ D_*=\log m-\log\lambda_{\min}(\tau),\qquad
+ \Lambda=1+\log\frac{\lambda_{\max}(\tau)}{\lambda_{\min}(\tau)} .
+\]
+All constants denoted by $C$ below are numerical.
+
+\begin{theorem}\label{thm:main}
+Let $a,t>0$. For every stationary Markov semigroup as above,
+\begin{equation}\label{eq:low}
+ \F(t)\ \geq\ Q(a)-\sqrt{2at}.
+\end{equation}
+If the semigroup is GNS reversible, the sharper estimates
+\begin{equation}\label{eq:gns}
+ Q(a)-\sqrt{1-e^{-2at}}\ \leq\ \F(t)\
+ \leq\ Q(a)+\sqrt{D_* /(at)}
+\end{equation}
+hold. If the semigroup is KMS reversible, then for every integer
+$k\geq1$,
+\begin{equation}\label{eq:kms}
+ \F(t)\ \leq\ Q(a)+\sqrt{2D_*/k}+
+                         C\Lambda k/(at).
+\end{equation}
+\end{theorem}
+
+\begin{proposition}[Lifetime criterion]\label{prop:criterion}
+Consider a family with $D_*$ polynomial in linear size $L$, at fixed
+$m$, with either reversibility condition. The following are equivalent.
+\begin{enumerate}
+\item There are $c,\alpha,\delta>0$ such that
+$\F(\exp(cL^\alpha))\geq 1/m+\delta$ for all sufficiently large members.
+\item For some $c',\alpha',\delta'>0$ the one-copy erasure test obeys
+$Q(\exp(-c'L^{\alpha'}))\geq1/m+\delta'$ for all sufficiently large
+members.
+\end{enumerate}
+One may keep the same power of $L$ in both directions. The same
+equivalence holds with convergence of the fidelity to one in place
+of a fixed gap over $1/m$.
+\end{proposition}
+
+\begin{proof}
+In the first direction use $a=\exp(-cL^\alpha/2)$ and, for example,
+$k=\lceil D_* L^2\rceil$ in \eqref{eq:kms}. Since
+$\Lambda\leq1+D_*$, both KMS errors vanish. For GNS symmetry, the error in
+\eqref{eq:gns} is $\sqrt{D_*}\exp(-cL^\alpha/4)$ and also vanishes.
+In the other direction
+take $t=\exp(c'L^{\alpha'}/2)$ and use \eqref{eq:low}.
+\end{proof}
+
+For Gibbs states of $n$ bounded-dimensional spins with bounded
+incident energy and fixed inverse temperature, $D_*=O(n+\log m)$.
+The criterion applies to a cubic three-dimensional sample with
+$n=O(L^3)$. It does not turn the exponential dimension of the
+doubled space into an efficient numerical algorithm. A high
+$Q(a)$ also gives no circuit-size bound for its encoder or decoder.
+
+\section{From slow vectors to physical storage}
+
+Put $T_t=e^{tG}$. It is a contraction since the Schwarz inequality
+for the unital completely positive $\Phi_t^*$ and stationarity give
+\[
+ \Tr\tau\,\Phi_t^*(A)^\dagger\Phi_t^*(A)
+       \leq\Tr\tau\,\Phi_t^*(A^\dagger A)=\Tr\tau A^\dagger A .
+\]
+On matrix amplitudes its Hilbert space adjoint acts as
+\begin{equation}\label{eq:dual}
+ T_t^\dagger\V(A)=\V\big(\Phi_t(A\tau)\tau^{-1}\big).
+\end{equation}
+This follows by taking the GNS inner product with an arbitrary matrix.
+When applying $T_t$ or $K$ to an amplitude with reference, tensor it
+with $I_R$. We order tensor factors by their names when convenient.
+
+Write any feasible $\Omega$ as a sum of vector outer products
+$\sum_i |v_i\rangle\langle v_i|$. Each vector can be written as
+$v_i=\V(A_i)$ with $A_i:S\to S\otimes R$ rectangular, by treating
+its components in the reference basis separately. Thus
+\[
+  \sum_i\|v_i\|^2=1,\qquad
+  \rho_0=\Tr_{\widetilde S}\Omega=\sum_i A_i\tau A_i^\dagger .
+\]
+The state $\rho_0$ is the normalized Choi state of the physical
+encoder. No auxiliary memory needs to persist during storage.
+
+\begin{lemma}[Amplitude bound]\label{lem:amplitude}
+For a channel $\Phi$ preserving $\tau$, put
+$T=\V\Phi^*\V^{-1}$. The physical output
+$(\Phi\otimes\id_R)(\rho_0)$ dominates the partial trace over
+$\widetilde S$ of $\sum_i|T^\dagger v_i\rangle\langle T^\dagger v_i|$
+in positive operator order.
+\end{lemma}
+
+\begin{proof}
+For each $i$, apply $\Phi$ on the system to the positive block matrix
+\[
+ \begin{pmatrix}
+ A_i\tau A_i^\dagger&A_i\tau\\
+ \tau A_i^\dagger&\tau
+ \end{pmatrix}.
+\]
+The auxiliary space is the direct sum of $R$ and a scalar coordinate.
+The bottom-right entry stays $\tau$. Its Schur complement gives the
+claim by \eqref{eq:dual}, applied component by component.
+\end{proof}
+
+Purify $\rho_0$ by retaining the column space and an orthogonal label
+$i$. Purify the output by replacing $v_i$ by $T_t^\dagger v_i$
+and adding a purification of the positive remainder on orthogonal
+labels. The overlap is
+$\sum_i\langle v_i,T_t^\dagger v_i\rangle$. For a candidate in $P_a$,
+\[
+ \|(T_t^\dagger-I)v_i\|
+       \leq t\|G^\dagger v_i\|\leq ta\|v_i\|,
+\]
+by integration and contractivity. For $ta<1$ the real part of the
+overlap is at least $1-ta$. Partial trace and the terminal test
+cannot distinguish these states with probability difference larger
+than $\sqrt{1-(1-ta)^2}$. This gives \eqref{eq:low}, the other
+values of $ta$ being trivial. In the GNS case, $T_t^\dagger=e^{-tK}$,
+so the overlap is at least $e^{-ta}$. This proves the lower bound in
+\eqref{eq:gns}.
+
+
+\section{Recoverable states from small entropy loss}\label{sec:loss}
+
+We will turn the output of a thermal process into an admissible
+doubled state, without making any commutation assumption on the
+physical input. Put $\sigma=\tau\otimes I_R/m$. For a faithful state
+$\rho$ on $S R$ and $u>0$ let $X_u=X_u(\rho)$ solve
+\begin{equation}\label{eq:res}
+ \rho X_u+u X_u\sigma=\rho .
+\end{equation}
+Two identities used in the thermal comparison of \cite{screening}
+are derived here for completeness. With
+\[
+ f_u(\rho,X)=\Tr\rho(X+X^\dagger-XX^\dagger)
+                    -u\Tr\sigma X^\dagger X,
+\]
+one has
+\begin{align}
+ D(\rho\|\sigma)&=\int_0^\infty
+ \left(\max_X f_u(\rho,X)-\frac{1}{1+u}\right)\frac{du}{u},
+                 \label{eq:variational}\\
+ \rho&=\int_0^\infty X_u\sigma X_u^\dagger\,du .
+                 \label{eq:outstate}
+\end{align}
+Here $D$ is the quantum relative entropy, using natural logarithms.
+In the eigenbases $p_i,\ket{i}$ of $\rho$ and $q_j,\ket{j'}$ of
+$\sigma$, the maximizing matrix has entries
+$p_i\langle i|j'\rangle/(p_i+u q_j)$ by completing squares.
+The maximum is $\sum_{ij}p_i^2|\langle i|j'\rangle|^2/(p_i+u q_j)$.
+Integrating gives \eqref{eq:variational} by the scalar logarithm
+integral. In \eqref{eq:outstate} each $(i,k)$ matrix entry contains
+the factors
+\[
+ \int_0^\infty \frac{p_i p_k q_j}{(p_i+u q_j)(p_k+u q_j)}\,du.
+\]
+They are independent of $j$ by substitution. Summing the overlaps
+over $j$ gives zero off diagonal. On the diagonal the integral is $p_i$.
+
+Take the reference columns of $X_u$, divided by $\sqrt m$, for
+rectangular amplitudes. More precisely, set
+\begin{equation}\label{eq:lift}
+ v_{u,r}=\V\big(X_u(I_S\otimes\ket r)/\sqrt m\big),\qquad
+ \Omega(\rho)=\int_0^\infty\sum_{r=1}^m |v_{u,r}\rangle
+                 \langle v_{u,r}|\,du .
+\end{equation}
+This is a state by \eqref{eq:outstate} and
+$\Tr_{\widetilde S}\Omega(\rho)=\rho$.
+
+\begin{lemma}[One interval]\label{lem:one}
+For any channel $\Phi$ preserving $\tau$, put $\rho'=(\Phi\otimes
+\id_R)(\rho)$ and $T=\V\Phi^*\V^{-1}$. Then
+\begin{equation}\label{eq:oneloss}
+ \Tr\big((I-T^\dagger T)\Omega(\rho')\big)
+  \leq D(\rho\|\sigma)-D(\rho'\|\sigma).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the optimizer $X'=X_u(\rho')$ at the output and the trial
+operator $Y=(\Phi^*\otimes\id_R)X'$ at the input. With
+$T^*_{\rm obs}=\Phi^*\otimes\id_R$, the difference of trial values
+at the input and output is
+\[
+ \Tr\rho\,\big(T^*_{\rm obs}(X'X'^\dagger)-YY^\dagger\big)
+       + u\big(\|X'\|_\sigma^2-\|Y\|_\sigma^2\big).
+\]
+The first term is nonnegative by the Schwarz inequality. The second
+uses stationarity and is also nonnegative. Integrating the latter
+with $du/u$ gives the left side of \eqref{eq:oneloss} in the
+reference-column representation. Optimizing at the input can only
+increase the difference. If the input is faithful then so is the
+output, since the input dominates a positive multiple of $\sigma$.
+For singular inputs one may mix in $\sigma$ and take a limit. The
+estimates below only require the existence of a lift, so compactness
+suffices at the endpoint.
+\end{proof}
+
+\begin{lemma}[Projection and completion]\label{lem:project}
+For a doubled state $\Omega$ with the prescribed reference marginal
+and a projector $P$ containing $\V(I)$, put
+$\delta=\Tr((I-P)\Omega)$. If a given decoder attains overlap $q$ on
+$\Tr_{\widetilde S}\Omega$, then
+$Q(P)\geq q-\sqrt{2\delta}$.
+\end{lemma}
+
+\begin{proof}
+The marginal of $P\Omega P$ on $R$ is at most $I_R/m$ since the
+cross terms disappear under partial trace over $\SR$. Add the
+missing marginal tensored with $|\V(I)\rangle\langle\V(I)|$.
+The result is feasible. Purify the projected part by projecting a
+purification of $\Omega$, and use an orthogonal label for the
+added part. The overlap with the original purification is
+$1-\delta$. The difference of any test probabilities is therefore
+at most $\sqrt{1-(1-\delta)^2}\leq\sqrt{2\delta}$.
+\end{proof}
+
+\subsection{A test valid without reversibility}
+
+For a fixed channel $\Phi$ preserving $\tau$, define the projector
+$P_{\Phi,b}=\mathbf1_{[0,b]}(I-T^\dagger T)$ for $0<b<1$.
+It selects the observer directions whose squared norm contracts
+by at most a fraction $b$. The following statement also applies
+to one step of a discrete process. Write $\F(\Phi)$ for the
+optimization in \eqref{eq:operational} with channel $\Phi$.
+
+\begin{theorem}\label{thm:finite}
+For every integer $k\geq1$,
+\begin{equation}\label{eq:finite}
+ \F(\Phi^k)-\sqrt{2D_* /(k b)}
+     \leq Q(P_{\Phi,b})\leq \F(\Phi)+\sqrt{2b}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For the left side take an optimal input and split storage into
+$k$ intervals. The total drop of relative entropy is at most $D_*$.
+Choose an interval on which the drop is at most $D_*/k$. Its output
+retains the final fidelity since the remaining evolution can be
+incorporated into readout. Lemma~\ref{lem:one} gives a lift with
+weight at most $D_* /(k b)$ outside the indicated subspace.
+Apply Lemma~\ref{lem:project}. For a singular input one can use a
+faithful admixture throughout, preserving the reference marginal,
+and take its weight to zero after applying the bound.
+
+For the other direction take amplitudes $v_i=\V(A_i)$ of a state
+in the indicated subspace. Use $T v_i$ for the encoding amplitudes
+at the input of the channel. The resulting reference marginal
+is at most $I_R/m$ because $T$ is a contraction acting only on
+$\SR$. Fill the deficit by any product state with that deficit
+as its reference factor. At output Lemma~\ref{lem:amplitude}
+gives the positive part represented by $T^\dagger T v_i$.
+The overlap of purifications with the original candidate is
+at least $\sum_i\|T v_i\|^2\geq1-b$. The same trace-distance
+bound proves the assertion.
+\end{proof}
+
+This criterion involves the propagator over one interval. Reversibility
+will allow a criterion for the generator itself.
+
+
+\subsection{One static matrix for any stationary semigroup}
+\label{sec:discount}
+
+There is a useful way to avoid a prescribed step size. For $a>0$
+solve the Lyapunov equation
+\begin{equation}\label{eq:lyap}
+ a A_a-G^\dagger A_a-A_a G=-(G^\dagger+G),\qquad
+ P_{a,b}=\mathbf1_{[0,b]}(A_a),\quad 0<b<1 .
+\end{equation}
+This is a single linear system on matrices, specified by the
+generator. It can be large even when the Hamiltonian is local.
+The solution is unique and has the representation
+\begin{equation}\label{eq:discount}
+ A_a=\int_0^\infty a e^{-ar}(I-T_r^\dagger T_r)\,dr .
+\end{equation}
+Indeed, differentiate $e^{-ar}T_r^\dagger X T_r$ for a constant
+matrix $X$ and use contractivity at infinity. This proves uniqueness
+by taking the homogeneous equation and gives the displayed formula
+by applying the calculation to $I-A_a$. Thus $0\leq A_a\leq I$ and
+$A_a\V(I)=0$.
+
+\begin{theorem}[Discounted loss]\label{thm:discount}
+For every semigroup with faithful stationary state and $t>0$,
+\begin{equation}\label{eq:discountbounds}
+ \F(t)-\sqrt{\frac{2(D_*+1)}{abt}}
+ \ \leq\ Q(P_{a,b})\ \leq\ \F(1/a)+\sqrt{2eb}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $I-T_r^\dagger T_r$ is increasing in positive order,
+$A_a\geq e^{-1}(I-T_{1/a}^\dagger T_{1/a})$.
+For a candidate in $P_{a,b}$ use $T_{1/a}v_i$ as preparation
+amplitudes and complete the deficit. The second proof in
+Theorem~\ref{thm:finite} only requires a bound $eb$ on mean squared
+norm loss. This gives the right inequality.
+
+For the other side, let $\rho_u$ be the physical state with reference
+at time $u$, using a faithful admixture in an optimal experiment of
+duration $t$. Put $d(u)=D(\rho_u\|\sigma)$ and
+$\Omega_u=\Omega(\rho_u)$ as in \eqref{eq:lift}. The same lift works
+for \emph{every} interval ending at $u$. If $u\geq r$, the loss
+$\Tr((I-T_r^\dagger T_r)\Omega_u)$ is bounded by
+$d(u-r)-d(u)$, by Lemma~\ref{lem:one}. Integrating in $u$ from
+$r$ to $t$ when $r\leq t$ gives at most $rD_*$ by cancellation
+of the two translates. On $0\leq u<\min(r,t)$ use the bound one.
+The integral over all $u\in[0,t]$ is at most $r(D_*+1)$.
+Integrate this against $a e^{-ar}dr$ and divide by $t$. At some
+$u$ the mean $A_a$ cost is at most $(D_*+1)/(at)$.
+The final decoder with the remaining evolution attains the original
+score on the column trace of this lift. Apply
+Lemma~\ref{lem:project} with discarded mass at most
+$(D_*+1)/(abt)$ and send the admixture to zero.
+\end{proof}
+
+\begin{proposition}\label{prop:discount}
+In Proposition~\ref{prop:criterion} one may remove both reversibility
+assumptions and replace $Q(a)$ by $Q(P_{a,L^{-2}})$ for $L\geq2$.
+For a lifetime $t$ one may take $1/a=t/((D_*+1)L^4)$ on the
+necessary side, losing only $\sqrt2/L$ in overlap. The converse
+costs $\sqrt{2e}/L$ at time $1/a$.
+\end{proposition}
+\begin{proof}
+Substitute in \eqref{eq:discountbounds}. A polynomial change in time
+can be absorbed by reducing the positive constant multiplying
+$L^\alpha$ in the exponent. For precision in this last step one
+can take $a=\exp(-cL^\alpha/2)$ directly in the left inequality
+at $t=\exp(cL^\alpha)$. This avoids any assumption that spectral
+projectors of different $A_a$ are nested.
+\end{proof}
+
+The next two specializations avoid the Lyapunov solve. The first
+uses a local positive Hamiltonian when suitable local jumps are
+available. The second controls the change of inner product for
+KMS symmetry.
+
+\section{Generator estimates for reversible dynamics}
+
+\subsection{One-sided reversibility}
+
+If $G=G^\dagger$, then $I-T_s^\dagger T_s=I-e^{-2sK}$.
+In the first inequality of \eqref{eq:finite} take
+$\Phi=\Phi_{t/k}$ and $b=1-e^{-2at/k}$. The projector is exactly
+$P_a$ for every $k$. Sending $k$ to infinity proves the upper
+estimate in \eqref{eq:gns}. This also explains the square root in
+that estimate. It is the cost of projecting a possible purification.
+
+\subsection{KMS reversibility and singular vectors}
+
+Self-adjointness in the KMS inner product allows nonnormality in the
+amplitude coordinates. A direct norm conversion can cost exponentially
+in the volume. We only need its logarithm.
+
+\begin{lemma}\label{lem:smoothing}
+For $t>0$ and a KMS reversible semigroup,
+\[
+                  \|G T_t\|\leq C\Lambda/t .
+\]
+\end{lemma}
+
+\begin{proof}
+The eigenvalues are real and nonpositive by reversibility and
+contractivity. Thus the analytic continuation $T_z=e^{zG}$ has
+norm at most one in KMS coordinates for $\Re z\geq0$.
+For a matrix entry $A_{ij}$ in an eigenbasis of $\tau$, its
+squared-norm weights are $q_j$ in GNS and $\sqrt{q_iq_j}$ in KMS.
+Conversion in both directions yields
+\[
+ \|T_z\|\leq M=\sqrt{\lambda_{\max}(\tau)/\lambda_{\min}(\tau)}
+         \quad(\Re z\geq0)
+\]
+in the amplitude coordinates, with $\|T_t\|\leq1$ on the positive
+real axis. Applying the three-lines theorem to scalar matrix elements
+of $T_{\exp w}$ on the strips between imaginary parts zero and
+$\pm\pi/2$ gives
+$\|T_z\|\leq M^{2|\arg z|/\pi}$.
+On the circle centered at $t$ of radius $t/(4\Lambda)$ this is
+bounded by a numerical constant since $|\arg z|\leq1/\Lambda$.
+Cauchy's derivative formula gives, for example, $C=4e^{1/\pi}$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Use the small-loss interval of length $s=t/k$ as in
+Theorem~\ref{thm:finite}. Its output has a lift with amplitudes
+$v_i$ and $\sum_i\langle v_i,(I-T_s^\dagger T_s)v_i\rangle\leq D_*/k$.
+The sum can be taken finite by spectral decomposition of the lift.
+Since $0\leq I-T_s^\dagger T_s\leq I$,
+\[
+ \left(\sum_i\|v_i-T_s^\dagger T_s v_i\|^2\right)^{1/2}
+                                     \leq \sqrt{D_*/k}.
+\]
+On the other hand,
+\[
+ \|(I-P_a)T_s^\dagger T_s\|
+ \leq a^{-1}\|G^\dagger T_s^\dagger T_s\|
+ \leq C\Lambda/(as)
+\]
+by the definition of $K$ and Lemma~\ref{lem:smoothing}. The side of
+the singular vectors in \eqref{eq:matrix} matters here. The triangle
+inequality in the direct sum over amplitudes bounds the square root
+of the discarded weight by $\sqrt{D_*/k}+C\Lambda k/(at)$.
+Lemma~\ref{lem:project} proves \eqref{eq:kms}.
+\end{proof}
+
+This last argument also works whenever the real-time semigroup in
+amplitude coordinates has $\|G T_t\|\leq P(L)/t$ for a polynomial
+$P$. For a general noncommuting coherent drift this condition need
+not hold. A purely unitary evolution can carry
+phases at nonzero frequencies indefinitely. One cannot simply ignore
+the drift in \eqref{eq:matrix} without verifying the factorization
+assumption or another applicable bound.
+
+\section{A quadratic variational form}\label{sec:energy}
+
+Assume the Schr\"odinger generator is given by a Hamiltonian drift and
+jumps $J_\alpha$ in the convention
+\[
+ \mathcal L(r)=-i[H,r]+\sum_\alpha\big(
+ J_\alpha r J_\alpha^\dagger-\{J_\alpha^\dagger J_\alpha,r\}/2\big).
+\]
+For every stationary generator, the positive matrix
+$K_0=-(G+G^\dagger)/2$ satisfies
+\begin{equation}\label{eq:quadratic}
+ 2\langle\V(A),K_0\V(A)\rangle
+    =\sum_\alpha\Tr\tau [J_\alpha,A]^\dagger[J_\alpha,A].
+\end{equation}
+Expand the adjoint product identity for $A^\dagger A$ and take the
+stationary expectation. The drift drops out of the product identity.
+For GNS reversibility $K_0=K$. In this case the spectral problem is
+that of the positive Hamiltonian
+\begin{equation}\label{eq:parent}
+ 2K=\sum_\alpha D_\alpha^\dagger D_\alpha,\qquad
+ D_\alpha=J_\alpha\otimes I-I\otimes
+          (\tau^{-1/2}J_\alpha\tau^{1/2})^{\mathsf T}.
+\end{equation}
+The two copies are aligned at corresponding sites. Each term
+annihilates $\V(I)$. If the weighted jumps on the right and the
+original jumps are local, this is a local frustration-free
+Hamiltonian. For a commuting finite-range material with resolved
+local Pauli moves, imaginary time conjugation involves only the
+bounded neighborhood meeting the move. For a noncommuting material,
+neither the resolved jump nor the weighted conjugate is automatically
+local.
+
+Let $\chi(q)$ minimize $2\Tr(K_0\Omega)$ over all doubled states with
+the reference marginal of \eqref{eq:erasure} and some decoder attaining
+at least $q$ after the erasure. There is no spectral restriction in
+this optimization. Assume $m\leq\dim S$ so exact encoding before
+storage is possible.
+\begin{proposition}\label{prop:mean}
+Whenever $\F(t)\geq q$, one has $t\,\chi(q)\leq D_*$.
+Under GNS reversibility one also has
+\[
+                  \F(t)\geq q-\sqrt{1-e^{-t\chi(q)}}.
+\]
+\end{proposition}
+\begin{proof}
+In the small-loss interval proof, all output lifts for
+$s=t/k$ are feasible for $\chi(q)$. The positive matrices
+$(I-T_s^\dagger T_s)/s$ converge in norm to $2K_0$. Consequently
+the cost is at most $D_*/t$ in the limit. Faithful approximation
+and compactness justify the assertion also at the threshold.
+For the second inequality use an optimal ensemble in
+Lemma~\ref{lem:amplitude}. Scalar Jensen on its joint spectral
+measure gives a purification overlap of at least
+$\Tr(e^{-tK}\Omega)\geq e^{-t\chi(q)/2}$.
+\end{proof}
+
+For example, if $1/m<q'<q\leq1$ and $\chi(q)>0$, GNS reversibility
+gives a time of at least $-\log(1-(q-q')^2)/\chi(q)$ at threshold
+$q'$ and at most $D_*/\chi(q)$ at threshold $q$.
+For $\chi(q)=0$ the lower bound in Proposition~\ref{prop:mean}
+is independent of time in this reversible case.
+
+
+\section{Coherent evolution without a reversibility assumption}
+\label{sec:rotation}
+
+Here we give a static version that also detects a memory whose
+protected states rotate. It uses a different positive matrix. We
+work in fixed microscopic time units. Write
+\[
+ G=iH_{\rm a}-B,\qquad H_{\rm a}=(G-G^\dagger)/(2i),\qquad
+ B=K_0\geq0,\qquad M_B=\|B\|.
+\]
+The Hermitian $H_{\rm a}$ acts on matrix amplitudes. Its rotations need
+not be physical quantum channels. For $a>0$ define $C_a$ by the
+linear equation
+\begin{equation}\label{eq:rotation}
+ a^2 C_a+[H_{\rm a},[H_{\rm a},C_a]]=a^2 B,\qquad
+ P^{\rm rot}_a=\mathbf1_{[0,a^2]}(C_a).
+\end{equation}
+In an eigenbasis of $H_{\rm a}$ with eigenvalues $\omega_j$, multiply
+$B_{jk}$ by $a^2/(a^2+(\omega_j-\omega_k)^2)$. This attenuates
+cancellation between directions whose rotation frequencies differ
+by much more than $a$. Indeed with $U_r=e^{irH_{\rm a}}$,
+\begin{equation}\label{eq:average}
+ C_a=\int_{\mathbb R}\frac{a}{2} e^{-a|r|} U_r^\dagger B U_r\,dr .
+\end{equation}
+The scalar Fourier integral proves existence, uniqueness and
+positivity. Both $G$ and $G^\dagger$ kill $\V(I)$, so $C_a$ kills
+it as well. This prescription needs only two Hermitian matrices
+and one linear solve. It does not use $\exp(tG)$ in the test. The
+matrix dimension and required precision can still be large.
+
+\begin{theorem}[Rotating states]\label{thm:rot}
+Let $\tau$ be faithful and stationary. For every $a>0$,
+\begin{equation}\label{eq:rotlower}
+ \F(1/a)\geq Q(P^{\rm rot}_a)-2\sqrt{e a}.
+\end{equation}
+For $k\geq1$ an integer and $s>0$, put $\delta=D_*/k$ and
+\[
+ \eta=a^{-2}\left[(a/2+M_B^2/a)\delta+M_B e^{-as}\right].
+\]
+Then
+\begin{equation}\label{eq:rotupper}
+ \F(2ks)\leq Q(P^{\rm rot}_a)+\sqrt{2(\delta+\eta)} .
+\end{equation}
+Consequently Proposition~\ref{prop:criterion} holds with
+$Q(P^{\rm rot}_a)$ in place of $Q(a)$ for \emph{arbitrary} stationary
+semigroups when $M_B$ and $D_*$ are polynomially bounded.
+\end{theorem}
+
+\begin{proof}
+As before, use a direct sum over amplitudes and leave the reference
+implicit. For a unit vector $v$ in this larger space put $x_r=T_rv$
+and $u_r=U_rv$. The real part of their overlap starts at one. Its
+loss $z$ by time $t$ satisfies
+\begin{align*}
+ z&=1-\Re\langle u_t,x_t\rangle
+    =\Re\int_0^t\langle u_r,Bx_r\rangle\,dr,\\
+ \int_0^t\langle x_r,Bx_r\rangle\,dr
+   &=(1-\|x_t\|^2)/2\leq z .
+\end{align*}
+The second inequality follows from $\|x_t-u_t\|^2\geq0$.
+Cauchy--Schwarz therefore gives
+$z\leq\int_0^t\langle u_r,Bu_r\rangle\,dr$, also if $z=0$.
+Take $v$ from an optimal erasure test for $P^{\rm rot}_a$. For
+$t=1/a$ the weight in \eqref{eq:average} on $[0,t]$ is at least
+$a/(2e)$. Hence $z\leq2ea$. Use $U_t v$ as the preparation
+amplitudes. This is legitimate since $U_t$ acts unitarily on the two
+copies and leaves the reference marginal unchanged. After physical
+storage, Lemma~\ref{lem:amplitude} gives a purification overlap
+with $v$ whose real part is $1-z$. The terminal test changes by at
+most $\sqrt{2z}$, proving \eqref{eq:rotlower}.
+
+Conversely choose an interval of length $2s$ with entropy drop at
+most $\delta$, and take the lift of its output as in
+Lemma~\ref{lem:one}. It has unit amplitudes in aggregate, denoted
+by $v$, and satisfies
+\[
+ 1-\|T_{2s}v\|^2\leq\delta,\qquad
+ \int_0^{2s}\langle x_r,Bx_r\rangle\,dr\leq\delta/2 .
+\]
+Use the midpoint $w=x_s$. For $|r|\leq s$ variation of constants
+along the actual solution, in either direction from the midpoint,
+gives
+\[
+ \|U_r w-x_{s+r}\|^2
+ \leq |r|\int_{\min(s,s+r)}^{\max(s,s+r)}\|Bx_h\|^2\,dh
+ \leq |r| M_B\delta/2 .
+\]
+This argument uses no inverse of the dissipative evolution.
+It follows that $\langle U_r w,B U_r w\rangle$ is at most
+$2\langle x_{s+r},B x_{s+r}\rangle+|r| M_B^2\delta$ on this interval
+and at most $M_B$ elsewhere. In \eqref{eq:average} the maximum
+weight is $a/2$, the mean absolute time is $1/a$, and the tail
+mass outside the interval is $e^{-as}$. Thus
+$\langle w,C_a w\rangle\leq a^2\eta$.
+
+Write $P=P^{\rm rot}_a$. Then $\|Pw\|^2\geq1-\delta-\eta$.
+Use $Pw$ as amplitudes for the static test and complete their
+reference marginal using $\V(I)$. This is possible since $P T_s$
+is a contraction. Include physical storage for $s$ in the static
+decoder, followed by the recovery for the chosen interval's
+output. The overlap in Lemma~\ref{lem:amplitude} with the original
+lift is now $\langle v,T_s^\dagger P T_s v\rangle=\|Pw\|^2$,
+using orthogonal labels for all additions. This proves
+\eqref{eq:rotupper}.
+
+For the lifetime assertion, given a large time $t$, take
+$a=t^{-1/5}$, $s=4\log(1/a)/a$ and $k=\lfloor t/(2s)\rfloor$.
+Then $\F(t)\leq\F(2ks)$ and the sum $\delta+\eta$ is
+$O((1+M_B^2)D_* a\log(1/a)+M_B a^2)$.
+It vanishes at stretched exponential times. The reverse implication
+follows from \eqref{eq:rotlower}. The power of $L$ is unchanged.
+\end{proof}
+
+\begin{lemma}[Uniform size bound]\label{lem:polynorm}
+Let $E=\sum_\alpha J_\alpha^\dagger J_\alpha$ in the physical
+generator. Then $M_B\leq C\Lambda(\|H\|+\|E\|)$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:quadratic} and the squared triangle inequality,
+\[
+ M_B\leq\|E\|+\|Y\|,\qquad
+ Y=\tau^{-1/2}\left(\sum_\alpha J_\alpha\tau J_\alpha^\dagger\right)
+                             \tau^{-1/2}\geq0 .
+\]
+Indeed the right multiplication in \eqref{eq:parent} contributes the
+transpose of $Y$ after squaring and summing. Stationarity identifies
+the middle sum as $\{E,\tau\}/2+i[H,\tau]$. Split the spectrum of
+$\tau$ into at most $C\Lambda$ intervals of ratio at most two.
+Inside each diagonal block, the two powers of $\tau$ in each
+sandwiched product cost at most $\sqrt2$ in norm, so the block norm
+is at most $\sqrt2(\|E\|+2\|H\|)$. For a positive matrix the full
+norm is at most the number of blocks times the largest diagonal
+block norm. Apply Cauchy--Schwarz to the sum of the images of the
+blocks under $Y^{1/2}$. This proves the bound.
+\end{proof}
+
+This includes bounded local jumps of bounded incidence with bounded
+local Hamiltonian terms. It also includes fully resolved jumps from
+single-site couplings with polynomially bounded total squared
+norm and uniform upper rates. The lifetime criterion still assumes
+polynomial $D_*$. For the
+latter, summing the effects over distinct energy differences first
+pinches the original effect in the energy basis, so its norm does
+not increase before the rate bound. No lower bound on distinct level
+spacings is needed for this estimate. Locality of \eqref{eq:rotation}
+itself is not claimed.
+
+\section{What a weakly surviving qubit implies}
+\label{sec:power}
+
+The fidelity threshold matters for a single use. In a homogeneous
+memory it has surprisingly little effect on the time scale, even
+if arbitrary encoders are allowed. We give a bound independent of
+the physical dimension, temperature, relaxation gap and stationary
+state. A key point is that the more accurate experiment still uses
+one memory and has no intermediate recovery.
+
+For a channel $N:S\to S'$ write $F_m(N)$ for the optimized score
+in \eqref{eq:operational}, and $F_{\rm iso}(N)$ for the qubit
+score with an isometric encoder. Assume $\dim S\geq2$. For a
+qubit reference define the concurrence of a pure state by
+$c(\psi)=2\sqrt{\det\rho_R}$. For mixed states let $c$ be the minimum
+average of this quantity over pure decompositions. The minimum exists
+by compactness of the convex hull in finite dimension. On unnormalized
+states use the homogeneous extension. Set
+\begin{equation}\label{eq:coefficient}
+ \kappa(N)=\sup_{U^\dagger U=I_2}
+ c\left((N\otimes\id_R)
+   \big[(U\otimes I_R)\phi_2(U^\dagger\otimes I_R)\big]\right).
+\end{equation}
+Here $U$ embeds a qubit in the channel input. We use the local
+filtering law for concurrence \cite{konrad,gour} and a quantitative
+form of the connection between entanglement loss and recovery
+\cite{buscemi}. We prove the estimates to keep the dependence on
+the two dimensions explicit.
+
+\begin{theorem}[Accuracy versus duration]\label{thm:powers}
+For any finite channel $N:S\to S$ and positive integer $k$,
+\begin{equation}\label{eq:powerbound}
+ \frac{m F_m(N^k)-1}{m-1}
+ \leq \kappa(N)^k
+ \leq \left(\frac{4-F_{\rm iso}(N)^{-1}}{3}\right)^{k/2}.
+\end{equation}
+In particular for a homogeneous semigroup, if
+$\F(t)\geq1/2+\delta$ for a qubit, $0<\delta\leq1/2$, then
+\begin{equation}\label{eq:upgrade}
+ F_{\rm iso}(\Phi_{t/k})\ \geq\
+ \frac{1}{1+3(1-(2\delta)^{2/k})}
+ \ \geq\ 1-\frac{6}{k}\log\frac1{2\delta}.
+\end{equation}
+Thus a fixed positive gap above the separable score at stretched exponential time
+already implies an isometrically encoded qubit with exponentially
+small error in $L^\alpha$ at a smaller stretched exponential time.
+One can retain the same power $\alpha$. The encoding and recovery
+may change.
+\end{theorem}
+
+\subsection{Contraction under composition}
+
+For a matrix $D$ acting on the reference qubit, the homogeneous
+concurrence of $(I\otimes D)\rho(I\otimes D^\dagger)$ equals
+$|\det D|c(\rho)$. For pure states take the determinant. For
+invertible $D$ transport decompositions in both directions. A
+singular filter leaves at most a one-dimensional reference.
+Any pure state on $S R$ comes from an isometrically encoded Bell
+state by such a filter, using its Schmidt decomposition. Hence
+\begin{equation}\label{eq:contract}
+ c((N\otimes\id_R)\rho)\leq\kappa(N)c(\rho),
+\end{equation}
+first for pure inputs, then by convexity and a minimizing
+decomposition. In particular $\kappa$ is submultiplicative, and
+a deterministic encoder or decoder cannot increase concurrence.
+
+For clarity consider any encoder and decoder of an $m$-level register
+and write $\zeta$ for the final state with reference. Partial
+transposition $\Gamma$ on the reference sends the Bell projector
+to $(I-2P_-)/m$, where $P_-$ projects onto the antisymmetric
+subspace. For each $i<j$ restrict the reference to these two
+coordinates. The normalized restricted state is the result of
+running a qubit input through the same experiment with the
+corresponding embedding. Its concurrence is at most
+$\kappa(N)^k$. On a pure qubit-reference state the least eigenvalue
+of the partial transpose is at least $-c/2$, by the two Schmidt
+coefficients. The bound persists under a minimizing decomposition.
+Restoring the factor $2/m$ of the restricted state, each normalized
+antisymmetric basis vector for the pair contributes at least
+$-\kappa(N)^k/m$ to $\Tr(P_-\zeta^\Gamma)$. Sum over all
+$m(m-1)/2$ pairs to obtain the left side of
+\eqref{eq:powerbound}.
+
+For $m>2$ the statement detects at least one qubit. Dephasing
+between two orthogonal two-dimensional blocks gives limiting
+four-level fidelity $1/2>1/4$ for the identity encoding and
+readout while destroying the coherence between blocks.
+
+A related consequence concerns the entire qubit input channel.
+For each fixed qubit encoder $\mathcal C$, the map $N^k\mathcal C$
+is within $2\kappa(N)^k$ in diamond norm of a measure-and-prepare
+channel. Indeed, in a minimizing decomposition of its Choi state
+dephase each pure summand in its own Schmidt basis. This preserves
+the reference marginal and costs trace norm equal to the summand's
+concurrence. The resulting Choi state is separable, and conversion
+to diamond norm costs at most two. This argument does not give
+one common channel for all encoders.
+
+\subsection{A dimension-independent recovery estimate}
+
+Fix an isometry $U$ in \eqref{eq:coefficient} and let $c_0$ be the
+corresponding output concurrence. Dilate the channel to an isometry,
+so that the state on $R S' E$ is pure. Write $\omega$ for its
+marginal on $R E$, $\rho$ for the marginal on $E$, and
+$\sigma=I_2/2\otimes\rho$. Restrict $E$ to the support of $\rho$.
+Using the three Pauli matrices $\sigma_j$, write
+\[
+ \omega=\tfrac12\left(I_2\otimes\rho+
+                  \sum_{j=1}^3\sigma_j\otimes B_j\right),\qquad
+ \Delta=\omega-\sigma.
+\]
+For every rank-one projective measurement $\{M_x\}$ of $E$ the
+conditional reference Bloch vectors have components
+$r_{xj}=\Tr(M_x B_j)/p_x$, with $p_x=\Tr(M_x\rho)$.
+The measurement gives a pure decomposition on $R S'$. Jensen's
+inequality gives
+\begin{equation}\label{eq:steering}
+ c_0\leq\sum_x p_x\sqrt{1-|r_x|^2}
+ \leq\sqrt{1-\sum_x p_x |r_x|^2}.
+\end{equation}
+
+For a positive definite $D$ put $\mathcal S_D(X)=(DX+XD)/2$
+and $g_D(B)=\Tr B\mathcal S_D^{-1}(B)$ for Hermitian $B$.
+For any orthonormal measurement one has
+\[
+ \sum_x\frac{(\Tr M_x B)^2}{\Tr M_x D}\leq g_D(B).
+\]
+Indeed, with $X=\mathcal S_D^{-1}(B)$, apply Cauchy--Schwarz to
+$\Re\Tr M_x X D$ and sum to obtain $\Tr D X^2$. Equality holds
+in an eigenbasis of $X$. Use this basis separately for each $B_j$
+in \eqref{eq:steering}. Orthogonality of the Pauli matrices gives
+\begin{equation}\label{eq:metric}
+ g_\sigma(\Delta)=\sum_{j=1}^3 g_\rho(B_j)
+                              \leq3(1-c_0^2).
+\end{equation}
+
+We use squared fidelity. Put
+$Y=\sigma^{-1/2}(\sigma^{1/2}\omega\sigma^{1/2})^{1/2}\sigma^{-1/2}$.
+In an eigenbasis of $Y$, probabilities $p_x,q_x$ for
+$\omega,\sigma$ satisfy $p_x=y_x^2q_x$ since $Y\sigma Y=\omega$.
+Their affinity equals $\Tr \sigma Y$, the quantum root fidelity.
+This is the optimal measurement construction of \cite{fuchscaves}.
+Jensen's inequality for $x^{-1/2}$ with weights $p_x$, omitting
+zero weights, now gives
+\begin{equation}\label{eq:metricrecovery}
+ F(\omega,\sigma)
+ =\left(\sum_x\sqrt{p_xq_x}\right)^2
+ \geq\frac1{\sum_x p_x^2/q_x}
+ \geq \frac1{1+g_\sigma(\Delta)}
+ \geq \frac1{1+3(1-c_0^2)} .
+\end{equation}
+The second inequality uses $\sum p_x^2/q_x=1+\sum(p_x-q_x)^2/q_x$.
+
+By purification overlap, an isometry on $S'$ into a qubit and an
+ancilla attains root overlap $\sqrt{F(\omega,\sigma)}$ with a
+purification of $\sigma$ consisting of the Bell pair and a
+purification of $\rho$ \cite{uhlmann}. The ancilla may be enlarged
+freely. Discarding it gives recovered Bell overlap at least
+$F(\omega,\sigma)$. Taking the supremum over $U$ proves the right
+side of \eqref{eq:powerbound}. Equation~\eqref{eq:upgrade} follows
+by taking $m=2$ and using $1-e^{-x}\leq x$. For example, at
+$t=\exp(cL^\alpha)$ choose $k=\lceil\exp(cL^\alpha/2)\rceil$.
+
+\paragraph{Equality case.}
+The constant three in \eqref{eq:metricrecovery} is attained.
+Let $\omega$ be the normalized projection onto the symmetric
+subspace of two qubits, and give the purifying qutrit to the receiver.
+Since $\omega_R=I_2/2$, this arises by sending half a Bell pair
+through an isometry. For every rank-one effect on the environment
+the reference Bloch length is $1/3$, as follows from
+$\omega=(I+\mathrm{Swap})/6$. Every pure vector in the receiver
+and reference support arises by taking a partial inner product
+with an environment vector. Thus $c_0^2=8/9$. The best recovered
+overlap is $3/4$. Indeed the optimal purification expression
+maximizes $F(\omega,I_2/2\otimes\xi)$ over environmental states
+$\xi$. The reverse inequality follows by purifying any decoder and
+projecting its output onto the Bell vector. Averaging $\xi$ under
+simultaneous qubit rotations cannot decrease the root fidelity by
+concavity. At $\xi=I_2/2$ its square is $3/4$.
+
+\paragraph{Uniform error.}
+After a known unitary change of readout, Bell error $\epsilon$
+for a qubit implies diamond error at most $6\epsilon$.
+Mix the Kraus list of the final qubit channel unitarily so that
+only the first operator $D$ has possibly nonzero trace. Then
+$|\Tr D|^2=4(1-\epsilon)$, so $\Tr(I-D^\dagger D)\leq2\epsilon$.
+Remove the unitary polar factor of $D$, extended to a unitary if
+necessary. The remaining positive operator differs from $I$ in
+norm by at most $2\epsilon$. The two factors in its channel cost
+at most $4\epsilon$ in diamond norm by telescoping. The other Kraus
+terms together have diamond norm $\|I-D^\dagger D\|\leq2\epsilon$.
+
+\paragraph{Pure codes in the static test.}
+The argument applies to the channel embedding $\mathrm{range}(P)$
+in the two copies and discarding the second. If $Q(P)\geq1-\epsilon$
+with $\epsilon<1/2$, then $\kappa\geq1-2\epsilon$ for this channel.
+Equation~\eqref{eq:metricrecovery} gives an isometric encoding
+in $\mathrm{range}(P)$ with overlap at least $1-12\epsilon$.
+In particular, for the qubit lifetime equivalences it suffices
+to look for \emph{two orthonormal vectors} forming an increasingly
+accurate erasure code. This conclusion combines an improvement
+in the storage threshold with a change of the spectral cutoff.
+It does not identify the pure and mixed optima at a fixed cutoff.
+
+\section{A two-vector characterization}\label{sec:twovectors}
+
+Here is a version of the criterion with no optimizations over
+mixed encoders or quantum decoders in the statement. We use
+$\|\cdot\|_1$ for the trace norm. For an orthogonal projector $P$
+on the two copies, seek orthonormal $v_0,v_1\in\mathrm{range}(P)$.
+Reshape $v_j$ into a matrix $X_j$ with row $S$ and column
+$\widetilde S$ so that $\Tr X_i^\dagger X_j=\delta_{ij}$. Test
+\begin{equation}\label{eq:twovectors}
+ \|X_0^\dagger X_0-X_1^\dagger X_1\|_1+
+ \|X_0^\dagger X_1\|_1\longrightarrow 0.
+\end{equation}
+The first term asks that the discarded copy cannot distinguish
+the two basis states. The second asks that it cannot distinguish
+their relative phase.
+
+\begin{theorem}\label{thm:twovectors}
+Assume a family of finite homogeneous semigroups with faithful
+stationary states and polynomial $D_*$. For a qubit, a fixed
+positive gap over $1/2$ at time $\exp(cL^\alpha)$ for some $c>0$
+is equivalent to \eqref{eq:twovectors} for
+$P=P_{a,L^{-2}}$, $a=\exp(-c'L^\alpha)$ for some $c'>0$.
+Here $P_{a,b}$ is from \eqref{eq:lyap}. With either reversibility
+assumption one may instead take $P=P_a$ from \eqref{eq:matrix}.
+For polynomial $M_B$ one may instead take $P=P_a^{\rm rot}$.
+The same lifetime criterion holds with vanishing diamond error
+and an isometric physical encoder.
+\end{theorem}
+
+\begin{proof}
+Given storage with a fixed gap, use Theorem~\ref{thm:powers} for
+convergence to one at a smaller exponent coefficient. Then apply
+Proposition~\ref{prop:discount}, Proposition~\ref{prop:criterion}
+or Theorem~\ref{thm:rot} and the pure-code consequence of
+\eqref{eq:metricrecovery}. Conversely a pure erasure code with
+overlap tending to one passes the corresponding mixed test,
+and the dynamical lower bounds and Theorem~\ref{thm:powers}
+supply the physical claim.
+
+It remains to check the matrix criterion. In the state
+$\sum_{i=0}^1\ket{i}_R v_i/\sqrt2$ the joint marginal of reference
+and discarded copy has blocks
+$(X_j^\dagger X_i)^{\mathsf T}/2$. Hence
+\eqref{eq:twovectors} says exactly that this marginal approaches
+$I_R/2$ tensored with its column marginal in trace norm. To see
+both necessities separately take the difference of the two
+diagonal blocks and a single off-diagonal block. Conversely,
+bound the trace norm by the sum of the four block norms.
+Purification overlap, as in the proof of
+\eqref{eq:metricrecovery}, makes this equivalent to recovered
+overlap tending to one. In the necessary direction the product
+state supplied by a decoder can use a different column marginal,
+which converges to the actual one by partial trace.
+\end{proof}
+
+For GNS symmetry and the stationary one-sided norm, one may take
+$X_i=A_i\sqrt\tau$. The matrix test then involves
+$\sqrt\tau A_i^\dagger A_j\sqrt\tau$, while the spectral
+restriction controls commutation of $A_i$ with all the jumps.
+Small commutation cost by itself can describe many classical
+memories. Condition~\eqref{eq:twovectors} requires two amplitudes
+with essentially the same column distribution and essentially
+orthogonal output ranges in this trace-norm sense.
+
+
+\section{A common code for different local baths}\label{sec:common}
+
+There is a spatial consequence when the reference Hamiltonian
+has commuting terms. It addresses a distinction in the definition
+of robustness. A good decoder chosen separately for every
+device need not be one decoder that works on unknown devices.
+
+Let $\tau\propto e^{-\Theta}$ where $\Theta$ is a sum of commuting Hermitian
+terms of fixed range, norm and incidence on bounded-dimensional
+spins with bounded density, at most polynomially many in $L$.
+The inverse temperature is absorbed into $\Theta$. Take single-site
+matrix units $F_j$ on every site, including the diagonal units.
+Assume that \emph{one} homogeneous storage generator preserving
+$\tau$, with jumps $J_a$, has
+\begin{equation}\label{eq:floor}
+ \sum_j\|[F_j,X]\|_\tau^2
+       \leq p(L)\sum_a\|[J_a,X]\|_\tau^2
+\end{equation}
+for all $X$ and a polynomial $p$. Here
+$\|X\|_\tau=\|X\sqrt\tau\|_2$. This includes the complete
+single-site exact Davies heat bath, since each bare operator
+has a bounded number of frequency components with energy
+changes bounded independently of $L$. Indeed, only the
+commuting terms touching its site enter the time evolution.
+Use Cauchy--Schwarz to sum components with rates bounded below.
+One can replace the matrix units by a fixed orthonormal
+Hermitian basis without changing the quadratic sum.
+
+\begin{theorem}[One preparation and readout]\label{thm:common}
+Suppose this generator stores a qubit at a fixed positive gap
+over $1/2$ up to time $\exp(c L^\alpha)$. Then there is a
+single encoder and a single readout, independent of storage
+duration and of the following choices, giving vanishing
+diamond error for $0\leq t\leq\exp(c' L^\alpha)$ for some
+$c'>0$.
+\begin{enumerate}
+\item During storage one may use any time-dependent generator
+preserving $\tau$ at each time, consisting of bounded-support
+drift terms and jumps, with polynomial total drift norms
+and squared jump norms.
+\item Instead, the generators may all preserve a common
+perturbed Gibbs state $\tau'\propto e^{-(\Theta+V)}$ for
+$V=\sum_i V_i$ on bounded supports with
+$W=\sum_i\|V_i\|$. They obey the same local generator bounds.
+\item One may also insert arbitrary faults on sets of spins
+$X_1,\ldots,X_f$ with $k=\sum_{\ell=1}^f|X_\ell|$, counting
+each visit to a spin. A common environment may be carried
+between these faults. Empty supports can be absorbed into
+neighboring fault channels.
+\end{enumerate}
+In the last two cases require $W+k\leq c''L^\alpha$ for a
+sufficiently small constant $c''>0$. When both faults and a
+Hamiltonian change occur, require in addition that
+$\max_x\sum_{i:x\in\supp V_i}\|V_i\|$ is sufficiently small,
+or replace the budget by $W(k+1)+k\leq c''L^\alpha$.
+The support and polynomial
+bounds are uniform in these statements. The fault supports and
+times are prescribed but unknown to the encoder and decoder.
+Each fault is any channel on those spins and the auxiliary
+environment, initially uncorrelated and inaccessible to the
+decoder. This environment is idle in the intervening intervals.
+Section~\ref{sec:filtered} gives a noncommuting perturbed bath
+with spatial tails for which the same conclusion holds.
+\end{theorem}
+
+The budget $W$ is a \emph{sum} of perturbation strengths.
+For $\alpha$ smaller than the spatial dimension it need not
+allow a fixed perturbation at every site. An argument for
+a specific class of hierarchies with a full-volume budget
+is given separately \cite{hierarchy}. No efficient construction
+of the common code is implied by Theorem~\ref{thm:common}.
+
+\subsection{Extracting an amplitude with small local commutators}
+
+We write $M:S\to S\otimes R$ for a rectangular matrix, so
+$[Y,M]=(Y\otimes I_R)M-MY$. We first obtain
+\begin{align}
+ \rho_0&=M\tau M^\dagger,\qquad
+             \Tr_S\rho_0=I_R/2,\nonumber\\
+ 1-\Tr\phi_2(\mathcal D\otimes\id_R)(\rho_0)
+   &\leq \epsilon_L,\qquad
+ \left(\sum_j\|[F_j,M]\|_\tau^2\right)^{1/2}
+   \leq\epsilon_L,\qquad \epsilon_L=e^{-\Omega(L^\alpha)}.
+                                                    \label{eq:extract}
+\end{align}
+The decoder $\mathcal D$ and the physical encoder represented
+by the normalized Choi state $\rho_0$ will be fixed thereafter.
+
+To prove \eqref{eq:extract}, write $T=\exp(cL^\alpha)$.
+Use Theorem~\ref{thm:powers} with $k=\lceil\sqrt{T}\rceil$
+to get Bell error $O(T^{-1/2})$ for time $T/k$.
+Proposition~\ref{prop:mean} and \eqref{eq:quadratic} give
+a balanced ensemble of rectangular amplitudes with that
+erasure error for some decoder, and total jump cost at most
+$D_* k/T$. Equation~\eqref{eq:floor} applies componentwise.
+Normalize each nonzero amplitude in the $\tau$ norm and give
+it probability its original squared norm. Some amplitude
+has the sum of its Bell error and bare commutator cost at
+most $\zeta=\poly(L) T^{-1/2}$.
+
+Its reference marginal $\omega$ is within trace norm
+$2\sqrt\zeta$ of $I_R/2$ by applying the decoder and tracing
+its output. Multiply the amplitude on the reference by
+$(2\omega)^{-1/2}$. This has norm bounded by two for large
+sizes, commutes with every physical action and differs from
+identity by $O(\sqrt\zeta)$ in norm. It restores the required
+marginal exactly. The error of the decoded state is at most
+$O(\sqrt\zeta)$ by the trace norm triangle inequality.
+This proves \eqref{eq:extract} after adjusting constants.
+In particular $\|M\|_\tau=1$, though its operator norm can
+be large.
+
+\subsection{The passive comparison state}
+
+Put
+\[
+ r(Y)=\|\tau^{-1/2}Y\tau^{1/2}\|,\qquad
+ d(Y)=\|[Y,M]\|_\tau .
+\]
+Then $d(YZ)\leq\|Y\|d(Z)+d(Y)r(Z)$. For any $m$-site
+operator $Y$ we have
+\begin{equation}\label{eq:obword}
+ r(Y)+d(Y)/\epsilon_L\leq C^m\|Y\|
+ \qquad(m\geq1).
+\end{equation}
+For the first bound only the terms of $\Theta$ meeting the support
+enter. For the second, expand $Y$ in tensor products of at
+most $m$ single-site matrix units, at most exponentially
+many with coefficients bounded by $\|Y\|$. Telescope using
+the first bound on the suffixes. No connectedness of the
+support is required.
+
+There is also a size-independent $C$ such that
+\begin{equation}\label{eq:gibbs}
+                 e^{-C W}\tau\leq\tau'\leq e^{C W}\tau .
+\end{equation}
+Indeed $D_s=e^{s\Theta}e^{-s(\Theta+V)}$ solves
+$D_s'=-(e^{s\Theta}V e^{-s\Theta})D_s$. For $0\leq s\leq1/2$ the
+coefficient has norm at most $C W$ by commutativity of
+the original terms and bounded supports. Bound $D_{1/2}$
+and its inverse by $e^{CW}$, apply these bounds to
+$D_{1/2}D_{1/2}^\dagger$ and normalize the two Gibbs states.
+This proof does not assume operator monotonicity of the
+exponential.
+
+Evolve the unencoded state $\tau$ through the same history
+of channels, faults and fault environment. Write $\xi$ for
+its current joint state, $\xi_S$ for its marginal. For
+\[
+             B=\exp[C(W+k)]
+\]
+with an adjusted constant, at all times $\xi_S\leq B\tau$.
+For a simultaneous perturbation and faults, the reference state
+used for this estimate matters. Starting a comparison
+with $\tau'$ at every fault could charge $W$ many times.
+The following argument avoids repeated charges under the
+local smallness assumption.
+
+For that assumption the norm
+$r'(Y)=\|(\tau')^{-1/2}Y(\tau')^{1/2}\|$ is uniformly
+bounded on norm-one one-site operators. To verify this, expand
+$e^{-s\ad_\Theta}e^{s\ad_{\Theta+V}}$ using its differential equation,
+where $\ad_A(X)=[A,X]$. Insertions are commutators with
+$e^{-v\Theta}V_i e^{v\Theta}$ for $0\leq v\leq s\leq1/2$. They have
+bounded supports and summed norms meeting a given site at most
+$C\max_x\sum_{i:x\in\supp V_i}\|V_i\|=C\lambda$.
+After $j$ insertions the support has size at most $C(j+1)$.
+The resulting factorial count cancels the time simplex,
+and restoring $e^{s\ad_\Theta}$ costs at most $C^{n+1}$ for
+$n$ insertions. Thus a geometric series suffices at small
+$\lambda$. Products of single-site unitaries on $m$ sites
+have $r'$ at most $C^m$.
+
+If $\xi_S\leq b\tau'$ before a fault on $X$, with $|X|=m$
+and Hilbert dimension $q_X$, the reduced state $\xi'_S$ after
+the fault has unchanged marginal on $X^c$. Positivity gives
+\[
+ \xi'_S\leq q_X I_X\otimes\xi_{X^c}
+   \leq b q_X I_X\otimes\tau'_{X^c}\leq b C^m \tau'.
+\]
+The first inequality follows by pinching in any basis on
+$X$ and bounding each diagonal block by the sum. For the
+last one twirl $\tau'$ by products of a unitary basis on $X$
+and use $U\tau' U^\dagger\leq r'(U)^2\tau'$.
+This works even when the fault environment is correlated
+with the system. All intervening propagators preserve
+$\tau'$. Use \eqref{eq:gibbs} only at the beginning and at the
+current time. Without the local smallness assumption the
+same proof can compare to $\tau$ at each fault, yielding
+$B=\exp[C(W(k+1)+k)]$ instead.
+
+Compare the actual state on $S,R$ and the fault environment
+with $M\xi M^\dagger$, using implicit identities. Its trace
+need not equal one. For any rectangular system operator $Z$,
+$\|Z\sqrt\xi\|_2\leq\sqrt B\,\|Z\|_\tau$.
+A drift term $H_i$ acting on the comparison state creates
+a discrepancy in its differential equation of trace norm
+at most $2B d(H_i)$ by the product rule. For a jump $J$,
+the gain difference compares the two factors
+$JM\sqrt\xi$ and $MJ\sqrt\xi$. Their difference has norm
+at most $\sqrt B\,d(J)$ and the first factor has norm at most
+$\sqrt B\,\|J\|$. The two loss terms cost at most
+$B d(J^\dagger J)$. Thus the summed differential error is
+at most
+\begin{equation}\label{eq:comparative}
+ B\left(2\sum_i d(H_i)+
+ \sum_J\left[(2\|J\|+d(J))d(J)+d(J^\dagger J)\right]\right).
+\end{equation}
+For bounded supports this is $B\poly(L)\epsilon_L$ by
+\eqref{eq:obword}.
+
+At a fault use an isometric dilation $U$ on $X$ and the fault
+environment, enlarging that environment as necessary.
+Expand in at most $q_X^2$ matrix units on $X$ with environment
+coefficients of norm at most one. These coefficients commute
+with $M$ and act on the left of each system commutator.
+Therefore $\|(UM-MU)\sqrt\xi\|_2\leq
+\sqrt B C^m\epsilon_L$. Comparing the two vectorized factors
+as for the gain term costs at most $C B C^{2m}\epsilon_L$ in
+trace norm. The fault channels do not have access to $R$.
+
+Integrating \eqref{eq:comparative}, adding the fault errors,
+and using contractivity on all previous discrepancies gives
+total error at most
+$(1+t)\poly(L)\epsilon_L\exp[C(W+k)]$ under the smallness
+condition, with the previously stated replacement otherwise.
+Finally the reduced comparison operator is
+$M\xi_S M^\dagger\leq B M\tau M^\dagger$. The probability
+of \emph{failing} the fixed decoded Bell test on this positive
+operator is at most $B\epsilon_L$. The actual state is normalized
+and has at most the additional trace norm error just bounded.
+Take $c',c''$ small and convert the Bell bound to diamond norm.
+No final inverse of the unknown storage process or adjustment
+of the readout has been used.
+
+\subsection{Filtered dynamics for a perturbed Hamiltonian}
+\label{sec:filtered}
+
+We give a concrete choice for part 2 of Theorem~\ref{thm:common}.
+Write $\Theta'=\Theta+V$. For each Hermitian local input $F$ of unit
+norm and a fixed $\sigma>0$ take
+\[
+ J=f(\ad_{\Theta'})F,\qquad f(x)=e^{-\sigma x^2-x/4},\qquad
+ H_J=\tfrac i2\tanh(\ad_{\Theta'}/4)(J^\dagger J).
+\]
+Use the jump and its drift $H_J$ together, and allow drift
+$\Theta'$. The identities
+$J\sqrt{\tau'}=\sqrt{\tau'}J^\dagger$ and
+$\sqrt{\tau'}(iH_J-J^\dagger J/2)
+=(-iH_J-J^\dagger J/2)\sqrt{\tau'}$ prove stationarity
+directly. Take a bounded number per site with bounded
+input range and total rates per site. This is a model with
+coherent transitions \cite{chen,ding}. It has exponentially
+decaying spatial tails for uniformly bounded finite-range
+interactions with bounded incidence. For a detailed spatial
+estimate see \cite{hierarchy}. The following verification
+uses an estimate on thermal matrix amplitudes, since a ball
+of a given radius can contain many more sites than its radius.
+
+Put $\alpha_v(X)=e^{iv\Theta'}X e^{-iv\Theta'}$. By
+\eqref{eq:gibbs}, $r(e^{iv\Theta'})\leq e^{CW}$ for all real $v$.
+By \eqref{eq:obword}, $d(\Theta')\leq C(N+W)\epsilon_L$, where
+$N$ is the spin count. Integrating the commutator with $M$
+gives $d(e^{iv\Theta'})\leq |v| e^{CW}d(\Theta')$.
+The three terms of the norm
+\[
+             \mathcal N(X)=\|X\|+r(X)+d(X)/\epsilon_L
+\]
+obey $\mathcal N(XY)\leq\mathcal N(X)\mathcal N(Y)$.
+Consequently
+\[
+ \mathcal N(\alpha_v(X))\leq
+       \poly(N+W)(1+|v|)^2 e^{CW}\mathcal N(X).
+\]
+Here $\epsilon_L$ can be taken strictly positive even for an
+exact code. The Fourier kernel of $f$ has a Gaussian absolute
+bound. Hence $J,J^\dagger$ and $J^\dagger J$ have $\mathcal N$
+at most $\poly(N+W)e^{CW}$, using conjugate Fourier coefficients
+for $J^\dagger$ and bounded $F$. The same holds for $H_J$.
+Indeed, use
+$\tanh x=\int_0^\infty \sin(sx)/\sinh(\pi s/2)\,ds$ and, for
+$s\leq1$, integrate the rotations of $[\Theta',J^\dagger J]$
+to cancel the singular denominator at zero. Inserting in
+\eqref{eq:comparative} proves Theorem~\ref{thm:common} also
+for these generators. Fully resolved jumps after generic
+perturbations can be spatially nonlocal. The same proof does
+not apply to that limiting bath.
+
+\section{Evaluating the erasure test}
+
+For a fixed decoder the maximization over $\Omega$ in
+\eqref{eq:erasure} is a semidefinite program with an optimum of
+rank at most $m$. Indeed a state of rank $r$ admits $r^2$ real
+parameters of Hermitian perturbation on its support. If $r^2>m^2$,
+one can preserve the reference constraint in a nonzero direction
+and perturb slightly with either sign, contradicting extremality.
+For $\chi(q)$ there is at most one more active scalar constraint,
+so the same integer rank bound holds. Thus a qubit needs at most
+two rectangular amplitudes. An encoder may mix these amplitudes.
+We have not replaced it by a pure subspace code.
+
+Conversely, at a fixed doubled state the decoder objective is
+$\Tr(W\Tr_{\widetilde S}\Omega)$ with $W\geq0$ and
+$\Tr_R W=I_S/m$. Indeed $W=(\mathcal D^*\otimes\id_R)\phi$ is
+the normalized Choi matrix of the unital adjoint decoder.
+All such $W$ are possible. Alternating the two optimizations provides
+lower bounds. Without a separate certificate it need not give
+a global optimum.
+
+A simple upper certificate is that every state supported on $P$
+becomes separable after the column erasure, including on inputs
+entangled with $R$. For example, suppose $P$ is contained in the
+span of $\ket{j}\ket{j}$ in some orthonormal basis. Erasing the
+second factor removes every off-diagonal entry. Thus $Q(P)\leq1/m$
+regardless of the rank of $P$. More generally, if this erasure
+channel on the subspace remains completely positive after transposing
+its output, every decoded Bell overlap is at most $1/m$. The state
+before decoding has positive partial transpose, a property preserved
+under local channels, and the partially transposed Bell projector
+has operator norm $1/m$.
+
+At the opposite extreme, if the low subspace contains
+$\ket{u_j}\ket v$ for a fixed unit vector $\ket v$ and $m$
+orthonormal $\ket{u_j}$, the erased copy carries no information
+about $j$ or the relative phases. Here $Q(P)=1$. These examples
+distinguish the geometry of the slow vectors from their eigenvalues.
+
+\section{A magnet and a qubit at the same temperature}
+\label{sec:numerics}
+
+Take four spins. On the ring assign energy $J/2$ to each
+disagreeing nearest-neighbor bond. On a tetrahedron take four
+commuting Pauli checks, ordered by increasing site label,
+\[
+  IXXX,\qquad XIYY,\qquad YYIZ,\qquad ZZZI ,
+\]
+and assign $J/3$ to each negative sign \cite{cooling,jfs}.
+In each sample the sum of incident penalty widths is $J$ per
+site. Attempt each single-site Pauli $X,Y,Z$ at unit rate, with
+heat-bath factor $(1+\exp(\beta\Delta E))^{-1}$ for a change
+$\Delta E$. Components with the same energy change for a given
+Pauli are combined coherently. The Hamiltonian drift commutes
+with this generator and is factored out. Interaction order differs
+between the two samples. This is a comparison in prescribed units,
+without a hardware cost model.
+
+\subsection{Why a small gap is ambiguous}
+
+In the ring the diagonal and off-diagonal matrix spaces are
+invariant, since all energy projectors are diagonal and Pauli
+flips permute basis vectors up to phase. The zero-frequency $Z$
+moves alone give energy at least one in $K$ on every off-diagonal
+matrix unit. The other contributions are positive. Hence for
+every cutoff $a<1$ the column erasure channel on $P_a$ is a
+measurement in the computational basis. In particular
+$Q(a)\leq1/2$ for \emph{any} encoding. This argument works also
+for a larger classical Ising system with the same dephasing.
+
+For the tetrahedron use the basis of the two-dimensional joint
+positive subspace prepared in \cite{cooling}. For reproducibility,
+with qubit labels $1,\ldots,4$, prepare
+$Z_1^{b+1}\ket{+}_1\ket{+}_2\ket{0}_3\ket b_4$ for $b=0,1$.
+Apply controlled NOT gates $1\to3,2\to3,3\to4$, obtaining
+$\ket{b_L}$. In superposition this prescription uses a controlled
+phase from site 4 to site 1 and a fixed $Z_1$. In the ring use
+the two fully polarized strings as $\ket{b_L}$.
+
+Project the two trial vectors
+$\ket{b_L}\ket{\overline{0_L}}$ for the tetrahedron and
+$\ket{b_L}\ket{\overline{b_L}}$ for the ring onto $P_a$. Multiply
+the resulting two-column matrix on the right by the inverse
+square root of its Gram matrix whenever the columns are
+independent. A bar denotes conjugation in the computational basis.
+Use these orthonormal columns to encode half a Bell pair and
+trace out the column copy. For the ring the decoder reads majority
+with ties assigned to zero. For the tetrahedron use signs of
+$S_1,S_2,S_2 S_3$ in increasing significance, where $S_i$ is the
+$i$th displayed check. On syndromes $0,\ldots,7$ undo, respectively,
+\[
+ I,\quad Y_2,\quad Z_1,\quad Z_1Y_2,\quad
+ X_2,\quad Z_2,\quad X_3,\quad Z_1Z_2 .
+\]
+Decode the resulting two-dimensional subspace. The decoder is kept
+fixed at all times. If the band is one-dimensional the reference
+constraint forces a product, giving exactly $Q=1/4$.
+
+\begin{table}[tbp]
+\centering
+\caption{Static test at $a=10^{-3}$. The first nonzero eigenvalue
+is denoted by $\lambda$. The columns $q$ are achieved overlaps.
+The upper bound $1/2$ on the ring is analytic. The tetrahedron
+scores with rank four are lower bounds on the optimum.}\label{tab:gaps}
+\begin{tabular}{@{}c rcc rcc@{}}
+\toprule
+ & \multicolumn{3}{c}{Ring} & \multicolumn{3}{c}{Tetrahedron}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$\beta J$ & $\lambda$ & $\rank P_a$ & $q$ &
+$\lambda$ & $\rank P_a$ & $q$\\
+\midrule
+8 & $1.3414\times10^{-3}$ & 1 & 0.250000 & $5.1223\times10^{-2}$ & 1 & 0.250000\\
+10 & $1.8159\times10^{-4}$ & 2 & 0.499983 & $1.3556\times10^{-2}$ & 1 & 0.250000\\
+12 & $2.4577\times10^{-5}$ & 2 & 0.499998 & $3.5769\times10^{-3}$ & 1 & 0.250000\\
+14 & $3.3261\times10^{-6}$ & 2 & 0.500000 & $9.4313\times10^{-4}$ & 4 & 0.999912\\
+16 & $4.5014\times10^{-7}$ & 2 & 0.500000 & $2.4862\times10^{-4}$ & 4 & 0.999977\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $\beta J=16$ the ring relaxes about $552$ times more slowly
+in its slowest mode. Yet the tetrahedron has three independent
+slow directions besides stationarity and, crucially, the erasure
+witness in Table~\ref{tab:gaps}. The actual recovered overlap
+after storage for 40 time units with that projected encoder is
+$0.992559$. The corresponding ring score is $0.499995$.
+Direct ground-space preparation on the tetrahedron gives
+$0.992586$. The cutoff is a diagnostic. The change in the
+displayed rank near $\beta J=14$ is a crossing of the chosen
+cutoff, without any thermodynamic implication. At $\beta J=12$
+the ground-space experiment already gives $0.900112$ at time 40.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[->] (0,0)--(0,3.65) node[above] {$q$};
+\draw[->] (0,0)--(10.55,0) node[right] {$\beta J$};
+\foreach \y/\t in {0/0,0.8/0.25,1.6/0.5,2.4/0.75,3.2/1}{
+ \draw (-.08,\y)--(0,\y) node[left=.1cm] {$\t$};}
+\foreach \x/\t in {1/8,3/10,5/12,7/14,9/16}{
+ \draw (\x,0)--(\x,-.08) node[below] {$\t$};}
+\draw[densely dashed] (0,1.6)--(10.25,1.6);
+\node[anchor=west] at (.18,1.94) {Separable bound};
+\foreach \x/\y in {1/.8,3/1.59995,5/1.59999,7/1.6,9/1.6}
+  \draw[fill=white,thick] (\x,\y) circle (.092);
+\foreach \x/\y in {1/.8,3/.8,5/.8,7/3.19972,9/3.19993}
+  \fill (\x,\y) ++(-.05,-.05) rectangle ++(.10,.10);
+\draw[thick,fill=white] (1.0,3.25) circle (.092);
+\node[anchor=west] at (1.2,3.25) {Ring};
+\fill (0.95,2.70) rectangle (1.05,2.80);
+\node[anchor=west] at (1.2,2.75) {Tetrahedron};
+\end{tikzpicture}
+\caption{Erasure witnesses. At $\beta J=8$ the symbols coincide.
+A thermal rate below the cutoff can carry only classical information,
+as happens for the ring already at $\beta J=10$.}
+\label{fig:compare}
+\end{figure}
+
+There is also a direct analytic witness. In
+Proposition~\ref{prop:mean} take the unprojected tetrahedron
+columns. Their cost is $24/(1+\exp(2\beta J/3))$ since every
+single-site Pauli changes two signs from the ground state.
+The two sides of the commutator contribute equally, with zero
+cross term. The initial erasure is exact. The purification overlap
+argument therefore gives the sharper lower bound
+$\F(t)\geq\exp[-24t/(1+\exp(2\beta J/3))]$. Indeed the probability
+of a test which passed with certainty is at least the square of
+the new purification overlap. This elementary bound already
+captures the fixed-device activation exponent. The optimal
+ground-input readout and a matching upper exponent for the
+specified class of four-qubit penalties are treated in
+\cite{cooling}.
+
+\subsection{A finite-time ceiling for every readout}
+\label{sec:dephase}
+
+The majority score alone cannot rule out a better encoding of
+the ring. Here the local dephasing gives a direct upper bound.
+We give the elementary one-qubit calculation, allowing different
+strengths on different sites. For the finite block length
+connection between qubit dephasing and binary symmetric channels,
+see Tomamichel, Berta and Renes \cite[Section V]{tbr}.
+
+\begin{proposition}\label{prop:dephase}
+On $n\geq1$ qubits let the generator be the sum of
+$\sum_i \gamma_i(Z_i\,\cdot\, Z_i-\id)/2$ and a Markov generator
+commuting with each conjugation by $Z_i$. Take $\gamma_i\geq0$
+and put $x_i=e^{-\gamma_i t}$. Let $p$ be the product law of
+bits with probabilities $(1-x_i)/2$ of one, and
+$\bar p(z)=p(\bar z)$ where $\bar z$ is the bitwise complement.
+Then the optimal recovered Bell overlap obeys
+\begin{equation}\label{eq:dephase}
+ \F(t)\leq\frac{1+\|p-\bar p\|_{\rm TV}}{2}
+ \leq\frac12+\frac12\sqrt{1-\prod_i(1-x_i^2)}.
+\end{equation}
+The first inequality is an equality for the dephasing alone.
+\end{proposition}
+\begin{proof}
+Commute the remaining channel to the end and include it in
+the recovery. The dephasing applies $Z^z$ with probability
+$p(z)$. For any fixed encoding and readout, write $f_z$ for
+the Bell score conditional on this unitary. Each $f_z$ is
+between zero and one. The uniform mixture over $z$ measures
+in the computational basis, hence
+$\sum_z f_z\leq 2^{n-1}$. The weighted sum is therefore at
+most the sum of the largest half of the probabilities.
+
+The products $p(z)p(\bar z)$ have a common value. When all
+probabilities are positive, selecting the larger probability
+from each complementary pair selects a largest half, with
+arbitrary choices at equality. Zeros follow by continuity.
+The resulting sum is $(1+\|p-\bar p\|_{\rm TV})/2$. Encode
+the two strings of all pluses and all minuses in the $X$ basis.
+Each complementary pair labels a two-dimensional orthogonal
+error subspace. Correct its more likely error. The other
+error induces a logical flip, with zero Bell score. This
+attains the bound. Finally apply Cauchy--Schwarz to the
+difference of the two square roots times their sum, using
+$\sum_z\sqrt{p(z)\bar p(z)}=\prod_i\sqrt{1-x_i^2}$.
+\end{proof}
+
+In the ring, each $Z$ jump has rate $1/2$. Conjugation
+by a local $Z$ changes each resolved flip by at most a
+sign, because its energy projectors are diagonal. The
+proposition therefore applies with $x=e^{-t}$ on all four
+sites. The majority probability for the phase errors, including
+half of the ties, gives
+\[
+ F_{\rm ring}(t)\leq \tfrac12+(3x-x^3)/4.
+\]
+Here the subscript denotes the four-site ring. At time 40
+the excess above one half is below $3.19\cdot10^{-18}$ for
+\emph{every} preparation and recovery, at any temperature.
+This number comes from the inequality, beyond the precision
+of the plotted scores. For general $n$ with rate one,
+\eqref{eq:dephase} gives excess at most $\sqrt n\,e^{-t}/2$.
+It places no bound on how long a classical record may last.
+
+\subsection{Coherent and irreversible checks}
+
+Take a precessing qubit with $H=Z/2$, maximally mixed stationary
+state, and one jump $\sqrt{\gamma}X$. At $\gamma=0$ the unadjusted
+low singular band of the generator contains only the two
+diagonal directions at $a<1$. The exact evolution nevertheless
+preserves a qubit. The rotation test gives $C_a=0$. For general
+$\gamma$ its four eigenvalues are
+\[
+ 0,\quad 2\gamma,\quad
+ \gamma\left(1\pm\frac{a^2}{a^2+4}\right).
+\]
+This follows by resolving the two off-diagonal matrix units
+at opposite frequencies. At $a=0.01$ and $\gamma=10^{-5}$ the
+rotating test retains all four directions. Inverting the known
+precession after time 100 gives $0.999001$. At $\gamma=0.05$
+only the stationary direction remains and this readout gives
+$0.253355$.
+
+We also used 24 qutrit examples with $\tau$ having diagonal
+$(0.62,0.27,0.11)$. For each column $u_j$ of a random unitary
+use the jump
+$\sqrt\tau\ket{u_j}\langle u_j|/\sqrt{\langle u_j|\tau|u_j\rangle}$.
+The channel measuring this basis and preparing the associated
+weighted rays is KMS symmetric, by direct substitution. Subtract
+the identity map to obtain the generator. In half the cases add
+a diagonal Hamiltonian, preserving stationarity. All examples
+were nonnormal in the one-sided coordinates. We checked the
+resolvent lift by quadrature with a qubit reference, the
+positive remainder, \eqref{eq:oneloss}, both linear equations
+against independent quadrature, and the midpoint estimate.
+The largest lift residual in Frobenius norm was below
+$3\cdot10^{-14}$.
+
+For the accuracy inequality we checked 224 qubit channels
+and 5,600 channel powers using the two-qubit concurrence formula
+\cite{wootters}. The largest discrepancy in the pure filtering
+law was below $10^{-13}$. In 128 additional random dilations we
+evaluated the three steering bases, the metric decomposition and
+a recovery isometry by singular value decomposition. In the equality
+example its overlap was $0.750000$ to the digits shown. The scripts
+\texttt{src/criterion.py} and \texttt{src/powers.py} record parameters,
+seeds, residuals and dimensions. For Theorem~\ref{thm:common}, \texttt{src/transfer.py} tests
+36 perturbed two-spin generators against the comparison estimates
+with a separate fault qubit. It is retained between two coherent
+faults acting on different spins. The largest ratio of actual
+differential error to the right side of \eqref{eq:comparative}
+in the tests was below $0.217$. These finite tests check conventions
+and implementations. The theorems use the analytic estimates above.
+
+
+\section{Physical implications}
+
+A permanent classical record needs distinguishable macroscopic
+alternatives. A quantum memory has the additional task of keeping
+the two alternatives indistinguishable to a discarded system,
+while the retained system can still represent both. For the
+stationary thermal problem the discarded system can be the
+column space of two slow matrix amplitudes. This maps a lifetime
+question to simultaneous control of a spectrum and the geometry
+of its vectors. A gap closing or proliferation of low modes alone
+gives no answer.
+
+For a prospective three-dimensional phase one possible route
+is to exhibit the two matrices of \eqref{eq:twovectors} with
+exponentially small dissipation in a reversible bath. Another
+is to show that every low subspace of the relevant positive
+matrix loses coherence when one copy is erased. The latter
+is consistent with a stable classical magnet. For a robustness
+statement all needed bounds must hold throughout a specified
+neighborhood of interactions and baths. Uniformly high optimized
+scores allow the preparation and readout to depend on the device.
+A common decoder insensitive to unknown imperfections would
+be a stronger conclusion. Neither a general obstruction nor a
+positive example meeting the full three-dimensional requirement
+follows here.
+
+\paragraph{Research record.}
+This preprint was developed in an AI-assisted research session.
+Fresh model contexts reviewed the spectral, rotation and accuracy
+arguments separately. These checks and the numerical tests
+do not constitute peer review or a full machine verification.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{bravyiMemory}
+S. Bravyi and J. Haah. Analytic and numerical demonstration of quantum self-correction in the 3D Cubic Code. \arxiv{1112.3252}.
+\bibitem{bdl}
+S. Balasubramanian, M. Davydova and T.-C. Lin. A passive self-correcting quantum memory in three dimensions. \arxiv{2605.10943}.
+\bibitem{hayden}
+P. Hayden. Robust passive quantum memory in three dimensions, Part I. Thermal and zero-temperature perturbative stability. \arxiv{2611.21749}.
+\bibitem{yuan}
+A. C. Yuan. Almost optimal self-correcting quantum memories in $D\geq 3$ dimensions. \arxiv{2612.02133}.
+\bibitem{screening}
+Thermal screening of quantum information in three-dimensional Pauli crystals. Companion manuscript (2026).
+\bibitem{alicki}
+R. Alicki, M. Horodecki, P. Horodecki and R. Horodecki.
+On thermal stability of topological qubit in Kitaev's 4D model. \arxiv{0811.0033}.
+\bibitem{chesi}
+S. Chesi, D. Loss, S. Bravyi and B. M. Terhal.
+Thermodynamic stability criteria for a quantum memory based on stabilizer and subsystem codes. \arxiv{0907.2807}.
+\bibitem{macieszczak}
+K. Macieszczak, M. Gu\c{t}\u{a}, I. Lesanovsky and J. P. Garrahan.
+Towards a theory of metastability in open quantum dynamics. \arxiv{1512.05801}.
+\bibitem{liu}
+Y.-J. Liu and S. Lieu.
+Dissipative phase transitions and passive error correction. \arxiv{2307.09512}.
+\bibitem{little}
+M. J. Kastoryano, L. B. Kristensen, C.-F. Chen and A. Gily\'en.
+A little bit of self-correction. \arxiv{2408.14970}.
+\bibitem{chen}
+C.-F. Chen, M. J. Kastoryano and A. Gily\'en.
+An efficient and exact noncommutative quantum Gibbs sampler. \arxiv{2311.09207}.
+\bibitem{berg}
+T. Bergamaschi, R. Gheissari and Y. Liu.
+Rapid mixing for Gibbs states within a logical sector. A dynamical view of self-correcting quantum memories. \arxiv{2507.10976}.
+\bibitem{drechsler}
+N. Drechsler, Y. Oreg and D. Aharonov.
+Autonomous quantum memories from classical stochastic processes. \arxiv{2610.05589}.
+\bibitem{dm}
+S. Douglas and N. Mghirbi. The energy-barrier scale limits passive quantum memory for every local Hamiltonian. \arxiv{2612.34269}.
+\bibitem{konrad}
+M. Tiersch, F. de Melo, T. Konrad and A. Buchleitner.
+Equation of motion for entanglement. \arxiv{0909.3317}.
+\bibitem{gour}
+G. Gour. Evolution and symmetry of multipartite entanglement. \arxiv{1008.1292}.
+\bibitem{buscemi}
+F. Buscemi. Entanglement measures and approximate quantum error correction. \arxiv{0706.1815}.
+\bibitem{fuchscaves}
+C. A. Fuchs and C. M. Caves. Mathematical techniques for quantum communication theory. \arxiv{quant-ph/9604001}.
+\bibitem{uhlmann}
+A. Uhlmann. The transition probability in the state space of a $*$-algebra. \emph{Rep. Math. Phys.} \textbf{9}, 273--279 (1976).
+\bibitem{cooling}
+A sharp cooling exponent and an exact readout for a four-qubit quantum memory. Companion manuscript (2026).
+\bibitem{tbr}
+M. Tomamichel, M. Berta and J. M. Renes. Quantum coding with finite resources. \arxiv{1504.04617}.
+\bibitem{jfs}
+S. P. Jordan, E. Farhi and P. W. Shor. Error correcting codes for adiabatic quantum computation. \arxiv{quant-ph/0512170}.
+\bibitem{wootters}
+W. K. Wootters. Entanglement of formation of an arbitrary state of two qubits. \arxiv{quant-ph/9709029}.
+\bibitem{ding}
+Z. Ding, B. Li and L. Lin.
+Efficient quantum Gibbs samplers with Kubo--Martin--Schwinger detailed balance condition. \arxiv{2404.05998}.
+\bibitem{hierarchy}
+Preparing and protecting a thermal qubit in a contracting stabilizer hierarchy. Companion manuscript (2026).
+\end{thebibliography}
+\end{document}

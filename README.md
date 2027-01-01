@@ -2,6 +2,8 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+**[Can a magnet remember a qubit?](problems/quantum-magnet/README.md)** A four-spin Ising ring relaxes 552 times more slowly than a tetrahedral memory in a [matched test](problems/quantum-magnet/paper/criterion.pdf#page=19). Yet at time 40 the tetrahedron recovers a Bell overlap of 0.992586 while every ring readout scores at most one half plus $3.19\times10^{-18}$. The [main preprint](problems/quantum-magnet/paper/screening.pdf) gives a polynomial lifetime bound for periodic three-dimensional commuting Pauli crystals under specified thermal noise. The general question remains open.
+
 ## Can a wave through thousands of cells improve the Weaire–Phelan foam?
 
 **[Kelvin Atlas](https://nazeeh111.github.io/open-physics/)** · [Kelvin’s problem](problems/kelvin/README.md) · [What the proofs assume](problems/kelvin/references/jeong.md)
@@ -268,6 +270,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
+- [Quantum magnet](problems/quantum-magnet/README.md) studies passive quantum memory in three dimensions, with [reproducible simulations](problems/quantum-magnet/REPRODUCE.md), proof files and arXiv source bundles.
 - [`problems/kelvin/`](problems/kelvin/README.md) holds Kelvin Atlas, the all-frequency comparison, finite-perimeter bounds and reproducible certificates.
 - [Saari’s conjecture](problems/saari/README.md) includes the proposed spatial four-body proof, a validated near miss, exact algebraic calculations and Lean 4 theorems.
 - [`problems/qubit-capacity/`](problems/qubit-capacity/) covers qubit superactivation, fixed error weights, the exact damping-pair threshold and the remaining solo question.
