@@ -17,7 +17,7 @@ ns = "CQC.Cover.Boxes.Recorded.Concrete.FirstSector"
 def boxes(rows):
     result = {}
     for i in range(lo,hi):
-        name,entry = rows[i]
+        name,entry = rows[i][:2]
         require(name == f"rU01_{i-lo+1:04d}",i)
         left,right,bot,top = entry["box"]
         require(0 <= left < right <= region[1] and region[2] <= bot < top <= region[3],i)
