@@ -2,12 +2,13 @@
    This checks drawing, event handlers and topology. It is not a browser test. */
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const {createCanvas}=require('@napi-rs/canvas');
-const html=fs.readFileSync(process.argv[2]||'visual/Kelvin-Atlas.html','utf8');
+const atlasPath=process.argv.slice(2).find(x=>x!=='--clock-only');
+const html=fs.readFileSync(atlasPath||'visual/Kelvin-Atlas.html','utf8');
 assert(!html.includes('/*STUDIO*/')&&!html.includes('/*LAYER_DATA*/'));
 assert(!/(?:src|action)="https?:/.test(html));
-if (!process.argv[2]) assert(!/href="https?:/.test(html));
+if (!atlasPath) assert(!/href="https?:/.test(html));
 const js=html.match(/<script>([^]*?)<\/script>/)[1];
-const code=new vm.Script(js+'\n;({cfg,scene,payload,layerModel,showData,regionData,probe,wheelData})');
+const code=new vm.Script(js+'\n;({cfg,scene,payload,layerModel,showData,regionData,probe,wheelData,clockData,clockProbe})');
 const el={},listeners={},nav=[],chart=[];
 let W=580,H=400,t0=100,called=0,update,download;
 class Elem {
@@ -51,6 +52,52 @@ function click(tab){nav.find(k=>k.dataset.tab===tab).onclick()}
 function set(k,v){const e=new Elem('');e.dataset[k]=String(v);el.side.handlers.click({target:e})}
 function input(k,v){el[k].oninput({target:{value:v}})}
 function frame(){const a=app.scene.a;assert(a.P.every(Number.isFinite)&&a.ix.every(j=>j<a.Y.length));return a.cells.length}
+function checkClock(){
+ const {clockData,clockProbe}=app;
+ const scales=[];
+ for(const [mode,file] of [['free','free.txt'],['balanced','allocation.txt'],['fixed',null]]){
+   el['clock-'+mode].onclick();
+   const grid=clockData[mode];
+   assert.equal(grid.length,50);
+   if(file){
+     const path=require('node:path').join(__dirname,'../investigations/transportclock',file);
+     const original=fs.readFileSync(path,'utf8').trim().split(/\s+/).map(Number);
+     assert.deepEqual([...grid.flat()],original);
+   }else assert(grid.flat().every(x=>x===20000000));
+   assert.equal(el['clock-'+mode]['aria-pressed'],'true');
+   assert.equal((el.clockTiles.innerHTML.match(/M\d+ \d+h1v1h-1Z/g)||[]).length,2500);
+   assert.equal(el.clockCost.textContent.includes('radial transport cost'),mode==='free');
+   for(let i=0;i<50;i++){
+     const row=grid[i];
+     assert(row.length===50&&row.every(x=>Number.isInteger(x)&&x>0));
+     assert.equal(row.reduce((x,y)=>x+y),1000000000);
+     input('clockTime',i+1);
+     assert.equal(row[clockProbe.radius],Math.max(...row));
+     const share=Math.max(...row)/1e7;
+     assert(el.clockShare.innerHTML.includes(share.toFixed(2)+'%'));
+     if(mode==='free')scales.push(el.clockScale.textContent);
+     else assert.equal(el.clockScale.textContent,scales[i]);
+     assert(!/NaN|Infinity|undefined/.test(el.clockBars.innerHTML));
+   }
+   assert.equal(el.clockTimeValue.textContent,'≥ 3.912');
+   input('clockRadius',50);assert.equal(el.clockRadiusValue.textContent,'≥ 1.171');
+   const col=grid.reduce((v,row)=>v+row[49],0);
+   assert.equal(col,mode==='free'?394768299:1000000000);
+   assert(el.clockShare.innerHTML.includes((col/1e9).toFixed(3)));
+   el.clockMap.onpointerdown({pointerId:3,clientX:W*.01,clientY:H*.01});
+   assert.equal(clockProbe.time,0);assert.equal(clockProbe.radius,0);
+   el.clockMap.onpointermove({clientX:W+1,clientY:-2});el.clockMap.onpointerup();
+   assert.equal(clockProbe.radius,49);assert.equal(clockProbe.time,0);
+   assert.equal(el.clockTimeValue.textContent,'0.000 – 0.020');
+   if(mode!=='fixed'){
+     el.clockPeak.onclick();assert.equal(clockProbe.radius,0);
+     assert.equal(el.clockRadiusValue.textContent,'0.000 – 0.277');
+   }
+ }
+ el['clock-free'].onclick();input('clockTime',18);
+ console.log('OK two archived 50 × 50 schedules and uniform rates, all time slices, radius tails, peak and pointer');
+}
+if(process.argv.includes('--clock-only')){click('proof');checkClock();process.exit(0)}
 assert.equal(nav.length,5);assert.equal(frame(),8);
 el.help.onclick();assert(el.guide.open);el.close.onclick();assert(!el.guide.open);
 el.save.onclick();assert.equal(called,1);el.in.onclick();assert(app.cfg.zoom>1);el.out.onclick();
@@ -152,10 +199,11 @@ console.log('OK wheel tilings, projected path, lifted shells, profile counts, ar
 for(let k of ['S','bcc','ST','T','Tt']){set('stack',k);assert.equal(frame(),app.payload[k].sites.length)}
 assert(el.wheelView.hidden&&!el.scene.hidden&&!el.view.hidden);
 console.log('OK two certified 30-cell arrangements, cell identities, periodic contacts and five numerical comparisons');
-click('proof');assert(el.proof.innerHTML.includes('5.111525')&&el.proof.innerHTML.includes('invariants/rearrangement.pdf')&&el.proof.innerHTML.includes('offsets/residual.pdf')&&el.proof.innerHTML.includes('gaussian/outside.pdf')&&el.proof.innerHTML.includes('offsets/offsets.pdf')&&el.proof.innerHTML.includes('gaussian/gaussian.pdf')&&el.proof.innerHTML.includes('stronger/prices.pdf')&&el.proof.innerHTML.includes('5.288332123409')&&el.proof.innerHTML.includes('stronger/tensor.pdf')&&el.proof.innerHTML.includes('19,683')&&el.proof.innerHTML.includes('3,079'));assert(!el.proof.hidden&&el.work.hidden&&el.save.hidden);assert(el.proof.innerHTML.includes('5.288338993087124766'));
+click('proof');assert(el.proof.innerHTML.includes('5.180253')&&el.proof.innerHTML.includes('assignment/assignment.pdf')&&el.proof.innerHTML.includes('transportclock/radialmap.pdf')&&el.proof.innerHTML.includes('gaussian/outside.pdf')&&el.proof.innerHTML.includes('transportclock/transport.pdf')&&el.proof.innerHTML.includes('gaussian/gaussian.pdf')&&el.proof.innerHTML.includes('stronger/prices.pdf')&&el.proof.innerHTML.includes('5.288332123409')&&el.proof.innerHTML.includes('stronger/tensor.pdf')&&el.proof.innerHTML.includes('19,683')&&el.proof.innerHTML.includes('3,079'));assert(!el.proof.hidden&&el.work.hidden&&el.save.hidden);assert(el.proof.innerHTML.includes('5.288338993087124766'));
 for (const item of ['9,936','5.288338993087123494677277','5.288338907786260','2,400','0.00130583','investigations/sampling/sampling.pdf'])
   assert(el.proof.innerHTML.includes(item),item);
 el.proof.onclick({target:{dataset:{near:'1'}}});assert(el.proof.innerHTML.includes('5.28833000000'));assert(el.proof.innerHTML.includes('5.28833899309'));
+checkClock();
 for(let i=0;i<5;i++){
  el['anchor'+i].onclick();assert(el.zoneMap.innerHTML.includes('<svg'));
  assert(el.zoneValue.innerHTML.includes(['Translation','Long waves','Inner rays','Outer boxes','Outer boxes'][i]));

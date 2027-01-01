@@ -1,0 +1,217 @@
+% Compile with Tectonic, or run pdfLaTeX twice.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The cost of moving a random Voronoi tiling to the integer lattice},pdfauthor={Open Physics}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Moving a Voronoi tiling to the integer lattice]{The cost of moving a random Voronoi\\ tiling to the integer lattice}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. The projection estimate is from \texttt{rays.tex}.}
+\subjclass[2020]{52C22, 52A40, 11H31}
+\keywords{Random lattice, Voronoi cell, surface area, projections}
+\begin{document}
+\begin{abstract}
+Let $P$ be the Voronoi cell of a Haar random lattice $L$ of covolume
+one in dimension $n$. With exponentially high probability the surface
+area of $AP$ is at least $\sqrt2\,n-O(\sqrt{n\log n})$ simultaneously
+for all linear maps $A$ taking $L$ onto $\Z^n$. Pairs of lattice
+vectors suffice for any fixed relative error. We obtain the rate by
+considering larger sets of independent vectors.
+\end{abstract}
+\maketitle
+
+\section{The change of lattice}
+
+Let $L$ be Haar random among lattices of covolume one in $\R^n$.
+Write $P$ for its Voronoi cell at the origin and $S$ for full
+surface area. Every linear map $A$ taking $L$ onto $\Z^n$ gives a
+convex body $AP$ whose integer translates tile space. The choice of
+$A$ can depend on the whole lattice.
+
+\begin{theorem}\label{main}
+There are absolute constants $c,C>0$ such that for all sufficiently
+large $n$, with probability at least $1-Ce^{-cn}$,
+\[
+       \inf_{A:\,AL=\Z^n}\frac{S(AP)}n
+          \ \ge\ \sqrt2-C\sqrt{\frac{\log n}{n}} .
+\]
+For each fixed $0<\varepsilon<1$, the bound $(1-\varepsilon)\sqrt2$
+with failure probability at most $C_\varepsilon e^{-c_\varepsilon n}$
+already follows from the two-vector case of the argument.
+\end{theorem}
+
+The original cell has area of order $\sqrt n$ with exponentially
+high probability \cite{rays}. For general convex integer tiles,
+Abdul-Hadi \cite[Theorem~1]{AH} shows that the lower limit of the
+area ratio to the equal-volume ball is at least $1.43681$ in the cited version.
+Whether such tiles can have area $O(\sqrt n)$ remains open.
+
+Let $\kappa_j$ be the volume of the Euclidean unit ball in $\R^j$,
+with $\kappa_0=1$. The ball $D$ of volume one in $\R^n$ has radius
+$r=\kappa_n^{-1/n}$ and surface area $b=n/r$. Let $u$ be uniform
+on $S^{n-1}$. For a convex body $K$ let $p_K(u)$ be the volume of
+its orthogonal projection onto $u^\perp$, extended homogeneously
+of degree one. We use the simultaneous projection estimate of
+\cite[Section~4]{rays}. Except with probability at most $Ce^{-cn}$,
+\[
+               p_P(v)\ge(\sqrt2-C/n)p_D(v)
+                       \qquad(v\in\R^n).
+\]
+Let $B=A^{-1}$. Since $|\det A|=1$, Cauchy's projection formula
+gives $p_{AP}(u)=p_P(Bu)$. Averaging and using $b=n/r$ gives
+\begin{equation}\label{transfer}
+ \frac{S(AP)}{n}
+    =\frac{\E_u p_P(Bu)}{r\,p_D(u)}
+    \ \ge\ (\sqrt2-C/n)\frac{\E_u|Bu|}{r},
+\end{equation}
+where $p_D$ is constant on the unit sphere. Length bounds on the
+basis columns of $B$ allow nearly parallel vectors. We use the
+areas of the parallelograms they span.
+
+\section{From pairs to a spherical average}
+
+For a real invertible matrix $B$ let $e_j$ be the $j$th elementary
+symmetric function of the eigenvalues of $B^\top B$. Equivalently,
+$e_j$ is the sum over all choices of $j$ columns of the squared
+$j$-volume of their parallelepiped, by the principal minor formula.
+
+\begin{lemma}\label{gaussian}
+For a standard Gaussian vector $g$ in $\R^n$,
+\[
+                \sqrt n\,\E_u|Bu|\ge\E_g|Bg|\ge(2e_2)^{1/4}.
+\]
+\end{lemma}
+\begin{proof}
+The first inequality uses independence of Gaussian radius and
+direction and $\E|g|\le\sqrt n$. Divide the eigenvalues by their
+sum $T$ to obtain weights $p_i$, and set
+$s=\sum_i p_i^2$, $X=\sum_i p_i g_i^2$. Then $|Bg|^2$ has law $TX$
+and $2e_2=T^2(1-s)$.
+
+For $t>0$ the function
+$y\mapsto\log(1+2ty)/y=\int_0^{2t}(1+vy)^{-1}\dd v$ is convex.
+Jensen's inequality with weights $p_i$ therefore gives
+\[
+ \E e^{-tX}=\prod_i(1+2tp_i)^{-1/2}
+              \le(1+2ts)^{-1/(2s)} .
+\]
+The right side is the Laplace transform of a gamma variable of shape
+$x=1/(2s)$ and rate $x$. Integrating one minus each transform against
+$t^{-3/2}\dd t/(2\sqrt\pi)$ gives the corresponding expected square
+root, by integration by parts and Tonelli's theorem. Hence
+\[
+ \E\sqrt X\ge \frac{\Gamma(x+1/2)}{\sqrt{x}\,\Gamma(x)}
+             \ge\sqrt{1-s/2}\ge(1-s)^{1/4}.
+\]
+For the middle bound put
+$Q(x)=\Gamma(x+1/2)/(\sqrt{x-1/4}\,\Gamma(x))$.
+For $x\ge1/2$ the gamma recurrence gives
+$Q(x+1)^2/Q(x)^2=1-1/(16x^2(x+3/4))$.
+Since $Q(x+j)\to1$ by Stirling's formula, $Q(x)\ge1$.
+Multiplication by $\sqrt T$ proves the lemma.
+\end{proof}
+
+Suppose every $k$ columns of $B$, for some $2\le k<n$, span
+$k$-volume at least $q r^k$, where $0<q<1$.
+For $k=2$ the lemma applies directly. In general Maclaurin's
+inequalities give
+\[
+ \left(\frac{e_2}{\binom n2}\right)^{1/4}
+     \ge\left(\frac{e_k}{\binom nk}\right)^{1/(2k)}
+     \ge q^{1/k}r .
+\]
+In both cases we obtain
+\begin{equation}\label{average}
+                \E_u|Bu|\ge (1-1/n)^{1/4}q^{1/k}r .
+\end{equation}
+
+\section{A single event for all bases}
+
+\begin{lemma}\label{count}
+Let $n\ge4$, $2\le k<n$ and $0<q<1$. The probability that $L$
+contains $k$ linearly independent vectors of lengths at most $nr$
+spanning $k$-volume less than $q r^k$ is at most
+\[
+                         q^{n-k}n^{2k^2}.
+\]
+\end{lemma}
+\begin{proof}
+Write $V(v_1,\ldots,v_k)$ for the parallelepiped volume. Choose the
+half of the punctured radius-$nr$ ball where the first nonzero
+coordinate is positive. Changing signs preserves $V$. Rogers'
+mean value formula \cite{R}, in the form of \cite[Proposition~1.1
+and equation~(7)]{K}, gives the expected number of unordered
+independent $k$-sets there with $V<q r^k$ as $1/k!$ times the
+Lebesgue integral of the indicator on the $k$-fold product of this
+half-ball. The set has finite volume, is disjoint from its negative
+and $k<n$. This identity has no small-volume requirement.
+
+Bound the probability by this expectation, enlarge to the whole ball
+and drop $1/k!$. Off a null set the Gram--Schmidt formula gives
+$V=\prod_{j=0}^{k-1}\dist(v_{j+1},E_j)$ for
+$E_j=\operatorname{span}(v_1,\ldots,v_j)$, $E_0=\{0\}$.
+The indicator is at most $q^{n-k}(r^k/V)^{n-k}$.
+For every $j$-plane $E$, $0\le j<k$, integration along $E$ and
+radially in its orthogonal complement gives
+\begin{align*}
+ \int_{|v|\le nr}\left(\frac r{\dist(v,E)}\right)^{n-k}\dd v
+ &\le \kappa_j(nr)^j(n-j)\kappa_{n-j}r^{n-k}
+                    \int_0^{nr} t^{k-j-1}\dd t\\
+ &=\frac{\kappa_j\kappa_{n-j}}{\kappa_n}
+                \frac{n-j}{k-j}\,n^k\le n^{2k}.
+\end{align*}
+Indeed $\kappa_j\le2^j$ and
+$\kappa_{m-1}/\kappa_m\le\sqrt m$ by log convexity of the gamma
+function. Thus the volume ratio is at most $(2\sqrt n)^j\le n^j$.
+Integrating from $v_k$ back to $v_1$ proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+On the complementary event of Lemma~\ref{count}, every basis with
+columns of length at most $nr$ satisfies \eqref{average}. The same
+bound holds if a column is longer. In that case project $Bg$ onto
+the direction of this column. The resulting Gaussian has standard
+deviation at least $nr$, so
+$\sqrt n\,\E_u|Bu|\ge\sqrt{2/\pi}\,nr$.
+
+Intersecting with the event of \eqref{transfer}, we obtain
+simultaneously for every $A$ in the theorem
+\[
+ \frac{S(AP)}n\ge(\sqrt2-C/n)(1-1/n)^{1/4}q^{1/k}
+\]
+with failure probability at most $Ce^{-cn}+q^{n-k}n^{2k^2}$.
+For the pair argument take $k=2$ and $q=1-\varepsilon$.
+The extra failure probability is at most $n^8(1-\varepsilon)^{n-2}$,
+and $\sqrt{1-\varepsilon}>1-\varepsilon$ gives the claimed bound
+for sufficiently large $n$ depending on $\varepsilon$.
+
+For the rate take $q=1/2$ and
+$k=\lfloor\frac14\sqrt{n/\log n}\rfloor$. Then
+$2k^2\log n\le n/8$, so the extra failure probability is
+exponentially small, and $1-q^{1/k}=O(\sqrt{\log n/n})$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AH} Nazeeh Abdul-Hadi,
+\href{https://github.com/nazeeh111/open-mathematics/blob/c04d02c95c2add2f19f938173260217531849aac/problems/19-integer-lattice-tiles/paper.tex}{\emph{A strict surface-area gap for convex integer lattice tiles}},
+preprint, 2026.
+\bibitem{K} B.~Klartag, \emph{Poisson approximation of random lattices},
+\href{https://arxiv.org/abs/2605.10479v1}{arXiv:2605.10479v1}.
+\bibitem{rays} Open Physics, \emph{The surface measure of a random
+lattice Voronoi cell}, companion manuscript, \texttt{rays.tex}.
+\bibitem{R} C.~A.~Rogers, \emph{Mean values over the space of lattices},
+Acta Math. \textbf{94} (1955), 249--287.
+\end{thebibliography}
+\end{document}

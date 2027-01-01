@@ -4,6 +4,18 @@ The [joint replay](../results/replay.txt) ran all arithmetic groups in 12,702.3 
 
 Separate automated readers received fixed sets of files and checked specific questions. Their most important findings and the ensuing changes are collected below. Some calculations were reimplemented, others were read or replayed, and some independent reruns were incomplete. These are AI-assisted technical checks. There has been no independent human peer review. A reader of an earlier draft did not thereby review a repair.
 
+## The two sampling tables
+
+The first formulation used a constant clock rate. Both the [expanding spherical sample](../investigations/multiscore/README.md) and the [table comparison](../investigations/transportclock/README.md) preserve the required winning probabilities in their respective sampling laws. A reader checked that the upper test for optimizing the balanced table applies Jensen’s inequality to the weighted average on each panel. The proof now specifies that average. The optimization is a tool for lower bounds.
+
+A full replay of the balanced matrix reproduced the reported signed integral. A separate implementation used [radius thresholds and sphere intersections](../investigations/layercheck/README.md) to evaluate both matrices. The two integrations use the same inputs and independent formulas. Further checks covered signs, truncation, the radial cost, the two minimal mixed-layer weights and multiplication of outward-rounded bounds. The alternate checker now enforces the stronger two output thresholds. The free score has always required a separate area factor. A preliminary transcript using a generic perimeter label for the raw numerator was corrected and replayed. Both archived matrices regenerated exactly in the search on the reference machine.
+
+For the [assignment estimate](../investigations/assignment/README.md), separate checks of the eleven polynomial certificates, the twelve truncations and the final interpolation confirmed the loss factor. [Finite algebra in Lean](../formal/Layers.lean) includes the bounds implied by the more conservative numerical inputs. The full argument uses additional analytic results.
+
+## Random cells in high dimensions
+
+Independent readers checked the single and paired observation windows, control of the unbounded tail by volume, the gamma quotient, the simultaneous projection test and its scope for linear maps. The [junction argument](../investigations/rays/moving.pdf) was checked for double counting, area Jacobians and translation symmetry. Two reviews proposed the same curved displacement and its integrated energy formula. The final version also makes the tie convention local to the observed contacts. [Numerical ray diagnostics](../investigations/rays/check.txt) simulate the Poisson comparison only. They provide no finite-dimensional certification of its error for a random lattice.
+
 ## Gaussian comparison and geometric loss
 
 A reader checked the reduction for arbitrary chambers and another computed the [base integral](../investigations/checkclock/README.md) by a different quadrature. The periodic corollary treats unbounded representatives and the case of infinite perimeter. The [original conjecture](https://arxiv.org/pdf/2611.34898v1#page=20) and the [revised question](https://arxiv.org/pdf/2611.34898v2#page=20) have different scopes.
