@@ -41,6 +41,8 @@ The listed result folders are defaults for new work. Existing folders containing
 
 **Current work.** [The spatial four-body manuscript](problems/saari/paper/saari-four.pdf) proposes a proof for four arbitrary positive masses. Its complex boundary and pole arguments require independent review. [Lean 4](problems/saari/lean/README.md) covers the mechanical reductions, the 1.237 shell obstruction and two polynomial criteria. The unrestricted question remains open here for five or more bodies. The [validated examples](problems/saari/checks/jets/finite-jets.md) change shape and pass nineteen derivative tests before inertia changes at order twenty.
 
+**Arbitrary body counts.** [Long contact and force bounds](problems/saari/paper/contact.pdf) constructs actual motions with vanishing inertia derivatives through order $4N-7$ at zero angular momentum for each $N\ge3$. A separate estimate excludes a neighborhood of the minimum normalized potential for $N\ge4$. [Lean](problems/saari/lean/Saari/Clusters.lean) verifies the near-equidistance obstruction for the centers of four tight groups. Both [numerical examples](problems/saari/checks/contact/README.md) have provably nonconstant inertia.
+
 [Project](problems/saari/README.md) · [Illustrated guide](problems/saari/paper/inertia.pdf) · [Prior research](problems/saari/PRIOR.md) · [Proof map](problems/saari/notes/geometry/README.md) · [Verification](problems/saari/VERIFY.md)
 
 <a id="kelvin"></a>

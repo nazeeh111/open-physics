@@ -14,9 +14,22 @@ These use only the standard library. The first encloses two exact roots, the sec
 
 ## Lean 4
 
-Use the [pinned project and replay instructions](lean/README.md). The ordinary build checks module boundaries. The final command puts the sources into one file and checks it again against Mathlib without importing compiled Saari modules. Compare the [axiom report](lean/axioms.txt). The report covers 20 project files and 47 declarations. Its three axioms are `propext`, `Classical.choice` and `Quot.sound`.
+Use the [pinned project and replay instructions](lean/README.md). The ordinary build checks module boundaries. The final command puts the sources into one file and checks it again against Mathlib without importing compiled Saari modules. Compare the [axiom report](lean/axioms.txt). The report covers 22 project files and 55 declarations. Its three axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 The finite derivative theorem gives existence of a cutoff. The value computed by [bounds.py](checks/contact/bounds.py) comes from the separate [multiplicity argument](notes/contact.md). The algebraic exclusions in the spatial four-body proposal are outside the Lean library.
+
+## Five bodies, seven bodies and arbitrary body counts
+
+The [contact manuscript](paper/contact.pdf) has a separate bundle with the two data boxes, their interval checkers and the tests for the analytic arguments. From `problems/saari`, run
+
+~~~sh
+python3 -B checks/contact/zero.py
+python3 -B checks/contact/encounter.py
+python3 -B checks/contact/legendre.py
+python3 -B notes/check_gradient.py
+~~~
+
+These use the Python standard library. The first two take longer because they enclose the full Jacobian by interval arithmetic. Read [the certificates](checks/contact/README.md) for their scope. The five-body test verifies the tube inequalities for the entire interval through 1/500 as well as the local derivatives and zero angular momentum. The seven-body test is local. The last two scripts check representative instances. Their all-body-count statements rely on the mathematical proofs.
 
 ## Four-body manuscript
 
@@ -39,9 +52,9 @@ python3 -B crosscheck_rank.py
 
 The [source archive](paper/saari-four-source.zip) also permits a limited replay without a clone. Extract it, change into the extracted `anc` directory and run `python3 -B verify.py boundary curves projection`. The archive contains the calculations for the technical manuscript. The viewer, other experiments, Lean project and guide are available in the repository.
 
-## Complete calculation groups
+## Calculation groups in the original driver
 
-From `problems/saari`, use `python3 -B verify.py` for the five standard groups, or `python3 -B verify.py all` for all six. The first run includes 41 commands and the second includes 52. Each group can be run individually, including on a machine where the most expensive run must be deferred.
+From `problems/saari`, use `python3 -B verify.py` for the five standard groups, or `python3 -B verify.py all` for all six. The first run includes 41 commands and the second includes 52. The four contact manuscript commands above are separate. Each group can be run individually, including on a machine where the most expensive run must be deferred.
 
 | Group | Commands | What to inspect |
 | --- | ---: | --- |

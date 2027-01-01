@@ -24,7 +24,7 @@ Mathlib modules and asks Lean to check that single file. It also fails on a
 missing source, a nonzero Lean exit, an unexpected report count or an
 unexpected axiom list. It needs no previous build of Saari. The earlier
 build commands separately exercise the ordinary module boundaries.
-[The captured replay](axioms.txt) has 47 reports for 20 input files.
+[The captured replay](axioms.txt) has 55 reports for 22 input files.
 They use propositional extensionality, classical choice and quotient soundness.
 
 ## Where to start
@@ -42,6 +42,8 @@ a doubled universal separation bound by equality in the true estimate.
 | `Saari.Mechanics.Acceptance.plane_spatial` | A transverse affine two-plane constraint on the **array of squared distances** suffices. This is different from physical planarity. |
 | `Saari.Mechanics.Acceptance.two_spatial` | Constant inertia suffices for two bodies. |
 | `Saari.Shell.Acceptance.physical_escape` | Four positive masses of total one, gravity one, cannot remain in the closed shell from 1 to 1.237 for the specified length of time. There is no constant-inertia assumption. |
+| `Saari.Shell.forced_escape` | The same shell exclusion allows any common acceleration plus separate errors of norm at most 0.0001 in the normalized units. |
+| `Saari.Cloud.Acceptance.physical_clusters` | Any finite number of particles in four tight groups. The six distances between group centers cannot stay in the shell when each group's radius stays at most 1/700. |
 | `Saari.NewtonContact.Acceptance.contact_order` | For each body count, a single finite cutoff on derivatives at one time suffices for constant inertia for all masses and gravity. |
 | `Saari.NewtonContact.Acceptance.positive_change` | For a fixed body count a polynomial has positive derivative on a target inertia level exactly when inertia differs elsewhere on the interval. |
 
@@ -60,9 +62,18 @@ criterion by an induction that completes squares. The [mathematical
 explanation](../notes/detector.md) describes how the criterion relates to
 the unresolved step for general body counts.
 
+[ForceTaylor.lean](Saari/ForceTaylor.lean) bounds the quadratic remainder
+of the inverse-square acceleration in the units of the shell theorem.
+[Clusters.lean](Saari/Clusters.lean) averages the exact equations.
+The conditional weights in `Groups` are each body’s mass divided by its
+group mass on that group, and zero elsewhere. Internal force cancellation
+and the vanishing first moments remove the singular interactions and
+linear terms. [The explanation](../notes/clusters/centers.md) gives the
+physical rescaling and shows where the radius enters.
+
 The proofs concern the supplied interval, including any endpoints, using
 derivatives within that interval. The extension to a complete orbit uses
 analytic ordinary differential equations outside this library. The
-numerical contact bound, the 1.28 shell, algebraic geometry, cluster limits,
-interval certificates and the unrestricted conjecture are outside this
+numerical contact bound, the 1.28 shell, algebraic geometry, asymptotic collision limits,
+the contact construction, Fourier estimates, interval certificates and the unrestricted conjecture are outside this
 formalization.

@@ -26,9 +26,11 @@ A wave can hide from every test on a single repeating block. A [conditional stab
 
 The first **19 derivatives** of inertia vanish exactly at the start of this orbit. One edge shrinks by **12.07%**. The twentieth derivative gives away the change. Two independent interval calculations certify that inertia increases throughout the animation.
 
-The spatial four-body manuscript is open for review. Lean verifies the mechanical reductions, a bound on how long a tetrahedron can remain nearly regular, and a polynomial test for changing inertia. The full algebraic argument awaits independent verification.
+**How many measurements would catch it?** For every $N\ge3$, a [second manuscript](problems/saari/paper/contact.pdf) constructs nonconstant orbits with zero angular momentum and exactly the same inertia at any $4N-6$ prescribed times. In the [five-body example](problems/saari/checks/contact/README.md) one edge more than triples while relative inertia changes by less than $10^{-20}$.
 
-[Illustrated guide](problems/saari/paper/inertia.pdf) · [Technical paper](problems/saari/paper/saari-four.pdf) · [Proof map](problems/saari/notes/geometry/README.md) · [Lean 4](problems/saari/lean/README.md) · [Replay the checks](problems/saari/VERIFY.md)
+The proposed spatial four-body proof is open for review. Lean verifies the mechanical reductions, a polynomial test for changing inertia and a [four-group obstruction](problems/saari/notes/clusters/centers.md) for any finite body count. The full algebraic proof still needs independent verification.
+
+[Illustrated guide](problems/saari/paper/inertia.pdf) · [Four-body paper](problems/saari/paper/saari-four.pdf) · [Proof map](problems/saari/notes/geometry/README.md) · [Lean 4](problems/saari/lean/README.md) · [Replay the checks](problems/saari/VERIFY.md)
 
 ---
 

@@ -99,15 +99,15 @@ private lemma energy_vertex {c : Fin 4 → ℝ} (hc : Balanced c) (j : Fin 4) :
     · exact Or.inr (by linarith)
 
 private lemma gap_aux (T a : ℝ) (hT : 1 ≤ T) (ha : a ≤ 2)
-    (hv : 1 ≤ a ∨ a^2 + (1 - a)^2 + 1/2 ≤ T) : capSq T a < floorSq T := by
+    (hv : 1 ≤ a ∨ a^2 + (1 - a)^2 + 1/2 ≤ T) : capSq T a + 3/5000 < floorSq T := by
   norm_num [capSq, floorSq, err, cosMax, h]
   rcases hv with ha1 | hT'
   · linarith only [hT, ha1, ha, mul_nonneg (sub_nonneg.mpr ha1) (sub_nonneg.mpr ha)]
-  · linarith only [hT', ha, sq_nonneg (a - 396/1000)]
+  · linarith only [hT', ha, sq_nonneg (a - 396071/1000000)]
 
 /-- A rational completion of the square. The gap is positive even for unequal masses. -/
-lemma strict_gap {c : Fin 4 → ℝ} (hc : Balanced c) (j : Fin 4) :
-    capSq (energy c) |c j| < floorSq (energy c) := by
+lemma gap_margin {c : Fin 4 → ℝ} (hc : Balanced c) (j : Fin 4) :
+    capSq (energy c) |c j| + 3/5000 < floorSq (energy c) := by
   have hT := energy_ge hc
   have ha : |c j| ≤ 2 := by
     rw [← hc.2]
@@ -115,6 +115,10 @@ lemma strict_gap {c : Fin 4 → ℝ} (hc : Balanced c) (j : Fin 4) :
   apply gap_aux _ _ hT ha
   rw [sq_abs]
   exact energy_vertex hc j
+
+lemma strict_gap {c : Fin 4 → ℝ} (hc : Balanced c) (j : Fin 4) :
+    capSq (energy c) |c j| < floorSq (energy c) := by
+  linarith only [gap_margin hc j]
 
 lemma floor_pos {c : Fin 4 → ℝ} (hc : Balanced c) : 0 < floorSq (energy c) := by
   unfold floorSq h
