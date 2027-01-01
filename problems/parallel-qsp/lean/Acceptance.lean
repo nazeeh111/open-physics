@@ -517,3 +517,105 @@ example : ∃ d, table [west 0, east 0] 1 0 = some d ∧
   obtain ⟨d, h, u⟩ := coarse_table
   exact ⟨d,h,by rw [u]; norm_num⟩
 end
+
+#check PQSP.Probes.value_nn
+#print axioms PQSP.Probes.value_nn
+#check PQSP.Probes.ends
+#print axioms PQSP.Probes.ends
+#check PQSP.Probes.ratio_positive
+#print axioms PQSP.Probes.ratio_positive
+#check PQSP.Probes.product_identity
+#print axioms PQSP.Probes.product_identity
+#check PQSP.Probes.score_add
+#print axioms PQSP.Probes.score_add
+#check PQSP.Probes.score_parity
+#print axioms PQSP.Probes.score_parity
+#check PQSP.Probes.signed_alternative
+#print axioms PQSP.Probes.signed_alternative
+#check PQSP.Probes.drift_range
+#print axioms PQSP.Probes.drift_range
+#check PQSP.Probes.retain_range
+#print axioms PQSP.Probes.retain_range
+#check PQSP.Probes.retain_split
+#print axioms PQSP.Probes.retain_split
+#check PQSP.Probes.power_bound
+#print axioms PQSP.Probes.power_bound
+#check PQSP.Probes.assigned_bound
+#print axioms PQSP.Probes.assigned_bound
+#check PQSP.Probes.swap
+#print axioms PQSP.Probes.swap
+#check PQSP.Probes.cross
+#print axioms PQSP.Probes.cross
+#check PQSP.Probes.bound
+#print axioms PQSP.Probes.bound
+#check PQSP.Probes.optimum
+#print axioms PQSP.Probes.optimum
+#check PQSP.Probes.gate_identity
+#print axioms PQSP.Probes.gate_identity
+#check PQSP.Probes.gate_envelope
+#print axioms PQSP.Probes.gate_envelope
+#check PQSP.Probes.gate_pos
+#print axioms PQSP.Probes.gate_pos
+#check PQSP.Probes.gate_log
+#print axioms PQSP.Probes.gate_log
+#check PQSP.Probes.half_window
+#print axioms PQSP.Probes.half_window
+#check PQSP.Probes.paired_prices
+#print axioms PQSP.Probes.paired_prices
+#check PQSP.Probes.link_loss
+#print axioms PQSP.Probes.link_loss
+#check PQSP.Probes.half_capacity
+#print axioms PQSP.Probes.half_capacity
+#check PQSP.Probes.word_price
+#print axioms PQSP.Probes.word_price
+#check PQSP.Probes.reach
+#print axioms PQSP.Probes.reach
+#check PQSP.Probes.lift_offer
+#print axioms PQSP.Probes.lift_offer
+#check PQSP.Probes.remainder_optimum
+#print axioms PQSP.Probes.remainder_optimum
+#check PQSP.Probes.product_scale
+#print axioms PQSP.Probes.product_scale
+
+-- Independent type checks for interior probes and the rational envelope.
+section
+open PQSP.Probes
+example (p : Pair) (a f g : List (Column p)) (h : Deal a f g)
+    (hs : score a = 0) (hm : f.length = g.length) (hn : f.length % 2 = 1)
+    (hf : ∀ t, |t| ≤ 1 → value f t ≤ value f p.right)
+    (hg : ∀ t, |t| ≤ 1 → value g t ≤ value g p.left)
+    (ht : ratio f ^ 5 = 4 * retain 4 5 a)
+    (r s : List (Column p)) (hd : Deal a r s) (he : r.length = f.length) :
+    ∃ x y : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧
+      ∀ u v : ℝ, |u| ≤ 1 → |v| ≤ 1 →
+        value f u * value g v ≤ value r x * value s y :=
+  (optimum (by norm_num : (1:ℝ) ≤ 4) (by decide : (5:ℕ) ≠ 0)
+    h hs hn hm hf hg ht.le).2.2 r s hd he
+
+example (t : ℝ) (ht : 0 ≤ t) (hr : t ≤ 4/3) : gate cap t ≤ 1 :=
+  gate_envelope ht (by linarith)
+
+example : gate (5/8) 0 > 1 := by
+  norm_num [gate]
+
+example : min ((3:ℝ)/(4*6)) (4/(6*3)) ≤ 1 / max (4:ℝ) 6 :=
+  paired_prices (by norm_num) (by norm_num) (by norm_num)
+end
+
+section
+open PQSP.Probes
+
+example (p : Pair) (l u v : List (Column p)) (X : ℤ → ℝ → Prop)
+    (tab : Offers 4 5 l X) (h : Deal l u v)
+    (hz : score l = 0) (ho : u.length % 2 = 1) (hm : u.length = v.length)
+    (hp : ∀ x : ℝ, |x| ≤ 1 → value u x ≤ value u p.right)
+    (hn : ∀ y : ℝ, |y| ≤ 1 → value v y ≤ value v p.left)
+    (hL : FloorOK X 4 (ratio u) 5)
+    (a c : List (Column p)) (hac : Deal l a c) (ha : a.length = u.length) :
+    ∃ s t : ℝ, |s| ≤ 1 ∧ |t| ≤ 1 ∧
+      ∀ x y : ℝ, |x| ≤ 1 → |y| ≤ 1 →
+          value u x * value v y ≤ value a s * value c t :=
+  (remainder_optimum (by norm_num) (by norm_num) tab h hz ho hm hp hn hL).2.2 a c hac ha
+
+example : (-3:ℤ) % 5 = 2 ∧ (-3:ℤ) / 5 = -1 := by decide
+end

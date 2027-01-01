@@ -8,9 +8,11 @@ lake build
 lake env lean -DwarningAsError=true Acceptance.lean
 ~~~
 
-The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 231 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
+The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 260 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
 
 ## What the proofs cover
+
+- [Probes](PQSP/Probes.lean) proves two lower certificates at arbitrary probes and two resulting optimality tests. The list model uses odd scores of sum zero, odd equal row lengths and nonnegative columns positive at the probes. The remainder proof checks skip and inclusion inequalities and the final price at each reachable remainder. Both optimality theorems require bounds on the two winning factors throughout the interval. The gate inequality and its extension to a list of gates are also proved here. These proofs do not check the JSON files, certify general asymmetric score lattices, or establish the analytic asymptotic results.
 
 - [Ratio](PQSP/Ratio.lean) proves the interval maximum, the exact factor identity and the dynamic programming certificate on arbitrary lists of quadratics satisfying the stated inequality. Each occurrence can go to either factor. The theorem `continuous_optimum` derives a global minimum from the computed bucket bounds. One concrete two-site example proves squared cost three. Giving the same two sites a common score weakens the lower bound to one. The Lean recurrence uses real arithmetic. The Python reader implements it with common integer denominators.
 
