@@ -73,6 +73,9 @@ def main():
     reports=report_sources(a,verified)
     need(set(a['modules'])=={Path(f).stem for f in verified},'Lean module list')
     need('Challenge.growing_windows' in reports,'finite windows')
+    need({'Challenge.one_level','YangMills.Refinement.promote',
+          'YangMills.Pinning.exchange','YangMills.Repair.event'} <= reports,
+         'one-level comparison or local Wilson estimates')
     print('Full fresh replay record covers',len(verified),'modules and',len(reports),'reports.')
     extra=record('evidence/ordered.json')
     for field in ('sources','theorems'):

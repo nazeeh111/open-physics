@@ -1,6 +1,6 @@
 # Which Yang–Mills statements can be reused?
 
-This assessment concerns the [pinned commits](../evidence/revisions.json) checked on 31 December 2026. The supplied source trees and selected declarations were read and their file manifests checked locally. The upstream Lean builds and Comparator replays are reported by their respective projects. They have not been independently rerun here. The [local Lean project](../formal/README.md) has its own toolchain and proof boundaries.
+This assessment concerns the [pinned commits](../evidence/revisions.json) rechecked on 1 January 2027. The supplied source trees and selected declarations were read and their file manifests checked locally. The upstream Lean builds and Comparator replays are reported by their respective projects. They have not been independently rerun here. The [local Lean project](../formal/README.md) has its own toolchain and proof boundaries.
 
 ## The target
 
@@ -24,6 +24,7 @@ The [November assessment summary](https://github.com/yang-mills-group/submission
 * [Shen](https://arxiv.org/abs/2611.39042) treats a semi-strong anisotropic regime. The four mixed couplings cannot all be taken arbitrarily large there. The [sparse expansion note](../investigations/infrared.md) examines this restriction and its physical relevance.
 * [Shabir, Gunara and Faizal](https://arxiv.org/abs/2612.30552) require scale matching and comparison on eliminated subspaces. Intertwining a retained subspace alone cannot control the orthogonal complement.
 * [Meurice](https://arxiv.org/abs/2612.06189) proposes tensor renormalization as a framework for controlling the continuum and volume limits. The [finite-moment analysis](../investigations/bootstrap.md) explains the extra requirements for inferring a lower spectral edge from such data.
+* [Liu, Wu and Yang](https://arxiv.org/pdf/2612.42170v1#page=6) use loop operators and the Gauss constraint in a Hamiltonian lattice bootstrap. On the infinite square lattice in $2+1$ dimensions, the reported gap bounds for U(1) and SU(2) are upper bounds, subject to numerical solver precision. Their two-sided bounds for the vacuum energy density answer a different question.
 * [Misumi](https://arxiv.org/abs/2612.00849) treats SU(2) on two noncompact and two compact directions with magnetic flux. The number of sites on each compact side is fixed. The flux changes the low modes.
 * The [anisotropic SU(2) Langevin manuscript](https://www.alphaxiv.org/abs/2612.anisotropic-su2-yang-mills-langevin-gap) concerns a stochastic evolution on free boxes in a special coupling regime. The manuscript describes AI verification without human checking. A comparison with physical time and the isotropic trajectory would still be needed.
 * The [finite-cube proposal of Bhattacharjee et al.](https://www.alphaxiv.org/abs/2612.proof-yang-mills-mass-gap-r4-two-finite-tori) assumes an upper count of transfer levels against a model gas. Verifying the census on the specified family is a substantive dynamical problem.

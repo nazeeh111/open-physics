@@ -401,3 +401,97 @@ Packet `985a1d6cb886d49660919d015ec62628458870cb097c93dd8cab55de6b99389c` verifi
 **Low severity, document identification.** `paper/cooling.tex` sets `pdftitle` to the companion paper’s title. A rendered PDF whose metadata matches the volume exponent title would resolve this.
 
 I treated Wilson analytic continuation, finite-period commutation, matching, and phase identification as conditional inputs. The review does not establish those inputs or the power saving in Section 6. No edits made.
+
+## Locality after one observation
+
+The reviewer review_pinning used a fresh context with the verified snapshot and the stated limit of ten calls or eighty minutes. The following is the return.
+
+Packet `0e1f173ad858908137143c450c642f2937a2af1bbbca63d8c6d693b8788732b5` verified current with no stale entries. I read `REQUIREMENTS.md`, `paper/pinning.tex`, `checks/pinning.py`, `tmp/pin-check.log`, `tmp/Repair.lean`, `tmp/november/lean/YM/RG/Patch.lean` and selected definitions and proofs in `tmp/november/lean/YM/RG/Block.lean`. I inspected the supplied check results without rerunning them.
+
+**One-observation verdict.** I found no consequential mathematical error in the stated finite-volume Wilson result. At sufficiently large inverse coupling and periods, the omitted coordinates have exponentially small mean conditional dependence, even maximizing over subsets pinned at the same original sample. Arbitrary exterior completions and a common test-site tilt cost an additional factor proportional to \(2+\beta\).
+
+The following attempted objections survived scrutiny.
+
+- The rooted trees leave exactly one crossing per straight coarse path. The replacement’s \(2r,3r,4r,5r,6r\) margins keep the old energy charged for unchanged exterior links outside the inner set. Local cube rotations preserve tangent norms without requiring rotation-invariant chart boxes (lines 136–153, 364–412, 624–676).
+- Conditioning on all test coordinates cancels the common weight, including a tilt supported on a rare event. The resulting extra costs stay within logarithmic end strips. The common exception set controls every sampled pin subset before expectation (549–579, 866–891).
+- Site exchanges preserve the union of irregularities. The ordered exterior cannot affect free integrals directly. Even shell factors and joining the entire test set preserve component reversal despite zeros of the common weight (583–622, 755–845).
+
+**Medium, application dependency.** Lines 247–305 assume the supplied kernel’s branch conditions. `Patch.lean` 175–179 requires both global branch uniqueness statements and nonempty eligible axial tags. `Block.lean` 118–131 uses that hypothesis for normalization. Near-identity regularity alone cannot certify those conditions. An instantiated proof for the chosen cutoffs would settle applicability to that particular kernel. Straight observations remain covered.
+
+**Critical for the physical target, explicitly acknowledged.** Lines 1004–1058 leave the observed field uncontrolled. The Gaussian check gives posterior correlation ratio 0.2087122 while the original reaches 0.99997. Resolution requires physical-limit dynamics controlling the retained correlations and giving the required common matrix sign on a dense physical span. The finite-sum Lean lemmas certify only part of the replacement argument.
+
+## Central cochains, occupation bounds and common repairs
+
+The reviewer test_carriers received the verified snapshot in a fresh context with limits of eleven calls and one hundred minutes. The following is the return.
+
+Packet `1f95910b1efc7003b3aad52ba3cb6d099525acbefe848b809af174c8a9a9798d` verified current with no stale files.
+
+**Verdict.** No consequential failure found in the central-cochain argument under its stated hypotheses. One minor clarification would make the proof easier to audit.
+
+**Low severity — witness coverage.** In `paper/lifts.tex` lines 361–370 and 405–407, a contributing fine three-cell can lie deep inside a subdivided coarse three-cell, away from its two-dimensional boundary and narrow predictor patches. The listed witnesses do not explicitly cover those interiors. The permitted margin can fix this. Specify that every coarse cube incident to a coarse three-cell is marked whenever any fine face of its subdividing three-cells exceeds the fine threshold. This costs \(O(L_j^4)\) possible witnesses per cube, absorbed by the existing estimate. The discriminating case is a bad fine face in the middle of a coarse three-cell with straight-path prediction.
+
+**Checks that survived challenge.** Compactness and finite central kernel suffice for the local lifting argument. The proof assumes connected \(G\) and does not establish a disconnected extension. I independently tested an SO(3) field with quaternion lifts \(i,j\) on two wrapping seams of a \(12^4\) torus. Every projected face was flat, the central coboundary vanished, and the nonzero mod-two flux survived subdivision summation to \(4^4\). The repair needs closedness globally and exactness only on the relevant cell boundaries, so this example causes no obstruction.
+
+At mergers, the small-component rule uses the net current, while large components preserve original labels individually. Cancellation therefore cannot create a surviving label without a large terminal ancestor. The counting argument keeps witnesses disjoint within a level and uses marginal bounds across levels. Conditional reference histories retain their original unconditional marginals. Fixing both references before assigning readings makes the same marked geometry valid for each exchange. Local lift changes on large faces are absorbed inside that geometry.
+
+**Scope.** I inspected `REQUIREMENTS.md`, `paper/lifts.tex`, `checks/lifts.py`, its recorded log, and relevant passages in `pressure.md` lines 30–81, `pinning.tex` lines 90–165 and 231–364, and `probes.tex` lines 423–629 and 1046–1171. The recorded examples do not verify stochastic domination. Exponential conditional separation leaves the initial positive physical rate, continuum matching, vacuum simplicity and nontrivial positive spectrum open.
+
+## Signed interaction, conditional law and refinement of the rate
+
+The reviewer test_interchange received the same verified snapshot in another fresh context with limits of twelve calls and one hundred minutes. The following is the return.
+
+**Packet** `1f95910b1efc7003b3aad52ba3cb6d099525acbefe848b809af174c8a9a9798d` passed `verify --current` with no stale files. I read `REQUIREMENTS.md`, `paper/lifts.tex`, selected passages of `paper/pinning.tex` and `investigations/pressure.md`, `checks/lifts.py`, and `tmp/lifts-check.log`.
+
+**Verdict.** Assuming §4 and the stated analytic inputs, I found no consequential failure in §§5–10. The intended result is averaged conditional separation followed by propagation of an independently supplied rate.
+
+- **Reference and exchange** (`lifts.tex` 669–708, 732–770, 1049–1082, 1232–1247). Each reference has the original marginal after averaging. Its failure costs at most ε per draw. Conditioning on the *union* of irregularities preserves the allowed site exchanges. The common reading assignment has an order-independent product of posterior normalizers. The disconnected flip therefore preserves the target and cancels the indicator difference. A uniform bound for every fixed reading would require additional evidence.
+- **Signed comparison** (897–1040). Positivity survives partial repairs. Exact inventories force incidence with their supplying components. The connected contributions missing an endpoint cancel, with both copies exchanged if needed. The two extra components in the walk account for indirect repair reads. The weighted deletion estimate controls both ratios, which is crucial under cancellation.
+- **Two expansions** (1084–1103, 1150–1230, 1254–1274). The first retains the expanded density. The second conditions after free integration. The Neumann criterion in `pinning.tex` 692–731 holds since the weighted row error is bounded while curvature grows. Hölder combines marginal bounds. As an independent check, a binary two-copy example with one free spin reproduced all eight orderings exactly and gave flip-invariant disconnected weights.
+- **Rate propagation** (1299–1465). Smooth final draws justify finite conditioning through the ordered limits. Reflection positivity upgrades the liminf to ratio bounds. The square of consecutive shifts has nonnegative summands, preserving the physical rate.
+
+**Blocking for the physical problem** (1467–1544). No initial common rate, common renormalized matching on a total span, simple vacuum, or nonzero positive-energy sector is established. Resolution requires those observations in the same representation. The logged gapless ratios approaching one illustrate why finite tests cannot supply the first rate. The conditional theorem accurately leaves this open.
+
+## Fixed-lattice test and renormalized words
+
+The first dispatch, check_words, failed during workspace routing and is incomplete. words_reader received a fresh reading context and the same verified snapshot with an eleven-call and ninety-five-minute limit. The following is the return.
+
+Packet `46ed2e7a43f2c92bf666411348cd735f93541a60f3d33b92b8fbcb9ccb72efcc` verified current with no stale files. I read `REQUIREMENTS.md`, `paper/words.tex` and `checks/words.py` in full, plus relevant sections of `paper/lifts.tex` and `paper/probes.tex`. I did not run the checks or inspect Lean.
+
+**Claim.** Given the quantitative histories, simultaneous marked expansions and common physical reconstruction, exponential decay of reflected polynomial differences at one fixed lattice excludes physical energies in \((0,m)\) in every supported phase. A stationary contracting update with controlled backward dependence suffices for that decay.
+
+**Medium — ambiguous coupling, `words.tex` 116–119, 437–443, 790–801.** “Keep that coupling” could prescribe \(\beta_N\) for every observation noise. `lifts.tex` 153–158 and `probes.tex` 342–346 use \(\beta_{i+1}\) at transition \(i+1\to i\). At fixed \(i\), \(\beta_N\) diverges, invalidating the stated uniform noise bounds. Resolve by specifying that the original Wilson sample is retained and each transition uses the history’s own bounded level coefficient.
+
+**Low — citation needs a comparison, `words.tex` 293–305.** `probes.tex` 368 and 684–688 use a general action cost \(b^{1+o(1)}\) per link, while `lifts.tex` 572–573 allows \(b^{3/2}\). The weaker bound suffices. With \(R=\lceil b^6\rceil\), the deletion cost \(O(b^{3/2}q^4R^4)=O(b^{5/2}R^4)\) still lies below \(R^{11/2}\). State this substitution and that `words.tex` 200–203 directly supplies the chessboard density estimate.
+
+I found no blocking defect in the conditional implication. Independent witness draws preserve the stopped martingale. The projection recursion carries prior error with coefficient one, and each repeated error incurs at most a linear level count times the moment bound. Fixed finite-set ratios use common subsequences before exhaustion. Conditioning the backward path estimate on the output permits iteration, and disjoint fresh inputs give the product of predictions. The \(2n\)-step displacement yields the stated \(2a_rm_r\) threshold.
+
+The Wilson update or decay estimate, common physical construction, vacuum simplicity and positive-energy content remain open. The finite Ising checks cannot supply them.
+
+## Gauge components and volume errors
+
+The initial dispatches critique_components and critique_phase were interrupted before a return was recorded and are incomplete. Two fresh contexts received the same verified packet. The following is the return from components_geometry, with a limit of eleven calls and eighty minutes.
+
+Packet `501f6e1047bb4d9a25492d4cfed7df88c0f966ba06f714aab443f45c94868da8` verified current with no stale files. I read `REQUIREMENTS.md`, `paper/components.tex`, `paper/lifts.tex` lines 85–320, 349–416, 558–1545, and `paper/words.tex` lines 91–886, 1050–1095. No edits.
+
+**Claim.** For a compact matrix group with nonabelian simple Lie algebra, sparse modifications of auxiliary data suffice for conditional separation and transfer of an assumed fixed-lattice rate through the ordered limits. I found no blocking flaw in the geometric extension.
+
+**Low severity — error powers.** `components.tex` 563–569 checks the terminal error \(\epsilon\) multiplied by a growing factor. `words.tex` 697–711, 742–745 and 779–796 actually need its square and fourth roots. The stronger check succeeds. At fixed \(P\), even \(N^2e^{2b_N\sqrt{H_N}}\epsilon^{1/4}\) tends to zero because its logarithm is bounded above by \(O_P(\log N+b_N\sqrt{H_N})-c b_N^4\sqrt{H_N}/4\). Displaying this bound resolves the omission.
+
+**Low severity — stopping rule.** `words.tex` 573–580 samples a witness at each level before \(N\). `components.tex` 258–274 supplies witnesses only through \(m\). Explicitly continue without testing after \(m\) and stop at \(N\) if necessary. Every selected level for the tail bound is at most \(3N/4\le m\), and the cutoff bound still covers the terminal value.
+
+**Challenges that survived.** With conjugation acting by inversion on the \(\mathbb Z_3\) kernel of \(\mathrm{SU}(3)\to\mathrm{PSU}(3)\), changing cell frames applies one common automorphism to the central sum. Shared projected links remain fixed during separate fillings (`components.tex` 165–225, 458–515). Merging hulls cannot reach the forbidden size without connecting their original witnesses. Restoring a small clean component preserves every shared edge and face (328–355, 394–409). Independent conditional references preserve the averaged failure cost under exchanges (529–549, `lifts.tex` 675–714).
+
+**Scope.** The intermediate-level localization in `words.tex` 298–317 remains an imported input. Its cited proof is outside this packet. Neither the geometry nor the ordered limits supply the missing positive infrared rate.
+
+## Phase vectors and the spectral measure of the stress trace
+
+The following is the return from components_continuum, with a limit of thirteen calls and eighty-five minutes.
+
+Packet `501f6e1047bb4d9a25492d4cfed7df88c0f966ba06f714aab443f45c94868da8` verified current with no stale files. I read `REQUIREMENTS.md`, `paper/components.tex` with emphasis on lines 587–996, all eleven pinned Lean sources, the matching sections of `words.tex` and `lifts.tex`, the Python checks and their log. I did not replay the imported Lean construction.
+
+**No blocking mathematical divergence found in the two conditional continuum results.** The intended conclusion is a total family in each original phase Hilbert space and a uniform high-energy limit for one centered observable. A positive infrared rate remains open.
+
+- **Low severity, scope precision.** `components.tex` 778–790 can be read as attributing convergence of marked conditional densities to `FixedPointReturns`. `FiniteVolume.lean` 33–42 and `Existence.lean` 23–26 supply ordinary insertion moments. `words.tex` 802–865 obtains conditional ratios through additional estimates and compatible subsequences. Clarify that the two limits here concern the unconditional expectations of the bare reflected products, including inserted tokens. The discriminating observation is whether the quantity contains conditioning on retained links. Such quantities require the separate argument in `words.tex`.
+- **Evidence limitation, no observed sign error.** `Wightman.lean` 229–231 imports `charFun` without its definition. To close the source-level normalization check, show its defining exponential on a point mass at positive energy, giving \(e^{itE}\) without \(2\pi\). Under that convention, `components.tex` 661–771 correctly shifts tests by \(e^{-u\omega}\), reverses conjugated heights, and uses joint Schwartz convergence and cyclicity in the same space. An independent unequal-height complex-amplitude check agreed to \(5\times10^{-16}\) and rejected the opposite reflected sign.
+
+`FieldMeasurements.lean` 19–22 gives all sufficiently small radii and all phase pairs for the fixed selected label. Compactness bounds the recentering correction. The tensor rule and Wick signs give a scalar. I independently checked 36 even tilt coefficients, the \(1536\pi\) radial integral and both stated constants. Uniformity is over characters of one refinement at fixed group. `Geometry.lean` 25–45 imposes Lie-algebra simplicity without connectedness. The threshold examples correctly show why this ultraviolet result cannot supply the missing infrared estimate.

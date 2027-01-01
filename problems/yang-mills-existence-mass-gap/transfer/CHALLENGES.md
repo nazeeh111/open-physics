@@ -29,7 +29,27 @@ Each acts on horizontal coordinate $i$ and vertical coordinate $j$. Let $K$ send
 
 **Test.** Take three independent signs $X_1,X_2,Y_1$ and set $Y_2=X_1X_2Y_1$. Every opposite pair is unconditionally independent. Knowing either list determines the product of the other. A calculation using only the unconditioned pairs must fail. Compare the [proof](output/pdf/angles.pdf) and [exact matrix checks](checks/angles.py).
 
-## 3. A sufficient interacting estimate
+## 3. Estimates from the interacting field
+
+### The fixed lattice test
+
+**Open.** Take the Wilson measures on the matched history of [the single-lattice paper](output/pdf/words.pdf), with the original bare tuning and the noise coefficient of each individual blocking step. At each physical period first remove the ultraviolet cutoff, then let the period tend to infinity. Use a common subsequence for the fields and the marked observables. Fix one sufficiently fine level $j$, independent of the test and the period, and write $\nu_j$ for its infinite-volume law.
+
+Let $a_j$ be one step in physical time, $\tau_k$ a translation by $k$ lattice units and $\Theta$ the time reflection with conjugation and link reversal. Find one $m_j>0$ in inverse time units such that every local gauge-invariant matrix polynomial $f$ satisfies
+
+$$
+\liminf_{n\to\infty}
+\left(\mathbb E_{\nu_j}[(\Theta f)\tau_{2n}(1-\tau_2)^2 f]\right)^{1/(2n)}
+\le e^{-a_j m_j}.
+$$
+
+Obtain the estimate from the dynamics. The displayed rate itself is spectral information. Positivity by reflection, an exponential bound after observing a coarser grid and exponential decay for a finite list of tests each leave this challenge open. A rate derived only for a different bare Gibbs law on that mesh does too.
+
+One possible approach in §6 is a translation-covariant update preserving the joint law of the field and an optional static variable. Couple a field to its two-step translate with common fresh site randomness. Prove a strict expected contraction for a bounded discrepancy controlling squared polynomial differences. Also bound the sum of exponentially weighted lengths to the input sites needed for an output site, conditional on the **output** field and the static variable. The paper allows an integrable weight. Conditional control lets the path estimate be iterated. Test this on the [Ising columns and the dependent-path example](checks/words.py).
+
+The [refinement comparison](output/pdf/lifts.pdf) and [physical identification](output/pdf/components.pdf) specify how this rate would give the sign in Challenge 1. The group, constructions and quantitative locality and matching inputs must remain the same. [OneLevel.lean](formal/OneLevel.lean) checks the abstract implication with its assumptions explicit.
+
+### A three-strip alternative
 
 This challenge is **open**. Use the actual four-dimensional Wilson distribution, the same bare tuning and the retained link kernels of [Finite conditional tests](output/pdf/collars.pdf). First take the finest index to infinity at fixed period $P$ in the reference physical length unit. The retained index $j$ has $b_j\sim(\log P)^{1/16}$. Use $R=\lceil b_j^{32}\rceil$ and $n=\lfloor(\log P)^{1/4}\rfloor$. The record $M(t)$ contains the links with both endpoints within $a_j\lceil R^{14}\rceil$ of time $t$, quantized at diameter at most $P^{-L}$ for fixed $L>4$.
 
@@ -67,6 +87,12 @@ Section 5 bounds the total squared hyperbolic tangent of the responses by a ther
 * Allow the boundary law to assign arbitrarily small probabilities. Replacing averaged covariance costs by unqualified bounds on typical rows can miss an exactly predictable rare event.
 * On the alternative patch route, keep track of static components. A universal refresh estimate can fail in the [magnetic example](output/pdf/flux.pdf).
 * A model with the same finite readings and a hidden massless sector invalidates any inference lacking a total set of physical vectors. The [information note](investigations/information.md) gives a second test using a whole finite set of observation times.
+
+### Omitted links
+
+For both the exact and noisy grids of [Locality after one observation](output/pdf/pinning.pdf), use the four-dimensional Wilson law with one face per unordered pair of axes. Prove exponential separation in the conditional law with the maximum over sampled pin sets taken inside the expectation. Then permit arbitrary different exterior values and a common change of density on the test set. The loss in distance should be at most logarithmic in the inverse coupling at fixed grid geometry.
+
+Test the order of these operations on [the two-point example](checks/pinning.py). A total variation bound before reweighting can approach zero while the reweighted bound approaches one. The one-observation theorem concerns the bare law. The [history comparison](output/pdf/lifts.pdf) uses additional hypotheses and a different rate. Neither estimates the slow modes of the retained field itself.
 
 ### Three unnormalized integrals
 
