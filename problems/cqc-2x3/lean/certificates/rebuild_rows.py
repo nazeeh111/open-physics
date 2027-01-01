@@ -28,7 +28,9 @@ def choices(t, i):
         elif i >= 992:
             yield n, batch.parts(i,t,side,1)
     yield from batch.unsplit(i,t)
-    yield from batch.modules(i,t)
+    # Stream exactly the stages of batch.modules. A row with a matrix
+    # receipt alone never needs a proposed disk proof to match that receipt.
+    yield from ((n,s) for _,n,s in batch.stages(i,t,single_step=True))
     yield from ((n,s) for j,n,s in batch.stages(i,t) if j == 1)
     yield from ((n,s) for j,n,s in batch.stages(i,t,previous_plan=True) if j == 1)
 
@@ -60,6 +62,8 @@ def check(dest, data):
         for name, text in choices(rows[i],i):
             if wanted.get(name) == sha256(text.encode()).hexdigest():
                 del wanted[name]
+                if not wanted:
+                    break
         require(not wanted, ("unmatched source",i,list(wanted)))
     print("Matched every archived Lean source against regenerated inputs.")
     print("All ten physical rectangles have the published boundaries.")

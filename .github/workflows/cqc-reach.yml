@@ -1,0 +1,51 @@
+name: CQC restore the 734-row theorem and its illustrated source
+on:
+  push:
+    branches: [codex/cqc-row-kernel]
+    paths:
+      - .github/workflows/cqc-reach.yml
+permissions:
+  contents: read
+
+jobs:
+  restore:
+    if: github.repository == 'nazeeh111/open-physics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/cqc-2x3/lean
+            problems/cqc-2x3/checks/cover
+            problems/cqc-2x3/paper
+      - name: Verify the foundational manifests and regenerate the full source graph
+        run: |
+          set -euo pipefail
+          cd problems/cqc-2x3/lean
+          python3 -IBu certificates/expanded_project.py --prepare "$RUNNER_TEMP/clean" | tee "$RUNNER_TEMP/manifest"
+          grep -Fx 'PURITY 2798 08037167eb7921467db3f5193c059371f83a57d97da17ff1f00dcee1b1f8a913' "$RUNNER_TEMP/manifest"
+          grep -Fx 'PRODUCT 2825 9578cdb49f9c2f59c4fe11826b949d9c9f0c4e8c4aacb975e102bd24bf38342b' "$RUNNER_TEMP/manifest"
+          grep -Fx 'FULL 5649 2cd63c8575df35edf3ede79280d7214781e169c3b046372f34b3716cd3b2d9e4' "$RUNNER_TEMP/manifest"
+          (cd "$RUNNER_TEMP/clean" && sha256sum --check --quiet expanded-source.sha256)
+          wc -l "$RUNNER_TEMP/clean/expanded-source.sha256"
+          sha256sum "$RUNNER_TEMP/clean/expanded-source.sha256"
+          python3 -IBu certificates/expanded_project.py --check
+      - name: Check the proof list, the figures and both exact calculations
+        run: |
+          set -euo pipefail
+          cd problems/cqc-2x3
+          echo '7b01fb22c05f40a72824490ccb4c993980a9514575623194415e1dc57e946e08  paper/reach.pdf' | sha256sum -c -
+          echo '6c66dc61dfcaf935e9b3890edc3a4b724cd30a5b84268ba4d00b53d3b74c8971  paper/arxiv/reach.tar.gz' | sha256sum -c -
+          bundle="$RUNNER_TEMP/article"
+          mkdir "$bundle"
+          tar -xzf paper/arxiv/reach.tar.gz -C "$bundle"
+          test "$(find "$bundle" -type f | wc -l)" = 5
+          for f in reach.tex map.tex; do cmp "paper/$f" "$bundle/$f"; done
+          for f in example.py geometry.py reach.csv; do
+            cmp "lean/certificates/reach/$f" "$bundle/anc/$f"
+          done
+          python3 -IB "$bundle/anc/example.py"
+          python3 -IB "$bundle/anc/geometry.py"
+          python3 -IB "lean/certificates/reach/match.py"

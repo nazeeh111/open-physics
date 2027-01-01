@@ -4,7 +4,7 @@
 
 The input is a fixed collection of integers and subdivision trees. The test takes no state, no basis and no continuous parameter. Lean proves that a successful result supplies the rectangle estimates used in the proof. **Certifying that result inside Lean is a separate task.**
 
-**Kernel coverage.** The [first 21 addresses](Combined.md) gave the [equivalence `Combined.remaining`](certificates/CQC/StripUnion.lean) and [cardinality theorem](certificates/CQC/StripAtlas.lean). The [next joint proof](CheckedRows.md) includes those 21, checks both tests at 327 distinct addresses and leaves 1,426. Its [all-rank application](certificates/CQC/JoinedPurity.lean) has no numerical hypothesis. A [599-row proof](Radial.md) extends this to purity $0.56412823667516485$ and leaves 1,154 addresses.
+**Kernel coverage.** The [first 21 addresses](Combined.md) gave the [equivalence `Combined.remaining`](certificates/CQC/StripUnion.lean) and [cardinality theorem](certificates/CQC/StripAtlas.lean). The [next joint proof](CheckedRows.md) includes those 21, checks both tests at 327 distinct addresses and leaves 1,426. Its [all-rank application](certificates/CQC/JoinedPurity.lean) has no numerical hypothesis. A [599-row proof](Radial.md) extends this to purity $0.56412823667516485$ and leaves 1,154 addresses. The [734-row proof](Reach.md) reaches purity $38401/64000$ inclusive and leaves 1,019 addresses.
 
 ## What one row means
 
