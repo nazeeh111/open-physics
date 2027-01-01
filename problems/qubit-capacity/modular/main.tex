@@ -1,0 +1,763 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.12in,vmargin=1.07in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{993E23}
+\definecolor{Mist}{HTML}{DAE4ED}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={The Pauli degree of reliable quantum decoding},
+pdfauthor={Open Physics},
+pdfsubject={Weighted approximation and ordered moments under qubit depolarization},
+pdfkeywords={Pauli degree, depolarizing channel, Bell fidelity, quantum capacity}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\enc}{\mathcal E}
+\newcommand{\dec}{\mathcal D}
+\newcommand{\pol}{\mathcal P}
+\newcommand{\av}{\overline B}
+\newcommand{\tc}{t_\circ}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{Ink}{\textbf{#1}}\enspace}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\title[The Pauli degree of reliable decoding]{The Pauli degree of reliable quantum decoding}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{Pauli degree, depolarizing noise, quantum decoding, weighted approximation}
+\begin{document}
+\begin{abstract}
+How many physical qubits must one term of a decoded observable touch?
+Under independent qubit depolarization we bound the projection of
+every decoded traceless unitary onto the whole space of low-degree
+Pauli polynomials. The norm uses the actual receiver state. The
+encoder, the number of terms and the block length are unrestricted.
+With exponentially small Bell error, every sublinear degree captures
+exponentially little of the observable. Two local matrix calculations
+give an exact bound on the ratio of ordered second moments and a
+separate estimate for approximation. We also bound Bell fidelity
+when the full decoder has bounded degree and give a capacity criterion
+in terms of the growth of a logarithmic commutator. The capacity
+sign at total Pauli error $0.24365$ remains open.
+\end{abstract}
+\maketitle
+
+\section{Approximating a decoded measurement}
+
+For $m\ge2$, a sender encodes one half of a maximally entangled state
+$\ket{\Phi_m}=m^{-1/2}\sum_{i=1}^m\ket{i,i}$ into $n$ qubits.
+Each qubit goes through
+\[
+ N_t(A)=tA+(1-t)\tr(A)I/2,\qquad 0<t<1.
+\]
+Write $T=N_t^{\otimes n}$. The encoder $\enc$ and decoder $\dec$
+are arbitrary channels. The \emph{Bell error} $\epsilon$ is one
+minus the overlap of the final state with $\proj{\Phi_m}$.
+The average state before decoding is $\av=T\enc(I/m)$.
+
+A Pauli word has weight equal to the number of its nonidentity
+factors. Let $\pol_d$ be the complex span of all words of weight at
+most $d$. Terms can overlap and their union can cover every site.
+For a positive definite state $B$ write
+\[
+ \ang{Y}{X}_B=\tr B Y^*X,\quad \norm{X}_B^2=\ang{X}{X}_B,
+ \qquad \Pi_d^B=\text{orthogonal projection onto $\pol_d$}.
+\]
+For Hermitian $X$, this squared norm is the second moment of the
+measurement in state $B$. The coefficients of the closest polynomial
+can depend on $B$. Even when $X$ is Hermitian we allow complex
+approximants.
+
+\begin{theorem}\label{th:projection}
+For every traceless unitary $U$ on the logical system, put $X=\dec^*(U)$.
+There is an explicit $K=K(t)$, given in \eqref{eq:K}, such that
+\begin{equation}\label{eq:main}
+ \norm{\Pi_d^{\av} X}_{\av}\le (1+K^{d/2})\sqrt\epsilon,\qquad
+ \norm{X}_{\av}\ge (1-2\epsilon)_+ .
+\end{equation}
+In particular if $\epsilon\le e^{-\beta n}$, $\beta>0$, then every
+$d=o(n)$ captures exponentially little squared norm. The best
+approximation error tends to one.
+\end{theorem}
+
+For a logical qubit the theorem applies to a single measurement along
+any axis of the Bloch sphere. The other axes may require arbitrary
+observables. To locate the scale, set
+\begin{equation}\label{eq:target}
+ \tc=\frac{10127}{15000},\quad
+ q_\circ=\frac{3(1-\tc)}4=\frac{4873}{20000},\quad
+ R=\frac{1+t}{1-t}.
+\end{equation}
+At $\tc$, the three equally likely nonidentity errors have total
+probability $q_\circ$. Here $R=5.15637184\ldots$ and
+$K=17.82911678\ldots$. By Pythagoras, an approximation with
+$\norm{X-Y}_{\av}\le1/2$, $Y\in\pol_d$, requires
+\begin{equation}\label{eq:half}
+ (1-2\epsilon)_+^2-\tfrac14\le (1+K^{d/2})^2\epsilon.
+\end{equation}
+If two perpendicular decoded Pauli axes both have degree at most
+$d$ exactly, the stronger requirement is
+\begin{equation}\label{eq:two}
+ (1-2\epsilon)_+^2\le R^d\epsilon .
+\end{equation}
+Figure~\ref{fig:benchmark} compares these implications. They apply
+at every length, without assuming such small errors are attainable.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.386cm,y=.082cm,font=\footnotesize]
+\foreach \y in {0,10,20,30,40,50}{
+ \draw[Mist] (0,\y)--(36.8,\y);
+ \node[Ink,left] at (0,\y){\y};}
+\draw[Ink] (0,54)--(0,0)--(36.8,0);
+\foreach \x in {3,6,9,12,15,18,21,24,27,30,33,36}{
+ \draw[Ink] (\x,0)--(\x,-1);
+ \node[Ink,below] at (\x,-1){\x};}
+\foreach \x/\a/\b in {3/3/5,6/5/9,9/8/13,12/10/17,15/12/22,18/15/26,21/17/30,24/20/34,27/22/38,30/24/43,33/27/47,36/29/51}{
+ \draw[Sea,line width=1pt] (\x-.36,0)--(\x-.36,\a);
+ \fill[Sea] (\x-.36,\a) circle(1.75pt);
+ \draw[Clay,line width=1pt] (\x+.36,0)--(\x+.36,\b);
+ \fill[Clay] (\x+.36,\b) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);}
+\node[Ink,rotate=90] at (-2.7,26){Necessary degree};
+\node[Ink] at (18.5,-9){Error exponent $k$ for Bell error at most $10^{-k}$};
+\fill[Clay] (1.4,48) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\fill[Sea] (1.4,41) circle(1.75pt);
+\node[Clay,anchor=west] at (1.6,48){Two exact axes};
+\node[Sea,anchor=west] at (1.6,41){One axis within $1/2$};
+\node[Clay,above] at (12.36,17){17};
+\node[Sea,above left,inner sep=2pt] at (11.64,10){10};
+\end{tikzpicture}
+\caption{At $t=\tc$ and Bell error at most $10^{-12}$, approximating
+one axis within $1/2$ in the receiver norm requires degree at least
+ten. Two exact perpendicular axes require degree at least seventeen.}
+\label{fig:benchmark}
+\end{figure}
+
+\lead{Scope.}
+The one-excitation result of \cite[Theorem~2]{Marks} restricts the
+encoder. Here the input can be entangled across the whole block.
+Aharodni~\cite{Aharodni} imposes conditions on a logical measurement,
+including positivity under specified partial transposes.
+The degree test here concerns approximation in the receiver state.
+The certificate in \cite[Sec.~17.5]{OP}
+rules out strict quadratic violations through degree four at $\tc$.
+Its failure at degree five concerns that certificate. Our estimates
+hold at every degree and deteriorate with the degree. They give no
+new zero-capacity interval.
+
+\section{Two moments and a projection}
+
+Let $B=T(\rho)$ for any input state $\rho$. The all-replacement
+term makes $B$ strictly positive. In a spectral basis of $B$ with
+eigenvalues $b_i$, define the modular moments
+\begin{equation}\label{eq:mom}
+ M_s(Y)=\sum_{i,j}b_j |Y_{ij}|^2(b_j/b_i)^s .
+\end{equation}
+Thus $P=M_0(Y)=\tr BY^*Y$ and $W=M_{-1}(Y)=\tr BYY^*$ are
+the same two factors in opposite orders. The positive moment
+$M_1(Y)=\norm{B^{-1/2}YB}_2^2$ uses the Hilbert--Schmidt norm.
+It charges a transition more when it moves from a large eigenvalue
+of $B$ to a small one. Put $r=(1+3t)/(1-t)$ and
+\begin{equation}\label{eq:K}
+ K=\max\left\{1,\frac{(r-1)^2+2+2/r}{4},
+                  \frac{r^2+4r+18-4/r-3/r^2}{16}\right\}.
+\end{equation}
+
+\begin{theorem}\label{th:moments}
+At every length and on every input,
+\begin{align}
+ R^{-d}P\le W\le R^d P,\qquad M_1(Y)&\le K^d P
+                                     &&(Y\in\pol_d),\label{eq:reverse}\\
+ \norm{\Pi_d^B X}_B^2&\le K^d M_{-1}(X)
+                                     &&(\text{all } X).\label{eq:project}
+\end{align}
+The ratio bound with $R$ is sharp for each $d$ at every $n\ge d$.
+The smallest constant replacing $K^d$ in \eqref{eq:project} at fixed
+$B,d$ equals $\sup_{0\ne Y\in\pol_d} M_1(Y)/P$.
+\end{theorem}
+
+\begin{proof}
+For the last statement, take the supremum of
+$|\ang{Y}{X}_B|^2/(P\,M_{-1}(X))$ in either order over
+$0\ne Y\in\pol_d$ and $X\ne0$. For fixed $Y$, weighted Cauchy--Schwarz
+gives $M_1(Y)/P$, attained at $X=B^{-1}YB$. It remains to prove
+\eqref{eq:reverse}.
+
+\lead{Moving a receiver operator to the environment.}
+Write $U_0=I$ and $U_1,U_2,U_3$ for the Pauli matrices in $X,Y,Z$
+order. Use the one-site isometry, with environment first,
+\[
+ Vu=\sum_g\sqrt{p_g}\ket{g}\otimes U_g u,\qquad
+ (p_0,p_1,p_2,p_3)=(a,b,b,b),\qquad
+ a=\frac{1+3t}4,\quad b=\frac{1-t}4 .
+\]
+On the four-dimensional environment set
+\[
+ (L_\alpha)_{gh}=\sqrt{p_g/p_h}\,\tr(U_\alpha U_g U_h)/2 .
+\]
+Expanding $U_\alpha U_g$ in the Pauli basis gives
+$(L_\alpha\otimes I)V=(I\otimes U_\alpha)V$. Extend by tensor
+products on Pauli words and then by complex linearity to $L(Y)$.
+In general $L_\alpha$ is not Hermitian. A common adjoint-preserving
+lift with a variance bound, as studied in \cite{Readout}, has a
+different requirement.
+
+Purify $\rho$ to $x$, keeping the purifying register with the
+environment. Let $A$ be the coefficient matrix of $V^{\otimes n}x$
+with receiver rows, suppressing identities on the extra register.
+Then $AA^*=B$ and $YA=A L(Y)^{\mathsf T}$. As $B^{-1/2}A$ is
+a coisometry,
+\begin{equation}\label{eq:lift}
+ M_1(Y)\le\norm{L(Y)^{\mathsf T} A^*}_2^2
+       =\norm{(L(Y)^*\otimes I)V^{\otimes n}x}^2.
+\end{equation}
+
+\lead{Local matrices.}
+Let $F,H$ have four column blocks
+$F_\alpha=(I\otimes U_\alpha)V$ and $H_\alpha=(L_\alpha^*\otimes I)V$.
+Write $\Gamma$ for transposition of the four coefficient labels
+alone. With $S=[U_1,U_2,U_3]$, put
+\[
+ C(u,w)=
+ \begin{bmatrix}
+ I & tS\\ t S^* & (u-w)I+w S^*S
+ \end{bmatrix}.
+\]
+Direct multiplication gives
+\begin{equation}\label{eq:local}
+ F^*F=C(1,t),\quad (F^*F)^\Gamma=C(1,-t),\quad
+ (H^*H)^\Gamma=C(D,E),
+\end{equation}
+where $D=b^2/a+a^2/b+2b$ and $E=2a-b-b^2/a$.
+Indeed, if $g\oplus\alpha$ denotes the Pauli product label ignoring
+phase, the $g$-block of $H_\alpha$ is
+$p_{g\oplus\alpha}U_\alpha U_g/\sqrt{p_g}$.
+For distinct nonidentity labels, reversing the product changes the
+sign. This gives the two off-diagonal signs in \eqref{eq:local}.
+
+The Schur complement of the top identity in $C(1,t)$ is strictly
+positive, since $SS^*=3I$ and $0<t<1$. Thus $F$ is invertible.
+The conjugated matrix $F^{-*}C(u,w)F^{-1}$ fixes the range of $V$
+pointwise, by its first block column. On the orthogonal complement
+the eigenvalues are
+\[
+ \frac{u-w}{1-t}\quad\text{and}\quad
+ \frac{u+2w-3t^2}{1+2t-3t^2}
+\]
+with multiplicities four and two, respectively. To see this,
+subtract the first column block times $tS$ from the other blocks
+in both quadratic forms and make the adjoint row operation. The
+remaining two sectors are $\ker S$ and $\operatorname{im}S^*$.
+For $(u,w)=(1,-t)$ the eigenvalues are $R$ and
+$R(1-3t)/(1+3t)$. For $(D,E)$ they are the two fractions in
+\eqref{eq:K}, both positive for $r>1$.
+
+\lead{Counting the sites outside the isometry.}
+Let $v=(I\otimes Y)V^{\otimes n}x$. With tensor factors grouped
+by type, $v=F^{\otimes n}(z\otimes x)$ for the coefficient vector
+$z$ of $Y$. The two squared norms for $Y^*$ and $L(Y)^*$ are the
+quadratic forms of $(F^*F)^{\otimes n}$ and $(H^*H)^{\otimes n}$
+on $\bar z\otimes x$. Conjugating the coefficient vector transposes
+the coefficient labels in the quadratic form. Thus on $v$ the same
+norms use the tensor powers of $F^{-*}C(1,-t)F^{-1}$ and
+$F^{-*}C(D,E)F^{-1}$. This step uses a product only between the
+entire coefficient and input registers. The sites within either
+register can be entangled.
+
+Let $Q_i=I-V_i V_i^*$ and let $v_k$ be the projection of $v$ onto
+the subspace where exactly $k$ of these commuting projections are
+one. Both local matrices above act as identity where $Q_i=0$.
+Consequently
+\begin{equation}\label{eq:layers}
+ P=\sum_k\norm{v_k}^2,\qquad
+ W\le\sum_k R^k\norm{v_k}^2,\qquad
+ M_1(Y)\le\sum_k K^k\norm{v_k}^2 .
+\end{equation}
+For a word of weight at most $d$ all untouched sites stay in the
+range of $V_i$, so $v_k=0$ for $k>d$ also for a sum of such words.
+This proves the upper bounds. Apply the upper bound for $W$ to
+$Y^*$ for the lower bound. For $\rho=\proj{0}^{\otimes n}$,
+the word in matrix units $(\ket0\bra1)^{\otimes d}\otimes I$
+has $W/P=R^d$ and its adjoint attains $R^{-d}$.
+\end{proof}
+
+\lead{Why there are two constants.}
+For the product input of zeros, the raising word
+$(\ket1\bra0)^{\otimes d}\otimes I$ gives $M_1/P=R^d$. For an entangled input the base $R$ can fail for
+$M_1$ even at degree one. Take $t=4/5$,
+$x=\sqrt{19/20}\ket{00}+\sqrt{1/20}\ket{11}$ and
+$Y=Z_1+Z_2-(36/25)I$. The corner block of $B$ on $00,11$ is
+$\left[\begin{smallmatrix}u&c\\c&v\end{smallmatrix}\right]$ with
+$u=77/100$, $v=1/20$, $c^2=304/15625$.
+The other entries are diagonal. Thus
+\[
+ \frac{M_1(Y)}{P}=1+\frac{16c^2(u+v)}{P(uv-c^2)}
+   =\frac{21737297}{1794897}>9=R,\qquad P=\frac{754}{625}.
+\]
+This example is at a different noise level from \eqref{eq:target}.
+We do not claim optimality of $K$.
+
+\section{Consequences for a decoder}
+
+\begin{proof}[Proof of Theorem~\ref{th:projection}]
+Choose an orthonormal basis in which $U$ has zero diagonal, for
+example the Fourier basis of an eigenbasis. In this basis write
+$B_i=T\enc(\proj{i})$ and let $\delta_i=1-\tr B_i\dec^*(\proj i)$
+be the probability of a wrong decision on input $i$. The mean
+$\delta=m^{-1}\sum_i\delta_i$ is at most $\epsilon$, because the
+projection onto matching basis labels dominates the Bell projection.
+We take the conjugate basis on the reference throughout.
+
+For each $i$ split $X=A_i+C_i$, where
+\[
+ A_i=\dec^*(U\proj i),\qquad C_i=\dec^*(U(I-\proj i)).
+\]
+The adjoint decoder is unital and completely positive. Schwarz and
+$U\ket i\perp\ket i$ give
+\[
+ A_iA_i^*\preceq\dec^*(U\proj i U^*)\preceq\dec^*(I-\proj i),
+ \qquad C_i^* C_i\preceq\dec^*(I-\proj i).
+\]
+The order of the factors matters. Apply \eqref{eq:project} to the
+first term and ordinary Cauchy--Schwarz to the second. For
+$Y\in\pol_d$ we get
+\[
+ |\ang{Y}{X}_{B_i}|\le(1+K^{d/2})\sqrt{\delta_i}\,\norm Y_{B_i}.
+\]
+Averaging and using Cauchy--Schwarz again proves the first bound
+in \eqref{eq:main}, even with $\delta$ in place of $\epsilon$.
+
+For the second bound let $\omega$ be the state after decoding.
+The unitary $\bar U\otimes U$ fixes $\ket{\Phi_m}$, so the real part
+of its expectation is at least $1-2\epsilon$. Before decoding this is
+the expectation of $\bar U\otimes X$. Its modulus is at most
+$\norm X_{\av}$ by Cauchy--Schwarz. Finally $\norm X_{\av}\le1$
+by Schwarz, proving the assertion about approximation error.
+\end{proof}
+
+\lead{Two exact axes.}
+For $m=2$ take the two axes as logical Pauli $X,Y$. Then
+$A=\dec^*(\ket1\bra0)$ and $A^*$ both belong to $\pol_d$.
+Choose the labeling so $\delta_0\le\epsilon$. Expanding the Bell
+overlap in this basis gives
+\[
+ 1-2\epsilon+\delta
+ =\operatorname{Re}\tr\bigl[A\,T\enc(\ket0\bra1)\bigr]
+ \le \norm A_{B_0}.
+\]
+For the inequality use the isometric dilation of $T\enc$ and apply
+Cauchy--Schwarz to the two encoded basis vectors. Also
+$\tr B_0 AA^*\le\delta_0$. Now \eqref{eq:reverse} proves
+\eqref{eq:two}. In either orientation \eqref{eq:project} gives
+$\norm{\Pi_d^{B_0} A}_{B_0}^2\le K^d\delta_0$ without requiring
+$A$ itself to have low degree.
+
+\lead{Circuit depth.}
+For a decoder built from layers of disjoint gates, each with at
+most $b\ge2$ input wires, the adjoint image of a single-wire output
+observable has degree at most $b^L$ at depth $L$. Indeed its set of
+possible input wires grows by at most that factor when traced back.
+Taking the expectation over a fixed ancillary state can only remove
+wires. This assumes that all classical controls obey the same gate
+and depth restrictions. At fixed $t$, exponential reliability of a
+logical qubit therefore requires $L\ge\log_b n-O(1)$. The same
+conclusion holds for a circuit used only to approximate one axis
+within fixed receiver error less than one.
+
+\lead{When the whole decoder has low degree.}
+There is a separate dimension bound. Denote the Chebyshev polynomial
+by $T_d^{\rm Ch}(\cos\theta)=\cos(d\theta)$.
+
+\begin{proposition}\label{prop:bell}
+Suppose the image of $\dec^*$ lies in $\pol_d$. For any joint
+preparation of a reference of dimension $m$ and the physical inputs,
+the final Bell score satisfies
+\[
+ F\le \frac{1}{m}\,
+  T_d^{\rm Ch}\!\left(\max\{1,(1+3t)/2\}\right).
+\]
+At $m=2$, $d=1$ and $t\ge1/3$, using just one site attains equality.
+\end{proposition}
+\begin{proof}
+Let $Z=(\id\otimes\dec^*)(m\proj{\Phi_m})$. Its partial transpose
+on the reference is the image of the swap, so has operator norm at
+most one. The transpose on all physical qubits, denoted by $\tau$,
+gives the same norm by full transposition. The one-qubit identity
+$N_{-1}(A)=U_2 A^{\mathsf T}U_2$ shows that
+$\norm{(\id\otimes N_{-1}^{\otimes n})Z}_\infty\le1$.
+Consider the operator polynomial
+$Z(s)=(\id\otimes N_s^{\otimes n})Z$, of degree at most $d$.
+For $-1\le s\le1/3$ the map $N_{-s}$ is a channel by its Pauli
+probabilities, so composition gives $\norm{Z(s)}_\infty\le1$.
+The affine map $s\mapsto(1+3s)/2$ takes this interval to $[-1,1]$.
+Each unit-vector expectation is a real polynomial bounded by one
+there. Beyond the interval the Chebyshev bound follows by alternation:
+if an expectation exceeded the bound in modulus, subtracting
+a scalar multiple of that polynomial from $T_d^{\rm Ch}$ could
+give a root at the exterior point with scalar of modulus less
+than one. Alternating signs at the $d+1$ extrema give $d$ more
+roots inside. The case
+$d=0$ is immediate. The score is the initial expectation of $Z(t)/m$.
+For one qubit the unencoded Bell score is $(1+3t)/4$.
+\end{proof}
+
+At $\tc$ this gives $F\le 2.648^d/m$ by the elementary formula for
+$T_d^{\rm Ch}$ outside $[-1,1]$. For fixed $d$ the $1/m$ order is
+also attained by product preparation and a constant decoder. In the
+opposite restriction, an isometric encoder with at most one
+excitation and an unrestricted decoder, the leading score at this
+point is $2.806105\ldots/m$ by \cite[Theorem~2]{Marks}.
+
+\section{The degree in a tilted moment test}
+
+For a unit input $x$, let $B=T(xx^*)$, $G=\norm{T(Y)x}^2$ and
+use the costs $P,W$ in \eqref{eq:mom}. Here $T$ is its own trace
+adjoint. Let $s_d$ be the largest $s\in[0,1]$ for which
+\begin{equation}\label{eq:tilt}
+               G\le P^{1-s} W^s
+\end{equation}
+holds for all lengths, all $x$ and all $Y\in\pol_d$. Each test with
+$P>0$ has $W>0$. Since $G\le P$, only $W<P$ matters.
+As $d$ increases, $s_d$ decreases weakly to the unrestricted
+exponent of \cite[Theorem~1]{Marks}. We give a direct finite-degree
+comparison.
+
+\begin{proposition}\label{prop:tilt}
+For $1/2<t<1$, put $h=(3t-1)/(3t+1)$ and
+\[
+ b_d(A)=\frac{-\ln(1-(1-R^{-d})/A)}{d\ln R}\qquad(d\ge1).
+\]
+Then $s_d\ge b_d(1+hR^d)$ at every degree. Whenever $2G\le P+W$
+holds through degree $d$ at every length, $s_d\ge b_d(2)$.
+At degree one,
+\[
+            s_1=\frac{\ln((1+t)/(2t^2))}{\ln R}.
+\]
+\end{proposition}
+\begin{proof}
+The $k=0$ component of \eqref{eq:layers} has squared norm $G$.
+On the other components the eigenvalues for $W$ are products of
+at most $d$ factors from $R,-hR$, and are at least $-h R^d$.
+Thus $P-W\le(1+hR^d)(P-G)$. The second hypothesis gives the
+same bound with coefficient two. In either case write this
+coefficient as $A$. For $\lambda=W/P\in[R^{-d},1]$ we get
+$G/P\le 1-(1-\lambda)/A$. This line joins the endpoint values
+of $\lambda^{b_d(A)}$, and lies below that concave function.
+
+For degree one write $Y$ as a scalar plus a sum of one-site
+traceless $Y_i$. Both $P-W$ and $P-G$ add over the sites, since
+different sites commute and $T$ factors on their products.
+For the latter difference expand
+$T(Y^*Y)-T(Y)^*T(Y)$.
+Put $u_i=\tr(Y_i^*Y_i)/2$ and
+$v_i=\tr\rho_i Y_i^*Y_i$ for the one-site input marginal $\rho_i$.
+Then $0\le v_i\le2u_i$ and $Y_iY_i^*=2u_i I-Y_i^*Y_i$.
+The two local differences are
+\[
+          2t(v_i-u_i),\qquad (1-t)(u_i+t v_i).
+\]
+Their ratio is largest at $v_i=2u_i$ when $u_i>0$.
+Use the same chord with $A=2t/((1-t)(1+2t))$.
+The endpoint $\lambda=1/R$ is attained by $x=\ket0$,
+$Y=\ket1\bra0$, where $G=t^2$ and $P=(1+t)/2$.
+\end{proof}
+
+At $\tc$, the angular bound quoted in \cite[Sec.~3]{Marks} gives
+$\lim_d s_d\le0.231249261134$, strictly below the degree-one value.
+The degree-four certificate of \cite[Sec.~17.5]{OP} permits the
+stronger row of Table~\ref{tab:tilt} through degree four.
+Goel's criterion \cite{Goel} would permit it at every degree if
+unassisted quantum capacity $Q(N_t)$ vanished. No such assumption is used for the first row.
+
+\begin{table}[ht]
+\centering
+\caption{Lower bounds on $s_d$ at $\tc$, rounded down. The last
+row uses the quadratic comparison. The degree-one optimum is
+$0.37094465\ldots$.}
+\label{tab:tilt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Degree $d$&1&2&3&4&5\\
+\midrule
+$b_d(1+hR^d)$ & .211702 & .030808 & .004295 & .000633 & .000098\\
+$b_d(2)$ using \cite{OP} & .314524 & .200040 & .139386 & .105432 & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{A logarithmic commutator}
+
+All logarithms in this section are natural. The derivative of the
+modular moment at zero is the quadratic form
+\[
+ J_B(X)=M'_0(X)=\tr B X^*[X,\log B],\qquad
+ [X,\log B]=X\log B-(\log B)X .
+\]
+Here is an approximation bound with no degree restriction on $X$.
+\begin{proposition}\label{prop:tails}
+Every complex $X$ satisfies
+\[
+ J_B(X)\le \ln(2K)\sum_{j=0}^{n-1}\norm{X-\Pi_j^B X}_B^2.
+\]
+\end{proposition}
+\begin{proof}
+On the receiver Hilbert space with inner product $\ang{\cdot}{\cdot}_B$,
+let $A$ multiply entries by $b_j/b_i$. Then $J_B$ is the quadratic
+form of $\log A$. Put $X_j=(\Pi_j^B-\Pi_{j-1}^B)X$, starting with
+$\Pi_{-1}^B=0$. The constant block decouples since $AI=I$.
+Theorem~\ref{th:moments}, the triangle inequality and
+$\sum_{j\ge1}2^{-j}=1$ give
+\[
+ \ang{X}{AX}_B\le \norm{X_0}_B^2+
+       \left(\sum_{j=1}^n K^{j/2}\norm{X_j}_B\right)^2
+ \le\sum_{j=0}^n (2K)^j\norm{X_j}_B^2 .
+\]
+Apply operator monotonicity of the logarithm to the two positive
+operators in this comparison. The resulting sum of
+$j\norm{X_j}_B^2$ is precisely the sum of squared errors.
+\end{proof}
+
+Let $E_i$ replace site $i$ by the normalized trace times the identity.
+The local energy below measures the change of $X$ under one-site
+Pauli conjugations. With $D_i=(X-E_i X)^*(X-E_i X)$, put
+\[
+ \mathcal G_B(X)=\sum_i\tr B(D_i+E_iD_i),\qquad
+ k_t=\frac{(1-t)(1+3t)}{2(1+t)} .
+\]
+Indeed $D_i+E_iD_i$ is the uniform mean of
+$(X-U X U)^*(X-U X U)$ over the four one-site Paulis $U$.
+
+\begin{theorem}\label{th:growth}
+Fix $2/3\le t\le\tc$. Let $C_d$ be the least constant in
+$J_B(X)\le C_d\mathcal G_B(X)$ for Hermitian $X\in\pol_d$ at
+every length and on every input, $d\ge1$. Then
+\begin{align}
+ C_d&\le k_t(18^d-1)/d &&\text{always},\label{eq:exp}\\
+ C_d&\le 2k_t\left[4+\ln\frac{18^d-1}{2d}\right]
+              &&\text{if } Q(N_t)=0.\label{eq:lin}
+\end{align}
+If $Q(N_t)>0$, then $C_d\ge e^{c_t d}$ for some $c_t>0$ and all
+large $d$. Thus subexponential growth is equivalent to zero capacity.
+The unconditional bound \eqref{eq:exp} also holds for complex $X$.
+\end{theorem}
+
+\begin{proof}
+For this interval $9\le r<28/3$, so \eqref{eq:K} gives $K<18$.
+Use the components $v_j$ of \eqref{eq:layers} for $Y=X$. Then
+\[
+ \mathcal V:=\sum_j j\norm{v_j}^2=\sum_i\norm{Q_i v}^2,\qquad
+ \frac{1-t}{2-t}\mathcal G_B(X)\le\mathcal V\le k_t\mathcal G_B(X).
+\]
+In fact $\norm{Q_i v}^2$ is the expectation of the local Schwarz
+defect $N_{t,i}(X^*X)-N_{t,i}(X)^*N_{t,i}(X)$ on the state after
+the other sites have gone through their channels. For $A_i=E_iD_i$,
+the defect and the pulled-back energy term are, respectively,
+\[
+ (1-t)(A_i+t D_i),\qquad (2-t)A_i+tD_i.
+\]
+Cauchy--Schwarz on the three nonidentity Pauli coefficients at
+site $i$ gives $D_i\preceq3A_i$. This proves both inequalities.
+By \eqref{eq:layers} and scalar convexity,
+\begin{equation}\label{eq:curv}
+ J_B(X)\le M_1-M_0\le \sum_{j=1}^d (18^j-1)\norm{v_j}^2
+ \le \frac{18^d-1}{d}\mathcal V.
+\end{equation}
+
+\lead{At zero capacity.}
+Suppose now $X=X^*$ and $Q(N_t)=0$. The infinitesimal affinity
+comparison of \cite[Thm.~6.1]{OP} gives
+\begin{equation}\label{eq:aff}
+ D:=M_0-M_{-1/2}\le 2\bigl(M_0-\tr\rho\, T(X)^2\bigr)
+ =2\sum_{j\ge1}\norm{v_j}^2\le 2\mathcal V.
+\end{equation}
+The cited comparison says that $x\mapsto\sqrt{T(xx^*)}$
+has Lipschitz constant one in Hilbert--Schmidt norm at every length.
+For a pure input its real derivative $Z$ in direction $y$ satisfies
+$\sqrt B Z+Z\sqrt B=T(xy^*+yx^*)$. Pair with $X$ and take the supremum
+over unit $y$ to get
+$4\norm{T(X)x}^2\le\norm{\sqrt B X+X\sqrt B}_2^2$.
+This is \eqref{eq:aff}. The same proof applies to a purification
+by discarding its extra register at the channel input. Such a
+channel still has zero capacity since the discarded register can
+be traced out by the sender.
+
+For two opposite entries with $b_j>b_i$, put $z=b_i/b_j$,
+$\ell=-\ln z$ and $w=b_j|X_{ij}|^2$. Their contributions to
+$D,J_B$ and $M_1-M_0$ are
+\[
+ w(1-\sqrt z)^2,\qquad w\ell(1-z),\qquad
+ w(z^{-1}-1)(1-z^2).
+\]
+For $w>0$ the second divided by the first is $\ell\coth(\ell/4)$, between
+$4$ and $4+\ell$. The third divided by the first is at least
+$e^\ell$. Averaging with the first contributions as weights gives
+\begin{equation}\label{eq:jensen}
+ 4D\le J_B(X)\le D\left[4+\ln\frac{M_1-M_0}{D}\right],
+\end{equation}
+by Jensen's inequality. When $D=0$ all three quantities vanish.
+Use \eqref{eq:curv} and \eqref{eq:aff} in \eqref{eq:jensen}.
+For fixed $w>0$ the function $u[4+\ln(w/u)]$ increases on
+$0<u\le w$, and $(18^d-1)/d\ge2$. This proves \eqref{eq:lin}.
+
+\lead{At positive capacity.}
+There are qubit codes of length $n=n_0 m$ with decoded diamond
+error $\eta\le 2^{-m}$ for all large integers $m$. Here are the
+details of the amplification. Positive capacity supplies a fixed
+inner code of length $n_0$ with decoded channel $\id+L$ satisfying
+$\norm L_\diamond<2^{-40}$, by restricting a good code to a qubit
+and using norm equivalence on this fixed space \cite{Devetak}.
+For the outer code take a binary stabilizer of length $m$ encoding
+one qubit with distance at least $m/10$. Indeed a uniform isotropic
+subspace of dimension $m-1$ in the binary Pauli space has each
+nonzero label in its symplectic orthogonal with probability
+$(2^{m+1}-1)/(4^m-1)$ by symmetry and counting. The union bound
+over weights below $m/10$ tends to zero since
+$h_2(1/10)+(\log_2 3)/10<1$, with $h_2$ the binary entropy.
+Such a code corrects arbitrary errors on fewer than $m/20$ sites
+\cite{Gottesman,KL}. In the tensor expansion of $(\id+L)^{\otimes m}$
+every nonconstant term of smaller weight vanishes after outer
+encoding and decoding, by inclusion-exclusion on corrected channels.
+The remaining diamond error is at most
+$2^m\norm L_\diamond^{m/20}\le 2^{-m}$.
+
+Let $x,y$ be the encoded zero and one in an isometric dilation
+of the encoder, with the extra register kept in the environment.
+Write $B,B'$ for the receiver states.
+Let $X$ be the adjoint decoder image of the bit flip and $P_0$
+the image of the zero-bit effect. The diamond error gives
+\[
+ \tr B(I-P_0),\,\tr B'P_0\le\eta,\qquad
+ \operatorname{Re}\ang y{T(X)x}\ge1-\eta .
+\]
+Since $X$ is a contraction, $v=(I\otimes X)V^{\otimes n}x$ has
+squared distance at most $2\eta$ from $V^{\otimes n}y$.
+Every $Q_i$ kills the latter, so
+$\mathcal G_B(X)\le 2n\eta(2-t)/(1-t)$.
+Also $\tr B X P_0 X\le(\sqrt\eta+\sqrt{2\eta})^2$ by the triangle
+inequality. Inserting $P_0+(I-P_0)$ to the right of $X$ and using
+Hilbert--Schmidt Cauchy--Schwarz gives
+\[
+ M_{-1/2}\le\norm{\sqrt B X\sqrt B}_1
+ \le\sqrt{\tr B X P_0 X}+\sqrt{\tr B(I-P_0)} .
+\]
+Hence $D\to1$, since $M_0\ge(1-\eta)^2$. The lower bound in
+\eqref{eq:jensen} now forces exponential growth of $C_n$.
+Monotonicity in degree and constant spacing of the lengths
+give the assertion for all sufficiently large $d$.
+\end{proof}
+
+\begin{proposition}\label{prop:sep}
+For $0<t<1$ and $1\le d\le n$, the best constants uniform over
+fully separable inputs are $R^d$ for the positive moment and
+projection bounds of Theorem~\ref{th:moments}. Uniformly over
+the same inputs and complex observables $X$, the sharp energy
+bound is
+\[
+ J_B(X)\le \frac{1+t}{2+t}\ln R\,\mathcal G_B(X).
+\]
+\end{proposition}
+\begin{proof}
+Start with a product of pure qubits and choose their local bases
+so that each input is zero. Local basis changes preserve Pauli
+degree and the energy. The output is diagonal with eigenvalues
+given by products of $p=(1+t)/2$ and $1-p$. If $i,j$ differ in
+$h(i,j)$ positions then $b_j/b_i\le R^{h(i,j)}$. For a degree-$d$
+observable, entries with $h(i,j)>d$ vanish. This proves the
+positive moment bound on product inputs.
+
+For general $X$ the same ratios give
+\[
+ J_B(X)\le\ln R\sum_{i,j}h(i,j)b_j |X_{ij}|^2 .
+\]
+At any position $k$ where $i,j$ differ, $(E_kX)_{ij}=0$ and
+$(E_k B)_{jj}\ge b_j/(2p)$. In the energy term
+$\tr(B+E_k B)D_k$ this entry therefore contributes at least
+$(1+1/(2p))b_j|X_{ij}|^2$. Summing proves the logarithmic bound.
+
+Both left sides are convex in $B$. For $M_1$ use
+\[
+ M_1(Y)=\sup_Z\bigl(2\operatorname{Re}\tr Z^*YB-\tr Z^* B Z\bigr).
+\]
+For $J_B$ take the limit of $(M_0-M_{-s})/s$ as $s\downarrow0$
+and use Lieb's trace concavity theorem \cite{Lieb} for $M_{-s}$,
+$0<s<1$. The right sides are linear in $B$, so the bounds extend to
+mixtures of product inputs. Duality in Theorem~\ref{th:moments}
+gives the projection estimate. The raising word attains the
+positive moment bound, and the single-site raising matrix also
+gives equality in the energy bound.
+\end{proof}
+
+\lead{A limitation of the approximation bound.}
+For fixed $3/5<t<1$, the sum in Proposition~\ref{prop:tails}
+cannot be bounded by a length-independent constant times
+$\mathcal G_B(X)$, even after subtracting a commuting observable
+from the approximation target on the left alone. For odd $n$ take the input
+$(\ket{0^n}+\ket{1^n})/\sqrt2$ and let $X$ be diagonal, equal to
+$+1$ or $-1$ according to a majority of zeros or ones.
+Put $p=(1+t)/2$ and $q=(1-t)/2$. A site contributes only when
+the other bits tie, giving
+\[
+ \mathcal G_B(X)=2n\binom{n-1}{(n-1)/2}(pq)^{(n-1)/2}.
+\]
+The two superpositions with opposite signs are eigenvectors of $B$
+with distinct eigenvalues $b_\pm=(p^n+q^n\pm t^n)/2$. Majority
+interchanges them. The squared distance from the commutant is at
+least $p^n+q^n$, already a lower bound on the first approximation
+error squared after any such subtraction. Its ratio to the energy
+grows exponentially when $t>3/5$, as $p>2\sqrt{pq}$.
+The actual skew is $t^n\ln(b_+/b_-)$. Thus the approximation
+bound can lose the small spectral gap. Determining the growth
+of $C_d$ at $\tc$ remains open.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Aharodni}
+M.~Aharodni, \emph{Measurement restrictions on decoding the qubit
+depolarizing channel}, \href{https://aixiv.online/abs/2612.13249v1}{aiXiv:2612.13249v1} (2026).
+\bibitem{Devetak}
+I.~Devetak, \emph{The private classical capacity and quantum capacity
+of a quantum channel}, IEEE Trans.\ Inf.\ Theory \textbf{51}, 44--55
+(2005). \href{https://arxiv.org/abs/quant-ph/0304127}{arXiv:quant-ph/0304127}.
+\bibitem{Goel}
+D.~Goel, \emph{A universal quadratic criterion and three-use witness
+prove positive depolarizing capacity and dimension-free distillation},
+\href{https://hexagonmath.org/pdf/2612.01781v1}{Hexagon 2612.01781v1} (2026).
+\bibitem{Gottesman}
+D.~Gottesman, \emph{Stabilizer codes and quantum error correction},
+Caltech Ph.D.\ thesis (1997).
+\href{https://arxiv.org/abs/quant-ph/9705052}{arXiv:quant-ph/9705052}.
+\bibitem{KL}
+E.~Knill and R.~Laflamme, \emph{A theory of quantum error-correcting
+codes} (1996). \href{https://arxiv.org/abs/quant-ph/9604034}{arXiv:quant-ph/9604034}.
+\bibitem{Lieb}
+E.~H.~Lieb, \emph{Convex trace functions and the Wigner--Yanase--Dyson
+conjecture}, Adv.\ Math.\ \textbf{11}, 267--288 (1973).
+\href{https://www.sciencedirect.com/science/article/pii/000187087390011X}{doi:10.1016/0001-8708(73)90011-X}.
+\bibitem{OP}
+Open Physics, \emph{When can two qubit channels transmit together?
+Capacity tests and symmetric extensions}, research draft (2026).
+\href{https://github.com/nazeeh111/open-physics/tree/main/problems/qubit-capacity/paper}{Paper and proofs}.
+\bibitem{Readout}
+Open Physics, \emph{Common lifts of Pauli observables and optimal
+fidelity on three qubits}, research draft (2027).
+\href{https://github.com/nazeeh111/open-physics/tree/main/problems/qubit-capacity/readout}{Paper and proofs}.
+\bibitem{Marks}
+Open Physics, \emph{Tilted moments and sparse encodings for Bell
+transmission}, research draft (2027).
+\href{https://github.com/nazeeh111/open-physics/tree/main/problems/qubit-capacity/marks}{Paper and proofs}.
+\end{thebibliography}
+\end{document}

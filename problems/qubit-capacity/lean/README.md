@@ -13,12 +13,15 @@ lake env lean -DwarningAsError=true Acceptance.lean > audit-output.txt
 python3 -B audit.py audit-output.txt
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the built library, exercises concrete and parameterized claims and prints the axioms of 451 named declarations. The [audit](audit.py) checks every name, rejects duplicates and permits only `propext`, `Classical.choice` and `Quot.sound`. [axioms.txt](axioms.txt) is the local reference output. Rebuild before auditing a changed proof. No project axiom, admission or native proof shortcut is required.
+[Acceptance.lean](Acceptance.lean) imports the built library, exercises concrete and parameterized claims and prints the axioms of 673 named declarations. The [audit](audit.py) checks every name, rejects duplicates and permits only `propext`, `Classical.choice` and `Quot.sound`. [axioms.txt](axioms.txt) is the local reference output. Rebuild before auditing a changed proof. No project axiom, admission or native proof shortcut is required.
 
 ## Boundaries
 
 | Source | What the kernel checks |
 |---|---|
+| [Angular](QubitCapacity/Angular.lean) | The three-qubit matrices, two-mode and one-momentum comparisons, and positive-width determinants and angles in the [solo proof](../transition/main.pdf). The strip margin uses four explicit bounds from the separate interval calculation. |
+| [Majorants](QubitCapacity/Majorants.lean) | The three positive matrix bounds from the grouped test, spectral compression, tensor powers, removal of losses and the resolvent estimate for singular costs. The physical group estimates and the analytic Fourier identities remain hypotheses. |
+| [Crossing](QubitCapacity/Crossing.lean) | The two-dimensional sandwich, spectrum, positive roots and strict rational counterexample in [Proposition 1](../crossing/main.pdf). The general operator functional calculus and tensor estimates are proved on paper. |
 | [Feedback](QubitCapacity/Feedback.lean) | Prefix weights, two converses for arbitrary reply trees, the one-reply cost identity and the budget exponent with its positivity threshold. The [paper](../feedback/main.pdf) supplies the quantum reduction and the physical closure conditions used by the scalar model. |
 | [Boundary](QubitCapacity/Boundary.lean) | The cubic endpoint, singleton constraints, Gram sums over the reals and integer intervals, and the 136- and 137-site inequalities. The [readout paper](../readout/main.pdf) supplies the physical symmetry reduction, projections and incidence bounds. |
 | [Flagged](QubitCapacity/Flagged.lean) | The moment coefficients, nonnegative slack, strict separation and two exact erasure cutoffs in the [companion paper](../flags/thresholds.pdf). |

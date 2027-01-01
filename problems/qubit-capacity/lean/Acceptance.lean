@@ -1,4 +1,393 @@
 import QubitCapacity
+
+/- Angular consumer checks. -/
+section
+open QubitCapacity.Angular
+
+example : (0:ℝ) < eReal ∧ eReal < nReal ∧ nReal < tReal :=
+  ⟨two_mode_scalars.1,two_mode_scalars.2.1,two_mode_scalars.2.2.1⟩
+
+example : angular (eReal/nReal) (2*nReal/(nReal+tReal)) < (886863:ℝ)/100000000 :=
+  angular_margin.2.1
+
+example : 0 < s-threshold ∧ s < reducedThreshold :=
+  ⟨sub_pos.mpr angular_margin.2.1,angular_margin.2.2⟩
+
+example : sineThreshold (eReal/nReal) s < tReal/nReal := sine_strict
+
+example : Fixed.ratio < s := Fixed.finite_angle.2.2.2.2
+
+example : IsUnit (mat realD) ∧ (mat (realNoise W)).PosDef :=
+  ⟨matrix_conditions.2.1,matrix_conditions.2.2.2⟩
+
+example : 0 < eReal ∧ eReal < nReal ∧ threshold < s ∧ s < reducedThreshold :=
+  ⟨two_mode_scalars.1, two_mode_scalars.2.1, angular_margin.2⟩
+
+example (z w : ℝ) :
+    Fixed.bracket 1 1 z w = (Fixed.a₁:ℝ)*z*w + (Fixed.b₁:ℝ)*(z+w) + (Fixed.c₁:ℝ) :=
+  (Fixed.determinant_brackets z w).1
+
+end
+
+#print axioms QubitCapacity.Angular.witness_exact
+#print axioms QubitCapacity.Angular.full_data
+#print axioms QubitCapacity.Angular.reduced_data
+#print axioms QubitCapacity.Angular.atan_bounds
+#print axioms QubitCapacity.Angular.full_angle
+#print axioms QubitCapacity.Angular.reduced_angle
+#print axioms QubitCapacity.Angular.enclose
+#print axioms QubitCapacity.Angular.limiting_strict
+#print axioms QubitCapacity.Angular.one_momentum
+#print axioms QubitCapacity.Angular.star_angle
+#print axioms QubitCapacity.Angular.angular_iff_sine
+#print axioms QubitCapacity.Angular.normalized
+#print axioms QubitCapacity.Angular.observable_symmetry
+#print axioms QubitCapacity.Angular.depol_real
+#print axioms QubitCapacity.Angular.rho_real
+#print axioms QubitCapacity.Angular.pull_real
+#print axioms QubitCapacity.Angular.centered
+#print axioms QubitCapacity.Angular.output_real
+#print axioms QubitCapacity.Angular.input_real
+#print axioms QubitCapacity.Angular.forms_real
+#print axioms QubitCapacity.Angular.output_trace
+#print axioms QubitCapacity.Angular.matrix_conditions
+#print axioms QubitCapacity.Angular.scalar_forms
+#print axioms QubitCapacity.Angular.scalar_ratios
+#print axioms QubitCapacity.Angular.one_ratios
+#print axioms QubitCapacity.Angular.limit_angles
+#print axioms QubitCapacity.Angular.polarized_bracket
+#print axioms QubitCapacity.Angular.two_mode_scalars
+#print axioms QubitCapacity.Angular.threshold_bounds
+#print axioms QubitCapacity.Angular.reduced_bounds
+#print axioms QubitCapacity.Angular.angular_margin
+#print axioms QubitCapacity.Angular.sine_strict
+#print axioms QubitCapacity.Angular.strip_margin
+#print axioms QubitCapacity.Angular.output_centered
+#print axioms QubitCapacity.Angular.criterion_parameters
+#print axioms QubitCapacity.Angular.angular_criterion
+#print axioms QubitCapacity.Angular.Fixed.laplace_det
+#print axioms QubitCapacity.Angular.Fixed.finite_data
+#print axioms QubitCapacity.Angular.Fixed.scale_positive
+#print axioms QubitCapacity.Angular.Fixed.kernel_entry
+#print axioms QubitCapacity.Angular.Fixed.kernel_det
+#print axioms QubitCapacity.Angular.Fixed.normalized_commutator
+#print axioms QubitCapacity.Angular.Fixed.position_inverse
+#print axioms QubitCapacity.Angular.Fixed.momentum_form
+#print axioms QubitCapacity.Angular.Fixed.sample
+#print axioms QubitCapacity.Angular.Fixed.determinant_brackets
+#print axioms QubitCapacity.Angular.Fixed.parameters
+#print axioms QubitCapacity.Angular.Fixed.angle_formulas
+#print axioms QubitCapacity.Angular.Fixed.angle_bounds
+#print axioms QubitCapacity.Angular.Fixed.finite_angle
+#print axioms QubitCapacity.Angular.Fixed.finite_conditions
+
+/- Majorants consumer checks. -/
+section
+open Matrix Real QubitCapacity.Majorants
+open scoped Matrix ComplexOrder
+noncomputable section
+namespace VerifyMajorants
+
+/-- Receiver spectrum on a basis state at transition/main.tex's q. -/
+def q : ℝ := 2214489 / 10000000
+def s : ℝ := 886863 / 100000000
+def w : ℝ := 2*q/3
+def d : Fin 2 → ℝ := ![1 - w, w]
+def δ : ℝ := log ((1 - w) / w)
+
+theorem hs0 : 0 < s := by norm_num [s]
+theorem hs1 : s < 1 := by norm_num [s]
+theorem hw : 0 < w := by norm_num [w,q]
+theorem hδ : 0 < δ := log_pos (by norm_num [w,q])
+theorem hd (i : Fin 2) : 0 ≤ d i := by
+  fin_cases i <;> norm_num [d,w,q]
+
+theorem choice : lengthAt δ w (d 0) = 1 ∧ lengthAt δ w (d 1) = 0 := by
+  constructor
+  · change ⌈δ/δ⌉₊ = 1
+    rw [div_self hδ.ne', Nat.ceil_one]
+  · exact length_zero hδ hw hw.le le_rfl
+
+theorem three_lengths (i : Word (Fin 2) 3) :
+    lengthAt δ (w^3) (eigen d 3 i) ≤ 3 := by
+  have hk : maxLength δ w d ≤ 1 := by
+    apply Finset.sup_le
+    intro j _
+    fin_cases j
+    · exact choice.1.le
+    · exact choice.2.le.trans zero_le_one
+  exact linear_lengths hd hδ hw hk 3 i
+
+/-- A complex positive cost in a different basis. -/
+def col : Matrix (Fin 2) (Fin 1) ℂ := !![1; Complex.I]
+def R := col * colᴴ
+theorem hR : R.PosSemidef := posSemidef_self_mul_conjTranspose _
+def P := sumCost s w d R
+
+theorem example_compression :
+    ∃ X : Matrix (Marked (Fin 2) 1) (Fin 2) ℂ,
+      (attach (Fin 2) s δ 1)ᴴ * X = whiten (sumCost_pos s hw hd hR) ∧
+      Below (Xᴴ * X) ((2 * exp (s * δ) / w) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) ∧
+      Below (Xᴴ * markedCost R d s δ 1 * X) ((2:ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) := by
+  apply (sumCost_majorizes s hw hd hR).compress hδ hs0 hs1
+  intro i
+  fin_cases i
+  · exact choice.1.le
+  · exact choice.2.le.trans zero_le_one
+
+example : hs col = 2 := by
+  norm_num [hs, trace_fin_one, Matrix.mul_apply, Fin.sum_univ_two, col, Complex.star_def]
+
+example : hs (tensor col 3) = 8 := by
+  rw [tensor_hs]
+  norm_num [hs, trace_fin_one, Matrix.mul_apply, Fin.sum_univ_two, col, Complex.star_def]
+
+example : (tensor (rd d) 3) = rd (eigen d 3) := tensor_rd d 3
+example : (grouping (Fin 2) 3 2)ᴴ * tensor R (3*2) * grouping (Fin 2) 3 2 =
+    tensor (tensor R 3) 2 := grouping_tensor R 3 2
+
+example : lengthAt δ w 0 = 0 := length_zero hδ hw le_rfl hw.le
+
+end VerifyMajorants
+
+namespace VerifyMajorants
+
+theorem hdpos (i : Fin 2) : 0 < d i := by
+  fin_cases i <;> norm_num [d,w,q]
+
+/-- The two identical unmarked signals have overlap one. This tests all
+copy counts and all two-parameter sum majorants for the input spectrum. -/
+theorem identical : SumTests s (1/2) 1 d d (rd d) (rd d) (rd d) := by
+  apply sum_of_overlap (by norm_num) (by norm_num) hdpos hdpos
+  have hdiag : (rd d)ᴴ = rd d := (rd_nonneg hd).isHermitian.eq
+  have hcoeff (i : Fin 2) :
+      d i * d i ^ ((1:ℝ)/2-1) * d i * d i ^ (-((1:ℝ)/2)) = d i := by
+    rw [Real.rpow_sub (hdpos i), Real.rpow_one, Real.rpow_neg (hdpos i).le]
+    have hp : 0 < d i ^ ((1:ℝ)/2) := Real.rpow_pos_of_pos (hdpos i) _
+    field_simp [hdpos i]
+    exact mul_div_cancel_left₀ _ (mul_pos (hdpos i) hp).ne'
+  have hmat : (rd d)ᴴ * rd (fun i => d i ^ ((1:ℝ)/2-1)) * rd d *
+      rd (fun i => d i ^ (-((1:ℝ)/2))) = rd d := by
+    rw [hdiag]
+    simp only [rd, diagonal_mul_diagonal, ← Complex.ofReal_mul, hcoeff]
+  unfold pair
+  rw [hmat, rd, trace_diagonal, Fin.sum_univ_two]
+  norm_num [d]
+
+example : ∃ b : ℝ, 0 < b ∧ (1:ℝ) / 1 ≤ exp (s*b) ∧ 0 / 1 ≤ exp (-(1-s)*b) := by
+  apply mark_spacing hs0 zero_lt_one le_rfl le_rfl
+  rw [Real.zero_rpow hs0.ne', mul_zero]
+  exact zero_lt_one
+
+example :
+    Boundaries s d R
+      (line s w (whiten (sumCost_pos s hw hd hR)) 0)
+      (line s w (whiten (sumCost_pos s hw hd hR)) 1)
+      (line s w (whiten (sumCost_pos s hw hd hR)) (width s)) :=
+  (sumCost_majorizes s hw hd hR).boundaries hs1
+
+end VerifyMajorants
+end
+end
+
+#print axioms QubitCapacity.Majorants.length_zero
+#print axioms QubitCapacity.Majorants.length_covers
+#print axioms QubitCapacity.Majorants.length_le
+#print axioms QubitCapacity.Majorants.length_norm
+#print axioms QubitCapacity.Majorants.length_cost
+#print axioms QubitCapacity.Majorants.middle_mul
+#print axioms QubitCapacity.Majorants.remove_overhead
+#print axioms QubitCapacity.Majorants.Below.trans
+#print axioms QubitCapacity.Majorants.Below.add
+#print axioms QubitCapacity.Majorants.Below.compress
+#print axioms QubitCapacity.Majorants.psd_scale
+#print axioms QubitCapacity.Majorants.Below.scale
+#print axioms QubitCapacity.Majorants.rd_nonneg
+#print axioms QubitCapacity.Majorants.rd_mono
+#print axioms QubitCapacity.Majorants.rd_scale
+#print axioms QubitCapacity.Majorants.rd_add
+#print axioms QubitCapacity.Majorants.rd_const
+#print axioms QubitCapacity.Majorants.psd_trace
+#print axioms QubitCapacity.Majorants.trace_product_nonneg
+#print axioms QubitCapacity.Majorants.trace_product_mono
+#print axioms QubitCapacity.Majorants.hs_nonneg
+#print axioms QubitCapacity.Majorants.hs_trace
+#print axioms QubitCapacity.Majorants.hs_adjoint
+#print axioms QubitCapacity.Majorants.adjoint_kronecker
+#print axioms QubitCapacity.Majorants.hs_kronecker
+#print axioms QubitCapacity.Majorants.psd_kronecker
+#print axioms QubitCapacity.Majorants.Below.kronecker
+#print axioms QubitCapacity.Majorants.whiten_hermitian
+#print axioms QubitCapacity.Majorants.whiten_identity
+#print axioms QubitCapacity.Majorants.markedCost_psd
+#print axioms QubitCapacity.Majorants.selector_row
+#print axioms QubitCapacity.Majorants.selector_left
+#print axioms QubitCapacity.Majorants.selector_right
+#print axioms QubitCapacity.Majorants.selector_norm
+#print axioms QubitCapacity.Majorants.selector_diagonal
+#print axioms QubitCapacity.Majorants.selector_cost
+#print axioms QubitCapacity.Majorants.Majorizes.psd
+#print axioms QubitCapacity.Majorants.Majorizes.norm_bound
+#print axioms QubitCapacity.Majorants.Majorizes.cost_bound
+#print axioms QubitCapacity.Majorants.Majorizes.compress
+#print axioms QubitCapacity.Majorants.eigen_nonneg
+#print axioms QubitCapacity.Majorants.eigen_le_pow
+#print axioms QubitCapacity.Majorants.tensor_adjoint
+#print axioms QubitCapacity.Majorants.tensor_mul
+#print axioms QubitCapacity.Majorants.tensor_one
+#print axioms QubitCapacity.Majorants.tensor_hs
+#print axioms QubitCapacity.Majorants.tensor_psd
+#print axioms QubitCapacity.Majorants.Below.tensor_mono
+#print axioms QubitCapacity.Majorants.tensor_middle
+#print axioms QubitCapacity.Majorants.tensor_floor
+#print axioms QubitCapacity.Majorants.Majorizes.tensor_power
+#print axioms QubitCapacity.Majorants.linear_lengths
+#print axioms QubitCapacity.Majorants.cost_nonneg
+#print axioms QubitCapacity.Majorants.cost_trace
+#print axioms QubitCapacity.Majorants.row_estimate
+#print axioms QubitCapacity.Majorants.pullback_trace
+#print axioms QubitCapacity.Majorants.exact_amplitude
+#print axioms QubitCapacity.Majorants.cancel_energy
+#print axioms QubitCapacity.Majorants.marked_estimate
+#print axioms QubitCapacity.Majorants.powered_estimate
+#print axioms QubitCapacity.Majorants.finite_whitened
+#print axioms QubitCapacity.Majorants.three_majorants
+#print axioms QubitCapacity.Majorants.mark_spacing
+#print axioms QubitCapacity.Majorants.middle_psd
+#print axioms QubitCapacity.Majorants.sumCost_pos
+#print axioms QubitCapacity.Majorants.sumCost_majorizes
+#print axioms QubitCapacity.Majorants.trivial_register
+#print axioms QubitCapacity.Majorants.tensor_rd
+#print axioms QubitCapacity.Majorants.enlarge_adjoint
+#print axioms QubitCapacity.Majorants.enlarge_isometry
+#print axioms QubitCapacity.Majorants.restrict_trace
+#print axioms QubitCapacity.Majorants.restrict_cost
+#print axioms QubitCapacity.Majorants.enlarge_attach
+#print axioms QubitCapacity.Majorants.compress_marked
+#print axioms QubitCapacity.Majorants.compress_transition
+#print axioms QubitCapacity.Majorants.MarkedBound.compress
+#print axioms QubitCapacity.Majorants.AllMarks.compress
+#print axioms QubitCapacity.Majorants.diagonalize_compression
+#print axioms QubitCapacity.Majorants.AllMarks.isometries
+#print axioms QubitCapacity.Majorants.join_injective
+#print axioms QubitCapacity.Majorants.flatten_injective
+#print axioms QubitCapacity.Majorants.tensor_join
+#print axioms QubitCapacity.Majorants.tensor_flatten
+#print axioms QubitCapacity.Majorants.grouping_isometry
+#print axioms QubitCapacity.Majorants.grouping_tensor
+#print axioms QubitCapacity.Majorants.grouping_eigen
+#print axioms QubitCapacity.Majorants.AllMarks.regroup
+#print axioms QubitCapacity.Majorants.resolvent_psd
+#print axioms QubitCapacity.Majorants.pair_left
+#print axioms QubitCapacity.Majorants.pair_right
+#print axioms QubitCapacity.Majorants.pair_positive
+#print axioms QubitCapacity.Majorants.pair_grams
+#print axioms QubitCapacity.Majorants.pair_scale
+#print axioms QubitCapacity.Majorants.pair_inverse
+#print axioms QubitCapacity.Majorants.interval_upper
+#print axioms QubitCapacity.Majorants.strip_of_sum
+#print axioms QubitCapacity.Majorants.AllMarks.sum_tests
+#print axioms QubitCapacity.Majorants.strip_of_marks
+#print axioms QubitCapacity.Majorants.cost_scale
+#print axioms QubitCapacity.Majorants.cost_mono
+#print axioms QubitCapacity.Majorants.real_adjoint_trace
+#print axioms QubitCapacity.Majorants.cost_sub
+#print axioms QubitCapacity.Majorants.resolvent_square
+#print axioms QubitCapacity.Majorants.FourierData.duality
+#print axioms QubitCapacity.Majorants.scalar_pos
+#print axioms QubitCapacity.Majorants.scalar_inv
+#print axioms QubitCapacity.Majorants.scalar_mono
+#print axioms QubitCapacity.Majorants.cost_one
+#print axioms QubitCapacity.Majorants.cost_inv_antitone
+#print axioms QubitCapacity.Majorants.spectral_bounds
+#print axioms QubitCapacity.Majorants.SpectralBounds.power
+#print axioms QubitCapacity.Majorants.SpectralBounds.center
+#print axioms QubitCapacity.Majorants.exp_integrable
+#print axioms QubitCapacity.Majorants.truncate_integral
+#print axioms QubitCapacity.Majorants.continuous_cost_resolvent
+#print axioms QubitCapacity.Majorants.SpectralBounds.resolvent_envelopes
+#print axioms QubitCapacity.Majorants.FourierData.transfer
+#print axioms QubitCapacity.Majorants.strip_of_fourier
+#print axioms QubitCapacity.Majorants.tensor_scale
+#print axioms QubitCapacity.Majorants.hs_scale
+#print axioms QubitCapacity.Majorants.tensor_contraction
+#print axioms QubitCapacity.Majorants.LineEstimate.scaled_bound
+#print axioms QubitCapacity.Majorants.cost_add
+#print axioms QubitCapacity.Majorants.sumCost_lines
+#print axioms QubitCapacity.Majorants.LineTransforms.energy
+#print axioms QubitCapacity.Majorants.trace_inverse_antitone
+#print axioms QubitCapacity.Majorants.trace_resolvent_antitone
+#print axioms QubitCapacity.Majorants.SumTests.mono
+#print axioms QubitCapacity.Majorants.scaled_gram
+#print axioms QubitCapacity.Majorants.scale_contraction
+#print axioms QubitCapacity.Majorants.Boundaries.regularize
+#print axioms QubitCapacity.Majorants.unscale
+#print axioms QubitCapacity.Majorants.three_lines_of_sum
+#print axioms QubitCapacity.Majorants.three_lines
+#print axioms QubitCapacity.Majorants.entire_column
+#print axioms QubitCapacity.Majorants.factor_norm
+#print axioms QubitCapacity.Majorants.factor_width
+#print axioms QubitCapacity.Majorants.factor_bound
+#print axioms QubitCapacity.Majorants.complex_gram
+#print axioms QubitCapacity.Majorants.complex_row
+#print axioms QubitCapacity.Majorants.Majorizes.boundaries
+#print axioms QubitCapacity.Majorants.exponential_identity
+#print axioms QubitCapacity.Majorants.pair_mono
+#print axioms QubitCapacity.Majorants.tensor_pair
+#print axioms QubitCapacity.Majorants.eigen_pos
+#print axioms QubitCapacity.Majorants.tensor_fraction
+#print axioms QubitCapacity.Majorants.diagonal_inverse
+#print axioms QubitCapacity.Majorants.diagonal_resolvent
+#print axioms QubitCapacity.Majorants.sum_of_overlap
+#print axioms QubitCapacity.Majorants.rateWeight_le
+#print axioms QubitCapacity.Majorants.rateWeight_nonneg
+#print axioms QubitCapacity.Majorants.markRight_bounds
+#print axioms QubitCapacity.Majorants.markLeft_bounds
+#print axioms QubitCapacity.Majorants.marked_row
+#print axioms QubitCapacity.Majorants.pair_continuous
+#print axioms QubitCapacity.Majorants.GroupEstimates.marked
+#print axioms QubitCapacity.Majorants.all_marks_of_groups
+
+/- Crossing consumer checks. -/
+section
+open QubitCapacity.Crossing
+
+example : (1 - q) / (1 - p) = (21 : ℝ) / 26 ∧ r ≤ (1 - q) / (1 - p) := by
+  norm_num [r, t, a, p, q]
+
+example : N (-1/12) ⟨3/4, (20254/25127) * (1/4), 3/4⟩ < 705/1000 ∧
+    (705 : ℝ) / 1000 < 735/1000 ∧
+    735/1000 < N (1/8) ⟨3/4, 1/4, 3/4⟩ := by
+  have hr : r = 20254/25127 := by norm_num [r, t, a]
+  rw [← hr]
+  exact crossing
+
+example : N (-1/12) (T X) < N (1/8) X := lt_of_not_ge counterexample
+
+example (B : Block) (u : ℝ) :
+    Matrix.det (u • (1 : Matrix (Fin 2) (Fin 2) ℝ) - B.mat) = 0 ↔
+      u = B.lo ∨ u = B.hi := by
+  simp only [B.characteristic, mul_eq_zero, sub_eq_zero]
+
+example : 0 < (sandwich (-1/12) (T X)).lo ∧ 0 < (sandwich (-1/12) (T X)).hi :=
+  test_positive.2.2.2
+end
+
+#print axioms QubitCapacity.Crossing.Block.characteristic
+#print axioms QubitCapacity.Crossing.Block.diag_le
+#print axioms QubitCapacity.Crossing.Block.positive
+#print axioms QubitCapacity.Crossing.Block.eighth
+#print axioms QubitCapacity.Crossing.Block.twelfth
+#print axioms QubitCapacity.Crossing.parameters
+#print axioms QubitCapacity.Crossing.sandwich_matrix
+#print axioms QubitCapacity.Crossing.input_lower
+#print axioms QubitCapacity.Crossing.output_upper
+#print axioms QubitCapacity.Crossing.crossing
+#print axioms QubitCapacity.Crossing.counterexample
+#print axioms QubitCapacity.Crossing.Block.sum
+#print axioms QubitCapacity.Crossing.Block.prod
+#print axioms QubitCapacity.Crossing.test_positive
+
 open QubitCapacity.Shell QubitCapacity.Sharp Real Finset
 
 example : (shell 2 1).card = 6 := by rw [card_shell]; decide

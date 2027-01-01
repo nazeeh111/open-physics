@@ -11,3 +11,6 @@ import QubitCapacity.Mixture
 import QubitCapacity.PauliFlags
 import QubitCapacity.Feedback
 import QubitCapacity.Boundary
+import QubitCapacity.Angular
+import QubitCapacity.Majorants
+import QubitCapacity.Crossing
