@@ -18,9 +18,11 @@ The spatial four-body manuscript is open for review. Lean verifies the mechanica
 
 ## Can two zero-capacity qubit channels transmit together?
 
-**[The qubit superactivation problem](problems/qubit-capacity/)** · Exact threshold for a fixed pair · General case open
+**[The qubit superactivation problem](problems/qubit-capacity/)** · General case open
 
-[![The depolarizing channel with half damping has positive capacity below 25 percent total Pauli error. The depolarizing channel's solo sign at 24.365 percent is open.](problems/qubit-capacity/paper/threshold-map.png)](problems/qubit-capacity/)
+[![The depolarizing channel with half damping has positive capacity below 25 percent total Pauli error. The depolarizing channel's solo sign at 24.365 percent is open.](problems/qubit-capacity/transition/threshold.png)](problems/qubit-capacity/)
+
+The depolarizing channel alone transmits at **22.14489% total Pauli error**. [The new lower bound](problems/qubit-capacity/transition/main.pdf) combines four observables on three qubits with a [reproducible interval certificate](problems/qubit-capacity/checks/strip/).
 
 At **24.365% total Pauli error**, the depolarizing link can transmit quantum information when paired with half-amplitude damping. The damping link has zero capacity alone. If the depolarizing link does too, this pair answers the question. [Lean verifies the joint threshold](problems/qubit-capacity/checks/goel/Threshold.lean) and isolates the missing solo inequality.
 

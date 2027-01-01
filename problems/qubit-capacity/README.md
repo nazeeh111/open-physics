@@ -1,14 +1,22 @@
 # Can two zero-capacity qubit channels transmit together?
 
-[Main paper](paper/capacity.pdf) · [Flagged channels](flags/README.md) · [LaTeX source](paper/capacity.tex) · [Download source archive](paper/capacity-source.tar.gz) · [Lean theorem](checks/goel/Threshold.lean) · [Exact checks](checks/README.md) · [Literature audit](PRIOR.md)
+[Main paper](paper/capacity.pdf) · [Solo lower bound](transition/README.md) · [Flagged channels](flags/README.md) · [LaTeX source](paper/capacity.tex) · [Download source archive](paper/capacity-source.tar.gz) · [Lean theorem](checks/goel/Threshold.lean) · [Exact checks](checks/README.md) · [Literature audit](PRIOR.md)
 
 A sender has two noisy links. Each accepts one qubit and returns one qubit. Could using the links together transmit unknown quantum states at a positive rate when neither link can do so alone?
 
 **The existence question remains open.** This project proves an exact threshold for a fixed pair and isolates the extra statement that would make it a superactivation example.
 
-![At 24.365 percent total Pauli error the depolarizing channel paired with half damping has positive capacity. The solo sign remains open. At 25 percent both capacities vanish.](paper/threshold-map.png)
+[![The depolarizing link alone transmits at 22.14489 percent total Pauli error. At 24.365 percent transmission is proved with half damping and the solo sign is open. Both vanish at 25 percent.](transition/threshold.png)](transition/README.md)
 
-## The result in one equation
+## The solo channel transmits at 22.14489% total Pauli error
+
+[Read the 22-page proof](transition/main.pdf) · [Reproduce both tests](transition/README.md) · [Full interval certificate](checks/strip/README.md)
+
+The first error probability with zero unassisted quantum capacity satisfies **$0.2214489 < q_* \le 0.25$**. Four observables on three qubits supply a transition. A second calculation uses a spin sector of a much larger block. The two proofs meet at the same exponent $0.00886863$.
+
+The result improves [Osman's lower bound](checks/osman/README.md) by about $7.68\times10^{-7}$ in total error probability. It leaves the sign at $0.24365$ open.
+
+## The joint threshold in one equation
 
 Let $D_q$ apply a uniformly chosen nonidentity Pauli with total probability $q$. Let $A$ lose an excitation with probability one half. For independent, memoryless uses without feedback, preshared entanglement or a classical side channel, and $0\le q\le 3/4$,
 
@@ -19,7 +27,7 @@ $$
 
 [Lean checks both directions](checks/goel/Threshold.lean) using the operational coding theorem in [Goel's pinned development](https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/tree/dabaf9e2cb3fa1b5e209040a2ade4c75758ed8b5). The proof transports the physical Kraus matrices through the two- and six-pair tests. The test length bounds the size of a witness. Reliable communication can require much longer codes.
 
-The upper bar in the chart marks Goel's three-use certificate. [Osman's many-repetition construction](checks/osman/README.md) reports a slightly higher lower bound of $0.221448132226962043$, indistinguishable at this scale.
+The main paper predates the new solo lower bound. Its [original chart](paper/threshold-map.png) marks Goel's three-use certificate. The updated chart above links to the many-repetition proof.
 
 At $q=4873/20000$ the exact excess $2R-1$ in Goel's transition test is positive in two separate constructions.
 
@@ -79,6 +87,10 @@ A useful test must say which inputs or measurements it covers. These companion p
 
 | Question | Answer | Paper |
 |---|---|---|
+| At zero capacity, how close can a mixed input come to zero coherent information? | After dividing by the probability outside the leading input eigenvector, the smallest deficit has exact exponential rate $-\tfrac12\log(1-t^2)$ at Bloch multiplier $t$. A companion spectral bound needs no capacity hypothesis. | [Smallest deficit](onset/README.md) · [PDF](onset/main.pdf) |
+| How much entanglement must the sender prepare? | At the proposed noise, exponentially small Bell error forces entanglement proportional to block length across a random cut on average. This applies to every logical letter and any pure ensemble of its encoding. | [Random cuts](entanglement/README.md) · [PDF](entanglement/main.pdf) |
+| Which qubit channels admit uniformly bounded sums of squares for the quadratic criterion? | Exactly the antidegradable channels, with cost measured against independent copies of a single positive test. This class of proofs has a sharp boundary. Its failure alone cannot certify transmission. | [Cost of squares](squares/README.md) · [PDF](squares/main.pdf) |
+| Can one typical Young diagram describe the entropy problem? | For a squared partial transpose the left limit, value and right limit at entropy order one are all different. A determinant test controls arbitrary subspaces, including atypical ones. | [Three entropy rates](spectrum/README.md) · [PDF](spectrum/main.pdf) |
 | Can three uses improve the Bell score at the proposed noise? | No. The optimum is exactly $15127/20000$. Every optimal fixed encoder uses a single site up to a change of basis. At a nearby threshold, a common estimate of all one- and two-site observables exists through 136 sites and fails at 137. | [Three-use optimum](readout/README.md) · [PDF](readout/main.pdf) |
 | How much must the receiver tell the sender to distill one ebit? | One reply suffices to approach the optimum, with unrestricted copies and free forward messages. At the proposed noise a strictly positive cost would prove zero solo capacity. The sign of the cost is open. | [Feedback cost](feedback/README.md) · [PDF](feedback/main.pdf) |
 | Can two product words transmit when all product overlap tests pass? | Yes. Two words of length 3,000 give about $0.000543$ nats of coherent information on a different Pauli channel. A proof covers a whole family near dephasing. | [Product words](words/README.md) · [PDF](words/main.pdf) |

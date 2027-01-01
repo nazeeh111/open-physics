@@ -1,0 +1,1141 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.14in,vmargin=1.1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Mint}{HTML}{DDF1EC}
+\definecolor{Sand}{HTML}{F8EADB}
+\definecolor{Mist}{HTML}{DAE4ED}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={Transmission error and entanglement across random cuts},
+pdfauthor={Open Physics},
+pdfsubject={Necessary conditions for transmitting one qubit through independent noise},
+pdfkeywords={depolarizing channel, quantum error correction, entanglement entropy, quantum circuits}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ts}{t_*}
+\newcommand{\Fb}{F_{\rm Bell}}
+\newcommand{\arctanh}{\operatorname{arctanh}}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\title[Transmission error and entanglement]{Transmission error and entanglement\\ across random cuts}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{depolarizing channel, quantum error correction, entanglement entropy, tensor rank, quantum circuits}
+\begin{document}
+\begin{abstract}
+How much entanglement must a codeword carry to send one qubit
+reliably? Suppose each physical channel independently replaces
+its input by a fixed state with probability at least $1-t>0$.
+We bound the logarithm of the inverse Bell error by an affine
+function of the mean entropy across a uniformly random cut of
+the encoded qubits. The constants depend only on $t$. The bound
+applies to every logical letter and every pure-state decomposition
+of a mixed encoding. Its proof combines a polynomial in the
+replacement probability with an adaptive choice of local measurement
+bases. Exponentially small error forces exponential border tensor
+rank and excludes approximation by shallow circuits. We also give
+simultaneous bounds around separated families of product states.
+At total Pauli error $0.24365$ these results leave the sign of
+unassisted quantum capacity open.
+\end{abstract}
+\maketitle
+
+\section{One letter of a quantum code}\label{sec:intro}
+
+A source sends half of a Bell pair. The encoder may use as many
+physical qubits as it likes, but each qubit has a fixed chance
+of being lost. We ask what this requires of the encoded state
+of just one pure letter, say $\ket0$. A small error for the Bell
+pair forces entanglement within that state, even if the encoding
+channel sometimes prepares different states on different runs.
+
+For an $n$-qubit density matrix $\rho$ define
+\begin{equation}\label{eq:entropy}
+        F(\rho)=2^{-n}\sum_{B\subseteq[n]} S(\rho_B),\qquad
+        S(\omega)=-\tr\omega\log\omega .
+\end{equation}
+All logarithms are natural unless a base is indicated. Each site
+belongs to $B$ independently with probability one half.
+For a unit vector $y$ write $F(y)=F(yy^*)$. This is the mean
+entanglement entropy across the cut $B,B^c$. For a mixed state
+we will often use the average of $F$ over a pure-state decomposition,
+so that classical mixing need not contribute.
+
+The $n$ physical channels have qubit inputs and finite-dimensional
+outputs. They act independently, and for a common $0<t<1$ each has
+a representation
+\begin{equation}\label{eq:replace}
+    \N_j(X)=t\,\Psi_j(X)+(1-t)\tr(X)\,\omega_j ,
+\end{equation}
+with $\Psi_j$ a channel and $\omega_j$ a state. A flag identifying replacements is optional. Write $\N=\bigotimes_j\N_j$.
+Let $\cE$ encode one qubit into the $n$ inputs and $\cD$ decode
+the outputs to a qubit. These are arbitrary channels, with no
+assistance or feedback. For $\Phi=(\ket{00}+\ket{11})/\sqrt2$ put
+\[
+   \Fb=\ip{\Phi}{(\id\otimes\cD\N\cE)(\Phi\Phi^*)\Phi}.
+\]
+
+The mean entropy will enter linearly after taking a logarithm
+of the error. For the constants in this comparison put
+\begin{equation}\label{eq:constants}
+   \alpha(t)=1-\frac4\pi\arctan\sqrt{\frac{5t}{3+2t}},\qquad
+   L(t)=\frac{2}{\alpha(t)},\qquad C=4+30\log5 .
+\end{equation}
+
+\begin{theorem}[Error and mean entropy]\label{th:main}
+For every pure logical letter $v$, and every ensemble
+$\cE(vv^*)=\sum_i p_i\rho_i$,
+\begin{equation}\label{eq:main}
+    1-\Fb\ \ge\ \frac{1}{40}
+           \exp\left[-L(t)\left(\log 2+C\sum_i p_iF(\rho_i)\right)\right].
+\end{equation}
+The bound is independent of block length. For qubit depolarization
+\[
+ P_t(X)=tX+(1-t)\tr(X)I/2,\qquad
+ \ts=\frac{10127}{15000},\qquad
+ \frac{3(1-\ts)}4=\frac{4873}{20000},
+\]
+the last fraction is the total probability of the three nonidentity
+Pauli errors. At $\ts$ one may use $L=25$ in \eqref{eq:main}.
+\end{theorem}
+
+The choice of ensemble matters. For example, the encoding of
+even one letter as a mixture of product states forces
+$1-\Fb\ge 1/(40\cdot 2^{25})$ at $\ts$, whatever the decoder does.
+The constants in this paper are sufficient and are not claimed
+optimal.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.595cm,y=.61cm,font=\small]
+\foreach \y in {0,1,2,3,4}{
+ \draw[Mist] (0,\y)--(16,\y);
+ \node[anchor=east,Ink] at (-.07,\y) {\y};}
+\foreach \x in {2,4,6,8,10,12,14,16}{
+ \draw[Ink] (\x,0)--(\x,-.09);
+ \node[anchor=north,Ink] at (\x,-.10) {\x};}
+\draw[Ink,semithick] (0,4.3)--(0,0)--(16,0);
+\draw[Sea,line width=1.1pt] (2,.5)--(16,4);
+\draw[Clay,line width=.95pt] plot[domain=2:16,samples=70] (\x,{1-pow(2,1-\x)});
+\foreach \x in {2,4,6,8,10,12,14,16}{
+ \fill[Sea] (\x,\x/4) circle (1.75pt);
+ \draw[Clay,fill=white,line width=.8pt] (\x,{1-pow(2,1-\x)}) circle (1.6pt);}
+\node[anchor=west,Ink] at (0,4.73) {Mean cut entropy in bits};
+\node[anchor=east,Ink] at (16,-1.35) {Number of qubits};
+\node[Sea,anchor=east] at (10.6,3.13) {Independent Bell pairs};
+\node[Clay,anchor=west] at (9.05,1.44) {One GHZ state};
+\end{tikzpicture}
+\caption{Two pure states with the same one-site marginals.
+For $n$ even, each of $n/2$ Bell pairs crosses the cut with
+probability $1/2$, giving $F/\log 2=n/4$. The state
+$(\ket{0^n}+\ket{1^n})/\sqrt2$ contributes one bit on every
+nontrivial cut, giving $1-2^{1-n}$ bits on average.}
+\label{fig:cuts}
+\end{figure}
+
+\subsection{What the theorem rules out}
+If $1-\Fb\le e^{-cn}$ with $c>0$ fixed, then for any choice of
+letter and ensemble,
+\[
+      \sum_i p_i F(\rho_i)\ \ge\
+      \frac{cn-\log40-L(t)\log 2}{C L(t)}.
+\]
+This forces an extensive average entropy even when just one qubit
+is transmitted. A pure state has \emph{border tensor rank} at
+most $r$ if it is a limit of sums of $r$ product vectors.
+Across any cut it has Schmidt rank at most $r$, since the
+condition that a matrix have rank at most $r$ is closed. Thus
+$F(y)\le\log r$ for such a state. At $\ts$ a pure letter of
+border rank at most $r$ forces
+\[
+                1-\Fb\ge \frac{r^{-25C}}{40\cdot 2^{25}} .
+\]
+In particular the required border rank grows exponentially
+for exponentially small error. Section~\ref{sec:entropy} also
+treats fixed positive overlap with an approximating state.
+
+\subsection{Relation to distance and preparation}
+The Knill--Laflamme conditions~\cite{KL} connect perfect recovery
+to the action of error products on a code. Bravyi, Lee, Li and
+Yoshida~\cite{BLLY} bound geometric entanglement in terms of
+distance for several code families and exhibit the limitations
+of a distance-only approach for general codes. Yi, Ye, Gottesman
+and Liu~\cite{YYGL} relate local distinguishability to circuit
+complexity for approximate codes. Anshu and Nirkhe~\cite[Lemma~3.5]{AN}
+use a polynomial approximation to a preparation projector for
+exact distance codes. Section~\ref{sec:depth} adapts that argument
+to approximate local tests, controlling the sum of coefficient
+magnitudes and counting support only on physical output wires.
+
+Here the starting hypothesis concerns a single noisy communication
+experiment. We first condition on the random set of replaced
+inputs, then vary the probability of replacement while keeping
+the channel fixed. Averaging a test on those inputs gives a
+polynomial controlled on a real interval. Analytic continuation
+takes it to the test on all inputs. A second, channel-independent
+argument relates the resulting bounds to \eqref{eq:entropy}.
+The last two sections give bounds for many product vectors at
+once and for states prepared by circuits.
+
+\section{From transmission to a matrix inequality}\label{sec:matrix}
+
+Let $W$ be any complex output matrix satisfying
+\begin{equation}\label{eq:twoorders}
+                    W^*W+WW^*\preceq I.
+\end{equation}
+Here $\preceq$ denotes positive semidefinite order and the star
+on a matrix is its adjoint. In particular, every square-zero
+contraction satisfies \eqref{eq:twoorders}. Indeed the range of
+$W$ lies in its kernel, so the two positive matrices in the sum
+have orthogonal supports. Write
+\[
+             A=\N^*(W),\qquad
+             \delta(y)=1-\norm{Ay}^2\quad(\norm y=1),
+\]
+where the star on a channel denotes its trace adjoint. Schwarz
+for a unital completely positive map gives $A^*A+AA^*\preceq I$.
+
+For a unit product vector $u=\bigotimes_{j=1}^n u_j$ put
+\begin{equation}\label{eq:weight}
+  R_u(b)=\bigotimes_{j=1}^n
+   \big[u_j u_j^*+b(I-u_j u_j^*)\big],\qquad
+  H_g(y)=\max_u \ip{y}{R_u(1/g)y}\quad(g>1).
+\end{equation}
+In a local basis starting with $u_j$, let $J$ count the number of
+outcomes orthogonal to $u_j$ when measuring $y$. The individual
+expectation in \eqref{eq:weight} equals $\E g^{-J}$. It gives
+credit to the center itself and to words near it.
+
+\begin{proposition}[A weighted product test]\label{pr:weighted}
+For every $W$ satisfying \eqref{eq:twoorders} and every unit $y$,
+\begin{equation}\label{eq:weighted}
+          \delta(y)\ge\frac1{10}
+                     \left(\frac{H_5(y)}2\right)^{L(t)} .
+\end{equation}
+In particular, if $m=\norm{P_{\ts}^{\otimes n}(W)}_\infty^2$
+and $y$ is any top right or left singular vector, then
+$1-m\ge (H_5(y)/2)^{25}/10$.
+\end{proposition}
+
+The last assertion uses self-adjointness of $P_{\ts}$ and applies
+the right-vector statement to $W^*$ for a left vector. The
+operator norm is denoted by $\norm{\cdot}_\infty$. For a fixed
+basis the total probability of at most $h$ excitations is bounded by
+$5^h H_5(y)$. Thus the bound also restricts superpositions of
+arbitrarily many low-weight words.
+
+\begin{proposition}[Entropy and a product test]\label{pr:entropy}
+For all $g>1$ and all unit $y$,
+\begin{equation}\label{eq:ent-product}
+              H_g(y)\ge \exp[-C_g F(y)],\qquad C_g=4+30\log g.
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Assuming \eqref{eq:weighted} and \eqref{eq:ent-product}, we have
+$\delta(y)\ge 2^{-L(t)}e^{-C L(t) F(y)}/10$. For a state
+$\rho=\sum_i p_i\rho_i$ we consequently have
+\begin{equation}\label{eq:mixed}
+       1-\tr\rho A^*A\ \ge\
+       \frac{2^{-L(t)}}{10}\exp\left(-C L(t)\sum_i p_i F(\rho_i)\right).
+\end{equation}
+Indeed decompose each $\rho_i$ into pure states. The function
+$F$ is concave by concavity of entropy, and the exponential of a
+negative multiple is convex and decreasing. Jensen's inequality
+first gives the result for a single mixed state and then for the
+ensemble.
+
+Choose the logical basis starting with $v=\ket0$. This merely
+changes the conjugate reference basis in the Bell vector.
+Set $W=\cD^*(\ket1\bra0)$ and $X=\cE(\ket0\bra1)$. Schwarz gives
+\eqref{eq:twoorders} by applying it in the two orders and adding.
+The diagonal terms in the Bell overlap contribute at most one half,
+so $2\Fb-1\le|\tr AX|$. Dilate the encoder to an isometry taking
+the basis to $e_0,e_1$. Then
+\[
+ |\tr AX|^2=|\ip{e_1}{(A\otimes I)e_0}|^2
+       \le\tr\big(\cE(\proj0) A^*A\big).
+\]
+For $\Fb\ge1/2$, apply \eqref{eq:mixed} and
+$1-(2\Fb-1)^2\le4(1-\Fb)$. The result below one half is immediate.
+The estimate $L(\ts)\le25$ is verified after
+Lemma~\ref{lem:slit}.
+\end{proof}
+
+\section{Tests on replaced sites}\label{sec:erasure}
+
+The proof of Proposition~\ref{pr:weighted} starts with a pair of
+vectors at the input. In this section we may tensor $A$ with the
+identity on an auxiliary system and keep the same notation.
+Tests can act on the entire auxiliary system at no cost.
+Write $\delta=\delta(y)$ and choose $x=Ay/\norm{Ay}$ if $Ay\ne0$.
+When $Ay=0$ any unit $x$ will do. The pair need not be orthogonal.
+
+Fix $t\le w\le1$. Independently at each site, replace the input
+by $\omega_j$ with probability $1-w$. Otherwise apply the channel
+\[
+       X\longmapsto \frac{t}{w}\Psi_j(X)
+                         +\left(1-\frac{t}{w}\right)\tr(X)\omega_j.
+\]
+The average is still \eqref{eq:replace}. Condition on the set $S$
+of replaced sites, and let $C_S$ be the adjoint of this conditional
+channel applied to $W$, extended by the auxiliary identity.
+Its average is $A$, it acts as identity on $S$, and
+$C_S^*C_S+C_SC_S^*\preceq I$.
+
+\begin{lemma}[Averaged local tests]\label{lem:local}
+Allow additional randomization after choosing $S$.
+Suppose $B_S$ is supported on $S$ and the auxiliary system and
+\begin{equation}\label{eq:moments}
+             \E B_S^*B_S\preceq I,\qquad \E B_SB_S^*\preceq I.
+\end{equation}
+For $B=\E B_S$, set $\epsilon=2\sqrt{2\delta}$. Then
+\begin{equation}\label{eq:kl}
+ \max\big\{\left|\ip{x}{Bx}-\ip{y}{By}\right|,
+ \left|\ip{x}{By}\right|,\left|\ip{y}{Bx}\right|\big\}
+                         \le\epsilon.
+\end{equation}
+For a fixed contraction $B$ supported on $s$ physical sites and
+the auxiliary system, the corresponding bound is
+$\epsilon(1-t)^{-s/2}$.
+\end{lemma}
+\begin{proof}
+Put $d_S=1-\operatorname{Re}\ip{x}{C_S y}$. This is nonnegative
+and $\E d_S=1-\sqrt{1-\delta}\le\delta$. Each of
+\[
+   \norm{C_Sy-x},\quad \norm{C_S^*x-y},\quad
+   \norm{C_S^*y},\quad \norm{C_Sx}
+\]
+is at most $\sqrt{2d_S}$. For instance,
+$\norm{C_S^*y}^2\le1-\norm{C_Sy}^2\le2d_S$.
+As $C_S$ commutes with $B_S$ and its adjoint, the first
+difference for the conditional test is bounded in modulus by
+\[
+        \sqrt{2d_S}\big(\norm{B_S^*x}+\norm{B_Sy}\big)
+\]
+by inserting $\ip{x}{B_SC_S y}=\ip{C_S^* x}{B_S y}$.
+For the second quantity use
+$\ip{x}{B_Sy}=\ip{x-C_Sy}{B_Sy}+\ip{y}{B_SC_S^*y}$,
+and use the adjoint test for the third. Apply Cauchy--Schwarz
+before averaging, using \eqref{eq:moments}.
+For fixed support, condition instead on replacement of all its
+sites at $w=t$. This event has probability $(1-t)^s$, so the
+conditional mean of $d_S$ is at most $\delta/(1-t)^s$.
+\end{proof}
+
+\subsection{Continuing to complete replacement}
+At $w=0$ all sites would be available to a test. This value is
+outside the interval on which the preceding decomposition of
+the channel is physical. We control it using a bounded polynomial.
+
+\begin{lemma}[A disk with a slit]\label{lem:slit}
+Let $D=\{w:|w-c|<r\}$ with $0\le c<r$, and let $0<t<c+r$.
+A polynomial $f$ satisfies $|f|\le M$ in $D$ and $|f|\le m_0$
+on $[t,c+r]$, where $0<m_0\le M$. Then
+\begin{equation}\label{eq:slit}
+ |f(0)|\le M(m_0/M)^\alpha,\qquad
+ \alpha=1-\frac4\pi\arctan\sqrt a,\qquad
+ a=\frac{tr}{r^2+c(t-c)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $z=(w-c)/r$ and $s=(t-c)/r$. The disk automorphism
+$\zeta=(s-z)/(1-sz)$ takes the slit to $[-1,0]$ and $w=0$
+to $a\in(0,1)$. The principal square root $\xi=\sqrt\zeta$
+maps the remaining domain to the right half of the unit disk.
+There the harmonic function
+\[
+        h(\xi)=1-\frac4\pi\operatorname{Re}\arctan\xi
+\]
+has boundary values one on the open diameter and zero on the
+open semicircle. This follows, for example, from the logarithm
+formula for $\arctan$. Compare the subharmonic function
+$\log(|f|/M)$ in these coordinates with $h\log(m_0/M)$.
+The two corner points do not affect the maximum principle.
+One can add the positive barrier
+$\varepsilon\log(4/|\xi^2+1|)$ to the majorant and then let
+$\varepsilon$ decrease to zero. Evaluate at $\xi=\sqrt a$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[shift={(0,0)}]
+\fill[Mint] (0,0) circle (1.34);
+\draw[Sea,line width=.8pt] (0,0) circle (1.34);
+\draw[Mist] (0,-1.32)--(0,1.32);
+\draw[Ink!60] (-1.34,0)--(1.34,0);
+\draw[Clay,line width=2.25pt] (.73,0)--(1.34,0);
+\fill[Ink] (-.536,0) circle (1.85pt);
+\node[Ink,below] at (-.536,0) {$0$};
+\node[Clay,below] at (.73,0) {$t$};
+\node[Clay,anchor=west] at (1.33,0) {$1$};
+\node[Ink] at (0,-1.73) {$w$};
+\end{scope}
+\draw[->,Ink] (1.89,0)--(2.76,0);
+\begin{scope}[shift={(4.55,0)}]
+\fill[Mint] (0,0) circle (1.34);
+\draw[Sea,line width=.8pt] (0,0) circle (1.34);
+\draw[Mist] (0,-1.32)--(0,1.32);
+\draw[Ink!60] (-1.34,0)--(1.34,0);
+\draw[Clay,line width=2.25pt] (-1.34,0)--(0,0);
+\fill[Ink] (1.04,0) circle (1.85pt);
+\node[Ink,below] at (1.0,0) {$a$};
+\node[Clay,below] at (0,0) {$0$};
+\node[Ink] at (0,-1.73) {$\zeta$};
+\end{scope}
+\draw[->,Ink] (6.32,0)--(7.19,0);
+\begin{scope}[shift={(7.95,0)}]
+\fill[Mint] (0,-1.34) arc (-90:90:1.34)--cycle;
+\draw[Sea,line width=.8pt] (0,-1.34) arc (-90:90:1.34);
+\draw[Clay,line width=2.25pt] (0,-1.34)--(0,1.34);
+\draw[Ink!60] (0,0)--(1.34,0);
+\fill[Ink] (1.18,0) circle (1.85pt);
+\node[Ink,below] at (.81,0) {$\sqrt a$};
+\node[Clay,anchor=east] at (-.05,.82) {$h=1$};
+\node[Sea,anchor=west] at (1.03,.92) {$h=0$};
+\node[Ink] at (.65,-1.73) {$\xi$};
+\end{scope}
+\end{tikzpicture}
+\caption{The continuation in Lemma~\ref{lem:slit}, drawn for
+$c=2/7$, $r=5/7$ and $t=\ts$. The dark point is where the bound
+is needed. The two sides of the brown slit become the diameter,
+where the stronger estimate is known.}
+\label{fig:slit}
+\end{figure}
+
+For $c=2/7$, $r=5/7$, one obtains $a=5t/(3+2t)$, as in
+\eqref{eq:constants}. A useful rational estimate is
+\begin{equation}\label{eq:rational}
+ \alpha=\frac2\pi\arcsin\frac{1-a}{1+a}
+       \ \ge\ \frac7{11}\frac{1-a}{1+a}.
+\end{equation}
+It uses $\pi<22/7$ and $\arcsin x\ge x$ for $0\le x\le1$.
+Substitution of $\ts$ gives $\alpha>2/25$, proving $L(\ts)<25$.
+
+\subsection{A complex bound with no loss in the number of sites}
+
+Fix a product center $u$ and use local bases with $u_j=\ket0$.
+For a unit vector $z$, let $v=R_u(1/\sqrt g)z$ and let $v_S$
+be its contraction against the zero word on $S^c$. Consider
+\begin{equation}\label{eq:test}
+        O_S=v_Sv_S^*\otimes I_{S^c}.
+\end{equation}
+This is an effect supported on $S$. For real $0\le w\le1$, its
+average over independent replacements of probability $1-w$ is
+\begin{equation}\label{eq:poly}
+ B(w)=\mathcal M_w^{\otimes n}(zz^*),\qquad
+ \mathcal M_w(X)=(1-w)D X D+w X_{00} I,\qquad
+ D=\operatorname{diag}(1,g^{-1/2}).
+\end{equation}
+The formula extends polynomially to complex $w$. In particular
+$B(0)=vv^*$. We need to control the matrix entries of $B(w)$
+on a complex disk, including points where the two coefficients
+in \eqref{eq:poly} have absolute values summing to more than one.
+
+\begin{lemma}[A tensor estimate]\label{lem:majorant}
+Put $\ell=|1-w|/\sqrt g$. If
+\begin{equation}\label{eq:conditions}
+   |w|+\ell^2\le b,\qquad |1-w|/g\le b,\qquad 0<b\le1 ,
+\end{equation}
+then for any $v_1,v_2$,
+\[
+ |\ip{v_1}{B(w)v_2}|
+   \le\ip{v_1}{R_u(b)v_1}^{1/2}
+         \ip{v_2}{R_u(b)v_2}^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+Set $d=\max\{\ell^2,|1-w|/g\}$. In the matrix-unit basis,
+the coefficients of $\mathcal M_w$ are dominated in modulus by
+the nonnegative coefficients of the map
+\[
+ K\begin{pmatrix}a&b_1\\b_2&c_1\end{pmatrix}
+ =\begin{pmatrix}a&\ell b_1\\
+                 \ell b_2&|w|a+d c_1\end{pmatrix}.
+\]
+It is completely positive. Use the diagonal Kraus matrix with
+entries $1,\ell$ and the two additional matrices
+$\sqrt{|w|}\ket1\bra0$ and $\sqrt{d-\ell^2}\proj1$.
+For $R=\operatorname{diag}(1,b)$ we have
+$K(hh^*)\preceq\norm h^2 R$. The upper left entry of the
+difference is $|h_1|^2$, and the determinant is
+\[
+ |h_1|^2\big((b-|w|-\ell^2)|h_0|^2+(b-d)|h_1|^2\big)\ge0 ,
+\]
+with both diagonal entries nonnegative. Cauchy--Schwarz on the
+Kraus representation now gives
+\[
+ |\ip{v_1}{K(hk^*)v_2}|
+ \le\norm h\norm k\,\norm{R^{1/2}v_1}\norm{R^{1/2}v_2}.
+\]
+
+This four-vector inequality tensors because all the coefficients
+of $K$ are nonnegative. To see the induction, split each of
+$h,k,v_1,v_2$ into its two first-site blocks. For each choice of
+four indices, bound the remaining contraction by the induction
+hypothesis. Form two-component vectors from the block norms of
+$h,k$ and from the block norms of $v_1,v_2$ weighted by
+$(R^{1/2})^{\otimes(n-1)}$. The sum of the bounds is the one-site
+form of $K$ on these four real vectors. Its estimate gives the
+required product of norms since $R$ is diagonal. Taking entrywise
+absolute values before applying this argument treats the original
+map $\mathcal M_w$, with $h=k=z$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:weighted}]
+Choose $g=5$. On $|w-2/7|\le5/7$ one has $|1-w|\le10/7$ and
+\[
+     1-|w|^2\ \ge\ \tfrac25|1-w|^2,\qquad
+     1-|w|\ \ge\ \tfrac15 |1-w|^2 .
+\]
+Thus Lemma~\ref{lem:majorant} gives $\norm{B(w)}_\infty\le1$
+throughout that disk.
+
+Write $J$ for the matrix with columns $x,y$, with no auxiliary
+system here. The matrix $J^*B(0)J$ is positive of rank at most
+one. Choose a traceless Hermitian unitary $U$ of size two whose
+positive eigenspace contains its range. The scalar polynomial
+\[
+       f(w)=\tr\big(U J^*B(w)J\big)
+\]
+has $f(0)=\tr J^*B(0)J\ge|\ip{v}{y}|^2$ and $|f(w)|\le2$
+on the disk. The latter bound follows by diagonalizing $U$ and
+using $\tr J^*J=2$. On the slit $[t,1]$ the two-by-two matrix
+is Hermitian. With $U_{11}=-U_{22}=a_0$ and $U_{12}=b_0$,
+Lemma~\ref{lem:local} gives
+\[
+ |f(w)|\le(|a_0|+2|b_0|)\epsilon
+           \le\sqrt5\,\epsilon=2\sqrt{10\delta},
+\]
+since $a_0^2+|b_0|^2=1$. Lemma~\ref{lem:slit} yields
+\[
+         |\ip{v}{y}|^2\le 2(10\delta)^{\alpha(t)/2}.
+\]
+For $10\delta\ge1$ this holds trivially, and for $\delta=0$
+one takes the zero limit of the slit bound.
+Maximizing the left side over $z$ gives $\ip{y}{R_u(1/5)y}$.
+Now maximize over $u$ and rearrange.
+\end{proof}
+
+The rank-one test at complete replacement is what turns agreement
+of the two diagonal entries and smallness of the off-diagonal entry
+into a bound on either diagonal entry. Neither agreement nor the
+off-diagonal estimate alone would suffice.
+
+\section{A random cut and adaptive local bases}\label{sec:entropy}
+
+This section is independent of the channel. We will find a convex
+combination $R$ of the product tests $R_u(1/g)$ for which
+$-\tr\rho\log R$ is small. A single fixed product basis can be a
+poor description of a state with small $F$. For example, in a GHZ
+state the local marginal on each site is maximally mixed, yet
+measuring one qubit can determine good bases for the remainder.
+We use a choice among five measurements to make this idea quantitative.
+
+We use the standard properties of entropy, relative entropy and
+fidelity as in~\cite{Watrous}. In particular, with natural logarithms
+$D(\sigma\|\tau)\ge \norm{\sigma-\tau}_1^2/2$ for states, where
+$D(\sigma\|\tau)=\tr\sigma(\log\sigma-\log\tau)$ on compatible
+supports. The trace norm is denoted by $\norm{\cdot}_1$.
+
+\begin{lemma}[Adaptive product basis]\label{lem:adaptive}
+Fix any order of the qubits. Each can be measured in an orthonormal
+basis chosen using the current state and the current site. The
+resulting expected number of ones is at most $15F(\rho)$. At each
+step the probability of one is at least the smaller eigenvalue
+of the current one-site marginal.
+\end{lemma}
+\begin{proof}
+First take a pure vector $z$. At the current site use a Schmidt
+decomposition
+\[
+ z=\sqrt{1-\lambda}\ket0 u+\sqrt{\lambda}\ket1 v,\qquad
+ 0\le\lambda\le1/2,\qquad h=\lambda(1-\lambda).
+\]
+If $\lambda=0$ measure in this basis. Otherwise choose $B$ uniformly
+among all subsets of the remaining sites, and write $A$ for its
+complement among those sites. For a rank-one projective measurement
+with outcome $X$ and conditional vectors $z_x$ we have
+\begin{equation}\label{eq:drop}
+ F(z)-\E_x F(z_x)=\E_B I(X:B).
+\end{equation}
+Indeed purity allows the initial average to use just the sides
+excluding the measured site. The decrease on such a side is
+the mutual information of the classical outcome with that side,
+namely $\sum_x p_x D(\rho_{B,x}\|\rho_B)$.
+
+Write $U_B=\tr_A uu^*$, $V_B=\tr_A vv^*$, $D_B=\tr_A uv^*$ and
+$d_B=\norm{U_B-V_B}_1/2$. In the Schmidt basis, Pinsker's
+inequality for the two conditional states yields $I(X:B)\ge2h d_B^2$.
+The other four options use outcome-one vectors
+\[
+       \sqrt\lambda\ket0+e^{i\phi}\sqrt{1-\lambda}\ket1,\qquad
+                   \phi=0,\pi,\pi/2,3\pi/2 .
+\]
+Each has probability $2h$ and leaves the conditional state
+$(U_B+V_B+e^{i\phi}D_B+e^{-i\phi}D_B^*)/2$.
+Keep only this outcome in the mutual information and apply Pinsker.
+Pairing opposite phases removes the common offset by
+$\norm{D+H}_1^2+\norm{D-H}_1^2\ge2\norm H_1^2$.
+The four mutual informations therefore sum to at least
+\[
+ \frac h2 \big(\norm{D_B+D_B^*}_1^2+\norm{D_B-D_B^*}_1^2\big)
+                        \ \ge\ h\norm{D_B}_1^2 .
+\]
+By purification $\norm{D_B}_1=\norm{\sqrt{U_A}\sqrt{V_A}}_1
+\ge1-d_A$. Since $A,B$ have the same distribution, the sum over
+all five options, averaged over $B$, is at least
+\[
+             h\,\E_B\big[2d_B^2+(1-d_B)^2\big]\ge 2h/3 .
+\]
+Choose a measurement giving at least $2h/15$ in \eqref{eq:drop}.
+For each option the probability of outcome one lies in
+$[\lambda,2h]$. Thus this probability is at most 15 times the
+expected decrease in \eqref{eq:drop}. Iteration and telescoping
+prove the claim. The leaves of the procedure form an orthonormal
+basis of product vectors, since two distinct outcomes first
+differ in a common local basis.
+
+For mixed $\rho$ purify it and include the purifying system as one
+additional party that is never measured. The mean entropy over
+uniform cuts of this pure state is exactly $F(\rho)$, by pairing
+each side containing the purifier with its complement. The same
+identity holds after each measurement. In \eqref{eq:drop} the
+other parties now include the purifier, and the five measurements
+still act only on the current qubit.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\node[anchor=east,Ink] at (-.15,1.44) {Measure $A$};
+\node[anchor=east,Ink] at (-.15,.32) {Measure $B$};
+\foreach \i in {0,1,2,3,4,5,6,7,8}{
+  \node[anchor=south,Ink] at (.66*\i+.29,1.89) {\scriptsize\the\numexpr\i+1\relax};}
+\foreach \i/\a/\b in {0/1/0,1/0/1,2/0/1,3/1/0,4/0/1,5/1/0,6/1/0,7/0/1,8/1/0}{
+  \foreach \q/\yy/\clr/\fillclr in {\a/1.14/Sea/Mint,\b/.02/Clay/Sand}{
+  \ifnum\q=1
+     \filldraw[rounded corners=2pt,draw=\clr,fill=\fillclr] (.66*\i,\yy) rectangle ++(.58,.60);
+     \draw[\clr,semithick] (.66*\i+.10,\yy+.16) arc[start angle=180,end angle=0,radius=.19];
+     \draw[\clr,semithick] (.66*\i+.29,\yy+.16)--++(.13,.25);
+  \else
+     \draw[Ink!60,rounded corners=2pt] (.66*\i,\yy) rectangle ++(.58,.60);
+     \fill[Ink] (.66*\i+.29,\yy+.30) circle (1.2pt);
+  \fi}}
+\draw[->,Sea] (6.07,1.44)--(6.69,1.44);
+\draw[->,Clay] (6.07,.32)--(6.69,.32);
+\node[anchor=west,Sea] at (6.80,1.44) {Tests on $B$};
+\node[anchor=west,Clay] at (6.80,.32) {Tests on $A$};
+\draw[Ink!70] (8.87,1.44)--(9.08,1.44)--(9.08,.32)--(8.87,.32);
+\draw[->,Ink] (9.08,.88)--(9.52,.88);
+\node[anchor=west,Ink] at (9.53,.88) {$R_A\otimes R_B$};
+\end{tikzpicture}
+\caption{Two separate experiments on a common cut.
+The upper experiment measures the shaded sites in $A$ and
+uses the conditional states on $B$ to choose product tests there.
+The lower experiment reverses the roles. Combining the two
+averaged tests needs no simultaneous measurement of the two sides.}
+\label{fig:ensemble}
+\end{figure}
+
+\begin{lemma}[Combining the two sides]\label{lem:join}
+For any $g>1$ and state $\rho$ there is a convex combination $R$
+of $R_u(1/g)$ such that
+\begin{equation}\label{eq:log}
+                      -\tr\rho\log R\le C_g F(\rho).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Run Lemma~\ref{lem:adaptive} in a uniformly random order.
+For the current conditional state on $j$ remaining sites let
+$k_j$ be the sum of their smaller one-site eigenvalues, and put
+$k_0=0$. The next site is uniform among the remaining ones,
+since the choice of past bases did not use future sites.
+The lower bound on the probability of one gives
+\[
+               \sum_{j=1}^n\frac{\E k_j}{j}\le15F(\rho).
+\]
+Stop with a uniformly random number of sites remaining, chosen
+independently. Their set $B$ is uniform given its size, and
+$\E k_{|B|}\le15F(\rho)$ by the last inequality.
+Conditional on this set, averaging the states on $B$ over orders
+and measurement outcomes gives exactly $\rho_B$, since only its
+complement was measured. Denote this ensemble by
+$(p_x,\rho_{B,x})$ and the conditional mean of $k_{|B|}$ by $K_B$.
+The distribution of $B$ is symmetric under complementation.
+Hence some cut $A,B$ satisfies $K_A+K_B\le30F(\rho)$, using a
+separate ensemble on each side as in Figure~\ref{fig:ensemble}.
+
+Every subset $A$ also satisfies $S(\rho_A)\le2F(\rho)$.
+Indeed, for any $D$, weak monotonicity of entropy applied to
+$D\setminus A$, $D\cap A$ and $A\setminus D$ gives
+\[
+ S(\rho_D)+S(\rho_{D\triangle A})
+        \ge S(\rho_{D\cap A})+S(\rho_{A\setminus D})
+        \ge S(\rho_A).
+\]
+The second step is subadditivity. Average over uniform $D$.
+
+For each $\rho_{B,x}$ take the product $u_x$ of the top eigenvectors
+of its one-site marginals. Set $R_B=\sum_x p_x R_{u_x}(1/g)$
+on the sites of $B$. Joint convexity of relative entropy gives
+\begin{align*}
+ -\tr\rho_B\log R_B
+   &= S(\rho_B)+ D(\rho_B\|R_B)\\
+   &\le S(\rho_B)+\sum_xp_x D(\rho_{B,x}\|R_{u_x}(1/g))\\
+   &\le S(\rho_B)+(\log g)K_B .
+\end{align*}
+In the convexity step the second arguments can first be normalized
+by their common trace. The final step drops the nonpositive
+entropy terms $-S(\rho_{B,x})$ and uses that the
+logarithm of a tensor product is the sum of the local logarithms.
+Do the same for $A$. The product $R_A\otimes R_B$ is a convex
+combination of full product tests, and adding the bounds gives
+\eqref{eq:log}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:entropy}]
+Use $\rho=yy^*$ in Lemma~\ref{lem:join}. Scalar Jensen in the
+eigenbasis of $R$ gives
+\[
+ H_g(y)\ge\ip{y}{Ry}\ge
+           \exp(\ip{y}{(\log R)y})\ge\exp(-C_g F(y)).
+\]
+\end{proof}
+
+\begin{corollary}[Approximation at fixed overlap]\label{cor:approx}
+For every state $\rho$ with $\beta=\ip{y}{\rho y}>0$,
+\begin{equation}\label{eq:approx}
+ \delta(y)\ \ge\
+ \frac1{10}\left(\frac{\beta}{8}
+                     \exp[-4C F(\rho)/\beta]\right)^{L(t)}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{lem:join} with $g=5$, and let $P$ be the spectral
+projection of $R$ on $[e^{-b},1]$. Then
+\[
+ \sqrt{\beta}=\norm{\rho^{1/2}y}
+ \le\norm{Py}+\norm{\rho^{1/2}(I-P)}_2
+ \le e^{b/2}\sqrt{H_5(y)}+\sqrt{C F(\rho)/b}.
+\]
+The second norm is Hilbert--Schmidt. The last term uses Markov's
+inequality for $-\log R$. Set $b=4CF(\rho)/\beta$, or let $b$
+decrease to zero when $F(\rho)=0$, and apply \eqref{eq:weighted}.
+\end{proof}
+
+For pure $\rho=zz^*$ of border rank at most $r$, insert
+$F(\rho)\le\log r$ in \eqref{eq:approx}. If $\delta(y)\le e^{-cn}$
+and $\beta$ is bounded below, then $r$ must grow exponentially.
+This includes a maximizing singular vector at exponentially small
+deficit. For a pure encoded letter $y$ one can also use
+$\delta(y)\le4(1-\Fb)$ from the proof of Theorem~\ref{th:main}.
+
+\section{Many product centers at once}\label{sec:packing}
+
+A union bound on \eqref{eq:weighted} loses the number of centers.
+For separated product vectors one can instead pay for their
+pairwise overlaps. Let $u_i=\bigotimes_{j=1}^n u_{ij}$ be a
+finite family of product unit vectors. Their local bases may
+differ. For $0<\theta<1$ form the real symmetric matrix
+\begin{equation}\label{eq:K}
+       K_{ik}=\prod_{j=1}^n
+                \left(\theta+(1-\theta)|\ip{u_{ij}}{u_{kj}}|\right).
+\end{equation}
+Use nonnegative weights $p_i$ satisfying
+\begin{equation}\label{eq:pack}
+       \norm{\operatorname{diag}(\sqrt p)\, K\,
+                         \operatorname{diag}(\sqrt p)}_\infty\le1 .
+\end{equation}
+They need not sum to one.
+
+\begin{theorem}[Simultaneous product tests]\label{th:packing}
+Suppose $t<r<1$, $g>1$ and
+\begin{equation}\label{eq:packparams}
+       r+4/g\le\theta^2,\qquad
+       r+(1-r)/\sqrt g\le\theta,\qquad
+       r+(1-r)/g\le\theta^3 .
+\end{equation}
+Let $\alpha_r=1-(4/\pi)\arctan\sqrt{t/r}$. Then
+\begin{equation}\label{eq:many}
+  \sum_i p_i\ip{y}{R_{u_i}(1/g)y}
+               \le 2(18\delta(y))^{\alpha_r/2}.
+\end{equation}
+At $t=\ts$ the following choices are valid, with the indicated
+exponent in place of $\alpha_r/2$.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\theta$ & $r$ & $g$ & Exponent\\
+\midrule
+$9/10$ & $29/40$ & $80$ & $1/90$\\
+$19/20$ & $21/25$ & $64$ & $1/30$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+For a set $\mathcal C$ of words in a fixed product basis,
+$K_{ik}=\theta^{d(i,k)}$ in Hamming distance. Write
+$L_{\mathcal C}=\norm{K}_\infty$ and take $p_i=1/L_{\mathcal C}$.
+For the first row of the table the probability of seeing a
+word within $h$ bits of some center in $\mathcal C$ is at most
+\begin{equation}\label{eq:union}
+           2\cdot80^h L_{\mathcal C}\,(18\delta(y))^{1/90}.
+\end{equation}
+Indeed each word in the union contributes at least $80^{-h}$ to
+the sum of its weights at the centers. If the minimum distance
+is $d_0$, the maximum row sum gives
+$L_{\mathcal C}\le 1+(|\mathcal C|-1)\theta^{d_0}$.
+Thus the estimate can control exponentially many centers of
+linear separation. There is no hypothesis on the mass outside
+their union.
+
+\begin{proof}
+We first record an operator consequence of \eqref{eq:pack}.
+For a single qubit write $R_u(b)=u u^*+b(I-u u^*)$. If
+$c=|\ip{u}{v}|$, then
+\begin{equation}\label{eq:chord}
+ \norm{R_u(s) R_v(s)}_\infty
+ =\frac{\sqrt{4s^2+(1-s^2)^2 c^2}+(1-s^2)c}{2}
+ \le s+(1-s)c\qquad(0\le s\le1).
+\end{equation}
+The formula follows from the determinant and the sum of the
+two squared singular values. The inequality is the chord bound
+for a convex function of $c$. Taking products with $s=\theta$,
+the block row with entries $\sqrt{p_i} R_{u_i}(\theta)$
+has a Gram matrix whose block norms are at most
+$\sqrt{p_i p_k}K_{ik}$. Applying the scalar norm bound to the
+vector of block norms gives
+\begin{equation}\label{eq:row}
+                   \sum_i p_i R_{u_i}(\theta^2)\preceq I.
+\end{equation}
+
+For each center use the test $O_{i,S}$ of \eqref{eq:test},
+with a unit $z_i$ attaining
+$\ip{y}{B_i(0)y}=\ip{y}{R_{u_i}(1/g)y}$, where $B_i(w)$
+is its polynomial \eqref{eq:poly}. If
+$e_i(v)=\ip{v}{R_{u_i}(\theta^2)v}$, Lemma~\ref{lem:majorant} gives
+\begin{equation}\label{eq:many-complex}
+     |\ip{v_1}{B_i(w)v_2}|
+          \le\sqrt{e_i(v_1)e_i(v_2)}\qquad(|w|\le r),
+\end{equation}
+using the first inequality of \eqref{eq:packparams}.
+
+\paragraph{The second moment on real probabilities.}
+For $t\le w\le r$, let $B_S=\sum_i p_i c_i O_{i,S}$ for any
+complex $|c_i|\le1$. We show \eqref{eq:moments}. On the sites
+of $S$ the vector defining $O_{i,S}$ is $R_{u_i|S}(1/\sqrt g)$
+applied to a contraction of $z_i$ against the complementary
+product vector. It follows that
+\[
+       O_{i,S}\preceq R_{u_i|S}(1/g)\otimes I_{S^c}.
+\]
+For $d_{i,S}=\ip{v}{O_{i,S}v}$ and $s=1/\sqrt g$,
+\eqref{eq:chord} bounds the overlap of the two defining vectors.
+Cauchy--Schwarz on the remaining sites then gives
+\[
+ |\ip{v}{O_{i,S} O_{k,S} v}|
+   \le \kappa_{ik,S}\sqrt{d_{i,S}d_{k,S}},
+ \qquad
+ \kappa_{ik,S}=\prod_{j\in S}
+        \left(s+(1-s)|\ip{u_{ij}}{u_{kj}}|\right).
+\]
+Now $\E \kappa_{ik,S}d_{i,S}\le K_{ik} e_i(v)$. After bounding $O_{i,S}$ in positive order and taking the
+expectation independently at each site, the local factor is
+\[
+   w I+(1-w)(s+(1-s)c)R_{u_{ij}}(1/g),
+       \qquad c=|\ip{u_{ij}}{u_{kj}}|.
+\]
+On $u_{ij}$ its eigenvalue is at most $\theta+(1-\theta)c$
+by the second inequality of \eqref{eq:packparams}. On the
+orthogonal line it is at most $\theta^3$, hence at most
+$\theta^2(\theta+(1-\theta)c)$, by the third. Tensor the
+local inequalities.
+
+Averaging the product estimate with Cauchy--Schwarz gives
+$K_{ik}\sqrt{e_i(v)e_k(v)}$. Thus
+\[
+       \E\norm{B_S v}^2
+       \le\sum_{i,k} p_i p_k K_{ik}\sqrt{e_i(v)e_k(v)}
+       \le\sum_i p_i e_i(v)\le\norm v^2
+\]
+by \eqref{eq:pack} and \eqref{eq:row}. Conjugating the coefficients
+gives the adjoint bound too.
+
+\paragraph{Continuing a single sum.}
+For each $i$ choose $U_i$ as in the proof of
+Proposition~\ref{pr:weighted}. Set
+\[
+        f(w)=\sum_i p_i\tr(U_i J^*B_i(w)J).
+\]
+By \eqref{eq:many-complex}, diagonalizing $U_i$ bounds the
+individual trace by $e_i(x)+e_i(y)$, so $|f|\le2$ on the disk.
+On $[t,r]$ use Lemma~\ref{lem:local} three times with coefficients
+from the diagonal difference and the two off-diagonal entries of
+$U_i$. This gives $|f|\le3\epsilon=2\sqrt{18\delta}$.
+At zero each trace is at least $\ip{y}{R_{u_i}(1/g)y}$. Apply
+Lemma~\ref{lem:slit} with $c=0$ to prove \eqref{eq:many}, using
+the trivial disk bound if $18\delta\ge1$. The table follows
+from \eqref{eq:rational} and direct rational substitution.
+\end{proof}
+
+\section{Preparing a letter by a circuit}\label{sec:depth}
+
+Let $\rho$ be any input state and put $\delta_\rho=1-\tr\rho A^*A$.
+For an encoded pure logical letter the corresponding choice of
+$W$ from Section~\ref{sec:matrix} gives $\delta_\rho\le4(1-\Fb)$.
+Suppose a comparison state $\tau$ can be prepared from a product
+state by a depth $d$ unitary circuit with gates on at most $k\ge2$
+qubits, disjoint within each layer. Allow any number of additional
+qubits discarded at the end. Put
+\[
+                K=k^d,\qquad
+                \eta=\norm{\sqrt\rho\sqrt\tau}_1^2.
+\]
+Thus $\eta$ is the squared fidelity of the preparation, a different
+quantity from the transmission fidelity $\Fb$. We first treat a pure product start. A mixed product start is
+covered by the same proof with the local purifications described below.
+
+\begin{theorem}[Preparation bounds]\label{th:depth}
+Set $p=(1-t^{1/K})^K$ and
+$\alpha_K=1-(4/\pi)\arctan\sqrt{1-p}$. Then
+\begin{equation}\label{eq:fixeddepth}
+                  \eta\le 2(10\delta_\rho)^{\alpha_K/2}.
+\end{equation}
+For fixed gate arity $k$ and bounded depth, any fixed positive
+$\eta$ forces a positive lower bound on $\delta_\rho$ uniformly in $n$.
+If $\delta_\rho\le e^{-cn}$ with $c>0$ fixed, the following
+stronger statements hold.
+\begin{enumerate}
+\item For $K=o(\sqrt n)$ one has
+$\eta\le\exp[-\Omega_{c,t}(n/K^2)]$. A fixed positive lower bound
+on $\eta$ requires $d\ge\frac12\log_k n-O(1)$.
+\item If $1-\eta\le e^{-c'n}$ with $c'>0$ fixed, then
+$d\ge\log_k n-O(1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $U\ket{0^N}$ for the purification supplied by the circuit,
+including all discarded wires. Append idle qubits if necessary to
+allow a purification $y$ of $\rho$ with squared overlap $\eta$
+with this vector. This is possible by the purification formula for
+fidelity. Product input vectors other than $\ket{0^N}$ can equally
+be used by changing the starting local bases. Use $A\otimes I$ and
+the pair $x,y$ of Section~\ref{sec:erasure}. Its deficit is
+$\delta=\delta_\rho$. The rank-one projector
+$\Pi=U\proj{0^N}U^*$ is the product of commuting tests
+$P_j=U(\proj0)_j U^*$, $1\le j\le N$.
+
+\paragraph{Independent selection of tests.}
+Each test is supported on at most $K$ physical output sites, plus
+auxiliary wires. Each physical site lies in at most $K$ such
+supports. Both claims follow by following wires in the two time
+directions, since a layer expands a set of wires by a factor
+of at most $k$. For a mixed product start, purify each factor on
+an additional idle wire. Use one projector per input factor onto
+that pure pair instead of the one-wire zero projector. No physical
+support increases, since all purifying wires are discarded.
+
+Attach an independent Bernoulli mark of probability $1-t^{1/K}$
+to every incidence between a test and a physical site in its
+support. Include in $S$ every site with at least one mark.
+Add independent extra marks at each site up to $K$ trials in
+total, also including the site on any such mark. Thus $S$ is
+exactly independent replacement at probability $1-t$.
+Select a test only if all of its incidence marks occur. Add
+independent trials for that test alone to reach $K$ trials, and
+require all of them too. The test selections are independent
+of each other with probability $p$, and each selected test
+acts only on $S$ and auxiliary wires. Thin the selections
+independently to any probability $1-w\le p$.
+
+The product of the selected tests is a contraction and has mean
+\[
+                   B(w)=\prod_j\big(wI+(1-w)P_j\big).
+\]
+The conditional randomization given $S$ is allowed in
+Lemma~\ref{lem:local}. On the unit disk $B(w)$ has norm at most
+one, since in a common eigenbasis its entries are powers of $w$.
+At zero it equals $\Pi$. The scalar trace argument of
+Proposition~\ref{pr:weighted}, now on the unit disk with slit
+$[1-p,1]$, proves \eqref{eq:fixeddepth}.
+
+\paragraph{Grouping the wires.}
+For a stronger estimate when the error is exponentially small,
+group the $P_j$ into $J\le2n+1$ products $F_j$, each of physical
+support at most $K$. Indeed the sum of the support sizes is at
+most $nK$. Use these sizes as weights, starting a new group
+whenever the next test would take the current group over $K$.
+Two consecutive groups then have combined weight greater than
+$K$. Tests of zero weight can all be included in one group.
+
+Put $G=\sum_{j=1}^J (I-F_j)$. Its possible eigenvalues are the
+integers from zero to $J$, and $\Pi$ is the projection at zero.
+Given an integer $1\le l\le n$, we will approximate $\Pi$ within
+$2e^{-2l}$ in operator norm by a sum of contractions on at most
+$KD$ physical sites, with total absolute coefficient weight at
+most $7^D$ and $D\le5\sqrt{Jl}$. For $l>J/2$ simply use
+$\Pi=\prod_j F_j$, taking $D=J$.
+
+\paragraph{The polynomial for $l\le J/2$.}
+Write $T_r$ for the Chebyshev polynomial satisfying
+$T_r(\cos x)=\cos(rx)$. For $1\le j\le l$ define
+\[
+ r_j=\left\lceil\frac{\pi}{4}\sqrt{J/j}\right\rceil,\qquad
+ a_j=\frac Jj\left(1-\cos\frac{\pi}{2r_j}\right),\qquad
+ r=\left\lceil\sqrt{Jl}\right\rceil .
+\]
+Use the polynomial
+\begin{equation}\label{eq:filter}
+ P(H)=\frac{T_r((J+l-2H)/(J-l))}
+             {T_r((J+l)/(J-l))}
+         \prod_{j=1}^l T_{r_j}(1-a_j H/J).
+\end{equation}
+Since $0<a_j\le2$ by $1-\cos x\le x^2/2$, each factor in the
+product is bounded by one on $[0,J]$. It equals one at zero
+and vanishes at $j$. The numerator of the fraction is bounded
+by one on $[l,J]$, and its denominator is at least $e^{2l}/2$,
+since
+\[
+   \operatorname{arcosh}\frac{J+l}{J-l}
+        =2\arctanh\sqrt{l/J}\ge2\sqrt{l/J}.
+\]
+Consequently $\norm{P(G)-\Pi}_\infty\le2e^{-2l}$. The degree
+$D=r+\sum_{j=1}^l r_j$ is at most $5\sqrt{Jl}$ using
+$\sum_{j\le l} j^{-1/2}\le2\sqrt l$.
+
+The reflection average $Z=I-2G/J$ is an average of the local
+contractions $2F_j-I$. The affine arguments of the Chebyshev
+polynomials are combinations of $I,Z$ of total absolute coefficient
+weight at most three. The recurrence $T_{j+1}(X)=2X T_j(X)-T_{j-1}(X)$
+bounds the total weight for degree $j$ by $7^j$, by induction.
+The scalar denominator is at least one. Expanding the products
+proves the claimed support and coefficient bounds.
+
+\paragraph{Applying the local estimates.}
+Put $\lambda=(1-t)^{-1/2}$. Lemma~\ref{lem:local} and the
+approximation show that each quantity in \eqref{eq:kl} for $\Pi$
+is at most
+\[
+         E_* = 2\sqrt{2\delta}\,(7\lambda^K)^D+4e^{-2l}.
+\]
+Write $v=\ip{x}{\Pi x}$. The projection has rank one, so
+$|\eta-v|\le E_*$ and $\sqrt{\eta v}\le E_*$. It follows that
+$\eta\le2E_*$, giving the finite bound
+\begin{equation}\label{eq:finite-depth}
+  \eta\le 4\sqrt{2\delta}\,(7\lambda^K)^{5\sqrt{(2n+1)l}}
+                     +8e^{-2l}.
+\end{equation}
+If $\delta\le e^{-cn}$, take
+\[
+ \gamma=\min\left\{1,\left(\frac{c}{20\sqrt3\log(7\lambda)}\right)^2
+        \right\},\qquad l=\lfloor\gamma n/K^2\rfloor.
+\]
+Whenever $l\ge1$, the first term in \eqref{eq:finite-depth}
+is at most $4\sqrt2\,e^{-cn/4}$. This proves the first assertion,
+including the depth bound since a fixed positive overlap forces
+$n/K^2=O(1)$.
+
+Finally each $I-F_j$ has expectation at most $1-\eta$ on $y$.
+As $I-\Pi\preceq G$, a direct application of
+Lemma~\ref{lem:local} gives
+\[
+  1-J(1-\eta+2\sqrt{2\delta}\lambda^K)
+            \ \le\ v\ \le\ (2\sqrt{2\delta}+\sqrt{1-\eta})^2 .
+\]
+For the upper bound use $|\ip{x}{y}|\le2\sqrt{2\delta}$ from the
+identity test in that lemma, then decompose a unit vector in the
+range of $\Pi$ along $y$ and its orthogonal complement. When
+$1-\eta\le e^{-c'n}$, the last display forces
+$K\log\lambda\ge cn/2-O(\log n)$, proving the second assertion.
+\end{proof}
+
+\section{Scope and checks}\label{sec:scope}
+
+The entropy and preparation bounds concern different features
+of a codeword. A product of Bell pairs has extensive mean cut
+entropy and depth one, so it passes the entropy growth requirement
+while \eqref{eq:fixeddepth} still excludes arbitrarily small error.
+The GHZ family of Figure~\ref{fig:cuts} already fails the entropy
+requirement. The simultaneous test \eqref{eq:many} can apply to
+superpositions on a large separated set without knowing either
+the entropy or a preparation circuit.
+
+The arguments work at all lengths for a fixed replacement
+probability. At $t=\ts$ they imply that a sequence attaining
+$\norm{P_t^{\otimes n}(W)}_\infty\to1$ with square-zero contractions
+must leave every bounded-entropy class, even after approximation
+at fixed positive overlap. They do not decide whether such a
+sequence exists. In particular we draw no conclusion about
+the sign of unrestricted unassisted quantum capacity at total
+Pauli error $4873/20000$.
+
+\paragraph{Reproduction.}
+The accompanying \texttt{check.py} verifies the rational parameter
+bounds, the one-site majorants used in the packing estimates and
+sample values of the integer-spectrum polynomial.
+The script \texttt{numerical.py} tests the continuation polynomial
+by enumerating replaced subsets, and separately checks noncommuting
+matrix examples, conditional measurement ensembles, mixed encoders
+and preparation circuits. Floating-point comparisons test the
+formulas on finite inputs. The length-independent assertions follow
+from the proofs above.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AN}
+A.~Anshu and C.~Nirkhe,
+\emph{Circuit lower bounds for low-energy states of quantum code Hamiltonians},
+Theory of Computing \textbf{21} (12), 1--42 (2025).
+\href{https://theoryofcomputing.org/articles/v021a012/v021a012.pdf}{Article}.
+
+\bibitem{BLLY}
+S.~Bravyi, D.~Lee, Z.~Li and B.~Yoshida,
+\emph{How much entanglement is needed for quantum error correction?},
+Phys.\ Rev.\ Lett.\ \textbf{134}, 210602 (2025).
+\href{https://doi.org/10.1103/PhysRevLett.134.210602}{doi:10.1103/PhysRevLett.134.210602}.
+
+\bibitem{KL}
+E.~Knill and R.~Laflamme,
+\emph{Theory of quantum error-correcting codes},
+Phys.\ Rev.\ A \textbf{55}, 900--911 (1997).
+\href{https://arxiv.org/abs/quant-ph/9604034}{arXiv:quant-ph/9604034}.
+
+\bibitem{Watrous}
+J.~Watrous, \emph{The Theory of Quantum Information},
+Cambridge University Press (2018).
+\href{https://cs.uwaterloo.ca/~watrous/TQI/}{Author's edition}.
+
+\bibitem{YYGL}
+J.~Yi, W.~Ye, D.~Gottesman and Z.-W.~Liu,
+\emph{Complexity and order in approximate quantum error-correcting codes},
+Nature Physics \textbf{20}, 1798--1803 (2024).
+\href{https://doi.org/10.1038/s41567-024-02621-x}{doi:10.1038/s41567-024-02621-x}.
+\end{thebibliography}
+\end{document}

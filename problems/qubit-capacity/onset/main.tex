@@ -1,0 +1,1004 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.12in,vmargin=1.08in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Mint}{HTML}{CCEBE2}
+\definecolor{Sand}{HTML}{F8EADB}
+\definecolor{Mist}{HTML}{DAE4ED}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={The smallest coherent-information deficit under qubit depolarization},
+pdfauthor={Open Physics},
+pdfsubject={An entropy exponent and a lower bound on witness length},
+pdfkeywords={quantum capacity, depolarizing channel, complementary channel, spectral concentration}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Drel}{D_{\mathrm{rel}}}
+\newcommand{\De}{\mathcal D}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{Ink}{\textbf{#1}}\enspace}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\title[The smallest coherent-information deficit]{The smallest coherent-information deficit\\ under qubit depolarization}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{quantum capacity, depolarizing channel, coherent information, log determinant, spectral concentration}
+\begin{document}
+\begin{abstract}
+At zero quantum capacity a pure input has zero coherent information.
+For mixed inputs we divide the deficit below zero by the weight
+outside a leading eigenvector. For the qubit depolarizing channel
+with Bloch multiplier $t$ we prove that the smallest such ratio
+in $n$ uses is $(1-t^2)^{n/2}\exp(O(\sqrt{n\log n}))$.
+Two opposite binary words attain the exponential rate. We obtain
+the same rate, without a capacity hypothesis, for the probability
+lost when the environment keeps a fixed fraction of its $2^{n+1}$
+occupied dimensions for an encoded Bell pair. The proof controls the low eigenvalues
+of a channel output jointly with an untouched reference. To pass
+to coherent information we use spectral estimates of Yan and Gan.
+If the unassisted threshold lies strictly below the cloning point,
+the exponent gives a stronger logarithmic lower bound on the length
+of a positive witness near that threshold. Its location remains open.
+\end{abstract}
+\maketitle
+
+\section{Distance from zero}
+
+A noisy qubit channel delivers a system $B$ to the receiver and
+leaves a system $E$ in the environment. For an input density matrix
+$\eta$, the coherent information is $I_c=S(B)-S(E)$, with
+$S(\omega)=-\tr\omega\log\omega$. We use natural logarithms and
+finite-dimensional spaces. A pure input gives a pure joint output,
+so $S(B)=S(E)$ regardless of noise. Even on a short block, a mixed
+input can therefore get arbitrarily close to zero by approaching
+a pure state.
+
+To remove this effect let
+\[
+      m(\eta)=1-\lambda_{\max}(\eta).
+\]
+This is the probability outside a most probable eigenvector.
+We compare the deficit $-I_c$ to $m(\eta)$, allowing the input
+rank and its spectrum to change with block length.
+
+Let $\De_q$ apply a uniformly random nonidentity Pauli with
+total probability $q$, where $0\le q\le 3/4$. With
+$P_0=I$, $P_1=X$, $P_2=Y$, $P_3=Z$, we have
+\[
+ \De_q(H)=(1-q)H+\frac q3\sum_{i=1}^3P_iHP_i
+          =tH+(1-t)\tr(H)I/2,\qquad t=1-4q/3 .
+\]
+The Bloch multiplier $t$ gives the surviving fraction of a
+traceless signal. Define
+\begin{equation}\label{eq:deficit}
+ F_q(\eta)=-I_c(\eta,\De_q^{\otimes n}),\qquad
+ \Delta_n(q)=\inf_{m(\eta)>0}\frac{F_q(\eta)}{m(\eta)} .
+\end{equation}
+We consider independent uses with no assistance. The coding
+theorem~\cite[Prop.~7]{Devetak} gives
+$Q(\De_q)=\sup_n n^{-1}\max_\eta I_c(\eta,\De_q^{\otimes n})$.
+Thus at zero quantum capacity every deficit in~\eqref{eq:deficit}
+is nonnegative. Positive coherent information on a finite block
+will be called a positive witness.
+
+\lead{Plan of the argument.}
+We first give the exponent and its consequence for witness
+length. Sections~\ref{sec:spectrum}--\ref{sec:survive} prove
+the underlying spectral estimate without a capacity assumption.
+Section~\ref{sec:entropy} is where zero capacity enters.
+Sections~\ref{sec:opposite} and~\ref{sec:length} give the matching
+example and the length argument.
+
+\clearpage
+\begin{theorem}\label{th:main}
+For each fixed $0<q\le3/4$ such that $Q(\De_q)=0$, put
+\[
+              \gamma(q)=-\tfrac12\log(1-t^2).
+\]
+Then
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+  \Delta_n(q)=\exp\{-n\gamma(q)+O_q(\sqrt{n\log n})\}.}
+\end{equation}
+For $q<3/4$ the equal mixture of $\ket{0}^{\otimes n}$ and
+$\ket{1}^{\otimes n}$ has deficit of order
+$n^{-1/2}\exp(-n\gamma(q))$. At $q=3/4$,
+$\Delta_n(q)=2\log 2$ for every $n$.
+\end{theorem}
+
+The statement at $q=1/4$ gives the rate
+$\gamma=\frac12\log(9/5)=0.2938933\ldots$. At this noise the
+environment can reproduce the receiver. This is the onset of
+\emph{antidegradability}, which guarantees zero capacity.
+The same formula applies to any earlier zero of the capacity.
+
+\lead{A hypothetical earlier transition.}
+Output degradation orders this channel family. Let
+\[
+             q_*=\sup\{q\in[0,3/4]: Q(\De_q)>0\}.
+\]
+Since a strict finite witness persists on an open interval,
+$Q(\De_{q_*})=0$. We have $0<q_*\le1/4$.
+
+\begin{theorem}\label{th:length}
+Suppose $q_*<1/4$. As $\epsilon\downarrow0$, set
+$L=\log(1/\epsilon)$ and $\gamma_*=\gamma(q_*)$.
+Every positive witness at $q_*-\epsilon$ has length
+\begin{equation}\label{eq:length}
+            n\ge L/\gamma_*-O_{q_*}(\sqrt{L\log L}).
+\end{equation}
+For $m(\eta)$ bounded below by a fixed positive constant the
+coefficient of $L$ can be replaced by $3/\gamma_*$, with the
+implicit constant also allowed to depend on that lower bound.
+\end{theorem}
+
+Yan and Gan~\cite[Thms.~6.3--6.4]{YG} obtained the coefficient
+$1/\log(3/(4q_*))$ in the general case. They also proved a stronger
+reciprocal bound for inputs diagonal in a stabilizer basis.
+Theorem~\ref{th:length} allows arbitrary entangled inputs.
+It gives necessary lengths. We do not know if those lengths
+are sufficient.
+
+\begin{table}[!ht]
+\centering
+\caption{Leading coefficients in lower bounds on $n$ as a function
+of $L$. Each row assumes that the indicated value is the threshold.
+No row identifies the threshold.}
+\label{tab:coeff}
+\small
+\begin{tabular}{@{}r r r r@{}}
+\toprule
+Assumed $q_*$ & Yan--Gan, general & \eqref{eq:length}, general
+  & $m(\eta)$ bounded below\\
+\midrule
+$0.23$        & $0.8460$ & $3.0521$ & $9.1562$\\
+$0.24$        & $0.8776$ & $3.2225$ & $9.6674$\\
+$4873/20000$  & $0.8894$ & $3.2871$ & $9.8612$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If $q_*=1/4$, the short-block obstruction of
+\cite[Thm.~9.1]{YG} instead gives
+$n\ge\exp(c/\sqrt\epsilon)$ near that point. The two settings
+have different hypotheses. In particular, these results do not
+decide whether the unassisted capacity at $q=4873/20000$ is positive.
+
+\lead{Where the exponent comes from.}
+For a computational basis input, measuring one receiver qubit
+in the same basis gives a bit flip with probability
+$p=2q/3=(1-t)/2$. The binary relative entropy of a fair coin
+against this flip probability is
+\begin{equation}\label{eq:coin}
+  \frac12\log\frac{1/2}{p}+\frac12\log\frac{1/2}{1-p}
+       =-\log(2\sqrt{p(1-p)})=\gamma(q).
+\end{equation}
+Counting basis strings with equal weight on each string puts the
+middle of the count near $n/2$ flips. Under the actual channel
+those strings can have exponentially little probability.
+Our task is to control the corresponding part of the spectrum
+for general quantum inputs. The crucial case keeps a reference
+qubit entangled with the input.
+
+\section{The spectrum seen by an untouched reference}
+\label{sec:spectrum}
+
+Write $d=2^n$ for the dimension of the entire receiver. Take any
+$k$-dimensional input subspace $U$ with orthonormal basis
+$e_1,\ldots,e_k$. Define
+\[
+ \ket{\psi_U}=\frac1{\sqrt k}\sum_{i=1}^k\ket i_R\ket{e_i},\qquad
+ A_U=(\id_R\otimes\De_q^{\otimes n})(\proj{\psi_U}).
+\]
+The reference $R$ is left untouched. A different basis of $U$
+changes $A_U$ by a reference unitary. Its spectrum equals the
+nonzero spectrum of the environment output $\mu_U$ for the
+normalized projector onto $U$, by purity on $RBE$.
+The complete replacement component makes $A_U$ positive definite
+for $q>0$.
+
+\begin{theorem}\label{th:spectrum}
+Fix $0<q<3/4$ and put
+\[
+ \kappa=\frac{3(1-q)}q,\qquad
+ h=10(1+\log\kappa)\sqrt{n\log n}.
+\]
+Uniformly over $1\le k\le n$ and all such $U$, for sufficiently
+large $n$, at most $2n^{-50}kd$ eigenvalues of $kd A_U$ are below
+\begin{equation}\label{eq:floor}
+                k^{-1}\exp\{-n\gamma(q)-(25k+1)h\}.
+\end{equation}
+There is no capacity hypothesis.
+\end{theorem}
+
+For $k=1$ the average log eigenvalue is controlled by the
+log-determinant ordering of Song, Wang, Tomamichel and
+Fang~\cite[Thm.~4]{SWTF}. For $k>1$ some qubits remain untouched.
+We will prove the estimate by showing that an extensive group
+of small singular values would eliminate a direction of the
+input code. We first state two consequences. Here
+$\Drel(X\|Y)=\tr X(\log X-\log Y)$ on the support of $X$
+when that support is contained in the support of $Y$.
+
+\begin{corollary}\label{cor:loss}
+Fix $0<q<3/4$ and $0<r<1$. For $1\le k\le n$,
+\begin{align}
+ \sup_{\dim U=k}\Drel(I_{kd}/(kd)\| A_U)
+     &=n\gamma(q)+O_q(k\sqrt{n\log n}),\label{eq:reverse}\\
+ \inf_{\substack{\dim U=k,\ Q_E=Q_E^2=Q_E^*\\
+                   \rank Q_E\le rkd}}
+           \tr\mu_U(I-Q_E)
+     &=\exp\{-n\gamma(q)+O_{q,r}(k\sqrt{n\log n})\}.
+                                                    \label{eq:loss}
+\end{align}
+Thus the leading rate is sharp for $k=o(\sqrt{n/\log n})$.
+In particular, for one encoded Bell pair, retaining any fixed
+fraction of the $2d$ occupied environment dimensions gives the
+same optimal exponential rate for the discarded probability.
+\end{corollary}
+
+\begin{proof}
+Complete replacement gives $kd A_U\succeq(1-t)^n I$.
+The exceptional eigenvalues therefore contribute at most
+$O_q(n^{-49})$ to the average negative log eigenvalue as an
+upper bound. Use Theorem~\ref{th:spectrum} for all the others.
+For the reverse bound on~\eqref{eq:reverse}, put the code in
+the first $\ell=\lceil\log_2 k\rceil$ inputs and fix the
+remaining $N=n-\ell$ inputs to zero. The last $N$ outputs alone
+give relative entropy $N\gamma(q)$ by~\eqref{eq:coin}.
+
+In~\eqref{eq:loss}, a projection of rank at most $rkd$ leaves
+weight at least $1-r-2n^{-50}$ times~\eqref{eq:floor} by
+summing the smallest eigenvalues. For the same code as above,
+keep all prefix dimensions and, for the last $N$ inputs,
+keep strings of weight at most $N/2-c_r\sqrt N$ in the
+environment Schmidt basis. A sufficiently large fixed $c_r$
+gives rank at most $rkd$ by Chebyshev's inequality for fair
+bits. The discarded probability under the true law is at most
+\[
+       e^{-n\gamma(q)+\ell\gamma(q)+c_r\sqrt N\log((1-p)/p)}
+\]
+by exponential Markov applied to the number of flips with
+parameter $\log((1-p)/p)$. This gives the other direction.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.72cm,y=.12cm,font=\footnotesize]
+\foreach \y in {0,10,20,30}{
+  \draw[Mist](-.6,\y)--(16.6,\y);
+  \node[Ink,anchor=east] at (-.69,\y){\y\%};}
+\foreach \j/\a/\b in {0/5.86557/.00153,1/18.20061/.02441,
+2/26.47299/.18311,3/23.95882/.85449,4/15.10096/2.77710,
+5/7.02865/6.66504,6/2.49901/12.21924,7/.69235/17.45605,
+8/.15105/19.63806,9/.02604/17.45605,10/.00354/12.21924,
+11/.00037/6.66504,12/.00003/2.77710,13/0/.85449,14/0/.18311,
+15/0/.02441,16/0/.00153}{
+  \fill[Sea](\j-.35,0) rectangle (\j-.03,\a);
+  \fill[Clay](\j+.03,0) rectangle (\j+.35,\b);}
+\draw[Ink](-.6,0)--(16.6,0);
+\foreach \x in {0,2,...,16}{
+  \node[Ink,anchor=north] at (\x,-.3){\x};}
+\node[Ink] at (8,-5.6){Number of flips among 16 fixed inputs};
+\fill[Sea](10.5,26.2) rectangle (10.85,28.2);
+\node[anchor=west,Sea] at (11,27.2){Channel probability};
+\fill[Clay](10.5,22.6) rectangle (10.85,24.6);
+\node[anchor=west,Clay] at (11,23.6){Fraction of dimensions};
+\end{tikzpicture}
+\caption{The fixed suffix of the code in Corollary~\ref{cor:loss}
+at $q=4873/20000$. The eight-flip sector occupies $19.64\%$
+of the dimensions but carries only $0.1511\%$ of the probability.
+The example uses no assumption on the capacity.}
+\label{fig:weight}
+\end{figure}
+
+\section{Amplitudes and singular values}
+\label{sec:amplitudes}
+
+Use the Pauli dilation on $n$ sites. For the $d^2$ words $w$
+write $P_w$ for their product matrices and
+$p_w=(1-q)^{n-|w|}(q/3)^{|w|}$ for their probabilities, where
+$|w|$ counts nonidentity sites. The isometry sends $z$ to
+$\sum_w\sqrt{p_w}\,P_wz\otimes\ket w_E$. Introduce the rectangular
+matrix whose columns are the receiver vectors scaled by $\sqrt d$,
+\begin{equation}\label{eq:T}
+ T_z=[\,\sqrt{d p_w}\,P_w z\,]_w,\qquad
+ T_zT_z^*=d\De_q^{\otimes n}(\proj z),\qquad
+ b(z)=(\det T_zT_z^*)^{1/(2d)}.
+\end{equation}
+We allow unnormalized vectors. The number $b(z)$ is the geometric
+mean of the $d$ singular values. Unless marked otherwise, norms
+are operator norms.
+
+\lead{A relation shared by all inputs.}
+For each one-site Pauli $P$ there is a single matrix $Y_P$ with
+\begin{equation}\label{eq:cov}
+                   PT_z=T_zY_P,\qquad \norm{Y_P}\le\sqrt\kappa .
+\end{equation}
+Indeed, if $PP_w=\zeta P_{w'}$ with $|\zeta|=1$, take
+$Y_P\ket w=\zeta\sqrt{p_w/p_{w'}}\ket{w'}$. Only one letter
+changes. In particular~\eqref{eq:cov} still holds with $I_k\otimes P$
+on the left after stacking any $k$ such matrices vertically.
+
+\begin{lemma}\label{lem:det}
+For every input vector $z$,
+\begin{equation}\label{eq:det}
+                     b(z)\ge e^{-n\gamma(q)/2}\norm z .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is the zero-shift limit of~\cite[Thm.~4]{SWTF}.
+Here is a direct qubit argument using phase damping as
+in~\cite{King}. Normalize $z$ and choose axes so that the
+first input marginal is diagonal in the $Z$ basis. The
+depolarizing channel commutes with this change of basis.
+Average the two phase damping maps that preserve $X$ or
+$Y$, respectively, and multiply the other two axes by $t$.
+Their average has Bloch multipliers
+$((1+t)/2,(1+t)/2,t)$. Postcompose with phase damping
+preserving $Z$ and multiplying the other axes by $2t/(1+t)$.
+This gives exactly $\De_q$. The postprocessing is a mixture
+of unitaries, so by concavity of log determinant it suffices
+to bound each of the two original branches.
+
+In a branch, use the eigenbasis of its preserved axis, $X$ or
+$Y$. The two probabilities in this basis are both $1/2$.
+After applying the remaining channels the diagonal blocks
+are $B_1/2$ and $B_2/2$ with $B_i$ normalized outputs on
+$n-1$ sites. The upper off-diagonal block is
+$t B_1^{1/2} C B_2^{1/2}/2$ with $\norm C\le1$, by positivity
+before phase damping. With $m=d/2$, the determinant after
+multiplying the output by $d$ is at least
+\[
+            \det(m B_1)\det(m B_2)(1-t^2)^m
+\]
+by the Schur complement. Taking the log determinant divided
+by $d$ and iterating gives the lower bound
+$(n/2)\log(1-t^2)=-n\gamma(q)$. Homogeneity gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:concentration}
+Suppose $G$ stacks $k$ matrices from~\eqref{eq:T} and
+$GG^*>0$. Write $L=\log(GG^*)$ and $L_R=d^{-1}\tr_B L$,
+where $B$ is the $d$-dimensional receiver. At most
+$2n^{-50}kd$ eigenvalues of $L-L_R\otimes I_d$ have absolute
+value greater than $h$. In particular for $z\ne0$, all but
+$2n^{-50}d$ singular values of $T_z$ lie in
+\begin{equation}\label{eq:sing}
+                    [\,b(z)e^{-h/2},b(z)e^{h/2}\,].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a one-site Pauli put $\widehat P=I_k\otimes P$.
+By~\eqref{eq:cov} and $P^2=I$, the matrices $GG^*$ and
+$\widehat PGG^*\widehat P$ bound each other up to the factor
+$\kappa$. Operator monotonicity of the logarithm gives
+$\norm{L-\widehat P L\widehat P}\le\log\kappa$.
+
+Let $\mathcal E_j$ trace out the last $n-j$ receiver qubits
+and tensor back the normalized identity on them. This leaves
+the reference untouched, so $\mathcal E_0 L=L_R\otimes I_d$.
+The differences $X_j=\mathcal E_j L-\mathcal E_{j-1}L$
+obey $\mathcal E_{j-1}X_j=0$ and $\norm{X_j}\le\log\kappa$,
+the latter by averaging Pauli conjugations on site $j$.
+Bounding the exponential by its scalar secant on the interval
+$[-\log\kappa,\log\kappa]$ gives, for real $a$,
+\[
+ \mathcal E_{j-1}e^{aX_j}\preceq
+          \cosh(a\log\kappa) I\preceq e^{a^2\log^2\kappa/2}I .
+\]
+Use normalized trace $\tau$ and $S_j=\sum_{i=1}^j X_i$.
+The Golden--Thompson inequality gives
+\[
+ \tau e^{aS_j}\le\tau(e^{aS_{j-1}}e^{aX_j})
+   =\tau(e^{aS_{j-1}}\mathcal E_{j-1}e^{aX_j})
+   \le e^{a^2\log^2\kappa/2}\tau e^{aS_{j-1}} .
+\]
+Iterate and apply the exponential Markov bound to both tails.
+The exceptional fraction is at most
+$2\exp(-h^2/(2n\log^2\kappa))\le 2n^{-50}$.
+For one vector $L_R=2\log b(z)$, giving~\eqref{eq:sing}.
+\end{proof}
+
+\lead{Choosing coordinates on the code.}
+Within $U$, select vectors $u_1,\ldots,u_k$ maximizing the
+absolute determinant of their coordinate matrix subject to
+$b(u_j)\le1$. The constraint set is compact
+by~\eqref{eq:det}. The maximum is positive and each constraint
+is tight. Replacing one column at a time gives
+\begin{equation}\label{eq:volume}
+ b(u_j)=1,\qquad
+ b\Big(\sum_{j=1}^k\alpha_j u_j\Big)\ge\max_j|\alpha_j|.
+\end{equation}
+Indeed divide the proposed replacement by its geometric mean
+before applying maximality. No triangle inequality for $b$ is
+required.
+
+\section{A projection that almost commutes with Paulis}
+\label{sec:commutator}
+
+A bound on the average squared singular value of a commutator
+can miss whole groups of very small singular values. We will
+instead bound the number of exceptions and the operator norm
+off those exceptions separately. In what follows a matrix
+of rank at most $r$ plus one of norm at most $a$ has at most
+$r$ singular values above $a$, and conversely, by singular
+value decomposition. Ranks of such exceptions add under sums.
+Multiplication by a contraction on either side preserves both
+bounds.
+
+\begin{lemma}\label{lem:commutator}
+Let $\Pi$ be a projection on $\C^k\otimes\C^d$, $k\le n$.
+Suppose that for every Pauli word $W$ the commutator
+$[\Pi,I_k\otimes W]$ is a matrix of rank $O(n^{-40}d)$ plus
+one of norm $O(ne^{-9h})$, uniformly in $W$.
+Then for a Hermitian $k$-by-$k$ matrix $C$,
+\begin{equation}\label{eq:scalar}
+              \Pi=C\otimes I_d+R+S,\qquad
+       \rank R=o(d),\qquad \norm S=O(k^2 e^{-5h}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $X$ to be a diagonal block or the Hermitian real or
+imaginary part of an off-diagonal block. Its norm is at most
+one, and its commutators with $W$ satisfy the same bounds
+up to constant factors. Choose a median $c$ of its eigenvalues
+under normalized trace $\tau$. For $a\ge e^{-5h}$ put
+\[
+     f=(I-\mathrm i(X-cI)/a)^{-1}.
+\]
+This contraction satisfies
+$[f,W]=(\mathrm i/a)f[X,W]f$. Therefore its commutator has
+at most $O(n^{-40}d)$ singular values above $O(ne^{-4h})$.
+The full commutator norm is at most two. Squaring and averaging
+gives $\tau|[f,W]|^2=O(n^{-40})$. Averaging over uniform
+Pauli words replaces $W f W^*$ by $\tau(f)I$, whence
+\begin{equation}\label{eq:variance}
+     2\big(\tau |f|^2-|\tau f|^2\big)
+                         =\E_W\tau |[f,W]|^2=O(n^{-40}).
+\end{equation}
+
+On eigenvalues with $a\le X-cI\le2a$ the imaginary part of
+the scalar function defining $f$ is at least $2/5$. On at least
+half the spectrum it is nonpositive. The variance in
+\eqref{eq:variance} is half the mean squared difference of two
+independent spectral samples. This bounds the fraction in that
+interval by $O(n^{-40})$. The same argument works below $c$.
+Take $a=e^{-5h},2e^{-5h},4e^{-5h},\ldots$ up to the end of
+the spectrum. There are $O(1+h)$ intervals. Thus $X-cI$
+is a matrix of rank $O((1+h)n^{-40}d)$ plus one of norm
+at most $e^{-5h}$.
+
+Recombine the real and imaginary parts, using conjugate entries
+for the transposed blocks. There are $k^2$ Hermitian parts.
+Summing the ranks and the norms proves~\eqref{eq:scalar},
+since $k^2(1+h)n^{-40}=o(1)$.
+\end{proof}
+
+\section{Why every reference direction survives}
+\label{sec:survive}
+
+\begin{proof}[Proof of Theorem~\ref{th:spectrum}]
+Stack the matrices $T_{u_j}$ from~\eqref{eq:volume} to obtain
+$G$, and stack the original $T_{e_j}$ to obtain $G_0$.
+Then $G_0G_0^*=kd A_U$, and $G=(B_0\otimes I_d)G_0$ with
+an invertible coordinate matrix satisfying
+\[
+      \norm{B_0}\le\Big(\sum_j\norm{u_j}^2\Big)^{1/2}
+                            \le\sqrt k\,e^{n\gamma(q)/2}
+\]
+by Lemma~\ref{lem:det}. In particular $GG^*>0$.
+
+Use the notation $L,L_R$ from Lemma~\ref{lem:concentration},
+and write $\mu_1\ge\cdots\ge\mu_k$ for the eigenvalues of
+$L_R$. The spectrum of $L_R\otimes I$ repeats each value
+$d$ times. The lemma permits a perturbation of norm at most $h$
+and one of rank at most $r_0=2n^{-50}kd$. By the min-max
+principle the first shifts ordered eigenvalues by at most $h$,
+while the second changes a count above a fixed threshold by
+at most $r_0$.
+
+We claim that $\mu_k\ge -25kh$. First $\mu_1\ge-2h$,
+because $G^*G\succeq T_{u_1}^*T_{u_1}$ supplies at least
+$(1-2n^{-50})d$ eigenvalues of $L$ at least $-h$.
+If $\mu_k<-25kh$, there must be some $j<k$ with
+$\mu_j-\mu_{j+1}>21h$. Choose the last such index. Then
+\[
+          \mu_{j+1}\le\mu_k+21(k-j-1)h<-21h.
+\]
+
+\lead{Separating the two groups.}
+Let $\Pi$ project onto eigenvalues of $L$ at least $\mu_j-h$,
+and $\Pi_0$ onto those at most $\mu_{j+1}+h$. Then
+\[
+ |\rank\Pi-jd|\le r_0,\qquad
+ |\rank\Pi_0-(k-j)d|\le r_0,\qquad
+ \rank(I-\Pi-\Pi_0)\le 2r_0 .
+\]
+For a one-site Pauli, $\widehat P G=G Y_P$ by~\eqref{eq:cov}.
+There is a right inverse of $G$ on the range of $\Pi$ with
+norm at most $\exp(-(\mu_j-h)/2)$ by singular value decomposition.
+Since $\norm{\Pi_0 G}\le\exp((\mu_{j+1}+h)/2)$, we have
+\[
+ \norm{\Pi_0\widehat P\Pi}
+     \le\sqrt\kappa\exp((\mu_{j+1}-\mu_j+2h)/2)
+     \le \sqrt\kappa e^{-19h/2}.
+\]
+The remaining part of $(I-\Pi)\widehat P\Pi$ has rank at most
+$2r_0$. Taking the adjoint handles the other corner. By the product
+rule for commutators, a word of length at most $n$ costs at most
+$4nr_0$ in exceptional rank and $2n\sqrt\kappa e^{-19h/2}$ in norm.
+This is within Lemma~\ref{lem:commutator}.
+
+\lead{Finding a missing direction.}
+Write $\Pi=C\otimes I+R+S$ as in~\eqref{eq:scalar}.
+Since $j<k$ and $\rank R=o(d)$, the intersection
+$\ker\Pi\cap\ker R$ contains a unit vector. On it the norm
+of $C\otimes I$ is at most $\norm S$. Thus $C$ has an
+eigenvalue of absolute value at most $\norm S$.
+For a corresponding unit eigenvector $x\in\C^k$,
+$(\bra x\otimes I)\Pi$ is a matrix of rank $o(d)$ plus one
+of norm $O(k^2e^{-5h})$.
+
+By~\eqref{eq:sing} for the individual $u_j$, $G$ is a matrix
+of rank at most $2kn^{-50}d$ plus one of norm at most
+$\sqrt k e^{h/2}$. Also $(I-\Pi)G$ is a matrix of rank at most
+$2r_0$ plus one of norm at most $e^{-10h}$, using $\Pi_0$.
+Splitting $G=\Pi G+(I-\Pi)G$ now shows that
+\[
+             (\bra x\otimes I)G
+                      = T_{\sum_j\overline{x_j}u_j}
+\]
+has rank $o(d)$ up to norm $O(k^{5/2}e^{-9h/2})$.
+Yet~\eqref{eq:volume} and~\eqref{eq:sing} give at least
+$(1-2n^{-50})d$ singular values of this matrix of size at
+least $e^{-h/2}/\sqrt k$. This contradiction proves the claim.
+
+Finally $\mu_k\ge -25kh$ implies that at most $r_0$ eigenvalues
+of $GG^*$ are below $e^{-(25k+1)h}$. Passing back to $G_0$
+through the norm bound on $B_0$ proves~\eqref{eq:floor}.
+\end{proof}
+
+\section{From spectra to coherent information}
+\label{sec:entropy}
+
+The preceding results concern a physical channel and its
+complement at any noise level in the stated range. To obtain
+a lower bound on $F_q$ we now use the zero-capacity assumption.
+Let $A$ be the joint state of a purifying reference and the
+receiver for an arbitrary input $\eta$, set $\rho=\tr_R A$,
+$K=I_R\otimes\rho$, and denote the environment output by $\mu$.
+The nonzero eigenvalues of $A$ and $\mu$ agree. In particular
+$F_q=S(A)-S(\rho)$. For $0<s<1$ put
+\[
+                      M_s(A)=\tr A^{1+s}K^{-s}.
+\]
+The full receiver marginal is invertible here.
+
+\begin{lemma}\label{lem:effect}
+There is an effect $0\preceq M\preceq I$ on the environment with
+$\tr M\le d$ such that
+\begin{equation}\label{eq:effect}
+ F_q(\eta)+\frac{M_s(A)-1}{s}
+                   \ge \frac{s}{2}\tr\mu(I-M)^2 .
+\end{equation}
+For large $n$ every such effect obeys
+\begin{equation}\label{eq:effect-lower}
+        \tr\mu(I-M)^2\ge
+           \frac{m(\eta)}{24}\, e^{-n\gamma(q)-51h}
+              \qquad (0<q<3/4).
+\end{equation}
+At all lengths the right side can instead be taken to be
+$m(\eta)(1-t)^n/4$.
+\end{lemma}
+
+\begin{proof}
+We adapt the spectral Jensen argument of~\cite[Thm.~6.3]{YG}.
+For $v>0$,
+\[
+        (v^s-1)/s-\log v\ge (s/2)(1-v)_+^2 .
+\]
+The left side is nonnegative, vanishes to first order at one,
+and has second derivative $[1-(1-s)v^s]/v^2\ge s$ below one.
+Let $a_i,\ket i$ be positive eigenpairs of $A$, and $b_j,\ket{j'}$
+eigenpairs of $K$. Average the inequality at $v=a_i/b_j$ with
+weights $a_i|\langle i|j'\rangle|^2$. The average left side is
+the left side of~\eqref{eq:effect}. Jensen's inequality in $j$
+bounds the average right side below by
+\[
+       \frac s2\sum_i a_i(1-r_i)_+^2,\qquad
+       r_i=a_i\bra i K^{-1}\ket i .
+\]
+We have $\sum_i r_i=\tr AK^{-1}=d$. On the environment Schmidt
+vectors paired with $\ket i$ take $M$ to have eigenvalues
+$\min(1,r_i)$, with zero on the remaining space. This gives
+\eqref{eq:effect}.
+
+Keep this same effect while decomposing the input. Write the
+eigenvalues of $\eta$ as $\lambda_1\ge\cdots\ge\lambda_d$
+and put $\lambda_{d+1}=0$. The mixture of the normalized
+projectors onto the first $j$ eigenvectors with weights
+$j(\lambda_j-\lambda_{j+1})$ equals $\eta$. For $j\ge2$
+each such projector state is the uniform mixture of the
+normalized projectors onto pairs of those vectors. The total
+weight of these terms is $1-\lambda_1+\lambda_2\ge m(\eta)$.
+The environment state depends linearly on the input.
+
+It therefore suffices to treat an arbitrary rank-two projector
+state. By Theorem~\ref{th:spectrum} its environment output
+dominates $e^{-n\gamma(q)-51h}P/(4d)$ for a projection $P$ of
+rank $r\ge3d/2$. By Cauchy--Schwarz,
+\[
+      \tr P(I-M)^2\ge \frac{(\tr P(I-M))^2}{r}
+                        \ge\frac{(r-d)^2}{r}\ge\frac d6.
+\]
+This gives~\eqref{eq:effect-lower}. At any length use complete
+replacement instead. The joint reference-receiver state
+dominates $(1-t)^n I_{2d}/(2d)$, so the environment dominates
+$(1-t)^nP/(2d)$ on its rank-$2d$ support. The same calculation
+now gives $\tr P(I-M)^2\ge d/2$ and the stated bound.
+\end{proof}
+
+\lead{The two capacity regimes.}
+A channel is antidegradable if a channel on the environment
+can reproduce the receiver. Equivalently, it has a two-receiver
+extension with equal marginal channels, by uniqueness of
+Stinespring dilation. At $q=1/4$ such an extension is
+$H\mapsto (2/3)P_{\rm sym}(H\otimes I)P_{\rm sym}$, with
+$P_{\rm sym}$ the symmetric two-qubit projection. Expanding
+$P_{\rm sym}=(I+\mathrm{Swap})/2$ gives the two stated
+marginals. Further depolarization preserves the extension.
+For $q<1/4$ an extension would give two Bell probabilities
+$1-q>3/4$ on sending half a maximally entangled qubit pair.
+The sum of the two Bell projections on $RB$ and $RC$ has norm
+$3/2$, a contradiction. Indeed the two isometries attaching a
+normalized Bell vector to a free qubit have cross product $I/2$
+under the natural identification of $B$ and $C$. The block
+Gram matrix has largest eigenvalue $3/2$.
+
+For $q<1/4$, Iyer et al.~\cite[Thm.~4.12]{Iyer} give
+positive capacity assisted by a symmetric side channel. Such
+assistance distributes one share of a symmetric state to each
+of the receiver and environment. Yan and Gan~\cite[Thm.~2.1]{YG}
+show that, under this hypothesis, zero unassisted capacity
+implies a positive dimension exponent. In their notation this
+bounds the entanglement fidelity of every message dimension
+$D\ge2$ by $D^{-a}$ for some $a>0$ independent of block length.
+By their Proposition~6.2, for $s=a/(1+a)$ this gives
+\begin{equation}\label{eq:mgf}
+              M_s(A)\le1
+              \quad\text{for every preparation and length}.
+\end{equation}
+We use their mathematical preprint for these implications.
+
+\begin{proof}[Lower bound in Theorem~\ref{th:main}]
+For $0<q<1/4$ at zero capacity, insert~\eqref{eq:mgf} in
+Lemma~\ref{lem:effect}. The all-length estimate in particular
+gives $F_q(\eta)\ge(s/8)m(\eta)(4q/3)^n$.
+
+At the cloning point $q=1/4$, Yan and Gan~\cite[Thm.~7.1,
+eq.~(7.1)]{YG} give constants $C,c,s_0>0$ such that
+\begin{equation}\label{eq:cloning}
+      \log M_s(A)\le Cns\exp(-c/s),\qquad 0<s\le s_0 .
+\end{equation}
+Here their parameter $\Delta$ is zero. In their spectral
+experiment take the actual environment density as the test
+density. This gives $M_s(A)$ by the Schmidt decomposition, as
+in their Proposition~6.2. This use of Theorem~7.1 is separate
+from the dimension-exponent argument above.
+
+The same estimate holds at every $1/4\le q<3/4$ because the
+additional receiver noise is a mixture of unitary conjugations.
+For clarity, the needed case of Petz data processing~\cite{Petz}
+follows from joint convexity of $\tr X^{1+s}Y^{-s}$. For
+$X\succeq0$, $Y>0$ this trace is
+\[
+ \frac{\sin(\pi s)}{\pi}
+ \int_0^\infty u^{s-1}
+    \langle X,(L_X+u R_Y)^{-1}X\rangle_{\rm HS}\,\mathrm du ,
+\]
+where $L_X$ and $R_Y$ denote left and right multiplication.
+Expand in the two eigenbases and integrate the scalar terms.
+The quadratic form is the supremum over matrices $Z$ of
+$2\operatorname{Re}\tr Z^*X-\langle Z,(L_X+u R_Y)Z\rangle_{\rm HS}$,
+which is affine in the pair for fixed $Z$. This proves convexity.
+Both $A$ and $K$ undergo the same mixed-unitary channel.
+
+Choose $s=b/n$ with $0<b<\min(1,s_0)$ and $c/b>\gamma(q)+1$.
+By~\eqref{eq:cloning},
+$(M_s(A)-1)/s\le C'n\exp(-cn/b)$. For $m(\eta)\ge1/2$,
+this is exponentially smaller than the lower bound for the
+right side of~\eqref{eq:effect} from~\eqref{eq:effect-lower}.
+We obtain $F_q(\eta)\ge\exp(-n\gamma(q)-O_q(h))$.
+
+For $0<m=m(\eta)<1/2$ write
+$\eta=(1-m)\proj z+m\tau$, with $\tau$ supported on $z^\perp$.
+Antidegradability makes $F_q$ concave. Its concavity difference
+for any input ensemble is $\chi_E-\chi_B\ge0$ by data processing,
+where the Holevo information $\chi$ is the entropy of the average
+minus the average entropy. This also proves zero capacity by
+decomposing an input into pure states. By concavity and the
+pure-state equality,
+\[
+         F_q(\eta)\ge 2m\,F_q\big((\proj z+\tau)/2\big).
+\]
+The state in parentheses has largest eigenvalue $1/2$.
+The bound thus extends uniformly to arbitrarily small $m$.
+
+At $q=3/4$, $F_q(\eta)=S(\eta)$. For $m\le1/2$, grouping all
+other eigenvalues gives $S(\eta)\ge h_2(m)\ge2m\log 2$ by
+concavity of binary entropy. For $m\ge1/2$ use
+$S(\eta)\ge-\log(1-m)\ge 2m\log2$. An equal mixture of two
+orthogonal pure states gives equality.
+\end{proof}
+
+\section{Two constant words}
+\label{sec:opposite}
+
+We now give the matching example and its prefactor. For the rest
+of this section let $3/16\le q<3/4$, $p=2q/3$, $a=1-p$, and
+$\ell=\log(a/p)>0$. This interval includes every possible zero
+of the capacity below complete replacement. At $q=3/16$ the
+maximally mixed single input gives coherent information
+$(13/16)\log13-3\log 2>0$, since $13^{13}>2^{48}$.
+Less noise preserves positivity.
+
+Use the input
+\[
+           \eta_n=\tfrac12\big(\proj{0^n}+\proj{1^n}\big).
+\]
+Let $C_n$ be the conditional entropy of the binary label given
+the classical receiver word. A direct posterior calculation gives
+\begin{equation}\label{eq:posterior}
+ C_n=\sum_{j=0}^n\binom nj a^{n-j}p^j
+                 \log\big(1+(p/a)^{n-2j}\big).
+\end{equation}
+
+\begin{proposition}\label{prop:repetition}
+With $\phi(z)=((1+z)\log(1+z)+(1-z)\log(1-z))/2$,
+\begin{equation}\label{eq:repetition}
+       F_q(\eta_n)= C_n-a^n\phi((t/a)^n).
+\end{equation}
+Along even lengths put $\alpha=0$, and along odd lengths
+put $\alpha=1/2$. In either case
+\begin{equation}\label{eq:limit}
+ \lim_{n\to\infty}\sqrt n\,e^{n\gamma(q)}F_q(\eta_n)=
+ \sqrt{\frac2\pi}
+  \sum_{u\in\mathbb Z+\alpha} e^{-\ell u}\log(1+e^{2\ell u}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Purify the two inputs with the labels $0,1$ on the reference.
+Dephasing that reference gives a classical joint state, with
+conditional entropy $C_n$. Before dephasing, the only off-diagonal
+entries are between $\ket{0}\ket{0^n}$ and $\ket{1}\ket{1^n}$.
+Each is $t^n/2$, since $\De_q(\ket0\bra1)=t\ket0\bra1$.
+The two diagonal entries are $a^n/2$. Diagonalizing this block
+gives the entropy correction in~\eqref{eq:repetition}. The
+receiver marginal is unchanged by dephasing.
+
+As $0<t\le3/4$, we have $t^2/a\le9/14<\sqrt7/4\le\sqrt{1-t^2}$.
+Since $\phi(z)=O(z^2)$ at zero, the correction is exponentially
+smaller than $n^{-1/2}(1-t^2)^{n/2}$.
+In~\eqref{eq:posterior} let $u=j-n/2$. After multiplication
+by $\sqrt n e^{n\gamma(q)}$ the summand becomes
+\[
+        \sqrt n\,2^{-n}\binom n{n/2+u}
+                     e^{-\ell u}\log(1+e^{2\ell u}).
+\]
+The binomial factor including $\sqrt n$ is uniformly bounded
+and tends to $\sqrt{2/\pi}$ for each fixed $u$ on its parity
+subsequence, by Stirling's formula. The remaining factor is
+bounded by a constant times $(1+|u|)e^{-\ell|u|}$. Dominated
+convergence proves~\eqref{eq:limit}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+Both sums in~\eqref{eq:limit} are positive and finite.
+Since $m(\eta_n)=1/2$, the claimed upper bound follows.
+The exact polynomial factor of the infimum remains open.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.13cm,y=2.25cm,font=\footnotesize]
+\foreach \y/\v in {0/0,.5/0.5,1/1,1.5/1.5}{
+  \draw[Mist](0,\y)--(10.2,\y);
+  \node[Ink,anchor=east] at (-.08,\y){\v};}
+\draw[Ink,dashed](.82,1.529165)--(10.2,1.529165);
+\node[Ink,anchor=south east] at (10.2,1.546){Even-length limit $1.5291654\ldots$};
+\draw[Ink](0,0)--(10.2,0);
+\foreach \x/\v in {0/1,1/2,2/4,3/8,4/16,5/32,6/64,7/128,8/256,9/512,10/1024}{
+  \draw[Ink](\x,0)--(\x,-.035);
+  \node[Ink,anchor=north] at (\x,-.05){\v};}
+\draw[Clay,line width=.85pt,densely dotted] plot coordinates{
+(0,.601444)(1,.784898)(2,.972277)(3,1.147117)(4,1.289109)
+(5,1.389594)(6,1.452700)(7,1.488908)(8,1.508472)(9,1.518669)(10,1.523878)};
+\draw[Sea,line width=1.1pt] plot coordinates{
+(0,.175927)(1,.367018)(2,.666623)(3,1.022408)(4,1.273719)
+(5,1.389426)(6,1.452700)(7,1.488908)(8,1.508472)(9,1.518669)(10,1.523878)};
+\foreach \x/\y in {0/.175927,1/.367018,2/.666623,3/1.022408,4/1.273719,
+5/1.389426,6/1.452700,7/1.488908,8/1.508472,9/1.518669,10/1.523878}{
+  \fill[Sea](\x,\y)circle (1.5pt);}
+\draw[Clay,densely dotted,line width=1pt](5.2,.79)--(6.05,.79);
+\node[Clay,anchor=west] at (6.1,.79){Classical entropy $C_n$};
+\draw[Sea,line width=1.1pt](5.2,.54)--(6.05,.54);
+\fill[Sea](5.625,.54)circle (1.5pt);
+\node[Sea,anchor=west] at (6.1,.54){Deficit $F_q(\eta_n)$};
+\node[Ink] at (5,-.39){Block length $n$};
+\end{tikzpicture}
+\caption{The two constant words at $q=4873/20000$. Both quantities
+are multiplied by $\sqrt n e^{n\gamma(q)}$. Dephasing the reference
+raises the entropy by a term that soon becomes negligible on
+this scale. The curve is for one input family.}
+\label{fig:convergence}
+\end{figure}
+
+\section{Lengths near a hypothetical interior transition}
+\label{sec:length}
+
+\begin{proof}[Proof of Theorem~\ref{th:length}]
+Take $q=q_*<1/4$. We first compare the two channels in a way
+that remains useful for arbitrarily small $m=m(\eta)$.
+For $0<n\epsilon\le q/4$ let
+\[
+             a=1-(1-\epsilon/q)^n\le n\epsilon/q .
+\]
+Every Pauli word at $q-\epsilon$ has probability at least
+$1-a$ times its probability at $q$. It follows that
+\begin{equation}\label{eq:mixture}
+ \De_{q-\epsilon}^{\otimes n}=(1-2a)\De_q^{\otimes n}+2aT,\qquad
+ T\succeq_{\rm cp}\tfrac12\De_q^{\otimes n}.
+\end{equation}
+Here $\succeq_{\rm cp}$ means the difference is completely
+positive. Indeed the channel $T$ is the equal mixture of the
+original channel and the normalized positive remainder after
+removing $(1-a)\De_q^{\otimes n}$.
+
+Pure inputs cannot give a positive witness. Write
+$\eta=(1-m)\proj z+m\tau$ for a leading eigenvector $z$.
+For this binary ensemble $I_c$ minus its ensemble average
+is $\chi_B-\chi_E$. Bound $\chi_B$ by the average relative
+entropy to the first receiver output. This works because
+replacing the average output by another reference adds the
+relative entropy of the average to that reference.
+Since the pure branch has zero coherent information,
+\begin{align*}
+ I_c(\eta,T)
+   &\le m\log d+m\,\Drel\big(T(\tau)\|T(\proj z)\big)\\
+   &\le m\big(\log d+\log2+n\log(3/(2q))\big)\le C_q n m.
+\end{align*}
+The lower bound $T(\proj z)\succeq\frac12(2q/3)^n I$ from
+\eqref{eq:mixture} justifies the middle estimate.
+The factor $m$ here is essential. A cost of order
+$m\log(1/m)$ would lose uniformity on nearly pure inputs.
+
+By concavity of conditional entropy the coherent information
+at fixed input is convex in the channel. Thus positivity at
+$q-\epsilon$ forces
+\begin{equation}\label{eq:small}
+            (1-2a)F_q(\eta)<2a C_q n m,\qquad
+            F_q(\eta)\le C'_q n^2\epsilon m .
+\end{equation}
+The all-length bound following~\eqref{eq:mgf} excludes bounded
+lengths as $\epsilon\downarrow0$. For lengths $n=O(L)$ the
+condition on $n\epsilon$ eventually holds. Taking logarithms in
+\eqref{eq:main} and~\eqref{eq:small} gives
+$n\gamma_*\ge L-O_q(\sqrt{L\log L})$ in this range.
+
+For the second conclusion we also use the estimate
+$F_q(\eta)\le C_q(n\epsilon)^3$ of
+\cite[Thm.~6.4]{YG} for positive witnesses when $n\epsilon$
+is small. Theorem~\ref{th:main} then gives
+\begin{equation}\label{eq:small-m}
+       n\gamma_*\ge 3L+\log m-O_q(\sqrt{L\log L}) .
+\end{equation}
+This proves the stronger coefficient when $m$ is bounded
+below. In both arguments we may restrict to $n\le4L/\gamma_*$,
+since longer lengths already satisfy the conclusions.
+\end{proof}
+
+The estimate~\eqref{eq:small-m} also quantifies the role of
+an input spectrum that changes with length. For example, if
+$m\ge\epsilon^\alpha$ with fixed $0<\alpha<2$, the coefficient
+of $L$ is at least $(3-\alpha)/\gamma_*$. A proof of the optimal
+witness length would need further information about the change
+in the deficit with noise. A sharp minimum at one noise value
+does not provide that information.
+
+\section{Scope and checks}
+\label{sec:checks}
+
+\lead{Other Pauli laws.}
+For a strictly positive qubit Pauli law, take $t$ to be the
+largest absolute Bloch multiplier. When $0<t<1$, Theorem~\ref{th:spectrum}
+and Corollary~\ref{cor:loss} still hold with this $t$ and with
+$\kappa$ the ratio of the largest Pauli probability to the smallest.
+Indeed~\eqref{eq:cov} holds with this ratio, and the determinant
+bound follows from the zero-shift limit of
+\cite[Prop.~15]{SWTF}. Complete replacement has weight at least
+four times the smallest probability. This is enough for the
+exceptional-eigenvalue estimate in~\eqref{eq:reverse}. For the
+matching examples choose eigenstates of a Pauli axis attaining
+the largest absolute multiplier and relabel outputs if necessary.
+
+If the dimension exponent is positive,~\eqref{eq:main} also holds
+for this law. The lower bound uses~\eqref{eq:mgf} exactly as
+before, with the changed replacement weight. For the upper bound
+the deficit of the equal two-word mixture is at most its classical
+conditional entropy, since the environment Holevo information
+is at most $\log 2$. The estimate of~\eqref{eq:posterior} suffices.
+In particular the argument applies to any strictly positive
+Pauli law that has zero capacity and is not antidegradable, by
+\cite[Thm.~4.12]{Iyer} and \cite[Thm.~2.1]{YG}. We do not assume
+that any such law exists.
+
+\lead{Reproducibility.}
+The file \texttt{exact.py} checks the scalar values in
+Table~\ref{tab:coeff} and Figures~\ref{fig:weight}
+and~\ref{fig:convergence}. The file \texttt{numerical.py}
+checks the Pauli dilation, determinant estimates, spectral
+projections, moment bounds and channel mixture on finite
+examples. The tests do not establish the all-length
+inequalities. The argument for the entropy exponent depends
+on the cited spectral results, while the reference and
+compression results in Theorem~\ref{th:spectrum} and
+Corollary~\ref{cor:loss} have direct proofs above.
+
+\begin{thebibliography}{7}
+\bibitem{Devetak}
+I. Devetak,
+\emph{The private classical capacity and quantum capacity of a
+quantum channel}, IEEE Trans. Inform. Theory \textbf{51} (2005),
+44--55. \href{https://arxiv.org/abs/quant-ph/0304127v6}{arXiv:quant-ph/0304127v6}.
+
+\bibitem{Iyer}
+S. Iyer, S. Ghosal, R. G. Ahmed, A. Meiburg and G. Smith,
+\emph{Symmetric-side channels, Fisher informations and
+dimensionality}, preprint, 13 December 2026.
+\href{https://arxiv.org/abs/2612.21041v1}{arXiv:2612.21041v1}.
+
+\bibitem{King}
+C. King, \emph{The capacity of the quantum depolarizing channel},
+IEEE Trans. Inform. Theory \textbf{49} (2003), 221--229.
+\href{https://arxiv.org/abs/quant-ph/0204172v2}{arXiv:quant-ph/0204172v2}.
+
+\bibitem{Petz}
+D. Petz, \emph{Quasi-entropies for finite quantum systems},
+Rep. Math. Phys. \textbf{23} (1986), 57--65.
+\href{https://doi.org/10.1016/0034-4877(86)90067-4}{doi:10.1016/0034-4877(86)90067-4}.
+
+\bibitem{SWTF}
+Z. Song, X. Wang, M. Tomamichel and K. Fang,
+\emph{Approximate majorization and high-order capacity of
+quantum depolarizing channels}, preprint, 13 November 2026.
+\href{https://arxiv.org/abs/2609.37240v2}{arXiv:2609.37240v2}.
+
+\bibitem{YG}
+R. Yan and T. Gan, \emph{Quantum transmission near the cloning
+threshold of the qubit depolarizing channel}, preprint,
+23 December 2026.
+\href{https://hexagonmath.org/2612.06437v1}{Hexagon 2612.06437v1}.
+\end{thebibliography}
+\end{document}
