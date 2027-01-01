@@ -96,6 +96,12 @@ The spin identity follows from the commutation transform in [the earlier paper](
 
 The [pair spectrum paper](spectrum/README.md) uses the code and its spin reversal with weights zero and two. It bounds the eigenvalues and the kernel, rules out arbitrary three-versus-four products in that kernel and treats checks on individual missing vectors. Its single-vector conditions are distinct from the [checks on an encoded state](nullity/README.md). The finite certificates average several copies without assuming symmetry of the code.
 
+## Reconstructing qutrit codes
+
+The [Knill–Laflamme conditions](https://arxiv.org/abs/quant-ph/9604034) ask for scalar compressions. Li and Poon discuss [higher-rank numerical ranges](https://www.theta.ro/jot/archive/2011-066-002/2011-066-002-004.pdf) in this setting. The [variational search of Cao and collaborators](https://arxiv.org/pdf/2204.03560#page=11) and the [rational bounds of Anglès Munné and Huber](https://arxiv.org/pdf/2603.19901#page=10) leave the seven-qubit existence question open.
+
+The [reconstruction paper](spaces/README.md) uses the [earlier spin identity](paper/duality.tex) with only the pair tests. It recovers the scalar list and all three-planes in a specified six-dimensional space. The larger-space test uses the [first Wong sequence](https://arxiv.org/abs/1307.6429) and a degree-four factor specific to the eight traceless directions. Its graph examples allow all complex combinations of the input columns.
+
 ## Pair ranks and cuts
 
 The [three-qubit classification of Dür, Vidal and Cirac](https://arxiv.org/abs/quant-ph/0005115) and the [tree reduction of de Beaudrap, Ohliger, Osborne and Eisert](https://arxiv.org/abs/1005.3781) provide background. The [proof for the triple](cuts/high.tex) works out which transformations preserve a prescribed vacuum. The [component proof](cuts/large.tex) distinguishes entangled bras from product bras.

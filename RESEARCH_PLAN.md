@@ -620,6 +620,8 @@ The [pair spectrum](problems/seven-qubit-qutrit/spectrum/spectrum.pdf) bounds ho
 
 [A full-rank pair in the error kernel of a seven-qubit code](problems/seven-qubit-qutrit/cuts/cuts.pdf) proves two necessary conditions. Every nonzero state missed by the pair images has a full-rank two-qubit reduction. Its amplitudes cannot fit in one row and one column of any three-versus-four cut. The code question remains open. [Guide](problems/seven-qubit-qutrit/cuts/README.md) · [Test a span](problems/seven-qubit-qutrit/cuts/checks/README.md) · [Source and checks](problems/seven-qubit-qutrit/cuts/arxiv/cuts.tar.gz)
 
+[Reconstructing qutrit codes in seven-qubit subspaces](problems/seven-qubit-qutrit/spaces/spaces.pdf) tests every qutrit in any given six-dimensional space closed under spin reversal. The solutions are empty, two opposite points or a great circle on a sphere. A rank test extends the procedure to larger inputs. Unrestricted existence remains open. [Guide](problems/seven-qubit-qutrit/spaces/README.md) · [Test a space](problems/seven-qubit-qutrit/spaces/checks/README.md) · [Source and checks](problems/seven-qubit-qutrit/spaces/arxiv/spaces.tar.gz)
+
 **Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
 
 <a id="p15"></a>

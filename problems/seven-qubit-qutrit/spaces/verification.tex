@@ -1,0 +1,164 @@
+\section{A search from four mixed columns}\label{sec:example}
+
+Here is a small example in which knowing the pair solutions
+does not decide the single-site tests automatically.
+Number bits $0,\ldots,6$ from right to left, and let the
+seven rows of an adjacency matrix be the binary expansions of
+\[
+            (2,49,88,100,102,90,60).
+\]
+Write $G_{ij}$ for bit $j$ of row $i$. For a seven-bit label
+$h$ let the unnormalized graph state $g_h$ have entries
+\begin{equation}\label{eq:labels}
+     g_h(y)=(-1)^{h\cdot y+\sum_{i<j}G_{ij}y_i y_j},
+         \qquad y\in\{0,1\}^7 .
+\end{equation}
+The graph description here generates test data. All complex
+linear combinations in the specified spaces are allowed.
+
+Set $a=g_0$, $b=g_{14}+g_{78}$, $c=g_{64}$ and
+$e=g_4+(1+\ii)g_h$. The input consists of four columns
+\[
+             a+s b+t c+st e,\qquad s,t\in\{1,-1\}.
+\]
+Use the order $(1,1),(1,-1),(-1,1),(-1,-1)$.
+The span $H$ of these columns and their spin reversals has
+dimension eight in the cases in Table~\ref{tab:demo}.
+
+\begin{table}[ht]
+\centering
+\caption{One change of label in the fourth direction.
+The first row uses a single covector. The next two use
+the first pencil. All three rows give complete decisions.}
+\label{tab:demo}
+\begin{tabular}{@{}lrrlcc@{}}
+\toprule
+Input&$h$&$k$&Calculation&Pair solutions&Full solutions\\
+\midrule
+\texttt{mixed}&10&10&$\dim S_u=6$&2&0\\
+\texttt{eleven}&8&11&$11\to6$&2&0\\
+\texttt{bridge}&122&12&$12\to8\to7\to6$&2&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a fourth run, \texttt{larger}, take
+$e=g_{21}+(1+\ii)g_{23}$ instead. Now $k=13$. All three
+trial pencils retain ten bivectors with spin-closed support
+of dimension eight. This returns an inconclusive result.
+In particular the program does not turn exhaustion of a
+short pencil list into an exclusion.
+
+\begin{figure}[ht]
+\centering\examplepicture
+\caption{The \texttt{bridge} input. All four supplied columns
+involve the extra direction. Within the recovered six-space
+the two surviving qutrits pass the 189 pair equations. A
+single $Z$ on the leftmost bit rules out both.}
+\label{fig:mixed}
+\end{figure}
+
+For reproduction take each supplied column, divide by its
+first nonzero entry and clear denominators with the least
+positive common denominator. Interleave the columns with
+their spin partners. In this basis the first pencil uses
+\[
+\begin{array}{ll}
+ u=(1,0,1,-4,4,2,-3,-3),&v=(5,0,4,2,0,-2,2,3),\\
+ w=(-1,0,4,-2,-6,-6,0,-1),&x=(4,2,2,-2,0,3,1,3).
+\end{array}
+\]
+For \texttt{mixed} the first coordinate covector suffices.
+In the first three runs the original span contains exactly
+one pair solution, $\spn\{a,b,c\}$. For example the only
+pair mean different from zero is $+1$ at
+$\mathrm{IIIIIZX}$, with the letters printed in the same
+order as the bits. On the extra test $\mathrm{ZIIIIII}$,
+the graph labels $0$ and $64$ are exchanged. This gives a
+nonzero transition. Spin reversal preserves failure of this
+test. An input giving a whole circle of pair solutions is
+$g_0,g_{14},g_{64}$ with their spin partners. The same
+single-site test removes that circle, as verified by
+\eqref{eq:odd} in the accompanying calculation.
+
+For comparison, take the four separate columns
+$g_0,g_1,g_2,g_{24}$, in that order, and use the same rule for
+the basis and pencil. The spin closure again has dimension
+eight and $k=12$. In this case, called \texttt{falling},
+the iteration continues past dimension six to zero
+(Figure~\ref{fig:pencil}). Thus \emph{no} three-plane there
+passes the 189 pairs. With $g_0,g_2,g_{16},g_{24}$ the
+dimensions are $11,6,4,2,0$, giving the same exclusion.
+
+\subsection{Reproduction and independent checks}
+The source archive includes the programs under \texttt{anc}.
+From that directory, using a Python 3.10 or newer interpreter,
+one can run
+\begin{verbatim}
+python3 -IB checks/examples.py bridge > input.json
+python3 -IB checks/solve.py input.json --json |
+  python3 -IB audit/verify.py input.json
+python3 -IB checks/controls.py
+python3 -IB audit/identities.py
+\end{verbatim}
+The solver constructs alternating forms and polarizes a
+Pfaffian. The verifier traces out five sites, obtains
+Hermitian matrices and uses half traces in~\eqref{eq:newton}.
+For~\eqref{eq:iteration} it computes a left inverse of $T$
+on its image. In the coordinates of the proof,
+it successively imposes $B,BA,BA^2,\ldots$ on the input.
+Both programs also test membership in the original span.
+
+The implementation covers all spin-stable spaces of dimension
+at most six and all $k\le10$. The latter forces $m\le20$,
+since the list has only 190 rows. At larger $k$ it uses
+support, a bounded selection of pencils and, through $k=12$,
+the single-covector test. When these are insufficient the
+program reports the gap. The multivariate factorization in
+Theorem~\ref{thm:larger} is a mathematical completion through
+$k=12$ and is outside the program. At $m\ge22$ the program
+stops with no decision.
+
+For a six-space \texttt{checks/gap.py} gives certified lower
+bounds in~\eqref{eq:price} and~\eqref{eq:miss}.
+In a basis of the traceless forms let $G$ be the trace
+Gram matrix and $C$ the sum of the outer products of the
+coordinate vectors. The nonzero spectrum comes from $GC$,
+which is similar to a positive definite matrix. The program
+uses Newton sums and bisection. It counts eigenvalues below
+a rational threshold $t$ by sign variations of the
+characteristic polynomial evaluated at $t-z$, omitting zero
+coefficients. Descartes' rule is exact here because all
+roots are real. The independent \texttt{audit/gap.py}
+uses the negative index of $G-tC^{-1}$ by symmetric
+elimination, with exact rational comparisons for the final
+inequalities.
+
+The associated Lean~4 module proves the equivalence between
+rank loss on the eight traceless directions and
+\eqref{eq:quartic}, including dependent inputs. It also
+covers the quadratic retry, scalar identities, retention
+in the descending sequence and the numerical implications
+of the spectral and projection inequalities. The physical
+reductions, polynomial arguments and spectral inputs have
+mathematical proofs here. The formalization is partial.
+
+\subsection{Remaining question}
+Every possible code generates one of the six-spaces treated
+above. The algorithm starts with a specified ambient space.
+To rule out all codes would require excluding every possible
+successful space. Conversely a single successful chart,
+with one point passing both lists, would give an exact encoder
+by the construction after~\eqref{eq:odd}. Neither conclusion
+has been reached for the unrestricted problem.
+
+\subsection*{Acknowledgments}
+The problem is listed in the Quantum Information and Quantum
+Computation Open Problem Zoo~\cite{zoo}. The spin calculation
+builds on~\cite{rains,necessary}. OpenAI Codex assisted with
+the derivations, programs, formalization and writing.
+Independent AI-assisted readings supplied the complementary
+eigenvalue calculation in Proposition~\ref{prop:cubic},
+the exceptional third trial in Section~\ref{sec:outer},
+and the exact specialization of the pencil. They also
+checked the field hypotheses and spectral normalization.

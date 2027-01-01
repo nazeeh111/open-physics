@@ -1,0 +1,112 @@
+\section{How far must a solution move?}\label{sec:distance}
+
+A lower bound for all encoders inside $H$ implies that any exact
+code in the full Hilbert space must leave a definite amount of
+its probability outside $H$.
+
+\begin{theorem}\label{thm:escape}
+Let $d$ be a lower bound for $D$ on all qutrits in $H$.
+If $0\le x\le1$ and $10x+6x^2\le d$, then every isometry
+$V'$ satisfying all 210 conditions obeys
+\begin{equation}\label{eq:miss}
+    1-\frac13\tr(V'^\dagger P_H V')\ \ge\ \frac{x^2}{3}.
+\end{equation}
+The left side is the miss probability on a maximally mixed
+logical input.
+\end{theorem}
+\begin{proof}
+First we need an estimate on the exact code. With
+$P=V' V'^\dagger$, $\rho=P/3$ and $r_E=\tr(E\rho)$, put
+\[
+ A_j=\sum_{E\in\cP_j}r_E^2,\quad
+ B_j=\frac13\sum_{E\in\cP_j}\tr(PEPE),\quad
+ S_j=\frac13\sum_{E\in\cP_j}\tr(PE\rev P E).
+\]
+Each term is nonnegative. For $K_j(l)=[t^j](1+3t)^{7-l}(1-t)^l$
+the sign calculation in Lemma~\ref{lem:channel} gives
+\[
+ 128 B_j=3\sum_l K_j(l) A_l,\qquad
+ 128 S_j=3\sum_l(-1)^l K_j(l) A_l.
+\]
+Using $B_j=A_j$ through weight two yields the
+identity of~\cite{necessary},
+\begin{equation}\label{eq:simplex}
+     5A_1+A_2+3A_3+4(S_0+S_1)=1.
+\end{equation}
+Indeed, for $l=0,\ldots,7$ the values of
+$10+4K_1(l)+2K_2(l)-4(-1)^l(1+K_1(l))$
+are $128$ times $3,3,1,1,0,0,0,0$.
+Consequently $a=A_2\le1$. This step uses the single-site
+tests in addition to the pairs.
+
+Let $\delta=\tr(V'^\dagger(I-P_H)V')$. If $\delta\ge1$
+we are done. Otherwise $C=(V'^\dagger P_H V')^{1/2}$ is
+invertible and $V=P_H V' C^{-1}$ is an isometry into $H$.
+Write $V=V'C+Z$. Then $V'^\dagger Z=0$ and
+$Z^\dagger Z=I-C^2$ has trace $\delta$.
+For any pair,
+\begin{align*}
+ V^\dagger E V-r_E I
+ ={}&C V'^\dagger E Z+Z^\dagger E V'C\\
+   &+Z^\dagger E Z-r_E Z^\dagger Z .
+\end{align*}
+Take the root sum of the squared Frobenius norms over the
+pair list. By~\eqref{eq:channel},
+\[
+ \sum_{E\in\cP_2} EPE
+       \preceq 3(3I+R_2(\rho))
+       \preceq 3(3+\sqrt{21}) I ,
+\]
+where we used the pure-state pair bound 21 in the proof of
+Lemma~\ref{lem:overlap} and $a\le1$. Each cross term therefore
+costs at most $\sqrt{3(3+\sqrt{21})\delta}$ since $\norm C_{\op}\le1$.
+For arbitrary unit $u,v$,~\eqref{eq:channel} applied to
+$\ket v\bra v$ gives
+$\sum_{E\in\cP_2}|\langle u,Ev\rangle|^2\le3+21$.
+Applying this to each pair of normalized nonzero columns of
+$Z$ bounds the third term by $\sqrt{24}\,\delta$.
+The last term costs at most $\sqrt a\,\delta$.
+Removing the trace is contractive, so
+\begin{equation}\label{eq:projectioncost}
+ d\le D\le2\sqrt{3(3+\sqrt{21})\delta}
+                +(\sqrt{24}+1)\delta\le10\sqrt\delta+6\delta .
+\end{equation}
+Monotonicity gives $\delta\ge x^2$.
+\end{proof}
+
+\subsection{A six-dimensional example}
+Use the computational vectors with decimal labels
+$0,1,2,125,126,127$. They come in complementary pairs, so
+their span is spin-stable. The 189 traceless compressed
+pair operators have 39 nonzero columns. Their frame on
+the 14-dimensional even traceless space has spectrum
+\[
+   \underbrace{0,\ldots,0}_{6},\
+   8,\ 8,\ 56/3,\ \underbrace{24,\ldots,24}_{4},\ 40 .
+\]
+The calculation in \texttt{audit/identities.py} constructs
+these columns on the six bit strings, proves rank eight by
+elimination and matches eight exact power sums. Newton's
+identities then fix the nonzero spectrum.
+
+\begin{figure}[ht]
+\centering\spectrumpicture
+\caption{The eight smallest eigenvalues include two positive
+values. They force a positive pair defect everywhere in the
+space, and hence a positive miss probability even for an exact
+code chosen outside it. Multiplicities are shown separately.}
+\label{fig:spectrum}
+\end{figure}
+
+Here $s=c=16$. Equality in~\eqref{eq:price} before clipping
+gives $11d^2+8\sqrt3\,d-18=0$. Its positive root gives
+\[
+       D\ge\frac{\sqrt{246}-4\sqrt3}{11}> \frac{199}{250}.
+\]
+Taking $x=1903/25000$ in Theorem~\ref{thm:escape} proves
+a miss probability greater than $0.00193$. Every simultaneous
+change of the seven local bases gives the same bound for the
+transformed subspace. Indeed local unitary conjugation acts by
+real orthogonal rotations on each Pauli axis list. It preserves
+the pair defect and the full detection equations. No choice of
+preferred axes for a proposed code follows from this fact.
