@@ -550,6 +550,8 @@ def main():
             for m in MODS:
                 if m.startswith("Lane"):
                     sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
+        if config.get("prices"):
+            sector_replay.build("LaneCost",(HERE/"CQC/LaneCost.lean").read_text(),out,lib)
         previous=resume(out,group)
     if config.get("reuse") == "typed":
         from typed_frontier import install
