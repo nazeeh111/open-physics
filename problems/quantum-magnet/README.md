@@ -4,7 +4,7 @@ A permanent magnet can remember which way it points. A quantum memory must also 
 
 **The general question remains open.** The [main paper](paper/screening.pdf) gives a negative answer for periodic arrays of commuting Pauli checks on a three-dimensional torus under specified thermal noise. The bound covers every way of encoding one qubit, even when the number of available logical qubits grows. A separate [positive result](paper/hierarchy.pdf) assumes a hierarchy built into the sample.
 
-[Read the main proof](paper/screening.pdf) · [Download the whole study](https://raw.githubusercontent.com/nazeeh111/open-physics/main/problems/quantum-magnet/quantum-magnet.zip) · [Reproduce the results](REPRODUCE.md) · [Check the assumptions](VERIFICATION.md)
+[Explore nine interactive figures](https://nazeeh111.github.io/open-physics/quantum-magnet/#view=match) · [Main proof](paper/screening.pdf) · [Download the whole study](https://raw.githubusercontent.com/nazeeh111/open-physics/main/problems/quantum-magnet/quantum-magnet.zip) · [Reproduce the results](REPRODUCE.md) · [Check the assumptions](VERIFICATION.md)
 
 ## The slower magnet loses the qubit
 
@@ -22,7 +22,21 @@ Imagine sending one half of a Bell pair into the solid and locking the other hal
 * **What would count as success?** The [two-copy test](paper/criterion.pdf) represents a slowly decaying operator by a vector on two mathematical copies of the system. Discard one entire copy. If a qubit can still be recovered from a suitable pair of slow vectors, the physical sample can preserve entanglement. The second copy is a calculation tool.
 * **Could the solid organize its own protection?** Two [periodic classical rules](paper/domains.pdf) select structure on many length scales. One loses to entropy. The other has a sparse set of constraints that a small field can overwhelm. The calculations explain a failure of these rules. They leave room for other ways to organize quantum order.
 
-## Six papers
+## What if the solid builds its own protection?
+
+![Snapshots of the middle slice of a cube and the time evolution of the absolute staggered magnetization under two static field profiles.](demo/slabs.svg)
+
+The two crystals start in the same checkerboard pattern and receive the same thermal updates. In one, a field favors alternating translations in slabs of width 12. At inverse temperature 0.50, the mean order after 192 attempts per spin falls to **0.0038** with the field and stays at **0.7502** without it. Cool the sample to inverse temperature 0.55 and the corresponding values are **0.7998** and **0.8537**. Each number averages four seeds on a cube of side 48. [Change the slab width or temperature](https://nazeeh111.github.io/open-physics/quantum-magnet/#view=slabs) · [Experiment protocol](notes/layers-protocol.md)
+
+The [proof for visible patterns](paper/patterns.pdf) makes a separate statement. Under the specified thermal noise, there are arbitrarily weak static fields that erase a fixed contrast against a prescribed list of spatial patterns at long times. The observer may select the best match after seeing all the outcomes. A memory could still store a qubit in correlations that no pattern on the list reveals.
+
+## When more spins cost time
+
+Hide one half of a Bell pair among $2^b$ data spins. Each bit of the address comes from a majority vote by a large group of thermal spins. More voters make it harder for a fault on a few predetermined sites to spoil the address. Continuous resets have the opposite effect. Even the optimal final readout reaches 90% Bell overlap after a time asymptotic to $x/b^2$, with $0.10105 < x < 0.10665$ in mean reset times. This is a theorem for a particular encoding. All spins are independent and have zero Hamiltonian in this example.
+
+[Try to recover the qubit](https://nazeeh111.github.io/open-physics/quantum-magnet/#view=address) · [Derivation](paper/sideinfo.pdf#page=9) · [Exact finite checks](experiments/address.py) · [Lean proofs](formal/Address.lean)
+
+## Nine papers
 
 Each PDF has a standalone pdfLaTeX source bundle. The papers are AI-assisted research drafts for scrutiny. They have not been peer reviewed or submitted to arXiv. The [literature audit](SOURCES.md) distinguishes external results, mathematical inputs and questions of priority.
 
@@ -34,12 +48,15 @@ Each PDF has a standalone pdfLaTeX source bundle. The papers are AI-assisted res
 | [Can a periodic controller choose the layout?](paper/domains.pdf) | Conditional protection across fluctuating domains, two classical constructions and a field-induced reversal of a selected sheet. | [TeX](paper/domains.tex) · [ZIP](arxiv/domains-arxiv.zip) |
 | [Can an engineered hierarchy withstand imperfections?](paper/hierarchy.pdf) | A conditional stretched exponential lower bound and a polynomial preparation procedure for explicit contracting hierarchies with known, sufficiently weak perturbations. | [TeX](paper/hierarchy.tex) · [ZIP](arxiv/hierarchy-arxiv.zip) |
 | [What is possible with four spins?](paper/cooling.pdf) | A sharp low-temperature exponent of $2/3$ under the commuting Pauli penalty budget and specified bath. Exact readout, comparison devices and a warning about perfect frequency resolution. | [TeX](paper/cooling.tex) · [ZIP](arxiv/cooling-arxiv.zip) |
+| [Can weak fields erase a pattern?](paper/patterns.pdf) | A sharp logarithmic upper bound on excess free energy per site and a static-field obstruction for prescribed visible patterns. | [TeX](paper/patterns.tex) · [ZIP](arxiv/patterns-arxiv.zip) |
+| [Does a memory survive a change of bath?](paper/persistence.pdf) | Conditional transfer to a family of time-dependent baths with a budget on total interaction variation and repeated local faults. A second result tests classically controlled layouts. | [TeX](paper/persistence.tex) · [ZIP](arxiv/persistence-arxiv.zip) |
+| [What can local regions reveal?](paper/sideinfo.pdf) | A bound on information shared with a quantum reference, sharp field dependence and the lifetime of a qubit with a thermal address. | [TeX](paper/sideinfo.tex) · [ZIP](arxiv/sideinfo-arxiv.zip) |
 
 ## Try it
 
-Download the [offline figures](https://raw.githubusercontent.com/nazeeh111/open-physics/main/problems/quantum-magnet/demo/index.html) and open the saved HTML file. In the [full download](https://raw.githubusercontent.com/nazeeh111/open-physics/main/problems/quantum-magnet/quantum-magnet.zip), open `demo/index.html` to keep the links to the six PDFs. No server is required. Follow a logical error through a cubic code, vary the temperature in the Bell test or compare the same thermal updates at three applied fields.
+Download the [offline figures](https://raw.githubusercontent.com/nazeeh111/open-physics/main/problems/quantum-magnet/demo/index.html) and open the saved HTML file. In the [full download](https://raw.githubusercontent.com/nazeeh111/open-physics/main/problems/quantum-magnet/quantum-magnet.zip), open `demo/index.html` to keep the links to the nine PDFs. No server is required. Follow a logical error through a cubic code, vary the temperature in the Bell test or compare the same thermal updates at three applied fields.
 
-To recalculate the 16 Bell scores on the right, run this in the extracted folder with Python 3.10 or later. It uses only the standard library.
+To recalculate the 16 Bell scores in the first figure, run this in the extracted folder with Python 3.10 or later. It uses only the standard library.
 
 ```sh
 python3 -B tests/verify.py

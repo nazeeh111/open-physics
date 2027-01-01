@@ -15,7 +15,9 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-MODELS = ("screening", "criterion", "equilibrium", "domains", "hierarchy", "cooling")
+MODELS = ("screening", "criterion", "equilibrium", "domains", "hierarchy", "cooling",
+          "patterns", "persistence", "sideinfo")
+EXPERIMENTS = ("entropy", "layers", "stability", "address", "sideinfo")
 
 
 def record(name):
@@ -194,7 +196,67 @@ def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def check_experiments():
+    """Check provenance and recompute selected quantities independently."""
+    for name in EXPERIMENTS:
+        result = record(name)
+        files = [name+".py"] + (["layers.cpp"] if name == "layers" else [])
+        measured = {k: sha(ROOT/"experiments"/k) for k in files}
+        stated = result["sources"] if name != "address" else {"address.py": result["source_sha256"]}
+        require(stated == measured, "source drift in "+name)
+    layers = record("layers")
+    data = [r for r in layers["rows"] if r["group"] == "paired"]
+    require(layers["paired_proposals"] == 774867738 and len(data) == 68, "slab protocols")
+    for beta, control, field in ((.50,.7502,.0038),(.55,.8537,.7998)):
+        group = [r for r in data if r["L"] == 48 and r["r"] == 12 and r["beta"] == beta]
+        require(len(group) == 4 and len(set(r["seed"] for r in group)) == 4, "independent seeds")
+        for i, expected in enumerate([control,field], 1):
+            mean = sum(abs(r["frames"][-1][i][0]) for r in group)/(48**3*len(group))
+            require(abs(mean-expected) <= .000051, "slab order")
+    e = record("entropy")
+    require(e["equilibrium_block"]["omit_boundary_residual"] > .25 and
+            max(e[k]["stationarity_error"] for k in ("resolved","filtered")) < 1.e-9,
+            "Gibbs stationarity and negative control")
+    f = record("stability")["faults"]
+    require(f["trials"] == 32 and f["minimum_slack"] >= -1.e-10
+            and f["counting_once_violation"] > .49, "visits")
+    info = record("sideinfo")
+    require(len(info["disturbance"]) == 6 and
+            max(r["weighted_op_over_scale"] for r in info["disturbance"]) < .255,
+            "overlapping probes")
+    cuts = {r["field"]:r for r in info["ising"] if r["L"] == 8}
+    require(cuts[0]["sum_site_information"] > cuts[0]["twice_cut_weight"] == 16
+            and cuts[.05]["sum_site_information"] < .337, "Ising cut")
+    x = record("address")
+    require(x["exact"]["enumerated_pairs"] == 279620 and x["exact"]["absolute_error"] == "0",
+            "majority enumeration")
+    # Condition on the initial majority. Resample each set of sites separately.
+    def majority(m, q):
+        def binom(n, p):
+            return [math.comb(n,k)*p**k*(1-p)**(n-k) for k in range(n+1)]
+        ans = 0.
+        for i in range(m//2+1,m+1):
+            first = binom(i,(1+q)/2)
+            second = binom(m-i,(1-q)/2)
+            ans += math.comb(m,i)*sum(mass*sum(second[max(0,m//2+1-u):])
+                                      for u,mass in enumerate(first))
+        return ans / 2**(m-1)
+    for item in x["finite"]:
+        b,m = item["b"],item["m"]
+        require(item["lower90"] <= item["upper90"] and
+                item["spins"] == 2**b+b*m and m%2 == 1 and (m-2)*b < 2**b <= m*b,
+                "address size and ordering")
+        if m > 103:
+            continue
+        q = math.exp(-.1/b**2)
+        same = majority(m,q)
+        for formula, ref in zip([q*same**b,q*majority(m,q*q)**(b/2)],item["example"][:2]):
+            require(abs((1+3*formula)/4-ref) < 2.e-12, "posterior bracket")
+    print(f"{len(EXPERIMENTS)} experiment input sets checked. Independent finite majority calculation passed.")
+
+
 def check_records():
+    check_experiments()
     receipt = record("replay")
     replay = receipt["records"]
     sources = receipt["sources"]
@@ -238,17 +300,21 @@ def check_records():
                  for s in group.split(",")}
         bib = set(re.findall(r"\\bibitem\{([^{}]+)\}", tex))
         require(cites <= bib, f"missing citations in {name} {cites-bib}")
-    print(f"Six PDFs, {sum(r['pages'] for r in builds.values())} pages, "
+    print(f"{len(MODELS)} PDFs, {sum(r['pages'] for r in builds.values())} pages, "
           "all source archives and local references checked.")
     spec = importlib.util.spec_from_file_location("assemble", ROOT / "demo" / "build.py")
     assembler = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(assembler)
     html = (ROOT / "demo" / "index.html").read_text(encoding="utf8")
     require(html == assembler.assemble() and "__DATA__" not in html, "stale demo")
-    require(len(re.findall(r"<section ", html)) == 7, "figure count")
-    ET.parse(ROOT / "demo" / "comparison.svg")
+    require(len(re.findall(r"<section ", html)) == 9, "figure count")
+    for figure in ("comparison","slabs","address"):
+        ET.parse(ROOT / "demo" / (figure+".svg"))
+    counters = record("demo")
+    require(counters["panels"] == 224 and counters["slicePixels"] == 700416 and
+            counters["addressTests"] == 1134, "interactive test counts")
     for doc in [*(ROOT/name for name in ("README.md", "REPRODUCE.md", "SOURCES.md", "VERIFICATION.md")), ROOT/"formal"/"README.md",
-                ROOT/"notes"/"protocol.md", ROOT/"notes"/"reversal-protocol.md", ROOT/"demo"/"index.html"]:
+                ROOT/"notes"/"layers-protocol.md", ROOT/"notes"/"protocol.md", ROOT/"notes"/"reversal-protocol.md", ROOT/"demo"/"index.html"]:
         text = doc.read_text(encoding="utf8")
         links = (re.findall(r'href="([^"]+)"', text) if doc.suffix == ".html"
                  else re.findall(r"\]\(([^)\s]+)\)", text))
@@ -257,7 +323,7 @@ def check_records():
                 continue
             path = (doc.parent / target.split("#")[0]).resolve()
             require(path.is_relative_to(ROOT) and path.exists(), f"{doc.name} -> {target}")
-    print("Offline supplement, vector preview and local links checked.")
+    print("Offline supplement, vector previews and local links checked.")
 
 
 def check_package():

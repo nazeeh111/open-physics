@@ -7,7 +7,9 @@ ROOT=Path(__file__).resolve().parents[1]
 PAPER=ROOT/'paper'
 SOURCES={'screening':['screening.tex'],'domains':['domains.tex','comparison.png'],
          'cooling':['cooling.tex'],'criterion':['criterion.tex'],
-         'equilibrium':['equilibrium.tex'],'hierarchy':['hierarchy.tex']}
+         'equilibrium':['equilibrium.tex'],'hierarchy':['hierarchy.tex'],
+         'patterns':['patterns.tex'],'persistence':['persistence.tex'],
+         'sideinfo':['sideinfo.tex']}
 
 TEX=os.environ.get('PDFLATEX') or shutil.which('pdflatex')
 DATE=(2026,12,31,0,0,0)

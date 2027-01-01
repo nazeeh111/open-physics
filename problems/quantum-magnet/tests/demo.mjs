@@ -9,10 +9,12 @@ import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const json=f=>JSON.parse(read('runs/'+f+'.json'));
-const doc=read('demo/index.html');
+const hosted=process.argv.includes('--site');
+const doc=read(hosted?'work/site/quantum-magnet/index.html':'demo/index.html');
 const scripts=[...doc.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert.equal(scripts.length,1);
-assert(!/https?:\/\//i.test(doc));
+if(hosted)assert.equal(scripts[0][1],read("demo/index.html").split("<script>")[1].split("</script>")[0]);
+else assert(!/https?:\/\//i.test(doc));
 const directory=path.join(root,'work/demo-checks');
 fs.mkdirSync(directory,{recursive:true});
 const tags=[...doc.matchAll(/<(input|svg|output|button|select|section|canvas|div|span|p|b|tbody)\b([^>]*)>/g)];
@@ -33,11 +35,19 @@ for(const [,tag,t] of tags){
 const document={getElementById(key){assert(key in nodes,key);return nodes[key];},
  querySelectorAll(q){if(q==='section')return pages;if(q==='nav button')return buttons;throw Error(q);}};
 let handle;
-const ctx=vm.createContext({document,setInterval(fn){handle=fn;return 9;},clearInterval(){handle=null;}});
-const run=source=>vm.runInContext(source,ctx,{timeout:15000});
+const location={hash:"#view=address"},events={};
+const ctx=vm.createContext({document,location,window:{addEventListener(key,fn){events[key]=fn;}},setInterval(fn){handle=fn;return 9;},clearInterval(){handle=null;}});
+const run=source=>vm.runInContext(source,ctx,{timeout:120000});
 run(scripts[0][1]);
+assert.equal(pages.length,9);assert.equal(buttons.length,9);
+assert.equal(pages.filter(x=>!x.hidden)[0].id,"address");
+for(const key of ["","#view=absent","#view=match","#view=slabs","#view=path"]){
+ location.hash=key;events.hashchange();
+ assert.equal(pages.filter(x=>!x.hidden)[0].id,key.endsWith("path")?"path":key.endsWith("slabs")?"slabs":"match");
+}
 function select(index){
  buttons[index].onclick();
+ assert.equal(location.hash,"#view="+buttons[index].dataset.page);
  assert.equal(buttons[index]['aria-pressed'],'true');
  assert.deepEqual(pages.filter(x=>!x.hidden).map(x=>x.id),[buttons[index].dataset.page]);
 }
@@ -183,12 +193,83 @@ for(let n=0;n<paired.length/3;n++){
 }
 assert.equal(fieldSamples,240);
 assert(nodes.reversalRows.innerHTML.includes('4.416%'));
+select(7);
+snapshot('slabDrawing');
+const histories=json('layers'), panelRows=histories.rows.filter(x=>x.group==='paired');
+const observed=panelRows.filter(x=>x.seed===727181&&x.beta===.5);
+let panels=0,slicePixels=0;
+assert.equal(observed.length,7);
+for(const [index,model] of observed.entries()){
+ set('slabSize',index);
+ for(const beta of [.5,.55]){
+  set('slabTemp',beta);
+  const rows=panelRows.filter(x=>x.L===model.L&&x.r===model.r&&x.beta===beta);
+  for(let j=0;j<16;j++){
+   set('slabStep',j);
+   const drawing=nodes.slabDrawing.innerHTML;
+   assert.equal(nodes.slabTime.textContent,histories.times[j]);
+   assert(!/NaN|undefined|Infinity/.test(drawing));
+   const cubes=Array.from(drawing.matchAll(/<g [^>]*shape-rendering="crispEdges"[^>]*>(.*?)<\/g>/g));
+   assert.equal(cubes.length,3);
+   for(const i of [1,2]){
+    const expected=rows.reduce((s,r)=>s+Math.abs(r.frames[j][i][0]),0)/(rows.length*model.L**3);
+    assert(nodes.slabRows.innerHTML.includes(expected.toFixed(3)));
+    const rebuilt=Array(model.L**2).fill("0");
+    for(const m of cubes[i][1].matchAll(/M(\d+) (\d+)h(\d+)v1h-(\d+)Z/g)){
+     const k=Number(m[1])+Number(m[2])*model.L;
+     assert.equal(m[3],m[4]);
+     rebuilt.fill("1",k,k+Number(m[3]));
+    }
+    assert.equal(rebuilt.join(""),rows[0].frames[j][i][3]);
+    slicePixels+=rebuilt.length;
+   }
+   panels++;
+  }
+ }
+}
+assert.equal(panels,224);
+select(8);
+snapshot('portDrawing');
+let addressTests=0;
+for(const row of json('address').finite){
+ set('portSize',row.b);assert.equal(nodes.portBits.textContent,row.b);
+ assert(nodes.portSummary.textContent.includes(row.n.toLocaleString('en-US')));
+ for(const t of [0,.1/row.b**2,row.lower90,row.upper90,.1]){
+  const [a,b,c,d]=run("portModel(portRow()).evaluate("+t+")");
+  assert(a>0.25&&a<=Math.min(b,c)+1e-12&&Math.min(b,c)<=d+1e-12);
+  assert(Math.abs(d-(1+3*Math.exp(-t))/4)<1e-12);
+  if(t===.1/row.b**2)[a,b,c].forEach((x,i)=>assert(Math.abs(x-row.example[i])<1e-12));
+  if(t===row.lower90)assert(Math.abs(a-.9)<1e-12);
+  if(t===row.upper90)assert(Math.abs(Math.min(b,c)-.9)<1e-12);
+  if(t>0){
+   set('portTime',Math.log10(t));
+   for(const x of [a,Math.min(b,c),d])assert(nodes.portRows.innerHTML.includes(x.toFixed(6)));
+  }
+  assert(!/NaN|undefined|Infinity/.test(nodes.portDrawing.innerHTML));addressTests++;
+ }
+ nodes.portCross.onclick();
+ assert(Math.abs(Math.log10(row.lower90)-Number(nodes.portTime.value))<=.0051);
+ for(const [, [a,b,c,d]] of run("portModel(portRow()).curve")){
+  assert(.25<=a&&a<=Math.min(b,c)+1e-12&&Math.min(b,c)<=d+1e-12);
+  addressTests++;
+ }
+}
+const lost=fs.readFileSync(path.join(directory,'portDrawing.svg'),'utf8')
+ .replace('<style>', '<title>Survival of a Bell pair with a thermal address</title><desc>Each control and data spin resets independently. The optimal time to 90 percent shrinks as the inverse square of the address length for this encoding.</desc><style>');
+const portFile=path.join(root,'demo/address.svg');
+if(process.argv.includes('--write-figure'))fs.writeFileSync(portFile,lost+'\n');
+else assert.equal(fs.readFileSync(portFile,'utf8'),lost+'\n');
+const patterned=fs.readFileSync(path.join(directory,'slabDrawing.svg'),'utf8')
+ .replace('<style>', '<title>Reversal in alternating slabs</title><desc>Side 48, slab width twelve, beta 0.50. The opposed sample loses most of its staggered magnetization by time 192. The baseline remains ordered.</desc><style>');
+const plot=path.join(root,'demo/slabs.svg');
+if(process.argv.includes('--write-figure'))fs.writeFileSync(plot,patterned+'\n');
+else assert.equal(fs.readFileSync(plot,'utf8'),patterned+'\n');
 const preview=fs.readFileSync(path.join(directory,'twoTests.svg'),'utf8')
  .replace('<style>', '<title>Four spins under the same thermal rule</title><desc>Eight inverse temperatures. At beta J of 16 the Ising ring relaxes about 552 times more slowly than the tetrahedron. The specified readouts recover Bell overlaps of 0.499996 and 0.992586 respectively at time 40.</desc><style>');
 const figure=path.join(root,'demo/comparison.svg');
 if(process.argv.includes('--write-figure'))fs.writeFileSync(figure,preview+'\n');
 else assert.equal(fs.readFileSync(figure,'utf8'),preview+'\n','Rebuild demo/comparison.svg with --write-figure');
 select(0);
-const results={scope:'Node script, simulated controls and vector output. No browser layout test.',strips,steps,frames,points,discrepancy,cutPaths:maskCount,comparisons,fieldSamples};
+const results={scope:'Node script, simulated controls and vector output. No browser layout test.',strips,steps,frames,points,discrepancy,cutPaths:maskCount,comparisons,fieldSamples,panels,slicePixels,addressTests};
 console.log(results);
 fs.writeFileSync(path.join(root,'runs/demo.json'),JSON.stringify(results,null,2)+'\n');

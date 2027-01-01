@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Thermal stability of a quantum memory · Interactive figures</title>
+<title>Can a magnet remember a qubit? · Open Physics</title>
+<meta name="description" content="Nine interactive figures on passive quantum memory. Compare two four-spin devices, trace a logical error and test what happens when a qubit loses its address.">
 <style>
 *{box-sizing:border-box}
 :root{font:18px/1.48 Georgia,"Times New Roman",serif;color:#151515;background:white;font-variant-numeric:tabular-nums;accent-color:#151515}
@@ -13,13 +14,15 @@ body{max-width:1112px;margin:0 auto;padding:32px 40px 40px}
 h1,h2,p,figure,figcaption{margin:0}
 h1,h2{font-weight:400;line-height:1.18}
 h1{font-size:clamp(28px,3.4vw,40px);text-align:center;margin:4px 0 20px}
+.deck{text-align:center;max-width:78ch;margin:0 auto 18px;font-size:16px;color:#363636}
+.deck a{white-space:nowrap}
 h2{font-size:clamp(24px,2.4vw,30px);margin-bottom:8px}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 nav,.controls,label,button,select,footer,output,table{font:14px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;border-top:1.5px solid;border-bottom:1px solid;margin-bottom:28px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border-top:1.5px solid;border-bottom:1px solid;margin-bottom:28px}
 button,select{padding:6px 12px;background:white;border:1px solid #999;color:#171717;border-radius:2px;cursor:pointer;min-height:36px}
 button:hover,select:hover{background:#eee;border-color:#151515}
-nav button{flex:auto;border:0;border-radius:0;padding:12px;white-space:nowrap}
+nav button{border:0;border-radius:0;padding:10px 4px;white-space:normal}
 nav button[aria-pressed=true]{background:#191919;color:white}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px dashed;outline-offset:3px}
 main{min-height:490px}
@@ -63,8 +66,8 @@ th{font-weight:500}
 #traceKey b{font-weight:400;font-size:24px;display:block}
 #controlsT{margin-top:16px}
 @media(max-width:760px){
- body{padding:20px 16px}nav{gap:0;display:grid;grid-template-columns:repeat(2,1fr);margin-bottom:24px}
- nav button{font-size:13px;padding:8px 4px}nav button:last-child{grid-column:span 2}
+ body{padding:20px 16px}nav{gap:0;margin-bottom:20px}
+ nav button{font-size:13px;padding:8px 4px}
  .cols{grid-template-columns:1fr;gap:20px}
  aside{border-left:none;padding:0;border-top:1px solid;padding-top:16px}
  .controls{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px 20px}
@@ -81,7 +84,8 @@ th{font-weight:500}
 </head>
 <body>
 <header>
-<h1>Thermal stability of a quantum memory</h1>
+<h1>Can a magnet remember a qubit?</h1>
+<p class="deck">Leave one half of a Bell pair outside the material. How long can the two halves stay entangled without intervention? The general three-dimensional problem remains open. <a href="../paper/screening.pdf">Read the main proof</a></p>
 <nav aria-label="Choose an interactive figure">
 <button data-page="strip" aria-pressed="true">1 &nbsp; Thermal screening</button>
 <button data-page="path" aria-pressed="false">2 &nbsp; A logical error</button>
@@ -90,6 +94,8 @@ th{font-weight:500}
 <button data-page="cuts" aria-pressed="false">5 &nbsp; Damaged strips</button>
 <button data-page="match" aria-pressed="false">6 &nbsp; Magnet or qubit?</button>
 <button data-page="reversal" aria-pressed="false">7 &nbsp; Field reversal</button>
+<button data-page="slabs" aria-pressed="false">8 &nbsp; Competing patterns</button>
+<button data-page="address" aria-pressed="false">9 &nbsp; A lost address</button>
 </nav>
 </header>
 <noscript>Enable JavaScript to explore the figures. The papers linked below include static figures and proofs.</noscript>
@@ -245,9 +251,48 @@ th{font-weight:500}
 </aside>
 </div>
 </section>
+<section id="slabs" hidden>
+<h2>When neighboring regions choose different patterns</h2>
+<p class="lead">Two samples start in the same alternating arrangement. They receive the same thermal proposals. In the second sample a static field favors one translation in some slabs and its opposite in the others. Change the slab width or temperature to see whether the crystal retains a single pattern.</p>
+<div class="cols">
+<figure>
+<svg id="slabDrawing" viewBox="0 0 720 484" role="img" aria-label="Thermal trajectory of staggered order with the applied pattern and two central slices for the same random seed under two different fields"></svg>
+<figcaption>Above, the favored pattern and two middle slices for seed 727181. Black marks agreement with the initial checkerboard, white its opposite. Below, lines show the mean absolute staggered magnetization over all sites and independent seeds. The right-hand table reports the range across seeds. A large magnitude means that one translation dominates.</figcaption>
+</figure>
+<aside>
+<div class="controls">
+<label>Side and slab width<select id="slabSize" aria-label="Box side and slab width"></select></label>
+<label>Inverse temperature β<select id="slabTemp" aria-label="Inverse temperature"></select></label>
+<label>Time <output id="slabTime" for="slabStep"></output><input id="slabStep" type="range" min="0" max="15" step="1" value="15"></label>
+</div>
+<table aria-label="Range of absolute staggered order at the selected time"><thead><tr><th>Field</th><th>Mean</th><th>Range</th></tr></thead><tbody id="slabRows"></tbody></table>
+<p id="slabSummary" class="note"></p>
+<p class="note">Three-dimensional classical heat bath. Equal-neighbor penalty 1. Field strength 0.125. One update attempt per spin per unit time on average. Cooling can delay reversal beyond this simulation. A single slice can differ from the volume average.</p>
+</aside></div>
+</section>
+<section id="address" hidden>
+<h2>A qubit can survive a shock and still lose its address</h2>
+<p class="lead">Hide one half of a Bell pair at a random site. Each bit of the address is a majority vote by a separate group of spins. A few faults at sites chosen in advance will probably miss the qubit and leave the votes unchanged. A thermal bath keeps trying every spin. Can even the best final readout find the qubit?</p>
+<div class="cols">
+<figure>
+<svg id="portDrawing" viewBox="0 0 720 505" role="img" aria-label="Bell overlap as the reset time increases, with a comparison to direct storage and a second graph of the scaled time to 90 percent for nine register sizes"></svg>
+<figcaption>Each spin is independently replaced by the maximally mixed state at rate one. The upper plot compares reading the address at the end with a bound on every recovery, including collective operations. The two curves nearly coincide near 90%. The lower plot multiplies the crossing time by the square of the address length. The gray strip bounds its limit. Lines between register sizes guide the eye.</figcaption>
+</figure>
+<aside>
+<div class="controls">
+<label>Address bits <output id="portBits" for="portSize"></output><input id="portSize" type="range" min="2" max="18" step="2" value="18"></label>
+<label>Time <output id="portClock" for="portTime"></output><input id="portTime" type="range" min="-5" max="-1" step=".01" value="-3.25"></label>
+<div class="row"><button id="portCross">Near 90% crossing</button></div>
+</div>
+<p id="portSummary" class="note"></p>
+<table aria-label="Bell overlap at this time"><thead><tr><th>Readout</th><th>Overlap</th></tr></thead><tbody id="portRows"></tbody></table>
+<div class="reading" aria-live="polite"><span class="value" id="portInterval" style="font-size:clamp(17px,1.65vw,20px)"></span><span class="subtle">Time to 90% Bell overlap, bounded below and above. One unit is the mean time to a reset of one spin.</span></div>
+<p class="note">The register has zero Hamiltonian. The votes remain thermal at every instant. It is their connection to the original address that decays. The result applies to this preparation. Storing the qubit at a known site avoids this cost.</p>
+</aside></div>
+</section>
 </main>
 <footer><span>Supplementary figures · Computational study</span>
-<div><a href="../paper/screening.pdf">Screening</a><a href="../paper/domains.pdf">Domains</a><a href="../paper/cooling.pdf">Cooling</a><a href="../paper/criterion.pdf">Erasure test</a><a href="../paper/equilibrium.pdf">Equilibrium</a><a href="../paper/hierarchy.pdf">Hierarchy</a></div></footer>
+<div><a href="../paper/screening.pdf">Screening</a><a href="../paper/domains.pdf">Domains</a><a href="../paper/cooling.pdf">Cooling</a><a href="../paper/criterion.pdf">Erasure test</a><a href="../paper/equilibrium.pdf">Equilibrium</a><a href="../paper/hierarchy.pdf">Hierarchy</a><a href="../paper/patterns.pdf">Patterns</a><a href="../paper/persistence.pdf">Changing baths</a><a href="../paper/sideinfo.pdf">Local information</a></div></footer>
 <script>
 "use strict";
 const data=__DATA__;
@@ -429,7 +474,10 @@ function selectPage(name){
  for(const s of document.querySelectorAll("section"))s.hidden=s.id!==name;
  for(const b of document.querySelectorAll("nav button"))b.setAttribute("aria-pressed",String(b.dataset.page===name));
 }
-for(const b of document.querySelectorAll("nav button"))b.onclick=()=>selectPage(b.dataset.page);
+for(const b of document.querySelectorAll("nav button"))b.onclick=()=>{
+ selectPage(b.dataset.page);
+ if(typeof location!=="undefined")location.hash="#view="+b.dataset.page;
+};
 for(const id of ["cut","height","beta"])$(id).oninput=parityFigure;
 $("newStrip").onclick=()=>{phaseSeed+=41111;parityFigure();};
 $("size").innerHTML=data.lattices.map(r=>"<option>"+r.L+"</option>").join("");
@@ -598,6 +646,137 @@ function reversal(){
  $("reversalRows").innerHTML=rows.map(r=>"<tr><td>"+r.h+"</td><td>"+(100*r.samples[j][1]/area).toFixed(3)+"%</td></tr>").join("");
 }
 $("reversalSet").onchange=reversal;$("reversalIndex").oninput=reversal;reversal();
+
+// Compare recorded trajectories without generating any new stochastic data.
+const sizes=data.slabs.rows.filter(r=>r.beta===.5&&r.seed===727181);
+$("slabSize").innerHTML=sizes.map((r,i)=>'<option value="'+i+'">'+r.L+' · '+r.r+'</option>').join("");
+$("slabSize").value=String(sizes.findIndex(r=>r.L===48&&r.r===12));
+$("slabTemp").innerHTML='<option value="0.5">0.50</option><option value="0.55">0.55</option>';
+$("slabTemp").value="0.5";
+function slabMask(bits,L,left){
+ let s='<g transform="translate('+left+' 33) scale('+(192/L)+')" shape-rendering="crispEdges"><rect width="'+L+'" height="'+L+'" fill="white"/>';
+ let d="";
+ for(let j=0;j<L;++j)for(let i=0;i<L;){
+  if(bits[i+j*L]==="0"){i++;continue}
+  let end=i+1;
+  while(end<L&&bits[end+j*L]==="1")++end;
+  d+="M"+i+" "+j+"h"+(end-i)+"v1h-"+(end-i)+"Z";i=end;
+ }
+ if(d!=="")s+='<path d="'+d+'" fill="#171717"/>';
+ return s+'</g><rect x="'+left+'" y="33" width="192" height="192" fill="none" stroke="#161616" stroke-width="0.8"/>';
+}
+function slabStats(records,t,i){
+ const vals=records.map(r=>Math.abs(r.frames[t][i][0])/r.L**3);
+ return [vals.reduce((a,b)=>a+b,0)/vals.length,Math.min(...vals),Math.max(...vals)];
+}
+function drawSlabs(){
+ const {L,r}=sizes[val("slabSize")],beta=val("slabTemp");
+ const records=data.slabs.rows.filter(a=>a.L===L&&a.r===r&&a.beta===beta);
+ const j=val("slabStep"),times=data.slabs.times,t=times[j],frames=records[0].frames[j];
+ const target=Array.from({length:L*L},(_,i)=>Math.floor(i%L/r)%2?"0":"1").join("");
+ let s="";
+ for(const [k,bits] of [target,frames[1][3],frames[2][3]].entries()){
+  const x=34+k*230;
+  s+=label(x+96,19,["Field preference","No field","Alternating slabs"][k])+slabMask(bits,L,x);
+ }
+ const X=x=>54+630*x/192,Y=y=>410-139*y;
+ s+=label(54,256,"Magnitude of staggered order","start")+label(684,256,records.length+" seeds","end","sub");
+ for(const v of [0,.25,.5,.75,1])s+=line(54,Y(v),684,Y(v),"#c4c4c4")+label(42,Y(v)+4,v.toFixed(2),"end","tick");
+ s+=line(54,268,54,410)+line(54,410,684,410)+line(X(t),267,X(t),410,"#666",1,"2 3");
+ for(const x of [0,32,64,96,128,160,192])s+=line(X(x),410,X(x),414)+label(X(x),431,x,"middle","tick");
+ let rows="";
+ for(const i of [1,2]){
+  const pts=times.map((x,n)=>[X(x),Y(slabStats(records,n,i)[0])]),dash=i===1?"7 4":"";
+  s+=path(pts.map(p=>p.join(" ")),"#111",1.65,dash);
+  for(const [k,[x,y]] of pts.entries())s+=symbol(x,y,i-1,j===k?4.75:2.25);
+  const a=54+188*(i-1),legend=i===1?"No field":"Slab field";
+  s+=line(a,461,a+51,461,"#111",1.65,dash)+symbol(a+25,461,i-1,3.2)+label(a+62,466,legend,"start");
+  const [m,low,high]=slabStats(records,j,i).map(x=>x.toFixed(3));
+  rows+="<tr><td>"+(i===1?"0":"0.125")+"</td><td>"+m+"</td><td>"+low+"–"+high+"</td></tr>";
+ }
+ s+=label(684,466,"Time in attempted updates per spin","end","sub");
+ $("slabDrawing").innerHTML=s;$("slabRows").innerHTML=rows;
+ write("slabTime",t);write("slabSummary",records.length+" paired seeds, side "+L+", slab width "+r+". All points are recorded samples.");
+}
+$("slabSize").onchange=drawSlabs;$("slabTemp").onchange=drawSlabs;$("slabStep").oninput=drawSlabs;drawSlabs();
+// Posterior bounds for the register. All times are mean-reset units.
+const portCache=new Map();
+function portModel(r){
+ if(portCache.has(r.b))return portCache.get(r.b);
+ const l=(r.m-1)/2,b=r.b,weights=[1],coeff=[1],expm1=Math.expm1;
+ let sum=1;
+ for(let j=0;j<l;j++){
+  const next=weights[j]*(2*j+1)**2*(2*l-2*j)/((2*j+3)*(2*j+2)*(2*l-2*j-1));
+  weights.push(next);sum+=next;
+ }
+ for(let j=1;j<=b;j++)coeff.push(coeff[j-1]*(b+1-j)/j);
+ function mismatch(t){
+  let a=0;
+  for(let j=0;j<=l;j++)a-=weights[j]*expm1(-(2*j+1)*t);
+  return a/(2*sum);
+ }
+ function evaluate(t){
+  const q=Math.exp(-t),e=mismatch(t),lift=x=>(1+3*q*x)/4;
+  let bound=0;
+  for(let j=0;j<=b;j++)bound+=data.ports.uniform[j]*coeff[j]*(2*e)**j*(1-2*e)**(b-j);
+  return [lift((1-e)**b),lift((1-mismatch(2*t))**(b/2)),lift(bound),lift(1)];
+ }
+ const model={evaluate,curve:Array.from({length:121},(_,k)=>[-5+k/30,evaluate(10**(-5+k/30))])};
+ portCache.set(b,model);
+ return model;
+}
+function portRow(){
+ return data.ports.finite.find(a=>a.b===val("portSize"));
+}
+function drawPort(){
+ const r=portRow(),{evaluate,curve}=portModel(r),u=val("portTime"),t=10**u;
+ const readings=([a,b,c,d])=>[a,Math.min(b,c),d],values=readings(evaluate(t));
+ const X=x=>63+629*(x+5)/4,Y=y=>211-(y-.25)*225;
+ let s=label(63,21,"Bell overlap","start")+label(692,21,r.spins.toLocaleString("en-US")+" spins","end","sub");
+ for(const y of [.25,.50,.75,.90,1]){
+  s+=line(63,Y(y),692,Y(y),y===.90?"#666":"#ccc",1,y===.90?"3 3":"")+label(52,Y(y)+4,y.toFixed(2),"end","tick");
+ }
+ for(let x=-5;x<=-1;x++)s+=line(X(x),211,X(x),216)+label(X(x),233,["0.00001","0.0001","0.001","0.01","0.1"][x+5],"middle","tick");
+ s+=line(63,Y(1),63,211)+line(63,211,692,211)+line(X(u),37,X(u),211,"#555",1,"2 3");
+ const names=["Current address","Recovery bound","Known site"],dashes=["","6 4","2 3"];
+ for(const k of [2,1,0]){
+  const pts=curve.map(([x,a])=>[X(x),Y(readings(a)[k])].join(" ")),v=61+186*k;
+  s+=path(pts,k===2?"#555":"#111",1.65,dashes[k]);
+  s+=line(v,260,v+35,260,"#111",1.65,dashes[k])+label(v+43,265,names[k],"start");
+  s+=k===1?dot(X(u),Y(values[k]),5,"white",'stroke="#111" stroke-width="1.6"'):dot(X(u),Y(values[k]),3);
+ }
+ s+=label(692,265,"Time (log scale)","end","sub");
+ const B=x=>63+629*(x-2)/16,T=x=>450-x*215;
+ s+=label(63,292,"Time to 90% × (address bits)²","start")+label(692,292,"Limit between 0.10105 and 0.10665","end","sub");
+ s+='<rect x="63" y="'+T(.10665)+'" width="629" height="'+(T(.10105)-T(.10665))+'" fill="#999"/>';
+ for(const v of [0,.2,.4,.6])s+=line(63,T(v),692,T(v),"#ccc")+label(51,T(v)+4,v.toFixed(1),"end","tick");
+ s+=line(63,307,63,450)+line(63,450,692,450)+line(B(r.b),307,B(r.b),450,"#555",1,"2 3");
+ for(const [field,k] of [["scaled_high",1],["scaled_low",0]]){
+  const a=data.ports.finite.map(x=>[B(x.b),T(x[field])]);
+  s+=path(a.map(p=>p.join(" ")),"#111",1.6,dashes[k]);
+  for(const [j,[x,y]] of a.entries()){
+   const b=2*(j+1),radius=b===r.b?5.4:3;
+   s+=k?dot(x,y,radius,"white",'stroke="#111" stroke-width="1.3"'):dot(x,y,radius*.75);
+   if(!k)s+=line(x,450,x,454)+label(x,472,b,"middle","tick");
+  }
+ }
+ s+=label(377,497,"Number of address bits");
+ $("portDrawing").innerHTML=s;
+ write("portBits",r.b);write("portClock",t.toPrecision(4));
+ write("portSummary",r.n.toLocaleString("en-US")+" data spins and "+r.b+" groups of "+r.m.toLocaleString("en-US")+" address spins.");
+ $("portRows").innerHTML=names.map((name,k)=>"<tr><td>"+name+"</td><td>"+values[k].toFixed(6)+"</td></tr>").join("");
+ write("portInterval",(Math.floor(r.lower90*1e7)/1e7).toFixed(7)+" – "+(Math.ceil(r.upper90*1e7)/1e7).toFixed(7));
+}
+$("portSize").oninput=drawPort;$("portTime").oninput=drawPort;
+$("portCross").onclick=()=>{$("portTime").value=(Math.log10(portRow().lower90)).toFixed(2);drawPort();};
+drawPort();
+function fromHash(){
+ const name=typeof location==="undefined"?"":location.hash.replace(/^#view=/,"");
+ const valid=[...document.querySelectorAll("nav button")].some(b=>b.dataset.page===name);
+ selectPage(valid?name:"match");
+}
+if(typeof window!=="undefined")window.addEventListener("hashchange",fromHash);
+fromHash();
 </script>
 </body>
 </html>
