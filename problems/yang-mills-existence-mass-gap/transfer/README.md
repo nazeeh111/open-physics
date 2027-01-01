@@ -1,61 +1,46 @@
 # Yang–Mills spectra from Euclidean measurements
 
-**Could one fixed lattice reveal a gap in the continuum?** Under explicit assumptions on how the Wilson fields at different scales represent the same theory, a common rate of decay on one infinite lattice would suffice. The lattice spacing can be fixed before choosing the observable. Deriving that rate for the interacting field remains open.
+**The four-dimensional mass gap remains open.** This investigation found a sign change in a local response of the Wilson field and an obstruction to a proposed comparison of boundary conditions. Neither supplies a positive threshold in physical units. The [source assessment](sources/AUDIT.md) explains what the external constructions establish and what remains to be identified in the [Clay formulation](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6).
 
-[Read the single-lattice test](output/pdf/words.pdf) · [Challenge the missing step](CHALLENGES.md#the-fixed-lattice-test) · [See all papers](ARTICLES.md) · [Reproduce the checks](REPLAY.md)
+[Read the main calculation](output/pdf/crossed.pdf) · [Read the last attempt](output/pdf/exchange.pdf) · [All articles](ARTICLES.md) · [Reproduce the checks](REPLAY.md) · [Formal scope](formal/README.md)
 
-The four-dimensional **Yang–Mills existence and mass gap problem remains open**. Each proposed route requires estimates from the dynamics and a common construction with the physical properties in the [Clay statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6). The [source assessment](sources/AUDIT.md) distinguishes the upstream existence results, the assumptions of these papers and the outstanding problems.
+## Equal distances, opposite responses
 
-## What disappears when the grid is observed?
+Increase the inverse coupling at one elementary square. Can the mean normalized real trace around another square decrease? The [analytic argument in §9](paper/crossed.tex) gives both signs for squares in the 12 and 34 planes. They have no common links. Their leading Gaussian covariance vanishes.
 
-Retain a sparse grid of measurements and ask how much dependence remains between distant links after seeing that grid. The answer can be exponentially small even when the original field is gapless. In a [Gaussian control](evidence/tests/pinning.log) the original correlation tends to one while the conditional correlation stays near 0.209. The grid itself can carry the slow mode.
+| Separation in lattice steps | Distance | Angular factor | Response |
+| --- | ---: | ---: | --- |
+| $(0,0,5k,0)$ | $5k$ | $-1$ | Negative |
+| $(3k,0,4k,0)$ | $5k$ | $3407/625$ | Positive |
 
-| Read in order | What the argument does |
-| --- | --- |
-| [One Wilson step](output/pdf/pinning.pdf) | Proves exponential decay of mean conditional dependence at weak coupling, uniformly in the volume for a fixed grid in lattice units. |
-| [Central defects and refinement](output/pdf/lifts.pdf) | Tracks the obstruction to lifting links to a covering group. Under the stated history estimates, a rate at one level propagates to all finer levels with a common physical lower bound. |
-| [A single lattice test](output/pdf/words.pdf) | Compares renormalized continuum measurements to observations on fixed lattices, assuming quantitative marked expansions and matching. Section 6 proposes a test using one random update. |
-| [Components and the vacuum](output/pdf/components.pdf) | Treats disconnected groups with simple Lie algebra and identifies the vacuum line and nonzero positive spectrum from the specified continuum laws. Those properties alone allow energies arbitrarily close to zero. |
+This is a weak-coupling statement for sufficiently large $k$, with $5k\le\beta^{1/1000}$ and periods at least $200\lfloor\beta^{3/14}\rfloor$. Here $\beta$ is the inverse coupling in the paper's normalization. The physical distances shrink to zero under logarithmic tuning. The [free-box calculation](checks/crossed.py) and [angular check](checks/tilt.py) test the coefficient. The error estimates for the interacting measure are paper proofs.
 
-The [component check](checks/components.py) illustrates why the global form of the group matters. It tests 20,736 cubes with a nontrivial action of the components on the center of the cover. Omitting that action gives [3,025 failures](evidence/tests/components.log).
+## What the three-time test establishes
 
-## How much can two time slices predict?
+For $C_{ij}(t)=\langle f_i,e^{-tH}f_j\rangle$, the [Lean theorem](formal/Acceptance.lean) relates the raw matrix test at fixed physical times $s,h>0$ and $0<r<1$ to the resolvent of the Hamiltonian. On all finite families from a dense set,
 
-The [sharp probability theorem](output/pdf/angles.pdf) computes the largest possible correlation between two finite lists given conditional bounds on their pairs. Gaussian variables attain the bound for every rectangular array. Each individual coefficient can tend to zero while a collective mode becomes almost perfectly predictable.
+$$
+rC(s)+C(s+2h)-(1+r)C(s+h)\succeq0
+\quad\Longleftrightarrow\quad
+\operatorname{spec}(H)\cap(0,-\log(r)/h)=\varnothing .
+$$
 
-The [two-sided Wilson test](output/pdf/cuts.pdf) measures the joint effect of changing two links. It bounds a sum of squared responses by eight times the log of a thermal trace, up to a controlled integration error. Running the prediction in both time directions also lets the measurement window grow in proportion to the period. Section 6 shows why the quadratic bound alone leaves the mass gap open.
+This excludes continuous spectrum as well as eigenvalues in that interval. Zero energy drops out, even with several vacua. A simple vacuum and a nonstationary vector are separate inputs. **The unproved step is the left side for the interacting continuum theory.**
 
-A second route uses [three log partition functions](output/pdf/cooling.pdf#page=11). The three time lengths are $c\log P$, $P$ and $2P$ on a spatial cube of side $P$. The combination cancels the vacuum energy and any common multiplicity of levels. Under the paper's locality and matching hypotheses, a saving of a factor $P^\delta$ relative to the spatial volume would imply a mass of at least $\delta/c$. [Thermal Wilson words](output/pdf/complex.pdf) proves a supporting bound for complex times. The dynamical saving remains open.
+## Why the last attempt stops
 
-## The effect of order
+Translate the upper time boundary by half a spatial period. The [half-period paper](output/pdf/exchange.pdf) reduces a sufficient condition to an upper bound on the thermal weight of states that change sign under this translation. A separate short-time trace bound limits dilution by static states.
 
-Suppose each position in one list interacts in the bounds with just two neighboring positions in the other list. Both nonzero bounds are $1/2$. At each pair we condition on the entries already seen in the two lists. Changing the reading order changes those conditioning sets. The large-list optima are different.
+We tried to compare the ordinary and shifted integrals by exchanging two lifts of each link. Even after erasing their labels, the plaquettes reveal which boundary was used. Under the weak-coupling hypotheses the mass that such exchanges can match is exponentially small relative to the ordinary integral. A flat example has equal total masses and perfectly distinguishable observations. Thus this failure tells us nothing about the actual size of the ratio.
 
-| Order of the two lists | Test on 8,192 sites | Exact limiting optimum |
-| --- | ---: | ---: |
-| Same direction | 0.8660066 | $\sqrt{3}/2$ |
-| Opposite directions | 0.7999857 | $4/5$ |
+## What would justify reopening
 
-The middle column is a lower bound from a single input vector. The proof gives the upper bound and Gaussian equality cases. The opposite order also gives a way to add small errors from rare observations without a factor growing with the number of links.
+A useful new input would control the **unobserved interacting modes** at a fixed physical scale. Two precise targets are the [shifted integral](CHALLENGES.md#one-shifted-boundary) and the [decay rate on one retained lattice](CHALLENGES.md#the-fixed-lattice-test). The [single-lattice argument](output/pdf/words.pdf) explains how a first decay rate would survive refinement. The [two-observation theorem](output/pdf/records.pdf) estimates how much spectral information a finite record can lose under its stated assumptions. It leaves the size of the correlations between the records open.
 
-Run this from the directory containing this README with Python 3.11 or later. It needs only the standard library.
+For each compact simple group the same construction must carry the fields, vacuum and rate. Remove the mesh at fixed physical period before increasing that period. The rate may depend on the group. Another successful proof could bypass both targets.
 
-```sh
-python3 -IB checks/angles.py
-```
+## Evidence and attribution
 
-The [recorded output](evidence/tests/angles.log) includes 424 exact Gaussian partial-correlation checks, bounded tests on discrete laws and a mode whose correlation tends to one.
+[Preprints and self-contained sources](output/yang-mills-preprints.zip) · [Adversarial examples](CHALLENGES.md) · [Review reports](review/README.md) · [Credits](CREDITS.md)
 
-## From a slice to a physical energy
-
-* **On a fixed spatial lattice**, [The first gauge-invariant band](output/pdf/band.pdf) proves a lower bound uniform in the volume for compact connected groups with nonabelian simple Lie algebra in an explicit strong-coupling regime. For the defining representation of $\mathrm{SU}(2)$ the bottom of the band is $6-71J^2/840+O(J^4)$ in the paper's units. The infinite-volume edge has no eigenvector. The spatial continuum limit requires additional control outside this regime.
-* **On the Wilson trajectories**, [the three-strip test](output/pdf/angles.pdf#page=8) uses one distant strip and two nearby strips at a fixed physical separation. For a positive proportion of positions, one needs bounded amplification of the conditional pair estimates and a small integrated error. [Finite conditional tests](output/pdf/collars.pdf) explains how to change resolution without assuming that the blocked measure is reflection positive.
-* **On the physical Hilbert space**, the [Lean development](formal/README.md) relates positivity of a matrix at three times to the absence of spectrum in an interval above zero. It also tracks passage from finite readings to a total family of physical states. The [joint replay](evidence/lean.json) checks 127 theorem reports across 23 modules. The Wilson estimates and reconstruction inputs are explicit hypotheses.
-
-A lower bound for a resampling algorithm can be too strong. For $\mathrm{SU}(4)/\{\pm I\}$, [a magnetic twist](output/pdf/flux.pdf) defeats one proposed test over all exterior configurations. This is an obstruction to that test. The physical Hamiltonian may still have a gap.
-
-## Read, reproduce or challenge
-
-[All papers and source archives](output/yang-mills-preprints.zip) · [Individual sources](output/arxiv/) · [Lean proofs](formal/) · [Calculations](checks/) · [Source assessment](sources/AUDIT.md) · [Review findings](review/README.md)
-
-The PDFs are conventional single-column AMS manuscripts. Each source ZIP builds independently with pdfLaTeX. These are research drafts. The [credits](CREDITS.md) explain the use of AI in the arguments and reviews. No Clay decision or arXiv submission is implied.
+The articles are research drafts developed with AI assistance. The reviews used separate model contexts. The calculations and Lean files cover the stated parts of the arguments. No human peer review, arXiv submission or Clay decision is claimed.

@@ -2,7 +2,34 @@
 
 Run from the directory containing this file. With the repository checked out, that directory is `problems/yang-mills-existence-mass-gap/transfer`. The papers, source archives, calculations, evidence and Lean sources are included. The three upstream repositories can be downloaded separately to repeat the external checks.
 
-## Start with the counterexample
+## Test the boundary comparison
+
+```sh
+python3 -IB checks/exchange.py
+python3 -IB checks/records.py
+```
+
+The [boundary calculation](evidence/tests/exchange.log) recovers the two ways of joining the sheets in flat SU(2) fields, corrects each single error and exhibits a tie. A separate two-element Wilson model gives a shifted spin sum of 8463595021023232 in both period bases. The [spectrum calculation](evidence/tests/records.log) uses 49 conjugation orbits of an $S_3$ field. Discarding two links increases the apparent purity from 0.51520 to 0.78296. A product example checks how weak correlations can conceal a large amount of thermal weight. These are finite controls.
+
+## Check the change of sign
+
+~~~sh
+python3 -IB checks/crossed.py
+python3 -IB checks/tilt.py
+~~~
+
+The [free-box calculation](evidence/tests/crossed.log) assembles the positive link Laplacian from 4,320 edges and 5,400 squares, verifies the integer residual of every solve and repeats the sign calculation after changing the gauge. The [angular check](evidence/tests/tilt.log) computes a first derivative from the signed lattice triples on 48 rays at both centers in seven geometries. It integrates the required polynomials by an exact rule checked on every monomial through degree six. The estimates on the full Wilson measure are in the paper.
+
+## Check the conditional updates and lifts
+
+~~~sh
+python3 -IB checks/boxes.py
+python3 -IB checks/planes.py
+~~~
+
+The [box update](evidence/tests/boxes.log) includes a finite Wilson law, a variational solve, rare components and a Gaussian threshold check. The [finite lift](evidence/tests/planes.log) includes a nonabelian normal subgroup, a projected line kernel, open and wrapped patches and the odd-period seam.
+
+## Additional controls
 
 ```sh
 python3 -IB checks/angles.py
@@ -36,7 +63,7 @@ The local suite uses only the standard library. Individual tests distinguish exa
 python3 -IB checks/run.py --sources tmp --prior ../paper --out tmp/replayed
 ```
 
-The `--prior` argument locates the earlier Yang–Mills papers in the parent Open Physics folder. If using the standalone archive, obtain those files from [the recorded earlier edition](https://github.com/nazeeh111/open-physics/tree/bf9f7bda9ffec41cc05c11bff28391167005a7ab/problems/yang-mills-existence-mass-gap/paper). The [extended run](evidence/tests/results.json) records the Python version and SHA-256 digests. Some diagnostic formatting and floating-point output can vary by platform. A successful run tests the listed cases. It cannot rule out an unobserved low-energy sector.
+The `--prior` argument locates the earlier Yang–Mills papers in the parent Open Physics folder. If using the standalone archive, obtain those files from [the recorded earlier edition](https://github.com/nazeeh111/open-physics/tree/bf9f7bda9ffec41cc05c11bff28391167005a7ab/problems/yang-mills-existence-mass-gap/paper). The [test records](evidence/tests/results.json) include the extended run and the two boundary and spectrum scripts, verified separately with the same interpreter. This file records the Python version and SHA-256 digests. Some diagnostic formatting and floating-point output can vary by platform. A successful run tests the listed cases. It cannot rule out an unobserved low-energy sector.
 
 ## Check the Lean development
 
@@ -48,7 +75,9 @@ lake exe cache get
 lake env python3 -IB verify.py > replay.json
 ```
 
-The joint replay covered all **23 modules and 127 theorem reports**, including the fixed-level and ordered-strip conclusions. The verifier rejected a deliberate change of sign in the first coefficient of the matrix test. The [earlier separate records](evidence/ordered.json) for the three ordered-strip modules agree with the joint run.
+The [replay script](formal/verify.py) checks the complete module list. The [combined record](evidence/lean.json) covers **28 modules and 161 theorem reports**. A fresh joint replay covered 26 modules and 146 reports, including the fixed-level and ordered-strip conclusions. It rejected the deliberate sign change in the first coefficient. The [two further module runs](evidence/observations.log) checked Records and Exchange separately. They import only Mathlib. All source digests, pins, theorem names and reported axioms were checked together. A repeat of the entire set was stopped under heavy machine load during the first module. The command above reruns all 28.
+
+The [earlier separate records](evidence/ordered.json) for the three ordered-strip modules agree with the combined record.
 
 The verifier rebuilds the local modules into a fresh directory and checks the proof dependency reports. The false sign replacement in the raw matrix must fail. The [record](evidence/lean.json) gives the versions, source hashes and theorem reports. No upstream Yang–Mills development is imported into these modules. For proof checking the much larger external packages see [their separate instructions](sources/README.md).
 

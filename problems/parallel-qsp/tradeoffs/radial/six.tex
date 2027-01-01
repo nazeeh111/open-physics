@@ -1,0 +1,87 @@
+\subsection{A certificate using six real tests}\label{six-tests}
+
+We give finite bounds on the two-factor optimum of three
+dyadic instances. For each $B=128,256,512$ take $N=2^B$,
+$k=2$ and $r=1$ in Theorem~\ref{four-test-thm}. The
+program \texttt{six.py} constructs rational approximations
+of the six locations with common denominator $2^{B+144}$.
+It rounds intermediate quantities in \eqref{four-shifts}.
+Table~\ref{tab:six} concerns the resulting exact rational polynomials.
+With the option \texttt{-{}-json} the program prints all
+numerators, counts, tests and signed weights.
+
+\begin{table}[htb]
+\centering
+\caption{Bounds for the dyadic six-site inputs. Both
+endpoints have $2N$ roots. Each interval is rounded
+outward to seven decimal places.}
+\label{tab:six}
+\input{six-table}
+\end{table}
+
+Name the factor without the unique marker $F$, and
+write $P=FG$. Use the four test centers and two more
+points just to the right of $x_{++}$ and $x_{-+}$,
+with the latter two offsets obtained by rounding
+$\eta/(2B)$ down to the dyadic grid. Call the tests
+$y_i$, with $y_1=z$. At each test let $l_i(t)$ be a
+computed lower bound on $\log|y_i-t|$ for each root
+location $t$, omitting the marker at $y_1$. We use a
+nonzero integer vector $w$ with
+\[
+ w_1>0,\qquad \sum_i w_i=0,\qquad
+       \sum_i w_i(l_i(t)-l_i(c))=0
+               \quad(t=-1,1,t_-,t_+).
+\]
+The alternating maximal minors of the six by five
+matrix of constraints supply this vector, after
+clearing denominators and choosing the sign.
+The identities and strict inequality are checked
+on the rational lower bounds themselves.
+
+Put $W=\sum_i(w_i)_+$ and write $n_t$ for the
+multiplicity at $t$. Test $F$ at the positive rows
+and $G$ at the negative rows. This gives
+\[
+ W\log(\norm F\norm G)\ge
+ \sum_{w_i<0}(-w_i)\sum_t n_t l_i(t)
+                          +q\sum_i w_i l_i(c) .
+\]
+Indeed the contribution from the unknown counts of
+$F$ reduces to the last term by the four identities
+and $\deg F=q$. Thus one certificate applies to every
+partition, even though the degree is very large.
+
+For the upper bound the program chooses finite
+integers $s,t$ in the allocation leading to
+\eqref{four-shape}. Its choice for the unmarked
+factor first rounds $(2\log2-A)/(8\Lambda)$ to an
+integer $s$ to reduce the difference between $P_0$
+and $Q_0$. It then takes the nonnegative part of the
+integer floor of
+\[
+       \frac{a(A-|8\Lambda s+A-2\log2|)}{16(h_++h_-)}
+\]
+for $t$, using the numerical parameters on the dyadic
+grid. These are choices of a feasible allocation at
+finite degrees. It checks
+the counts directly. For both factors and the full
+polynomial, both endpoints are roots. In each gap
+between consecutive distinct roots the log derivative
+is strictly decreasing from positive to negative infinity.
+Bisection with exact signs brackets its zero. Taking
+the two extremes of each distance on the resulting
+interval gives rigorous bounds on the sum of log moduli.
+
+All computations use integers. For logarithms the
+program scales by powers of two and uses the series
+for $2\operatorname{atanh}((x-1)/(x+1))$ on $1\le x\le2$,
+including at $x=2$. In units of $2^{-B-144}$, flooring
+successive odd powers costs less than $9/8$ per power
+by geometric summation. Each retained log summand
+then costs less than four units and the omitted tail
+costs less than one unit. For example, after $p$ terms the tail
+in ordinary units is at most $\tfrac94 3^{-2p-1}$.
+The code chooses $p$ so that $3^{2p+1}>4\cdot2^{B+144}$.
+The comparisons, including the floors defining
+$m,M$, use these directed bounds.

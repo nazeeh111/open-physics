@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 675 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 694 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,12 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Three linear cuts
+
+[ThreeCuts](Q733/ThreeCuts.lean) contributes 19 theorems, bringing the registered total to 694 in 101 modules. The [acceptance file](Acceptance.lean) imports Q733 and ends with eight new typed examples. They include the lower bounds on the kernels of maps from eight to three and from fifteen to nine dimensions, a tangent dimension bound, a four-coordinate wedge relation and a trace identity for three off-diagonal factors.
+
+The file also checks the decomposition of trace into four products and injectivity of the coefficient map in the simple-factor proof. The specialization lemma uses an assumed dimension comparison. Lean does not establish the physical embedding, the all-degree argument, the modular algorithm, the measurement theorem or the full existence decision. See the [technical supplement](../flags/flags.pdf) for the mathematical proofs.
 
 ## Reconstructing qutrit codes
 

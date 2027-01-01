@@ -495,3 +495,297 @@ Packet `501f6e1047bb4d9a25492d4cfed7df88c0f966ba06f714aab443f45c94868da8` verifi
 - **Evidence limitation, no observed sign error.** `Wightman.lean` 229–231 imports `charFun` without its definition. To close the source-level normalization check, show its defining exponential on a point mass at positive energy, giving \(e^{itE}\) without \(2\pi\). Under that convention, `components.tex` 661–771 correctly shifts tests by \(e^{-u\omega}\), reverses conjugated heights, and uses joint Schwartz convergence and cyclicity in the same space. An independent unequal-height complex-amplitude check agreed to \(5\times10^{-16}\) and rejected the opposite reflected sign.
 
 `FieldMeasurements.lean` 19–22 gives all sufficiently small radii and all phase pairs for the fixed selected label. Compactness bounds the recentering correction. The tensor rule and Wick signs give a scalar. I independently checked 36 even tilt coefficients, the \(1536\pi\) radial integral and both stated constants. Uniformity is over characters of one refinement at fixed group. `Geometry.lean` 25–45 imposes Lie-algebra simplicity without connectedness. The threshold examples correctly show why this ultraviolet result cannot supply the missing infrared estimate.
+
+## Resampling boxes and the Gaussian calibration
+
+The following is the return from boxes_lattice in a fresh context, with a limit of 18 focused inspections or 20 minutes.
+
+**Packet** `6ab6773ccfc2b14ec01422baf0e1bad4b19c0e898542bf226d8b042aadf53078` passed `stack+ review verify`. I read pinned `REQUIREMENTS.md`, `paper/boxes.tex`, `formal/Boxes.lean`, `checks/boxes.py`, `tmp/boxes/second.log` and `tmp/boxes/test3.log`. I replayed the Python source from the packet and matched its log. I inspected the Lean source and axiom log without rebuilding. No files changed.
+
+**Intended result.** A finite Wilson resampling estimate and additional physical hypotheses turn a small fourth-power average into an upper bound on the fraction of phases with low physical thresholds.
+
+**Low severity, domain omission.** At `boxes.tex` lines 118–125 and 689–706, the first invalid inequality if negative couplings are allowed is the log-weight oscillation bound \(4\beta\). Take \(\beta=-\log 4\). Then \(\alpha=-270/17<1\) and \(q=-15/272\). The \(k=1\) bound has negative right side for any bounded nonconstant centered function. Explicitly assuming the conventional \(\beta\ge0\), or using \(|\beta|\) in both places, resolves this.
+
+**Checks.** On the period-four torus at meshes \(1,1/2,1/3\), I independently enumerated faces and checked reflected masks. No face joined active boxes. Each link had 18 neighbors and inclusion probability \(1/16\). Midpoint diameters were \(1/2,3/4,5/6\). The extra mesh step for origin-based support leaves strict separation at lines 420–425. Conditional independence, the two-unit propagation estimate, the fifth-power normal equation, scalar comparison, Fejér bound and dyadic summation hold. The strong-coupling coupling argument passes for nonnegative \(\beta\).
+
+The Gaussian calculation gives \(k^2 I_k\to1/(16\pi^2)\). The second Fourier extremum contributes only \(O(k^{-3})\). The finite walk intervals bound finite-\(k\) readings, so their upper endpoints below the limiting constant are consistent. The Lean results cover algebra under assumed pairings and normal equation. The discrete controls use different masks from the full Wilson model.
+
+**Further consequence.** At each finite cutoff, the strong-coupling power bound forces zero spectral weight above \(q\) on bounded centered functions. Density extends this to centered \(L^2\), allowing replacement of \(V(f)^2\) by \(\|f\|_2^2\) in the average bound. Weak-coupling control, physical matching, and continuum construction remain open.
+
+## Rescaling the stress and counting phases
+
+The following is the return from boxes_charge in a fresh context, with a limit of 24 focused inspections or 24 minutes.
+
+**Packet `6ab6773ccfc2b14ec01422baf0e1bad4b19c0e898542bf226d8b042aadf53078` passed `stack+ review verify`.** I read `REQUIREMENTS.md`, `paper/boxes.tex`, `paper/words.tex` §§1–5, `paper/components.tex` §§2–4, `investigations/distant.md` §§1–3 and `investigations/ward.md` §§1–2.1. I made no edits.
+
+**Intended result.** With the same physical phases and regulator extraction throughout, a sufficiently small fourth-power average for one calibrated momentum-density predictor excludes gaplessness in a positive fraction of phases. A vanishing lower limit excludes it almost surely. The continuum upper estimate remains open.
+
+**No consequential divergence found in the conditional reduction.**
+
+- `distant.md` lines 57–96 and `boxes.tex` lines 478–511. The angular commutator gives the nested bound stated. Substituting \(m_l\le32d\,2^{-12l}\) yields at most \(2^{100}d^2 2^{-16l}\), sufficient at \(d\le2^{-108}\). The band-limited translation charge then tests every compact word. This step depends on the charge law holding on that full domain. Multiplying momentum density by \(\ell^4\) preserves the dimensionless rotation charge and gives the required \(\ell^8\) in the squared vacuum norm.
+- `distant.md` lines 102–181 and `ward.md` lines 108–155. The rare-projection bound and weighted supremum comparison hold under the stated local-net assumptions. The smooth-domain inverse estimate controls neighboring dyadic bands with a decaying \(2^{-j/2}\) factor. The weak graph limit identifies the resolvent of \(\overline A^*\overline A\), which suffices for the local absolute-value projections. I found no need for essential self-adjointness of the smear.
+- `boxes.tex` lines 513–675. Countable dyadic summation accommodates phase-dependent scales. The short-time tail is dominated by \(Cw_n2^{p_0n}\). Fixed-\(M\) regulator limits have the correct direction. `words.tex` lines 327–340 and 677–690 supply uniform moments and separated-list estimates under their inputs. The second prediction also needs independent fresh randomness in disjoint regions, explicitly required at lines 609–618.
+
+**Low severity, ancillary quantifier.** `boxes.tex` lines 119–128 and 685–705 leave nonnegativity of the inverse coupling implicit. If the finite-regulator claim allows \(\beta=-2\), then \(\alpha<1\) and \(q<0\). At \(k=1\) the norm bound has a negative right side for any nonconstant centered bounded function. An explicit \(\beta\ge0\) convention, or using \(|\beta|\) in the influence bound, resolves this. The cited positive-coupling histories already exclude the example.
+
+**Limits.** I did not verify the external November reconstruction, the referenced filling and separation proofs outside the packet, or the actual continuum matching and update upper bound. This review supports the conditional criterion only.
+
+## Finite normal subgroups and the transfer
+
+The following is the return from test_plane_transfer in a fresh context, with a limit of 18 focused inspections or 20 minutes.
+
+Verified packet `227571a10e38d621127112e58a2f3716337a060d3299aab7141a10384a2a11c1`. Read only its `REQUIREMENTS.md`, `paper/planes.tex`, `checks/planes.py` and `tmp/planes/finite2.log`. No edits.
+
+**Intended result.** The regulator lifts a prescribed quotient Wilson law. Complete planes control its projected error. Vertex averaging and mark compatibility limit additional propagating directions to vertex-disjoint straight periodic lines. The quotient’s mass gap remains open.
+
+**High — `paper/planes.tex` lines 929–940.** The separated-box geometry alone does not support the stated \(\exp(o(a^{-2}))\) test costs. In the sharp sign example take \(n=1/a\), a box of steps \(m,m,1,1\) with \(m=n-4\), and the perimeter sign around its \(m\times m\) square. Divide the test by \(w=\eta^r3^{-2r-2m}\), where \(r=n^2-m^2\). Its norm is \(\exp(O(n))\). The exterior filling contributes \(w\) before rescaling, and every surviving sign term is nonnegative. The full expectation is therefore at least \(1/(1+\delta)\to1\). Its local image is \((\eta/9)^{m^2-r}\to0\). I independently checked the two boundaries coincide and exterior link counts equal \(2r+2m\) at \(n=16,32,64\). Require the positive exterior area fraction from lines 905–909 or explicitly require \((\delta_B+\delta)\prod_j\|f_j\|_\infty\to0\).
+
+**Medium — abstract lines 86–88.** Unrestricted rectangles defeat exponential decay in minimum area. Take \(G=\mathbb Z/4\), \(K=\{0,2\}\), \(h(g)=\cos(\pi g/2)\), \(\beta=0\), sides \(n,n,N,N\). A complete plane contributes one precisely for flat quotient plaquettes, by telescoping. The \(N^2\) independent short planes have flatness probability \(p=2^{1-n^2}\), tilted to \(p(1+t)/(1+pt)\) with \(t=(\eta/9)^{n^2}\). Other planes give vanishing relative error by the plane bound. If \(N\sqrt p\,t\to\infty\), flat-plane counts distinguish the laws with total variation tending to one. I verified binary plaquette ranks \(15,24,48\) at \(n=4,5,7\). Specify fixed aspect ratios or include plane counts.
+
+**Review limits.** No defect found in §§1–3’s displayed finite estimates, positivity, noncentral argument, multiplicities or sharp example. Replaying the pinned Python source reproduced all six log entries. Those diagnostics cover selected finite configurations. I did not independently establish the infinite-volume theorem or continuum existence.
+
+## Boundary conditions, Gibbs states and physical labels
+
+The following is the return from test_plane_states in a fresh context, with a limit of 22 focused inspections or 23 minutes.
+
+Verified packet `227571a10e38d621127112e58a2f3716337a060d3299aab7141a10384a2a11c1`. I read the pinned `REQUIREMENTS.md`, `paper/planes.tex`, `checks/planes.py`, `tmp/planes/finite2.log`, `sources/AUDIT.md` and relevant sections of `paper/components.tex`. Replaying the pinned Python checks with `-B` reproduced the log exactly. No files changed.
+
+**High severity — full-field continuum comparison, `planes.tex` lines 905–909 and 929–942.** The stated box geometry alone cannot support the preceding \(\exp(o(a^{-2}))\) growth allowance. On an \(n^4\) torus at \(a=1/n\), take the product sign model of §3 and the sign loop around an \(m\times m\) square, \(m=n-4\), in an admissible box. The complementary filling has \(r=n^2-m^2=8n-16\) faces. Multiply the loop by \(\eta^{-r}3^{2r+2m}\), which grows as \(\exp(O(n))\). Its local map equals \((\eta/9)^{m^2-r}\to0\). The complementary filling contributes exactly one to the unnormalized torus expectation. Every surviving sign term is nonnegative, giving a normalized lower bound \(1/(1+\delta)\to1\). I enumerated edge parities and mark counts for \(n=12,16,32,64,128\). At \(n=32\) the exterior uses 536 links. Resolve by requiring a fixed exterior fraction or explicitly requiring \((\delta_B+\delta)\prod_j\|f_j\|_\infty\to0\). The quotient-only comparison survives.
+
+**Low severity — odd time periods, lines 861–865.** The two-fixed-slice independence argument requires even time period. For \(n_0=5\) only slice zero is fixed. Given \(x_0\), the endpoint density at slices two and three is proportional to \(T^2(x_0,u)T(u,v)T^2(v,x_0)\). This has rank at least two in the finite sign example by the positive top and line eigenvalues. For odd periods, integrate the crossing step and use \(\langle F,TF\rangle\ge0\) from §3. This closes the reflection-positivity argument.
+
+I found no further consequential defect in the fixed-box boundary estimates, conditional uniqueness, affine Gibbs correspondence or conditional reflection-space conclusion. The latter uses self-adjointness to pass from eventual annihilation to one-step annihilation.
+
+Section 5 can transport an already established local theory, including its spectral sign and mass bound, through the common adjoint action. It supplies neither a dynamical lower bound for the quotient nor identification of a new continuum phase, global line sectors or ordinary faithful Wilson regulators. This review used only the pinned sources and did not independently validate upstream constructions.
+
+## Uniform estimates for transported paths and curl sums
+
+The following is the return from review_strip in a fresh context, with a limit of 12 focused inspections or 25 minutes.
+
+**Packet** `0b93fb846f29fa2e703d3434acfac26477f78cc8e61462e1fe0524031efa91e7`. Read `REQUIREMENTS.md` and `paper/crossed.tex` through `stack+ review show`. No changes.
+
+**Intended result.** Uniformly over periods \(N_i\ge200R\), outside an event smaller than every fixed power of \(\epsilon\), coordinate rectangles in the specified box have holonomy error \(O(\epsilon Ls^{3/4})\), improved to \(O(\epsilon L\sqrt{s})\) for width one. The divergence-free projection of the tree-gauge logarithms is \(O(L)\) in maximum norm.
+
+**Findings.** No consequential divergence identified in §§2–3. The following checks support that conclusion.
+
+- **Physical projection, lines 246–263 and 310–347.** Even at \(w=N-1\), the remaining step integrates the endpoint gauges and resets the orientation. The simultaneous projection acts identically on that step’s range. The other kernels commute with it because the paths share endpoints. The orientation compensation restores the initial direction in conditional expectation.
+- **Schatten estimate, lines 265–308 and 349–389.** Distinct links ensure unbiased polar products. The two tilted means cancel in the sum. Pointwise domination transfers to traces of integer powers via nonnegative kernels. The rotated orientation integral costs at most \(Cw^C\), giving total overhead \((Cw^C)^{w/N}\) after cancellation of \(Z\). This avoids inferring operator order from kernel order.
+- **Geometry, lines 403–420 and 531–561.** For \(k=\lceil\sqrt{s}\rceil\), separated long paths contribute \(s/k\), shared connectors at most \(2(k-1)\). Tree commutations use at most three thin rectangles. The quadratic boundary error after dividing by \(\epsilon\) is \(O(\epsilon RL^2s^2)\).
+- **Projection, lines 483–527 and 567–595.** Zero seam links give the correct endpoint adjoints. Reflected face sums split into boundedly many signed rectangles. Two differences of the differentiated kernel cost \(O(s^{-5})\) over \(O(s^4)\) sites. The accumulated error is \(O(\epsilon R^2L^2)=o(1)\).
+
+**Scope.** This review leaves the later covariance expansion, continuum construction and physical mass-gap test unverified.
+
+## Local gauge coordinates and determinant
+
+The following is the return from review_logchart in a fresh context, with a limit of 12 focused inspections or 25 minutes.
+
+**Packet** `0b93fb846f29fa2e703d3434acfac26477f78cc8e61462e1fe0524031efa91e7`  
+**Files read** `REQUIREMENTS.md` and `paper/crossed.tex` only.
+
+**Intended result.** Section 4 introduces a probability measure in local logarithmic coordinates that preserves bounded gauge-invariant expectations up to errors smaller than every power of \(\varepsilon\). Its integration-by-parts formula must remain uniform in all periods \(N_i\ge200R\).
+
+**Verdict.** No consequential divergence found, assuming the rectangle and Green kernel bounds.
+
+- **Rooted gauge and shell, lines 609–730.** Two admissible gauges have relative transformations differing across each edge by \(O(\varepsilon L^2)\). Rooting gives distance \(O(\varepsilon RL^2)=o(1)\) from identity everywhere, including for disconnected groups. The contraction then gives uniqueness. Right invariance of Haar identifies the Jacobian at \(g\) with \(J(X^g)\). Injectivity bounds the weighted shell integral on every orbit by one. On good orbits it is bounded by \(CR^4e^{-cL^2}\), since the smaller chart already covers the Gaussian target set. Differentiating the cutoff costs at most \(C\|v\|_1/L^2\) on that shell.
+- **Determinant, lines 772–804.** Summing the reflected first-difference kernel gives \(O(R)\) per row even after root subtraction. Each differentiated link contribution has rank at most \(m\). The trace bound therefore introduces no factor proportional to the number of vertices. Orders one through four cost \(O_*((\varepsilon R)^j)\) for the two plaquette directions.
+- **Exterior and subsequent use, lines 806–825, 897–949, 1156–1179.** Exterior links transform during orbit averaging. All differentiation sits within radius \(8R\), so no exterior face contributes. The final direction has sum norm \(O(R^2)\), giving \(O_*(\varepsilon R^2)=O_*(\varepsilon^{1/7})\). These estimates involve only the local box.
+
+I did not independently verify the rectangle or Green estimates, the full variational and logarithmic calculations, the free-box comparison, or the continuum mass-gap requirements.
+
+## Uniform error and coefficient extraction
+
+The following is the return from review_wick in a fresh context, with a limit of 12 focused inspections or 25 minutes.
+
+Packet `0b93fb846f29fa2e703d3434acfac26477f78cc8e61462e1fe0524031efa91e7`. Read only `REQUIREMENTS.md` and `paper/crossed.tex` through `stack+ review show`.
+
+**Verdict — no consequential divergence found in §§5–6**, conditional on the stated chart, rectangle and integration bounds. The intended result is the uniform expansion of the original Wilson trace covariance through order \(\beta^{-3}\), with coefficient \(Q(r)\) and scaled error \(O(\epsilon^{1/28})\).
+
+- **§5, lines 865–953.** Two summations by parts give \(m_f=O_*(R^{-5/4}+\epsilon)\). Re-expanding \((D_i+z_i)^2(z_j^2+D_jz_j)\) reproduces all six terms. Alternation eliminates the repeated-color cubic derivatives. The least suppressed discarded term is \(4z_i z_j D_i z_j=O_*(\epsilon^{58/28})\).
+- **§5, lines 955–988.** Complementary link directions annihilate the opposite insertion. The cubic bracket differentiated in its paired color vanishes by invariance. Thus the mixed square–cubic contributions cost \(O_*(\epsilon^{58/28})\) and the product of means \(O_*(\epsilon^{60/28})\) before scaling. The gauge-invariant trace defects recover the raw covariance.
+- **§6, lines 1047–1189.** The source pairings vanish in the gauge variation, giving zero divergence and directional sums for the infinite current. The truncated current needs only \(O(R^{-2})\) directional sums. At maximum separation, \((1+r)/R=O(\epsilon^{5/28})\) and \(\epsilon R^2=O(\epsilon^{1/7})\). The color contraction gives \(+m c_{\rm ad}/8\) and the fourth derivative gives \(-\mathcal B\). An independent quaternion expansion of SU(2) face products matched both cubic and quartic formulas in 2,500 checks.
+
+No unresolved finding requires a further discriminating observation. I did not verify the preceding chart construction, subsequent logarithmic asymptotic, finite-box program, or continuum mass gap.
+
+## Variational identity and logarithm
+
+The following is the return from review_rotations in a fresh context, with a limit of 14 focused inspections or 30 minutes.
+
+Reviewed packet `0b93fb846f29fa2e703d3434acfac26477f78cc8e61462e1fe0524031efa91e7`, files `REQUIREMENTS.md` and `paper/crossed.tex`. The intended result is a negative leading weak-coupling coefficient for complementary plaquettes separated along axis 3.
+
+**No consequential divergence found in §§6–7.** Conditional on the mixed covariance identity at lines 980–985, the calculation gives
+\[
+Q(r)=-\frac{m c_{\rm ad}}{48\pi^6}\frac{\log r}{r^8}+O(r^{-8}).
+\]
+
+- **Lines 1047–1128.** The degree-three gauge corrections pair only with the source boundaries. For the order-\(ts\) gauge, the opposite field vanishes there. For the first-order gauge, both endpoint transformations are identity on every source link. The remaining translation of \(z\) is invertible. Completing the transverse square gives the factor \(1/8\). Summability permits testing divergence against cutoff coordinates.
+- **Lines 1196–1314.** Direct expansion gives the alternating-word correction \(+|[U,V]|^2ABCD/2\) and the four stated current entries. Removing the symmetric derivative leaves rotations \(-c_*r^{-4}J_V\) and \(+c_*r^{-4}J_H\) at the respective centers.
+- **Lines 1318–1443.** Both leading directional derivatives vanish by tangency and complementary support. The dyadic current norms sum to \(O(r^{-4})\), excluding a logarithm in their squared norm. Each center contributes angular integral \(\pi^2/3\) times the radial logarithm. The two contributions add.
+
+**Independent checks.** On a periodic \(3^4\) lattice with quaternion colors, exact integer arithmetic preserved the minimized coefficient under three pairs of source-fixing gradients despite changes in both separate terms. Omitting the opposite corner of each face from the fixed vertices broke the identity and produced nonzero divergence. Direct lattice summation of the homogeneous density on \(64\le |x|<128\) gave 2.280229 versus the limiting shell integral 2.280363.
+
+I did not independently establish the probabilistic reduction in §§2–5, the free-box computation, or the continuum mass-gap requirements. No edits made.
+
+## The finite free box
+
+The following is the return from review_finite_sign in a fresh context, with a limit of 15 focused inspections or 30 minutes.
+
+**Section 8 is established for the stated fixed free box.** No consequential divergence found at any severity.
+
+I read packet `0b93fb846f29fa2e703d3434acfac26477f78cc8e61462e1fe0524031efa91e7`, comprising `REQUIREMENTS.md`, `paper/crossed.tex`, `checks/crossed.py` and `tmp/cross/proof1.log`. I preserved the packet unchanged.
+
+**Intended result and checks.** The first pair has negative limiting scaled covariance for the three listed representations. The second has positive limiting scaled covariance. The source corners and orientations in `crossed.py` lines 161–162 and 178 match `crossed.tex` lines 1453–1469 after converting axis indices. Script replay reproduced all eight log lines.
+
+I independently diagonalized the four link grids over the exact quadratic field generated by √3, checked the integer residuals against the boundary stencil, and computed the fourth-order traces by counting orderings of commuting and anticommuting colors. The exact threshold matched the logged fraction, approximately 1.7318320114679073. Both gradient shifts together changed the exchange term from approximately \(6.90\times10^{-9}\) to \(168480.54\) while preserving \(E_0-M_0\) and \(D_0\) exactly. The positive control gave \(E_0-M_0=1.7647858310\times10^{-6}\) and \(D_0>0\).
+
+**Normalization and error passage.** In `crossed.tex` lines 926–985, 1183–1188, 1207–1234 and 1472–1527, the two half-squares, doubled cubic contraction and half-current give \(1/8\). Subtracting the quartic trace gives \(-M_0+\kappa D_0/(m c_{\rm ad})\). The normalized ratios \(3/8,4/9,1\) all fall below threshold. With exact columns, both linear remainders vanish. The scores are \(O_*(\epsilon)\), their same-direction derivatives \(O_*(\epsilon^2)\) by alternation. The omitted terms after scaling and the final current integration cost \(O_*(\epsilon)\), which vanishes. The fixed-box partition lower bound makes the exceptional tail negligible at every power.
+
+**Exclusions.** No periodic uniformity, continuum limit, mass gap, or external acceptance was assessed.
+
+## Angular coefficient and mixed components
+
+The following is the return from review_tilt in a fresh context, with a limit of 18 focused inspections or 25 minutes.
+
+Packet `230c210cd1bcfa07909c82e7b39ba9292c2de04ef817d336531735fac8a89248`. Read `REQUIREMENTS.md`, `paper/crossed.tex`, `checks/tilt.py`, `tmp/cross/tilt1.log`.
+
+**Verdict.** Conditional on §§5–6, I recover §9’s coefficient \(m c_{\rm ad}(7\sigma-1)/(48\pi^6)\) multiplying \(r^{-8}\log r\), uniformly in direction. The covariance sign follows away from the separating cone in the stated short-distance regime. No substantive computational defect found.
+
+**Low severity, theorem scope, lines 1576–1598 and 1611–1613.** “Arbitrary nonzero” displacement and the reference to the expansion leave its radius restriction implicit. An unrestricted uniform expansion would fail because \(y\) and \(y+N_i e_i\) represent identical torus pairs, while their infinite-lattice coefficients can differ by a fixed nonzero amount as periods grow. Explicitly retaining \(1\le |y|\le\varepsilon^{-1/4}\) and \(N_i\ge200R\) for the Gibbs expansion resolves this. The deterministic asymptotic permits unrestricted \(r\to\infty\).
+
+**Independent evidence.** The off-axis symmetric correction has zero near-plane block. The diagonal subtraction cancels the forward-difference midpoint term, leaving the reflected skew rotation and preserving both source boundaries (1286–1303, 1619–1645).
+
+I expanded the cubic as curl paired with half the ordered commutator sum. Across all 20 basis choices of values and first derivatives for each field and four output components, all 1,600 coefficients matched the stencil (1649–1659), including 72 nonzero coefficients. The constant term vanished.
+
+Writing \(C=AB-BA\), the zero horizontal block gives \(ABA=0\) and \(\|AB\|_F^2=\sigma\). Thus \(\langle|C\omega|^2\rangle=\sigma/2\), \(\langle P^2\rangle=\sigma/24\). The harmonic inverse gives \(\langle D\cdot F\rangle=9\sigma/2+8\sigma/24\). The quartic average is \((4+\sigma)/24\). Gaussian bracket contraction and the two core areas give the claimed normalization. The explicit residual pairing bounds the cross term without logarithmic loss (1750–1774).
+
+The test replay matched the archived log byte-for-byte, including both near-cone rays. I excluded independent verification of §§5–6, physical continuum limits and the mass gap.
+
+## Lattice inverse near the two centers
+
+The following is the return from review_tilt_energy in a fresh context, with a limit of 14 focused inspections or 26 minutes.
+
+Packet `230c210cd1bcfa07909c82e7b39ba9292c2de04ef817d336531735fac8a89248`. I read `REQUIREMENTS.md` and `paper/crossed.tex`.
+
+**Result reviewed.** Section 9’s directional asymptotic and the transfer of the weak-coupling expansion from §§1–6. I found no substantive error under the intended displacement bound.
+
+**Low severity, theorem statement, lines 1576–1598.** The expansion refers back to an equation whose displacement restrictions appear outside the display at lines 134–138. The old restriction also says \(r\) is integral. State explicitly that \(y\) is integral, \(1\le |y|\le\varepsilon^{-1/4}\), and \(N_i\ge200R\). This resolves the ambiguity. An unrestricted uniform expansion would fail because adding a period to a fixed sufficiently large axial displacement preserves the covariance while the corresponding infinite-lattice coefficient tends to zero.
+
+**Evidence.** Complementary link components preserve the exact annihilations at lines 867–871 even with shared vertices. The final integration direction fits within \(5R+|y|+O(1)<8R\). The first-moment error \((1+|y|)/R\) is uniformly \(O(\varepsilon^{5/28})\).
+
+At both centers the opposite-plane block and constant components vanish on the source vertices. The cutoff excludes the other source. At lines 1741–1774 the inner and outer transition regions, enlarged by one lattice step, cost \(O(r^{-8})\) each in the energy. On shells of radius \(u\), the residual Green norm costs \(O(r^{-4}/u+r^{-5}u)\), and the absolute residual pairing with \(z\) costs \(O(r^{-8}/u+r^{-9}u)\). Both sums are geometric. The exact split handles cross-center interactions. Only the displayed homogeneous densities yield logarithms. Their angular derivatives are uniformly bounded since their coefficients are polynomial in the unit direction.
+
+I independently evaluated the signed-triple stencil and angular averages for ten directions at both centers on 48 sphere points. Maximum discrepancies were below \(3\times10^{-15}\), consistent with \(29\sigma/6\) and \((4+\sigma)/24\).
+
+I did not independently certify the underlying gauge-measure construction, §8, supplied programs, or the physical mass-gap problem.
+
+## Joint laws, spectra and finite checks
+
+The following is the return from records_thermal in a fresh context, with a limit of 15 focused inspections or 25 minutes.
+
+Packet `c9a9c468fad792f4f4b6bffcfc877736dcd4761cd512cb95ad4e6ecd5f78f2d0`. Read only `REQUIREMENTS.md`, `tmp/records/records.tex`, `tmp/records/records.py`, `tmp/records/proof1.log`.
+
+**Intended result.** Recover the full thermal probability list and control loss of low-energy vectors from two finite strip records. Use a distinct-draw statistic as a conditional gap certificate.
+
+**No consequential error found** in the two-strip inequality, joint isometries, mode estimates or statistical tests. The common product reference allows projection off the simulated range. The resulting weighted trace bounds the operator norm on every low-energy subspace, including degeneracies (1059–1106). Local channels increase the integer spectral moments, giving the stated direction in the inverse-purity test (382–410). The determinant estimator requires table entries.
+
+**Low severity, proof detail** (965–979, 1040–1053). Independent recording given all original links needs justification after integrating time links out of the spatial-slice path. State explicitly that conditioned on spatial slices the temporal links factor by step, with each step sampled from its adjacent slices. Verify both endpoints of every required step fit inside the stated strip margin. The Wilson plaquette factorization supports this.
+
+**Optional strengthening** (344–371). The thickness estimate is valid but its optimality should not be inferred. Write \(W'=W(t-4wa_N)\). Given centers, \(a,b\) are independent identically distributed with mean \(c\). Hölder gives \((\mathbb E[\sqrt a\mid x,y])^2\ge c^3/\mathbb E[a^2\mid x,y]\). Cauchy–Schwarz then gives affinity at least \(W/W'\), improving the squared thickness bound to \(2(1-W/W')\).
+
+**Independent controls.** Reproduced 49 orbits, purities 0.51519839949 and 0.78295651302, thick-strip squared error \(80/481\), determinant \(6912/103823\), and all 1,386 compression checks. All 511 nonempty binary \(3\times3\) tables passed swap and determinant identities, including zeros. No failure in 4,096 asymmetric two-state channel trials, including near-degeneracy. The omitted-chain covariance obstruction is valid.
+
+External results, Wilson history hypotheses, physical matching and the open distinct-draw bound remain unverified. No edits.
+
+## Inputs on the original cube
+
+The following is the return from records_parent in a fresh context, with a limit of 18 focused inspections or 26 minutes.
+
+**Packet** `c9a9c468fad792f4f4b6bffcfc877736dcd4761cd512cb95ad4e6ecd5f78f2d0`
+
+I read `REQUIREMENTS.md`, `tmp/records/records.tex`, and relevant sections of `tmp/records/posterior-distance.tex`, `investigations/pressure.md` and `paper/lifts.tex`.
+
+**Intended result.** Under specified history estimates on the original Wilson cube, two finite observations on a shorter rectangle approximate its complete normalized Gibbs spectrum at the same bare coupling, uniformly in the finer cutoff. Physical matching and the small determinant estimate remain separate inputs.
+
+**No consequential discrepancy found in the requested extraction.** The following checks discriminate the principal failure modes.
+
+- **Pins.** `posterior-distance.tex` 203–253, 760–806 and 1139–1165 explicitly allow arbitrary fixed revealed nontree positions and bound joint variation against the conditional product in both required cases. Disintegration and the triangle inequality give `records.tex` 503–527, 574–591. Taking the source distance as half the manuscript distance preserves its threshold and quarter-period restriction for nonempty targets. The tree coordinates are independent. The connected-group restriction is acknowledged.
+- **Exceptions.** `lifts.tex` 244–316 covers every sufficiently fine level including \(i=N\), with exponent \(H_i^{4/5}\) per prescribed distinct face. `pressure.md` 57–61, 116–126 supports deterministic predictions on small patches. Polynomial thinning and witness counts leave an exponent exceeding every fixed power of \(\log b_i\). No terminal filling error enters.
+- **Pressure and transfer.** `pressure.md` 447–482 gives (28) with a parent-independent starting scale. All mixed spatial lengths remain even in finest steps and exceed four steps eventually. The trace time may be odd. In `records.tex` 614–678, \(h<k\) and small \(Pa_N\) leave at least one third of the shorter period for the trace. The contraction Jensen argument handles leftover steps without assuming commutation.
+- **Powers.** At every finer level, \(\sqrt{D_i}/b_i^{12}\gtrsim u_i^9\). Four shortenings lose at most order \(P^4\) in the exponent, leaving \(u_i^5\) after absorbing pressure and counting costs.
+
+I did not reprove upstream action estimates, inspect external submissions, or verify physical matching or the open mass-gap criterion. No edits made.
+
+## Simulation on auxiliary tori
+
+The following is the return from records_decode in a fresh context, with a limit of 14 focused inspections or 25 minutes.
+
+Read packet `c9a9c468fad792f4f4b6bffcfc877736dcd4761cd512cb95ad4e6ecd5f78f2d0`, files `REQUIREMENTS.md` and `tmp/records/records.tex` only.
+
+**Intended result.** At the parent bare coupling, the two finite records on a shorter rectangle permit independent simulation of the fine central slices, preserving the records in the joint comparison. The error is uniform in the finer cutoff.
+
+**No consequential divergence found** under the stated hypotheses. At lines 744–805 the primitive posterior factors over exceptional components. A component meeting the requested region and escaping the quarter-margin would exceed the excluded diameter \(D_i/2\). The finer-history simulation reads within \(2d_i\) of the annulus, leaving at least \(2d_i\) to the root before the \(o(d_i)\) tree change. Thus all its inputs are available from the distant pins. Conditional independence given the full input and output justifies simulating the two hidden lists separately. At lines 866–924 the comparison pays twice for replacing these lists. Exposing the annular primitives then separates the interior in the full density. Remote earlier reveals disappear from the interior conditional even when highly atypical.
+
+Lines 944–1022 transfer a bounded local test, then telescope under true prefixes. This works for arbitrary deterministic orders, with no uniform estimate at individual pin values. The \(6d_i\) read radius plus tree margins fits \(8d_i\). The exponent \(u_i^{21}/b_i^{12}\) dominates \(u_i^9\), and shortening costs at most order \(P^4\) in the exponent. The remaining \(u_i^5\) absorbs pressure and reveal counts. The cell and thickness powers agree.
+
+**Minor clarification, lines 965–979 and 1040–1044.** The two-strip theorem conditions on paths of spatial slices. The text states independence given all original links. The resolving observation is that fixing the spatial path separates temporal links into independent one-step slabs, each depending only on its adjacent slices. Including those endpoints within the stated margin supplies the required conditional independence.
+
+I did not verify the cited estimates, physical matching, or open thermal criterion. No edits made.
+
+## Shape and physical limit
+
+The following is the return from records_limits in a fresh context, with a limit of 15 focused inspections or 25 minutes.
+
+Packet `c9a9c468fad792f4f4b6bffcfc877736dcd4761cd512cb95ad4e6ecd5f78f2d0`. Read `REQUIREMENTS.md`, `tmp/records/records.tex`, `tmp/records/shape-rigidity.tex` §§1–3 and 6, and `paper/walls.tex` §§3–5.
+
+**Verdict.** The conditional exclusion of spectrum in \((0,A_*/L)\) holds. I found no consequential error in the length comparison or physical implication.
+
+- **Low severity, missing justification.** `records.tex` lines 106–112, 965–979 and 1040–1044 require independent recordings conditional on the spatial-slice path. The proof states independence given all original links. To close this distinction, condition the Wilson density on all spatial slices. Temporal plaquettes couple time links only within one time step, so those layers are conditionally independent and each uses its two endpoint slices. The extra endpoint fits the \(102d_j\) margin.
+- **Length check.** At lines 614–678, a nonsymmetric insertion selecting \(0\to1\) for a symmetric two-state transfer with diagonal \(0.97\), \(p=62,l=22,k=3,d=10,h=1\), gave the compression and reflected traces \(1.5112\times10^{-10}\) and \(1.6538\times10^{-10}\), below the single-insertion trace \(0.01466\). Four shortenings preserve the claimed exponent.
+- **Thermal and phase check.** At lines 1148–1294 the strict margin permits mesh subsequences at each selected period. Root extraction preserves that order. With energies \(0,.45,1.1,1.4\), cyclic insertion, \(P=16,w=.5,s=h=1,g=2,b=1,b'=.8\), the lag polynomial and transition sum agreed within \(10^{-15}\), including surviving negative thermal terms. Continuity and full support transfer exclusion to zero-probability phases. Boosts remove the finite exceptional list.
+
+**Open dependency.** The measured distinct-outcome bound, physical matching, vacuum and nontriviality remain unproved here. Resolution requires those observations on the same selected trajectory. I did not verify external inputs, code, formal proofs or Clay identification. No edits.
+
+## Two lists of binary measurements
+
+The following is the return from records_binary in a fresh context, with a limit of 14 focused inspections or 24 minutes.
+
+Reviewed packet `7c168d85a5d6b6c1d2b8f79feb5b00b46054c287fd28a2f6e134b58863c6d4e9`. Read `REQUIREMENTS.md` and `tmp/records/{records.tex,records.py,Records.lean,proof4.log,lean1.log}`.
+
+**Intended result.** Section 8 bounds one ordered thermal weight using the maximum least singular value of bounded cross-covariances and the joint simulation error. Control of total tail weight also uses a half-period trace bound.
+
+**No consequential defect found in the finite proof** (TeX 1382–1452). The traceless restriction has trace \(g\) and eigenvalues at most one, leaving at least one unit of trace across its final \(d-r+1\) positions. Centering preserves the lower bound. Independent simulations change each covariance by at most \(6\eta\). The singular-value perturbation argument allows asymmetric records.
+
+**High significance for interpretation** (TeX 1454–1501). The uniform covariance estimate remains open. A chosen set of weak tests cannot establish it. At 4,096 pairs the example gives maximal covariance \(1/64\) yet tail weight \(0.221217\). Resolution requires the stated bound over all tests along the chosen extractions, uniform half-period trace control, and the separate physical inputs.
+
+**Formalization scope** (Lean 31–144). Seven lemmas cover overlap budgets, finite rearrangement, conditional singular-list contraction, squared weights and interpolation. The log reports only standard axioms. Section 8’s frame argument and covariance theorem remain unformalized. A Lean theorem deriving the displayed bounds from the transfer and simulation hypotheses would resolve that distinction. I did not replay Lean.
+
+**Disproof attempt.** Dropping operator positivity fails. Take \(J_{ij}=(1+x_ix_j)/9\) with \(x=(-0.8,0,0.8)\). Centered covariance has rank one, yet the entrywise square root has nonzero determinant and a negative eigenvalue. This confirms the importance of the stated hypothesis.
+
+Pinned Python replay matched `proof4.log` byte-for-byte. The code checks selected tests and product weight enclosures. The covariance optimum follows from the manuscript’s sign-basis argument. I did not verify external references, Wilson inputs or continuum matching.
+
+## Inferring which boundary was used
+
+The following is the return from review_seam in a fresh context, limited to 10 focused inspections or 22 minutes.
+
+Packet `e39152b81b9f72fc3c995c7984cd9e74b1d7eb23d5a155508333aaeb5725b71d`. I read `REQUIREMENTS.md`, `tmp/exchange/exchange.tex` §§1, 4–5 and the transfer introduction, `tmp/exchange/exchange.py`, `tmp/exchange/check1.log`, and `formal/Exchange.lean`.
+
+**Verdict** — No blocking flaw in the obstruction for partial couplings of raw Wilson measures at sufficiently small fixed tolerance. The ordinary chessboard estimate uses even cover lengths. The shifted half-circle argument correctly bounds the restricted kernel by the unrestricted symmetric one. Independent gauges control mixed products on vertex-disjoint squares. Pulling back the observed ordering preserves holonomy, and the circuit bound holds uniformly over perturbations. Gauge transitivity has the stated connected simple scope.
+
+**Moderate wording issue** — Abstract lines 55–59 suggest exponentially small classification error under each normalized law. Lines 572–581 and 630–642 yield error *mass* relative to \(Z\). Under the shifted law the probability bound acquires \(Z/Z^\times\). Specify joint error mass relative to \(Z\), or assume \(Z^\times/Z\) bounded below as at lines 471–474. The physical exponent at line 470 also requires a fixed positive physical scale. Fixed aspect ratios alone permit slower growth.
+
+**Minor scope issue** — At lines 650–655 explicitly retain positive group dimension for perfect flat recovery. A finite group has a positive chance of identical vertex gauges throughout, making the observations ambiguous.
+
+I independently summed the Ising model by eliminating an independent vertex set and enumerating remaining spins modulo global reversal. The ordinary sum was \(8914387694964994\), both shifted sums were \(8463595021023232\), and the Wilson loss was \(0.09858098980269565\). The checks support the examples. Lean covers finite algebra only. The partition-function lower bound remains open.
+
+## A spatial translation on one cube
+
+The following is the return from review_half in a fresh context, limited to 13 focused inspections or 25 minutes.
+
+**Packet** `e39152b81b9f72fc3c995c7984cd9e74b1d7eb23d5a155508333aaeb5725b71d`. I read `REQUIREMENTS.md`, `tmp/exchange/exchange.tex`, and relevant portions of `tmp/records/shape-rigidity.tex`, `tmp/exchange/bounded-purity.tex`, and `tmp/records/records.tex`.
+
+**Verdict.** I found no consequential defect in the conditional one-cube criterion. The parallel goal of proving a physical Yang–Mills gap remains open.
+
+- `exchange.tex` 167–273. The swapped period lattice has the same index and generators. The signed series in \(x\) is dominated at the first even numerator above \(n/2\), where its time argument is at least \(1/4\). The cap bounds all normalized bases by one. The shrinking even grid suffices for the limiting power inequality. Strictly increasing integer vanishing orders contradict the finite endpoint order. The Hölder exponents recover time one correctly.
+- Lines 277–328. Folding gives time \(qK^4/2\), and the denominator in the moment ratios remains bounded away from zero. The strict estimate \(B/(g+1)<1\) survives integral \(B\). Substituting \(N=Kn,\rho=1/2,A=1\) in `shape-rigidity.tex` 91–105 and then \(2N,\theta=e^{-2g}\) in `bounded-purity.tex` 286–331 recovers the quoted exponent and both time cutoffs.
+- Lines 756–778. The inference follows conditionally from `records.tex` 1227–1317. The long arc \(P-2s\) eventually meets both cutoffs. Probe matching, moment control, phase support and Lorentz invariance remain essential.
+
+**Moderate wording issue.** Lines 55–58 suggest exponentially small classification error under either normalized law. Lines 632–642 bound the shifted error mass relative to \(Z\), giving an extra factor \(Z/Z^\times\) in the shifted probability. Qualify the abstract as at lines 472–474. A uniform lower bound on \(Z^\times/Z\), or a direct shifted-law probability bound, would remove this objection.

@@ -6,6 +6,10 @@ The order follows the argument from the continuum target to Wilson estimates and
 
 The [transfer collection](transfer/ARTICLES.md) adds work on ordered correlations, the first gauge-invariant band, a magnetic obstruction and the measurement of retained fields. Its [Lean proof boundaries](transfer/formal/README.md), [open inequalities](transfer/CHALLENGES.md) and [verification instructions](transfer/REPLAY.md) are tracked separately.
 
+The [last comparison](transfer/output/pdf/exchange.pdf) tests a shift of half a spatial period. It uses a bound on a ratio of Wilson integrals that remains open, and rules out one proposed method of matching their integrands. The [two-observation paper](transfer/output/pdf/records.pdf) controls loss of information in a measured spectrum under specified hypotheses. The [handoff](transfer/README.md#what-would-justify-reopening) describes the evidence needed to resume.
+
+For an estimate on the original Wilson measure, read [sign changes of elementary squares](transfer/output/pdf/crossed.pdf), the [finite box](transfer/checks/crossed.py) and the [angular calculation](transfer/checks/tilt.py). The sign concerns distances that shrink on continuum tuning. The [resampling paper](transfer/output/pdf/boxes.pdf) formulates an open test at fixed physical box size. The [finite subgroup paper](transfer/output/pdf/planes.pdf) bounds extra transfer directions of a modified action.
+
 For the fixed lattice question, start with [one conditional observation](transfer/output/pdf/pinning.pdf), then read [refinement and central defects](transfer/output/pdf/lifts.pdf), [continuum words](transfer/output/pdf/words.pdf) and [components and the vacuum](transfer/output/pdf/components.pdf). The common rate on the retained infinite lattice is an open dynamical input.
 
 The 20 December snapshot below lists 245 standalone AMS articles and 4497 pages. See the [verification record](audit/README.md), [source audit](audit/sources.md) and [historical work](earlier-investigation.md).

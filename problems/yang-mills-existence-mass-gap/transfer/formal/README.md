@@ -12,14 +12,14 @@ lake exe cache get
 lake env python3 -IB verify.py > replay.json
 ~~~
 
-The first two commands can download the Lean toolchain, repositories at the supplied pins and mathlib build products. A local installation with those exact dependencies can run just the last command. Leave the manifest in place. The record names all package revisions, source hashes, reported theorem dependencies and the result of a deliberate mutation. A different platform can change the toolchain description. Compare the mathematical inputs and the list of reports to [the replay evidence](../evidence/lean.json).
+The first two commands can download the Lean toolchain, repositories at the supplied pins and mathlib build products. A local installation with those exact dependencies can run just the last command. Leave the manifest in place. The record names all package revisions, source hashes, reported theorem dependencies and the result of a deliberate mutation. A different platform can change the toolchain description. Compare the mathematical inputs and the list of reports to [the replay evidence](../evidence/lean.json). The [run history](../REPLAY.md#check-the-lean-development) identifies which modules were checked together and which separately.
 
 The checker runs Lean 4.19.0, checks the HEAD revision of every dependency against the supplied manifest, puts a fresh directory first in the import path, removes the project's regular build directory from that path and verifies each local module from source. It checks the requested reports against the set consisting of propext, Classical.choice and Quot.sound. It also changes the sign of the first raw coefficient in a temporary copy of the acceptance file, replays it and expects a type error in the proof of the stated equivalence. This tests one meaningful failure mode. It does not check the integrity of all existing dependency binaries or prove that each external mathematical hypothesis is true.
 
 A lightweight diagnostic after dependency setup is available with the following command. The full verification above also checks the source list and negative control.
 
 ~~~sh
-lake build OrderedAcceptance Pinning OneLevel
+lake build OrderedAcceptance Pinning OneLevel Boxes Planes Crossed Records Exchange
 ~~~
 
 ## Independent targets
@@ -65,6 +65,11 @@ The remaining challenge statements concern the comparison of projection errors, 
 | [Pinning](Pinning.lean) | Cancellation of weighted volume, iteration with arbitrary barriers, exchange of two samples and two-cell reweighting | The analytic, geometric and path estimates of the [observation paper](../paper/pinning.tex), passage to continuous priors |
 | [Refinement](Refinement.lean) | Second differences at longer steps, intervening ratios, summable comparison and induction from one resolution | Reflection positivity, local bounds on the terms and the first rate |
 | [OneLevel](OneLevel.lean) | Matched second differences give the raw matrix and interval of resolvent points in all supported phases | Joint matching of a dense set of words in a physical construction |
+| [Boxes](Boxes.lean) | Polynomial invariance of distant pairings and the exact minimum of the three-average test under its normal equation | Conditional resampling law, operator estimates for the stress observable and physical charges |
+| [Planes](Planes.lean) | Cancellation under finite permutations, expansion over face subsets and the weight of a complete plane | Lattice geometry, transfer operator, Gibbs states and the conditional continuum comparison |
+| [Crossed](Crossed.lean) | Two centered squares with four explicit cutoff errors, signed cubic minors, angular algebra, two rays and a finite sign threshold | Uniform local gauge construction, probabilistic error bounds, spherical averages, large-distance estimate and integer solves |
+| [Records](Records.lean) | Finite rearrangement and squared singular values, moment interpolation, finite trace budget, covariance errors and detection given a spectral expansion and frame pairings | Kernel comparison, eigenmatrix construction, actual Wilson simulations, rank estimate and phase matching |
+| [Exchange](Exchange.lean) | Minimum error count on a given circuit, common mass of two finite measures, affinity bound, single-edge commutator | Geometry, Wilson probability estimates, analytic propagation, sign rounding and the small odd weight |
 | [Acceptance](Acceptance.lean) | Explicit endpoint statements in the preceding list | A solution of the remaining research problems |
 
 The graph representation avoids assuming a bounded Hamiltonian or discreteness of the physical spectrum. In the finite thermal modules the eigenbasis is an input. The two uses of spectral data should be kept distinct. The [source audit](../sources/README.md) concerns other projects and their toolchains. No upstream module is imported into this Lean package.

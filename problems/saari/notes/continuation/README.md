@@ -1,5 +1,16 @@
 # Complete orbits and complex time
 
+## Measuring the entire shape
+
+**[How slowly can a Newtonian system change shape?](../../paper/shape.pdf)** brings the results below together. For the standalone Lean replay and numerical certificate see the [verification guide](../../VERIFY.md#four-derivatives-of-every-distance).
+
+- [The sharp local criterion](shape-turns.md) identifies relative equilibrium from four derivatives of all the squared distances at one instant. [A triangle](triangle.md) shows exactly why three can fail. [Lean](../../lean/Saari/DistanceDerivatives.lean) proves sufficiency. The improvements assuming constant inertia use the [imaginary-time rank test](../reversal.md) and a sixth derivative of the potential.
+- [A quantitative estimate](four-derivatives.md) controls angular momentum deficit by four distance derivatives without inverting the position Gram matrix.
+- [Complex-time disks](radius.md) give a bound on how far away all singularities of the squared distances and their reciprocals could be. This also constrains the spectrum of any invariant measure on a nonrigid constant-inertia orbit.
+- [A force bound across a cut](force-cuts.md) prevents cancellation in the complex planar equations for generic masses, uniformly in the configuration. This gives [rigidity under entire continuation](holomorphic.md) for any body count. [Hidden rotation](hidden-rotation.md) bounds the singular angular rate under a finite branching hypothesis on the distance data.
+
+## Other estimates
+
 [Recurrence and auxiliary functions](recurrence.md) shows why it suffices
 to rule out recurrent nonrigid trajectories on a fixed positive-deficit
 level. It also gives a polynomial observable once a positive lower bound

@@ -10,6 +10,7 @@ const glyphs={
  long:'m9 2 10 2 3 8-5 8-6 2-9-4V9l7-7Zm-7 7 7 2 6-6 4-1M9 2l6 3m-6 6 2 6 6 3M2 18l9-1 6-6 5 1m-5-1-2-6',
  bcc:'m8 2 9 2 5 7-3 7-8 4-8-5-1-8 6-7Zm0 0 3 7-1 7 9 2m-17-9h9l6-5m-7 12-7 1m8 5-1-6',
  ST:'m3 6 9-4 9 4-9 4-9-4Zm0 6 9 4 9-4M3 18l9 4 9-4M3 6v12m18-12v12M12 10v12',
+ wheels:'M9.3 2h5.4l4.6 2.7L22 9.3v5.4l-2.7 4.6-4.6 2.7H9.3l-4.6-2.7L2 14.7V9.3l2.7-4.6Z M6.6 12l2.7-4.7h5.4l2.7 4.7-2.7 4.7H9.3Z M9.3 2v5.3m5.4 0V2m2.7 10L22 9.3M17.4 12l4.6 2.7M14.7 22v-5.3m-5.4 0V22M6.6 12 2 14.7M6.6 12 2 9.3',
  T:'m12 2 10 17H2L12 2ZM7 10.5h10L12 19l-5-8.5Z',
  Tt:'m2 5 10 15L22 5H2Zm0 14L12 4l10 15H2Z',
  play:'M6 4v16l13-8Z',pause:'M8 5v14m8-14v14',
@@ -32,6 +33,7 @@ function stackSettings(){
   }).join('');
   $('#settings').innerHTML=group('30-cell comparison','<div class="segment">'+buttons+'</div>'+
     (isStrip()?'<label class="switch">15-face cells only<input type="checkbox" id="blueOnly"><i></i></label>':''))+
+    group('388-cell comparison',choices('stack',[['wheels','Dodecagon turns']]))+
     group('Numerical estimates',choices('stack',Object.entries(labels)));
   if(isStrip()){
     const toggle=$('#blueOnly');
@@ -119,14 +121,17 @@ function showData(){
 function evidence(){
   const h=cfg.near;
   $('#settings').innerHTML=group('Area scale',splitButtons('Full gap','Close-up','near',h))+group('Convention','<p>Unit volume per cell. Each internal interface contributes one copy to each neighboring cell.</p>');
-  $('#proof').innerHTML='<h1>The gap that remains</h1><p>The optimum lies above <strong>4.92</strong> and at most <strong>5.28833899308713</strong>. A different foam could still do better. The threshold is just under nine millionths below this construction.</p><div class="scale">'+ruler(h)+'</div><button data-near="'+(h?0:1)+'" class="bordered">'+(h?'Show the full interval':'Magnify the last digits')+'</button>'+frequencySection()+'<h2>What the calculations establish</h2>'+
+  $('#proof').innerHTML='<h1>The gap that remains</h1><p>The optimum lies above <strong>5.111525</strong> and at most <strong>5.28833899308713</strong>. A different foam could still do better. The threshold is just under nine millionths below this construction.</p><div class="scale">'+ruler(h)+'</div><button data-near="'+(h?0:1)+'" class="bordered">'+(h?'Show the full interval':'Magnify the last digits')+'</button>'+frequencySection()+'<h2>What the calculations establish</h2>'+
     [
       ['An upper bound from one construction','The geometry view samples 9,936 curved polynomial patches, with a finer mesh near the ends of the junctions. The verifier checks their shared edges, the orientation of both sides, exact unit volumes and the integrated area. One verifier encloses the area in [5.288338993087122270, 5.288338993087124766]. A separate integration gives [5.288338993087123494677276, 5.288338993087123494677277]. Both intervals describe this partition alone.','investigations/refinement/refinement.pdf'],
       ['How far do the junctions have to move?','With the labelled triple curves fixed, changing the films spanning them cannot lower the full area below 5.288338907786260. The area stays above 5.28833 if each matched curve moves by at most 0.0001 and grows by at most half its original length. See the precise filling and localization assumptions.','investigations/refinement/junctions.py'],
       ['Can new contacts help?','Even if contacts change, the area stays at or above 5.288332123409 if all points, up to a set of density zero, stay within 0.00001 of their assigned reference chamber. Each label may receive at most one unit of volume. There is no restriction on the length of new junctions.','investigations/tubes/tubes.pdf'],
-      ['A lower bound for arbitrary partitions','Transport each chamber to a ball. At a shared wall two ideal ball vectors would point in opposite directions, but their axes would agree. A Fourier inequality measures how much the axes and lengths must depart from this ideal. The resulting bound also covers cells with distant pieces.','investigations/stronger/tensor.pdf · investigations/stronger/prices.pdf'],
-      ['An exact test on finite clusters','Each finite cluster must pay for its exposed boundary as well as its shared walls. A failed allocation of those areas identifies a finite counterexample. The converse also holds. The current bound rules out isolated clusters of up to 1,495 chambers at 5.288339 or less. It places no such cutoff on periodic tilings.','paper/tex/finiteclusters.tex · investigations/stronger/paired.pdf'],
+      ['A lower bound for arbitrary partitions','At each point, give more weight to nearby cells using a Gaussian. A theorem for Gaussian partitions bounds the local cost. Integrating over all centers and comparing each cell to a ball gives a bound above 5.09111. A cell carrying over half the local weight and the mass outside the two largest cells raise the bound above 5.11122. The cost of fitting all cells together pushes it past 5.111525. Distant disconnected pieces are allowed.','investigations/gaussian/gaussian.pdf · investigations/offsets/offsets.pdf · investigations/offsets/residual.pdf · investigations/invariants/rearrangement.pdf'],
+      ['What happens in high dimensions?','As the dimension grows, the least area divided by that of a ball of the same volume tends to the square root of two. This holds even without repeating the cells. It says how the ratio behaves in the limit and leaves the exact three-dimensional value open.','investigations/gaussian/gaussian.pdf'],
+      ['An independent obstruction using directions','Transport each chamber to a ball. At a shared wall two ideal ball vectors would point in opposite directions, but their axes would agree. A Fourier inequality measures how much the axes and lengths must depart from this ideal. The resulting bound also covers cells with distant pieces.','investigations/stronger/tensor.pdf · investigations/stronger/prices.pdf · investigations/cubic/cubic.pdf'],
+      ['An exact test on finite clusters','Each finite cluster must pay for its exposed boundary as well as its shared walls. A failed allocation of those areas identifies a finite counterexample. The converse also holds. The current bound rules out isolated clusters of up to 19,683 chambers of volume at most one at 5.288339 or less. It places no such cutoff on periodic tilings.','paper/tex/finiteclusters.tex · investigations/gaussian/outside.pdf'],
       ['How crossing two strips saves area','Switch between Parallel and Crossed in Stacks. Both contain the same numbers of cells of each type. The crossed arrangement has two fewer contacts between 15-faced cells and saves more than 0.00130583 per cell in these constructions. Both remain above Weaire–Phelan.','investigations/challengers/second.py'],
+      ['Area from the edges of a film','The edge geometry and pressure bound the three face areas. A disk estimate also controls the interior curvature from edge derivatives. The tests assume a nearby stationary solution with the specified regularity.','investigations/interior/areas.pdf · investigations/interior/curvature.pdf'],
       ['From local coefficients to every wavelength','An independent calculation checks 128 signed edge intervals under the stated derivative bounds. Only 73 feed the reconstruction of all 2,400 triangles. The existence of the exact equilibrium and several geometric hypotheses remain external.','investigations/robin/robin.pdf · investigations/rebuild/replay.py'],
       ['Why a ball cannot supply all the walls','A ball has the least area for one unit of volume. Its overlap with a translated copy predicts the fraction of two-point samples that would see the same cell. No random partition can match those predictions on a particular set of 3,079 points in one plane.','investigations/correlations/obstruction.md'],
       ['A stability theorem for two restricted models','The flat power diagram and a quadratic curved-film model each resist small volume-preserving disturbances at every wavelength. A term added to one side of a wall is removed from the other side. This lets a finite calculation control arbitrarily large repeats. The exact soap film has additional motions.','proofs/quadratic.md'],
@@ -145,15 +150,20 @@ function evidence(){
   bindFrequency();
 }
 function ruler(h){
-  const t=h?['5.28833000000','5.28833899309']:['4.92','5.28833899309'];
+  const t=h?['5.28833000000','5.28833899309']:['5.111525','5.28833899309'];
   return '<svg viewBox="0 0 620 128" role="img" aria-label="'+(h?'Target to construction':'Unresolved interval')+'"><path d="M16 62H604" stroke="#bed5d4" stroke-width="6"/>'+Array.from({length:41},(_,i)=>'<path d="M'+(16+14.7*i)+' 71v'+(i%5?5:10)+'" stroke="#92b3b4"/>').join('')+'<path d="M16 45V74M604 45v29" stroke="#156979" stroke-width="2"/><text x="16" y="35" font-size="23" fill="#173b3d">'+t[0]+'</text><text x="604" y="35" text-anchor="end" font-size="23" fill="#173b3d">'+t[1]+'</text><g font-size="16" fill="#405654"><text x="16" y="108">'+(h?'Target':'Lower bound')+'</text><text x="604" y="108" text-anchor="end">Construction</text></g></svg>'
 }
 function tabs(){
   const s=cfg,mode=s.tab==='motion',comp=s.tab==='stacks',pr=s.tab==='proof';
   $('#frame').dataset.mode=s.tab;
   $('#frame').dataset.strips=String(isStrip());
+  $('#frame').dataset.wheels=String(isWheels());
   all('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===s.tab));
   $('#work').hidden=pr;$('#proof').hidden=!pr;$('#view').hidden=pr;$('#save').hidden=pr;
+  $('#wheelView').hidden=!isWheels();$('#scene').hidden=isWheels()||pr;
+  if(isWheels()){
+    $('#view').hidden=true;stackSettings();showWheels(0);return;
+  }
   if(pr){evidence();return}
   if(s.tab==='layers'){
     $('#settings').innerHTML=group('Eight layers',switchBits(s.bits)+'<p>Flip a digit. A 1 removes one site and shifts its neighbors. Each cell keeps exactly one unit of volume.</p>')+
@@ -224,7 +234,7 @@ function tick(t){
   }
 }
 function paint(setup=false){
-  if(cfg.tab==='proof')return;
+  if(cfg.tab==='proof'||isWheels())return;
   if(setup){scene.setup(cfg);compass()}scene.draw(cfg);overview()
 }
 function zoom(r){cfg.zoom=Math.max(.48,Math.min(3.5,cfg.zoom*r));paint(true)}
@@ -256,6 +266,7 @@ $('#in').onclick=()=>zoom(1.16);$('#out').onclick=()=>zoom(1/1.16);$('#reset').o
 $('#help').onclick=()=>{$('#guide').showModal();cfg.playing=false;playlabel()};
 $('#close').onclick=()=>$('#guide').close();
 $('#save').onclick=()=>{
+  if(isWheels())return saveWheels();
   let c=document.createElement('canvas');c.width=scene.W;c.height=scene.H;
   const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(scene.canvas,0,0);
   let a=document.createElement('a');a.href=c.toDataURL();a.download='kelvin-'+cfg.tab+'.png';a.click()
@@ -288,4 +299,4 @@ canvas.onkeydown=e=>{
   e.preventDefault();paint(true);
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cfg.playing=false;playlabel()}});
-tabs();new ResizeObserver(()=>{if(cfg.tab!=='proof'){scene.resize();paint(true)}}).observe($('#scene'));
+tabs();new ResizeObserver(()=>{if(cfg.tab!=='proof'&&!isWheels()){scene.resize();paint(true)}}).observe($('#scene'));

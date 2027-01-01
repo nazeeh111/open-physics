@@ -14,9 +14,32 @@ These use only the standard library. The first encloses two exact roots, the sec
 
 ## Lean 4
 
-Use the [pinned project and replay instructions](lean/README.md). The ordinary build checks module boundaries. The final command puts the sources into one file and checks it again against Mathlib without importing compiled Saari modules. Compare the [axiom report](lean/axioms.txt). The report covers 24 project files and 70 declarations. Its three axioms are `propext`, `Classical.choice` and `Quot.sound`.
+Use the [pinned project and replay instructions](lean/README.md). The ordinary build checks module boundaries. The final command puts the sources into one file and checks it again against Mathlib without importing compiled Saari modules. Compare the [axiom report](lean/axioms.txt). The report covers 28 project files and 82 declarations. Its three axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 The finite derivative theorem gives existence of a cutoff. The value computed by [bounds.py](checks/contact/bounds.py) comes from the separate [multiplicity argument](notes/contact.md). The algebraic exclusions in the spatial four-body proposal are outside the Lean library.
+
+## Four derivatives of every distance
+
+The [Lean test](lean/Acceptance.lean) is named `Saari.Mechanics.Acceptance.four_distance_derivatives`. Its inputs include the Newtonian solution and the vanishing of the first four ordinary derivatives of every squared distance at one interior time. It gives a single angular velocity vector on the original time interval. It takes no assumption about scalar inertia.
+
+To isolate this result, unpack [shape-source.zip](paper/shape-source.zip) and run these commands from the extracted `anc/lean` directory with elan and Lake. The archive has the 11 required Lean modules, the input file `Verify.lean` and pinned dependency metadata.
+
+~~~sh
+lake exe cache get
+lake build Saari.DistanceDerivatives
+lake env lean -DwarningAsError=true Verify.lean
+~~~
+
+For the [three-body example](notes/continuation/triangle.md), run the following from `problems/saari`. The first two commands also work in the extracted `anc` directory and use only standard Python. The renderer needs Pillow and Matplotlib. To regenerate the GIF in the archive directory, omit `--check`.
+
+~~~sh
+python3 -B notes/continuation/check_four.py
+python3 -B visualization/three.py
+python3 -B visualization/render_three.py --check
+python3 -B paper/shape.py --check
+~~~
+
+The first program calculates the exact four-derivative example and tests the two coefficients in the proof for a tilted state. The second proves strict signs between frames and checks all 81 samples. The third compares all pixels and durations. The last compares the paper and its 21 archive entries with project sources. The [proof map](notes/continuation/README.md) separates the real-time criterion from the quantitative, complex and frequency arguments.
 
 ## The 32nd derivative
 

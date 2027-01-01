@@ -1,0 +1,444 @@
+% Compile twice with pdfLaTeX.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.88in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Recovering the first derivative of a Hessian along a foam edge},pdfauthor={Open Physics}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\grad}{\nabla}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Recovering derivatives on foam edges]{Recovering the first derivative of a Hessian\\ along a foam edge}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. The result assumes the regular
+reference network and the two edge bounds specified in Theorem~1.1.}
+\subjclass[2020]{49Q20, 53A10, 65G20}
+\keywords{Kelvin problem, implicit curve, matrix derivative, interval arithmetic}
+\begin{document}
+\begin{abstract}
+The smooth comparison for a periodic Weaire--Phelan foam
+uses several bounds on derivatives of a graph height along its
+boundary. We obtain a reduction to two estimates. Near each vertex we retain a weighted bound on
+the Hessian. Away from those vertices we use only a bound on the
+second derivative of the Hessian along an edge. A raw implicit
+system gives the first step without any initial estimate of
+the third derivative. Secants of the resulting matrices propagate
+both the Hessian and its first derivative. The enclosures give
+the same interpolation and quadrature constants as the bounds
+on the full derivative tensors.
+\end{abstract}
+\maketitle
+\section{One bound for the variation of an edge Hessian}
+
+We give a replacement for the derivative assumptions in the
+computations of \cite{edge,area,curvature}. The input on each regular
+edge is a second derivative bound on a curve of symmetric matrices.
+It involves no differentiation transverse to the curve beyond the
+two derivatives in the matrix itself.
+
+Use the regular, simple, joined reference network of \cite{edge}.
+Keep the raw graph, scalar corner branches, labeled incidences,
+locked one-sided tangent frames, symmetries and correction rules
+of \cite{J,edge}. The coordinate $s$ runs from 0 to 1.
+On 12 the prescribed affine parameter runs from $A$ to the
+midpoint, and on 24 from $D$ to $A$. On 48 take the chord
+coordinate of the corrected curve, from $A$ to $U$. On the
+straight edge 8 of the second pentagon take the affine parameter
+from the midpoint to $U$. The terminal part consists of the first
+$.006$ in parameter from each true vertex. Thus it lies at the start
+of 12, at the end of 8, and at both ends of 24 and 48. Each remaining
+closed interval is a regular portion.
+
+Let $G$ be the spatial edge, $P_f$ the affine planar projection of
+a curved incident sheet, and $h_f$ its corrected height. Use $P_f$
+also for its linear part on vectors. Write
+\[
+ v=|G_s|,\quad T=\frac{G_s}{v},\quad
+ A_f(s)=D^2h_f(P_fG(s)),\qquad
+ d_f=\min\{.14,\operatorname{dist}(P_fG,\mathcal V_f)\}.
+\]
+Here $\mathcal V_f$ is the set of projected vertices of that
+pentagon. The symbol $f$ can distinguish different copies of
+the same face type. Let $d$ be the minimum of the incident
+$d_f$, and use Frobenius norms. Put
+\[
+ b_1=.149,\quad b_2=.225,\qquad
+ B(t)=.11t^{-1.36},\quad C(t)=.243t^{-2.36}.
+\]
+The fixed vector $m$ is the linear part of the affine coordinate,
+so that $m\cdot G_s=1$. Put $M=|m|$. The left column of the table
+labels the edge and the right column specifies the controlling face
+type $q$. The speed upper bound $V$ is used only before a first
+slope crossing, as in \cite{edge}. On 8 use the actual length $w$
+of the half axis.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Edge & $M$ & $V$ & $K$ & $q$\\
+\midrule
+12 & $1/b$ & $.30$ & $1.25$ & 1\\
+24 & $\sqrt2/(3/2-a-b)$ & $.51$ & $1.25$ & 2\\
+48 & $1/|U-A|$ & $.51$ & $2.24$ & 1\\
+8  & $1/w$ & $w$ & 0 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $A=(0,b,a)$ in the coordinates of \cite{edge}.
+
+\begin{theorem}\label{result}
+Keep the geometric hypotheses above. Impose the terminal estimate
+\begin{equation}\label{terminal}
+ |A_f|\le b_f d_f^{-.36}
+\end{equation}
+on the terminal portions away from the vertices. On each regular
+portion suppose that $A_f$ has an absolutely continuous first
+derivative and
+\begin{equation}\label{regular}
+ |(A_f)_{ss}|\le v^2
+ \left(C(d)+B(d)KVM b_q d^{-.36}\right).
+\end{equation}
+Include all incident curved sheets and the straight axis in
+these hypotheses. For 48 it suffices to impose the estimates on
+the two continuations from the vertices until the middle or a
+first crossing, whichever comes first.
+
+Then \eqref{terminal} holds also on the regular portions. There,
+with $\ell$ spatial arclength and $H(t)=.23t^{-.36}$,
+\begin{align}
+ |(A_f)_\ell|&\le B(d_f),\label{arc1}\\
+ |(A_f)_{\ell\ell}|&\le C(d)+3H(d)B(d).\label{arc2}
+\end{align}
+These conclusions together with \eqref{regular} suffice in all
+uses of the original second, third and fourth derivative bounds
+in the chord, area and spectral calculations of
+\cite{edge,area,curvature}.
+\end{theorem}
+
+Use matching lower derivatives at changes of formula, as in
+\cite{edge}. The almost everywhere bounds in the theorem are
+sufficient. The stationary solution, its material norm and the
+remaining hypotheses of the companion applications are separate.
+In particular the theorem supplies no existence assertion.
+
+\begin{lemma}
+The original bounds of \cite{edge,curvature} imply
+\eqref{terminal} and \eqref{regular} on these continuations.
+\end{lemma}
+\begin{proof}
+The curvature estimate from the determining normals in
+\cite{edge} is $|T_\ell|\le K b_q d^{-.36}$, whence
+$|G_{ss}|\le M v^3 K b_q d^{-.36}$. For an axis this is zero.
+In the chain rule for $(A_f)_{ss}$, the fourth derivative is
+contracted with $P_fG_s$ twice and the third with $P_fG_{ss}$
+once. Their respective bounds $C(d_f)$ and $B(d_f)$, together
+with $v\le V$, prove the claim. On continuations the bound
+$v\le V$ holds until a first crossing regardless of the Hessian.
+\end{proof}
+
+\section{Validated continuation}
+
+\subsection*{Geometric input for a step}
+Use the initial part of the proof of \cite{edge} up to its first
+slope test. The stopping slopes are $.11$ and $.175$ on the two
+types of face. Until the first such value, the speed is at most
+$V$, the nonincident projected vertices remain at distance above
+$.14$, and the chosen parameter is regular. The free curve is
+continued from both ends to the middle. For a parameter interval
+$[x,y]$ in one such continuation use the following lower bounds
+$D$ for $d$, further clipped at $.14$.
+\begin{center}
+\begin{tabular}{@{}cc@{}}
+\toprule
+Edge & Lower bound\\
+\midrule
+12&$.292x$\\
+24&$.327\min(x,1-y)$\\
+48&$.47\min(x,1-y)$\\
+8&$w(1-y)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On the mirrors these come from the prescribed second coordinate.
+On 48 a point at chord parameter distance $t$ from the starting
+end of a half has spatial displacement at least $.483t$. The
+height displacement in each incident graph is at most
+$.175\cdot.51t$, by integrating up to the point in question.
+Since $.483^2-(.175\cdot.51)^2>.47^2$, the projected displacement
+exceeds $.47t$. For the other end of the edge, half the projected
+chord length minus the lateral deviation $.067$ from \cite{edge}
+still exceeds $.14$. This proves the table before using any of
+the later small-angle estimates. Write
+\begin{equation}\label{Z}
+ Z=V^2\left(C(D)+B(D)KVM b_q D^{-.36}\right).
+\end{equation}
+Thus $Z$ bounds the second affine derivative of each $A_f$
+until a first stop on the proposed step.
+
+\subsection*{A posteriori estimates between two samples}
+Let $r$ be the fraction traversed in the parameter, in either
+direction, and $u>0$ the parameter length. Suppose the step has
+been justified and its endpoint matrices are $A_0,A_1$ on one
+incident sheet. The secant estimates are
+\begin{align}
+ |A_f(r)|&\le(1-r)|A_0|+r|A_1|+\tfrac12 Zu^2r(1-r),
+ \label{secant}\\
+ |(A_f)_s(r)|&\le |A_1-A_0|/u+
+ \tfrac12 Zu\big(r^2+(1-r)^2\big).\label{slope}
+\end{align}
+For \eqref{secant} apply the scalar interpolation estimate to
+all unit linear functionals on the matrix space. For \eqref{slope}
+subtract the average first derivative and integrate the Lipschitz
+bound on the derivative difference. Use the signed matrix
+difference in the numerator. The distance satisfies
+\[
+ d_f(r)\le \min\{.14,\ d_{f,0}+rVu,\ d_{f,1}+(1-r)Vu\}.
+\]
+At a sample use actual projected distances to specified vertices
+for upper bounds. For an arclength derivative multiply the right
+side of \eqref{slope} by $M$, since $1/v=m\cdot T\le M$.
+Dividing $[0,1]$ into 32 equal parts and taking separate upper
+bounds on each for the affine, quadratic and distance terms
+tests \eqref{terminal} and \eqref{arc1} throughout the step.
+The bound in \eqref{slope} at $r=1$ gives a starting derivative
+bound for the next step.
+
+\subsection*{First step without a starting derivative estimate}
+The passage from a true vertex to the regular endpoint uses
+only \eqref{terminal} and the initial slope and angle tests in
+\cite{edge}. Denote this new sample by $G_0$ and its raw point
+by $X_0$. On each curved edge use a first regular step of length
+$u=2^{-23}$. Work in a ball of radius $8u$ about $X_0$. On 48
+the raw system in the notation of \cite{edge} is
+\[
+ R_b(X)=R_a(X)=0,\quad
+ G=X-\tfrac13R_2(X)N_2,\quad
+ m\cdot(G-A)=s .
+\]
+Here $R_j$ denotes height minus raw graph height and $N_2$ the
+fixed vertical vector for the second graph. On the mirrors use
+the raw graph equation, the mirror plane and the prescribed
+coordinate, with $G=X$. In each case write $J$ for the raw
+Jacobian. The program checks the common interval Jacobian over
+the ball and encloses
+\[
+ X_s=J^{-1}(0,0,1)^t,\qquad |X_s|_1<4.
+\]
+Indeed the box routine of \cite{edge} encloses the Jacobian on
+the raw ball as well as its stated larger set. Each projected
+coordinate varies by at most the ball radius.
+
+The true branch therefore reaches the end of the step. To see
+this directly, on that branch $X$ is regular whenever $G$ is,
+by the displayed map from $X$ to $G$. Invertibility of $J$
+prevents a stationary parameter there. The raw displacement
+before the end of the step is below $4u$, excluding a first
+exit from the ball. The other endpoint of the edge has coordinate
+outside this short interval. This argument uses only regularity
+and the raw incidences.
+
+Differentiate the raw-to-corrected relation on the ball.
+Enclose $G$ by $G_0$ plus the signed parameter interval times
+the resulting derivative enclosure. Over this box the program
+verifies $v<V$, the correction masks and the strict slope tests.
+On 48 the missing first partial is obtained by differentiating
+the incidence once, as in \cite{edge}. The new raw endpoint lies
+in $X_0$ plus the signed step times the enclosure for $X_s$.
+Two interval Newton refinements about successive box midpoints
+sharpen that enclosure, each with a new Jacobian test. Applying
+the point recovery of \cite{edge} at the endpoints now gives
+the two matrices for \eqref{secant}--\eqref{slope}. This
+initializes the estimate for $(A_f)_s$.
+
+\subsection*{Subsequent steps}
+At the beginning of a step write $m_f,a_f,c_f$ for upper bounds
+on $|\grad h_f|,|A_f|,|(A_f)_s|$. Up to any first stop, and
+for parameter distance $t\le u$, we have
+\begin{align*}
+ |A_f|&\le a_f+c_f t+Zt^2/2,\\
+ |\grad h_f|&\le m_f+Vt(a_f+c_f t/2+Zt^2/6).
+\end{align*}
+Check the second bound at $u$ against the stopping slopes
+on all receiving sheets. This excludes a first crossing.
+
+The raw point solver of \cite{edge} uses a Taylor predictor for
+$G$. To use it here we first verify its required error bound.
+With the maximum over determining sheets, the normal estimate
+gives
+\[
+ |G_{ss}|\le MKV^3\max_{f\ {\rm determining}}|A_f|.
+\]
+When there are two such sheets use common upper bounds $a,c$
+for their initial norms and initial derivative norms, taking
+the maxima separately before integrating.
+Twice integrating the common polynomial yields the bound
+\begin{equation}\label{predict}
+ \frac{MKV^3u^2}{2}\left(a+cu/3+Zu^2/12\right)
+\end{equation}
+on the linear prediction error. Compare the parenthesis
+with the numerical Hessian multiplier in the original program.
+Only this arithmetic comparison is needed. The old multiplier
+need not be a pointwise Hessian bound on the proposed step.
+If a preliminary test fails the step is split before the
+point solve. With the predictor justified the raw interval
+solver and \eqref{secant}--\eqref{slope} are available again.
+
+The program splits an interval if any final secant test fails.
+A previously certified endpoint may be reused since the branch
+has already reached that endpoint. The two continuations on
+48 meet at the same point. Their middle raw boxes differ by
+less than $10^{-12}$ in sum norm and have a nonsingular common
+interval Jacobian on a $10^{-11}$ neighborhood. This gives
+uniqueness by the mean value formula. Simplicity excludes an
+omitted arc. On 24 the prescribed parameter fixes the far
+terminal segment, so that the regular continuation from $D$
+ends at $.994$.
+
+\subsection*{The straight axis}
+Here no continuation of an unknown point is needed. With $s$
+measured from the midpoint use the raw graph at $(0,sw)$.
+The second derivative along the axis is zero, and the other
+two entries of the Hessian are raw partials by the correction
+masks of \cite{curvature}. The same secant tests apply until
+$.99325$. On the remaining regular interval to $.994$ use
+the previous starting estimates $a,c$ and the bounds
+$a+cu+Zu^2/2$, $c+Zu$ for the matrix and its affine derivative.
+The largest clipped distance on this last interval is its
+starting distance.
+
+\section{Output and implications}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{result}]
+The point definitions and interval operations are those of
+\cite{edge}. Run \file{python3 -B investigations/interior/gauge.py}
+from the project root using Python 3.11 or newer and a C++17
+compiler supporting signed and unsigned 128-bit integers.
+The driver combines the common definitions of \file{chord.cpp}
+with \file{gauge.cpp}. It uses the pinned graph coefficient
+stream and the coordinate knots of \cite{edge}. The signed
+target data are read for format compatibility and unused.
+The following upper bounds on regular portions are rounded
+outwards from \file{gauge.txt}. On 48 the first-type row
+includes the two first-type sheets on the same 55 panels.
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+Edge & Type & Panels & $d_f^{.36}|A_f|$ &
+$d_f^{1.36}|(A_f)_\ell|$\\
+\midrule
+12&1&42&.136153&.108307\\
+24&2&112&.217351&.109421\\
+48&1&55&.140757&.105917\\
+48&2&55&.150731&.104505\\
+8&2&37&.075551&.082195\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the regular part of \eqref{terminal} and
+\eqref{arc1}.
+
+For \eqref{arc2}, differentiating $m\cdot T=1/v$ gives
+\[
+ \frac{|v_s|}{v^2}
+ =v|m\cdot T_\ell|
+ \le\sqrt{(VM)^2-1}\,K b_q d^{-.36}.
+\]
+Indeed $T_\ell$ is orthogonal to $T$. This uses the curvature
+estimate after the preceding Hessian verification. By
+\eqref{arc1} and \eqref{regular},
+\begin{align*}
+ |(A_f)_{\ell\ell}|
+ &\le v^{-2}\big(|(A_f)_{ss}|+|v_s|\,|(A_f)_\ell|\big)\\
+ &\le C(d)+K b_q
+ \left(VM+\sqrt{(VM)^2-1}\right)d^{-.36}B(d).
+\end{align*}
+The coefficient before $d^{-.36}B(d)$ in the last term
+is below $3\cdot.23$ on every curved edge, as checked by
+the driver. On the axis this coefficient vanishes.
+This proves \eqref{arc2}.
+
+\smallskip\noindent\textit{Signed weights and curvature integrals.}
+For each interval let $D$ be a common lower distance and
+abbreviate $H=H(D)$, $B=B(D)$ and $C=C(D)$. The graph
+normal before normalization is $N_f-P_f^t\grad h_f$, with
+first and second arclength derivatives controlled by
+$A_f P_f T$ and
+\[
+ (A_f)_\ell P_f T + A_f P_f T_\ell .
+\]
+Their norms are at most $H$ and $B+3H^2$.
+The normalized second derivative bound $B+6H^2$ in the
+signed weight calculation of \cite{robin} follows. All
+remaining differentiations there use only $A_f$,
+$(A_f)_\ell$ and $(A_f)_{\ell\ell}$, now bounded by $H$,
+$B$ and $C+3HB$. This retains the second derivative bound
+$1.16(C+30HB+168H^3)$ on the signed coefficient, doubled
+on planar receivers. The same three bounds are exactly
+those used for Hessian interpolation in \cite{curvature},
+including the first derivative extension on the final short
+regular segment of the axis. The geometric continuation,
+terminal estimates and slope arguments of \cite{edge} use
+only \eqref{terminal} once it has been extended.
+
+\smallskip\noindent\textit{Area quadrature.}
+Write $p=\grad h_f(P_f G)$ and use
+$H_q=b_qD^{-.36}$, $H_2=b_fD^{-.36}$.
+The acceleration bound of \cite{area} is
+$G_2=KVM V^2 H_q$. Our estimates give
+\[
+ |(A_f)_s|\le VB,\qquad |(A_f)_{ss}|\le V^2 C+B G_2.
+\]
+The differentiated incidence equation is
+\[
+ (N_f-P_f^t p)\cdot G_{sss}
+ =(A_f)_s[P_fG_s,P_fG_s]+
+ 3 A_f[P_fG_{ss},P_fG_s].
+\]
+Using the determining sheets gives the same
+$G_3=KVM(V^3 B+3H_qVG_2)$ as in \cite{area}.
+Since $p_s=A_fP_fG_s$, two further differentiations yield
+\begin{align*}
+ |p_s|&\le H_2V,\\
+ |p_{ss}|&\le V^2B+H_2G_2,\\
+ |p_{sss}|&\le V^3C+3VB G_2+H_2G_3 .
+\end{align*}
+These are the original bounds on which the line integral rule
+depends. Thus all the derivative estimates used by the three
+companion calculations follow with the same constants.
+\end{proof}
+
+The numerical work supplies estimates on full regular segments
+from the two input bounds \eqref{terminal} and \eqref{regular}.
+Verifying those two inputs from the corrected graphs remains
+separate. The argument makes no claim about global minimality.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{J}
+M.~Jeong, \emph{Existence and quantitative local minimality of the
+Weaire--Phelan foam on a fixed cubic torus}, version 2,
+December 2026, \href{https://hexagonmath.org/2612.02396v2}{2612.02396v2}.
+\bibitem{edge}
+Open Physics, \emph{Recovering the weld and controlling interior
+slopes in the Weaire--Phelan comparison}, accompanying paper in
+\file{investigations/interior}.
+\bibitem{robin}
+Open Physics, \emph{Signed edge terms in the Weaire--Phelan
+comparison from interior point evaluations}, accompanying paper in
+\file{investigations/robin}.
+\bibitem{area}
+Open Physics, \emph{Face areas from the boundary of a stationary
+foam}, accompanying paper in \file{investigations/interior}.
+\bibitem{curvature}
+Open Physics, \emph{Boundary control of the Jacobi potential on
+a constant mean curvature disk}, accompanying paper in
+\file{investigations/interior}.
+\end{thebibliography}
+\end{document}

@@ -4,11 +4,27 @@
 
 [Research index](research-index.md) · [Group statements](audit/group-recheck.md) · [Source audit](audit/sources.md) · [Verification record](audit/README.md) · [Lean coverage](lean/README.md) · [Contributions](audit/credits.md) · [Earlier investigation](earlier-investigation.md)
 
+## Where the investigation stops
+
+The [research summary](transfer/README.md) separates the mathematical results from the missing infrared estimate. One route compares the ordinary Wilson integral with the integral obtained by shifting the time boundary through half a spatial period. A [sufficiently small change on one physical cube](transfer/output/pdf/exchange.pdf) would control all but a bounded number of transfer levels, given a short-time trace bound. We do not know that the change is small enough. Section 4 shows why exchanging individual link pairs cannot give the required comparison.
+
+[The missing estimate](transfer/CHALLENGES.md#one-shifted-boundary) · [Two finite observations](transfer/output/pdf/records.pdf) · [Boundary checks](transfer/checks/exchange.py) · [Review reports](transfer/review/README.md)
+
+## Two squares at equal distance, opposite responses
+
+Increase the inverse coupling at an elementary square in the 34 plane. How does the mean trace around a square in the 12 plane respond? In the ordinary weakly coupled Wilson model the answer depends on the direction. At the same distance $5k$ the response is negative along $(0,0,5k,0)$ and positive along $(3k,0,4k,0)$ for sufficiently large $k$ in the range of [Theorem 9.1](transfer/output/pdf/crossed.pdf#page=22).
+
+The first Gaussian contribution is zero. The [interaction calculation](transfer/paper/crossed.tex) resolves the sign from the Wilson action. These lengths shrink in physical units. The result rules out one proposed monotonicity property and leaves the large-distance decay rate open.
+
+[Check the angular constants](transfer/checks/tilt.py) · [Reproduce a finite box](transfer/checks/crossed.py) · [Read the formal scope](transfer/formal/README.md)
+
 ## Can one lattice test the continuum spectrum?
 
 [A single lattice test for the physical spectrum of Wilson observables](transfer/output/pdf/words.pdf) fixes the observation scale before the observable is chosen. Under quantitative hypotheses on one matched Wilson construction, a common decay rate on that infinite lattice would give a physical lower bound in every supported phase. The [fixed lattice test](transfer/CHALLENGES.md#the-fixed-lattice-test) remains open for the interacting law.
 
 [One Wilson step](transfer/output/pdf/pinning.pdf) shows how observing a grid suppresses long-range dependence among the remaining links. [Central defects](transfer/output/pdf/lifts.pdf) tracks what happens through refinement, and [components and the vacuum](transfer/output/pdf/components.pdf) treats the group action and physical spectrum. A gapless field can pass the conditional test and keep its slow mode on the observed grid.
+
+A [resampling test](transfer/output/pdf/boxes.pdf) instead asks how long one momentum-density observation survives conditional updates of physical boxes. Its [fourth-power estimate](transfer/CHALLENGES.md#one-stress-observation) remains open on the continuum trajectory. A [separate lift through a finite normal subgroup](transfer/output/pdf/planes.pdf) transports given local field data using a modified action with extra link labels.
 
 ## How much can one time slice predict?
 

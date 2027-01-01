@@ -22,6 +22,14 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## What changes after the final two tests?
+
+The [measurement theorem](measurements/README.md) chooses a basis for analysis and lets the encoder remain arbitrary. Nonzero test translations with repeated differences must touch outcomes of combined probability at least one half on the normalized code projector. A separate [Haar argument](measurements/limit.tex) shows that these restrictions and the small-set bound can hold simultaneously for a noncode in every such basis.
+
+Three cuts on the alternating kernel give an [exact bound and recovery rule](flags/README.md). A separate [simple-root argument](flags/pencil.tex) recovers the six-space from the linearization of the wedge equation at one forced root. It gives an alternative [decision through kernel dimension twelve](flags/simple.tex) without factoring polynomials into irreducibles. The exhaustive grid in that proof is not implemented.
+
+The [all-degree obstruction](flags/flags.pdf#page=4) is the reason to stop increasing the degree of this tensor test. Each computational word belongs to the physical support of surviving tensors for every choice of three cuts. The [handoff](HANDOFF.md) identifies the missing condition linking these individual directions to one logical triple.
+
 ## Reconstructing qutrit codes
 
 Start with the 189 pairs alone. A solution and its spin reversal [span six dimensions](spaces/geometry.tex). In a supplied six-dimensional space, a [cubic](spaces/cubic.tex) forces all pair averages. The [kernels of three forms and two sums](spaces/sphere.tex) then give a sphere on which the remaining conditions are homogeneous linear equations after the constant tests.

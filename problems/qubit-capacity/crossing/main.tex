@@ -1,0 +1,967 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.14in,vmargin=1.1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Mint}{HTML}{DDF1EC}
+\definecolor{Sand}{HTML}{F8EADB}
+\definecolor{Mist}{HTML}{DAE4ED}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={Crossing zero in quantum reverse hypercontractivity},
+pdfauthor={Open Physics},
+pdfsubject={Determinant limits and product inequalities},
+pdfkeywords={weighted norms, reverse hypercontractivity, quantum channels}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Dp}{\Delta_+}
+\newcommand{\Dm}{\Delta_-}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{Ink}{\textbf{#1}}\enspace}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\raggedbottom
+\title[Crossing zero]{Crossing zero in quantum reverse hypercontractivity}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{quantum reverse hypercontractivity, weighted Schatten norms, depolarizing channels, Schur complements}
+\begin{document}
+\begin{abstract}
+For a faithful state $\rho$ the sandwiched weighted power mean of a
+positive definite matrix has two limits at order zero. We compute
+both by determinants. Their ratio exceeds one precisely when
+the matrix fails to commute with $\rho$. This gives
+a qubit counterexample to the range of exponents in Corollary~20 of
+Beigi, Datta and Rouz\'e, arXiv:1804.10100v2. We prove a replacement
+with an extra waiting time independent of the number of tensor
+factors when the local states are fixed. The proof uses weighted
+compressions, ordered Schur complements and strong subadditivity.
+For channels that fix the diagonal we construct a single map that
+simultaneously attains the largest possible modulus of every
+coherence at the crossing. Tensor powers of this map preserve the crossing inequality.
+\end{abstract}
+\maketitle
+
+\section{The obstruction on one qubit}\label{sec:setup}
+
+In the Heisenberg picture let a channel retain an observable $X$
+with probability $r$ and replace it by its mean otherwise. For a
+positive definite density matrix $\rho$ the map is
+\begin{equation}\label{eq:noise}
+       \T_{\rho,r}(X)=r X+(1-r)\tr(\rho X)I,\qquad 0\le r\le1 .
+\end{equation}
+We use $-\log r$ for time. Allow arbitrary finite dimension
+unless specified. For $p\ne0$ and $X>0$ write
+\begin{equation}\label{eq:functional}
+      N_{p,\rho}(X)=
+      \left[\tr\big(\rho^{1/(2p)}X\rho^{1/(2p)}\big)^p\right]^{1/p}.
+\end{equation}
+Throughout, the trace is unnormalized, $\log$ is natural, and
+$X>0$ means positive definite. We call \eqref{eq:functional} a
+mean, since it need not be a norm.
+
+With $\rho=\bigotimes_i\rho_i$ and
+$\T_r=\bigotimes_i\T_{\rho_i,r}$, consider the assertion
+\begin{equation}\label{eq:old}
+   N_{p,\rho}(\T_r X)\ge N_{q,\rho}(X)
+       \qquad\text{if}\qquad p\le q<1,\quad
+                 r\le\frac{1-q}{1-p}.
+\end{equation}
+Equation~\eqref{eq:functional} is the functional in
+\cite[Eq.~(12)]{BDR}. Equation~\eqref{eq:old} is the range in
+\cite[Cor.~20, p.~19]{BDR}, with time translated to probability.
+We give a counterexample with $p<0<q$ and no limiting convention.
+Section~\ref{sec:flow} proves the strictly positive range directly.
+
+\begin{proposition}\label{pr:counter}
+Set
+\[
+ t=\frac{10127}{15000},\quad a=\frac{1+t}{2},\quad b=\frac{1-t}{2},
+ \quad \rho=\diag(a,b),\quad
+ X=\frac14\begin{pmatrix}3&1\\1&3\end{pmatrix}.
+\]
+At $p=-1/12$, $q=1/8$ and $r=t/a=20254/25127$ we have
+\[
+ r<\frac{21}{26}=\frac{1-q}{1-p},
+ \qquad N_{p,\rho}(\T_r X)<0.705<0.735<N_{q,\rho}(X).
+\]
+\end{proposition}
+
+\begin{proof}
+Put $M_z=\tfrac14\bigl(\begin{smallmatrix}3&z\\z&3\end{smallmatrix}\bigr)$.
+Then $X=M_1$ and $\T_r X=M_r$. For positive $k$ put
+$L(k,M)=\rho^{k/2}M\rho^{k/2}$.
+The two positive matrices whose root traces are needed are
+$L(8,M_1)$ and $L(12,M_r^{-1})$, since
+$N_{-u,\rho}(M)=1/N_{u,\rho}(M^{-1})$.
+If a positive two-by-two matrix has trace $\tau$, determinant
+$d$ and larger diagonal entry $x$, its larger eigenvalue is at
+least $x$, and its smaller eigenvalue is at least $d/\tau$.
+The following strict rational inequalities suffice. In each row
+the last two entries $\ell,h$ satisfy $\ell^k<d/\tau$ and $h^k<x$.
+\[
+\begin{array}{c@{\qquad}ccc@{\qquad}cc}
+\toprule
+   k &\tau&d&x&\ell&h\\
+\midrule
+ 8 & 3(a^8+b^8)/4 &(ab)^8/2 &3a^8/4&0.15440&0.80798\\[2pt]
+ 12&12(a^{12}+b^{12})/(9-r^2)&16(ab)^{12}/(9-r^2)&
+      12a^{12}/(9-r^2)&0.16637&0.86326\\
+\bottomrule
+\end{array}
+\]
+The comparisons follow by multiplying by the positive denominators
+and taking integer powers. Finally $0.96238^8>0.735$ and
+$0.705\,(1.02963)^{12}>1$.
+\end{proof}
+
+\lead{Where these parameters come from.}
+For the unassisted qubit problem with total Pauli error $4873/20000$
+the Bloch multiplier is $t$. Its channel on density matrices factors as
+\begin{equation}\label{eq:factor}
+ tY+b\tr(Y)I=\T_{\rho,r}^*
+       \big(aY+b\tr(Y)\ket1\bra1\big).
+\end{equation}
+Here the star on a map denotes trace duality. This follows by checking both
+diagonal noise coefficients and $ar=t$. Thus a tempting way to
+estimate the probability of an output effect is to apply
+\eqref{eq:old} to the last stage of \eqref{eq:factor}.
+Proposition~\ref{pr:counter} rules out that application. We also
+give a pure physical input for which the resulting effect estimate
+fails. Neither calculation decides whether this channel transmits.
+The random-cut bound in \cite{cuts} uses a different proof.
+
+\lead{Source of the gap.}
+An argument differentiating a power mean along a semigroup can
+compare two orders within an interval where the mean is continuous.
+The inference in the proof of \cite[Thm.~11]{BDR} following
+Eq.~(20) requires joining the answers on the two sides of zero.
+The limits differ even when all matrices are invertible. We address
+the stated arXiv version and the exponent range in \eqref{eq:old}.
+Other conclusions and versions require their own checks.
+
+\section{Two determinants at order zero}\label{sec:limits}
+
+Write $\rho=\sum_{j=1}^m s_j P_j$ with $s_1>\cdots>s_m>0$,
+and put $s_{m+1}=0$. A subscript $\le j$ on $X$ denotes its
+compression to the first $j$ eigenspaces of $\rho$. A determinant
+of a compression always uses the compressed space. Define
+\begin{equation}\label{eq:delta}
+ \Dp(\rho,X)=\prod_{j=1}^m(\det X_{\le j})^{s_j-s_{j+1}},
+ \qquad
+ \Dm(\rho,X)=\Dp(\rho,X^{-1})^{-1}.
+\end{equation}
+
+\begin{theorem}\label{th:limits}
+For every faithful density matrix $\rho$ and $X>0$,
+\[
+     \lim_{p\downarrow0}N_{p,\rho}(X)=\Dp(\rho,X),\qquad
+     \lim_{p\uparrow0}N_{p,\rho}(X)=\Dm(\rho,X).
+\]
+The convergence is uniform over compact sets of positive definite
+matrices $X$ for fixed $\rho$. Moreover,
+\begin{equation}\label{eq:ratio}
+ \frac{\Dp(\rho,X)}{\Dm(\rho,X)}=
+       \prod_{j<m}
+         \left(\frac{\det X_{\le j}\det X_{>j}}{\det X}\right)^{s_j-s_{j+1}}
+       \ge1 ,
+\end{equation}
+with equality exactly when $X$ commutes with $\rho$.
+\end{theorem}
+
+\begin{proof}
+List the eigenvalues of $\rho$ with multiplicities as
+$d_1\ge\cdots\ge d_D$. For $p>0$ let $\lambda_k$ be the decreasing
+eigenvalues of $\rho^{1/(2p)}X\rho^{1/(2p)}$. Write
+$z_k=\log\lambda_k-p^{-1}\log d_k$.
+If $cI\preceq X\preceq CI$ then $\log c\le z_k\le\log C$ by
+eigenvalue monotonicity. For $h=\sum_{i\le j}\tr P_i$,
+\begin{equation}\label{eq:wedge}
+       \sum_{k=1}^{h} z_k=\log\det X_{\le j}+o(1).
+\end{equation}
+Indeed, take the $h$th exterior power. The top eigenvalue of
+$\bigwedge^h\rho$ is $d_1\cdots d_h$ with a one-dimensional top
+space, because $h=D$ or $d_h>d_{h+1}$. Normalize this exterior
+power by its top eigenvalue, raise it to $1/(2p)$ and take the
+limit. It converges in norm to the projection onto the exterior
+product of the leading subspace. Sandwiching $\bigwedge^h X$
+between these factors gives top eigenvalue converging to
+$\det X_{\le j}$. The convergence is uniform in the displayed
+bounds on $X$, and the limit is at least $c^h$.
+
+As $\sum d_k=1$, Taylor expansion gives
+\[
+ \log N_{p,\rho}(X)=p^{-1}\log\sum_k d_k e^{p z_k}
+                  =\sum_k d_k z_k+O(p).
+\]
+Summation by parts and \eqref{eq:wedge} give the first limit.
+Inversion gives the second. The complementary minor identity
+$\det (X^{-1})_{\le j}=\det X_{>j}/\det X$ follows by a block
+Schur complement, with the empty determinant equal to one.
+It gives \eqref{eq:ratio}. Each ratio in parentheses is at least
+one, with equality if and only if the off-diagonal rectangle
+across this cut is zero. This follows by comparing the Schur
+complement with the uncorrected diagonal block. All cuts satisfy
+equality exactly for a block diagonal $X$.
+\end{proof}
+
+For the qubit example $\Dp=a_0^{a-b}(\det X)^b$ and
+$\Dm=(\det X)^a/c_0^{a-b}$, where $a_0=X_{11}$ and $c_0=X_{22}$.
+In particular the gap is already visible in dimension two.
+
+\begin{corollary}\label{cor:continuity}
+Suppose $\rho$ is not a multiple of $I$ and $(S_t)_{t\ge0}$ is
+a continuous unital positive semigroup with $S_0=\id$. There
+are no sequences $p_k\uparrow0$, $q_k\downarrow0$ of strictly
+negative and strictly positive orders, respectively, and
+$t_k\to0$ for which
+\[
+       N_{p_k,\rho}(S_{t_k}X)\ge N_{q_k,\rho}(X)
+                  \qquad\text{for all }X>0\text{ and all }k.
+\]
+\end{corollary}
+\begin{proof}
+Choose one positive definite $X$ failing to commute with $\rho$.
+Then $S_{t_k}X\to X$, so the two sides have limits in strict
+reverse order by Theorem~\ref{th:limits}.
+\end{proof}
+
+\section{Reversing the order of the pivots}\label{sec:pivots}
+
+For weights $\rho,\sigma$ we study the crossing condition
+\begin{equation}\label{eq:cross}
+              \Dm(\sigma,S X)\ge\Dp(\rho,X)\qquad(X>0).
+\end{equation}
+The unital map $S$ takes observables on the space of $\rho$ to
+observables on the space of $\sigma$.
+
+For an ordered orthogonal decomposition with projections $P_j$,
+let $C_j^+(X)$ be the operator on $\operatorname{ran}P_j$ given by
+\begin{equation}\label{eq:pivot}
+ \ip{v}{C^+_j(X)v}=\min_{w\in\operatorname{ran}P_{<j}}
+                     \ip{v+w}{X(v+w)} .
+\end{equation}
+Use $C_j^-$ for the same minimum with $w$ in the later blocks.
+These Schur complements are positive definite. If the blocks
+are the decreasing eigenspaces of $\rho$, successive determinant
+ratios give
+\begin{equation}\label{eq:logs}
+     \log\Delta_\pm(\rho,X)=
+                 \sum_j s_j\,\tr\log C_j^\pm(X).
+\end{equation}
+For the minus sign use the complementary minor identity in
+Theorem~\ref{th:limits}. In a Gram representation the scalar version
+of \eqref{eq:pivot} is the squared distance of a vector to the span
+of its predecessors.
+
+\begin{lemma}\label{lem:jensen}
+For maps $A_i$ with $\sum_i A_i^*A_i=I$ and positive definite $H_i$,
+\[
+    \tr\log\left(\sum_i A_i^* H_i A_i\right)
+         \ \ge\ \sum_i \tr A_i^*(\log H_i)A_i .
+\]
+In particular, for a projection $Q$ commuting with $\rho$,
+\begin{equation}\label{eq:qdet}
+    \log\det X_Q\ge\sum_j \tr QP_j\log C_j^+(X),
+\end{equation}
+where the right side uses the respective block spaces.
+\end{lemma}
+\begin{proof}
+Evaluate each diagonal entry of the right side in an eigenbasis
+of the matrix inside the logarithm on the left. After diagonalizing
+the $H_i$, scalar concavity of $\log$ gives the inequality.
+For \eqref{eq:qdet}, take successive pivots of $X_Q$ on the
+blocks $QP_j$, omitting empty blocks. Their minima are over smaller
+sets than in \eqref{eq:pivot}. Thus each pivot dominates the
+compression of $C_j^+(X)$ to $QP_j$. Apply eigenvalue monotonicity
+and the first inequality to that compression.
+\end{proof}
+
+\begin{theorem}\label{th:partial}
+Let $U_i$ be partial isometries from the output space to the input
+space. Suppose $P_i'=U_i^*U_i$ commutes with $\sigma$ and
+$Q_i=U_i U_i^*$ commutes with $\rho$. If $w_i>0$ and
+\[
+        \sum_i w_i P_i'=\sigma,\qquad
+        \sum_i w_i Q_i=\rho ,
+\]
+then the unital completely positive map
+\[
+       S X=\sigma^{-1/2}\left(\sum_i w_i U_i^*XU_i\right)\sigma^{-1/2}
+\]
+satisfies \eqref{eq:cross}. Every finite tensor product of maps
+of this form satisfies the same condition with product weights.
+\end{theorem}
+
+\begin{proof}
+Write $\sigma=\sum_k b_k R_k$ in decreasing spectral order.
+On $\operatorname{ran}Q_i$ take the ordered blocks
+$U_i P_i'R_k U_i^*$ and call the reverse pivots of $X_{Q_i}$
+on these blocks $H_{ik}$. Empty spaces give zero trace.
+For $v\in\operatorname{ran}R_k$ and $w\in\operatorname{ran}R_{>k}$,
+\[
+  \ip{v+w}{S(X)(v+w)}
+  = \sum_i w_i \ip{U_i\sigma^{-1/2}(v+w)}
+                      {X U_i\sigma^{-1/2}(v+w)}.
+\]
+In the $i$th term the two vectors arising from $v$ and $w$
+belong to the $k$th and the later blocks, respectively. Minimize
+over the later blocks independently for each $i$. With
+$A_{ik}=(w_i/b_k)^{1/2} U_i R_k$ restricted to $\operatorname{ran}R_k$,
+\[
+       C_k^-(S X)\succeq\sum_i A_{ik}^* H_{ik}A_{ik},
+       \qquad \sum_i A_{ik}^* A_{ik}=I_{\operatorname{ran}R_k}.
+\]
+Lemma~\ref{lem:jensen} gives
+\begin{align*}
+ \log\Dm(\sigma,S X)
+ &\ge\sum_k b_k\sum_i\tr A_{ik}^*(\log H_{ik})A_{ik}\\
+ &=\sum_i w_i\sum_k\tr\log H_{ik}
+   =\sum_i w_i\log\det X_{Q_i}\\
+ &\ge\sum_j\tr \rho P_j\log C_j^+(X)=\log\Dp(\rho,X).
+\end{align*}
+The first equality uses that $A_{ik}A_{ik}^*$ is $w_i/b_k$
+times the identity on its block. The last inequality uses
+\eqref{eq:qdet}. Tensoring the partial isometries and multiplying
+their coefficients preserves both projection identities and the
+two commutation conditions. In particular the argument remains
+valid when some products of distinct eigenvalues coincide.
+\end{proof}
+
+\begin{corollary}\label{cor:max}
+In an eigenbasis of $\rho$ with weights $d_j$, the entrywise map
+\begin{equation}\label{eq:mask}
+    (\M_\rho X)_{ij}=m_{ij}X_{ij},\qquad
+    m_{ij}=\sqrt{\frac{\min(d_i,d_j)}{\max(d_i,d_j)}}
+\end{equation}
+satisfies \eqref{eq:cross} with $\sigma=\rho$, including on
+all tensor powers. Every unital completely positive map fixing
+each diagonal matrix and satisfying \eqref{eq:cross} has entrywise
+multipliers of modulus at most $m_{ij}$.
+\end{corollary}
+\begin{proof}
+Use $U_j=P_{\le j}$ and $w_j=s_j-s_{j+1}$ in
+Theorem~\ref{th:partial}. The sum of coefficients of projections
+containing both coordinates is the smaller of the two weights,
+giving \eqref{eq:mask}. A completely positive map fixing all
+diagonal projections has only diagonal Kraus matrices, as follows
+by testing off-support vectors on each projection. It therefore
+acts entrywise. Write $c$ for the multiplier of an entry joining
+weights $a\ge b$. Take the identity with that entry and its
+adjoint changed from zero to a real $z$ with $|z|<1$. Then
+\eqref{eq:cross} says
+\[
+              (1-|c|^2 z^2)^a\ge (1-z^2)^b .
+\]
+The coefficient of $z^2$ gives $|c|^2\le b/a$.
+\end{proof}
+
+In two dimensions the bound also suffices for every phase and
+every smaller modulus. A phase is a diagonal unitary conjugation.
+A further reduction of the modulus is a convex mixture of diagonal
+unitary conjugations. These operations preserve or increase both
+determinants in \eqref{eq:delta}, as also follows from the next
+lemma.
+
+\begin{lemma}\label{lem:modular}
+Suppose $S(X)=\sum_i K_i^* X K_i$ is unital,
+$\sum_i K_i \sigma K_i^*=\rho$, and for each $i$ there is
+a number $c_i>0$ such that $\rho K_i=c_i K_i\sigma$.
+Then $\Delta_\pm(\sigma,SX)\ge\Delta_\pm(\rho,X)$.
+These conclusions persist under tensor products of such maps.
+\end{lemma}
+\begin{proof}
+Each $K_i$ sends the output block of weight $b$ to the input
+block of weight $c_i b$, or to zero if that block is absent.
+Earlier and later blocks are sent in the same order. In
+\eqref{eq:pivot}, minimize separately for each $i$ to see that
+the output pivot on block $b$ dominates
+$\sum_i K_{i,b}^* C_{c_i b}^\pm(X)K_{i,b}$, using the
+weights as subscripts and the restricted maps $K_{i,b}$.
+Apply Lemma~\ref{lem:jensen}, multiply by $b$ and sum.
+The identity $\sum_i K_i \sigma K_i^*=\rho$ gives exactly the
+weights in \eqref{eq:logs}. The scalar ratios $c_i$ multiply
+under tensor products.
+\end{proof}
+
+\section{How much noise suffices?}\label{sec:wait}
+
+For $\rho$ with eigenvalues $d_i$ define the real symmetric matrix
+\[
+       L_{ij}=\frac1{\min(d_i,d_j)},\qquad
+       r_0(\rho)=\frac1{1+\max(0,-\lambda_{\min}(L))}.
+\]
+Repeated eigenvalues may be listed in any order. For a tracial
+state $r_0=1$. For other fixed states $0<r_0<1$, since the
+principal submatrix of $L$ on two unequal weights has negative
+determinant.
+
+\begin{theorem}\label{th:wait}
+Let $\rho=\bigotimes_i \rho_i$ with faithful local states.
+Then for every $X>0$,
+\begin{equation}\label{eq:wait}
+        \Dm(\rho,\T_r X)\ge\Dp(\rho,X)
+          \qquad\text{when}\qquad
+          0\le r\le\min_i r_0(\rho_i).
+\end{equation}
+Conversely, \eqref{eq:cross} for $\T_r$ requires
+$r\le\min_i\sqrt{\lambda_{\min}(\rho_i)/\lambda_{\max}(\rho_i)}$.
+\end{theorem}
+\begin{proof}
+On one factor remove the multiplier $m_{ij}$ in
+\eqref{eq:mask} from the off-diagonals of $\T_{\rho,r}$. The
+resulting map is a sum of a Schur multiplier by $C$ and the
+diagonal transitions $(1-r)d_j X_{jj}\ket i\bra i$ for $i\ne j$,
+where
+\[
+       C_{ii}=r+(1-r)d_i,\qquad C_{ij}=r/m_{ij}\quad(i\ne j).
+\]
+Congruence by $\rho^{-1/2}$ sends $C$ to $(1-r)I+rL$.
+Thus for $r\le r_0(\rho)$ the Schur multiplier is completely
+positive with diagonal Kraus operators given by a Gram decomposition.
+Each diagonal transition has a matrix-unit Kraus operator. The
+whole map is unital, fixes $\rho$ in trace duality and satisfies
+the hypotheses of Lemma~\ref{lem:modular}. Compose with
+$\M_\rho$ to recover $\T_{\rho,r}$. Apply the lemma and
+Corollary~\ref{cor:max} to the respective products of these maps.
+
+For necessity take $X$ acting on only one site. The other factors
+drop out by multiplicativity of \eqref{eq:functional} and passage
+to its limits. Use the off-diagonal test of
+Corollary~\ref{cor:max} between extreme eigenvalues. Its diagonal
+is constant, so $\T_{\rho_i,r}$ multiplies just the off-diagonal
+entries by $r$.
+\end{proof}
+
+\begin{proposition}\label{pr:local}
+Take two unequal weights $a>b>0$ of one local density matrix.
+If $p<0<q<1$ and $N_{p,\rho}(\T_r X)\ge N_{q,\rho}(X)$ for every
+$X>0$, then
+\begin{equation}\label{eq:local}
+ r^2\le\frac{C_q}{C_p}<\frac ba,\qquad
+ C_u=b\,\frac{(a/b)^{1/u}-a/b}{(a/b)^{1/u}-1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the same perturbation $X(z)$ as in Corollary~\ref{cor:max}
+on one site. Write $A=a^{1/u}$ and $B=b^{1/u}$. The perturbed
+two-by-two matrix in \eqref{eq:functional} has diagonal $A,B$
+and off-diagonal $\sqrt{AB}\,z$. Its eigenvalues issuing from
+$A,B$ have increments $\pm AB z^2/(A-B)+O(z^4)$, respectively.
+Consequently
+\[
+ N_{u,\rho}(X(z))
+   =1+\frac{aB-bA}{A-B}z^2+O(z^4)=1-C_u z^2+O(z^4).
+\]
+Comparing the second-order coefficients gives the first bound
+in \eqref{eq:local}. For $p<0$ one has $C_p>a$, while
+$0<C_q<b$ for $0<q<1$.
+\end{proof}
+
+\section{A stronger result for qubits}\label{sec:qubit}
+
+Take $a>b>0$, $a+b=1$, $\rho_0=\diag(a,b)$ and $\theta=b/a$.
+For $n$ copies the general construction in
+Theorem~\ref{th:wait} can be improved. We prove a sharp
+single-site result and a bound depending on the number of copies.
+
+\begin{theorem}\label{th:qubit}
+For $\rho=\rho_0^{\otimes n}$ the crossing inequality
+$\Dm(\rho,\T_r X)\ge\Dp(\rho,X)$ holds for every positive
+definite $X$ provided
+\begin{equation}\label{eq:qubit}
+                 r^2\le\theta(b+ar)^{1-1/n}.
+\end{equation}
+For $n=1$ the condition is necessary and sufficient. In particular,
+for every $n$ one may take $r^2\le\theta(b+ar)$.
+\end{theorem}
+
+We give the proof in steps. For a positive matrix $D$ and a
+coordinate subspace $P$, let $D|_P$ denote compression and
+$D[P]=((D^{-1})|_P)^{-1}$ denote its Schur complement on $P$.
+By minimizing over the entire orthogonal complement, $D[P]$ is
+the greatest positive semidefinite operator supported on $P$ and
+bounded above by $D$, viewed on the original space. It increases
+with $D$ and is concave in $D$. Successive Schur complements on
+nested subspaces give the same answer as a single restriction.
+These facts follow from \eqref{eq:pivot} and the inverse formula.
+
+It suffices first to take $r\ge\theta$. Use
+\[
+   c=a+br,\quad d=b(1-r),\quad g=a(1-r),\quad f=b+ar.
+\]
+Then $d=\theta g$, $cf-dg=r$, $c+d=g+f=1$ and $c\ge r\ge\theta$.
+On one qubit with an arbitrary spectator define
+\[
+  M_z\begin{pmatrix}A&C\\C^*&B\end{pmatrix}
+       =\begin{pmatrix}cA+dB&zC\\ zC^*&gA+fB\end{pmatrix},
+       \qquad z\in\mathbb R .
+\]
+The underlying qubit map is completely positive for $z^2\le\theta$
+since $cf\ge\theta$. It is the desired local map at $z=r$ when
+the spectator is left untouched. Write $0$ for the zero sector
+of this qubit and, for a matrix $D$ on this qubit and a spectator,
+put
+\[
+       F_-(D)=b\log\det D+(a-b)\log\det D[0].
+\]
+
+\begin{lemma}\label{lem:cond}
+Let $P$ be a nonempty coordinate subspace of the spectator and
+$J=\C^2\otimes P$. If $z^2\le\theta f$, then
+\begin{equation}\label{eq:cond}
+ F_-\big((M_z X)[J]\big)\ge
+ b\log\det X[J]+(a-b)\log\det\big((X|_0)[P]\big).
+\end{equation}
+If $P$ is the whole spectator, $z^2\le\theta$ suffices.
+\end{lemma}
+\begin{proof}
+Write
+\[
+ A=(X|_0)[P],\qquad
+ Z=X[J]=\begin{pmatrix}G&H\\H^*&B\end{pmatrix},
+        \qquad e=z^2 .
+\]
+One has $G\preceq A$ by allowing extra directions in the
+minimization. Decompose $M_z$ into the completely positive map
+\[
+ \begin{pmatrix}U&V\\V^*&W\end{pmatrix}\longmapsto
+   \begin{pmatrix}(e/f)U+dW&zV\\ zV^*&fW\end{pmatrix}
+\]
+and the map with output $\diag((c-e/f)U,gU)$. The first is
+congruence by $\diag(z/\sqrt f,\sqrt f)$ plus a nonnegative
+diagonal contribution. The second is completely positive since
+$e\le cf$. Apply the first to the lower bound $X[J]$ and
+the second to the lower bound $(X|_0)[P]$ on the top input block.
+The sum of their outputs is supported on $J$, so
+\begin{equation}\label{eq:lowW}
+ (M_z X)[J]\succeq W_*=
+ \begin{pmatrix}cA+dB-(e/f)(A-G)&zH\\ zH^*&gA+fB\end{pmatrix}.
+\end{equation}
+It suffices to prove the bound for $W_*$. A common congruence
+on both spectator copies changes the two sides by the same
+additive term. Normalize $A=I$. Set
+\[
+ D=gI+fB,\qquad S=B-H^*G^{-1}H,\qquad
+ N=cI+dB-(e/f)(I-G)-eH D^{-1}H^* .
+\]
+Here $N$ is the Schur complement $W_*[0]$. With a unitary polar
+factor $U$ of $G^{-1/2}H D^{-1/2}$, extended on the kernel,
+\begin{equation}\label{eq:polar}
+ G-fH D^{-1}H^*
+ =G^{1/2}U(gD^{-1}+f D^{-1/2}S D^{-1/2})U^* G^{1/2}.
+\end{equation}
+This is the polar identity $I-fLL^*=U(I-fL^*L)U^*$
+with $L=G^{-1/2}H D^{-1/2}$.
+
+If $e\le\theta f$, then
+$N\succeq(c-\theta)I+dB+\theta(G-fHD^{-1}H^*)$. Insert
+\eqref{eq:polar}. The four coefficients $c-\theta,d,\theta g,\theta f$
+are nonnegative and add to one. Thus $N>0$ and log determinant
+concavity gives
+\begin{align*}
+ \log\det N
+ &\ge d\log\det B+\theta\log\det G-\theta\log\det D
+                  +\theta f\log\det S\\
+ &\ge \theta(\log\det Z-\log\det D).
+\end{align*}
+Here $B\succeq S$ and $d+\theta f=\theta$.
+As $F_-(W_*)=a\log\det N+b\log\det D$, this proves the claim.
+
+When $P$ is the full space, $G=A=I$ after normalization. Use
+$e=\theta$ as the worst case in $N$. Now
+$cI+dB=(rI+dD)/f$. By \eqref{eq:polar},
+\[
+ N\succeq\frac{r-\theta}{f}I+\frac d fD
+       +\frac d f UD^{-1}U^*+\theta U D^{-1/2}S D^{-1/2}U^* .
+\]
+Again the four coefficients form a probability vector. The
+two log determinants with coefficient $d/f$ cancel, so that
+$\log\det N\ge\theta(\log\det S-\log\det D)$, as needed.
+\end{proof}
+
+\lead{Processing the coordinates.}
+Give each qubit two subspaces, $\C^2$ of weight $b$ and
+$\operatorname{span}\{\ket0\}$ of weight $a-b$. The weights need
+not sum to one. Use the products of these weights on products of
+the chosen subspaces. Process the sites one at a time. Let $P$
+denote the product of the chosen subspaces on processed sites and
+$L$ the one on unprocessed sites. On the current matrix $Y$ take
+the weighted sum over all choices of
+\begin{equation}\label{eq:cuts}
+     \log\det\left((Y|_{\text{full}\otimes L})[P\otimes L]\right).
+\end{equation}
+The initial sum is at least $\log\Dp(\rho,X)$ by
+\eqref{eq:qdet}, since the sum of the weighted product projections
+is $\rho$. The final sum is at most $\log\Dm(\rho,Y)$ by the same
+argument applied to $Y^{-1}$ with the sign reversed.
+
+For a single step, fix the choices on every other coordinate.
+Compress the other unprocessed coordinates first. This commutes
+with $M_z$ on the current site. Equation~\eqref{eq:cuts} summed
+over its two choices before the step gives the right side of
+\eqref{eq:cond}, with the other processed choices determining
+the spectator restriction. The two choices after the step give
+the left side by successive Schur restriction. Consequently the
+sum increases weakly.
+At the first site there are no processed sites,
+so Lemma~\ref{lem:cond} permits $z^2\le\theta$. This proves the
+crossing for products of the maps $M_z$ with $|z|\le m=\sqrt{\theta f}$
+except at one arbitrary site where $|z|\le h=\sqrt\theta$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:qubit}]
+First let $r\ge\theta$. We can assume $r>m$. For $x,y\ge m$
+set $v=xy/m$. In sum and difference coordinates the convex hull
+of the four points
+\[
+           (m,v),\quad(v,m),\quad(-m,-v),\quad(-v,-m)
+\]
+is the rectangle given by $|x+y|\le m+v$, $|x-y|\le v-m$.
+It contains $(x,y)$, since $(x-m)(y-m)\ge0$ and
+$v\ge\max(x,y)$. All four points have product $xy$.
+Consequently the same convex mixture expresses $M_x\otimes M_y$
+as a combination of the four products, by matching the constant
+term, the two linear terms and the bilinear term.
+Negative incoming signs are handled by reflecting the corresponding
+coordinate in the entire construction.
+
+Start with $n$ copies of amplitude $r$. At each stage combine
+the larger magnitude left from the previous step with an untouched
+site. The resulting products have $n-1$ magnitudes $m$ and one
+magnitude $r^n/m^{n-1}$. The latter is at most $h$ by
+\eqref{eq:qubit}, as are all intermediate magnitudes. Apply the
+preceding argument in each product and then use concavity of
+$\log\Dm$ by \eqref{eq:pivot} and \eqref{eq:logs}.
+
+For $r<\theta$ use the result at $\theta$, which satisfies
+\eqref{eq:qubit} since $b+a\theta=2b\ge\theta$.
+Compose with $\T_{r/\theta}$ and apply Lemma~\ref{lem:modular}
+using the identity and the matrix-unit Kraus operators of the
+reset. Necessity at one site follows from Theorem~\ref{th:wait}.
+\end{proof}
+
+\lead{Why the conditional step stops.}
+Take two spectator labels, $P$ the first of them, and
+\[
+ X=\diag(1,1,1,L)+x(E_{14}+E_{41}),\qquad L>x^2 .
+\]
+Here $E_{ij}$ are matrix units, with the qubit indexing the two
+consecutive blocks. The left side of \eqref{eq:cond} minus the
+right, divided by $a$, is
+\[
+  \log\left(1-\frac{z^2x^2}{g+fL}\right)
+    -\theta\log(1-x^2/L).
+\]
+If $z^2>\theta f$ the coefficient of $x^2$ is negative at
+sufficiently large $L$. This shows the limitation of
+\eqref{eq:cond} alone. The sum over other spectator choices
+in \eqref{eq:cuts} can have positive contributions.
+
+\section{On either side of zero}\label{sec:flow}
+
+Here we give a direct proof for the product generator in
+\cite[Thms.~11, 14 and 19]{BDR}, starting on the positive side.
+The entropy argument is included so that the constants and the
+domain of each differentiation can be checked independently.
+
+\begin{lemma}\label{lem:positive}
+For $0<p\le q<1$ the implication \eqref{eq:old} holds.
+In particular
+\begin{equation}\label{eq:left}
+    \Dp(\rho,\T_r X)\ge N_{q,\rho}(X)\quad(0\le r\le1-q).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $E_i$ replace site $i$ by its local mean, leaving the other
+sites unchanged. Put $Y=\T_{\exp(-t)}X$. The projections $E_i$
+commute, so $\dot Y=\sum_i(E_i Y-Y)$. At a current order $p$ set
+\[
+   h=1/p,\qquad
+   H=\rho^{h/2}Y\rho^{h/2},\qquad Z=\tr H^p,\qquad \omega=H^p/Z.
+\]
+Write $D(\omega\Vert\rho)=\tr\omega(\log\omega-\log\rho)$.
+The partial derivative at fixed $Y$ is
+\begin{equation}\label{eq:dp}
+      \partial_p\log N_{p,\rho}(Y)=p^{-2}D(\omega\Vert\rho).
+\end{equation}
+Indeed, differentiating $\log Z$ gives
+$\tr\omega\log H-p^{-1}\tr\omega\log\rho$.
+For the time derivative at fixed order one may rescale $Y$ by a
+positive scalar at the chosen instant so $Z=1$, since the derivative
+in question is unchanged by this constant scaling. Then
+\begin{equation}\label{eq:dt}
+ \partial_t\log N_{p,\rho}(Y)
+     =\sum_i(F_i(h)-1),\qquad
+ F_i(h)=\tr\omega^{1-h}\rho^{h/2}
+   E_i\!\left(\rho^{-h/2}\omega^h\rho^{-h/2}\right)\rho^{h/2}.
+\end{equation}
+Both derivative calculations use
+$d\tr H^p=p\tr H^{p-1}dH$ at fixed $p$.
+
+Hold $\omega$ fixed in $F_i$. Use a spectral decomposition
+$\omega=\sum_k\lambda_k\ket{v_k}\bra{v_k}$ and write
+$v_k=\sum_\alpha\ket{\alpha}\otimes v_{k\alpha}$ in a local
+eigenbasis of $\rho_i$ with weights $s_\alpha$. The factors of
+$\rho$ on all other sites cancel in \eqref{eq:dt}. Thus
+\begin{align}
+ F_i(h)&=\tr\omega^{1-h}\left[
+  \rho_i^h\otimes\tr_i\big((\rho_i^{1-h}\otimes I)\omega^h\big)\right]\notag\\
+ &=\sum_{k,l,\alpha,\beta}
+ (\lambda_k s_\beta)^{1-h}(\lambda_l s_\alpha)^h
+       |\ip{v_{k\alpha}}{v_{l\beta}}|^2 .\label{eq:sum}
+\end{align}
+In particular $F_i(0)=F_i(1)=1$ and $F_i(h)=F_i(1-h)$.
+After pairing terms it is a sum of nonnegative multiples of
+$\cosh(c(2h-1))$ with real $c$. For $h\ge1$ the power series
+therefore gives
+\begin{equation}\label{eq:cosh}
+          F_i(h)-1\ge h(h-1)F_i'(1).
+\end{equation}
+Indeed $(2h-1)^{2k}-1\ge4k h(h-1)$ for each $k\ge1$.
+
+Let $\omega_{-i}$ be the state on the remaining sites and set
+$\eta_i=\rho_i\otimes\omega_{-i}$. Differentiating the first line
+of \eqref{eq:sum} at $h=1$ gives
+\begin{align*}
+ F_i'(1)
+  &=\tr(\omega-\eta_i)(\log\omega-\log\rho)\\
+  &=D(\omega\Vert\rho)-D(\omega_{-i}\Vert\rho_{-i})
+     +D(\eta_i\Vert\omega).
+\end{align*}
+By nonnegativity of relative entropy and strong subadditivity
+\cite{LR},
+\[
+                 \sum_i F_i'(1)\ge D(\omega\Vert\rho).
+\]
+In detail, the product reference terms cancel in the required
+inequality, leaving
+$\sum_i S(\omega_{-i})\ge(n-1)S(\omega)$ for $n$ sites and
+$S(\omega)=-\tr\omega\log\omega$. Expand each entropy in site
+order. Omitting one conditioning site can only increase the
+conditional entropy, and each site appears $n-1$ times.
+
+Equations~\eqref{eq:dt} and \eqref{eq:cosh} now give
+$\partial_t\log N_{p,\rho}(Y)\ge(1-p)p^{-2}D(\omega\Vert\rho)$.
+Along $\dot p=-(1-p)$ the full derivative is nonnegative by
+\eqref{eq:dp}. Starting at $q$, the order reaches $p$ after
+time $\log((1-p)/(1-q))$. Additional time at fixed order only
+increases the mean. Continuity gives $r=0$, and letting the
+final order decrease to zero gives \eqref{eq:left}.
+\end{proof}
+
+For nonzero $u<1$ write $\hat u=u/(u-1)$ and put
+$[X,Y]_\rho=\tr\rho^{1/2}X\rho^{1/2}Y$.
+For $0<u<1$ the reverse duality used below is
+\begin{equation}\label{eq:dual}
+       N_{\hat u,\rho}(X)=
+          \inf_{Y>0}\frac{[X,Y]_\rho}{N_{u,\rho}(Y)}.
+\end{equation}
+To see it, put $A=\rho^{1/(2\hat u)}X\rho^{1/(2\hat u)}$,
+$B=\rho^{1/(2u)}Y\rho^{1/(2u)}$. The numerator becomes $\tr AB$.
+In an eigenbasis of $A$, replacing $B$ by its diagonal can only
+increase $\tr B^u$ by scalar concavity. Minimize the resulting
+scalar quotient. For completeness, with weights
+$w_i=A_{ii}^{\hat u}/\tr A^{\hat u}$, apply concavity of $x^u$
+to $B_{ii}/A_{ii}^{\hat u-1}$ and take the $u$th root.
+Equality holds at $B=A^{\hat u-1}$.
+
+\begin{theorem}\label{th:corrected}
+Take $p\le q<1$ with $pq\ne0$ and put $R=\min_i r_0(\rho_i)$.
+Then
+\begin{equation}\label{eq:corrected}
+ N_{p,\rho}(\T_r X)\ge N_{q,\rho}(X)
+ \quad\text{whenever}\quad
+ 0\le r\le \frac{1-q}{1-p}
+ \begin{cases}
+   1 & pq>0,\\
+   R & p<0<q.
+ \end{cases}
+\end{equation}
+Any improvement in the sufficient retention factor in
+\eqref{eq:wait} gives the same improvement in place of $R$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:positive} gives the positive case. For $p\le q<0$,
+$\hat q\le\hat p$ are in $(0,1)$ and
+$(1-\hat p)/(1-\hat q)=(1-q)/(1-p)$.
+The product map is self-adjoint in $[\cdot,\cdot]_\rho$ by
+\eqref{eq:noise}. Thus, for every $Y>0$,
+\[
+ [\T_r X,Y]_\rho=[X,\T_r Y]_\rho
+  \ge N_{q,\rho}(X) N_{\hat q,\rho}(\T_r Y)
+  \ge N_{q,\rho}(X) N_{\hat p,\rho}(Y).
+\]
+Apply \eqref{eq:dual}. Letting $q\uparrow0$ now gives
+\[
+   N_{p,\rho}(\T_r X)\ge\Dm(\rho,X)\qquad
+                       (p<0,\ r\le 1/(1-p)).
+\]
+In the remaining case start with retention $1-q$, then use
+retention $R$, then $r/((1-q)R)\le1/(1-p)$. Combine
+\eqref{eq:left}, \eqref{eq:wait} and the last inequality.
+The three retention factors multiply.
+\end{proof}
+
+\begin{corollary}\label{cor:effect}
+If $0<u,v<1$ and $r\le R(1-u)(1-v)$, then for every density
+matrix $Y$ and every effect $0\preceq M\preceq I$,
+\[
+ \tr Y\T_r(M)\ge
+ N_{u,\rho}(\rho^{-1/2}Y\rho^{-1/2})\,
+ N_{v,\rho}(M).
+\]
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:dual} to $\T_r(M)$ at order $\hat u$
+and use Theorem~\ref{th:corrected} with $p=\hat u$ and $q=v$.
+Add a positive scalar times $I$ to singular matrices, then take
+limits on the two sides at the positive orders.
+\end{proof}
+
+The extra factor cannot simply be dropped from this effect
+inequality, even for states produced by the first stage in
+\eqref{eq:factor}. Keep the data of Proposition~\ref{pr:counter}.
+Set $M=X$, $u=1/13$, $v=1/8$, so that $M$ is an effect and
+$r<(1-u)(1-v)$. For the physical input and intermediate state
+\[
+       \psi=\frac{3\ket0-\ket1}{\sqrt{10}},\qquad
+       Y=a\ket\psi\bra\psi+b\ket1\bra1
+\]
+the output probability is
+$\tr Y\T_r(M)=3/4-3t/20=0.64873$. The matrix inside the
+thirteenth root for the first factor is $H=\rho^6 Y\rho^6$.
+Directly,
+\[
+       H_{11}=0.9a^{13}>0.830^{13},\qquad
+       \det H=0.9(ab)^{13}>0.162^{13}\tr H .
+\]
+By the eigenvalue bounds in Proposition~\ref{pr:counter}, the
+right side exceeds $0.992^{13}\cdot0.735>0.66$.
+
+In fact, the restriction to that first stage preserves the entire
+local obstruction \eqref{eq:local} in dimension two. For $0<u,v<1$
+take $\psi_z=(\ket0-kz\ket1)/\sqrt{1+k^2 z^2}$ and the effect
+$(I+z(\ket0\bra1+\ket1\bra0))/(1+|z|)$ near $z=0$.
+Remove the common denominator of the effect by homogeneity. In
+$\rho^{-1/2}Y_z\rho^{-1/2}$ the linear off-diagonal coefficient
+is $-k\sqrt{a/b}$ and the quadratic diagonal perturbation has
+weighted trace zero. The latter contributes zero since the
+derivative of $N_{u,\rho}$ at $I$ is the $\rho$-mean. By the
+expansion in Proposition~\ref{pr:local}, the coefficient of $z^2$
+in the left side minus the right is
+\[
+       C_v+(a/b) C_u k^2-2ark .
+\]
+At $k=br/C_u$ this is $C_v-r^2 C_{\hat u}$, since
+$C_u C_{\hat u}=ab$. Thus even for this constrained class of
+states the condition $r^2\le C_v/C_{\hat u}$ is necessary.
+
+\section{The remaining interval}\label{sec:end}
+
+For $\rho=\diag(a,b)$ with $a>b$ the retention factor in \eqref{eq:wait} is the positive root $r_0$ of
+\begin{equation}\label{eq:root}
+     (a+br_0)(b+ar_0)=r_0^2 a/b .
+\end{equation}
+This is the determinant test for $C$ in the proof of
+Theorem~\ref{th:wait}. Theorem~\ref{th:qubit} replaces $r_0$
+by the larger positive root $r_1$ of
+$r_1^2=(b/a)(b+ar_1)$ uniformly in the copy count.
+At the state in Proposition~\ref{pr:counter}
+one has
+\[
+ 0.2523711<r_0<0.2523712,\quad
+ 0.2764027<r_1<0.2764028,\quad
+ 0.4403803<\sqrt{b/a}<0.4403804.
+\]
+These brackets follow by substitution and squaring.
+Thus \eqref{eq:corrected} at the two orders in that proposition
+guarantees the comparison through $r=0.2232484$, for any number
+of copies of the same qubit. In contrast, the choice $r=t/a$
+in \eqref{eq:factor} exceeds $0.806$. Even allowing both
+nonzero orders to approach zero from opposite sides cannot make
+this choice work for all observables, by \eqref{eq:local}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=11.35cm,y=1cm,font=\small]
+\fill[Mint] (0,0) rectangle (.2232484,.44);
+\fill[Mist] (.2232484,0) rectangle (.4403804,.44);
+\fill[Sand] (.4403804,0) rectangle (1,.44);
+\draw[Ink] (0,0) -- (1,0);
+\foreach \x/\val in {0/0,.2232484/{0.22325},.4403804/{0.44038},1/1}{
+\draw[Ink] (\x,0) -- +(0,-.10) node[below]{\val};}
+\node[text=Sea] at (.1116,.22) {sufficient};
+\node[text=Ink] at (.332,.22) {gap};
+\node[text=Clay] at (.69,.22) {impossible};
+\draw[Clay,thick] (.806065,0) -- (.806065,.69);
+\fill[Clay] (.806065,.44) circle [radius=2pt];
+\node[above,text=Clay] at (.806065,.68){qubit factorization};
+\end{tikzpicture}
+\caption{Retention $r$ for $p=-1/12$ and $q=1/8$.
+The green interval works on arbitrarily many copies. The orange
+interval fails already on one copy. Labels are rounded. The
+second-order obstruction in \eqref{eq:local} is slightly stronger
+than the displayed cutoff $\sqrt{b/a}$.}
+\label{fig:gap}
+\end{figure}
+
+The waiting time in Theorem~\ref{th:corrected} is sufficient.
+For the generalized depolarizing channel we have not shown that
+it is optimal. In particular, the complete positivity of a map
+obtained after dividing by \eqref{eq:mask} was used only to
+construct a factorization.
+
+\lead{Verification.}
+The accompanying \texttt{exact.py} checks the inequalities in
+Proposition~\ref{pr:counter}, the factorization on matrix units,
+the root brackets and the signs used in Figure~\ref{fig:gap} by
+rational arithmetic. The separate Lean file \texttt{Crossing.lean}
+checks the two-dimensional spectral calculation and strict comparison.
+Passing from the abstract functional calculus to that calculation
+uses the argument on paper. The tests in \texttt{numerical.py}
+illustrate the determinant and tensor formulas. None of the
+all-length conclusions are inferred from these samples.
+
+\begin{thebibliography}{9}
+\bibitem{BDR}
+S. Beigi, N. Datta and C. Rouz\'e,
+\emph{Quantum reverse hypercontractivity: its tensorization and
+application to strong converses},
+\href{https://arxiv.org/pdf/1804.10100v2}{arXiv:1804.10100v2}.
+See Eq.~(12), Thm.~11, Cor.~17, Lemma~18 and Cor.~20.
+\bibitem{LR}
+E. H. Lieb and M. B. Ruskai,
+\emph{Proof of the strong subadditivity of quantum-mechanical entropy},
+J. Math. Phys. \textbf{14} (1973), 1938--1941.
+\href{https://doi.org/10.1063/1.1666274}{doi:10.1063/1.1666274}.
+\bibitem{cuts}
+Open Physics,
+\href{https://github.com/nazeeh111/open-physics/tree/main/problems/qubit-capacity/entanglement}
+{\emph{Transmission error and entanglement across random cuts}},
+research draft (2027).
+\end{thebibliography}
+\end{document}

@@ -3,6 +3,7 @@
 | Read | Contents |
 | --- | --- |
 | [Constant inertia in space](inertia.pdf) · 26 pages | An illustrated introduction, a Newtonian near miss, independent restrictions for arbitrary body counts and the four-body proof strategy. [Text](inertia.md) |
+| [How slowly can a Newtonian system change shape?](shape.pdf) · 25 pages | A sharp test of rigid rotation at one instant, a three-body example and complex-time bounds. [LaTeX](shape.tex) · [Source, Lean and checks](shape-source.zip) · [Film](../visualization/three.gif) |
 | [What the moment of inertia reveals about a Newtonian orbit](observation.pdf) · 34 pages | Generic local recovery, seven bodies with 31 zero derivatives, low-rank restrictions and bounds at a collinear instant. [LaTeX](observation.tex) · [Source and checks](observation-source.zip) · [Certificates](../checks/contact/turning.md) |
 | [Constant inertia with successively smaller masses in space](hierarchy.pdf) · 46 pages | A proposed rigidity theorem with sharp counts, a velocity bound for arbitrary masses, and two exact rotating examples. [LaTeX](hierarchy.tex) · [Source and checks](hierarchy-source.zip) · [Proof guide](../notes/restricted/README.md) |
 | [Long contact and force bounds for the Newtonian moment of inertia](contact.pdf) · 21 pages | Independent results for arbitrary body counts, certified five- and seven-body states and a Lean theorem for tight groups. [LaTeX](contact.tex) · [Source and calculations](contact-source.zip) |
@@ -17,6 +18,17 @@ Run the commands in this page from `problems/saari`. The guide uses ReportLab, M
 ~~~sh
 python3 -B paper/build.py
 ~~~
+
+## Reproduce the shape paper
+
+[shape.py](shape.py) assembles the proofs and draws three frames of the verified motion. Its archive contains 21 members including the standalone LaTeX, the 11 Lean modules needed by the single-instant criterion and a verification file with its physical statement. The [replay instructions](../VERIFY.md#four-derivatives-of-every-distance) cover the formal result and the sharp example.
+
+~~~sh
+python3 -B paper/shape.py --check
+python3 -B paper/shape.py --clean
+~~~
+
+The second command builds the supplied TeX from the archive in a temporary directory and compares the PDF byte for byte. Use TeX Live 2026 and pdfLaTeX for the comparison. To regenerate the edition, run `python3 -B paper/shape.py --build paper/.tex-build/shape`.
 
 ## Reproduce the observation paper
 

@@ -110,6 +110,29 @@ theorem fixed_spatial (hn : 2 ≤ n) (sol : SolutionOn G m S q v)
   letI : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
   exact (sol.rotating_of_fixed_distances hd).angular_velocity
 
+/-- At one interior instant the four derivatives of every squared distance
+vanish. No hypothesis about inertia or any later measurements is required. -/
+theorem four_distance_derivatives (hn : 2 ≤ n) (sol : SolutionOn G m S q v)
+    {t : ℝ} (ht : t ∈ interior S)
+    (hd : ∀ i j, ∀ k : ℕ, 1 ≤ k → k ≤ 4 →
+      iteratedDeriv k (fun r => ‖q r i - q r j‖^2) t = 0) :
+    ConstantAngularVelocity m S q v := by
+  letI : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
+  exact (sol.rotating_of_four_derivatives ht hd).angular_velocity
+
+#print axioms FourGram.velocity
+#print axioms FourGram.generator
+#print axioms FourEdges.toGram
+#print axioms zero_linear_motion
+#print axioms acceleration_skew
+#print axioms SolutionOn.propagate_generator
+#print axioms SolutionOn.rotating_of_fourGram
+#print axioms SolutionOn.acceleration_deriv
+#print axioms SolutionOn.jerk_stationary
+#print axioms SolutionOn.four_edges
+#print axioms SolutionOn.rotating_of_four_derivatives
+#print axioms four_distance_derivatives
+
 theorem plane_spatial (hn : 2 ≤ n) (sol : SolutionOn G m S q v)
     (hI : ∀ r ∈ S, inertia m (centered m (q r)) = I)
     (a b c : Fin n → Fin n → ℝ) (hb : (∑ i, ∑ j, m i * m j * b i j) ≠ 0)
