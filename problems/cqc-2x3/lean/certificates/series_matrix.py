@@ -20,9 +20,9 @@ def state(p):
     return f"({jet(a)}, {jet(b)}, {jet(c)}, ⟨{l},{h}⟩)"
 
 
-def sequence(box,n,cuts):
-    x=j.linear(*box[:2],j.coordinate((0,j.UNIT),True))
-    z=j.linear(*box[2:],j.coordinate((0,j.UNIT),False))
+def sequence(box,n,cuts,X=(0,j.UNIT),Z=(0,j.UNIT)):
+    x=j.linear(*box[:2],j.coordinate(X,True))
+    z=j.linear(*box[2:],j.coordinate(Z,False))
     s,t=j.raw(z,z),j.raw(x,x)
     r=(s+t).enclosure()[1]
     require(0<r<j.UNIT,"tail radius")

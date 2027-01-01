@@ -28,9 +28,9 @@ def choices(i,entry):
     name,plan,back,front=entry
     require(name.startswith("rT") and front is None,i)
     lines=back.splitlines()
-    single=plan["leaves"]==1
+    require(plan["leaves"]>=1,i)
     shared=all(l=="u" or l.startswith("p ") for l in lines)
-    return ("M" if single else "")+("D" if shared else "")
+    return "M"+("D" if shared else "")
 
 
 def generate(i,entry,stage):
@@ -46,7 +46,10 @@ def generate(i,entry,stage):
         require(len(orders)==1,i)
         ends=cuts(orders.pop(),192)
     emit=series_contact if stage else series_matrix
-    if stage==1 and i!=1190:
+    if stage==0 and entry[1]["leaves"]>1:
+        import tail_leaves
+        yield from tail_leaves.emit(i,entry,ends)
+    elif stage==1 and i!=1190:
         from horizontal_split import split
         yield from split(i,entry,list(emit.row(i,entry,ends)))
     else:

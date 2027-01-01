@@ -448,6 +448,9 @@ def main():
     if config.get("series"):
         from tail_checkpoints import install
         install(out,lib)
+        if config.get("tail_tree"):
+            import sector_replay
+            sector_replay.build("TailPlan",(HERE/"CQC/TailPlan.lean").read_text(),out,lib)
     stage = out.parent/("inputs-"+str(args.index))
     stage.mkdir()
     run_table.generate(stage)
