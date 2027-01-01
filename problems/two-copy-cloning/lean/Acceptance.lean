@@ -1753,3 +1753,157 @@ example (x y : ℝ) (h : x^2+y^2=1) :
 #print axioms Cloning.TraceScalar.interpolate
 #print axioms Cloning.TraceScalar.planeDet
 #print axioms Cloning.TraceScalar.compression
+
+/-- At the cubic root the endpoint prices and both mixed balances agree. -/
+example {s : ℝ} (p : Cloning.Root s) :
+    let γ := 4/(s-1)
+    Cloning.WeightedCycle.Prices s s γ γ ∧
+    Cloning.WeightedCycle.Balance s s 1 (γ+γ) :=
+  Cloning.WeightedCycle.cubic p
+
+/-- The explicit pair of marginal decoders realizes the optimum on the given table. -/
+example {s : ℝ} (p : Cloning.Root s) :
+    let t := 2/s
+    let c := (s-1-t)/4
+    Cloning.ResponseSplit.score t c (1/4) (1/4)
+      Cloning.ResponseSplit.endpointVec Cloning.ResponseSplit.endpointVec
+      Cloning.ResponseSplit.jointVec
+      (fun i j => Cloning.ResponseSplit.jointVec
+        (Cloning.ResponseSplit.act i) (Cloning.ResponseSplit.act j))
+      = (4+s)/16 :=
+  (Cloning.ResponseSplit.uniform (by linarith only [p.lo] : 5 < s)
+    p.zero Cloning.ResponseSplit.validDecoder).2
+
+#print axioms Cloning.WeightedCycle.Balance
+#print axioms Cloning.WeightedCycle.Balance.product
+#print axioms Cloning.WeightedCycle.edge
+#print axioms Cloning.WeightedCycle.edge_identity
+#print axioms Cloning.WeightedCycle.edge_nonneg
+#print axioms Cloning.WeightedCycle.edge_zero
+#print axioms Cloning.WeightedCycle.links
+#print axioms Cloning.WeightedCycle.strong
+#print axioms Cloning.WeightedCycle.active
+#print axioms Cloning.WeightedCycle.active_identity
+#print axioms Cloning.WeightedCycle.active_nonneg
+#print axioms Cloning.WeightedCycle.active_zero
+#print axioms Cloning.WeightedCycle.of_determinant
+#print axioms Cloning.WeightedCycle.lastSlot
+#print axioms Cloning.WeightedCycle.last_coeff
+#print axioms Cloning.WeightedCycle.last_identity
+#print axioms Cloning.WeightedCycle.last_nonneg
+#print axioms Cloning.WeightedCycle.last_zero
+#print axioms Cloning.WeightedCycle.Side
+#print axioms Cloning.WeightedCycle.Side.remainder
+#print axioms Cloning.WeightedCycle.Side.bound
+#print axioms Cloning.WeightedCycle.Side.equality
+#print axioms Cloning.WeightedCycle.column_le
+#print axioms Cloning.WeightedCycle.stack_bound
+#print axioms Cloning.WeightedCycle.slot_price
+#print axioms Cloning.WeightedCycle.from_columns
+#print axioms Cloning.WeightedCycle.Prices
+#print axioms Cloning.WeightedCycle.explicit_prices
+#print axioms Cloning.WeightedCycle.Prices.endpoint
+#print axioms Cloning.WeightedCycle.allowance
+#print axioms Cloning.WeightedCycle.allowance_bound
+#print axioms Cloning.WeightedCycle.combine
+#print axioms Cloning.WeightedCycle.gram
+#print axioms Cloning.WeightedCycle.Decoder
+#print axioms Cloning.WeightedCycle.Decoder.four
+#print axioms Cloning.WeightedCycle.Decoder.score
+#print axioms Cloning.WeightedCycle.Ray
+#print axioms Cloning.WeightedCycle.ray
+#print axioms Cloning.WeightedCycle.Ray.zero
+#print axioms Cloning.WeightedCycle.Ray.quotient
+#print axioms Cloning.WeightedCycle.test_lower
+#print axioms Cloning.WeightedCycle.score_lower
+#print axioms Cloning.WeightedCycle.paired
+#print axioms Cloning.WeightedCycle.cubic
+#print axioms Cloning.WeightedCycle.projection
+#print axioms Cloning.WeightedCycle.accepted
+#print axioms Cloning.WeightedCycle.tests
+#print axioms Cloning.WeightedCycle.uniform
+#print axioms Cloning.ResponseSplit.Leg
+#print axioms Cloning.ResponseSplit.Marginal
+#print axioms Cloning.ResponseSplit.bell
+#print axioms Cloning.ResponseSplit.mass
+#print axioms Cloning.ResponseSplit.cost
+#print axioms Cloning.ResponseSplit.Covers
+#print axioms Cloning.ResponseSplit.allocated
+#print axioms Cloning.ResponseSplit.weighted
+#print axioms Cloning.ResponseSplit.endpoint
+#print axioms Cloning.ResponseSplit.pair
+#print axioms Cloning.ResponseSplit.rowPrice
+#print axioms Cloning.ResponseSplit.part
+#print axioms Cloning.ResponseSplit.partGram
+#print axioms Cloning.ResponseSplit.summedOutput
+#print axioms Cloning.ResponseSplit.halfBound
+#print axioms Cloning.ResponseSplit.jointTrace
+#print axioms Cloning.ResponseSplit.split_bell
+#print axioms Cloning.ResponseSplit.mixed
+#print axioms Cloning.ResponseSplit.Symbol
+#print axioms Cloning.ResponseSplit.four
+#print axioms Cloning.ResponseSplit.pairedHalf
+#print axioms Cloning.ResponseSplit.table
+#print axioms Cloning.ResponseSplit.tableSplit
+#print axioms Cloning.ResponseSplit.g
+#print axioms Cloning.ResponseSplit.ell
+#print axioms Cloning.ResponseSplit.rowMass
+#print axioms Cloning.ResponseSplit.slotPrice
+#print axioms Cloning.ResponseSplit.otherPrice
+#print axioms Cloning.ResponseSplit.halfAbs
+#print axioms Cloning.ResponseSplit.pairedMass
+#print axioms Cloning.ResponseSplit.pairedCost
+#print axioms Cloning.ResponseSplit.other_le
+#print axioms Cloning.ResponseSplit.pairedCovers
+#print axioms Cloning.ResponseSplit.totalPrice
+#print axioms Cloning.ResponseSplit.pairedBound
+#print axioms Cloning.ResponseSplit.totalMass
+#print axioms Cloning.ResponseSplit.mass_pos
+#print axioms Cloning.ResponseSplit.tableMass
+#print axioms Cloning.ResponseSplit.pairedScore
+#print axioms Cloning.ResponseSplit.gamma_pos
+#print axioms Cloning.ResponseSplit.residual
+#print axioms Cloning.ResponseSplit.LocalSpace
+#print axioms Cloning.ResponseSplit.JointSpace
+#print axioms Cloning.ResponseSplit.localVec
+#print axioms Cloning.ResponseSplit.jointVec
+#print axioms Cloning.ResponseSplit.residual_eq
+#print axioms Cloning.ResponseSplit.localNorm
+#print axioms Cloning.ResponseSplit.jointProduct
+#print axioms Cloning.ResponseSplit.localTrace
+#print axioms Cloning.ResponseSplit.jointMarginals
+#print axioms Cloning.ResponseSplit.basis
+#print axioms Cloning.ResponseSplit.jointBell
+#print axioms Cloning.ResponseSplit.jointAttains
+#print axioms Cloning.ResponseSplit.reversedTable
+#print axioms Cloning.ResponseSplit.shift
+#print axioms Cloning.ResponseSplit.act
+#print axioms Cloning.ResponseSplit.act_twice
+#print axioms Cloning.ResponseSplit.reversed_shift
+#print axioms Cloning.ResponseSplit.reverse_bell
+#print axioms Cloning.ResponseSplit.shift_marginal
+#print axioms Cloning.ResponseSplit.otherBound
+#print axioms Cloning.ResponseSplit.otherAttains
+#print axioms Cloning.ResponseSplit.Address
+#print axioms Cloning.ResponseSplit.column
+#print axioms Cloning.ResponseSplit.tableSymm
+#print axioms Cloning.ResponseSplit.central
+#print axioms Cloning.ResponseSplit.amount
+#print axioms Cloning.ResponseSplit.endpointTest
+#print axioms Cloning.ResponseSplit.amount_pos
+#print axioms Cloning.ResponseSplit.amount_sum
+#print axioms Cloning.ResponseSplit.column_sum
+#print axioms Cloning.ResponseSplit.sparse_charge
+#print axioms Cloning.ResponseSplit.endpointBound
+#print axioms Cloning.ResponseSplit.send
+#print axioms Cloning.ResponseSplit.endpointVec
+#print axioms Cloning.ResponseSplit.endpointTrace
+#print axioms Cloning.ResponseSplit.endpointContract
+#print axioms Cloning.ResponseSplit.endpointAttains
+#print axioms Cloning.ResponseSplit.score
+#print axioms Cloning.ResponseSplit.balance
+#print axioms Cloning.ResponseSplit.Valid
+#print axioms Cloning.ResponseSplit.fixedState
+#print axioms Cloning.ResponseSplit.validDecoder
+#print axioms Cloning.ResponseSplit.attained
+#print axioms Cloning.ResponseSplit.uniform

@@ -73,3 +73,5 @@ import Cloning.Cosines
 import Cloning.ReadoutDilation
 import Cloning.TraceTransfer
 import Cloning.TraceScalar
+import Cloning.WeightedCycle
+import Cloning.ResponseSplit
