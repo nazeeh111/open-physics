@@ -2,9 +2,13 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
-## Which spins must be entangled to explain one measurement?
+## Can a magnetic field tell us which spins are entangled?
 
 **[Quantum Ruler](problems/quantum-ruler/README.md)** · [Seven papers by Nazeeh Abdul-Hadi](problems/quantum-ruler/paper/README.md) · [Interactive atlas](https://nazeeh111.github.io/quantum-ruler/#plateau) · [Magnetization paper](problems/quantum-ruler/docs/plateau.pdf) · [Reduced intervals paper](problems/quantum-ruler/docs/interval.pdf) · [Research assessment](problems/quantum-ruler/docs/research-status.md)
+
+For a uniform antiferromagnetic spin ladder at zero temperature, a plateau extending to **48.1% of the saturation field** forces at least **68.86% of rungs** to be entangled. The [revised proof](problems/quantum-ruler/docs/plateau.pdf#page=6) eliminates both exchange strengths. A [BPCB experiment](https://arxiv.org/pdf/0804.2639#page=2) clears the ratio numerically, but resolves coupling between ladders. The percentage remains a model bound.
+
+Why does the assumed pattern of bonds matter? Two independent chains with second-neighbor interactions can match the ladder’s entire bulk free energy. [Check the construction and try two finite readings](problems/quantum-ruler/docs/plateau.md#two-fields).
 
 [![BPCB sensitivity at 6.4 tesla. Under a 3% response cap the required fraction of entangled rungs falls as the allowance for omitted interactions grows.](problems/quantum-ruler/docs/plateau.svg)](https://nazeeh111.github.io/quantum-ruler/#plateau)
 

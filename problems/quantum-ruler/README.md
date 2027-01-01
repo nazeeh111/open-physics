@@ -6,6 +6,14 @@
 
 Quantum Ruler tests whether a simpler preparation can explain the data. It lets spins inside a group share any quantum state. Groups can change between preparations and share unlimited classical correlations. Each result comes with its hypotheses and a calculation you can repeat.
 
+## Can two fields replace an exchange fit?
+
+**Yes, if the interaction geometry is known.** In a uniform antiferromagnetic spin-½ Heisenberg ladder at zero temperature, divide the field where magnetization first rises by the field where it saturates. A ratio of at least **0.481** forces at least **68.86% of the rungs** to be entangled below the first field. Neither exchange strength is needed.
+
+The [BPCB NMR study](https://arxiv.org/pdf/0804.2639#page=2) reports two fields whose ratio clears that threshold. It also resolves coupling between ladders. The theorem applies to an isolated ladder. **The percentage is a model bound.** Even perfect uniform magnetometry leaves an ambiguity. With a different arrangement of bonds, two independent chains have the same bulk free energy at every field and temperature.
+
+[Read the proof in Section 5](docs/plateau.pdf#page=6) · [Try two finite readings](docs/plateau.md#two-fields) · [Check the numerical bounds](reports/two-fields.json)
+
 ## What can a single magnetization reading tell us?
 
 A [BPCB experiment](https://arxiv.org/pdf/2002.10168#page=3) reports a flat magnetization curve below 6.6 T at 100 mK. One upper bound inside that plateau can locate entanglement on the short bonds between the legs of the ladder. The strength of the common rung exchange can be unknown.
@@ -14,7 +22,7 @@ A [BPCB experiment](https://arxiv.org/pdf/2002.10168#page=3) reports a flat magn
 
 **Conditional result.** With a 3% cap on the response at 6.4 T and the [specified interaction and temperature limits](docs/plateau.md), at least **38.67% of the rungs** must be entangled as pairs. The bound applies at the measured field and at each lower field on the same isotherm. The identities of the pairs can change. The calculation uses the reported plateau and chosen tolerances. The authors’ scatter does not establish a hard 3% ceiling.
 
-[Change the error limits](https://nazeeh111.github.io/quantum-ruler/#plateau) · [Read the nine-page proof](docs/plateau.pdf) · [Verify the input](examples/plateau.json)
+[Change the error limits](https://nazeeh111.github.io/quantum-ruler/#plateau) · [Read the revised proof](docs/plateau.pdf) · [Verify the input](examples/plateau.json)
 
 ## Can every cut be entangled while the interval is biseparable?
 
@@ -59,7 +67,7 @@ The DIMPY peak record stays open. The proposed limits would exclude independent 
 
 | Paper | Read | Inspect or rebuild |
 |---|---|---|
-| Entanglement across a spin ladder from one magnetization bound or two spectral shapes | [PDF · 9 pages](docs/plateau.pdf) | [LaTeX](paper/plateau.tex) · [arXiv source](paper/arxiv/plateau.tar.gz) |
+| Spatial entanglement in spin ladders from magnetization and neutron spectra | [PDF · 13 pages](docs/plateau.pdf) | [LaTeX](paper/plateau.tex) · [arXiv source](paper/arxiv/plateau.tar.gz) |
 | Two spin averages force genuine entanglement of long intervals | [PDF · 15 pages](docs/interval.pdf) | [LaTeX](paper/interval.tex) · [arXiv source](paper/arxiv/interval.tar.gz) |
 | When the same spin pairs must lose and regain entanglement | [PDF · 11 pages](docs/revival.pdf) | [LaTeX](paper/revival.tex) · [arXiv source](paper/arxiv/revival.tar.gz) |
 | Counting spins on both sides of an entanglement cut | [PDF · 8 pages](docs/cut.pdf) | [LaTeX](paper/cut.tex) · [arXiv source](paper/arxiv/cut.tar.gz) |

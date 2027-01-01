@@ -1,10 +1,37 @@
-# Can one magnetization bound locate entanglement?
+# What can magnetization tell us about the rungs?
 
 [Read the paper](plateau.pdf) · [LaTeX](../paper/plateau.tex) · [Try the field test](https://nazeeh111.github.io/quantum-ruler/#plateau) · [Try the neutron test](https://nazeeh111.github.io/quantum-ruler/#shapes)
 
 A magnetometer cannot see a bond label. Permute a collection of independent antiferromagnetic dimers from the rungs to the legs of a ladder. The magnetization at every field and temperature is unchanged. The second preparation separates the legs completely.
 
 There is a way around this ambiguity if the **strength of the interactions along the legs is bounded**. A small equilibrium magnetization at one field can then force singlet character on the rungs. The strength and even the sign of the common rung exchange may be unknown.
+
+## Two fields
+
+A second field can replace both numerical exchange estimates if we know the interaction pattern. Assume two identical Heisenberg chains of spin halves linked by uniform rungs. Both exchanges are antiferromagnetic or zero. Use a uniform field coupling and bulk equilibrium. [Section 5 of the revised preprint](plateau.pdf#page=6) gives two separate tests.
+
+| Test | Input | What follows under the stated assumptions |
+|---|---|---|
+| Ideal plateau | Zero temperature, no other interactions, onset field at least 0.481 times the saturation field | The rung exchange exceeds twice the leg exchange. At least 68.86% of the rungs are entangled below onset. |
+| Two finite readings | At least 6.4 T with at most 3% magnetization, then at most 14.1 T with at least 94%, both as fractions of saturation | At least 55.79% entangled rungs at the first reading. Relative entropy of entanglement across the legs decreases by at least 0.04360 bits per rung. |
+
+For the second row both temperatures must be at most 0.12 K. Use a common field axis, a calibrated saturation scale, $g\ge2$, and an unchanged residual interaction whose full energy width is at most **0.04 K per rung**. The two states can have different temperatures. The comparison bounds their difference. It does not identify a transition field. Relative entropy of entanglement measures distinguishability from the closest state separable across the chosen split. The loss bound holds for every split separating all rungs, with no assumption of independent pairs.
+
+**Check the data separately.** [Klanjšek et al., p. 2](https://arxiv.org/pdf/0804.2639#page=2) give 6.703 ± 0.008 and 13.888 ± 0.006 T at 40 mK, 9° from the $b$ axis. The ratio at the unfavorable ends is 0.4818626. Their corrected isolated-ladder estimates are 6.763 and 13.828 T. Neither gives a hard zero-temperature limit. The second row is a proposed sensitivity test motivated by the [100 mK magnetometer curve](https://arxiv.org/pdf/2002.10168#page=3) along $b$. The experiment does not establish both caps or the residual width. The [anisotropy analysis](https://arxiv.org/abs/1908.00724) makes the latter particularly important.
+
+### Run the comparison
+
+Use the [revised source tree](https://github.com/nazeeh111/quantum-ruler/tree/plateau-v2) with Python 3.10+ and NumPy. This research supplement postdates the 1.0.0 wheel and atlas.
+
+```sh
+python3 -m tools.two_fields
+python3 -m tools.two_fields --ratio .48 --D .5
+python3 -m tools.check_two_fields
+```
+
+The [first command](../tools/two_fields.py) proves each finite inequality with integer or rational arithmetic. Compare [the saved results](../reports/two-fields.json). The minimum positive gaps prove entire intervals of exchange ratios by linearity. The second run returns `open` for both tests. A failed sufficient test leaves the question undecided. The [last command](../tools/check_two_fields.py) independently reconstructs density matrices using floating-point arithmetic and checks the spin relabeling.
+
+**Why the geometry matters.** Place dimers on consecutive sites within each physical chain. Join second neighbors on the same chain. Each chain now implements a half-length ladder. Reconnecting just four bonds turns the two shorter ladders into one long ladder. The cost per rung vanishes in the bulk, so the entire uniform free energy agrees even though the physical chains are independent. A spatial probe or independent evidence on the allowed bonds is essential.
 
 ## What the BPCB record supports
 
