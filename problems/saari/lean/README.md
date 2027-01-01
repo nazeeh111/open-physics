@@ -24,8 +24,14 @@ Mathlib modules and asks Lean to check that single file. It also fails on a
 missing source, a nonzero Lean exit, an unexpected report count or an
 unexpected axiom list. It needs no previous build of Saari. The earlier
 build commands separately exercise the ordinary module boundaries.
-[The captured replay](axioms.txt) has 82 reports for 28 input files.
+[The captured replay](axioms.txt) has 91 reports for 30 input files.
 They use propositional extensionality, classical choice and quotient soundness.
+
+## Fixed affine relations
+
+[Secants.lean](Saari/Secants.lean) proves a linear test on a connected family of length arrays. It uses the exact divided difference of the inverse cube as a function of the squared distance. [AffineTest.lean](Saari/AffineTest.lean) supplies the Newtonian application. It differentiates each fixed relation twice, identifies a measurement that must vanish and uses the inertia constraint on the changing squares. The theorem `Saari.Mechanics.Acceptance.affine_rank` gives one angular velocity in three-space if that measurement passes the specified rank test at any time. It assumes injective affine representations throughout the interval.
+
+[The paper](../paper/affine.pdf) gives a six-body example and studies the generic and finite-order cases separately. The latter results and the complex force estimates have no full formalization here.
 
 ## Four derivatives at one time
 

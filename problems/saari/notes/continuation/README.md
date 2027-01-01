@@ -9,6 +9,8 @@
 - [Complex-time disks](radius.md) give a bound on how far away all singularities of the squared distances and their reciprocals could be. This also constrains the spectrum of any invariant measure on a nonrigid constant-inertia orbit.
 - [A force bound across a cut](force-cuts.md) prevents cancellation in the complex planar equations for generic masses, uniformly in the configuration. This gives [rigidity under entire continuation](holomorphic.md) for any body count. [Hidden rotation](hidden-rotation.md) bounds the singular angular rate under a finite branching hypothesis on the distance data.
 
+The [spatial force estimate](../affine/spatial-forces.md) uses the planar bound to control force cancellation for up to six bodies with generic masses. Under constant inertia this implies rigidity if all centered Cartesian positions are entire.
+
 ## Other estimates
 
 [Recurrence and auxiliary functions](recurrence.md) shows why it suffices

@@ -3,6 +3,7 @@
 | Read | Contents |
 | --- | --- |
 | [Constant inertia in space](inertia.pdf) · 26 pages | An illustrated introduction, a Newtonian near miss, independent restrictions for arbitrary body counts and the four-body proof strategy. [Text](inertia.md) |
+| [Which shapes can gravity deform affinely?](affine.pdf) · 29 pages | Generic templates from five bodies on, a one-point rank test and complex force cancellation. [LaTeX](affine.tex) · [Source, Lean and checks](affine-source.zip) · [Film](../visualization/six.gif) |
 | [How slowly can a Newtonian system change shape?](shape.pdf) · 25 pages | A sharp test of rigid rotation at one instant, a three-body example and complex-time bounds. [LaTeX](shape.tex) · [Source, Lean and checks](shape-source.zip) · [Film](../visualization/three.gif) |
 | [What the moment of inertia reveals about a Newtonian orbit](observation.pdf) · 34 pages | Generic local recovery, seven bodies with 31 zero derivatives, low-rank restrictions and bounds at a collinear instant. [LaTeX](observation.tex) · [Source and checks](observation-source.zip) · [Certificates](../checks/contact/turning.md) |
 | [Constant inertia with successively smaller masses in space](hierarchy.pdf) · 46 pages | A proposed rigidity theorem with sharp counts, a velocity bound for arbitrary masses, and two exact rotating examples. [LaTeX](hierarchy.tex) · [Source and checks](hierarchy-source.zip) · [Proof guide](../notes/restricted/README.md) |
@@ -18,6 +19,25 @@ Run the commands in this page from `problems/saari`. The guide uses ReportLab, M
 ~~~sh
 python3 -B paper/build.py
 ~~~
+
+## Reproduce the affine relations paper
+
+Run from `problems/saari`. [The builder](affine.py) draws the three opening frames from the interval-certified six-body example. The archive has 21 members, including standalone TeX, the numerical and geometric certificates, nine Lean modules, the pinned Lake files and the downstream theorem `affine_rank`.
+
+~~~sh
+python3 -B paper/affine.py --check
+python3 -B paper/affine.py --clean
+~~~
+
+The first command compares the notes and the archive. The second also compiles in an empty directory and compares against the supplied PDF. Use pdfLaTeX and TeX Live 2026 for the byte comparison. To replay just this paper's formal result, extract the ZIP and run from `anc/lean`.
+
+~~~sh
+lake exe cache get
+lake build Saari.AffineTest
+lake env lean -DwarningAsError=true Verify.lean
+~~~
+
+The [verification guide](../VERIFY.md#fixed-affine-relations-and-complex-forces) lists the finite checks. The generic proofs for five or more bodies and the bound on complex forces are separate from the formal rank test.
 
 ## Reproduce the shape paper
 
