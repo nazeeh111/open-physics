@@ -47,12 +47,10 @@ def make(i,entry):
     require(entry[0]=="r"+tag and ds[1][1]==entry[2] and ds[0][1]==entry[3],i)
     root=f"ProofDisk{i:04d}"
     tree=root+"Part40000"
-    # A theorem parsed at this address anchors all arithmetic below it.
-    # Long strings trigger deep normalization of the reader before
-    # the arithmetical lemmas are reached. Increase its depth alone.
-    original=typed_disk.source(i,ds)
-    require(original.count("maxRecDepth 131072")==1,i)
-    yield tree,original.replace("maxRecDepth 131072","maxRecDepth 1048576")
+    # First prove the archived parse using complete, newline-terminated
+    # blocks. All arithmetic in this row uses the same proven tree.
+    from chunk_reader import units as readings
+    yield from readings(i,ds)
     old=previous(i,entry)
     units=front.make(i,entry,restored=old,budget=105,prefix=41000)
     node=f"(tests (Index.entry ({i} : Address)) value{i})"
@@ -112,6 +110,7 @@ end {ns}
 def install(lib,out,items):
     body=(HERE/"CQC/ParsedDisk.lean").read_text()
     replay.build("ParsedDisk",body,out,lib)
+    replay.build("ReadChunks",(HERE/"CQC/ReadChunks.lean").read_text(),out,lib)
     saved={}
     for i,entry in items:
         prior=PRIOR[str(i)]

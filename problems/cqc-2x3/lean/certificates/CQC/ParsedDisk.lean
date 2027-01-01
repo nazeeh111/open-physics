@@ -16,9 +16,7 @@ noncomputable def decode (p : PairProof) : Pair :=
   (readOne p.back, p.front.map readOne)
 
 noncomputable def evaluate (e : Entry) (rev : Bool) (d : One) : Test :=
-  match d.2 with
-  | none => .single false
-  | some c =>
+  Option.casesOn (motive := fun _ => Test) d.2 (.single false) fun c =>
     if d.1 then
       diskTree (fun t a b => Refined.branch e rev t (J.xVar a) (J.yVar b) (e.leaf a b))
         c I.zeroOne I.zeroOne (I.sym unit)
@@ -27,15 +25,26 @@ noncomputable def evaluate (e : Entry) (rev : Bool) (d : One) : Test :=
         c I.zeroOne I.zeroOne (I.sym unit)
 
 noncomputable def tests (e : Entry) (p : Pair) : Test :=
-  .both (evaluate e true p.1) (match p.2 with
-    | none => .single (decide (e.kind = .tail))
-    | some f => evaluate e false f)
+  .both (evaluate e true p.1) (Option.casesOn (motive := fun _ => Test) p.2
+    (.single (decide (e.kind = .tail))) (evaluate e false))
+
+theorem one_direction (e : Entry) (rev : Bool) (d : Direction) :
+    evaluate e rev (readOne d) = direction e rev d := by
+  delta direction evaluate readOne
+  generalize Input.read d.text = cell
+  cases cell <;> rfl
 
 /-- All trees, whether their tests succeed or fail. -/
 theorem original (e : Entry) (p : PairProof) :
     tests e (decode p) = disk e p := by
   unfold tests decode disk
-  cases p.front <;> rfl
+  cases p.front with
+  | none =>
+    exact congrArg (fun v => Test.both v (.single (decide (e.kind = .tail)))) (one_direction e true p.back)
+  | some f =>
+    change Test.both (evaluate e true (readOne p.back)) (evaluate e false (readOne f)) =
+      Test.both (direction e true p.back) (direction e false f)
+    rw [one_direction, one_direction]
 
 theorem selection {i : Address} {p : Pair} (h : decode (directions i) = p) :
     tests (Index.entry i) p = disk (Index.entry i) (directions i) := by
@@ -64,6 +73,7 @@ theorem malformed (e : Entry) (b : One) (t : Bool) :
   exact Bool.and_false _
 
 end CQC.Cover.Boxes.Recorded.Concrete.Fragments.Parsed
+#print axioms CQC.Cover.Boxes.Recorded.Concrete.Fragments.Parsed.one_direction
 #print axioms CQC.Cover.Boxes.Recorded.Concrete.Fragments.Parsed.original
 #print axioms CQC.Cover.Boxes.Recorded.Concrete.Fragments.Parsed.selection
 #print axioms CQC.Cover.Boxes.Recorded.Concrete.Fragments.Parsed.subtree

@@ -25,7 +25,7 @@ def closure(data, ids, sides=("Matrix","Disk")):
             if dep.startswith("Proof"):
                 visit(dep)
             else:
-                check(dep in ("RowIntervals","RowParts","ActiveMatrix","SplitBlocks","ParsedDisk",
+                check(dep in ("RowIntervals","RowParts","ActiveMatrix","SplitBlocks","ParsedDisk","ReadChunks",
                               "SeriesCheckpoint","SingleTail","ContactCheckpoint"), dep)
         picked[n]=entry["artifact"]
     for i in ids:
