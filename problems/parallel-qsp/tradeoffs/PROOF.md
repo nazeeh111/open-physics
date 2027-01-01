@@ -32,7 +32,7 @@ $$
  W(k,q)\ge q^{h_k}(66.43)^{k/4}\exp(-C-Ck\log(q)/q).
 $$
 
-The improvement over the [earlier base 64](rates/README.md) concerns the factor exponential in $k$. The sharp power in the unrestricted problem remains open. For all real roots the [many-factor construction](manyreal/README.md) gives an upper coefficient $1/3$ for $k\log q$ as $k,q$ grow. The lower estimate has coefficient $1/4$ in this limit.
+The improvement over the [earlier base 64](rates/README.md) concerns the factor exponential in $k$. For arbitrary complex roots the [two-slot exponent](../paper/circles.pdf) is now $1/2$. The same paper bounds the upper coefficient at growing $k,q$ by $1/2$. The sharp power for $k>2$ remains open. For all real roots the [many-factor construction](manyreal/README.md) gives an upper coefficient $1/3$ for $k\log q$ as $k,q$ grow. The lower estimate has coefficient $1/4$ in this limit.
 
 ### Where regularity removes degree growth
 
