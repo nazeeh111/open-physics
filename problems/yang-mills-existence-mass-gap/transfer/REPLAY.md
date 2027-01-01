@@ -75,7 +75,7 @@ lake exe cache get
 lake env python3 -IB verify.py > replay.json
 ```
 
-The [combined record](evidence/lean.json) covers **28 modules and 161 theorem reports**. A fresh joint replay covered 26 modules and 146 reports, including the fixed-level and ordered-strip conclusions. It rejected the deliberate sign change in the first coefficient. The [two further module runs](evidence/observations.log) checked Records and Exchange separately. They import only Mathlib. All source digests, pins, theorem names and reported axioms were checked together. A repeat of the entire set was stopped under heavy machine load during the first module. The command above reruns all 28.
+The [replay script](formal/verify.py) checks the complete module list. The [combined record](evidence/lean.json) covers **28 modules and 161 theorem reports**. A fresh joint replay covered 26 modules and 146 reports, including the fixed-level and ordered-strip conclusions. It rejected the deliberate sign change in the first coefficient. The [two further module runs](evidence/observations.log) checked Records and Exchange separately. They import only Mathlib. All source digests, pins, theorem names and reported axioms were checked together. A repeat of the entire set was stopped under heavy machine load during the first module. The command above reruns all 28.
 
 The [earlier separate records](evidence/ordered.json) for the three ordered-strip modules agree with the combined record.
 
