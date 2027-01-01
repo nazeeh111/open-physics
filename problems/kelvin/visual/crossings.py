@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parent / 'investigations' / 'challengers'
 sys.path.insert(0, str(SOURCE))
 import certify
+import second
 
 
 def model(name, copies):
@@ -27,6 +28,13 @@ def model(name, copies):
     assert {k: v * copies for k, v in result['sides'].items()} == {5: 180, 6: 22}
     assert result['hexagons_15_15'] == 2
 
+    # The independent integration is tighter. Keep all displayed endpoints
+    # in trillionths, rounded outwards by integer arithmetic before export.
+    exact, _ = second.verify(doc)
+    assert exact['denominator'] == 10**15
+    assert exact['cells'] == result['cells'] and exact['triangles'] == result['triangles']
+    bounds = [exact['lower'] // 1000, -(-exact['upper'] // 1000)]
+    assert result['lower'] <= bounds[0] <= bounds[1] <= result['upper']
     D, sites, walls, _ = certify.unpack(doc)
     n = len(sites)
     moves = certify.correction(D, n, *certify.volumes(walls, n))
@@ -61,7 +69,7 @@ def model(name, copies):
     lifts = [[i, [j, 0, int(x[2] == 0 or degree[i] == 15)]]
              for j in range(copies) for i, x in enumerate(sites)]
     return dict(sites=list(map(point, sites)), L=periods, faces=faces, lifts=lifts,
-                mesh64=b64encode(mesh).decode('ascii'), bounds=[result['lower'], result['upper']])
+                mesh64=b64encode(mesh).decode('ascii'), bounds=bounds)
 
 
 if __name__ == '__main__':

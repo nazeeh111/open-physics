@@ -1,0 +1,595 @@
+% Compile twice with pdfLaTeX. References are contained in the source.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.95in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Recovering the weld and controlling interior slopes in a foam},pdfauthor={Open Physics}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HH}{\widetilde h}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\grad}{\nabla}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diver}{div}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Recovering the weld]{Recovering the weld and controlling interior slopes\\ in the Weaire--Phelan comparison}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. The comparison is conditional on the
+specified regular center and the indicated weighted derivative bounds.
+The interior estimate also requires a nearby stationary solution.}
+\subjclass[2020]{49Q20, 53A10, 65G20}
+\keywords{Kelvin problem, graph slope, mean curvature, triple junction,
+second variation, interval arithmetic}
+\begin{document}
+\begin{abstract}
+We replace three sets of hypotheses in a local stability comparison
+for a foam. First, using the chord coordinate of the joined curve
+allows us to recover its unshifted intersection and the missing
+derivatives of the incident graphs. This gives signed Robin bounds
+without an estimate of the size of the joining corrections. Next, we
+continue strict slope bounds from the vertices along the edges and
+control their projected tangent angles. Finally the maximum principle
+for nearby constant-mean-curvature sheets promotes the slope bounds
+to the interior of the reference graphs. The calculation retains
+weighted derivative estimates. Its conclusion concerns a conditional
+comparison at a prescribed network.
+\end{abstract}
+\maketitle
+
+\section{Why the parameter matters}
+A junction in a numerical foam can be formed by intersecting two
+graphs and moving the resulting curve to accommodate a third.
+All three corrected graphs must then contain the same spatial curve.
+In Jeong's construction \cite[\S2]{J} the movement is a shift in a
+fixed normal direction. The unshifted and corrected curves generally
+have different chord coordinates. We choose the coordinate \emph{after}
+the shift and use it on all three attached charts.
+
+Write $h$ for the raw height of a graph, $\HH$ for its corrected
+height, $P$ for orthogonal projection in its two coordinates, $N$
+for the unit vertical vector and $H$ for the scalar height coordinate.
+Thus $H(G)=\HH(PG)$ on a corrected edge. For affine coordinates we
+also use $P,H$ for their linear parts when acting on vectors.
+Take the two graph types, called $F_1,F_2$, and the labeled curves,
+frames and coefficients of \cite{J,data}. We use the same signs and
+dyadic inputs as in the companion paper \cite{robin}. Each of the
+two pentagons has a projected vertex set $\mathcal V$. Write
+\[
+ d(y)=\min\{.14,\dist(y,\mathcal V)\}.
+\]
+The following are the hypotheses of the edge calculation.
+
+\begin{enumerate}
+\item Use the regular, simple, joined center of \cite[\S2]{J} with
+its stated symmetries, raw graph formulae, locked vertices and
+one-sided tangent frames. Include the stated incidences, the shift
+and the definition of the correcting profiles. On the two mirror
+arcs 12 and 24 assume the prescribed affine parameters with their
+given endpoint ranges, as in the signed edge calculation.
+The scalar corner
+branch is the one reached from zero in the monotonicity interval
+described in Section~\ref{sec:boxes}.
+\item Assume the following bounds on projected curved edges in the
+corrected graphs. Norms may be Frobenius norms.
+\begin{equation}\label{bounds}
+ \begin{aligned}
+ d^{.36}|D^2\HH|&\le b_f,\qquad (b_1,b_2)=(.149,.225),\\
+ d^{1.36}|D^3\HH|&\le .11,\qquad
+ d^{2.36}|D^4\HH|\le .243 .
+ \end{aligned}
+\end{equation}
+Require the second-derivative bound also along the straight
+symmetry edge of $F_2$, where we estimate the transverse slope.
+The last two estimates are needed only on the regular portions used
+for interpolation. Use matching lower derivatives across changes of
+formula so that the one-dimensional second derivative bounds for the
+edge coefficients can be integrated.
+\end{enumerate}
+
+These are the same scalar derivative ceilings used in
+\cite{robin,rebuild}. Their provenance is the pinned bulk record
+of \cite{data}. Verification of those estimates is a separate task.
+Here we require no quantitative ceiling on the weld, its first
+derivatives or its second derivatives. We also do not assume the
+global graph slope bounds or the small projected chord angles.
+
+\begin{theorem}\label{thm:main}
+Under the edge hypotheses the projected tangents make angles below
+$.05$ radians with their oriented full chords. On the boundaries of
+the two graph types the slopes are below $.10995$ and $.17495$,
+respectively. With the chord choice below, all 128 prescribed regular
+intervals in the signed coefficient table of \cite{data} contain the
+corresponding coefficient everywhere on their parameter segments.
+In particular the 73 bounds needed in \cite{rebuild} hold.
+\end{theorem}
+
+In this statement the \emph{numerical intervals} are the same as in
+\cite{robin}. The coordinate used on family 48 has changed.
+Theorem~\ref{thm:main} concerns these comparison charts and makes
+no assertion about a speed column recorded in the old coordinate.
+
+\section{An interior maximum principle}
+
+We first record the implication of the boundary slope test. Let
+$\Omega$ be a bounded connected planar domain, $h_0\in C^1(\overline
+\Omega)$, and let
+\[
+ X(y)=(y+u(y),h_0(y)+w(y)),\qquad V=(u,w).
+\]
+The material perturbation may have a tangential part.
+
+\begin{proposition}\label{mp}
+Suppose $V\in C^1(\overline\Omega)$ and
+$\norm{DV}_\infty\le\delta<1$. Suppose also that the image of $X$
+is locally a smooth surface of constant mean curvature at every
+interior point. If $|\grad h_0|\le M$ on the boundary, then
+\[
+ \sup_{\overline\Omega}|\grad h_0|
+ \le \delta+\frac{1+\delta}{1-\delta}(M+\delta).
+\]
+\end{proposition}
+\begin{proof}
+The projected map $Y(y)=y+u(y)$ has invertible derivative. In a local
+projected chart let $g$ be the height of $X$. The vector
+\[
+ p(y)=(I+Du(y))^{-T}(\grad h_0(y)+\grad w(y))
+\]
+is continuous up to the boundary and agrees with $(\grad g)(Y(y))$.
+For a fixed unit vector $a$ the derivative $z=a\cdot\grad g$ solves
+\[
+ \diver\left[
+ \left(\frac{I}{\sqrt{1+|\grad g|^2}}
+ -\frac{\grad g\otimes\grad g}{(1+|\grad g|^2)^{3/2}}\right)
+ \grad z\right]=0 .
+\]
+This follows by differentiating the constant mean curvature equation.
+The matrix is locally uniformly positive definite. If $a\cdot p$
+takes its global maximum at an interior point, the strong maximum
+principle makes the set of interior maximizers open. It is relatively
+closed, so connectedness and continuity give the same maximum at the
+boundary. This argument uses local charts even if global injectivity
+of $Y$ has yet to be proved. Taking the supremum over directions
+gives $|p|\le(M+\delta)/(1-\delta)$. Now
+$\grad h_0=(I+Du)^Tp-\grad w$ gives the result.
+\end{proof}
+
+\begin{corollary}\label{bulk}
+In the material comparison of \cite{geometry}, suppose the solution
+has the prescribed constant pressure differences, interior regularity
+and weighted displacement norm at most $4.502612\cdot10^{-8}$.
+Then the two interior center slope ceilings $.11$ and $.175$ follow
+from Theorem~\ref{thm:main}.
+\end{corollary}
+\begin{proof}
+The projected angle conclusion gives the star disks of radius $.23$
+and outer radii below $.45$ in \cite{geometry}. The planar displacement
+estimate there uses these bounds and the weighted material norm.
+Specifically it gives $\norm{DV}_\infty\le1.815734\cdot
+4.502612\cdot10^{-8}<10^{-7}$, with continuous first derivatives up
+to the boundary. This part of that estimate uses no interior slope
+bound. Apply Proposition~\ref{mp} to the corrected center height
+with $\delta=10^{-7}$ and the respective values of $M$ in
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Chord gauges and continuation}\label{sec:chord}
+
+Put $A=(0,b,a)$, $U=(s_0,s_0,s_0)$ and $D=(0,1/2,1)$ with the locked
+parameters of \cite{data}. The frame rows are
+\[
+ \begin{aligned}
+ F_1&=\big((-2,0,1)/\sqrt5,\ (0,1,0),\ (1,0,2)/\sqrt5\big),\\
+ F_2&=\big((-1,0,1)/\sqrt2,\ (-1,-1,-1)/\sqrt3,\ (-1,2,-1)/\sqrt6\big).
+ \end{aligned}
+\]
+Use origins $0$ and $(1,1,1)/2$ respectively. On 48 write $b$ for
+$F_1$ in its original position and $a$ for its copy after cyclically
+mapping $(x,y,z)$ to $(z,x,y)$. The letters used for coefficients of
+$A$ and for receiver names are distinguished by context.
+
+Write $G$ for the corrected spatial edge. We use $s=m\cdot(G-G_0)$
+and increasing tangents $T$. The three choices are
+\[
+\begin{array}{ccll}
+ \text{family}&G_0&m&\text{range}\\
+ 12&A&(0,-1/b,0)&\text{to the mirror midpoint}\\
+ 24&D&(0,-1,-1)/(3/2-a-b)&\text{to }A\\
+ 48&A&(U-A)/|U-A|^2&\text{to }U .
+\end{array}
+\]
+Each parameter ranges from 0 to 1. On 12 reverse the indices when
+reading the signed table. On 48 the chord condition
+$m\cdot G_s=1$ is exact. On 48 the continuation and middle join
+below justify this parameter. On the mirrors the affine parameter
+is part of the hypotheses.
+
+\subsection*{Bounds up to a first crossing}
+Provisionally stop any continuation at the first point where the
+slope on an incident $F_1$ sheet reaches $.11$ or that on an $F_2$
+sheet reaches $.175$. Write $v=\dd\ell/\dd s$, with $\ell$
+arclength. Before a stop the following bounds hold.
+\begin{enumerate}
+\item On 12 and 24 the mirror equations are
+$\HH_1=2u$ and $\HH_2+\sqrt3u+\sqrt2 w=\sqrt6/2$ in planar
+coordinates $(u,w)$. The absolute derivatives of $w$ are respectively
+$b$ and $(3/2-a-b)/\sqrt3$. The bounds on $|u_w|$ are
+$.11/(2-.11)$ and $(\sqrt2+.175)/(\sqrt3-.175)$. The spatial
+speeds therefore satisfy $v\le V$, with $V=.30$ for 12 and
+$V=.51$ for 24. These coordinates cannot reverse, since the
+derivatives of the mirror equations with respect to $u$ stay away
+from zero.
+\item On 48 the two $F_1$ reference normals have dot product $.4$.
+The actual graph normals make angles at most $\arctan(.11)$ with
+them, so their absolute dot product is below $.6$. Put
+$Z=(4,1,-2)/\sqrt{21}$. The squared norm of the component of $T$
+in the plane of the two reference normals is at most
+$2(.11)^2/(1-.4)$ by their Gram matrix. At both locked endpoints
+the increasing tangent selects the positive cone, so $|T-Z|<.203$.
+For $d_0=U-A$ the finite test verifies
+$.48<|d_0|<.484$ and $|Z-d_0/|d_0||<.056$.
+Consequently $T\cdot d_0/|d_0|>.96$ and $v<.51$.
+Continue from $A$ to $s=1/2$ and from $U$ backwards to $s=1/2$.
+The middle join is proved in Section~\ref{sec:boxes}.
+\end{enumerate}
+
+Here and below a stop can only be the indicated slope event. Before
+it, the affine coordinate is regular with speed bounded as above.
+The arcs are regular up to their prescribed ends, so the coordinate
+cannot terminate early on an open arc.
+
+\subsection*{Tip separation before the angle test}
+The distance from every nonincident projected vertex to the infinite
+line of a side of the chord pentagon is greater than $.28$. The
+program tests the squared determinant divided by squared side length
+for each such pair. On 12 the displacement from the chord line is at
+most $b\cdot .11/(2-.11)<.018$. On 24 the absolute difference
+between $u_s$ and the chord derivative is below $.13$, using
+\[
+ \frac{\sqrt2-.175}{\sqrt3+.175}
+ \le -u_w\le\frac{\sqrt2+.175}{\sqrt3-.175}.
+\]
+On 48 the component of $G_s$ perpendicular to the chord has norm at
+most $.259\cdot.51$, hence the lateral displacement on either half
+is below $.067$. Orthogonal projection preserves these upper bounds.
+Thus every nonincident distance exceeds $.14$.
+
+On the mirrors $w$ alone controls the distances to the incident
+vertices. On each half of 48 the projected distance to the starting
+end of that continuation is at least $(.48-.175\cdot.51)$ times the
+coordinate distance to the end. Indeed the spatial displacement is
+at least the chord component and the height change is bounded by
+$.175$ times the spatial length. For the opposite vertex use the
+projected chord length, above $.48$, and subtract the lateral
+displacement $.067$. In particular a valid lower bound for the
+clipped distance is
+\begin{equation}\label{d}
+ d_-(s)=\min(.14,c\,s,c(1-s)),\qquad
+ c=.28\text{ on mirrors},\quad c=.38\text{ on }48,
+\end{equation}
+omitting $c(1-s)$ on 12. No estimate from the later small-angle
+test has entered this argument.
+
+\subsection*{The test for a first crossing}
+For each proposed step $s_1$ to $s_2$ use an upper bound $I$ on
+$\int d^{-.36}\dd\ell$ along the step. Take
+$V|s_2-s_1|$ times the inverse $.36$ power of the smaller endpoint
+bound in \eqref{d}. At a singular end use the other endpoint and
+divide also by $.64$ by integrating the power law. Only short steps
+in the linear part of \eqref{d} use this last rule.
+A verified upper bound $M_f$ for the corrected slope at $s_1$ gives
+the test
+\begin{equation}\label{cross}
+ M_f+b_f I<\begin{cases}
+ .10995& f=1,\\
+ .17495& f=2.
+ \end{cases}
+\end{equation}
+This follows by integrating $D^2\HH$ along the projected foot, whose
+speed is at most the spatial speed. It excludes a first crossing
+anywhere on the proposed step. If the test cannot be met, decrease
+the step. In particular a new sample used to renew $M_f$ is taken
+only after the test has certified passage to that sample. The initial
+values are the slopes of the locked tangent planes.
+
+The straight symmetry edge of $F_2$ needs no sampled derivative.
+The upper vertex has $w$ between $.159$ and $.16$ and its slope is
+below $.015$. On the half edge, integrating the Hessian to the
+midpoint gives the uniform upper bound
+\[
+ .015+.225(.14)^{-.36}\big(.14/.64+.02\big)<.13 .
+\]
+Reflection covers the other half.
+
+\section{A raw system for the corrected chord}\label{sec:boxes}
+
+For each of the three incident sheets let
+\[
+ R_i(X)=H_i X-h_i(P_i X),\qquad
+ L_i(X)=N_i-P_i^T\grad h_i(P_i X).
+\]
+Thus $L_i$ is the gradient of $R_i$. On the free edge put $N=N_2$.
+The center is given by
+\begin{equation}\label{raw}
+ R_b(X)=R_a(X)=0,\qquad
+ G=X-\tfrac13 R_2(X)N,\qquad m\cdot(G-A)=s .
+\end{equation}
+Since $P_2X=P_2G$, the inverse relation is exact,
+\begin{equation}\label{inverse}
+ X=G+\tfrac12 R_2(G)N .
+\end{equation}
+In particular a bound for $G$ can be used to find the appropriate
+root in the raw system even when no bound on the size of the shift
+is supplied.
+
+\subsection*{Transport to a trial point}
+Put $K=1.25$ on mirrors and $K=2.24$ on 48. Write
+$H_{\max}=.23d^{-.36}$. On a mirror the determining normals
+are the graph normal and $e_x$. Their absolute dot product is
+below $.6$ by the slope bounds, and the curvature vector is in the
+mirror plane. On 48 use the two $F_1$ normals and the same Gram
+bound as above. Each normal component of the curvature is bounded
+by $H_{\max}$. This gives $|T_\ell|\le K H_{\max}$, since the two
+factors are $1/\sqrt{1-.6^2}$ and $\sqrt{2/(1-.6)}$.
+Differentiation of $m\cdot G_s=1$ now gives
+\[
+ G_{ss}=v^2(T_\ell-v(m\cdot T_\ell)T),\qquad
+ |G_{ss}|\le V^3 |m|K H_{\max}.
+\]
+For the inequality, use $T_\ell\perp T$ and
+$1+v^2|m-(m\cdot T)T|^2=v^2|m|^2$.
+
+At step $\Delta s$ start from the interval prediction
+$G+G_s\Delta s$. Add a Euclidean error radius
+$V^3|m|K H_{\max}(\Delta s)^2/2$ using the smaller tip distance
+on the step. From a starting vertex replace $2$ by
+$.64\cdot1.64$ and evaluate $H_{\max}$ at the far end. This
+integrates the singular acceleration. The midpoint of the resulting
+box is only a trial point. The error radius includes the Euclidean
+radius of the initial prediction box.
+
+\subsection*{A Jacobian on the entire connecting segment}
+An ordinary Newton iteration proposes $X_c$. Let $\rho$ bound
+$|G-X_c|$ using the preceding prediction and the distance from the
+predictor to $X_c$. For the second sheet enclose $L_2$ throughout
+the projected square of half-width $\rho$ about $P_2X_c$, with
+norm at most $B$. By \eqref{inverse},
+\begin{equation}\label{box}
+ |X-X_c|\le\rho+\tfrac12\big(|R_2(X_c)|+B\rho\big).
+\end{equation}
+This supplies the boxes for the other two sheets. All second-sheet
+feet of the segment from $X_c$ to $X$ remain in the original square
+because its far endpoint projects to $P_2G$. Hence each row of the
+integrated Jacobian lies in the corresponding interval row of
+\begin{equation}\label{J}
+ J=\begin{pmatrix}
+ L_b^T\\ L_a^T\\ m^T-(m\cdot N)L_2^T/3
+ \end{pmatrix}.
+\end{equation}
+The program requires the absolute determinant bounded below by $.1$.
+Solving the linear system with the negative point residual encloses
+$X-X_c$. No convergence of the predictor iteration is needed.
+On a mirror use the raw height equation, the equation $x=0$ and the
+affine coordinate, with no shift. These are exactly the defining
+mirror equations of \cite[\S2]{J}.
+
+At $s=1/2$ the two calculated boxes for $X$ on 48 are within
+$10^{-12}$ of one another in the sum norm. The program tests one
+Jacobian enclosure on a neighborhood of radius $10^{-11}$ about
+the first box. This contains their convex hull. Since both true
+points solve the same system, the integrated Jacobian is invertible
+and they coincide. By simplicity of the edge the two continuations
+cover the entire arc.
+
+\subsection*{Enclosing the raw derivatives}
+The coefficient stream and fixed-point arithmetic are those of
+\cite{robin}. The stream omits the archived speed columns.
+The new ingredient is a bound for the raw derivatives over a box,
+including trial feet which might be exterior to a projected film.
+The formulas themselves are checked there.
+
+At a polar corner write the scalar equation as
+$w=L(x-a_xw,y-a_yw)$. Choose a trial value $z$, a tube of radius
+$r$ about it and the hull of this tube with zero. On the hull and
+the planar input box, require a positive first argument and
+$|a_x L_x+a_y L_y|<.9$. If bars denote planar midpoints, form
+\[
+ \frac{L(\bar x-a_xz,\bar y-a_yz)-z+
+       L_x(x-\bar x)+L_y(y-\bar y)}
+      {1+a_xL_x+a_yL_y}.
+\]
+The derivative intervals are those just bounded. Requiring this
+quotient to lie strictly inside $(-r,r)$ gives existence by the
+intermediate value theorem and uniqueness on the hull. It also
+encloses $w-z$. Differentiate implicitly on this box. Powers of
+radius and angle are separated as in \cite{robin}. To avoid large
+intermediate terms near a vertex form the Cartesian gradient from
+the two log-polar derivatives by dividing by $x^2+y^2$ last.
+
+The rectangular terms use the Chebyshev doubling identities.
+For arguments in $[-1,1]$ one can intersect with $|T_n|\le1$
+and $|T'_n|\le n^2$. At a radial switch include every feasible
+region. The active reference coordinate of a ring is restricted
+to $[-1,1]$ on that region. Its transition is the increasing
+polynomial with derivative $630t^4(1-t)^4$, normalized to run
+from zero to one. The derivative hulls therefore apply also when
+the segment crosses a switch.
+
+\section{Recovering the normal curvatures}
+
+On 48 let $X_s=J^{-1}(0,0,1)^T$. Put
+$B_i=D^2 h_i(P_iX)[P_iX_s,P_iX_s]$. Twice differentiating
+\eqref{raw} gives
+\begin{align*}
+ J X_{ss}&=(B_b,B_a,-(m\cdot N)B_2/3)^T,\\
+ G_s&=X_s-\tfrac13 (L_2\cdot X_s)N,\\
+ G_{ss}&=X_{ss}+\tfrac13(B_2-L_2\cdot X_{ss})N .
+\end{align*}
+To find the corrected graph derivatives, evaluate both $F_1$
+raw graphs afresh at the shifted feet of $G$. The second-sheet
+foot is unchanged. Write $(u,w,z)$ for the coordinates of $G$
+on one sheet. At every sampled free foot the correction is locally
+a function of $u$ alone. Indeed the program checks that $u$ is in
+the open profile interval. At either endpoint $(u_0,w_0)$ it
+requires
+\[
+ |u-u_0|>2\cdot10^{-5}
+ \quad\text{or}\quad
+ |w-w_0|<4|u-u_0|.
+\]
+These are the constant parts of the two masks in \cite[\S2]{J}.
+The free $F_1$ intervals have disjoint interiors. On $F_2$ one
+checks $w>w_{22}>.159$, where $w_{22}$ is the axis endpoint.
+Thus the axial term vanishes and the last mask is one. On both
+mirrors $u$ is beyond the endpoint at $A$, and on 24 also
+$u>.08$. Hence the raw derivatives suffice on the mirror samples.
+
+On 48 the partials $\HH_w,\HH_{uw},\HH_{ww}$ agree with the
+corresponding raw partials. Since $z=\HH(u,w)$ and $|u_s|>.1$
+at every sample, the two missing ones are
+\begin{align}
+ \HH_u&=(z_s-h_w w_s)/u_s,\nonumber\\
+ \HH_{uu}&=(z_{ss}-\HH_u u_{ss}-h_w w_{ss}
+           -2h_{uw}u_s w_s-h_{ww}w_s^2)/u_s^2.\label{recover}
+\end{align}
+Only the first line is needed on auxiliary angular samples near
+a singular end. In particular the small difference between two
+heights is never divided by the square of a sampling step.
+
+For a positive graph normal $n$ the signed curvature in the
+conormal direction is
+\[
+ \kappa=(n\cdot N)D^2\HH[P(n\times T),P(n\times T)].
+\]
+In the convention of \cite{J,robin} the free values in order
+$b,2,a$ are
+$(\kappa_2+\kappa_a,-\kappa_b-\kappa_a,\kappa_b-\kappa_2)/\sqrt3$.
+On mirrors the curved values are $\kappa_{12}/\sqrt3$ and
+$-\kappa_{24}/\sqrt3$ with planar values minus twice the curved
+ones. At each regular sample the program checks the orientation
+also by dotting the outward conormal with the cyclic normal
+difference. The magnitude must exceed $1.7$ with the indicated
+orientation. Indeed, on each regular panel $d\ge .00168$, so
+$.23d^{-.36}<2.3$. The arclength derivatives of the normals are
+bounded by $2.3$ and those of the conormals by $4\cdot2.3$.
+The scalar test can vary by at most
+$10\cdot 2.3\cdot.51\cdot.015$ from the nearer endpoint of
+a panel of parameter length at most $.03$. This also leaves room
+for the small frame change to the nearby balanced solution in
+\cite{geometry}.
+
+\section{Covering the intervals}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The slope tests \eqref{cross} continue the curves to the indicated
+endpoints, with the middle join just proved. On each accepted step
+the absolute change of projected tangent angle on any subarc is
+bounded by the integral on that subarc of
+$1.02 K b_f d^{-.36}\dd\ell$. Indeed $|PT|\ge1/1.02$ on each
+incident graph. For 48 take $b_f=.149$ in the curvature estimate
+for all three projections, since the determining pair consists of
+two first-type graphs. The deviation from the projected chord is
+therefore bounded by the larger endpoint angle plus half the
+integrated estimate on the step. To see the half factor, measure
+from the endpoint with smaller accumulated bound. The program
+requires a positive projected chord dot product at the samples and
+the resulting angular bound below $.05$. This test includes the
+limiting tangents at the true vertices. The axis is straight.
+
+For a regular subinterval of parameter length $l$, put
+$H=.23d^{-.36}$, $B=.11d^{-1.36}$ and $C=.243d^{-2.36}$
+at the smallest lower distance from \eqref{d}. The arclength
+derivative estimate in \cite[Lemma 2.2]{robin} gives
+\[
+ |q_{\ell\ell}|\le 1.16(C+30HB+168H^3).
+\]
+It uses only the derivative bounds and the normal pair, and so
+applies to the present parametrization. Enlarge the hull of the
+two endpoint intervals by the right side times $(Vl)^2/8$.
+The one-dimensional secant error in arclength proves containment
+on the full subinterval. Allow twice this charge for the planar
+receivers. The program bisects until the enlarged intervals fit
+strictly in the targets, and tests both closed halves.
+
+The targets are the \file{robin} entries of
+\file{goal_b_coercivity_cert.json} in \cite{data}. The first
+half grid, in thousandths, is
+\[
+ 0,\ 6,\ 18,\ 38,\ 66,\ 110,\ 166,\ 230,\ 312,\ 405,\ 500 ,
+\]
+with the remainder determined by reflection. Interval indices
+start at zero. On 12 take both receivers on intervals 0 through 18,
+and on 24 and 48 take all receivers on intervals 1 through 18.
+This gives $38+36+54=128$ finite range tests. Their verification
+uses the program \file{chord.py} supplied with the paper.
+The table gives the run with exact integer intervals. Angles are
+in radians. Each displayed slope and angle is rounded up.
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+Family & Samples & Robin panels & Angle & $F_1$ slope & $F_2$ slope\\
+\midrule
+12 & 219 & 216 & .046286 & .109198 & ---\\
+24 & 233 & 229 & .040417 & --- & .174718\\
+48 & 337 & 327 & .049884 & .109388 & .108573\\
+\bottomrule
+\end{tabular}
+\end{center}
+The least distance from an enlarged coefficient interval to its
+target endpoints exceeded $2.318\cdot10^{-9}$. The absolute value
+of the free gap $R_2(X)$ at the regular samples was below
+$62\cdot10^{-18}$. This last statistic is a pointwise diagnostic
+and plays no role in covering the intervals.
+\end{proof}
+
+\subsection*{Use in the spectral comparison}
+Use the new coordinate on every attachment of 48 in the ruled
+boundary correction charts of \cite{rebuild}. Reversal still takes
+$s$ to $1-s$. The coordinate is bi-Lipschitz by the preceding
+speed bounds and $v\ge|U-A|$. The chord tolerance used to recover
+the speeds in that construction now holds with zero error. Every
+signed interval consumed there is one just proved in this coordinate.
+The same numerical lower matrices and their integer tests therefore
+apply. Any check of the original stored speeds or original chart
+metrics in their own parameter must be treated separately.
+
+The hypotheses \eqref{bounds} and the existence of the regular center
+remain. For the full spectral implication one also retains the
+weighted displacement ball, the interior Hessian ceilings for the
+bulk charge, the scalar area bounds, the labeling, regularity and
+stationarity assumptions of \cite{geometry,rebuild}. The interior
+maximum principle is conditional on that material solution. None
+of the finite tests establishes a global area comparison.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{J}
+M.~Jeong, \emph{Existence and quantitative local minimality of the
+Weaire--Phelan foam on a fixed cubic torus}, version 2, December 2026,
+\href{https://hexagonmath.org/2612.02396v2}{2612.02396v2}.
+\bibitem{data}
+M.~Jeong, \emph{Project Kelvin},
+\href{https://github.com/rathmango/project-kelvin/tree/6cf9bf96f940d0af0a2868072ed8fb23b8de515f}{commit 6cf9bf9}.
+The coefficient records, bulk record and edge targets are reproduced
+in the accompanying \file{references} directory.
+\bibitem{robin}
+Open Physics, \emph{Signed edge terms in the Weaire--Phelan comparison
+from interior point evaluations}, companion paper in
+\file{investigations/robin}.
+\bibitem{geometry}
+Open Physics, \emph{From a small material solution to the geometric
+estimates for every wavelength}, note in \file{investigations/geometry}.
+\bibitem{rebuild}
+Open Physics, \emph{Reconstructing the comparison charts from edge
+data}, note in \file{investigations/rebuild}.
+\end{thebibliography}
+\end{document}

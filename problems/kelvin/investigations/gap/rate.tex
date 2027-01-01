@@ -1,0 +1,480 @@
+% Companion to gap.tex. Compile with Tectonic or twice with pdfLaTeX.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.88in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Kp}{K_{\mathrm{per}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cost}{\mathcal P}
+\newcommand{\M}{\mathcal M}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\T}{\mathbb T}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Div}{div}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[Periodic graph size]{Volume correction after random rounding\\ on periodic Kelvin graphs}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. The rate uses companion estimates
+on ordinary and nonlocal minimizers. The individual bounds are
+independent of those regularity estimates.}
+\subjclass[2020]{49Q20, 52C22, 90C05}
+\begin{document}
+\begin{abstract}
+We give a finite upper bound for the periodic Kelvin infimum that
+retains the size estimate of the unrestricted sampling graph.
+Geometric conditions on the voxels provide room to correct the
+rounded volumes. A periodic vector field transfers the volume
+errors to first order. Conditioning on the random clocks that
+determine the walls in one cube gives a linear expected area cost,
+even for groups linking distant windows. The remaining volume error
+can be repaired by cuts. With separate regularity estimates the
+interval width is $O(n^{-2})$ on a graph with $n^{15}$ vertices
+per window. The number of variables of the linear programs can be
+much larger.
+\end{abstract}
+\maketitle
+
+\section{Finite data}
+
+Use the notation of \cite{gap}, counting walls twice. In particular
+$\Kp$ is the periodic infimum with bounded chambers of volume one,
+possibly disconnected, and finitely many chamber orbits. The
+parameters of a window are
+\[
+ L=n^2,\qquad W=L^3,\qquad s=n^{-2},\qquad h=n^{-3},
+ \qquad m=h^{-3},\qquad B=6+n .
+\]
+The window is the cubic torus of side $L$, partitioned into blocks
+of voxels of side $h$. Write $N_t(u)$ for $3/t$ times the
+probability of different labels at two independent uniform
+points on the same sphere of radius $t$, with center uniform on
+the torus. Recall that $\M_t$ in \cite{gap} minimizes the mean
+$N_t$ plus $B$ times the mean absolute error of the grouped volumes
+per unit space. All partitions of the voxel set are allowed in
+$\M_t$. The endpoints $\LL_n,\UU_n$ of \cite[Theorem~2.1]{gap}
+enclose $\Kp$.
+
+\subsection{Additional linear programs}
+
+Choose an integer $4\le A\le n^2$ and put $r=1/A$.
+Use the torus distance in the maximum norm throughout the geometric
+tests below. Write $S_i$ for the closed union of the voxels of
+block $i$. We impose the following restrictions on a window.
+\begin{enumerate}
+\item For every unit cube $Q$ of the unit coordinate grid,
+at most $A$ blocks have distance at most one from $Q$.
+For every block $i$, at most $A$ blocks, including $i$,
+have distance at most one from $S_i$.
+\item For each $i$ the voxels meeting the closed $s$-neighborhood
+of $\partial S_i$ have total volume at most $A s$.
+\item Mark any selection of blocks. Every marked block must contain
+in $S_i$ a closed cube of radius $3r$ in the maximum norm centered
+at some voxel grid vertex $c_i$. Choose one such vertex.
+\end{enumerate}
+All tests concern finite unions of rational boxes and are finite.
+Patterns may now use at most $A$ blocks. Each must have exactly
+one marked block, and the sum $q$ of its block volumes must satisfy
+$|q-1|\le Ah$. In the matching equations of \cite{gap} distinguish
+both the size and the mark of a block. That is, for each size and
+mark the mean number supplied by the windows must equal the mean
+number requested by the patterns. The window frequencies $a_u$
+sum to one. As in \cite{gap} all frequencies, including the
+pattern counts per window, are nonnegative.
+
+Let $R_{n,A}$ be the minimum of
+\[
+           \sum_u a_u\big(43N_s(u)-42N_{3s}(u)\big)
+\]
+in this restricted program. The coefficients are nonnegative by
+$N_s\ge N_{3s}$. Ignore infeasible programs. Put
+\begin{align*}
+ H_0&=Ah,\qquad E_0=2A^2s,\qquad
+ S^{(1)}=2048A\big(r^{-3}+1+\lceil\log_2 L\rceil\big),\\
+ S^{(2)}&=32768 A r^{-6},\qquad z=E_0 S^{(1)},\\
+ \rho&=H_0 S^{(1)}
+       +E_0\big(A^{3/2}\sqrt{S^{(2)}}+8A^2r^{-3}\big),\\
+ d&=A H_0+ A^2 E_0/\sqrt W +4z^2 .
+\end{align*}
+Ignore a program also if $z>1/4$. Define
+\begin{equation}\label{bound}
+ U_{n,A}=(1+3\rho)R_{n,A}+6/L+40d^{2/3},
+ \qquad
+ \UU_n^*=\min\big(\{\UU_n\}\cup\{U_{n,A}\}\big)
+\end{equation}
+using only the retained programs.
+
+\begin{theorem}\label{thm}
+For every $n\ge2$,
+\[
+                       \LL_n\le\Kp\le\UU_n^* .
+\]
+Both endpoints are computable to any prescribed precision.
+Using the regularity results of \cite{periodic,uniform,positive,endpoint}
+one has
+\[
+                       \UU_n^*-\LL_n\le C n^{-2}
+\]
+with a finite constant independent of $n$. Thus doubling $n$ until
+the outwardly rounded width is at most $\eps$ takes at most
+$O(\eps^{-15/2})$ vertices per window and
+$O(\eps^{-3/2})$ potential neighbors per vertex in the pair costs.
+The bound gives no polynomial estimate for the running time.
+\end{theorem}
+
+The constants in the finite tests are deliberately generous and the
+extra bound can be inactive on small graphs. We prove the upper
+bound first, without assumptions about the geometry of any actual
+minimizer.
+
+\section{Volume correction on an array of windows}
+
+Clear denominators of an optimal rational vertex and match the
+items of each size and mark, obtaining a rectangular array of
+windows with fixed groups. There is one independent mean-one
+exponential clock for each block, including separate copies in
+different windows. In each torus window independently perform
+the rounding of \cite{sample}. At a point $x$ the block selected
+minimizes its clock divided by its volume fraction in the ball of
+radius $s$ about $x$. Ignore zero fractions, and use a deterministic
+choice on ties. The probability of selecting any given label is its
+ball fraction. In particular each block has expected rounded mass
+equal to its voxel volume, by Fubini.
+
+For a marked block $i$, set $b_i$ equal to one minus the sum of the
+rounded volumes of all the blocks in its group. Each block can change
+only within the $s$-neighborhood of its boundary. Consequently
+\begin{equation}\label{coeff}
+                 |b_i|\le H_0+A^2s\le E_0,\qquad
+                 |\E b_i|\le H_0 .
+\end{equation}
+The mass of a rounded block depends only on the clocks of blocks at
+distance at most $2s\le1$ from it, including itself. Thus $b_i$
+depends on a set $I_i$ of at most $A^2$ clocks. Each clock is in
+at most $A$ such sets by the symmetric neighbor test and because
+each block is assigned to one group. Each $I_i$ therefore intersects
+at most $A^3$ of the sets, including itself. Neither statement
+requires spatial proximity of the members of one group.
+
+\begin{lemma}\label{var}
+For deterministic vectors or matrices $T_i$ with the Euclidean
+or Frobenius norm, and any subfamily of marked blocks,
+\[
+ \E\left|\sum_i b_i T_i\right|\le
+ H_0\sum_i|T_i|+ E_0 A^{3/2}\left(\sum_i |T_i|^2\right)^{1/2}.
+\]
+If conditioning on at most $A$ clocks, the same upper bound holds
+with $E_0 A^2\max_i |T_i|$ added.
+\end{lemma}
+\begin{proof}
+Center the coefficients. Covariances vanish for disjoint clock sets
+and otherwise have absolute value at most $E_0^2$ by Cauchy--Schwarz.
+Use $2|T_i||T_j|\le |T_i|^2+|T_j|^2$ and the count $A^3$ in
+the second moment of the centered sum. The first moment is bounded
+by its square root plus the norm of the mean. For the conditional
+assertion remove the at most $A^2$ sets touching the specified clocks,
+bound their sum absolutely and apply the first argument to the
+independent remainder.
+\end{proof}
+
+\subsection{A periodic field}
+
+In coordinates $x$ in $[-L/2,L/2]^3$ let $a=\max(r,|x|_\infty)$
+and define
+\[
+     Y_0(x)=\frac{x}{3}\big((2a)^{-3}-W^{-1}\big).
+\]
+This continuous field vanishes on the faces and extends periodically.
+It is Lipschitz, with
+\[
+ \Div Y_0=(2r)^{-3}\mathbf1_{\{|x|_\infty<r\}}-W^{-1},
+ \qquad |DY_0|\le a^{-3}\quad\text{a.e.}
+\]
+The derivative of $a$ in the outer region cancels the first
+term of the divergence there. For the norm estimate bound the
+scalar matrix term by $\sqrt3/(24a^3)$ and the rank-one term by
+$\sqrt3/(8a^3)$. Convolve with a smooth probability bump supported
+in the cube of radius $r/2$. The result $Y$ satisfies
+\begin{equation}\label{kernel}
+ \Div Y=\eta-W^{-1},\qquad |DY(x)|\le 8a^{-3},
+\end{equation}
+where $\eta$ is nonnegative of integral one, supported in the
+cube of radius $3r/2$. The translated bump $\eta(x-c_i)$ lies
+entirely inside the rounded marked block $i$ for every outcome
+of positive clocks. Indeed $3r/2+s<3r$.
+
+In each window let
+\[
+      X(x)=\sum_i b_iY(x-c_i)
+\]
+using only marked blocks of that window, even though the
+coefficients may depend on clocks in other windows. For each $x$,
+\begin{equation}\label{sums}
+ \sum_i |DY(x-c_i)|\le S^{(1)},\qquad
+ \sum_i |DY(x-c_i)|^2\le S^{(2)}.
+\end{equation}
+There are at most $A$ centers per unit cube. At distances below
+one there are at most $64 A$. In the annulus of distances
+$2^j\le |x-c_i|_\infty<2^{j+1}$ there are at most
+$216 A\,2^{3j}$, by counting unit cubes, for $j\ge0$.
+Apply \eqref{kernel}, sum up to $j=\lceil\log_2 L\rceil$
+and for the squared estimate use $\sum_{j\ge0}2^{-3j}=8/7$.
+The bounds \eqref{sums} follow. Thus $|DX|\le z\le1/4$ and the
+periodic map $x\mapsto x+X(x)$ is a diffeomorphism. Its lift is
+injective by the Lipschitz bound and surjective by contraction
+for the inverse equation.
+
+\subsection{Area and volume estimates}
+
+For each unit grid cube $Q$, the rounded perimeter measure
+restricted to $Q$, including any part on its boundary, is
+determined by the clocks of the blocks within distance one of $Q$.
+Indeed those clocks determine the partition on a neighborhood
+of $\overline Q$, since $s\le1/4$. Condition on these at most
+$A$ clocks. Lemma~\ref{var} and \eqref{sums} give at every
+$x\in Q$
+\[
+                 \E\big(|DX(x)|\mid\text{these clocks}\big)
+                     \le \rho .
+\]
+This bound applies in integration against the conditioned
+perimeter measure. One may fix the local clocks first, then
+integrate over the remaining independent clocks by Fubini.
+Use disjoint half-open unit cubes to count all walls exactly.
+The area multiplier is at most $(1+|DX|)^2\le1+3|DX|$.
+Thus the expected summed density after the maps is at most
+$(1+3\rho)R_{n,A}$, by the rounding bound in \cite{sample}.
+Grouping can only decrease it.
+
+The determinant differs from $1+\Div X$ by at most $4z^2$,
+by expansion in minors. In each window
+\[
+       \Div X=\sum_i b_i\eta(x-c_i)-\bar b,\qquad
+       \bar b=W^{-1}\sum_i b_i .
+\]
+The bump terms meet every group once and give exactly its required
+change in volume. The resulting absolute errors summed over all
+groups are therefore bounded by the sum, over windows, of
+$W(|\bar b|+4z^2)$. There are at most $A W$ marked blocks in a
+window. Lemma~\ref{var} with $T_i=1$ gives
+$\E|\bar b|\le A H_0+A^2 E_0/\sqrt W$. The expected mean absolute
+error per volume is at most $d$.
+
+Cut the corrected windows open, pay the seams at density $6/L$
+and apply the exact repair lemma of \cite{gap} to the whole
+array with the prescribed groups. The expected additional cost
+is at most $40d^{2/3}$ by Jensen's inequality. This proves
+$\Kp\le U_{n,A}$. All constants in \eqref{bound} are explicit,
+and the enclosure argument of \cite{gap} applies to these finite
+programs as well.
+
+\section{Why the width decreases quadratically}
+
+\subsection{The unrestricted window programs}
+
+We need the lower estimate
+\begin{equation}\label{lowerM}
+        \M_t\ge \Kp-C s\qquad(t=s,3s)
+\end{equation}
+for the programs of \cite{gap} with arbitrary window types.
+We give the change needed to apply the local results for the
+one-sided penalty in \cite{positive,endpoint}.
+
+Fix $\lambda\ge1$ at least the two-sided periodic price of
+\cite{periodic}, doubled for our perimeter convention.
+On a cubic torus of integer side $\ell\ge L$, minimize over
+arbitrary finite measurable partitions
+\begin{equation}\label{twoside}
+       N_t(u)+\lambda\ell^{-3}\sum_i\big||E_i|-1\big| .
+\end{equation}
+Unit cubes cost at most six. The error bound controls the number
+of labels of volume less than $1/2$, and the total volume controls
+the rest. There is a finite minimizer by the relaxation proof of
+\cite[Section~2]{positive}. In detail, for each of the bounded
+numbers of names keep the penalty at zero volumes and relax
+the indicators to nonnegative functions summing to one. The
+quadratic agreement integral is continuous for weak-star convergence
+by the integrability of the convolution kernel and compactness of
+the torus. The cost is concave on fixed-volume slices, since
+agreement is a sum of squared spherical averages. Among relaxed
+minimizers maximize a continuous strictly convex function as in
+that proof. Opposite small mean-zero transfers between two entries
+positive on a common set would contradict this choice. Thus one
+gets indicators. Empty names can be dropped when minimizing across
+the available counts.
+
+At such a minimizer the total pair cost is at most $6\ell^3$.
+Relabeling volume $v$ can save at most $2\lambda v$ in total
+pair cost. Indeed merge fresh labels into an old name first, which
+cannot increase the pair cost. The sum of absolute volume changes
+is at most $2v$ and disappeared names may be dropped.
+These are precisely the two initial bounds used for the local
+estimates of \cite{positive,endpoint}, with comparison coefficient
+$2\lambda$. In particular, for $t$ small enough the volume seeing
+at least three labels in a ball of radius $2t$ satisfies
+\begin{equation}\label{three}
+                         |Z_t|\le C\ell^3\lambda t^2.
+\end{equation}
+To specify the scope of this use, Sections 2--4 of \cite{positive}
+use the relabeling inequality for filling balls, eliminating the
+union of all but two labels, and gluing on an enclosing sphere.
+Their blow-up limits are locally perimeter minimizing since the
+comparison coefficient tends to zero on rescaling. The tangent
+and covering arguments of Sections 5--6 there apply unchanged.
+These give all three local inputs listed in Section 1 of
+\cite{endpoint}. The comparison with a cone over a rounded trace
+in its tilt estimate uses the same relabeling inequality, including
+for new labels. The packing argument then uses only these estimates
+and the total pair cost bound up to \eqref{three}. The final
+conversion of the one-sided penalty in those papers is replaced
+here.
+
+Indeed the shared clocks at scale $t$ give expected summed torus
+perimeter density at most $N_t+3|Z_t|/(t\ell^3)$ and expected
+changed fraction at most $2t N_t$, by \cite[Section~7]{positive}.
+The absolute mass error per volume increases in expectation by
+at most $4tN_t$. Cut open this torus and repeat the cube with
+fresh names. The seam costs at most $6/\ell$. Apply the
+ordinary two-sided price to the result. By \eqref{three},
+the minimum of \eqref{twoside} is at least
+$\Kp-6/\ell-C\lambda t$.
+
+Finally realize an optimal rational vertex for $\M_t$ as a cubic
+array of windows. This is possible by repeating the list of
+windows and groups enough times to make the count a cube.
+The global torus pair cost of the grouped labeling is at most
+$\sum a_u N_t(u)+6/L$. The only extra disagreements can occur
+when the displacement crosses a window face. Conditional on a
+displacement $v$ this probability is at most $\sum_j|v_j|/L$.
+Each coordinate of a uniform unit vector in dimension three is
+uniform on $[-1,1]$, so each mean absolute displacement coordinate
+is $2t/3$. Multiplying by $3/t$ gives the stated seam estimate.
+The global absolute error per volume is exactly the program's
+$b$. For large $n$, $B\ge\lambda$. Apply \eqref{twoside} to
+this array to obtain \eqref{lowerM}.
+
+\subsection{Supplying the restricted programs}
+
+By \cite{periodic} there is a sequence approaching $\Kp$ with
+uniformly bounded numbers of components per chamber, uniformly
+bounded component diameters, and a positive lower bound on
+component volumes. Use the separated closed support components
+of that construction. They may be given different names without
+any change in area. The comparison and density estimates in
+\cite{periodic,uniform} apply to the split supports by merging
+competitors back. In particular, for fixed constants independent
+of the period, each component contains an interior cube of radius
+$\eta>0$, and the volume of the $a$-neighborhood of its boundary
+is at most $C a$ for sufficiently small $a>0$.
+These facts follow from the boundary tube estimate in the proof
+of the spread-source lemma of \cite{uniform}, applied on the
+large tori before lifting. The cube assertion uses the positive
+lower volume and the tube bound. There are boundedly many
+components meeting each fixed-size ball by the volume and
+diameter bounds.
+
+Cut such a partition into windows of side $L$ and sample by a
+common offset per window as in \cite{gap}. A block now comes
+from a component restricted to the window. Almost surely the
+sampled points lie on the appropriate sides of the boundaries.
+Within a window the unsampled and sampled portions differ only
+in a boundary tube of thickness $\sqrt3h$, so the error for
+each piece, including a vanished one, is at most $Ch$. For
+$L$ larger than twice the diameter bound, each component meets
+at most eight windows. Thus the total error in the voxel volumes
+forming one original chamber is at most $Ch$ and the number
+of its pieces is bounded. One piece of one component has a
+uniformly sized interior cube after sampling. Indeed an interior
+cube cut by window planes has a subcube of at least half its
+side inside one window, and sampling loses at most a boundary
+strip of thickness $\sqrt3h$. Mark just this piece. For large $n$
+it contains a cube of radius $3/A$ about a grid vertex for all
+sufficiently large fixed $A$.
+
+The neighborhood of each sampled support boundary in the second
+window test has volume at most $Cs$. Away from the window faces
+it lies in an $O(s+h)$ tube of the original component boundary,
+by the sampling distance and the voxel diameter. Near the faces
+it is contained in $O(s+h)$ strips through a bounded number of
+boxes of uniformly bounded side, by the component diameter.
+Periodic identification only projects these sets to the window.
+The two neighbor counts are uniformly bounded by the local
+component count, again allowing a bounded number of translated
+boxes near seams. Hence a single sufficiently large fixed integer
+$A$ works for all sufficiently large $n$ and all these foams.
+
+We justify the frequency constraints when components of one
+chamber are very far apart. For each fixed foam take larger and
+larger arrays of windows. Mark and group by the original chamber
+in the whole infinite array. The number of incomplete groups
+at the outer boundary is of surface order with a constant that
+may depend on this foam. Every fixed foam has finitely many
+bounded chamber orbits. Keep only complete groups when counting
+patterns. The unmatched items per window thus tend to zero.
+Take expectations of the window and pattern frequencies and
+pass to a converging subsequence in their finite-dimensional
+bounded sets. The limiting frequencies satisfy all matching
+equations. This step precedes passage along the minimizing
+sequence of foams, so no uniform bound on the separation of
+components is used.
+
+By the common-offset inequality of \cite{sample} these frequencies
+satisfy, after taking a further limit along the minimizing sequence,
+\[
+              \sum a_u N_s(u)
+                 \le(1+h^2/(4s^2))(\Kp+6/L).
+\]
+On forgetting marks the same mixture is admissible for $\M_{3s}$,
+since $A<2m$. There are at most $2W$ groups per window on
+average since each has volume at least $1-Ah\ge1/2$. Thus
+$b\le 2Ah$ and
+\[
+           \sum a_u N_{3s}(u)
+               \ge \M_{3s}-2BAh\ge\Kp-Cs
+\]
+by \eqref{lowerM}. Consequently $R_{n,A}\le\Kp+Cs$.
+
+For this fixed $A$ we have $z=O(s\log(2L))$, so in particular
+$z\le1/4$ eventually. Moreover $\rho=O(s)$ and $d=O(h)$,
+using $s^2\log^2(2L)=O(h)$. Since $h^{2/3}=s$,
+\eqref{bound} gives $\UU_n^*\le\Kp+Cs$. The lower endpoint
+of \cite{gap} and \eqref{lowerM} give $\LL_n\ge\Kp-Cs$.
+This proves the rate. Each window has $(L/h)^3=n^{15}$
+vertices and displacements in the costs reach at most $6s/h+1$
+grid steps per coordinate. Doubling with additional rounding
+error at most $\eps/8$ per endpoint yields the stated sizes
+and completes the proof of Theorem~\ref{thm}.
+
+\begin{thebibliography}{9}
+\bibitem{gap}
+Open Physics, \emph{Volume mixtures and finite bounds for the
+periodic Kelvin density}, companion manuscript, \texttt{gap.tex}.
+\bibitem{periodic}
+Open Physics, \emph{An exact two-sided penalty for periodic foams},
+companion manuscript, \texttt{periodic.tex}.
+\bibitem{uniform}
+Open Physics, \emph{Uniform pressure and volume estimates for
+Euclidean clusters}, companion manuscript, \texttt{uniform.tex}.
+\bibitem{sample}
+Open Physics, \emph{Two distances and an error certificate for
+Kelvin's problem}, companion manuscript, \texttt{sampling.tex}.
+\bibitem{positive}
+Open Physics, \emph{A positive finite-range kernel for Kelvin's
+problem}, companion manuscript, \texttt{minimizers.tex}.
+\bibitem{endpoint}
+Open Physics, \emph{The linear rate for a positive Kelvin kernel},
+companion manuscript, \texttt{endpoint.tex}.
+\end{thebibliography}
+\end{document}

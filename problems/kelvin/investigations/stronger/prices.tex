@@ -1,0 +1,377 @@
+% Compile twice with pdflatex.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.96in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Wall jumps and directional fluxes in Kelvin's problem},pdfauthor={Open Physics}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\ST}{\mathcal S}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\tr}{tr}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[Wall jumps and directional fluxes]{Wall jumps and directional fluxes\\ in Kelvin's problem}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. This supplement uses the transport
+and tensor identities of the two accompanying notes.}
+\begin{document}
+\begin{abstract}
+We improve the tensor comparison for Kelvin's problem by retaining
+a loss in the squared jumps across individual walls. A separate
+improvement uses restrictions on the Gram matrix of a harmonic
+cubic. We obtain a lower bound greater than $4.92$ for full
+perimeter density in three dimensions.
+\end{abstract}
+\maketitle
+
+\section{The bound and notation}
+
+\begin{theorem}
+For the unrestricted Kelvin density of unit-volume partitions
+in three dimensions,
+\[
+ K_3\ge(1+869/50000)(36\pi)^{1/3}>4.92 .
+\]
+\end{theorem}
+
+We use the box reduction and tensor notation in \cite{tensor,joint}.
+Here the constants for the radius, the clipped test and the
+proposed relative lower bound are
+\[
+ h=1/10,\qquad r=.9,\qquad d=.01738 .
+\]
+All finite decimals denote exact rationals. The numerical
+checks in this note use only \texttt{python3 -B prices.py}. For a polyhedral
+partition of a cube of volume $V$ with piece volumes at most
+$4\pi/3$, write $D=\sum_i P(E_i)/(3V)-1$ using full perimeters.
+We rule out $D\le d$. As in \cite{tensor} repeat the box
+periodically, count both incident traces at every wall including
+box seams, and write $\avg{\cdot}$ for normalized integration
+per period.
+
+Let $Y$ be the piecewise mollified transport, $G=F(Y)$ with
+$F(y)=y\otimes y-|y|^2I/3$. A subscript $h$ denotes averaging
+on a ball of radius $h$. With $\ST$ the fully symmetric trace-free
+projection, put
+\[
+ S=|\ST DG_h|,\qquad v=|Y_h|,\qquad a=|\Div G_h-(10/3)Y_h| .
+\]
+For the ordinary derivative within the pieces write
+$\tau=\tr DY-3$. On the boundary sides, with area measure
+$\mu$, put $t=\nu\cdot Y$ using the outward normal and incident
+trace. Define
+\[
+ b=(\tau_+)_h,\quad e=((1-t)\mu)_h,\quad
+ z=b+e,\quad q=((1+t)\mu)_h,
+\]
+\[
+ u=\sqrt{2/27},\quad L(b)=ub+\sqrt{2b+10b^2/27}.
+\]
+Along the transport subsequence, $\avg b\to3B$, $\avg z\to3D$,
+$0\le B\le D$, and $\avg q\le6(1+D)$. These facts and all
+uniformly vanishing errors below concern a fixed box.
+
+\section{The directional flux}
+
+We first obtain a separate charge for the derivative inside
+the chambers,
+\begin{equation}\label{eq:local}
+ S^2+5b\le pz+o(1),\qquad p=63.7 .
+\end{equation}
+We give the changes to the proof of the local proposition of
+\cite{tensor}. For a fully symmetric trace-free third-order
+tensor $H$ of norm one let $H(v)_{ij}=\sum_k H_{ijk}v_k$,
+define $R$ by $|H(v)|^2=v^{\mathsf T}Rv$, and set
+$N=(3/4)R+(3/20)I$. The eigenvalues $\lambda_i$ of $R$
+are nonnegative, sum to one and are at most $3/5$ by the
+projection identity in \cite{tensor}.
+
+\begin{lemma}\label{lem:gram}
+One has $\tr R^2\le1/2$ and for $\theta$ uniform on the
+unit sphere
+\[
+ \left(\E_\theta|N\theta|^{6/5}\right)^{5/6}\le .43 .
+\]
+\end{lemma}
+\begin{proof}
+In an eigenbasis set $H_i=H(e_i)$ and let $J_{ij}$ send
+$e_i$ to $e_j$, $e_j$ to $-e_i$, and the other axis to zero.
+Symmetry and the vanishing trace give
+$H_1=J_{12}H_2+J_{13}H_3$ by examining the three rows.
+Thus the three lengths $|H_i|=\sqrt{\lambda_i}$ satisfy
+the triangle inequalities. Heron's formula gives
+$1-2\sum_i\lambda_i^2\ge0$.
+
+Order the eigenvalues decreasingly and put $x=\lambda_3$,
+$y=\min(.6,1-2x)$. The sum of their squares is bounded above
+by $\min(1/2,x^2+y^2+(1-x-y)^2)$ by convexity. Consequently
+\[
+ \tr N^2\le T(x)=
+ \tfrac9{16}\min(1/2,x^2+y^2+(1-x-y)^2)+117/400 .
+\]
+This bound decreases on $[0,1/3]$. For $x\ge.1$ use
+$T(.1)/3<.43^2$ and the mean square. Otherwise condition on
+$s=|\theta_3|$, uniform on $[0,1]$. By concavity the desired
+$6/5$ moment is at most
+\[
+ \int_0^1
+ \left[\frac{1-s^2}{2}(T(x)-l(x)^2)+s^2 l(x)^2\right]^{3/5}\dd s,
+ \qquad l(x)=.15+.75x.
+\]
+Take $200$ equal closed intervals for $x$ in $[0,.1]$. Use
+the left endpoint in the first coefficient and the right
+endpoint in the second. The bracket then decreases as a function
+of $s^2$, so the integrand is concave in $s$. The midpoint
+rule with $32$ equal intervals is an upper bound. The rational
+calculation in \texttt{prices.py} gives an upper bound of
+$.3625666694$ whose fifth power is smaller than $.43^6$.
+\end{proof}
+
+At the center of an averaging ball write $Y_\pm=Y(x\pm h\theta)$,
+$v_\theta=|Y_+-Y_-|^2/4$, and now use
+\[
+ w=\max(1/2,(\E_\theta v_\theta^3)^{1/3}).
+\]
+The antipodal estimate in \cite{tensor} continues to give
+\begin{equation}\label{eq:cap}
+ S^2\le\frac{3}{2h^2}\left[1-(2w-1)^2\right].
+\end{equation}
+Indeed that proof first gives the bound with
+$\E_\theta(2v_\theta-1)_+^2$ in place of $(2w-1)^2$.
+The function $s\mapsto (2s^{1/3}-1)_+^2$ is convex for
+$0\le s\le1$, by differentiation, so Jensen applies with
+$s=v_\theta^3$. The spherical flux is bounded by
+\[
+ \left|\E_\theta\,\theta\cdot N(Y_+-Y_-)/2\right|
+ \le .43\sqrt w
+\]
+by H\"older's inequality with exponents $6/5,6$ and
+Lemma~\ref{lem:gram}. Thus the second local bound of
+\cite{tensor} takes the form
+\begin{align}
+ S&\le\sqrt{e[4U(b,w)+3.9e]}+\sqrt{12/5}\,L(b)+o(1),
+ \label{eq:second}\\
+ U(b,w)&=\tfrac65(1+b/3)+\tfrac34\sqrt{1/6}\,L(b)
+                          +\tfrac3h(.43)\sqrt w .\notag
+\end{align}
+The factor $\sqrt{1/6}$ uses $|R-I/3|^2=\tr R^2-1/3$.
+All other terms follow from the same divergence and wall
+estimates there.
+
+For $z>0$ set $s=b/z$. If \eqref{eq:cap} does not already
+give \eqref{eq:local}, we have
+\[
+ z\le Z=\frac{3[1-(2w-1)^2]}{2h^2(p-5s)} .
+\]
+Divide the principal terms of \eqref{eq:second} by $\sqrt z$.
+They increase with $z$ at fixed $s,w$, so it suffices to check
+\begin{align}
+ &\sqrt{(1-s)[4U(sZ,w)+3.9(1-s)Z]}\notag\\
+ &\qquad+\sqrt{12s/5}\left(u\sqrt{sZ}+\sqrt{2+10sZ/27}\right)
+ \le\sqrt{p-5s}.\label{eq:firstcheck}
+\end{align}
+This finite comparison is specified in the last section.
+When $z=0$ the principal terms vanish. This proves
+\eqref{eq:local}.
+
+
+\section{Retaining the loss in a wall jump}
+
+Let $\sigma$ denote area on the walls counted once, so that
+the marginal area of $\mu$ equals $2\sigma$. For the two
+incident traces $y_1,y_2$ put
+\[
+ j=\min(1,4-|y_1-y_2|^2),\qquad J=(j\sigma)_h .
+\]
+A jump of length close to two changes the even tensor $F$ very
+little. The same jump is expensive in the translation estimate.
+We use both facts.
+
+For $m_1=36h/35$ and $m_2=6h^2/5$ define
+\begin{align*}
+ C(D,B)&=\tfrac35-\tfrac32(1+D)m_1+(\tfrac12-B)m_2\\
+ &\quad -(2+h)\sqrt{(3/2)B(1+D)m_1m_2}
+             -(2+2h)\sqrt3\,(u+\sqrt{19/27})B m_1 .
+\end{align*}
+The strengthened translation estimate is
+\begin{equation}\label{eq:translation}
+ \liminf\left(\avg{v^2}-\tfrac14 m_1\avg J\right)\ge C(D,B).
+\end{equation}
+To see this, use the random segment of length $s\le 2h$ in
+the proof of the translation proposition of \cite{tensor}.
+Replace $4N$ in the squared increment estimate by the sum of
+$4-j$ over its $N$ crossings. The zero-crossing case is unchanged.
+For one crossing let $l$ be the jump length. Writing $E$ for the norm of the integrated derivative error,
+the squared increment after subtracting the linear motion
+is at most $l^2+(4+s)E$.
+Indeed if the increment has norm $a$, then $a\le2+s$,
+$l\le2$ and $a^2-l^2=(a-l)(a+l)$. Use $l^2\le4-j$.
+For two or more crossings the squared increment is at most
+$(2+2h)^2<6\le3N$. The projected area formula gives
+$\E\sum j=(s/2)\avg J$ at fixed $s$ since
+$\E_\theta|\nu\cdot\theta|=1/2$. Averaging in $s$ and dividing
+by two gives \eqref{eq:translation}.
+
+\begin{lemma}\label{lem:jump}
+For $Q=F(y_1)-F(y_2)$ and either unit normal $\nu$,
+\[
+ |Q|^2\le2j,\qquad |Q\nu|^2\le j .
+\]
+\end{lemma}
+\begin{proof}
+When $j=1$ use
+$|Q|^2=\tfrac23(|y_1|^4+|y_2|^4+|y_1|^2|y_2|^2)
+-2(y_1\cdot y_2)^2\le2$. Each $F(y_i)$ has eigenvalues
+in $[-1/3,2/3]$, so the operator norm of $Q$ is at most one.
+Otherwise let $b'=y_1-y_2$, $c'=y_1+y_2$, $s=|c'|^2$.
+Then $s\le j$ and $2|b'\cdot c'|\le j-s$ from
+$|b'\pm c'|\le2$. The matrix $Q$ is the trace-free part
+of the symmetric product of $b'$ and $c'$. Consequently
+\[
+ |Q|^2=\tfrac12(4-j)s+\tfrac16(b'\cdot c')^2
+ \le\tfrac12(4-j)s+(j-s)^2/24\le2j.
+\]
+The eigenvalues of the symmetric product are zero and
+$(b'\cdot c'\pm|b'||c'|)/2$. After removing the trace, its
+operator norm is at most
+\[
+ \tfrac12\sqrt{(4-j)s}+(j-s)/12\le\sqrt j .
+\]
+Both scalar upper bounds increase in $s$ on $[0,j]$.
+\end{proof}
+
+Write
+\[
+ V_0(z)=\tfrac{12}5\left(u\sqrt z+\sqrt{2+10z/27}\right)^2 .
+\]
+By Lemma~\ref{lem:jump} and the tensor projection identity the
+squared wall contribution before averaging is at most
+$(16/15)j$ per singly counted wall. Cauchy--Schwarz uses
+$\sigma_h=(q+e)/4$. The bulk contribution to $S$ is at
+most $\sqrt{V_0(z)b}+o(1)$ by $b\le z$. Thus
+\begin{equation}\label{eq:J}
+ S^2\le (q+e)J/3+5V_0(z)b+o(1).
+\end{equation}
+Here we used $(x+y)^2\le(5/4)x^2+5y^2$.
+
+\section{Combining the estimates}
+
+The separate boundary-side estimate of \cite{joint} gives
+\begin{align*}
+ S&\le\sqrt{(16/15)qe}+\sqrt{V_0(z)b}+o(1),\\
+ a&\le A(z,q)+o(1),\quad
+ A(z,q)=\sqrt{z(q+4/27)}+1.36z .
+\end{align*}
+With $c=16q/15$, $V_0=V_0(z)$, set
+\[
+ \Lambda(z,q)=\frac{c+V_0+5+\sqrt{(c-V_0-5)^2+4cV_0}}2 .
+\]
+This is the largest eigenvalue of the matrix with diagonal
+$c,V_0+5$ and off-diagonal $\sqrt{cV_0}$. Test it on
+$(\sqrt e,\sqrt b)$ and combine with \eqref{eq:local} to get
+\begin{equation}\label{eq:lambda}
+ S^2+5b\le\min(p,\Lambda(z,q))z+o(1).
+\end{equation}
+
+For $r=.9$ use the scalar function from \cite{joint},
+\[
+ g(a)=10[2rx-(x+r-1)_+^2],\qquad x=\min(1,3a/10).
+\]
+The scalar maximum in that paper and the Fourier inequality give
+\begin{equation}\label{eq:clip}
+ 10\avg{v^2-(v-r)_+^2}\le\avg{S^2+g(a)} .
+\end{equation}
+Indeed the scalar maximum holds for every $0\le r\le1$ by
+maximizing $v^2-(v-r)_+^2-(v-x)_+^2$ at $\min(1,r+x)$.
+
+We claim the pointwise estimate
+\begin{equation}\label{eq:combined}
+ S^2+g(a)-\tfrac52 m_1 J
+ \le 63.6z-4.25b+.182q+.025+o(1).
+\end{equation}
+If $z\ge2.8$ use \eqref{eq:cap}, $g\le9.9$ and $b\le z$.
+For $z\le2.8$ and $q\ge65$ use \eqref{eq:local} and
+$.182\cdot65>9.9+(p-63.6)2.8$.
+
+On $0\le z\le2.8$, $0\le q\le65$ use $\xi=.011$. Since
+$\xi(65+2.8)/3\le(5/2)m_1$ and
+$5(1-\xi)-5\xi V_0(2.8)\ge4.25$, a weighted sum of
+\eqref{eq:J} and \eqref{eq:lambda} with weights
+$\xi$ and $1-\xi$ reduces the claim to
+\begin{equation}\label{eq:secondcheck}
+ [63.6-(1-\xi)\min(p,\Lambda(z,q))]z+.182q+.025
+ \ge g(A(z,q)).
+\end{equation}
+The last section verifies this comparison. Notice that
+$63.6-(1-\xi)p>0$.
+
+\begin{proof}[Proof of the theorem]
+Integrate \eqref{eq:combined}, use \eqref{eq:clip} and pass to
+the limit with \eqref{eq:translation}. The contributions of
+$\avg J$ cancel, without requiring a limit for this quantity.
+By convexity and transport,
+\[
+ \limsup\avg{(v-r)_+^2}
+ \le H_r=3\left(\frac{1-r^5}{5}-r\frac{1-r^4}2
+                       +r^2\frac{1-r^3}3\right).
+\]
+The result is the necessary inequality
+\[
+ 10(C(D,B)-H_r)\le 3(63.6)D-3(4.25)B+6(.182)(1+D)+.025 .
+\]
+At fixed $B$ it becomes weaker as $D$ increases. At $D=d$
+the left side exceeds the right by more than $.003$ throughout
+$0\le B\le d$, by the final arithmetic check. This rules out
+$D\le d$, proving the theorem by the box reduction of \cite{tensor}.
+\end{proof}
+
+\section{Arithmetic verification}
+
+The program \texttt{prices.py} uses exact rational arithmetic
+with integer roots. In the directional flux check it bounds the
+$3/5$ power upward at scale $10^{10}$ by comparison of fifth
+powers. For the two rectangle checks it bounds square roots of
+nonnegative upper bounds upward at scale $10^{11}$ and uses
+$u<.273$. In \eqref{eq:firstcheck} on
+$[s_0,s_1]\times[w_0,w_1]\subset[0,1]\times[1/2,1]$
+use $Z$ at $(s_1,w_0)$, $s_1$ for $s$, $1-s_0$ for $1-s$
+and $w_1$ in $U$. Compare the square with $p-5s_1$.
+In \eqref{eq:secondcheck} use the upper corner in $\Lambda$
+and $A$, and the lower corner for the remaining occurrences
+of $z,q$. The largest eigenvalue is increasing in each argument
+by the variational formula on nonnegative vectors.
+
+Bisect the longer edge of an inconclusive rectangle, using a
+factor of $30$ on the length in $z$ for the second test and
+choosing the second coordinate in a tie. The first comparison
+uses $8260$ rectangles of maximum depth $21$. The second uses
+$24789$ of maximum depth $33$. The lower bounds on the margins
+rounded down in units of $10^{-12}$ are $2342644$ and $83151$.
+
+At $D=d$ divide $[0,d]$ into $2000$ equal closed intervals
+for $B$. Use the right endpoint in $C(d,B)$ and the left
+endpoint on the right side of the final comparison. The
+smallest separation rounded down in units of $10^{-10}$ is
+$35125821$. The checker uses $\sqrt3<1.733$. For the decimal
+density comparison use Machin's identity, taking four alternating
+terms for $\arctan(1/5)$ and $1/239$ as an upper bound for
+$\arctan(1/239)$.
+
+\begin{thebibliography}{9}
+\bibitem{tensor} Open Physics,
+\emph{A tensor obstruction to spherical cells in Kelvin's problem},
+research draft, 1 January 2027. See \texttt{tensor.tex}.
+\bibitem{joint} Open Physics,
+\emph{A joint estimate for the tensor obstruction in Kelvin's problem},
+research draft, 1 January 2027. See \texttt{joint.tex}.
+\end{thebibliography}
+\end{document}

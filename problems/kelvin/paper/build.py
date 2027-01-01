@@ -27,6 +27,16 @@ sets['tensor']=('../investigations/stronger','../../investigations/stronger/tens
 sets['paired']=('../investigations/stronger','../../investigations/stronger/paired.pdf',['paired'])
 sets['refinement']=('../investigations/refinement','../../investigations/refinement/refinement.pdf',['refinement'])
 sets['robin']=('../investigations/robin','../../investigations/robin/robin.pdf',['robin'])
+sets['joint']=('../investigations/stronger','../../investigations/stronger/joint.pdf',['joint'])
+sets['prices']=('../investigations/stronger','../../investigations/stronger/prices.pdf',['prices'])
+sets['tubes']=('../investigations/tubes','../../investigations/tubes/tubes.pdf',['tubes'])
+sets['sparse']=('../investigations/sparse','../../investigations/sparse/sparse.pdf',['sparse'])
+sets['barrels']=('../investigations/adjacency','../../investigations/adjacency/barrels.pdf',['barrels'])
+sets['contacts']=('../investigations/adjacency','../../investigations/adjacency/contacts.pdf',['contacts'])
+sets['gap']=('../investigations/gap','../../investigations/gap/gap.pdf',['gap'])
+sets['rate']=('../investigations/gap','../../investigations/gap/rate.pdf',['rate'])
+sets['model']=('../investigations/gap','../../investigations/gap/model.pdf',['model'])
+sets['interior']=('../investigations/interior','../../investigations/interior/interior.pdf',['interior'])
 def compile_in(directory,main):
     for run in range(3):
         log=directory/'build.txt'

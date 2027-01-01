@@ -15,6 +15,7 @@ Kelvin asked how to divide space into equal volumes with the least wall area. Th
 | Question | What is established here |
 | --- | --- |
 | Can a different shape of film win with the same junctions? | The [graded construction paper](investigations/refinement/refinement.pdf) gives a lower bound of 5.288338907786260 for the specified labelled fillings with the junctions fixed. All film interiors may change. Allowing matched junctions to move by at most 0.0001, with each length at most 1.5 times the reference, still gives a lower bound above 5.28833. |
+| Can small changes create new neighbors and win? | The [comparison allowing new contacts](investigations/tubes/README.md) gives at least 5.288332123409 if points stay within 0.00001 of their assigned old chambers, except on a set of density zero. Each old chamber can receive at most one unit of volume. Junction lengths are unrestricted. |
 | Can changing neighbors make a difference? | With the same cell and face counts the [30-cell crossing](investigations/challengers/README.md) saves over 0.00130583 per cell against the parallel arrangement. The 122-cell comparison detects a difference even when nine kinds of labelled cell boundaries match in number. Neither beats the graded construction. |
 | Can we approximate the value against all nonperiodic rivals? | [Two distances](investigations/sampling/sampling.pdf) gives a finite test at any positive accuracy. Its endpoints use only observable graph minima. The [arithmetic example](investigations/sampling/README.md) solves a coarse graph on every sufficiently large even period and on the infinite grid. These discrete cubes do not minimize Euclidean area. |
 
@@ -27,16 +28,20 @@ This gives a precise test of a candidate value. Allocate the area of every share
 The current unrestricted bounds, in full area per unit volume, are
 
 $$
-4.894 < \frac{253}{250}(36\pi)^{1/3}
+4.92 < \frac{50869}{50000}(36\pi)^{1/3}
 \le K_3 \le 5.288338993087123494677277.
 $$
 
-Why must the area exceed the cost of isolated balls? Transport each cell to a ball and record the **axis** of the resulting vector together with its squared length. Reversing a vector leaves that information unchanged. Two nearly spherical cells should therefore agree across their wall, even though their outward normals point opposite ways. The [tensor inequality](investigations/stronger/tensor.pdf) proves that these local agreements cannot persist throughout space. The calculation also applies to cells with distant disconnected pieces.
+Why must the area exceed the cost of isolated balls? Transport each cell to a ball and record the **axis** of the resulting vector together with its squared length. Reversing a vector leaves that information unchanged. Two nearly spherical cells should therefore agree across their wall, even though their outward normals point opposite ways. The [tensor inequality](investigations/stronger/tensor.pdf) proves that these local agreements cannot persist throughout space. Two refinements give the displayed bound. The [first](investigations/stronger/joint.pdf) charges two different errors against the same available wall area. The [second](investigations/stronger/prices.pdf) follows a short line across walls. A large reversal of the vector costs more along the line but changes its axis less. Keeping these effects together strengthens the inequality. This calculation also applies to cells with distant disconnected pieces.
 
 The [paired wall bound](investigations/stronger/paired.pdf) uses both sides of a shared wall and keeps the exposed boundary. It rules out an **isolated** cluster of up to 1,495 capped chambers at an area ratio of 5.288339 or less. Opposite faces of a periodic block are identified. The isolated-cluster cutoff does not exclude a periodic foam with the same cell count.
 
 | Read further | What changes |
 | --- | --- |
+| [How much of a graph has to be searched?](investigations/sparse/README.md) | Thin slabs separate regions that can be optimized independently once the names of the boundary pieces and their volume budgets are fixed. Using the companion rate estimates, time for interval width $\varepsilon$ is bounded by $\exp(O(\varepsilon^{-4}))$. The full search remains impractical. |
+| [Capped and periodic volumes](investigations/gap/README.md) | Pooling pieces from different windows gives converging finite bounds on the periodic infimum as well. The two infima might agree. An abstract example identifies the limitation of an argument using volume costs alone. |
+| [When a single cell forces the pattern](investigations/adjacency/README.md) | In a specified class of two cell types, three locally isolated dodecahedral neighbors of one barrel force the A15 structure throughout the simply connected lift. An assembly of barrels alone grows too quickly to be periodic in three dimensions. |
+| [How to recover a junction](investigations/interior/README.md) | Using the corrected curve as the coordinate recovers the same 128 signed edge bounds without requiring the size of the correction as input. Weighted derivative and existence assumptions remain. |
 | [Finite weighted graph](investigations/correlations/chords.pdf) | A graph partition problem brackets the unrestricted value at any prescribed accuracy. The number of vertices grows polynomially in inverse accuracy. The minimization itself can be exponential. |
 | [Why the ball fails](investigations/correlations/obstruction.md) | An explicit test on 3,079 coplanar points excludes the overlap probabilities of a ball for every genuine random partition, even though those probabilities pass all homogeneous linear cut tests. |
 | [Volume penalty](investigations/profile/profile.pdf) | A sufficiently large fixed price for excess volume gives a capped minimizer with bounded chamber diameters. Sparse completion restores unit volumes while losing the uniform diameter guarantee. |
@@ -56,7 +61,7 @@ For offline use, unzip the [atlas](https://github.com/nazeeh111/open-physics/raw
 | --- | --- |
 | **Geometry** | Separate the eight cells, rotate the block, then select a gold cell. Locate a wall shared with a turquoise neighbor. |
 | **Waves** | Lengthen the wave. Nearby blocks move almost together. Watch how little one block changes relative to the next. Motion is exaggerated. |
-| **Stacks and Layers** | Exchange layers and watch the area change. Compare a promising local arrangement with the cost of joining it into a repeating stack. |
+| **Stacks and Layers** | Switch between Parallel and Crossed. Isolate the four 15-face cells, then count which of them share hexagons. In Layers, test the cost of joining different local arrangements. |
 | **Bounds** | Move the frequency away from a symmetry line. Inspect the finite tests and the allowance needed between them. |
 
 ## What changes when the period grows?
@@ -71,7 +76,7 @@ The [outer frequency calculation](proofs/zone.md) keeps three measurements per e
 | Can cells change neighbors? | [Selection](proofs/selection.md) and [lattice changes](proofs/affine.md) permit local topology changes, small shears and even unbounded slow drift. | Conditional. After a small deformation, labelled volume disagreement must be small in **every unit ball**. This excludes distant competitors. |
 | What can be checked without the smooth equilibrium? | A [rational partition](proofs/witness.md) with exact unit volumes, plus local results for [flat cells](proofs/flat.md) and [quadratic walls](proofs/quadratic.md) at every period. | Model stability applies within the specified spaces of deformations. |
 | Can a locally attractive pattern fill space? | [Two incompatible walks](proofs/assembly.md) obstruct a mixed configuration. [Infinite layer sequences](proofs/laminate.md) give an explicit cost of defects. | Restricted incidence or junction assumptions are essential. The [133 numerical trials](results/stacks.jsonl) are exploratory. |
-| What reaches arbitrary partitions? | The [tensor argument](investigations/stronger/tensor.pdf) gives a lower bound above 4.894. The [finite reduction](proofs/finite.md) brackets the infimum to any positive tolerance in principle. | Countable, possibly disconnected unit-volume regions. Exact equality remains unresolved. The general reduction is computationally expensive. |
+| What reaches arbitrary partitions? | The [wall-jump estimate](investigations/stronger/prices.pdf) gives a lower bound above 4.92. The [finite reduction](proofs/finite.md) brackets the infimum to any positive tolerance in principle. | Countable, possibly disconnected unit-volume regions. Exact equality remains unresolved. The general reduction is computationally expensive. |
 
 The area normalization counts each physical wall twice, once for each adjacent cell. The stability calculations use the physical energy counting each wall once.
 
