@@ -1,0 +1,143 @@
+\section{Quantiles and independent samples}\label{random}
+
+For midpoint quantiles condition \eqref{count} holds
+with $D=1$ by counting points of the uniform grid
+under $F$. At either endpoint the nearest root has
+probability distance $1/(2n)$, so $A=2$ suffices.
+Thus the simple rule already proves the first assertion
+of Theorem~\ref{main} by \eqref{cellsbound}.
+
+For independent samples we prove the following
+simultaneous probability estimate. With $t\ge0$, the
+additional log cost in this estimate decreases with
+the width.
+
+\begin{theorem}\label{confidence}
+For any $t\ge0$, with probability at least $1-\exp(-t)$,
+for every $n\ge2$ and every $2\le k\le n$ one has
+\begin{equation}\label{probability}
+     \frac{\log K_k(P)}k
+       \lesssim\log\left(2+\frac{\log q+t}{k}\right).
+\end{equation}
+Almost surely the same bound with $t=0$ holds for all
+sufficiently large $n$, simultaneously at all widths.
+\end{theorem}
+\begin{proof}
+Transform the samples by $F$ to independent uniform
+variables on $[0,1]$. Almost surely none equals a
+rational number, so in particular both endpoint
+clearances are positive for all the finite lists.
+We first arrange \eqref{count} for every $n\ge2$
+with $D=4+12\log(2n)+2t$. On intervals with endpoints
+in the grid of step $1/n$ the count $X$ is binomial
+of mean $u$. The exponential moment inequality
+$\mathbb E\exp(sX)\le\exp(u(\exp s-1))$ at $s=1/2$
+and $-1/2$ gives
+\[
+ \mathbb P\{X>2u+h\}+\mathbb P\{X<u/2-h\}\le2e^{-h/2}.
+\]
+Take $h=D-4$. The total failure probability over the
+grids and degrees is at most
+\[
+    e^{-t}\sum_{n\ge2}2(n+1)^2(2n)^{-6}
+       \le\frac9{128}e^{-t}\sum_{n\ge2}n^{-4}
+       \le\frac3{128}e^{-t}.
+\]
+Approximating an arbitrary interval from inside and
+outside adds at most four to the necessary error.
+On the resulting event use Theorem~\ref{robust}, since
+$n<k(q+1)$ gives $(\log n)/k\lesssim1+(\log q)/k$.
+The failure probabilities are summable over degrees
+also for $t=0$. This proves the last assertion and
+Theorem~\ref{main}.
+\end{proof}
+
+\subsection{Using just the simple rule}
+For the same samples the simple rule still gives,
+with probability at least $1-\exp(-t)$ simultaneously
+over all $n,k$,
+\[
+ \frac{\log K_k^{\rm cell}}k
+       \lesssim\log\left(2+\frac{\log q}{k}\right)
+                           +\frac{1+\log k}{k}\,t .
+\]
+It gives the same almost sure bound as Theorem~\ref{main}.
+Indeed the accumulated terms from the count errors in
+Section~\ref{tree}, divided by $k$, are $O(\log(2+D/k))$,
+since $\log(2+D/R)\le\log(2+D/k)+\log(k/R)$ and
+$\sum_R R\log(k/R)=O(k)$ over dyadic levels.
+
+We control the endpoint costs directly. For each
+endpoint let $u_i$ be the probability distance of
+sample $i$ to this end. For that end alone the $u_i$
+are independent uniform variables. Suppose
+$2^j\le n<2^{j+1}$, $j\ge1$, and consider again a
+level with $R=2^\ell\le k$. Each node has degree
+at least $n/(4R)$ since $q\ge n/(2k)$ and
+$\lfloor k/R\rfloor\ge k/(2R)$.
+By disjointness at that level, the sum of all its
+contributions to $L$ from the present end is at most
+\[
+           Z_{j,R}=\sum_{i=1}^{2^{j+1}}
+                     \log^+\frac{4R}{2^j u_i}.
+\]
+For a uniform $u$ and $a>0$,
+$\mathbb E\max(1,\sqrt{a/u})\le1+a$ by integration.
+Thus $\mathbb E\exp(Z_{j,R}/2)\le\exp(8R)$, and
+\[
+ \mathbb P\{Z_{j,R}>24R+4\log(j+1)+2t\}
+                        \le e^{-4R} e^{-t}/(j+1)^2 .
+\]
+Summing over all $j\ge1$, all dyadic $R\ge1$ and
+both ends costs less than $e^{-t}/2$. This event
+controls every width and every prefix in the same
+range of degrees, without conditioning on how the
+nodes were chosen.
+
+On the resulting simultaneous event, summing in $R$
+bounds the endpoint contribution per factor by
+\[
+    O\left(1+\frac{1+\log k}{k}\big(\log(2+\log n)+t\big)\right).
+\]
+Use $\log(2+\log n)\le\log k+\log(2+(\log n)/k)$
+and $(1+\log k)\log k=O(k)$. Since $n<k(q+1)$,
+adding the count cost gives the claimed bound.
+Again the failure probabilities are summable for $t=0$.
+
+\subsection{The fractional allocation}
+Let $\pi$ range over probability laws of $q$ roots
+whose expected empirical probability is $\lambda$.
+Set
+\[
+ \Phi_q(\lambda)=\inf_\pi
+           \int\max_{x\in I}\sum_{i=1}^q\log|x-t_i|\,d\pi
+                    -q\max_{x\in I}\int\log|x-t|\,d\lambda(t).
+\]
+This is the real-root case on $I$ of the fractional
+allocation problem in \cite{Trade}. It corresponds to
+unbounded width at fixed local degree.
+
+\begin{corollary}\label{law}
+For every $q\ge1$ and every $\lambda$ as in \eqref{weight},
+one has $\Phi_q(\lambda)\lesssim1$.
+\end{corollary}
+\begin{proof}
+For fixed $q$ use the midpoint lists of length $n=kq$,
+letting $k$ tend to infinity. The empirical laws tend
+weakly to $\lambda$. At each width choose an allocation
+from Theorem~\ref{main}. Take a uniform random label,
+order the selected $q$ roots, and pass to a subsequential
+weak limit of their tuple laws. It has the required
+expected empirical probability. The tuple cost is
+continuous since the absolute polynomial is jointly
+continuous and its maximum is strictly positive.
+The normalized full log norm has upper limit at most
+the maximum for $\lambda$, by taking a converging
+sequence of maximizing points, truncating the kernel
+from below at any fixed level and then removing the
+truncation. This upper limit suffices because
+the tuple cost at width $k$ is at most
+$q$ times the normalized full log norm plus $\log C$.
+The maximum for $\lambda$ is finite by averaging over
+the real interval. This proves the corollary.
+\end{proof}

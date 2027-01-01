@@ -1,0 +1,109 @@
+\section{Actual cuts and their verification}\label{data}
+
+\subsection{Two exchanges}
+The effect of balancing integrals can already be seen
+on 64 midpoint quantiles of the uniform law.
+In units of $1/64$ the roots are the odd integers
+from $-63$ through $63$. Take $p=1/2$. Initially take
+every second root, starting at $-61$. The four
+terminal cells are of length $1/2$, with 16 roots each.
+The initial integral of $G$ in every cell is $-1/8$.
+Keep this choice in the first and third cells.
+In the second replace $-5$ by $-27$, and in the fourth
+replace $59$ by $37$. Each changed integral increases
+by $22/64$. The four cumulative integrals are now
+\[
+                        -1/8,\quad 3/32,\quad -1/32,\quad 3/16 .
+\]
+Figure~\ref{fig:trace} shows this calculation.
+
+By contrast the ordered rule alone has unbounded norm
+loss on these lists as their even sizes grow.
+Write $n=2m$ and evaluate each ordered factor at the
+endpoint farther from its nearest root, using opposite
+endpoints for the two factors. The full norm is
+attained at the ends. Indeed in coordinates with roots
+$1/2,3/2,\ldots,n-1/2$ and interval $[0,n]$, shifting
+$x$ to $x+1$ multiplies the absolute value away from
+the roots by $|(x+1/2)/(x-n+1/2)|$. On $[0,n-1]$
+this ratio crosses one at $(n-1)/2$.
+Iterating toward the nearer end reduces the comparison
+to the first and last unit segments. On $[0,1]$ every
+distance is bounded by its value at zero, and reflection
+handles the other end. The ordered loss is therefore
+at least
+\[
+                       \prod_{j=0}^{m-1}\frac{4j+3}{4j+1}
+                                      \asymp\sqrt m ,
+\]
+where the last comparison follows by taking logs.
+
+\subsection{Larger widths}
+For the second family in Table~\ref{tab:data} map
+each uniform midpoint $u$ by $u\mapsto(u+u^3)/2$.
+This increasing map has derivative between $1/2$ and
+$2$, so the new law has bounded positive density and
+is covered by \eqref{weight}. The implementation assigns
+the larger degrees first and takes the smaller number
+of labels in the first child when a group has odd
+width. In a needed exchange use the rightmost available
+entry of the left quarter and the leftmost available
+entry of the right quarter. The two columns of ratios
+compare this algorithm with the identical recursion
+without any exchanges. They give upper bounds on $K_k$.
+No optimality is claimed.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Norm ratios before and after balancing, to six
+decimal places. Cell and exchange counts include all cuts.}
+\label{tab:data}
+\input{table}
+\end{table}
+
+\subsection{Norm certificates}
+All lists in the table are rational with a common
+denominator $B$ for each list. Use integer coordinates
+on $[-B,B]$ with integer roots $s$. For every full
+list and every displayed allocation's factors, the
+larger absolute endpoint value suffices in these
+examples. To certify this, start with the entire
+interval. On a segment $[a,b]$ compare the endpoint
+candidate with the upper bound
+\[
+                         \prod_s\max(s-a,b-s).
+\]
+If this bound is too large, split at the rounded-down
+midpoint and test each child. The program rejects a
+case if a split is needed on a segment of length one.
+All the displayed cases were certified. The common
+scaling of all the linear factors cancels, so integer
+division suffices to round the ratios.
+
+\subsection{The interval discrepancy constant}
+For this specific implementation the constant three in
+Lemma~\ref{cut} cannot be decreased uniformly.
+For an integer $s\ge16$ take $n=6s$ and $a=3(s-1)$.
+Use the following roots in units of $1/1000$ and counts
+in corresponding order.
+\[
+ \begin{array}{c|rrrrrr}
+       \text{root}  & -751 & -249 & 249 & 499 & 501 & 751\\
+       \text{count} &    5 & 2s-3 &   6 & 2s-8&   2 & 2s-2
+ \end{array}
+\]
+The threshold $h$ equals five, and the two halves are
+terminal. The first has negative initial integral, so
+the second needs a nonnegative one. Its initial value
+by integrating the prefix discrepancies is
+$-749/1000+1499/(1000s)$. Two moves from $751$ to
+$249$ are needed, since each increases it by $502/1000$.
+On $(0,499/1000]$ the full count is $2s-2$ and the
+selected count changes from $s-1$ to $s+1$.
+Thus the discrepancy becomes $3-1/s$.
+
+The Python programs \texttt{assign.py}, \texttt{examples.py}
+and \texttt{checks.py} in the archive implement the
+allocation, reproduce the ratio table and figure, and
+test count and integral bounds including repeated roots.
+The proofs of the uniform bounds are analytic.

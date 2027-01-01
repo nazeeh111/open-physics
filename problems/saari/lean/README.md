@@ -24,7 +24,7 @@ Mathlib modules and asks Lean to check that single file. It also fails on a
 missing source, a nonzero Lean exit, an unexpected report count or an
 unexpected axiom list. It needs no previous build of Saari. The earlier
 build commands separately exercise the ordinary module boundaries.
-[The captured replay](axioms.txt) has 55 reports for 22 input files.
+[The captured replay](axioms.txt) has 63 reports for 23 input files.
 They use propositional extensionality, classical choice and quotient soundness.
 
 ## Where to start
@@ -70,6 +70,15 @@ group mass on that group, and zero elsewhere. Internal force cancellation
 and the vanishing first moments remove the singular interactions and
 linear terms. [The explanation](../notes/clusters/centers.md) gives the
 physical rescaling and shows where the radius enters.
+
+[Restricted.lean](Saari/Restricted.lean) checks eight algebraic steps in the
+[spatial test-particle proofs](../notes/restricted/README.md). These include
+the contradictions when a single length vanishes with unbounded coordinates,
+the calculation at two vanishing lengths, the relation on the leading rate
+and the coefficient at one-third frequency. Each lemma takes its stated
+coefficient equations as inputs. The construction of the series and their
+orders, the passage back to positive masses and the two sharp counts
+are outside the Lean formalization.
 
 The proofs concern the supplied interval, including any endpoints, using
 derivatives within that interval. The extension to a complete orbit uses

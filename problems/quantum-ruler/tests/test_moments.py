@@ -66,7 +66,8 @@ class Orbital(unittest.TestCase):
         # A singlet dimer has f_Q/N=2 at pi and the exact k=2 cap is 2.
         naive=moment(Q(5,2),"trace")
         corrected=moment(Q(5,2),"trace",tail=Q(1,4))
-        self.assertEqual(cap(3,3),Q(19,9))
+        self.assertEqual(cap(3,3,regional=True),Q(19,9))
+        self.assertEqual(cap(3,3),2)
         self.assertEqual(naive["depth_lower"],4)
         self.assertEqual(corrected["depth_lower"],2)
         self.assertEqual(corrected["ratio_lower"],"2")

@@ -1,0 +1,1624 @@
+% Compile with pdfLaTeX, three passes.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title{How long can a material keep a pattern?\\
+Free energy relaxation and weak static fields}
+\author{}
+\date{1 January 2027}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\mathrm{d}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We bound the excess free energy per site at time $t$ by
+$C[\log(2+t)]^{-1/(d-1)}$ on $d$-dimensional boxes, $d\geq2$,
+for bounded local quantum Hamiltonians at any fixed positive
+temperature and two specified thermal noise models.
+The bound is uniform in volume, initial state and external
+reference. A classical Ising example attains the power of the
+logarithm. We then consider a material intended to select a
+spatial pattern from a prescribed list. For a periodic interaction
+and any fixed positive contrast we construct arbitrarily weak
+static one-site fields for which no initial state can retain
+that contrast at diverging times. The list can contain
+exponentially many patterns at sufficiently small rate, the
+readout can select its best match after observing the spins, and
+the fields need not switch in time. The proof combines a local
+swap with a comparison of small powers of states, a variational
+choice of fields, and a low-disturbance measurement of a match.
+A second version allows the local measurement circuit to be
+chosen after the fields, using perturbations of fixed range.
+The obstruction concerns visible order. It allows quantum
+information stored in nonlocal correlations.
+\end{abstract}
+
+\section{The question}
+
+A classical magnet can be extremely slow to reverse. An
+opposing field changes the question of how long the sign
+survives. At fixed positive temperature one should specify
+whether the perturbations can include a systematic bias, even
+a very small one. The same issue arises when the desired record
+is an entire spatial layout.
+
+One motivation is a passive quantum memory. Three-dimensional
+constructions with prescribed hierarchies
+\cite{bdl,hayden,yuan} raise the possibility that a simple
+interaction might choose such a hierarchy on its own. Suppose
+a periodic material is designed to display one of the translates
+of a long address pattern. It may contain other spins, including
+the data to be protected. The readout may look for the best
+translation after seeing the sample. We show that an adversary
+allowed arbitrarily weak static local fields can defeat a broad
+class of such proposals, even if the initial configuration is
+chosen after the perturbation. No assumption of fast mixing or of
+commuting interactions is needed.
+
+There are two separate results.
+\begin{enumerate}
+\item In three dimensions the excess free energy density decreases
+at least as fast as $C/\sqrt{\log(2+t)}$ in the models below.
+This bound can coexist with extremely slow loss of a single
+bit or qubit. The exponent is sharp as a worst case.
+\item A weak static perturbation can force the equilibrium
+probability of macroscopic agreement with any word in a list
+to be exponentially small in volume. We specify the readout
+and the allowed list size below. The first result then bounds
+the time for which any preparation can maintain a given success
+probability.
+\end{enumerate}
+For a memory the distinction between a single unknown qubit
+and a visible record is decisive. These conclusions do not
+exclude a translation-invariant self-correcting quantum memory
+in three dimensions.
+
+\subsection{Thermal setting}
+
+Use a box of side $L$ with $N=L^d$ sites and open or periodic
+boundaries. A site can be a fixed microscopic cell. The
+dimension of each site, interaction range, term norm and number
+of terms at any site are bounded independently of $L$. Write
+\[
+ K=\beta H=\sum_Y k_Y,\qquad \tau=e^{-K}/\Tr e^{-K}.
+\]
+The inverse temperature $0<\beta<\infty$ is fixed. All energy
+differences and field strengths below are in these dimensionless
+units. Until Section~\ref{sec:fields} neither periodicity nor
+spatial uniformity of the terms is assumed. Constants $c,C>0$
+can change from line to line. They depend only on the uniform
+bounds, temperature, dimension and bath parameters.
+In the pattern results they can depend in addition on the
+field budget, contrast, alphabet and the specified local
+measurement resources.
+
+A finite reference $R$ is untouched. For an arbitrary joint
+state $\rho$ of the sample and $R$ put
+\begin{equation}\label{eq:deficit}
+ D_*(\rho)=D(\rho\|\tau\otimes\rho_R)
+         =D(\rho_S\|\tau)+I(S:R)_\rho .
+\end{equation}
+Here $S$ denotes the sample and $D$ is quantum relative entropy
+in natural units. Without the reference, $D_*/\beta$ is the
+excess of the free energy over its equilibrium value. For all
+reference dimensions $D_*\leq CN$, by the conditional entropy
+bounds and $\|\log\tau\|\leq CN$. The evolution is Markovian
+with a piecewise continuous, possibly time-dependent Lindblad
+generator preserving $\tau$ at all times. Denote its jumps,
+including square roots of rates, by $J_a$.
+
+At each site $i$ use a Hermitian matrix basis orthonormal for
+the ordinary trace inner product. For each basis element $A$
+let $A(x)$ be its component of output minus input energy $x$
+with respect to $K$. Terms at equal frequency are added before
+forming a dissipator. We use either of the following floors.
+
+\begin{description}
+\item[Resolved.] Include independent jumps $\sqrt{a_A(x)}A(x)$
+at all gaps, including zero, with $a_A(x)\geq c e^{-C|x|}$.
+For example $a_A(x)=(1+e^x)^{-1}$ gives a complete Davies
+heat bath. In a noncommuting system the resolved operators
+need not be spatially local.
+\item[Filtered.] For each $A$ include the continuum of jumps
+\begin{equation}\label{eq:filter}
+ J_{A,r}=f_r(\ad_K)A,\qquad
+ f_r(x)=\exp[-(x-r)^2/2-x/4],\qquad
+ d\nu(r)=e^{-|r|}\,dr .
+\end{equation}
+A fixed positive multiplier is allowed on the measure.
+Here $\ad_K(A)=[K,A]$. This model has finite frequency
+resolution and exponentially decaying spatial tails.
+\end{description}
+Independent dissipators mean sums of
+$\cD[J](\rho)=J\rho J^\dagger-\{J^\dagger J,\rho\}/2$,
+with the sum interpreted as an integral when appropriate.
+The continuum describes a finite-dimensional generator,
+since a positive form on matrices has a finite Gram
+decomposition. Contributions in addition to the required
+ones are allowed provided the full generator preserves $\tau$.
+We give the drift for the filtered example in
+Section~\ref{sec:physical}. It suffices that the complete
+positive form of jump commutators dominates that of the
+specified jumps. A lower bound on the diagonal entries of a
+correlated rate matrix is insufficient.
+
+\begin{theorem}[Uniform free energy relaxation]\label{thm:density}
+Under either floor, in dimension $d\geq2$, for every $L$,
+$t\geq0$, reference and initial state,
+\begin{equation}\label{eq:main}
+ \frac{D_*(\rho_t)}N\leq
+             \frac{C}{[\log(2+t)]^{1/(d-1)}}.
+\end{equation}
+For a single system with any bounded-degree interaction
+list, let $b$ be the maximum total norm of terms crossing
+a prefix in some ordering of all sites. Under the same
+floors the channel is within diamond distance $\epsilon$ of
+replacement by $\tau$ by time
+\begin{equation}\label{eq:whole}
+              e^{C(1+b)}(N/\epsilon)^C,\qquad 0<\epsilon<1.
+\end{equation}
+In \eqref{eq:whole} the site dimension, number of sites in each
+term, term norm and incidence per site are uniformly bounded.
+No lattice metric is required.
+\end{theorem}
+
+In a cubic box one can take $b=O(L^{d-1})$ by sweeping
+slices. The full mixing estimate is much weaker for protecting
+a single qubit than the specific quantum bounds of
+\cite{dm,screening}. An advantage of \eqref{eq:main} is that
+no volume prefactor or minimum time depending on volume occurs.
+
+\begin{corollary}[Rare events and registers]\label{cor:rare}
+Let a measurement event on the sample have probability $p$
+in equilibrium and $q$ after time $t$. Then
+\[
+    q\log(1/p)\leq D_*(\rho_t)+\log 2.
+\]
+If a register of dimension $m$ is recovered with entanglement
+fidelity $F$, then $2F\log m\leq D_*(\rho_t)+\log 2$.
+\end{corollary}
+\begin{proof}
+Apply data processing to a binary measurement and bound its
+binary entropy by $\log 2$. For the second statement encode
+half of a maximally entangled pair. After decoding, the
+projection onto this pair scores $1/m^2$ on the decoded
+equilibrium state tensored with the untouched maximally
+mixed reference. The same measurement scores $F$ on the
+actual pair.
+\end{proof}
+
+\subsection{Relation to prior work}
+
+Bergamaschi, Chen and Vazirani \cite[Theorems II.1 and IV.1]{bcv}
+develop a local variational and recovery approach to quantum
+metastability. Their mutual information bound for approximate
+stationarity has a correction exponential in the volume of
+the tested region. Douglas and Mghirbi \cite[Lemmas 7.2 and 7.3]{dm}
+compare a patch to an independent thermal copy using swaps at
+short imaginary time. We use this exchange argument explicitly.
+Their main target is an upper bound on private quantum storage
+with a different dissipative comparison. The small-power
+defect and its exchange across a cut have direct antecedents
+in that work.
+
+In a different direction, approximate detailed balance of
+filtered jumps and its implication for local stationarity were
+established in \cite[Appendix C]{bcv}. Bergamaschi
+\cite[Theorem 1.12]{berg} gives a patch information bound without
+the global size factor under local stationarity estimates.
+Wang, Ye and Chen \cite[Appendix B]{wyc} compare entropy production
+and filtered defects, including frequency-truncated products.
+See also \cite[Lemma 3.4]{yang} for local rotations.
+
+The bare small-power defect below is the one of
+\cite[Definition 2.10]{dm}. In particular their Lemma 15.1
+already extracts a time and a common rotation with small
+summed squared defects, and Lemma 15.4 treats decoupling at
+the whole-box surface scale. We use a sitewise bound at a
+specified instant under the two floors above. The quantity
+in \eqref{eq:main} includes the free energy deficit of the
+sample itself even when the reference is trivial, and the
+bound applies at all times. The whole-system comparison
+\eqref{eq:whole} keeps an arbitrary bounded-degree ordering.
+
+Here we derive a sitewise estimate from a stationary entropy
+identity by Fourier transformation and complex interpolation.
+The swap estimate is converted to a bound on conditional free
+energy by testing the swapped state against the original one
+and integrating the optimal binary tests. A sum over a
+partition gives a volume-uniform dynamical law. The second
+part of the paper uses that law in an adversarial perturbation
+problem. We make no claim of priority for any of the underlying
+comparison methods.
+
+\section{From dissipation to small powers}
+
+The proofs use ordinary Schatten norms $\|\cdot\|_p$ and
+operator norm $\|\cdot\|$. We first take faithful joint states.
+One may add a small stationary component
+$\tau\otimes I_R/\dim R$ to the initial state and take its
+weight to zero at the end. This also keeps the state faithful
+throughout the evolution. Let $\sigma=\tau\otimes I_R/\dim R$.
+Since the reference marginal is constant,
+\[
+ \cI=-\frac{d}{dt}D(\rho\|\sigma)=-\frac{d}{dt}D_*(\rho)\geq0.
+\]
+We suppress identity operators on the reference. Put
+$\Gamma_z(A)=e^{zK}Ae^{-zK}$ and
+\begin{equation}\label{eq:def}
+ F_z^\rho(A)=A\rho^z-\rho^z\Gamma_z(A).
+\end{equation}
+
+\begin{lemma}[Entropy production]\label{lem:entropy}
+With $w(v)=\pi/(2\cosh^2(\pi v))$,
+\[
+ \cI\ \geq\ \int_{\mathbb R} w(v)\sum_a
+                  \|F_{1/2+iv}^\rho(J_a)\|_2^2\,dv .
+\]
+\end{lemma}
+\begin{proof}
+We record the stationary entropy calculation
+\cite[section on unresolved frequencies]{screening}
+to specify the weight. Let $X_u$ solve
+$\rho X_u+uX_u\sigma=\rho$, $u>0$. The maximum over $X$ of
+\[
+ f_u(X)=\Tr\rho(X+X^\dagger-XX^\dagger)-u\Tr\sigma X^\dagger X
+\]
+is attained at $X_u$ by completing the squares.
+In the eigenbases of $\rho,\sigma$ with eigenvalues $p_i,q_j$,
+the matrix entries of $X_u$ are
+$p_i\langle i|j'\rangle/(p_i+u q_j)$. Integration gives
+\[
+ D(\rho\|\sigma)=\int_0^\infty
+         (f_u(X_u)-(1+u)^{-1})\,du/u .
+\]
+Differentiate both states along the generator, using stationarity
+of $\sigma$. The derivative through the maximizer vanishes.
+Applying the adjoint generator to the products gives the
+directional derivative along $\cL^*(X_u)$, again zero, minus
+the two commutator squares. Indeed
+$\cL^*(X^\dagger X)-\cL^*(X^\dagger)X-X^\dagger\cL^*(X)
+=\sum_a[J_a,X]^\dagger[J_a,X]$.
+Thus
+\[
+ \cI=\int_0^\infty\sum_a\left(
+ u^{-1}\|[J_a,X_u^\dagger]\sqrt\rho\|_2^2+
+ \|[J_a,X_u]\sqrt\sigma\|_2^2\right)du .
+\]
+The differentiation on faithful states follows also from the
+mixed entries above, since $X_u=I+O(u)$ near zero and
+$X_u=O(u^{-1})$ at infinity, locally uniformly.
+
+Retain the second square and write $u=e^y$. The mixed entry
+of $e^{y/2} X_{e^y}\sqrt\sigma$ is
+\[
+ \sqrt{p_i}\langle i|j'\rangle\,
+ k(y-\log(p_i/q_j)),\qquad k(y)=1/(2\cosh(y/2)).
+\]
+With kernel $e^{ivy}$ the transform of $k$ is
+$\pi/\cosh(\pi v)$, by the beta integral. The transform of
+$e^{y/2}[J_a,X_{e^y}]\sqrt\sigma$ is therefore
+$\widehat k(v)F_{1/2+iv}^\rho(J_a)\sigma^{-iv}$.
+Plancherel gives the assertion.
+\end{proof}
+
+\begin{lemma}[Interpolation]\label{lem:interp}
+Fix $0<s<1/2$. For any matrix $A$,
+\[
+ \|F_s^\rho(A)\|_{1/s}\leq
+ C_s\|A\|^{1-2s}
+ \left(\int w(v)\|F_{1/2+iv}^\rho(A)\|_2^2\,dv\right)^s .
+\]
+\end{lemma}
+\begin{proof}
+At $\Re z=0$ the norm in operator space is at most $2\|A\|$.
+To use a scalar strip inequality, choose $B=V|B|$ of Schatten
+$1/(1-s)$ norm one that attains the dual norm at $s$. Apply
+the logarithmic three-lines inequality with harmonic measure
+to the scalar analytic function
+\[
+ \Tr\!\left(|B|^{(1-z)/(1-s)} V^\dagger F_z^\rho(A)\right).
+\]
+Use zero on the kernel. The first factor including $V^\dagger$
+has trace norm at most one on the left boundary and
+Hilbert--Schmidt norm at most one on the right. The right
+harmonic density is
+$\sin(2\pi s)/(\cosh(2\pi v)+\cos(2\pi s))$,
+of mass $2s$, bounded by $C_s w(v)$. This follows by mapping
+the strip to the upper half-plane with $e^{2\pi iz}$.
+Jensen's inequality on that boundary gives the result.
+All functions are bounded on the strip in each fixed finite
+volume. One can regularize the logarithm before taking a limit.
+\end{proof}
+
+\begin{lemma}[Short imaginary time]\label{lem:short}
+There is $s_0>0$ such that $\|\Gamma_z(A)\|\leq C\|A\|$ for
+any single-site or fixed local term $A$ and real $|z|\leq s_0$.
+If $U$ is unitary and $UKU^\dagger-K$ is a sum of uniformly
+local terms of total norm $v$, then
+\[
+       \|\Gamma_z(U)\|\leq \exp(C |z|v).
+\]
+Here locality only requires a fixed bound on the cardinality of
+each support, as in a swap between two copies.
+\end{lemma}
+\begin{proof}
+At order $j$ the sum of norms in the nested commutators with
+$K$ is at most $C^j j!\|A\|$, since each next term must meet
+a union growing linearly in $j$. This proves the first bound.
+For the second, differentiate
+$e^{zK}e^{-zUKU^\dagger}$. Its left logarithmic derivative
+is $\Gamma_z(K-UKU^\dagger)$. Integrate the norm estimate.
+\end{proof}
+
+Fix $s=1/(2m)$ with integer $m$ so large that $2s<s_0$ and
+$s<1/2$. For site $i$, let $I_i$ be the part of the right
+side of Lemma~\ref{lem:entropy} for the required jumps at
+$i$. Then $\sum_i I_i\leq\cI$. For the resolved floor let
+$V$ be Haar distributed on the compact closure of the rotations
+$e^{iuK}$, acting by identity on $R$. For the filtered floor
+take $V=I$. Write $\rho^V=V\rho V^\dagger$.
+
+\begin{lemma}[Sitewise comparison]\label{lem:site}
+For every single-site basis element $A$ at $i$ there is a
+uniform $\theta\in(0,1/2)$ with
+\[
+ \left(\E_V\|F_s^{\rho^V}(A)\|_{1/s}^2\right)^{1/2}
+                                      \leq C I_i^\theta .
+\]
+\end{lemma}
+\begin{proof}
+For $M\geq1$ define the approximation
+\[
+ A_M=\frac1{\sqrt{2\pi}}\int_{-M}^M e^{r/4-1/32}J_{A,r}\,dr
+     = a_M(\ad_K)A,\qquad
+ a_M(x)=\frac1{\sqrt{2\pi}}\int_{-M}^M e^{-(r-x-1/4)^2/2}\,dr.
+\]
+In particular $a_\infty=1$.
+Both $A-A_M$ and $\Gamma_s(A-A_M)$ have operator norm
+bounded by $Ce^{-cM}$. To see this for $\Gamma_z$, $z=0,s$,
+put $b=s\,\mathrm{sign}(r)$. In the integrand use
+\[
+ e^{r/4}e^{zx}f_r(x)
+ = e^{-b r} g_b(x-r)e^{(z+b)x},\qquad
+ g_b(y)=e^{-y^2/2-y/4-by}.
+\]
+The functions $g_b$ have uniformly integrable Fourier transforms.
+Their translates act on matrices by integrals of real-time
+unitary conjugations. Apply Lemma~\ref{lem:short} to
+$\Gamma_{z+b}(A)$ and integrate the remaining tail.
+In particular $\|A_M\|\leq C$.
+
+For the filtered floor, Cauchy--Schwarz with measure $\nu$
+and Lemma~\ref{lem:entropy} give
+\[
+ \int w(v)\|F_{1/2+iv}^\rho(A_M)\|_2^2\,dv\leq C e^{CM} I_i .
+\]
+For the resolved floor first average this expression with
+$\rho$ replaced by $\rho^V$. Conjugating back replaces $A_M$
+by $V^\dagger A_M V$. Different gaps give distinct characters
+and cross terms integrate to zero. Thus the same estimate
+holds after averaging, since $\sup_x a_M(x)^2 e^{C|x|}\leq
+C'e^{C'M}$ by the Gaussian tails. No count of many-body gaps
+enters. Apply Lemma~\ref{lem:interp}, Jensen's inequality
+using $2s<1$, and the tail estimate. The left side in the
+statement is at most
+\[
+            Ce^{-cM}+C e^{CM} I_i^s .
+\]
+Take $M$ a sufficiently small multiple of $\log(1/I_i)$
+for small $I_i$, including the limit $M\to\infty$ when $I_i=0$.
+For the other values use the uniform short-time bound.
+\end{proof}
+
+\section{A block and its thermal copy}\label{sec:swap}
+
+For a nonempty set $B$ let $K_B$ consist of the terms internal
+to $B$, and put $\gamma_B=e^{-K_B}/\Tr e^{-K_B}$. The total
+norm of terms meeting both $B$ and its complement is $v_B$.
+Order the sites of $B$ and add to $v_B$ the maximum total norm
+of its internal terms crossing an initial segment of this
+order. Call the result $b_B$. Write $\bar B$ for the exterior,
+including the reference.
+
+\begin{lemma}[Exchange]\label{lem:exchange}
+On an enlarged system with a copy $B'$ of $B$, let $U$ swap
+$B$ and $B'$. Put
+\[
+ Q=\rho^V\otimes\gamma_{B'},\qquad P=UQU^\dagger .
+\]
+Then $P^s=Q^s G+E$ with
+\begin{equation}\label{eq:swap}
+ \|G\|\leq e^{C s v_B},\qquad
+ \left(\E_V\|E\|_{1/s}^2\right)^{1/2}
+       \leq C e^{C s b_B}\sum_{i\in B} I_i^\theta .
+\end{equation}
+For $B$ the full sample, $G=I$.
+\end{lemma}
+\begin{proof}
+Use the enlarged Hamiltonian $K+K_{B'}$ and the derivation
+rule with a changed right action,
+\[
+ F_s^Q(A_1 A_2)=A_1F_s^Q(A_2)+F_s^Q(A_1)\Gamma_s(A_2).
+\]
+This is the exchange calculation of \cite[Lemma 7.3]{dm}
+with the local input of Lemma~\ref{lem:site}.
+A single-site swap is the sum of $A\otimes A'$ over an
+orthonormal Hermitian matrix basis and its identical copy.
+The defect vanishes on the copy alone. For a tensor term
+the defect is $F_s^{\rho^V}(A)\otimes A'\gamma_{B'}^s$.
+The norm of the second factor in Schatten $1/s$ is bounded
+by one. The defect of a site swap is therefore bounded in
+root mean square by $C I_i^\theta$.
+
+Write $U$ as a product of the site swaps. In a prefix, terms
+entirely inside the exchanged part occur on both copies and
+are interchanged. Terms entirely outside are unchanged. Thus
+the total norm of the changes in the interaction list is at
+most $4b_B$ for a prefix and $2v_B$ for the final swap.
+Lemma~\ref{lem:short} bounds the right prefix in each term
+of the product rule. The left suffix is unitary. Multiply
+the resulting identity by $U^\dagger$ on the right and use
+the triangle inequality in root mean square. This gives
+\eqref{eq:swap} with $G=\Gamma_s(U)U^\dagger$.
+\end{proof}
+
+The next step is sensitive to small populations. A trace norm
+estimate with a volume-dependent continuity constant would
+lose uniformity. We use binary measurements on the two marginals.
+
+\begin{lemma}[Conditional free energy]\label{lem:reset}
+Uniformly in the exterior and its dimension,
+\begin{equation}\label{eq:reset}
+ \E_V D(\rho^V\|\gamma_B\otimes \rho^V_{\bar B})
+ \leq C(1+v_B)
+  + C |B| e^{C b_B}\left(\sum_{i\in B}I_i^\theta\right)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Trace out the original $B$ and identify its copy with it.
+The reductions of $P,Q$ are respectively
+$P_0=\rho^V$ and $Q_0=\gamma_B\otimes \rho^V_{\bar B}$.
+For an effect $T$ on this reduced system, use the same
+letter for its extension by identity. Write
+$p=\Tr TP$, $q=\Tr TQ$. By Schatten H\"older,
+\begin{align}
+ \sqrt p&=\|\sqrt T P^s P^{1/2-s}\|_2
+       \leq \|\sqrt T Q^s\|_{1/s}\|G\|+\|E\|_{1/s}
+       \leq q^s\|G\|+\|E\|_{1/s} . \label{eq:test}
+\end{align}
+For the last inequality interpolate $\sqrt T Q^z$ between
+operator norm at most one on $\Re z=0$ and Hilbert--Schmidt
+norm $\sqrt q$ on $\Re z=1/2$.
+
+For states $A,C'$ define $h_u(A,C')=\Tr(A-uC')_+$, the sum
+of positive eigenvalues. Frenkel's integral formula
+\cite[Theorem 6]{frenkel}, in the variables of
+\cite[Section 2.3]{hirche}, reads
+\begin{equation}\label{eq:frenkel}
+ D(A\|C')=\int_1^\infty h_u(A,C')\,\frac{du}{u}
+        +\int_1^\infty h_u(C',A)\,\frac{du}{u^2}.
+\end{equation}
+In the first integral choose $T$ as the positive spectral
+projection of $P_0-u Q_0$. Then $q\leq1/u$ and
+\[
+ h_u(P_0,Q_0)\leq\min(1,2\|G\|^2 u^{-2s}+2\|E\|_{1/s}^2).
+\]
+Moreover $P_0\leq e^{C|B|}Q_0$. Indeed, pinching the
+$B$ factor in a basis costs at most its dimension in
+operator order. Each surviving diagonal block is bounded
+by $\rho_{\bar B}^V$ and $\|\gamma_B^{-1}\|\leq e^{C|B|}$.
+The first integral therefore stops at $e^{C|B|}$.
+Integrate the unit bound up to
+$\max(1,(2\|G\|^2)^{1/(2s)})$ and the power bound thereafter,
+retaining the cutoff for the additive error. The second
+integral is at most one. Use \eqref{eq:swap} and average.
+\end{proof}
+
+\subsection{From a partition to the whole sample}
+
+For every partition into sets $B$ and state $\xi$ including the
+reference,
+\begin{equation}\label{eq:ssa}
+ D_*(\xi)\leq 2\sum_B v_B
+          +\sum_B D(\xi\|\gamma_B\otimes\xi_{\bar B}).
+\end{equation}
+Indeed the norm of the omitted interactions bounds the changes
+in expected energy and in log partition function separately.
+For the product thermal reference use the chain rule and
+$\sum_B S(B|\bar B)_\xi\leq S(S|R)_\xi$ by strong subadditivity.
+Crucially the left side of \eqref{eq:ssa} has the same value
+on $\rho^V$ for every $V$. The local estimates for the resolved
+bath have been averaged over a common rotation. They would
+not in general justify an estimate on an unrotated individual
+block.
+
+\begin{proof}[Proof of Theorem~\ref{thm:density}]
+For an integer $1\leq l\leq L$ partition the box into subboxes
+of sides at most $l$ with at most $(2L/l)^d$ subboxes. Each
+$v_B$ and $b_B$ is at most $C l^{d-1}$ by a slice order, also
+across periodic identifications. Using \eqref{eq:ssa},
+Lemma~\ref{lem:reset} and concavity,
+\[
+ \frac{D_*(\rho)}{N}
+ \leq C/l+C e^{C l^{d-1}}(\cI/N)^{2\theta}.
+\]
+In detail $(\sum_{i\in B}I_i^\theta)^2\leq
+|B|^2(\sum_{i\in B}I_i/|B|)^{2\theta}$. Absorb $l^{2d}$
+into the exponential and average with weights $|B|/N$.
+As $D_*$ decreases and $\int_0^t\cI\,du\leq CN$,
+\begin{equation}\label{eq:finite}
+       D_*(\rho_t)/N\leq C/l+C e^{C l^{d-1}}t^{-2\theta}.
+\end{equation}
+
+For the entire system, Lemma~\ref{lem:exchange} has $G=I$.
+Telescoping integer powers and applying H\"older gives
+$\|P-Q\|_1\leq s^{-1}\|P^s-Q^s\|_{1/s}$. Tracing out $B$,
+averaging and using invariance of the full trace distance under
+$V$ now give
+\[
+ \|\rho-\tau\otimes\rho_R\|_1
+           \leq C e^{Cb} N(\cI/N)^\theta .
+\]
+This distance is nonincreasing under the physical dynamics.
+Time averaging therefore bounds it at time $t$ by
+$C e^{Cb}N t^{-\theta}$, uniformly over states and references.
+This proves \eqref{eq:whole}. In \eqref{eq:frenkel} each
+$h_u$ is at most half the trace distance in the convention
+$\|\cdot\|_1$, and the first integral has log length at most
+$CN$. Hence $D_*/N$ has the same upper bound up to a constant.
+
+For $t$ large, choose $l$ the integer part of a small constant
+times $(\log t)^{1/(d-1)}$. If $l\leq L$ use
+\eqref{eq:finite}, taking the constant small enough to
+make the second term at most $C t^{-\theta}$. If $l>L$ use
+the whole-system estimate with $b\leq C L^{d-1}$ and absorb
+$N=L^d$ as well. Bounded $t$ uses $D_*\leq CN$. The faithful
+approximation noted before Lemma~\ref{lem:entropy} removes the
+restriction on the initial state.
+\end{proof}
+
+\section{A sharp classical test}\label{sec:ising}
+
+Here we show that no larger power of $\log(2+t)$ in the
+denominator of \eqref{eq:main} holds uniformly over the
+specified class. Use an open cube and classical spins
+$\sigma_x\in\{-1,1\}$. Give every disagreeing nearest-neighbor
+bond a fixed large cost $J$. Use a fixed field $a>0$
+on one boundary face $F$, adding $a\sum_{x\in F}\sigma_x$
+to $K$. The bulk and the surface rule are independent of $L$.
+
+\begin{lemma}\label{lem:contours}
+In zero field, except with probability $e^{-cL^{d-1}}$
+for all sufficiently large $L$, one sign occupies more than
+three quarters of the sites and more than three quarters of
+the face.
+\end{lemma}
+\begin{proof}
+Split disagreeing edges into components under adjacency on
+an elementary square, including opposite edges of the square.
+Each component is a cut. Indeed it
+intersects each elementary square in an even number of edges,
+and squares span the cycle space of an open box. Equivalently
+one can integrate the edge indicators from a corner, commuting
+successive coordinate steps on squares and cancelling reversals.
+Choose the smaller vertex side of each cut, with a fixed rule
+for ties. For any specified collection of distinct components
+the probability of their joint occurrence is at most
+$\exp(-J\sum m)$, where $m$ denotes the number of edges of
+a component. Flip the symmetric difference of the chosen sides.
+This is injective for the specified collection and removes precisely
+those disagreements.
+
+Write $V$ for the volume of the smaller side. Some projection
+onto $d-1$ coordinates has at least $V^{(d-1)/d}$ points.
+For example apply the entropy chain rule to a uniform point
+of the side, summing the entropies of the $d$ coordinate
+deletions. Their sum is at least $(d-1)\log V$. At most
+$V/L$ of those projected points are full lines, so
+\[
+ m\geq(1-2^{-1/d}) V^{(d-1)/d},
+ \qquad V\leq C m^{d/(d-1)},\qquad V/L\leq C m .
+\]
+The number $W$ of sites of the side on $F$ is at most
+$m+V/L\leq C m$, by lines perpendicular to the face.
+The number of possible components of size $m$ is at most
+$L^d C^m$, by a walk around a spanning tree in the edge
+adjacency graph. For those with $W>0$ the bound improves
+to $L^{d-1}C^m$, enlarging $C$ if necessary. A proper
+nonempty intersection has a cut edge on the face, which
+provides the root. For a full intersection $L^{d-1}\leq Cm$
+so the additional factor $L$ can be absorbed.
+
+For nonnegative weights $z_c$ on possible components, expand
+the product of $1+(\exp z_c-1)$ over those present and use
+the joint occurrence bound. This gives
+\[
+ \log\E\exp\Big(\sum_{c\ {\rm present}} z_c\Big)
+             \leq\sum_c e^{-Jm_c}(e^{z_c}-1).
+\]
+Take $z_c=V_c/L$ and then $z_c=W_c$. In the first instance
+use $e^z-1\leq ze^z$ and the bound on $V_c$ in terms of
+$m_c$. In the second count just the components meeting the
+face on the chosen side. Both right sides are at most
+$L^{d-1}/8$ for sufficiently large fixed $J$.
+An exponential Markov bound gives $\sum V_c<L^d/4$ and
+$\sum W_c<L^{d-1}/4$ outside the claimed exception.
+All vertices outside the union of the chosen sides have
+one common sign since the sum modulo two of the cuts is
+the full disagreement set.
+\end{proof}
+
+\begin{proposition}[Lower example]\label{prop:lower}
+For a sufficiently small fixed $a>0$, some initial states
+have $D_*(\rho_t)/N\geq c/L$ at $t=e^{c' L^{d-1}}$ for
+a fixed $c'>0$.
+\end{proposition}
+\begin{proof}
+Let $A$ be the event of strictly positive total magnetization
+and let $\pi_a$ denote the tilted Gibbs distribution. Its
+zero-field counterpart has $\pi_0(A)$ bounded away from
+zero by symmetry and Lemma~\ref{lem:contours}. The expectation
+of the tilt under $\pi_0$ is at least one. Consequently
+\[
+ c e^{-2aL^{d-1}}\leq\pi_a(A)\leq
+ e^{-aL^{d-1}/2}+e^{(a-c_0)L^{d-1}},
+\]
+where $c_0>0$ is a zero-field exception exponent.
+The layer of positive magnetization at most two has
+probability at most $e^{(a-c_0)L^{d-1}}$ for large $L$.
+Use the resolved heat bath with normalized single-site Pauli
+basis. It leaves diagonal states diagonal and has uniformly
+bounded single-spin rates. Start at $\pi_a$ conditioned on
+$A$. By stationarity and positivity the law stays bounded
+above by $\pi_a/\pi_a(A)$. Thus the probability of leaving
+$A$ by time $t$ is at most
+$Ct N e^{(3a-c_0)L^{d-1}}$ by counting outward crossings.
+Choose $3a+c'<c_0$. The result follows from
+Corollary~\ref{cor:rare}.
+\end{proof}
+
+The lower example concerns excess free energy. It stores
+no unknown qubit. It illustrates why an exponentially unlikely
+event on a surface can be long lived even when exponential
+rarity in the volume forbids it.
+
+\section{Weak fields against a list of patterns}\label{sec:fields}
+
+We now assume a fixed interaction invariant under translations
+of a cell, using one site per cell. No constraint on the
+internal quantum degrees of freedom is imposed. Fix a
+projective readout $\{P_a\}_{a\in\mathcal A}$ at each site,
+the same in cell coordinates, with finite alphabet
+$\mathcal A$. Measuring all these commuting projections
+produces a word $y$. A score in the list has the form
+\begin{equation}\label{eq:score}
+ m_j(y)=\frac1N\sum_x w_{jxa}\big|_{a=y_x},
+ \qquad |w_{jxa}|\leq1,\qquad
+           \sum_x w_{jxa}=0\quad\text{for each }j,a .
+\end{equation}
+The centering subtracts agreement due solely to the frequency
+of each symbol. For example, given a target word $z$, use
+$w_{xa}=\mathbf 1_{\{z_x=a\}}-N^{-1}\sum_u\mathbf 1_{\{z_u=a\}}$.
+A perfect match to a binary word with equally frequent symbols
+scores $1/2$. Constant readouts score zero.
+The measured operator associated to $m_j$ is $M_j$.
+
+\begin{theorem}[Loss of visible patterns]\label{thm:fields}
+Fix any one-site field budget $h>0$ and contrast $0<\delta\leq1$.
+There are $r_0,c,C>0$ such that the following holds for all
+sufficiently large boxes. Given any list of $k\leq e^{r_0N}$
+scores of the form \eqref{eq:score}, there exist static fields
+\[
+             K'=K+\sum_x V_x,\qquad
+             V_x\in\mathrm{span}_{\mathbb R}\{P_a\},
+             \quad\|V_x\|\leq h .
+\]
+For $\tau'=e^{-K'}/\Tr e^{-K'}$ and \emph{every} state $\xi$,
+\begin{equation}\label{eq:field}
+ \pr_\xi\{\max_j m_j(y)\geq\delta\}
+         \leq C D(\xi\|\tau')/N+ e^{-cN}.
+\end{equation}
+Under either floor of Theorem~\ref{thm:density} for $K'$,
+the same probability starting from any state is at most
+\[
+             C[\log(2+t)]^{-1/(d-1)}+e^{-cN}
+\]
+at time $t$. For each fixed positive success threshold the
+time to fall below it is bounded independently of $L$ for
+large $L$.
+\end{theorem}
+
+The list and readout precede the field choice. The initial
+condition, measurement time and rule for selecting a word from
+the list can depend on the perturbation. This is an obstruction
+to a requirement of robustness against \emph{every} sufficiently
+small local perturbation. It makes no claim about typical
+fabrication errors.
+The measured event covers a score visible on a nonvanishing
+fraction of sites. It need not include a pattern carried by
+a vanishing fraction or by nonlocal correlations.
+
+\subsection{Choosing a local field by minimizing a free energy}
+
+For a state $\xi$ let $p_x(\xi)$ be the real probability
+vector with entries $\Tr P_{x,a}\xi$. On a finite system
+with dimensionless Hamiltonian $K_0$ choose a global minimizer
+$\omega$ of the continuous functional
+\[
+       \Tr K_0\xi-S(\xi)-\frac h2\sum_x\|p_x(\xi)\|_2^2 .
+\]
+Use ordinary Euclidean norms on probability vectors. Put
+$u_x=p_x(\omega)$ and
+$K_u=K_0-h\sum_{x,a}u_{x,a}P_{x,a}$. For every $\xi$,
+\begin{equation}\label{eq:pin}
+ \Tr K_u(\xi-\omega)-S(\xi)+S(\omega)
+                 \geq\frac h2\sum_x\|p_x(\xi)-u_x\|_2^2 .
+\end{equation}
+This follows by expanding squares. In particular $\omega$
+is exactly the Gibbs state of $K_u$ and the left side is
+$D(\xi\|\omega)$. No convexity of the initial minimization
+is assumed. There is no algorithmic efficiency claim.
+
+This identity also applies to full local density matrices in
+place of $p_x$, with squared Hilbert--Schmidt norm and
+$V_x=-h\omega_x$. Thus, even for a nonperiodic Hamiltonian,
+one can choose fields so that at late times all input states
+give the same local marginals to small mean square error.
+The same conclusion holds for fixed neighborhoods with a
+bounded number meeting a site, rescaling the field budget
+to account for their overlap. It does not imply that global
+states are close.
+
+\subsection{Individual blocks choose different translations}
+
+Take a fixed large integer $l$ and partition into cubes of
+side $l$, leaving a remainder of at most $C N l/L$ sites.
+On each full cube use the same periodic Hamiltonian $K_0$
+of side $l$ and the solution $u$ of \eqref{eq:pin} there.
+Every translation of this solution works. Choose independent
+uniform translations in different cubes. Let $u_x$ now
+denote the resulting profile. On the leftover sites use
+the average vector of one full cube. In the actual sample
+apply just the fields $V_x=-h\sum_a u_{x,a}P_{x,a}$.
+No physical interaction has been cut or added between cubes.
+
+\begin{lemma}\label{lem:lock}
+For a choice of translations and all sufficiently large $L$,
+\begin{align}
+ &\max_{j\leq k}\left|N^{-1}\sum_{x,a}w_{jxa}u_{x,a}\right|
+                                      \leq\delta/8,\label{eq:random}\\
+ &D(\xi\|\tau')/N\ \geq\
+          \frac h{2N}\sum_x\|p_x(\xi)-u_x\|_2^2
+                           -C_h(1/l+l/L) . \label{eq:local}
+\end{align}
+The second bound is simultaneous for all states. The allowed
+positive rate $r_0$ may depend on $l$.
+\end{lemma}
+\begin{proof}
+Each centered sum in \eqref{eq:random} has mean zero.
+A full cube contributes an independent variable of range at
+most $2l^d/N$. The probability of any failure is bounded by
+$2k\exp(-c\delta^2 N/l^d)$ by Hoeffding's inequality.
+Fix $r_0$ sufficiently small.
+
+For \eqref{eq:local} compare to a product of the periodic
+cubes with their fields and an independent system on the
+remaining sites. The norm of the change in the Hamiltonian
+is at most $C_h N(1/l+l/L)$, including all interactions
+across the artificial boundaries. This bounds both the change
+in log partition function and the energy change of any
+state. Relative entropy to a product dominates the sum
+of the marginal relative entropies. Apply \eqref{eq:pin}
+inside each full cube. The omitted squared deviations on
+the remainder have bounded cost per site.
+\end{proof}
+
+Write $s_{\mathcal A}=|\mathcal A|$. Choose $l$ and then $L$
+large so that the last term in \eqref{eq:local} is at most
+$h\delta^2/(256s_{\mathcal A})$. It follows that
+\begin{equation}\label{eq:strict}
+ \Tr \xi M_j\geq\delta/4\quad\Longrightarrow\quad
+                    D(\xi\|\tau')\geq aN,\qquad
+                  a=h\delta^2/(256s_{\mathcal A}).
+\end{equation}
+Indeed Cauchy--Schwarz and \eqref{eq:random} give a mean square
+deviation at least $\delta^2/(64s_{\mathcal A})$.
+This bound on expectations does not yet control the best
+match after measurement. A mixture could have a small mean
+for each particular pattern and give a large maximum in
+every sample.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.195cm,y=.195cm,font=\small]
+\foreach \dx/\name in {0/{Single translation},23/{Independent blocks}}{
+ \begin{scope}[shift={(\dx,0)}]
+  \foreach \a in {0,1,2,3}{
+   \foreach \b in {0,1,2}{
+    \pgfmathtruncatemacro{\p}{\dx==0 ? 0 : mod(3*\a+\b+2*\a*\b,4)}
+    \foreach \i in {0,1,2,3}{
+      \pgfmathtruncatemacro{\v}{mod(\i+\p,4)}
+      \ifnum\v<2
+       \fill[black!80] (4*\a+\i,4*\b) rectangle ++(1,4);
+      \fi
+    }
+    \draw[black!55] (4*\a,4*\b) rectangle ++(4,4);
+   }
+  }
+  \draw (0,0) rectangle (16,12);
+  \node[below] at (8,-.45) {\name};
+ \end{scope}
+}
+\draw[->] (17,6)--(22,6);
+\end{tikzpicture}
+\caption{Schematic of the field choice in a plane. Each block
+uses a translated copy of a fixed local field profile. The
+proof makes the blocks large enough to pay for their boundaries.
+The stripes illustrate translations, without specifying the
+thermal state of any material.}
+\label{fig:patches}
+\end{figure}
+
+\subsection{Reading a match without a large energy cost}
+
+We give a measurement argument that allows noncommutation of
+the Hamiltonian with the readout. A sharp measurement of every
+letter could add an extensive amount of energy. Use an
+auxiliary measurement with outcomes $0,\ldots,k$. Give the
+dummy outcome score $m_0(y)=\delta/2$. For $0<\lambda\leq1$
+let
+\begin{equation}\label{eq:soft}
+ b_j(y)=\frac{e^{\lambda N m_j(y)}}{\sum_{i=0}^k
+                          e^{\lambda N m_i(y)}},\qquad
+ B_j=\sum_y\sqrt{b_j(y)}P_y ,
+\end{equation}
+where $P_y$ are the product projections. Write
+$t_j\xi_j=B_j\xi B_j$, $\Tr\xi_j=1$ on outcomes of positive
+probability, and $q=\sum_{j=1}^k t_j$.
+This is a mathematical comparison performed on the final
+state. It requires no access to the storage process.
+
+\begin{lemma}[Cost of deciding whether there is a match]\label{lem:cost}
+Uniformly in the list,
+\[
+     \sum_j t_j D(\xi_j\|\tau')
+     \leq D(\xi\|\tau')+ C\lambda^2 N q
+                         +H_2(q)+q\log k ,
+\]
+where $H_2$ is binary entropy in natural units.
+\end{lemma}
+\begin{proof}
+The channel $\xi\mapsto\sum B_j\xi B_j$ is unital.
+The entropy of its output is at least $S(\xi)$ and at
+most $\sum_j t_j S(\xi_j)+H_2(q)+q\log k$.
+
+For a local term supported on $Y$, compare strings $y,z$
+that coincide off $Y$. Their scores times $N$ differ by
+at most $2|Y|$. Thus all ratios $b_j(z)/b_j(y)$ lie between
+$e^{-4\lambda |Y|}$ and $e^{4\lambda |Y|}$. Write
+$q_y=1-b_0(y)$. For $j>0$ sum the squares of changes of the
+square roots to get at most $C\lambda^2 q_y$.
+For $j=0$ the absolute change of $b_0$ is bounded by both
+$C\lambda b_0(y)$ and $C\lambda q_y$, the latter by summing
+over $j>0$. Dividing the squared change by $b_0(y)$ and using
+the product of these two bounds gives the same estimate.
+Consequently
+\[
+ 0\leq 1-\sum_j\sqrt{b_j(y)b_j(z)}
+     =\frac12\sum_j(\sqrt{b_j(y)}-\sqrt{b_j(z)})^2
+                    \leq C\lambda^2 q_y .
+\]
+To translate this to energy, decompose the Hilbert space
+by the word outside $Y$. The term is block diagonal in
+that decomposition. Inside each block there are at most
+$s_{\mathcal A}^{|Y|}$ possible local strings. Each matrix
+block between local strings is multiplied by the displayed
+sum under the adjoint of the measurement channel. All $q_y$
+in this exterior block are within a constant factor by the
+ratio bound for $j>0$. Hence the difference of the term and
+its measured version in either operator order is bounded by
+$C\lambda^2\|k'_Y\|\sum_y q_y P_y$. Trace against $\xi$ and
+sum the bounded local strengths to obtain $C\lambda^2 Nq$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fields}]
+Call $j>0$ successful when $\Tr M_j\xi_j\geq\delta/4$.
+If $m_j(y)<3\delta/8$ then $b_j(y)\leq e^{-\lambda N\delta/8}$
+by comparison to the dummy. Since $m_j\geq-1$, for each
+unsuccessful $j>0$,
+\[
+  (\delta/4)t_j>
+       \Tr(M_j B_j\xi B_j)
+    \geq (3\delta/8)t_j-2e^{-\lambda N\delta/8}.
+\]
+Zero probability outcomes can be ignored. Use
+\eqref{eq:strict} on all successful outcomes. With
+Lemma~\ref{lem:cost} this gives
+\[
+ aN(q-16\delta^{-1} k e^{-\lambda N\delta/8})
+      \leq D(\xi\|\tau')+C\lambda^2 N q+H_2(q)+q\log k .
+\]
+Choose $\lambda$ small enough that $C\lambda^2\leq a/8$,
+then take $r_0\leq\min(a/8,\lambda\delta/16)$ as well as
+the restriction in Lemma~\ref{lem:lock}. If $q\geq e^{-aN/8}$
+then $H_2(q)\leq q(1+aN/8)$. Otherwise $q$ already satisfies
+the required exponential estimate. In either case
+$q\leq C D(\xi\|\tau')/N+e^{-cN}$ for large $N$.
+Whenever $\max_{j>0}m_j(y)\geq\delta$, the non-dummy probability
+is at least $1-e^{-\lambda N\delta/2}$. This proves
+\eqref{eq:field}. The time statement follows by data processing
+and Theorem~\ref{thm:density}.
+\end{proof}
+
+\subsection{A fixed periodic perturbation for dyadic words}
+\label{sec:dyadic}
+
+On a three-dimensional torus of side $L=2^n$, let
+$v_L(x)$ be the exponent of two dividing $x\ne0$ in
+$\mathbb Z/L$, and set $v_L(0)=n$. Consider all translates
+of the binary layers
+\[
+                   z_{x,y,z'}=v_L(x)\pmod 2 .
+\]
+These are among the primary patterns considered in
+\cite{domains}. The readout is a local binary projection.
+For an exact translation the centered matching score is
+$2p(1-p)$, where $p$ is the fraction of ones. As $L$ grows,
+$p\to1/3$ and this score tends to $4/9$. An error fraction
+$\eta$ lowers the score by at most $2\eta$.
+
+\begin{corollary}\label{cor:dyadic}
+For every fixed positive contrast and field budget the
+conclusion of Theorem~\ref{thm:fields} for these translates
+can be obtained with a single periodic field whose cell is
+fixed as $L$ increases. The field acts on the binary readout
+alone. The same statement holds for a fixed finite list of
+coordinate directions.
+\end{corollary}
+\begin{proof}
+Choose $l$ a sufficiently large power of two to ensure the
+free energy estimate in \eqref{eq:strict}, leaving a factor
+two of slack on its error. Choose a much larger power of
+two $P$ divisible by $l$. On the torus of side $P$ choose
+translations of the $l$-blocks for which \eqref{eq:random}
+holds with $\delta/16$ for all $P$ translated words per
+direction. The union bound allows this. Repeat these fields
+and the profile with period $P$.
+
+For $L\geq P$, every translated word agrees with the
+corresponding period-$P$ approximation except possibly on
+sites with shifted coordinate divisible by $P$. Their
+fraction is $1/P$. Both the score and the centering correction
+change by at most $1/P$ each when averaged against a profile.
+Thus \eqref{eq:random} holds if $2/P\leq\delta/16$.
+The rest of the proof is unchanged, since there are at
+most a constant times $L$ scores.
+\end{proof}
+
+The period may be very large as the field strength decreases.
+The assertion permits perturbations with a larger unit cell
+than the unperturbed system. The microscopic fields are
+one-site terms of bounded amplitude. The result concerns
+global agreement, while the separate reversal calculation
+in \cite{domains} uses a uniform field on one kind of spin
+and tests a particular high sheet. These probes of a
+hierarchy are different.
+
+\subsection{Choosing the readout after seeing the fields}
+\label{sec:localread}
+
+The locality of a visible record can be defined more flexibly.
+The following statement permits a constant-depth measurement
+circuit and local auxiliary systems supplied at readout. In
+return, the perturbations can now act on fixed neighborhoods.
+
+\begin{theorem}[Local readout]\label{thm:localread}
+On periodic boxes fix a radius $w$, a finite output alphabet
+and a bound on the auxiliary dimension per site. Keep the
+contrast, list and budget conventions of
+Theorem~\ref{thm:fields}, allowing a smaller positive list rate.
+There are perturbations $V_x$ supported on the translates
+$U_x$ of a cube of radius $w$, with
+$\sum_{x:\,z\in U_x}\|V_x\|\leq h$ at every $z$, such that
+\eqref{eq:field} and the time bound hold for \emph{every}
+readout of the following form.
+\begin{enumerate}
+\item Supply a pure product of identical local auxiliary states.
+\item Read the outcomes of a commuting family of projective
+measurements on system and auxiliary spins. The measurement
+at $x$ is the translate of a common measurement supported on
+$U_x$, including its auxiliary spins.
+\end{enumerate}
+First fix the list of weights. Then choose the fields, which
+need not be diagonal in the readout basis. Finally choose the
+common translated measurement. This includes a translation-invariant
+unitary circuit or a unitary dilation within the stated resources,
+followed by the same translated projective measurement on the
+outputs. Pull the projections back through the unitary.
+Position-dependent output relabeling is excluded. It could
+print a checkerboard from constant auxiliary inputs.
+\end{theorem}
+
+When $w=0$ the fields are again one-site terms. For larger
+$w$ their complexity can grow with the fixed readout range.
+The conclusion is uniform over measurement choices, without
+a simultaneous physical measurement of incompatible bases.
+
+\begin{proof}
+Put $s_0'=(2w+1)^d$, $h'=h/s_0'$ and let $d_0$ bound the
+dimension of a system neighborhood. Take $l$ sufficiently
+large compared with $w$. On the periodic $l$-cube use
+the functional of \eqref{eq:pin} with $p_x(\xi)$ replaced
+by the full system marginal $\xi_{U_x}$ and $h$ by $h'$.
+Let $u_x$ be the minimizing neighborhood states. Apply
+$-h'u_x$ to the corresponding neighborhoods in the
+large torus after independent block translations.
+On remaining sites use the averaged neighborhood matrix.
+Represent each matrix in the ordered coordinates of its
+neighborhood. At artificial seams the local terms are
+placed on actual neighborhoods, even if the small periodic
+cube used different neighbors. The mismatch involves only
+$O_w(N/l+Nl/L)$ terms. Omitting the same boundary layer
+from the sum of marginal inequalities gives
+\begin{equation}\label{eq:strongfield}
+ \frac{D(\xi\|\tau')}N
+ \geq\frac{h'}{2N}\sum_x\|\xi_{U_x}-u_x\|_2^2
+                         -C_{h,w}(1/l+l/L).
+\end{equation}
+One can add the omitted squares back at this cost since
+each is bounded.
+
+For any prescribed $\eta>0$, choose translations so that
+\begin{equation}\label{eq:matrixcancel}
+ \max_{j,a}\left\|N^{-1}\sum_x w_{jxa} u_x\right\|_1\leq\eta.
+\end{equation}
+Apply the proof of \eqref{eq:random} to the real and imaginary
+parts of each matrix entry, reducing $r_0$ if necessary.
+There are at most $2d_0^2$ entries per pair. This estimate
+allows the measurement matrices to be chosen subsequently.
+
+For the proof only, give every auxiliary spin a Hamiltonian
+$b(I-|0\rangle\langle0|)$, taking its supplied state as
+$|0\rangle$. The constant $b$ will be large. Denote the product
+of the auxiliary Gibbs states by $\gamma$. The enlarged
+equilibrium state is $\tau'\otimes\gamma$.
+Suppose $D(\zeta\|\tau'\otimes\gamma)/N\leq a'$ for a joint
+state $\zeta$. Its system marginal obeys the same bound
+with $\tau'$. If $d_1$ bounds the auxiliary dimension per
+site, subadditivity and the auxiliary energy give
+\[
+       N^{-1}\sum_x\Tr\zeta(I-|0\rangle\langle0|)_x
+                       \leq(\log d_1+a')/b .
+\]
+Let $e_x$ be the probability of any auxiliary excitation
+in $U_x$. Its average over $x$ is at most $s_0'(\log d_1+a')/b$.
+The joint state on that neighborhood is within $4\sqrt{e_x}$
+in trace norm of its system marginal tensored with the pure
+auxiliary input. For $e_x=1$ the bound is immediate. Otherwise project a
+purification onto the local
+zero subspace, use the pure-state trace norm formula and then
+replace the conditional system marginal by the original one.
+
+For any allowed measurement the effective local effects with
+pure auxiliary input have the form $E_a=\langle0|P_a|0\rangle$
+in the common neighborhood coordinates. They are positive and
+sum to the identity. The norm of each score operator on a
+neighborhood is at most one, since its weights have absolute
+value at most one. Equations~\eqref{eq:strongfield} and
+\eqref{eq:matrixcancel} give
+\[
+ \left|\Tr M_j\zeta\right|
+ \leq |\mathcal A|\eta+
+ \sqrt{\frac{2d_0}{h'}(a'+C_{h,w}(1/l+l/L))}
+           +4\sqrt{\frac{s_0'(\log d_1+a')}{b}}.
+\]
+Here $M_j$ acts on the joint spins. Choose $\eta,a'$ small,
+then $b,l,L$ large, so that this is less than $\delta/8$.
+This supplies \eqref{eq:strict} at contrast $\delta/2$
+for the joint system. The reference in the dynamical
+statement is separate from the auxiliary spins.
+
+The proof of Lemma~\ref{lem:cost} needs only common orthogonal
+outcome projections $P_y$, some possibly zero. For each local
+term group the strings by outcomes whose measurement supports
+do not intersect that term. The term commutes with all these
+projections. Only a bounded number of other outcome
+coordinates remain, so that the ratio and block bounds hold with
+new constants. The auxiliary penalty has fixed strength.
+The proof of \eqref{eq:field} at contrast $\delta/2$ thus
+applies to the joint input $\xi\otimes\gamma$ and uses exactly
+$D(\xi\|\tau')$.
+
+Finally compare the thermal and the supplied pure auxiliary
+inputs. Expand $\gamma$ as a product distribution in an
+eigenbasis containing $|0\rangle$. Outside an event of
+probability $e^{-cN}$ there are at most
+$\delta N/(4s_0')$ sites with nonzero labels, by taking
+$b$ large enough that $(d_1-1)e^{-b}<\delta/(8s_0')$.
+For each such string the joint outcome
+distribution on all unaffected coordinates is identical to
+its distribution with the pure input. Couple those coordinates
+exactly, then sample the two remaining conditional distributions.
+At most $\delta N/4$ coordinates can differ, changing every
+score by at most $\delta/2$. A match at contrast $\delta$
+for the supplied input therefore forces one at $\delta/2$
+for the comparison input, except for the stated exponentially
+small error. No auxiliary spins are present in the physical
+storage dynamics.
+\end{proof}
+
+\section{Thermal dynamics with finite frequency resolution}
+\label{sec:physical}
+
+We justify the filtered example in the setting of the paper.
+Our choice of a continuous family follows the use of Gaussian
+filtering in quantum Gibbs samplers
+\cite{ckg,dll,guo}. For $A=A^\dagger$ one has
+\[
+     J_{A,r}\sqrt\tau=\sqrt\tau J_{A,-r}^\dagger .
+\]
+The norm of $J_{A,r}$ is at most $Ce^{-r/4}$ by translating
+the Gaussian times $e^{-x/4}$ in frequency. Its squared
+norm is integrable under $\nu$. Set
+\[
+ B=\sum_A\int J_{A,r}^\dagger J_{A,r}\,d\nu(r),\qquad
+ H_{\rm d}=\frac i2\tanh(\ad_K/4)B .
+\]
+The latter operator is Hermitian. The gain of the dissipators
+on $\tau$ is $\sqrt\tau B\sqrt\tau$ because $\nu$ is even.
+For eigenvalues $g_i$ of $\sqrt\tau$ the residual after the
+anticommutator has entries $-(g_i-g_j)^2 B_{ij}/2$.
+Since $\tanh((K_i-K_j)/4)=(g_j-g_i)/(g_j+g_i)$, the drift
+$-i[H_{\rm d},\tau]$ cancels the residual. The physical
+Hamiltonian drift can be added.
+
+On a lattice, the Fourier representation uses real-time
+evolutions of $A$ with a Gaussian envelope times $C e^{-r/4}$.
+The Lieb--Robinson bound \cite{lr} gives approximations of
+$J_{A,r}$ in successive balls around its site with norm error
+at radius $l$ at most $C e^{-r/4}e^{-cl}$. Indeed for real
+times of absolute value at most a sufficiently small multiple
+of $l$ use the light-cone bound and for the rest use the
+Gaussian tail. The contribution to $B$ from one site has
+an exponentially decaying decomposition by taking differences
+of successive approximations and integrating. For the drift
+use
+\[
+              \tanh x=\int_0^\infty
+                              \frac{\sin(tx)}{\sinh(\pi t/2)}\,dt .
+\]
+For a term $C_j$ supported in the ball of radius $j$ and of
+norm at most $Ce^{-cj}$, the small-time norm of the sine
+acting on it is bounded by $Ct(1+j)^d\|C_j\|$ for $0<t<1$,
+using the commutator with $K$. For an approximation at
+radius $l$, the terms with $j>l/2$ can therefore be dropped
+at exponentially small cost. For $j\leq l/2$ use the
+Lieb--Robinson approximation up to a small multiple of $l$
+and the kernel tail afterwards. Near zero, split the integral
+at $e^{-c'l}$ with $c'$ sufficiently small. The first
+piece uses the small-time norm just given. On the rest the
+singularity costs only a factor $O(1+l)$. Polynomial factors
+are absorbed in a smaller exponential rate. This proves the
+claimed spatial locality of every site contribution to the
+drift. It gives an explicit Gibbs-preserving model and no
+microscopic derivation for a specific reservoir.
+
+
+\section{A three-dimensional test of competing translations}
+\label{sec:slabs}
+
+A weak spatial field can compete with a large interfacial energy.
+For a simple example where the ground-state comparison can be made
+exact, use a cubic torus and an antiferromagnet with unit penalty
+on every equal nearest-neighbor pair. We give energies here before
+multiplication by $\beta$. Write the physical spin as
+$(-1)^{x+y+z}u_{xyz}$ with $u_{xyz}=\pm1$. Let $r$ be a fixed
+slab width with $2r$ dividing $L$ and $s_x=(-1)^{\lfloor x/r\rfloor}$.
+Turn on the one-site field with energy $-h s_x u_{xyz}$.
+In these coordinates write
+\[
+ H=D-hQ,\qquad Q=\sum_{xyz}s_xu_{xyz},
+ \qquad D=\#\{\text{bonds with opposite }u\}.
+\]
+The contrast relevant to either translation is
+$|\sum u|/N$, proportional to the best centered score.
+
+\begin{proposition}\label{prop:slab}
+If $hr<1$ and $h\geq0$, the two ground states are the uniform
+$u$ configurations. If $hr>1$ the unique ground state is
+$u_{xyz}=s_x$. At equality both kinds minimize.
+\end{proposition}
+\begin{proof}
+The alternating sign has a periodic discrete antiderivative
+with absolute value at most $r/2$, obtained by centering a
+sawtooth of range $r$. Summation by parts along each line
+gives $|Q|\leq r D$, since a disagreeing edge has change
+two. For $hr<1$ use $H\geq(1-hr)D$. For $hr\geq1$ use
+$H\geq (1/r-h)Q\geq(1/r-h)N$. Matching the field attains
+the latter bound. Strict inequality $hr>1$ forces $Q=N$
+at the minimum.
+\end{proof}
+
+\paragraph{Finite time.}
+Start in $u=+1$. Each spin updates at rate one by sampling
+its conditional Gibbs distribution, including the possibility
+of no change. At every update use the same time, site and
+uniform variate for the baseline and the sample with $h=1/8$.
+All clocks are independent across sites in each sample.
+The updates are also the diagonal restriction of the complete
+resolved heat bath, using $X/\sqrt2,Y/\sqrt2$ for spin flips.
+A pilot was used to choose the settings. The subsequent paired
+runs use new seeds and are all reported in
+Table~\ref{tab:slab}. There are six seeds on side 24 and four
+on side 48. At a given size the same seed is reused across
+temperatures and widths.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Absolute staggered order at time 192. The control
+is the mean at zero field. The last two columns give the
+mean and range with field. A repeated control entry refers
+to the same trajectories.}
+\label{tab:slab}
+\begin{tabular}{rrrrrr}
+\toprule
+$L$ & $r$ & $\beta$ & Control & With field & Range \\
+\midrule
+24 & 4 & 0.50 & 0.7606 & 0.6584 & 0.6175--0.7134 \\
+24 & 4 & 0.55 & 0.8576 & 0.8451 & 0.8319--0.8597 \\
+24 & 6 & 0.50 & 0.7606 & 0.0259 & 0.0009--0.0734 \\
+24 & 6 & 0.55 & 0.8576 & 0.8376 & 0.8255--0.8524 \\
+24 & 12 & 0.50 & 0.7606 & 0.0147 & 0.0051--0.0272 \\
+24 & 12 & 0.55 & 0.8576 & 0.8197 & 0.7905--0.8400 \\
+\midrule
+48 & 4 & 0.50 & 0.7502 & 0.6650 & 0.6616--0.6702 \\
+48 & 4 & 0.55 & 0.8537 & 0.8389 & 0.8345--0.8446 \\
+48 & 8 & 0.50 & 0.7502 & 0.0034 & 0.0007--0.0074 \\
+48 & 8 & 0.55 & 0.8537 & 0.8235 & 0.8152--0.8293 \\
+48 & 12 & 0.50 & 0.7502 & 0.0038 & 0.0003--0.0074 \\
+48 & 12 & 0.55 & 0.8537 & 0.7998 & 0.7745--0.8258 \\
+48 & 24 & 0.50 & 0.7502 & 0.0021 & 0.0002--0.0067 \\
+48 & 24 & 0.55 & 0.8537 & 0.6787 & 0.5119--0.7951 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw (0,0)--(0,4.15);
+\draw (0,0)--(9.8,0);
+\foreach \q/\s in {0/0,1/0.25,2/0.50,3/0.75,4/1.00}{
+  \draw[black!25] (0,\q)--(9.6,\q);
+  \draw (0,\q)--(-.07,\q) node[left] {\s};}
+\foreach \q in {0,32,64,96,128,160,192}{
+  \draw (\q/20,0)--++(0,-.07) node[below] {\q};}
+\node[rotate=90] at (-1.24,2) {Absolute staggered order};
+\node at (4.8,-.73) {Time};
+\draw[thick,densely dashed] (0.0000,4.000000)--(0.0500,3.711136)--(0.1000,3.524957)--(0.2000,3.309914)--(0.4000,3.148492)--(0.6000,3.076208)--(0.8000,3.038574)--(1.2000,3.004521)--(1.6000,3.001085)--(2.4000,2.992911)--(3.2000,3.005769)--(4.0000,3.014648)--(4.8000,3.008391)--(6.4000,3.005172)--(8.0000,3.004991)--(9.6000,3.000705);
+\draw[fill=white] (0.0000,4.000000) circle (.046);
+\draw[fill=white] (0.0500,3.711136) circle (.046);
+\draw[fill=white] (0.1000,3.524957) circle (.046);
+\draw[fill=white] (0.2000,3.309914) circle (.046);
+\draw[fill=white] (0.4000,3.148492) circle (.046);
+\draw[fill=white] (0.6000,3.076208) circle (.046);
+\draw[fill=white] (0.8000,3.038574) circle (.046);
+\draw[fill=white] (1.2000,3.004521) circle (.046);
+\draw[fill=white] (1.6000,3.001085) circle (.046);
+\draw[fill=white] (2.4000,2.992911) circle (.046);
+\draw[fill=white] (3.2000,3.005769) circle (.046);
+\draw[fill=white] (4.0000,3.014648) circle (.046);
+\draw[fill=white] (4.8000,3.008391) circle (.046);
+\draw[fill=white] (6.4000,3.005172) circle (.046);
+\draw[fill=white] (8.0000,3.004991) circle (.046);
+\draw[fill=white] (9.6000,3.000705) circle (.046);
+\draw[thick] (0.0000,4.000000)--(0.0500,3.708532)--(0.1000,3.516077)--(0.2000,3.287290)--(0.4000,3.088451)--(0.6000,2.970016)--(0.8000,2.874421)--(1.2000,2.706905)--(1.6000,2.517054)--(2.4000,1.984285)--(3.2000,1.245949)--(4.0000,0.591887)--(4.8000,0.230216)--(6.4000,0.025029)--(8.0000,0.017235)--(9.6000,0.015336);
+\fill (0.0000,4.000000) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (0.0500,3.708532) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (0.1000,3.516077) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (0.2000,3.287290) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (0.4000,3.088451) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (0.6000,2.970016) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (0.8000,2.874421) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (1.2000,2.706905) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (1.6000,2.517054) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (2.4000,1.984285) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (3.2000,1.245949) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (4.0000,0.591887) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (4.8000,0.230216) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (6.4000,0.025029) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (8.0000,0.017235) ++(-.039,-.039) rectangle ++(.078,.078);
+\fill (9.6000,0.015336) ++(-.039,-.039) rectangle ++(.078,.078);
+\draw[densely dashed,thick] (5.2,2.2)--(6,2.2);
+\node[anchor=west] at (6.1,2.2) {$h=0$};
+\draw[thick] (5.2,1.62)--(6,1.62);
+\node[anchor=west] at (6.1,1.62) {$h=1/8$};
+\end{tikzpicture}
+\caption{Loss of global order in alternating fields of width 12
+at side 48 and $\beta=0.50$. Markers give averages of four
+trajectories. Segments join consecutive observations.
+The field-aligned domains retain much of their local order.}
+\label{fig:slabs}
+\end{figure}
+
+The mean absolute staggered order on side 48 at width 12
+falls from $0.7502$ in the baseline to $0.0038$ in the
+opposed sample at $\beta=0.50$. Yet in the latter the mean of
+$Q/N$ is $0.7290$. Locally the spins largely follow the field.
+At $\beta=0.55$ the same comparison gives $0.8537$ and $0.7998$
+for the order, despite the same preferred ground state.
+The two temperatures illustrate the danger of inferring a
+lifetime from either the ground state or the observation window.
+We make no claim that these fields implement the minimizers
+in Theorem~\ref{thm:fields}.
+
+The program \texttt{experiments/layers.py} and its C++ kernel
+use a total of $774{,}867{,}738$ paired proposals, excluding
+the pilot. This count sums over settings, including reused
+streams. Full bond and magnetization counts are recomputed at
+every recorded time. Central slices in the electronic supplement
+use the first paired seed, 727181. The experiment follows a
+classical order parameter and leaves quantum storage untested.
+
+\section{Interpretation and limitations}
+
+One must pay for sustaining a layout that is exponentially
+unlikely in the thermal ensemble. The cost can be probed
+using conditional free energy in small boxes without requiring
+equilibration of macroscopic observables. At positive temperature
+this separates a rare pattern in a volume from a rare change
+on a surface. An arbitrarily weak spatial perturbation can
+make the first situation occur for a prescribed list of visible
+address patterns.
+
+This leaves several alternatives for a quantum memory.
+Its protective structure may have no such local readout.
+There may be exponentially many usable arrangements with
+sufficient entropy, or the relevant information may live on a
+set of vanishing density. A new arrangement may remain decodable
+even after all listed matches disappear. None of these possibilities
+is a construction. Detecting an actual passive qubit requires,
+for example, the reference test in \cite{criterion}. Equally,
+a weak perturbation selected against a known pattern is not a
+prediction for an unbiased disorder ensemble.
+
+\paragraph{Research record.}
+This AI-assisted preprint presents mathematical arguments for
+scrutiny. The local exchange method is adapted from
+\cite{dm}. The proof of the entropy comparison and the
+variational perturbation argument are given here explicitly.
+No human peer review or laboratory verification is claimed.
+
+The Lean file \texttt{Patterns.lean} checks selected finite
+steps of the field comparison, including the variational
+inequality, block assembly and a soft decision bound. It assumes
+the relevant physical and entropic inputs.
+
+\appendix
+\section{Finite checks of the thermal comparisons}
+These deterministic tests probe signs, tensor order and small populations.
+They give no extrapolation in size or time. All entropies use natural logarithms.
+Matrix residuals are Hilbert--Schmidt norms, summed in quadrature over
+jumps, unless specified otherwise. Juxtaposed Pauli letters denote tensor
+products. Write $\tau(K)=e^{-K}/\Tr e^{-K}$. In dimension $n$ we use
+\[
+ R_n(a)=(1-a)|v\rangle\langle v|+aI/n,\qquad
+ v_j\propto(1+0.4\cos(2j))e^{0.31 i j^2},\quad j=0,\ldots,n-1.
+\]
+
+\subsection*{Entropy production and the Fourier sign}
+The sample has two spins, with a third as untouched reference.
+Take $\rho=R_8(0.15)$, $\sigma=\tau(K)\otimes I/2$. At each sample
+site use $(I,X,Y,Z)/\sqrt 2$. For output minus input energy $x$ we test
+two generators.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item The resolved example has $K=0.6XX+0.8ZI$. Combine all matrix
+elements at each gap $-2,0,2$ before multiplying by $(1+e^x)^{-1/2}$.
+\item The filtered example has
+$K=K_B=0.78XX+0.47ZI-0.51IY+0.29ZZ+0.36YZ$.
+Multiply each matrix element by $e^{-(x-r)^2/2-x/4}$, with measure
+$e^{-|r|}\dd r$. Use 48 Gauss--Legendre nodes on $[0,12]$ and reflect.
+The maximum entry error in the filter Gram matrix against the completed
+Gaussian integral on $\mathbb R$ was $4.4\times10^{-14}$.
+\end{itemize}
+For the filtered jumps $J_r$, the pairing
+$J_r\sqrt\tau=\sqrt\tau J_{-r}^\dagger$ had residual
+$4.7\times10^{-15}$ or less. Put $B=\sum J^\dagger J$ with the
+quadrature weights included. The drift $-i[H_{\rm d},\cdot]$ with
+$(H_{\rm d})_{ij}=\tfrac i2\tanh((K_i-K_j)/4)B_{ij}$ in the energy basis
+gave $\|\mathcal L(\tau)\|_{\HS}=2.3\times10^{-15}$, rising to $0.0243$
+when its sign was reversed.
+
+Let $X_u$ solve $\rho X_u+uX_u\sigma=\rho$, $u=e^y$.
+Write $S_1,S_2$ for the integrals over $y$ of the squared norms of
+$[J,X_u^\dagger]\sqrt\rho$ and $C(y)=e^{y/2}[J,X_u]\sqrt\sigma$.
+We tested the complex transform directly at $t=0.27,-0.83,1.41$,
+with $z=1/2+it$,
+\[
+ \int e^{ity} C(y)\,\dd y
+ =\frac{\pi}{\cosh(\pi t)}
+   \underbrace{(J\rho^z-\rho^z e^{zK}J e^{-zK})}_{F_z(J)}\sigma^{-it}.
+\]
+We compared the entropy production
+$\mathcal I=-\Tr\mathcal L(\rho)(\log\rho-\log\sigma)$ with $S_1+S_2$.
+The Fourier integral $W=\int\pi\sum_J\|F_z(J)\|_{\HS}^2
+\,\dd t/(2\cosh^2(\pi t))$ should equal $S_2$.
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Bath & $\mathcal I$ & $S_1$ & $S_2$ & $W$ & Max.\ transform error\\
+\midrule
+Filtered & 7.174613 & 4.205169 & 2.969444 & 2.969444 & $4.9\times10^{-13}$\\
+Resolved & 5.509096 & 3.281902 & 2.227193 & 2.227193 & $4.1\times10^{-13}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Composite Gauss--Legendre rules used $31\times18$ nodes on $[-62,62]$
+for $y$ and $18\times24$ on $[-9,9]$ for $t$. Both scalar errors were
+below $1.4\times10^{-14}$. Changing $t$ to $-t$ on the right leaves
+$W$ invariant but gave transform errors above $0.23$ at every probe.
+At $\tau\otimes\rho_R$ and $t=0.27$, replacing $K$ by $-K$ in $F_z$
+raised its norm from below $3\times10^{-15}$ to above $2.65$.
+The reference derivative had norm below $6\times10^{-16}$. A centered
+difference of $D(\rho\Vert\tau\otimes\rho_R)$ along $\mathcal L(\rho)$,
+step $10^{-6}$, recovered $-\mathcal I$ within $1.2\times10^{-10}$.
+
+
+\subsection*{Exchanging a block while keeping its exterior}
+Add an exterior spin to the two-spin block $B$ and keep a reference.
+Set $K=K_B\otimes I+0.43IIX+0.29IZY+0.24ZIX$.
+Compare $\rho=\tau(K)\otimes\tau(0.37Y)$ and $\rho=R_{16}(0.0002)$.
+For a fresh block in $\gamma=\tau(K_B)$, put $Q=\rho\otimes\gamma$,
+$P=UQU^\dagger$ with $U$ the block swap. At $s=1/8$ set
+$G=e^{sK_{\rm tot}}Ue^{-sK_{\rm tot}}U^\dagger$, where $K_{\rm tot}$
+adds the copy Hamiltonian and acts trivially on the reference.
+We computed $E$ by expanding each site swap in the Pauli basis and
+applying the product rule for $F_s$ to the two swaps. Independent
+diagonalization gave $\|P^s-Q^sG-E\|_{\HS}<1.7\times10^{-11}$.
+At equilibrium $\|E\|_8<3\times10^{-15}$, yet setting $G=I$ raised
+the residual to $0.278$. The interaction across the cut matters even
+at equilibrium.
+
+Tracing out the original block and reordering gives $A=\rho$ and
+$C=\gamma\otimes\rho_{\bar B}$, with the reference in $\bar B$.
+Let $h_u(A,C)=\Tr(A-uC)_+$ be the sum of positive eigenvalues.
+We integrated in $\log u$, splitting at generalized eigenvalue
+crossings. The last column uses direct matrix logarithms.
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+State & $\int_1^\infty h_u(A,C)\,\dd u/u$
+ & $\int_1^\infty h_u(C,A)\,\dd u/u^2$ & $D(A\Vert C)$\\
+\midrule
+Equilibrium & 0.024935 & 0.026313 & 0.051248\\
+Coherent & 2.338046 & 0.936663 & 3.274710\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sums agreed within $1.8\times10^{-15}$. For each state we lifted
+25 positive spectral projections of $A-uC$ to the enlarged system.
+The log thresholds ranged uniformly from zero to $99\%$ of the
+log of the largest generalized eigenvalue. For their probabilities
+$p,q$ under $P,Q$, the minimum of $q^s\|G\|+\|E\|_8-\sqrt p$ was
+$0.2185$ at equilibrium and $0.6052$ for the coherent state.
+
+\subsection*{A local bound for the soft measurement}
+Write $a_j(y)=e^{\lambda N m_j(y)}$, $Z_y=\sum_j a_j(y)$,
+$b_j(y)=a_j(y)/Z_y$, $q_y=1-b_0(y)$, with constant dummy score $m_0$.
+For strings differing on at most $m$ sites, put
+$L=1-\sum_j\sqrt{b_j(y)b_j(z)}$. The arithmetic--geometric mean
+inequality removes the dummy contribution exactly,
+\[
+ \sqrt{Z_y Z_z}\,L
+ \le \sum_{j>0}\sqrt{a_j(y)a_j(z)}
+ \left[\cosh\!\left(\tfrac12\log\tfrac{a_j(y)}{a_j(z)}\right)-1\right].
+\]
+The logarithm has magnitude at most $2\lambda m$. Cauchy--Schwarz gives
+$L\le(\cosh(\lambda m)-1)\sqrt{q_y q_z}$.
+For a binary readout let $D_q=\operatorname{diag}(q_y^{-1/2})$.
+Write $\Delta k$ for the change in a term $k$ on $m$ sites after averaging
+over outcomes. Counting off-diagonal blocks per row at fixed exterior gives
+$\|D_q\Delta k D_q\|\le(2^m-1)(\cosh(\lambda m)-1)\|k\|$,
+quadratic in $\lambda$ near zero.
+
+Use the Gibbs state of $\sum_{i=1}^4(-0.51X_i+0.31Y_i+0.37X_iX_{i+1}
++0.2Z_i)$ on a ring. Score each sign string by its mean product with
+$(+,+,-,-)$ and $(+,-,+,-)$, with dummy score $0.4$. For
+$\lambda=0.001,0.05,0.25,1$, the largest ratio to the operator bound
+was $0.99999884$ or less. Energy increases divided by $\lambda^2Nq$
+ranged from $0.0801$ to $0.1185$, with $q$ the non-dummy probability.
+The mean relative entropy of the conditional states to the input was
+below the energy increase plus $H_2(q)+q\log 2$ by at least $0.738$ nats,
+where $H_2$ is binary entropy.
+At $\lambda=0.001$ the cost was $3.12\times10^{-7}$, versus $0.636$
+for a sharp decision by largest score. A separate pair of log weights
+$(4.8,-10,-10)$ and $(4.8,-12,-8)$ tested $q_y=7.47\times10^{-7}$
+and gave $79.6\%$ of the one-site overlap bound.
+
+\smallskip\noindent\small
+Run \path{./run experiments/entropy.py} from the project root.
+The default compares with \path{runs/entropy.json}, including the
+script digest. Use \texttt{--record} to replace the data.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{bdl} S. Balasubramanian, M. Davydova and T.-C. Lin.
+A passive self-correcting quantum memory in three dimensions.
+\arxiv{2605.10943}.
+\bibitem{hayden} P. Hayden. Robust passive quantum memory in three
+dimensions, Part I. Thermal and zero-temperature perturbative
+stability. \arxiv{2611.21749}.
+\bibitem{yuan} A. C. Yuan. Almost optimal self-correcting
+quantum memories in $D\geq3$ dimensions. \arxiv{2612.02133}.
+\bibitem{bcv} T. Bergamaschi, C.-F. Chen and U. Vazirani.
+A structural theory of quantum metastability. Markov properties
+and area laws. \arxiv{2510.08538}.
+\bibitem{berg} T. Bergamaschi. The stationarity test.
+A framework for learning quantum many-body systems from their
+thermal states. \arxiv{2610.01074}.
+\bibitem{wyc} B. Wang, Q. Ye and C.-F. Chen. Efficient learning
+of quantum interactions from thermal metastable states.
+\arxiv{2610.01538}.
+\bibitem{yang} T. H. Yang. Near-optimal learning of quantum
+many-body systems from Gibbs and thermal metastable states
+via the stationarity test. \arxiv{2611.01520}.
+\bibitem{dm} S. Douglas and N. Mghirbi.
+The energy-barrier scale limits passive quantum memory for every
+local Hamiltonian. One bath measurement bounds private information
+per site in dimensions $D\geq2$. \arxiv{2612.34269}, version 1.
+\bibitem{frenkel} P. E. Frenkel.
+Integral formula for quantum relative entropy implies data processing
+inequality. \arxiv{2208.12194}.
+\bibitem{hirche} C. Hirche and M. Tomamichel.
+Quantum R\'enyi and $f$-divergences from integral representations.
+\arxiv{2306.12343}.
+\bibitem{ckg} C.-F. Chen, M. J. Kastoryano and A. Gily\'en.
+An efficient and exact noncommutative quantum Gibbs sampler.
+\arxiv{2311.09207}.
+\bibitem{dll} Z. Ding, B. Li and L. Lin. Efficient quantum Gibbs
+samplers with Kubo--Martin--Schwinger detailed balance condition.
+\arxiv{2404.05998}.
+\bibitem{guo} J. Guo, O. Hart, C.-F. Chen, A. J. Friedman and
+A. Lucas. Designing open quantum systems with known steady states.
+Davies generators and beyond. \arxiv{2404.14538}.
+\bibitem{lr} B. Nachtergaele and R. Sims.
+Lieb--Robinson bounds in quantum many-body physics.
+\arxiv{1004.2086}.
+\bibitem{screening} Thermal screening of quantum information in
+three-dimensional Pauli crystals. Companion manuscript (2026).
+\bibitem{criterion} A two-copy spectral criterion for passive
+quantum memory. Companion manuscript (2026).
+\bibitem{domains} Quantum storage across thermal domains and the
+limits of a periodic controller. Companion manuscript (2026).
+\end{thebibliography}
+\end{document}

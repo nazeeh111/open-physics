@@ -19,7 +19,7 @@ The checker runs Lean 4.19.0, checks the HEAD revision of every dependency again
 A lightweight diagnostic after dependency setup is available with the following command. The full verification above also checks the source list and negative control.
 
 ~~~sh
-lake build OrderedAcceptance
+lake build OrderedAcceptance Pinning OneLevel
 ~~~
 
 ## Independent targets
@@ -34,6 +34,8 @@ Start with [Acceptance.lean](Acceptance.lean). It specifies the matrix entries, 
 * **Challenge.growing_windows** in [WindowAcceptance](WindowAcceptance.lean) takes one finite sequence for each tolerance and two consecutive fixed second differences. The probe size, residual budget and length can all change. It propagates a violating ratio only through the available finite window. The conclusion needs the linear span of the tested words to be dense. Arbitrary complex linear combinations follow by the parallelogram identity and scaling. The finite criteria are hypotheses. No mass lower bound on the input Hamiltonian is used.
 
 * **Challenge.ordered_strips** in [OrderedAcceptance](OrderedAcceptance.lean) starts with two orthogonal projections per matching layer. A budget covers the additive covariance errors. The selected steps of each time window may be nonconsecutive. The conclusion includes the raw matrix sign and the resolvent interval in each supported phase. The identification of the projections from conditional tables, their inequalities, and the cost and approximation hypotheses are inputs. The exact optimization over all rectangular arrays and the Gaussian construction are paper results.
+
+* **Challenge.one_level** in [OneLevel](OneLevel.lean) starts with a rate on one family of reflected sequences. The next-level hypothesis pays a sum of coarse second differences whose available time intervals can be shorter, plus an error. The theorem propagates the rate to arbitrary refinements and passes matched readings to the phase average. The comparison and the first rate are hypotheses. The analytic and geometric estimates in [the refinement paper](../paper/lifts.tex) and [the word comparison](../paper/words.tex) have separate paper proofs.
 
 The remaining challenge statements concern the comparison of projection errors, positive averages, the error charged to both thermal endpoints, and the finite two-score identity. Each theorem is also usable separately.
 
@@ -59,6 +61,10 @@ The remaining challenge statements concern the comparison of projection errors, 
 | [Angle](Angle.lean) | Two projections of one increment, sharp squared error inequality, prediction defect | Conditional expectation and bounds from the measure |
 | [Layers](Layers.lean) | Propagation through matching layers with a sum of squared budgets | Identification of the layers with direct sums of martingale increments, uniform bounds on the coefficients |
 | [OrderedAcceptance](OrderedAcceptance.lean) | Iteration over selected time steps, passage from their cost to the matrix test and the resolvent | Conditional estimates on the trajectory, reflection cuts and dense matching |
+| [Repair](Repair.lean) | Local finite Gibbs trial, a single event cost, propagation with a fourth-degree bound on volume | Energy comparison and volume estimates on Wilson coordinates |
+| [Pinning](Pinning.lean) | Cancellation of weighted volume, iteration with arbitrary barriers, exchange of two samples and two-cell reweighting | The analytic, geometric and path estimates of the [observation paper](../paper/pinning.tex), passage to continuous priors |
+| [Refinement](Refinement.lean) | Second differences at longer steps, intervening ratios, summable comparison and induction from one resolution | Reflection positivity, local bounds on the terms and the first rate |
+| [OneLevel](OneLevel.lean) | Matched second differences give the raw matrix and interval of resolvent points in all supported phases | Joint matching of a dense set of words in a physical construction |
 | [Acceptance](Acceptance.lean) | Explicit endpoint statements in the preceding list | A solution of the remaining research problems |
 
 The graph representation avoids assuming a bounded Hamiltonian or discreteness of the physical spectrum. In the finite thermal modules the eigenbasis is an input. The two uses of spectral data should be kept distinct. The [source audit](../sources/README.md) concerns other projects and their toolchains. No upstream module is imported into this Lean package.

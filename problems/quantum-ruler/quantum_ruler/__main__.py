@@ -30,6 +30,25 @@ def parser():
         a.add_argument("input",type=Path)
         if cmd=="verify":
             a.add_argument("report",type=Path)
+    a=sub.add_parser("cut-target",help="odd / full-period threshold for at least k spins on each side")
+    a.add_argument("--each",type=int,required=True,help="target number of spins on each side")
+    a.add_argument("--axes",type=int,choices=(1,2,3),required=True)
+    a.add_argument("--temperature",type=Q,required=True)
+    a.add_argument("--energy",type=Q,required=True,help="true odd energy floor in meV")
+    a.add_argument("--even",type=Q,required=True,help="seen even upper / full-period sum upper")
+    a.add_argument("--tail",type=Q,required=True,help="unseen even / seen even cap")
+    a=sub.add_parser("cut-family",help="separable three-spin marginals and a forced crossing")
+    a.add_argument("--m",type=int,required=True,help="use 6m+2 sites on each side")
+    a=sub.add_parser("copper-scan",help="test the 68-point copper-nitrate scan with an explicit response budget")
+    a.add_argument("archive",type=Path)
+    a.add_argument("--gain",type=Q,default=Q(".9"),help="lower physical units per table unit")
+    a.add_argument("--errors",type=Q,default=Q(3),help="simultaneous error allowance in listed units")
+    a.add_argument("--min-width",type=Q,default=Q(".03"),help="minimum Gaussian standard deviation in meV")
+    a.add_argument("--bad",type=int,choices=(0,1),default=1,help="maximum arbitrary rows")
+    a.add_argument("--sample-error",type=Q,default=Q(0),help="independent point-coordinate drift in meV")
+    a.add_argument("--one-axis",action="store_true",help="do not assume a spin trace")
+    a=sub.add_parser("copper-replay",help="verify explicit thermal completions against all 68 samples")
+    a.add_argument("archive",type=Path)
     a=sub.add_parser("pair-map",help="classify any two sites of the uniform zero-field DIMPY model")
     a.add_argument("--temperature",required=True,type=Q)
     a.add_argument("--offset",required=True,type=int,help="absolute column separation")
@@ -227,6 +246,21 @@ def dispatch(a):
             return analyze_input(data)
         verify_input(data,read_json(a.report))
         return {"verified":True,"scope":"exact reduction and inequalities for this input"}
+    if k=="cut-family":
+        from .cut import hiding
+        return hiding(a.m)
+    if k=="cut-target":
+        from .cut import target
+        from .geometry import up
+        q=target(a.temperature,a.energy,a.even,a.tail,a.each-1,a.axes)
+        return dict(kind="design",target_each=a.each,axes=a.axes,
+                    odd_over_full_period_sum_must_exceed=up(q,9))
+    if k in ("copper-scan","copper-replay"):
+        from . import scan_archive as sa
+        if k=="copper-replay":
+            return sa.reproduce(a.archive)
+        return sa.report(sa.make(sa.read(a.archive),a.gain,a.errors,a.min_width,a.bad,
+                                sa.AXIS if a.one_axis else sa.TRACE,a.sample_error))
     if k=="pair-map":
         from .pair_map import query
         return query(a.temperature,a.offset,a.legs=="same")

@@ -1,0 +1,602 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.16in,textheight=8.90in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Counting spins on both sides of an entanglement cut}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\id}{\mathbb 1}
+\newcommand{\bs}{\mathbf S}
+\newcommand{\ba}{\mathbf A}
+\newcommand{\bb}{\mathbf B}
+\newcommand{\bj}{\mathbf J}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\avg}[1]{\langle#1\rangle}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{1}
+\title[Spins on both sides of a cut]{Counting spins on both sides\\ of an entanglement cut}
+\author{Nazeeh Abdul-Hadi}
+\date{January 2027}
+\keywords{quantum Fisher information, entanglement witnesses, spin ladders, neutron spectroscopy, quantum marginals}
+\begin{document}
+\begin{abstract}
+An entangled group containing a hundred spins could lie entirely on one
+chain. We ask how many of its spins must lie on \emph{each} side of a
+specified partition. A contrast between a dynamical difference channel
+and a static sum channel gives sharp, dimensionless thresholds for
+spin-$1/2$ systems. The bound holds for arbitrary spatial phases and
+allows different groups in every term of a mixture. We construct thermal
+states whose reductions on all triples agree with one fully separable
+state, yet every decomposition requires a group with arbitrarily many
+spins on each side. Four-site equal-time data suffice to rule out
+separate sides in this family. Even the largest order through which
+each reduction is individually fully separable grows without bound.
+We give a 28-spin numerical control and measurement targets for the two
+legs of DIMPY. The material test requires additional calibrated data.
+\end{abstract}
+\maketitle
+
+\section{A question about a partition}
+
+Divide a system of $N$ spin halves into two prescribed sets $A$ and $B$.
+A chain-only explanation of a ladder can mix arbitrary quantum states of
+leg $A$ with arbitrary quantum states of leg $B$, using shared classical
+information. Suppose an experiment excludes all such explanations.
+Could it still be enough for each quantum group to visit just one site
+on one of the legs? Entanglement depth alone cannot answer this.
+A state entirely on $A$ could have very large depth.
+
+Use a pure product ensemble for the density operator. In each term
+there is a partition into factors $G$ and each factor has an arbitrary
+pure state on its sites. Different terms can use different partitions.
+There is no connectivity requirement. For a factor set
+\[
+ b(G)=\min\{|G\cap A|,|G\cap B|\}.
+\]
+Our null hypothesis $\mathcal C_k$ is the existence of such an ensemble
+in which $b(G)\le k$ for every factor, almost surely. The case $k=0$
+is separability across the cut. A violation of $\mathcal C_k$ requires
+positive ensemble weight on terms with a \emph{single} factor having
+at least $k+1$ sites on both sides. The factor and its sites may vary.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.375cm,y=.47cm,font=\small]
+\foreach \j in {0,1,2}{
+ \begin{scope}[xshift=\j*5.03cm]
+ \foreach \i in {0,...,8}{
+  \fill (\i,0) circle (1.5pt);
+  \fill (\i,1.5) circle (1.5pt);
+ }
+ \ifnum\j=0
+  \draw[rounded corners=4pt] (-.55,-.4) rectangle (8.55,.4);
+  \draw[rounded corners=4pt] (-.55,1.1) rectangle (8.55,1.9);
+  \node at (4,-1.3){$b=0$};
+ \fi
+ \ifnum\j=1
+  \draw[rounded corners=3pt] (-.55,1.1)--(3.5,1.1)--(3.5,-.4)--(4.5,-.4)
+       --(4.5,1.1)--(8.55,1.1)--(8.55,1.9)--(-.55,1.9)--cycle;
+  \node at (4,-1.3){$b=1$};
+ \fi
+ \ifnum\j=2
+  \draw[rounded corners=4pt] (1.5,-.4) rectangle (4.5,1.9);
+  \node at (4,-1.3){$b=3$};
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The count on the less occupied side. Each outline represents
+one factor. Unmarked sites can be singletons. The middle group contains
+more spins than the group on the right.}
+\label{fig:groups}
+\end{figure}
+
+Fisher-information tests for entanglement depth, partitions and
+correlations have been developed in
+Refs.~\cite{hyllus,gessner,ren}. Spectral access through dynamic
+susceptibilities and scattering is discussed in
+Refs.~\cite{hauke,scheie,tutorial}. Here the restriction is on how
+each factor intersects a \emph{fixed physical cut}. We allow either side
+to contain arbitrarily many sites, even within a single factor. This
+differs from imposing an upper bound on the number of spins in a
+factor or a lower bound on the number of factors. The $k=0$ comparison
+is the sum and difference test discussed in Ref.~\cite{ladder}.
+
+\section{A sharp two-channel inequality}
+
+Choose $p$ orthogonal spin axes, $1\le p\le3$, and phases $\theta_i$.
+Write $h_{i1}=\cos\theta_i$, $h_{i2}=\sin\theta_i$. Set
+$\eta_i=1$ on $A$ and $-1$ on $B$. In units with $\hbar=1$, define
+\[
+ D_{\alpha r}=\sum_i \eta_i h_{ir} S_i^\alpha,\qquad
+ U_{\alpha r}=\sum_i h_{ir} S_i^\alpha.
+\]
+For a Hermitian $X$, the quantum Fisher information $F_\rho(X)$
+is normalized to $4\Var_\rho X$ in a pure state. In a spectral basis
+of $\rho$ with populations $p_i$ it is
+\[
+ 2\sum_{i,j:\ p_i+p_j>0}
+ \frac{(p_i-p_j)^2}{p_i+p_j}|X_{ij}|^2.
+\]
+Our observable is
+\begin{equation}\label{eq:contrast}
+ \Delta_p=\frac1{pN}\sum_{\alpha=1}^p\sum_{r=1}^2
+ \big[F_\rho(D_{\alpha r})-4\Var_\rho(U_{\alpha r})\big].
+\end{equation}
+Replacing a variance by its second moment gives a conservative lower
+estimate of $\Delta_p$. For scattering one may also average matched
+instances of \eqref{eq:contrast} with nonnegative weights summing to one.
+
+\begin{theorem}\label{thm:cut}
+For $k\ge0$, the supremum of $\Delta_p$ on $\mathcal C_k$, uniform
+over system size and phases, is $B_p(k)$. All three bounds vanish at
+zero. For $k\ge1$ they are
+\[
+ B_1(k)=4k,\qquad B_2(k)=2k,\qquad
+ B_3(k)=\begin{cases}2&k=1,\\4k/3&k\ge2.\end{cases}
+\]
+Thus a lower bound strictly larger than two for either of the last two
+contrasts forces a common factor containing two sites of $A$ and two
+of $B$. For the three-axis contrast, exceeding $8/3$ forces three on
+each side.
+\end{theorem}
+
+\subsection{Centering a single spin}
+A difficulty is that the pure states in an optimal product ensemble
+need not inherit any symmetry of the mixture. The following observation
+allows local polarizations of either sign.
+
+\begin{lemma}\label{lem:centering}
+For a qubit $i$ and an arbitrary second system in any joint state
+$\rho$, there exists a state $\omega$ on the same systems such that
+for every spin direction $\alpha$ and every Hermitian $Y$ on the
+second system,
+\[
+ \Tr(\omega S_i^\alpha Y)=
+ \Tr(\rho S_i^\alpha Y)-\Tr(\rho S_i^\alpha)\Tr(\rho Y).
+\]
+One state works simultaneously for all these observables.
+\end{lemma}
+\begin{proof}
+Purify and include the extra system on the second side. In a Schmidt
+basis write the pure vector as
+$\sqrt{\lambda}\ket{\uparrow u}+\sqrt{1-\lambda}\ket{\downarrow v}$.
+A product vector is immediate by replacing the qubit by $\id/2$.
+Otherwise put $t=2\sqrt{\lambda(1-\lambda)}$ and replace both Schmidt
+coefficients by $1/\sqrt2$. In the resulting vector the uncentered
+$x,y$ correlations with $Y$ become the desired connected correlations
+upon multiplication by $t$. For $z$ the multiplier is $t^2$, as the
+centered expectation is
+$\lambda(1-\lambda)(\bra{u}Y\ket{u}-\bra{v}Y\ket{v})$.
+Apply to the qubit the random Pauli operations $I,X,Y_{\rm P},Z$ with
+respective probabilities
+\[
+ \tfrac14(1+t)^2,\quad \tfrac14(1-t^2),\quad
+ \tfrac14(1-t^2),\quad \tfrac14(1-t)^2 .
+\]
+Here $Y_{\rm P}$ denotes the Pauli matrix. This channel has exactly
+the three multipliers. Linearity gives all directions, and tracing
+out the purifying system preserves the identities.
+\end{proof}
+
+\subsection{Proof of the bounds}
+Consider one pure product term. Variances add over its factors. On a
+factor with side counts $a\ge b>0$ the difference of the two variance
+sums, before multiplying by $4/(pN)$, is
+\begin{equation}\label{eq:cov}
+ -4\sum_{i\ {\rm on\ smaller\ side}}\sum_{j\ {\rm opposite}}
+   c_{ij}\sum_{\alpha=1}^p\Cov(S_i^\alpha,S_j^\alpha),
+ \qquad c_{ij}=\cos(\theta_i-\theta_j).
+\end{equation}
+For a fixed $i$, Lemma~\ref{lem:centering} converts the connected
+expectations into ordinary ones. To bound this row from above
+we may maximize independently over $c_{ij}=\pm1$ by linearity.
+
+For one axis the negative sum in that row, before multiplying by four,
+is at most $a/4$. For two axes choose $x,y$ and remove the minus
+signs by local rotations of individual opposite sites about $z$.
+The exchange operator is off-diagonal in the spin at $i$ with blocks
+$J^+/2,J^-/2$ where $\bj$ sums the $a$ opposite spins. Its norm is at
+most $(a+1)/4$, since the ladder matrix element in any spin-$s$
+sector is at most $s+1/2$.
+
+For three axes let $l$ of the signs be positive. Coupling the qubit
+to those spins gives a scalar product at least $-(l+2)/4$. Indeed
+when their spin is $s$ the lower bound is $-(s+1)/2$. Each remaining
+negative sign costs at most $1/4$, the upper eigenvalue of a pair dot
+product. This gives $(a+2)/4$ as the three-axis bound for the negative
+row sum. No assumption about simultaneous attainment is needed.
+
+Consequently \eqref{eq:cov} is at most $b(a+p-1)$. Dividing by the
+factor size, maximize
+\[
+ \frac4p\,\frac{b(a+p-1)}{a+b},\qquad 1\le b\le k,\quad a\ge b .
+\]
+For $p=1,2$ the fraction following $4/p$ is at most
+$b$. For $p=3$ it is at most $b$ for $b\ge2$, and at most $3/2$ for
+$b=1$. Factors on one side contribute zero. Take the site-weighted
+average over the factors. Convexity of quantum Fisher information and
+concavity of variance give the same bound after mixing.
+
+\subsection{Sharpness}
+For $k=0$ a product of single spins has zero contrast. For $k\ge1$
+take all phases zero and side sizes $a,k$. For $p=1,2$ prepare the
+equal superposition of all spins on one side up along $x$ and those
+on the other side down, and its global reverse. Take $a+k>2$.
+The connected correlations across the cut are $-1/4$ along $x$
+and zero along $y$. Letting $a$ grow gives $4k/p$.
+
+For $p=3,k=1$ a singlet attains two. For $p=3,k\ge2$, use maximal side
+spins $a/2,k/2$, coupled to total spin $(a-k)/2$ with magnetic quantum
+number zero. Take $a-k$ even. Both side means vanish by the symmetries
+of this vector, and the dot product of the two side spins is
+$-k(a+2)/4$. Let $a$ grow. These examples prove sharpness also when
+second moments are used. One may make the sides equally large by
+taking the product with a reflected copy. This concludes the proof
+of Theorem~\ref{thm:cut}.
+
+\begin{remark}
+For a common spin response with normalized eigenvalues
+$\lambda_1\ge\lambda_2\ge\lambda_3\ge0$, an upper bound is
+$(\lambda_1-\lambda_2)B_1+2(\lambda_2-\lambda_3)B_2+3\lambda_3 B_3$
+by decomposing the response in its principal axes. The separate
+extremizers need not agree.
+\end{remark}
+
+\section{How much structure can all triples miss?}\label{sec:example}
+
+Here order counts the support of \emph{equal-time correlators}. Order
+$r$ data consist of the expectation values of all operators supported
+on at most $r$ sites. Linear combinations can involve the whole system.
+Higher moments are charged according to the support of the terms in
+their expansion. This convention makes no assertion about the number
+of detector settings or the complexity of a joint measurement.
+
+\begin{theorem}\label{thm:hide}
+Take $a=6m+2$ sites on each side, $m\ge2$ an integer. There is a
+full-rank thermal state $\rho_a$ with the following properties.
+\begin{enumerate}
+\item Every product ensemble needs positive weight on a factor with
+at least $m+1$ sites on each side. A contrast at one momentum suffices.
+\item One fully separable state reproduces \emph{all} reductions of
+$\rho_a$ on up to three sites simultaneously.
+\item Four is the minimum order of equal-time correlators that can
+exclude $\mathcal C_0$. An explicit fourth-order statistic suffices.
+\item For every fixed $k$ and sufficiently large $a$, every $k$-site
+reduction of $\rho_a$ is itself fully separable.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The state and the spectrum}
+Let $\ba,\bb$ be the total spins on the two sides. In the two symmetric
+spaces of spin $a/2$, couple them to the unique singlet $\ket G$.
+Such collective singlets arise in two-sublattice spin models
+\cite{ding}. Put $P=\ket G\bra G$, $d=4^a$, $q=2/(3d)$, and
+\[
+ \rho_a=P/3+q\id.
+\]
+At any chosen positive temperature this is a Gibbs state of
+$H=E(\id-P)$ when $E/(k_{\rm B}T)=\log(1+d/2)$. We use this explicit
+many-body projector to give a spectroscopic control. No short-range
+exchange realization is assumed.
+
+Set all phases to zero. For any Cartesian component $\alpha$,
+$(A^\alpha+B^\alpha)\ket G=0$. Also
+$\avg{(\ba-\bb)^2}_G=a(a+2)$, with vanishing vector mean.
+Dividing by $N=2a$, the spectral mass at the nonzero gap, counting
+both energy signs once, for one difference component is
+\[
+ O=\frac{a+2}{6}(1/3+2q).
+\]
+The sum component has total second moment per spin $V=1/6$, entirely
+elastic. The Fisher filter at the gap is
+$(1/3)^2/(1/3+2q)^2$, by the ratio of the two level populations.
+In particular
+\begin{equation}\label{eq:family}
+ \Delta_3=\frac{2(a+2)}{9(1+4/4^a)}-\frac23>\frac{4m}{3}.
+\end{equation}
+To see the strict inequality, omitting $4/4^a$ leaves a margin $2/9$,
+and $4(a+2)<4^a$. Theorem~\ref{thm:cut} gives the first assertion.
+The static sum means vanish, so including all elastic weight does
+not reduce this particular contrast.
+
+\subsection{A common fully separable alternative}
+In $\rho_a$, the dot product for two distinct sites is $1/12$ on
+the same side and $-(a+2)/(12a)$ across the cut. The first value
+follows from permutation symmetry in $G$. The second follows from
+$\avg{\ba\cdot\bb}_G=-a(a+2)/4$.
+
+Consider the following mixture of product preparations.
+\begin{enumerate}
+\item With probability $1/3$, draw a uniform unit vector $u$ on the
+sphere. Align the spins on $A$ along $u$ and those on $B$ along $-u$.
+\item With probability $2/3$, choose a uniform perfect matching
+between the two sides. For each matched pair independently draw a
+uniform direction and align its two spins oppositely.
+\end{enumerate}
+The second preparation contributes zero dot product within either
+side and $-1/(4a)$ across it, before the mixture weight. Thus both
+dot products agree with those of $\rho_a$. Both states are invariant
+under simultaneous rotations, so this gives equality of all two-site
+reductions. Both are time reversal invariant, so all products of
+Pauli operators on an odd number of distinct sites have mean zero.
+Expansion in the Pauli basis proves equality through order three.
+In particular measuring every triple, with no errors, would still
+leave an explanation with no entanglement at all.
+
+\subsection{An order-four witness}
+Write $X=\ba^2+\bb^2$, $\bj=\ba+\bb$ and consider
+\begin{equation}\label{eq:four}
+ W=X\left(\bj^2-\frac{2X}{a+2}\right).
+\end{equation}
+The factors commute. On a state separable across the two sides the
+mean of $W$ is nonnegative. Indeed resolve the two local total spins
+$j,l$ by projectors. This leaves the expectation unchanged because
+the projectors commute with $W$, and conditional states remain
+separable across the cut. For a product state in a sector,
+\[
+ \avg{\bj^2}\ge j(j+1)+l(l+1)-2jl
+ \ge j+l\ge\frac{2}{a+2}\,[j(j+1)+l(l+1)] .
+\]
+Here $j,l\le a/2$ and $X$ is a nonnegative scalar. Mixing proves the
+claim for all of $\mathcal C_0$.
+
+On $G$ we have $X=a(a+2)/2$ and $\bj^2=0$. In the maximally mixed
+state $\avg{X\ba\cdot\bb}=0$ and $\avg{X^2}=3a^2-3a/4$.
+For the latter identity, expand the two squared side spins. Only
+repeated pairs survive in the variance, with mean squared pair dot
+product $3/16$. Therefore
+\[
+ \Tr(\rho_a W)=-\frac{a^2(a-1)(a-7)}{6(a+2)}<0.
+\]
+Every term in \eqref{eq:four} has order at most four. The common
+alternative proves minimality. The result concerns statistics
+assembled across the system. There need not be any entangled
+four-site reduction.
+
+A single collective measurement may encode this fourth-order
+information. For example, the commuting operators $X,\bj^2$ have
+rational spectra, so a resolved outcome of $X+\sqrt2\,\bj^2$ determines
+both eigenvalues. Its full distribution suffices to compute
+$\avg W$, although its mean alone is of order two.
+
+\subsection{Individual reductions of growing size}
+The last assertion of Theorem~\ref{thm:hide} has a different quantifier.
+Each small reduction may have its own product ensemble. To give an
+explicit range, we adapt the coherent-state argument behind finite
+quantum de Finetti estimates~\cite{defin}.
+
+\begin{proposition}\label{prop:small}
+All $k$-site reductions of $\rho_a$ are fully separable if $k\le a$ and
+\begin{equation}\label{eq:ball}
+ k\sqrt{2^{k+1}(4^k-1)}\le2(a+1-k).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Keep $r$ sites on $A$ and $s=k-r$ on $B$. Let $R$ be the corresponding
+reduction of $P$. For independent normalized qubit vectors $u,v$ with
+uniform directions, let $K$ be the vector $u^{\otimes r}v^{\otimes s}$
+on the kept sites, and $L=u^{\otimes(a-r)}v^{\otimes(a-s)}$ on the
+discarded sites. We suppress tensor symbols between the two sides.
+Define
+\[
+ w=(I\otimes\bra L)\ket G,\qquad
+ z=\ket K\bra{K,L}G\rangle,\qquad
+ \alpha=\frac{(a-r+1)(a-s+1)}{(a+1)^2},
+\]
+where $\bra{K,L}G\rangle$ denotes the overlap with $K\otimes L$.
+Integrate using the product probability measure multiplied by
+$(a-r+1)(a-s+1)$. The average of a uniform qubit projector to
+tensor power $j$ is the symmetric projector divided by $j+1$,
+by rotation invariance and trace. Thus
+\[
+ \int ww^\dagger=R,\qquad
+ \int zz^\dagger=\alpha S,\qquad
+ \int zw^\dagger=\alpha R,
+\]
+where $S$ is a normalized mixture of the product projectors
+$\ket K\bra K$. For the third identity take the partial trace of
+$\ket{K,L}\bra{K,L}P$ before integrating, then use the two full
+symmetric projectors. It follows that
+\[
+ (1-\alpha)T=\int(w-z)(w-z)^\dagger
+             =(1-2\alpha)R+\alpha S
+\]
+for a density operator $T$ if $k>0$. Consequently
+$\|R-S\|_2\le\sqrt2(1-\alpha)/\alpha\le\sqrt2\,k/(a+1-k)$
+in Hilbert--Schmidt norm, since $\|R-T\|_2\le\sqrt2$.
+
+Write the noisy reduction as
+\[
+ \frac13 S+\frac23\left(\frac I{2^k}+\frac12(R-S)\right).
+\]
+For a trace-one operator with Pauli expansion
+$2^{-k}(I+\sum_{L\ne I} t_L L)$, it suffices that
+$\sum_{L\ne I}|t_L|\le1$ for full separability. Each
+$(I\pm L)/2^k$ is diagonal in a product basis. For the operator in
+parentheses, Cauchy--Schwarz and Pauli orthogonality bound this sum by
+$\tfrac12\sqrt{(4^k-1)2^k}\,\|R-S\|_2$. Equation~\eqref{eq:ball}
+finishes the proof.
+\end{proof}
+
+For example, at $a=194$ the contrast forces at least 33 sites of each
+side in one factor. All four-site reductions are fully separable.
+Collectively these reductions still exclude separate sides. At
+$a=2048$ the corresponding guarantees are 342 sites on each side
+and full separability of all five-site reductions.
+
+\section{A measurement protocol}\label{sec:observations}
+
+For an equilibrium specimen assume that the spin response is on the
+specified spin Hilbert space. For a Hermitian probe $D$, sum its
+second-moment spectrum over the two energy signs into absolute energy.
+Each line then carries the factor
+$\tanh^2(|E|/(2k_{\rm B}T))$ in $F_\rho(D)/4$, as follows from the
+population ratio. For complex Fourier modes sum the two quadratures,
+equivalently averaging opposite momenta. Use the same normalized
+momentum kernel, spin components and scale for the two channels.
+
+Let $O$ now be a lower bound on the observed difference mass per spin,
+averaged over axes, at true absolute energies at least $E_*$. Let $V$
+be an upper bound on the observed sum mass in the same units. Assume
+the entire sum mass, including static, elastic and quasielastic
+contributions, is bounded by $(1+t)V$. Let $g$ convert measured units
+to physical units per spin, $T\le T_{\max}$ and put
+$f=\tanh^2(E_*/(2k_{\rm B}T_{\max}))$. Then
+\[
+ \Delta_p\ge 4g[fO-(1+t)V].
+\]
+The sign test for crossing the partition needs no absolute gain.
+A count generally does. On a spin-half ladder the full normalized
+reciprocal-period average of the two unfiltered masses together is
+$1/2$ in physical units. Fourier orthogonality cancels distinct
+columns and the sum cancels the rung cross terms. This uses the
+same spin response throughout the period. Thus an upper bound $R$
+on the full sum in measured units gives $g\ge1/(2R)$. It must cover
+unmeasured weight. A sufficient test of $\mathcal C_k$ is
+\begin{equation}\label{eq:test}
+ \frac OR>\frac{B_p(k)/2+(1+t)V/R}{f}.
+\end{equation}
+The left side can exceed one because $O$ uses a normalized local
+momentum average, while $R$ bounds a full-period average. In
+particular $R$ cannot be inferred by setting a partial integral
+equal to the sum rule.
+
+For a joint response fit the tail condition must hold for each actual
+admissible pair of masses. More precisely, let $o$ be the true selected
+difference mass and $v$ the true observed sum mass. The program minimizes
+$fo-(1+t)v$ over their simultaneous constraints. This calculation requires
+unseen sum mass at most $t v$, including when a response constraint
+forces $v$ well below its individual upper limit. All response bounds
+and the coherent contribution must concern those same windows. If the
+only information is a fixed upper limit $(1+t)V$ on the total sum
+mass, retain that fixed subtraction as in \eqref{eq:test}. In that
+case a joint fit cannot replace $V$ in the subtraction by a smaller
+$v$.
+
+\subsection{A numerical control}
+Use $a=14$ in Section~\ref{sec:example}, $T=0.30$ K, zero momentum
+along the two rows and $p=3$. Then $E=k_{\rm B}T\log(134217729)$
+exceeds $0.48$ meV, using $k_{\rm B}\ge0.086173$ meV/K.
+The exact odd gap mass is $67108865/75497472$ and the even mass is
+$1/6$. At a gain of $1/1000$ take the deliberately wider reported
+intervals $[880,910]$ and $[160,172]$ respectively. Use $R=500$,
+$t=0.05$ and $E_*=0.48$ meV. The lower contrast is still
+$2.7975998$ or larger. It forces three sites of each side, allowing any
+number of partners on the other side. This is a simulated input.
+
+\subsection{A proposed ladder experiment}
+For DIMPY, exchange-odd and exchange-even spectra have been separated
+experimentally~\cite{channels}. The existing two uncalibrated peak
+constraints in Ref.~\cite{ladder} allow a leg-separable completion.
+They do not supply $O,V,R$ for \eqref{eq:test}. For a new measurement
+use the two distinct rung vectors to match the chain momentum near
+$\pi$. Correct the polarization response and bound coherent interference
+before treating the channels as separated. The relative-channel
+calculation in the software also accepts bounds on mixing coefficients
+and on the coherent contribution. Every allowance must include
+resolution tails, background subtraction and calibration drift. In
+particular a detector energy cut need not be a true energy floor.
+
+\begin{table}[ht]
+\centering\small
+\caption{Sufficient lower limits on $O/R$ for a matched three-axis
+trace. Strictly exceed the entry. We assume $E_*=0.25$ meV,
+$V/R=0.20$ and $t=0.20$. These are design settings.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Spin temperature ceiling & One per side & Two per side & Three per side\\
+\midrule
+$70$ mK &0.240001&1.240001&1.573334\\
+$0.50$ K &0.242918&1.255075&1.592460\\
+$1.50$ K &0.429642&2.219816&2.816541\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If only a single spin component can be matched, the second threshold
+must use $B_1(1)=4$. For two equal matched components it returns to
+two. A change in the component weights with energy can invalidate
+the calculation. A finite momentum acceptance can be included by
+matching a nonnegative normalized kernel rather than its center.
+
+\section{Reproduction and scope}
+From the Quantum Ruler release~\cite{code} the following commands
+need only the Python standard library.
+\begin{verbatim}
+python3 -S -m quantum_ruler verify examples/cut.json reports/cut.json
+python3 -S -m quantum_ruler cut-family --m 32
+python3 -S -m quantum_ruler cut-target --each 3 --axes 3 \
+  --temperature .07 --energy .25 --even .20 --tail .20
+\end{verbatim}
+The report contains rational multipliers for the intensity bounds.
+The thermal weight is rounded down by a positive Taylor sum
+for $\exp(E_*/k_{\rm B}T_{\max})$, with the argument capped at 32
+and $k_{\rm B}$ rounded up to $0.086174$ meV/K. The count uses strict
+inequalities before rounding for display.
+
+The count constrains preparations of the whole state. It does not
+locate a distinguished rectangle, identify a reduced entangled pair,
+or determine a distillation rate. The family in
+Theorem~\ref{thm:hide} separates these questions without a material fit.
+The proposed application to a particular crystal requires the
+calibrations described above.
+
+\smallskip
+\noindent\textbf{Disclosure.} The derivations, numerical controls and
+software were developed with AI assistance. This preprint presents
+tests for independent scrutiny. No new beam experiment, external
+peer review or claim of priority is implied.
+
+\begin{thebibliography}{99}
+\bibitem{hyllus} P. Hyllus et al., Fisher information and multiparticle
+entanglement, \arx{1006.4366}.
+\bibitem{gessner} M. Gessner, L. Pezz\`e and A. Smerzi,
+Efficient entanglement criteria for discrete, continuous, and hybrid
+variables, \arx{1608.02421}.
+\bibitem{ren} Z. Ren, W. Li, A. Smerzi and M. Gessner, Metrological
+detection of multipartite entanglement from Young diagrams,
+\arx{2012.03862}.
+\bibitem{hauke} P. Hauke, M. Heyl, L. Tagliacozzo and P. Zoller,
+Measuring multipartite entanglement via dynamic susceptibilities,
+\arx{1509.01739}.
+\bibitem{scheie} A. Scheie et al., Witnessing entanglement in quantum
+magnets using neutron scattering, \arx{2102.08376}.
+\bibitem{tutorial} A. Scheie, P. Laurell, W. Simeth, E. Dagotto and
+D. A. Tennant, Tutorial on extracting entanglement
+signatures from neutron spectroscopy, \arx{2409.15249}.
+\bibitem{ladder} N. Abdul-Hadi,
+\href{https://github.com/nazeeh111/quantum-ruler/blob/v0.6.0/docs/quantum-ruler.pdf}{Nearest-neighbor
+concurrence and a 193-rung bound on entanglement structure in a spin
+ladder}, Quantum Ruler 0.6.0 (2026).
+\bibitem{ding} W. Ding, N. E. Bonesteel and K. Yang, Block entanglement
+entropy of ground states with long-range magnetic order,
+\arx{0803.0013}.
+\bibitem{defin} M. Christandl, R. Koenig, G. Mitchison and R. Renner,
+One-and-a-half quantum de Finetti theorems, \arx{quant-ph/0602130}.
+\bibitem{channels} D. Schmidiger et al., Symmetric and asymmetric
+excitations of a strong-leg quantum spin ladder, \arx{1306.1671}.
+\bibitem{code} Quantum Ruler contributors,
+\href{https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.7.0}{Quantum Ruler, version 0.7.0}.
+Source, proofs and atlas (2027).
+\end{thebibliography}
+\end{document}

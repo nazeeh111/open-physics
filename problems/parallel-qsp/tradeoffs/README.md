@@ -32,6 +32,12 @@ $$
 
 The [many-factor proof](manyreal/README.md) also covers degrees between multiples of $k$ with the two adjacent group sizes. For unrestricted $W$, the [lower construction](game/README.md) improves the factor accompanying $q^{h_k}$ to $(66.43)^{k/4}\exp(-O(1+k\log(q)/q))$ for $q\ge6$. The upper bracket of 68 in that paper concerns one family.
 
+### Which roots matter?
+
+At amplitude degree 64, two exchanges lower the cost of splitting the uniform midpoint quantiles from 16.737049 to 1.210205. [Try the allocation](quantiles/README.md). The same study proves when the cost per factor is bounded as degree grows. It includes an example showing why a good counting rule sometimes needs a further exchange near an endpoint.
+
+For real roots the [effective count](effective/README.md) can replace the degree in several bounds. For general complex roots the [corresponding estimates](compression/README.md) give a power below one for two factors, and the sharp square-root order when only a fixed number of roots are nearby and the rest have modulus at least a specified radius. The [worked examples](START.md#which-roots-matter) explain the limits of using a real surrogate.
+
 ## Three ways to try it
 
 - **Start with roots.** [Run one command](factor/README.md) on the five-location example. The certified minimum under the count restriction is about **4.31414**. A cyclic assignment at the same degree costs about **10,312.97**. [Check both values by a second calculation](factor/WINDOW.md).
@@ -44,6 +50,14 @@ Start with the [seven-page illustrated guide](guide/guide.pdf). It follows the s
 
 | Question | Result | Check it |
 | --- | --- | --- |
+| When can each factor cost a constant? | [Quantiles and samples](quantiles/quantiles.pdf) · For quantiles the bound per factor is independent of degree. An optional search handles count error and endpoint roots. | [Two algorithms](quantiles/README.md) · [Source](quantiles/arxiv/quantiles.tar.gz) |
+| Can few large peaks determine the power? | [Locations of large values](peaks/peaks.pdf) · The sharp powers follow with at most seven limiting maxima and a condition at the maximizing endpoints. | [Seven peaks](peaks/README.md) · [Source](peaks/arxiv/peaks.tar.gz) |
+| What about a whole interval of maxima? | [Flat maxima](plateau/plateau.pdf) · Extra roots within the plateau help control isolated peaks under the stated rank or separation hypotheses. | [Density checks](plateau/README.md) · [Source](plateau/arxiv/plateau.tar.gz) |
+| Can the degree exaggerate the cost? | [Distant real roots](effective/effective.pdf) · The sharp power for two factors is one half in a weighted count. The same count controls many factors. | [Three sites](effective/README.md) · [Source](effective/arxiv/effective.tar.gz) |
+| How much do distant complex roots cost? | [Distant complex zeros](compression/compression.pdf) · One exceptional root can force the square-root order attained with a bounded number of exceptions. | [Rational brackets](compression/README.md) · [Source](compression/arxiv/compression.tar.gz) |
+| Can one split work at every added height? | [Variable heights](curves/curves.pdf) · One split works for every common addition to squared distances under the pairwise condition. There are sharp rates for distance budgets. | [All lifts and Lean](curves/README.md) · [Source](curves/arxiv/curves.tar.gz) |
+| Can a real root lie below a nonreal one? | [Small displaced populations](displaced/displaced.pdf) · The two-factor power is one half under local count and height conditions. | [Three lists](displaced/README.md) · [Source](displaced/arxiv/displaced.tar.gz) |
+| What is lost by replacing complex zeros? | [Real replacements](transport/transport.pdf) · The sharp expected log loss approaches log two. Separate optimization can violate a probability constraint. | [Phase example](transport/README.md) · [Source](transport/arxiv/transport.tar.gz) |
 | What happens to the exponent with many slots? | [Many real factors](manyreal/manyreal.pdf) give upper coefficient $1/3$ at growing width and degree. The lower coefficient is $1/4$. | [Finite assignments](manyreal/README.md) · [Source](manyreal/arxiv/manyreal.tar.gz) |
 | How large can the lower bound be? | [A weighted potential game](game/game.pdf) increases the unrestricted lower base from 64 to 66.43. | [Interval checks](game/README.md) · [Source](game/arxiv/game.tar.gz) |
 | How much does distance help? | [One exceptional root](distance/distance.pdf) gives two scales. A different exact sorting rule works for several roots near an endpoint. | [Sorting and Lean](distance/README.md) · [Source](distance/arxiv/distance.tar.gz) |
@@ -146,6 +160,10 @@ The paper also gives a self-contained construction using five harmonic moments. 
 - **Any split.** A [separate construction](paper/rigid.tex) forces a loss of at least $D^c$ for every split of one degree-$D$ polynomial into two nonconstant factors. In particular a cap of $D-1$ can already be costly, however many slots are available.
 
 With [at most four root locations](clusters/clusters.pdf) the unrestricted upper estimate can be replaced by $C^k(1+q)^{h_k}$. The locations can depend on the degree. With [at most $m$ exceptions to a strip](strip/penalty.tex) of half-width $1/\sqrt2$, put $r=\min(m,\lfloor k/2\rfloor)$. For $m\le Ak$ the restricted maximum is between $(2q)^{r(k-r)/k}$ and $C_A^k(1+q)^{r(k-r)/k}$. The strip calculation allows arbitrarily many locations. Both results include nonreal roots.
+
+## Two solvers on the same roots
+
+The [comparison](factor/compare/README.md) checks 34 examples using both proof formats. All 16 heat filters and four other published inputs returned the known optimal counts up to exchanging the two factors. The specialized solver was faster on these heat filters. A [criterion for one split by count](factor/compare/criterion.md) certifies six additional optima after a different first question. It also explains how a true optimum of $9/8$ can evade every proof of that form.
 
 ## Optimizing a particular input
 

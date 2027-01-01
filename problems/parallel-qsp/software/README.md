@@ -4,6 +4,7 @@ Run the commands here from `problems/parallel-qsp/software/`. The programs use t
 
 ## Choose a method
 
+- For two factors with $1+a^2+h\ge 4a^2+2|a|$ at every quadratic $(x-a)^2+h$, try [endpoint ratios](../ratios/). The program `ratio_split.py` combines equal integer scores. Its independent reader certifies the best cost bracket by exact arithmetic. The scores may be arbitrary.
 - For two factors and rational projections and squared heights, the [lift method](../lift/) tries two sorts before branching on counts. It proves exact minimizing allocations on 16 heat filters including one with 2,046 different quadratic factors. The independent reader can also check a sufficient geometric condition for the sharp exponent. Use `--exact` for an optimality claim. The [small window](../lift/other/window.json) exercises interior maxima and resumption.
 
 - For rational real roots just inside both endpoints, try the [slope method](../edges/) when the positive and negative slope totals cancel. It returns a certified bracket for the minimum product of norms and distinguishes slope and norm optimality. Use `--exact` for the latter. A second checker enumerates the two eight-root examples without using a logarithm.

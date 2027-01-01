@@ -1,3 +1,4 @@
+import Saari.Restricted
 import Saari.Clusters
 import Saari.Detector
 import Saari.NewtonContact

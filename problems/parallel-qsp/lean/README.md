@@ -8,9 +8,13 @@ lake build
 lake env lean -DwarningAsError=true Acceptance.lean
 ~~~
 
-The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 177 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
+The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 231 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
 
 ## What the proofs cover
+
+- [Ratio](PQSP/Ratio.lean) proves the interval maximum, the exact factor identity and the dynamic programming certificate on arbitrary lists of quadratics satisfying the stated inequality. Each occurrence can go to either factor. The theorem `continuous_optimum` derives a global minimum from the computed bucket bounds. One concrete two-site example proves squared cost three. Giving the same two sites a common score weakens the lower bound to one. The Lean recurrence uses real arithmetic. The Python reader implements it with common integer denominators.
+
+- [Circles](PQSP/Circles.lean) proves 27 finite steps of the unrestricted argument. These include a median assignment for every list with repetitions, the expected cost of two possible poles without independence, and cancellation of all inner boundary terms on a finite tree. The acceptance module also checks general input types and alternating integral counts. The complex analysis, compactness and existence of the signing for the sharp exponent remain written proofs.
 
 - [Heat](PQSP/Heat.lean) proves the optimum for two balanced factors with paired roots. The theorem `continuous_optimum` compares every allocation on the full interval. It assumes a certificate for the middle endpoint gain, a nonnegative excess over unit cost, positive squared heights, and real projections of magnitude at most one half. The two index sets are independent, so a row may take both members of a pair. The 15 statements include the factorization identity and the proof that the continuous maximum is attained at an endpoint. They do not assume that a candidate is optimal. The approximation error and the number of trials are separate rational calculations in the [benchmark](../lift/).
 

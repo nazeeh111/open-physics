@@ -1,0 +1,92 @@
+\section{A finite geometric test}\label{finite}
+
+The program \texttt{software/boxes.py} checks
+\eqref{aperture} and a sufficient condition for
+\eqref{dom} on rational inputs. It gives the least
+total log width for a prescribed number of bands
+on the finite height list. Theorem~\ref{main}
+requires a condition on an entire sequence.
+
+\subsection{The two sweeps}
+Put $g(x)=\min_w\{D b_w+\kappa|x-t_w|\}$.
+We need $b_a\le g(t_a)$ for each primary entry.
+Sweep the projections from left to right, tracking
+the least $D b_w-\kappa t_w$ seen, and add $\kappa x$.
+Reflect for the other sweep and take the lesser
+value. The two sweeps together cover all ties.
+
+\subsection{Nested requests}
+Each displaced entry of height $b>0$ asks for
+$\lceil3/\delta_0\rceil$ primary occurrences in
+$Q=[jh,(j+1)h)$ as in Section~\ref{setup},
+where the dyadic width satisfies $h\le b<2h$.
+Check that the primary count in $Q$ at heights
+at most $h$ covers all requests in $Q$ and its
+dyadic subintervals. This test is exact for the
+allocation of boxes. The requested intervals
+are disjoint or nested with nested eligibility
+sets, so one can serve them from small to large.
+The total demand in $Q$ uses precisely the
+displaced entries projecting there with height
+below $2h$. For both counts sweep through increasing
+heights, storing cumulative multiplicities in the
+ordered projections.
+
+\subsection{A four-entry illustration}
+For $\kappa=0$ and $D=1$ the request size is
+$19{,}200$. Put $38{,}400$ real roots at zero and
+$19{,}200$ at each of $\pm 1/8$. The four displaced
+roots are specified by
+\[
+   (t,b)=(1/1024,1/512),\quad (1/32,1/16),\quad
+                 (1/8,1/32),\quad (-1/8,1/64).
+\]
+The first two requests are nested and consume the
+whole supply at zero. The other two are disjoint
+from it and from each other. These counts pass the
+test, with equality in the total supply.
+For two height bands, take the singleton $1/512$
+and the interval $[1/64,1/16]$. Their total log
+width is $\log4$. In general, sort the distinct
+heights and cut at the largest adjacent ratios.
+This minimizes the sum of log widths by telescoping.
+
+Keep only the first two displaced roots and
+$19{,}200$ primary roots at zero. The nested
+requests fail, yet \eqref{dom} holds. Indeed
+$(r^2+x^2)/(r^2+(x-t)^2+b^2)\le 1+t^2/b^2$
+by Cauchy--Schwarz. Both entries satisfy $t/b=1/2$,
+so $Z_x(r)\le M_x(r)/7680$.
+
+The program \texttt{software/check.py} compares
+the sweeps and band cuts with direct tests in 400
+cases. It also checks $1{,}318$ contacts of the
+running minimum on dyadic grids, $130$ chord
+comparisons and $54$ instances of the squared
+example of Section~\ref{separation}.
+\subsection{Reproducing Figure~\ref{fig:example}}
+At $u=x/b$ set $a_j=b_j/b$. The plotted quantities
+are
+\[
+  \frac{1}{2m}\sum_{j=1}^m\log(1+u^2/a_j^2),
+       \qquad
+  \frac1m\sum_{j=1}^m\frac{u^2-a_j^2}{(u^2+a_j^2)^2}.
+\]
+The program \texttt{software/plot.py} computes the
+second quantity as a rational and encloses the first
+between rationals. Reduce a log argument to $1\le y\le2$
+by dividing by powers of two. With $z=(y-1)/(y+1)$,
+use the first fifteen terms of the power series of
+$2\operatorname{atanh} z$, with remaining error at most
+$2 z^{31}/(31(1-z^2))$. The same formula at $y=2$
+encloses $\log 2$. These intervals determine every
+plotted coordinate to five decimal places in centimeters.
+
+For the instance in the figure the program verifies
+that the relative error in \eqref{tail} is at most
+$2^{-1156}$. Indeed the denominator lower bound
+can be taken as $b/2$ by
+$\sqrt{1+b^2}\le1+b^2/2$. For $N=2^{24}$ and $m=14$,
+the resulting bound is at most
+$(2/b)(4/b)^m\ee^{-Nb/3}$. The program checks the
+same bounds at six other powers of two.

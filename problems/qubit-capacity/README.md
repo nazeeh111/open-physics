@@ -1,6 +1,6 @@
 # Can two zero-capacity qubit channels transmit together?
 
-[Read the paper](paper/capacity.pdf) · [LaTeX source](paper/capacity.tex) · [Download source archive](paper/capacity-source.tar.gz) · [Lean theorem](checks/goel/Threshold.lean) · [Exact checks](checks/README.md) · [Literature audit](PRIOR.md)
+[Main paper](paper/capacity.pdf) · [Flagged channels](flags/README.md) · [LaTeX source](paper/capacity.tex) · [Download source archive](paper/capacity-source.tar.gz) · [Lean theorem](checks/goel/Threshold.lean) · [Exact checks](checks/README.md) · [Literature audit](PRIOR.md)
 
 A sender has two noisy links. Each accepts one qubit and returns one qubit. Could using the links together transmit unknown quantum states at a positive rate when neither link can do so alone?
 
@@ -40,7 +40,7 @@ python3 -B problems/qubit-capacity/checks/rails.py
 
 This reconstructs the matrices, checks both Sylvester equations exactly and tests the boundary and negative controls. Look for the two fractions above and `All sparse equations and negative controls passed.`
 
-[Run all 14 finite checks](checks/README.md) · [Rebuild the operational proof](checks/goel/README.md) · [Check the local Lean library](lean/README.md)
+[Run all 18 finite checks](checks/README.md) · [Rebuild the operational proof](checks/goel/README.md) · [Check the local Lean library](lean/README.md)
 
 ## What a resolution would take
 
@@ -54,7 +54,15 @@ Consequently any one of the following would suffice for a **yes** answer.
 
 A **no** answer requires ruling out the entire class. Even proving positive solo capacity for every depolarizing channel below one quarter would leave the other Pauli distributions.
 
-## Four routes through the paper
+## When a third output level changes the answer
+
+A separate loss flag lets us ask two questions with exact answers. How much loss rules out communication with every antidegradable helper? How much lets the environment reproduce the receiver? For a depolarized qubit with $t=4/5$ the cutoffs are **$13/48$ and $2/7$**, respectively. Between them even private transmission vanishes with those helpers, yet the channel admits no second equal receiver.
+
+[Read the 18-page companion paper](flags/thresholds.pdf) · [See the two curves and reproduce the cutoffs](flags/README.md)
+
+The proof also gives a closed formula after arbitrary Pauli noise and a one-variable test for any finite flagged mixture of depolarizing channels. The visible flag makes the output three-dimensional in the qubit example. The original pair has only two levels at each output.
+
+## Four routes through the main paper
 
 | Question | Result and scope |
 |---|---|
@@ -64,6 +72,17 @@ A **no** answer requires ruling out the entire class. Even proving positive solo
 | [How complicated must a witness be?](paper/degree.tex) | At the target, no observable involving only Pauli terms on four or fewer sites can violate the quadratic test at any length. [Degree five](paper/degree-finite.tex) is where the uniform partial-transpose certificate fails. This alone gives no physical witness. |
 
 The [spin-zero reduction](paper/partitions.tex) leads to a particularly concrete remaining problem. At sizes $60000j$, the channel is specified by the four-row partition $j(45381,4873,4873,4873)$. Decide whether the maximum coherent information over normalized spin-zero projectors is sublinear in $j$. A [rank-two construction](paper/ranktwo.tex) gives a positive constant for every $j$. A positive rate needs linear growth.
+
+## Four further tests of the solo channel
+
+A useful test must say which inputs or measurements it covers. These companion papers separate the restrictions and link to their own proof checks.
+
+| Question | Answer | Paper |
+|---|---|---|
+| Can two product words transmit when all product overlap tests pass? | Yes. Two words of length 3,000 give about $0.000543$ nats of coherent information on a different Pauli channel. A proof covers a whole family near dephasing. | [Product words](words/README.md) · [PDF](words/main.pdf) |
+| Can a stabilizer code with many local checks work at the target? | Two classes of normalized code projectors are excluded at every length, including codes with arbitrary outer stabilizers on the specified inner blocks. | [Stabilizers](stabilizers/README.md) · [PDF](stabilizers/main.pdf) |
+| How far does the spin-zero reduction go? | On the span of any selection of projected Bell products for a fixed pairing, the coherent information of the normalized projector grows at most as $\sqrt n$. | [Paired inputs](pairs/README.md) · [PDF](pairs/main.pdf) |
+| Does placing one excitation in ever more positions prevent Bell fidelity from falling with the message dimension? | For isometric one-excitation codes on the target channel the optimal score has leading term $2.8061\ldots/d$, uniformly over the number of positions. The unrestricted exponent is still unknown. | [Bell transmission](marks/README.md) · [PDF](marks/main.pdf) |
 
 ## Status and credit
 

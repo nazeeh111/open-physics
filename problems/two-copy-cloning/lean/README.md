@@ -8,7 +8,16 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 1,036 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 1,169 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+## The cycle and the fixed-state comparison
+
+Two modules check different parts of [Optimal states and responses for a two-copy quantum cloning strategy](../paper/decoders.pdf). Together they add 86 theorems and 47 further declarations.
+
+- [WeightedCycle.lean](Cloning/WeightedCycle.lean) proves the weighted six-edge identity, strict positivity for the fourth slot and the accepted-vector comparison from local column expansions and bounds. The lower test takes the six-column overlaps as input. The conversion of the physical gates to those columns, multiplicities and second eigenvalue are in the paper.
+- [ResponseSplit.lean](Cloning/ResponseSplit.lean) derives a mixed-question estimate from equalities of inner products expressing both no-signalling marginals and trace constraints. It combines both mixed and endpoint bounds on the explicit paired state and checks attainment, including at the uniform cubic root. The interpretation of the equalities as channel identities is in the paper.
+
+The consumer applies both modules at the cubic parameter. Their hypotheses concern fixed responses or a fixed input. The comparison with all simultaneous changes remains open.
 
 ## Trace comparisons
 

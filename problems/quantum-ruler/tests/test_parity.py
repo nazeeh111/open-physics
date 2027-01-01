@@ -30,6 +30,47 @@ class ParityTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 parity_report(other, original)
 
+    def test_fixed_even_total_with_destructive_interference(self):
+        data = read_json(Path("examples/even-total.json"))
+        # Weights on |00>, (3|10>-|01>)/sqrt(10), (|10>+3|01>)/sqrt(10), |11>.
+        # An explicit separable decomposition subtracts weight 1/10 of
+        # phase-averaged, unnormalized product projectors. The off-diagonal
+        # cancels and all four residual diagonal entries are nonnegative.
+        a,b,c,d=map(Q,("1",".01",".005",".0005"))
+        q=Q(".015")
+        self.assertEqual(3*(b-c)/10,q/10)
+        self.assertGreater(min(a-Q(1,10),(9*b+c-q)/10,(b+9*c-q)/10,d-q*q/10),0)
+        z=a+b+c+d
+        odd=(a+b)*Q(16,80)/z
+        seen=odd/4
+        total=Q(1,4)-3*(b-c)/(20*z)
+        self.assertTrue(Q(".19")<odd<Q(".21") and seen<Q(".25"))
+        self.assertTrue(Q("1.1")*seen<total<Q(".275"))
+        # The coherent null limits the seen mass v, never the unseen part.
+        correct=parity_report(data)
+        self.assertEqual(correct["status"],"unresolved")
+        self.assertEqual(Q(correct['contrast_lower']),Q('.19')*Q(correct['thermal_floor'])-Q('.275'))
+        parity_report(data,correct)
+        wrong=dict(data,even_tail_ratio_cap=".1")
+        with self.assertRaises(ValueError):
+            parity_report(wrong)
+        del wrong["even_total_upper"]
+        self.assertEqual(parity_report(wrong)["status"],"excluded")
+        with self.assertRaises(ValueError):
+            parity_report(data,parity_report(wrong))
+
+    def test_fixed_even_subtraction_bounds(self):
+        d=dict(self.data,even_tail_ratio_cap=None,even_total_upper='140')
+        cfg=parity_report(d)
+        self.assertEqual(cfg["status"],"excluded")
+        self.assertEqual(cfg['even_total_upper'],'140')
+        parity_report(d,cfg)
+        self.assertEqual(parity_report(dict(d,even_total_upper='1'))['status'],'inconsistent')
+        for x in (-1,False,None,0.0):
+            with self.assertRaises(ValueError):parity_report(dict(d,even_total_upper=x))
+        with self.assertRaises(ValueError):
+            parity_report(d,dict(cfg,test='adverse completion'))
+
     def test_unseen_even_weight(self):
         for e in (None, '2', '10'):
             self.data['even_tail_ratio_cap'] = e

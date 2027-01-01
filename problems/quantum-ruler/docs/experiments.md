@@ -42,7 +42,13 @@ A geometric box with half-widths $(0.025,0.05,0.05)$ around the unrounded center
 3. Cover the low-energy blind region with a second resolution setting. Retain an upper bound on even magnetic elastic weight from polarization analysis or a conservative full residual. Measure a wider energy range and use an independently calibrated sum-rule upper bound for the remaining even tail. A model extrapolation of the missing tail changes the evidence class.
 4. Use 0.07, 0.10 and 1.50 K at zero field to link the archival settings. Add field points across the gap closure near 2.6 T after recalibrating component mixing and allowing elastic magnetization. Predeclare the family of windows and total error rate. Use holdout counts for an adaptively selected window or a simultaneous confidence set covering the search. Publish inconclusive settings.
 
+### Extending the test to a count
+
+A stronger [two-sided test](cut.md) asks whether each global factor could visit at most one or two sites of the other leg. It uses either an absolute scale or a complete upper bound on the average intensity over one reciprocal period. The one-component, two-component and three-component thresholds differ. The [interactive test](https://nazeeh111.github.io/quantum-ruler/#both-sides) includes a simulated control where single-site, pair and triple measurements all have a common fully separable explanation.
+
 ### Relative file contract
+
+An actual tail ratio is a pointwise constraint in a joint fit. For every possible seen even mass $v$ the missing mass must be at most $tv$. If an experiment bounds only the total at $U$, use `even_tail_ratio_cap: null` and `even_total_upper` with this fixed value in the input. See the [coherent two-spin counterexample](cut.md#a-total-ceiling-and-a-missing-fraction-have-different-meanings).
 
 [relative.json](../examples/relative.json) uses two unknown nonnegative masses $(O,V)$ in common symmetrized units. Set each response interval to the extrema for those entire masses. Subdivide outside the program or use the full response model when the kernel varies. Other contributions must be included in the uncertainty intervals. One endpoint of the observed interval can be null for a one-sided limit. The program minimizes the signed contrast over the response relaxation. When the signed objective is unbounded below the program verifies a nonpositive completion instead. A null tail cap in JSON requests a consistency check only. The example returns a lower contrast above 59.60 in its arbitrary units. Its numbers are a design demonstration.
 

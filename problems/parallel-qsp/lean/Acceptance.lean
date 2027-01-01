@@ -355,3 +355,165 @@ example : ⌈73780 * (3758112881/(3758096384:ℝ))^2⌉₊ = 73781 :=
 #print axioms PQSP.Heat.optimal
 #check PQSP.Heat.continuous_optimum
 #print axioms PQSP.Heat.continuous_optimum
+
+#check PQSP.Circles.median_exists
+#print axioms PQSP.Circles.median_exists
+#check PQSP.Circles.median_slopes
+#print axioms PQSP.Circles.median_slopes
+#check PQSP.Circles.median_gain
+#print axioms PQSP.Circles.median_gain
+#check PQSP.Circles.two_poles
+#print axioms PQSP.Circles.two_poles
+#check PQSP.Circles.order_bound
+#print axioms PQSP.Circles.order_bound
+#check PQSP.Circles.pay_reference
+#print axioms PQSP.Circles.pay_reference
+#check PQSP.Circles.absorb_sample
+#print axioms PQSP.Circles.absorb_sample
+#check PQSP.Circles.outer_bound
+#print axioms PQSP.Circles.outer_bound
+#check PQSP.Circles.inner_bound
+#print axioms PQSP.Circles.inner_bound
+#check PQSP.Circles.regional_estimate
+#print axioms PQSP.Circles.regional_estimate
+#check PQSP.Circles.inward_flux
+#print axioms PQSP.Circles.inward_flux
+#check PQSP.Circles.link_charge
+#print axioms PQSP.Circles.link_charge
+#check PQSP.Circles.flux_sum
+#print axioms PQSP.Circles.flux_sum
+#check PQSP.Circles.telescope
+#print axioms PQSP.Circles.telescope
+#check PQSP.Circles.link_to_region
+#print axioms PQSP.Circles.link_to_region
+#check PQSP.Circles.separated_maxima
+#print axioms PQSP.Circles.separated_maxima
+#check PQSP.Circles.choose_moment
+#print axioms PQSP.Circles.choose_moment
+#check PQSP.Circles.vertical_groups
+#print axioms PQSP.Circles.vertical_groups
+#check PQSP.Circles.step_choice
+#print axioms PQSP.Circles.step_choice
+#check PQSP.Circles.path_range
+#print axioms PQSP.Circles.path_range
+#check PQSP.Circles.path_step
+#print axioms PQSP.Circles.path_step
+#check PQSP.Circles.weighted_shell
+#print axioms PQSP.Circles.weighted_shell
+#check PQSP.Circles.gap_separation
+#print axioms PQSP.Circles.gap_separation
+#check PQSP.Circles.gaps_disjoint
+#print axioms PQSP.Circles.gaps_disjoint
+#check PQSP.Circles.interpolation_variance
+#print axioms PQSP.Circles.interpolation_variance
+#check PQSP.Circles.amplitude_bound
+#print axioms PQSP.Circles.amplitude_bound
+#check PQSP.Circles.measurement_rescaling
+#print axioms PQSP.Circles.measurement_rescaling
+
+-- Exercise the quantifiers on arbitrary finite input types.
+section
+open PQSP.Circles Finset
+variable {α : Type*}
+
+example (s : Finset α) (hs : s.Nonempty) (x : α → ℝ) (d : ℝ) (h : |d| ≤ 1/10) :
+    ∃ c ∈ s.image x, ∃ w : α → ℝ, (∀ i ∈ s, |w i| ≤ 1) ∧
+     (∑ i ∈ s, w i) = s.card * d ∧
+      s.card * d * c + 2/5 * ∑ i ∈ s, |x i - c| ≤ ∑ i ∈ s, w i * x i :=
+  median_gain s hs x d h
+
+example [Fintype α] [DecidableEq α] (parent : α → α) (root : α)
+    (a b cost e : α → ℝ) (h : a root = 0)
+    (hloc : ∀ i, a i - (∑ j ∈ kids parent root i, a j) + cost i ≤
+             b i - (∑ j ∈ kids parent root i, b j) + e i) :
+    ∑ i, cost i ≤ b root + ∑ i, e i :=
+  telescope parent root a b cost e h hloc
+
+example : ∀ j : ℕ, 0 ≤ path 1 (-1) j ∧ path 1 (-1) j ≤ 1 :=
+  path_range 1 (-1) 1 (by decide) (by decide) (by decide) (by decide)
+
+example (x y n u v a b e : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (fx : x ≤ Real.exp u) (fy : y ≤ Real.exp v)
+    (tx : 2*u ≤ 1+a) (ty : 2*v ≤ 1-b)
+    (h : a-b ≤ Real.log n + e) :
+    x*y ≤ Real.exp (1+(Real.log n + e)/2) :=
+  amplitude_bound hx hy fx fy tx ty h
+end
+
+#check PQSP.Ratio.term_nonneg
+#print axioms PQSP.Ratio.term_nonneg
+#check PQSP.Ratio.end_pos
+#print axioms PQSP.Ratio.end_pos
+#check PQSP.Ratio.harmonic_bound
+#print axioms PQSP.Ratio.harmonic_bound
+#check PQSP.Ratio.log_interpolate
+#print axioms PQSP.Ratio.log_interpolate
+#check PQSP.Ratio.value_nonneg
+#print axioms PQSP.Ratio.value_nonneg
+#check PQSP.Ratio.edge_pos
+#print axioms PQSP.Ratio.edge_pos
+#check PQSP.Ratio.value_log
+#print axioms PQSP.Ratio.value_log
+#check PQSP.Ratio.peak_pos
+#print axioms PQSP.Ratio.peak_pos
+#check PQSP.Ratio.norm_on_interval
+#print axioms PQSP.Ratio.norm_on_interval
+#check PQSP.Ratio.identity
+#print axioms PQSP.Ratio.identity
+#check PQSP.Ratio.balance
+#print axioms PQSP.Ratio.balance
+#check PQSP.Ratio.ratio_pos
+#print axioms PQSP.Ratio.ratio_pos
+#check PQSP.Ratio.ratio_deal
+#print axioms PQSP.Ratio.ratio_deal
+#check PQSP.Ratio.ratio_cons
+#print axioms PQSP.Ratio.ratio_cons
+#check PQSP.Ratio.peak_formula
+#print axioms PQSP.Ratio.peak_formula
+#check PQSP.Ratio.price_formula
+#print axioms PQSP.Ratio.price_formula
+#check PQSP.Ratio.keep_left
+#print axioms PQSP.Ratio.keep_left
+#check PQSP.Ratio.keep_right
+#print axioms PQSP.Ratio.keep_right
+#check PQSP.Ratio.keep_stretch
+#print axioms PQSP.Ratio.keep_stretch
+#check PQSP.Ratio.enclosure
+#print axioms PQSP.Ratio.enclosure
+#check PQSP.Ratio.band_bound
+#print axioms PQSP.Ratio.band_bound
+#check PQSP.Ratio.certified_lower
+#print axioms PQSP.Ratio.certified_lower
+#check PQSP.Ratio.continuous_optimum
+#print axioms PQSP.Ratio.continuous_optimum
+#check PQSP.Ratio.wide_interval
+#print axioms PQSP.Ratio.wide_interval
+#check PQSP.Ratio.heat_pair
+#print axioms PQSP.Ratio.heat_pair
+#check PQSP.Ratio.two_site_exact
+#print axioms PQSP.Ratio.two_site_exact
+#check PQSP.Ratio.coarse_table
+#print axioms PQSP.Ratio.coarse_table
+
+-- Boundary and cardinality checks of the endpoint-ratio program.
+section
+open PQSP.Ratio
+
+example (q : ℕ) (l : List Site) (L : ℝ)
+    (cert : ∀ j d, table l q j = some d → L ≤ lower (ratio l) d)
+    (a b : List Site) (h : Deal l a b) (hq : a.length = q) :
+    L ≤ price l a b :=
+  certified_lower l q L cert a b h hq
+
+example (l a b : List Site) (h : Deal l a b) (hq : a.length = l.length/2)
+    (cert : ∀ j d, table l (l.length/2) j = some d → price l a b ≤ lower (ratio l) d) :
+    IsLeast (costs l) (price l a b) :=
+  continuous_optimum h hq cert
+
+example : IsLeast (costs [west 1, east (-1)]) 3 := two_site_exact
+
+example : ∃ d, table [west 0, east 0] 1 0 = some d ∧
+    lower (ratio [west 0, east 0]) d < 3 := by
+  obtain ⟨d, h, u⟩ := coarse_table
+  exact ⟨d,h,by rw [u]; norm_num⟩
+end

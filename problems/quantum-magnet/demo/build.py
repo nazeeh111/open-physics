@@ -1,6 +1,6 @@
 """Embed the recorded simulation outputs in a portable, offline supplement."""
 from pathlib import Path
-import json
+import json, math
 ROOT=Path(__file__).resolve().parents[1]
 def load(name):return json.loads((ROOT/'runs'/(name+'.json')).read_text())
 def assemble():
@@ -28,9 +28,24 @@ def assemble():
         assert [r['h'] for r in triple]==[0,0.125,0.25]
         assert len({(r['L'],r['seed'],r['target_events']) for r in triple})==1
         assert all(r['beta']==.94 and r['slow_rate']==1e-7 for r in triple)
+    slabs=load('layers')
+    panels=[row for row in slabs['rows'] if row['group']=='paired']
+    assert len(panels)==68 and len(slabs['times'])==16
+    for row in panels:
+        assert len(row['frames'])==16
+        for e,s0,s1 in row['frames']:
+            if row['seed']==727181:
+                assert all(len(s[3])==row['L']**2 and set(s[3])<={'1','0'} for s in (s0,s1))
+    def port(j):
+        if not j:return 1.
+        k=2**min(j,12)
+        return (1+(2*k+1-4/(k+2))*(math.comb(k,k//2)/2**k))/(3*k)
+    finite=load('address')['finite']
+    assert [x['b'] for x in finite]==list(range(2,19,2))
+    ports=dict(finite=finite,uniform=[port(j) for j in range(19)])
     text=(ROOT/'demo'/'source.html').read_text()
     assert text.count('__DATA__')==1
-    data=json.dumps(dict(lattices=traces,sheets=sheets,match=match,paired=paired),separators=(',',':'))
+    data=json.dumps(dict(ports=ports,lattices=traces,sheets=sheets,match=match,paired=paired,slabs=dict(times=slabs["times"],rows=panels)),separators=(',',':'))
     assert '<' not in data
     return text.replace('__DATA__',data)
 if __name__=='__main__':

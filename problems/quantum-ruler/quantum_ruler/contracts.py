@@ -1,6 +1,8 @@
 """One entry point for the command line and the independent source replay."""
 from .counts import count_report
 from .pair_map import report as map_report
+from .scan import report as scan_report
+from .cut import report as cut_report
 from .hot_legs import hot_report
 from .pair_heat import pair_report
 from .pair_change import change_report,tensor_report
@@ -27,6 +29,8 @@ from .tags import tag_report
 from .window_probe import window_report
 
 _REPORTERS={
+    "qr-scan/1":scan_report,
+    "qr-cut/1":cut_report,
     "qr-pair-map/1":map_report,
     "qr-hot-legs/1":hot_report,
     "qr-pair-heat/1":pair_report,

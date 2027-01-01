@@ -57,3 +57,16 @@ It uses the same camera and three-dimensional coordinates as the film.
 The preview holds the two endpoints and repeats. The check decodes all
 41 GIF frames and compares each pixel and duration with a fresh render.
 Exact image comparison requires the same Pillow rasterizer and fonts.
+
+## Two rotations with exactly constant inertia
+
+![A seven-body and a five-body relative equilibrium at unit angular speed](rotations.gif)
+
+These examples show the two sharp body counts in the [ordered-mass paper](../paper/hierarchy.pdf). They are different from the tetrahedron above. In both cases the positions rotate rigidly. The perspective is perpendicular to the plane, with one length scale for both panels. A counterclockwise revolution takes $2\pi$ time units and plays over eight seconds. Green marks the two equal largest masses on the left and the single dominant mass on the right. Orange marks the other bodies. Symbol sizes distinguish these groups. The segments are visual guides.
+
+The [interval certificates](../notes/restricted/sites.md) prove exact equilibria within $10^{-31}$ in each listed coordinate before centering. [rotations.py](rotations.py) checks both certificates, subtracts the mass-weighted center, and applies the analytic rotation to those approximate positions. It independently checks all pair distances, acceleration components and the virial identity in floating point, including the row omitted in the interval proof. The last step compares every pixel and duration of all 80 GIF frames with a fresh rendering using Pillow and the Matplotlib fonts.
+
+~~~sh
+python3 -B ../notes/restricted/sites.py --search
+python3 -B rotations.py --check
+~~~

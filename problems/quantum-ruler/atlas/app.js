@@ -4,14 +4,14 @@ const save = document.getElementById('save');
 const $ = s=>document.getElementById(s);
 const n = x=>(''+x).split('/').map(Number).reduce((a,b)=>a/b);
 const agentRoot = 'https://github.com/nazeeh111/quantum-ruler';
-const version='0.6.0';
+const version='0.7.0';
 const record = typeof RECORDS === 'undefined' ? null : RECORDS;
 const ref = record?.reference;
 let route = '', exported = null;
 const pick = { temp:0, assumptions:0, b:2, c:3, net:0, cut:10, placement:5, tilt:22, chill:50, overlap:2,
   oxideTemp:0, response:2, retention:4, strict:true, wave:8, probe:1 };
 const dash='—';
-const materialRoutes = ['pair-map','thermal','series','change','vanadate','levels','pair-heat','dimpy','diamond','kybse2','kcuf3','bpcb','copper','cftd','sr2cuo3','germanium','routing','echo','sweep','bridges','nuclei','gradient'];
+const materialRoutes = ['line-scan','pair-map','thermal','series','change','vanadate','levels','pair-heat','dimpy','diamond','kybse2','kcuf3','bpcb','copper','cftd','sr2cuo3','germanium','routing','echo','sweep','bridges','nuclei','gradient'];
 const flo = (x,d=2)=>(Math.floor(n(x)*10**d)/10**d).toFixed(d);
 const pc = (x,d=1)=>flo(100*n(x),d)+'%';
 const join = items=>items.join('');
@@ -31,11 +31,11 @@ const dot = (x,y,r,fill='var(--data)')=>`<circle cx="${x}" cy="${y}" r="${r}" fi
 const svg = (w,h,t,hint)=>`<svg role="img" aria-label="${hint}" width="100%" viewBox="0 0 ${w} ${h}">${t}</svg>`;
 
 function ruler(width,h){
-  const w=Math.max(248,Math.floor(width)), x0=11,full=w-22,dx=full/179;
+  const w=Math.max(248,Math.floor(width)), x0=11,full=w-22,count=Math.max(210,h),dx=full/(count-1);
   const ink='var(--data)', edge='#b5b5b5', base='#dddddd';
   let z='',ticks='';
   for(let j of [0,1]) z+=line(x0,43+30*j,x0+full,43+30*j,edge,1);
-  for(let i=0;i<180;i++){
+  for(let i=0;i<count;i++){
     const x=x0+dx*i, lit=i<h;
     if(lit) z+=line(x,43,x,73,'#363636',Math.min(1.15,dx*.54));
     else if(i%3===0) z+=line(x,43,x,73,base,1);
@@ -51,7 +51,7 @@ function ruler(width,h){
     if(h*dx>115)z+=text((x0+end)/2,15,t,'middle','blue');
     else z+=text(end+8,29,t,'start','blue');
   }else z+=text(10,18,'No rectangle certified','start');
-  return svg(w,123,z+ticks+text(w-3,115,'180','end'),`Two ladder legs. The first ${h} of 180 rungs illustrate the lower bound.`);
+  return svg(w,123,z+ticks+text(w-3,115,String(count),'end'),`Two ladder legs. The first ${h} of ${count} rungs illustrate the lower bound.`);
 }
 
 function plot(width,pts,mark,xs,ys,opts={}){
@@ -105,7 +105,7 @@ function dimpy(){
   ${panel('What the bound means',`<p id="model-reading"></p><dl id="facts" class="facts"></dl>${note('geometry','Shape theorem')}`)}
   ${panel('What the spectra establish',`<p>A rotationally invariant state with separable legs fits the two selected peak constraints. Its extra signal is testable. The published channel maps lack the matched weights and coverage limits needed for the direct test here.</p>
     <p>At 100 mK, the fitted peak shape and the ideal model together leave at least <strong>${pc(ref.dimpy.pole.outside_pole_fraction_lower,2)}</strong> of the energy-weighted odd signal at π outside the peak. A 6.34% shift in the permitted ratio could erase this bound.</p>
-    <div class="links"><a class="external" href="#scans">Test both channels</a><a class="external" href="#limits">See the counterexample</a>${source(ref.sources.dimpy[0],'Channel maps')}${source(ref.sources.dimpy[2],'Peak fit')}${note('pole','Moment calculation')}</div>`,label('Direct test open','amber'))}
+    <div class="links"><a class="external" href="#scans">Test both channels</a><a class="external" href="#both-sides">Count spins on each leg</a><a class="external" href="#limits">See the counterexample</a>${source(ref.sources.dimpy[0],'Channel maps')}${source(ref.sources.dimpy[2],'Peak fit')}${note('pole','Moment calculation')}</div>`,label('Direct test open','amber'))}
   ${panel('Reduced pairs',`<p>Concurrence runs from 0 to 1. Positive values certify that two spins remain entangled when all other spins are discarded.</p><dl class="facts" id="pairs"></dl><p class="small">A zero lower bound leaves the question open. For the ideal zero-field fit the <a href="#pair-map">two-spin map</a> rules out entanglement beyond the nearest neighbors.</p>`)}
   </div>`;
   const update=()=>{
@@ -136,7 +136,7 @@ function dimpy(){
        keyval('Short diagonals',pick.assumptions===0?'Separable':'Open');
     scene('ladder',w=>ruler(w,h));
     scene('series',w=>plot(w,data.map(v=>[v[0]/1000,v[1]]),pick.temp,
-      w<460?[0,1,2,3]:[0,.5,1,1.5,2,2.5,3],[0,45,90,135,180],{line:true,alt:'Lower bound on the number of rungs in a common entangled group by temperature'}));
+      w<460?[0,1,2,3]:[0,.5,1,1.5,2,2.5,3],[0,50,100,150,200],{line:true,alt:'Lower bound on the number of rungs in a common entangled group by temperature'}));
   };
   $('temp').oninput=e=>{pick.temp=Number(e.target.value);update()};
   $('model').onchange=e=>{pick.assumptions=Number(e.target.value);update()};
@@ -184,6 +184,94 @@ function bpcb(){
   update();return update;
 }
 
+function lowEnergySamples(width,samples){
+  const w=Math.max(width,240), left=38,right=w-17,x=t=>left+(right-left)*(t-.165)/.07;
+  const y=v=>15+154*(.5-v)/.7;
+  let art='';
+  for(const value of [-.2,0,.2,.4]){
+    art+=line(left,y(value),right,y(value),value?'var(--rule)':'var(--text)')+text(left-8,y(value)+4,value,'end');
+  }
+  for(const value of [.17,.19,.21,.23]){
+    art+=line(x(value),171,x(value),176)+text(x(value),190,value);
+  }
+  for(const [i,energy,low,high] of samples.slice(0,5)){
+    const xx=x(n(energy)),v=y((n(low)+n(high))/2);
+    art+=line(xx,y(n(low)),xx,y(n(high)),'var(--text)',1.3);
+    for(const u of [low,high])art+=line(xx-4,y(n(u)),xx+4,y(n(u)),'var(--text)');
+    if(i===3){
+      art+=`<circle cx="${xx}" cy="${v}" r="5" fill="#fff" stroke="#111" stroke-width="1.7"/>`;
+      art+=line(xx+7,v,xx+17,v,'#444')+text(xx+22,v+4,'Row 3','start');
+    }else art+=dot(xx,v,3.3,'var(--text)');
+  }
+  art+=text((left+right)/2,214,'Energy transfer (meV)');
+  return svg(w,220,art,'First five processed points with simultaneous intervals. Row 3 at 0.1938 meV lies above both neighboring intervals.');
+}
+
+function lineScan(){
+  const s=ref.line_scan;
+  let err=2,width=0,bad=1,axes=0,shift=0;
+  view.innerHTML=title('The copper nitrate scan','Can measurements of one peak rule out groups of three spins?',label('Calibration test'))+`<div class="layout">
+    ${panel('What the scan can establish',`<dl class="metrics" id="lsReadout" aria-live="polite"></dl>
+      <p class="decision" id="lsDecision"></p>
+      <figure id="lsPlot" class="art"></figure>
+      <p class="small">First five of 68 processed readings, in inverse meV. Vertical bars use your intensity allowance. Positions show the printed energies. The file contains 24 negative central values. None are clipped.</p>
+      <dl id="lsIssues" class="facts"></dl>`,label('0.3 K'),'major')}
+    ${panel('Measurement assumptions',`${inputBox('lsGain','Minimum gain in physical units','0.9000')}
+      <div class="seg" id="lsPresets">${join(['0.80','0.8894','0.8898','1.00'].map(t=>`<button data-gain="${t}">${t}</button>`))}</div>
+      <p class="small">The physical intensity is at least this multiple of the table scale. The published illustrative uncertainty spans both sides of the four-spin threshold.</p>
+      ${select('lsErrors','Error allowance per point',s.errors.map(t=>t+' × listed error'),err)}
+      ${select('lsWidth','Minimum Gaussian width (σ)',s.widths.map(t=>t+' meV'),width)}
+      ${select('lsShift','Energy coordinates',['As tabulated','Allow ±0.0015 meV per point'],shift)}
+      ${select('lsBad','Maximum arbitrary readings',['None','One'],bad)}
+      ${select('lsAxes','Spin response',['Average of three axes','One axis or unknown weights'],axes)}
+      <p class="small">All readings must sample the same momentum response. Allow a width up to 0.050 meV, a center shift up to 0.010 meV and a temperature up to 0.35 K. These limits require verification.</p>`,'','settings')}
+    ${panel('Why the calibration matters',`<p>Under the reference assumptions, an independent-dimer model at gain 0.8894 fits all 67 retained points. At a gain of 0.8898, an equal three-axis response requires a group of at least four spins. The locations remain open.</p>
+      <p class="small">The reference allows one arbitrary row, three listed errors elsewhere and a minimum width of 0.030 meV. An alternative using four-spin blocks also fits at unit gain. These are possible spin systems for the measured mode.</p>
+      <div class="links">${source(s.source,'Source table')}${note('scan','Full proof')}${source(agentRoot+'/blob/v'+version+'/docs/scan.pdf','Preprint')}</div>`)}
+    ${panel('What to remeasure',`<p>Recover the low-energy background near 0.194 meV and the width of the main line near 0.4 meV. Measure an absolute intensity standard on the same settings.</p>
+      <p class="small">This check can expose an impossible response. Each profile offered here with a positive depth bound also has an explicit thermal example satisfying all 67 retained intervals.</p>
+      <div class="links"><a href="#fisher">Test a Fisher density</a><a href="#series">Heating data</a></div>`)}
+  </div>`;
+  function draw(){
+    const index=err+shift*s.errors.length,input=s.inputs[index],raw=$('lsGain').value.trim(),gain=decimal(raw);
+    const p=s.profiles[index][width][bad],issues=p.contradictions;
+    const selected={status:p.status,contradictions:issues,possible_exceptions:p.possible_exceptions};
+    const conflict=p.status==='incompatible';
+    const forced=!conflict&&issues.length&&p.possible_exceptions.length===1;
+    const marks=issues.map(t=>t.rows.join(' · ')).join(' / ');
+    scene('lsPlot',w=>lowEnergySamples(w,input.samples));
+    $('lsIssues').innerHTML=keyval('Conflicting row sets',marks||'None found')+
+      keyval('Only possible exception',forced?'Row '+p.possible_exceptions[0]:dash)+
+      keyval('Gain sufficient to exceed two',p.gain_to_exceed_two?'Above '+p.gain_to_exceed_two:dash);
+    save.disabled=true;exported=null;
+    $('lsReadout').innerHTML='';
+    if(gain===null||gain<0n||gain>unit*11n/10n){
+      $('lsDecision').textContent='Use a minimum gain from 0 to 1.10 with up to nine decimal places.';return;
+    }
+    if(p.exact_slope){
+      const [a,b=1n]=p.exact_slope.split('/').map(BigInt),num=a*gain,den=b*unit;
+      // Under these profiles D < 8/3 even at the largest accepted gain.
+      if(num*3n>=8n*den)throw Error('gain outside the three-spin test');
+      const depth=axes?(num>2n*den?3:num>den?2:1):(num>2n*den?4:num*3n>2n*den?2:1);
+      Object.assign(selected,{depth_lower:depth,fisher_lower:fmt(num,den,10),four_spin_factor_forced:depth>=4,
+        status:depth>1?'conditional':'open',gain_to_exceed_two:p.gain_to_exceed_two});
+      $('lsReadout').innerHTML=metric('Depth, at least',depth===1?dash:depth,depth===1?'':'spins')+
+        metric('Fisher floor',fmt(num,den,5));
+      $('lsDecision').textContent=(depth===4?'Every decomposition needs a group of at least four spins.':
+        depth===3?'One spin direction rules out pairs and single spins alone. Groups of three remain open.':
+        depth===2?'Single-spin products are excluded. The four-spin test stays open.':
+        'This bound leaves even single-spin products open.')+' This is conditional on the selected allowances.';
+    }else{
+      $('lsReadout').innerHTML=metric('Response check',conflict?'Conflict':'Open');
+      $('lsDecision').textContent=p.reason+' No entanglement inference is made.';
+    }
+    exported={input:{...input,sigma_meV:[s.widths[width],'.05'],gain_lower:raw,bad_rows:bad,response:s.axes[axes]},selected};
+    save.disabled=false;
+  }
+  $('lsPresets').onclick=e=>{if(e.target.dataset.gain){$('lsGain').value=e.target.dataset.gain;draw()}};
+  return binder(draw,{lsGain:()=>{},lsErrors:x=>err=+x,lsWidth:x=>width=+x,lsShift:x=>shift=+x,lsBad:x=>bad=+x,lsAxes:x=>axes=+x});
+}
+
 function copper(){
   const data=ref.archive.rows;
   view.innerHTML=title('Copper nitrate','How many dimer bonds must carry entanglement?',label('Fit sensitivity','amber'))+`<div class="layout">
@@ -201,7 +289,7 @@ function copper(){
     <div class="links">${source(ref.sources.copper_nitrate[0],'Neutron fit')}${source('https://github.com/asche1/EntanglementWitnessesTutorial','Data tables')}${note('matching','Pair protocol')}</div>`)}
   ${panel('What the signal means',`<p>The fitted value −0.9 lies outside the physical range, which stops at −0.75. The error control includes bias and multiple scattering. It is a sensitivity assumption with no confidence level attached.</p>
     <dl class="facts">${keyval('Nominal separation',ref.copper[0].nominal_separation_angstrom+' Å')}${keyval('Energy bins',ref.archive.points)}${keyval('Negative bins retained',ref.archive.negative_bins)}${keyval('Normalized Fisher estimate','2.34 ± 0.47')}</dl>
-    <p class="small">The last error includes an illustrative 20% scale term. It does not support a three-spin conclusion.</p>`)}
+    <p class="small">The last error includes an illustrative 20% scale term. The scale needs tighter control.</p><div class="links"><a href="#line-scan">Test the 68 readings directly</a></div>`)}
   </div>`;
   const update=()=>{
     const item=record.cut_scan[pick.c][pick.cut], eta=n(item.cut_fraction);
@@ -378,8 +466,8 @@ function peak(key){
   update();return update;
 }
 
-const testRoutes=['scans','test','fisher','plaquette','repeat','quartet','tags','nitrogen','blind','order','cycle','shots','entropy','heat'];
-const testNav=()=>`<nav class="subtabs" aria-label="Measurement type">${join([['scans','Channel contrast'],['test','Bond averages'],['fisher','Fisher density'],['plaquette','Four spins'],['repeat','Carbon pair'],['nitrogen','Nitrogen'],['quartet','Dimer pair'],['tags','Pulse tags'],['blind','Hidden sign'],['order','Pair order'],['cycle','Spin cycle'],['shots','Three batches'],['entropy','Spin entropy'],['heat','Heat window']].map(([id,name])=>`<a href="#${id}" ${route===id?'aria-current="page"':''}>${name}</a>`))}</nav>`;
+const testRoutes=['scans','both-sides','test','fisher','plaquette','repeat','quartet','tags','nitrogen','blind','order','cycle','shots','entropy','heat'];
+const testNav=()=>`<nav class="subtabs" aria-label="Measurement type">${join([['scans','Channel contrast'],['both-sides','Both sides'],['test','Bond averages'],['fisher','Fisher density'],['plaquette','Four spins'],['repeat','Carbon pair'],['nitrogen','Nitrogen'],['quartet','Dimer pair'],['tags','Pulse tags'],['blind','Hidden sign'],['order','Pair order'],['cycle','Spin cycle'],['shots','Three batches'],['entropy','Spin entropy'],['heat','Heat window']].map(([id,name])=>`<a href="#${id}" ${route===id?'aria-current="page"':''}>${name}</a>`))}</nav>`;
 const unit=1000000000n;
 const filterUnit=10000000000n;
 function decimal(raw) {
@@ -479,6 +567,100 @@ function scans(){
   update();return update;
 }
 
+function cutView(){
+  const cells=['csOdd','csEven','csTail','csT','csE','csSum'];
+  const defaults=['880','172','0.05','0.30','0.48','500'];
+  let demo=true,p=3,pos=0;
+  const family=ref.cut.family;
+  view.innerHTML=title('Both sides of a cut','How many spins must the same group contain on each side?',label('Matched channels'))+testNav()+`<div class="layout">
+    ${panel('One common group',`<dl class="metrics" id="csNumbers" aria-live="polite"></dl>
+      <p class="decision" id="csClaim"></p><dl id="csFacts" class="facts"></dl>
+      <p id="csScope" class="small"></p>
+      <div class="links">${note('cut','Spatial proof')}${source(agentRoot+'/blob/v'+version+'/docs/cut.pdf','Preprint')}<a href="#scans">Separate the channels</a></div>`,'','major')}
+    ${panel('Calibrated bounds',`${select('csAxes','Matched spin components',['One axis','Two orthogonal axes','Three orthogonal axes'],2)}
+      ${inputBox(cells[0],'Odd intensity, lower limit',defaults[0])}
+      ${inputBox(cells[1],'Seen even intensity, upper limit',defaults[1])}
+      ${inputBox(cells[2],'Unseen / seen even, upper limit',defaults[2])}
+      ${inputBox(cells[3],'Temperature ceiling (K)',defaults[3])}
+      ${inputBox(cells[4],'True odd energy floor (meV)',defaults[4])}
+      ${inputBox(cells[5],'Full-period sum ceiling (optional)',defaults[5])}
+      <div class="links"><button id="csExample">Load control</button><button id="csClear">Clear</button></div>`,'','settings')}
+    ${panel('What three spins can miss',`<p>Two theoretical states give identical answers for every measurement on up to three spins. One can be prepared entirely from independent spins. A dynamical measurement forces a group crossing both sides in the other state.</p>
+      ${select('csFamily','Spins on each side of the model',family.map(x=>String(x.sites_per_side)),0)}
+      <figure id="csDiagram" class="art"></figure>
+      <p id="csComparison" class="small"></p>`,label('Exact model'))}
+    ${panel('How to set the scale',`<p>Use the same gain, spin components and normalized momentum weighting in both channels. Allow for interference and background before entering the limits.</p>
+      <p>The optional sum is an upper bound on the average of both channels over a complete reciprocal period. It must cover missing signal, including the elastic line. With this field blank the test can only establish a crossing.</p>
+      <div class="links">${note('experiments','DIMPY experiment')}${note('interference','Coherent scattering')}</div>`)}
+  </div>`;
+  function model(){
+    const row=family[pos],a=row.sites_per_side,b=row.each_side_lower;
+    scene('csDiagram',width=>{
+      const w=Math.max(252,width),left=29,right=w-10,total=right-left;
+      const count=Math.min(14,a),gap=total/(count-1),ink='var(--text)';
+      let art='';
+      for(let j=0;j<2;j++){
+        const y=25+68*j;
+        art+=text(9,y+4,j?'B':'A')+line(left,y,right,y,ink);
+        for(let i=0;i<count;i++){
+          if(a>14&&i===7)continue;
+          art+=dot(left+i*gap,y,3.6,ink);
+        }
+        if(a>14)art+=`<rect x="${left+6.42*gap}" y="${y-6}" width="${gap*1.16}" height="12" fill="#fff"/>`+
+          text(left+7*gap,y+1,'…');
+      }
+      art+=text((left+right)/2,62,'At least '+b+' spins on each side');
+      return svg(w,119,art,'Two sets with '+a+' spins each. At least '+b+' spins from each set must occur in a common group. Positions are unspecified.');
+    });
+    $('csComparison').textContent='For these '+(2*a)+' spins, all reductions through '+row.separable_marginals_through+' sites are fully separable. Four-site statistics taken across the system can still exclude separate sides. This family is independent of the entries above.';
+  }
+  function draw(){
+    model();
+    const raw=cells.map(k=>$(k).value.trim()),q=raw.map(decimal),relative=raw[5]==='';
+    const [o,v,t,T,E,r]=q;
+    $('csScope').textContent=demo?'Simulated 28-spin control. All triples agree with one fully separable preparation. No crystal has been assigned these intensities.':
+      'Conditional on your intervals, the common gain and the spin-half thermal response. The positions of spins within a group are unspecified.';
+    $('csFacts').innerHTML='';$('csNumbers').innerHTML='';
+    exported=null;save.disabled=true;
+    if(q.slice(0,relative?5:6).some(x=>x===null||x<0n)||!T||(!relative&&!r)){
+      $('csClaim').textContent='Supply nonnegative values, a positive temperature and a positive period sum if used. Allow up to nine decimal places.';return;
+    }
+    const f=thermalFloor(E,T),num=2n*(f*o*unit-(unit+t)*v*filterUnit);
+    const den=relative?unit*unit*filterUnit:r*unit*filterUnit;
+    let b=0n;
+    if(num>0n)b=relative?1n:p===3&&num<=2n*den?1n:(BigInt(p)*num+4n*den-1n)/(4n*den);
+    if(b>1000000n){
+      $('csClaim').textContent='Check the intensity units. Use the command line for results over a million spins per side.';return;
+    }
+    const selected={status:b?'excluded':'unresolved',each_side_lower:Number(b),total_in_same_factor_lower:Number(2n*b),
+      normalized_positive_contrast_lower:b&&!relative?fmt(num,den,10):null};
+    $('csNumbers').innerHTML=metric('Each side, at least',b?String(b):dash)+metric('In that group, at least',b?String(2n*b):dash,b?'spins':'');
+    $('csClaim').textContent=!b?'The data leave separate sides possible in this test.':b===1n?
+      'Every explanation confined to separate sides is excluded.':'Even unlimited entanglement on one side with only '+String(b-1n)+' spins from the other in each group is insufficient.';
+    $('csFacts').innerHTML=keyval('Thermal weight, at least',fmt(f,filterUnit,6))+
+       keyval('Positive contrast, at least',selected.normalized_positive_contrast_lower||dash)+
+       keyval('Allowed missing even weight',fmt(t*100n,unit,2,true)+'% of seen');
+    const spectrum={schema:'qr-parity/1',kind:demo?'simulation':'design',state:'spin-gibbs',channel_units:'common-symmetrized',
+      source:demo?ref.cut.input.spectrum.source:'User-entered matched, separated channel bounds. Calibration and scattering assumptions need verification.',
+      temperature_upper_K:raw[3],min_abs_E_meV:raw[4],even_tail_ratio_cap:raw[2],
+      coherence_cap:0,coherence_justification:'Inputs must already bound each separated parity after all interference and background corrections.',
+      observations:[{id:'odd',bounds:[raw[0],null],response:{odd:[1,1],even:[0,0]}},
+                    {id:'even',bounds:[0,raw[1]],response:{odd:[0,0],even:[1,1]}}]};
+    const calibration=relative?{mode:'relative',evidence:'One common unknown gain.'}:
+      {mode:'period',full_period_sum_upper:raw[5],evidence:'Upper bound on normalized full-period sum including unobserved signal, in the same units.'};
+    exported={input:{schema:'qr-cut/1',axes:p,sides:['A','B'],matched_kernel:demo?ref.cut.input.matched_kernel:
+      'Identical normalized momentum average and spin response in both channels.',spectrum,calibration},selected,
+      separate_illustration:family[pos]};
+    save.disabled=false;
+  }
+  for(const k of cells)$(k).oninput=()=>{demo=false;draw()};
+  $('csAxes').onchange=()=>{p=+$('csAxes').value+1;draw()};
+  $('csFamily').onchange=()=>{pos=+$('csFamily').value;draw()};
+  $('csExample').onclick=()=>{demo=true;cells.forEach((k,i)=>$(k).value=defaults[i]);draw()};
+  $('csClear').onclick=()=>{demo=false;cells.forEach(k=>$(k).value='');draw()};
+  draw();return draw;
+}
+
 function fisher(){
   const names=peakNames.slice(0,3);
   view.innerHTML=title('Test a measurement','How large must a spin group be to explain a neutron peak?',label('Fisher density'))+testNav()+`<div class="layout">
@@ -504,6 +686,7 @@ function fisher(){
       if(axes===1)return x>k*unit;
       if(axes===2)return x*2n*k>unit*((k+2n)*k-k%2n);
       if(k===1n)return x*3n>unit*2n;
+      if(k===3n)return x>2n*unit;
       return x*3n*k>unit*((k+4n)*k-2n*(k%2n))
     };
     let lo=0n,hi=3n*x/unit+1n;
@@ -514,7 +697,7 @@ function fisher(){
     const k=Number(hi),t=record.certificate.triangular,cap=s=>t[axes+':'+s];
     const span=tri?(x>decimal(cap(9))?9:x>decimal(cap(7))?7:0):0;
     let phrase=k===1?'No entanglement is certified.':'At least one quantum group must reach this size in every decomposition.';
-    if(tri)phrase+=span?' This group must touch multiple layers or span at least '+extentLabel(span)+' in a single layer.':' The diameter test is inconclusive.';
+    if(tri)phrase+=span?' The separate spatial test requires a group touching multiple layers or spanning at least '+extentLabel(span)+' in a single layer. The two groups can differ.':' The diameter test is inconclusive.';
     $('output').innerHTML=`<h3 class="decision">${k===1?'Unresolved':'Depth of at least '+k+' spins'}</h3>
       <p>${phrase}</p><dl class="facts">${keyval('Spin directions',axes)}
       ${tri?keyval('For √7a, exceed',cap(7))+keyval('For 3a, exceed',cap(9)):''}</dl>`;
@@ -1017,9 +1200,9 @@ const studyPairs = {
   kybse2:[['kybse2','KYbSe₂ neutron peak'],['levels','K and Rb calorimetry']],
   diamond:[['diamond','Five carbons'],['nuclei','With nitrogen'],['gradient','Field challenge'],['echo','Room-temperature echo']],
   germanium:[['germanium','Pair order and rank'],['routing','Diagonal experiment']],
-  copper:[['copper','Individual bonds'],['series','Seven temperatures'],['change','Same bonds'],['pair-heat','One thermal pair'],['bridges','Two dimers']]
+  copper:[['copper','Individual bonds'],['line-scan','Neutron scan'],['series','Seven temperatures'],['change','Same bonds'],['pair-heat','One thermal pair'],['bridges','Two dimers']]
 };
-const related={'pair-map':'dimpy',thermal:'dimpy',levels:'kybse2',series:'copper',change:'copper','pair-heat':'copper',routing:'germanium',sweep:'dimpy',nuclei:'diamond',gradient:'diamond',echo:'diamond',bridges:'copper'};
+const related={'line-scan':'copper','pair-map':'dimpy',thermal:'dimpy',levels:'kybse2',series:'copper',change:'copper','pair-heat':'copper',routing:'germanium',sweep:'dimpy',nuclei:'diamond',gradient:'diamond',echo:'diamond',bridges:'copper'};
 function studyLinks(){
   const parent=related[route]||route,pair=studyPairs[parent];
   if(!pair)return '';
@@ -2582,7 +2765,7 @@ function guide(){
   view.innerHTML=title('Reading the evidence','The same experiment can constrain a model while leaving a direct test open.')+`<div class="layout">
     ${panel('What “required” means',`<p>Imagine writing the state of a crystal as a random choice of products of smaller quantum states. Within one product, each independent group of spins is a <strong>factor</strong>. The groups can change with every choice.</p>
       <p>A positive lower bound means every such explanation needs some weight on the specified structure. It need not occur at the same location each time. The length is a minimum span of one group, not a correlation decay length.</p>${note('geometry')}<div class="readNav"><a href="#swaps">Two hidden thresholds <span>Change the temperature</span></a><a href="#limits">Identical spectra <span>What a probe can miss</span></a><a href="#probe">Optimize a probe <span>Constructed control</span></a></div>`)}
-    ${panel('Eleven materials',`<div class="readNav"><a href="#dimpy">DIMPY <span>Ladder length and magnetic work</span></a><a href="#pair-map">DIMPY pairs <span>Every separation in zero field</span></a><a href="#thermal">DIMPY in a field <span>Visibility and warm separation</span></a><a href="#nuclei">Diamond <span>Nuclear geometry and field tests</span></a><a href="#germanium">Germanium <span>Side pairs and diagonals</span></a><a href="#kybse2">KYbSe₂ <span>Diameter on a triangular layer</span></a><a href="#levels">RbYbSe₂ and KYbSe₂ <span>Higher levels and entropy</span></a><a href="#vanadate">BaNa₂Cu(VO₄)₂ <span>Changes on rotating chains</span></a><a href="#kcuf3">KCuF₃ <span>Size from a neutron peak</span></a><a href="#bpcb">BPCB <span>Four spins in a field</span></a><a href="#copper">Copper nitrate <span>Dimer pairs across temperature</span></a><a href="#cftd">CFTD <span>Branching in two dimensions</span></a><a href="#sr2cuo3">Sr₂CuO₃ <span>Fluctuating spin occupancy</span></a></div>`)}
+    ${panel('Eleven materials',`<div class="readNav"><a href="#line-scan">Copper nitrate <span>Check the 68-point scan</span></a><a href="#both-sides">Both sides <span>How many spins per chain?</span></a><a href="#dimpy">DIMPY <span>Ladder length and magnetic work</span></a><a href="#pair-map">DIMPY pairs <span>Every separation in zero field</span></a><a href="#thermal">DIMPY in a field <span>Visibility and warm separation</span></a><a href="#nuclei">Diamond <span>Nuclear geometry and field tests</span></a><a href="#germanium">Germanium <span>Side pairs and diagonals</span></a><a href="#kybse2">KYbSe₂ <span>Diameter on a triangular layer</span></a><a href="#levels">RbYbSe₂ and KYbSe₂ <span>Higher levels and entropy</span></a><a href="#vanadate">BaNa₂Cu(VO₄)₂ <span>Changes on rotating chains</span></a><a href="#kcuf3">KCuF₃ <span>Size from a neutron peak</span></a><a href="#bpcb">BPCB <span>Four spins in a field</span></a><a href="#copper">Copper nitrate <span>Dimer pairs across temperature</span></a><a href="#cftd">CFTD <span>Branching in two dimensions</span></a><a href="#sr2cuo3">Sr₂CuO₃ <span>Fluctuating spin occupancy</span></a></div>`)}
     ${panel('Kinds of evidence',`<p><strong>Model bound</strong> uses measured parameter ranges and the stated equilibrium spin Hamiltonian. A real crystal may have omitted interactions.</p>
       <p><strong>Fit sensitivity</strong> uses an experimentally fitted observable with a specified total error cap. That cap is a hypothesis unless independently calibrated.</p>
       <p><strong>Direct test</strong> takes a measured interval as input. An unresolved result does not demonstrate separability. Temperature samples between published conditions are model calculations.</p>`)}
@@ -2605,7 +2788,7 @@ function navigate(){
   }
   try{
     if(!ref)throw new Error('No local records');
-    redraw=({'pair-map':pairMap,thermal,levels:levelView,vanadate,entropy:entropyView,heat:heatView,series:cuSeries,change:changeView,'pair-heat':heatPair,dimpy,diamond,germanium,routing,order:orderView,cycle:cycleView,shots:shotView,nuclei,nitrogen,gradient,blind,echo,sweep,bridges,quartet,tags,sr2cuo3,swaps,repeat,limits:limitView,probe:probeView,kybse2:()=>peak("kybse2"),kcuf3:()=>peak("kcuf3"),bpcb,copper,cftd:net,scans,test,fisher,plaquette,guide})[route]();
+    redraw=({'both-sides':cutView,'line-scan':lineScan,'pair-map':pairMap,thermal,levels:levelView,vanadate,entropy:entropyView,heat:heatView,series:cuSeries,change:changeView,'pair-heat':heatPair,dimpy,diamond,germanium,routing,order:orderView,cycle:cycleView,shots:shotView,nuclei,nitrogen,gradient,blind,echo,sweep,bridges,quartet,tags,sr2cuo3,swaps,repeat,limits:limitView,probe:probeView,kybse2:()=>peak("kybse2"),kcuf3:()=>peak("kcuf3"),bpcb,copper,cftd:net,scans,test,fisher,plaquette,guide})[route]();
     document.title='Quantum Ruler · '+view.querySelector('h1').textContent;
   }catch(err){
     save.disabled=true;redraw=()=>{};

@@ -1,0 +1,84 @@
+\section{Calibrations and actual factor assignments}\label{checks}
+
+The construction in Section~\ref{lawsec} works with
+any $0<r<1$ by using $v=\sqrt{1-r^2}$ and solving
+$\alpha\operatorname{atanh}(\alpha/v)=\operatorname{atanh}v$.
+Table~\ref{tab:law} gives five calibrations.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Locations $b$ of the positive atom and the
+two entries of the endpoint comparison, rounded to
+nine decimal places. The total atomic mass is $\alpha$.}
+\label{tab:law}
+\input{law-table}
+\end{table}
+
+\subsection{Finite samples}
+At $r=3/5$ take $\lfloor n\alpha/2\rfloor$ roots at
+each of $\pm b$. If $m$ roots remain, take the quantiles
+$(j+1/2)/m$, $0\le j<m$, of the continuous part normalized
+to a probability. Its cumulative distribution for
+$|x|<r$ is
+\[
+ \frac12+\frac{1}{\pi(1-\alpha)}
+       \left(\arctan\frac{x}{\sqrt{r^2-x^2}}
+           -\alpha\arctan\frac{\alpha x}{\sqrt{r^2-x^2}}\right),
+\]
+by substituting $x=r\sin\theta$ in \eqref{law}.
+For the marked sample replace one occurrence at each
+of $\pm b$ by the corresponding endpoint.
+In Table~\ref{tab:sample} all final root coordinates
+are rounded to six places and then treated as exact.
+This fixed rounding is only for the finite examples.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Minimum ratios to six places. Assignments
+distribute site multiplicities among labeled factors
+with the larger sizes first.}
+\label{tab:sample}
+\input{samples-table}
+\end{table}
+
+\input{partition-figure}
+
+Check both endpoints and each interval between
+successive distinct roots. With multiplicities $d_i$
+at sites $s_i$, the log derivative
+$\sum_i d_i/(x-s_i)$ decreases from $+\infty$ to
+$-\infty$ on each such interval. Isolate its zero by
+bisection on the grid of
+spacing $10^{-6}2^{-58}$. The larger of the two endpoint
+values on the final grid interval bounds the local
+maximum below. For the upper bound multiply the larger
+distances to each root on that interval, with multiplicity.
+Carry both bounds through a finite minimization, keeping
+the vector of remaining multiplicities and the number
+of factors already chosen as the state. The lower and
+upper bounds for the optimum agree to the displayed
+precision. Figure~\ref{fig:partition} shows the
+best upper witness found in the marked case.
+
+\subsection{Reproduction}
+Run \texttt{flatlaw.py} for Table~\ref{tab:law}
+and Figure~\ref{fig:flat}. Run \texttt{samples.py}
+for quantiles, root and degree totals,
+Table~\ref{tab:sample} and Figure~\ref{fig:partition}.
+Both use only Python and its standard library.
+
+The quantitative checks use rational enclosures.
+For logarithms \texttt{certify.py} reduces the argument
+by powers of two and evaluates $2\operatorname{atanh}z$
+on $0\le z\le1/3$. After degree $95$ the omitted tail
+is at most $3z^{97}/97$.
+For arctangents use addition and reciprocal formulas
+and the alternating series at arguments of modulus
+at most $1/3$. For instance
+$\pi/4=\arctan(1/2)+\arctan(1/3)$ and
+$\arctan(1/2)=\arctan(1/5)+\arctan(3/11)$.
+Floating arithmetic proposes rounded quantiles, with
+acceptance by opposite rational signs at the two
+ends of the rounding cell. The norm calculations and
+finite minimum use integer arithmetic. The asymptotic
+upper estimates are analytic.

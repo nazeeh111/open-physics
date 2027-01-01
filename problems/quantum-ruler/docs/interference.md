@@ -32,6 +32,8 @@ For a negative coefficient in a lower expression use the **high** response endpo
 * If only one parity enters a row the interference term vanishes. For signed combinations of the two channels, reduce the underlying positive observations first or supply a justified zero cap after independently bounding cross terms. A signed difference need not obey the positive-measure Cauchy bound. For direct scalar observables there need be no scattering amplitudes to mix.
 * The relative test accepts a null endpoint of an observation to indicate a one-sided constraint. This differs from a null `even_tail_ratio_cap`, which means there is no finite even-tail guarantee. If the objective is unbounded below, the output instead includes a feasible adverse completion with nonpositive contrast. It does not assert that this completion is a physical quantum state.
 
+The [fixed-total control](cut.md#a-total-ceiling-and-a-missing-fraction-have-different-meanings) addresses a second risk. Coherent cancellation can constrain the measured even line without constraining the unobserved even spectrum. The software can subtract a fixed upper bound on the total independently of the fitted visible mass.
+
 ## A separable control
 
 [interference.json](../examples/interference.json) captures a counterexample to treating the diagonal coefficients alone as the response. Place independent dimers between $A_j$ and $B_{j-2}$. In one dimer let $u,v$ be pure spin states with Bloch vectors $(\sqrt{0.995},0,\pm\sqrt{0.005})$. Mix $|u,v\rangle$ and $|v,u\rangle$ equally and add white noise with probability $10^{-12}$. Every spin is in a product ensemble. The strictly positive density matrix is thermal for $H=-k_BT\log\rho$ at 1 K.

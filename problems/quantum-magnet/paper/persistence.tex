@@ -1,0 +1,1555 @@
+% Compile with pdfLaTeX, three passes.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title{When a passive qubit survives a change of bath\\
+and what its classical controller must store}
+\author{}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose an unknown qubit survives for stretched exponential time
+at fixed positive temperature under one sufficiently complete
+thermal noise model. We give a single preparation and readout
+that then work for a class of time-dependent Gibbs-preserving
+dynamics. The target Hamiltonian may be noncommuting and may
+vary in time. The budget for changing its terms, counted by
+total variation in the sum of local norms, and for local faults,
+counted with repeated visits, is a small multiple of the logarithm
+of the original lifetime. The proof transports a small power of a
+joint state with a reference and controls the final test in a
+weighted Schatten norm.
+For a material with local classical labels we also bound the time
+it must spend in configurations that can themselves protect a
+qubit. A three-dimensional controller whose data are susceptible
+to thermal screening outside a prescribed list of visible patterns
+cannot be robust to all weak one-site fields. These implications
+require neither a fixed code subspace nor commuting data terms.
+They do not establish general robustness to errors of fixed
+strength at every site.
+\end{abstract}
+
+\section{Two questions about thermal storage}
+
+If an experiment works with one model of thermal contact,
+should it also work with another? A second question arises if a
+material first organizes its own protection. Must it display one
+of a small number of preferred configurations? Both questions
+can be formulated by asking which local operators can move a
+state appreciably when its entropy production is small.
+
+We study an unknown qubit entangled with a reference $R$.
+The encoder and the final decoder are deterministic channels.
+They act only on the material side of a normalized Bell pair.
+The score is its recovered overlap with the original Bell state.
+There is no intermediate correction, observation of the bath or
+supply of low-entropy systems during storage.
+
+The first conclusion is a conditional stability theorem. It
+applies even to noncommuting Hamiltonians. Its resource bound
+is extensive only if the logarithm of the original lifetime is
+extensive. The second conclusion is an obstruction for
+classically controlled architectures. Its test of robustness
+uses an extensive perturbation by weak static fields. Survival
+in these fields is a separate hypothesis, never a consequence
+of the first bound.
+
+\subsection{Conventions and two inputs}\label{sec:assume}
+
+Write $N$ for the site count and $L$ for the linear scale,
+with $N$ at most polynomial in $L$. Spins have dimension
+bounded by $q$. Temperature is fixed and positive and all
+Hamiltonians incorporate the inverse temperature. The original
+Hamiltonian $K$ is a sum of bounded local terms with uniformly
+bounded support cardinality and incidence. Identity operators
+on the reference are implicit. We use Schatten norms with the
+ordinary trace, $\|\cdot\|$ for the operator norm and
+$\Gamma_z^K(A)=e^{zK}A e^{-zK}$.
+
+For the original experiment, called the source below, use
+either complete noise floor of \cite{patterns}. In detail,
+let $A$ range over a Hermitian trace-orthonormal basis at
+each site. The source evolution preserves $\tau_K\propto e^{-K}$
+at every instant. Its dissipators include the following
+independent jumps with fixed uniform constants.
+\begin{enumerate}
+\item The resolved choice has all the components $A(x)$ at
+output minus input energy $x$, including zero, with rates
+at least $c e^{-C|x|}$. Coincident gaps are grouped for
+each $A$.
+\item The filtered choice has
+$J_{A,r}=f_r(\ad_K)A$ with
+$f_r(x)=\exp[-(x-r)^2/2-x/4]$ and measure at least
+$c e^{-|r|}dr$, $r\in\mathbb R$.
+\end{enumerate}
+Additional terms are allowed subject to stationarity.
+The source can vary with time, with piecewise continuous
+generators. In the resolved choice the couplings can cease
+to be spatially local for a noncommuting $K$.
+The filtered model has exponentially decaying spatial tails
+on a lattice, with the drift specified in \cite{patterns}.
+The target class below need not contain the source.
+
+We use two mathematical inputs from companion papers.
+We call \cite{criterion} \emph{Criterion} and
+\cite{patterns} \emph{Patterns}.
+\begin{enumerate}
+\item For any channel $M$ from the sample to itself, write
+$F_{\rm iso}(M)$ for the best recovered score with an isometric
+encoder. For sample dimension at least two let $\kappa(M)$
+be the largest output concurrence of an isometrically encoded
+Bell pair. Concurrence here is the convex roof of
+$2\sqrt{\det\rho_R}$ for pure states on the sample and
+a qubit reference. The accuracy versus duration result of
+\emph{Criterion} gives
+\begin{equation}\label{eq:concur}
+ c((M\otimes\id_R)\rho)\leq\kappa(M)c(\rho),\qquad
+ \kappa(M)^2\leq(4-F_{\rm iso}(M)^{-1})/3 .
+\end{equation}
+The first inequality holds even with nonuniform reference
+marginal. On pure states it follows by representing the
+input by a filter on $R$ applied to an isometrically encoded
+Bell pair. A qubit filter scales homogeneous concurrence by
+the absolute determinant. The second inequality uses a
+recovery estimate on the purifying environment. The recovered
+overlap of any state is at most $(1+c)/2$, by the two Schmidt
+coefficients and convexity.
+\item At a regular instant put $\sigma=\tau_K\otimes I_R/2$ and
+$\cI=-\frac d{dt}D(\rho\|\sigma)$ for the evolving joint state.
+The sitewise comparison of \emph{Patterns} gives, for each
+sufficiently small $s$ reciprocal to an even integer, a joint
+state $\rho^V=V\rho V^\dagger$ satisfying
+\begin{equation}\label{eq:siteinput}
+ \sum_{i,A}\|A(\rho^V)^s-(\rho^V)^s\Gamma_s^K(A)\|_{1/s}^2
+ \leq C N^{1-2\theta}\cI^{2\theta},\qquad 0<\theta<1/2.
+\end{equation}
+The sum uses the same site bases. For the filtered model
+$V=I$. Otherwise $V$ is one system rotation in the compact
+closure of $e^{itK}$, chosen by averaging the sum. The proof
+uses an entropy integral, strip interpolation and a small
+imaginary time expansion. The identity $\int\cI\,dt\leq CN$
+uses the initial relative entropy bound. We use faithful
+states in these estimates. Mixing the input with $\sigma$
+preserves its reference marginal and allows an arbitrarily
+small loss of accuracy.
+\end{enumerate}
+
+\subsection{A single preparation and readout}
+
+Fix bounds on the cardinality and summed strength per site
+of the target terms and on the support sizes in the noise and
+perturbation models below. Fix polynomial bounds on generator
+strengths. A time-dependent target has Hamiltonian
+$H(t)=K+\sum_i V_i(t)$ and at each time preserves
+$\tau_{H(t)}\propto e^{-H(t)}$. Use a common list of supports,
+including zero terms as necessary. With both endpoint changes
+from and to $K$ included, set
+\[
+ V_{\rm tot}
+ =\sup_{\{t_j\}}\sum_{j,i}\|V_i(t_j)-V_i(t_{j-1})\| .
+\]
+The endpoint changes are part of the estimate. No physical
+operation to restore $K$ is needed. A static perturbation costs
+twice its summed norm. Assume a bounded-variation path, with
+bounded measurable generators in each finite volume and a
+specified measurable Lindblad representation. An integrable
+uniform majorant suffices wherever a defect is integrated.
+
+Allowed target generators include local jumps and a local
+Hamiltonian drift. Their summed squared jump norms and summed
+drift norms are polynomial in $N$. Only the \emph{total}
+generator need preserve the instantaneous Gibbs state. We
+also allow the Gaussian family and drift in
+Lemma~\ref{gauss}, at the instantaneous Hamiltonian. Fixed-size
+local terms in this paper can even use noncontiguous sites.
+We may insert faults on nonempty sets $X_i$, charged
+$k=\sum_i |X_i|$ with repeated visits. Faults can share an
+inaccessible quantum environment. They are adverse interventions
+used to test robustness. The memory itself remains passive.
+The permitted feedback model is specified in
+Section~\ref{sec:faults}.
+
+\begin{theorem}[Common code]\label{thm:central}
+Suppose that the source stores a qubit with Bell overlap at
+least $1/2+\delta$ for some fixed $\delta>0$ until time
+$T=\exp(c L^\alpha)$, $c,\alpha>0$. There is a single encoder
+and decoder, independent of the target choices, and there are
+constants $b_1,b_2,b_3>0$ such that, for all sufficiently large
+members, the diamond error of the target qubit channel from
+the identity is at most $T^{-b_3}$ whenever
+\begin{equation}\label{eq:budget}
+       0\leq t\leq T^{b_1},\qquad
+                V_{\rm tot}+k\leq b_2\log T .
+\end{equation}
+This includes unconditional readout under classical feedback
+from faults with the same budgets on each branch.
+\end{theorem}
+
+The source storage experiment may use a different encoder
+at each size. The common code in the conclusion may differ
+from the one in the hypothesis and need not be efficiently
+computable. The proof first constructs a state that already
+has high recovered overlap, together with a small local
+error in \eqref{eq:siteinput}. We use this \emph{fixed} state
+for the actual encoder, including across different Hamiltonians.
+Varying comparison states enter only in the analysis.
+
+\subsection{Relation to previous work}
+
+The defect in \eqref{eq:siteinput} and extraction of a
+simultaneous rotation at one time occur in
+\cite[Definition 2.10 and Lemma 15.1]{dm}. We use the sitewise
+form for the two explicit jump floors in \emph{Patterns}.
+The relation between filtered approximate detailed balance
+and metastability was studied by Bergamaschi, Chen and Vazirani
+\cite[Appendix C]{bcv}, and by Wang, Ye and Chen
+\cite[Appendix B]{wyc}. Our use of a short power in a
+backward test allows comparison to generators with different
+jump operators. The interpolation method is related to weighted
+norm proofs of data processing \cite{beigi}.
+
+Robustness with a common stationary state and time-dependent
+noise is known for structured models. In particular
+\cite[Section S6]{liu} includes extensive weak perturbations
+for a four-dimensional toric memory with a preparation using the
+perturbed Gibbs marginal. The hierarchy analysis of
+\cite{hierarchy} is conditional on specific local reduction
+and generation hypotheses. Theorem~\ref{thm:central} starts
+instead with the success of one thermal experiment and imposes
+a total perturbation budget. It extends the common-code result
+of \emph{Criterion} to noncommuting source interactions under
+the complete floors above. Generic, perfectly resolved
+perturbations are excluded from the target unless they meet the
+local bounds or the operator estimates below. The order-of-limits
+problem in that prescription is discussed in \cite{cooling}.
+
+\section{Weighted evolution and stationarity}
+
+In this section $\delta$ denotes a defect bound, separate from the
+positive fidelity gap in Theorem~\ref{thm:central}.
+Fix an integer $p\ge2$, set $v=1/(2p)$ and take any square matrix
+$M$ with $\|M\|_{2p}=1$. Define
+\[
+ \omega=(MM^\dagger)^p,\qquad
+ \R_M(T)=\|M^\dagger T M\|_p,\qquad
+ D_M(A)=AM-M\Gamma_v^H(A),\qquad d_A=\|D_M(A)\|_{2p}.
+\]
+The positive operator $\omega$ has trace one. The matrix $M$ need
+not be positive or invertible. For an effect $0\le T\le I$,
+\begin{equation}\label{eq:effect}
+ \Tr\omega T\ \le\ \R_M(T)
+ =\|\omega^v T\omega^v\|_p\ \le\ (\Tr\omega T)^{1/p}.
+\end{equation}
+Indeed $M=\omega^v U$ with $U$ unitary after extending the polar
+factor. The lower bound follows by pairing with $\omega^{1-2v}$
+and applying H\"older's inequality. For the upper bound interpolate
+$T^{1/2}\omega^{z/2}$ at $z=1/p$ between operator norm at most one
+on $\Re z=0$ and Hilbert--Schmidt norm $(\Tr\omega T)^{1/2}$ on
+$\Re z=1$, then square the norm. Powers on the kernel are taken
+as zero.
+
+Consider a trace-preserving Lindblad generator with adjoint
+\[
+ \LL^*(T)=G^\dagger T+TG+\sum_a J_a^\dagger T J_a .
+\]
+The stationary state is $\sigma=e^{-H}/\Tr e^{-H}$, tensored
+with the normalized identity if a reference is present. Thus
+$\LL(\sigma)=0$. Sums may be integrals with the indicated finite
+bounds. Put
+\begin{equation}\label{eq:delta}
+ \delta=2d_G+\sum_a d_{J_a}(2\|J_a\|+d_{J_a}),\qquad
+ n=\|\LL^*\|_{\infty\to\infty}.
+\end{equation}
+The norm $n$ includes the identity extension on the reference and
+is at most $2\|G\|+\sum_a\|J_a\|^2$.
+
+\begin{theorem}\label{thm:evolve}
+For a specified measurable jump representation and an effect
+evolving in the direction of the backward readout,
+$\dot T(t)=\LL_t^*(T(t))$, with fixed $H,M$ and possibly varying
+Gibbs-preserving generators,
+\begin{equation}\label{eq:linear}
+ \R_M(T(b))\le \R_M(T(a))+\int_a^b\delta(t)\,dt .
+\end{equation}
+At each time the state itself obeys
+\begin{equation}\label{eq:stationary}
+ \|\LL(\omega)\|_1\le 2e\sqrt{p n\delta}.
+\end{equation}
+No bound on an inverse power of $\omega$ enters either estimate.
+\end{theorem}
+
+\begin{proof}
+First freeze the generator. Let $\mathcal A_v$ have the formula
+for $\LL^*$ with $G,J_a$ replaced by
+$G_v=\Gamma_v^H(G),J_{a,v}=\Gamma_v^H(J_a)$. Then
+\[
+ \mathcal A_v(X)
+ =\sigma^v\LL^*(\sigma^{-v}X\sigma^{-v})\sigma^v .
+\]
+Its semigroup contracts the Schatten $p$ norm. For completeness,
+write $\Phi=e^{h\LL}$ for $h\ge0$ and interpolate the maps
+\[
+ \mathcal P_z(X)=\sigma^{z/2}
+     \Phi^*(\sigma^{-z/2}X\sigma^{-z/2})\sigma^{z/2}.
+\]
+On $\Re z=0$ they contract operator norm by unital complete
+positivity and unitary multiplication. At $z=1$ the trace adjoint
+is the unital completely positive map
+$Y\mapsto\sigma^{-1/2}\Phi(\sigma^{1/2}Y\sigma^{1/2})\sigma^{-1/2}$
+by stationarity. Thus the maps contract trace norm on $\Re z=1$.
+For unit Schatten $p$ and conjugate $p'$ arguments $X=U|X|$ and
+$Y=V|Y|$, apply the scalar three-lines inequality to
+\[
+ \Tr |Y|^{p'(1-z)}V^\dagger
+            \mathcal P_z(U|X|^{pz}).
+\]
+This proves the claim at $z=1/p$, where
+$\mathcal P_{1/p}=e^{h\mathcal A_v}$. In particular for $A\ge0$,
+differentiating the $p$th power of the norm at $h=0$ gives
+\begin{equation}\label{eq:diss}
+             \Tr A^{p-1}\mathcal A_v(A)\le0 .
+\end{equation}
+
+Put $A=M^\dagger T M$ and expand the difference as follows.
+\begin{align*}
+ M^\dagger\LL^*(T)M-\mathcal A_v(A)
+ &=D_M(G)^\dagger TM+M^\dagger T D_M(G)\\
+ &\quad+\sum_a\left[
+ D_M(J_a)^\dagger TJ_a M
+ +(M J_{a,v})^\dagger T D_M(J_a)\right].
+\end{align*}
+By H\"older's inequality its norm in Schatten $p$ is at most
+$\delta\|T\|$, since $\|M J_{a,v}\|_{2p}\le\|J_a\|+d_{J_a}$.
+In particular no separate estimate on $\|J_{a,v}\|$ is needed.
+For fixed $M$ this gives $\dot A=\mathcal A_v(A)+E$ with
+$\|E\|_p\le\delta$ along the effect evolution. The upper derivative
+of $\|A\|_p$ is at most $\delta$, by comparison with
+$e^{h\mathcal A_v}A$ to first order. This also holds at $A=0$.
+Integration proves \eqref{eq:linear} for bounded measurable
+generators, using the pointwise calculation at differentiability
+times of the absolutely continuous evolution.
+
+To prove \eqref{eq:stationary}, test instead with
+$T=I\pm\lambda X$, $X=X^\dagger$, $\|X\|\le1$, $0<\lambda\le1/p$.
+These operators are positive and $\|A\|_p\le1+\lambda$.
+Equation~\eqref{eq:diss} and the same identity give
+\[
+ \Tr A^{p-1} M^\dagger\LL^*(T) M
+         \le (1+\lambda)^p\delta .
+\]
+Since $\LL^*(I)=0$, replacing $A^{p-1}$ on the left by
+$(M^\dagger M)^{p-1}$ gives
+$\pm\lambda\Tr\omega\LL^*(X)$ with absolute error at most
+$(p-1)(1+\lambda)^{p-2}\lambda^2 n$. Indeed telescope the $p-1$
+powers and use H\"older with all $p$ factors in Schatten $p$.
+Taking both signs and then the supremum over $X$ yields
+\[
+       \|\LL(\omega)\|_1\le e(\delta/\lambda+p n\lambda).
+\]
+Take $\lambda=\sqrt{\delta/(p n)}$ if $0<\delta\le n/p$.
+For larger $\delta$ use $\|\LL(\omega)\|_1\le n$, and handle
+$\delta=0$ by a limit or $n=0$ directly.
+\end{proof}
+
+\section{A local bound at short imaginary time}
+
+Let $K$ be the original Hamiltonian and $\rho$ any joint state.
+Choose $s=1/(4m)$ for an integer $m\ge2$. Assume for every
+one-site matrix $A$ that
+\begin{equation}\label{eq:site}
+ F(A)=A\rho^s-\rho^s\Gamma_s^K(A),\qquad
+                 \|F(A)\|_{1/s}\le\epsilon\|A\|.
+\end{equation}
+The sitewise comparison in \eqref{eq:siteinput} supplies this
+hypothesis after choosing a single rotation. More explicitly, if
+the root mean square bound for each trace-orthonormal element
+at site $i$ is $C I_i^\theta$, averaging the sum of all squared
+defects gives one rotation with total at most
+$C^2q^2\sum_i I_i^{2\theta}$, where the site dimensions are at
+most $q$. Expanding a one-site matrix and using Cauchy--Schwarz
+therefore permits $\epsilon=C q^{3/2}(\sum_i I_i^{2\theta})^{1/2}$.
+For $0<2\theta\le1$ this is at most
+$C q^{3/2}N^{1/2-\theta}(\sum_i I_i)^\theta$ on $N$ sites.
+
+Let each Hamiltonian $H$ used below, including $K$, have a
+decomposition $H=\sum_Y h_Y$ with at most $b$ sites per summand
+and $\sup_i\sum_{Y\ni i}\|h_Y\|\le J$. The same support bound
+covers local test operators and perturbation summands. We allow
+repeated supports. Scalar shifts can be dropped. Put
+\[
+ a=2bJ,\qquad 2as<1,\qquad
+ g(t)=\frac1{1-at},\qquad \ell(t)=\int_0^t g(x)\,dx ,
+\]
+where $s$ is chosen sufficiently small. Define
+\[
+ c(t)=\frac{bq^b(1-as)}{(1-a(s+t))^2},\qquad
+ \chi=\int_0^s c(t)\,dt=\frac{bq^b s}{1-2as}.
+\]
+
+\begin{lemma}\label{lem:tilt}
+For $A$ on at most $b$ sites and either sign,
+\[
+ \|\Gamma_{\pm t}^H(A)\|\le g(t)\|A\|\quad (0\le t\le2s),
+ \qquad
+ \|F(\Gamma_{\pm t}^H(A))\|_{1/s}
+       \le c(t)\epsilon\|A\|\quad(0\le t\le s).
+\]
+These estimates need a bound on the sum of norms incident to a site.
+No separate degree bound is required.
+\end{lemma}
+
+\begin{proof}
+In a commutator sequence of length $j$ the next term must meet a
+union of at most $(j+1)b$ sites. At order $n$ the sum of products
+of the selected term norms is at most $(bJ)^n n!$. Each nested
+commutator expands into at most $2^n$ signed products. Summing
+the exponential series proves the first assertion.
+
+For any matrix $X$ on at most $b$ sites expand in tensor products
+of unitary shift and phase matrices, orthonormal for the normalized
+trace. The coefficient sum in absolute value is at most
+$q^b\|X\|$ by Cauchy--Schwarz. For a product of one-site unitaries,
+apply the rule
+\[
+                F(XY)=X F(Y)+F(X)\Gamma_s^K(Y).
+\]
+Each suffix is still a unitary on at most $b$ sites. The first
+assertion bounds its tilt by $g(s)$, giving
+$\|F(X)\|_{1/s}\le b q^b g(s)\epsilon\|X\|$.
+A product of $n+1$ arbitrary local factors thus has defect at
+most $(n+1)b q^b g(s)^{n+1}\epsilon$ times the product of their
+operator norms. Apply this to each signed product in the nested
+commutator expansion. The remaining scalar sum is
+$b q^b g(s)\sum_{n\ge0}(n+1)(atg(s))^n=c(t)$.
+\end{proof}
+
+\section{Positive comparison and normalization}
+
+Write $H=K+\sum_i V_i$, $W=\sum_i\|V_i\|$ and put
+\[
+ Q=e^{-sH}e^{sK},\quad X=Q\rho^s,\quad r=\|X\|_{1/s},\quad
+ B=XX^\dagger=Q\rho^{2s}Q^\dagger,\quad z=\|B\|_{1/(2s)}=r^2.
+\]
+There are two useful choices for the preceding theorem,
+\begin{equation}\label{eq:matrix}
+ (j,v,M)=(1,s,X/r)\quad\text{or}\quad(2,2s,B/r^2).
+\end{equation}
+They give the same comparison state $\omega=(B/z)^{1/(2s)}$.
+The second choice gives $M=\omega^{2s}$ exactly. This state
+is used to bound effects. Its reference marginal need not be
+the original marginal.
+
+\begin{theorem}\label{thm:perturb}
+For either choice in \eqref{eq:matrix},
+\[
+ e^{-\ell(s)W}\le r\le e^{\ell(s)W},\qquad
+ d_A\le j c(s)\epsilon e^{2\ell(s)W}\|A\|
+\]
+for every test on at most $b$ sites.
+\end{theorem}
+\begin{proof}
+We use the relative exponential estimate of
+\cite[Lemma 7.2]{dm}. The left logarithmic derivative of $e^{tK}e^{-tH}$ is
+$\Gamma_t^K(K-H)$. Lemma~\ref{lem:tilt} and integration bound
+this product by $e^{\ell(t)W}$ for $0\le t\le 2s$.
+Interchanging $K,H$ bounds its inverse. At $t=s$ this controls
+$Q^\dagger$ and its inverse, proving the bounds on $r$.
+
+For $Y=\Gamma_s^H(A)$ direct multiplication gives
+\begin{align}
+ AX-XY&=-QF(Y^\dagger)^\dagger, \label{eq:left}\\
+ YX^\dagger-X^\dagger\Gamma_{2s}^H(A)&=F(Y)Q^\dagger .
+ \label{eq:right}
+\end{align}
+Indeed $Q^{-1}A Q=\Gamma_{-s}^K(Y)$ and
+$\Gamma_s^K(Y)Q^\dagger=Q^\dagger\Gamma_{2s}^H(A)$.
+Apply Lemma~\ref{lem:tilt} to $Y$ and
+$Y^\dagger=\Gamma_{-s}^H(A^\dagger)$. For $j=1$ divide
+\eqref{eq:left} by $r$. For $j=2$ multiply \eqref{eq:left}
+on the right by $X^\dagger$ and \eqref{eq:right} on the left by
+$X$, add, and divide by $r^2$. H\"older's inequality gives
+the stated bound since $\|Q\|/r\le e^{2\ell(s)W}$.
+\end{proof}
+
+\section{Variation between Hamiltonians}
+
+Use a common list of interaction supports, padding with zero terms
+as needed. Write $H_k=K+\sum_i V_{k,i}$ and
+$W_k=\sum_i\|V_{k,i}\|$ for $k=0,1$. Let
+\[
+ \Delta=H_1-H_0,\qquad d=\sum_i\|V_{1,i}-V_{0,i}\|.
+\]
+Interpolate $H_\lambda=H_0+\lambda\Delta$ on $0\le\lambda\le1$.
+The uniform local bound holds along this segment by convexity.
+Use subscripts $\lambda$ for the preceding matrices and set
+$N_\lambda=r_\lambda^j M_\lambda$, so $N_\lambda$ is $X_\lambda$
+or $B_\lambda$. Put $P_\lambda=e^{vK}e^{-vH_\lambda}$.
+
+\begin{theorem}\label{thm:switch}
+The exact relative product is
+$P_0^{-1}P_1=e^{vH_0}e^{-vH_1}$. It and its inverse have norm
+at most $e^{\ell(v)d}$, and
+$|\log(r_1/r_0)|\le\ell(s)d$. Moreover
+\begin{align}
+ \|N_1-N_0P_0^{-1}P_1\|_{1/v}
+ &\le j\chi\epsilon d\, r_0^j
+        e^{2\ell(s)W_0+\ell(v)d},\label{eq:un}\\
+ \R_{M_1}(T)&\le (r_0/r_1)^{2j}e^{2\ell(v)d}
+ \left(\R_{M_0}(T)+2j\chi\epsilon d\, e^{2\ell(s)W_0}\|T\|\right).
+ \label{eq:switch}
+\end{align}
+In particular, starting from $H_0=K$ and taking $j=2$ gives
+the comparison with $\rho^{2s}e^{2sK}e^{-2sH_1}$ directly.
+The additive error vanishes with the size of a switch.
+\end{theorem}
+
+\begin{proof}
+The relative norm estimate follows as in Theorem~\ref{thm:perturb}.
+The same estimate for $Q_1Q_0^{-1}=e^{-sH_1}e^{sH_0}$ and its
+inverse proves the logarithmic bound. By differentiating the
+matrix exponential,
+\begin{align*}
+ Y_\lambda&=\dot Q_\lambda Q_\lambda^{-1}
+       =-\int_0^s\Gamma_{-t}^{H_\lambda}(\Delta)\,dt,\\
+ Z_\lambda&=P_\lambda^{-1}\dot P_\lambda
+       =-\int_0^v\Gamma_t^{H_\lambda}(\Delta)\,dt .
+\end{align*}
+Here $\Gamma_s^{H_\lambda}(Y_\lambda)=Y_\lambda^\dagger$.
+For $j=1$, $Z_\lambda=Y_\lambda^\dagger$.
+For $j=2$, $Z_\lambda=\Gamma_{2s}^{H_\lambda}(Y_\lambda)
++Y_\lambda^\dagger$. Applying \eqref{eq:left}--\eqref{eq:right}
+to $A=Y_\lambda$ gives
+\[
+ \dot N_\lambda=N_\lambda Z_\lambda+E_\lambda,\qquad
+ \|E_\lambda\|_{1/v}\le
+ j\chi\epsilon d\,\|Q_\lambda\|r_\lambda^{j-1}.
+\]
+Indeed $\dot X_\lambda=Y_\lambda X_\lambda$ and
+$\dot B_\lambda=Y_\lambda B_\lambda+B_\lambda Y_\lambda^\dagger$.
+Both $F(Y_\lambda)$ and $F(Y_\lambda^\dagger)$ cost at most
+$\chi\epsilon d$ by integrated Lemma~\ref{lem:tilt}.
+
+Integrating the derivative of $N_\lambda P_\lambda^{-1}$ gives
+\[
+ N_1-N_0 P_0^{-1}P_1
+       =\int_0^1 E_\lambda P_\lambda^{-1}P_1\,d\lambda .
+\]
+Use $\|Q_\lambda\|\le e^{\ell(s)(W_0+\lambda d)}$,
+$r_\lambda\le r_0 e^{\ell(s)\lambda d}$,
+$1/r_0\le e^{\ell(s)W_0}$ and $j\ell(s)\le\ell(v)$ to obtain
+\eqref{eq:un}. Finally put $C=N_0P_0^{-1}P_1$. In
+$N_1^\dagger T N_1-C^\dagger T C$ take one difference at a time
+and apply H\"older. Both $\|N_1\|_{1/v}$ and $\|C\|_{1/v}$ are
+at most $r_0^j e^{\ell(v)d}$. Division by $r_1^{2j}$ proves
+\eqref{eq:switch}.
+\end{proof}
+
+\begin{corollary}\label{cor:path}
+Suppose the Hamiltonian follows a path of total variation $V$
+in the sum of term norms, with $W(t)\le W_*$. Parametrize it
+in backward readout order. Assume bounded measurable generators
+preserving the instantaneous Gibbs state and use \eqref{eq:delta}
+at the current $M(t),H(t)$. Then
+\[
+ \R_{M(b)}(T(b))\le e^{4\ell(v)V}
+ \left(\R_{M(a)}(T(a))+\int_a^b\delta(t)\,dt+
+                   2j\chi\epsilon e^{2\ell(s)W_*} V\right).
+\]
+For a closed path starting and ending at $K$, the initial and
+final comparison state is $\rho$. Thus the physical failure
+probability is bounded using \eqref{eq:effect} with the same
+terminal readout.
+\end{corollary}
+\begin{proof}
+For piecewise constant paths compose \eqref{eq:linear} and
+\eqref{eq:switch}, using $(r_0/r_1)^{2j}\le e^{2\ell(v)d}$.
+The ratios telescope in the homogeneous term if retained.
+For absolutely continuous paths let $w$ be the speed in the
+sum of term norms. At differentiability times split a short
+increment into a change of $T$ at fixed $M$ and a change of $M$
+at fixed effect. The same estimates give
+\[
+  \dot{\R}\le \delta+4\ell(v)w\R+
+                  2j\chi\epsilon e^{2\ell(s)W_*}w.
+\]
+The norm is absolutely continuous by finite dimensionality and
+$r>0$. Integration gives the bound. For general bounded variation
+use the increasing parameter equal to time plus accumulated
+variation. Fill jumps by straight segments with time frozen,
+using one-sided limits and including any specified endpoint
+values. In this parameter the time and interaction path are
+Lipschitz. The generator acquires the nonnegative time derivative
+as a multiplier, so the integrated $\delta$ is unchanged.
+The integrated speed is at most $V$, and convex interpolation
+preserves the bounds on $J,W_*$. This proves the assertion.
+\end{proof}
+
+\paragraph{Scope.}
+For fixed-support jumps and drift one applies
+Theorem~\ref{thm:perturb} termwise to $G$, including the
+$J_a^\dagger J_a$ terms, and directly to each jump. Uniform
+polynomial bounds on their respective sums of norms and squared
+norms then cost a polynomial prefactor in \eqref{eq:delta} when
+$c(s)\epsilon e^{2\ell(s)W_*}\le1$. For other jumps the required
+input is control of $d_G$ and $d_{J_a}$ in \eqref{eq:delta}.
+A bound on individual perturbations alone gives no control over
+$W_*$ or $V$.
+
+\section{A filtered bath on a noncommuting sample}\label{sec:gauss}
+
+For the common code take the positive choice $j=2$ in
+\eqref{eq:matrix}. Then $M=\omega^u$ with $u=2s=1/(2p)$
+and $p=m$. We need estimates both for a backward effect and
+for the actual state. Here and in the applications let
+$Q(N)$ denote a polynomial with uniform coefficients, which
+can change at each use. For the moment $B_0$ denotes any
+of the dimensionless Hamiltonians $H$ above. Suppress the
+superscript on $\Gamma$. For a normalized state $\omega$
+define
+\[
+ d_*(\omega)=\max_{i,\,\|A_i\|\leq1}
+            \|A_i\omega^u-\omega^u\Gamma_u(A_i)\|_{1/u}
+\]
+over one-site operators.
+
+\begin{lemma}[Gaussian evolutions]\label{gauss}
+
+Use any collection of Hermitian data matrices $A$ of bounded
+support with $\sum_A\|A\|^2\leq Q(N)$. For each $A$ use jumps
+\[
+ J_{A,r}=f_r(\ad_{B_0})A,\qquad
+ f_r(x)=\exp[-(x-r)^2/2-x/4]
+\]
+with an even positive measure satisfying
+$\int\e^{|r|/2}\,d\nu_A(r)\leq C$. This includes
+$\e^{-|r|}dr$ and a single atom at zero. Use the drift
+$H_{\rm d}=\frac i2\tanh(\ad_{B_0}/4)B$ where
+$B=\sum_A\int J_{A,r}^\dagger J_{A,r}\,d\nu_A(r)$.
+The physical Hamiltonian drift may be included.
+With an arbitrary untouched reference the generator preserves
+the sample Gibbs state and obeys
+\[
+ \delta+\|(\cL\otimes\id_R)(\omega)\|_1
+                       \le Q(N)d_*(\omega)
+\]
+where $\delta$ is the bound in \eqref{eq:delta} with $M=\omega^u$.
+\end{lemma}
+\begin{proof}
+Write $X=\omega^u$, $F(A)=AX-X\Gamma_u(A)$ and
+$d_*=d_*(\omega)$.
+The product rule
+$F(AC)=A F(C)+F(A)\Gamma_u(C)$, bounded local matrix bases
+and the short imaginary time bound of \emph{Patterns} give
+$\|F(A)\|_{1/u}\leq C\|A\|d_*$ for bounded support and
+$\|[B_0,X]\|_{1/u}\leq CNd_*$. A scalar shift in $B_0$ is harmless.
+For a scalar multiplier $h(x)=\int\widehat h(t)\e^{itx}dt$,
+conjugating $X$ through the real-time unitaries gives
+\begin{align}
+ \|F(h(\ad_{B_0})A)\|_{1/u}
+ &\leq\|\widehat h\|_1\|F(A)\|_{1/u} \notag\\
+ &\quad+\|t\widehat h\|_1
+      (\|A\|+\|\Gamma_u(A)\|)\|[B_0,X]\|_{1/u} .\label{mult}
+\end{align}
+Indeed the difference between $X$ and its real-time rotation
+has $p$-norm at most $|t|\|[B_0,X]\|_{1/u}$.
+
+For $0\leq b\leq1/2$, the multiplier $\e^{bx}f_r(x)$ is a
+translated Gaussian times
+$\exp[(b-1/4)r+(b-1/4)^2/2]$. Thus both Fourier norms in
+\eqref{mult} are bounded by $C\e^{|r|/4}$.
+The multiplier for $J_{A,r}^\dagger$ at $b=0$ is $f_r(-x)$
+and obeys the same bound. Hence, writing $J=J_{A,r}$,
+\[
+ \|\Gamma_b J\|\leq C\|A\|\e^{|r|/4},\qquad
+ \|F(\Gamma_b J)\|_{1/u}+\|F(J^\dagger)\|_{1/u}
+       \leq CN\|A\|\e^{|r|/4}d_* .
+\]
+In particular the product rule on $J^\dagger J$ and the
+measure bound give $\|F(B)\|_{1/u}\leq Q(N)d_*$, $\|B\|\leq Q(N)$.
+For \eqref{mult} on $B$ one also needs
+$\|\Gamma_u(B)\|\leq Q(N)$. Indeed the multiplier for
+$\Gamma_u(J^\dagger)$ is a translated Gaussian times
+$\exp[-(u+1/4)r+(u+1/4)^2/2]$. Multiplying its bound by
+that of $\Gamma_u(J)$ cancels the $ur$ terms, leaving at most
+$C\|A\|^2\e^{|r|/2}$.
+
+Set $G_0=-B/2-iH_{\rm d}$. Directly
+\[
+ \Gamma_b(G_0)=-g_b(\ad_{B_0})B,\qquad
+ g_b(x)=\frac{\e^{bx}}{1+\e^{x/2}} .
+\]
+For $0\leq b\leq1/2$ the function and its first three
+derivatives are uniformly bounded. Multiply by a smooth cutoff
+equal to one on all gaps and supported in an interval of
+length $O(N)$, possible since $\|B_0\|=O(N)$ up to a scalar.
+The Fourier transform is bounded by
+$CN\min(1,|t|^{-3})$ by integration by parts.
+Equation~\eqref{mult} gives
+$\|F(\Gamma_b G_0)\|_{1/u}\leq Q(N)d_*$.
+The preceding estimates with $b=0$ imply the bound on
+$\delta$ by \eqref{eq:delta}. Here $d_*$ is uniformly bounded,
+and $\sum_A\|A\|^2$ and the frequency integrals have the
+stated bounds.
+For $m'=1/(2u)$ the exact identity
+\[
+ A\sqrt\omega-\sqrt\omega\,\Gamma_{1/2}(A)=
+ \sum_{j=0}^{m'-1} X^j F(\Gamma_{ju} A)X^{m'-1-j}
+\]
+and H\"older turn these bounds into Hilbert--Schmidt bounds
+with the same polynomial losses for $A=G_0,J$.
+
+In each gain $J\omega J^\dagger$ replace $J\sqrt\omega$
+by $\sqrt\omega\,\Gamma_{1/2}(J)$ on both sides. The trace-norm
+error is bounded by the Hilbert--Schmidt error times the sum
+of the two Hilbert--Schmidt norms, hence by
+$Q(N)\|A\|^2\e^{|r|/2}d_*$ for the original jump seed $A$.
+Similarly replace $G_0\sqrt\omega$ in the drift and its adjoint.
+The substituted terms sum to zero because
+$\Gamma_{1/2}(J_{A,r})=J_{A,-r}^\dagger$,
+the measures are even and
+$\Gamma_{1/2}(G_0)+\Gamma_{1/2}(G_0)^\dagger=-B$.
+These identities also prove Gibbs stationarity. The optional
+physical drift costs at most $u^{-1}\|[B_0,X]\|_{1/u}$ by telescoping
+$X^{1/u}$. Summing proves the claim.
+\end{proof}
+
+\section{The common code in the presence of faults}\label{sec:faults}
+
+\subsection{Acquiring an input only once}
+
+Start from the hypothesis of Theorem~\ref{thm:central}.
+Divide the original storage interval into
+$k_0=\lceil\sqrt T\rceil$ consecutive channels $M_j$.
+The first inequality of \eqref{eq:concur} and the final Bell
+score imply $2\delta\leq\prod_j\kappa(M_j)$. Hence some
+interval has $\kappa(M_j)\geq(2\delta)^{1/k_0}$.
+By the second inequality of \eqref{eq:concur} there is an
+isometric qubit encoding for that interval with recovered
+error at most $6\log(1/(2\delta))/k_0$. This uses one interval
+of the time-dependent experiment with a new preparation.
+It makes no assumption that the later dynamics repeats an
+earlier channel.
+
+Run this shorter experiment, mixing a weight at most $1/k_0$
+of $\sigma$ into its input for faithfulness. Choose a regular
+instant of its second half with $\cI\leq C N/\sqrt T$.
+The remainder of that experiment and its readout give a decoder
+on the state at this time. Undo the rotation in
+\eqref{eq:siteinput} as part of this decoder. The rotated
+state $\rho$ has marginal $I_R/2$, since the preparation,
+evolution and rotation are sample channels. It is therefore
+a normalized Choi state of a deterministic encoder. For this
+fixed encoder and decoder, let $T_*$ be the effect testing
+Bell failure, pulled back through the decoder. We have
+\begin{equation}\label{eq:source}
+       \Tr\rho T_*\leq C_\delta T^{-1/2},\qquad
+       \epsilon\leq C\sqrt N\,T^{-\theta/2}
+\end{equation}
+in the notation of \eqref{eq:site}. The rotation, preparation
+and decoder are fixed before specifying the target evolution.
+
+\subsection{Paying for local visits}
+
+Put $d=q$ for the uniform bound on spin dimension.
+
+Let $\mathcal P_X$ replace spins $X$ by the maximally mixed state
+and discard their correlations. For $q_X=\dim S_X$ and every
+positive $Y$ on $X$ and any other registers, pinching in a basis
+of $X$ gives
+\[
+ Y\le q_X I_X\otimes\operatorname{Tr}_X Y=q_X^2\mathcal P_X(Y).
+\]
+After any trace-preserving fault on $X$ and its environment,
+the marginal on $X^c R$ is unchanged. Hence on $S R$ the actual
+post-fault state is bounded above by $q_X^2$ times the
+depolarization of the actual pre-fault marginal. Induction by
+positivity bounds the final state on $S R$ by $d^{2k}$ times that
+of the history with every fault replaced by $\mathcal P_X$.
+This argument for a prescribed history uses no independence of
+the environment from the incoming state.
+
+Now use $M=\omega^u$ as in Section~\ref{sec:gauss}.
+At any point on the path $W\leq V_{\rm tot}$.
+By Theorem~\ref{thm:perturb} for a product of single-site
+unitaries $U$ on $\ell\geq1$ spins, the product rule gives
+\[
+ \|\Gamma_u^H(U)\|\leq e^{C\ell},\qquad
+ \|U M-M\Gamma_u^H(U)\|_{2p}
+       \leq e^{C(\ell+V_{\rm tot})}\epsilon .
+\]
+Indeed each single-site factor has tilted norm at most $g(u)$.
+Expand $(UM)^\dagger T(UM)$ by replacing the two factors
+one at a time. H\"older and the triangle inequality give
+\[
+ \R_M(\mathcal P_X^*T)\leq e^{C\ell}
+       (\R_M(T)+ e^{C V_{\rm tot}}\epsilon),
+\]
+using the representation of depolarization as an average over
+products of one-site unitaries on $X$.
+
+Apply Corollary~\ref{cor:path} on all intervals between visits,
+with the comparison starting and ending at $K$. The sum of
+variations is at most $V_{\rm tot}$ including the endpoint
+comparisons. At jumps of $H$ coinciding with a fault, one may
+first do the comparison and then the fault estimate. The
+number of nonempty visits is at most $k$. Thus the terminal
+failure test $T_*$ pulled through the surrogate schedule
+to $T_0$ satisfies
+\begin{equation}\label{eq:final}
+ \Tr\rho T_0\leq e^{C(V_{\rm tot}+k)}
+ \left[(\Tr\rho T_*)^{1/p}
+            +(1+t+V_{\rm tot}+k)Q(N)\epsilon\right]
+\end{equation}
+whenever $e^{C V_{\rm tot}}\epsilon$ is sufficiently small,
+with the constant enlarged if necessary. This uses the two
+sides of \eqref{eq:effect}, the fixed-support observation
+after Corollary~\ref{cor:path} and Lemma~\ref{gauss}.
+For a prescribed schedule the factor $d^{2k}$ for actual
+faults can be absorbed in the exponential.
+
+\paragraph{Classical feedback from faults.}
+The same factor $d^{2k}$ suffices for average failure when fault
+outcomes determine subsequent times, supports, instruments,
+Hamiltonians, bath generators and the stopping time. Assume an
+initial environment independent of $S R$, a finite or countable
+outcome instrument at each visit, and uniform pathwise budgets.
+Every branch terminates after finitely many visits.
+The bath between visits has no access to the retained quantum
+environment. Its evolution conditional on past records must be
+trace preserving. In particular this model does not supply free
+measurement records from the bath.
+
+Fix a complete classical record $\gamma$. At visit $i$ let
+$q_i=\dim S_{X_i}$ and let $\mathcal A_i$ be the selected
+trace-nonincreasing completely positive map on those spins and
+the environment $E$. In an auxiliary experiment run just these
+instruments on $E$, replacing each incoming block by a fresh
+half $A_i$ of the normalized Bell pair
+\[
+ |\phi_i\rangle_{C_i A_i}
+      =q_i^{-1/2}\sum_{a=1}^{q_i}|a\rangle_{C_i}|a\rangle_{A_i}.
+\]
+Keep the partner $C_i$ and the output block $B_i$ on a shelf,
+using fresh registers even for a repeated visit. At the end trace
+out $E$. Denote the resulting unnormalized positive operator on
+all pairs $C_i B_i$ by $M_\gamma$ and its trace by $w_\gamma$.
+The $w_\gamma$ are branch probabilities of the auxiliary experiment
+in which each incoming block has marginal $I/q_i$. At each node
+the instrument sums to a channel, so $\sum_\gamma w_\gamma\le1$
+even if only a subset of terminal records is retained.
+
+Now fix the full physical schedule along $\gamma$. Define a
+completely positive map $\Lambda_\gamma$ of an input operator
+$M$ on all the pairs by starting the spins and reference in
+$\rho$, adjoining $M$, and performing the scheduled bath
+evolutions. In place of visit $i$, contract the incoming $X_i$
+and $C_i$ against $\langle\phi_i|$ on the left and
+$|\phi_i\rangle$ on the right. Insert $B_i$ as the new $X_i$.
+Leave all other blocks untouched. Then, with $\rho_\gamma$ the
+actual unnormalized output on $S R$ and $\sigma_\gamma$ the
+normalized output of the schedule with depolarizations,
+\[
+ \Lambda_\gamma(M_\gamma)=
+     \left(\prod_i q_i^{-2}\right)\rho_\gamma,
+ \qquad \Lambda_\gamma(I)=\sigma_\gamma .
+\]
+For the first identity, defer the trace over $E$ and commute
+each contraction past the later auxiliary instruments, which
+act on disjoint registers. The elementary identity
+\[
+  (\langle\phi_i|_{X_i C_i}\otimes I_{A_i})
+  (|\psi\rangle_{X_i}\otimes|\phi_i\rangle_{C_i A_i})
+  =q_i^{-1}|\psi\rangle_{A_i}
+\]
+holds with arbitrary spectator registers. It transfers the
+incoming block to $A_i$ before the selected map on $A_i E$,
+even for an incoming block entangled with $E$. The squared
+factor is $q_i^{-2}$. For the second identity each contraction
+with $I_{C_i}\otimes I_{B_i}$ gives exactly
+$(I_{B_i}/q_i)\otimes\operatorname{Tr}_{X_i}(\,\cdot\,)$.
+Consequently $M_\gamma\le w_\gamma I$ implies
+\[
+ \rho_\gamma\le w_\gamma\left(\prod_i q_i^2\right)
+                  \sigma_\gamma .
+\]
+Sum the failure probabilities and apply the prescribed surrogate
+bound on each schedule. The auxiliary weights need not coincide
+with the actual outcome probabilities. There is no factor
+counting classical branches.
+
+The factor $q^2$ for one visit cannot be decreased in this
+general state domination. Take the incoming block maximally
+entangled with a spectator of equal dimension and the identity
+fault. Depolarization gives $I/q^2$ whereas the actual state is a
+rank-one projector. The result concerns unconditional failure.
+Conditioning on an event of probability $r>0$ can cost a factor
+$1/r$, since a selected outcome can change the normalized marginal
+outside the fault set.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:central}]
+Insert \eqref{eq:source} in \eqref{eq:final}, including the
+fault factor above. Since $N$ grows at most polynomially in
+$L$, we can take $b_1,b_2>0$ sufficiently small that the
+Bell failure probability under \eqref{eq:budget} is at most
+$T^{-b}$ for some $b>0$. The trace distance in trace norm
+of the normalized Choi output from the Bell state is at most
+$2T^{-b/2}$. A qubit channel's diamond distance from the
+identity is at most twice that trace norm, by representing a
+pure test as a reference filter of norm at most $\sqrt2$
+on the Bell pair. Reducing the exponent proves the conclusion.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,>=stealth]
+  \draw[->] (0,0)--(11.2,0);
+  \draw (0,.1)--(0,-.1) node[below] {Encode};
+  \draw (10.7,.1)--(10.7,-.1) node[below] {Decode};
+  \draw[thick] (0,.7)--(1,.7)--(1,1.36)--(4.7,1.36)
+        --(4.7,1.05)--(8.6,1.05)--(8.6,.7)--(10.7,.7);
+  \node[left] at (0,.7) {$K$};
+  \node[above] at (3,1.36) {$H_1$};
+  \node[above] at (6.7,1.05) {$H_2$};
+  \foreach \x in {2.4,6.2,7.1}{
+   \draw[thick] (\x-.09,-.09)--(\x+.09,.09)
+              (\x-.09,.09)--(\x+.09,-.09);}
+  \draw[<-,thick] (.05,-1)--(10.65,-1);
+  \node[below] at (5.35,-1) {Propagate the fixed failure test backward};
+  \node[above] at (5.35,2.03) {Changes charged in summed interaction norm};
+  \node[below] at (4.85,-.16) {Fault visits};
+\end{tikzpicture}
+\caption{A possible schedule. Each change of Hamiltonian
+is charged, including the two endpoint comparisons.
+The crosses mark faults. The backward test is a calculation.
+It does not act on the device.}
+\end{figure}
+
+\section{Classical layouts and conditional codes}
+\label{sec:layouts}
+
+Consider a $d$-dimensional box, $d\geq2$, with $N=L^d$ sites of
+bounded dimension. At site $i$ write the Hilbert space as
+$\bigoplus_{b\in\cA_i}D_{i,b}$ with nonzero summands and projections
+$P_{i,b}$. A layout $a$ specifies one letter at every site. Put
+\[
+ P_a=\prod_iP_{i,a_i},\qquad D_a=\bigotimes_iD_{i,a_i},\qquad
+ \cP(X)=\sum_a P_a X P_a .
+\]
+The dimensionless Hamiltonian $K$ has uniformly bounded range,
+term norms and incidence. Suppose $[K,P_{i,b}]=0$ for every $i,b$.
+Write $K_a$ for its restriction to $D_a$ and
+$\pi(a)=\Tr(\e^{-K_a})/\Tr(\e^{-K})$. Each $K_a$ has the same
+local bounds by compressing each term. The terms need not commute.
+The Gibbs-preserving physical dynamics has either complete floor
+of \emph{How long can a material keep a pattern?}, called
+\emph{Patterns} below. It can depend on time, change the letters,
+and create coherences. A qubit is encoded by a channel acting on
+half a Bell pair. A final deterministic channel acts on the whole
+sample, leaving the reference $R$ untouched. The Bell overlap is
+the probability of passing the Bell projection after decoding.
+
+Here and below $C,c>0$ and polynomials $Q(N)$ can change between
+estimates. Their coefficients are uniform in layouts, inputs,
+volumes and times. Write $\Gamma_z^a(A)=\e^{zK_a}A\e^{-zK_a}$.
+For the rest of the paper we reset the exponent notation. Choose
+$u=1/p$ as in the sitewise comparison of \emph{Patterns},
+with $p$ a sufficiently large even integer. For a normalized joint
+state $\omega$ on $D_a R$ set
+\[
+ d_a(\omega)=\max_{i,\,\|A_i\|\leq1}
+ \|A_i\omega^u-\omega^u\Gamma_u^a(A_i)\|_p .
+\]
+The maximum is over one-site data matrices at the specified letter.
+
+\subsection{Without a lower bound on branch weights}
+
+\begin{lemma}[Pinching a small power]\label{pinch}
+Let $\rho$ be a faithful joint state at an instant of entropy
+production $\cI=-\frac{d}{dt}D(\rho\|\tau\otimes I_R/2)$,
+where $\tau=\e^{-K}/\Tr\e^{-K}$. There is a system unitary $V$
+commuting with all letters and with $K$ and a positive block
+diagonal operator $Y=\bigoplus_a q_a\omega_a$, with normalized
+blocks whenever $q_a>0$, such that
+\begin{align}
+ \sum_a q_a &\leq1,\qquad
+ \|Y-V\rho V^\dagger\|_1\leq CN\epsilon,\label{pinerr}\\
+ \sum_{q_a>0}q_a d_a(\omega_a)^p&\leq CN\epsilon^p,\qquad
+ \epsilon=C\sqrt{N}(\cI/N)^\theta .\label{avgdef}
+\end{align}
+Here $\theta\in(0,1/2)$ is the sitewise exponent. In particular
+the $\ell^1$ distance of $(q_a)$ from the actual layout law is
+at most $CN\epsilon$.
+\end{lemma}
+\begin{proof}
+Take $V=I$ for the filtered floor. For the resolved floor take
+one rotation in the compact closure of $\{\e^{itK}\}$.
+Indeed the sitewise comparison bounds the expected sum of the
+squared single-site basis defects by
+$C\sum_i I_i^{2\theta}\leq CN(\cI/N)^{2\theta}$. Choose a
+rotation at or below the mean and expand arbitrary one-site
+contractions in those bounded bases. With
+$X=(V\rho V^\dagger)^u$, every such contraction $A$ satisfies
+$\|AX-X\Gamma_u(A)\|_p\leq\epsilon$, writing $\Gamma$ for the
+full Hamiltonian.
+
+Each letter projection therefore has commutator with $X$ of
+$p$-norm at most $\epsilon$. The one-site pinching $\cP_i$
+satisfies $X-\cP_i X=\sum_b P_{i,b}[P_{i,b},X]$. Telescope the
+commuting contractive pinchings to obtain
+$\|X-\cP X\|_p\leq CN\epsilon$. Both $X$ and $\cP X$ have
+$p$-norm at most one. Set $Y=(\cP X)^p$. Telescoping the $p$
+factors and applying Schatten H\"older gives \eqref{pinerr}.
+Measurement is trace-norm contractive and $V$ preserves the layout
+law.
+
+For each site and letter choose a matrix-unit basis on $D_{i,b}$
+extended by zero to the other letters at that site. These $A$
+and $\Gamma_u(A)$ commute with the labels. Hence
+\[
+ A\cP X-(\cP X)\Gamma_u(A)=\cP(AX-X\Gamma_u(A)).
+\]
+The $p$th power of its $p$-norm is the sum over layouts of
+$q_a$ times the $p$th power of the corresponding normalized block
+defect. Sum over the $O(N)$ matrices and bound the maximum over
+one-site contractions by the finite basis sum with a uniform
+factor. This proves \eqref{avgdef}. No inverse layout probability
+occurs.
+\end{proof}
+
+\begin{lemma}[A sharper estimate on the actual conditional states]
+\label{disintegrate}
+For the complete floors one can instead use the actual weights
+$p_a=\Tr P_a\rho$ and $\rho_a=P_a\rho P_a/p_a$ on their support.
+For some block unitary $V=\bigoplus_a V_a$ commuting with $K$,
+\begin{equation}\label{physical}
+ \|\rho-\cP\rho\|_1\leq C\sqrt{\cI},\qquad
+ \sum_a p_a d_a(V_a\rho_a V_a^\dagger)^2
+        \leq CN(\cI/N)^{2\theta}.
+\end{equation}
+The rotations need not come from one common time evolution.
+\end{lemma}
+\begin{proof}
+The complete jump form dominates, up to a fixed constant,
+the sum of two stationary generator contributions. One is
+$\sum_i(\cP_i-\id)$, realized by jumps $P_{i,b}$. The other
+uses at every site a Hermitian orthonormal basis within each
+letter, extended by zero on the others. Use the complete
+Gaussian family with its stationary drift or resolved rates
+$g\e^{-C|x|}/(1+\e^x)$ at output-minus-input gap $x$.
+These rates pair with ratio $\e^{-x}$ and can be chosen
+under the given floor. Indeed a change of orthonormal basis
+preserves the equal-coefficient form at every gap or filter
+center. Use half the available form for each contribution.
+The normalized letter projections belong to the within-letter
+basis and have only zero gap, with a uniform positive integrated
+rate also in the Gaussian case. The stationary entropy identity
+of \emph{Patterns} before dropping its first commutator square
+thus lower bounds $\cI$ by a fixed multiple of the sum of
+these two entropy productions. No condition on the physical
+Hamiltonian drift beyond stationarity is needed.
+
+Convexity of relative entropy gives a contribution at least
+$D(\rho\|\cP_i\rho)$ for each generator $\cP_i-\id$.
+Summing gives at least $D(\rho\|\cP\rho)$ by telescoping the
+entropy gains of successive pinchings and contracting each
+relative entropy under the preceding pinchings. Pinsker's
+inequality gives the first estimate.
+
+The second auxiliary semigroup commutes with $\cP$ and
+preserves every layout weight, since all its jumps and drift
+are block diagonal. Its restriction to a diagonal block is
+exactly the corresponding complete data floor for $K_a$.
+Functional calculus of $\ad_K$ on a diagonal block restricts
+to that of $\ad_{K_a}$, including when distinct blocks share
+frequencies. Write $\sigma=\tau\otimes I_R/2$. In
+\[
+ D(\rho\|\sigma)=D(\cP\rho\|\sigma)+D(\rho\|\cP\rho)
+\]
+the last term is nonincreasing under this semigroup by data
+processing. The production from the first term is precisely
+$\sum_a p_a\cI_a(\rho_a)$ for the auxiliary data generators.
+Consequently $\sum_a p_a\cI_a(\rho_a)\leq C\cI$. Apply the
+sitewise comparison separately in each layout, choose a
+rotation there as in Lemma~\ref{pinch}, and use concavity of
+$x^{2\theta}$ with the weights $p_a$. This proves \eqref{physical}.
+\end{proof}
+
+Call a collection of conditional data evolutions \emph{admissible}
+if they have piecewise continuous Lindblad generators,
+so that every intermediate propagator with its reference extension
+is a quantum channel, and at every instant each generator
+satisfies, on every joint state,
+\begin{equation}\label{suff}
+ \|(\cL_a\otimes\id_R)(\omega)\|_1
+       \leq Q(N)d_a(\omega)^\lambda,\qquad \lambda>0 .
+\end{equation}
+The polynomial and the positive exponent $\lambda$ are
+fixed across all system sizes and layouts.
+The collection can be chosen separately in each layout. It need
+not be realizable as a local controlled channel on the whole
+sample. Lemma~\ref{gauss} gives $\lambda=1$ for Gaussian
+generators applied to the data. Theorem~\ref{thm:evolve}
+with its Schatten exponent set to $p/2$ gives
+$\lambda=1/2$ for uniformly summable local generators
+preserving the conditional Gibbs state, by applying its
+stationarity bound at $M=\omega^u$ and the local product
+rule. Here $p$ is even and sufficiently large.
+
+\begin{theorem}[Transfer to many layouts]\label{transfer}
+Suppose an experiment of duration $T$ recovers Bell overlap
+$1/2+\delta$ or better, for fixed $\delta>0$. Fix any collection
+as in \eqref{suff}. There are $b,c>0$ such that for all large $T$
+there is a set $G$ of layouts with the following properties.
+\begin{enumerate}
+\item Each $a\in G$ admits a single conditional qubit encoder and
+decoder with Bell error at most $Q(N)T^{-b}$ simultaneously
+for all its specified evolutions of durations $0\leq v\leq T^b$.
+\item For some physical trajectory and some elapsed time
+$t\geq c\sqrt T$ its layout law $\mu$ satisfies
+$\mu(G)\geq1-Q(N)T^{-b}$. The trajectory may start afresh in a
+subinterval of the original experiment.
+\item For every subset $B$ of layouts,
+\begin{equation}\label{pressure}
+ \mu(B)\log(1/\pi(B))
+    \leq CN[\log(2+T)]^{-1/(d-1)}+\log 2
+\end{equation}
+when $\pi(B)>0$. In particular if $\log N=o(\log T)$,
+$\pi(G)\geq\exp[-o(N)]$ as $N\to\infty$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use the accuracy versus duration theorem and its concurrence
+inequalities in the companion \emph{Criterion} manuscript.
+For clarity the extension to varying generators follows by
+partitioning into $k=\lceil\sqrt T\rceil$ consecutive channels
+$M_j$. The concurrence contraction coefficient $\kappa(M_j)$ is
+the maximum output concurrence of an isometrically encoded Bell
+pair. Contraction under composition and the Bell test give
+$2\delta\leq\prod_j\kappa(M_j)$. Some interval has
+$\kappa(M_j)\geq(2\delta)^{1/k}$. The one-channel recovery bound
+there gives an isometric code on this interval with Bell error
+at most $6\log(1/(2\delta))/k$. This argument uses only the two
+one-channel inequalities in that proof. For a homogeneous
+semigroup the shorter experiment can start at time zero.
+
+Start that experiment, adding weight at most $1/k$ of the
+stationary product state for faithfulness. This adds at most $1/k$
+to the error. The total integrated entropy production is at most
+$CN$. In the second half of the interval choose a regular time $t$
+with $\cI\leq CN/\sqrt T$, measured from the interval start.
+Evolution for the remainder of the interval followed by recovery
+is a decoder for $\rho_t$. Precompose it with $V^\dagger$ after
+the rotation of Lemma~\ref{pinch}. Restrict this decoder to each
+block and denote its Bell failure probability on $\omega_a$ by
+$f_a$. Positivity of the failure effect and \eqref{pinerr} give
+\[
+ \sum_{q_a>0}q_af_a\leq C_\delta T^{-1/2}+CN\epsilon,\qquad
+ \epsilon\leq C\sqrt N\,T^{-\theta/2}.
+\]
+Put $\eta=T^{-\theta/4}$. Let $G$ consist of the positive-weight
+blocks where $f_a\leq\eta$ and $d_a(\omega_a)\leq\eta$.
+Markov's inequality in \eqref{avgdef} and the last display,
+then \eqref{pinerr}, give $\mu(G^c)\leq Q(N)T^{-\theta/4}$.
+
+For any specified propagator $W(v,r)$ the identity
+\[
+ W(v,0)\omega_a-\omega_a=\int_0^v W(v,r)\cL_a(r)(\omega_a)\,dr
+\]
+and trace contraction give a distance at most
+$vQ(N)\eta^\lambda$. The reference marginal of $\omega_a$ need
+not be maximally mixed. Its purified distance from $I_R/2$
+is at most $\sqrt{\eta}$, by applying the decoder and tracing
+out its output. Purify $\omega_a$ with an extra ancilla.
+Uhlmann's theorem gives a purification with reference marginal
+exactly $I_R/2$ within the same purified distance. Discard the
+ancilla to obtain a normalized Choi state $\widehat\omega_a$
+of a trace-preserving encoder. This choice precedes the choice
+of propagator. Its trace-norm distance from $\omega_a$ is at
+most $2\sqrt\eta$. The same restricted decoder therefore gives
+error at most $\eta+2\sqrt\eta+vQ(N)\eta^\lambda$.
+Take $b=\theta\min(1,\lambda)/8$. Finally apply the
+uniform free energy relaxation and binary data processing of
+\emph{Patterns} to the restarted experiment. This gives
+\eqref{pressure}, including the asserted consequence for $G$.
+\end{proof}
+
+\begin{corollary}[Number and visibility of useful layouts]\label{many}
+Suppose $\log N=o(\log T)$. If at least a fixed fraction of sites
+have two or more letters, $G$ contains $\exp(\Omega(N))$ layouts.
+The same holds after removing any set $E$ of Gibbs probability
+at most $\e^{-cN}$. More generally one can remove any $E$ for
+which the right side of \eqref{pressure} divided by
+$\log(1/\pi(E))$ stays bounded strictly below one.
+\end{corollary}
+\begin{proof}
+Then $\mu(G\setminus E)$ is bounded away from zero and
+\eqref{pressure} gives $\pi(G\setminus E)\geq\exp[-o(N)]$.
+For layouts differing only at one site, delete the terms
+touching that site, of total norm $O(1)$. The two partition
+functions of the deleted Hamiltonian have ratio equal to the
+ratio of the two local dimensions. Adding back those terms
+changes each log partition function by $O(1)$ by eigenvalue
+monotonicity. Thus the ratio of two neighboring weights is
+bounded below by a uniform $c_0>0$. Starting at any word and
+changing arbitrary subsets of $m$ nontrivial sites to one fixed
+alternative per site gives $\max_a\pi(a)\leq(1+c_0)^{-m}$.
+This proves the count.
+\end{proof}
+
+For a fixed translation-invariant interaction and identical
+letter readouts, first fix the positive contrast and list
+of centered scores as in the visible patterns theorem of
+\emph{Patterns}. Then choose the fields provided by that
+theorem. For the perturbed equilibrium law $\pi'$ the event
+$E$ of a match satisfies $\pi'(E)\leq\e^{-cN}$.
+Apply the transfer statements to this perturbed experiment
+with its corresponding complete floor. The fields add only a scalar to
+each $K_a$. Hence any conditional bath or screening test invariant
+under scalar shifts is unchanged. Robustness against all fields
+of that fixed local budget would require exponentially many
+useful layouts \emph{outside} the prescribed list, provided the
+controller has a positive density of nontrivial sites. In
+particular a stretched exponential source lifetime would require
+stretched exponential conditional lifetimes with the same
+power of $L$. No individual layout needs to have zero Gibbs
+probability. A single absent word or a single failing layout
+does not give the obstruction.
+
+
+\section{How much time must the original experiment spend in useful layouts?}
+
+\begin{theorem}[Conditional channel test]\label{channel}
+For each $a$ outside an exceptional set $E$ suppose there is a
+data channel $M_a$ from $D_a$ to itself such that
+\[
+ \|(M_a\otimes\id_R)(\omega)-\omega\|_1
+       \leq A_*d_a(\omega)^\lambda,\qquad
+ F_{\rm iso}(M_a)\leq1-\gamma
+\]
+for every joint state, with $A_*\geq0$, a fixed $\lambda>0$ and
+$0<\gamma\leq3/4$. Here $F_{\rm iso}$ maximizes Bell overlap
+over isometric qubit encoders and all decoders. In one-dimensional sectors the score is at most $1/2$
+for every input, and no conditional test is needed.
+Let $\mu_t$ be the layout law in the actual experiment of duration
+$T\geq1$ and final Bell overlap $F$. Put $r=\min(1,\lambda)$.
+For every positive integer $k$,
+\begin{equation}\label{conditionalbound}
+ 2F-1\leq \frac2T\int_{T/2}^T\mu_t(E)\,dt
+ +\e^{-k\gamma/6}
+ +C\sqrt{N/T}+C k A_* N^{r/2} T^{-r\theta}.
+\end{equation}
+Neither $M_a$ nor a controlled implementation of it is required
+to occur in the actual dynamics.
+\end{theorem}
+\begin{proof}
+Work at a regular time $t$ with faithful joint state. Apply
+Lemma~\ref{disintegrate} and absorb the inverse of its block
+rotation into the decoder completing the storage experiment.
+On a nonexceptional block of dimension at least two the
+one-channel concurrence bound of \emph{Criterion} gives
+\[
+ \kappa(M_a)^2\leq 1-(F_{\rm iso}(M_a)^{-1}-1)/3
+                    \leq1-\gamma/3 .
+\]
+After $k$ repetitions the concurrence of any joint input with
+a qubit reference is therefore at most $\e^{-k\gamma/6}$.
+This uses the contraction inequality for arbitrary states,
+which follows by Schmidt decomposition and the local filtering
+law on pure inputs, then convexity on an optimal decomposition.
+The decoder cannot increase concurrence. Bell overlap is at most
+one half plus half the concurrence, by the two Schmidt
+coefficients on pure states and convexity. This needs no
+constraint on the reference marginal. A one-dimensional block
+already gives overlap at most $1/2$.
+
+By trace contraction, inserting the $k$ repetitions changes
+the normalized joint state by at most $kA_*d_a^\lambda$ in
+trace norm. The one-site imaginary-time bound gives $d_a\leq C$,
+so $d_a^\lambda\leq C d_a^r$. Use overlap at most one in $E$.
+The first estimate of \eqref{physical} pays for pinching, and
+the second with weighted H\"older bounds the mean of $d_a^r$
+by $CN^{r/2}(\cI/N)^{r\theta}$. Average over the final half
+and apply Jensen's inequality and $\int_0^T\cI(t)\,dt\leq CN$.
+Adding a stationary product component and then taking its
+weight to zero proves the result also for singular inputs.
+\end{proof}
+
+In particular suppose each unmarked layout has \emph{some}
+conditional evolution obeying \eqref{suff} with isometric
+Bell error at least $1/Q(N)$ even after optimal recovery and
+encoding by a time at most $Q(N)$. The propagator identity in
+Theorem~\ref{transfer} gives a polynomial $A_*$. If the marked
+layouts have Gibbs probability at most $\e^{-cN}$, the binary
+measurement estimate bounds the first term of
+\eqref{conditionalbound} by
+$C[\log(2+T)]^{-1/(d-1)}+C/N$. For a fixed positive Bell
+advantage choose $k$ a sufficiently large constant times
+$1/\gamma$, rounded up. The source lifetime is polynomial.
+This applies to noncommuting conditional data with
+Lemma~\ref{gauss}, and to arbitrary other channels meeting
+the displayed test. In the opposite direction,
+Theorem~\ref{transfer} gives a common encoder and decoder for
+all specified conditional evolutions on each selected layout.
+
+\section{A direct polynomial obstruction for screened sectors}
+
+Say that a layout is screened if two uniform conditions hold.
+First, for $\sigma_a=\e^{-K_a}/\Tr(\e^{-K_a})\otimes I_R/2$
+some abelian system $*$-algebra $\mathcal B_a$ satisfies
+\begin{equation}\label{screen}
+ \inf_{Z\in\mathcal B_a\otimes{\rm End}(R)}
+ \|(O-Z)\sqrt{\sigma_a}\|_2^2
+ \leq Q(N)\sum_A\|[A,O]\sqrt{\sigma_a}\|_2^2
+\end{equation}
+for every complex $O$, using polynomially many contractions $A$
+of uniformly bounded support. Second, the energy transfers of
+each such $A$ for $K_a$ have absolute value $O(\log(2+N))$.
+Both the algebra and axes may depend arbitrarily on the whole
+layout. The second condition is only required on these axes.
+
+\begin{theorem}[Exceptional weight along the original experiment]
+\label{main}
+Let $E$ contain all layouts failing either condition. For the
+actual encoded experiment of duration $T$ with Bell overlap $F$,
+write $\mu_t$ for the layout law at time $t$. Then
+\begin{equation}\label{mainbound}
+ 2F-1\leq \frac2T\int_{T/2}^T\mu_t(E)\,dt+Q(N)T^{-\theta}.
+\end{equation}
+In particular if $\pi(E)\leq\e^{-cN}$, then
+\[
+ 2F-1\leq C[\log(2+T)]^{-1/(d-1)}+C/N+Q(N)T^{-\theta}.
+\]
+Every fixed positive advantage over $1/2$ consequently has
+polynomial lifetime. This applies in particular after the weak
+fields of \emph{Patterns} whenever every layout outside the
+specified visible matches is screened.
+\end{theorem}
+\begin{proof}
+In one screened layout take $h(x)=\e^{bx}$ times a smooth
+cutoff on an interval of radius $O(\log(2+N))$ equal to one
+on the transfers of $A$, with $0\leq b\leq1/2$.
+Its Fourier norms in \eqref{mult} are polynomial by the same
+three integrations by parts. Thus
+$\|F_u^{\omega_a}(\Gamma_b^a A)\|_p\leq Q(N)d_a(\omega_a)$,
+where $F_u^{\omega_a}(C)=C\omega_a^u-\omega_a^u\Gamma_u^a(C)$.
+Telescope up to $1/2$ as in Lemma~\ref{gauss}. For
+$O=\sqrt{\omega_a}\sigma_a^{-1/2}$ this bounds
+$\|[A,O]\sqrt{\sigma_a}\|_2$ by $Q(N)d_a(\omega_a)$.
+Choose a least-squares $Z$ in \eqref{screen}. Then
+$Z\sqrt{\sigma_a}$ has Hilbert--Schmidt norm at most one
+and is within $Q(N)d_a(\omega_a)$ of $\sqrt{\omega_a}$.
+The product $\sqrt{\sigma_a}Z^\dagger Z\sqrt{\sigma_a}$
+is separable across data and reference, by expanding $Z$ in
+orthogonal projections of the abelian algebra. It has trace
+at most one and is within $Q(N)d_a(\omega_a)$ of $\omega_a$
+in trace norm. Thus even after arbitrary deterministic decoding
+the score on this layout is at most $1/2+Q(N)d_a(\omega_a)$.
+
+Apply Lemma~\ref{pinch} at an arbitrary regular time, using as
+decoder the inverse rotation, remaining physical storage and
+final decoding. On exceptional blocks use the trivial bound one.
+By \eqref{pinerr}, \eqref{avgdef} and weighted H\"older,
+\[
+ F\leq \tfrac12+\tfrac12\mu_t(E)+Q(N)(\cI(t)/N)^\theta .
+\]
+Average over the last half of the experiment and use Jensen's
+inequality and $\int_0^T\cI(t)\,dt\leq CN$. Singular inputs
+follow by adding a stationary product component then sending
+its weight to zero in the integrated inequality. The thermal
+bound follows by applying binary data processing and uniform
+free energy relaxation at every $t\geq T/2$.
+\end{proof}
+
+\begin{corollary}[Three-dimensional Pauli sectors]
+The screened layouts in Theorem~\ref{main} may include any
+conditional Hamiltonians
+\[
+ K_a=U_a K_a^0 U_a^\dagger+D_a'+c_a I,\qquad
+ [D_a',U_a K_a^0U_a^\dagger]=0,\qquad
+ {\rm osc}(D_a')=O(\log(2+N)).
+\]
+Here $K_a^0$ uses any fixed finite menu of three-dimensional
+periodic commuting Pauli check lists with bounded local functions
+of the checks, including arbitrary position-dependent weights
+and deletions, as in \emph{Thermal screening of quantum
+information in three-dimensional Pauli crystals} \cite{screening}. The two-sided
+spread of $U_a$ is uniformly bounded. No such representation
+is needed on exceptional layouts.
+\end{corollary}
+\begin{proof}
+Conjugate the companion manuscript's abelian comparison by
+$U_a$, taking the conjugated one-site Pauli axes themselves
+as the tests in \eqref{screen}. Their supports remain bounded.
+The simultaneous eigenbasis of the two commuting summands
+shows that changing the thermal weight costs at most
+$\exp({\rm osc}(D_a'))$ in the ratio of the two comparison
+sides, since the partition function cancels. For the unperturbed
+Hamiltonian a one-site Pauli transfers bounded energy since only
+the touching commuting terms enter its evolution. Conjugation
+preserves these transfers. Refining spectral projections by
+the commuting residual can increase the transfer by at most
+its oscillation. This proves both conditions.
+\end{proof}
+
+
+
+\section{Checks and scope}
+
+\subsection{Finite checks of operator order}
+
+We used two sample qubits $A,B$ and an untouched qubit $R$.
+In this subsection $u=2s$ as in Section~\ref{sec:gauss}.
+The input was a mixture of $\tau_K\otimes I_R/2$ and a Bell pair
+on $AR$ with $B$ in $|0\rangle$. The Bell fractions were
+$0,10^{-7},10^{-4},0.1,0.95$. We took $u=2s=1/8$ and
+$\|[K,K']\|\simeq1.98$. The thermal endpoint transferred to
+$\tau_{K'}\otimes I_R/2$ within $2.5\times10^{-15}$ in trace
+norm. At fraction $0.95$ the comparison state changed the
+reference marginal by $0.159$ in trace norm. Thus it need not
+be a physical encoding of the same input.
+
+The two-site generator used Gaussian filters at $0,\pm1.25$,
+their compensating drift, and a directed cycle on the four
+energies with equal equilibrium flux on each edge. For the taper
+$q=(1,1,0.45,0)$ in increasing energy order and
+$\widehat X=\Gamma^{K'}_{1/2}(X)$, we tested
+\[
+ M=q(\widehat G+\widehat G^\dagger)q+
+ \sum_j(q\widehat J_jq)(q\widehat J_jq)^\dagger
+ =-\sum_j q\widehat J_j(I-q^2)\widehat J_j^\dagger q .
+\]
+The table gives rounded values at the thermal endpoint. The
+window residual is the operator norm of the difference between
+the two expressions for $M$. Each control changes one operation.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\hline
+Quantity & As stated & Control & Change in control\\
+\hline
+$\|Q\rho^u Q^\dagger-\rho^u e^{uK}e^{-uK'}\|_8$
+ & $3.69\times10^{-16}$ & $0.00236$ & Reverse factors of $Q$\\
+Gibbs derivative, trace norm
+ & $7.02\times10^{-16}$ & $0.0346$ & Omit drift\\
+Window residual
+ & $7.13\times10^{-16}$ & $0.0417$ & Replace $q^2$ by $q$\\
+Largest eigenvalue of $M$
+ & $3.43\times10^{-18}$ & $0.184$ & Reverse gain factors\\
+\hline
+\end{tabular}
+\end{center}
+At Bell fraction $10^{-4}$ the largest single-site Pauli
+defect changed from $4.65\times10^{-4}$ to $4.57\times10^{-4}$.
+The comparison state moved by $4.82\times10^{-5}$ in trace norm
+under the target generator for time $0.37$.
+
+The backward effect inequality held for 192 sampled channels
+from two qubits to a qutrit with $R$ retained, 64 each for
+$u=1/4,1/6,1/8$. The fault comparison held in 32 trials
+reusing an environment qubit $E$.
+One exact check explains the count of visits. Start with the
+Bell pair on $AR$ and $B,E$ in $|0\rangle$. Swap $AE$, then
+$AB$, then $AE$. The initial state returns. Replacing the two
+$AE$ swaps by depolarizations of $A$ gives $I_{ABR}/8$.
+The joint test for the initial Bell pair and $B=0$ thus has
+probabilities $1$ and $1/8$. A single factor of four for the
+one distinct site would fail.
+
+The script \texttt{experiments/stability.py} rechecks
+\texttt{runs/stability.json} with seed 821543 and tolerance
+$2\times10^{-11}$. These finite tests check algebra and signs.
+They establish no uniform bounds or memory lifetime.
+
+
+\subsection{What has to be designed}
+
+The first result gives an encoder chosen before the target
+perturbation, with a total budget for deviations. If
+$\alpha<d$, an adversarial field of fixed strength on a
+positive fraction of the sample will in general exceed it.
+In the layout obstruction one first \emph{assumes} survival for
+every weak static field on the control labels, including such
+an extensive change. Apply the bound on occupation time at the
+chosen field. The original unperturbed thermal channel need
+not have survived that change under the first theorem alone.
+
+The layout test supplies a necessary condition for a repeated
+classical selector, even when no measurement of the selector
+is used during storage or readout. The useful arrangements
+must have enough thermal weight, and their conditional data
+must be able to protect a qubit with their own imperfections
+specified separately. An exponential count of microscopic
+variants of a single useful arrangement by itself proves
+no protection. Nor does the argument require that a general
+three-dimensional quantum memory admit local classical
+labels at all.
+
+\paragraph{Research record.}
+This AI-assisted preprint uses the companion results
+identified in Section~\ref{sec:assume}. The numerical work
+has been separated from the analytical assumptions.
+No experiments on a physical device or human peer review
+are claimed.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{patterns} How long can a material keep a pattern?
+Free energy relaxation and weak static fields.
+Companion manuscript (2027).
+\bibitem{criterion} A two-copy spectral criterion for passive
+quantum memory. Companion manuscript (2026).
+\bibitem{dm} S. Douglas and N. Mghirbi. The energy-barrier
+scale limits passive quantum memory for every local Hamiltonian.
+\arxiv{2612.34269}, version 1.
+\bibitem{bcv} T. Bergamaschi, C.-F. Chen and U. Vazirani.
+A structural theory of quantum metastability. Markov properties
+and area laws. \arxiv{2510.08538}.
+\bibitem{wyc} B. Wang, Q. Ye and C.-F. Chen.
+Efficient learning of quantum interactions from thermal
+metastable states. \arxiv{2610.01538}.
+\bibitem{beigi} S. Beigi. Sandwiched R\'enyi divergence satisfies
+data processing inequality. \arxiv{1306.5920}.
+\bibitem{liu} J. Liu, D. Ma and J. Fang.
+Robust quantum memory in thermal equilibrium. \arxiv{2611.36879}.
+\bibitem{hierarchy} Preparing and protecting a thermal qubit in
+a contracting stabilizer hierarchy. Companion manuscript (2026).
+\bibitem{cooling} A sharp cooling exponent and an exact readout
+for a four-qubit quantum memory. Companion manuscript (2026).
+\bibitem{screening} Thermal screening of quantum information in
+three-dimensional Pauli crystals. Companion manuscript (2026).
+\end{thebibliography}
+\end{document}

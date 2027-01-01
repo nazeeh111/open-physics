@@ -1,6 +1,6 @@
 # Reproduce the quantum magnet study
 
-All paths are relative to this folder. Use the [single download](https://raw.githubusercontent.com/nazeeh111/open-physics/main/problems/quantum-magnet/quantum-magnet.zip) or the `problems/quantum-magnet` directory of Open Physics. Extract the archive before running anything. The PDF manuscripts and the seven [offline figures](demo/index.html) need no installation.
+All paths are relative to this folder. Use the [single download](https://raw.githubusercontent.com/nazeeh111/open-physics/main/problems/quantum-magnet/quantum-magnet.zip) or the `problems/quantum-magnet` directory of Open Physics. Extract the archive before running anything. The PDF manuscripts and the nine [offline figures](demo/index.html) need no installation.
 
 ## One independent calculation
 
@@ -20,7 +20,7 @@ beta J = 16, t = 40. Ring 0.499995527, tetrahedron 0.992585939.
 
 For the numerical cross-check alone, append `--science-only`. Neither command rebuilds all experiments. The checker does not establish any infinite-size claim.
 
-## Full numerical study
+## Recompute the first 26 studies
 
 The reference run used CPython 3.12.16, NumPy 2.5.5 and SciPy 1.18.1 on Apple silicon. See [the machine record](runs/replay.json). On a fresh machine use a recent Python with wheels for those libraries, a POSIX shell and a C++17 compiler. The dependency ranges allow other builds. Versions can affect floating-point rounding, library random distributions and trajectories.
 
@@ -63,6 +63,28 @@ A stage called `name` has source `src/name.py` and output `runs/name.json`, exce
 
 Read the [finite design protocol](notes/protocol.md) and the [paired field protocol](notes/reversal-protocol.md) before comparing models. These are project protocols, without external preregistration. The [verification record](VERIFICATION.md) explains what the experiments can test.
 
+## Additional experiments
+
+The five programs below are independent of the 26-stage replay. Their default mode computes new values and checks the files in `runs/`. Only use the optional `--record` flag when intentionally replacing a reference result. The full slab calculation compiles a third C++ kernel. It runs 68 paired trajectories and a separate pilot.
+
+```sh
+./run experiments/entropy.py
+./run experiments/stability.py
+./run experiments/sideinfo.py
+python3 -B experiments/address.py
+./run experiments/layers.py
+```
+
+| Program | Recorded data | Main test |
+| --- | --- | --- |
+| [Entropy](experiments/entropy.py) | [Output](runs/entropy.json) | Two thermal noise models, Fourier phase, exchange with a reference and soft measurements |
+| [Stability](experiments/stability.py) | [Output](runs/stability.json) | A changing noncommuting interaction, final effects and repeated visits |
+| [Local information](experiments/sideinfo.py) | [Output](runs/sideinfo.json) | Two reference probes, overlapping observables and an Ising cut |
+| [Address](experiments/address.py) | [Output](runs/address.json) | Exact rational enumeration of 279,620 pairs, a certified interval and numerical threshold crossings |
+| [Slabs](experiments/layers.py) | [Output](runs/layers.json) | [Protocol](notes/layers-protocol.md) and [heat-bath kernel](experiments/layers.cpp) with matched site and clock proposals |
+
+The standard-library checker also recomputes the majority probabilities by conditioning on the number of plus signs, up through 103 controls. The experiment program instead uses a Fourier recurrence. These checks distinguish finite identities from the separate limiting argument.
+
 ## Figures
 
 The HTML file includes its data and code. Open the saved `demo/index.html` from the extracted directory. The paper links require the neighbouring `paper/` directory. To rebuild or test, use Python and Node.js. The recorded run used Node 24.
@@ -72,7 +94,9 @@ python3 -B demo/build.py
 node tests/demo.mjs
 ```
 
-The [Node test](tests/demo.mjs) runs the actual inline script with simulated controls, saves SVGs under `work/demo-checks/`, verifies the overview figure and writes [a result file](runs/demo.json). Use `node tests/demo.mjs --write-figure` to regenerate [the overview SVG](demo/comparison.svg) after a deliberate change. The test does not emulate a browser’s page layout.
+The [Node test](tests/demo.mjs) runs the actual inline script with simulated controls, saves SVGs under `work/demo-checks/`, verifies three figures and writes [a result file](runs/demo.json). Use `node tests/demo.mjs --write-figure` to regenerate the [comparison](demo/comparison.svg), [slabs](demo/slabs.svg) and [address](demo/address.svg) plots after a deliberate change. The test does not emulate a browser’s page layout.
+
+For the [online version](https://nazeeh111.github.io/open-physics/quantum-magnet/), `python3 -B tests/site.py` creates `work/site/quantum-magnet/index.html`. It updates the links while preserving the embedded data and computation byte for byte. Use `node tests/demo.mjs --site` to test that copy. Both commands stay local.
 
 ## Papers, Lean and distribution
 

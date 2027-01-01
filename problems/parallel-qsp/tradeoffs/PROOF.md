@@ -34,6 +34,12 @@ $$
 
 The improvement over the [earlier base 64](rates/README.md) concerns the factor exponential in $k$. The sharp power in the unrestricted problem remains open. For all real roots the [many-factor construction](manyreal/README.md) gives an upper coefficient $1/3$ for $k\log q$ as $k,q$ grow. The lower estimate has coefficient $1/4$ in this limit.
 
+### Where regularity removes degree growth
+
+Take the midpoint quantiles of a density comparable to a fixed Jacobi weight. The [constructive estimate](quantiles/README.md) gives a cost at most $C^k$ for all balanced sizes. For independent samples, almost surely for every sufficiently large degree and every width, the cost per factor is at most $C(2+(\log q)/k)^C$. Both statements use the distribution hypotheses.
+
+A different route studies the points at which the limiting log potential is largest. Under the endpoint condition and the other hypotheses in the [seven-peak result](peaks/README.md), the sharp fixed-width upper power is $\lfloor k^2/4\rfloor/k$. In the joint limit the sharp coefficient is $1/4$. These are class bounds and some laws permit much lower costs. [Interior intervals of maxima](plateau/README.md) give upper coefficient $1/4$ under additional hypotheses. Sharpness in that class remains a separate question.
+
 ## Turn the problem into a choice of partners
 
 Global nonnegativity forces real roots to have even multiplicity. Take one copy for each two. From each pair of nonreal conjugate roots take the one in the upper half-plane, again counting multiplicity. Call the resulting list of $D$ roots the objects and let $P$ be the monic polynomial with these roots. Then $R=|P|^2/\|P\|^2$ on the real line.

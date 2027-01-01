@@ -3,6 +3,7 @@
 | Read | Contents |
 | --- | --- |
 | [Constant inertia in space](inertia.pdf) · 26 pages | An illustrated introduction, a Newtonian near miss, independent restrictions for arbitrary body counts and the four-body proof strategy. [Text](inertia.md) |
+| [Constant inertia with successively smaller masses in space](hierarchy.pdf) · 46 pages | A proposed rigidity theorem with sharp counts, a velocity bound for arbitrary masses, and two exact rotating examples. [LaTeX](hierarchy.tex) · [Source and checks](hierarchy-source.zip) · [Proof guide](../notes/restricted/README.md) |
 | [Long contact and force bounds for the Newtonian moment of inertia](contact.pdf) · 21 pages | Independent results for arbitrary body counts, certified five- and seven-body states and a Lean theorem for tight groups. [LaTeX](contact.tex) · [Source and calculations](contact-source.zip) |
 | [Constant scalar inertia for four Newtonian bodies in space](saari-four.pdf) · 160 pages | The proposed proof for four arbitrary positive masses. [LaTeX](saari-four.tex) · [Source and 53 ancillary files](saari-four-source.zip) · [Proof map](../notes/geometry/README.md) |
 
@@ -16,7 +17,18 @@ Run the commands in this page from `problems/saari`. The guide uses ReportLab, M
 python3 -B paper/build.py
 ~~~
 
-## Reproduce the arbitrary-body manuscript
+## Reproduce the paper on ordered masses
+
+[hierarchy.py](hierarchy.py) assembles the mathematical notes, computes the diagram from the two certified examples and builds a self-contained LaTeX file. The first command compares the nine archived files to their sources. The second builds directly from the archive and compares the PDF byte for byte. The recorded build uses TeX Live 2026 and pdfLaTeX with shell escape disabled.
+
+~~~sh
+python3 -B paper/hierarchy.py --check
+python3 -B paper/hierarchy.py --clean
+~~~
+
+Regenerate the edition with `python3 -B paper/hierarchy.py --build paper/.tex-build/hierarchy`. From the archive’s `anc/notes/restricted` directory run `python3 -B sites.py --search` with standard Python. See the [replay guide](../VERIFY.md) for the coefficient calculations, spectral test and Lean scope.
+
+## Reproduce the long-contact manuscript
 
 [contact.py](contact.py) assembles the notes, generates a diagram from the certified five-body box and packages its own calculations. The first command compares sources and archive entries. The second rebuilds the PDF from the archive in a clean temporary directory using pdfLaTeX.
 

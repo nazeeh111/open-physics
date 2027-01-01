@@ -1,0 +1,137 @@
+\section{A search without parameters of the law}\label{search}
+The estimate of Theorem~\ref{robust} can be achieved
+by a deterministic rule given only the roots and the
+prescribed degrees. It uses more trials than the
+simple rule. For rational roots the comparisons are
+exact and the running time is polynomial in the input length.
+
+\subsection{Trials for one cut}
+Write $n$ for the current degree and $L=\lceil\log_2 n\rceil$.
+Start with the simple cut. At each end separately allow
+no change or the following operation. Choose two different
+shells from
+\[
+             2^{-j}\le |t-e|<2^{1-j},
+                        \qquad 1\le j\le L+1 .
+\]
+Include also a final shell $0\le |t-e|<2^{-L-1}$,
+so actual endpoint roots are permitted.
+Exchange the first $l$ selected occurrences in one
+shell with the first $l$ unselected occurrences in the
+other, $1\le l\le L$, in the chosen real order.
+Use both orientations and discard infeasible trials.
+Combine choices at the two ends independently. Their
+shells are disjoint since the distances used are
+strictly less than one. There are $O((1+L)^6)$ trials.
+
+If the count error at this node is $D$, some trial
+has log norm ratio $O(\log(2D))$ and uses only $O(1)$
+exchanges. Indeed in the proof of Theorem~\ref{free-cut}
+take $\rho$ to be a fixed dyadic power in
+$[\delta/16,\delta/8]$. Round each smaller radius $r$
+down to a dyadic power in $(r/2,r]$. The two half-open
+shells still have sufficient supply and the extra error
+is bounded per exchanged occurrence. Their positions
+inside the shells are immaterial. For $w=D/n$ sufficiently
+small the lower radius exceeds $1/(2n)$, since
+$r/w^{1/\alpha}$ tends to infinity and
+$w^{1/\alpha}\ge1/n$ for the corrected ends.
+Also $L$ then exceeds the fixed exchange counts.
+When $w$ is bounded below, the simple cut alone suffices
+by its bounded cumulative discrepancy and the global
+height bound.
+
+\subsection{Scoring the trials}
+For $\deg F\le n$ put
+\[
+ V_n(F)=\max_{-8n\le i\le8n}
+     \left|F\left(\frac{2t_i}{1+t_i^2}\right)\right|,
+                 \qquad t_i=\frac{i}{8n},\quad i\in\mathbb Z .
+\]
+Then $\tfrac12\norm F\le V_n(F)\le\norm F$.
+Indeed $|F(\cos z)|\le\ee^{n|\Im z|}\norm F$
+by the maximum modulus principle for
+$u^n F((u+u^{-1})/2)$ in the unit disk, taking the
+choice of $u=\exp(\pm\ii z)$ inside the closed disk.
+Cauchy's estimate on a circle of radius $1/n$ about
+a real angle bounds the angular derivative by
+$\ee n\norm F$. The angle $\pi/2-2\arctan t$ traverses
+$[0,\pi]$ with speed at most two. A nearest grid point
+therefore costs at most $(\ee/8)\norm F$ in value.
+
+Choose a trial $P=Q_1Q_2$ minimizing
+\[
+                         2^m V_n(Q_1)V_n(Q_2),
+\]
+where $m$ is the total number of exchanges in that
+trial. Resolve ties by a fixed order. Comparison with
+the good trial shows that the chosen split satisfies
+\[
+     m\log2+\log\frac{\norm{Q_1}\norm{Q_2}}{\norm P}
+                                  \lesssim\log(2D).
+\]
+Both summands are nonnegative. Thus the interval
+count discrepancy is at most $3+m=O(\log(2D))$.
+The grid and shell comparisons use rational operations
+on rational input. Direct products at one grid point
+have bit length at most a constant times the sum of
+the input bit lengths plus $n\log(2n)$. Evaluating
+every trial directly already gives a polynomial bound.
+In fact this costs $O(n^2(1+\log n)^6)$ arithmetic
+operations for all cuts combined. A node of degree $d$
+uses $O(d^2)$ operations for each trial. At level $j$
+the sum of the node degrees is at most $n$ and the
+largest is $O(n/2^j)$. The cell traversal also fits
+this bound, since one may rescan all the entries at
+each of at most $d$ depths at a node of degree $d$.
+
+\subsection{Propagation through the tree}
+Return to total degree $n$ and initial count error $D$.
+For a node of degree $n'$ put $y=(n'/n)D$.
+We claim its count condition holds with error
+\[
+                        E(y)=A(1+\sqrt y+y)
+\]
+for a sufficiently large fixed $A$. Indeed it holds
+at the root. A child of fraction $\theta\in[1/5,4/5]$
+inherits error at most
+$\theta E(y)+C\log(2E(y))$ by the cut bound.
+But
+\[
+ E(\theta y)-\theta E(y)=
+     A(1-\theta+(\sqrt\theta-\theta)\sqrt y)
+                                    \gtrsim A(1+\sqrt y).
+\]
+This absorbs $C\log(2E(y))$ for all $y\ge0$ by increasing
+$A$ once. Consequently the cost at the node is
+$O(\log(2+y))$. Summing as in Theorem~\ref{free-cut}
+gives the same final bound. The constant $A$ is used
+only for the proof.
+
+
+\subsection{Finite comparisons}
+For the degree-$16,384$ example in Section~\ref{obstruction},
+the one further exchange is an available trial. The left
+marker is alone in its innermost shell, and the second
+root is the first selected entry in a different shell
+of the same end. Thus the actual ratio of the score
+winner is at most
+\[
+                        \frac{2\cdot12.001241}{(1-\ee/8)^2}<56
+\]
+by the angular derivative estimate. This bound uses
+the single known candidate. It does not require
+enumerating the full trial family for that list.
+
+The program \texttt{search.py} evaluates the trials
+directly for two smaller examples. Take the uniform
+midpoints at $n=16,20$ and move the two extreme roots
+to the respective endpoints. At width two the program
+compares 64 and 81 trials respectively. In both cases
+it chooses one exchange, putting both endpoint roots
+in the same factor. The product of the two grid norms
+before the search divided by the corresponding product
+afterward, omitting the penalty, rounds to $14.060519$
+and $17.679539$ respectively. Both gains exceed four,
+so the actual norm product decreases strictly by the
+grid comparison.

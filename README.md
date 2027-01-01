@@ -12,9 +12,13 @@ At 70 mK in the **ideal zero-field model of DIMPY**, every nearest-neighbor pair
 
 A second [paper by Nazeeh Abdul-Hadi](problems/quantum-ruler/docs/bonds.pdf) asks how many of the same copper bonds must lose entanglement on warming. A falling average can leave every entangled bond entangled. The paper identifies the extra measurement that would settle the difference.
 
-[Reproduce the calculations](problems/quantum-ruler/docs/reproduce.md) · [Experimental sources](problems/quantum-ruler/docs/evidence.md) · [LaTeX and arXiv source archives](problems/quantum-ruler/paper/README.md) · [Offline instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.6.0)
+**Can every triple miss a large entangled group?** In a [28-spin thermal example](problems/quantum-ruler/docs/cut.pdf), every three-site measurement agrees with a single preparation of independent spins. Yet the dynamical response requires a group with at least three spins on each side of the cut. [Test both sides](https://nazeeh111.github.io/quantum-ruler/#both-sides).
 
-**[Can a magnet remember a qubit?](problems/quantum-magnet/README.md)** A four-spin Ising ring relaxes 552 times more slowly than a tetrahedral memory in a [matched test](problems/quantum-magnet/paper/criterion.pdf#page=19). Yet at time 40 the tetrahedron recovers a Bell overlap of 0.992586 while every ring readout scores at most one half plus $3.19\times10^{-18}$. The [main preprint](problems/quantum-magnet/paper/screening.pdf) gives a polynomial lifetime bound for periodic three-dimensional commuting Pauli crystals under specified thermal noise. The general question remains open.
+**What does the neutron scan settle?** A [68-point copper nitrate analysis](problems/quantum-ruler/docs/scan.pdf) brackets the calibration needed to rule out explanations built entirely from groups of up to three spins. The reported uncertainty leaves the material question open. [Vary the gain and resolution](https://nazeeh111.github.io/quantum-ruler/#line-scan).
+
+[Reproduce the calculations](problems/quantum-ruler/docs/reproduce.md) · [Experimental sources](problems/quantum-ruler/docs/evidence.md) · [LaTeX and arXiv source archives](problems/quantum-ruler/paper/README.md) · [Offline instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.7.0)
+
+**[Can a magnet remember a qubit?](problems/quantum-magnet/README.md)** A four-spin Ising ring takes 552 times longer to relax than a tetrahedral memory. After 40 time units the tetrahedron recovers a Bell overlap of 0.992586. Every encoding and readout on the ring scores at most one half plus $3.19\times10^{-18}$. [Run the comparison](https://nazeeh111.github.io/open-physics/quantum-magnet/#view=match) or [read the proof](problems/quantum-magnet/paper/criterion.pdf#page=19). In three dimensions the [main preprint](problems/quantum-magnet/paper/screening.pdf) rules out stretched exponential storage for periodic commuting Pauli crystals under specified thermal noise. The general question remains open.
 
 ## Can a wave through thousands of cells improve the Weaire–Phelan foam?
 
@@ -38,7 +42,9 @@ For the **unrestricted Kelvin problem**, the [finite-cluster theorem](problems/k
 
 The first **19 derivatives** of inertia vanish exactly at the start of this orbit. One edge shrinks by **12.07%**. The twentieth derivative gives away the change. Two independent interval calculations certify that inertia increases throughout the animation.
 
-**How many measurements would catch it?** For every $N\ge3$, a [second manuscript](problems/saari/paper/contact.pdf) constructs nonconstant orbits with zero angular momentum and exactly the same inertia at any $4N-6$ prescribed times. In the [five-body example](problems/saari/checks/contact/README.md) one edge more than triples while relative inertia changes by less than $10^{-20}$.
+**How many measurements would catch it?** For every $N\ge3$, the [paper on high-order contact](problems/saari/paper/contact.pdf) constructs nonconstant orbits with zero angular momentum and exactly the same inertia at any $4N-6$ prescribed times. In the [five-body example](problems/saari/checks/contact/README.md) one edge more than triples while relative inertia changes by less than $10^{-20}$.
+
+**What happens as the masses get smaller?** With a bounded distance ratio at one instant and successively smaller masses from the third body onward, the [ordered-mass paper](problems/saari/paper/hierarchy.pdf) proposes a sharp limit of seven bodies. If the largest mass also dominates the second, the limit drops to five. [Watch both certified rotations](problems/saari/notes/restricted/README.md).
 
 The proposed spatial four-body proof is open for review. Lean verifies the mechanical reductions, a polynomial test for changing inertia and a [four-group obstruction](problems/saari/notes/clusters/centers.md) for any finite body count. The full algebraic proof still needs independent verification.
 
@@ -54,7 +60,7 @@ The proposed spatial four-body proof is open for review. Lean verifies the mecha
 
 At **24.365% total Pauli error**, the depolarizing link can transmit quantum information when paired with half-amplitude damping. The damping link has zero capacity alone. If the depolarizing link does too, this pair answers the question. [Lean verifies the joint threshold](problems/qubit-capacity/checks/goel/Threshold.lean) and isolates the missing solo inequality.
 
-[Research paper](problems/qubit-capacity/paper/capacity.pdf) · [Reproduce the two tests](problems/qubit-capacity/checks/README.md) · [Formal coverage](problems/qubit-capacity/lean/README.md) · [Literature audit](problems/qubit-capacity/PRIOR.md)
+[Main paper](problems/qubit-capacity/paper/capacity.pdf) · [Two thresholds with a visible loss flag](problems/qubit-capacity/flags/) · [Exact checks](problems/qubit-capacity/checks/README.md) · [Formal coverage](problems/qubit-capacity/lean/README.md) · [Literature audit](problems/qubit-capacity/PRIOR.md)
 
 ---
 
@@ -79,6 +85,8 @@ For [arbitrary complex roots](problems/parallel-qsp/tradeoffs/saving/saving.pdf)
 With two factors and **all roots real**, the [sharp worst power is one half](problems/parallel-qsp/tradeoffs/realroots/realroots.pdf). This includes repeated roots and roots outside the interval. For [at most four distinct locations](problems/parallel-qsp/tradeoffs/leading/leading.pdf), even if complex, the leading term is $3.68343057\ldots$ times the square root of the amplitude degree. A different [all-width theorem](problems/parallel-qsp/tradeoffs/exterior/exterior.pdf) gives the sharp degree exponent when all nearby roots lie in outward sectors.
 
 With [many factors and real roots](problems/parallel-qsp/tradeoffs/manyreal/manyreal.pdf), the worst logarithmic cost divided by $k\log q$ lies between $1/4-o(1)$ and $1/3+o(1)$ when both parameters grow. The [factorizer](problems/parallel-qsp/tradeoffs/factor/POLISH.md) now supports a resumable search with a continuous check against cyclic assignment. For a [Gaussian purity window](problems/parallel-qsp/tradeoffs/factor/purity/purity.pdf), two rank-four spectra determine the largest positive and negative trace errors.
+
+For [regularly distributed real roots](problems/parallel-qsp/tradeoffs/quantiles/README.md), the cost per factor can stay bounded as degree grows. A thousand roots of modulus 1,000 add less than 0.001 to the [effective count](problems/parallel-qsp/tradeoffs/effective/README.md), which also controls [complex roots](problems/parallel-qsp/tradeoffs/compression/README.md). A [comparison of two solvers](problems/parallel-qsp/tradeoffs/factor/compare/README.md) checks minimizing assignments on heat filters up to amplitude degree 2,046.
 
 [One quartic, four exact costs](problems/parallel-qsp/tradeoffs/comparison/README.md) shows how a positive mixture, a signed sum and an extra slot reduce the weight of the same polynomial approximation task. [A short certificate](problems/parallel-qsp/tradeoffs/twosites/README.md) determines the hardest multiplicity split between two root locations at degree $10^{24}$.
 
@@ -139,6 +147,8 @@ The [five-column companion](problems/werner-projective/paper/five.pdf) proves th
 [P15 · Answer](RESEARCH_PLAN.md#p15) · [Proof and checks](problems/werner-projective/README.md) · [Source and data](problems/werner-projective/paper/arxiv/violation.tar.gz) · [Earlier bounds and replay scope](problems/werner-projective/PRIOR.md)
 
 The [two-copy quantum cloning game](problems/two-copy-cloning/README.md) remains open. The three-cycle strategy scores $0.5748151562\ldots$. The [signed upper bound](problems/two-copy-cloning/paper/retained.pdf) gives $\omega_2\le\omega_{\rm c}<0.57488966429732551$ for arbitrary coupled responses. The gap is below $0.000074509$.
+
+[Optimal states and responses for a two-copy quantum cloning strategy](problems/two-copy-cloning/paper/decoders.pdf) asks what happens if only the state or only the responses can change. At the three-cycle solution, neither change alone helps, even if both players change their responses together. A [calculator for other question distributions](problems/two-copy-cloning/checks/decoders/README.md) returns a state and checks its score.
 
 [A trace inequality for two-copy quantum cloning](problems/two-copy-cloning/paper/transfers.pdf) proves the best known score is optimal for a class of accepted vectors with noncommuting amplitudes. The [amplitude checker](problems/two-copy-cloning/checks/transfers/README.md) can certify every orientation of the output rows for a given input. The unrestricted value remains open.
 
@@ -290,8 +300,8 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
-- `problems/quantum-ruler/` contains the [spatial entanglement instrument](problems/quantum-ruler/README.md), two preprints, eleven material studies and the numerical proofs.
-- [Quantum magnet](problems/quantum-magnet/README.md) studies passive quantum memory in three dimensions, with [reproducible simulations](problems/quantum-magnet/REPRODUCE.md), proof files and arXiv source bundles.
+- `problems/quantum-ruler/` contains the [spatial entanglement instrument](problems/quantum-ruler/README.md), four preprints, eleven material studies and the numerical proofs.
+- [Quantum magnet](problems/quantum-magnet/README.md) studies passive quantum memory in three dimensions, with [interactive figures](https://nazeeh111.github.io/open-physics/quantum-magnet/), [reproducible simulations](problems/quantum-magnet/REPRODUCE.md), Lean proofs of selected steps and arXiv source bundles.
 - [`problems/kelvin/`](problems/kelvin/README.md) holds Kelvin Atlas, the all-frequency comparison, finite-perimeter bounds and reproducible certificates.
 - [Saari’s conjecture](problems/saari/README.md) includes the proposed spatial four-body proof, a validated near miss, exact algebraic calculations and Lean 4 theorems.
 - [`problems/qubit-capacity/`](problems/qubit-capacity/) covers qubit superactivation, fixed error weights, the exact damping-pair threshold and the remaining solo question.

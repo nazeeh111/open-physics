@@ -11,10 +11,12 @@ STAGES = """thermal design trajectories proof_checks haah tapes compact quantum
 tetra exchange imperfections exact relocation four_signs unresolved bulk
 reference selector windows criterion powers basis reversal pins polymer transfer""".split()
 FORMAL = {"Screening": "lean", "Extensions": "lean-extensions",
-          "Selector": "lean-selector", "Memory": "lean-memory", "Dephasing": "lean-dephasing"}
+          "Selector": "lean-selector", "Memory": "lean-memory", "Dephasing": "lean-dephasing",
+          "Patterns": "lean-patterns", "Address": "lean-address"}
 BASE = """.gitignore README.md REPRODUCE.md SOURCES.md VERIFICATION.md
-requirements.txt run demo/build.py demo/comparison.svg demo/index.html demo/source.html
+requirements.txt run demo/address.svg demo/slabs.svg demo/build.py demo/comparison.svg demo/index.html demo/source.html
 formal/README.md formal/check formal/lakefile.toml formal/lean-toolchain
+notes/layers-protocol.md experiments/layers.cpp tests/site.py
 notes/protocol.md notes/reversal-protocol.md paper/build.py paper/comparison.png
 runs/demo.json runs/pdf-audit.json runs/preprints.json runs/replay.json
 src/reversal.cpp src/trajectories.cpp tests/archive.py tests/demo.mjs
@@ -27,6 +29,8 @@ def inventory():
     for stage in STAGES:
         result = "identities" if stage == "proof_checks" else stage
         names.extend([f"src/{stage}.py", f"runs/{result}.json"])
+    for module in verify.EXPERIMENTS:
+        names.extend([f"experiments/{module}.py", f"runs/{module}.json"])
     for module, report in FORMAL.items():
         names.extend([f"formal/{module}.lean", f"runs/{report}.txt"])
     for paper in verify.MODELS:
