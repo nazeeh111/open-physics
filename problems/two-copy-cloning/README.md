@@ -5,10 +5,18 @@
 | What is known | Winning probability |
 | --- | --- |
 | Achieved by a three-cycle strategy | $0.57481515620563046788\ldots$ |
-| Strict upper bound, including the commuting model | $0.57488966429732551$ |
-| Width of the remaining interval | Less than $0.000074509$ |
+| Strict upper bound, including the commuting model | $0.57488965882107157466$ |
+| Width of the remaining interval | Less than $0.000074502616$ |
 
-[Illustrated paper](paper/retained.pdf) · [LaTeX](paper/retained.tex) · [arXiv source bundle](paper/arxiv/retained.tar.gz) · [Exact checks](certificate/short/README.md) · [Lean coverage](lean/README.md#combining-signed-words-of-length-at-most-four)
+[Current bound](paper/orbits.pdf) · [LaTeX](paper/orbits.tex) · [Source bundle](paper/arxiv/orbits.tar.gz) · [Exact checks](certificate/orbits/README.md) · [Lean coverage](lean/README.md) · [Remaining obstacle](ROUTES.md)
+
+**[What does a small rotation cost?](paper/fourth.pdf)** Optimize the input and Alice’s channels while varying Bob’s two mixed responses near the three-cycle construction. The [calculator](checks/fourth/README.md) takes five matrices and bounds the coefficient of the fourth power of the step. A label that never appears in the starting strategy can still change this coefficient.
+
+```sh
+python3 -IB checks/fourth --example unused
+```
+
+**[Which decoder works best as the questions change?](checks/reflections/README.md)** For a common Hermitian control and equal probabilities within each pair of questions, the optimal direction changes twice. The program encloses the best score in that family and can produce a strategy.
 
 **[Change the question probabilities](checks/decoders/README.md).** The two mixed questions ask each player for one qubit. Should each player send the same decoded qubit to either wire or change the decoder? Compare the reuse and cycle strategies at any weights in the order **00, 01, 10, 11**. For example, reuse wins this comparison at weights $3,9,7,5$.
 
@@ -38,15 +46,15 @@ python3 -IB checks/transfers test checks/transfers/oblique.json
 python3 -IB checks/transfers verify checks/transfers/oblique.json checks/transfers/oblique-check.json
 ```
 
-**How to read the proof.** Figure 1 shows the two Bell pairs tested for each question. Figure 2 enlarges the remaining interval. Figure 3 shows the share of long words in each class of error terms. Figure 4 explains why four rational inequalities cover every possible value in the range being excluded. The three-cycle strategy could already be optimal.
+**How to read the [earlier illustrated proof](paper/retained.pdf).** Figure 1 shows the two Bell pairs tested for each question. Figure 2 enlarges the remaining interval. Figure 3 shows the share of long words in each class of error terms. Figure 4 explains why four rational inequalities cover every possible value in the range being excluded. The three-cycle strategy could already be optimal.
 
 Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The commuting value is $\omega_{\rm c}$. As of 1 January 2027,
 
 ```math
-\frac{\tau}{16}\le\omega_2\le\omega_{\rm c}< U=0.57488966429732551.
+\frac{\tau}{16}\le\omega_2\le\omega_{\rm c}< U=0.57488965882107157466.
 ```
 
-[Liuning Peng](https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf) credits skippyssk with the three-cycle construction. [Xiang](https://doi.org/10.5281/zenodo.25004547) and [Patel](https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21) obtained the cubic score. The [certificate](certificate/short/README.md) retains 6,276 signed constants and 548 slopes. Two expansions verify the [four strict inequalities](checks/interval-short.json). See [prior results and credit](PRIOR.md).
+[Liuning Peng](https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf) credits skippyssk with the three-cycle construction. [Xiang](https://doi.org/10.5281/zenodo.25004547) and [Patel](https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21) obtained the cubic score. The [certificate](certificate/orbits/README.md) adds 90 squares to the earlier signed comparison. Two expansions verify the [tables and strict inequalities](checks/interval-orbits.json). See [prior results and credit](PRIOR.md).
 
 **When is the best score known?** Take the part of the shared state that passes question 01. Apply the responses for 10 to that part. Do the tested outputs agree with the referee about whether the two bits are equal or different? Repeat with 01 and 10 exchanged. This mathematical check on a strategy adds no round to the game.
 
@@ -56,7 +64,7 @@ A different check also gives the exact score. Take the part that passes 01 and r
 
 | Hypothesis | Conclusion |
 | --- | --- |
-| All finite strategies | $\tau/16\le\omega_2<0.57488966429732551$ |
+| All finite strategies | $\tau/16\le\omega_2<0.57488965882107157466$ |
 | Alice never passes alone in the two Bell rechecks | The maximum is $\tau/16$ |
 | Either [crossed invariance or the angle condition](paper/cosines.pdf#page=2) in the four-projection model | The maximum is $\tau/16$ |
 | [Two prescribed labels at 01](paper/pairs.pdf#page=2), either stated rule for mixing the other two and arbitrary responses at 10 | The maximum is $\tau/16$ |
@@ -76,6 +84,12 @@ For 01 and 10, choose one player each time. On that player compare the endpoint 
 The [spectral approximation](paper/levels.pdf#page=6) gives $p_k\le\omega_2\le p_k+2/(k+2)$. It restricts the positive Schmidt coefficients of the two free mixed branches to $k$ prescribed magnitudes up to one common factor. The ranks remain unbounded. This convergence concerns separate players. The [Pauli word bounds](paper/bellwords.pdf) converge to the commuting value, which could be larger.
 
 ## Papers and results
+
+- **[A multiplier test for upper bounds on two-copy quantum cloning](paper/orbits.pdf)** gives the strict upper bound above and determines the range of multipliers that work for a proposed set of squares and equations. [LaTeX](paper/orbits.tex) · [Source archive](paper/arxiv/orbits.tar.gz) · [Reproduction](certificate/orbits/README.md)
+
+- **[The fourth-order response of the two-copy quantum cloning game](paper/fourth.pdf)** computes the optimized leading loss near the cycle and proves that coupling independent summands with quadratic corrections cannot improve on the best summand. [LaTeX](paper/fourth.tex) · [Source archive](paper/arxiv/fourth.tar.gz) · [Calculator and checks](checks/fourth/README.md)
+
+- **[Changes of optimal decoder in weighted two-copy quantum cloning](paper/reflections.pdf)** determines the value when each player reuses a decoder and identifies two transitions in a family of Hermitian controls. [LaTeX](paper/reflections.tex) · [Source archive](paper/arxiv/reflections.tar.gz) · [Calculator and checks](checks/reflections/README.md)
 
 - **[A tighter upper bound for two-copy quantum cloning](paper/retained.pdf)** recovers part of thirteen sums of squares discarded in an earlier comparison. Keeping the coefficient signs until the last step gives a strict bound for every finite strategy and for the commuting model. [LaTeX](paper/retained.tex) · [Source archive](paper/arxiv/retained.tar.gz) · [Reproduction](certificate/short/README.md) · [Interval](checks/interval-short.json) · [Lean scope](lean/README.md#combining-signed-words-of-length-at-most-four)
 
@@ -242,7 +256,7 @@ By [Theorem 8.1](paper/schmidt.pdf#page=15), a strategy scoring $p\ge4/7$ satisf
 
 ## What can the interval decide?
 
-For the strongest bound, start with the [large signed comparison](certificate/expanded/README.md) then verify the [accepted inputs](certificate/increments/README.md), [retained squares](certificate/retained/README.md) and [short words](certificate/short/README.md). Use a C++17 compiler supporting signed 128-bit integers and Node.js with BigInt. The large calculation can take hours.
+For the strongest bound, start with the [large signed comparison](certificate/expanded/README.md) then verify the [accepted inputs](certificate/increments/README.md), [retained squares](certificate/retained/README.md), [short words](certificate/short/README.md) and [the multiplier test](certificate/orbits/README.md). Use a C++17 compiler supporting signed 128-bit integers and Node.js with BigInt. The large calculation can take hours.
 
 ```sh
 set -e
@@ -262,12 +276,14 @@ python3 -IBu certificate/retained/check.py --logs primary.log finite.log
 python3 -IBu certificate/retained/replay.py
 python3 -IB certificate/short/test_short.py -v
 python3 -IBu certificate/short/check.py
+python3 -IB certificate/orbits/compare.py --both
+python3 -IB certificate/orbits/test.py -v
 ```
 
-Use [check.py](certificate/short/check.py) with `--threshold` for the [current interval](checks/interval-short.json). [commutators.py](checks/commutators.py) checks the [earlier comparison and finite lengths](checks/interval-commuting.json). Use [signed_trial.py](checks/signed_trial.py) for the [earlier signed comparison](checks/interval-signed.json). The short-word calculation uses the earlier verified table and recomputes its signed coefficients through length four. The transcript comparison is separate. The last two commands check the earlier strict trial comparison at $0.5748897384$. The first of those checks only the inputs and the second expands the factors in both elimination orders. Use `--extended` separately for the [previous calculation](certificate/extended/README.md).
+Use [compare.py](certificate/orbits/compare.py) with `--threshold` for the [current interval](checks/interval-orbits.json). The `--tables` option checks the pinned tables without expanding the squares. [commutators.py](checks/commutators.py) checks the [earlier comparison and finite lengths](checks/interval-commuting.json). Use [signed_trial.py](checks/signed_trial.py) for the [earlier signed comparison](checks/interval-signed.json). The short-word calculation uses the earlier verified table and recomputes its signed coefficients through length four. The transcript comparison is separate. The last two commands check the earlier strict trial comparison at $0.5748897384$. The first of those checks only the inputs and the second expands the factors in both elimination orders. Use `--extended` separately for the [previous calculation](certificate/extended/README.md).
 
 ```sh
-python3 -IB certificate/short/check.py --threshold 0.57488966429 --threshold 0.57488966429732551 --threshold 0.5748896643
+python3 -IB certificate/orbits/compare.py --tables --threshold 0.57488965882107157465 --threshold 0.57488965882107157466 --threshold 0.57488966429 --threshold 0.57488966429732550
 python3 -IB checks/interval.py --projected --inputs-only
 python3 -IBu checks/interval.py --projected --threshold 0.57485 --threshold 0.5748897384 --threshold 0.57489157
 ```
@@ -288,8 +304,10 @@ python3 -IB checks/interval.py --diagonal --threshold 0.5748 --threshold 0.57485
 | --- | --- |
 | 0.5748 | Strictly above, by the achievable strategy |
 | 0.57485 | Unresolved |
-| 0.57488966429 | Unresolved |
-| 0.57488966429732550 | Unresolved |
+| 0.57488965882107157465 | Unresolved |
+| 0.57488965882107157466 | Strictly below, by the multiplier test |
+| 0.57488966429 | Strictly below, by the same test |
+| 0.57488966429732550 | Strictly below, by the same test |
 | 0.57488966429732551 | Strictly below, by the signed short-word bound |
 | 0.5748896643 | Strictly below, by the same bound |
 | 0.57488966817 | Strictly below, by the same bound |
@@ -314,15 +332,18 @@ python3 -IB checks/interval.py --diagonal --threshold 0.5748 --threshold 0.57485
 | 0.5749 | Strictly below, by either elimination |
 | 23/40 = 0.575 | Strictly below, by the variational certificate |
 
-The gap $U-\tau/16$ lies strictly between **0.00007450809169504211** and **0.00007450809169504212**. For the [first projected-square estimate](checks/interval-retained.json) it was strictly between 0.00007451197395426211 and 0.00007451197395426212. For the [accepted-input comparison](checks/interval-increments.json) it was strictly between 0.00007458039040625929 and 0.00007458039040625930. For the [rounding bound](checks/interval-commuting.json) the gap was strictly between 0.00007458209860789825 and 0.00007458209860789826. For the [earlier signed estimate](checks/interval-signed.json) the gap was strictly between 0.00007458209985164681 and 0.00007458209985164682. At the earlier trial value the gap was strictly between 0.00007458219436953211 and 0.00007458219436953212. This measures the separation of the proofs. The actual advantage over the achievable score could be zero. The previous [signed correction](paper/correction.pdf) had a gap strictly between 0.00007641545246843718 and 0.00007641545246843719.
+The gap $U-\tau/16$ lies strictly between **0.00007450261544110677** and **0.00007450261544110678**. For the [short-word comparison](checks/interval-short.json) it was strictly between 0.00007450809169504211 and 0.00007450809169504212. For the [first projected-square estimate](checks/interval-retained.json) it was strictly between 0.00007451197395426211 and 0.00007451197395426212. For the [accepted-input comparison](checks/interval-increments.json) it was strictly between 0.00007458039040625929 and 0.00007458039040625930. For the [rounding bound](checks/interval-commuting.json) the gap was strictly between 0.00007458209860789825 and 0.00007458209860789826. For the [earlier signed estimate](checks/interval-signed.json) the gap was strictly between 0.00007458209985164681 and 0.00007458209985164682. At the earlier trial value the gap was strictly between 0.00007458219436953211 and 0.00007458219436953212. This measures the separation of the proofs. The actual advantage over the achievable score could be zero. The previous [signed correction](paper/correction.pdf) had a gap strictly between 0.00007641545246843718 and 0.00007641545246843719.
 
-Use `--json` for one record on standard output. Progress goes to standard error. The [twenty current comparisons](checks/interval-short.json) use the strict rational upper bound $U$. [Reproduce this record](certificate/short/README.md#recompute-the-coefficients) with or without the large calculation. The [eight signed comparisons](checks/interval-signed.json) use an earlier bound. Four earlier records follow. The [fourteen comparisons](checks/interval-projected.json) include the strict endpoint and its two neighbors at precision $10^{-20}$. The [eleven comparisons](checks/interval-extended.json) use the full signed correction. They include the exact upper fraction and two thresholds separated by less than $10^{-40}$ near the cubic score. The [ten comparisons](checks/interval-diagonal.json) use the signed coefficient list and the diagonal check. The [earlier eight comparisons](checks/interval-example.json) include a fresh expansion of the factors. All four give exact fractions and test two points within the printed precision of the lower bound. [Reproduce all four records](certificate/README.md#replay-the-interval-receipt)
+Use `--json` for one record on standard output. Progress goes to standard error. The [current comparisons](checks/interval-orbits.json) use the strict rational upper bound $U$. The [twenty earlier comparisons](checks/interval-short.json) use the short-word bound. [Reproduce this record](certificate/short/README.md#recompute-the-coefficients) with or without the large calculation. The [eight signed comparisons](checks/interval-signed.json) use an earlier bound. Four earlier records follow. The [fourteen comparisons](checks/interval-projected.json) include the strict endpoint and its two neighbors at precision $10^{-20}$. The [eleven comparisons](checks/interval-extended.json) use the full signed correction. They include the exact upper fraction and two thresholds separated by less than $10^{-40}$ near the cubic score. The [ten comparisons](checks/interval-diagonal.json) use the signed coefficient list and the diagonal check. The [earlier eight comparisons](checks/interval-example.json) include a fresh expansion of the factors. All four give exact fractions and test two points within the printed precision of the lower bound. [Reproduce all four records](certificate/README.md#replay-the-interval-receipt)
 
 ## Reproduction
 
 Run in this directory with Python 3.10 or later. The Clifford and two direct expansion checks, as well as the optional finite-rotation replay, use Clang++ with C++17 support. The diagonal check requires a C++17 compiler with signed 128-bit integers. The private-record, endpoint recheck, complex quaternion, numerical parity, numerical one-sided recheck and numerical fourth-label examples use NumPy. The independent length-three and fourth-label checks use Node.js with BigInt support. The remaining commands use the standard library.
 
 ```sh
+python3 -IB checks/frame.py
+python3 -IB checks/fourth/tests.py
+python3 -IB checks/reflections/test.py
 python3 -IB checks/decoders/test.py
 python3 -IB checks/strategies.py
 python3 -IB checks/score.py
@@ -508,7 +529,7 @@ The [channel test](checks/channels.py) compares every output entry on a mixed st
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles moments bellwords rounding levels increments supportweights readouts parity retained oneway routing completion pairs cosines realizations transfers decoders` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles moments bellwords rounding levels increments supportweights readouts parity retained oneway routing completion pairs cosines realizations transfers decoders reflections orbits fourth` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 

@@ -14,11 +14,32 @@ E+B^*(sI-M)^{-1}B\ \preceq\ sI.
 
 It must hold for every pair of finite private spaces and every choice of the four relevant mixed response unitaries. This is equivalent to the statement of the upper bound by a Schur complement. A strict violation at one set of gates would yield a strategy above the cubic score by taking a top eigenvector.
 
-The current [upper bound](paper/retained.pdf) leaves less than $0.000074509$ above the strategy. It uses the [mass estimate](paper/rounding.pdf), [changes of accepted inputs](paper/increments.pdf) and [signed coefficients through length four](certificate/short/README.md). The remaining obstruction is the full operator inequality above. [The product-input result](paper/product.pdf) and the vanishing criteria there exclude some arrays but leave general coupled responses.
+The [signed upper bound](paper/orbits.pdf) leaves less than $0.000074502616$ above the strategy. The most recent tightening removed about $0.00735\%$ of the preceding gap. The exact arithmetic makes that small improvement rigorous. Its size gives little reason to expect that repeating the same calculation will close the gap.
+
+**What would reopen the global question?** A strict violation of the displayed inequality on concrete gates is enough to disprove optimality of the cycle. A proof in the other direction must cover arbitrary private dimension. A promising step would control the two mixed responses together while retaining orthogonality of all their spectral directions. Another would bound the contribution of a distant summand in terms of its actual state weight, with no additive error left at the conjectured optimum. A small operator-norm perturbation of the entire gate is a stronger hypothesis.
+
+**What is settled locally?** [Peng’s uniform neighborhood](https://gist.github.com/Magicalliuning/afd024fd2f3d2abec8305a1c1331afad/dc43766e50eacdbd1d322b3412367357d83b2ac0) already excludes a gain for Bob’s full gate pair sufficiently close to the cycle. The [fourth-order formula](paper/fourth.pdf) gives the leading loss along the specified rotations at each fixed multiplicity, including the cost of an unused label. Neither result places every near-optimal pair in that neighborhood.
+
+## Why bounding one eigenvector at a time fails
+
+In the [symmetric record comparison](paper/levels.pdf), take private dimension one. Put $t=2/s$ and $d=8/(s-1)$. In an orthonormal basis $a,b,c,e$ of $\mathbb R^4$, use $e_\pm=(a\pm b)/\sqrt2$ and $f_\pm=(a\pm c)/\sqrt2$. These occupy the first two and last two labels respectively, so the four cross signs are positive. Write $[v]=vv^\top$. Use the first list $X_+=[e_+]+t[c]$, $X_-=[e_-]$ and zero elsewhere. Thus $A=\sum e_i^\top X_i=\sqrt2\,a^\top$.
+
+Here the private transpose changes nothing. The part of the comparison independent of the second list is $-b_X=-s(2+t^2)+2d$. On an orthonormal eigenbasis of the second list, an eigenvalue $y$ in direction $u$ with label $j=\pm$ contributes
+
+```math
+2y u^\top Z_j u-y^2u^\top D_j u,\quad
+Z_j=2(X_++X_-)+\tfrac d2(f_j A+A^\top f_j^\top),\quad D_j=sI-d[f_j].
+```
+
+The maximum over $y$ is $g_j(u)=(u^\top Z_j u)^2/(u^\top D_j u)$. A single symmetric matrix $G$ with trace at most $b_X$ and $u^\top G u\ge g_j(u)$ for every unit $u$ and both labels would prove this comparison by summing over the eigenbasis.
+
+Such a matrix cannot exist. Set $u_\pm(p,q)=(pa\pm qc)/\sqrt{p^2+q^2}$ and $h=4141/208181$. Use the two directions $u_\pm(1,9)$ with weight $h$, both $u_\pm(51,50)$ with weight $1-h$, and $b,e$ with weight one. Their weighted outer products sum to $I$. Thus the weighted sum of the proposed quadratic bounds must equal the trace of $G$. Yet the weighted sum of the six payoffs, using matching signs, exceeds $b_X$ by more than $472/10^6$.
+
+Run `python3 -IB checks/frame.py` to check the basis signs, all entries of the identity and the strict inequality in the cubic field. These six vectors cannot form an orthonormal basis of four-dimensional space. The excess rules out this proof method and supplies no strategy.
 
 ## An exact obstruction
 
-Section 5 of the paper majorizes the inverse by a polynomial. Put $D_s=(s-2)(s+1)^2$ and $J_s(x)=s^2-3+sx+x^2$. Then
+Section 5 of the [compatibility paper](paper/compatibility.pdf) majorizes the inverse by a polynomial. Put $D_s=(s-2)(s+1)^2$ and $J_s(x)=s^2-3+sx+x^2$. Then
 
 ```math
 \frac{J_s(x)}{D_s}-\frac{1}{s-x}

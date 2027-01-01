@@ -8,7 +8,16 @@ lake build Cloning
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 1,169 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+[Acceptance.lean](Acceptance.lean) imports the library as a consumer. It constructs the positive eigenvector of the three-class quotient, combines the trace and mixed-form estimates, and applies the residual theorem at the printed constants. [axioms.txt](axioms.txt) records the output of its 1,544 axiom queries. The only dependencies reported are subsets of `propext`, `Classical.choice` and `Quot.sound`. There are no admissions or new axioms.
+
+## Current interval and scope
+
+The full finite-channel theorem below proves attainment of $\tau/16$ and an unconditional upper bound of $0.577956458392242$. The tighter bound $0.57488965882107157466$ uses the [signed comparison](../paper/orbits.pdf) and [independent integer expansions](../certificate/orbits/README.md). Its Lean implication has explicit hypotheses.
+
+- [SignedGame](Cloning/SignedGame.lean) supplies a maximizing sequence, so the implication does not require finite-dimensional attainment of the supremum. [SignedLimits](Cloning/SignedLimits.lean) and [SignedMass](Cloning/SignedMass.lean) give limit and projection estimates.
+- [SignedRows](Cloning/SignedRows.lean) and [SignedModel](Cloning/SignedModel.lean) pass from the stated moment rules to the comparison. [SignedTrial](Cloning/SignedTrial.lean) checks the mass window, six strict inequalities and the width. `fromGame` assumes the required subsequence and witness, including the physical word expansion and its agreement with the integer tables. The construction of that witness for arbitrary channels remains outside Lean.
+- [ReuseValue](Cloning/ReuseValue.lean) proves the weighted comparison for reuse and checks the uniform qubit and a weighted qutrit example. [ReflectionBounds](Cloning/ReflectionBounds.lean) proves compression and slope inequalities for [Hermitian controls](../paper/reflections.pdf). The physical reduction and global polynomial covers are separate.
+- The [fourth-order formula](../paper/fourth.pdf) has a mathematical proof and [exact arithmetic checks](../checks/fourth/README.md). It has no Lean formalization here.
 
 ## The cycle and the fixed-state comparison
 
