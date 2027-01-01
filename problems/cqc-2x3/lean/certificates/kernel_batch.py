@@ -255,7 +255,10 @@ def stages(i, entry, *, original=False, previous_plan=False, single_step=False, 
                 continue
         if 0 < i < 992 and stage == 0 and not original:
             from block_join import FRESH
-            if i in FRESH:
+            from triangle_rows import SELECTED
+            if i in SELECTED:
+                from triangle_rows import steps
+            elif i in FRESH:
                 from block_join import steps
             else:
                 from cut_jets import steps
@@ -495,6 +498,9 @@ def main():
             import sector_replay
             for n in ("BlockAttachment","BlockAssembly"):
                 sector_replay.build(n,(HERE/"CQC"/(n+".lean")).read_text(),out,lib)
+            if config.get("triangle"):
+                for n in ("JetReflection","JetTriangle"):
+                    sector_replay.build(n,(HERE/"CQC"/(n+".lean")).read_text(),out,lib)
     if config.get("series"):
         from tail_checkpoints import install
         install(out,lib)
@@ -565,7 +571,8 @@ def main():
         with ThreadPoolExecutor(max_workers=config["parallel"]) as executor:
             work = {executor.submit(run_one, lib, out, i, rows[i], trace, 4200,
                                     only.get(str(i), "MD"), previous,
-                                    config.get("assembly",False) and config["parallel"]==1):i for i in group}
+                                    config.get("assembly",False) and not config.get("triangle")
+                                    and config["parallel"]==1):i for i in group}
             for f in as_completed(work):
                 if not f.result():
                     failed.append(work[f])
