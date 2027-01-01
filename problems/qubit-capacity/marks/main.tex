@@ -1,0 +1,931 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.14in,vmargin=1.1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Mint}{HTML}{DDF1EC}
+\definecolor{Mist}{HTML}{E4ECF3}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={Tilted moments and sparse encodings for Bell transmission},
+pdfauthor={Open Physics},
+pdfsubject={Quantum communication with unconstrained block length},
+pdfkeywords={Bell fidelity, depolarizing channel, quantum capacity, single excitation}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{Ink}{\textbf{#1}}\enspace}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\title[Tilted moments and Bell transmission]{Tilted moments and sparse encodings\\ for Bell transmission}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{Bell fidelity, quantum capacity, depolarizing channel, sparse encodings}
+\begin{document}
+\begin{abstract}
+How well can a noisy channel preserve entanglement of dimension $d$
+if the sender may use any number of copies? We bound the decay
+exponent of the Bell score on both sides by a threshold for two
+ordered second moments. A code with one excitation in a superposition
+of positions gives an explicit score in every dimension. For a fixed
+channel and a blank letter with invertible output, we determine the
+leading constant of the best such isometric code. For qubit
+depolarization we obtain the first two terms with exponentially
+small error, and a separate finite-length correction when each
+letter is spread over a large group of positions. The unassisted
+capacity at total Pauli error probability $0.24365$ remains open.
+\end{abstract}
+\maketitle
+
+\section{Two exponents}
+
+Fix a finite-dimensional quantum channel $N$. A sender prepares a joint
+state of a reference of dimension $d$ and the inputs to $N^{\otimes n}$.
+A decoder maps the output to a second system of dimension $d$.
+The \emph{Bell score} is the expectation of the projection onto
+$\ket{\Phi_d}=d^{-1/2}\sum_{i=1}^d\ket{i,i}$ in the final state.
+Let $h_d(N)$ be its supremum over all such preparations, decoders
+and finite $n\ge1$. Write
+\[
+ \xi(N)=\inf_{d\ge2}\frac{-\log h_d(N)}{\log d}.
+\]
+Thus $0\le\xi\le1$, since preparing a product state gives $1/d$.
+The block length may be chosen separately for each $d$.
+
+For $T=N^{\otimes n}$, its adjoint $\Psi=T^*$, a unit input $u$
+and a complex output matrix $X$, set
+\[
+ G=\|\Psi(X)u\|^2,\quad P=\ang{u}{\Psi(X^*X)u},\quad
+ W=\ang{u}{\Psi(XX^*)u}.
+\]
+Let $\sigma(N)$ be the largest $s\in[0,1]$ for which
+\begin{equation}\label{eq:tilt}
+                    G\le P^{1-s}W^s
+\end{equation}
+for every such test at every length. At $s=0,1$ the right side is
+$P,W$, respectively. Schwarz gives $G\le P$, and the valid exponents
+form a closed initial interval, also when a cost vanishes.
+
+\begin{theorem}\label{th:exponents}
+Every finite-dimensional channel satisfies
+\[
+                 \frac{\sigma(N)}{1+\sigma(N)}
+                        \le \xi(N)\le \sigma(N).
+\]
+\end{theorem}
+
+The distinction between varying the block and varying the number
+of positions is important. Call $u$ a \emph{blank}. The one-excitation
+subspace of $n$ copies is spanned by the words that differ from
+$u^{\otimes n}$ in just one position, with the new letter in $u^\perp$.
+A superposition of these words can encode the location of that change.
+When we bound the best such code, we also allow the all-blank word.
+
+\begin{theorem}\label{th:one}
+Fix a channel $T$ with input dimension at least two and a blank $u$
+with $R=T(uu^*)>0$. Let $H_d(T,u)$ be the supremal Bell score for
+an isometric encoding of half of $\ket{\Phi_d}$ into the span of
+the blank and the one-excitation subspace, over all lengths and
+decoders. Then
+\begin{equation}\label{eq:one}
+ \lim_{d\to\infty}d H_d(T,u)
+ =A(T,u):=\max_{\substack{v\perp u\\\|v\|=1}}
+                  \|R^{-1/2}T(vu^*)\|_{\HS}^2.
+\end{equation}
+For $T(X)=tX+(1-t)\tr(X)I/2$ on a qubit, $1/2<t<1$, write
+$a=(1+t)/2$, $b=(1-t)/2$. For any blank, $A=t^2/b$ and
+\begin{equation}\label{eq:two-term}
+ 0\le \frac{A}{d}+\frac{a}{b d^2}-H_d(T,u)
+             \le \frac{a^{d-1}(d t^2+t)}{b d^2}.
+\end{equation}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.181cm,y=1.54cm,font=\footnotesize]
+\def\aa{.83756667}
+\def\bb{.16243333}
+\def\ttt{.67513333}
+\def\aaa{2.80610518}
+\fill[Mint] plot[domain=5:64,samples=120] (\x,{\aaa+\aa/(\bb*\x)})
+  -- plot[domain=64:5,samples=120]
+     (\x,{\aaa+\aa/(\bb*\x)-pow(\aa,\x-1)*(\ttt*\ttt+\ttt/\x)/\bb})
+  -- cycle;
+\foreach \y in {2,2.5,3,3.5,4}{
+  \draw[Mist] (5,\y)--(64,\y);
+  \node[Ink,left] at (5,\y){\y};}
+\draw[Ink] (5,4.12)--(5,1.85)--(64,1.85);
+\foreach \x in {5,12,24,36,48,64}{
+  \draw[Ink] (\x,1.85)--(\x,1.81);
+  \node[below,Ink] at (\x,1.81){\x};}
+\draw[Ink,densely dashed] (5,\aaa)--(64,\aaa);
+\draw[Clay,line width=.95pt] plot[domain=5:64,samples=120]
+  (\x,{\aaa+\aa/(\bb*\x)});
+\draw[Sea,line width=1pt] plot[domain=5:64,samples=120]
+  (\x,{\aaa+\aa/(\bb*\x)-pow(\aa,\x-1)*(\ttt*\ttt+\ttt/\x)/\bb});
+\foreach \x in {5,8,12,16,24,36,48,64}{
+ \fill[Sea] (\x,{\aaa+\aa/(\bb*\x)-pow(\aa,\x-1)*(\ttt*\ttt+\ttt/\x)/\bb}) circle (1.6pt);}
+\node[Ink,rotate=90] at (.45,3){Scaled score $dH_d$};
+\node[Ink] at (34.5,1.34){Message dimension $d$};
+\node[Clay,anchor=west] at (14,3.68){Upper bound for every length};
+\draw[Clay] (14,3.62)--(10.5,3.32);
+\node[Sea,anchor=west] at (16,2.24){Decoder on $d$ qubits};
+\draw[Sea] (16,2.30)--(9,2.555);
+\node[Ink,anchor=east] at (63,2.64){Limit $2.8061\ldots$};
+\end{tikzpicture}
+\caption{One excitation at Bloch multiplier $10127/15000$.
+The shaded interval comes from \eqref{eq:two-term}. The simple
+decoder attains the lower curve at integer dimensions. The two
+curves approach the same limit from above.}
+\label{fig:score}
+\end{figure}
+
+Here $\|Z\|_{\HS}^2=\tr Z^*Z$. Theorem~\ref{th:one} fixes the physical letter channel. In the
+proof of Theorem~\ref{th:exponents} a letter may itself occupy a
+growing block. The constant in \eqref{eq:one} can then grow.
+Section~\ref{sec:groups} treats a different limit, in which $d$
+is fixed while each letter is spread over more positions.
+
+\lead{Relation to earlier work.}
+Yan and Gan~\cite{YanGan} study the exponent with no block-length
+constraint. We use the arbitrary-preparation convention of
+\cite[Theorem~7.1]{OP}, where the exponent is also identified by
+a partial trace test and an optimized conditional R\'enyi entropy.
+For a nonconstant channel, a random unitary error basis on the reference
+can make its marginal maximally mixed. The sender can transmit
+the index with arbitrarily small error using additional copies, by
+repeating a binary experiment with distinct output laws. If the reference
+undergoes $U$, the decoder applies $\bar U$ to its output, since
+$(U\otimes\bar U)\ket{\Phi_d}=\ket{\Phi_d}$. Thus this
+convention gives the same supremum as channel encoders on half of a
+Bell pair. For a constant channel we use the definition above throughout.
+
+The asymmetric costs in \eqref{eq:tilt} and the use of coherent
+marks follow Osman~\cite[Secs.~5--6, 11--12]{Osman}. The collective
+mode construction also appears in Goel~\cite[version~1.04, Sec.~2]{Goel}.
+We give a finite-dimensional decoder, evaluate its limit, and prove
+both inequalities in Theorem~\ref{th:exponents} directly. The later
+capacity and angular applications specify the external results they use.
+
+\section{A receiver for a superposition of marked positions}
+\label{sec:marks}
+
+Call a test centered if $\ang{u}{\Psi(X)u}=0$.
+Subtracting $\ang{u}{\Psi(X)u}I$ from $X$ lowers $G,P,W$ by the
+same squared modulus. The geometric mean $x^{1-s}y^s$ is
+superadditive in pairs by H\"older. Consequently it suffices to
+test centered $X$ in \eqref{eq:tilt}.
+
+\begin{proposition}\label{prop:score}
+For any centered test on a block of $N$, with $P>0$ and
+$0\le W\le P$, put $\lambda=W/P$. Then
+\begin{equation}\label{eq:wick}
+ h_d(N)\ \ge\
+ F_d(G,P,W):=\frac{1}{d^2}
+   \left[1+(d-1)\frac GP\sum_{j=0}^d(1-\lambda)^j\right]
+ \ \ge\ \frac{G}{P+(d-1)W}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We may take $G>0$. We first assume $\Delta=P-W>0$. At equality
+append a qubit in $\ket{0}$ at the receiver and use
+$X\otimes I+\sqrt{\epsilon}\,I\otimes\ket{1}\bra{0}$.
+This increases $P$ by $\epsilon$ and leaves $G,W$ fixed.
+The final result follows by continuity.
+
+Put $v=\Psi(X)u/\sqrt G$, orthogonal to $u$. On a pair of blocks
+use the replacements
+\[
+ u\mapsto u\otimes u,\qquad
+ v\mapsto(v\otimes u+\mathrm i\,u\otimes v)/\sqrt2,\qquad
+ X\mapsto(X\otimes I+\mathrm i\, I\otimes X)/\sqrt2.
+\]
+With $T,\Psi$ now referring to the paired block, these preserve
+$G,P,W$ and give
+\begin{equation}\label{eq:circular}
+ \ang{v}{\Psi(X)u}=\sqrt G,\qquad
+ \ang{v}{\Psi(X^*)u}=\ang{u}{\Psi(X^2)u}=0.
+\end{equation}
+The two vanishing identities follow from $1+\mathrm i^2=0$ and
+centering. If they hold originally, no pairing is needed.
+
+\lead{Encoding and decoding.}
+Use $d$ disjoint groups of $m$ letters. Encode $\ket i$ as the
+normalized sum of the $m$ words having $v$ in one position of group
+$i$ and $u$ elsewhere. These words are orthogonal. Denote the
+channel isometry applied to this sum by $\eta_i$ and its image
+of the all-blank word by $\chi$. Suppress the environment identity.
+On the receiver put
+\[
+ A_i=m^{-1/2}\sum_{r=1}^m X_{ir},\qquad M=\sum_{i=1}^d A_i A_i^*,
+ \qquad D_i=A_i^*(M+\epsilon I)^{-1/2}.
+\]
+Here $X_{ir}$ acts only at position $r$ of group $i$. The map
+$\sum_i\ket i\otimes D_i$ is a contraction, since
+$\sum_i D_i^*D_i=M/(M+\epsilon I)$. Use it as a decoding branch,
+discard the old output, and return $I/d$ on failure.
+Success contributes $\|d^{-1}\sum_iD_i\eta_i\|^2$ to the Bell
+score. Failure contributes its probability divided by $d^2$.
+
+\lead{Pairings.}
+For a word $O$ in the letters $A_i,A_i^*$, the expectation
+$\ang{\chi}{O\chi}$ tends to a sum over pairings. Each ordered
+pair $A_i^*A_i$ contributes $P$, each $A_i A_i^*$ contributes $W$,
+and all other pairs give zero. Indeed, expand in physical positions.
+A position used once has mean zero. For a fixed number of letters,
+any pattern using a position more than twice and having no singleton
+has strictly fewer free positions than half the number of letters.
+It vanishes after normalization. For $j$ pairs in a given group the normalized count is
+$m(m-1)\cdots(m-j+1)/m^j\to1$. Write $\mathcal E(O)$ for this rule.
+
+An endpoint on the input side gives the marked version
+\[
+ \lim_{m\to\infty}\ang{\eta_i}{O\eta_j}
+ =\delta_{ij}\mathcal E(O)+G\sum_{\alpha,\beta}
+                             \mathcal E(O_{\widehat\alpha,\widehat\beta}).
+\]
+Here $\alpha$ runs over occurrences of $A_i$ and $\beta$ over
+occurrences of $A_j^*$, and the indicated two letters are deleted.
+Indeed the two normalized mark sums insert $\ket u\bra v$ on the
+left and $\ket v\bra u$ on the right of the pulled-back word.
+They pair either together or with an output letter each. Equation
+\eqref{eq:circular} leaves precisely the two indicated orientations.
+
+\lead{Evaluation.}
+To sum the pairings use $d$ independent integer occupations,
+each with law $(1-\lambda)\lambda^r$ for $r\ge0$. Let $\rho$ be
+the diagonal density matrix of this law and
+$\E_\rho Y=\tr(\rho Y)$. On each coordinate use the raising
+operator $C_i\ket r=\sqrt{\Delta(r+1)}\ket{r+1}$.
+The same pair rule computes $\E_\rho O(C)$. To check this, commute
+the first letter through the others using
+$[C_i^*,C_j]=\Delta\delta_{ij}I$ and cycle the remaining term
+using $\rho C_i=\lambda C_i\rho$. The coefficients are
+$\Delta/(1-\lambda)=P$ and $\lambda P=W$. All polynomial moments
+are finite. It follows that
+\begin{equation}\label{eq:moment}
+ \lim_m\ang{\eta_i}{O(A)\eta_j}
+ = (1-G/P)\delta_{ij}\E_\rho O(C)
+          +\frac G{P^2}\E_\rho[C_i^*O(C)C_j].
+\end{equation}
+In the last term a pairing of the two extra letters gives $P$
+and separate pairings give $P^2$. The occupations only evaluate
+moments of the finite encodings.
+
+We justify use of \eqref{eq:moment} for the decoder. The analogue
+of $M$ is $\Delta K$, where $K$ is total occupation. For each
+$\eta_i$ the spectral laws of $M$ converge in moments to the
+probability measure in \eqref{eq:moment}. It has an exponential
+moment, since adding one particle weights a geometric tail by a
+linear factor. The measures are tight by the first moment and
+each weak limit has the stated moments by the bounds at higher
+orders. The limiting law is determined by its moments, as its
+Laplace transform is analytic at zero. Thus there is weak
+convergence, also for continuous tests of polynomial growth by
+truncation.
+
+For the sum $\mu$ of the $d$ limiting laws, polynomials are dense
+in $L^2(x\,d\mu)$. An orthogonal vector defines a measure whose
+Laplace transform is analytic in a strip about zero and has all
+derivatives zero there at the origin. Uniqueness of the Fourier
+transform proves density. Approximate $f(x)=(x+\epsilon)^{-1/2}$
+by a polynomial $p$ in this space. The bound
+\[
+ \|A_i^*(f(M)-p(M))\eta_j\|^2
+        \le \ang{\eta_j}{M|f(M)-p(M)|^2\eta_j}
+\]
+and convergence of the right side make the error arbitrarily
+small for large $m$. The same bound holds in the limiting model.
+Cauchy--Schwarz now gives convergence of the inner products for
+the success score. Failure uses only the bounded continuous
+function $\epsilon/(x+\epsilon)$.
+
+The first term in \eqref{eq:moment} has independent maximally
+mixed reference, contributing $(1-G/P)/d^2$ including failure.
+The second has no vacuum component after raising, so its failure
+probability tends to zero as $\epsilon\downarrow0$. Its success
+contribution at fixed $\epsilon$ is
+\[
+ \frac{G}{d^2 P^2}\E_\rho
+    \left(\sum_i C_i^*(\Delta K+\epsilon I)^{-1/2} C_i\right)^2
+ =\frac{G\Delta^2}{d^2 P^2}\E\frac{(K+d)^2}{\Delta(K+1)+\epsilon}.
+\]
+Let $\epsilon$ decrease to zero. Now $\E K=d\lambda/(1-\lambda)$
+and integrating the generating function
+$((1-\lambda)/(1-\lambda x))^d$ over $[0,1]$ gives
+\[
+ \E\frac{1}{K+1}
+   =\frac{(1-\lambda)(1-(1-\lambda)^{d-1})}{(d-1)\lambda}
+\]
+with value one at $\lambda=0$. Polynomial division gives $F_d$.
+To prove the last inequality of \eqref{eq:wick}, both expressions
+are affine in $G/P\in[0,1]$. The zero endpoint is immediate.
+At one put $z=1-\lambda$ and multiply the difference by
+$d^2(d-(d-1)z)$. The result is
+$(d-1)z^2(\sum_{j=0}^{d-2} z^j-(d-1)z^{d-1})\ge0$.
+\end{proof}
+
+\section{The dimension exponent and its tests}
+
+\begin{proof}[Proof of Theorem~\ref{th:exponents}]
+Write $\xi=\xi(N)$, $\sigma=\sigma(N)$. We first prove $\xi\le\sigma$.
+By centering, it is enough to test \eqref{eq:tilt} at $s=\xi$
+when $P>W$ and the mean vanishes. For $W>0$ use the tensor product
+of $r$ copies of this test as one letter. The costs and $G$
+are raised to the $r$th power. Taking $d=\lceil(P/W)^r\rceil$
+in \eqref{eq:wick} gives
+\[
+             G^r\le 2P^r h_d(N)\le 2P^r d^{-\xi}.
+\]
+Take $r$th roots and let $r$ grow. If $W=0$ and $\xi>0$,
+\eqref{eq:wick} at arbitrarily large $d$ forces $G=0$.
+The case $\xi=0$ is immediate.
+
+Conversely, consider an arbitrary finite experiment of score $h$.
+The preparation may be taken pure by selecting the best component
+for the fixed decoder. Write it as $\sum_i\ket i u_i$, with
+$\sum_i\|u_i\|^2=1$. For the decoder adjoint $D$ put
+\[
+ M_{ij}=D(\ket i\bra j),\qquad
+ p_{ij}=\ang{u_j}{\Psi(M_{ii})u_j},\qquad
+ c=\sum_i p_{ii}.
+\]
+Here $\sum_{ij}p_{ij}=1$. Schwarz for $D$, in both product orders,
+and \eqref{eq:tilt} on unnormalized vectors give
+\[
+ |\ang{u_i}{\Psi(M_{ij})u_j}|
+           \le\|u_i\|\,p_{jj}^{(1-\sigma)/2}p_{ij}^{\sigma/2}.
+\]
+The sum of the matrix elements before taking absolute values
+is $dh$. Summing off the diagonal by H\"older with reciprocal
+exponents $1/2,(1-\sigma)/2,\sigma/2$ yields
+\[
+ dh-c \le (d-1)c^{(1-\sigma)/2}
+                    \left(\frac{1-c}{d-1}\right)^{\sigma/2}.
+\]
+At an endpoint omit a factor of exponent zero.
+
+Change basis by a Haar unitary on the reference and its conjugate
+on the decoded system. This preserves $h$. Averaging $c$ gives
+$(dh+1)/(d+1)$ by partial transposition of the second moment
+$\E(\proj z)^{\otimes2}=(I+\mathrm{Swap})/(d(d+1))$ for a uniform
+unit vector $z$. This second moment follows by unitary invariance
+on the symmetric space and trace one. The right side of the last
+inequality is concave in $c$ by H\"older, with unused weight $1/2$
+on a constant. Substituting the average, and setting
+$t_d=(d^2h-1)/(d^2-1)$, gives for $h>1/d$
+\[
+       t_d^2\le\left(t_d+\frac{1-t_d}{d}\right)^{1-\sigma}
+                         \left(\frac{1-t_d}{d}\right)^\sigma.
+\]
+Use $r$ copies of the experiment before the change of basis,
+replacing $d,h$ by $d^r,h^r$. The $r$th roots of the new $t_d$
+and of the first parenthesis tend to $h$. The second parenthesis
+is at most $d^{-r}$. Thus $h^2\le h^{1-\sigma}d^{-\sigma}$.
+The resulting bound $h\le d^{-\sigma/(1+\sigma)}$ also holds
+for $h\le1/d$. This proves the claim.
+\end{proof}
+
+\subsection*{An operator test and a test in Schmidt coordinates}
+
+For positive definite $B,D$ use the weighted geometric mean
+\[
+ B\mathbin{\#_s}D
+   =B^{1/2}(B^{-1/2}D B^{-1/2})^s B^{1/2}.
+\]
+Assume in this subsection that every block sends each pure state
+to an invertible output. Interior depolarizing noise has this
+property by the positive probability of replacing every qubit.
+
+\begin{proposition}\label{prop:schmidt}
+Fix $0<s<1$. Inequality \eqref{eq:tilt} at every length is
+equivalent to each of the following two assertions at every length.
+\begin{enumerate}
+\item For every $X\ne0$,
+$\Psi(X)^*\Psi(X)\preceq\Psi(X^*X)\mathbin{\#_s}\Psi(XX^*)$.
+\item For every unit $u$ and isometry $V$ of $T$, let $\rho,\omega$
+be the receiver and environment marginals of $Vu$. Then
+\[
+                      V^*(\rho^{-s}\otimes\omega^s)V\preceq I .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Use a tensor observation. For $B,D>0$, $L\succeq0$, the inequalities
+\[
+ \ang{x}{L^{\otimes r}x}\le
+   \ang{x}{B^{\otimes r}x}^{1-s}\ang{x}{D^{\otimes r}x}^{s}
+                    \quad (x\text{ arbitrary},\ r\ge1)
+\]
+are equivalent to $L\preceq B\mathbin{\#_s}D$.
+By congruence reduce to $B=I$. On each eigenspace of $D^{\otimes r}$
+at eigenvalue $\lambda$, the compression of $L^{\otimes r}$ is
+at most $\lambda^s I$. There are at most $(r+1)^{\dim D}$ distinct
+eigenvalues. Splitting a vector by those eigenspaces and applying
+Cauchy--Schwarz to its images under $(L^{1/2})^{\otimes r}$ gives
+$L^{\otimes r}\preceq(r+1)^{\dim D}(D^s)^{\otimes r}$.
+Conjugating by $(D^{-s/2})^{\otimes r}$ and taking roots of the
+norm proves necessity. Scalar concavity in an eigenbasis proves
+sufficiency.
+
+For the first assertion take $L=\Psi(X)^*\Psi(X)$ and the two
+cost operators as $B,D$. They are positive definite by the
+hypothesis. For the second, fix unit $u,v$ and regard $X$ as a
+vector in Hilbert--Schmidt space. Its two cost operators are
+right and left multiplication by $\rho=T(uu^*)$. The quadratic
+form for $L$ is $|\tr T(vu^*)^*X|^2$. The tensor test uses
+$u^{\otimes r},v^{\otimes r}$ and an arbitrary $X$ at that
+length. The two multiplications commute, so the geometric-mean
+bound becomes
+\begin{equation}\label{eq:schmidt}
+ \|\rho^{-s/2}T(vu^*)\rho^{(s-1)/2}\|_{\HS}^2
+ = \sum_{i,j}|\ang{i,j}{Vv}|^2(\lambda_j/\lambda_i)^s\le1,
+\end{equation}
+where $Vu=\sum_i\sqrt{\lambda_i}\ket{i,i}$ in Schmidt coordinates
+and $j$ runs over the occupied environment indices.
+The sum is the expectation of the operator in the second assertion.
+Conversely the tensor observation and maximization over $v$
+recover \eqref{eq:tilt}.
+\end{proof}
+
+The vector $u$ has eigenvalue one in the second test.
+At $s=1$ the expression on the left of \eqref{eq:schmidt},
+maximized on $v\perp u$, is exactly $A(T,u)$ of
+Theorem~\ref{th:one}.
+
+\subsection*{What this implies for capacity}
+
+By Yan and Gan~\cite[Theorem~2.1]{YanGan}, a channel of positive
+symmetric-side-channel-assisted quantum capacity has positive
+unassisted quantum capacity exactly when $\xi=0$. A symmetric side
+channel has an isometry whose image is symmetric between two equal
+outputs, one delivered to the receiver. For qubit-to-qubit channels
+outside the antidegradable set, the assisted hypothesis follows
+from the half-damping construction of \cite[Theorem~2.1 and
+Corollary~7.3]{OP}. Here antidegradable means that the environment
+can simulate the receiver. Under the assisted hypothesis,
+Theorem~\ref{th:exponents} therefore gives
+\[
+           Q(N)>0\quad\Longleftrightarrow\quad \sigma(N)=0.
+\]
+The hypothesis is essential. Half damping maps $\ket0$ to
+$\ket{00}$ and $\ket1$ to $(\ket{10}+\ket{01})/\sqrt2$ in a
+symmetric dilation. It has zero quantum capacity, yet its
+one-excitation code gives $h_d\ge1/2$ for every $d$.
+
+For a numerical application use the qubit depolarizer in
+Theorem~\ref{th:one} at $t=10127/15000$, or total nonidentity
+Pauli probability $3(1-t)/4=4873/20000$. With $u=\ket0$ and
+$X=\ket1\bra0$, we have $(G,P,W)=(t^2,a,b)$.
+The transfer and angular test of Osman~\cite[Secs.~11--12]{Osman}
+supply a finite strict violation of \eqref{eq:tilt} for each
+$S<s<1$, with
+\begin{equation}\label{eq:angle}
+ g=1/t,\quad r=(1-t^2)/t^2,\quad z=\sqrt{r^2-1},\qquad
+ S=\frac{\arctan(2z/(z^2+g(g+2)))}{\pi/2-\arctan z}.
+\end{equation}
+Indeed the transfer has gain parameter $G/(P-W)=t$ and noise
+parameter $(P+W-G)/(P-W)=(1-t^2)/t$. Thus $1<g<2$ and
+$1<r<1+g$ hold in the angular test. Its angle difference has
+tangent $2z/(z^2+g(g+2))$ in the first quadrant.
+This invocation uses the two analytic steps in that preprint,
+independently of its many-repetition numerical threshold.
+
+The rational enclosures in the accompanying check give
+\[
+           0.231249261133<S<0.231249261134,\qquad
+                      0\le\xi\le\sigma\le S.
+\]
+For every fixed $S<s<1$ there is consequently a $c_s>0$ with
+$h_d\ge c_s d^{-s}$ for every $d$. Indeed center a strict violation
+and put $\lambda=W/P<1$. For $\lambda>0$ use
+$\lceil\log d/\log(1/\lambda)\rceil$ copies of the test in
+\eqref{eq:wick}, obtaining $c_s=\lambda^s/2$. At $\lambda=0$
+the same bound gives the constant $G/P$. The construction does
+not specify practical physical lengths. Neither this estimate
+nor the positive assisted capacity decides whether $\sigma=0$.
+
+\section{A fixed blank and a limited excitation count}
+\label{sec:sparse}
+
+\subsection*{A bound allowing arbitrary preparations}
+
+Write $K$ for the diagonal operator counting positions that differ
+from a chosen blank in a product basis. We may choose the local
+basis separately on every qubit. For a preparation with physical
+input marginal $\eta$, the following bound controls even a small
+tail of high excitation counts.
+
+\begin{proposition}\label{prop:ppt}
+For the qubit depolarizer at $1/3<t<1$, set $C=a+t^2/b$.
+Every Bell score $h$ satisfies
+\begin{equation}\label{eq:ppt}
+ h\le\tr(\eta C^K)/d,\qquad
+ \sqrt{h}\le\sqrt{(1-p)C^k/d}+\sqrt p,\quad p=\Pr_\eta\{K>k\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In a local frame add a completely positive map to the channel,
+\[
+ U(Y)=T(Y)+(C-1)\bra1Y\ket1\proj0.
+\]
+The coefficient is $C-1=t^2/b-b>0$. The unnormalized Choi
+matrix of $U$ after output transposition has two singleton
+entries $a$ and a block
+$\left(\begin{smallmatrix}b&t\\ t&t^2/b\end{smallmatrix}\right)$.
+Thus $U$ followed by transposition is completely positive.
+The product of the enlarged maps dominates the physical product
+in completely positive order by expansion. Its joint output
+with the reference has positive partial transpose, also after
+decoding. The partial transpose of the Bell projection is the
+swap divided by $d$. Hence the score is at most the trace
+of the enlarged output divided by $d$. This trace is $\tr(\eta C^K)$
+since $U^*(I)=\proj0+C\proj1$. Covariance permits different
+local frames. For the tail bound split a purification by the
+cutoff $K\le k$. Apply the first bound to the low component,
+bound the other by its squared norm, and use the triangle
+inequality after applying the square root of the pulled-back
+Bell effect.
+\end{proof}
+
+For example, if $h\ge d^{-s}$ for $0\le s<1$, then
+$p\ge d^{-s}/4$ whenever
+$k\le((1-s)\log d-\log4)/\log C$. In particular support on
+$k=o(\log d)$ excitations forces $h\le d^{-1+o(1)}$ at every
+length. The value $C$ is optimal among single-site enlargements
+by a completely positive map that leave the blank output unchanged
+and make the output transposition completely positive. Such an
+addition must annihilate the blank and the cross terms by its
+Kraus form. Positivity of the same principal block then forces
+the excited output weight at $\ket0$ to be at least $t^2/b$.
+
+For a general fixed channel with $R=T(uu^*)>0$ a finite $C$
+still exists. Write its output-transposed Choi matrix in the
+input split $u\oplus u^\perp$ as
+$\left(\begin{smallmatrix}R^{\mathsf T}&B\\B^*&D\end{smallmatrix}\right)$.
+Adding $Y\mapsto\ell\,\tr((I-uu^*)Y)I_{\rm out}$ suffices for
+$\ell\ge0$ with $\ell I\succeq B^*(R^{\mathsf T})^{-1}B-D$
+by the Schur complement. This gives $C=1+\ell\dim(\mathrm{out})$.
+
+\subsection*{The best leading constant for one excitation}
+
+\begin{proof}[Proof of Theorem~\ref{th:one}]
+Choose an orthonormal basis $e_\alpha$ of $u^\perp$. Define
+\begin{align*}
+ B_\alpha&=R^{-1/2}T(e_\alpha u^*)R^{-1/2},\\
+ L_{\alpha\beta}
+ &= R^{-1/2}T(e_\alpha e_\beta^*)R^{-1/2}-B_\beta^*B_\alpha .
+\end{align*}
+Let $\kappa$ be the positive part of the largest eigenvalue of
+the Hermitian block matrix $[L_{\alpha\beta}]$. We prove
+\begin{equation}\label{eq:uniform}
+         H_d(T,u)\le\frac Ad+\frac{\kappa+(1-A)_+}{d^2}.
+\end{equation}
+
+At length $n$ let the $i$th codeword $u_i$ have blank coefficient
+$c_i$ and coefficient $z_{ir\alpha}$ for the excitation $e_\alpha$
+at site $r$. Orthonormality gives $cc^*+zz^*=I_d$ with columns
+of $z$ indexed by $(r,\alpha)$. Put $D=R^{\otimes n}$ and
+$Y_i=c_iI+\sum_{r,\alpha} z_{ir\alpha} B_{\alpha,r}$, with a
+site subscript indicating insertion at that position.
+Separate distinct positions from coincidences. The normalized
+blocks of the received matrix satisfy
+\begin{equation}\label{eq:reverse}
+ D^{-1/2}T^{\otimes n}(u_i u_j^*)D^{-1/2}
+ =Y_j^*Y_i+\sum_{r,\alpha,\beta}z_{ir\alpha}\overline{z_{jr\beta}}\,
+                                  L_{\alpha\beta,r}.
+\end{equation}
+The reversed order in $Y_j^*Y_i$ is important. The second term,
+as a block matrix, is bounded by $\kappa I$ by congruence on
+each site and $zz^*\preceq I$. For the first term
+\[
+       [Y_j^*Y_i]_{ij}\preceq I_d\otimes\sum_i Y_i^*Y_i,
+\]
+since on vectors $w_i$ one can bound
+$2\Re\ang{Y_j w_i}{Y_i w_j}$ by the sum of the squared norms.
+Now $\tr R B_\alpha=0$. Only equal positions and the constant
+term contribute to
+\[
+ \sum_i\tr D Y_i^*Y_i
+ \le\|c\|^2 + A(d-\|c\|^2).
+\]
+Indeed the squared norm of each linear combination is bounded by
+the defining maximum in \eqref{eq:one} times its coefficient norm
+squared. Undo the normalization by $D$, and recall that the joint
+output has an overall factor $1/d$. The pulled-back Bell effect has
+reference partial trace $I/d$ by unitality of the decoder adjoint.
+This proves \eqref{eq:uniform} since $\|c\|\le1$.
+
+For the lower limit assume $A>0$, take a maximizing $v$, and set
+$X=R^{-1}T(vu^*)$. Then $\tr RX=0$ and
+\[
+             \ang{v}{T^*(X)u}=\tr RXX^*=A.
+\]
+Use $d$ positions, with $v$ at the designated site and $u$
+elsewhere. Let $\chi,\eta_i$ be the joint isometric images of
+the blank word and the $i$th codeword. Use the decoder rows
+$d^{-1/2}X_i^*(S+\epsilon I)^{-1/2}$ with
+$S=d^{-1}\sum_i X_i X_i^*$, completed arbitrarily. In each
+$\eta_i$ the mean square of $S-AI$ is $O(1/d)$ by independence
+with one exceptional position. Since $x\mapsto(x+\epsilon)^{-1/2}$
+is Lipschitz on $[0,\infty)$ for fixed $\epsilon>0$,
+\[
+          \ang{\eta_i}{(S+\epsilon I)^{-1/2} X_i\chi}
+                   \ \longrightarrow\ A/\sqrt{A+\epsilon}
+\]
+uniformly in $i$. Pairing the Bell amplitude with $\chi$ gives
+$\liminf_d d H_d\ge A^2/(A+\epsilon)$. Let $\epsilon$ tend to
+zero. If $A=0$, the upper bound suffices.
+
+For a qubit blank $\ket0$, $R=\operatorname{diag}(a,b)$ and
+$B_1=t\ket1\bra0/\sqrt{ab}$. Thus $A=t^2/b>1$ and
+$L_{11}=\operatorname{diag}(b/a-t^2/(ab),a/b)$, giving $\kappa=a/b$.
+For achievability use the $d$ words of weight one on $d$ sites.
+On an output basis state indexed by a nonempty subset $S$ of ones,
+apply the isometry
+\[
+        \ket S\longmapsto
+             |S|^{-1/2}\sum_{i\in S}\ket i\ket{S\setminus\{i\}}.
+\]
+Use a fresh orthogonal flag for the empty set and guess uniformly
+there. Discard the second register.
+
+For each off-diagonal matrix unit the two marked sites contribute
+$t^2$ and the decoder contributes $1/(1+J)$ when $J$ of the
+remaining $d-2$ sites are ones. Here $J$ has the binomial law
+of parameters $d-2,b$. The diagonal term guesses correctly with
+probability $a\,\E[1/(1+J')]+b a^{d-1}/d$, with $J'$ binomial
+of parameters $d-1,b$. Integrate the generating functions
+$(a+bx)^{d-2}$ and $(a+bx)^{d-1}$ over $[0,1]$. The full score is
+\[
+ \frac{A(1-a^{d-1})}{d} +\frac{a(1-a^d)}{b d^2}
+                  +\frac{b a^{d-1}}{d^2}
+ =\frac Ad+\frac a{b d^2}-\frac{a^{d-1}(dt^2+t)}{b d^2}.
+\]
+Together with \eqref{eq:uniform} this proves \eqref{eq:two-term}.
+\end{proof}
+
+\section{Spreading a qubit excitation over many positions}
+\label{sec:groups}
+
+The fixed-dimension limit in Proposition~\ref{prop:score} can be
+checked against an optimization over every physical decoder. Fix
+the qubit depolarizer with $0<t<1$, $u=\ket0$, $v=\ket1$ and
+$X=\ket1\bra0$. For the grouped encoding of Section~\ref{sec:marks}
+use $dm$ physical qubits, since \eqref{eq:circular} holds already.
+Let $H_{d,m}^{\rm grp}$ be its best Bell score. Write
+$\mu_d=\E\max_{1\le i\le d} Z_i$ for independent standard real
+normal variables $Z_i$.
+
+\begin{theorem}\label{th:groups}
+For fixed $d\ge2$ as $m\to\infty$,
+\begin{equation}\label{eq:correction}
+ H_{d,m}^{\rm grp}
+  = F_d(t^2,a,b)
+    +\frac{(1-b/a)^d}{d^2}\frac{2t\sqrt{ab}}{a}
+                    \frac{\mu_d}{\sqrt m}
+    +o(m^{-1/2}).
+\end{equation}
+The entire term of order $m^{-1/2}$ is attained by a classical
+decision on the sector where all collective lowering operators
+$A_i^*$ vanish.
+\end{theorem}
+
+\begin{proof}
+Let $D=\operatorname{diag}(a,b)^{\otimes dm}$ and let $n_i$ count
+the ones in group $i$. Keep the operators $A_i$ of
+Section~\ref{sec:marks}. The received matrix unit between encoded
+letters $i,j$ is
+\begin{equation}\label{eq:channel}
+       \delta_{ij}L_iD+(t/a)^2 A_i D A_j^*,\qquad
+                  L_i=(b+2t n_i/m)/a .
+\end{equation}
+For two distinct marked sites the off-diagonal units are multiplied
+by $t$ at each site. At coincident sites the correction to the
+second term is $\operatorname{diag}(b,a-t^2/a)$ on that qubit.
+Dividing by $\operatorname{diag}(a,b)$ and averaging over the mark
+gives $L_i$.
+
+\lead{Spin coordinates.}
+In one group index each spin space by its lowest weight count
+$k$, with $0\le k\le\lfloor m/2\rfloor$. Its multiplicity is
+$B_k=\binom mk-\binom m{k-1}$, using $\binom m{-1}=0$.
+The count in a copy of this space is $k+r$, where $0\le r\le m-2k$.
+The operator $A$ for that group raises $r$ by one with squared
+coefficient
+\[
+                    p(k,r)=(r+1)(m-2k-r)/m .
+\]
+Indeed $[A^*,A]=I-2n/m$ for the count $n$. Starting with a unit
+weight-$k$ vector in $\ker A^*$, successive normalized raises give
+the formula by induction, terminating at $m-k$. The span reduces
+$A$ and $A^*$. Repeat on its orthogonal complement at the least
+remaining weight, necessarily at most $m/2$ by the commutator.
+Subtract consecutive weight dimensions up to the midpoint to
+get the multiplicities.
+
+Use tuples $k=(k_i)$ and $r=(r_i)$, and let $e_i$ increase coordinate
+$i$ by one. In these coordinates \eqref{eq:channel} preserves the
+spin labels, their multiplicity indices and the total occupation
+$l=\sum_i r_i$. These may be measured before decoding. With
+$\lambda=b/a$ set $w_k=B_k a^{m-k}b^k$ for one group.
+Summing the multiplicities, the weight of each tuple $r$ under
+$D$ is $\lambda^l\prod_i w_{k_i}$.
+
+\lead{Exact optimization in a sector.}
+For each allowed $r$ with $|r|=l$ take numbers $x_{i,r}\ge0$
+with $\sum_i x_{i,r}=1$. Define
+\begin{align}
+ J_{k,l}(x)={}&
+ \sum_{|r|=l}\sum_i \frac{b+2t(k_i+r_i)/m}{a}\,x_{i,r}
+ \label{eq:sector}\\
+ &+\frac{t^2}{ab}\sum_{|q|=l-1}
+             \left(\sum_i\sqrt{p(k_i,q_i)x_{i,q+e_i}}\right)^2 .
+ \nonumber
+\end{align}
+Only allowed tuples enter the sums. Omit out-of-range $q+e_i$,
+and take the second sum to be zero at $l=0$. Then
+\begin{equation}\label{eq:opt}
+ d^2 H_{d,m}^{\rm grp}=\sum_{k,l}\lambda^l
+                         \Big(\prod_i w_{k_i}\Big)\max_x J_{k,l}(x).
+\end{equation}
+To see this take $x_{i,r}$ to be $d$ times the diagonal entry of
+the pulled-back Bell effect at $\ket{i,r}$. Its partial trace gives
+the sum constraint. Positivity bounds the modulus of each
+off-diagonal entry by the geometric mean of its two diagonal
+entries. In the second term of \eqref{eq:channel} the occupation
+before raising is $l-1$, accounting for the extra $1/\lambda$
+in $(t/a)^2/\lambda=t^2/(ab)$. The resulting bounds in
+\eqref{eq:sector} are attained simultaneously. Apply the isometry
+\[
+              \ket r\longmapsto
+                 \sum_i\sqrt{x_{i,r}}\,\ket i\ket{r-e_i}
+\]
+and discard the second register. Tuples with a negative coordinate
+are allowed as extra orthogonal labels. Different $r$ have
+orthogonal images and each desired cross term has a common second
+label $q$. This proves \eqref{eq:opt}.
+
+\lead{Positive occupation.}
+For fixed $l\ge1$ put $\gamma_i=(m-2k_i)/m$ and $h=1/m$.
+Near the central parameters $\gamma_i=t$, $h=0$ the sums have
+no truncation and
+$p(k_i,q_i)=(q_i+1)(\gamma_i-h q_i)>0$. At the center the first
+sum is constant in $x$. Each square in the second is at most
+\[
+                   t(l-1+d)\sum_i x_{i,q+e_i}
+\]
+by Cauchy--Schwarz. The sum of these upper bounds is at most
+$t(l-1+d)R_l$, where $R_l=\binom{l+d-1}{d-1}$ counts the
+tuples at occupation $l$. Equality requires $x_{i,r}=0$ when
+$r_i=0$ and $x_{i,q+e_i}=c_q(q_i+1)$ for all $i$.
+The unique maximizing diagonal is
+\begin{equation}\label{eq:choice}
+                            x_{i,r}=r_i/l .
+\end{equation}
+In fact the sum constraints give $\sum_{i:r_i>0} r_i c_{r-e_i}=1$,
+or, in multi-index notation,
+\[
+       \Big(\sum_i z_i\Big)\sum_{|q|=l-1}c_q z^q/q!
+                        =\sum_{|r|=l}z^r/r! .
+\]
+Multiplication by the nonzero linear form is injective, and
+$c_q=1/l$ solves the equations.
+
+The maximum of \eqref{eq:sector} is differentiable in
+$(\gamma,h)$ at the center. Indeed the parameter derivatives
+are continuous uniformly in $x$ on the compact product of
+simplexes, since each square root separates into a positive
+smooth factor times $\sqrt{x_{i,r}}$. Every maximizing diagonal
+converges to \eqref{eq:choice} by uniqueness. Bound the maximum
+increment from below by the increment at \eqref{eq:choice} and
+from above by the increment at the new maximizer. The uniform
+first-order expansion gives the same linear term in both bounds.
+Thus using \eqref{eq:choice} already attains the first variation.
+
+\lead{Averaging over the spins.}
+For $Y$ binomial of parameters $m,b$, the weights satisfy
+\[
+ w_k=\Pr(Y=k)\left(1-\frac{k}{m-k+1}\right)
+     =\Pr(Y=k)-\lambda\Pr(Y=k-1).
+\]
+Their sum $W_m$ through $\lfloor m/2\rfloor$ equals
+$1-\lambda+O(\exp(-c m))$ for some $c>0$, by the binomial upper
+tail. Under $w_k/W_m$ the variable $(k-mb)/\sqrt m$ converges to
+a centered normal of variance $ab$, by the binomial central limit
+theorem and convergence in probability of the bounded factor in
+parentheses to $1-\lambda$. The second moments are bounded by
+comparison with the binomial. In particular the scaled first
+moments converge to zero.
+
+For each fixed $l\ge1$ the expected first-order terms in
+$\gamma_i-t$ are therefore $o(m^{-1/2})$, and $h=1/m$.
+The same estimate holds for the expected remainder by the bounded
+second moments and exponentially small binomial tails. To sum
+over $l$, restrict first to $|\gamma_i-t|\le t/4$ and $l\le tm/4$.
+Here $\gamma_i-h q_i\ge t/2$ and the parameter derivatives are
+bounded by a polynomial in $1+l$ independent of $m,x$. This follows
+by differentiating the displayed $p$ under the square root and
+counting at most $(l+1)^d$ tuples. Thus the mean change from
+the center, multiplied by $\sqrt m$, has a polynomial bound
+summable against $\lambda^l$. On either discarded tail the
+objectives themselves are polynomially bounded in $1+l$ by
+$p(k,r)\le r+1$ and bounded $L_i$. The binomial and geometric
+tails make those contributions negligible even after multiplication
+by $\sqrt m$.
+
+\lead{Vacuum and constant term.}
+At $l=0$ all lowering operators vanish. There is just one tuple.
+The maximum in \eqref{eq:sector} is $(b+2t\max_i k_i/m)/a$.
+It is attained by guessing a group of largest $k_i$. A uniform
+guess would use the arithmetic mean instead. The expected
+difference multiplied by $\sqrt m$ tends to $(2t/a)\sqrt{ab}\,\mu_d$
+by the joint central limit theorem and bounded second moments.
+Multiplication by $W_m^d/d^2$ gives the correction in
+\eqref{eq:correction}.
+
+At the center the first sum in \eqref{eq:sector} is
+$(1-t^2/a)R_l$ at every $l$. The second is
+$t^3(l-1+d)R_l/(ab)$ for $l\ge1$. Under the weights
+$(1-\lambda)^d\lambda^l R_l$ the mean of $l$ is $db/t$ and the
+mass at zero is $(1-\lambda)^d$. Hence the constant term times
+$d^2$ is
+\[
+  1-\frac{t^2}{a}
+  +\frac{t^3}{ab}\left[\frac{db}{t}
+             +(d-1)\big(1-(1-\lambda)^d\big)\right]
+       = d^2 F_d(t^2,a,b).
+\]
+This proves \eqref{eq:correction}.
+\end{proof}
+
+\lead{Numerical scale.}
+At $t=10127/15000$ the optimum in Theorem~\ref{th:one} has
+leading coefficient $A=102556129/36547500$. In the opposite
+limit of Theorem~\ref{th:groups}, the constant and the first
+correction are shown below. The last column evaluates only the
+improvement from the vacuum decision over a uniform guess,
+multiplied by $\sqrt m$. It comes from the finite sum in
+\eqref{eq:opt}. Here $\mu_2=1/\sqrt\pi$ and
+$\mu_3=3/(2\sqrt\pi)$, by integrating the normal density against
+the distribution of the maximum.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$d$ & Limiting score & Coefficient of $m^{-1/2}$ & Scaled gain at $m=16384$\\
+\midrule
+2 & 0.58411335 & 0.05449452 & 0.05448976\\
+3 & 0.47143779 & 0.02928409 & 0.02930426\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two limits concern different families of experiments. In
+particular, the one-excitation estimates do not rule out growing
+the letter block or using a larger excitation budget.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Goel}
+D.~Goel, \emph{A universal quadratic criterion and three-use witness
+prove positive depolarizing capacity and dimension-free distillation},
+version 1.04, \href{https://doi.org/10.5281/zenodo.25162753}{doi:10.5281/zenodo.25162753}.
+Version 5, 24 December 2026.
+\href{https://doi.org/10.5281/zenodo.25567425}{doi:10.5281/zenodo.25567425}.
+
+\bibitem{OP}
+Open Physics, \emph{When can two qubit channels transmit together?
+Capacity tests and symmetric extensions}, research draft,
+31 December 2026, Theorems~2.1 and~7.1, Corollary~7.3.
+\href{https://github.com/nazeeh111/open-physics/blob/main/problems/qubit-capacity/paper/capacity.pdf}{Companion paper}.
+
+\bibitem{Osman}
+L.~Osman, \emph{A computer-assisted lower bound on the zero-capacity
+threshold of the qubit depolarizing channel}, 28 December 2026,
+Secs.~5--6 and 11--12.
+\href{https://doi.org/10.5281/zenodo.25725724}{doi:10.5281/zenodo.25725724}.
+
+\bibitem{YanGan}
+R.~Yan and T.~Gan, \emph{Quantum transmission near the cloning
+threshold of the qubit depolarizing channel}, 23 December 2026, Theorem~2.1.
+\href{https://hexagonmath.org/2612.06437v1}{Hexagon 2612.06437v1}.
+\end{thebibliography}
+\end{document}

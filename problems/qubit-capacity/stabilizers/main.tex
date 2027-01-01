@@ -1,0 +1,892 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.14in,vmargin=1.1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Mint}{HTML}{DDF1EC}
+\definecolor{Sand}{HTML}{F8EADB}
+\definecolor{Mist}{HTML}{E4ECF3}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+ pdftitle={Coherent information of stabilizer projectors under qubit depolarization},
+ pdfauthor={Open Physics},
+ pdfsubject={Entropy bounds for specified stabilizer and CSS code families at every block length},
+ pdfkeywords={stabilizer code, CSS code, depolarizing channel, coherent information, channel duality}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbf F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\Ic}{I_{\mathrm c}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\title[Stabilizer projectors under qubit depolarization]{Coherent information of stabilizer projectors\\ under qubit depolarization}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{coherent information, stabilizer code, CSS code, qubit depolarization, channel duality}
+\begin{document}
+\begin{abstract}
+We bound the coherent information of the maximally mixed state on
+a stabilizer code at every block length. For qubit depolarization
+with Bloch multiplier at most $0.702$, it is nonpositive if every
+site carrying two independent check directions belongs to a
+weight-two check. For Calderbank--Shor--Steane codes we obtain
+$0.676$ when one family of checks has a basis of disjoint supports
+of arbitrary size. The other family may couple the blocks freely.
+The proofs compare noisy observations with complementary sets of
+exact linear measurements. A further weight criterion applies to
+overlapping checks. We also give a four-site example in which
+replacing a single binary channel by its dual decreases the
+information about a linear message.
+\end{abstract}
+\maketitle
+
+\section{Which inputs do the bounds cover?}
+
+Let $\calD_t(\rho)=t\rho+(1-t)\tr(\rho)I/2$, where $0\le t\le1$.
+This channel multiplies a qubit's Bloch vector by $t$. It applies a
+nonidentity Pauli error with total probability $3(1-t)/4$. We consider
+independent uses of the channel, with no helper. For example,
+\[
+ t_*=\frac{10127}{15000},\qquad
+ \frac34(1-t_*)=\frac{4873}{20000}.
+\]
+This multiplier exceeds the cloning threshold $t=2/3$~\cite{YG}.
+A positive coherent information at any finite length would imply
+positive unassisted quantum capacity~\cite{Devetak}. We ask which
+code projectors can serve as the input to such a test.
+
+A check is a Pauli operator fixing the code, with its phase suppressed.
+Its weight counts nonidentity sites. At each site the checks can
+use zero, one or two independent binary Pauli directions. The
+normalized projector of a code of dimension $2^k$ is its orthogonal
+projector divided by $2^k$.
+
+\begin{theorem}\label{th:pair}
+Suppose every site with two independent check directions belongs to
+a weight-two check. For the normalized stabilizer projector $\rho_S$,
+at every length $n$,
+\[
+ \Ic(\rho_S,\calD_t^{\otimes n})\le0
+ \qquad\text{for }0\le t\le 351/500=0.702 .
+\]
+The remaining checks may have arbitrary weight.
+\end{theorem}
+
+A Calderbank--Shor--Steane (CSS) code~\cite{CS,Steane} has separate
+$X$ and $Z$ checks, represented by binary linear spaces. Their
+supports must intersect in even cardinality across the two families.
+
+\begin{theorem}\label{th:css}
+Suppose one CSS check space has a basis with pairwise disjoint
+supports. Then at every length $n$,
+\[
+ \Ic(\rho_S,\calD_t^{\otimes n})\le0
+ \qquad\text{for }0\le t\le169/250=0.676 .
+\]
+More generally that space can be a direct sum on disjoint blocks,
+with each summand zero, the span of the all-ones vector, or the
+even-weight subspace. The other check space is arbitrary subject to
+CSS orthogonality.
+\end{theorem}
+
+Both bounds include $t_*$. Theorem~\ref{th:css} allows even a single
+check across an arbitrarily long block. Section~\ref{sec:weight}
+gives a separate criterion when both check families overlap. Our
+constants are sufficient bounds. We leave open the sign for general
+stabilizer projectors at $t_*$, for other states supported on the
+same codes, and for the optimization over all inputs that determines
+the unassisted capacity.
+
+\paragraph{Relation to earlier work.}
+The coset calculation for coherent information and the use of
+repetition codes as inner codes go back to work including
+DiVincenzo, Shor and Smolin~\cite[Secs.~III--V]{DSS}.
+Yan and Gan~\cite[Sec.~14]{YG} compare Pauli noise with a random
+linear observation invariant under orthogonal complementation.
+They obtain a fidelity bound at the cloning point and an extension
+under bounded-weight check coverage. We use their complementary
+observations in a Shannon entropy comparison. Our estimates exploit
+the exact noise on a repetition block and, for CSS codes, the
+posterior of a common hidden bit. Section~\ref{sec:dual} examines
+a limitation of a different approach using channel duality~\cite{Renes}.
+
+\section{From a code projector to a classical experiment}\label{sec:setup}
+
+Write $G=\F^2$ and label a single Pauli by $(x,z)$ for $X^xZ^z$.
+Commutation is the vanishing of the alternating form
+$\langle(x,z),(x',z')\rangle=xz'+zx'$, summed over sites.
+A stabilizer is an isotropic subspace $S\subset G^n$, meaning
+$S\subset S^\perp$. Put $k=n-\dim S$. This is the binary form of
+the additive-code description~\cite{CRSS}. The random Pauli error
+$E=(E_X,E_Z)$ has independent sites of law
+$t\delta_0+(1-t)\operatorname{Unif}(G)$. Write $E\bmod L$ for the
+coset $E+L$. Entropies are in bits.
+
+\begin{lemma}\label{lem:dict}
+Let $V$ be uniform on $S^\perp$ independently of $E$, and set
+$U=V\bmod S$. Then
+\begin{align}
+ \Ic(\rho_S,\calD_t^{\otimes n})
+ &= k-H(E\bmod S\mid E\bmod S^\perp) \label{eq:ic}\\
+ &= I(U;V+E)-k . \label{eq:mi}
+\end{align}
+Thus either theorem amounts to an upper bound of $k$ bits about $U$.
+It suffices to prove the bound at the stated right endpoint.
+\end{lemma}
+
+\begin{proof}
+Coherent information is the receiver entropy minus the entropy of
+the receiver with a purifying reference. Different syndromes
+$E\bmod S^\perp$ place the receiver in orthogonal code sectors,
+each maximally mixed of rank $2^k$. Its entropy is
+$k+H(E\bmod S^\perp)$. For the joint output, two errors in the same
+coset of $S$ produce the same pure state up to phase. Other pairs
+are orthogonal. Indeed their relative Pauli either changes syndrome
+or acts as a nonidentity logical Pauli. In the latter case it
+anticommutes with another logical Pauli by nondegeneracy of the
+form on $S^\perp/S$, hence has trace zero on the code. The joint
+entropy is therefore $H(E\bmod S)$, proving~\eqref{eq:ic}.
+
+Adding a uniform element of a binary subspace $L$ to $E$ gives
+entropy $H(E\bmod L)+\dim L$. Apply this with $S^\perp$ and,
+conditionally on $U$, with $S$ to obtain~\eqref{eq:mi}.
+Decreasing $t$ adds independent noise to $V+E$, so data processing
+gives the last assertion.
+\end{proof}
+
+A subspace $F\subset G^n$ describes the observation of all linear
+tests on $V$ indexed by $F$ under the alternating form. Its kernel
+is $F^\perp$. The information about $U$ is the difference of the
+ranks of these tests on $S^\perp$ and on $S$, namely
+\[
+ J(F)=\dim(S^\perp\cap F)-\dim(S\cap F),\qquad
+ J(F)+J(F^\perp)=2k .
+\]
+The second identity follows by taking complements of sums.
+A random $F$ independent of the input and equal in law to $F^\perp$
+thus gives $k$ bits if the choice is reported. At a single site
+the full space and zero space are paired, and every line is its
+own complement.
+
+\paragraph{Two binary comparisons.}
+Write $h_2$ for binary entropy and set
+\begin{equation}\label{eq:phi}
+ \phi(x)=1-h_2((1-x)/2)
+ =\frac1{\ln 2}\sum_{j\ge1}\frac{x^{2j}}{2j(2j-1)}.
+\end{equation}
+The bias of a bit $C$ is $\mathbb E(-1)^C$.
+A binary symmetric channel of bias $a$ flips with probability
+$(1-a)/2$. A visible flag reports a fresh branch choice, independent of
+the input and the auxiliary message conditional on any earlier flags.
+
+\begin{lemma}\label{lem:binary}
+Let $Y$ be the output of this binary channel on $C$, with fresh noise.
+For any auxiliary variable $M$,
+\[
+ I(M;Y)\le a^2 I(M;C),\qquad I(C;Y)\le\phi(a)H(C).
+\]
+For visible mixtures one may average the coefficients.
+\end{lemma}
+
+\begin{proof}
+Let $b$ be the conditional bias of $C$ given $M$, with mean $x$.
+Then $I(M;C)=\E\phi(b)-\phi(x)$, and the output replaces $b,x$
+by $ab,ax$. Each moment difference is nonnegative, giving the
+first bound. The coefficients in~\eqref{eq:phi} sum to one.
+Under that law on $j$, the sequences $a^{2j},x^{2j}$ are both
+decreasing. Their covariance is nonnegative, so
+$\phi(ax)\ge\phi(a)\phi(x)$. Subtract from $\phi(a)$ to get the
+second bound. Conditioning on the flag proves the last assertion.
+\end{proof}
+
+In a product experiment one can condition on the observations from
+all other blocks. The increase in information from a block is then
+a conditional mutual information with its induced prior. If a
+comparison holds for every such prior, replacement one block at a
+time proves the product comparison. When the block input is a
+function of the message, the second bound in Lemma~\ref{lem:binary}
+applies. With an additional random mask the first bound is useful.
+
+Throughout, put
+\begin{equation}\label{eq:constants}
+ p=(1-t)/2,\qquad r=1-p,\qquad u=t/r,\qquad \eta=ru^2 .
+\end{equation}
+Each error bit is one with probability $p$. Given a first-bit error
+the second bit is uniform. Given no first-bit error it has bias $u$.
+The same holds after exchanging the bits.
+
+\section{Sites covered by weight-two checks}\label{sec:pair}
+
+\subsection{Removing sites of rank at most one}
+Set $t=351/500$. At a site of rank at most one, choose Pauli axes
+so the projection of $S$ lies on the $Z$ axis. This change preserves
+the noise. Write $X,Z$ for the two local bits of $V$ and $R$ for
+all other observations. Then $X$ is determined by $U$. The local
+$Z$ vector lies in $S^\perp$, so $Z$ is fair and independent of
+$(X,R)$. Denote the local noisy outputs by $Y_X,Y_Z$.
+
+The first output contributes at most $\phi(t)I(U;X\mid R)$
+by Lemma~\ref{lem:binary}. For the second,
+\[
+ I(U;Y_Z\mid R,Y_X)=I(U;Y_Z\mid R,Y_X,X)
+ \le \eta I(U;Z\mid R).
+\]
+Indeed $Y_Z$ is uniform given $(R,Y_X,X)$, and $U$ determines $X$.
+Conditioning on $X,Y_X$ discloses the first error bit and allows the
+first bound in Lemma~\ref{lem:binary}. Finally
+$I(U;Z\mid R,X)=I(U;Z\mid R)$ by independence and determinism.
+Since $1-\phi(t)>\eta$, revealing $X$ with probability $\phi(t)$
+and $Z$ otherwise can only increase information.
+
+For each choice of revealed line let $L$ be the binary kernel at
+this site and let $\pi$ delete it. The shorter stabilizer is
+\[
+ S'=\pi\big(S\cap(G^{n-1}\oplus L)\big).
+\]
+It is isotropic, and applying this operation to $S^\perp$ gives
+$(S')^\perp$. Indeed, the perpendicular of the intersection before
+deletion is $S^\perp+(0\oplus L)$, since $L=L^\perp$.
+Conditionally on the observed value the remaining input is uniform
+on a translate of $(S')^\perp$. Conditioning also on $U$ gives a
+translate of $S'$. Thus the remaining information is exactly the
+shorter experiment's information. The line itself contributes
+$k-k'$ bits, where $k'=n-1-\dim S'$. To see this, let $\ell$ be the
+test with kernel $L$ on the last site. Set $d=\dim(S\cap(0\oplus L))$
+and $s=\operatorname{rank}(\ell|_S)$. The rank of $\ell$ on
+$S^\perp$ is $1-d$ by orthogonality, while $\dim S'=\dim S-s-d$.
+Consequently $I(U;\ell(V))=1-d-s=k-k'$.
+
+Remove the original sites of rank at most one in sequence. Ranks
+can only decrease. A weight-two check touching such a site forces
+all checks to commute separately at its other endpoint, so that
+endpoint also has rank at most one. The original rank-two sites
+therefore retain their pair checks. It remains to treat systems
+entirely covered by weight-two checks.
+
+\subsection{A comparison for correlated bit errors}
+The following estimate controls the noisy symbol left by a repetition
+block. It permits an arbitrary random mask on that symbol.
+
+\begin{lemma}\label{lem:pair}
+Let a channel on $(X,Z)$ flip $X$ with probability
+$0<\eps<1/2$. On a flip its second output is uniform. Otherwise $Z$
+passes through a binary symmetric channel of bias $0\le\beta<1$.
+For $\theta=1-\eps$ and any message $M$ upstream of the input,
+the output $Y$ obeys
+\begin{align}
+ I(M;Y)&\le A I(M;X)+\theta\beta^2 I(M;Z\mid X), \label{eq:hier}\\
+ A&=1-4\eps\theta\,\frac{1-\beta^2\theta}{1-\beta^2\theta^2}.\notag
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Along an affine variation of a positive law write the probabilities
+as $p_x(1+(-1)^zc_x)/2$, and denote derivatives by primes. Put
+$f_x=p'_x/p_x$ and $\Delta_x=f_x-f_{1-x}$. The negative second
+derivative of entropy multiplied by $\ln 2$ is the Fisher form
+$\sum (P')^2/P$. Its input decomposition is
+\[
+ F_X=p_0p_1\Delta_0^2,\qquad
+ F_{Z\mid X}=\sum_x p_x(c'_x)^2/(1-c_x^2).
+\]
+Set $Q_x=\theta p_x+\eps p_{1-x}$, $s_x=\theta p_x/Q_x$ and
+$h_x=1-s_x$. The first output loses
+$\sum_x Q_xs_x h_x\Delta_x^2$ from $F_X$ by conditional variance.
+Given first output $x$, the second output bias $\beta s_x c_x$
+has derivative $\beta s_x(c'_x+h_xc_x\Delta_x)$.
+
+Suppress $x$ locally. Subtracting $\theta\beta^2 F_{Z\mid X}$ from
+the conditional output form leaves a sum of $Q_x\beta^2$ times
+\begin{align*}
+ \frac{s^2(c'+hc\Delta)^2}{1-\beta^2s^2c^2}
+  -\frac{s(c')^2}{1-c^2}
+ &\le \frac{s^2h^2c^2\Delta^2}{h+s(1-\beta^2s)c^2}
+ \le \frac{s^2h^2\Delta^2}{1-\beta^2s^2}.
+\end{align*}
+The first step maximizes a concave quadratic in $c'$. The second
+uses monotonicity in $c^2$. The loss still available from the
+first bit is consequently at least
+\[
+ \eps\theta F_X\sum_x
+  \frac{1-\beta^2s_x}{Q_x(1-\beta^2s_x^2)} .
+\]
+Each summand is a convex function of $p_x$, since it equals
+\[
+ \frac{1-\beta}{2(Q_x-\beta\theta p_x)}
+   +\frac{1+\beta}{2(Q_x+\beta\theta p_x)} .
+\]
+Evaluating both at $p_x=1/2$ gives the lower bound $(1-A)F_X$.
+Thus $A H(X)+\theta\beta^2 H(Z\mid X)-H(Y)$ is concave in the
+input law. Continuity extends concavity to the boundary. Applying
+it to the ensemble indexed by $M$ proves~\eqref{eq:hier}.
+\end{proof}
+
+\subsection{Repetition blocks}
+Join sites sharing a weight-two check. Checks on different incident
+edges must use the same Pauli at the common site. Two independent
+checks on a single edge span a maximal isotropic space on its
+endpoints. This Bell factor splits off by commutation and contributes
+zero to both $k$ and coherent information. On every other connected
+component local changes of axes put the edge checks in the form
+$Z_iZ_j$. Adding along paths yields every pair in the component.
+Partition it into pairs and triples.
+
+In each block of size $m=2$ or $3$ take the even $Z$ vectors as
+inner checks. Their perpendicular has all $X$ bits equal. Modulo
+the inner checks the common $X$ bit and the parity of the $Z$ bits
+form one symbol with the standard alternating form. For the sum $S_0$
+of the inner spaces, $S/S_0$ is an outer stabilizer in
+$S_0^\perp/S_0$ with unchanged $k$. The input is uniform within
+each inner coset. Thus observing the noisy block is equivalent to
+observing the $X$ differences from the first bit (the syndrome), the
+first $X$ bit and the $Z$ parity. Remaining coordinates are uniform
+and give no additional information.
+
+The zero syndrome has probability $w=r^m+p^m$. There
+Lemma~\ref{lem:pair} applies with $\eps=p^m/w$, $\theta=r^m/w$
+and $\beta=u^m$. At nonzero syndrome the $Z$ parity is uniform.
+For a pair the $X$ output is then also uniform. For a triple,
+majority decoding gives bias $t$, since the complementary error
+patterns have weights one and two. The coefficients on
+$I(M;Z\mid X)$ and $I(M;X)$ including the syndrome are therefore
+\[
+ a_m=w\theta\beta^2,\qquad
+ b_m=w A+\one_{\{m=3\}}(1-w)t^2 .
+\]
+Rational substitution gives $a_2<0.336$, $a_3<0.195$,
+$a_2+b_2<0.998$ and $a_3+b_3<0.989$.
+Reveal both bits or neither with probability $a_m$ each and
+reveal $X$ alone otherwise. The result gives
+$(1-a_m)I(M;X)+a_m I(M;Z\mid X)$, an upper bound for every
+conditional prior. Independent replacements give exactly $k$ bits
+by the complementary rank identity. This proves Theorem~\ref{th:pair}.
+
+\section{Complementary CSS observations}\label{sec:css}
+
+Exchange $X$ and $Z$ if necessary and write
+\[
+ S=A\times B^\perp,\qquad A\subset B\subset\F^n,\qquad
+ k=\dim B-\dim A .
+\]
+Perpendiculars of binary spaces use the dot product. Assume $A$
+has the block structure of Theorem~\ref{th:css}. Set $t=169/250$
+through Section~\ref{sec:weight}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.54cm,y=.38cm,font=\small]
+\foreach \i in {1,...,9}{
+  \node[Ink,font=\footnotesize] at (\i,1.05){\i};
+  \foreach \j in {0,...,5}{\fill[Mist] (\i-.42,-\j-.42) rectangle ++(.84,.84);}}
+\foreach \j in {0,1,2}{
+  \pgfmathtruncatemacro{\k}{\j+1}
+  \node[Sea,anchor=east] at (.3,-\j){$X_{\k}$};
+  \node[Clay,anchor=east] at (.3,-\j-3){$Z_{\k}$};
+  \foreach \i in {1,2,3}{\fill[Sea] (3*\j+\i-.42,-\j-.42) rectangle ++(.84,.84);}}
+\foreach \i/\j in {1/3,2/3,4/3,5/3,2/4,3/4,7/4,8/4,5/5,6/5,8/5,9/5}{
+  \fill[Clay] (\i-.42,-\j-.42) rectangle ++(.84,.84);}
+\foreach \i in {3.5,6.5}{\draw[Ink!55] (\i,.65)--(\i,-5.65);}
+\draw[Ink!55] (.35,-2.5)--(9.65,-2.5);
+\node[anchor=west,Sea] at (10,-1){One common flip per triple};
+\node[anchor=west,Clay] at (10,-4){Checks across triples};
+\end{tikzpicture}
+\caption{A nine-site example of Theorem~\ref{th:css}. Each row
+marks the sites of one check. The three $Z$ rows meet each $X$
+row on zero or two sites. All sites have rank two and there is
+no weight-two check. The code encodes three qubits.}
+\label{fig:code}
+\end{figure}
+
+\subsection{Separating two messages}
+Use two experiments with fresh noise in each.
+\begin{enumerate}
+\item Choose $U$ uniformly in $B/A$. Observe
+$(U+(E_X\bmod A), E_Z\bmod A^\perp)$ and denote the information
+about $U$ by $I_1$.
+\item Choose $V$ uniformly in $A^\perp$. Observe $(V+E_Z,E_X)$
+and denote the information about $M=V\bmod B^\perp$ by $I_2$.
+\end{enumerate}
+Write $L=H(E\bmod S\mid E\bmod S^\perp)$. Then
+\begin{align}
+ L={}&H(E_X\bmod A\mid E_X\bmod B,E_Z\bmod A^\perp)\notag\\
+ &+H(E_Z\bmod B^\perp\mid E_X\bmod A,E_Z\bmod A^\perp)
+ \ \ge\ 2k-I_1-I_2. \label{eq:split}
+\end{align}
+The first term is $k-I_1$ by the uniform addition identity in
+Lemma~\ref{lem:dict}. Conditioning the second term additionally on
+all of $E_X$ gives $k-I_2$ by the same identity. This asymmetry is
+useful. The second observation now has independent site noise with
+one flag per bit. The first retains only the parity flags specified
+by $A$.
+
+Let $J$ be a random set of sites independent of the inputs, put
+$K=J^c$, and report the pattern. For the first experiment reveal
+the restriction of $U$ to $K$ modulo the restriction of $A$ there.
+For the second reveal $V_J$. Their total information is exactly $k$
+for every fixed pattern. Indeed
+\begin{equation}\label{eq:rank}
+ I(M;V_J)=\dim(B\cap\F^J)-\dim(A\cap\F^J),
+\end{equation}
+where $\F^J$ denotes vectors supported in $J$. Subtract the rank
+of the projection of $B^\perp$ to $J$ from that of $A^\perp$.
+The result also equals the dimension of the kernel of the first
+restriction on $B/A$.
+
+We choose the random sets independently on the blocks of $A$.
+In the first experiment the local input to the channel on a block
+is a function of $U$. Thus we need to dominate the information
+about the \emph{entire local input}, for any prior. The second
+comparison needs to hold for an arbitrary auxiliary message because
+$V$ is randomized even given $M$. The product argument following
+Lemma~\ref{lem:binary} then gives $I_1+I_2\le k$, as required.
+
+\subsection{Blocks of even-weight checks}\label{sec:repeat}
+Let $W$ report a binary symmetric observation of bias $u$ with
+probability $r$ and an erasure with probability $p$. This is the
+one-site channel on the second side, since $E_X$ is known.
+For $m$ transmissions of a single repeated bit through $W$ denote
+the two output laws by $P_0,P_1$ and put
+\begin{equation}\label{eq:e}
+ e_m=\sum_y\frac{2P_0(y)P_1(y)}{P_0(y)+P_1(y)} .
+\end{equation}
+The outputs $+,-,0$ under input zero have probabilities
+$a=(r+t)/2$, $b=(r-t)/2$, $p$, respectively. Input one interchanges
+$a,b$. Pairing each output word with its sign reversal splits the
+channel into binary symmetric branches. Their mean squared bias
+is $1-e_m$, since the bias up to sign is
+$(P_0-P_1)/(P_0+P_1)$. The all-erasure word gives bias zero.
+By Lemma~\ref{lem:binary}, revealing the repeated bit with
+probability $1-e_m$ dominates this experiment. At a uniform input
+its residual entropy is at least $e_m$ by $\phi(x)\le x^2$.
+
+\begin{lemma}\label{lem:repeat}
+For every $m\ge1$,
+\[
+  e_m\ge r^m\phi(u^m).
+\]
+\end{lemma}
+\begin{proof}
+Two independent binary symmetric observations with biases $x,y$
+of the same fair input $C$ give outputs $Y_1,Y_2$ satisfying
+\[
+  1-\E\big[\E((-1)^C\mid Y_1,Y_2)^2\big]
+     =\frac{(1-x^2)(1-y^2)}{1-x^2 y^2}.
+\]
+This follows by conditioning on agreement and disagreement.
+Averaging over the independent branch flags gives
+$e_{m+l}\ge e_m e_l$. For $m=1,2,3$ we check the claim directly.
+For $4\le m\le7$ we check $e_m>\eta^m$, which extends to every
+$m\ge4$ by adding four at a time. This suffices since
+$r^m\phi(u^m)\le r^m u^{2m}=\eta^m$.
+The following entries are strict bounds, with arithmetic details in
+Section~\ref{sec:check}.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$m$ &1&2&3&4&5&6&7\\
+\midrule
+Lower bound on $e_m$ & .4546&.2696&.1554&.0944&.0573&.0354&.0219\\
+Upper bound on $r^m\phi(u^m)$ & .4540&.2331&.1231& & & &\\
+Upper bound on $\eta^m$ &&&&.0885&.0483&.0263&.0144\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each lower bound exceeds the corresponding upper bound.
+\end{proof}
+
+On an even-weight block the second input is a repeated bit.
+The first input is a parity bit. Even giving it all opposite noise
+bits as side information, the parity channel is informative only if
+all opposite errors vanish, of probability $r^m$. There its bias
+is $u^m$. Its required whole-input coefficient is therefore at most
+$r^m\phi(u^m)$. Take $K$ to be the whole block with probability $e_m$
+and empty otherwise. Lemma~\ref{lem:repeat} gives both comparisons.
+A zero summand is a collection of one-site even-weight blocks.
+A full one-site check leaves both inputs constant.
+
+\section{One common flip on a block}\label{sec:flip}
+
+It remains to treat the span of $\one$ on $m\ge3$ sites.
+Length two already occurs among the even-weight blocks.
+Throughout this section set
+\[
+ q_*=0.546,\qquad d=0.434,\qquad c=0.361 .
+\]
+Include each site independently in $J$ with probability $q_*$.
+For the second experiment the individual observation $W$ contracts
+information by at most $\eta<q_*$, by Lemma~\ref{lem:binary}.
+These replacements work even when the input bits are correlated.
+
+On the first side let $D$ be an arbitrary input in
+$\F^m/\langle\one\rangle$. The output on this block is
+\[
+ Y=D+(E_X\bmod\langle\one\rangle),\qquad
+ F=\sum_{i=1}^m E_{Z,i}\bmod 2 .
+\]
+We first compare $Y$ alone to an adaptive sequence of revelations.
+We then bound the extra information carried by the parity flag $F$.
+
+\subsection{The first exact observation changes the comparison}
+Choose a lift $T$ of $D$ by adding a fair independent common flip to
+a representative. Observing $T+E_X$ gives exactly as much information
+about $D$ as $Y$, since the common flip randomizes the remaining bit.
+Replace the noisy bits in a uniformly random order. Reveal exactly
+with probability $d$ until the first success, then with probability
+$c$. A failure reports only an erasure.
+
+\begin{lemma}\label{lem:adaptive}
+Each replacement preserves or increases information about $D$.
+\end{lemma}
+\begin{proof}
+Condition on all other observations and on the earlier reveal flags.
+After a successful revelation the current bit is determined by $D$
+and the known bit. The whole-input bound in Lemma~\ref{lem:binary}
+applies since $\phi(t)<c$.
+
+Before the first success let $b$ be the bias of the current input
+bit given also $D$, and put $x=\E b$, averaging over the conditional
+law of $D$. Given $D$, the prior on the common flip was fair before
+observing any noisy bits. Its likelihood ratio from the remaining
+noisy bits is an integer power of $(1+t)/(1-t)$. Thus $b=0$ or
+$|b|\ge t$. For $j\ge2$ this implies
+\[
+ \E b^{2j}-x^{2j}\ \ge\ t^{2j-2}(\E b^2-x^2).
+\]
+When $|x|\le t$ apply the gap to $b$ and the opposite bound to $x$.
+When $|x|>t$ use $\E b^{2j}\ge(\E b^2)^j$ and factor the
+difference of powers.
+
+Put $d_0=\phi(t^2)/\phi(t)$. We have $t^4<d_0<d$.
+In the series for
+\[
+ \E\phi(tb)-\phi(tx)-d_0\big(\E\phi(b)-\phi(x)\big)
+\]
+every moment difference beyond the first has a negative coefficient.
+Substituting the preceding lower bound there gives zero as an upper
+bound by the definition of $d_0$. This proves the claim before the
+first success as well. The probabilities of later revelations depend
+only on earlier success flags, which are independent of the input.
+\end{proof}
+
+Let $R$ count successes. The revealed set is uniform given $R$.
+For a uniformly chosen size-$j$ set, let $g(j)$ be the mean residual
+entropy of $D$ after observing its restriction modulo the common
+flip. Revealing the actual bits of $T$ on that set gives the same
+information. Lemma~\ref{lem:adaptive} yields
+\begin{equation}\label{eq:g}
+ H(D\mid Y)\ge \E g(R).
+\end{equation}
+
+\subsection{The cost of the parity flag}
+Given $E_X$ the sign of $F$ has bias $u^m$ if $E_X=0$, and zero
+otherwise. A channel on an indicator with output biases $0,v$ has
+information contraction coefficient at most
+\[
+ \delta(v)=\max_{0\le x\le1}\frac{v^2x(1-x)}{1-v^2x^2}
+          =\frac{1-\sqrt{1-v^2}}2 .
+\]
+Indeed the quotient is the ratio of the negative output and input
+entropy second derivatives at indicator probability $x$. Thus
+$\delta(v)$ times the input entropy minus the output entropy is
+concave. Applying concavity to an ensemble proves the claim.
+Conditionally on $Y$, the flag still depends on $D$ through the
+indicator of $E_X=0$ with fresh randomization. Consequently
+\begin{equation}\label{eq:flag}
+ H(D\mid Y,F)\ge(1-\delta(u^m))H(D\mid Y).
+\end{equation}
+
+\subsection{Two counts of revealed sites}
+The desired number $L_K=|K|$ has binomial law with $m$ trials and
+success probability $1-q_*$. We prove
+\begin{equation}\label{eq:count}
+ \E g(L_K)\le(1-\delta(u^m))\E g(R).
+\end{equation}
+Combined with~\eqref{eq:g} and~\eqref{eq:flag}, this gives the
+required first comparison.
+
+The average entropy of $T$ on a uniform size-$j$ subset is concave
+and increasing in $j$. Its successive differences are mean conditional
+entropies of a new bit given a growing random set of other bits.
+For $j\ge1$ this entropy is one plus the entropy of the corresponding
+restriction of $D$, averaged over the set. Thus $g$ is decreasing and
+convex on $1,\ldots,m$, with $g(0)=g(1)$ and $g(m)=0$. By taking
+successive differences it is a nonnegative combination of
+\[
+ g_s(j)=(s-\max(1,j))_+,\qquad 2\le s\le m ,
+\]
+where $x_+=\max(x,0)$. For $m=3,4$ direct evaluation gives the
+strict upper bounds below. Start $R$ at zero and at each of $m$
+steps increment it with probability $d$ at zero and $c$ otherwise.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$m$ & $\E g_s(L_K)/\E g_s(R)$, in increasing order of $s$
+ & $\delta(u^m)$\\
+\midrule
+3 & $0.870,\ 0.924$ & $0.075$\\
+4 & $0.795,\ 0.860,\ 0.910$ & $0.048$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $m\ge5$ use common independent uniforms to couple $R$ below
+$R'$ binomial with success probability $d$. Since $g_s$ decreases
+it suffices to compare to $R'$. The likelihood ratio of $L_K$ to
+$R'$ increases in the count, whereas $g_s(j)/g_m(j)$ decreases
+for $j<m$. Under the law of $R'$ weighted by $g_m$ these functions
+therefore have nonpositive covariance. The ratio of expectations
+is largest at $s=m$. Set $b=1-d=0.566$. This largest ratio is
+\[
+ \frac{m q_*-q_*^m}{mb-b^m}
+ \le\frac{q_*}{b}\big(1+(b-q_*)b^{m-2}\big)<0.969.
+\]
+Here $b^{m-1}-q_*^{m-1}\le(m-1)(b-q_*)b^{m-2}$ and
+$m-b^{m-1}\ge m-1$. Since $\delta(u^m)\le\delta(u^5)<0.031$,
+this proves~\eqref{eq:count} and completes Theorem~\ref{th:css}.
+
+The gap in Lemma~\ref{lem:adaptive} is specific to the common flip.
+For example, with a uniform even-weight mask the corresponding
+nonzero posterior bias has magnitude $t^{m-1}$. This is why the
+even-weight blocks were treated separately.
+
+\section{A weight criterion for overlapping checks}\label{sec:weight}
+
+Keep $t=169/250$ and allow arbitrary CSS spaces $A\subset B$.
+For $v\in\F^n$ write $|v|$ for its Hamming weight.
+The parameter $e_m$ is given by~\eqref{eq:e}.
+
+\begin{proposition}\label{prop:weight}
+For representatives $b_1,\ldots,b_k$ of any basis of $B/A$,
+\begin{equation}\label{eq:weight}
+ -\Ic(\rho_S,\calD_t^{\otimes n})=L-k
+ \ \ge\ \sum_{i=1}^k e_{|b_i|}
+       -\sum_{b'\in B\setminus A}\eta^{|b'|}.
+\end{equation}
+In particular, for $k>0$ put $d_X=\min_{b'\in B\setminus A}|b'|$.
+A sufficient condition for nonpositive coherent information at
+every multiplier up to $169/250$ is
+\begin{equation}\label{eq:distance}
+  2^{\dim B}(5/6)^{d_X}\le\frac{59}{100(d_X+1)} .
+\end{equation}
+One may also exchange the two axes before applying the test.
+\end{proposition}
+
+\begin{proof}
+In the second experiment replace each $W$ by revelation with
+probability $\eta$. By~\eqref{eq:rank} the resulting information is
+at most the expected number of vectors of $B\setminus A$ supported
+on the revealed sites. This gives the second sum.
+
+Extend the chosen basis to coordinates on $\F^n/A$ in which the
+remaining coordinates specify $E_X\bmod B$. Expand the first term
+of~\eqref{eq:split} by the chain rule on the first $k$ coordinates.
+For coordinate $i$, condition additionally on all of $E_Z$ and on
+$E_X\bmod\langle b_i\rangle$. These specify all the other coordinates.
+The remaining entropy is
+$H(E_X\mid E_X\bmod\langle b_i\rangle,E_Z)$ because the two
+possibilities differ by $b_i\notin A$. Equivalently, add a fair
+independent multiple of $b_i$ to $E_X$. Given the sum and $E_Z$,
+the uncertainty about that multiple is the same entropy. Thus it is
+the uncertainty of a fair bit repeated $|b_i|$ times through $W$,
+at least $e_{|b_i|}$ by Section~\ref{sec:repeat}.
+This proves~\eqref{eq:weight}.
+
+For the simpler test put $\gamma=p+2\sqrt{ab}$, with $a,b$ as in
+Section~\ref{sec:repeat}. Under the product distribution with one-site
+probabilities $(\sqrt{ab},\sqrt{ab},p)/\gamma$, let $S_m$ be the sum
+of $m$ signs, counting erasures as zero. Factoring
+$\sqrt{P_0(y)P_1(y)}$ from~\eqref{eq:e} gives
+\[
+ e_m=\gamma^m\E\sech(S_m\atanh u)
+     \ge \frac{59\gamma^m}{100(m+1)} .
+\]
+Indeed, conditional on their number, the nonzero signs are fair.
+A central binomial probability gives
+$\Pr(|S_m|\le1)\ge1/(m+1)$, and on that event the integrand is at
+least $\sqrt{1-u^2}>0.59$. Choose a minimum-weight representative
+as the first basis vector and retain just its contribution.
+Since $\eta/\gamma<5/6$, condition~\eqref{eq:distance} suffices.
+\end{proof}
+
+\paragraph{Example.}
+Form an eight-row matrix whose columns are all binary vectors of
+length eight with the first two entries not both zero. Take $B$ to
+be the row space and $A$ the span of the first two rows.
+Then $n=192$, $\dim B=8$, $\dim A=2$ and $d_X=96$.
+Every vector of $B\setminus A$ has weight $96$ by balance in the last
+six coordinates. Each nonzero vector of $A$ has weight $128$, so
+no two of these have disjoint supports. The space $B^\perp$ has
+dimension $184$ and minimum weight at least three because the
+columns are nonzero and distinct. It too has no disjoint basis.
+Every site has rank two and there is no weight-two check.
+Condition~\eqref{eq:distance} holds.
+
+\section{A four-site test of binary channel duality}\label{sec:dual}
+
+Can the two CSS experiments be compared directly by replacing the
+channels one site at a time? Return to $t=t_*$. For a binary-input
+channel $W$, let $I_W(B/A)$ mean information about the coset of a
+uniform input from $B$ through independent copies of $W$.
+For quantum outputs use Holevo information, the entropy of the
+average state minus the mean conditional entropy.
+
+Take $W$ from Section~\ref{sec:repeat}. Conditioning the first term
+of~\eqref{eq:split} on all of $E_Z$ gives $k-I_W(B/A)$. Together
+with the second term this yields
+\[
+ L\ge 2k-I_W(B/A)-I_W(A^\perp/B^\perp).
+\]
+The dual channel $D$ reports a pure state from a binary pair of
+overlap $u$ with probability $r$, and the bit perfectly with
+probability $p$. The chosen branch is visible. By binary channel
+duality~\cite{Renes},
+\begin{equation}\label{eq:dual}
+ I_D(B/A)=k-I_W(A^\perp/B^\perp).
+\end{equation}
+For completeness, condition on all flags and let $P$ be the
+classical noise law, using an independent fair bit on an erasure.
+The pure outputs for $D$ can be taken as
+$\sum_e\sqrt{P(e)}(-1)^{x\cdot e}\ket{e}$.
+Averaging over $x$ in a linear space $K$ gives a rank-one block for
+each coset of $K^\perp$ with weight $P(e+K^\perp)$. Averaging
+over a translate gives the same spectrum. The entropy difference
+for $B$ and $A$ gives~\eqref{eq:dual} after averaging the flags.
+
+Thus $I_W(B/A)\le I_D(B/A)$ would suffice. The next example shows
+that monotonicity under an arbitrary sequence of individual
+replacements is too strong.
+
+\begin{proposition}\label{prop:hybrid}
+Let $B=\langle1110,0001\rangle$ and $A=\langle1111\rangle$.
+Subscripts listing four channels indicate their order on the four
+sites. At $t=t_*$,
+\[
+ 0.00059605 < I_{WDDW}(B/A)-I_{DDDW}(B/A)
+             <0.00059606\quad\text{bits}.
+\]
+\end{proposition}
+
+\begin{proof}
+Send $(T,T,T,R)$ for independent fair bits $T,R$. The label is
+$T+R$. If either middle channel reports $T$ perfectly the first
+site adds nothing. If the fourth channel erases $R$, neither
+experiment informs the label. On the remaining event, of probability
+$r^3$, the middle two states have overlap $c_0=u^2$. After seeing
+the last classical output the bias of $T$ is zero. After seeing
+also the label the bias is $u$ or $-u$.
+
+Put $h(x)=1-\phi(x)$ and
+$F(c,x)=h(\sqrt{c^2+(1-c^2)x^2})$. The latter is the entropy of
+a binary pure-state mixture of prior bias $x$ and overlap $c$, by
+the two eigenvalues of its density matrix. Omitting the common
+entropy of the first flag, the output entropies at bias $x$ are
+\begin{align*}
+ W_c(x)&=pF(c,x)+r\left[h(ux)+
+ \sum_{s=\pm1}\frac{1+sux}{2}
+    F\left(c,\frac{x+su}{1+sux}\right)\right],\\
+ D_c(x)&=p h(x)+rF(cu,x).
+\end{align*}
+Both are even. The difference in the proposition equals
+\[
+ r^3\big[W_{c_0}(0)-W_{c_0}(u)-D_{c_0}(0)+D_{c_0}(u)\big].
+\]
+The entropy series with the bounds below places this expression
+between $0.000596055397$ and $0.000596055399$.
+\end{proof}
+
+Theorem~\ref{th:css} covers this $A$. The decrease occurs in a
+mixed experiment, with a quantum observation already present on two
+sites. Our proof of Theorem~\ref{th:css} uses only classical
+observations in its intermediate steps. The comparison of the two
+endpoints for general CSS codes remains open here.
+
+\section{Checking the constants}\label{sec:check}
+
+All displayed rounded inequalities use rational bounds. In
+$\ln 2\,\phi(\sqrt y)$ the terms after $N$ sum to at most
+\[
+ \frac{y^{N+1}}{(2N+2)(2N+1)(1-y)},\qquad 0\le y<1.
+\]
+For $\ln 2=2\atanh(1/3)$ retain $N$ terms of its positive power
+series and bound the tail by $9/8$ times the first omitted term.
+Using $N=32$ suffices for the binary coefficients and the repetition
+table. For~\eqref{eq:e} one can sum over counts $j,l$ of the two
+nonzero output signs. Use $P_0=a^jb^l p^{m-j-l}$ and interchange
+$a,b$ for $P_1$, with multiplicity $\binom mj\binom{m-j}l$.
+For Proposition~\ref{prop:hybrid} all squared arguments are rational.
+Use $1024$ terms for the entropy series and $24$ for $\ln2$.
+
+The accompanying \texttt{verify\_bounds.py} checks the finite
+bounds by rational arithmetic. Two additional tests give independent
+ways to catch errors in the reductions.
+
+\paragraph{Physical codes.}
+The script \texttt{test\_codes.py} convolves the physical error law
+on both quotient spaces in~\eqref{eq:ic}. It uses integer counts
+before evaluating the entropies. The following coherent information
+values at $t_*$ are rounded to six decimal places.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Code & $n$ & $k$ & $\Ic$ (bits)\\
+\midrule
+CSS space from Proposition~\ref{prop:hybrid} & 4 & 1 & $-0.236521$\\
+Three triples from Figure~\ref{fig:code} & 9 & 3 & $-0.899694$\\
+Five-qubit outer checks with a rank-one site & 13 & 2 & $-0.665478$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Local channels.}
+The script \texttt{test\_fisher.py} first enumerates all errors on
+pairs and triples. It checks positivity of the difference of the
+Fisher forms on all positive four-symbol priors with denominator
+twelve, at $t_*$ and $351/500$. These finite tests supplement the
+proofs for arbitrary lengths and priors.
+
+\begin{thebibliography}{9}
+\bibitem{CRSS}
+A.~R. Calderbank, E.~M. Rains, P.~W. Shor and N.~J.~A. Sloane,
+\emph{Quantum error correction via codes over GF(4)},
+\href{https://arxiv.org/abs/quant-ph/9608006}{arXiv:quant-ph/9608006}.
+\bibitem{CS}
+A.~R. Calderbank and P.~W. Shor, \emph{Good quantum error-correcting
+codes exist}, \href{https://arxiv.org/abs/quant-ph/9512032}{arXiv:quant-ph/9512032}.
+\bibitem{Devetak}
+I. Devetak, \emph{The private classical capacity and quantum capacity
+of a quantum channel},
+\href{https://arxiv.org/abs/quant-ph/0304127}{arXiv:quant-ph/0304127}.
+\bibitem{DSS}
+D.~P. DiVincenzo, P.~W. Shor and J.~A. Smolin,
+\emph{Quantum channel capacity of very noisy channels},
+\href{https://arxiv.org/abs/quant-ph/9706061}{arXiv:quant-ph/9706061}.
+\bibitem{Renes}
+J.~M. Renes, \emph{Duality of channels and codes},
+\href{https://arxiv.org/abs/1701.05583}{arXiv:1701.05583}.
+\bibitem{Steane}
+A. Steane, \emph{Multiple particle interference and quantum error
+correction}, \href{https://arxiv.org/abs/quant-ph/9601029}{arXiv:quant-ph/9601029}.
+\bibitem{YG}
+R. Yan and T. Gan, \emph{Quantum transmission near the cloning
+threshold of the qubit depolarizing channel},
+\href{https://hexagonmath.org/pdf/2612.06437v1}{Hexagon 2612.06437v1},
+23 December 2026, \S14.
+\end{thebibliography}
+\end{document}

@@ -73,6 +73,17 @@ The proof also gives a closed formula after arbitrary Pauli noise and a one-vari
 
 The [spin-zero reduction](paper/partitions.tex) leads to a particularly concrete remaining problem. At sizes $60000j$, the channel is specified by the four-row partition $j(45381,4873,4873,4873)$. Decide whether the maximum coherent information over normalized spin-zero projectors is sublinear in $j$. A [rank-two construction](paper/ranktwo.tex) gives a positive constant for every $j$. A positive rate needs linear growth.
 
+## Four further tests of the solo channel
+
+A useful test must say which inputs or measurements it covers. These companion papers separate the restrictions and link to their own proof checks.
+
+| Question | Answer | Paper |
+|---|---|---|
+| Can two product words transmit when all product overlap tests pass? | Yes. Two words of length 3,000 give about $0.000543$ nats of coherent information on a different Pauli channel. A proof covers a whole family near dephasing. | [Product words](words/README.md) · [PDF](words/main.pdf) |
+| Can a stabilizer code with many local checks work at the target? | Two classes of normalized code projectors are excluded at every length, including codes with arbitrary outer stabilizers on the specified inner blocks. | [Stabilizers](stabilizers/README.md) · [PDF](stabilizers/main.pdf) |
+| How far does the spin-zero reduction go? | On the span of any selection of projected Bell products for a fixed pairing, the coherent information of the normalized projector grows at most as $\sqrt n$. | [Paired inputs](pairs/README.md) · [PDF](pairs/main.pdf) |
+| Does placing one excitation in ever more positions prevent Bell fidelity from falling with the message dimension? | For isometric one-excitation codes on the target channel the optimal score has leading term $2.8061\ldots/d$, uniformly over the number of positions. The unrestricted exponent is still unknown. | [Bell transmission](marks/README.md) · [PDF](marks/main.pdf) |
+
 ## Status and credit
 
 This is a research draft in [Open Physics](../../README.md). The [audit](PRIOR.md) separates prior results, parallel calculations and independent replays, including the [many-repetition numerical check](checks/osman/README.md). This draft has not undergone external peer review. The two Lean projects have distinct, documented scopes. They do not formalize the whole paper or settle the remaining all-length inequality.
