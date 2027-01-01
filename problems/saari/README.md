@@ -2,7 +2,7 @@
 
 **Can gravity change the shape of a system while keeping its overall spread exactly fixed?**
 
-[Illustrated guide · 26 pages](paper/inertia.pdf) · [Ordered masses](paper/hierarchy.pdf) · [Exact near misses](paper/contact.pdf) · [Four-body manuscript · 160 pages](paper/saari-four.pdf) · [Proof map](notes/geometry/README.md) · [Lean 4](lean/README.md) · [Reproduce the work](VERIFY.md)
+[Illustrated guide · 26 pages](paper/inertia.pdf) · [The 32nd derivative](paper/observation.pdf) · [Ordered masses](paper/hierarchy.pdf) · [Exact near misses](paper/contact.pdf) · [Four-body manuscript · 160 pages](paper/saari-four.pdf) · [Proof map](notes/geometry/README.md) · [Lean 4](lean/README.md) · [Reproduce the work](VERIFY.md)
 
 [![Four unequal masses moving about their center of mass. The orange edge shortens by 12.07 percent while the change in scalar inertia rises to 1.122 times ten to the minus nine.](visualization/tetrahedron.gif)](visualization/README.md)
 
@@ -16,6 +16,23 @@
 
 **Five or more bodies remain open here.** No counterexample is claimed. The near miss shows why a short sequence of derivatives or a very accurate numerical integration cannot decide the general question.
 
+## What the 32nd derivative reveals
+
+Seven bodies begin in one plane. An oriented volume changes at once. A squared distance changes at order two. **All 31 inertia derivatives before order 32 vanish exactly.** The next derivative is negative. Yet those derivatives together with the initial value and the 32nd derivative locally determine the entire relative state at these masses. The [integer interval proof](checks/contact/turning.md) checks the zeros, the first change and the rank of all 33 measurements.
+
+**[Read the 34-page paper](paper/observation.pdf)** · [Source and checks](paper/observation-source.zip) · [Seven-body data](checks/contact/space7.json) · [Run the calculation](VERIFY.md#the-32nd-derivative)
+
+The paper asks how much a single scalar can tell us about $N\ge4$ labeled bodies. Count the initial inertia as the first measurement. Work in a barycentric inertial frame and disregard one common rotation.
+
+| Question | Result proposed for review |
+| --- | --- |
+| Can the measurements identify nearby positions and velocities? | At **each fixed positive mass vector**, $6N-9$ consecutive measurements suffice on an open dense set of states. [Local inverse](notes/observability.md) |
+| What if the masses are unknown too? | With $G$ and the units known, $7N-9$ measurements generically suffice, or one fewer if the total mass is known. [Unknown masses](notes/unknown-masses.md) |
+| Can a changing orbit match a rigid one? | Yes. For open sets of fixed masses there is exact agreement through derivative $6N-11$. In a separate construction any $6N-10$ prescribed times can have equal inertia with nonzero slopes. [Spatial construction](notes/spatial-contact.md) · [Collinear starting point](notes/transverse-contact.md) |
+| Where could a nonrigid constant orbit hide? | The full observation map must lose rank. With nonzero angular momentum its first five rows must still be independent except at isolated times. [Rank restrictions and a central configuration test](notes/singular-observation.md) |
+
+Local reconstruction assumes exact data. The order needed to **certify constancy at every state** is a different question. A high-order zero alone cannot answer it.
+
 ## How many bodies can rotate together?
 
 **[Seven with a leading pair. Five with a single dominant mass.](notes/restricted/README.md)** These counts apply to a specific limit. Starting at the third body, each mass must be sufficiently small compared with the one before it. The longest-to-shortest distance ratio must be bounded at one instant. The first two masses can have any ratio. If the second is also sufficiently small compared with the first, the count drops from seven to five.
@@ -28,11 +45,11 @@ An estimate in the same paper applies to **all positive masses and all length ra
 
 [Proof guide](notes/restricted/README.md) · [Source and checks](paper/hierarchy-source.zip) · [Collinear rotating centers](notes/restricted/collinear-centers.md) · [Local rigidity](notes/collinear-local.md)
 
-## What a finite record can hide
+## What a finite record can hide at zero angular momentum
 
 **[Long contact and force bounds](paper/contact.pdf)** · [Source archive](paper/contact-source.zip) · [Five and seven bodies](checks/contact/README.md)
 
-For every $N\ge3$, the new construction gives positive masses and zero angular momentum with an exact cancellation of the first $4N-7$ inertia derivatives. At order $4N-6$ either sign is possible. The proof starts with Kepler circles and uses consecutive zeros of a Legendre polynomial. It works on open sets of masses which can depend on the body count and the chosen sign. It gives no single choice that works at every mass vector.
+For every $N\ge3$, the construction gives positive masses and zero angular momentum with an exact cancellation of the first $4N-7$ inertia derivatives. At order $4N-6$ either sign is possible. The proof starts with Kepler circles and uses consecutive zeros of a Legendre polynomial. It works on open sets of masses which can depend on the body count and the chosen sign. It gives no single choice that works at every mass vector.
 
 | Observation | What the orbit can still do |
 | --- | --- |
@@ -72,6 +89,7 @@ The complex boundary records identities that would have to hold if a real orbit 
 | [Escape from a nearly regular tetrahedron](lean/README.md) | Lean 4 verifies escape from $[1,h]$ in time $\pi/\omega$ for $G=M=1$, $h=1.237$ and $\omega^2=(1+h^{-2})/(1+h)$. No inertia assumption. A [longer-time argument](checks/shell/shell128.md) reaches 1.28. |
 | [Four tight groups](notes/clusters/centers.md) | The same escape time holds for the centers of four groups if every body remains within $1/700$ of its own center. [Lean 4, any finite body count](lean/Saari/Clusters.lean). |
 | [A polynomial that detects change in inertia](notes/detector.md) | For each body count one polynomial works for every mass ratio. On a fixed inertia level its derivative is positive exactly when inertia differs from that level somewhere on the orbit. [Lean theorem](lean/Saari/Detector.lean). |
+| [Transverse collinear instants](notes/transverse.md) | Under constant inertia a collinear configuration with perpendicular velocities forces a positive angular momentum bound and a uniform potential bound. [Lean](lean/Saari/Transverse.lean) checks the scalar deductions from the imaginary-time estimates. |
 | [Finite contact](notes/contact.md) | Lean proves existence of a finite derivative test, uniform in masses. The analytic upper bound uses a separate multiplicity estimate. [Two exact examples](checks/jets/README.md) rule out every cutoff below 20 for four bodies. |
 | [Shape restrictions for any finite body count](notes/two-modes.md) | Analytical arguments for two fixed real label patterns, a [reversible distance history](notes/reversal.md), [a moving line](notes/moving-line.md) and [complex continuation](notes/continuation/README.md) each have their own hypotheses. |
 | [Clusters and mass imbalance](notes/clusters/README.md) | Separate arguments treat one isolated binary, limits of four-body clusters and a [dominant primary](checks/jets/README.md). |

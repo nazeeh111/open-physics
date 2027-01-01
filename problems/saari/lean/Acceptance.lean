@@ -288,3 +288,32 @@ end Saari.Cloud.Acceptance
 #print axioms Saari.Restricted.no_real_pair
 #print axioms Saari.Restricted.lone_without_hidden
 #print axioms Saari.Restricted.lone_with_hidden
+
+namespace Saari.Transverse.Acceptance
+
+/-- Acceptance test for the analytic implications, after the geometric
+construction of the scalar data and the force variance estimate. -/
+theorem moment_bounds {U C B L E : ℝ} (g : Data U C B L E)
+    (hu : 0 < U) (hc : 0 ≤ C) (hb : 0 ≤ B) (hl : 0 ≤ L) (he : 0 < E)
+    (hv : C^2 ≤ U) :
+    U/(1+B) ≤ C^2 ∧ U ≤ E^2*(1+4*B)^2 ∧
+    (C^2 < U → (U+L*B)/(1+B) ≤ C^2) ∧
+    C*(U/E)+(U-C^2) ≤ C^2+max 0 (4*C^2-L)*B :=
+  ⟨angular_ratio g hb hl, potential g hu hc hb hl he hv,
+    fun h => angular_nonrigid g hb h, joint g hc⟩
+
+/-- A strictly stronger rational factor fails on the open triangle. -/
+theorem stronger_fails :
+    ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ a+b < 1 ∧
+    2*(1/b^3-1)/(1+a^2-b^2)+2*(1/a^3-1)/(1+b^2-a^2) < 28001/1000 := by
+  refine ⟨999999/2000000, 999999/2000000, ?_⟩
+  norm_num
+
+#print axioms Saari.Transverse.triple_factor
+#print axioms Saari.Transverse.drift
+#print axioms Saari.Transverse.Projection.logDeriv
+#print axioms Saari.Transverse.Projection.rate_lower
+#print axioms Saari.Transverse.binary_sharp
+#print axioms moment_bounds
+#print axioms stronger_fails
+end Saari.Transverse.Acceptance

@@ -1,3 +1,4 @@
+import Saari.Transverse
 import Saari.Restricted
 import Saari.Clusters
 import Saari.Detector

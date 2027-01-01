@@ -3,6 +3,7 @@
 | Read | Contents |
 | --- | --- |
 | [Constant inertia in space](inertia.pdf) · 26 pages | An illustrated introduction, a Newtonian near miss, independent restrictions for arbitrary body counts and the four-body proof strategy. [Text](inertia.md) |
+| [What the moment of inertia reveals about a Newtonian orbit](observation.pdf) · 34 pages | Generic local recovery, seven bodies with 31 zero derivatives, low-rank restrictions and bounds at a collinear instant. [LaTeX](observation.tex) · [Source and checks](observation-source.zip) · [Certificates](../checks/contact/turning.md) |
 | [Constant inertia with successively smaller masses in space](hierarchy.pdf) · 46 pages | A proposed rigidity theorem with sharp counts, a velocity bound for arbitrary masses, and two exact rotating examples. [LaTeX](hierarchy.tex) · [Source and checks](hierarchy-source.zip) · [Proof guide](../notes/restricted/README.md) |
 | [Long contact and force bounds for the Newtonian moment of inertia](contact.pdf) · 21 pages | Independent results for arbitrary body counts, certified five- and seven-body states and a Lean theorem for tight groups. [LaTeX](contact.tex) · [Source and calculations](contact-source.zip) |
 | [Constant scalar inertia for four Newtonian bodies in space](saari-four.pdf) · 160 pages | The proposed proof for four arbitrary positive masses. [LaTeX](saari-four.tex) · [Source and 53 ancillary files](saari-four-source.zip) · [Proof map](../notes/geometry/README.md) |
@@ -16,6 +17,17 @@ Run the commands in this page from `problems/saari`. The guide uses ReportLab, M
 ~~~sh
 python3 -B paper/build.py
 ~~~
+
+## Reproduce the observation paper
+
+[observation.py](observation.py) assembles the proofs and diagram. The archive contains standalone LaTeX and 17 ancillary files. These include the selected Lean source and pinned dependency files. From the extracted `anc` directory the commands in the [replay guide](../VERIFY.md#the-32nd-derivative) for the mathematical checks work without other project files.
+
+~~~sh
+python3 -B paper/observation.py --check
+python3 -B paper/observation.py --clean
+~~~
+
+The second command recompiles directly from the archive with pdfLaTeX and compares the bytes with the supplied PDF. Use TeX Live 2026 for this comparison. Regenerate with `python3 -B paper/observation.py --build paper/.tex-build/observation`.
 
 ## Reproduce the paper on ordered masses
 

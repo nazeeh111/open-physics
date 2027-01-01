@@ -24,7 +24,7 @@ Mathlib modules and asks Lean to check that single file. It also fails on a
 missing source, a nonzero Lean exit, an unexpected report count or an
 unexpected axiom list. It needs no previous build of Saari. The earlier
 build commands separately exercise the ordinary module boundaries.
-[The captured replay](axioms.txt) has 63 reports for 23 input files.
+[The captured replay](axioms.txt) has 70 reports for 24 input files.
 They use propositional extensionality, classical choice and quotient soundness.
 
 ## Where to start
@@ -46,6 +46,8 @@ a doubled universal separation bound by equality in the true estimate.
 | `Saari.Cloud.Acceptance.physical_clusters` | Any finite number of particles in four tight groups. The six distances between group centers cannot stay in the shell when each group's radius stays at most 1/700. |
 | `Saari.NewtonContact.Acceptance.contact_order` | For each body count, a single finite cutoff on derivatives at one time suffices for constant inertia for all masses and gravity. |
 | `Saari.NewtonContact.Acceptance.positive_change` | For a fixed body count a polynomial has positive derivative on a target inertia level exactly when inertia differs elsewhere on the interval. |
+| `Saari.Transverse.Acceptance.moment_bounds` | Angular momentum and potential bounds from the specified imaginary-time data. The geometric construction remains a paper argument. |
+| `Saari.Transverse.Acceptance.stronger_fails` | An exact rational example rules out the factor 28.001 for the triangle estimate. |
 
 [Contact.lean](Saari/Contact.lean) proves the finite-test theorem for any
 finite polynomial vector field. It closes a finite list of polynomials by
@@ -79,6 +81,13 @@ and the coefficient at one-third frequency. Each lemma takes its stated
 coefficient equations as inputs. The construction of the series and their
 orders, the passage back to positive masses and the two sharp counts
 are outside the Lean formalization.
+
+[Transverse.lean](Saari/Transverse.lean) proves the triangle factor 28,
+the logarithmic derivative identity and the contradiction from a bounded
+function with a strictly positive lower bound on its derivative. It also
+checks a binary equality case. The [transverse crossing proof](../notes/transverse.md)
+explains how the ordered gaps, force estimates and two bounded differences
+enter the hypotheses of the scalar theorems.
 
 The proofs concern the supplied interval, including any endpoints, using
 derivatives within that interval. The extension to a complete orbit uses
