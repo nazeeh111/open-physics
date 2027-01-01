@@ -1,4 +1,4 @@
-name: CQC full selection from source
+name: CQC regenerate the 599-row selection from a fresh checkout
 on:
   push:
     branches: [codex/cqc-row-kernel]
@@ -30,5 +30,6 @@ jobs:
           (cd "$RUNNER_TEMP/clean" && sha256sum --check --quiet radial-source.sha256)
           wc -l "$RUNNER_TEMP/clean/radial-source.sha256"
           sha256sum "$RUNNER_TEMP/clean/radial-source.sha256"
+          python3 -IB -c 'import json; p=json.load(open("certificates/radial.json")); assert len(set(p["ids"]))==599 and p["purity"]=="141/250"'
           python3 -IB certificates/sector.py
           python3 -IB certificates/rows_example.py
