@@ -32,6 +32,9 @@ The short names below are arguments to `python3 -B reproduce.py`. A stage may us
 |`angles`|Four remaining bases, the forced-step and split bounds|None|
 |`planes`|The [four-base plane case](POLE.md) and sharp 31-ray witness|None|
 |`hosts`|The 133 labels, classification at equality and integer coordinates through height three|None|
+|`height4`|[Height four](HEIGHT4.md), including all six equality cases|None|
+|`rectangular`|[Independent axis lengths](RECTANGULAR.md), all 533 diagonal metrics|None|
+|`tilted`|[Arbitrary invertible images](TILTED.md), two enumerations and all 116 terminal checks|None|
 |`outside`|The [height-two box](OUTSIDE.md) with up to [seven arbitrary real exceptions](OUTSIDE7.md)|None|
 |`mirrors`|[Nine planes](MIRRORS.md), including the two projection-path computations|None|
 |`zero`|All cases through 19 for forbidding a mark and classification at 20|None|
@@ -49,6 +52,8 @@ The short names below are arguments to `python3 -B reproduce.py`. A stage may us
 |`lower`|Generation and fresh replay of [the exclusion through 25](LOWER.md)|None, requires CaDiCaL for generation|
 |`budget26`|All 21 surviving eleven-basis starts at order 26|None|
 |`isolated`|Order 26 with twelve bases and at least three isolated bases|None|
+|`pentagons`|Two five-cycles and two isolated bases, all 17 cases|None|
+|`stars`|[At most one threefold ray](STARS.md) with twelve bases on 26 rays|None in this stage, `arcs` for its `nine` prerequisite|
 |`dense`|Order 26 with at least fourteen bases|None|
 |`audit_small`|Public forced-mark and cap examples|`small caps`|
 |`audit_angles`|The 26-ray forced zero, five-cycle proofs and angle examples|`angles rings geometry`|
@@ -75,15 +80,19 @@ After the preceding result, use
 ~~~sh
 python3 -B reproduce.py angles zero seven private profiles
 python3 -B reproduce.py budget26
-python3 -B reproduce.py isolated
+python3 -B reproduce.py isolated pentagons
 python3 -B reproduce.py dense
 ~~~
 
 The [eleven-basis calculation](BUDGET26.md) deliberately uses the older seven-base proof so that it can be run without external data. The stronger nine-base result is checked separately. The [isolated-basis calculation](ISOLATED.md) checks all deferrals and only expands those with at least three isolated bases. The [larger basis counts](DENSE.md) use the ordinary proof language and separate geometric certificates.
 
+The [pentagon proof](PENTAGONS.md) constructs its cases directly. For the [threefold-ray result](STARS.md), complete the isolated stage, obtain the `arcs` inputs as described below, then run `python3 -B reproduce.py nine stars`. The stars stage checks the original directory and generates the 251 selected trees. It checks each stream against its uncompressed digest and independently replays every step.
+
 ### Coordinate and local bounds
 
 ~~~sh
+python3 -B reproduce.py area height4 rectangular tilted
+python3 -B tools/metric.py
 python3 -B reproduce.py hosts tenth
 python3 -B reproduce.py mirrors
 python3 -B reproduce.py outside
@@ -91,7 +100,11 @@ python3 -B reproduce.py angles zero seven fixed
 python3 -B reproduce.py core
 ~~~
 
+The first line covers the entire [tilted-grid theorem](TILTED.md). It streams five compressed proof files directly into the two readers, keeping the 2,071,605 candidate matrices out of the working directory. The [metric test](METRIC.md) separately reconstructs the matrices from five pairs at a time. See the [reference counts](CHECKS.md#check-grids).
+
 The [ten-percent theorem](TENTH.md) uses the [finite graph](FIVE.md) and [its equality case](EQUALITY.md). The quartic proof is analytic. Its program checks the polynomial identities and local examples. The coordinate-count proof uses the angular result, so include `area profiles` if starting there.
+
+For the separate [tetrahedral classification](TETRAHEDRAL.md) use the two standalone commands and compile line in [its replay section](TETRAHEDRAL.md#replay). They have no data prerequisites.
 
 ## Obtain only the public inputs needed
 
