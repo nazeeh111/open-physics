@@ -1,5 +1,7 @@
 # A purity test for every choice of bases
 
+**Scope of this page.** The [734-row extension](Reach.md) now reaches qubit purity $38401/64000$. The results and reproduction instructions below concern the earlier 599 rows.
+
 [Illustrated proof](../paper/purity.pdf) · [Source and examples](Radial.md) · [Eleven maximal pairs and optimality](Budget.md) · [Endpoint theorem](certificates/CQC/RadialClosedRelease.lean) · [599 rectangle proofs](certificates/CQC/CheckedSelection.lean) · [Successful build](https://github.com/nazeeh111/open-physics/actions/runs/53165079321/job/164634151368) · [Unrestricted computer-assisted proof](../paper/cover.pdf)
 
 The qubit marginal alone can certify a gap. Write $P=\operatorname{Tr}(\rho_A^2)$ and let $I_Q,I_R$ be the classical mutual informations of the two measurement tables, in bits. The [theorem `CQC.Cover.Support.exact_checked_product`](certificates/CQC/RadialClosedRelease.lean) proves

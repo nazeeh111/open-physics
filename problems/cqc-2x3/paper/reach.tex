@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=.94in,bottom=.97in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={Complementary correlations up to qubit purity 38401/64000}]{hyperref}
+\definecolor{ink}{gray}{0.11}
+\definecolor{fresh}{gray}{0.57}
+\definecolor{old}{gray}{0.82}
+\definecolor{mist}{gray}{0.965}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Iab}{I_{\!AB}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Pstar}{P_*}
+\newcommand{\adv}{10^{-10}I_Q I_R}
+\newcommand{\base}{https://github.com/nazeeh111/open-physics}
+\newcommand{\PIN}{d3a0948dfe1b8b21a26bd906f5f1dd99d6398b65}
+\newcommand{\files}{\base/tree/\PIN/problems/cqc-2x3/lean/certificates}
+\newcommand{\fig}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\small\textbf{Figure #1.} #2\end{minipage}\par\medskip}
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\title{\vspace{-3.1em}Complementary correlations up to\\qubit purity $38401/64000$}
+\author{Nazeeh Abdul-Hadi}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+\begin{abstract}
+For a qubit and a qutrit, compare the quantum mutual information with
+the classical information revealed by two pairs of complementary
+measurements. We prove a lower bound on the loss from measurement,
+uniform over all local bases of this kind, whenever the qubit purity is
+at most $38401/64000$. The bound holds at every rank. A Lean~4 proof
+checks both numerical conditions on each of 734 rectangles of
+measurement biases. We show that exactly 242 of these rectangles
+meet the open disk needed for the purity bound. We determine the
+largest disk covered by this selection and exhibit a rank-two state
+in the added region.
+\end{abstract}
+
+\section{What Alice can certify locally}
+Let $\rho$ be a positive semidefinite operator of trace one on
+$\mathbb C^2\otimes\mathbb C^3$. In setting $S\in\{Q,R\}$, Alice and
+Bob measure in orthonormal bases $(a_i^S)$ and $(b_j^S)$. They use
+separate copies of $\rho$ for the two settings. Assume that
+\[
+ |\langle a_i^Q,a_k^R\rangle|^2=\tfrac12,\qquad
+ |\langle b_j^Q,b_\ell^R\rangle|^2=\tfrac13
+\]
+for every choice of indices. Write $p^S_{ij}=\langle a_i^S\otimes b_j^S,
+\rho(a_i^S\otimes b_j^S)\rangle$ and $I_S=H(p_A^S)+H(p_B^S)-H(p^S)$,
+using the two marginal distributions. Put
+\[
+ \Iab=S(\rho_A)+S(\rho_B)-S(\rho),\qquad G=\Iab-I_Q-I_R .
+\]
+We use Shannon entropy $H(p)=-\sum_i p_i\log_2 p_i$ and
+von Neumann entropy $S(\rho)=H(\operatorname{spec}\rho)$ in bits.
+Eigenvalues are counted with multiplicity and $0\log_2 0=0$.
+
+\begin{theorem}\label{thm}
+For every such state and all four bases,
+\[
+ \operatorname{tr}(\rho_A^2)\le \Pstar
+ =\frac{38401}{64000}=0.600015625
+ \quad\Longrightarrow\quad
+ \Iab\ \ge\ I_Q+I_R+\adv .
+\]
+In particular $G>0$ whenever both measurements reveal information.
+\end{theorem}
+
+Alice can apply the test before either party chooses a basis.
+The earlier Lean verification~\cite{purity} reached purity
+$0.56412823667516485$. The present result extends that verification.
+The proof for unrestricted purity in~\cite{cover} uses an external
+integer check for the full table. Theorem~\ref{thm} has no premise
+about unevaluated numerical tests.
+
+\paragraph{How to use the bound.}
+For qubit eigenvalues $\lambda,1-\lambda$, the test is
+$|2\lambda-1|\le\sqrt{2\Pstar-1}$. For instance, it passes for
+$\lambda=7/10$, regardless of the state of the qutrit. A larger
+purity can still be admissible for the chosen measurements. Then
+one can use Alice's two marginal probabilities and the region in
+Figure~1. The statement concerns the exact probabilities of the state.
+
+\newpage
+\section{Where the cutoff comes from}
+For each setting let $m_S=p_A^S(0)-p_A^S(1)$. Order the absolute
+values as $x\le z$. If $\rho_A=(1+\mathbf v\cdot\boldsymbol\sigma)/2$
+in the Pauli representation, each signed mean is the component of
+$\mathbf v$ along the corresponding measurement axis. The axes are
+orthogonal since the trace of the product of their sign observables is
+$4|\langle a_0^Q,a_0^R\rangle|^2-2=0$. Consequently
+\[
+ (x,z)\in\D=\{0\le x\le z,\ x^2+z^2\le1\},\qquad
+ x^2+z^2\le\|\mathbf v\|^2=2\operatorname{tr}(\rho_A^2)-1 .
+\]
+Every point of $\D$ occurs. Set the third Bloch component to zero and
+tensor with any qutrit state.
+
+Take the 734 closed rectangles marked in the last column of
+\texttt{anc/reach.csv}, in units of $1/N$ with $N=10^8$. Let $\C$ be
+their union together with the triangle $z\le1/5$, all restricted to $\D$.
+Section~\ref{sec:bound} proves $G\ge\adv$ throughout $\C$.
+
+\begin{center}
+\input{map.tex}
+\end{center}
+\fig{1}{The square in the left panel is enlarged on the right. The solid
+arc bounds the largest disk sector about the origin in $\C$.
+The open marker locates the limiting corner, which belongs to $\C$.
+The filled marker is the entangled example of Section~\ref{sec:example}.
+Pale areas inside the sector fall outside this verification.}
+
+\begin{lemma}\label{disk}
+For $s\ge0$, the set of points in $\D$ with $N^2(x^2+z^2)\le s$
+lies in $\C$ if and only if $s\le d_*=2\,000\,312\,500\,000\,000$.
+\end{lemma}
+
+For a rectangle $[l,r]\times[b,t]$ in integer coordinates the nearest
+ordered point is $(l,\max(l,b))$. Its squared distance is
+$d=l^2+\max(l,b)^2$. Thus a rectangle can meet the open disk only
+if $d<d_*$. This test avoids any decision based on a rounded radius.
+
+\newpage
+\noindent\emph{Proof of Lemma~\ref{disk}.}
+The archive has 1,753 rectangles. Comparing their integer distances
+gives 242 with $d<d_*$, all in the selection. We give a direct test
+that they and the triangle suffice. Work in integer units and partition
+the height interval $[N/5,N]$ at the 242 rectangles' vertical endpoints. On a strip
+$[a,b]$ with $a^2<d_*$, merge the horizontal intervals of rectangles
+spanning that strip. The first merged interval $[0,u]$ satisfies
+\[
+                     u\ge b\quad\text{or}\quad u^2+a^2\ge d_* .
+\]
+The file \texttt{anc/geometry.py} checks these inequalities exactly.
+In the first case the interval reaches the diagonal. In the second
+it reaches the circular arc at every relevant height in the strip.
+This covers the open disk, and closedness covers its boundary by
+radial limits. The Lean proof uses the certified strips of the full
+table followed by the distance test~\cite{lean}.
+
+The omitted rectangle numbered 215 has lower corner
+$(19\,500\,000,40\,250\,000)$ and squared distance $d_*$.
+When upper and right endpoints are excluded, only that rectangle
+contains the corner. Add $\delta\in(0,1)$ to both coordinates.
+By integrality, each rectangle containing the perturbed point, even
+with its boundary, contained the corner under the half-open convention.
+The perturbation stays in the ordered sector above the triangle.
+Letting $\delta\downarrow0$ proves the converse.\hfill$\square$
+
+\section{From checked rectangles to bits}\label{sec:bound}
+\noindent\emph{Proof of Theorem~\ref{thm}.} Let $X,Z$ denote the settings with absolute means $x,z$, breaking a
+tie arbitrarily. Write $V_S$ for the variance of Alice's conditional
+signed mean given Bob's outcome. In one setting, let $p_{ij}$ be
+the cell probabilities and write $b_j=p_{0j}+p_{1j}$. Then
+\[
+ V_S=\sum_{j:b_j>0} b_j\left(\frac{p_{0j}-p_{1j}}{b_j}-m_S\right)^2 .
+\]
+Set $L=\ln2$, $g=LG$ and $W=z^2V_X+x^2V_Z$. The comparison
+estimates~\cite[Section 8]{cover} with both numerical hypotheses
+checked at every selected address~\cite{lean} give
+\[
+\begin{array}{lrll}
+  \text{bounded}&4g&\ge10^{-8}(V_X+V_Z),\\
+  \text{unrestricted}&4g&\ge10^{-8}(V_X+x^2V_Z),\\
+  \text{tail}&2(1+c)g&\ge10^{-6}(V_X+x^2V_Z),&0\le c\le1/5 .
+\end{array}
+\]
+Here $c$ is the tail comparison coefficient of~\cite{cover}.
+Since $x,z\le1$, each line implies $LG\ge W/(4\cdot10^8)$.
+On the triangle $LG\ge W/4000$ by~\cite[Appendix B]{cover} and the
+three-column estimate~\cite{columns} gives $V_XV_Z\le1200^2(LG+W)$.
+
+To convert these inequalities, let $P_t$ denote the binary law of
+signed mean $t$. If $|m|<1$, applying $\ln y\le y-1$ on the positive
+cells gives
+\[
+ D_{\rm nat}(P_t\Vert P_m)
+ \le \sum_{\pm}\frac{(P_t(\pm)-P_m(\pm))^2}{P_m(\pm)}
+ =\frac{(t-m)^2}{1-m^2}.
+\]
+The average divergence from the marginal is $LI_S$, so
+$L(1-m_S^2)I_S\le V_S$. A deterministic marginal has $I_S=0$.
+A column of mass $p$ contributes at most $p$ to the second moment
+of the conditional mean, so empty columns cause no singularity. This observation and continuity of
+entropy at zero preserve the bounds for singular states.
+
+\newpage
+For $z\ge1/5$, use $0\le I_X,I_Z\le1$ to obtain
+\[
+ \begin{aligned}
+  4\cdot10^8G
+    &\ge z^2(1-x^2) I_X+x^2(1-z^2)I_Z\\
+    &\ge (x^2+z^2-2x^2z^2)I_XI_Z\ge \tfrac1{25} I_XI_Z .
+ \end{aligned}
+\]
+The coefficient of $I_XI_Z$ is at least $z^2$ for $z^2\le1/2$.
+Otherwise $s=x^2+z^2\in[1/2,1]$ and it is at least
+$s-s^2/2\ge3/8$. On the triangle $1-m_S^2\ge24/25$ for both settings.
+Thus
+\[
+ L^2 I_Q I_R\le(25/24)^2 V_XV_Z\le1250^2\cdot4001\, LG.
+\]
+Since $L\ge2/3$ by the midpoint bound for the integral of $1/t$ on
+$[1,2]$, $1250^2\cdot4001<10^{10}L$ and hence $G\ge\adv$. Lemma~\ref{disk} and
+$\Pstar=(1+d_*/N^2)/2$ now prove Theorem~\ref{thm}.\hfill$\square$
+
+\section{A state in the added region}\label{sec:example}
+Use the standard bases in setting $Q$. In $R$ use
+$(\ket0\pm\ket1)/\sqrt2$ on the qubit and the three vectors
+$3^{-1/2}\sum_{\ell=0}^2\omega^{j\ell}\ket{\ell}$ on the qutrit,
+where $\omega=e^{2\pi i/3}$ and $0\le j\le2$. The identity
+$1+\omega+\omega^2=0$ gives orthogonality. The squared component
+moduli are $1/2$ and $1/3$, respectively. Set
+\[
+ v=\sqrt{47}\ket{00}+4\ket{11},\qquad
+ u=\ket{02}+\ket{12},\qquad
+ \rho=\tfrac1{85}\big(\ket v\bra v+11\ket u\bra u\big).
+\]
+The vectors are orthogonal, with squared norms $63$ and $2$.
+Hence $\rho$ is positive semidefinite, with eigenvalues $63/85,22/85,0,0,0,0$
+summing to one. The partial transpose on Bob has eigenvalue
+$-4\sqrt{47}/85$ on $\ket{01}-\ket{10}$. Since every separable
+state has positive partial transpose, $\rho$ is entangled. Tracing gives
+\[
+ \rho_A=\frac1{85}\begin{pmatrix}58&11\\11&27\end{pmatrix},\qquad
+ \rho_B=\frac1{85}\operatorname{diag}(47,16,22).
+\]
+Alice's purity is $3/5$ and her ordered biases are $(22/85,31/85)$.
+This point belongs to rectangle 70 alone, outside the earlier selection.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\t in {0/{$Q$ \quad Divide by 85},7.9/{$R$ \quad Divide by 3}}{
+ \node[anchor=west] at (\x,2.52) {\t};
+ \foreach \j in {0,1,2}
+   \node at ({\x+1.8+1.86*\j},1.97) {Bob \j};}
+\foreach \x/\y/\t in {.3/1.32/0,.3/.47/1,8.2/1.32/+,8.2/.47/-}
+ \node at (\x,\y) {$\t$};
+\foreach \x/\y/\t/\c in {1.8/1.32/47/old,3.66/1.32/0/mist,5.52/1.32/11/old,
+ 1.8/.47/0/mist,3.66/.47/16/old,5.52/.47/11/old,
+ 9.7/1.32/t_0/fresh,11.56/1.32/t_1/fresh,13.42/1.32/t_1/fresh,
+ 9.7/.47/1-t_0/mist,11.56/.47/1-t_1/mist,13.42/.47/1-t_1/mist}{
+ \fill[\c] (\x-.90,\y-.399) rectangle (\x+.90,\y+.399);
+ \node at (\x,\y) {$\t$};}
+\end{tikzpicture}
+\end{center}
+\fig{2}{Each row is one of Alice's outcomes. In the Fourier basis each
+column has mass $1/3$. Its upper entry before division is Alice's
+conditional probability $t_j$ of the plus outcome.}
+
+\newpage
+\noindent For Alice's plus outcome and Bob's $j$th Fourier vector,
+the two squared overlap contributions are
+$|\sqrt{47}+4\omega^{-j}|^2/(6\cdot85)$ and
+$22/(3\cdot85)$. Dividing their sum by $1/3$ gives
+\[
+ t_j=\frac{107}{170}+\frac{4\sqrt{47}}{85}\cos(2\pi j/3),\qquad t_2=t_1 .
+\]
+Write $h$ for binary entropy in bits. Conditioning on Bob in both
+tables and using $\det\rho_A=1/5$ gives
+\[
+\begin{aligned}
+ I_Q&=h(58/85)-22/85,\\
+ I_R&=h(107/170)-\tfrac13 h(t_0)-\tfrac23 h(t_1),\\
+ \Iab&=h\big((1+1/\sqrt5)/2\big)+\tfrac{63}{85}h(47/63).
+\end{aligned}
+\]
+In the last line the entropy of the two mixture weights cancels between
+$S(\rho_B)$ and $S(\rho)$. All four zero eigenvalues contribute exactly zero.
+
+\begin{center}
+\begin{tikzpicture}[x=10cm,y=1cm,font=\small]
+\fill[ink] (0,0) rectangle (.642980815,.89);
+\fill[fresh] (.642980815,0) rectangle (.836826424,.89);
+\fill[old] (.836826424,0) rectangle (1.456406792,.89);
+\node[text=white] at (.321,.445) {$I_Q\simeq 0.64298$};
+\node at (.74,.445) {$I_R$};
+\node at (1.145,.445) {$G\simeq 0.61958$};
+\draw[ink] (.74,.89)--(.74,1.08);
+\node[above] at (.74,1.08) {$0.19385$};
+\node[anchor=west] at (0,1.32) {$I_{AB}\simeq 1.45641$ bits};
+\end{tikzpicture}
+\end{center}
+\fig{3}{The information revealed by the two settings leaves a strictly
+positive gap. All four labels are rounded to five decimal places.}
+
+In fact $0.619580367743<G<0.619580367744$ bits. Here is an exact
+recipe for the bounds. Bracket each square root between consecutive
+multiples of $10^{-19}$ by squaring. Evaluate $h$ at the endpoints
+using its monotonicity on either side of $1/2$. After rescaling each
+argument of the logarithm by a power of two into $[1,2]$, use
+$w=(y-1)/(y+1)$ and the geometric tail estimate
+\[
+ 0\le\ln y-2\sum_{j=0}^{21}\frac{w^{2j+1}}{2j+1}
+       \le\frac{2w^{45}}{45(1-w^2)}.
+\]
+The same bounds at $y=2$ convert to bits. The rational calculation in
+\texttt{anc/example.py} also reconstructs the two outcome tables in
+$\mathbb Q(\sqrt{47},\sqrt{-3})$ and checks all six eigenvectors.
+
+\subsection*{How much of the bias plane is covered?}
+The area of $\D$ is $\pi/8$. Slicing the union of the triangle and
+rectangles in either coordinate gives
+\[
+ |\C|= \frac{3\,237\,761\,402\,534\,303}{20\,000\,000\,000\,000\,000}
+ \simeq 0.16188807,\qquad |\C|/|\D|\simeq 41.22\%.
+\]
+These are planar areas. They give no probability for random states.
+For a vertical strip $a\le x\le b$, first merge the
+height intervals. For $[c,d]$ in the merged list, twice its contribution is
+$(d-a)_+^2-(d-b)_+^2-(c-a)_+^2+(c-b)_+^2$, where $u_+=\max(u,0)$.
+
+\newpage
+\section{Scope and verification}
+Zhang and Qian~\cite{zq} give counterexamples in other dimensions and
+sufficient conditions including a uniform qubit outcome distribution.
+The public proof in~\cite{mxym} treats states classical on either
+subsystem. The distinction matters for the example in
+Section~\ref{sec:example}, which is entangled and has two biased settings.
+
+The finite proof in~\cite{cover} reduces the unrestricted inequality
+in these dimensions to fixed analytic comparisons and two decisions
+at each of 1,753 addresses. Each address identifies one rectangle.
+For the result here, the Lean kernel checks both the matrix test and
+the disk test on precisely the following selection.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Family & Earlier verification & This verification & Full table\\
+\midrule
+Bounded & 115 & 246 & 992\\
+Tail & 3 & 7 & 280\\
+Unrestricted & 481 & 481 & 481\\
+\midrule
+Total & 599 & 734 & 1,753\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last family is named for a step in the numerical construction.
+Its 481 rows cover only part of the sector. A proof over the full
+table in Lean still requires the other 1,019 pairs relative to this
+selection. The counts refer to the precise revision cited in~\cite{lean}.
+
+To check a long recurrence $a_{j+1}=F_j(a_j)$ in short blocks,
+the kernel first verifies $a_j=v$ for a proposed intermediate value
+$v$. It checks the next endpoint $w$ by the equality
+$(F_{j+k-1}\circ\cdots\circ F_j)(v)=w$.
+The original order of dyadic rounding is preserved. Subdivisions are
+combined only at siblings of the same node in the recorded tree.
+
+In the \texttt{ExpandedRows} namespace of~\cite{lean}, the theorem
+\texttt{checked} proves both decisions on the stated list and
+\texttt{sharp} gives the coverage equivalence. The final theorem
+\texttt{extended\_product} applies directly to a positive semidefinite
+matrix of trace one and four unitary frames. The checks use Lean~4.19.0
+with the standard logical axioms.
+The planar area and the worked example use the independent rational
+calculations supplied here.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{zq} T.~Zhang and L.~Qian,
+\href{https://arxiv.org/abs/2608.14806v4}{\emph{The complementary quantum correlations conjecture: Counterexamples and sufficient conditions}},
+arXiv:2608.14806v4 (2026).
+\bibitem{mxym} \texttt{mxym}, \href{https://github.com/mxym/math/blob/cd190998fad4e271664234baaafa040c02666a30/research/cqc-five-dimensional-threshold-qubit-qutrit-discord/THREE.md}{\emph{One-sided classicality rules out a qubit--qutrit CQC violation}},
+\href{https://github.com/mxym/math/pull/48}{\texttt{mxym/math}, pull request 48} (2026).
+\bibitem{cover} N.~Abdul-Hadi,
+\href{\base/blob/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/paper/cover.pdf}{\emph{Complementary quantum correlations on a qubit and a qutrit}}, preprint (2026).
+\bibitem{columns} N.~Abdul-Hadi,
+\href{\base/blob/1dcd4b6ccee912103f813e7891138dd353ea1fc8/problems/cqc-2x3/paper/columns.pdf}{\emph{A three-column estimate for complementary quantum correlations}}, preprint (2026).
+\bibitem{purity} N.~Abdul-Hadi,
+\href{\base/blob/b8dde8df5fe3250863b5968401fdd4630470a4e6/problems/cqc-2x3/paper/purity.pdf}{\emph{A purity criterion for complementary correlations on a qubit and a qutrit}}, preprint (2027).
+\bibitem{lean} N.~Abdul-Hadi, \href{\files/extended}{\emph{Lean 4 verification of 734 rectangles}},
+\href{\base/commit/\PIN}{revision \texttt{d3a0948dfe}},
+\href{\base/actions/runs/53183307396}{joint replay} (2027).
+\end{thebibliography}
+\smallskip\noindent\textit{Contributions.} Nazeeh Abdul-Hadi directed the project. OpenAI Codex
+developed the arguments, code and figures in coordinated sessions. The supporting
+session supplied rows 1292--1296, the closed-disk method, the small-bias
+product estimate and several structural reductions.\par}
+\end{document}

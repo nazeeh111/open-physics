@@ -4,7 +4,7 @@
 
 The input is a fixed collection of integers and subdivision trees. The test takes no state, no basis and no continuous parameter. Lean proves that a successful result supplies the rectangle estimates used in the proof. **Certifying that result inside Lean is a separate task.**
 
-**Kernel coverage.** The [larger assembly](Selection.md) verifies both tests at 599 distinct addresses. The [physical application](certificates/CQC/RadialRelease.lean) proves the inequality, equality cases and a test on the qubit marginal. The [equivalence `CheckedSelection.remaining`](certificates/CQC/CheckedSelection.lean) leaves exactly 1,154. The [327-row theorem](CheckedRows.md) and the [26-row subcover](Filled.md) remain available for independent replay.
+**Kernel coverage.** The [larger assembly](Reach.md) verifies both tests at 734 distinct addresses. The [physical application](certificates/extended/CQC/ExpandedRelease.lean) proves the inequality, equality cases and a test on the qubit marginal. The [equivalence `ExpandedRows.remaining`](certificates/extended/CQC/ExpandedRows.lean) leaves exactly 1,019. The [327-row theorem](CheckedRows.md) and the [26-row subcover](Filled.md) remain available for independent replay.
 
 ## What one row means
 
