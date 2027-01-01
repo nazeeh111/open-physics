@@ -224,8 +224,16 @@ def join(temp,pin):
         base.common.build(n,(HERE/"CQC"/(n+".lean")).read_text(),work,lib)
     # Check the support definitions in isolation. The numerical proofs
     # already import them, so they are dependencies of the second replay.
-    if heads:
-        base.imports.audit(work,lib,heads)
+    # SingleTail imports RowIntervals directly. RowParts separately
+    # generates one of the same equation lemmas. Replay SingleTail in
+    # its own dependency environment so that both declarations must
+    # be checked afresh. The auditor rejects every repeat or exclusion.
+    first=[m for m in heads if m=="SingleTail"]
+    rest=[m for m in heads if m!="SingleTail"]
+    require(len(set(first+rest))==len(heads) and set(first+rest)==set(heads),"helper coverage")
+    for group in [first,rest]:
+        if group:
+            base.imports.audit(work,lib,group)
     for n in HELPERS:
         base.common.build(n,(HERE/"CQC"/(n+".lean")).read_text(),work,lib)
     for n in [PAIR,FINAL]:
