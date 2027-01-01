@@ -9,3 +9,5 @@ import QubitCapacity.Monogamy
 import QubitCapacity.Flagged
 import QubitCapacity.Mixture
 import QubitCapacity.PauliFlags
+import QubitCapacity.Feedback
+import QubitCapacity.Boundary
