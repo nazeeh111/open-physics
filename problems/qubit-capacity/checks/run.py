@@ -9,6 +9,7 @@ TASKS = (
     "rails", "goel/three", "goel/precision", "parameters", "monogamy",
     "symmetric", "blocks", "cloner", "large_spin", "ranktwo", "orbits",
     "cut_spectra", "predictors", "degree",
+    "flagged", "reverse_flags", "mixture", "pauli_flags",
 )
 
 

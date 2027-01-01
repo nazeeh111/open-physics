@@ -1,6 +1,6 @@
 # Can two zero-capacity qubit channels transmit together?
 
-[Read the paper](paper/capacity.pdf) · [LaTeX source](paper/capacity.tex) · [Download source archive](paper/capacity-source.tar.gz) · [Lean theorem](checks/goel/Threshold.lean) · [Exact checks](checks/README.md) · [Literature audit](PRIOR.md)
+[Main paper](paper/capacity.pdf) · [Flagged channels](flags/README.md) · [LaTeX source](paper/capacity.tex) · [Download source archive](paper/capacity-source.tar.gz) · [Lean theorem](checks/goel/Threshold.lean) · [Exact checks](checks/README.md) · [Literature audit](PRIOR.md)
 
 A sender has two noisy links. Each accepts one qubit and returns one qubit. Could using the links together transmit unknown quantum states at a positive rate when neither link can do so alone?
 
@@ -40,7 +40,7 @@ python3 -B problems/qubit-capacity/checks/rails.py
 
 This reconstructs the matrices, checks both Sylvester equations exactly and tests the boundary and negative controls. Look for the two fractions above and `All sparse equations and negative controls passed.`
 
-[Run all 14 finite checks](checks/README.md) · [Rebuild the operational proof](checks/goel/README.md) · [Check the local Lean library](lean/README.md)
+[Run all 18 finite checks](checks/README.md) · [Rebuild the operational proof](checks/goel/README.md) · [Check the local Lean library](lean/README.md)
 
 ## What a resolution would take
 
@@ -54,7 +54,15 @@ Consequently any one of the following would suffice for a **yes** answer.
 
 A **no** answer requires ruling out the entire class. Even proving positive solo capacity for every depolarizing channel below one quarter would leave the other Pauli distributions.
 
-## Four routes through the paper
+## When a third output level changes the answer
+
+A separate loss flag lets us ask two questions with exact answers. How much loss rules out communication with every antidegradable helper? How much lets the environment reproduce the receiver? For a depolarized qubit with $t=4/5$ the cutoffs are **$13/48$ and $2/7$**, respectively. Between them even private transmission vanishes with those helpers, yet the channel admits no second equal receiver.
+
+[Read the 18-page companion paper](flags/thresholds.pdf) · [See the two curves and reproduce the cutoffs](flags/README.md)
+
+The proof also gives a closed formula after arbitrary Pauli noise and a one-variable test for any finite flagged mixture of depolarizing channels. The visible flag makes the output three-dimensional in the qubit example. The original pair has only two levels at each output.
+
+## Four routes through the main paper
 
 | Question | Result and scope |
 |---|---|

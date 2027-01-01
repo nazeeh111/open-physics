@@ -54,7 +54,7 @@ The proposed spatial four-body proof is open for review. Lean verifies the mecha
 
 At **24.365% total Pauli error**, the depolarizing link can transmit quantum information when paired with half-amplitude damping. The damping link has zero capacity alone. If the depolarizing link does too, this pair answers the question. [Lean verifies the joint threshold](problems/qubit-capacity/checks/goel/Threshold.lean) and isolates the missing solo inequality.
 
-[Research paper](problems/qubit-capacity/paper/capacity.pdf) · [Reproduce the two tests](problems/qubit-capacity/checks/README.md) · [Formal coverage](problems/qubit-capacity/lean/README.md) · [Literature audit](problems/qubit-capacity/PRIOR.md)
+[Main paper](problems/qubit-capacity/paper/capacity.pdf) · [Two thresholds with a visible loss flag](problems/qubit-capacity/flags/) · [Exact checks](problems/qubit-capacity/checks/README.md) · [Formal coverage](problems/qubit-capacity/lean/README.md) · [Literature audit](problems/qubit-capacity/PRIOR.md)
 
 ---
 

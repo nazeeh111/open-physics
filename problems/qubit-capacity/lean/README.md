@@ -13,12 +13,15 @@ lake env lean -DwarningAsError=true Acceptance.lean > audit-output.txt
 python3 -B audit.py audit-output.txt
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the built library, exercises concrete and parameterized claims and prints the axioms of 152 named declarations. The [audit](audit.py) checks every name, rejects duplicates and permits only `propext`, `Classical.choice` and `Quot.sound`. [axioms.txt](axioms.txt) is the local reference output. Rebuild before auditing a changed proof. No project axiom, admission or native proof shortcut is required.
+[Acceptance.lean](Acceptance.lean) imports the built library, exercises concrete and parameterized claims and prints the axioms of 293 named declarations. The [audit](audit.py) checks every name, rejects duplicates and permits only `propext`, `Classical.choice` and `Quot.sound`. [axioms.txt](axioms.txt) is the local reference output. Rebuild before auditing a changed proof. No project axiom, admission or native proof shortcut is required.
 
 ## Boundaries
 
 | Source | What the kernel checks |
 |---|---|
+| [Flagged](QubitCapacity/Flagged.lean) | The moment coefficients, nonnegative slack, strict separation and two exact erasure cutoffs in the [companion paper](../flags/thresholds.pdf). |
+| [Mixture](QubitCapacity/Mixture.lean) | The piecewise greatest lower bound for one multiplier, common scalar transition family, finite-mixture reduction, two quadratic maxima, qubit criterion and exact qutrit sign change. The operator reduction is a written argument. |
+| [PauliFlags](QubitCapacity/PauliFlags.lean) | Scalar Gram and projection identities, positive denominators, contact equations, low ranks, strict erasure interval and depolarizing specialization. The quantum maps, extension test and general capacity implications are in the paper. |
 | [Rail](QubitCapacity/Rail.lean) | The Pauli and damping maps on real matrix units, two normalized vectors, Sylvester solution, quadratic inequality, exact excess and the physical two-pair indexing including the spectator. The separate operational proof transports this to complex Kraus channels. |
 | [Six](QubitCapacity/Six.lean) | The two independent erasure routes, normalized pole and tangent, reduced matrix equations and exact sign. [The operational proof](../checks/goel/AllDepolarizing.lean) verifies their physical realization by six damping uses. The general nonunital reduction is proved in the paper. |
 | [Shell](QubitCapacity/Shell.lean) | The uniform laws, exact adjacency coupling, moments and uniform bound in nats. The general functional result takes flag data processing and Pauli invariance as explicit hypotheses. Their quantum interpretation is proved on paper. |
