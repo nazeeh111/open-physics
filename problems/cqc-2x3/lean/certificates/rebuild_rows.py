@@ -39,7 +39,11 @@ def check(dest, data):
     for name in data["proofs"]:
         need.add(int(ledger.MODULE.fullmatch(name)[2]))
     require(sorted(batch.remaining_rows.DONE) == data["earlier"], "earlier rows")
-    require(need.isdisjoint(batch.PARTNER | batch.remaining_rows.DONE), "overlap")
+    require(need.isdisjoint(batch.remaining_rows.DONE), "overlap")
+    for i in need & batch.PARTNER:
+        require(i in data["pairs"] and all(
+            data["proofs"][f"Proof{s}{i:04d}"]["job"] == "bridge"
+            for s in ("Disk","Matrix")), "bridge credit")
     # Cross-check the physical rectangle boundaries in the paper.
     edges = [2500,2625,2750,2875,3000,3125,3250,3500,3750,4000]
     for i,(a,b) in enumerate(zip(edges,edges[1:]),1306):
