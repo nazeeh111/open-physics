@@ -2,6 +2,8 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+**[Can a magnet remember a qubit?](problems/quantum-magnet/README.md)** A four-spin Ising ring relaxes 552 times more slowly than a tetrahedral memory in a [matched test](problems/quantum-magnet/paper/criterion.pdf#page=19). Yet at time 40 the tetrahedron recovers a Bell overlap of 0.992586 while every ring readout scores at most one half plus $3.19\times10^{-18}$. The [main preprint](problems/quantum-magnet/paper/screening.pdf) gives a polynomial lifetime bound for periodic three-dimensional commuting Pauli crystals under specified thermal noise. The general question remains open.
+
 ## Can a wave through thousands of cells improve the Weaire–Phelan foam?
 
 **[Kelvin Atlas](https://nazeeh111.github.io/open-physics/)** · [Kelvin’s problem](problems/kelvin/README.md) · [What the proofs assume](problems/kelvin/references/jeong.md)
@@ -24,9 +26,11 @@ A wave can hide from every test on a single repeating block. A [conditional stab
 
 The first **19 derivatives** of inertia vanish exactly at the start of this orbit. One edge shrinks by **12.07%**. The twentieth derivative gives away the change. Two independent interval calculations certify that inertia increases throughout the animation.
 
-The spatial four-body manuscript is open for review. Lean verifies the mechanical reductions, a bound on how long a tetrahedron can remain nearly regular, and a polynomial test for changing inertia. The full algebraic argument awaits independent verification.
+**How many measurements would catch it?** For every $N\ge3$, a [second manuscript](problems/saari/paper/contact.pdf) constructs nonconstant orbits with zero angular momentum and exactly the same inertia at any $4N-6$ prescribed times. In the [five-body example](problems/saari/checks/contact/README.md) one edge more than triples while relative inertia changes by less than $10^{-20}$.
 
-[Illustrated guide](problems/saari/paper/inertia.pdf) · [Technical paper](problems/saari/paper/saari-four.pdf) · [Proof map](problems/saari/notes/geometry/README.md) · [Lean 4](problems/saari/lean/README.md) · [Replay the checks](problems/saari/VERIFY.md)
+The proposed spatial four-body proof is open for review. Lean verifies the mechanical reductions, a polynomial test for changing inertia and a [four-group obstruction](problems/saari/notes/clusters/centers.md) for any finite body count. The full algebraic proof still needs independent verification.
+
+[Illustrated guide](problems/saari/paper/inertia.pdf) · [Four-body paper](problems/saari/paper/saari-four.pdf) · [Proof map](problems/saari/notes/geometry/README.md) · [Lean 4](problems/saari/lean/README.md) · [Replay the checks](problems/saari/VERIFY.md)
 
 ---
 
@@ -69,6 +73,8 @@ With [many factors and real roots](problems/parallel-qsp/tradeoffs/manyreal/many
 [Results and limits](problems/parallel-qsp/tradeoffs/README.md) · [Factorizer and certificates](problems/parallel-qsp/tradeoffs/software/README.md) · [Formal bounds](problems/parallel-qsp/tradeoffs/bridge/README.md) · [LaTeX and data](problems/parallel-qsp/tradeoffs/paper/arxiv/tradeoffs.tar.gz)
 
 [Parallel quantum signal processing](problems/parallel-qsp/) has a polynomial bound for one exact product at any fixed width. At two threads the [lower family](problems/parallel-qsp/paper/endpoints.pdf) costs about $3.68343\sqrt D$. The [strip theorem](problems/parallel-qsp/paper/packets.pdf#page=11) proves this constant is sharp if at most five amplitude roots lie outside $|\Re z|\le1/\sqrt2$. A [short optimality test](problems/parallel-qsp/packets/) certifies selected inputs with up to 2,048 distinct locations. For arbitrary roots the exponent remains between $1/2$ and $1-a$ for an absolute $a>0$.
+
+When absolute imaginary parts vary with a fixed slope limit below one over the interval, the [worst two-factor exponent stays at one half](problems/parallel-qsp/paper/lift.pdf). A [Lean proof](problems/parallel-qsp/lean/PQSP/Heat.lean) covers the exact optimum for a paired family. On a [degree-4,092 heat filter](problems/parallel-qsp/lift/) the best split cuts the ideal trial rule from 204,945 to 80,593. A positive mixture of powers needs 73,780 under the same rule.
 
 For roots on the interval, the [worst two-thread exponent is one half](problems/parallel-qsp/paper/angles.pdf), even with arbitrary multiplicities and gaps. The proof gives $D^{1/2+o(1)}$, leaving the constant-factor question open. The [near-end filters](problems/parallel-qsp/edges/) show why minimizing one derivative can give the wrong answer.
 
@@ -236,6 +242,14 @@ A [joint spectral bound](problems/cqc-2x3/paper/tail.pdf) proves the sign at joi
 
 [P2 · Statement](RESEARCH_PLAN.md#p2) · [Proofs and scope](problems/cqc-2x3/README.md) · [Exact checks](problems/cqc-2x3/checks/README.md) · [Lean 4 coverage](problems/cqc-2x3/lean/README.md) · [LaTeX and certificates](problems/cqc-2x3/paper/arxiv/complementary.tar.gz) · [Uniform bound and certificates](problems/cqc-2x3/paper/arxiv/biases.tar.gz) · [Mixed moments and certificates](problems/cqc-2x3/paper/arxiv/moments.tar.gz) · [Qutrit marginal proofs and checks](problems/cqc-2x3/paper/arxiv/marginal.tar.gz) · [One nearly uniform readout](problems/cqc-2x3/paper/arxiv/balance.tar.gz) · [Weighted information bounds](problems/cqc-2x3/paper/arxiv/hidden.tar.gz) · [Spectral test and examples](problems/cqc-2x3/paper/arxiv/separation.tar.gz) · [Complex squares and certificates](problems/cqc-2x3/paper/arxiv/square.tar.gz) · [Qutrit planes and checks](problems/cqc-2x3/paper/arxiv/twin.tar.gz) · [Odd trials and certificates](problems/cqc-2x3/paper/arxiv/odd.tar.gz) · [Fourth-power bound and certificates](problems/cqc-2x3/paper/arxiv/rotation.tar.gz) · [Binary mixing and orientations](problems/cqc-2x3/paper/arxiv/flag.tar.gz) · [Joint spectral bound](problems/cqc-2x3/paper/arxiv/tail.tar.gz) · [Purification bound](problems/cqc-2x3/paper/arxiv/lift.tar.gz)
 
+## How few rays force a Kochen–Specker contradiction?
+
+In three dimensions, try to mark exactly one ray in every orthogonal triple while never marking a perpendicular pair. The [six-case proof](problems/kochen-specker/UPPER.md) shows why the 31 rays of Conway and Kochen defeat every attempt.
+
+The independent calculation here rules out sets through 25 rays. **The unrestricted minimum remains open between 26 and 31.** The [audit of the provisional bound of 29](problems/kochen-specker/AUDIT.md) separates the checked graphs from the question of whether the search covered every possibility.
+
+[Results and diagram](problems/kochen-specker/README.md) · [Proof through 25](problems/kochen-specker/LOWER.md) · [Reproduce the checks](problems/kochen-specker/RUN.md)
+
 ## Research queue
 
 - [P4 · Universal saddle-center birth of cycler families](RESEARCH_PLAN.md#p4)
@@ -260,6 +274,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
+- [Quantum magnet](problems/quantum-magnet/README.md) studies passive quantum memory in three dimensions, with [reproducible simulations](problems/quantum-magnet/REPRODUCE.md), proof files and arXiv source bundles.
 - [`problems/kelvin/`](problems/kelvin/README.md) holds Kelvin Atlas, the all-frequency comparison, finite-perimeter bounds and reproducible certificates.
 - [Saari’s conjecture](problems/saari/README.md) includes the proposed spatial four-body proof, a validated near miss, exact algebraic calculations and Lean 4 theorems.
 - [`problems/qubit-capacity/`](problems/qubit-capacity/) covers qubit superactivation, fixed error weights, the exact damping-pair threshold and the remaining solo question.
@@ -272,6 +287,7 @@ The public arguments below cover the stated questions. The links distinguish the
 - `problems/seven-qubit-qutrit/` holds the necessary conditions, sharp deletion theorem, exact certificates and formal proofs.
 - `problems/two-copy-cloning/` holds the unrestricted bounds, restricted optima, strategies and formal checks.
 - `problems/yang-mills-existence-mass-gap/` holds the manuscripts, numerical checks and Lean scope for the Yang–Mills investigation.
+- [Kochen–Specker sets](problems/kochen-specker/README.md) include an illustrated 31-ray proof, certified exclusions and exact results for restricted families.
 - `RESEARCH_PLAN.md` records the target index and the status of each investigation.
 
 Each claim is tied to a paper, a script or a certificate. The problem README states what remains open.

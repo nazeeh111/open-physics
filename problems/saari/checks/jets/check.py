@@ -167,15 +167,15 @@ def centered_square(mass, vectors):
     return total / sum(mass)
 
 
-def expand(mass, pos, vel, degree):
+def expand(mass, pos, vel, degree, *, pairs=PAIRS):
     """Ordinary Taylor coefficients of positions to degree+2 and U to degree."""
     positions = [pos, vel]
     potential = []
-    history = {pair: ([], [], []) for pair in PAIRS}
+    history = {pair: ([], [], []) for pair in pairs}
     for n in range(degree + 1):
         acc = [[0, 0, 0] for _ in mass]
         u = 0
-        for i, j in PAIRS:
+        for i, j in pairs:
             # d is the difference vector, s its squared norm, b = s^(-3/2).
             d, s, b = history[i, j]
             d.append(diff(positions[n][i], positions[n][j]))

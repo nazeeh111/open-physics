@@ -41,6 +41,8 @@ The listed result folders are defaults for new work. Existing folders containing
 
 **Current work.** [The spatial four-body manuscript](problems/saari/paper/saari-four.pdf) proposes a proof for four arbitrary positive masses. Its complex boundary and pole arguments require independent review. [Lean 4](problems/saari/lean/README.md) covers the mechanical reductions, the 1.237 shell obstruction and two polynomial criteria. The unrestricted question remains open here for five or more bodies. The [validated examples](problems/saari/checks/jets/finite-jets.md) change shape and pass nineteen derivative tests before inertia changes at order twenty.
 
+**Arbitrary body counts.** [Long contact and force bounds](problems/saari/paper/contact.pdf) constructs actual motions with vanishing inertia derivatives through order $4N-7$ at zero angular momentum for each $N\ge3$. A separate estimate excludes a neighborhood of the minimum normalized potential for $N\ge4$. [Lean](problems/saari/lean/Saari/Clusters.lean) verifies the near-equidistance obstruction for the centers of four tight groups. Both [numerical examples](problems/saari/checks/contact/README.md) have provably nonconstant inertia.
+
 [Project](problems/saari/README.md) · [Illustrated guide](problems/saari/paper/inertia.pdf) · [Prior research](problems/saari/PRIOR.md) · [Proof map](problems/saari/notes/geometry/README.md) · [Verification](problems/saari/VERIFY.md)
 
 <a id="kelvin"></a>
@@ -68,6 +70,8 @@ The [fifth preprint](problems/parallel-qsp/paper/stability.pdf) proves a worst-c
 The [sixth preprint](problems/parallel-qsp/paper/windows.pdf) gives $D^{11/13+o(1)}$ if the number $r$ of distinct sites or [markers](problems/parallel-qsp/markers/) satisfies $\log r=o(\sqrt{\log D})$. With roots also bounded away from both ends, it gives $D^{1/2+o(1)}$. The [eleven Gaussian cases](problems/parallel-qsp/reflection/) have certified minimizing splits through degree 108. In the largest case the trial guarantee favors direct factorization over all signed parallel Chebyshev words, and a mixed schedule allowing serial contractions does better still.
 
 **How should repeated roots be split?** The [Chebyshev paper](problems/parallel-qsp/paper/powers.pdf) treats $T_m^{2p}$ at even order $m$ with odd $p$. Its optimal product of norms exceeds $4.789267949\ldots$ by order $m^{-2}+p^{-1/2}$. The triangular split becomes optimal on the full interval at scale $m^4$. There is also an exact signed comparison at the same cap for $p\ge7$. [Certificates and replay](problems/parallel-qsp/powers/)
+
+**Which varying complex heights are covered?** The [height theorem](problems/parallel-qsp/paper/lift.pdf) gives the sharp two-thread power for a Lipschitz graph of absolute imaginary parts with constant below one. It also permits independently shrinking those heights by subpower factors. The [20 exact choices](problems/parallel-qsp/lift/) include a paired heat family and an example with unit cost outside the sufficient condition. A local classification via the thin obstacle problem applies to all root lists. Obtaining a single global assignment there remains open, as does a uniform constant multiplying the square root.
 
 **What if every root lies on the interval?** The [one-half exponent](problems/parallel-qsp/paper/angles.pdf) gives $D^{1/2+o(1)}$ without a spacing assumption, including angular heights at most $D^{-1+o(1)}$. It leaves open both the absolute square-root bound and the sharp power with arbitrary heights. The [slope calculation](problems/parallel-qsp/edges/) gives relative bounds on the log cost for centered, two-sided filters near the endpoints. The [independent example](problems/parallel-qsp/software/edge_eight.py) rules out exact slope minimization as a general solution for these filters.
 
@@ -110,6 +114,12 @@ The original paper already gave polynomial measurement bounds via sums of basis 
 **Additional question, 20 December 2026.** [Qingyun Qian’s exact formulation](https://github.com/OpenRSI-Foundation/physics-commons/issues/4138) asks which Laurent polynomials $P$ occur at a prescribed length in the single-qubit model of [Ito et al., §5](https://arxiv.org/abs/2410.02332). The input omits the other entry.
 
 Physics Commons closed the proposal on 21 December 2026. [Schuture’s review](https://github.com/OpenRSI-Foundation/physics-commons/issues/4138#issuecomment-7920076756) gives the finite reduction to divisors and specified-pair tests. The [preprint](problems/multivariable-qsp/paper/projection.pdf) fixes the shift and proves a sharp bound on the candidate list. It gives exact recovery for algebraic inputs and an obstruction that excludes all partners of one norm-completable polynomial. The [Lean proofs](problems/multivariable-qsp/lean/README.md) establish the single-entry equivalence by both greedy reduction and an independent branching search. They also verify the norm identity and impossibility at every length for the bidegree $(2,2)$ example. The [solver and verifier](problems/multivariable-qsp/checks/README.md) implement the smaller list and replay its certificates. The separate request in [A48](https://open-quantum-problems.vercel.app/p/A48) for a nonalgorithmic description of all pairs remains open here. [Statement comparison and credits](problems/multivariable-qsp/PRIOR.md).
+
+## Minimum real Kochen–Specker sets in three dimensions
+
+Find the smallest family of distinct lines through the origin that admits no choice of exactly one line from every orthogonal triple with at most one chosen line in each perpendicular pair. Count opposite directions once.
+
+The [proofs and checks](problems/kochen-specker/README.md) give independent bounds of 26 and 31. The [audit](problems/kochen-specker/AUDIT.md) explains why verifying individual obstructions does not certify the entire search. A resolution needs both an exact construction and complete exclusions at every smaller order.
 
 ## External proof review
 

@@ -8,9 +8,13 @@ Run from the directory containing this file. With the repository checked out, th
 python3 -IB checks/angles.py
 python3 -IB checks/collars.py
 python3 -IB checks/cuts.py
+python3 -IB checks/complex.py
+python3 -IB checks/cooling.py
 ```
 
 Use Python 3.11 or later. The first script checks the Gaussian extremizers by exact rational Gram–Schmidt calculations, exercises a set of finite laws, and compares both spatial orders numerically. The second uses integer weights to bound a noisy prediction on a time circle. It should report a **negative** determinant near −0.058594 for the coarse two-by-two reflection matrix. This deliberate failure illustrates the need for two different cuts. The third script reuses the integrated four-dimensional order-two transfer and tests a non-symmetric mark in both directions. It also includes a separate SU(2) quadrature example. The [original Wilson check](checks/probes.py) is separate.
+
+The last two scripts check the complex-time obstruction and the volume exponent calculation. The [binomial example](evidence/tests/complex.log) has a gap of one but strong growth with the imaginary time range. The [thermal example](evidence/tests/cooling.log) verifies the sign on an order-two Wilson transfer by integer powers, and separately compares free oscillators with the analytic asymptotic.
 
 ## Run the calculation suite
 

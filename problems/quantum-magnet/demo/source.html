@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Thermal stability of a quantum memory · Interactive figures</title>
+<style>
+*{box-sizing:border-box}
+:root{font:18px/1.48 Georgia,"Times New Roman",serif;color:#151515;background:white;font-variant-numeric:tabular-nums;accent-color:#151515}
+body{max-width:1112px;margin:0 auto;padding:32px 40px 40px}
+h1,h2,p,figure,figcaption{margin:0}
+h1,h2{font-weight:400;line-height:1.18}
+h1{font-size:clamp(28px,3.4vw,40px);text-align:center;margin:4px 0 20px}
+h2{font-size:clamp(24px,2.4vw,30px);margin-bottom:8px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+nav,.controls,label,button,select,footer,output,table{font:14px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;border-top:1.5px solid;border-bottom:1px solid;margin-bottom:28px}
+button,select{padding:6px 12px;background:white;border:1px solid #999;color:#171717;border-radius:2px;cursor:pointer;min-height:36px}
+button:hover,select:hover{background:#eee;border-color:#151515}
+nav button{flex:auto;border:0;border-radius:0;padding:12px;white-space:nowrap}
+nav button[aria-pressed=true]{background:#191919;color:white}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px dashed;outline-offset:3px}
+main{min-height:490px}
+section[hidden]{display:none}
+.lead{max-width:86ch;color:#303030;margin-bottom:20px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(236px,27%);gap:32px;align-items:start}
+figure,aside{min-width:0}
+svg{display:block;max-width:100%;height:auto}
+svg text{fill:#202020;font-family:Georgia,"Times New Roman",serif;font-size:16px;font-variant-numeric:tabular-nums}
+svg .tick{font:13px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+svg .sub{font-size:14px;fill:#505050}
+svg line,svg path{vector-effect:non-scaling-stroke}
+figcaption,.note{font-size:16px;line-height:1.44;color:#363636}
+figcaption{margin:12px 0 4px;padding-top:12px;border-top:1px solid #bbb}
+aside{border-left:1px solid #b7b7b7;padding-left:24px}
+.controls{display:grid;gap:16px;margin-bottom:16px}
+label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px}
+input[type=range]{grid-column:1/-1;display:block;min-width:0;width:100%;margin:0;height:24px;cursor:pointer}
+output{font-weight:600;white-space:nowrap}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row>button{flex:1;min-width:max-content}
+.reading{margin:12px 0;border-top:1px solid #888;padding-top:12px;display:grid;gap:4px}
+.reading .value{font-size:29px;line-height:1.16;overflow-wrap:anywhere}
+.reading .subtle{font:14px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#444}
+.note{margin-top:12px}
+.formula{font-family:"Times New Roman",serif;text-align:center;margin:16px 0;font-size:20px}
+footer{display:flex;gap:12px 24px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid;color:#454545;padding:16px 0;margin-top:32px}
+footer div{display:flex;gap:16px;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+th,td{padding:8px 4px;text-align:right;border-bottom:1px solid #cecece}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500}
+.initialMaps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.initialMaps div{text-align:center;font-size:16px}
+.initialMaps canvas{width:100%;height:auto;border:1px solid #888;image-rendering:pixelated;display:block;margin-bottom:8px}
+#projection{cursor:grab;touch-action:pan-y}
+#projection:active{cursor:grabbing}
+#pathGrid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(108px,1fr);align-items:center;gap:12px}
+#traceKey{font-size:16px}
+#traceKey div{margin:0 0 12px}
+#traceKey b{font-weight:400;font-size:24px;display:block}
+#controlsT{margin-top:16px}
+@media(max-width:760px){
+ body{padding:20px 16px}nav{gap:0;display:grid;grid-template-columns:repeat(2,1fr);margin-bottom:24px}
+ nav button{font-size:13px;padding:8px 4px}nav button:last-child{grid-column:span 2}
+ .cols{grid-template-columns:1fr;gap:20px}
+ aside{border-left:none;padding:0;border-top:1px solid;padding-top:16px}
+ .controls{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px 20px}
+ .initialMaps{gap:8px}.initialMaps div{font-size:14px}
+ #traceKey{font-size:14px}#traceKey b{font-size:20px}
+ .lead{font-size:17px}
+}
+#match figure{max-width:900px;margin:auto}
+#match table{font-size:clamp(11px,2.75vw,14px)}
+#match td,#match th{padding:6px 2px}
+@media(max-width:470px){#match td:first-child{max-width:68px;overflow-wrap:anywhere}#pathGrid{grid-template-columns:1fr}#traceKey{display:flex;gap:16px}#traceKey div{flex:1}}
+@media print{body{padding:0}nav,button,footer,.controls{display:none}section[hidden],section{display:block;break-before:page}section:first-child{break-before:auto}.cols{display:block}aside{border:none;padding:0}svg{max-height:420px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Thermal stability of a quantum memory</h1>
+<nav aria-label="Choose an interactive figure">
+<button data-page="strip" aria-pressed="true">1 &nbsp; Thermal screening</button>
+<button data-page="path" aria-pressed="false">2 &nbsp; A logical error</button>
+<button data-page="order" aria-pressed="false">3 &nbsp; Ordered planes</button>
+<button data-page="cool" aria-pressed="false">4 &nbsp; Bell fidelity</button>
+<button data-page="cuts" aria-pressed="false">5 &nbsp; Damaged strips</button>
+<button data-page="match" aria-pressed="false">6 &nbsp; Magnet or qubit?</button>
+<button data-page="reversal" aria-pressed="false">7 &nbsp; Field reversal</button>
+</nav>
+</header>
+<noscript>Enable JavaScript to explore the figures. The papers linked below include static figures and proofs.</noscript>
+<main>
+<section id="strip">
+<h2>How a row of defects can spread through a strip</h2>
+<p class="lead">Two arrangements can have the same parity in every column. Move the cut to exchange whole columns. Counting both arrangements together removes a large probability penalty from the proof.</p>
+<div class="cols">
+<figure>
+<svg id="screen" viewBox="0 0 704 384" role="img" aria-label="Two profiles with the same column parity exchanging columns at a vertical cut"></svg>
+<figcaption><b>Figure 1.</b> A dot is a virtual defect. Black squares mark odd columns. The pair always contains the same total number of dots, so the product of the two weights stays fixed. The second profile is a counting device. It is never prepared in the material.</figcaption>
+</figure>
+<aside>
+<div class="controls">
+<label>Cut position <output id="cutOut"></output><input id="cut" type="range" value="12" min="0" max="32"></label>
+<label>Strip height <output id="heightOut"></output><input id="height" type="range" value="10" min="2" max="18"></label>
+<label>Inverse temperature βΔ <output id="betaOut"></output><input id="beta" type="range" value="1.2" min="0.2" max="3" step=".1"></label>
+<div class="row"><button id="newStrip">Resample profile</button></div>
+</div>
+<div class="reading" aria-live="polite"><span class="subtle">Largest relative parity error</span><span class="value" id="bias"></span></div>
+<p class="note" id="needed"></p>
+<div class="formula">(1 + tanh(βΔ/2)<sup>h</sup>)<sup>32</sup> − 1</div>
+<p class="note">This special case has independent binary defects of cost Δ. The general proof extracts independent variables from correlated thermal weights.</p>
+</aside>
+</div>
+</section>
+<section id="path" hidden>
+<h2>A logical error with no defects left behind</h2>
+<p class="lead">Follow one sequence of single-spin flips in Haah’s cubic code. The final error commutes with every check but changes encoded information. Drag the lattice horizontally to turn it.</p>
+<div class="cols">
+<figure>
+<div id="pathGrid"><svg id="projection" viewBox="0 0 450 356" role="img" aria-label="Rotatable cubic lattice of violated checks"></svg>
+<div id="traceKey">
+<div><b id="pathWeight"></b>flipped qubits</div>
+<div><b id="pathCost"></b>violated checks</div>
+<div><b id="pathPeak"></b>peak on path</div>
+<div id="pathResult"></div>
+</div></div>
+<svg id="history" viewBox="0 0 704 106" role="img" aria-label="Number of violated checks across the whole sequence"></svg>
+<figcaption><b>Figure 2.</b> A black sphere marks a violated <i>Z</i> check and a ring marks a check changed in the latest step. Opposite faces are identified. Each step applies one <i>X</i> flip. This path comes from elimination and routing before thermal redistribution. Its length and peak alone cannot predict storage time.</figcaption>
+</figure>
+<aside>
+<div class="controls">
+<label>Side length <select id="size"></select></label>
+<label>Step <output id="stepOut"></output><input type="range" id="step" min="0" max="100" value="0"></label>
+<div class="row"><button id="start">Start</button><button id="peak">Peak</button><button id="finish">End</button></div>
+<div class="row"><button id="play">Play to end</button></div>
+<label>View angle <output id="angleOut"></output><input type="range" id="angle" min="-180" max="180" value="32"></label>
+</div>
+<div class="reading"><span class="subtle" id="system"></span><span class="value" id="logical"></span></div>
+<p class="note">The endpoint was reduced against the stabilizer span over the binary field. Its remainder is nonzero. The displayed defect count comes directly from the recorded flips.</p>
+<p class="note" id="lastflip"></p>
+</aside>
+</div>
+</section>
+<section id="order" hidden>
+<h2>When ordered planes draw a hierarchy</h2>
+<p class="lead">Five Ising systems read out whether one coordinate is divisible by a higher power of two than another. The signs are written at initialization. Heat can corrupt this spatial pattern.</p>
+<div class="cols">
+<figure>
+<div class="initialMaps">
+<div><canvas id="target" width="64" height="64" aria-label="Initial comparison field"></canvas>Initial signs</div>
+<div><canvas id="current" width="64" height="64" aria-label="Comparison field after thermal updates"></canvas>After heating</div>
+<div><canvas id="damage" width="64" height="64" aria-label="Sites whose comparison differs from the initial field"></canvas>Changed sites</div>
+</div>
+<figcaption><b>Figure 3.</b> In the first two panels black means equal levels, gray and white the two strict orders. The last panel marks each incorrect comparison in black. The plotted slice has 64 × 64 sites. Each frame comes from a recorded heat-bath run.</figcaption>
+<table><thead><tr><th>βJ</th><th>Changed after 40 sweeps</th><th>Fraction</th></tr></thead><tbody id="historyT"></tbody></table>
+</figure>
+<aside>
+<div class="controls" id="controlsT">
+<label>Inverse temperature βJ <select id="betaT"></select></label>
+<label>Sweeps <output id="sweepOut"></output><input type="range" min="0" max="4" value="4" id="sweep"></label>
+</div>
+<div class="reading"><span class="subtle">Incorrect comparisons</span><span class="value" id="countT"></span></div>
+<p class="note" id="planes"></p>
+<p class="note">These are classical simulations. Applying local Hadamard gates according to the pattern only changes the basis of the cubic code. It cannot supply the missing quantum protection.</p>
+</aside></div>
+</section>
+<section id="cool" hidden>
+<h2>How long does a recovered qubit stay entangled?</h2>
+<p class="lead">Encode half a Bell pair and isolate the other half. Both four-spin models have the same incident spectral-width budget and independent thermal noise on all three Pauli axes. Readout happens once, at the end.</p>
+<div class="cols">
+<figure>
+<svg id="fidelity" viewBox="0 0 704 354" role="img" aria-label="Recovered Bell fidelity versus logarithmic storage time for the tetrahedron, pair exchange and a bare qubit"></svg>
+<figcaption><b>Figure 4.</b> All three curves use exact finite-system formulas. The upper horizontal guide marks 90% fidelity. A recovered overlap above one half certifies entanglement. Falling below that witness alone does not prove separability.</figcaption>
+<table><thead><tr><th>Model</th><th>Bell overlap</th><th>Time to 90%</th></tr></thead><tbody id="scores"></tbody></table>
+</figure>
+<aside>
+<div class="controls">
+<label>Inverse temperature βJ <output id="coldOut"></output><input id="cold" type="range" min="0" max="30" value="16" step=".25"></label>
+<label>Storage time <output id="timeOut"></output><input id="duration" type="range" min="-2" max="7" value="1.6020599913279625" step="any"></label>
+<div class="row"><button id="reset">βJ = 16, t = 40</button></div>
+</div>
+<div class="reading"><span class="subtle">Four three-body terms</span><span class="value" id="fe"></span></div>
+<p class="note" id="gainfoot"></p>
+<p class="note">Each spin has one attempt per axis per unit time. The time unit has no calibration in seconds. Cooling four spins is a different limit from increasing the volume at fixed temperature.</p>
+</aside>
+</div>
+</section>
+<section id="cuts" hidden>
+<h2>How many cuts survive the damage?</h2>
+<p class="lead">Travel from the top row to the bottom, moving at most one column sideways per step. The side edges wrap around. Each black dot belongs to the selected cut. Every possible route must touch that cut, even when every row has some damage.</p>
+<div class="cols">
+<figure>
+<svg id="damageGraph" viewBox="0 0 704 410" role="group" tabindex="0" aria-label="Interactive strip. Use arrow keys to move, then press Space to toggle a site."></svg>
+<figcaption><b>Figure 5.</b> Crosses mark unusable sites. The dashed line follows one path with the fewest usable sites. To find a cut, label each site by the minimum number of usable sites needed to reach it. A path can raise its label by at most one and only at a usable site. All usable sites of the selected label therefore meet every crossing path together.</figcaption>
+</figure>
+<aside>
+<div class="controls">
+<label>Show cut <output id="cutLevel"></output><input type="range" min="1" value="3" max="6" id="depth"></label>
+<div class="row"><button id="punch">Open a gap</button><button id="recover">Restore</button></div>
+<div class="row"><button id="clean">Clear damage</button></div>
+</div>
+<div class="reading" aria-live="polite"><span class="subtle">Disjoint cuts of usable sites</span><span id="totalCuts" class="value"></span></div>
+<p class="note" id="passes"></p>
+<p class="note">Click any site to change it. With the diagram focused, use the arrow keys and Space.</p>
+<p class="note">This diagram tests a sufficient geometric condition. A failed test gives no evidence that a qubit can survive.</p>
+</aside>
+</div>
+</section>
+<section id="match" hidden>
+<h2>Which sample remembers a qubit?</h2>
+<p class="lead">A slow relaxation rate can mean that only a classical bit survives. Compare four spins with Ising bonds on a ring against four spins with three-body checks on a tetrahedron. Both have total incident penalty width <i>J</i> at each spin and the same heat-bath rule.</p>
+<figure>
+<svg id="twoTests" viewBox="0 0 900 362" role="img" aria-label="The Ising ring relaxes more slowly. A Bell pair survives better on the cold tetrahedron with the stated readout."></svg>
+<figcaption>Left, the reciprocal of the smallest nonzero decay rate. Right, the overlap with the original Bell state after preparing the two ground states coherently, waiting 40 time units and decoding. The dashed line at one half is the largest overlap a separable state can reach. Connecting lines guide the eye. An overlap below the line with one readout cannot exclude other readouts.</figcaption>
+</figure>
+<div class="cols" style="margin-top:20px">
+<div>
+<table aria-label="Four-spin comparison at selected temperature"><thead><tr><th>Four spins</th><th>Time 1/λ</th><th>Bell overlap</th><th>Modes</th><th>Erasure</th></tr></thead><tbody id="matchRows"></tbody></table>
+<p class="note">The last two columns use a separate static test. Keep all modes of decay rate at most 0.001, including the stationary state. Represent each mode as a vector on two copies, discard the second copy and check whether a qubit can be recovered. We report achieved scores. A band of dimension one gives ¼. Every such Ising score is bounded by ½ because this band is entirely diagonal.</p>
+</div>
+<aside><div class="controls"><label>Inverse temperature βJ <output id="matchTemp" for="matchIndex"></output><input id="matchIndex" type="range" min="0" max="7" step="1" value="5"></label></div>
+<div class="reading"><span class="value" id="matchRatio"></span><span class="subtle">Ratio of the ring’s relaxation time to the tetrahedron’s</span></div>
+<p class="note">Each Pauli axis has unit attempt rate. Different interaction orders can have very different hardware costs.</p>
+</aside></div>
+</section>
+<section id="reversal" hidden>
+<h2>How much of an ordered sheet survives?</h2>
+<p class="lead">At the highest selected plane, the spins carrying the intended pattern become sparse in the surrounding volume. A uniform bias toward the opposite value can then outweigh the nearby constraints. Change the system size and compare the same random updates under three fields.</p>
+<div class="cols">
+<figure>
+<svg id="biasChart" viewBox="0 0 680 375" role="img" aria-label="Fraction of the target plane in the intended state over time under three fields"></svg>
+<figcaption>Fraction of sites still in the target state on the selected sheet. Markers show recorded samples. Lines join measurements from the same trajectory. The run at size 1,024 uses one coupled triple, so it cannot establish a mean lifetime or its scaling.</figcaption>
+</figure>
+<aside>
+<div class="controls">
+<label>Side and seed<select id="reversalSet" aria-label="Side length and random seed"></select></label>
+<label>Time <output id="reversalTime" for="reversalIndex"></output><input id="reversalIndex" type="range" min="0" max="15" step="1" value="15"></label>
+</div>
+<table aria-label="Field and target fraction"><thead><tr><th>Field <i>h</i></th><th>On target</th></tr></thead><tbody id="reversalRows"></tbody></table>
+<p class="note">Classical controller at β = 0.94. The periodic clocks have rates 1 and 10⁻⁷. All sites can move. The separation of rates is extreme, and this experiment measures a classical pattern.</p>
+</aside>
+</div>
+</section>
+</main>
+<footer><span>Supplementary figures · Computational study</span>
+<div><a href="../paper/screening.pdf">Screening</a><a href="../paper/domains.pdf">Domains</a><a href="../paper/cooling.pdf">Cooling</a><a href="../paper/criterion.pdf">Erasure test</a><a href="../paper/equilibrium.pdf">Equilibrium</a><a href="../paper/hierarchy.pdf">Hierarchy</a></div></footer>
+<script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const write=(id,s)=>{$(id).textContent=s;};
+const val=id=>Number($(id).value);
+const round=(x,d=1)=>Number(x.toFixed(d));
+const human=x=>x>=1e5||x<.001?x.toExponential(3):Number(x.toPrecision(5)).toLocaleString("en-US",{maximumSignificantDigits:5});
+const line=(x,y,X,Y,color="#222",width=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const dot=(x,y,r,col="#141414",extra="")=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" '+extra+'/>';
+const label=(x,y,s,a="middle",cl="")=>'<text class="'+cl+'" x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>';
+const path=(points,stroke,w,dash="")=>'<path d="M'+points.join(" L")+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round" fill="none" stroke-dasharray="'+dash+'"/>';
+let phaseSeed=83029;
+function stream(seed){
+ let x=seed>>>0;
+ return ()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return (x+.5)/4294967296};
+}
+function column(height,p,want,rnd){
+ // A conditional Bernoulli draw at fixed column parity, without rejection.
+ const rate=(n,odd)=>(1+(odd?-1:1)*(1-2*p)**n)/2;
+ let values=[];
+ for(let j=height;j>0;j--){
+   const v=+(rnd()<p*rate(j-1,1-want)/rate(j,want));
+   values.push(v);want^=v;
+ }
+ if(want)throw new Error("parity");
+ return values;
+}
+function parityFigure(){
+ const h=val("height"),k=val("cut"),B=val("beta"),p=1/(1+Math.exp(B));
+ write("heightOut",h+" rows");write("cutOut",k+" / 32");write("betaOut",B.toFixed(1));
+ const error=n=>Math.expm1(32*Math.log1p(Math.tanh(B/2)**n));
+ let min=1;while(error(min)>.5)min++;
+ write("bias",human(error(h)));write("needed","For 32 columns, "+min+" rows suffice to put every parity probability within 50% of uniform.");
+ const rnd=stream(phaseSeed),step=20,base=42,mark=base+k*step-10;
+ const target="11011110110111101111010110111101";
+ const points=Array.from(target,bit=>column(h,p,Number(bit),rnd));
+ const dist=Math.min(13,118/(h-1)),visualRadius=Math.min(4.4,dist*.36);
+ let s="",sum=0;
+ for(let i=0;i<2;i++){
+  let count=0,y0=4+170*i;
+  for(let x=0;x<32;x++)for(let j=0;j<h;j++){
+   const y=y0+90+(j-(h-1)/2)*dist;
+   const useNew=(x<k)!==!!i;
+   const bit=useNew?points[x][j]:+(j===Math.floor((h-1)/2)&&target[x]==="1");
+   s+=dot(base+x*step,y,bit?visualRadius:Math.max(1.3,visualRadius*.7),bit?"#101010":"#fff",bit?"":'stroke="#aaa" stroke-width=".8"');
+   count+=bit;
+  }
+  sum+=count;
+  s+=label(26,y0+14,i?"Counting partner":"Visible profile","start");
+  s+=label(678,y0+14,count+" defects","end","tick");
+  s+=line(mark,y0+23,mark,y0+157,"#111",1.25);
+  s+=line(mark-4,y0+23,mark+4,y0+23,"#111",1.5);
+ }
+ s+=line(26,335,678,335,"#aaa",.8);
+ for(let x=0;x<32;x++)s+='<rect x="'+(base+x*step-4)+'" y="344" width="8" height="8" stroke="#111" fill="'+(target[x]==="1"?"#111":"#fff")+'"/>';
+ s+=label(26,372,"Shared column parity","start","sub")+label(678,372,"Total across both profiles  "+sum,"end","tick");
+ $("screen").innerHTML=s;
+}
+let active,states=[],curve=[],clock=0;
+function stop(){if(clock)clearInterval(clock);clock=0;write("play","Play to end");}
+const ones=bits=>bits.toString(2).split("1").length-1;
+function prepare(){
+ stop();active=data.lattices.find(c=>c.L===val("size"));
+ let p=0n,q=0n;
+ states=[{p,q,last:0n}];curve=[0];
+ for(const [j,w] of active.trace.sequence){
+  const last=BigInt(active.trace.flip_masks[j]);p^=last;q^=1n<<BigInt(j);
+  if(ones(p)!==w)throw Error("inconsistent trace");
+  states.push({p,q,last,j});curve.push(w);
+ }
+ if(p!==0n||q!==BigInt(active.trace.logical)||ones(q)!==active.trace.weight)throw Error("bad endpoint");
+ $("step").max=curve.length-1;
+ write("system",active.qubits+" spins on a "+active.L+"³ torus");
+ write("logical",active.k+" logical qubits");
+ showStep(curve.indexOf(active.trace.peak));
+}
+function showStep(i){
+ $("step").value=i;
+ drawTrace();
+}
+function drawTrace(){
+ const i=val("step"),n=states.length-1,L=active.L,m=(L-1)/2;
+ const theta=val("angle")*Math.PI/180,cs=Math.cos(theta),sn=Math.sin(theta);
+ const {p,q,last,j}=states[i];
+ write("angleOut",val("angle")+"°");write("stepOut",i+" / "+n);
+ write("pathWeight",ones(q));write("pathCost",curve[i]);write("pathPeak",active.trace.peak);
+ write("pathResult",i===n?"Logical error":i===0?"Initial state":curve[i]?"Defects present":"Zero syndrome");
+ const site=j%(L**3);
+ write("lastflip",i===0?"No spins have yet flipped.":"Latest flip on spin "+(j>=L**3?"B":"A")+" at ("+[Math.floor(site/L/L),Math.floor(site/L)%L,site%L].join(", ")+").");
+ function proj(x,y,z){
+  const a=(x-m)*cs-(y-m)*sn,b=(x-m)*sn+(y-m)*cs,d=z-m;
+  return [round(225+190*a/(2*m)),round(178+190*(.44*b-.898*d)/(2*m)),.898*b+.44*d];
+ }
+ let pix=[],s="";
+ for(let x=0;x<L;x++)for(let y=0;y<L;y++)for(let z=0;z<L;z++){
+  const r=[x,y,z],k=BigInt((x*L+y)*L+z),[a,b,depth]=proj(...r);
+  for(let dir=0;dir<3;dir++)if(r[dir]===0){
+   const t=r.slice();t[dir]=L-1;
+   const [A,B]=proj(...t);
+   const edge=r.every(v=>v===0||v===L-1);
+   s+=line(a,b,A,B,edge?"#777":"#dfdfdf",edge?1:.6);
+  }
+  pix.push({a,b,depth,bad:!!(p>>k&1n),ring:!!(last>>k&1n)});
+ }
+ for(const o of pix.sort((a,b)=>a.depth-b.depth)){
+   const r=39/(L+1);
+   s+=dot(o.a,o.b,o.bad?r:1.7,o.bad?"#111":"#989898",o.bad?'stroke="white" stroke-width=".7"':"");
+   if(o.ring)s+=dot(o.a,o.b,r+2.4,"none",'stroke="black" stroke-width="1.5"');
+ }
+ $("projection").innerHTML=s;
+ const X=i=>16+672*i/n,Y=v=>80-56*v/active.trace.peak;
+ $("history").innerHTML=label(16,15,"Violated checks","start","tick")+label(688,15,"Step "+i+" of "+n,"end","tick")+
+  line(16,80,688,80,"#999")+line(16,24,688,24,"#b9b9b9",.8,"3 3")+
+  path(curve.map((v,k)=>round(X(k))+","+round(Y(v))),"#333",1)+line(X(i),20,X(i),85,"#111",1.5)+
+  dot(X(i),Y(curve[i]),4)+label(16,100,"0","start","tick")+label(688,100,n,"end","tick");
+}
+function tapes(){
+ const sim=data.sheets[val("betaT")],first=sim.frames[0],slice=sim.frames[val("sweep")];
+ write("sweepOut",slice.sweep);write("countT",slice.wrong.toLocaleString("en-US")+" / 4,096");
+ write("planes",slice.weak+" of 320 whole sheets have at least half of their spins reversed. Seed "+sim.seed+".");
+ const shade={"=":"#101010",l:"#aaa",g:"#fff"};
+ for(let name of ["target","current","damage"]){
+   const ctx=$(name).getContext("2d");
+   for(let r=0;r<64;r++)for(let c=0;c<64;c++){
+    const x=first.rows[r][c],y=slice.rows[r][c];
+    ctx.fillStyle=name==="target"?shade[x]:name==="current"?shade[y]:x===y?"white":"black";
+    ctx.fillRect(c,r,1,1);
+   }
+ }
+}
+const heat=x=>1/(1+Math.exp(x));
+function faces(B,t){
+ const u=heat(2*B/3),v=1-u,q=Math.sqrt(36-128*u*v),a=(18-24*u)/q,b=(108-336*u+272*u*u)/(q*q);
+ return (1+(3-b)*Math.exp(-6*t)+(b+a)*.5*Math.exp(-128*u*v*t/(6+q))+(b-a)*.5*Math.exp(-(6+q)*t))/4;
+}
+function exchange(B,t){
+ const u=heat(B/3),v=1-u,w=heat(2*B/3),a=12*u,b=4*v/3,c=3+8*v/3+10*w/3;
+ const q=Math.sqrt((a-c)**2+4*a*b),fast=(a+c+q)/2,slow=a*(c-b)/fast;
+ const d=-Math.exp(-slow*t)*Math.expm1(-q*t)/q;
+ const x=Math.exp(-fast*t)+(fast-a)*d;
+ return (1+2*x+a*d+Math.exp(-a*t))/4;
+}
+const bare=(_,t)=>(1+3*Math.exp(-2*t))/4;
+function crossing(f,B){
+ let l=0,r=1;while(f(B,r)>.9)r*=2;
+ for(let i=0;i<64;i++){const m=(l+r)/2;if(f(B,m)>.9)l=m;else r=m;}
+ return r;
+}
+function cool(){
+ const B=val("cold"),T=10**val("duration");
+ write("coldOut",round(B,2));write("timeOut",human(T));write("fe",faces(B,T).toFixed(6));
+ const X=n=>60+(n+2)*69,Y=f=>282-307*(f-.25);
+ const models=[["Tetrahedron",faces,""],["Exchange",exchange,"8 5"],["Bare spin",bare,"2 3"]];
+ let s="",rows="";
+ for(let t of [.25,.5,.75,.9,1]){
+  s+=label(48,Y(t)+4,t,"end","tick")+line(60,Y(t),681,Y(t),t===.5||t===.9?"#999":"#dfdfdf",.85,t===.5||t===.9?"5 3":"");
+ }
+ for(let n=-2;n<=7;n++){
+   s+=line(X(n),282,X(n),288)+label(X(n),306,["0.01","0.1","1","10","100","1k","10k","100k","1M","10M"][n+2],"middle","tick");
+ }
+ s+=label(370,339,"Storage time in bath units (log scale)")+
+    line(60,51,60,282)+line(60,282,681,282)+label(14,20,"Bell overlap","start");
+ const pointer=X(Math.log10(T));
+ s+=line(pointer,42,pointer,282,"#686868",1);
+ for(let i=0;i<3;i++){
+  const [name,f,dash]=models[i],x=194+i*174,w=i===0?2.2:1.5;
+  s+=line(x,15,x+32,15,"#111",w,dash)+label(x+40,20,name,"start","tick");
+  let points=[];
+  for(let j=0;j<=540;j++){const n=-2+j/60;points.push(round(X(n),2)+","+round(Y(f(B,10**n)),2));}
+  s+=path(points,"#151515",w,dash)+dot(pointer,Y(f(B,T)),4.5,"white",'stroke="#111" stroke-width="1.8"');
+  rows+="<tr><td>"+name+"</td><td>"+f(B,T).toFixed(6)+"</td><td>"+human(crossing(f,B))+"</td></tr>";
+ }
+ $("fidelity").innerHTML=s;$("scores").innerHTML=rows;
+ write("gainfoot","At this temperature the tetrahedron reaches 90% after "+human(crossing(faces,B)/crossing(exchange,B))+" times the exchange model’s storage time.");
+}
+function selectPage(name){
+ stop();
+ for(const s of document.querySelectorAll("section"))s.hidden=s.id!==name;
+ for(const b of document.querySelectorAll("nav button"))b.setAttribute("aria-pressed",String(b.dataset.page===name));
+}
+for(const b of document.querySelectorAll("nav button"))b.onclick=()=>selectPage(b.dataset.page);
+for(const id of ["cut","height","beta"])$(id).oninput=parityFigure;
+$("newStrip").onclick=()=>{phaseSeed+=41111;parityFigure();};
+$("size").innerHTML=data.lattices.map(r=>"<option>"+r.L+"</option>").join("");
+$("size").value="5";$("size").onchange=prepare;
+$("step").oninput=()=>{stop();drawTrace();};
+$("angle").oninput=drawTrace;
+$("peak").onclick=()=>{stop();showStep(curve.indexOf(active.trace.peak));};
+$("start").onclick=()=>{stop();showStep(0);};
+$("finish").onclick=()=>{stop();showStep(states.length-1);};
+$("play").onclick=()=>{
+ if(clock){stop();return;}
+ if(val("step")===states.length-1)showStep(0);
+ write("play","Pause");
+ const stride=Math.ceil(states.length/400);
+ clock=setInterval(()=>{const i=Math.min(val("step")+stride,states.length-1);showStep(i);if(i===states.length-1)stop();},Math.max(32,5000/states.length));
+};
+let grip=null;
+$("projection").onpointerdown=e=>{grip=[e.clientX,val("angle")];$("projection").setPointerCapture(e.pointerId);};
+$("projection").onpointermove=e=>{
+ if(!grip)return;
+ $("angle").value=((grip[1]+e.clientX-grip[0]+540)%360)-180;drawTrace();
+};
+$("projection").onlostpointercapture=()=>{grip=null;};
+$("betaT").innerHTML=data.sheets.map((x,i)=>'<option value="'+i+'">'+x.betaJ.toFixed(1)+'</option>').join("");
+$("betaT").value="2";$("betaT").onchange=tapes;$("sweep").oninput=tapes;
+$("historyT").innerHTML=data.sheets.map(row=>{
+ const n=row.frames[row.frames.length-1].wrong;
+ return "<tr><td>"+row.betaJ.toFixed(1)+"</td><td>"+n.toLocaleString("en-US")+"</td><td>"+(100*n/4096).toFixed(2)+"%</td></tr>";
+}).join("");
+$("duration").oninput=cool;$("cold").oninput=cool;
+$("reset").onclick=()=>{$("duration").value=Math.log10(40);$("cold").value="16";cool();};
+parityFigure();prepare();tapes();cool();
+function fieldCuts(mode=0,w=20,h=12){const bad=Array.from({length:h},(_,j)=> Array.from({length:w},(_,i)=>{const pos=[3,13,7,16][Math.floor(j/3)]; return Math.abs(i-pos)<=1+(j%3===1?1:0)}));if(mode===1)for(let j=0;j<h;j++)bad[j][3]=true;if(mode===2)for(let j=0;j<h;j++)bad[j].fill(false);return bad}
+function analyze(bad){
+ const h=bad.length,w=bad[0].length;
+ let d=[],from=[];
+ for(let j=0;j<h;j++){
+  let layer=[],prev=[];
+  for(let x=0;x<w;x++){
+   let parent=x;
+   for(let k of [(x+w-1)%w,(x+1)%w])if(j&&d[j-1][k]<d[j-1][parent])parent=k;
+   layer.push((j?d[j-1][parent]:0)+Number(!bad[j][x]));prev.push(parent);
+  }
+  d.push(layer);from.push(prev);
+ }
+ const n=Math.min(...d[h-1]),path=[d[h-1].indexOf(n)];
+ for(let j=h-1;j>0;j--)path.unshift(from[j][path[0]]);
+ return {d,n,path};
+}
+let damaged=fieldCuts(),focusRow=4,focusCol=6,showFocus=false;
+function drawCuts(){
+ const {n,d,path:p}=analyze(damaged);
+ $("depth").max=Math.max(n,1);$("depth").disabled=n===0;
+ $("depth").value=Math.min(val("depth"),Math.max(n,1));
+ const lev=n?val("depth"):0;
+ const X=i=>48+32*i,Y=j=>35+29*j;
+ let s="",overlay="",pathPoints=[],hit=0;
+ for(let j=0;j<12;j++){
+  const i=p[j];const x=X(i),y=Y(j);
+  const previous=p[j-1];
+  if(j>0&&Math.abs(i-previous)>1){
+    pathPoints.push((previous===0?32:672)+","+(y-14.5));
+    s+=path(pathPoints,"#111",1.5,"4 3");
+    pathPoints=[(i===0?32:672)+","+(y-14.5)];
+  }
+  pathPoints.push(x+","+y);
+ }
+ s+=path(pathPoints,"#111",1.5,"4 3");
+ for(let j=0;j<12;j++)for(let i=0;i<20;i++){
+  const x=X(i),y=Y(j),bad=damaged[j][i],cut=!bad&&d[j][i]===lev;
+  if(bad){
+   s+=line(x-5,y-5,x+5,y+5,"#444",1.75)+line(x-5,y+5,x+5,y-5,"#444",1.75);
+  }else s+=dot(x,y,cut?7:4,cut?"#101010":"white",cut?'stroke="white" stroke-width="1"':'stroke="#aaa" stroke-width=".9"');
+  if(cut&&p[j]===i)hit++;
+  if(showFocus&&j===focusRow&&i===focusCol)s+='<rect x="'+(x-12)+'" y="'+(y-12)+'" width="24" height="24" stroke="black" stroke-width="2" fill="none"/>';
+  overlay+='<rect data-cell="'+(20*j+i)+'" x="'+(x-15.5)+'" y="'+(y-14)+'" width="31" height="28" fill="transparent" style="cursor:pointer"><title>Row '+(j+1)+', column '+(i+1)+', '+(bad?"unavailable":"label "+d[j][i])+'</title></rect>';
+ }
+ if(lev&&hit===0)throw Error("selected cut missed");
+ s+=label(48,383,"Top to bottom","start")+label(656,383,n+" usable sites on a minimum path","end","tick");
+ $("damageGraph").innerHTML=s+overlay;
+ write("cutLevel",n?lev+" / "+n:"None");
+ write("totalCuts",n+" of 12");
+ const damagedRows=damaged.filter(r=>r.some(Boolean)).length;
+ write("passes",damagedRows+" of 12 rows contain damage. "+(n>=6?"The strip passes the half-height condition in the proof.":n>0?"Some cuts survive, but the half-height condition fails.":"A path of unavailable sites crosses the whole strip. No cut survives."));
+}
+function toggleSpot(){damaged[focusRow][focusCol]=!damaged[focusRow][focusCol];drawCuts();}
+$("damageGraph").onclick=e=>{
+ const val=e.target.dataset.cell;
+ if(val===undefined)return;
+ focusCol=Number(val)%20;focusRow=Math.floor(Number(val)/20);showFocus=false;toggleSpot();
+};
+$("damageGraph").onkeydown=e=>{
+ if(!["ArrowUp","ArrowDown","ArrowRight","ArrowLeft"," ","Enter"].includes(e.key))return;
+ showFocus=true;e.preventDefault();
+ if(e.key===" "||e.key==="Enter"){toggleSpot();return;}
+ focusRow=Math.max(0,Math.min(11,focusRow+Number(e.key==="ArrowDown")-Number(e.key==="ArrowUp")));
+ focusCol=(focusCol+20+Number(e.key==="ArrowRight")-Number(e.key==="ArrowLeft"))%20;
+ drawCuts();
+};
+$("damageGraph").onblur=()=>{showFocus=false;drawCuts();};
+$("depth").oninput=drawCuts;
+$("punch").onclick=()=>{for(const row of damaged)row[3]=true;drawCuts();};
+$("clean").onclick=()=>{damaged=fieldCuts(2);drawCuts();};
+$("recover").onclick=()=>{damaged=fieldCuts();$("depth").max=6;$("depth").value=3;drawCuts();};
+drawCuts();
+
+
+// Both plots use stored observations. Connectors are guides, never fitted curves.
+const symbol=(x,y,i,r=4)=>i===0?dot(x,y,r+0.6,"white",'stroke="#151515" stroke-width="1.7"'):
+ i===1?'<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" fill="#111"/>':
+ '<path d="M'+x+' '+(y-r-1)+' l'+(r+1)+' '+(2*r)+' h-'+(2*r+2)+'Z" stroke="#161616" fill="white" stroke-width="1.5"/>';
+const pairNames=["Ising ring","Tetrahedron"];
+const matched=(i)=>data.match.slice(2*i,2*i+2);
+function twoTests(){
+ const index=val("matchIndex"),row=matched(index),B=row[0].betaJ;
+ let s="";
+ for(const j of [0,1]){
+  const left=65+j*452,right=left+351,X=x=>left+(x-4)*351/16;
+  const Y=y=>j?265-205*(y-.25)/.75:265-205*y/9;
+  const ticks=j?[[.25,"0.25"],[.5,"0.50"],[.75,"0.75"],[1,"1.00"]]:[[0,"1"],[3,"10³"],[6,"10⁶"],[9,"10⁹"]];
+  s+=label(left,25,j?"Recovered Bell overlap at time 40":"Slowest relaxation time","start");
+  s+='<rect x="'+(X(B)-9)+'" y="48" width="18" height="228" fill="#eaeaea"/>';
+  for(const [v,t] of ticks){
+   const cap=j&&v===.5;
+   s+=line(left,Y(v),right,Y(v),cap?"#444":"#c0c0c0",cap?1.2:1,cap?"5 4":"")+label(left-10,Y(v)+5,t,"end","tick");
+  }
+  if(j)s+=label(right-3,Y(.5)-12,"Separable limit","end","sub");
+  for(const b of [4,8,10,12,14,16,18,20])s+=line(X(b),276,X(b),281)+label(X(b),299,b,"middle","tick");
+  s+=line(left,48,left,276)+line(left,276,right,276)+label((left+right)/2,321,"Inverse temperature βJ");
+  for(const i of [0,1]){
+   const points=data.match.filter((r,k)=>k%2===i).map(r=>[X(r.betaJ),Y(j?r.input_readout_at_40:-Math.log10(r.gap))]);
+   s+=path(points.map(p=>p.join(" ")),"#222",1.6,i?"":"6 4");
+   for(const [x,y] of points)s+=symbol(x,y,i);
+  }
+ }
+ for(const i of [0,1]){
+  const x=300+176*i;
+  s+=line(x,346,x+42,346,"#222",1.6,i?"":"6 4")+symbol(x+21,346,i)+label(x+54,351,pairNames[i],"start");
+ }
+ $("twoTests").innerHTML=s;
+ write("matchTemp",B);
+ write("matchRatio",Number((row[1].gap/row[0].gap).toPrecision(4)).toLocaleString("en-US")+" ×");
+ $("matchRows").innerHTML=row.map((r,i)=>"<tr><td>"+pairNames[i]+"</td><td>"+human(1/r.gap)+"</td><td>"+r.input_readout_at_40.toFixed(6)+"</td><td>"+r.rank+"</td><td>"+r.erasure_witness.toFixed(6)+"</td></tr>").join("");
+}
+$("matchIndex").oninput=twoTests;twoTests();
+const experiments=data.paired.filter(x=>x.h===0);
+$("reversalSet").innerHTML=experiments.map((r,i)=>'<option value="'+i+'">'+r.L+' · '+r.seed+'</option>').join("");
+$("reversalSet").value=String(experiments.length-1);
+function reversal(){
+ const first=experiments[val("reversalSet")],rows=data.paired.filter(r=>r.L===first.L&&r.seed===first.seed);
+ const j=val("reversalIndex"),t=first.samples[j][0],area=first.L**2;
+ const X=v=>55+v*595/192,Y=v=>293-v*238;
+ let s=label(55,22,"Fraction on target","start")+label(650,22,"L = "+first.L,"end");
+ for(const q of [0,.25,.5,.75,1])s+=line(55,Y(q),650,Y(q),"#c0c0c0")+label(44,Y(q)+4,q.toFixed(2),"end","tick");
+ for(const t of [0,32,64,96,128,160,192])s+=line(X(t),293,X(t),298)+label(X(t),316,t,"middle","tick");
+ s+=line(55,48,55,293)+line(55,293,650,293)+line(X(t),44,X(t),293,"#555",1,"2 3")+label(352,337,"Time");
+ for(const [i,r] of rows.entries()){
+  const d=["","7 4","2 4"][i],x=120+170*i;
+  const points=r.samples.map(([time,n])=>[X(time),Y(n/area)]);
+  s+=path(points.map(p=>p.join(" ")),"#222",1.75,d);
+  for(const [k,[u,v]] of points.entries())s+=symbol(u,v,i,k===j?4.5:2.2);
+  s+=line(x,359,x+42,359,"#222",1.6,d)+symbol(x+21,359,i,3.5)+label(x+51,364,"h = "+r.h,"start");
+ }
+ $("biasChart").innerHTML=s;
+ write("reversalTime",t);
+ $("reversalRows").innerHTML=rows.map(r=>"<tr><td>"+r.h+"</td><td>"+(100*r.samples[j][1]/area).toFixed(3)+"%</td></tr>").join("");
+}
+$("reversalSet").onchange=reversal;$("reversalIndex").oninput=reversal;reversal();
+</script>
+</body>
+</html>

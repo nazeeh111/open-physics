@@ -4,10 +4,13 @@
 
 **The exponent is one half when the roots lie on the interval.** No spacing condition is needed. The [angular proof](paper/angles.pdf) gives $D^{1/2+o(1)}$ for the worst minimum. It also allows all roots to be nonreal when their angular heights are at most $D^{-1+o(1)}$. The extra subpower factor may grow. An absolute $C\sqrt D$ upper bound remains open even on the interval.
 
+**The same power holds with varying complex heights.** Write each amplitude root as $a_i+i b_i$ after conjugation so $b_i\ge0$. If all $a_i$ lie on the interval and $|b_i-b_j|\le\alpha |a_i-a_j|$ for some fixed $\alpha<1$, the [worst optimal cost](paper/lift.pdf) is $D^{1/2+o(1)}$. Heights can range over arbitrarily many scales. A more general condition allows several heights at a projection. The appendix classifies frequent local limits for arbitrary roots. The global unrestricted exponent is still open.
+
 ## Where to start
 
 - **See the problem in one graph.** On [page 2 of the Chebyshev paper](paper/powers.pdf#page=2), five samples suggest a cost near 5.04. The actual peak between them is 16.26. The [four-root example](powers/) shows how the optimum switches at power 17.
 - **Check the choice of roots.** In the [eight-root example](edges/) a unique minimum slope gives the wrong split. The checker uses the whole interval. Two answers can have different costs and still give the same rounded trial count.
+- **Try the heat filters.** For [2,046 distinct roots](lift/) two sorts certify the best direct split. The sufficient ideal trial rule drops from 204,945 to 80,593. A positive mixture uses 73,780. The [Lean theorem](lean/PQSP/Heat.lean) proves the continuous minimum formula for this paired family.
 - **Check the general result.** The [first paper](paper/direct.pdf) proves a constructive polynomial bound. The [unrestricted power saving](tradeoffs/saving/saving.pdf) improves the [earlier near-linear estimate](paper/quantitative.pdf). The [interval count paper](paper/spread.pdf) gives an explicit power under its marker hypothesis.
 
 - **See where the powers meet.** Beyond the [interval theorem](paper/angles.pdf), [all real roots](tradeoffs/realroots/realroots.pdf) give the sharp exponent $1/2$. This also holds for [nonreal clusters under a separation condition](tradeoffs/cones/cones.pdf). For at most [four distinct locations](tradeoffs/leading/leading.pdf), the larger limiting constant $3.68343057\ldots$ is sharp. At arbitrary width, [nearby roots in exterior sectors](tradeoffs/exterior/exterior.pdf) give the same power $\lfloor k^2/4\rfloor/k$ as the two-root lower bound.
@@ -18,6 +21,8 @@
 - **Compare the same two strategies on different targets.** The [Gaussian filter](combs/) is cheap as a single product. A mixture using a serial term is cheaper still. For the [cosine filter](tones/), two identical factors beat every such mixture at a specified trace tolerance. The comparison includes products of arbitrary degree, cancellation and both serial parities.
 
 ## Papers and source packages
+
+[How root heights affect balanced polynomial factors on an interval](paper/lift.pdf) · [LaTeX](paper/lift.tex) · [arXiv package](paper/arxiv/lift.tar.gz) · [Heat filters and exact checks](lift/)
 
 [The one-half exponent for splitting a polynomial with roots on an interval](paper/angles.pdf) · [LaTeX](paper/angles.tex) · [arXiv package](paper/arxiv/angles.tar.gz) · [35 verified comparisons](edges/bounds.csv) · [Reproduce](edges/)
 
@@ -79,6 +84,7 @@ The [companion on approximation and measurement](tradeoffs/README.md) makes the 
 
 - **All widths.** Uniformly for $D,k\ge2$, $\log\mathcal K_{D,k}=\Theta(k\log(1+D/k))$. For $2\le k\le D$, the exchange algorithm gives $\mathcal K_{D,k}\le (400M^2)^{k-1}$. A second construction allows prescribed loads. For $k\ge D$, a classical theorem of Borwein gives the exact singleton answer. The cases $D\le1$ and $k=1$ cost one.
 - **Unrestricted power saving.** The [balanced factor theorem](tradeoffs/saving/saving.pdf) gives $(Cq^{1-a})^{k-1}$ for $D=kq$ and absolute $a>0$, $C$. At the minimal cap $q=\lceil D/k\rceil$, fill vacancies with roots tending to infinity and delete them after splitting. The proof has no useful numerical threshold for the saving.
+- **Varying heights.** A slope strictly below one for the graph of absolute imaginary parts suffices for the sharp two-factor exponent. The height condition in [Section 11](paper/lift.pdf) also permits independent downward changes by subpower factors. The inherited graph condition yields an upper bound at every width by binary splitting. For real roots alone see the stronger [many-factor theorem](tradeoffs/manyreal/).
 - **Interval roots and a thin ellipse.** With $z=\cos(\pi(a+i b))$ up to conjugation, $0\le a\le1$ and $0\le b\le w\le1$, [Sections 8 and 9](paper/angles.pdf) give $C_\xi D^{1/2+\xi}\max(1,Dw)^C$ for any fixed $\xi>0$. Here $C$ is absolute. For $2\le k\le D$ a power of two, repeat the split to get $[C'_\xi(D/k)^{1/2+\xi}\max(1,Dw/k)^C]^{k-1}$. These are existence estimates. They give no practical value of $C_\xi$.
 - **Sharp strip constants.** With at most $r$ exceptions outside $|\Re z|\le1/\sqrt2$ and fixed $r$, [Theorem 5.1](paper/packets.pdf#page=11) reduces the exact limiting coefficient of $\sqrt D$ to a weighted optimization on lists of at most $r$ points. It is $2.67997070\ldots$ for $r=1,2$ and $3.68343057\ldots$ for $r=3,4,5$. The case $r=5$ uses a computer-assisted inequality. All positions can move and the roots may all be distinct.
 - **Fixed width.** The [third paper, Theorem 1.1](paper/quantitative.pdf) gives $D^{k-1}(\log(10D))^{C_k}$ for each fixed $k\ge2$. This replaces the $D^\varepsilon$ loss of the second paper. It gives a polynomial bit search on indexed Gaussian rational roots at each fixed width. The degree of this running-time bound is too large for the search to be practical.

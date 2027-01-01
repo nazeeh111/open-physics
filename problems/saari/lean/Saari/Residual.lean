@@ -162,4 +162,85 @@ theorem residual_lt {m c : Fin 4 → ℝ} (hm : ∑ i, m i = 1) (hp : ∀ i, 0 <
         ((star_bound c hc hx j).trans_lt ((strict_gap hc j).trans_le (contrast_lower hc hy)))
     _ = _ := by rw [← sum_mul, hm, one_mul]
 
+/-- Acceleration errors are measured after subtracting an arbitrary
+common acceleration. This allows the four points to be group centers. -/
+def NearGravity (m : Fin 4 → ℝ) (x u : Fin 4 → E) : Prop :=
+  ∃ b : E, ∀ i, ‖u i - Mechanics.acceleration 1 m x i - b‖ ≤ 1 / 10000
+
+private lemma star_small (c : Fin 4 → ℝ) (hc : Balanced c)
+    {x : Fin 4 → E} (hx : InShell x) (j : Fin 4) : ‖star c x j‖ ≤ 3/4 := by
+  have hb (i : Fin 4) : ‖ray (x i - x j)‖ ≤ err := by
+    by_cases hij : i = j
+    · subst i
+      simpa [ray] using err_pos.le
+    · rw [ray, norm_smul, Real.norm_eq_abs]
+      exact ray_radial _ (hx i j hij).1 (hx i j hij).2
+  unfold star
+  refine (norm_sum_le _ _).trans ?_
+  calc
+    _ ≤ ∑ i ∈ univ.erase j, |c i| * err := by
+      apply sum_le_sum
+      intro i _
+      rw [norm_smul, Real.norm_eq_abs]
+      exact mul_le_mul_of_nonneg_left (hb i) (abs_nonneg _)
+    _ ≤ 2 * err := by
+      rw [← sum_mul, sum_erase_eq_sub (mem_univ j), hc.2]
+      exact mul_le_mul_of_nonneg_right (sub_le_self _ (abs_nonneg _)) err_pos.le
+    _ ≤ 3/4 := by norm_num [err,h]
+
+private lemma stable_star {c : Fin 4 → ℝ} (hc : Balanced c)
+    {x y : Fin 4 → E} (hx : InShell x) (hy : InShell y) (j : Fin 4)
+    {r : E} (hr : ‖r‖ ≤ 3/10000) :
+    ‖star c x j + r‖ < ‖combine c y‖ := by
+  have h₁ : ‖star c x j‖ ^ 2 + 3/5000 < ‖combine c y‖ ^ 2 := by
+    linarith only [star_bound c hc hx j, gap_margin hc j, contrast_lower hc hy]
+  have h₂ : ‖star c x j + r‖ ≤ ‖star c x j‖ + 3/10000 :=
+    (norm_add_le _ _).trans (add_le_add le_rfl hr)
+  apply (sq_lt_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+  have h₃ := pow_le_pow_left₀ (norm_nonneg _) h₂ 2
+  linarith only [h₁,h₃,star_small c hc hx j]
+
+theorem perturbed_residual_lt {m c : Fin 4 → ℝ} (hm : ∑ i, m i = 1)
+    (hp : ∀ i, 0 < m i) (hc : Balanced c) {x y u : Fin 4 → E}
+    (hx : InShell x) (hy : InShell y) (hu : NearGravity m x u) :
+    ‖freqSq⁻¹ • combine c u + combine c x‖ < ‖combine c y‖ := by
+  obtain ⟨b,hb⟩ := hu
+  let a := Mechanics.acceleration 1 m x
+  let e := fun i => u i - a i - b
+  let r := freqSq⁻¹ • combine c e
+  have he : ‖combine c e‖ ≤ 2 * (1/10000) := by
+    unfold combine
+    refine (norm_sum_le _ _).trans ?_
+    calc
+      _ ≤ ∑ i, |c i| * (1/10000) := by
+        apply sum_le_sum
+        intro i _
+        rw [norm_smul, Real.norm_eq_abs]
+        exact mul_le_mul_of_nonneg_left (hb i) (abs_nonneg _)
+      _ = _ := by rw [← sum_mul, hc.2]
+  have hr : ‖r‖ ≤ 3/10000 := by
+    rw [show r = freqSq⁻¹ • combine c e from rfl, norm_smul,
+        Real.norm_eq_abs, abs_of_pos (inv_pos.mpr freqSq_pos)]
+    apply (mul_le_mul_of_nonneg_left he (inv_pos.mpr freqSq_pos).le).trans
+    norm_num [freqSq,h]
+  have hdiff : combine c e = combine c u - combine c a := by
+    rw [show e = fun i => (u i - a i) - b from rfl, combine_shift hc]
+    simp only [combine, smul_sub, sum_sub_distrib]
+  have hsum : freqSq⁻¹ • combine c u + combine c x =
+      ∑ j, m j • (star c x j + r) := by
+    simp only [smul_add, sum_add_distrib, ← sum_smul, hm, one_smul]
+    rw [← star_decomposition hm hc]
+    change _ = (freqSq⁻¹ • combine c a + combine c x) + freqSq⁻¹ • combine c e
+    rw [hdiff, smul_sub]
+    abel
+  rw [hsum]
+  refine (norm_sum_le _ _).trans_lt ?_
+  calc
+    _ < ∑ j, m j * ‖combine c y‖ := by
+      apply sum_lt_sum_of_nonempty univ_nonempty
+      intro j _
+      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hp j)]
+      exact mul_lt_mul_of_pos_left (stable_star hc hx hy j hr) (hp j)
+    _ = _ := by rw [← sum_mul, hm, one_mul]
+
 end Saari.Shell

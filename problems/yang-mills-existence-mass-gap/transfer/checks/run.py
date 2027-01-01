@@ -25,7 +25,7 @@ def main():
         if name=="run" or (name=="sources" and not args.sources): continue
         cmd=[sys.executable,"-IB",str(target)]
         if name=="sources": cmd.append(str(args.sources.resolve()))
-        if name in ("pressure","probes") and args.sources: cmd.extend(["--sources",str(args.sources.resolve())])
+        if name in ("pressure","probes","complex") and args.sources: cmd.extend(["--sources",str(args.sources.resolve())])
         if name in ("stress_flow","ward") and args.sources:
             cmd.extend(["--source",str(args.sources.resolve()/"november"/"lean")])
         if name in ("crossover","pressure") and args.prior:

@@ -304,8 +304,8 @@ def table(block):
                       *(fmt(x) for x in lines[2:]),r"\bottomrule\end{longtable}}"])
 
 
-def body(key):
-    text=normal(source(key)).strip()
+def body(key,text=None):
+    text=normal(source(key) if text is None else text).strip()
     text=re.sub(r"(?m)^([*+-] |\d+\. )",r"\n\n\1",text)
     parts=re.split(r"(\$\$.*?\$\$)",text,flags=re.S)
     items=[]

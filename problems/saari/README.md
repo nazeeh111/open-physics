@@ -2,7 +2,7 @@
 
 **Can gravity change the shape of a system while keeping its overall spread exactly fixed?**
 
-[Illustrated guide · 26 pages](paper/inertia.pdf) · [Four-body manuscript · 160 pages](paper/saari-four.pdf) · [Proof map](notes/geometry/README.md) · [Lean 4](lean/README.md) · [Reproduce the work](VERIFY.md)
+[Illustrated guide · 26 pages](paper/inertia.pdf) · [Arbitrary body counts](paper/contact.pdf) · [Four-body manuscript · 160 pages](paper/saari-four.pdf) · [Proof map](notes/geometry/README.md) · [Lean 4](lean/README.md) · [Reproduce the work](VERIFY.md)
 
 [![Four unequal masses moving about their center of mass. The orange edge shortens by 12.07 percent while the change in scalar inertia rises to 1.122 times ten to the minus nine.](visualization/tetrahedron.gif)](visualization/README.md)
 
@@ -15,6 +15,20 @@
 **Proposed proof for independent review.** The argument allows unequal masses, flattened configurations and arbitrary angular momentum. The [manuscript](paper/saari-four.pdf) combines algebraic geometry, local expansions and exact polynomial calculations. Lean verifies the mechanical reductions and several separate theorems. The algebraic argument between those reductions still requires mathematical review and has no complete Lean verification.
 
 **Five or more bodies remain open here.** No counterexample is claimed. The near miss shows why a short sequence of derivatives or a very accurate numerical integration cannot decide the general question.
+
+## What a finite record can hide
+
+**[Long contact and force bounds](paper/contact.pdf)** · [Source archive](paper/contact-source.zip) · [Five and seven bodies](checks/contact/README.md)
+
+For every $N\ge3$, the new construction gives positive masses and zero angular momentum with an exact cancellation of the first $4N-7$ inertia derivatives. At order $4N-6$ either sign is possible. The proof starts with Kepler circles and uses consecutive zeros of a Legendre polynomial. It works on open sets of masses which can depend on the body count and the chosen sign. It gives no single choice that works at every mass vector.
+
+| Observation | What the orbit can still do |
+| --- | --- |
+| Exactly the same inertia at any prescribed $4N-6$ distinct times | Cross that level with nonzero slope at every observation. [Interpolation argument](notes/observations.md) |
+| Five distinct masses, zero angular momentum and thirteen zero derivatives | More than triple one edge while relative inertia change stays below $10^{-20}$. [Verified input](checks/contact/five.json) |
+| Seven positive masses and twenty-one zero derivatives | First change at order 22. [Verified input](checks/contact/seven.json) |
+
+The [zero angular momentum proof](notes/zero-contact.md) keeps the initial positions fully spatial for $N\ge4$. The [force estimate](notes/gradient-gap.md) goes in the other direction. For a truly constant orbit it gives a positive lower time average of the squared departure from central force balance whenever the angular momentum deficit is positive. For $N\ge4$ it also excludes an explicit interval above the minimum potential at fixed spread. These results are independent of the proposed four-body proof.
 
 ## Where the restriction comes from
 
@@ -44,6 +58,7 @@ The complex boundary records identities that would have to hold if a real orbit 
 | Result | Scope and evidence |
 | --- | --- |
 | [Escape from a nearly regular tetrahedron](lean/README.md) | Lean 4 verifies escape from $[1,h]$ in time $\pi/\omega$ for $G=M=1$, $h=1.237$ and $\omega^2=(1+h^{-2})/(1+h)$. No inertia assumption. A [longer-time argument](checks/shell/shell128.md) reaches 1.28. |
+| [Four tight groups](notes/clusters/centers.md) | The same escape time holds for the centers of four groups if every body remains within $1/700$ of its own center. [Lean 4, any finite body count](lean/Saari/Clusters.lean). |
 | [A polynomial that detects change in inertia](notes/detector.md) | For each body count one polynomial works for every mass ratio. On a fixed inertia level its derivative is positive exactly when inertia differs from that level somewhere on the orbit. [Lean theorem](lean/Saari/Detector.lean). |
 | [Finite contact](notes/contact.md) | Lean proves existence of a finite derivative test, uniform in masses. The analytic upper bound uses a separate multiplicity estimate. [Two exact examples](checks/jets/README.md) rule out every cutoff below 20 for four bodies. |
 | [Shape restrictions for any finite body count](notes/two-modes.md) | Analytical arguments for two fixed real label patterns, a [reversible distance history](notes/reversal.md), [a moving line](notes/moving-line.md) and [complex continuation](notes/continuation/README.md) each have their own hypotheses. |

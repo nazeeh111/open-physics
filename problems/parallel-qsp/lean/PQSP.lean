@@ -1,3 +1,4 @@
+import PQSP.Heat
 import PQSP.Lift
 import PQSP.Angles
 import PQSP.Lines

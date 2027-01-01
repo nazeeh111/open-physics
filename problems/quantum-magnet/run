@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1
+mkdir -p work runs
+if [ -n "${QM_PYTHON:-}" ]; then py="$QM_PYTHON"
+elif [ -x .venv/bin/python ]; then py="$PWD/.venv/bin/python"
+else py=python3
+fi
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+exec "$py" -B "$@"
