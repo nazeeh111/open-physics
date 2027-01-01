@@ -1,6 +1,6 @@
 # From qubit purity to an entropy bound
 
-The [456-row theorem](Radial.md) gives a stronger purity threshold. This page records the earlier published selection and its reproduction commands.
+The [599-row theorem](Radial.md) gives a stronger purity threshold. This page records the earlier published selection and its reproduction commands.
 
 The [illustrated paper](../paper/rows.pdf) gives a test that can be applied before either measurement is chosen. Write $\rho_A$ for the two-dimensional reduced density matrix. If
 

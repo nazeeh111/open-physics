@@ -1,4 +1,4 @@
-name: CQC regenerate the 599-row selection from a fresh checkout
+name: CQC reproduce the exact 599-row endpoint and the paper from source
 on:
   push:
     branches: [codex/cqc-row-kernel]
@@ -19,11 +19,12 @@ jobs:
           sparse-checkout: |
             problems/cqc-2x3/lean
             problems/cqc-2x3/checks/cover
+            problems/cqc-2x3/paper
       - name: Regenerate and compare with the independently prepared macOS tree
         run: |
           set -euo pipefail
           cd problems/cqc-2x3/lean
-          python3 -IBu certificates/radial_project.py --prepare "$RUNNER_TEMP/clean" | tee "$RUNNER_TEMP/manifest"
+          python3 -IBu certificates/closed_project.py --prepare "$RUNNER_TEMP/clean" | tee "$RUNNER_TEMP/manifest"
           grep -Fx 'PURITY 2798 08037167eb7921467db3f5193c059371f83a57d97da17ff1f00dcee1b1f8a913' "$RUNNER_TEMP/manifest"
           grep -Fx 'PRODUCT 2825 9578cdb49f9c2f59c4fe11826b949d9c9f0c4e8c4aacb975e102bd24bf38342b' "$RUNNER_TEMP/manifest"
           grep -Fx 'FULL 5649 2cd63c8575df35edf3ede79280d7214781e169c3b046372f34b3716cd3b2d9e4' "$RUNNER_TEMP/manifest"
@@ -33,3 +34,20 @@ jobs:
           python3 -IB -c 'import json; p=json.load(open("certificates/radial.json")); assert len(set(p["ids"]))==599 and p["purity"]=="141/250"'
           python3 -IB certificates/sector.py
           python3 -IB certificates/rows_example.py
+          python3 -IB certificates/regions.py
+          (cd "$RUNNER_TEMP/clean" && sha256sum --check --quiet closed-source.sha256)
+          wc -l "$RUNNER_TEMP/clean/closed-source.sha256"
+          sha256sum "$RUNNER_TEMP/clean/closed-source.sha256"
+      - name: Check all six source files in the paper archive
+        run: |
+          set -euo pipefail
+          cd problems/cqc-2x3
+          echo 'd4464f91efe87fe2d6cb4ce06f632a66c9c19751f143841e77ab44eb14a3c92b  paper/purity.pdf' | sha256sum -c -
+          bundle="$RUNNER_TEMP/article"
+          mkdir "$bundle"
+          tar -xzf paper/arxiv/purity.tar.gz -C "$bundle"
+          test "$(find "$bundle" -type f | wc -l)" = 6
+          for f in purity.tex bias-cells.tex mosaic.tex; do cmp "paper/$f" "$bundle/$f"; done
+          for f in rows_example.py regions.py regions.csv; do cmp "lean/certificates/$f" "$bundle/anc/$f"; done
+          python3 -IB "$bundle/anc/regions.py"
+          python3 -IB "$bundle/anc/rows_example.py"
