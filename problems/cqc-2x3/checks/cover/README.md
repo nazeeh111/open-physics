@@ -4,6 +4,8 @@
 
 Theorems 1.1 and 1.2 apply to every density operator on $\mathbb C^2\otimes\mathbb C^3$ for two separate measurement settings. Within each party the two rank-one projective bases must be mutually unbiased. The paper proves the reductions to scalar and matrix inequalities. The archive checks the finite parts of those proofs using integers and outward rational enclosures.
 
+The [replay tables](replay-tables/README.md) give one line for each of the 1,753 rectangles. The [comparison program](replay-tables/compare.py) checks every endpoint, digest and count, then repeats the coverage calculation. The [arithmetic driver](replay-tables/ledger.py) regenerates the records from the source archive.
+
 ## Run the checks
 
 Use Python 3.10 or later and a C++20 compiler supporting signed 128-bit integers and `-ftrapv`. The default is `c++`. Set `CXX` to a compiler executable to override it. The programs use the Python and C++ standard libraries. No optimizer, third-party numerical package, network access or saved solver state is needed.

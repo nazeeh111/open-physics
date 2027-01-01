@@ -13,6 +13,7 @@ be replayed separately. The Lean proof covers the following steps.
 | [Fair and supporting-plane regions](Sector.md) | The sign and the equality classification hold at every rank under the stated conditions on the means. |
 | [Small square and cap](Regions.md) | The sign and classification also hold if the larger absolute qubit mean is at most $1/5$ or at least $1999/2000$. This uses [ten square comparisons](SquareProof.md) and [two endpoint inequalities](CapProof.md). |
 | [Fixed comparisons](FixedComparisons.md) | All 77 qutrit matrix inequalities needed for the rectangle argument hold. Those proofs can be reused wherever a rectangle calls for the same comparison. |
+| [Qubit purity](CheckedRows.md) | For every pair of local bases, the [Lean theorem](certificates/CQC/JoinedPurity.lean) applies if the sum of the squared qubit eigenvalues is at most 0.5512637929797081. The [paper](../paper/rows.pdf) gives an entangled rank-two example. |
 | [327 checked addresses](Hosted.md) | Lean verifies both tests for 327 distinct rows and the equivalence for the 1,426 remaining rows. The [map](hosted-regions.svg) includes the 80 adjoining rectangles of the first unrestricted block. |
 | [26 closed rectangles](Filled.md) | The sign, equality cases, product and relative bounds hold on the [shaded region](filled-regions.svg). This includes the [first seven](SevenRegions.md), the [band](Band.md) and the [21-row proof](Combined.md). |
 | [Three orthogonal pairs](Trine.md) | A separate bound in terms of three complex matrix elements allows any two qubit projective bases. |
