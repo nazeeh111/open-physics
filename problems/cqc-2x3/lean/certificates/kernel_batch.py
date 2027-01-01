@@ -65,6 +65,9 @@ def weight(t):
 
 def partition(rows, chosen, bins):
     require(type(bins) is int and 1 <= bins <= len(chosen), "worker count")
+    from disk_frontier import OPEN, jobs
+    if set(chosen) <= OPEN:
+        return jobs(rows,chosen,bins)
     require(all(type(i) is int and 0 <= i < iv.WIDTH for i in chosen), "address range")
     require(len(set(chosen)) == len(chosen) and RESERVED.isdisjoint(chosen), "overlap")
     costs = [0]*bins
@@ -216,6 +219,11 @@ def stages(i, entry, *, original=False, previous_plan=False, single_step=False, 
     """
     for stage, (name, source) in enumerate(unsplit(i, entry, previous_plan=previous_plan)):
         if stage == 1 and single_step and repair:
+            from disk_frontier import OPEN, make
+            if i in OPEN:
+                for unit,text in make(i,entry):
+                    yield 1,unit,text
+                continue
             from disk_repair import COVERED, proof
             if i in COVERED:
                 old = {n:s for j,n,s in stages(i,entry,previous_plan=True,repair=False) if j==1}
@@ -401,6 +409,9 @@ def main():
     p.add_argument("index", type=int)
     args = p.parse_args()
     config = json.loads(args.request.read_bytes())
+    if config.get("reuse") == "frontier":
+        global END
+        END = time.monotonic() + 245*60
     lib, out = args.library.resolve(), args.output.resolve()
     kernel_library.verify(lib, config["revision"], config["digest"])
     version = subprocess.check_output(["lean", "--version"], text=True).strip()
@@ -428,6 +439,9 @@ def main():
             "side selection")
     print("ASSIGNED", json.dumps(group), flush=True)
     previous = None
+    if config.get("reuse") == "frontier":
+        from disk_frontier import link
+        previous = link(out, group)
     if config.get("reuse") == "repair":
         from disk_repair import prepare
         previous = prepare(out, group)
