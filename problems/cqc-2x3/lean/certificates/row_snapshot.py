@@ -25,8 +25,8 @@ JOB = re.compile(r"cqc-results-(\d+)-(\d+)-1")
 ARCHIVE = HERE/"row-proofs.json.gz"
 
 
-def inspect():
-    with gzip.open(ARCHIVE, "rt") as stream:
+def inspect(archive=None):
+    with gzip.open(ARCHIVE if archive is None else archive, "rt") as stream:
         data = json.load(stream)
     workers = {}
     for c in data["caches"]:
@@ -182,11 +182,12 @@ def restore(data, saved, lib, storage, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive",type=Path,help="alternative proof and receipt file")
     opt = parser.add_mutually_exclusive_group()
     opt.add_argument("--render",type=Path)
     opt.add_argument("--restore",nargs=3,type=Path,metavar=("LIBRARY","CACHES","OUTPUT"))
     args = parser.parse_args()
-    data, saved = inspect()
+    data, saved = inspect(args.archive)
     if args.render:
         render(data,saved,args.render)
     if args.restore:
