@@ -1,0 +1,1835 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.10in,vmargin=1.08in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Mist}{HTML}{E4ECF3}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={How many feedback bits does a distilled ebit cost?},
+pdfauthor={Open Physics},
+pdfsubject={Entanglement distillation with free forward classical communication},
+pdfkeywords={classical feedback, distillation, conditional Renyi entropy, depolarizing channel, spin zero}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\ang}[2]{\langle#1,#2\rangle}
+\newcommand{\Dec}{\mathcal D}
+\newcommand{\Drel}{D_{\mathrm{rel}}}
+\newcommand{\spin}{\mathrm{SU}(2)}
+\newcommand{\vecm}{\operatorname{vec}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{Ink}{\textbf{#1}}\enspace}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\title[Feedback per distilled ebit]{How many feedback bits does a distilled ebit cost?}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{entanglement distillation, classical feedback, conditional R\'enyi entropy, Bell fidelity, spin zero}
+\begin{document}
+\begin{abstract}
+Alice and Bob share arbitrarily many copies of a bipartite state.
+Alice can send classical messages for free. We determine the
+infimum of Bob's classical bits per reliable output ebit, allowing
+the yield per input copy to tend to zero. A single reply suffices
+to approach any finite infimum, even against interactive protocols
+charged by expected length. We give exact formulas using a
+decoder that can declare failure, a critical order of the
+sandwiched conditional R\'enyi entropy with the actual receiver
+marginal, and the relative entropy cost of changing the state
+on a Schmidt space. We also determine the decay exponent of the
+optimal Bell score at any fixed worst-case budget per ebit.
+For qubit depolarizing noise we recover the
+deterministic Bell fidelity exponent from one irreducible projector
+at each even length. Growing marginals of the same projectors
+determine the full dependence of that exponent on the feedback
+budget. These results leave the unassisted
+capacity sign open at total Pauli error probability $4873/20000$.
+\end{abstract}
+\maketitle
+
+\section{Paying for one direction}
+
+Suppose Bob can tell when a rare attempt has succeeded. He can
+name the winning attempt to Alice. If its success probability is
+$p$, a list of order $1/p$ candidates gives him a reasonable chance
+of finding a winner, at a cost of about $\log(1/p)$ bits. What if
+the winning state is imperfect? What if Bob can guide Alice through
+many rounds of tests? We give a sharp cost for both situations.
+
+All spaces are finite dimensional. Write
+\[
+  \ket{\phi_d}=d^{-1/2}\sum_{i=1}^d\ket{i}\ket{i},\qquad
+  \Phi_d=\proj{\phi_d}.
+\]
+The Bell score of a state $\zeta$ is $\tr\Phi_d\zeta$, the squared
+overlap convention. A perfect pair of dimension $d=2^k$ contains
+$k$ ebits. We use base-two logarithms except for $\ln$.
+
+\lead{Communication model.}
+A protocol takes a finite number of independent copies of a fixed
+state $\eta_{AB}$. It uses local operations, initially uncorrelated
+local ancillas and classical messages. There is no other shared
+resource. Forward messages from Alice to Bob are free, including
+announcements of random choices. We charge every bit from Bob to
+Alice. The public transcript determines whose turn it is and when
+the protocol stops. Bob's possible messages at a turn use a binary
+prefix code conditional on the public history. Thus neither silence
+nor timing nor an uncharged choice of length carries information.
+Equivalently each Bob node of the public tree can send one bit.
+We allow arbitrary finite trees, finite instruments and private
+records. The output dimension is fixed in advance for each tree.
+Every leaf returns a state, including any failure leaf.
+
+Write $c$ for the worst-case backward length on possible runs and
+$\bar c$ for its expectation. A sequence is reliable if $d\to\infty$
+and the unconditional Bell score $F\to1$. Define
+\begin{equation}\label{eq:cost}
+ \beta(\eta)=\inf_{\text{reliable sequences}}\limsup
+                      \frac{c}{\log d}.
+\end{equation}
+An empty infimum means $+\infty$. There is no fixed budget
+of input copies per output ebit. We will obtain the same value with
+$\bar c$, even if $d$ is required to be a power of two.
+
+\lead{One successful branch.}
+It is convenient to express a general state in channel coordinates.
+A channel is a completely positive trace-preserving map. For a
+channel $N$ with input dimension $a$, use its normalized Choi state
+$J_N=(\id\otimes N)(\Phi_a)$. For the moment take $\eta=J_N$.
+Section~\ref{sec:operational} explains why this covers every state.
+
+Let $T=N^{\otimes n}$, $n\ge1$. For $d\ge2$ let $\psi$ be a unit vector on
+a $d$-dimensional reference $R$ and the input of $T$. Set
+\[
+ \omega=(\id_R\otimes T)(\proj{\psi}),\qquad \nu=\omega_B,
+\]
+where $B$ is the entire receiver. A \emph{heralded decoder} is a
+completely positive trace-nonincreasing map $\Dec$ from $B$ to
+dimension $d$. Bob knows whether this branch occurred. Put
+\begin{equation}\label{eq:ph}
+ Z=(\id_R\otimes\Dec)(\omega),\qquad
+ p=\tr Z,\qquad h=\tr\Phi_d Z.
+\end{equation}
+In particular $h$ includes the probability of the branch. Its
+conditional Bell score is $f=h/p$ when $p>0$.
+
+\begin{theorem}\label{th:protocol}
+For every finite channel,
+\begin{equation}\label{eq:ratio}
+ \boxed{\displaystyle
+  \beta(J_N)=\inf_{\substack{n,d,\psi,\Dec\\dh>p>0}}
+                     \frac{\log(1/h)}{\log(dh/p)} .}
+\end{equation}
+The same infimum holds for expected backward length. Any finite
+infimum can be approached with all forward messages first and one
+fixed-length reply from Bob. For a fixed test with $df>1$, the
+construction uses $m$ repetitions per candidate. It produces
+$m\log(df)-o(m)$ ebits at backward cost $m\log(1/h)+o(m)$.
+\end{theorem}
+
+The conditional score $f$ enters both parts of the cost. The subspace
+retained by Alice and Bob has dimension $(df)^m$ up to a
+subexponential factor. Bob finds a winner in a given trial with
+probability asymptotic to $(pf)^m$. The strict inequality $df>1$
+allows the output dimension to grow.
+
+\lead{An entropy threshold.}
+Put $D=I_R\otimes\nu$. All negative powers act on the support.
+For $\alpha>1$ and $s=(\alpha-1)/\alpha$, define
+\[
+ \widetilde H_\alpha^\downarrow(R|B)_\omega
+   =-\frac{1}{\alpha-1}
+          \log\tr\big[(D^{-s/2}\omega D^{-s/2})^\alpha\big].
+\]
+This is the sandwiched conditional R\'enyi entropy with the actual
+receiver marginal~\cite[eq.~(15)]{TBH}. A superscript $\uparrow$
+would optimize over a replacement density on $B$.
+
+\begin{theorem}\label{th:renyi}
+Fix $0<b<\infty$ and $s=b/(1+b)$. The following conditions are
+equivalent.
+\begin{enumerate}
+\item $\beta(J_N)\ge b$.
+\item Every heralded decoder satisfies $h\le(p/d)^s$.
+\item At every block length and for every preparation and every
+effect $0\preceq Y\preceq I$ on $RB$,
+\begin{equation}\label{eq:effect}
+              \tr\omega Y\le(\tr D Y)^s .
+\end{equation}
+\item At every block length and for every preparation,
+\begin{equation}\label{eq:renyi}
+ \|D^{-s/2}\omega D^{-s/2}\|_{1+b}\le1,
+ \qquad\text{equivalently}\qquad
+ \widetilde H_{1+b}^\downarrow(R|B)_\omega\ge0 .
+\end{equation}
+\end{enumerate}
+Here $\|\cdot\|_\alpha$ is the Schatten norm. Mixed preparations
+can be included in all the tests without changing the answer.
+\end{theorem}
+
+In particular the supremum of $\{1\}$ together with all orders
+$\alpha>1$ passing the uniform test is $1+\beta$. Including $1$ in
+the definition of the supremum makes no assertion about the sign
+of the von Neumann conditional entropy at that endpoint.
+Section~\ref{sec:relative} gives another exact formula using only
+ordinary relative entropy and coherent information.
+Section~\ref{sec:exponents} compares the cost with the exponent
+of deterministic Bell transmission and gives the full dependence
+of the score exponent on a worst-case feedback budget. Sections~\ref{sec:single}
+and~\ref{sec:marginal} recover both quantities from spin-zero
+projectors for depolarizing noise.
+
+\subsection*{Related questions}
+Bennett et al.~\cite[Secs.~5--6]{BDSW} relate one-way purification
+and quantum codes. The cost of communication in distillation is
+studied, for instance, in~\cite[Appendix~A]{BHLS}.
+Ambainis and Yang~\cite[Theorem~2]{AY} bound the fidelity obtainable
+without communication in a depolarization model. Kundu and
+Lalonde~\cite[Corollary~8]{KL} give linear bounds on the
+\emph{total} communication for specified noisy states with
+arbitrarily many copies. A lower bound on the sum of the two
+directions allows the entire charge to fall on the forward messages.
+Here that direction is free.
+
+Forward communication budgets per input copy appear in
+Wilde~\cite[Secs.~5 and 8]{Wilde} and Polloreno~\cite{Polloreno}.
+Leung~\cite[Sec.~II.A]{Leung} considers entanglement generated per
+use of a live channel with classical feedback. Our input is a
+supply of states. Entering channel coordinates does not give the
+parties extra calls to an adaptive device.
+
+The projection argument in Section~\ref{sec:operational} uses
+the isotropic twirl~\cite[eq.~(17)]{HHH} and is related to
+the rare delivery construction of Yan and Gan~\cite[Sec.~2]{YG}.
+We retain both the success probability and the Bell score.
+The weighted compression in Section~\ref{sec:compression} adapts
+their random matrix method~\cite[Lemma~6.1]{YG} and its
+factor-two form in~\cite[Lemma~7.2]{OP}. Pinching tensor powers
+to recover sandwiched R\'enyi quantities is familiar from quantum
+hypothesis testing~\cite[Theorem~III.7]{MO}. We include the
+arguments for the particular weighted test needed here.
+
+\section{One reply suffices}\label{sec:operational}
+
+\subsection*{Preparing a channel input by local filtering}
+If $\eta$ has Alice marginal $A$ of rank $a$, restrict Alice's
+space to its support. Then
+\[
+ J=\frac1a(A^{-1/2}\otimes I)\eta(A^{-1/2}\otimes I)
+\]
+has first marginal $I/a$ and is $J_N$ for a channel $N$. Indeed
+factor $J$ into rank-one terms and reshape their vectors, multiplied
+by $\sqrt a$, into Kraus matrices. The marginal condition says
+the sum of their adjoint products is the identity. The displayed
+filter and its inverse can each be scaled to a contraction. Alice
+can therefore convert either state to the other with positive
+probability. To provide any prescribed finite number of successes
+she can use disjoint groups of trials, announce their first
+successes and truncate so that the probability of any shortfall is
+as small as desired. On a shortfall she announces failure and
+both return a fixed state. This costs no backward bits and affects
+the Bell score by at most the shortfall probability. Thus
+$\beta(\eta)=\beta(J_N)$ under both charging conventions.
+
+Similarly, acting with a single Alice Kraus matrix $K$ on
+$J_N^{\otimes n}$ prepares, before $T$, the unnormalized vector
+$(K\otimes I)\ket{\phi_{a^n}}$. Every $\psi$ in~\eqref{eq:ph}
+arises up to a nonzero scalar by reshaping and scaling $K$.
+The normalization is conditional on Alice's success alone.
+
+\subsection*{Accounting for an interactive tree}
+Index the public leaves by the messages in both directions.
+Refine Alice's local operations into individual Kraus outcomes,
+including the final disposal of private systems. Use $i$ for the
+combined index. Fixing the public messages in a path fixes the
+operations to be applied locally. On each path Alice's and Bob's
+maps commute across laboratories, even if the choices depended on
+earlier messages. Unannounced Bob outcomes are summed consistently
+with the specified public messages.
+
+Let $a_i$ be the probability of Alice's refined path when she is
+supplied the indicated replies. When $a_i>0$, normalization gives
+a preparation as above. On that preparation the map retaining
+Bob's compatible histories is trace-nonincreasing, so we have
+numbers $p_i,h_i$ as in~\eqref{eq:ph}. With $c_i$ the number of
+backward bits, we have
+\begin{equation}\label{eq:path}
+ P_i=a_i p_i,\qquad \sum_i P_i=1,\qquad
+ F=\sum_i a_i h_i,\qquad \sum_i a_i2^{-c_i}\le1 .
+\end{equation}
+For the last assertion run Alice's operations on her marginal and
+replace every Bob bit by an independent fair bit. The leaf
+probabilities in this experiment are $a_i2^{-c_i}$. Unused code
+words or discarded impossible paths can only reduce their sum.
+This argument permits a different code after each forward history.
+
+Write $f_i=h_i/p_i$ on paths of positive probability. Nonnegativity
+of classical relative entropy against the subprobability
+$w_i=a_i2^{-c_i}$ gives
+\begin{equation}\label{eq:expected}
+ 0\le\sum_i P_i\log(P_i/w_i)
+     =\bar c+\sum_i P_i\log p_i .
+\end{equation}
+One can first normalize $w$ and then use $\sum w_i\le1$.
+
+\begin{proposition}\label{prop:finite}
+If every heralded decoder satisfies $h\le(p/d)^s$ for $s=b/(1+b)$,
+$b>0$, then every finite interactive protocol on Choi copies with
+$d\ge2$ obeys
+\begin{align}
+ F&\le 2^{(c-b\log d)/(1+b)},\label{eq:fixed}\\
+ F&\le d^{-s}+(1-d^{-s})\frac{\bar c}{b\log d}.\label{eq:avg}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Keep only $P_i>0$. Then $\sum a_i\le2^c$ by~\eqref{eq:path} and
+H\"older gives
+\[
+ F\le d^{-s}\sum_i a_i p_i^s
+    \le d^{-s}\Big(\sum_i a_i\Big)^{1-s}
+                 \Big(\sum_i a_i p_i\Big)^s .
+\]
+For expected length, $-\log p_i\ge b\log d+(1+b)\log f_i$
+when $f_i>0$. As a function of $f_i$ the right side is concave
+and lies above its chord from $(d^{-s},0)$ to $(1,b\log d)$
+on that interval. Below it use $-\log p_i\ge0$. Consequently
+\[
+ -\log p_i\ge b\log d\,
+           \frac{(f_i-d^{-s})_+}{1-d^{-s}},
+ \qquad (x)_+=\max\{x,0\}.
+\]
+Average using~\eqref{eq:expected} and $\sum_iP_i f_i=F$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.17cm,y=3.6cm,font=\footnotesize]
+\fill[Mist] (0,0) rectangle (8,1);
+\foreach \x in {0,2,4,6,8}{
+  \draw[white] (\x,0)--(\x,1);
+  \node[below,Ink] at (\x,-.015){$\x$};}
+\foreach \v/\w in {0/0,.25/0.25,.5/0.50,.75/0.75,1/1}{
+  \draw[white] (0,\v)--(8,\v);
+  \node[left,Ink] at (0,\v){$\w$};}
+\draw[Ink] (0,1.03)--(0,0)--(8.15,0);
+\draw[Clay,line width=1pt,dashed] (0,.0625)--(8,1);
+\draw[Sea,line width=1.1pt] plot[domain=0:8,samples=70] (\x,{pow(2,(\x-8)/2)});
+\fill[Sea] (4,.25) circle (1.6pt);
+\fill[Clay] (4,.53125) circle (1.6pt);
+\node[Clay,anchor=west,fill=Mist,inner sep=2pt] at (.25,.66){Expected length};
+\node[Sea,anchor=west,fill=Mist,inner sep=2pt] at (4.35,.14){Worst-case length};
+\node[Ink] at (4,-.20){Feedback bits};
+\node[Ink,rotate=90] at (-1.05,.5){Bell score};
+\end{tikzpicture}
+\caption{The two upper bounds when $b=1$ is a valid lower bound
+on cost and the target is eight ebits. Four bits in the worst case
+give $F\le1/4$. Four bits on average give $F\le17/32$.
+The curves illustrate the converse under its hypothesis.}
+\label{fig:budgets}
+\end{figure}
+
+\subsection*{Matching by subspace selection}
+\begin{proof}[Proof of Theorem~\ref{th:protocol}]
+For $dh\le p$, $h\le(p/d)^s$ holds automatically. For $dh>p>0$,
+that inequality is equivalent to
+$\log(1/h)\ge b\log(dh/p)$. Proposition~\ref{prop:finite}
+therefore proves the lower bound for every finite positive $b$
+at most the right side of~\eqref{eq:ratio}. This includes the case
+of an empty infimum by taking $b$ arbitrarily large.
+
+For the upper bound fix a test with $f=h/p>1/d$. Prepare $m$
+independent instances, requiring all Bob flags, with $L=d^m$.
+Alice applies a random unitary and Bob its conjugate on the
+successful output. This averaging, called twirling, fixes the Bell
+projection and randomizes its orthogonal complement. Conditional
+on all flags the state becomes
+\begin{equation}\label{eq:twirl}
+ f^m\Phi_L+\frac{1-f^m}{L^2-1}(I-\Phi_L).
+\end{equation}
+The unconditional Alice marginal becomes $I/L$. These statements
+average over the shared choice. A finite random choice implements
+both Haar averages exactly by convexity in finite-dimensional
+spaces of linear maps. Alice can send that choice forward, before
+Bob acts. His success map through the flags is fixed independently
+of the choice.
+
+For large $m$ choose
+\[
+ k=2^{\lfloor m\log(df)-\sqrt m\rfloor}.
+\]
+Alice projects onto the first $k$ coordinates. She can perform
+this test without knowing the flags and report her own success
+for free. It has probability $k/L$ after averaging. Bob requires
+all flags and projects onto the matching $k$ coordinates. Given
+Alice's success the probability of Bob's success is
+\begin{equation}\label{eq:filter}
+ p'=p^m\left[f^m+(1-f^m)\frac{Lk-1}{L^2-1}\right].
+\end{equation}
+Indeed the matching projection has trace $k^2$ and overlap $k/L$
+with $\Phi_L$. Divide by Alice's probability $k/L$. The first
+term contributes exactly $h^m$ to the unnormalized Bell score.
+Moreover $(Lk-1)/(L^2-1)\le k/L$, so
+$1\le p'/h^m\le1+2^{-\sqrt m}$.
+
+Alice supplies $M=\lceil m h^{-m}\rceil$ independent candidates
+that pass her own filters. She can use disjoint groups and
+truncate each retry loop with shortfall probability at most
+$1/(mM)$, including the initial preparation filters. Conditional
+on no shortfall the candidates have the prescribed independent
+laws. Bob checks them and replies with the first successful index
+or a failure symbol. Both keep the indicated pair or use a fixed
+fallback on failure. If Alice announces a shortfall, Bob sends the
+same padded failure codeword. All checks on Bob's side
+can follow Alice's last message. The probability of no winner
+conditional on no shortfall is at most $(1-p')^M\le e^{-m}$.
+Given a winner its score is at least $h^m/p'$. Sending the index
+costs at most $\lceil\log(M+1)\rceil=m\log(1/h)+O(\log m)$ bits.
+The joint score tends to one and $\log k=m\log(df)-o(m)$.
+\end{proof}
+
+For example, twirl two copies of the qubit Bell-diagonal law with
+identity probability $1-q$ at $q=4873/20000$ and keep $k=2$ of
+$L=4$ coordinates. Here $p=1$ and $f=1-q$ before repetition.
+Equation~\eqref{eq:filter} gives $p'=0.771768172$, whereas the
+unnormalized Bell contribution after the two projections,
+conditional on Alice's pass, is $0.600594301$. Dividing the second number by
+the first gives the conditional Bell score.
+
+\section{A Bell test with a weighted partial trace}\label{sec:compression}
+
+For a success map $\Dec$, pull the Bell test back through its
+adjoint to obtain
+\[
+ Y=(\id_R\otimes\Dec^*)(\Phi_d),\qquad
+ \tr_R Y=\Dec^*(I)/d .
+\]
+This is an effect since $\Dec^*(I)\preceq I$. Its score is $h$ and
+$\tr DY=p/d$. We must show that testing just these effects
+implies~\eqref{eq:effect} for all effects. A bound on the norm
+of $\tr_R Y$ alone would lose the probability of the successful
+branch. We therefore compress separately inside each eigenspace
+of that partial trace.
+
+\begin{lemma}\label{lem:clip}
+Suppose a finite family of rectangular matrices $A_j$ satisfies
+$\sum_j A_j^*A_j\preceq I$ and $\sum_j A_j A_j^*\preceq I$.
+For independent uniform fourth roots of unity $\epsilon_j$ there
+are contractions $Z(\epsilon)$ such that
+$\E\overline{\epsilon_j} Z=A_j/\sqrt2$. If every $A_j$ has range
+in a fixed subspace, the same can be required of $Z$.
+\end{lemma}
+\begin{proof}
+Here is the clipping argument of~\cite[Lemma~7.2]{OP}.
+Set $L=\sum_j\epsilon_j A_j$. The fourth moment is
+\[
+ \E(L^*L)^2=\Big(\sum_j A_j^*A_j\Big)^2+
+   \sum_i A_i^*\Big(\sum_j A_j A_j^*\Big)A_i-
+   \sum_j(A_j^*A_j)^2\preceq 2I,
+\]
+and likewise for $LL^*$. Only the two matchings of a phase with
+a conjugate survive, with the all-equal case counted once.
+Clip singular values at $1/\sqrt2$, calling the discarded part
+$H$. Since $(x-1/\sqrt2)_+^2\le x^4/8$ for $x\ge0$, both
+$\E H^*H$ and $\E HH^*$ are bounded above by $I/4$. Bessel's
+inequality on each vector and on adjoints shows that the matrices
+$\E\overline{\epsilon_j}H$ satisfy the original two bounds with
+right side $I/4$.
+
+Repeat with twice these coefficients as the new family on the
+same probability space. Sum all the clipped parts with weights
+$1,1/2,1/4,\ldots$. The series converges in norm with bound
+$\sqrt2$. Its first coefficients telescope to $A_j$, because
+the remainders after the corresponding rescaling tend to zero.
+Divide by $\sqrt2$ and project onto the indicated range if needed.
+\end{proof}
+
+\begin{lemma}\label{lem:weighted}
+Suppose $h\le(p/d)^s$ holds for all pure preparations and heralded
+decoders at the given block, in every reference dimension.
+For an effect $Y$ let $a$ be the number of distinct eigenvalues
+of $C=\tr_R Y$. Then
+\begin{equation}\label{eq:weighted}
+ \tr\omega Y\le 2^{1+s} a^{2-s}(\tr DY)^s.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $P$ be a spectral projection of $C$ at eigenvalue $\lambda$,
+$Y_P=(I\otimes P)Y(I\otimes P)$ and $w=\tr P\nu$.
+If $\lambda=0$, $Y_P=0$ by positivity. If $\lambda\ge1$,
+$\tr\omega Y_P\le w\le(\lambda w)^s$. For $0<\lambda<1$ take
+$k=\lfloor1/\lambda\rfloor$. Factor
+\[
+  Y_P=XX^*,\qquad X=\sum_i\ket i\otimes X_i
+       \colon \mathcal L\longrightarrow R\otimes B.
+\]
+We have $\sum X_i^*X_i\preceq I$ and
+$\sum X_i X_i^*=\lambda P$. The family
+\[
+ A_{ji}=X_i(\bra j\otimes I_{\mathcal L})\colon
+              \mathbb C^k\otimes\mathcal L\longrightarrow B,
+              \qquad 1\le j\le k,
+\]
+satisfies both hypotheses of Lemma~\ref{lem:clip}, since
+$k\lambda\le1$. Take its contraction $Z$ with range in $P$.
+Bob can apply $Z^*$ as a success branch, returning the
+$k$-dimensional factor and discarding $\mathcal L$.
+
+Writing $\psi=\sum_i\ket i u_i$ with unnormalized $u_i$, use
+the random, unnormalized preparation
+\[
+ \psi_\epsilon=\frac1{\sqrt k}\sum_{ji}\epsilon_{ji}\ket j u_i .
+\]
+On average its input marginal is the original one, by orthogonality
+of the phases. Thus $\E\|\psi_\epsilon\|^2=1$ and the unnormalized
+success probabilities obey $\E p_\epsilon\le w$ since
+$ZZ^*\preceq P$. Let $V$ be an isometry dilating $T$ with environment
+$E$. After projection onto the Bell vector the remaining amplitude
+on $\mathcal L\otimes E$ is
+\[
+  \frac1k\sum_{ji}\epsilon_{ji}
+        [(\bra j\otimes I_{\mathcal L})Z^*\otimes I_E]Vu_i .
+\]
+Its mean is $\sum_i(X_i^*\otimes I_E)Vu_i/\sqrt2$ by the prescribed
+coefficients. The squared norm of this mean is
+$\tr\omega Y_P/2$. Jensen's inequality followed by the heralded
+bound on normalized preparations gives
+\[
+ \frac12\tr\omega Y_P\le \E h_\epsilon
+ \le \E\left[\|\psi_\epsilon\|^{2(1-s)}
+                         (p_\epsilon/k)^s\right]
+ \le (w/k)^s\le (2\lambda w)^s .
+\]
+The third step is H\"older. A zero preparation contributes zero.
+For $k=1$ the required bound follows from $h=p\le p^s$ on normalized
+preparations.
+
+By Cauchy--Schwarz applied to the $a$ components after $Y^{1/2}$,
+$Y\preceq a\sum_P Y_P$. Finally
+$\sum_P\lambda w=\tr DY$. Summing the block bounds and using
+concavity of $x^s$ gives~\eqref{eq:weighted}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:renyi}]
+The first two conditions agree by Theorem~\ref{th:protocol}.
+The third implies the second by the pulled-back test. For the
+reverse, use Lemma~\ref{lem:weighted} on $j$ copies of $T,\psi,Y$.
+The partial trace is $C^{\otimes j}$, with at most $(j+1)^a$
+eigenvalues by counting multiplicities of the original values.
+Taking $j$th roots and letting $j$ grow yields~\eqref{eq:effect}.
+
+Suppose~\eqref{eq:renyi} holds. For an orthogonal projection $Y$,
+H\"older with exponents $1+b$ and $1/s$ gives~\eqref{eq:effect}
+since
+\[
+ \|D^{s/2}Y D^{s/2}\|_{1/s}^{1/s}
+       =\tr(YD^sY)^{1/s}\le\tr DY .
+\]
+The last inequality applies scalar concavity to each unit eigenvector
+of the compression on the range of $Y$. The support of $\omega$
+is contained in that of $D$, so inserting the inverse powers loses
+no contribution. Integrate the spectral projections of an effect
+over thresholds in $[0,1]$ and use concavity of the scalar power.
+
+Conversely, pinch $\omega^{\otimes j}$ by the spectral projections
+of $D^{\otimes j}$, deleting the off-diagonal blocks, and call the
+result $W$. The number $a_j$ of blocks is polynomial in $j$ for
+fixed $\omega$, and $\omega^{\otimes j}\preceq a_j W$ by the
+same Cauchy--Schwarz argument. The commuting pair $W,D^{\otimes j}$
+also has only polynomially many nonzero joint spectral projections.
+Indeed both matrices and all these projections commute with
+permutations of the $j$ pairs. In a tensor basis of matrix units,
+invariant coefficients are constant on words with the same counts.
+There are polynomially many counts, bounding the dimension of this
+algebra and hence the size of any linearly independent family.
+
+For each such projection $P$ write
+$p_P=\tr PW=\tr P\omega^{\otimes j}$ and $q_P=\tr P D^{\otimes j}$.
+Then $p_P\le q_P^s$ by~\eqref{eq:effect} at the longer block.
+With $\alpha=1+b$,
+\[
+ \tr\left[\big(D^{\otimes j}\big)^{-s/2}
+                  W\big(D^{\otimes j}\big)^{-s/2}\right]^\alpha
+   =\sum_{q_P>0}p_P^\alpha q_P^{1-\alpha}
+   \le \#\{P\}.
+\]
+Monotonicity of the Schatten norm on positive matrices and
+multiplicativity on tensor products now bound the $j$th power
+of the norm in~\eqref{eq:renyi} by a polynomial. Taking roots
+proves the claim. Finally~\eqref{eq:effect} passes to mixtures
+of preparations by concavity. This proves the mixed version of
+all the tests.
+\end{proof}
+
+Letting $b$ tend to infinity in~\eqref{eq:effect} shows that
+$\beta=\infty$ holds exactly when $\omega\preceq I_R\otimes\nu$
+after every preparation at every length. The converse uses
+$\tr\omega Y\le\min\{1,\tr DY\}$. This is the reduction inequality
+of Horodecki and Horodecki~\cite{HH} applied after all sender
+filters and on all powers. Checking the original Choi state alone
+would omit both quantifiers.
+
+\section{Two ways to eliminate a system}
+
+\subsection{Eliminating the reference}
+Let $V$ dilate $T$, from its input to $B\otimes E$. Use $\rho$
+for a channel input density, $\nu=T(\rho)$, and purify $\rho$
+by $R$. For $\beta(J_N)\ge b$ the following test is necessary
+and sufficient at all lengths.
+\begin{equation}\label{eq:dual}
+  \tr V\rho V^*(\nu^{-s}\otimes\zeta^s)\le1
+     \quad\text{for every input $\rho$ and environment density $\zeta$}.
+\end{equation}
+Indeed, apply $\nu^{-s/2}$ on $B$ to the pure vector on $RBE$.
+The resulting positive matrices on $RB$ and on $E$ have the same
+nonzero eigenvalues. By Schatten duality the $(1+b)$-norm on $E$
+is the supremum of its pairing with $\zeta^s$. This is
+exactly~\eqref{eq:dual}. A pure channel input gives supremum one,
+since the reference is then uncorrelated and the weighted
+receiver has density power $\nu^{1-s}$.
+
+Normalized input projections suffice in~\eqref{eq:dual}. To see
+this, group eigenvectors of $\rho^{\otimes j}$ by the counts of
+the single-copy letters, writing $\rho^{\otimes j}=\sum_i u_i\rho_i$
+with each $\rho_i$ a normalized projection, $u_i>0$ and
+$\sum_i u_i=1$. Then $\nu^{\otimes j}\succeq u_i T^{\otimes j}(\rho_i)$.
+The inverse power of order $s$ reverses this order, as follows by
+integrating $(x+t)^{-1}$ against a positive multiple of
+$t^{-s}\rd t$. For a singular matrix add $\epsilon I$ before
+comparison and take $\epsilon$ down to zero on the occupied
+space of each term. The contribution of the $i$th summand to
+the tensor test with $\zeta^{\otimes j}$ is thus at most
+$u_i^{1-s}$. There are polynomially many terms, so taking roots
+gives the unrestricted test.
+
+For a scalar form, measure $B$ in an eigenbasis of $\nu$ and
+$E$ in any basis. Let $P_{ij}$ be the joint law in $V\rho V^*$
+and $P_i$ the receiver marginal. Maximizing over the eigenvalues
+of $\zeta$ with the environment basis fixed gives
+\[
+ \left(\sum_j\left(\sum_{i:P_i>0}P_{ij}P_i^{-s}\right)^{1/(1-s)}
+                \right)^{1-s}\le1 .
+\]
+This is a test on distributions induced by the joint output.
+It grants the receiver no access to the environment.
+
+\subsection{Eliminating the decoder}\label{sec:relative}
+Choose the Schmidt decomposition of the global pure output
+across the receiver and the other two systems as
+\[
+ \ket{\Psi}=\sum_i\sqrt{\nu_i}\ket i_B\, U\ket i,
+ \qquad \nu_i>0 .
+\]
+Here $U$ maps a copy of the occupied Schmidt space isometrically
+into $RE$. In this basis use $\nu$ also for the diagonal density
+on the copy. Define $M(\tau)=\tr_R U\tau U^*$.
+Write $S(\tau)=-\tr\tau\log\tau$ and
+$\Drel(\tau\|\nu)=\tr\tau(\log\tau-\log\nu)$.
+
+\begin{theorem}\label{th:relative}
+The backward cost is
+\begin{equation}\label{eq:relative}
+ \boxed{\displaystyle
+ \beta(J_N)=\inf_{\substack{n,\psi,\tau\\S(\tau)>S(M(\tau))}}
+      \frac{\Drel(\tau\|\nu)}{S(\tau)-S(M(\tau))}.}
+\end{equation}
+The state $\tau$ ranges over the occupied Schmidt space.
+It need not commute with $\nu$.
+\end{theorem}
+
+The numerator measures the cost of selecting a different state
+on the Schmidt space. The denominator is the coherent information
+that would remain if Bob kept the complete output of his successful
+operation. A transpose in this selection step matters for complex
+filters.
+
+\begin{proof}
+Let $L$ be a contraction describing success, including all Bob
+dilation systems in its range. One obtains such an $L$ by stacking
+the Kraus matrices of a success map. With $G=L^*L$ and success
+probability $p>0$, the normalized $RE$ state is $U\tau U^*$ where
+\begin{equation}\label{eq:transpose}
+     p\tau=\sqrt\nu\,G^{\mathsf T}\sqrt\nu\preceq\nu .
+\end{equation}
+Here $G$ is compressed to the occupied space and the transpose
+uses the displayed Schmidt basis. Conversely any $p\tau\preceq\nu$
+is realized by solving for $G$, extending it by zero and taking
+$L=\sqrt G$. Since the successful global state is pure when Bob
+keeps the dilation, the coherent information to that receiver is
+$S(\tau)-S(M(\tau))$. By monotonicity of the matrix logarithm,
+$\Drel(\tau\|\nu)\le-\log p$, using regularization on kernels.
+
+Let $b$ be any finite positive lower bound on all the ratios
+in~\eqref{eq:relative}. On each positive-probability path
+of~\eqref{eq:path} we have
+\[
+ -\log p_i\ge b\,[S(\tau_i)-S(M_i(\tau_i))].
+\]
+This holds also for nonpositive differences. Coherent information
+$I(R\rangle B)=S(B)-S(RB)$ cannot increase on discarding Bob's
+extra systems and is convex in the joint state. Both facts follow
+from strong subadditivity~\cite{LR}, the latter by adjoining a
+classical label of the mixture on Bob's side and then forgetting
+it. Average over paths, forget their labels and twirl. By
+\eqref{eq:expected},
+\[
+ \bar c\ge b\,\big[\log d-h_2(F)-(1-F)\log(d^2-1)\big],
+\]
+where $h_2$ is binary entropy. We used the spectrum of the
+isotropic state with Bell score $F$. Taking reliable sequences
+proves the lower bound for the cost.
+
+For the reverse fix $\tau$ with positive denominator and choose
+$\epsilon>0$. On $j$ copies let $P_j$ project onto eigenvalues
+of $\nu^{\otimes j}$ at least
+$2^{-j(-\tr\tau\log\nu+\epsilon)}$ and $Q_j$ onto eigenvalues of
+$\tau^{\otimes j}$ at most $2^{-j(S(\tau)-\epsilon)}$.
+Each projection has probability tending to one in $\tau^{\otimes j}$
+by the classical law of large numbers in its own basis. Thus
+\begin{align}
+ X_j&=P_j Q_j\tau^{\otimes j}Q_jP_j\notag\\
+    &\preceq 2^{-j(S(\tau)-\epsilon)}P_j
+       \preceq 2^{j(\Drel(\tau\|\nu)+2\epsilon)}\nu^{\otimes j} .
+ \label{eq:smooth}
+\end{align}
+Moreover $\|X_j-\tau^{\otimes j}\|_1\to0$. On a purification
+the change in vector norm after $P_jQ_j$ is bounded by the sum
+of the two individual rejection amplitudes, by the triangle
+inequality and contractivity of $P_j$. Passing to reduced
+density matrices proves the claim without commutativity.
+
+Normalize $X_j$ to $\tau_j$. By~\eqref{eq:transpose} and
+\eqref{eq:smooth}, Bob can select $\tau_j$ with probability
+\[
+                 p_j=2^{-j(\Drel(\tau\|\nu)+2\epsilon)}\tr X_j .
+\]
+Entropy continuity~\cite[Theorem~1]{Aud} gives
+\[
+ I_j=S(\tau_j)-S(M^{\otimes j}(\tau_j))
+          =j[S(\tau)-S(M(\tau))]+o(j),
+\]
+since log dimensions are linear in $j$. For fixed large $j$
+require all $l$ independent blocks in a group to pass. Supply
+$\lceil l p_j^{-l}\rceil$ groups, with Alice's preparations
+retried as before. Bob reports the first passing group or failure
+at cost $l\log(1/p_j)+O(\log l)$. Given a winner, the group
+contains $l$ independent copies of the conditional state. The
+one-way hashing inequality~\cite[Theorem~10]{DW} gives every
+positive output rate below $I_j$ using only forward communication.
+First let $l\to\infty$ and approach this rate, then let $j\to\infty$
+and $\epsilon\downarrow0$. The resulting ratio is at most the
+one in~\eqref{eq:relative}. Theorem~\ref{th:protocol} already
+ensures that any such bound can also be approached with all
+forward communication first.
+\end{proof}
+
+\begin{corollary}\label{cor:yield}
+For any finite $b>\beta(\eta)$ there are reliable protocols with
+backward cost below $b$ per ebit and a positive asymptotic yield
+per input copy that may depend on $b$. In particular
+$\beta=\infty$ is equivalent to zero two-way distillable entanglement.
+\end{corollary}
+\begin{proof}
+Choose a fixed large finite protocol of dimension $d$, score $F$
+and cost $c$ with
+\[
+ c<b\,[\log d-h_2(F)-(1-F)\log(d^2-1)] .
+\]
+This is possible by reliability and the strict gap. Repeat this
+fixed protocol on independent inputs and apply forward hashing
+to its twirled outputs. The bracket is an achievable limiting
+yield per repetition. Conversely any positive two-way distillation
+rate supplies at least one finite protocol with a positive bracket,
+which by the same repetition has finite cost per ebit.
+\end{proof}
+
+An equivalent test follows by optimizing over $\tau$
+in~\eqref{eq:relative}. For all preparations and all strictly
+positive environment densities $\zeta$ require
+\[
+ \tr\exp\left(\frac{\ln\nu+bM^*(\ln\zeta)}{1+b}\right)\le1 .
+\]
+Indeed $-S(M(\tau))=\sup_\zeta\tr M(\tau)\log\zeta$.
+Substitute this in $b[S(\tau)-S(M(\tau))]\le\Drel(\tau\|\nu)$,
+switch to natural logs and maximize over $\tau$. The Gibbs
+formula used here follows from nonnegativity of relative entropy
+against the normalized exponential. This test and~\eqref{eq:dual}
+are equivalent when imposed at all lengths and preparations.
+
+\section{The cost and the Bell exponent}\label{sec:exponents}
+
+For a channel $T$ let $h_d(T)$ be the largest score with an
+arbitrary $d$-dimensional reference, a joint reference-input
+preparation and a trace-preserving decoder. The definition uses
+$T$ once. A best preparation may be taken pure by linearity. Put
+\begin{equation}\label{eq:xi}
+ \xi(N)=\inf_{n\ge1,\ d\ge2}
+             \frac{-\log h_d(N^{\otimes n})}{\log d}.
+\end{equation}
+Since a product preparation can attain $1/d$, $0\le\xi\le1$.
+There is no bound on $n$ for fixed $d$. This is also the exponent
+of the best deterministic forward-only score on any finite number
+of $J_N$ copies. In one direction refine the sender's instrument
+and select a good branch. In the other use the repeatable sender
+filter of Section~\ref{sec:operational}.
+
+For nonconstant $N$, the same exponent results from encoding one
+half of $\Phi_d$ as in Yan and Gan~\cite{YG}. Indeed, randomize
+the reference by the $d^2$ shift and phase unitaries, with the
+index retained at the sender. The reference marginal is now
+$I/d$ and the joint state with this index is a channel preparation
+on half of $\Phi_d$. Send the index by extra uses of $N$ and undo
+the randomization by the conjugate operation on the decoded system.
+For each fixed $d$ the cost in uses is unrestricted. Two distinct
+output densities can be distinguished with vanishing error after
+enough repetitions by repeating a separating two-outcome
+measurement. This suffices to send the finite index.
+
+Theorem~7.1 of~\cite{OP} identifies $\xi$ as the largest $s$
+in a uniform partial trace test with $\|\tr_R Y\|_\infty^s$ on
+the right of~\eqref{eq:effect}. In entropy terms the two critical
+orders are
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Receiver density & Conditional entropy & Critical order\\
+\midrule
+Actual marginal $\nu$ & $\widetilde H_\alpha^\downarrow$ &
+$1+\beta$\\
+Optimized density & $\widetilde H_\alpha^\uparrow$ &
+$1/(1-\xi)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both orders use the same baseline convention as after
+Theorem~\ref{th:renyi}. The second entry is infinite for $\xi=1$.
+
+We compare them using the ordered moments of a complex observable,
+as in Osman~\cite{Osman} and~\cite{Marks}. For every
+$T=N^{\otimes n}$, unit input $u$ and output matrix $X$, let
+$\Lambda=T^*$ and write
+\[
+ G=\|\Lambda(X)u\|^2,\quad
+ P=\ang{u}{\Lambda(X^*X)u},\quad
+ W=\ang{u}{\Lambda(XX^*)u}.
+\]
+Define $\sigma(N)$ as the largest $r\in[0,1]$ such that
+\begin{equation}\label{eq:ordered}
+  G\le P^{1-r}W^r
+\end{equation}
+in all these tests. At the endpoints use $G\le P$ and $G\le W$
+respectively. Schwarz gives $G\le P$, so the valid exponents
+form a closed initial interval.
+
+\begin{theorem}\label{th:chain}
+For every finite channel,
+\[
+ \boxed{\displaystyle \xi(N)\le\sigma(N)\le\beta(J_N)
+                    \le\frac{\xi(N)}{1-\xi(N)} .}
+\]
+At $\xi=1$ the last bound reads $+\infty$.
+\end{theorem}
+\begin{proof}
+We include a proof of the first inequality of this comparison,
+also obtained in~\cite[Theorem~1]{Marks}. For an arbitrary effect
+$Y$ at any block, let $\delta=\|\tr_R Y\|_\infty$. When $0<\delta<1$,
+apply the compression in Lemma~\ref{lem:weighted} once with
+$P$ there equal to the identity and $k=\lfloor1/\delta\rfloor$.
+The same two matrix bounds hold since $\tr_R Y\preceq\delta I$.
+Complete the success decoder arbitrarily. As the average
+preparation norm squared is one,
+$\tr\omega Y\le2 h_k(T)\le2k^{-\xi}$, with the trivial convention
+$h_1=1$. Tensoring and taking roots gives
+\begin{equation}\label{eq:unweighted}
+                \tr\omega Y\le\|\tr_R Y\|_\infty^\xi .
+\end{equation}
+For $\delta\ge1$ this is immediate. A zero partial trace means
+$Y=0$.
+
+Suppose $G>0$ and $W<P$, and set $v=\Lambda(X)u/\sqrt G$.
+On $m$ blocks write $v_j$ for the word with $v$ at position $j$
+and $u$ elsewhere, and $X_j$ for the output operator supported
+on that position. Use
+\[
+ \psi_m=m^{-1/2}\sum_j\ket j v_j,\qquad
+ Z_m=m^{-1/2}\sum_j\ket j\otimes X_j .
+\]
+Let $A_m$ be the projection of $Z_m^*Z_m$ onto values at most
+$P+\epsilon$ and $B_m$ the projection of
+$m^{-1}\sum_j X_jX_j^*$ onto values at most $W+\epsilon$.
+The map $L=(I\otimes B_m)Z_m A_m$ gives an effect
+$Y=LL^*/(P+\epsilon)$ whose reference partial trace has norm
+at most $(W+\epsilon)/(P+\epsilon)$.
+
+In the dilated word $\chi=(Vu)^{\otimes m}$, $A_m$ passes with
+probability tending to one. In $V^{\otimes m}v_j$, $B_m$ does so
+uniformly in $j$. Both statements follow by the variance bound
+$O(1/m)$ for averages of bounded observables on product states,
+with at most one changed letter. Suppress the identity on the
+environment. The amplitude
+\[
+ \ang{(I\otimes V^{\otimes m})\psi_m}{L\chi}
+ \ \longrightarrow\ \ang{Vv}{XVu}=\sqrt G .
+\]
+Indeed without the projections it equals $\sqrt G$ and
+$\|Z_m\|\le\|X\|$ controls the two changes in vector norm.
+Cauchy--Schwarz and~\eqref{eq:unweighted} give
+$G\le(P+\epsilon)^{1-\xi}(W+\epsilon)^\xi$. Let $\epsilon$
+decrease to zero. The cases $G=0$ or $W\ge P$ follow from
+Schwarz. This proves $\xi\le\sigma$.
+
+For the middle inequality take any heralded test from~\eqref{eq:ph}.
+Write $\psi=\sum_i\ket i u_i$,
+$M_{ij}=\Dec^*(\ket i\bra j)$ and
+\[
+ p_{ij}=\ang{u_j}{\Lambda(M_{ii})u_j},\qquad
+ a=\sum_i p_{ii},\qquad \sum_{ij}p_{ij}=p .
+\]
+Schwarz for the subunital completely positive map $\Dec^*$ gives
+$M_{ij}^*M_{ij}\preceq M_{jj}$ and
+$M_{ij}M_{ij}^*\preceq M_{ii}$. Thus~\eqref{eq:ordered}, extended
+by homogeneity, gives for $0<r<\sigma$
+\[
+ |\ang{u_i}{\Lambda(M_{ij})u_j}|
+     \le \|u_i\|p_{jj}^{(1-r)/2}p_{ij}^{r/2}.
+\]
+Summing over $i\ne j$ by H\"older with reciprocal exponents
+$1/2,(1-r)/2,r/2$ yields
+\begin{equation}\label{eq:hoff}
+  dh-a\le(d-1)^{1-r/2}a^{(1-r)/2}(p-a)^{r/2}.
+\end{equation}
+Average over conjugate changes of the two Bell bases. The mean
+of $a$ is $\bar a=(dh+p)/(d+1)$, by the diagonal mass of the
+twirled state of trace $p$. The right side is concave in $a$
+by the weighted geometric mean inequality, so~\eqref{eq:hoff}
+holds with $a$ replaced by $\bar a$.
+
+For $dh>p>0$ take $m$ copies before averaging. Replace $(d,h,p)$
+by $(d^m,h^m,p^m)$. The $m$th root of $\bar a$ tends to $h$,
+and the $m$th root of the left side tends to $dh$. Bound
+$p^m-\bar a\le p^m$. Taking roots and squaring the resulting
+inequality gives $h^2\le h^{1-r}(p/d)^r$. This is exactly
+$h\le(p/d)^{r/(1+r)}$. Now Theorem~\ref{th:renyi} and $r\uparrow
+\sigma$ give $\sigma\le\beta$, also trivial at $\sigma=0$.
+This extends the deterministic moment estimate of~\cite{Marks}
+by keeping the branch trace $p$.
+
+Finally deterministic decoders have $p=1$. For $\xi<1$ use
+scores with $-\log h/\log d$ approaching $\xi$ from above
+or attaining it. Equation~\eqref{eq:ratio} gives the last bound.
+\end{proof}
+
+\subsection{A fixed feedback budget}\label{sec:curve}
+
+Below the reliable cost the best score decays as a power of
+the target dimension. The power depends on how many bits
+Bob can send per target ebit. For integer
+$c\ge0$ let $F_d(c)$ be the supremum of the unconditional
+score on $J_N$ copies with at most $c$ bits from Bob on every
+run. As before, the number of copies is unrestricted.
+
+For fixed $d,c$, use all heralded tests~\eqref{eq:ph} of dimension
+$d$ on all powers of $N$ and set
+\[
+ U_d(c)=\sup_{p>0}\min\{h/p,\,2^c h\}
+       =\sup_{p=2^{-c}}\frac hp.
+\]
+For the second equality, thin the success probability by random
+rejection when it is above $2^{-c}$. When it is below, keep
+a suitable fraction of failures as successes with a fixed output.
+Thinning preserves the conditional score and adding successes can
+only increase $h$.
+For each test with $h>0$ write
+\[
+ x=\frac{\log(1/p)}{\log d},\qquad
+ y=\frac{\log(p/h)}{\log d}.
+\]
+Here $x$ measures the rarity of the branch and $y$ the loss of
+fidelity conditional on it. Both are nonnegative. Let $\mathcal C$
+be the closure of the pairs $(x,y)$ over all dimensions $d\ge2$
+and all such tests. Define
+\[
+              \theta(\lambda)=\inf_{(x,y)\in\mathcal C}(y+\lambda x),
+                     \qquad 0\le\lambda\le1 .
+\]
+
+\begin{theorem}\label{th:curve}
+For all integers $d\ge2$ and $c\ge0$,
+\begin{equation}\label{eq:budget}
+          [1-(1-2^{-c})^{2^c}]\, U_d(c)\le F_d(c)\le U_d(c) .
+\end{equation}
+For every fixed $r\ge0$ the limit
+\begin{align}
+ E(r)&=\lim_{d\to\infty}
+       \frac{-\log F_d(\lfloor r\log d\rfloor)}{\log d}\notag\\
+     &=\inf_{(x,y)\in\mathcal C}\{y+(x-r)_+\}
+       =\max_{0\le\lambda\le1}\{\theta(\lambda)-\lambda r\}
+ \label{eq:curve}
+\end{align}
+exists and is unchanged by allowing only one reply.
+In particular $E(0)=\xi(N)$. If $\beta=\beta(J_N)$ is finite,
+$E(r)>0$ exactly for $r<\beta$ and
+\begin{equation}\label{eq:costline}
+ \theta(\lambda)=\lambda\beta\quad
+            (0\le\lambda\le1/(1+\beta)).
+\end{equation}
+If $\beta=\infty$ then $F_d(c)=1/d$ for every finite $c$.
+\end{theorem}
+
+\begin{proof}
+Take the paths of positive probability in~\eqref{eq:path}
+and put $A=\sum_i a_i$, so $1\le A\le2^c$.
+For nonconstant $N$ we can mix their tests with weights $a_i/A$.
+To see this, pad preparations to a common input length and
+superpose them with the square roots of these weights. Include
+two labels for $i$ on extra channel inputs. Use orthogonal states
+for the first label and trace out its channel outputs, removing
+cross terms exactly. Encode the second label by repetition as at
+the start of this section. After reading this label Bob uses the
+corresponding success map. There are finitely many labels, so
+\[
+ p\longrightarrow\sum_i a_i p_i/A=1/A,\qquad
+ h\longrightarrow\sum_i a_i h_i/A=F/A .
+\]
+The minimum defining $U_d(c)$ tends to $F$.
+When $N$ is constant, separability and a product preparation
+give $F_d(c)=U_d(c)=1/d$.
+
+Conversely, for a test with $p=2^{-c}$, have Alice supply $2^c$
+independent candidates and let Bob report the first success. On
+complete failure he reports index one and uses a fixed output.
+The score is at least $f[1-(1-2^{-c})^{2^c}]$ up to arbitrarily
+small truncation error. This proves the bound with one reply,
+including $c=0$. The bracket is at least $1-e^{-1}$.
+
+With $c=\lfloor r\log d\rfloor$ a test contributes at most
+$d^{-y-(x-r)_+}$ to $U_d(c)$. Thus the upper estimate on $F_d$
+gives the lower bound on the limit inferior in~\eqref{eq:curve}.
+For the reverse choose a
+fixed test in dimension $d_0$ with pair $(x,y)$, and for each target
+$d$ repeat it $j=\lceil\log d/\log d_0\rceil$ times. The new
+dimension $D'=d_0^j$ satisfies $d\le D'<d_0d$ and the pair stays
+the same. Use the list construction with $c=\lfloor r\log d\rfloor$.
+To reduce the output to dimension $d$, twirl the resulting pair
+and have each party keep the first $d$ coordinates, replacing
+other outcomes locally by a fixed state. The Bell component alone
+retains at least a fraction $d/D'$ of the score. The shared
+twirl can be chosen by Alice in advance independently of the
+experiment. Since $\log D'=\log d+O(1)$, the limit superior is at
+most $y+(x-r)_+$. Taking the infimum proves the first equality
+for the limit.
+
+The set $\mathcal C$ is convex. Tensor products of two tests
+average their pairs with weights proportional to the logarithms
+of their dimensions. Taking different numbers of copies of the
+two tests gives a dense set of weights. For the last equality
+in~\eqref{eq:curve} transform $\mathcal C$ by
+$(x,y)\mapsto(y,y+x-r)$. Minimizing the maximum of the two
+coordinates gives the value $E(r)$ just proved. For every
+$z<E(r)$ the transformed convex set is disjoint from the open
+quadrant $(-\infty,z)^2$. A separating nonzero linear functional
+bounded above on the quadrant has nonnegative coefficients,
+which can be normalized to $(1-\lambda,\lambda)$. Hence
+$\theta(\lambda)-\lambda r\ge z$. Taking $z$ up to $E(r)$ proves the
+claim since the reverse inequality is immediate and the infimum
+of continuous affine functions is upper semicontinuous in
+$\lambda$.
+
+At $r=0$ a success decoder can be completed without lowering
+$h$, so $\inf(x+y)=\xi$. For finite $\beta$,
+Theorem~\ref{th:protocol} gives
+$x+(1+\beta)y\ge\beta$ when $y<1$, and the same inequality is
+automatic for $y\ge1$. Thus $\theta(\lambda)\ge\lambda\beta$ in the
+stated interval. Conversely there are reliable protocols with
+$c/\log d$ approaching $\beta$, by diagonal selection. The upper
+bound in~\eqref{eq:budget} gives tests at these dimensions with
+$p=2^{-c}$ and $f\ge F/2$. Hence $y\to0$ and
+$\limsup x\le\beta$, proving~\eqref{eq:costline}. This also gives
+$E(r)=0$ for $r\ge\beta$. For $r<\beta$ use
+$\lambda=1/(1+\beta)$ in~\eqref{eq:curve}. At infinite cost
+every test has $h\le p/d$, so~\eqref{eq:path} gives $F\le1/d$
+and a product preparation attains equality.
+\end{proof}
+
+The expected-length constraint has a different consequence
+for imperfect targets. If $0<\beta<\infty$ and
+$\limsup\bar c/\log d\le r$, the largest possible limiting score
+is $\min\{1,r/\beta\}$. The upper bound follows from~\eqref{eq:avg}
+at $b=\beta$. For equality have Alice announce an independent
+coin flip and run a reliable sequence approaching $\beta$ with
+probability $\min\{1,r/\beta\}$, producing a product state
+otherwise. In particular both budgets have the same reliable
+threshold even though the scores below it behave differently.
+
+\subsection{A family of partial trace tests}
+
+For $0\le\lambda\le1$, $\theta(\lambda)$ is the largest $t$ for which
+every heralded decoder satisfies
+\[
+                       h\le d^{-t}p^{1-\lambda}.
+\]
+This follows directly from the definitions. A zero probability
+gives a trivial bound, and at $\lambda=1$ we omit the factor
+$p^0$. For $1-\lambda\le t\le1$ this test is equivalent to
+\begin{equation}\label{eq:interpolate}
+ \tr\omega Y\le
+       (\tr D Y)^{1-\lambda}
+       \|\tr_R Y\|_\infty^{t+\lambda-1}
+\end{equation}
+on all blocks, preparations and nonzero effects, omitting any
+factor of exponent zero. This includes the deterministic test
+at $\lambda=1$ and the feedback test at $t=1-\lambda$.
+When $\beta$ is finite the range covers $t=\theta(\lambda)$ for
+$\lambda\ge1/(1+\beta)$ by~\eqref{eq:costline} and monotonicity.
+The smaller values of $\lambda$ cannot give a larger maximum
+in~\eqref{eq:curve} than the two ends of the linear segment.
+
+Indeed the pulled-back Bell effect has $\tr DY=p/d$ and
+$\|\tr_RY\|_\infty\le1/d$. Conversely repeat
+Lemma~\ref{lem:weighted} with $z$ an eigenvalue of $C=\tr_R Y$
+and $w$ the corresponding receiver weight. For $0<z<1$ the
+compression now bounds the score of this block by
+$2^{1+t}z^t w^{1-\lambda}$, using H\"older with weights
+$\lambda,1-\lambda$ on the preparation mass and success
+probability. For $z\ge1$ use $w\le z^t w^{1-\lambda}$.
+Zero blocks can be omitted. In each term use
+\[
+ z^t w^{1-\lambda}
+   \le (zw)^{1-\lambda}\|C\|_\infty^{t+\lambda-1}.
+\]
+The pinching and summation cost is at most
+$2^{1+t}a^{1+\lambda}$ for $a$ distinct eigenvalues, using
+$\sum zw=\tr DY$. As before, apply the bound to tensor powers
+and take roots. This proves~\eqref{eq:interpolate}.
+
+\subsection{Why the assistance hypothesis matters}
+By Theorem~\ref{th:chain}, $\xi$, $\sigma$ and $\beta$ vanish together.
+For channels of positive symmetric-side-channel-assisted capacity,
+Yan and Gan~\cite[Theorem~2.1]{YG} identify $\xi=0$ with
+positive unassisted quantum capacity $Q$. A symmetric side channel
+has a dilation into the symmetric subspace of two equal outputs,
+one delivered to the receiver. For qubit channels the hypothesis
+holds outside the antidegradable set by
+\mbox{\cite[Theorem~4.12]{Iyer}} and
+\cite[Theorem~2.1 and Corollary~7.3]{OP}. An antidegradable channel
+allows the environment to simulate the receiver.
+
+For example, let a qubit erasure channel deliver its input with
+probability $0<u\le1/2$. It can deliver the input to either of two
+receivers on disjoint events of probability $u$ each, returning a
+flag elsewhere. This rules out positive unassisted capacity.
+Indeed identical decoders would give equal Bell scores on the two
+marginals, whose sum is at most $1+1/d$. This follows by adding
+the two Bell projections sharing a reference. Their product has
+norm $1/d$ by contraction of the two Bell vectors, and for two
+projections the norm of their sum is at most one plus the norm
+of their product, by the block Gram matrix of their two inclusions.
+
+Nevertheless $\beta=0$. Encode the $d$ basis states by the position
+of one excitation among $d$ qubits. Bob keeps the sector in which
+the excitation arrives and decodes its position. For a fixed set
+$S$ of unerased positions, the success map on the code is projection
+onto those positions, followed by the identification of their
+labels. Thus with a Bell input
+\[
+ p=u,\qquad h=\E[(|S|/d)^2]=u^2+u(1-u)/d .
+\]
+The ratio in~\eqref{eq:ratio} tends to zero as $d$ grows.
+Thus a vanishing cost per ebit need not imply positive
+unassisted capacity for an antidegradable channel.
+
+\section{One irreducible projector at each length}\label{sec:single}
+
+Consider now the qubit depolarizing channel
+\[
+  D_q(X)=tX+(1-t)\tr(X)I/2,\qquad
+  t=1-4q/3,\qquad 0<q<3/4 .
+\]
+The normalized Choi state $J$ has Bell probabilities
+$\mathbf p=(1-q,q/3,q/3,q/3)$. The total probability of applying
+a nonidentity Pauli is $q$. We use the spin-zero channels
+of~\cite[Sec.~12]{OP}, building on the spin-zero restriction of
+Khodaiemehr and Feng~\cite[Theorem~VIII.2]{KF}. Theorem~12.1
+of~\cite{OP} transfers normalized coherent information by additive estimates. Here the scores may already be
+exponentially small, so we compare positive matrices in order.
+This section concerns the deterministic exponent $\xi$.
+
+For even $n$, let $V_n$ be the space of $n$-qubit vectors fixed
+by all $U^{\otimes n}$, $U\in\spin$. Its projection and dimension
+are
+\[
+ \Pi_n=\int_{\spin} U^{\otimes n}\rd U,\qquad
+ d_n=\frac{\binom{n}{n/2}}{n/2+1},
+ \qquad d_0=1 .
+\]
+Haar measures are normalized. Take $r$ a nearest integer to
+$nq/3$, with either tie convention, and $m=n-4r$. For sufficiently
+large $n$ we have $r,m>0$. Define
+\[
+           \lambda=(n-3r,r,r,r).
+\]
+On $V_n\otimes V_n$, simultaneous site permutations have a unique
+irreducible summand of shape $\lambda$. Denote its projection by
+$P_\lambda$ and its dimension by $f_\lambda$. The density
+$P_\lambda/f_\lambda$ is the normalized Choi state of a channel
+$T_{n,r}$ on $V_n$. We verify these assertions below.
+
+\begin{theorem}\label{th:spin}
+For $s\in[0,1]$, let
+\[
+       A_n(s)=\sup_{d\ge2} d^s h_d(T_{n,r}) .
+\]
+Then
+\begin{equation}\label{eq:spin}
+ \boxed{\displaystyle \xi(D_q)=\max\{s\in[0,1]:
+                         \limsup_{n\to\infty,\ n\ {\rm even}}
+                     n^{-1}\log A_n(s)\le0\}.}
+\end{equation}
+For $s\le\xi(D_q)$ the quantity $A_n(s)$ is at most polynomial in
+$n$. For $s>\xi(D_q)$ it is at least $2^{c n}$ for some $c>0$
+at every sufficiently large even $n$. The same conclusions hold
+along any unbounded subsequence of the even lengths.
+\end{theorem}
+
+The score uses just one occurrence of $T_{n,r}$ at each length.
+The supremum is finite. Every pure reference-input preparation
+has Schmidt rank at most $d_n$, and local Kraus maps cannot
+increase the rank of any pure component. Cauchy--Schwarz on
+Schmidt coefficients therefore bounds the Bell score by $d_n/d$.
+
+\subsection{Constructing the projector}
+We give details to specify the embedding in physical pairs.
+Use $\vecm(C)=\sum_i\ket i\otimes C\ket i$ and let
+$e_1,\ldots,e_4$ be the vectorizations of
+$(I,iX,iY,iZ)/\sqrt2$ for the Pauli matrices $X,Y,Z$.
+Let $c_4=e_1\wedge e_2\wedge e_3\wedge e_4$ be the unit alternating
+tensor, the signed sum of the $4!$ different words divided by
+$\sqrt{4!}$. Set
+\[
+        v_\lambda=c_4^{\otimes r}\otimes e_1^{\otimes m} .
+\]
+The following uses Schur--Weyl duality and the dimension formula
+for symmetric group representations~\cite[Lectures 4 and 6]{FH}.
+On the $n$ pairs, viewed as four-level systems, the decomposition
+is $\bigoplus_\mu F_\mu\otimes[\mu]$ with $F_\mu$ the irreducible
+polynomial representation of $\mathrm{GL}_4$ of highest weight
+$\mu$ and $[\mu]$ the irreducible symmetric group module of that
+shape. The span $H$ of all simultaneous permutations of
+$v_\lambda$ is one copy of $[\lambda]$. Indeed $v_\lambda$ has
+diagonal weight $\lambda$ and is fixed by the upper unitriangular
+matrices, so it lies in the highest weight line of $F_\lambda$
+tensored with $[\lambda]$. Its permutation orbit spans this
+whole copy. Similarly $V_n$ carries $[(n/2,n/2)]$, giving the
+stated dimension.
+
+In this Bell basis the two independent collective rotations act
+as $\mathrm{SO}(4)$ on the real span. Left and right multiplication
+of the displayed matrices by unit quaternions preserve the real
+span and its metric. The action has finite kernel, hence has the
+full dimension six of the connected group $\mathrm{SO}(4)$.
+Now $F_\lambda=\det^r\otimes\operatorname{Sym}^m(\mathbb C^4)$.
+Its rotation-invariant subspace is one dimensional. A homogeneous
+invariant polynomial of even degree $m$ is constant on the real
+unit sphere and is therefore a multiple of
+$(x_1^2+\cdots+x_4^2)^{m/2}$, with the identity extending to
+complex arguments. This proves the required multiplicity in the
+fixed space $V_n\otimes V_n$.
+
+Write $D_0=\Pi_n\otimes\Pi_n$. The full columns $c_4$ are fixed
+by the independent rotations since their action has determinant
+one. Projecting the free pairs thus gives
+\begin{equation}\label{eq:column}
+ D_0 v_\lambda=c_4^{\otimes r}\otimes
+                   2^{-m/2}\vecm(\Pi_m),\qquad
+          \|D_0 v_\lambda\|^2=d_m/2^m .
+\end{equation}
+The spin projections are real in the computational basis since
+entrywise conjugation preserves $\spin$. By Schur's lemma the
+compression of the projection $P_H$ is
+\[
+             D_0 P_H D_0=(d_m/2^m)P_\lambda .
+\]
+Indeed $D_0$ intertwines the irreducible modules, with squared
+scale determined by~\eqref{eq:column}. Permutation averaging
+the state of the normalized projected vector yields precisely
+$P_\lambda/f_\lambda$. Its Alice marginal is $I_{V_n}/d_n$ by
+irreducibility on $V_n$, verifying the channel assertion in a
+real orthonormal basis. We will use this random grouping description
+of its Choi state.
+
+\subsection{The global upper bound}
+All vectors in $H$ have exact Bell type $\lambda$. Thus
+\[
+   J^{\otimes n}\succeq
+                \Big(\prod_i \mathbf p_i^{\lambda_i}\Big)P_H .
+\]
+Compress on Alice and Bob to $V_n$, and multiply by $2^n/d_n$
+to normalize the input Choi factor. By~\eqref{eq:column} the
+independent channel restricted to $V_n$ at the input and projected
+onto $V_n$ at the output dominates $c_n T_{n,r}$ in completely
+positive order, where
+\[
+ c_n=\frac{2^n}{d_n}\frac{d_m}{2^m}
+               f_\lambda\prod_i \mathbf p_i^{\lambda_i}.
+\]
+Indeed positivity of the difference of the Choi matrices gives
+complete positivity by factoring the difference into Kraus
+vectors. Here $c_n\ge1/\poly(n)$. To see this, the dimension
+formula gives
+\[
+ f_\lambda=
+ \frac{n!\prod_{i<j}(\lambda_i-\lambda_j+j-i)}
+      {\prod_{i=1}^4(\lambda_i+4-i)!}
+ \ge\frac{n!}{\prod_i\lambda_i!}(n+3)^{-6}.
+\]
+Stirling's formula gives an inverse polynomial lower bound for
+the multinomial probability since $\lambda_i=n\mathbf p_i+O(1)$
+and the probabilities are fixed and positive. Likewise
+$d_m/2^m$ is inverse polynomial. Completing the output projection
+arbitrarily on failure gives
+\begin{equation}\label{eq:global}
+             h_d(T_{n,r})\le c_n^{-1}d^{-\xi(D_q)} .
+\end{equation}
+
+\subsection{A comparison on a subset of physical pairs}
+Let $\eta_{n,k}$ be the first $k$-pair reduction of $P_\lambda/f_\lambda$
+embedded in the physical qubits. Write
+\[
+ \Phi_U=(I\otimes U)\Phi_2(I\otimes U)^*,\quad
+ J_U=t\Phi_U+(1-t)I/4,\qquad
+ \mu_k=\int_{\spin} J_U^{\otimes k}\rd U .
+\]
+The same unknown rotation occurs on every pair. This will account
+for the correlation between the free sites.
+
+\begin{lemma}\label{lem:local}
+For fixed $q$ there is a constant $C_q$ such that for all sufficiently
+large even $n$ and $1\le k\le\min\{m/4,r/2\}$,
+\begin{equation}\label{eq:local}
+ e^{-C_q k^2/n}\mu_k\preceq\eta_{n,k}
+                 \preceq e^{C_q k^2/n}\mu_k .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We compare first the free sites and then the quartets. Use
+$(x)_j=x(x-1)\cdots(x-j+1)$ with $(x)_0=1$.
+
+\lead{The free sites.}
+Reduce the state of $\vecm(\Pi_m)/\sqrt{d_m}$ to $\ell$ pairs.
+Compare it with $\int\Phi_U^{\otimes\ell}\rd U$. For $N$ qubits,
+the spin-$z$ representation has dimension $2z+1$ and multiplicity
+\[
+ d_{N,z}=(2z+1)B_N(z),\qquad
+ B_N(z)=\frac{N!}{(N/2-z)!(N/2+z+1)!}.
+\]
+Here $z$ runs from $0$ or $1/2$ in unit steps to $N/2$. This
+multiplicity also follows by subtracting the counts of basis
+vectors at consecutive magnetic weights $z,z+1$.
+
+In both densities the spin labels on Alice and Bob agree.
+Conditional on spin $z$, both have independent maximally mixed
+spin factors and a maximally entangled multiplicity pair.
+For the Haar mixture, decompose the Bell vector using conjugate
+bases on the two sides and average the spin factor on Bob.
+Inequivalent spin labels have zero cross terms by Schur's lemma.
+For the free reduction, split the $m$ sites into $\ell$ and
+$m-\ell$. Only equal spins can couple to spin zero. Their invariant
+line is maximally entangled, since one spin reduction is invariant
+and irreducible. In this decomposition $\Pi_m$ is the direct sum
+over $z$ of the invariant line projection tensored with the two
+multiplicity identities. Vectorizing and tracing the remaining
+pairs removes cross terms between different spins and gives the
+claimed factors.
+
+The weights for the free reduction and the Haar mixture are,
+respectively,
+\[
+ \frac{d_{\ell,z}d_{m-\ell,z}}{d_m},
+      \qquad \frac{(2z+1)d_{\ell,z}}{2^\ell}.
+\]
+Thus on the common block the ratio is
+\begin{equation}\label{eq:ratio-spin}
+ R_z=\frac{2^\ell B_{m-\ell}(z)}{B_m(0)}
+ =\frac{2^\ell(m/2)_{\ell/2+z}(m/2+1)_{\ell/2-z}}{(m)_\ell}.
+\end{equation}
+Since $B_{m-\ell}(z)$ decreases, the minimum is at $z=\ell/2$.
+For $0\le\ell\le m/4$ we have
+\[
+ e^{-2\ell^2/m}\le\frac{2^\ell(m/2)_\ell}{(m)_\ell}
+       \le R_z\le\left(\frac{m+2}{m-\ell+1}\right)^\ell
+       \le e^{4\ell^2/m}.
+\]
+For the left inequality use $\ln(1-x)\ge-2x$ for $0\le x\le1/2$
+on the numerator factors $1-2i/m$, and for the right use
+$\ln(1+x)\le x$. The empty selection contributes one.
+
+\lead{The quartets.}
+Use the permutation average of~\eqref{eq:column}. Fix the subset
+of $\ell$ free sites in the first $k$ positions and put $a=k-\ell$.
+The probability of exactly that assignment with every other
+selected position in a different quartet is
+\[
+          \frac{(m)_\ell\,4^a(r)_a}{(n)_k}.
+\]
+Each singly hit quartet contributes $I/4$ by the one-pair marginal
+of the unit alternating tensor. Retain just these positive terms
+for the lower bound. With $t_n=m/n$ their coefficient is at least
+\[
+ t_n^\ell(1-t_n)^a\exp(-\ell^2/m-a^2/r),
+\]
+by the same elementary bound on $\ln(1-x)$.
+
+For the upper bound allow repeated hits. The probability of the
+specified free subset is now $(m)_\ell(4r)_a/(n)_k$, at most
+$t_n^\ell(1-t_n)^a\exp(k^2/n)$. Conditional on this subset,
+sample $a$ positions without replacement from the $4r$ quartet
+sites. Let $D'$ count the hits after the first in each occupied
+quartet. At most $2D'$ selected positions belong to multiply hit
+quartets. Any density on $v$ pairs is bounded by $4^v(I/4)^{\otimes v}$.
+Consequently the conditional matrix on the $a$ sites for a given
+assignment is bounded by $16^{D'}(I/4)^{\otimes a}$.
+At draw $j$ the conditional probability of a repeat is at most
+$3(j-1)/(4r-j+1)\le j/r$ since $a\le r/2$. Iterating conditional
+expectation gives
+\[
+                 \E16^{D'}\le\prod_{j=1}^a(1+15j/r)
+                                      \le e^{15a^2/r}.
+\]
+
+Combine these estimates with the free-site comparison.
+Since $t_n=t+O(1/n)$ with $0<t<1$, replacing
+$t_n^\ell(1-t_n)^a$ by $t^\ell(1-t)^a$ costs a factor
+$\exp(O_q(k/n))$ in either direction. Both $m$ and $r$ are
+linear in $n$. Summing over the prescribed subsets gives precisely
+the expansion of $\mu_k$ between the two factors in~\eqref{eq:local}.
+\end{proof}
+
+\subsection{Two physical pairs at the proposed noise}
+The distinction between independent rotations and one common
+rotation is already visible on two pairs. Suppose $m/n=t$ exactly.
+Split Alice's two qubits into spin zero and spin one, and likewise
+for Bob. In each of the four joint sectors the matrices
+$\eta_{n,2}$ and $\mu_2$ are scalar, since they commute with the
+two independent collective rotations. Combine the two mixed-spin
+sectors, which have equal eigenvalues. In the order $(0,0)$,
+mixed, $(1,1)$ the eigenvalues of $\mu_2$ are
+\[
+               \frac{1+3t^2}{16},\qquad
+               \frac{1-t^2}{16},\qquad
+               \frac{3+t^2}{48}.
+\]
+Indeed the two-free-site Haar term has weights $1/4$ and $3/4$
+on the equal-spin sectors and the remaining term is maximally
+mixed. Independently twirling the two pairs would instead give
+$I/16$ throughout.
+
+For $\eta_{n,2}$ the two free sites have probability
+$u=m(m-1)/(n(n-1))$. Both sites hit the same quartet with
+probability $v=12r/(n(n-1))$. In that case the two-pair reduction
+is uniform on the six-dimensional antisymmetric subspace by
+expanding the alternating tensor. Swapping the pairs swaps Alice's
+sites and Bob's sites together, so this is exactly the mixed-spin
+sector. Assignments with one free site or two different quartets give
+$I/16$.
+Using~\eqref{eq:ratio-spin}, the three eigenvalues are
+\[
+ \frac{uR_0}{4}+\frac{1-u-v}{16},\qquad
+ \frac{v}{6}+\frac{1-u-v}{16},\qquad
+ \frac{uR_1}{12}+\frac{1-u-v}{16}.
+\]
+Thus the cost of fixing the global diagram in this example is a
+relative error of order $1/n$ in every sector.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.096cm,y=.73cm,font=\small]
+\fill[Mist] (-40,.5) rectangle (75,3.5);
+\foreach \v in {-40,-20,0,20,40,60}{
+    \draw[white] (\v,.5)--(\v,3.5);
+    \node[below,Ink,font=\footnotesize] at (\v,.45){$\v$};}
+\draw[Ink] (0,.5)--(0,3.5);
+\fill[Sea] (0,3.23) rectangle (45.5428,2.77);
+\fill[Sea] (0,2.23) rectangle (56.4654,1.77);
+\fill[Clay] (0,1.23) rectangle (-28.1833,.77);
+\node[anchor=east,Ink] at (-40,3) {$(0,0)$};
+\node[anchor=east,Ink] at (-40,2) {Mixed};
+\node[anchor=east,Ink] at (-40,1) {$(1,1)$};
+\node[anchor=west,Sea,font=\footnotesize] at (46,3) {$+45.54$};
+\node[anchor=west,Sea,font=\footnotesize] at (57,2) {$+56.47$};
+\node[anchor=west,Clay,font=\footnotesize] at (1,1) {$-28.18$};
+\node[Ink] at (17.5,-.42){Relative change in parts per million};
+\end{tikzpicture}
+\caption{Two retained pairs at $n=60000$, $r=4873$. Each bar
+compares one eigenvalue of the projector marginal with the
+corresponding eigenvalue under a common random rotation, using
+the latter as denominator. The largest increase comes from the
+sector that can contain two sites of one quartet.}
+\label{fig:spins}
+\end{figure}
+
+\subsection{Keeping an exponentially small Bell score}
+
+\begin{lemma}\label{lem:orbit}
+For every $k$, $\mu_k\succeq J^{\otimes k}/\binom{k+3}{3}$.
+\end{lemma}
+\begin{proof}
+Purify $J^{\otimes k}$ to a unit vector $w$. Rotate its $k$ Bob
+systems by $U^{\otimes k}$, giving $w_U$, and let
+$A=\int\proj{w_U}\rd U$. Its range is the span of these vectors,
+by continuity and full support of Haar measure. Its rank is at most
+$\binom{k+3}{3}$ since $U^{\otimes k}$ is a sum with coefficients
+the degree-$k$ monomials in the four entries of $U$.
+The value $\ang{w_U}{A^{-1}w_U}$ is constant by invariance and
+its integral equals $\operatorname{rank} A$. By Cauchy--Schwarz,
+$\proj w\preceq(\operatorname{rank} A)A$. Trace out the purification.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:spin}]
+The upper bound is~\eqref{eq:global}. For the other direction take
+a Bell test on $k$ uses of $D_q$, with a trace-preserving decoder.
+On $J^{\otimes k}$ implement the preparation by an Alice filter
+with probability $a>0$. The same filter on $\mu_k$ has probability
+$a$ since its Alice marginal is unchanged. Put $L=C_q k^2/n$.
+The lower inequalities of Lemmas~\ref{lem:local} and~\ref{lem:orbit}
+show that on $\eta_{n,k}$ the unnormalized Bell contribution is
+at least $e^{-L}/\binom{k+3}{3}$ times its value on $J^{\otimes k}$.
+Alice's probability on $\eta_{n,k}$ is at most $e^L a$.
+
+This experiment on the marginal is a local experiment on the
+full projector state with extra sites discarded. Conditional on
+Alice's outcome it yields a permitted preparation for one use of
+$T_{n,r}$. Indeed refine any discarded Alice subsystem to Kraus
+outcomes and select one with at least the average conditional
+score. Bob's remaining operations, including the partial trace,
+form a channel. Thus
+\begin{equation}\label{eq:finite-transfer}
+ h_d(T_{n,r})\ge\frac{e^{-2C_q k^2/n}}{\binom{k+3}{3}}
+                          h_d(D_q^{\otimes k})
+\end{equation}
+throughout the range of Lemma~\ref{lem:local}. This is a
+comparison of scores, with no physical retries of $T_{n,r}$.
+
+If $s>\xi(D_q)$, fix a test on $u$ uses with score $h>d^{-s}$.
+Repeat it $l=\lfloor\gamma n\rfloor$ times, so the dimension is
+$d^l$, the score is $h^l$ and $k=ul$. Choose $\gamma>0$ small
+enough that the range condition holds and
+$2C_q u^2\gamma<\ln(d^s h)$. Equation~\eqref{eq:finite-transfer}
+gives
+\[
+ A_n(s)\ge
+    \frac{\exp[l\ln(d^s h)-2C_q u^2 l^2/n]}{\binom{ul+3}{3}} .
+\]
+This grows exponentially for every sufficiently large even $n$.
+\end{proof}
+
+\section{Recovering the feedback curve from smaller marginals}
+\label{sec:marginal}
+
+For a heralded test, a large contribution to $h$ is useful only
+relative to the probability $p$. The common rotation in $\mu_k$
+could increase that probability. We use two types of known
+input states to select the orientations relevant to a given test.
+
+For a bipartite density $\zeta$ on the $k$ pairs consider a single
+Alice filter $A$ with output dimension $d\ge2$ and a single Bob
+success map $\Dec$ with output dimension $d$. Denote by
+$a_\zeta$ Alice's probability, by $p_\zeta$ the joint probability
+and by $h_\zeta$ the unnormalized joint Bell contribution. Here all
+three quantities are linear in $\zeta$ and include Alice's filter.
+Thus~\eqref{eq:ph} would use $p=p_\zeta/a_\zeta$ and
+$h=h_\zeta/a_\zeta$. For $\gamma,z\in[0,1]$ set
+\begin{equation}\label{eq:local-ratio}
+ B_{n,k}(\gamma,z)=\sup_{d,A,\Dec:\ p_\zeta>0}
+       \frac{d^z h_\zeta}{p_\zeta^{1-\gamma} a_\zeta^\gamma},
+            \qquad \zeta=\eta_{n,k}.
+\end{equation}
+This supremum is finite. The Schmidt rank bound of $2^k$ on the
+conditional output components gives $h_\zeta/p_\zeta\le2^k/d$,
+and $p_\zeta\le a_\zeta$.
+
+\begin{theorem}\label{th:localbeta}
+Let $k=k(n)\to\infty$ with $k=o(n)$ along any sequence of even
+lengths tending to infinity. Then
+\[
+ \theta(\gamma)\ge z
+       \quad\Longleftrightarrow\quad
+        \limsup_{n\to\infty} k^{-1}\log B_{n,k}(\gamma,z)\le0 .
+\]
+Here $\theta$ is the function of Section~\ref{sec:curve} for $D_q$.
+In the forward direction $B_{n,k}(\gamma,z)\le\exp(2C_q k^2/n)$ for
+all sufficiently large $n$. Otherwise it grows at least
+exponentially in $k$. In particular $k=\lfloor\sqrt n\rfloor$
+suffices, with a constant upper bound in the first case.
+Thus the entire curve~\eqref{eq:curve} is determined by
+these growing marginals. The cost test $\beta(J_{D_q})\ge b$
+uses $\gamma=1/(1+b)$ and $z=b/(1+b)$.
+\end{theorem}
+\begin{proof}
+For fixed $A,\Dec$ write $R(\zeta)$ for the ratio
+in~\eqref{eq:local-ratio}. Since its numerator and the two
+quantities in its denominator are positive linear functionals
+with the denominator powers summing to one, Lemma~\ref{lem:local}
+gives
+\[
+ e^{-2C_q k^2/n}R(\mu_k)\le R(\eta_{n,k})
+                          \le e^{2C_q k^2/n}R(\mu_k).
+\]
+Zero joint probabilities agree on the two sides. For $z\le \theta(\gamma)$,
+the bound $d^zh\le p^{1-\gamma}$ holds for every $U$ on the
+rotated channel since Bob's decoder can absorb the output rotation.
+Alice's probability is independent of $U$. Averaging and using
+concavity of $x^{1-\gamma}$ gives $R(\mu_k)\le1$. At $\gamma=1$
+the right side of the decoder bound is one throughout.
+
+For the converse fix a violating test on $u$ uses with
+$d^z h>p^{1-\gamma}$, $p>0$. Denote its probabilities on the rotated
+channel by $h(U),p(U)$ in the convention of~\eqref{eq:ph}.
+Both are continuous and take their original values at $U=I,-I$.
+Choose $\epsilon>0$ small enough that
+\[
+                    d^z(h-\epsilon)>(p+\epsilon)^{1-\gamma} .
+\]
+Let $G$ be the open set where $h(U)>h-\epsilon$ and
+$p(U)<p+\epsilon$.
+
+Supplement the experiment with known qubit inputs. For each of
+$w=\ket0$ and $w=\ket+=(\ket0+\ket1)/\sqrt2$, prepare copies of
+$w$ and check each output by the projection onto $w$. The pass
+probabilities at fixed $U$ are
+\[
+           g_w(U)=t|\ang{w}{Uw}|^2+(1-t)/2 .
+\]
+The two maxima $(1+t)/2$ occur together only at $\pm I$.
+Indeed $U$ must preserve two nonorthogonal lines, so it is scalar.
+By compactness choose a threshold below the maximum such that
+outside $G$ at least one pass probability is uniformly below the
+threshold. On a smaller open neighborhood $G_0$ of $I$ both
+probabilities are uniformly above it. If $G$ is the whole group
+the outside requirement is vacuous.
+
+For $l$ independent repetitions of the violating test, use in
+addition $Ll$ copies of each known input. Here $L$ is a fixed
+positive integer. Bob requires both empirical frequencies to
+exceed the threshold. At fixed $U$ these checks are on independent
+systems, separate from the decoder. The probability of passing
+is at most $e^{-\delta Ll}$ outside $G$ and at least $1/2$
+on $G_0$ for sufficiently large $l$, with $\delta>0$ independent
+of $U$. For a Bernoulli outcome $X$ with mean
+uniformly below a threshold $w_0$, the expectation of
+$e^{v(X-w_0)}$ is uniformly below one for some small $v>0$
+by the derivative at zero. Apply Markov's inequality to the
+product. The lower tail uses the opposite sign.
+
+Choose $L$ large enough that $e^{-\delta L}<p+\epsilon$.
+Set $l=\lfloor k/(u+2L)\rfloor$, padding unused inputs by a
+fixed pure state and ignoring their outputs. These preparations
+are all realized by a single Alice filter, with probability
+independent of $U$. Conditional on that filter, the joint Bob
+success probability in the Haar mixture is at most
+$(p+\epsilon)^l+e^{-\delta Ll}$. The unnormalized Bell contribution
+conditional on Alice is at least
+$\tfrac12\Pr_{\rm Haar}(G_0)(h-\epsilon)^l$. The dimension is $d^l$.
+It follows that
+\[
+ R(\mu_k)\ge \frac{\Pr_{\rm Haar}(G_0)}{2^{2-\gamma}}
+         \left[\frac{d^z(h-\epsilon)}{(p+\epsilon)^{1-\gamma}}\right]^l .
+\]
+The bracket is larger than one, $l$ grows linearly with $k$,
+and $k^2/n=o(k)$. The same exponential conclusion follows for
+$B_{n,k}(\gamma,z)$.
+\end{proof}
+
+Theorems~\ref{th:spin} and~\ref{th:localbeta} use different
+parts of the projector state. The deterministic score in the
+first theorem may use the whole channel. The second theorem
+tests a single pair of local operations on a growing marginal.
+It does not assert that the same cost is obtained from arbitrary
+numbers of copies of the full projector at one fixed length.
+
+\section{The qubit at the proposed noise}
+
+For $q<1/4$ a second equal receiver is impossible. The one-pair
+Choi score $1-q$ exceeds $3/4$, whereas two equal marginals
+would each have score at most $3/4$ by the two-projection bound
+in Section~\ref{sec:exponents}. Thus the assistance hypothesis
+holds there. Combining the external capacity criterion with the
+preceding results gives, for $0<q<1/4$,
+\begin{equation}\label{eq:sign}
+ Q(D_q)=0
+ \quad\Longleftrightarrow\quad
+ \beta(J_{D_q})>0
+ \quad\Longleftrightarrow\quad
+ \xi(D_q)>0 .
+\end{equation}
+For $q=4873/20000$ we may use $n=60000j$, $r=4873j$ and
+$m=40508j$. The one diagram is
+\[
+                   \lambda=j(45381,4873,4873,4873).
+\]
+A uniform bound on~\eqref{eq:local-ratio} with
+$k=\lfloor\sqrt n\rfloor$, $\gamma=1/(1+b)$ and
+$z=b/(1+b)$ for any fixed $b>0$ would therefore
+prove zero capacity. A strict violation of the heralded inequality
+at a single $b$ gives only an upper bound on the cost.
+
+For scale, put $\mathbf p=(1-q,q/3,q/3,q/3)$. The single-use
+Bell preparation has $\nu=I/2$, so~\eqref{eq:renyi} requires
+\begin{equation}\label{eq:one}
+                    \sum_i\mathbf p_i (2\mathbf p_i)^b\le1 .
+\end{equation}
+The left side is strictly convex and equals one at $b=0$.
+At the proposed noise its positive crossing $b_*$ lies in
+$(0.32302831,0.32302832)$, by the rational enclosures in
+\texttt{exact.py}. Thus $\beta\le b_*$. A separate upper bound
+uses the Gaussian transfer and angle calculation of
+Osman~\cite[Secs.~11--12]{Osman}, applied in~\cite[Sec.~3]{Marks}
+to obtain $\xi<0.231249261134$. With that input,
+Theorem~\ref{th:chain} gives
+\[
+                       0\le\beta<0.300812 .
+\]
+Neither upper bound decides whether any strictly positive lower
+bound holds. In particular the unassisted capacity at this
+rational point remains open.
+
+\subsection*{Scope of the checks}
+The accompanying scripts check the finite probabilities, entropy
+formulas and representation factors, including tests with complex
+filters and repeated quartet hits. They do not optimize over all
+lengths or certify the limiting proofs. The use of Yan and Gan in
+\eqref{eq:sign} and of the Gaussian transfer in the last numerical
+bound is separate from the proofs of the feedback cost and
+projector comparisons.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AY}
+A.~Ambainis and K.~Yang,
+\emph{Towards the classical communication complexity of entanglement
+distillation protocols with incomplete information}, 2002.
+\href{https://arxiv.org/abs/quant-ph/0207090v3}{arXiv:quant-ph/0207090v3}.
+
+\bibitem{Aud}
+K.~M.~R.~Audenaert,
+\emph{A sharp Fannes-type inequality for the von Neumann entropy}, 2006.
+\href{https://arxiv.org/abs/quant-ph/0610146v1}{arXiv:quant-ph/0610146v1}.
+
+\bibitem{BDSW}
+C.~H.~Bennett, D.~P.~DiVincenzo, J.~A.~Smolin and W.~K.~Wootters,
+\emph{Mixed state entanglement and quantum error correction}, 1996.
+\href{https://arxiv.org/abs/quant-ph/9604024v2}{arXiv:quant-ph/9604024v2}.
+
+\bibitem{BHLS}
+C.~H.~Bennett, A.~W.~Harrow, D.~W.~Leung and J.~A.~Smolin,
+\emph{On the capacities of bipartite Hamiltonians and unitary gates}, 2002.
+\href{https://arxiv.org/abs/quant-ph/0205057v4}{arXiv:quant-ph/0205057v4}.
+
+\bibitem{DW}
+I.~Devetak and A.~Winter,
+\emph{Distillation of secret key and entanglement from quantum states},
+2003. \href{https://arxiv.org/abs/quant-ph/0306078v1}{arXiv:quant-ph/0306078v1}.
+
+\bibitem{FH}
+W.~Fulton and J.~Harris,
+\emph{Representation Theory. A First Course}, Graduate Texts in
+Mathematics 129, Springer, 1991.
+\href{https://doi.org/10.1007/978-1-4612-0979-9}{doi:10.1007/978-1-4612-0979-9}.
+
+\bibitem{HH}
+M.~Horodecki and P.~Horodecki,
+\emph{Reduction criterion of separability and limits for a class
+of protocols of entanglement distillation}, 1998.
+\href{https://arxiv.org/abs/quant-ph/9708015v3}{arXiv:quant-ph/9708015v3}.
+
+\bibitem{HHH}
+M.~Horodecki, P.~Horodecki and R.~Horodecki,
+\emph{General teleportation channel, singlet fraction and
+quasi-distillation}, 1999.
+\href{https://arxiv.org/abs/quant-ph/9807091v2}{arXiv:quant-ph/9807091v2}.
+
+\bibitem{Iyer}
+S.~Iyer, S.~Ghosal, R.~G.~Ahmed, A.~Meiburg and G.~Smith,
+\emph{Symmetric-side channels, Fisher informations and dimensionality},
+2026. \href{https://arxiv.org/abs/2612.21041v1}{arXiv:2612.21041v1}.
+
+\bibitem{KF}
+H.~Khodaiemehr and C.~Feng,
+\emph{On the low-noise quantum capacity of the depolarizing channel},
+2026. \href{https://arxiv.org/abs/2612.27233v1}{arXiv:2612.27233v1}.
+
+\bibitem{KL}
+S.~Kundu and O.~Lalonde,
+\emph{Non-local games and communication complexity with noisy
+entanglement}, 2026.
+\href{https://arxiv.org/abs/2609.05122}{arXiv:2609.05122}.
+
+\bibitem{Leung}
+A.~W.~Leung, \emph{Quantum entanglement capacity with classical feedback},
+2007. \href{https://arxiv.org/abs/0709.2953v4}{arXiv:0709.2953v4}.
+
+\bibitem{LR}
+E.~H.~Lieb and M.~B.~Ruskai,
+\emph{Proof of the strong subadditivity of quantum-mechanical entropy},
+J.\ Math.\ Phys.\ \textbf{14} (1973), 1938--1941.
+\href{https://doi.org/10.1063/1.1666274}{doi:10.1063/1.1666274}.
+
+\bibitem{MO}
+M.~Mosonyi and T.~Ogawa,
+\emph{Quantum hypothesis testing and the operational interpretation of
+the quantum R\'enyi relative entropies}, 2014.
+\href{https://arxiv.org/abs/1309.3228v5}{arXiv:1309.3228v5}.
+
+\bibitem{OP}
+Open Physics, \emph{When can two qubit channels transmit together?
+Capacity tests and symmetric extensions}, research draft,
+31 December 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/9ab9285b71d3054caadb934cf128270b12819c9a/problems/qubit-capacity/paper/capacity.pdf}{Companion paper, revision 9ab9285}.
+
+\bibitem{Marks}
+Open Physics, \emph{Tilted moments and sparse encodings for Bell
+transmission}, research draft, 1 January 2027.
+\href{https://github.com/nazeeh111/open-physics/blob/9ab9285b71d3054caadb934cf128270b12819c9a/problems/qubit-capacity/marks/main.pdf}{Companion paper, revision 9ab9285}.
+
+\bibitem{Osman}
+L.~Osman, \emph{A computer-assisted lower bound on the zero-capacity
+threshold of the qubit depolarizing channel}, 2026.
+\href{https://doi.org/10.5281/zenodo.25725724}{doi:10.5281/zenodo.25725724}.
+
+\bibitem{Polloreno}
+A.~M.~Polloreno, \emph{Superadditivity of entanglement distillation
+with limited forward classical communication}, 2026.
+\href{https://arxiv.org/abs/2611.40660}{arXiv:2611.40660}.
+
+\bibitem{TBH}
+M.~Tomamichel, M.~Berta and M.~Hayashi,
+\emph{Relating different quantum generalizations of the conditional
+R\'enyi entropy}, 2014.
+\href{https://arxiv.org/abs/1311.3887v2}{arXiv:1311.3887v2}.
+
+\bibitem{Wilde}
+M.~M.~Wilde, \emph{Static classical-quantum-entanglement trade-offs:
+an entropic converse and single-letter characterizations}, 2026.
+\href{https://arxiv.org/abs/2609.23298}{arXiv:2609.23298}.
+
+\bibitem{YG}
+R.~Yan and T.~Gan, \emph{Quantum transmission near the cloning
+threshold of the qubit depolarizing channel}, 23 December 2026.
+\href{https://hexagonmath.org/2612.06437v1}{Hexagon 2612.06437v1}.
+\end{thebibliography}
+\end{document}
