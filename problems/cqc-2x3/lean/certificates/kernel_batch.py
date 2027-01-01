@@ -461,6 +461,11 @@ def main():
             "side selection")
     print("ASSIGNED", json.dumps(group), flush=True)
     previous = None
+    if config.get("reuse") == "contact":
+        from horizontal_split import resume
+        import sector_replay
+        sector_replay.build("ProbeSplit",(HERE/"CQC/ProbeSplit.lean").read_text(),out,lib)
+        previous=resume(out,group)
     if config.get("reuse") == "typed":
         from typed_frontier import install
         previous = install(lib,out,[(i,rows[i]) for i in group])

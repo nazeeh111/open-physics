@@ -22,7 +22,7 @@ def proof_graph(i,row):
     names=[n for n,s in sources]
     require(len(names)==len(set(names)),("duplicate module",i))
     known={"RowIntervals","RowParts","SplitBlocks","ActiveMatrix","ParsedDisk","ReadChunks",
-           "SeriesCheckpoint","SingleTail","ContactCheckpoint"}
+           "SeriesCheckpoint","SingleTail","ContactCheckpoint","ProbeSplit"}
     suffix=f"{i:04d}"
     matrix,disk,done=[s+suffix for s in ("ProofMatrix","ProofDisk","RowDone")]
     require(names[-1]==done and all(n in names for n in [matrix,disk]),("unfinished",i))

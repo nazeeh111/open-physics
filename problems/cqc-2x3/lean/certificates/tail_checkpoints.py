@@ -46,7 +46,11 @@ def generate(i,entry,stage):
         require(len(orders)==1,i)
         ends=cuts(orders.pop(),192)
     emit=series_contact if stage else series_matrix
-    yield from emit.row(i,entry,ends)
+    if stage==1 and i!=1190:
+        from horizontal_split import split
+        yield from split(i,entry,list(emit.row(i,entry,ends)))
+    else:
+        yield from emit.row(i,entry,ends)
 
 
 def install(out,lib):
