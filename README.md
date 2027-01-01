@@ -26,6 +26,8 @@ The depolarizing channel alone transmits at **22.14489% total Pauli error**. [Th
 
 At **24.365% total Pauli error**, the depolarizing link can transmit quantum information when paired with half-amplitude damping. The damping link has zero capacity alone. If the depolarizing link does too, this pair answers the question. [Lean verifies the joint threshold](problems/qubit-capacity/checks/goel/Threshold.lean) and isolates the missing solo inequality.
 
+**[Can one input certify quantum capacity?](problems/qubit-capacity/occupancy/)** A single state that reaches a protected receiver subspace with high enough probability yields a code for an unknown qubit. The [23-page proof](problems/qubit-capacity/occupancy/main.pdf) gives a test for every finite-dimensional memoryless channel and a version for one-way distillation.
+
 [Main paper](problems/qubit-capacity/paper/capacity.pdf) · [Two thresholds with a visible loss flag](problems/qubit-capacity/flags/) · [Exact checks](problems/qubit-capacity/checks/README.md) · [Formal coverage](problems/qubit-capacity/lean/README.md) · [Literature audit](problems/qubit-capacity/PRIOR.md)
 
 ---

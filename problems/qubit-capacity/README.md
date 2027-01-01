@@ -16,6 +16,16 @@ The first error probability with zero unassisted quantum capacity satisfies **$0
 
 The result improves [Osman's lower bound](checks/osman/README.md) by about $7.68\times10^{-7}$ in total error probability. It leaves the sign at $0.24365$ open.
 
+## Can one input certify quantum capacity?
+
+[Read the 23-page paper](occupancy/main.pdf) · [Receiver test and checks](occupancy/README.md) · [Restrictions on one codeword](letters/README.md)
+
+Yes. Choose a subspace on the receiver’s $n$ outputs that holds a logical qubit protected against the known loss of any one site. Other degrees of freedom may be arbitrary. If **one input** reaches it with probability above $1-1/(8n)$, the paper constructs an encoder and decoder for an unknown qubit. Every positive-capacity channel passes this test at some length. No communication is conditioned on the test succeeding.
+
+There is a second form of the criterion. If the subspace tolerates losing a fixed positive fraction of the outputs, even a subexponentially small hit probability along an unbounded sequence proves positive capacity. At **24.365% total Pauli error**, the paper excludes every fraction above **1.27%**. Smaller positive fractions remain the unresolved case.
+
+The same method tests one-way entanglement distillation by a rank-one measurement on the sender’s side and a subspace on the receiver’s side. At the cloning point, a swap between two equal receivers rules out one proposed approach to proving positive capacity for all cleaner depolarizing channels.
+
 ## The joint threshold in one equation
 
 Let $D_q$ apply a uniformly chosen nonidentity Pauli with total probability $q$. Let $A$ lose an excitation with probability one half. For independent, memoryless uses without feedback, preshared entanglement or a classical side channel, and $0\le q\le 3/4$,
@@ -99,6 +109,8 @@ A useful test must say which inputs or measurements it covers. These companion p
 
 | Question | Answer | Paper |
 |---|---|---|
+| Can most random stabilizer codes transmit at the proposed noise? | At 60,000 sites encoding 9,000 qubits, all but at most a $2^{-10}$ fraction of check spaces allow 8,192 equal receiver marginals. The paper also gives finite-length expansions for stabilizer transmission to either output in specified noise ranges. | [Random codes](random/README.md) · [PDF](random/main.pdf) |
+| Can a single symmetric codeword prevent reliable transmission? | Yes. At the proposed noise it limits Bell fidelity to below $0.915332$ at every length from two onward. The second vector and recovery may be arbitrary. | [One codeword](letters/README.md) · [PDF](letters/main.pdf) |
 | Which observables approximate a reliable decoder? | With exponentially small Bell error, every sublinear Pauli degree captures exponentially little of a decoded traceless unitary in the norm weighted by the receiver state. | [Pauli degree](modular/README.md) · [PDF](modular/main.pdf) |
 | How many positions can a transition start from? | For every fixed number of product-basis strings, the tilted moment inequality has a sharp threshold. At the proposed noise there are also positive exponents for bounded excitation counts and bounded-depth, bounded-arity preparations. | [Sparse inputs](sparse/README.md) · [PDF](sparse/main.pdf) |
 | What can a small number of failed range tests hold? | For a full-Choi-rank qubit channel, at most $k$ defects in every outcome permit at most $k$ exact qubits. Equality localizes them. A mean bound is a separate question. | [Defect counts](defects/README.md) · [PDF](defects/main.pdf) |
