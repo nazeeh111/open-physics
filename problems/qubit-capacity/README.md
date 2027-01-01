@@ -81,6 +81,18 @@ The proof also gives a closed formula after arbitrary Pauli noise and a one-vari
 
 The [spin-zero reduction](paper/partitions.tex) leads to a particularly concrete remaining problem. At sizes $60000j$, the channel is specified by the four-row partition $j(45381,4873,4873,4873)$. Decide whether the maximum coherent information over normalized spin-zero projectors is sublinear in $j$. A [rank-two construction](paper/ranktwo.tex) gives a positive constant for every $j$. A positive rate needs linear growth.
 
+## Why the all-length question is difficult
+
+A rule for sharing measurement outcomes can depend on the sender’s encoding. At the proposed noise a single rule for sharing **all** inputs between two receivers fails from 85 sites onward, even if the receivers only make separate measurements. The question about a rule chosen for **each** encoded qubit is still open.
+
+| Approach | Result | Proof and checks |
+|---|---|---|
+| Separate measurements | The worst error over all lengths and isometric qubit encodings, with the sharing rule optimized for each code, has a gap. It is below $0.11$ at zero capacity and exactly $(1-1/\sqrt{2})/2$ at positive capacity. | [Sharing noisy qubits](geometric/README.md) · [PDF](geometric/main.pdf) |
+| Symmetric extensions | The quadratic test uses a matrix and an input vector. Allowing correlated substitutes that pass the symmetric-extension tests can violate the inequality even with exponentially many copies and positive partial transpose across every cut. This leaves the physical product test undecided. | [Limits of extensions](extensions/README.md) · [PDF](extensions/main.pdf) |
+| Repeated signals | One pair of weights must work for all blocks in the zero-capacity overlap test. For fixed signals a matrix test on a circle handles all repetitions, including noncommuting costs. | [Universal weights](weights/README.md) · [PDF](weights/main.pdf) |
+| Nearly dephasing noise | The first positive block can require order $1/q$ uses for small bit-flip probability $q$, even when the only nonidentity errors are $X$ and $Z$. Here $q$ counts flips alone. | [Missing Pauli error](singular/README.md) · [PDF](singular/main.pdf) |
+| Reverse hypercontractivity | At the proposed noise a physical input gives probability $0.64873$ for an effect that the uncorrected estimate puts above $0.66$. A determinant formula locates the discontinuity at order zero and gives a replacement bound. | [Crossing zero](crossing/README.md) · [PDF](crossing/main.pdf) |
+
 ## Further tests of the solo channel
 
 A useful test must say which inputs or measurements it covers. These companion papers separate the restrictions and link to their own proof checks.
