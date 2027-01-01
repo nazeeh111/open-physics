@@ -65,7 +65,7 @@ The optional command `python3.13 -B numerical.py` needs NumPy. It recovers the r
 
 ## Scope and credit
 
-The argument builds on [Goel's collective construction](https://doi.org/10.5281/zenodo.25162753) and [Osman's spin, angular and interpolation methods](https://doi.org/10.5281/zenodo.25725724). The two-mode criterion, finite matrix formulation, new integer data and independent interval implementation are documented in the paper and companion checks. The limiting and capacity arguments are mathematical proofs. The full argument has not been formalized in Lean or externally peer reviewed.
+The argument builds on [Goel's collective construction](https://doi.org/10.5281/zenodo.25162753) and [Osman's spin, angular and interpolation methods](https://doi.org/10.5281/zenodo.25725724). The two-mode criterion, finite matrix formulation, new integer data and independent interval implementation are documented in the paper and companion checks. The limiting and capacity arguments are mathematical proofs. The [Lean library](../lean/README.md) verifies the finite angular inequalities and the three-majorant argument under the specified group and Fourier hypotheses. The full argument has not been formalized in Lean or externally peer reviewed.
 
 ## Rebuild the paper
 
