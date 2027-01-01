@@ -4,14 +4,14 @@ const save = document.getElementById('save');
 const $ = s=>document.getElementById(s);
 const n = x=>(''+x).split('/').map(Number).reduce((a,b)=>a/b);
 const agentRoot = 'https://github.com/nazeeh111/quantum-ruler';
-const version='0.7.0';
+const version='0.8.0';
 const record = typeof RECORDS === 'undefined' ? null : RECORDS;
 const ref = record?.reference;
 let route = '', exported = null;
 const pick = { temp:0, assumptions:0, b:2, c:3, net:0, cut:10, placement:5, tilt:22, chill:50, overlap:2,
   oxideTemp:0, response:2, retention:4, strict:true, wave:8, probe:1 };
 const dash='—';
-const materialRoutes = ['line-scan','pair-map','thermal','series','change','vanadate','levels','pair-heat','dimpy','diamond','kybse2','kcuf3','bpcb','copper','cftd','sr2cuo3','germanium','routing','echo','sweep','bridges','nuclei','gradient'];
+const materialRoutes = ['yb','line-scan','pair-map','thermal','series','change','vanadate','levels','pair-heat','dimpy','diamond','kybse2','kcuf3','bpcb','copper','cftd','sr2cuo3','germanium','routing','echo','sweep','bridges','nuclei','gradient'];
 const flo = (x,d=2)=>(Math.floor(n(x)*10**d)/10**d).toFixed(d);
 const pc = (x,d=1)=>flo(100*n(x),d)+'%';
 const join = items=>items.join('');
@@ -466,8 +466,8 @@ function peak(key){
   update();return update;
 }
 
-const testRoutes=['scans','both-sides','test','fisher','plaquette','repeat','quartet','tags','nitrogen','blind','order','cycle','shots','entropy','heat'];
-const testNav=()=>`<nav class="subtabs" aria-label="Measurement type">${join([['scans','Channel contrast'],['both-sides','Both sides'],['test','Bond averages'],['fisher','Fisher density'],['plaquette','Four spins'],['repeat','Carbon pair'],['nitrogen','Nitrogen'],['quartet','Dimer pair'],['tags','Pulse tags'],['blind','Hidden sign'],['order','Pair order'],['cycle','Spin cycle'],['shots','Three batches'],['entropy','Spin entropy'],['heat','Heat window']].map(([id,name])=>`<a href="#${id}" ${route===id?'aria-current="page"':''}>${name}</a>`))}</nav>`;
+const testRoutes=['scans','both-sides','revival','one-axis','phase-pair','test','fisher','plaquette','repeat','quartet','tags','nitrogen','blind','order','cycle','shots','entropy','heat'];
+const testNav=()=>`<nav class="subtabs" aria-label="Measurement type">${join([['scans','Channel contrast'],['both-sides','Both sides'],['revival','Loss and return'],['one-axis','One axis'],['phase-pair','Bond direction'],['test','Bond averages'],['fisher','Fisher density'],['plaquette','Four spins'],['repeat','Carbon pair'],['nitrogen','Nitrogen'],['quartet','Dimer pair'],['tags','Pulse tags'],['blind','Hidden sign'],['order','Pair order'],['cycle','Spin cycle'],['shots','Three batches'],['entropy','Spin entropy'],['heat','Heat window']].map(([id,name])=>`<a href="#${id}" ${route===id?'aria-current="page"':''}>${name}</a>`))}</nav>`;
 const unit=1000000000n;
 const filterUnit=10000000000n;
 function decimal(raw) {
@@ -565,6 +565,278 @@ function scans(){
   $('clear').onclick=()=>{sample=false;fields.forEach(id=>$(id).value='');update();$('oddLo').focus()};
   asInput.onclick=()=>{if(cliInput)download(cliInput,'quantum-ruler-intervals.json')};
   update();return update;
+}
+
+
+// Thermal boundaries are interval certificates in ref.yb. Floating point
+// is used only to draw the picture, never to decide the displayed state.
+const ybPaper=()=>source(agentRoot+'/blob/v'+version+'/docs/revival.pdf','Preprint');
+const rySize=id=>Math.max(248,Math.floor($(id).getBoundingClientRect().width));
+const ryFigure=(id,w,h,t,alt)=>{$(id).innerHTML=svg(w,h,t,alt)};
+function ybView(){
+  const cases=ref.yb.sweeps;
+  view.innerHTML=title('Yb₂Be₂SiO₇','Which orientation loses pair entanglement as the field rises?',tagModel)+`<div class="layout">
+    ${panel('Two orthogonal bonds',`<dl class="metrics compact" aria-live="polite" id="ybRead"></dl>
+      <figure class="art" id="ybWindows"></figure>
+      <p class="decision" id="ybVerdict"></p><div id="ybRanges"></div>
+      <p class="small">Bars show separable intervals. The vertical line marks the selected field. Values in the table are rounded. The decision uses the complete root brackets.</p>
+      <div class="links"><a href="#revival">Count the same bonds</a><a href="#phase-pair">Resolve the orientation</a>${ybPaper()}</div>`,'','major')}
+    ${panel('Field along [110]',`${select('ybTemp','Temperature (K)',cases.map(x=>x.temperature_K),4)}
+      <label class="range-label" for="ybField">Field intensity <output id="ybNow"></output></label>
+      <input id="ybField" type="range" min="0" max="8000" step="1" value="3600">
+      <div class="links"><button id="ybWarm">1.2 K at 3.6 T</button><button id="ybCold">0.4 K at 2.13 T</button></div>
+      <dl id="ybFacts" class="facts"></dl>
+      <p class="small">Both isolated-dimer fits use the same zero-field levels. The sign of a polarized neutron contrast could tell the orientations apart.</p>
+      <div class="links">${source(ref.yb.inputs.source,'Experiment')}${note('revival','Assumptions')}</div>`,'','settings')}
+    ${panel('An interval shared by both fits',`<p>Between 1.19 and 1.21 K, both fits predict one separable orientation and one entangled orientation from <strong>3.25 to 4 T</strong>. This count survives independent exchange shifts up to 0.005 meV and in-plane g values from 1.635 to 1.715.</p>
+      <p>At 0.4 K the nominal intervals are much narrower. The crossing near 1.5 T does not locate the loss of pair entanglement.</p>
+      <p class="small">These are predictions for specified Hamiltonians. Additional interactions and off-diagonal magnetic response may matter in the crystal.</p>`)}
+    ${panel('Try forgetting the bond label',`<p>At zero field the two orientations have the same amount of pair entanglement. With their labels erased, an equal mixture of the two density matrices is separable at every temperature.</p><p class="small">A powder average has its own weights. It need not implement this equal mixture.</p><div class="links"><a href="#one-axis">Test a partial measurement</a></div>`)}
+    </div>`;
+  let temp=4,field=3600;
+  function compare(edge){
+    if(!edge)return 'entangled';
+    const scale=x=>BigInt(x.replace('.','')),h=BigInt(field)*10000000n;
+    if(h<scale(edge.enter_T[0])||h>scale(edge.leave_T[1]))return 'entangled';
+    if(h>=scale(edge.enter_T[1])&&h<=scale(edge.leave_T[0]))return 'separable';
+    return 'unresolved';
+  }
+  function draw(){
+    const row=cases[temp],rows=[],hits=[],w=rySize('ybWindows'),x=t=>55+t*(w-68)/8;
+    const strength=(field/1000).toFixed(3);
+    $('ybNow').textContent=strength+' T';
+    let marks='';
+    for(let i=0;i<=8;i+=w>=400?1:2){
+      marks+=line(x(i),10,x(i),157)+text(x(i),175,i);
+    }
+    marks+=text((55+w-13)/2,196,'Field (T)');
+    row.fits.forEach((fit,j)=>{
+      const hit=[];
+      for(const [k,sub] of ['A','B'].entries()){
+        const edge=fit[sub],y=26+j*82+k*34;
+        const state=compare(edge);
+        if(state==='separable')hit.push(sub);
+        const span=edge?n(edge.enter_T[0]).toFixed(4)+'–'+n(edge.leave_T[1]).toFixed(4):'None';
+        rows.push([fit.model+' · '+sub,span,state==='separable'?'<strong>Separable</strong>':state==='entangled'?'Entangled':'Unresolved']);
+        marks+=text(1,y+4,'Fit '+fit.model+' '+sub,'start')+line(x(0),y,x(8),y,'#bcbcbc',1);
+        if(edge)marks+=`<rect x="${x(n(edge.enter_T[0]))}" y="${y-7}" width="${Math.max(.65,x(n(edge.leave_T[1]))-x(n(edge.enter_T[0])))}" height="14" fill="#222"/>`;
+      }
+      hits.push(hit.join(' + ')||'None');
+    });
+    marks+=line(x(field/1000),4,x(field/1000),157,'#fff',3)+line(x(field/1000),4,x(field/1000),157,'#111',1);
+    ryFigure('ybWindows',w,202,marks,'Field intervals of separable pairs at '+row.temperature_K+' K. Exact values are listed below.');
+    $('ybRead').innerHTML=metric('Field',strength,'T')+metric('Fit 1 separable',hits[0])+metric('Fit 2 separable',hits[1]);
+    $('ybRanges').innerHTML=table(['Bond','Separable (T)','Here'],rows);
+    $('ybVerdict').textContent=hits[0]==='A'&&hits[1]==='B'?'Each fit leaves one orientation entangled. They disagree on which one.':hits[0]!==hits[1]?'At this field, the two fits predict different sets of separable bonds.':hits[0]==='None'?'Both fits predict entanglement on both orientations.':'The two fits give the same count and assignment.';
+    $('ybFacts').innerHTML=keyval('Zero-field concurrence',n(row.zero_field_concurrence[0]).toFixed(4))+keyval('With labels erased','0 at zero field')+keyval('Common threshold','1.386 K at zero field');
+    exported={kind:ref.yb.kind,temperature_K:row.temperature_K,field_T:strength,field_direction:'[110]',assumptions:ref.yb.inputs,
+      predictions:row.fits.map(f=>({model:f.model,A:compare(f.A),B:compare(f.B),boundaries:f}))};
+  }
+  const set=(t,f)=>{temp=t;field=f;$('ybTemp').selectedIndex=t;$('ybField').value=String(f);draw()};
+  $('ybWarm').onclick=()=>set(4,3600);$('ybCold').onclick=()=>set(1,2130);
+  return binder(draw,{ybTemp:x=>temp=Number(x),ybField:x=>field=Number(x)});
+}
+
+function phaseView(){
+  const settings=['ryZeroLo','ryZeroHi','ryPiLo','ryPiHi','ryGainLo','ryGainHi','ryErrLo','ryErrHi'];
+  const names=['First reading, low','First reading, high','Second, low','Second, high','Relative gain, low','Relative gain, high','Residual, low','Residual, high'];
+  const presets=[['2.71','2.92','.23','.44','.9','1.1','-1','1'],['2.50','2.71','5.18','5.39','.9','1.1','-1','1']];
+  view.innerHTML=title('Resolve a bond orientation','Use the sign of a difference at two momenta with the same magnitude.',label('Polarized neutron test'))+testNav()+`<div class="layout">
+    ${panel('The x bond in Yb₂Be₂SiO₇',`<dl class="metrics compact" id="ryRead" aria-live="polite"></dl><figure class="art" id="ryPhases"></figure>
+     <p id="ryConclusion" class="decision"></p>
+     <p>Measure the full equal-time y component at 0.4 K in zero field. Start with <strong>Q along z</strong>. Turn to <strong>Q along x</strong> at the same length, approximately 0.970 Å⁻¹. Check the low-temperature dimer spacing first.</p>
+     <p class="small">The x-bond term changes sign. The y-bond term keeps its phase. Correct for form factor and polarization. Cover all residuals, including other displacements, missed energy and elastic intensity, before assigning the sign.</p>
+     <div class="links"><a href="#yb">Compare the fits</a>${note('revival','Geometry')}${ybPaper()}</div>`,'','major')}
+    ${panel('Calibrated intervals',`<p id="ryKind" class="small"></p><div class="inputs">${join(settings.map((id,i)=>inputBox(id,names[i],presets[0][i])))}</div>
+      <p class="small">First reading minus gain times second reading minus signed residual. A common positive scale can be unknown.</p>
+      <div class="links"><button id="ryFitA">Fit 1 trial</button><button id="ryFitB">Fit 2 trial</button><button id="ryInput">Save input</button></div>`,'','settings')}
+    ${panel('What a sign can settle',`${table(['Fit','Q along z','Q along x','Difference'],ref.yb.phase.predictions.map(row=>[row.model,...[row.Qz,row.Qx,row.contrast].map(x=>n(x[0]).toFixed(3))]))}
+     <p>These simulated intensities assume A lies along x, equal populations and the printed diagonal magnetic tensors. Other interactions can change the prediction. A sign alone cannot establish entanglement.</p>`)}
+    </div>`;
+  let sample=0;
+  function draw(){
+    const labels=settings.map(id=>$(id).value.trim()),v=labels.map(decimal);
+    $('ryKind').textContent=sample<0?'Entered values at the stated settings.':'Simulated trial around fit '+(sample+1)+'.';
+    const fail=v.some(x=>x===null)||v.some((x,i)=>i%2===0&&x>v[i+1])||v[0]<0n||v[2]<0n||v[4]<=0n;
+    save.disabled=$('ryInput').disabled=fail;
+    if(fail){
+      exported=null;$('ryRead').innerHTML='';$('ryPhases').innerHTML='';
+      $('ryConclusion').textContent='Check the interval endpoints. Intensities must be nonnegative and the gain positive. Use up to nine decimal places.';return;
+    }
+    const [a,b,c,d,e,f,g,h]=v,low=(a-h)*unit-d*f,high=(b-g)*unit-c*e,scale=unit*unit;
+    const sign=low>0n?'positive':high<0n?'negative':'unresolved';
+    const w=rySize('ryPhases'),l=Number(low)/1e18,r=Number(high)/1e18,s=Math.max(.05,Math.abs(l),Math.abs(r))*1.08,x=t=>w/2+t*(w/2-14)/s;
+    const z=line(11,46,w-11,46)+line(w/2,18,w/2,69,'#777')+line(x(l),46,x(r),46,'#111',6)+dot(x(l),46,4)+dot(x(r),46,4)+
+      text(w/2,12,'Zero')+text(8,85,'Negative · fit 2','start')+text(w-8,85,'Positive · fit 1','end');
+    ryFigure('ryPhases',w,92,z,'Corrected signed difference relative to zero');
+    $('ryRead').innerHTML=metric('Sign',sign)+metric('Lower limit',fmt(low,scale,3))+metric('Upper limit',fmt(high,scale,3,true));
+    $('ryConclusion').textContent=sign==='positive'?'Positive throughout. Among the two assignments, fit 1 has this sign.':sign==='negative'?'Negative throughout. Among the two assignments, fit 2 has this sign.':'The interval reaches zero. These inputs leave the sign open.';
+    exported={sign,low:fmt(low,scale,18),high:fmt(high,scale,18,true),input:{schema:'qr-phase-pair/1',kind:sample<0?'summary':'design',
+      source:sample<0?'User-entered bounds in Quantum Ruler':ref.yb.inputs.source+' (simulated fit '+(sample+1)+')',
+      component:'y along [-110]',displacement:'x bond along [110]',temperature_K:'0.4',field_T:'0',
+      assumptions:'Full equal-time responses at equal modulus with positive x-bond coefficient. Signed residual includes all other differences.',
+      in_phase:labels.slice(0,2),opposite_phase:labels.slice(2,4),relative_gain:labels.slice(4,6),difference_nuisance:labels.slice(6)}};
+  }
+  function choose(i){sample=i;settings.forEach((id,j)=>$(id).value=presets[i][j]);draw()}
+  settings.forEach(id=>$(id).oninput=()=>{sample=-1;draw()});
+  $('ryFitA').onclick=()=>choose(0);$('ryFitB').onclick=()=>choose(1);
+  $('ryInput').onclick=()=>{if(exported)download(exported.input,'phase-pair.json')};
+  draw();return draw;
+}
+
+function axisView(){
+  const cells=['avX','avY','avZ','avB','avCX','avCY','avCZ','avM','avN'];
+  const presets=[['0','0','.5','.5','0','0','.4','.05','.01'],['0','0','.5','.5','0','0','.36','.05','0']];
+  view.innerHTML=title('One measured spin direction','Can any unseen coherence still entangle this pair?',label('Exact conditional means'))+testNav()+`<div class="layout">
+    ${panel('Worst allowed pair',`<dl class="metrics compact" aria-live="polite" id="avRead"></dl><figure class="art" id="avLine"></figure>
+      <p id="avResult" class="decision"></p>
+      <p>Measure one Pauli direction on the first spin. On the second, obtain all three means and their products with that first reading. The missing coherences are allowed to take any physical values.</p>
+      <p class="small">Negativity runs from zero for every separable pair to one half for a Bell pair. A positive maximum leaves both possibilities open. The Python verifier also constructs an entangled example when the cap fails.</p>
+      <div class="links">${note('revival','Completion proof')}${ybPaper()}<a href="#revival">Track a field change</a></div>`,'','major')}
+    ${panel('Pauli measurements',`<p class="small" id="avCaption"></p>
+      ${inputBox('avB','First spin, measured mean',presets[0][3])}
+      <div class="inputs">${join(['X','Y','Z'].map((label,i)=>inputBox(cells[i],'Second spin '+label,presets[0][i])+inputBox(cells[i+4],'Product with '+label,presets[0][i+4])))}</div>
+      <div class="inputs">${inputBox('avM','Eigenvalue floor',presets[0][7])}${inputBox('avN','Negativity cap',presets[0][8])}</div>
+      <div class="links"><button id="avExample">Open case</button><button id="avSafe">Separable case</button><button id="avInput">Save input</button></div>`,'','settings')}
+    ${panel('Where the floor comes from',`<p>This is a lower bound on the smallest eigenvalue of the complete pair before either measurement. Use zero if unknown. A full-rank spatial average need not imply full-rank individual pairs.</p><p class="small">The controls take point values. For noisy data, certify the worst case over the entire error region. A rounded fit alone cannot rule out all entangled states.</p>`)}
+    </div>`;
+  let demo=0;
+  function draw(){
+    const raw=cells.map(id=>$(id).value.trim()),v=raw.map(decimal);
+    const s=10n**12n;
+    $('avCaption').textContent=demo<0?'Entered point values.':'Simulated two-spin control.';
+    const invalid=msg=>{
+      $('avResult').textContent=msg;$('avRead').innerHTML='';$('avLine').innerHTML='';
+      save.disabled=$('avInput').disabled=true;exported=null;
+    };
+    if(v.includes(null))return invalid('Enter decimals with at most nine digits after the point.');
+    const [ax,ay,az,b,cx,cy,cz,m,n0]=v.map(x=>x*1000n),a=[ax,ay,az],c=[cx,cy,cz];
+    if(m<0n||4n*m>s||n0<0n||2n*n0>s)return invalid('Choose a floor between 0 and 0.25 and a cap between 0 and 0.5.');
+    const square=vec=>vec.reduce((sum,x)=>sum+x*x,0n);
+    for(const j of [-1n,1n]){
+      const w=s+j*b-4n*m;
+      if(w<0n||square(a.map((x,i)=>x+j*c[i]))>w*w)return invalid('These measurements and the stated floor cannot hold for any physical pair.');
+    }
+    function holds(y){
+      const d=s-2n*m+2n*y;
+      return square(c.map((x,i)=>x*d-a[i]*b))<=(2n*d*(m+y))**2n;
+    }
+    const certain=holds(0n),yes=holds(n0);
+    let lo=0n,hi=certain?0n:s/2n;
+    while(hi-lo>1n){const k=(hi+lo)/2n;if(holds(k))hi=k;else lo=k}
+    const w=rySize('avLine'),x=t=>17+(w-34)*2*Number(t)/1e12;
+    let art=line(17,51,w-17,51,'#bbb',2)+line(17,51,x(hi),51,'#151515',7)+dot(x(hi),51,5);
+    for(let i=0;i<=5;i++)art+=text(x(BigInt(i)*s/10n),77,(i/10).toFixed(1));
+    const tx=Math.max(40,Math.min(w-40,x(n0)));
+    art+=line(x(n0),23,x(n0),63,'#111',1)+text(tx,13,'Test cap');
+    ryFigure('avLine',w,83,art,'Possible negativity from zero to the worst allowed value');
+    $('avRead').innerHTML=metric('Maximum, upper limit',fmt(hi,s,6,true))+metric('Cap holds',yes?'Yes':'No')+metric('All separable',certain?'Yes':'Open');
+    $('avResult').textContent=certain?'Every compatible pair is separable.':yes?'All completions respect this cap. An entangled completion is still possible.':'An entangled pair can exceed the cap. A separable pair fits the same readings.';
+    exported={maximum_negativity:[fmt(lo,s,12),fmt(hi,s,12)],cap_holds:yes,all_original_pairs_separable:certain,input:{
+      schema:'qr-axis/1',kind:demo<0?'summary':'simulation',source:demo<0?'User-entered values in Quantum Ruler':'Two-spin control in Quantum Ruler',
+      assumptions:'Point values and an independently justified lower eigenvalue bound on the joint state.',
+      measured:raw[3],remote:raw.slice(0,3),correlations:raw.slice(4,7),eigenvalue_floor:raw[7],negativity_cap:raw[8]}};
+    $('avInput').disabled=save.disabled=false;
+  }
+  const fill=i=>{demo=i;cells.forEach((id,j)=>$(id).value=presets[i][j]);draw()};
+  for(const id of cells)$(id).oninput=()=>{demo=-1;draw()};
+  $('avExample').onclick=()=>fill(0);$('avSafe').onclick=()=>fill(1);
+  $('avInput').onclick=()=>{if(exported)download(exported.input,'axis.json')};
+  draw();return draw;
+}
+
+const ryGrid=10n**24n;
+function ryDecimal(raw){
+  if(!/^-?(?:\d+|\d*\.\d{1,10})$/.test(raw)||raw.length>15)return null;
+  const [m,f='']=raw.replace('-','').split('.');
+  return (raw[0]==='-'?-1n:1n)*(BigInt(m||0)*ryGrid+BigInt(f.padEnd(24,'0')));
+}
+function ryWeight(caps,r,odd,strict){
+  const s=ryGrid;
+  if(caps.some(v=>v<0n||v>s||(strict&&!v))||caps.reduce((a,b)=>a+b)<s||2n*r>s||-2n*r>s)return null;
+  let [a,b,c,d]=(odd?[1,2,0,3]:[0,3,1,2]).map(i=>caps[i]);
+  if(a<b)[a,b]=[b,a];
+  const t=a+b>s?s:a+b,small=2n*b<t?2n*b:t;
+  if(r>=0n&&(4n*r*r>small*(2n*t-small)||(strict&&4n*r*r===small*(2n*t-small))))return null;
+  const ceilRoot=x=>{const l=integerRoot(x);return l*l===x?l:l+1n};
+  const k=ceilRoot(c*d),z=r-k;
+  if(z<=0n)return [0n,1n];
+  // Keep the two radical enclosures and the exact rational weight in
+  // the same order as the Python verifier, including square radicands.
+  const v=a*b+z*z-k*k,y=v*v-4n*a*b*z*z;
+  if(y<0n)return null;
+  const root=integerRoot(y);
+  const upper=root*root===y?root:ceilRoot((y+s*s-1n)/(s*s))*s;
+  const den=v+upper;
+  let num=2n*a*z*z;
+  if(num<z*den)num=z*den;
+  return [num*num+z*z*den*den,num*den*s];
+}
+function revivalView(){
+  const records=ref.yb.endpoints;
+  const trials=[...new Set(records.map(x=>x.trial_error))];
+  const ids=['rvA0','rvA1','rvA2','rvA3','rvAr','rvB0','rvB1','rvB2','rvB3','rvBr'];
+  const names=['00 cap','01 cap','10 cap','11 cap'];
+  const row=(start)=>`<div class="inputs">${join(names.map((x,i)=>inputBox(ids[i+(start?0:5)],x,'')))}</div>${inputBox(ids[start?4:9],start?'Real coherence 01 ↔ 10, lower':'Real coherence 00 ↔ 11, lower','')}`;
+  view.innerHTML=title('Which pairs must lose and regain entanglement?','Match the same physical bonds across two field settings.',label('Two-endpoint test'))+testNav()+`<div class="layout">
+    ${panel('Minimum overlap',`<dl class="metrics compact" id="rvRead" aria-live="polite"></dl>
+      <figure class="art" id="rvDraw"></figure><p id="rvClaim" class="decision"></p><p id="rvEvidence" class="small"></p>
+      <p>Enter upper bounds on four populations and a lower bound on one real coherence at each field. Both readings must use the same local bases and physical labels. Include drift between the sampling weights below.</p>
+      <div class="links"><a href="#yb">Field map</a>${note('revival','Matching proof')}${ybPaper()}<button id="rvSave">Save input</button></div>`,'','major')}
+    ${panel('Field sweep',`${select('rvSetup','Load a simulated design',['0.25 K · A in fit 1','0.25 K · B in fit 2','0.40 K · A in fit 1','0.40 K · B in fit 2'],0)}
+       ${select('rvCost','Trial allowance per entry',trials.map(x=>Number(x).toString()),3)}
+       ${inputBox('rvTV','Sampling distance, upper limit','0')}
+       ${select('rvPath','Individual pair paths',['Continuous, real, full rank','Continuous and real','Continuous, symmetry unknown','Continuity unknown'],0)}
+       <p class="small">Real means real in the fixed product frame. The first choice guarantees an interval for each qualifying bond. These intervals may occur at different fields.</p>`,'','settings')}
+    ${panel('Lower field',`<div class="inputs">${inputBox('rvFirst','Field (T)','0')}${inputBox('rvTemp','Temperature (K)','.25')}</div>${row(true)}`)}
+    ${panel('Higher field',`${inputBox('rvLast','Field (T)','2.9')}${row(false)}`)}
+    </div>`;
+  let setup=0,error=3,mode=0,trial=true;
+  function example(){return records[setup*trials.length+error].input}
+  function load(){
+    const x=example();trial=true;
+    [x.start,x.end].forEach((q,i)=>[...q.diagonal_caps,q.real_coherence_lower].forEach((v,k)=>$(ids[5*i+k]).value=v));
+    $('rvFirst').value=x.field_T[0];$('rvLast').value=x.field_T[1];$('rvTemp').value=x.temperature_K;draw();
+  }
+  function draw(){
+    const raw=[...ids,'rvFirst','rvLast','rvTemp','rvTV'].map(id=>$(id).value.trim());
+    const v=raw.map(ryDecimal);
+    const fail=msg=>{exported=null;save.disabled=$('rvSave').disabled=true;
+      $('rvDraw').innerHTML='';$('rvRead').innerHTML='';$('rvEvidence').textContent='';$('rvClaim').textContent=msg};
+    if(v.includes(null))return fail('Enter decimals with up to ten digits after the point.');
+    if(v[10]>=v[11]||v[12]<0n||v[13]<0n||v[13]>ryGrid)return fail('Check the order of the fields, the temperature and the sampling distance from 0 to 1.');
+    const a=ryWeight(v.slice(0,4),v[4],true,mode===0),b=ryWeight(v.slice(5,9),v[9],false,mode===0);
+    if(!a||!b)return fail('These caps and the requested coherence cannot hold together. If a population vanishes, check the full-rank assumption.');
+    const den=a[1]*b[1]*ryGrid,top=(a[0]*b[1]+a[1]*b[0])*ryGrid-(ryGrid+v[13])*a[1]*b[1],f=top>0n?top:0n;
+    const confirmed=mode<=1?f:0n;
+    const pcw=(p,q)=>fmt(p*100n,q,2)+'%',frac=pcw(confirmed,den);
+    $('rvRead').innerHTML=metric('Loss and return',frac)+metric('Low field',pcw(...a))+metric('High field',pcw(...b));
+    const w=rySize('rvDraw'),rw=w-14;
+    let art='';
+    for(const [idx,name,p,q] of [[0,'Entangled with positive YY',...a],[1,'Entangled with negative YY',...b],[2,'Same labels, opposite signs',f,den]]){
+      const y=idx*50;
+      art+=text(6,y+13,name,'start')+text(w-6,y+13,pcw(p,q),'end')+line(7,y+31,w-7,y+31,'#e6e6e6',10)+
+        line(7,y+31,7+rw*Number(p*100000n/q)/100000,y+31,idx===2?'#101010':'#727272',10);
+    }
+    ryFigure('rvDraw',w,148,art,'Lower bounds on the fractions and their forced overlap');
+    $('rvClaim').textContent=!f?'The two lower bounds need not select any of the same labels.':mode===0?'Each matched pair must be separable for a nonzero interval between the two fields.':mode===1?'Each matched pair must become separable at least once. The duration is open.':mode===2?'The YY signal must pass through zero on matched bonds. Complex coherences could preserve entanglement.':'Opposite endpoint signs are forced on the matched fraction. A jump can skip the intervening states.';
+    $('rvEvidence').textContent=(trial?'Simulated readings for the selected Yb₂Be₂SiO₇ orientation. ':'User-supplied pointwise limits. ')+(mode<2?'The path conditions apply separately to every physical pair.':'No individual loss or return follows from these assumptions.');
+    const at=j=>({diagonal_caps:raw.slice(j,j+4),real_coherence_lower:raw[j+4]});
+    const x=example(),data={...x,kind:trial?'design':'summary',source:trial?x.source:'Entered endpoint bounds in Quantum Ruler',
+      assumptions:trial?x.assumptions:'Simultaneous limits on all reported means. Field and symmetry assumptions apply to each physical pair.',
+      sample:trial?x.sample:'Same physical label space, sampling variation bounded',basis:trial?x.basis:'Common fixed product frame at both fields and throughout',
+      field_T:raw.slice(10,12),temperature_K:raw[12],sampling_tv_upper:raw[13],start:at(0),end:at(5),
+      path:{...x.path,regularity:['continuous-full-rank','continuous','continuous','unspecified'][mode],
+        cross_norm_upper:mode<2?'0':'1',measured_y_abs_upper:mode<2?'0':'1'}};
+    exported={input:data,early:fmt(...a,12),late:fmt(...b,12),matched:fmt(f,den,12),loss_and_return:fmt(confirmed,den,12)};
+    $('rvSave').disabled=save.disabled=false;
+  }
+  for(const id of [...ids,'rvFirst','rvLast','rvTemp'])$(id).oninput=()=>{trial=false;draw()};
+  $('rvPath').onchange=e=>{mode=Number(e.target.value);draw()};$('rvTV').oninput=draw;
+  $('rvSetup').onchange=e=>{setup=Number(e.target.value);load()};
+  $('rvCost').onchange=e=>{error=Number(e.target.value);load()};
+  $('rvSave').onclick=()=>{if(exported)download(exported.input,'revival.json')};
+  load();return draw;
 }
 
 function cutView(){
@@ -2765,7 +3037,7 @@ function guide(){
   view.innerHTML=title('Reading the evidence','The same experiment can constrain a model while leaving a direct test open.')+`<div class="layout">
     ${panel('What “required” means',`<p>Imagine writing the state of a crystal as a random choice of products of smaller quantum states. Within one product, each independent group of spins is a <strong>factor</strong>. The groups can change with every choice.</p>
       <p>A positive lower bound means every such explanation needs some weight on the specified structure. It need not occur at the same location each time. The length is a minimum span of one group, not a correlation decay length.</p>${note('geometry')}<div class="readNav"><a href="#swaps">Two hidden thresholds <span>Change the temperature</span></a><a href="#limits">Identical spectra <span>What a probe can miss</span></a><a href="#probe">Optimize a probe <span>Constructed control</span></a></div>`)}
-    ${panel('Eleven materials',`<div class="readNav"><a href="#line-scan">Copper nitrate <span>Check the 68-point scan</span></a><a href="#both-sides">Both sides <span>How many spins per chain?</span></a><a href="#dimpy">DIMPY <span>Ladder length and magnetic work</span></a><a href="#pair-map">DIMPY pairs <span>Every separation in zero field</span></a><a href="#thermal">DIMPY in a field <span>Visibility and warm separation</span></a><a href="#nuclei">Diamond <span>Nuclear geometry and field tests</span></a><a href="#germanium">Germanium <span>Side pairs and diagonals</span></a><a href="#kybse2">KYbSe₂ <span>Diameter on a triangular layer</span></a><a href="#levels">RbYbSe₂ and KYbSe₂ <span>Higher levels and entropy</span></a><a href="#vanadate">BaNa₂Cu(VO₄)₂ <span>Changes on rotating chains</span></a><a href="#kcuf3">KCuF₃ <span>Size from a neutron peak</span></a><a href="#bpcb">BPCB <span>Four spins in a field</span></a><a href="#copper">Copper nitrate <span>Dimer pairs across temperature</span></a><a href="#cftd">CFTD <span>Branching in two dimensions</span></a><a href="#sr2cuo3">Sr₂CuO₃ <span>Fluctuating spin occupancy</span></a></div>`)}
+    ${panel('Twelve materials',`<div class="readNav"><a href="#yb">Yb₂Be₂SiO₇ <span>Loss and return on orthogonal bonds</span></a><a href="#revival">Same physical pairs <span>Match both ends of a field sweep</span></a><a href="#line-scan">Copper nitrate <span>Check the 68-point scan</span></a><a href="#both-sides">Both sides <span>How many spins per chain?</span></a><a href="#dimpy">DIMPY <span>Ladder length and magnetic work</span></a><a href="#pair-map">DIMPY pairs <span>Every separation in zero field</span></a><a href="#thermal">DIMPY in a field <span>Visibility and warm separation</span></a><a href="#nuclei">Diamond <span>Nuclear geometry and field tests</span></a><a href="#germanium">Germanium <span>Side pairs and diagonals</span></a><a href="#kybse2">KYbSe₂ <span>Diameter on a triangular layer</span></a><a href="#levels">RbYbSe₂ and KYbSe₂ <span>Higher levels and entropy</span></a><a href="#vanadate">BaNa₂Cu(VO₄)₂ <span>Changes on rotating chains</span></a><a href="#kcuf3">KCuF₃ <span>Size from a neutron peak</span></a><a href="#bpcb">BPCB <span>Four spins in a field</span></a><a href="#copper">Copper nitrate <span>Dimer pairs across temperature</span></a><a href="#cftd">CFTD <span>Branching in two dimensions</span></a><a href="#sr2cuo3">Sr₂CuO₃ <span>Fluctuating spin occupancy</span></a></div>`)}
     ${panel('Kinds of evidence',`<p><strong>Model bound</strong> uses measured parameter ranges and the stated equilibrium spin Hamiltonian. A real crystal may have omitted interactions.</p>
       <p><strong>Fit sensitivity</strong> uses an experimentally fitted observable with a specified total error cap. That cap is a hypothesis unless independently calibrated.</p>
       <p><strong>Direct test</strong> takes a measured interval as input. An unresolved result does not demonstrate separability. Temperature samples between published conditions are model calculations.</p>`)}
@@ -2788,7 +3060,7 @@ function navigate(){
   }
   try{
     if(!ref)throw new Error('No local records');
-    redraw=({'both-sides':cutView,'line-scan':lineScan,'pair-map':pairMap,thermal,levels:levelView,vanadate,entropy:entropyView,heat:heatView,series:cuSeries,change:changeView,'pair-heat':heatPair,dimpy,diamond,germanium,routing,order:orderView,cycle:cycleView,shots:shotView,nuclei,nitrogen,gradient,blind,echo,sweep,bridges,quartet,tags,sr2cuo3,swaps,repeat,limits:limitView,probe:probeView,kybse2:()=>peak("kybse2"),kcuf3:()=>peak("kcuf3"),bpcb,copper,cftd:net,scans,test,fisher,plaquette,guide})[route]();
+    redraw=({yb:ybView,revival:revivalView,'one-axis':axisView,'phase-pair':phaseView,'both-sides':cutView,'line-scan':lineScan,'pair-map':pairMap,thermal,levels:levelView,vanadate,entropy:entropyView,heat:heatView,series:cuSeries,change:changeView,'pair-heat':heatPair,dimpy,diamond,germanium,routing,order:orderView,cycle:cycleView,shots:shotView,nuclei,nitrogen,gradient,blind,echo,sweep,bridges,quartet,tags,sr2cuo3,swaps,repeat,limits:limitView,probe:probeView,kybse2:()=>peak("kybse2"),kcuf3:()=>peak("kcuf3"),bpcb,copper,cftd:net,scans,test,fisher,plaquette,guide})[route]();
     document.title='Quantum Ruler · '+view.querySelector('h1').textContent;
   }catch(err){
     save.disabled=true;redraw=()=>{};

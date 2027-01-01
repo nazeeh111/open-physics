@@ -2,7 +2,7 @@
 
 This release has a replay of a raw diamond photon scan and two processed copper nitrate tables, a reconstruction from measured nuclear frequencies, several reanalyses of reported scalars, conditional calculations for fitted spin models and proposed experiments. These are separate kinds of evidence. No neutron facility event file has been reduced in this release. Statistical errors on a fit do not automatically cover model bias or missing intensity.
 
-The numbers below can be traced through [the material inputs](../quantum_ruler/data/inputs.json) and the [register](../quantum_ruler/data/diamond.json) and [frequency](../quantum_ruler/data/frequencies.json) records to [the results](../reports/atlas.json). Experimental temperatures mark the settings that motivated each calculation. A conditional result at a stated temperature requires the actual spin temperature to satisfy its hypothesis. Measurement and literature checks for this edition ran through 31 December 2026 UTC.
+The numbers below can be traced through [the material inputs](../quantum_ruler/data/inputs.json) and the [register](../quantum_ruler/data/diamond.json) and [frequency](../quantum_ruler/data/frequencies.json) records to [the results](../reports/atlas.json). Experimental temperatures mark the settings that motivated each calculation. A conditional result at a stated temperature requires the actual spin temperature to satisfy its hypothesis. Measurement and literature checks for this edition ran through 1 January 2027 UTC.
 
 | Material | Strongest input used | What still needs to be established for a specimen |
 |---|---|---|
@@ -16,8 +16,15 @@ The numbers below can be traced through [the material inputs](../quantum_ruler/d
 | KYbSe₂ and RbYbSe₂ | Reported entropy plateau | Spin entropy after subtraction and an upper bound on population outside the ground doublet |
 | BaNa₂Cu(VO₄)₂ | Calorimetry text, exchange fits and structure | Lower integration limit, total magnetic entropy, other interactions and identity of sampled links |
 | Copper nitrate | Two tables, a notebook cell, bond and exchange fits, a reduced work estimate | Absolute calibration, sample and isotope transfer, signed link budgets and warm heterogeneity |
+| Yb₂Be₂SiO₇ | Geometry, dimer level scheme and two exchange assignments | Orientation-resolved spin moments, population errors, interpair interactions and reality of individual paths |
 | BPCB | Measured field settings, critical field and fitted exchanges | Accuracy of the spin-only model in field or new direct moment measurements |
 | CFTD | Spin-wave exchange fits and measurement settings | Effects of additional interactions, or an absolute static bond average |
+
+## Yb₂Be₂SiO₇ · two assignments of the dimer axes
+
+[Brassington et al.](https://doi.org/10.1038/s41467-026-69258-7), Fig. 1 and pp. 4–7 in the [journal text](https://physics.byu.edu/docs/publication/12185). The crystal has orthogonal dimer bonds with room-temperature separation 3.239(1) Å. The analysis uses the printed exchange and diagonal magnetic tensors, including the two triplets on p. 7. The reported level list follows from the powder spectra and heat capacity interpreted in a dimer model. Figures 3–4 compare the 0.25 K spectra and the 0.4 and 2 K magnetization settings to simulations. The authors discuss additional interactions and describe the limits of the assignment, especially near the level crossing. The [input table](../quantum_ruler/data/yb.json) separates printed parameters from chosen sensitivity ranges. The [Bohr magneton](https://physics.nist.gov/cgi-bin/cuu/Value?mubev) interval encloses the central 2022 CODATA value.
+
+Quantum Ruler uses the published parameter values. The source workbook was unavailable to this analysis. No spectrum, magnetization or heat capacity curve was refitted. Both assignment-dependent field intervals and the [model calculations with perturbations](revival.md) are predictions. The two-field inputs, intensity limits and sampling budgets are measurement designs. Interpreting a bond as the A displacement requires verification of the convention on a crystal.
 
 ## DIMPY · a strong-leg ladder
 

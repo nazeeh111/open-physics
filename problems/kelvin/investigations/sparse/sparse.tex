@@ -1,0 +1,983 @@
+% Run pdfLaTeX twice or compile with Tectonic.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.88in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Boundary codes and separators for a finite Kelvin certificate},pdfauthor={Open Physics}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T_L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title[Boundary codes for Kelvin's problem]{Boundary codes and separators for a finite Kelvin certificate}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. The time bound is asymptotic. No large graph optimum or new numerical estimate for Kelvin's problem is claimed.}
+\subjclass[2020]{49Q20, 52C22, 68W40, 90C27}
+\keywords{Kelvin problem, Caccioppoli partition, separator, multicut, finite certificate}
+\begin{document}
+\begin{abstract}
+We reduce the search in a two-scale graph certificate for the
+infimum of full perimeter density in Kelvin's problem. The graph
+has $n^{15}$ voxels. It suffices to search partitions described by
+$O(n^{12})$ bits, proportional to interface area in voxel units.
+We prove a deterministic sampling bound by first optimizing
+ordinary perimeter with a volume price. Within each small cube,
+rare names can then be replaced by a common name at no increase
+in the graph objective. A recursive search across thin slabs uses
+$\exp(O(n^8))$ time up to polynomial factors for precision, with
+polynomial space. The finite endpoints have explicit constants.
+Using the companion linear convergence theorem gives time
+$\exp(O(\eps^{-4}))$ for width $\eps$.
+\end{abstract}
+\maketitle
+
+\section{A restricted certificate}\label{sec:main}
+
+Let $K$ be the infimum of the upper limiting full perimeter per
+volume in growing centered cubes in $\R^3$, over countable measurable
+partitions into sets of volume one. Disconnected and unbounded sets
+are allowed. Write $\calP(v;U)=\sum_i |D\one_{\{v=i\}}|(U)$ for
+full perimeter in the open set $U$, counting each wall twice. All
+sets are understood up to null sets. The target here is the same
+$K$ as in \cite{sampling}.
+
+For an integer $n\ge2$ use the parameters
+\[
+ L=n^2,\quad V=L^3,\quad s=n^{-2},\quad h=n^{-3},
+ \quad B=6+n,\qquad H=V/h^3=n^{15}.
+\]
+Partition the flat torus $\T=\R^3/L\Z^3$ into $H$ half-open
+voxels of side $h$. A labeling of the voxels is extended as a
+constant on each voxel. For such a labeling $u$, set
+\begin{align}
+ N_t(u)&=\frac{3}{tV}\int_{\T}\int
+   \one_{\{u(x)\ne u(x+z)\}}
+   \frac{\one_{\{0<|z|<2t\}}}{8\pi t^2|z|}\dd z\dd x,
+ \label{eq:pair}\\
+ b(u)&=V^{-1}\sum_i (|\{u=i\}|-1)_+.\label{eq:price}
+\end{align}
+The displacement measure in \eqref{eq:pair} is denoted by $\mu_t$.
+It has mass one. The notation $a_+=\max(a,0)$ denotes positive part.
+Enlarge a block of equal labels by taking the union of all voxels at
+cyclic grid distance at most $n$ in the maximum norm from the block.
+
+Section~\ref{sec:code} defines an explicit family $\F_n$ of voxel
+partitions, using only integer tests. Take the three restricted minima
+\begin{align*}
+ M_t&=\min_{u\in\F_n}\big(N_t(u)+B b(u)\big),\qquad t=s,3s,\\
+ G_s&=\min_{u\in\F_n}\big\{N_s(u):
+          \text{each enlarged block has volume at most one}\big\}.
+\end{align*}
+The same family at both scales is important. In particular a lower
+bound for a restricted minimum need not be a lower bound for the
+unrestricted graph minimum.
+
+\begin{theorem}\label{thm:main}
+For $A_t=1+h^2/(4t^2)$ define
+\begin{align}
+ \mathcal L&=\max\left(0,\max_{t=s,3s}
+             \frac{M_t-6A_t/L}{A_t+3Bh/4}\right),\label{eq:lower}\\
+ U_1&=43 G_s-42 M_{3s}+6/L,\label{eq:upper1}\\
+ U_2&=(1+6\sqrt{s})^{1/3}
+      \big[(43+2sB)M_s-42M_{3s}+6/L\big],\label{eq:upper2}\\
+ \mathcal U&=\min(6,U_1,U_2).\notag
+\end{align}
+Then $\mathcal L\le K\le\mathcal U$ and the width tends to zero
+even with $U_1$ omitted. Every partition in $\F_n$ has at most
+$2^{24}(n^{12}+n^{10})$ unlike unordered face neighbors, and
+\[
+                      \log_2|\F_n|=O(n^{12}).
+\]
+The endpoints can be enclosed to additional error $0<\delta<1$
+in $\exp(O(n^8))\,\operatorname{poly}(n,\delta^{-1})$ bit operations
+and polynomial space in $n,\delta^{-1}$.
+
+With the results of \cite{price,positive,endpoint}, the width using
+both upper bounds is $O(n^{-2})$. Doubling $n$ and testing outward
+enclosures of width at most $\eps$ therefore takes
+$\exp(O(\eps^{-4}))$ bit operations and polynomial space in
+$\eps^{-1}$ for dyadic $\eps\downarrow0$.
+\end{theorem}
+
+The finite interval and termination use no regularity theorem
+for a global optimal foam. The rate uses the stated companion
+results. It gives no practical threshold for a particular tolerance.
+The number of graph vertices stays fixed at $n^{15}$ for each $n$.
+The savings come from encoding only the necessary boundary detail
+and searching separately on either side of a thin separator.
+
+\subsection{What the sampling argument must preserve}
+
+Write $W=(0,L)^3$. For a finite partition $v$ of $W$, let
+$p=\calP(v;W)/V$ and define $b(v)$ by \eqref{eq:price} in the window.
+Identifying opposite faces adds at most $6/L$ to perimeter density.
+Sample $v$ in every voxel at one common relative position uniform
+in $[0,h)^3$, obtaining $u$. We use the estimates of
+\cite[Section~2]{sampling}
+\begin{equation}\label{eq:sampling}
+ \E N_t(u)\le A_t(p+6/L),\qquad \E b(u)\le b(v)+3hp/4 .
+\end{equation}
+The second estimate follows also without an initial volume cap,
+since the excess can rise by at most the fraction changed.
+The first estimate controls expected overcharge by the common
+phase Fourier bound. Conditioning the phase on a complexity test
+could invalidate this advantage.
+
+Instead, minimize the \emph{ordinary} functional
+\begin{equation}\label{eq:window}
+             \calP(v;W)+B\sum_i (|\{v=i\}|-1)_+
+\end{equation}
+with free boundary and finitely many names of arbitrary number.
+A minimizer exists. Leave volumes above one alone and batch all
+others successively, closing a batch just before the cap would
+be exceeded. Consecutive closed batches have total volume above
+one. This gives a uniform bound on the number of names, preserves
+the penalty and cannot increase perimeter. Compactness of the
+indicators in bounded variation and lower semicontinuity now apply.
+As in the window comparison of \cite[Section~2]{sampling},
+\begin{equation}\label{eq:windowbound}
+                          p+B b(v)\le K\le6.
+\end{equation}
+Indeed admissible global partitions restrict to capped partitions on
+disjoint translated windows filling an asymptotically full fraction
+of a large cube. Batching, also allowing an infinite last batch,
+yields finite competitors.
+
+We shall show that almost every sample from this particular $v$
+can be converted to a member of $\F_n$ without increasing
+$N_t+B b$. The special properties of $v$ replace a probability
+estimate on the cost of discarded samples.
+
+\section{The integer tests}\label{sec:code}
+
+Group the voxels into \emph{patches} of side $s$, each a cube of
+$n^3$ voxels. There are $P=L/s=n^4$ patches per coordinate. Within
+each patch repeatedly bisect each integer side of length at least
+two into its floor and ceiling halves, in that order. A mixed box
+contains two or more names. The tree stops at constant boxes.
+The coordinates, depth and order of the children determine the
+geometry of this tree.
+
+For any set $C$ of patches define the following integers.
+\begin{itemize}
+ \item $I(C)$ counts all mixed nodes of their trees, including
+ mixed roots.
+ \item $F(C)$ counts unlike unordered face neighbors among voxels
+ \emph{within a single patch}, summed over the patches in $C$.
+ \item $m(C)$ counts the mixed patches.
+ \item $d(C)$ counts unordered face-neighbor pairs of patches
+ in $C$ whose union is mixed, using cyclic adjacency.
+\end{itemize}
+Write
+\begin{equation}\label{eq:charge}
+       D(C)=I(C)+F(C)+n^2\big(m(C)+d(C)\big),\qquad
+       c_0=2^{24},\quad c_1=64c_0 .
+\end{equation}
+This charge bounds the number of unlike voxel face neighbors in
+$C$ since each shared patch face contains $n^2$ voxel faces.
+
+Here is the definition of $\F_n$. It imposes three tests.
+\begin{enumerate}
+ \item Each patch has at most $k_0=2^{60}$ names.
+ \item On the whole patch torus $T$, require
+ \[
+                 D(T)\le c_0(P^3+n^2P^2).
+ \]
+ \item Require a recursive subdivision by separators as follows.
+ At the root remove eight consecutive cyclic patch layers in
+ each of the three directions. Their union is the first separator.
+ The remaining box has $P-8$ patches per side. In any subsequent
+ box whose longest side has $q\ge64$ patches, choose the first
+ longest coordinate and remove eight consecutive layers perpendicular
+ to it, leaving $j$ layers on one side, where
+ \[
+                     \lceil q/4\rceil\le j\le\lfloor q/2\rfloor .
+ \]
+ Recurse on both children. If $q<64$ take the entire box as its
+ last separator. Every separator $S$ must satisfy
+ \begin{equation}\label{eq:sep}
+           D(S)\le c_1(q^2+n^2q)
+ \end{equation}
+ with $q=P$ at the root. Only pairs internal to $S$ enter $d(S)$.
+ Existence of one such subdivision suffices.
+\end{enumerate}
+All constants here are generous. To explain the separator test,
+call a box of patches cyclic if its index interval in any coordinate
+may wrap around the torus.
+
+\begin{lemma}\label{lem:average}
+If every cyclic box $C$ with longest side $q$ satisfies
+\begin{equation}\label{eq:local}
+                   D(C)\le c_0(q^3+n^2 q^2),
+\end{equation}
+then the two charge tests hold.
+\end{lemma}
+\begin{proof}
+Choose the starts of the three root strips uniformly. Each patch
+is covered with probability at most $24/P$, and the probability
+both ends of an edge are covered is no larger. Thus the expected
+charge is at most $24D(T)/P$. At an internal box at least $q/8$
+starts are available. Each patch belongs to at most eight of these
+strips. A strip of charge at most $64D(C)/q$ therefore exists.
+For $q<64$ use \eqref{eq:local} directly. Repeat in the children.
+\end{proof}
+
+The unit-cube labeling belongs to $\F_n$. So does the labeling
+obtained by splitting each unit interval into two groups of
+$\lfloor n^2/2\rfloor$ and $\lceil n^2/2\rceil$ patches and using
+distinct names for the resulting boxes. In both examples every
+patch is constant and at most $2qs+4$ changes per coordinate line
+in a $q$-patch box give \eqref{eq:local}. In the second example
+$\lceil n^2/2\rceil+2\le n^2$, so even the enlarged volumes are
+at most one. In particular the minima are well defined, and the
+unit-cube translation bound gives $M_t\le6$.
+
+\begin{lemma}\label{lem:encode}
+On any connected set $C$ of $p_C$ patches, the restriction of an
+admissible labeling uses at most $k_0(1+d(C))$ names. Given $C$,
+it has a description of length at most
+\begin{equation}\label{eq:bits}
+ p_C+(1+d(C))(60+k_0 b_H)+61(p_C+8I(C)),
+ \qquad b_H=\lceil\log_2 H\rceil
+\end{equation}
+bits with names from a list of $H$. In particular the whole family
+has $\log_2|\F_n|=O(n^{12})$.
+\end{lemma}
+\begin{proof}
+Traverse a fixed rooted spanning tree of the patch adjacency graph
+of $C$. Use one bit per patch to copy its parent when the union is
+constant, and send the root and all noncopies explicitly. There are
+at most $1+d(C)$ explicit patches. For each, send the number of
+names minus one in 60 bits, followed by the ordered list of names.
+Encode its tree in preorder by a split flag at each node, with
+a list index in at most 60 bits for a leaf. There are at most
+$p_C+8I(C)$ nodes. This proves \eqref{eq:bits}. A decoder may reject
+unused patterns and require canonical choices. Padding to an integer
+upper bound is harmless. On $T$, $p_T=n^{12}$,
+$I(T)=O(n^{12})$ and $d(T)=O(n^{10})$ by \eqref{eq:charge}.
+\end{proof}
+
+\section{An area budget for almost every sampling phase}\label{sec:area}
+
+Use the minimizer of \eqref{eq:window}. For $n\ge3$ it has the
+following two properties, which will also suffice for a second
+application in Section~\ref{sec:endpoints}.
+\begin{enumerate}
+ \item In an open ball compactly contained in $W$, relabeling
+ inside a smaller closed ball can save at most $B$ times the
+ changed volume in full perimeter.
+ \item In an open rectangular box $U\subset W$ of side lengths
+ at most $r$,
+ \begin{equation}\label{eq:upperarea}
+                 \calP(v;U)\le12(r^3+r^2).
+ \end{equation}
+ In a single open patch $Q$ we have $\calP(v;Q)\le12s^2$.
+\end{enumerate}
+The first follows by bounding the positive increments of volume.
+For the second, fill the box with fresh names using cuts at
+intervals of length $1/2$ from a corner. Each new volume is at
+most one. The new internal full area is at most $12r^3$ and both
+sides of the outer seam cost at most $12r^2$. One fresh name works
+on a patch. These comparisons can first be made at generic faces
+and then extended by increasing the boxes from within.
+
+\begin{lemma}\label{lem:density}
+Let $x\in W$ belong to the closed supports of two different label
+volume measures. For any name $i$ and $B_r(x)\subset W$ with
+$Br\le1$,
+\[
+                      |B_r(x)\setminus\{v=i\}|\ge r^3/8 .
+\]
+\end{lemma}
+\begin{proof}
+Put $U=W\setminus\{v=i\}$ and $w(t)=|U\cap B_t(x)|$. For almost
+every $t<r$ change the whole ball to name $i$. This saves at least
+twice the relative perimeter $|D\one_U|(B_t(x))$ in full area inside,
+and adds at most $2w'(t)$ on the sphere by slicing and the trace
+formula. The first comparison property and the isoperimetric
+inequality on $U\cap B_t(x)$ give
+\[
+ (36\pi)^{1/3}w(t)^{2/3}\le |D\one_U|(B_t(x))+w'(t)
+                    \le 2w'(t)+(B/2)w(t).
+\]
+Since $w(t)^{1/3}<2t$ and $(36\pi)^{1/3}>4$, we get
+$(w^{1/3})'\ge1/2$ almost everywhere. The support assumption gives
+$w(t)>0$ for all $t>0$. Integrating proves the claim.
+\end{proof}
+
+A voxel sample lies almost surely in the support of its selected
+name, simultaneously for every voxel. In what follows we exclude
+the null phases that fail this property. We may also exclude
+samples hitting null parts of any of the finitely many boxes in
+the construction. In particular every mixed sampled box contains
+positive volume of at least two original names. In the open box
+there must be a point belonging to two supports. Indeed those
+finitely many relatively closed supports cover the connected box.
+
+\begin{lemma}\label{lem:mix}
+For every cyclic box $C$ of longest side $q$ in patches, common-phase
+samples satisfy \eqref{eq:local}. The conclusion holds as well after
+any recoloring by a function of the old name within each patch,
+provided that constant patches are left unchanged.
+\end{lemma}
+\begin{proof}
+First take $n\ge3$, so $Bs\le1$. Let $r=qs$. Split $C$ at the
+window seams into at most eight rectangular boxes of sides at
+most $r$. The sum of their interior full perimeters is at most
+$96(r^3+r^2)$ by \eqref{eq:upperarea}.
+
+At depth $j<\lceil\log_2 n\rceil$, temporarily subdivide even
+constant boxes, retaining any side already of length one voxel.
+The grid at this depth has side lengths between $\ell/2$ and
+$2\ell$ for $\ell=s2^{-j}$, by the floor and ceiling rule.
+The same argument below applies separately to the voxel grid
+$\ell=h$. Write $M_\ell$ for the number of mixed boxes at this
+level. At $\ell=h$ count boxes containing multiple names of $v$
+in positive volume, even though the sample gives just one name.
+For an upper bound we may use the same positive-volume criterion
+at every level.
+
+Enlarge each box by $\ell$ on each side. In each rectangular
+fragment the boxes whose enlargement goes outside the fragment
+lie in a strip of width $3\ell$ at the boundary. Their number
+is at most $144r^2/\ell^2$ by volume. Otherwise the enlarged
+box $U$ contains a ball of radius $\ell$ centered at a common
+support point. For $a_i=|\{v=i\}\cap U|/|U|$, applying
+Lemma~\ref{lem:density} to a largest label gives
+\[
+ \sum_i\int_U|\one_{\{v=i\}}-a_i|\dd x
+     =2|U|\Big(1-\sum_i a_i^2\Big)\ge \ell^3/4 .
+\]
+The left side is at most $6\ell\calP(v;U)$. In fact for a box of
+maximum side $b$ the integral of the deviation from the mean
+is bounded by $b/2$ times the sum of coordinate variations.
+Compare two uniform points one coordinate at a time, using
+the weight $2y(a-y)/a\le a/2$ on an interval of length $a$.
+Here $b\le4\ell$, and the sum of the coordinate variations
+is at most three times the variation.
+
+The enlarged boxes overlap at most $6^3$ times. On each axis
+the disjoint intervals meeting an interval of length $2\ell$
+have length at least $\ell/2$, so at most six are involved.
+It follows that
+\begin{equation}\label{eq:level}
+ M_\ell\le
+ \frac{24\cdot216\cdot96(r^3+r^2)+8\cdot144r^2}{\ell^2}
+ \le 2^{19}\frac{r^3+r^2}{\ell^2}.
+\end{equation}
+With $X=(r^3+r^2)/h^2=q^3+n^2 q^2$, summing over the tree depths
+gives $I(C)\le2^{20}X$, since $\sum_j\ell^{-2}<4/(3h^2)$.
+Also $n^2m(C)\le2^{19}X$.
+
+For $F(C)$, at most $6M_h$ pairs meet a voxel with multiple
+original names. A face between two different constant voxels
+inside a patch carries double its area in full perimeter.
+Hence $F(C)\le (6\cdot2^{19}+48)X$. The same argument for whole
+patches gives
+\[
+             n^2 d(C)\le(6\cdot2^{19}+48+3)X,
+\]
+allowing at most $3q^2$ additional patch pairs across the window
+seams. These estimates give \eqref{eq:local}. If $n=2$, the trivial
+bounds $I,m\le q^3$, $F\le24q^3$ and $d\le3q^3$ suffice.
+Recoloring cannot increase $I,F,m$, and it preserves any
+constant union of neighboring constant patches. Thus it cannot
+increase $d$ either.
+\end{proof}
+
+\section{Bounding the number of names in a patch}\label{sec:names}
+
+A small raw boundary count alone permits many isolated pieces
+with arbitrary identities. We need an explicit bound on the
+number of names used in a patch. Here we exploit the positive
+pair costs. In this section the only large-$n$ threshold is the
+explicit $n\ge 2^{20}$. Below that threshold at most $n^3<k_0$
+names can occur in a patch, so no change is necessary.
+
+\begin{lemma}\label{lem:dominant}
+If $n\ge2^{20}$, almost surely each sampled patch contains
+one name on at least $1/256$ of its volume.
+\end{lemma}
+\begin{proof}
+First consider the actual volume fractions $p_i$ in a patch
+$Q$ before sampling. For each coordinate $j$ let $a_{ij}$ be
+the area of the set of parallel lines meeting name $i$ inside
+$Q$ in positive length. The projection inequality gives
+\[
+                s^2 p_i^{2/3}\le
+                (a_{i1}a_{i2}a_{i3})^{1/3}
+                \le \tfrac13\sum_j a_{ij}.
+\]
+For the first step one can bound the volume by the integral of
+the product of the three projection indicators. Cauchy--Schwarz
+first along one coordinate and then over the remaining two
+bounds this integral by the square root of the product of the
+three projection areas.
+Along almost every coordinate line the number of different
+names is at most one plus the number of jumps. Each jump is
+counted twice by directional variations. Slicing therefore gives
+\[
+ \sum_i p_i^{2/3}
+   \le 1+\frac{\sqrt3}{6s^2}\calP(v;Q)
+   \le 1+2\sqrt3 .
+\]
+As $1=\sum_i p_i\le(\max_i p_i)^{1/3}\sum_i p_i^{2/3}$,
+some fraction exceeds $1/100$.
+
+Apply the proof of \eqref{eq:level} in $Q$ to voxels.
+At most $6n^2$ meet its boundary in a face. Every other mixed
+voxel has an enlarged cube with sides $3h$ inside $Q$. The
+deviation estimate there gives full perimeter at least $h^2/18$,
+and the overlap is at most 27. Thus at most
+\[
+                 (6+18\cdot27\cdot12)n^2=5838n^2
+\]
+voxels can affect the sampled fraction. Since
+$1/100-5838/2^{20}>1/256$, the result follows.
+\end{proof}
+
+\begin{proposition}\label{prop:recolor}
+Every sample as above can almost surely be converted to a labeling
+$\widetilde u\in\F_n$ with
+\begin{equation}\label{eq:recolor}
+ N_t(\widetilde u)+B b(\widetilde u)
+       \le N_t(u)+B b(u),\qquad t=s,3s.
+\end{equation}
+For each changed voxel the new name was present in its own patch.
+\end{proposition}
+\begin{proof}
+Take $n\ge2^{20}$ and a patch $Q$. Enlarge $Q$ by $6s$ on each
+side periodically to $Q^+$. Retain every name with original
+sampled volume at least $2^{-24}s^3$ in $Q^+$. There are at most
+$13^3\,2^{24}<2^{36}$ such names. Replace all other names in $Q$
+by a most frequent sampled name $j_Q$ in $Q$. By
+Lemma~\ref{lem:dominant}, this name is retained. Make all
+decisions from the original sample, then recolor simultaneously.
+
+For almost every point $x$ changed in $Q$, the probability under
+$\mu_t$ of reaching an unchanged original $j_Q$ in $Q$ is at least
+\[
+       \frac{s^3/256}{8\pi(3s)^2\sqrt3s}>2^{-17}.
+\]
+Indeed the diameter of $Q$ is less than $2s$. On the other hand,
+all possible endpoints of the old name are in $Q^+$ and their
+volume is below $2^{-24}s^3$. By radial monotonicity the probability
+of reaching such a point is bounded by the mass of a centered
+ball of the same volume. Its radius is at most $2^{-8}s$,
+and its $\mu_t$-mass is at most $2^{-18}$ for either scale.
+
+Let $a$ be the fraction of space recolored. Count the guaranteed
+gains in both orientations, since each such pair has one unchanged
+endpoint. For losses count every old agreeing pair with a changed
+endpoint in both orientations, allowing overcounting. The decrease
+in $N_t$ is at least
+\[
+                   (6/t)\,2^{-18}a\ge (2^{-17}/s)a\ge B a .
+\]
+This pays for any increase of the volume price. Constant patches
+are unchanged. Lemmas~\ref{lem:mix} and \ref{lem:average} give both
+charge tests. For $n<2^{20}$ the original sample already satisfies
+every test, as observed above.
+\end{proof}
+
+\section{The endpoints and their rate}\label{sec:endpoints}
+
+\subsection{Finite intervals}
+By Proposition~\ref{prop:recolor} and \eqref{eq:sampling},
+the minimizer of \eqref{eq:window} gives
+\begin{align*}
+ M_t&\le A_t(p+6/L)+B b(v)+3Bhp/4\\
+    &\le (A_t+3Bh/4)K+6A_t/L
+\end{align*}
+by \eqref{eq:windowbound}. This proves \eqref{eq:lower}.
+The argument only needs a competitor for the restricted graph.
+It makes no claim that every unrestricted graph optimizer passes
+the integer tests.
+
+For completeness we specify the two inequalities from
+\cite[Section~3]{sampling} used in the reverse direction.
+For every finite measurable input $u$ on the torus, writing
+$\tau=6/n$ and allowing any $t>0$, that paper gives
+\begin{align}
+ \frac{K}{(1+\tau)^{1/3}}
+   &\le N_t(u)+B b(u)+42\big(N_t(u)-N_{3t}(u)\big)
+                       +2tB N_t(u)+6/L.\label{eq:step}
+\end{align}
+If the enlarged blocks obey the cap, it gives at $t=s$
+\begin{equation}\label{eq:stepcap}
+ K\le N_s(u)+42\big(N_s(u)-N_{3s}(u)\big)+6/L.
+\end{equation}
+These are inequalities on one labeling, obtained by rounding
+with common exponential clocks. No graph optimality enters them.
+A minimizer for $G_s$ has $b(u)=0$, so its $N_{3s}(u)$ is at
+least the restricted $M_{3s}$. This proves \eqref{eq:upper1}.
+For a minimizer at $M_s$,
+\[
+ N_s(u)-N_{3s}(u)
+       =M_s-(N_{3s}(u)+B b(u))\le M_s-M_{3s}.
+\]
+Using \eqref{eq:step} proves \eqref{eq:upper2}.
+
+The elementary termination proof still works. Fix a minimizer for
+$M_t$ at $t=s$ or $3s$. The costs $N_{3^jt}(u)$ decrease weakly
+by the triangle inequality and start at most six. Among the first
+$m$ drops one is at most $6/m$. Apply \eqref{eq:step} there to find
+\[
+             \frac{K}{(1+6/n)^{1/3}}
+             \le M_t+252/m+12B3^m s+6/L.
+\]
+With $m=\lfloor\log_3\sqrt n\rfloor$ for $n\ge9$ this proves
+$M_s,M_{3s}\to K$ in view of the upper estimate just proved.
+Thus $\mathcal L,U_2\to K$.
+
+\subsection{The faster rate}
+
+We now use the companion theorems. For a sufficiently large fixed
+price $\lambda_0$, \cite[Theorem~1.1]{endpoint} bounds the infimum
+of $N_t+\lambda_0 b$ over all measurable labelings below by
+$K-12/L-C\lambda_0 t$ for small $t$. It uses \cite{positive,price}
+and the same normalization after division by volume.
+Since $B\ge\lambda_0$ eventually, restriction and our upper estimate
+for $M_t$ give
+\begin{equation}\label{eq:Mrate}
+                         K-Cs\le M_s,M_{3s}\le K+Cs .
+\end{equation}
+Here and in this subsection $C$ may change and need not be effective.
+
+To use $U_1$, start with the capped partition of $\R^3$ in
+\cite[Theorem~1]{price}, before completion to unit volumes.
+Its full perimeter in a ball of radius $r$ differs from $K$ times
+the volume by at most $Cr^2$. Its supports have uniformly bounded
+diameter, locally only finitely many names occur, and every
+compact change can save at most $2\Lambda$ times the changed
+volume in full perimeter. Also each support $F$ has
+\begin{equation}\label{eq:tube}
+            |\{x:\operatorname{dist}(x,F)<r\}|\le1+C r
+                     \qquad(0<r<r_0).
+\end{equation}
+For clarity, the small-ball density estimate in \cite{price}
+passes to the supports of this partition and identifies each
+with its chamber up to null sets. A boundary point lies in two
+supports by local finiteness. Disjoint radius-$r$ balls there
+each cost at least $c r^2$ in perimeter by relative isoperimetry.
+The diameter and ball bounds give at most $C/r^2$ such balls.
+The triples of a maximal family cover the exterior $r$-neighborhood.
+This is the tube estimate used in \cite[Section~4]{sampling}.
+
+Dilate the partition by $\theta=1-As$, where $A$ is a fixed
+constant large enough that every dilated support has
+$5s$-neighborhood of volume at most one. Indeed
+$\theta^3+5C\theta^2s\le1$ for $A\ge5C$ and all sufficiently
+large $n$. Choose a translate of the window of side $L$ with
+interior full perimeter density at most $K/\theta+1/L$.
+Such a translate exists by averaging over centers in arbitrarily
+large balls and using the ball discrepancy bound after dilation.
+
+The two properties at the start of Section~\ref{sec:area} hold
+on this window. The comparison coefficient $2\Lambda/\theta$
+is eventually at most $B$. For \eqref{eq:upperarea}, before
+dilation each fresh piece has volume at most one because
+$\theta>1/2$ and the grid pieces have side at most $1/2$
+after dilation. Thus these comparisons cost no volume penalty.
+The same applies to a patch. Use distinct names for distinct
+chambers of the original space partition, even near window faces.
+
+Take common-phase samples and apply Proposition~\ref{prop:recolor}.
+Every occurrence of a name in the result has an original sample
+of that name in the same patch. Every point of its enlarged block
+therefore lies in the torus projection of the $5s$-neighborhood
+of its dilated support. Indeed its distance to a suitable lift
+of that sample is bounded by
+$\sqrt3(n+1)h+\sqrt3s<5s$.
+Projection cannot increase volume. The samples before recoloring
+are capped as well, by the same argument without the second term.
+Consequently \eqref{eq:recolor} and \eqref{eq:sampling} yield
+\[
+                       G_s\le A_s(K/\theta+7/L)\le K+Cs .
+\]
+Together with \eqref{eq:Mrate}, $Bh=O(s)$ and $A_t-1=O(s)$, this
+gives $\mathcal U-\mathcal L=O(n^{-2})$.
+
+\section{Searching the separators}\label{sec:search}
+
+We give a bit complexity bound. Enumerating a description of
+the entire labeling at once would use $2^{O(n^{12})}$ trials.
+The smaller exponent comes from searching the two children of
+a box separately. Block size and enlargement are global constraints,
+so an argument based only on cutting the pair graph would not suffice.
+
+\subsection{Local data}
+Work first with rational pair weights of a fixed precision.
+Use voxel counts. A volume cap is $n^9$ voxels and the price
+contribution of a name of size $k$ is
+\[
+                         (B/H)(k-n^9)_+ .
+\]
+For either price problem, put a count of one on the name at
+each voxel. For the enlarged cap, instead put a count of one
+on each \emph{distinct} name seen in the cyclic voxel neighborhood
+of radius $n$ in the maximum norm about each voxel. Summed over
+centers, these are precisely the enlarged sizes.
+
+Each local term has a scope, the patches needed to evaluate it.
+The scopes include individual pairs from the objective, voxel
+or neighborhood counts, the individual patch terms of $D(T)$
+and its adjacent patch terms. Every scope has cyclic diameter
+at most six in patch coordinates in the maximum norm. Indeed
+the largest physical displacement is less than $6s$, and the
+voxel neighborhoods for the enlarged count span at most two
+patch steps along any coordinate. A scope therefore cannot touch
+both children after an eight-layer separator is removed. At the
+root the omitted strips also prevent any shortcut around the
+periodic seam. It follows that all the patches of a scope belong
+to separators on one path down the tree. Evaluate the term at
+the deepest such separator. This rule counts every term once.
+It applies to the global charge, including edges from a child
+to an ancestor. The separate test \eqref{eq:sep} uses only data
+from the candidate separator itself.
+
+\begin{lemma}\label{lem:split}
+For each of the three minima it suffices to search assignments
+in which the two children of a split share a name only if that
+name occurs on the current separator or one of its ancestors.
+\end{lemma}
+\begin{proof}
+Fix a witnessing tree and work from the root down. If a name in
+both children occurs on none of the separators on the path so far,
+give its occurrences in one child a fresh name. By induction
+the name has no occurrences outside the current box. Indeed any
+such occurrence would already have been separated at an earlier
+branch, or would be on an ancestor. No local scope sees both
+children. Thus local equality patterns, both charge tests, the
+number of names in each patch and pair costs stay unchanged.
+The price cannot increase by splitting. Each new enlarged block
+is a subset of the old enlarged block. Repeating at all branches
+proves the claim.
+\end{proof}
+
+\subsection{A recursive minimization}
+
+At entry to a box the assigned ancestor separators and their
+names are known. Call these names active. The query specifies a
+target integer count for each active name from the scopes evaluated
+in this subtree, and a target contribution to $D(T)$.
+It asks for the least pair cost in the subtree, including the
+price of names introduced there, subject to these targets.
+In the cap problem the charge for a retired name is zero or
+infeasibility according to its enlarged size. An impossible
+query returns $+\infty$. At the root minimize over all charge
+targets allowed by test two, with no active names.
+
+At a box enumerate the permitted locations of the separator and
+its codes from Lemma~\ref{lem:encode}, rejecting violations of
+the palette or separator test. Its names may be active or fresh.
+For this trial proceed as follows.
+\begin{enumerate}
+ \item Evaluate all scopes lying in the current and ancestor
+ separators and meeting the current one. Record their cost, counts
+ and global charge contribution.
+ \item Guess both children's target charges and their count
+ vectors on the enlarged list of active names, including those
+ just introduced. The root has one child and terminal boxes have
+ none. Each absent child contributes zero counts, zero charge
+ and zero cost. Require the sums with the current contributions
+ to meet the incoming targets.
+ \item For each newly introduced name the combined count is now
+ its entire size in the chosen convention. Charge its price or
+ check its cap. Add the two child minima at the guessed targets
+ and the current pair costs. Minimize over trials.
+\end{enumerate}
+Only count targets are passed between the two child searches.
+Fresh names introduced separately inside them are treated as
+distinct, by Lemma~\ref{lem:split}. If the same local numerical
+identifier is reused in disjoint branches it can be renamed on
+assembly. At most $H$ names can be needed since each has a voxel.
+Conversely any search result can be assembled in this way and
+satisfies the tests by the local scope rule. Induction on boxes
+proves the recurrence, for the rational weights as well as for
+the true weights.
+
+\subsection{Counting the trials}
+
+Every separator is connected in the patch adjacency graph.
+At the root the three strips intersect. There are at most
+$64q^2$ patches on any separator, also for a terminal box.
+Its charge bound and Lemma~\ref{lem:encode} show that it has at most
+\[
+                 O(1+q+q^2/n^2)
+\]
+names, and a code of at most
+\begin{equation}\label{eq:path}
+         O\big(q^2+n^2q+(1+q+q^2/n^2)\log n\big)
+\end{equation}
+bits. In using the code one may insert the upper bounds
+$I(S)\le c_1(q^2+n^2q)$ and $d(S)\le c_1(q^2+n^2q)/n^2$.
+The resulting fixed bit length can be padded with zeros.
+All integers and names in one trial can be checked in polynomial
+time by decoding the assigned patches.
+
+Below the root the longest side shrinks by a factor at most $3/4$
+every three splits. Indeed all sides exceeding three quarters of
+the old maximum must have been cut before any shorter side is
+chosen. Thus each path has $O(\log n)$ nodes and the sums of $q$
+and $q^2$ on it are respectively $O(P)$ and $O(P^2)$.
+The sum of \eqref{eq:path} is $O(n^8)$, while the number of
+active names along a path is $O(n^6)$. Each count is at most $H$,
+and all target charges are polynomially bounded.
+Even guessing both vectors anew at every level adds at most
+$O(n^6(\log n)^2)$ bits along a path.
+
+For clarity, the two child searches are added in cost and in
+work once their targets have been fixed. They are never multiplied
+as lists of assignments. Each invocation is specified by its path
+of separator choices, codes, guessed targets and child directions.
+The location choices and directions cost $O((\log n)^2)$ more bits
+per path. Consequently there are at most $\exp(O(n^8))$ trials
+in a depth-first search, including unsuccessful trials.
+Keeping only the incumbent value and the current trial on each
+level takes polynomial space.
+
+\subsection{Precision and stopping}\label{sec:precision}
+
+The weights of \cite[Section~5]{sampling} admit rational enclosures.
+Here is a slower elementary bound that suffices for bit complexity.
+In grid units let $R=2t/h=2n$ or $6n$. For a lattice offset $a$
+the weight is
+\begin{equation}\label{eq:weights}
+ W_R(a)=\frac1{2\pi}\int_{[-1,1]^3}
+  \frac{\one_{\{|x|<1\}}}{|x|}
+                 \prod_{j=1}^3(1-|Rx_j-a_j|)_+\dd x .
+\end{equation}
+There are at most $(12n+1)^3$ offsets including zero, with periodic
+multiplicities retained. The graph cost is $(3/t)$ times the average
+over starting voxels of the weighted disagreement.
+
+For an integer $k\ge2$, clip $1/|x|$ at $k$. The omitted mass
+after normalization is at most $k^{-2}$. Use midpoint cubes of
+side $k^{-4}$. The smoothness needed away from the sphere is
+only a Lipschitz bound, at most $k^2+2Rk$ for the clipped integrand
+inside. Cubes meeting the sphere lie in a shell of thickness
+$2k^{-4}$ on either side with volume at most $64k^{-4}$.
+Together these give error at most $128(1+R)/k^2$ including clipping.
+The sphere test is rational, and square roots and $\pi$ can be
+enclosed to any inverse polynomial tolerance in polynomial time
+by bisection and the alternating arctangent series at one.
+For example, enclose each normalized midpoint value to error
+$k^{-4}$ and round the final weight to a common dyadic mesh of
+width at most $k^{-2}$. Negative lower endpoints may be clipped
+at zero. The resulting weight error is at most $160(1+R)/k^2$.
+
+An error $\eta$ per weight changes any graph cost and hence any
+minimum by at most $3n^2(12n+1)^3\eta$. Taking this at most
+$\delta/1000$ needs only polynomial $k$ in $n,\delta^{-1}$.
+Rational costs can be added with a common denominator of polynomial
+bit length. For the cube root in \eqref{eq:upper2} use bisection to
+error $\delta/10^5$. Indeed $M_t\le6$, $G_s\le3/s$, and
+$sB\le2$. The factor multiplied by the root uses only the $M_t$.
+These tolerances suffice for outward endpoint error $\delta$ by
+interval arithmetic. In particular the negative coefficients use
+lower bounds when computing an upper endpoint.
+
+This proves the fixed-$n$ complexity assertion. With $\delta=\eps/8$
+at each doubling, the first $n\ge C'\eps^{-1/2}$ suffices for
+large enough absolute $C'$ by \eqref{eq:Mrate} and the bound on
+$G_s$. The test uses the computed width and never needs $C'$.
+Summing the costs over the doublings proves Theorem~\ref{thm:main}.
+
+\section{A smaller face budget and the size of the family}\label{sec:sharp}
+
+The large constants in the tree constraints are useful for
+asymptotics. A separate estimate gives a much tighter integer
+test on the actual number $J(u)$ of unlike unordered voxel face
+neighbors, including the torus seams.
+
+\begin{corollary}\label{cor:sharp}
+All conclusions of Theorem~\ref{thm:main} hold if one imposes
+the additional constraint
+\begin{equation}\label{eq:sharp}
+ J(u)\le\begin{cases}
+      44n^{12},&2\le n<2^{20},\\
+      256n^{12},&n\ge2^{20}
+       \end{cases}
+\end{equation}
+in all three minima. With or without this constraint, the logarithm
+of the size of $\F_n$ has order $n^{12}$. We count the common family
+before imposing any separate enlarged-volume cap in a minimum.
+\end{corollary}
+
+\begin{proof}
+We first improve the local estimate used for counting faces.
+For either of the ordinary input partitions in Sections
+\ref{sec:area} and \ref{sec:endpoints}, let $x$ be an interior
+common support point and put $M(r)=\calP(v;B_r(x))$. For any
+interior ball,
+\begin{equation}\label{eq:cone}
+                  M(r)\ge 2\pi r^2(1-4Br/3).
+\end{equation}
+Indeed, for almost every radius, use the cone over the trace on
+the sphere as a competitor in the ball. Its interior area is half
+the radius times the full perimeter of the trace on the sphere,
+and it matches across the sphere. Slicing bounds the trace perimeter
+by $M'(r)$ almost everywhere. Thus
+\[
+               M(r)\le (r/2)M'(r)+(4\pi/3)Br^3 .
+\]
+The singular part of the derivative of $M$ is nonnegative, so
+$M(r)/r^2+(8\pi/3)Br$ is nondecreasing. At reduced boundary
+points of a chamber the limiting ratio is at least $2\pi$,
+by the usual perimeter density $\pi$ for that chamber and at
+least its variation again from the remaining chambers. Such
+points approach every common support point since every small
+ball there has positive perimeter. Inclusion of slightly smaller
+balls and passage to the limit give \eqref{eq:cone} for open balls.
+
+For $n\ge3$ we have $Bh\le1/3$. Before any recoloring, every
+cut face corresponds to a length-$h$ segment joining different
+sampled names at a common offset. Exclude wraparound segments
+and any other segments at distance less than $h/2$ from the
+window boundary. At most $12(L/h)^2$ segments are excluded.
+In each direction there is one wraparound layer, at most one
+further axial layer and at most one layer in each transverse
+coordinate, since the offset is common. We may discard the
+null offsets at equality.
+
+Every remaining cut segment meets a common support point, by
+connectedness and the finite cover by supports. The ball of radius
+$h/2$ there has full perimeter at least $h^2$ by \eqref{eq:cone}.
+These open balls overlap at most sixfold. In one direction the
+parallel lines are spaced $h$ apart, and an open interval of
+length $h$ on one line meets at most two consecutive segments.
+Both input windows have full perimeter at most $7V$, in the
+second application for all sufficiently large $n$. Consequently
+before recoloring
+\[
+                  J(u)\le42n^{12}+12n^{10}\le44n^{12}.
+\]
+For $n=2$ even $3H$ is within the bound.
+
+When $n\ge2^{20}$ the only possible extra cuts after recoloring
+are across faces of originally mixed patches. Center a ball of
+radius $s$ at a common support point in each such patch outside
+the first and last patch layers of the window. As $Bs\le1/16$,
+\eqref{eq:cone} gives at least $(11/2)s^2$ perimeter there.
+Overlap is at most 27 by the patch grid. Thus the number of mixed
+patches is at most
+\[
+                6(L/s)^2+\frac{54}{11}\frac{7V}{s^2}.
+\]
+Charging $6n^2$ possible new cuts per patch gives \eqref{eq:sharp},
+since $44+36/n^2+6\cdot54\cdot7/11<256$ in this range.
+The two explicit feasible tilings in Section~\ref{sec:code}
+pass the test. The search only needs one more integer target,
+since the new constraint is a sum of pair terms preserved in
+Lemma~\ref{lem:split}.
+
+Finally take the unit-cube labeling. For every unit wall orthogonal
+to the first coordinate, mark the voxel layer immediately to its
+left. Independently at each marked voxel choose whether to give
+it the name across the wall. The untouched portions of the cubes
+distinguish the resulting partitions. There are $L(L/h)^2=n^{12}$
+binary choices, and every result has at most $9n^{12}$ cut faces.
+
+To check the tree constraints, put $a=(qs+1)q^2$ in a cyclic box
+of longest side $q$. At most $a$ patches meet a marked layer.
+Each such patch uses at most two names and has at most $6n^2$
+internal cuts. Its mixed nodes at depth $j$ all touch its last
+voxel layer in the first coordinate, so there are at most $4^j$,
+or fewer than $4n^2/3$ in total. At most $3a$ patch pairs cross
+the original unit walls, and at most $6a$ more meet a marked patch.
+Thus $D(C)\le18n^2a$, which implies \eqref{eq:local}.
+This yields at least $2^{n^{12}}$ admissible partitions. The
+matching order in the upper bound follows from
+Lemma~\ref{lem:encode}.
+
+Even the order of the root code length is sharp for exact records
+of these separators. The eight full patch layers in the second
+direction see $L(8n)(L/h)=8n^8$ of the independent choices. Each
+is readable from equality with the two untouched voxel neighbors
+in the first direction, both in those layers. An exact record of
+the root location and partition can thus represent at most
+$2^{n^{12}-8n^8}$ members of the construction. Even choosing the
+location adaptively requires at least $2^{8n^8}$ different such
+records to cover the family. These are description counts and
+impose no lower bound on the time to find a minimum.
+\end{proof}
+
+\section{Scope and checks}
+
+The bound counts the work to certify an interval. It does not
+bound the number of distinct minimizing foams or force connectivity
+of their chambers. The restrictions are useful because the two
+directions of comparison use different competitors. The lower
+endpoint needs one cheap sampled window, while the upper endpoints
+use inequalities valid on each individual labeling.
+The separator algorithm exploits this freedom, including the right
+to split a disconnected name when no local term can couple its
+pieces.
+
+The companion script \texttt{check.py} checks numerical inequalities
+in the proof, measures charges on three $32^3$ voxel grids and tests
+periodic interaction scopes. To test the count recurrence against
+an independent exhaustive calculation, it also uses a smaller model
+on nine cyclic unit intervals. The two removed strips have width
+two, enough for all local scopes in this example.
+\[
+\begin{array}{c|c|c|c}
+ \text{separator} &\text{first child}&\text{separator}&\text{second child}\\
+ \hline
+ 0\quad1&2\quad3&4\quad5&6\quad7\quad8
+\end{array}
+\]
+For labels depending on just one coordinate, the displacement in
+that coordinate has triangular density $(2t-|z|)_+/(4t^2)$.
+Integrating against the linear interpolation weights of unit
+intervals, summing both orientations and multiplying the total
+pair cost by four gives weights $(8,0)$ at shifts one and two
+for $t=1/3$, and $(6,1)$ for $t=1$. Use a threshold of five
+intervals, charging the indicated price per excess interval or
+imposing the cap after enlargement by one neighbor on either side.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Weights & Price or rule & Minimum & Fewest cut edges at minimum\\
+\midrule
+$(8,0)$ & 32 & 16 & 2\\
+$(6,1)$ & 32 & 16 & 2\\
+$(8,0)$ & Enlarged cap & 24 & 3\\
+$(6,1)$ & 1 & 4 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+At every exact count of cut edges, the separator calculation agrees
+with enumeration of all $21{,}147$ partitions of the cycle.
+These checks do not compute the three large minima in the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{sampling} Open Physics, \emph{Two distances and an error
+certificate for Kelvin's problem}, companion manuscript,
+\texttt{sampling.tex}.
+\bibitem{price} Open Physics, \emph{An exact volume penalty for
+the Kelvin problem}, companion manuscript, \texttt{profile.tex}.
+\bibitem{positive} Open Physics, \emph{A positive finite-range
+kernel for Kelvin's problem}, companion manuscript,
+\texttt{minimizers.tex}.
+\bibitem{endpoint} Open Physics, \emph{The linear rate for a
+positive Kelvin kernel}, companion manuscript, \texttt{endpoint.tex}.
+\end{thebibliography}
+\end{document}

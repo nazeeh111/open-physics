@@ -1,0 +1,536 @@
+% Compile with Tectonic or twice with pdfLaTeX.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.88in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Kp}{K_{\mathrm{per}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cost}{\mathcal P}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[Periodic Kelvin densities]{Volume mixtures and finite bounds\\ for the periodic Kelvin density}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. The dual statement uses the two-sided
+volume penalty of the companion paper \emph{An exact two-sided penalty
+for periodic foams}. The finite intervals use only the elementary
+sampling and rounding estimates of \emph{Two distances and an error
+certificate for Kelvin's problem}.}
+\subjclass[2020]{49Q20, 52C22, 90C05}
+\begin{document}
+\begin{abstract}
+A periodic chamber can consist of pieces lying arbitrarily far apart.
+A single window can therefore have too many pieces to form unit volumes
+even when several windows together admit an exact grouping.
+We retain the distribution of piece volumes and pool different window
+partitions by a linear program. Two such finite minima give an interval
+for the periodic infimum with computable endpoints and vanishing width.
+In the continuum, a positive gap from the unrestricted infimum would
+require one Lipschitz superadditive function to detect a surplus in
+every mixture of nearly optimal capped partitions. The results permit
+a finite certificate of strict separation if there is one. They leave
+the sign of the gap open.
+\end{abstract}
+\maketitle
+
+\section{A common test for all volume distributions}
+
+Use the sum of the chamber perimeters, counting each wall twice.
+Let $K$ be the unrestricted infimum of upper perimeter density in
+growing centered cubes for countable measurable partitions of $\R^3$
+into unit volumes. Let $\Kp$ be the infimum over periodic partitions
+into bounded chambers of unit volume with finitely many orbits per
+period. Chambers may be disconnected. Thus $K=2k$ and $\Kp=2k_{\rm per}$
+in the notation of \cite{price}. A general periodic partition has
+the same boundedness and finiteness properties with arbitrary positive
+volumes $v_i$. Write $\cost$ for its summed perimeter per period and
+$W=\sum_i v_i$ for the period volume. Sums are over one representative
+of each orbit. The partition is \emph{capped} if each $v_i\le1$.
+By \cite{price}, the infimum of $\cost/W$ over capped periodic
+partitions is $K$.
+
+Define $\G$ to consist of all nondecreasing $2$-Lipschitz functions
+$g:[0,1]\to[0,1]$ satisfying
+\begin{equation}\label{sym}
+ g(0)=0,\qquad g(x)+g(1-x)=1,\qquad
+ g(x)+g(y)\le g(x+y)\quad(x,y\ge0,\ x+y\le1).
+\end{equation}
+For example, one can take $g(x)=\min(1,\max(0,2x-1/2))$.
+On each interval of affinity the conditions reduce to endpoint
+checks, using the induced triangles for superadditivity.
+
+\begin{theorem}\label{dual}
+There is a finite $D>0$ and a single $g\in\G$ such that every
+capped periodic partition satisfies
+\begin{equation}\label{ineq}
+ \Kp W\le \cost+D\sum_i\big(g(v_i)-v_i\big).
+\end{equation}
+One may take any $D\ge\Kp$ for which the two-sided periodic
+penalty of \cite{periodic} holds in the present convention.
+Consequently
+\[
+ \Kp=\max_{g\in\G}\ \inf_{\text{capped periodic}}
+ \frac{\cost+D\sum_i\big(g(v_i)-v_i\big)}W .
+\]
+The identity function attains this maximum exactly when $\Kp=K$.
+For any maximizing function the two one-sided derivatives obey
+\[
+ g'_+(0)=g'_-(1)\le 1-\frac{\Kp-K}{D}.
+\]
+\end{theorem}
+
+The function is independent of the geometry, volume distribution
+and period. To see why the condition concerns mixtures, put
+$\rho=W^{-1}\sum_i v_i\delta_{v_i}$, the law of the size of the
+chamber containing a uniformly chosen point. Then \eqref{ineq}
+charges $D$ times the mean of $g(x)/x-1$ under $\rho$, per unit
+volume. The mean is affine under mixing with weights proportional
+to volume. The function $g(x)/x$ extends continuously to zero, as
+proved below.
+
+\subsection{Pool the pieces before assigning a price}
+
+For every nonempty finite list $T=(t_1,\ldots,t_m)$ of positive
+numbers let $s(T)=\sum_j t_j$. A list represents one intended label.
+We first seek a function $f$ on the positive reals with the two
+properties
+\begin{align}
+ \sum_i f(v_i)&\le\cost
+       &&\text{for every general periodic partition},\label{sup}\\
+ \sum_j f(t_j)&\ge \Kp s(T)-D|s(T)-1|
+       &&\text{for every list }T .\label{inf}
+\end{align}
+For any finite subsystem, infeasibility would, by Farkas' lemma,
+give a nonnegative mixture of partitions and a nonnegative mixture
+of lists with identical counts of each size, for which the combined
+right side of \eqref{sup} is strictly smaller than that of
+\eqref{inf}. The count matrix is integral. The nonnegative solutions
+of the matching equations, normalized to have total coefficient one,
+form a rational polytope. A strict violation holds at some rational
+vertex, hence after multiplication at integral counts.
+
+We verify that such integral counts are impossible. For every partition
+in the mixture of positive multiplicity $a$ and period volume $w$,
+take a slab of volume $R^3aw$ in a cube of volume $R^3\sum aw$.
+Use fresh names between slabs and integer $R$. All slab dimensions
+are proportional to $R$. The number of retained whole chambers of
+each orbit in a slab is $R^3a+O(R^2)$, since every orbit has a
+bounded representative and the lattice has a bounded fundamental
+domain. The count of cut chambers is $O(R^2)$. The internal
+perimeter is $R^3a\cost+O(R^2)$ by the same period count.
+Repeat the outer cube, paying
+$O(R^2)$ for every seam together. Group the whole chambers into
+$R^3$ times the specified list multiplicities. At most $O(R^2)$
+lists fail, since there are only $O(R^2)$ missing items. Keep the
+pieces of these lists, any surplus items and all cropped chambers
+as separate labels. Their total absolute volume error is $O(R^2)$
+by boundedness of the original volumes and the fixed list lengths.
+Grouping cannot increase area. Now apply
+\[
+ \Kp W\le\cost+D\sum_i|v_i-1|
+\]
+from \cite{periodic} to the resulting partition, divide by $R^3$ and
+let $R\to\infty$. This contradicts the strict violation.
+
+The singleton lists and monodisperse cubical tilings impose
+$\Kp t-D|t-1|\le f(t)\le 6 t^{2/3}$. Adding these inequalities
+at each of the finitely many sizes used in a subsystem preserves
+its feasibility by the same argument. Compactness of the product
+of these intervals supplies $f$ satisfying all of \eqref{sup}
+and \eqref{inf}. Dilating unit-volume periodic partitions of
+density tending to $\Kp$ in \eqref{sup} improves the upper bound
+to
+\begin{equation}\label{mono}
+                       f(t)\le\Kp t^{2/3}.
+\end{equation}
+
+\subsection{Symmetry and the slope}
+
+Allow temporary real arguments of either sign. Start with the
+upper bounds $F(t)=\Kp t+D|t|$, lowered to
+$\min(f(t),F(t))$ for $t>0$. Every finite list of real numbers
+summing to one has sum of these bounds at least $\Kp$. Indeed
+apply \eqref{inf} to its entries priced by $f$, then pay for
+the difference from one by the remaining entries. If the first
+set of entries is empty the assertion is immediate.
+
+Among functions $p\le F$ satisfying this last unit-sum condition
+take a pointwise minimal one. Such a function exists by the chain
+principle. All entries have the lower bound $\Kp-F(1-t)$, and
+the pointwise infimum of a decreasing chain satisfies the same
+condition by simultaneous approximation on each finite list.
+Replacing $p(x)$ for every $x$ by
+\[
+          \inf_{\sum_j y_j=x}\ \sum_j p(y_j)
+\]
+over finite nonempty signed lists gives a smaller or equal admissible
+function, by concatenation of lists. This infimum is finite by
+adjoining $1-x$ to each list. Thus $p$ is subadditive on the real
+line. We have $p(0)=0$ by subadditivity and $F(0)=0$, and $p(1)=\Kp$
+by \eqref{mono}. For $x<y$,
+\begin{equation}\label{lip}
+ (\Kp-D)(y-x)\le p(y)-p(x)\le(\Kp+D)(y-x).
+\end{equation}
+
+For $0<x<1$, $p(x)\ge\Kp[1-(1-x)^{2/3}]>0$ by \eqref{mono}
+and the unit-sum condition. We claim $p(x)+p(1-x)=\Kp$.
+If the slack were $\delta>0$, every unit-sum list containing
+$m\ge1$ copies of $x$ would have slack at least $\delta$ by
+subadditivity on the entries other than the first copy. For
+large $m$ its slack is at least
+\[
+ m p(x)+p(1-mx)-\Kp\ \ge\ m p(x)-\Kp(mx)^{2/3}.
+\]
+The slack divided by $m$ therefore has a positive lower bound over
+all such lists. This permits lowering $p(x)$ alone, contradicting
+minimality.
+
+Set $g(x)=((\Kp+D)x-p(x))/D$ on $[0,1]$. The preceding identities,
+subadditivity and \eqref{lip} give exactly the requirements of $\G$.
+Since $p\le f$ on positive arguments, \eqref{sup} gives
+\eqref{ineq}. Unit-volume tests give the reverse bound in the
+maximization formula, and the assertion about the identity follows
+from the capped characterization of $K$.
+
+For every $g\in\G$ we have
+\[
+ a=\lim_{t\downarrow0}g(t)/t=\inf_{0<x\le1}g(x)/x .
+\]
+Indeed $g(x)\ge\lfloor x/t\rfloor g(t)$ by monotonicity and
+superadditivity. Symmetry gives $g'_-(1)=a$ and
+$g(v)-v\le(1-a)(1-v)$. In periodic capped partitions with
+perimeter density tending to $K$, take arbitrarily large
+superperiods and merge any two labels whose combined volume
+is at most one until no such pair remains. Merging preserves
+bounded representatives and cannot increase area. At most one
+label then has volume at most $1/2$, so their number is at most
+$2W+1$. Use \eqref{ineq} for any maximizing $g$ and pass to the
+limit to obtain the claimed slope bound. This proves
+Theorem~\ref{dual}.
+
+\begin{corollary}\label{phases}
+For each $g\in\G$, suppose there is a sequence of capped periodic
+partitions of densities tending to $K$, possibly depending on $g$,
+for which
+\[
+           \liminf\frac{\sum_i g(v_i)}{W}\le1 .
+\]
+Then $\Kp=K$. The converse holds as well. The same equivalence
+holds if the test allows weak limits of convex mixtures of the
+laws $\rho$ on $[0,1]$. Require that the mean perimeter densities
+with the same mixture weights tend to $K$.
+\end{corollary}
+\begin{proof}
+If the gap is positive, the one function of Theorem~\ref{dual}
+gives a limiting lower bound $1+(\Kp-K)/D$ for the displayed
+statistic, also for mixtures by continuity of $g(x)/x$.
+In fact the Euclidean isoperimetric inequality gives
+$\rho([0,t])\le t^{1/3}(\cost/W)/(36\pi)^{1/3}$ for $0<t<1$,
+by summing over the bounded representatives of volume at most $t$.
+This bound passes to mixtures using the mean density. Applying it
+on $[0,t)$, open in $[0,1]$, excludes an atom at zero in any weak limit.
+If the gap vanishes, use periodic unit-volume partitions.
+\end{proof}
+
+\subsection{Testing finite clusters}
+
+Let a finite capped cluster have union $\Omega$, volume $V$,
+wall area $J$ counting each interface with another chamber or
+with the exterior once, and $e=P(\Omega)/V\le1$.
+For the same maximizing $g$ we obtain
+\begin{equation}\label{finite}
+ \Kp V\le 2J+D\sum_i(g(v_i)-v_i)+C V\sqrt e .
+\end{equation}
+To prove this, cut by a generic grid of mesh $T\ge1$ and keep
+cubes at least half occupied. The relative isoperimetric
+inequality bounds the total lost volume and the total void in
+kept cubes by $CTP(\Omega)$, since the smaller volume in each
+cube is at most $CT$ times its interior relative perimeter.
+The kept cubes have total volume at most $2V$.
+In each kept cube use distinct labels for all retained pieces.
+Cut the void by a shifted unit mesh, paying expected summed
+perimeter at most six times the void volume. This gives capped
+labels with $p(v)\ge0$. Repeat each cube separately with seams
+costing at most $6T^2$ per cube. Sum \eqref{sup} with $p$ in
+place of $f$ over the resulting periodic partitions.
+Subadditivity bounds $p(v_i)$ by the sum over the retained pieces
+plus at most $(\Kp+D)$ times the discarded volume of that label.
+The old interior walls and the old contacts with the void together
+cost at most $2J$. Thus the total error is at most
+$C V(Te+1/T)$. Choose $T=e^{-1/2}$. Positive finite volume
+ensures $e>0$ by isoperimetry.
+
+In particular \eqref{finite} rules out evading the common test by
+a choice of Euclidean minimizing clusters. By \cite{price},
+$2J/V\to K$ forces $e\to0$. The function $g$ of
+Theorem~\ref{dual} detects the same surplus in their volume laws.
+
+\section{An interval using finite linear programs}
+
+This section is independent of the dual theorem. We give a finite
+procedure for the periodic value, making all constants in its
+endpoints explicit. Its feasible sets have rational data. Only the
+pair costs need numerical enclosures.
+
+Fix $n\ge2$ integral and put
+\[
+ L=n^2,\quad W=L^3,\quad s=n^{-2},\quad h=n^{-3},
+ \quad m=h^{-3},\quad H=mW,\quad B=6+n .
+\]
+Take the $H$ voxels of side $h$ in the cubic torus of side $L$.
+A \emph{window} $u$ is any partition of these voxels into nonempty
+blocks. A block of $j$ voxels has volume $j/m$. Write $n_j(u)$ for
+the number of such blocks. For independent uniform unit vectors
+$A,A'$ and an independent uniform torus point $X$, the cost at
+distance parameter $t$ is
+\[
+             N_t(u)=\frac3t\Pr\{u(X+tA)\ne u(X+tA')\}.
+\]
+We use three elementary estimates proved in Sections 2 and 3 of
+\cite{sample}. First, sampling a finite partition of the open
+cube with interior summed perimeter density $p$ at a common
+uniform offset in every voxel gives
+\begin{equation}\label{sample}
+ \E N_t(u)\le A_t(p+6/L),\qquad
+ A_t=1+h^2/(4t^2),\qquad
+ \E c_{\rm in}\le 3hp/4 ,
+\end{equation}
+where $c_{\rm in}$ is the fraction relabeled by sampling.
+The mismatch estimate in the proof of the common-offset lemma
+applies to any partition before imposing a cap.
+Second, applying the shared exponential clocks of \cite{sample}
+to ball fractions of radius $t$ in a voxel partition gives a
+random torus partition using the same block names, with expected
+summed perimeter density and changed fraction satisfying
+\begin{equation}\label{round}
+ \E p_{\rm out}\le 43N_t(u)-42N_{3t}(u),\qquad
+ \E c_{\rm out}\le 2t N_t(u).
+\end{equation}
+Third, $N_t$ majorizes $N_{3t}$ by the triangle inequality and
+translation invariance. None of these three estimates uses the
+capacity of the labels.
+
+\subsection{The program}
+
+A \emph{pattern} is a vector $c$ of nonnegative integers
+$(c_1,\ldots,c_H)$ with $1\le\sum_j c_j<2m$. It denotes one label
+assembled from $c_j$ blocks of size $j$. Its volume is
+$q(c)=\sum_j j c_j/m$. Use nonnegative variables $a_u,y_c$
+satisfying
+\begin{equation}\label{LP}
+ \sum_u a_u=1,\qquad
+ \sum_c c_j y_c=\sum_u n_j(u)a_u\quad(1\le j\le H).
+\end{equation}
+Thus $a_u$ is the frequency of the window and $y_c$ the mean
+number of uses of the pattern per window. Define
+\begin{equation}\label{cost}
+ b=W^{-1}\sum_c |q(c)-1|y_c,\qquad
+ \M_t=\min_{\eqref{LP}}\left\{\sum_u a_u N_t(u)+B b\right\}.
+\end{equation}
+The restriction on pattern length costs nothing. In a group with
+at least $2m$ blocks, separate its first $m$ blocks. Each of the
+two groups now has volume at least one, and their total absolute
+error decreases by one. Repeat as needed. The polytope is bounded
+since each pattern uses an item and there are at most $H$ items per
+window. A rational vertex realizes the minimum. Unit cube blocks
+with singleton patterns give $\M_t\le6$ by the translation
+bound in \cite{sample}.
+
+\begin{theorem}\label{interval}
+Set
+\begin{align}
+ \LL_n&=\max\left(0,\ \max_{t=s,3s}
+       \frac{\M_t-6A_t/L}{A_t+3Bh/2}\right),\label{lo}\\
+ \UU_n&=\min\left(6,\ 43\M_s-42\M_{3s}+\frac6L
+       +\frac{4\cdot40^3}{27B^2}
+       +\min\{4Bs\M_s,\ 40(4s\M_s)^{2/3}\}\right).\label{up}
+\end{align}
+Then $\LL_n\le\Kp\le\UU_n$ and $\UU_n-\LL_n\to0$.
+The endpoints can be enclosed to arbitrary precision by finite
+rational calculations.
+\end{theorem}
+
+\begin{proof}[Proof of the lower bound]
+Cut a fixed periodic unit-volume partition into an array of $r^3$
+windows of side $L$. Keep the original names within each window
+and remember their identities across windows for grouping.
+The average interior summed perimeter density is at most the
+periodic density plus $o(1)$ as $r\to\infty$. The total initial
+absolute error of the groups is $O((rL)^2)$, since only chambers
+meeting the outer boundary of the array can be partial. Use
+\eqref{sample} on each window. Each fraction of changed volume
+increases the sum of absolute volume errors by at most twice the
+volume changed. Drop vanished groups and split long patterns as
+above. The empirical frequencies satisfy \eqref{LP}. Taking
+expectations, sending $r\to\infty$ and then approaching the
+periodic infimum proves
+\[
+                 \M_t\le A_t(\Kp+6/L)+(3Bh/2)\Kp .
+\]
+\end{proof}
+
+\subsection{Exact repair with an explicit constant}
+
+\begin{lemma}\label{repair}
+In a rectangular array of cubes of integer total volume $U$,
+let a finite partition have label volumes $w_i$, and put
+$b'=U^{-1}\sum_i|w_i-1|$. Empty labels may be counted.
+It can be made into exactly $U$ unit labels at added summed
+perimeter at most $40U(b')^{2/3}$. Outer seams may be charged
+in full in advance.
+\end{lemma}
+\begin{proof}
+If there are more than $U$ labels, discard the excess labels
+into a pool. If fewer, append empty labels. From each remaining
+overfull label remove its excess $z$ into the pool. With
+$E=\sum(w_i-1)_+$ and $F=\sum(1-w_i)_+$, the pool volume
+$w$ is at most $(F-E)_++E=\max(E,F)\le U b'$. It equals the
+total shortfall of the retained $U$ labels.
+
+To remove an excess $z>0$ from a label of volume $v$, use a
+generic cubic grid of mesh $a=z^{1/3}$. The sum of the traces
+of this label on the cube faces, counting both sides, has mean
+$6v/a$ under translation. Fix a shift no worse than the mean.
+Take whole pieces in increasing order of trace divided by volume
+until the next piece would overshoot. Their total trace is at
+most $6z/a$ by the weighted mean bound. Cut the remaining amount
+from the next cube by a coordinate plane at cost at most $7a^2$
+including its faces. Thus the new single-counted area is at most
+$13z^{2/3}$. Summation gives at most $13(U b')^{2/3}U^{1/3}$.
+
+For $w>0$ divide the pool using a shifted grid of mesh
+$a=(w/U)^{1/3}$ and order the pieces against consecutive target
+intervals in $[0,w]$. The initial grid costs at most $3w/a$ for
+some shift. At each dyadic refinement at most $U$ cubes straddle
+target endpoints. Their subdivision planes cost in total at most
+$3Ua^2\sum_{j\ge0}4^{-j}=4Ua^2$. The unresolved volume tends
+to zero, so lower semicontinuity yields this area bound in the
+limit. This is the subdivision argument of \cite{price}. Old
+contacts with the pool were already paid for. Doubling the new
+area gives the asserted constant.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound and convergence]
+Use an optimal rational vertex of \eqref{cost} at $t=s$.
+Multiply by a common denominator to obtain whole windows and
+patterns. Match the items of each size in any order. Arrange the
+windows in a rectangular array with the same side $L$ for each
+window, using fresh copies of the entire array periodically.
+In each window use \eqref{round}, then group the blocks according
+to the fixed matching. Cutting each torus open and charging all
+seams costs at most $6/L$ in summed density. The mean new
+absolute error per volume is at most $b+4s\M_s$ since grouping
+does not increase the mass error from changed points.
+Lemma~\ref{repair} and Jensen's inequality therefore give
+\begin{align}
+ \Kp&\le \sum_u a_u\big(43N_s(u)-42N_{3s}(u)\big)
+                   +6/L+40(b+4s\M_s)^{2/3}\notag\\
+     &\le 43\M_s-42\M_{3s}-Bb+6/L+40(b+4s\M_s)^{2/3} .\label{basic}
+\end{align}
+The second estimate uses feasibility of this same mixture at
+$3s$. For $x\ge0$,
+$40x^{2/3}-Bx\le4\cdot40^3/(27B^2)$ by maximization.
+Use $x=b+4s\M_s$, or split the power by subadditivity and use
+$x=b$. This gives \eqref{up}.
+
+For convergence, take the minimizing mixture at $t=s$ or $3s$
+and write $D_j=\sum a_u N_{3^jt}(u)$. These numbers decrease
+from at most six. For each $r\ge1$ some $0\le j<r$ has
+$D_j-D_{j+1}\le6/r$. Round this same mixture at $3^j t$.
+The argument for the first line of \eqref{basic} gives
+\[
+ \Kp\le \M_t+\frac{252}{r}+\frac6L+
+                  40\big(6/B+24\cdot3^r s\big)^{2/3}.
+\]
+Here $3^jt\le3^r s$. Take $r=\lfloor\log_3 n\rfloor$
+for $n\ge3$. This proves $\M_s,\M_{3s}\to\Kp$ together with
+the lower-bound argument, hence convergence of both endpoints.
+The pair weights have the finite rational enclosure algorithm of
+\cite[Section~5]{sample}. Since the window probabilities sum to
+one, a uniform additive error in window costs bounds the error
+in the optimum by the same amount. One can enumerate rational
+vertices for outwardly rounded costs and use rational bisection
+for the fractional power. In particular a lower bound for
+$\M_{3s}$ must be used with its negative coefficient.
+\end{proof}
+
+\begin{corollary}
+There is a finite test which eventually detects a strictly positive
+gap if one exists, and which never reports a false strict gap.
+\end{corollary}
+\begin{proof}
+Compute outward enclosures for \eqref{lo} and for the unrestricted
+upper endpoint of \cite[Theorem~1.1]{sample}, with errors tending
+to zero as $n$ grows. Report a strict gap exactly when the periodic
+lower bound exceeds the unrestricted upper bound.
+\end{proof}
+
+A lack of separation after any finite number of steps does not
+certify equality. The number of variables in \eqref{LP} is very
+large even for the smallest graph.
+
+\section{A check using two actual window partitions}
+
+At $n=2$ use coordinates in voxel units, so the side is 32.
+Partition each of the second and third coordinates into runs of
+length eight. For window $A$ split the first coordinate into five
+runs of length six and one of length two. For window $B'$ use
+sixteen runs of length two. Take products of the intervals as
+blocks. Window $A$ has 80 blocks of volume $3/4$ and 16 of
+volume $1/4$. Window $B'$ has 256 blocks of volume $1/4$.
+
+If a pattern contains $i$ large and $j$ small blocks, its error
+multiplied by four is $|3i+j-4|\ge i-j$. Thus at frequency
+$\alpha$ of window $A$ the least $b$ is $(5\alpha-4)_+/4$.
+Indeed pair unlike blocks, use surplus small blocks in fours and
+keep surplus large blocks singly, using fractional occurrences.
+The cost is
+\[
+   \alpha N_t(A)+(1-\alpha)N_t(B')+2(5\alpha-4)_+ .
+\]
+For both scales the unique minimizing frequency is $4/5$,
+as checked in \texttt{check.py} using the interval pair weights
+from \cite{sample}. Four $A$ windows and one $B'$ window give
+320 exact labels. Either pure choice costs strictly more including
+its error charge. The following intervals use outward rounding.
+\[
+\begin{array}{ccc}
+\toprule
+\text{Scale} & \text{Pooled cost} & \text{Best pure cost}\\
+\midrule
+s  &[6.3151751810047,6.3151751810048]&[7.7511880911733,7.7511880911734]\\
+3s &[3.6273122920550,3.6273122920551]&[3.8186338354299,3.8186338354300]\\
+\bottomrule
+\end{array}
+\]
+This calculation concerns the two specified
+window types only. The interval in Theorem~\ref{interval} requires
+the full linear programs.
+
+\begin{thebibliography}{9}
+\bibitem{price}
+Open Physics, \emph{An exact volume penalty for the Kelvin problem},
+companion manuscript, \texttt{profile.tex}.
+\bibitem{periodic}
+Open Physics, \emph{An exact two-sided penalty for periodic foams},
+companion manuscript, \texttt{periodic.tex}.
+\bibitem{sample}
+Open Physics, \emph{Two distances and an error certificate for
+Kelvin's problem}, companion manuscript, \texttt{sampling.tex}.
+\end{thebibliography}
+\end{document}

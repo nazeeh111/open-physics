@@ -25,14 +25,16 @@ The first command verifies the [manifest](MANIFEST.sha256) for the individual fi
 
 ## Newer comparisons
 
-The original joint run above uses the earlier partition. The following checks cover later results. Start with the [global tensor bound](investigations/stronger/tensor.pdf). Its short rational calculation needs only Python’s standard library. The [transcript](investigations/stronger/tensor.txt) reports two positive margins. It verifies the numerical inequalities in the paper, whose analytic argument is also needed.
+The original joint run above uses the earlier partition. The following checks cover later results. Start with the [global tensor bound](investigations/stronger/tensor.pdf). Its short rational calculation needs only Python’s standard library. Then follow the [joint estimate](investigations/stronger/joint.pdf) and [wall-jump comparison](investigations/stronger/prices.pdf). The last one gives the strongest global lower endpoint. Their checks verify numerical inequalities. The three analytic arguments are also needed. Compare the outputs with the [tensor](investigations/stronger/tensor.txt), [joint](investigations/stronger/joint.txt) and [wall-jump](investigations/stronger/prices.txt) transcripts.
 
 ```sh
 python3 -B investigations/stronger/tensor.py
+python3 -B investigations/stronger/joint.py
+python3 -B investigations/stronger/prices.py
 python3 -B checks/extended.py
 ```
 
-The second command runs the graph, tilt, geometric and control checks, including the compiler test of the interval primitives. Use `python3 -B checks/extended.py --long` to include the five curved competitors, an independent check of four of them, the radial tilt computation and the 8,192-interval sweeps.
+The last command runs the graph, tilt, geometric and control checks, including the compiler test of the interval primitives. Use `python3 -B checks/extended.py --long` to include the five curved competitors, an independent check of four of them, the radial tilt computation and the 8,192-interval sweeps.
 
 For the [exposed-cluster estimate](investigations/stronger/README.md) and [graded construction](investigations/refinement/README.md) with its fixed and moving curve comparisons, use the following commands. The two area checks read the same integers, then use different geometric and integration procedures.
 
@@ -45,7 +47,21 @@ python3 -B proofs/curved.py investigations/refinement/graded66.json 8
 python3 -B investigations/refinement/audit.py
 python3 -B investigations/refinement/dual.py
 python3 -B investigations/refinement/junctions.py
+python3 -B investigations/tubes/labels.py
+python3 -B investigations/tubes/collapse.py
 ```
+
+The last two commands test separate [neighborhoods without a bound on curve length](investigations/tubes/README.md). One tracks volume assigned to old chambers. The second allows arbitrary film interiors with a signed boundary condition.
+
+For the [restricted search family](investigations/sparse/README.md), [pooling of periodic pieces](investigations/gap/README.md) and [combinatorial assembly rules](investigations/adjacency/README.md), run
+
+```sh
+python3 -B investigations/sparse/check.py
+python3 -B investigations/gap/check.py
+python3 -B investigations/adjacency/check.py
+```
+
+The [sparse examples](investigations/sparse/replay.txt) and [pooling examples](investigations/gap/results.txt) exercise small instances. Neither executes the general search at high accuracy. The [assembly replay](investigations/adjacency/replay.txt) compares digests for the eight-cell bundle. The accompanying note gives a separate entry-by-entry command with the upstream files.
 
 For the conditional comparison start with the [signed edge calculation](investigations/robin/README.md), then [reconstruct the triangle bounds](investigations/rebuild/README.md) while withholding the original triangle and speed tables. These tests have separate inputs and can run independently.
 
@@ -55,6 +71,8 @@ python3 -B investigations/rebuild/replay.py --control --challenge \
   --surrogate references/s20v2_a15_rect48_y3reg_surrogate.json \
   --bulk references/c1_bulk_cert.json
 ```
+
+To use the corrected junction coordinate instead, run `python3 -B investigations/interior/chord.py`. Its output should match the [signed coefficient transcript](investigations/interior/chord.txt) below the command line. The archived speed columns in the old coordinates are outside this check. See [the retained hypotheses](investigations/interior/README.md).
 
 ### Follow the earlier exact result
 

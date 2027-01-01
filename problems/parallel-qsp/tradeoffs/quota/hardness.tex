@@ -1,0 +1,259 @@
+\section{Why an exact algorithm for every degree is harder}\label{hardness}
+
+At equal degrees the best one-question proof can be found
+in polynomial time. When one degree is of order $\sqrt n$,
+even deciding whether that proof can improve on $K\ge1$
+can encode a partition of integers.
+
+\begin{theorem}\label{quotahard}
+On labelled rational input $(a_i,h_i)$ with $m$ part of
+the input, deciding $\Lambda>1$ is NP-complete. Hardness
+holds with $h_i>0$, even $n$, $m=\Theta(\sqrt n)$
+and only three distinct real parts. Under the
+exponential time hypothesis there is no algorithm taking
+$2^{o(\sqrt n)}$ times a polynomial in the input length.
+The same hardness holds for comparison $\Lambda\ge T$
+with a rational $T>1$ supplied in the input.
+\end{theorem}
+
+The decision concerns the strength of a single quota.
+The proof allows both probe pairs to be chosen freely.
+Its small separation is consistent with
+Theorem~\ref{quotafptas}.
+
+\subsection{An integer choice inside a polynomial}
+
+Membership in NP follows by guessing $G,d$ and invoking
+Theorem~\ref{complexity}. For hardness, take a
+\textsc{Partition} instance \cite{Karp} with $p$
+positive integers, padding with zeros to ensure $p\ge32$.
+Append $p$ more zeros and call the resulting entries
+$z_1,\ldots,z_{2p}$. Write
+\[
+ w_i=2p z_i-\sum_k z_k,\qquad W=\max(1,\max_i|w_i|).
+\]
+Then $\sum_i w_i=0$. There is a partition into equal sums
+exactly when some $p$ of the $w_i$ sum to zero. Put
+\[
+ \epsilon=\frac1{100p^2W^2},\qquad
+ t_i=\epsilon w_i+\epsilon^2\frac{2i-2p-1}{2p}.
+\]
+The small second term separates coincident entries while
+keeping $\sum_i t_i=0$. In particular
+$|t_i|\le 2\epsilon W\le1/(100p)$.
+
+Use $L=10000p^2$ copies each of two quadratics $A,B$
+and one copy of each of $2p$ quadratics $N_i$. Set
+\[
+ n=2L+2p,\qquad r=2p,\qquad m=2r+1,\qquad
+ g=1-\frac1{100p},\qquad \beta=\frac{5g}3-1 .
+\]
+For a rational $\delta\in[1-2/p,1-1/(4p)]$ chosen
+below, put $v=3g\delta$ and define
+\begin{align*}
+ A(x)&=1-\frac{4g}3 x+\beta x^2,\qquad B(x)=A(-x),\\
+ N_i(x)&=1+\big(v(1+t_i)-1\big)x^2,\qquad
+ N(x)=1+(v-1)x^2 .
+\end{align*}
+Dividing each quadratic by its leading coefficient gives
+an allowed site. In fact $\beta>0.66>4g^2/9$ and
+$2.7<v(1+t_i)<3$, so every squared height is positive.
+All prices and $H$ acquire the same common scale.
+We work with the displayed quadratics.
+Write $N_U=\prod_{i\in U}N_i$ and $N_{\rm all}=\prod_i N_i$.
+
+\paragraph{\textbf{The large factor peaks near zero.}}
+The product
+\[
+ M(x)=A(x)B(x)=1-(1-g^2)x^2-\beta^2x^2(1-x^2)
+\]
+is at most $\exp(-0.15x^2)$ for $|x|\le4/5$
+and at most $\exp(-1/(100p))$ for $|x|\ge4/5$.
+Also $N_i(x)\le\exp(2x^2)$ and
+$A(x),B(x)\le\exp(2|x|)$.
+In the complement of any row at least $L-m$
+pairs $AB$ remain, with at most $m$ unmatched copies
+after pairing. Therefore
+\[
+ P_{S^c}(y)\le M(y)^{L-m} N_{\rm all}(y)\exp(2m|y|).
+\]
+For $|y|\le4/5$ the logarithm of the right hand side
+is at most $-1400p^2 y^2+10p|y|\le1/50$.
+For $|y|\ge4/5$ it is at most
+$-(L-m)/(100p)+4p+10p<0$.
+Consequently every complement has maximum below $1.03$
+and attains it in
+\[
+                          J=[-1/(100p),1/(100p)] .
+\]
+Indeed the bound is strictly below one outside $J$
+and the value at zero is one. Dropping the exponential
+factor in the bound also gives
+$M^{L-m}N_{\rm all}\le1$, with equality only at zero.
+In particular $H=1$. All these bounds hold as well
+when every $t_i$ is replaced by zero.
+
+\subsection{Why a strict proof must choose a partition}
+
+Take $r$ labels of type $A$ and $r$ of type $B$.
+Complete this row once by another $A$ and once by
+another $B$. At any common probes the product of
+the two prices is
+\[
+           M(x)^m M(y)^{2L-m}N_{\rm all}(y)^2\le1 .
+\]
+The two rows must therefore be in different classes of
+any strict certificate. Any opposite pair of labels
+can be the last two choices. All $A$ labels must have
+the same membership, opposite to that of all $B$ labels.
+Exchange classes if necessary so $A$ is in $G$. The cap
+is forced to be $d=r$.
+
+Let $U$ consist of the $q$ indices for which $N_i$ is
+outside $G$. The first class includes the row $R$ with
+product $M^rB$ and the row $S_U$ with product
+$A^r B^{r+1-q}N_U$. The other class has the same
+description under reflection, with $A,B$ exchanged
+and $U$ replaced by $U^c$.
+
+\begin{lemma}\label{hardprice}
+Suppose $q\ge p$. The first class admits a strict price
+if and only if $\max_{y\in J} J_U(y)>1$, where
+\begin{equation}\label{hardJ}
+ J_U(y)=3g^m\delta^q\prod_{i\in U}(1+t_i)
+             M(y)^{L-r}B(y)^{q-1}N_{U^c}(y).
+\end{equation}
+If strict, the best price is this maximum.
+\end{lemma}
+\begin{proof}
+At arbitrary probes multiply the price of $S_U$ by
+the $(q-1)$st power of the price of $R$. The product is
+\[
+ M(x)^{rq} N_U(x)\,
+ M(y)^{(L-r)q}N_{\rm all}(y)^q/N_U(y).
+\]
+The $y$ part is at most one. So is the $x$ part for
+$|x|\le4/5$, since $0.15r>2$. For $x\le-4/5$,
+$B(x)\le A(4/5)<0.4$, so $R$ alone rules out strictness.
+
+On $[4/5,1]$ each of $M,N_i,A N_i$ is increasing.
+For $M$ use $\beta^2(2x^2-1)>1-g^2$.
+For $A N_i$, one has $A\ge g/3$,
+$A'\ge-4/3+1.6\cdot0.66$, hence $A'/A>-0.85$,
+whereas $N_i'/N_i\ge1.6\cdot1.7/3>0.9$.
+Writing $P_{S_U}=M^{r+1-q} A^{q-1}N_U$ now shows
+that this row's first product is increasing there.
+Thus any strict price is at most the maximum of
+$U_{S_U}(1,y)=J_U(y)$ on $J$.
+
+Conversely, at $1,y$ with $y\in J$ the ratios for
+$A$ are below one, those for $N_i$ exceed two, and
+those for $B$ are still larger. Indeed
+\begin{equation}\label{hardratio}
+ \frac{N_i(1)B(y)}{B(1)N_i(y)}
+ =\frac{\delta(1+t_i)B(y)}{N_i(y)}
+ \le\left(1-\frac1{4p}\right)
+    \left(1+\frac1{100p}\right)
+    \left(1+\frac1{50p}\right)
+ \le1-\frac1{5p}.
+\end{equation}
+Greedy filling takes $r$ copies of $A$, then all $q$
+available $N_i$ and the remaining $B$ copies. Hence
+$S_U$ minimizes the price on this class.
+\end{proof}
+
+\subsection{Separating the two answers}
+
+At $q=p$ before perturbation, define
+\[
+ J_0(y)=3g^m\delta^p M(y)^{L-r}B(y)^{p-1}N(y)^p,\qquad
+ Z=\max_{y\in J}J_0(y).
+\]
+Choose $\delta$ so that
+\begin{equation}\label{hardcal}
+               1+\epsilon/10\le Z\le 1+\epsilon/6 .
+\end{equation}
+We justify this choice below. For $|U|=p$,
+\[
+ \frac{J_U(y)}{J_0(y)}
+ =\prod_{i\in U}(1+t_i)\prod_{i\notin U}(1+\kappa t_i),
+ \qquad \kappa=\frac{v y^2}{N(y)}\in[0,1/2].
+\]
+Let $T_U=\sum_{i\in U}t_i$. Using
+$z-z^2\le\log(1+z)\le z$ for $|z|\le1/2$ gives
+\begin{equation}\label{harderror}
+ (1-\kappa)T_U-8p\epsilon^2 W^2
+ \le\log(J_U/J_0)\le(1-\kappa)T_U .
+\end{equation}
+
+If the integers admit a partition, take the corresponding
+$U$ of size $p$. Then $|T_U|\le p\epsilon^2$ and the
+same holds on the opposite side. At a maximizer of $J_0$,
+both prices are at least
+$(1+\epsilon/10)e^{-\epsilon/20}>1+\epsilon/30$,
+by \eqref{harderror}. Thus $\Lambda^2>1+\epsilon/30$.
+
+If there is no partition and both sides have size $p$
+among the $N_i$, one has $T_U\le-\epsilon+p\epsilon^2$,
+after reflection if necessary. On that side
+$J_U\le Z e^{-\epsilon/3}\le e^{-\epsilon/6}$ throughout
+$J$. If the sizes differ, take the side with $q>p$.
+Starting with any $p$ of those indices, each further
+index multiplies \eqref{hardJ} by the ratio in
+\eqref{hardratio}. Thus
+\[
+ \log J_U(y)\le \epsilon/6+2p\epsilon W-1/(5p)
+              \le-\epsilon/6 .
+\]
+Lemma~\ref{hardprice} rules out a strict price in
+either case. Hence $\Lambda=1$. These two conclusions
+also separate the answers at the rational amplitude
+threshold $1+\epsilon/100$.
+
+\paragraph{\textbf{Choosing a rational parameter.}}
+At $\delta=1-2/p$ we have $Z\le3e^{-2}\cdot1.03<1$,
+using the complement estimate. At $\delta=1-1/(4p)$,
+evaluation at zero gives
+$Z\ge3(1-m/(100p))(3/4)>2$.
+Throughout the range $Z\le4$ and $Z$ increases with
+$\delta$. Differentiating $J_0$ in $\delta$ bounds the
+derivative by $4(p/\delta+3gp y^2/N(y))\le20p$.
+Hence $Z$ is $20p$-Lipschitz.
+
+For fixed $\delta$, the maximum on $J$ can be bracketed
+with rational arithmetic. It is interior by the complement
+estimate. The log is strictly concave there, since
+$M''<-0.8$, $M\le1$, $(\log B)''\le2$ and
+$(\log N)''\le4$. Bisect on the sign of its rational
+logarithmic derivative. The bound $|J_0'|\le40L$ on $J$
+follows by logarithmic differentiation using
+$|A'/A|,|B'/B|,|N'/N|\le 3$. This gives an enclosure
+of $Z$ of width $\epsilon/1000$ after
+$O(\log(L/\epsilon))$ steps. Bisect in $\delta$ towards
+$1+\epsilon/8$, stopping as soon as the enclosure lies
+in \eqref{hardcal}. If it does not, it lies entirely
+on one side of the target. The Lipschitz bound shows
+that $O(\log(p/\epsilon))$ iterations suffice. Even the
+uncompressed rational powers have polynomial bit length.
+
+\paragraph{\textbf{Dependence on the number of labels.}}
+To track the size under the exponential time hypothesis
+\cite{IP,IPZ}, start with a sparse three-literal formula
+on $a$ variables and $c=O(a)$ clauses.
+Use one decimal column for each variable and clause.
+For each truth value of each variable make one number
+with digit one in that variable's column. In each clause
+column write the number of literal occurrences that
+this choice satisfies. Two further numbers per clause
+supply just digits one and two in its column. The target
+$T$ has variable digits one and clause digits four.
+There are no carries. A subset sums to $T$ exactly when
+the formula is satisfiable. If $S$ is the sum of these
+numbers, append $S+T$ and $2S-T$. A half-sum of $2S$
+must use exactly one appended number, which gives the
+same decision. Thus $p=2a+2c+2$ before possible padding,
+with $O(a+c)$ bits per weight. Since $n=O(a^2)$, a
+$2^{o(\sqrt n)}$ algorithm times a polynomial in the
+input length would solve sparse three-literal
+satisfiability in subexponential time. This completes
+the proof of Theorem~\ref{quotahard}.

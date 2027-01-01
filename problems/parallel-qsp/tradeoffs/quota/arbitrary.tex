@@ -1,0 +1,164 @@
+\section{Prescribed degrees and the size of the search}\label{arb}
+
+Suppose now that $1\le m\le n/2$ is arbitrary. Reversing
+one pair of probes need no longer work. We show that
+the number of groups worth testing is subexponential.
+The key is to identify which labels can matter to
+\emph{both} classes.
+
+\begin{theorem}\label{subexp}
+Given rational sites with $n$ labelled occurrences, one
+can find the best single quota, its exact price and
+attaining probes in
+\[
+   2^{\min\{m-1,\lceil n/m\rceil-1\}}
+                 \operatorname{poly}(\text{input length})
+\]
+bit operations, uniformly in $m$. The exponent is at most $\sqrt n$.
+In particular the algorithm is polynomial on every range
+where $m/n$ is bounded below by a positive constant.
+\end{theorem}
+
+\begin{proof}
+It suffices to produce a list of candidate groups and quotas,
+then invoke Theorem~\ref{complexity} on each. We always include
+one arbitrary quota for the baseline. To prove completeness,
+consider a strict certificate with positive probe values.
+Write $\alpha=m/n$ and $\gamma=\alpha|G|-d$, so
+$0<\gamma<1$ by Lemma~\ref{quota}. Both classes occur.
+For the first probes put
+\[
+       a'_i=\log\frac{Q_i(x)}{Q_i(y)} .
+\]
+These scores are used only in the proof. The log price of
+a row is $\log P(y)+\sum_{i\in S}a'_i$.
+
+\paragraph{\textbf{Two thresholds for one class.}}
+Take $t$ to be the $(m-d)$th smallest score outside $G$
+and $s$ the $(d+1)$st smallest in $G$. Both exist.
+In fact $s<t$. Indeed otherwise some globally cheapest
+row uses at most $d$ group members. To see this, take
+ties in favor of outsiders. The $(d+1)$st member appears
+after at least $m-d$ outsiders. Such a global minimum
+is at most $H$ by geometric averaging, impossible.
+Consequently a cheapest first-class row uses its full cap.
+
+Set $\lambda=t-s$ and define
+\[
+ w_i=\min\{1,(t-a'_i)_+/\lambda\},\qquad
+ D=\log P(y)+mt-\sum_i(t-a'_i)_+ .
+\]
+For \emph{any} group $G'$ the first-class minimum log
+price at cap $d$ is at least
+\begin{equation}\label{LP}
+             D+\lambda\left(\sum_{i\in G'}w_i-d\right).
+\end{equation}
+Indeed add $\lambda$ to each score inside $G'$.
+A sum of $m$ modified scores is at least $mt$ minus
+the sum of all their shortfalls below $t$.
+The modification reduces the total shortfall by
+$\lambda\sum_{G'}w_i$. Returning to the original scores
+subtracts at most $\lambda d$ on a feasible row.
+Equality holds for $G'=G$, by taking the $d$ cheapest
+inside and the $m-d$ cheapest outside. These include
+all modified scores strictly below $t$ and none above.
+
+For the other class use the probes $u,v$, the group
+$G^c$ and cap $m-1-d$. The same argument gives scores
+and thresholds of its own, a positive multiplier $\mu$,
+weights $v_i'$ and a bound of the form
+\[
+              D'+\mu\left(\sum_{i\notin G'}v_i'-(m-1-d)\right)
+\]
+with equality at $G$. These inequalities also hold with
+an infinite class minimum if a trial group empties a class.
+
+\paragraph{\textbf{A unit of total slack.}}
+Since $\log P(y)+\alpha\sum_i a'_i\le\log H$, strictness
+and \eqref{LP} at $G$ imply
+\[
+ \gamma>
+ \alpha\sum_{i\in G}(1-w_i)+(1-\alpha)\sum_{i\notin G}w_i .
+\]
+Indeed
+\[
+ \log P(y)+\alpha\sum_i a'_i-D
+ =\sum_i\big[(1-\alpha)(t-a'_i)_+
+                +\alpha(a'_i-t)_+\big]
+ \ \ge\ (1-\alpha)\lambda\sum_i w_i .
+\]
+The analogous bound on the second class has left side
+$1-\gamma$. On addition, the total contribution is less
+than one, with per-label contributions
+\begin{equation}\label{budget}
+ \begin{cases}
+     \alpha(1-w_i)+(1-\alpha)v_i',&i\in G,\\
+     \alpha(1-v_i')+(1-\alpha)w_i,&i\notin G.
+ \end{cases}
+\end{equation}
+
+\paragraph{\textbf{Which labels require a decision?}}
+Put any label with $v_i'=0$ inside, and any remaining
+label with $w_i=0$ outside. This cannot lower either
+threshold bound. On the flexible set
+$B=\{i:w_i>0,\ v_i'>0\}$ keep the original choices
+for now. There are at most $m-1$ such labels.
+Indeed only $m-d-1$ outsiders at most can have score
+strictly below $t$ for the first class. For the second
+class, at most $d$ members of $G$ have score strictly
+below its outside threshold. Thus enumeration on $B$
+alone costs at most $2^{m-1}$ cases.
+
+\paragraph{\textbf{A second pair of prefixes.}}
+Keep the original membership in $G$ on $B$. Take two
+uniform random numbers in $(0,1)$ and round the weights
+on $B$ to bits by comparing all $w_i$ to the first and
+all $v_i'$ to the second. The sum over $B$ in
+\eqref{budget} is affine in the weights, hence its
+expectation after rounding is still less than one.
+Some pair of cutoffs therefore gives total cost less
+than one. The following table gives the costs after
+rounding, with the first bit from $w_i$.
+\[
+\begin{array}{c|cccc}
+ &00&10&01&11\\\hline
+ i\in G    &\alpha&0&1&1-\alpha\\
+ i\notin G &\alpha&1&0&1-\alpha
+\end{array}
+\]
+All labels of type $10$ must be inside and all of type
+$01$ outside. At fewer than $1/\alpha$ labels can
+the bits agree, since each agreement costs at least
+$\alpha$. Thus at most $\lceil n/m\rceil-1$ choices
+of individual memberships remain undecided.
+
+The rounding is only a way of \emph{finding} the
+original flexible choices. We never replace a probe
+price or a threshold bound by a rounded value.
+
+\paragraph{\textbf{Enumerating the possibilities.}}
+Try all caps $0\le d<m$ and all pairs of score orders
+using the open regions in Theorem~\ref{complexity}.
+In each order the positive weights form a prefix, as
+do the rounded ones within this prefix. Try every choice
+of these four prefix lengths for the two orders. This
+costs a polynomial factor and requires no logarithms.
+Form $B$ as the intersection of the positive prefixes
+and take the two bits on $B$ from the shorter prefixes.
+Discard patterns where $|B|>m-1$ or the number of
+agreements on $B$ is at least $n/m$. On the remaining
+patterns try all choices at the agreements. At least one
+resulting group attains at least the given strict price,
+by the two unrounded inequalities. The group need not
+preserve the original group size.
+
+A maximizing certificate with zero probe values or tied
+ratios can be approached by certificates for the same
+group in open regions with positive values. Distinct
+labels with identical sites keep the same tie order.
+If the maximum is strict, the approximating prices are
+eventually strict. Since the candidate list is finite
+and each candidate is optimized on the full square,
+it attains at least the limiting price. This proves
+the claim.
+\end{proof}

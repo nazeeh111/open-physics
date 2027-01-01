@@ -2,6 +2,12 @@
 
 **Nazeeh Abdul-Hadi** · [Open Physics](https://github.com/nazeeh111/open-physics) · [Reproduction guide](../docs/reproduce.md)
 
+## When the same spin pairs must lose and regain entanglement
+
+[Read the paper](../docs/revival.pdf) · [Inspect the source](revival.tex) · [Download the arXiv source archive](arxiv/revival.tar.gz)
+
+Which physical bonds must change during a field sweep? The paper gives a sharp test for all missing coherences after measuring one qubit direction, a bound on the fraction of matched bonds that must pass through separability, and a field test for two exchange assignments in Yb₂Be₂SiO₇. [Explore the predicted intervals](https://nazeeh111.github.io/quantum-ruler/#yb) · [Check the limitations](../docs/revival.md)
+
 ## Counting spins on both sides of an entanglement cut
 
 [Read the paper](../docs/cut.pdf) · [Inspect the source](cut.tex) · [Download the arXiv source archive](arxiv/cut.tar.gz)
@@ -28,7 +34,7 @@ A decrease in mean concurrence can leave the entire set of entangled pairs uncha
 
 ## Build
 
-Each gzip-compressed tar archive contains one LaTeX file at its root. Figures and bibliography are part of that file. All four papers use `amsart`, Latin Modern, AMS mathematics, `mathtools`, `booktabs`, `microtype`, `geometry`, TikZ and `hyperref`. A full TeX Live installation supplies these packages. No shell escape, external images, generated bibliography, online service or local style file is required.
+Each gzip-compressed tar archive contains one LaTeX file at its root. Figures and bibliography are part of that file. All five papers use `amsart`, Latin Modern, AMS mathematics, `mathtools`, `booktabs`, `microtype`, `geometry`, TikZ and `hyperref`. A full TeX Live installation supplies these packages. No shell escape, external images, generated bibliography, online service or local style file is required.
 
 Run from the project root.
 

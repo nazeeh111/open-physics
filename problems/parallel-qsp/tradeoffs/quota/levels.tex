@@ -1,0 +1,380 @@
+\section{One common height versus two fixed heights}\label{twolevels}
+
+Theorem~\ref{hull} gives polynomial time when all roots
+have the same imaginary part. The following shows that
+two heights already suffice for the opposite behaviour.
+
+\begin{theorem}\label{fixedheights}
+For arbitrary prescribed degrees the decision problems
+of Theorem~\ref{quotahard} remain NP-complete when the
+only imaginary parts are $1/10$ and $3/10$ and every real
+part is rational in $(-0.92,0.92)$. The lower bound under
+the exponential time hypothesis still excludes time
+$2^{o(\sqrt n)}$ times a polynomial in the input length.
+\end{theorem}
+
+Here we allow many distinct real parts. The earlier
+three-projection restriction applies to Theorem~\ref{quotahard}.
+The difficulty is that varying a real part can move the
+two endpoint prices in opposite directions. We first
+construct an asymmetric configuration where both changes
+have the same sign. The two endpoint prices can then
+be adjusted independently by moving two repeated sites.
+We give details of the numerical constants and of the
+bit complexity of making these adjustments.
+
+\subsection{A configuration with three equal peaks}
+
+For this section only, capital letters $A,B,N$ denote
+\emph{logarithms} of quadratic factors, normalized to
+vanish at a point $\xi$. The real parts are $a,b,c$
+and the imaginary parts are $1/10,1/10,3/10$ respectively.
+For example
+\[
+ N(t)=\log\frac{(t-c)^2+9/100}{(\xi-c)^2+9/100}.
+\]
+Write $z=(a,b,c)$ and introduce a positive relative
+multiplicity $\lambda$. Set
+\[
+ F=\lambda A+B,\qquad L_+=B,\quad L_-=A,\qquad
+ G_e=-F(e),\quad D_e=L_e(e)-N(e)\quad(e=\pm1).
+\]
+Primes mean differentiation in the probe $t$. Use
+$\partial_c$ for the derivative in the neutral real
+part with $\xi$ fixed.
+
+\begin{lemma}\label{baselevels}
+There is a point $(z_*,\xi_*,\lambda_*)$ in the
+box of radius $10^{-9}$ in maximum norm about
+\[
+ \begin{split}
+  (&0.90956321104602,\ -0.45132778954483,\
+                0.66586436013592,\\
+   &0.56704219348249,\ 0.36152506056038)
+ \end{split}
+\]
+where $G_\pm=D_\pm=F'(\xi)=0$. The three points
+$-1,\xi,1$ are the only maxima of $F$. At this point
+$F''(\xi)<-6$ and, for both signs,
+\begin{align}
+ L_e(e)&>1/2,\qquad L_{-e}(e)<-1/2,\qquad
+              eF'(e)>3,\qquad e(N'-L_e')(e)>0,\notag\\
+ eL_e'(\xi)&>1,\qquad e(L_e'-N')(\xi)>3,\qquad
+                  \partial_c N(e)<-3/4.             \label{levelslope}
+\end{align}
+
+Locally define $\xi=\xi(z,\lambda)$ by $F'(\xi)=0$.
+Let $g_e,d_e$ be the differentials in $z$ of $G_e,D_e$
+at the given point, with this dependence on $\xi$.
+For the two rows $12g_e+d_e$, the matrix $T$ formed
+by their first two columns has determinant less than
+$-1000$. The unique vector $w^*$ satisfying
+\begin{equation}\label{leveltarget}
+ w^*_3=1/10,\qquad (12g_e+d_e)w^*=L_e(e)
+                      \quad(e=\pm1)
+\end{equation}
+has $g_e w^*>1/100$ and $d_e w^*>1/100$.
+All quantities on the right of \eqref{leveltarget}
+are evaluated at the given point.
+\end{lemma}
+
+\begin{proof}
+We specify a short rational interval check so the
+constants can be verified independently. Let $f$ be
+the vector $(G_+,G_-,D_+,D_-,F'(\xi))$ in the five
+variables in the displayed order, with $\xi$ still
+independent. Use the matrix
+\[
+ R=10^{-7}
+ \begin{pmatrix}
+ 2132236&16554&-195517&1265302&761036\\
+ 1002259&-1518856&-336650&2178653&1310385\\
+ 1619072&152906&1476551&2666079&490304\\
+ 2330000&-15689&-604787&3913924&852700\\
+ -638297&-494751&457493&-2960696&-1780757
+ \end{pmatrix}.
+\]
+At the box centre $X_0$ and for $X$ in the whole box
+the checks give respectively
+\[
+ \|R f(X_0)\|_\infty<10^{-12},\qquad
+ \|I-R f'(X)\|_\infty<10^{-3},
+\]
+where the matrix norm is the maximum absolute row sum.
+Thus $X\mapsto X-R f(X)$ maps the box into itself and
+is a contraction. In particular $R$ is nonsingular and
+the fixed point is a zero of $f$.
+
+Here are the arithmetic details. For a quadratic with
+real part $a$ and squared height $h$, the first two
+probe derivatives of its log are
+$2u/(u^2+h)$ and $2(h-u^2)/(u^2+h)^2$, where $u=t-a$.
+The derivative in the real part has the opposite sign
+to the probe derivative before normalization. For each
+log input, invert if needed, then remove powers of two
+to leave $x\in[1,2]$. Sum $2v^j/j$ over odd $1\le j\le45$
+with $v=(x-1)/(x+1)$ and add $2v^{47}/(1-v^2)$ to
+the upper bound. Use the same rule for $\log 2$.
+The implementation rounds these intervals outwards
+to multiples of $10^{-21}$ before further rational
+interval operations.
+
+Direct substitution gives \eqref{levelslope} and the
+curvature bound. With $J=f'(X)$, the four rows for the
+differentials are the first three entries of each of
+the first four rows after subtracting $J_{i4}/J_{54}$
+times row five. Solving \eqref{leveltarget} by the
+two-by-two determinant formula gives the four margins
+in the intervals $(0.011,0.012)$, $(0.276,0.277)$,
+$(0.566,0.567)$ and $(0.038,0.039)$ in the order
+$g_+,g_-,d_+,d_-$. The accompanying
+\texttt{equilibrium.py} performs these checks.
+Finally the numerator of $F'$ after clearing the two
+positive quadratic denominators has degree three.
+Rolle's theorem forces a zero between each endpoint
+and $\xi$, in addition to $\xi$. The slope and curvature
+signs therefore give the assertion about the maxima.
+\end{proof}
+
+\subsection{Two small adjustments}
+
+We pad the list of integers with zeros until its length
+$p$ is sufficiently large. Form the zero-sum weights
+as in the proof of Theorem~\ref{quotahard}. Write $w_i^{\rm int}$ for those weights
+and $W=\max(1,\max_i |w_i^{\rm int}|)$. Put
+\[
+                  \kappa=p^{-4}W^{-2}.
+\]
+Choose integers $s=12p+O(\sqrt p)$ and
+$r=s\lambda_*+o(1)$. Indeed, try $s$ from $12p$ to
+$12p+\lfloor\sqrt p\rfloor$ and minimize the distance
+of $s\lambda_*$ to the nearest integer up to $O(1/p)$.
+For rational $\lambda_*$ these intervals eventually
+contain multiples of its denominator. For irrational
+$\lambda_*$ a finite initial segment of its multiples
+modulo one is an arbitrarily fine net. Every translate
+is the same kind of net, proving the claim. The contraction
+in Lemma~\ref{baselevels} allows the required approximation
+of $\lambda_*$ in polynomial time.
+
+Fix a sufficiently large positive even integer $C$ and take
+$J=Cp$. Use $Jr$ copies of $A$, $Js$ of $B$ and $2p$
+neutral labels. Thus
+\[
+ n=J(r+s)+2p,\qquad m=r+s+1,\qquad
+                  \lambda=r/s=\lambda_*+o(1/p).
+\]
+In particular $r,s>2p$ for large $p$.
+Allow $z=z_*+w/p$ with $w$ in a sufficiently small
+fixed closed neighbourhood of $w^*$ and $w_3=1/10$.
+Normalize at $\xi(z,\lambda)$. Uniformly there,
+\begin{equation}\label{levelmargin}
+       pG_e=g_e w+o(1),\qquad pD_e=d_e w+o(1),
+\end{equation}
+also for the first derivatives in $w$. Both right sides
+stay bounded away from zero.
+
+Initially use the same $N$ on all neutral labels. Write
+\[
+ P_0=Js F+2pN,\qquad
+ S_e=sF+L_e+p(N-L_e).
+\]
+These are logs of the full product and a particular
+row. For any continuous $f$ write $M(f)=\max_I f$.
+Our aim is to make both numbers
+\[
+        Z_e=S_e(e)+M(P_0-S_e)-M(P_0)
+\]
+slightly positive. These are normalized log prices.
+
+\paragraph{\textbf{Localizing maxima of large products.}}
+The following estimates also apply when the neutral
+projections are changed independently by $O(p^{-3})$.
+Let $P$ denote the resulting full log, normalizing each
+term at the same $\xi$. For any convex combination $R$
+of first-row logs, both $P$ and $P-R$ have a unique
+maximum at distance $O(1/(Cp))$ from $\xi$, and their
+maximum values are $O(1/C)$.
+
+Indeed both expressions are $Js F$ plus a function
+vanishing at $\xi$ with its first two derivatives
+bounded by $O(p)$. All single-site logs and the
+derivatives used here are bounded on fixed compact
+neighbourhoods because the heights are positive and
+fixed. Near each endpoint $F$ increases toward that
+endpoint and is at most $-c_0/p$ by \eqref{levelmargin}
+for some fixed $c_0>0$. Thus the full and complementary
+logs are negative there for sufficiently large $C$.
+Away from the three peak neighbourhoods $F$ is bounded
+above by a negative constant. In the remaining
+neighbourhood $F''<-5$ and $F'(\xi)=0$. Strict
+concavity and the derivative bounds give the estimates.
+The localization estimates are uniform for $C$ above
+a fixed minimum.
+
+\paragraph{\textbf{Calibrating the prices.}}
+With $w_3$ fixed, the vector $Z=(Z_+,Z_-)$ satisfies
+\[
+  Z_e=L_e(e)\big|_*-(12g_e+d_e)w+O(1/C)+o(1),
+        \qquad
+  \frac{\partial Z}{\partial(w_1,w_2)}=-T+o(1).
+\]
+For the value use \eqref{levelmargin} and localization.
+For the derivative write the probe as $\xi+t$ near the
+central maximum. At fixed $t$, derivatives in $w$ of
+$F(\xi+t)$ are $O(t^2/p)$ because its value and slope
+vanish at $t=0$ for all parameters. For every other
+normalized term they are $O(|t|/p)$. At the maximizers
+$|t|=O(1/(Cp))$, so the derivatives of the two maximum
+values are $O(1/(Cp))$. The derivative through the
+maximizing coordinate vanishes by stationarity.
+
+It follows that for sufficiently large fixed $C$, then
+all sufficiently large $p$, rational projections can
+be chosen in polynomial time with
+\begin{equation}\label{levelcal}
+                  \kappa/10\le Z_e\le\kappa/6
+                         \qquad(e=\pm1).
+\end{equation}
+In detail, apply the iteration
+$(w_1,w_2)\mapsto(w_1,w_2)+T^{-1}(Z-\kappa{\bf1}/8)$.
+Its derivative has norm below $1/2$ on a fixed small
+closed ball about the first two entries of $w^*$,
+and at the centre its displacement is below one
+quarter of the radius. Thus it contracts into the
+interior. The finitely many constants defining these
+neighbourhoods and the padding bound are independent
+of the integers being partitioned.
+
+For clarity about bit costs, one may bisect on the
+log derivatives for $\xi$ and each localized maximum,
+using the fixed negative curvature. The derivatives
+in these bisections are rational functions of the
+projections and probe with denominators bounded away
+from zero. Evaluate
+logarithms by the same convergent series as in
+Lemma~\ref{baselevels}, increasing the number of terms
+linearly with the requested bit precision. All counts
+are polynomial in $p$. For example, work to absolute error $\kappa^2p^{-8}$
+in the site coordinates, the isolated probe locations
+and the individual logs. Computing a maximum at a
+nearby dyadic input changes its value by only
+$O(Cp^2)$ times the coordinate error, using the uniform
+derivative bounds and the corresponding bound for
+$\xi$ from the implicit function theorem. Thus all
+iteration errors can be made $o(\kappa)$.
+Using dyadic rounding after each iteration keeps
+all intermediate bit lengths polynomial. After $O(\log(p/\kappa))$ iterations the
+contraction gives $o(\kappa)$ final error by taking a
+large enough constant in that count. This argument
+also permits rounding all three final projections to
+dyadics at $o(\kappa/p^2)$ accuracy. The strict margins
+in the choice of neighbourhoods persist and
+\eqref{levelcal} follows.
+
+\subsection{Forcing the same two classes}
+
+Now move the $i$th neutral projection to
+\[
+                  c_i=c+\kappa w_i^{\rm int}
+\]
+and denote the new normalized logs by $N_i$.
+All adjustments stay inside the required projection
+range, and $|\kappa w_i^{\rm int}|\le p^{-4}$.
+Write $\zeta$ for the maximum point of $P$. We use
+the following observation. If two rows have a convex
+combination $R$ of their logs with $R'(\zeta)=0$,
+then $P-R$ attains its maximum at $\zeta$ by the
+localization argument. On any region where
+$R(x)\le R(\zeta)$, the two rows cannot both have
+strict prices at the same probes $x,y$. Their weighted
+mean log price would be at most $P(\zeta)$.
+
+Consider $r$ labels of type $A$ and $s$ of type $B$,
+completed by one more label of either type. Their two
+logs are $R_e=sF+L_e$. Their slopes at $\zeta$
+have opposite signs by \eqref{levelslope}, since
+$sF'(\zeta)=O(1/C)$. A convex combination with
+slope zero has weights
+$\lambda/(1+\lambda),1/(1+\lambda)$ on the extra
+$A,B$ respectively up to $O(1/C)$, by $F'(\xi)=0$.
+The resulting log is at most $-sG_e+O(1/C)$
+at each endpoint $e$, uniformly negative when $C$
+is large. Its value at $\zeta$ tends to zero.
+The endpoint slopes, the fixed deficit off the
+peak neighbourhoods and strict concavity near $\xi$
+therefore give a global maximum at $\zeta$.
+The observation forces opposite classes. Exactly as
+in Theorem~\ref{quotahard}, take $G$ containing all
+$A$ and no $B$, with cap $r$. The second class is
+an upper quota on $G^c$ with cap $s$.
+
+For the first class use $e=+1$ and let $U$ index its
+neutral outsiders. For the other use $e=-1$ and the
+complementary set of indices. Suppose $q=|U|\ge p$.
+In the corresponding class consider the row
+\[
+          R_{e,U}=sF+L_e+\sum_{i\in U}(N_i-L_e).
+\]
+It replaces $q$ copies of the extra label's type in
+$R_e$. At $\zeta$ its slope has the opposite sign
+to $R_e'$ and magnitude at least $q$ for large $p$,
+by \eqref{levelslope}. A convex combination with zero
+slope there gives $R_{e,U}$ weight $O(1/p)$.
+This combination has second derivative bounded above
+by $-c_1 p$ near $\xi$ for some $c_1>0$.
+Thus the same observation rules out the whole central
+neighbourhood for a strict first probe.
+
+The row $R_e$ rules out the neighbourhood of $-e$,
+since $L_e(-e)<-1/2$ at the limit, as well as the region
+away from the three peaks. On the remaining endpoint
+neighbourhood $R_{e,U}$ increases toward $e$ by the
+strict endpoint derivative signs in \eqref{levelslope}.
+Consequently the strict normalized log price cannot
+exceed
+\begin{equation}\label{levelrow}
+ W_e(U)=R_{e,U}(e)+M(P-R_{e,U})-M(P).
+\end{equation}
+Conversely, at $e$ and any second probe within the
+localized maximum range, the row $R_{e,U}$ is cheapest
+in its class. The low repeated type has a negative
+log ratio, while the neutral ratios are positive in log
+units. The log ratio of each neutral is smaller than that
+of $L_e$ by
+\[
+              D_e+O(1/(Cp))+O(p^{-4})\ge c_2/p
+\]
+for a fixed $c_2>0$ by \eqref{levelmargin}.
+Filling the quota proves the claim. This also shows
+that enlarging $U$ by one label when $|U|\ge p$
+decreases \eqref{levelrow} by at least $c_2/p$.
+Use the maximizing second probe for the enlarged set
+in both expressions.
+
+\paragraph{\textbf{The integer decision.}}
+For $q=p$, compare \eqref{levelrow} to $Z_e$.
+Before maximizing over the second probe $y$, the
+change in normalized log price is
+\[
+ \kappa\sum_{i\in U}w_i^{\rm int}\,
+          \partial_c\big(N(e)-N(y)\big)
+            +O(p\kappa^2 W^2).
+\]
+Indeed $\sum_i w_i^{\rm int}=0$, so the change of
+the full log everywhere, including its maximum,
+is $O(p\kappa^2W^2)=o(\kappa)$ by Taylor's theorem.
+The derivative in this display is below $-1/2$ on
+the localized range by \eqref{levelslope}.
+If a partition exists, both integer sums can be zero.
+Equations~\eqref{levelcal} and \eqref{levelrow} give
+both normalized log prices at least $\kappa/20$.
+Otherwise, with $p$ outsiders on both sides one of the
+two integer sums is at least one, so that side cannot
+be strict. With unequal sizes, use the larger side.
+Every $p$-set has log price $O(\kappa+p\kappa W)=o(1/p)$
+and adding even one more label loses at least $c_2/p$.
+This proves the equivalence, also separating the two
+answers at rational amplitude threshold $1+\kappa/100$.
+As $n=\Theta(p^2)$, the same sparse satisfiability
+argument applies. This proves Theorem~\ref{fixedheights}.

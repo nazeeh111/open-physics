@@ -30,6 +30,11 @@ def parser():
         a.add_argument("input",type=Path)
         if cmd=="verify":
             a.add_argument("report",type=Path)
+    a=sub.add_parser("yb-pair",help="field sweep in the two isolated-dimer fits of Yb2Be2SiO7")
+    a.add_argument("--model",choices=("1","2"),default="1")
+    a.add_argument("--sublattice",choices=("A","B"),default="A")
+    a.add_argument("--temperature",type=Q,required=True,help="temperature in K")
+    a.add_argument("--field",type=Q,required=True,help="field along [110] in tesla")
     a=sub.add_parser("cut-target",help="odd / full-period threshold for at least k spins on each side")
     a.add_argument("--each",type=int,required=True,help="target number of spins on each side")
     a.add_argument("--axes",type=int,choices=(1,2,3),required=True)
@@ -246,6 +251,9 @@ def dispatch(a):
             return analyze_input(data)
         verify_input(data,read_json(a.report))
         return {"verified":True,"scope":"exact reduction and inequalities for this input"}
+    if k=="yb-pair":
+        from .yb_dimer import pair
+        return pair(a.temperature,a.field,a.model,a.sublattice)
     if k=="cut-family":
         from .cut import hiding
         return hiding(a.m)

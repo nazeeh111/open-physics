@@ -128,6 +128,28 @@ The fixed-width bounds for real roots have different powers from the joint limit
 
 The [sorting theorem](distance/README.md#several-markers-near-one-endpoint) checks a precise range of positions for a few roots close to the left end and bounds on every other root. In one example, eleven ordinary roots share the same ratio $9/7$ of endpoint distances, and two roots close to the left end can suppress that larger value. Three slots of cap six force one ordinary root to remain outside those two slots. The least cost is $9/7$. Raise the cap to seven and the cost falls to one. The paper gives counterexamples outside the assumptions.
 
+## When does a lower certificate tell the whole story?
+
+Suppose someone proposes a split into a cubic and a quartic. To check that every split costs at least that much, could we ask one yes-or-no question about the roots of the cubic? Choose a group and ask whether its count in the cubic exceeds a threshold. For each answer we are allowed to evaluate the factors at one pair of points.
+
+The [opening example](quota/quota.pdf#page=2) uses exactly this test. One question covers all 35 labelled choices and proves the minimum $9/4$. More generally, write $\Lambda$ for the best bound of this form and $K_*$ for the actual minimum. They can differ.
+
+| Input | Best one-question proof $\Lambda$ | Best split $K_*$ |
+| --- | ---: | ---: |
+| [Six roots, including both endpoints](quota/software/fast/cases/window.json) | $\sqrt{27/4}$ | $\sqrt{27/4}$ |
+| [Five sites with a change of order](quota/software/algebra/README.md) | 1.057685 | 1.311813 |
+| [Three sites, 96 occurrences](quota/software/fast/cases/three-site.json) | 1 | 2.690497 |
+
+The decimals are rounded. In the last row the method cannot prove any loss. More questions fix that problem. The [decision-tree theorem](quota/treelean/README.md) gives the exact number of leaves and questions on this three-site family.
+
+For balanced degrees the [continuous solvers](quota/README.md) cover even the points between samples. At arbitrary prescribed degrees, real roots still give a polynomial-time problem. With just two allowed imaginary parts it can be NP-complete to decide whether $\Lambda>1$. This statement is specific to one-question certificates.
+
+## When can a very large degree be inexpensive?
+
+Write $U=\sum_z (1+|z|)^{-2}$, one term for each amplitude root. A root at distance 999 from the origin contributes one millionth. At $D=kq$, the worst log cost with $U\le u$ has order $k\log(1+\sqrt{u/k})$ for $0<u\le D$. A [sorting algorithm](compression/README.md) attains the sharp leading constant when $u/k$ tends to zero. It can still miss the best split for a given list.
+
+The [large example](compression/cases/large.json) has 12 trillion occurrences at two locations. The exact optimum uses twelve factors of degree one trillion. Its $K^4$ multiplier rounds to 1.0869. This is a small penalty in the sufficient trial count. It leaves the high degree, and hence the depth of the direct construction, untouched.
+
 ## Which roots matter?
 
 **A root a thousand units away.** If $t$ is any root, count it with weight $1/(1+|t|)^2$. Add one to the sum and call it $M$. With a million roots of modulus 1,000, $M$ is still below two. For [two real-root factors](effective/README.md) the sharp worst power of $M$ is one half. The [complex-root bound](compression/README.md) gives $K_2\le C M^{1-c}$ for absolute $C,c>0$. A few exceptional roots can make the square-root scale necessary.

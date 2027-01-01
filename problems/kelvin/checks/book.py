@@ -17,6 +17,16 @@ papers={
 'paired':('investigations/stronger','investigations/stronger/paired.pdf',8),
 'refinement':('investigations/refinement','investigations/refinement/refinement.pdf',6),
 'robin':('investigations/robin','investigations/robin/robin.pdf',6),
+'joint':('investigations/stronger','investigations/stronger/joint.pdf',3),
+'prices':('investigations/stronger','investigations/stronger/prices.pdf',5),
+'tubes':('investigations/tubes','investigations/tubes/tubes.pdf',9),
+'sparse':('investigations/sparse','investigations/sparse/sparse.pdf',12),
+'barrels':('investigations/adjacency','investigations/adjacency/barrels.pdf',6),
+'contacts':('investigations/adjacency','investigations/adjacency/contacts.pdf',6),
+'gap':('investigations/gap','investigations/gap/gap.pdf',4),
+'rate':('investigations/gap','investigations/gap/rate.pdf',4),
+'model':('investigations/gap','investigations/gap/model.pdf',4),
+'interior':('investigations/interior','investigations/interior/interior.pdf',4),
 'profile':('investigations/profile','investigations/profile/profile.pdf',9),
 'alternatives':('investigations/profile','investigations/profile/alternatives.pdf',2)}
 def verify(name,folder,path,floor):

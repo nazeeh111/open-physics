@@ -40,7 +40,7 @@ LIGHT='#f3f3f3'
 TINT='#ececec'
 PAPER='#ffffff'
 SNOW='#ffffff'
-TOTAL=46
+TOTAL=50
 
 for name,file in [(REG,'Regular'),(BOLD,'SemiBold')]:
     fm.registerFont(TTFont(name,str(ROOT/'atlas/fonts'/f'PublicSans-{file}.ttf')))
@@ -133,7 +133,7 @@ class Pages:
             x=L+3+i*4.6
             self.ln(x,29,x,35 if i%2==0 else 33,SNOW,1)
         self.tx(L+34,39,'Quantum Ruler',12.1,BOLD,INK)
-        self.tx(RX,38,field.upper(),8.7,BOLD,GRAY,'right')
+        self.tx(RX,38,field.upper().replace("YB2BE2SIO7","Yb2Be2SiO7"),8.7,BOLD,GRAY,'right')
         self.ln(L,53,RX,53)
         self.tx(L,81,tag.upper(),9,BOLD,COPPER)
         self.tx(L,117,title,25.5,BOLD,INK,maxw=FULL)
@@ -194,7 +194,7 @@ class Pages:
 
 
 def cover(p):
-    p.start('Spatial entanglement in matter','Open instrument   /   Eleven material studies',
+    p.start('Spatial entanglement in matter','Open instrument   /   Twelve material studies',
             'Where must entanglement reach?')
     p.para(151,'A neutron experiment averages over many spins. It can still rule out entire ways of dividing a crystal into independent quantum groups, even when the groups change from one component of the state to another.',
            size=13.1,lead=18.3,bottom=194)
@@ -227,11 +227,11 @@ def cover(p):
                            (L,689,'06   Distance, temperature and field',6),
                            (L,702,'12   One register in three dimensions',12),
                            (L,715,'16   Site occupancy and hidden states',16),
-                           (319,663,'20   Four spins in copper nitrate',20),
-                           (319,676,'23   Magnetic work and field sweeps',23),
-                           (319,689,'25   Diamond phase scans and field tests',25),
-                           (319,702,'31   Germanium and spin cycles',31),
-                           (319,715,'36   Thermal changes and magnetic entropy',36)]:
+                           (319,663,'20   Dimer pairs and magnetic work',20),
+                           (319,676,'25   Diamond phase scans and field tests',25),
+                           (319,689,'31   Germanium and spin cycles',31),
+                           (319,702,'36   Thermal changes and magnetic entropy',36),
+                           (319,715,'46   Two-sided cuts, spectra and field tests',46)]:
         span=p.tx(x,y,label,10.1,BOLD,INK)
         p.c.linkRect('',f'p{page}',(x,H-y-2,x+span,H-y+12),relative=0,thickness=0)
     p.sources(('Instrument and code',GH),('Evidence ledger',doc('evidence')),('Shape proof',doc('geometry')),
@@ -1501,6 +1501,98 @@ def heat_window(p):
     p.sources(('Printed integral',S['vanadate'][1]),('Accepted version',S['vanadate'][4]),('Heat audit',BASE+'reports/heat-audit.json'),('Check a window','https://nazeeh111.github.io/quantum-ruler/#heat'))
 
 
+def cut_size(p):
+    p.start('Both sides   /   Simulation','Matched channels   /   Three spin directions','Can every triple miss a large group?')
+    p.para(149,'For each group in a preparation, count how many of its spins are on the left and on the right. Could the smaller count always be two or less? Allow the partition to change from one preparation to another.',bottom=198)
+    p.rect(L,211,FULL,136,LIGHT)
+    for j,side in enumerate(('Left','Right')):
+        y=250+j*57
+        p.tx(65,y+4,side,10.5,BOLD)
+        for i in range(14):
+            x=125+30*i
+            p.dot(x,y,5.7,INK if 4<=i<=6 else GRAY)
+            if i<13:
+                p.ln(x+6,y,x+24,y,GRAY)
+    for i in (4,5,6):
+        p.ln(125+30*i,256,125+30*i,301,INK,1.5)
+    p.tx(306,367,'One possible placement of three spins on each side',9.4,REG,GRAY,'center')
+    p.h(400,'The static test')
+    p.para(423,'In the constructed thermal state, one fully separable preparation reproduces every measurement on every triple. The 28 spins can conceal the constraint in all of those data at once. A four-spin statistic distinguishes the two preparations.',bottom=474)
+    p.h(507,'The dynamical test')
+    p.para(530,'At 0.30 K, take a difference signal of at least 880 above 0.48 meV, a sum signal of at most 172, up to 5% additional sum intensity, and a full-period ceiling of 500. Average the same three axes. The normalized contrast exceeds 2.797.',bottom=582)
+    p.eq(597,'The limit is 8/3 if every group has a small side of at most two.',
+         'Some weight must join at least three spins per side in the same group.')
+    p.para(679,'These are simulated limits. For a material check the absolute scale, matched momentum windows, elastic line, excitation energies and channel leakage first.',size=10.3,lead=14.2,bottom=709)
+    p.sources(('Cut proof',BASE+'docs/cut.pdf'),('Measurement contract',doc('cut')),('Example',BASE+'examples/cut.json'),('Try the test','https://nazeeh111.github.io/quantum-ruler/#both-sides'))
+
+
+def scan_test(p):
+    p.start('Copper nitrate   /   68 energy points','Processed neutron scan   /   Conditional test','Which calibration would settle it?')
+    p.para(149,'The archived table contains positive and negative central readings. Keep all 68 points. Permit one arbitrary row and simultaneous deviations of three listed errors on the rest. The assumed response already rules out two triples of readings.',bottom=197)
+    p.h(230,'Where the two contradictions meet')
+    p.para(253,'The only common reading is row 3, near 0.194 meV. Under the stated assumptions the arbitrary row would have to be this one. Recheck the background and the energy response there. The arithmetic cannot diagnose a detector fault.',bottom=304)
+    p.table(323,['Input or decision','Condition'],[
+       ['Equilibrium spin temperature','At most 0.35 K'],
+       ['Gaussian standard deviation','0.030 to 0.050 meV'],
+       ['Centre bias','At most 0.010 meV'],
+       ['Independent pairs can fit','Gain 0.8894'],
+       ['At least four spins required','Gain 0.8898 or higher']],
+       [266,254],ht=24,emphasis=4)
+    p.h(506,'Why the distinction matters')
+    p.para(528,'Use a common normalized momentum window and a matched average of three orthogonal spin responses. The two gain results use exact energy coordinates. A positive four-spin result would require one group with at least four spins in some component of every decomposition.',bottom=586)
+    p.eq(601,'Allowing energy shifts of 0.0015 meV raises the target to 0.928.',
+         'Use a simultaneous bound on each energy coordinate and on the gain.')
+    p.para(680,'The scale uncertainty in the processed analysis leaves both outcomes open. The one-row allowance and error multiplier are hypotheses, without an assigned confidence level.',size=10.3,lead=14.2,bottom=709)
+    p.sources(('Neutron paper',BASE+'docs/scan.pdf'),('Scan assumptions',doc('scan')),('Numerical checks',BASE+'reports/copper-scan.json'),('Vary the gain','https://nazeeh111.github.io/quantum-ruler/#line-scan'))
+
+
+def dimer_sweep(p):
+    p.start('Yb2Be2SiO7   /   Field along [110]','Two exchange assignments   /   Model predictions','Which bond switches off?')
+    p.para(149,'The two fits agree on the zero-field levels of an isolated dimer. They differ on which of the two orthogonal bonds loses entanglement and recovers as the field rises. The dark intervals mark separable pairs.',bottom=196)
+    x=lambda b:146+397*b/5
+    for k in range(6):
+        p.ln(x(k),218,x(k),393)
+        p.tx(x(k),410,str(k),9,REG,GRAY,'center')
+    for i,row in enumerate(R['yb']['sweeps'][1:5]):
+        p.tx(L,241+44*i,row['temperature_K']+' K',10,BOLD)
+        for j,fit in enumerate(row['fits']):
+            pair=fit['changing_branch']
+            band=fit[pair]
+            y=229+44*i+17*j
+            p.tx(98,y+3,'Fit '+fit['model']+'   '+pair,8.4,REG,GRAY)
+            p.ln(146,y,543,y,GRID,1)
+            a,b=x(float(band['enter_T'][0])),x(float(band['leave_T'][1]))
+            p.rect(a,y-4,b-a,8,INK)
+    p.tx(543,428,'Field in tesla',9,REG,GRAY,'right')
+    p.h(459,'A common test with an uncertain assignment')
+    p.para(482,'At 1.19 to 1.21 K the entire range from 3.25 to 4 T has exactly one separable orientation in either fit. The other remains entangled. Allow the three exchanges to vary by 0.005 meV and the in-plane g value to range from 1.635 to 1.715. This is a sensitivity calculation.',bottom=536)
+    p.h(572,'A way to resolve the direction')
+    p.para(595,'At zero field and 0.4 K, isolate the full equal-time y signal at equal momentum magnitude near 0.970 inverse angstroms. Subtract the x-direction reading from the z-direction reading. The printed models predict opposite signs if A runs along x. Bound the residual response of all other bonds, backgrounds, leakage and missed energy. A sign alone cannot certify entanglement.',bottom=682)
+    p.sources(('Experiment',S['yb'][0]),('Field intervals',doc('revival')),('Spin pairs',BASE+'docs/revival.pdf'),('Try the contrast','https://nazeeh111.github.io/quantum-ruler/#phase-pair'))
+
+
+def matching_sweep(p):
+    p.start('Yb2Be2SiO7   /   Proposed measurement','Unresolved labels   /   Individual pairs','Do the same bonds recover?')
+    p.para(149,'Resolve one orientation. At two magnetic fields estimate the four spin populations and one real coherence. Allow each bond to be different. The endpoint tests force entangled subsets with opposite signs of one transverse correlator.',bottom=195)
+    trial=next(row for row in R['yb']['endpoints'] if row['model']=='1' and row['trial_error']=='.001' and row['input']['temperature_K']=='.25')
+    first=Q(trial['start']['fraction_lower'])
+    last=Q(trial['end']['fraction_lower'])
+    same=Q(trial['lower'])
+    for j,(label,value,start) in enumerate([('Zero field',first,Q(0)),('2.90 T',last,1-last),('Required overlap',same,1-last)]):
+        y=242+54*j
+        p.tx(L,y+4,label,10.3,BOLD)
+        p.rect(165,y-8,331,15,LIGHT)
+        p.rect(165+331*float(start),y-8,331*float(value),15,INK if j==2 else GRAY)
+        p.tx(RX,y+4,pct(value,2),10.3,BOLD,INK,'right')
+    p.tx(165,386,'Smallest possible overlap of the two required fractions',9.2,REG,GRAY)
+    p.h(417,'Trial at 0.25 K on the switching orientation of fit 1')
+    p.para(440,'Use a one-sided allowance of 0.001 per entry in each set of endpoint readings. The small upper bound on the population with both spins reversed limits how much coherence can come from a small subset of bonds. The diagram places the required subsets as far apart as possible.',bottom=497)
+    p.eq(518,'Every matched pair must pass through separability.',
+         'This requires a continuous, real pair state in a common product basis.')
+    p.para(601,'Full rank at each sign change ensures a nonzero interval. Those intervals need not coincide. A difference of 0.05 in total variation between the two sampling distributions costs five percentage points in the lower bound. Uncontrolled complex phases or a discontinuity can invalidate the passage. These inputs are targets for future measurements.',bottom=689)
+    p.sources(('Endpoint data',BASE+'examples/revival.json'),('Passage proof',BASE+'docs/revival.pdf'),('Test the overlap','https://nazeeh111.github.io/quantum-ruler/#revival'),('One measured axis','https://nazeeh111.github.io/quantum-ruler/#one-axis'))
+
+
 def reproduce(p):
     p.start('Reproduction   /   Version '+__version__,'Independent checks   /   Release contents','How to challenge a result')
     p.para(148,'Start from the reported measurement and try to keep the forbidden structure alive. A negative result leaves the question open. A positive one is only as reliable as its bounds on noise, calibration and the physical response.',bottom=194)
@@ -1534,7 +1626,8 @@ def main():
                  orbital,probe,spectra_limits,hidden,dimer_weight,dimer_change,energy_audit,
                  magnetometry,trajectory,echo_curve,echo_protocol,nitrogen,withheld,signed_field,hidden_pattern,
                  ge_input,ge_order,ge_drift,ge_run,cycles,cut_temperature,visibility,selected_pair,
-                 series_heat,scale_audit,spread_change,entropy_cost,level_budget,vanadate_chain,heat_window,reproduce):
+                 series_heat,scale_audit,spread_change,entropy_cost,level_budget,vanadate_chain,heat_window,
+                 cut_size,scan_test,dimer_sweep,matching_sweep,reproduce):
         make(p)
     p.finish()
     print('Typeset',p.i,'pages',target.stat().st_size,'bytes')

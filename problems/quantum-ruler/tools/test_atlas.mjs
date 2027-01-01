@@ -704,12 +704,70 @@ for (const width of [1440,768,390]){
   el('htDemo').onclick();
   edit('htPeak','0.0033333333');assert.equal(read(),null);
   el('clear').onclick();assert.equal(read(),null);
+  go('yb');
+  assert.equal(read().predictions[0].A,'separable');
+  assert.equal(read().predictions[1].A,'entangled');
+  assert.equal(read().predictions[1].B,'separable');
+  for(let t=0;t<7;t++){
+    select('ybTemp',t);
+    for(let f of [0,500,1500,1799,1800,1878,2050,2130,2800,3500,4000,5000,7000,8000]){
+      signal('ybField','input',{value:String(f)});
+      assert.equal(read().field_T,(f/1000).toFixed(3));
+      for(const m of read().predictions){
+        for(const label of ['A','B']){
+          const v=m.boundaries[label],b=f/1000;
+          const hit=v&&b>=Number(v.enter_T[1])&&b<=Number(v.leave_T[0]);
+          assert.equal(m[label],hit?'separable':'entangled');
+        }
+      }
+    }
+  }
+  el('ybCold').onclick();
+  assert.equal(read().predictions[0].A,'separable');
+  assert.equal(read().predictions[1].B,'entangled');
+  el('ybWarm').onclick();assert.equal(read().temperature_K,'1.2');
+  go('phase-pair');
+  assert.equal(read().sign,'positive');
+  for(let sample of ['ryFitA','ryFitB']){
+    el(sample).onclick();
+    for(let i=0;i<12;i++){edit('ryErrLo',String(-i/2));edit('ryErrHi',String(i/2));collect()}
+    assert.equal(read().sign,'unresolved');
+  }
+  el('ryFitB').onclick();assert.equal(read().sign,'negative');
+  edit('ryGainLo','0');assert.equal(read(),null);
+  go('one-axis');
+  assert.equal(read().cap_holds,false);
+  assert.equal(read().maximum_negativity[1],'0.015831239518');
+  for(let x=0;x<7;x++){
+    edit('avCZ',String((30+x*2)/100));
+    for(let c of ['0','.000000001','.01','.1','.5']){edit('avN',c);collect()}
+  }
+  el('avSafe').onclick();assert.equal(read().all_original_pairs_separable,true);
+  edit('avY','1');assert.equal(read(),null);
+  el('avExample').onclick();edit('avN','');assert.equal(read(),null);
+  go('revival');
+  assert.equal(read().loss_and_return,'0.737478729546');
+  for(let cfg=0;cfg<4;cfg++)for(let j=0;j<8;j++){
+    select('rvSetup',cfg);select('rvCost',j);
+    for(let mode=0;mode<4;mode++){
+      select('rvPath',mode);
+      for(let distance of ['0','.05','.99']){
+        edit('rvTV',distance);collect();
+        assert.equal(read().loss_and_return,mode<2?read().matched:'0.000000000000');
+        if(distance==='0')assert.equal(read().matched,run('ref.yb.endpoints['+(cfg*8+j)+'].lower'));
+      }
+    }
+  }
+  edit('rvAr','.5');assert.equal(read(),null);
+  select('rvCost',3);edit('rvA0','');assert.equal(read(),null);
+  select('rvCost',2);edit('rvBr','.5');assert.equal(read(),null);
+  select('rvCost',2);edit('rvTV','1.1');assert.equal(read(),null);
   if(crossInputs.length)writeFileSync(join(process.argv[3],'atlas-caloric.json'),JSON.stringify(crossInputs));
   go('guide');
-  assert.match(el('main').textContent,/Eleven materials/);
-  assert.equal(document.querySelectorAll('#materials a').length,10);
+  assert.match(el('main').textContent,/Twelve materials/);
+  assert.equal(document.querySelectorAll('#materials a').length,11);
   go('bad-route');
   assert.equal(run('route'),'dimpy');
 }
 assert.deepEqual(failures,[]);
-console.log('PASS 42 views, 72 cut contrasts, 720 scan settings, 238 two-site queries, 78 field windows, 240 copper-chain comparisons, 180 doublet budgets, 136 pair spread choices, 72 local dimer intervals, 72 series comparisons, three count windows, 62 Ge calibrations, 51 diagonal floors, 101 reversal tests, seven cycle sizes, 12 isotope profiles and preparations, calibrated repeat intervals, 225 phase designs, hidden-pattern boundary counts, both photon explanations, 36 thermal dimer settings, 30 sweep calibrations, 12 fields, quartet and phase-tag tools, 55 diamond placements and angles, 91 inverse temperatures, 84 occupancy cases, 17 matching poles, both probe strategies, 126 peak sensitivities, 77 dimer cuts, fifteen measurement tools, export data and fallback route at three figure widths');
+console.log('PASS 46 views, 98 field settings, 384 bond sweeps, 35 one-axis caps, 24 spatial contrasts, 72 cut contrasts, 720 scan settings, 238 two-site queries, 78 field windows, 240 copper-chain comparisons, 180 doublet budgets, 136 pair spread choices, 72 local dimer intervals, 72 series comparisons, three count windows, 62 Ge calibrations, 51 diagonal floors, 101 reversal tests, seven cycle sizes, 12 isotope profiles and preparations, calibrated repeat intervals, 225 phase designs, hidden-pattern boundary counts, both photon explanations, 36 thermal dimer settings, 30 sweep calibrations, 12 fields, quartet and phase-tag tools, 55 diamond placements and angles, 91 inverse temperatures, 84 occupancy cases, 17 matching poles, both probe strategies, 126 peak sensitivities, 77 dimer cuts, eighteen measurement tools, export data and fallback route at three figure widths');

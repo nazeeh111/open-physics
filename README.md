@@ -12,11 +12,13 @@ At 70 mK in the **ideal zero-field model of DIMPY**, every nearest-neighbor pair
 
 A second [paper by Nazeeh Abdul-Hadi](problems/quantum-ruler/docs/bonds.pdf) asks how many of the same copper bonds must lose entanglement on warming. A falling average can leave every entangled bond entangled. The paper identifies the extra measurement that would settle the difference.
 
+**Which bonds lose entanglement and get it back?** Two fitted models of Yb₂Be₂SiO₇ predict that one bond orientation is separable from 3.25 to 4 T near 1.2 K. They disagree about which one. [Compare the field maps](https://nazeeh111.github.io/quantum-ruler/#yb), [test the sign](https://nazeeh111.github.io/quantum-ruler/#phase-pair) or read [Nazeeh Abdul-Hadi’s proof](problems/quantum-ruler/docs/revival.pdf). The prediction awaits an orientation-resolved measurement.
+
 **Can every triple miss a large entangled group?** In a [28-spin thermal example](problems/quantum-ruler/docs/cut.pdf), every three-site measurement agrees with a single preparation of independent spins. Yet the dynamical response requires a group with at least three spins on each side of the cut. [Test both sides](https://nazeeh111.github.io/quantum-ruler/#both-sides).
 
 **What does the neutron scan settle?** A [68-point copper nitrate analysis](problems/quantum-ruler/docs/scan.pdf) brackets the calibration needed to rule out explanations built entirely from groups of up to three spins. The reported uncertainty leaves the material question open. [Vary the gain and resolution](https://nazeeh111.github.io/quantum-ruler/#line-scan).
 
-[Reproduce the calculations](problems/quantum-ruler/docs/reproduce.md) · [Experimental sources](problems/quantum-ruler/docs/evidence.md) · [LaTeX and arXiv source archives](problems/quantum-ruler/paper/README.md) · [Offline instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.7.0)
+[Reproduce the calculations](problems/quantum-ruler/docs/reproduce.md) · [Experimental sources](problems/quantum-ruler/docs/evidence.md) · [LaTeX and arXiv source archives](problems/quantum-ruler/paper/README.md) · [Offline instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.8.0)
 
 **[Can a magnet remember a qubit?](problems/quantum-magnet/README.md)** A four-spin Ising ring takes 552 times longer to relax than a tetrahedral memory. After 40 time units the tetrahedron recovers a Bell overlap of 0.992586. Every encoding and readout on the ring scores at most one half plus $3.19\times10^{-18}$. [Run the comparison](https://nazeeh111.github.io/open-physics/quantum-magnet/#view=match) or [read the proof](problems/quantum-magnet/paper/criterion.pdf#page=19). In three dimensions the [main preprint](problems/quantum-magnet/paper/screening.pdf) rules out stretched exponential storage for periodic commuting Pauli crystals under specified thermal noise. The general question remains open.
 
@@ -28,9 +30,9 @@ A second [paper by Nazeeh Abdul-Hadi](problems/quantum-ruler/docs/bonds.pdf) ask
 
 A long wave can hide from every test on a single repeating block. The [all-frequency comparison](problems/kelvin/proofs/directions.md) rules out an infinitesimal instability at any wavelength under the [stated smooth geometry assumptions](problems/kelvin/investigations/geometry/README.md). The [interactive atlas](https://nazeeh111.github.io/open-physics/) lets you separate the cells, change the wavelength and inspect the bounds between samples.
 
-For the **unrestricted Kelvin problem**, [two distances on a finite graph](problems/kelvin/investigations/sampling/sampling.pdf) suffice to bracket the optimum to any chosen positive tolerance. The search is still expensive. The [global lower estimate](problems/kelvin/investigations/stronger/tensor.pdf) and [explicit construction](problems/kelvin/investigations/refinement/refinement.pdf) put the value between **4.894 and 5.288338993087124**, rounded outward. The construction misses 5.28833. Global optimality remains open.
+For the **unrestricted Kelvin problem**, [two distances on a finite graph](problems/kelvin/investigations/sampling/sampling.pdf) suffice to bracket the optimum to any chosen positive tolerance. The search is still expensive. The [wall-jump inequality](problems/kelvin/investigations/stronger/prices.pdf) and [explicit construction](problems/kelvin/investigations/refinement/refinement.pdf) put the value between **4.92 and 5.288338993087124**, rounded outward. The construction misses 5.28833. Global optimality remains open.
 
-With the same face counts, [crossed strips](problems/kelvin/investigations/challengers/README.md) save more than 0.00130583 per cell against parallel strips in a 30-cell comparison. Changing which cells touch can matter even when the usual counts stay fixed.
+With the same face counts, [crossed strips](problems/kelvin/investigations/challengers/README.md) save more than 0.00130583 per cell against parallel strips in a 30-cell comparison. Changing which cells touch can matter even when the usual counts stay fixed. A [separate comparison](problems/kelvin/investigations/tubes/README.md) still rules out 5.28833 for arbitrary new contacts sufficiently close to the graded construction.
 
 [Results and limits](problems/kelvin/README.md) · [Volume penalty paper](problems/kelvin/investigations/profile/profile.pdf) · [Verification record](problems/kelvin/reviews/README.md) · [Replay the calculations](problems/kelvin/REPRODUCE.md) · [Download the research files](https://github.com/nazeeh111/open-physics/raw/refs/heads/main/problems/kelvin/output/Kelvin-research.zip)
 
@@ -58,9 +60,11 @@ The proposed spatial four-body proof is open for review. Lean verifies the mecha
 
 ## Can two zero-capacity qubit channels transmit together?
 
-**[The qubit superactivation problem](problems/qubit-capacity/)** · Exact threshold for a fixed pair · General case open
+**[The qubit superactivation problem](problems/qubit-capacity/)** · General case open
 
-[![The depolarizing channel with half damping has positive capacity below 25 percent total Pauli error. The depolarizing channel's solo sign at 24.365 percent is open.](problems/qubit-capacity/paper/threshold-map.png)](problems/qubit-capacity/)
+[![The depolarizing channel with half damping has positive capacity below 25 percent total Pauli error. The depolarizing channel's solo sign at 24.365 percent is open.](problems/qubit-capacity/transition/threshold.png)](problems/qubit-capacity/)
+
+The depolarizing channel alone transmits at **22.14489% total Pauli error**. [The new lower bound](problems/qubit-capacity/transition/main.pdf) combines four observables on three qubits with a [reproducible interval certificate](problems/qubit-capacity/checks/strip/).
 
 At **24.365% total Pauli error**, the depolarizing link can transmit quantum information when paired with half-amplitude damping. The damping link has zero capacity alone. If the depolarizing link does too, this pair answers the question. [Lean verifies the joint threshold](problems/qubit-capacity/checks/goel/Threshold.lean) and isolates the missing solo inequality.
 
@@ -91,6 +95,8 @@ With two factors and **all roots real**, the [sharp worst power is one half](pro
 With [many factors and real roots](problems/parallel-qsp/tradeoffs/manyreal/manyreal.pdf), the worst logarithmic cost divided by $k\log q$ lies between $1/4-o(1)$ and $1/3+o(1)$ when both parameters grow. The [factorizer](problems/parallel-qsp/tradeoffs/factor/POLISH.md) now supports a resumable search with a continuous check against cyclic assignment. For a [Gaussian purity window](problems/parallel-qsp/tradeoffs/factor/purity/purity.pdf), two rank-four spectra determine the largest positive and negative trace errors.
 
 For [regularly distributed real roots](problems/parallel-qsp/tradeoffs/quantiles/README.md), the cost per factor can stay bounded as degree grows. A thousand roots of modulus 1,000 add less than 0.001 to the [effective count](problems/parallel-qsp/tradeoffs/effective/README.md), which also controls [complex roots](problems/parallel-qsp/tradeoffs/compression/README.md). A [comparison of two solvers](problems/parallel-qsp/tradeoffs/factor/compare/README.md) checks minimizing assignments on heat filters up to amplitude degree 2,046.
+
+How much can [one question about the roots](problems/parallel-qsp/tradeoffs/quota/README.md) prove? With three real locations it can miss a factor of order $\sqrt D$. When [most roots are distant](problems/parallel-qsp/tradeoffs/compression/README.md), a sorting algorithm attains the sharp leading constant at small effective counts. Both studies include example files, verifiers and finite Lean proofs.
 
 [One quartic, four exact costs](problems/parallel-qsp/tradeoffs/comparison/README.md) shows how a positive mixture, a signed sum and an extra slot reduce the weight of the same polynomial approximation task. [A short certificate](problems/parallel-qsp/tradeoffs/twosites/README.md) determines the hardest multiplicity split between two root locations at degree $10^{24}$.
 
@@ -308,7 +314,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
-- `problems/quantum-ruler/` contains the [spatial entanglement instrument](problems/quantum-ruler/README.md), four preprints, eleven material studies and the numerical proofs.
+- `problems/quantum-ruler/` contains the [spatial entanglement instrument](problems/quantum-ruler/README.md), five preprints, twelve material studies and the numerical proofs.
 - [Quantum magnet](problems/quantum-magnet/README.md) studies passive quantum memory in three dimensions, with [interactive figures](https://nazeeh111.github.io/open-physics/quantum-magnet/), [reproducible simulations](problems/quantum-magnet/REPRODUCE.md), Lean proofs of selected steps and arXiv source bundles.
 - [`problems/kelvin/`](problems/kelvin/README.md) holds Kelvin Atlas, the all-frequency comparison, finite-perimeter bounds and reproducible certificates.
 - [Saari’s conjecture](problems/saari/README.md) includes the proposed spatial four-body proof, a validated near miss, exact algebraic calculations and Lean 4 theorems.

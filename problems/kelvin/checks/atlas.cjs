@@ -67,14 +67,14 @@ document.hidden=true;listeners.visibilitychange();assert(!app.cfg.playing);
 console.log('OK offline script, selection, export, guide, cuts, four geometry views, nine wave lengths and frame advance');
 click('stacks');
 assert.equal(app.cfg.stack,'crossed');
-for(const [k,contacts,bounds] of [['crossed',2,[5294221395635,5294221436334]],['parallel',4,[5295527228966,5295527266119]]]){
+for(const [k,contacts,bounds] of [['crossed',2,[5294221414427,5294221414596]],['parallel',4,[5295527246241,5295527246427]]]){
   if(k!==app.cfg.stack)set('stack',k);
   const d=app.payload[k],cells=app.scene.a.cells;
   assert.equal(frame(),30);
   assert.equal(new Set(cells.map(c=>[c.i,...c.t].join(','))).size,30);
   assert.equal(d.bounds.join(','),bounds.join(','));
   assert.equal(el.mValue.textContent,String(contacts));
-  for(const interval of ['[5.295527228966, 5.295527266119]','[5.294221395635, 5.294221436334]','0.001305792632 to 0.001305870484'])
+  for(const interval of ['[5.295527246241, 5.295527246427]','[5.294221414427, 5.294221414596]','0.001305831645 to 0.001305832000'])
     assert(el.readout.innerHTML.includes(interval));
   assert.equal([12,14,15].map(n=>cells.filter(c=>c.degree===n).length).join(','),'10,16,4');
   const walls=cells.flatMap(c=>c.polys);
@@ -94,7 +94,7 @@ set('stack','crossed');assert.equal(frame(),4);assert.equal(app.cfg.az,angle);as
 app.cfg.selected=0;app.showData();assert(el.readout.innerHTML.includes('1 blue neighbor,'));
 for(let k of ['S','bcc','ST','T','Tt']){set('stack',k);assert.equal(frame(),app.payload[k].sites.length)}
 console.log('OK two certified 30-cell arrangements, cell identities, periodic contacts and five numerical comparisons');
-click('proof');assert(el.proof.innerHTML.includes('4.894')&&el.proof.innerHTML.includes('stronger/tensor.pdf')&&el.proof.innerHTML.includes('1,495')&&el.proof.innerHTML.includes('3,079'));assert(!el.proof.hidden&&el.work.hidden&&el.save.hidden);assert(el.proof.innerHTML.includes('5.288338993087124766'));
+click('proof');assert(el.proof.innerHTML.includes('4.92')&&el.proof.innerHTML.includes('stronger/prices.pdf')&&el.proof.innerHTML.includes('5.288332123409')&&el.proof.innerHTML.includes('stronger/tensor.pdf')&&el.proof.innerHTML.includes('1,495')&&el.proof.innerHTML.includes('3,079'));assert(!el.proof.hidden&&el.work.hidden&&el.save.hidden);assert(el.proof.innerHTML.includes('5.288338993087124766'));
 for (const item of ['9,936','5.288338993087123494677277','5.288338907786260','2,400','0.00130583','investigations/sampling/sampling.pdf'])
   assert(el.proof.innerHTML.includes(item),item);
 el.proof.onclick({target:{dataset:{near:'1'}}});assert(el.proof.innerHTML.includes('5.28833000000'));assert(el.proof.innerHTML.includes('5.28833899309'));
