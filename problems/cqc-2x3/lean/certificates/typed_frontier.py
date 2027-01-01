@@ -128,4 +128,23 @@ def install(lib,out,items):
                 (out/"CQC"/o.name).symlink_to(o)
                 require(n not in saved,n)
                 saved[n]=rec
+        extra=prior.get("blocks")
+        if extra:
+            key=extra["cache"]
+            require(re.fullmatch(r"cqc-results-\d+-\d+-1",key),key)
+            src=out.parent/"cached"/key
+            require(k.kernel_library.digest(src/"receipts.json")==extra["manifest"],key)
+            table=json.loads((src/"receipts.json").read_bytes())
+            require(len(table)==extra["count"],key)
+            for n,r in table.items():
+                require(re.fullmatch(f"ProofDisk{i:04d}Part42[0-9]{{3}}",n),n)
+                f,o,t=[src/"CQC"/(n+s) for s in (".lean",".olean",".txt")]
+                require(all(p.is_file() and not p.is_symlink() for p in (f,o,t)),n)
+                require(k.kernel_library.digest(f)==r["source"],n)
+                require(k.kernel_library.digest(o)==r["artifact"],n)
+                require(t.read_text().strip()==r["report"],n)
+                k.cap_replay.validate_report(f,t.read_text())
+                (out/"CQC"/o.name).symlink_to(o)
+                require(n not in saved,n)
+                saved[n]=dict(artifact=r["artifact"],source=f.read_text())
     return saved

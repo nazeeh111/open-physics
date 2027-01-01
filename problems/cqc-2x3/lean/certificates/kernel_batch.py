@@ -375,7 +375,7 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None):
             stream.write(body)
         start = time.monotonic()
         print("START", n, flush=True)
-        stack = "-s786432" if n.endswith("Part40000") else "-s131072"
+        stack = "-s786432" if n.endswith(("Part40000", "Part43001", "Part43002")) else "-s131072"
         cmd = ["lean", "-DElab.async=false", "-j1", stack, "-DwarningAsError=true",
                "--root="+str(dest), "-o", str(obj), str(file)]
         try:

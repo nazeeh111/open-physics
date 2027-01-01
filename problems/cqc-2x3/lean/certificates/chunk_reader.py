@@ -107,7 +107,10 @@ def units(i,ds,bound=960,group=5):
     back,front=roots
     b,f=flags
     require(len(used)<8000 and len(pieces)==len(joins)+2,"module count")
-    suffix=f"""
+    # Build the trees without evaluating the whole tape. The second
+    # representation appends the chunks from the right. The reassociation
+    # lemma visits neither individual characters nor ticket fields.
+    definitions=f"""
 noncomputable def value{i} : Pair :=
   (({b},some cell{back}), some ({f},some cell{front}))
 
@@ -115,9 +118,58 @@ noncomputable def back{i} := (directions {i}).back.text
 noncomputable def front{i} :=
   ((directions {i}).front.map (fun d => d.text)).getD ""
 
-theorem backText{i} : back{i} = raw{back} := by decide +kernel
-theorem frontText{i} : front{i} = raw{front} := by decide +kernel
+private theorem joinTape{i} {{a b : String}} {{u v : String → String}}
+    (ha : ∀ t, a ++ t = u t) (hb : ∀ t, b ++ t = v t)
+    (h t : String) : (h ++ (a ++ b)) ++ t = h ++ u (v t) := by
+  rw [String.append_assoc, String.append_assoc, hb, ha]
 
+"""
+    known=set()
+    roots_by_name={}
+    for item in pieces:
+        tag=item.symbol
+        definitions+=f"""noncomputable def tape{tag} (t : String) := raw{tag} ++ t
+private theorem flat{tag} (t : String) : raw{tag} ++ t = tape{tag} t := rfl
+
+"""
+        known.add(tag)
+        roots_by_name[tag]=json.loads(item.code)
+    for item in joins:
+        tag=item.symbol
+        axis,_,left,_,right=item.code.split()
+        axis=axis[1:]
+        left=left[4:]
+        right=right[3:-2]
+        require(left in known and right in known and tag not in known,tag)
+        definitions+=f"""noncomputable def tape{tag} (t : String) :=
+  {axis} ++ tape{left} (tape{right} t)
+private theorem flat{tag} : ∀ t, raw{tag} ++ t = tape{tag} t :=
+  joinTape{i} (a := raw{left}) (b := raw{right})
+    (u := tape{left}) (v := tape{right}) flat{left} flat{right} {axis}
+
+"""
+        known.add(tag)
+        roots_by_name[tag]=json.loads(axis)+roots_by_name[left]+roots_by_name[right]
+    require([roots_by_name[rt] for rt in roots]==texts,"exact frame strings")
+    for tag in roots:
+        definitions+=f"""theorem assembled{tag} : raw{tag} = tape{tag} "" :=
+  (String.append_empty _).symm.trans (flat{tag} "")
+
+"""
+    joins_module=root+"43000"
+    yield joins_module,unit(used,joins,definitions,
+        [f"parse{back}",f"parse{front}",f"assembled{back}",f"assembled{front}"])
+    readings=[]
+    for index,(direction,tag) in enumerate([("back",back),("front",front)]):
+        name=root+str(43001+index)
+        readings.append(name)
+        suffix=f"""
+theorem {direction}Text{i} : {direction}{i} = raw{tag} := by
+  rw [assembled{tag}]
+  rfl
+"""
+        yield name,unit([joins_module],[],suffix,[f"{direction}Text{i}"])
+    suffix=f"""
 theorem reading{i} : decode (directions {i}) = value{i} := by
   have e : decode (directions {i}) =
       (({b},Input.read back{i}),some ({f},Input.read front{i})) := rfl
@@ -125,4 +177,4 @@ theorem reading{i} : decode (directions {i}) = value{i} := by
     Input.Parts.whole parse{front}]
   rfl
 """
-    yield root+"40000",unit(used,joins,suffix,[f"backText{i}",f"frontText{i}",f"reading{i}"])
+    yield root+"40000",unit(readings,[],suffix,[f"reading{i}"])

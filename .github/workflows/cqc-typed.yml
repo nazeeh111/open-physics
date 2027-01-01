@@ -1,4 +1,4 @@
-name: CQC verify the chunked reader and remaining arithmetic at 274
+name: CQC check exact strings at 274 after reassociating concatenation
 on:
   push:
     branches: [codex/cqc-row-kernel]
@@ -53,6 +53,16 @@ jobs:
           set -euo pipefail
           mkdir "$RUNNER_TEMP/cached"
           mv "$RUNNER_TEMP/export" "$RUNNER_TEMP/cached/cqc-results-53136287495-0-1"
+      - name: Restore 42 verified parser modules
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/export
+          key: cqc-results-53165213660-0-1
+          fail-on-cache-miss: true
+      - name: Keep the parser inputs separate from new proof terms
+        run: |
+          set -euo pipefail
+          mv "$RUNNER_TEMP/export" "$RUNNER_TEMP/cached/cqc-results-53165213660-0-1"
       - name: Check exactly the assigned decision proofs
         run: |
           set -euo pipefail
