@@ -1,0 +1,892 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.14in,vmargin=1.1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Mint}{HTML}{DDF1EC}
+\definecolor{Sand}{HTML}{F8EADB}
+\definecolor{Mist}{HTML}{DAE4ED}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={Sharing noisy qubits under separate measurements},
+pdfauthor={Open Physics},
+pdfsubject={Broadcasting with product tests and recovery of a qubit},
+pdfkeywords={depolarizing channel, asymmetric cloning, joint measurability, quantum capacity}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dx}{d_{\times}}
+\newcommand{\dz}{d_{\star}}
+\newcommand{\dc}{d_{\mathrm{c}}}
+\newcommand{\Ph}{\Phi^+}
+\newcommand{\ad}{\operatorname{Ad}}
+
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title[Sharing noisy qubits]{Sharing noisy qubits under separate measurements}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{depolarizing channels, asymmetric cloning, joint measurability, quantum capacity}
+\begin{document}
+\begin{abstract}
+Two receivers measure separately. We allow a linear assignment of
+joint outputs as long as every pair of local tests has nonnegative
+probability. For a single depolarized qubit, two equal marginals
+are possible up to Bloch multiplier $1/\sqrt2$. Requiring the same
+task at every block length lowers the threshold to $2/3$. We prove
+the asymmetric version and an exponential bound using product
+inputs and a Bell test on just two sites at each receiver.
+If the assignment may depend on a two-dimensional code, its
+optimal approximation error has a different interpretation.
+The deficit from the largest possible error agrees up to universal
+factors with the error of recovering a Bell pair. We also give
+a uniform bound when each pair of binary measurements admits a
+joint measurement on the logical qubit.
+\end{abstract}
+\maketitle
+
+\section{Two choices of input space}
+
+Alice sends a qubit to two receivers, who may each perform a
+measurement of their choice. A quantum channel gives a joint state
+and hence probabilities for the two outcomes. Suppose we require
+only that these probabilities make sense. How much noise must each
+receiver accept?
+
+Write $D_t(W)=tW+(1-t)\tr(W)I/2$ for depolarization,
+$0\le t\le1$. Each Pauli expectation is multiplied by $t$.
+We seek marginals $D_a^{\otimes n}$ and $D_b^{\otimes n}$
+on the same $n$ input qubits. The joint rule may change with $n$.
+The distinction between one use and arbitrary length is visible
+even at equal multipliers.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[scale=4.05]
+\fill[Sand] (0,0) -- (1,0) arc (0:90:1) -- cycle;
+\fill[Mint] (0,0) -- (1,0) --
+  plot[domain=0:90,samples=110,variable=\u]
+  ({cos(\u)^2},{(sin(\u)^2+sin(\u)*sqrt(1+3*cos(\u)^2))/2})
+  -- cycle;
+\draw[Ink!45,dashed] (0,0)--(.80,.80);
+\draw[Clay,line width=1pt] (1,0) arc (0:90:1);
+\draw[Sea,line width=1pt] plot[domain=0:90,samples=110,variable=\u]
+  ({cos(\u)^2},{(sin(\u)^2+sin(\u)*sqrt(1+3*cos(\u)^2))/2});
+\draw[Ink,->] (0,0)--(1.12,0) node[right]{$a$};
+\draw[Ink,->] (0,0)--(0,1.12) node[above]{$b$};
+\node[below left,Ink] at (0,0){$0$};
+\node[below,Ink] at (1,0){$1$};
+\node[left,Ink] at (0,1){$1$};
+\fill[Sea] (.66667,.66667) circle (.014);
+\fill[Clay] (.70711,.70711) circle (.014);
+\draw[Sea] (.66667,.66667)--(.66667,.46)--(.45,.46);
+\node[left,Sea] at (.45,.46){$2/3$};
+\draw[Clay] (.70711,.70711)--(.88,.88)--(1.02,.88);
+\node[right,Clay] at (1.02,.88){$1/\sqrt2$};
+\end{scope}
+\begin{scope}[xshift=6.45cm,yshift=.2cm]
+\draw[Clay,line width=1.2pt] (0,2.38)--(.54,2.38);
+\node[anchor=west,Clay] at (.72,2.38) {One use};
+\node[anchor=west,Ink] at (.72,1.87){$a^2+b^2\le1$};
+\draw[Sea,line width=1.2pt] (0,1.00)--(.54,1.00);
+\node[anchor=west,Sea] at (.72,1.00) {Every block length};
+\node[anchor=west,Ink] at (.72,.49) {$a^2+ab+b^2\le a+b$};
+\end{scope}
+\end{tikzpicture}
+\caption{The outer arc allows separate measurements on a single
+pair of qubits. The inner arc is the usual asymmetric cloning
+boundary. Collective measurements within each receiver recover
+this boundary.}\label{fig:arcs}
+\end{figure}
+
+
+\clearpage
+\subsection{Separate tests}
+All spaces are finite dimensional. A channel is completely positive
+and trace preserving. We allow a joint rule $\Lambda$ that is
+complex linear, adjoint preserving and trace preserving, with
+\begin{equation}\label{eq:positive}
+ \tr\big[(E\otimes G)\Lambda(\rho)\big]\ge0
+ \quad (\rho\text{ a state},\quad 0\preceq E,G\preceq I).
+\end{equation}
+Thus every output is block positive across the two receivers.
+An effect $E$ at the first receiver may act jointly on all of that
+receiver's qubits. The probabilities of two local measurements sum
+to one by linearity. The two marginal maps are positive. We will
+ask for specified channels as marginals or approximate by marginals
+that are channels. This relaxation allows negative eigenvalues of
+$\Lambda(\rho)$. It is the maximal tensor product of the two
+quantum state spaces in the language of general probabilistic
+theories~\cite{Barnum}.
+
+For any channel $N$ write
+\begin{equation}\label{eq:distance}
+ \dx(N)=\inf_M\sup_{\rho}\tfrac12\norm{N(\rho)-M(\rho)}_1 ,
+\end{equation}
+where $M$ ranges over channels that occur as both marginals of one
+rule satisfying~\eqref{eq:positive}. Here $\norm{\cdot}_1$ is
+the trace norm, and $\rho$ is an input state without an additional
+reference. Sending the input through $N$ to one uniformly chosen
+receiver and giving a fixed state to the other shows $\dx(N)\le1/2$.
+
+\subsection{Before and after choosing a code}
+If $t>2/3$, we will show that $\dx(D_t^{\otimes n})$ tends to
+$1/2$ exponentially. If Alice first selects an isometry
+$V\colon\C^2\to(\C^2)^{\otimes n}$, the channel to be shared is
+instead $N=D_t^{\otimes n}\circ\ad_V$, where $\ad_V(W)=VWV^*$.
+The rule can now depend on $V$. For every qubit-input channel,
+\[
+ \dx(N)\le\dz:=\tfrac12(1-1/\sqrt2)=0.1464466\ldots .
+\]
+Approaching $\dz$ is equivalent to recovering a Bell pair with error
+tending to zero. For each physical channel of input dimension at least
+two, the supremum of $\dx$ over all block lengths and isometric
+qubit encodings lies either at $\dz$ or below $0.11$.
+The latter alternative uses Goel's all-length criterion~\cite{Goel}.
+
+\paragraph{Relation to earlier work.}
+The symmetric and asymmetric cloning regions for joint quantum
+channels are classical results~\cite{Keyl,Cerf}. Our first question
+is how much larger the region can be under~\eqref{eq:positive}.
+The code question is related to approximate joint measurement of
+qubit observables~\cite{Busch} and the connection of binary
+incompatibility to a Bell inequality~\cite{Wolf}. Goel already
+characterizes zero quantum capacity by exact joint measurability
+for every binary pair at every length~\cite[Sec.~4]{Goel}. A
+single rule here has to assign all joint probabilities linearly
+in both effects. We quantify the extra requirement on a code.
+
+
+\section{Sharing the entire physical input}\label{sec:physical}
+
+Set
+\[
+ g(a,b)=a^2+b^2+(a+b-1)_+^2-1,\qquad x_+=\max(x,0).
+\]
+On the unit square $g(a,b)\le0$ is equivalent to
+$a^2+ab+b^2\le a+b$. Both conditions hold when $a+b\le1$.
+Otherwise expand the square.
+
+\begin{theorem}\label{th:arcs}
+Let $0\le a,b\le1$. Seek a rule satisfying~\eqref{eq:positive}
+with marginals $D_a^{\otimes n}$ and $D_b^{\otimes n}$.
+\begin{enumerate}
+\item At $n=1$ a rule exists exactly when $a^2+b^2\le1$.
+\item Rules exist at every length exactly when $g(a,b)\le0$.
+In this case joint quantum channels suffice.
+\item Existence at length $n$ requires
+\begin{equation}\label{eq:finite}
+             n\,g(a,b)\le 2+a^2+b^2.
+\end{equation}
+\end{enumerate}
+No consistency between the rules for different lengths is required.
+\end{theorem}
+
+We first prove the one-use claim and construct the joint channels.
+The converse uses a two-site test in Section~\ref{sec:pair}.
+Use the Pauli matrices $\sigma=(X,Y,Z)$ and write
+$\sigma_x=x\cdot\sigma$ for a real three-vector $x$.
+
+\paragraph{One use.}
+The tests of $X$ at the first receiver and $Z$ at the second
+give a four-outcome measurement on the input. In detail, pull
+the four products of spectral projections back by $\Lambda^*$.
+The resulting effects $G_{ij}$ are positive by~\eqref{eq:positive}
+and sum to $I$, with $i,j\in\{-1,1\}$. Their signed marginals are $aX,bZ$.
+For any real $p,q$,
+\begin{equation}\label{eq:twoaxes}
+ pa+qb=\tfrac12\sum_{i,j}\tr\big[(p\,i X+q\,j Z)G_{ij}\big]
+ \le \sqrt{p^2+q^2}.
+\end{equation}
+This gives the disk in Figure~\ref{fig:arcs}.
+Conversely write $E=eI+\sigma_x$, $G=fI+\sigma_y$. Specify the
+joint rule by its trace adjoint on product tests,
+\[
+ \Lambda^*(E\otimes G)=(ef+ab\,x\cdot y)I+\sigma_{af x+be y}.
+\]
+Bilinearity gives a unique linear map, extended complex linearly
+from Hermitian coordinates. The formula gives the required marginals
+and $\Lambda^*(I\otimes I)=I$. For positive tests we can set $e=f=1$
+by scaling nonzero tests. It suffices by convexity to take unit $x,y$.
+The scalar coefficient is nonnegative, and
+\[
+ (1+ab\,x\cdot y)^2-\norm{a x+b y}^2
+       =1-a^2-b^2+a^2b^2(x\cdot y)^2\ge0.
+\]
+This proves positivity for the two tests. The norm on real vectors
+is Euclidean throughout.
+
+
+\paragraph{The inner arc.}
+For $g(a,b)\le0$, set $x=\sqrt{1-b}$, $y=\sqrt{1-a}$.
+Then $L=x^2+y^2+xy\ge1$, since
+$a+b-1\le\sqrt{(1-a)(1-b)}$.
+Let $\ket{\Ph}=(\ket{00}+\ket{11})/\sqrt2$. With outputs $A,B$
+and an auxiliary qubit $C$, the asymmetric cloner~\cite{Cerf} is
+\[
+ W\ket{u}=L^{-1/2}\big(
+ x\ket{u}_A\ket{\Ph}_{BC}
+ +y\ket{u}_B\ket{\Ph}_{AC}\big).
+\]
+The cross inner product of the two unweighted terms equals half
+the input inner product. Thus $W$ is an isometry. Tracing the cross
+term over $BC$ gives $\ket u\bra u/2$ for unit $u$. The marginal
+multipliers are $1-y^2/L\ge a$ and $1-x^2/L\ge b$.
+Extra local depolarization gives exactly $a,b$, leaving a zero
+multiplier unchanged when it is already correct. Tensoring proves
+sufficiency at all lengths.
+
+\subsection{The two-site test}\label{sec:pair}
+
+We need only product input states. Average the rule over simultaneous
+site permutations and over independent proper signed permutations of
+the three Pauli axes at each site. Apply the rotations at the input
+and their inverses on both outputs. These 24 rotations are realized
+by qubit unitaries. The averaging preserves both target marginals
+and~\eqref{eq:positive}. At input $\ket0^{\otimes n}$ let $\Omega$
+be the averaged joint output.
+
+\begin{lemma}\label{lem:span}
+The operator $\Omega$ is invariant under site permutations and
+belongs to the tensor product of $n$ copies of the local span
+\begin{equation}\label{eq:span}
+ I,\quad Z_A,\quad Z_B,\quad
+ S=X_AX_B+Y_AY_B+Z_AZ_B,\quad R=X_AY_B-Y_AX_B.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand a local input-output map in Pauli coordinates. Each of
+the three indices either denotes an identity or transforms as
+a three-vector. The independent averages project the coefficients
+onto local invariant tensors even for a map correlating all sites.
+There is no invariant vector. With two vector indices, the rotations
+that change two signs force the indices to coincide, and permutations
+identify the diagonal entries. With three, the sign changes require
+all three axes to occur, and the proper rotations force the alternating
+signs. Evaluating the invariant tensors on $(I+Z)/2$ gives
+\eqref{eq:span}. The site average gives the permutation symmetry.
+\end{proof}
+
+Measure $Z$ on both receivers at all sites, with signs $A_i,B_i$
+and $C_i=A_iB_i$. In a separate experiment measure $X$ on $A$
+and $Y$ on $B$ and let $H_i$ be the product of the two signs.
+Each experiment has an exchangeable probability law. We use no
+joint distribution between experiments.
+
+
+\begin{lemma}\label{lem:pair}
+Let $n\ge2$. For any $\Omega$ with the span and permutation
+symmetry of Lemma~\ref{lem:span}, of trace one and positive on
+separate tests, distinct sites $i,j$ satisfy
+\begin{equation}\label{eq:pair}
+ 0\le 1-\E A_i A_j-\E B_i B_j-\E C_i C_j-2\E H_i H_j.
+\end{equation}
+If $\E A_i\ge u$ and $\E B_i\ge v$ for $u,v\ge0$, then
+\begin{equation}\label{eq:mean}
+                        n\,g(u,v)\le4.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At $A$ project the pair $i,j$ on $(\ket{01}+\ket{10})/\sqrt2$.
+At $B$ use $(\ket{01}-\ket{10})/\sqrt2$. The two Bell projectors
+have zero one-site Pauli coefficients. Their correlation diagonals
+in the order $X,Y,Z$ are $(1,1,-1)$ and $(-1,-1,-1)$.
+For example $S_i S_j$ contributes $-1-1+1=-1$ and $R_i R_j$
+contributes $-1-1=-2$. Mixed terms between different members of
+\eqref{eq:span} vanish. In the Pauli expansion of the two-site
+state, after extracting $1/16$, the coefficients of $S_i S_j$
+and $R_i R_j$ are $\E C_i C_j$ and $\E H_i H_j$ respectively.
+Thus the right side of~\eqref{eq:pair} is sixteen times the
+probability of the two projections.
+
+For any exchangeable signs $D_1,\ldots,D_n$ the nonnegative
+variance of their sum gives
+\begin{equation}\label{eq:variance}
+ \E D_iD_j\ge\frac{n(\E D_i)^2-1}{n-1}.
+\end{equation}
+Pointwise $C_i\ge A_i+B_i-1$, so $(\E C_i)^2\ge(u+v-1)_+^2$.
+Apply~\eqref{eq:variance} to all four terms in~\eqref{eq:pair}
+and drop the squared mean of $H_i$. This gives~\eqref{eq:mean}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:arcs}]
+For exact target marginals we have $\E A_i A_j=a^2$ and
+$\E B_i B_j=b^2$. Using these identities and~\eqref{eq:variance}
+for $C,H$ gives~\eqref{eq:finite}. It also holds trivially for
+$n=1$. Taking $n$ arbitrarily large proves necessity.
+\end{proof}
+
+\paragraph{Two examples.}
+When $a=b=t>2/3$, the denominator $g(t,t)=2t(3t-2)$ is positive.
+The upper bounds on $n$ at two nearby parameters are
+\[
+\begin{array}{c|cc}
+ t &10127/15000 &169/250\\ \hline
+ (2+2t^2)/g(t,t) &327556129/3858387&91061/1183\\
+ \text{First length excluded by this bound}&85&77
+\end{array}
+\]
+These are sufficient lengths for an obstruction. Shorter lengths
+may fail as well.
+
+\paragraph{Why one site does not settle the matter.}
+Take $a=b=h=1/\sqrt2$ in the one-use construction. At input
+$\ket0$ the output is $W=(I+h(Z_A+Z_B)+h^2S)/4$. It passes all
+separate tests. On $W\otimes W$ the two Bell projections of
+Lemma~\ref{lem:pair} give the signed value
+\[
+            (1-2h^2-h^4)/16=-1/64.
+\]
+This excludes the tensor square of that particular construction.
+The length bound~\eqref{eq:finite} applies even when the joint
+rule is redesigned for each length.
+
+
+\section{An exponential bound from product inputs}\label{sec:approx}
+
+Prepare each site independently in a uniformly random eigenstate
+of $X,Y,Z$, choosing among the six states with equal probabilities.
+At each receiver measure every site along its prepared axis, assigning
+$+1$ to the prepared eigenstate. Let $\delta_A,\delta_B$ be the
+average total variation distances of the respective marginal laws
+of the $n$ signs from independent signs of mean $a,b$. The average
+is taken after computing the distance for each preparation.
+Total variation is half the sum of the absolute differences.
+
+\begin{theorem}\label{th:approx}
+Suppose $g(a,b)>0$. Choose $0<\tau<\min(a,b)$ with
+$g(a-\tau,b-\tau)>0$ and put $m=\lfloor n/2\rfloor$. When
+$m>4/g(a-\tau,b-\tau)$ every joint rule as in~\eqref{eq:positive}
+satisfies
+\begin{equation}\label{eq:exp}
+ \delta_A+\delta_B\ \ge\ 1-(2+20/\tau)\exp(-m\tau^2/50).
+\end{equation}
+Such a $\tau$ exists by continuity. The limiting lower bound
+one is optimal.
+\end{theorem}
+
+\begin{proof}
+Use the same average and state $\Omega$ as in Lemma~\ref{lem:span}.
+The two $Z$ laws on $\Omega$ have distances at most $\delta_A,\delta_B$
+from their targets, by convexity and permutation invariance of the
+target laws. Discard the final site when $n$ is odd. In the full
+$Z$ experiment let $G$ mean that the averages over the first $m$
+sites are at least $a-\tau/5$ and $b-\tau/5$, respectively.
+The independent sign tail bound and a union bound give
+\[
+ \Pr(G)\ge1-\delta_A-\delta_B-2\exp(-m\tau^2/50).
+\]
+
+Put $\eta=2\tau/5$. The probability that either receiver's first
+and second half averages differ by more than $\eta$ in absolute
+value is at most $4\exp(-m\eta^2/8)$. Indeed, independently
+interchange sites $i$ and $m+i$ with probability $1/2$ for
+$i=1,\ldots,m$. The law stays unchanged. For fixed original signs
+each difference is now an average of independent symmetric variables
+bounded by two. Both tail estimates use the exponential Markov
+bound. For a variable in an interval of length $L$, the centered
+log moment generating function at $z$ is at most $z^2L^2/8$,
+since its second derivative is a tilted variance at most $L^2/4$.
+
+If $\Pr(G)>0$, condition on $G$ at the first $m$ sites. Summing
+the corresponding product projections and tracing those sites out
+preserves positivity on separate tests and the local span on the
+remaining sites. The remaining sites are exchangeable. Their two
+one-site $Z$ means are bounded below by
+\[
+ a-\tau/5-\eta-8\exp(-m\eta^2/8)/\Pr(G)
+ \quad\text{and the same expression with }b.
+\]
+Indeed on the exceptional event each average loses at most two.
+If $\Pr(G)>8\exp(-m\eta^2/8)/\eta$, the two means exceed
+$a-\tau,b-\tau$, contradicting~\eqref{eq:mean} for $m$ sites.
+This upper bound on $\Pr(G)$ gives~\eqref{eq:exp}. Sending the
+entire block to one random receiver through its target channel,
+giving a fixed state to the other, achieves $\delta_A+\delta_B\le1$.
+\end{proof}
+
+
+\begin{corollary}\label{cor:full}
+For $t\le2/3$ one has $\dx(D_t^{\otimes n})=0$ for every $n$.
+For $t>2/3$ there is $c_t>0$ with
+\[
+             \dx(D_t^{\otimes n})=\tfrac12-O(e^{-c_t n}).
+\]
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{th:arcs} in the first case.
+In the second, for equal marginals each of $\delta_A,\delta_B$
+is at most the worst-case trace distance in~\eqref{eq:distance}.
+Apply Theorem~\ref{th:approx} with $a=b=t$ and use random routing.
+\end{proof}
+
+Only the six product letters, single-site Pauli readout and one
+two-site Bell test at each receiver are needed in the proof.
+In particular the lower bound holds if positivity is required only
+for those preparations and the indicated tests and their local
+rotations in the averaging group. A Bell test may be combined
+with the single-site measurements on the other sites. Omitting
+the two-site test changes the problem. Tensoring the one-use rule
+on the disk works on product letters with product tests.
+
+\section{After selecting a qubit code}\label{sec:code}
+
+Now $N$ is any channel from a qubit to a finite-dimensional output.
+Its best decoded Bell overlap is
+\[
+ F(N)=\max_{\mathcal D}
+ \bra{\Ph}(\id\otimes(\mathcal D\circ N))
+ (\ket{\Ph}\bra{\Ph})\ket{\Ph},
+\]
+where $\mathcal D$ ranges over channels to a qubit.
+For effects $E,G$ on the output, approximate $N^*(E),N^*(G)$
+by effects $P,Q$ on the input that are marginals of a four-outcome
+measurement. Minimize the larger of the two errors and take the worst output pair,
+\[
+ d_2(N)=\sup_{E,G}\inf_{P,Q\ \mathrm{jointly\ measurable}}
+ \max\big\{\norm{N^*(E)-P}_\infty,\norm{N^*(G)-Q}_\infty\big\}.
+\]
+This error is the worst change of an outcome probability over
+input states. The joint measurement may depend on $E,G$.
+In~\eqref{eq:distance} one rule must work for all these pairs.
+
+\begin{theorem}\label{th:code}
+Write $e=1-F(N)$, $r=\sqrt{1+e/4}$ and
+$\dz=(1-1/\sqrt2)/2$. Then
+\begin{equation}\label{eq:code}
+ \dz-\frac{2e}{3}\ \le\ d_2(N)\ \le\ \dx(N)\ \le\
+ \frac{1}{2(1+r+\sqrt{2r})}\ \le\ \dz-\frac{e}{128}.
+\end{equation}
+The lower bound still holds if the output pair must come from
+measuring two orthogonal Pauli axes after a common decoder.
+\end{theorem}
+
+\paragraph{Example.}
+A perfect qubit has $d_2=\dx=\dz$. The depolarizing channel
+$D_{10127/15000}$ on one qubit has both errors zero by
+Theorem~\ref{th:arcs}. For longer codes the distances are measured
+on the logical qubit, with the encoding included in $N$.
+
+
+\subsection{The two lower inequalities}
+
+Any joint rule with marginal $M$ gives a joint measurement for
+$M^*(E),M^*(G)$ by pulling back the four pairs of outcomes.
+The change from $N^*$ is bounded by the trace distance in
+\eqref{eq:distance}. Hence $d_2\le\dx$.
+
+Let $T$ be the channel after an optimal decoder. Set
+$r_i=\tr[\sigma_i T(\sigma_i)]/2$ for the three Pauli axes.
+Expanding the Bell projector as
+$(I+\sum_i\sigma_i^{\mathsf T}\otimes\sigma_i)/4$ gives
+$\sum_i r_i=4F(N)-1$. For the two largest axes, pull the two
+positive-sign projections back through the decoder. Approximating
+their input effects to error $d$ changes the respective correlations
+by at most $2d$ each. For a joint pair, the sum of these correlations
+is at most $\sqrt2$ by~\eqref{eq:twoaxes} with $p=q=1$, using
+the two chosen axes. Thus
+\[
+              \tfrac23(4F(N)-1)\le\sqrt2+4d_2(N),
+\]
+as required.
+
+\subsection{Two directions that survive the noise}
+
+For a unit vector $u\in\R^3$ let $R(u)=\norm{N(\sigma_u)}_1/2$.
+This is the trace distance between the outputs for the opposite
+pure states on axis $u$. The next estimate gives a decoder from two
+such tests. Its bound is strongest for perpendicular axes.
+
+\begin{lemma}\label{lem:angle}
+For any unit $u,v$, with $c=|u\cdot v|$,
+\begin{equation}\label{eq:angle}
+ \frac{R(u)+R(v)}{2}\le 1-e\left(1-\sqrt{\frac{1+c}{2}}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Change the sign of $u$ to make $u\cdot v=c$. The case $c=1$
+is immediate. Choose Hermitian unitaries $A,B$ to be signs of
+$N(\sigma_v),N(\sigma_u)$, assigning either sign on kernels.
+On the normalized Choi state of $N$, the mean of
+\[
+ H=(\sigma_v^{\mathsf T}\otimes A+\sigma_u^{\mathsf T}\otimes B)/2
+\]
+is the left side of~\eqref{eq:angle}.
+
+Split the output into subspaces of dimension one or two invariant
+under $A,B$. Indeed $AB$ is unitary and $A$ interchanges its
+eigenspaces at angles $\theta,-\theta$. Pair corresponding
+orthonormal bases for nonreal eigenvalues. On the eigenspaces
+at $1,-1$, diagonalize $A$ and thus also $B$.
+
+On a two-dimensional block $(A+B)/2$ and $(A-B)/2$ are
+anticommuting Pauli axes times $p,q\ge0$ with $p^2+q^2=1$.
+On a one-dimensional block embed the line in a qubit and extend
+the two signs to signed $Z$ matrices. The same description holds,
+with freedom to choose the unused axis. The identity
+\[
+ H=\left(\frac{\sigma_v+\sigma_u}{2}\right)^{\mathsf T}\otimes\frac{A+B}{2}
+   +\left(\frac{\sigma_v-\sigma_u}{2}\right)^{\mathsf T}\otimes\frac{A-B}{2}
+\]
+gives perpendicular reference axes of lengths
+$a=\sqrt{(1+c)/2}$ and $b=\sqrt{(1-c)/2}$.
+
+A unitary on the output qubit can align its two axes to those
+untransposed reference axes. Now $H$ is the sum of two commuting
+Pauli correlations with weights $ap,bq$. Their simultaneous $+1$
+eigenvector is $\ket{\Ph}$ and its eigenvalue is $ap+bq\le1$.
+All other eigenvalues are at most $\max(ap,bq)\le a$. Measuring
+the block and applying its unitary gives a decoder, so the original
+mean of $H$ is at most $a+(1-a)F(N)$. This proves~\eqref{eq:angle}.
+\end{proof}
+
+
+\subsection{A joint rule with a preferred axis}
+
+\begin{lemma}\label{lem:ellipsoid}
+Let $S$ be the Bloch matrix of a unital qubit channel, in the
+convention that its adjoint takes $\sigma_x$ to $\sigma_{Sx}$.
+If the two largest squared singular values of $S$ sum to at most
+one, this channel is the common marginal of a rule
+satisfying~\eqref{eq:positive}.
+\end{lemma}
+\begin{proof}
+On $E=e_0 I+\sigma_x$ and $G=f_0 I+\sigma_y$ take
+\begin{equation}\label{eq:ellipsoid}
+ \Lambda^*(E\otimes G)=
+ (e_0 f_0+Sx\cdot Sy)I+\sigma_{f_0 Sx+e_0 Sy}.
+\end{equation}
+As in the one-use proof, check $e_0=f_0=1$ and unit $x,y$.
+Write $(x+y)/2=l u$ and $(x-y)/2=\sqrt{1-l^2}\,w$ for orthogonal
+unit $u,w$, choosing a missing direction arbitrarily. With
+$A=\norm{Su}^2$, $B=\norm{Sw}^2$, one has $A+B\le1$ by the
+singular-value hypothesis. The least eigenvalue is
+\[
+  1+A l^2-B(1-l^2)-2l\sqrt{A}\ge(l-\sqrt A)^2.
+\]
+The identity and the marginal formulas follow by substitution.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:code}]
+Choose $v$ maximizing $R(v)$. With $r$ from the theorem put
+\[
+ \alpha=\frac{1}{1+r+\sqrt{2r}},\qquad
+ s=1-\alpha,\qquad k=1-r\alpha .
+\]
+Use the symmetric matrix $S$ with value $s$ on $v$ and $k$ on its
+perpendicular plane. Here $s^2+k^2=1$ and $0\le k\le s\le1$.
+These are the multipliers of a channel, since in adapted axes its
+Pauli probabilities are $(1+s+2k)/4,(1+s-2k)/4,(1-s)/4,(1-s)/4$.
+Apply $N$ to each receiver of~\eqref{eq:ellipsoid}. Positivity on
+separate tests is preserved.
+
+For a Hermitian contraction $D$ on the output write
+$N^*(D)=zI+\sigma_w$. If $w\ne0$ set $u=w/\norm w$, $c=|u\cdot v|$.
+By duality and Lemma~\ref{lem:angle},
+\[
+ \norm w\le R(u)\le 1-e(1-\sqrt{(1+c)/2})\le1-e(1-c)/4.
+\]
+Therefore
+\[
+ \norm{(I-S)w}\le
+ \alpha\big(1-e(1-c)/4\big)\sqrt{1+e(1-c^2)/4}\le\alpha,
+\]
+using $\sqrt{1+x}\le1+x/2$ and $1-c^2\le2(1-c)$.
+The difference between the two adjoint images of $D$ is exactly
+$\sigma_{(I-S)w}$. Maximizing over $D$ and input states proves
+$\dx(N)\le\alpha/2$.
+
+As a function of $e\in[0,1]$, $\alpha/2$ is convex since its
+denominator is positive and concave. Its value at zero is $\dz$,
+and at one is $1/(2+\sqrt5+2\sqrt[4]5)<\dz-1/128$.
+Linear interpolation finishes the proof.
+\end{proof}
+
+
+\subsection{Exact distances for unital qubit channels}
+
+For these channels the two notions of error agree. A pair of
+principal axes detects the full cost of assigning joint probabilities
+linearly to all pairs of tests.
+
+\begin{proposition}\label{prop:unital}
+Let $N$ be a unital qubit channel with two largest Bloch singular
+values $x\ge y$. Then
+\begin{equation}\label{eq:unital}
+ d_2(N)=\dx(N)=\tfrac14
+       \left(x+y-\sqrt{2-(x-y)^2}\right)_+.
+\end{equation}
+In particular $\dx(D_t)=(t-1/\sqrt2)_+/2$.
+\end{proposition}
+\begin{proof}
+If $x^2+y^2\le1$, Lemma~\ref{lem:ellipsoid} applies.
+Otherwise let $z$ be the unique number in $(0,y)$ satisfying
+$(x-z)^2+(y-z)^2=1$. Uniqueness and existence follow from
+strict decrease and $x-y<1$. The value in~\eqref{eq:unital} is
+$z/2$. Choose the two principal Pauli tests on the output. Their
+signed input observables have perpendicular directions and lengths
+$x,y$. With jointly measurable approximations to error $d$, their
+correlations along the two directions are at least $x-2d,y-2d$.
+These correlations obey the disk constraint by~\eqref{eq:twoaxes},
+which permits arbitrary coefficients $p,q$. Thus $2d\ge z$.
+
+For the reverse bound use input and output rotations to put the
+Bloch matrix in diagonal form $(x,y,w)$ with $|w|\le y$.
+The four Bell eigenvalues of its normalized Choi state are
+$(1+x+y+w)/4,(1+x-y-w)/4,(1-x+y-w)/4,(1-x-y+w)/4$.
+Hence $1+w\ge x+y$ and $1-w\ge x-y$.
+Since $x+y-2z\ge1$, we have $w\ge2z$.
+Subtract $z$ from all three diagonal entries. Both inequalities
+for the Bell eigenvalues still hold, so the new matrix defines
+a channel. Its two largest squared singular values sum to one,
+and the change on a unit Bloch vector has length $z$.
+Lemma~\ref{lem:ellipsoid} gives the required rule to error $z/2$.
+\end{proof}
+
+\section{From pairwise measurements to one joint rule}\label{sec:cov}
+
+In the definition of $d_2$ the joint measurement for each pair
+can depend arbitrarily on its two tests. We now construct one common
+rule to a controlled error. Only three real coordinates of the
+logical qubit enter the argument.
+
+\begin{theorem}\label{th:compat}
+For any qubit-input channel $N$,
+\begin{equation}\label{eq:compat}
+ \dx(N)\le \dc\big(1+2\sqrt2\,d_2(N)\big),
+ \qquad \dc:=\frac{\dz}{\sqrt{1+\sqrt{3/5}}}
+                 =0.1099333\ldots .
+\end{equation}
+In particular, if every binary pair is jointly measurable on
+the input, then $\dx(N)\le\dc$.
+\end{theorem}
+
+
+\begin{proof}
+Write $d=d_2(N)$, $L=1+2\sqrt2\,d$. Let $K\subset\R^3$
+consist of all $w$ such that $N^*(D)=zI+L\sigma_w$ for a
+Hermitian contraction $D$ and scalar $z$. Thus $\norm w\le1$.
+Choose $w,v\in K$ and the corresponding binary measurements
+with effects $(I\pm D)/2$. By compactness there is a joint
+approximation on the input with errors at most $d$.
+
+Write its four effects as $G_{ij}=p_{ij}I+\sigma_{x_{ij}}$
+with $i,j\in\{-1,1\}$. Then $\norm{x_{ij}}\le p_{ij}$
+and $\sum p_{ij}=1$. The signed marginal vectors
+$w'=\sum i x_{ij}$ and $v'=\sum j x_{ij}$ satisfy
+$\norm{w'+v'}+\norm{w'-v'}\le2$. The two differences
+$y=Lw-w'$ and $z'=Lv-v'$ have lengths at most $2d$ each.
+By the parallelogram law
+$\norm{y+z'}+\norm{y-z'}\le4\sqrt2\,d$.
+Adding the bounds and dividing by $L$ yields
+$\norm{w+v}+\norm{w-v}\le2$. Squaring twice gives
+\begin{equation}\label{eq:pairgeometry}
+        1-\norm w^2-\norm v^2+(w\cdot v)^2\ge0.
+\end{equation}
+The scalar parts of the two contractions have dropped out.
+
+Let $\mathcal S$ be the convex hull of all real symmetric matrices
+with eigenvalues $s,k,k$, where $0\le k\le s$ and $s^2+k^2=1$.
+Each matrix is available as a common marginal on the qubit by
+Lemma~\ref{lem:ellipsoid} and mixing. As in the proof of Theorem~\ref{th:code},
+subsequent application of $N$ gives
+\[
+  4\dx(N)^2/L^2\le\min_{S\in\mathcal S}\max_{w\in K}\norm{(I-S)w}^2 .
+\]
+It suffices to bound the minimum weighted mean of these squares
+by $4\dc^2$ for every finite probability law on $K$. To see this,
+if no $S$ works simultaneously, compactness gives a finite set
+$w_1,\ldots,w_l$ for which none works. The vectors in $\R^l$ whose coordinates
+are at least the respective squares for some common $S$ form
+a closed convex upper set. Strictly separating the constant vector $4\dc^2$ from this set
+gives a nonnegative separating vector. Normalizing it gives a
+probability law contradicting the proposed mean bound.
+
+For a finite law of weights $p_i$ on $w_i\in K$ put
+\[
+              C=\sum_i p_i w_i w_i^{\mathsf T},\qquad T=\tr C .
+\]
+The mean to minimize is $\tr((I-S)^2 C)$. We can assume $T>0$
+and that there are at most six positive weights. Indeed, if more
+than six terms occur, their real symmetric matrices are dependent.
+Take a nonzero dependence with coefficient sum nonnegative and
+subtract from the weights a positive multiple of it until a weight
+vanishes. This preserves $C$ and leaves total mass at most one.
+Renormalizing can only increase every objective. Repeat.
+
+Average~\eqref{eq:pairgeometry} on two independent draws, keeping
+the diagonal terms of the sum. Cauchy--Schwarz gives
+\begin{align*}
+  1-2T+\tr C^2
+  &\ge\sum_i p_i^2(1-\norm{w_i}^2)^2\ge(1-T)^2/6,\\
+  T^2-\tr C^2 &\le \tfrac56(1-T)^2 .
+\end{align*}
+
+
+Write $p=\lambda_{\max}(C)/T$ and $h=1/\sqrt2$.
+If $p\le1/2$ then $\tr C^2\le T^2/2$, so
+$T\le1/(1+\sqrt{3/5})$. Taking $S=hI$ gives
+$T(1-h)^2\le4\dc^2$ as desired.
+
+If $p\ge1/2$ put $u=2\sqrt{p(1-p)}$. The other eigenvalues
+sum to $(1-p)T$, so $\tr C^2\le T^2(1-u^2/2)$ and
+$T\le1/(1+\sqrt{3/5}\,u)$. Take $s=\sqrt p$ along a top
+eigenvector and $k=\sqrt{1-p}$ on the perpendicular plane.
+The mean square becomes
+\[
+ T\big[p(1-\sqrt p)^2+(1-p)(1-\sqrt{1-p})^2\big]
+   =T f(u),\qquad
+ f(u)=\tfrac12(\sqrt{1+u}-1)^2(2-u).
+\]
+The ratio $f(u)/(1+\sqrt{3/5}\,u)$ increases on $[0,1]$.
+Indeed for $0<u\le1$,
+\[
+ \frac{u f'(u)}{f(u)}
+   =1+\frac{1}{\sqrt{1+u}}-\frac{u}{2-u}
+   \ge \frac1{\sqrt2},\qquad
+ \frac{\sqrt{3/5}\,u}{1+\sqrt{3/5}\,u}\le\frac12 .
+\]
+At $u=1$ the ratio is $4\dc^2$. This proves the mean bound and
+the theorem.
+\end{proof}
+
+\section{The capacity question}\label{sec:capacity}
+
+For a channel $L$ with input dimension at least two set
+\[
+ B(L)=\sup_{n,V}\dx(L^{\otimes n}\circ\ad_V),
+\]
+where $V$ ranges over all isometric encodings of one qubit.
+We use unassisted quantum capacity $Q$ for independent uses.
+
+\begin{corollary}\label{cor:gap}
+If $Q(L)>0$ then $B(L)=\dz$. If $Q(L)=0$ then $B(L)\le\dc$.
+Thus no channel has $\dc<B(L)<\dz$.
+\end{corollary}
+
+\begin{proof}
+Positive capacity gives isometric codes with Bell overlap tending
+to one~\cite{Devetak}. One may restrict a larger logical code to
+a suitable pair of basis vectors. In fact, if the decoded channel
+has Kraus matrices $K_j$ on dimension $d$, compress the output to
+a pair $a,b$, replacing the discarded part by a fixed state. Its
+Bell overlap is at least $\sum_j |((K_j)_{aa}+(K_j)_{bb})/2|^2$.
+Averaging over distinct pairs and applying convexity gives at least
+$\sum_j|\tr K_j/d|^2$, the original Bell overlap. Now
+Theorem~\ref{th:code} yields $B(L)=\dz$.
+
+At zero capacity Goel's binary measurement criterion
+\cite[Sec.~4]{Goel} gives joint measurability of the images under
+$(L^{\otimes n})^*$ of any two binary measurements. Compressing
+the four effects by $V$ preserves joint measurability.
+Theorem~\ref{th:compat} gives $B(L)\le\dc$.
+\end{proof}
+
+
+\section*{Scope and checks}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[Mint] (0,.28) rectangle (8.26,.74);
+\draw[Sea,line width=.9pt] (0,.28)--(8.26,.28);
+\draw[Ink!45,densely dashed] (8.26,.28)--(11,.28);
+\draw[Sea] (0,.14)--(0,.79) (8.26,.14)--(8.26,.79);
+\fill[Clay] (11,.28) circle (2.4pt);
+\node[Sea] at (4.13,.50){$Q(L)=0$ implies $B(L)\le d_{\rm c}$};
+\node[Clay,anchor=south] at (11,.42){$Q(L)>0$};
+\node[Ink,anchor=north] at (0,.11){$0$};
+\node[Ink,anchor=north] at (8.26,.11){$0.10993\ldots$};
+\node[Ink,anchor=north] at (11,.11){$0.14644\ldots$};
+\end{tikzpicture}
+\end{center}
+
+A single code with $\dx(N)>\dc$ would prove positive capacity.
+The comparison in Theorem~\ref{th:code} also gives a direct argument
+when $B(L)=\dz$. Indeed, Bell overlap approaching one gives
+positive coherent information after decoding by continuity on two
+qubits, hence positive capacity by the coding theorem~\cite{Devetak}.
+The use of Goel's criterion in Corollary~\ref{cor:gap} supplies the
+stronger numerical separation.
+
+For $t=10127/15000$, the total probability of a nonidentity Pauli
+error is $3(1-t)/4=4873/20000$. At this parameter a single joint
+rule for the full $n$-qubit input has approximation error tending
+to $1/2$. Its failure for exact marginals at $85$ uses follows
+from two-site tests. Neither conclusion identifies
+$B(D_t)$. The averaging in Lemma~\ref{lem:span} moves a general
+code to other subspaces, where a different joint rule is allowed.
+It remains open here whether $Q(D_t)$ vanishes.
+
+\paragraph{Reproduction.}
+The accompanying \texttt{check.py} verifies the local averaging on
+the $64$ Pauli coordinate tensors, all $25$ Bell contractions,
+the finite bounds and the scalar estimates by exact arithmetic.
+The separate \texttt{vectors.py} tests the asymmetric cloner and
+the joint rules on matrices, and constructs Bell tests from
+complex codes on up to four physical qubits. These floating-point
+checks concern the conventions and numerical implementation.
+The length-independent claims follow from the proofs.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Barnum}
+H.~Barnum, J.~Barrett, M.~Leifer and A.~Wilce,
+\emph{Cloning and broadcasting in generic probabilistic theories},
+\href{https://arxiv.org/abs/quant-ph/0611295}{arXiv:quant-ph/0611295}
+(2006).
+
+\bibitem{Busch}
+P.~Busch and T.~Heinosaari,
+\emph{Approximate joint measurements of qubit observables},
+Quantum Inf. Comput. \textbf{8}, 797--818 (2008).
+\href{https://arxiv.org/abs/0706.1415}{arXiv:0706.1415}.
+
+\bibitem{Cerf}
+N.~J.~Cerf, \emph{Asymmetric quantum cloning machines in any dimension},
+\href{https://arxiv.org/abs/quant-ph/9805024}{arXiv:quant-ph/9805024}
+(1998).
+
+\bibitem{Devetak}
+I.~Devetak,
+\emph{The private classical capacity and quantum capacity of a quantum channel},
+IEEE Trans. Inf. Theory \textbf{51}, 44--55 (2005).
+\href{https://arxiv.org/abs/quant-ph/0304127}{arXiv:quant-ph/0304127}.
+
+\bibitem{Goel}
+D.~Goel, \emph{A universal quadratic criterion and three-use witness
+prove positive depolarizing capacity and dimension-free distillation},
+\href{https://hexagonmath.org/pdf/2612.01781v1}{Hexagon 2612.01781v1},
+Section~4 (2026).
+
+\bibitem{Keyl}
+M.~Keyl and R.~F.~Werner, \emph{Optimal cloning of pure states,
+judging single clones}, J. Math. Phys. \textbf{40}, 3283--3299 (1999).
+\href{https://arxiv.org/abs/quant-ph/9807010}{arXiv:quant-ph/9807010}.
+
+\bibitem{Wolf}
+M.~M.~Wolf, D.~P\'erez-Garc\'ia and C.~Fern\'andez,
+\emph{Measurements incompatible in quantum theory cannot be measured
+jointly in any other local theory}, Phys. Rev. Lett. \textbf{103},
+230402 (2009). \href{https://arxiv.org/abs/0905.2998}{arXiv:0905.2998}.
+\end{thebibliography}
+\end{document}
